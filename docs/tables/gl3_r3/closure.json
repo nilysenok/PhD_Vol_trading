@@ -1,0 +1,22 @@
+{
+  "status": "closed_without_new_candidate",
+  "control_opened": false,
+  "opening_count_before": 2,
+  "opening_count_after": 2,
+  "unique_attempts_added_to_chapter3": 15,
+  "additional_unique_attempts_this_closure": 0,
+  "raw_control_read_this_closure": false,
+  "missing_state_t": 8,
+  "reason": "K1b identical to incumbent on h1/h5; h22 identical to HAR-J(b).",
+  "sources": {
+    "current_regimes.csv": "5cdee9802b420788429513f2ae4a45643727222a0a03b68584234d971b55a0e2",
+    "current_yearly.csv": "9b1ad7b58c7df4befdbe45f2a5b97f416443f8bb3ebb744d7c211c7c509af9af",
+    "current_subperiod_dm.csv": "97e27097dcbda2179ad345cc05f3275092f13d2f6e10a40b3162de9a82961139",
+    "current_gw.csv": "e4ac8ccf54014dff01c73a1fa41713230857322e9f91208b61516f31efc393a9",
+    "current_ticker_share.csv": "b273b7fa060cfae745cf181409b3cccf7f19e23e319b71be75371f7d720fc265",
+    "dev_manifest.json": "9a3091bbddf1a4bfb1c18dbe710a3f0abb7f53389b8b1c902a4942603a6f8a14",
+    "dev_candidates.csv": "162f766fbbdf934c6a3ae68148840f27d0afff1ee8c98bd8e14ae3fa514e10e0",
+    "dev_loyo.csv": "968cdba66aaa15db8a034e7aa66bd3918760ff8dfb599ab44aa3a0cd053e0690",
+    "diagnostics_manifest.json": "f6efec50a883e50554fd02ed33b2bcca83dac872d3416a767965a1d8bed47eca"
+  }
+}

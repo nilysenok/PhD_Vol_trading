@@ -45,6 +45,9 @@ def current_frame(h, provenance):
 
 
 def main():
+    closure = OUT / 'closure.json'
+    if closure.exists() and json.loads(closure.read_text()).get('status') == 'closed_without_new_candidate':
+        raise PermissionError('Раунд3 закрыт владельцем: повторное чтение контроля запрещено; используйте сохранённые агрегаты.')
     # Fail before any full-period read unless the development protocol is committed.
     result = subprocess.run(['git', 'log', '-1', '--format=%H', '--', 'docs/preregistraciya_gl3_r3.md'],
                             cwd=ROOT, capture_output=True, text=True, check=True)
