@@ -1,0 +1,82 @@
+{
+  "scope": "current_final_only_state_t",
+  "authorization": "Owner: доделай все, following explicit scoped request to read incumbent/HAR-J(b) saved forecasts for missing t.",
+  "round3_status": "closed_without_new_candidate",
+  "new_candidate_control_opened": false,
+  "opening_count_before": 2,
+  "opening_count_after": 2,
+  "new_candidates": 0,
+  "new_fits": 0,
+  "rows_completed": 10,
+  "previously_missing_t_completed": 8,
+  "raw_control_read": true,
+  "inputs": {
+    "data/regen/features_pit_v3.parquet": {
+      "sha256": "8c51bfa1eb6ee8624f7e9e0759c693152402a4c76b9e438d69a8f542aadfe0bc",
+      "columns": [
+        "date",
+        "ticker",
+        "rv",
+        "close_RVI"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/final3/final_h1_test.parquet": {
+      "sha256": "4e56f6252a48cb47f6027a0ff86c1f197102a5e02f61123265287b119cf4e7d0",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "rv_actual"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/R2/final/final_d0_s2emb_h1_test.parquet": {
+      "sha256": "5ebcf61a1ccfd0f6c660e03431e306f8fe7719f011a66b469d8431be147c92e4",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "rv_pred"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/R2/final/etalon_d0_s2emb_h1_test.parquet": {
+      "sha256": "1dce250bc913e93a7643094261eda5695288e10f72eeac3d0ae1d7d97f8665fc",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "har_corr"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/final3/final_h5_test.parquet": {
+      "sha256": "4694991372bd95d3e2a7a091c2548444d77050ca4c75cc40170f5bd78b8652fc",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "rv_actual"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/R2/final/final_d0_s2emb_h5_test.parquet": {
+      "sha256": "4c11df7660cb174e9d169abdc67d8fd16286c21aa052351fa36b49e9b63eb887",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "rv_pred"
+      ]
+    },
+    "data/regen/test_locked/_ishodnye/data/regen/test_locked/R2/final/etalon_d0_s2emb_h5_test.parquet": {
+      "sha256": "de559a9ed66c892842b049964003509ab338bfbac87768dd5d63bf406041b51d",
+      "columns": [
+        "date",
+        "ticker",
+        "step",
+        "har_corr"
+      ]
+    }
+  },
+  "moment_file": "data/regen/gl3_r3/current_state_daily_moments.parquet",
+  "moment_sha256": "74d967ff1a5a6031449c9767526f56887e60c5fc36a4d5c778266bb2dd28127f",
+  "code_sha256": "99f42e21fc73363debb7cae3fb1c82906ec6f1a65970b5e1db6e62599d6de12a",
+  "verification": "10 means/counts match saved regimes; both RV_high t match prior DM to1e-12"
+}
