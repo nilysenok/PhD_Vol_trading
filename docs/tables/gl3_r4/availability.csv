@@ -1,0 +1,15 @@
+block,series,status,source,restriction
+B1,вечерняя сессия d−1,partial,data/iss_check/bars_10m_full/{ticker}.parquet,"фактические бары19:00+, до их появленияNaN; rv_evening16:00–18:50 не подстановка"
+B1,ночной гэп,available,data/regen/R2/feat/_work/gap_daily.parquet,к утруd; исходный гэп не маскируется внутридневной доходностью
+B2,отраслевой RV,partial,features_pit_v3:rv_MOEX*,"15 тикеров; AFLT/LSRG без ряда,NaN"
+B3,RV Brent BR10m,available,data/regen/R2/feat/_work/ext1840_daily.parquet:BR,срез18:40; не YahooBrent дневной
+B3,RV USDRUB10m,available,data/regen/R2/feat/_work/ext1840_daily.parquet:USD,срез18:40; не CNYRUB
+B3,изменение ключевой ставки,baseline_h1_h5_available_B3_h22,features_pit_v3:key_rate_cbr_diff1,"h1/h5 уже в исходных признаках, без дубля; h22 добавлено в Б3"
+B3,доходность ОФЗ,unavailable,локальный поиск рядов доходности,RGBI/его доходность не используется вместо доходности ОФЗ
+B5,фактический денежный оборот,available,data/regen/R2/feat/_work/xs_full.parquet:value,"по10m источнику, не volume×close"
+B5,Amihud,available,data/regen/R2/feat/_work/xs_full.parquet:amihud,источник до18:50
+B5,число сделок,unavailable,в схеме свечей/дневного источника нет,число баров/объём не заменяют число сделок
+B6,заседания ЦБ с историческим объявлением,blocked_PIT,data/calendar/calendar_sources.csv,"known_from=1января — явное допущение, новый признак не допущен"
+B6,дивидендные отсечки PIT,unavailable,data/calendar/dividends_expected.csv,"пустой календарь, фактические выплаты задним числом не подставляются"
+B6,экспирации с историческим объявлением,blocked_PIT,data/calendar/expirations.csv,искусственное known_from=1января не подтверждает объявление
+B6,официальные ребалансировки,partial,data/calendar/imoex_rebal_official.csv,"с2018, дата окончания публикации; known_from<d; до2018NaN"

@@ -1,0 +1,465 @@
+{"h": 1, "kind": "direct", "mask": 0, "blocks": [], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8774170875549316, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 0, "blocks": [], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.3960707187652588, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 0, "blocks": [], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.904280662536621, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 0, "blocks": [], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.339589834213257, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 0, "blocks": [], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8528008460998535, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8551549911499023, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4030399322509766, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9254331588745117, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.3168392181396484, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.831449270248413, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8711447715759277, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4254491329193115, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9259960651397705, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.3961899280548096, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8828160762786865, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8497898578643799, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4086217880249023, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9254298210144043, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.335662841796875, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.801503896713257, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.864630937576294, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.416105031967163, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9140350818634033, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.3734211921691895, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9221460819244385, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8932740688323975, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5052490234375, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9516260623931885, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.3777029514312744, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8420310020446777, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8744943141937256, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.3945999145507812, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.917248010635376, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.369091749191284, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.7923128604888916, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.887545108795166, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4867150783538818, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9454700946807861, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.395784854888916, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.913897752761841, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9026319980621338, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4792540073394775, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0163021087646484, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.4532668590545654, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.936150074005127, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.898655891418457, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5020041465759277, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9405860900878906, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.4186298847198486, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.937361001968384, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8903622627258301, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4681429862976074, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.990389108657837, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.4699020385742188, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8726189136505127, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8906700611114502, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4798359870910645, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.989098072052002, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.403836250305176, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8913509845733643, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9107720851898193, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5199449062347412, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0569450855255127, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.504199981689453, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9775967597961426, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9095208644866943, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5191779136657715, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0097432136535645, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.5161778926849365, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9575629234313965, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9255928993225098, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5292718410491943, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.050849199295044, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.441739082336426, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.972904920578003, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9156439304351807, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4931449890136719, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.056525707244873, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.48329496383667, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.995129108428955, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8978757858276367, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4458909034729004, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9880452156066895, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.3763699531555176, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9077489376068115, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9082009792327881, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4623610973358154, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.010460138320923, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.403136968612671, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8925201892852783, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9123556613922119, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4549319744110107, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2019, "n": 12869, "trees": 200, "seconds": 1.9789130687713623, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.4338009357452393, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8957748413085938, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8963937759399414, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.457468032836914, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.019517183303833, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.486311197280884, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.8868348598480225, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9254930019378662, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.519676923751831, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0412230491638184, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.555351972579956, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.950779914855957, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.9341897964477539, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.5270938873291016, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0610828399658203, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.459216356277466, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9758222103118896, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 18, "blocks": ["B2", "B5"], "year": 2017, "n": 4267, "trees": 200, "seconds": 0.8962500095367432, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 18, "blocks": ["B2", "B5"], "year": 2018, "n": 8551, "trees": 200, "seconds": 1.4587681293487549, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 18, "blocks": ["B2", "B5"], "year": 2019, "n": 12869, "trees": 200, "seconds": 2.0104658603668213, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 18, "blocks": ["B2", "B5"], "year": 2020, "n": 17153, "trees": 200, "seconds": 2.4042179584503174, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 1, "kind": "weighted", "mask": 18, "blocks": ["B2", "B5"], "year": 2021, "n": 21403, "trees": 200, "seconds": 2.9373879432678223, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 0, "blocks": [], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.3859899044036865, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 0, "blocks": [], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.368379831314087, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 0, "blocks": [], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.2629449367523193, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 0, "blocks": [], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.098330736160278, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 0, "blocks": [], "year": 2021, "n": 21335, "trees": 200, "seconds": 4.899208068847656, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4249427318572998, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.385309934616089, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.279181957244873, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.104326248168945, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2021, "n": 21335, "trees": 200, "seconds": 4.970319032669067, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.460352897644043, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.429823875427246, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3447039127349854, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.297072887420654, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.094325065612793, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4382338523864746, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.4508237838745117, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3303232192993164, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.118801116943359, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2021, "n": 21335, "trees": 200, "seconds": 4.992665767669678, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4435970783233643, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.437925100326538, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.286756753921509, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.215795993804932, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.071428060531616, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4458940029144287, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.4998128414154053, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3553109169006348, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.17954683303833, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.033904790878296, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4089181423187256, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.420362949371338, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.34687876701355, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.128336191177368, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.048543930053711, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4697279930114746, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.456399917602539, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.4105398654937744, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.2604758739471436, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.072880983352661, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.475036859512329, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.4966001510620117, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3925998210906982, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.379487037658691, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.1266491413116455, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4596049785614014, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.483989715576172, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.429816246032715, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.278987169265747, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.157976865768433, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4932119846343994, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.515937089920044, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3852272033691406, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.390712022781372, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.178133964538574, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5021660327911377, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.4869680404663086, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.430669069290161, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.345149993896484, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.17962121963501, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4901158809661865, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.483553886413574, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.3838682174682617, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.359736919403076, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.1486921310424805, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5024960041046143, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.510969877243042, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.5206692218780518, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.334306001663208, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.162699937820435, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.477086067199707, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.502420425415039, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.4851410388946533, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.450953006744385, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.1626811027526855, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5041310787200928, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.5325980186462402, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.515949010848999, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.363924980163574, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.205883741378784, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4819717407226562, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.555267095565796, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.371572971343994, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.300879001617432, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 17, "blocks": ["B1", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.409390926361084, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5249080657958984, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.6413779258728027, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.583681106567383, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.554673910140991, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 20, "blocks": ["B3", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.406563997268677, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5021929740905762, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.582737922668457, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.484912157058716, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.414466142654419, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 24, "blocks": ["B4", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.263045787811279, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.4898979663848877, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.579111099243164, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.4687888622283936, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.355614900588989, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.208298921585083, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5026960372924805, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.5775790214538574, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.4846019744873047, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.380326271057129, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.2647788524627686, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 21, "blocks": ["B1", "B3", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5113890171051025, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 21, "blocks": ["B1", "B3", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.615586996078491, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 21, "blocks": ["B1", "B3", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.528455972671509, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 21, "blocks": ["B1", "B3", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.43932318687439, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 21, "blocks": ["B1", "B3", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.468613147735596, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 25, "blocks": ["B1", "B4", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.556555986404419, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 25, "blocks": ["B1", "B4", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.6914000511169434, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 25, "blocks": ["B1", "B4", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.589075803756714, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 25, "blocks": ["B1", "B4", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.640667915344238, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 25, "blocks": ["B1", "B4", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.4997029304504395, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 49, "blocks": ["B1", "B5", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5639150142669678, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 49, "blocks": ["B1", "B5", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.6857640743255615, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 49, "blocks": ["B1", "B5", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.590460777282715, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 49, "blocks": ["B1", "B5", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.5882720947265625, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "direct", "mask": 49, "blocks": ["B1", "B5", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.457431077957153, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5434460639953613, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.6539669036865234, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.6874589920043945, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.6851279735565186, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.518974781036377, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2017, "n": 20995, "trees": 200, "seconds": 6.084630966186523, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2018, "n": 42415, "trees": 200, "seconds": 11.259827136993408, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2019, "n": 64005, "trees": 200, "seconds": 16.19895076751709, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2020, "n": 85425, "trees": 200, "seconds": 20.93462896347046, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2021, "n": 106675, "trees": 200, "seconds": 25.534492254257202, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 34, "blocks": ["B2", "B6"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.519801139831543, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 34, "blocks": ["B2", "B6"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.554211139678955, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 34, "blocks": ["B2", "B6"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.532600164413452, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 34, "blocks": ["B2", "B6"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.440954208374023, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 34, "blocks": ["B2", "B6"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.288231134414673, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 34, "blocks": ["B2", "B6"], "year": 2017, "n": 20995, "trees": 200, "seconds": 5.831270933151245, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 34, "blocks": ["B2", "B6"], "year": 2018, "n": 42415, "trees": 200, "seconds": 10.888216018676758, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 34, "blocks": ["B2", "B6"], "year": 2019, "n": 64005, "trees": 200, "seconds": 15.645132064819336, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 34, "blocks": ["B2", "B6"], "year": 2020, "n": 85425, "trees": 200, "seconds": 20.44106912612915, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 34, "blocks": ["B2", "B6"], "year": 2021, "n": 106675, "trees": 200, "seconds": 24.750707864761353, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 16, "blocks": ["B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.501081943511963, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 16, "blocks": ["B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.5819132328033447, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 16, "blocks": ["B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.4609689712524414, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 16, "blocks": ["B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.346852779388428, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 16, "blocks": ["B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.215893030166626, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 16, "blocks": ["B5"], "year": 2017, "n": 20995, "trees": 200, "seconds": 5.749551773071289, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 16, "blocks": ["B5"], "year": 2018, "n": 42415, "trees": 200, "seconds": 11.059247970581055, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 16, "blocks": ["B5"], "year": 2019, "n": 64005, "trees": 200, "seconds": 16.51217007637024, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 16, "blocks": ["B5"], "year": 2020, "n": 85425, "trees": 200, "seconds": 21.986631870269775, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 16, "blocks": ["B5"], "year": 2021, "n": 106675, "trees": 200, "seconds": 26.321312189102173, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 17, "blocks": ["B1", "B5"], "year": 2017, "n": 4199, "trees": 200, "seconds": 1.5448379516601562, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 17, "blocks": ["B1", "B5"], "year": 2018, "n": 8483, "trees": 200, "seconds": 2.6261849403381348, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 17, "blocks": ["B1", "B5"], "year": 2019, "n": 12801, "trees": 200, "seconds": 3.5075981616973877, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 17, "blocks": ["B1", "B5"], "year": 2020, "n": 17085, "trees": 200, "seconds": 4.456286191940308, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "weighted", "mask": 17, "blocks": ["B1", "B5"], "year": 2021, "n": 21335, "trees": 200, "seconds": 5.367079019546509, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 17, "blocks": ["B1", "B5"], "year": 2017, "n": 20995, "trees": 200, "seconds": 5.894001007080078, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 17, "blocks": ["B1", "B5"], "year": 2018, "n": 42415, "trees": 200, "seconds": 11.328549146652222, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 17, "blocks": ["B1", "B5"], "year": 2019, "n": 64005, "trees": 200, "seconds": 16.170820236206055, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 17, "blocks": ["B1", "B5"], "year": 2020, "n": 85425, "trees": 200, "seconds": 21.05668568611145, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 5, "kind": "daily", "mask": 17, "blocks": ["B1", "B5"], "year": 2021, "n": 106675, "trees": 200, "seconds": 25.683529376983643, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 0, "blocks": [], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.06575989723205566, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 0, "blocks": [], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.08799290657043457, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 0, "blocks": [], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.10573005676269531, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 0, "blocks": [], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.12179994583129883, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 0, "blocks": [], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.1479511260986328, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07484197616577148, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.09968113899230957, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.12123489379882812, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.13720083236694336, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 1, "blocks": ["B1"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.18050527572631836, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.08930301666259766, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.13464808464050293, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.16750431060791016, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.20031380653381348, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 2, "blocks": ["B2"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.21732091903686523, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07909202575683594, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1020650863647461, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.12964296340942383, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.16287779808044434, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 4, "blocks": ["B3"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.18974089622497559, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07695198059082031, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1030569076538086, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.1260390281677246, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.14725589752197266, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 8, "blocks": ["B4"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.16935276985168457, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07164788246154785, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10425281524658203, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.12871909141540527, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.1528310775756836, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 16, "blocks": ["B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.17663812637329102, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.0654449462890625, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.08880305290222168, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.10952281951904297, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.1294231414794922, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 32, "blocks": ["B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.15964293479919434, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09593009948730469, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14300799369812012, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.17900800704956055, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.20217275619506836, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 3, "blocks": ["B1", "B2"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2480907440185547, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09734129905700684, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14267206192016602, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.1780240535736084, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24227213859558105, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 6, "blocks": ["B2", "B3"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2463679313659668, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.1029961109161377, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.15110111236572266, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.17524409294128418, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.20746922492980957, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 10, "blocks": ["B2", "B4"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.24531912803649902, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09955620765686035, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14440298080444336, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.17865514755249023, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.20427918434143066, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 18, "blocks": ["B2", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2507181167602539, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.0895233154296875, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.13502883911132812, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.16440701484680176, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.193098783493042, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 34, "blocks": ["B2", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.21943187713623047, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09406900405883789, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14400482177734375, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18157601356506348, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.2176656723022461, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2503180503845215, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09906220436096191, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14350390434265137, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.20276403427124023, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.2307281494140625, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 38, "blocks": ["B2", "B3", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.26924896240234375, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10361504554748535, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.15010476112365723, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18751096725463867, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24403095245361328, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 42, "blocks": ["B2", "B4", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2553849220275879, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.0977773666381836, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14386320114135742, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18908381462097168, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.23261499404907227, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.24814796447753906, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 33, "blocks": ["B1", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07462811470031738, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 33, "blocks": ["B1", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10506582260131836, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 33, "blocks": ["B1", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.12939786911010742, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 33, "blocks": ["B1", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.15158581733703613, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 33, "blocks": ["B1", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.1826479434967041, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 36, "blocks": ["B3", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.0801079273223877, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 36, "blocks": ["B3", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10263323783874512, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 36, "blocks": ["B3", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.13875508308410645, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 36, "blocks": ["B3", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.16585016250610352, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 36, "blocks": ["B3", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.1814589500427246, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 40, "blocks": ["B4", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07582807540893555, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 40, "blocks": ["B4", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10208892822265625, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 40, "blocks": ["B4", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.1349501609802246, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 40, "blocks": ["B4", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.1562340259552002, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 40, "blocks": ["B4", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.18674778938293457, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07163596153259277, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10442900657653809, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.134415864944458, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.17277979850769043, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 48, "blocks": ["B5", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.19585204124450684, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 41, "blocks": ["B1", "B4", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.08570432662963867, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 41, "blocks": ["B1", "B4", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.11586689949035645, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 41, "blocks": ["B1", "B4", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.14345288276672363, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 41, "blocks": ["B1", "B4", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.16637325286865234, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 41, "blocks": ["B1", "B4", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.22002816200256348, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 44, "blocks": ["B3", "B4", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.08519291877746582, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 44, "blocks": ["B3", "B4", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.12023138999938965, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 44, "blocks": ["B3", "B4", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.15517520904541016, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 44, "blocks": ["B3", "B4", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.18865585327148438, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 44, "blocks": ["B3", "B4", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.215623140335083, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 56, "blocks": ["B4", "B5", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.0841209888458252, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 56, "blocks": ["B4", "B5", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1190190315246582, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 56, "blocks": ["B4", "B5", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.15271711349487305, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 56, "blocks": ["B4", "B5", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.18342304229736328, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 56, "blocks": ["B4", "B5", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2219221591949463, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10512399673461914, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1495192050933838, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.19382500648498535, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24426794052124023, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2530522346496582, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10798192024230957, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1622312068939209, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18983983993530273, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24307918548583984, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2653219699859619, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10976886749267578, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.15833783149719238, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18856024742126465, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24413514137268066, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 26, "blocks": ["B2", "B4", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2972590923309326, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 7, "blocks": ["B1", "B2", "B3"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10464596748352051, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 7, "blocks": ["B1", "B2", "B3"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.15633583068847656, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 7, "blocks": ["B1", "B2", "B3"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18794870376586914, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 7, "blocks": ["B1", "B2", "B3"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24596881866455078, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 7, "blocks": ["B1", "B2", "B3"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2910127639770508, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 11, "blocks": ["B1", "B2", "B4"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.11208891868591309, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 11, "blocks": ["B1", "B2", "B4"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.15482306480407715, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 11, "blocks": ["B1", "B2", "B4"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.19367218017578125, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 11, "blocks": ["B1", "B2", "B4"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.22861790657043457, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "direct", "mask": 11, "blocks": ["B1", "B2", "B4"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2709980010986328, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09685873985290527, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1450338363647461, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.18233275413513184, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.21826386451721191, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.25708580017089844, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2017, "n": 86020, "trees": 200, "seconds": 1.7107329368591309, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2018, "n": 180268, "trees": 200, "seconds": 3.235252857208252, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2019, "n": 275264, "trees": 200, "seconds": 4.75572395324707, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2020, "n": 369512, "trees": 200, "seconds": 6.327969789505005, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 35, "blocks": ["B1", "B2", "B6"], "year": 2021, "n": 463012, "trees": 200, "seconds": 8.055168867111206, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 40, "blocks": ["B4", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.07743191719055176, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 40, "blocks": ["B4", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.10486507415771484, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 40, "blocks": ["B4", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.13764572143554688, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 40, "blocks": ["B4", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.1579298973083496, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 40, "blocks": ["B4", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.18811964988708496, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 40, "blocks": ["B4", "B6"], "year": 2017, "n": 86020, "trees": 200, "seconds": 1.4535250663757324, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 40, "blocks": ["B4", "B6"], "year": 2018, "n": 180268, "trees": 200, "seconds": 2.663867950439453, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 40, "blocks": ["B4", "B6"], "year": 2019, "n": 275264, "trees": 200, "seconds": 4.1145830154418945, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 40, "blocks": ["B4", "B6"], "year": 2020, "n": 369512, "trees": 200, "seconds": 5.0346763134002686, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 40, "blocks": ["B4", "B6"], "year": 2021, "n": 463012, "trees": 200, "seconds": 6.432366847991943, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10997605323791504, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.1665658950805664, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.19076085090637207, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.2450251579284668, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.26991701126098633, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2017, "n": 86020, "trees": 200, "seconds": 1.8472039699554443, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2018, "n": 180268, "trees": 200, "seconds": 3.703882932662964, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2019, "n": 275264, "trees": 200, "seconds": 5.016178846359253, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2020, "n": 369512, "trees": 200, "seconds": 6.914459943771362, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 22, "blocks": ["B2", "B3", "B5"], "year": 2021, "n": 463012, "trees": 200, "seconds": 8.459982872009277, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.10511994361877441, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.16063880920410156, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.19814205169677734, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.24611806869506836, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2554800510406494, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2017, "n": 86020, "trees": 200, "seconds": 1.9361050128936768, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2018, "n": 180268, "trees": 200, "seconds": 3.655205249786377, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2019, "n": 275264, "trees": 200, "seconds": 5.258141279220581, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2020, "n": 369512, "trees": 200, "seconds": 6.778275012969971, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 19, "blocks": ["B1", "B2", "B5"], "year": 2021, "n": 463012, "trees": 200, "seconds": 8.429298877716064, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2017, "n": 3910, "trees": 200, "seconds": 0.09830188751220703, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2018, "n": 8194, "trees": 200, "seconds": 0.14516592025756836, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2019, "n": 12512, "trees": 200, "seconds": 0.19160199165344238, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2020, "n": 16796, "trees": 200, "seconds": 0.23720693588256836, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "weighted", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2021, "n": 21046, "trees": 200, "seconds": 0.2529280185699463, "max_target_end": "2020-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2017, "n": 86020, "trees": 200, "seconds": 1.8026762008666992, "max_target_end": "2016-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2018, "n": 180268, "trees": 200, "seconds": 3.284804105758667, "max_target_end": "2017-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2019, "n": 275264, "trees": 200, "seconds": 4.7759599685668945, "max_target_end": "2018-12-29 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2020, "n": 369512, "trees": 200, "seconds": 6.1456708908081055, "max_target_end": "2019-12-30 00:00:00"}
+{"h": 22, "kind": "daily", "mask": 50, "blocks": ["B2", "B5", "B6"], "year": 2021, "n": 463012, "trees": 200, "seconds": 7.757138013839722, "max_target_end": "2020-12-30 00:00:00"}

@@ -1,0 +1,22 @@
+{
+  "issue": "RVI stress aggregate initially included initialization2016; fixed to2017–2021.",
+  "new_fits": 0,
+  "eligibility_unchanged": true,
+  "stress_periods": [
+    {
+      "h": 1,
+      "stress_RVI_rows": 5967,
+      "stress_2020_rows": 1394
+    },
+    {
+      "h": 5,
+      "stress_RVI_rows": 5899,
+      "stress_2020_rows": 1394
+    },
+    {
+      "h": 22,
+      "stress_RVI_rows": 5610,
+      "stress_2020_rows": 1394
+    }
+  ]
+}

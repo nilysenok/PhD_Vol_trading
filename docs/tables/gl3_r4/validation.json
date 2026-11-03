@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "independent_metric_checks": 392,
+  "annual_model_boundaries_checked": 510,
+  "mutations": 240,
+  "score_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "stress_periods": [
+    {
+      "h": 1,
+      "stress_RVI_rows": 5967,
+      "stress_2020_rows": 1394
+    },
+    {
+      "h": 5,
+      "stress_RVI_rows": 5899,
+      "stress_2020_rows": 1394
+    },
+    {
+      "h": 22,
+      "stress_RVI_rows": 5610,
+      "stress_2020_rows": 1394
+    }
+  ],
+  "K8_daily_mean_matches_target": true,
+  "LOYO_choice_excludes_scored_year": true,
+  "control_read": false,
+  "stress_RVI_fix": "Initialization2016 excluded; candidate2016 forecasts exactly equal incumbent; all eligibility outcomes unchanged.",
+  "code_sha256": "c04c5ad6fbabc37f448fc9f715235c4c56ea213d84920f2f98dc487eb33c6569"
+}

@@ -1,0 +1,8 @@
+{
+  "issue": "Regime state absent from past252 window: initial optimizer attempted empty-state QLIKE; computation stopped before any horizon nomination. Fixed neutral w=.5 for absent state and exact endpoint comparison0/1.",
+  "annual_ML_fits_before_stop": 110,
+  "prestop_successful_meta_fits_not_saved": 2,
+  "prestop_failed_meta_fits": 1,
+  "new_candidate_variants": 0,
+  "resume": "Completed ML caches revalidated against saved models and reused; original training log preserved."
+}

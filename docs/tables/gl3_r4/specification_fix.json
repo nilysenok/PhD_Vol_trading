@@ -1,0 +1,7 @@
+{
+  "issue": "B3 rate change is already in h1/h5 inputs but absent from h22 HAR inputs. Correct missing requested feature on h22 only, not a new candidate class.",
+  "original_annual_fits": 465,
+  "original_closed": true,
+  "archive": "docs/tables/gl3_r4/before_h22_rate_fix",
+  "original_models_preserved": true
+}
