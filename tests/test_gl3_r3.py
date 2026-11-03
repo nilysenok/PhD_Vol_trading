@@ -70,6 +70,16 @@ def test_k2_fit_ignores_evaluation_year_targets(monkeypatch, tmp_path):
     np.testing.assert_array_equal(p.K2_QLIKE_LGBM, q.K2_QLIKE_LGBM)
 
 
+def test_factor_reader_skips_future_numeric_values(monkeypatch, tmp_path):
+    import gl3_r3_dev as dev
+    monkeypatch.setattr(dev, 'ROOT', tmp_path)
+    p = tmp_path/'factors.csv'
+    p.write_text('seed,step,Fv,Ft\n42,1,1.1,IGNORE\n42,7,DO_NOT_DECODE,IGNORE\n43,1,IGNORE,IGNORE\n42,6,1.2,IGNORE\n')
+    d = dev.read_factors_dev(p)
+    assert d.step.tolist() == [1, 6]
+    assert d.Fv.tolist() == [1.1, 1.2]
+
+
 def test_hac_scalar_matches_existing_dm_and_gw():
     x = np.random.default_rng(42).normal(0.1, 0.5, 500)
     assert abs(hac_cov(x, 4)[0, 0]/len(x)-nw_var(x, 4)) < 1e-15

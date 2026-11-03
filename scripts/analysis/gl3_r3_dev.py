@@ -69,6 +69,20 @@ def feature_frame():
     return a, cols
 
 
+def read_factors_dev(path):
+    # Inspect only identifiers first, then skip control rows before decoding Fv.
+    meta = pd.read_csv(path, usecols=['seed', 'step'])
+    keep = set(meta.index[(meta.seed == 42) & (meta.step <= 6)])
+    factors = pd.read_csv(path, usecols=['seed', 'step', 'Fv'],
+                          skiprows=lambda i: i > 0 and i-1 not in keep,
+                          dtype={'Fv': float})
+    assert factors.step.between(1, 6).all() and factors.seed.eq(42).all()
+    READS.append(dict(path=str(Path(path).relative_to(ROOT)), n=len(factors), columns=list(factors),
+                      max_val_year=int(factors.step.max()+2015),
+                      dev_values_sha256=hashlib.sha256(pd.util.hash_pandas_object(factors, index=False).values.tobytes()).hexdigest()))
+    return factors
+
+
 def load_h(a, h):
     filt = safe_filters(a, h)
     e = read_dev(REG / f'vyr/etalon_d0_s2emb_h{h}_val.parquet', filters=filt)
@@ -83,8 +97,7 @@ def load_h(a, h):
         assert np.allclose(d.rv_pred, d.har_corr, rtol=1e-12)
     else:
         p = REG / f'vyr/vyr1/factors_f{h}.csv'
-        factors = pd.read_csv(p)
-        factors = factors[(factors.seed == 42) & (factors.step <= 6)]
+        factors = read_factors_dev(p)
         d['raw'] = d.old_pred / d.step.map(factors.set_index('step').Fv)
     d = d.merge(a[['date', 'ticker', f'tend{h}']], on=['date', 'ticker'], validate='1:1')
     d = d[(d.rv_actual > 1e-12) & d[f'tend{h}'].notna()].copy()
