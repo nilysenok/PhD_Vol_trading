@@ -1,0 +1,30 @@
+{
+  "files": {
+    "scripts/analysis/gl3_r3_dev.py": "a51dbe29700e8423c81c8ffc5fe69f5c72159cc0f3415be1c1bc6082356bc06d",
+    "scripts/analysis/gl3_r3_stats.py": "993752e11ca3256e8bd32f18a9d36793ec05d7fb2f1289c578de13b7beb91c40",
+    "tests/test_gl3_r3.py": "0073c909a6a1a9f516058cd12f2ec8c1930d307dfbecb3a57a32c75b7406a786",
+    "docs/tables/gl3_r3/dev_candidates.csv": "162f766fbbdf934c6a3ae68148840f27d0afff1ee8c98bd8e14ae3fa514e10e0",
+    "docs/tables/gl3_r3/dev_factors.csv": "59e67e739e1353cdf00cb20f74b883549e7daddf55199deeb90322253f17da0e",
+    "docs/tables/gl3_r3/dev_loyo.csv": "968cdba66aaa15db8a034e7aa66bd3918760ff8dfb599ab44aa3a0cd053e0690",
+    "docs/tables/gl3_r3/dev_training.csv": "f539b56c88997d14707e2f601b6f4bef9ea55a08fc133090aa82f67c907aab02",
+    "data/regen/gl3_r3/dev/K2_h1_2017.txt": "ae6dbfb1cb6912862c7b53ff431183ab1bd4f7161cbdc7f93800a8c38affa560",
+    "data/regen/gl3_r3/dev/K2_h1_2018.txt": "03ee0b455406b2c5a6569b4e77fa55ef23d893b9eac26f7e2b4d628f537a3309",
+    "data/regen/gl3_r3/dev/K2_h1_2019.txt": "9480911696d30ec140034bb75b3bb433436be025ba52c0fd9fd1d4474974fc7a",
+    "data/regen/gl3_r3/dev/K2_h1_2020.txt": "37de441fb2deee9bbd941c1b325ad706afcf50533ab3610f8ad49e155af11848",
+    "data/regen/gl3_r3/dev/K2_h1_2021.txt": "64d4ba95354c1db190a612f6e06a3780d5aed2dcb380dcf6067967555a26e7b7",
+    "data/regen/gl3_r3/dev/K2_h22_2017.txt": "651240922deab97b78827a091cb0bbc3d246b48fbd20ca15050f4a48690493b8",
+    "data/regen/gl3_r3/dev/K2_h22_2018.txt": "2fa0c88b2ebaf87b8e19398f910c44d7554b2e9dc14668bce521decdf81f3233",
+    "data/regen/gl3_r3/dev/K2_h22_2019.txt": "3714ada96179b03654c5cfc627d81fd7a3764e788812fd1bca262127139fa3ba",
+    "data/regen/gl3_r3/dev/K2_h22_2020.txt": "07b48e52ce5fdb470965d122d1d6228cfb6487766d81f7a74ee872c22437600d",
+    "data/regen/gl3_r3/dev/K2_h22_2021.txt": "addccf513c013df74b7d1383c709f5e48fbc59806f536865d4a1db66af405cfd",
+    "data/regen/gl3_r3/dev/K2_h5_2017.txt": "888e05c99a4f32c7d7155242ec610525709dda74197a14d6859f950584013e67",
+    "data/regen/gl3_r3/dev/K2_h5_2018.txt": "6757ef3aca7558a76ad03588df13b0b927861354d6fb66d076d3314c9485c623",
+    "data/regen/gl3_r3/dev/K2_h5_2019.txt": "f1e417fd2044e52f595fa18521585e12612b49553ec33420c481a7e3a05d0f6d",
+    "data/regen/gl3_r3/dev/K2_h5_2020.txt": "eb350ff7418339d273136a80c581264fc0561572e15ad1fdc4fc3badff4c5492",
+    "data/regen/gl3_r3/dev/K2_h5_2021.txt": "15ff9c8cd831ede77f5dfd5831e70aaa77022a21a98c7136b76b3699a46ff154",
+    "data/regen/gl3_r3/dev/predictions_h1.parquet": "6bc04bfb996ffc5d21a249bc81a2cc63f99bae460a2ca00e4179d23772a3f37f",
+    "data/regen/gl3_r3/dev/predictions_h22.parquet": "92cbca7fd9a59f2b938de909ed17956985f9b6f7217da88ac7dbe4ab4e548834",
+    "data/regen/gl3_r3/dev/predictions_h5.parquet": "3eb3822fc5c36bce83cea360ae32b09b488e6335f9da428da29dd05920f38707",
+    "docs/tables/gl3_r3/dev_manifest.json": "9a3091bbddf1a4bfb1c18dbe710a3f0abb7f53389b8b1c902a4942603a6f8a14"
+  }
+}
