@@ -81,6 +81,84 @@
   "rows": 7,
   "spec_sha256": "537af12d0288b9f19ae691d14089226f93e9eab7edef87854b12795f7eebdd11"
  },
+ "S.B10.eval": {
+  "a_b10": "1",
+  "amended": {
+   "at": "12.11.2026 17:55:24",
+   "reason": "S_B10_VERIFY дефекты 2–3: COMP переписан после ключа; оговорка к COMP (Ж-261)",
+   "tables": [
+    "S_B10_DEC.csv"
+   ]
+  },
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "b10_eval.py": "686ea774e1c27b67113a60caefaada1f5225bbde01ec48cec777a4ad02b006e8",
+   "b10_eval_cfg.py": "129e2c4166aba2f3d4fb58eb1bda8c0430e43fc668baf29053b5231263439325",
+   "b10_eval_chk.py": "a866278b2cef31a22fc5dafbd238c648d46352a75bb3f2690bdc2fa5c64d5147",
+   "b10_eval_gd.py": "17dd183ea8669f5de422da16681740c694b5bfd32b03ebcfeb0bda6435dada64",
+   "b10_eval_par.py": "9a98c4f3168f4b4d2d4b0a1ef40a8c0eacd06ef21f871cc4d7460b650b20eeb0",
+   "b10_eval_tab.py": "fec9ba11d8c56418f6905a83cdf8a1baac36bef13b2517d9fb5cdea3b893b4ac"
+  },
+  "decision": "4",
+  "h_b10": false,
+  "inputs": {
+   "data/regen/harj_struct/B10/b10.parquet": "9627a3b0fa4a6076a1543c516bd92ae9170aa4985534c52d105816f866a7a1eb",
+   "data/regen/harj_struct/B10/b10c.parquet": "b2066101c7d6c976b9c18f18f23d081b14eeb3547bfdd17a5b453c69bb21daa0",
+   "data/regen/harj_struct/B10/b10f.parquet": "4bd71331c6f4ccb3304348b015cb3a42a081b0103d5cdc323b64ed2d35ac309c",
+   "data/regen/harj_struct/B10/b10p.parquet": "4da6a7dbe47f8ed8485d736a086d95142aaa1e573d61f94f832b0206219296c2",
+   "data/regen/harj_struct/B10/b10s.parquet": "469854955481c4a62df5df32fb5e279eb819dcd27f09f625ba7222e26e9a333a",
+   "data/regen/harj_struct/B10/restarts.parquet": "36ed65eca38d77de189c278b6d11ecf9d2b8a71419a28d9f35c0f78adee82ec5",
+   "data/regen/harj_struct/L/rl1.parquet": "28bddc1668d50f6c0b9bef977924f83c819591b9b9fa89781b9852b37f2a9bf3",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/cdf.parquet": "da11d58bbd9151c973f6af2587be61f8d03f522c0a1a1cbb3a77e3b15135dd66",
+   "data/regen/harj_struct/RD/ckf.parquet": "a980d86d8edd71d3195d5dbcc2b24ed1b351dc3088c1fc3090b084d8bd6d0d4c",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/Z/rckz.parquet": "e8284586b668126e2cf1babe7740fbbbe9ca17535212438ace110a2f5538c670",
+   "data/regen/harj_x1/W5/w5g.parquet": "0ae40e1bcc7691e1ea580ec52224a7f4736c629594505a8bafbd29ba80fca8fe",
+   "docs/otchety/harj_struct/GATES_B10.md": "4f0f18b049f2ba2ffb7fcccf04f326d3322acbd5d80d768c17b181e034d5145c",
+   "docs/otchety/harj_struct/S_B10_COMP.csv": "f4ed566d841173c56608f9f9b73b3145314d71208713b876a7a459937ae2fe75",
+   "docs/otchety/harj_struct/S_B10_NULL.csv": "25e7ba9166dfc708aa6f9734f96dc1ef1f48c6047d171b4974bec5c8a2a3d9c8",
+   "docs/otchety/harj_struct/S_B10_SPEC.md": "c1a41509c8105ae99a6fe510f9ee79aab4c9229189b52578854c8dc3ae171b7f"
+  },
+  "ktrim": 22,
+  "lag_main": 8,
+  "m_family": 10,
+  "n": 2198,
+  "n_holm": 863,
+  "n_holm_wide": 3431,
+  "outputs": {
+   "S_B10_CONC.csv": "e0e662e22d94882bb24c7972a904efba6dae1227f3023ab10472af585aa226ed",
+   "S_B10_DEC.csv": "8fa2b93ae28982a4021c9807311c6171c4edacc68180df8f1cc7de999a440743",
+   "S_B10_GUARD.csv": "4e73d34e93bdfc8f3d7a4c32b2c7b9a901c13910f697f7680896fab6ebce725a",
+   "S_B10_MCS.csv": "6331e2ae354876a3c8c4e42a5f6fe85a75bd91867fe701a2e05ccfe46d3880ca",
+   "S_B10_PARAMS.csv": "814f81f20e4118a3e10e3ba69bdb4f473778c2a6ef72e1851ad5247d0f77c895",
+   "S_B10_POWER.csv": "699c1c3f4969214ad529b4a2f36b22b42766d636762b9f38f1802b85e96de1b8",
+   "S_B10_SEL.csv": "e922efdcfb29ff22873ac1c640b5e4af055fbdae8997fb3aa1ba5e608ec1881d",
+   "S_B10_SPA.csv": "68fef7bfaf72554d33b7098f9baf5f39e99eaa8d72f52889def78a527e918688",
+   "S_B10_STATS.csv": "2472140bc6acf2a65eef7757d80227eaa7dc5061a237eed58fcaddaa4fecb58a",
+   "S_B10_TABLE.csv": "fc7e6fa0af9d38401feed9c6f73b350649b34c5237d4abcc2180a5dbd307a605",
+   "S_B10_YEARS.csv": "1e2e68b681286463ee533ec3c74263f8fe096c8f47894976ad042faf41feb3f9"
+  },
+  "thr": {
+   "У1-S": 0.415,
+   "У2-S": 0.5,
+   "У3-S": 1.0
+  },
+  "written_at": "12.11.2026 17:10:08"
+ },
+ "S.B10.registered": {
+  "n": 863,
+  "n_base": 858,
+  "n_wide": 3431,
+  "n_wide_base": 3421,
+  "prior_bytes": 40668,
+  "prior_sha256": "ffdac1dca051bb4c4deb5020f39661c15e77d6163266b9d2af89c6a9b6f50721",
+  "registered_at": "12.11.2026 16:55:53",
+  "rows": 5,
+  "spec_sha256": "c1a41509c8105ae99a6fe510f9ee79aab4c9229189b52578854c8dc3ae171b7f"
+ },
  "S.C.eval": {
   "boot": 10000,
   "code": {
@@ -529,10 +607,11 @@
  "S.status": {
   "candidate": "S-RCK",
   "closed_stages": {
+   "S-B10": "коммит будет у дирижёра",
    "S-D": "e683432b",
    "S-L": "10d4afc5",
    "S-R": "bd4d3a59",
-   "S-RCD": "коммит будет у дирижёра",
+   "S-RCD": "bb90933a",
    "S-Z": "604aa2ed"
   },
   "comparison": [
@@ -544,10 +623,13 @@
    "X1",
    "W5-G"
   ],
-  "n_program": 858,
-  "n_wide": 3421,
-  "next": "решение владельца после S-RCD",
-  "written_at": "12.11.2026 03:03:51"
+  "n_program": 863,
+  "n_wide": 3431,
+  "next": "решение владельца после Б10",
+  "tested_not_better": [
+   "S-B10 (B10-DEC 4: совместное обучение π и C не лучше S-RCK; M.G4 красный)"
+  ],
+  "written_at": "12.11.2026 18:23:47"
  },
  "W1": {
   "configurations": 0,
