@@ -526,6 +526,105 @@
   "rows": 3,
   "spec_sha256": "2d8e4110be819a26239e0cb6a8a4a21faa74686d210b2b1023c13dfee74922ec"
  },
+ "S.T.C0": {
+  "a_bar": 0.0032581583522116172,
+  "a_hi90": 0.005286962136273352,
+  "a_lo90": 0.001245428215726857,
+  "c0": true,
+  "c0a": true,
+  "c0b": true,
+  "corr_q_cshare": 0.09353468842228964,
+  "corr_q_qp": 0.13779610368441414,
+  "csv_sha256": "75e302afd55313a2b7f0d57454ed29c267afa23ae0ecb465d3838256a88b5d20",
+  "labels_sha256": "970056ceb7598e649acb1aa411dd631d3c03f097e92572966b9ff3f6ade95bf2",
+  "n_S0": 754,
+  "spec_sha256": "48373660ce40d8687c8559805fb781cf51c5564b385895bdb253031cb6ac2c9e",
+  "written_at": "12.11.2026 22:07:42"
+ },
+ "S.T.eval": {
+  "amended": {
+   "at": "12.11.2026 22:19:28",
+   "paths": [
+    "docs/otchety/harj_struct/S_TL_TABLE.csv",
+    "docs/otchety/harj_struct/S_TL_STATS.csv",
+    "docs/otchety/harj_struct/S_TL_GUARD.csv",
+    "docs/otchety/harj_struct/S_TL_CONC.csv",
+    "docs/otchety/harj_struct/S_TL_YEARS.csv",
+    "docs/otchety/harj_struct/S_TL_SPA.csv",
+    "docs/otchety/harj_struct/S_TL_MCS.csv",
+    "docs/otchety/harj_struct/S_TL_POWER.csv",
+    "docs/otchety/harj_struct/S_TL_PARAMS.csv",
+    "docs/otchety/harj_struct/S_TL_SEL.csv",
+    "docs/otchety/harj_struct/S_TL_DEC.csv"
+   ],
+   "reason": "переименование выходов S_T_* → S_TL_* из-за конфликта с Ж-256; числа не менялись"
+  },
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "t_eval.py": "456cb1543e014b10e5de69828c17287bdb6edcebff823281c83287ac26cdb30c",
+   "t_eval_cfg.py": "52d3485b77ca1f6dca87c365826ac5c2675dad708a916d1372242aff5f752970",
+   "t_eval_chk.py": "34d3aff3453bb13c06cc1114fc90e036902782f52dd96f4c15912e4b640bd503",
+   "t_eval_gd.py": "6a78570751de6fb6f959b246594d9c22b967335ad1241e95941f48ecbd2dc777",
+   "t_eval_par.py": "466d2726af8acfce2255e5e6bcaf15d1a95881675690805223178f79898eb08d",
+   "t_eval_tab.py": "5faf8d26b301fa58dc3f28bdbdcfaef1e3f06d71b256fb0e2dfde55120868d73"
+  },
+  "decision": "2",
+  "h_t1": true,
+  "h_t2": true,
+  "inputs": {
+   "data/regen/harj_struct/L/rl1.parquet": "28bddc1668d50f6c0b9bef977924f83c819591b9b9fa89781b9852b37f2a9bf3",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/T/feat_t.parquet": "af8733f4970e6c6d3e712f69dc5de5ddf8f54456897c215a9422b156bc20cc79",
+   "data/regen/harj_struct/T/rcdt.parquet": "d35459626a771008eb330d241f86dea2b3b7c02d94a1b983d2191dc5ebc068ad",
+   "data/regen/harj_struct/T/rckt.parquet": "b57d8fe97fc7ebd980a0a1e14fd6ef7e7e0b291d45aa0901a000724e673c6818",
+   "data/regen/harj_struct/T/rckt0.parquet": "2a7047ffc3aebd8fb72daaa4e292f27ce1f627562ff0a91c95ae51d0932ff479",
+   "data/regen/harj_struct/T/rcktp.parquet": "886979830902af01df5b6296c7b86cf8c706df7261ac29bd38f5d60fe3b9cf3c",
+   "data/regen/harj_struct/T/rckts.parquet": "2f752324d53740f5f1ebcefb520acead7beaf3c7a3cb204aa36c647c88727f69",
+   "data/regen/harj_struct/Z/rckz.parquet": "e8284586b668126e2cf1babe7740fbbbe9ca17535212438ace110a2f5538c670",
+   "data/regen/harj_x1/W5/w5g.parquet": "0ae40e1bcc7691e1ea580ec52224a7f4736c629594505a8bafbd29ba80fca8fe",
+   "docs/otchety/harj_struct/S_T_SPEC.md": "48373660ce40d8687c8559805fb781cf51c5564b385895bdb253031cb6ac2c9e"
+  },
+  "ktrim": 22,
+  "lag_main": 8,
+  "m_family": 7,
+  "n": 2198,
+  "n_holm": 868,
+  "n_holm_wide": 3441,
+  "outputs": {
+   "S_TL_CONC.csv": "b065bae577acf8336462467e5104a76769210898d5db5118575ae161551bccb7",
+   "S_TL_DEC.csv": "dd1521218afc9519c9e67c0d5f361d9b652ef3a033cf6ee4a6ea5a67421136d6",
+   "S_TL_GUARD.csv": "d00058b9462688a1087a7503214683ccd33c3fc1f6527c12d0304fca8536a5db",
+   "S_TL_MCS.csv": "665bd32a610ea23e38546c05940ca4e63cbb2212f19e93361202a75c33c11bfa",
+   "S_TL_PARAMS.csv": "49b02700aab1c0b5ba743af5ad5914b22aa0f59fabc6b951a9115af9f1cc02e5",
+   "S_TL_POWER.csv": "4a83733f3c96e6362da6655b70eec34dc53f821ae6978cf98a2ce875ed8159c3",
+   "S_TL_SEL.csv": "4dddc93eb213a17f8ef988047a01f60293347d3a71eed3f5c6f81db01bb234ac",
+   "S_TL_SPA.csv": "b1ad339d93a3f80175d617403c4603d775802ebffacba341d77e036aacd271c9",
+   "S_TL_STATS.csv": "19e4689d9565fd5d7029b6343f4a330cc2fd2d35d1bd623b141d9b7aa91eb653",
+   "S_TL_TABLE.csv": "7e7ee3dc9c0665d1f46bfb3acac2d07d46192f335233c8a7d6383fa944bda3d4",
+   "S_TL_YEARS.csv": "ac8e6c0489e626ded57c82e8ca0643e0acc7a2e7cd5a33d3727e90d87dbe30d5"
+  },
+  "thr": {
+   "У1-S": 0.415,
+   "У2-S": 0.5,
+   "У3-S": 1.0
+  },
+  "written_at": "12.11.2026 22:17:43"
+ },
+ "S.T.registered": {
+  "c0": true,
+  "n": 868,
+  "n_base": 863,
+  "n_wide": 3441,
+  "n_wide_base": 3431,
+  "prior_bytes": 42677,
+  "prior_sha256": "141df9e01d9f2ca85d4ba0549fd700e5548f66e6642334b13c3bb3368b930e77",
+  "registered_at": "12.11.2026 22:13:29",
+  "rows": 5,
+  "spec_sha256": "48373660ce40d8687c8559805fb781cf51c5564b385895bdb253031cb6ac2c9e"
+ },
  "S.Z.eval": {
   "amended": {
    "at": "12.11.2026 01:58:56",
@@ -607,11 +706,12 @@
  "S.status": {
   "candidate": "S-RCK",
   "closed_stages": {
-   "S-B10": "коммит будет у дирижёра",
+   "S-B10": "b6f57046",
    "S-D": "e683432b",
    "S-L": "10d4afc5",
    "S-R": "bd4d3a59",
    "S-RCD": "bb90933a",
+   "S-T (N1.6)": "коммит будет у дирижёра",
    "S-Z": "604aa2ed"
   },
   "comparison": [
@@ -623,13 +723,14 @@
    "X1",
    "W5-G"
   ],
-  "n_program": 863,
-  "n_wide": 3431,
-  "next": "решение владельца после Б10",
+  "n_program": 868,
+  "n_wide": 3441,
+  "next": "решение владельца: следующий кандидат NSR (умолчание — N1.5, затем N2.7, N3.4)",
   "tested_not_better": [
-   "S-B10 (B10-DEC 4: совместное обучение π и C не лучше S-RCK; M.G4 красный)"
+   "S-B10 (B10-DEC 4: совместное обучение π и C не лучше S-RCK; M.G4 красный)",
+   "S-RCKT (N1.6, Ж-262/263: T-DEC-2; Δ к S-RCK −0,0002 %, компонент практически не сдвигает прогноз; сдвиг 252 и константа не хуже; W.G6 (б) красный — диагностика)"
   ],
-  "written_at": "12.11.2026 18:23:47"
+  "written_at": "12.11.2026 22:51:36"
  },
  "W1": {
   "configurations": 0,
