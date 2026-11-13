@@ -1,0 +1,114 @@
+key,value,status
+A.cal.qlike_oracle,0.22597496475319423,справочно
+A.stress.qlike_oracle,0.3454701173188336,справочно
+S.null.umin,1.03,допуск
+S.null.IV.dq_pct,0.04034396167479881,допуск
+S.null.IVC.dq_pct,0.0,диагностика
+S.null.IVL.dq_pct,0.05246215800564656,диагностика
+S.null.IVP.dq_pct,0.03726451476250803,допуск
+S.null.IVnoA.dq_pct,-0.037062503322941066,диагностика
+S.null.IVl0.dq_pct,0.6058811526271318,диагностика
+S.null.IVfix.dq_pct,0.1810437479909487,диагностика
+S.null.IVmean.dq_pct,0.1367702535870972,диагностика
+S.null.IV.adm,0.505,диагностика
+S.null.IVL.adm,0.5033333333333333,диагностика
+S.null.IVP.adm,0.45,диагностика
+S.null.IVnoA.adm,0.3933333333333333,диагностика
+S.null.IVl0.adm,1.0,диагностика
+S.null.IVfix.adm,1.0,диагностика
+S.null.IVmean.adm,0.465,диагностика
+S.null.oracle_dq_pct,-0.2563009925960298,диагностика
+S.null.IV.guard,0.0,диагностика
+S.null.IV.dq_sd_rep,0.14215788829793471,диагностика
+S.strong.umin,0.6570677166059364,допуск
+A.strong.gap,0.0048433322391580325,справочно
+S.strong.IV.dq_pct,-1.0414607058434227,допуск
+S.strong.IVC.dq_pct,0.0,диагностика
+S.strong.IVL.dq_pct,-1.0408478784372797,диагностика
+S.strong.IVP.dq_pct,0.02243928029140807,допуск
+S.strong.IVnoA.dq_pct,-0.9790948165422292,диагностика
+S.strong.IVl0.dq_pct,-1.1194620755376783,диагностика
+S.strong.IVfix.dq_pct,-1.323611929243287,диагностика
+S.strong.IVmean.dq_pct,-1.3723888398616797,диагностика
+S.strong.IV.adm,0.8233333333333334,диагностика
+S.strong.IVL.adm,0.8133333333333334,диагностика
+S.strong.IVP.adm,0.4683333333333333,диагностика
+S.strong.IVnoA.adm,0.7350000000000001,диагностика
+S.strong.IVl0.adm,1.0,диагностика
+S.strong.IVfix.adm,1.0,диагностика
+S.strong.IVmean.adm,0.78,диагностика
+S.strong.IV.share,0.5391672472381086,допуск
+S.strong.IVC.share,0.0,диагностика
+S.strong.IVL.share,0.5388499847012234,диагностика
+S.strong.IVP.share,-0.011616880902794016,диагностика
+S.strong.IVnoA.share,0.5068802443128763,диагностика
+S.strong.IVl0.share,0.5795487839997814,диагностика
+S.strong.IVfix.share,0.6852377591372305,диагностика
+S.strong.IVmean.share,0.7104897081347684,диагностика
+S.strong.oracle_dq_pct,-1.9316097392382772,диагностика
+S.strong.IV.guard,0.0,диагностика
+S.strong.IV.dq_sd_rep,0.6610764328131307,диагностика
+S.strong.IV.param_relerr,0.6775744864848269,диагностика (б)
+S.strong.IV.cover90,0.09375,диагностика (б)
+S.strong.IV.n_param,8.0,диагностика (б)
+S.strong.IVl0.param_relerr,0.660647644715302,диагностика (б)
+S.strong.IVl0.cover90,0.78125,диагностика (б)
+S.strong.IVl0.n_param,8.0,диагностика (б)
+S.real.umin,0.8435338583029682,допуск
+A.real.gap,0.0011791045060128846,справочно
+S.real.IV.dq_pct,-0.22048726421877146,диагностика
+S.real.IVC.dq_pct,0.0,диагностика
+S.real.IVL.dq_pct,-0.21105027862127668,диагностика
+S.real.IVP.dq_pct,0.03033364941124877,диагностика
+S.real.IVnoA.dq_pct,-0.15230495129969482,диагностика
+S.real.IVl0.dq_pct,0.2787939893873299,диагностика
+S.real.IVfix.dq_pct,-0.10845409527360896,диагностика
+S.real.IVmean.dq_pct,-0.23309576314335648,диагностика
+S.real.IV.adm,0.6066666666666667,диагностика
+S.real.IVL.adm,0.6016666666666666,диагностика
+S.real.IVP.adm,0.46166666666666667,диагностика
+S.real.IVnoA.adm,0.51,диагностика
+S.real.IVl0.adm,1.0,диагностика
+S.real.IVfix.adm,1.0,диагностика
+S.real.IVmean.adm,0.6133333333333333,диагностика
+S.real.IV.share,0.38908548922012054,диагностика
+S.real.IVC.share,0.0,диагностика
+S.real.IVL.share,0.37243239965971275,диагностика
+S.real.IVP.share,-0.053528637415069975,диагностика
+S.real.IVnoA.share,0.2687667548375488,диагностика
+S.real.IVl0.share,-0.49197714950450744,диагностика
+S.real.IVfix.share,0.19138481701867446,диагностика
+S.real.IVmean.share,0.4113352277244539,диагностика
+S.real.oracle_dq_pct,-0.5666807689505824,диагностика
+S.real.IV.guard,0.0,диагностика
+S.real.IV.dq_sd_rep,0.16683205898220535,диагностика
+S.real.IV.param_relerr,0.727546899133899,диагностика (б)
+S.real.IV.cover90,0.4,диагностика (б)
+S.real.IV.n_param,5.0,диагностика (б)
+S.real.IVl0.param_relerr,1.3040895185659256,диагностика (б)
+S.real.IVl0.cover90,0.78125,диагностика (б)
+S.real.IVl0.n_param,8.0,диагностика (б)
+S.null_stress.umin,1.03,допуск
+S.null_stress.IV.dq_pct,0.1984517567586001,диагностика
+S.null_stress.IVC.dq_pct,0.0,диагностика
+S.null_stress.IVP.dq_pct,0.5935723811769188,диагностика
+S.null_stress.IV.adm,0.34500000000000003,диагностика
+S.null_stress.IVP.adm,0.4633333333333333,диагностика
+S.null_stress.oracle_dq_pct,-0.6105374698051687,диагностика
+S.null_stress.IV.guard,0.0,диагностика
+S.null_stress.IV.dq_sd_rep,0.7305191394354281,диагностика
+S.strong_stress.umin,0.6570677166059364,допуск
+S.strong_stress.IV.dq_pct,-0.21468970857583566,диагностика
+S.strong_stress.IVC.dq_pct,0.0,диагностика
+S.strong_stress.IVP.dq_pct,0.4067566088140529,диагностика
+S.strong_stress.IV.adm,0.6583333333333333,диагностика
+S.strong_stress.IVP.adm,0.46,диагностика
+S.strong_stress.IV.share,0.11977660377623593,диагностика
+S.strong_stress.IVC.share,0.0,диагностика
+S.strong_stress.IVP.share,-0.2269318147128449,диагностика
+S.strong_stress.oracle_dq_pct,-1.7924177327394784,диагностика
+S.strong_stress.IV.guard,0.0,диагностика
+S.strong_stress.IV.dq_sd_rep,1.3838116249412349,диагностика
+S.strong_stress.IV.param_relerr,0.6814780027796372,диагностика (б)
+S.strong_stress.IV.cover90,0.5714285714285714,диагностика (б)
+S.strong_stress.IV.n_param,7.0,диагностика (б)

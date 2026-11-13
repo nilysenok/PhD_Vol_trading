@@ -289,6 +289,94 @@
   "rows": 2,
   "spec_sha256": "7e84eb9368e553b5ddc1cece2637d8f2dd284c284a20ccc04e2184d426bcd3a0"
  },
+ "S.IV.SYN": {
+  "a": true,
+  "a_vals": {
+   "d_ivc": -1.0414607058434227,
+   "d_ivp": -1.0638999861348308,
+   "share": 0.5391672472381086
+  },
+  "admitted": true,
+  "csv_sha256": "2db01d6a4408072b8b6d4df33d1939ec697058d3d16ee28211764f8c76608eb7",
+  "null_min_pct": -0.15,
+  "reps": 8,
+  "share_min": 0.15,
+  "spec_sha256": "08da255f4359261f9a68614a0143685953cbc4d214c64aeb728309f1437a82a2",
+  "umin_real": 0.8435338583029682,
+  "umin_strong": 0.6570677166059364,
+  "v": true,
+  "v_vals": {
+   "d_ivc": 0.04034396167479881,
+   "d_ivp": 0.03726451476250803
+  },
+  "written_at": "13.11.2026 02:55:31"
+ },
+ "S.IV.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "iv_eval.py": "60d6ee5e00e76719efee13b41725b6fbb88a82244f8edfaf90bb0e00bee49b33",
+   "iv_eval_cfg.py": "2823a95664ebd34db0ec2710a8b5bdf223cb84994822c0b84fbddc280a3ab5b8",
+   "iv_eval_chk.py": "496007cbb297fbcc946137751d72c23c80edd9f3cfde39a3322c14de7d280dc1",
+   "iv_eval_gd.py": "13d5332651ec1e285de756af641531f0df8cce58d0d2e7de3432055de0a09ebf",
+   "iv_eval_par.py": "30f063fb90e7378fb72d5a7302a19d6ede0401d12c0ada9a6a2b7951e2e130da",
+   "iv_eval_tab.py": "4c4fbc0443f86a8355c7d178dd590a4ea1d867253efbe73d5ed627fe1ef61f0a"
+  },
+  "decision": "IV-DEC-5",
+  "h_iv1": false,
+  "h_iv2": false,
+  "h_iv3": true,
+  "inputs": {
+   "data/regen/harj_struct/IV/iv.parquet": "bc8662435e74d20eca878a51c55580b7b5d4484b55c8312e32c6697564e00d3c",
+   "data/regen/harj_struct/IV/ivc.parquet": "e3445ee03bda37dafa730c245582a6703032a0651228faa1d6061b762e547934",
+   "data/regen/harj_struct/IV/ivf.parquet": "c81681a007f94c1fed53776a95dffb028dc14bb895e66f21652dd1c9df319924",
+   "data/regen/harj_struct/IV/ivl.parquet": "2f2908014f03f0c22270c27b70a9995d6451184d6b20580b380729245d8077f0",
+   "data/regen/harj_struct/IV/ivp.parquet": "6ff06ef744123e39eccd0b17670812501fbd7ce1759c6e04a7a8c578bfc0ab49",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_x1/W5/w5g.parquet": "0ae40e1bcc7691e1ea580ec52224a7f4736c629594505a8bafbd29ba80fca8fe",
+   "docs/otchety/harj_struct/GATES_IV_EVAL.md": "3757fd95e748ad3024fa3b0c654ff4739b8ab52305b6443c361aaee16cbc5311",
+   "docs/otchety/harj_struct/S_IV_SPEC.md": "08da255f4359261f9a68614a0143685953cbc4d214c64aeb728309f1437a82a2",
+   "docs/otchety/harj_struct/S_IV_SYN.csv": "2db01d6a4408072b8b6d4df33d1939ec697058d3d16ee28211764f8c76608eb7"
+  },
+  "ktrim": 22,
+  "lag_main": 8,
+  "m_family": 10,
+  "n": 2198,
+  "n_holm": 873,
+  "n_holm_wide": 3451,
+  "outputs": {
+   "S_IV_DEC.csv": "324e73c679aca7d5ae063e47b4be391854806ccacc9652a05923bb4865c17981",
+   "S_IV_GUARD.csv": "da27d645e97f6133fdc6cdab8b0fb5006f8b3ab287d0609015894b45503406a1",
+   "S_IV_MCS.csv": "9824338bfde03112809ffd58919016f9ce73cf044ed1f4f205625bc7e3f9a5f1",
+   "S_IV_PARAMS.csv": "01b62088feffda2fb202970417824fa43e2dbacf7f0ec17168d25b659a030b6f",
+   "S_IV_POWER.csv": "23d6b4070b521d842b704025230eacbf8bb398ba0894aad53dbb48de1ca47c5a",
+   "S_IV_SEL.csv": "01b1f97bf47a25b79bfb9f7c195abf12a94d75e1f170dd0dd2661175e841bd11",
+   "S_IV_SPA.csv": "44ebd831887fe78c13135e1075cb24836aa7d9361a9d073d722a5863cb54f583",
+   "S_IV_STATS.csv": "9ec51e2f3e22ae28b81f54931ef90032e37e7d3df0c4e70fb7ed186a8e4c7f52",
+   "S_IV_TABLE.csv": "34241fbaca03e753756ba45f8668845a6fa001a00f35723f9eff0d6954a20710",
+   "S_IV_YEARS.csv": "429b8f6e373d83ddb70f54d8999965b8fda45f5a6f73513c95489e4746fa8208"
+  },
+  "thr": {
+   "У1-S": 0.415,
+   "У2-S": 0.5,
+   "У3-S": 1.0
+  },
+  "written_at": "13.11.2026 03:02:35"
+ },
+ "S.IV.registered": {
+  "n": 873,
+  "n_base": 868,
+  "n_wide": 3451,
+  "n_wide_base": 3441,
+  "prior_bytes": 44077,
+  "prior_sha256": "118cf94d0fdfa75d63e4180f9295e35449c084c3a00f22d4d27be25164c34686",
+  "registered_at": "13.11.2026 02:58:38",
+  "rows": 5,
+  "spec_sha256": "08da255f4359261f9a68614a0143685953cbc4d214c64aeb728309f1437a82a2",
+  "syn": true
+ },
  "S.L.eval": {
   "boot": 10000,
   "boot_block": 20,
@@ -708,10 +796,11 @@
   "closed_stages": {
    "S-B10": "b6f57046",
    "S-D": "e683432b",
+   "S-IV": "коммит будет у дирижёра",
    "S-L": "10d4afc5",
    "S-R": "bd4d3a59",
    "S-RCD": "bb90933a",
-   "S-T (N1.6)": "коммит будет у дирижёра",
+   "S-T (N1.6)": "f4f4f826",
    "S-Z": "604aa2ed"
   },
   "comparison": [
@@ -723,14 +812,22 @@
    "X1",
    "W5-G"
   ],
-  "n_program": 868,
-  "n_wide": 3441,
-  "next": "решение владельца: следующий кандидат NSR (умолчание — N1.5, затем N2.7, N3.4)",
+  "n_program": 873,
+  "n_wide": 3451,
+  "next": "решение владельца: следующий кандидат (NSR3_CANDIDATES.md: К2, К1, К3, К4; NSR2_HYPOTHESES.md: Г2, Г3)",
+  "screened_not_launched": [
+   "N1.5 — дубль (N15_AUDIT.md)",
+   "N2.7 — предварительное условие не выполнено (N27_AUDIT.md)",
+   "N3.4 — предварительное условие не выполнено (N34_AUDIT.md)",
+   "N3.6 — предварительное условие не выполнено, пилот не запускался; база переобучилась, 15 бумаг из 16 (N36_AUDIT.md)",
+   "Г1 — предварительное условие не выполнено, пилот не запускался; ограничение проверки — 503 спокойные пары (G1_AUDIT.md)"
+  ],
   "tested_not_better": [
    "S-B10 (B10-DEC 4: совместное обучение π и C не лучше S-RCK; M.G4 красный)",
-   "S-RCKT (N1.6, Ж-262/263: T-DEC-2; Δ к S-RCK −0,0002 %, компонент практически не сдвигает прогноз; сдвиг 252 и константа не хуже; W.G6 (б) красный — диагностика)"
+   "S-RCKT (N1.6, Ж-262/263: T-DEC-2; Δ к S-RCK −0,0002 %, компонент практически не сдвигает прогноз; сдвиг 252 и константа не хуже; W.G6 (б) красный — диагностика)",
+   "S-IV (Ж-266/267: IV-DEC-5; Δ к S-RCK +0,40 %, к постоянной калибровке +0,13 %; постоянная калибровка без m хуже S-RCK на 0,27 %)"
   ],
-  "written_at": "12.11.2026 22:51:36"
+  "written_at": "13.11.2026 03:29:53"
  },
  "W1": {
   "configurations": 0,
