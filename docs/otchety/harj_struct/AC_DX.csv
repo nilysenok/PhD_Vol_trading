@@ -1,11 +1,12 @@
 key,value,status
 input_sha256.docs/otchety/harj_struct/S_AL_SYN.csv,7a15597dd3b934f058d5d4cc27232594b4ab665e203e60fa9ec287cbbb0d5e4c,"диагностика (Ж-271), из сохранённых повторов AL"
-input_sha256.docs/otchety/harj_x1/CHECKPOINT.json,73d75b522a16f3863a5731238146284fffc21862a996f2c3f58a2ed978cd9a23,"диагностика (Ж-271), из сохранённых повторов AL"
+input_sha256.docs/otchety/harj_x1/CHECKPOINT.json#S.AL.SYN,d43b36af83599f81c41940fffb06dd19ba0fdd70a6304fc554bf29fa9089b48e,"диагностика (Ж-271), из сохранённых повторов AL"
 input_sha256.docs/otchety/harj_struct/S_AL_SPEC.md,67d4b8e6cf86be90ba9e73eae193d35a13109cd732646b8f41921ca6baf9b93c,"диагностика (Ж-271), из сохранённых повторов AL"
 input_sha256.docs/otchety/harj_struct/AL_AUDIT.md,8c79f5f085303cec48eabd5c3e663d2a51f05b191a134c197ef3e00f4d73a55d,"диагностика (Ж-271), из сохранённых повторов AL"
 input_sha256.docs/otchety/harj_struct/S_AL_SYN_VERIFY.md,c700e5b0e9e9905e20b306638590417dfded5dc9a5989bc6480487c85de0e844,"диагностика (Ж-271), из сохранённых повторов AL"
 input_sha256.docs/otchety/harj_struct/S_AL_REPORT.md,052e8e9de45b0c496852f288c442505788604f865a269d6813f023aba4dbbf5d,"диагностика (Ж-271), из сохранённых повторов AL"
 input_sha256.docs/otchety/harj_struct/S_AL_TUNE.csv,e8b9e13b63303ab6af876a887f9cb39a91ba8918c8c7c59d0f4f61d540139f70,"диагностика (Ж-271), из сохранённых повторов AL"
+note.changed_in_numbers,ничего; вход CHECKPOINT → ключ S.AL.SYN (класс № 178),"диагностика (Ж-271), из сохранённых повторов AL"
 G1.n_keys,361.0,"диагностика (Ж-271), из сохранённых повторов AL"
 G1.max_abs_diff,0.0,"диагностика (Ж-271), из сохранённых повторов AL"
 AC.mem.F_fr.abs.AM.old.mean,0.0056618739502856995,"диагностика (Ж-271), из сохранённых повторов AL"

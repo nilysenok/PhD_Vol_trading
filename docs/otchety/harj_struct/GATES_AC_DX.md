@@ -37,5 +37,11 @@ CHECK: `python3 .../scratchpad/ac_dx/protect.py` после работы
 EXPECT: `4499 a41cd9499310f81664c0a2f3caf9577df7526d59c867404d1cd4356d89b8898e`
 EVIDENCE: `4499 a41cd9499310f81664c0a2f3caf9577df7526d59c867404d1cd4356d89b8898e` (после `--write`, `--check`)
 
+## Правка класса № 178 (перепроверка входа)
+Что изменилось в числах: ничего; вход CHECKPOINT → ключ S.AL.SYN (класс № 178). В шапке вместо sha всего CHECKPOINT.json — sha ключа `S.AL.SYN` (`json.dumps(..., ensure_ascii=False, sort_keys=True)`).
+CHECK: `python3 -W ignore models_v2/s18/ac_dx.py --write`, затем `--check`; `diff` CSV с коммитом `98ddd38e`; `scratchpad/ac_dx/ckcopy.py` (копия CHECKPOINT); `pytest tests/test_s18_ac_dx_*.py`
+EXPECT: `--check` rc 0; CSV отличается только строкой входа и `note.changed_in_numbers`; посторонний ключ не ломает, подмена `S.AL.SYN` ловится
+EVIDENCE: `--check: ok`, rc 0; diff: изменена строка `input_sha256…CHECKPOINT.json#S.AL.SYN` и добавлена `note.changed_in_numbers`, остальное идентично; копия с ключом `S.ZZ.EXTRA` — rc 0, копия с изменённым `S.AL.SYN` — rc 1 (расхождение во всех трёх выходах); 58 passed. Боевой CHECKPOINT не писался. Набор защищённых файлов теперь 4583, sha `6e2c7e7c…` — его меняют другие этапы (`S.AC.OR`), не AC-DX.
+
 ## Реестр
 закрыто 7 из 7; ABANDON: 0; pending: 0

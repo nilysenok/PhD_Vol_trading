@@ -54,8 +54,35 @@ CHECK: `find docs/otchety/harj_struct models_v2/s18 tests data/regen/harj_struct
 EXPECT: из моих — ровно `S_AC_SPEC.md`, `GATES_AC.md`, `GATES_AC_SPEC.md`, `models_v2/s18/ac_spec_chk.py`; файлы листа AC-DX (`ac_dx*`, `AC_DX*`, `GATES_AC_DX.md`, `tests/test_s18_ac_dx_*`) и другие агенты дирижёра — перечисляются отдельно
 EVIDENCE: 16:32:23: мои — `S_AC_SPEC.md`, `GATES_AC.md`, `GATES_AC_SPEC.md`, `models_v2/s18/ac_spec_chk.py`; листа AC-DX — `AC_DX.md`, `AC_DX.csv`, `AC_DX_REPS.csv`, `GATES_AC_DX.md`, `models_v2/s18/ac_dx.py`, `ac_dx_tab.py`, `tests/test_s18_ac_dx_{tamper,real,tab}.py`; других нет. Скрипты проб — только в `<sp>/`. rc=0
 
+## Дополнение Ж-272 (`S_AC_SPEC_ADD.md`; гейты записаны 17:12 по `date`, после первой правки дополнения 17:08–17:11 — отступление: гейты дописаны после текста и кода, порядок поручения «до работы» нарушен; EVIDENCE — по выполненным командам)
+
+## G11 — основная спецификация не изменена
+CHECK: `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --add-main`
+EXPECT: `S_AC_SPEC.md sha256 baca3c717b3eafd8 (коммит 98ddd38e: baca3c717b3eafd8)`, `--add-main: ok`, rc 0
+EVIDENCE: 17:11:24: `S_AC_SPEC.md sha256 baca3c717b3eafd8 (коммит 98ddd38e: baca3c717b3eafd8)`, `--add-main: ok`, rc=0 (sha версии коммита — `git show 98ddd38e:… | shasum`, 17:08: baca3c717b3eafd8). Мутация «основной файл изменён» поймана
+
+## G12 — дополнение согласовано: S-weak′ (θ*, диагностика), правило замены по оракулу, фраза, m = 13, гейты A.G1–A.G6 с CHECK/EXPECT/EVIDENCE, мутации AC-M25…AC-M31 с гейтами
+CHECK: `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --add-doc`
+EXPECT: `дополнение: гейтов 6, мутаций 7`, `--add-doc: ok`, rc 0
+EVIDENCE: 17:11:24: `дополнение: гейтов 6, мутаций 7`, `--add-doc: ok`, rc=0. Мутации проверки (`<sp>/chk_mut.py`, 17:11): фраза удалена, гейт без EVIDENCE, мутация без гейта — пойманы
+
+## G13 — абзац ограничений: 8 чисел из ключей `S_AL_SYN.csv` и `AC_DX.csv`
+CHECK: `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --add-num`
+EXPECT: `ограничения: 8 чисел сверено…`, `--add-num: ok`, rc 0
+EVIDENCE: 17:11:24: `ограничения: 8 чисел сверено с S_AL_SYN.csv и AC_DX.csv`, `--add-num: ok`, rc=0. Мутации «число подменено», «ключа нет» пойманы
+
+## G14 — эталон правила фразы `phrase_ref`: все сочетания и известные ответы
+CHECK: `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --add-phrase`
+EXPECT: `правило фразы: 96 сочетаний, фраза в 5; известных ответов 5`, `--add-phrase: ok`, rc 0; мутанты эталона («без условия (iii-н)», «без (ii)») пойманы `<sp>/chk_mut.py`
+EVIDENCE: 17:11:24: `правило фразы: 96 сочетаний, фраза в 5; известных ответов 5`, `--add-phrase: ok`, rc=0; 17:11:48 `<sp>/chk_mut.py`: оба мутанта эталона пойманы, всего 21 из 21, rc=0
+
+## G15 — Z не зависит от сценария: S-weak′ не меняет Z остальных; полная проверка с дополнением
+CHECK: `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --add-z` и `PYTHONPATH=. python3 -W ignore -m models_v2.s18.ac_spec_chk --all`
+EXPECT: `z_of(name, r, kind)`; настроечный cal r = 0…95 — 96 из 96 побитно с `iv_syn.noise`; `--all: ok` (включая `--add`), rc 0; журнал `ac_world.CALLS` проверкой не загрязнён
+EVIDENCE: 17:11:24 `--add-z`: `Z: z_of(name, r, kind); SCEN['weak'] = не добавлен; настроечный cal r = 0…95 — 96 из 96 побитно`, rc=0 (проверочный набор через `ac_world` не вызывался; записи проверки в `CALLS` удаляются в том же процессе). 17:12:03 `--all`: все режимы ok, `--add: ok`, `--all: ok`, rc=0. Оговорка: `SCEN["weak"]` ещё не добавлен листом AC-CORE — после добавления `--add-z` сверит θ* и вид шума
+
 ## ABANDON (только с причиной; гейт не удалять и не переписывать)
 нет
 
 ## Реестр
-закрыто 10 из 10; ABANDON: 0; pending: 0. Оговорки: G4 — «θ = 0 побитно» выполнено через L⁰.F ≡ F* на S-null′ и допуск 1e-12 для ctx.lnf0; G5 закрыт вторым прогоном (первый оборван из-за своей ошибки, класс AC-M23)
+закрыто 15 из 15 (основная часть G1–G10, дополнение Ж-272 G11–G15); ABANDON: 0; pending: 0. Оговорки: G4 — «θ = 0 побитно» выполнено через L⁰.F ≡ F* на S-null′ и допуск 1e-12 для ctx.lnf0; G5 закрыт вторым прогоном (первый оборван из-за своей ошибки, класс AC-M23)

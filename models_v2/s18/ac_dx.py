@@ -8,6 +8,7 @@ import torch  # noqa: F401  (первым, класс № 152)
 import hashlib
 import io
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -69,7 +70,7 @@ def render_md(V: dict, par: dict, shas: list) -> str:
     ci = lambda *k: "%s [%s; %s]" % (f4(g(*k, "mean")), f4(g(*k, "ci90_lo")), f4(g(*k, "ci90_hi")))
     L = ["# AC-DX — разделение эффектов AL по сохранённым 64 повторам (Ж-271 п. 1–2)", "", "Статус: %s. Новый счёт не запускался. Генерируется `models_v2/s18/ac_dx.py --write` из `AC_DX.csv`-строк; числа руками не вписаны." % T.STATUS,
          "Определения: e — потеря против F* своего сценария (меньше — лучше); a(proc) = e(AMT) − e(AM) (> 0 — активная память AM лучше календарной AMT); d_proc = e(new) − e(old) (< 0 — новое обучение лучше); взаимодействие = a(new) − a(old); F — после слоёв X1/W5, F_fr — до слоёв. Интервалы — 90 %% для среднего (t, ddof = 1, R = %d); квантили полностью — в CSV." % par["R"], "", "Входы (sha256):"]
-    L += ["- `%s` — `%s`" % (n, h[:16]) for n, h in shas] + ["", "## 1. Ответ на вопрос владельца (правило объявлено в коде: `ac_dx_tab.answer`)", ""]
+    L += ["- `%s` — `%s`" % (n, h[:16]) for n, h in shas] + ["", "Что изменилось в числах: ничего; вход CHECKPOINT → ключ S.AL.SYN (класс № 178).","", "## 1. Ответ на вопрос владельца (правило объявлено в коде: `ac_dx_tab.answer`)", ""]
     L += md_table(["сценарий", "уровень", "ответ", "уточнение (знаки 90 %-интервалов, не правило)", "d(AM), среднее [90 %]", "d(AMT), среднее [90 %]", "a(new) − a(old), среднее [90 %]"],
                   [[s, lv, g("AC", s, lv, "answer"), g("AC", s, lv, "answer_detail"), ci("AC", s, lv, "d_AM"), ci("AC", s, lv, "d_AMT"), ci("AC", s, lv, "inter")] for s in T.SCENS for lv, _ in T.LV])
     L += ["", "## 2. Абсолютное качество e_o(ряд, proc) по повторам", ""]
@@ -104,11 +105,13 @@ def render_md(V: dict, par: dict, shas: list) -> str:
 def build() -> dict:
     """Все проверки и тексты выходов — до любой записи."""
     A, Y, par = T.load()
+    par_raw = par
     n, mx = T.g1(A, Y, par)
     body, reps = T.rows(A, par)
     rr, _ = rule_rows()
-    shas = [(p.relative_to(T.ROOT).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()) for p in T.INPUTS]
-    rows = [("input_sha256." + n_, h) for n_, h in shas] + [("G1.n_keys", float(n)), ("G1.max_abs_diff", mx)] + body + rr
+    shas = [(p.relative_to(T.ROOT).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()) for p in T.INPUTS if p != T.CKPT]
+    shas.insert(1, ("docs/otchety/harj_x1/CHECKPOINT.json#S.AL.SYN", hashlib.sha256(json.dumps(par_raw, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()))   # класс № 178: sha читаемого ключа, не всего файла
+    rows = [("input_sha256." + n_, h) for n_, h in shas] + [("note.changed_in_numbers", "ничего; вход CHECKPOINT → ключ S.AL.SYN (класс № 178)")] + [("G1.n_keys", float(n)), ("G1.max_abs_diff", mx)] + body + rr
     V = dict(rows)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")

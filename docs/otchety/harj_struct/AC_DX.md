@@ -5,12 +5,14 @@
 
 Входы (sha256):
 - `docs/otchety/harj_struct/S_AL_SYN.csv` — `7a15597dd3b934f0`
-- `docs/otchety/harj_x1/CHECKPOINT.json` — `73d75b522a16f386`
+- `docs/otchety/harj_x1/CHECKPOINT.json#S.AL.SYN` — `d43b36af83599f81`
 - `docs/otchety/harj_struct/S_AL_SPEC.md` — `67d4b8e6cf86be90`
 - `docs/otchety/harj_struct/AL_AUDIT.md` — `8c79f5f085303cec`
 - `docs/otchety/harj_struct/S_AL_SYN_VERIFY.md` — `c700e5b0e9e9905e`
 - `docs/otchety/harj_struct/S_AL_REPORT.md` — `052e8e9de45b0c49`
 - `docs/otchety/harj_struct/S_AL_TUNE.csv` — `e8b9e13b63303ab6`
+
+Что изменилось в числах: ничего; вход CHECKPOINT → ключ S.AL.SYN (класс № 178).
 
 ## 1. Ответ на вопрос владельца (правило объявлено в коде: `ac_dx_tab.answer`)
 
