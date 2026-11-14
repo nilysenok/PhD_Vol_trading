@@ -1,0 +1,89 @@
+# исследовательский результат на изученной истории, не независимое подтверждение; конструкция предложена после просмотра X1, NTP, W3, Б10, К2, N3.4, N3.6, S-RCK, S-RCD
+# критерии разд. 6 S_TA_SPEC.md объявлены и зарегистрированы до счёта; «подтверждено» только при p Холма (N из ключа S.TA.registered) < 0,05 и p SPA < 0,05 по своей строке; S-RCK не заменяется без решения владельца
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; DEVELOPMENT / HISTORICAL WALK-FORWARD
+variant,kind,item,key,value
+S-TA,alpha_days,state N,0.01,0.259326660601
+S-TA,alpha_days,state N,0.02,0.143767060965
+S-TA,alpha_days,state N,0.05,0.596906278435
+S-TA,alpha_days,state E,0.01,0.249317561419
+S-TA,alpha_days,state E,0.02,0.192447679709
+S-TA,alpha_days,state E,0.05,0.558234758872
+S-TA,alpha_eff_mean,year 2018,,0.0512238836349
+S-TA,alpha_eff_mean,year 2019,,0.0371747088121
+S-TA,alpha_eff_mean,year 2020,,0.0525009948189
+S-TA,alpha_eff_mean,year 2021,,0.038521648777
+S-TA,alpha_eff_mean,year 2022,,0.028351665242
+S-TA,alpha_eff_mean,year 2023,,0.0345300463239
+S-TA,alpha_eff_mean,year 2024,,0.0419250296542
+S-TA,alpha_eff_mean,year 2025,,0.0186704561829
+S-TA,alpha_eff_mean,year 2026,,0.0223720452354
+S-TAC,alpha_days,state N,0.01,0.189717925387
+S-TAC,alpha_days,state N,0.02,0.135577797998
+S-TAC,alpha_days,state N,0.05,0.674704276615
+S-TAC,alpha_days,state E,0.01,0.0186533212011
+S-TAC,alpha_days,state E,0.02,0.215195632393
+S-TAC,alpha_days,state E,0.05,0.766151046406
+S-TAC,alpha_eff_mean,year 2018,,0.060898377627
+S-TAC,alpha_eff_mean,year 2019,,0.0422721238671
+S-TAC,alpha_eff_mean,year 2020,,0.0451627690552
+S-TAC,alpha_eff_mean,year 2021,,0.0408126476202
+S-TAC,alpha_eff_mean,year 2022,,0.0495551150477
+S-TAC,alpha_eff_mean,year 2023,,0.0276005827656
+S-TAC,alpha_eff_mean,year 2024,,0.0444232132172
+S-TAC,alpha_eff_mean,year 2025,,0.0296650671363
+S-TAC,alpha_eff_mean,year 2026,,0.0271105224507
+S-TAC,abar_mean,year 2018 state N,,1.2748565403
+S-TAC,abar_mean,year 2018 state E,,1.65072888143
+S-TAC,abar_mean,year 2019 state N,,0.90193434227
+S-TAC,abar_mean,year 2019 state E,,1.4896059429
+S-TAC,abar_mean,year 2020 state N,,0.962289383498
+S-TAC,abar_mean,year 2020 state E,,1.55398161013
+S-TAC,abar_mean,year 2021 state N,,0.941155585183
+S-TAC,abar_mean,year 2021 state E,,1.47152144263
+S-TAC,abar_mean,year 2022 state N,,0.827123160777
+S-TAC,abar_mean,year 2022 state E,,1.53234963737
+S-TAC,abar_mean,year 2023 state N,,0.888478526054
+S-TAC,abar_mean,year 2023 state E,,1.26055539199
+S-TAC,abar_mean,year 2024 state N,,0.929547556538
+S-TAC,abar_mean,year 2024 state E,,1.23974787673
+S-TAC,abar_mean,year 2025 state N,,0.95565832101
+S-TAC,abar_mean,year 2025 state E,,1.02079006093
+S-TAC,abar_mean,year 2026 state N,,0.785952349989
+S-TAC,abar_mean,year 2026 state E,,0.974430790222
+S-TAX,alpha_days,state N,0.01,0.161510464058
+S-TAX,alpha_days,state N,0.02,0.0969062784349
+S-TAX,alpha_days,state N,0.05,0.741583257507
+S-TAX,alpha_days,state E,0.01,0.0186533212011
+S-TAX,alpha_days,state E,0.02,0.0582347588717
+S-TAX,alpha_days,state E,0.05,0.923111919927
+S-TAX,alpha_eff_mean,year 2018,,0.04395256917
+S-TAX,alpha_eff_mean,year 2019,,0.047380952381
+S-TAX,alpha_eff_mean,year 2020,,0.04088
+S-TAX,alpha_eff_mean,year 2021,,0.0424705882353
+S-TAX,alpha_eff_mean,year 2022,,0.0433816425121
+S-TAX,alpha_eff_mean,year 2023,,0.0374015748031
+S-TAX,alpha_eff_mean,year 2024,,0.0466015625
+S-TAX,alpha_eff_mean,year 2025,,0.0383003952569
+S-TAX,alpha_eff_mean,year 2026,,0.04
+S-TAX,b_months,b = -0.5,,43
+S-TAX,b_months,b = -0.25,,2
+S-TAX,b_months,b = 0,,1
+S-TAX,b_months,b = 0.25,,1
+S-TAX,b_months,b = 0.5,,59
+S-TAX,b_months,share b != 0,,0.990566037736
+S-TAX,b_months,months,,106
+S-TAP,alpha_days,state N,0.01,0.152411282985
+S-TAP,alpha_days,state N,0.02,0.0828025477707
+S-TAP,alpha_days,state N,0.05,0.764786169245
+S-TAP,alpha_days,state E,0.01,0.108280254777
+S-TAP,alpha_days,state E,0.02,0.114649681529
+S-TAP,alpha_days,state E,0.05,0.777070063694
+S-TAP,alpha_eff_mean,year 2018,,0.0453756664124
+S-TAP,alpha_eff_mean,year 2019,,0.0580718222315
+S-TAP,alpha_eff_mean,year 2020,,0.0352082796541
+S-TAP,alpha_eff_mean,year 2021,,0.0477654577063
+S-TAP,alpha_eff_mean,year 2022,,0.0383343487728
+S-TAP,alpha_eff_mean,year 2023,,0.0382511611733
+S-TAP,alpha_eff_mean,year 2024,,0.0482397180245
+S-TAP,alpha_eff_mean,year 2025,,0.040654915305
+S-TAP,alpha_eff_mean,year 2026,,0.0353896606237

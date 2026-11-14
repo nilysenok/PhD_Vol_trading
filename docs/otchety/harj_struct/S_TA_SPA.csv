@@ -1,0 +1,12 @@
+# исследовательский результат на изученной истории, не независимое подтверждение; конструкция предложена после просмотра X1, NTP, W3, Б10, К2, N3.4, N3.6, S-RCK, S-RCD
+# критерии разд. 6 S_TA_SPEC.md объявлены и зарегистрированы до счёта; «подтверждено» только при p Холма (N из ключа S.TA.registered) < 0,05 и p SPA < 0,05 по своей строке; S-RCK не заменяется без решения владельца
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; DEVELOPMENT / HISTORICAL WALK-FORWARD
+kind,block,benchmark,candidates,T,p_l,p_c,p_u,B,mean_block,note,t_stat,dbar,omega,p_stepm,stepm_reject
+family,a,S-RCK,S-TA,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,a,S-RCK,S-TA,,,,,,,,-0.476231581612,-0.000104274610026,0.0102653609783,0.7092,False
+family,b,S-TAC,S-TA,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,b,S-TAC,S-TA,,,,,,,,-1.07264776311,-0.000251582062941,0.0109960419138,0.855,False
+family,c,S-TAX,S-TA,0.895001271121,0.1792,0.1792,0.1792,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,c,S-TAX,S-TA,,,,,,,,0.895001271121,0.000207727414694,0.0108813807759,0.1792,False
+family,d,S-TAP,S-TA,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,d,S-TAP,S-TA,,,,,,,,-0.206107695917,-5.69980636459e-05,0.0129652154377,0.5762,False
