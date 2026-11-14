@@ -133,6 +133,8 @@ def test_write_refuses_when_key_present_and_changes_nothing():
 def tmp_ckpt(monkeypatch, tmp_path, edit=None, raw=None):
     from models_v2.s18 import r_reg as RR
     cp = cp_real()
+    for later in ("S.AC.TUNE", "S.AC.FREEZE", "S.AC.SYN", "S.AC.registered", "S.AC.eval"):      # состояние «до допуска»: тест не зависит от стадии боевого CHECKPOINT (№ 178)
+        cp.pop(later, None)
     if edit:
         edit(cp)
     f = tmp_path / "CHECKPOINT.json"

@@ -1,0 +1,10 @@
+# исследовательский результат на изученной истории, не независимое подтверждение; эксперимент предложен после результатов AL (Ж-270, AL-DEC-0д), Ж-271
+# критерии разд. 8 S_AC_SPEC.md объявлены и зарегистрированы до счёта; «подтверждено» только при p Холма (N из ключа S.AC.registered) < 0,05 и p SPA < 0,05 по своей строке (для (i), (ii), (iii-о), I — только Холм); S-RCK не заменяется без решения владельца
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; DEVELOPMENT / HISTORICAL WALK-FORWARD
+kind,block,benchmark,candidates,T,p_l,p_c,p_u,B,mean_block,note,t_stat,dbar,omega,p_stepm,stepm_reject
+family,a,S-ACT,S-AC,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,a,S-ACT,S-AC,,,,,,,,-0.0672009561704,-1.77895427634e-05,0.0124108971708,0.5364,False
+family,b,S-ACP,S-AC,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,b,S-ACP,S-AC,,,,,,,,-0.469501883719,-0.000130431098785,0.0130243979684,0.6952,False
+family,c,S-RCK,S-AC,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,c,S-RCK,S-AC,,,,,,,,-0.039923086901,-1.83911689719e-05,0.021597280286,0.5239,False
