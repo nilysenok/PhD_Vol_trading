@@ -1,0 +1,12 @@
+# исследовательский результат на изученной истории, не независимое подтверждение; механизм выбран после AC (Ж-273); роль испытана вне гибрида в Д17 F и проиграла
+# критерии разд. 5 S_RR_SPEC.md объявлены и зарегистрированы до счёта; «подтверждено» только при p Холма (N из ключа S.RR.registered) < 0,05 и p SPA своей строки < 0,05; S-RCK не заменяется без решения владельца
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; DEVELOPMENT / HISTORICAL WALK-FORWARD
+kind,block,benchmark,candidates,T,p_l,p_c,p_u,B,mean_block,note,t_stat,dbar,omega,p_stepm,stepm_reject
+family,a,S-RRKl,S-RRK,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,a,S-RRKl,S-RRK,,,,,,,,-0.513914763771,-6.40032615938e-05,0.00583881689288,0.6993,False
+family,b,S-RRKp,S-RRK,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,b,S-RRKp,S-RRK,,,,,,,,-0.221270046943,-1.57425238113e-05,0.00333553555932,0.5824,False
+family,c,S-RCK,S-RRK,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,c,S-RCK,S-RRK,,,,,,,,-1.70991897087,-0.000389182051662,0.010670655932,0.9509,False
+family,d,S-RCD,S-RRD,0,1,1,1,10000,20,основной p SPA — p_c (Hansen consistent); бенчмарк = база,,,,,
+candidate,d,S-RCD,S-RRD,,,,,,,,-2.03722144216,-0.000660569911054,0.0152017782514,0.9743,False

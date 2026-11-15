@@ -1649,6 +1649,139 @@
   "rows": 3,
   "spec_sha256": "2d8e4110be819a26239e0cb6a8a4a21faa74686d210b2b1023c13dfee74922ec"
  },
+ "S.RR.eval": {
+  "answer": "нет",
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "chg": {
+   "S-RRD|S-RCD": "прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)",
+   "S-RRKl|S-RCK": "прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)",
+   "S-RRK|S-RCK": "прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)",
+   "S-RRK|S-RRKl": "прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+  },
+  "code": {
+   "rr_doc.py": "cf8579befaa21ec7939bb0ee391088c351dddb01defca82da563b09003531f5a",
+   "rr_doc_chk.py": "4be2f4abbe49a66e8b82bf79da51b49418a908abfce5d77a4eebac36bbcdf587",
+   "rr_doc_sec.py": "9d73c9ef1a0833d3688af72587b0560638517daa41b614e0567389cf1ea49ae7",
+   "rr_eval.py": "a24afdaee9d9e5be0090770640287890eefbbc765ad795b7161dee8302b4a0b9",
+   "rr_eval_cfg.py": "103eb3c3f6918700fea9609f052630dd97fc12b76c057185dedc38687193d6cf",
+   "rr_eval_chg.py": "75eeb2783f57dedb8aa6b7a6dff3b9659ae750c56d003a3d6c6abde5dd6df436",
+   "rr_eval_chk.py": "db788a91a6f2d84c2c5c53a8dfe25da88fa296afa321722111cf1a054d18f09f",
+   "rr_eval_dec.py": "d1c823573ca9e1996207d01233117f923c57d5500a8c0d5bcabd6794a46692be",
+   "rr_eval_syn.py": "eb8ef024e264e19d6c24562370172b0aedae4c99fff77f7b2f0955eae22cc264",
+   "rr_eval_tab.py": "e0021784716e3037fb13386ce53bf7e7fcb0eab7793487e7ba4b02f9273a2c16"
+  },
+  "decision": "RR-DEC-5",
+  "hyp": {
+   "H-RR1": {
+    "base": "S-RRKl",
+    "better": false,
+    "delta_pct": 0.02972030596486589,
+    "hi90": 0.1261931806668055,
+    "lo90": -0.06543401952711313,
+    "p_dm": 0.6934264675582738,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "series": "S-RRK"
+   },
+   "H-RR2": {
+    "base": "S-RRKp",
+    "better": false,
+    "delta_pct": 0.0073084993659827185,
+    "hi90": 0.06021206390750656,
+    "lo90": -0.047823042794339146,
+    "p_dm": 0.5904340286002452,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "series": "S-RRK"
+   },
+   "H-RR3": {
+    "base": "S-RCK",
+    "better": false,
+    "delta_pct": 0.18099236214822786,
+    "hi90": 0.3612296609723657,
+    "lo90": 0.013083602935432502,
+    "p_dm": 0.9544621262928066,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "series": "S-RRK"
+   },
+   "H-RR4": {
+    "base": "S-RCD",
+    "better": false,
+    "delta_pct": 0.3074685891220725,
+    "hi90": 0.5667515290441901,
+    "lo90": 0.0718966658009485,
+    "p_dm": 0.9782715933137538,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "series": "S-RRD"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/AM/act.parquet": "d1fb6ada943a713724ac139e58b1f4008cc87d67790e91124943e016082ed5eb",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/RR/rr_days.parquet": "1499f7b47292e31f1feffc0ccedfdd506161bcd4d954614bd7974284f0b0279b",
+   "data/regen/harj_struct/RR/rrd.parquet": "f65f8d47234707dc6b4931e1d05c439f7b2545e819685d0b2ca0dace3281ea32",
+   "data/regen/harj_struct/RR/rrk.parquet": "be559bc3adf7c6fdf71207b82da389e3c8fd72869bed8600933dfce6fb8edea7",
+   "data/regen/harj_struct/RR/rrkl.parquet": "3999a1abb6dee823f76fdee40f99422a81fa05bb2bf1785e6775d77eb57ca45a",
+   "data/regen/harj_struct/RR/rrkp.parquet": "d42e26a83cd634b770992db42f26197ca0fe9d42b91d929d1de873019d11afe5",
+   "data/regen/harj_x1/W5/w5g.parquet": "0ae40e1bcc7691e1ea580ec52224a7f4736c629594505a8bafbd29ba80fca8fe",
+   "docs/otchety/harj_struct/RR_AUDIT.md": "4841eeb45b0f2a10a2c1ec2e9642459d8f625ea1b31769962dae242a618cc00f",
+   "docs/otchety/harj_struct/S_RR_SPEC.md": "1c8264560a7e3e17c45fd6f0308a2844f54ef9aca38fb45a97a5d9f86d216e5d"
+  },
+  "ktrim": 22,
+  "lag_main": 8,
+  "m_family": 10,
+  "n": 2198,
+  "n_holm": 885,
+  "n_holm_wide": 3475,
+  "outputs": {
+   "S_RR_CHANGE.csv": "10f865cc08183c5254d7de6cb51e5be7299a2946645ace0dac784cb7c0c7a89a",
+   "S_RR_DEC.csv": "6628e65dc25acdc1de8f9393a0361b2e71e324a23bb5d9dd57239628faf4f68e",
+   "S_RR_GUARD.csv": "8d8152beea362ee798145ee57d7146098d01adb1ba7f09cae8f74a8328987254",
+   "S_RR_MCS.csv": "28083af3cbbc732aed7e782064cea501003e763896d7613c888fb6c616df2421",
+   "S_RR_POWER.csv": "7c6b7b948455202d35f800fa08b3648ce88e5bc85cc235e012aca83789e63595",
+   "S_RR_SPA.csv": "4ca02753b8f5cb9b2e556a954c6eedb9d0d19f136fb2d89bfd136714636efe03",
+   "S_RR_STATS.csv": "46ebb0313ba9bdcecdb64a5f7151e3f36fe363603b57954e675375b25f0b8b38",
+   "S_RR_TABLE.csv": "e81b574983f09c8d209093272ed93f3321c0f6af84f7a63b1914c4a9970dcdd4",
+   "S_RR_YEARS.csv": "e983090c3ac2ee95054c753f597002d5321502c2eba4d51a4328afc5f9d11d91"
+  },
+  "p1": true,
+  "thr": {
+   "У1-S": 0.415,
+   "У2-S": 0.5,
+   "У3-S": 1.0
+  },
+  "written_at": "15.11.2026 13:48:43"
+ },
+ "S.RR.registered": {
+  "archive_sha256": {
+   "AC/ac.parquet": "41d4c3f97f924b4b26f59aa5d35ef4794e605f78673aba058be488feb6d7a349",
+   "AC/aco.parquet": "3fde911bc7533b6030365c495eaeb98c66243514c769e26334fdf7833c5be463",
+   "AC/acp.parquet": "3d630a5df552484b2634232794c65023f06f5a3c84c0fe5057264b60b7575363",
+   "AC/act.parquet": "73901d485ce70d10ebc453f8614789d2210dd1472ad7daf24d65a3b2aee4f528",
+   "R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "RD/cdf.parquet": "da11d58bbd9151c973f6af2587be61f8d03f522c0a1a1cbb3a77e3b15135dd66",
+   "RD/ckf.parquet": "a980d86d8edd71d3195d5dbcc2b24ed1b351dc3088c1fc3090b084d8bd6d0d4c",
+   "RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199"
+  },
+  "audit_sha256": "4841eeb45b0f2a10a2c1ec2e9642459d8f625ea1b31769962dae242a618cc00f",
+  "days_sha256": "1499f7b47292e31f1feffc0ccedfdd506161bcd4d954614bd7974284f0b0279b",
+  "n": 885,
+  "n_base": 881,
+  "n_wide": 3475,
+  "n_wide_base": 3467,
+  "note": "предложено после AC (Ж-273); роль испытана вне гибрида (Д17 F)",
+  "prior_bytes": 50838,
+  "prior_sha256": "83f0a8ffb8ab6c07e6abe4997ec41b0265754ca89dda2684dbe943ed4efe4ada",
+  "registered_at": "15.11.2026 13:17:24",
+  "rows": 4,
+  "rule_sha256": "726aed54a0bbe8fdd5d1fdebed26968105f450acf5cd0a35710bdf75474fcb7b",
+  "spec_sha256": "1c8264560a7e3e17c45fd6f0308a2844f54ef9aca38fb45a97a5d9f86d216e5d"
+ },
  "S.T.C0": {
   "a_bar": 0.0032581583522116172,
   "a_hi90": 0.005286962136273352,
