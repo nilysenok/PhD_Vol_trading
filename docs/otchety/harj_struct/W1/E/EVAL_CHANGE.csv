@@ -1,0 +1,20 @@
+# w1-eval-1 · статус: посчитано, предварительно · команда E · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 933 / 3571 из S.W1.E.registered; m волны 12; B = 10000, блок 20, seed 0; DM NW лаг 8
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/E/W1-E1.parquet=1e158a5371ee1bd7d7d7e1b2cc588814a5ce0428651edcf3fbdcd6097735f550; data/regen/harj_struct/W1/E/W1-E1a.parquet=f79a9ebcdc9954c4487123f3cd475b0157fba42d8fe810661d23f6c092c48fd1; data/regen/harj_struct/W1/E/W1-E1b.parquet=1573181e0625cf8a6af4a6a2ae3593ad6840b8c4f11b3a2e42ed3c63fa53dce8; docs/otchety/harj_struct/W1/E/REG.json=1794f4d3c345ec4b12ca3fd4b6b33ce61c99893ad35edede6adfdfc2151a7e09
+pair,key,value,text
+W1-E1|W1-E1a,p1,0.354422207876,
+W1-E1|W1-E1a,S,1.59496349262,
+W1-E1|W1-E1a,kappa,0.120208144844,
+W1-E1|W1-E1a,delta,0.191727602541,
+W1-E1|W1-E1a,nz,0.0391036051446,
+W1-E1|W1-E1a,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W1-E1|W1-E1a,n_months,75,
+W1-E1|W1-E1a,share_lam_changed,0.72,
+W1-E1|S-RCK,p1,0.0877985797289,
+W1-E1|S-RCK,S,0.548171716171,
+W1-E1|S-RCK,kappa,0.233859600142,
+W1-E1|S-RCK,delta,0.128195218353,
+W1-E1|S-RCK,nz,0.0107510420049,
+W1-E1|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W1-E1|S-RCK,n_months,75,
+W1-E1|S-RCK,share_lam_changed,0.786666666667,

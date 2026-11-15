@@ -1,0 +1,29 @@
+# W1-C диагностики (wc_diag) · посчитано, предварительно · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории; D_M 2198 дат; RV в I1–I3 не используется
+block,series,key,value
+I1,S-RCK,J_mean,0.010848548713445422
+I1,S-RCK,J_q90,0.03264524922809279
+I1,S-RCK,J_max,0.2063076471397769
+I1,S-RCK,n_days,1528.0
+I1,W1-C1,J_mean,0.0045558796203399995
+I1,W1-C1,J_q90,0.012715679072164693
+I1,W1-C1,J_max,0.05450565591975404
+I1,W1-C1,n_days,1528.0
+I1,W1-C1/S-RCK,R_J,0.4199529117377291
+I2,W1-C1,sd_members_lnC_mean,0.01899847257991721
+I2,W1-C1,sd_members_lnC_q90,0.035951020003896855
+I2,W1-C1,mc_se_mean,0.003799694515983442
+I3,S-RCK,months_active,75.0
+I3,S-RCK,months_theta0,16.0
+I3,S-RCK,switches_lam,14.0
+I3,W1-C1,share_adm_mean,0.7952
+I3,W1-C1,share_adm_in_rck_theta0_months,0.1425
+I3,W1-C1,share_adm_in_rck_active_months,0.9722033898305085
+I3,W1-C1,months_all_members_theta0,5.0
+I3,W1-C1,months_all_members_adm,43.0
+lev,W1-C1/S-RCK,mean_x_active_pct,0.05338140855028564
+lev,W1-C1/S-RCK,sd_x_active_pct,1.030349068049103
+lev,W1-C1/S-RCK,share_var_month_mean,0.5964642552784262
+lev,W1-C1,s_D_mean_pct,-0.01780126212694894
+rule,W1-C1,level_or_shape,преимущественно форма/стабилизация
+rule,W1-C1,instability,нестабильность заметно уменьшена
+check,W1-C1,C_cache_equals_parquet,True
