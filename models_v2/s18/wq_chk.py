@@ -2,14 +2,17 @@
 Только синтетика: реальные календарь, F⁰ = S-RCK, состояние склада K; RV_syn = F⁰·exp(ε) (`wk_syn`, `wp_syn`). На реальной RV t⁺ — только вложение без подгонки (пустой пул).
 - `--pre` (до фиксации; seeds диагностики 1000, 1100, 1101 — уже видны, к допуску не относятся): входы и 75 активных месяцев (`wp_chk.k_inputs/k_act`); вложения; PIT; сдвиг 252; скан изоляции.
 - `--smoke` — тот же код условий допуска на seeds диагностики (1000…1049, 1100…1109); проверка исполнимости, **не допуск**, ничего не пишет.
-- `--admit` — **один запуск после «зафиксировано»**: всё из `--pre` + условия допуска на новых seeds (разд. 8 карточки); пишет `W6/Q/ADMIT.json`; повторный запуск отказан (файл есть).
+- `--admit` — **один запуск после «зафиксировано»**: при наличии `W6/Q/ADMIT.lock` или `ADMIT.json` — отказ до расчёта; иначе **замок `ADMIT.lock` (время, sha замыкания) пишется до первого расчёта**
+  и не снимается (исключение в середине оставляет замок); затем всё из `--pre` + условия допуска на seeds координатора (разд. 8 карточки); результат — `ADMIT.json`.
+  sha в замке и в `ADMIT.json` — всё замыкание импортов из репозитория (каждый модуль `models_v2/**` в `sys.modules` после импорта) + склад K + rck.
 Условия допуска (все обязательны; Q1 и Q2 — отдельно):
-  A-B8: средняя цена к F⁰ на активных датах вне маски по 5 реализациям нуля (seeds 7000…7004) ≤ 0,50 % (исходный B8, порог не меняется);
-  A-B8w: то же среднее по 50 реализациям (7000…7049) ≤ 0,50 % (ужесточение); разброс — sd, sd среднего 5, 10 групп по 5 (число > 0,50 %, min, max) — печать и файл;
-  A-NZ: квадратичный мир (`wp_syn.quadw`, seeds 7100…7119, 20 реализаций): доля разрыва «тот же путь без квадратов → оракул», закрытая квадратами, по средним QLIKE ≥ 0,40
+  A-B8: средняя цена к F⁰ на активных датах вне маски по 5 реализациям нуля (seeds 52000…52004) ≤ 0,50 % (исходный B8, порог не меняется);
+  A-B8w: то же среднее по 50 реализациям (52000…52049) ≤ 0,50 % (ужесточение); разброс — sd, sd среднего 5, 10 групп по 5 (число > 0,50 %, min, max) — печать и файл;
+  A-NZ: квадратичный мир (`wp_syn.quadw`, seeds 52100…52119, 20 реализаций): доля разрыва «тот же путь без квадратов → оракул», закрытая квадратами, по средним QLIKE ≥ 0,40
         (Q1 против W6-Q1L, Q2 против q2l; при λ_Q = ∞ доля = 0, обнуление поправки — провал);
   A-F: F > 0 и конечен во всех прогонах; плюс вложения, PIT, сдвиг, скан (как `--pre`).
-  Справочно (не условие): линейный мир (7200…7209), мир масштаба K (7300…7309; для Q2 — без ожидаемого сигнала, E[ln U | x] постоянно).
+  Справочно (не условие): линейный мир (52200…52209), мир масштаба K (52300…52309; для Q2 — без ожидаемого сигнала, E[ln U | x] постоянно).
+Диапазон seeds 52000…52999 — только для `--admit`.
 Запуск: python3 -W ignore -m models_v2.s18.wq_chk --pre | --smoke | --admit"""
 from __future__ import annotations
 
@@ -39,11 +42,11 @@ from models_v2.s18 import wp_walk as W  # noqa: E402
 from models_v2.s18 import wq_walk as Q  # noqa: E402
 
 OUTD = WKD.ROOT / "docs/otchety/harj_struct/W6/Q"
-ADMIT = OUTD / "ADMIT.json"
+ADMIT, LOCK = OUTD / "ADMIT.json", OUTD / "ADMIT.lock"
 B8_MAX, NZ_MIN, TOL_PREV, TOL_BIG, TAUT = 0.50, 0.40, 1e-5, 1e-8, 0.01
 PRE_NULL, PRE_QUAD, PRE_PIT = 1000, 1100, 1101
 CFG = {
-    "admit": dict(null=tuple(range(7000, 7050)), quad=tuple(range(7100, 7120)), lin=tuple(range(7200, 7210)), scale=tuple(range(7300, 7310))),
+    "admit": dict(null=tuple(range(52000, 52050)), quad=tuple(range(52100, 52120)), lin=tuple(range(52200, 52210)), scale=tuple(range(52300, 52310))),
     "smoke": dict(null=tuple(range(1000, 1050)), quad=tuple(range(1100, 1110)), lin=tuple(range(1100, 1105)), scale=tuple(range(1100, 1105))),
 }
 N_B8 = 5
@@ -66,8 +69,17 @@ def _sha(p) -> str:
 def snapshot() -> dict:
     ds = [WK.OUT, W.OUT, Q.OUT, WKD.ROOT / "docs/otchety/harj_struct/W5/P"]
     fs = [REG.CKPT, REG.TRIALS] + [p for d in ds if d.exists() for p in sorted(d.rglob("*")) if p.is_file()]
-    fs += [p for p in sorted(OUTD.glob("*")) if p.is_file() and p.name != ADMIT.name]
+    fs += [p for p in sorted(OUTD.glob("*")) if p.is_file() and p.name not in (ADMIT.name, LOCK.name)]
     return {str(p): _sha(p) for p in fs}
+
+
+def closure() -> dict:
+    """sha256 всего замыкания импортов из репозитория (модули `models_v2/**` в sys.modules) + склад K + rck."""
+    base = WKD.ROOT / "models_v2"
+    fs = sorted({os.path.realpath(m.__file__) for m in list(sys.modules.values()) if getattr(m, "__file__", None) and os.path.realpath(m.__file__).startswith(str(base))})
+    out = {os.path.relpath(f, WKD.ROOT): _sha(WKD.ROOT / os.path.relpath(f, WKD.ROOT)) for f in fs}
+    out.update({os.path.relpath(p, WKD.ROOT): _sha(p) for p in (WKD.OUT, WFD.RCK)})
+    return out
 
 
 def _run(D: dict, var: str, pool=None) -> pd.DataFrame:
@@ -242,30 +254,48 @@ def _pre() -> dict:
     return out
 
 
+def _shas() -> dict:
+    return {"files": {f: _sha(WKD.ROOT / f) for f in FILES_FIX}, "closure": closure()}
+
+
+def admit(cfg: dict, out, lock) -> int:
+    """Единственный допуск: отказ до расчёта при замке или результате; замок — до первого расчёта, не снимается; результат — `out`."""
+    if out.exists() or lock.exists():
+        raise SystemExit("%s или %s уже есть — допуск один, повторный запуск отказан до расчёта" % (out.name, lock.name))
+    lock.write_text(json.dumps({"v": "wq-lock-1", "time_local": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "seeds": {k: [v[0], v[-1]] for k, v in cfg.items()}, "sha256": _shas()},
+                               ensure_ascii=False, indent=1), encoding="utf-8")
+    print("замок %s записан до расчёта" % lock.name)
+    before = snapshot()
+    bad = _pre()
+    print("ДОПУСК: seeds %s" % {k: "%d…%d" % (v[0], v[-1]) for k, v in cfg.items()})
+    b, res = syn(cfg)
+    bad["syn"] = b
+    ro = snapshot() == before
+    ok = ro and not any(bad.values())
+    print("только чтение (sha CKPT/TRIALS реестра, рядов K и P, документов W5/P, выходов и документов W6/Q кроме ADMIT.json и ADMIT.lock до и после равны): %s" % ro)
+    rec = {"v": "wq-admit-1", "time_local": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "admitted": ok, "fail": {k: x for k, x in bad.items() if x}, "read_only": ro,
+           "sha256": _shas(), "seeds": {k: [v[0], v[-1]] for k, v in cfg.items()}, "result": res}
+    out.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("записан %s" % out.name)
+    print("admit: %s" % ("ok" if ok else "FAIL " + ", ".join(k for k, x in bad.items() if x)))
+    return 0 if ok else 1
+
+
 def main(argv) -> int:
     mode = next((m for m in ("pre", "smoke", "admit") if "--" + m in argv), None)
     if mode is None:
         print(__doc__)
         return 2
-    if mode == "admit" and ADMIT.exists():
-        raise SystemExit("ADMIT.json уже есть — допуск один, повторный запуск отказан")
+    if mode == "admit":
+        return admit(CFG["admit"], ADMIT, LOCK)
     before = snapshot()
-    bad = {}
-    if mode in ("pre", "admit"):
-        bad.update(_pre())
-    res = {}
-    if mode in ("smoke", "admit"):
-        print("%s: seeds %s" % ("ДОПУСК" if mode == "admit" else "ПРОВЕРКА ИСПОЛНИМОСТИ (seeds диагностики, не допуск)", {k: "%d…%d" % (v[0], v[-1]) for k, v in CFG[mode].items()}))
-        b, res = syn(CFG[mode])
-        bad["syn"] = b
+    bad = _pre() if mode == "pre" else {}
+    if mode == "smoke":
+        print("ПРОВЕРКА ИСПОЛНИМОСТИ (seeds диагностики, не допуск): seeds %s" % {k: "%d…%d" % (v[0], v[-1]) for k, v in CFG[mode].items()})
+        bad["syn"] = syn(CFG[mode])[0]
     ro = snapshot() == before
     ok = ro and not any(bad.values())
-    print("только чтение (sha CKPT/TRIALS реестра, рядов K и P, документов W5/P, выходов и документов W6/Q кроме ADMIT.json до и после равны): %s" % ro)
-    if mode == "admit":
-        rec = {"v": "wq-admit-1", "time_local": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "admitted": ok, "fail": {k: b for k, b in bad.items() if b}, "read_only": ro,
-               "sha256": {f: _sha(WKD.ROOT / f) for f in FILES_FIX}, "seeds": {k: [v[0], v[-1]] for k, v in CFG["admit"].items()}, "result": res}
-        ADMIT.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-        print("записан %s" % ADMIT.name)
+    print("только чтение (sha CKPT/TRIALS реестра, рядов K и P, документов W5/P, выходов и документов W6/Q кроме ADMIT.json и ADMIT.lock до и после равны): %s" % ro)
     print("%s: %s" % (mode, "ok" if ok else "FAIL " + ", ".join(k for k, b in bad.items() if b)))
     return 0 if ok else 1
 
