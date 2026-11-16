@@ -6,6 +6,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 
 import numpy as np
 import pytest
@@ -248,11 +249,36 @@ def a_reg(card=None, reg=None):
     assert "не независимое подтверждение" in card.decode("utf-8") and "не независимое подтверждение" in reg["note"]
 
 
-def a_frozen(rec=None):
-    """ADMIT.json: допуск пройден; sha файлов и замыкания = текущие (код и документы после допуска не менялись)."""
+W2 = "models_v2/s18/w1_reg_w2.py"
+
+
+def strip_later_waves(raw: bytes, pad: int) -> bytes:
+    """Ж-283 (класс B): строка `WAVE_TEAMS = {…}` без подстрок `, "Wk": "<буквы>"` для k ≥ 7; перед комментарием той же строки ровно `pad` пробелов (выравнивание); прочие строки — как есть."""
+    out = []
+    for ln in raw.decode("utf-8").splitlines(keepends=True):
+        if ln.startswith("WAVE_TEAMS = "):
+            ln = re.sub(r',\s*"W(\d+)":\s*"[A-Za-z]+"', lambda m: "" if int(m.group(1)) >= 7 else m.group(0), ln)
+            ln = re.sub(r"\}\s+#", "}" + " " * pad + "#", ln)
+        out.append(ln)
+    return "".join(out).encode("utf-8")
+
+
+def frozen_w2_ok(raw: bytes, want: str) -> bool:
+    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k)).hexdigest() == want for k in range(1, 9))
+
+
+def a_frozen(rec=None, texts=None):
+    """ADMIT.json: допуск пройден; sha файлов и замыкания = текущие (код и документы после допуска не менялись).
+    Исключение (Ж-283, класс B): `w1_reg_w2.py` — допустима строка волны Wk, k ≥ 7, в `WAVE_TEAMS`; после её удаления sha обязан совпасть с ADMIT.json. `texts` — подмена содержимого файлов (для мутантов)."""
     rec = rec or json.loads((QD / "ADMIT.json").read_text(encoding="utf-8"))
     assert rec["admitted"] is True and rec["read_only"] is True
-    cur = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in list(rec["sha256"]["files"]) + list(rec["sha256"]["closure"])}
+
+    def cur_sha(f):
+        raw = (texts or {}).get(f)
+        raw = (ROOT / f).read_bytes() if raw is None else raw
+        want = {**rec["sha256"]["files"], **rec["sha256"]["closure"]}[f]
+        return want if f == W2 and frozen_w2_ok(raw, want) else hashlib.sha256(raw).hexdigest()
+    cur = {f: cur_sha(f) for f in list(rec["sha256"]["files"]) + list(rec["sha256"]["closure"])}
     reg = "docs/otchety/harj_struct/W6/Q/REG.json"      # REG.json — отдельно: a_reg_marking (разрешена только разметка оценщика, Ж-282 класс B)
     bad = [f for part in ("files", "closure") for f, h in rec["sha256"][part].items() if f != reg and cur[f] != h]
     assert not bad, "изменено после допуска: %s" % bad

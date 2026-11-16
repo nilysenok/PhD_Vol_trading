@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 S18 = ROOT / "models_v2/s18"
-TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py"]
+TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py"]
 W3T = ""
 MAN = "test_manifest_refusals"
 SCRATCH = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/55c27e01-73e8-4f18-a10e-aca82b29b6bd/scratchpad/w2_mut")
@@ -80,6 +80,16 @@ MUTANTS = {
     "W6g_snapshot_w6_without_wp_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W5"))', 1)], ["w6.py::test_snapshot_w6_guards_w1_to_w5_incl_wp_modules_but_not_own_wave", "w6.py::test_compare_w6_catches_change_in_wp_module_not_wq"], {}),
     "W6h_queue_q_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.values())', 1)], ["w6.py::test_queue_q_only_with_wave_w6"], {}),
     "W6i_queue_p_allowed_in_w6": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("P" if wave == "W6" else ""))', 1)], ["w6.py::test_queue_q_only_with_wave_w6"], {}),
+    # волна W7 (команда R); якоря не зависят от того, какая волна последняя
+    "W7a_table_w7_has_extra_team": ([(W2F, '"W7": "R"', '"W7": "QR"', 1)], ["w7.py::test_wave_cfg_and_table", "w7.py::test_known_answer_n_from_w7_line_key_and_plan_sha"], {}),
+    "W7b_base_from_w5_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W7" else 1)) for w in WAVE_TEAMS}', 1)], ["w7.py::test_wave_cfg_and_table", "w7.py::test_known_answer_n_from_w7_line_key_and_plan_sha"], {}),
+    "W7c_rmax_not_enforced": ([(W2F, "    if not 1 <= rows <= rmax:", '    if not 1 <= rows <= (rmax if wave != "W7" else 99):', 1)], ["w7.py::test_rmax_1_and_reserve_sum_over_all_s_w7[2-0-False]"], {}),
+    "W7d_reserve_ignores_other_w7_keys": ([(W2F, "    if used + rows > res:", '    if used + rows > res and wave != "W7":', 1)], ["w7.py::test_rmax_1_and_reserve_sum_over_all_s_w7[1-2-False]"], {}),
+    "W7e_rmax_over_res_allowed": ([(W2F, '    if min(v.values()) < 1 or v["rmax"] > v["res"]:', '    if min(v.values()) < 1 or (v["rmax"] > v["res"] and wave != "W7"):', 1)], ["w7.py::test_w7_plan_without_valid_line_refuses_and_wave_stays"], {}),
+    "W7f_snapshot_w7_includes_own_wave": ([(GF, 'if int(w[1:]) < k]', "if int(w[1:]) <= k]", 1)], ["w7.py::test_snapshot_w7_guards_w1_to_w6_incl_wq_modules_but_not_own_wave", "w7.py::test_compare_w7_catches_changes_in_w1_to_w6_but_not_own_dir"], {}),
+    "W7g_snapshot_w7_without_wq_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W6"))', 1)], ["w7.py::test_snapshot_w7_guards_w1_to_w6_incl_wq_modules_but_not_own_wave", "w7.py::test_compare_w7_catches_change_in_wq_module_not_wr"], {}),
+    "W7h_queue_r_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.values())', 1)], ["w7.py::test_queue_r_only_with_wave_w7"], {}),
+    "W7i_queue_q_allowed_in_w7": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("Q" if wave == "W7" else ""))', 1)], ["w7.py::test_queue_r_only_with_wave_w7"], {}),
     # волна W3 (Ж-278)
     "X1_w3_base_from_w1_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W1." for w in WAVE_TEAMS}', 1)], [W3T + "test_known_answer_n_from_w3_line"], {}),
     "X2_snapshot_w3_without_w2_dirs": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w == "W1" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], [W3T + "test_snapshot_w3_guards_w2"], {}),
