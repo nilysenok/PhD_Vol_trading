@@ -1,0 +1,53 @@
+# w8-eval-1 · статус: посчитано, предварительно · команда S · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1038 / 3781 из S.W8.S.registered; m волны 6; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W4/O/W4-O1a.parquet=725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc; data/regen/harj_struct/W6/Q/W6-Q1.parquet=3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94; data/regen/harj_struct/W6/Q/W6-Q1L.parquet=d4a31d3060a87cb6ad19fdbab5e1eddaaadcbde1f17da2ea10cae79876b2cbf7; data/regen/harj_struct/W6/Q/W6-Q2.parquet=7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87; data/regen/harj_struct/W7/R/W7-Q2L.parquet=8a4b6da8adde5991d0c4c7cc6c9f71333833c49b8db383fd58ea82af25e172df; data/regen/harj_struct/W8/S/W8-S1c.parquet=62f9fd8319c91cc5bfb0a0593a42d548882bf1513ba39c258daa4b406999de2a; data/regen/harj_struct/W8/S/W8-S1n.parquet=c2b2cf8eb46ccdbf8092ec1b11e9fa670eb764619e883b19db513a1ed414f2c2; data/regen/harj_struct/W8/S/W8-S1ne.parquet=5c16b6533cb3b74695fb6084ddb8638bff717a95e275634ae4e46a2502933366; data/regen/harj_struct/W8/S/W8-S2n.parquet=27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2; docs/otchety/harj_struct/W8/S/REG.json=41aff7e00248f6186db1cfc8cb6f11f6bdad36e04f6d5ac259f836651e4bf670
+pair,key,value,text
+W8-S1n|W8-S1c,p1,0,
+W8-S1n|W8-S1c,S,0.081801979472,
+W8-S1n|W8-S1c,kappa,0.111475039292,
+W8-S1n|W8-S1c,delta,0.00911887887579,
+W8-S1n|W8-S1c,nz,7.83385471671e-05,
+W8-S1n|W8-S1c,formulation,,алгоритмы почти не меняют прогноз
+W8-S1n|W8-S1c,n_months,,нет данных
+W8-S1n|W8-S1c,share_lam_changed,,нет данных
+W8-S1n|S-RCK,p1,0.8934796643,
+W8-S1n|S-RCK,S,12.3552878212,
+W8-S1n|S-RCK,kappa,0.133048223516,
+W8-S1n|S-RCK,delta,-1.64384909564,
+W8-S1n|S-RCK,nz,1.6034837667,
+W8-S1n|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W8-S1n|S-RCK,n_months,,нет данных
+W8-S1n|S-RCK,share_lam_changed,,нет данных
+W8-S1c|W8-S1n,p1,0,
+W8-S1c|W8-S1n,S,0.0817945207288,
+W8-S1c|W8-S1n,kappa,0.111475039292,
+W8-S1c|W8-S1n,delta,-0.00911804741209,
+W8-S1c|W8-S1n,nz,7.83843245597e-05,
+W8-S1c|W8-S1n,formulation,,алгоритмы почти не меняют прогноз
+W8-S1c|W8-S1n,n_months,,нет данных
+W8-S1c|W8-S1n,share_lam_changed,,нет данных
+W8-S1c|S-RCK,p1,0.892834086507,
+W8-S1c|S-RCK,S,12.2934646219,
+W8-S1c|S-RCK,kappa,0.134446822515,
+W8-S1c|S-RCK,delta,-1.65281725611,
+W8-S1c|S-RCK,nz,1.58905228726,
+W8-S1c|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W8-S1c|S-RCK,n_months,,нет данных
+W8-S1c|S-RCK,share_lam_changed,,нет данных
+W8-S1ne|W8-S1n,p1,0.905100064558,
+W8-S1ne|W8-S1n,S,14.0348257055,
+W8-S1ne|W8-S1n,kappa,0.167274774409,
+W8-S1ne|W8-S1n,delta,2.34767230376,
+W8-S1ne|W8-S1n,nz,1.8712737372,
+W8-S1ne|W8-S1n,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W8-S1ne|W8-S1n,n_months,,нет данных
+W8-S1ne|W8-S1n,share_lam_changed,,нет данных
+W8-S1ne|S-RCK,p1,0.704970948999,
+W8-S1ne|S-RCK,S,4.72224761054,
+W8-S1ne|S-RCK,kappa,0.140871693533,
+W8-S1ne|S-RCK,delta,0.665231018182,
+W8-S1ne|S-RCK,nz,0.296901363649,
+W8-S1ne|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W8-S1ne|S-RCK,n_months,,нет данных
+W8-S1ne|S-RCK,share_lam_changed,,нет данных
