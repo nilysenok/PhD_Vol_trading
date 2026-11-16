@@ -1,0 +1,38 @@
+# wp-full-1 · масштаб квадратов P1s против P1, Ж-281 п. 3 · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение; P-ряды не кандидаты (B8 не пройден, Ж-280)
+# записано 2026-11-16T14:02:25 по часам машины; код sha256 ba8b186a65ef683ef511ad4dc1e9e7deaa440974bd0cc83fa50b308a830850da (models_v2/s18/wp_full.py, models_v2/s18/a_eval_tab.py, models_v2/s18/a_eval_stat.py, models_v2/s18/w1_eval_cfg.py, models_v2/s18/wp_walk.py)
+# входы sha256: data/regen/harj_struct/W5/P/W5-P1.parquet=78ce0493e99fbbe02c2616765b7b77cb1db53157c9032fde2a3574a4d2e97e92; data/regen/harj_struct/W5/P/W5-P2.parquet=703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4; data/regen/harj_struct/W5/P/W5-P1s.parquet=8a5686b2352e4768bd3ca8ceedf442fd183bfadf533582b38aebb4b268d2c041; data/regen/harj_struct/W5/P/W5-P1e.parquet=b8e659f1dcbe78157d2df9910d118b83ee4b8371ce58f20a72f98e68fdcd8488; data/regen/harj_struct/W4/O/W4-O1a.parquet=725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; docs/otchety/harj_struct/W5/P/EVAL_STATS.csv=f465e28fdc82a6027dd0f8806dd6776403b977da4c4a1ab8a695d1bc70c39239; K2, K3 — `w1_eval_cfg.real_controls`
+block,key,value,note
+прогнозы,max_abs_dlnF,0.00137565323463,"активные даты вне маски, n = 1548"
+прогнозы,median_abs_dlnF,6.48312166029e-05,
+прогнозы,n_dates_abs_dlnF_gt_1e-6,1537,из 1548
+прогнозы,corr_lnF,0.999999979664,
+прогнозы,corr_lnA,0.999999659364,
+качество,qlike_h,0.212578166216,"P1s против P1, 2198 дат"
+качество,qlike_b,0.212582451365,"P1s против P1, 2198 дат"
+качество,delta_pct,-0.00201575846643,"P1s против P1, 2198 дат"
+качество,lo90,-0.00525502416292,"P1s против P1, 2198 дат"
+качество,hi90,0.00209584267926,"P1s против P1, 2198 дат"
+качество,p_dm,0.187253343195,"P1s против P1, 2198 дат"
+качество,p_boot,0.184781521848,"P1s против P1, 2198 дат"
+нуль B8 (синтетика),cost_W5-P1_seed10,1.08788236918,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1s_seed10,1.08701967432,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1_seed11,0.659850249086,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1s_seed11,0.6587925669,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1_seed12,0.741072952157,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1s_seed12,0.73932460424,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1_seed13,0.581177080726,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1s_seed13,0.580725199099,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1_seed14,0.46920059903,"% к F⁰, активные даты"
+нуль B8 (синтетика),cost_W5-P1s_seed14,0.468475683474,"% к F⁰, активные даты"
+параметры,median_gamma_q_P1_z1,0.0527906071772,"коэффициент z̃², 75 месяцев"
+параметры,median_gamma_q_P1s_z1_in_z2_units,0.0527071331436,p/sd_T
+параметры,max_abs_diff_gamma_q_z1,0.000119998928911,в единицах z̃²
+параметры,median_sd_T_zq_z1,1.78163713994,
+параметры,median_gamma_q_P1_z2,-0.0172320084347,"коэффициент z̃², 75 месяцев"
+параметры,median_gamma_q_P1s_z2_in_z2_units,-0.0171905704976,p/sd_T
+параметры,max_abs_diff_gamma_q_z2,7.41739064383e-05,в единицах z̃²
+параметры,median_sd_T_zq_z2,1.75652603844,
+параметры,median_gamma_q_P1_z3,0.00874834299739,"коэффициент z̃², 75 месяцев"
+параметры,median_gamma_q_P1s_z3_in_z2_units,0.00873235858273,p/sd_T
+параметры,max_abs_diff_gamma_q_z3,4.63253820572e-05,в единицах z̃²
+параметры,median_sd_T_zq_z3,1.57674135794,

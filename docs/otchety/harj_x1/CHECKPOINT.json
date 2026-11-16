@@ -3873,6 +3873,170 @@
   },
   "rows": 4
  },
+ "S.W5.P.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "46c491de4985a7ef8495da45ae1970c8b7d6206932e4e577dcb26fbaffbc1f18",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-P1": {
+    "base": "W5-P2",
+    "delta_pct": 0.9336292930253604,
+    "hi90": 2.6136278734032303,
+    "lo90": -0.969208550535307,
+    "p_dm": 0.8348156825295381,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-P1",
+    "series": "W5-P1",
+    "verdict": "численно не лучше W5-P2; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-P1c1": {
+    "base": "W5-P1e",
+    "delta_pct": -2.9311897145656833,
+    "hi90": 0.5427544297145025,
+    "lo90": -7.825383374275895,
+    "p_dm": 0.12306874238906015,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.1382,
+    "row": "H-P1c1",
+    "series": "W5-P1",
+    "verdict": "численно лучше W5-P1e; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-P2": {
+    "base": "S-RCK",
+    "delta_pct": -1.1367562827211073,
+    "hi90": 2.3039280301106726,
+    "lo90": -6.236739373513775,
+    "p_dm": 0.32891136956049083,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.2897,
+    "row": "H-P2",
+    "series": "W5-P1",
+    "verdict": "численно лучше S-RCK; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-P:W5-P1s|W5-P1": {
+    "base": "W5-P1",
+    "delta_pct": -0.002015758466433262,
+    "hi90": 0.0020958426792592397,
+    "lo90": -0.005255024162919253,
+    "p_dm": 0.18725334319503503,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.1872,
+    "row": "H-P:W5-P1s|W5-P1",
+    "series": "W5-P1s",
+    "verdict": "численно лучше W5-P1; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-PK2": {
+    "base": "K2",
+    "delta_pct": -2.847099993306316,
+    "hi90": 1.6663010826608902,
+    "lo90": -8.76944661104217,
+    "p_dm": 0.18233337441180747,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.1892,
+    "row": "H-PK2",
+    "series": "W5-P1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-PK3": {
+    "base": "K3",
+    "delta_pct": -3.160146371224577,
+    "hi90": 1.2998964335593048,
+    "lo90": -9.101237791180582,
+    "p_dm": 0.15133819868698345,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.1683,
+    "row": "H-PK3",
+    "series": "W5-P1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-Pv1": {
+    "base": "S-RCK",
+    "delta_pct": -1.1387491269265293,
+    "hi90": 2.298885050380324,
+    "lo90": -6.236158422097252,
+    "p_dm": 0.3285054784472975,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.2897,
+    "row": "H-Pv1",
+    "series": "W5-P1s",
+    "verdict": "численно лучше S-RCK; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W3/K/W3-K1.parquet": "41941b326ec1173935eb1bd0490eb822a42099039c74ae7e4330202b92343ec1",
+   "data/regen/harj_struct/W3/K/W3-K1a.parquet": "d5facff4d08c242bee88572f0e1b3b70730131e32a36e4f454d35bd8d1600067",
+   "data/regen/harj_struct/W3/K/W3-K1d.parquet": "f793779675ec4dc93099bcd7e6ade0456b33f41a0ee740b43ae9e72616e52d72",
+   "data/regen/harj_struct/W5/P/W5-P1.parquet": "78ce0493e99fbbe02c2616765b7b77cb1db53157c9032fde2a3574a4d2e97e92",
+   "data/regen/harj_struct/W5/P/W5-P1e.parquet": "b8e659f1dcbe78157d2df9910d118b83ee4b8371ce58f20a72f98e68fdcd8488",
+   "data/regen/harj_struct/W5/P/W5-P1s.parquet": "8a5686b2352e4768bd3ca8ceedf442fd183bfadf533582b38aebb4b268d2c041",
+   "data/regen/harj_struct/W5/P/W5-P2.parquet": "703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4",
+   "docs/otchety/harj_struct/W5/P/REG.json": "671a4f6e7f6883acfb35699482bfa464db5fce84899469329d0ee10f69dde253"
+  },
+  "lag_main": 8,
+  "m_wave": 2,
+  "n": 2198,
+  "n_holm": 1022,
+  "n_holm_wide": 3749,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "8d4e21edd0b69f813944fcee20168fdff251f4ad844b08bc982d04dae2ec03ff",
+   "EVAL_CHANGE.csv": "3aceca86a52cda682c7e36f83e9d875fd8304e07cf04c1501c316f52e8548033",
+   "EVAL_FACTORIAL.csv": "e6e9aa7ec015bd1a1880d6e5b6d588888b57b1470c15aff7bf0247537713ca1b",
+   "EVAL_STATS.csv": "f465e28fdc82a6027dd0f8806dd6776403b977da4c4a1ab8a695d1bc70c39239",
+   "EVAL_TABLE.csv": "ba54cd771af70d090544c72624b467aa124ce1a1eb8f5e0312379516902bd595",
+   "EVAL_YEARS.csv": "b38260a7a8943dbcb5765d92e184be1261250d03fca1fe1109dcd0815809406f"
+  },
+  "plan_sha256": "bc2039b2085fa838a1fc1564362e89539fbb1ea996be30976d80516b7f42ff73",
+  "v": "w5-eval-1",
+  "written_at": "16.11.2026 13:36:36"
+ },
+ "S.W5.P.registered": {
+  "card_sha256": "e4287dcf670c734a293941bfc7d336e1d066c24f5cad35c385622add7442a579",
+  "ids": [
+   "W5-P1",
+   "W5-P2",
+   "W5-P1s",
+   "W5-P1e"
+  ],
+  "n": 1022,
+  "n_base": 1011,
+  "n_wide": 3749,
+  "n_wide_base": 3727,
+  "note": "Гипотеза и форма P1 предложены после просмотра K на всех 2198 датах (проверяющий K, 0,212582); исследовательское продолжение, не независимое подтверждение. Стадия А–В, без счёта на реальной RV t⁺. Сохранённые, без пересчёта: W3-K1a (d5facff4…, 0,214686), W3-K1 (41941b32…, 0,214039), W3-K1d (f7937796…, 0,215614); склад состояния — wk_store wk-1 (d377b46b…). Строки для плана: P1 против W3-K1a (нелинейность), P1 против P2 (распределение при равной форме), P1 и P2 против W3-K1, P1 против P1e, P1 против K2/K3 (на 10 %, номинально и после поправки раздельно); разложение Δ(X|S-RCK) = Δ(K1d|S-RCK) + Δ(X|K1d), X ∈ {K1a, P1, P1s, P2, K1}; справочно W1-A, S-RCK, S-RCD, X1, W5-G, K1. Выбора параметров нет (λ = 1e-3); детерминировано (без seeds). Синтетический порог B8 (≤ 0,50 %) не выполнен: цена шума P1 0,708 %, P2 0,691 % — раскрыто в CARD разд. 10.",
+  "plan_sha256": "bc2039b2085fa838a1fc1564362e89539fbb1ea996be30976d80516b7f42ff73",
+  "prior_bytes": 89275,
+  "prior_sha256": "7fee4bdca1cfe6e065905d00b4c71bebe9b37e390b1048937e22f17de5212e99",
+  "reg_sha256": "671a4f6e7f6883acfb35699482bfa464db5fce84899469329d0ee10f69dde253",
+  "registered_at": "16.11.2026 13:32:28",
+  "roles": {
+   "W5-P1": "main",
+   "W5-P1e": {
+    "kind": "retrain",
+    "role": "ctrl"
+   },
+   "W5-P1s": {
+    "role": "var",
+    "vs": [
+     "W5-P1"
+    ]
+   },
+   "W5-P2": {
+    "kind": "retrain",
+    "part": "mod",
+    "role": "abl"
+   }
+  },
+  "rows": 4
+ },
  "S.Z.eval": {
   "amended": {
    "at": "12.11.2026 01:58:56",

@@ -1,0 +1,53 @@
+# w5-eval-1 · статус: посчитано, предварительно · команда P · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1022 / 3749 из S.W5.P.registered; m волны 2; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W3/K/W3-K1.parquet=41941b326ec1173935eb1bd0490eb822a42099039c74ae7e4330202b92343ec1; data/regen/harj_struct/W3/K/W3-K1a.parquet=d5facff4d08c242bee88572f0e1b3b70730131e32a36e4f454d35bd8d1600067; data/regen/harj_struct/W3/K/W3-K1d.parquet=f793779675ec4dc93099bcd7e6ade0456b33f41a0ee740b43ae9e72616e52d72; data/regen/harj_struct/W5/P/W5-P1.parquet=78ce0493e99fbbe02c2616765b7b77cb1db53157c9032fde2a3574a4d2e97e92; data/regen/harj_struct/W5/P/W5-P1e.parquet=b8e659f1dcbe78157d2df9910d118b83ee4b8371ce58f20a72f98e68fdcd8488; data/regen/harj_struct/W5/P/W5-P1s.parquet=8a5686b2352e4768bd3ca8ceedf442fd183bfadf533582b38aebb4b268d2c041; data/regen/harj_struct/W5/P/W5-P2.parquet=703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4; docs/otchety/harj_struct/W5/P/REG.json=671a4f6e7f6883acfb35699482bfa464db5fce84899469329d0ee10f69dde253
+pair,key,value,text
+W5-P1|W5-P2,p1,0.892834086507,
+W5-P1|W5-P2,S,11.632840303,
+W5-P1|W5-P2,kappa,0.080258068426,
+W5-P1|W5-P2,delta,0.933629293025,
+W5-P1|W5-P2,nz,1.31250306942,
+W5-P1|W5-P2,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W5-P1|W5-P2,n_months,,нет данных
+W5-P1|W5-P2,share_lam_changed,,нет данных
+W5-P1|S-RCK,p1,0.926404131698,
+W5-P1|S-RCK,S,20.2739965918,
+W5-P1|S-RCK,kappa,0.0560696692226,
+W5-P1|S-RCK,delta,-1.13675628272,
+W5-P1|S-RCK,nz,4.84947163486,
+W5-P1|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W5-P1|S-RCK,n_months,,нет данных
+W5-P1|S-RCK,share_lam_changed,,нет данных
+W5-P1e|W5-P1,p1,0.93931568754,
+W5-P1e|W5-P1,S,23.9670704179,
+W5-P1e|W5-P1,kappa,0.125993827522,
+W5-P1e|W5-P1,delta,3.01970293645,
+W5-P1e|W5-P1,nz,5.25597129072,
+W5-P1e|W5-P1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W5-P1e|W5-P1,n_months,,нет данных
+W5-P1e|W5-P1,share_lam_changed,,нет данных
+W5-P1e|S-RCK,p1,0.881213686249,
+W5-P1e|S-RCK,S,10.1832172406,
+W5-P1e|S-RCK,kappa,0.18153594755,
+W5-P1e|S-RCK,delta,1.84861999088,
+W5-P1e|S-RCK,nz,1.1542698003,
+W5-P1e|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W5-P1e|S-RCK,n_months,,нет данных
+W5-P1e|S-RCK,share_lam_changed,,нет данных
+W5-P2|W5-P1,p1,0.892834086507,
+W5-P2|W5-P1,S,11.5252373114,
+W5-P2|W5-P1,kappa,0.080258068426,
+W5-P2|W5-P1,delta,-0.92499328476,
+W5-P2|W5-P1,nz,1.06621231744,
+W5-P2|W5-P1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W5-P2|W5-P1,n_months,,нет данных
+W5-P2|W5-P1,share_lam_changed,,нет данных
+W5-P2|S-RCK,p1,0.879922530665,
+W5-P2|S-RCK,S,13.1746426903,
+W5-P2|S-RCK,kappa,0.155695656909,
+W5-P2|S-RCK,delta,-2.0512346482,
+W5-P2|S-RCK,nz,1.76681620037,
+W5-P2|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W5-P2|S-RCK,n_months,,нет данных
+W5-P2|S-RCK,share_lam_changed,,нет данных
