@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "team": "M",
+  "card_sha256": "f3bd403e6188d6ac18b08c39ae1a820fc9319b99a3bda1aa7e65a36fdffddd11",
+  "rows": [
+    {
+      "id": "W3-M1",
+      "name": "PIT-амплитуда поправки W1-A над S-RCK на уровне конечного прогноза",
+      "formula": "δ_d = ln F_W1-A,d − ln F_S-RCK,d; F_d = F_S-RCK,d·exp(a_D·δ_d) (geo: ln F = (1−a)·ln F₀ + a·ln F₁); a_D в первый торговый день D месяца: P_D = {j: t⁺_j ≤ D, δ_j ≠ 0}; |P_D| < 252 ⇒ a = ½, иначе a_D = argmin_{a∈[0,05; 0,95]} Σ_{P_D} QLIKE(RV_j, F₀_j·e^{aδ_j})",
+      "params": "A0 = 0,5; N_MIN = 252 закрытых пар с δ ≠ 0; границы [0,05; 0,95]; расширяющееся окно по закрытым парам D_M (v6_1_wf.closed_rows, t⁺ ≤ D); бисекция 100 шагов; F₀ = R/rck.parquet, F₁ = W1/A/W1-A1.parquet (только чтение); детерминировано",
+      "status": "кандидат на проверку (Ж-278)",
+      "role": "main",
+      "abl": "S-RCK",
+      "abl1": "W1-A",
+      "amp": "pit",
+      "amp_form": "geo"
+    }
+  ]
+}

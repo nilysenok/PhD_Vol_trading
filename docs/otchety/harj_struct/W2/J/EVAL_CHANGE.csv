@@ -1,0 +1,69 @@
+# w2-eval-1 · статус: посчитано, предварительно · команда J · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 981 / 3667 из S.W2.J.registered; m волны 8; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W2/J/W2-J1.parquet=8ceaf4ed0c3697d38ecdeb6eacc0cbf8f12f652339703aaf5bc65b0e44bf209d; data/regen/harj_struct/W2/J/W2-J1a.parquet=7f90847b0fdad42509c8dfe0dc2e6dd58f9aefd3e9b19ec6d4fd99ef44141296; data/regen/harj_struct/W2/J/W2-J1b.parquet=590030da2dc80a15745d2d844e125e79cb45ef3dddc8e134cbb5b9446a046a64; data/regen/harj_struct/W2/J/W2-J1c.parquet=c1dcb287c502412d046f9280f9c5f7878a6bb7625add8607c62818dba6787631; docs/otchety/harj_struct/W2/J/REG.json=961f8c6a52b1539f66714c08a2a57f0270ade3a0a672cec05030600bf36ac90a
+pair,key,value,text
+W2-J1|W2-J1b,p1,0.110393802453,
+W2-J1|W2-J1b,S,0.525128339122,
+W2-J1|W2-J1b,kappa,0.0279380004163,
+W2-J1|W2-J1b,delta,-0.014671035757,
+W2-J1|W2-J1b,nz,0.00845943422234,
+W2-J1|W2-J1b,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса (изменения редкие, но крупные)"
+W2-J1|W2-J1b,n_months,,нет данных
+W2-J1|W2-J1b,share_lam_changed,,нет данных
+W2-J1|S-RCK,p1,0,
+W2-J1|S-RCK,S,0,
+W2-J1|S-RCK,kappa,,
+W2-J1|S-RCK,delta,0,
+W2-J1|S-RCK,nz,0,
+W2-J1|S-RCK,formulation,,алгоритмы почти не меняют прогноз
+W2-J1|S-RCK,n_months,,нет данных
+W2-J1|S-RCK,share_lam_changed,,нет данных
+W2-J1a|W2-J1,p1,0.344092963202,
+W2-J1a|W2-J1,S,1.71518026568,
+W2-J1a|W2-J1,kappa,0.0326111959972,
+W2-J1a|W2-J1,delta,0.0559340798147,
+W2-J1a|W2-J1,nz,0.0398844832801,
+W2-J1a|W2-J1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W2-J1a|W2-J1,n_months,,нет данных
+W2-J1a|W2-J1,share_lam_changed,,нет данных
+W2-J1a|S-RCK,p1,0.344092963202,
+W2-J1a|S-RCK,S,1.71518026568,
+W2-J1a|S-RCK,kappa,0.0326111959972,
+W2-J1a|S-RCK,delta,0.0559340798147,
+W2-J1a|S-RCK,nz,0.0398844832801,
+W2-J1a|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W2-J1a|S-RCK,n_months,,нет данных
+W2-J1a|S-RCK,share_lam_changed,,нет данных
+W2-J1b|W2-J1,p1,0.110393802453,
+W2-J1b|W2-J1,S,0.525205392193,
+W2-J1b|W2-J1,kappa,0.0279380004163,
+W2-J1b|W2-J1,delta,0.0146731884657,
+W2-J1b|W2-J1,nz,0.0084850794397,
+W2-J1b|W2-J1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W2-J1b|W2-J1,n_months,,нет данных
+W2-J1b|W2-J1,share_lam_changed,,нет данных
+W2-J1b|S-RCK,p1,0.110393802453,
+W2-J1b|S-RCK,S,0.525205392193,
+W2-J1b|S-RCK,kappa,0.0279380004163,
+W2-J1b|S-RCK,delta,0.0146731884657,
+W2-J1b|S-RCK,nz,0.0084850794397,
+W2-J1b|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W2-J1b|S-RCK,n_months,,нет данных
+W2-J1b|S-RCK,share_lam_changed,,нет данных
+W2-J1c|W2-J1,p1,0.0923176242737,
+W2-J1c|W2-J1,S,0.361761413654,
+W2-J1c|W2-J1,kappa,0.16559749266,
+W2-J1c|W2-J1,delta,0.0599067830422,
+W2-J1c|W2-J1,nz,0.00821579671625,
+W2-J1c|W2-J1,formulation,,алгоритмы почти не меняют прогноз
+W2-J1c|W2-J1,n_months,,нет данных
+W2-J1c|W2-J1,share_lam_changed,,нет данных
+W2-J1c|S-RCK,p1,0.0923176242737,
+W2-J1c|S-RCK,S,0.361761413654,
+W2-J1c|S-RCK,kappa,0.16559749266,
+W2-J1c|S-RCK,delta,0.0599067830422,
+W2-J1c|S-RCK,nz,0.00821579671625,
+W2-J1c|S-RCK,formulation,,алгоритмы почти не меняют прогноз
+W2-J1c|S-RCK,n_months,,нет данных
+W2-J1c|S-RCK,share_lam_changed,,нет данных

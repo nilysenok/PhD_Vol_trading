@@ -1,0 +1,69 @@
+# w3-eval-1 · статус: посчитано, предварительно · команда L · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1005 / 3715 из S.W3.L.registered; m волны 8; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W3/L/W3-L1.parquet=310e09d10214c82e2f8203169e8f1193123d65b280e9ac9735b8f60ed8cfd9da; data/regen/harj_struct/W3/L/W3-L1a.parquet=ecb7873e92672d04fca50086f373e3b9ab47dfe48225fb7d10fc88de09217bb0; data/regen/harj_struct/W3/L/W3-L1b.parquet=e8db2ad31b61bc0ee4101814bdd2e29f0ebb7d50ea5c5af213cacf8fe959a944; data/regen/harj_struct/W3/L/W3-L1c.parquet=38c31c48e5f77f87510f09d042fa8d73bf869a8c7d583af236ce7277f53346b3; docs/otchety/harj_struct/W3/L/REG.json=a227801be25bd6a18f69bad78312dd1c78a02297178d1ddf98e1e531c7ba90f6
+pair,key,value,text
+W3-L1|W3-L1a,p1,0.0413169786959,
+W3-L1|W3-L1a,S,0.365114648367,
+W3-L1|W3-L1a,kappa,0.166569039604,
+W3-L1|W3-L1a,delta,0.0608167963239,
+W3-L1|W3-L1a,nz,0.00406092541117,
+W3-L1|W3-L1a,formulation,,алгоритмы почти не меняют прогноз
+W3-L1|W3-L1a,n_months,75,
+W3-L1|W3-L1a,share_lam_changed,0.0133333333333,
+W3-L1|S-RCK,p1,0.119431891543,
+W3-L1|S-RCK,S,0.793776003022,
+W3-L1|S-RCK,kappa,0.16492937773,
+W3-L1|S-RCK,delta,0.130916982236,
+W3-L1|S-RCK,nz,0.0237324664393,
+W3-L1|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W3-L1|S-RCK,n_months,75,
+W3-L1|S-RCK,share_lam_changed,0.12,
+W3-L1a|W3-L1,p1,0.0413169786959,
+W3-L1a|W3-L1,S,0.364892732297,
+W3-L1a|W3-L1,kappa,0.166569039604,
+W3-L1a|W3-L1,delta,-0.0607798319773,
+W3-L1a|W3-L1,nz,0.00406169238362,
+W3-L1a|W3-L1,formulation,,алгоритмы почти не меняют прогноз
+W3-L1a|W3-L1,n_months,75,
+W3-L1a|W3-L1,share_lam_changed,0.0133333333333,
+W3-L1a|S-RCK,p1,0.109102646869,
+W3-L1a|S-RCK,S,0.710709052967,
+W3-L1a|S-RCK,kappa,0.0985742039506,
+W3-L1a|S-RCK,delta,0.0700575791367,
+W3-L1a|S-RCK,nz,0.0247693997878,
+W3-L1a|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W3-L1a|S-RCK,n_months,75,
+W3-L1a|S-RCK,share_lam_changed,0.106666666667,
+W3-L1b|W3-L1,p1,0.020658489348,
+W3-L1b|W3-L1,S,0.256317295685,
+W3-L1b|W3-L1,kappa,0.138247816415,
+W3-L1b|W3-L1,delta,-0.0354353064378,
+W3-L1b|W3-L1,nz,0.00441859212391,
+W3-L1b|W3-L1,formulation,,алгоритмы почти не меняют прогноз
+W3-L1b|W3-L1,n_months,75,
+W3-L1b|W3-L1,share_lam_changed,0.0266666666667,
+W3-L1b|S-RCK,p1,0.127178825048,
+W3-L1b|S-RCK,S,0.809656884167,
+W3-L1b|S-RCK,kappa,0.117871269707,
+W3-L1b|S-RCK,delta,0.0954352849641,
+W3-L1b|S-RCK,nz,0.0243882364212,
+W3-L1b|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W3-L1b|S-RCK,n_months,75,
+W3-L1b|S-RCK,share_lam_changed,0.106666666667,
+W3-L1c|W3-L1,p1,0.0374435119432,
+W3-L1c|W3-L1,S,0.338242436997,
+W3-L1c|W3-L1,kappa,0.159343110952,
+W3-L1c|W3-L1,delta,-0.0538966021673,
+W3-L1c|W3-L1,nz,0.00374639559668,
+W3-L1c|W3-L1,formulation,,алгоритмы почти не меняют прогноз
+W3-L1c|W3-L1,n_months,75,
+W3-L1c|W3-L1,share_lam_changed,0.0133333333333,
+W3-L1c|S-RCK,p1,0.0858618463525,
+W3-L1c|S-RCK,S,0.642980442603,
+W3-L1c|S-RCK,kappa,0.119676766453,
+W3-L1c|S-RCK,delta,0.0769498202634,
+W3-L1c|S-RCK,nz,0.023403936717,
+W3-L1c|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W3-L1c|S-RCK,n_months,75,
+W3-L1c|S-RCK,share_lam_changed,0.106666666667,

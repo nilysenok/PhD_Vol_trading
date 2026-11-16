@@ -4,6 +4,7 @@ N = база + строки (старое правило), N = числу стр
 честная копия — контроль силы (rc 0, № 184). Основное дерево не правится."""
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 from pathlib import Path
 
@@ -96,11 +97,27 @@ def _plant(name: str, edits, tmp_path: Path) -> Path:
     return d
 
 
+_FUT = {}
+
+
+def _run(name, tmp_path):
+    d = _plant(name, MUTANTS[name][0], tmp_path)
+    return subprocess.run([sys.executable, "-W", "ignore", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rf", *TESTS], cwd=ROOT, env={**os.environ, "W1_MUT_DIR": str(d)}, capture_output=True, text=True)
+
+
+def _result(name, tmp_path):
+    """Все мутанты запускаются параллельно (6 потоков) при первом обращении — набор укладывается в лимит хука; у каждого свой каталог и процесс."""
+    if not _FUT:
+        pool = ThreadPoolExecutor(6)
+        for n in MUTANTS:
+            _FUT[n] = pool.submit(_run, n, tmp_path)
+    return _FUT[name].result()
+
+
 @pytest.mark.parametrize("name", sorted(MUTANTS))
 def test_mutant_is_caught(name, tmp_path):
     edits, must = MUTANTS[name]
-    d = _plant(name, edits, tmp_path)
-    r = subprocess.run([sys.executable, "-W", "ignore", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rf", *TESTS], cwd=ROOT, env={**os.environ, "W1_MUT_DIR": str(d)}, capture_output=True, text=True)
+    r = _result(name, tmp_path)
     if name == "HONEST":
         assert r.returncode == 0, r.stdout[-1500:]       # контроль силы: честная копия проходит (№ 184)
         return

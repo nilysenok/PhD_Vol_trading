@@ -62,10 +62,13 @@ def take_slot(n: int, wait: float):
         time.sleep(2)
 
 
-def run(team: str, threads: int, n: int, wait: float, cmd: list) -> int:
+def run(team: str, threads: int, n: int, wait: float, cmd: list, wave: str = "W1") -> int:
+    from models_v2.s18.w1_reg_w2 import WAVE_TEAMS     # таблица волн: --wave Wk принимает команды волны (общие слоты и журнал с W1)
+    real, team = team, ("A" if team and team in WAVE_TEAMS.get(wave, "") else team)
     if team not in tuple("ABCDEF") or not cmd or not 1 <= threads <= CORES // n:
-        print("очередь: нужны --team A…F, команда после --, 1 ≤ --threads ≤ %d" % (CORES // n))
+        print("очередь: нужны --team A…F (при --wave Wk — команды волны: W2 G…J, W3 K…N, W4 O), команда после --, 1 ≤ --threads ≤ %d" % (CORES // n))
         return 3
+    team = real
     why = refuse_reason()
     if why:
         log(team, "отказ: " + why, "-", 3, cmd)
@@ -117,7 +120,7 @@ def main(argv) -> int:
     if argv[:1] == ["run"] and "--" in argv:
         head, cmd = argv[1:argv.index("--")], argv[argv.index("--") + 1:]
         opt = lambda k, d: type(d)(head[head.index(k) + 1]) if k in head else d
-        return run(opt("--team", "").upper(), opt("--threads", 1), opt("--slots", N_SLOTS), opt("--wait", 0.0), cmd)
+        return run(opt("--team", "").upper(), opt("--threads", 1), opt("--slots", N_SLOTS), opt("--wait", 0.0), cmd, opt("--wave", "W1"))
     print(__doc__)
     return 2
 
