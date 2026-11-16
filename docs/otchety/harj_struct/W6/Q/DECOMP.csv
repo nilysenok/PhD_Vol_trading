@@ -1,0 +1,14 @@
+# wq-full-1 · разложение уровень / линейная форма / квадраты · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# записано 2026-11-16T15:27:02 по часам машины; код sha256 809999b1c9443d31830fdfc469e3782232f62339b20b3d002e3089e6983b6d06 (models_v2/s18/wq_full.py, models_v2/s18/a_eval_tab.py, models_v2/s18/a_eval_stat.py, models_v2/s18/w1_eval_cfg.py)
+# входы sha256: data/regen/harj_struct/W6/Q/W6-Q1.parquet=3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94; data/regen/harj_struct/W6/Q/W6-Q2.parquet=7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87; data/regen/harj_struct/W6/Q/W6-Q1L.parquet=d4a31d3060a87cb6ad19fdbab5e1eddaaadcbde1f17da2ea10cae79876b2cbf7; data/regen/harj_struct/W6/Q/W6-Q1e.parquet=d9bb9316964ddbb0008afd7df4e9d994c49f793cce47a4cbefe7fb97aa949862; data/regen/harj_struct/W5/P/W5-P1.parquet=78ce0493e99fbbe02c2616765b7b77cb1db53157c9032fde2a3574a4d2e97e92; data/regen/harj_struct/W5/P/W5-P1s.parquet=8a5686b2352e4768bd3ca8ceedf442fd183bfadf533582b38aebb4b268d2c041; data/regen/harj_struct/W5/P/W5-P2.parquet=703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4; data/regen/harj_struct/W4/O/W4-O1a.parquet=725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W3/K/W3-K1a.parquet=d5facff4d08c242bee88572f0e1b3b70730131e32a36e4f454d35bd8d1600067; data/regen/harj_struct/W3/K/W3-K1d.parquet=f793779675ec4dc93099bcd7e6ade0456b33f41a0ee740b43ae9e72616e52d72; data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; docs/otchety/harj_struct/W6/Q/EVAL_STATS.csv=6c64d1447b4bd39b70570c802e9240651299f822a7479ba446b830e61bdad73e; K2, K3 — `w1_eval_cfg.real_controls`
+series,part,delta_pct_vs_S_RCK,total
+W6-Q1,уровень (W3-K1d),0.272947954921,-1.43248110485
+W6-Q1,линейная форма (W6-Q1L − W3-K1d),-0.662027103169,-1.43248110485
+W6-Q1,квадраты (W6-Q1 − W6-Q1L),-1.0434019566,-1.43248110485
+W5-P1,уровень (W3-K1d),0.272947954921,-1.13675628272
+W5-P1,линейная форма (W3-K1a − W3-K1d),-0.43165447323,-1.13675628272
+W5-P1,квадраты (W5-P1 − W3-K1a),-0.978049764411,-1.13675628272
+W6-Q2,уровень (W3-K1d),0.272947954921,-1.25897640917
+W6-Q2,форма целиком (W6-Q2 − W3-K1d; пути без квадратов не зарегистрировано),-1.53192436409,-1.25897640917
+W5-P2,уровень (W3-K1d),0.272947954921,-2.0512346482
+W5-P2,форма целиком (W5-P2 − W3-K1d; пути без квадратов не зарегистрировано),-2.32418260312,-2.0512346482
