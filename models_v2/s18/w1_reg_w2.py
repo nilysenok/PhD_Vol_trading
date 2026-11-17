@@ -12,7 +12,7 @@ W2_PLAN, W2_TEAMS = W2_DOCS / "W2_STAT_PLAN.md", tuple("GHIJ")
 W3_DOCS, W3_OUT = ROOT / "docs/otchety/harj_struct/W3", ROOT / "data/regen/harj_struct/W3"
 W3_PLAN, W3_TEAMS = W3_DOCS / "W3_STAT_PLAN.md", tuple("KLMN")
 KEYS = {"base_n", "base_nw", "res", "res_w", "rmax"}
-WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y"}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
+WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y", "W11": "Z"}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
 LATER_TEAMS = tuple("".join(t for w, t in WAVE_TEAMS.items() if w != "W2"))      # команды волн ≥ W3: правила W3 (план по волне)
 PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}      # ключи предыдущей волны — база (план N: все (n, n_wide) = (base_n, base_nw))
 

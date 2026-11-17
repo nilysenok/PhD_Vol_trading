@@ -264,8 +264,8 @@ def strip_later_waves(raw: bytes, pad: int, lo: int = 7) -> bytes:
 
 
 def frozen_w2_ok(raw: bytes, want: str) -> bool:
-    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…11 (W10 подключена: допуск, снятый при W9, не краснеет от строки W10)."""
-    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 12))
+    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…12 (W11 подключена: допуск, снятый при W10, не краснеет от строки W11)."""
+    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 13))
 
 
 def a_frozen(rec=None, texts=None):
