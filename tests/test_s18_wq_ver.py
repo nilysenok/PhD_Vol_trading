@@ -252,19 +252,20 @@ def a_reg(card=None, reg=None):
 W2 = "models_v2/s18/w1_reg_w2.py"
 
 
-def strip_later_waves(raw: bytes, pad: int) -> bytes:
-    """Ж-283 (класс B): строка `WAVE_TEAMS = {…}` без подстрок `, "Wk": "<буквы>"` для k ≥ 7; перед комментарием той же строки ровно `pad` пробелов (выравнивание); прочие строки — как есть."""
+def strip_later_waves(raw: bytes, pad: int, lo: int = 7) -> bytes:
+    """Ж-283 (класс B): строка `WAVE_TEAMS = {…}` без подстрок `, "Wk": "<буквы>"` для k ≥ lo (lo ≥ 7; по умолчанию 7); перед комментарием той же строки ровно `pad` пробелов (выравнивание); прочие строки — как есть."""
     out = []
     for ln in raw.decode("utf-8").splitlines(keepends=True):
         if ln.startswith("WAVE_TEAMS = "):
-            ln = re.sub(r',\s*"W(\d+)":\s*"[A-Za-z]+"', lambda m: "" if int(m.group(1)) >= 7 else m.group(0), ln)
+            ln = re.sub(r',\s*"W(\d+)":\s*"[A-Za-z]+"', lambda m: "" if int(m.group(1)) >= lo else m.group(0), ln)
             ln = re.sub(r"\}\s+#", "}" + " " * pad + "#", ln)
         out.append(ln)
     return "".join(out).encode("utf-8")
 
 
 def frozen_w2_ok(raw: bytes, want: str) -> bool:
-    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k)).hexdigest() == want for k in range(1, 9))
+    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…10."""
+    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 11))
 
 
 def a_frozen(rec=None, texts=None):

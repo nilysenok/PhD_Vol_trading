@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 S18 = ROOT / "models_v2/s18"
-TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py"]
+TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py"]
 W3T = ""
 MAN = "test_manifest_refusals"
 SCRATCH = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/55c27e01-73e8-4f18-a10e-aca82b29b6bd/scratchpad/w2_mut")
@@ -105,6 +105,20 @@ MUTANTS = {
     "W8l_guard_team_r_accepted_in_w8": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave] + "R"', 1)], ["w8.py::test_guard_other_waves_teams_refused_in_w8[R]"], {}),
     "W8m_guard_foreign_import_regex_w1": ([(GF, 'r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower()', 'r"w[a-f]_.*"', 1)], ["w8.py::test_guard_scan_w8_paths_and_foreign_imports"], {}),
     "W8n_guard_own_path_dropped": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["w8.py::test_guard_scan_w8_paths_and_foreign_imports"], {}),
+    # волна W9 (команда X); якоря не зависят от того, какая волна последняя
+    "W9a_table_w9_has_extra_team": ([(W2F, '"W9": "X"', '"W9": "XS"', 1)], ["w9.py::test_wave_cfg_and_table", "w9.py::test_known_answer_n_from_w9_line_key_and_plan_sha"], {}),
+    "W9b_base_from_w7_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W9" else 1)) for w in WAVE_TEAMS}', 1)], ["w9.py::test_wave_cfg_and_table", "w9.py::test_base_of_w9_is_s_w8_keys[w7_keys_only]"], {}),
+    "W9c_rmax_not_enforced": ([(W2F, "    if not 1 <= rows <= rmax:", '    if not 1 <= rows <= (rmax if wave != "W9" else 99):', 1)], ["w9.py::test_rmax_2_and_reserve_4_sum_over_all_s_w9[3-0-False]"], {}),
+    "W9d_reserve_ignores_other_w9_keys": ([(W2F, "    if used + rows > res:", '    if used + rows > res and wave != "W9":', 1)], ["w9.py::test_rmax_2_and_reserve_4_sum_over_all_s_w9[2-3-False]", "w9.py::test_rmax_2_and_reserve_4_sum_over_all_s_w9[1-4-False]"], {}),
+    "W9e_rmax_over_res_allowed": ([(W2F, '    if min(v.values()) < 1 or v["rmax"] > v["res"]:', '    if min(v.values()) < 1 or (v["rmax"] > v["res"] and wave != "W9"):', 1)], ["w9.py::test_w9_plan_without_valid_line_refuses_and_wave_stays"], {}),
+    "W9f_reserve_off_by_one_w9": ([(W2F, "    if used + rows > res:", '    if used + rows > res - (1 if wave == "W9" else 0):', 1)], ["w9.py::test_rmax_2_and_reserve_4_sum_over_all_s_w9[2-2-True]"], {}),
+    "W9g_snapshot_w9_includes_own_wave": ([(GF, 'if int(w[1:]) < k]', "if int(w[1:]) <= k]", 1)], ["w9.py::test_snapshot_w9_guards_w1_to_w8_incl_ws_wv_modules_but_not_own_wave", "w9.py::test_compare_w9_catches_changes_in_w1_to_w8_but_not_own_dir"], {}),
+    "W9h_snapshot_w9_without_ws_wv_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W8"))', 1)], ["w9.py::test_snapshot_w9_guards_w1_to_w8_incl_ws_wv_modules_but_not_own_wave", "w9.py::test_compare_w9_catches_change_in_wq_wv_modules_not_wx[ws_core-True]"], {}),
+    "W9i_snapshot_w9_without_w8_results": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w != "W8" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], ["w9.py::test_snapshot_w9_guards_w1_to_w8_incl_ws_wv_modules_but_not_own_wave", "w9.py::test_compare_w9_catches_changes_in_w1_to_w8_but_not_own_dir[8]"], {}),
+    "W9j_queue_x_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.values())', 1)], ["w9.py::test_queue_x_only_with_wave_w9"], {}),
+    "W9k_queue_s_allowed_in_w9": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("S" if wave == "W9" else ""))', 1)], ["w9.py::test_queue_other_teams_refused_in_w9_and_stuv_still_ok_in_w8"], {}),
+    "W9l_guard_team_s_accepted_in_w9": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave] + "S"', 1)], ["w9.py::test_guard_team_x_scan_and_foreign_import"], {}),
+    "W9m_guard_own_path_dropped": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["w9.py::test_guard_team_x_scan_and_foreign_import"], {}),
     # волна W3 (Ж-278)
     "X1_w3_base_from_w1_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W1." for w in WAVE_TEAMS}', 1)], [W3T + "test_known_answer_n_from_w3_line"], {}),
     "X2_snapshot_w3_without_w2_dirs": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w == "W1" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], [W3T + "test_snapshot_w3_guards_w2"], {}),
