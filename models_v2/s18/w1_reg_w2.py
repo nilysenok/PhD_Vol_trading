@@ -12,8 +12,8 @@ W2_PLAN, W2_TEAMS = W2_DOCS / "W2_STAT_PLAN.md", tuple("GHIJ")
 W3_DOCS, W3_OUT = ROOT / "docs/otchety/harj_struct/W3", ROOT / "data/regen/harj_struct/W3"
 W3_PLAN, W3_TEAMS = W3_DOCS / "W3_STAT_PLAN.md", tuple("KLMN")
 KEYS = {"base_n", "base_nw", "res", "res_w", "rmax"}
-WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y", "W11": "Z"}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
-LATER_TEAMS = tuple("".join(t for w, t in WAVE_TEAMS.items() if w != "W2"))      # команды волн ≥ W3: правила W3 (план по волне)
+WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y", "W11": "Z", "W12": ("AG", "ME", "RK", "CL")}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
+LATER_TEAMS = tuple(i for w, t in WAVE_TEAMS.items() if w != "W2" for i in tuple(t))      # команды волн ≥ W3: правила W3 (план по волне)
 PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}      # ключи предыдущей волны — база (план N: все (n, n_wide) = (base_n, base_nw))
 
 
@@ -75,7 +75,7 @@ LIST_OPT = ("base", "vs")      # с W4 (план W4 разд. 2): base — сп�
 
 def _list_wave(team: str) -> bool:
     """Команда волны ≥ W4: base и vs — списки (в W2/W3 base — строка, vs нет)."""
-    w = next((w for w, t in WAVE_TEAMS.items() if team in t), "W0")
+    w = next((w for w, t in WAVE_TEAMS.items() if team in tuple(t)), "W0")
     return int(w[1:]) >= 4
 
 
@@ -88,7 +88,7 @@ def _lists(rows: list, team: str) -> None:
     """W4+: base (только у var) — ≥ 2 различных непустых строк; vs (abl/ablx/ctrl/var) — ≥ 1 различных; элементы — id строк манифеста, контроли пакета или сохранённые каналы плана (`Wk-SAVED:`); id строки не в своём списке."""
     if not _list_wave(team):
         return
-    wave = next(w for w, t in WAVE_TEAMS.items() if team in t)
+    wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t))
     pl = wave_cfg(wave)[3]
     saved = {a for a in re.findall(r"(\S+?)=", " ".join(re.findall(r"^%s-SAVED:(.*)$" % wave, pl.read_text(encoding="utf-8"), re.M))) } if pl.exists() else set()
     known = {r["id"] for r in rows} | set(ARCHIVE) | saved

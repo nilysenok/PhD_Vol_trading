@@ -1,0 +1,24 @@
+# w12dx-1 · DX_FEAT · DEVELOPMENT / разведка на известной истории; не независимое подтверждение
+# записано 2026-11-17T16:23:37 по часам машины; код sha256 1a9aae7bc2b286b72a5e7cdd70c57f4de18b770284c3d09986050a1ad7b14988 (models_v2/s18/w12dx.py, models_v2/s18/w12dx_feat.py, models_v2/s18/w12dx_doc.py); зависимости sha256 f2714db91707624508eec8c3fe0c1d6361f666f2cbde3e6f7145209df50d4167 (models_v2/s18/w1_eval_cfg.py, models_v2/s18/wa_data.py, models_v2/s18/wk_data.py, models_v2/s18/w6dx_out.py, models_v2/s18/rr_data.py, models_v2/daily.py, models_v2/s17/fwd_src.py, models_v2/s16/x1_ya_walk.py, models_v2/s16/x1_w1_stat.py, models_v2/s16/x1_yb_feat.py, models_v2/s13/v6_0_q.py, models_v2/s4/prov4.py)
+# входы sha256: data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; wk_store=d377b46b168f986cecde321e186ef94622db3cb7119840621d7e678f1b5e9ae3; bars_SBER_IMOEX_16=c8f4729c878249d5e6bdcf0987bc7f2fbe7be75d2556f518bef1f510ecff2a3b
+group,feature,n_finite_real,n_finite_shift252
+G1,a_close,2198,2198
+G1,a_open,2197,2197
+G1,a_asym,2198,2198
+G1,a_ret,2198,2198
+G1,a_gap,2198,2198
+G2,b1,2198,1924
+G2,b5,2198,1924
+G2,b22,2198,1924
+G2,b66,2198,1924
+G2,bj,2198,2198
+G3,c_rq,2198,2198
+G3,c_rq5,2198,2198
+G3,c_20,2198,2198
+G3,c_miss,2198,2198
+G3,c_park,2198,2198
+G4,m_imx,2198,2198
+G4,m_rel,2198,2198
+G4,m_ret,2198,2198
+G4,m_gap,2198,2198
+G4,m_brd,2198,2198

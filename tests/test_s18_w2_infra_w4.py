@@ -151,7 +151,7 @@ def test_guard_team_o_only_with_wave_w4(capsys):
         assert G.main(["--wave", wave, "--team", "O"]) == 1 and "∉" in capsys.readouterr().out
     for x in "AGK":
         assert G.main(["--wave", "W4", "--team", x]) == 1 and "∉ O" in capsys.readouterr().out
-    assert G.main(["--wave", "W12", "--team", "O"]) == 2
+    assert G.main(["--wave", "W13", "--team", "O"]) == 2
 
 
 def test_guard_scan_w4_paths_and_imports(tmp_path):

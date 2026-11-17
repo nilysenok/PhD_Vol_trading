@@ -35,6 +35,23 @@ def test_honest_next_wave_w11_allowed():
     assert '"W11": "Z"' in RAW      # строка W11 в текущем файле (иначе тест слеп)
 
 
+def test_honest_next_waves_w12_tuple_and_w13_allowed():
+    assert '"W12": ("AG", "ME", "RK", "CL")' in RAW      # строка W12 в текущем файле (иначе тест слеп)
+    V.a_frozen(texts={V.W2: put('"W12": ("AG", "ME", "RK", "CL")', '"W12": ("AG", "ME", "RK", "CL"), "W13": ("AB", "CD")').encode("utf-8")})
+    V.a_frozen(texts={V.W2: put('"W12": ("AG", "ME", "RK", "CL")', '"W12": ("AG", "ME", "RK", "CL"), "W13": "E"').encode("utf-8")})
+
+
+def test_guard_frozen_exception_is_exact_patch_only():
+    g = (V.ROOT / V.GUARD).read_text(encoding="utf-8")
+    want = V.hashlib.sha256(V.undo_patches(g.encode("utf-8"), V.GUARD)).hexdigest()
+    assert V.frozen_ok(V.GUARD, g.encode("utf-8"), want)
+    for old, new in V.PATCHES[V.GUARD]:
+        assert g.count(new) == 1
+        assert not V.frozen_ok(V.GUARD, g.replace(new, new + " or True").encode("utf-8"), want)      # патч изменён
+    assert not V.frozen_ok(V.GUARD, g.replace('if wave != "W1"', 'if wave != "W0"').encode("utf-8"), want)      # иная строка
+    assert not V.frozen_ok("models_v2/s18/w1_reg.py", b"x", "0" * 64)      # прочие файлы — только точный sha
+
+
 def test_honest_without_later_waves_equals_frozen():
     V.a_frozen(texts={V.W2: put(', "W7": "R"', "").encode("utf-8")})
 
@@ -56,7 +73,15 @@ MUT = {
     "W6_komanda_izmenena_pri_stroke_W10": lambda: put('"W6": "Q"', '"W6": "QY"'),
     "W11_vtoroj_raz_v_drugom_meste": lambda: RAW + "\nWAVE_TEAMS['W11'] = 'Z'\n",
     "W11_nevernyj_klyuch": lambda: put('"W11": "Z"', '"V11": "Z"'),
-    "W6_komanda_izmenena_pri_stroke_W11": lambda: put('"W6": "Q"', '"W6": "QZ"'),}
+    "W6_komanda_izmenena_pri_stroke_W11": lambda: put('"W6": "Q"', '"W6": "QZ"'),
+    # W12-INFRA (17.11): строка W12 — кортеж идентификаторов; точные патчи V.PATCHES допустимы, любая иная правка — красный
+    "W12_vtoroj_raz_v_drugom_meste": lambda: RAW + "\nWAVE_TEAMS['W12'] = ('AG',)\n",
+    "W12_nevernyj_klyuch": lambda: put('"W12": ("AG", "ME", "RK", "CL")', '"V12": ("AG", "ME", "RK", "CL")'),
+    "W6_komanda_izmenena_pri_stroke_W12": lambda: put('"W6": "Q"', '"W6": "QZ"'),
+    "patch_LATER_izmenen": lambda: put('for i in tuple(t))', 'for i in t)', False),
+    "patch_list_wave_izmenen": lambda: put('if team in tuple(t)), "W0")', 'if team in tuple(t) or True), "W0")', False),
+    "patch_lists_izmenen": lambda: put('wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t))', 'wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t) or t)', False),
+    "pomenyana_drugaya_stroka_pri_patche": lambda: put('if w != "W2"', 'if w != "W3"', False)}
 
 
 @pytest.mark.parametrize("k", list(MUT), ids=list(MUT))

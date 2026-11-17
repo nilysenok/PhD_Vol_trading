@@ -250,22 +250,53 @@ def a_reg(card=None, reg=None):
 
 
 W2 = "models_v2/s18/w1_reg_w2.py"
+GUARD = "models_v2/s18/w1_guard.py"
+# W12-INFRA (17.11): идентификаторы команд из двух букв. Единственные допустимые правки замороженных файлов сверх строки волны — эти точные пары (старое, новое);
+# `undo_patches` возвращает прежний текст, sha которого обязан совпасть с ADMIT.json. Любая иная правка — красный.
+PATCHES = {
+    W2: [('LATER_TEAMS = tuple("".join(t for w, t in WAVE_TEAMS.items() if w != "W2"))', 'LATER_TEAMS = tuple(i for w, t in WAVE_TEAMS.items() if w != "W2" for i in tuple(t))'),
+         ('if team in t), "W0")', 'if team in tuple(t)), "W0")'),
+         ('wave = next(w for w, t in WAVE_TEAMS.items() if team in t)', 'wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t))')],
+    GUARD: [('w = next((w for w, t in WAVE_TEAMS.items() if x in t), None)', 'w = next((w for w, t in WAVE_TEAMS.items() if x in tuple(t)), None)'),
+            ('if re.fullmatch(r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower(), m) and m[1] != x.lower()]',
+             'if any(m.startswith("w%s_" % o.lower()) for o in next((tuple(t) for t in WAVE_TEAMS.values() if x in tuple(t)), tuple("ABCDEF")) if o != x)]')],
+}
+TABLE_VALUE = r'(?:"[A-Za-z]+"|\(\s*"[A-Za-z]+"(?:\s*,\s*"[A-Za-z]+")*\s*\))'      # значение волны: строка букв или кортеж идентификаторов (с W12)
+
+
+def undo_patches(raw: bytes, f: str) -> bytes:
+    s = raw.decode("utf-8")
+    for old, new in PATCHES.get(f, ()):
+        if s.count(new) == 1:
+            s = s.replace(new, old)
+    return s.encode("utf-8")
 
 
 def strip_later_waves(raw: bytes, pad: int, lo: int = 7) -> bytes:
-    """Ж-283 (класс B): строка `WAVE_TEAMS = {…}` без подстрок `, "Wk": "<буквы>"` для k ≥ lo (lo ≥ 7; по умолчанию 7); перед комментарием той же строки ровно `pad` пробелов (выравнивание); прочие строки — как есть."""
+    """Ж-283 (класс B): строка `WAVE_TEAMS = {…}` без подстрок `, "Wk": "<буквы>"` / `, "Wk": ("<id>", …)` для k ≥ lo (lo ≥ 7; по умолчанию 7); перед комментарием той же строки ровно `pad` пробелов (выравнивание); прочие строки — как есть."""
     out = []
     for ln in raw.decode("utf-8").splitlines(keepends=True):
         if ln.startswith("WAVE_TEAMS = "):
-            ln = re.sub(r',\s*"W(\d+)":\s*"[A-Za-z]+"', lambda m: "" if int(m.group(1)) >= lo else m.group(0), ln)
+            ln = re.sub(r',\s*"W(\d+)":\s*' + TABLE_VALUE, lambda m: "" if int(m.group(1)) >= lo else m.group(0), ln)
             ln = re.sub(r"\}\s+#", "}" + " " * pad + "#", ln)
         out.append(ln)
     return "".join(out).encode("utf-8")
 
 
 def frozen_w2_ok(raw: bytes, want: str) -> bool:
-    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…12 (W11 подключена: допуск, снятый при W10, не краснеет от строки W11)."""
-    return hashlib.sha256(raw).hexdigest() == want or any(hashlib.sha256(strip_later_waves(raw, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 13))
+    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…14 (W12 подключена; W13 — следующая),
+    с откатом точных патчей W12-INFRA (`PATCHES`) и без него."""
+    for r in (raw, undo_patches(raw, W2)):
+        if hashlib.sha256(r).hexdigest() == want or any(hashlib.sha256(strip_later_waves(r, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 15)):
+            return True
+    return False
+
+
+def frozen_ok(f: str, raw: bytes, want: str) -> bool:
+    """Замороженный файл допуска: `w1_reg_w2.py` — `frozen_w2_ok`; `w1_guard.py` — sha до или после отката патча W12-INFRA; прочие — только точное совпадение."""
+    if f == W2:
+        return frozen_w2_ok(raw, want)
+    return hashlib.sha256(raw).hexdigest() == want or (f in PATCHES and hashlib.sha256(undo_patches(raw, f)).hexdigest() == want)
 
 
 def a_frozen(rec=None, texts=None):
@@ -278,7 +309,7 @@ def a_frozen(rec=None, texts=None):
         raw = (texts or {}).get(f)
         raw = (ROOT / f).read_bytes() if raw is None else raw
         want = {**rec["sha256"]["files"], **rec["sha256"]["closure"]}[f]
-        return want if f == W2 and frozen_w2_ok(raw, want) else hashlib.sha256(raw).hexdigest()
+        return want if frozen_ok(f, raw, want) else hashlib.sha256(raw).hexdigest()
     cur = {f: cur_sha(f) for f in list(rec["sha256"]["files"]) + list(rec["sha256"]["closure"])}
     reg = "docs/otchety/harj_struct/W6/Q/REG.json"      # REG.json — отдельно: a_reg_marking (разрешена только разметка оценщика, Ж-282 класс B)
     bad = [f for part in ("files", "closure") for f, h in rec["sha256"][part].items() if f != reg and cur[f] != h]

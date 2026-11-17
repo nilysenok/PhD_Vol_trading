@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 S18 = ROOT / "models_v2/s18"
-TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py"]
+TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py", "tests/test_s18_w2_infra_w12.py"]
 W3T = ""
 MAN = "test_manifest_refusals"
 SCRATCH = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/55c27e01-73e8-4f18-a10e-aca82b29b6bd/scratchpad/w2_mut")
@@ -21,6 +21,13 @@ PLAN_RET = '    return v["base_n"] + v["res"], v["base_n"], v["base_nw"] + v["re
 W1_BRANCH = "        TEAMS, DOCS, OUT, PLAN, W1_BASE_N, W1_BASE_NW, W1_RES, W1_RES_W, W1_RMAX = _W1\n"
 GUARD_OWN = '    if x in "GHIJ":\n        return ("W2/" + x) in text or ("w2/" + x.lower()) in text\n'
 W2F, REGF, GF, QF = "w1_reg_w2.py", "w1_reg.py", "w1_guard.py", "w1_queue.py"
+# W12-INFRA: чужие модули той же волны — по префиксу `w<id>_` остальных команд волны (идентификаторы из 1–2 букв); мутант «только A…F» слеп к волнам ≥ W2
+FOREIGN = 'any(m.startswith("w%s_" % o.lower()) for o in next((tuple(t) for t in WAVE_TEAMS.values() if x in tuple(t)), tuple("ABCDEF")) if o != x)'
+FOREIGN_NO_US = FOREIGN.replace('"w%s_"', '"w%s"')      # префикс без подчёркивания: `wmeta_util` принят за модуль команды ME
+FOREIGN_W1 ='any(m.startswith("w%s_" % o.lower()) for o in tuple("ABCDEF") if o != x)'
+LATER = 'LATER_TEAMS = tuple(i for w, t in WAVE_TEAMS.items() if w != "W2" for i in tuple(t))'
+SUBSTR_LIST_WAVE = 'if team in tuple(t)), "W0")'
+SUBSTR_OWN = 'if x in tuple(t)), None)'
 
 MUTANTS = {
     "HONEST": ([], [], {}),
@@ -66,7 +73,7 @@ MUTANTS = {
     "W5h_snapshot_w5_without_wo_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W4"))', 1)],
                                           ["w5.py::test_snapshot_w5_guards_w1_to_w4", "w5.py::test_compare_w5_catches_change_in_wo_module"], {}),
     "W5i_guard_own_path_dropped": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["w5.py::test_guard_scan_w5_paths_and_imports"], {}),
-    "W5j_guard_foreign_import_regex_w1": ([(GF, 'r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower()', 'r"w[a-f]_.*"', 1)], ["w5.py::test_guard_foreign_import_filter_for_w5_team_via_patched_table"], {}),
+    "W5j_guard_foreign_import_regex_w1": ([(GF, FOREIGN, FOREIGN_W1, 1)], ["w5.py::test_guard_foreign_import_filter_for_w5_team_via_patched_table"], {}),
     "W5k_guard_team_p_any_wave": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else "OP"', 1)], ["w5.py::test_guard_team_p_only_with_wave_w5"], {}),
     "W5l_queue_p_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.values())', 1)], ["w5.py::test_queue_p_only_with_wave_w5_and_o_refused_in_w5"], {}),
     "W5m_queue_o_allowed_in_w5": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("O" if wave == "W5" else ""))', 1)], ["w5.py::test_queue_p_only_with_wave_w5_and_o_refused_in_w5"], {}),
@@ -103,7 +110,7 @@ MUTANTS = {
     "W8j_queue_stuv_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.values())', 1)], ["w8.py::test_queue_stuv_only_with_wave_w8"], {}),
     "W8k_queue_r_allowed_in_w8": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("R" if wave == "W8" else ""))', 1)], ["w8.py::test_queue_r_and_q_refused_in_w8_and_s_refused_in_w7"], {}),
     "W8l_guard_team_r_accepted_in_w8": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave] + "R"', 1)], ["w8.py::test_guard_other_waves_teams_refused_in_w8[R]"], {}),
-    "W8m_guard_foreign_import_regex_w1": ([(GF, 'r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower()', 'r"w[a-f]_.*"', 1)], ["w8.py::test_guard_scan_w8_paths_and_foreign_imports"], {}),
+    "W8m_guard_foreign_import_regex_w1": ([(GF, FOREIGN, FOREIGN_W1, 1)], ["w8.py::test_guard_scan_w8_paths_and_foreign_imports"], {}),
     "W8n_guard_own_path_dropped": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["w8.py::test_guard_scan_w8_paths_and_foreign_imports"], {}),
     # волна W9 (команда X); якоря не зависят от того, какая волна последняя
     "W9a_table_w9_has_extra_team": ([(W2F, '"W9": "X"', '"W9": "XS"', 1)], ["w9.py::test_wave_cfg_and_table", "w9.py::test_known_answer_n_from_w9_line_key_and_plan_sha"], {}),
@@ -147,6 +154,20 @@ MUTANTS = {
     "W11k_queue_y_allowed_in_w11": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (WAVE_TEAMS.get(wave, "") + ("Y" if wave == "W11" else ""))', 1)], ["w11.py::test_queue_other_teams_refused_in_w11_and_y_still_ok_in_w10"], {}),
     "W11l_guard_team_y_accepted_in_w11": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave] + "Y"', 1)], ["w11.py::test_guard_team_z_scan_and_foreign_import"], {}),
     "W11m_guard_own_path_dropped": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["w11.py::test_guard_team_z_scan_and_foreign_import"], {}),
+    # волна W12 (команды AG, ME, RK — идентификаторы из двух букв); якоря не зависят от того, какая волна последняя
+    "W12a_table_w12_has_extra_id": ([(W2F, '"W12": ("AG", "ME", "RK", "CL")', '"W12": ("AG", "ME", "RK", "CL", "ZZ")', 1)], ["w12.py::test_wave_cfg_and_table"], {}),
+    "W12b_list_wave_substring_instead_of_exact": ([(W2F, SUBSTR_LIST_WAVE, 'if team in "".join(t)), "W0")', 1)], ["w12.py::test_list_wave_exact_for_old_teams_and_new_ids"], {}),
+    "W12c_guard_own_substring_instead_of_exact": ([(GF, SUBSTR_OWN, 'if x in "".join(t)), None)', 1)], ["w12.py::test_guard_own_is_exact"], {}),
+    "W12d_queue_substring_instead_of_exact": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join(WAVE_TEAMS.get(wave, ""))', 1)], ["w12.py::test_queue_substrings_and_old_teams_refused_in_w12"], {}),
+    "W12e_old_team_letter_in_w12": ([(W2F, '"W12": ("AG", "ME", "RK", "CL")', '"W12": ("AG", "ME", "RK", "G")', 1)], ["w12.py::test_wave_cfg_and_table", "w12.py::test_ids_globally_unique_exact_and_not_substrings_of_old_values"], {}),
+    "W12f_foreign_prefix_without_underscore": ([(GF, FOREIGN, FOREIGN_NO_US, 1)], ["w12.py::test_guard_team_scan_main_and_foreign_import"], {}),
+    "W12g_id_prefix_equals_module_group_of_team_a": ([(W2F, '"W12": ("AG", "ME", "RK", "CL")', '"W12": ("AG", "ME", "RK", "A")', 1)], ["w12.py::test_id_prefixes_do_not_collide_with_infra_groups", "w12.py::test_wave_cfg_and_table"], {}),
+    "W12h_earlier_prefix_first_letter_only": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower()[0] for x in WAVE_TEAMS[w]))', 1)], ["w12.py::test_snapshot_w13_guards_w12_modules_by_id_prefix"], {}),
+    "W12i_snapshot_w12_includes_own_wave": ([(GF, 'if int(w[1:]) < k]', "if int(w[1:]) <= k]", 1)], ["w12.py::test_snapshot_w12_guards_w1_to_w11_incl_wz_but_not_own_wave", "w12.py::test_compare_w12_catches_changes_in_w1_to_w11_but_not_own_dir[1]"], {}),
+    "W12j_queue_ids_of_any_wave_allowed": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join("".join(t) for t in WAVE_TEAMS.values())', 1)], ["w12.py::test_queue_w12_ids_only_with_wave_w12", "w12.py::test_queue_substrings_and_old_teams_refused_in_w12"], {}),
+    "W12m_later_teams_split_into_letters": ([(W2F, LATER, 'LATER_TEAMS = tuple("".join("".join(t) for w, t in WAVE_TEAMS.items() if w != "W2"))', 1)], ["w12.py::test_wave_cfg_and_table"], {}),
+    "W12n_base_from_w10_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W12" else 1)) for w in WAVE_TEAMS}', 1)], ["w12.py::test_wave_cfg_and_table", "w12.py::test_base_of_w12_is_s_w11_keys[w10_keys_only]"], {}),
+    "W12o_guard_own_ignores_id_length": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if w:\n        return ("%s/%s" % (w, x[0]))', 1)], ["w12.py::test_guard_own_is_exact"], {}),
     # волна W3 (Ж-278)
     "X1_w3_base_from_w1_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W1." for w in WAVE_TEAMS}', 1)], [W3T + "test_known_answer_n_from_w3_line"], {}),
     "X2_snapshot_w3_without_w2_dirs": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w == "W1" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], [W3T + "test_snapshot_w3_guards_w2"], {}),
@@ -215,7 +236,7 @@ MUTANTS = {
     "S2_snapshot_w2_without_w1_modules": ([(GF, "if p.name.startswith(mods)]", "if False]", 1)], ["test_snapshot_w2_guards_w1_results", "test_compare_w2_catches_changes_in_w1_inputs[w1_module]"], {}),
     "S3_snapshot_w1_includes_w1_results": ([(GF, '    if WAVE[0] != "W1":', "    if True:", 1)], ["test_snapshot_w2_guards_w1_results", "test_w1_change_not_a_violation_under_w1_wave"], {}),
     "S4_scan_w2_own_path_is_w1": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if False:\n        return ("%s/%s" % (w, x))', 1)], ["test_guard_scan_w2_own_paths"], {}),
-    "S5_scan_w2_foreign_import_regex_w1": ([(GF, 'r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower()', 'r"w[a-f]_.*"', 1)], ["test_guard_scan_w2_imports", "test_guard_scan_w2_own_paths"], {}),
+    "S5_scan_w2_foreign_import_regex_w1": ([(GF, FOREIGN, FOREIGN_W1, 1)], ["test_guard_scan_w2_imports", "test_guard_scan_w2_own_paths"], {}),
 }
 
 

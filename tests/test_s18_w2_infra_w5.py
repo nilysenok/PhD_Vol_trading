@@ -168,7 +168,7 @@ def test_guard_team_p_only_with_wave_w5(capsys):
         assert G.main(["--wave", wave, "--team", "P"]) == 1 and "∉" in capsys.readouterr().out
     for x in "AGKO":
         assert G.main(["--wave", "W5", "--team", x]) == 1 and "∉ P" in capsys.readouterr().out
-    assert G.main(["--wave", "W12", "--team", "P"]) == 2
+    assert G.main(["--wave", "W13", "--team", "P"]) == 2
 
 
 def test_guard_scan_w5_paths_and_imports(tmp_path):

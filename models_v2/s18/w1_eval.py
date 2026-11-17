@@ -25,6 +25,7 @@ import pandas as pd
 
 from models_v2.s18 import a_eval_stat as S
 from models_v2.s18 import w1_eval_cfg as C
+from models_v2.s18 import w1_eval_ids  # noqa: F401  (W12: идентификаторы команд из двух букв в плане волны)
 from models_v2.s18 import w1_eval_tab as T
 
 KEYS = ("table", "stats", "years", "change")

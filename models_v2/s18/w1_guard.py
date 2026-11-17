@@ -71,7 +71,7 @@ def compare(old: dict, new: dict) -> list:
 
 
 def _own(x: str, text: str) -> bool:
-    w = next((w for w, t in WAVE_TEAMS.items() if x in t), None)       # волна команды по таблице (W2: G…J, W3: K…N, W4: O, …)
+    w = next((w for w, t in WAVE_TEAMS.items() if x in tuple(t)), None)       # волна команды по таблице (W2: G…J, W3: K…N, W4: O, …)
     if w:
         return ("%s/%s" % (w, x)) in text or ("%s/%s" % (w.lower(), x.lower())) in text
     return ("W1/" + x) in text or ("w1/" + x.lower()) in text
@@ -117,7 +117,7 @@ def scan(path: Path, x: str) -> list:
         loc = "%s:%d" % (path.name, getattr(n, "lineno", 0))
         if isinstance(n, (ast.Import, ast.ImportFrom)):
             mods = [a.name for a in n.names] + ([n.module or ""] if isinstance(n, ast.ImportFrom) else [])
-            bad += ["%s: импорт модуля другой команды %s" % (loc, m) for m in mods for m in [m.split(".")[-1]] if re.fullmatch(r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower(), m) and m[1] != x.lower()]
+            bad += ["%s: импорт модуля другой команды %s" % (loc, m) for m in mods for m in [m.split(".")[-1]] if any(m.startswith("w%s_" % o.lower()) for o in next((tuple(t) for t in WAVE_TEAMS.values() if x in tuple(t)), tuple("ABCDEF")) if o != x)]
         if isinstance(n, ast.Attribute) and n.attr == "roll":
             bad.append("%s: roll (np.roll запрещён, № 173/181)" % loc)
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and BANNED.search(n.value):
