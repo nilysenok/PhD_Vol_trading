@@ -1,0 +1,81 @@
+{
+ "v": "wag-pos-fix-1",
+ "source": "docs/otchety/harj_struct/W12/AG/AUDIT_ADMIT.md разд. 7; Ж-292; задание docs/zadaniya/2026-11-17_w12_agfix_zadanie.md",
+ "truth": "F* — неподвижная точка F*_d = L(Y, C*).F_d, Y = F*·Z, Z = exp(eps), eps ~ N(-s0^2/2, s0^2), s0 = 0.5 (wag_syn._eps, default_rng(seed)); C* = C_R·exp(dH(a*)) на 2198 датах (dH* = wag_model.predict(a*, все строки, Z main)); a* = wag_syn.A_POS (pos), wag_syn.A_SIMPLE (simple), C* = C_R (null'); Пикар от F0 = S-RCK тем же cm_layers.layers до побитной остановки, <= 400",
+ "level": "кадр прохода в мире: F0 := L(Y, C_R).F, pi0 := L(Y, C_R).pi (numpy и тензоры lnF0, pi0); wag_walk.frame не правится; обучение AG не меняется (уровень F_fr над собственной базой мира)",
+ "series": {
+  "F_e": "L(Y, C_R).F",
+  "F_AG": "L(Y, C_R·exp(dH(a_hat))).F = wag_walk.assemble(layers=True).F",
+  "F_star": "F* (= L(Y, C*).F побитно)"
+ },
+ "active": "d >= 2020-08-03 (= active прохода AG1); одни даты для всех рядов",
+ "qlike": "q(Y, F) = mean_act[Y/F - ln(Y/F) - 1] (wag_syn.qlike)",
+ "g_bar": "mean_r[q(Y_r, F_e,r) - q(Y_r, F*_r)] по настроечному набору (TUNE.json), на конечном F",
+ "share": "(mean_r q(Y_r, F_e,r) - mean_r q(Y_r, F_AG,r)) / g_bar_tune: средние QLIKE по повторам, затем отношение; знаменатель — g_bar из TUNE.json, не по повтору",
+ "conditions": {
+  "A-NZ'": "share >= 0.40 и mean_r q_AG < mean_r q_e (pos)",
+  "A-SH0'": "min_r sd_act(ln F_AG/F_e) / sd_act(ln F*/F_e) >= 0.25 (pos)",
+  "A-B8L'": "mean_r 100·(q(Y, F_AG)/q(Y, F_e) - 1) <= 0.50 по 20 повторам согласованного нулевого мира (C* = C_R)",
+  "A-F'": "F и F_fr > 0 и конечны во всех прогонах",
+  "pre": "все проверки wag_fix_chk --pre ok"
+ },
+ "tune": {
+  "seeds": [
+   98300,
+   98399
+  ],
+  "g_reps": 100,
+  "share_reps": 20,
+  "go": "g_bar > 0 и g_bar - t(0.95; R-1)·sd_r/sqrt(R) > 0 (двусторонние 90 %, R = g_reps); иначе стоп: мир негоден, сигнал не усиливается",
+  "R_rule": "R_pos = min(100, max(10, ceil((sd_r(share_r) / 0.03)^2))), share_r = (q_e,r - q_AG,r)/g_bar_tune по share_reps повторам"
+ },
+ "valid": {
+  "pos": "98500 … 98500 + R_pos - 1 (ag1; agp и ago — первые 10, A-MECH)",
+  "null": [
+   98600,
+   98619
+  ],
+  "simple": [
+   98700,
+   98704
+  ],
+  "mech_reps": 10
+ },
+ "dev_use": {
+  "probe": [
+   98000,
+   98001
+  ],
+  "pre": [
+   98010,
+   98014
+  ],
+  "time": [
+   98020,
+   98022
+  ],
+  "lock_test": [
+   98190,
+   98192
+  ],
+  "mutants": "те же, что --pre"
+ },
+ "diagnostics": [
+  "share по средним QLIKE со знаменателем проверочного набора",
+  "share по e(F) = mean_act[F*/F - ln(F*/F) - 1]",
+  "share на уровне F_fr (AC-M4, не решает)",
+  "R2_shape на выпуске",
+  "A-MECH (agp, ago)",
+  "A-SIMPLE (ag1, agp)",
+  "B8 буквальный в нулевом мире' (F_fr к F0_w)",
+  "лучше/хуже F_e по повторам"
+ ],
+ "thresholds": {
+  "NZ_MIN": 0.4,
+  "SD_MIN": 0.25,
+  "B8_MAX": 0.5,
+  "SD_TARGET": 0.03,
+  "R_MIN": 10,
+  "R_MAX": 100
+ }
+}
