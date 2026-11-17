@@ -25,6 +25,11 @@ def test_honest_next_wave_w8_and_w9_allowed():
     V.a_frozen(texts={V.W2: put('"W7": "R"', '"W7": "R", "W8": "S", "W9": "TU"').encode("utf-8")})
 
 
+def test_honest_next_wave_w10_allowed():
+    V.a_frozen(texts={V.W2: put('"W7": "R"', '"W7": "R", "W8": "S", "W9": "TU", "W10": "Y"').encode("utf-8")})
+    assert '"W10": "Y"' in RAW      # строка W10 в текущем файле (иначе тест слеп)
+
+
 def test_honest_without_later_waves_equals_frozen():
     V.a_frozen(texts={V.W2: put(', "W7": "R"', "").encode("utf-8")})
 
@@ -41,6 +46,9 @@ MUT = {
     "W7_vtoroj_raz_v_drugom_meste": lambda: RAW + "\nWAVE_TEAMS['W7'] = 'R'\n",
     "komentarij_izmenen": lambda: put("единая таблица волн", "таблица волн", False),
     "W7_perenesena_v_komentarij_nevernyj_klyuch": lambda: put('"W7": "R"', '"V7": "R"'),
+    "W10_vtoroj_raz_v_drugom_meste": lambda: RAW + "\nWAVE_TEAMS['W10'] = 'Y'\n",
+    "W10_nevernyj_klyuch": lambda: put('"W10": "Y"', '"V10": "Y"'),
+    "W6_komanda_izmenena_pri_stroke_W10": lambda: put('"W6": "Q"', '"W6": "QY"'),
 }
 
 

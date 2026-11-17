@@ -1,0 +1,10 @@
+# w9dx-1 · DX_NORM_TER · DEVELOPMENT / разведка, после аудита W9; на изученной истории, не независимое подтверждение · разведка после просмотра ошибок; не правило переключения
+# записано 2026-11-17T12:08:36 по часам машины; код sha256 d781fd8e1bd5e7b98eabb2d0c41716a6a9de3fc794e19b1ef1f8da323643c888 (models_v2/s18/w9dx.py, models_v2/s18/w9dx_tab.py, models_v2/s18/w9dx_doc.py, models_v2/s18/w6dx_out.py)
+# входы sha256: data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; data/regen/harj_struct/W8/U/W8-U1.parquet=2a37fcb4e6af0bc1c0292cfc78fa6f65949a9deeb8e72750d2ffb83726e2497b; data/regen/harj_struct/W8/S/W8-S2n.parquet=27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; docs/otchety/harj_struct/W9/MAIN/w9_main.csv=aa1be2c2e9122707445d8d6e6282434371614ce0d6cdfd070a07a70bc41d7915; K2_vector=b5fcefe67c171457d89db4526fb6433431cb13a19ea955f3f2c72490fd571a9e; K3_vector=53dc7a076a14cbf65ec4e012a0f3bdf956dc2dbf88467ebe0b59df837f81d9c3
+by,group,n_months,n_rows,mean_abs_delta,mean_delta,sum_d,contrib_pp,share_of_total,mean_d_row
+терциль |δ_M| по месяцам (ретроспективно),неактивные месяцы,32,0,,,0,0,-0,
+терциль |δ_M| по месяцам (ретроспективно),1 малый,25,519,0.0131246356832,-0.0131246356832,-0.180623349395,-0.0387646513451,0.139391876242,-0.000348021867813
+терциль |δ_M| по месяцам (ретроспективно),2 средний,24,502,0.0248256598895,-0.0248256598895,0.090574297925,0.0194386888055,-0.0698986114994,0.000180426888297
+терциль |δ_M| по месяцам (ретроспективно),3 крупный,25,527,0.0472793577024,-0.0472793577024,-1.20574632961,-0.258772391469,0.930506735257,-0.00228794369945
+знак δ_M,неактивные месяцы,32,0,,,0,0,-0,
+знак δ_M,δ_M < 0 (U1n ниже U1),74,1548,0.0284583198917,-0.0284583198917,-1.29579538108,-0.278098354008,1,-0.000837077119562

@@ -130,9 +130,9 @@ def test_w9_plan_without_valid_line_refuses_and_wave_stays(tmp_path, text):
     assert RG.WAVE[0] == "W1" and RG.TEAMS == tuple("ABCDEF")
 
 
-def test_unknown_wave_w10_refused(tmp_path):
+def test_unknown_wave_w11_refused(tmp_path):
     with pytest.raises(SystemExit):
-        RG.use_wave("W10", plan(tmp_path, LINE9 + "\nW10-N: base_n=1038 base_nw=3781 res=4 res_w=8 rmax=2\n"))
+        RG.use_wave("W11", plan(tmp_path, LINE9 + "\nW11-N: base_n=1038 base_nw=3781 res=4 res_w=8 rmax=2\n"))
     assert RG.WAVE[0] == "W1"
 
 
@@ -217,7 +217,7 @@ def test_guard_team_x_scan_and_foreign_import(tmp_path, capsys):
         assert G.main(["--wave", wave, "--team", "X"]) == 1 and "∉" in capsys.readouterr().out
     for x in "ABCDEFGHIJKLMNOPQRSTUV":
         assert G.main(["--wave", "W9", "--team", x]) == 1 and "∉ X" in capsys.readouterr().out
-    assert G.main(["--wave", "W10"]) == 2
+    assert G.main(["--wave", "W11"]) == 2
     d = tmp_path / "models_v2/s18"
     d.mkdir(parents=True)
     (d / "wx_m.py").write_text("from models_v2.s18 import wq_core\nfrom models_v2.s18 import wu_core\nfrom models_v2.s18 import wx_core\n", encoding="utf-8")

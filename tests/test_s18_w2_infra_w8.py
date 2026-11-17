@@ -167,7 +167,7 @@ def test_guard_team_stuv_only_with_wave_w8(x, capsys):
 @pytest.mark.parametrize("x", list("ABCDEFGHIJKLMNOPQR"))
 def test_guard_other_waves_teams_refused_in_w8(x, capsys):
     assert G.main(["--wave", "W8", "--team", x]) == 1 and "∉ S…V" in capsys.readouterr().out
-    assert G.main(["--wave", "W10"]) == 2
+    assert G.main(["--wave", "W11"]) == 2
 
 
 def test_guard_scan_w8_paths_and_foreign_imports(tmp_path):
