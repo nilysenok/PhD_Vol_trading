@@ -63,7 +63,7 @@ def _fresh(td: Path, name: str, team: str, src: Path) -> dict:
 
 
 def _snap(kw: dict) -> dict:
-    return {k: RG._sha(kw[k]) for k in ("trials", "ckpt")} | {"out": RG._outs(kw["out"]), "docs": {p.name: RG._sha(p) for p in sorted(kw["docs"].iterdir())}}
+    return {k: RG._sha(kw[k]) for k in ("trials", "ckpt")} | {"out": RG._outs(kw["out"]), "docs": {str(p.relative_to(kw["docs"])): RG._sha(p) for p in sorted(kw["docs"].rglob("*")) if p.is_file()}}      # № 203: подкаталоги документов (FIX/, ADMIT_RO_…) — файлы по относительному пути, не каталоги
 
 
 def _refuses(td: Path, name: str, team: str, src: Path, mutate) -> list:

@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 S18 = ROOT / "models_v2/s18"
-TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py", "tests/test_s18_w2_infra_w12.py"]
+TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py", "tests/test_s18_w2_infra_w12.py", "tests/test_s18_w2_infra_w13.py"]
 W3T = ""
 MAN = "test_manifest_refusals"
 SCRATCH = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/55c27e01-73e8-4f18-a10e-aca82b29b6bd/scratchpad/w2_mut")
@@ -168,6 +168,35 @@ MUTANTS = {
     "W12m_later_teams_split_into_letters": ([(W2F, LATER, 'LATER_TEAMS = tuple("".join("".join(t) for w, t in WAVE_TEAMS.items() if w != "W2"))', 1)], ["w12.py::test_wave_cfg_and_table"], {}),
     "W12n_base_from_w10_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W12" else 1)) for w in WAVE_TEAMS}', 1)], ["w12.py::test_wave_cfg_and_table", "w12.py::test_base_of_w12_is_s_w11_keys[w10_keys_only]"], {}),
     "W12o_guard_own_ignores_id_length": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if w:\n        return ("%s/%s" % (w, x[0]))', 1)], ["w12.py::test_guard_own_is_exact"], {}),
+    # волна W13 (команда GT — идентификатор из двух букв, одна строка ряда: rmax = res = 1); якоря не зависят от того, какая волна последняя
+    "W13a_table_w13_has_extra_id": ([(W2F, '"W13": ("GT",)', '"W13": ("GT", "ZZ")', 1)], ["w13.py::test_wave_cfg_and_table"], {}),
+    "W13b_base_from_w11_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W13" else 1)) for w in WAVE_TEAMS}', 1)], ["w13.py::test_wave_cfg_and_table", "w13.py::test_base_of_w13_is_s_w12_keys[w11_keys_only]"], {}),
+    "W13c_rmax_not_enforced": ([(W2F, "    if not 1 <= rows <= rmax:", '    if not 1 <= rows <= (rmax if wave != "W13" else 99):', 1)], ["w13.py::test_rmax_independent_of_reserve_on_conditional_plan[2-False]"], {}),      # в плане res = rmax = 1: rmax неотличим от резерва — только условный план res = 3
+    "W13d_reserve_ignores_other_w13_keys": ([(W2F, "    if used + rows > res:", '    if used + rows > res and wave != "W13":', 1)], ["w13.py::test_rmax_1_and_reserve_1_sum_over_all_s_w13[1-1-False]"], {}),
+    "W13e_rmax_over_res_allowed": ([(W2F, '    if min(v.values()) < 1 or v["rmax"] > v["res"]:', '    if min(v.values()) < 1 or (v["rmax"] > v["res"] and wave != "W13"):', 1)], ["w13.py::test_w13_plan_without_valid_line_refuses_and_wave_stays"], {}),
+    "W13f_reserve_off_by_one_w13": ([(W2F, "    if used + rows > res:", '    if used + rows > res - (1 if wave == "W13" else 0):', 1)], ["w13.py::test_known_answer_n_from_w13_line_key_and_plan_sha"], {}),
+    # N (№ 103, 178): N = числу строк / максимум по ключам / N_wide без резерва
+    "W13g_n_is_row_count": ([(W2F, "    return n, nb, nw, wb\n", '    return (rows if wave == "W13" else n), nb, nw, wb\n', 1)], ["w13.py::test_known_answer_n_from_w13_line_key_and_plan_sha"], {}),
+    "W13h_n_max_over_keys": ([(W2F, "    return n, nb, nw, wb\n", '    return (max([k.get("n", 0) for k in cp.values() if isinstance(k, dict)]) if wave == "W13" else n), nb, nw, wb\n', 1)], ["w13.py::test_known_answer_n_from_w13_line_key_and_plan_sha"], {}),
+    "W13i_n_wide_without_reserve": ([(W2F, "    return n, nb, nw, wb\n", '    return n, nb, (wb + rows if wave == "W13" else nw), wb\n', 1)], ["w13.py::test_known_answer_n_from_w13_line_key_and_plan_sha"], {}),
+    # запись до отказа (№ 174) и проверка реестра по позиции (№ 164)
+    "W13j_write_before_refusal": ([(REGF, "    n, nb, nw, wb = w1_n(cp, len(rows), key)     # все отказы — выше; дальше запись\n",
+                                    '    if WAVE[0] == "W13":\n        with trials.open("a", encoding="utf-8", newline="") as fh:\n            fh.write("W13-PRE,x,x,x,x,01.01.2026 00:00:00\\n")\n    n, nb, nw, wb = w1_n(cp, len(rows), key)     # все отказы — выше; дальше запись\n', 1)],
+                                  ["w13.py::test_rmax_1_and_reserve_1_sum_over_all_s_w13[2-0-False]", "w13.py::test_base_of_w13_is_s_w12_keys[no_w12_key]"], {}),
+    "W13k_check_by_position": ([(REGF, '    got = cur[cur["id"].isin([r[0] for r in rows])]\n', "    got = cur.tail(len(rows))\n", 1)], ["w13.py::test_check_is_by_id_not_by_position"], {}),
+    # охрана
+    "W13l_snapshot_w13_includes_own_wave": ([(GF, 'if int(w[1:]) < k]', "if int(w[1:]) <= k]", 1)], ["w13.py::test_snapshot_w13_guards_w1_to_w12_incl_w12_modules_but_not_own_wave", "w13.py::test_compare_w13_catches_changes_in_w1_to_w12_but_not_own_dir"], {}),
+    "W13m_snapshot_w13_without_w12_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W12"))', 1)],
+                                              ["w13.py::test_snapshot_w13_guards_w1_to_w12_incl_w12_modules_but_not_own_wave", "w13.py::test_compare_w13_catches_change_in_earlier_modules_not_own_team[wag_free-True]"], {}),
+    "W13n_snapshot_w13_without_w12_results": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w != "W12" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)],
+                                             ["w13.py::test_snapshot_w13_guards_w1_to_w12_incl_w12_modules_but_not_own_wave", "w13.py::test_compare_w13_catches_changes_in_w1_to_w12_but_not_own_dir[12]"], {}),
+    "W13o_guard_team_ag_accepted_in_w13": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else tuple(WAVE_TEAMS[wave]) + (("AG",) if wave == "W13" else ())', 1)], ["w13.py::test_guard_team_scan_main_and_paths"], {}),
+    "W13p_guard_own_ignores_id_length": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if w:\n        return ("%s/%s" % (w, x[0]))', 1)], ["w13.py::test_guard_own_is_exact"], {}),
+    "W13q_guard_scan_glob_takes_gt_for_g": ([(GF, 'glob("w%s_*.py" % x.lower())', 'glob("w%s*.py" % x.lower())', 1)], ["w13.py::test_guard_team_scan_main_and_paths"], {}),
+    "W13r_list_wave_substring_instead_of_exact": ([(W2F, SUBSTR_LIST_WAVE, 'if team in "".join(t)), "W0")', 1)], ["w13.py::test_list_wave_exact_for_old_teams_and_new_id"], {}),
+    # очередь
+    "W13s_queue_gt_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join("".join(t) for t in WAVE_TEAMS.values())', 1)], ["w13.py::test_queue_gt_only_with_wave_w13"], {}),
+    "W13t_queue_w12_ids_allowed_in_w13": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (tuple(WAVE_TEAMS.get(wave, "")) + (("AG", "CL") if wave == "W13" else ()))', 1)], ["w13.py::test_queue_substrings_and_other_teams_refused_in_w13"], {}),
     # волна W3 (Ж-278)
     "X1_w3_base_from_w1_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W1." for w in WAVE_TEAMS}', 1)], [W3T + "test_known_answer_n_from_w3_line"], {}),
     "X2_snapshot_w3_without_w2_dirs": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w == "W1" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], [W3T + "test_snapshot_w3_guards_w2"], {}),

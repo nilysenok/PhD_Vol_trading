@@ -137,3 +137,8 @@ EVIDENCE: pending
 
 ## Реестр
 закрыто 0 из 23; ABANDON: 0; pending: 23
+
+## Исправления дефектов тестировщика (19.11.2026, до фиксации; отдельные от гейтов, число гейтов не меняется)
+CHECK: OMP_NUM_THREADS=2 python3 -m pytest -q -p no:cacheprovider tests/test_s18_wgt_core.py tests/test_s18_wgt_pit.py tests/test_s18_wgt_syn.py tests/test_s18_wgt_chk.py tests/test_s18_wgt_run.py
+EXPECT: три теста xfail(strict) становятся XPASS(strict) = failed (их переведёт тестировщик), остальные passed; `--pre` ok, `--lock-test` ok
+EVIDENCE: 19.11 — FAILED только test_finite_nan_alpha_is_refused, test_admit_notices_new_file_created_in_gt_directory, test_check_reports_wrong_n_instead_of_crashing (XPASS strict); `wgt_chk --pre` — «pre: ok (только чтение: True)»; `--lock-test` — «lock-test: ok». `card_sha256` в REG.json пересчитан (ff2eeca0…)

@@ -205,7 +205,7 @@ def test_teams_by_wave(tmp_path):
 
 def test_use_wave_unknown_wave_refused(tmp_path):
     with pytest.raises(SystemExit):
-        RG.use_wave("W13", plan(tmp_path, LINE + "\nW13-N: base_n=933 base_nw=3571 res=20 res_w=40 rmax=5\n"))      # строка плана есть — отказ только из-за неизвестной волны
+        RG.use_wave("W14", plan(tmp_path, LINE + "\nW14-N: base_n=933 base_nw=3571 res=20 res_w=40 rmax=5\n"))      # строка плана есть — отказ только из-за неизвестной волны
     assert RG.WAVE[0] == "W1"
 
 

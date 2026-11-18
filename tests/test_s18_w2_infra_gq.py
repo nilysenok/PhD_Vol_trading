@@ -57,7 +57,7 @@ def test_guard_team_af_refused_with_wave_w2(x, capsys):
 
 
 def test_guard_unknown_wave_rc2(capsys):
-    assert G.main(["--wave", "W13", "--team", "G"]) == 2
+    assert G.main(["--wave", "W14", "--team", "G"]) == 2
 
 
 def test_guard_scan_w2_own_paths_foreign_teams_and_w1_paths(tmp_path):

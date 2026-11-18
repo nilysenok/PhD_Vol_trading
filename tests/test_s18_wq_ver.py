@@ -261,7 +261,7 @@ PATCHES = {
             ('if re.fullmatch(r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower(), m) and m[1] != x.lower()]',
              'if any(m.startswith("w%s_" % o.lower()) for o in next((tuple(t) for t in WAVE_TEAMS.values() if x in tuple(t)), tuple("ABCDEF")) if o != x)]')],
 }
-TABLE_VALUE = r'(?:"[A-Za-z]+"|\(\s*"[A-Za-z]+"(?:\s*,\s*"[A-Za-z]+")*\s*\))'      # значение волны: строка букв или кортеж идентификаторов (с W12)
+TABLE_VALUE = r'(?:"[A-Za-z]+"|\(\s*"[A-Za-z]+"(?:\s*,\s*"[A-Za-z]+")*\s*,?\s*\))'      # значение волны: строка букв или кортеж идентификаторов (с W12; с W13 — кортеж из одного элемента с запятой `("GT",)`)
 
 
 def undo_patches(raw: bytes, f: str) -> bytes:

@@ -165,14 +165,57 @@ def test_dev_seed_allowed_and_logged_and_flag_default_false():
     assert F.CALLS[n:] == [("dev", 98002)] and len(z) == 2198 and F._flag["valid"] is False and (z > 0).all()
 
 
-def test_pre_only_reads_main_prints_read_only_true_and_ok(capsys):
+W2F = "models_v2/s18/w1_reg_w2.py"
+
+
+def legit_sha(K, mp, raw=None):
+    """Прецедент № 193/195 (`test_s18_wq_ver.frozen_w2_ok`): `w1_reg_w2.py` — единственный файл, у которого законная строка новой волны (Wk, k ≥ 7, в `WAVE_TEAMS`) не краснит замороженную проверку: sha считается
+    после среза строк волн; любая другая правка файла — sha текущего содержимого (красный). `raw` — подмена содержимого (мутант). Код `wag_fix_chk` не правится."""
+    import test_s18_wq_ver as Q
+    old = json.loads((K.AGD / "ADMIT.json").read_text(encoding="utf-8"))["sha256"]
+    want = {**old["files"], **old["closure"]}[W2F]
+    orig = K._sha
+
+    def sha(p):
+        if str(p).endswith(W2F):
+            r = (H.ROOT / W2F).read_bytes() if raw is None else raw
+            return want if Q.frozen_w2_ok(r, want) else H.hashlib.sha256(r).hexdigest()
+        return orig(p)
+    mp.setattr(K, "_sha", sha)
+
+
+def test_pre_only_reads_main_prints_read_only_true_and_ok(capsys, monkeypatch):
     K = H.real_chk()
+    legit_sha(K, monkeypatch)
     t0 = time.time()
     rc = K.main(["--pre", "seeds", "c5", "carry"])
     out = capsys.readouterr().out
     assert rc == 0 and "только чтение" in out and "равны: True" in out and "pre: ok" in out
     assert "seeds: ok" in out and "c5: ok" in out and "carry: ok" in out, out[-400:]
     assert time.time() - t0 < 120
+
+
+def test_carry_catches_any_other_edit_of_w1_reg_w2_and_accepts_only_wave_rows(capsys, monkeypatch):
+    """Мутанты: (а) посторонняя правка файла; (б) правка внутри строки `WAVE_TEAMS` кроме строки волны ≥ W7; (в) правка волны ≤ W6; (г) удалена строка волны W2 — carry красный. Честно: текущее дерево (с W13) и дерево без W13/W12-подстрок — зелёный."""
+    K = H.real_chk()
+    raw =(H.ROOT / W2F).read_bytes()
+    s = raw.decode("utf-8")
+    line = next(ln for ln in s.splitlines() if ln.startswith("WAVE_TEAMS = "))
+    assert '"W13": ("GT",)' in line
+
+    def carry(r):
+        with monkeypatch.context() as mp:
+            legit_sha(K, mp, r)
+            rc = K.main(["--pre", "carry"])
+        capsys.readouterr()
+        return rc
+    assert carry(raw) == 0
+    assert carry((s + "\n# посторонний комментарий\n").encode("utf-8")) == 1
+    assert carry(s.replace('"W3": "KLMN"', '"W3": "KLMX"').encode("utf-8")) == 1
+    assert carry(s.replace('"W6": "Q"', '"W6": "QZ"').encode("utf-8")) == 1
+    assert carry(s.replace('"W2": "GHIJ", ', "").encode("utf-8")) == 1
+    assert carry(s.replace('W13": ("GT",)}', 'W13": ("GT",), "W14": ("ZZ",)}').encode("utf-8")) == 0, "ещё одна законная строка следующей волны"
+    assert carry(s.replace("WAVE_TEAMS = {", "WAVE_TEAMS_X = {").encode("utf-8")) == 1
 
 
 def test_snapshot_covers_fix_files_and_old_admit_and_detects_change(tmp_path, monkeypatch):
