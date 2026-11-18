@@ -256,7 +256,27 @@ GUARD = "models_v2/s18/w1_guard.py"
 PATCHES = {
     W2: [('LATER_TEAMS = tuple("".join(t for w, t in WAVE_TEAMS.items() if w != "W2"))', 'LATER_TEAMS = tuple(i for w, t in WAVE_TEAMS.items() if w != "W2" for i in tuple(t))'),
          ('if team in t), "W0")', 'if team in tuple(t)), "W0")'),
-         ('wave = next(w for w, t in WAVE_TEAMS.items() if team in t)', 'wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t))')],
+         ('wave = next(w for w, t in WAVE_TEAMS.items() if team in t)', 'wave = next(w for w, t in WAVE_TEAMS.items() if team in tuple(t))'),
+         # W14-INFRA (19.11): волна W14 (IT) строится над W12, потому что W13 (GT) не зарегистрирован (допуск не пройден); база W14 = N плана W13. Три точные пары (старое, новое), как W12-INFRA.
+         ('PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}      # ключи предыдущей волны — база (план N: все (n, n_wide) = (base_n, base_nw))',
+          'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}      # ключи предыдущей волны — база (план N: все (n, n_wide) = (base_n, base_nw))\n'
+          'SKIPPED = {"W14": "W13"}      # волна → предыдущая волна без регистрации (GT, допуск не пройден): база = N её плана, ключи базы — волны до неё\n'
+          'DOCS_IN_ROOT = ("W14",)      # документы команды лежат в docs/otchety/harj_struct/<ID>/ (IT/), а не в <волна>/<ID>/; план и результаты — в <волна>/'),
+         ('    return tuple(WAVE_TEAMS[wave]), d, ROOT / "data/regen/harj_struct" / wave, d / ("%s_STAT_PLAN.md" % wave)',
+          '    return tuple(WAVE_TEAMS[wave]), (d.parent if wave in DOCS_IN_ROOT else d), ROOT / "data/regen/harj_struct" / wave, d / ("%s_STAT_PLAN.md" % wave)'),
+         ('    own = "S.%s." % wave\n'
+          '    prev = [k for a, k in cp.items() if a.startswith(PREV[wave]) and a.endswith(".registered") and isinstance(k, dict)]       # база волны (план W2 разд. 5 п. 2)\n'
+          '    if not prev or any((k.get("n"), k.get("n_wide")) != (nb, wb) for k in prev) or any(',
+          '    own, pv, exp = "S.%s." % wave, PREV[wave], (nb, wb)\n'
+          '    if wave in SKIPPED and not any(a.startswith(pv) and a.endswith(".registered") for a in cp):      # W14: GT не зарегистрирован (допуск не пройден; N его плана не вычитается, W1 разд. 5, W12 RK)\n'
+          '        sk = SKIPPED[wave]\n'
+          '        n_s, nb_s, nw_s, wb_s = plan_n(wave=sk)[:4]\n'
+          '        if (nb, wb) != (n_s, nw_s):\n'
+          '            raise SystemExit("база %s: %d / %d ≠ N плана %s %d / %d, у которой нет ключей — регистрация отказана" % (wave, nb, wb, sk, n_s, nw_s))\n'
+          '        pv, exp = PREV[sk], (nb_s, wb_s)      # ключи базы — предыдущей зарегистрированной волны (W12), их N = база плана пропущенной волны\n'
+          '    prev = [k for a, k in cp.items() if a.startswith(pv) and a.endswith(".registered") and isinstance(k, dict)]       # база волны (план W2 разд. 5 п. 2)\n'
+          '    if not prev or any((k.get("n"), k.get("n_wide")) != exp for k in prev) or any('),
+         ('(PREV[wave], nb, wb))', '(pv, exp[0], exp[1]))')],
     GUARD: [('w = next((w for w, t in WAVE_TEAMS.items() if x in t), None)', 'w = next((w for w, t in WAVE_TEAMS.items() if x in tuple(t)), None)'),
             ('if re.fullmatch(r"w[%s]_.*" % next((t for t in WAVE_TEAMS.values() if x in t), "ABCDEF").lower(), m) and m[1] != x.lower()]',
              'if any(m.startswith("w%s_" % o.lower()) for o in next((tuple(t) for t in WAVE_TEAMS.values() if x in tuple(t)), tuple("ABCDEF")) if o != x)]')],
@@ -264,9 +284,13 @@ PATCHES = {
 TABLE_VALUE = r'(?:"[A-Za-z]+"|\(\s*"[A-Za-z]+"(?:\s*,\s*"[A-Za-z]+")*\s*,?\s*\))'      # значение волны: строка букв или кортеж идентификаторов (с W12; с W13 — кортеж из одного элемента с запятой `("GT",)`)
 
 
-def undo_patches(raw: bytes, f: str) -> bytes:
+PATCHES_W14 = {W2: PATCHES[W2][3:]}      # W14-INFRA (четыре пары: SKIPPED + DOCS_IN_ROOT, тело `w2_n` — две пары, `wave_cfg`) — отдельная группа: допуски W12 (AG, ME, RK) зафиксированы с W12-патчами, но без W14-патчей; допуски до W12 — без тех и других
+PATCHES[W2] = PATCHES[W2][:3]
+
+
+def undo_patches(raw: bytes, f: str, table=None) -> bytes:
     s = raw.decode("utf-8")
-    for old, new in PATCHES.get(f, ()):
+    for old, new in (PATCHES if table is None else table).get(f, ()):
         if s.count(new) == 1:
             s = s.replace(new, old)
     return s.encode("utf-8")
@@ -284,10 +308,11 @@ def strip_later_waves(raw: bytes, pad: int, lo: int = 7) -> bytes:
 
 
 def frozen_w2_ok(raw: bytes, want: str) -> bool:
-    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…14 (W12 подключена; W13 — следующая),
+    """Допуск, снятый при уже подключённых волнах W7…W(lo−1) (ADMIT.json W8/T зафиксирован с W8), не ломается строкой следующей волны: пробуем срезы с lo = 7…15 (W14 подключена; W15 — следующая),
     с откатом точных патчей W12-INFRA (`PATCHES`) и без него."""
-    for r in (raw, undo_patches(raw, W2)):
-        if hashlib.sha256(r).hexdigest() == want or any(hashlib.sha256(strip_later_waves(r, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 15)):
+    r14 = undo_patches(raw, W2, PATCHES_W14)      # без патчей W14 (допуски W12 AG/ME/RK) и затем без патчей W12 (допуски W6…W11)
+    for r in (raw, r14, undo_patches(r14, W2)):
+        if hashlib.sha256(r).hexdigest() == want or any(hashlib.sha256(strip_later_waves(r, k, lo)).hexdigest() == want for k in range(1, 9) for lo in range(7, 16)):
             return True
     return False
 

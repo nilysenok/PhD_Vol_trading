@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 S18 = ROOT / "models_v2/s18"
-TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py", "tests/test_s18_w2_infra_w12.py", "tests/test_s18_w2_infra_w13.py"]
+TESTS = ["tests/test_s18_w2_infra_reg.py", "tests/test_s18_w2_infra_gq.py", "tests/test_s18_w2_infra_man.py", "tests/test_s18_w2_infra_w3.py", "tests/test_s18_w2_infra_w4.py", "tests/test_s18_w2_infra_w5.py", "tests/test_s18_w2_infra_w6.py", "tests/test_s18_w2_infra_w7.py", "tests/test_s18_w2_infra_w8.py", "tests/test_s18_w2_infra_w9.py", "tests/test_s18_w2_infra_w10.py", "tests/test_s18_w2_infra_w11.py", "tests/test_s18_w2_infra_w12.py", "tests/test_s18_w2_infra_w13.py", "tests/test_s18_w2_infra_w14.py"]
 W3T = ""
 MAN = "test_manifest_refusals"
 SCRATCH = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/55c27e01-73e8-4f18-a10e-aca82b29b6bd/scratchpad/w2_mut")
@@ -38,11 +38,11 @@ MUTANTS = {
     "N4_n_wide_without_res_w": ([(W2F, PLAN_RET, '    return v["base_n"] + v["res"], v["base_n"], v["base_nw"], v["base_nw"], v["rmax"], v["res"]\n', 1)], [KNOWN], {}),
     "N5_s_rr_base_required": ([(W2F, "    n, nb, nw, wb, rmax, res = plan_n(plan, wave)\n", '    n, nb, nw, wb, rmax, res = plan_n(plan, wave)\n    assert cp["S.RR.registered"]["n"] == 885\n', 1)], ["test_w2_does_not_need_s_rr"], {}),
     # база волны W2 в CHECKPOINT (ключи S.W1.* = 933 / 3571, чужих выше базы нет)
-    "B1_base_check_dropped": ([(W2F, '    if not prev or any((k.get("n"), k.get("n_wide")) != (nb, wb) for k in prev) or any(', "    if False and any(", 1)], ["test_base_of_wave_checked_in_checkpoint_before_write"], {}),
+    "B1_base_check_dropped": ([(W2F, '    if not prev or any((k.get("n"), k.get("n_wide")) != exp for k in prev) or any(', "    if False and any(", 1)], ["test_base_of_wave_checked_in_checkpoint_before_write"], {}),
     "B2_no_w1_key_allowed": ([(W2F, '    if not prev or any((k.get("n")', '    if any((k.get("n")', 1)], ["test_base_of_wave_checked_in_checkpoint_before_write[no_w1_key]"], {}),
     "B3_key_above_base_ignored": ([(W2F, 'isinstance(k, dict) and (k.get("n", 0) > nb or k.get("n_wide", 0) > wb)', "False", 1)], ["test_base_of_wave_checked_in_checkpoint_before_write[other_key_n_above]", "test_base_of_wave_checked_in_checkpoint_before_write[other_key_wide_above]"], {}),
     "B4_w2_keys_not_excluded_from_above_base": ([(W2F, " and not a.startswith(own)):", "):", 1)], ["test_base_check_ignores_other_w2_keys", "test_n_is_the_same_for_all_teams"], {}),
-    "B5_w1_key_n_not_compared": ([(W2F, 'any((k.get("n"), k.get("n_wide")) != (nb, wb) for k in prev)', "False", 1)], ["test_base_of_wave_checked_in_checkpoint_before_write[w1_key_n_885]", "test_base_of_wave_checked_in_checkpoint_before_write[w1_key_wide_3475]"], {}),
+    "B5_w1_key_n_not_compared": ([(W2F, 'any((k.get("n"), k.get("n_wide")) != exp for k in prev)', "False", 1)], ["test_base_of_wave_checked_in_checkpoint_before_write[w1_key_n_885]", "test_base_of_wave_checked_in_checkpoint_before_write[w1_key_wide_3475]"], {}),
     # W3, команда M: поля main (abl, abl1, amp, amp_form)
     "Y1_amp_bounds_inclusive": ([(W2F, "0 < a < 1", "0 <= a <= 1", 1)], [MAN.replace("manifest", "m_manifest") + "[amp_zero]", MAN.replace("manifest", "m_manifest") + "[amp_one]"], {}),
     "Y2_amp_pit_not_allowed": ([(W2F, ' or a == "pit")', ")", 1)], ["test_known_m_main_fields"], {}),
@@ -197,6 +197,38 @@ MUTANTS = {
     # очередь
     "W13s_queue_gt_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join("".join(t) for t in WAVE_TEAMS.values())', 1)], ["w13.py::test_queue_gt_only_with_wave_w13"], {}),
     "W13t_queue_w12_ids_allowed_in_w13": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (tuple(WAVE_TEAMS.get(wave, "")) + (("AG", "CL") if wave == "W13" else ()))', 1)], ["w13.py::test_queue_substrings_and_other_teams_refused_in_w13"], {}),
+    # волна W14 (команда IT; GT не зарегистрирован: база = N плана W13, ключи базы — S.W12.* через SKIPPED); якоря не зависят от того, какая волна последняя
+    "W14a_table_w14_has_extra_id": ([(W2F, '"W14": ("IT",)', '"W14": ("IT", "ZZ")', 1)], ["w14.py::test_wave_cfg_and_table"], {}),
+    "W14z_docs_in_wave_dir": ([(W2F, 'DOCS_IN_ROOT = ("W14",)', "DOCS_IN_ROOT = ()", 1)], ["w14.py::test_wave_cfg_and_table", "w14.py::test_registrar_finds_it_documents_in_it_dir_and_outputs_in_w14"], {}),
+    "W14za_docs_in_root_for_w13_too": ([(W2F, 'DOCS_IN_ROOT = ("W14",)', 'DOCS_IN_ROOT = ("W13", "W14")', 1)], ["w14.py::test_wave_cfg_and_table", "w14.py::test_registrar_finds_it_documents_in_it_dir_and_outputs_in_w14"], {}),
+    "W14b_skipped_table_empty": ([(W2F, 'SKIPPED = {"W14": "W13"}', "SKIPPED = {}", 1)], ["w14.py::test_wave_cfg_and_table", "w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha"], {}),
+    "W14c_base_keys_n_not_replaced": ([(W2F, "pv, exp = PREV[sk], (nb_s, wb_s)", "pv, exp = PREV[sk], (nb, wb)", 1)], ["w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha", "w14.py::test_base_of_w14_is_s_w12_keys_when_gt_unregistered[w12_key_counts_gt]"], {}),
+    "W14d_keys_of_w11_instead_of_w12": ([(W2F, "pv, exp = PREV[sk], (nb_s, wb_s)", 'pv, exp = "S.W11.", (nb_s, wb_s)', 1)], ["w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha", "w14.py::test_base_of_w14_is_s_w12_keys_when_gt_unregistered[w11_keys_only]"], {}),
+    "W14e_plan_base_vs_w13_n_dropped": ([(W2F, "        if (nb, wb) != (n_s, nw_s):", "        if False:", 1)], ["w14.py::test_plan_base_must_equal_n_of_w13_plan_when_gt_unregistered[1059-3850]", "w14.py::test_plan_base_must_equal_n_of_w13_plan_when_gt_unregistered[1060-3850]"], {}),
+    "W14f_gt_not_counted_plan_base_w13_base": ([(W2F, "        if (nb, wb) != (n_s, nw_s):", "        if (nb, wb) != (nb_s, wb_s):", 1)], ["w14.py::test_plan_base_must_equal_n_of_w13_plan_when_gt_unregistered[1059-3850]", "w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha"], {}),
+    "W14g_skipped_even_if_gt_registered": ([(W2F, " and not any(a.startswith(pv) and a.endswith(\".registered\") for a in cp):", ":", 1)], ["w14.py::test_registered_gt_with_base_of_w12_refused"], {}),
+    "W14h_base_w12_keys_via_prev_table": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W%d." % (int(w[1:]) - (2 if w == "W14" else 1)) for w in WAVE_TEAMS}', 1)], ["w14.py::test_wave_cfg_and_table", "w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha"], {}),
+    "W14i_rmax_not_enforced": ([(W2F, "    if not 1 <= rows <= rmax:", '    if not 1 <= rows <= (rmax if wave != "W14" else 99):', 1)], ["w14.py::test_rmax_independent_of_reserve_on_conditional_plan[2-False]"], {}),
+    "W14j_reserve_ignores_other_w14_keys": ([(W2F, "    if used + rows > res:", '    if used + rows > res and wave != "W14":', 1)], ["w14.py::test_rmax_1_and_reserve_1_sum_over_all_s_w14[1-1-False]"], {}),
+    "W14k_rmax_over_res_allowed": ([(W2F, '    if min(v.values()) < 1 or v["rmax"] > v["res"]:', '    if min(v.values()) < 1 or (v["rmax"] > v["res"] and wave != "W14"):', 1)], ["w14.py::test_w14_plan_without_valid_line_refuses_and_wave_stays"], {}),
+    "W14l_n_is_row_count": ([(W2F, "    return n, nb, nw, wb\n", '    return (rows if wave == "W14" else n), nb, nw, wb\n', 1)], ["w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha", "w14.py::test_known_answer_with_registered_gt_uses_ordinary_path"], {}),
+    "W14m_n_max_over_keys": ([(W2F, "    return n, nb, nw, wb\n", '    return (max([k.get("n", 0) for k in cp.values() if isinstance(k, dict)]) if wave == "W14" else n), nb, nw, wb\n', 1)], ["w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha"], {}),
+    "W14n_n_wide_without_reserve": ([(W2F, "    return n, nb, nw, wb\n", '    return n, nb, (wb + rows if wave == "W14" else nw), wb\n', 1)], ["w14.py::test_known_answer_n_from_w14_line_without_w13_keys_and_plan_sha"], {}),
+    "W14o_write_before_refusal": ([(REGF, "    n, nb, nw, wb = w1_n(cp, len(rows), key)     # все отказы — выше; дальше запись\n",
+                                    '    if WAVE[0] == "W14":\n        with trials.open("a", encoding="utf-8", newline="") as fh:\n            fh.write("W14-PRE,x,x,x,x,01.01.2026 00:00:00\\n")\n    n, nb, nw, wb = w1_n(cp, len(rows), key)     # все отказы — выше; дальше запись\n', 1)],
+                                  ["w14.py::test_rmax_1_and_reserve_1_sum_over_all_s_w14[2-0-False]", "w14.py::test_base_of_w14_is_s_w12_keys_when_gt_unregistered[no_w12_key]"], {}),
+    "W14p_check_by_position": ([(REGF, '    got = cur[cur["id"].isin([r[0] for r in rows])]\n', "    got = cur.tail(len(rows))\n", 1)], ["w14.py::test_check_is_by_id_not_by_position"], {}),
+    "W14q_snapshot_w14_includes_own_wave": ([(GF, 'if int(w[1:]) < k]', "if int(w[1:]) <= k]", 1)], ["w14.py::test_snapshot_w14_guards_w1_to_w13_incl_gt_modules_but_not_own_wave", "w14.py::test_compare_w14_catches_changes_in_w1_to_w13_but_not_own_dir"], {}),
+    "W14r_snapshot_w14_without_gt_modules": ([(GF, '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w]))', '(W2_MODS if w == "W1" else tuple("w%s_" % x.lower() for x in WAVE_TEAMS[w] if w != "W13"))', 1)],
+                                              ["w14.py::test_snapshot_w14_guards_w1_to_w13_incl_gt_modules_but_not_own_wave", "w14.py::test_compare_w14_catches_change_in_earlier_modules_not_own_team[wgt_free-True]"], {}),
+    "W14s_snapshot_w14_without_gt_results": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w != "W13" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)],
+                                             ["w14.py::test_snapshot_w14_guards_w1_to_w13_incl_gt_modules_but_not_own_wave", "w14.py::test_compare_w14_catches_changes_in_w1_to_w13_but_not_own_dir[13]"], {}),
+    "W14t_guard_team_gt_accepted_in_w14": ([(GF, 'tm = "ABCDEF" if wave == "W1" else WAVE_TEAMS[wave]', 'tm = "ABCDEF" if wave == "W1" else tuple(WAVE_TEAMS[wave]) + (("GT",) if wave == "W14" else ())', 1)], ["w14.py::test_guard_team_scan_main_and_paths"], {}),
+    "W14u_guard_own_ignores_id_length": ([(GF, '    if w:\n        return ("%s/%s" % (w, x))', '    if w:\n        return ("%s/%s" % (w, x[0]))', 1)], ["w14.py::test_guard_own_is_exact"], {}),
+    "W14v_guard_scan_glob_takes_it_for_i": ([(GF, 'glob("w%s_*.py" % x.lower())', 'glob("w%s*.py" % x.lower())', 1)], ["w14.py::test_guard_team_scan_main_and_paths"], {}),
+    "W14w_list_wave_substring_instead_of_exact": ([(W2F, SUBSTR_LIST_WAVE, 'if team in "".join(t)), "W0")', 1)], ["w14.py::test_list_wave_exact_for_old_teams_and_new_id"], {}),
+    "W14x_queue_it_without_wave": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in "".join("".join(t) for t in WAVE_TEAMS.values())', 1)], ["w14.py::test_queue_it_only_with_wave_w14"], {}),
+    "W14y_queue_w13_ids_allowed_in_w14": ([(QF, 'team in WAVE_TEAMS.get(wave, "")', 'team in (tuple(WAVE_TEAMS.get(wave, "")) + (("GT",) if wave == "W14" else ()))', 1)], ["w14.py::test_queue_substrings_and_other_teams_refused_in_w14"], {}),
     # волна W3 (Ж-278)
     "X1_w3_base_from_w1_keys": ([(W2F, 'PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}', 'PREV = {w: "S.W1." for w in WAVE_TEAMS}', 1)], [W3T + "test_known_answer_n_from_w3_line"], {}),
     "X2_snapshot_w3_without_w2_dirs": ([(GF, 'return [d for w in ws for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 'return [d for w in ws if w == "W1" for d in (H / "harj_struct" / w, ROOT / "docs/otchety/harj_struct" / w)], mods', 1)], [W3T + "test_snapshot_w3_guards_w2"], {}),
@@ -279,6 +311,9 @@ def _plant(name: str, edits, tmp_path: Path) -> Path:
         srcs[f] = s.replace(old, new)
     srcs.setdefault(REGF, (S18 / REGF).read_text(encoding="utf-8"))          # загрузчик тестов всегда берёт w1_reg.py из каталога
     if W2F in srcs:     # мутант w1_reg_w2: w1_reg грузит его копию из каталога мутанта
+        root = "ROOT = Path(__file__).resolve().parents[2]"      # W14-INFRA: `w2_n` читает план W13 (GT не зарегистрирован) по ROOT — в копии мутанта ROOT обязан быть боевым
+        assert srcs[W2F].count(root) == 1
+        srcs[W2F] = srcs[W2F].replace(root, "ROOT = Path(%r)" % str(ROOT))
         imp = "from models_v2.s18 import w1_reg_w2 as W2\n"
         assert srcs[REGF].count(imp) == 1
         srcs[REGF] = srcs[REGF].replace(imp, "import importlib.util as _u\n_s = _u.spec_from_file_location('w1_reg_w2_mut', %r)\nW2 = _u.module_from_spec(_s)\n_s.loader.exec_module(W2)\n" % str(d / W2F))

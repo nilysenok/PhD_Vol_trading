@@ -82,7 +82,7 @@ def test_wave_cfg_and_table():
     assert W.WAVE_TEAMS["W13"] == IDS and W.WAVE_TEAMS["W12"] == OLD_IDS and W.WAVE_TEAMS["W2"] == "GHIJ" and W.wave_cfg("W13")[0] == IDS
     assert W.wave_cfg("W13")[3].name == "W13_STAT_PLAN.md" and W.wave_cfg("W13")[2].name == "W13" and W.wave_cfg("W13")[1].name == "W13"
     assert W.PREV["W13"] == "S.W12." and W.PREV["W12"] == "S.W11."
-    assert W.LATER_TEAMS == tuple("KLMNOPQRSTUVXYZ") + OLD_IDS + IDS      # идентификатор GT — целиком, не разбит на буквы «G», «T»
+    assert W.LATER_TEAMS == tuple("KLMNOPQRSTUVXYZ") + OLD_IDS + IDS + tuple(W.WAVE_TEAMS["W14"])      # идентификаторы GT и IT — целиком, не разбиты на буквы «G», «T», «I»
 
 
 def all_ids():
@@ -217,9 +217,9 @@ def test_w13_plan_without_valid_line_refuses_and_wave_stays(tmp_path, text):
     assert RG.WAVE[0] == "W1" and RG.TEAMS == tuple("ABCDEF")
 
 
-def test_unknown_wave_w14_refused(tmp_path):
+def test_unknown_wave_w15_refused(tmp_path):
     with pytest.raises(SystemExit):
-        RG.use_wave("W14", plan(tmp_path, LINE13 + "\nW14-N: base_n=1060 base_nw=3861 res=2 res_w=4 rmax=2\n"))
+        RG.use_wave("W15", plan(tmp_path, LINE13 + "\nW15-N: base_n=1060 base_nw=3861 res=2 res_w=4 rmax=2\n"))
     assert RG.WAVE[0] == "W1"
 
 
@@ -378,9 +378,9 @@ def test_snapshot_w13_guards_w1_to_w12_incl_w12_modules_but_not_own_wave(guarded
     _check_w13(set(G.snapshot()))
 
 
-def test_snapshot_w14_guards_w13_module_by_id_prefix(guarded):
-    ws, mods = G._earlier("W14")      # W14 не подключена: охрана «следующей волны» считается по таблице и включит wgt_ после её появления
-    assert "W13" in " ".join(str(d) for d in ws) and {"wag_", "wme_", "wrk_", "wcl_", "wgt_"} <= set(mods) and "wz_" in mods and "wg_" in mods
+def test_snapshot_w15_guards_w13_and_w14_modules_by_id_prefix(guarded):
+    ws, mods = G._earlier("W15")      # W15 не подключена: охрана «следующей волны» считается по таблице и включит wgt_, wit_ после её появления
+    assert "W13" in " ".join(str(d) for d in ws) and "W14" in " ".join(str(d) for d in ws) and {"wag_", "wme_", "wrk_", "wcl_", "wgt_", "wit_"} <= set(mods) and "wz_" in mods and "wg_" in mods
 
 
 def test_mutation_earlier_le_instead_of_lt_is_caught(guarded, monkeypatch):
@@ -420,7 +420,7 @@ def test_guard_team_scan_main_and_paths(tmp_path, capsys):
         assert G.main(["--wave", wave, "--team", "GT"]) == 1 and "∉" in capsys.readouterr().out
     for x in ("A", "G", "T", "AG", "CL", "GTX", "R"):
         assert G.main(["--wave", "W13", "--team", x]) == 1 and "∉" in capsys.readouterr().out
-    assert G.main(["--wave", "W14"]) == 2
+    assert G.main(["--wave", "W15"]) == 2
     d = tmp_path / "models_v2/s18"
     d.mkdir(parents=True)
     f = d / "wgt_m.py"
@@ -446,7 +446,7 @@ def q(tmp_path, monkeypatch):
 
 
 def test_queue_gt_only_with_wave_w13(q):
-    assert all(Q.run("GT", 1, 4, 0.0, q["cmd"], w) == 3 for w in ("W1", "W2", "W8", "W12", "W14"))
+    assert all(Q.run("GT", 1, 4, 0.0, q["cmd"], w) == 3 for w in ("W1", "W2", "W8", "W12", "W14", "W15"))
     assert Q.run("GT", 1, 4, 0.0, q["cmd"], "W13") == 0 and "\tGT\t" in Q.LOG.read_text(encoding="utf-8")
     assert Q.main(["run", "--team", "GT", "--threads", "1", "--wave", "W13", "--"] + q["cmd"]) == 0
     assert Q.main(["run", "--team", "GT", "--threads", "1", "--"] + q["cmd"]) == 3
@@ -467,8 +467,9 @@ def test_a_frozen_allows_w13_line_and_infra_patches_in_current_file():
     assert '"W13": ("GT",)' in raw      # строка волны на месте (иначе тест слеп)
     V.a_frozen(texts={V.W2: raw.encode("utf-8")})
     h = lambda b: hashlib.sha256(b).hexdigest()
-    assert h(V.strip_later_waves(raw.encode("utf-8"), 2, 13)) != h(raw.encode("utf-8")) and '"W13"' not in V.strip_later_waves(raw.encode("utf-8"), 2, 13).decode("utf-8")      # 1-кортеж с запятой срезается
-    assert '"W12"' in V.strip_later_waves(raw.encode("utf-8"), 2, 13).decode("utf-8") and '"W12"' not in V.strip_later_waves(raw.encode("utf-8"), 2, 12).decode("utf-8")
+    tab = lambda lo: next(ln for ln in V.strip_later_waves(raw.encode("utf-8"), 2, lo).decode("utf-8").splitlines() if ln.startswith("WAVE_TEAMS = "))      # строка таблицы (строка `SKIPPED` W14 содержит "W13" — не таблица)
+    assert h(V.strip_later_waves(raw.encode("utf-8"), 2, 13)) != h(raw.encode("utf-8")) and '"W13"' not in tab(13)      # 1-кортеж с запятой срезается
+    assert '"W12"' in tab(13) and '"W12"' not in tab(12)
 
 
 def test_zz_real_files_untouched_by_this_module():

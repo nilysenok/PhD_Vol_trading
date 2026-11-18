@@ -201,7 +201,7 @@ def test_carry_catches_any_other_edit_of_w1_reg_w2_and_accepts_only_wave_rows(ca
     raw =(H.ROOT / W2F).read_bytes()
     s = raw.decode("utf-8")
     line = next(ln for ln in s.splitlines() if ln.startswith("WAVE_TEAMS = "))
-    assert '"W13": ("GT",)' in line
+    assert '"W13": ("GT",), "W14": ("IT",)' in line
 
     def carry(r):
         with monkeypatch.context() as mp:
@@ -214,7 +214,7 @@ def test_carry_catches_any_other_edit_of_w1_reg_w2_and_accepts_only_wave_rows(ca
     assert carry(s.replace('"W3": "KLMN"', '"W3": "KLMX"').encode("utf-8")) == 1
     assert carry(s.replace('"W6": "Q"', '"W6": "QZ"').encode("utf-8")) == 1
     assert carry(s.replace('"W2": "GHIJ", ', "").encode("utf-8")) == 1
-    assert carry(s.replace('W13": ("GT",)}', 'W13": ("GT",), "W14": ("ZZ",)}').encode("utf-8")) == 0, "ещё одна законная строка следующей волны"
+    assert carry(s.replace('W14": ("IT",)}', 'W14": ("IT",), "W15": ("ZZ",)}').encode("utf-8")) == 0, "ещё одна законная строка следующей волны"
     assert carry(s.replace("WAVE_TEAMS = {", "WAVE_TEAMS_X = {").encode("utf-8")) == 1
 
 

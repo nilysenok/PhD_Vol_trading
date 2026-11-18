@@ -175,7 +175,7 @@ def test_w11_plan_without_valid_line_refuses_and_wave_stays(tmp_path, text):
 
 def test_unknown_wave_w12_refused(tmp_path):
     with pytest.raises(SystemExit):
-        RG.use_wave("W14", plan(tmp_path, LINE11 + "\nW14-N: base_n=1043 base_nw=3791 res=2 res_w=4 rmax=2\n"))
+        RG.use_wave("W15", plan(tmp_path, LINE11 + "\nW15-N: base_n=1043 base_nw=3791 res=2 res_w=4 rmax=2\n"))
     assert RG.WAVE[0] == "W1"
 
 
@@ -265,7 +265,7 @@ def test_guard_team_z_scan_and_foreign_import(tmp_path, capsys):
         assert G.main(["--wave", wave, "--team", "Z"]) == 1 and "∉" in capsys.readouterr().out
     for x in "ABCDEFGHIJKLMNOPQRSTUVXY":
         assert G.main(["--wave", "W11", "--team", x]) == 1 and "∉ Z" in capsys.readouterr().out
-    assert G.main(["--wave", "W14"]) == 2
+    assert G.main(["--wave", "W15"]) == 2
     d = tmp_path / "models_v2/s18"
     d.mkdir(parents=True)
     (d / "wz_m.py").write_text("from models_v2.s18 import wq_core\nfrom models_v2.s18 import wy_core\nfrom models_v2.s18 import wz_core\n", encoding="utf-8")
