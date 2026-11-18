@@ -1,9 +1,9 @@
 {
  "v": "wag-fix-admit-1",
- "time_local": "2026-11-18 12:50:21 MSK",
- "admitted": false,
+ "time_local": "2026-11-18 15:20:19 MSK",
+ "admitted": true,
  "fail": {},
- "read_only": false,
+ "read_only": true,
  "spec_sha256": "747d108081b41d6d09b14fec5eb387ded99686e393d63f5772b79afb4dc832f6",
  "tune_sha256": "a2971c512693801b0dfe3891a85583b64cf9970767567e619adf3c2a467ccd57",
  "sha256": {
@@ -2085,6 +2085,6 @@
    },
    "n": 5
   },
-  "secs": 6674.317662000656
+  "secs": 6453.437500238419
  }
 }

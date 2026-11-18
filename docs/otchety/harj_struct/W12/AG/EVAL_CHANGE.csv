@@ -1,0 +1,69 @@
+# w12-eval-1 · статус: посчитано, предварительно · команда AG · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1059 / 3850 из S.W12.AG.registered; m волны 8; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W10/Y/W10-Y1.parquet=82454d1684e57bfc37e7d136f89930846db2717f2f1e22a784612d3bef5c8cf8; data/regen/harj_struct/W11/Z/W11-S1cA.parquet=f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11; data/regen/harj_struct/W12/AG/W12-AG1.parquet=9d515fa05849aea563743f517c48e583e9ff15d98f5fa58019338e934f911967; data/regen/harj_struct/W12/AG/W12-AGe.parquet=06f85347a8cccd7549a8d69bf7ddf0db45217500bd14b2b58174376e47fc1b64; data/regen/harj_struct/W12/AG/W12-AGo.parquet=ba39c111a4fc931a4446ae177fb19c649423a250011be996ffae1b947db0278f; data/regen/harj_struct/W12/AG/W12-AGp.parquet=14805abfe50dee69a6a99857802a608c16c2190ed637fdf895652408f05694d2; data/regen/harj_struct/W4/O/W4-O1a.parquet=725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc; data/regen/harj_struct/W5/P/W5-P2.parquet=703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4; data/regen/harj_struct/W6/Q/W6-Q1.parquet=3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94; data/regen/harj_struct/W6/Q/W6-Q2.parquet=7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87; data/regen/harj_struct/W8/S/W8-S1c.parquet=62f9fd8319c91cc5bfb0a0593a42d548882bf1513ba39c258daa4b406999de2a; data/regen/harj_struct/W8/S/W8-S2n.parquet=27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2; data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; docs/otchety/harj_struct/W12/AG/REG.json=b5a456e518890d2d0199dd8688cb7819d338f7c4d0afbf3c4d2901a5f715b342
+pair,key,value,text
+W12-AG1|W12-AGe,p1,0.389928986443,
+W12-AG1|W12-AGe,S,4.18574379123,
+W12-AG1|W12-AGe,kappa,0.196713960253,
+W12-AG1|W12-AGe,delta,0.823394237779,
+W12-AG1|W12-AGe,nz,0.265627187199,
+W12-AG1|W12-AGe,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W12-AG1|W12-AGe,n_months,,нет данных
+W12-AG1|W12-AGe,share_lam_changed,,нет данных
+W12-AG1|S-RCK,p1,0.389928986443,
+W12-AG1|S-RCK,S,4.18574379123,
+W12-AG1|S-RCK,kappa,0.196713960253,
+W12-AG1|S-RCK,delta,0.823394237779,
+W12-AG1|S-RCK,nz,0.265627187199,
+W12-AG1|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера (изменения редкие, но крупные)"
+W12-AG1|S-RCK,n_months,,нет данных
+W12-AG1|S-RCK,share_lam_changed,,нет данных
+W12-AGe|W12-AG1,p1,0.389928986443,
+W12-AGe|W12-AG1,S,4.15156008471,
+W12-AGe|W12-AG1,kappa,0.196713960253,
+W12-AGe|W12-AG1,delta,-0.816669825494,
+W12-AGe|W12-AG1,nz,0.280975044481,
+W12-AGe|W12-AG1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса (изменения редкие, но крупные)"
+W12-AGe|W12-AG1,n_months,,нет данных
+W12-AGe|W12-AG1,share_lam_changed,,нет данных
+W12-AGe|S-RCK,p1,0,
+W12-AGe|S-RCK,S,0,
+W12-AGe|S-RCK,kappa,,
+W12-AGe|S-RCK,delta,0,
+W12-AGe|S-RCK,nz,0,
+W12-AGe|S-RCK,formulation,,алгоритмы почти не меняют прогноз
+W12-AGe|S-RCK,n_months,,нет данных
+W12-AGe|S-RCK,share_lam_changed,,нет данных
+W12-AGo|W12-AG1,p1,0.398967075533,
+W12-AGo|W12-AG1,S,3.65433167047,
+W12-AGo|W12-AG1,kappa,0.294293241206,
+W12-AGo|W12-AG1,delta,-1.07544511175,
+W12-AGo|W12-AG1,nz,0.185599311293,
+W12-AGo|W12-AG1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса (изменения редкие, но крупные)"
+W12-AGo|W12-AG1,n_months,,нет данных
+W12-AGo|W12-AG1,share_lam_changed,,нет данных
+W12-AGo|S-RCK,p1,0.539057456423,
+W12-AGo|S-RCK,S,4.36989625991,
+W12-AGo|S-RCK,kappa,0.0597053137031,
+W12-AGo|S-RCK,delta,-0.260906027048,
+W12-AGo|S-RCK,nz,0.245462062201,
+W12-AGo|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W12-AGo|S-RCK,n_months,,нет данных
+W12-AGo|S-RCK,share_lam_changed,,нет данных
+W12-AGp|W12-AG1,p1,0.553905745642,
+W12-AGp|W12-AG1,S,5.13612853103,
+W12-AGp|W12-AG1,kappa,0.191621123533,
+W12-AGp|W12-AG1,delta,-0.984190719726,
+W12-AGp|W12-AG1,nz,0.302206440787,
+W12-AGp|W12-AG1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W12-AGp|W12-AG1,n_months,,нет данных
+W12-AGp|W12-AG1,share_lam_changed,,нет данных
+W12-AGp|S-RCK,p1,0.53195610071,
+W12-AGp|S-RCK,S,3.39958921181,
+W12-AGp|S-RCK,kappa,0.049682547243,
+W12-AGp|S-RCK,delta,-0.168900251623,
+W12-AGp|S-RCK,nz,0.142989910941,
+W12-AGp|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W12-AGp|S-RCK,n_months,,нет данных
+W12-AGp|S-RCK,share_lam_changed,,нет данных
