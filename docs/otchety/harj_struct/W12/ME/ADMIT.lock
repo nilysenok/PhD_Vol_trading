@@ -1,0 +1,64 @@
+{
+ "v": "wme-lock-1",
+ "time_local": "2026-11-18 06:20:51 MSK",
+ "seeds": {
+  "null": [
+   65000,
+   65049
+  ],
+  "mem": [
+   65100,
+   65119
+  ],
+  "har": [
+   65200,
+   65209
+  ],
+  "stress": [
+   65300,
+   65309
+  ]
+ },
+ "sha256": {
+  "files": {
+   "models_v2/s18/wme_data.py": "9ffc22aa86dff7b67ab085025bc1270c7cf0d349fbbba166003a268cb4b38877",
+   "models_v2/s18/wme_model.py": "d272ef22e7157bfb3ca629a424f2f52bff831a1639404f4c6850b89c4adb1279",
+   "models_v2/s18/wme_walk.py": "c7974edfcd49f3811796e27ede9def27826cdb3c6dc17da2971e68675efa0e4f",
+   "models_v2/s18/wme_syn.py": "f04b7624e18731879d66996b855be3e9f2c8ed29bc67fcbbd3e53f6461611dfd",
+   "models_v2/s18/wme_chk.py": "75aa36c150a5f6bfe7aa955f482dc6ba0d3fcd4646388545ded32ef2457f28ee",
+   "docs/otchety/harj_struct/W12/ME/CARD.md": "1eebb2bc7c66f782fdb21415219bd379417acc0e4ff5dff1ec90e38af9ae4e54",
+   "docs/otchety/harj_struct/W12/ME/DIFF.md": "4eacae8bcb8075c25ba47cfc74eb8c7f52aa3216af8e83919923820bb7c92ba9",
+   "docs/otchety/harj_struct/W12/ME/REG.json": "fb7eb91371556e5fe73a15c2bbbb61889aa98d27b20f50e9dd9786d784295a61",
+   "docs/otchety/harj_struct/W12/ME/GATES.md": "137571e8eb2afcf51d0e13a65ee0975c13e916cf2679dfae7f3892b125174657",
+   "docs/otchety/harj_struct/W12/ME/SEEDS.md": "6c4b904f893208a2cd17631b020ba18b32f3db590fd637e53dd72fe93b8418b4",
+   "docs/otchety/harj_struct/W12/ME/RISKS.md": "b03b05e6042b3dbce60b839485e1db5a443147c39b4cfc34150d94735fd08099"
+  },
+  "closure": {
+   "models_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "models_v2/daily.py": "d69c6b0f74a5cfdebe9cfdc22f90c14bab5940a3fdafd22f65cf76664a6fe01c",
+   "models_v2/s16/__init__.py": "76d3da715e6550c88c8c6f19dd4f0e4abb2c0ae06ded466f682c9efa1827dac0",
+   "models_v2/s16/x1_reg.py": "88584a69d6446764dc1f827ccac96e1c2c2a32eb7f470ee9710562b987dd2679",
+   "models_v2/s16/x1_ya_feat.py": "7f52a9236c35ca5220b9e73deac907978bfb39a519288afe7cbe2598cf5911d4",
+   "models_v2/s16/x1_ya_fit.py": "07690af6b2ef6dd965f001c790bbfef3750158dba62bdc1c02428d021078497b",
+   "models_v2/s16/x1_ya_walk.py": "3d9f87b51272d7120610f198264f57e643dcbd77dd1076476fbe7b4422807447",
+   "models_v2/s17/__init__.py": "0e0a2d8c66be3df4a79531f4825f2a8d7154a3f36c7bb41e291000ab81a512a8",
+   "models_v2/s17/fwd_src.py": "b577f68a2f7b9f5045a95eec67cf1742eb10fd7150cc66972860decfa71cb916",
+   "models_v2/s18/__init__.py": "75bbec10522bbdf32a465f4a931a3bbc083004863029e63f8cb8724e811569ec",
+   "models_v2/s18/a_feat.py": "4ea866e6d691c7c873d63b7fca9f3c233218ccb72a9f26e0757b1a1bd3419e12",
+   "models_v2/s18/cm_model.py": "a3f8d71d553e4aeb0a1d02ee05403949e30d8d8c3d8e57e6b6d5eb6e71c8debd",
+   "models_v2/s18/r_reg.py": "942e1f5692fbe8056ed85920e031bcec62819352ddf82deb5f6bd8aae451d1e7",
+   "models_v2/s18/w1_guard.py": "aaa1da768dbfe3be81b0bde314cba408638c7de4e4c4922050db85dc8d80eec6",
+   "models_v2/s18/w1_reg.py": "c4cbc6982ef6f176bd2bfefb301ab6f7974a438d5d5700ac79a6597989df78d6",
+   "models_v2/s18/w1_reg_w2.py": "f6c2c2ec1fe5de0b5985710bcb0413ca4110769787e529ddf287b74be377dc4b",
+   "models_v2/s18/wf_data.py": "be1342476cbe18c2a2004e5d1cb526e4652aa951e506484c4d3b9ec2278322f7",
+   "models_v2/s18/wk_syn.py": "4f1a6ea85f57deb4224e1df81cbca0b7b08c04beaf258357d252109d10cfff8f",
+   "models_v2/s18/wme_chk.py": "75aa36c150a5f6bfe7aa955f482dc6ba0d3fcd4646388545ded32ef2457f28ee",
+   "models_v2/s18/wme_data.py": "9ffc22aa86dff7b67ab085025bc1270c7cf0d349fbbba166003a268cb4b38877",
+   "models_v2/s18/wme_model.py": "d272ef22e7157bfb3ca629a424f2f52bff831a1639404f4c6850b89c4adb1279",
+   "models_v2/s18/wme_syn.py": "f04b7624e18731879d66996b855be3e9f2c8ed29bc67fcbbd3e53f6461611dfd",
+   "models_v2/s18/wme_walk.py": "c7974edfcd49f3811796e27ede9def27826cdb3c6dc17da2971e68675efa0e4f",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/CM/feat.parquet": "e31691e0d0dfff1f083d17f97f126ff0afb462d7b07db35f1c5549304b433029"
+  }
+ }
+}

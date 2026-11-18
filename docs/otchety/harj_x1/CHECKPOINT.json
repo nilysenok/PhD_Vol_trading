@@ -2929,6 +2929,159 @@
   },
   "rows": 2
  },
+ "S.W12.ME.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-ME1": {
+    "base": "W12-ME1a",
+    "delta_pct": 0.39320052879379375,
+    "hi90": 0.9674176155397013,
+    "lo90": -0.09076468036788461,
+    "p_dm": 0.9014803595348064,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-ME1",
+    "series": "W12-ME1",
+    "verdict": "численно не лучше W12-ME1a; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-ME1c1": {
+    "base": "W12-ME1u",
+    "delta_pct": -5.720908566672641,
+    "hi90": -2.545010871449638,
+    "lo90": -9.619415858744507,
+    "p_dm": 0.000606363309318316,
+    "p_holm_N": 0.6421387445680967,
+    "p_spa_c": 0.0105,
+    "row": "H-ME1c1",
+    "series": "W12-ME1",
+    "verdict": "численно лучше W12-ME1u; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-ME2": {
+    "base": "S-RCK",
+    "delta_pct": 0.4053534460331188,
+    "hi90": 1.0153183584693826,
+    "lo90": -0.13319361957883177,
+    "p_dm": 0.8937134222385461,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-ME2",
+    "series": "W12-ME1",
+    "verdict": "численно не лучше S-RCK; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-ME:W12-ME1u|W12-ME1": {
+    "base": "W12-ME1",
+    "delta_pct": 6.0680565326813465,
+    "hi90": 10.203127451166836,
+    "lo90": 2.699443569892086,
+    "p_dm": 0.9993936366906817,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-ME:W12-ME1u|W12-ME1",
+    "series": "W12-ME1u",
+    "verdict": "численно не лучше W12-ME1; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-MEK2": {
+    "base": "K2",
+    "delta_pct": -1.331668912515024,
+    "hi90": 0.6356815602195857,
+    "lo90": -3.654592826171437,
+    "p_dm": 0.1492242224187016,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.1584,
+    "row": "H-MEK2",
+    "series": "W12-ME1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-MEK3": {
+    "base": "K3",
+    "delta_pct": -1.64959831719619,
+    "hi90": 0.26480325259260146,
+    "lo90": -3.927848607270318,
+    "p_dm": 0.09000369011770604,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.108,
+    "row": "H-MEK3",
+    "series": "W12-ME1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W10/Y/W10-Y1.parquet": "82454d1684e57bfc37e7d136f89930846db2717f2f1e22a784612d3bef5c8cf8",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/ME/W12-ME1.parquet": "931945cb5f4b9b8e012cbf28ce5d40c85aeca2db05886b5ed80ee5315fac4af3",
+   "data/regen/harj_struct/W12/ME/W12-ME1a.parquet": "b6ce4fe63d34b2b2b6d5cbed4cd2985e1c48fd1513db5e2ca5fc35e65798e806",
+   "data/regen/harj_struct/W12/ME/W12-ME1u.parquet": "b15b71fb2ed0e045a524a670d660e45d7b4a7cc1d517a29b4563a3c0b48c6623",
+   "data/regen/harj_struct/W4/O/W4-O1a.parquet": "725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc",
+   "data/regen/harj_struct/W5/P/W5-P2.parquet": "703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4",
+   "data/regen/harj_struct/W6/Q/W6-Q1.parquet": "3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94",
+   "data/regen/harj_struct/W6/Q/W6-Q2.parquet": "7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87",
+   "data/regen/harj_struct/W8/S/W8-S1c.parquet": "62f9fd8319c91cc5bfb0a0593a42d548882bf1513ba39c258daa4b406999de2a",
+   "data/regen/harj_struct/W8/S/W8-S2n.parquet": "27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W12/ME/REG.json": "fb7eb91371556e5fe73a15c2bbbb61889aa98d27b20f50e9dd9786d784295a61"
+  },
+  "lag_main": 8,
+  "m_wave": 8,
+  "n": 2198,
+  "n_holm": 1059,
+  "n_holm_wide": 3850,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "ff25f595d7a76833a4690f6199f4904efd09052a59fe1b62e958c10321eeabc5",
+   "EVAL_CHANGE.csv": "b0a2042851f969ebc1493f930136636dc73022e67d716854370147ce190afb1b",
+   "EVAL_FACTORIAL.csv": "2fc501921158672e358cf2d11debd8027340cd27062bb54801a810b0413d1838",
+   "EVAL_STATS.csv": "9a3f5c3a8616ce5ed105e2dccb33e537e997d34f54b5ed7a62c3a2e0f1ec2050",
+   "EVAL_TABLE.csv": "9cffa15fddf52f268fe34afc3e0416bdf30da43a6998b686f28a496704b41ca7",
+   "EVAL_YEARS.csv": "47266669947d85ee1d29ed14b24c9d7dddc635a32ff4f8fdf457a219060460f2"
+  },
+  "plan_sha256": "0be3a7bcef3da470368f37dd65fbee454066a86a1cf6e3071ded67b841c30b18",
+  "v": "w12-eval-1",
+  "written_at": "18.11.2026 12:02:21"
+ },
+ "S.W12.ME.registered": {
+  "card_sha256": "1eebb2bc7c66f782fdb21415219bd379417acc0e4ff5dff1ec90e38af9ae4e54",
+  "ids": [
+   "W12-ME1",
+   "W12-ME1a",
+   "W12-ME1u"
+  ],
+  "n": 1059,
+  "n_base": 1045,
+  "n_wide": 3850,
+  "n_wide_base": 3795,
+  "note": "ЧЕРНОВИК РОЛЕЙ (17.11.2026, Ж-291 разд. 8, роль B). Новый метод в известной позиции графа (K1 внутри cfg8, как S-A1), не новая информация: входы — прошлые RV и J SBER, агрегация M10 прежняя. Опора — сохранённый S-RCK (θ = 0 ⇒ ряд ≡ S-RCK побитно); C-K θ_R, выпущенные π, β S-RCK заморожены. Исследовательское продолжение после просмотра S-A, S-R, W1–W11 на всей истории; не независимое подтверждение. Допуск — wme_chk --admit (seeds 65000…65309 без 65536) после фиксации; регистрация — только после ADMIT.json admitted = true. 24.02.2022 не удаляется и под него ничего не настраивается. Проценты улучшения не аддитивны: Δ каждой строки — в своей базе.",
+  "plan_sha256": "0be3a7bcef3da470368f37dd65fbee454066a86a1cf6e3071ded67b841c30b18",
+  "prior_bytes": 111489,
+  "prior_sha256": "357f1b3150f0242dbb1e8eb991404f698ee78c6ba5d176ba26c049dc179e7d88",
+  "reg_sha256": "fb7eb91371556e5fe73a15c2bbbb61889aa98d27b20f50e9dd9786d784295a61",
+  "registered_at": "18.11.2026 10:53:53",
+  "roles": {
+   "W12-ME1": "main",
+   "W12-ME1a": {
+    "kind": "retrain",
+    "role": "abl"
+   },
+   "W12-ME1u": {
+    "kind": "retrain",
+    "role": "ctrl",
+    "vs": [
+     "W12-ME1"
+    ]
+   }
+  },
+  "rows": 3
+ },
  "S.W2.G.eval": {
   "boot": 10000,
   "boot_block": 20,
