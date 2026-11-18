@@ -1,0 +1,37 @@
+# w12-eval-1 · статус: посчитано, предварительно · команда CL · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1059 / 3850 из S.W12.CL.registered; m волны 8; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W10/Y/W10-Y1.parquet=82454d1684e57bfc37e7d136f89930846db2717f2f1e22a784612d3bef5c8cf8; data/regen/harj_struct/W11/Z/W11-S1cA.parquet=f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11; data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet=2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f; data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet=4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec; data/regen/harj_struct/W4/O/W4-O1a.parquet=725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc; data/regen/harj_struct/W5/P/W5-P2.parquet=703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4; data/regen/harj_struct/W6/Q/W6-Q1.parquet=3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94; data/regen/harj_struct/W6/Q/W6-Q2.parquet=7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87; data/regen/harj_struct/W8/S/W8-S1c.parquet=62f9fd8319c91cc5bfb0a0593a42d548882bf1513ba39c258daa4b406999de2a; data/regen/harj_struct/W8/S/W8-S2n.parquet=27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2; data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; docs/otchety/harj_struct/W12/CL/REG.json=a2f0fa8939180e1d35dfbec9e0ade7c3bb8357193fe8f097769bcd1b972e1364
+pair,key,value,text
+W12-CL-HARQJ|W12-CL-RGARCH,p1,0.928340865074,
+W12-CL-HARQJ|W12-CL-RGARCH,S,26.9824766502,
+W12-CL-HARQJ|W12-CL-RGARCH,kappa,0.418768305562,
+W12-CL-HARQJ|W12-CL-RGARCH,delta,-11.2994060267,
+W12-CL-HARQJ|W12-CL-RGARCH,nz,7.83574597444,
+W12-CL-HARQJ|W12-CL-RGARCH,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W12-CL-HARQJ|W12-CL-RGARCH,n_months,,нет данных
+W12-CL-HARQJ|W12-CL-RGARCH,share_lam_changed,,нет данных
+W12-CL-HARQJ|S-RCK,p1,0.955455132343,
+W12-CL-HARQJ|S-RCK,S,32.2530318083,
+W12-CL-HARQJ|S-RCK,kappa,0.282518707227,
+W12-CL-HARQJ|S-RCK,delta,9.11208485061,
+W12-CL-HARQJ|S-RCK,nz,6.18607358766,
+W12-CL-HARQJ|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W12-CL-HARQJ|S-RCK,n_months,,нет данных
+W12-CL-HARQJ|S-RCK,share_lam_changed,,нет данных
+W12-CL-RGARCH|W12-CL-HARQJ,p1,0.928340865074,
+W12-CL-RGARCH|W12-CL-HARQJ,S,30.4197248762,
+W12-CL-RGARCH|W12-CL-HARQJ,kappa,0.418768305562,
+W12-CL-RGARCH|W12-CL-HARQJ,delta,12.7388166421,
+W12-CL-RGARCH|W12-CL-HARQJ,nz,5.32689376652,
+W12-CL-RGARCH|W12-CL-HARQJ,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W12-CL-RGARCH|W12-CL-HARQJ,n_months,,нет данных
+W12-CL-RGARCH|W12-CL-HARQJ,share_lam_changed,,нет данных
+W12-CL-RGARCH|S-RCK,p1,0.953518398967,
+W12-CL-RGARCH|S-RCK,S,52.1503955582,
+W12-CL-RGARCH|S-RCK,kappa,0.441255968009,
+W12-CL-RGARCH|S-RCK,delta,23.0116732741,
+W12-CL-RGARCH|S-RCK,nz,13.3911118916,
+W12-CL-RGARCH|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W12-CL-RGARCH|S-RCK,n_months,,нет данных
+W12-CL-RGARCH|S-RCK,share_lam_changed,,нет данных

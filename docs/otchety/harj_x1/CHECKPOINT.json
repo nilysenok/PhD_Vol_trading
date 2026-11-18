@@ -2929,6 +2929,127 @@
   },
   "rows": 2
  },
+ "S.W12.CL.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-CL1": {
+    "base": "W12-CL-RGARCH",
+    "delta_pct": -11.29940602668031,
+    "hi90": -2.4534225129112994,
+    "lo90": -25.756539814190536,
+    "p_dm": 0.059467029269787516,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0835,
+    "row": "H-CL1",
+    "series": "W12-CL-HARQJ",
+    "verdict": "численно лучше W12-CL-RGARCH; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-CL2": {
+    "base": "S-RCK",
+    "delta_pct": 9.112084850612744,
+    "hi90": 17.250120052696897,
+    "lo90": 3.3823490117385377,
+    "p_dm": 0.9812356125888713,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-CL2",
+    "series": "W12-CL-HARQJ",
+    "verdict": "численно не лучше S-RCK; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-CLK2": {
+    "base": "K2",
+    "delta_pct": 7.224435193812449,
+    "hi90": 15.037117663765352,
+    "lo90": 0.9039662035386256,
+    "p_dm": 0.9582244734119948,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-CLK2",
+    "series": "W12-CL-HARQJ",
+    "verdict": "численно не лучше K2; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-CLK3": {
+    "base": "K3",
+    "delta_pct": 6.878936283749636,
+    "hi90": 14.635502835448866,
+    "lo90": 0.6018984782985703,
+    "p_dm": 0.9474780949076536,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-CLK3",
+    "series": "W12-CL-HARQJ",
+    "verdict": "численно не лучше K3; не подтверждено; на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W10/Y/W10-Y1.parquet": "82454d1684e57bfc37e7d136f89930846db2717f2f1e22a784612d3bef5c8cf8",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W4/O/W4-O1a.parquet": "725689e70c2ca8f9ead3459ca08ff67f9471109816da3589181f0157880f29cc",
+   "data/regen/harj_struct/W5/P/W5-P2.parquet": "703e248944892fa3ccf415233eb146227daf73b763e7b4110dac6394e6deb4e4",
+   "data/regen/harj_struct/W6/Q/W6-Q1.parquet": "3dcdf6e4c51a08dc4bc0bd83d0a3d9250ea70bdba942ea0234421fa7805eef94",
+   "data/regen/harj_struct/W6/Q/W6-Q2.parquet": "7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87",
+   "data/regen/harj_struct/W8/S/W8-S1c.parquet": "62f9fd8319c91cc5bfb0a0593a42d548882bf1513ba39c258daa4b406999de2a",
+   "data/regen/harj_struct/W8/S/W8-S2n.parquet": "27e5d316ccfceec1998ff550cbde8d51bd85b7635d60651f6e60e5b3745c82b2",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W12/CL/REG.json": "a2f0fa8939180e1d35dfbec9e0ade7c3bb8357193fe8f097769bcd1b972e1364"
+  },
+  "lag_main": 8,
+  "m_wave": 8,
+  "n": 2198,
+  "n_holm": 1059,
+  "n_holm_wide": 3850,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "84b57875f6c000fc40e090a4f4ed6517e6d2f78ef52046a06327a255cc3be340",
+   "EVAL_CHANGE.csv": "286cc58aacbaebe82612e69f4b1646ef07c197b70097b6cc1aeee20d58237b0c",
+   "EVAL_FACTORIAL.csv": "03be01b4a91dc4c999771b0a4555183a2c372b8952c641e6bfbe3e3988a4a55c",
+   "EVAL_STATS.csv": "19e2c347d2c1566977ea1d24807622b43dc35295c9a8e960429fb2d3c78c4e0c",
+   "EVAL_TABLE.csv": "55616bc6319ad877bae8e65ac1cd6693d6d4f9a4956e2b1453d37335b4fef7a4",
+   "EVAL_YEARS.csv": "35a2ce304ff4de0a8984502af43c32e6298477b3eaf889224e9d0fed37d8ab36"
+  },
+  "plan_sha256": "e6a60312f0d9a471fb2e5ed18a957b6bff849be0157c573c5d3a464bcded5381",
+  "v": "w12-eval-1",
+  "written_at": "18.11.2026 12:22:13"
+ },
+ "S.W12.CL.registered": {
+  "card_sha256": "8f227f50b455ebe79732fe9af8150bb179fc42fc3ebb64210684372d7ac8f373",
+  "ids": [
+   "W12-CL-HARQJ",
+   "W12-CL-RGARCH"
+  ],
+  "n": 1059,
+  "n_base": 1045,
+  "n_wide": 3850,
+  "n_wide_base": 3795,
+  "note": "ЧЕРНОВИК РОЛЕЙ (17.11.2026, Ж-291 разд. 16; пакет W12, роль CL). Не регистрация: регистрирует только координатор после фиксации. Классические ориентиры, перенос известных моделей, не новый метод; самостоятельные ряды без опоры гибрида; ML нет. Метка abl у RGARCH — грамматика оценщика волн (один main и одна абляция), не научное утверждение: Realized GARCH не абляция HARQ-J (CARD.md разд. 8; альтернативы — одностроковые регистрации). Идентификатор команды CL и префикс wcl_ предварительные; в таблице волн W12 команды CL пока нет. Допуск B8/A-NZ не определён (нет F0 и поправки).",
+  "plan_sha256": "e6a60312f0d9a471fb2e5ed18a957b6bff849be0157c573c5d3a464bcded5381",
+  "prior_bytes": 115031,
+  "prior_sha256": "b207e8c506e2bb863325e123babd58e8407ae518504d659a4f0cd377155afc95",
+  "reg_sha256": "a2f0fa8939180e1d35dfbec9e0ade7c3bb8357193fe8f097769bcd1b972e1364",
+  "registered_at": "18.11.2026 12:21:36",
+  "roles": {
+   "W12-CL-HARQJ": "main",
+   "W12-CL-RGARCH": {
+    "kind": "retrain",
+    "part": "mod",
+    "role": "abl"
+   }
+  },
+  "rows": 2
+ },
  "S.W12.ME.eval": {
   "boot": 10000,
   "boot_block": 20,

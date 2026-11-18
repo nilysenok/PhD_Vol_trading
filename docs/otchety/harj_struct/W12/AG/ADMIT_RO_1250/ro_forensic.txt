@@ -1,0 +1,34 @@
+CHECKPOINT: ключей до 114, после 118; добавлены ['S.W12.CL.eval', 'S.W12.CL.registered', 'S.W12.ME.eval', 'S.W12.ME.registered']; удалены []; изменены []
+CHECKPOINT mtime 2026-11-18 12:22:16.266156
+  S.W12.CL.eval: время в ключе 18.11.2026 12:22:13
+  S.W12.CL.registered: время в ключе 18.11.2026 12:21:36
+  S.W12.ME.eval: время в ключе 18.11.2026 12:02:21
+  S.W12.ME.registered: время в ключе 18.11.2026 10:53:53
+ALL_TRIALS: строк до 258, после 263; прежние — префикс: True
+  добавлена: W12-ME1,"Обучаемая многомасштабная память HAR-J-основы гибрида: HARNet-подобные неотрицательные нормированные фильтры не
+  добавлена: W12-ME1a,"Главная абляция: те же входы и выходная часть, фильтры закреплены на окнах K1 (обучается только δ)","как W12-M
+  добавлена: W12-ME1u,"Контроль «ML без HAR-инициализации и структурных ограничений» в той же позиции графа (частично гибридный: цепо
+  добавлена: W12-CL-HARQJ,"HARQ-J (Bollerslev-Patton-Quaedvlieg 2016 + скачковая компонента) на прежней RV SBER: лог-форма проекта, М
+  добавлена: W12-CL-RGARCH,"Realized GARCH (Hansen-Huang-Shek 2012), лог-линейная форма, мера x = прежняя RV; прогноз E[RV_{t+1}|I_t]
+ALL_TRIALS mtime 2026-11-18 12:21:36.628226
+rck sha 97d6fff21834f09e (= sha в ME ADMIT.json 10:35 и в шапке EVAL 11:13: True); mtime 2026-11-11 19:15:18.949537
+data/fwd/models/k1.parquet: mtime 2026-11-11 00:38:13.919936, изменён после запуска: False
+data/fwd/models/new/k1.parquet: mtime 2026-11-11 08:55:44.598396, изменён после запуска: False
+data/regen/harj_deep/E1/x1.parquet: mtime 2026-11-09 23:39:21.977850, изменён после запуска: False
+data/regen/harj_x1/W5/w5g.parquet: mtime 2026-11-11 14:01:32.210129, изменён после запуска: False
+AG/ADMIT.json: mtime 2026-11-17 20:35:16.676438; после запуска: False; = blob 59dd4784: True
+AG/ADMIT.lock: mtime 2026-11-17 20:02:26.061311; после запуска: False; = blob 59dd4784: True
+AG/AUDIT_ADMIT.md: mtime 2026-11-17 22:42:10.938628; после запуска: False; = blob 59dd4784: True
+AG/CARD.md: mtime 2026-11-17 18:21:17.760308; после запуска: False; = blob 59dd4784: True
+AG/DIFF.md: mtime 2026-11-17 16:46:50.881956; после запуска: False; = blob 59dd4784: True
+AG/GATES.md: mtime 2026-11-17 18:23:30.915204; после запуска: False; = blob 59dd4784: True
+AG/GATES_TEST.md: mtime 2026-11-17 18:38:39.964957; после запуска: False; = blob 59dd4784: True
+AG/REG.json: mtime 2026-11-17 18:21:50.506569; после запуска: False; = blob 59dd4784: True
+AG/RISKS.md: mtime 2026-11-17 18:21:45.066770; после запуска: False; = blob 59dd4784: True
+AG/SEEDS.md: mtime 2026-11-17 17:16:05.787364; после запуска: False; = blob 59dd4784: True
+FIX/CARRY.md: sha = замку: True; mtime 2026-11-17 23:53:26.248354
+FIX/GATES.md: sha = замку: True; mtime 2026-11-18 00:40:13.681846
+FIX/SPEC.json: sha = замку: True; mtime 2026-11-17 23:30:26.764349
+FIX/TUNE.json: sha = замку: True; mtime 2026-11-18 00:27:02.592791
+FIX/VERIFY_PRE.md: sha = замку: True; mtime 2026-11-18 00:57:09.185375
+выходы W12/AG существуют: False

@@ -1,0 +1,6 @@
+admitted False read_only False fail {} noise_calls 133
+разделы result: ['pos', 'null', 'simple', 'secs']
+pos: повторов 99, seeds 98500…98598, уникальных 99; итераций Пикара min 37 max 61
+pos: все q конечны: True
+null {'b8L': 0.14065234084983225, 'sdL': 0.18860855315624533, 'b8_lit5': 0.07557004651150168, 'b8_lit': 0.09470416854710006, 'n': 20}
+simple {'g_bar_own': 0.0023501321416674326, 'n': 5}
