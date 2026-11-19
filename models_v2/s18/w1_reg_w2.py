@@ -12,10 +12,10 @@ W2_PLAN, W2_TEAMS = W2_DOCS / "W2_STAT_PLAN.md", tuple("GHIJ")
 W3_DOCS, W3_OUT = ROOT / "docs/otchety/harj_struct/W3", ROOT / "data/regen/harj_struct/W3"
 W3_PLAN, W3_TEAMS = W3_DOCS / "W3_STAT_PLAN.md", tuple("KLMN")
 KEYS = {"base_n", "base_nw", "res", "res_w", "rmax"}
-WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y", "W11": "Z", "W12": ("AG", "ME", "RK", "CL"), "W13": ("GT",), "W14": ("IT",)}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
+WAVE_TEAMS = {"W2": "GHIJ", "W3": "KLMN", "W4": "O", "W5": "P", "W6": "Q", "W7": "R", "W8": "STUV", "W9": "X", "W10": "Y", "W11": "Z", "W12": ("AG", "ME", "RK", "CL"), "W13": ("GT",), "W14": ("IT",), "W15": ("DR", "BD", "SV", "HW", "HR", "LB", "BR", "TW", "WP")}  # единая таблица волн после W1: команды (новую волну Wk добавлять сюда; префикс модулей команды X — `w<x>_`)
 LATER_TEAMS = tuple(i for w, t in WAVE_TEAMS.items() if w != "W2" for i in tuple(t))      # команды волн ≥ W3: правила W3 (план по волне)
 PREV = {w: "S.W%d." % (int(w[1:]) - 1) for w in WAVE_TEAMS}      # ключи предыдущей волны — база (план N: все (n, n_wide) = (base_n, base_nw))
-SKIPPED = {"W14": "W13"}      # волна → предыдущая волна без регистрации (GT, допуск не пройден): база = N её плана, ключи базы — волны до неё
+SKIPPED = {"W14": "W13", "W15": "W14"}      # волна → предыдущая волна без регистрации (GT, IT: допуск не пройден; цепочка W15 → W14 → W13): база = N её плана, ключи базы — волны до неё
 DOCS_IN_ROOT = ("W14",)      # документы команды лежат в docs/otchety/harj_struct/<ID>/ (IT/), а не в <волна>/<ID>/; план и результаты — в <волна>/
 
 
@@ -47,12 +47,13 @@ def w2_n(cp: dict, rows: int, key: str = "", plan: Path | None = None, wave: str
     if not 1 <= rows <= rmax:
         raise SystemExit("rows = %d вне 1…%d — регистрация отказана" % (rows, rmax))
     own, pv, exp = "S.%s." % wave, PREV[wave], (nb, wb)
-    if wave in SKIPPED and not any(a.startswith(pv) and a.endswith(".registered") for a in cp):      # W14: GT не зарегистрирован (допуск не пройден; N его плана не вычитается, W1 разд. 5, W12 RK)
-        sk = SKIPPED[wave]
+    cur = wave
+    while cur in SKIPPED and not any(a.startswith(pv) and a.endswith(".registered") for a in cp):      # W14: GT, W15: ещё и IT не зарегистрированы (допуск не пройден; N их планов не вычитается, W1 разд. 5, W12 RK)
+        sk = SKIPPED[cur]
         n_s, nb_s, nw_s, wb_s = plan_n(wave=sk)[:4]
-        if (nb, wb) != (n_s, nw_s):
-            raise SystemExit("база %s: %d / %d ≠ N плана %s %d / %d, у которой нет ключей — регистрация отказана" % (wave, nb, wb, sk, n_s, nw_s))
-        pv, exp = PREV[sk], (nb_s, wb_s)      # ключи базы — предыдущей зарегистрированной волны (W12), их N = база плана пропущенной волны
+        if exp != (n_s, nw_s):
+            raise SystemExit("база %s: %d / %d ≠ N плана %s %d / %d, у которой нет ключей — регистрация отказана" % (cur, exp[0], exp[1], sk, n_s, nw_s))
+        pv, exp, cur = PREV[sk], (nb_s, wb_s), sk      # ключи базы — предыдущей зарегистрированной волны (W12), их N = база плана пропущенной волны
     prev = [k for a, k in cp.items() if a.startswith(pv) and a.endswith(".registered") and isinstance(k, dict)]       # база волны (план W2 разд. 5 п. 2)
     if not prev or any((k.get("n"), k.get("n_wide")) != exp for k in prev) or any(
             isinstance(k, dict) and (k.get("n", 0) > nb or k.get("n_wide", 0) > wb) for a, k in cp.items() if a.endswith(".registered") and not a.startswith(own)):
