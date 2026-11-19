@@ -52,23 +52,27 @@ def admit_fields(x: str, main: str, ps: C.Paths):
         return None, "", ""
     a, suf = json.loads(p.read_text(encoding="utf-8")), main.replace("W15-", "").lower()
     res = a.get("result", {})
-    nul = next((v for k, v in res.items() if k.startswith("null_") and k.endswith(suf)), {})
-    sh = ["%s %.3f" % (k.split("_")[0], v.get("share_oracle", v.get("share"))) for k, v in res.items() if k.split("_")[0] in ("eff", "effe", "prop") and k.endswith(suf) and isinstance(v, dict) and ("share" in v or "share_oracle" in v)]
+    nul = next((v for k, v in res.items() if k.lower().startswith("null_") and k.lower().endswith(suf)), {})     # регистр ключей разный (null_TW1, null_wdr1)
+    sh = ["%s %.3f" % (k.split("_")[0], v.get("share_oracle", v.get("share"))) for k, v in res.items() if k.split("_")[0] in ("eff", "effe", "prop") and k.lower().endswith(suf) and isinstance(v, dict) and ("share" in v or "share_oracle" in v)]
     b8 = "%.3f / %.3f" % (nul["b8"], nul["mean_all"]) if "b8" in nul else ""
+    if a.get("admitted") and res and not (b8 and sh):         # результат есть, но формат не распознан — не пустая ячейка молча
+        raise SystemExit("%s: допуск пройден, но в ADMIT.json не распознаны B8 / доля (формат) — запись отказана" % x)
     return bool(a.get("admitted")), b8, "; ".join(sh) + (" (порог %.2f)" % SHARE_THR if sh else "")
 
 
 def verified(x: str, ps: C.Paths) -> str:
-    """Статус независимой проверки: строки `| W15-<ID>… | да … |` в `VERIFY_*.md` каталога отчётов; нет такой строки — «не проводилась»."""
-    res = []
-    for p in sorted(ps.rep.glob("VERIFY_*.md")):
-        for ln in p.read_text(encoding="utf-8").splitlines():
-            c = [s.strip() for s in ln.strip().strip("|").split("|")]
-            if ln.lstrip().startswith("|") and len(c) >= 2 and c[0].startswith("W15-" + x):
-                res.append(c[1].lower().startswith("да"))
-    if not res:
+    """Статус независимой проверки — только из реестра `VERIFY_STATUS.csv` (team,verdict,files,note; шапка `#`; последняя строка команды действует).
+    Команды нет — «не проводилась»; файл из `files` («; ») не существует — отказ до записи."""
+    reg = ps.rep / "VERIFY_STATUS.csv"
+    rows = pd.read_csv(reg, comment="#", dtype=str, keep_default_na=False).to_dict("records") if reg.exists() else []     # нет реестра — ни одной проверки
+    last = {r["team"].strip(): r for r in rows}
+    r = last.get(x)
+    if r is None:
         return "не проводилась"
-    return "проверено независимо: воспроизведён из входов" if all(res) else "проверено независимо: не воспроизведён"
+    miss = [f.strip() for f in r["files"].split(";") if f.strip() and not (ps.rep / f.strip()).exists()]
+    if miss:
+        raise SystemExit("%s: файлы проверки %s из VERIFY_STATUS.csv не найдены — запись отказана" % (x, miss))
+    return "проверено независимо: " + r["verdict"].strip()
 
 
 def _row_of(m: pd.DataFrame, x: str, hid: str):

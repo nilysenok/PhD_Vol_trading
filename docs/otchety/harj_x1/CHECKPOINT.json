@@ -4333,6 +4333,72 @@
   },
   "rows": 2
  },
+ "S.W15.WP.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w15_bound.py": "dafba06677639d42fd52320b905e78ce862863c97fff70872c0a05b24c92db66",
+   "w15_eval.py": "ecd5ed38728c8ff9a91a187f8b675934689ab6c9ca169d47dc5c3f896bba3c3a",
+   "w15_wp.py": "63e7723761ecaed9bebf7cfc0fddfbf9cb9695fcdd2c33fc3b2f7e384e242dce",
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-WP:U1n": {
+    "base": "W9-U1n",
+    "delta_pct": -0.3111686553071412,
+    "hi90": -0.016213320438795926,
+    "lo90": -0.6135243932704879,
+    "p_dm": 0.061429846392415305,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0459,
+    "row": "ref|W15-WP1|W9-U1n",
+    "series": "W15-WP1",
+    "verdict": "численно лучше, номинально не значимо"
+   },
+   "H-WP:ctl": {
+    "base": "W15-DRr",
+    "delta_pct": 0.27275428198981566,
+    "hi90": 0.6234373908458469,
+    "lo90": -0.07796223114192304,
+    "p_dm": 0.8725089904062968,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-WP:ctl",
+    "series": "W15-WP1",
+    "verdict": "вклад механизма «убыточные периоды» сверх W15-DRr: пользы не показала"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/DR/W15-DRr.parquet": "6d2120c062b6f051ad27f7d5327d4de71e88de290766cae39b9c211c3d0b9f00",
+   "data/regen/harj_struct/W15/WP/W15-WP1.parquet": "a32e8ff22e3004ef36dce087e3db548311cb66d4fb951af24bcc59948a026ba3",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/WP/REG.json": "bb2a64ef6dbc4de11c033cfb94e8b1a724bf4dc9a53656830c5e3d8e1408499f"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_STATS.csv": "f459d53cd9319270fb5d50ad9e7e3bdf8c89d3957ce41c11bda31fbd283eb36d",
+   "EVAL_TABLE.csv": "c8fca0c032ffdd96c2346fe95cc700fd8160f106ca0e60f86e8217296c724450",
+   "EVAL_YEARS.csv": "d098a52fbf5847bd82c36080c81d338b055ebb3de277fd9b447fa9375430fa48"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 20:07:27"
+ },
  "S.W15.WP.registered": {
   "card_sha256": "dc54a79c67b79b622de61344e0ebe01beab4a4a3b5a6e19f66419a90e84ca7a4",
   "ids": [

@@ -70,6 +70,8 @@ CHECK: `pytest tests/test_s18_whw_gate_applied.py tests/test_s18_whw_gate_blind.
 EXPECT: passed.
 EVIDENCE: 18:39 `116 passed` (зонд 18:35: `a_clip_h_minus_mean {run_check 0, level 0, nest 0, lemma 0}`, `kT_primenen {run_check 0, level 0, nest 6, lemma 1}`). Закрыт.
 
+| T9 | (19.11, после законной регистрации и расчёта; класс № 189/190/204 г) сторож `test_snapshot_files_untouched_by_real_check` требовал отсутствия `W15/HW` и краснел. Исправлено в тесте: сверка sha боевого каталога выходов и CHECKPOINT/ALL_TRIALS со снимком до тестов. Мутанты HW-R1…R5 ловятся (R3 — проверка, пишущая файл, краснеет) | `test_s18_whw_run.py`. CHECK: `python3 -W ignore -m pytest tests/test_s18_wsv_*.py tests/test_s18_whw_*.py -q`. EVIDENCE: 194 passed, 8 skipped |
+
 ## Итог
 Набор: `116 passed` за ~40 с (`OMP_NUM_THREADS=2`). Мутантов подложено 87 (склад 20, модель 15, проход 21, ворота № 205 — 4 (2 мутанта × честная/раскрывающая разметка), допуск 14, run/CLI 6, синтетика 7), поймано 87 (без пропусков). Эквивалентный мутант исключён из счёта: снятие условия `mv < m0` в A-NZ (при q̄_W9 > q̄_orc оно следует из доли ≥ 0,40). Мутант W20 (доли [s, s]) на F, Fl, Fs неотличим, пойман по коэффициентам p.
 Дефектов кода нет. Замечания: (1) `numpy` на этом Маке даёт `RuntimeWarning` в `matmul` (overflow/invalid) в `whw_model.fit`/`obj` на честных данных (результат конечный, градиент ≤ 1e-11) — шум, не дефект логики; (2) стенд зависит от склада scratchpad автора (`WD.SCR_STORE`) — после боевого `--write` читатель возьмёт `STORE`.

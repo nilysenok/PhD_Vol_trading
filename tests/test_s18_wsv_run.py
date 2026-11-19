@@ -28,9 +28,21 @@ def _msg(f, *a) -> str:
     return ""
 
 
+def _tree(d):
+    """sha всех файлов каталога (рекурсивно): сторож сверяет неизменность, а не отсутствие (№ 204 г)."""
+    return {str(p): _sha(p) for p in sorted(d.rglob("*")) if p.is_file()} if d.exists() else {}
+
+
+SNAP = ({str(p): _sha(p) for p in CKPT_FILES}, _tree(H.SW.OUT))          # до тестов (при сборе)
+
+
 def sandbox(S, tmp):
+    tmp.mkdir(parents=True, exist_ok=True)
     S.OUT = tmp / "out"
     S.WD = types.SimpleNamespace(**{**vars(H.WD), "STORE": tmp / "нет_склада" / "x.parquet"})
+    tr = tmp / "trials_bez_SV.csv"
+    tr.write_text("id\nW15-DRUGOJ\n", encoding="utf-8")
+    S.REG = types.SimpleNamespace(require=lambda team, cfg: REG.require(team, cfg, trials=tr))      # реальный сторож на реестре без строк SV
     return S
 
 
@@ -102,9 +114,16 @@ def test_mutants_are_caught(tmp_path):
 
 
 def test_snapshot_files_untouched_by_real_check():
-    before = {str(p): _sha(p) for p in CKPT_FILES}
-    assert not H.SW.OUT.exists()                              # боевой каталог выходов не создан (ряды не записаны)
-    assert {str(p): _sha(p) for p in CKPT_FILES} == before
+    assert _tree(H.SW.OUT) == SNAP[1], "боевой каталог выходов изменён тестами"          # неизменность относительно снимка до тестов
+    assert {str(p): _sha(p) for p in CKPT_FILES} == SNAP[0], "CHECKPOINT/ALL_TRIALS изменены тестами"
+
+
+def test_guard_catches_write_into_battle_dir(tmp_path):
+    fake = tmp_path / "out"
+    fake.mkdir()
+    snap = _tree(fake)
+    (fake / "x.txt").write_text("1")
+    assert _tree(fake) != snap                                # проверка, которая пишет в боевой каталог, краснит сторож
 
 
 # --- CLI (№ 187): модуль с командной строкой обязан иметь `if __name__ == "__main__"`; без аргументов — справка и rc 2 ---

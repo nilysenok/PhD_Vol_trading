@@ -283,25 +283,78 @@ def test_answer_refuses_clearly_without_cl_row():
         mu._answer(m, b)                                                          # мутант без отказа даёт сырой IndexError
 
 
-def test_independent_status_only_with_verify_file_with_team_id(env, res):
+PROSE = '''    rows = []
+    for f in sorted(ps.rep.glob("VERIFY_*.md")):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            c = [q.strip() for q in ln.strip("|").split("|")]
+            if c and c[0].startswith("W15-" + x):
+                rows.append(dict(team=x, verdict="воспроизведён из входов" if c[1].startswith("да") else "не воспроизведён", files=""))
+    last = {r["team"].strip(): r for r in rows}
+'''
+LAST = '    last = {r["team"].strip(): r for r in rows}\n'
+
+
+def _reg(env, *lines):
+    (env.rep / "VERIFY_STATUS.csv").write_text("# реестр\nteam,verdict,files,note\n" + "".join(ln + "\n" for ln in lines), encoding="utf-8")
+
+
+def test_independent_status_from_registry_known_answers(env, res):
     m, b, _ = _tabs(res)
     st = lambda: D.short_rows(m, b, env)[0]["st_independent"]                     # noqa: E731
-    assert st() == "не проводилась" and D.verified("DR", env) == "не проводилась"
-    env.rep.mkdir(parents=True, exist_ok=True)
-    v = env.rep / "VERIFY_W15.md"
-    v.write_text("| W15-BD | да | x |\n", encoding="utf-8")                      # чужой ID
+    assert st() == "не проводилась" and D.verified("DR", env) == "не проводилась"          # нет реестра
+    (env.rep / "VERIFY_DR.md").write_text("| W15-DR1 | да | x |\n", encoding="utf-8")       # проза реестром не является
+    assert D.verified("DR", env) == "не проводилась"
+    _reg(env, "BD,воспроизведён из входов,,")                                       # чужая команда
     assert st() == "не проводилась"
-    v.write_text("| W15-DR1 | да, воспроизведён | x |\n| W15-BD | нет | x |\n", encoding="utf-8")
-    assert st() == "проверено независимо: воспроизведён из входов"
-    v.write_text("| W15-DR1 | да | x |\n| W15-DR2 | нет | x |\n", encoding="utf-8")
-    assert st() == "проверено независимо: не воспроизведён"
-    v.unlink()
-    for old, new in (('        return "не проводилась"', '        return "проверено независимо: воспроизведён из входов"'),
-                     ('c[0].startswith("W15-" + x)', "True")):
-        mu = mutant("w15_doc", old, new)
-        mu.E = E
-        v.write_text("| W15-BD | да | x |\n", encoding="utf-8") if "True" in new else None
-        assert mu.verified("DR", env) != "не проводилась"                          # мутант: статус без файла / по чужому ID
+    _reg(env, "DR, воспроизведён из входов ,,n", "BD,не воспроизведён,,")           # пробелы обрезаются, шапка # и заголовок пропущены
+    assert st() == "проверено независимо: воспроизведён из входов" and D.verified("BD", env) == "проверено независимо: не воспроизведён"
+    _reg(env, "DR,воспроизведён из входов,,", "DR,не воспроизведён,,")              # последняя строка команды побеждает
+    assert D.verified("DR", env) == "проверено независимо: не воспроизведён"
+    _reg(env, "DR,не воспроизведён,,", "DR,воспроизведён из входов,,")
+    assert D.verified("DR", env) == "проверено независимо: воспроизведён из входов"
+    (env.rep / "A.md").write_text("x", encoding="utf-8")
+    (env.rep / "B.md").write_text("x", encoding="utf-8")
+    _reg(env, 'DR,воспроизведён из входов,A.md; B.md,"n, с запятой"')              # несколько файлов, запятая в note
+    assert D.verified("DR", env) == "проверено независимо: воспроизведён из входов"
+    (env.rep / "B.md").unlink()
+    with pytest.raises(SystemExit, match="B.md"):
+        D.verified("DR", env)                                                       # отсутствующий файл — отказ
+
+
+def test_independent_status_missing_file_refuses_before_any_write(env):
+    _reg(env, "DR,воспроизведён из входов,НЕТ_ФАЙЛА.md,")
+    with pytest.raises(SystemExit, match="НЕТ_ФАЙЛА"):
+        D.write(env)
+    assert [p.name for p in env.rep.glob("W15_*")] == [] and not list(env.rep.glob("*.tmp")) and (env.rep / "VERIFY_STATUS.csv").exists()       # до первой записи (№ 174)
+
+
+@pytest.mark.parametrize("name,old,new", [
+    ("проза вернули", LAST, PROSE),
+    ("первая строка команды", LAST, '    last = {}\n    for r in rows:\n        last.setdefault(r["team"].strip(), r)\n'),
+    ("нет проверки файлов", "    if miss:\n", "    if False:\n"),
+    ("команда без строки получает статус", '    if r is None:\n        return "не проводилась"\n', '    if r is None:\n        r = dict(verdict="воспроизведён из входов", files="")\n'),
+])
+def test_independent_status_mutants_are_caught(env, name, old, new):
+    mu = mutant("w15_doc", old, new)
+    mu.E = E
+    env.rep.mkdir(parents=True, exist_ok=True)
+
+    def outcome(mod):
+        _reg(env, "DR,воспроизведён из входов,,", "DR,не воспроизведён,,", "BD,воспроизведён из входов,НЕТ_ФАЙЛА.md,")
+        o = []
+        for x in ("DR", "BD", "SV"):
+            try:
+                o.append(mod.verified(x, env))
+            except SystemExit:
+                o.append("отказ")
+        return o
+    assert outcome(D) == ["проверено независимо: не воспроизведён", "отказ", "не проводилась"]
+    assert outcome(mu) != outcome(D), name
+    if name == "нет проверки файлов":                                               # запись: честный отказывает до файлов, мутант пишет
+        mu_ps = env
+        (env.rep / "VERIFY_STATUS.csv").write_text("team,verdict,files,note\nDR,воспроизведён из входов,НЕТ_ФАЙЛА.md,\n", encoding="utf-8")
+        mu.write(mu_ps)
+        assert (env.rep / "W15_SHORT.csv").exists()
 
 
 def test_check_mutants_write_or_blind_are_caught(env):
@@ -334,3 +387,61 @@ def test_main_dispatch(monkeypatch, capsys):
     assert D.main(["--write"]) == 0 and D.main(["--check"]) == 0 and "OK" in capsys.readouterr().out and D.main([]) == 2
     monkeypatch.setattr(D, "check", lambda *a: ["плохо"])
     assert D.main(["--check"]) == 1
+
+
+# ---------- допуск на реальных ADMIT.json: регистр ключей (TW: null_TW1, eff_TW1), нераспознанный формат — отказ ----------
+
+REAL = {"DR": "wdr1", "BD": "bd1", "SV": "sv1", "HW": "hw1", "HR": "hr1", "LB": "lb1", "BR": "wbr1", "TW": "tw1", "WP": "wwp1"}
+
+
+def _real_ps():
+    from models_v2.s18 import w1_eval_cfg as C
+    return C.Paths(wave="W15")
+
+
+@pytest.mark.parametrize("x", sorted(REAL))
+def test_admit_fields_real_admit_json_equals_result_numbers(x):
+    ps = _real_ps()
+    res = json.loads((ps.team_rep(x) / "ADMIT.json").read_text(encoding="utf-8"))["result"]
+    suf = REAL[x]
+    nul = res["null_" + suf] if "null_" + suf in res else res["null_" + suf.upper()]
+    eff = res["eff_" + suf] if "eff_" + suf in res else res["eff_" + suf.upper()]
+    ok, b8, share = D.admit_fields(x, "W15-%s1" % x, ps)
+    assert ok is True and b8 == "%.3f / %.3f" % (nul["b8"], nul["mean_all"])
+    assert "eff %.3f" % eff["share_oracle" if "share_oracle" in eff else "share"] in share and share.endswith("(порог 0.40)")
+    if x == "TW":
+        assert (b8, share) == ("0.106 / 0.089", "eff 0.670 (порог 0.40)")
+
+
+def test_admit_fields_case_mutant_empties_tw_and_is_caught():
+    mu = mutant("w15_doc", 'k.lower().startswith("null_") and k.lower().endswith(suf)', 'k.startswith("null_") and k.endswith(suf)')
+    assert mu.admit_fields("DR", "W15-DR1", _real_ps())[1] == D.admit_fields("DR", "W15-DR1", _real_ps())[1]     # у нижнего регистра мутант не виден
+    with pytest.raises(SystemExit):
+        mu.admit_fields("TW", "W15-TW1", _real_ps())                                  # TW: b8 пуст -> отказ (без отказа была бы пустая ячейка)
+    assert D.admit_fields("TW", "W15-TW1", _real_ps())[1] == "0.106 / 0.089"
+
+
+def _unrecognized(env, x="BD"):
+    d = env.team_rep(x)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "ADMIT.json").write_text(json.dumps({"admitted": True, "result": {"чужой_формат": {"b8": 0.1}}}), encoding="utf-8")
+
+
+def test_unrecognized_admit_format_refuses_not_silent_empty_cell(env):
+    _unrecognized(env)
+    with pytest.raises(SystemExit, match="не распознаны B8"):
+        D.admit_fields("BD", "W15-BD1", env)
+    mu = mutant("w15_doc", '    if a.get("admitted") and res and not (b8 and sh):', "    if False:")
+    assert mu.admit_fields("BD", "W15-BD1", env) == (True, "", "")                    # мутант молча даёт пустую ячейку
+
+
+def test_refusal_before_any_write_and_after_write_mutant_is_caught(env):
+    _unrecognized(env)
+    with pytest.raises(SystemExit):
+        D.write(env)
+    assert list(env.rep.glob("W15_*")) == [] and not list(env.rep.glob("*.tmp"))      # отказ до первой записи (№ 174)
+    anchor = '    tx = build_all(ps, _read(ps.rep / SHORT_ID), time.strftime('
+    mu = mutant("w15_doc", anchor, '    (ps.rep / "W15_REPORT.md").write_text("x", encoding="utf-8")\n' + anchor)
+    with pytest.raises(SystemExit):
+        mu.write(env)
+    assert (env.rep / "W15_REPORT.md").exists()                                       # мутант: отказ после записи — тест выше это видит

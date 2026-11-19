@@ -38,4 +38,24 @@
 | G17 | «нет файла допуска» ≠ «не пройден допуск» | `short_rows`, `st_admit` | различаются | различаются; `test_short_rows_numbers_come_from_tables` (строка 106) ждёт ADMIT.json отсутствует → «нет файла допуска» — правка теста за тестировщиком |
 | G18 | `_answer` без строки `ref|main|W12-CL-*` — SystemExit с сообщением, не IndexError | код `w15_doc._answer` | SystemExit | реализовано |
 | G19 | Колонка `st_independent` (новая версия строки дописана): DR, BD, SV — «проверено независимо: воспроизведён из входов» (по `VERIFY_*.md`) | `grep -o "проверено независимо[^,]*" W15_SHORT.csv \| sort \| uniq -c` | 3 | 3 |
-| G20 | `--check` обоих модулей и `--write` | `python3 -m models_v2.s18.w15_eval --check`, `w15_doc --check` | OK, rc 0 | OK, rc 0 (оба) |
+| G20 | `--check` обоих модулей и `--write` | `python3 -m models_v2.s18.w15_eval --check`, `w15_doc --check` | OK, rc 0 |
+
+## Дополнение 19.11.2026 19:5x — раздел EW (оценка WP модулем W15): `models_v2/s18/w15_wp.py` (245 строк) + `--commit-wp` / `--check-wp` в `w15_eval.py`
+Все прогоны — на копии дерева (`W1_ROOT` = `scratchpad/root1`: копия `harj_x1` и `harj_struct/W15`, остальное — ссылки). Боевой `--commit-wp` не запускался (запускает координатор).
+| № | Результат | CHECK | EXPECT | EVIDENCE |
+|---|---|---|---|---|
+| G21 | Компиляция, файлы ≤ 500 строк | `python3 -m py_compile models_v2/s18/w15_wp.py models_v2/s18/w15_eval.py`; `wc -l` | rc 0; 245 / 277 | rc 0; 245 / 277 |
+| G22 | `--commit-wp` на копии: EVAL_{TABLE,STATS,YEARS}.csv + ключ слиянием | `W1_ROOT=<копия> python3 -W ignore -m models_v2.s18.w15_eval --commit-wp` | rc 0, ключ `S.W15.WP.eval` | rc 0 (19:50): «записан ключ S.W15.WP.eval; таблицы EVAL_TABLE.csv, EVAL_STATS.csv, EVAL_YEARS.csv» |
+| G23 | `--check-wp` только читает; после записи — OK | `W1_ROOT=<копия> … --check-wp` до и после | до: «нет ключа» rc 1; после: OK rc 0 | как ожидалось; хэши выходов, CHECKPOINT, ALL_TRIALS до / после сверяются самим `check` |
+| G24 | Повторная запись отказана | `… --commit-wp` ещё раз | rc 1, «ключ … уже есть» | rc 1 |
+| G25 | Отказ ДО записи (мутации на копии, `scratchpad/ewmut.py`): `reg_sha256` ≠ REG; sha DRr ≠ входам ключа DR; нет `registered`; нет ключа `S.W15.DR.eval`; ключ уже есть; N DR ≠ N WP | `python3 scratchpad/ewmut.py <копия> <CHECKPOINT>` | 6 × rc 1, файлов EVAL нет, CHECKPOINT не тронут | 6 × rc 1, `файлы=[]`, `CHECKPOINT не тронут=True` |
+| G26 | Сквозной прогон на копии после ключа: строки WP в MAIN (6а `H-WP:U1n`, 6б, 6в `H-WP:ctl`), тождество `_tie` с `EVAL_STATS.csv` (12 знач. цифр), SHORT-строка 10 | `… w15_eval --write`; `w15_eval --check`; `w15_doc --write`; `w15_doc --check` | все rc 0 | все rc 0; SHORT 10 W15-WP «посчитано, предварительно» (QLIKE 0,210740194981) |
+| G27 | Холм / Бонферрони N — из ключа своей регистрации | `n_holm` в `EVAL_STATS.csv` и ключе | 1091 | 1091 |
+| G28 | Код оценщика не тронут | `git status --short models_v2/s18` не показывает `w1_*`, `a_eval_*` | нет | `w1_*`, `a_eval_*` не менялись (новые модули W15 не отслеживаются) |
+
+Замечания. (1) На боевом дереве `w15_eval --check` и `w15_doc --check` сейчас rc 1 до моих правок: ключи HW, HR, LB, BR, TW появились в 19:43–19:44, таблицы `W15_*.csv` не пересчитаны. После `--commit-wp` координатору нужны `w15_eval --write`, затем `w15_doc --write` (на копии — rc 0). (2) Строка сводной `W15_SUMMARY.csv` для WP не пишется (задание её не требует). (3) Ключ — `hyp`: `H-WP:ctl` (против DRr) и `H-WP:U1n` (против W9); «подтверждено» на копии нет ни у одной (WP1 против DRr Δ +0,273 %, пользы не показала). OK, rc 0 (оба) |
+
+| № | Гейт | CHECK | EXPECT | EVIDENCE |
+|---|---|---|---|---|
+| G29 | Статус независимой проверки — только из `VERIFY_STATUS.csv` (последняя строка команды; нет команды — «не проводилась»; файл из `files` отсутствует — отказ до записи); разбор прозы `VERIFY_*.md` удалён | `python3 -W ignore -m models_v2.s18.w15_doc --write`; `--check`; разд. 7 `W15_REPORT.md` | rc 0 оба; у DR, BD, SV, HW, HR, LB, BR, TW, WP «проверено независимо: воспроизведён из входов» | rc 0 оба; 9 строк разд. 7 с этим статусом; в SHORT дописаны новые версии. Тесты `test_independent_status_only_with_verify_file_with_team_id` красен (проверяет прежнюю прозу) — правит тестировщик |
+| G30 | `admit_fields`: ключи результата допуска сравниваются без учёта регистра (TW: `null_TW1`, `eff_TW1`); допуск пройден, `result` непуст, B8 / доля не распознаны — отказ до записи (прежде у 09 W15-TW `b8` / `share` в SHORT были пустыми) | `python3 -W ignore -m models_v2.s18.w15_doc --check` | `OK: …`, rc 0 | `OK: SHORT (последние версии), MAIN, BOUND, YEARS, REPORT = пересчёту; CHECKPOINT/ALL_TRIALS не тронуты` (19.11, записано тестировщиком) |

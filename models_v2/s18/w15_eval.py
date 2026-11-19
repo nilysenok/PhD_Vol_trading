@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import sys
 from pathlib import Path
 
@@ -49,20 +48,11 @@ def avail(x: str, ps: C.Paths, cp: dict) -> bool:
 
 
 def load(x: str, ps: C.Paths) -> dict:
-    """Все команды — `load_inputs` оценщика; WP (одна строка, оценщик откажет — разд. 2.2) — тот же разбор без ролей."""
+    """Все команды — `load_inputs` оценщика; WP (одна строка, оценщик откажет — разд. 2.2) — `w15_wp.load` (ряд WP1 + контроль DRr, sha входов)."""
     if x != "WP":
         return C.load_inputs(x, ps)
-    cp = C.read_cp(ps.ckpt)
-    k = C.registered(cp, x, ps.wave)
-    rows = C._rows_from(json.loads((ps.team_rep(x) / "REG.json").read_text(encoding="utf-8"))["rows"])
-    rk = pd.read_parquet(ps.rck)
-    fr = {r["id"]: C.frame(r["id"], ps.team_dir(x) / (r["id"] + ".parquet"), rk) for r in rows}
-    fr["S-RCK"], fr["S-RCD"] = C.frame("S-RCK", ps.rck, rk), C.frame("S-RCD", ps.rcd, rk)
-    for nm, rel, _ in ps.wave.saved:
-        fr[nm] = C.frame(nm, ps.root / rel, rk)
-    F = {n: a["F"].to_numpy(float) for n, a in fr.items()}
-    F.update({n: np.asarray(v, float) for n, v in C.real_controls(rk).items()})
-    return dict(team=x, rows=rows, key=k, N=k["n"], N_wide=k["n_wide"], rv=rk["rv"].to_numpy(float), tp=pd.DatetimeIndex(rk["t_plus"]), d=pd.DatetimeIndex(rk["d"]), F=F, L={}, frames=fr, inputs={})
+    from models_v2.s18 import w15_wp as W      # позднее: w15_wp импортирует этот модуль
+    return W.load(ps)
 
 
 def _fl(v) -> float:
@@ -276,7 +266,10 @@ def main(a: list) -> int:
         bad = check_tables()
         print("\n".join(bad) or "OK: W15_MAIN/BOUND/YEARS = пересчёту; CHECKPOINT/ALL_TRIALS не тронуты")
         return 1 if bad else 0
-    print("использование: --write | --check")
+    if a in (["--commit-wp"], ["--check-wp"]):        # команда WP — одна строка, оценщик её не принимает (разд. 2.2, 5.7): `w15_wp`
+        from models_v2.s18 import w15_wp as W
+        return W.main(a)
+    print("использование: --write | --check | --commit-wp | --check-wp")
     return 2
 
 
