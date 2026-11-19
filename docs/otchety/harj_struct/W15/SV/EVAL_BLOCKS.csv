@@ -1,0 +1,23 @@
+# w15-eval-1 · статус: посчитано, предварительно · команда SV · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1091 / 3923 из S.W15.SV.registered; m волны 9; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W11/Z/W11-S1cA.parquet=f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11; data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet=2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f; data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet=4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec; data/regen/harj_struct/W15/SV/W15-SV1.parquet=ef55fcfefdb007fe13e227e66ea52252f7b8491994cc921a1dc302263892d5e5; data/regen/harj_struct/W15/SV/W15-SV1d.parquet=08d2d32fdef8251cde4df0705f750a48d8909953bfc8ce9a1be242566bcfcffb; data/regen/harj_struct/W15/SV/W15-SV1p.parquet=9d00f26dac4cb0a30807a3be64c7c722515ae0a9dc7192ce5bc92ef8e6d251f9; data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; docs/otchety/harj_struct/W15/SV/REG.json=ef0d800ecbee13050a9f94e0bbd60297754392ef3244121232aa5ed72e9b8d5c
+hypothesis,series,base,block,first_tplus,last_tplus,n,delta_pct,contrib_pct,upd_in,upd_prev,note
+H-SV1,W15-SV1,W15-SV1d,0,2018-01-04,2018-07-04,126,0,0,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,1,2018-07-05,2018-12-28,126,0,0,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,2,2018-12-29,2019-07-03,126,0,0,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,3,2019-07-04,2019-12-27,126,0,0,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,4,2019-12-30,2020-07-07,126,0,0,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,5,2020-07-08,2021-01-04,126,-0.076353017775,-0.00226258293444,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,6,2021-01-05,2021-07-02,126,-0.0213987794617,-0.000598611577039,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,7,2021-07-05,2021-12-28,126,-0.032309423868,-0.00107904045665,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,8,2021-12-29,2022-09-05,126,-0.0248078796069,-0.00309333662264,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,9,2022-09-06,2023-03-03,126,-0.00872593587696,-0.000823889822,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,10,2023-03-06,2023-09-01,126,-0.0171065474217,-0.00138519366711,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,11,2023-09-04,2024-02-29,126,-0.00130616810275,-6.27089826568e-05,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,12,2024-03-01,2024-08-28,126,0.00538065655866,0.00038470995941,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,13,2024-08-29,2025-02-25,126,0.00313041618936,0.000176637039813,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,14,2025-02-26,2025-08-25,126,0.00333568623164,0.000216823682467,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,15,2025-08-26,2026-02-25,126,-0.00546074396589,-0.000275527804035,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,16,2026-02-26,2026-08-24,126,-0.000509893285165,-2.41134867579e-05,,,upd: нет данных
+H-SV1,W15-SV1,W15-SV1d,17,2026-08-25,2026-11-10,56,-0.00629737730715,-8.87063218796e-05,,,upd: нет данных
