@@ -168,6 +168,48 @@ REAL_GT = ROOT / "docs/otchety/harj_struct/GT"
 REAL_OUT = ROOT / "data/regen/harj_struct/W13/GT"
 
 
+ADMIT_COMMIT = "4576a5b2"           # законный допуск GT 19.11: эталон sha трёх боевых файлов
+GUARDED = ("FREEZE.json", "ADMIT.json", "ADMIT.lock")
+NO_FILE = "нет файла"
+
+
+def _sha(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else NO_FILE
+
+
+def committed_sha(name: str) -> str:
+    """sha256 файла GT/<name> из коммита ADMIT_COMMIT (`git show`, только чтение)."""
+    import hashlib
+    import subprocess
+    r = subprocess.run(["git", "show", "%s:docs/otchety/harj_struct/GT/%s" % (ADMIT_COMMIT, name)], cwd=ROOT, capture_output=True, check=True)
+    return hashlib.sha256(r.stdout).hexdigest()
+
+
+def snapshot(gt: Path = REAL_GT) -> dict:
+    return {n: _sha(gt / n) for n in GUARDED}
+
+
+SNAP = snapshot()                   # до тестов (импорт помощника — при сборе)
+COMMITTED = {n: committed_sha(n) for n in GUARDED}
+
+
+def violations(gt: Path = REAL_GT, out: Path = REAL_OUT, snap: dict = None, committed: dict = None) -> list:
+    """Нарушения сторожа: файл GT изменён/создан/удалён относительно снимка до тестов, не равен закоммиченному в ADMIT_COMMIT, либо создан выход W13/GT."""
+    snap = SNAP if snap is None else snap
+    committed = COMMITTED if committed is None else committed
+    bad = []
+    for n in GUARDED:
+        now = _sha(gt / n)
+        if now != snap[n]:
+            bad.append("%s: снимок до тестов %s, сейчас %s" % (n, snap[n][:8], now[:8]))
+        if now != committed[n]:
+            bad.append("%s: не равен закоммиченному в %s (%s, сейчас %s)" % (n, ADMIT_COMMIT, committed[n][:8], now[:8]))
+    if out.exists():
+        bad.append("выход %s создан" % out)
+    return bad
+
+
 def real_artifacts() -> list:
-    """Боевые замок, допуск, эталон и выход GT, которых тесты создавать не должны."""
-    return [p for p in (REAL_GT / "FREEZE.json", REAL_GT / "ADMIT.json", REAL_GT / "ADMIT.lock", REAL_OUT) if p.exists()]
+    """Нарушения боевых артефактов GT (пусто = тесты их не трогали); сторож проверяет неизменность, а не отсутствие."""
+    return violations()
