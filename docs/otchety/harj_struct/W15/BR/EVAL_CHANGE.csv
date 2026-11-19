@@ -1,0 +1,53 @@
+# w15-eval-1 · статус: посчитано, предварительно · команда BR · DEVELOPMENT / HISTORICAL WALK-FORWARD, на изученной истории, не независимое подтверждение
+# D_M: t⁺ 2018-01-04…2026-11-10, n = 2198; l = RV/F − ln(RV/F) − 1, QLIKE = среднее дневных потерь (без обрезки); Δ в % QLIKE базы, минус — лучше; N Холма 1091 / 3923 из S.W15.BR.registered; m волны 9; B = 10000, блок 20, seed 0; DM NW лаг 8
+# W1-A — справочный ориентир (QLIKE 0.213957); ориентиры -1%: 0.211817, -3%: 0.207538, -5%: 0.203259 — не пороги и не критерии (Ж-276 п. 3)
+# входы sha256: data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W11/Z/W11-S1cA.parquet=f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11; data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet=2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f; data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet=4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec; data/regen/harj_struct/W15/BR/W15-BR1.parquet=6f9ae789597487ef4e342e83f0e9bcdd32029984668f6b31745b8e199a1ee548; data/regen/harj_struct/W15/BR/W15-BRp.parquet=d75ea52b07ab8313e42d85e9dc684bcbc9e847a94d79676549c82ec9e004480c; data/regen/harj_struct/W15/BR/W15-BRw.parquet=2a4e1614d8054e28ea4694857100f0a100dd32e90154079db5d5906ab6fcaf57; data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; docs/otchety/harj_struct/W15/BR/REG.json=b108632d3a855d0b14be3bc47f5a0518ddee9df1916f7bcb59f511a87cc81546
+pair,key,value,text
+W15-BR1|W15-BRp,p1,0.555196901227,
+W15-BR1|W15-BRp,S,3.86626359939,
+W15-BR1|W15-BRp,kappa,0.110400989622,
+W15-BR1|W15-BRp,delta,0.426839327512,
+W15-BR1|W15-BRp,nz,0.231483129605,
+W15-BR1|W15-BRp,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения ведут себя как случайный шум того же размера"
+W15-BR1|W15-BRp,n_months,,нет данных
+W15-BR1|W15-BRp,share_lam_changed,,нет данных
+W15-BR1|S-RCK,p1,0.896061975468,
+W15-BR1|S-RCK,S,11.3669866842,
+W15-BR1|S-RCK,kappa,0.0998936626337,
+W15-BR1|S-RCK,delta,-1.13548993299,
+W15-BR1|S-RCK,nz,1.23276404796,
+W15-BR1|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W15-BR1|S-RCK,n_months,,нет данных
+W15-BR1|S-RCK,share_lam_changed,,нет данных
+W15-BRp|W15-BR1,p1,0.555196901227,
+W15-BRp|W15-BR1,S,3.84983100661,
+W15-BRp|W15-BR1,kappa,0.110400989622,
+W15-BRp|W15-BR1,delta,-0.425025153007,
+W15-BRp|W15-BR1,nz,0.221702893137,
+W15-BRp|W15-BR1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W15-BRp|W15-BR1,n_months,,нет данных
+W15-BRp|W15-BR1,share_lam_changed,,нет данных
+W15-BRp|S-RCK,p1,0.850871530019,
+W15-BRp|S-RCK,S,9.70212463139,
+W15-BRp|S-RCK,kappa,0.160345184924,
+W15-BRp|S-RCK,delta,-1.55568896818,
+W15-BRp|S-RCK,nz,0.965485142742,
+W15-BRp|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W15-BRp|S-RCK,n_months,,нет данных
+W15-BRp|S-RCK,share_lam_changed,,нет данных
+W15-BRw|W15-BR1,p1,0.609425435765,
+W15-BRw|W15-BR1,S,4.85361504934,
+W15-BRw|W15-BR1,kappa,0.0162191006449,
+W15-BRw|W15-BR1,delta,0.0787212709766,
+W15-BRw|W15-BR1,nz,0.348137785557,
+W15-BRw|W15-BR1,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W15-BRw|W15-BR1,n_months,,нет данных
+W15-BRw|W15-BR1,share_lam_changed,,нет данных
+W15-BRw|S-RCK,p1,0.872175597159,
+W15-BRw|S-RCK,S,9.91111286912,
+W15-BRw|S-RCK,kappa,0.106714810747,
+W15-BRw|S-RCK,delta,-1.05766253412,
+W15-BRw|S-RCK,nz,1.02311925689,
+W15-BRw|S-RCK,formulation,,"прогнозы меняются, но выигрыши и проигрыши компенсируются; изменения не как случайный шум: направленная часть гасит цену разброса"
+W15-BRw|S-RCK,n_months,,нет данных
+W15-BRw|S-RCK,share_lam_changed,,нет данных

@@ -3486,6 +3486,124 @@
   },
   "rows": 4
  },
+ "S.W15.BR.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-BR1": {
+    "base": "W15-BRp",
+    "delta_pct": 0.42683932751214704,
+    "hi90": 1.195163900042815,
+    "lo90": -0.2459922037029905,
+    "p_dm": 0.8666658236296967,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-BR1",
+    "series": "W15-BR1",
+    "verdict": "численно не лучше W15-BRp; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-BR1c1": {
+    "base": "W15-BRw",
+    "delta_pct": -0.07865934933705161,
+    "hi90": 0.8892173928806335,
+    "lo90": -1.2415755197897802,
+    "p_dm": 0.44796351654685923,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.4198,
+    "row": "H-BR1c1",
+    "series": "W15-BR1",
+    "verdict": "численно лучше W15-BRw; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-BRK2": {
+    "base": "K2",
+    "delta_pct": -2.8458555515518484,
+    "hi90": -0.04997538962031521,
+    "lo90": -6.2029999583754245,
+    "p_dm": 0.06286001259496395,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0757,
+    "row": "H-BRK2",
+    "series": "W15-BR1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-BRK3": {
+    "base": "K3",
+    "delta_pct": -3.158905939314219,
+    "hi90": -0.4433514141710823,
+    "lo90": -6.437433024620635,
+    "p_dm": 0.03768015883858174,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0565,
+    "row": "H-BRK3",
+    "series": "W15-BR1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/BR/W15-BR1.parquet": "6f9ae789597487ef4e342e83f0e9bcdd32029984668f6b31745b8e199a1ee548",
+   "data/regen/harj_struct/W15/BR/W15-BRp.parquet": "d75ea52b07ab8313e42d85e9dc684bcbc9e847a94d79676549c82ec9e004480c",
+   "data/regen/harj_struct/W15/BR/W15-BRw.parquet": "2a4e1614d8054e28ea4694857100f0a100dd32e90154079db5d5906ab6fcaf57",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/BR/REG.json": "b108632d3a855d0b14be3bc47f5a0518ddee9df1916f7bcb59f511a87cc81546"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "574c6e3f48d63ea850de28aea9c9b5a6e96b5263a311ca9b3e1bfe4942f8962c",
+   "EVAL_CHANGE.csv": "289ceaf9cd67623efbca7fdaf6ca20ff7d071943234f152c8c507e22f7e896d8",
+   "EVAL_FACTORIAL.csv": "4cb47db828bb7d606c5747bc77ab91669fc3c52b852c0ccfa2c17126692bb186",
+   "EVAL_STATS.csv": "c029297779b4a6492dcc0bff819b79f4a467569df493cc089e6960854b8d0e0f",
+   "EVAL_TABLE.csv": "1a759a547b9e5b717e334a48e9708e6b91bb81dab55baebdc58b0266e1268e44",
+   "EVAL_YEARS.csv": "c62797089e33767c38a11d6991208800162d939cc5e9146c3317be7c0edc76dd"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 19:44:29"
+ },
+ "S.W15.BR.registered": {
+  "card_sha256": "8edc712aff5d9331047b7cbbe4a46676ffbb35ee7700aab53eefef3482ea4298",
+  "ids": [
+   "W15-BR1",
+   "W15-BRp",
+   "W15-BRw"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК РОЛЕЙ (19.11.2026, Ж-300 п. 08). Исследовательский вариант после просмотра истории 2018–2026 при выборе идей Ж-300; разведка W12-DX G4 видела широту роста волатильности 16 бумаг (m_brd) на этих датах. Одна нормированная поправка над сохранённым W9-U1n (не пересчитывается), форма общего корректора W15-DRr: ln F = ln W9 + clip(h; min_T h, max_T h) − ln mean_T e^{h}, h = θ̂₀ + θ̂₁ z̃, θ̂ = argmin mean_T[U e^{−h} + h] + 0,25·θ₁², U = RV/W9; три ряда различаются только входом x сессии d из баров 16 бумаг без SBER (begin ≤ d 18:40): x_b — доля бумаг, поддержавших раннее общее движение (первая треть сессии) и удержавших его к закрытию, за вычетом ожидаемой по прошлым 250 сессиям при той же амплитуде раннего фактора и обычной широте (main); x_p — то же при поздних участках, перенесённых целиком по 16 бумагам из сопоставимого прошлого дня (abl, главный контроль); x_w — обычная широта за вычетом ожидаемой при той же амплитуде полного фактора (ctrl). Склад wbr-1 (sha массивов 2a2bf5f0…). Допуск — wbr_chk --admit (seeds 95800…95879) после FREEZE; регистрация — только после ADMIT.json admitted = true. 24.02.2022 не удаляется.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 133400,
+  "prior_sha256": "3ddd84b2ccc10ff123a08cc1778c4d364af3d8dd02e484ac972b53e400ff935a",
+  "reg_sha256": "b108632d3a855d0b14be3bc47f5a0518ddee9df1916f7bcb59f511a87cc81546",
+  "registered_at": "19.11.2026 19:42:39",
+  "roles": {
+   "W15-BR1": "main",
+   "W15-BRp": {
+    "kind": "retrain",
+    "role": "abl"
+   },
+   "W15-BRw": "ctrl"
+  },
+  "rows": 3
+ },
  "S.W15.DR.eval": {
   "boot": 10000,
   "boot_block": 20,
@@ -3603,6 +3721,378 @@
    }
   },
   "rows": 3
+ },
+ "S.W15.HR.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-HR1": {
+    "base": "W15-HRk",
+    "delta_pct": -0.7888817335640013,
+    "hi90": 0.5749228910630989,
+    "lo90": -2.7455258145370847,
+    "p_dm": 0.2178266030581139,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.2098,
+    "row": "H-HR1",
+    "series": "W15-HR1",
+    "verdict": "численно лучше W15-HRk; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-HRK2": {
+    "base": "K2",
+    "delta_pct": -3.3368637038505042,
+    "hi90": -0.49898159989163,
+    "lo90": -6.72876185220583,
+    "p_dm": 0.041065097371770665,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0548,
+    "row": "H-HRK2",
+    "series": "W15-HR1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-HRK3": {
+    "base": "K3",
+    "delta_pct": -3.648331963610572,
+    "hi90": -0.8453643005256914,
+    "lo90": -7.003858534176375,
+    "p_dm": 0.024134792975493334,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0385,
+    "row": "H-HRK3",
+    "series": "W15-HR1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/HR/W15-HR1.parquet": "8d39559fb9fd6e1c49d878a9b6ac4d28e1a3214d1565519844105e267587a36e",
+   "data/regen/harj_struct/W15/HR/W15-HRk.parquet": "a61d4beee85e037c6045ee14acfd021edb9792468b1e5c0ff1f8bd5590c064ca",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/HR/REG.json": "3c2895120a2ab6665e6c409243d038bdf067f0bc29ac1718ad93a3a33575b21e"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "ac56641ba8503e339a160bc0b41a702728ee7b202a3fad24f1679b29816f12a7",
+   "EVAL_CHANGE.csv": "de8d68b5f700b9c14f22454e5bb85cdcae6a2b5b5af60e961a44af46b2026fb1",
+   "EVAL_FACTORIAL.csv": "573b1acd31e6bd83d900c2980d28659925531075af9227c2921d0a1e18b26469",
+   "EVAL_STATS.csv": "554efdd5f85f007fc2dd5854f321d012d832559acfadbec9650f2e6bae74bfc1",
+   "EVAL_TABLE.csv": "04d13ae4c9da15306e90ed0302cafa43c73250b55c890c03c1a5c7bfc78cd8c6",
+   "EVAL_YEARS.csv": "dc190f63955332efdb3e9b895a8680394a437dd724c4f8dbcac58c5d27876004"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 19:44:06"
+ },
+ "S.W15.HR.registered": {
+  "card_sha256": "f29d49368e1dbee686f29e7b5beea064b6a56e5b2acd5c04f8b4bdc9b9967a86",
+  "ids": [
+   "W15-HR1",
+   "W15-HRk"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК РОЛЕЙ (19.11.2026, Ж-300, вариант 05). Вариант назван после просмотра истории 2018–2026; не независимое подтверждение. Предусловие координатора выполнено: обычный проход C-K, W1-A и W9 по сохранённым параметрам = архиву побитно (DIFF разд. 1); недостающее звено — роутер cfg8, не подменяется. Обе строки — над одним выпущенным W9-U1n (только чтение), на одних 2198 датах, с маской W9 (2022-04-29) и включением 630 (75 месяцев с 2020-08-03). K1, K2, K3, cfg8, S-RCK, W1-A1, W9 не меняются; параметры копии графа заморожены, π и β копии — выпущенные W1-A1. «Исходный граф» = W9 побитно, строкой не регистрируется (W15_STAT_PLAN, строка 05). Роли — по W15_STAT_PLAN: W15-HR1 main, W15-HRk abl kind retrain (главный контроль механизма). Регистрация — только после ADMIT.json admitted = true.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 129256,
+  "prior_sha256": "383f79786036997509d9e0e3c653c3e30c20f14823ce7f57a6b5333ac54c8b41",
+  "reg_sha256": "3c2895120a2ab6665e6c409243d038bdf067f0bc29ac1718ad93a3a33575b21e",
+  "registered_at": "19.11.2026 19:42:36",
+  "roles": {
+   "W15-HR1": "main",
+   "W15-HRk": {
+    "kind": "retrain",
+    "role": "abl"
+   }
+  },
+  "rows": 2
+ },
+ "S.W15.HW.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-HW1": {
+    "base": "W15-HWd",
+    "delta_pct": -5.8143537912903546e-05,
+    "hi90": 0.0006007929254614291,
+    "lo90": -0.0007331362516095427,
+    "p_dm": 0.44358934081483975,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.4377,
+    "row": "H-HW1",
+    "series": "W15-HW1",
+    "verdict": "численно лучше W15-HWd; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-HW1c1": {
+    "base": "W15-HWp",
+    "delta_pct": -0.0008494353280505255,
+    "hi90": 0.002450602435425641,
+    "lo90": -0.0038024997157986473,
+    "p_dm": 0.34354022054913536,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.3442,
+    "row": "H-HW1c1",
+    "series": "W15-HW1",
+    "verdict": "численно лучше W15-HWp; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-HWK2": {
+    "base": "K2",
+    "delta_pct": -3.2375214793472566,
+    "hi90": -0.7617652868504413,
+    "lo90": -6.203794286818043,
+    "p_dm": 0.025397890891936146,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0376,
+    "row": "H-HWK2",
+    "series": "W15-HW1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-HWK3": {
+    "base": "K3",
+    "delta_pct": -3.549309839933476,
+    "hi90": -1.0310464904668135,
+    "lo90": -6.5138072957629145,
+    "p_dm": 0.014110562821546078,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0261,
+    "row": "H-HWK3",
+    "series": "W15-HW1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/HW/W15-HW1.parquet": "7aac3818d2b83d5e79dd0ea26ebee33abdcbb6207fb508f54c0dffbdf67e346c",
+   "data/regen/harj_struct/W15/HW/W15-HWd.parquet": "99f508a46fab0926031f632cc6cfe5054d52fd828331e61412496b21108cb5f7",
+   "data/regen/harj_struct/W15/HW/W15-HWp.parquet": "50945db536702d96489ba00b0efb83a55d4abb9dc5006b77f3bdffeebe5afd41",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/HW/REG.json": "0938f5e20ff2be593b568d51193d8c5777087ce277217c6c3baf7a1b848e4e8b"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "cac4b4f752e6ea95cc112704ec02359516b3b49a15faa1a3bf0ff1643b377116",
+   "EVAL_CHANGE.csv": "d9912b11b7855563ea2f6f3c3afb4956b1e34f3fa3c49d10284a6501821fe8b6",
+   "EVAL_FACTORIAL.csv": "b058ae3a9fc8a686acea88e5779bb39c1b91dda3672018b0e14303c8a6fd1389",
+   "EVAL_STATS.csv": "75de580742825a9421a258bd9d6162e672023403064c7bc134ecbd6f31be1b3d",
+   "EVAL_TABLE.csv": "fd5de0a9078c995cdc0860b1d2dd5dbc9f78def0599b43ba68cc3a1a034f0be5",
+   "EVAL_YEARS.csv": "df23f7b1f2c1692a731e01a431d79e3e0a9e94554f666e81f856df9bc911c24a"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 19:43:55"
+ },
+ "S.W15.HW.registered": {
+  "card_sha256": "77963bb83e038f559585489c54d7a844150e92be968afd8be023c903aaa57ae7",
+  "ids": [
+   "W15-HW1",
+   "W15-HWd",
+   "W15-HWp"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК РОЛЕЙ (19.11.2026, Ж-300, пункт 4; вариант 04). Исследовательское продолжение после просмотра истории 2018–2026 (QLIKE W9-U1n, W11-S1cA, K2, K3, разведка W12-DX G3 с c_20 и итог V5 известны); не независимое подтверждение. Опора — выпущенный W9-U1n, не меняется. Вектор r сессии на сетке 53 слота (0 в отсутствующем слоте), нули до 64, ортонормированный Хаар J = 6; короткая группа — детали уровней 1–2, медленная — детали 3–6 и коэффициент среднего (E_L = ¼·RV₄₀); E_S + E_L = RV с допуском 1e-12. Две положительные поправки частей s·W9 и (1−s)·W9, обученные на Y_L и Y_S сессии t⁺, вход φ_d = E_L/RV дня d, потеря y/f + ln f, Ньютон, λ = 0,25; выпуск — сумма частей в единицах RV; общий уровень закреплён нормировкой по x пула (ws_model.final): mean_T A = 1 после обрезки. s сокращается (лемма 1); при пропорциональных целях HW1 = HWd (лемма 2). Нейтральная точка — побитная копия W9. Допуск — whw_chk --admit (seeds 95400…95479) после фиксации; регистрация — только после ADMIT.json admitted = true. 24.02.2022 не удаляется и под него ничего не настраивается. Проценты улучшения не аддитивны.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 126998,
+  "prior_sha256": "624220af44fd72adba8b6328f4e35df2ce1643e31c929fb7fa60a7d8e06c560b",
+  "reg_sha256": "0938f5e20ff2be593b568d51193d8c5777087ce277217c6c3baf7a1b848e4e8b",
+  "registered_at": "19.11.2026 19:42:35",
+  "roles": {
+   "W15-HW1": "main",
+   "W15-HWd": {
+    "kind": "retrain",
+    "role": "abl"
+   },
+   "W15-HWp": {
+    "kind": "retrain",
+    "role": "ctrl"
+   }
+  },
+  "rows": 3
+ },
+ "S.W15.LB.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-LB1": {
+    "base": "W15-LB0",
+    "delta_pct": 0.2839889302123262,
+    "hi90": 0.6118641248249916,
+    "lo90": 0.03021575782729665,
+    "p_dm": 0.9594063558520155,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-LB1",
+    "series": "W15-LB1",
+    "verdict": "численно не лучше W15-LB0; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-LB1c1": {
+    "base": "W15-LBc",
+    "delta_pct": -4.38846693870184,
+    "hi90": -2.085244779770488,
+    "lo90": -7.038090929436323,
+    "p_dm": 0.0019725386519450143,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0057,
+    "row": "H-LB1c1",
+    "series": "W15-LB1",
+    "verdict": "численно лучше W15-LBc; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-LB1c2": {
+    "base": "W15-LBd",
+    "delta_pct": -0.117557044925773,
+    "hi90": 0.44333955835529687,
+    "lo90": -0.6400210427234869,
+    "p_dm": 0.35974067344896765,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.3694,
+    "row": "H-LB1c2",
+    "series": "W15-LB1",
+    "verdict": "численно лучше W15-LBd; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-LB1c3": {
+    "base": "W15-LBn",
+    "delta_pct": 0.2537924197879493,
+    "hi90": 0.4794111671402841,
+    "lo90": 0.027103197811619635,
+    "p_dm": 0.9491654373407742,
+    "p_holm_N": 1.0,
+    "p_spa_c": 1.0,
+    "row": "H-LB1c3",
+    "series": "W15-LB1",
+    "verdict": "численно не лучше W15-LBn; не подтверждено; на изученной истории, не независимое подтверждение"
+   },
+   "H-LBK2": {
+    "base": "K2",
+    "delta_pct": -2.8865239604524686,
+    "hi90": -0.5485636822553496,
+    "lo90": -5.605762539316542,
+    "p_dm": 0.03183794072693941,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0411,
+    "row": "H-LBK2",
+    "series": "W15-LB1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-LBK3": {
+    "base": "K3",
+    "delta_pct": -3.1994433063406262,
+    "hi90": -0.843647075753885,
+    "lo90": -5.949348271038342,
+    "p_dm": 0.018260129171022935,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0282,
+    "row": "H-LBK3",
+    "series": "W15-LB1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/LB/W15-LB0.parquet": "e41d56278b22e418166aff67fba2f431ad8c0c48dda25c05e248b1d252555713",
+   "data/regen/harj_struct/W15/LB/W15-LB1.parquet": "bb4c14103704a9cfa0f86d657ec51a1bc2d006b7b81dae7c60cb28e03c44f769",
+   "data/regen/harj_struct/W15/LB/W15-LBc.parquet": "b741e741134cbfdf000b5d3fdcfe2a49f7631e924e9acd12a3b28409eb0f416f",
+   "data/regen/harj_struct/W15/LB/W15-LBd.parquet": "f84389255fbacddf411f67e58bb6cfef9e5e8c1ec72e5587e034368a930c5832",
+   "data/regen/harj_struct/W15/LB/W15-LBn.parquet": "ec2c93b0ca44c7207e191279852f05b47dbb39eff7759faf22f3a428e1ce39b2",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/LB/REG.json": "4972cbb179890503923d8fbad18848048ecc969795f52d7ed55a4e9eea62a78b"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "808bceba84eeb22882e403d5bb9b33a7d6155642ec5221a4a62abf7acfacb387",
+   "EVAL_CHANGE.csv": "6775526e832e8ada3fc0ab70d7cf026fa480a03c26fd87575a49ab0ccbef0ebb",
+   "EVAL_FACTORIAL.csv": "2d3de986f38b3fdc231f97481bae81e837ba7fef95bdf3aa1faa5c7299edbedc",
+   "EVAL_STATS.csv": "3372bb5bf0f53a73d7203d617d50c5fe261340a03d42c61f5bf44cb6e637be1b",
+   "EVAL_TABLE.csv": "30b139f9556fb78948b1e29a623a9263a82414fbae34d52b79d74e7e586a3772",
+   "EVAL_YEARS.csv": "c4de0c8b35a408d08dbf88f6679d6ad828da040f3f93bb3528920d1b00dca6e1"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 19:44:16"
+ },
+ "S.W15.LB.registered": {
+  "card_sha256": "cc2b5a1d3b6e362e2006fee58bb5595dc838278eaad4df742e4b821d41879a0f",
+  "ids": [
+   "W15-LB1",
+   "W15-LB0",
+   "W15-LBc",
+   "W15-LBn",
+   "W15-LBd"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК РОЛЕЙ (19.11.2026, Ж-300, вариант 06). Вариант назван после просмотра истории 2018–2026; не независимое подтверждение. Все строки — над одним выпущенным W9-U1n (только чтение), на одних 2198 датах, с одной маской (маска W9, 2022-04-29) и включением 630 (75 месяцев с 2020-08-03). Цель обучения — ошибки выпущенного W9 e = ln(RV/W9) по парам t⁺ ≤ D; множитель — по остаткам центра на блоках по 126 пар после его обучения. Состояние z — z2 склада K. Роли — по W15_STAT_PLAN (строка 06): W15-LB1 main, W15-LB0 abl kind retrain (главный контроль механизма), W15-LBc, W15-LBn, W15-LBd ctrl; vs не задаются (план разд. 2.4). Регистрация — только после ADMIT.json admitted = true.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 131110,
+  "prior_sha256": "374e16f758ba905afb5a2487af9b7ce35c819f8eaf149368492a11e0d06b657e",
+  "reg_sha256": "4972cbb179890503923d8fbad18848048ecc969795f52d7ed55a4e9eea62a78b",
+  "registered_at": "19.11.2026 19:42:38",
+  "roles": {
+   "W15-LB0": {
+    "kind": "retrain",
+    "role": "abl"
+   },
+   "W15-LB1": "main",
+   "W15-LBc": "ctrl",
+   "W15-LBd": "ctrl",
+   "W15-LBn": "ctrl"
+  },
+  "rows": 5
  },
  "S.W15.SV.eval": {
   "boot": 10000,
@@ -3739,6 +4229,129 @@
    }
   },
   "rows": 3
+ },
+ "S.W15.TW.eval": {
+  "boot": 10000,
+  "boot_block": 20,
+  "boot_seed": 0,
+  "code": {
+   "w1_eval.py": "a5f3ff260ad28cb13d63a0deb3453c9cd00d576780e903cbcdbf671af95c4a39",
+   "w1_eval_cfg.py": "c6642019bc535ed629c989efae266a54f79c7c8293fdba763f6f32d2b5885350",
+   "w1_eval_ids.py": "b62368269c0df08465ff3f500f63f19daca8e0a0cd79f89d762954525c980dbe",
+   "w1_eval_syn.py": "1911bbdbb93d75459d4b619e8ae54108c7229ea733866924f8dc8668f628df58",
+   "w1_eval_tab.py": "f924f75470f073d469bf4e078a1b3e652316b11d330b940a0319838e0a5e9c85"
+  },
+  "hyp": {
+   "H-TW1": {
+    "base": "W15-TWs",
+    "delta_pct": -0.30311271846102955,
+    "hi90": -0.14865386989125776,
+    "lo90": -0.4766235708322383,
+    "p_dm": 0.0010406873672377328,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.004,
+    "row": "H-TW1",
+    "series": "W15-TW1",
+    "verdict": "численно лучше W15-TWs; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-TWK2": {
+    "base": "K2",
+    "delta_pct": -3.718620520087705,
+    "hi90": -1.0583507643525947,
+    "lo90": -6.859281480019372,
+    "p_dm": 0.016472286190616765,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0258,
+    "row": "H-TWK2",
+    "series": "W15-TW1",
+    "verdict": "численно лучше K2; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   },
+   "H-TWK3": {
+    "base": "K3",
+    "delta_pct": -4.028858681841842,
+    "hi90": -1.4027722472635404,
+    "lo90": -7.125514804210236,
+    "p_dm": 0.007937121460847622,
+    "p_holm_N": 1.0,
+    "p_spa_c": 0.0184,
+    "row": "H-TWK3",
+    "series": "W15-TW1",
+    "verdict": "численно лучше K3; не подтверждено (p Холма N ≥ 0,05 или p SPA ≥ 0,05); на изученной истории, не независимое подтверждение"
+   }
+  },
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/RD/rcd.parquet": "88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W11/Z/W11-S1cA.parquet": "f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11",
+   "data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet": "2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f",
+   "data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet": "4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec",
+   "data/regen/harj_struct/W15/TW/W15-TW1.parquet": "a862cd3da7463ee7aad327c12d580fd2d792da8815e208e896e586b75a0cc6d2",
+   "data/regen/harj_struct/W15/TW/W15-TWs.parquet": "0b7a83357ad388f432a28be961f2dbd1442110823a14511dc025d9e3eaa9e542",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/W15/TW/REG.json": "3b9176573ec7165cf7a708b10e6a6be31bcfa01abfc7b93a4e98dccddd7023e3"
+  },
+  "lag_main": 8,
+  "m_wave": 9,
+  "n": 2198,
+  "n_holm": 1091,
+  "n_holm_wide": 3923,
+  "outputs": {
+   "EVAL_BLOCKS.csv": "50d48789a32be7c6b96859a94f250f19dab0035e4b4eb112c025ace67040598f",
+   "EVAL_CHANGE.csv": "57fa58ae557f90a78e2321fb29b37cafa2ff76603c98d55c8a0703d4064e3595",
+   "EVAL_FACTORIAL.csv": "f4ac88f53f89a91e99b11e33d086d58a1ee02ce8d9763dc23d2ca423472b0730",
+   "EVAL_STATS.csv": "dca0b5784368453bcb85187b30f59ab59d96e7f82bbb04aa6304a657e93c62e8",
+   "EVAL_TABLE.csv": "b7056ce0c96e4d3ca60f8f06ac776f95e0c7dd47fc26e10e79c893db49defa6b",
+   "EVAL_YEARS.csv": "f4f6c95db5e41a919c6c3327011962de36ebfa6a1f4d4bd6638255843c92a0ee"
+  },
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "v": "w15-eval-1",
+  "written_at": "19.11.2026 19:44:39"
+ },
+ "S.W15.TW.registered": {
+  "card_sha256": "8df0c4cbb42b43e48d918155f3b313a9f2f5ccff0f713cf85851b1ed3e7878d4",
+  "ids": [
+   "W15-TW1",
+   "W15-TWs"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК РОЛЕЙ (19.11.2026, Ж-300 п. 09). Исследовательский вариант после просмотра истории 2018–2026 при выборе идей Ж-300; корректор W15-DRr уже оценён на D_M до записи карточки TW (раскрыто). Общий корректор W15-DRr (форма — W15/DR/CARD.md разд. 4, 6): ln A = clip(h; min_T h, max_T h) − ln mean_T e^{h}, h = θ̂₀ + θ̂₁ z̃, z̃ = clip((D/RV − mean_T)/sd_T, ±4), θ̂ = argmin mean_T[(RV/W9)·e^{−h} + h] + 0,25·θ₁², F = W9·e^{ln A}; оценивается на двух окнах закрытых пар месяца: короткое — ровно 250 последних пар с t⁺ ≤ D, длинное — весь расширяющийся пул (= W15-DRr побитно, строка не регистрируется повторно). Включение обоих окон одно (пул ≥ 630, 75 месяцев с 2020-08-03); до включения F = W9 копией. Вход — склад DR wdr-1 (sha массивов 7da7cd82…). Допуск — wtw_chk --admit (seeds 95900…95979) после FREEZE; регистрация — только после ADMIT.json admitted = true. 24.02.2022 не удаляется.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 136164,
+  "prior_sha256": "11ad1551eb18ca020e8c7ff78b77e9ffdd3de64ff09670b0c25fa7721dce7294",
+  "reg_sha256": "3b9176573ec7165cf7a708b10e6a6be31bcfa01abfc7b93a4e98dccddd7023e3",
+  "registered_at": "19.11.2026 19:42:41",
+  "roles": {
+   "W15-TW1": "main",
+   "W15-TWs": {
+    "kind": "retrain",
+    "role": "abl"
+   }
+  },
+  "rows": 2
+ },
+ "S.W15.WP.registered": {
+  "card_sha256": "dc54a79c67b79b622de61344e0ebe01beab4a4a3b5a6e19f66419a90e84ca7a4",
+  "ids": [
+   "W15-WP1"
+  ],
+  "n": 1091,
+  "n_base": 1061,
+  "n_wide": 3923,
+  "n_wide_base": 3863,
+  "note": "ЧЕРНОВИК (19.11.2026, Ж-300 п. 10). Исследовательский вариант после просмотра истории 2018–2026 при выборе идей Ж-300. Та же нормированная поправка над сохранённым W9-U1n, что общий корректор W15-DRr (вход D/RV склада wdr-1, один наклон, λ = 0,25, ws_model.final), меняется только обучающая цель: (1 − γ)·mean_T d + γ·max_b mean_{T_b} d + λθ₁², γ = 0,5, d = L(Y, W9·e^{h}) − L(Y, W9), блоки по 126 закрытых пар от конца пула (остаток — к старшему). Одна строка: контроль γ = 0 = W15-DRr (строка DR, побитно — гейты G5, G6), повторно не регистрируется; оценщик w1_eval строку WP не примет (main 1, abl 0) — строки WP и ключ S.W15.WP.eval пишет модуль W15 (план разд. 2.2, 5.7). Допуск — wwp_chk --admit (seeds 96000…96089) после FREEZE; регистрация — только после ADMIT.json admitted = true. 24.02.2022 не удаляется.",
+  "plan_sha256": "c26fc69a1ae388b2f32d6cc93a5f550dbf4a3e909a0f2fb16a3d2c7b6e2808fd",
+  "prior_bytes": 137969,
+  "prior_sha256": "31d8fa23905a52b28f8d02b5c8548b059e1e954fe78105f0db5a27af389c4132",
+  "reg_sha256": "bb2a64ef6dbc4de11c033cfb94e8b1a724bf4dc9a53656830c5e3d8e1408499f",
+  "registered_at": "19.11.2026 19:42:43",
+  "roles": {
+   "W15-WP1": "main"
+  },
+  "rows": 1
  },
  "S.W2.G.eval": {
   "boot": 10000,
