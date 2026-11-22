@@ -1649,6 +1649,35 @@
   "rows": 3,
   "spec_sha256": "2d8e4110be819a26239e0cb6a8a4a21faa74686d210b2b1023c13dfee74922ec"
  },
+ "S.RG.registered": {
+  "admit_sha256": "fd8be5ee8901ed07239d272ed1f055bf518e9a513a735656303047168f0480d9",
+  "card_sha256": "b9bc8b95133bb0ec6358e829f1c2e84a7f3746df31385a156fc07fce4c93b9fd",
+  "code_sha256": {
+   "drg_reg.py": "55461f7dd037cbf340e0e783bdda7c8821d2876a4e8fab486fbee2ebe824e775",
+   "drg_rule.py": "84490c28ac74687951d8bdb4f370c9531a9da6a2adc76586f115e30d975f4759"
+  },
+  "ids": [
+   "RG-e",
+   "RG-r",
+   "RG-s"
+  ],
+  "n": 1098,
+  "n_base": 1095,
+  "n_wide": 3953,
+  "n_wide_base": 3927,
+  "note": "Пилот Ж-305: разведочный, на изученной истории, правило выбрано после просмотра Ж-304; N = 1091 (W15) + 4 (DRE-FWD) + 3 (RG); N_wide = 3923 + 4 + 6 + 20 (разведка Ж-304).",
+  "plan_sha256": "150a7ac72de42904b901cce57c252a6d65308d2c771488d1585f57570d892e81",
+  "prior_bytes": 141709,
+  "prior_sha256": "1a1aecf2cfe978ecddae3b9b80609280ef785ec2681f9d2a78b8b4786bb81041",
+  "reg_sha256": "9e6b24da4730a98bbea5107a29980344d2f043a710475fb85aeecb3c59b383b9",
+  "registered_at": "22.11.2026 12:14:24",
+  "roles": {
+   "RG-e": "main",
+   "RG-r": "ctrl",
+   "RG-s": "ctrl"
+  },
+  "rows": 3
+ },
  "S.RR.eval": {
   "answer": "нет",
   "boot": 10000,
