@@ -1649,6 +1649,30 @@
   "rows": 3,
   "spec_sha256": "2d8e4110be819a26239e0cb6a8a4a21faa74686d210b2b1023c13dfee74922ec"
  },
+ "S.RG.eval": {
+  "code_sha256": {
+   "drg_doc.py": "d8eeb6f9e38ea19cf2e356a0f0058addbb73649594a97c1f91bd384c6fb56832",
+   "drg_eval.py": "d185267cb54b4c7a438d97482e0fbc883efd2da4b66621bcb483ddccc3b0b245",
+   "drg_eval_t.py": "684a79c52eaa391920befa225ab356809c685ed3445351130ddd7e0acac73a55"
+  },
+  "n_holm": 1098,
+  "outputs_sha256": {
+   "RG_BOUND.csv": "9c30129bdc6e1f0f31c6b76bc7b24e4a3a267c0b051dcb4d00505fe36fb5eae3",
+   "RG_MAIN.csv": "9e1470901b2facd1b75177851bfd9f4f4226549e30f5d0355e4c9db11449982f",
+   "RG_REGIME.csv": "15046091f328d9ebf78150f6e82f41bef410313778739fea8a8988017b99e756",
+   "RG_REPORT.md": "17e9450f9aa8c740e2b3519b33db2330767872e419ab7546c3a8cb7b89605a79",
+   "RG_TIES.csv": "f006eec8560c52b331f66aa7ff3d1415d0bde9561f84b7cd19658d1867a128ed",
+   "RG_YEARS.csv": "4e886b674684407ab9a06098fb3c8ade9bd562aa38d040ad015ca65aa0e28015"
+  },
+  "plan_sha256": "150a7ac72de42904b901cce57c252a6d65308d2c771488d1585f57570d892e81",
+  "series_sha256": {
+   "RG-e": "f841590be69677387fb20ed69c07baa554f4568366299ea8537fd782802de79e",
+   "RG-r": "a674a04808c3be05e7324ab5eacf2cee0cb3bc72c301905f927b55313b4657c4",
+   "RG-s": "e129a9b8fcbb6e978d24566a1e841687bc4e306d06633941fa27977b5bbd0aff"
+  },
+  "v": "drg-eval-1",
+  "written_at": "2026-11-22T12:14:49+03:00"
+ },
  "S.RG.registered": {
   "admit_sha256": "fd8be5ee8901ed07239d272ed1f055bf518e9a513a735656303047168f0480d9",
   "card_sha256": "b9bc8b95133bb0ec6358e829f1c2e84a7f3746df31385a156fc07fce4c93b9fd",

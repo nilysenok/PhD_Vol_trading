@@ -1,0 +1,18 @@
+{
+ "sha256": {
+  "code": "84490c28ac74687951d8bdb4f370c9531a9da6a2adc76586f115e30d975f4759",
+  "inputs": {
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/W15/DR/W15-DRe.parquet": "dcc859704b29308d52bb50a19c1118947a5de47d3357dcdb2a12486a139c4b48",
+   "data/regen/harj_struct/W15/DR/W15-DRr.parquet": "6d2120c062b6f051ad27f7d5327d4de71e88de290766cae39b9c211c3d0b9f00",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313"
+  },
+  "series": {
+   "RG-e": "f841590be69677387fb20ed69c07baa554f4568366299ea8537fd782802de79e",
+   "RG-r": "a674a04808c3be05e7324ab5eacf2cee0cb3bc72c301905f927b55313b4657c4",
+   "RG-s": "e129a9b8fcbb6e978d24566a1e841687bc4e306d06633941fa27977b5bbd0aff"
+  }
+ },
+ "time_local": "2026-11-22 12:14:38",
+ "v": "drg-series-1"
+}
