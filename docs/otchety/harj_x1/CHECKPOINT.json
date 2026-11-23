@@ -2291,6 +2291,21 @@
   "spec_sha256": "e66e2ea1fb9d962ec09164b93603bea0a8952e25cf448360d06e999bce20456a",
   "syn": true
  },
+ "S.UE.eval": {
+  "by": "координатор (Ж-307)",
+  "code_sha256": {
+   "due_doc.py": "c57cb94d0cab2c37e4c90a243cca46486a4878774dcf6bfaf24820f54958c7c5",
+   "due_eval.py": "c318125b3acb2a824ee52539b4343c2feffe1ecc641085d1dee4f99e5722ba13",
+   "due_eval_t.py": "e3da8e8a8481a686729dfad7103baaacbfb938ad6123fc87c6525848d2df8769",
+   "due_rule.py": "4a8aaff90f7865d598cd13c0307e480c7e8b3427d38b8df48faa16296eccea5a"
+  },
+  "series_sha256": {
+   "UE-c": "10a02b929c55d8d75f36541f7d254b980eb98ab68989fbe842b4b07000573f0c",
+   "UE-k": "a65fa05cf37941fe44dee6ec8558580710e14478257619ca8dac915862e5448e",
+   "UE-x": "59e2d8efb4edd9e783581afada04337302a3ce6c58395608ecc8b4a032036cc1"
+  },
+  "written_at": "23.11.2026 16:19:06"
+ },
  "S.UE.registered": {
   "admit_sha256": "697232ccf1daef9f17e4802d98d99739d219a0a63b6240a0fb391309ce715080",
   "card_sha256": "e2965c23e3ef78f99da5fa1aa78688d639209f97ed2b4753e3a1845b37ed4c98",

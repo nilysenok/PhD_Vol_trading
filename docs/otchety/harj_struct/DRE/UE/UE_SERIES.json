@@ -1,0 +1,19 @@
+{
+ "sha256": {
+  "code": "4a8aaff90f7865d598cd13c0307e480c7e8b3427d38b8df48faa16296eccea5a",
+  "inputs": {
+   "data/regen/harj_struct/DRE/RG/RG-e.parquet": "f841590be69677387fb20ed69c07baa554f4568366299ea8537fd782802de79e",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/W15/DR/W15-DRe.parquet": "dcc859704b29308d52bb50a19c1118947a5de47d3357dcdb2a12486a139c4b48",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/DRE/RG/RG_SERIES.json": "4be4a1a8d84c7380bc41b1096b2c0b48a7f5dd806cf8dd01de030df9f91bf972"
+  },
+  "series": {
+   "UE-c": "10a02b929c55d8d75f36541f7d254b980eb98ab68989fbe842b4b07000573f0c",
+   "UE-k": "a65fa05cf37941fe44dee6ec8558580710e14478257619ca8dac915862e5448e",
+   "UE-x": "59e2d8efb4edd9e783581afada04337302a3ce6c58395608ecc8b4a032036cc1"
+  }
+ },
+ "time_local": "2026-11-23 16:18:26",
+ "v": "due-series-1"
+}

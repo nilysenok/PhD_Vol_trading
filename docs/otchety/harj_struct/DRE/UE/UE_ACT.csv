@@ -1,0 +1,64 @@
+# ue-act-1 · UE_ACT.csv · статус: разведочный пилот на изученной истории (2018-01-04…2026-11-10, 2198 дат t⁺, 24.02.2022 входит); гипотеза после просмотра Ж-306, RG выбран после просмотра Ж-304; независимой проверки гипотезы нет
+# код sha256: due_eval.py=c318125b3acb2a824ee52539b4343c2feffe1ecc641085d1dee4f99e5722ba13; due_eval_t.py=e3da8e8a8481a686729dfad7103baaacbfb938ad6123fc87c6525848d2df8769; due_doc.py=c57cb94d0cab2c37e4c90a243cca46486a4878774dcf6bfaf24820f54958c7c5; due_rule.py=4a8aaff90f7865d598cd13c0307e480c7e8b3427d38b8df48faa16296eccea5a
+# входы sha256: data/regen/harj_struct/DRE/RG/RG-e.parquet=f841590be69677387fb20ed69c07baa554f4568366299ea8537fd782802de79e; data/regen/harj_struct/R/rck.parquet=97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81; data/regen/harj_struct/RD/rcd.parquet=88b6b8e2e25fc3dccb8887ebfa04ad86c23ad087b7b6aad45b1c06d8d01ec199; data/regen/harj_struct/W1/A/W1-A1.parquet=6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65; data/regen/harj_struct/W11/Z/W11-S1cA.parquet=f47afd596cf782a57e552ea06bf52aa99fe4b3d74d14e8b43e3d23d6bbd5ae11; data/regen/harj_struct/W12/CL/W12-CL-HARQJ.parquet=2e8a0354fc3e4b395b2f522dd1aa4ab9885060bb0e28972e780000ed8c1ac14f; data/regen/harj_struct/W12/CL/W12-CL-RGARCH.parquet=4f192b9650b4dcde9609348301240272c582d862a3be0e75375d4a76d3867eec; data/regen/harj_struct/W15/DR/W15-DR1.parquet=491b9af43f7b81e2e670cdfc28e3ca6ed57cf9389471d7cd3cc366813035c207; data/regen/harj_struct/W15/DR/W15-DRe.parquet=dcc859704b29308d52bb50a19c1118947a5de47d3357dcdb2a12486a139c4b48; data/regen/harj_struct/W15/DR/W15-DRr.parquet=6d2120c062b6f051ad27f7d5327d4de71e88de290766cae39b9c211c3d0b9f00; data/regen/harj_struct/W9/X/W9-U1n.parquet=4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313; docs/otchety/harj_struct/DRE/RG/RG_SERIES.json=4be4a1a8d84c7380bc41b1096b2c0b48a7f5dd806cf8dd01de030df9f91bf972; docs/otchety/harj_struct/W15/DR/REG.json=39f715f44cf64e195eb1951913c7526d2ade9e2e761656d06b4ea37676a314c5; ряды UE: UE-x=59e2d8efb4edd9e783581afada04337302a3ce6c58395608ecc8b4a032036cc1; UE-c=10a02b929c55d8d75f36541f7d254b980eb98ab68989fbe842b4b07000573f0c; UE-k=a65fa05cf37941fe44dee6ec8558580710e14478257619ca8dac915862e5448e
+# N программы 1101 из ключа S.UE.registered; ключ S.UE.eval записан 23.11.2026 16:19:06; Холм внутри 10 строк; B = 10000, блок 20, seed 0
+item,series,key,n,value,pp,note
+qlike,UE-x,,2198,0.208927971532,,
+qlike,UE-c,,2198,0.209043297037,,
+qlike,UE-k,,2198,0.208730609508,,
+qlike,RG-e,,2198,0.208740536403,,
+qlike,W15-DRe,,2198,0.209527780726,,
+qlike,W9-U1n,,2198,0.211397999293,,
+qlike,K1,,2198,0.243684857367,,
+qlike,K2,,2198,0.218812255065,,
+qlike,K3,,2198,0.219519591779,,
+n_differ,UE-x,RG-e,2198,480,,
+n_differ,UE-c,RG-e,2198,1548,,
+n_differ,UE-k,RG-e,2198,243,,
+n_differ,UE-x,UE-k,2198,330,,
+signal,x,x>0,2198,698,,конечных x: 2196
+trigger,UE-x,F≠RG,2198,480,,
+trigger,UE-c,F≠RG,2198,1548,,
+trigger,UE-k,F≠RG,2198,243,,
+trigger_lab,UE-x,верх,528,230,,метка RG
+trigger_lab,UE-x,не верх,1608,250,,метка RG
+trigger_lab,UE-x,прочие,62,0,,метка RG
+good_false,UE-x,n_good,2198,149,,
+good_false,UE-x,n_false,2198,331,,
+good_false,UE-x,n_tie,2198,0,,
+good_false,UE-x,G+,2198,0.0032121751539,1.53883630331,в QLIKE и в п.п. Q_RG
+good_false,UE-x,L-,2198,0.00339961028299,1.62862965746,в QLIKE и в п.п. Q_RG
+good_false,UE-x,G+ - L-,2198,-0.000187435129093,-0.0897933541434,в QLIKE и в п.п. Q_RG
+good_false,UE-x,Q_RG - Q_s,2198,-0.000187435129093,-0.0897933541434,в QLIKE и в п.п. Q_RG
+good_false,UE-c,n_good,2198,494,,
+good_false,UE-c,n_false,2198,1054,,
+good_false,UE-c,n_tie,2198,0,,
+good_false,UE-c,G+,2198,0.00310114529473,1.48564593547,в QLIKE и в п.п. Q_RG
+good_false,UE-c,L-,2198,0.00340390592892,1.63068754521,в QLIKE и в п.п. Q_RG
+good_false,UE-c,G+ - L-,2198,-0.000302760634187,-0.145041609744,в QLIKE и в п.п. Q_RG
+good_false,UE-c,Q_RG - Q_s,2198,-0.000302760634187,-0.145041609744,в QLIKE и в п.п. Q_RG
+good_false,UE-k,n_good,2198,72,,
+good_false,UE-k,n_false,2198,171,,
+good_false,UE-k,n_tie,2198,0,,
+good_false,UE-k,G+,2198,0.000803658454982,0.3850035402,в QLIKE и в п.п. Q_RG
+good_false,UE-k,L-,2198,0.000793731560801,0.380247926196,в QLIKE и в п.п. Q_RG
+good_false,UE-k,G+ - L-,2198,9.92689418141e-06,0.0047556140041,в QLIKE и в п.п. Q_RG
+good_false,UE-k,Q_RG - Q_s,2198,9.92689418142e-06,0.00475561400411,в QLIKE и в п.п. Q_RG
+exceed,UE-x,n,2198,330,,"даты F^UE-x > max(W9, DRe)"
+exceed,UE-x,sum_vs_RG,2198,-4.45120992061e-05,-0.0213241280171,в QLIKE и в п.п. Q_RG
+exceed,UE-x,sum_vs_UEk,2198,0.000197362023274,0.0945489681475,в QLIKE и в п.п. Q_RG
+exceed,UE-x,Q_x - Q_k,2198,0.000197362023274,0.0945489681475,в QLIKE и в п.п. Q_RG
+exceed,UE-x,gain_good,2198,0.00240852496265,1.15383672197,в QLIKE и в п.п. Q_RG
+exceed,UE-x,loss_false,2198,0.00260588698592,1.24838569012,в QLIKE и в п.п. Q_RG
+exceed,UE-x,n_good,2198,105,,l_UE-x < l_UE-k
+exceed,UE-x,n_false,2198,225,,l_UE-x > l_UE-k
+or22,UE-x,n_dates,2198,22,,"даты выбраны задним числом в Ж-306, только для объяснения"
+or22,UE-x,n_trig,2198,9,,"даты выбраны задним числом в Ж-306, только для объяснения"
+or22,UE-x,sum_l_UE_minus_l_RG,2198,-0.00135454326294,-0.648912418397,"даты выбраны задним числом в Ж-306, только для объяснения"
+or22,UE-x,share_of_Q_RG_minus_Q_UE,2198,-7.22673102689,,"даты выбраны задним числом в Ж-306, только для объяснения"
+z1_link,x,pearson x~z1,2196,0.767290555806,,"описание, без p"
+z1_link,x,spearman x~z1,2196,0.783570226597,,"описание, без p"
+z1_link,x,"pearson x~max(0,z1)",2196,0.932223618866,,"описание, без p"
+z1_link,x,"spearman x~max(0,z1)",2196,0.874346076106,,"описание, без p"
+z1_link,x,share x>0 | z1>0,757,0.836195508587,,"описание, без p"
+z1_link,x,share z1>0 | x>0,698,0.906876790831,,"описание, без p"
