@@ -81,6 +81,38 @@
   "rows": 7,
   "spec_sha256": "537af12d0288b9f19ae691d14089226f93e9eab7edef87854b12795f7eebdd11"
  },
+ "S.AB.registered": {
+  "admit_sha256": "a2543e1837909f1f9f95b9e7c464c4789bf1c878c19aafeff72e263cb1291c29",
+  "card_sha256": "ba6ff8cf4442093c07a640564fa422bd23cd19dcc1198523417a499f27419edc",
+  "code_sha256": {
+   "dab_core.py": "141bd2303ca86c676c95cef0ac2b433fbd90e5e8d4c2e5b95c4a87776190d668",
+   "dab_reg.py": "62666b8e4e988c8edcf0109c6c40716a03bff954bc6159200aab19b7803c3c8a",
+   "dab_rule.py": "601cfe099c2b3c61a6e44183b1c3f68ca572540fd4fdecce9f0ee8833ec72cc3"
+  },
+  "ids": [
+   "AB-j",
+   "AB-a",
+   "AB-b",
+   "AB-c"
+  ],
+  "n": 1105,
+  "n_base": 1101,
+  "n_wide": 3967,
+  "n_wide_base": 3959,
+  "note": "Пилот Ж-308: разведочный, на изученной истории, гипотеза после результата UE (Ж-307), RG выбран после просмотра Ж-304; N = 1101 (после UE) + 4 (AB); N_wide = 3959 + 2·4.",
+  "plan_sha256": "29b8935ca6afdc23ddf551fb9c0b3a8b9bbec80a19fce7bcd53b79f7cc1ac1a0",
+  "prior_bytes": 144226,
+  "prior_sha256": "9ddc767b680c204271b7369f32b94768fb4c3451d9328f88d15e973e0a079116",
+  "reg_sha256": "8e9b1e3adc62ae0da2c62d0a10aef65f2177a360580c8d2ee9a5e010054dd680",
+  "registered_at": "24.11.2026 14:38:31",
+  "roles": {
+   "AB-a": "ctrl",
+   "AB-b": "ctrl",
+   "AB-c": "ctrl",
+   "AB-j": "main"
+  },
+  "rows": 4
+ },
  "S.AC.FREEZE": {
   "R": 96,
   "branch": "harj-x1",
