@@ -81,6 +81,22 @@
   "rows": 7,
   "spec_sha256": "537af12d0288b9f19ae691d14089226f93e9eab7edef87854b12795f7eebdd11"
  },
+ "S.AB.eval": {
+  "by": "координатор (Ж-308)",
+  "code_sha256": {
+   "dab_doc.py": "1915b41838bbf255d0dac496075bf18f59f2c96ae76945172187eacfb2ea141e",
+   "dab_eval.py": "d0cdfd6221cb79af43031ebf2bf0e6f436b75d8e18f55a6b2745abacd19c22b7",
+   "dab_eval_t.py": "e7d4995c3837eacabc2ec17c07f3068a6758b1465fd116904b049dc5de6ced1a",
+   "dab_rule.py": "601cfe099c2b3c61a6e44183b1c3f68ca572540fd4fdecce9f0ee8833ec72cc3"
+  },
+  "series_sha256": {
+   "AB-a": "6515ad8309d93cbf5732c966c57f9619f8c62f2de4e12989d1a6a7a7c2bf5e5c",
+   "AB-b": "69f3cf869e2bd38d503a69ff9ea8485d8528bd573af623170cced3f8813e9bd1",
+   "AB-c": "49bda5ad56c5e5c4149acf433fb5c49070864a8fd6a01bd1c3befcec98f18999",
+   "AB-j": "01a57febe4e0f32779c95792c5e1abe4e1028bff19b9e7bf1eae4f48076d04f7"
+  },
+  "written_at": "24.11.2026 14:39:12"
+ },
  "S.AB.registered": {
   "admit_sha256": "a2543e1837909f1f9f95b9e7c464c4789bf1c878c19aafeff72e263cb1291c29",
   "card_sha256": "ba6ff8cf4442093c07a640564fa422bd23cd19dcc1198523417a499f27419edc",

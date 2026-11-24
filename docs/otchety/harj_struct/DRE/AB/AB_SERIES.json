@@ -1,0 +1,28 @@
+{
+ "sha256": {
+  "code": {
+   "dab_core.py": "141bd2303ca86c676c95cef0ac2b433fbd90e5e8d4c2e5b95c4a87776190d668",
+   "dab_rule.py": "601cfe099c2b3c61a6e44183b1c3f68ca572540fd4fdecce9f0ee8833ec72cc3"
+  },
+  "inputs": {
+   "data/regen/harj_struct/DRE/RG/RG-e.parquet": "f841590be69677387fb20ed69c07baa554f4568366299ea8537fd782802de79e",
+   "data/regen/harj_struct/R/rck.parquet": "97d6fff21834f09ef49a1fb92a396f2abc4a588979ca5e474d9daed65a51eb81",
+   "data/regen/harj_struct/W1/A/W1-A1.parquet": "6dc5a72b6c9ac0bd64b507dcdfdd1e1f51100ba8c383139ace6bf8e6b5a82c65",
+   "data/regen/harj_struct/W15/DR/W15-DRe.parquet": "dcc859704b29308d52bb50a19c1118947a5de47d3357dcdb2a12486a139c4b48",
+   "data/regen/harj_struct/W15/DR/store/wdr_store.npz": "808ed3874bf299585824b4cf155909dea44346f5c21c59421c0b0d1be04dc734",
+   "data/regen/harj_struct/W3/K/store/wk_store.npz": "d377b46b168f986cecde321e186ef94622db3cb7119840621d7e678f1b5e9ae3",
+   "data/regen/harj_struct/W6/Q/W6-Q2.parquet": "7f744becc09cf13ddad4e85908d4d66dab24bfd72fa8b2bf35fdfe112eb19e87",
+   "data/regen/harj_struct/W8/U/W8-U1.parquet": "2a37fcb4e6af0bc1c0292cfc78fa6f65949a9deeb8e72750d2ffb83726e2497b",
+   "data/regen/harj_struct/W9/X/W9-U1n.parquet": "4e62699af63a764038a6659007b06ba20f4f5b9a95138272fb9bc4254eb42313",
+   "docs/otchety/harj_struct/DRE/RG/RG_SERIES.json": "4be4a1a8d84c7380bc41b1096b2c0b48a7f5dd806cf8dd01de030df9f91bf972"
+  },
+  "series": {
+   "AB-a": "6515ad8309d93cbf5732c966c57f9619f8c62f2de4e12989d1a6a7a7c2bf5e5c",
+   "AB-b": "69f3cf869e2bd38d503a69ff9ea8485d8528bd573af623170cced3f8813e9bd1",
+   "AB-c": "49bda5ad56c5e5c4149acf433fb5c49070864a8fd6a01bd1c3befcec98f18999",
+   "AB-j": "01a57febe4e0f32779c95792c5e1abe4e1028bff19b9e7bf1eae4f48076d04f7"
+  }
+ },
+ "time_local": "2026-11-24 14:39:04",
+ "v": "dab-series-1"
+}
