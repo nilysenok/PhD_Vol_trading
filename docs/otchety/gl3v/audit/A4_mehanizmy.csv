@@ -1,0 +1,15 @@
+mehanizm,period_otsenki,n,qlike,d_k1_pct,d_k2_pct,d_k3_pct,istochnik,status
+K1 HAR-J (SBER),t+ 2018-01-04..2026-11-10,2198,0.243685,0,+11.37,+11.00,docs/otchety/harj_struct/DRE/DRE_HIST.md tabl.1,kontrol
+K2 XGBoost (SBER),t+ 2018-01-04..2026-11-10,2198,0.218812,-10.21,0,+0.32,harj_struct/S_LINE_FINAL.md tabl.1; BOOST_CMP.md,kontrol
+K3 LightGBM (SBER),t+ 2018-01-04..2026-11-10,2198,0.219520,-9.92,-0.32,0,harj_struct/S_LINE_FINAL.md tabl.1,kontrol
+X1,t+ 2018-01-04..2026-11-10,2198,0.216427,-11.19,-1.090,-1.409,harj_struct/S_LINE_FINAL.md tabl.1 (K1 - raschet A4),kontrolnaya versiya
+W5-G,t+ 2018-01-04..2026-11-10,2198,0.215477,-11.58,-1.524,-1.842,harj_struct/S_LINE_FINAL.md tabl.1 (K1 - raschet A4),kontrolnaya versiya
+S-RCK,t+ 2018-01-04..2026-11-10,2198,0.215027,-11.76,-1.730,-2.047,harj_struct/S_LINE_FINAL.md; BOOST_CMP.md,kandidat; ne podtverzhdeno (Holm p=1)
+S-RCD,t+ 2018-01-04..2026-11-10,2198,0.214841,-11.84,-1.815,-2.131,harj_struct/BOOST_CMP.md,kandidat; ne podtverzhdeno (Holm p=1)
+W1-A1,t+ 2018-01-04..2026-11-10,2198,0.213957,-12.20,-2.219,-2.534,harj_struct/BOOST_CMP.md,kandidat; ne podtverzhdeno (Holm p=1)
+W9-U1n,t+ 2018-01-04..2026-11-10,2198,0.211398,-13.25,-3.39,-3.70,DRE_HIST.md tabl.1 (K2/K3 - raschet A4 iz QLIKE),issledovatelskij; ne podtverzhdeno
+DRe,t+ 2018-01-04..2026-11-10,2198,0.209528,-14.017,-4.243,-4.552,DRE_HIST.md tabl.1,razvedochnyj; vybran posle prosmotra; p Holm-5 K2 0.041 / K3 0.025; po N=1091 p=1
+RG-e,t+ 2018-01-04..2026-11-10,2198,0.208741,-14.34,-4.60,-4.91,STATUS.md 22.11 (Zh-306 OR_REPORT) QLIKE; K-delty - raschet A4,razvedochnyj; K DRe -0.376% p 0.16
+V7 cfg8 (okno 2018-2021),d 2018..2021 (1011 dat; 2271 obshchih dat),1011,0.1595,-4.46 (90% [-8.69;-1.04]),-2.93 (% K1 okna),-2.46 (% K1 okna),HARJ_HYBRID_SBER_V7_M10_MOE_FINAL.md razd.1,issledovatelskij; go 0 iz 9
+V7 cfg8 (okno 2022-2025),2022..2025,nd,0.2943,-12.41 (raschet A4: (0.2943-0.3360)/0.3360),+2.38 (% K1 okna; K2 0.2863),+2.2 (K3 0.2880),HARJ_HYBRID_SBER_V7_M10_MOE_FINAL.md razd.1,issledovatelskij; ne podtverzhdeno
+Pervonachalnyj gibrid disertatsii (17 akcij pul; h=1/5/22),srednee godovyh 2017-2025,17 tikerov,0.3796 (pereschet) / 0.376 (blok),vs HAR-J 0.5241: -27.6%,,,docs/otchety/2026-10-25_peresetsky_okno.md str.14,nesopostavimo s SBER (drugoj pul/agregaciya)

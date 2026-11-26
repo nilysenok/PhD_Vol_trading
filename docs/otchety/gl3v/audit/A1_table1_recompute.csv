@@ -1,0 +1,13 @@
+model,h,owner,D1_mean_annual_1725,D2_pooled_1725,D3_pooled_1725_2026,n_1725,file,diff_D1_minus_owner,round3_match
+HAR-J,1,0.524000,0.524079,0.523293,0.523788,39488,moex_volatility/results/final/data/predictions_walkforward/har_h1_annual.parquet,0.000079,True
+HAR-J,5,0.796000,0.795810,0.773359,0.770739,39488,moex_volatility/results/final/data/predictions_walkforward/har_h5_annual.parquet,-0.000190,True
+HAR-J,22,0.961000,0.960841,0.929026,0.928426,39488,moex_volatility/results/final/data/predictions_walkforward/har_h22_annual.parquet,-0.000159,True
+XGBoost,1,0.400000,0.400218,0.403053,0.404329,39488,moex_volatility/results/final/data/predictions_walkforward/xgboost_h1_annual.parquet,0.000218,True
+XGBoost,5,0.956000,0.955519,0.918629,0.915004,39488,moex_volatility/results/final/data/predictions_walkforward/xgboost_h5_annual.parquet,-0.000481,True
+XGBoost,22,1.127000,1.127385,1.079754,1.078870,39488,moex_volatility/results/final/data/predictions_walkforward/xgboost_h22_annual.parquet,0.000385,True
+LightGBM,1,0.378000,0.378394,0.381465,0.382691,39488,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h1_annual.parquet,0.000394,True
+LightGBM,5,0.821000,1.629045,1.593650,1.585763,39488,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h5_annual.parquet,0.808045,False
+LightGBM,22,0.870000,0.870208,0.844382,0.844097,39488,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h22_annual.parquet,0.000208,True
+Гибрид,1,0.376000,0.379596,0.382253,0.383409,39488,moex_volatility/results/final/data/predictions_walkforward/hybrid_adaptive_h1_annual.parquet,0.003596,False
+Гибрид,5,0.762000,0.797938,0.771730,0.769444,39488,moex_volatility/results/final/data/predictions_walkforward/hybrid_adaptive_h5_annual.parquet,0.035938,False
+Гибрид,22,0.888000,0.887636,0.860911,0.860459,39488,moex_volatility/results/final/data/predictions_walkforward/hybrid_adaptive_h22_annual.parquet,-0.000364,True

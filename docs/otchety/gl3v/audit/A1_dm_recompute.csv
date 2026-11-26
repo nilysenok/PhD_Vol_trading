@@ -1,0 +1,8 @@
+label,h,n,t_simple_pool,t_code_order,t_hac_daily,p_simple
+h=1 hybrid_adaptive vs har,1,39488,13.5527,11.1248,4.1891,0.0000
+h=5 hybrid_adaptive vs har,5,39488,0.1600,0.1037,0.0546,0.8729
+h=22 hybrid_adaptive vs har,22,39488,7.0338,3.1313,1.9335,0.0000
+h=5 walkforward_all_h5_corrected V1,5,39488,0.5908,0.3084,0.1282,0.5547
+h=5 hybrid_best,5,39488,7.6826,6.9815,4.1771,0.0000
+h=5 hybrid_v2,5,39488,-35.6694,-20.9171,-5.8652,0.0000
+h=5 hybrid(walk_forward_full),5,39488,-46.3613,-27.2369,-8.1680,0.0000

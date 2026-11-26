@@ -1,0 +1,9 @@
+source,D1,D2,D3,n1725
+LightGBM dart (results/final/lightgbm_h5),1.629045,1.593650,1.585763,39488
+LightGBM gbdt (data/predictions/walk_forward/lightgbm_h5 == lightgbm_gbdt_h5),0.898011,0.864545,0.864545,39488
+hybrid_adaptive h5 (annual),0.797938,0.771730,0.769444,39488
+walkforward_all_h5 pred_V1,0.797938,0.771730,0.769444,39488
+walkforward_all_h5_corrected pred_V1,0.770028,0.744818,0.742785,39488
+walkforward_all_h5_corrected pred_LightGBM,1.145927,1.120449,1.117002,39488
+walkforward_all_h5 pred_LightGBM,1.629045,1.593650,1.585763,39488
+hybrid_best h5,0.746301,0.723917,0.723917,39488
