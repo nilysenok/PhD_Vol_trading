@@ -1,0 +1,13 @@
+рисунок,модель,h,среднее_9_лет_по_числам_рисунка,среднее_9_лет_сохранённый_ряд_A1,печать_таблицы_3.7,макс_расхождение_по_годам,год_макс,"ряд_рисунка_= сохранённому_(допуск 0,0006)",источник_чисел_рисунка,источник_пересчёта
+3.7,HAR-J,1,0.5242,0.5241,0.524,0.0005,2017,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.8,HAR-J,5,0.7959,0.7958,0.796,0.0005,2023,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.9,HAR-J,22,0.9609,0.9608,0.961,0.0005,2025,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.7,XGBoost,1,0.4003,0.4002,0.4,0.0005,2022,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.8,XGBoost,5,0.9556,0.9555,0.956,0.0005,2025,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.9,XGBoost,22,1.1276,1.1274,1.127,0.0005,2023,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.7,LightGBM,1,0.3783,0.3784,0.378,0.0004,2025,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.8,LightGBM,5,0.8980,1.6290,0.821,4.9912,2017,нет,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.9,LightGBM,22,0.8703,0.8702,0.87,0.0005,2023,да,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.7,Гибрид,1,0.3711,0.3796,0.376,0.0284,2020,нет,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.8,Гибрид,5,0.7462,0.7979,0.762,0.4212,2022,нет,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv
+3.9,Гибрид,22,0.8608,0.8876,0.888,0.1708,2022,нет,moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py,docs/otchety/gl3v/audit/A1_qlike_by_year.csv

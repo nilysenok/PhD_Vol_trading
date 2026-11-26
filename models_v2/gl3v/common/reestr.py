@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import csv
 import fcntl
+import functools
+import inspect
+import threading
 from datetime import datetime
 from pathlib import Path
 
@@ -16,6 +19,7 @@ N_PRIOR_CSV = ROOT / "docs/otchety/gl3v/L0/N_PRIOR.csv"
 HEADER = ["kind", "id", "team", "cycle", "scope", "h", "code_sha", "params_sha", "time", "qlike_dev", "note"]
 COUNTED_SCOPES = ("dev", "full")
 HORIZONS = (1, 5, 22)
+_HELD = threading.local()
 
 
 class RegistryError(Exception):
@@ -30,8 +34,29 @@ def read(path: Path = REESTR) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _serialized(fn):
+    """Одна блокировка (файл-замок рядом с реестром) на всё чтение-проверку-запись публичной операции;
+    сам реестр не пересоздаётся и не переоткрывается. Путь — аргумент `path` (позиционный 8-й или именованный)."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kw):
+        bound = inspect.signature(fn).bind(*args, **kw)
+        bound.apply_defaults()
+        path = Path(bound.arguments["path"])
+        held = _HELD.__dict__.setdefault("paths", set())  # повторный вход того же потока (register из record) — без второй блокировки
+        if path in held:
+            return fn(*args, **kw)
+        with open(path.with_name(path.name + ".lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            held.add(path)
+            try:
+                return fn(*args, **kw)
+            finally:
+                held.discard(path)
+    return wrapper
+
+
 def _append(row: dict, path: Path) -> None:
-    """Дописывает строку в конец файла (создаёт файл с шапкой); блокировка на время записи."""
+    """Дописывает строку в конец файла (создаёт файл с шапкой); вызывается только под блокировкой `_serialized`."""
     path = Path(path)
     new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", newline="", encoding="utf-8") as f:
@@ -49,6 +74,7 @@ def _h(h) -> str:
     return str(int(h))
 
 
+@_serialized
 def register(id: str, team: str, cycle: str, scope: str, code_sha: str, params_sha: str,
              note: str = "", path: Path = REESTR, *, h) -> None:
     """Регистрация пары (id, h) ДО расчёта; единица N — пара. RegistryError при дубле пары (по полям id и h),
@@ -64,6 +90,7 @@ def register(id: str, team: str, cycle: str, scope: str, code_sha: str, params_s
              "params_sha": params_sha, "time": datetime.now().isoformat(timespec="seconds"), "note": note}, path)
 
 
+@_serialized
 def record(id: str, qlike_dev: float, path: Path = REESTR, *, h) -> None:
     """Дописывает результат (QLIKE dev) к зарегистрированной паре (id, h). RegistryError: пара не зарегистрирована
     или результат уже есть."""

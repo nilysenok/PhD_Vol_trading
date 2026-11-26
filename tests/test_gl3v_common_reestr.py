@@ -128,8 +128,6 @@ def test_reestr_concurrent_distinct_rows_all_intact(tmp_path):
     assert p.read_bytes().count(b"kind,id,team") == 1
 
 
-@pytest.mark.xfail(strict=True, reason="L0: `new` (файла нет?) вычисляется до flock — два первых писателя пустого реестра "
-                                       "оба пишут шапку; вторая шапка читается как строка данных")
 def test_reestr_first_writers_write_one_header(tmp_path):
     r = H.real("reestr")
     p = tmp_path / "R.csv"
@@ -155,8 +153,6 @@ def test_reestr_first_writers_write_one_header(tmp_path):
     assert p.read_bytes().count(b"kind,id,team") == 1 and len(r.read(p)) == 2
 
 
-@pytest.mark.xfail(strict=True, reason="L0: проверка дубля (read) и дозапись (_append) не под одной блокировкой — "
-                                       "две одновременные register одной пары обе проходят и пишут дубль reg")
 def test_reestr_register_same_pair_race_writes_one_row(tmp_path):
     r = H.real("reestr")
     p = tmp_path / "R.csv"

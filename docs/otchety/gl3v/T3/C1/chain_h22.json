@@ -1,0 +1,64 @@
+{
+ "spec": {
+  "boost": "gbdt",
+  "feat": "pit_med",
+  "split": "P",
+  "esy": 1,
+  "metric": "qlike",
+  "ntrees": null,
+  "refit": null,
+  "hp": {},
+  "hp_by_year": {},
+  "perm": null
+ },
+ "base_cfg": "T3.S5a@c",
+ "k": null,
+ "accepted": [
+  {
+   "stage": [
+    "S1b",
+    "S1d"
+   ],
+   "chosen": "S1b",
+   "gain_pct": 2.912413043394957
+  },
+  {
+   "stage": [
+    "S2a"
+   ],
+   "chosen": "S2a",
+   "gain_pct": -3.0600888741840304
+  },
+  {
+   "stage": [
+    "S2b"
+   ],
+   "chosen": null
+  },
+  {
+   "stage": [
+    "S2c"
+   ],
+   "chosen": null
+  },
+  {
+   "stage": [
+    "S5a"
+   ],
+   "chosen": "S5a",
+   "gain_pct": 7.418265966820159
+  },
+  {
+   "stage": [
+    "S5b",
+    "S5c"
+   ],
+   "chosen": null
+  },
+  {
+   "stage": "K",
+   "chosen": null,
+   "gains": []
+  }
+ ]
+}

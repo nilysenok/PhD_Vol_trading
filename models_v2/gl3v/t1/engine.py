@@ -37,7 +37,13 @@ def params_sha(cfg: dict) -> str:
 
 
 def data_sha() -> str:
-    parts = [f"{p.name}:{p.stat().st_size}:{int(p.stat().st_mtime)}" for p in (data.FEATURES_DISS, data.CONFIG)]
+    parts = []
+    for p in (data.FEATURES_DISS, data.CONFIG):
+        h = hashlib.sha256()
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        parts.append(f"{p.name}:{h.hexdigest()}")
     return hashlib.sha256("|".join(parts).encode()).hexdigest()
 
 
