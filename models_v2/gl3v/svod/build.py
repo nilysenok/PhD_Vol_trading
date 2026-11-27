@@ -13,7 +13,35 @@ SRC = ROOT / "docs/otchety/gl3v/SVOD"
 M17_ALL = ROOT / "docs/otchety/gl3v/M17/M17_ALL.csv"
 TAB_CELLS = ROOT / "docs/otchety/gl3v/TAB/TAB_CELLS.csv"
 U_TABLE = ROOT / "docs/otchety/gl3v/U/U_TABLE.csv"
+ZAPUSKI = ROOT / "docs/otchety/gl3v/ZAPUSKI.csv"  # журнал запусков (Р3-ЖЗ); живой — в `--check` не сравнивается и не входит в «новее SVOD.md»
 OUT = SRC / "SVOD.md"
+
+
+OWNER = (("GARCH", "GJR-GARCH"), ("GJR", "GJR-GARCH"), ("LSTM", "LSTM"), ("GRU", "GRU"), ("HAR", "HAR-J"), ("XGB", "XGBoost"),
+         ("LGB", "LightGBM"), ("LIGHT", "LightGBM"), ("HYB", "Гибрид"), ("T4", "Гибрид"))  # поле `model` журнала -> модель сводки (по вхождению)
+
+
+def owner(model: str) -> str | None:
+    up = model.upper()
+    return next((m for k, m in OWNER if k in up), None)
+
+
+def active(path: Path = ZAPUSKI, alive=None) -> tuple[dict | None, str]:
+    """Активные расчёты из `ZAPUSKI.csv` (последняя строка по task_id = running): (модель -> текст, строка о незакреплённых). Нет файла — (None, "")."""
+    if not path.exists():
+        return None, ""
+    from ..common import zapusk
+    alive = alive or zapusk.alive
+    by: dict = {}
+    other = []
+    for r in zapusk.latest(zapusk.read(path)).values():
+        if r["status"] != "running":
+            continue
+        txt = f"{r['task_id']} (pid {r['pid']}, h={r['h']}{'' if alive(int(r['pid'])) else '; процесс пропал'})"
+        m = owner(r["model"])
+        (by.setdefault(m, []) if m else other).append(txt)
+    out = {m: "; ".join(v) for m, v in by.items()}
+    return out, ("Не привязанные к модели активные расчёты (снимок журнала): " + "; ".join(other) if other else "")
 
 
 def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, utab: Path = U_TABLE,
@@ -33,7 +61,8 @@ def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, ut
     probs += p
     ins = [src / f"{n}.csv" for n in parts] + need + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
                                                       if data.evidence_path(r["ссылка на доказательство"]) != data.DASH]
-    return (None if probs else render.document(lines, och, "{время}")), probs, ins
+    act, extra = active()
+    return (None if probs else render.document(lines, och, "{время}", act, extra)), probs, ins
 
 
 def _stamp() -> str:

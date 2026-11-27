@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
-from .data import DASH, HS, MODELS, TEST19
+import re
+
+from .data import CALIB, DASH, HARC, HS, MODELS, TEST19
 
 TIME_PREFIX = "Время сборки:"
+ACTIVE = re.compile(r"⟦.*?⟧")  # «Активные расчёты» — снимок на момент `--write`; `--check` его не сравнивает (журнал живой, класс № 215)
 
 HEAD_GENERAL = ("Модель", "Горизонт", "Диссертация (печатное число)", "Воспроизведение по сохранённым рядам (D1)",
                 "Текущий результат: тест 2019 (М17)", "Текущий результат: full 2017–2025 (М17)",
-                "Текущий результат: full (D1; справочно, исходная агрегация)", "Цель Ж-312 (с М17)",
-                "Простая версия (М17, full)", "Статус проверки", "Статус завершения")
+                "Текущий результат: full (D1; справочно, исходная агрегация)", "С калибровкой (М17, full)",
+                "Простая версия (М17, full)", "Цель Ж-312 (с М17)", "Статус проверки", "Статус завершения")  # порядок — Ж-313 п. 14
 HEAD_CONTROL = ("Модель", "h=1", "h=5", "h=22", "Активные расчёты", "Задачи кодера", "Следующий этап")
 
 
@@ -40,18 +43,21 @@ def _check(l) -> str:
 
 
 def general(lines: list) -> list:
-    rows = [(l.model, f"h={l.h}", f"{fmt(l.diss)} ({l.diss_label})", _repro(l), fmt(l.cur_t19) if l.model in TEST19 else DASH,
-             fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, fmt(l.target),
-             f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH, _check(l), l.status) for l in lines]
+    rows = [(l.model, f"h={l.h}", DASH if l.diss_label == DASH else f"{fmt(l.diss)} ({l.diss_label})", _repro(l),
+             fmt(l.cur_t19) if l.model in TEST19 else DASH, fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, CALIB,
+             f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH, fmt(l.target), _check(l), l.status)
+            for l in lines]
     return _table(HEAD_GENERAL, rows)
 
 
-def control(lines: list, och: dict) -> list:
+def control(lines: list, och: dict, active: dict | None = None) -> list:
+    """`active`: модель -> текст активных расчётов из `ZAPUSKI.csv` (None — журнала нет: «журнал не создан»)."""
     rows = []
     for m in MODELS:
         st = {l.h: l.status for l in lines if l.model == m}
         o = och[m]
-        rows.append((m, st[1], st[5], st[22], o["активные расчёты"], o["задачи кодера"],
+        act = "журнал не создан" if active is None else active.get(m, DASH)
+        rows.append((m, st[1], st[5], st[22], f"⟦{act}⟧", o["задачи кодера"],
                      f"{o['следующий этап']} (поток: {o['поток']})"))
     return _table(HEAD_CONTROL, rows)
 
@@ -61,7 +67,8 @@ def _series_note(lines: list) -> str:
     for m in MODELS:
         ks = {l.h: l.cur_key for l in lines if l.model == m}
         cur.append(f"{m} — {ks[1]}" if len(set(ks.values())) == 1 else f"{m} — " + ", ".join(f"h={h}: {k}" for h, k in sorted(ks.items())))
-    return "Ряды текущего результата в `M17_ALL.csv`: " + "; ".join(cur) + "."
+    harc = [l.cur_key for l in lines if l.model == HARC]
+    return "Ряды текущего результата в `M17_ALL.csv`: " + "; ".join(cur) + (f"; {HARC} h=5 — {harc[0]}" if harc else "") + "."
 
 
 def _keys_note(lines: list) -> str:
@@ -77,7 +84,7 @@ def _keys_note(lines: list) -> str:
     return "- Наборы ключей full различаются (строк): " + "; ".join(bad) + ". Сравнение на общем наборе ключей — `M17.md`, разд. 6."
 
 
-def document(lines: list, och: dict, stamp: str) -> str:
+def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "") -> str:
     out = ["# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)", "",
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
            "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
@@ -94,10 +101,15 @@ def document(lines: list, och: dict, stamp: str) -> str:
            "- «—» в текущем результате: ряда full нет. «Простая версия» — М17 full и число параметров из `U_TABLE.csv` (строка «наиболее простая, достигающая цели»), "
            "сверено с `M17_ALL.csv`.",
            f"- {_series_note(lines)}", _keys_note(lines),
-           "", "## Таблица управления работой", ""] + control(lines, och)
+           "- Колонка «С калибровкой» — «ждёт Р3-КАЛ» до появления `KAL/KAL_FULL.csv` (Ж-313 п. 14). Статус «таргет достигнут» — только по толкованию (29): М17 full ≤ цели, "
+           "выбор на dev, регистрация до счёта, независимая проверка «воспроизведено»; «результат получен, ждёт проверки» — числа full независимо не проверены.",
+           "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.",
+           "", "## Таблица управления работой", ""] + control(lines, och, active)
+    if extra:  # снимок журнала: в `--check` не сравнивается (строка с этим префиксом убирается в `normalize`)
+        out.insert(out.index("## Таблица управления работой") - 1, f"- {extra}")
     return "\n".join(out) + "\n"
 
 
 def normalize(text: str) -> str:
-    """Для `--check`: строку времени сборки не сравниваем."""
-    return "\n".join(l for l in text.split("\n") if not l.startswith(TIME_PREFIX))
+    """Для `--check`: строку времени сборки и снимок «Активные расчёты» (⟦…⟧, живой журнал) не сравниваем."""
+    return ACTIVE.sub("⟦⟧", "\n".join(l for l in text.split("\n") if not l.startswith(TIME_PREFIX) and not l.startswith("- Не привязанные к модели")))

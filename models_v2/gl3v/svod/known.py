@@ -10,6 +10,7 @@ from .build import late
 WORDS = ("ожидает запуска", "выполняется расчёт", "результат получен", "проводится проверка",
          "таргет достигнут", "проводится упрощение", "горизонт завершён", "модель завершена")  # блок Ж-312, разд. 10
 EVID, FREEZE = "docs/x/EVID.md", "docs/x/GJR_FREEZE.json"
+OK_CHECK = "независимая проверка есть: воспроизведено"  # условие (29) для «таргет достигнут»
 FILES = {EVID, FREEZE}
 
 
@@ -44,6 +45,9 @@ def synth() -> tuple[list, list, list, dict]:
                             "ссылка на доказательство": EVID if m != "Гибрид" else "—", "источник": "синтетика"})
         ochered.append({"модель": m, "активные расчёты": "—", "задачи кодера": "задача", "следующий этап": "этап",
                         "поток": "вычислительный", "источник": "синтетика"})
+    tseli.append({"модель": data.HARC, "h": "5", "окно диссертации": "—", "цель Ж-312": "0.480", "источник": "синтетика"})
+    statusy.append({"модель": data.HARC, "h": "5", "статус": "результат получен, ждёт Р3-HARC", "статус проверки": "—", "простая версия": "—",
+                    "ссылка на доказательство": EVID, "источник": "синтетика"})
     return tseli, statusy, ochered, {"m17": m17, "printed": printed, "utab": {("S1", 1): (20, 0.4211)}}
 
 
@@ -57,21 +61,32 @@ def _asm(t, s, o, src):
 
 def _known_answer(bad: list) -> None:
     t, s, o, src = synth()
-    _pick(s, "HAR-J", 1).update({"статус": "таргет достигнут", "простая версия": "S1"})
+    _pick(s, "HAR-J", 1).update({"статус": "таргет достигнут", "простая версия": "S1", "статус проверки": OK_CHECK})
     lines, och, probs = _asm(t, s, o, src)
-    doc = render.document(lines, och, "01.01.2026 00:00")
-    want = "| HAR-J | h=1 | 0,524 (full D1) | 0,524 (совпало с печатью) | — | 0,420 | 0,418 | 0,480 | 0,421 (S1, параметров 20) | — | таргет достигнут |"
+    doc = render.document(lines, och, "01.01.2026 00:00", {"HAR-J": "T.x (pid 1, h=5)"}, "Не привязанные к модели: z")
+    want = f"| HAR-J | h=1 | 0,524 (full D1) | 0,524 (совпало с печатью) | — | 0,420 | 0,418 | ждёт Р3-КАЛ | 0,421 (S1, параметров 20) | 0,480 | {OK_CHECK} | таргет достигнут |"
+    harc = next((x for x in lines if x.model == data.HARC), None)
+    if harc is None or harc.cur_key != data.HARC_KEY or next(x for x in lines if x.model == "HAR-J" and x.h == 5).cur_key != "t1_final":
+        bad.append("HAR-C — отдельная строка с рядом цикла 3; HAR-J h=5 — FINAL (t1_final), не HAR-C")
+    if lines.index(harc) != 12 or "| HAR-C (модификация HAR-J) | h=5 | — | — |" not in doc or "ждёт Р3-HARC |" not in doc:
+        bad.append("строка HAR-C: сразу после HAR-J h=22, без печатного числа")
+    if "⟦T.x (pid 1, h=5)⟧" not in doc or "⟦журнал не создан⟧" in doc or "Не привязанные к модели: z" not in doc:
+        bad.append("активные расчёты из журнала не выведены")
+    if "⟦журнал не создан⟧" not in render.document(lines, och, "t"):
+        bad.append("без журнала должно быть «журнал не создан»")
+    if render.normalize(doc) != render.normalize(render.document(lines, och, "t", {"HAR-J": "другое", "GRU": "q"}, "")):
+        bad.append("--check сравнивает снимок активных расчётов")
     if probs:
         bad.append(f"честные данные дали отказ: {probs}")
     if want not in doc.split("\n"):
         bad.append("известный ответ: строка HAR-J h=1 не совпала")
     f, m = render.fmt, src["m17"]
     hyb = f(src["printed"][("3.7", "Гибридная", "H=1")])
-    if f"| Гибрид | h=1 | {hyb} (full D1) | {hyb} (совпало с печатью) | — | — | — | 0,480 | — | — | ожидает запуска |" not in doc.split("\n"):
+    if f"| Гибрид | h=1 | {hyb} (full D1) | {hyb} (совпало с печатью) | — | — | — | ждёт Р3-КАЛ | — | 0,480 | — | ожидает запуска |" not in doc.split("\n"):
         bad.append("известный ответ: у гибрида без full в текущем результате должен быть «—»")
     gjr = next(x for x in doc.split("\n") if x.startswith("| GJR-GARCH | h=1 |"))
     pr = f(src["printed"][("3.6", "GJR-GARCH", "H=1")])
-    want_g = f"| {pr} (тест 2019) | {pr} (совпало с печатью) | {f(m[('gjrz', 1, 'y2019')].m17)} | {f(m[('gjrz', 1, 'full')].m17)} | {f(m[('gjrz', 1, 'full')].d1)} | — |"
+    want_g = f"| {pr} (тест 2019) | {pr} (совпало с печатью) | {f(m[('gjrz', 1, 'y2019')].m17)} | {f(m[('gjrz', 1, 'full')].m17)} | {f(m[('gjrz', 1, 'full')].d1)} | ждёт Р3-КАЛ | — |"
     if want_g not in gjr:
         bad.append(f"известный ответ: GJR — печать и воспроизведение тест 2019, текущий тест 2019 и full отдельными столбцами: {gjr}")
     if data.STATUSES != WORDS:
@@ -109,8 +124,15 @@ def _mutants() -> list:
         ("нет строки TSELI", lambda r: r[0].remove(_pick(r[0], "GRU", 22)), "TSELI: нет строки GRU h=22"),
         ("нет строки STATUSY", lambda r: r[1].remove(_pick(r[1], "Гибрид", 1)), "STATUSY: нет строки Гибрид h=1"),
         ("нет модели в OCHERED", lambda r: r[2].remove(_pick(r[2], "LSTM")), "OCHERED: нет строки LSTM"),
-        ("таргет при М17 > цели", lambda r: (_pick(r[1], "HAR-J", 1).update({"статус": "таргет достигнут"}),
+        ("таргет при М17 > цели", lambda r: (_pick(r[1], "HAR-J", 1).update({"статус": "таргет достигнут", "статус проверки": OK_CHECK}),
                                              _pick(r[0], "HAR-J", 1).update({"цель Ж-312": "0.400"})), "> цели"),
+        ("таргет без независимой проверки", lambda r: _pick(r[1], "HAR-J", 1).update({"статус": "таргет достигнут"}), "без независимой проверки"),
+        ("таргет при проверке «ждёт»", lambda r: _pick(r[1], "HAR-J", 1).update({"статус": "таргет достигнут", "статус проверки": "воспроизведено; ждёт проверки"}),
+         "без независимой проверки"),
+        ("суффикс вне двух", lambda r: status(r, "результат получен, скоро"), "вне восьми слов"),
+        ("суффикс к другому слову", lambda r: status(r, "проводится проверка, ждёт проверки"), "вне восьми слов"),
+        ("нет строки HAR-C", lambda r: (r[0].remove(_pick(r[0], data.HARC)), r[1].remove(_pick(r[1], data.HARC))), "нет строки HAR-C"),
+        ("HAR-C на другом h", lambda r: _pick(r[0], data.HARC).update({"h": "22"}), "неизвестная модель или h"),
         ("таргет без цели", lambda r: _pick(r[1], "GJR-GARCH", 1).update({"статус": "таргет достигнут"}), "без цели"),
         ("нет печатного числа в TAB_CELLS", lambda r: r[3]["printed"].pop(("3.7", "XGBoost", "H=5")), "нет печатного числа"),
         ("неверное окно диссертации", lambda r: _pick(r[0], "GJR-GARCH", 1).update({"окно диссертации": "full D1"}), "окно"),
@@ -142,7 +164,7 @@ def run() -> int:
         if not any(needle in p for p in probs):
             bad.append(f"мутант «{name}» не пойман (ждали «{needle}», получили {probs})")
     t, s, o, src = copy.deepcopy(base)
-    _pick(s, "HAR-J", 1)["статус"] = "таргет достигнут"
+    _pick(s, "HAR-J", 1).update({"статус": "таргет достигнут", "статус проверки": OK_CHECK})
     _pick(t, "HAR-J", 1)["цель Ж-312"] = "0.4204"  # М17 ровно равна цели — достигнуто, не отказ
     if _asm(t, s, o, src)[2]:
         bad.append("М17 = цели принято за отказ (отказ только при М17 > цели)")

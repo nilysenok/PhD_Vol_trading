@@ -14,14 +14,19 @@ STATUSES = (
     "ожидает запуска", "выполняется расчёт", "результат получен", "проводится проверка",
     "таргет достигнут", "проводится упрощение", "горизонт завершён", "модель завершена",
 )
+SUFFIXES = ("ждёт проверки", "ждёт Р3-HARC")  # к слову «результат получен» через запятую (толкование (29)): «результат получен, ждёт проверки»
+VERIFIED = "воспроизведено"  # «таргет достигнут» (толкование (29)) — только если «статус проверки» содержит это слово (и «с замечаниями» его не отменяет)
+HARC = "HAR-C (модификация HAR-J)"  # отдельная строка h = 5 (толкование (25)): статус HAR-J она не меняет
+HARC_KEY = "T1-C3-HARC-F"
+CALIB = "ждёт Р3-КАЛ"  # столбец «с калибровкой» (Ж-313 п. 14), пока нет KAL/KAL_FULL.csv
 NEED_RESULT = STATUSES[2:]  # статус «есть результат» без текущего ряда в M17_ALL — отказ
 FINISHED = ("горизонт завершён", "модель завершена")  # требуют файла заморозки (`*FREEZE*`) в «ссылке на доказательство»
 STREAMS = ("вычислительный", "исследовательский")
 DASH = "—"
 # ряд M17_ALL.csv — «текущий результат» модели (full и тест 2019, М17 и D1); лучший принятый ряд цикла 3 по ячейкам (модель, h):
-# LightGBM h = 22 — F3 (Р2-B п. 7); HAR-J h = 5 — HAR-C (контроль — толкование (22)); XGBoost h = 1 — ансамбль зёрен (Р2-B2 п. 2)
-CURRENT = {"GJR-GARCH": "gjrz", "LSTM": "lstm", "GRU": "gru", "HAR-J": "t1_final", "XGBoost": "t2", "LightGBM": "t3", "Гибрид": "t4_f"}
-CURRENT_H = {("LightGBM", 22): "T3c3.F3", ("HAR-J", 5): "T1-C3-HARC-F", ("XGBoost", 1): "T2-C3-ENS.full"}
+# LightGBM h = 22 — F3 (Р2-B п. 7); XGBoost h = 1 — ансамбль зёрен (Р2-B2 п. 2); HAR-J h = 5 — FINAL (HAR-C — отдельная строка, толкование (25))
+CURRENT = {"GJR-GARCH": "gjrz", "LSTM": "lstm", "GRU": "gru", "HAR-J": "t1_final", "XGBoost": "t2", "LightGBM": "t3", "Гибрид": "t4_f", HARC: HARC_KEY}
+CURRENT_H = {("LightGBM", 22): "T3c3.F3", ("XGBoost", 1): "T2-C3-ENS.full"}
 TEST19 = ("GJR-GARCH", "LSTM", "GRU")  # окно диссертации — тест 2019: «текущий, тест 2019» рядом с full (толкование (20))
 # печатное число диссертации — ячейка TAB/TAB_CELLS.csv (таблица, строка); воспроизведение — ряд M17_ALL.csv (D1, 3 знака): подпись окна, ряд, окно
 PRINT_CELL = {"GJR-GARCH": ("3.6", "GJR-GARCH"), "LSTM": ("3.6", "LSTM"), "GRU": ("3.6", "GRU"),
@@ -129,7 +134,7 @@ def _index_mh(rows: list, name: str, probs: list) -> dict:
             probs.append(f"{name}: неверное число полей в строке {list(r.values())[:2]}")
             continue
         m, hs = r["модель"], r["h"]
-        if m not in MODELS or not hs.isdigit() or int(hs) not in HS:
+        if m not in MODELS + (HARC,) or not hs.isdigit() or int(hs) not in HS or (m == HARC and hs != "5"):
             probs.append(f"{name}: неизвестная модель или h: {m} / {hs}")
         elif (m, int(hs)) in idx:
             probs.append(f"{name}: повторная строка {m} h={hs}")
@@ -137,6 +142,8 @@ def _index_mh(rows: list, name: str, probs: list) -> dict:
             idx[(m, int(hs))] = r
     for m in MODELS:
         probs += [f"{name}: нет строки {m} h={h}" for h in HS if (m, h) not in idx]
+    if (HARC, 5) not in idx:
+        probs.append(f"{name}: нет строки {HARC} h=5")
     return idx
 
 
@@ -179,9 +186,10 @@ def _printed(m: str, h: int, t: dict, m17: dict, printed: dict, probs: list) -> 
 
 
 def _checks(m: str, h: int, s: dict, target, cur, exists: Callable, probs: list) -> None:
-    where, status = f"{m} h={h}", s["статус"]
-    if status not in STATUSES:
-        probs.append(f"{where}: статус «{status}» вне восьми слов блока")
+    where, full = f"{m} h={h}", s["статус"]
+    status, _, suffix = full.partition(", ")
+    if status not in STATUSES or (suffix and (status != "результат получен" or suffix not in SUFFIXES)):
+        probs.append(f"{where}: статус «{full}» вне восьми слов блока (допустимы «результат получен, {'» и «результат получен, '.join(SUFFIXES)}»)")
     if status in NEED_RESULT and cur is None:
         probs.append(f"{where}: статус «{status}» без текущего результата М17 full")
     if status == "таргет достигнут":
@@ -189,6 +197,8 @@ def _checks(m: str, h: int, s: dict, target, cur, exists: Callable, probs: list)
             probs.append(f"{where}: «таргет достигнут» без цели или без М17")
         elif cur.m17 > target:
             probs.append(f"{where}: «таргет достигнут», но М17 {cur.m17:.4f} > цели {target}")
+        if VERIFIED not in s["статус проверки"] or "ждёт" in s["статус проверки"]:
+            probs.append(f"{where}: «таргет достигнут» без независимой проверки «{VERIFIED}» (толкование (29))")
     ev = evidence_path(s["ссылка на доказательство"])
     if ev != DASH and not exists(ev):
         probs.append(f"{where}: ссылка на доказательство — нет файла {ev}")
@@ -212,7 +222,7 @@ def _simple(m: str, h: int, sid: str, target, m17: dict, utab: dict, probs: list
 
 def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: list) -> Line:
     m17 = src["m17"]
-    diss, label, rep, ok = _printed(m, h, t, m17, src["printed"], probs)
+    diss, label, rep, ok = (math.nan, DASH, None, None) if m == HARC else _printed(m, h, t, m17, src["printed"], probs)
     target = _num(t["цель Ж-312"], f"{m} h={h}: цель", probs, dash=True)
     key = CURRENT_H.get((m, h), CURRENT[m])
     cur = m17.get((key, h, "full"))
@@ -229,5 +239,7 @@ def assemble(tseli: list, statusy: list, ochered: list, src: dict, exists: Calla
     """src: {"m17": read_m17, "printed": read_print, "utab": read_utable}; exists(путь от корня) — есть ли файл (для заморозки и доказательств)."""
     probs: list = []
     ti, si, oi = _index_mh(tseli, "TSELI", probs), _index_mh(statusy, "STATUSY", probs), _ochered(ochered, probs)
-    lines = [_line(m, h, ti[(m, h)], si[(m, h)], src, exists, probs) for m in MODELS for h in HS if (m, h) in ti and (m, h) in si]
+    order = [(m, h) for m in MODELS for h in HS]
+    order.insert(order.index(("HAR-J", 22)) + 1, (HARC, 5))  # HAR-C — сразу после строк HAR-J
+    lines = [_line(m, h, ti[(m, h)], si[(m, h)], src, exists, probs) for m, h in order if (m, h) in ti and (m, h) in si]
     return lines, oi, probs

@@ -1,0 +1,48 @@
+{
+ "5": {
+  "accepted": true,
+  "failed": [],
+  "delta": 1.341935161637764,
+  "p1": 0.0018306929566153625,
+  "ctrl_mean": -36.372452435285425,
+  "p_perm": 0.047619047619047616,
+  "old": {
+   "C-HARC-sh": {
+    "accepted": true,
+    "failed": [],
+    "delta": 0.32309093249928145
+   },
+   "C-K6d-sh": {
+    "accepted": false,
+    "failed": [
+     "c6_control"
+    ],
+    "delta": 1.1459863409871374
+   }
+  }
+ },
+ "22": {
+  "accepted": true,
+  "failed": [],
+  "delta": 1.0760874401650744,
+  "p1": 0.007358713407362306,
+  "ctrl_mean": -2.2288988025046645,
+  "p_perm": 0.047619047619047616,
+  "old": {
+   "C-HARC-sh": {
+    "accepted": false,
+    "failed": [
+     "c6_control"
+    ],
+    "delta": 0.8039249883529553
+   },
+   "C-K6d-sh": {
+    "accepted": false,
+    "failed": [
+     "c6_control"
+    ],
+    "delta": 0.5635003366791458
+   }
+  }
+ }
+}

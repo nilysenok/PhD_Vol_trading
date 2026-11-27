@@ -1,0 +1,13 @@
+{
+ "5": {
+  "harc_equals_c3_harc_bitwise": true,
+  "k6x0_equals_b0_bitwise": false,
+  "max_abs_dlnf_k6x0_vs_b0": 0.10014019891783832
+ },
+ "22": {
+  "harc_equals_c3_harc_bitwise": true,
+  "k6x0_equals_b0_bitwise": false,
+  "max_abs_dlnf_k6x0_vs_b0": 0.15596105389807313
+ },
+ "n_c_nonpositive_dev_panel_rows": 1
+}

@@ -11,6 +11,7 @@ GRU,22,тест 2019,—,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.6); docs/zadaniy
 HAR-J,1,full D1,0.480,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
 HAR-J,5,full D1,0.740,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
 HAR-J,22,full D1,0.900,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+HAR-C (модификация HAR-J),5,—,0.740,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7; цель HAR-J h=5); docs/resheniya/tolkovaniya.md (25)
 XGBoost,1,full D1,0.390,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
 XGBoost,5,full D1,0.930,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
 XGBoost,22,full D1,1.100,docs/otchety/gl3v/TAB/TAB_CELLS.csv (3.7); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
