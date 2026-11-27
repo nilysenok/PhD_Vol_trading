@@ -1,128 +1,32 @@
-"""Сводка М17 (Ж-312, лист L0-M17) по всем сохранённым итоговым и печатным рядам: docs/otchety/gl3v/M17/.
+"""Сводка М17 (Ж-312, лист L0-M17 и Р2-B) по всем сохранённым итоговым и печатным рядам: docs/otchety/gl3v/M17/.
 
 CLI: `python3 -m models_v2.gl3v.common.m17_table --write | --check | --check-known`. Любой другой аргумент и запуск без аргумента — отказ (rc 2),
 ничего не пишется. `--check` пересобирает всё из рядов и сверяет с файлами, ничего не пишет. Расчёт — только чтение рядов, без выбора.
 М17 модели — на её собственных ключах (`align` одной модели; T2/T3 — среднее потерь трёх зёрен, как в их отчётах); сравнения пар
-(против HAR-J К0 и против печатного ряда своей модели) — на пересечении ключей пары через `align`.
+(против HAR-J К0 и против печатного ряда своей модели) — на пересечении ключей пары через `align`. Окно dev — строго t⁺ ≤ 31.12.2021 (толкование (18)).
+Перечень рядов — `m17_series.py`; строгий dev, кризис по протоколу, «без выходных» — `m17_extra.py`; семь моделей на общем наборе — `m17_seven.py`.
 """
 from __future__ import annotations
 
 import hashlib
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from . import evalq, m17
+from . import evalq, m17, m17_extra, m17_seven
+from . import m17_series as ms
 from .data import ROOT
 from .m17 import check_known
+from .m17_series import HS, NoSeries, Ser, _saved, series  # noqa: F401 — часть из них нужна соседним модулям (`t3c3.report`, тесты)
 
-R = ROOT / "data/regen/gl3v"
-WF = ROOT / "moex_volatility/results/final/data/predictions_walkforward"
-T19 = ROOT / "moex_volatility/data/predictions/test_2019"
-V2B = ROOT / "moex_volatility/results/garch_10min_v2b"
 OUT = ROOT / "docs/otchety/gl3v/M17"
 FILES = ("M17_ALL.csv", "M17_TICK.csv", "M17_YEAR.csv", "M17.md")
-HS = (1, 5, 22)
-SEEDS = (42, 43, 44)
 D1_OWNER = {1: 0.524, 5: 0.796, 22: 0.961}  # печатный HAR-J full (блок владельца, Таблица 1)
 WINDOWS = {"full": tuple(range(2017, 2026)), "dev": tuple(range(2017, 2022)), "y2019": (2019,), "y2026": (2026,), "test2019": (2019,)}
 BASE_K0 = "t1_k0"
 TOL_EQ = 1e-9  # «равно» в счёте бумаг: |разность QLIKE бумаги| ≤ 1e-9 (K0 и печатный HAR-J различаются шумом ~1e-13)
-
-
-class NoSeries(Exception):
-    """Ряда нет: сообщение — путь или причина."""
-
-
-@dataclass(frozen=True)
-class Ser:
-    key: str
-    label: str
-    fam: str  # HAR / XGB / LGB / HYB / GJR / LSTM / GRU — для целей Ж-312 и подписей
-    wins: tuple
-    load: object  # h -> (list[DataFrame(date, ticker, rv, f)], list[Path])
-    own: str | None = None  # ключ печатного ряда своей модели
-    own_wins: tuple = ()  # окна, где сравнение с печатным рядом осмысленно
-
-
-def _norm(df: pd.DataFrame, rv: str = "rv", f: str = "f") -> pd.DataFrame:
-    d = df.rename(columns={rv: "rv", f: "f"})[["date", "ticker", "rv", "f"]].copy()
-    d["date"] = pd.to_datetime(d["date"])
-    return d[d["date"].dt.year >= 2017].reset_index(drop=True)  # 2016 — прогрев (T1), в D1/М17 не входит
-
-
-def _read(p: Path) -> pd.DataFrame:
-    if not p.exists():
-        raise NoSeries(f"нет файла {p.relative_to(ROOT)}")
-    return pd.read_parquet(p)
-
-
-def _saved(key: str):
-    return lambda h: ([_norm(evalq.from_saved(_read(WF / f"{key}_h{h}_annual.parquet")))], [WF / f"{key}_h{h}_annual.parquet"])
-
-
-def _t19(path: Path, name: str):
-    return lambda h: ([_norm(evalq.from_saved(_read(path / name.format(h=h))))], [path / name.format(h=h)])
-
-
-def _plain(path: str, rv: str, f: str, seeds: bool = False):
-    def load(h):
-        ps = [R / path.format(h=h, s=s) for s in (SEEDS if seeds else (0,))]
-        return [_norm(_read(p), rv, f) for p in ps], ps
-    return load
-
-
-def _t2(h):
-    pre = "T2-FULL.r2" if h == 5 else "T2-FULL"  # h = 5 — спецификация r2 (T2/C1/C1_FULL.md, «## h = 5 (T2-FULL.r2)»)
-    return _plain(f"T2/{pre}_h{{h}}_s{{s}}.parquet", "y", "F", True)(h)
-
-
-def _gjrnow(h):
-    (g,), pg = _plain("M7/M7-GJR-full_h{h}.parquet", "y", "f")(h)
-    pn = R / "M7/M7-GJRNOW-full.parquet"
-    now = _read(pn).rename(columns={"f": "f_now"})
-    now["date"] = pd.to_datetime(now["date"])
-    d = g[["date", "ticker", "rv"]].merge(now[["date", "ticker", "f_now"]], on=["date", "ticker"], how="left").rename(columns={"f_now": "f"})
-    return [d], pg + [pn]
-
-
-def _t4(h):
-    return _plain("T4/T4.F.h{h}.parquet", "rv", "f")(h)
-
-
-def _m7(k: str):
-    return _plain(f"M7/M7-{k.upper()}-full_h{{h}}.parquet", "y", "f")
-
-
-def series() -> list:
-    wf = ("full", "dev", "y2019", "y2026")
-    allw = wf
-    s = [Ser("har_pr", "HAR-J печатный (диссертация)", "HAR", wf, _saved("har")),
-         Ser("xgb_pr", "XGBoost печатный (диссертация)", "XGB", wf, _saved("xgboost")),
-         Ser("lgb_pr", "LightGBM печатный (диссертация)", "LGB", wf, _saved("lightgbm")),
-         Ser("hyb_pr", "Гибрид V1 печатный (диссертация)", "HYB", wf, _saved("hybrid_adaptive")),
-         Ser("t1_k0", "HAR-J К0 (T1, воспроизведение)", "HAR", wf, _plain("T1/T1-FULL-K0_h{h}.parquet", "y", "f"), "har_pr", allw),
-         Ser("t1_final", "HAR-J FINAL (T1)", "HAR", wf, _plain("T1/T1-FULL-FINAL_h{h}.parquet", "y", "f"), "har_pr", allw),
-         Ser("t1_k3c", "HAR-J К3c (T1, диагностика)", "HAR", wf, _plain("T1/T1-FULL-K3c_h{h}.parquet", "y", "f"), "har_pr", allw),
-         Ser("t2", "XGBoost T2 FULL (3 зерна)", "XGB", wf, _t2, "xgb_pr", allw),
-         Ser("t3", "LightGBM T3 FULL (3 зерна)", "LGB", wf, _plain("T3/T3-FULL.h{h}.s{s}.parquet", "rv", "f", True), "lgb_pr", allw),
-         Ser("t4_f", "Гибрид T4 C1 F (dev, шкала О)", "HYB", ("full", "dev", "y2019", "y2026"), _t4, "hyb_pr", ("dev", "y2019")),
-         Ser("gjr", "GJR-GARCH многошаговый (M7)", "GJR", wf, _m7("gjr"), "gjr_t19", ("y2019",)),
-         Ser("gjr_now", "GJR σ² дня t (M7, к1)", "GJR", wf, _gjrnow, "gjr_t19", ("y2019",)),
-         Ser("lstm", "LSTM (M7)", "LSTM", wf, _m7("lstm"), "lstm_t19", ("y2019",)),
-         Ser("gru", "GRU (M7)", "GRU", wf, _m7("gru"), "gru_t19", ("y2019",))]
-    t = ("test2019",)
-    s += [Ser("har_t19", "HAR-J печатный, тест 2019", "HAR", t, _t19(T19, "har_h{h}.parquet")),
-          Ser("xgb_t19", "XGBoost печатный, тест 2019", "XGB", t, _t19(T19, "xgboost_h{h}.parquet")),
-          Ser("lgb_t19", "LightGBM печатный, тест 2019", "LGB", t, _t19(T19, "lightgbm_h{h}.parquet")),
-          Ser("hyb_t19", "Гибрид печатный, тест 2019", "HYB", t, _t19(T19, "hybrid_h{h}.parquet")),
-          Ser("gjr_t19", "GJR v2b печатный, тест 2019", "GJR", t, _t19(V2B, "garch_10min_v2b_h{h}.parquet")),
-          Ser("lstm_t19", "LSTM печатный, тест 2019", "LSTM", t, _t19(T19, "lstm_h{h}.parquet")),
-          Ser("gru_t19", "GRU печатный, тест 2019", "GRU", t, _t19(T19, "gru_h{h}.parquet"))]
-    return s
 
 
 def _own_L(frames: list) -> pd.DataFrame:
@@ -187,13 +91,13 @@ def _row(s: Ser, h: int, w: str, L, err, pairs: dict) -> dict:
     row |= {"loto_min": r["loto"]["min"], "loto_min_ticker": r["loto"]["min_ticker"], "loto_max": r["loto"]["max"],
             "loto_max_ticker": r["loto"]["max_ticker"], "loto_range": r["loto"]["range"]}
     row |= {f"crisis_{k}": v for k, v in r["crisis"].items()}
-    return row
+    return row | m17_extra.extra_cols(L, years)
 
 
 def _frames(ser: list) -> tuple[dict, list]:
     fr, paths = {}, []
     for s in ser:
-        for h in HS:
+        for h in s.hs:
             try:
                 f, p = s.load(h)
                 fr[(s.key, h)] = f
@@ -208,12 +112,27 @@ def _inputs_sha(paths: list) -> str:
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
 
 
+def _pairs_of(s: Ser, h: int, f: list, fr: dict) -> dict:
+    pairs = {}
+    for key in (BASE_K0, s.own):
+        if key is None or key == s.key:
+            continue
+        fb = fr[(key, h)]
+        try:
+            pairs[key] = fb if isinstance(fb, str) else _pair_L(f, fb)
+        except (evalq.KeyMismatch, m17.M17Refusal) as e:
+            pairs[key] = f"нет сравнения: {e}"
+        if isinstance(pairs[key], str) and not pairs[key].startswith("нет"):
+            pairs[key] = f"нет сравнения: {pairs[key]}"
+    return pairs
+
+
 def build() -> dict:
     ser = series()
     fr, paths = _frames(ser)
-    rows, tick, year = [], [], []
+    rows, tick, year, Ls = [], [], [], {}
     for s in ser:
-        for h in HS:
+        for h in s.hs:
             f = fr[(s.key, h)]
             L, err = None, None
             if isinstance(f, str):
@@ -223,23 +142,18 @@ def build() -> dict:
                     L = _own_L(f)
                 except evalq.KeyMismatch as e:
                     err = f"align: {e}"
-            pairs = {}
+            pairs = _pairs_of(s, h, f, fr) if L is not None else {}
             if L is not None:
-                for key in (BASE_K0, s.own):
-                    if key is None or key == s.key:
-                        continue
-                    fb = fr[(key, h)]
-                    try:
-                        pairs[key] = fb if isinstance(fb, str) else _pair_L(f, fb)
-                    except (evalq.KeyMismatch, m17.M17Refusal) as e:
-                        pairs[key] = f"нет сравнения: {e}"
-                    if isinstance(pairs[key], str) and not pairs[key].startswith("нет"):
-                        pairs[key] = f"нет сравнения: {pairs[key]}"
+                Ls[(s.key, h)] = L
             for w in s.wins:
-                rows.append(_row(s, h, w, L, err, pairs))
-                if L is not None and rows[-1]["status"] == "ок":
-                    T = m17.per_ticker(L, ["a"], WINDOWS[w])
-                    n = L[L["year"].isin(WINDOWS[w])].groupby("ticker").size()
+                Lw, pw = L, pairs
+                if w == "dev" and L is not None:  # строгий dev: t⁺ ≤ 31.12.2021 (толкование (18)); по годам даты прогноза — таблица M17_YEAR
+                    Lw = m17_extra.strict(L, h)
+                    pw = {k: v if isinstance(v, str) else m17_extra.strict(v, h) for k, v in pairs.items()}
+                rows.append(_row(s, h, w, Lw, err, pw))
+                if Lw is not None and rows[-1]["status"] == "ок":
+                    T = m17.per_ticker(Lw, ["a"], WINDOWS[w])
+                    n = Lw[Lw["year"].isin(WINDOWS[w])].groupby("ticker").size()
                     tick += [{"model": s.key, "h": h, "window": w, "ticker": t, "n_rows": int(n[t]), "qlike": float(T.loc[t, "a"])} for t in T.index]
             if L is not None and s.wins[0] != "test2019":
                 yr, ny = m17.m17_by_year(L, ["a"], sorted(L["year"].unique()))
@@ -248,7 +162,7 @@ def build() -> dict:
                 year += [{"model": s.key, "h": h, "year": int(y), "n_rows": int(cnt[y]), "n_tickers": int(ny[y]), "M17": float(yr.loc[y, "a"]),
                           "pooled_year": float(pooled[y])} for y in yr.index]
     return {"all": pd.DataFrame(rows), "tick": pd.DataFrame(tick), "year": pd.DataFrame(year), "inputs_sha": _inputs_sha(paths),
-            "n_inputs": len(set(paths)), "series": ser, "frames": fr}
+            "n_inputs": len(set(paths)), "series": ser, "frames": fr, "L": Ls}
 
 
 def selfchecks(res: dict) -> list:
@@ -269,7 +183,8 @@ def selfchecks(res: dict) -> list:
 
 
 TARGET = {"HAR": (0.480, 0.740, 0.900), "XGB": (0.390, 0.930, 1.100), "LGB": (0.370, 0.800, 0.850), "HYB": (0.300, 0.600, 0.700)}  # Ж-312, разд. 1
-GROUPS = (("full", "full 2017–2025 (исследовательский результат, не подтверждение)", ("full",)), ("dev", "dev 2017–2021 (для выбора)", ("dev",)),
+GROUPS = (("full", "full 2017–2025 (исследовательский результат, не подтверждение)", ("full",)),
+          ("dev", "dev 2017–2021, строго t⁺ ≤ 31.12.2021 (для выбора)", ("dev",)),
           ("2019", "2019 (тест 2019 «как в первоначальной постановке» и 2019-й год walk-forward)", ("y2019", "test2019")), ("y2026", "2026 отдельно (неполный год)", ("y2026",)))
 
 
@@ -321,7 +236,7 @@ def _robust_tables(res: dict, wins: tuple) -> list:
     out = []
     for h in HS:
         out += [f"**h = {h}**", "", "| ряд | окно | М17 | медиана | мин. (бумага) | макс. (бумага) | std | против К0: улучш./ухудш./равно | против печатного своей модели | "
-                "LOTO: мин–макс (размах) | без 2020 | без 2022 | только 2020 | только 2022 |", "|" + "---|" * 14]
+                "LOTO: мин–макс (размах) | без 2020 | без всего 2022 (доп.) | только 2020 | только весь 2022 (доп.) |", "|" + "---|" * 14]
         for s, w, r in _rows(res, h, wins):
             if r["status"] != "ок":
                 continue
@@ -332,23 +247,48 @@ def _robust_tables(res: dict, wins: tuple) -> list:
     return out
 
 
+def _extra_tables(res: dict, wins: tuple) -> list:
+    """Срезы по протоколу (окно 24.02–24.03.2022) и строка «без сессий выходного дня» (справочно, толкование (8))."""
+    out = []
+    for h in HS:
+        rows = [(s.label, w, r) for s, w, r in _rows(res, h, wins) if r["status"] == "ок"]
+        out += [f"**h = {h}**, кризис по протоколу и без выходных", ""] + m17_extra.extra_table(rows)
+    return out
+
+
+def _n_rows(A, key: str, h: int, w: str):
+    r = A[(A.model == key) & (A.h == h) & (A.window == w) & (A.status == "ок")]
+    return int(r["n_rows"].iloc[0]) if len(r) else None
+
+
+def _keys_note(A) -> str:
+    """Число строк рядов — из M17_ALL, не из текста: full по h и печатные ряды теста 2019 (для LSTM, GRU и основного GJR)."""
+    full = "; ".join(f"h = {h}: " + ", ".join(f"{k} {_n_rows(A, k, h, 'full')}" for k in ("har_pr", "lstm", "gru", "gjrz")) for h in HS)
+    t19 = ", ".join(f"{k} {_n_rows(A, k, 1, 'test2019')}" for k in ("har_t19", "lstm_t19", "gru_t19"))
+    return (f"Число строк full — {full}. Печатные ряды теста 2019 (h = 1) — {t19}. Наборы ключей у моделей могут различаться: какие ключи выпадают — разд. 6, "
+            "там же сравнение на общем наборе.")
+
+
 def render_md(res: dict) -> str:  # xtask: длинная — линейная сборка текста отчёта из таблиц
     A = res["all"]
-    code = hashlib.sha256((Path(__file__).read_text(encoding="utf-8") + Path(m17.__file__).read_text(encoding="utf-8")).encode()).hexdigest()[:12]
+    code = hashlib.sha256("".join(Path(p).read_text(encoding="utf-8") for p in (__file__, m17.__file__, m17_extra.__file__, m17_seven.__file__, ms.__file__)).encode()).hexdigest()[:12]
     d1 = A[(A.model == "har_pr") & (A.window == "full")].sort_values("h")
     conf = " / ".join(f"{_f(v)}" for v in d1["D1"]) + " → " + " / ".join(f"{v:.3f}" for v in d1["D1"])
     m17s = " / ".join(_f(v) for v in d1["M17"])
     absent = A[A["status"].str.startswith("нет ряда")]
     nocmp = A[A["K0_status"].astype(str).str.startswith("нет сравнения") | A["own_status"].astype(str).str.startswith("нет сравнения")]
-    L = ["# М17 — основная агрегация «среднее по 17 инструментам» (Ж-312, лист L0-M17)", "",
-         f"Статус: **исследовательский результат**; full 2017–2025 открыт ранее (Ж-309), здесь только счёт сохранённых рядов, без выбора. Код `m17.py` + `m17_table.py` sha {code}; "
-         f"сводный sha {res['n_inputs']} входных файлов {res['inputs_sha'][:12]}.", "",
+    L = ["# М17 — основная агрегация «среднее по 17 инструментам» (Ж-312, листы L0-M17 и Р2-B)", "",
+         f"Статус: **исследовательский результат**; full 2017–2025 открыт ранее (Ж-309), здесь только счёт сохранённых рядов, без выбора. Код `m17.py` + `m17_table.py` + "
+         f"`m17_series.py` + `m17_extra.py` + `m17_seven.py` sha {code}; сводный sha {res['n_inputs']} входных файлов {res['inputs_sha'][:12]}.", "",
          "**Определения.** QLIKE = r − ln r − 1, r = RV/прогноз (шкала О). **М17** — QLIKE бумаги = среднее дневных потерь бумаги за период окна; М17 = среднее арифметическое "
          "17 таких чисел, веса равные; бумаг не 17 — отказ. **D1** — исходный способ диссертации: среднее годовых pooled QLIKE (внутри года — по всем наблюдениям). **D2** — пул всех "
-         "наблюдений, справочно. М17 и D1 — разные показатели с разными подписями, в одной ячейке и в одном сравнении не смешиваются (Д7). Цели Ж-312 сравниваются только с М17.", "",
+         "наблюдений, справочно. М17 и D1 — разные показатели с разными подписями, в одной ячейке и в одном сравнении не смешиваются (Д7). Цели Ж-312 сравниваются только с М17. "
+         "**Окно dev** — строго t⁺ ≤ 31.12.2021 (ключи пар dev-панели; строки 2021 года с целью 2022 года не входят). **Кризис** (протокол, толкование (19)) — весь 2020 год и окно "
+         "24.02–24.03.2022; весь 2022 год — дополнительный срез. **Без сессий выходного дня** (толкование (8)) — только строка устойчивости: строки с датой прогноза в субботу и "
+         "воскресенье исключены; основная оценка их оставляет.", "",
          "**Ключи.** М17 каждой модели — на её собственных ключах (дата, бумага; строки с RV ≤ 0 исключены, 2016 — прогрев — не входит); T2 и T3 — среднее потерь трёх зёрен "
-         "(42, 43, 44), как в их отчётах. Сравнения пар (против HAR-J К0 = `T1-FULL-K0`; против печатного ряда своей модели) — только на общем наборе ключей пары через `evalq.align`; "
-         "в сравнении «М17 … против …» указаны М17 обеих сторон на этих общих ключах. Ряды LSTM/GRU начинаются с 23-го дня 2017 года (без первых 22 дней) — их М17 на своих ключах. "
+         "(42, 43, 44), как в их отчётах; `T3c3.F3` — геометрическое среднее зёрен, один файл. Сравнения пар (против HAR-J К0 = `T1-FULL-K0`; против печатного ряда своей модели) — только на "
+         "общем наборе ключей пары через `evalq.align`; в сравнении «М17 … против …» указаны М17 обеих сторон на этих общих ключах. " + _keys_note(A) + " "
          "Против печатного ряда своей модели: для T1 — печатный HAR-J, T2 — XGBoost, T3 — LightGBM, T4 — Гибрид V1 (walk-forward диссертации); для GJR, LSTM, GRU печатный ряд есть "
          "только для теста 2019 (`test_2019`, GJR — `garch_10min_v2b`), поэтому сравнение — только в окне «2019 walk-forward» (общие ключи с рядом теста 2019).", "",
          "## 1. Подтверждение исходного способа",
@@ -362,12 +302,16 @@ def render_md(res: dict) -> str:  # xtask: длинная — линейная �
         L += [f"## 4.{[g[0] for g in GROUPS].index(key) + 1}. Устойчивость — {title}", "",
               f"Улучш./ухудш./равно — число бумаг, где QLIKE бумаги модели ниже / выше / равен базе (знак разности QLIKE бумаги; равенство отдельно: |разность| ≤ {TOL_EQ:g}, "
               "иначе шум float ~1e-13 между идентичными рядами (К0 и печатный HAR-J) даёт ложные «лучше/хуже»). В однолетних окнах D1 = D2 по определению.", ""]
-        L += _robust_tables(res, wins)
+        L += _robust_tables(res, wins) + _extra_tables(res, wins)
     L += ["## 5. Нет ряда и нет сравнения", "", f"Строк «нет ряда»: {len(absent)}; строк «нет сравнения»: {len(nocmp)}.", ""]
     L += [f"- {r['label']}, h={r['h']}, {r['window']}: {r['status']}" for _, r in absent.iterrows()]
     L += [f"- {r['label']}, h={r['h']}, {r['window']}: К0 — {r.get('K0_status')}; печатный — {r.get('own_status')}" for _, r in nocmp.iterrows()]
     L += ["", "Известные дефекты печатных рядов: LightGBM печатный h = 5 — А1 §1.1 (в сохранённом ряду нет исправленных прогнозов: D1 1,629 вместо печатных 0,821); "
-          "Гибрид V1 печатный h = 5 и h = 1 расходятся с печатью по А1 §1.1–1.2. T4 — только dev (full-ряда гибрида T4 нет); шкала С (`*.C.*`) в сводку не входит.", ""]
+          "Гибрид V1 печатный h = 5 и h = 1 расходятся с печатью по А1 §1.1–1.2. T4 — только dev (full-ряда гибрида T4 нет); шкала С (`*.C.*`) в сводку не входит. "
+          "Ряды цикла 3 в сводке: HAR-C h = 5 (`T1-C3-HARC-F`, full; `T1-C3-HARC`, dev), ансамбль зёрен XGBoost h = 1 (`T2-C3-ENS.full`, full; `T2-C3-ENS`, dev), "
+          "LightGBM h = 22 (`T3c3.F3`). Full этих рядов — просмотр, потолок (не независимое подтверждение).", "",
+          "## 6. Семь моделей на общем наборе ключей (тест 2019 и full, М17)", ""]
+    L += m17_seven.seven_lines(res)
     return "\n".join(L)
 
 

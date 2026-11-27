@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import io
 
 import pandas as pd
 
@@ -49,10 +50,12 @@ def run(id: str, cfg: dict, h: int, scope: str = "dev", role: str = "select") ->
     if path.exists() and kp.exists() and kp.read_text() == k:
         return pd.read_parquet(path)
     fr = c2_engine.forecast(cfg, h, scope)
-    if path.exists():  # код изменён после записи (код_sha другой): ряд принимается, только если новый код даёт его побайтно; иначе — новый id
-        old = pd.read_parquet(path)
-        if not old.equals(fr):
+    if path.exists():  # ключ устарел (код или данные другие): ряд принимается, только если новый расчёт даёт его побайтно; иначе — новый id
+        old, buf = pd.read_parquet(path), io.BytesIO()
+        fr.to_parquet(buf)
+        if not pd.read_parquet(buf).equals(old):
             raise RuntimeError(f"{path.name}: ряд записан другим кодом и не воспроизводится — прежние ряды не перезаписываются (новый id)")
+        kp.write_text(k)  # воспроизведён побайтно под новым ключом: ряд не тронут, ключ обновлён (как t1/runner.py)
         return old
     fr.to_parquet(path)
     kp.write_text(k)

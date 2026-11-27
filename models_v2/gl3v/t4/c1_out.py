@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -25,13 +26,24 @@ STAGES_ALL = [s for s in STAGES_C if s != "V1c"] + ["V1c"]
 V7_ID = "T4.V7"
 
 
+REV2 = ".r2"  # ревизия шкалы С без сессий выходного дня (Р2-T4F2): id `T4.<ступень>.C.r2`; шкала О ревизий не имеет
+REV = ""  # активная ревизия процесса: "" — прежний цикл 1, REV2 — пересчёт шкалы С (`use_r2()`, только CLI `c1_run *-r2`)
+
+
+def use_r2() -> None:
+    global REV
+    REV = REV2
+
+
 def sid(name: str, scale: str, branch: str = "fail") -> str:
-    """Имя ступени с суффиксом шкалы: при ветке «ворота провалены» шкала С — `.C`."""
-    return f"T4.{name}" + (".C" if scale == "C" and branch == "fail" else "")
+    """Имя ступени с суффиксом шкалы: при ветке «ворота провалены» шкала С — `.C` (+ суффикс активной ревизии)."""
+    return f"T4.{name}" + (".C" + REV if scale == "C" and branch == "fail" else "")
 
 
 def scales(branch: str) -> list:
     """Ветка ворот П-1: fail — шкала О (P, L) + шкала С (все ступени); pass — шкала О (все ступени)."""
+    if REV:  # ревизия r2 пересчитывает только шкалу С; шкала О остаётся прежней
+        return [("C", STAGES_C)]
     return [("O", STAGES_O), ("C", STAGES_C)] if branch == "fail" else [("O", STAGES_C)]
 
 
@@ -49,7 +61,7 @@ def code_sha() -> str:
 
 
 def abl_id(stage: str, scale: str, branch: str = "fail") -> str:
-    return f"T4.Fabl-{stage}" + (".C" if scale == "C" and branch == "fail" else "")
+    return f"T4.Fabl-{stage}" + (".C" + REV if scale == "C" and branch == "fail" else "")
 
 
 def register_abl(chain: list, h: int, scale: str, branch: str) -> list:
@@ -58,7 +70,7 @@ def register_abl(chain: list, h: int, scale: str, branch: str) -> list:
     for nm in chain[:6]:
         i = abl_id(nm, scale, branch)
         spec = {"id": i, "h": h, "dropped": nm, "chain": chain, "card": card_sha()[:8]}
-        reestr.register(i, "T4", "C1", "dev", code_sha(), params_sha(spec), note=f"role=abl;card={card_sha()[:8]};scale={scale}", h=h)
+        reestr.register(i, "T4", "C1", "dev", code_sha(), params_sha(spec), note=f"role=abl;card={card_sha()[:8]};scale={scale}" + _rev_note(), h=h)
         ids.append((nm, i))
     return ids
 
@@ -67,9 +79,14 @@ def params_sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
 
 
+def _rev_note() -> str:
+    return f";rev={REV.lstrip('.')}" if REV else ""
+
+
 def all_ids(branch: str) -> list:
+    """Пары (id, шкала) цикла; при ревизии — только шкала С (V7 в ревизию не входит: он зарезервирован один раз)."""
     out = [(sid(s, sc, branch), sc) for sc, stages in scales(branch) for s in stages]
-    return out + [(V7_ID, "-")]
+    return out if REV else out + [(V7_ID, "-")]
 
 
 def register_all(branch: str) -> int:
@@ -77,7 +94,7 @@ def register_all(branch: str) -> int:
     for i, sc in all_ids(branch):
         for h in H:
             spec = {"id": i, "h": h, "branch": branch, "scale": sc, "rule": "R1", "card": cd}
-            note = f"role={'reserved' if i == V7_ID else 'select'};card={cd};scale={sc}"
+            note = f"role={'reserved' if i == V7_ID else 'select'};card={cd};scale={sc}" + _rev_note()
             reestr.register(i, "T4", "C1", "dev", cs, params_sha(spec), note=note, h=h)
             n += 1
     return n
@@ -85,6 +102,34 @@ def register_all(branch: str) -> int:
 
 def registered_ids() -> set:
     return {(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T4" and r["cycle"] == "C1"}
+
+
+def registered_code_sha(rev: str = "") -> str:
+    """sha кода, записанный в реестре при регистрации пар цикла 1 (т. е. при расчёте), по 16 знаков; несколько разных — через запятую.
+    Отчёт берёт sha отсюда, а не из текущих файлов: правка кода после расчёта не должна менять текст отчёта. rev — только пары ревизии."""
+    s = sorted({r["code_sha"][:16] for r in _regs(rev)})
+    if not s:
+        raise SystemExit("реестр: нет регистраций T4/C1 — sha кода расчёта неизвестен")
+    return ",".join(s)
+
+
+def registered_card_sha(rev: str = "") -> str:
+    """Префикс sha карточки (8 знаков) из примечаний регистраций (`card=<sha8>`), записанных до расчёта."""
+    s = sorted({m.group(1) for r in _regs(rev) if (m := re.search(r"card=([0-9a-f]+)", r.get("note", "")))})
+    if not s:
+        raise SystemExit("реестр: в регистрациях T4/C1 нет card=… — sha карточки расчёта неизвестен")
+    return ",".join(s)
+
+
+def _regs(rev: str = "") -> list:
+    """Регистрации цикла 1; rev = "" — только прежние (id без суффикса ревизии), иначе только id с этим суффиксом."""
+    return [r for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T4" and r["cycle"] == "C1" and r.get("id", "").endswith(REV2) == bool(rev)]
+
+
+def unregistered(pairs) -> list:
+    """Пары (id, h) из `pairs`, которых нет среди зарегистрированных `reg` цикла 1 команды T4."""
+    reg = registered_ids()
+    return [(i, h) for i, h in pairs if (i, str(h)) not in reg]
 
 
 def check_reg(branch: str) -> list:

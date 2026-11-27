@@ -9,7 +9,9 @@
   smoke     прогон h = 1 без записи (только исключения и время)
   run       лестница, V1c, C1, C2, абляции по h и шкалам -> `C1_unit_h<h>_<scale>.pkl`, ряды parquet, результаты в реестр
   scope     максимальные даты панели, t⁺, баров M10 (должны быть < 2022-01-01)
-Отчёт — `c1_rep`.
+Команды с суффиксом `-r2` (`m10-r2`, `register-r2`, `check-reg-r2`, `pit-r2`, `smoke-r2`, `run-r2 [h]`) — ревизия шкалы С без сессий
+выходного дня (Р2-T4F2): только шкала С, id `T4.<ступень>.C.r2`, склад `C1_m10_tables.r2.parquet`, `C1_unit_h<h>_C.r2.pkl`.
+Отчёт — `c1_rep` (прежний цикл) и `c1_r2` (ревизия).
 """
 from __future__ import annotations
 
@@ -96,10 +98,14 @@ def _unit(h: int, scale: str, br: str, m10df) -> dict:
 
 def run(only_h=None) -> None:
     br = branch()
+    if not SMOKE:  # отказ ДО расчёта и записи: незарегистрированная единица не считается (№ 216)
+        miss = O.unregistered([(O.sid(nm, sc, br), h) for sc, stages in O.scales(br) for h in (only_h or D.H) for nm in stages])
+        if miss:
+            raise RuntimeError(f"не зарегистрировано до расчёта (c1_run register): {miss[:5]}{' …' if len(miss) > 5 else ''}")
     m10df = m10()
     for sc, stages in O.scales(br):
         for h in (only_h or D.H):
-            path = O.DATA / f"C1_unit_h{h}_{sc}.pkl"
+            path = O.DATA / f"C1_unit_h{h}_{sc}{O.REV}.pkl"
             if path.exists() and not SMOKE:
                 print("пропуск (есть)", path.name)
                 continue
@@ -147,6 +153,9 @@ def scope() -> None:
 def main(argv: list) -> None:
     global SMOKE
     cmd = argv[0]
+    if cmd.endswith("-r2"):  # ревизия r2 (Р2-T4F2): шкала С без сессий выходного дня; ids `…C.r2`, склад M10 `…r2.parquet`
+        O.use_r2()
+        cmd = cmd[:-3]
     if cmd == "gate":
         gate()
     elif cmd == "channels":
@@ -165,7 +174,7 @@ def main(argv: list) -> None:
         SMOKE = True
         run(only_h=[1])
     elif cmd == "run":
-        run()
+        run(only_h=[int(argv[1])] if len(argv) > 1 else None)  # один горизонт — для параллельного счёта h = 1, 5, 22
     elif cmd == "scope":
         scope()
     else:

@@ -1,0 +1,3 @@
+h,base,Qa,Qb,delta,better_years,worst_pct,ticker_better,p1,ctrl_delta,ctrl_share_pct,ctrl_literal_delta,ctrl_literal_share_pct,c1_size,c2_years,c3_tickers,c4_dm,c5_plateau,c6_control,path,accepted,failed,accepted_literal,failed_literal
+5,B0,0.3915282932859478,0.3968538141584405,1.341935161637764,3,1.07176029266991,14,0.0018306929566153625,0.32309093249928145,24.076493539744895,1.1459863409871374,85.39804110867168,True,True,True,True,True,True,1,True,,False,c6_control
+22,B0,0.529699680973153,0.5354617172594744,1.0760874401650744,3,0.9910824654945749,14,0.007358713407362306,0.8039249883529553,74.7081471585275,0.5635003366791458,52.36566431745579,True,True,True,True,True,False,1,False,c6_control,False,c6_control

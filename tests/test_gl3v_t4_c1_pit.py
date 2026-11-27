@@ -1,5 +1,5 @@
 """T4-T: «будущее не меняет прошлое» для ступеней цикла 1 на синтетическом кадре; «закрыто + 1» (MT4-01), множитель L1 по будущему,
-проверка `c1_pit.run` (VERIFY_C1 З5: конверсию L1 она не проверяет — xfail strict)."""
+проверка `c1_pit.run` (VERIFY_C1 З5: конверсию L1 она не проверяла — исправлено Р2-T4F, метка xfail снята Р2-TST)."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -103,8 +103,6 @@ def test_c1_pit_run_honest_passes_and_catches_closed_plus_one(pit_env, monkeypat
         PIT.run(pit_env)
 
 
-@pytest.mark.xfail(strict=True, reason="VERIFY_C1 З5: c1_pit.run подменяет канал ПОСЛЕ конверсии L1 (make_channels на исходном кадре) — "
-                                       "утечка множителя L1 по всей выборке не ловится")
 def test_c1_pit_run_catches_leak_inside_l1_conversion(pit_env, monkeypatch):
     leaky = mutant("c1_ladder", LEAK_L1, tag="pit_l1_whole_sample")
     leaky.make_frame = lambda h, scale, m10: pit_env

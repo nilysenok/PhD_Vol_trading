@@ -1,0 +1,68 @@
+{
+ "arch": "7.2.0",
+ "calc_sha": "1c3f44a2be789cc5d9e168d2bb296d604a86de940cf20da919b4426ca5b0928c",
+ "card_sha": "b32d8669a0953aff934748b6f5a4fd831dffde70310cf5e2266a730aaddc5b87",
+ "code": {
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+  "models_v2/gl3v/common/m17.py": "cfda125466ffd6d44e67033c8804d1d77cbe2d12142f7ed5dc0637a739c5d85d",
+  "models_v2/gl3v/common/reestr.py": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f",
+  "models_v2/gl3v/common/stats.py": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d",
+  "models_v2/gl3v/m7/gjr.py": "4c32a28846361481d4fdf5a0fe61e0e8fef00697dc125ed7e534f9e1d3640f30",
+  "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/frz.py": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4",
+  "models_v2/gl3v/m7z/gjr_close_diag.py": "174f6044dd39d52644dd44daff6d8b947daa54d70b8be074c946bbe80b957c30",
+  "models_v2/gl3v/m7z/gjr_close_fit.py": "b419707f102fb97be7848e7ea9bb1abe29cf741967f7c790c6619c54c3f7c232",
+  "models_v2/gl3v/m7z/gjr_close_run.py": "e25711e71ddfef07aed7deadc60be6a7c89d0a08444de9f3d262d9b491f749b4",
+  "models_v2/gl3v/m7z/gjr_daily.py": "e9a8dbdea59888d11346af42a77f5f8a08261616cce36850b27f2953d49e992c",
+  "models_v2/gl3v/m7z/gjrd_fit.py": "6889f4e12a4fcacc42b1077a2bea0018725023180d0e1bcab2aa6224003ebeb3",
+  "models_v2/gl3v/m7z/gjrd_run.py": "e16d3174ed1e96f3a786c80b37550b754f77d79763085d1987e6fabde0d78c39",
+  "models_v2/gl3v/m7z/gjrd_tab.py": "07506123505b94cba099ac72f9a41e2adfe149bf7a64bc35616d682671fca2b5"
+ },
+ "code_in_commit": {
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+  "models_v2/gl3v/common/m17.py": "cfda125466ffd6d44e67033c8804d1d77cbe2d12142f7ed5dc0637a739c5d85d",
+  "models_v2/gl3v/common/reestr.py": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f",
+  "models_v2/gl3v/common/stats.py": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d",
+  "models_v2/gl3v/m7/gjr.py": "4c32a28846361481d4fdf5a0fe61e0e8fef00697dc125ed7e534f9e1d3640f30",
+  "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/frz.py": null,
+  "models_v2/gl3v/m7z/gjr_close_diag.py": "174f6044dd39d52644dd44daff6d8b947daa54d70b8be074c946bbe80b957c30",
+  "models_v2/gl3v/m7z/gjr_close_fit.py": "b419707f102fb97be7848e7ea9bb1abe29cf741967f7c790c6619c54c3f7c232",
+  "models_v2/gl3v/m7z/gjr_close_run.py": "e25711e71ddfef07aed7deadc60be6a7c89d0a08444de9f3d262d9b491f749b4",
+  "models_v2/gl3v/m7z/gjr_daily.py": null,
+  "models_v2/gl3v/m7z/gjrd_fit.py": null,
+  "models_v2/gl3v/m7z/gjrd_run.py": null,
+  "models_v2/gl3v/m7z/gjrd_tab.py": null
+ },
+ "code_sha": "f2bfe02566020d86b1ce0f43ddf20ae96a8040c012ccf979212e798740acd4b3",
+ "commit": "83318e8ad831b542dc004220e483e2ea9a376a6f",
+ "ids": [
+  "M7z.GJRD.dev",
+  "M7z.GJRD.full"
+ ],
+ "inputs": {
+  "data/regen/gl3v/M7/M7-GJRZ-dev_h1.parquet": "07a2b40c8131df88a783fe149e4e1e3bacfe117827af61d49fa7eeb358487215",
+  "data/regen/gl3v/M7/M7-GJRZ-dev_h22.parquet": "dbca7da42fd197aa2dd454b1204cfcf586865a269d0efefa93c6083759517f32",
+  "data/regen/gl3v/M7/M7-GJRZ-dev_h5.parquet": "28af23800c4c06dc1aa132d2f7874625dde60753156da822fa151ffb51cea8f6",
+  "data/regen/gl3v/M7/M7-GJRZ-full_h1.parquet": "b92b31e19362f4ba877012317ff85b070595e5d2556713f748dafba16882547d",
+  "data/regen/gl3v/M7/M7-GJRZ-full_h22.parquet": "55dcdc11a78da2a8e72ef56ef073256da8b508b979f3cca0ba5931ec178495c0",
+  "data/regen/gl3v/M7/M7-GJRZ-full_h5.parquet": "1beca33b0b89f1b8724f250978e9aa42159182cd5381e1bbf66085760b39f1f0",
+  "data/regen/gl3v/T1/T1-FULL-K0_h1.parquet": "661935cb7cb1b530049c288b88da8c06df08e89bf900b7560d94aedd2326005d",
+  "data/regen/gl3v/T1/T1-FULL-K0_h22.parquet": "557b267832cd79084147770bb7008b55a17b55b2984f4b1104f52870fa5c6682",
+  "data/regen/gl3v/T1/T1-FULL-K0_h5.parquet": "28070c21ef5ddee1be661257e7a82007a4a444bbb44ba13520c2f6ce490ec8a2"
+ },
+ "numpy": "2.0.2",
+ "series": {
+  "M7-GJRD-dev_h1.parquet": "e4a77a03ddff359b87b3922b61526857f41d8f80d26995daab946fdbcdc76b12",
+  "M7-GJRD-dev_h22.parquet": "41e6b9586cc3f7ad189f29e56013dff7ce7b422ad717242af909c8f83dd1de6c",
+  "M7-GJRD-dev_h5.parquet": "56f1a21839d714f677b03d3bf4dc526bad3afc761ff0f691c9a5ace9356ae9ca",
+  "M7-GJRD-dev_steps.csv": "02b2ead7f26bdfe8b4a39611a6b7081ce2cd2179fe0718288e35ec487e240383",
+  "M7-GJRD-full_h1.parquet": "d7faf7aa6ead4d0b1e6af03352cf9d81fe893c939c90d4c0f90b3d1cde11eee9",
+  "M7-GJRD-full_h22.parquet": "458736a4aeb1df854de6d413480d0fccc05000f609f0b7d397e5a267defcbad9",
+  "M7-GJRD-full_h5.parquet": "f6cf54e38a218adf1f478b385bd950e2f298f4461cf6dc7fa44b1668e0b5f5d0",
+  "M7-GJRD-full_steps.csv": "66ca0a288f6e4d39a9fd046df61531f48d9ba3aa469dc133de36ba2760ebb93a"
+ },
+ "v": "m7z-freeze-2"
+}

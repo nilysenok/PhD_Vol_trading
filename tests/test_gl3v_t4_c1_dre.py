@@ -151,16 +151,44 @@ def test_day_table_seed_depends_on_day_and_ticker_number(bars_dir):
 SAT = pd.Timestamp("2018-04-28")   # суббота, рабочая в 2018
 
 
-def test_working_saturday_session_is_kept_by_code(bars_dir):
-    assert SAT.dayofweek == 5
+SUN = pd.Timestamp("2018-04-29")   # воскресенье
+WEEKEND_OLD = "(K >= MIN_BARS) & (pd.DatetimeIndex(ud).dayofweek < 5)"
+
+
+def _weekend_asserts(M_, bars_dir, wk):
+    """Шкала С (протокол разд. 2, толкование 17): сессия выходного дня выбрасывается; остальные дни не меняются побитно (таблица равна
+    таблице файла без баров этого дня), набор дат — ровно рабочие дни пн–пт."""
+    full, clean = bars_dir / "AAA.parquet", bars_dir / "BBB.parquet"
+    pd.read_parquet(full).pipe(lambda b: b[b["begin"].dt.normalize() != wk]).to_parquet(clean, index=False)
+    a, b = M_.day_table("AAA", 0)[0], M_.day_table("BBB", 0)[0]
+    assert wk not in set(a["date"]), f"сессия выходного дня {wk.date()} осталась на шкале С"
+    assert set(a["date"]) == set(DAYS), "набор дат шкалы С ≠ рабочие дни пн–пт (потерян или добавлен день)"
+    pd.testing.assert_frame_equal(a.drop(columns="ticker"), b.drop(columns="ticker"), check_exact=True)
+
+
+@pytest.mark.parametrize("wk", [SAT, SUN], ids=["saturday_working", "sunday"])
+def test_weekend_session_is_dropped_per_interpretation_17(bars_dir, wk):
+    """Толкование (17): шкала С — без сессий выходного дня, в том числе рабочих суббот (28.04.2018, 20.02.2021). Раньше тест закреплял
+    обратное (поведение кода до Р2-T4F2); перевёрнут Р2-TST2."""
+    assert wk.dayofweek >= 5
+    _write_bars(bars_dir / "AAA.parquet", DAYS, seed=3, saturday=wk)
+    _weekend_asserts(M, bars_dir, wk)
+
+
+@pytest.mark.parametrize("tag,new", [
+    ("saturday_kept", "(K >= MIN_BARS) & (pd.DatetimeIndex(ud).dayofweek < 6)"),   # суббота остаётся
+    ("weekend_kept", "(K >= MIN_BARS)"),                                          # фильтра нет
+    ("friday_dropped", "(K >= MIN_BARS) & (pd.DatetimeIndex(ud).dayofweek < 4)"),  # лишний день выброшен
+])
+def test_weekend_mutants_caught(bars_dir, tag, new):
     _write_bars(bars_dir / "AAA.parquet", DAYS, seed=3, saturday=SAT)
-    t = _table("AAA")
-    assert SAT in set(t["date"]), "поведение кода (66 строк t⁺ — рабочие субботы, VERIFY З3): сессия субботы остаётся"
+    _weekend_asserts(M, bars_dir, SAT)
+    mut = mutant("c1_m10", (WEEKEND_OLD, new), tag="wk_" + tag, bind={"BARS": bars_dir})
+    assert caught(_weekend_asserts, mut, bars_dir, SAT), tag
 
 
-@pytest.mark.xfail(strict=True, reason="VERIFY_C1 З3: карточка (разд. 2.1/13) — «без сессий выходного дня», код `models_v2.daily` оставляет "
-                                       "рабочие субботы 28.04.2018 и 20.02.2021; отступление не названо")
 def test_card_no_weekend_sessions(bars_dir):
+    """Карточка (разд. 2.1/13): «без сессий выходного дня»; VERIFY_C1 З3 закрыт Р2-T4F2 (код фильтрует dayofweek < 5), метка xfail снята."""
     _write_bars(bars_dir / "AAA.parquet", DAYS, seed=3, saturday=SAT)
     assert SAT not in set(_table("AAA")["date"])
 

@@ -1,13 +1,13 @@
 """Р1-C: закрытие LSTM и GRU (Ж-312, толкование (12)) — `docs/otchety/gl3v/M7/NN_CLOSE.md`, `NN_CLOSE_TAB.csv`, `NN_FREEZE.json`.
 
-python3 -W ignore -m models_v2.gl3v.m7z.nn_close --write | --check | --check-known
+python3 -W ignore -m models_v2.gl3v.m7z.nn_close --write | --check | --check-known | --freeze REF
 Любой другой аргумент и запуск без аргумента — отказ (rc 2), ничего не пишется. `--check` пересобирает всё из сохранённых рядов и сверяет
-с файлами, ничего не пишет. Нейросети не обучаются, код `nn.py` и ряды `M7-*` не меняются; расчёт — чтение рядов и кэша.
+с файлами и sha рядов в NN_FREEZE.json, ничего не пишет; красный — только расхождение рядов или чисел (толкование (14)), изменённый код — предупреждение.
+`--freeze REF` пишет NN_FREEZE.json (коммит REF, sha кода и рядов), существующий файл не перезаписывает; перед `--write` заморозка должна существовать (sha кода в шапке отчёта — из неё). Нейросети не обучаются, код `nn.py` и ряды `M7-*` не меняются; расчёт — чтение рядов и кэша.
 """
 from __future__ import annotations
 
 import hashlib
-import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -18,6 +18,7 @@ import pandas as pd
 from models_v2.gl3v.common import data as D
 from models_v2.gl3v.common import evalq, m17
 
+from . import frz
 from . import nn_close_acc as A
 from . import nn_close_tab as T
 from ..m7 import spec
@@ -28,7 +29,7 @@ PRINTED = {("lstm", 1): 0.372, ("lstm", 5): 0.435, ("lstm", 22): 0.485, ("gru", 
 W19, W39, WDEV, WFULL = "2019, общие ключи", "2019, 3 910 строк", "dev 2017–2021", "full 2017–2025"
 WINS = (W19, W39, WDEV, WFULL)
 CODE = [spec.ROOT / "models_v2/gl3v/m7" / f for f in ("nn.py", "run.py", "spec.py")] + \
-       [spec.ROOT / "models_v2/gl3v/m7z" / f for f in ("nn_close.py", "nn_close_tab.py", "nn_close_acc.py", "nn_close_known.py")] + \
+       [spec.ROOT / "models_v2/gl3v/m7z" / f for f in ("nn_close.py", "nn_close_tab.py", "nn_close_acc.py", "nn_close_known.py", "frz.py")] + \
        [spec.ROOT / "models_v2/gl3v/common" / f for f in ("data.py", "evalq.py", "m17.py", "stats.py", "reestr.py")]
 DM_PAIRS = [("k0", "lstm"), ("k0", "gru"), ("k0", "const"), ("k0", "gjrnow"), ("const", "lstm"), ("const", "gru")]
 
@@ -37,8 +38,10 @@ def sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def code_sha() -> str:
-    return hashlib.sha256("".join(sha(p) for p in CODE).encode()).hexdigest()
+def frozen_code_sha() -> str:
+    """sha кода, записанный в заморозке при расчёте (толкование (14)); текущий код в текст отчёта не входит — иначе правка общего кода краснит закрытый отчёт."""
+    fz = frz.load(FREEZE)
+    return fz["code_sha"] if fz else "нет заморозки"
 
 
 def md(df: pd.DataFrame, fmt: str = "{:.4f}") -> str:
@@ -74,7 +77,11 @@ def printed_q(m: str, h: int) -> tuple[float, float]:
 
 def compute() -> dict:
     panels = {sc: D.load(sc) for sc in ("dev", "full")}
-    R = {"L": {}, "met": {}, "rob": {}, "dm": {}, "var": {}, "ev": {}, "print": {}}
+    R = {"L": {}, "met": {}, "rob": {}, "dm": {}, "var": {}, "ev": {}, "print": {}, "irao": {}}
+    ad = T.artefact_dates("IRAO")
+    ir = panels["dev"][(panels["dev"]["ticker"] == "IRAO") & panels["dev"]["date"].isin(ad)]
+    irao = panels["dev"][panels["dev"]["ticker"] == "IRAO"].sort_values("date").reset_index(drop=True)
+    R["art"] = {"dates": [d.date().isoformat() for d in ad], "rv": float(ir["rv"].iloc[0]), "sd": T.feature_sd(irao, 1, 2019)}
     for h in T.HS:
         Ld, Lf = T.build_L("dev", h, panels["dev"]), T.build_L("full", h, panels["full"])
         L19 = Ld[Ld["year"] == 2019].reset_index(drop=True)
@@ -89,6 +96,7 @@ def compute() -> dict:
             Lv = {sc: T.build_L(sc, h, panels[sc], v) for sc in ("dev", "full")}
             sel = {W19: (Lv["dev"], (2019,)), WDEV: (Lv["dev"], T.YEARS["dev"]), WFULL: (Lv["full"], T.YEARS["full"])}
             R["var"][(v, h)] = {w: float(T.metrics(L, ["const"], y)["M17"].iloc[0]) for w, (L, y) in sel.items()}
+            R["irao"][(v, h)] = (T.const_f(irao, h, 2019, v), float(m17.per_ticker(Lv["dev"], ["const"], (2019,)).loc["IRAO", "const"]))   # константа и QLIKE IRAO, тест 2019
         for m in T.NN:
             R["ev"][(m, h)], R["print"][(m, h)] = evidence(m, h), printed_q(m, h)
     c = A.cache_table()
@@ -181,14 +189,35 @@ def s6(R: dict) -> str:
     rows = []
     for h in T.HS:
         for v, lab in (("mean_tr", "константа: среднее RV обучающей части шага (основная, лист)"), ("mean_cl", "вариант: среднее RV закрытых пар t⁺ ≤ 31.12.(Y−1)"),
-                       ("gmean_tr", "вариант: exp(среднее ln RV) обучающей части шага")):
+                       ("gmean_tr", "вариант: exp(среднее ln RV) обучающей части шага"),
+                       ("mean_noart", "ДИАГНОСТИКА Н-2 (не основная): среднее RV обучающей части шага без пар с целью в дату артефакта данных")):
             rows.append([h, lab] + [R["var"][(v, h)][w] for w in (W19, WDEV, WFULL)])
         rows += [[h, T.LABEL[m]] + [R["met"][(w, h)].loc[m, "M17"] for w in (W19, WDEV, WFULL)] for m in ("lstm", "gru", "gjrnow", "k0")]
     return ("## 6. Контроль «константа по бумаге» и сравнение с GJR σ² дня t и HAR-J К0\n\nПрогноз бумаги на шаге Y — одно число: среднее RV пар обучения шага NN "
             "(`nn.split`: t⁺ ≤ 31.12.(Y−2); пары с 2014 года — из панели). Определение «среднее RV» взято из листа до расчёта; два других задают чувствительность "
             "(выбора по ним нет). Таблица — М17 на общих ключах:\n\n" + md(pd.DataFrame(rows, columns=["h", "ряд", W19, WDEV, WFULL]))
             + "\n\nDM констант и GJR σ² дня t против HAR-J К0, и сетей против константы — в разд. 4. Расхождение с оценкой аналитика (`docs/cikly/k1_n2.md`: константа exp(mean ln y) "
-              "по парам 2017 года бьёт сети на h = 22 в 2019): здесь константа по всем парам обучения шага (с 2014 года), и вывод от определения константы зависит — см. строки таблицы.\n")
+              "по парам 2017 года бьёт сети на h = 22 в 2019): здесь константа по всем парам обучения шага (с 2014 года), и вывод от определения константы зависит — см. строки таблицы.\n"
+            + s6_art(R))
+
+
+def s6_art(R: dict) -> str:
+    """Н-2: строка константы без пары-артефакта — только диагностика; причина завышения М17 константы и отличие правила данных GJR от остальных моделей."""
+    a, (sd1, sd0) = R["art"], R["art"]["sd"]
+    rows = [[h, R["irao"][("mean_tr", h)][0], R["irao"][("mean_noart", h)][0], R["irao"][("mean_tr", h)][1], R["irao"][("mean_noart", h)][1],
+             R["var"][("mean_tr", h)][W19], R["var"][("mean_noart", h)][W19]] for h in T.HS]
+    cols = ["h", "константа IRAO, как есть", "константа IRAO без пары-артефакта", "QLIKE IRAO 2019, как есть", "QLIKE IRAO 2019, без пары",
+            "М17 константы 2019, как есть", "М17 константы 2019, без пары"]
+    return ("\n### Н-2. Строка «константа без пары-артефакта IRAO» — только диагностика\n\n"
+            f"Причина. В панели RV (шкала О), на которой учатся сети и константа, у IRAO дата {', '.join(a['dates'])} имеет RV = {a['rv']:.2f}: бар 10:00 с доходностью "
+            "больше 20 000 б.п. (цена ×7, возврата за ним нет) — смена масштаба цены, а не волатильность. Правило данных M7 «бар |r| > 20 000 б.п. := 0» действует "
+            "**только у GJR** (`m7/gjr.py`); сети (`nn.py`), контроль «константа» и остальные модели программы получают этот день как есть. "
+            f"Одно наблюдение раздувает и среднее RV обучения (константа IRAO), и разброс входа: СКО признака `rv` у IRAO в обучении шага 2019 — {sd1:.4f} с этим днём и {sd0:.5f} без него "
+            f"(при стандартизации по СКО с этим днём обычные дни занимают {sd0 / sd1:.4f} шкалы признака). Тот же день объясняет 0,501 печатного GJR (`GJR_REPORT.md`, разд. 1).\n\n"
+            + md(pd.DataFrame(rows, columns=cols), "{:.5f}")
+            + "\n\nСтрока «без пары-артефакта» не заменяет основную константу (определение «среднее RV обучения шага» объявлено до расчёта) и не влияет на выводы разд. 3–5 о сетях; "
+              "она показывает, что часть преимущества «сети лучше константы» получена за счёт одного бара. Данные не правятся; переобучение сетей на данных без артефакта — "
+              "отдельный id и решение класса A, здесь не делалось.\n")
 
 
 def s7(R: dict) -> str:
@@ -208,14 +237,37 @@ def versions() -> dict:
     return {"torch": torch.__version__, "numpy": numpy.__version__, "pandas": pd.__version__, "scipy": scipy.__version__, "python": sys.version.split()[0]}
 
 
-def freeze() -> dict:
+def series_now() -> dict:
+    """sha рядов и входов, из которых пересчитываются числа отчёта (ряды M7, К0, GJR σ² дня t, печатные ряды, панель, кэш 1020 файлов); расхождение — красное."""
     ser = [spec.OUT / f"M7-{m}-{sc}_h{h}.parquet" for m in ("LSTM", "GRU") for sc in ("dev", "full") for h in T.HS]
     ser += [spec.OUT / f"M7-GJRNOW-{sc}.parquet" for sc in ("dev", "full")] + [T.T1 / f"T1-FULL-K0_h{h}.parquet" for h in T.HS]
     ser += [T.SAVED / f"{m}_h{h}.parquet" for m in T.NN for h in T.HS] + [D.FEATURES_DISS]
-    cache = hashlib.sha256("".join(p.name + sha(p) for p in sorted((spec.OUT / "cache").glob("*.parquet"))).encode()).hexdigest()
-    rel = lambda p: str(Path(p).relative_to(spec.ROOT))  # noqa: E731
-    return {"code": {rel(p): sha(p) for p in CODE}, "series": {rel(p): sha(p) for p in ser}, "cache_1020_files": cache, "versions": versions(),
-            "params_sha": {m: spec.params_sha(m, "full") for m in ("LSTM", "GRU")}}   # без `spec.code_sha()`: он хэширует весь каталог m7 и дрейфует от чужих модулей
+    out = {frz.rel(p): sha(p) for p in ser}
+    out["cache_1020_files"] = hashlib.sha256("".join(p.name + sha(p) for p in sorted((spec.OUT / "cache").glob("*.parquet"))).encode()).hexdigest()
+    return out
+
+
+def extra_now() -> dict:
+    """Версии пакетов и params_sha рядов (`spec.params_sha`: без `spec.code_sha()`, он хэширует весь каталог m7 и дрейфует от чужих модулей) — только предупреждения."""
+    return {"versions": versions(), "params_sha": {m: spec.params_sha(m, "full") for m in ("LSTM", "GRU")}}
+
+
+def cmd_freeze(ref: str) -> int:
+    """NN_FREEZE.json по толкованию (14): коммит `ref`, sha кода и рядов; существующий файл не перезаписывается."""
+    frz.write(FREEZE, frz.build(ref, CODE, series_now(), extra={**extra_now(), "written": datetime.now().isoformat(timespec="seconds")}))
+    print(FREEZE)
+    return 0
+
+
+def freeze_check() -> tuple:
+    """(красное, предупреждения): красное — расхождение рядов; предупреждения — код, версии пакетов, params_sha."""
+    fz = frz.load(FREEZE)
+    if fz is None:
+        return ["нет NN_FREEZE.json"], []
+    red, warn = frz.verify(fz, series_now())
+    cur = extra_now()
+    warn += [f"{k} изменён после заморозки" for k in ("versions", "params_sha") if fz.get(k) != cur[k]]
+    return red, warn
 
 
 def csv_text(R: dict) -> str:
@@ -227,7 +279,7 @@ def csv_text(R: dict) -> str:
 def build(R: dict) -> str:
     head = ("# NN_CLOSE — LSTM и GRU: закрытие (Ж-312, лист Р1-C, толкование (12))\n\nСтатус: **исследовательский результат**, не финальный пайплайн; нейросети не обучались, "
             "код `nn.py` и ряды `M7-{LSTM,GRU}-*` не менялись; расчёт — чтение сохранённых рядов, кэша и рядов HAR-J К0 (`T1-FULL-K0`). "
-            f"Код `nn_close*` sha {code_sha()[:12]}; заморозка — `NN_FREEZE.json`; таблица — `NN_CLOSE_TAB.csv`. Агрегация — `common/m17.py`, `evalq.py`, `stats.py` "
+            f"Код `nn_close*` sha {frozen_code_sha()[:12]} (из заморозки); заморозка — `NN_FREEZE.json` (коммит, sha кода и рядов); таблица — `NN_CLOSE_TAB.csv`. Агрегация — `common/m17.py`, `evalq.py`, `stats.py` "
             "(М17 — основная, D1 — рядом; одно определение метрики). Реестр: новых конфигураций нет (ряды зарегистрированы как `M7b.LSTM`, `M7b.GRU`); "
             "константа — контроль, не конфигурация.\n\n")
     return head + "\n".join(f(R) for f in (s1, s2, s3, s4, s5, s6, s7)) + (
@@ -236,33 +288,24 @@ def build(R: dict) -> str:
 
 
 def paths_text(R: dict) -> dict:
-    return {MD: build(R), CSV: csv_text(R), FREEZE: json.dumps(freeze(), indent=1, sort_keys=True, ensure_ascii=False) + "\n"}
-
-
-def same(p: Path, new: str) -> bool:
-    if not p.exists():
-        return False
-    if p != FREEZE:
-        return p.read_text() == new
-    old, cur = json.loads(p.read_text()), json.loads(new)
-    return {k: v for k, v in old.items() if k != "written"} == cur
+    return {MD: build(R), CSV: csv_text(R)}
 
 
 def main(argv: list) -> int:
     if argv == ["--check-known"]:
         from .nn_close_known import check_known
         return check_known()
+    if len(argv) == 2 and argv[0] == "--freeze":
+        return cmd_freeze(argv[1])
     if argv not in (["--write"], ["--check"]):
-        print("использование: --write | --check | --check-known (иное — отказ)", file=sys.stderr)
+        print("использование: --write | --check | --check-known | --freeze REF (иное — отказ)", file=sys.stderr)
         return 2
     texts = paths_text(compute())
     if argv == ["--check"]:
-        bad = [p.name for p, t in texts.items() if not same(p, t)]
-        print("ОТКАЗ: не совпадает с пересборкой: " + ", ".join(bad) if bad else "OK")
-        return 1 if bad else 0
+        bad = [f"{p.name}: не совпадает с пересборкой из рядов" for p, t in texts.items() if not p.exists() or p.read_text() != t]
+        red, warn = freeze_check()
+        return frz.report(bad + red, warn, "OK: отчёт совпал с пересборкой, ряды заморожены")
     for p, t in texts.items():
-        if p == FREEZE:
-            t = json.dumps({**json.loads(t), "written": datetime.now().isoformat(timespec="seconds")}, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
         p.write_text(t)
         print(p)
     return 0

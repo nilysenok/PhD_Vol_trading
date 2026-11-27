@@ -1,0 +1,55 @@
+{
+ "cache_1020_files": "b646a9444156df43bb5138a1488398ac5d86c4d994481570146f290d1f4ff24f",
+ "code": {
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+  "models_v2/gl3v/common/m17.py": "cfda125466ffd6d44e67033c8804d1d77cbe2d12142f7ed5dc0637a739c5d85d",
+  "models_v2/gl3v/common/reestr.py": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f",
+  "models_v2/gl3v/common/stats.py": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d",
+  "models_v2/gl3v/m7/nn.py": "ccade45d682a20a03e4ee0d543a5ff8f69d9afb0a112a777f806309948b63082",
+  "models_v2/gl3v/m7/run.py": "fbb33ab50282713725731e5f49b4383bda0cf9892da02f159b21d9c96d6bc7ce",
+  "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/nn_close.py": "964c651558f2a9b5e1d3a133a9901460dadbf5034ca942c9c3274cf6012b289b",
+  "models_v2/gl3v/m7z/nn_close_acc.py": "061da20a969a778d392835b9e1cf4b45467e8f1acdb85ee956d6da09cf46217e",
+  "models_v2/gl3v/m7z/nn_close_known.py": "33a6c3034e3d37c2912b0285ff6ca67ab269630f598e0de0bcd850f733d74bd6",
+  "models_v2/gl3v/m7z/nn_close_tab.py": "3cc343bca65295068512b52261c9edef46b813a8d9b6d804fcc9bb24cb88d5fb"
+ },
+ "params_sha": {
+  "GRU": "0ddb270a50639af2d03aaa9ff6496673ae9cf5db9305e5533c0abdcca16c4336",
+  "LSTM": "293b1e239b9eea66526c7bd02fb8a6ac329a87d2bec0db1c512165deb7f17d60"
+ },
+ "series": {
+  "data/regen/gl3v/M7/M7-GJRNOW-dev.parquet": "4d5b31733d93cd18cc131138bc1d0d27a2d1ecfc75c12809e086c6e8e5b4304e",
+  "data/regen/gl3v/M7/M7-GJRNOW-full.parquet": "dbf5e6e6f9ee8a7d96e6f7573f88a513759923ff7293b8f5d7d83c5d92d30fd1",
+  "data/regen/gl3v/M7/M7-GRU-dev_h1.parquet": "d0e26199d75fabd5c7dba35b7a873e1966b5aaee37b46a7a916e2be12b26238c",
+  "data/regen/gl3v/M7/M7-GRU-dev_h22.parquet": "05531103d89d88c42acf338d273ce0c136a04bf858315d4e57423840ab15e747",
+  "data/regen/gl3v/M7/M7-GRU-dev_h5.parquet": "a2db8659906066fd947be5f7b6ebc2fb4595d756833d5be973dbfd6c8b49b3ed",
+  "data/regen/gl3v/M7/M7-GRU-full_h1.parquet": "e8d795443dab09757c4e42ebecc2b0ae2e1c202417d8a361deacbb21813263d1",
+  "data/regen/gl3v/M7/M7-GRU-full_h22.parquet": "9f5a147b4076197696d7878a880d10fa76c50acbd1e7a5b8c0015080156bf9d0",
+  "data/regen/gl3v/M7/M7-GRU-full_h5.parquet": "8330b15224ffe1ead42357ef60c7c3b5ffcd0853f09e84b271b95068916300e6",
+  "data/regen/gl3v/M7/M7-LSTM-dev_h1.parquet": "7820aeefaafd49971b54e76f6a9c82b7355b52ae6fb1e8a44c6248bae897d48d",
+  "data/regen/gl3v/M7/M7-LSTM-dev_h22.parquet": "d862f6f6486f51928a83c2ba7edb277ed9995594c674c4db45d3cbc9a5c3ee9d",
+  "data/regen/gl3v/M7/M7-LSTM-dev_h5.parquet": "03ff6316973d090ede4b3730398cb8e685bbd4c0501832b08aa0bbb023ce4fec",
+  "data/regen/gl3v/M7/M7-LSTM-full_h1.parquet": "651d9658acfdc23d2a2d3011c008e9f658492c1f9a53260e99336a97de1bad8c",
+  "data/regen/gl3v/M7/M7-LSTM-full_h22.parquet": "06684a18a7811fbed8299e71ba611bc60adf48da36aaea6b910f31029d6f0481",
+  "data/regen/gl3v/M7/M7-LSTM-full_h5.parquet": "5e5d5c7422e87967237e6dc62c51c7823fc370cdece27975548adb52fd899394",
+  "data/regen/gl3v/T1/T1-FULL-K0_h1.parquet": "661935cb7cb1b530049c288b88da8c06df08e89bf900b7560d94aedd2326005d",
+  "data/regen/gl3v/T1/T1-FULL-K0_h22.parquet": "557b267832cd79084147770bb7008b55a17b55b2984f4b1104f52870fa5c6682",
+  "data/regen/gl3v/T1/T1-FULL-K0_h5.parquet": "28070c21ef5ddee1be661257e7a82007a4a444bbb44ba13520c2f6ce490ec8a2",
+  "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262",
+  "moex_volatility/data/predictions/test_2019/gru_h1.parquet": "23893dbc3f044191226a40e2a6c966e6ec693315885289e95c6bb401897fc981",
+  "moex_volatility/data/predictions/test_2019/gru_h22.parquet": "6dd64a70613a146bb2df043263e2debb05b64b4f1e0589892fc8a0abdc88c961",
+  "moex_volatility/data/predictions/test_2019/gru_h5.parquet": "ce6f970b1f0fd6a04dae2970a1394b68a2f95dd50f15dada50fd8a793135d789",
+  "moex_volatility/data/predictions/test_2019/lstm_h1.parquet": "a88bd218049a3cfcb4c21d0f0c008202012fe8497facc5eb3b390ea716305217",
+  "moex_volatility/data/predictions/test_2019/lstm_h22.parquet": "103df256a276b97170dfef5d2cb2d584a749077c8059ac2c1a25045eca9c9d28",
+  "moex_volatility/data/predictions/test_2019/lstm_h5.parquet": "8895be50a3df8c8acf036a3eebb68b0cba68cce8753c2de20b5bc17eed4c9516"
+ },
+ "versions": {
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "python": "3.9.6",
+  "scipy": "1.13.1",
+  "torch": "2.8.0"
+ },
+ "written": "2026-11-27T13:21:40"
+}

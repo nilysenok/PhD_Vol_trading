@@ -1,6 +1,6 @@
 """Цикл 1 гибрида: M10-вход 17 бумаг (только бары < 2022-01-01) — ворота П-1, шкала С, состояния ступеней X, W, U, D, G.
 
-Бары основной сессии 10:00…18:40 (`models_v2.daily`), r_1 = ln(close/open), r_k = ln(close_k/close_{k-1}) внутри дня. Сессия — день с ≥ 42 барами.
+Бары основной сессии 10:00…18:40 (`models_v2.daily`), r_1 = ln(close/open), r_k = ln(close_k/close_{k-1}) внутри дня. Сессия — рабочий по календарю день (пн–пт) с ≥ 42 барами; суббота и воскресенье (в т. ч. рабочие субботы) — не сессии.
 Таблица дня `day_table(t)` (всё — данные ≤ закрытия дня, PIT):
 - rvc — RV основной сессии (шкала С), lg = ln(1e4·rvc/K);
 - e — «экстремальный бар»: max|r| дня > 99-й перцентиль |r| баров сессий < d (≥ 20 прошлых сессий; X1);
@@ -24,7 +24,7 @@ from models_v2.s18 import wa_filt as WF
 
 ROOT = Path(__file__).resolve().parents[3]
 BARS = ROOT / "data/iss_check/bars_10m_full"
-OUT = Path(os.environ.get("C1_DATA", ROOT / "data/regen/gl3v/T4")) / "C1_m10_tables.parquet"
+OUT = Path(os.environ.get("C1_DATA", ROOT / "data/regen/gl3v/T4")) / "C1_m10_tables.r2.parquet"  # r2: без выходных; прежний склад не трогается
 CUT = pd.Timestamp("2022-01-01")
 SLOTS, MIN_BARS, PROF_WIN, MIN_OBS, Q_EXT, N_PERM, SHIFT = 53, 42, 250, 20, 0.99, 1000, 252
 LAST = np.arange(47, 53)
@@ -106,7 +106,7 @@ def day_table(t: str, k: int, rv_o: pd.Series | None = None) -> tuple:
     mins = (b["begin"].dt.hour * 60 + b["begin"].dt.minute).to_numpy()
     slot = (mins - 600) // 10
     ud, st, K = np.unique(day, return_index=True, return_counts=True)
-    keep = K >= MIN_BARS
+    keep = (K >= MIN_BARS) & (pd.DatetimeIndex(ud).dayofweek < 5)  # шкала С: без сессий выходного дня (протокол разд. 2, толкование 17)
     S = int(keep.sum())
     r2, pr = np.zeros((S, SLOTS)), np.zeros((S, SLOTS), bool)
     rows, dates = [], []

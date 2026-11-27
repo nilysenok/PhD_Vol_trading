@@ -47,14 +47,34 @@ def test_loto_and_crisis_columns_known_from_tick(files):
         assert abs(lo.min() - r.loto_min) < 2e-6 and abs(lo.max() - r.loto_max) < 2e-6 and abs((lo.max() - lo.min()) - r.loto_range) < 2e-6
 
 
+def _balanced(A, TK) -> pd.Series:
+    """Строка сводки сбалансирована, если у всех 17 бумаг поровну строк в окне (по M17_TICK, не по литералу)."""
+    nun = TK.groupby(["model", "h", "window"])["n_rows"].nunique().rename("nun").reset_index()
+    return (A.merge(nun, on=["model", "h", "window"], how="left")["nun"] == 1).to_numpy()
+
+
 def test_m17_differs_from_d1_and_d2_in_full_windows_and_equals_d2_in_balanced_ones(files):
-    """full 2017–2025: М17 ≠ D2 ≠ D1 во всех 39 строках; dev и однолетние окна — панель сбалансирована (у всех бумаг поровну строк), М17 = D2 (факт, не дефект)."""
-    A, *_ = files
+    """М17 = D2 только у сбалансированных рядов (поровну строк у всех бумаг, по M17_TICK); у несбалансированных М17 ≠ D2.
+    full 2017–2025: ни у одной строки сводки нет баланса — М17 ≠ D2 ≠ D1; число строк — из данных (Р2-TST2: раньше было литералом 39)."""
+    A, TK, *_ = files
+    bal = _balanced(A, TK)
     F = A[A.window == "full"]
-    assert len(F) == 39 and (abs(F.M17 - F.D2) > 1e-6).all() and (abs(F.M17 - F.D1) > 1e-6).all()
-    assert abs(F.M17 - F.D2).max() < 5e-4  # различие М17 и D2 на реальных рядах мало: до 9e-5
-    Bal = A[A.window.isin(["dev", "y2019", "y2026", "test2019"])]
-    assert (abs(Bal.M17 - Bal.D2) < 1e-6).all()
+    n_full = len(TK[TK.window == "full"].groupby(["model", "h"]))
+    assert len(F) == n_full > 0, "число строк full в M17_ALL ≠ числу (модель, h) full в M17_TICK"
+    assert not bal[(A.window == "full").to_numpy()].any(), "в full нашёлся сбалансированный ряд: утверждение «М17 ≠ D2 в full» неверно"
+    assert (abs(F.M17 - F.D2) > 1e-6).all() and (abs(F.M17 - F.D1) > 1e-6).all()
+    std = F[F.n_rows == F.n_rows.max()]   # основной набор ключей (39488 строк у HAR-J); сокращённая панель (GJRZ без MTLR 2017) расходится сильнее
+    assert len(std) > 30 and abs(std.M17 - std.D2).max() < 5e-4  # на основном наборе различие М17 и D2 мало: до 9e-5
+    B, U = A[bal], A[~bal]
+    assert len(B) > 100 and (abs(B.M17 - B.D2) < 1e-6).all(), "сбалансированный ряд: М17 обязана равняться D2"
+    assert len(U) >= len(F) and (abs(U.M17 - U.D2) > 1e-6).all(), "несбалансированный ряд: М17 не может равняться D2 (веса бумаг разные)"
+
+
+def test_balanced_split_is_data_driven_known_answer():
+    """Известный ответ для критерия баланса: поровну строк → True; одна бумага короче → False (мутант «баланс по литералу» не проходит)."""
+    A = pd.DataFrame({"model": ["a", "b"], "h": 1, "window": "full"})
+    TK = pd.DataFrame({"model": ["a"] * 3 + ["b"] * 3, "h": 1, "window": "full", "n_rows": [5, 5, 5, 5, 5, 4]})
+    assert _balanced(A, TK).tolist() == [True, False]
 
 
 def test_printed_har_d1_confirms_owner_values(files):
@@ -136,14 +156,43 @@ def test_changed_section_equals_csv(files):
     assert n > 50
 
 
-@pytest.mark.xfail(strict=True, reason="ДЕФЕКТ M17.md (render_md, статический текст раздела «Ключи»): утверждает «Ряды LSTM/GRU начинаются с 23-го дня 2017 года "
-                   "(без первых 22 дней)», но в M17_ALL.csv у lstm и gru ровно 39488 строк в full на всех h — как у HAR-J печатного; первый день 2017-01-03, "
-                   "252 дня 2017 у всех бумаг. Число и утверждение вписаны в генератор, не выведены из рядов (класс № 158/172). Исправить текст или вывести из данных")
-def test_static_claim_lstm_gru_start_on_23rd_day_matches_data(files):
-    A, _, _, md = files
+def _static_claims_ok(A, md: str) -> None:
+    """Статический текст «Ключи» согласован с данными (дефект № 158/172 исправлен Р2-B: «с 23-го дня 2017» убрано, число строк — из рядов)."""
     full = A[A.window == "full"].pivot(index="model", columns="h", values="n_rows")
     if "23-го дня 2017" in md:
         assert (full.loc[["lstm", "gru"]].lt(full.loc["har_pr"], axis=1)).all().all(), "строк у LSTM/GRU не меньше, чем у HAR-J: утверждение неверно"
+    m = re.search(r"Число строк full — (.+?)\. Печатные", md, re.S)
+    assert m, "в разделе «Ключи» нет предложения «Число строк full — …»"
+    seen = 0
+    for hm in re.finditer(r"h = (\d+): ([^;]+?)(?=; h = |$)", m.group(1)):
+        for name, n in re.findall(r"(\w+) (\d+)", hm.group(2)):
+            assert name in full.index, f"модель {name} из текста «Ключи» не найдена в M17_ALL"
+            assert int(full.loc[name, int(hm.group(1))]) == int(n), f"число строк {name} h = {hm.group(1)} в тексте ≠ M17_ALL ({n} против {full.loc[name, int(hm.group(1))]})"
+            seen += 1
+    assert seen >= 9, "в тексте «Ключи» разобрано меньше 9 чисел строк (3 горизонта × har_pr, lstm, gru)"
+
+
+def test_static_claim_lstm_gru_start_on_23rd_day_matches_data(files):
+    A, _, _, md = files
+    _static_claims_ok(A, md)
+
+
+def test_static_claims_mutants_caught(files):
+    """Подложенные утверждения: старая фраза о 23-м дне и подменённое число строк обязаны падать (иначе проверка на реальном тексте — пустая)."""
+    A, _, _, md = files
+    assert caught_assert(_static_claims_ok, A, md + " Ряды LSTM/GRU начинаются с 23-го дня 2017 года (без первых 22 дней).")
+    n = int(A[(A.window == "full") & (A.model == "lstm") & (A.h == 1)].n_rows.iloc[0])
+    assert f"lstm {n}" in md
+    assert caught_assert(_static_claims_ok, A, md.replace(f"lstm {n}", f"lstm {n - 22}", 1))
+    assert caught_assert(_static_claims_ok, A, md.replace("Число строк full", "Число строк", 1))
+
+
+def caught_assert(fn, *a) -> bool:
+    try:
+        fn(*a)
+    except AssertionError:
+        return True
+    return False
 
 
 def test_own_printed_comparison_only_in_y2019_for_gjr_lstm_gru(files):

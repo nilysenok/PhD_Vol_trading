@@ -3,6 +3,7 @@
 t1.engine не правится (используются cfg_full-подобные помощники, split-правила окна и apply_k3 цикла 1)."""
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -25,16 +26,42 @@ def cfg_full(cfg: dict) -> dict:
     return {k: out[k] for k in sorted(out)}
 
 
-UNHASHED = {"c2_check.py", "c2_run.py", "c2_report.py"}  # проверки, запуск и генератор отчёта — не расчёт: не входят в sha ряда
+PKGS = ("models_v2.gl3v.t1", "models_v2.gl3v.t1c2")
+
+
+def _pkg_dirs() -> dict:
+    return {PKGS[0]: Path(engine.__file__).parent, PKGS[1]: Path(__file__).parent}
+
+
+def _imports(path: Path) -> set:
+    """(пакет, модуль) из пакетов t1 и t1c2, которые импортирует файл (`from пакет import модуль`, `import пакет.модуль`)."""
+    out = set()
+    for n in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(n, ast.ImportFrom) and n.module in PKGS:
+            out.update((n.module, a.name) for a in n.names)
+        elif isinstance(n, ast.Import):
+            out.update(tuple(a.name.rsplit(".", 1)) for a in n.names if a.name.rsplit(".", 1)[0] in PKGS)
+    return out
+
+
+def closure() -> list:
+    """Модули t1 и t1c2, достижимые импортами от c2_engine: расчёт ряда. Отчёты, проверки, запуск, runner и цикл — не расчёт (Н4-3)."""
+    dirs, seen, todo = _pkg_dirs(), set(), [(PKGS[1], "c2_engine")]
+    while todo:
+        pkg, mod = todo.pop()
+        f = dirs[pkg] / f"{mod}.py"
+        if (pkg, mod) in seen or not f.exists():
+            continue
+        seen.add((pkg, mod))
+        todo.extend(_imports(f))
+    return sorted(seen)
 
 
 def code_sha() -> str:
-    """Хэш расчётного кода цикла 2 (без UNHASHED) и кода цикла 1, который он использует (пакет t1 целиком)."""
-    h = hashlib.sha256()
-    for d in (Path(__file__).parent, Path(engine.__file__).parent):
-        for f in sorted(d.glob("*.py")):
-            if f.name not in UNHASHED:
-                h.update(f.read_bytes())
+    """Хэш расчётного кода цикла 2: замыкание импортов c2_engine внутри пакетов t1 и t1c2 (имя модуля + байты)."""
+    h, dirs = hashlib.sha256(), _pkg_dirs()
+    for pkg, mod in closure():
+        h.update(f"{pkg}.{mod}".encode() + (dirs[pkg] / f"{mod}.py").read_bytes())
     return h.hexdigest()
 
 
@@ -63,7 +90,7 @@ def base_forecast(cfg: dict, h: int, scope: str = "dev") -> pd.DataFrame:
     key = (json.dumps({k: v for k, v in cfg.items() if k != "k3"}, default=str), h, scope)
     if key in _BASE:
         return _BASE[key]
-    assert scope == "dev" and cfg["rule"] == "diss" and cfg["freq"] == "Y"
+    assert scope in ("dev", "full") and cfg["rule"] == "diss" and cfg["freq"] == "Y"  # full — упрощение (U), толкование (15)
     p = engine.panel(scope)
     X, ok = c2_feat.build(p, cfg, shares(scope) if cfg["jump"] == "k6c" else None)
     pr = data.pairs(p, h)

@@ -153,7 +153,8 @@ def check_known() -> int:  # xtask: длинная — линейный пере
     ok(all(close(res["by_year"][y], _exact(rows, (y,))[1]) for y in years), "М17 по годам")
     for lab, fn in (("16 бумаг", lambda: m17(per_ticker(L[L["ticker"] != "T16"], ["a"], years))),
                     ("бумаги без строк в окне (2021)", lambda: m17(per_ticker(L, ["a"], (2021,)))),
-                    ("нечисловая потеря", lambda: per_ticker(L.assign(a=L["a"].where(L["ticker"] != "T00")), ["a"], years))):
+                    ("нечисловая потеря", lambda: per_ticker(L.assign(a=L["a"].where(L["ticker"] != "T00")), ["a"], years)),
+                    ("таблица бумаг: у бумаги нет значения", lambda: m17(per_ticker(L, ["a"], years).assign(a=lambda t: t["a"].where(t.index != "T03"))))):
         try:
             fn()
             ok(False, f"отказ при {lab}")
@@ -172,6 +173,8 @@ def check_known() -> int:  # xtask: длинная — линейный пере
     D2x = 17 * (e - 2) / sum(k + 2 for k in range(N_TICKERS))
     ok(close(m17(per_ticker(A, ["m"], (2019,)))["m"], Mx) and close(float(evalq.d2(A, ["m"], (2019,))["m"]), D2x) and abs(Mx - D2x) > 1e-3,
        f"через align: М17 {Mx:.6f} ≠ D2 {D2x:.6f}, оба совпали с ручным")
+    from . import m17_known_extra  # Р2-B: «без выходных», окно 24.02–24.03.2022, строгий dev, общий набор ключей
+    m17_known_extra.known(ok)
     print("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if not fails else f"ПРОВАЛЕНО: {len(fails)}")
     sys.stdout.flush()
     return 1 if fails else 0

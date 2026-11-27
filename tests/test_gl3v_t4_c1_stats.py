@@ -100,8 +100,6 @@ def test_saved_table_internal_consistency():
     assert np.allclose(m["dF_vs_V1c_pct"], 100 * (m["D1_F"] / m["D1_V1c"] - 1))
 
 
-@pytest.mark.xfail(strict=True, reason="VERIFY_C1 З1: в C1_STATS.csv confirmed = True у строк C h=5/L и C h=22/X, где цепочка пуста (F ≡ B0 = H): "
-                                       "H лучше ML-канала — это не улучшение гибрида; колонка вводит в заблуждение")
 def test_confirmed_never_true_when_chain_empty():
     st, tab = pd.read_csv(O.DOC / "C1_STATS.csv"), pd.read_csv(O.DOC / "C1_TABLE.csv")
     empty = {(r.scale, r.h) for r in tab.itertuples() if r.chain == "-"}

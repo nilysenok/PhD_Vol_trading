@@ -1,19 +1,20 @@
-"""Вывод `SVOD.md`: общая таблица и таблица управления работой (Ж-312, разд. 10)."""
+"""Вывод `SVOD.md`: общая таблица и таблица управления работой (Ж-312, разд. 10; Р2-B)."""
 
 from __future__ import annotations
 
-from .data import DASH, HS, MODELS
+from .data import DASH, HS, MODELS, TEST19
 
 TIME_PREFIX = "Время сборки:"
 
-HEAD_GENERAL = ("Модель", "Горизонт", "Диссертация", "Текущий результат (М17, full 2017–2025)",
-                "Текущий результат (D1, full; справочно, исходная агрегация)", "Цель Ж-312 (с М17)",
+HEAD_GENERAL = ("Модель", "Горизонт", "Диссертация (печатное число)", "Воспроизведение по сохранённым рядам (D1)",
+                "Текущий результат: тест 2019 (М17)", "Текущий результат: full 2017–2025 (М17)",
+                "Текущий результат: full (D1; справочно, исходная агрегация)", "Цель Ж-312 (с М17)",
                 "Простая версия (М17, full)", "Статус проверки", "Статус завершения")
 HEAD_CONTROL = ("Модель", "h=1", "h=5", "h=22", "Активные расчёты", "Задачи кодера", "Следующий этап")
 
 
 def fmt(x) -> str:
-    return DASH if x is None else f"{x:.3f}".replace(".", ",")
+    return DASH if x is None or x != x else f"{x:.3f}".replace(".", ",")
 
 
 def _row(cells) -> str:
@@ -24,9 +25,24 @@ def _table(head: tuple, rows: list) -> list:
     return [_row(head), "|" + "---|" * len(head)] + [_row(r) for r in rows]
 
 
+def _repro(l) -> str:
+    if l.repro is None:
+        return DASH
+    return f"{fmt(l.repro)} ({'совпало с печатью' if l.repro_ok else 'не совпало с печатью: А1'})"
+
+
+def _check(l) -> str:
+    """Статус проверки + устойчивость: цель достигнута, но М17 без одной бумаги её превышает — пишем это в ячейку."""
+    c = l.check
+    if l.status == "таргет достигнут" and l.cur is not None and l.target is not None and l.cur.loto_max > l.target:
+        c += f"; неустойчиво: М17 без одной бумаги ({l.cur.loto_max_ticker}) {fmt(l.cur.loto_max)} > цели {fmt(l.target)}"
+    return c
+
+
 def general(lines: list) -> list:
-    rows = [(l.model, f"h={l.h}", f"{fmt(l.diss)} ({l.diss_label})", fmt(l.m17), fmt(l.d1), fmt(l.target),
-             f"{fmt(l.simple)} ({l.simple_id})" if l.simple is not None else DASH, l.check, l.status) for l in lines]
+    rows = [(l.model, f"h={l.h}", f"{fmt(l.diss)} ({l.diss_label})", _repro(l), fmt(l.cur_t19) if l.model in TEST19 else DASH,
+             fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, fmt(l.target),
+             f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH, _check(l), l.status) for l in lines]
     return _table(HEAD_GENERAL, rows)
 
 
@@ -40,18 +56,44 @@ def control(lines: list, och: dict) -> list:
     return _table(HEAD_CONTROL, rows)
 
 
+def _series_note(lines: list) -> str:
+    cur = []
+    for m in MODELS:
+        ks = {l.h: l.cur_key for l in lines if l.model == m}
+        cur.append(f"{m} — {ks[1]}" if len(set(ks.values())) == 1 else f"{m} — " + ", ".join(f"h={h}: {k}" for h, k in sorted(ks.items())))
+    return "Ряды текущего результата в `M17_ALL.csv`: " + "; ".join(cur) + "."
+
+
+def _keys_note(lines: list) -> str:
+    """Наборы ключей full у разных моделей одного h: если различаются — строка с числами (из M17_ALL.csv)."""
+    bad = []
+    for h in HS:
+        n = {l.model: l.cur.n_rows for l in lines if l.h == h and l.cur}
+        if len(set(n.values())) > 1:
+            top = max(set(n.values()), key=list(n.values()).count)
+            bad.append(f"h={h}: " + ", ".join(f"{m} {v}" for m, v in n.items() if v != top) + f" (у остальных {top})")
+    if not bad:
+        return "- Наборы ключей full у всех моделей совпадают."
+    return "- Наборы ключей full различаются (строк): " + "; ".join(bad) + ". Сравнение на общем наборе ключей — `M17.md`, разд. 6."
+
+
 def document(lines: list, och: dict, stamp: str) -> str:
     out = ["# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)", "",
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
-           "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), "
-           "`docs/otchety/gl3v/M17/M17_ALL.csv`. Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
+           "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
+           "`docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии). "
+           "Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
            "## Общая таблица", ""] + general(lines) + [
            "", "Пояснения:",
-           "- «Диссертация» — печатное число с подписью окна: full D1 (среднее годовых pooled QLIKE) или тест 2019; "
-           "сверено с `M17_ALL.csv` (D1, три знака).",
-           "- «Текущий результат» — М17 (равновзвешенное среднее по 17 бумагам) на full 2017–2025; D1 — отдельным столбцом, "
-           "справочно. Цель Ж-312 сравнивается только с М17; М17 и D1 не смешиваются.",
-           "- «—» в текущем результате: ряда full нет. «Простая версия» — М17 full ряда, названного в `STATUSY.csv`.",
+           "- «Диссертация» — печатное число из `TAB_CELLS.csv` (таблица 3.7 — full D1 для HAR-J, XGBoost, LightGBM, гибрида; таблица 3.6 — тест 2019 для GJR, LSTM, GRU) "
+           "с подписью окна. «Воспроизведение» — D1 сохранённого печатного ряда, три знака; при расхождении с печатью — пометка, число печати не заменяется (А1).",
+           "- У GJR, LSTM, GRU окна «тест 2019» и «full» стоят отдельными столбцами и не смешиваются (толкование (20)); «тест 2019» текущего результата — год 2019 "
+           "скользящего контроля.",
+           "- «Текущий результат» — М17 (равновзвешенное среднее по 17 бумагам) на full 2017–2025; D1 — отдельным столбцом, справочно. Цель Ж-312 сравнивается только с М17; "
+           "М17 и D1 не смешиваются.",
+           "- «—» в текущем результате: ряда full нет. «Простая версия» — М17 full и число параметров из `U_TABLE.csv` (строка «наиболее простая, достигающая цели»), "
+           "сверено с `M17_ALL.csv`.",
+           f"- {_series_note(lines)}", _keys_note(lines),
            "", "## Таблица управления работой", ""] + control(lines, och)
     return "\n".join(out) + "\n"
 

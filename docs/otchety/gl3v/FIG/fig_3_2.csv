@@ -1,0 +1,3 @@
+fig,series,x,window,series_key,n_rows,M17,D1,print_key,M17_print,D1_print
+3.2,HAR-J,5,y2019,t1_final,4284,0.394066,0.394066,har_t19,0.424271,0.424271
+3.2,GJR-GARCH,5,y2019,gjrz,4284,0.769725,0.769725,gjr_t19,0.566881,0.566881

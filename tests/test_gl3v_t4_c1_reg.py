@@ -157,9 +157,6 @@ def test_unit_registers_ablations_before_computing_them(monkeypatch):
     assert caught(_unit_order, mutant("c1_run", (old, new), tag="abl_after_calc"), monkeypatch)
 
 
-@pytest.mark.xfail(strict=True, reason="`c1_run.run` не проверяет регистрацию до расчёта единицы: `_unit` (часы счёта) и запись рядов/pkl идут "
-                                       "раньше первого `reestr.record`; при незарегистрированной паре record падает ПОСЛЕ записи pkl, а повторный запуск "
-                                       "пропускает единицу («пропуск (есть)») — результат уже не попадёт в реестр")
 def test_run_refuses_before_computing_when_unregistered(monkeypatch, tmp_path):
     calls = []
     m10 = _stubbed_unit(monkeypatch, [])

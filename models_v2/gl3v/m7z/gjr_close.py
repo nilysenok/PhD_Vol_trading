@@ -1,20 +1,23 @@
 """Отчёт и проверка закрытия GJR (Ж-312 Р1-B): таблицы М17 / D1, устойчивость против HAR-J К0, DM — только чтение сохранённых рядов.
 
 python3 -m models_v2.gl3v.m7z.gjr_close --write        # GJR_REPORT.md, GJR_ALL.csv, GJR_TICK.csv, GJR_DM.csv
-python3 -m models_v2.gl3v.m7z.gjr_close --check        # пересобирает и сверяет с файлами и с GJR_FREEZE.json, ничего не пишет
+python3 -m models_v2.gl3v.m7z.gjr_close --check        # пересобирает из рядов и сверяет с файлами, sha рядов с GJR_FREEZE.json, params_sha с реестром; ничего не пишет
+python3 -m models_v2.gl3v.m7z.gjr_close --freeze REF   # записывает GJR_FREEZE.json (коммит REF, sha кода и рядов); существующий файл не перезаписывается
+Красный `--check` — только расхождение рядов или чисел, пересчитанных из рядов, и params_sha реестра; изменённый код — предупреждение (толкование (14)).
 python3 -m models_v2.gl3v.m7z.gjr_close --check-known  # известный ответ профиля, прогноза, проверок сходимости (синтетика)
 Любой другой аргумент и запуск без аргумента — отказ (rc 2), ничего не пишется.
 """
 from __future__ import annotations
 
-import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from models_v2.gl3v.common import evalq, m17, stats
+from models_v2.gl3v.common import evalq, m17, reestr, stats
 
+from . import frz
 from . import gjr_close_fit as F
 from . import gjr_close_run as R
 from ..m7 import spec
@@ -121,15 +124,28 @@ def cmd_write() -> int:
     return 0
 
 
-def _freeze_problems() -> list:
-    if not R.FREEZE.exists():
-        return ["нет GJR_FREEZE.json"]
-    fz, bad = json.loads(R.FREEZE.read_text(encoding="utf-8")), []
-    now = {f.name: R.sha_of([f]) for f in R.series_files()}
-    bad += [f"ряд {k}: sha не совпал или файла нет" for k, v in fz["series"].items() if now.get(k) != v]
-    bad += [f"новый ряд {k} вне заморозки" for k in now if k not in fz["series"]]
-    bad += [f"код {k}: sha не совпал" for k, v in fz["code_files"].items() if R.sha_of([spec.ROOT / k]) != v]
-    return bad
+def _series_now() -> dict:
+    return {f.name: R.sha_of([f]) for f in R.series_files()}
+
+
+def _inputs_now() -> dict:
+    """Входы отчёта вне ряда GJR: HAR-J К0, печатный файл v2b, M7-GJRNOW (их менять — дело владельцев; здесь — только предупреждение)."""
+    files = [Path(str(K0).format(h=h)) for h in spec.HORIZONS] + [Path(str(V2B).format(h=h)) for h in spec.HORIZONS] + sorted(R.OUT.glob("M7-GJRNOW-*"))
+    return {frz.rel(f): R.sha_of([f]) for f in files}
+
+
+def _registry_problems() -> tuple:
+    """Связь с реестром (Н-4): `params_sha` строк `M7z.GJRS.*` = текущему (карточка не правилась после регистрации) — красное; `code_sha` — предупреждение (14)."""
+    red, warn, rows = [], [], reestr.read()
+    for (kind, scope), sid in R.IDS.items():
+        reg = [r for r in rows if r["kind"] == "reg" and r["id"] == sid]
+        if {r["h"] for r in reg} != {str(h) for h in spec.HORIZONS}:
+            red.append(f"{sid}: нет регистрации на все h")
+        if any(r["params_sha"] != R.params_sha(kind, scope) for r in reg):
+            red.append(f"{sid}: params_sha реестра != текущему (карточка GJR_CLOSE.md правилась после регистрации)")
+        if any(r["code_sha"] != R.calc_sha() for r in reg):
+            warn.append(f"{sid}: code_sha реестра != sha кода счёта сейчас (код счёта или общий код изменён после регистрации)")
+    return red, warn
 
 
 def cmd_check() -> int:
@@ -138,9 +154,21 @@ def cmd_check() -> int:
         p = DOC / k
         if not p.exists() or p.read_text(encoding="utf-8") != v:
             bad.append(f"{k}: не совпал с пересборкой из рядов")
-    bad += _freeze_problems()
-    print("OK: отчёт совпал с пересборкой, заморозка цела" if not bad else "ПРОВАЛ:\n" + "\n".join(bad))
-    return 1 if bad else 0
+    fz = frz.load(R.FREEZE)
+    red, warn = frz.verify(fz, _series_now(), _inputs_now()) if fz else (["нет GJR_FREEZE.json"], [])
+    rr, rw = _registry_problems()
+    return frz.report(bad + red + rr, warn + rw, "OK: отчёт совпал с пересборкой, ряды заморожены, params_sha реестра совпал")
+
+
+def cmd_freeze(ref: str) -> int:
+    """GJR_FREEZE.json по толкованию (14): коммит `ref`, sha кода (замыкание импортов), sha рядов; существующий файл не перезаписывается."""
+    import arch
+    import numpy
+    code = R.closure([R.HERE.parent / n for n in R.CALC_FILES] + [Path(__file__)])
+    extra = {"calc_sha": R.calc_sha(), "card_sha": R.sha_of([R.CARD]), "arch": arch.__version__, "numpy": numpy.__version__, "ids": sorted(R.IDS.values())}
+    frz.write(R.FREEZE, frz.build(ref, code, _series_now(), _inputs_now(), extra))
+    print("записано:", R.FREEZE.name)
+    return 0
 
 
 def main(argv: list) -> int:
@@ -148,6 +176,8 @@ def main(argv: list) -> int:
         return cmd_write()
     if len(argv) == 1 and argv[0] == "--check":
         return cmd_check()
+    if len(argv) == 2 and argv[0] == "--freeze":
+        return cmd_freeze(argv[1])
     if len(argv) == 1 and argv[0] == "--check-known":
         return check_known()
     print(__doc__)

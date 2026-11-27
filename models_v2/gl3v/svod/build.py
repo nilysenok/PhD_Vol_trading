@@ -11,29 +11,46 @@ from . import data, render
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "docs/otchety/gl3v/SVOD"
 M17_ALL = ROOT / "docs/otchety/gl3v/M17/M17_ALL.csv"
+TAB_CELLS = ROOT / "docs/otchety/gl3v/TAB/TAB_CELLS.csv"
+U_TABLE = ROOT / "docs/otchety/gl3v/U/U_TABLE.csv"
 OUT = SRC / "SVOD.md"
 
 
-def collect(src: Path = SRC, m17_path: Path = M17_ALL) -> tuple[str | None, list]:
-    """Собрать документ без времени; (None, отказы), если источники не проходят правила."""
+def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, utab: Path = U_TABLE,
+            root: Path = ROOT) -> tuple[str | None, list, list]:
+    """Документ без времени (None, если источники не проходят правила), отказы и список файлов-входов (для проверки «новее SVOD.md»)."""
     probs: list = []
     parts = {}
     for name in ("TSELI", "STATUSY", "OCHERED"):
         parts[name], p = data.read_csv(src / f"{name}.csv", name)
         probs += p
-    if not m17_path.exists():
-        return None, probs + [f"нет файла {m17_path.name}"]
-    lines, och, p = data.assemble(parts["TSELI"], parts["STATUSY"], parts["OCHERED"], data.read_m17(m17_path))
+    need = [m17_path, tab, utab]
+    probs += [f"нет файла {p.name}" for p in need if not p.exists()]
+    if probs:
+        return None, probs, []
+    d = {"m17": data.read_m17(m17_path), "printed": data.read_print(tab), "utab": data.read_utable(utab)}
+    lines, och, p = data.assemble(parts["TSELI"], parts["STATUSY"], parts["OCHERED"], d, lambda rel: (root / rel).is_file())
     probs += p
-    return (None if probs else render.document(lines, och, "{время}")), probs
+    ins = [src / f"{n}.csv" for n in parts] + need + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
+                                                      if data.evidence_path(r["ссылка на доказательство"]) != data.DASH]
+    return (None if probs else render.document(lines, och, "{время}")), probs, ins
 
 
 def _stamp() -> str:
     return subprocess.run(["date", "+%d.%m.%Y %H:%M"], capture_output=True, text=True, check=True).stdout.strip()
 
 
+def late(mtimes: dict, t_out: float) -> list:
+    """Имена входов, изменённых строго позже `SVOD.md` (равное время — не позже): сводка устарела, нужен `--write`."""
+    return sorted(n for n, t in mtimes.items() if t > t_out)
+
+
+def newer(inputs: list, out: Path = OUT) -> list:
+    return late({str(p.relative_to(ROOT)): p.stat().st_mtime for p in inputs if p.exists()}, out.stat().st_mtime)
+
+
 def cmd_write() -> int:
-    text, probs = collect()
+    text, probs, _ = collect()
     if text is None:
         print("ОТКАЗ: " + "; ".join(probs))
         return 1
@@ -43,7 +60,7 @@ def cmd_write() -> int:
 
 
 def cmd_check() -> int:
-    text, probs = collect()
+    text, probs, ins = collect()
     if text is None:
         print("ОТКАЗ: " + "; ".join(probs))
         return 1
@@ -52,6 +69,10 @@ def cmd_check() -> int:
         return 1
     if render.normalize(OUT.read_text(encoding="utf-8")) != render.normalize(text):
         print("ОТКАЗ: SVOD.md расходится с пересборкой из источников (строка времени не сравнивается)")
+        return 1
+    late = newer(ins)
+    if late:
+        print("ОТКАЗ: входы новее SVOD.md (нужен --write): " + "; ".join(late))
         return 1
     print("сверка ок")
     return 0

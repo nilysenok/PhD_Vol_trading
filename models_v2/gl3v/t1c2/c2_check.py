@@ -1,9 +1,11 @@
 """T1 цикл 2: проверки разработчика (GATES_C2). python3 -m models_v2.gl3v.t1c2.c2_check [--g1] [--scope] [--qlike] [--bns] [--k6e] [--pit] [--const] [--k1] [--md5 снимок|сверка]"""
 from __future__ import annotations
 
+import ast
 import hashlib
 import math
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -31,16 +33,67 @@ def g1() -> bool:
     return ok
 
 
+_SCOPE_ARG = {"forecast": 2, "base_forecast": 2, "shares": 0, "panel": 0}  # имя вызова → позиция аргумента scope
+
+
+def _call_scope_problems(tree: ast.AST, name: str) -> list:
+    """Вызовы forecast/base_forecast/shares/panel: scope — только «dev» (литерал, умолчание или имя с умолчанием «dev»)."""
+    funcs = [f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    owner = {id(c): f for f in funcs for c in ast.walk(f) if isinstance(c, ast.Call)}  # внутренняя функция перекрывает внешнюю
+    out = []
+    for c in (n for n in ast.walk(tree) if isinstance(n, ast.Call)):
+        fn = c.func.attr if isinstance(c.func, ast.Attribute) else getattr(c.func, "id", "")
+        if fn not in _SCOPE_ARG:
+            continue
+        i = _SCOPE_ARG[fn]
+        arg = next((k.value for k in c.keywords if k.arg == "scope"), c.args[i] if len(c.args) > i else None)
+        if arg is None and fn != "panel":
+            continue  # умолчание функции движка проверяется ниже
+        if isinstance(arg, ast.Constant) and arg.value == "dev":
+            continue
+        f = owner.get(id(c))
+        dflt = {a.arg: d for a, d in zip(f.args.args[-len(f.args.defaults):], f.args.defaults)} if f and f.args.defaults else {}
+        ok_name = isinstance(arg, ast.Name) and isinstance(dflt.get(arg.id), ast.Constant) and dflt[arg.id].value == "dev"
+        if not ok_name:
+            out.append(f"{name}:{c.lineno}: {fn}(scope не «dev»)")
+    return out
+
+
+def scope_static(sources: dict) -> list:
+    """Статический смысл G4 по {имя файла: текст}: код цикла 2 считает только dev; «full» допустим лишь в assert допустимых значений
+    движка (его вызывает только упрощение U, цикл «U»); умолчание scope у каждой функции — «dev»."""
+    probs = []
+    for name, text in sources.items():
+        if ("walkforward_" + "2022") in text:
+            probs.append(f"{name}: walkforward_2022")
+        tree = ast.parse(text)
+        in_assert = {id(n) for a in ast.walk(tree) if isinstance(a, ast.Assert) for n in ast.walk(a)}
+        probs += [f"{name}:{n.lineno}: «full» вне assert" for n in ast.walk(tree) if isinstance(n, ast.Constant) and n.value == "full" and id(n) not in in_assert]
+        for f in (n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)):
+            d = dict(zip([a.arg for a in f.args.args][-len(f.args.defaults):], f.args.defaults)) if f.args.defaults else {}
+            if "scope" in d and not (isinstance(d["scope"], ast.Constant) and d["scope"].value == "dev"):
+                probs.append(f"{name}:{f.lineno}: {f.name}: умолчание scope не «dev»")
+        probs += _call_scope_problems(tree, name)
+    return probs
+
+
 def scope() -> bool:
-    """G4: dev-панель без дат/t⁺ >= 2022; бары M10 обрезаны <= 2021-12-31; ряды цикла 2 в dev без дат >= 2022."""
+    """G4: dev-панель без дат/t⁺ >= 2022; бары M10 обрезаны <= 2021-12-31; ряды цикла 2 без дат >= 2022; код цикла 2 — только dev
+    (full — лишь у упрощения U: в реестре scope «full» только у цикла «U», dev-строки цикла 2 — только dev)."""
+    from models_v2.gl3v.common import reestr
     data.assert_scope(engine.panel("dev"), "dev")
     d = c2_bns.daily("SBER")
     ok = bool(d["date"].max() <= pd.Timestamp("2021-12-31"))
     for f in sorted(engine.OUT.glob("T1-C2-*_h*.parquet")):
         x = pd.read_parquet(f)
         ok &= bool(x["date"].max() <= pd.Timestamp("2021-12-31") and x["t_plus"].max() <= pd.Timestamp("2021-12-31"))
-    src = "".join(p.read_text() for p in c2_engine.Path(__file__).parent.glob("*.py") if p.name != "c2_check.py")
-    ok &= ("walkforward_" + "2022") not in src and 'scope == "dev"' in src  # код цикла 2 считает только dev
+    here = Path(__file__).parent
+    probs = scope_static({p.name: p.read_text() for p in sorted(here.glob("*.py")) if p.name != "c2_check.py"})
+    rows = reestr.read()
+    probs += [f"реестр: {r['id']} h{r['h']} scope={r['scope']} у цикла 2 (допустим только dev)" for r in rows if r["team"] == "T1" and r["cycle"] == "2" and r["scope"] != "dev"]
+    for p in probs:
+        print("scope:", p)
+    ok &= not probs
     print("scope:", "ok" if ok else "FAIL")
     return ok
 

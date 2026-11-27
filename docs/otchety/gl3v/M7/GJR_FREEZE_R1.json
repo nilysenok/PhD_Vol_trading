@@ -1,0 +1,45 @@
+{
+ "arch": "7.2.0",
+ "calc_sha": "ea059ead0dc48e3ec0640dd6332f4371b526b961f15897201c44a80f3d3a002a",
+ "card_sha": "bae2a1eafaf8520eb07a08f96281eef181785fa01bcbcab37b05e4f473c9de0d",
+ "code_files": {
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+  "models_v2/gl3v/common/m17.py": "cfda125466ffd6d44e67033c8804d1d77cbe2d12142f7ed5dc0637a739c5d85d",
+  "models_v2/gl3v/common/reestr.py": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f",
+  "models_v2/gl3v/common/stats.py": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d",
+  "models_v2/gl3v/m7/gjr.py": "4c32a28846361481d4fdf5a0fe61e0e8fef00697dc125ed7e534f9e1d3640f30",
+  "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/gjr_close.py": "88df586422e92bada98e34c080435d1b10caace0d7365d9f9980a8484a2edfdd",
+  "models_v2/gl3v/m7z/gjr_close_diag.py": "174f6044dd39d52644dd44daff6d8b947daa54d70b8be074c946bbe80b957c30",
+  "models_v2/gl3v/m7z/gjr_close_fit.py": "b419707f102fb97be7848e7ea9bb1abe29cf741967f7c790c6619c54c3f7c232",
+  "models_v2/gl3v/m7z/gjr_close_known.py": "f1d37acb5337a636e1ee8738694a71c8ea23f82e8f75c22986380b37643a3427",
+  "models_v2/gl3v/m7z/gjr_close_run.py": "e25711e71ddfef07aed7deadc60be6a7c89d0a08444de9f3d262d9b491f749b4",
+  "models_v2/gl3v/m7z/gjr_close_tab.py": "ba7d111d33fd958b4ef6718fd86de6b63da479c78c9b1be6c89c6f6f5f0a3d83"
+ },
+ "code_sha": "39e325356f6a5e696210cbe8560994bb5cf593a0a48bc02b360798f74113ac1b",
+ "ids": [
+  "M7z.GJRS.dev",
+  "M7z.GJRS.full",
+  "M7z.GJRS.noirao.full",
+  "M7z.GJRS.print.full"
+ ],
+ "numpy": "2.0.2",
+ "series": {
+  "M7-GJRZ-dev_h1.parquet": "07a2b40c8131df88a783fe149e4e1e3bacfe117827af61d49fa7eeb358487215",
+  "M7-GJRZ-dev_h22.parquet": "dbca7da42fd197aa2dd454b1204cfcf586865a269d0efefa93c6083759517f32",
+  "M7-GJRZ-dev_h5.parquet": "28af23800c4c06dc1aa132d2f7874625dde60753156da822fa151ffb51cea8f6",
+  "M7-GJRZ-dev_steps.csv": "6a185ddbb54911a33a9fa9fca11fcb59dcc748a7dd46a2760e69d33129bf0192",
+  "M7-GJRZ-full_h1.parquet": "b92b31e19362f4ba877012317ff85b070595e5d2556713f748dafba16882547d",
+  "M7-GJRZ-full_h22.parquet": "55dcdc11a78da2a8e72ef56ef073256da8b508b979f3cca0ba5931ec178495c0",
+  "M7-GJRZ-full_h5.parquet": "1beca33b0b89f1b8724f250978e9aa42159182cd5381e1bbf66085760b39f1f0",
+  "M7-GJRZ-full_steps.csv": "cff7fe5403022d49f81e5ee88722b164149aa33984a68096c72162374fec733c",
+  "M7-GJRZD-full_steps.csv": "38743cf1a690a35b266d61706f8fa6609e67d31ffbd27c5fd5d2599d3e0af2e1",
+  "M7-GJRZD-noirao-full_h1.parquet": "e38e9d0719d57889b4ad0cbff9c44ea79d8e8efc40d3f2c054bfb93cb6024280",
+  "M7-GJRZD-noirao-full_h22.parquet": "3a82675cc2e898743de1f8c83bd4d4f6e1e9b6489031aec689cf385442a9efd7",
+  "M7-GJRZD-noirao-full_h5.parquet": "c6051a26cc1de03fdda0e8befe47eb02fafb757ea196d7aab12007bc41a94bbd",
+  "M7-GJRZD-print-full_h1.parquet": "281cb6f710e75d7a6a3bd57d75e6bc78d8f7dbc1c7d53ea75a75b12117b5ae3d",
+  "M7-GJRZD-print-full_h22.parquet": "a884a3e7b8f4a4d2090c418ccb96b632ff69fea05622b384cab13b53fe3e6f21",
+  "M7-GJRZD-print-full_h5.parquet": "4d52a2968decf7dae01861ded388ab46d0b536377a1212f5413fd1984cf979cb"
+ }
+}

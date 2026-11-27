@@ -1,4 +1,4 @@
-"""Чтение источников сводных таблиц и правила отказа (Ж-312, разд. 10)."""
+"""Чтение источников сводных таблиц и правила отказа (Ж-312, разд. 10; Р2-B, толкования (18)–(20))."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import csv
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable, NamedTuple
 
 MODELS = ("GJR-GARCH", "LSTM", "GRU", "HAR-J", "XGBoost", "LightGBM", "Гибрид")  # порядок очереди закрытия (блок, п. 2)
 HS = (1, 5, 22)
@@ -14,21 +15,36 @@ STATUSES = (
     "таргет достигнут", "проводится упрощение", "горизонт завершён", "модель завершена",
 )
 NEED_RESULT = STATUSES[2:]  # статус «есть результат» без текущего ряда в M17_ALL — отказ
+FINISHED = ("горизонт завершён", "модель завершена")  # требуют файла заморозки (`*FREEZE*`) в «ссылке на доказательство»
 STREAMS = ("вычислительный", "исследовательский")
 DASH = "—"
-# какой ряд M17_ALL.csv — «текущий результат» модели (full, М17 и D1)
-CURRENT = {"GJR-GARCH": "gjr", "LSTM": "lstm", "GRU": "gru", "HAR-J": "t1_final", "XGBoost": "t2",
-           "LightGBM": "t3", "Гибрид": "t4_f"}
-# печатное число диссертации: подпись окна и ряд M17_ALL.csv, по которому оно сверяется (D1, 3 знака)
-PRINTED = {"GJR-GARCH": ("тест 2019", "gjr_t19"), "LSTM": ("тест 2019", "lstm_t19"), "GRU": ("тест 2019", "gru_t19"),
-           "HAR-J": ("full D1", "har_pr"), "XGBoost": ("full D1", "xgb_pr"), "LightGBM": ("full D1", "lgb_pr"),
-           "Гибрид": ("full D1", "hyb_pr")}
-WINDOW = {"full D1": "full", "тест 2019": "test2019"}
+# ряд M17_ALL.csv — «текущий результат» модели (full и тест 2019, М17 и D1); лучший принятый ряд цикла 3 по ячейкам (модель, h):
+# LightGBM h = 22 — F3 (Р2-B п. 7); HAR-J h = 5 — HAR-C (контроль — толкование (22)); XGBoost h = 1 — ансамбль зёрен (Р2-B2 п. 2)
+CURRENT = {"GJR-GARCH": "gjrz", "LSTM": "lstm", "GRU": "gru", "HAR-J": "t1_final", "XGBoost": "t2", "LightGBM": "t3", "Гибрид": "t4_f"}
+CURRENT_H = {("LightGBM", 22): "T3c3.F3", ("HAR-J", 5): "T1-C3-HARC-F", ("XGBoost", 1): "T2-C3-ENS.full"}
+TEST19 = ("GJR-GARCH", "LSTM", "GRU")  # окно диссертации — тест 2019: «текущий, тест 2019» рядом с full (толкование (20))
+# печатное число диссертации — ячейка TAB/TAB_CELLS.csv (таблица, строка); воспроизведение — ряд M17_ALL.csv (D1, 3 знака): подпись окна, ряд, окно
+PRINT_CELL = {"GJR-GARCH": ("3.6", "GJR-GARCH"), "LSTM": ("3.6", "LSTM"), "GRU": ("3.6", "GRU"),
+              "HAR-J": ("3.7", "HAR-J"), "XGBoost": ("3.7", "XGBoost"), "LightGBM": ("3.7", "LightGBM"), "Гибрид": ("3.7", "Гибридная")}
+REPRO = {"GJR-GARCH": ("тест 2019", "gjr_t19", "test2019"), "LSTM": ("тест 2019", "lstm_t19", "test2019"), "GRU": ("тест 2019", "gru_t19", "test2019"),
+         "HAR-J": ("full D1", "har_pr", "full"), "XGBoost": ("full D1", "xgb_pr", "full"), "LightGBM": ("full D1", "lgb_pr", "full"),
+         "Гибрид": ("full D1", "hyb_pr", "full")}
+SIMPLE_VARIANT = "наиболее простая, достигающая цели"  # строка U_TABLE.csv
+TOL_U = 1e-6  # М17 простой версии: U_TABLE.csv (10 знаков) против M17_ALL.csv (6 знаков)
 HEADS = {
-    "TSELI": ["модель", "h", "диссертация", "окно диссертации", "цель Ж-312", "источник"],
+    "TSELI": ["модель", "h", "окно диссертации", "цель Ж-312", "источник"],
     "STATUSY": ["модель", "h", "статус", "статус проверки", "простая версия", "ссылка на доказательство", "источник"],
     "OCHERED": ["модель", "активные расчёты", "задачи кодера", "следующий этап", "поток", "источник"],
 }
+
+
+class M(NamedTuple):
+    """Строка M17_ALL.csv, нужная сводке."""
+    m17: float
+    d1: float
+    n_rows: int
+    loto_max: float
+    loto_max_ticker: str
 
 
 @dataclass(frozen=True)
@@ -37,13 +53,17 @@ class Line:
     h: int
     diss: float
     diss_label: str
+    repro: float | None  # D1 сохранённого печатного ряда, 3 знака
+    repro_ok: bool | None  # совпало с печатью
+    cur_t19: float | None  # М17 текущего ряда на тесте 2019 (только GJR, LSTM, GRU)
+    cur_key: str
     target: float | None
     status: str
     check: str
     simple_id: str
     simple: float | None
-    m17: float | None
-    d1: float | None
+    simple_params: int | None
+    cur: M | None
 
 
 def read_csv(path: Path, name: str) -> tuple[list, list]:
@@ -57,17 +77,35 @@ def read_csv(path: Path, name: str) -> tuple[list, list]:
 
 
 def read_m17(path: Path) -> dict:
-    """(ряд, h, окно) -> (М17, D1) или None, если ряда нет (статус не «ок»)."""
+    """(ряд, h, окно) -> M или None, если ряда нет (статус не «ок»)."""
     out = {}
     with path.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             try:
-                v = (float(r["M17"]), float(r["D1"]))
+                v = M(float(r["M17"]), float(r["D1"]), int(float(r["n_rows"])), float(r["loto_max"]), r["loto_max_ticker"])
             except ValueError:
                 v = None
-            ok = r["status"] == "ок" and v is not None and all(math.isfinite(x) for x in v)
+            ok = r["status"] == "ок" and v is not None and all(math.isfinite(x) for x in v[:2])
             out[(r["model"], int(r["h"]), r["window"])] = v if ok else None
     return out
+
+
+def read_print(path: Path) -> dict:
+    """(таблица, строка, столбец) -> печатное число диссертации (TAB_CELLS.csv; нечисловые ячейки — «+64%» — пропущены)."""
+    out = {}
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                out[(r["таблица"], r["строка"], r["столбец"])] = float(r["диссертация_печать"].replace(",", "."))
+            except ValueError:
+                pass
+    return out
+
+
+def read_utable(path: Path) -> dict:
+    """(id ряда, h) -> (параметры, М17 full) строки «наиболее простая, достигающая цели» U_TABLE.csv."""
+    with path.open(encoding="utf-8", newline="") as f:
+        return {(r["id"], int(r["h"])): (int(r["params"]), float(r["m17_full"])) for r in csv.DictReader(f) if r["variant"] == SIMPLE_VARIANT}
 
 
 def _num(s: str, where: str, probs: list, dash: bool = False):
@@ -119,22 +157,29 @@ def _ochered(rows: list, probs: list) -> dict:
     return idx
 
 
-def _diss(m: str, h: int, t: dict, m17: dict, probs: list):
+def evidence_path(s: str) -> str:
+    """Путь из «ссылки на доказательство»: текст до « (» — пометка ряда в скобках к пути не относится."""
+    return s.split(" (")[0].strip()
+
+
+def _printed(m: str, h: int, t: dict, m17: dict, printed: dict, probs: list) -> tuple:
     where = f"{m} h={h}: диссертация"
-    label, key = PRINTED[m]
+    label, key, win = REPRO[m]
     if t["окно диссертации"] != label:
         probs.append(f"{where}: окно «{t['окно диссертации']}» вместо «{label}»")
-    x = _num(t["диссертация"], where, probs)
-    row = m17.get((key, h, WINDOW[label]))
-    if row is None:
-        probs.append(f"{where}: в M17_ALL.csv нет печатного ряда {key}/{h}/{WINDOW[label]}")
-    elif x is not None and abs(round(row[1], 3) - x) > 1e-9:
-        probs.append(f"{where}: {x} ≠ D1 {key} = {round(row[1], 3)} (M17_ALL.csv)")
-    return x, label
+    tab, row = PRINT_CELL[m]
+    x = printed.get((tab, row, f"H={h}"))
+    if x is None:
+        probs.append(f"{where}: в TAB_CELLS.csv нет печатного числа таблицы {tab}, строка {row}, H={h}")
+    rep = m17.get((key, h, win))
+    if rep is None:
+        probs.append(f"{where}: в M17_ALL.csv нет сохранённого ряда {key}/{h}/{win}")
+    ok = None if x is None or rep is None else abs(round(rep.d1, 3) - x) < 1e-9
+    return (math.nan if x is None else x), label, (None if rep is None else round(rep.d1, 3)), ok
 
 
-def _checks(m: str, h: int, status: str, target, cur, probs: list) -> None:
-    where = f"{m} h={h}"
+def _checks(m: str, h: int, s: dict, target, cur, exists: Callable, probs: list) -> None:
+    where, status = f"{m} h={h}", s["статус"]
     if status not in STATUSES:
         probs.append(f"{where}: статус «{status}» вне восьми слов блока")
     if status in NEED_RESULT and cur is None:
@@ -142,28 +187,47 @@ def _checks(m: str, h: int, status: str, target, cur, probs: list) -> None:
     if status == "таргет достигнут":
         if target is None or cur is None:
             probs.append(f"{where}: «таргет достигнут» без цели или без М17")
-        elif cur[0] > target:
-            probs.append(f"{where}: «таргет достигнут», но М17 {cur[0]:.4f} > цели {target}")
+        elif cur.m17 > target:
+            probs.append(f"{where}: «таргет достигнут», но М17 {cur.m17:.4f} > цели {target}")
+    ev = evidence_path(s["ссылка на доказательство"])
+    if ev != DASH and not exists(ev):
+        probs.append(f"{where}: ссылка на доказательство — нет файла {ev}")
+    if status in FINISHED and not (ev != DASH and "FREEZE" in Path(ev).name and exists(ev)):
+        probs.append(f"{where}: статус «{status}» без файла заморозки (*FREEZE*) в ссылке на доказательство")
 
 
-def _line(m: str, h: int, t: dict, s: dict, m17: dict, probs: list) -> Line:
-    diss, label = _diss(m, h, t, m17, probs)
+def _simple(m: str, h: int, sid: str, target, m17: dict, utab: dict, probs: list) -> tuple:
+    if sid == DASH:
+        return None, None
+    sv, u = m17.get((sid, h, "full")), utab.get((sid, h))
+    if sv is None or u is None:
+        probs.append(f"{m} h={h}: простая версия «{sid}» — нет ряда в M17_ALL.csv (full, ок) или строки в U_TABLE.csv")
+        return None, None
+    if abs(sv.m17 - u[1]) > TOL_U:
+        probs.append(f"{m} h={h}: простая версия {sid}: М17 {sv.m17:.6f} в M17_ALL.csv ≠ {u[1]:.6f} в U_TABLE.csv")
+    if target is not None and sv.m17 > target:
+        probs.append(f"{m} h={h}: простая версия {sid}: М17 {sv.m17:.4f} > цели {target}")
+    return sv.m17, u[0]
+
+
+def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: list) -> Line:
+    m17 = src["m17"]
+    diss, label, rep, ok = _printed(m, h, t, m17, src["printed"], probs)
     target = _num(t["цель Ж-312"], f"{m} h={h}: цель", probs, dash=True)
-    cur = m17.get((CURRENT[m], h, "full"))
-    _checks(m, h, s["статус"], target, cur, probs)
-    sid, simple = s["простая версия"], None
-    if sid != DASH:
-        sv = m17.get((sid, h, "full"))
-        if sv is None:
-            probs.append(f"{m} h={h}: простая версия «{sid}» — нет ряда в M17_ALL.csv (full, ок)")
-        else:
-            simple = sv[0]
-    return Line(m, h, diss if diss is not None else math.nan, label, target, s["статус"], s["статус проверки"],
-                sid, simple, cur[0] if cur else None, cur[1] if cur else None)
+    key = CURRENT_H.get((m, h), CURRENT[m])
+    cur = m17.get((key, h, "full"))
+    _checks(m, h, s, target, cur, exists, probs)
+    simple, params = _simple(m, h, s["простая версия"], target, m17, src["utab"], probs)
+    t19 = m17.get((key, h, "y2019")) if m in TEST19 else None
+    if m in TEST19 and t19 is None:
+        probs.append(f"{m} h={h}: нет текущего ряда {key} на окне 2019 (тест 2019) в M17_ALL.csv")
+    return Line(m, h, diss, label, rep, ok, None if t19 is None else t19.m17, key, target, s["статус"], s["статус проверки"],
+                s["простая версия"], simple, params, cur)
 
 
-def assemble(tseli: list, statusy: list, ochered: list, m17: dict) -> tuple[list, dict, list]:
+def assemble(tseli: list, statusy: list, ochered: list, src: dict, exists: Callable) -> tuple[list, dict, list]:
+    """src: {"m17": read_m17, "printed": read_print, "utab": read_utable}; exists(путь от корня) — есть ли файл (для заморозки и доказательств)."""
     probs: list = []
     ti, si, oi = _index_mh(tseli, "TSELI", probs), _index_mh(statusy, "STATUSY", probs), _ochered(ochered, probs)
-    lines = [_line(m, h, ti[(m, h)], si[(m, h)], m17, probs) for m in MODELS for h in HS if (m, h) in ti and (m, h) in si]
+    lines = [_line(m, h, ti[(m, h)], si[(m, h)], src, exists, probs) for m in MODELS for h in HS if (m, h) in ti and (m, h) in si]
     return lines, oi, probs

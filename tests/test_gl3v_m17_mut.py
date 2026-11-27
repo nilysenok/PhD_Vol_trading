@@ -103,18 +103,34 @@ def test_mutant_is_caught(tag):
     assert expected in [f[0] for f in failed], f"мутант {tag} не пойман проверкой {expected}; упали: {failed}"
 
 
-HOLE = pytest.mark.xfail(strict=True, reason="ДЫРА встроенной проверки: ветка «у бумаги нет значения» в m17() недостижима через per_ticker "
-                         "(тот отказывает раньше), check_known её не исполняет; мутант «NaN молча отброшен» на боевом пути эквивалентен, "
-                         "ловится только прямым вызовом m17(T) с NaN (test_gl3v_m17_known.py::test_refusal_nan_in_ticker_table)")
-
-
-@pytest.mark.parametrize("tag", [pytest.param(t, marks=HOLE) if t == "silent_drop_nan" else t for t in sorted(MUTANTS)])
-def test_builtin_check_known_catches_mutant(tag, capsys):
-    """Встроенная `--check-known` (G1 автора) тоже должна падать на мутанте."""
-    m = H.mutant("m17", *MUTANTS[tag][0], tag="ck_" + tag)
+def _check_known_rc(m, capsys) -> int:
     try:
         rc = m.check_known()
     except Exception:  # noqa: BLE001 — исключение внутри проверки = «поймано», но не rc 1
         rc = 1
     capsys.readouterr()
-    assert rc == 1, f"check_known не заметила мутант {tag}"
+    return rc
+
+
+@pytest.mark.parametrize("tag", sorted(MUTANTS))
+def test_builtin_check_known_catches_mutant(tag, capsys):
+    """Встроенная `--check-known` (G1 автора) тоже должна падать на мутанте. Дыра «NaN молча отброшен» закрыта Р2-B (ветка
+    «таблица бумаг: у бумаги нет значения» в check_known); метка xfail снята Р2-TST2 после проверки на мутанте."""
+    m = H.mutant("m17", *MUTANTS[tag][0], tag="ck_" + tag)
+    assert _check_known_rc(m, capsys) == 1, f"check_known не заметила мутант {tag}"
+
+
+NAN_OLD = MUTANTS["silent_drop_nan"][0][0][0]
+NAN_VARIANTS = {   # другие способы обойти отказ при NaN у бумаги: каждый обязан ловиться встроенной проверкой
+    "fillna_zero": "    T = T.fillna(0.0)\n",
+    "fillna_mean": "    T = T.fillna(T.mean())\n",
+    "check_only_all_nan": '    if T.isna().all().all():\n        raise M17Refusal("у бумаги нет значения: М17 не считается")\n',
+    "refusal_removed": "    pass\n",
+}
+
+
+@pytest.mark.parametrize("tag", sorted(NAN_VARIANTS))
+def test_builtin_check_known_catches_nan_variants(tag, capsys):
+    assert _check_known_rc(H.real("m17"), capsys) == 0, "оригинал обязан проходить check_known (иначе поимка мутанта ничего не значит)"
+    m = H.mutant("m17", (NAN_OLD, NAN_VARIANTS[tag]), tag="nanv_" + tag)
+    assert _check_known_rc(m, capsys) == 1, f"check_known не заметила вариант обхода отказа при NaN: {tag}"

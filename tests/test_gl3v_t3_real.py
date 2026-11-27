@@ -28,9 +28,30 @@ def _older_than_registration(skip: str | None = None) -> set:
     return bad
 
 
+DEV_PREFIXES = ("T3.", "T3c2.")  # циклы 1–2; ряды цикла 3 и T3-FULL — по реестру
+
+
+def _reg_scopes() -> dict:
+    """id → scope из реестра (T3, kind == reg); один id — один scope."""
+    return {r["id"]: r["scope"] for r in csv.DictReader(open(REAL_REG, encoding="utf-8")) if r["kind"] == "reg" and r["team"] == "T3"}
+
+
+def _is_dev_series(name: str, scopes: dict) -> bool | None:
+    """True — dev, False — full, None — не классифицирован (тест падает, а не пропускает)."""
+    for sid, sc in scopes.items():
+        if name.startswith(sid + ".h"):
+            return sc == "dev"
+    return True if name.startswith(DEV_PREFIXES) else None
+
+
 def test_real_series_dev_only_and_es_blocks_before_step():
     cut = pd.Timestamp("2021-12-31")
-    bad = [p.name for p in sorted(REAL_OUT.glob("*.parquet")) if "FULL" not in p.name and pd.read_parquet(p, columns=["date"])["date"].max() > cut]
+    scopes, files = _reg_scopes(), sorted(REAL_OUT.glob("*.parquet"))
+    kind = {p: _is_dev_series(p.name, scopes) for p in files}
+    unknown = [p.name for p, k in kind.items() if k is None]
+    assert not unknown, f"ряд не в реестре и не циклы 1–2: {unknown[:5]}"
+    assert any(k is False for k in kind.values()), "в выборке нет full-рядов: фильтр не проверяется"
+    bad = [p.name for p, k in kind.items() if k and pd.read_parquet(p, columns=["date"])["date"].max() > cut]
     assert not bad, f"даты ≥ 2022 в рядах dev: {bad[:5]}"
     for h in (1, 5, 22):
         es = pd.read_parquet(REAL_OUT / f"T3.S1a.r2.h{h}.es.s42.parquet")

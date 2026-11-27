@@ -1,0 +1,26 @@
+{
+ "5": {
+  "accepted": true,
+  "failed": [],
+  "accepted_literal": false,
+  "failed_literal": [
+   "c6_control"
+  ],
+  "delta": 1.341935161637764,
+  "p1": 0.0018306929566153625,
+  "ctrl_delta": 0.32309093249928145
+ },
+ "22": {
+  "accepted": false,
+  "failed": [
+   "c6_control"
+  ],
+  "accepted_literal": false,
+  "failed_literal": [
+   "c6_control"
+  ],
+  "delta": 1.0760874401650744,
+  "p1": 0.007358713407362306,
+  "ctrl_delta": 0.8039249883529553
+ }
+}

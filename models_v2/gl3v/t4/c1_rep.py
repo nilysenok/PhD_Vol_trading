@@ -18,8 +18,8 @@ SC = ("O", "C")
 V1C0 = O.ROOT / "docs/otchety/gl3v/T4/C0/C0_V1_table.csv"
 
 
-def load(sc: str, h: int) -> dict:
-    with open(O.DATA / f"C1_unit_h{h}_{sc}.pkl", "rb") as f:
+def load(sc: str, h: int, rev: str = "") -> dict:
+    with open(O.DATA / f"C1_unit_h{h}_{sc}{rev}.pkl", "rb") as f:
         return pickle.load(f)
 
 
@@ -40,15 +40,19 @@ def n_written() -> int:
     return int(n[0])
 
 
-def tables(n_prog: int | None = None) -> dict:
+def tables(n_prog: int | None = None, scales: tuple = SC, rev: str = "") -> dict:
+    """Таблицы цикла из `C1_unit_h<h>_<scale><rev>.pkl`; `scales`/`rev` — для ревизии r2 (только шкала С, `c1_r2`)."""
     n_prog = FIN.n_program() if n_prog is None else n_prog
     t_main, t_year, t_tick, t_ctl, t_stat, t_r1, fam = [], [], [], [], [], [], []
+    empty_chain = set()  # (шкала, h) с пустой цепочкой: F ≡ B0, улучшения гибрида нет
     v1 = pd.read_csv(V1C0, index_col=0)
-    for sc in SC:
+    for sc in scales:
         for h in O.H:
-            u = load(sc, h)
+            u = load(sc, h, rev)
             fr, L = _wide(u)
             d1 = u["d1"]
+            if not u["chain"]:
+                empty_chain.add((sc, h))
             by_y, by_t = evalq.by_year(L, list(u["series"])), evalq.by_ticker(L, list(u["series"]))
             best_ml = min(d1["X"], d1["L"])
             row = dict(scale=sc, h=h, branch=u["branch"], B0=u["b0"], chain="+".join(u["chain"]) or "-", D1_H=d1["H"], D1_X=d1["X"], D1_L=d1["L"],
@@ -78,6 +82,9 @@ def tables(n_prog: int | None = None) -> dict:
     out = []
     for sc, g in st.groupby("scale", sort=False):
         out += FIN.holm_rows(g.to_dict("records"), n_prog)
+    for r in out:  # F ≡ B0: «HAR-J лучше ML-канала» — не улучшение гибрида, подтверждения нет (№ 216 б)
+        if (r["scale"], r["h"]) in empty_chain:
+            r["confirmed"] = False
     return dict(main=pd.DataFrame(t_main), years=pd.DataFrame(t_year), tickers=pd.DataFrame(t_tick), controls=pd.DataFrame(t_ctl),
                 stats=pd.DataFrame(out), r1=pd.DataFrame(t_r1), n_prog=n_prog)
 
@@ -89,7 +96,7 @@ def md(t: dict) -> str:
     f = lambda d: d.round(4).to_markdown(index=False)  # noqa: E731
     m, s = t["main"], t["stats"]
     txt = [f"# Гибрид (команда 4), цикл 1, dev 2017–2021, D1 (QLIKE, среднее годовых, 17 бумаг)",
-           "", "Статус: разработка 2018–2021 (2017 — прогрев), до открытия теста; карточка `C1_CARD.md` sha256 " + O.card_sha()[:16] + "; код sha256 " + O.code_sha()[:16],
+           "", "Статус: разработка 2018–2021 (2017 — прогрев), до открытия теста; карточка `C1_CARD.md` sha256 " + O.registered_card_sha() + " (при регистрации, до расчёта); код sha256 " + O.registered_code_sha(),
            "Ворота П-1 (Σr² M10 = RV шкалы О) провалены (`C1_GATE_P1.csv`): ступени W, U, D, G, X считались на шкале С (RV основной сессии 10:00–18:40), "
            "каналы пересчитаны множителем L1. Шкалы О и С не сопоставимы: сравнивать D1 можно только внутри одной шкалы.",
            "V7 не запускался: три id (T4.V7, h = 1, 5, 22) зарезервированы в реестре (Q-T4-3).", "",
@@ -99,6 +106,24 @@ def md(t: dict) -> str:
     return "\n".join(txt) + "\n"
 
 
+TOL = 1e-12
+
+
+def same_table(saved: pd.DataFrame, new: pd.DataFrame, tol: float = TOL) -> bool:
+    """Сохранённая таблица = пересобранной: те же столбцы и число строк; числа — с допуском `tol` (abs и rel); остальные столбцы
+    (`confirmed`, `accepted`, имена, цепочки) — точно, по тексту значения."""
+    if list(saved.columns) != list(new.columns) or len(saved) != len(new):
+        return False
+    for c in saved.columns:
+        a, b = saved[c], new[c]
+        if pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b) and not pd.api.types.is_bool_dtype(a) and not pd.api.types.is_bool_dtype(b):
+            if not np.allclose(a.to_numpy(float), b.to_numpy(float), rtol=tol, atol=tol, equal_nan=True):
+                return False
+        elif not (a.astype(str).to_numpy() == b.astype(str).to_numpy()).all():
+            return False
+    return True
+
+
 def main(argv: list) -> None:
     if "--check" in argv:
         n_w = n_written()
@@ -106,7 +131,7 @@ def main(argv: list) -> None:
         bad = ["N записи больше N реестра"] if n_w > FIN.n_program() else []
         for k, nm in NAMES.items():
             p = O.DOC / f"{nm}.csv"
-            if not p.exists() or not np.allclose(pd.read_csv(p).select_dtypes("number").to_numpy(), t[k].select_dtypes("number").to_numpy(), equal_nan=True):
+            if not p.exists() or not same_table(pd.read_csv(p), t[k]):
                 bad.append(nm)
         p = O.DOC / "C1_DEV.md"
         if not p.exists() or p.read_text(encoding="utf-8") != md(t):

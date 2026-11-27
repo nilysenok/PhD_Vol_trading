@@ -1,5 +1,4 @@
 {
- "cache_1020_files": "b646a9444156df43bb5138a1488398ac5d86c4d994481570146f290d1f4ff24f",
  "code": {
   "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
   "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
@@ -9,16 +8,36 @@
   "models_v2/gl3v/m7/nn.py": "ccade45d682a20a03e4ee0d543a5ff8f69d9afb0a112a777f806309948b63082",
   "models_v2/gl3v/m7/run.py": "fbb33ab50282713725731e5f49b4383bda0cf9892da02f159b21d9c96d6bc7ce",
   "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/frz.py": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4",
+  "models_v2/gl3v/m7z/nn_close.py": "7d697e7705e6071076603cc12e4479bec50624db5f800aae1c35e408ff909ce7",
+  "models_v2/gl3v/m7z/nn_close_acc.py": "061da20a969a778d392835b9e1cf4b45467e8f1acdb85ee956d6da09cf46217e",
+  "models_v2/gl3v/m7z/nn_close_known.py": "33a6c3034e3d37c2912b0285ff6ca67ab269630f598e0de0bcd850f733d74bd6",
+  "models_v2/gl3v/m7z/nn_close_tab.py": "2d00b637384e0dd3f7b8b8f27e32e1b9458f7d322bc1bdbbde15848c462e9ac9"
+ },
+ "code_in_commit": {
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+  "models_v2/gl3v/common/m17.py": "cfda125466ffd6d44e67033c8804d1d77cbe2d12142f7ed5dc0637a739c5d85d",
+  "models_v2/gl3v/common/reestr.py": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f",
+  "models_v2/gl3v/common/stats.py": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d",
+  "models_v2/gl3v/m7/nn.py": "ccade45d682a20a03e4ee0d543a5ff8f69d9afb0a112a777f806309948b63082",
+  "models_v2/gl3v/m7/run.py": "fbb33ab50282713725731e5f49b4383bda0cf9892da02f159b21d9c96d6bc7ce",
+  "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/m7z/frz.py": null,
   "models_v2/gl3v/m7z/nn_close.py": "964c651558f2a9b5e1d3a133a9901460dadbf5034ca942c9c3274cf6012b289b",
   "models_v2/gl3v/m7z/nn_close_acc.py": "061da20a969a778d392835b9e1cf4b45467e8f1acdb85ee956d6da09cf46217e",
   "models_v2/gl3v/m7z/nn_close_known.py": "33a6c3034e3d37c2912b0285ff6ca67ab269630f598e0de0bcd850f733d74bd6",
   "models_v2/gl3v/m7z/nn_close_tab.py": "3cc343bca65295068512b52261c9edef46b813a8d9b6d804fcc9bb24cb88d5fb"
  },
+ "code_sha": "747c4ed38233fe02823d03fe4798a85a40b8a0ada3676f2b22612e049dcc0422",
+ "commit": "83318e8ad831b542dc004220e483e2ea9a376a6f",
+ "inputs": {},
  "params_sha": {
   "GRU": "0ddb270a50639af2d03aaa9ff6496673ae9cf5db9305e5533c0abdcca16c4336",
   "LSTM": "293b1e239b9eea66526c7bd02fb8a6ac329a87d2bec0db1c512165deb7f17d60"
  },
  "series": {
+  "cache_1020_files": "b646a9444156df43bb5138a1488398ac5d86c4d994481570146f290d1f4ff24f",
   "data/regen/gl3v/M7/M7-GJRNOW-dev.parquet": "4d5b31733d93cd18cc131138bc1d0d27a2d1ecfc75c12809e086c6e8e5b4304e",
   "data/regen/gl3v/M7/M7-GJRNOW-full.parquet": "dbf5e6e6f9ee8a7d96e6f7573f88a513759923ff7293b8f5d7d83c5d92d30fd1",
   "data/regen/gl3v/M7/M7-GRU-dev_h1.parquet": "d0e26199d75fabd5c7dba35b7a873e1966b5aaee37b46a7a916e2be12b26238c",
@@ -44,6 +63,7 @@
   "moex_volatility/data/predictions/test_2019/lstm_h22.parquet": "103df256a276b97170dfef5d2cb2d584a749077c8059ac2c1a25045eca9c9d28",
   "moex_volatility/data/predictions/test_2019/lstm_h5.parquet": "8895be50a3df8c8acf036a3eebb68b0cba68cce8753c2de20b5bc17eed4c9516"
  },
+ "v": "m7z-freeze-2",
  "versions": {
   "numpy": "2.0.2",
   "pandas": "2.3.3",
@@ -51,5 +71,5 @@
   "scipy": "1.13.1",
   "torch": "2.8.0"
  },
- "written": "2026-11-27T13:21:40"
+ "written": "2026-11-27T14:10:06"
 }

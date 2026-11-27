@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import functools
 import os
 
 for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -17,7 +18,7 @@ import pandas as pd  # noqa: E402
 from models_v2.gl3v.common import data as D  # noqa: E402
 from models_v2.gl3v.common import evalq, m17, stats  # noqa: E402
 
-from ..m7 import spec  # noqa: E402
+from ..m7 import gjr, spec  # noqa: E402
 
 T1 = spec.ROOT / "data/regen/gl3v/T1"
 SAVED = spec.ROOT / "moex_volatility/data/predictions/test_2019"
@@ -28,7 +29,8 @@ LABEL = {"lstm": "LSTM", "gru": "GRU", "const": "константа по бум�
 YEARS = {"dev": tuple(range(2017, 2022)), "full": tuple(range(2017, 2026)), "y2019": (2019,)}
 TOL_EQ = 1e-9   # «равно» в счёте бумаг — как в `m17_table`
 # варианты константы: main = среднее RV обучающей части шага NN (t⁺ ≤ 31.12.(Y−2)) — задано листом; остальные — раскрытие чувствительности
-CONST_MAIN, CONST_VARIANTS = "mean_tr", ("mean_tr", "mean_cl", "gmean_tr")
+# mean_noart (Р2-M7, Н-2) — только диагностика: то же среднее без пар, у которых цель — дата артефакта данных (бар |r| > 20 000 б.п.); в основную строку не входит
+CONST_MAIN, CONST_VARIANTS = "mean_tr", ("mean_tr", "mean_cl", "gmean_tr", "mean_noart")
 
 
 def read_nn(model: str, scope: str, h: int) -> pd.DataFrame:
@@ -56,12 +58,32 @@ def saved(model: str, h: int) -> pd.DataFrame:
     return evalq.from_saved(pd.read_parquet(SAVED / f"{model}_h{h}.parquet")).assign(date=lambda x: pd.to_datetime(x["date"]))
 
 
+@functools.lru_cache(maxsize=None)
+def artefact_dates(tk: str) -> tuple:
+    """Даты баров бумаги с |r| > 20 000 б.п. (правило данных M7: у GJR r := 0; единственный такой бар — IRAO 2015-01-20, RV дня 21,89)."""
+    b = gjr.load_bars(tk, "full")
+    return tuple(pd.to_datetime(b.loc[b["bad"], "date"].unique()))
+
+
+def feature_sd(g: pd.DataFrame, h: int, Y: int, col: str = "rv") -> tuple:
+    """СКО (ddof = 1) признака `col` по обучающим строкам шага Y (`nn.split`) — с датой артефакта и без неё (строки с датой t = дата артефакта)."""
+    from ..m7 import nn
+    tr, _, _ = nn.split(g, h, Y)
+    x = g[col].to_numpy(dtype=float)[tr]
+    art = np.isin(pd.to_datetime(g["date"]).to_numpy()[tr], np.array(artefact_dates(str(g["ticker"].iloc[0])), dtype="datetime64[ns]"))
+    return float(np.std(x, ddof=1)), float(np.std(x[~art], ddof=1))
+
+
 def const_f(g: pd.DataFrame, h: int, Y: int, variant: str) -> float:
     """Константа бумаги на шаге Y. mean_tr — среднее RV пар обучения NN (`nn.split`: t⁺ ≤ 31.12.(Y−2)); mean_cl — среднее RV закрытых
-    пар t⁺ ≤ 31.12.(Y−1) (информация HAR-J на начало года Y); gmean_tr — exp(среднее ln RV) пар обучения NN."""
+    пар t⁺ ≤ 31.12.(Y−1) (информация HAR-J на начало года Y); gmean_tr — exp(среднее ln RV) пар обучения NN;
+    mean_noart — mean_tr без пар, у которых цель — дата артефакта данных (диагностика Н-2)."""
     from ..m7 import nn   # импорт torch — только здесь; потоки уже закреплены в начале модуля
     tr, _, _ = nn.split(g, h, Y)
     y = g[f"y{h}"].to_numpy(dtype=float)
+    if variant == "mean_noart":
+        art = np.isin(pd.to_datetime(g[f"tp{h}"]).to_numpy(), np.array(artefact_dates(str(g["ticker"].iloc[0])), dtype="datetime64[ns]"))
+        return float(y[tr][~art[tr]].mean())
     if variant == "mean_tr":
         return float(y[tr].mean())
     if variant == "gmean_tr":
