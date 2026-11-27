@@ -43,7 +43,7 @@ DEV_YEARS = tuple(range(2017, 2022))
 
 
 def calc_sha() -> str:
-    return R.sha_of(R.closure([HERE.parent / n for n in CALC_FILES]))
+    return R.sha_of_v1(R.closure([HERE.parent / n for n in CALC_FILES]))
 
 
 def params(kind: str, scope: str) -> dict:

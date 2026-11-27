@@ -140,7 +140,7 @@ def cmd_freeze(ref: str) -> int:
     import arch
     import numpy
     code = R.closure([Path(__file__)])
-    extra = {"calc_sha": RUN.calc_sha(), "card_sha": R.sha_of([RUN.CARD]), "arch": arch.__version__, "numpy": numpy.__version__,
+    extra = {"calc_sha": RUN.calc_sha(), "card_sha": R.file_sha(RUN.CARD), "arch": arch.__version__, "numpy": numpy.__version__,
              "ids": sorted(i for d in RUN.IDS.values() for i in d.values())}
     frz.write(FREEZE, frz.build(ref, code, series_now(), inputs_now(), extra))
     print("записано:", FREEZE.name)

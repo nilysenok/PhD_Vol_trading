@@ -125,13 +125,13 @@ def cmd_write() -> int:
 
 
 def _series_now() -> dict:
-    return {f.name: R.sha_of([f]) for f in R.series_files()}
+    return {f.name: R.file_sha(f) for f in R.series_files()}
 
 
 def _inputs_now() -> dict:
     """Входы отчёта вне ряда GJR: HAR-J К0, печатный файл v2b, M7-GJRNOW (их менять — дело владельцев; здесь — только предупреждение)."""
     files = [Path(str(K0).format(h=h)) for h in spec.HORIZONS] + [Path(str(V2B).format(h=h)) for h in spec.HORIZONS] + sorted(R.OUT.glob("M7-GJRNOW-*"))
-    return {frz.rel(f): R.sha_of([f]) for f in files}
+    return {frz.rel(f): R.file_sha(f) for f in files}
 
 
 def _registry_problems() -> tuple:
@@ -165,7 +165,7 @@ def cmd_freeze(ref: str) -> int:
     import arch
     import numpy
     code = R.closure([R.HERE.parent / n for n in R.CALC_FILES] + [Path(__file__)])
-    extra = {"calc_sha": R.calc_sha(), "card_sha": R.sha_of([R.CARD]), "arch": arch.__version__, "numpy": numpy.__version__, "ids": sorted(R.IDS.values())}
+    extra = {"calc_sha": R.calc_sha(), "card_sha": R.file_sha(R.CARD), "arch": arch.__version__, "numpy": numpy.__version__, "ids": sorted(R.IDS.values())}
     frz.write(R.FREEZE, frz.build(ref, code, _series_now(), _inputs_now(), extra))
     print("записано:", R.FREEZE.name)
     return 0

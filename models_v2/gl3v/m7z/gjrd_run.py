@@ -39,7 +39,7 @@ POOLS = 4
 
 def calc_sha() -> str:
     """sha кода, влияющего на ряды: замыкание модулей счёта по импортам (отчёт и тесты не входят)."""
-    return R.sha_of(R.closure([HERE.parent / n for n in CALC_FILES]))
+    return R.sha_of_v1(R.closure([HERE.parent / n for n in CALC_FILES]))
 
 
 def params(scope: str) -> dict:

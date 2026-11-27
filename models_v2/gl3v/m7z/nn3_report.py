@@ -40,6 +40,8 @@ def n_own() -> int:
     for i, r in enumerate(rows):
         if r["kind"] == "reg" and r["id"] in mine:
             last = i
+    if last < 0:
+        raise SystemExit("нет регистрации своих id NN3")
     pairs = {(r["id"], r.get("h")) for r in rows[:last + 1] if r["kind"] == "reg" and r["scope"] in reestr.COUNTED_SCOPES}
     return len(pairs) + reestr.n_prior()
 
@@ -138,7 +140,7 @@ def cmd_check() -> int:
 def cmd_freeze(ref: str) -> int:
     import torch
     code = TR.R.closure([TR.HERE.parent / "nn3_report.py", TR.HERE.parent / "nn3_repro.py"])
-    extra = {"calc_sha_train": TR.calc_sha(), "calc_sha_k2": K2.calc_sha(), "card_sha": TR.R.sha_of([TR.CARD]), "torch": torch.__version__, "numpy": np.__version__,
+    extra = {"calc_sha_train": TR.calc_sha(), "calc_sha_k2": K2.calc_sha(), "card_sha": TR.R.file_sha(TR.CARD), "torch": torch.__version__, "numpy": np.__version__,
              "ids": sorted([i for d in TR.IDS.values() for i in d.values()] + [i for d in K2.IDS.values() for i in d.values()])}
     frz.write(FREEZE, frz.build(ref, code, series_now(), inputs_now(), extra))
     print("записано:", FREEZE.name)

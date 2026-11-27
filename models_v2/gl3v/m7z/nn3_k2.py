@@ -37,7 +37,7 @@ def path_of(m: str, scope: str, h: int) -> Path:
 
 
 def calc_sha() -> str:
-    return R.sha_of(R.closure([HERE]))
+    return R.sha_of_v1(R.closure([HERE]))
 
 
 def params_sha(m: str, scope: str) -> str:

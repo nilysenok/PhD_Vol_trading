@@ -59,16 +59,40 @@ def closure(files) -> list:
     return sorted(seen)
 
 
-def sha_of(files) -> str:
+def file_sha(f) -> str:
+    """sha256 одного файла (ряды, карточка, файлы заморозки: манифесты записаны этой функцией)."""
+    return hashlib.sha256(Path(f).read_bytes()).hexdigest()
+
+
+def sha_of_v1(files) -> str:
+    """Прежний хэш набора файлов: содержимое подряд, без имён и границ. Только для ключей, записанных до Р3-M7F2
+    (`calc_sha` в реестре и в кэшах рядов: реестр только дополняется); см. `HASH_VER`."""
     h = hashlib.sha256()
     for f in files:
         h.update(Path(f).read_bytes())
     return h.hexdigest()
 
 
+HASH_VER = 2   # в манифесте нет поля `hash_ver` — версия 1 (`sha_of_v1`)
+
+
+def sha_of(files) -> str:
+    """Хэш набора файлов версии 2: для каждого файла имя, длина, содержимое (перенос строки между файлами меняет хэш)."""
+    h = hashlib.sha256()
+    for f in files:
+        b, n = Path(f).read_bytes(), Path(f).name.encode()
+        h.update(len(n).to_bytes(8, "big") + n + len(b).to_bytes(8, "big") + b)
+    return h.hexdigest()
+
+
+def sha_by_ver(files, ver: int = 1) -> str:
+    """Хэш набора файлов по версии манифеста (`doc.get("hash_ver", 1)`)."""
+    return sha_of(files) if ver >= 2 else sha_of_v1(files)
+
+
 def calc_sha() -> str:
     """sha кода, влияющего на ряды (замыкание модулей счёта; отчёт и тесты не входят)."""
-    return sha_of(closure([HERE.parent / n for n in CALC_FILES]))
+    return sha_of_v1(closure([HERE.parent / n for n in CALC_FILES]))
 
 
 def params(kind: str, scope: str) -> dict:
@@ -187,9 +211,9 @@ def freeze() -> None:
     import arch
     import numpy
     code = closure([HERE.parent / n for n in CALC_FILES] + [HERE.parent / "gjr_close.py"])
-    doc = {"calc_sha": calc_sha(), "code_sha": sha_of(code), "code_files": {str(f.relative_to(spec.ROOT)): sha_of([f]) for f in code},
-           "arch": arch.__version__, "numpy": numpy.__version__, "card_sha": sha_of([CARD]),
-           "series": {f.name: sha_of([f]) for f in series_files()}, "ids": sorted(IDS.values())}
+    doc = {"calc_sha": calc_sha(), "code_sha": sha_of(code), "hash_ver": HASH_VER, "code_files": {str(f.relative_to(spec.ROOT)): file_sha(f) for f in code},
+           "arch": arch.__version__, "numpy": numpy.__version__, "card_sha": file_sha(CARD),
+           "series": {f.name: file_sha(f) for f in series_files()}, "ids": sorted(IDS.values())}
     if FREEZE.exists():
         raise SystemExit("GJR_FREEZE.json уже есть: заморозка не перезаписывается")
     FREEZE.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

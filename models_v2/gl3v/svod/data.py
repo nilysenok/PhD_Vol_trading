@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, NamedTuple
 
-from . import frz, vrf
+from . import frz, m7t, vrf
 
 MODELS = ("GJR-GARCH", "LSTM", "GRU", "HAR-J", "XGBoost", "LightGBM", "Гибрид")  # порядок очереди закрытия (блок, п. 2)
 HS = (1, 5, 22)
@@ -251,7 +251,7 @@ def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: 
     target = _num(t["цель Ж-312"], f"{m} h={h}: цель", probs, dash=True)
     key = CURRENT_H.get((m, h), CURRENT[m])
     cur = m17.get((key, h, "full"))
-    ov = frz.overrides(m, h, target, src, probs)
+    ov = m7t.apply(frz.overrides(m, h, target, src, probs), m, s["статус проверки"], src.get("m7t"))
     key, cur = (ov.key, ov.cur) if ov and ov.cur is not None else (key, cur)
     simple, params = _simple(m, h, s["простая версия"], target, m17, src["utab"], probs)
     cell, cal, sc, sck = _k3(m, h, key, cur, target, simple, params, s, src, probs, ov)

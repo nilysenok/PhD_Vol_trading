@@ -30,13 +30,13 @@ def outputs(res: dict) -> dict:
 
 
 def series_now() -> dict:
-    return {f.name: DR.R.sha_of([f]) for f in sorted(spec.OUT.glob("M7-GJRD-*"))}
+    return {f.name: DR.R.file_sha(f) for f in sorted(spec.OUT.glob("M7-GJRD-*"))}
 
 
 def inputs_now() -> dict:
     """Входы отчёта вне ряда: основная строка GJR и HAR-J К0 (их менять — дело владельцев; здесь — только предупреждение)."""
     files = sorted(spec.OUT.glob("M7-GJRZ-*_h*.parquet")) + [T.K0.parent / T.K0.name.format(h=h) for h in spec.HORIZONS]
-    return {frz.rel(f): DR.R.sha_of([f]) for f in files}
+    return {frz.rel(f): DR.R.file_sha(f) for f in files}
 
 
 def registry_problems() -> tuple:
@@ -72,7 +72,7 @@ def cmd_freeze(ref: str) -> int:
     import arch
     import numpy
     code = DR.R.closure([DR.HERE.parent / n for n in DR.CALC_FILES] + [DR.HERE.parent / "gjrd_tab.py", DR.Path(__file__)])
-    extra = {"calc_sha": DR.calc_sha(), "card_sha": DR.R.sha_of([DR.CARD]), "arch": arch.__version__, "numpy": numpy.__version__, "ids": sorted(DR.IDS.values())}
+    extra = {"calc_sha": DR.calc_sha(), "card_sha": DR.R.file_sha(DR.CARD), "arch": arch.__version__, "numpy": numpy.__version__, "ids": sorted(DR.IDS.values())}
     frz.write(FREEZE, frz.build(ref, code, series_now(), inputs_now(), extra))
     print("записано:", FREEZE.name)
     return 0
