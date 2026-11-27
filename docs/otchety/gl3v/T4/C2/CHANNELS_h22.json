@@ -1,0 +1,65 @@
+{
+ "h": 22,
+ "source": "docs/otchety/gl3v/FIX/FIX_h22.json",
+ "commit": "ca652fcabf7e07f5b1a32641b9ca71ce75976c5c",
+ "channels": {
+  "H": {
+   "kind": "raw",
+   "model": "HARJ",
+   "variant": "KL0",
+   "series_id": "T1-FULL-FINAL",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet": "35873b303b8f96064f878498e25eb60aca10ca6382a92865307d94a79aad9091"
+    },
+    "full": {
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet": "35873b303b8f96064f878498e25eb60aca10ca6382a92865307d94a79aad9091"
+    }
+   },
+   "fix_code_sha": "4c077d044a0cc5efa6867f7404ead2551eae71f9ecce6b8c59a08e185363200a",
+   "fix_m17_full": 0.9137,
+   "fix_m17_dev": 0.5363,
+   "fix_role": "simple"
+  },
+  "X": {
+   "kind": "raw",
+   "model": "XGBU",
+   "variant": "KL0",
+   "series_id": "T2U.Kv",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
+     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
+     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet": "312778f5df5908bda63c1c1de3f90c45881758f3897ffaae34a0a3e6749aea20"
+    },
+    "full": {
+     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
+     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
+     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet": "312778f5df5908bda63c1c1de3f90c45881758f3897ffaae34a0a3e6749aea20"
+    }
+   },
+   "fix_code_sha": "76522abb20f5af2225ec7e0f4a6ac0fb92345ed45ead247fe67b77a0cd78003a",
+   "fix_m17_full": 1.075,
+   "fix_m17_dev": 0.5522,
+   "fix_role": "simple"
+  },
+  "L": {
+   "kind": "raw",
+   "model": "LGBF3",
+   "variant": "KL0",
+   "series_id": "T3c3.F3",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695"
+    },
+    "full": {
+     "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695"
+    }
+   },
+   "fix_code_sha": "46b30b5986881246b085de8a2f8d9dfc398b794aa02fe816d87bad5ab8332549",
+   "fix_m17_full": 0.928,
+   "fix_m17_dev": 0.5265,
+   "fix_role": "exact"
+  }
+ }
+}

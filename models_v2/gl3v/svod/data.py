@@ -8,12 +8,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, NamedTuple
 
+from . import frz, vrf
+
 MODELS = ("GJR-GARCH", "LSTM", "GRU", "HAR-J", "XGBoost", "LightGBM", "Гибрид")  # порядок очереди закрытия (блок, п. 2)
 HS = (1, 5, 22)
 STATUSES = (
     "ожидает запуска", "выполняется расчёт", "результат получен", "проводится проверка",
     "таргет достигнут", "проводится упрощение", "горизонт завершён", "модель завершена",
 )
+PENDING = "full не посчитан — ждёт решения владельца"  # гибрид h = 1: на dev принята ступень, full требует закрытых баров ≥ 2022 (вопрос класса A)
 SUFFIXES = ("ждёт проверки", "ждёт Р3-HARC")  # к слову «результат получен» через запятую (толкование (29)): «результат получен, ждёт проверки»
 VERIFIED = "воспроизведено"  # «таргет достигнут» (толкование (29)) — только если «статус проверки» содержит это слово (и «с замечаниями» его не отменяет)
 HARC = "HAR-C (модификация HAR-J)"  # отдельная строка h = 5 (толкование (25)): статус HAR-J она не меняет
@@ -74,6 +77,7 @@ class Line:
     simple_check: str = ""  # дописка к «Статус проверки»: VERIFY_R3_SIMP
     evidence: str = DASH  # путь из «ссылки на доказательство»
     cal_sel: str = "KL0"  # выбранная калибровка основной спецификации (KL0 — поправка не принята или KAL_OSN.csv нет)
+    shown: str = ""  # статус завершения из манифеста заморозки (FIX_h<h>.json); пусто — статус из STATUSY.csv
 
 
 def read_csv(path: Path, name: str) -> tuple[list, list]:
@@ -193,7 +197,7 @@ def _printed(m: str, h: int, t: dict, m17: dict, printed: dict, probs: list) -> 
 def _checks(m: str, h: int, s: dict, target, cur, exists: Callable, probs: list, cal=None) -> None:
     where, full = f"{m} h={h}", s["статус"]
     status, _, suffix = full.partition(", ")
-    if status not in STATUSES or (suffix and (status != "результат получен" or suffix not in SUFFIXES)):
+    if status not in STATUSES + (PENDING,) or (suffix and (status != "результат получен" or suffix not in SUFFIXES)):
         probs.append(f"{where}: статус «{full}» вне восьми слов блока (допустимы «результат получен, {'» и «результат получен, '.join(SUFFIXES)}»)")
     if status in NEED_RESULT and cur is None:
         probs.append(f"{where}: статус «{status}» без текущего результата М17 full")
@@ -228,17 +232,17 @@ def _simple(m: str, h: int, sid: str, target, m17: dict, utab: dict, probs: list
     return sv.m17, u[0]
 
 
-def _k3(m: str, h: int, key: str, cur, target, simple, params, s: dict, src: dict, probs: list) -> tuple:
+def _k3(m: str, h: int, key: str, cur, target, simple, params, s: dict, src: dict, probs: list, ov=None) -> tuple:
     """Третий круг (Ж-313 п. 14): (ячейка «С калибровкой», Cal, ячейка «Простая версия», дописка к проверке); без источников — (None, None, None, "")."""
     from . import ext
     where, kal = f"{m} h={h}", src.get("kal")
-    cell, cal = ext.cal_cell(where, cur, target, kal, key, h, probs) if kal is not None else (None, None)
-    sc, sid = (None, None)
-    if kal is not None or "fix" in src:
+    cell, cal = (ov.cal, None) if ov and ov.cal is not None else ext.cal_cell(where, cur, target, kal, key, h, probs) if kal is not None else (None, None)
+    sc, sid = (ov.simple, ov.sid) if ov and ov.simple is not None else (None, None)
+    if sc is None and (kal is not None or "fix" in src):
         base = (s["простая версия"], simple, params) if simple is not None else None
         sc, sid = ext.simple_cell(where, base, src.get("fix", {}).get(m), kal or {}, src["m17"], h, probs,
                                  src.get("kal3"), src.get("ref3"))
-    return cell, cal, sc, ext.simple_check(src.get("sverify"), sid if sc not in (None, DASH) else None)
+    return cell, cal, sc, vrf.verify_note(src, m, h, sid if sc not in (None, DASH) else None)
 
 
 def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: list) -> Line:
@@ -247,14 +251,16 @@ def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: 
     target = _num(t["цель Ж-312"], f"{m} h={h}: цель", probs, dash=True)
     key = CURRENT_H.get((m, h), CURRENT[m])
     cur = m17.get((key, h, "full"))
+    ov = frz.overrides(m, h, target, src, probs)
+    key, cur = (ov.key, ov.cur) if ov and ov.cur is not None else (key, cur)
     simple, params = _simple(m, h, s["простая версия"], target, m17, src["utab"], probs)
-    cell, cal, sc, sck = _k3(m, h, key, cur, target, simple, params, s, src, probs)
+    cell, cal, sc, sck = _k3(m, h, key, cur, target, simple, params, s, src, probs, ov)
     _checks(m, h, s, target, cur, exists, probs, cal)
     t19 = m17.get((key, h, "y2019")) if m in TEST19 else None
     if m in TEST19 and t19 is None:
         probs.append(f"{m} h={h}: нет текущего ряда {key} на окне 2019 (тест 2019) в M17_ALL.csv")
-    return Line(m, h, diss, label, rep, ok, None if t19 is None else t19.m17, key, target, s["статус"], s["статус проверки"],
-                s["простая версия"], simple, params, cur, cell, sc, sck, evidence_path(s["ссылка на доказательство"]), cal.sel if cal else "KL0")
+    return Line(m, h, diss, label, rep, ok, None if t19 is None else t19.m17, key, target, s["статус"], s["статус проверки"] + (f"; {ov.note}" if ov and ov.note else ""),
+                s["простая версия"], simple, params, cur, cell, sc, sck, evidence_path(s["ссылка на доказательство"]), cal.sel if cal else "KL0", ov.shown if ov else "")
 
 
 def assemble(tseli: list, statusy: list, ochered: list, src: dict, exists: Callable) -> tuple[list, dict, list]:

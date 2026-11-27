@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import data, ext, ext_ver, render, sections
+from . import data, ext, ext_ver, frz, hyb, render, sections, vrf
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "docs/otchety/gl3v/SVOD"
@@ -67,7 +67,10 @@ def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, ut
     d["kal3"], d["ref3"], p3 = ext_ver.read_kal3(kal3, ext.Cal, ext._num)
     d["fix"], p2, fixfiles = ext.read_fix(root)
     d["sverify"], _ = ext.read_simple_verify(root)
-    probs += p + p2 + p3
+    d["frz"], pf, ffiles = frz.read_manifests(root)
+    d["verify"], vfiles = vrf.read_verify(root, d["frz"])
+    d["hyb"], ph, hfiles = hyb.read(root)
+    probs += p + p2 + p3 + pf + ph
     lines, och, p = data.assemble(parts["TSELI"], parts["STATUSY"], parts["OCHERED"], d, lambda rel: (root / rel).is_file())
     probs += p
     k3 = root / K3
@@ -75,7 +78,7 @@ def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, ut
     cod, p = sections.coders(k3.read_text(encoding="utf-8"), K3, lambda rel: (root / rel).is_file(), wave) if k3.is_file() else ([], [])
     probs += p
     secs = sections.closed(lines, sections.freeze_names(root)) + sections.processes(ZAPUSKI) + cod
-    ins = [src / f"{n}.csv" for n in parts] + need + ([kal3] if kal3.is_file() else []) + fixfiles + [root / ext.SIMPLE_VERIFY] + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
+    ins = [src / f"{n}.csv" for n in parts] + need + ([kal3] if kal3.is_file() else []) + fixfiles + ffiles + vfiles + hfiles + [root / ext.SIMPLE_VERIFY] + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
                                                       if data.evidence_path(r["ссылка на доказательство"]) != data.DASH]
     act, extra = active()
     return (None if probs else render.document(lines, och, "{время}", act, extra, secs)), probs, ins

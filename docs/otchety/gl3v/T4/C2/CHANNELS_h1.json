@@ -1,0 +1,61 @@
+{
+ "h": 1,
+ "source": "docs/otchety/gl3v/FIX/FIX_h1.json",
+ "commit": "ca652fcabf7e07f5b1a32641b9ca71ce75976c5c",
+ "channels": {
+  "H": {
+   "kind": "kal",
+   "model": "HARU",
+   "variant": "KL1",
+   "series_id": "T1U.K6x0",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/KAL/KAL.HARU.KL1.dev.h1.parquet": "e55e17a73a8f46baf7cce53017047f0218daaaaa629ea482a02d01ec261d31a1"
+    },
+    "full": {
+     "data/regen/gl3v/KAL/KAL.HARU.KL1.full.h1.parquet": "e053471fc448ecdd4de133e7316b4aa9076d48949ab36c499405bdcaeb3f46e0"
+    }
+   },
+   "fix_code_sha": "1018e1d73f44418e17ec10a8345acc4eb38380cd5fba05ecf484520c45cf4211",
+   "fix_m17_full": 0.3742,
+   "fix_m17_dev": 0.2838,
+   "fix_role": "simple"
+  },
+  "X": {
+   "kind": "kal",
+   "model": "XGBH",
+   "variant": "KL1",
+   "series_id": "T2H.Kv",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/KAL/KAL.XGBH.KL1.dev.h1.parquet": "cc346eb639dec1ba6f10c635d3c1c19ab058141be0ebab15e4b19e3ba4fb6cf5"
+    },
+    "full": {
+     "data/regen/gl3v/KAL/KAL.XGBH.KL1.full.h1.parquet": "1d37020b8caca959f5718a87d08e6a0367142051899d7a6280f030b31770a510"
+    }
+   },
+   "fix_code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
+   "fix_m17_full": 0.3712,
+   "fix_m17_dev": 0.2869,
+   "fix_role": "simple"
+  },
+  "L": {
+   "kind": "raw",
+   "model": "LGBF2F",
+   "variant": "KL0",
+   "series_id": "T3c5.F2f",
+   "files": {
+    "dev": {
+     "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet": "529ac003203da207c68e02ca8aba32a1c7d3d2a8d5fb1a87ba1d5097edc38f30"
+    },
+    "full": {
+     "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet": "529ac003203da207c68e02ca8aba32a1c7d3d2a8d5fb1a87ba1d5097edc38f30"
+    }
+   },
+   "fix_code_sha": "46b30b5986881246b085de8a2f8d9dfc398b794aa02fe816d87bad5ab8332549",
+   "fix_m17_full": 0.3737,
+   "fix_m17_dev": 0.2781,
+   "fix_role": "exact"
+  }
+ }
+}

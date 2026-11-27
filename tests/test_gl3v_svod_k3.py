@@ -22,8 +22,10 @@ def test_real_svod_is_buildable_with_calibration_column():
     text, probs, _ = build.collect()
     assert probs == [] and text is not None
     rows = {(r.split("|")[1].strip(), r.split("|")[2].strip()): r for r in text.split("\n") if r.startswith("| ") and "| h=" in r}
-    assert "(КЛ1) ≤ цели" in rows[("HAR-J", "h=5")] and rows[("HAR-J", "h=5")].rstrip().endswith("| таргет достигнут |")
-    assert "> цели" in rows[("HAR-J", "h=22")] and rows[("HAR-J", "h=22")].rstrip().endswith("| результат получен |")
+    st5 = rows[("HAR-J", "h=5")].rstrip().rsplit(" | ", 1)[-1]
+    st22 = rows[("HAR-J", "h=22")].rstrip().rsplit(" | ", 1)[-1]
+    assert "(КЛ1) ≤ цели" in rows[("HAR-J", "h=5")] and st5.startswith("зафиксирован, таргет достигнут (FIX_h5, коммит ")
+    assert "> цели" in rows[("HAR-J", "h=22")] and st22.startswith("зафиксирован (FIX_h22, коммит ") and "таргет" not in st22
     assert "ждёт Р3-КАЛ" not in text.split("## Окончательно закрыто")[0].split("| Модель | Горизонт")[1].split("Пояснения")[0]
     for sec in ("## Окончательно закрыто", "## Процессы", "## Чем заняты кодеры", "## Таблица управления работой"):
         assert sec in text
@@ -31,7 +33,9 @@ def test_real_svod_is_buildable_with_calibration_column():
 
 def test_every_target_status_uses_calibrated_value_and_checks():
     text, _, _ = build.collect()
-    for r in (x for x in text.split("\n") if x.startswith("| ") and x.rstrip().endswith("| таргет достигнут |")):
+    reached = [x for x in text.split("\n") if x.startswith("| ") and "| h=" in x and "таргет достигнут" in x.rstrip().rsplit(" | ", 1)[-1]]
+    assert reached
+    for r in reached:
         assert "воспроизведено" in r and "> цели" not in r.split("|")[8]
 
 

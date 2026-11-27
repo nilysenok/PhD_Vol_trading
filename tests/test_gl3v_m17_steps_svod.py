@@ -60,13 +60,15 @@ def test_real_svod_has_no_target_without_verification_and_haj5_is_final():
     text, probs, _ = build.collect()
     assert probs == [] and text is not None
     rows = [l for l in text.split("\n") if l.startswith("| ") and "| h=" in l]
+    def reached_row(r):
+        return "таргет достигнут" in r.rstrip().rsplit(" | ", 1)[-1]  # «зафиксирован, таргет достигнут (FIX_h…)» или «таргет достигнут»
     for r in rows:
-        if r.rstrip().endswith("| таргет достигнут |"):
+        if reached_row(r):
             assert "воспроизведено" in r and "ждёт" not in r
     # (29)/(30): статус «таргет достигнут» — по основной спецификации (ряд + выбранная калибровка), проверенной «воспроизведено»; столбец «С калибровкой» это показывает.
     cal_i = next(i for i, c in enumerate(render.HEAD_GENERAL) if c.startswith("С калибровкой"))
     chk_i = render.HEAD_GENERAL.index("Статус проверки")
-    reached = [r for r in rows if r.rstrip().endswith("| таргет достигнут |")]
+    reached = [r for r in rows if reached_row(r)]
     assert any(r.startswith("| HAR-J | h=5 |") for r in reached), "HAR-J h5 (FINAL + КЛ1) по (30) — таргет достигнут"
     for r in reached:
         cells = r.strip().strip("|").split(" | ")

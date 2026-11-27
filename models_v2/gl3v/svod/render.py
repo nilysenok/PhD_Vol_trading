@@ -47,7 +47,7 @@ def _check(l) -> str:
 def general(lines: list) -> list:
     rows = [(l.model, f"h={l.h}", DASH if l.diss_label == DASH else f"{fmt(l.diss)} ({l.diss_label})", _repro(l),
              fmt(l.cur_t19) if l.model in TEST19 else DASH, fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, l.cal_cell or CALIB,
-             l.simple_cell or (f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH), fmt(l.target), _check(l), l.status)
+             l.simple_cell or (f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH), fmt(l.target), _check(l), l.shown or l.status)
             for l in lines]
     return _table(HEAD_GENERAL, rows)
 
@@ -56,7 +56,7 @@ def control(lines: list, och: dict, active: dict | None = None) -> list:
     """`active`: модель -> текст активных расчётов из `ZAPUSKI.csv` (None — журнала нет: «журнал не создан»)."""
     rows = []
     for m in MODELS:
-        st = {l.h: l.status for l in lines if l.model == m}
+        st = {l.h: l.shown or l.status for l in lines if l.model == m}
         o = och[m]
         act = "журнал не создан" if active is None else active.get(m, DASH)
         rows.append((m, st[1], st[5], st[22], f"⟦{act}⟧", o["задачи кодера"],
@@ -77,7 +77,7 @@ def _keys_note(lines: list) -> str:
     """Наборы ключей full у разных моделей одного h: если различаются — строка с числами (из M17_ALL.csv)."""
     bad = []
     for h in HS:
-        n = {l.model: l.cur.n_rows for l in lines if l.h == h and l.cur}
+        n = {l.model: l.cur.n_rows for l in lines if l.h == h and l.cur and l.cur.n_rows >= 0}  # n_rows < 0 — число из таблиц T4 / манифеста, не из M17_ALL.csv
         if len(set(n.values())) > 1:
             top = max(set(n.values()), key=list(n.values()).count)
             bad.append(f"h={h}: " + ", ".join(f"{m} {v}" for m, v in n.items() if v != top) + f" (у остальных {top})")
@@ -91,7 +91,9 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
            "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
            "`docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии), `docs/otchety/gl3v/KAL/KAL_OSN.csv` "
-           "(калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), `docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). "
+           "(калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), "
+           "манифесты заморозки `docs/otchety/gl3v/FIX/FIX_h{1,5,22}.json`, проверки `docs/otchety/gl3v/VERIFY_{KAL3,T3H,R3_H1}.md`, "
+           "таблицы гибрида `docs/otchety/gl3v/T4/C2/{C2,C2H1,C2H22}_*.csv`,`docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). "
            "Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
            "## Общая таблица", ""] + general(lines) + [
            "", "Пояснения:",
@@ -110,6 +112,9 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            "- «Цель» — по М17 full (толкование (32)); D1 — отдельный столбец сопоставления, с целью не сравнивается. Статус «таргет достигнут» — только по (29) и (30): "
            "М17 full калиброванной основной ≤ цели, выбор на dev, регистрация до счёта, независимая проверка «воспроизведено» (для выбранной калибровки — `KAL/VERIFY_KAL.md`); "
            "«результат получен, ждёт проверки» — числа или калибровка независимо не проверены.",
+           "- «Зафиксирован (FIX_h<h>, коммит …)» — манифест заморозки есть (толкование (28)); «таргет достигнут» — рекомендованная версия манифеста с калибровкой ≤ цели по М17 full. "
+           "Это не «горизонт завершён»: завершение — по (28) после решения дирижёра. «Простая версия» при манифесте — версии из манифеста (точная / простая / рекомендованная). "
+           "У LightGBM h=1 текущий результат — рекомендованная версия манифеста (в `M17_ALL.csv` её ряда нет). Гибрид — числа из таблиц `T4/C2`; у h=1 full не посчитан.",
            "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.", ""]
     out += list(sections or []) + ["## Таблица управления работой", ""] + control(lines, och, active)
     if extra:  # снимок журнала: в `--check` не сравнивается (строка с этим префиксом убирается в `normalize`)
