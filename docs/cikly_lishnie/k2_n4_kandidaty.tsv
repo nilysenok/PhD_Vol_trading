@@ -1,0 +1,76 @@
+путь	размер_байт	отслеживается	доказательство	чем	риск
+GATES_Fopen2.md	2364	A (индекс, не HEAD)	удалён 033c53e0, восстановлен vernut.sh 16:04:36-40, = cc5f7301	git rm --cached + rm	низкий
+GATES_Fsl1.md	1598	A	то же	git rm --cached + rm	низкий
+GATES_Fsl3.md	1255	A	то же	git rm --cached + rm	низкий
+GATES_Fsl3c.md	1154	A	то же	git rm --cached + rm	низкий
+GATES_K3.md	788	A	то же	git rm --cached + rm	низкий
+GATES_L1.md	718	A	то же	git rm --cached + rm	низкий
+GATES_L4.md	1091	A	то же	git rm --cached + rm	низкий
+GATES_L6.md	869	A	то же	git rm --cached + rm	низкий
+GATES_P2.md	559	A	то же	git rm --cached + rm	низкий
+GATES_P3.md	374	A	то же	git rm --cached + rm	низкий
+GATES_P4.md	4878	A	то же	git rm --cached + rm	низкий
+GATES_P5.md	3894	A	то же	git rm --cached + rm	низкий
+GATES_P5b.md	3743	A	то же	git rm --cached + rm	низкий
+GATES_P6.md	1066	A	то же	git rm --cached + rm	низкий
+GATES_P7.md	3040	A	то же	git rm --cached + rm	низкий
+GATES_P9.md	1446	A	то же	git rm --cached + rm	низкий
+GATES_V6-10.md	1328	A	то же	git rm --cached + rm	низкий
+GATES_V6-11.md	1028	A	то же	git rm --cached + rm	низкий
+GATES_V6-1a.md	569	A	то же	git rm --cached + rm	низкий
+GATES_W1.md	1297	A	то же	git rm --cached + rm	низкий
+GATES_b5.md	935	A	то же	git rm --cached + rm	низкий
+GATES_b7.md	773	A	то же	git rm --cached + rm	низкий
+GATES_d2_calendar_gen.md	323	A	то же	git rm --cached + rm	низкий
+GATES_d5_sessiya_razryv.md	917	A	то же	git rm --cached + rm	низкий
+GATES_fast-v5-pokryto-osi3.md	1259	A	то же	git rm --cached + rm	низкий
+GATES_fast_filtry_v5.md	957	A	то же	git rm --cached + rm	низкий
+GATES_fast_razryv.md	1635	A	то же	git rm --cached + rm	низкий
+GATES_k-wf2b.md	850	A	то же	git rm --cached + rm	низкий
+GATES_k1.md	1799	A	то же	git rm --cached + rm	низкий
+GATES_k2.md	1724	A	то же	git rm --cached + rm	низкий
+GATES_k_wf3.md	933	A	то же	git rm --cached + rm	низкий
+GATES_k_wf6_1.md	1334	A	то же	git rm --cached + rm	низкий
+GATES_k_wf6_2.md	1236	A	то же	git rm --cached + rm	низкий
+GATES_manifest.md	961	A	то же	git rm --cached + rm	низкий
+GATES_numba_izolyaciya.md	1909	A	то же	git rm --cached + rm	низкий
+GATES_perenos_wf_p2.md	2592	A	то же	git rm --cached + rm	низкий
+GATES_period_wf.md	1036	A	то же	git rm --cached + rm	низкий
+GATES_progon_server.md	3298	A	то же	git rm --cached + rm	низкий
+GATES_r6.md	1570	A	то же	git rm --cached + rm	низкий
+GATES_rassl_gonka_kesha.md	1496	A	то же	git rm --cached + rm	низкий
+GATES_rassl_sigma_h22.md	384	A	то же	git rm --cached + rm	низкий
+GATES_razryv.md	1338	A	то же	git rm --cached + rm	низкий
+GATES_s56fix.md	445	A	то же	git rm --cached + rm	низкий
+GATES_server_testy.md	1965	A	то же	git rm --cached + rm	низкий
+GATES_sl2.md	2522	A	то же	git rm --cached + rm	низкий
+GATES_stavka_wf.md	1570	A	то же	git rm --cached + rm	низкий
+GATES_tablica_rezhimov.md	2594	A	то же	git rm --cached + rm	низкий
+GATES_test717.md	957	A	то же	git rm --cached + rm	низкий
+GATES_test721.md	1268	A	то же	git rm --cached + rm	низкий
+GATES_test722.md	890	A	то же	git rm --cached + rm	низкий
+GATES_tf_5a.md	2167	A	то же	git rm --cached + rm	низкий
+GATES_tt2.md	2317	A	то же	git rm --cached + rm	низкий
+GATES_usech.md	1622	A	то же	git rm --cached + rm	низкий
+GATES_v6-12d.md	3380	A	то же	git rm --cached + rm	низкий
+GATES_v6_13.md	2272	A	то же	git rm --cached + rm	низкий
+GATES_vne_oshibka.md	1220	A	то же	git rm --cached + rm	низкий
+GATES_wf7.md	924	A	то же	git rm --cached + rm	низкий
+GATES_wf_L1b.md	811	A	то же	git rm --cached + rm	низкий
+GATES_wf_L3.md	2495	A	то же	git rm --cached + rm	низкий
+target/check/finish_merge.log	20	A	то же; target/ не в .gitignore, scripts/check.sh:10 пишет снова	git rm --cached + rm; строка target/ в .gitignore	низкий
+target/check/fmt.log	963	A	то же	git rm --cached + rm; строка target/ в .gitignore	низкий
+moex_volatility/dissertation_materials/chapter_4_3/Новая папка с объектами.zip	1508155	T	9 из 9 элементов = файлы папки рядом (sha1), ссылок 0	git rm	низкий
+moex_volatility/dissertation_materials/chapter_4_3/Новая папка с объектами 2.zip	1639416	T	9 из 9 = папка рядом, ссылок 0	git rm	низкий
+moex_volatility/dissertation_materials/chapter_3_2.zip	1425883	T	8 из 8 = папка chapter_3_2 (+2 __MACOSX), ссылок 0	git rm	низкий
+scripts/analysis/zamer_diag.py	696	T	ссылок 0 по 178262 файлам; разовое сравнение, захардкоженный путь; кандидат круга 1, не удалён	git rm	низкий
+moex_volatility/scripts/compare_classical.py	3408	T	ссылок 0; только print, выходов нет	git rm	низкий
+moex_volatility/scripts/run_train_windows.py	2442	T	ссылок 0; переписывает на месте daily_full_opt.py (стр. 18-22)	git rm	низкий
+tests/test_s18_whw_probe_tmp.py	569	U	заглушка (стр. 1), resheniya.md:7664,7741; круг 1 §1.10, не удалён	rm (хук tests/ — по слову владельца)	нулевой
+moex_volatility/scripts/create_presentation.py	31278	U	ссылка только из дампа git_status_0406.txt; пишет тот же pptx, что _v7	rm	средний: нет в git, необратимо
+moex_volatility/scripts/create_presentation_v4.py	34103	U	то же	rm	средний: необратимо
+moex_volatility/scripts/create_presentation_v5.py	47998	U	то же	rm	средний: необратимо
+moex_volatility/scripts/create_presentation_v6.py	44128	U	то же	rm	средний: необратимо
+dissertation_materials	0	каталог	пустой с 23.02.2026, ссылок нет	rmdir	нулевой
+moex_discovery/data/external/0602	0	каталог	пустой, ссылок 0	rmdir	нулевой
+moex_volatility/dissertation_materials/results/final/strategies/walkforward_v4/figures	0	каталог	пустой, ссылок 0	rmdir	нулевой
