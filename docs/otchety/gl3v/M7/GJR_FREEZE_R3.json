@@ -1,6 +1,6 @@
 {
  "arch": "7.2.0",
- "calc_sha": "ae3e3abc0c5e336bee9724de45a2a1c590f2c6dc22f8d47402fc069724ba9dda",
+ "calc_sha": "6fdc158eb70c9d92bf39258221d4d4fb6250a727300fd841478cf84ed7ed3050",
  "card_sha": "1330b96084e2a3927843be57e3a6083a2aa6c8187d5c336f9d97d91e7b3b52dc",
  "code": {
   "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
@@ -21,7 +21,7 @@
   "models_v2/gl3v/m7z/gjr3_known.py": "b12720a6d621fe10566efcf71f8144347d0b9e93992acba3dd00f72ee0ca8df8",
   "models_v2/gl3v/m7z/gjr3_render.py": "9d8a264ad34c9ad0a7fefa5b9a8cfa10ec031f98f769c886a5856d295cab9323",
   "models_v2/gl3v/m7z/gjr3_report.py": "fcc930324c99d44892afcf1da9a1f6d1009da494fdd87772f91d9f2413e530d4",
-  "models_v2/gl3v/m7z/gjr3_run.py": "c2db0aa00dab7caad9bb8260e67b86caa585af2211fc1be5033ccbf3373efba9",
+  "models_v2/gl3v/m7z/gjr3_run.py": "9d12d45ddfa5cc21683e31543cb686bc56f461f6b48f7e343160e226268b9904",
   "models_v2/gl3v/m7z/gjr3_sym.py": "daa024274c81f3d6123cc8d45a3ca5cf46524c1d164f9b7a4eb6a71cb896a9d7",
   "models_v2/gl3v/m7z/gjr3_tab.py": "29adbb9cba010dcc1b4fbd808e1a74ffb31f24242e60c11d4f2cb50a130c3664",
   "models_v2/gl3v/m7z/gjr_close_diag.py": "174f6044dd39d52644dd44daff6d8b947daa54d70b8be074c946bbe80b957c30",
@@ -47,15 +47,15 @@
   "models_v2/gl3v/m7z/gjr3_known.py": "b12720a6d621fe10566efcf71f8144347d0b9e93992acba3dd00f72ee0ca8df8",
   "models_v2/gl3v/m7z/gjr3_render.py": "9d8a264ad34c9ad0a7fefa5b9a8cfa10ec031f98f769c886a5856d295cab9323",
   "models_v2/gl3v/m7z/gjr3_report.py": "fcc930324c99d44892afcf1da9a1f6d1009da494fdd87772f91d9f2413e530d4",
-  "models_v2/gl3v/m7z/gjr3_run.py": "c2db0aa00dab7caad9bb8260e67b86caa585af2211fc1be5033ccbf3373efba9",
+  "models_v2/gl3v/m7z/gjr3_run.py": "9d12d45ddfa5cc21683e31543cb686bc56f461f6b48f7e343160e226268b9904",
   "models_v2/gl3v/m7z/gjr3_sym.py": "daa024274c81f3d6123cc8d45a3ca5cf46524c1d164f9b7a4eb6a71cb896a9d7",
   "models_v2/gl3v/m7z/gjr3_tab.py": "29adbb9cba010dcc1b4fbd808e1a74ffb31f24242e60c11d4f2cb50a130c3664",
   "models_v2/gl3v/m7z/gjr_close_diag.py": "174f6044dd39d52644dd44daff6d8b947daa54d70b8be074c946bbe80b957c30",
   "models_v2/gl3v/m7z/gjr_close_fit.py": "b419707f102fb97be7848e7ea9bb1abe29cf741967f7c790c6619c54c3f7c232",
   "models_v2/gl3v/m7z/gjr_close_run.py": "e25711e71ddfef07aed7deadc60be6a7c89d0a08444de9f3d262d9b491f749b4"
  },
- "code_sha": "622c6c4c0bb7a83b998852986514e858202015712a91832db02ac6b0640956e3",
- "commit": "96fad1086ae7d749e64ea80984bc81192803dcea",
+ "code_sha": "02b2455e761692cd40cee4941561c840ff349afa19007630d7126ccb27824f70",
+ "commit": "d2076b613b1600f94973086e0778e63ed0606445",
  "ids": [
   "M7r3.GARCHS.dev",
   "M7r3.GARCHS.full",
