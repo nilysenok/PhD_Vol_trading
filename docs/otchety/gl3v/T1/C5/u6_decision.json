@@ -1,0 +1,20 @@
+{
+ "precise": "FINAL",
+ "simple": "K6x0",
+ "recommended": "K6x0",
+ "ratio": 1.0013019429965337,
+ "candidates": [
+  "K6x0"
+ ],
+ "checks": {
+  "K6x0": {
+   "ok_goal": true,
+   "ok_dev": true
+  }
+ },
+ "goal": 0.48,
+ "kl": "KL1",
+ "gate_kal_abs_diff": {
+  "FINAL": 5.551115123125783e-17
+ }
+}

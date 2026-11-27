@@ -1,0 +1,200 @@
+"""Заморозка горизонта (Р3-FXT, толкование (28)): `--plan h` | `--freeze h REV` | `--check h`.
+
+Вход — `FIX_READY.md` команд T1, T2, T3 (`docs/otchety/gl3v/T*/FIX/`), `KAL/KAL_OSN.csv`, все `VERIFY*.md`. Манифест `docs/otchety/gl3v/FIX/FIX_h<h>.json`:
+коммит, по каждой версии (точная, простая, прочие строки таблицы) id ряда, вариант КЛ, sha кода замыкания (как `m7z/frz.py`), sha файлов рядов,
+М17 и D1 dev/full, ссылки на независимые проверки. Манифест пишет только `--freeze` (дирижёр), не перезаписывается.
+Отказ: нет таблицы или рекомендованной версии у команды; у рекомендованной нет рядов, чисел или проверки «воспроизведено» / «с замечаниями».
+`--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение."""
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+from ..m7z import frz
+from . import fix_h_src as S
+from . import fix_h_ver as V
+
+VERSION = "fix-h-1"
+OUT = S.DOCS / "FIX"
+NUMS = ("m17_dev_raw", "m17_full_raw", "d1_dev_raw", "d1_full_raw", "m17_dev", "m17_full", "d1_dev", "d1_full")
+
+
+def _fl(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if v != v else v
+
+
+def numbers(v: dict, kr: dict | None) -> dict:
+    """Числа версии: из KAL_OSN (если выбранный там вариант совпал с версией), иначе только М17 full из FIX_READY."""
+    if kr is not None and kr["selected"] == v["kl"]:
+        return {"m17_dev_raw": _fl(kr["M17_dev_KL0"]), "m17_full_raw": _fl(kr["M17_full_KL0"]), "d1_dev_raw": _fl(kr["D1_dev_KL0"]), "d1_full_raw": _fl(kr["D1_full_KL0"]),
+                "m17_dev": _fl(kr["M17_dev"]), "m17_full": _fl(kr["M17_full"]), "d1_dev": _fl(kr["D1_dev"]), "d1_full": _fl(kr["D1_full"])}
+    n = dict.fromkeys(NUMS)
+    n["m17_full_raw"] = v["m17_full_raw"]
+    n["m17_full"] = v["m17_full_cal"] if v["kl"] != "KL0" else v["m17_full_raw"]
+    return n
+
+
+def _series(v: dict, kr, problems: list) -> dict:
+    files = S.raw_files(v["series_id"], v["h"])
+    if not files:
+        problems.append(f"нет файлов исходного ряда {v['series_id']} h{v['h']}")
+    if v["kl"] != "KL0":
+        own = S.raw_files(f"{v['series_id']}.{v['kl']}", v["h"]) if kr is None else []  # калиброванный ряд самой команды (`T2H.Kv.KL2`)
+        files = files + own
+        if kr is None and not own:
+            problems.append(f"в KAL_OSN нет ряда {v['series_id']} h{v['h']}: калиброванных рядов и чисел dev / D1 нет")
+        elif kr is None:
+            problems.append(f"в KAL_OSN нет ряда {v['series_id']} h{v['h']}: числа dev / D1 не из KAL_OSN")
+        else:
+            cf = S.kal_files(kr["model"], v["kl"], v["h"])
+            problems += [f"нет файла {p.name}" for p in cf if not p.exists()]
+            files = files + [p for p in cf if p.exists()]
+    return {frz.rel(p): frz.sha_of(p) for p in files}
+
+
+def _verify(v: dict, rows: list, problems: list) -> dict:
+    sid, h, kl = v["series_id"], v["h"], v["kl"]; raw, cal = V.status(rows, sid, h, kl, False), (V.status(rows, sid, h, kl, True) if kl != "KL0" else None)
+    req = cal if kl != "KL0" else raw  # у калиброванной версии нужна проверка именно с КЛ
+    if not V.accepted(req):
+        problems.append(f"нет независимой проверки «воспроизведено» / «с замечаниями» для {sid} h{h}" + (f" + {kl}" if kl != "KL0" else "")
+                        + (f" (найден вердикт: {req['status']})" if req else ""))
+    return {"raw": raw, "kl": cal, "required": req}
+
+
+def build_version(team: str, h: int, row: dict, kal: dict, rows: list) -> dict:
+    v = {"team": team, "model": S.TEAMS[team][0], "h": h, **row, "recommended": False}
+    kr = kal.get((S.KAL_KEY.get(v["series_id"], S.ALIAS.get(v["series_id"], v["series_id"])), h))
+    v["numbers"] = numbers(v, kr)
+    pr = [f"КЛ в KAL_OSN ({kr['selected']}) не равна КЛ версии ({v['kl']})"] if kr is not None and kr["selected"] != v["kl"] else []
+    v["series"] = _series(v, kr, pr)
+    v["verify"] = _verify(v, rows, pr)
+    if any(v["numbers"][k] is None for k in ("m17_dev", "m17_full", "d1_dev", "d1_full")):
+        pr.append("нет М17 или D1 dev / full")
+    v["problems"] = pr
+    return v
+
+
+def team_plan(team: str, h: int, kal: dict, rows: list) -> dict:
+    p = S.DOCS / team / "FIX/FIX_READY.md"
+    if not p.exists():
+        return {"versions": [], "blockers": [f"{team}: нет {p.relative_to(S.ROOT)}"]}
+    sec = S.parse_ready(p.read_text(encoding="utf-8")).get(h)
+    if not sec or not sec["rows"]:
+        return {"versions": [], "blockers": [f"{team}: в FIX_READY нет таблицы версий для h = {h}"]}
+    vs = [build_version(team, h, r, kal, rows) for r in sec["rows"]]
+    tgt, rkl = S.rec_target(sec["rec"], sec["rows"])
+    if tgt is None:
+        return {"versions": vs, "blockers": [f"{team}: в FIX_READY нет рекомендованной версии для h = {h}"]}
+    rec = next(v for v in vs if (v["role"], v["series_id"]) == (tgt["role"], tgt["series_id"]))
+    rec["recommended"] = True
+    bl = [f"{team}: рекомендованная {rec['series_id']} + {rec['kl']}: {x}" for x in rec["problems"]]
+    if rkl and rkl != rec["kl"]:
+        bl.append(f"{team}: КЛ в тексте рекомендации ({rkl}) не равна КЛ таблицы ({rec['kl']})")
+    return {"versions": vs, "blockers": bl}
+
+
+def plan(h: int, kal: dict | None = None, rows: list | None = None) -> dict:
+    kal = S.read_kal() if kal is None else kal
+    rows = V.read_rows() if rows is None else rows
+    return {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}}
+
+
+def blockers(pl: dict) -> list:
+    return [b for t in pl["teams"].values() for b in t["blockers"]]
+
+
+def print_plan(pl: dict) -> None:
+    print(f"== План заморозки h = {pl['h']} ==")
+    for t, tp in pl["teams"].items():
+        print(f"-- {t} ({S.TEAMS[t][0]})")
+        for v in tp["versions"]:
+            st = (v["verify"]["required"] or {}).get("status", "нет")
+            star = "РЕКОМЕНДОВАННАЯ " if v["recommended"] else ""
+            print(f"  {star}{v['role']}: {v['series_id']} + {v['kl']}; рядов {len(v['series'])}; проверка: {st}; М17 full {v['numbers']['m17_full']}")
+            for r in (v["verify"]["required"] or {}).get("refs", []):
+                print("     ссылка:", r)
+            for x in v["problems"]:
+                print("     не хватает:", x)
+        for b in tp["blockers"] if not tp["versions"] else []:
+            print("  НЕТ:", b)
+    bl = blockers(pl)
+    print("Готово к заморозке: " + ("да" if not bl else "НЕТ"))
+    for b in bl:
+        print("  препятствие:", b)
+
+
+def _code(pl: dict) -> tuple:
+    groups, shas = {}, {}
+    for tp in pl["teams"].values():
+        for v in tp["versions"]:
+            g = v["team"] + ("+kal" if v["kl"] != "KL0" else "")
+            if g not in groups:
+                groups[g] = {frz.rel(f): frz.sha_of(f) for f in S.code_files(v["team"], v["kl"] != "KL0")}
+                shas[g] = hashlib.sha256("".join(k + x for k, x in sorted(groups[g].items())).encode()).hexdigest()
+            v["code_group"], v["code_sha"] = g, shas[g]
+    return groups, shas
+
+
+def freeze(h: int, rev: str, out: Path = OUT) -> int:
+    path = Path(out) / f"FIX_h{h}.json"
+    if path.exists():
+        print(f"ОТКАЗ: {path.name} уже есть, манифест не перезаписывается")
+        return 2
+    pl = plan(h)
+    if blockers(pl):
+        print_plan(pl)
+        print("ОТКАЗ: заморозка не записана")
+        return 2
+    groups, _ = _code(pl)
+    Path(out).mkdir(parents=True, exist_ok=True)
+    doc = {"v": VERSION, "h": h, "commit": frz.resolve_commit(rev), "code": groups, "versions": [v for t in pl["teams"].values() for v in t["versions"]]}
+    frz.write(path, doc)
+    print(f"записано {path}")
+    return 0
+
+
+def check(h: int, out: Path = OUT) -> int:
+    """Только чтение: красный — sha рядов или числа; предупреждение — код и проверки."""
+    fz = frz.load(Path(out) / f"FIX_h{h}.json")
+    if fz is None:
+        return frz.report([f"манифеста FIX_h{h}.json нет"], [], "")
+    red, warn, now = [], [], plan(h)
+    cur = {(v["team"], v["role"], v["series_id"], v["kl"]): v for t in now["teams"].values() for v in t["versions"]}
+    for v in fz["versions"]:
+        k, tag = (v["team"], v["role"], v["series_id"], v["kl"]), f"{v['team']} {v['role']} {v['series_id']}+{v['kl']}"
+        red += [f"{tag}: ряд {f} изменён или отсутствует" for f, s in v["series"].items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
+        n = cur.get(k)
+        if n is None or any(_ne(n["numbers"][x], v["numbers"][x]) for x in NUMS):
+            red.append(f"{tag}: числа в источниках не совпали с манифестом")
+        if n is not None and (n["verify"]["required"] or {}).get("status") != (v["verify"]["required"] or {}).get("status"):
+            warn.append(f"{tag}: статус независимой проверки изменился")
+    for g, files in fz["code"].items():
+        ch = [f for f, s in files.items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
+        if ch:
+            warn.append(f"код {g} изменён после заморозки: {', '.join(ch[:5])}" + (" …" if len(ch) > 5 else ""))
+    return frz.report(red, warn, f"заморозка h = {h}: ряды и числа совпали")
+
+
+def _ne(a, b) -> bool:
+    return (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-12)
+
+
+def main(argv: list) -> int:
+    if len(argv) == 2 and argv[0] == "--plan":
+        print_plan(plan(int(argv[1])))
+        return 0
+    if len(argv) == 3 and argv[0] == "--freeze":
+        return freeze(int(argv[1]), argv[2])
+    if len(argv) == 2 and argv[0] == "--check":
+        return check(int(argv[1]))
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

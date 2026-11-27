@@ -63,10 +63,56 @@ def test_real_svod_has_no_target_without_verification_and_haj5_is_final():
     for r in rows:
         if r.rstrip().endswith("| таргет достигнут |"):
             assert "воспроизведено" in r and "ждёт" not in r
+    # (29)/(30): статус «таргет достигнут» — по основной спецификации (ряд + выбранная калибровка), проверенной «воспроизведено»; столбец «С калибровкой» это показывает.
+    cal_i = next(i for i, c in enumerate(render.HEAD_GENERAL) if c.startswith("С калибровкой"))
+    chk_i = render.HEAD_GENERAL.index("Статус проверки")
+    reached = [r for r in rows if r.rstrip().endswith("| таргет достигнут |")]
+    assert any(r.startswith("| HAR-J | h=5 |") for r in reached), "HAR-J h5 (FINAL + КЛ1) по (30) — таргет достигнут"
+    for r in reached:
+        cells = r.strip().strip("|").split(" | ")
+        assert cells[cal_i].endswith("≤ цели"), f"таргет достигнут, но «С калибровкой» не ≤ цели: {r[:90]}"
+        assert "воспроизведено" in cells[chk_i] and "ждёт" not in cells[chk_i]
     har5 = next(r for r in rows if r.startswith("| HAR-J | h=5 |"))
-    assert "| результат получен |" in har5 and "| ждёт Р3-КАЛ |" in har5
+    assert "ждёт Р3-КАЛ" not in har5, "калибровка h5 уже в KAL_OSN: заглушка «ждёт Р3-КАЛ» устарела"
     harc = next(r for r in rows if r.startswith("| HAR-C (модификация HAR-J) | h=5 |"))
-    assert harc.rstrip().endswith("| результат получен, ждёт Р3-HARC |")
+    assert harc.rstrip().endswith("| результат получен |"), "HAR-C — отдельная строка и статус модели не меняет (25)"
+
+
+def _mut_data(tag: str, old: str, new: str):
+    from tests.test_gl3v_r4t_util import mutant
+    return mutant("models_v2/gl3v/svod/data.py", tag, (old, new))
+
+
+def _cal_base():
+    from models_v2.gl3v.svod import known_k3
+    t, s, o, src = known_k3._base()
+    return t, s, o, src, known_k3
+
+
+def test_target_is_judged_by_calibrated_main_not_by_raw_m17():
+    """(30): М17 без калибровки 0,4204 > цели 0,38, с КЛ1 0,3704 ≤ цели — «таргет достигнут» допустим. Мутант «цель по некалиброванному М17» этого не допускает."""
+    t, s, o, src, k3 = _cal_base()
+    pick(s, "HAR-J", 1).update({"статус": "таргет достигнут", "статус проверки": "воспроизведено; VERIFY_KAL"})
+    pick(t, "HAR-J", 1)["цель Ж-312"] = "0.380"
+    assert data.assemble(t, s, o, src, lambda r: True)[2] == []
+    mut = _mut_data("target_by_raw", "ref = None if cur is None else (cur.m17 if cal is None or cal.m17 is None else cal.m17)",
+                    "ref = None if cur is None else cur.m17")
+    got = mut.assemble(t, s, o, src, lambda r: True)[2]
+    assert any("> цели" in p for p in got), "мутант «цель по некалиброванному М17» обязан отказывать этой же синтетикой"
+    src["kal"][("t1_final", 1)] = k3.ext.Cal("KL1", 0.4204, 0.40)  # калиброванная 0,40 > цели 0,38 — честный код отказывает
+    assert any("> цели" in p for p in data.assemble(t, s, o, src, lambda r: True)[2])
+
+
+def test_target_without_independent_verification_is_refused_and_mutant_is_visible():
+    """(29): без «воспроизведено» (или с «ждёт») — отказ. Мутант «таргет без проверки» отказа не даёт."""
+    t, s, o, src, _ = _cal_base()
+    pick(s, "HAR-J", 1).update({"статус": "таргет достигнут", "статус проверки": "—"})
+    assert any("без независимой проверки" in p for p in data.assemble(t, s, o, src, lambda r: True)[2])
+    mut = _mut_data("no_verify", 'if VERIFIED not in s["статус проверки"] or "ждёт" in s["статус проверки"]:', "if False:")
+    assert not any("без независимой проверки" in p for p in mut.assemble(t, s, o, src, lambda r: True)[2]), "мутант должен быть заметен: тест различает"
+    for chk in ("воспроизведено; ждёт проверки", "ждёт воспроизведено"):
+        pick(s, "HAR-J", 1)["статус проверки"] = chk
+        assert any("без независимой проверки" in p for p in data.assemble(t, s, o, src, lambda r: True)[2]), chk
 
 
 def test_columns_follow_zh313_p14_order():

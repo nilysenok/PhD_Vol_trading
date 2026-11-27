@@ -11,8 +11,8 @@ ACTIVE = re.compile(r"⟦.*?⟧")  # «Активные расчёты» — с�
 
 HEAD_GENERAL = ("Модель", "Горизонт", "Диссертация (печатное число)", "Воспроизведение по сохранённым рядам (D1)",
                 "Текущий результат: тест 2019 (М17)", "Текущий результат: full 2017–2025 (М17)",
-                "Текущий результат: full (D1; справочно, исходная агрегация)", "С калибровкой (М17, full)",
-                "Простая версия (М17, full)", "Цель Ж-312 (с М17)", "Статус проверки", "Статус завершения")  # порядок — Ж-313 п. 14
+                "Текущий результат: full (D1; справочно, исходная агрегация)", "С калибровкой (М17, full; основная по (30))",
+                "Простая версия (М17, full; без / с калибровкой)", "Цель по М17 full ((32))", "Статус проверки", "Статус завершения")  # порядок — Ж-313 п. 14
 HEAD_CONTROL = ("Модель", "h=1", "h=5", "h=22", "Активные расчёты", "Задачи кодера", "Следующий этап")
 
 
@@ -36,16 +36,18 @@ def _repro(l) -> str:
 
 def _check(l) -> str:
     """Статус проверки + устойчивость: цель достигнута, но М17 без одной бумаги её превышает — пишем это в ячейку."""
-    c = l.check
-    if l.status == "таргет достигнут" and l.cur is not None and l.target is not None and l.cur.loto_max > l.target:
+    c = l.check + (f"; {l.simple_check}" if l.simple_check else "")
+    if l.status == "таргет достигнут" and l.cal_sel != "KL0":
+        c += "; устойчивость калиброванного ряда к исключению одной бумаги не считалась (М17 без бумаги есть только у некалиброванного)"
+    elif l.status == "таргет достигнут" and l.cur is not None and l.target is not None and l.cur.loto_max > l.target:
         c += f"; неустойчиво: М17 без одной бумаги ({l.cur.loto_max_ticker}) {fmt(l.cur.loto_max)} > цели {fmt(l.target)}"
     return c
 
 
 def general(lines: list) -> list:
     rows = [(l.model, f"h={l.h}", DASH if l.diss_label == DASH else f"{fmt(l.diss)} ({l.diss_label})", _repro(l),
-             fmt(l.cur_t19) if l.model in TEST19 else DASH, fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, CALIB,
-             f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH, fmt(l.target), _check(l), l.status)
+             fmt(l.cur_t19) if l.model in TEST19 else DASH, fmt(l.cur.m17) if l.cur else DASH, fmt(l.cur.d1) if l.cur else DASH, l.cal_cell or CALIB,
+             l.simple_cell or (f"{fmt(l.simple)} ({l.simple_id}, параметров {l.simple_params})" if l.simple is not None else DASH), fmt(l.target), _check(l), l.status)
             for l in lines]
     return _table(HEAD_GENERAL, rows)
 
@@ -84,11 +86,12 @@ def _keys_note(lines: list) -> str:
     return "- Наборы ключей full различаются (строк): " + "; ".join(bad) + ". Сравнение на общем наборе ключей — `M17.md`, разд. 6."
 
 
-def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "") -> str:
+def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "", sections: list | None = None) -> str:
     out = ["# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)", "",
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
            "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
-           "`docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии). "
+           "`docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии), `docs/otchety/gl3v/KAL/KAL_OSN.csv` "
+           "(калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), `docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). "
            "Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
            "## Общая таблица", ""] + general(lines) + [
            "", "Пояснения:",
@@ -101,15 +104,24 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            "- «—» в текущем результате: ряда full нет. «Простая версия» — М17 full и число параметров из `U_TABLE.csv` (строка «наиболее простая, достигающая цели»), "
            "сверено с `M17_ALL.csv`.",
            f"- {_series_note(lines)}", _keys_note(lines),
-           "- Колонка «С калибровкой» — «ждёт Р3-КАЛ» до появления `KAL/KAL_FULL.csv` (Ж-313 п. 14). Статус «таргет достигнут» — только по толкованию (29): М17 full ≤ цели, "
-           "выбор на dev, регистрация до счёта, независимая проверка «воспроизведено»; «результат получен, ждёт проверки» — числа full независимо не проверены.",
-           "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.",
-           "", "## Таблица управления работой", ""] + control(lines, och, active)
+           "- «С калибровкой» — основная спецификация по толкованию (30): ряд плюс калибровка, выбранная на dev (`KAL/KAL_OSN.csv`; «КЛ0» — поправка не принята); "
+           "«≤ цели» / «> цели» — сравнение М17 full с целью. Некалиброванный ряд — столбец «Текущий результат», прежний вывод «критерий не пройден» не отменяется. "
+           "«ждёт Р3-КАЛ» — если `KAL_OSN.csv` нет. «Простая версия» — из `FIX_READY.md` модели (если есть; иначе «ждёт <лист>») и `U_TABLE.csv`, с калибровкой после «;».",
+           "- «Цель» — по М17 full (толкование (32)); D1 — отдельный столбец сопоставления, с целью не сравнивается. Статус «таргет достигнут» — только по (29) и (30): "
+           "М17 full калиброванной основной ≤ цели, выбор на dev, регистрация до счёта, независимая проверка «воспроизведено» (для выбранной калибровки — `KAL/VERIFY_KAL.md`); "
+           "«результат получен, ждёт проверки» — числа или калибровка независимо не проверены.",
+           "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.", ""]
+    out += list(sections or []) + ["## Таблица управления работой", ""] + control(lines, och, active)
     if extra:  # снимок журнала: в `--check` не сравнивается (строка с этим префиксом убирается в `normalize`)
-        out.insert(out.index("## Таблица управления работой") - 1, f"- {extra}")
+        out.insert(out.index("## Окончательно закрыто" if sections else "## Таблица управления работой") - 1, f"- {extra}")
     return "\n".join(out) + "\n"
 
 
 def normalize(text: str) -> str:
-    """Для `--check`: строку времени сборки и снимок «Активные расчёты» (⟦…⟧, живой журнал) не сравниваем."""
-    return ACTIVE.sub("⟦⟧", "\n".join(l for l in text.split("\n") if not l.startswith(TIME_PREFIX) and not l.startswith("- Не привязанные к модели")))
+    """Для `--check`: строку времени сборки, раздел «Процессы» и снимок «Активные расчёты» (⟦…⟧, живой журнал) не сравниваем."""
+    keep, skip = [], False
+    for l in text.split("\n"):
+        skip = l.startswith("## Процессы") or (skip and not l.startswith("## "))
+        if not skip and not l.startswith(TIME_PREFIX) and not l.startswith("- Не привязанные к модели"):
+            keep.append(l)
+    return ACTIVE.sub("⟦⟧", "\n".join(keep))

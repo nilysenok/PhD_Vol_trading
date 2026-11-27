@@ -1,0 +1,5 @@
+model,label,h,series,selected,carried,same_as_carried,note
+XGBH,XGBoost простая T2H.Kv,1,T2H.Kv,KL1,KL2,False,по правилу dev
+LGBU5,LightGBM простая T3c5.U5,5,T3c5.U5,KL1,KL4,False,по правилу dev
+HARU5,HAR-J простая T1-U5-K6x0,5,T1-U5-K6x0,KL1,KL1,True,по правилу dev
+HARC,HAR-C T1-C3B-HARC-F (алиас T1-C3-HARC-F),5,T1-C3B-HARC-F,KL1,KL1,True,по правилу dev

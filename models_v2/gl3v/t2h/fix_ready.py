@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from models_v2.gl3v.common import evalq, m17
-from models_v2.gl3v.t2h import simp, simp_out
-from models_v2.gl3v.upr import series as userie, spec as S
+from models_v2.gl3v.common import evalq, m17, m17_extra
+from models_v2.gl3v.t2h import cal, simp, simp_out
+from models_v2.gl3v.upr import nums, series as userie, spec as S
 
 R = S.R
 DOC = S.ROOT / "docs/otchety/gl3v/T2/FIX"
@@ -67,7 +67,7 @@ def version_rows(h: int) -> list:
     for ver, (id_, n_in, km) in CELLS[h].items():
         raw = m17_of(id_, h)
         if ver == "simple" and h == 1:
-            k = {"variant": "KL2", "m17": simp_cal_m17(), "changed": False}
+            k = {"variant": "KL1", "m17": float(kal3("выбор по правилу (24)")["M17_full"]), "changed": False}
         else:
             k = kal_row(km, h)
         vcal = k["variant"]
@@ -76,15 +76,32 @@ def version_rows(h: int) -> list:
     return rows
 
 
-def simp_cal_m17() -> float:
-    return float(simp.stats_cal()["full"]["b"]["m17"])
+def kal3(mode: str) -> pd.Series:
+    """Строка `KAL3_OSN.csv` для `T2H.Kv` h = 1: выбор по правилу (24) (КЛ1) или справочно (КЛ2 перенесена, (37))."""
+    return pd.read_csv(KAL / "KAL3_OSN.csv").query("series == 'T2H.Kv' and h == 1 and mode == @mode").iloc[0]
+
+
+def rule10_h1() -> list:
+    """Правило (10), простая + КЛ1 против точной + КЛ2 (T2-FULL; ансамбль зёрен из ряда KAL, его f уже калиброван); общие ключи, dev — строгое окно."""
+    Fs = cal.calibrate(userie.load(simp.CELL.uid, 1), 1, "KL1")
+    ens = pd.read_parquet(S.R / "KAL/KAL.XGBE.KL2.full.h1.parquet")
+    Fe = {"точная T2-FULL + КЛ2": cal.calibrate(userie.load("T2-FULL", 1), 1, "KL2"),
+          "точная T2-C3-ENS.full + КЛ2": [pd.DataFrame({"date": ens["date"], "ticker": ens["ticker"], "rv": ens["rv"], "f": ens["f_s0"]})]}
+    out = []
+    for name, f in Fe.items():
+        L = nums.pair_L(f, Fs)
+        Ld = m17_extra.strict(L, 1)
+        full = nums._win(L, S.FULL_YEARS)
+        p1 = nums.dm_precise_better(Ld[Ld["year"].isin(S.DEV_YEARS)], 1)["p1"]
+        out.append({"name": name, "exact": full["a"]["m17"], "simple": full["b"]["m17"], "p1": p1, "dec": nums.decide(full["a"]["m17"], full["b"]["m17"], p1, GOAL[1])})
+    return out
 
 
 def recommend(h: int, rows: list) -> tuple:
     """Рекомендованная версия: h = 1 — по правилу (10) на рядах с КЛ2 (без калибровки правило даёт точную); h = 5, 22 — простая по U_REPORT (отношение ≤ 1,02)."""
     e, s = rows[0], rows[1]
     if h == 1:
-        return "простая + КЛ2", "по (10) на рядах с КЛ2 (SIMP_H1); без калибровки — точная"
+        return "простая + КЛ1", "по (10) с КЛ1 у простой: цель достигнута, на dev не хуже обеих точных, отношение ≤ 1,02 (таблица ниже); без калибровки — точная"
     return "простая" + ("" if s["var"] == "KL0" else f" + {s['var']}"), f"по (10): отношение простой к точной {F(s['raw'] / e['raw'], 4)} ≤ 1,02 (U_REPORT)"
 
 
@@ -102,9 +119,12 @@ def section(h: int) -> str:
               VERIFIED.get((h, r["ver"], False), "нет") + " / " + (VERIFIED.get((h, r["ver"], True), "нет") if r["var"] != "KL0" else "—")] for r in rows])
     ens = ""
     if h == 1:
-        k = kal_row("XGBE", 1)
-        ens = (f"\n\nСправочно: ансамбль зёрен цикла 3 (`T2-C3-ENS.full`, принят на dev, спецификация ряда T2 остаётся «среднее потерь зёрен»): М17 {F(k['m17_kl0'])}, "
-               f"с {k['variant']} {F(k['m17'])}; в сравнении с простой не участвует (другая агрегация зёрен).")
+        k, r, rr = kal_row("XGBE", 1), kal3("справочно (КЛ перенесена)"), rule10_h1()
+        ens = (f"\n\n**Три версии h = 1** (М17 full): точная `T2-FULL` + КЛ2 {F(rr[0]['exact'])}; точная `T2-C3-ENS.full` (ансамбль зёрен цикла 3, спецификация ряда T2 остаётся «среднее потерь зёрен») без калибровки {F(k['m17_kl0'])}, "
+               f"с {k['variant']} {F(rr[1]['exact'])}; простая `T2H.Kv` без калибровки {F(rows[1]['raw'])}, с КЛ1 {F(rows[1]['cal'])}. Справочно (КЛ перенесена, (37)): простая + КЛ2 {F(float(r['M17_full']))}.\n\n"
+               "Правило (10), простая + КЛ1 против точной с КЛ2 (общие ключи; dev — строгое окно t⁺ ≤ 31.12.2021, DM NW):\n\n"
+               + tab(["против", "М17 точной", "М17 простой", "отношение", "цель достигнута", "p1 dev", "на dev не хуже", "рекомендованная"],
+                     [[x["name"], F(x["exact"]), F(x["simple"]), F(x["dec"]["ratio"]), "да" if x["dec"]["ok_goal"] else "нет", F(x["p1"]), "да" if x["dec"]["ok_dev"] else "нет", x["dec"]["recommended"]] for x in rr]))
     return f"## h = {h}\n\n{t}\n\n**Рекомендованная:** {rec} — {why}.{ens}"
 
 
@@ -118,7 +138,9 @@ def freeze_table() -> str:
     for h, m, v in cal:
         p = S.R / f"KAL/KAL.{m}.{v}.full.h{h}.parquet"
         out.append([h, "кал.", f"`{p.name}`", "kal (см. KAL.md)", hashlib.sha256(p.read_bytes()).hexdigest()[:16]])
-    out.append([1, "простая + КЛ2", f"`{simp.CAL_ID}`", simp.cal_code_sha()[:12], sha_short([simp_out.cal_path(s) for s in S.SEEDS])[:16]])
+    p1 = S.R / "KAL/KAL.XGBH.KL1.full.h1.parquet"
+    out.append([1, "простая + КЛ1", f"`{p1.name}`", "kal/k3 (см. KAL3.md)", hashlib.sha256(p1.read_bytes()).hexdigest()[:16]])
+    out.append([1, "справочно: простая + КЛ2", f"`{simp.CAL_ID}`", simp.cal_code_sha()[:12], sha_short([simp_out.cal_path(s) for s in S.SEEDS])[:16]])
     return tab(["h", "версия", "ряд", "sha кода (12)", "sha рядов (16, три зерна подряд)"], out)
 
 
@@ -133,7 +155,7 @@ def build() -> str:
         "1. **Коммит.** Рабочее дерево листа: `models_v2/gl3v/t2h/*`, `docs/otchety/gl3v/T2/HYDR/*`, `T2/FIX/*`, `data/regen/gl3v/T2/T2H.*`, `tests/test_gl3v_t2h_*`, строки реестра `T2H.Kv`, `T2H.Kv.KL2`. Коммит делает дирижёр; sha коммита — в манифест.\n"
         "2. **sha кода** — столбец ниже (из мет рядов); для калиброванных рядов — код `kal` на момент заморозки (пакет правится листом Р3-KAL2, sha в `KAL.md`).\n"
         "3. **sha рядов** — столбец ниже; пересчитать при заморозке (файлы KAL могут быть пересобраны).\n"
-        "4. **Независимая проверка** — столбец «проверка» выше. Нет у: h1 простая (обе колонки), h5 простая + КЛ1. По (29) статус «таргет достигнут» без проверки не присваивается.\n"
+        "4. **Независимая проверка** — столбец «проверка» выше. Нет у: h1 простая (обе колонки, в том числе КЛ1 из KAL3), h5 простая + КЛ1. По (29) статус «таргет достигнут» без проверки не присваивается.\n"
         "5. **Зависимости.** KAL2 (КЛ6b): " + ("выбор КЛ для XGBoost изменился — пересобрать таблицы." if changed else "выбор КЛ для всех ячеек XGBoost не изменился (`KAL_SEL.csv`, `changed`).") +
         " HYDR (h = 22): запас до цели меньше вклада HYDR — `T2/HYDR/HYDR.md`. Гипотеза цикла 4 Г-T2-22 — не считалась.\n\n" + freeze_table(),
     ]) + "\n"

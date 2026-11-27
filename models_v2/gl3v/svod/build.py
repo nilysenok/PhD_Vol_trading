@@ -6,10 +6,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import data, render
+from . import data, ext, ext_ver, render, sections
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "docs/otchety/gl3v/SVOD"
+KAL3_OSN = ROOT / "docs/otchety/gl3v/KAL/KAL3_OSN.csv"  # выбор калибровки простых версий по (37); нет файла — только KAL_OSN
+KAL_OSN = ROOT / "docs/otchety/gl3v/KAL/KAL_OSN.csv"  # основная спецификация по (30); живой — входит в «новее SVOD.md»
+K3 = "docs/zadaniya/2026-11-27_gl3v_k3.md"  # текущая волна — «Чем заняты кодеры»
 M17_ALL = ROOT / "docs/otchety/gl3v/M17/M17_ALL.csv"
 TAB_CELLS = ROOT / "docs/otchety/gl3v/TAB/TAB_CELLS.csv"
 U_TABLE = ROOT / "docs/otchety/gl3v/U/U_TABLE.csv"
@@ -21,9 +24,12 @@ OWNER = (("GARCH", "GJR-GARCH"), ("GJR", "GJR-GARCH"), ("LSTM", "LSTM"), ("GRU",
          ("LGB", "LightGBM"), ("LIGHT", "LightGBM"), ("HYB", "Гибрид"), ("T4", "Гибрид"))  # поле `model` журнала -> модель сводки (по вхождению)
 
 
+EXACT = {"T1": "HAR-J", "T2": "XGBoost", "T3": "LightGBM"}  # поле `model` журнала целиком (пакеты T1…T3; «T4» уже в OWNER)
+
+
 def owner(model: str) -> str | None:
     up = model.upper()
-    return next((m for k, m in OWNER if k in up), None)
+    return EXACT.get(up) or next((m for k, m in OWNER if k in up), None)
 
 
 def active(path: Path = ZAPUSKI, alive=None) -> tuple[dict | None, str]:
@@ -45,24 +51,34 @@ def active(path: Path = ZAPUSKI, alive=None) -> tuple[dict | None, str]:
 
 
 def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, utab: Path = U_TABLE,
-            root: Path = ROOT) -> tuple[str | None, list, list]:
+            root: Path = ROOT, kal: Path = KAL_OSN, wave: str | None = None, kal3: Path = KAL3_OSN) -> tuple[str | None, list, list]:
     """Документ без времени (None, если источники не проходят правила), отказы и список файлов-входов (для проверки «новее SVOD.md»)."""
     probs: list = []
     parts = {}
     for name in ("TSELI", "STATUSY", "OCHERED"):
         parts[name], p = data.read_csv(src / f"{name}.csv", name)
         probs += p
-    need = [m17_path, tab, utab]
+    need = [m17_path, tab, utab, kal]
     probs += [f"нет файла {p.name}" for p in need if not p.exists()]
     if probs:
         return None, probs, []
     d = {"m17": data.read_m17(m17_path), "printed": data.read_print(tab), "utab": data.read_utable(utab)}
+    d["kal"], p = ext.read_kal(kal)
+    d["kal3"], d["ref3"], p3 = ext_ver.read_kal3(kal3, ext.Cal, ext._num)
+    d["fix"], p2, fixfiles = ext.read_fix(root)
+    d["sverify"], _ = ext.read_simple_verify(root)
+    probs += p + p2 + p3
     lines, och, p = data.assemble(parts["TSELI"], parts["STATUSY"], parts["OCHERED"], d, lambda rel: (root / rel).is_file())
     probs += p
-    ins = [src / f"{n}.csv" for n in parts] + need + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
+    k3 = root / K3
+    probs += [] if k3.is_file() else [f"нет файла {K3}"]
+    cod, p = sections.coders(k3.read_text(encoding="utf-8"), K3, lambda rel: (root / rel).is_file(), wave) if k3.is_file() else ([], [])
+    probs += p
+    secs = sections.closed(lines, sections.freeze_names(root)) + sections.processes(ZAPUSKI) + cod
+    ins = [src / f"{n}.csv" for n in parts] + need + ([kal3] if kal3.is_file() else []) + fixfiles + [root / ext.SIMPLE_VERIFY] + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
                                                       if data.evidence_path(r["ссылка на доказательство"]) != data.DASH]
     act, extra = active()
-    return (None if probs else render.document(lines, och, "{время}", act, extra)), probs, ins
+    return (None if probs else render.document(lines, och, "{время}", act, extra, secs)), probs, ins
 
 
 def _stamp() -> str:
@@ -89,12 +105,19 @@ def cmd_write() -> int:
 
 
 def cmd_check() -> int:
-    text, probs, ins = collect()
+    if not OUT.exists():
+        print(f"ОТКАЗ: нет файла {OUT.relative_to(ROOT)}")
+        return 1
+    snap = sections.snapshot_of(OUT.read_text(encoding="utf-8"))
+    if snap is None:
+        print("ОТКАЗ: в SVOD.md нет строки «Снимок файла заданий» (нужен --write)")
+        return 1
+    text, probs, ins = collect(wave=snap[0])  # раздел «Чем заняты кодеры» — по волне снимка, не по последней в файле заданий
     if text is None:
         print("ОТКАЗ: " + "; ".join(probs))
         return 1
-    if not OUT.exists():
-        print(f"ОТКАЗ: нет файла {OUT.relative_to(ROOT)}")
+    if (cur := sections.snapshot_of(text)) and cur[1] != snap[1]:
+        print(f"ОТКАЗ: блок волны «{snap[0]}» в файле заданий изменён после сборки SVOD.md (нужен --write)")
         return 1
     if render.normalize(OUT.read_text(encoding="utf-8")) != render.normalize(text):
         print("ОТКАЗ: SVOD.md расходится с пересборкой из источников (строка времени не сравнивается)")
@@ -103,6 +126,9 @@ def cmd_check() -> int:
     if late:
         print("ОТКАЗ: входы новее SVOD.md (нужен --write): " + "; ".join(late))
         return 1
+    last = sections.waves((ROOT / K3).read_text(encoding="utf-8"))[-1][0]
+    if last != snap[0]:
+        print(f"ПРЕДУПРЕЖДЕНИЕ: сводка собрана на волне «{snap[0]}», текущая «{last}»")
     print("сверка ок")
     return 0
 

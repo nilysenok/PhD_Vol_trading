@@ -27,6 +27,9 @@ def run_full() -> int:
         print("full не считается: ни одна гипотеза не принята на dev")
         return 1
     sfx = dec["selected"]
+    if sfx not in S.HYP:
+        print(f"full не считается: {sfx} — не гипотеза, принятая на dev")
+        return 1
     R.register(CYC, S.FULL_ID + sfx, S.H, "full", "select")
     R.run(CYC, S.FULL_ID + sfx, S.H, "full")
     return 0

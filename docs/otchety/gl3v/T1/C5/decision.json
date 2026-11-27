@@ -1,0 +1,20 @@
+{
+ "selected": null,
+ "h": 22,
+ "hyp": {
+  "H1": {
+   "accepted": false,
+   "failed": "c1_size;c2_years;c3_tickers;c4_dm",
+   "delta": -2.4515989135136307,
+   "p_holm": 1.0,
+   "ctrl_worst": -1.5599251705020738
+  },
+  "H2": {
+   "accepted": false,
+   "failed": "c1_size;c2_years;c3_tickers;c4_dm",
+   "delta": -3.1707820030052236,
+   "p_holm": 1.0,
+   "ctrl_worst": -1.8072324881358817
+  }
+ }
+}

@@ -92,9 +92,12 @@ def main(argv: list) -> int:
     if len(argv) != 1 or argv[0] not in ("--write", "--check"):
         print("использование: python3 -m models_v2.gl3v.fig.build --write | --check", file=sys.stderr)
         return 2
+    from . import kalfig  # рисунок «без калибровки / с калибровкой / цель» (Р3-SV3)
     try:
-        return write() if argv[0] == "--write" else check()
-    except NoSeries as e:
+        if argv[0] == "--write":
+            return write() or kalfig.write()
+        return max(check(), kalfig.check())
+    except (NoSeries, kalfig.NoData) as e:
         print("ОТКАЗ:", e, file=sys.stderr)
         return 1
 

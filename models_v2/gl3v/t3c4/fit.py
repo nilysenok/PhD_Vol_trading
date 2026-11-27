@@ -54,8 +54,26 @@ def ids(scope: str) -> list:
     return out
 
 
+def _check_steps(scope: str, steps: tuple) -> None:
+    """Отказ до любой записи: неизвестная ступень; для full — ступень, не принятая на dev (`report.accepted`)."""
+    bad = [s for s in steps if s not in STEP]
+    if bad:
+        raise SystemExit(f"неизвестные ступени {bad}; допустимы {list(STEP)} — ничего не записано")
+    if scope != "full":
+        return
+    from models_v2.gl3v.t3c4 import report  # отложенный импорт: report импортирует fit
+    try:
+        acc = report.accepted()
+    except Exception as e:  # решение dev не читается — принятие не доказано
+        raise SystemExit(f"full: принятые на dev ступени не определены ({type(e).__name__}) — ничего не записано")
+    no = [s for s in steps if not acc.get(s)]
+    if no:
+        raise SystemExit(f"full: ступени {no} не приняты на dev — ничего не записано")
+
+
 def register(scope: str, steps: tuple) -> None:
     """Регистрация до расчёта; full — только для принятых ступеней (steps)."""
+    _check_steps(scope, steps)
     have = {(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg"}
     todo = [("T3c4.CARD", hashlib_sha(CARD), "карточка цикла 4 (LightGBM); не конфигурация", 22)] if scope == "dev" else []
     todo += [(i, key_of(st, scope) + ("av" if i.replace(".full", "").endswith("av") else ""), f"{st} {scope}", h) for i, st, h in ids(scope) if st in steps]

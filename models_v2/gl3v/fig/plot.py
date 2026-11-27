@@ -113,6 +113,39 @@ def _lines(d: FigData):
     return fig
 
 
+def draw_kal(rows: list, path: Path, tag: str) -> None:
+    """Столбцы «без калибровки» / «с калибровкой» и линия цели по моделям и горизонтам; данные — строки `kalfig.rows`."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    setup()
+    models = list(dict.fromkeys(r["model"] for r in rows))
+    fig, axes = plt.subplots(1, len(spec.HS), figsize=(16, 5.5), facecolor="white")
+    for ax, h in zip(axes, spec.HS):
+        by = {r["model"]: r for r in rows if r["h"] == h}
+        for i, m in enumerate(models):
+            r = by[m]
+            if r["M17_without"] is None:
+                ax.text(i, 0, "нет full", rotation=90, va="bottom", ha="center", fontsize=9)
+                continue
+            ax.bar(i - 0.2, r["M17_without"], 0.38, color="#999999", edgecolor="black", linewidth=0.5)
+            ax.bar(i + 0.2, r["M17_with"], 0.38, color="#2166AC", edgecolor="black", linewidth=0.5)
+            if r["target"] is not None:
+                ax.hlines(r["target"], i - 0.45, i + 0.45, colors="#D6604D", linewidth=2.5, zorder=5)
+        ax.set_xticks(range(len(models)), models, rotation=45, ha="right", fontsize=10)
+        ax.set_title(f"H={h}", fontsize=13, fontweight="bold")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", alpha=0.3, linestyle="--", color="gray")
+    axes[0].set_ylabel(YLAB + ", full 2017–2025")
+    fig.legend(handles=[Patch(color="#999999", label="без калибровки"), Patch(color="#2166AC", label="с калибровкой (основная по (30))"),
+                        Line2D([], [], color="#D6604D", linewidth=2.5, label="цель (М17, (32))")], fontsize=10, loc="upper center",
+               bbox_to_anchor=(0.5, 0.97), ncol=3, frameon=False)
+    fig.suptitle("QLIKE (М17): без калибровки, с калибровкой и цель", fontsize=14, fontweight="bold", y=1.03)
+    fig.text(0.5, -0.16,"У моделей без цели линии нет (GJR-GARCH, LSTM, GRU); гибрид — только dev, full нет; данные — fig_kal.csv", ha="center", va="top",
+             fontsize=8, fontstyle="italic", color="#666666")
+    fig.savefig(path, dpi=300, bbox_inches="tight", facecolor="white", pad_inches=0.2, metadata={"Software": None, "Description": tag})
+    plt.close(fig)
+
+
 def draw(d: FigData, path: Path, tag: str) -> None:
     """Рисунок в PNG; в метаданные пишется `tag` (sha256 CSV данных) — по нему `--check` видит устаревший PNG."""
     setup()

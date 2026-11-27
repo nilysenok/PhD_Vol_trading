@@ -172,8 +172,10 @@ def run() -> int:
     _pick(s, "GJR-GARCH", 1).update({"статус": "модель завершена", "ссылка на доказательство": FREEZE})
     if _asm(t, s, o, src)[2]:
         bad.append("«модель завершена» с существующим файлом заморозки принято за отказ")
+    from . import known_k3
+    known_k3.check(bad)
     if bad:
         print("ОТКАЗ: " + "; ".join(bad))
         return 1
-    print(f"известный ответ ок; мутантов поймано {len(_mutants())} из {len(_mutants())}")
+    print(f"известный ответ ок; мутантов поймано {len(_mutants())} из {len(_mutants())}; третий круг: {len(known_k3._mutants())} мутантов и известные ответы")
     return 0
