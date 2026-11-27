@@ -109,10 +109,11 @@ def build_full() -> str:  # xtask: длинная — линейная сбор�
     if any(acc.values()):
         raise SystemExit(f"принятые ступени {[k for k, v in acc.items() if v]}: таблица full ступени ещё не реализована в генераторе")
     reg, res = counts("full")
-    fr = {"F1": _rd("T3-FULL.h1.s42"), "F2f": _rd("T3c5.F2f.full.h1.s0")} | {f"R{s}": _rd(f"T3c5.RG4f.full.h1.s{s}") for s in S} | {f"T{s}": _rd(f"T3-FULL.h1.s{s}") for s in S}
+    fr = {"F2f": _rd("T3c5.F2f.full.h1.s0")} | {f"R{s}": _rd(f"T3c5.RG4f.full.h1.s{s}") for s in S} | {f"T{s}": _rd(f"T3-FULL.h1.s{s}") for s in S}
     L = evalq.align(fr)
+    L["F1"] = _mean(L, "T")  # F1 — среднее потерь трёх зёрен, как и F2f (раньше — одно зерно 42)
     names = ["F1", "F2f"]
-    lab = {"F1": "F1 = T3-FULL h1 (K1p, текущий)", "F2f": "F2f = RG4 + K1p, геом. среднее зёрен (итог цикла 2 на full)"}
+    lab = {"F1": "F1 = T3-FULL h1 (K1p, текущий), среднее потерь 3 зёрен", "F2f": "F2f = RG4 + K1p, геом. среднее зёрен (итог цикла 2 на full)"}
     tab, R = table_main(L, names, lab, FULL_Y, "F1", y2026=True)
     tab = [ln.replace("(итог цикла 2)", "(база таблицы: F1)") for ln in tab]
     goal, f1, f2 = m17_table.TARGET["LGB"][0], R["F1"]["m17"], R["F2f"]["m17"]

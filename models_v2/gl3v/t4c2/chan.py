@@ -13,6 +13,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -22,6 +23,7 @@ from models_v2.gl3v.kal import calc as kcalc, spec as kspec
 ROOT = Path(__file__).resolve().parents[3]
 C2_DOC = ROOT / "docs/otchety/gl3v/T4/C2"
 KAL_SEL = ROOT / "docs/otchety/gl3v/KAL/KAL_SEL.csv"
+KAL3_SEL = ROOT / "docs/otchety/gl3v/KAL/KAL3_SEL.csv"  # простые ряды (толкование (37)), Р3-KAL3
 DEV_END = pd.Timestamp("2021-12-31")
 ROLES = ("H", "X", "L")
 
@@ -58,6 +60,9 @@ def selected_variant(model: str, h: int, sel: Path = KAL_SEL) -> str:
     """Вариант калибровки, выбранный на dev по правилу (24) для ячейки; КЛ0 — «ни один не принят» или поправка уже в ряде."""
     d = pd.read_csv(sel)
     r = d[(d["model"] == model) & (d["h"] == h)]
+    if r.empty and Path(sel) == KAL_SEL:  # ячейки простых версий (LGBU5) — в KAL3_SEL.csv (Р3-T4R, толкование (37))
+        d = pd.read_csv(KAL3_SEL)
+        r = d[(d["model"] == model) & (d["h"] == h)]
     if len(r) != 1:
         raise SpecMismatch(f"{model} h={h}: строк в KAL_SEL {len(r)}")
     return str(r["selected"].iloc[0])
@@ -65,7 +70,7 @@ def selected_variant(model: str, h: int, sel: Path = KAL_SEL) -> str:
 
 def check_spec(ch: Chan, sel: Path = KAL_SEL) -> None:
     """Канал обязан быть основной спецификацией ячейки: вариант = выбранный на dev; КЛ0 — только если у ячейки нет допустимых вариантов."""
-    c = kspec.cell(ch.model, ch.h)
+    c = next((x for x in kspec.CELLS if x.model == ch.model and x.h == ch.h), SimpleNamespace(variants=(), included=False))  # LGBU5 в `kal.spec` нет — правка в t4c2, не в kal
     want = selected_variant(ch.model, ch.h, sel)
     if ch.variant != want:
         raise SpecMismatch(f"{ch.model} h={ch.h}: вариант {ch.variant}, выбранный на dev {want}")

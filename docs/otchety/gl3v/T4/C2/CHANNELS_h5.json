@@ -1,0 +1,35 @@
+{
+ "h": 5,
+ "source": "docs/otchety/gl3v/FIX/FIX_h5.json",
+ "commit": "cb783044fd7d609d9c525b2a97858302c857cf64",
+ "note": "Р3-T4R 27.11; L: T3c5.U5 + КЛ1 по (37); sha ряда dev сверен с FIX_h5.json",
+ "channels": {
+  "H": {
+   "model": "HARC",
+   "variant": "KL1",
+   "sha256": "0d506428ed1443a55093ecfe4379ace741385bdbb47da40e6ccd9b6484d5bd9c",
+   "series_id": "T1-C3B-HARC-F",
+   "fix_code_sha": "068029924850163254932bb07e4c5779e2f17042668c5902cf6d6f592b65b8d0",
+   "fix_m17_full": 0.6106,
+   "fix_role": "simple"
+  },
+  "X": {
+   "model": "XGBU",
+   "variant": "KL1",
+   "sha256": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
+   "series_id": "T2U.Kv.r2",
+   "fix_code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
+   "fix_m17_full": 0.6321,
+   "fix_role": "simple"
+  },
+  "L": {
+   "model": "LGBU5",
+   "variant": "KL1",
+   "sha256": "7507d5a7e1bf5c03c75545965a7ba636a32c95317e6d3e4db61801d06e34ea49",
+   "series_id": "T3c5.U5",
+   "fix_code_sha": "7a9462fca3941518ec57be790cbd54c78548dc35146e6c9580dc60ffaf9e8c95",
+   "fix_m17_full": 0.6474,
+   "fix_role": "simple"
+  }
+ }
+}

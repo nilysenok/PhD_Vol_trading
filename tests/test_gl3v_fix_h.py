@@ -200,3 +200,31 @@ def test_parse_ready_roles_and_recommendation():
     assert fix_h_src.rec_target(sec["rec"], sec["rows"])[0]["role"] == "simple"
     both = fix_h_src.parse_ready("## h = 1\n\n| версия | ряд |\n|---|---|\n| точная = простая | `X` |\n")[1]["rows"]
     assert [r["role"] for r in both] == ["exact", "simple"]
+
+
+def _t3_h1(monkeypatch, d1_shift=0.0, no_check=False):
+    """Версия T3c5.F2f h = 1 из реального дерева; `d1_shift` портит число D1 dev в таблице FIX_READY, `no_check` — мутант без сверки с рядом."""
+    real = fix_h_src.parse_ready
+
+    def parsed(text):
+        res = real(text)
+        for r in res.get(1, {"rows": []})["rows"]:
+            r["d1_dev"] = None if r["d1_dev"] is None else r["d1_dev"] + d1_shift
+        return res
+    monkeypatch.setattr(fix_h_src, "parse_ready", parsed)
+    if no_check:
+        monkeypatch.setattr(fix_h.N, "mismatches", lambda v: [])
+    return next(v for v in fix_h.plan(1)["teams"]["T3"]["versions"] if v["series_id"] == "T3c5.F2f")
+
+
+def test_f2f_numbers_from_fix_ready_checked_against_series(monkeypatch):
+    v = _t3_h1(monkeypatch)
+    assert v["numbers_source"] == fix_h.N.SRC_READY and v["problems"] == []
+    assert (v["numbers"]["m17_dev"], v["numbers"]["d1_full"]) == (0.2781, 0.3717)
+
+
+def test_mutant_fix_ready_number_without_series_check_is_caught(monkeypatch):
+    bad = _t3_h1(monkeypatch, d1_shift=0.01)
+    assert any(x.startswith(fix_h.N.MISMATCH) and "d1_dev" in x for x in bad["problems"])  # честный: число не сходится с рядом — отказ
+    mut = _t3_h1(monkeypatch, d1_shift=0.01, no_check=True)
+    assert mut["problems"] == []  # мутант без сверки пропустил бы испорченное число

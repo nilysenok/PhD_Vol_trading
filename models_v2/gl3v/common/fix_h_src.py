@@ -44,6 +44,12 @@ def _cols(cells: list) -> dict:
         elif lo.startswith("м17") and ("с калибровк" in lo or "с кл" in lo) and "dev" not in lo:
             ix["cal"] = i
             ix["klh"] = kl_of(c)
+        elif lo.startswith("м17 dev") and "с кл" in lo:
+            ix["m17_dev"] = i
+        elif lo.startswith("d1 dev") and "с кл" in lo:
+            ix["d1_dev"] = i
+        elif lo.startswith("d1 full") and "с кл" in lo:
+            ix["d1_full"] = i
     return ix
 
 
@@ -90,7 +96,8 @@ def _row(cells: list, ix: dict) -> list:
     kl = kl_of(g("kl")) or ix.get("klh") or "KL0"
     out = []
     for r in _roles(g("ver")):
-        out.append({"role": r, "series_id": sid, "n_inputs": num(g("n")), "kl": kl, "m17_full_raw": num(g("raw")), "m17_full_cal": num(g("cal"))})
+        out.append({"role": r, "series_id": sid, "n_inputs": num(g("n")), "kl": kl, "m17_full_raw": num(g("raw")), "m17_full_cal": num(g("cal")),
+                    "m17_dev": num(g("m17_dev")), "d1_dev": num(g("d1_dev")), "d1_full": num(g("d1_full"))})
     return out
 
 

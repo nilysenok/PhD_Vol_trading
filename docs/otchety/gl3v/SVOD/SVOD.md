@@ -1,6 +1,6 @@
 # Сводные таблицы Ж-312, разд. 10 (общая и управления работой)
 
-Время сборки: 27.11.2026 18:54 (`date`, момент `--write`)
+Время сборки: 27.11.2026 19:13 (`date`, момент `--write`)
 
 Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, `docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии), `docs/otchety/gl3v/KAL/KAL_OSN.csv` (калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), `docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.
 
@@ -52,15 +52,14 @@
 
 Активных расчётов нет.
 
-## Чем заняты кодеры (Волна 3h (18:5x) — к заморозке h5; из `docs/zadaniya/2026-11-27_gl3v_k3.md`)
+## Чем заняты кодеры (Волна 3j (19:1x) — к заморозке h1 и h22; из `docs/zadaniya/2026-11-27_gl3v_k3.md`)
 
-Снимок файла заданий: волна «Волна 3h (18:5x) — к заморозке h5», sha256 941dc4fd30cbefed130b994ee6cb3304ad349b4ad4160ddfa4a4741a4a3366d1
+Снимок файла заданий: волна «Волна 3j (19:1x) — к заморозке h1 и h22», sha256 45020853418ae65e0ab0c509c464eec8de0d9c13c6da921f62d878154615cba9
 
 | Лист | Что делает | Исполнитель | Процессов ≤ | Главный выход |
 |---|---|---|---|---|
-| Р3-H-T3 | `T3/FIX/FIX_READY.md` | `kodir`, автор T3 | — | `models_v2/gl3v/t3c5/fix.py`: есть |
-| Р3-H-T2 | `T2/FIX/FIX_READY.md` h1 | `kodir`, автор T2 | — | `models_v2/gl3v/t2h/fix_ready.py`: есть |
-| Р3-V-K3 | независимая проверка `KAL3` | `kodir`, проверяющий | — | — |
+| Р3-J-T3 | числа h1 в `T3/FIX/FIX_READY.md` | автор T3 | — | — |
+| Р3-J-T1 | h1 и h22 в `T1/FIX/FIX_READY.md` | автор T1 | — | — |
 
 ## Таблица управления работой
 

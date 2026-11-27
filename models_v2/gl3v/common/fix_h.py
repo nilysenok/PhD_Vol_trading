@@ -3,6 +3,7 @@
 Вход — `FIX_READY.md` команд T1, T2, T3 (`docs/otchety/gl3v/T*/FIX/`), `KAL/KAL_OSN.csv`, все `VERIFY*.md`. Манифест `docs/otchety/gl3v/FIX/FIX_h<h>.json`:
 коммит, по каждой версии (точная, простая, прочие строки таблицы) id ряда, вариант КЛ, sha кода замыкания (как `m7z/frz.py`), sha файлов рядов,
 М17 и D1 dev/full, ссылки на независимые проверки. Манифест пишет только `--freeze` (дирижёр), не перезаписывается.
+Числа без строки в KAL (КЛ0) — из FIX_READY, источник в манифесте (`numbers_source`), сверка с пересчётом из рядов (`fix_h_num`).
 Отказ: нет таблицы или рекомендованной версии у команды; у рекомендованной нет рядов, чисел или проверки «воспроизведено» / «с замечаниями».
 `--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение."""
 from __future__ import annotations
@@ -12,6 +13,7 @@ import sys
 from pathlib import Path
 
 from ..m7z import frz
+from . import fix_h_num as N
 from . import fix_h_src as S
 from . import fix_h_ver as V
 
@@ -29,14 +31,13 @@ def _fl(x):
 
 
 def numbers(v: dict, kr: dict | None) -> dict:
-    """Числа версии: из KAL_OSN (если выбранный там вариант совпал с версией), иначе только М17 full из FIX_READY."""
+    """Числа версии: из KAL_OSN (если выбранный там вариант совпал с версией); без строки KAL и с КЛ0 — все четыре из FIX_READY; иначе только М17 full."""
+    if (rd := N.from_ready(v, kr)) is not None:
+        return rd
     if kr is not None and kr["selected"] == v["kl"]:
         return {"m17_dev_raw": _fl(kr["M17_dev_KL0"]), "m17_full_raw": _fl(kr["M17_full_KL0"]), "d1_dev_raw": _fl(kr["D1_dev_KL0"]), "d1_full_raw": _fl(kr["D1_full_KL0"]),
                 "m17_dev": _fl(kr["M17_dev"]), "m17_full": _fl(kr["M17_full"]), "d1_dev": _fl(kr["D1_dev"]), "d1_full": _fl(kr["D1_full"])}
-    n = dict.fromkeys(NUMS)
-    n["m17_full_raw"] = v["m17_full_raw"]
-    n["m17_full"] = v["m17_full_cal"] if v["kl"] != "KL0" else v["m17_full_raw"]
-    return n
+    return dict.fromkeys(NUMS) | {"m17_full_raw": v["m17_full_raw"], "m17_full": v["m17_full_cal"] if v["kl"] != "KL0" else v["m17_full_raw"]}
 
 
 def _series(v: dict, kr, problems: list) -> dict:
@@ -69,8 +70,9 @@ def _verify(v: dict, rows: list, problems: list) -> dict:
 def build_version(team: str, h: int, row: dict, kal: dict, rows: list) -> dict:
     v = {"team": team, "model": S.TEAMS[team][0], "h": h, **row, "recommended": False}
     kr = kal.get((S.KAL_KEY.get(v["series_id"], S.ALIAS.get(v["series_id"], v["series_id"])), h))
-    v["numbers"] = numbers(v, kr)
+    v["numbers"], v["numbers_source"] = numbers(v, kr), N.source(v, kr)
     pr = [f"КЛ в KAL_OSN ({kr['selected']}) не равна КЛ версии ({v['kl']})"] if kr is not None and kr["selected"] != v["kl"] else []
+    pr += N.mismatches(v) if v["numbers_source"] == N.SRC_READY else []
     v["series"] = _series(v, kr, pr)
     v["verify"] = _verify(v, rows, pr)
     if any(v["numbers"][k] is None for k in ("m17_dev", "m17_full", "d1_dev", "d1_full")):
@@ -171,6 +173,7 @@ def check(h: int, out: Path = OUT) -> int:
         n = cur.get(k)
         if n is None or any(_ne(n["numbers"][x], v["numbers"][x]) for x in NUMS):
             red.append(f"{tag}: числа в источниках не совпали с манифестом")
+        red += [f"{tag}: {x}" for x in (n or {}).get("problems", []) if x.startswith(N.MISMATCH)]
         if n is not None and (n["verify"]["required"] or {}).get("status") != (v["verify"]["required"] or {}).get("status"):
             warn.append(f"{tag}: статус независимой проверки изменился")
     for g, files in fz["code"].items():
@@ -185,13 +188,9 @@ def _ne(a, b) -> bool:
 
 
 def main(argv: list) -> int:
-    if len(argv) == 2 and argv[0] == "--plan":
-        print_plan(plan(int(argv[1])))
-        return 0
-    if len(argv) == 3 and argv[0] == "--freeze":
-        return freeze(int(argv[1]), argv[2])
-    if len(argv) == 2 and argv[0] == "--check":
-        return check(int(argv[1]))
+    run = {("--plan", 2): lambda: print_plan(plan(int(argv[1]))) or 0, ("--freeze", 3): lambda: freeze(int(argv[1]), argv[2]), ("--check", 2): lambda: check(int(argv[1]))}
+    if argv and (argv[0], len(argv)) in run:
+        return run[(argv[0], len(argv))]()
     print(__doc__)
     return 2
 

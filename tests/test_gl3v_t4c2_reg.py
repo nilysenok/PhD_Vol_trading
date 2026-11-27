@@ -24,7 +24,8 @@ def env(tmp_path, monkeypatch):
 def test_ids_25_unique_prefixed_and_not_in_real_registry():
     ids = R.ids()
     assert len(ids) == len(set(ids)) == 25 and all(i.startswith("T4C2.") for i in ids)
-    assert not {i for i in ids} & {r["id"] for r in reestr.read()}, "id цикла 2 не должны пересекаться с реестром"
+    reg_rows = [r for r in reestr.read() if r["id"].startswith("T4C2.") and r["kind"] == "reg"]
+    assert sorted(r["id"] for r in reg_rows) == sorted(ids), "регистрация 27.11 (Р3-T4R): каждая из 25 пар ровно один раз"
 
 
 def test_card_lists_every_id_and_25_pairs():

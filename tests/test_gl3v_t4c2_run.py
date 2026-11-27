@@ -101,6 +101,7 @@ def test_compute_smoke_on_synthetic_all_keys_and_chain_reproduced(monkeypatch):
 
 
 def test_no_dev_run_artifacts_and_registry_untouched_by_code():
-    """Счёт не запускался: выходов цикла 2 нет, реестр без `T4C2.*`."""
-    assert not list((C.ROOT / "data/regen/gl3v/T4").glob("T4C2.*"))
-    assert not [r for r in reestr.read() if r["id"].startswith("T4C2.")]
+    """После счёта 27.11 (Р3-T4R): единица одна, 25 регистраций (kind=reg) без повторов."""
+    assert [p.name for p in (C.ROOT / "data/regen/gl3v/T4").glob("T4C2.unit*")] == ["T4C2.unit_h5_C.pkl"]
+    ids = [r["id"] for r in reestr.read() if r["id"].startswith("T4C2.") and r["kind"] == "reg"]
+    assert len(ids) == len(set(ids)) == 25
