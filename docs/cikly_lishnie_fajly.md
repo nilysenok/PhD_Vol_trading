@@ -167,4 +167,25 @@
 
 Запуск: `! sh docs/cikly_lishnie/udalit_vladelec.sh`.
 
+## Исполнение скрипта (27.11 19:48, «доделай»)
+
+Скрипт запущен агентом. Расчётов fastbt/R2/scripts.analysis не шло: `pgrep` пуст.
+
+≡ Свободно 163 → 249 ГиБ (`df -h`).
+- **п. 1:** сняты все 13 рабочих копий; `git worktree list` — 1 строка.
+- **п. 2:** пропущен, обе сессии посреди ответа (`05be9050`, `aa75d452`).
+- **п. 3:**
+  - `R2/ds_cache` удалён;
+  - `data/fastbt/cache` 88 МБ;
+  - `data/fastbt/s9` 1,6 ГБ;
+  - `data/fastbt` всего 2,0 ГБ.
+- **п. 6:** ok 12 084, пропусков (2022+/test) 82, расхождений 0, ошибок 0. Сверка sha256 у 100 случайных клонов — 100 из 100.
+- **п. 4–5:** выполнены.
+  - Хук `vernut.sh` вернул 10 симлинков-петель: они стоят в индексе как новые (`A`, вне HEAD).
+  - Эти 10 путей дописаны в `udalit_iz_git.txt`, их снимет п. 2 (`git rm -f` без коммита).
+
+Осталось: п. 2 — 85 путей. Запустить, когда ни одна сессия не посреди ответа: `! sh docs/cikly_lishnie/udalit_vladelec.sh`. Остальные шаги при повторе ничего не меняют.
+
+Проверка: `test_p2.sh` → P2 OK; `git fsck --connectivity-only` → rc 0; `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped.
+
 Проверка: `sh docs/cikly_lishnie/test_p2.sh` → P2 OK. `sh -n` скрипта → ok. `git fsck --connectivity-only` → rc 0. `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Манифесты → 76 553 / 0.

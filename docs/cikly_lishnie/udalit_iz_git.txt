@@ -73,3 +73,13 @@ GATES_blok_stop.md
 GATES_progon_server_v5.md
 GATES_L9.md
 scripts/kopii.sh
+data/calendar/calendar
+data/iss_check/iss_check
+data/iss_ext/iss_ext
+data/iss_hist/iss_hist
+data/iss_lead/iss_lead
+data/out/out
+data/regen_B_debug/regen_B_debug
+data/regen/harj_struct/W6/W6
+data/regen/regen
+moex_volatility/moex_volatility
