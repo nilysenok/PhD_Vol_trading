@@ -20,8 +20,9 @@ BLOCKS = (("тест 2019: печатные ряды диссертации (`te
           ("full 2017–2025: текущие ряды", SEVEN, tuple(range(2017, 2026))))
 
 
-def key_of(model: str, key: str, h: int) -> str:
-    return OVERRIDE.get((model, h), key)
+def key_of(model: str, key: str, h: int, pairs: tuple = SEVEN) -> str:
+    """Ряд клетки: подмена текущего результата — только в блоках текущих рядов; печатные ряды (Ж-312, разд. 1) не подменяются."""
+    return key if pairs is PRINTED else OVERRIDE.get((model, h), key)
 
 
 def _common(Ls: dict, years) -> tuple:
@@ -55,7 +56,7 @@ def _dropped(ix: pd.MultiIndex, com: pd.MultiIndex) -> str:
 def _avail(res: dict, pairs: tuple, h: int, years) -> tuple:
     Ls, why = {}, []
     for model, key in pairs:
-        k = key_of(model, key, h)
+        k = key_of(model, key, h, pairs)
         L = res["L"].get((k, h))
         miss = [] if L is None else [y for y in years if y not in set(L["year"].unique())]
         if L is None or miss:
@@ -80,7 +81,7 @@ def _block(res: dict, title: str, pairs: tuple, years) -> list:
         for model, key in pairs:
             if model not in Ls:
                 continue
-            k = key_of(model, key, h)
+            k = key_of(model, key, h, pairs)
             own = float(m17.m17(m17.per_ticker(sub[model], ["a"], years))["a"])
             try:
                 com_m = f"{float(m17.m17(m17.per_ticker(W, [model], years))[model]):.4f}"

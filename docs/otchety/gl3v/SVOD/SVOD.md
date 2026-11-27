@@ -1,6 +1,6 @@
 # Сводные таблицы Ж-312, разд. 10 (общая и управления работой)
 
-Время сборки: 27.11.2026 14:41 (`date`, момент `--write`)
+Время сборки: 27.11.2026 15:08 (`date`, момент `--write`)
 
 Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, `docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии). Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.
 
