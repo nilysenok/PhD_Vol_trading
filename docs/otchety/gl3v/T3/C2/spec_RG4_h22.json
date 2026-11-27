@@ -1,0 +1,43 @@
+{
+ "boost": "gbdt",
+ "feat": "mix_med",
+ "split": "P",
+ "esy": 1,
+ "metric": "qlike",
+ "ntrees": null,
+ "refit": null,
+ "hp": {},
+ "hp_by_year": {
+  "2017": {
+   "num_leaves": 91,
+   "min_child_samples": 116,
+   "learning_rate": 0.016959011153992034,
+   "n_estimators": 2942
+  },
+  "2018": {
+   "num_leaves": 91,
+   "min_child_samples": 116,
+   "learning_rate": 0.016959011153992034,
+   "n_estimators": 2942
+  },
+  "2019": {
+   "num_leaves": 91,
+   "min_child_samples": 116,
+   "learning_rate": 0.016959011153992034,
+   "n_estimators": 2942
+  },
+  "2020": {
+   "num_leaves": 91,
+   "min_child_samples": 116,
+   "learning_rate": 0.016959011153992034,
+   "n_estimators": 2942
+  },
+  "2021": {
+   "num_leaves": 91,
+   "min_child_samples": 116,
+   "learning_rate": 0.016959011153992034,
+   "n_estimators": 2942
+  }
+ },
+ "perm": null
+}

@@ -57,7 +57,8 @@ def build() -> str:
     k6c = pd.read_csv(DOCS / "K6c_gate.csv")
     yt = years_table()
     chosen = json.loads((DOCS / "phaseA_chosen.json").read_text())
-    n_t1 = len({(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T1"})
+    n_t1 = len({(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T1"
+                    and str(r["cycle"]) == "1"})  # закрытый цикл 1: строки цикла 2 в отчёт не входят (№ 178 / 212 б)
     f4 = lambda x: f"{x:.4f}"
     f2 = lambda x: f"{x:+.2f}"
     s = ["# C1_DEV — T1-D, HAR-J, цикл 1, scope dev (2017–2021), шкала О", "",
@@ -87,7 +88,7 @@ def build() -> str:
           "", md(sft), "",
           "## 6. К6c — ABANDON", "", "Условие запуска (воспроизведение дневного RV панели из M10 с отн. ошибкой ≤ 1e-9 на всех днях) "
           "не выполнено ни по одной бумаге:", "", md(k6c), "",
-          f"## 7. Реестр и N\n\nПар (id, h) команды T1 в `REESTR.csv`: {n_t1} (карточка: верхняя оценка ≤ 360). "
+          f"## 7. Реестр и N\n\nПар (id, h) команды T1, цикл 1, в `REESTR.csv`: {n_t1} (карточка: верхняя оценка ≤ 360). "
           "N всей программы здесь не приводится: он растёт от записей других команд (`mutations.md` № 178, 212 б); "
          "его даёт `reestr.n_program()` на момент чтения.", ""]
     return "\n".join(s) + "\n" + TAIL

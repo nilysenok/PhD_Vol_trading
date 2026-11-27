@@ -1,0 +1,13 @@
+{
+ "boost": "dart",
+ "feat": "mix_med",
+ "split": "P",
+ "esy": 1,
+ "metric": "l2",
+ "ntrees": null,
+ "refit": null,
+ "hp": {},
+ "hp_by_year": {},
+ "perm": null,
+ "dart_past": true
+}

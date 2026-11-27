@@ -1,0 +1,28 @@
+{
+ "boost": "gbdt",
+ "feat": "mix_med",
+ "split": "P",
+ "esy": 1,
+ "metric": "qlike",
+ "ntrees": null,
+ "refit": null,
+ "hp": {},
+ "hp_by_year": {
+  "2017": {
+   "min_child_samples": 116
+  },
+  "2018": {
+   "min_child_samples": 116
+  },
+  "2019": {
+   "min_child_samples": 116
+  },
+  "2020": {
+   "min_child_samples": 116
+  },
+  "2021": {
+   "min_child_samples": 116
+  }
+ },
+ "perm": null
+}

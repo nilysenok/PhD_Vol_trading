@@ -98,8 +98,15 @@ HEAD = """# T3 C1_FULL — LightGBM (команда 3), scope full, 2017–2026 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--check", action="store_true", help="пересобрать отчёт и сверить с файлом; ничего не пишет")
     a = ap.parse_args()
-    Path(a.out).write_text(HEAD + "\n" + "\n\n".join(section(h) for h in (1, 5, 22)) + "\n")
+    text = HEAD + "\n" + "\n\n".join(section(h) for h in (1, 5, 22)) + "\n"
+    if a.check:
+        p = Path(a.out)
+        same = p.exists() and p.read_text() == text
+        print("check: OK" if same else f"check: РАСХОЖДЕНИЕ с {a.out}")
+        return 0 if same else 1
+    Path(a.out).write_text(text)
     print("записано", a.out)
     return 0
 

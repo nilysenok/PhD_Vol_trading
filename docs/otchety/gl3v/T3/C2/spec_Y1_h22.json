@@ -1,0 +1,13 @@
+{
+ "boost": "gbdt",
+ "feat": "mix_med",
+ "split": "P",
+ "esy": 1,
+ "metric": "qlike",
+ "ntrees": null,
+ "refit": null,
+ "hp": {},
+ "hp_by_year": {},
+ "perm": null,
+ "tgt": "rel"
+}

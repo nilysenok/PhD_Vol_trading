@@ -1,0 +1,36 @@
+{
+ "spec": {
+  "boost": "gbdt",
+  "feat": "mix_med",
+  "split": "P",
+  "esy": 1,
+  "metric": "qlike",
+  "ntrees": null,
+  "refit": null,
+  "hp": {},
+  "hp_by_year": {},
+  "perm": null
+ },
+ "kind": null,
+ "base_cfg": "T3c2.M1",
+ "branch": "gbdt",
+ "accepted": [
+  {
+   "stage": "M1",
+   "chosen": "M1",
+   "gain_pct": -1.2177848061986518
+  },
+  {
+   "stage": "Y1",
+   "chosen": null
+  },
+  {
+   "stage": "RG",
+   "chosen": null
+  },
+  {
+   "stage": "B",
+   "chosen": null
+  }
+ ]
+}
