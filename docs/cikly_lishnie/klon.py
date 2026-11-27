@@ -2,22 +2,27 @@
 
 Для каждой строки (эталон E, копия P): размер равен, байты равны (filecmp, shallow=False) — иначе пропуск;
 cp -c E → P.k2c, mtime/atime и права P, повторная сверка байтов, os.replace. Пути, байты, mtime и права не меняются.
-Каталоги параллельной сессии и data/ — пропуск. Журнал — TSV: статус, путь.
+Каталоги параллельной сессии и data/ — пропуск (data/ — только с третьим аргументом `data`, запуск владельцем).
+Пути с годами 2022+ или «test» в имени — пропуск: данные теста не читаются (dannye.md п. 2–4). Журнал — TSV: статус, путь.
+Запуск: python3 klon.py список.tsv журнал.tsv [data]
 """
-import filecmp, os, subprocess, sys
+import filecmp, os, re, subprocess, sys
 
 ROOT = "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading"
-SKIP = ("docs/otchety/gl3v/", "docs/otchety/harj_", "docs/otchety/s1_all_tickers/", "data/")
+SKIP = ("docs/otchety/gl3v/", "docs/otchety/harj_", "docs/otchety/s1_all_tickers/", "data/regen/gl3v/")
+TEST = re.compile(r"202[2-9]|test|strat_test|OPENED_", re.I)
 
 
-def main(tsv, log):
+def main(tsv, log, data=False):
     os.chdir(ROOT)
+    skip = SKIP if data else SKIP + ("data/",)
     n = {"ok": 0, "skip": 0, "diff": 0, "err": 0}
     with open(tsv) as f, open(log, "a") as out:
         next(f)
         for line in f:
             sha, size, e, p = line.rstrip("\n").split("\t")
-            if p.startswith(SKIP) or e.startswith(SKIP) or not (os.path.isfile(e) and os.path.isfile(p)):
+            if (p.startswith(skip) or e.startswith(skip) or TEST.search(p) or TEST.search(e)
+                    or not (os.path.isfile(e) and os.path.isfile(p))):
                 n["skip"] += 1; out.write(f"skip\t{p}\n"); continue
             se, sp = os.stat(e), os.stat(p)
             if se.st_size != int(size) or sp.st_size != int(size) or not filecmp.cmp(e, p, shallow=False):
@@ -39,4 +44,4 @@ def main(tsv, log):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], data=sys.argv[3:4] == ["data"])

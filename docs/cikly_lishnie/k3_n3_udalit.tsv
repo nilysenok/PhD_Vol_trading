@@ -1,0 +1,4 @@
+put	razmer	otslezhivaetsya	dokazatelstvo
+moex_volatility/results/Прогнозы_финал_финал.zip	104132019	нет (.gitignore:18); blob 7eed9a06 есть в .git	755 из 755 элементов (без __MACOSX и .DS_Store): sha256 распакованного содержимого = sha256 файла по тому же пути под moex_volatility/results/ (final/…); все 755 файлов отслеживаются git; ссылок (git grep --untracked; grep по *.py *.md *.sh *.json *.ipynb *.tex) — 0, кроме .gitignore
+moex_discovery/data/final_v4.zip	57722622	нет (.gitignore:15); blob e6423fbf есть в .git	19 из 19 элементов: sha256 = файл moex_discovery/data/final_v4/…; все 19 отслеживаются; ссылок 0, кроме .gitignore
+moex_volatility/dissertation_materials/Архив.zip	1874350	да (коммит c22a4b36, 23.02); blob e8a425f1	14 из 14 элементов: sha256 = moex_volatility/dissertation_materials/chapter_3_1/… (6) и chapter_3_2/… (8); все 14 отслеживаются; ссылок 0; удалять через git rm (udalit_iz_git.txt)

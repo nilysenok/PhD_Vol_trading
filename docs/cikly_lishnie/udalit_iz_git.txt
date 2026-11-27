@@ -65,3 +65,11 @@ moex_volatility/dissertation_materials/chapter_3_2.zip
 scripts/analysis/zamer_diag.py
 moex_volatility/scripts/compare_classical.py
 moex_volatility/scripts/run_train_windows.py
+moex_volatility/dissertation_materials/Архив.zip
+v6-12c_pr.md
+GATES_v6-12c.md
+GATES_L2.md
+GATES_blok_stop.md
+GATES_progon_server_v5.md
+GATES_L9.md
+scripts/kopii.sh

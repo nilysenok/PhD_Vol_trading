@@ -67,6 +67,8 @@ data/server_wf/
 !/data/regen/**/
 !/docs/otchety/**/*.md
 !/data/regen/**/*.md
+!/docs/otchety/**/*.py
+!/data/regen/**/*.py
 !/docs/otchety/s1_all_tickers/**
 !/data/regen/gl3v/**
 !/data/regen/harj_*/**
@@ -102,6 +104,7 @@ data/server_wf/
 !/docs/tables/gl3_r6_h5/**
 !/docs/tables/N_proshlyh_setok/**
 
-# Кэш CatBoost и pytest
+# Кэш CatBoost и pytest; логи scripts/check.sh и finish.sh (остатки SDF, в проекте не применяются)
 catboost_info/
 .pytest_cache/
+/target/
