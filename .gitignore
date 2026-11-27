@@ -54,3 +54,42 @@ data/server_wf/
 
 # Перенос на сервер (Ж-133): собирается scripts/server/sobrat_perenos.sh, в git не идёт
 /perenos/
+
+# Тяжёлые выгрузки результатов (0 файлов в git, 123 ГБ): хук коммита делал по ним `git add -A`,
+# падал по тайм-ауту 600 с и оставлял в .git недостижимые blob (≈ 70 ГиБ, docs/cikly_lishnie_fajly.md, круг 1).
+# s1_all_tickers — открыт параллельной сессией, не исключён.
+docs/otchety/s1_*/
+!docs/otchety/s1_all_tickers/
+docs/otchety/s2_*/
+docs/otchety/sber_*/
+# Подкаталоги рядов (68 ГБ; отслеживаемые файлы — в корне data/regen и остаются в git); gl3v — параллельная сессия.
+data/regen/*/
+!data/regen/gl3v/
+!data/regen/candles_10m_2014_2015/
+
+# Двоичные выгрузки данных и результатов вне git (отслеживаемые остаются в git): иначе `git add -A` хука
+# коммита заносит гигабайты в историю. Каталоги параллельной сессии не исключены.
+/data/**/*.parquet
+/data/**/*.npy
+/data/**/*.npz
+/data/**/*.pkl
+/data/**/*.gz
+/data/**/*.xz
+/docs/otchety/**/*.parquet
+/docs/otchety/**/*.npy
+/docs/otchety/**/*.npz
+/docs/otchety/**/*.pkl
+/docs/otchety/**/*.gz
+/docs/otchety/**/*.xz
+/docs/tables/**/*.parquet
+/docs/tables/**/*.npy
+/docs/tables/**/*.pkl
+/docs/tables/**/*.gz
+/arhiv/**/*.gz
+/arhiv/**/*.parquet
+!/data/regen/gl3v/**
+!/docs/otchety/s1_all_tickers/**
+
+# Кэш CatBoost и pytest
+catboost_info/
+.pytest_cache/
