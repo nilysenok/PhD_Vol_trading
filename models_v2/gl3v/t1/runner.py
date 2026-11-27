@@ -1,6 +1,7 @@
 """T1: регистрация до расчёта, расчёт, кэш с ключом (Д5), запись ряда и результата в реестр."""
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 
@@ -41,6 +42,13 @@ def run(id: str, cfg: dict, h: int, scope: str = "dev", role: str = "select") ->
     if path.exists() and kp.exists() and kp.read_text() == k:
         return pd.read_parquet(path)
     fr = engine.forecast(cfg, h, scope)
+    if path.exists():  # ключ устарел (код или данные другие): закрытый ряд не перезаписывается — принимается, только если новый расчёт его воспроизводит
+        old, buf = pd.read_parquet(path), io.BytesIO()
+        fr.to_parquet(buf)
+        if not pd.read_parquet(buf).equals(old):
+            raise RuntimeError(f"{path.name}: ряд записан другим кодом и не воспроизводится — прежние ряды не перезаписываются (новый id)")
+        kp.write_text(k)  # воспроизведён побайтно под новым ключом: ряд не тронут, ключ обновлён (следующий запуск — из кэша)
+        return old
     fr.to_parquet(path)
     kp.write_text(k)
     try:

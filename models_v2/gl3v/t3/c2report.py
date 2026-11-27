@@ -97,7 +97,8 @@ def summary() -> str:
 
 
 def registry() -> str:
-    rows = [r for r in reestr.read() if r["id"].startswith("T3c2.")]
+    # закрытый dev цикла 2: full цикла 2 (`T3c2.FULL…`) и следующие циклы в отчёт не входят (№ 178 / 215)
+    rows = [r for r in reestr.read() if r["id"].startswith("T3c2.") and r["team"] == "T3" and r["cycle"] == "2" and r["scope"] == "dev"]
     reg = [r for r in rows if r["kind"] == "reg"]
     done = {(r["id"], r["h"]) for r in rows if r["kind"] == "res"}
     return f"Реестр T3c2: reg {len(reg)}, res {len(done)}, reg без res {sum(1 for r in reg if (r['id'], r['h']) not in done)}."

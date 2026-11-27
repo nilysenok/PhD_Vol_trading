@@ -25,10 +25,14 @@ def cfg_full(cfg: dict) -> dict:
     return {k: out[k] for k in sorted(out)}
 
 
+UNHASHED = {"report.py"}  # генератор отчёта читает ряды, расчёт его не импортирует: правка отчёта не меняет ключ кэша рядов
+
+
 def code_sha() -> str:
     h = hashlib.sha256()
     for f in sorted(Path(__file__).parent.glob("*.py")):
-        h.update(f.read_bytes())
+        if f.name not in UNHASHED:
+            h.update(f.read_bytes())
     return h.hexdigest()
 
 

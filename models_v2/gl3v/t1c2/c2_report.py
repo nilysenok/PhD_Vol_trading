@@ -98,7 +98,8 @@ def build() -> str:
     run1 = rd("phaseA_stages_run1_ew_defect")
     ch = json.loads((DOCS / "phaseA_chosen.json").read_text())
     ew1 = run1[run1["variant"].isin(["K4-EW2", "K4-EW4"])]
-    rows = [r for r in reestr.read() if r["team"] == "T1" and r["cycle"] == R.CYCLE and r["kind"] == "reg"]
+    # закрытый dev цикла 2: строки full цикла 2 (следующая волна) в отчёт не входят (№ 178 / 215)
+    rows = [r for r in reestr.read() if r["team"] == "T1" and r["cycle"] == R.CYCLE and r["kind"] == "reg" and r["scope"] == "dev"]
     fin = {h: chain[(chain["h"] == h) & (chain["stage"] == "FINAL2")]["variant"].iloc[0] for h in (1, 5, 22)}
     c3a = k3[(k3["base"] == "B0") & (k3["alt"] == "C-K3a-PIT")].set_index("h")["delta"]
     c3c = k3[(k3["base"] == "B0") & (k3["alt"] == "D-K3c-B0")].set_index("h")["delta"]

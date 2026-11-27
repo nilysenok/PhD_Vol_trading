@@ -1,0 +1,22 @@
+модель,h,диссертация,окно диссертации,цель Ж-312,источник
+GJR-GARCH,1,0.501,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+GJR-GARCH,5,0.567,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+GJR-GARCH,22,0.601,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+LSTM,1,0.372,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+LSTM,5,0.435,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+LSTM,22,0.485,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+GRU,1,0.399,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+GRU,5,0.411,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+GRU,22,0.503,тест 2019,—,docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md; docs/otchety/gl3v/M17/M17_ALL.csv
+HAR-J,1,0.524,full D1,0.480,docs/otchety/gl3v/M17/M17_ALL.csv (har_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+HAR-J,5,0.796,full D1,0.740,docs/otchety/gl3v/M17/M17_ALL.csv (har_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+HAR-J,22,0.961,full D1,0.900,docs/otchety/gl3v/M17/M17_ALL.csv (har_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+XGBoost,1,0.400,full D1,0.390,docs/otchety/gl3v/M17/M17_ALL.csv (xgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+XGBoost,5,0.956,full D1,0.930,docs/otchety/gl3v/M17/M17_ALL.csv (xgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+XGBoost,22,1.127,full D1,1.100,docs/otchety/gl3v/M17/M17_ALL.csv (xgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+LightGBM,1,0.378,full D1,0.370,docs/otchety/gl3v/M17/M17_ALL.csv (lgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+LightGBM,5,1.629,full D1,0.800,docs/otchety/gl3v/M17/M17_ALL.csv (lgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+LightGBM,22,0.870,full D1,0.850,docs/otchety/gl3v/M17/M17_ALL.csv (lgb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+Гибрид,1,0.380,full D1,0.300,docs/otchety/gl3v/M17/M17_ALL.csv (hyb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+Гибрид,5,0.798,full D1,0.600,docs/otchety/gl3v/M17/M17_ALL.csv (hyb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md
+Гибрид,22,0.888,full D1,0.700,docs/otchety/gl3v/M17/M17_ALL.csv (hyb_pr); docs/zadaniya/2026-11-27_gl3_utochnenie_blok.md

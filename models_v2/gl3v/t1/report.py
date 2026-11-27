@@ -11,6 +11,7 @@ from models_v2.gl3v.t1 import cycle, engine, spec
 DOCS = cycle.DOCS
 H3 = (1, 5, 22)
 YEARS = list(range(2017, 2022))
+FULL_CLOSED = {"T1-C1-K0F", "T1-FULL-K0", "T1-FULL-FINAL", "T1-FULL-K3c"}  # full цикла 1, закрытые 26.11 (3 горизонта × 4 id = 12 пар)
 
 
 def frame(id: str, h: int) -> pd.DataFrame:
@@ -57,8 +58,9 @@ def build() -> str:
     k6c = pd.read_csv(DOCS / "K6c_gate.csv")
     yt = years_table()
     chosen = json.loads((DOCS / "phaseA_chosen.json").read_text())
-    n_t1 = len({(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T1"
-                    and str(r["cycle"]) == "1"})  # закрытый цикл 1: строки цикла 2 в отчёт не входят (№ 178 / 212 б)
+    # закрытый цикл 1: строки цикла 2 и будущие full-пересчёты в отчёт не входят (№ 178 / 215): dev цикла 1 + 12 пар full на момент закрытия
+    n_t1 = len({(r["id"], r["h"]) for r in reestr.read() if r["kind"] == "reg" and r["team"] == "T1" and str(r["cycle"]) == "1"
+                and (r["scope"] == "dev" or r["id"] in FULL_CLOSED)})
     f4 = lambda x: f"{x:.4f}"
     f2 = lambda x: f"{x:+.2f}"
     s = ["# C1_DEV — T1-D, HAR-J, цикл 1, scope dev (2017–2021), шкала О", "",
