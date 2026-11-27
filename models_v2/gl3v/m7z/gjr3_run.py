@@ -75,13 +75,14 @@ def guard(kind: str, scope: str) -> None:
 
 
 def n_own() -> int:
-    """N программы по своему ключу: прежние + пары (id, h) реестра с позиции 0 до последней регистрации M7r3.* включительно."""
+    """N программы по своему ключу: прежние + пары (id, h) реестра до последней регистрации СВОИХ id (GARCHS, GJRZ.k2; не любых `M7r3.*`: № 219 б) включительно."""
+    mine = {i for d in IDS.values() for i in d.values()}
     rows, last = reestr.read(), -1
     for i, r in enumerate(rows):
-        if r["kind"] == "reg" and r["id"].startswith("M7r3."):
+        if r["kind"] == "reg" and r["id"] in mine:
             last = i
     if last < 0:
-        raise SystemExit("нет регистрации M7r3.*")
+        raise SystemExit("нет регистрации своих id GJR3")
     pairs = {(r["id"], r.get("h")) for r in rows[:last + 1] if r["kind"] == "reg" and r["scope"] in reestr.COUNTED_SCOPES}
     return len(pairs) + reestr.n_prior()
 

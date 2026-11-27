@@ -1,0 +1,13 @@
+51 232 234
+                      gain  z_HYDR  z_oth
+cpi_ru_lag1          0.074     NaN    NaN
+cpi_ru               0.059     NaN    NaN
+m2_ru                0.050     NaN    NaN
+fed_rate             0.049     NaN    NaN
+key_rate_cbr_diff22  0.048     NaN    NaN
+close_MOEXEU         0.036     NaN    NaN
+m2_ru_lag1           0.036     NaN    NaN
+yahoo_tbill_3m_ma22  0.021     NaN    NaN
+fed_rate_lag1        0.019     NaN    NaN
+unemp_us             0.016     NaN    NaN
+nan

@@ -134,6 +134,54 @@ def test_real_seeds_share_keys_and_targets(h):
     assert not np.array_equal(a["F"], b["F"]), "зёрна дают один и тот же ряд (seed не влияет)"
 
 
+NARUSH = ROOT / "docs/otchety/gl3v/REESTR_NARUSHENIYA.csv"
+
+
+def _known_violations(path=NARUSH) -> set:
+    with open(path, encoding="utf-8", newline="") as f:
+        return {(r["id"], r["h"], r["scope"]) for r in csv.DictReader(f)}
+
+
+def _t2_rows():
+    return [r for r in reestr.read(REAL_REG) if r["team"] == "T2"]
+
+
+def _res_before_series(allrows, out=T2OUT) -> set:
+    """Тройки (id, h, scope), у которых res записана раньше последнего ряда."""
+    bad = set()
+    for x in allrows:
+        if x["kind"] != "res":
+            continue
+        fs = sorted(out.glob(f"{x['id']}_h{x['h']}_s*.parquet"))
+        if fs and datetime.fromisoformat(x["time"]).timestamp() < max(p.stat().st_mtime for p in fs) - 1.0:
+            bad.add((x["id"], x["h"], x["scope"]))
+    return bad
+
+
+def check_listed(allowed: set) -> None:
+    """Перечень не индульгенция: каждая строка T2 в нём — настоящее нарушение; нарушение вне перечня — красное."""
+    allrows = _t2_rows()
+    t2_ids = {r["id"] for r in allrows}
+    bad = _res_before_series(allrows)
+    mine = {k for k in allowed if k[0] in t2_ids}
+    assert mine <= bad, f"лишние строки перечня (нарушения нет): {sorted(mine - bad)}"
+    assert bad <= allowed, f"нарушения вне перечня: {sorted(bad - allowed)}"
+
+
+def test_known_violations_list_matches_real_violations():
+    check_listed(_known_violations())
+
+
+def test_known_violations_list_mutants_caught():
+    known = _known_violations()
+    assert known, "перечень пуст"
+    for k in known:  # мутант 1: перечень пропускает id
+        with pytest.raises(AssertionError):
+            check_listed(known - {k})
+    with pytest.raises(AssertionError):  # мутант 2: лишняя строка (ряды есть, нарушения нет)
+        check_listed(known | {("T2-X0", "1", "dev")})
+
+
 def _check_scope(scope: str) -> None:
     allrows = [r for r in reestr.read(REAL_REG) if r["team"] == "T2"]
     reg = [r for r in allrows if r["kind"] == "reg" and r["scope"] == scope]
@@ -149,6 +197,8 @@ def _check_scope(scope: str) -> None:
             if x["kind"] == "res" and (x["id"], x["h"], x["scope"]) == (id_, h, scope):
                 t_res = datetime.fromisoformat(x["time"]).timestamp()
                 assert t_res >= t_reg, f"{id_} h={h}: результат записан раньше регистрации"
+                if (id_, h, scope) in _known_violations():  # проверяется отдельно: test_known_violations_*
+                    continue
                 assert not fs or t_res >= max(p.stat().st_mtime for p in fs) - 1.0, f"{id_} h={h}: res раньше рядов"
     # порядок строк файла: reg раньше своей res
     first = {}

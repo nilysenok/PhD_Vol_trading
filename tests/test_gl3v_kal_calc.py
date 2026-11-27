@@ -34,14 +34,15 @@ def _df(n=100):
 
 def test_registration_size_and_ids():
     pairs = spec.reg_pairs()
-    assert len(pairs) == 120 and len(set(pairs)) == 120
+    assert len(pairs) == 149 and len(set(pairs)) == 149 and len(spec.reg_pairs_v1()) == 120 and len(spec.reg_pairs_v2()) == 29
     assert not [p for p in pairs if p[0].endswith("KL0")]
-    assert all((c.model, c.h) not in {("LGB", 1), ("HYB", 1), ("HYB", 5), ("HYB", 22)} or not c.variants for c in spec.CELLS)
+    assert all((c.model, c.h) not in {("LGB", 1), ("HYB", 1), ("HYB", 5)} or not c.variants for c in spec.CELLS)
+    assert not [p for p in spec.reg_pairs_v1() if p[0].endswith("KL6b") or ".HYB." in p[0]]  # прежние 120 — без КЛ6b и гибрида
 
 
 def test_included_cells_have_no_variants_and_ln_only_variants_respected():
     assert spec.cell("LGB", 1).included and spec.cell("LGB", 1).variants == ()
-    assert spec.cell("GJR", 5).variants == ("KL3", "KL4", "KL5", "KL6")
+    assert spec.cell("GJR", 5).variants == ("KL3", "KL4", "KL5", "KL6", "KL6b")
     assert not set(spec.LN_ONLY) & set(spec.cell("LGB", 22).variants)
     assert "KL5" not in spec.cell("HARC", 5).variants
 

@@ -1,28 +1,28 @@
-model,label,h,selected,note
-HARJ,HAR-J FINAL,1,KL1,по правилу dev
-HARJ,HAR-J FINAL,5,KL1,по правилу dev
-HARJ,HAR-J FINAL,22,KL0,ни один вариант не принят
-XGB,XGBoost T2 FULL,1,KL2,по правилу dev
-XGB,XGBoost T2 FULL,5,KL4,по правилу dev
-XGB,XGBoost T2 FULL,22,KL0,ни один вариант не принят
-GJR,GJR-GARCH основной,1,KL4,по правилу dev
-GJR,GJR-GARCH основной,5,KL4,по правилу dev
-GJR,GJR-GARCH основной,22,KL4,по правилу dev
-LSTM,LSTM,1,KL1,по правилу dev
-LSTM,LSTM,5,KL1,по правилу dev
-LSTM,LSTM,22,KL1,по правилу dev
-GRU,GRU,1,KL1,по правилу dev
-GRU,GRU,5,KL1,по правилу dev
-GRU,GRU,22,KL1,по правилу dev
-HYB,Гибрид T4 (dev),1,KL0,поправка уже включена в исходный прогноз
-HYB,Гибрид T4 (dev),5,KL0,поправка уже включена в исходный прогноз
-HYB,Гибрид T4 (dev),22,KL0,поправка уже включена в исходный прогноз
-HARC,HAR-C,5,KL1,по правилу dev
-HARU,HAR-J простая,1,KL1,по правилу dev
-XGBE,XGBoost ансамбль зёрен,1,KL2,по правилу dev
-XGBU,XGBoost простая,5,KL1,по правилу dev
-XGBU,XGBoost простая,22,KL0,ни один вариант не принят
-LGB,LightGBM T3 FULL,1,KL0,поправка уже включена в исходный прогноз
-LGB,LightGBM T3 FULL,5,KL4,по правилу dev
-LGB,LightGBM T3 FULL,22,KL0,ни один вариант не принят
-LGBF3,LightGBM цикла 3 (F3),22,KL0,ни один вариант не принят
+model,label,h,selected,selected_no_KL6b,changed,note
+HARJ,HAR-J FINAL,1,KL1,KL1,False,по правилу dev
+HARJ,HAR-J FINAL,5,KL1,KL1,False,по правилу dev
+HARJ,HAR-J FINAL,22,KL0,KL0,False,ни один вариант не принят
+XGB,XGBoost T2 FULL,1,KL2,KL2,False,по правилу dev
+XGB,XGBoost T2 FULL,5,KL4,KL4,False,по правилу dev
+XGB,XGBoost T2 FULL,22,KL0,KL0,False,ни один вариант не принят
+GJR,GJR-GARCH основной,1,KL6b,KL4,True,по правилу dev
+GJR,GJR-GARCH основной,5,KL4,KL4,False,по правилу dev
+GJR,GJR-GARCH основной,22,KL4,KL4,False,по правилу dev
+LSTM,LSTM,1,KL1,KL1,False,по правилу dev
+LSTM,LSTM,5,KL1,KL1,False,по правилу dev
+LSTM,LSTM,22,KL1,KL1,False,по правилу dev
+GRU,GRU,1,KL1,KL1,False,по правилу dev
+GRU,GRU,5,KL1,KL1,False,по правилу dev
+GRU,GRU,22,KL1,KL1,False,по правилу dev
+HYB,Гибрид T4 (dev),1,KL0,KL0,False,поправка уже включена в исходный прогноз
+HYB,Гибрид T4 (dev),5,KL0,KL0,False,поправка уже включена в исходный прогноз
+HYB,Гибрид T4 (dev),22,KL0,KL0,False,ни один вариант не принят
+HARC,HAR-C,5,KL1,KL1,False,по правилу dev
+HARU,HAR-J простая,1,KL1,KL1,False,по правилу dev
+XGBE,XGBoost ансамбль зёрен,1,KL2,KL2,False,по правилу dev
+XGBU,XGBoost простая,5,KL1,KL1,False,по правилу dev
+XGBU,XGBoost простая,22,KL0,KL0,False,ни один вариант не принят
+LGB,LightGBM T3 FULL,1,KL0,KL0,False,поправка уже включена в исходный прогноз
+LGB,LightGBM T3 FULL,5,KL4,KL4,False,по правилу dev
+LGB,LightGBM T3 FULL,22,KL0,KL0,False,ни один вариант не принят
+LGBF3,LightGBM цикла 3 (F3),22,KL0,KL0,False,ни один вариант не принят

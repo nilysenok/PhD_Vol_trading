@@ -1,0 +1,7 @@
+metric,value
+top1pct_share_of_loss,0.3730633538056615
+common_var_share,0.43257369852201794
+autocorr_daily_mean_lag1,0.7799734997722447
+autocorr_daily_mean_lag5,0.5816918017243712
+autocorr_daily_mean_lag22,0.09069224399039023
+autocorr_daily_mean_lag44,0.10557874404017319

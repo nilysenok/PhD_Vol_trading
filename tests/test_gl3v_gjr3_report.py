@@ -61,16 +61,17 @@ def test_stats_sign_and_holm_uses_program_n_not_rows(monkeypatch):
 def test_n_own_ignores_registrations_after_the_last_own_one(monkeypatch):
     def row(i, scope="dev", kind="reg"):
         return {"kind": kind, "id": i, "scope": scope, "h": "1"}
-    rows = [row("A"), row("B"), row("M7r3.X"), row("res-only", kind="res")]
+    own1, own2 = RUN.IDS["sym"]["dev"], RUN.IDS["k2"]["dev"]
+    rows = [row(own1), row("M7r3.X"), row(own2), row("res-only", kind="res")]
     monkeypatch.setattr(reestr, "read", lambda *a, **k: list(rows))
     monkeypatch.setattr(reestr, "n_prior", lambda *a, **k: 100)
     n0 = RUN.n_own()
     assert n0 == 3 + 100
-    rows += [row("LATER1"), row("LATER2")]  # чужие регистрации после — N не меняется (класс № 178/215)
+    rows += [row("LATER1"), row("M7r3.LATER2")]  # чужие (в т. ч. с префиксом M7r3.) после последней своей — N не меняется (№ 178/215, 219 б)
     assert RUN.n_own() == n0
     rows.insert(0, row("EARLIER"))
     assert RUN.n_own() == n0 + 1
-    rows[:] = [row("A")]
+    rows[:] = [row("A"), row("M7r3.X")]
     with pytest.raises(SystemExit):
         RUN.n_own()
 

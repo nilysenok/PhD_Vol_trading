@@ -1,0 +1,27 @@
+{
+ "selected": null,
+ "h": 22,
+ "hyp": {
+  "H1": {
+   "accepted": false,
+   "failed": "c1_size;c2_years;c3_tickers;c4_dm",
+   "delta": -0.5118849453688012,
+   "p_holm": 1.0,
+   "ctrl_mean": -0.3022866761665194
+  },
+  "H2": {
+   "accepted": false,
+   "failed": "c2_years;c4_dm;c6_control",
+   "delta": 6.214882059108806,
+   "p_holm": 0.5039080818030586,
+   "ctrl_mean": 7.210562236594553
+  },
+  "H3": {
+   "accepted": false,
+   "failed": "c1_size;c2_years;c3_tickers;c4_dm",
+   "delta": -2.959379501115933,
+   "p_holm": 1.0,
+   "ctrl_mean": -0.7644249646087552
+  }
+ }
+}

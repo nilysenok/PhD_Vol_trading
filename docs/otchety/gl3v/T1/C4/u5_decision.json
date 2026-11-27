@@ -1,0 +1,20 @@
+{
+ "precise": "HARC",
+ "simple": "HARC",
+ "recommended": "HARC",
+ "ratio": 1.0,
+ "candidates": [
+  "K6x0"
+ ],
+ "checks": {
+  "K6x0": {
+   "ok_goal": true,
+   "ok_dev": false
+  }
+ },
+ "goal": 0.74,
+ "gate_kal_abs_diff": {
+  "FINAL": 0.0,
+  "HARC": 0.0
+ }
+}

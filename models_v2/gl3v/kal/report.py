@@ -24,27 +24,34 @@ def series_files(series: dict) -> dict:
         base = frames[0][["date", "ticker", "rv", "tp"]].copy()
         for i, d in enumerate(frames):
             base[f"f_s{i}"], base[f"c_s{i}"] = d["f"].to_numpy(), d["c"].to_numpy()
-        for w, df in (("full", base), ("dev", base[pd.MultiIndex.from_frame(base[["date", "ticker"]]).isin(m17_extra.strict_keys(h))])):
+        wins = (("dev", base[pd.MultiIndex.from_frame(base[["date", "ticker"]]).isin(m17_extra.strict_keys(h))]),)
+        for w, df in (wins if model in spec.DEV_ONLY else (("full", base),) + wins):
             out[spec.KAL_DATA / f"KAL.{model}.{v}.{w}.h{h}.parquet"] = df.reset_index(drop=True)
     return out
 
 
+NOTE2 = "KAL2: КЛ6b и гибрид h22 после просмотра КЛ6, отступление от предрегистрации, KAL/PROTOKOL_KAL2.md, толкования (30), (31)"
+CORE = ("pit.py", "spec.py", "calc.py", "evalu.py")  # файлы, меняющие числа: их sha — в регистрации KAL2
+
+
 def register() -> int:
-    """Регистрация пар до счёта; отказ, если ряды уже есть."""
-    if any(spec.KAL_DATA.glob("KAL.*.parquet")):
-        raise SystemExit("ряды KAL уже есть: регистрация после счёта запрещена")
-    for id_, h in spec.reg_pairs():
-        reestr.register(id_, "KAL", "KAL", "full", spec.files_sha(), spec.protocol_sha(), NOTE, h=h)
-    print(f"зарегистрировано пар: {len(spec.reg_pairs())}")
+    """Регистрация пар КЛ6b и гибрида h22 до их счёта; отказ, если их ряды уже есть. Прежние 120 пар регистрировались до счёта по `PROTOKOL_KAL.md`."""
+    if any(spec.KAL_DATA.glob("KAL.*.KL6b.*.parquet")) or any(spec.KAL_DATA.glob("KAL.HYB.*.parquet")):
+        raise SystemExit("ряды КЛ6b или гибрида уже есть: регистрация после счёта запрещена")
+    for id_, h in spec.reg_pairs_v2():
+        reestr.register(id_, "KAL", "KAL", "full", spec.files_sha(CORE), spec.protocol2_sha(), NOTE2, h=h)
+    print(f"зарегистрировано пар: {len(spec.reg_pairs_v2())}")
     return 0
 
 
 def _registered() -> None:
+    """Прежние пары — с sha `PROTOKOL_KAL.md` (код тогда был другой, число КЛ1–КЛ6 проверяет побитная сверка рядов); новые — с sha кода CORE и `PROTOKOL_KAL2.md`."""
     have = {(r["id"], r["h"]): r for r in reestr.read() if r["kind"] == "reg"}
-    for id_, h in spec.reg_pairs():
-        r = have.get((id_, str(h)))
-        if r is None or r["code_sha"] != spec.files_sha() or r["params_sha"] != spec.protocol_sha():
-            raise SystemExit(f"пара ({id_}, h={h}) не зарегистрирована или код/протокол изменены после регистрации")
+    for pairs, code, proto in ((spec.reg_pairs_v1(), None, spec.protocol_sha()), (spec.reg_pairs_v2(), spec.files_sha(CORE), spec.protocol2_sha())):
+        for id_, h in pairs:
+            r = have.get((id_, str(h)))
+            if r is None or r["params_sha"] != proto or (code is not None and r["code_sha"] != code):
+                raise SystemExit(f"пара ({id_}, h={h}) не зарегистрирована или код/протокол изменены после регистрации")
 
 
 def write() -> int:
