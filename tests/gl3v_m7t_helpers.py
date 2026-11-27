@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-MUT_DIR = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/aa75d452-4e9a-4846-ad9b-a2a1e29f0b98/scratchpad/gl3v/R3M7T")
+MUT_DIR = Path("/private/tmp/claude-501/-Users-nilysenok-Desktop--------PhD-Vol-trading/aa75d452-4e9a-4846-ad9b-a2a1e29f0b98/scratchpad/gl3v/R3M7T2")
 PKG = "models_v2.gl3v.m7z"
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -1,7 +1,7 @@
 # TEST_M7T — тесты не-автора для GJR-GARCH, LSTM, GRU (Ж-313, лист Р3-M7T, 27.11.2026)
 
 Файлы: `tests/gl3v_m7t_helpers.py`, `tests/test_gl3v_m7t_{gjr,nn,frz,daily,n_a5,real,defects}.py`. Мутанты — копии модулей в `scratchpad/gl3v/R3M7T/` (подложена одна замена, замена обязана найтись).
-Код `m7z` не правился. Полный прогон `python3 -W ignore -m pytest tests/test_gl3v_*.py -q -p no:cacheprovider`: 1602 passed, 4 xfailed (2 мои, 2 прежние), 403 с.
+Код `m7z` не правился (Р3-M7T2 правил только тесты). Полный (до Р3-M7T2) прогон `python3 -W ignore -m pytest tests/test_gl3v_*.py -q -p no:cacheprovider`: 1602 passed, 4 xfailed (2 мои, 2 прежние), 403 с.
 
 ## Покрытие
 | Пункт задания | Тесты | Мутанты (ловятся) |
@@ -17,8 +17,12 @@
 
 Не покрыто: независимый пересчёт full М17 для LSTM и GRU (общий набор ключей 39 488 строится в `M17_ALL`; сверено только с `NN3_ROWS.csv`); повтор обучения сетей на реальных данных (это `VERIFY_R3_SIMP.md`); `nn_close*` и `gjr_close_{tab,diag}` — только их самопроверки в тестах R2.
 
-## Дефекты (xfail strict, `tests/test_gl3v_m7t_defects.py`)
-1. `nn3_report.n_own`: без регистрации своих id возвращает `n_prior` молча; у `gjr3_run.n_own` — `SystemExit`. Влияние: пустой реестр даёт N без своих пар, Холм смягчается; на реальном реестре не проявляется.
-2. `gjr_close_run.sha_of` (на нём `calc_sha` строк реестра GJR и NN): хэш содержимого без границ и имён файлов — перенос строки между файлами замыкания не меняет sha. Влияние: слабая защита ключа кода (Д5); реальные правки одного файла ловятся.
+## Дефекты (`tests/test_gl3v_m7t_defects.py`) — исправлены автором `m7z` 27.11, метки xfail сняты (Р3-M7T2)
+1. `nn3_report.n_own`: без регистрации своих id возвращал `n_prior` молча. Теперь `SystemExit`. Тест `test_nn3_n_own_refuses_without_own_registration`; мутант (отказ заменён на `pass`, копия в `scratchpad/gl3v/R3M7T2/`) возвращает 100 молча — `test_nn3_n_own_mutant_without_refusal_is_caught`.
+2. `gjr_close_run.sha_of`: хэш без границ и имён файлов. Теперь имя, длина, содержимое. Тест `test_sha_of_changes_when_line_moves_between_files`; мутант (хэш только содержимого) даёт тот же sha после переноса строки — `test_sha_of_mutant_without_boundaries_is_caught`.
+
+## Перезаморозка (GJR и NN на коммит `e6c0b2d7`; прежние манифесты — `M7/*_FREEZE_R3_d2076b61.json`)
+- `test_real_manifest_series_and_code[...]`: после перезаморозки зелёный; приведён к правилу (14): утверждение «предупреждений нет» снято, красное — только ряды. Добавлен `test_real_manifest_substituted_series_is_red[...]` (подменённый и пропавший ряд — красное).
+- `test_gl3v_svod_fixstatus.py`: принят формат `(GJR_FREEZE_R3 | NN_FREEZE_R3, коммит …)` — манифест той же модели, коммит совпал, зелёный `m7z.gjr_close --check` / `nn_close --check`. Мутант «зафиксирован без манифеста» (нет `NN_FREEZE_R3.json`; коммит манифеста подменён; красный `--check`) ловится: `test_mutant_m7_fixed_without_manifest_is_caught`.
 
 Красных на реальных данных нет: числа `SVOD.md`, `GJR3_*`, `NN3_*`, манифесты заморозки и `--check` шести модулей согласованы.

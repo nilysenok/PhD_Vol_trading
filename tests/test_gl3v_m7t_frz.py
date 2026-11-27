@@ -103,7 +103,21 @@ def test_real_manifest_series_and_code(name):
     fz = json.loads((DOC / name).read_text(encoding="utf-8"))
     red, warn = frz.verify(fz, mod.series_now(), mod.inputs_now())
     assert red == [], red
-    assert warn == [], warn            # код = манифесту, входы = манифесту, файлы = блобам коммита
+    # предупреждения (код/входы изменены после заморозки) допустимы по (14): красное — только подмена ряда
+
+
+@pytest.mark.parametrize("name", sorted(MANIFESTS))
+def test_real_manifest_substituted_series_is_red(name):
+    mod = MANIFESTS[name][0]
+    fz = json.loads((DOC / name).read_text(encoding="utf-8"))
+    now = dict(mod.series_now())
+    k = sorted(now)[0]
+    now[k] = "0" * 64                                  # подменённый ряд
+    red, _ = frz.verify(fz, now, mod.inputs_now())
+    assert len(red) == 1 and k in red[0]
+    del now[k]                                         # ряд исчез
+    red, _ = frz.verify(fz, now, mod.inputs_now())
+    assert red
 
 
 def test_real_manifest_closure_complete_gjr3():
