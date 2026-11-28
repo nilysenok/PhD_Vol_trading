@@ -261,6 +261,7 @@
  },
  "hp": [
   {
+   "explicit_loss_keys": [],
    "h": 1,
    "hp": {
     "colsample_bytree": 0.7371693920326022,
@@ -299,6 +300,7 @@
    "xgboost": "2.1.4"
   },
   {
+   "explicit_loss_keys": [],
    "h": 1,
    "hp": {
     "colsample_bytree": 0.7502792178180246,
@@ -389,12 +391,15 @@
     }
    },
    "hp_kind": "по годам шагов (метаданные ряда)",
+   "kind": null,
    "kl": "KL0",
    "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h1.json",
    "meta": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json",
    "model": "LightGBM",
    "n_features": 234,
    "n_inputs": 234.0,
+   "ntrees": null,
    "recommended": true,
    "role": "exact",
    "series_id": "T3c5.F2f",
@@ -412,6 +417,7 @@
    }
   },
   {
+   "explicit_loss_keys": [],
    "h": 5,
    "hp": {
     "colsample_bytree": 0.6,
@@ -450,6 +456,7 @@
    "xgboost": null
   },
   {
+   "explicit_loss_keys": [],
    "h": 5,
    "hp": {
     "colsample_bytree": 0.5278157918256439,
@@ -535,12 +542,15 @@
     }
    },
    "hp_kind": "по годам шагов (метаданные ряда)",
+   "kind": null,
    "kl": "KL1",
    "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h5.json",
    "meta": "data/regen/gl3v/U/Us.L4.h5.s42.json",
    "model": "LightGBM",
    "n_features": 23,
    "n_inputs": 23.0,
+   "ntrees": null,
    "recommended": true,
    "role": "exact",
    "series_id": "US.L4",
@@ -558,6 +568,7 @@
    }
   },
   {
+   "explicit_loss_keys": [],
    "h": 22,
    "hp": {
     "colsample_bytree": 0.7473545294826871,
@@ -596,6 +607,7 @@
    "xgboost": null
   },
   {
+   "explicit_loss_keys": [],
    "h": 22,
    "hp": {
     "colsample_bytree": 0.9836370549146359,
@@ -619,12 +631,17 @@
    },
    "hp_kind": "hp пусты в метаданных ряда ⇒ json диссертации moex_volatility/models/lightgbm/params_h22.json (t3/core.py:43)",
    "hp_src": "moex_volatility/models/lightgbm/params_h22.json",
+   "kind": "NOES",
    "kl": "KL0",
    "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h22.json",
    "meta": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json",
    "model": "LightGBM",
    "n_features": 234,
    "n_inputs": 234.0,
+   "ntrees": [
+    1471
+   ],
    "recommended": true,
    "role": "exact",
    "series_id": "T3c3.F3",
@@ -643,18 +660,35 @@
   }
  ],
  "pins_hard": {
+  "DATA/SOSTAV_17.csv": "a63e668caba62f27863c80371cd66e0c7f6dc6b81d7a817098d626db3cdd5e04",
   "DATA/SOSTAV_17.md": "d9813e10a2e23d6ccb1040b6ddc6869f8b01a3c39f193d5cc23e1178d0ba5a9f",
   "DISS/ISHODNYE.csv": "234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50",
+  "T1/C3B/SPEC_HARC.md": "23d4272e0120ce0b4667ee0000198d9eef80aafcc6819b1b2bbdc341ab5ad490",
+  "T1/S/S_CARD.md": "87a63d9c04159d5546232fcce9699fd86b814bf19031112870b3f69bd9c42412",
   "T4/C1/C1_CHANNELS.csv": "ead20187dd3419c4b493b5e2ac28c42df2ad5aaca184830347ba36a47791614b",
   "T4/C1/C1_DEV.md": "1d6d7ff6856b24731d28f9b50c34ee469b49edfc9fc88578c5793958ca08aebb",
+  "T4/C2/C2_CARD.md": "65d61447f0d90064d39f87ba3af68531fce56f44d2de031406a6bdd001c8be18",
+  "T4/C4/C4_CARD.md": "f448d7316f7c6044e6daf8fe6a5d409fa2dff8ad1d5fca67ce8a468f01088cc9",
+  "T4/C4/C4_DEV.md": "986ff1e290008cec70eb905a5aeb743b4760d30f8c08355bc5846179ee4ced76",
+  "T4/C4/C4_FULL.md": "cc5ac218caca474b7a346aecdd015d49881d111adf3f2d675d3786b6aeb1f84f",
+  "docs/otchety/2026-10-25_vneshnie_dannye.md": "ae88a775746ec0db476b595cb7a304d3b8c2607082dd5defedaa2ad29501a7a6",
+  "docs/otchety/m0/inventar.csv": "3f38a9cd98ca1dc244b713188e5c9e7a9f50cfaf568b08f194cb105081e06cb2",
+  "docs/otchety/m0/pit_changes.csv": "e58ecf16b1205f5bc6b721da469390575a1c1067c813f4dd9372748d671a303e",
   "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
   "models_v2/gl3v/m7/nn.py": "ccade45d682a20a03e4ee0d543a5ff8f69d9afb0a112a777f806309948b63082",
   "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+  "models_v2/gl3v/t2/ctx.py": "23a70298eddfce8ae2caa56c9d3c78a93aae2b6ac022380e1b52486d9a92d3ac",
   "models_v2/gl3v/t2/spec.py": "877cc19053fdf96992971083698419852787be9137f2b67fad395aeaf5cb9018",
+  "models_v2/gl3v/t2/steps.py": "23b39039d09ed11047531c3182c43881673ee715dc63adf1dee7346dc40c0029",
+  "models_v2/gl3v/t3/c2core.py": "b6e0fa620877c18860842a4a2291c67a307212e132dd33054416cdcb6bac1a5b",
+  "models_v2/gl3v/t3/core.py": "772ab6f1c384fa9be8880d3a55fc79db12f38b4b374aeffb06f8cb0dfff4c045",
   "models_v2/gl3v/t3/s4.py": "1014ce93851a8816f6720063742a7fb66f7afedfaec8ee6ab427d050ea3baf11",
   "moex_discovery/data/raw/tickers_list.csv": "f822442a5a7dbcd9dd121cdf3a4361f2dc565c81ebfd88110e530e7886bf3e2f",
   "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262",
-  "moex_volatility/data/prepared/config.json": "abc0b4d0c5e991cac4ba071092463f102c4a99319a3eee089eed2448a3350329"
+  "moex_volatility/data/prepared/config.json": "abc0b4d0c5e991cac4ba071092463f102c4a99319a3eee089eed2448a3350329",
+  "moex_volatility/results/final/tables/hybrid_strategies_v2.csv": "c01558e84f804a19c18af9818b9567d9bb72b7969f3316056e7f4876cb577e65",
+  "moex_volatility/results/final/tables/strategies_v3.csv": "3fd61bbf3ae866fcb260d8dd9d607925e69191642db355c2a8a2ba3a442ed841",
+  "moex_volatility/src/data/intraday_features.py": "1b8d79b4aa5c2dd6581ef292d6193d0ffd72ff95b1ceafd9bf3044104a3e868f"
  },
  "pins_soft": {
   "data/regen/gl3v/T2/T2-FULL_h1_meta.json": "d2b8acdee084cf5ecced0476877c0d0ca68c8ef7db8990f04dcf31841c7fa23b",
@@ -667,7 +701,9 @@
   "docs/otchety/gl3v/FIX/FIX_h22.json": "e0fb76b1c57e6112411299a02d7f34e59e518a348af2895f3d5c4c8efb1c92fb",
   "docs/otchety/gl3v/FIX/FIX_h5.json": "0cbdf4b286549711b9c4a220e349b5ff13f61e249ab437fb8d90393644f14a20",
   "docs/otchety/gl3v/STAT/SLOZHNOST.csv": "d20383ffd916fe7d957d73674960fd4b082ce40333c343a69e1c558323b36630",
+  "moex_volatility/models/lightgbm/params_h1.json": "301bb70a3cebdb38630cd3a0f8bdd69e7802ba98e77a70bdfb2105781dad2ee8",
   "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336",
+  "moex_volatility/models/lightgbm/params_h5.json": "7247b4f0e3791802ddf9916bc7042656ebb41c5885a6b785670b5ea0b5ab72cf",
   "moex_volatility/models/xgboost/params_h1.json": "85e3ad5333c619c5894927f971436251a8bceedb7a861379b6f0fbf5f50710f6",
   "moex_volatility/models/xgboost/params_h22.json": "70e771c97d4fb50938f7aca433360ee9d2de6b2549f2b27b123cdb2a58a543ad"
  },

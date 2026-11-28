@@ -1,0 +1,11 @@
+ряд,файл,строк,бумаг,М17 dev
+T4.F.h1 (DM_TEKUSHCHIE «гибрид»),data/regen/gl3v/T4/T4.F.h1.parquet,21454,17,0.28091
+T4.B0.h1 (B0 цикла 1),data/regen/gl3v/T4/T4.B0.h1.parquet,21454,17,0.28091
+T4C4K f_F (FINAL_ZH1 «гибрид»),"data/regen/gl3v/T4/T4C4K.full_h1.parquet, t+ <= 2021",21454,17,0.272543
+T4C4K f_B0 = L рекомендованной версии,"data/regen/gl3v/T4/T4C4K.full_h1.parquet, t+ <= 2021",21454,17,0.278139
+T4C4K f_H,"data/regen/gl3v/T4/T4C4K.full_h1.parquet, t+ <= 2021",21454,17,0.283611
+T4C4K f_X,"data/regen/gl3v/T4/T4C4K.full_h1.parquet, t+ <= 2021",21454,17,0.282066
+T4C4K f_L,"data/regen/gl3v/T4/T4C4K.full_h1.parquet, t+ <= 2021",21454,17,0.278139
+проверка: ключи T4.F.h1 = dev-ключи FIX (1 = да),,21454,17,1.0
+проверка: max |T4.F.h1 - T4.B0.h1|,,21454,17,0.0
+проверка: max |f(T4.F.h1) - f_F(C4K)| / f_F,,21454,17,0.7521739979317803

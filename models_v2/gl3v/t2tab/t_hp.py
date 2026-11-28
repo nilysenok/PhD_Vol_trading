@@ -1,7 +1,7 @@
 """Таблица 2.8 (docx 2.6): гиперпараметры бустингов по трём горизонтам — диапазоны первоначальные, диапазоны поиска и итоговые значения."""
 from __future__ import annotations
 
-from . import src
+from . import src, t_loss
 
 XGB_MAP = (("max_depth", "max_depth"), ("n_estimators", "n_estimators"), ("learning_rate", "learning_rate"),
            ("subsample", "subsample"), ("colsample_bytree", "colsample_bytree"), ("min_child_weight", "min_child_weight"),
@@ -55,7 +55,7 @@ def _xgb_actual(r: dict, key: str) -> str:
 
 def t28(hp: list) -> list:
     o, (xr, lr) = _orig(), _search()
-    rows = []
+    facts, rows = t_loss.code_facts(), []
     for r in hp:
         mp = XGB_MAP if r["model"] == "XGBoost" else LGB_MAP
         for lab, key in mp:
@@ -65,21 +65,20 @@ def t28(hp: list) -> list:
                          "original_range": o[ol][r["model"]], "search_range": (xr if r["model"] == "XGBoost" else lr).get(key, "—"),
                          "actual": _xgb_actual(r, key) if r["model"] == "XGBoost" else _lgb_actual(r, key),
                          "actual_source": r.get("hp_src") or r.get("meta") or "нет", "docx_number": "2.6"})
-        rows += _extra(r, o)
+        rows += _extra(r, o, facts)
     return rows
 
 
-def _extra(r: dict, o: dict) -> list:
+def _extra(r: dict, o: dict, facts: dict) -> list:
     sp = r.get("spec") or {}
     base = {"h": r["h"], "model": r["model"], "series_id": r["series_id"], "role": r["role"],
             "recommended": "да" if r["recommended"] else "нет", "search_range": "", "actual_source": r.get("meta") or "нет",
             "docx_number": "2.6"}
-    obj = o["Целевая функция"][r["model"]]
-    metric = sp.get("metric") if r["model"] == "LightGBM" else None
+    obj, met = (t_loss.xgb if r["model"] == "XGBoost" else t_loss.lgb)(r, facts)
     items = [("число признаков", "", _fmt(r["n_inputs"]) if r["n_inputs"] is not None else "нет"),
              ("калибровка (КЛ)", "нет", r["kl"] or "нет"),
-             ("целевая функция", obj, f"метрика обучения LightGBM: {metric}" if metric else "в json не задана: умолчание XGBoost (reg:squarederror)"),
-             ("метрика отбора", o["Метрика отбора"][r["model"]], "извлечь из метаданных рядов не удалось; см. карточки T2/T3"),
+             ("целевая функция", o["Целевая функция"][r["model"]], obj),
+             ("метрика отбора", o["Метрика отбора"][r["model"]], met),
              ("окна обучения и переобучение", "не указано",
               SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — один год (переобучение раз в год)"),
              ("происхождение значений параметров", "", r.get("hp_kind") or "нет"),

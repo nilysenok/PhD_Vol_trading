@@ -1,9 +1,9 @@
-"""Таблица 2.10 (docx 2.8): ансамблевые стратегии V1–V7 — архивное описание; итоговый гибрид — по записанным отчётам T4 (до цикла 4)."""
+"""Таблица 2.10 (docx 2.8): ансамблевые стратегии V1–V7 — архивное описание и архивные QLIKE; итоговый гибрид — по записанным отчётам T4 (цикл 1, затем цикл 4 в t_hyb4)."""
 from __future__ import annotations
 
 import csv
 
-from . import src
+from . import src, t_hyb4
 
 C1_DEV = src.G / "T4/C1/C1_DEV.md"
 C1_CH = src.G / "T4/C1/C1_CHANNELS.csv"
@@ -17,8 +17,12 @@ def archive() -> list:
     for lab, v in src.ishodnye("Таблица 2.8"):
         name = lab.split(": ")[1]
         rows.append({"part": "архив V1–V7", "id": name, "original_docx": v["Метод комбинирования"], "original_block": BLOCK_V[name[:2]],
-                     "fact": "не пересчитывалась в gl3v: итоговая архитектура — ступени T4 (см. ниже); прямого соответствия V1–V7 в файлах листа нет",
-                     "source": "DISS/ISHODNYE.csv (docx 2.8); блок Ж-314 п. 10.5", "docx_number": "2.8"})
+                     "fact": t_hyb4.archive_text(name) + "; прямого соответствия в gl3v нет: итоговая архитектура — ступени T4 (см. ниже)",
+                     "source": "DISS/ISHODNYE.csv (docx 2.8); блок Ж-314 п. 10.5; moex_volatility/results/final/tables", "docx_number": "2.8"})
+    rows.append({"part": "архив, вне V1–V7", "id": "SimpleAvg", "original_docx": "", "original_block": "равные веса",
+                 "fact": t_hyb4.archive_text("SimpleAvg") + "; ближайший механизм gl3v — E1 (равные веса H, X, L, цикл 4)",
+                 "source": "moex_volatility/results/final/tables/strategies_v3.csv", "docx_number": "2.8"})
+    rows.append(t_hyb4.cross_row())
     return rows
 
 
@@ -48,13 +52,7 @@ def final_hybrid() -> list:
         for r in csv.DictReader(f):
             rows.append({"part": "каналы гибрида (D1, среднее зёрен)", "id": f"h={r['h']} канал {r['channel']}", "original_docx": "", "original_block": "",
                          "fact": f"D1 {float(r['d1_seed_mean']):.4f}; заморожено {r['d1_frozen']}", "source": src.rel(C1_CH), "docx_number": "2.8"})
-    rows.append({"part": "итоговый гибрид", "id": "после цикла 4", "original_docx": "", "original_block": "",
-                 "fact": "формулы механизмов, число параметров и абляция итоговой конфигурации — после цикла 4 (цикл идёт)",
-                 "source": "docs/zadaniya/2026-11-28_gl3v_k4.md", "docx_number": "2.8"})
-    rows.append({"part": "доля HAR-J в гибриде", "id": "21 % (h1) → 48 % (h22)", "original_docx": "", "original_block": "блок Ж-314, строка 810",
-                 "fact": "не проверена: у нелинейной цепочки T4 нет непосредственно сопоставимых линейных весов; веса не задаются (блок, строка 814)",
-                 "source": "блок Ж-314 п. 10.5", "docx_number": "2.8"})
-    return rows
+    return rows + t_hyb4.rows()
 
 
 def t210() -> list:

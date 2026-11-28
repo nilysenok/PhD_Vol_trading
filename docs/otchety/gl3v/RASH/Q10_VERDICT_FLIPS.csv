@@ -1,0 +1,13 @@
+h,метрика,вывод,QLIKE М17,совпадает с QLIKE
+1,RMSE×1e4 уровни,гибрид лучше HAR-J,гибрид лучше HAR-J,True
+1,MAE×1e4 уровни,гибрид лучше HAR-J,гибрид лучше HAR-J,True
+1,RMSE ln,гибрид лучше HAR-J,гибрид лучше HAR-J,True
+1,MAE ln,гибрид лучше HAR-J,гибрид лучше HAR-J,True
+5,RMSE×1e4 уровни,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+5,MAE×1e4 уровни,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+5,RMSE ln,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+5,MAE ln,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+22,RMSE×1e4 уровни,гибрид лучше HAR-J,гибрид лучше HAR-J,True
+22,MAE×1e4 уровни,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+22,RMSE ln,HAR-J лучше гибрида,гибрид лучше HAR-J,False
+22,MAE ln,HAR-J лучше гибрида,гибрид лучше HAR-J,False

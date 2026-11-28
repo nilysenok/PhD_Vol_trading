@@ -1,0 +1,292 @@
+{
+ "components": {
+  "1": [
+   {
+    "fix_m17_dev": 0.2836106420018244,
+    "fix_m17_full": 0.37370257768692144,
+    "h": 1,
+    "kl": "KL1",
+    "name": "HAR-J",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h1.parquet",
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h1.parquet",
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h1.parquet"
+    ],
+    "series_id": "T1-FULL-FINAL",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h1.parquet": "e9f6858d15e0d746eed0dad3514b3a08d26ff9e20d5b220d21347a3a145197ae",
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h1.parquet": "97911614021f12c67566f41a0ef6cd02fdf95924107e86a785338159a91c8e06",
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h1.parquet": "395d0763967fa10712ef427cfb55a5e6b8eba60afc14111bb2fae075c9944a08"
+    }
+   },
+   {
+    "fix_m17_dev": 0.28503265970393804,
+    "fix_m17_full": 0.37513753631746904,
+    "h": 1,
+    "kl": "KL2",
+    "name": "XGBoost",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet",
+     "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet",
+     "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet",
+     "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet",
+     "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet"
+    ],
+    "series_id": "T2-FULL",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet": "cce4b11c7a87795cbc0599d0465afb71d24a7116d6f4e0f6e65a94e22cdc6553",
+     "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet": "d2596bdd00c257ae23f5049b96c75b4d7a31bc051e7c18f4850bd136e6ea9413",
+     "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet": "608e8d287cfe62135d718d2295bfcb364109573a74b7928a585c91f76eb098aa",
+     "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet": "4942ddb079b4ea7b8801b87bab424b1500cad503e07d38e3aae056b1ad8bc6aa",
+     "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet": "c54a4d8c973c192ef7ddebaff7ebf1af88c7f016449ddb92eae568b7508e4162"
+    }
+   },
+   {
+    "fix_m17_dev": 0.2781,
+    "fix_m17_full": 0.3737,
+    "h": 1,
+    "kl": "KL0",
+    "name": "LightGBM",
+    "series": [
+     "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet"
+    ],
+    "series_id": "T3c5.F2f",
+    "sha": {
+     "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet": "529ac003203da207c68e02ca8aba32a1c7d3d2a8d5fb1a87ba1d5097edc38f30"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 1,
+    "kl": "KL1",
+    "name": "GRU",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h1.parquet"
+    ],
+    "series_id": "KAL.GRU.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h1.parquet": "805c55b2a6fcb55a8a72fac4aed30f56c4596767a7f548717492185150e43545"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 1,
+    "kl": "KL1",
+    "name": "LSTM",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h1.parquet"
+    ],
+    "series_id": "KAL.LSTM.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h1.parquet": "cbefe15790895654433e725e93c68955c64eecb4fe42ca3269fd2e3c6185ee60"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 1,
+    "kl": "KL0",
+    "name": "Гибрид",
+    "series": [
+     "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
+    ],
+    "series_id": "T4C4K.F",
+    "sha": {
+     "data/regen/gl3v/T4/T4C4K.full_h1.parquet": "5fa3074d9d4d6871f1abc04a1eb9685b4e78400055fe22ae5034b6ec0136e5fe"
+    }
+   }
+  ],
+  "22": [
+   {
+    "fix_m17_dev": 0.5363203303364547,
+    "fix_m17_full": 0.9136860544485499,
+    "h": 22,
+    "kl": "KL0",
+    "name": "HAR-J",
+    "series": [
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet"
+    ],
+    "series_id": "T1-FULL-FINAL",
+    "sha": {
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet": "35873b303b8f96064f878498e25eb60aca10ca6382a92865307d94a79aad9091"
+    }
+   },
+   {
+    "fix_m17_dev": 0.5521706570883446,
+    "fix_m17_full": 1.0750202328964709,
+    "h": 22,
+    "kl": "KL0",
+    "name": "XGBoost",
+    "series": [
+     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet",
+     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet",
+     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet"
+    ],
+    "series_id": "T2U.Kv",
+    "sha": {
+     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
+     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
+     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet": "312778f5df5908bda63c1c1de3f90c45881758f3897ffaae34a0a3e6749aea20"
+    }
+   },
+   {
+    "fix_m17_dev": 0.5264684408309565,
+    "fix_m17_full": 0.9280038419114335,
+    "h": 22,
+    "kl": "KL0",
+    "name": "LightGBM",
+    "series": [
+     "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"
+    ],
+    "series_id": "T3c3.F3",
+    "sha": {
+     "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 22,
+    "kl": "KL1",
+    "name": "GRU",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h22.parquet"
+    ],
+    "series_id": "KAL.GRU.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h22.parquet": "e4cf7d1f21df2971075bdadf20f547cb061dda7b40a86a3ba47d492e143fe852"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 22,
+    "kl": "KL1",
+    "name": "LSTM",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h22.parquet"
+    ],
+    "series_id": "KAL.LSTM.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h22.parquet": "ec5fe42deddaca9ba8b749cf7edf29dedfaa14add4cb388d19063ec4dbdc41aa"
+    }
+   }
+  ],
+  "5": [
+   {
+    "fix_m17_dev": 0.3740384753608417,
+    "fix_m17_full": 0.6353523391869282,
+    "h": 5,
+    "kl": "KL1",
+    "name": "HAR-J",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet",
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet",
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h5.parquet"
+    ],
+    "series_id": "T1-FULL-FINAL",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet": "3e832f51589506c5c3c642a63767a6d3be8975685c6b1bfa61ef012e53c3dbbd",
+     "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet": "f13db02d9ad8e2bc0bffd4e6f14cd8324b05d109ae2b92d9d920077c6b9d5ed0",
+     "data/regen/gl3v/T1/T1-FULL-FINAL_h5.parquet": "a05aa9bac35747146a4f536fa1ffaecf84eb3368497a49d1563d807c1eb7a4ad"
+    }
+   },
+   {
+    "fix_m17_dev": 0.37079321689684225,
+    "fix_m17_full": 0.6105841192044243,
+    "h": 5,
+    "kl": "KL1",
+    "name": "HAR-C",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.HARC.KL1.dev.h5.parquet",
+     "data/regen/gl3v/KAL/KAL.HARC.KL1.full.h5.parquet",
+     "data/regen/gl3v/T1/T1-C3B-HARC-F_h5.parquet"
+    ],
+    "series_id": "T1-C3B-HARC-F",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.HARC.KL1.dev.h5.parquet": "0d506428ed1443a55093ecfe4379ace741385bdbb47da40e6ccd9b6484d5bd9c",
+     "data/regen/gl3v/KAL/KAL.HARC.KL1.full.h5.parquet": "095667fc930eb5646819fbb8dc1dcd8c41d1ac7ae8d90b6ade5a76e66fefdb3f",
+     "data/regen/gl3v/T1/T1-C3B-HARC-F_h5.parquet": "77d5ac9f96c24721ac104e48eb258032280c2ce9c28d9a654ca64d45001a7748"
+    }
+   },
+   {
+    "fix_m17_dev": 0.3801950757634889,
+    "fix_m17_full": 0.6320964379129457,
+    "h": 5,
+    "kl": "KL1",
+    "name": "XGBoost",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet",
+     "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s42.parquet",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s43.parquet",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s44.parquet"
+    ],
+    "series_id": "T2U.Kv.r2",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
+     "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet": "54ea466321fbc82729a1457184d5ae35ece17c49afcafe0a6712245b74dbb838",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s42.parquet": "c4f034a2fa5fba849fa94425cd33c2990f48cdeadc308f694284e65f9bdc3375",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s43.parquet": "1e852c8fb2c56553f8a9ae1614478ad7163051fd866e342e2451ae0ce9c5834f",
+     "data/regen/gl3v/U/T2U.Kv.r2_h5_s44.parquet": "128de5eac7e07ee6b98af5f964b7283de79ed3a8ff093ac7316a4b139b823a52"
+    }
+   },
+   {
+    "fix_m17_dev": 0.3741546814120317,
+    "fix_m17_full": 0.632781356639747,
+    "h": 5,
+    "kl": "KL1",
+    "name": "LightGBM",
+    "series": [
+     "data/regen/gl3v/U/Us.L4.h5.s42.parquet",
+     "data/regen/gl3v/U/Us.L4.h5.s43.parquet",
+     "data/regen/gl3v/U/Us.L4.h5.s44.parquet"
+    ],
+    "series_id": "US.L4",
+    "sha": {
+     "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
+     "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
+     "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 5,
+    "kl": "KL1",
+    "name": "GRU",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h5.parquet"
+    ],
+    "series_id": "KAL.GRU.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.GRU.KL1.full.h5.parquet": "4be19a26f08be38e8f2b9e3c90936dc236725b62671f502fa29246e5747ae5a0"
+    }
+   },
+   {
+    "fix_m17_dev": null,
+    "fix_m17_full": null,
+    "h": 5,
+    "kl": "KL1",
+    "name": "LSTM",
+    "series": [
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h5.parquet"
+    ],
+    "series_id": "KAL.LSTM.KL1",
+    "sha": {
+     "data/regen/gl3v/KAL/KAL.LSTM.KL1.full.h5.parquet": "3509c78eae56e3e0fead9730d9edc55c58425e12e4627e978f48e4d8a3e7d330"
+    }
+   }
+  ]
+ },
+ "fix_manifests": {
+  "1": "ffaf4fa3c82e551f4a8dbeb00f493fe64e005e18ce53db8d36523a171bf37588",
+  "22": "e0fb76b1c57e6112411299a02d7f34e59e518a348af2895f3d5c4c8efb1c92fb",
+  "5": "0cbdf4b286549711b9c4a220e349b5ff13f61e249ab437fb8d90393644f14a20"
+ },
+ "panel": {
+  "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262"
+ }
+}

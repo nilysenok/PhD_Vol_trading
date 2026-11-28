@@ -9,8 +9,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,XGBoost,T2-FULL,exact,да,reg_lambda,0-5.0,0.01–10.0 (log),7.93378e-06,moex_volatility/models/xgboost/params_h1.json,2.6
 1,XGBoost,T2-FULL,exact,да,число признаков,,,234,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,калибровка (КЛ),нет,,KL2,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
-1,XGBoost,T2-FULL,exact,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
-1,XGBoost,T2-FULL,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
+1,XGBoost,T2-FULL,exact,да,целевая функция,MSE,,"квадратичная ошибка (reg:squarederror) по цели ln RV_{t+h} (ln(RV + 1e-10), t2/ctx.py:target); objective и eval_metric в параметрах не заданы (умолчание XGBRegressor); level=S0",data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
+1,XGBoost,T2-FULL,exact,да,метрика отбора,QLIKE (val),,RMSE (умолчание eval_metric для reg:squarederror) на блоке ранней остановки: блок года Y−1 (обучение t⁺ ≤ 31.12.(Y−2)); patience 50 (t2/steps.py),data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,происхождение значений параметров,,,json диссертации,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,версия пакета,,,2.1.4,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
@@ -24,8 +24,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,LightGBM,T3c5.F2f,exact,да,reg_lambda,0-5.0,0.001–30 (log),0.421236; по годам 2018–2021: 0.00138755…0.897303,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,число признаков,,,234,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,целевая функция,MSE,,метрика обучения LightGBM: l2,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h1.json)",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,метрика отбора,QLIKE (val),,"l2 (умолчание) на блоке ES (esy=1); patience 50 (t3/core.py, fit_step)",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
@@ -39,8 +39,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,XGBoost,T2U.Kv.r2,exact,да,reg_lambda,0-5.0,0.01–10.0 (log),1,models_v2/gl3v/t2/spec.py,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,exact,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,целевая функция,MSE,,"квадратичная ошибка (reg:squarederror) по цели ln RV_{t+h} (ln(RV + 1e-10), t2/ctx.py:target); objective и eval_metric в параметрах не заданы (умолчание XGBRegressor); level=S0",data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,метрика отбора,QLIKE (val),,RMSE (умолчание eval_metric для reg:squarederror) на блоке ранней остановки: блок года Y−1 (обучение t⁺ ≤ 31.12.(Y−2)); patience 50 (t2/steps.py),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,происхождение значений параметров,,,H0 (t2/spec.py),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
@@ -54,8 +54,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,LightGBM,US.L4,exact,да,reg_lambda,0-5.0,0.001–30 (log),0.00374932; по годам 2018–2021: 0.00287347…0.00832894,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,число признаков,,,23,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,целевая функция,MSE,,метрика обучения LightGBM: l2,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h5.json)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,метрика отбора,QLIKE (val),,"l2 (умолчание) на блоке ES (esy=2); patience 50 (t3/core.py, fit_step)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
@@ -69,8 +69,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 22,XGBoost,T2U.Kv,exact,да,reg_lambda,0-5.0,0.01–10.0 (log),3.27562e-08,moex_volatility/models/xgboost/params_h22.json,2.6
 22,XGBoost,T2U.Kv,exact,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
 22,XGBoost,T2U.Kv,exact,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,exact,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,целевая функция,MSE,,"квадратичная ошибка (reg:squarederror) по цели ln RV_{t+h} (ln(RV + 1e-10), t2/ctx.py:target); objective и eval_metric в параметрах не заданы (умолчание XGBRegressor); level=S0",data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,метрика отбора,QLIKE (val),,RMSE (умолчание eval_metric для reg:squarederror) на блоке ранней остановки: блок года Y−1 (обучение t⁺ ≤ 31.12.(Y−2)); patience 50 (t2/steps.py),data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
 22,XGBoost,T2U.Kv,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
 22,XGBoost,T2U.Kv,exact,да,происхождение значений параметров,,,json диссертации,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
 22,XGBoost,T2U.Kv,exact,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
@@ -84,8 +84,8 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 22,LightGBM,T3c3.F3,exact,да,reg_lambda,0-5.0,0.001–30 (log),8.50449e-05,moex_volatility/models/lightgbm/params_h22.json,2.6
 22,LightGBM,T3c3.F3,exact,да,число признаков,,,234,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
-22,LightGBM,T3c3.F3,exact,да,целевая функция,MSE,,метрика обучения LightGBM: qlike,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
-22,LightGBM,T3c3.F3,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
+22,LightGBM,T3c3.F3,exact,да,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h22.json)",data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
+22,LightGBM,T3c3.F3,exact,да,метрика отбора,QLIKE (val),,"QLIKE (пользовательская eval_metric eng.qlike_eval, t3/c2core.py, fit_one) на блоке ES (esy=1); patience 50; kind=NOES (в метаданных: ES-блок шага не используется для обучения — поле n_es_unused); нет источника: прямое описание NOES (искали: ряд .s42.json, t3/c2core.py)",data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,да,происхождение значений параметров,,,hp пусты в метаданных ряда ⇒ json диссертации moex_volatility/models/lightgbm/params_h22.json (t3/core.py:43),data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6

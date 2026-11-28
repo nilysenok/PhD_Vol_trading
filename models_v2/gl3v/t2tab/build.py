@@ -7,13 +7,18 @@ import json
 import sys
 from pathlib import Path
 
-from . import collect, describe, src, t_data, t_feat, t_hp, t_hyb, t_nn
+from . import collect, describe, src, t_data, t_feat, t_hp, t_hyb, t_nn, t_own, t_sostav
 
 SNAP = "SNAPSHOT.json"
-HARD = ("DISS/ISHODNYE.csv", "DATA/SOSTAV_17.md", "T4/C1/C1_DEV.md", "T4/C1/C1_CHANNELS.csv")
+HARD = ("DISS/ISHODNYE.csv", "DATA/SOSTAV_17.md", "DATA/SOSTAV_17.csv", "T4/C1/C1_DEV.md", "T4/C1/C1_CHANNELS.csv", "T1/S/S_CARD.md", "T1/C3B/SPEC_HARC.md",
+        "T4/C4/C4_CARD.md", "T4/C4/C4_DEV.md", "T4/C4/C4_FULL.md", "T4/C2/C2_CARD.md")
 HARD_ABS = ("moex_volatility/data/prepared/config.json", "moex_discovery/data/raw/tickers_list.csv", "moex_volatility/data/features/features_all.parquet",
-            "models_v2/gl3v/common/data.py", "models_v2/gl3v/m7/nn.py", "models_v2/gl3v/m7/spec.py", "models_v2/gl3v/t2/spec.py", "models_v2/gl3v/t3/s4.py")
-TITLES = {"2_1_vyborka": "Таблица 2.1 — выборка (docx 2.1)", "2_2_indeksy": "Таблица 2.2 — индексы и инструменты MOEX (docx 2.2)",
+            "models_v2/gl3v/common/data.py", "models_v2/gl3v/m7/nn.py", "models_v2/gl3v/m7/spec.py", "models_v2/gl3v/t2/spec.py", "models_v2/gl3v/t3/s4.py",
+            "models_v2/gl3v/t2/steps.py", "models_v2/gl3v/t2/ctx.py", "models_v2/gl3v/t3/core.py", "models_v2/gl3v/t3/c2core.py", "moex_volatility/src/data/intraday_features.py",
+            "docs/otchety/2026-10-25_vneshnie_dannye.md", "docs/otchety/m0/inventar.csv", "docs/otchety/m0/pit_changes.csv",
+            "moex_volatility/results/final/tables/hybrid_strategies_v2.csv", "moex_volatility/results/final/tables/strategies_v3.csv")
+TITLES = {"2_1_vyborka": "Таблица 2.1 — выборка (docx 2.1)", "2_1_sostav": "Таблица 2.1 (сверка составов) — архивный состав и списки docx, блока, слайда 24, презентаций",
+          "2_2_indeksy": "Таблица 2.2 — индексы и инструменты MOEX (docx 2.2)",
           "2_3_global": "Таблица 2.3 — глобальные активы (docx 2.3)", "2_4_makro": "Таблица 2.4 — макро (docx 2.4)",
           "2_5_bloki": "Таблица 2.5 — структура признакового пространства, блоки (docx 2.5)",
           "2_5_modeli": "Таблица 2.5 — число признаков каждой итоговой модели и причина (docx — нет; блок п. 10.2)",
@@ -21,18 +26,26 @@ TITLES = {"2_1_vyborka": "Таблица 2.1 — выборка (docx 2.1)", "2_
           "2_7_rv_stat": "Таблица 2.7 — описательная статистика RV, 2017–2025 (в docx 2.1–2.10 нет)",
           "2_8_gbm": "Таблица 2.8 — гиперпараметры бустингов по горизонтам (docx 2.6)", "2_9_rnn": "Таблица 2.9 — LSTM и GRU (docx 2.7)",
           "2_10_gibrid": "Таблица 2.10 — ансамблевые стратегии V1–V7 и итоговый гибрид (docx 2.8)"}
-STATUS = {"2_1": ("готова", "названия 7 бумаг — tickers_list.csv, сектора — примечания SOSTAV_17 (помечены «подтвердить»)"),
-          "2_2": ("готова", ""), "2_3": ("частично", "проверка доступности на момент прогноза (сдвиг Д1) не выполнялась"),
-          "2_4": ("частично", "задержки публикации в источниках листа нет"), "2_5": ("готова", "состав HAR-J (25 и 20 коэффициентов) не разложен"),
-          "2_6": ("частично", "формулы 23 собственных признаков воспроизведены только для 6; остальные отсылкой к исходнику"),
+STATUS = {"2_1": ("готова", "архивный состав 17 и сверка со списками docx, блока, слайда 24, презентаций (`2_1_sostav.csv`); названия 7 бумаг — tickers_list.csv, сектора — примечания SOSTAV_17 (помечены «подтвердить»); файла первоначальной диссертации и PPTX нет — сверка по записанным спискам"),
+          "2_2": ("готова", "время известности и вердикт сдвига — из М0 (25.10.2026)"),
+          "2_3": ("готова", "сдвиг Д1 заново не считался: вердикт, лаг в коде и эмпирика — из М0 (25.10.2026), PIT-правило — из pit_changes.csv"),
+          "2_4": ("частично", "нет источника: точные даты публикации выпусков макро (М0: конец периода + 30 дней, дат нет); время значения и вердикт — из М0"),
+          "2_5": ("готова", "состав HAR-J — S_CARD.md; состав HAR-C — вывод из n_inputs и SPEC_HARC.md"),
+          "2_6": ("готова", "формулы всех 23 собственных — по коду; сверка с features_all — у 12 из 23 (rv_d…rv_q, jump, годовые, jump_lag), у rsv_pos / rsv_neg — тождество суммы; остальные 9 из 10-мин баров (бары не читались: «нет источника»)"),
           "2_7": ("готова", "RV в единицах столбца rv features_all; без бумаг вне 17"),
-          "2_8": ("частично", "метрика отбора и целевая функция XGBoost — из умолчаний; LightGBM F2f/F3 — по метаданным базовых рядов RG4f/NOES"),
-          "2_9": ("готова", ""), "2_10": ("частично", "итоговый гибрид — цикл 1; формулы, число параметров и абляция — после цикла 4")}
+          "2_8": ("готова", "целевая функция и метрика отбора — из кода и метаданных; LightGBM F2f/F3 — по метаданным базовых рядов RG4f/NOES; прямого описания NOES нет"),
+          "2_9": ("готова", ""),
+          "2_10": ("частично", "нет источника: число коэффициентов D1 (в карточках — только сложность); итог — цикл 4 (при выходе C5 строки итога обновить)")}
 
 
 DEFS = {"2_7_rv_stat": "Определения (`describe.py`): std — выборочное, ddof = 1; skew и kurt_excess — скорректированные на смещение выборки (оценки G1, G2 как `pandas.Series.skew/kurt`; kurt_excess — избыточный эксцесс); "
                        "ln_mean и ln_std (ddof = 1) — только по дням с rv > 0, дни с rv = 0 в ln-статистики не входят (n считает их); "
-                       "остальные показатели (n, mean, min, квартили, max) — по всем дням."}
+                       "остальные показатели (n, mean, min, квартили, max) — по всем дням.",
+        "2_1_sostav": "Владелец (дословно): «Для воспроизведения сохранить архивный состав инструментов.» Архивный состав — 17 бумаг `common/data.py` TICKERS, он же во всех рядах FIX. "
+                      "Расхождения по бумагам — в `2_1_vyborka.csv` (столбцы in_*), по спискам — ниже. Слайд 24 известен только по тексту блоков: файла презентации нет (SOSTAV_17.md, разд. 1).",
+        "2_6_priznaki": "Собственные признаки (23): формулы по `intraday_features.py`; в `check_on_data` — сверка со столбцами features_all (≤ 2025-12-31). "
+                        "После 22.06.2020 бары вечерней сессии входят в RV, BV и производные (М0, шапка отчёта), кроме rv_evening (бары begin ≤ 18:50). "
+                        "Внешние (211): столбцы m0_* — что изменено при построении PIT-матрицы (m0/pit_changes.csv): «было» = значение дня t, «стало» = правило без утечки."}
 
 
 def tables(snap: dict, features_path=src.FEATURES) -> dict:
@@ -41,8 +54,9 @@ def tables(snap: dict, features_path=src.FEATURES) -> dict:
     tk = src.literal(src.GL / "common/data.py", "TICKERS")
     rv = describe.table(describe.load_rv(features_path, tk), tk)
     fx, slo = snap["fix"], snap["slozhnost"]
-    return {"2_1_vyborka": t21, "2_2_indeksy": t22, "2_3_global": t23, "2_4_makro": t24, "2_5_bloki": t_feat.t25_blocks(cols),
-            "2_5_modeli": t_feat.t25_models(fx, slo, len(cols)), "2_6_priznaki": t_feat.t26(cols), "2_7_rv_stat": rv,
+    own = t_own.verify(t_own.load_own(features_path))
+    return {"2_1_vyborka": t21, "2_1_sostav": t_sostav.sverka(t_sostav.load(), tk), "2_2_indeksy": t22, "2_3_global": t23, "2_4_makro": t24,
+            "2_5_bloki": t_feat.t25_blocks(cols), "2_5_modeli": t_feat.t25_models(fx, slo, len(cols)), "2_6_priznaki": t_feat.t26(cols, own), "2_7_rv_stat": rv,
             "2_8_gbm": t_hp.t28(snap["hp"]), "2_9_rnn": t_nn.t29(slo), "2_10_gibrid": t_hyb.t210()}
 
 
@@ -81,7 +95,7 @@ def pins() -> tuple:
 def soft_paths(snap: dict) -> list:
     ps = [src.rel(p) for p in src.FIX.values()] + [src.rel(src.SLOZHNOST)]
     for r in snap["hp"]:
-        ps += [x for x in (r.get("meta"), r.get("hp_src")) if x]
+        ps += [x for x in (r.get("meta"), r.get("hp_src"), r.get("loss_json")) if x]
     return sorted(set(ps) - set(HARD_ABS))
 
 

@@ -1,17 +1,18 @@
 """Таблицы 2.5 (структура признакового пространства: блоки и модели) и 2.6 (перечень признаков с формулой и источником)."""
 from __future__ import annotations
 
-from . import src
+import re
 
+from . import src, t_m0, t_own
+
+S_CARD = src.G / "T1/S/S_CARD.md"
+SPEC_HARC = src.G / "T1/C3B/SPEC_HARC.md"
 EXT = "moex_volatility/src/data/external_features.py"
 SUFFIX = {"lag1": ("X(t−1)", EXT), "ret1": ("ln(X_t / X_{t−1})", EXT), "ret5": ("ln(X_t / X_{t−5})", EXT),
           "ret22": ("ln(X_t / X_{t−22})", EXT), "ma5": ("среднее X за 5 дней (min_periods=1)", EXT),
           "ma22": ("среднее X за 22 дня (min_periods=1)", EXT), "vol22": ("СКО X за 22 дня (min_periods=5)", EXT),
           "diff1": ("X_t − X_{t−1} (макро)", "moex_volatility/src/data/external_features.py (макро-разности)"),
           "diff22": ("X_t − X_{t−22} (макро)", EXT)}
-OWN_SRC = "moex_volatility/src/data/intraday_features.py, features.py"
-OWN_KNOWN = {"rskew": "Σr³ / (RV^1,5 + 1e-10)", "rkurt": "Σr⁴ / (RV² + 1e-10)", "rv_annualized": "√RV · коэффициент годовой шкалы",
-             "rv_d": "RV дня t−1 (shift лага)", "rv_w": "среднее RV за 5 строк, кончая t−1", "rv_m": "среднее RV за 22 строки, кончая t−1"}
 HARJ_ORIG = 8  # блок Ж-314 п. 10.2 (строка 744): первоначальное число признаков HAR-J
 BLOCK = {"idx": "Секторальные индексы MOEX", "glob": "Глобальные активы", "macro": "Макроэкономические индикаторы", "own": "Собственные признаки акции"}
 
@@ -51,8 +52,31 @@ def _reason(v: dict, exact, orig) -> str:
     return "набор не менялся" if n == orig else "число входов расходится с первоначальным; причина не записана в манифесте"
 
 
+def harj_composition() -> dict:
+    """Состав параметров HAR-J по S_CARD.md («25 параметров: 3 наклона RV + 5 скачков + 17 свободных членов бумаг»; «20: 3 наклона + 17 …»): {число: текст}."""
+    text = S_CARD.read_text(encoding="utf-8")
+    out = {int(m.group(1)): m.group(2) for m in re.finditer(r"\((\d+)(?: параметров)?: ([^)]+)\)", text)}
+    s1 = re.search(r"\| S1 \| \*\*[^*]+\*\*: ([^|]+?) \| ([^|=]+?) = (\d+) \|", text)  # строка лестницы: «3 наклона + 1 = 4»
+    if s1:
+        out[int(s1.group(3))] = f"{s1.group(2)} ({s1.group(1)})"
+    return out
+
+
+def _composition(v: dict, comp: dict) -> str:
+    n = int(v["n_inputs"]) if v["n_inputs"] is not None else None
+    if v["model"] == "HAR-J":
+        return f"{n} коэффициентов: {comp[n]} (T1/S/S_CARD.md)" if n in comp else f"нет источника: состав {n} коэффициентов (искали: T1/S/S_CARD.md)"
+    if v["model"] == "HAR-C":
+        ntk = len(src.literal(src.GL / "common/data.py", "TICKERS"))
+        line = next((x for x in SPEC_HARC.read_text(encoding="utf-8").splitlines() if "общие наклоны" in x), "")
+        return (f"{n} коэффициентов: общие наклоны + свободный член каждой из {ntk} бумаг; наклонов {n - ntk} (вывод из n_inputs); МНК, het=fe (T1/C3B/SPEC_HARC.md, строка «Оценка»)"
+                if line and n else "нет источника: состав HAR-C (искали: T1/C3B/SPEC_HARC.md)")
+    return ""
+
+
 def t25_models(fx: dict, slo: list, ntot: int) -> list:
     rows = []
+    comp = harj_composition()
     nn_orig = {lab: v for lab, v in src.ishodnye("Таблица 2.7")}["строка 14: Число признаков"]
     o = {"HAR-J": HARJ_ORIG, "XGBoost": ntot, "LightGBM": ntot, "LSTM": int(nn_orig["LSTM"]), "GRU": int(nn_orig["GRU"])}
     for h in src.HORIZONS:
@@ -63,7 +87,8 @@ def t25_models(fx: dict, slo: list, ntot: int) -> list:
             ex = next((x for x in vs if x["model"] == v["model"] and x["role"] == "exact" and x["series_id"] != v["series_id"]), None)
             rows.append({"h": h, "model": v["model"], "series_id": v["series_id"], "role": v["role"], "recommended": "да" if v["recommended"] else "нет",
                          "features_orig": o.get(v["model"], ""), "features_fact": int(v["n_inputs"]) if v["n_inputs"] is not None else "",
-                         "reason": _reason(v, ex if ex and ex["role"] == "exact" else None, o.get(v["model"])), "source": src.rel(src.FIX[h])})
+                         "reason": _reason(v, ex if ex and ex["role"] == "exact" else None, o.get(v["model"])), "source": src.rel(src.FIX[h]),
+                         "composition": _composition(v, comp)})
     for r in slo:
         if r["model"] in ("LSTM", "GRU", "GJR-GARCH"):
             rows.append({"h": int(r["h"]), "model": r["model"], "series_id": r["version"], "role": r["role"], "recommended": "нет",
@@ -73,18 +98,29 @@ def t25_models(fx: dict, slo: list, ntot: int) -> list:
     return rows
 
 
-def t26(cols: list) -> list:
+def _own_or_ext(c: str, k: str, own_check: dict, pit: dict) -> tuple:
+    """(формула, источник, сверка с данными, М0: было, М0: стало, доля строк) одного признака."""
+    if k == "own":
+        form, where = t_own.OWN[c]
+        return form, f"moex_volatility/src/data/{where}", own_check.get(c, t_own.NO_BARS), "", "", ""
+    form, source = SUFFIX.get(c.rsplit("_", 1)[-1], ("значение ряда (сырой столбец)", EXT))
+    if k == "idx" and c.startswith(("rv_", "close_")):
+        form, source = ("RV индекса (annualized) / цена закрытия индекса", EXT)
+    p = pit.get(c, {})
+    return form, source, "", p.get("было", "нет источника: признака нет в m0/pit_changes.csv"), p.get("стало", ""), p.get("доля_строк_изменено", "")
+
+
+def t26(cols: list, own_check: dict | None = None) -> list:
     g = src.groups(cols)
     blk = {c: k for k in ("idx", "glob", "macro", "own") for c in g[k]}
     s = _sets(cols)
+    pit, own_check = t_m0.pit(), own_check or {}
     rows = []
     for i, c in enumerate(cols, 1):
         k = blk[c]
-        suf = c.rsplit("_", 1)[-1] if k != "own" else ""
-        form, source = SUFFIX.get(suf, ("значение ряда (сырой столбец)", EXT)) if k != "own" else (OWN_KNOWN.get(c, "не воспроизведено листом"), OWN_SRC)
-        if k == "idx" and c.startswith(("rv_", "close_")):
-            form, source = ("RV индекса (annualized) / цена закрытия индекса", EXT)
-        rows.append({"n": i, "feature": c, "block": BLOCK[k], "formula": form, "source": source,
+        form, source, chk, was, now, share = _own_or_ext(c, k, own_check, pit)
+        rows.append({"n": i, "feature": c, "block": BLOCK[k], "formula": form, "source": source, "check_on_data": chk,
+                     "m0_was": was, "m0_now_pit": now, "m0_changed_share_rows": share,
                      "in_boosters_full": "да", "in_lgb_U5_own23": "да" if c in s["own23"] else "нет",
                      "in_xgb_simple_harj_d0": "да" if c in s["harj_d0"] else "нет", "in_lstm_gru_21": "да" if c in s["nn21"] else "нет"})
     return rows

@@ -14,6 +14,7 @@ LGB_BASE = {"T3-FULL": "T3/T3-FULL.h{h}", "T3c5.U5": "T3/T3c5.U5.full.h{h}", "T3
             "T3c3.F3": "T3/T3c3.NOES.full.h{h}", "US.L4": "U/Us.L4.h{h}"}  # F2f = геом. среднее зёрен RG4f, F3 = NOES (T3/C5, T3/C3 карточки)
 XGB_KEYS = ("max_depth", "learning_rate", "min_child_weight", "subsample", "colsample_bytree", "reg_alpha", "reg_lambda",
             "n_estimators", "early_stopping_rounds")
+LOSS_KEYS = ("objective", "eval_metric")  # заданы ли явно в параметрах XGBoost (иначе — умолчание reg:squarederror / rmse)
 HP_KEYS = ("num_leaves", "min_child_samples", "learning_rate", "subsample", "colsample_bytree", "reg_alpha", "reg_lambda")
 
 
@@ -53,10 +54,13 @@ def xgb_hp(v: dict, h: int, slo: list) -> dict:
         j = json.loads(pj.read_text())
         out["hp_kind"], out["hp_src"] = "json диссертации", src.rel(pj)
         out["hp"] = {k: j[k] for k in XGB_KEYS if k in j}
+        out["explicit_loss_keys"] = [k for k in LOSS_KEYS if k in j]
     else:
         p = src.GL / "t2/spec.py"
+        h0 = src.literal(p, "H0")
         out["hp_kind"], out["hp_src"] = "H0 (t2/spec.py)", src.rel(p)
-        out["hp"] = {**src.literal(p, "H0"), "n_estimators": 1000 if sp["trees"] == "es1000" else None}
+        out["hp"] = {**h0, "n_estimators": 1000 if sp["trees"] == "es1000" else None}
+        out["explicit_loss_keys"] = [k for k in LOSS_KEYS if k in h0]
     r = [x for x in slo if x["h"] == str(h) and x["model"] == "XGBoost" and x["version"] == v["series_id"] and x["role"] == v["role"]]
     out["trees"] = {k: r[0][f"trees_{k}"] for k in ("mean", "min", "max")} if r else {}
     return out
@@ -77,8 +81,11 @@ def lgb_hp(v: dict, h: int) -> dict:
         by = {"2022": {k: v for k, v in json.loads(pj.read_text()).items() if k in HP_KEYS}}
         note = f"hp пусты в метаданных ряда ⇒ json диссертации {src.rel(pj)} (t3/core.py:43)"
         out["hp_src"] = src.rel(pj)
+    lj = src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json"  # база параметров t3/core.py:load_params: есть ли в ней явные objective / metric
+    out["loss_json"] = src.rel(lj)
+    out["explicit_loss_keys"] = [k for k in (*LOSS_KEYS, "metric") if k in json.loads(lj.read_text())]
     trees = [s["n_trees"] for s in d["steps"] if str(s["year"]) in YEARS_OK and s.get("n_trees") is not None]
-    out.update(meta=src.rel(p), hp_kind=note, hp_by_year=by, lightgbm=d.get("lightgbm"),
+    out.update(meta=src.rel(p), hp_kind=note, hp_by_year=by, lightgbm=d.get("lightgbm"), kind=d.get("kind"), ntrees=sp.get("ntrees"),
                spec={k: sp.get(k) for k in ("boost", "feat", "split", "esy", "metric")},
                n_features=d.get("n_features") or len(d.get("features") or []),
                trees={"mean": sum(trees) / len(trees), "min": min(trees), "max": max(trees)} if trees else {})

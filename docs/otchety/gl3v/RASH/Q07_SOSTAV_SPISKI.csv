@@ -1,0 +1,17 @@
+источник,бумаг,лишние против архива,нет против архива
+"ключи FIX (T4C4K, 39 488)",17,,
+печатный ряд WF har h5,17,,
+печатный ряд WF xgboost h5,17,,
+печатный ряд WF lightgbm h5,17,,
+печатный ряд WF hybrid_adaptive h5,17,,
+ряд M7 M7-GJRZ-full_h1,17,,
+ряд M7 M7-NN3-LSTM-full_h1,17,,
+код common/data.py TICKERS,17,,
+блок Ж-314 п. 6.1 («табл. 2.1»),17,,
+блок Ж-314 п. 6.2 (слайд 24),17,GAZP GMKN ROSN,IRAO LSRG OGKB
+"docx правки_5, табл. 2.1",17,CHMF GAZP GMKN NLMK PLZL ROSN SNGS,AFLT HYDR LSRG MTLR OGKB PHOR RTKM
+презентация v5,17,,
+презентация v6,17,,
+"презентация v8, слайд 6",17,CHMF GAZP GMKN NLMK PLZL ROSN SNGS,AFLT HYDR LSRG MTLR OGKB PHOR RTKM
+"слайд 24 (PRES/SLAJD_24.md, «первоначальное»)",17,GAZP GMKN ROSN,IRAO LSRG OGKB
+код models_v2/gl3v/common/data.py,17,,
