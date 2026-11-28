@@ -1,0 +1,51 @@
+"""FINAL.md — итоговый документ статистики главы 3 (Р4-DMF): таблицы Ж1–Ж6 из тех же строк, что CSV; чисел вписанных в текст нет, всё берётся из строк и снимка входов."""
+from __future__ import annotations
+
+from . import final_hyp as FH
+from . import final_stat as FS
+
+
+def md_table(rows: list, cols: list, heads: list | None = None) -> str:
+    def c(x):
+        return "—" if x is None or x == "" or (isinstance(x, float) and x != x) else (f"{x:.4g}" if isinstance(x, float) else str(x))
+    out = ["| " + " | ".join(heads or cols) + " |", "|" + "---|" * len(cols)]
+    out += ["| " + " | ".join(c(r.get(k)) for k in cols) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def matrix(rows: list, window: str) -> str:
+    """Матрица 6 моделей × 3 горизонта: «Δ % / p Холма» (Δ > 0 — гибрид лучше)."""
+    cell = {(r["model"], r["h"]): r for r in rows if r["window"] == window and r["family"] in ("main", "extended")}
+    lab = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "gjr": "GJR-GARCH", "lstm": "LSTM", "gru": "GRU"}
+    body = []
+    for k, name in lab.items():
+        cs = []
+        for h in (1, 5, 22):
+            r = cell.get((k, h))
+            cs.append("нет ряда" if not r or r["data"] != "да" else f"{r['delta_pct']:.2f} % / p Холма {FH.pfmt(r['p_holm'])}")
+        body.append(f"| {name} | " + " | ".join(cs) + " |")
+    return "| Модель | h1 | h5 | h22 |\n|---|---|---|---|\n" + "\n".join(body)
+
+
+def render(rows: list, zh5: list, h18rows: list, hist: list, meta: dict) -> str:
+    main = [r for r in rows if r["family"] == "main" and r["window"] == "full"]
+    cols1 = ["h", "hyp", "base", "T", "m17_new", "m17_base", "delta_pct", "dm_hln", "p1", "p_holm", "p_boot", "p_boot_holm", "status"]
+    heads1 = ["h", "Гипотеза", "Эталон (59)", "T", "QLIKE гибрида", "QLIKE эталона", "Δ, %", "DM (HLN)", "p", "p Холма", "p бутстрапа", "p бутстр. Холма", "Статус"]
+    sc = max(abs(r["sum_check"]) for r in rows if r.get("data") == "да")
+    parts = [
+        "# FINAL — итоговая статистика главы 3 (лист Р4-DMF, Ж-314, 28.11.2026)",
+        f"Статус: **итоговая сводка по сохранённым рядам, окно full 2017–2025 (основное)**; карточка критериев — `DMF_CARD.md` (объявлена до счёта). Генератор `models_v2/gl3v/stat/final.py` (`--write` / `--check`). "
+        f"Входы: манифесты FIX (коммит заморозки {meta['commit']}), ряд гибрида h1 `T4C4K.full_h1` (sha {meta['sha_t4k']}), N испытаний реестра {meta['n_registry']} (справочно, в p не входит). "
+        "Достижение числовой цели статусов не определяет; техническая проверка реализации не считается независимым статистическим подтверждением.",
+        "Гибрид h = 5, 22 — **резерв** (47): ступени не приняты, цикл 4 считается отдельным листом; для резерва статус гипотез о гибриде — «недостаточно данных», статистика справочно.",
+        "## Сверка\n" + f"Σ D_t − (М17_базы − М17_новой): максимум по {sum(1 for r in rows if r.get('data') == 'да')} парам = {sc:.2e} (допуск 1e-12).",
+        "## Ж1. Девять основных DM-сравнений (full; Холм m = 9)\n" + md_table(sorted(main, key=lambda r: (r["hyp"], r["h"])), cols1, heads1),
+        "## Ж2. Расширенная матрица, full: Δ, % / p Холма (основное семейство m = 9 и расширенное m = 9 — отдельные Холмы)\n" + matrix(rows, "full"),
+        "## Ж3. Доверительные интервалы\nВ таблице Ж5 (столбец «Доверительный интервал») и в `FINAL_ZH3.csv`: 95 % двусторонний процентильный интервал бутстрапа для Δ, % (B = 9999, seed 2811, блок max(22, 2h) сессий).",
+        "## Ж4. Поправки на множественные сравнения\nХолм по семействам и окнам с объявленным m (основное 9, расширенное 9, «новая против первоначальной» 12): `FINAL_ZH4.csv`.",
+        "## Ж5. Проверка всех гипотез\n" + md_table(zh5, FH.COLS5[:10]),
+        "## H1.8. Критерии устойчивости (по трём эталонам; основной — HAR-J)\n" + md_table(
+            h18rows, ["h", "base", "delta_pct", "years_win", "tickers_win", "delta_high", "delta_low", "u0", "u1", "u2", "u3", "verdict"]),
+        "## Ж6. История исследовательского поиска\n" + md_table(hist, ["item", "value", "note"]),
+    ]
+    return "\n\n".join(parts) + "\n"

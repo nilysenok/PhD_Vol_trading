@@ -14,6 +14,9 @@ class NoSeries(Exception):
     """Ряда нет: сообщение — причина."""
 
 
+HYB_CHANNELS = {"f_H", "f_X", "f_L", "f_B0", "f_F", "f_D1r", "f_C1k"}
+
+
 def sha(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -28,9 +31,16 @@ def read_frames(path: Path) -> list:
     if not p.exists():
         raise NoSeries(f"нет файла {rel(p) if p.is_absolute() and spec.ROOT in p.parents else p}")
     d = pd.read_parquet(p, filters=[("date", "<=", pd.Timestamp(f"{spec.LAST}-12-31"))])
-    rv = next(c for c in ("rv", "y", "rv_actual") if c in d.columns)
+    rv = next((c for c in ("rv", "y", "rv_actual") if c in d.columns), None)
     seeds = [c for c in d.columns if c.startswith("f_s") and c[3:].isdigit()]
-    fcols = sorted(seeds) if seeds else [next(c for c in ("f", "F", "rv_pred") if c in d.columns)]
+    if seeds:
+        fcols = sorted(seeds)
+    elif HYB_CHANNELS <= set(d.columns):
+        fcols = ["f_F"]  # ряд гибрида T4C4K: каналы f_H, f_X, f_L, f_B0, f_F, f_D1r, f_C1k; прогноз гибрида — f_F
+    else:
+        fcols = [c for c in ("f", "F", "rv_pred") if c in d.columns][:1]
+    if rv is None or not fcols:
+        raise NoSeries(f"неизвестная схема ряда {p.name}: нет столбца цели или столбца прогноза (столбцы: {', '.join(map(str, d.columns))})")
     out = []
     for c in fcols:
         x = d.rename(columns={rv: "rv_", c: "f_"})[["date", "ticker", "rv_", "f_"]].rename(columns={"rv_": "rv", "f_": "f"}).copy()

@@ -45,7 +45,7 @@ def v_blocks(res: dict) -> list:
         for h in spec.HS:
             q, g = res[h]["rows"].get(m, {}).get("qlike_m17"), spec.TARGETS[(m, h)]
             rows.append([m, h, _f(g, 3), _f(q), "—" if q is None else ("достигнута" if q <= g else "не достигнута"),
-                         "резерв/ждёт: в достижения не входит (47)" if m == "Гибрид" else ""])
+                         ("h1: D1 над B0 (Р4-T4C4a)" if h == 1 else "резерв (47): в достижения не входит") if m == "Гибрид" else ""])
     o += ["**В11** — достижение целей (М17 full, рекомендованные версии, общие ключи):", ""] + _md(["модель", "h", "цель", "М17", "итог", "примечание"], rows)
     rows = []
     for h in spec.HS:

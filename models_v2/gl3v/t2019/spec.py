@@ -21,19 +21,23 @@ ORDER = ("Гибрид", "LightGBM", "XGBoost", "HAR-J", "HAR-C", "LSTM", "GRU",
 TEAM, CYCLE = "T2019", "T2019"
 
 
-def fix_manifest(h: int, fix_dir: Path = FIX_DIR) -> dict:
-    return json.loads((Path(fix_dir) / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+REF_DIR, REF_SUFFIX = "arhiv", "_c16f76d8"  # манифесты до переиздания по (59), (61) (FIX_R4B): справочные строки
+SNAP_NAME = "T2019_FIX_SNAP.json"  # снимок единиц и sha манифестов; `--check` читает его, а не живой FIX
+
+
+def fix_manifest(h: int, fix_dir: Path = FIX_DIR, suffix: str = "") -> dict:
+    return json.loads((Path(fix_dir) / f"FIX_h{h}{suffix}.json").read_text(encoding="utf-8"))
 
 
 def _tag(exact: bool, rec: bool) -> str:
     return "both" if exact and rec else ("exact" if exact else "rec")
 
 
-def fix_versions(h: int, fix_dir: Path = FIX_DIR) -> list:
+def fix_versions(h: int, fix_dir: Path = FIX_DIR, suffix: str = "") -> list:
     """Версии h: роль `exact` и `recommended`; один и тот же ряд (файлы + КЛ) — одна запись с тегом both.
     Запись: id, model, tag, kl, series_id, series (список путей манифеста), n_inputs, m17_full (число манифеста)."""
     got: dict = {}
-    for v in fix_manifest(h, fix_dir)["versions"]:
+    for v in fix_manifest(h, fix_dir, suffix)["versions"]:
         if v["model"] not in CODE or not (v["role"] == "exact" or v.get("recommended")):
             continue
         key = (v["model"], tuple(v["series"]), v["kl"])
@@ -56,6 +60,51 @@ def all_units(fix_dir: Path = FIX_DIR) -> list:
         units += [{"id": f"T2019.{code}", "model": name, "tag": "m7", "h": h, "src": "m7", "key": key, "kl": "KL0",
                    "series_id": f"M7-{code}", "series": [], "n_inputs": None, "m17_full": None} for h in HS]
     return units
+
+
+def ref_units(fix_dir: Path = FIX_DIR) -> list:
+    """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+    Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+    arh = Path(fix_dir) / REF_DIR
+    if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+        return []
+    cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+    ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+    out = []
+    for h in HS:
+        for v in fix_versions(h, arh, REF_SUFFIX):
+            if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                continue
+            if (v["id"], h) in ids:
+                raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+            out.append({**v, "tag": "ref", "was": v["tag"], "src": "fix"})
+    return out
+
+
+def units_all(fix_dir: Path = FIX_DIR) -> list:
+    """Единицы `--write`: текущие версии FIX, три ряда M7 и справочные прежние."""
+    return all_units(fix_dir) + ref_units(fix_dir)
+
+
+def snapshot(units: list, fix_dir: Path = FIX_DIR) -> dict:
+    """Снимок входов `--write`: sha манифестов FIX, список единиц, sha списка (защита от ручной правки)."""
+    man = {str(h): _sha(Path(fix_dir, f"FIX_h{h}.json").read_bytes()) for h in HS}
+    return {"manifests_sha256": man, "units": units, "units_sha256": _sha(json.dumps(units, sort_keys=True).encode())}
+
+
+def save_snapshot(doc: Path, units: list, fix_dir: Path = FIX_DIR) -> None:
+    (Path(doc) / SNAP_NAME).write_text(json.dumps(snapshot(units, fix_dir), ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def load_snapshot(doc: Path) -> list | None:
+    """Единицы из снимка; нет файла — None; sha списка не сошёлся — ValueError."""
+    p = Path(doc) / SNAP_NAME
+    if not p.exists():
+        return None
+    s = json.loads(p.read_text(encoding="utf-8"))
+    if _sha(json.dumps(s["units"], sort_keys=True).encode()) != s["units_sha256"]:
+        raise ValueError(f"{SNAP_NAME}: sha списка единиц не сошёлся (снимок правили руками)")
+    return s["units"]
 
 
 def _sha(*parts: bytes) -> str:

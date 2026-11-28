@@ -42,4 +42,37 @@ CHECK: `git status --short` по своим путям; sha `REESTR.csv` до и
 EXPECT: новых файлов вне владения нет; тесты не пишут в боевой реестр.
 EVIDENCE: untracked только `models_v2/gl3v/t2019/`, `tests/test_gl3v_t2019_*.py`, `docs/otchety/gl3v/TAB/T2019/` (+ `data/regen/gl3v/T2019/`, вне git); сторож зелёный. Реестр: 24 строки `reg` (регистрация листа, не тестов). ЗАКРЫТ.
 
-Закрыто 8 из 8.
+Закрыто 8 из 8 (лист Р4-T2019).
+
+---
+
+# GATES — лист Р4-T2019b (тест 2019 по снимку FIX; 28.11.2026, волна 4e)
+
+Расследование (до правки): `--check` красный, потому что `run.check` вызывает `spec.all_units()`, а он читает живые `FIX/FIX_h*.json`. После переиздания FIX (Р4-NI2, толкования (59), (61)) роли слились: у LightGBM h5, XGBoost h5, XGBoost h22 простая версия стала «точной = рекомендованной» (`.both`), а пар `T2019.LGB.both` h5, `T2019.XGB.both` h5/h22 в реестре не было — только прежние `.exact`/`.rec`. Закрытый этап зависит от живого входа (класс № 178/222 (б)). Новые версии рядами побитно равны прежним `.rec` (те же файлы и КЛ); прежние `.exact` (исходная полная T3-FULL / T2-FULL, КЛ4/КЛ0) — теперь «справочно».
+
+## H1. Расследование — тест xfail strict до правки
+CHECK: `python3 -W ignore -m pytest -q tests/test_gl3v_t2019_snap.py -k republish`
+EXPECT: до правки `xfailed` (check по живому FIX после переиздания отказывает «не зарегистрировано»); после правки метка снята, passed.
+EVIDENCE: до правки «1 xfailed in 2.59s» (strict, raises=SystemExit); после правки метка снята, `test_republish_check_independent_of_live_fix` passed. ЗАКРЫТ.
+
+## H2. Снимок FIX с sha при `--write`, `--check` по снимку
+CHECK: `python3 -W ignore -m pytest -q tests/test_gl3v_t2019_snap.py`
+EXPECT: passed; `check` не читает живые манифесты (мутант: вызов `spec.all_units` в check ловится), без снимка — отказ, подмена версии в снимке ловится (sha), check ничего не пишет.
+EVIDENCE: `pytest tests/test_gl3v_t2019_snap.py` — 9 passed (в сумме 36 passed с calc/render/bound). Мутанты: `test_check_never_touches_live_manifests`, `test_no_snapshot_and_tampered_snapshot_refuse`, `test_snapshot_unit_with_substituted_number_is_caught`, `test_check_writes_nothing`. ЗАКРЫТ.
+
+## H3. Новые роли (59): регистрация до счёта, счёт, `--write`; прежние строки — справочно
+CHECK: `--register` (3 новые пары); `zapusk start --task T2019b-write … -- python3 -W ignore -m models_v2.gl3v.t2019 --write`; в `T2019.csv` строки `tag=ref` для прежних `.exact`
+EXPECT: «зарегистрировано новых пар: 3»; регистрация раньше записи в `ZAPUSKI.csv`; ряды новых ролей = прежних `.rec` побитно.
+EVIDENCE: «зарегистрировано новых пар: 3» (REESTR.csv строки 2573–2575, 13:08:2x); запуск `T2019b-write` в `ZAPUSKI.csv`: ok, rc 0, 13:08:28–13:08:31 (позже регистрации). `test_new_roles_registered_before_compute_and_old_rows_kept_as_reference` и `test_new_roles_series_equal_old_rec_bitwise` passed. Новые числа (пул = М17): LightGBM h5 `.both` 0,3961; XGBoost h5 0,4194; XGBoost h22 0,4659 (равны прежним `.rec`); справочно: LightGBM h5 0,3685, XGBoost h5 0,3644, XGBoost h22 0,4662. ЗАКРЫТ.
+
+## H4. `t2019 --check` rc 0
+CHECK: `python3 -W ignore -m models_v2.gl3v.t2019 --check`
+EXPECT: «ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ», rc 0.
+EVIDENCE: «T2019 --check: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ», rc 0 (28.11, 13:1x). ЗАКРЫТ.
+
+## H5. Чистота: тесты не пишут в боевой реестр; файлы ≤ 200 строк
+CHECK: autouse-сторож sha `REESTR.csv` в `test_gl3v_t2019_snap.py`; `wc -l models_v2/gl3v/t2019/*.py`
+EXPECT: сторож зелёный; максимум ≤ 200.
+EVIDENCE: сторож зелёный (53 passed по `t2019_*` и `us_*`); максимум 131 строка (`calc.py`). ЗАКРЫТ. Оговорка: `code_sha` трёх новых регистраций относится к коду после правки; прежние 24 строки — к коду до неё.
+
+Закрыто 5 из 5 (лист Р4-T2019b, часть T2019).

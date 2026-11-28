@@ -36,9 +36,9 @@ def require_registered(units: list, path: Path) -> None:
         raise SystemExit(f"не зарегистрировано до счёта: {miss[:3]}… ({len(miss)}); сначала --register")
 
 
-def compute(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> tuple:
-    """(строки CSV, кадры по единицам). Отказывает до расчёта, если пара не зарегистрирована."""
-    units = spec.all_units(fix_dir)
+def compute(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR, units: list | None = None) -> tuple:
+    """(строки CSV, кадры по единицам). Отказывает до расчёта, если пара не зарегистрирована. `units` — из снимка; по умолчанию текущие версии FIX."""
+    units = spec.all_units(fix_dir) if units is None else units
     require_registered(units, path)
     rows, frames = [], {}
     for u in units:
@@ -76,23 +76,32 @@ def series_2019(frames: list) -> pd.DataFrame:
     return base
 
 
-def outputs(path: Path, fix_dir: Path, doc: Path) -> tuple:
-    rows, frames = compute(path, fix_dir)
+def outputs(path: Path, fix_dir: Path, doc: Path, units: list | None = None) -> tuple:
+    rows, frames = compute(path, fix_dir, units)
     return render.to_csv(rows), render.to_md(rows, bound.boundary_table(), read_rerun(doc)), frames
 
 
 def write(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> None:
-    csv_text, md_text, frames = outputs(path, fix_dir, doc)  # всё посчитано до первой записи
+    """Единицы — из живого FIX (+ справочные прежние); все пары должны быть зарегистрированы. Вместе с таблицей пишется снимок единиц и sha манифестов."""
+    units = spec.units_all(fix_dir)
+    csv_text, md_text, frames = outputs(path, fix_dir, doc, units)  # всё посчитано до первой записи
     Path(data_dir).mkdir(parents=True, exist_ok=True)
     for (id_, h), fr in frames.items():
         series_2019(fr).to_parquet(Path(data_dir) / f"{id_}_h{h}.parquet", index=False)
     (Path(doc) / "T2019.csv").write_text(csv_text, encoding="utf-8")
     (Path(doc) / "T2019.md").write_text(md_text, encoding="utf-8")
+    spec.save_snapshot(doc, units, fix_dir)
 
 
 def check(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> list:
-    """Замечания (пусто — всё сходится). Ничего не пишет."""
-    csv_text, md_text, frames = outputs(path, fix_dir, doc)
+    """Замечания (пусто — всё сходится). Ничего не пишет. Единицы — из снимка `--write`; живой FIX (`fix_dir`) не читается."""
+    try:
+        units = spec.load_snapshot(doc)
+    except ValueError as e:
+        return [str(e)]
+    if units is None:
+        return [f"{spec.SNAP_NAME}: нет снимка единиц (сначала --write)"]
+    csv_text, md_text, frames = outputs(path, fix_dir, doc, units)
     bad = [f"{n}: файл не совпал с пересборкой" for n, t in (("T2019.csv", csv_text), ("T2019.md", md_text))
            if not (Path(doc) / n).exists() or (Path(doc) / n).read_text(encoding="utf-8") != t]
     for (id_, h), fr in frames.items():

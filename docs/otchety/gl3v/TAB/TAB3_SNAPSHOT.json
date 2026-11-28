@@ -397,9 +397,11 @@
   }
  },
  "hyb_h1": {
-  "files": [],
-  "status": "ждёт",
-  "why": "нет файла docs/otchety/gl3v/T4/C4/H1_FIX_KEYS.md (лист Р4-T4C4a)"
+  "files": [
+   "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
+  ],
+  "md": "docs/otchety/gl3v/T4/C4/H1_FIX_KEYS.md",
+  "status": "готов"
  },
  "inputs": {
   "data/regen/gl3v/KAL/KAL.HARC.KL1.full.h5.parquet": "095667fc930eb5646819fbb8dc1dcd8c41d1ac7ae8d90b6ade5a76e66fefdb3f",
@@ -433,6 +435,7 @@
   "data/regen/gl3v/T3/T3-FULL.h1.s44.parquet": "1c9584029a2b4683becef091bcd548db38c3a1a185adc0bb35ccf0776d238211",
   "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
   "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet": "529ac003203da207c68e02ca8aba32a1c7d3d2a8d5fb1a87ba1d5097edc38f30",
+  "data/regen/gl3v/T4/T4C4K.full_h1.parquet": "5fa3074d9d4d6871f1abc04a1eb9685b4e78400055fe22ae5034b6ec0136e5fe",
   "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
   "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
   "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet": "312778f5df5908bda63c1c1de3f90c45881758f3897ffaae34a0a3e6749aea20",
@@ -442,7 +445,8 @@
   "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50",
   "docs/otchety/gl3v/STAT/DM_TEKUSHCHIE.csv": "a7f854a4c70d093d7e35baed5e6a56867d65085e4c4247c326e5fe46ea64a188",
   "docs/otchety/gl3v/STAT/NI_FIX.csv": "0fa0539919738267e399d6b7388f02238058a35464d41f1af01c1a2a360aedf5",
-  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "35311261c281627b7bedbb77e9d8234d8e100ef969ac0e205e9f6b7bc952e62d",
+  "docs/otchety/gl3v/T4/C4/H1_FIX_KEYS.md": "e9eda58670e4d557367bce9e28c77f94e06966ada10abe99b90a8820d076bde7",
+  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "25d2b96bffcaaf080e3f1e4a79c502eab7840d2522572a9259e16936b1d86ccf",
   "docs/otchety/gl3v/TAB/TAB_CELLS.csv": "5d9e8d4050fa70cd510b47c38ca447a11beb0f1169f2024b079d1e0f8c0b9111",
   "docs/otchety/gl3v/audit/A1_dm_recompute.csv": "c26dacec587d48d938dcf5767ef3bf64ea130af1baea1e1b15937b8b4c395562",
   "docs/otchety/gl3v/audit/A1_rmse_mae_recompute.csv": "dab8301c102872eafa8f06f6a5c2e6184102fb81c4762cde5f85b3fe724325af"

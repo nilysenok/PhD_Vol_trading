@@ -94,7 +94,7 @@ def t38(inp: Inputs, res, snap) -> list:
                 if key != "qlike_m17" and a1:
                     rep, src, st = a1["rmse_e4" if key == "rmse_e4" else "mae_e4"], "audit/A1_rmse_mae_recompute.csv", "пересчёт A1 (пул строк, 39 488 ключей)"
                 fin = res[h]["rows"][m][key] if m in res[h]["rows"] else None
-                note = "гибрид h1: ждёт Р4-T4C4a" if (m == "Гибрид" and h == 1) else (f"гибрид: {res[h]['meta'][m]['label']}" if m == "Гибрид" else "")
+                note = "гибрид h1: D1 над B0 на ключах FIX_h1 (лист Р4-T4C4a); печать — прежний гибрид V1" if (m == "Гибрид" and h == 1) else (f"гибрид: {res[h]['meta'][m]['label']}" if m == "Гибрид" else "")
                 out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
                               len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"))
     return out

@@ -8,10 +8,13 @@ from . import spec
 
 FIELDS = ["model", "version", "tag", "h", "id", "kl", "series_id", "n_inputs", "seeds", "n", "n_tickers", "qlike_pool", "qlike_m17",
           "diss_t35", "diff_pool_vs_diss", "printed_pool", "printed_m17", "note"]
-VERSION = {"exact": "точная", "rec": "рекомендованная", "both": "точная = рекомендованная", "m7": "M7, КЛ0"}
+VERSION = {"exact": "точная", "rec": "рекомендованная", "both": "точная = рекомендованная", "m7": "M7, КЛ0",
+           "ref": "справочно: прежняя точная (исходная полная, до (59))"}
+REF_NOTE = "справочно: роль «точная» до (59), теперь не наиболее точная; в выборе не участвует"
 HEAD = ("# Тест 2019: шесть моделей × три горизонта, исторические числа рядом (лист Р4-T2019)\n\n"
         "> **Тест 2019 — не вне выборки отбора** (толкование (58)): версии моделей выбирались на dev 2017–2021, а он включает 2019. "
-        "Здесь параметры не подбирались: версии заданы манифестами `FIX/FIX_h*.json`, оценка — только строки 2019. "
+        "Здесь параметры не подбирались: версии заданы манифестами `FIX/FIX_h*.json` (снимок на момент записи — `T2019_FIX_SNAP.json`, `--check` читает его), "
+        "оценка — только строки 2019. «Справочно» — прежние версии роли «точная» до переиздания FIX по (59): исходные полные, не наиболее точные. "
         "Ряды теста 2019 считаются отдельно от М17 full (толкование (46)) и в выборе моделей не участвуют; «исходная» и «М17» — две агрегации, "
         "не смешиваются. Статус: «после аудита, разработка, тест 2019». Полная спецификация — `T2019_SPEC.md`.\n\n")
 
@@ -26,11 +29,12 @@ def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
                     "n_inputs": r["n_inputs"], "seeds": r["seeds"], "n": r["n"], "n_tickers": r["n_tickers"],
                     "qlike_pool": f"{r['pool']:.4f}", "qlike_m17": f"{r['m17']:.4f}", "diss_t35": d,
                     "diff_pool_vs_diss": None if d is None else f"{r['pool'] - d:+.4f}",
-                    "printed_pool": None if p is None else f"{p['pool']:.4f}", "printed_m17": None if p is None else f"{p['m17']:.4f}", "note": ""})
+                    "printed_pool": None if p is None else f"{p['pool']:.4f}", "printed_m17": None if p is None else f"{p['m17']:.4f}",
+                    "note": REF_NOTE if r["tag"] == "ref" else ""})
     for h in spec.HS:
         out.append({"model": "Гибрид", "version": "будет после цикла 4", "tag": "later", "h": h, "id": "", "diss_t35": hist.get(("Гибрид", h)),
                     "note": "ряд гибрида теста 2019 считается после цикла 4 (Р4-T4C4)"})
-    tags = ("exact", "rec", "both", "m7", "later")
+    tags = ("exact", "rec", "both", "ref", "m7", "later")
     key = lambda r: (spec.ORDER.index(r["model"]), tags.index(r["tag"]), r["h"])  # noqa: E731
     return sorted(out, key=key)
 
@@ -71,7 +75,8 @@ def _display(rows: list) -> list:
     """Строки сводных таблиц: (модель, подпись версии, теги). Точная и рекомендованная — отдельные строки, `both` входит в обе."""
     out = []
     for m in dict.fromkeys(r["model"] for r in sorted(rows, key=lambda r: spec.ORDER.index(r["model"]))):
-        tags = {r["tag"] for r in rows if r["model"] == m}
+        all_tags = {r["tag"] for r in rows if r["model"] == m}
+        tags = all_tags - {"ref"}
         if tags == {"later"}:
             out.append((m, "будет после цикла 4", ("later",)))
         elif tags == {"m7"}:
@@ -80,6 +85,8 @@ def _display(rows: list) -> list:
             out.append((m, VERSION["both"], ("both",)))
         else:
             out += [(m, "точная", ("exact", "both")), (m, "рекомендованная", ("rec", "both"))]
+        if "ref" in all_tags:
+            out.append((m, VERSION["ref"], ("ref",)))
     return out
 
 
