@@ -1,15 +1,18 @@
 """Строки текущей матрицы сравнений (Р4-STAT, п. 6): ряды гибрида, рекомендованные версии, расширенные модели; технический прогон модуля, не вывод по H1.
 
-Гибрид на dev — ряд `T4.F.h<h>` (цикл 2); на full — резерв: при непринятых ступенях строка называется «резерв = <модель>» ((47)), в таблицы достижения целей не входит.
-h = 1: ступень D1 принята на dev (C2H1_R1.csv), full не посчитан (ждёт листа Р4-H1) — на full ряда нет.
+Гибрид h = 1 — `f_F` файла `T4C4K.full_h1` (D1 над B0 = L, dev и full; RASH Д-1: прежний `T4.F.h1` цикла 1 ≡ B0 под подписью «D1 принята» убран).
+h = 5, 22 — резерв: при непринятых ступенях строка называется «резерв = <модель>» ((47)), в таблицы достижения целей не входит.
 """
 from __future__ import annotations
+
+import pandas as pd
 
 from ..common.data import ROOT
 from . import res as RES
 from . import series as S
 
-T4 = ROOT / "data/regen/gl3v/T4"
+T4K = ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
+HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX")}  # h5, h22 — резерв из карточки цикла 4
 LGB22 = ROOT / "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"  # full-файл версии T3c3.F3: в FIX_h22.json перечислен только dev-файл
 OVERRIDE = {(22, "T3c3.F3", "KL0"): LGB22}
 
@@ -28,12 +31,18 @@ BASES = (("HAR-J", "HAR-J"), ("XGBoost", "XGBoost"), ("LightGBM", "LightGBM"))
 EXT = (("gjr", "GJR-GARCH (M7-GJRZ)"), ("lstm", "LSTM (M7)"), ("gru", "GRU (M7)"))
 
 
+def read_hybrid_file(path, col: str) -> pd.DataFrame:
+    d = pd.read_parquet(path, filters=[("date", "<=", pd.Timestamp(f"{S.LAST}-12-31"))])
+    out = d.rename(columns={col: "f"})[["date", "ticker", "rv", "f"]].copy()
+    out["date"] = pd.to_datetime(out["date"])
+    return out[out["date"].dt.year.between(2017, S.LAST)].reset_index(drop=True)
+
+
 def hybrid(h: int, window: str) -> tuple:
-    """(кадры гибрида, подпись по (47)); нет ряда — S.NoSeries."""
-    if h == 1:
-        if window == "dev":
-            return [S.read_frame(T4 / "T4.F.h1.parquet")], "T4.F (ступень D1 принята на dev)"
-        raise S.NoSeries("гибрид h = 1 на full не посчитан (бары M10 ≥ 2022, лист Р4-H1)")
+    """(кадры гибрида, подпись по (47)); нет ряда — S.NoSeries. Единственное место определения ряда гибрида (общее с `final_rows`)."""
+    if h in HYBRID_FULL:
+        path, col, sig = HYBRID_FULL[h]
+        return [read_hybrid_file(path, col)], sig
     lab = reserve(h)[2]
     tail = "ступени не приняты; F цикла 4 ≡ B0" if window == "dev" else "ступени не приняты; в таблицы достижения целей не входит"
     return reserve_frames(h, window), f"резерв = {lab} ({tail})"

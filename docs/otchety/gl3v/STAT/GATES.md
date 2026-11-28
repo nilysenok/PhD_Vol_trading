@@ -69,3 +69,15 @@
 | KL-G4 | Ж1: столбцы `base_id`, `base_kl` (версия и КЛ базы), значения равны манифесту | `tests/test_gl3v_stat_kl_cols.py` | passed | закрыто: до правки 11 failed (нет столбцов `base_id`, `base_kl`; `C_ROW1`), после — 11 passed; М17 базы Ж1 full каждой из 9 строк = `m17_full` версии манифеста (допуск 3·10⁻³ — разность ключей пары и своих ключей) |
 | KL-G5 | `stat.*` `--write` (где менялось) и `--check` rc 0; `pytest -q tests/test_gl3v_stat_*.py` — красные только из перечня Р4-TT | команды | rc 0; перечень названных | закрыто: `tekushchie --write`, `final --write` (8 файлов); `--check` tekushchie, final, ni_fix, slozhnost, old_dm — OK rc 0; `pytest tests/test_gl3v_stat_*.py` 152 passed, 2 failed — оба из перечня Р4-TT: `test_gl3v_stat_final_rows.py::test_reserve_signature_h5_h22[22-HAR-J FINAL]`, `test_gl3v_stat_gen.py::test_tekushchie_holm_m_and_status_rules` (стр. 88) |
 | KL-G6 | Файлы ≤ 200 строк, функции ≤ 40 | `tests/test_gl3v_stat_gen.py` | passed | закрыто: тест размеров прошёл в общем прогоне (`series.py` 156, `final.py` 139, `final_rows.py` 123 строки; новые функции ≤ 40) |
+
+# GATES — лист Р5-STATD1 (28.11.2026, волна 5): гибрид h1 в `DM_TEKUSHCHIE`, RASH Д-1
+
+Владение: `models_v2/gl3v/stat/*`, `STAT/*`, тесты `tests/test_gl3v_stat_d1*.py`. Процессов 1. Причина названа в `RASH/RASHOZHDENIYA.md` Д-1 и воспроизведена `RASH/scripts/q03_h1_dev.py`: `tek_rows.hybrid(1, dev)` читает `T4.F.h1.parquet` цикла 1 (≡ B0, М17 dev 0,2809), а `final_rows` — `T4C4K.full_h1.parquet`, `f_F` (D1 над B0 = L, dev 0,2725).
+
+| Гейт | Результат | CHECK | EXPECT | EVIDENCE |
+|---|---|---|---|---|
+| D1-G1 | Тест: М17 ряда гибрида в `tekushchie` = М17 ряда в `final` на тех же ключах, h = 1, 5, 22, dev и full; до правки падает (xfail strict) | `python3 -W ignore -m pytest -q tests/test_gl3v_stat_d1.py` | до правки xfailed на h1 | закрыто: до правки 3 xfailed strict (h1 dev: 0,2809 вместо 0,2725; h1 full: в tekushchie нет ряда) |
+| D1-G2 | Правка: определение гибрида h1 в одном месте (`tek_rows`), `final_rows` берёт его оттуда; xfail сняты | тот же тест | passed | закрыто: 7 passed; ряд определён в `tek_rows` (`HYBRID_FULL`, `read_hybrid_file`), `final_rows.hybrid = tek_rows.hybrid` |
+| D1-G3 | `stat.tekushchie --write`; `--check` у old_dm, ni_fix, slozhnost, tekushchie, final rc 0 | команды | rc 0 | закрыто: `tekushchie --write`; `--check` old_dm, ni_fix, slozhnost, tekushchie, final — OK rc 0 |
+| D1-G4 | `pytest -q tests/test_gl3v_stat_*.py` зелёные; старые тесты, закрепляющие 0,2809, перечислены | `python3 -W ignore -m pytest -q tests/test_gl3v_stat_*.py` | passed | закрыто: 161 passed; старых тестов, закрепляющих 0,2809, нет |
+| D1-G5 | Файлы ≤ 200 строк, функции ≤ 40 | `tests/test_gl3v_stat_gen.py` | passed | закрыто: тест размеров в общем прогоне passed |

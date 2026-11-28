@@ -4,8 +4,6 @@
 """
 from __future__ import annotations
 
-import pandas as pd
-
 from ..common import evalq, m17
 from ..common import m17_series as ms
 from ..common.data import ROOT
@@ -14,9 +12,8 @@ from . import ni_fix, tek_rows
 from . import series as S
 from .core import pair_losses, require_years
 
-T4K = ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
+T4K = tek_rows.T4K  # ряд гибрида определён в `tek_rows` (одно место, RASH Д-1)
 LGB22 = tek_rows.LGB22  # full-файл версии T3c3.F3 (общий с резервом h22, (67))
-HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX")}  # h5, h22 — резерв из карточки цикла 4
 OVERRIDE = tek_rows.OVERRIDE
 BASES = ("HAR-J", "XGBoost", "LightGBM")
 HYP_OF = {"HAR-J": "H1.4", "XGBoost": "H1.5", "LightGBM": "H1.6"}
@@ -29,19 +26,7 @@ def input_files() -> dict:
     return {str(p.relative_to(ROOT)): p for p in (T4K, LGB22, tek_rows.RES.CARD)}
 
 
-def read_hybrid_file(path, col: str) -> pd.DataFrame:
-    d = pd.read_parquet(path, filters=[("date", "<=", pd.Timestamp(f"{S.LAST}-12-31"))])
-    out = d.rename(columns={col: "f"})[["date", "ticker", "rv", "f"]].copy()
-    out["date"] = pd.to_datetime(out["date"])
-    return out[out["date"].dt.year.between(2017, S.LAST)].reset_index(drop=True)
-
-
-def hybrid(h: int, window: str) -> tuple:
-    """(кадры гибрида, подпись): h = 1 — ряд `T4C4K.full_h1`; иначе резерв (47)."""
-    if h in HYBRID_FULL:
-        path, col, sig = HYBRID_FULL[h]
-        return [read_hybrid_file(path, col)], sig
-    return tek_rows.hybrid(h, window)
+hybrid = tek_rows.hybrid  # h = 1 — `T4C4K.full_h1`, иначе резерв (47): одно определение в `tek_rows`
 
 
 def is_reserve(sig: str) -> bool:
