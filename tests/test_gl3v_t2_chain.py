@@ -137,9 +137,14 @@ def test_real_seeds_share_keys_and_targets(h):
 NARUSH = ROOT / "docs/otchety/gl3v/REESTR_NARUSHENIYA.csv"
 
 
-def _known_violations(path=NARUSH) -> set:
+KIND = "res раньше ряда"  # единственный вид нарушения, который ловит детектор `_res_before_series`
+
+
+def _known_violations(path=NARUSH, kind=KIND) -> set:
+    """Тройки (id, h, scope) перечня того вида, к которому применим детектор; строки других видов (класс № 226 (б)) пропускаются.
+    kind=None — без фильтра (только для мутанта «фильтр снят»)."""
     with open(path, encoding="utf-8", newline="") as f:
-        return {(r["id"], r["h"], r["scope"]) for r in csv.DictReader(f)}
+        return {(r["id"], r["h"], r["scope"]) for r in csv.DictReader(f) if kind is None or r["narushenie"] == kind}
 
 
 def _t2_rows():
@@ -174,12 +179,30 @@ def test_known_violations_list_matches_real_violations():
 
 def test_known_violations_list_mutants_caught():
     known = _known_violations()
-    assert known, "перечень пуст"
-    for k in known:  # мутант 1: перечень пропускает id
+    t2_ids = {r["id"] for r in _t2_rows()}
+    mine = {k for k in known if k[0] in t2_ids}  # мутанты применимы только к строкам T2 вида «res раньше ряда»
+    assert mine, "в перечне нет строк T2 вида «res раньше ряда»"
+    for k in mine:  # мутант 1: перечень пропускает id
         with pytest.raises(AssertionError):
             check_listed(known - {k})
     with pytest.raises(AssertionError):  # мутант 2: лишняя строка (ряды есть, нарушения нет)
         check_listed(known | {("T2-X0", "1", "dev")})
+
+
+def test_known_violations_rows_of_other_kind_or_team_are_skipped(tmp_path):
+    """Законные строки перечня другого вида (T1-S2, (90)) или другой команды детектор пропускает и не падает; мутант «фильтр снят» ловится."""
+    head = "id,h,scope,narushenie,dokazatelstvo,list,tolkovanie\n"
+    own = [r for r in csv.DictReader(open(NARUSH, encoding="utf-8", newline="")) if r["narushenie"] == KIND]
+    foreign = [("T1-S2-P1.KL0", "5", "dev", "регистрация тестом в боевой реестр"),  # другая команда и другой вид
+               ("T2-X0", "1", "dev", "регистрация тестом в боевой реестр"),  # команда T2, но другой вид: детектор его не ловит
+               ("T1-S2-X", "5", "dev", KIND)]  # нужный вид, но не команда T2: отсекается по составу рядов T2
+    p = tmp_path / "narush.csv"
+    p.write_text(head + "".join(f'{r["id"]},{r["h"]},{r["scope"]},{r["narushenie"]},"x",x,x\n' for r in own)
+                 + "".join(f'{i},{h},{s},{n},"x",x,x\n' for i, h, s, n in foreign), encoding="utf-8")
+    assert _known_violations(p) == _known_violations() | {("T1-S2-X", "5", "dev")}
+    check_listed(_known_violations(p))  # лишние строки другого вида и команды не роняют проверку
+    with pytest.raises(AssertionError):  # мутант: фильтр по виду снят — строка T2 другого вида становится «лишней»
+        check_listed(_known_violations(p, kind=None))
 
 
 def _check_scope(scope: str) -> None:
