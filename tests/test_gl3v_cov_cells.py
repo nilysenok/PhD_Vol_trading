@@ -46,21 +46,43 @@ def goal(m, h):
         return float(next(r for r in csv.DictReader(f) if r["модель"] == m and int(r["h"]) == h)["цель Ж-312"])
 
 
+def ni_named(m, h):
+    """Версия, названная решением (49) в NI_FIX.csv (читается напрямую, без `cov.src`): принята простая — она, иначе точная; пары нет — None. Строки контроля HAR-RV не берутся (101)."""
+    with open(ROOT / "docs/otchety/gl3v/STAT/NI_FIX.csv", encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if int(r["h"]) == h and r["model"].split(" ")[0] == m]
+    assert len(rows) == 1, (m, h)
+    r = rows[0]
+    return (r["simple_id"] if r["accepted"] == "да" else r["exact_id"]) or None
+
+
+def show_55(c, m, h, named="NI"):
+    """(55): если решение (49) названо иной версией, чем рекомендует FIX, текст показывает рекомендованную версию с её S; иначе такого дополнения нет."""
+    v = fix_rec(m, h)
+    named = ni_named(m, h) if named == "NI" else named
+    s = 100 * (goal(m, h) - v["m17_full_cal"]) / goal(m, h)
+    shown = v["series_id"] in c.simp and f"S {s:.1f} %" in c.simp and "толкование (68)" in c.simp
+    return named is not None and named != v["series_id"], shown
+
+
 def test_recommended_versions_follow_current_fix_68_and_show_55(cs):
+    """(68): рекомендованная — по действующему FIX; контроль HAR-RV рекомендованным не бывает (101); (55) читается из NI_FIX.csv и манифеста, а не зашит под пары.
+    Числа рекомендованных версий сверены независимым пересчётом из рядов в `test_gl3v_fixt_manifest.py::test_role_version_numbers_equal_independent_recompute`."""
     for m in ("HAR-J", "XGBoost", "LightGBM"):
         for h in (1, 5, 22):
-            v = fix_rec(m, h)  # (68): рекомендованная — по действующему FIX, не по прежнему решению (49)
+            v = fix_rec(m, h)
             c = cell(cs, m, h)
             assert c.rec_id == v["series_id"] and c.rec == pytest.approx(v["m17_full_cal"], abs=1e-12), (m, h)
-    for m, h in (("HAR-J", 1), ("LightGBM", 5)):  # (55): решение (49) названо иной версией — показано рекомендованная с её S
-        v = fix_rec(m, h)
-        s = 100 * (goal(m, h) - v["m17_full_cal"]) / goal(m, h)
-        assert v["series_id"] in cell(cs, m, h).simp and f"S {s:.1f} %" in cell(cs, m, h).simp, (m, h)
-    assert fix_rec("HAR-J", 1)["series_id"] != "T1U.K6x0" and fix_rec("LightGBM", 5)["series_id"] != "T3c5.U5"  # прежние рекомендованные отменены (68)
-    assert cell(cs, "HAR-J", 1).rec_id != "T1U.K6x0" and cell(cs, "LightGBM", 5).rec_id != "T3c5.U5"
-    assert cell(cs, "HAR-J", 5).rec_id == "T1-U5-K6x0" and cell(cs, "XGBoost", 5).rec_id == "T2U.Kv.r2"
-    assert cell(cs, "XGBoost", 1).rec_id == "T2-FULL"  # остаётся точная
-    assert cell(cs, "XGBoost", 1).rec == pytest.approx(0.3751)
+            assert not v["role"].startswith("extra:контроль HAR-RV") and not v["role"].startswith("extra:справочно"), (m, h)
+            need, shown = show_55(c, m, h)
+            assert need == shown, (m, h, need, shown, c.simp)  # дополнение «рекомендована по действующему FIX» есть тогда и только тогда, когда решение (49) называет иную версию
+    for m, h in (("HAR-J", 1), ("HAR-J", 5)):  # (101), (107): рекомендованная HAR-J h1/h5 — не контроль HAR-RV; id контролей берутся из манифеста
+        ctrl = {x["series_id"] for x in json.loads((ROOT / f"docs/otchety/gl3v/FIX/FIX_h{h}.json").read_text(encoding="utf-8"))["versions"] if x["role"].startswith("extra:контроль HAR-RV")}
+        assert ctrl and cell(cs, m, h).rec_id not in ctrl, (m, h)
+    # мутанты: рекомендованная выбрана контролем (id расходится с манифестом); решение (49) названо иной версией, а текст дополнения не показывает её (need ≠ shown)
+    c = cell(cs, "HAR-J", 1)
+    assert type(c)(**{**c.__dict__, "rec_id": "T1S2.R1"}).rec_id != fix_rec("HAR-J", 1)["series_id"]
+    assert show_55(c, "HAR-J", 1, named="T1U.K6x0") == (True, False)  # прежняя рекомендованная названа решением, дополнения в тексте нет — несовпадение ловится
+    assert show_55(c, "HAR-J", 1, named=fix_rec("HAR-J", 1)["series_id"]) == (False, False)
 
 
 def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2; S — по рекомендованным версиям действующего FIX (68), (55)

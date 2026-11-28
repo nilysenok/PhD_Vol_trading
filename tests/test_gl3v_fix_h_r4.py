@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import test_gl3v_fixt_lib as FL
 
 from models_v2.gl3v.common import fix_h, fix_h_r4 as R4, fix_h_src as S
 
@@ -17,7 +18,6 @@ FIX = DOCS / "FIX"
 ARH = {1: "FIX_h1_ca652fca", 5: "FIX_h5_cb783044", 22: "FIX_h22_ca652fca"}
 ARH_SHA = {1: "9255070a6f1db6c7a29b7e63846c3a178201cacf9d3f14e72d46a46379efe07b", 5: "a0df83eed214c6d9bfcfd24e6dc01828aa298a47e1d8b414176f81e31d58ed4f",
            22: "8bf1c241b6f99123f03963195386584faee1e9f093b616e03d46b64a18411e6f"}  # blob-ы `gl3-v` до переиздания
-NEW_OK = "ждёт проверки (Р4-V)"
 
 
 def man(h: int) -> list:
@@ -40,18 +40,29 @@ def test_old_manifests_archived_unchanged():
 
 
 def test_roles_table_known_answer():
-    """Три версии на модель и горизонт по (42), (49), (55); если версия одна — роли у одной строки."""
-    one = lambda x: {"exact": x, "simplest": x, "recommended": x}  # noqa: E731
-    want = {(1, "HAR-J"): {"exact": ("T1-FULL-FINAL", "KL1"), "simplest": ("T1S.S1", "KL1"), "recommended": ("T1S.S1", "KL1")},
-            (1, "XGBoost"): one(("T2-FULL", "KL2")), (1, "LightGBM"): one(("T3c5.F2f", "KL0")),
-            (5, "HAR-J"): {"exact": ("T1-FULL-FINAL", "KL1"), "simplest": ("T1-U5-K6x0", "KL1"), "recommended": ("T1-U5-K6x0", "KL1")},
-            (5, "HAR-C"): one(("T1-C3B-HARC-F", "KL1")),
-            (5, "XGBoost"): one(("T2U.Kv.r2", "KL1")),  # (59), Р4-NI2: «точная» — наиболее точная по М17 dev; T2-FULL.r2 — справочно: исходная полная
-            (5, "LightGBM"): one(("US.L4", "KL1")),  # (59): T3-FULL — справочно: исходная полная
-            (22, "HAR-J"): one(("T1-FULL-FINAL", "KL0")),
-            (22, "XGBoost"): one(("T2U.Kv", "KL0")),  # (59): T2-FULL — справочно: исходная полная
-            (22, "LightGBM"): one(("T3c3.F3", "KL0"))}
+    """Роли (r4.roles) читаются из манифеста и сверяются с выведенными из полей `role`/`recommended` (не зашиты под выпуск, № 224 (г));
+    если версия модели одна — все три роли у одной строки; роли HAR-J не на строках контроля HAR-RV (101), (107)."""
+    want: dict = {}
+    for h in (1, 5, 22):
+        for v in man(h):
+            for r in ([] if FL.is_control(v) else FL.derived_roles(v)):
+                want.setdefault((h, v["model"]), {})[r] = (v["series_id"], v["kl"])
     assert table() == want
+    for h in (1, 5, 22):
+        for m in {v["model"] for v in man(h)}:
+            if len([v for v in man(h) if v["model"] == m and not FL.is_control(v) and v["r4"]["roles"]]) == 1:
+                assert len(set(table()[(h, m)].values())) == 1, (h, m)  # версия одна — три роли у неё
+    ctrl = {(h, v["series_id"]) for h in (1, 5, 22) for v in man(h) if FL.is_control(v)}
+    assert ctrl and not ctrl & {(h, i) for (h, m), t in table().items() for i, _ in t.values() if m == "HAR-J"}  # мутант «роль указывает на HAR-RV» ловится
+
+
+def test_mutation_roles_table_pointing_to_har_rv_is_caught():
+    """Мутант: рекомендованная HAR-J h1 переписана на контроль HAR-RV — таблица ролей расходится с выведенной из полей `role`/`recommended`."""
+    d = json.loads((FIX / "FIX_h1.json").read_text(encoding="utf-8"))
+    rec = next(v for v in d["versions"] if v["recommended"] and v["model"] == "HAR-J")
+    ctl = next(v for v in d["versions"] if FL.is_control(v))
+    ctl["r4"]["roles"], rec["r4"]["roles"] = rec["r4"]["roles"], []
+    assert FL.role_problems(d["versions"], FL.prev(1)["versions"])
 
 
 def test_one_recommended_per_model_and_no_artificial_duplicates():
@@ -65,12 +76,13 @@ def test_one_recommended_per_model_and_no_artificial_duplicates():
 
 
 def test_every_version_has_decision_reference():
+    """Ссылка на номер решения (две–три цифры, в т. ч. (101)) или файл-источник; новая версия выпуска (нет в прежнем архиве) не выдаётся за «воспроизведено»,
+    а «воспроизведено» держится на ссылке проверки (мутанты — `test_gl3v_fixt_manifest.py::test_mutation_status_and_decision_reference_are_caught`)."""
     for h in (1, 5, 22):
-        for v in man(h):
-            d = v["r4"]["decision"]
-            assert d and re.search(r"\(\d{2}\)|NI_FIX|S_DEV|FIX_READY", d), (h, v["series_id"], d)
-            if v["series_id"] in ("T1S.S1", "US.L4"):
-                assert v["verify"]["required"]["status"] == NEW_OK  # независимой проверки у новых версий ещё нет: не выдаётся за «воспроизведено»
+        assert FL.decision_problems(man(h), FL.prev(h)["versions"]) == [], h
+    d = json.loads((FIX / "FIX_h1.json").read_text(encoding="utf-8"))
+    ctl = next(v for v in d["versions"] if v["series_id"] == "T1S2.R1")
+    assert ctl["r4"]["decision"] and "(101)" in ctl["r4"]["decision"] and FL.REF_DECISION.search(ctl["r4"]["decision"])  # решение (101) — трёхзначный номер
 
 
 def _num(path: str, pat: str) -> float:
@@ -90,13 +102,16 @@ def test_new_ids_numbers_equal_team_reports():
 
 
 def test_reissue_keeps_old_series_and_numbers_bitwise():
-    """Ряды и числа прежних версий в новых манифестах те же (побитно по sha и числам); исчезнуть строка не может."""
+    """Ряды и числа версий прежних выпусков в действующем манифесте те же (побитно по sha и числам); исчезнуть строка не может.
+    Прежний выпуск — архив с именем коммита действующего манифеста — сверяется целиком; старшие архивы — по своим файлам (дописанные файлы ряда допустимы).
+    Мутант (архив перезаписан, число изменено, строка удалена) — `test_gl3v_fixt_manifest.py::test_mutation_reissue_changes_are_caught`."""
     for h, name in ARH.items():
         old = json.loads((FIX / "arhiv" / f"{name}.json").read_text(encoding="utf-8"))["versions"]
-        new = {(v["team"], v["series_id"], v["kl"]): v for v in man(h)}
-        for v in old:
-            n = new[(v["team"], v["series_id"], v["kl"])]
-            assert n["series"] == v["series"] and n["numbers"] == v["numbers"], (h, v["series_id"], v["kl"])
+        assert FL.reissue_problems(old, man(h), strict=False) == [], (h, name)
+        assert FL.reissue_problems(FL.prev(h)["versions"], man(h)) == [], h
+    changed = json.loads((FIX / "FIX_h5.json").read_text(encoding="utf-8"))["versions"]
+    changed[0]["numbers"] = dict(changed[0]["numbers"], m17_full=0.0)
+    assert FL.reissue_problems(FL.prev(5)["versions"], changed)  # мутант: число прежней версии изменено
 
 
 def changed_code(h: int) -> list:

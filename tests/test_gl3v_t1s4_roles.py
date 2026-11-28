@@ -1,5 +1,5 @@
 """T1S4 (G6, G7): каждая роль модели HAR-J в манифестах FIX содержит признак скачков (толкование (101); Ж-317 п. 2).
-На текущем FIX h1 и h5 красный: роли `T1S2.R1` и `T1-U5-K6x0` — HAR-RV. После выпуска FIX по (101) метку xfail снять."""
+FIX выпущен по (101) (R6): роли HAR-J h1/h5 — на версиях со скачками; прежний выпуск (архив) с ролями на HAR-RV проверкой ловится."""
 from __future__ import annotations
 
 import json
@@ -20,7 +20,6 @@ def man(*versions) -> dict:
 
 
 @pytest.mark.parametrize("h", [1, 5])
-@pytest.mark.xfail(strict=True, reason="до выпуска FIX по (101): простая и рекомендованная HAR-J на h1/h5 — HAR-RV без скачков")
 def test_every_harj_role_in_fix_has_jump_feature(h):
     assert S.roles_without_jump({h: live(h)}) == []
 
@@ -30,12 +29,21 @@ def test_every_harj_role_in_fix_has_jump_feature_h22():
     assert S.roles_without_jump({22: live(22)}) == []
 
 
-def test_current_fix_h1_h5_violations_are_exactly_the_known_harrv_roles():
-    """Красный на ожидаемых ролях, а не на случайных: HAR-RV с ролями simplest/recommended."""
-    bad = S.roles_without_jump({1: live(1), 5: live(5)})
-    if not bad:
-        pytest.skip("FIX уже выпущен по (101): снять xfail в test_every_harj_role_in_fix_has_jump_feature")
-    assert {(h, sid) for h, sid, _ in bad} == {(1, "T1S2.R1"), (5, "T1-U5-K6x0")}
+def prev_manifest(h: int) -> dict:
+    """Прежний выпуск FIX (архив с именем коммита действующего манифеста): простая и рекомендованная HAR-J были HAR-RV."""
+    return json.loads((FIX / "arhiv" / f"FIX_h{h}_{live(h)['commit'][:8]}.json").read_text(encoding="utf-8"))
+
+
+def test_previous_fix_h1_h5_violations_are_exactly_the_harrv_roles_and_live_has_none():
+    """Проверка красная на прежнем выпуске ровно на тех ролях, которые держал HAR-RV (id берутся из архива, не зашиты), и чистая на действующем:
+    выпуск по (101) переносит эти строки в контроль без ролей (мутант «роли остались на HAR-RV» = прежний выпуск)."""
+    old = {h: prev_manifest(h) for h in (1, 5)}
+    held = {(h, v["series_id"]) for h, d in old.items() for v in d["versions"] if v["model"] == "HAR-J" and set(v["r4"]["roles"]) & {"simplest", "recommended"}}
+    bad = S.roles_without_jump(old)
+    assert bad and {(h, sid) for h, sid, _ in bad} == held  # прежние роли HAR-J без скачков — ровно эти
+    assert S.roles_without_jump({1: live(1), 5: live(5)}) == []
+    now = {(h, v["series_id"]): v for h in (1, 5) for v in live(h)["versions"]}
+    assert all(now[k]["r4"]["roles"] == [] for k in held)  # строки сохранены, роли сняты
 
 
 def test_mutant_role_without_jump_is_caught():
