@@ -1,0 +1,35 @@
+{
+ "lines": {
+  "rv_block": "models_v2/gl3v/t1/feat.py:34",
+  "rv_pos": "models_v2/gl3v/t1/feat.py:27",
+  "lg": "models_v2/gl3v/t1/feat.py:13",
+  "jb": "models_v2/gl3v/t1/feat.py:8",
+  "x_of": "models_v2/gl3v/t1s3/s3_calc.py:19",
+  "base_forecast": "models_v2/gl3v/t1s3/s3_calc.py:30",
+  "anchor": "models_v2/gl3v/t1s2/s2_calc.py:35",
+  "ols": "models_v2/gl3v/t1/fit.py:11",
+  "fit": "models_v2/gl3v/t1/fit.py:48",
+  "predict": "models_v2/gl3v/t1/fit.py:75",
+  "factor": "models_v2/gl3v/kal/pit.py:82",
+  "from_sums": "models_v2/gl3v/kal/pit.py:53",
+  "split": "models_v2/gl3v/common/wf.py:31",
+  "pairs": "models_v2/gl3v/common/data.py:141",
+  "build": "models_v2/gl3v/t1s3/s3_spec.py:52",
+  "select": "models_v2/gl3v/t1s2/s2_calc.py:70"
+ },
+ "s2": {
+  "time_s1": {
+   "fit_ms_one": 0.2059169999999444,
+   "fit_ms_panel": 0.8049169999999606,
+   "pred_ms_one": 0.0011670000001906544,
+   "pred_ms_panel": 0.01166700000010401
+  },
+  "time_r1": {
+   "fit_ms_one": 0.19700000000000273,
+   "fit_ms_panel": 0.7044169999999017,
+   "pred_ms_one": 0.0011669999999686098,
+   "pred_ms_panel": 0.011124999999889695
+  },
+  "m17_full_r1": 0.37444769992798277
+ }
+}

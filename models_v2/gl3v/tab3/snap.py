@@ -15,6 +15,11 @@ def _version(v: dict) -> dict:
     out["roles"] = v["r4"]["roles"] if v.get("r4") else []
     out["h"] = v["h"]
     out["files"] = [load.rel(p) for p in load.version_files(v)]
+    if v["series_id"].startswith(("T2S2.", "T3S2.")):  # Р5-FIXV: версии S2 без KAL-файла КЛ или с файлами по окнам — кадры по пути `stat.series` (КЛ по закрытым парам)
+        fbw = v.get("files_by_window")
+        out["s2"] = {k: v.get(k) for k in ("series_id", "kl", "h", "series", "files_by_window")}
+        if fbw:
+            out["files"] = sorted({p for g in fbw["full"] for p in g})
     if v["series_id"].startswith("US.") and v["kl"] != "KL0":  # калиброванного файла нет: КЛ по закрытым парам на сохранённых зёрнах (`us.sel`)
         out["calib"] = {"k": v["series_id"].split(".", 1)[1], "kl": v["kl"]}
     return out

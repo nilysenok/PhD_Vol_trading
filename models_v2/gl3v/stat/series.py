@@ -49,7 +49,7 @@ def read_frames(path: Path) -> list:
 
 
 _SNAP: dict | None = None  # снимок входов FIX активного генератора (класс № 178): `fix_versions` читает его, а не живой манифест
-SNAP_KEYS = ("h", "model", "role", "series_id", "kl", "recommended", "n_inputs", "series")
+SNAP_KEYS = ("h", "model", "role", "series_id", "kl", "recommended", "n_inputs", "series", "files_by_window")
 
 
 def _live(h: int) -> dict:
@@ -127,6 +127,10 @@ def calibrate_raw(frames: list, h: int, kl: str) -> list:
 def version_frames(v: dict, window: str) -> list:
     """Кадры версии (по зёрнам) для окна dev | full с КЛ из манифеста (толкование (59)): файл зёрен в столбцах даёт кадр на каждое (61).
     КЛ ≠ КЛ0 без файла с КЛ (US.L4) — исходные ряды и КЛ по закрытым парам: единый путь для всех версий, сырой ряд под видом версии с КЛ не выдаётся."""
+    fbw = v.get("files_by_window")
+    if fbw:  # Р5-FIXV: файлы по окнам явно — на каждое зерно список файлов, склеиваемых по строкам (dev + добавка 2022–2025; full-файл целиком)
+        frames = [pd.concat([read_frame(ROOT / p) for p in grp], ignore_index=True) for grp in fbw[window]]
+        return calibrate_raw(frames, h_of(v), v["kl"]) if v["kl"] != "KL0" else frames
     frames = [f for p in version_files(v, window) for f in read_frames(p)]
     if v["kl"] != "KL0" and not _kl_files(v, window):
         frames = calibrate_raw(frames, h_of(v), v["kl"])

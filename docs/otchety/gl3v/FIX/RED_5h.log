@@ -1,0 +1,719 @@
+...FF.F....................FF................F..EEEEE.........FFFF...... [ 13%]
+........................................................................ [ 26%]
+..........F.....F....................................................... [ 39%]
+......F..F..F.F.....................F................................... [ 53%]
+..........................F............................................. [ 66%]
+...................................................F.....F.............. [ 79%]
+......FF......................F.F....................................... [ 92%]
+.......................................                                  [100%]
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_reserve_series_bitwise_equal_to_source_model ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1087f8700>, _basetemp=PosixPath...rs/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def computed(tmp_path_factory):
+        reg = tmp_path_factory.mktemp("res") / "R.csv"
+        run.register(reg)
+>       return run.compute(reg)
+
+tests/test_gl3v_t2019_hyb_res.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+________ ERROR at setup of test_mutation_reserve_not_bitwise_is_caught _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1087f8700>, _basetemp=PosixPath...rs/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def computed(tmp_path_factory):
+        reg = tmp_path_factory.mktemp("res") / "R.csv"
+        run.register(reg)
+>       return run.compute(reg)
+
+tests/test_gl3v_t2019_hyb_res.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+_______ ERROR at setup of test_reserve_rows_signature_numbers_and_wiring _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1087f8700>, _basetemp=PosixPath...rs/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def computed(tmp_path_factory):
+        reg = tmp_path_factory.mktemp("res") / "R.csv"
+        run.register(reg)
+>       return run.compute(reg)
+
+tests/test_gl3v_t2019_hyb_res.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+_ ERROR at setup of test_reserve_notes_say_not_in_achievement_and_hybrid_row_has_caveat _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1087f8700>, _basetemp=PosixPath...rs/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def computed(tmp_path_factory):
+        reg = tmp_path_factory.mktemp("res") / "R.csv"
+        run.register(reg)
+>       return run.compute(reg)
+
+tests/test_gl3v_t2019_hyb_res.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+_______ ERROR at setup of test_mutation_wrong_reserve_source_is_refused ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1087f8700>, _basetemp=PosixPath...rs/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def computed(tmp_path_factory):
+        reg = tmp_path_factory.mktemp("res") / "R.csv"
+        run.register(reg)
+>       return run.compute(reg)
+
+tests/test_gl3v_t2019_hyb_res.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+=================================== FAILURES ===================================
+______________ test_real_manifests_exact_is_most_accurate_by_dev _______________
+
+    def test_real_manifests_exact_is_most_accurate_by_dev():
+        for h in (1, 5, 22):
+            vs = man(h)
+            for m in {x["model"] for x in vs}:
+                mine = [x for x in vs if x["model"] == m and x["numbers"].get("m17_dev") is not None]
+                ex = [x for x in mine if x["role"] == "exact"]
+                assert len(ex) == 1, (h, m)
+>               assert ex[0]["numbers"]["m17_dev"] <= min(x["numbers"]["m17_dev"] for x in mine) + 1e-12, (h, m, ex[0]["series_id"])
+E               AssertionError: (5, 'XGBoost', 'T2U.Kv.r2')
+E               assert 0.3801950757634889 <= (0.3774208954440446 + 1e-12)
+E                +  where 0.3774208954440446 = min(<generator object test_real_manifests_exact_is_most_accurate_by_dev.<locals>.<genexpr> at 0x12d259f20>)
+
+tests/test_gl3v_fix_h_r4b.py:55: AssertionError
+_____________________ test_roles_table_by_59_known_answer ______________________
+
+    def test_roles_table_by_59_known_answer():
+        one = lambda x: {"exact": x, "simplest": x, "recommended": x}  # noqa: E731
+        want = {(1, "HAR-J"): {"exact": ("T1-FULL-FINAL", "KL1"), "simplest": ("T1S.S1", "KL1"), "recommended": ("T1S.S1", "KL1")},
+                (1, "XGBoost"): one(("T2-FULL", "KL2")), (1, "LightGBM"): one(("T3c5.F2f", "KL0")),
+                (5, "HAR-J"): {"exact": ("T1-FULL-FINAL", "KL1"), "simplest": ("T1-U5-K6x0", "KL1"), "recommended": ("T1-U5-K6x0", "KL1")},
+                (5, "HAR-C"): one(("T1-C3B-HARC-F", "KL1")), (5, "XGBoost"): one(("T2U.Kv.r2", "KL1")), (5, "LightGBM"): one(("US.L4", "KL1")),
+                (22, "HAR-J"): one(("T1-FULL-FINAL", "KL0")), (22, "XGBoost"): one(("T2U.Kv", "KL0")), (22, "LightGBM"): one(("T3c3.F3", "KL0"))}
+        got = {}
+        for h in (1, 5, 22):
+            for x in man(h):
+                for r in x["r4"]["roles"]:
+                    assert got.setdefault((h, x["model"]), {}).setdefault(r, (x["series_id"], x["kl"])) == (x["series_id"], x["kl"])
+>       assert got == want
+E       AssertionError: assert {(1, 'HAR-J')... 'KL1')}, ...} == {(1, 'HAR-J')... 'KL1')}, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {(5, 'XGBoost'): {'exact': ('T2U.Kv.r2', 'KL1'), 'recommended': ('T2S2.D1', 'KL1'), 'simplest': ('T2S2.D1', 'KL1')}} != {(5, 'XGBoost'): {'exact': ('T2U.Kv.r2', 'KL1'), 'recommended': ('T2U.Kv.r2', 'KL1'), 'simplest': ('T2U.Kv.r2', 'KL1')}}
+E         {(22, 'XGBoost'): {'exact': ('T2S2.K3', 'KL0'), 'recommended': ('T2S2.K3', 'KL0'), 'simplest': ('T2S2.K3', 'KL0')}} != {(22, 'XGBoost'): {'exact': ('T2U.Kv', 'KL0'), 'recommended': ('T2U.Kv', 'KL0'), 'simplest': ('T2U.Kv', 'KL0')}}
+E         {(5, 'LightGBM'): {'exact': ('T3S2.R2', 'KL1')...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_gl3v_fix_h_r4b.py:70: AssertionError
+________ test_previous_manifests_archived_and_series_numbers_unchanged _________
+
+    def test_previous_manifests_archived_and_series_numbers_unchanged():
+        for h, sha in ARH_R4.items():
+            p = FIX / "arhiv" / f"FIX_h{h}_c16f76d8.json"
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == sha
+            old = {(x["team"], x["series_id"], x["kl"]): x for x in json.loads(p.read_text(encoding="utf-8"))["versions"]}
+            new = {(x["team"], x["series_id"], x["kl"]): x for x in man(h)}
+>           assert set(old) == set(new)
+E           AssertionError: assert {('T1', 'T1-F..., 'KL0'), ...} == {('T1', 'T1-F..., 'KL1'), ...}
+E             
+E             Extra items in the right set:
+E             ('T1', 'T1S2.R1', 'KL1')
+E             Use -v to get more diff
+
+tests/test_gl3v_fix_h_r4b.py:89: AssertionError
+___________________ test_write_refuses_without_registration ____________________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_write_refuses_without_reg0')
+
+    def test_write_refuses_without_registration(tmp_path):
+        reg = tmp_path / "R.csv"
+        doc, dat = tmp_path / "doc", tmp_path / "dat"
+        doc.mkdir()
+        with pytest.raises(SystemExit, match="не зарегистрировано"):
+>           run.write(doc, dat, reg)
+
+tests/test_gl3v_t2019_calc.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:98: in write
+    units = spec.units_all(fix_dir)
+models_v2/gl3v/t2019/spec.py:99: in units_all
+    return all_units(fix_dir) + ref_units(fix_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fix_dir = PosixPath('/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/docs/otchety/gl3v/FIX')
+
+    def ref_units(fix_dir: Path = FIX_DIR) -> list:
+        """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+        Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+        arh = Path(fix_dir) / REF_DIR
+        if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+            return []
+        cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+        ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+        out = []
+        for h in HS:
+            for v in fix_versions(h, arh, REF_SUFFIX):
+                if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                    continue
+                if (v["id"], h) in ids:
+>                   raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+E                   ValueError: справочная T2019.HARJ.rec h=1 совпала по id с текущей версией
+
+models_v2/gl3v/t2019/spec.py:92: ValueError
+_________________ test_register_idempotent_and_before_compute __________________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_register_idempotent_and_b0')
+
+    def test_register_idempotent_and_before_compute(tmp_path):
+        reg = tmp_path / "R.csv"
+        n = run.register(reg)
+        assert n == len([u for u in spec.all_units() if u["src"] != "res"]) and run.register(reg) == 0  # резерв (копия ряда) не регистрируется
+        pairs = {(r["id"], r["h"]) for r in reestr.read(reg) if r["kind"] == "reg"}
+        assert len(pairs) == n and all(r["scope"] == "dev" and r["cycle"] == "T2019" for r in reestr.read(reg))
+>       rows, _ = run.compute(reg)
+
+tests/test_gl3v_t2019_calc.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:57: in compute
+    r, fr = calc.unit_row(u)
+models_v2/gl3v/t2019/calc.py:116: in unit_row
+    check_manifest(u)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = {'h': 5, 'id': 'T2019.LGB.both', 'kl': 'KL1', 'm17_full': 0.6357225709135929, ...}
+
+    def check_manifest(v: dict) -> float:
+        """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
+        full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+        got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
+        if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
+>           raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
+E           ValueError: T2019.LGB.both h=5: М17 full ряда 1.206604 ≠ манифест 0.6357225709135929
+
+models_v2/gl3v/t2019/calc.py:98: ValueError
+_____ test_compute_refuses_before_calculation_without_hybrid_registration ______
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_compute_refuses_before_ca0')
+
+    def test_compute_refuses_before_calculation_without_hybrid_registration(tmp_path):
+        reg = tmp_path / "R.csv"
+        run.register(reg)
+        lines = reg.read_text(encoding="utf-8").splitlines(keepends=True)
+        reg.write_text("".join(x for x in lines if spec.HYB_ID not in x), encoding="utf-8")
+        with pytest.raises(SystemExit, match="не зарегистрировано до счёта"):
+            run.compute(reg)
+        outdoc, outdat = tmp_path / "doc", tmp_path / "dat"
+        outdoc.mkdir()
+        with pytest.raises(SystemExit):
+>           run.write(outdoc, outdat, reg)
+
+tests/test_gl3v_t2019_hyb_reg.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:98: in write
+    units = spec.units_all(fix_dir)
+models_v2/gl3v/t2019/spec.py:99: in units_all
+    return all_units(fix_dir) + ref_units(fix_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fix_dir = PosixPath('/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/docs/otchety/gl3v/FIX')
+
+    def ref_units(fix_dir: Path = FIX_DIR) -> list:
+        """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+        Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+        arh = Path(fix_dir) / REF_DIR
+        if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+            return []
+        cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+        ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+        out = []
+        for h in HS:
+            for v in fix_versions(h, arh, REF_SUFFIX):
+                if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                    continue
+                if (v["id"], h) in ids:
+>                   raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+E                   ValueError: справочная T2019.HARJ.rec h=1 совпала по id с текущей версией
+
+models_v2/gl3v/t2019/spec.py:92: ValueError
+___ test_new_roles_registered_before_compute_and_old_rows_kept_as_reference ____
+
+old_state = (PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_new_roles_r...r/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_new_roles_registered_befo0/s/dat'))
+
+    def test_new_roles_registered_before_compute_and_old_rows_kept_as_reference(old_state):
+        reg, doc, dat = old_state
+        before = _tree(doc, dat)
+        with pytest.raises(SystemExit, match="не зарегистрировано"):  # живой FIX: три новые пары без регистрации
+>           run.write(doc, dat, reg, spec.FIX_DIR)
+
+tests/test_gl3v_t2019_snap.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:98: in write
+    units = spec.units_all(fix_dir)
+models_v2/gl3v/t2019/spec.py:99: in units_all
+    return all_units(fix_dir) + ref_units(fix_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fix_dir = PosixPath('/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/docs/otchety/gl3v/FIX')
+
+    def ref_units(fix_dir: Path = FIX_DIR) -> list:
+        """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+        Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+        arh = Path(fix_dir) / REF_DIR
+        if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+            return []
+        cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+        ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+        out = []
+        for h in HS:
+            for v in fix_versions(h, arh, REF_SUFFIX):
+                if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                    continue
+                if (v["id"], h) in ids:
+>                   raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+E                   ValueError: справочная T2019.HARJ.rec h=1 совпала по id с текущей версией
+
+models_v2/gl3v/t2019/spec.py:92: ValueError
+_________________ test_new_roles_series_equal_old_rec_bitwise __________________
+
+old_state = (PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_new_roles_s...r/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-31234/test_new_roles_series_equal_ol0/s/dat'))
+
+    def test_new_roles_series_equal_old_rec_bitwise(old_state):
+        """Новая `.both` — тот же ряд, что прежняя `.rec` (манифест не менял ряды)."""
+        import pandas as pd
+        reg, doc, dat = old_state
+        run.register(reg, spec.FIX_DIR)
+>       run.write(doc, dat, reg, spec.FIX_DIR)
+
+tests/test_gl3v_t2019_snap.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/t2019/run.py:98: in write
+    units = spec.units_all(fix_dir)
+models_v2/gl3v/t2019/spec.py:99: in units_all
+    return all_units(fix_dir) + ref_units(fix_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fix_dir = PosixPath('/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/docs/otchety/gl3v/FIX')
+
+    def ref_units(fix_dir: Path = FIX_DIR) -> list:
+        """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+        Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+        arh = Path(fix_dir) / REF_DIR
+        if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+            return []
+        cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+        ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+        out = []
+        for h in HS:
+            for v in fix_versions(h, arh, REF_SUFFIX):
+                if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                    continue
+                if (v["id"], h) in ids:
+>                   raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+E                   ValueError: справочная T2019.HARJ.rec h=1 совпала по id с текущей версией
+
+models_v2/gl3v/t2019/spec.py:92: ValueError
+________ test_ref_units_without_archive_empty_and_exactly_three_in_live ________
+
+    def test_ref_units_without_archive_empty_and_exactly_three_in_live():
+        assert spec.ref_units(spec.FIX_DIR / "arhiv") == []  # в каталоге архива нет подкаталога arhiv
+>       got = {(u["id"], str(u["h"])) for u in spec.ref_units()}
+
+tests/test_gl3v_t2019_snap.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fix_dir = PosixPath('/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/docs/otchety/gl3v/FIX')
+
+    def ref_units(fix_dir: Path = FIX_DIR) -> list:
+        """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+        Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
+        arh = Path(fix_dir) / REF_DIR
+        if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
+            return []
+        cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+        ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
+        out = []
+        for h in HS:
+            for v in fix_versions(h, arh, REF_SUFFIX):
+                if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+                    continue
+                if (v["id"], h) in ids:
+>                   raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
+E                   ValueError: справочная T2019.HARJ.rec h=1 совпала по id с текущей версией
+
+models_v2/gl3v/t2019/spec.py:92: ValueError
+____________________ test_check_is_green_and_writes_nothing ____________________
+
+    def test_check_is_green_and_writes_nothing():
+        before = _digest()
+>       assert build.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x12b993a60>(['--check'])
+E        +    where <function main at 0x12b993a60> = build.main
+
+tests/test_gl3v_t2ust_build.py:13: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ПРОВАЛ:
+NI_FIX.csv: sha изменился
+USTOJCH_PROST.csv: расходится с пересборкой
+USTOJCH.md: расходится с пересборкой
+_____________ test_zh1_has_base_version_columns_equal_to_manifest ______________
+
+    def test_zh1_has_base_version_columns_equal_to_manifest():
+        rows = [r for r in zh1() if r["window"] == "full"]
+        assert len(rows) == 9 and "base_id" in rows[0] and "base_kl" in rows[0]
+        for r in rows:
+            v = ni_fix.most_accurate(int(r["h"]), r["model"] if "model" in r else r["base"].split(":")[0])
+>           assert (r["base_id"], r["base_kl"]) == (v["series_id"], v["kl"]) and r["base"] == f"{r['base'].split(':')[0]}: {v['series_id']} ({v['kl']})"
+E           AssertionError: assert (('T2U.Kv.r2', 'KL1') == ('T2S2.D1', 'KL1')
+E             
+E             At index 0 diff: 'T2U.Kv.r2' != 'T2S2.D1'
+E             Use -v to get more diff)
+
+tests/test_gl3v_stat_kl_cols.py:23: AssertionError
+_____ test_zh1_m17_base_equals_manifest_m17_full_of_the_version[XGBoost-5] _____
+
+h = 5, model = 'XGBoost'
+
+    @pytest.mark.parametrize("h", (1, 5, 22))
+    @pytest.mark.parametrize("model", R.BASES)
+    def test_zh1_m17_base_equals_manifest_m17_full_of_the_version(h, model):
+        """База Ж1 на full — М17 версии из манифеста (с КЛ); LightGBM h22 — full-файл `OVERRIDE`."""
+        v = ni_fix.most_accurate(h, model)
+        rows = [r for r in zh1() if r["window"] == "full" and r["h"] == str(h) and r["base"].startswith(f"{model}:")]
+>       assert len(rows) == 1 and rows[0]["base_id"] == v["series_id"] and rows[0]["base_kl"] == v["kl"]
+E       AssertionError: assert (1 == 1 and 'T2U.Kv.r2' == 'T2S2.D1'
+E        +  where 1 = len([{'T': '2325', 'base': 'XGBoost: T2U.Kv.r2 (KL1)', 'base_id': 'T2U.Kv.r2', 'base_kl': 'KL1', ...}])
+E         
+E         - T2S2.D1
+E         + T2U.Kv.r2)
+
+tests/test_gl3v_stat_kl_cols.py:37: AssertionError
+__________________ test_signature_and_frames_h22_full_and_dev __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1095919d0>
+
+    def test_signature_and_frames_h22_full_and_dev(monkeypatch):
+        got = []
+        monkeypatch.setattr(S, "read_frame", lambda p: got.append(p.name) or [])
+        _, sig = FR.hybrid(22, "full")
+        assert "резерв = LightGBM" in sig and "HAR-J" not in sig
+        assert got == ["T3c3.F3.full.h22.s0.parquet"]  # full-файл версии, не ряд HAR-J
+        got.clear()
+>       _, sig = FR.hybrid(22, "dev")
+
+tests/test_gl3v_stat_res.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/stat/tek_rows.py:48: in hybrid
+    return reserve_frames(h, window), f"резерв = {lab} ({tail})"
+models_v2/gl3v/stat/tek_rows.py:29: in reserve_frames
+    return [S.read_frame(over)] if (over and window == "full") else S.version_frames(S.find_version(h, sid, kl), window)
+models_v2/gl3v/stat/series.py:132: in version_frames
+    frames = [pd.concat([read_frame(ROOT / p) for p in grp], ignore_index=True) for grp in fbw[window]]
+models_v2/gl3v/stat/series.py:132: in <listcomp>
+    frames = [pd.concat([read_frame(ROOT / p) for p in grp], ignore_index=True) for grp in fbw[window]]
+../../../Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/concat.py:382: in concat
+    op = _Concatenator(
+../../../Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/concat.py:448: in __init__
+    ndims = self._get_ndims(objs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pandas.core.reshape.concat._Concatenator object at 0x109591fd0>
+objs = [[]]
+
+    def _get_ndims(self, objs: list[Series | DataFrame]) -> set[int]:
+        # figure out what our result ndim is going to be
+        ndims = set()
+        for obj in objs:
+            if not isinstance(obj, (ABCSeries, ABCDataFrame)):
+                msg = (
+                    f"cannot concatenate object of type '{type(obj)}'; "
+                    "only Series and DataFrame objs are valid"
+                )
+>               raise TypeError(msg)
+E               TypeError: cannot concatenate object of type '<class 'list'>'; only Series and DataFrame objs are valid
+
+../../../Library/Python/3.9/lib/python/site-packages/pandas/core/reshape/concat.py:489: TypeError
+________________ test_pair_m17_equals_manifest_mean_of_seed_m17 ________________
+
+    def test_pair_m17_equals_manifest_mean_of_seed_m17():
+        """Среднее потерь по зёрнам даёт М17 манифеста (среднее М17 зёрен) — прежнее первое зерно не давало (T3-FULL h5: 0,4058 против 0,4036)."""
+        rows = ni_rows()
+>       assert len(rows) == 7
+E       AssertionError: assert 11 == 7
+E        +  where 11 = len([{'B': '2000', 'accepted': 'нет', 'base_id': 'T1-C3B-HARC-F', 'base_kl': 'KL1', ...}, {'B': '2000', 'accepted': 'да', ...: 'T3S2.R2', 'base_kl': 'KL1', ...}, {'B': '2000', 'accepted': 'да', 'base_id': 'T3S2.R2', 'base_kl': 'KL1', ...}, ...])
+
+tests/test_gl3v_stat_seed_ni.py:29: AssertionError
+________________ test_roles_where_base_is_not_exact_pair_member ________________
+
+    def test_roles_where_base_is_not_exact_pair_member():
+        by = {(r["h"], r["model"]): r for r in ni_rows()}
+>       assert by[("5", "XGBoost")]["base_id"] == "T2U.Kv.r2" and by[("5", "XGBoost")]["base_role"].startswith("справочно: исходная полная")
+E       AssertionError: assert ('T2S2.D1' == 'T2U.Kv.r2'
+E         
+E         - T2U.Kv.r2
+E         + T2S2.D1)
+
+tests/test_gl3v_stat_seed_ni.py:56: AssertionError
+________________ test_mutation_base_is_first_of_pair_is_caught _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10924e850>
+
+    def test_mutation_base_is_first_of_pair_is_caught(monkeypatch):
+        """Мутант: «база — точная версия пары» вместо наиболее точной: XGBoost h5 обязан не совпасть с T2U.Kv.r2."""
+        ve = N.S.find_version(5, "T2-FULL.r2", "KL4")
+        vs = N.S.find_version(5, "T2U.Kv.r2", "KL1")
+>       assert N.base_role(5, ve, vs)[0] == "T2U.Kv.r2"
+E       AssertionError: assert 'T2S2.D1' == 'T2U.Kv.r2'
+E         
+E         - T2U.Kv.r2
+E         + T2S2.D1
+
+tests/test_gl3v_stat_seed_ni.py:83: AssertionError
+__________ test_s2_candidates_wait_for_check_and_recommended_have_why __________
+
+    def test_s2_candidates_wait_for_check_and_recommended_have_why():
+        t = table()
+        s2 = [r for r in t if r["version"] in ("T1S2.R1", "T2S2.D1", "T2S2.K3", "T3S2.R2")]
+>       assert len(s2) == 4 and all(r["status"].startswith("ждёт проверки") for r in s2)
+E       AssertionError: assert (8 == 4)
+E        +  where 8 = len([{'components': '2', 'components_note': 'модель + слой калибровки KL1', 'features': '3', 'fit_s': '0.000197', ...}, {'..., {'components': '2', 'components_note': 'модель + слой калибровки KL1', 'features': '23', 'fit_s': '0.292', ...}, ...])
+
+tests/test_gl3v_stat_slozh2_gen.py:62: AssertionError
+____________ test_s_table_known_answers_and_general_table_unchanged ____________
+
+    def test_s_table_known_answers_and_general_table_unchanged():
+        t = real_doc()
+        for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5)):  # S — по рекомендованным версиям действующего FIX (68), не вписано руками
+            v = fix_rec(m, h)
+            assert s_cell(t, m, h) == f"{100 * (goal(m, h) - v['m17_full_cal']) / goal(m, h):.1f}".replace(".", ","), (m, h)
+>       assert s_cell(t, "HAR-J", 1) != "22,0" and s_cell(t, "LightGBM", 5) != "19,1"  # прежние значения по отменённым рекомендованным (68)
+E       AssertionError: assert ('22,0' != '22,0')
+E        +  where '22,0' = s_cell('# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)\n\nВремя сборки: {время} (`date`, момент `--write`)\n\...1_FULL.md): шкала О 0,3476 против цели 0,300, цель не достигнута; цикл 3 — лист Р4-T4C3 (поток: исследовательский) |\n', 'HAR-J', 1)
+
+tests/test_gl3v_svod_povtor.py:115: AssertionError
+_________ test_recommended_versions_follow_current_fix_68_and_show_55 __________
+
+cs = [Cell(model='HAR-J', h=1, target=0.48, best=0.3733431227018749, simple=0.3744476999279828, rec=0.3744476999279828, rec...рид против LightGBM: недостаточно данных (резерв; справочно p Холма 0,734)', note='', achieved=True, confirmed=0), ...]
+
+    def test_recommended_versions_follow_current_fix_68_and_show_55(cs):
+        for m in ("HAR-J", "XGBoost", "LightGBM"):
+            for h in (1, 5, 22):
+                v = fix_rec(m, h)  # (68): рекомендованная — по действующему FIX, не по прежнему решению (49)
+                c = cell(cs, m, h)
+                assert c.rec_id == v["series_id"] and c.rec == pytest.approx(v["m17_full_cal"], abs=1e-12), (m, h)
+        for m, h in (("HAR-J", 1), ("LightGBM", 5)):  # (55): решение (49) названо иной версией — показано рекомендованная с её S
+            v = fix_rec(m, h)
+            s = 100 * (goal(m, h) - v["m17_full_cal"]) / goal(m, h)
+            assert v["series_id"] in cell(cs, m, h).simp and f"S {s:.1f} %" in cell(cs, m, h).simp, (m, h)
+        assert fix_rec("HAR-J", 1)["series_id"] != "T1U.K6x0" and fix_rec("LightGBM", 5)["series_id"] != "T3c5.U5"  # прежние рекомендованные отменены (68)
+        assert cell(cs, "HAR-J", 1).rec_id != "T1U.K6x0" and cell(cs, "LightGBM", 5).rec_id != "T3c5.U5"
+>       assert cell(cs, "HAR-J", 5).rec_id == "T1-U5-K6x0" and cell(cs, "XGBoost", 5).rec_id == "T2U.Kv.r2"
+E       AssertionError: assert ('T1-U5-K6x0' == 'T1-U5-K6x0'
+E         
+E           T1-U5-K6x0 and 'T2S2.D1' == 'T2U.Kv.r2'
+E         
+E         - T2U.Kv.r2
+E         + T2S2.D1)
+
+tests/test_gl3v_cov_cells.py:61: AssertionError
+_____________ test_matrix_separates_readiness_and_scientific_goal ______________
+
+cs = [Cell(model='HAR-J', h=1, target=0.48, best=0.3733431227018749, simple=0.3744476999279828, rec=0.3744476999279828, rec...рид против LightGBM: недостаточно данных (резерв; справочно p Холма 0,734)', note='', achieved=True, confirmed=0), ...]
+
+    def test_matrix_separates_readiness_and_scientific_goal(cs):
+        rows = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, cs)}
+        t37 = rows["Таблица 3.7"]
+        assert t37[M.HEAD[7]].endswith("TAB_ITOG_3.6.csv")  # docx 3.7 → TAB_ITOG_3.6
+>       assert t37[M.HEAD[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") and t37[M.HEAD[8]] == "готова"  # материал готов по реестру независимой проверки…
+E       AssertionError: assert (False)
+E        +  where False = <built-in method startswith of str object at 0x109d5ba30>('да: воспроизведено (VERIFY_STATUS_ITOG')
+E        +    where <built-in method startswith of str object at 0x109d5ba30> = 'ждёт повторной проверки: файл изменён после проверки (28.11 13:59; sha в вердикте f5bdda36fd14, на диске 288a84011cfe)'.startswith
+
+tests/test_gl3v_cov_cells.py:108: AssertionError
+________________ test_independent_check_from_verify_status_itog ________________
+
+rows = {'Рисунок 3.1': {'Источник': 'docx; скрипты moex_volatility/dissertation_materials', 'Научная цель (отдельно от готовн...13:59, sha c5d938b2e1b3 совпал)', 'Новые числа рассчитаны': 'да: из рядов снимка TAB3 (FIG_ITOG_REESTR.md)', ...}, ...}
+
+    def test_independent_check_from_verify_status_itog(rows):
+        """Глава 3: независимая проверка — по VERIFY_STATUS_ITOG (последняя строка + sha файла); 3.9 → блок 3.8 реестра."""
+        for key in M.TABLES[10:]:
+            r = rows[f"Таблица {key}"]
+            ok = _verified(f"Таблица {M.BLOCK_NO[key]}", r[H[7]])
+            assert r[H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") == ok, key
+            assert (r[H[8]] == "готова") == (ok and r[H[4]].startswith("да")), key  # готовность не обходит проверку
+>       assert rows["Таблица 3.9"][H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x13000f2b0>('да: воспроизведено (VERIFY_STATUS_ITOG')
+E        +    where <built-in method startswith of str object at 0x13000f2b0> = 'ждёт повторной проверки: файл изменён после проверки (28.11 13:59; sha в вердикте 46392fa2f982, на диске 6f8aeedb44ba)'.startswith
+
+tests/test_gl3v_cov_matrix.py:115: AssertionError
+___________________ test_figures_ready_by_verify_status_itog ___________________
+
+rows = {'Рисунок 3.1': {'Источник': 'docx; скрипты moex_volatility/dissertation_materials', 'Научная цель (отдельно от готовн...13:59, sha c5d938b2e1b3 совпал)', 'Новые числа рассчитаны': 'да: из рядов снимка TAB3 (FIG_ITOG_REESTR.md)', ...}, ...}
+
+    def test_figures_ready_by_verify_status_itog(rows):
+        for k in M.FIGS:
+            r = rows[f"Рисунок {k}"]
+            assert r[H[7]].endswith(f"FIG_ITOG_{k}.csv")
+            ok = _verified(f"Рисунок {k}", r[H[7]])
+            assert (r[H[8]] == "готова") == ok, k
+            assert ok == r[H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG"), k
+        figs = [rows[f"Рисунок {k}"] for k in M.FIGS]
+>       assert M.counts(list(rows.values()))["рисунки"] == (sum(r[H[8]] == "готова" for r in figs), 9) == (9, 9)
+E       assert (6, 9) == (9, 9)
+E         
+E         At index 0 diff: 6 != 9
+E         Use -v to get more diff
+
+tests/test_gl3v_cov_matrix.py:128: AssertionError
+____________________________ test_real_counts_6_7_8 ____________________________
+
+real_rows = [{'Источник': 'docx Диссертация_Лысенок_правки_5', 'Научная цель (отдельно от готовности)': 'не применимо', 'Независим...ль (отдельно от готовности)': 'не применимо', 'Независимая проверка': 'нет', 'Новые числа рассчитаны': 'да', ...}, ...]
+
+    def test_real_counts_6_7_8(real_rows):
+        c = M.counts(real_rows)
+>       assert c["таблицы"] == (9, 9) and c["рисунки"] == (9, 9) and c["слайды"] == (0, 10)  # слайдов в VERIFY_STATUS_ITOG нет
+E       assert ((4, 9) == (9, 9)
+E         
+E         At index 0 diff: 4 != 9
+E         Use -v to get more diff)
+
+tests/test_gl3v_cov_verify.py:78: AssertionError
+_______________________ test_mutants_change_real_counts ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10967f3d0>
+
+    def test_mutants_change_real_counts(monkeypatch):
+        honest = M.counts(M.build(src.ROOT, C.build()))
+        real = itog.last_rows(src.ROOT)
+        stale = {k: ({**v, "sha256": "0" * 64} if k == "Таблица 3.1" else v) for k, v in real.items()}
+        monkeypatch.setattr(itog, "last_rows", lambda root: stale)
+        assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == (honest["таблицы"][0] - 1, 9)  # изменённый файл — не готов
+        monkeypatch.setattr(itog, "sha_match", lambda *a: True)  # мутант «изменён после проверки засчитан»
+>       assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == honest["таблицы"]  # возвращает «готов» — тест выше его ловит
+E       assert (9, 9) == (4, 9)
+E         
+E         At index 0 diff: 9 != 4
+E         Use -v to get more diff
+
+tests/test_gl3v_cov_verify.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gl3v_fix_h_r4b.py::test_real_manifests_exact_is_most_accurate_by_dev
+FAILED tests/test_gl3v_fix_h_r4b.py::test_roles_table_by_59_known_answer - As...
+FAILED tests/test_gl3v_fix_h_r4b.py::test_previous_manifests_archived_and_series_numbers_unchanged
+FAILED tests/test_gl3v_t2019_calc.py::test_write_refuses_without_registration
+FAILED tests/test_gl3v_t2019_calc.py::test_register_idempotent_and_before_compute
+FAILED tests/test_gl3v_t2019_hyb_reg.py::test_compute_refuses_before_calculation_without_hybrid_registration
+FAILED tests/test_gl3v_t2019_snap.py::test_new_roles_registered_before_compute_and_old_rows_kept_as_reference
+FAILED tests/test_gl3v_t2019_snap.py::test_new_roles_series_equal_old_rec_bitwise
+FAILED tests/test_gl3v_t2019_snap.py::test_ref_units_without_archive_empty_and_exactly_three_in_live
+FAILED tests/test_gl3v_t2ust_build.py::test_check_is_green_and_writes_nothing
+FAILED tests/test_gl3v_stat_kl_cols.py::test_zh1_has_base_version_columns_equal_to_manifest
+FAILED tests/test_gl3v_stat_kl_cols.py::test_zh1_m17_base_equals_manifest_m17_full_of_the_version[XGBoost-5]
+FAILED tests/test_gl3v_stat_res.py::test_signature_and_frames_h22_full_and_dev
+FAILED tests/test_gl3v_stat_seed_ni.py::test_pair_m17_equals_manifest_mean_of_seed_m17
+FAILED tests/test_gl3v_stat_seed_ni.py::test_roles_where_base_is_not_exact_pair_member
+FAILED tests/test_gl3v_stat_seed_ni.py::test_mutation_base_is_first_of_pair_is_caught
+FAILED tests/test_gl3v_stat_slozh2_gen.py::test_s2_candidates_wait_for_check_and_recommended_have_why
+FAILED tests/test_gl3v_svod_povtor.py::test_s_table_known_answers_and_general_table_unchanged
+FAILED tests/test_gl3v_cov_cells.py::test_recommended_versions_follow_current_fix_68_and_show_55
+FAILED tests/test_gl3v_cov_cells.py::test_matrix_separates_readiness_and_scientific_goal
+FAILED tests/test_gl3v_cov_matrix.py::test_independent_check_from_verify_status_itog
+FAILED tests/test_gl3v_cov_matrix.py::test_figures_ready_by_verify_status_itog
+FAILED tests/test_gl3v_cov_verify.py::test_real_counts_6_7_8 - assert ((4, 9)...
+FAILED tests/test_gl3v_cov_verify.py::test_mutants_change_real_counts - asser...
+ERROR tests/test_gl3v_t2019_hyb_res.py::test_reserve_series_bitwise_equal_to_source_model
+ERROR tests/test_gl3v_t2019_hyb_res.py::test_mutation_reserve_not_bitwise_is_caught
+ERROR tests/test_gl3v_t2019_hyb_res.py::test_reserve_rows_signature_numbers_and_wiring
+ERROR tests/test_gl3v_t2019_hyb_res.py::test_reserve_notes_say_not_in_achievement_and_hybrid_row_has_caveat
+ERROR tests/test_gl3v_t2019_hyb_res.py::test_mutation_wrong_reserve_source_is_refused
+24 failed, 514 passed, 5 errors in 372.18s (0:06:12)

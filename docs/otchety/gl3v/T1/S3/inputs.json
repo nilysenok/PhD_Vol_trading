@@ -1,0 +1,67 @@
+{
+ "ni_k6x0": {
+  "loss_pct": 0.05055552885,
+  "upper90_pct": 0.1807293587
+ },
+ "exact": {
+  "series_id": "T1-FULL-FINAL",
+  "m17_dev": 0.2836106420018244,
+  "m17_full": 0.37370257768692144
+ },
+ "s1": {
+  "series_id": "T1S.S1",
+  "m17_dev": 0.28437962475772566,
+  "m17_full": 0.3733431227018749
+ },
+ "k6": {
+  "series_id": "T1U.K6x0",
+  "m17_dev": 0.2837540228617581,
+  "m17_full": 0.3741891171407275
+ },
+ "closed_s": [
+  {
+   "cand": "S1",
+   "params": 5,
+   "loss_pct": 0.27114030364780994,
+   "upper90_pct": 0.8741759688557375,
+   "passed": true
+  },
+  {
+   "cand": "S3",
+   "params": 4,
+   "loss_pct": 2.8496240450396115,
+   "upper90_pct": 3.7906759518773514,
+   "passed": false
+  }
+ ],
+ "closed_s2": [
+  {
+   "cand": "C1",
+   "params": 4,
+   "loss_pct": 8.308259732765922,
+   "upper90_pct": 11.025276600322247,
+   "passed": false
+  },
+  {
+   "cand": "R1",
+   "params": 5,
+   "loss_pct": 0.08709911595123909,
+   "upper90_pct": 0.6618371217693664,
+   "passed": true
+  },
+  {
+   "cand": "R2",
+   "params": 5,
+   "loss_pct": 0.5248925527268744,
+   "upper90_pct": 1.691590038179687,
+   "passed": false
+  },
+  {
+   "cand": "F1",
+   "params": 4,
+   "loss_pct": 1.045440165911593,
+   "upper90_pct": 1.9716834528630336,
+   "passed": false
+  }
+ ]
+}

@@ -18,7 +18,12 @@ PAIRS = [(1, "HAR-J", ("T1-FULL-FINAL", "KL1"), ("T1U.K6x0", "KL1")),
          (1, "XGBoost", ("T2-FULL", "KL2"), ("T2H.Kv", "KL1")),
          (5, "XGBoost", ("T2-FULL.r2", "KL4"), ("T2U.Kv.r2", "KL1")),
          (22, "XGBoost", ("T2-FULL", "KL0"), ("T2U.Kv", "KL0")),
-         (5, "LightGBM", ("T3-FULL", "KL4"), ("T3c5.U5", "KL1"))]
+         (5, "LightGBM", ("T3-FULL", "KL4"), ("T3c5.U5", "KL1")),
+         # Р5-FIXV: пары версий S2 (толкования (91), (92)); против базы S2 — авторские решения `T*/S2`, здесь — против версии манифеста: R1 против S1 даёт рекомендацию h1
+         (1, "HAR-J: S1 → R1", ("T1S.S1", "KL1"), ("T1S2.R1", "KL1")),
+         (5, "XGBoost: Kv.r2 → D1", ("T2U.Kv.r2", "KL1"), ("T2S2.D1", "KL1")),
+         (22, "XGBoost: Kv → K3", ("T2U.Kv", "KL0"), ("T2S2.K3", "KL0")),
+         (5, "LightGBM: L4 → R2", ("US.L4", "KL1"), ("T3S2.R2", "KL1"))]
 NO_PAIR = [(22, "HAR-J", "точная ≡ простая: версия одна (T1-FULL-FINAL, КЛ0)"),
            (5, "HAR-C", "точная ≡ простая (T1-C3B-HARC-F, КЛ1, 20 входов): пара совпадает с самой собой"),
            (1, "LightGBM", "простой версии нет: в манифесте точная T3c5.F2f и прежняя точная T3-FULL"),
@@ -33,6 +38,13 @@ def most_accurate(h: int, model: str) -> dict:
     return min(got, key=lambda v: v["numbers"]["m17_dev"])
 
 
+def exact_version(h: int, model: str) -> dict:
+    """Версия с ролью «точная» манифеста FIX (Р5-FIXV, (98)); у HAR-C — своя модель. Наиболее точная по dev (59), если у неё роль «точная»; иначе (точная прежняя, (92) п. 3) — версия с этой ролью."""
+    b = most_accurate(h, model)
+    got = [v for v in S.fix_versions(h) if v["model"] == model and v["role"] == "exact"]
+    return b if b["role"] == "exact" or not got else got[0]
+
+
 def base_role(h: int, ve: dict, vs: dict) -> tuple:
     """(id, КЛ, роль строки) базы по (59): строка пары — основная, если база в паре точная; «справочно», если наиболее точная — простая или версия вне пары."""
     b = most_accurate(h, ve["model"])
@@ -41,7 +53,7 @@ def base_role(h: int, ve: dict, vs: dict) -> tuple:
         return *key, "точная = наиболее точная (59)"
     if key == (vs["series_id"], vs["kl"]):
         return *key, "справочно: исходная полная; наиболее точная — простая версия (59)"
-    return *key, f"справочно: пара не содержит наиболее точную {b['series_id']} + {b['kl']} (59); решение (42) по ней — T1/S, U/S"
+    return *key, f"справочно: пара не содержит наиболее точную {b['series_id']} + {b['kl']} (59); решение (42) по ней — T1/S, U/S, T1–T3/S2"
 
 
 def pair_row(h: int, model: str, e: tuple, s: tuple) -> dict:

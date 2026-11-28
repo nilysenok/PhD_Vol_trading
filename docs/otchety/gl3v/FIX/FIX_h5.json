@@ -22,7 +22,7 @@
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
+   "models_v2/gl3v/stat/series.py": "d7e2a16662c597869598faa11a1023d101e756b626eb6bd5b00a6efc1aa6a13b",
    "models_v2/gl3v/t1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "models_v2/gl3v/t1/check.py": "f042ed51777825b0c402cf6385a8c0edf9bf70ba40dd521a43425934a2fdb9bd",
    "models_v2/gl3v/t1/cycle.py": "ce196b702dde84c1ab24f7eb004d15af458aebdc1c36a1f0232e345401cffd36",
@@ -100,7 +100,14 @@
    "models_v2/gl3v/t1s/s_report.py": "f85ea0049f060cceac51621ee4d859190ce7be2d1ba75e23d5bbcc0e765bc251",
    "models_v2/gl3v/t1s/s_run.py": "277b7edf4f0fa7d1c9bd8a5553a5f41da4514f0a6660e0d47688399c23d982aa",
    "models_v2/gl3v/t1s/s_spec.py": "61ecafacfe6535efb0da017a87ae23c870aad275b468a37122650b25cd232d90",
-   "models_v2/gl3v/t1s/s_tables.py": "1c2052f373d483f8cebc5f40d4cf2aae99ba6ae4a2b86f978e053748e79c49b0"
+   "models_v2/gl3v/t1s/s_tables.py": "1c2052f373d483f8cebc5f40d4cf2aae99ba6ae4a2b86f978e053748e79c49b0",
+   "models_v2/gl3v/t1s2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "models_v2/gl3v/t1s2/s2_calc.py": "a39a4780d1817aa75ba31a299dd949ac7c60ca7ce3e26f737e6d9402bedb1736",
+   "models_v2/gl3v/t1s2/s2_report.py": "37fd329fb40ada67dfd3cb7e6b0ce4ec32c84d8ddc431a7b027eb44fedaafd50",
+   "models_v2/gl3v/t1s2/s2_run.py": "3eeccbf928bd51da345f06c7dc7ffb4d954232ed395235932b9345006fe9d165",
+   "models_v2/gl3v/t1s2/s2_spec.py": "a1e06251ea622386f05fae7d3b8b30ad1e3fd951d7ed7b1a0816872fd47184fe",
+   "models_v2/gl3v/t1s2/s2_specdoc.py": "3815ac8f98159c34bae9f74d5260e399ea7202284ca6d2fabd3635abafdbf04c",
+   "models_v2/gl3v/t1s2/s2_tables.py": "fe46d54597cdb6c8df1eb9174be37c119eb96344f5755a547293f7d3d2a40971"
   },
   "T2+kal": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
@@ -122,6 +129,9 @@
    "models_v2/gl3v/kal/report.py": "b2835437d3d03e628e0f430e868f329855c88f1abb4dec17ca5c2298e98e42d4",
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
+   "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
+   "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
+   "models_v2/gl3v/stat/series.py": "d7e2a16662c597869598faa11a1023d101e756b626eb6bd5b00a6efc1aa6a13b",
    "models_v2/gl3v/t1/engine.py": "b23fb8f6de32b1c5b6ab40c44faca407e4f803791b6a0f8e2824ddaf2afacb47",
    "models_v2/gl3v/t1/feat.py": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8",
    "models_v2/gl3v/t1/fit.py": "c52c9bd7911c558ead6280a8c5fa841910f623f670dd6546eb3ac16171e2fde7",
@@ -167,6 +177,17 @@
    "models_v2/gl3v/t2h/hydr_text.py": "d01016d8a2735f8fd2f5351c8413d3a7b4e8a3104d01849ee56c8bf6d4d9d7bf",
    "models_v2/gl3v/t2h/simp.py": "5f28b80225f0ae69eba350ddcbfa1e8d44bb6a1b1edc4511c248471b5abd34fe",
    "models_v2/gl3v/t2h/simp_out.py": "d7c0430e9e8ff3db6f4cada17396d2f99aad9ef5c21c6ae4a91730ebf3c63aa5",
+   "models_v2/gl3v/t2s2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "models_v2/gl3v/t2s2/calc.py": "0adfe708686898c004e01dd99cbf184b691fc9719e7af65a69f8fb33351d8be2",
+   "models_v2/gl3v/t2s2/chain.py": "7e5a55658f7ca5f94f6939090c1da7a0c4d30379bd97065903d12e1a07a855c9",
+   "models_v2/gl3v/t2s2/cplx.py": "f02a5978ee9ca0eac1e116ac7cafdc995b2c8aa44633ffb98b85d546e55d2396",
+   "models_v2/gl3v/t2s2/rep_dev.py": "d9d53513ae404d641019f7642fb161c7777694e8036bdb7cf9a152b54d7792a5",
+   "models_v2/gl3v/t2s2/rep_full.py": "c6af8b32473d974d8d38a6a2af1bcf86135bcb0ae50fcde2dba91c67db96f67d",
+   "models_v2/gl3v/t2s2/report.py": "695f27ae4f7451c65c856e2d1b9d7de757610af84c5a38b331f54e8e0e06de80",
+   "models_v2/gl3v/t2s2/run.py": "2a1f21f95337ac04536d92dc1f49a380fb4b6522fa2e3955cbc356d7e2b74bfc",
+   "models_v2/gl3v/t2s2/sel.py": "2f3aeb4fe2a741c38f401dabe774afeee53a51155ebfa432bedd4a284cc8242f",
+   "models_v2/gl3v/t2s2/spec.py": "9bc8a3035b4d03a49c8f4da37adfe0e298ce9974afe14dc6704c890c6bacd79c",
+   "models_v2/gl3v/t2ust/calc.py": "a11a2ab061091e623b917aef2d1fc80d8667e63c9e495dcd5bcebf9448a32687",
    "models_v2/gl3v/upr/calc.py": "87b1ce17fce045b13e0aad9c1d5d371c06d2beab69f6fdd7aed8fd42bf12517e",
    "models_v2/gl3v/upr/nums.py": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3",
    "models_v2/gl3v/upr/series.py": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219",
@@ -194,7 +215,7 @@
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
+   "models_v2/gl3v/stat/series.py": "d7e2a16662c597869598faa11a1023d101e756b626eb6bd5b00a6efc1aa6a13b",
    "models_v2/gl3v/t1/engine.py": "b23fb8f6de32b1c5b6ab40c44faca407e4f803791b6a0f8e2824ddaf2afacb47",
    "models_v2/gl3v/t1/feat.py": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8",
    "models_v2/gl3v/t1/fit.py": "c52c9bd7911c558ead6280a8c5fa841910f623f670dd6546eb3ac16171e2fde7",
@@ -248,26 +269,34 @@
    "models_v2/gl3v/t3c6/fit.py": "cfd4cfe7702118d94adf8b4a1e6d81fd3c0d38e2fa0fb6a5748e877f29b98e5f",
    "models_v2/gl3v/t3c6/report.py": "883b632862e7686da49279bfedb278176ee1ee3d2b66d431f6c36d63d4aca11b",
    "models_v2/gl3v/t3c6/run.py": "765a2f9d621b0b7013ca7bfbea80781f31cb1c9f864aa7b9014b1edf5a980dac",
+   "models_v2/gl3v/t3s2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "models_v2/gl3v/t3s2/chain.py": "fc586e48de0d6766a7b0d32115be41e43e0cda704b59a3e4223934d490da0c32",
+   "models_v2/gl3v/t3s2/fit.py": "2c1fdcac18f7c05b885ee47e1766286c005af261f2c72de030001f2d62bc84e8",
+   "models_v2/gl3v/t3s2/measure.py": "8b7fea6df555d866a962054858b890825aa17faf8712d0c9fa7bf2ec125ea3f5",
+   "models_v2/gl3v/t3s2/report.py": "cb000e99855ee3bdf906f04be0bd4457b82af08f6ddc4a9f361e564a72d44903",
+   "models_v2/gl3v/t3s2/run.py": "abafe58eb24cdc88f288b1059d18fead511e7b096da3d230250b220aa6c2eab4",
+   "models_v2/gl3v/t3s2/sel.py": "61eac97a9edd3ffc4ad9634759dba2af4be0c3c25d3e0ae4eba46e4b113eec90",
+   "models_v2/gl3v/t3s2/spec.py": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5",
    "models_v2/gl3v/upr/nums.py": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3",
    "models_v2/gl3v/upr/series.py": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219",
    "models_v2/gl3v/upr/spec.py": "7fd5502d4d0c36bfdad13ea10b1c5f2b5408ce73ce33598fa55cd41fffc5bae3",
    "models_v2/gl3v/us/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "models_v2/gl3v/us/chain.py": "e2bfb35df87aa7d26e798feb9373f670449bc1dbe9cd59630e4b54fc819780c1",
    "models_v2/gl3v/us/lgbc.py": "9c11474f493bdfe2ab2c7e9b726f7f4d5e98450d3d3845024b37ee78493e1784",
-   "models_v2/gl3v/us/report.py": "d723aaf4449ec4b7d7949d320c6aae25540bc5e165ceef0a1913af88ac845e80",
+   "models_v2/gl3v/us/report.py": "ed111e67a2e5c7e28921b0dd0aafb5c958fda835bf97d8b6898959336d8420d2",
    "models_v2/gl3v/us/run.py": "b7d372b57b807defe0d3861305eab7621ea94d9303104db78cfb51dc27b1625e",
    "models_v2/gl3v/us/sel.py": "1587df9f3b06d4ca02e6572fb73efb7dc9818f1fdd7c675b80cf886bbebd72d4",
    "models_v2/gl3v/us/spec.py": "98755cca2ad3daa53dbdade43c8907397f08479931e76998f5e2e77ab7273baf",
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "f9c22c68fa6a8ae3fe96dcb1345687d4b6d4c185",
+ "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
  "h": 5,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1+kal",
-   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
+   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -290,7 +319,7 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL (точная = наиболее точная, (59)) против K6x0; (49)",
+    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL (точная = наиболее точная, (59)) против K6x0; T1/S2/S2_DEV.md: ни один кандидат S2 не прошёл (42), текущая простейшая K6x0 остаётся; (49), (91)",
     "roles": [
      "exact"
     ]
@@ -327,7 +356,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
+   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -350,7 +379,7 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL против K6x0: принята простая (а и б); T1/S/S_DEV.md разд. 1 строка h=5 S1: потеря 1,46 % граница 3,30 % — не принята; S0 = K6x0 остаётся простейшей; (49), (55)",
+    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL против K6x0: принята простая (а и б); T1/S/S_DEV.md разд. 1 строка h=5 S1: потеря 1,46 % граница 3,30 % — не принята; T1/S2/S2_DEV.md: P1, R1, F1, C1 не приняты; S0 = K6x0 остаётся простейшей; (49), (55), (91)",
     "roles": [
      "simplest",
      "recommended"
@@ -385,7 +414,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
+   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -450,7 +479,7 @@
   },
   {
    "code_group": "T2+kal",
-   "code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
+   "code_sha": "c79ff396d82c77978ab2cfaacfcad908741586bd2394d2e79a4178a2f8798137",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -473,14 +502,12 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 XGBoost: простая принята (а и б), потеря −8,03 % граница 0,21 % против исходной полной (среднее потерь зёрен, (61)); U/S/S_DEV.md XGBoost h5: US.X1 не принята (б) — T2U.Kv.r2 остаётся; она же наиболее точная по М17 dev (0,3802 против 0,4134), (59): точная = простая = рекомендованная; (49), (55)",
+    "decision": "(92) п. 3: точная прежняя (решение дирижёра, задание Р5-FIXV); T2/S2/S2_DEV.md: принятая по (42) T2S2.D1 имеет М17 dev 0,3774 против 0,3802 — по (92) п. 1 она же была бы точной, роль «точная» у D1 — одна строка этого файла (в ней убрать метку и поменять роли); STAT/NI_FIX.csv h=5 XGBoost; (49), (59), (92)",
     "roles": [
-     "exact",
-     "simplest",
-     "recommended"
+     "exact"
     ]
    },
-   "recommended": true,
+   "recommended": false,
    "role": "exact",
    "series": {
     "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
@@ -514,7 +541,68 @@
   },
   {
    "code_group": "T2+kal",
-   "code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
+   "code_sha": "c79ff396d82c77978ab2cfaacfcad908741586bd2394d2e79a4178a2f8798137",
+   "d1_dev": 0.3772887117377005,
+   "d1_full": 0.6380999346498301,
+   "h": 5,
+   "kl": "KL1",
+   "m17_dev": 0.3774208954440446,
+   "m17_full_cal": 0.623946744459791,
+   "m17_full_raw": 0.7492173202233374,
+   "model": "XGBoost",
+   "n_inputs": 8.0,
+   "numbers": {
+    "d1_dev": 0.3772887117377005,
+    "d1_dev_raw": 0.4106400609417372,
+    "d1_full": 0.6380999346498301,
+    "d1_full_raw": 0.769378666107805,
+    "m17_dev": 0.3774208954440446,
+    "m17_dev_raw": 0.41065009034581373,
+    "m17_full": 0.623946744459791,
+    "m17_full_raw": 0.7492173202233374
+   },
+   "numbers_source": "пересчёт из рядов T2S2.D1 h5 (3 зерна, КЛ KL1 — `kal.calc` по закрытым парам)",
+   "problems": [],
+   "r4": {
+    "decision": "T2/S2/S2_DEV.md h5: D1 (аддитивные пни, глубина 1) потеря −0,730 % граница −0,112 % против T2U.Kv.r2 — принята (а и б); против D1 ступени T80, T65, G100, R2, K2–K4 не проходят (б) (VERIFY_R5S.md замечание 2); T2/S2/S2_FULL.md М17 full 0,6239; VERIFY_R5S.md разд. 1–2 (воспроизведено); толкования (42), (91), (95)",
+    "roles": [
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "simple",
+   "series": {
+    "data/regen/gl3v/U/T2S2/D1_h5_s42.parquet": "6827a4ac49770794fa13c80a8849ee2f33116ffd357da6cafcf7d56bfa2058f3",
+    "data/regen/gl3v/U/T2S2/D1_h5_s43.parquet": "172c7a5968dfb7ace10733333d061b61f49657ec01b512ce955b8293ea3a2c2a",
+    "data/regen/gl3v/U/T2S2/D1_h5_s44.parquet": "f4629cc546ad827e8ea60c41bac4e3b5768d7efa3987797280a2bcb355442973"
+   },
+   "series_id": "T2S2.D1",
+   "team": "T2",
+   "verify": {
+    "kl": {
+     "refs": [
+      "VERIFY_R5S.md: T2S2.D1 h5 (КЛ1) | 0,6239 | 0,6239 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_R5S.md: T2S2.D1 h5 (КЛ1) | 0,6239 | 0,6239 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_R5S.md: T2S2.D1 h5 (КЛ1) | 0,6239 | 0,6239 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    }
+   }
+  },
+  {
+   "code_group": "T2+kal",
+   "code_sha": "c79ff396d82c77978ab2cfaacfcad908741586bd2394d2e79a4178a2f8798137",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -560,7 +648,8 @@
     },
     "raw": {
      "refs": [
-      "VERIFY_FULL.md: XGBoost T2 FULL h5 (`FULL.r2`) | 0,80943 / 0,83906 | 0,8094 / 0,8391 | 0,930 — достигнута — воспроизведено; № 213 не влияет"
+      "VERIFY_FULL.md: XGBoost T2 FULL h5 (`FULL.r2`) | 0,80943 / 0,83906 | 0,8094 / 0,8391 | 0,930 — достигнута — воспроизведено; № 213 не влияет",
+      "VERIFY_R5.md: 5 | XGBoost h22 full: М17 с HYDR → без | 1,0750 → 1,1028 | 1,0750 → 1,1028 — воспроизведено"
      ],
      "status": "воспроизведено"
     },
@@ -574,7 +663,99 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
+   "code_sha": "f7e8fe12bc71e173dfe9ed683fb3652773dfb1dbf8db5ed2f0a79c51f6288bc6",
+   "d1_dev": 0.3678424248887688,
+   "d1_full": 0.6523456463712387,
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet",
+      "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet",
+      "data/regen/gl3v/T3/T3S2.R2.full.h5.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet",
+      "data/regen/gl3v/T3/T3S2.R2.full.h5.s44.parquet"
+     ]
+    ]
+   },
+   "h": 5,
+   "kl": "KL1",
+   "m17_dev": 0.36800554091273596,
+   "m17_full_cal": 0.6357225709135929,
+   "m17_full_raw": 0.7632048172592089,
+   "model": "LightGBM",
+   "n_inputs": 23.0,
+   "numbers": {
+    "d1_dev": 0.3678424248887688,
+    "d1_dev_raw": 0.3912194482009864,
+    "d1_full": 0.6523456463712387,
+    "d1_full_raw": 0.7857348600455692,
+    "m17_dev": 0.36800554091273596,
+    "m17_dev_raw": 0.3912342904681037,
+    "m17_full": 0.6357225709135929,
+    "m17_full_raw": 0.7632048172592089
+   },
+   "numbers_source": "пересчёт из рядов T3S2.R2 h5 (3 зерна, dev + добавка 2022–2025, КЛ1 — `kal.calc` по закрытым парам)",
+   "problems": [],
+   "r4": {
+    "decision": "T3/S2/S2_DECISIONS.json R2 (общие HP, переобучение раз в 2 года): потеря −1,398 % граница −0,107 % против H1 (накопленная база) — принята (а и б); наименьший М17 dev среди принятых (0,3680 против US.L4 0,3742), (59), (92) п. 1; T3S2.R4 (0,3656) не прошла (42) и точной не становится; T3/S2/S2_FULL.md М17 full 0,6357; VERIFY_R5S.md разд. 1–2 (воспроизведено); (42), (91), (95)",
+    "roles": [
+     "exact",
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "exact",
+   "series": {
+    "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
+    "data/regen/gl3v/T3/T3S2.R2.full.h5.s43.parquet": "3293bc2ac482b8c6e55238652d129fae4ee2fe5a2625ab1ccd0052855f88f100",
+    "data/regen/gl3v/T3/T3S2.R2.full.h5.s44.parquet": "c032cf7d0c5cbd74931259178ebd3431d73078697d2fdf309a638fc728bc2df2",
+    "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet": "b006d06170ef7af27bbae4b7cd5c5671a2ee0fb348e04e02aa8f0d673241aab9",
+    "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet": "cd748d8cf0769fea94d5ef020992327e923509865524de6eb7bd056e888b386e",
+    "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet": "53baaece1b88663bd535be15f88acac5004406c637cf89dfb43cdb67c55b3e33"
+   },
+   "series_id": "T3S2.R2",
+   "team": "T3",
+   "verify": {
+    "kl": {
+     "refs": [
+      "VERIFY_R5S.md: T3S2.R2 h5 (КЛ1, dev + full-часть) | 0,6357 | 0,6357 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_R5S.md: T3S2.R2 h5 (КЛ1, dev + full-часть) | 0,6357 | 0,6357 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_R5S.md: T3S2.R2 h5 (КЛ1, dev + full-часть) | 0,6357 | 0,6357 | Δ 0 — воспроизведено (разд. 1–2); (95)"
+     ],
+     "status": "воспроизведено"
+    }
+   }
+  },
+  {
+   "code_group": "T3+kal",
+   "code_sha": "f7e8fe12bc71e173dfe9ed683fb3652773dfb1dbf8db5ed2f0a79c51f6288bc6",
    "d1_dev": 0.37402110267595823,
    "d1_full": 0.6489046348174152,
    "h": 5,
@@ -597,15 +778,11 @@
    "numbers_source": "пересчёт из рядов Us.L4.h5.s42-44 (КЛ1 по закрытым парам, kal.calc)",
    "problems": [],
    "r4": {
-    "decision": "U/S/S_DEV.md LightGBM h5 строка US.L4: принята (а и б); US.L5 не принята; U/S/S_FULL.md US.L4 М17 full 0,6328; наиболее точная по М17 dev (0,3742), (59): точная = простая = рекомендованная; (42), (50), (55)",
-    "roles": [
-     "exact",
-     "simplest",
-     "recommended"
-    ]
+    "decision": "U/S/S_DEV.md LightGBM h5 строка US.L4: принята (а и б); U/S/S_FULL.md US.L4 М17 full 0,6328; (42), (50), (55)",
+    "roles": []
    },
-   "recommended": true,
-   "role": "exact",
+   "recommended": false,
+   "role": "extra:прежняя точная и простая (вытеснена T3S2.R2 по (59), (92))",
    "series": {
     "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
     "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
@@ -636,7 +813,7 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
+   "code_sha": "f7e8fe12bc71e173dfe9ed683fb3652773dfb1dbf8db5ed2f0a79c51f6288bc6",
    "d1_dev": 0.4037,
    "d1_full": 0.7952,
    "h": 5,
@@ -699,7 +876,7 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
+   "code_sha": "f7e8fe12bc71e173dfe9ed683fb3652773dfb1dbf8db5ed2f0a79c51f6288bc6",
    "d1_dev": 0.3764,
    "d1_full": 0.6651,
    "h": 5,
@@ -754,7 +931,7 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
+   "code_sha": "f7e8fe12bc71e173dfe9ed683fb3652773dfb1dbf8db5ed2f0a79c51f6288bc6",
    "d1_dev": 0.3759,
    "d1_full": 0.6872,
    "h": 5,

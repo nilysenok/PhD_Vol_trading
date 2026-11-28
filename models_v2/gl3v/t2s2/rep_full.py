@@ -77,14 +77,37 @@ def why(h: int, rec: str, cx: dict) -> list:
     return out
 
 
+PIN_EXACT = {5: "B"}  # (92) п. 3, Р5-FIXV: точная h5 — прежняя база; принятая D1 ниже по dev (↺ к (92) п. 1). Откат: убрать запись и метку в `FIX_R4_SPEC.csv`
+
+
+def exact_ids(h: int, ids_ok: list) -> tuple:
+    """(92): (наиболее точная среди принятых по (42), точная по решению). Не прошедшие (42) кандидаты точной не становятся, даже если их М17 dev ниже."""
+    best = min(ids_ok, key=lambda k: row_of(k, h)["dev"]["M17"])
+    return best, PIN_EXACT.get(h, best)
+
+
+def exact_notes(h: int, ids_ok: list) -> list:
+    """Строки под таблицей «три версии»: не прошедшие (42) версии с М17 dev ниже точной ((92) п. 2) и, если точная назначена не по минимуму dev, ↺."""
+    best, ex = exact_ids(h, ids_ok)
+    lo = row_of(ex, h)["dev"]["M17"]
+    rej = [(x["dev"]["M17"], x["id"]) for _, x in D.all_rows(h) if "ni" in x and x["state"] != "принята" and x["dev"]["M17"] < lo]
+    out = ["Не прошли (42) и по (92) точной не становятся, хотя М17 dev ниже: " + ("; ".join(f"`T2S2.{i}` ({v:.4f})" for v, i in sorted(rej)) + "." if rej else "таких нет.")]
+    if best != ex:
+        out.append(f"↺ (92) п. 3 и Р5-FIXV: точной остаётся прежняя `{S.series_id(ex, h)}` (М17 dev {D.f(lo)}), хотя принятая по (42) `{S.series_id(best, h)}` ниже по dev "
+                   f"({D.f(row_of(best, h)['dev']['M17'])}); по (92) п. 1 точной была бы она. Чтобы назначить точной `{S.series_id(best, h)}`: убрать запись `PIN_EXACT` (`t2s2/rep_full.py`) "
+                   "и метку «(92) п. 3» у строки точной в `FIX_R4_SPEC.csv`, затем переиздать FIX.")
+    return out
+
+
 def three(h: int, rec: str, cx: dict, ids_ok: list) -> list:
-    ids = ["B"] + chain.all_done(h)
-    best = min(ids, key=lambda k: row_of(k, h)["dev"]["M17"])
+    best = exact_ids(h, ids_ok)[1]
+    lab = ("наиболее точная корректная (92): наименьший М17 dev среди принятых по (42), не прошедшие точной не становятся" if best == exact_ids(h, ids_ok)[0]
+           else "точная прежняя по (92) п. 3 (↺ ниже таблицы); не прошедшие (42) точной не становятся")
     goal_ok = [k for k in ids_ok if row_of(k, h)["full"]["M17"] <= S.GOAL[h]]
     simple = min(goal_ok, key=lambda k: (cx[k]["leaves_model"], cx[k]["features"], cx[k]["n_models"]))
     fl = (lambda k: D.f(row_of(k, h)["full"]["M17"]) if "full" in row_of(k, h) else "full не считался (70)")
     return D.tab(["версия по Ж-316 п. 5", "ряд", "М17 dev", "М17 full", "листьев на модель"],
-                 [["наиболее точная корректная (наименьший М17 dev среди считанных)", S.series_id(best, h), D.f(row_of(best, h)["dev"]["M17"]), fl(best), f"{cx[best]['leaves_model']:.0f}"],
+                 [[lab, S.series_id(best, h), D.f(row_of(best, h)["dev"]["M17"]), fl(best), f"{cx[best]['leaves_model']:.0f}"],
                   ["наиболее простая, достигающая цели (принятая по (42), М17 full ≤ цели)", S.series_id(simple, h), D.f(row_of(simple, h)["dev"]["M17"]), fl(simple), f"{cx[simple]['leaves_model']:.0f}"],
                   ["рекомендованная для диссертации (по (42), простейшая принятая)", S.series_id(rec, h), D.f(row_of(rec, h)["dev"]["M17"]), fl(rec), f"{cx[rec]['leaves_model']:.0f}"]])
 
@@ -98,7 +121,7 @@ def full_block(h: int, rec: str) -> list:
     out = [f"## {D.LABEL[h]}", "", "М17 full 2017–2025 (КЛ каждой версии выбрана на её собственном ряде по dev; full — результат принятых, не выбор (70), (71)):", ""] + full_table(h, ids_ok) + [""]
     out += ["Сложность (43), (88): параметры = число листьев всех деревьев модели (из обученных моделей; среднее по моделям года-якоря и зёрен); время — медиана трёх повторов, "
             "`n_jobs = 1`, год 2025, зерно 42, одна модель на все бумаги; прогноз — на строках SBER за год. Граница Парето — (М17 dev, параметры) среди базы и принятых:", ""]
-    out += cplx_table(h, cx, pare) + [""] + three(h, rec, cx, ids_ok) + [""]
+    out += cplx_table(h, cx, pare) + [""] + three(h, rec, cx, ids_ok) + [""] + exact_notes(h, ids_ok) + [""]
     out += [f"**Рекомендованная `{S.series_id(rec, h)}`: М17 full {v:.4f} при цели {g:.3f}** — " + (f"цель превзойдена на {100 * (g - v) / g:.1f} % (принимается с фактическим результатом; запас допустимой потерей не считался)." if v <= g else "цель не достигнута."), ""]
     out += ["М17 full и М17 full без HYDR (диагностика (45), просмотр (71): определение М17 не меняется):", ""] + hydr_table(h, ids_ok) + [""] + why(h, rec, cx) + [""]
     return out

@@ -3,13 +3,13 @@
 Генерируется; руками не править. Рисунки и таблицы строятся из одних рядов: снимок `TAB/TAB3_SNAPSHOT.json`; числа CSV рисунка равны ячейкам `TAB_ITOG_*` (проверяется `--check` и тестами). Три панели PNG: первоначальная (числа скриптов диссертации, `DISS/ISHODNYE.csv`), воспроизведённая (сохранённые прогнозы), итоговая (снимок TAB3). Рисунки 3.4–3.6 — плоские столбцы вместо 3D оригинала (читаемость трёх панелей; числа те же). Гибрид h5/h22 подписан по (47): резерв, не гибрид; h1 — «ждёт» до цикла 4. 3.7–3.9 — та же версия гибрида, что в табл. 3.6 (проверка `tie`).
 
 Входы (sha256 байтов):
-- `docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json` `37d4234a2ec4`
+- `docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json` `044968e812c9`
 - `docs/otchety/gl3v/DISS/ISHODNYE.csv` `234bfa91a828`
 - `docs/otchety/gl3v/M17/M17_YEAR.csv` `4375624b7780`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.1.csv` `de6c2fd5fb74`
-- `docs/otchety/gl3v/TAB/TAB_ITOG_3.2.csv` `1ef62755bb71`
+- `docs/otchety/gl3v/TAB/TAB_ITOG_3.2.csv` `5d6dffcd2faa`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv` `6be7f52ad46f`
-- `docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv` `f5bdda36fd14`
+- `docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv` `288a84011cfe`
 
 | № | Подпись | Период | Модели | Агрегация | Версия гибрида | CSV | Рисунок | Старый скрипт |
 |---|---|---|---|---|---|---|---|---|
@@ -19,8 +19,8 @@
 | 3.4 | Сравнение QLIKE по горизонтам: HAR-J и GJR-GARCH | тест 2019 (обучение ≤ 2018, оценка 2019), М17 — среднее по 17 бумагам | HAR-J, GJR-GARCH | тест 2019, одна и та же выборка 17 бумаг; QLIKE по столбцу «итоговый» TAB_ITOG_3.1 | — | `FIG_ITOG_3.4.csv` `c5d938b2e1b3` | `FIG_ITOG_3.4.png` | moex_volatility/dissertation_materials/chapter_3_1/plot_section_3_1_final.py (fig_3_1d_3d.png) |
 | 3.5 | Средний QLIKE по классам моделей и горизонтам | тест 2019 (обучение ≤ 2018, оценка 2019), М17 — среднее по 17 бумагам | Гибридная, Бустинг, RNN, Классическая | среднее итоговых значений моделей класса (TAB_ITOG_3.5); класс без одной из моделей не считается | — | `FIG_ITOG_3.5.csv` `d3d42eff65d1` | `FIG_ITOG_3.5.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_fig_3_8.py (fig_3_8_categories_3d.png) |
 | 3.6 | Все семь моделей по трём горизонтам | тест 2019 (обучение ≤ 2018, оценка 2019), М17 — среднее по 17 бумагам | HAR-J, XGBoost, LightGBM, Гибрид, GJR-GARCH, LSTM, GRU | тест 2019, одна и та же выборка 17 бумаг; QLIKE по столбцу «итоговый» TAB_ITOG_3.5 | T2019 (тест 2019), см. TAB_ITOG_3.5 | `FIG_ITOG_3.6.csv` `72e7fdfecbd5` | `FIG_ITOG_3.6.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_fig_3_5.py (fig_3_5_all_models_3d.png) |
-| 3.7 | QLIKE по годам, скользящая валидация, горизонт H=1 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | D1 (цикл 2) на ключах FIX_h1 | `FIG_ITOG_3.7.csv` `1e5f1c1e3a21` | `FIG_ITOG_3.7.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_5_qlike_by_year_h1.png) |
-| 3.8 | QLIKE по годам, скользящая валидация, горизонт H=5 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | резерв = HAR-C T1-C3B-HARC-F (KL1), (47) | `FIG_ITOG_3.8.csv` `0c6ea48ebf21` | `FIG_ITOG_3.8.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_6_qlike_by_year_h5.png) |
-| 3.9 | QLIKE по годам, скользящая валидация, горизонт H=22 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | резерв = LightGBM T3c3.F3 (KL0), (47) | `FIG_ITOG_3.9.csv` `012f1d355db1` | `FIG_ITOG_3.9.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_7_qlike_by_year_h22.png) |
+| 3.7 | QLIKE по годам, скользящая валидация, горизонт H=1 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | D1 (цикл 2) на ключах FIX_h1 | `FIG_ITOG_3.7.csv` `4dcb4606dfa6` | `FIG_ITOG_3.7.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_5_qlike_by_year_h1.png) |
+| 3.8 | QLIKE по годам, скользящая валидация, горизонт H=5 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | резерв = HAR-C T1-C3B-HARC-F (KL1), (47) | `FIG_ITOG_3.8.csv` `497bfb33b0c8` | `FIG_ITOG_3.8.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_6_qlike_by_year_h5.png) |
+| 3.9 | QLIKE по годам, скользящая валидация, горизонт H=22 | по годам 2017–2025, М17 — среднее по 17 бумагам; год — по датам прогноза | HAR-J, XGBoost, LightGBM, Гибрид | общие ключи семи рядов (как табл. 3.2); 2017 — свои ключи модели: на общих ключах год не определён (у GJR-GARCH M7 нет MTLR в 2017) | резерв = LightGBM T3c3.F3 (KL0), (47) | `FIG_ITOG_3.9.csv` `d4c24ae1186d` | `FIG_ITOG_3.9.png` | moex_volatility/dissertation_materials/chapter_3_2/plot_qlike_by_year.py (fig_3_7_qlike_by_year_h22.png) |
 
 Скрипт построения: `models_v2/gl3v/fig4/build.py` (модули `fig4/*`).

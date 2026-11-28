@@ -65,9 +65,21 @@ def cal_tables() -> list:
     return out
 
 
+def _accepted() -> set:
+    return {r["id"] for r in chain.status() if r["status"] == "принята" and r["dim"] != "cal"}
+
+
 def best_dev(base0: dict) -> tuple:
-    c = [(base0["M17"], "US.L4")] + [(d["dev"]["M17"], "T3S2." + d["id"]) for d in chain.load() if d["dim"] != "cal"]
-    return min(c)
+    """(92): наименьший М17 dev среди базы и принятых по (42); не прошедшие (42) кандидаты точной не становятся."""
+    ok = _accepted()
+    return min([(base0["M17"], "US.L4")] + [(d["dev"]["M17"], "T3S2." + d["id"]) for d in chain.load() if d["dim"] != "cal" and d["id"] in ok])
+
+
+def rejected_below(best: tuple) -> str:
+    """Не прошедшие (42) кандидаты с М17 dev ниже точной ((92) п. 2) — текстом."""
+    ok = _accepted()
+    low = sorted((d["dev"]["M17"], "T3S2." + d["id"]) for d in chain.load() if d["dim"] != "cal" and d["id"] not in ok and d["dev"]["M17"] < best[0])
+    return "; ".join(f"`{i}` ({v:.4f})" for v, i in low) or "таких нет"
 
 
 def header(scope: str) -> list:
@@ -85,7 +97,7 @@ def build_dev() -> str:
     best = best_dev(base0)
     simp = chain.simplest_id()
     out += [f"Накопленное состояние принятых изменений: {chain.accepted_state()}. Простейшая прошедшая версия: `{'T3S2.' + simp if simp != S.BASE_ID else 'US.L4'}`. "
-            f"Наиболее точная корректная по М17 dev: `{best[1]}` ({best[0]:.4f}).", "",
+            f"Наиболее точная корректная (92) — наименьший М17 dev среди принятых по (42): `{best[1]}` ({best[0]:.4f}); не прошли (42) и точной не становятся: {rejected_below(best)}.", "",
             "Измерения: отказ кандидата останавливает только своё измерение (карточка §3); устойчивость (87) — графы «лет»/«бумаг» без порога.", "",
             "↺ Графы «лет»/«бумаг» сначала записаны в `S2_DECISIONS.json` с перепутанными аргументами `pair_L` (прежние значения — поле `robust_wrong_inverted`); поправлены тем же листом, "
             "тест `test_robust_counts_years_and_tickers_where_candidate_not_worse`. Решения (42), потери и границы получены из `ni_upper` и не затронуты. Правка `sel.py` (только `robust`) "
@@ -145,7 +157,8 @@ def conclusion(vs: list) -> list:
             f"- рекомендованная и простейшая, достигающая цели: `{S.series_id(simp)}` + {v['pick']}, М17 full {v['full']:.4f} при цели {S.GOAL:.3f} "
             f"({goal_txt}); против US.L4: М17 dev {v['dev']:.4f} против {base['dev']:.4f}, "
             f"М17 full {v['full']:.4f} против {base['full']:.4f};",
-            f"- наиболее точная корректная по М17 dev (59): `{best[1]}` ({best[0]:.4f}); если это не рекомендованная — она не прошла (42) как более простая, full для неё не считался;", "- запас до цели допустимой потерей точности не считается: версия принята по (42) на dev, а не из-за запаса;", "",
+            f"- наиболее точная корректная (92): наименьший М17 dev среди принятых по (42) — `{best[1]}` ({best[0]:.4f}); не прошли (42) и точной не становятся, хотя М17 dev ниже: {rejected_below(best)} "
+            "(full для них не считался);", "- запас до цели допустимой потерей точности не считается: версия принята по (42) на dev, а не из-за запаса;", "",
             "**Почему не проще** (кандидаты проще не прошли (42)):", ""] + [f"- {t}" for t in rej] + [
             "", f"**Почему не сложнее:** версия `US.L4` (HP по годам, ежегодное переобучение) на dev хуже выбранной ({base['dev']:.4f} против {v['dev']:.4f}, "
             f"{100 * (v['dev'] / base['dev'] - 1):+.2f} %), на full лучше на {100 * (1 - base['full'] / v['full']):.2f} % ({base['full']:.4f} против {v['full']:.4f}); "

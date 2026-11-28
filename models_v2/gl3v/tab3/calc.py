@@ -26,11 +26,14 @@ def version_of(snap: dict, model: str, h: int) -> dict:
     v = S.pick(snap, model, h)
     if v is None:
         return {"wait": "в снимке FIX нет рекомендованной версии"}
-    return {"files": v["files"], "series_id": v["series_id"], "kl": v["kl"], "label": f"{v['series_id']} ({v['kl']}), рекомендованная", "calib": v.get("calib")}
+    return {"files": v["files"], "series_id": v["series_id"], "kl": v["kl"], "label": f"{v['series_id']} ({v['kl']}), рекомендованная", "calib": v.get("calib"), "s2": v.get("s2")}
 
 
 def frames_of(x: dict) -> list:
     """Кадры ряда клетки: сохранённые файлы или (US.*) калибровка КЛ по закрытым парам из `us.sel` без обучения."""
+    if x.get("s2"):  # версии S2 (Р5-FIXV): тот же путь, что в STAT, окно full
+        from ..stat import series as SS  # noqa: PLC0415
+        return SS.version_frames(x["s2"], "full")
     if x.get("calib"):
         from ..us import sel  # noqa: PLC0415
         return sel.final_frames(x["calib"]["k"], x["calib"]["kl"])

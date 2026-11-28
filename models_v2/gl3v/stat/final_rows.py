@@ -33,9 +33,14 @@ def is_reserve(sig: str) -> bool:
     return sig.startswith("резерв")
 
 
-def base_frames(h: int, model: str, window: str) -> tuple:
-    """(кадры, id версии): наиболее точная версия модели (59) по `ni_fix.most_accurate`; full-файл LightGBM h22 — по `OVERRIDE`."""
-    v = ni_fix.most_accurate(h, model)
+def base_version(h: int, model: str, which: str = "exact") -> dict:
+    """Версия базы: «exact» — с ролью «точная» ((59), (92)), «rec» — рекомендованная ((98)); в Ж1 / Ж1р гибрид сравнивается с обеими рядом."""
+    return ni_fix.exact_version(h, model) if which == "exact" else tek_rows.base_version(h, model)
+
+
+def base_frames(h: int, model: str, window: str, which: str = "exact") -> tuple:
+    """(кадры, id версии): точная версия модели ((59), (92), роль «exact» манифеста) или рекомендованная; full-файл LightGBM h22 — по `OVERRIDE`."""
+    v = base_version(h, model, which)
     over = OVERRIDE.get((h, v["series_id"], v["kl"]))
     frames = [S.read_frame(over)] if (over and window == "full") else S.version_frames(v, window)
     return frames, f"{v['series_id']} ({v['kl']})"
@@ -77,11 +82,12 @@ def plan(h: int, window: str) -> list:
     hy, sig = hybrid(h, window)
     res = is_reserve(sig)
     rows = []
-    for m in BASES:
-        bf, bid = base_frames(h, m, window)
-        v = ni_fix.most_accurate(h, m)  # версия и КЛ базы — в Ж1 столбцами (Р4-STATKL)
-        meta = {"family": "main", "hyp": HYP_OF[m], "base": f"{m}: {bid}", "base_id": v["series_id"], "base_kl": v["kl"], "model": m, "hybrid": sig, "reserve": res}
-        rows.append(compare(meta, lambda: hy, lambda bf=bf: bf, h, window, keep_L=(window == "full")))
+    for fam, which, sfx in (("main", "exact", ""), ("recommended", "rec", "r")):  # (98): с точными и с рекомендованными версиями рядом
+        for m in BASES:
+            bf, bid = base_frames(h, m, window, which)
+            v = base_version(h, m, which)  # версия и КЛ базы — в Ж1 столбцами (Р4-STATKL)
+            meta = {"family": fam, "hyp": HYP_OF[m] + sfx, "base": f"{m}: {bid}", "base_id": v["series_id"], "base_kl": v["kl"], "model": m, "hybrid": sig, "reserve": res}
+            rows.append(compare(meta, lambda: hy, lambda bf=bf: bf, h, window, keep_L=(window == "full" and fam == "main")))
     for key, lab in tek_rows.EXT:
         meta = {"family": "extended", "hyp": f"ext:{key}", "base": lab, "model": key, "hybrid": sig, "reserve": res}
         rows.append(compare(meta, lambda: hy, lambda key=key: S.current(key, h), h, window))

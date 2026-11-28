@@ -51,7 +51,7 @@ def run() -> int:
         bad.append("статистика не из STAT/FINAL: нужно 9 основных сравнений и 9 пар H1.1–H1.3 × h")
     bad += _m7()
     ids = {(c.model, c.h): c.rec_id for c in cs}
-    if ids[("HAR-J", 1)] != "T1S.S1" or ids[("LightGBM", 5)] != "US.L4":
+    if ids[("HAR-J", 1)] != "T1S2.R1" or ids[("LightGBM", 5)] != "T3S2.R2" or ids[("XGBoost", 5)] != "T2S2.D1" or ids[("XGBoost", 22)] != "T2S2.K3":  # Р5-FIXV: рекомендованные по FIX после S2
         bad.append("рекомендованная версия не по действующему FIX (толкование (68))")
     print("; ".join(bad) if bad else f"известный ответ ок: S, 12 ячеек, резерв гибрида не достижение, 21 статус с определением, счётчик 1 = {cn['достигнуто'][0]}")
     return 1 if bad else 0
