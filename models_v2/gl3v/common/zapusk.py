@@ -59,8 +59,7 @@ def alive(pid: int) -> bool:
     return r.returncode == 0 and r.stdout.strip() != ""
 
 
-def _git(*a: str) -> str:
-    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+from models_v2.gl3v.common.zapusk_zam import _git, git_rev  # noqa: E402  (абсолютный импорт: тесты грузят файл без пакета; Р4-COV п. 4)
 
 
 def _resources(threads: int) -> str:
@@ -76,7 +75,7 @@ def run_wrapped(a, cmd: list[str], path: Path = LOG) -> int:
     out.mkdir(parents=True, exist_ok=True)
     with open(out / f"{a.task}.log", "ab") as lg:
         p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=lg, stderr=subprocess.STDOUT)
-        row = {"task_id": a.task, "pid": p.pid, "started_at": now(), "git_rev": _git("rev-parse", "HEAD"),
+        row = {"task_id": a.task, "pid": p.pid, "started_at": now(), "git_rev": git_rev(cmd),
                "dirty": "да" if _git("status", "--porcelain", "--untracked-files=no") else "нет",
                "model": a.model, "h": a.h, "resources": _resources(a.threads), "status": "running",
                "out_path": str(out), "cmd": " ".join(cmd)}

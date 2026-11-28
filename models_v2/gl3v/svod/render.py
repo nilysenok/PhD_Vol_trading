@@ -12,7 +12,8 @@ ACTIVE = re.compile(r"⟦.*?⟧")  # «Активные расчёты» — с�
 HEAD_GENERAL = ("Модель", "Горизонт", "Диссертация (печатное число)", "Воспроизведение по сохранённым рядам (D1)",
                 "Текущий результат: тест 2019 (М17)", "Текущий результат: full 2017–2025 (М17)",
                 "Текущий результат: full (D1; справочно, исходная агрегация)", "С калибровкой (М17, full; основная по (30))",
-                "Простая версия (М17, full; без / с калибровкой)", "Цель по М17 full ((32))", "Статус проверки", "Статус завершения")  # порядок — Ж-313 п. 14
+                "Простая версия (М17, full; без / с калибровкой)", "Цель по М17 full ((32))", "Статус проверки", "Статус завершения")  # порядок — Ж-313 п. 14 (индексы и последний столбец читают старые тесты)
+HEAD_S = ("Модель", "Горизонт", "Цель по М17 full", "S, % (рекомендованная версия, (42))")  # Р4-COV: S из `cov/cells.py`; отдельная таблица — старые тесты фиксируют столбцы общей
 HEAD_CONTROL = ("Модель", "h=1", "h=5", "h=22", "Активные расчёты", "Задачи кодера", "Следующий этап")
 
 
@@ -31,6 +32,8 @@ def _table(head: tuple, rows: list) -> list:
 def _repro(l) -> str:
     if l.repro is None:
         return DASH
+    if l.repro_note:
+        return f"{fmt(l.repro)} ({l.repro_note})"
     return f"{fmt(l.repro)} ({'совпало с печатью' if l.repro_ok else 'не совпало с печатью: А1'})"
 
 
@@ -42,6 +45,12 @@ def _check(l) -> str:
     elif l.status == "таргет достигнут" and l.cur is not None and l.target is not None and l.cur.loto_max > l.target:
         c += f"; неустойчиво: М17 без одной бумаги ({l.cur.loto_max_ticker}) {fmt(l.cur.loto_max)} > цели {fmt(l.target)}"
     return c
+
+
+def s_table(lines: list, smap: dict | None = None) -> list:
+    """Таблица S: `smap` — (модель, h) -> текст S (cov.cells); нет ключа или нет smap — «—»."""
+    smap = smap or {}
+    return _table(HEAD_S, [(l.model, l.h, fmt(l.target), smap.get((l.model, l.h), DASH)) for l in lines])  # h числом: строки с «| h=» — только общая таблица
 
 
 def general(lines: list) -> list:
@@ -86,7 +95,7 @@ def _keys_note(lines: list) -> str:
     return "- Наборы ключей full различаются (строк): " + "; ".join(bad) + ". Сравнение на общем наборе ключей — `M17.md`, разд. 6."
 
 
-def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "", sections: list | None = None) -> str:
+def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "", sections: list | None = None, smap: dict | None = None) -> str:
     out = ["# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)", "",
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
            "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
@@ -96,6 +105,7 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            "таблицы гибрида `docs/otchety/gl3v/T4/C2/{C2,C2H1,C2H22}_*.csv`,`docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). "
            "Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
            "## Общая таблица", ""] + general(lines) + [
+           "", "## Превышение цели S (толкование (42))", ""] + s_table(lines, smap) + [
            "", "Пояснения:",
            "- «Диссертация» — печатное число из `TAB_CELLS.csv` (таблица 3.7 — full D1 для HAR-J, XGBoost, LightGBM, гибрида; таблица 3.6 — тест 2019 для GJR, LSTM, GRU) "
            "с подписью окна. «Воспроизведение» — D1 сохранённого печатного ряда, три знака; при расхождении с печатью — пометка, число печати не заменяется (А1).",
@@ -115,7 +125,11 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            "- «Зафиксирован (FIX_h<h>, коммит …)» — манифест заморозки есть (толкование (28)); «таргет достигнут» — рекомендованная версия манифеста с калибровкой ≤ цели по М17 full. "
            "Это не «горизонт завершён»: завершение — по (28) после решения дирижёра. «Простая версия» при манифесте — версии из манифеста (точная / простая / рекомендованная). "
            "У LightGBM h=1 текущий результат — рекомендованная версия манифеста (в `M17_ALL.csv` её ряда нет). Гибрид — числа из таблиц `T4/C2`; у h=1 full не посчитан.",
-           "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.", ""]
+           "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.",
+           "- «Воспроизведение» у LSTM и GRU — «не воспроизведено: исходный запуск не найден…» (решение владельца 28.11: «Исправить обозначение «совпало» в последней сводке»); "
+           "число строк — из `M7/NN_CLOSE.md`. У гибрида h=5 и h=22 при непринятых ступенях строка называется «резерв = <модель>» (толкование (47)).",
+           "- «S» — превышение цели по рекомендованной версии (толкование (42), `STAT/NI_FIX.csv`); полная главная таблица, восемь счётчиков и матрица готовности — "
+           "`COVERAGE/TSELI_12.md`, `COVERAGE/DISSERTATION_COVERAGE.md`.", ""]
     out += list(sections or []) + ["## Таблица управления работой", ""] + control(lines, och, active)
     if extra:  # снимок журнала: в `--check` не сравнивается (строка с этим префиксом убирается в `normalize`)
         out.insert(out.index("## Окончательно закрыто" if sections else "## Таблица управления работой") - 1, f"- {extra}")

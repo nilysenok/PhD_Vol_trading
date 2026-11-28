@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, NamedTuple
 
-from . import frz, m7t, vrf
+from . import frz, m7t, povtor, vrf
 
 MODELS = ("GJR-GARCH", "LSTM", "GRU", "HAR-J", "XGBoost", "LightGBM", "Гибрид")  # порядок очереди закрытия (блок, п. 2)
 HS = (1, 5, 22)
@@ -78,6 +78,7 @@ class Line:
     evidence: str = DASH  # путь из «ссылки на доказательство»
     cal_sel: str = "KL0"  # выбранная калибровка основной спецификации (KL0 — поправка не принята или KAL_OSN.csv нет)
     shown: str = ""  # статус завершения из манифеста заморозки (FIX_h<h>.json); пусто — статус из STATUSY.csv
+    repro_note: str = ""  # пометка «воспроизведение» (povtor.py): LSTM/GRU «не воспроизведено…», LightGBM h=5; пусто — «совпало / не совпало с печатью»
 
 
 def read_csv(path: Path, name: str) -> tuple[list, list]:
@@ -260,7 +261,8 @@ def _line(m: str, h: int, t: dict, s: dict, src: dict, exists: Callable, probs: 
     if m in TEST19 and t19 is None:
         probs.append(f"{m} h={h}: нет текущего ряда {key} на окне 2019 (тест 2019) в M17_ALL.csv")
     return Line(m, h, diss, label, rep, ok, None if t19 is None else t19.m17, key, target, s["статус"], s["статус проверки"] + (f"; {ov.note}" if ov and ov.note else ""),
-                s["простая версия"], simple, params, cur, cell, sc, sck, evidence_path(s["ссылка на доказательство"]), cal.sel if cal else "KL0", ov.shown if ov else "")
+                s["простая версия"], simple, params, cur, cell, sc, sck, evidence_path(s["ссылка на доказательство"]), cal.sel if cal else "KL0", ov.shown if ov else "",
+                povtor.note(m, h, ok, diss, rep, src.get("nn")))
 
 
 def assemble(tseli: list, statusy: list, ochered: list, src: dict, exists: Callable) -> tuple[list, dict, list]:

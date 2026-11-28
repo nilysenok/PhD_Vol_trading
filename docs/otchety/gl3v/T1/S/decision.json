@@ -1,0 +1,78 @@
+{
+ "h1": {
+  "h": 1,
+  "steps": [
+   {
+    "cand": "S1",
+    "h": 1,
+    "selected_kl": "KL1",
+    "params": 5,
+    "slopes": 3,
+    "n_rows": 21454,
+    "m17_simple": 0.28437962475772566,
+    "m17_exact": 0.2836106420018244,
+    "loss_pct": 0.27114030364780994,
+    "upper90_pct": 0.8741759688557375,
+    "cond_a": true,
+    "cond_b": true,
+    "passed": true,
+    "B": 2000,
+    "seed": 2811,
+    "loss_vs_prev_pct": 0.22047331335011133,
+    "seconds": 0.042
+   },
+   {
+    "cand": "S2",
+    "h": 1,
+    "status": "совпадает с S1 (потикерная КЛ4 не выбрана)"
+   },
+   {
+    "cand": "S3",
+    "h": 1,
+    "selected_kl": "KL1",
+    "params": 4,
+    "slopes": 2,
+    "n_rows": 21454,
+    "m17_simple": 0.2916924790505996,
+    "m17_exact": 0.2836106420018244,
+    "loss_pct": 2.8496240450396115,
+    "upper90_pct": 3.7906759518773514,
+    "cond_a": false,
+    "cond_b": false,
+    "passed": false,
+    "B": 2000,
+    "seed": 2811,
+    "loss_vs_prev_pct": 2.571511337742294,
+    "seconds": 0.034
+   }
+  ],
+  "simplest": "S1",
+  "stopped_at": "S3"
+ },
+ "h5": {
+  "h": 5,
+  "steps": [
+   {
+    "cand": "S1",
+    "h": 5,
+    "selected_kl": "KL1",
+    "params": 5,
+    "slopes": 3,
+    "n_rows": 21386,
+    "m17_simple": 0.3795070432547232,
+    "m17_exact": 0.3740384753608417,
+    "loss_pct": 1.4620335217134572,
+    "upper90_pct": 3.30242360951732,
+    "cond_a": false,
+    "cond_b": false,
+    "passed": false,
+    "B": 2000,
+    "seed": 2811,
+    "loss_vs_prev_pct": 1.419331678489577,
+    "seconds": 0.036
+   }
+  ],
+  "simplest": "S0",
+  "stopped_at": "S1"
+ }
+}

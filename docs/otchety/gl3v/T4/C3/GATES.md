@@ -14,4 +14,10 @@
 | G7 | Отчёт `T4/C2/C2H1_FULL.md`: М17 full, D1 full, против 0,300 и трёх моделей, по годам, по бумагам, без 2022; подпись (47) | `python3 -W ignore -m models_v2.gl3v.t4c2.fullrep --check` | `ok` | ok (только проверка); шкала С 0,2998, шкала О 0,3476 — цель не достигнута |
 | G8 | Разбор цикла 2 и карточка цикла 3 (h5, h22) до счёта | файлы `C3_ANALIZ.md`, `C3_CARD.md` существуют, порог p = 0,10 и R1 не менялись | да | да: оба файла созданы; порог и R1 не менялись |
 | G9 | h5/h22 побитно прежние, закрытые проверки зелёные | `python3 -W ignore -m models_v2.gl3v.t4c2.rep --check`; `… hrep --check` | `ok (только проверка)` обе | обе ok (только проверка) |
+| G11 | Лист Р4-T4C3: спецификация h1 шкалы О и регистрация 4 пар `T4C3H1.*.full` до счёта | `python3 -W ignore -m models_v2.gl3v.t4c3.h1reg --write`, затем `h1 run` через zapusk | пары в реестре до файла результата | 4 пары зарегистрированы до расчёта; zapusk R4T4C3-h1-O |
+| G12 | Р4-T4C3: отчёт `C2H1_FULL_O.md` (генератор), прежний `C2H1_FULL.md` не тронут | `python3 -W ignore -m models_v2.gl3v.t4c3.h1rep --check` | `ok` | ok; М17 О гибрида 0,3690, цель 0,300 не достигнута, PIT max_abs 0 |
+| G13 | Р4-T4C3: 38 пар C3 до счёта, ворота старта | `t4c3.reg --write`; `t4c3.run gate 5`; `gate 22` | пар: 38; ворота ок | пар: 38; ворота h5, h22 ок |
+| G14 | Р4-T4C3: счёт dev h5, h22 через zapusk | `zapusk start … t4c3.run unit 5/22` | единицы `T4C3H*.unit_h*_O.pkl` | созданы; принятых ступеней нет, F ≡ B0 (h5 H 0,3708; h22 L 0,5265) |
+| G15 | Р4-T4C3: C3_DEV.md, C3_FULL.md генератором | `python3 -W ignore -m models_v2.gl3v.t4c3.rep --check` | `ok` | ok; full h5 0,6110, h22 0,9314 (резерв B0, не достижение) |
+| G16 | Р4-T4C3: тесты листа и соседей, закрытые проверки цикла 2 | `pytest -q tests/test_gl3v_t4c3_*.py tests/test_gl3v_t4c2_*.py`; `t4c2.rep/hrep/fullrep --check` | зелёные | 141 passed; три --check ok |
 | G10 | Тесты листа и соседей (c1_m10 склад) зелёные | `python3 -W ignore -m pytest -q tests/test_gl3v_t4c2_*.py tests/test_gl3v_t4_c1_m10_cut.py tests/test_gl3v_t4_c1_dre.py` | все зелёные | 130 passed; c1_rep и c1_r2 --check: сверка ок |
