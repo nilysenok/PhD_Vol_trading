@@ -14,7 +14,7 @@ NI_COLS = ("h", "exact_id", "exact_kl", "exact_inputs", "simple_id", "simple_kl"
 
 def ni_rows() -> pd.DataFrame:
     """Строки XGBoost в NI_FIX.csv (решение (42): принята простая или остаётся точная)."""
-    d = pd.read_csv(I.NI_FIX)
+    d = pd.read_csv(I.NI_COPY)  # копия входа из снимка (Р5-FIXV2), не живой NI_FIX
     return d[(d["model"].str.startswith("XGBoost")) & d["exact_id"].notna()][list(NI_COLS) + ["m17_exact", "m17_simple"]].reset_index(drop=True)
 
 

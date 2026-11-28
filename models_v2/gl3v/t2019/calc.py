@@ -53,9 +53,13 @@ def calibrate_raw(frames: list, h: int, kl: str) -> list:
     return out
 
 
-def fix_frames(series: list, kl: str | None = None, h: int | None = None) -> list:
+def fix_frames(series: list, kl: str | None = None, h: int | None = None, fbw: dict | None = None) -> list:
     """Кадры (date, ticker, rv, f) по зёрнам. Есть файл с `.full.` в имени (калиброванный ряд; при нескольких — с `.<КЛ>.`) — берётся он,
-    иначе все исходные файлы манифеста (зёрна `_s*`), кроме файлов dev; для КЛ ≠ КЛ0 без калиброванного файла поправка применяется здесь."""
+    иначе все исходные файлы манифеста (зёрна `_s*`), кроме файлов dev; для КЛ ≠ КЛ0 без калиброванного файла поправка применяется здесь.
+    `fbw` — `files_by_window` манифеста (Р5-FIXV2): окно full — на каждое зерно список файлов, склеиваемых по строкам; тогда `series` не читается."""
+    if fbw:
+        out = [pd.concat([_frames_of(_read(spec.ROOT / p))[0] for p in grp], ignore_index=True) for grp in fbw["full"]]
+        return out if kl in (None, "KL0") else calibrate_raw(out, int(h), kl)
     paths = [resolve_full(spec.ROOT / p) for p in series]
     full = [p for p in paths if ".full." in p.name]
     if full and kl and any(f".{kl}." in p.name for p in full):
@@ -92,7 +96,7 @@ def aggregate(L: pd.DataFrame, year: int = spec.YEAR) -> dict:
 
 def check_manifest(v: dict) -> float:
     """М17 full пересчёта против числа манифеста; ошибка при расхождении больше TOL_FIX."""
-    full = losses(fix_frames(v["series"], v["kl"], v["h"]))
+    full = losses(fix_frames(v["series"], v["kl"], v["h"], v.get("files_by_window")))
     got = float(m17.m17(m17.per_ticker(full, ["a"], evalq.YEARS_D1))["a"])
     if v["m17_full"] is None or abs(got - float(v["m17_full"])) > TOL_FIX:
         raise ValueError(f"{v['id']} h={v['h']}: М17 full ряда {got:.6f} ≠ манифест {v['m17_full']}")
@@ -100,7 +104,7 @@ def check_manifest(v: dict) -> float:
 
 
 def unit_frames(u: dict) -> list:
-    return fix_frames(u["series"], u["kl"], u["h"]) if u["src"] == "fix" else m7_frames(u["key"], u["h"])
+    return fix_frames(u["series"], u["kl"], u["h"], u.get("files_by_window")) if u["src"] == "fix" else m7_frames(u["key"], u["h"])
 
 
 def row_of(u: dict, fr: list) -> dict:

@@ -1,0 +1,42 @@
+{
+ "exact_h1": {
+  "series_id": "T1-FULL-FINAL",
+  "m17_dev": 0.2836106420018244,
+  "m17_full": 0.37370257768692144,
+  "goal": 0.48
+ },
+ "exact_h5": {
+  "series_id": "T1-FULL-FINAL",
+  "m17_dev": 0.3740384753608417,
+  "m17_full": 0.6353523391869282,
+  "goal": 0.74
+ },
+ "s3_cj_full": {
+  "cand": "Cj",
+  "h": 1,
+  "kl": "KL1",
+  "m17_full": 0.3732800028064058,
+  "m17_exact_full": 0.3737025776869214,
+  "rel_pct": 0.1130778607766669,
+  "goal": 0.48,
+  "goal_met": true,
+  "dm_p1": 0.3662136861937912,
+  "n_rows": 39488,
+  "years_ok": 5,
+  "tickers_ok": 13,
+  "n_years": 9,
+  "n_tickers": 17,
+  "comps": "Cj"
+ },
+ "h22_roles": [
+  {
+   "series_id": "T1-FULL-FINAL",
+   "roles": [
+    "exact",
+    "simplest",
+    "recommended"
+   ],
+   "jump": true
+  }
+ ]
+}

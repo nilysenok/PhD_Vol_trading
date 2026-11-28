@@ -102,7 +102,8 @@ def build_rows(snap: dict) -> list:
         for v in snap["fix"][str(h)]["versions"]:
             if v["role"] in ("exact", "simple") or v["recommended"] or "простая" in v["role"]:
                 out.append(fix_row(snap, h, v))
-        out += [s2_row(snap, h, m, vid) for hh, m, vid in S2C if hh == h]
+        have = {v["series_id"] for v in snap["fix"][str(h)]["versions"]}  # Р5-FIXV2: кандидат, уже вошедший в манифест FIX, второй строкой не повторяется
+        out += [s2_row(snap, h, m, vid) for hh, m, vid in S2C if hh == h and vid not in have]
         out += net_rows(snap, h)
         out.append(row(h, "Гибрид B0 (справочно)", "T4 B0 (цикл 5)", status="справочно: не входит в 7 моделей", m17_dev=snap["hyb"][str(h)], components=4,
                        components_note="3 канала (HAR-J, XGBoost, LightGBM) + ступень D1 (T4/C5/C5_DEV.md п. 1.1)", params_note="сумма параметров каналов не сведена",

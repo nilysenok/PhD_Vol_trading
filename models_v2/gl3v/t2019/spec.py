@@ -49,7 +49,8 @@ def fix_versions(h: int, fix_dir: Path = FIX_DIR, suffix: str = "") -> list:
         v = e["v"]
         tag = _tag(e["exact"], e["rec"])
         out.append({"id": f"T2019.{CODE[model]}.{tag}", "model": model, "tag": tag, "kl": v["kl"], "series_id": v["series_id"],
-                    "series": list(v["series"]), "n_inputs": v["n_inputs"], "m17_full": v["numbers"]["m17_full"], "h": h})
+                    "series": list(v["series"]), "n_inputs": v["n_inputs"], "m17_full": v["numbers"]["m17_full"], "h": h,
+                    **({"files_by_window": v["files_by_window"]} if v.get("files_by_window") else {})})  # Р5-FIXV2: файлы по окнам (T3S2.R2: dev + добавка склеиваются на зерно)
     return sorted(out, key=lambda r: (ORDER.index(r["model"]), r["tag"]))
 
 
