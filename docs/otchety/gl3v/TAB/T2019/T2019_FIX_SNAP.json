@@ -313,6 +313,46 @@
    "tag": "m7"
   },
   {
+   "h": 1,
+   "id": "T2019.HYB.d1",
+   "kl": "D1 над L",
+   "m17_full": null,
+   "model": "Гибрид",
+   "n_inputs": null,
+   "series": [],
+   "series_id": "D1(T3c5.F2f)",
+   "src": "hyb",
+   "tag": "hyb"
+  },
+  {
+   "h": 5,
+   "id": "T2019.HYB.res",
+   "kl": "резерв",
+   "m17_full": null,
+   "model": "Гибрид",
+   "n_inputs": null,
+   "res_id": "T2019.HARC.both",
+   "res_name": "HAR-C",
+   "series": [],
+   "series_id": "резерв = HAR-C",
+   "src": "res",
+   "tag": "res"
+  },
+  {
+   "h": 22,
+   "id": "T2019.HYB.res",
+   "kl": "резерв",
+   "m17_full": null,
+   "model": "Гибрид",
+   "n_inputs": null,
+   "res_id": "T2019.LGB.both",
+   "res_name": "LightGBM",
+   "series": [],
+   "series_id": "резерв = LightGBM",
+   "src": "res",
+   "tag": "res"
+  },
+  {
    "h": 5,
    "id": "T2019.LGB.exact",
    "kl": "KL4",
@@ -368,5 +408,5 @@
    "was": "exact"
   }
  ],
- "units_sha256": "a13695258bf3868069d84a21b2ce681d0b2b22f99ea6c23c078407077bfeafde"
+ "units_sha256": "a8ea9e0d61011f2e1991520de74605892300dd89ec3f2d4efb96210916b42993"
 }

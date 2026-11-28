@@ -21,7 +21,7 @@ def mk(t, row, col, orig=None, rep=None, fix=None, fin=None, status="", src="", 
 
 def t19v(inp: Inputs, model: str, h: int) -> tuple:
     """(точная, рекомендованная) строки T2019.csv; у M7-рядов и «точная = рекомендованная» — одна и та же строка."""
-    return inp.t2019(model, h, ("exact", "both", "m7")), inp.t2019(model, h, ("rec", "both", "m7"))
+    return inp.t2019(model, h, ("exact", "both", "m7", "hyb", "res")), inp.t2019(model, h, ("rec", "both", "m7", "hyb", "res"))
 
 
 def cell19(inp: Inputs, t: str, block: str, row: str, col: str, model: str, h: int) -> dict:
@@ -31,6 +31,9 @@ def cell19(inp: Inputs, t: str, block: str, row: str, col: str, model: str, h: i
     got = rc or ex
     status = st if got else f"{st}; {LATER}"
     expl = "" if got else "ряд гибрида теста 2019 считается после цикла 4"
+    if got and got["tag"] in ("hyb", "res"):  # гибрид: подписи по (47), (58), (63); строка T2019.csv (лист Р4-T2019H)
+        status = (f"{st}; посчитано (D1 над B0 = L)" if got["tag"] == "hyb" else f"{st}; {got['version']}, расчёта нет")
+        expl = got["note"]
     n = got["n"] if got else ""
     return mk(t, row, f"{col}", inp.o(block, row, col), rep, num(ex["qlike_m17"]) if ex else None, num(rc["qlike_m17"]) if rc else None,
               status, f"{src}; {T19_SRC}", T19_AGG, n, expl)
@@ -84,9 +87,10 @@ def t35(inp: Inputs, res) -> list:
         for h in spec.HS:
             out.append(cell19(inp, "3.5", "3.6", LABEL[m], f"H = {h}", m, h) | {"строка": m})
     for h in spec.HS:
-        vals = {m: num((t19v(inp, m, h)[1] or {"qlike_m17": ""})["qlike_m17"]) for m in spec.MODELS}
-        vals = {m: v for m, v in vals.items() if v is not None}
+        rcs = {m: t19v(inp, m, h)[1] for m in spec.MODELS}
+        vals = {m: num(r["qlike_m17"]) for m, r in rcs.items() if r and r["tag"] != "res"}  # резерв — копия чужого ряда, на первое место не претендует (47)
         best = min(vals, key=vals.get)
-        out.append(mk("3.5", "первое место", f"H = {h}", None, None, None, best, "гибрид — «ждёт»: ряда теста 2019 нет до цикла 4", T19_SRC, T19_AGG, 4284,
-                      "научная цель «гибрид первый на всех h» проверяется после цикла 4; исторические ориентиры гибрида (блок 11.5) — не таргеты основной выборки"))
+        kind = "посчитан" if rcs["Гибрид"] and rcs["Гибрид"]["tag"] == "hyb" else "резерв, в сравнение не входит (47)"
+        out.append(mk("3.5", "первое место", f"H = {h}", None, None, None, best, f"гибрид: {kind}; (58): не вне выборки отбора", T19_SRC, T19_AGG, 4284,
+                      "тест 2019 — историческая процедура, не подтверждение; исторические ориентиры гибрида (блок 11.5) — не таргеты основной выборки"))
     return out

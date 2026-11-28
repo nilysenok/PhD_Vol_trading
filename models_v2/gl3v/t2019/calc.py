@@ -103,15 +103,18 @@ def unit_frames(u: dict) -> list:
     return fix_frames(u["series"], u["kl"], u["h"]) if u["src"] == "fix" else m7_frames(u["key"], u["h"])
 
 
+def row_of(u: dict, fr: list) -> dict:
+    """Строка таблицы единицы по её кадрам (оценка только на 2019)."""
+    return {"id": u["id"], "model": u["model"], "tag": u["tag"], "h": u["h"], "kl": u["kl"], "series_id": u["series_id"],
+            "n_inputs": u["n_inputs"], "seeds": len(fr)} | aggregate(losses(fr, spec.YEAR))
+
+
 def unit_row(u: dict) -> tuple:
     """(строка таблицы, кадры 2019): без выбора по 2019 — версия задана манифестом."""
     fr = unit_frames(u)
     if u["src"] == "fix":
         check_manifest(u)
-    L = losses(fr, spec.YEAR)
-    row = {"id": u["id"], "model": u["model"], "tag": u["tag"], "h": u["h"], "kl": u["kl"], "series_id": u["series_id"],
-           "n_inputs": u["n_inputs"], "seeds": len(fr)} | aggregate(L)
-    return row, fr
+    return row_of(u, fr), fr
 
 
 def printed_row(model: str, h: int) -> dict:

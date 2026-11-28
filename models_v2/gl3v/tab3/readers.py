@@ -51,7 +51,7 @@ class Inputs:
         for r in rows(spec.INPUT_TABLES["cells"]):
             self.rep[(r["таблица"], norm(r["строка"].replace("Гибридная модель", "Гибридная")), ckey(r["таблица"], r["столбец"]))] = r
         self.t19 = rows(spec.INPUT_TABLES["t2019"])
-        self.dm_tek = rows(spec.INPUT_TABLES["dm_tek"])
+        self.final = rows(spec.INPUT_TABLES["zh1"]) + rows(spec.INPUT_TABLES["zh2"])  # итоговая статистика (Р4-DMF): основное и расширенное семейства
         self.dm_old = rows(spec.INPUT_TABLES["dm_old"])
         self.rmse_a1 = rows(spec.INPUT_TABLES["rmse_a1"])
 

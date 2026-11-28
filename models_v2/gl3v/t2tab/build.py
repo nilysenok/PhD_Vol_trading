@@ -30,6 +30,11 @@ STATUS = {"2_1": ("готова", "названия 7 бумаг — tickers_lis
           "2_9": ("готова", ""), "2_10": ("частично", "итоговый гибрид — цикл 1; формулы, число параметров и абляция — после цикла 4")}
 
 
+DEFS = {"2_7_rv_stat": "Определения (`describe.py`): std — выборочное, ddof = 1; skew и kurt_excess — скорректированные на смещение выборки (оценки G1, G2 как `pandas.Series.skew/kurt`; kurt_excess — избыточный эксцесс); "
+                       "ln_mean и ln_std (ddof = 1) — только по дням с rv > 0, дни с rv = 0 в ln-статистики не входят (n считает их); "
+                       "остальные показатели (n, mean, min, квартили, max) — по всем дням."}
+
+
 def tables(snap: dict, features_path=src.FEATURES) -> dict:
     cols = src.config()["feature_cols"]
     t21, t22, t23, t24 = t_data.t22_t23_t24(cols)
@@ -58,6 +63,8 @@ def to_md(tabs: dict) -> str:
     for name, rows in tabs.items():
         keys = list(dict.fromkeys(k for r in rows for k in r))
         out += [f"## {TITLES[name]}", f"CSV: `{name}.csv`, строк {len(rows)}", ""]
+        if name in DEFS:
+            out += [DEFS[name], ""]
         if len(rows) > 60:
             out += ["Строки — в CSV (больше 60).", ""]
             continue

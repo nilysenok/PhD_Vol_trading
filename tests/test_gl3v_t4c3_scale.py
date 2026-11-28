@@ -91,15 +91,15 @@ def _write(tmp_path) -> Path:
     return p
 
 
-def _read(mod, tmp_path):
+def _read(mod, tmp_path, monkeypatch):
     p = _write(tmp_path)
-    mod.role_files = lambda h, role: [p]
+    monkeypatch.setattr(mod, "role_files", lambda h, role: [p])
     return mod.read_role(5, "H")
 
 
-def test_full_reading_filters_dates_and_tplus_at_read(tmp_path):
+def test_full_reading_filters_dates_and_tplus_at_read(tmp_path, monkeypatch):
     """Строки с датой или t⁺ позже 2025-12-31 не возвращаются, их факт (RV 2026) не попадает в кадр."""
-    out = _read(FR, tmp_path)
+    out = _read(FR, tmp_path, monkeypatch)
     assert list(out["date"].dt.strftime("%Y-%m-%d")) == ["2024-05-06", "2025-12-29"] and 4e-4 not in set(out["y"]) and 2e-4 not in set(out["y"])
     mut = mutant("frame", ('flt = [("date", "<=", cut), ("date", ">=", FROM)] + ([(tp, "<=", cut)] if tp else [])', 'flt = [("date", ">=", FROM)]'), tag="read_past_2025")
-    assert len(_read(mut, tmp_path)) > len(out), "мутант без фильтра не отличим: чтение за границей не поймано"
+    assert len(_read(mut, tmp_path, monkeypatch)) > len(out), "мутант без фильтра не отличим: чтение за границей не поймано"

@@ -90,7 +90,7 @@ def test_fix_versions_roles_dedup_and_extras_skipped(tmp_path):
             _v("Гибрид", "exact", True, ["z"])])
     got = {(v["model"], v["tag"]) for v in spec.fix_versions(1, tmp_path)}
     assert got == {("HAR-J", "both"), ("XGBoost", "exact"), ("XGBoost", "rec"), ("LightGBM", "both")}
-    assert len(spec.all_units(tmp_path)) == 3 * (4 + 3)
+    assert len(spec.all_units(tmp_path)) == 3 * (4 + 3) + len(spec.hyb_units())
 
 
 def test_real_manifests_give_every_model_at_every_h():
@@ -126,13 +126,13 @@ def test_write_refuses_without_registration(tmp_path):
 def test_register_idempotent_and_before_compute(tmp_path):
     reg = tmp_path / "R.csv"
     n = run.register(reg)
-    assert n == len(spec.all_units()) and run.register(reg) == 0
+    assert n == len([u for u in spec.all_units() if u["src"] != "res"]) and run.register(reg) == 0  # резерв (копия ряда) не регистрируется
     pairs = {(r["id"], r["h"]) for r in reestr.read(reg) if r["kind"] == "reg"}
     assert len(pairs) == n and all(r["scope"] == "dev" and r["cycle"] == "T2019" for r in reestr.read(reg))
     rows, _ = run.compute(reg)
-    assert len([r for r in rows if r.get("n")]) == n  # все версии и три ряда M7 — по 4 284 строки
+    assert len([r for r in rows if r.get("n")]) == len(spec.all_units())  # все версии, три ряда M7 и гибрид — по 4 284 строки
     assert {r["n"] for r in rows if r.get("n")} == {4284}
-    assert [r["version"] for r in rows if r["model"] == "Гибрид"] == ["будет после цикла 4"] * 3
+    assert [r["tag"] for r in rows if r["model"] == "Гибрид"] == ["hyb", "res", "res"]
 
 
 def test_printed_series_reproduce_dissertation_numbers():

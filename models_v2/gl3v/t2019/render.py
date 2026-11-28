@@ -9,14 +9,17 @@ from . import spec
 FIELDS = ["model", "version", "tag", "h", "id", "kl", "series_id", "n_inputs", "seeds", "n", "n_tickers", "qlike_pool", "qlike_m17",
           "diss_t35", "diff_pool_vs_diss", "printed_pool", "printed_m17", "note"]
 VERSION = {"exact": "точная", "rec": "рекомендованная", "both": "точная = рекомендованная", "m7": "M7, КЛ0",
-           "ref": "справочно: прежняя точная (исходная полная, до (59))"}
+           "ref": "справочно: прежняя точная (исходная полная, до (59))", "hyb": "D1 (C2) над B0 = L, шаг Y = 2019"}
 REF_NOTE = "справочно: роль «точная» до (59), теперь не наиболее точная; в выборе не участвует"
+HYB_NOTE = "гибрид h1: D1 над B0 = L, обучение t⁺ ≤ 2018-12-31, подбора на 2019 нет; D1 выбрана на dev 2018–2021, включающем 2019 (58)"
+RES_NOTE = "резерв = {m} (47), (63): побитная копия ряда {i}, расчёта нет; в достижение целей не входит"
 HEAD = ("# Тест 2019: шесть моделей × три горизонта, исторические числа рядом (лист Р4-T2019)\n\n"
         "> **Тест 2019 — не вне выборки отбора** (толкование (58)): версии моделей выбирались на dev 2017–2021, а он включает 2019. "
         "Здесь параметры не подбирались: версии заданы манифестами `FIX/FIX_h*.json` (снимок на момент записи — `T2019_FIX_SNAP.json`, `--check` читает его), "
         "оценка — только строки 2019. «Справочно» — прежние версии роли «точная» до переиздания FIX по (59): исходные полные, не наиболее точные. "
         "Ряды теста 2019 считаются отдельно от М17 full (толкование (46)) и в выборе моделей не участвуют; «исходная» и «М17» — две агрегации, "
-        "не смешиваются. Статус: «после аудита, разработка, тест 2019». Полная спецификация — `T2019_SPEC.md`.\n\n")
+        "не смешиваются. Статус: «после аудита, разработка, тест 2019». Полная спецификация — `T2019_SPEC.md`, гибрид — `T2019_HYB_SPEC.md`: "
+        "h1 — D1 над B0 = L, шаг 2019 (обучение t⁺ ≤ 2018-12-31, ряд не из полной выборки); h5, h22 — резерв (47), побитная копия ряда модели теста 2019, в достижение не входит.\n\n")
 
 
 def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
@@ -25,16 +28,18 @@ def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
     for r in units_rows:
         d = hist.get((r["model"], r["h"]))
         p = printed.get((r["model"], r["h"]))
-        out.append({"model": r["model"], "version": VERSION[r["tag"]], "tag": r["tag"], "h": r["h"], "id": r["id"], "kl": r["kl"], "series_id": r["series_id"],
+        note = {"ref": REF_NOTE, "hyb": HYB_NOTE, "res": RES_NOTE.format(m=r["series_id"].removeprefix("резерв = "), i=r.get("res_id", ""))}.get(r["tag"], "")
+        out.append({"model": r["model"], "version": r["series_id"] if r["tag"] == "res" else VERSION[r["tag"]], "tag": r["tag"], "h": r["h"], "id": r["id"], "kl": r["kl"], "series_id": r["series_id"],
                     "n_inputs": r["n_inputs"], "seeds": r["seeds"], "n": r["n"], "n_tickers": r["n_tickers"],
                     "qlike_pool": f"{r['pool']:.4f}", "qlike_m17": f"{r['m17']:.4f}", "diss_t35": d,
                     "diff_pool_vs_diss": None if d is None else f"{r['pool'] - d:+.4f}",
                     "printed_pool": None if p is None else f"{p['pool']:.4f}", "printed_m17": None if p is None else f"{p['m17']:.4f}",
-                    "note": REF_NOTE if r["tag"] == "ref" else ""})
-    for h in spec.HS:
+                    "note": note})
+    have = {r["h"] for r in units_rows if r["model"] == "Гибрид"}
+    for h in (h for h in spec.HS if h not in have):  # гибрид теста 2019 не посчитан (нет единицы)
         out.append({"model": "Гибрид", "version": "будет после цикла 4", "tag": "later", "h": h, "id": "", "diss_t35": hist.get(("Гибрид", h)),
                     "note": "ряд гибрида теста 2019 считается после цикла 4 (Р4-T4C4)"})
-    tags = ("exact", "rec", "both", "ref", "m7", "later")
+    tags = ("exact", "rec", "both", "ref", "m7", "hyb", "res", "later")
     key = lambda r: (spec.ORDER.index(r["model"]), tags.index(r["tag"]), r["h"])  # noqa: E731
     return sorted(out, key=key)
 
@@ -79,6 +84,8 @@ def _display(rows: list) -> list:
         tags = all_tags - {"ref"}
         if tags == {"later"}:
             out.append((m, "будет после цикла 4", ("later",)))
+        elif tags <= {"hyb", "res"}:
+            out.append((m, "h1 — D1 над B0 = L; h5, h22 — резерв (47)", ("hyb", "res")))
         elif tags == {"m7"}:
             out.append((m, VERSION["m7"], ("m7",)))
         elif tags == {"both"}:

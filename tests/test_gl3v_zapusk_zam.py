@@ -74,7 +74,7 @@ def test_command_without_code_file_has_no_closure(tmp_path):
 
 def test_real_module_closure_includes_imports_of_the_real_command():
     fs = {f.relative_to(ROOT).as_posix() for f in zam.closure_files(["python3", "-m", "models_v2.gl3v.cov.build"])}
-    assert {"models_v2/gl3v/cov/build.py", "models_v2/gl3v/cov/cells.py", "models_v2/gl3v/cov/src.py", "models_v2/gl3v/svod/hyb.py"} <= fs
+    assert {"models_v2/gl3v/cov/build.py", "models_v2/gl3v/cov/cells.py", "models_v2/gl3v/cov/src.py", "models_v2/gl3v/cov/fin.py", "models_v2/gl3v/cov/status.py"} <= fs  # Р4-COV2: cov больше не читает svod/hyb.py (гибрид — из T4/C4)
 
 
 def test_header_unchanged_and_old_rows_still_valid(tmp_path):

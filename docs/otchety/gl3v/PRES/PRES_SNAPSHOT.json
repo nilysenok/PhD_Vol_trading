@@ -1,0 +1,29 @@
+{
+ "inputs": {
+  "docs/otchety/gl3v/DATA/SOSTAV_17.md": "d9813e10a2e23d6ccb1040b6ddc6869f8b01a3c39f193d5cc23e1178d0ba5a9f",
+  "docs/otchety/gl3v/FIG/FIG_ITOG_3.6.csv": "72e7fdfecbd536050d7aaa51ae5e5c8f42f15fd46d609ec3c0630dc3215b3be3",
+  "docs/otchety/gl3v/PRES/ORIGINAL.md": "4bb58a2331d95dc1b79edcb5397a51c3c615c8fe1aa2e8c95613b61ceeaec71a",
+  "docs/otchety/gl3v/STAT/FINAL_ZH5.csv": "9195d6f30b2c39ba9e2ec5ac9913ed7f1cdee8fd242dd83e3060f8748af66d57",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.md": "c71d6ea615289fa0dd833f953efef866d0bfe4bf2deb152f45b647d6954d8bc8",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv": "f5bdda36fd14f77db95024400ab3b85ba768bd16b50086febbe5a548f8736315",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.csv": "c194230adfaa272344651d3a743eac3e4c78ede2912723ce8b0d931d9b5a6ded",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.md": "df0098c6c23e8db4b05282cfbccb2d38a2aa28abfbe8d26cb9da135a8ae7f47e",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.8.csv": "46392fa2f982c494676278d653749b239c14d3bdfd5f8a6c1a6c507fc618c1a6",
+  "docs/zadaniya/2026-11-28_gl3_zavershenie_blok.md": "568a8e4f18bd97f955000b9dd12958bcdc6fe36468778038dce03b3d61d8ccf0",
+  "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
+  "moex_volatility/scripts/create_presentation_v8.py": "0f59b8066e9d400430787d85c6e0fd24fb5dae0f5da62bb6ca0fe06098e2cfcf"
+ },
+ "outputs": {
+  "PRES_INDEX.md": "6fef12ffc11b73e7b19b5947164ebbddd391bd2331916d29d1302675598ac5f1",
+  "SLAJD_13.md": "a3c3a9f49c352074ce664d1d714e9910d6558cbd1060a901275ab5976f6ce930",
+  "SLAJD_14.md": "bfe5a9e41cb09fda096d4457e28ee976e4fc55cc96179e9ad15db7d05082f8ae",
+  "SLAJD_16.md": "829cfcf0198eefff4a197c8613f75d262ec0c749db78fede89a3be02f6e05451",
+  "SLAJD_24.md": "198ead368d5fd2799139089a003a804989d621ca1af8457da52fbd5957a69a55",
+  "SLAJD_25.md": "45a0a2437d90690187001976e71dfa43e345035473bd2d2e5f4157c9a58fe125",
+  "SLAJD_3.md": "0209797815fb20e98e9833c719e74e67fe4173a0d0f5671deeb2c8c5f4233e4d",
+  "SLAJD_4.md": "a3db0e5862c9acc93362ef01fb50146e4ac1c039867756b22e865d0bee193af7",
+  "SLAJD_5.md": "83a378edb5719f8003ca25278ebc4f506d29c0d50e4698effd89f7b970e99d59",
+  "SLAJD_6.md": "4e9d2ecdaf23cebd51656c8081ff7b3167d6783584563511df944ca2b9d1ab6d",
+  "SLAJD_7.md": "080eb467c07a7f67d8614105618fef7321f9a867e5dc74fb14caf1da236fc973"
+ }
+}

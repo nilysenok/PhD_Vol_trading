@@ -4,6 +4,7 @@
   "manifest_sha256": "ffaf4fa3c82e551f4a8dbeb00f493fe64e005e18ce53db8d36523a171bf37588",
   "versions": [
    {
+    "h": 1,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 25.0,
@@ -20,6 +21,7 @@
     "series_id": "T1-FULL-FINAL"
    },
    {
+    "h": 1,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 4.0,
@@ -36,6 +38,7 @@
     "series_id": "T1S.S1"
    },
    {
+    "h": 1,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 20.0,
@@ -52,6 +55,7 @@
     "series_id": "T1U.K6x0"
    },
    {
+    "h": 1,
     "kl": "KL2",
     "model": "XGBoost",
     "n_inputs": 234.0,
@@ -70,6 +74,7 @@
     "series_id": "T2-FULL"
    },
    {
+    "h": 1,
     "kl": "KL1",
     "model": "XGBoost",
     "n_inputs": 8.0,
@@ -88,6 +93,7 @@
     "series_id": "T2H.Kv"
    },
    {
+    "h": 1,
     "kl": "KL0",
     "model": "LightGBM",
     "n_inputs": 234.0,
@@ -102,6 +108,7 @@
     "series_id": "T3c5.F2f"
    },
    {
+    "h": 1,
     "kl": "KL0",
     "model": "LightGBM",
     "n_inputs": 234.0,
@@ -124,6 +131,7 @@
   "manifest_sha256": "e0fb76b1c57e6112411299a02d7f34e59e518a348af2895f3d5c4c8efb1c92fb",
   "versions": [
    {
+    "h": 22,
     "kl": "KL0",
     "model": "HAR-J",
     "n_inputs": 25.0,
@@ -138,6 +146,7 @@
     "series_id": "T1-FULL-FINAL"
    },
    {
+    "h": 22,
     "kl": "KL0",
     "model": "XGBoost",
     "n_inputs": 8.0,
@@ -154,6 +163,7 @@
     "series_id": "T2U.Kv"
    },
    {
+    "h": 22,
     "kl": "KL0",
     "model": "XGBoost",
     "n_inputs": 234.0,
@@ -170,6 +180,7 @@
     "series_id": "T2-FULL"
    },
    {
+    "h": 22,
     "kl": "KL0",
     "model": "LightGBM",
     "n_inputs": 234.0,
@@ -190,6 +201,7 @@
   "manifest_sha256": "0cbdf4b286549711b9c4a220e349b5ff13f61e249ab437fb8d90393644f14a20",
   "versions": [
    {
+    "h": 5,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 25.0,
@@ -206,6 +218,7 @@
     "series_id": "T1-FULL-FINAL"
    },
    {
+    "h": 5,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 20.0,
@@ -222,6 +235,7 @@
     "series_id": "T1-U5-K6x0"
    },
    {
+    "h": 5,
     "kl": "KL1",
     "model": "HAR-C",
     "n_inputs": 20.0,
@@ -238,6 +252,7 @@
     "series_id": "T1-C3B-HARC-F"
    },
    {
+    "h": 5,
     "kl": "KL1",
     "model": "XGBoost",
     "n_inputs": 8.0,
@@ -256,6 +271,7 @@
     "series_id": "T2U.Kv.r2"
    },
    {
+    "h": 5,
     "kl": "KL4",
     "model": "XGBoost",
     "n_inputs": 234.0,
@@ -274,6 +290,7 @@
     "series_id": "T2-FULL.r2"
    },
    {
+    "h": 5,
     "kl": "KL1",
     "model": "LightGBM",
     "n_inputs": 23.0,
@@ -290,6 +307,7 @@
     "series_id": "US.L4"
    },
    {
+    "h": 5,
     "kl": "KL4",
     "model": "LightGBM",
     "n_inputs": 234.0,
@@ -308,6 +326,7 @@
     "series_id": "T3-FULL"
    },
    {
+    "h": 5,
     "kl": "KL1",
     "model": "LightGBM",
     "n_inputs": 23.0,
@@ -326,6 +345,7 @@
     "series_id": "T3c5.U5"
    },
    {
+    "h": 5,
     "kl": "KL4",
     "model": "LightGBM",
     "n_inputs": 23.0,

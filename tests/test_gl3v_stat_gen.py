@@ -85,7 +85,8 @@ def test_tekushchie_holm_m_and_status_rules():
         else:
             assert x["status"] == "нет ряда"
     assert all(x["note"].startswith("технический прогон") for x in r)
-    assert any("резерв = HAR-C" in x["hybrid"] for x in r) and any("резерв = HAR-J FINAL" in x["hybrid"] for x in r)
+    assert any("резерв = HAR-C" in x["hybrid"] for x in r) and any("резерв = LightGBM" in x["hybrid"] for x in r)  # (67): резерв h22 = LightGBM
+    assert not any("HAR-J FINAL" in x["hybrid"] for x in r)  # отменённый резерв
 
 
 @pytest.mark.parametrize("gen", ["ni_fix", "slozhnost", "tekushchie"])

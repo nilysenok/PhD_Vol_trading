@@ -39,6 +39,8 @@ def table_md(no: str, rows: list, extra: list) -> str:
     head += [("**" + spec.TEST2019_NOTE + "**") if no in TEST19 else ("**" + spec.FULL_NOTE + "**"), "",
              f"Столбцы: оригинал (первоисточник, `DISS/ISHODNYE.csv`) / воспроизведённый (`TAB_CELLS.csv`, A1) / исправленный / итоговый; "
              f"нумерация docx → блока: {spec.DOCX_NO[no]} → {no}.", ""]
+    if no == "3.5":
+        head += ["**" + spec.HYB_2019_NOTE + "**", ""]
     cols = ("строка", "столбец", "оригинал", "воспроизведённый", "исправленный", "итоговый", "статус", "n", "объяснение")
     body = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)] + ["| " + " | ".join(_cell(r[c]).replace("|", "/") for c in cols) + " |" for r in rows]
     src = sorted({(r["источник"], r["агрегация"]) for r in rows})

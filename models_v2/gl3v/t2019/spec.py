@@ -53,13 +53,26 @@ def fix_versions(h: int, fix_dir: Path = FIX_DIR, suffix: str = "") -> list:
     return sorted(out, key=lambda r: (ORDER.index(r["model"]), r["tag"]))
 
 
+HYB_SPEC_MD = DOC / "T2019_HYB_SPEC.md"
+HYB_ID, RES_ID = "T2019.HYB.d1", "T2019.HYB.res"
+RES_SRC = {5: ("T2019.HARC.both", "HAR-C"), 22: ("T2019.LGB.both", "LightGBM")}  # резерв по (63); совпадает с `t4c4.t2019h.RESERVE` (тест)
+
+
+def hyb_units() -> list:
+    """Гибрид: h1 — D1 над B0 = L (`src` hyb, считается); h5, h22 — резерв (`src` res, копия ряда `res_id`, не считается и не регистрируется)."""
+    base = {"model": "Гибрид", "n_inputs": None, "m17_full": None, "series": []}
+    out = [{**base, "id": HYB_ID, "tag": "hyb", "h": 1, "src": "hyb", "kl": "D1 над L", "series_id": "D1(T3c5.F2f)"}]
+    return out + [{**base, "id": RES_ID, "tag": "res", "h": h, "src": "res", "kl": "резерв", "series_id": f"резерв = {m}", "res_id": i, "res_name": m}
+                  for h, (i, m) in RES_SRC.items()]
+
+
 def all_units(fix_dir: Path = FIX_DIR) -> list:
-    """Все единицы расчёта: версии FIX и три ряда M7; запись: id, model, tag, h, src ('fix' | 'm7'), ..."""
+    """Все единицы расчёта: версии FIX, три ряда M7 и гибрид; запись: id, model, tag, h, src ('fix' | 'm7' | 'hyb' | 'res'), ..."""
     units = [{**v, "src": "fix"} for h in HS for v in fix_versions(h, fix_dir)]
     for name, code, key in M7_ROWS:
         units += [{"id": f"T2019.{code}", "model": name, "tag": "m7", "h": h, "src": "m7", "key": key, "kl": "KL0",
                    "series_id": f"M7-{code}", "series": [], "n_inputs": None, "m17_full": None} for h in HS]
-    return units
+    return units + hyb_units()
 
 
 def ref_units(fix_dir: Path = FIX_DIR) -> list:
@@ -122,3 +135,14 @@ def params_sha(fix_dir: Path = FIX_DIR) -> str:
 def code_sha() -> str:
     d = Path(__file__).parent
     return _sha(*(f"{p.name}:".encode() + p.read_bytes() for p in sorted(d.glob("*.py"))))
+
+
+def hyb_params_sha(fix_dir: Path = FIX_DIR) -> str:
+    """sha256 спецификаций (тест 2019 и гибрид), манифеста FIX h1 и склада M10 (состояния D1)."""
+    m10 = ROOT / "data/regen/gl3v/T4/C1_m10_tables.full.parquet"
+    return _sha(SPEC_MD.read_bytes(), HYB_SPEC_MD.read_bytes(), Path(fix_dir, "FIX_h1.json").read_bytes(), m10.read_bytes())
+
+
+def hyb_code_sha() -> str:
+    """sha256 кода пакета `t2019` и модуля гибрида `t4c4/t2019h.py`."""
+    return _sha(code_sha().encode(), (ROOT / "models_v2/gl3v/t4c4/t2019h.py").read_bytes())

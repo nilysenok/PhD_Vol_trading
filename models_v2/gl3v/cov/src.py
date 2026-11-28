@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import csv
+import fnmatch
 import hashlib
 import json
 from pathlib import Path
@@ -18,9 +19,14 @@ FINISHED = ("горизонт завершён", "модель завершен�
 HARC_ID = "T1-C3B-HARC-F"
 CLOSED = (  # закрытые входы: их sha печатается и сверяется
     f"{OT}/FIX/FIX_h1.json", f"{OT}/FIX/FIX_h5.json", f"{OT}/FIX/FIX_h22.json",
-    f"{OT}/STAT/NI_FIX.csv", f"{OT}/STAT/DM_TEKUSHCHIE.csv", f"{OT}/DISS/ISHODNYE.csv", f"{OT}/DATA/SOSTAV_17.md",
-    f"{OT}/TAB/TAB_REGISTRY.csv", f"{OT}/TAB/TAB_CELLS.csv", f"{OT}/T4/C2/C2_FULL.csv", f"{OT}/T4/C2/C2H22_FULL.csv",
-    f"{OT}/T4/C2/C2H1_FULL.md", f"{OT}/T4/C2/C2_R1.csv", f"{OT}/T4/C2/C2H22_R1.csv", f"{OT}/T4/C2/C2H1_R1.csv",
+    f"{OT}/STAT/NI_FIX.csv", f"{OT}/DISS/ISHODNYE.csv", f"{OT}/DATA/SOSTAV_17.md",
+    f"{OT}/TAB/TAB_REGISTRY.csv", f"{OT}/TAB/TAB_CELLS.csv",
+    f"{OT}/M7/ZAKRYTIE.md", f"{OT}/M7/NN_CLOSE.md", f"{OT}/M7/GJR_FREEZE_R3.json", f"{OT}/M7/NN_FREEZE_R3.json",  # (69): статус GJR, LSTM, GRU
+)
+FINAL = (  # итоговые материалы волн 4c–4f (Р4-COV2): группы файлов, снимок sha при --write
+    "TAB/TAB_ITOG_*", "TAB/TAB3_SNAPSHOT.json", "TAB/CH2/2_*.csv", "TAB/CH2/CH2_TABLES.md", "FIG/FIG_ITOG_*", "FIG/FIG_UTVERZHDENIYA.md",
+    "STAT/FINAL*", "T4/C4/C4_FULL.md", "PROTOKOL_OTLOZH.md", "VERIFY_R4.md", "VERIFY_R4B.md",
+    "PRES/SLAJD_*.md", "VERIFY_STATUS_ITOG.csv",
 )
 LIVE = (f"{OT}/SVOD/TSELI.csv", f"{OT}/SVOD/STATUSY.csv")  # правит дирижёр; значения берутся, sha не печатается
 
@@ -65,11 +71,35 @@ def f4(x) -> str:
     return "—" if x is None else f"{x:.4f}".replace(".", ",")
 
 
-def inputs_table(root: Path) -> list:
-    """Печатаемые входы: (путь, sha12) закрытых файлов; нет файла — отказ."""
+def final_files(root: Path) -> list:
+    """Итоговые файлы по группам FINAL (относительные пути от корня), отсортированы."""
     out = []
-    for rel in CLOSED:
+    for pat in FINAL:
+        out += [str(p.relative_to(root)) for p in sorted((root / OT).glob(pat)) if p.is_file()]
+    return sorted(set(out))
+
+
+def snapshot(root: Path) -> dict:
+    """Снимок sha256 (полный) закрытых и итоговых входов: пишется при --write, сверяется при --check (класс № 178)."""
+    names = list(CLOSED) + final_files(root)
+    for rel in names:
         if not (root / rel).is_file():
             raise SystemExit(f"ОТКАЗ: нет входа {rel}")
-        out.append((rel, sha(root / rel)))
+    return {"v": "cov-snap-1", "files": {rel: hashlib.sha256((root / rel).read_bytes()).hexdigest() for rel in sorted(names)}}
+
+
+def snap_diff(root: Path, snap: dict) -> list:
+    """Пути, чей sha на диске расходится со снимком (или нет файла / файл новый)."""
+    now = snapshot(root)["files"]
+    old = snap.get("files", {})
+    return sorted(k for k in set(now) | set(old) if now.get(k) != old.get(k))
+
+
+def inputs_table(root: Path) -> list:
+    """Печатаемые входы: (метка, sha12); закрытые — по файлу, итоговые — по группе (число файлов и sha списка sha)."""
+    snap = snapshot(root)["files"]
+    out = [(rel, snap[rel][:12]) for rel in CLOSED]
+    for pat in FINAL:
+        names = [r for r in snap if r not in CLOSED and fnmatch.fnmatch(r, f"{OT}/{pat}")]
+        out.append((f"{pat} ({len(names)})", hashlib.sha256("".join(snap[r] for r in sorted(names)).encode()).hexdigest()[:12]))
     return out

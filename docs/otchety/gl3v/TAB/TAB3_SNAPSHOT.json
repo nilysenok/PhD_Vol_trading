@@ -403,6 +403,16 @@
   "md": "docs/otchety/gl3v/T4/C4/H1_FIX_KEYS.md",
   "status": "готов"
  },
+ "hyb_res": {
+  "22": {
+   "m17": 0.928,
+   "model": "LightGBM"
+  },
+  "5": {
+   "m17": 0.6106,
+   "model": "HAR-C"
+  }
+ },
  "inputs": {
   "data/regen/gl3v/KAL/KAL.HARC.KL1.full.h5.parquet": "095667fc930eb5646819fbb8dc1dcd8c41d1ac7ae8d90b6ade5a76e66fefdb3f",
   "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h1.parquet": "97911614021f12c67566f41a0ef6cd02fdf95924107e86a785338159a91c8e06",
@@ -443,10 +453,12 @@
   "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
   "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7",
   "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50",
-  "docs/otchety/gl3v/STAT/DM_TEKUSHCHIE.csv": "a7f854a4c70d093d7e35baed5e6a56867d65085e4c4247c326e5fe46ea64a188",
+  "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "021d8b12d3ec1fe97c29e3cf1262dfbdfd4d7e457b4d308e3f0010963fff8285",
+  "docs/otchety/gl3v/STAT/FINAL_ZH2.csv": "316d3ecbd43ad640e4ecf841b8f91160a5027b22d1f5ce93cf66f98f4d53c47e",
   "docs/otchety/gl3v/STAT/NI_FIX.csv": "0fa0539919738267e399d6b7388f02238058a35464d41f1af01c1a2a360aedf5",
+  "docs/otchety/gl3v/T4/C4/C4_FULL.md": "cc5ac218caca474b7a346aecdd015d49881d111adf3f2d675d3786b6aeb1f84f",
   "docs/otchety/gl3v/T4/C4/H1_FIX_KEYS.md": "e9eda58670e4d557367bce9e28c77f94e06966ada10abe99b90a8820d076bde7",
-  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "25d2b96bffcaaf080e3f1e4a79c502eab7840d2522572a9259e16936b1d86ccf",
+  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "654547fa72a741c4c5af8f3daa453e4c1958e0ddeb9cc5f92bff78e303765851",
   "docs/otchety/gl3v/TAB/TAB_CELLS.csv": "5d9e8d4050fa70cd510b47c38ca447a11beb0f1169f2024b079d1e0f8c0b9111",
   "docs/otchety/gl3v/audit/A1_dm_recompute.csv": "c26dacec587d48d938dcf5767ef3bf64ea130af1baea1e1b15937b8b4c395562",
   "docs/otchety/gl3v/audit/A1_rmse_mae_recompute.csv": "dab8301c102872eafa8f06f6a5c2e6184102fb81c4762cde5f85b3fe724325af"

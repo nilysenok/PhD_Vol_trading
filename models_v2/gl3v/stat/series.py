@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,7 @@ import pyarrow.parquet as pq
 
 from ..common import m17_series as ms
 from ..common.data import ROOT
+from ..kal import calc as kcalc, spec as kspec
 
 LAST = 2025  # последний читаемый год
 FIX = ROOT / "docs/otchety/gl3v/FIX"
@@ -47,7 +49,7 @@ def read_frames(path: Path) -> list:
 
 
 _SNAP: dict | None = None  # снимок входов FIX активного генератора (класс № 178): `fix_versions` читает его, а не живой манифест
-SNAP_KEYS = ("model", "role", "series_id", "kl", "recommended", "n_inputs", "series")
+SNAP_KEYS = ("h", "model", "role", "series_id", "kl", "recommended", "n_inputs", "series")
 
 
 def _live(h: int) -> dict:
@@ -95,16 +97,50 @@ def find_version(h: int, series_id: str, kl: str) -> dict:
     return got[0]
 
 
-def version_files(v: dict, window: str) -> list:
-    """Файлы ряда версии для окна: калиброванная (КЛ ≠ КЛ0) — `KAL.*.<dev|full>.h<h>`; КЛ0 — исходные файлы зёрен."""
+def _kl_files(v: dict, window: str) -> list:
+    """Файлы ряда версии с КЛ в готовом виде для окна: `KAL.*.<dev|full>.h<h>` или файл с `.<КЛ>.<окно>.` в имени (T1S.S1); нет — пусто."""
     paths = [ROOT / p for p in v["series"]]
     kal = [p for p in paths if "/KAL/" in str(p) and f".{window}." in p.name]
-    return kal if v["kl"] != "KL0" and kal else [p for p in paths if "/KAL/" not in str(p)]
+    named = [p for p in paths if f".{v['kl']}." in p.name and f".{window}." in p.name]
+    return kal or named
+
+
+def version_files(v: dict, window: str) -> list:
+    """Файлы ряда версии для окна: калиброванная (КЛ ≠ КЛ0) — файл с КЛ, если он есть; иначе (и КЛ0) — исходные файлы зёрен."""
+    kl = _kl_files(v, window) if v["kl"] != "KL0" else []
+    return kl or [ROOT / p for p in v["series"] if "/KAL/" not in p]
+
+
+def calibrate_raw(frames: list, h: int, kl: str) -> list:
+    """КЛ по закрытым парам (t⁺ ≤ d, `kal.calc`/`kal.pit`) на исходных кадрах зёрен: t⁺ — из панели full, как в `us/sel.py`; без переобучения."""
+    P = kcalc._tp_table()[["date", "ticker", f"tp{h}"]]
+    cell = kspec.Cell("BASE", "BASE", h, "BASE", False, kspec.NO5, ())
+    out = []
+    for f in frames:
+        m = f.merge(P, on=["date", "ticker"], how="left").rename(columns={f"tp{h}": "tp"})
+        if m["tp"].isna().any():
+            raise NoSeries(f"h={h}: t⁺ не найдено для калибровки {kl}")
+        out.append(kcalc.calibrate(m, kl, cell)[["date", "ticker", "rv", "f"]].reset_index(drop=True))
+    return out
 
 
 def version_frames(v: dict, window: str) -> list:
-    """Кадры версии (по зёрнам) для окна dev | full: файл с зёрнами в столбцах даёт кадр на каждое (61), файлы по зёрнам — по кадру на файл."""
-    return [f for p in version_files(v, window) for f in read_frames(p)]
+    """Кадры версии (по зёрнам) для окна dev | full с КЛ из манифеста (толкование (59)): файл зёрен в столбцах даёт кадр на каждое (61).
+    КЛ ≠ КЛ0 без файла с КЛ (US.L4) — исходные ряды и КЛ по закрытым парам: единый путь для всех версий, сырой ряд под видом версии с КЛ не выдаётся."""
+    frames = [f for p in version_files(v, window) for f in read_frames(p)]
+    if v["kl"] != "KL0" and not _kl_files(v, window):
+        frames = calibrate_raw(frames, h_of(v), v["kl"])
+    return frames
+
+
+def h_of(v: dict) -> int:
+    """Горизонт версии: поле `h` манифеста; в старых снимках входов его нет — из имени файла ряда (`.h5.`, `_h5.`)."""
+    if v.get("h") is not None:
+        return int(v["h"])
+    hs = {m.group(1) for p in v["series"] if (m := re.search(r"[._]h(\d+)[._]", Path(p).name))}
+    if len(hs) != 1:
+        raise NoSeries(f"{v.get('series_id')}: горизонт версии не определён ({sorted(hs)})")
+    return int(hs.pop())
 
 
 PRINT = {"har": "har", "hyb": "hybrid_adaptive"}  # печатные ряды диссертации (WF)

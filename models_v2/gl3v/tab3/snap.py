@@ -32,6 +32,20 @@ def _hyb_h1() -> dict:
     return {"status": "готов", "files": ok[:1], "md": load.rel(md)}
 
 
+def _hyb_res() -> dict:
+    """Резерв гибрида на h = 5, 22 из итога цикла 4 (`C4_FULL.md`): модель и её М17 full шкалы О; не вписывается константой (толкование (67))."""
+    text = spec.C4_FULL_MD.read_text(encoding="utf-8")
+    out = {}
+    for part in re.split(r"^## h = ", text, flags=re.M)[1:]:
+        h = part.split("\n", 1)[0].strip()
+        m = re.search(r"\*\*резерв = ([\w\-]+) \(B0.*?М17 full шкалы О ([0-9.]+)", part, flags=re.S)
+        if m:
+            out[h] = {"model": m.group(1), "m17": float(m.group(2))}
+    if set(out) != {"5", "22"}:
+        raise SystemExit(f"{spec.C4_FULL_MD.name}: резерв найден для h = {sorted(out)}, ожидается 5 и 22")
+    return out
+
+
 def build() -> dict:
     """Собрать снимок из живых FIX и файлов; sha всех входов."""
     fix, inputs = {}, {}
@@ -50,7 +64,8 @@ def build() -> dict:
             inputs[load.rel(p)] = load.sha(p)
     if hyb.get("md"):
         inputs[hyb["md"]] = load.sha(spec.ROOT / hyb["md"])
-    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "inputs": inputs}
+    inputs[load.rel(spec.C4_FULL_MD)] = load.sha(spec.C4_FULL_MD)
+    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "hyb_res": _hyb_res(), "inputs": inputs}
 
 
 def write(snap: dict) -> None:
@@ -80,7 +95,7 @@ def pick(snap: dict, model: str, h: int) -> dict | None:
 
 
 def hybrid_reserve(snap: dict, h: int) -> dict | None:
-    """h = 5, 22: резерв гибрида — рекомендованная версия базового канала по SVOD/T4C3: h5 HAR-C, h22 HAR-J FINAL (толкование (47))."""
-    name = {5: "HAR-C", 22: "HAR-J"}.get(h)
+    """h = 5, 22: резерв гибрида — рекомендованная версия модели, названной в итоге цикла 4 (`snap['hyb_res']`: h5 HAR-C, h22 LightGBM; (47), (67))."""
+    name = snap["hyb_res"][str(h)]["model"]
     got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == name and v["recommended"]]
     return got[0] if got else None

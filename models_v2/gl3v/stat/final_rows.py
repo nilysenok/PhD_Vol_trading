@@ -15,9 +15,9 @@ from . import series as S
 from .core import pair_losses, require_years
 
 T4K = ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
-LGB22 = ROOT / "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"  # full-файл версии T3c3.F3: в FIX_h22.json перечислен только dev-файл
-HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX")}  # после цикла 4 — пути h5, h22
-OVERRIDE = {(22, "T3c3.F3", "KL0"): LGB22}
+LGB22 = tek_rows.LGB22  # full-файл версии T3c3.F3 (общий с резервом h22, (67))
+HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX")}  # h5, h22 — резерв из карточки цикла 4
+OVERRIDE = tek_rows.OVERRIDE
 BASES = ("HAR-J", "XGBoost", "LightGBM")
 HYP_OF = {"HAR-J": "H1.4", "XGBoost": "H1.5", "LightGBM": "H1.6"}
 NEW_OLD = {"HAR-J": ("H1.1", "har"), "XGBoost": ("H1.2", "xgboost"), "LightGBM": ("H1.3", "lightgbm")}
@@ -26,7 +26,7 @@ PRINTED_HYB = "hybrid_adaptive"
 
 def input_files() -> dict:
     """Файлы входов вне манифестов FIX: sha записывается в снимок при `--write`."""
-    return {str(p.relative_to(ROOT)): p for p in (T4K, LGB22)}
+    return {str(p.relative_to(ROOT)): p for p in (T4K, LGB22, tek_rows.RES.CARD)}
 
 
 def read_hybrid_file(path, col: str) -> pd.DataFrame:
@@ -94,7 +94,8 @@ def plan(h: int, window: str) -> list:
     rows = []
     for m in BASES:
         bf, bid = base_frames(h, m, window)
-        meta = {"family": "main", "hyp": HYP_OF[m], "base": f"{m}: {bid}", "model": m, "hybrid": sig, "reserve": res}
+        v = ni_fix.most_accurate(h, m)  # версия и КЛ базы — в Ж1 столбцами (Р4-STATKL)
+        meta = {"family": "main", "hyp": HYP_OF[m], "base": f"{m}: {bid}", "base_id": v["series_id"], "base_kl": v["kl"], "model": m, "hybrid": sig, "reserve": res}
         rows.append(compare(meta, lambda: hy, lambda bf=bf: bf, h, window, keep_L=(window == "full")))
     for key, lab in tek_rows.EXT:
         meta = {"family": "extended", "hyp": f"ext:{key}", "base": lab, "model": key, "hybrid": sig, "reserve": res}

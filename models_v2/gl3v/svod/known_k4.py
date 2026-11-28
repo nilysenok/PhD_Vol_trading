@@ -128,6 +128,27 @@ def _hyb(bad: list) -> None:
     hyb.parse(5, FULL5[:1], R1, [], "t", pr)
     if not pr:
         bad.append("гибрид h5: нет строки H не поймана")
+    _hyb_c4(bad)
+
+
+C4TXT = ("## h = 1\n\n**Итог.** принята цепочка **D1**; М17 full шкалы О 0.3689; цель 0.300 **не достигнута** (+22.96 %).\n\n## h = 22\n\n"
+         "**Итог.** **резерв = {res} (B0 = L, толкование (47))**: ступени не приняты; М17 full шкалы О 0.9280; цель 0.700 **не достигнута** (+32.57 %); "
+         "сильнейшая из трёх моделей — HAR-J (0.9137), F против неё +1.57 %.\n")
+
+
+def _hyb_c4(bad: list) -> None:
+    """(67): резерв h22 — F цикла 4 (LightGBM 0,9280), а не сильнейшая модель на full (HAR-J 0,9137)."""
+    pr: list = []
+    h22 = hyb.parse_c4(C4TXT.replace("{res}", "LightGBM"), 22, pr)
+    ov = h22 and hyb.overrides(22, 0.70, {"hyb": {22: h22._replace(n_r1=13)}}, pr)
+    if pr or ov is None or ov.cur.m17 != 0.928 or "резерв = LightGBM" not in ov.note or "HAR-J" in ov.cal or "> цели" not in ov.cal or "(+32,57 %)" not in ov.note:
+        bad.append(f"гибрид h22: резерв цикла 4 (LightGBM 0,9280) не получен: {pr} {ov}")
+    pr = []
+    if hyb.parse_c4(C4TXT.replace("{res}", "Неизвестная"), 22, pr) is not None or not any("не опознан" in p for p in pr):
+        bad.append("гибрид h22: неопознанный резерв принят")
+    pr = []
+    if hyb.parse_c4(C4TXT, 5, pr) is not None or not pr:
+        bad.append("гибрид: отсутствие раздела h в C4_FULL.md не поймано")
 
 
 def _line(bad: list) -> None:

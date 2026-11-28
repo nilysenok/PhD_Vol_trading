@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 from typing import NamedTuple
 
@@ -30,9 +31,30 @@ class Hyb(NamedTuple):
     models: dict  # H, X, L на full (только когда F нет)
     c: float | None = None  # h=1: М17 F на шкале С (C2H1_FULL.md)
     o: float | None = None  # h=1: М17 F на шкале О (цель по (48)) на ключах шкалы С
+    base: str = ""  # подпись резерва из `C4_FULL.md` (h=22, (67)); пусто — BASE[h]
+    file: str = ""  # файл итога, если не `FILES[h][0]` (`C4_FULL.md`)
 
 
 MD1 = "C2H1_FULL.md"
+C4 = "docs/otchety/gl3v/T4/C4/C4_FULL.md"
+RESERVE_BASE = {"LightGBM": "LightGBM T3c3.F3, КЛ0", "HAR-C": BASE[5], "HAR-J": BASE[22]}  # имя после «резерв =» → подпись базы
+C4_H = (22,)  # горизонты, где итог гибрида берётся из цикла 4 (67); h=5 — цифра та же (HAR-C 0,6106), остаётся на C2
+
+
+def parse_c4(text: str, h: int, probs: list) -> Hyb | None:
+    """Итог цикла 4 для h из `C4_FULL.md` (толкование (67)): резерв — это F цикла 4 (`**резерв = <модель>`), а не сильнейшая из моделей."""
+    parts = re.split(r"^## h = (\d+)\s*$", text, flags=re.M)
+    m = re.search(r"\*\*Итог\.\*\*(.*)", dict(zip(parts[1::2], parts[2::2])).get(str(h), ""))
+    v = re.search(r"М17 full шкалы О ([0-9]+\.[0-9]+).*?\(\+?(-?[0-9]+\.[0-9]+) %\)", m.group(1)) if m else None
+    if not v:
+        probs.append(f"{C4}: h = {h}: нет строки «Итог» с М17 full шкалы О и отклонением от цели")
+        return None
+    res = re.search(r"\*\*резерв = ([^\s(*]+)", m.group(1))
+    if res and res.group(1) not in RESERVE_BASE:
+        probs.append(f"{C4}: h = {h}: резерв «{res.group(1)}» не опознан")
+        return None
+    base = RESERVE_BASE[res.group(1)] if res else ""
+    return Hyb(h, float(v.group(1)), float(v.group(2)), bool(res), (), 0, None, None, {}, base=base, file="C4_FULL.md")
 
 
 def parse_md(text: str) -> tuple[float, float] | None:
@@ -80,6 +102,13 @@ def read(root: Path) -> tuple[dict, list, list]:
             continue
         files += ps[:2] + ([ps[2]] if h == 1 else [])
         out[h] = parse(h, _rows(ps[0]), _rows(ps[1]), _rows(ps[2]) if h == 1 else [], f"T4/C2 h={h}", probs)
+    c4 = root / C4
+    for h in C4_H:  # (67): цикл 4 последний; его F — итог гибрида, резерв — F ≡ B0 цикла 4
+        if h in out and c4.is_file():
+            hb = parse_c4(c4.read_text(encoding="utf-8"), h, probs)
+            files.append(c4)
+            if hb is not None:
+                out[h] = hb._replace(n_r1=out[h].n_r1)
     md = root / DIR / MD1
     if 1 in out and md.is_file():  # Р4-H1: full h=1 посчитан, шкала С — решение цикла 2, шкала О — цель по (48)
         files.append(md)
@@ -96,6 +125,8 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
     if hb is None:
         return None
     acc = f"принятых ступеней {len(hb.accepted)} из {hb.n_r1}" + (f": {', '.join(hb.accepted)}" if hb.accepted else "") + f" ({FILES[h][1]})"
+    if hb.file:  # цикл 4 последний (63): ступени цикла 2 для итога не важны, называется результат цикла 4
+        acc = f"цикл 4: ступени не приняты ((63), {hb.file}); цикл 2: {acc}"
     if hb.m17 is None and hb.o is not None:
         from .data import M
         ok = target is not None and hb.o <= target
@@ -119,10 +150,11 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
         probs.append(f"{where}: vs_goal_pct таблицы T4 {hb.goal_pct:.3f} не соответствует цели {target} из TSELI.csv")
     ok = target is not None and hb.m17 <= target
     mark = "" if target is None else " ≤ цели" if ok else " > цели"
-    head = (f"резерв = {BASE[h]} (F ≡ H; ступени не приняты, в достижения гибрида не входит, (47))" if not hb.accepted else f"F ≡ H ({BASE[h]})") if hb.same else "F ≠ H"
+    base, eq, fl = hb.base or BASE[h], "F ≡ B0 цикла 4" if hb.file else "F ≡ H", hb.file or FILES[h][0]
+    head = (f"резерв = {base} ({eq}; ступени не приняты, в достижения гибрида не входит, (47))" if not hb.accepted else f"{eq} ({base})") if hb.same else "F ≠ H"
     cal = f"{f3(hb.m17)} ({head}){mark}"
     pct = f"{hb.goal_pct:+.2f}".replace(".", ",")
     goal = "" if target is None else f"; цель {f3(target)} {'достигнута' if ok else 'не достигнута'} ({pct} %)"
-    note = f"{head}: М17 full {f4(hb.m17)}; {acc}{goal} ({FILES[h][0]})"
-    return Ov(f"T4:{FILES[h][0]}:F", M(hb.m17, float("nan"), -1, float("nan"), ""), cal, None, None, "", note)
+    note = f"{head}: М17 full {f4(hb.m17)}; {acc}{goal} ({fl})"
+    return Ov(f"T4:{fl}:F",M(hb.m17, float("nan"), -1, float("nan"), ""), cal, None, None, "", note)
 

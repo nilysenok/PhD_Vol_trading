@@ -72,13 +72,27 @@ def t37(inp: Inputs, res, snap) -> list:
         out.append(mk("3.7", f"h={h}", f"t (оригинал, p = {o_p} → простое t по пулу строк)", o_t, a1["t_simple_pool"] if a1 else None, None, None, "не воспроизводится (h5)" if h == 5 else "воспроизведено",
                       "audit/A1_dm_recompute.csv; STAT/DM_STARY.md", "старая процедура: простое t по пулу строк, без учёта зависимости (52)", a1["n"] if a1 else "",
                       "t = 3,41 из сохранённых рядов не получается (0,16); не утверждаем, что число вписано вручную"))
-    for x in inp.dm_tek:
-        if x["family"] == "main" and x["window"] == "full":
-            t = x["T"] or ""
-            fm = lambda v: "не определён" if v == "" else str(round(float(v), 4)).replace(".", ",")  # noqa: E731
-            out.append(mk("3.7", f"h={x['h']}: {x['base'].split(':')[0]}", "DM (HLN, Ньюи–Уэст) / p1 / p Холма / p бутстрапа", None, None, None,
-                          f"{fm(x['dm_hln'])} / {fm(x['p1'])} / {fm(x['p_holm'])} / {fm(x['p_boot'])}" if t else None, x["status"], "STAT/DM_TEKUSHCHIE.csv",
-                          "DM на D_t (45), основное семейство 9, Холм α = 5 %", t, f"гибрид: {x['hybrid'][:60] or 'ждёт Р4-T4C4a'}; {x['note'][:160]}"))
+    out += dm_final(inp)
+    return out
+
+
+def _fm(v: str) -> str:
+    return "не определён" if v == "" else f"{float(v):.4g}".replace(".", ",")
+
+
+def dm_final(inp: Inputs) -> list:
+    """Строки DM из итоговой статистики (STAT/FINAL_ZH1.csv, FINAL_ZH2.csv; окно full). Гибрид h = 1 — посчитан; h = 5, 22 — резерв: гипотеза «недостаточно данных» (66)."""
+    out = []
+    for x in sorted((x for x in inp.final if x["window"] == "full"), key=lambda x: (int(x["h"]), x["family"] != "main", x["hyp"])):
+        res = x["reserve"] == "да"
+        name = x["hybrid"].split(" (")[0] if res else "D1 над B0 = L (цикл 2), ключи FIX"
+        status = f"{name}, гипотеза: {x['status']}" if res else x["status"]
+        fam = "основное семейство, Холм m = 9" if x["family"] == "main" else "расширенное семейство, Холм m = 9 (отдельный)"
+        ex = [f"гибрид: {x['hybrid']}", f"база: {x['base']}", f"М17 гибрида {_fm(x['m17_new'])}, базы {_fm(x['m17_base'])}, Δ {_fm(x['delta_pct'])} %", f"T = {x['T']} дат"]
+        ex += [f"статус до решения о резерве: {x['status_raw']}"] * (x["status_raw"] != x["status"]) + [x["note"]] * bool(x["note"])
+        out.append(mk("3.7", f"h={x['h']}: {x['base'].split(':')[0]}", "DM (HLN, Ньюи–Уэст) / p1 / p Холма / p бутстрапа", None, None, None,
+                      f"{_fm(x['dm_hln'])} / {_fm(x['p1'])} / {_fm(x['p_holm'])} / {_fm(x['p_boot'])}", status, f"STAT/FINAL_ZH{1 if x['family'] == 'main' else 2}.csv ({x['hyp']})",
+                      f"DM на D_t (45), {fam}, α = 5 %", x["n_rows"], "; ".join(ex)))
     return out
 
 

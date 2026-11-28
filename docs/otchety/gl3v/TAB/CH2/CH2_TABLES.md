@@ -104,7 +104,7 @@ CSV: `2_5_bloki.csv`, строк 5
 | Итого |  |  | 234 |  | 234 |  | 2.5 |
 
 ## Таблица 2.5 — число признаков каждой итоговой модели и причина (docx — нет; блок п. 10.2)
-CSV: `2_5_modeli.csv`, строк 24
+CSV: `2_5_modeli.csv`, строк 21
 
 | h | model | series_id | role | recommended | features_orig | features_fact | reason | source |
 |---|---|---|---|---|---|---|---|---|
@@ -115,13 +115,10 @@ CSV: `2_5_modeli.csv`, строк 24
 | 5 | HAR-J | T1-FULL-FINAL | exact | нет | 8 | 25 | HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B | docs/otchety/gl3v/FIX/FIX_h5.json |
 | 5 | HAR-J | T1-U5-K6x0 | simple | да | 8 | 20 | HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B | docs/otchety/gl3v/FIX/FIX_h5.json |
 | 5 | HAR-C | T1-C3B-HARC-F | exact | да |  | 20 | модели нет в первоначальном описании (новая конструкция) | docs/otchety/gl3v/FIX/FIX_h5.json |
-| 5 | XGBoost | T2-FULL.r2 | exact | нет | 234 | 234 | набор не менялся | docs/otchety/gl3v/FIX/FIX_h5.json |
-| 5 | XGBoost | T2U.Kv.r2 | simple | да | 234 | 8 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -13.73 % (рекомендация — не хуже +2 %) | docs/otchety/gl3v/FIX/FIX_h5.json |
-| 5 | LightGBM | T3-FULL | exact | нет | 234 | 234 | набор не менялся | docs/otchety/gl3v/FIX/FIX_h5.json |
-| 5 | LightGBM | US.L4 | simple | да | 234 | 23 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -17.62 % (рекомендация — не хуже +2 %) | docs/otchety/gl3v/FIX/FIX_h5.json |
+| 5 | XGBoost | T2U.Kv.r2 | exact | да | 234 | 8 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере | docs/otchety/gl3v/FIX/FIX_h5.json |
+| 5 | LightGBM | US.L4 | exact | да | 234 | 23 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере | docs/otchety/gl3v/FIX/FIX_h5.json |
 | 22 | HAR-J | T1-FULL-FINAL | exact | да | 8 | 25 | HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B | docs/otchety/gl3v/FIX/FIX_h22.json |
-| 22 | XGBoost | T2-FULL | exact | нет | 234 | 234 | набор не менялся | docs/otchety/gl3v/FIX/FIX_h22.json |
-| 22 | XGBoost | T2U.Kv | simple | да | 234 | 8 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -0.05 % (рекомендация — не хуже +2 %) | docs/otchety/gl3v/FIX/FIX_h22.json |
+| 22 | XGBoost | T2U.Kv | exact | да | 234 | 8 | сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере | docs/otchety/gl3v/FIX/FIX_h22.json |
 | 22 | LightGBM | T3c3.F3 | exact | да | 234 | 234 | набор не менялся | docs/otchety/gl3v/FIX/FIX_h22.json |
 | 1 | GJR-GARCH | M7-GJRZ | самостоятельная | нет |  |  | параметрическая модель без признаков | docs/otchety/gl3v/STAT/SLOZHNOST.csv |
 | 1 | LSTM | M7-LSTM | самостоятельная | нет | 21 | 21 | набор из 21 как в таблице 2.9; не менялся | docs/otchety/gl3v/STAT/SLOZHNOST.csv |
@@ -140,6 +137,8 @@ CSV: `2_6_priznaki.csv`, строк 234
 
 ## Таблица 2.7 — описательная статистика RV, 2017–2025 (в docx 2.1–2.10 нет)
 CSV: `2_7_rv_stat.csv`, строк 18
+
+Определения (`describe.py`): std — выборочное, ddof = 1; skew и kurt_excess — скорректированные на смещение выборки (оценки G1, G2 как `pandas.Series.skew/kurt`; kurt_excess — избыточный эксцесс); ln_mean и ln_std (ddof = 1) — только по дням с rv > 0, дни с rv = 0 в ln-статистики не входят (n считает их); остальные показатели (n, mean, min, квартили, max) — по всем дням.
 
 | ticker | n | mean | std | min | p25 | median | p75 | max | skew | kurt_excess | ln_mean | ln_std | first | last |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -163,7 +162,7 @@ CSV: `2_7_rv_stat.csv`, строк 18
 | ИТОГО | 39492 | 0.000586769654826708 | 0.005778583939449159 | 0.0 | 0.0001280841249591972 | 0.00023156635681421392 | 0.0004365824571888699 | 0.5396936408158696 | 61.84552818182005 | 4530.766520084304 | -8.314532495531935 | 1.0264842084827195 | 2017-01-03 | 2025-12-30 |
 
 ## Таблица 2.8 — гиперпараметры бустингов по горизонтам (docx 2.6)
-CSV: `2_8_gbm.csv`, строк 135
+CSV: `2_8_gbm.csv`, строк 90
 
 Строки — в CSV (больше 60).
 

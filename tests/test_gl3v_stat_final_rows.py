@@ -71,10 +71,23 @@ def test_hybrid_h1_is_t4c4k_f_column_and_nothing_after_2025():
     assert np.array_equal(d["f"].to_numpy(), src["f_F"].to_numpy()) and d["date"].dt.year.min() == 2017  # f_F, а не f_H / f_L
 
 
-@pytest.mark.parametrize("h,lab", [(5, "HAR-C"), (22, "HAR-J FINAL")])
-def test_reserve_signature_h5_h22(h, lab):
+def card_b0_letter(h):
+    """Буква B0 строки h таблицы `C4_CARD.md` — независимый разбор (не через `stat.res`)."""
+    for line in (ROOT / "docs/otchety/gl3v/T4/C4/C4_CARD.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and cells[0] == str(h):
+            return cells[4]
+    raise AssertionError(h)
+
+
+@pytest.mark.parametrize("h", [5, 22])
+def test_reserve_signature_h5_h22(h):
+    lab = {"H": "HAR-", "X": "XGBoost", "L": "LightGBM"}[card_b0_letter(h)]  # (67): резерв = F цикла 4 ≡ B0 из карточки, не HAR-J FINAL
     _, sig = R.hybrid(h, "full")
     assert R.is_reserve(sig) and lab in sig and "не входит" in sig  # (47): подпись «резерв = …», в таблицы достижения целей не входит
+    assert "HAR-J FINAL" not in sig  # отменённый резерв (67)
+    if h == 22:
+        assert "LightGBM" in sig  # (67): h22 — LightGBM T3c3.F3, KL0
 
 
 def test_lgb22_full_override_uses_t3c3_full_file(monkeypatch):

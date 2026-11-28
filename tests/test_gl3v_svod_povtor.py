@@ -1,6 +1,8 @@
 """Р4-COV п. 3: сводка — LSTM/GRU «не воспроизведено», гибрид «резерв = …», LightGBM h=5, столбец S, гибрид h=1 по C2H1_FULL.md; мутанты."""
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
 
@@ -21,6 +23,19 @@ def s_cell(text: str, model: str, h: int) -> str:
         if l.startswith("| ") and len(c) == 4 and c[0] == model and c[1] == str(h):
             return c[3]
     raise AssertionError(f"нет строки S для {model} h={h}")
+
+
+def fix_rec(model: str, h: int) -> dict:
+    """Рекомендованная версия по действующему FIX (68): независимое чтение манифеста."""
+    d = json.loads((ROOT / f"docs/otchety/gl3v/FIX/FIX_h{h}.json").read_text(encoding="utf-8"))
+    got = [v for v in d["versions"] if v["model"] == model and v["recommended"] and v["series_id"] != "T1-C3B-HARC-F"]
+    assert len(got) == 1, (model, h)
+    return got[0]
+
+
+def goal(model: str, h: int) -> float:
+    with open(ROOT / "docs/otchety/gl3v/SVOD/TSELI.csv", encoding="utf-8", newline="") as f:
+        return float(next(r for r in csv.DictReader(f) if r["модель"] == model and int(r["h"]) == h)["цель Ж-312"])
 
 
 def doc_rows(text: str) -> dict:
@@ -85,7 +100,8 @@ def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
 
 def test_real_svod_hybrid_reserve_and_h1_from_full_md():
     r = doc_rows(real_doc())
-    assert "резерв = HAR-C + КЛ1" in r[("Гибрид", 5)] and "резерв = HAR-J FINAL" in r[("Гибрид", 22)]
+    assert "резерв = HAR-C + КЛ1" in r[("Гибрид", 5)] and "резерв = LightGBM" in r[("Гибрид", 22)]  # (67): резерв h22 = F цикла 4 (LightGBM T3c3.F3, KL0)
+    assert "HAR-J FINAL" not in r[("Гибрид", 22)] and "T3c3.F3" in r[("Гибрид", 22)]  # отменённый резерв (HAR-J) не показан
     assert "C2H1_FULL.md" in r[("Гибрид", 1)] and "шкалы О" in r[("Гибрид", 1)] and "full не посчитан" not in r[("Гибрид", 1)]
     t = real_doc()
     assert s_cell(t, "Гибрид", 5) == "— (резерв)" and s_cell(t, "Гибрид", 22) == "— (резерв)" and s_cell(t, "Гибрид", 1) == "—"
@@ -93,8 +109,10 @@ def test_real_svod_hybrid_reserve_and_h1_from_full_md():
 
 def test_s_table_known_answers_and_general_table_unchanged():
     t = real_doc()
-    assert s_cell(t, "HAR-J", 1) == "22,0"  # блок п. 4.2: 22,1 % при 0,374; у нас рекомендованная 0,3742
-    assert s_cell(t, "XGBoost", 5) == "32,0" and s_cell(t, "HAR-J", 22) == "-1,5" and s_cell(t, "LightGBM", 5) == "19,1"
+    for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5)):  # S — по рекомендованным версиям действующего FIX (68), не вписано руками
+        v = fix_rec(m, h)
+        assert s_cell(t, m, h) == f"{100 * (goal(m, h) - v['m17_full_cal']) / goal(m, h):.1f}".replace(".", ","), (m, h)
+    assert s_cell(t, "HAR-J", 1) != "22,0" and s_cell(t, "LightGBM", 5) != "19,1"  # прежние значения по отменённым рекомендованным (68)
     assert len(render.HEAD_GENERAL) == 12 and render.HEAD_GENERAL[-1] == "Статус завершения"  # старые тесты читают столбцы по индексам
     assert doc_rows(t)[("HAR-J", 1)].rstrip().rsplit(" | ", 1)[-1].startswith("зафиксирован")
 

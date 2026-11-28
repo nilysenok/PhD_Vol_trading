@@ -17,6 +17,7 @@ from .csvio import to_text
 SNAP = S.STAT / "INPUTS" / "final_FIX.json"
 NI = S.STAT / "NI_FIX.csv"
 C_ROW = ["family", "window", "h", "hyp", "hybrid", "base", "T", "lag", "n_rows", "m17_new", "m17_base", "delta_pct", "dm_hln", "p1", "p_holm", "p_boot", "p_boot_holm", "status_raw", "status", "reserve", "note"]
+C_ROW1 = C_ROW[:C_ROW.index("base") + 1] + ["base_id", "base_kl"] + C_ROW[C_ROW.index("base") + 1:]  # Ж1: версия и КЛ базы (Р4-STATKL)
 C_CI = ["family", "window", "h", "hyp", "base", "delta_pct", "ci_lo", "ci_hi", "ci_level", "ci_method", "B", "seed"]
 C_HOLM = ["family", "window", "h", "hyp", "base", "p1", "p_holm", "p_boot", "p_boot_holm", "m_declared", "rank", "alpha", "status_raw"]
 C_H18 = ["h", "base", "delta_pct", "years_win", "years_n", "tickers_win", "tickers_n", "delta_high", "delta_low", "regime_none_dates", "u0", "u1", "u2", "u3", "verdict"]
@@ -104,7 +105,7 @@ def outputs(shot: dict) -> dict:
     clean = [{k: v for k, v in r.items() if k != "_L"} for r in rows]
     meta = {"commit": shot["1"]["commit"][:8], "sha_t4k": shot["extra"]["files"][str(R.T4K.relative_to(R.ROOT))][:12], "n_registry": n_reg}
     sel = lambda fam: [r for r in clean if r["family"] == fam]  # noqa: E731
-    return {"FINAL_ZH1.csv": to_text(sel("main"), C_ROW), "FINAL_ZH2.csv": to_text(sel("extended"), C_ROW), "FINAL_ZH3.csv": to_text(ci_rows(clean), C_CI),
+    return {"FINAL_ZH1.csv": to_text(sel("main"), C_ROW1), "FINAL_ZH2.csv": to_text(sel("extended"), C_ROW), "FINAL_ZH3.csv": to_text(ci_rows(clean), C_CI),
             "FINAL_ZH4.csv": to_text(holm_rows(clean), C_HOLM), "FINAL_ZH5.csv": to_text(zh5, FH.COLS5), "FINAL_ZH6.csv": to_text(hist, ["item", "value", "note"]),
             "FINAL_H18.csv": to_text(h18r, C_H18), "FINAL.md": final_md.render(clean, zh5, h18r, hist, meta)}
 

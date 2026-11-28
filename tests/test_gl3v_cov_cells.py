@@ -1,6 +1,8 @@
 """Р4-COV п. 1–2: главная таблица 12 ячеек, S по (42), гибрид по (47), счётчики, матрица; мутанты."""
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
 
@@ -31,17 +33,41 @@ def test_twelve_cells_in_order(cs):
     assert [(c.model, c.h) for c in cs] == [(m, h) for h in (1, 5, 22) for m in ("HAR-J", "XGBoost", "LightGBM")] + [("Гибрид", h) for h in (1, 5, 22)]
 
 
-def test_recommended_versions_follow_interpretation_49(cs):
+def fix_rec(m, h):
+    """Рекомендованная версия модели по действующему FIX (68) — независимое чтение манифеста (без `cov.src`)."""
+    d = json.loads((ROOT / f"docs/otchety/gl3v/FIX/FIX_h{h}.json").read_text(encoding="utf-8"))
+    got = [v for v in d["versions"] if v["model"] == m and v["recommended"] and v["series_id"] != src.HARC_ID]
+    assert len(got) == 1, (m, h)
+    return got[0]
+
+
+def goal(m, h):
+    with open(ROOT / "docs/otchety/gl3v/SVOD/TSELI.csv", encoding="utf-8", newline="") as f:
+        return float(next(r for r in csv.DictReader(f) if r["модель"] == m and int(r["h"]) == h)["цель Ж-312"])
+
+
+def test_recommended_versions_follow_current_fix_68_and_show_55(cs):
+    for m in ("HAR-J", "XGBoost", "LightGBM"):
+        for h in (1, 5, 22):
+            v = fix_rec(m, h)  # (68): рекомендованная — по действующему FIX, не по прежнему решению (49)
+            c = cell(cs, m, h)
+            assert c.rec_id == v["series_id"] and c.rec == pytest.approx(v["m17_full_cal"], abs=1e-12), (m, h)
+    for m, h in (("HAR-J", 1), ("LightGBM", 5)):  # (55): решение (49) названо иной версией — показано рекомендованная с её S
+        v = fix_rec(m, h)
+        s = 100 * (goal(m, h) - v["m17_full_cal"]) / goal(m, h)
+        assert v["series_id"] in cell(cs, m, h).simp and f"S {s:.1f} %" in cell(cs, m, h).simp, (m, h)
+    assert fix_rec("HAR-J", 1)["series_id"] != "T1U.K6x0" and fix_rec("LightGBM", 5)["series_id"] != "T3c5.U5"  # прежние рекомендованные отменены (68)
+    assert cell(cs, "HAR-J", 1).rec_id != "T1U.K6x0" and cell(cs, "LightGBM", 5).rec_id != "T3c5.U5"
     assert cell(cs, "HAR-J", 5).rec_id == "T1-U5-K6x0" and cell(cs, "XGBoost", 5).rec_id == "T2U.Kv.r2"
-    assert cell(cs, "LightGBM", 5).rec_id == "T3c5.U5" and cell(cs, "XGBoost", 22).rec_id == "T2U.Kv"
     assert cell(cs, "XGBoost", 1).rec_id == "T2-FULL"  # остаётся точная
     assert cell(cs, "XGBoost", 1).rec == pytest.approx(0.3751)
 
 
-def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2 (там цифры с калибровкой уровня 4.2; здесь — рекомендованные версии (49))
-    for m, h, s in (("HAR-J", 1, 22.0), ("XGBoost", 5, 32.0), ("LightGBM", 5, 19.1), ("HAR-J", 5, 14.4)):
+def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2; S — по рекомендованным версиям действующего FIX (68), (55)
+    for m, h in (("HAR-J", 1), ("XGBoost", 5), ("LightGBM", 5), ("HAR-J", 5)):
         c = cell(cs, m, h)
-        assert c.s == pytest.approx(s, abs=0.06) and c.status == C.STATUS[2], (m, h)
+        s = 100 * (goal(m, h) - fix_rec(m, h)["m17_full_cal"]) / goal(m, h)
+        assert s > C.S_LIMIT and c.s == pytest.approx(s, abs=1e-9) and c.status == C.STATUS[2], (m, h)
         assert "по (50)" in c.simp
     assert cell(cs, "HAR-J", 22).status == C.STATUS[0] and cell(cs, "LightGBM", 22).status == C.STATUS[0]
     assert cell(cs, "XGBoost", 22).status == C.STATUS[1]
@@ -51,8 +77,9 @@ def test_counters_known(cs):
     cn = C.counters(cs)
     assert cn["достигнуто"] == (6, 12)  # блок п. 3: шесть из девяти самостоятельных; гибрид 0 из 3
     assert [c.achieved for c in cs if c.model == "Гибрид"] == [False, False, False]
-    assert cn["принято"] == (0, 12) and cn["оформлено"] == (0, 21)
-    assert cn["основных подтверждено"][1] == 9 and cn["гипотез подтверждено"][1] == 3
+    assert cn["принято"] == (0, 12) and cn["оформлено"] == (10, 21)  # 9 самостоятельных + гибрид h1; резерв и М7 не входят
+    assert cn["основных подтверждено"] == (1, 9) and cn["основных частично"] == (1, 9)  # STAT/FINAL_ZH1.csv, Холм m = 9
+    assert cn["гипотез подтверждено"] == (3, 9) and cn["гипотез частично"] == (2, 9)  # H1.1–H1.3 × h, STAT/FINAL_ZH5.csv
 
 
 def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
@@ -65,7 +92,7 @@ def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
 
 def test_hybrid_h1_o_scale_is_not_target(cs):
     h = cell(cs, "Гибрид", 1)
-    assert h.best == pytest.approx(0.34756, abs=1e-5) and h.achieved is False  # шкала О (48), цель 0,300 не достигнута
+    assert h.best == pytest.approx(0.3689, abs=1e-5) and h.achieved is False  # итог цикла 4 (C4_FULL.md), шкала О (48); цель 0,300 не достигнута
 
 
 def test_mutant_s_sign_is_caught(monkeypatch, cs):
@@ -77,15 +104,18 @@ def test_mutant_s_sign_is_caught(monkeypatch, cs):
 def test_matrix_separates_readiness_and_scientific_goal(cs):
     rows = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, cs)}
     t37 = rows["Таблица 3.7"]
-    assert t37[M.HEAD[8]] == "числа восстановлены частично, итоговой таблицы нет"
-    assert "гибрид: 0 из 3" in t37[M.HEAD[9]] and "самостоятельные модели: 6 из 9" in t37[M.HEAD[9]]
+    assert t37[M.HEAD[7]].endswith("TAB_ITOG_3.6.csv")  # docx 3.7 → TAB_ITOG_3.6
+    assert t37[M.HEAD[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") and t37[M.HEAD[8]] == "готова"  # материал готов по реестру независимой проверки…
+    assert "гибрид: 0 из 3" in t37[M.HEAD[9]] and "самостоятельные модели: 6 из 9" in t37[M.HEAD[9]]  # …а научная цель — отдельно и не достигнута
     assert "цель" not in t37[M.HEAD[8]] and "гипотез" not in t37[M.HEAD[8]]
-    assert M.counts(list(rows.values()))["слайды"] == (1, 10)  # готов только слайд 24 (перечень из SOSTAV_17.md)
+    assert M.counts(list(rows.values()))["слайды"] == (0, 10)  # слайды без независимой проверки в VERIFY_STATUS_ITOG не готовы, в т. ч. 24
 
 
 def test_ready_needs_independent_check_even_with_final_file(monkeypatch, cs):
     """Мутант: итоговый файл есть — готова. Без независимой проверки таблица «собрана, не принята»."""
     monkeypatch.setattr(M, "final_file", lambda root, key, fig=False: "docs/x.csv")
+    monkeypatch.setattr(M, "open_cells", lambda root, path: 0)
+    monkeypatch.setattr(M.fin, "verdicts", lambda root: {})
     rows = M.build(src.ROOT, cs)
     assert M.counts(rows)["таблицы"][0] == 0 and M.counts(rows)["рисунки"][0] == 0
     assert all(r[M.HEAD[8]] == "собрана, не принята" for r in rows if r[M.HEAD[1]].startswith("Таблица 3."))
@@ -94,8 +124,8 @@ def test_ready_needs_independent_check_even_with_final_file(monkeypatch, cs):
 def test_final_file_name_declared(tmp_path):
     d = tmp_path / src.OT / "TAB"
     d.mkdir(parents=True)
-    (d / "TAB_ITOG_3_7.csv").write_text("x", encoding="utf-8")
-    assert M.final_file(tmp_path, "3.7") == f"{src.OT}/TAB/TAB_ITOG_3_7.csv" and M.final_file(tmp_path, "3.8") == "нет"
+    (d / "TAB_ITOG_3.7.csv").write_text("x", encoding="utf-8")
+    assert M.final_file(tmp_path, "3.7") == f"{src.OT}/TAB/TAB_ITOG_3.7.csv" and M.final_file(tmp_path, "3.8") == "нет"
 
 
 def test_inputs_do_not_include_live_registry_or_new_sheets(monkeypatch):

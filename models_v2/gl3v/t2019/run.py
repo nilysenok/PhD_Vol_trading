@@ -7,9 +7,10 @@ from pathlib import Path
 import pandas as pd
 
 from ..common import reestr
-from . import bound, calc, render, spec
+from . import bound, calc, hyb, render, spec
 
 NOTE = "тест 2019: срез шага Y=2019 ряда версии FIX; параметры из манифеста, подбора нет"
+NOTE_HYB = "тест 2019: гибрид h1 = D1 над B0 = L, шаг Y=2019 (обучение t+ <= 2018-12-31); D1 выбрана на dev, включающем 2019 (58); подбора нет"
 
 
 def registered(path: Path) -> set:
@@ -20,18 +21,23 @@ def register(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> int:
     """Регистрация пар (id, h) до счёта; уже зарегистрированные пропускаются. Возвращает число новых."""
     if not spec.SPEC_MD.exists():
         raise SystemExit("нет T2019_SPEC.md: спецификация пишется до регистрации")
+    if not spec.HYB_SPEC_MD.exists():
+        raise SystemExit("нет T2019_HYB_SPEC.md: спецификация гибрида пишется до регистрации")
     have, n = registered(path), 0
     for u in spec.all_units(fix_dir):
-        if (u["id"], str(u["h"])) not in have:
-            reestr.register(u["id"], spec.TEAM, spec.CYCLE, "dev", spec.code_sha(), spec.params_sha(fix_dir), NOTE, path=path, h=u["h"])
-            have.add((u["id"], str(u["h"])))
-            n += 1
+        if u["src"] == "res" or (u["id"], str(u["h"])) in have:
+            continue  # резерв — копия ряда, счёта нет: в реестр (единица N — испытание) не пишется
+        hyb = u["src"] == "hyb"
+        code, par = (spec.hyb_code_sha(), spec.hyb_params_sha(fix_dir)) if hyb else (spec.code_sha(), spec.params_sha(fix_dir))
+        reestr.register(u["id"], spec.TEAM, spec.CYCLE, "dev", code, par, NOTE_HYB if hyb else NOTE, path=path, h=u["h"])
+        have.add((u["id"], str(u["h"])))
+        n += 1
     return n
 
 
 def require_registered(units: list, path: Path) -> None:
     have = registered(path)
-    miss = sorted({(u["id"], u["h"]) for u in units if (u["id"], str(u["h"])) not in have})
+    miss = sorted({(u["id"], u["h"]) for u in units if u["src"] != "res" and (u["id"], str(u["h"])) not in have})
     if miss:
         raise SystemExit(f"не зарегистрировано до счёта: {miss[:3]}… ({len(miss)}); сначала --register")
 
@@ -41,10 +47,16 @@ def compute(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR, units: lis
     units = spec.all_units(fix_dir) if units is None else units
     require_registered(units, path)
     rows, frames = [], {}
-    for u in units:
-        r, fr = calc.unit_row(u)
-        rows.append(r)
-        frames[(u["id"], u["h"])] = fr
+    for kind in (("fix", "m7"), ("hyb",), ("res",)):  # гибрид — после каналов, резерв — после моделей-источников
+        for u in (u for u in units if u["src"] in kind):
+            if kind == ("hyb",):
+                r, fr = hyb.hyb_row(u, units, frames)
+            elif kind == ("res",):
+                r, fr = hyb.res_row(u, {(x["id"], x["h"]): x for x in rows}, frames)
+            else:
+                r, fr = calc.unit_row(u)
+            rows.append(r)
+            frames[(u["id"], u["h"])] = fr
     hist = calc.dissertation()
     printed = {(m, h): calc.printed_row(m, h) for m in ("HAR-J", "XGBoost", "LightGBM", "LSTM", "GRU", "GJR-GARCH") for h in spec.HS}
     return render.build_rows(rows, printed, hist), frames

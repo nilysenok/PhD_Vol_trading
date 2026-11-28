@@ -53,6 +53,10 @@ def per_h(snap: dict, h: int) -> dict:
         qs[m] = [metr.m17_of(keys, evalq.qlike(rv, A[:, s])) for s in range(A.shape[1])]
     owns = {m: _own(fr) for m, fr in frames.items()}
     own = {m: metr.m17_of(k, ls) for m, (k, ls) in owns.items()}
+    if h in (5, 22):  # резерв гибрида: М17 на своих ключах обязан совпасть с числом итога цикла 4 (C4_FULL.md)
+        want = snap["hyb_res"][str(h)]["m17"]
+        if "Гибрид" in own and round(own["Гибрид"], 4) != round(want, 4):
+            raise SystemExit(f"резерв гибрида h={h}: М17 ряда {own['Гибрид']:.4f} ≠ {want} в C4_FULL.md")
     own_by_year = {m: m17.m17_by_year(k.assign(a=ls), ["a"], spec.YEARS)[0]["a"] for m, (k, ls) in owns.items()}
     main4 = {m: fr for m, fr in frames.items() if m in ("HAR-J", "XGBoost", "LightGBM", HYB)}  # чувствительность к набору: без M7-рядов
     k4, F4 = metr.align(main4)

@@ -29,96 +29,51 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,LightGBM,T3c5.F2f,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,max_depth,3-8,3–8 (int),6,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,n_estimators,500-2000,—,"потолок 1000; фактически деревьев среднее 73.8708 (мин 37, макс 148)",models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),0.04,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),0.7,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.6,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,min_child_weight,5-50,1.0–60.0 (log),20,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),0.1,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),1,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,число признаков,,,234,data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,калибровка (КЛ),нет,,KL4,data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,происхождение значений параметров,,,H0 (t2/spec.py),data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2-FULL.r2,exact,нет,версия пакета,,,2.1.4,data/regen/gl3v/T2/T2-FULL.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,max_depth,3-8,3–8 (int),6,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,n_estimators,500-2000,—,"потолок 1000; фактически деревьев среднее 107.194 (мин 52, макс 201)",models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.04,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.7,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.6,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,min_child_weight,5-50,1.0–60.0 (log),20,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),0.1,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),1,models_v2/gl3v/t2/spec.py,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,происхождение значений параметров,,,H0 (t2/spec.py),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,XGBoost,T2U.Kv.r2,simple,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,LightGBM,T3-FULL,exact,нет,num_leaves,31-127,4–255 (log),125; по годам 2018–2021: 93…138,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,n_estimators,500-2000,—,"среднее 107.444 (мин 21, макс 209)",data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,learning_rate,0.01-0.1,0.02–0.2 (log),0.0276977; по годам 2018–2021: 0.0275527…0.0276977,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),0.758212; по годам 2018–2021: 0.649261…0.794529,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,colsample_bytree,0.5-0.8,0.4–1.0 (lin),0.527816; по годам 2018–2021: 0.502435…0.527816,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,min_child_samples,20-100,5–200 (log),43; по годам 2018–2021: 43…51,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,reg_alpha,0-1.0,0.001–10 (log),0.0936203; по годам 2018–2021: 0.0302674…0.599838,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,reg_lambda,0-5.0,0.001–30 (log),0.00374932; по годам 2018–2021: 0.00287347…0.00832894,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,число признаков,,,234,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,калибровка (КЛ),нет,,KL4,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,целевая функция,MSE,,метрика обучения LightGBM: l2,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,T3-FULL,exact,нет,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3-FULL.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,num_leaves,31-127,4–255 (log),8; по годам 2018–2021: 6…9,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,n_estimators,500-2000,—,"среднее 213.333 (мин 30, макс 332)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,learning_rate,0.01-0.1,0.02–0.2 (log),0.0276977; по годам 2018–2021: 0.0275527…0.0276977,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.758212; по годам 2018–2021: 0.649261…0.794529,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),0.527816; по годам 2018–2021: 0.502435…0.527816,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,min_child_samples,20-100,5–200 (log),43; по годам 2018–2021: 43…51,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,reg_alpha,0-1.0,0.001–10 (log),0.0936203; по годам 2018–2021: 0.0302674…0.599838,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,reg_lambda,0-5.0,0.001–30 (log),0.00374932; по годам 2018–2021: 0.00287347…0.00832894,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,число признаков,,,23,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,целевая функция,MSE,,метрика обучения LightGBM: l2,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,simple,да,версия пакета,,,4.6.0,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-22,XGBoost,T2-FULL,exact,нет,max_depth,3-8,3–8 (int),12,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,n_estimators,500-2000,—,"потолок 51; фактически деревьев среднее 39.0319 (мин 1, макс 51)",moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),0.00972453,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),0.64,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.747355,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,min_child_weight,5-50,1.0–60.0 (log),5,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),0.613749,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),3.27562e-08,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2-FULL,exact,нет,число признаков,,,234,data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,калибровка (КЛ),нет,,KL0,data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,происхождение значений параметров,,,json диссертации,data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2-FULL,exact,нет,версия пакета,,,2.1.4,data/regen/gl3v/T2/T2-FULL_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,max_depth,3-8,3–8 (int),12,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,n_estimators,500-2000,—,"потолок 51; фактически деревьев среднее 51 (мин 51, макс 51)",moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.00972453,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.64,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.747355,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,min_child_weight,5-50,1.0–60.0 (log),5,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),0.613749,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),3.27562e-08,moex_volatility/models/xgboost/params_h22.json,2.6
-22,XGBoost,T2U.Kv,simple,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,происхождение значений параметров,,,json диссертации,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
-22,XGBoost,T2U.Kv,simple,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,max_depth,3-8,3–8 (int),6,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,n_estimators,500-2000,—,"потолок 1000; фактически деревьев среднее 107.194 (мин 52, макс 201)",models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.04,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),0.7,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.6,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,min_child_weight,5-50,1.0–60.0 (log),20,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,reg_alpha,0-1.0,0.001–5.0 (log),0.1,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,reg_lambda,0-5.0,0.01–10.0 (log),1,models_v2/gl3v/t2/spec.py,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,происхождение значений параметров,,,H0 (t2/spec.py),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,XGBoost,T2U.Kv.r2,exact,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
+5,LightGBM,US.L4,exact,да,num_leaves,31-127,4–255 (log),8; по годам 2018–2021: 6…9,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,n_estimators,500-2000,—,"среднее 213.333 (мин 30, макс 332)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),0.0276977; по годам 2018–2021: 0.0275527…0.0276977,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),0.758212; по годам 2018–2021: 0.649261…0.794529,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),0.527816; по годам 2018–2021: 0.502435…0.527816,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,min_child_samples,20-100,5–200 (log),43; по годам 2018–2021: 43…51,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,reg_alpha,0-1.0,0.001–10 (log),0.0936203; по годам 2018–2021: 0.0302674…0.599838,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,reg_lambda,0-5.0,0.001–30 (log),0.00374932; по годам 2018–2021: 0.00287347…0.00832894,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,число признаков,,,23,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,целевая функция,MSE,,метрика обучения LightGBM: l2,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+22,XGBoost,T2U.Kv,exact,да,max_depth,3-8,3–8 (int),12,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,n_estimators,500-2000,—,"потолок 51; фактически деревьев среднее 51 (мин 51, макс 51)",moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.00972453,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),0.64,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.747355,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,min_child_weight,5-50,1.0–60.0 (log),5,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,reg_alpha,0-1.0,0.001–5.0 (log),0.613749,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,reg_lambda,0-5.0,0.01–10.0 (log),3.27562e-08,moex_volatility/models/xgboost/params_h22.json,2.6
+22,XGBoost,T2U.Kv,exact,да,число признаков,,,8,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,целевая функция,MSE,,в json не задана: умолчание XGBoost (reg:squarederror),data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,метрика отбора,QLIKE (val),,извлечь из метаданных рядов не удалось; см. карточки T2/T3,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,происхождение значений параметров,,,json диссертации,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
+22,XGBoost,T2U.Kv,exact,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv_h22_meta.json,2.6
 22,LightGBM,T3c3.F3,exact,да,num_leaves,31-127,4–255 (log),182,moex_volatility/models/lightgbm/params_h22.json,2.6
 22,LightGBM,T3c3.F3,exact,да,n_estimators,500-2000,—,"среднее 633 (мин 369, макс 1471)",moex_volatility/models/lightgbm/params_h22.json,2.6
 22,LightGBM,T3c3.F3,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),0.033918,moex_volatility/models/lightgbm/params_h22.json,2.6

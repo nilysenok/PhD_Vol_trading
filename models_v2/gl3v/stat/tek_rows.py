@@ -6,23 +6,37 @@ h = 1: ступень D1 принята на dev (C2H1_R1.csv), full не пос
 from __future__ import annotations
 
 from ..common.data import ROOT
+from . import res as RES
 from . import series as S
 
 T4 = ROOT / "data/regen/gl3v/T4"
-RESERVE = {5: ("T1-C3B-HARC-F", "KL1", "HAR-C"), 22: ("T1-FULL-FINAL", "KL0", "HAR-J FINAL")}  # F ≡ H (SVOD.md, C2_FULL.csv, C2H22_FULL.csv)
+LGB22 = ROOT / "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"  # full-файл версии T3c3.F3: в FIX_h22.json перечислен только dev-файл
+OVERRIDE = {(22, "T3c3.F3", "KL0"): LGB22}
+
+
+def reserve(h: int) -> tuple:
+    """(id ряда, КЛ, модель) резерва h = 5, 22 — F цикла 4 (67), из `C4_CARD.md`."""
+    return RES.reserve(h)
+
+
+def reserve_frames(h: int, window: str) -> list:
+    """Кадры резерва: версия манифеста FIX; full-файл версии, если в манифесте только dev (`OVERRIDE`)."""
+    sid, kl, _ = reserve(h)
+    over = OVERRIDE.get((h, sid, kl))
+    return [S.read_frame(over)] if (over and window == "full") else S.version_frames(S.find_version(h, sid, kl), window)
 BASES = (("HAR-J", "HAR-J"), ("XGBoost", "XGBoost"), ("LightGBM", "LightGBM"))
 EXT = (("gjr", "GJR-GARCH (M7-GJRZ)"), ("lstm", "LSTM (M7)"), ("gru", "GRU (M7)"))
 
 
 def hybrid(h: int, window: str) -> tuple:
     """(кадры гибрида, подпись по (47)); нет ряда — S.NoSeries."""
-    if window == "dev":
-        sig = "T4.F (ступень D1 принята на dev)" if h == 1 else f"резерв = {RESERVE[h][2]} (ступени не приняты; ряд T4.F ≡ резерв на dev)"
-        return [S.read_frame(T4 / f"T4.F.h{h}.parquet")], sig
     if h == 1:
+        if window == "dev":
+            return [S.read_frame(T4 / "T4.F.h1.parquet")], "T4.F (ступень D1 принята на dev)"
         raise S.NoSeries("гибрид h = 1 на full не посчитан (бары M10 ≥ 2022, лист Р4-H1)")
-    sid, kl, lab = RESERVE[h]
-    return S.version_frames(S.find_version(h, sid, kl), "full"), f"резерв = {lab} (ступени не приняты; в таблицы достижения целей не входит)"
+    lab = reserve(h)[2]
+    tail = "ступени не приняты; F цикла 4 ≡ B0" if window == "dev" else "ступени не приняты; в таблицы достижения целей не входит"
+    return reserve_frames(h, window), f"резерв = {lab} ({tail})"
 
 
 def base_version(h: int, model: str) -> dict:

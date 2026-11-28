@@ -49,9 +49,9 @@ def test_models_table_follows_snapshot_n_inputs():
     cols = src.config()["feature_cols"]
     base = t_feat.t25_models(snap["fix"], snap["slozhnost"], len(cols))
     mut = copy.deepcopy(snap)
-    for v in mut["fix"]["5"]["versions"]:
-        if v["model"] == "XGBoost" and v["role"] == "simple":
-            v["n_inputs"] = 4242.0
+    hit = [v for v in mut["fix"]["5"]["versions"] if v["model"] == "XGBoost" and v["recommended"]]  # (59): роли simple у XGBoost h5 нет — рекомендованная версия из снимка
+    assert len(hit) == 1
+    hit[0]["n_inputs"] = 4242.0
     new = t_feat.t25_models(mut["fix"], mut["slozhnost"], len(cols))
     assert [r for r in base if r["features_fact"] == 4242] == [] and [r for r in new if r["features_fact"] == 4242]
 
