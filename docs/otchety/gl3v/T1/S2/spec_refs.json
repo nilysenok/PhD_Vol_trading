@@ -1,0 +1,47 @@
+{
+ "lines": {
+  "rv_block": "models_v2/gl3v/t1/feat.py:34",
+  "rv_pos": "models_v2/gl3v/t1/feat.py:27",
+  "lg": "models_v2/gl3v/t1/feat.py:13",
+  "x_of": "models_v2/gl3v/t1s2/s2_calc.py:26",
+  "long_run": "models_v2/gl3v/t1s2/s2_calc.py:18",
+  "anchor": "models_v2/gl3v/t1s2/s2_calc.py:35",
+  "base_forecast": "models_v2/gl3v/t1s2/s2_calc.py:47",
+  "select": "models_v2/gl3v/t1s2/s2_calc.py:70",
+  "ols": "models_v2/gl3v/t1/fit.py:11",
+  "fit": "models_v2/gl3v/t1/fit.py:48",
+  "predict": "models_v2/gl3v/t1/fit.py:75",
+  "factor": "models_v2/gl3v/kal/pit.py:82",
+  "from_sums": "models_v2/gl3v/kal/pit.py:53",
+  "split": "models_v2/gl3v/common/wf.py:31",
+  "pairs": "models_v2/gl3v/common/data.py:141",
+  "apply": "models_v2/gl3v/t1s2/s2_spec.py:44",
+  "build": "models_v2/gl3v/t1s2/s2_spec.py:56"
+ },
+ "current_vs_exact": {
+  "h1": {
+   "id": "T1S.S1",
+   "loss_pct": 0.27114030364780994,
+   "upper90_pct": 0.8741759688557375,
+   "src": "T1/S/decision.json"
+  },
+  "h5": {
+   "id": "T1-U5-K6x0",
+   "loss_pct": 0.04210424435,
+   "upper90_pct": 0.1869075569,
+   "src": "STAT/NI_FIX.csv"
+  }
+ },
+ "earlier_failed": {
+  "h1": {
+   "cand": "S3 (без недельного члена)",
+   "loss_pct": 2.8496240450396115,
+   "upper90_pct": 3.7906759518773514
+  },
+  "h5": {
+   "cand": "S1 (общий свободный член)",
+   "loss_pct": 1.4620335217134572,
+   "upper90_pct": 3.30242360951732
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "n_jobs": 1,
+ "repeats": [
+  3,
+  20
+ ],
+ "rows": [
+  {
+   "features": 23,
+   "id": "L4",
+   "leaves_2021": 1644,
+   "leaves_cap": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_jobs": 1,
+   "n_models": 27,
+   "predict_ms": 1.073,
+   "predict_rows": 255,
+   "retrain": 1,
+   "train_s": 0.261,
+   "trainings_9y": 9,
+   "trees_2021": 274,
+   "trees_max": 368,
+   "trees_mean": 220.89,
+   "trees_min": 28
+  },
+  {
+   "features": 12,
+   "id": "F12",
+   "leaves_2021": 1674,
+   "leaves_cap": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_jobs": 1,
+   "n_models": 15,
+   "predict_ms": 1.002,
+   "predict_rows": 255,
+   "retrain": 1,
+   "train_s": 0.189,
+   "trainings_9y": 9,
+   "trees_2021": 279,
+   "trees_max": 352,
+   "trees_mean": 199.4,
+   "trees_min": 30
+  },
+  {
+   "features": 23,
+   "id": "T100",
+   "leaves_2021": 600,
+   "leaves_cap": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_jobs": 1,
+   "n_models": 15,
+   "predict_ms": 0.399,
+   "predict_rows": 255,
+   "retrain": 1,
+   "train_s": 0.108,
+   "trainings_9y": 9,
+   "trees_2021": 100,
+   "trees_max": 100,
+   "trees_mean": 86.0,
+   "trees_min": 28
+  },
+  {
+   "features": 23,
+   "id": "M250",
+   "leaves_2021": 1746,
+   "leaves_cap": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_jobs": 1,
+   "n_models": 15,
+   "predict_ms": 1.097,
+   "predict_rows": 255,
+   "retrain": 1,
+   "train_s": 0.278,
+   "trainings_9y": 9,
+   "trees_2021": 291,
+   "trees_max": 411,
+   "trees_mean": 251.2,
+   "trees_min": 29
+  },
+  {
+   "features": 23,
+   "id": "H1",
+   "leaves_2021": 2208,
+   "leaves_cap": [
+    8
+   ],
+   "n_jobs": 1,
+   "n_models": 27,
+   "predict_ms": 0.964,
+   "predict_rows": 255,
+   "retrain": 1,
+   "train_s": 0.282,
+   "trainings_9y": 9,
+   "trees_2021": 276,
+   "trees_max": 346,
+   "trees_mean": 235.67,
+   "trees_min": 126
+  },
+  {
+   "features": 23,
+   "id": "R2",
+   "leaves_2021": 2208,
+   "leaves_cap": [
+    8
+   ],
+   "n_jobs": 1,
+   "n_models": 15,
+   "predict_ms": 1.005,
+   "predict_rows": 255,
+   "retrain": 2,
+   "train_s": 0.292,
+   "trainings_9y": 5,
+   "trees_2021": 276,
+   "trees_max": 346,
+   "trees_mean": 246.8,
+   "trees_min": 126
+  },
+  {
+   "features": 23,
+   "id": "R4",
+   "leaves_2021": 2208,
+   "leaves_cap": [
+    8
+   ],
+   "n_jobs": 1,
+   "n_models": 6,
+   "predict_ms": 0.992,
+   "predict_rows": 255,
+   "retrain": 4,
+   "train_s": 0.287,
+   "trainings_9y": 3,
+   "trees_2021": 276,
+   "trees_max": 299,
+   "trees_mean": 240.33,
+   "trees_min": 179
+  }
+ ],
+ "seed": 42,
+ "step": 2021,
+ "ticker": "SBER"
+}

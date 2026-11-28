@@ -1,0 +1,25 @@
+{
+ "counts": {
+  "dev": [
+   44,
+   43
+  ],
+  "full": [
+   2,
+   0
+  ]
+ },
+ "full_sha": {
+  "H1": "1972ad4afb7cbdd35dd575dd1d1d42a66244ec4bcfce7cc8f0d21b40aed175bb",
+  "R2": "419aeeb801c1cc5f493815b6f89e7264d4a33e57a1361f24f3f2ce5d509fdf85"
+ },
+ "series_sha": {
+  "F12": "c306c97f33786105355f136d73bd3908437cc17e376ad3d01bb253ef3b448fe5",
+  "H1": "3fc4d2c66c86120044f7551ae5e9bd4c80004922dc4e1b7ac3110408a00d5b79",
+  "L4": "7b0d4137efece6e0d6a6edc49af07448936fbc019faf4433d29db1c7b99c1cb8",
+  "M250": "02236623b3199c6d22690750844e1abd43a948bac1e1c563b09a5841e784be28",
+  "R2": "a58cbb5d3a7039c6494875e35a744c724ff136a40f3e29ff6ac7620e0cfcce4a",
+  "R4": "4ddecef4347f1c3dea5ecb95de7c68eaf7e9f32c387a01b489109eb79e775de6",
+  "T100": "491752aadffb72aa1d465ba076ed2f100748f3bfec42a0c22bba2dd739bb5a4f"
+ }
+}
