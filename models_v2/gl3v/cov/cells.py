@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from . import fin, src
 
 S_LIMIT = 10.0  # (42): S > 10 % — обязательна проверка простоты
-SHEETS = {"HAR-J": "лист Р4-T1S", "XGBoost": "лист Р4-T23S", "LightGBM": "лист Р4-T23S"}  # S > 10 %: проверка продолжается по (50)
+SHEETS = {"HAR-J": "листы Р4-T1S, Р5-HJS4 (скачки, (101), (107))", "XGBoost": "лист Р4-T23S", "LightGBM": "лист Р4-T23S"}  # S > 10 %: проверка продолжается по (50)
 STATUS = ("цель не достигнута", "цель численно достигнута", "цель существенно превышена", "горизонт окончательно принят")
 
 
@@ -42,7 +42,7 @@ def _find(vers: list, sid: str, kl: str, where: str) -> float:
 
 def _versions(model: str, h: int, vers: list, ni: dict, goal: float) -> tuple:
     """(лучшая, простая, рекомендованная, id рекомендованной, текст проверки простоты): рекомендованная — по действующему FIX (толкование (68)), решение — по NI_FIX.csv (49)."""
-    mine = [v for v in vers if v["model"] == model and v.get("series_id") != src.HARC_ID]
+    mine = [v for v in vers if v["model"] == model and v.get("series_id") != src.HARC_ID and not src.is_control(v)]  # контроль HAR-RV — не версия HAR-J (101)
     where = f"{model} h={h}"
     best = min(v["m17_full_cal"] for v in mine)
     rec = [v for v in mine if v.get("recommended")]

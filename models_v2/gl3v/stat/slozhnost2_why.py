@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 NOT_SIMPLER = {  # без чисел: ссылки на решения; числа подставляются из снимка
-    (1, "HAR-J"): "(55): S1 — простейшая из прошедших (42); S3 (без недельного члена) не прошла (б)",
-    (5, "HAR-J"): "(55): S0 = K6x0 + КЛ1 остаётся простейшей; S1 не прошла (б)",
+    (1, "HAR-J"): "(55), (107): R1 (Cj с переобучением раз в 2 года) — простейшая HAR-J со скачками из прошедших (42); C1 (без КЛ), R2 (раз в 4 года), F1 (без месячного члена) не прошли; HAR-RV без скачков — контроль, не замена (101)",
+    (5, "HAR-J"): "(55), (107): Cjfe — простейшая HAR-J со скачками из прошедших (42); P1 (общий свободный член), C1 (без КЛ), R1 (раз в 2 года), F1 (без месячного члена) не прошли; HAR-RV K6x0 — контроль, не замена (101)",
     (5, "XGBoost"): "(55): X1 (50 деревьев) не прошла (б); кандидат «23 признака» не проще (23 > 8)",
     (5, "LightGBM"): "(55): L5 («пни») не прошла",
     (22, "XGBoost"): "(49): T2U.Kv — простая версия, принятая по (42); дальнейшее упрощение — S2 K3, ждёт проверки (91)",
@@ -32,7 +32,7 @@ def more_complex(rows: list, r: dict) -> str:
     if r["params"] is None or r["m17_dev"] is None:
         return ""
     big = [o for o in rows if o is not r and o["h"] == r["h"] and o["model"] == r["model"] and o["params"] is not None and o["m17_dev"] is not None
-           and o["params"] > r["params"] and not o["status"].startswith("ждёт")]
+           and o["params"] > r["params"] and not o["status"].startswith(("ждёт", "контроль"))]  # контроль HAR-RV — не версия модели HAR-J (101)
     if not big:
         return ""
     o = min(big, key=lambda x: x["m17_dev"])

@@ -1,7 +1,7 @@
 {
  "files": {
   "M17/M17_ALL.csv": "92badb4be3ecb50e89da1616a726cefc7825ab49e61c8c450932f89f9df29b68",
-  "STAT/NI_FIX.csv": "b8ff6b840d37f98df5e5bd4e8b1ffd8d78daa866db257703c7d3e32f2e38c7a6",
+  "STAT/NI_FIX.csv": "861bfa18493da72b5e200881dddd34163577ccbe8e0c8e6b7c6eee17a6b3506c",
   "STAT/SLOZH2_TIME.json": "7e960cd4744246f82c725f782c12070cf9955488271eac3e142d5263e98cb284",
   "T1/S2/S2_SLOZHNOST.csv": "b7a030f7f235903c2949ba35d0d30f357af821368c94bd2556eaf1c1ab18e88a",
   "T1/S2/decision.json": "7dc682e2a417e39dd91df28bdbda16251ba01beea2e31b8fd6a7f93e6ab3c490",
@@ -14,8 +14,8 @@
  },
  "fix": {
   "1": {
-   "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
-   "manifest_sha256": "32a0211db116a01e1072a2ba354bf87a6067c83f593d70721abd8ad5599aba49",
+   "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
+   "manifest_sha256": "47396bbd794ce3157e9596ef6ca8e973dc74ba6db1186cd46d103adfd5c1ab92",
    "versions": [
     {
      "h": 1,
@@ -38,12 +38,29 @@
      "h": 1,
      "kl": "KL1",
      "model": "HAR-J",
+     "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.2838527277475375
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/T1/T1s4.R1.KL0.dev.h1.parquet": "4fb96673a2932e755f013407f0fb5dac0ff1d22a0295e766f149b6f4e9845c31",
+      "data/regen/gl3v/T1/T1s4.R1.KL1.dev.h1.parquet": "7385b3829a39945078093b4515a137974ccb15b7f88ad4da42e12411dae18df3",
+      "data/regen/gl3v/T1/T1s4.R1.KL1.full.h1.parquet": "9fd3e27a8cfa33a6f3b7c2965cacb6e8ba7633dc9a2e425a74bdf1f377340192"
+     },
+     "series_id": "T1S4.h1.R1"
+    },
+    {
+     "h": 1,
+     "kl": "KL1",
+     "model": "HAR-J",
      "n_inputs": 4.0,
      "numbers": {
       "m17_dev": 0.28385766436375165
      },
-     "recommended": true,
-     "role": "simple",
+     "recommended": false,
+     "role": "extra:контроль HAR-RV, не замена (101)",
      "series": {
       "data/regen/gl3v/T1/T1s2.R1.KL0.dev.h1.parquet": "b0bd7a4951e73c5c92c97c316312a0e67ec0b5116941ef7e7a2ea3af89785406",
       "data/regen/gl3v/T1/T1s2.R1.KL1.dev.h1.parquet": "83a34b1e7d27e7951223f683f0652efbd43b50372cf758b02949f75b0980cb8b",
@@ -60,7 +77,7 @@
       "m17_dev": 0.28437962475772566
      },
      "recommended": false,
-     "role": "extra:прежняя простая (принята по (42); вытеснена T1S2.R1 по (42) против S1)",
+     "role": "extra:контроль HAR-RV, не замена (101)",
      "series": {
       "data/regen/gl3v/T1/T1s.S1.KL0.dev.h1.parquet": "51a35fd9420a79b86fba47459a20c327ec44c1a1a67e3e04cbbc803785440870",
       "data/regen/gl3v/T1/T1s.S1.KL1.dev.h1.parquet": "7b50cb6a72a3e071010dd377032db1e4b5aa0794e050c1efabf2ce6c85521057",
@@ -77,7 +94,7 @@
       "m17_dev": 0.2837540228617581
      },
      "recommended": false,
-     "role": "extra:промежуточная простая (принята по (42) не простейшая)",
+     "role": "extra:контроль HAR-RV, не замена (101)",
      "series": {
       "data/regen/gl3v/KAL/KAL.HARU.KL1.dev.h1.parquet": "e55e17a73a8f46baf7cce53017047f0218daaaaa629ea482a02d01ec261d31a1",
       "data/regen/gl3v/KAL/KAL.HARU.KL1.full.h1.parquet": "e053471fc448ecdd4de133e7316b4aa9076d48949ab36c499405bdcaeb3f46e0",
@@ -158,8 +175,8 @@
    ]
   },
   "22": {
-   "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
-   "manifest_sha256": "adbc2011967369fbe50e916d285f175af8ced4aff47c12c68f88a3247928a2e6",
+   "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
+   "manifest_sha256": "1a8def546670c757eed09c37f4264ec529c8b49fe664f0b585b6b6842ccbda78",
    "versions": [
     {
      "h": 22,
@@ -258,8 +275,8 @@
    ]
   },
   "5": {
-   "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
-   "manifest_sha256": "3e02331d5c3571155a86329e48733b146d51bb06207f40336802790c01e5241e",
+   "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
+   "manifest_sha256": "8bb9930b3eb503a7c915f477143dc1d6ff813fd47fe5ec530bf3ff9ed8a39ae1",
    "versions": [
     {
      "h": 5,
@@ -282,12 +299,29 @@
      "h": 5,
      "kl": "KL1",
      "model": "HAR-J",
+     "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.3742402124666778
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/T1/T1s4.Cjfe.KL0.dev.h5.parquet": "0e16129f0f6a5c5fdf76058f605536429a51c0f9644c55abbd788b612d3591ad",
+      "data/regen/gl3v/T1/T1s4.Cjfe.KL1.dev.h5.parquet": "dfed2a388035892297b639a9da6a1cc5b37f3454071cfd02f600509a4a38dde5",
+      "data/regen/gl3v/T1/T1s4.Cjfe.KL1.full.h5.parquet": "92b9d527cde419580920e4b613a41b973aa1b46f25954507c11ae81ad0f5b111"
+     },
+     "series_id": "T1S4.h5.Cjfe"
+    },
+    {
+     "h": 5,
+     "kl": "KL1",
+     "model": "HAR-J",
      "n_inputs": 20.0,
      "numbers": {
       "m17_dev": 0.3741959614344553
      },
-     "recommended": true,
-     "role": "simple",
+     "recommended": false,
+     "role": "extra:контроль HAR-RV, не замена (101)",
      "series": {
       "data/regen/gl3v/KAL/KAL.HARU5.KL1.dev.h5.parquet": "080daba66e372cc443087954344f690f5a24c158aa1ebbdd46543a3e78ded9c9",
       "data/regen/gl3v/KAL/KAL.HARU5.KL1.full.h5.parquet": "4eab1e115c12af4fc4d9cbfa37b99fef571b6cae942933957548748d3fb31b73",
@@ -583,18 +617,18 @@
    "exact_inputs": "25",
    "exact_kl": "KL1",
    "h": "1",
-   "loss_pct": "0.05055552885",
+   "loss_pct": "0.08535848444",
    "m17_dev_fix_exact": "0.283610642",
-   "m17_dev_fix_simple": "0.2837540229",
+   "m17_dev_fix_simple": "0.2838527277",
    "m17_exact": "0.283610642",
-   "m17_simple": "0.2837540229",
+   "m17_simple": "0.2838527277",
    "model": "HAR-J",
    "n_rows": "21454",
    "seed": "2811",
-   "simple_id": "T1U.K6x0",
-   "simple_inputs": "20",
+   "simple_id": "T1S4.h1.R1",
+   "simple_inputs": "5",
    "simple_kl": "KL1",
-   "upper90_pct": "0.1807293587",
+   "upper90_pct": "0.6805737625",
    "verdict": "принята простая (а и б)"
   },
   {
@@ -609,18 +643,18 @@
    "exact_inputs": "25",
    "exact_kl": "KL1",
    "h": "5",
-   "loss_pct": "0.04210424435",
+   "loss_pct": "0.05393485407",
    "m17_dev_fix_exact": "0.3740384754",
-   "m17_dev_fix_simple": "0.3741959614",
+   "m17_dev_fix_simple": "0.3742402125",
    "m17_exact": "0.3740384754",
-   "m17_simple": "0.3741959614",
-   "model": "HAR-J FINAL (точная) против K6x0",
+   "m17_simple": "0.3742402125",
+   "model": "HAR-J FINAL (точная) против Cjfe",
    "n_rows": "21386",
    "seed": "2811",
-   "simple_id": "T1-U5-K6x0",
-   "simple_inputs": "20",
+   "simple_id": "T1S4.h5.Cjfe",
+   "simple_inputs": "21",
    "simple_kl": "KL1",
-   "upper90_pct": "0.1869075569",
+   "upper90_pct": "0.1902002341",
    "verdict": "принята простая (а и б)"
   },
   {
@@ -654,6 +688,32 @@
    "accepted": "да",
    "base_id": "T1-FULL-FINAL",
    "base_kl": "KL1",
+   "base_role": "точная = наиболее точная (59)",
+   "cond_a": "да",
+   "cond_b": "да",
+   "exact_id": "T1-FULL-FINAL",
+   "exact_inputs": "25",
+   "exact_kl": "KL1",
+   "h": "1",
+   "loss_pct": "0.05055552885",
+   "m17_dev_fix_exact": "0.283610642",
+   "m17_dev_fix_simple": "0.2837540229",
+   "m17_exact": "0.283610642",
+   "m17_simple": "0.2837540229",
+   "model": "HAR-RV (контроль, не замена (101)): FINAL против K6x0",
+   "n_rows": "21454",
+   "seed": "2811",
+   "simple_id": "T1U.K6x0",
+   "simple_inputs": "20",
+   "simple_kl": "KL1",
+   "upper90_pct": "0.1807293587",
+   "verdict": "принята простая (а и б)"
+  },
+  {
+   "B": "2000",
+   "accepted": "да",
+   "base_id": "T1-FULL-FINAL",
+   "base_kl": "KL1",
    "base_role": "справочно: пара не содержит наиболее точную T1-FULL-FINAL + KL1 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "да",
    "cond_b": "да",
@@ -666,13 +726,39 @@
    "m17_dev_fix_simple": "0.2838576644",
    "m17_exact": "0.2843796248",
    "m17_simple": "0.2838576644",
-   "model": "HAR-J: S1 → R1",
+   "model": "HAR-RV (контроль, не замена (101)): S1 → R1",
    "n_rows": "21454",
    "seed": "2811",
    "simple_id": "T1S2.R1",
    "simple_inputs": "4",
    "simple_kl": "KL1",
    "upper90_pct": "0.2343076506",
+   "verdict": "принята простая (а и б)"
+  },
+  {
+   "B": "2000",
+   "accepted": "да",
+   "base_id": "T1-FULL-FINAL",
+   "base_kl": "KL1",
+   "base_role": "точная = наиболее точная (59)",
+   "cond_a": "да",
+   "cond_b": "да",
+   "exact_id": "T1-FULL-FINAL",
+   "exact_inputs": "25",
+   "exact_kl": "KL1",
+   "h": "5",
+   "loss_pct": "0.04210424435",
+   "m17_dev_fix_exact": "0.3740384754",
+   "m17_dev_fix_simple": "0.3741959614",
+   "m17_exact": "0.3740384754",
+   "m17_simple": "0.3741959614",
+   "model": "HAR-RV (контроль, не замена (101)): FINAL против K6x0",
+   "n_rows": "21386",
+   "seed": "2811",
+   "simple_id": "T1-U5-K6x0",
+   "simple_inputs": "20",
+   "simple_kl": "KL1",
+   "upper90_pct": "0.1869075569",
    "verdict": "принята простая (а и б)"
   },
   {

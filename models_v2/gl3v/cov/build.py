@@ -66,13 +66,13 @@ def _note(root) -> list:
             "Живые входы (`SVOD/TSELI.csv`, `SVOD/STATUSY.csv`) читаются как есть; реестр, журнал запусков, `M17_ALL.csv` и новые файлы листов не читаются (класс № 178/215)."]
 
 
-def _tseli(cs, cn, mc, note) -> list:
+def _tseli(cs, cn, mc, note, controls="") -> list:
     return ["# Главная таблица 12 ячеек и восемь счётчиков (Ж-314 п. 18, лист Р4-COV2)", ""] + note + [
-        "", "S = 100·(цель − факт)/цель по рекомендованной версии на М17 full (толкование (42)); S > 10 % — обязательна проверка простоты. Рекомендованная версия — по действующему FIX (толкование (68): `T1S2.R1` HAR-J h1, `T2S2.D1` XGBoost h5, `T3S2.R2` LightGBM h5, `T2S2.K3` XGBoost h22; от неё считаются S и сводка SVOD); "
+        "", "S = 100·(цель − факт)/цель по рекомендованной версии на М17 full (толкование (42)); S > 10 % — обязательна проверка простоты. Рекомендованная версия — по действующему FIX (толкование (68): `T1S4.h1.R1` HAR-J h1 и `T1S4.h5.Cjfe` HAR-J h5 — со скачками, (101), (107); `T2S2.D1` XGBoost h5, `T3S2.R2` LightGBM h5, `T2S2.K3` XGBoost h22; от неё считаются S и сводка SVOD); "
         "если решение (49) (`STAT/NI_FIX.csv`) названо другой версией, она видна в столбце «Проверка простоты». Четыре статуса — п. 4.1; «окончательно принят» назначает `STATUSY.md`. "
         "Гибрид — по (47), (63): число — итог цикла 4 на full, шкала О (`T4/C4/C4_FULL.md`); при непринятых ступенях «резерв = <модель>», в достижения не входит. "
         "Статистика — `STAT/FINAL_ZH1.csv` (девять основных DM, Холм m = 9), не `DM_TEKUSHCHIE.csv`.", ""] + md(THEAD, [trow(c) for c in cs]) + [
-        "", "HAR-C h=5 (отдельная спецификация, КЛ1): 0,6106; точная остаётся по (49) (`NI_FIX.csv`); в строку HAR-J не входит.", "", "## Восемь счётчиков", ""] + counters_md(cn, mc) + [
+        "", "HAR-C h=5 (отдельная спецификация, КЛ1): 0,6106; точная остаётся по (49) (`NI_FIX.csv`); в строку HAR-J не входит.", ""] + ([controls, ""] if controls else []) + ["## Восемь счётчиков", ""] + counters_md(cn, mc) + [
         "", "Прогресс исследовательских циклов сам по себе не показатель завершения диссертации (п. 18).", ""]
 
 
@@ -101,7 +101,7 @@ def render(root=src.ROOT) -> dict:
     cn, mc, note = C.counters(cs, root), M.counts(rows), _note(root)
     mrows = [[r[h] for h in M.HEAD] for r in rows]
     return {"DISSERTATION_COVERAGE.md": "\n".join(_matrix(rows, cn, mc, note)), "DISSERTATION_COVERAGE.csv": csv_text(M.HEAD, mrows),
-            "TSELI_12.md": "\n".join(_tseli(cs, cn, mc, note)), "TSELI_12.csv": csv_text(THEAD, [trow(c) for c in cs]),
+            "TSELI_12.md": "\n".join(_tseli(cs, cn, mc, note, src.controls_line(root))), "TSELI_12.csv": csv_text(THEAD, [trow(c) for c in cs]),
             "STATUSY.md": "\n".join(_status_md(rs, note)), "STATUSY.csv": csv_text(SHEAD, [[r[h] for h in SHEAD] for r in rs])}
 
 

@@ -59,6 +59,17 @@ def manifests(root: Path) -> dict:
     return out
 
 
+def is_control(v: dict) -> bool:
+    """Строка HAR-RV без компоненты скачков: в манифесте FIX метка роли «контроль HAR-RV, не замена (101)» (Р5-FIXR6)."""
+    return "контроль HAR-RV" in v.get("role", "")
+
+
+def controls_line(root: Path) -> str:
+    """Строка таблицы 12 ячеек: контроль HAR-RV по манифестам (М17 full с КЛ), в строку HAR-J не входит; пусто, если контролей нет."""
+    got = [f"h={h}: " + ", ".join(f"`{v['series_id']}` {f4(v['m17_full_cal'])}" for v in vs if is_control(v)) for h, vs in manifests(root).items() if any(is_control(v) for v in vs)]
+    return ("Контроль HAR-RV, не замена HAR-J (101): " + "; ".join(got) + ". В строку HAR-J не входит; по ним S и «рекомендованная» не считаются.") if got else ""
+
+
 def ni_fix(root: Path) -> dict:
     """(h, модель) -> строка NI_FIX.csv; модель — первое слово (HAR-J, HAR-C, XGBoost, LightGBM)."""
     out = {}

@@ -4,7 +4,12 @@ from __future__ import annotations
 from pathlib import Path
 
 
+CONTROL_NOTE = "контроль HAR-RV: вне границы (101)"
+
+
 def has_point(r: dict) -> bool:
+    if str(r.get("status", "")).startswith("контроль"):  # HAR-RV без скачков — не версия HAR-J: в границу и на рисунок не входит (Р5-FIXR6)
+        return False
     x, y = r.get("m17_dev"), r.get("params")
     return isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(y, bool) and x == x and y == y
 
@@ -24,6 +29,9 @@ def mark(rows: list) -> None:
     """`pareto_model` — граница внутри (модель, h); `pareto_all` — граница внутри h по всем моделям. Нет числа параметров — текст причины."""
     for key, col in ((("h", "model"), "pareto_model"), (("h",), "pareto_all")):
         for r in rows:
+            if str(r.get("status", "")).startswith("контроль"):
+                r[col] = CONTROL_NOTE
+                continue
             if not has_point(r):
                 r[col] = "нет числа параметров" if r.get("m17_dev") is not None else "нет М17 dev"
                 continue

@@ -155,7 +155,7 @@ def freeze(h: int, rev: str, out: Path = OUT) -> int:
         return 2
     groups, _ = _code(pl)
     Path(out).mkdir(parents=True, exist_ok=True)
-    doc = {"v": VERSION, "h": h, "commit": frz.resolve_commit(rev), "code": groups, "versions": [v for t in pl["teams"].values() for v in t["versions"]]}
+    doc = {"v": VERSION, "h": h, "release": R4.RELEASE, "commit": frz.resolve_commit(rev), "code": groups, "versions": [v for t in pl["teams"].values() for v in t["versions"]]}
     frz.write(path, doc)
     print(f"записано {path}")
     return 0

@@ -12,15 +12,17 @@ from .csvio import run, to_text
 
 OUT = S.STAT / "NI_FIX.csv"
 # (h, модель, точная (id ряда, КЛ), простая (id ряда, КЛ)); пара объявлена в карточке до счёта
-PAIRS = [(1, "HAR-J", ("T1-FULL-FINAL", "KL1"), ("T1U.K6x0", "KL1")),
+PAIRS = [(1, "HAR-J", ("T1-FULL-FINAL", "KL1"), ("T1S4.h1.R1", "KL1")),  # Р5-FIXR6, (101), (107): простая HAR-J — со скачками; HAR-RV — строки «контроль» ниже (прежние пары, их читают закрытые отчёты T1)
          (5, "HAR-C (точная) против K6x0", ("T1-C3B-HARC-F", "KL1"), ("T1-U5-K6x0", "KL1")),
-         (5, "HAR-J FINAL (точная) против K6x0", ("T1-FULL-FINAL", "KL1"), ("T1-U5-K6x0", "KL1")),
+         (5, "HAR-J FINAL (точная) против Cjfe", ("T1-FULL-FINAL", "KL1"), ("T1S4.h5.Cjfe", "KL1")),
+         (1, "HAR-RV (контроль, не замена (101)): FINAL против K6x0", ("T1-FULL-FINAL", "KL1"), ("T1U.K6x0", "KL1")),
+         (5, "HAR-RV (контроль, не замена (101)): FINAL против K6x0", ("T1-FULL-FINAL", "KL1"), ("T1-U5-K6x0", "KL1")),
          (1, "XGBoost", ("T2-FULL", "KL2"), ("T2H.Kv", "KL1")),
          (5, "XGBoost", ("T2-FULL.r2", "KL4"), ("T2U.Kv.r2", "KL1")),
          (22, "XGBoost", ("T2-FULL", "KL0"), ("T2U.Kv", "KL0")),
          (5, "LightGBM", ("T3-FULL", "KL4"), ("T3c5.U5", "KL1")),
          # Р5-FIXV: пары версий S2 (толкования (91), (92)); против базы S2 — авторские решения `T*/S2`, здесь — против версии манифеста: R1 против S1 даёт рекомендацию h1
-         (1, "HAR-J: S1 → R1", ("T1S.S1", "KL1"), ("T1S2.R1", "KL1")),
+         (1, "HAR-RV (контроль, не замена (101)): S1 → R1", ("T1S.S1", "KL1"), ("T1S2.R1", "KL1")),
          (5, "XGBoost: Kv.r2 → D1", ("T2U.Kv.r2", "KL1"), ("T2S2.D1", "KL1")),
          (22, "XGBoost: Kv → K3", ("T2U.Kv", "KL0"), ("T2S2.K3", "KL0")),
          (5, "LightGBM: L4 → R2", ("US.L4", "KL1"), ("T3S2.R2", "KL1"))]

@@ -1,0 +1,25 @@
+id,h,series_id,kl,release,source
+T2019.HARC.both,5,T1-C3B-HARC-F,KL1,4B,снимок --write (R4B)
+T2019.HARJ.both,22,T1-FULL-FINAL,KL0,4B,снимок --write (R4B)
+T2019.HARJ.exact,1,T1-FULL-FINAL,KL1,4B,снимок --write (R4B)
+T2019.HARJ.exact,5,T1-FULL-FINAL,KL1,4B,снимок --write (R4B)
+T2019.HARJ.rec,1,T1S.S1,KL1,4B,снимок --write (R4B)
+T2019.HARJ.rec,5,T1-U5-K6x0,KL1,4B,снимок --write (R4B)
+T2019.LGB.both,1,T3c5.F2f,KL0,4B,снимок --write (R4B)
+T2019.LGB.both,5,US.L4,KL1,4B,снимок --write (R4B)
+T2019.LGB.both,22,T3c3.F3,KL0,4B,снимок --write (R4B)
+T2019.LGB.exact,5,T3-FULL,KL4,4B,снимок --write (R4B)
+T2019.LGB.rec,5,US.L4,KL1,4,архив c16f76d8
+T2019.XGB.both,1,T2-FULL,KL2,4B,снимок --write (R4B)
+T2019.XGB.both,5,T2U.Kv.r2,KL1,4B,снимок --write (R4B)
+T2019.XGB.both,22,T2U.Kv,KL0,4B,снимок --write (R4B)
+T2019.XGB.exact,5,T2-FULL.r2,KL4,4B,снимок --write (R4B)
+T2019.XGB.exact,22,T2-FULL,KL0,4B,снимок --write (R4B)
+T2019.XGB.rec,5,T2U.Kv.r2,KL1,4,архив c16f76d8
+T2019.XGB.rec,22,T2U.Kv,KL0,4,архив c16f76d8
+T2019.HARJ.rec.F6,1,T1S4.h1.R1,KL1,6,FIX R6
+T2019.LGB.both.F6,5,T3S2.R2,KL1,6,FIX R6
+T2019.XGB.exact.F6,5,T2U.Kv.r2,KL1,6,FIX R6
+T2019.XGB.rec.F6,5,T2S2.D1,KL1,6,FIX R6
+T2019.HARJ.rec.F6,5,T1S4.h5.Cjfe,KL1,6,FIX R6
+T2019.XGB.both.F6,22,T2S2.K3,KL0,6,FIX R6

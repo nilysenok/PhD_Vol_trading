@@ -28,7 +28,16 @@ def comps(kl: str) -> tuple:
     return (2, "модель + слой калибровки " + kl) if kl not in ("", "KL0") else (1, "модель (КЛ0 — без слоя калибровки)")
 
 
+CONTROL = "контроль HAR-RV"  # метка роли строк HAR-RV без компоненты скачков в манифесте FIX (Р5-FIXR6, (101))
+
+
+def is_control(v: dict) -> bool:
+    return CONTROL in v["role"]
+
+
 def kinds_of(v: dict) -> str:
+    if is_control(v):
+        return "контроль HAR-RV, не замена HAR-J (101)"
     k = [{"exact": "точная", "simple": "простая"}.get(v["role"], "")]
     if "простая" in v["role"] and v["role"] != "simple":
         k = ["простая (промежуточная)" if "промежуточная" in v["role"] else "простая"]
@@ -52,7 +61,7 @@ def fix_row(snap: dict, h: int, v: dict) -> dict:
     kl, model, vid = v["kl"], v["model"], v["series_id"]
     c, cn = comps(kl)
     r = row(h, model, vid, kinds=kinds_of(v), kl=kl, m17_dev=v["numbers"].get("m17_dev"), features=int(v["n_inputs"]), components=c, components_note=cn,
-            status="рекомендована" if v["recommended"] else "не рекомендована (версия манифеста FIX)")
+            status="рекомендована" if v["recommended"] else "контроль HAR-RV: не роль HAR-J (101)" if is_control(v) else "не рекомендована (версия манифеста FIX)")
     if model in LINEAR:
         n = int(v["n_inputs"])
         r |= {"features": n - FE if n > FE else n - 1, "params": n, "params_note": "линейная: параметров = входов манифеста (МНК, общие наклоны + свободный член на бумагу или общий)"}
@@ -100,7 +109,7 @@ def build_rows(snap: dict) -> list:
     out = []
     for h in (1, 5, 22):
         for v in snap["fix"][str(h)]["versions"]:
-            if v["role"] in ("exact", "simple") or v["recommended"] or "простая" in v["role"]:
+            if v["role"] in ("exact", "simple") or v["recommended"] or "простая" in v["role"] or is_control(v):
                 out.append(fix_row(snap, h, v))
         have = {v["series_id"] for v in snap["fix"][str(h)]["versions"]}  # Р5-FIXV2: кандидат, уже вошедший в манифест FIX, второй строкой не повторяется
         out += [s2_row(snap, h, m, vid) for hh, m, vid in S2C if hh == h and vid not in have]

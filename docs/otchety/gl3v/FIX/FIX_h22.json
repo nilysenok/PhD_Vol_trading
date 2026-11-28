@@ -104,7 +104,15 @@
    "models_v2/gl3v/t1s2/s2_run.py": "3eeccbf928bd51da345f06c7dc7ffb4d954232ed395235932b9345006fe9d165",
    "models_v2/gl3v/t1s2/s2_spec.py": "a1e06251ea622386f05fae7d3b8b30ad1e3fd951d7ed7b1a0816872fd47184fe",
    "models_v2/gl3v/t1s2/s2_specdoc.py": "3815ac8f98159c34bae9f74d5260e399ea7202284ca6d2fabd3635abafdbf04c",
-   "models_v2/gl3v/t1s2/s2_tables.py": "fe46d54597cdb6c8df1eb9174be37c119eb96344f5755a547293f7d3d2a40971"
+   "models_v2/gl3v/t1s2/s2_tables.py": "fe46d54597cdb6c8df1eb9174be37c119eb96344f5755a547293f7d3d2a40971",
+   "models_v2/gl3v/t1s3/s3_calc.py": "0928a2a65f49e4a1dcd6fd20fbc42711cd0495d1549b45e344fd68905c8e11fd",
+   "models_v2/gl3v/t1s3/s3_spec.py": "3bfe791d477a139199d9631a3e17b2d3e82010fdf37e630a3db7be2508fc71a2",
+   "models_v2/gl3v/t1s3/s3_specdoc.py": "552474b8eb8f292e7bf00999644bc9a89fc29cfc187d97ee85d63a6f456c6a84",
+   "models_v2/gl3v/t1s4/s4_report.py": "920fbece1dbe42e16db4a277dbd6836d7d4bb901113d00f153659c15099cfcbd",
+   "models_v2/gl3v/t1s4/s4_run.py": "c3a4e3b164ee9c724c7e0962f390e2ba2a68ad808b2a49806585f8ba0e77abe4",
+   "models_v2/gl3v/t1s4/s4_spec.py": "1932ceb9c33f89b6d4b2f470f7714f9d61bee9db859d70454cc8184fb9c36b7a",
+   "models_v2/gl3v/t1s4/s4_specdoc.py": "182a5970d8ec7fc21158525891c869cf83f77b6c287382691dfbeb96e5377c3b",
+   "models_v2/gl3v/t1s4/s4_tables.py": "d95a914501349c2b14d2d08b895f209f70e6f4b6d53aba96c9fdcbf5e2e2448f"
   },
   "T2": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
@@ -279,13 +287,14 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
+ "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
  "h": 22,
+ "release": 6,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1",
-   "code_sha": "47eb0921f0f67acbbbc37a54a45cb7eb737cfb51230882d4374fa177cc576594",
+   "code_sha": "6754579e13870ba504e4994a62311dc4ac4562ebdc5fda024e7f0d22ab6609ed",
    "d1_dev": null,
    "d1_full": null,
    "h": 22,

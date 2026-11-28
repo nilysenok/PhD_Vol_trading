@@ -107,7 +107,15 @@
    "models_v2/gl3v/t1s2/s2_run.py": "3eeccbf928bd51da345f06c7dc7ffb4d954232ed395235932b9345006fe9d165",
    "models_v2/gl3v/t1s2/s2_spec.py": "a1e06251ea622386f05fae7d3b8b30ad1e3fd951d7ed7b1a0816872fd47184fe",
    "models_v2/gl3v/t1s2/s2_specdoc.py": "3815ac8f98159c34bae9f74d5260e399ea7202284ca6d2fabd3635abafdbf04c",
-   "models_v2/gl3v/t1s2/s2_tables.py": "fe46d54597cdb6c8df1eb9174be37c119eb96344f5755a547293f7d3d2a40971"
+   "models_v2/gl3v/t1s2/s2_tables.py": "fe46d54597cdb6c8df1eb9174be37c119eb96344f5755a547293f7d3d2a40971",
+   "models_v2/gl3v/t1s3/s3_calc.py": "0928a2a65f49e4a1dcd6fd20fbc42711cd0495d1549b45e344fd68905c8e11fd",
+   "models_v2/gl3v/t1s3/s3_spec.py": "3bfe791d477a139199d9631a3e17b2d3e82010fdf37e630a3db7be2508fc71a2",
+   "models_v2/gl3v/t1s3/s3_specdoc.py": "552474b8eb8f292e7bf00999644bc9a89fc29cfc187d97ee85d63a6f456c6a84",
+   "models_v2/gl3v/t1s4/s4_report.py": "920fbece1dbe42e16db4a277dbd6836d7d4bb901113d00f153659c15099cfcbd",
+   "models_v2/gl3v/t1s4/s4_run.py": "c3a4e3b164ee9c724c7e0962f390e2ba2a68ad808b2a49806585f8ba0e77abe4",
+   "models_v2/gl3v/t1s4/s4_spec.py": "1932ceb9c33f89b6d4b2f470f7714f9d61bee9db859d70454cc8184fb9c36b7a",
+   "models_v2/gl3v/t1s4/s4_specdoc.py": "182a5970d8ec7fc21158525891c869cf83f77b6c287382691dfbeb96e5377c3b",
+   "models_v2/gl3v/t1s4/s4_tables.py": "d95a914501349c2b14d2d08b895f209f70e6f4b6d53aba96c9fdcbf5e2e2448f"
   },
   "T2+kal": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
@@ -286,13 +294,14 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "fa467fc573d250d2b2de39711fa2c93df0fd5fdc",
+ "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
  "h": 1,
+ "release": 6,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1+kal",
-   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
+   "code_sha": "aed0659dbce76ce75d813c3cc8268eff24b0263f0e61a84b169e3f55517c1ac5",
    "d1_dev": null,
    "d1_full": null,
    "h": 1,
@@ -352,7 +361,68 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
+   "code_sha": "aed0659dbce76ce75d813c3cc8268eff24b0263f0e61a84b169e3f55517c1ac5",
+   "d1_dev": 0.2838439835492203,
+   "d1_full": 0.37190846183558257,
+   "h": 1,
+   "kl": "KL1",
+   "m17_dev": 0.2838527277475375,
+   "m17_full_cal": 0.3743670206032521,
+   "m17_full_raw": 0.42171979425686035,
+   "model": "HAR-J",
+   "n_inputs": 5.0,
+   "numbers": {
+    "d1_dev": 0.2838439835492203,
+    "d1_dev_raw": 0.3036422671090143,
+    "d1_full": 0.37190846183558257,
+    "d1_full_raw": 0.41888307743515213,
+    "m17_dev": 0.2838527277475375,
+    "m17_dev_raw": 0.30362275960558444,
+    "m17_full": 0.3743670206032521,
+    "m17_full_raw": 0.42171979425686035
+   },
+   "numbers_source": "пересчёт из ряда T1s4.R1.KL1.full.h1 (сырой f = f / c)",
+   "problems": [],
+   "r4": {
+    "decision": "T1/S4/decision.json h1 R1 (Cj с переобучением раз в 2 года: d, w, m, ln J_t, общий свободный член, 6 параметров): потеря 0,085 % граница 0,681 % против точной FINAL — принята (а и б); М17 full 0,3744; T1/S4/SPEC_MIN.md; толкования (42), (101), (107)",
+    "roles": [
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "simple",
+   "series": {
+    "data/regen/gl3v/T1/T1s4.R1.KL0.dev.h1.parquet": "4fb96673a2932e755f013407f0fb5dac0ff1d22a0295e766f149b6f4e9845c31",
+    "data/regen/gl3v/T1/T1s4.R1.KL1.dev.h1.parquet": "7385b3829a39945078093b4515a137974ccb15b7f88ad4da42e12411dae18df3",
+    "data/regen/gl3v/T1/T1s4.R1.KL1.full.h1.parquet": "9fd3e27a8cfa33a6f3b7c2965cacb6e8ba7633dc9a2e425a74bdf1f377340192"
+   },
+   "series_id": "T1S4.h1.R1",
+   "team": "T1",
+   "verify": {
+    "kl": {
+     "refs": [
+      "независимой проверки версий T1S4 нет (T1/S4/S4_FULL.md); числа — отчёты листа Р5-HJS4, пересчёт из рядов"
+     ],
+     "status": "ждёт проверки (Р5-V)"
+    },
+    "raw": {
+     "refs": [
+      "независимой проверки версий T1S4 нет (T1/S4/S4_FULL.md); числа — отчёты листа Р5-HJS4, пересчёт из рядов"
+     ],
+     "status": "ждёт проверки (Р5-V)"
+    },
+    "required": {
+     "refs": [
+      "независимой проверки версий T1S4 нет (T1/S4/S4_FULL.md); числа — отчёты листа Р5-HJS4, пересчёт из рядов"
+     ],
+     "status": "ждёт проверки (Р5-V)"
+    }
+   }
+  },
+  {
+   "code_group": "T1+kal",
+   "code_sha": "aed0659dbce76ce75d813c3cc8268eff24b0263f0e61a84b169e3f55517c1ac5",
    "d1_dev": 0.2838492493326422,
    "d1_full": 0.37201326698201687,
    "h": 1,
@@ -375,14 +445,11 @@
    "numbers_source": "пересчёт из ряда T1s2.R1.KL1.full.h1 (сырой f = f / c)",
    "problems": [],
    "r4": {
-    "decision": "T1/S2/decision.json h1 R1: потеря 0,087 % граница 0,662 % против точной FINAL — принята (а и б); против S1 (42): потеря −0,184 % граница 0,234 % — принята (STAT/NI_FIX.csv, пара «T1S.S1 → T1S2.R1»), поэтому рекомендована R1, а не S1; T1/S2/S2_FULL.md; VERIFY_R5S.md разд. 1–2 (воспроизведено; те же 5 параметров, что у S1, переобучений 5 против 9); толкования (42), (91), (95)",
-    "roles": [
-     "simplest",
-     "recommended"
-    ]
+    "decision": "HAR-RV без компоненты скачков (n_inputs 4): прежняя простая и рекомендованная HAR-J (R5), подменяла HAR-J; T1/S4/S4_DEV.md: потеря 0,087 % граница 0,662 %; толкование (101): только строка контроля; VERIFY_R5S.md разд. 1–2 (воспроизведено)",
+    "roles": []
    },
-   "recommended": true,
-   "role": "simple",
+   "recommended": false,
+   "role": "extra:контроль HAR-RV, не замена (101)",
    "series": {
     "data/regen/gl3v/T1/T1s2.R1.KL0.dev.h1.parquet": "b0bd7a4951e73c5c92c97c316312a0e67ec0b5116941ef7e7a2ea3af89785406",
     "data/regen/gl3v/T1/T1s2.R1.KL1.dev.h1.parquet": "83a34b1e7d27e7951223f683f0652efbd43b50372cf758b02949f75b0980cb8b",
@@ -413,7 +480,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
+   "code_sha": "aed0659dbce76ce75d813c3cc8268eff24b0263f0e61a84b169e3f55517c1ac5",
    "d1_dev": 0.28437509527687543,
    "d1_full": 0.3707823279965518,
    "h": 1,
@@ -436,11 +503,11 @@
    "numbers_source": "пересчёт из ряда T1s.S1.KL1.full.h1 (сырой f = f / c)",
    "problems": [],
    "r4": {
-    "decision": "T1/S/S_DEV.md разд. 1 строка h=1 S1: потеря 0,27 % граница 0,87 % принята (а и б); против неё R1 принята (потеря −0,184 %, граница 0,234 %, STAT/NI_FIX.csv); (42), (50), (55), (91)",
+    "decision": "HAR-RV без компоненты скачков: прежняя простая (R4); T1/S/S_DEV.md разд. 1 строка h=1 S1: потеря 0,27 % граница 0,87 %; толкование (101): только строка контроля; (42), (50), (55)",
     "roles": []
    },
    "recommended": false,
-   "role": "extra:прежняя простая (принята по (42); вытеснена T1S2.R1 по (42) против S1)",
+   "role": "extra:контроль HAR-RV, не замена (101)",
    "series": {
     "data/regen/gl3v/T1/T1s.S1.KL0.dev.h1.parquet": "51a35fd9420a79b86fba47459a20c327ec44c1a1a67e3e04cbbc803785440870",
     "data/regen/gl3v/T1/T1s.S1.KL1.dev.h1.parquet": "7b50cb6a72a3e071010dd377032db1e4b5aa0794e050c1efabf2ce6c85521057",
@@ -471,7 +538,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "97da69484630870640ebb3562a6f6c0a51c8803f7cda210a4c3208bf4d8c7d92",
+   "code_sha": "aed0659dbce76ce75d813c3cc8268eff24b0263f0e61a84b169e3f55517c1ac5",
    "d1_dev": null,
    "d1_full": null,
    "h": 1,
@@ -494,11 +561,11 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=1 HAR-J: принята простая (а и б); (49); вытеснена S1 по (55)",
+    "decision": "HAR-RV без компоненты скачков (20 входов, свой свободный член): промежуточная простая; STAT/NI_FIX.csv h=1 HAR-J; толкование (101): только строка контроля; (49)",
     "roles": []
    },
    "recommended": false,
-   "role": "extra:промежуточная простая (принята по (42) не простейшая)",
+   "role": "extra:контроль HAR-RV, не замена (101)",
    "series": {
     "data/regen/gl3v/KAL/KAL.HARU.KL1.dev.h1.parquet": "e55e17a73a8f46baf7cce53017047f0218daaaaa629ea482a02d01ec261d31a1",
     "data/regen/gl3v/KAL/KAL.HARU.KL1.full.h1.parquet": "e053471fc448ecdd4de133e7316b4aa9076d48949ab36c499405bdcaeb3f46e0",

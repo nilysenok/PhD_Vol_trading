@@ -9,8 +9,11 @@ from . import spec
 FIELDS = ["model", "version", "tag", "h", "id", "kl", "series_id", "n_inputs", "seeds", "n", "n_tickers", "qlike_pool", "qlike_m17",
           "diss_t35", "diff_pool_vs_diss", "printed_pool", "printed_m17", "note"]
 VERSION = {"exact": "точная", "rec": "рекомендованная", "both": "точная = рекомендованная", "m7": "M7, КЛ0",
-           "ref": "справочно: прежняя точная (исходная полная, до (59))", "hyb": "D1 (C2) над B0 = L, шаг Y = 2019"}
+           "ref": "справочно: прежняя точная (исходная полная, до (59))", "refr": "справочно: прежняя рекомендованная (заменена)", "hyb": "D1 (C2) над B0 = L, шаг Y = 2019"}
 REF_NOTE = "справочно: роль «точная» до (59), теперь не наиболее точная; в выборе не участвует"
+REFR_NOTE = "справочно: прежняя рекомендованная версия, заменена новым выпуском FIX (id пары — прежний, (105)); в выборе не участвует"
+HARRV = {"T1S.S1", "T1S2.R1", "T1U.K6x0", "T1-U5-K6x0"}
+HARRV_NOTE = "; HAR-RV без компоненты скачков — контроль, не замена HAR-J (101)"
 HYB_NOTE = "гибрид h1: D1 над B0 = L, обучение t⁺ ≤ 2018-12-31, подбора на 2019 нет; D1 выбрана на dev 2018–2021, включающем 2019 (58)"
 RES_NOTE = "резерв = {m} (47), (63): побитная копия ряда {i}, расчёта нет; в достижение целей не входит"
 HEAD = ("# Тест 2019: шесть моделей × три горизонта, исторические числа рядом (лист Р4-T2019)\n\n"
@@ -28,7 +31,8 @@ def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
     for r in units_rows:
         d = hist.get((r["model"], r["h"]))
         p = printed.get((r["model"], r["h"]))
-        note = {"ref": REF_NOTE, "hyb": HYB_NOTE, "res": RES_NOTE.format(m=r["series_id"].removeprefix("резерв = "), i=r.get("res_id", ""))}.get(r["tag"], "")
+        note = {"ref": REF_NOTE, "refr": REFR_NOTE, "hyb": HYB_NOTE, "res": RES_NOTE.format(m=r["series_id"].removeprefix("резерв = "), i=r.get("res_id", ""))}.get(r["tag"], "")
+        note += HARRV_NOTE if r["tag"].startswith("ref") and r["series_id"] in HARRV else ""
         out.append({"model": r["model"], "version": r["series_id"] if r["tag"] == "res" else VERSION[r["tag"]], "tag": r["tag"], "h": r["h"], "id": r["id"], "kl": r["kl"], "series_id": r["series_id"],
                     "n_inputs": r["n_inputs"], "seeds": r["seeds"], "n": r["n"], "n_tickers": r["n_tickers"],
                     "qlike_pool": f"{r['pool']:.4f}", "qlike_m17": f"{r['m17']:.4f}", "diss_t35": d,
@@ -39,7 +43,7 @@ def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
     for h in (h for h in spec.HS if h not in have):  # гибрид теста 2019 не посчитан (нет единицы)
         out.append({"model": "Гибрид", "version": "будет после цикла 4", "tag": "later", "h": h, "id": "", "diss_t35": hist.get(("Гибрид", h)),
                     "note": "ряд гибрида теста 2019 считается после цикла 4 (Р4-T4C4)"})
-    tags = ("exact", "rec", "both", "ref", "m7", "hyb", "res", "later")
+    tags = ("exact", "rec", "both", "ref", "refr", "m7", "hyb", "res", "later")
     key = lambda r: (spec.ORDER.index(r["model"]), tags.index(r["tag"]), r["h"])  # noqa: E731
     return sorted(out, key=key)
 
@@ -81,7 +85,7 @@ def _display(rows: list) -> list:
     out = []
     for m in dict.fromkeys(r["model"] for r in sorted(rows, key=lambda r: spec.ORDER.index(r["model"]))):
         all_tags = {r["tag"] for r in rows if r["model"] == m}
-        tags = all_tags - {"ref"}
+        tags = all_tags - {"ref", "refr"}
         if tags == {"later"}:
             out.append((m, "будет после цикла 4", ("later",)))
         elif tags <= {"hyb", "res"}:
@@ -94,6 +98,8 @@ def _display(rows: list) -> list:
             out += [(m, "точная", ("exact", "both")), (m, "рекомендованная", ("rec", "both"))]
         if "ref" in all_tags:
             out.append((m, VERSION["ref"], ("ref",)))
+        if "refr" in all_tags:
+            out.append((m, VERSION["refr"], ("refr",)))
     return out
 
 

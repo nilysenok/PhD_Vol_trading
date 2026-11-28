@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
+from . import ids
+
+ROOT =Path(__file__).resolve().parents[3]
 DOC = ROOT / "docs/otchety/gl3v/TAB/T2019"
 SPEC_MD = DOC / "T2019_SPEC.md"
 FIX_DIR = ROOT / "docs/otchety/gl3v/FIX"
@@ -51,6 +53,9 @@ def fix_versions(h: int, fix_dir: Path = FIX_DIR, suffix: str = "") -> list:
         out.append({"id": f"T2019.{CODE[model]}.{tag}", "model": model, "tag": tag, "kl": v["kl"], "series_id": v["series_id"],
                     "series": list(v["series"]), "n_inputs": v["n_inputs"], "m17_full": v["numbers"]["m17_full"], "h": h,
                     **({"files_by_window": v["files_by_window"]} if v.get("files_by_window") else {})})  # Р5-FIXV2: файлы по окнам (T3S2.R2: dev + добавка склеиваются на зерно)
+    rel = fix_manifest(h, fix_dir).get("release") if not suffix and Path(fix_dir) == FIX_DIR else None
+    if rel:  # (105): под id уже стоит другой ряд — id с суффиксом выпуска FIX
+        out = ids.rename(out, ids.history(fix_dir), int(rel))
     return sorted(out, key=lambda r: (ORDER.index(r["model"]), r["tag"]))
 
 
@@ -77,21 +82,21 @@ def all_units(fix_dir: Path = FIX_DIR) -> list:
 
 
 def ref_units(fix_dir: Path = FIX_DIR) -> list:
-    """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, ряд, КЛ): справочные строки `tag = ref`, id и регистрация прежние.
+    """Прежние версии (манифесты до (59)), которых нет среди текущих (модель, h, id ряда, КЛ): справочные строки `tag = ref` (была точной) или `refr` (была рекомендованной), id и регистрация прежние.
     Прежняя `rec`, совпавшая рядом с текущей `both`, отдельной строки не получает. Нет архива — пусто."""
     arh = Path(fix_dir) / REF_DIR
     if not all((arh / f"FIX_h{h}{REF_SUFFIX}.json").exists() for h in HS):
         return []
-    cur = {(h, v["model"], tuple(v["series"]), v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}
+    cur = {(h, v["model"], v["series_id"], v["kl"]) for h in HS for v in fix_versions(h, fix_dir)}  # ряд — по id (Р5-FIXR6): список файлов манифеста дополняется (full-файл версии)
     ids = {(v["id"], h) for h in HS for v in fix_versions(h, fix_dir)}
     out = []
     for h in HS:
         for v in fix_versions(h, arh, REF_SUFFIX):
-            if (h, v["model"], tuple(v["series"]), v["kl"]) in cur:
+            if (h, v["model"], v["series_id"], v["kl"]) in cur:
                 continue
             if (v["id"], h) in ids:
                 raise ValueError(f"справочная {v['id']} h={h} совпала по id с текущей версией")
-            out.append({**v, "tag": "ref", "was": v["tag"], "src": "fix"})
+            out.append({**v, "tag": "ref" if v["tag"] == "exact" else "refr", "was": v["tag"], "src": "fix"})  # refr — прежняя рекомендованная, заменённая новым выпуском FIX (Р5-FIXR6)
     return out
 
 
