@@ -24,7 +24,24 @@ NO_PAIR = [(22, "HAR-J", "точная ≡ простая: версия одна
            (1, "LightGBM", "простой версии нет: в манифесте точная T3c5.F2f и прежняя точная T3-FULL"),
            (22, "LightGBM", "версия одна (T3c3.F3)")]
 COLS = ["h", "model", "exact_id", "exact_kl", "exact_inputs", "simple_id", "simple_kl", "simple_inputs", "n_rows", "m17_exact", "m17_simple", "loss_pct",
-        "upper90_pct", "cond_a", "cond_b", "accepted", "B", "seed", "m17_dev_fix_exact", "m17_dev_fix_simple", "verdict"]
+        "upper90_pct", "cond_a", "cond_b", "accepted", "B", "seed", "m17_dev_fix_exact", "m17_dev_fix_simple", "base_id", "base_kl", "base_role", "verdict"]
+
+
+def most_accurate(h: int, model: str) -> dict:
+    """Наиболее точная версия модели и горизонта по М17 dev среди версий манифеста (толкование (59)); HAR-C — отдельная модель; без числа dev версия не участвует."""
+    got = [v for v in S.fix_versions(h) if v["model"] == model and v["numbers"].get("m17_dev") is not None]
+    return min(got, key=lambda v: v["numbers"]["m17_dev"])
+
+
+def base_role(h: int, ve: dict, vs: dict) -> tuple:
+    """(id, КЛ, роль строки) базы по (59): строка пары — основная, если база в паре точная; «справочно», если наиболее точная — простая или версия вне пары."""
+    b = most_accurate(h, ve["model"])
+    key = (b["series_id"], b["kl"])
+    if key == (ve["series_id"], ve["kl"]):
+        return *key, "точная = наиболее точная (59)"
+    if key == (vs["series_id"], vs["kl"]):
+        return *key, "справочно: исходная полная; наиболее точная — простая версия (59)"
+    return *key, f"справочно: пара не содержит наиболее точную {b['series_id']} + {b['kl']} (59); решение (42) по ней — T1/S, U/S"
 
 
 def pair_row(h: int, model: str, e: tuple, s: tuple) -> dict:
@@ -35,7 +52,8 @@ def pair_row(h: int, model: str, e: tuple, s: tuple) -> dict:
     r = boot.ni_upper([], [], h, "dev", boot.B_NI, L=L)
     verdict = "принята простая (а и б)" if r["accepted"] else "остаётся точная: " + ", ".join(
         t for t, ok in (("(а) потеря > 0,5 %", r["cond_a"]), ("(б) верхняя граница > 1,0 %", r["cond_b"])) if not ok)
-    return {"h": h, "model": model, "exact_id": e[0], "exact_kl": e[1], "exact_inputs": ve.get("n_inputs"), "simple_id": s[0], "simple_kl": s[1],
+    bid, bkl, brole = base_role(h, ve, vs)
+    return {"h": h, "model": model, "base_id": bid, "base_kl": bkl, "base_role": brole, "exact_id": e[0], "exact_kl": e[1], "exact_inputs": ve.get("n_inputs"), "simple_id": s[0], "simple_kl": s[1],
             "simple_inputs": vs.get("n_inputs"), "n_rows": len(L), "m17_exact": r["m17_exact"], "m17_simple": r["m17_simple"], "loss_pct": r["loss_pct"],
             "upper90_pct": r["upper90_pct"], "cond_a": r["cond_a"], "cond_b": r["cond_b"], "accepted": r["accepted"], "B": r["B"], "seed": boot.SEED,
             "m17_dev_fix_exact": ve["numbers"].get("m17_dev"), "m17_dev_fix_simple": vs["numbers"].get("m17_dev"), "verdict": verdict}
@@ -48,7 +66,7 @@ def build() -> str:
 
 
 def main(argv: list) -> int:
-    return run(argv, OUT, build, "ni_fix")
+    return run(argv, OUT, build, "ni_fix", snap=True)
 
 
 if __name__ == "__main__":

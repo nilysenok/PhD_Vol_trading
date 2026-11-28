@@ -18,10 +18,9 @@ import pandas as pd
 
 from models_v2.gl3v.common import evalq, m17 as M17, reestr, stats
 from models_v2.gl3v.common.m17_table import TOL_EQ, WINDOWS
-from models_v2.gl3v.t4c2 import chan, reg
+from models_v2.gl3v.t4c2 import chan, fixarch, reg
 
 DOC, UNIT = chan.C2_DOC, chan.ROOT / "data/regen/gl3v/T4/T4C2.unit_h5_C.pkl"
-FIX = chan.ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json"
 GOAL, YEARS, H, M_FAMILY = 0.600, WINDOWS["full"], reg.H, 9
 NAMES = dict(ladder="C2_R1", dev="C2_DEV_TABLE", full="C2_FULL", tick="C2_FULL_TICK", stats="C2_FULL_STATS")
 
@@ -51,12 +50,12 @@ def full_losses(chans: dict | None = None) -> pd.DataFrame:
 
 
 def check_fix(m: pd.Series) -> None:
-    """Числа full каналов совпадают с `FIX_h5.json` (рекомендованные версии, 4 знака)."""
-    v = {x["series_id"]: x["m17_full_cal"] for x in json.loads(FIX.read_text(encoding="utf-8"))["versions"] if x["recommended"]}
+    """Числа full каналов совпадают с FIX коммита заморозки (архив `FIX/arhiv/FIX_h5_<коммит>.json`, рекомендованные версии, 4 знака); живой FIX не читается."""
     man = json.loads(chan.manifest_path(H).read_text(encoding="utf-8"))["channels"]
     for r in "HXL":
-        if abs(round(float(m[r]), 4) - v[man[r]["series_id"]]) > 1e-9:
-            raise SystemExit(f"full {r}: {m[r]:.6f} не совпал с FIX_h5.json {v[man[r]['series_id']]}")
+        want = fixarch.m17_full(H, man[r]["series_id"])
+        if abs(round(float(m[r]), 4) - want) > 1e-9:
+            raise SystemExit(f"full {r}: {m[r]:.6f} не совпал с FIX_h5 коммита заморозки {want}")
 
 
 def full_tables(L: pd.DataFrame) -> dict:

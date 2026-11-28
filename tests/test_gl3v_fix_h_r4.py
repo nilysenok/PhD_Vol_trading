@@ -46,10 +46,10 @@ def test_roles_table_known_answer():
             (1, "XGBoost"): one(("T2-FULL", "KL2")), (1, "LightGBM"): one(("T3c5.F2f", "KL0")),
             (5, "HAR-J"): {"exact": ("T1-FULL-FINAL", "KL1"), "simplest": ("T1-U5-K6x0", "KL1"), "recommended": ("T1-U5-K6x0", "KL1")},
             (5, "HAR-C"): one(("T1-C3B-HARC-F", "KL1")),
-            (5, "XGBoost"): {"exact": ("T2-FULL.r2", "KL4"), "simplest": ("T2U.Kv.r2", "KL1"), "recommended": ("T2U.Kv.r2", "KL1")},
-            (5, "LightGBM"): {"exact": ("T3-FULL", "KL4"), "simplest": ("US.L4", "KL1"), "recommended": ("US.L4", "KL1")},
+            (5, "XGBoost"): one(("T2U.Kv.r2", "KL1")),  # (59), Р4-NI2: «точная» — наиболее точная по М17 dev; T2-FULL.r2 — справочно: исходная полная
+            (5, "LightGBM"): one(("US.L4", "KL1")),  # (59): T3-FULL — справочно: исходная полная
             (22, "HAR-J"): one(("T1-FULL-FINAL", "KL0")),
-            (22, "XGBoost"): {"exact": ("T2-FULL", "KL0"), "simplest": ("T2U.Kv", "KL0"), "recommended": ("T2U.Kv", "KL0")},
+            (22, "XGBoost"): one(("T2U.Kv", "KL0")),  # (59): T2-FULL — справочно: исходная полная
             (22, "LightGBM"): one(("T3c3.F3", "KL0"))}
     assert table() == want
 

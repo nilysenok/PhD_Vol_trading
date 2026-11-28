@@ -22,7 +22,7 @@
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "8112d63e5305bb793f4b77739990648804741719b5412e197fa197b96c4ebb75",
+   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
    "models_v2/gl3v/t1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "models_v2/gl3v/t1/check.py": "f042ed51777825b0c402cf6385a8c0edf9bf70ba40dd521a43425934a2fdb9bd",
    "models_v2/gl3v/t1/cycle.py": "ce196b702dde84c1ab24f7eb004d15af458aebdc1c36a1f0232e345401cffd36",
@@ -194,7 +194,7 @@
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "8112d63e5305bb793f4b77739990648804741719b5412e197fa197b96c4ebb75",
+   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
    "models_v2/gl3v/t1/engine.py": "b23fb8f6de32b1c5b6ab40c44faca407e4f803791b6a0f8e2824ddaf2afacb47",
    "models_v2/gl3v/t1/feat.py": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8",
    "models_v2/gl3v/t1/fit.py": "c52c9bd7911c558ead6280a8c5fa841910f623f670dd6546eb3ac16171e2fde7",
@@ -261,13 +261,13 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "c16f76d857965f0a5124fc596176224c37c24e34",
+ "commit": "f9c22c68fa6a8ae3fe96dcb1345687d4b6d4c185",
  "h": 5,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1+kal",
-   "code_sha": "f5ecf624876af2ee004966a3e48763da27f341a7837bbd14dc96051e0e58f40c",
+   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -290,7 +290,7 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL (точная) против K6x0; (49)",
+    "decision": "STAT/NI_FIX.csv h=5 HAR-J FINAL (точная = наиболее точная, (59)) против K6x0; (49)",
     "roles": [
      "exact"
     ]
@@ -327,7 +327,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "f5ecf624876af2ee004966a3e48763da27f341a7837bbd14dc96051e0e58f40c",
+   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -385,7 +385,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "f5ecf624876af2ee004966a3e48763da27f341a7837bbd14dc96051e0e58f40c",
+   "code_sha": "431c8e738960c22fa34ad24065d3694de324695e1ca6878cc200bd74e8cb03d3",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -408,7 +408,7 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 HAR-C против K6x0: потеря 0,92 % граница 1,56 % — остаётся точная; отдельная строка (одна версия); (49)",
+    "decision": "STAT/NI_FIX.csv h=5 HAR-C против K6x0: потеря 0,92 % граница 1,56 % — остаётся точная; отдельная модель по (59); (49)",
     "roles": [
      "exact",
      "simplest",
@@ -454,68 +454,6 @@
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
-   "kl": "KL4",
-   "m17_dev": null,
-   "m17_full_cal": 0.7327,
-   "m17_full_raw": 0.8094,
-   "model": "XGBoost",
-   "n_inputs": 234.0,
-   "numbers": {
-    "d1_dev": 0.41344956455563225,
-    "d1_dev_raw": 0.43640474824492054,
-    "d1_full": 0.7550747803041067,
-    "d1_full_raw": 0.8390599509106282,
-    "m17_dev": 0.41337920506430487,
-    "m17_dev_raw": 0.43622918056629995,
-    "m17_full": 0.7326511372583951,
-    "m17_full_raw": 0.8094266539150331
-   },
-   "numbers_source": "KAL_OSN/KAL3_OSN",
-   "problems": [],
-   "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 XGBoost (точная T2-FULL.r2 против T2U.Kv.r2); (49)",
-    "roles": [
-     "exact"
-    ]
-   },
-   "recommended": false,
-   "role": "exact",
-   "series": {
-    "data/regen/gl3v/KAL/KAL.XGB.KL4.dev.h5.parquet": "f672c89a57675b2aca01a4e2b3d1650314dd2745e974309ce332fe2ad1e1693c",
-    "data/regen/gl3v/KAL/KAL.XGB.KL4.full.h5.parquet": "9d832acec513f460f7ed2b3a3790b5cf89429d6e7bc14227baaf9aa2a484d69c",
-    "data/regen/gl3v/T2/T2-FULL.r2_h5_s42.parquet": "14fc71c989f4cf1199964b18e873762a1c1a9c45d81d9639113be10fc4bf87b4",
-    "data/regen/gl3v/T2/T2-FULL.r2_h5_s43.parquet": "8085f7732d6aac51a88afe91e22d160f883b893347a7264e8f4d716dceb19816",
-    "data/regen/gl3v/T2/T2-FULL.r2_h5_s44.parquet": "397a02e011da6a9ffd7563ed41caf1d277197e7ec40fdb13d3bdf0f27b519a46"
-   },
-   "series_id": "T2-FULL.r2",
-   "team": "T2",
-   "verify": {
-    "kl": {
-     "refs": [
-      "KAL/VERIFY_KAL.md: XGBoost h5 КЛ4 — воспроизведено"
-     ],
-     "status": "воспроизведено"
-    },
-    "raw": {
-     "refs": [
-      "VERIFY_FULL.md: XGBoost T2 FULL h5 (`FULL.r2`) | 0,80943 / 0,83906 | 0,8094 / 0,8391 | 0,930 — достигнута — воспроизведено; № 213 не влияет"
-     ],
-     "status": "воспроизведено"
-    },
-    "required": {
-     "refs": [
-      "KAL/VERIFY_KAL.md: XGBoost h5 КЛ4 — воспроизведено"
-     ],
-     "status": "воспроизведено"
-    }
-   }
-  },
-  {
-   "code_group": "T2+kal",
-   "code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
-   "d1_dev": null,
-   "d1_full": null,
-   "h": 5,
    "kl": "KL1",
    "m17_dev": null,
    "m17_full_cal": 0.6321,
@@ -535,14 +473,15 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 XGBoost: принята простая (а и б); U/S/S_DEV.md XGBoost h5: US.X1 не принята (б) — T2U.Kv.r2 остаётся; (49), (55)",
+    "decision": "STAT/NI_FIX.csv h=5 XGBoost: простая принята (а и б), потеря −8,03 % граница 0,21 % против исходной полной (среднее потерь зёрен, (61)); U/S/S_DEV.md XGBoost h5: US.X1 не принята (б) — T2U.Kv.r2 остаётся; она же наиболее точная по М17 dev (0,3802 против 0,4134), (59): точная = простая = рекомендованная; (49), (55)",
     "roles": [
+     "exact",
      "simplest",
      "recommended"
     ]
    },
    "recommended": true,
-   "role": "simple",
+   "role": "exact",
    "series": {
     "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
     "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet": "54ea466321fbc82729a1457184d5ae35ece17c49afcafe0a6712245b74dbb838",
@@ -574,8 +513,130 @@
    }
   },
   {
+   "code_group": "T2+kal",
+   "code_sha": "e262c11d826ce44b3077b84e5ea00a5f2888e315fc68032a8a6221bb6815199c",
+   "d1_dev": null,
+   "d1_full": null,
+   "h": 5,
+   "kl": "KL4",
+   "m17_dev": null,
+   "m17_full_cal": 0.7327,
+   "m17_full_raw": 0.8094,
+   "model": "XGBoost",
+   "n_inputs": 234.0,
+   "numbers": {
+    "d1_dev": 0.41344956455563225,
+    "d1_dev_raw": 0.43640474824492054,
+    "d1_full": 0.7550747803041067,
+    "d1_full_raw": 0.8390599509106282,
+    "m17_dev": 0.41337920506430487,
+    "m17_dev_raw": 0.43622918056629995,
+    "m17_full": 0.7326511372583951,
+    "m17_full_raw": 0.8094266539150331
+   },
+   "numbers_source": "KAL_OSN/KAL3_OSN",
+   "problems": [],
+   "r4": {
+    "decision": "STAT/NI_FIX.csv h=5 XGBoost (точная T2-FULL.r2 против T2U.Kv.r2); по (59) — справочно: исходная полная, не наиболее точная; (49)",
+    "roles": []
+   },
+   "recommended": false,
+   "role": "extra:справочно: исходная полная",
+   "series": {
+    "data/regen/gl3v/KAL/KAL.XGB.KL4.dev.h5.parquet": "f672c89a57675b2aca01a4e2b3d1650314dd2745e974309ce332fe2ad1e1693c",
+    "data/regen/gl3v/KAL/KAL.XGB.KL4.full.h5.parquet": "9d832acec513f460f7ed2b3a3790b5cf89429d6e7bc14227baaf9aa2a484d69c",
+    "data/regen/gl3v/T2/T2-FULL.r2_h5_s42.parquet": "14fc71c989f4cf1199964b18e873762a1c1a9c45d81d9639113be10fc4bf87b4",
+    "data/regen/gl3v/T2/T2-FULL.r2_h5_s43.parquet": "8085f7732d6aac51a88afe91e22d160f883b893347a7264e8f4d716dceb19816",
+    "data/regen/gl3v/T2/T2-FULL.r2_h5_s44.parquet": "397a02e011da6a9ffd7563ed41caf1d277197e7ec40fdb13d3bdf0f27b519a46"
+   },
+   "series_id": "T2-FULL.r2",
+   "team": "T2",
+   "verify": {
+    "kl": {
+     "refs": [
+      "KAL/VERIFY_KAL.md: XGBoost h5 КЛ4 — воспроизведено"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_FULL.md: XGBoost T2 FULL h5 (`FULL.r2`) | 0,80943 / 0,83906 | 0,8094 / 0,8391 | 0,930 — достигнута — воспроизведено; № 213 не влияет"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "KAL/VERIFY_KAL.md: XGBoost h5 КЛ4 — воспроизведено"
+     ],
+     "status": "воспроизведено"
+    }
+   }
+  },
+  {
    "code_group": "T3+kal",
-   "code_sha": "d5cdf452665995249f92b2d11322de8e76a7794ae83b564c1f8827acf8762566",
+   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
+   "d1_dev": 0.37402110267595823,
+   "d1_full": 0.6489046348174152,
+   "h": 5,
+   "kl": "KL1",
+   "m17_dev": 0.3741546814120317,
+   "m17_full_cal": 0.632781356639747,
+   "m17_full_raw": 0.7631436551480766,
+   "model": "LightGBM",
+   "n_inputs": 23.0,
+   "numbers": {
+    "d1_dev": 0.37402110267595823,
+    "d1_dev_raw": 0.4005491800440349,
+    "d1_full": 0.6489046348174152,
+    "d1_full_raw": 0.7853018697770704,
+    "m17_dev": 0.3741546814120317,
+    "m17_dev_raw": 0.40050942396296135,
+    "m17_full": 0.632781356639747,
+    "m17_full_raw": 0.7631436551480766
+   },
+   "numbers_source": "пересчёт из рядов Us.L4.h5.s42-44 (КЛ1 по закрытым парам, kal.calc)",
+   "problems": [],
+   "r4": {
+    "decision": "U/S/S_DEV.md LightGBM h5 строка US.L4: принята (а и б); US.L5 не принята; U/S/S_FULL.md US.L4 М17 full 0,6328; наиболее точная по М17 dev (0,3742), (59): точная = простая = рекомендованная; (42), (50), (55)",
+    "roles": [
+     "exact",
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "exact",
+   "series": {
+    "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
+    "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
+    "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7"
+   },
+   "series_id": "US.L4",
+   "team": "T3",
+   "verify": {
+    "kl": {
+     "refs": [
+      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
+     ],
+     "status": "ждёт проверки (Р4-V)"
+    },
+    "raw": {
+     "refs": [
+      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
+     ],
+     "status": "ждёт проверки (Р4-V)"
+    },
+    "required": {
+     "refs": [
+      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
+     ],
+     "status": "ждёт проверки (Р4-V)"
+    }
+   }
+  },
+  {
+   "code_group": "T3+kal",
+   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
    "d1_dev": 0.4037,
    "d1_full": 0.7952,
    "h": 5,
@@ -598,13 +659,11 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=5 LightGBM (точная T3-FULL против T3c5.U5); (49)",
-    "roles": [
-     "exact"
-    ]
+    "decision": "STAT/NI_FIX.csv h=5 LightGBM (точная T3-FULL против T3c5.U5); по (59) — справочно: исходная полная, не наиболее точная; (49)",
+    "roles": []
    },
    "recommended": false,
-   "role": "exact",
+   "role": "extra:справочно: исходная полная",
    "series": {
     "data/regen/gl3v/KAL/KAL.LGB.KL4.dev.h5.parquet": "a129db9f679a91486c02d6389637214dbb39f6e51502123758085710aa3c3d60",
     "data/regen/gl3v/KAL/KAL.LGB.KL4.full.h5.parquet": "9bb8eb38603523325a7185dc81fb11feb8896fbc4d14f980728d6d06b91cda9c",
@@ -640,68 +699,7 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "d5cdf452665995249f92b2d11322de8e76a7794ae83b564c1f8827acf8762566",
-   "d1_dev": 0.37402110267595823,
-   "d1_full": 0.6489046348174152,
-   "h": 5,
-   "kl": "KL1",
-   "m17_dev": 0.3741546814120317,
-   "m17_full_cal": 0.632781356639747,
-   "m17_full_raw": 0.7631436551480766,
-   "model": "LightGBM",
-   "n_inputs": 23.0,
-   "numbers": {
-    "d1_dev": 0.37402110267595823,
-    "d1_dev_raw": 0.4005491800440349,
-    "d1_full": 0.6489046348174152,
-    "d1_full_raw": 0.7853018697770704,
-    "m17_dev": 0.3741546814120317,
-    "m17_dev_raw": 0.40050942396296135,
-    "m17_full": 0.632781356639747,
-    "m17_full_raw": 0.7631436551480766
-   },
-   "numbers_source": "пересчёт из рядов Us.L4.h5.s42-44 (КЛ1 по закрытым парам, kal.calc)",
-   "problems": [],
-   "r4": {
-    "decision": "U/S/S_DEV.md LightGBM h5 строка US.L4: принята (а и б); US.L5 не принята; U/S/S_FULL.md US.L4 М17 full 0,6328; (42), (50), (55)",
-    "roles": [
-     "simplest",
-     "recommended"
-    ]
-   },
-   "recommended": true,
-   "role": "simple",
-   "series": {
-    "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
-    "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
-    "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7"
-   },
-   "series_id": "US.L4",
-   "team": "T3",
-   "verify": {
-    "kl": {
-     "refs": [
-      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
-     ],
-     "status": "ждёт проверки (Р4-V)"
-    },
-    "raw": {
-     "refs": [
-      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
-     ],
-     "status": "ждёт проверки (Р4-V)"
-    },
-    "required": {
-     "refs": [
-      "независимой проверки новой версии на момент заморозки нет (лист Р4-V идёт параллельно); числа — отчёты команды"
-     ],
-     "status": "ждёт проверки (Р4-V)"
-    }
-   }
-  },
-  {
-   "code_group": "T3+kal",
-   "code_sha": "d5cdf452665995249f92b2d11322de8e76a7794ae83b564c1f8827acf8762566",
+   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
    "d1_dev": 0.3764,
    "d1_full": 0.6651,
    "h": 5,
@@ -756,7 +754,7 @@
   },
   {
    "code_group": "T3+kal",
-   "code_sha": "d5cdf452665995249f92b2d11322de8e76a7794ae83b564c1f8827acf8762566",
+   "code_sha": "c523547870fd52140ecd712a38f549efb34c6b0bd41168979e89126fba8688f9",
    "d1_dev": 0.3759,
    "d1_full": 0.6872,
    "h": 5,

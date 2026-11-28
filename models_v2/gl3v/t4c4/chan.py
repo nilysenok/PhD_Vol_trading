@@ -18,7 +18,7 @@ DECLARED = {1: {"H": "T1-FULL-FINAL", "X": "T2-FULL", "L": "T3c5.F2f"},
             5: {"H": "T1-C3B-HARC-F", "X": "T2U.Kv.r2", "L": "US.L4"},
             22: {"H": "T1-FULL-FINAL", "X": "T2U.Kv", "L": "T3c3.F3"}}
 KAL, REG = "data/regen/gl3v/KAL/", "data/regen/gl3v/"
-L4_KL1 = REG + "T4/T4c4.US.L4.KL1.h5.parquet"  # производный ряд: US.L4 + КЛ1 по зёрнам (`l4.py`), только новый файл
+L4_KL1 = REG + "T4/T4c4.US.L4k.KL1.h5.parquet"  # производный ряд: US.L4 + КЛ1 по зёрнам (`l4.py`), только новый файл
 # (h, роль) -> (файл full, столбец прогноза ряда без зёрен или None — столбцы `f_s*`); остальные роли читает `t4c3.frame.read_role` по манифесту
 SPEC4 = {(1, "H"): (KAL + "KAL.HARJ.KL1.full.h1.parquet", None), (1, "X"): (KAL + "KAL.XGB.KL2.full.h1.parquet", None),
          (1, "L"): (REG + "T3/T3c5.F2f.full.h1.s0.parquet", "f"), (5, "L"): (L4_KL1, None)}
@@ -46,8 +46,12 @@ def most_accurate(versions: list) -> dict:
     return {r: sid for r, (_, sid) in best.items()}
 
 
+def fix_path(h: int) -> Path:
+    return ROOT / f"docs/otchety/gl3v/FIX/FIX_h{h}.json"
+
+
 def fix_of(h: int) -> dict:
-    return json.loads((ROOT / f"docs/otchety/gl3v/FIX/FIX_h{h}.json").read_text(encoding="utf-8"))
+    return json.loads(fix_path(h).read_text(encoding="utf-8"))
 
 
 def check_versions(h: int, fix: dict | None = None, sha: bool = True) -> dict:

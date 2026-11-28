@@ -88,12 +88,29 @@ def _roles(vs: list) -> None:
         v["r4"]["roles"] = r + (["recommended"] if r and v["recommended"] else [])
 
 
+def _most_accurate_gate(team: str, h: int, vs: list) -> list:
+    """(59): роль «точная» — у версии с наименьшим М17 dev среди версий той же модели (HAR-C — отдельная модель); версия без числа dev не сравнивается.
+    Исходная полная, если она не наиболее точная, обязана идти справочной строкой («extra:справочно: исходная полная»)."""
+    bl = []
+    for m in sorted({v["model"] for v in vs}):
+        mine = [v for v in vs if v["model"] == m and (v.get("numbers") or {}).get("m17_dev") is not None]
+        exact = [v for v in mine if v["role"] == "exact"]
+        if not mine or not exact:
+            continue
+        best = min(mine, key=lambda v: v["numbers"]["m17_dev"])
+        if exact[0]["numbers"]["m17_dev"] > best["numbers"]["m17_dev"] + 1e-12:
+            bl.append(f"{team}: {m} h{h}: роль «точная» у {exact[0]['series_id']} + {exact[0]['kl']} (М17 dev {exact[0]['numbers']['m17_dev']:.6f}), "
+                      f"наиболее точная — {best['series_id']} + {best['kl']} ({best['numbers']['m17_dev']:.6f}) (59)")
+    return bl
+
+
 def _validate(team: str, h: int, vs: list, docs: Path) -> list:
     bl = []
     for m in sorted({v["model"] for v in vs}):
         recs = [v for v in vs if v["model"] == m and v["recommended"]]
         if len(recs) != 1:
             bl.append(f"{team}: {m} h{h}: рекомендованных версий {len(recs)}, нужна одна")
+    bl += _most_accurate_gate(team, h, vs)
     for v in vs:
         if v["recommended"] and v["role"] == "simple" and not accepted_42(docs, h, v["series_id"], v["kl"]):
             bl.append(f"{team}: рекомендованная простая {v['series_id']} + {v['kl']} h{h}: нет принятого решения (42) (NI_FIX / S_DEV)")

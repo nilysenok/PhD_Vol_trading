@@ -1,0 +1,81 @@
+"""Блоки В (В1–В12) и Е (Е1–Е10) из сохранённых рядов: markdown. Удаления (Е6–Е8) — только диагностика; основной результат на полной выборке."""
+from __future__ import annotations
+
+import numpy as np
+
+from ..common import m17
+from . import calc, spec
+
+TOL = 1e-9
+NO = "нет ряда / нужен расчёт"
+
+
+def _md(head: list, rows: list) -> list:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
+
+
+def _f(x, nd=4) -> str:
+    return "—" if x is None or x != x else f"{x:.{nd}f}".replace(".", ",")
+
+
+def _wide(r: dict):
+    """Широкая таблица потерь на общих ключах: ключи + QLIKE каждой модели."""
+    return r["keys"].assign(**{m: v for m, v in r["ql_rows"].items()}), list(r["ql_rows"])
+
+
+def v_blocks(res: dict) -> list:
+    o = ["## Блок В. Результаты моделей (М17 full, общие ключи; тест 2019 — в TAB_ITOG_3.5)", ""]
+    o += ["**В1** — все семь моделей, тест 2019: см. `TAB_ITOG_3.5.md` (подпись: тест 2019, не вне выборки отбора, (58)).", ""]
+    o += ["**В2** — М17 full; в скобках — на своих ключах ряда:", ""]
+    o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(f"{_f(res[h]['rows'][m]['qlike_m17'])} ({_f(res[h]['own_m17'][m])})" if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+    o += ["**В3** — исходная годовая агрегация D1 (среднее годовых пулов QLIKE) на общих ключах:", ""]
+    o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(_f(res[h]["rows"][m]["qlike_d1"]) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+    for n, key, nd, name in (("В4", "qlike_m17", 4, "QLIKE (М17)"), ("В5", "rmse_e4", 3, "RMSE ×10⁴"), ("В6", "mae_e4", 3, "MAE ×10⁴")):
+        o += [f"**{n}** — {name} всех моделей (63 значения: `TAB_ITOG_3.8_63.csv`):", ""]
+        o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(_f(res[h]["rows"][m][key], nd) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+    o += ["**В7** — М17 по годам (общие ключи), модели в столбцах:", ""]
+    for h in spec.HS:
+        ms = [m for m in spec.MODELS if m in res[h]["by_year"]]
+        o += [f"h = {h}", ""] + _md(["год"] + ms, [[y] + [_f(res[h]["by_year"][m].get(y)) for m in ms] for y in spec.YEARS])
+    o += ["**В8** — по 17 бумагам: `TAB_ITOG_B8_TICKERS.csv` (модель, h, бумага, QLIKE бумаги).", ""]
+    o += [f"**В9** — по режимам волатильности: {NO}: определение режима (терцили по закрытым парам) до счёта не объявлено; расчёт — отдельным листом.", ""]
+    o += [f"**В10** — по исследовательским циклам: {NO} в этом листе; числа циклов — `SVOD/SVOD.md`, `T4/C*/`.", ""]
+    rows = []
+    for m in ("HAR-J", "XGBoost", "LightGBM", "Гибрид"):
+        for h in spec.HS:
+            q, g = res[h]["rows"].get(m, {}).get("qlike_m17"), spec.TARGETS[(m, h)]
+            rows.append([m, h, _f(g, 3), _f(q), "—" if q is None else ("достигнута" if q <= g else "не достигнута"),
+                         "резерв/ждёт: в достижения не входит (47)" if m == "Гибрид" else ""])
+    o += ["**В11** — достижение целей (М17 full, рекомендованные версии, общие ключи):", ""] + _md(["модель", "h", "цель", "М17", "итог", "примечание"], rows)
+    rows = []
+    for h in spec.HS:
+        base = res[h]["rows"]["HAR-J"]["qlike_m17"]
+        rows.append([f"h={h}"] + [f"{m}: {calc.rel_adv(r['qlike_m17'], base):+.1f} %" for m, r in res[h]["rows"].items() if m != "HAR-J"])
+    return o + ["**В12** — относительное преимущество QLIKE к HAR-J, % ((1 − Q/Q_HAR-J)·100; положительное — лучше):", ""] + [", ".join(r) + "  " for r in rows] + [""]
+
+
+def e_blocks(res: dict) -> list:
+    o = ["## Блок Е. Устойчивость (М17 full; удаления — диагностика, основной результат на полной выборке)", ""]
+    for h in spec.HS:
+        L, names = _wide(res[h])
+        rb = m17.robust(L, names, spec.YEARS, base="HAR-J", tol=TOL)
+        o += [f"### h = {h}", ""]
+        o += _md(["модель", "Е1 М17 / медиана", "Е2 мин (бумага) / макс (бумага)", "Е3 std", "Е4 лучше/хуже/равно HAR-J, бумаг", "Е5 лет лучше HAR-J"],
+                 [[m, f"{_f(r['m17'])} / {_f(r['median'])}", f"{_f(r['min'])} ({r['min_ticker']}) / {_f(r['max'])} ({r['max_ticker']})", _f(r["std"]),
+                   "—" if r["n_impr"] is None else f"{r['n_impr']}/{r['n_worse']}/{r['n_eq']}",
+                   "—" if m == "HAR-J" else f"{int((r['by_year'] < rb['HAR-J']['by_year']).sum())} из {len(spec.YEARS)}"] for m, r in rb.items()])
+        o += ["Е6 (LOTO, диагностика) и Е7 (кризисы, диагностика):", ""]
+        o += _md(["модель", "Е6 М17 без бумаги: мин–макс (бумаги)", "без 2020", "без 2022", "только 2020", "только 2022"],
+                 [[m, f"{_f(r['loto']['min'])} ({r['loto']['min_ticker']}) – {_f(r['loto']['max'])} ({r['loto']['max_ticker']})"] + [_f(r["crisis"][k]) for k in ("без 2020", "без 2022", "только 2020", "только 2022")] for m, r in rb.items()])
+        worst = np.max(np.column_stack([L[m] for m in names]), axis=1)
+        keep = worst <= np.quantile(worst, 0.99)
+        Lk = L[keep]
+        o += [f"Е8 (диагностика): без 1 % строк с наибольшей максимальной потерей по моделям (удалено {int((~keep).sum())} из {len(L)} ключей; одни строки у всех):", ""]
+        o += _md(["модель", "М17 без влиятельных", "М17 полная"], [[m, _f(float(m17.m17(m17.per_ticker(Lk, [m], spec.YEARS))[m])), _f(rb[m]["m17"])] for m in names])
+        seeds = {m: v for m, v in res[h]["by_seed"].items() if len(v) > 1}
+        o += ["Е9 — зёрна обучения (М17 по зёрнам, общие ключи): " + ("; ".join(f"{m}: {', '.join(_f(x) for x in v)}" for m, v in seeds.items()) or "нет ряда с несколькими зёрнами") + ".", ""]
+    return o + [f"**Е10** — устойчивость к изменению обучающего окна: {NO} (ряды сохранены для одного окна обучения).", ""]
+
+
+def tickers_rows(res: dict) -> list:
+    return [{"модель": m, "h": h, "бумага": t, "QLIKE": float(v)} for h in spec.HS for m, s in res[h]["by_ticker"].items() for t, v in s.items()]

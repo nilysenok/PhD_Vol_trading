@@ -1,0 +1,92 @@
+"""Таблицы 3.1–3.5 (тест 2019): оригинал / воспроизведённый / исправленный (точная версия) / итоговый (рекомендованная версия). Числа — из файлов."""
+from __future__ import annotations
+
+import re
+
+from . import spec
+from .readers import Inputs, num
+
+COLS = ("таблица", "строка", "столбец", "оригинал", "воспроизведённый", "исправленный", "итоговый", "статус", "источник", "агрегация", "n", "объяснение")
+T19_SRC = "TAB/T2019/T2019.csv"
+T19_AGG = "тест 2019, М17 (среднее по 17 бумагам); обучение ≤ 2018, оценка 2019"
+LATER = "будет после цикла 4 (Р4-T4C4)"
+LABEL = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная", "LSTM": "LSTM", "GRU": "GRU", "GJR-GARCH": "GJR-GARCH"}
+
+
+def mk(t, row, col, orig=None, rep=None, fix=None, fin=None, status="", src="", agg="", n="", expl="") -> dict:
+    if isinstance(rep, str) and re.fullmatch(r"-?\d+(\.\d+)?", rep.strip()):
+        rep = float(rep)  # число из CSV — как число, формат вывода единый
+    return dict(zip(COLS, (t, row, col, orig, rep, fix, fin, status, src, agg, n, expl)))
+
+
+def t19v(inp: Inputs, model: str, h: int) -> tuple:
+    """(точная, рекомендованная) строки T2019.csv; у M7-рядов и «точная = рекомендованная» — одна и та же строка."""
+    return inp.t2019(model, h, ("exact", "both", "m7")), inp.t2019(model, h, ("rec", "both", "m7"))
+
+
+def cell19(inp: Inputs, t: str, block: str, row: str, col: str, model: str, h: int) -> dict:
+    """Клетка теста 2019: оригинал и воспроизведение (docx-номер `block`), исправленная и итоговая версия — T2019.csv."""
+    ex, rc = t19v(inp, model, h)
+    rep, st, src = inp.r(block, row, col)
+    got = rc or ex
+    status = st if got else f"{st}; {LATER}"
+    expl = "" if got else "ряд гибрида теста 2019 считается после цикла 4"
+    n = got["n"] if got else ""
+    return mk(t, row, f"{col}", inp.o(block, row, col), rep, num(ex["qlike_m17"]) if ex else None, num(rc["qlike_m17"]) if rc else None,
+              status, f"{src}; {T19_SRC}", T19_AGG, n, expl)
+
+
+def t31(inp: Inputs, res) -> list:
+    out = []
+    for h in spec.HS:
+        for m in ("HAR-J", "GJR-GARCH"):
+            out.append(cell19(inp, "3.1", "3.1", f"H={h}", LABEL[m], m, h))
+        a, b = (t19v(inp, m, h)[1] for m in ("HAR-J", "GJR-GARCH"))
+        d = num(b["qlike_m17"]) - num(a["qlike_m17"])
+        out.append(mk("3.1", f"H={h}", "GJR − HAR-J, абсолютная", None, None, None, d, "посчитано", T19_SRC, T19_AGG, a["n"],
+                      "GJR M7 (отвергнутая многошаговая постановка) — не основа научного вывода (блок 11.1)"))
+        out.append(mk("3.1", f"H={h}", "Разница GJR к HAR-J, %", inp.o("3.1", f"H={h}", "Разница, %"), inp.r("3.1", f"H={h}", "Разница, %")[0], None,
+                      100.0 * d / num(a["qlike_m17"]), "посчитано", T19_SRC, T19_AGG, a["n"], "DM на тесте 2019 не считался: статистика — на full, табл. 3.7"))
+    return out
+
+
+def t33(inp: Inputs, res) -> list:
+    return [cell19(inp, "3.3", "3.4", f"{m}", f"H = {h}", m, h) | {"строка": m, "столбец": f"H = {h}"} for m in ("HAR-J", "XGBoost", "LightGBM") for h in spec.HS] + [
+        mk("3.3", m, f"H = {h}: преимущество к HAR-J, %", None, None, None,
+           100.0 * (1 - num(t19v(inp, m, h)[1]["qlike_m17"]) / num(t19v(inp, "HAR-J", h)[1]["qlike_m17"])), "посчитано", T19_SRC, T19_AGG, 4284,
+           "положительное — лучше HAR-J; утверждать «лучше на всех h» только при положительном знаке во всех трёх")
+        for m in ("XGBoost", "LightGBM") for h in spec.HS]
+
+
+def t34(inp: Inputs, res) -> list:
+    out = []
+    for m in ("XGBoost", "LightGBM", "HAR-J", "LSTM", "GRU"):
+        for h in spec.HS:
+            c = cell19(inp, "3.4", "3.5", m, "QLIKE H = 1" if h == 1 else f"H = {h}", m, h)
+            c["столбец"] = f"H = {h}" + ("" if h == 1 else " (расширение: в оригинале нет)")
+            out.append(c)
+    keep = [m for m in ("LSTM", "GRU")]
+    for h in spec.HS:
+        x, hj = (num(t19v(inp, m, h)[1]["qlike_m17"]) for m in ("XGBoost", "HAR-J"))
+        for m in keep:
+            v = num(t19v(inp, m, h)[1]["qlike_m17"])
+            out.append(mk("3.4", m, f"H = {h}: Δ к XGBoost / Δ к HAR-J, %", inp.o("3.5", m, "Δ vs XGBoost") if h == 1 else None, None, None,
+                          f"{100 * (v / x - 1):+.1f} / {100 * (v / hj - 1):+.1f}".replace(".", ","), "посчитано", T19_SRC, T19_AGG, 4284,
+                          "ряды LSTM/GRU теста 2019 — 4 284 ключа в T2019.csv (в печати 3 910): оценка на общей выборке; сравнение — рекомендованные версии бустингов и HAR-J "
+                          "(с КЛ по FIX) против LSTM/GRU M7 без калибровки (КЛ0); вывод «бустинги лучше сетей»: "
+                          + ("сохраняется" if v > min(x, num(t19v(inp, "LightGBM", h)[1]["qlike_m17"])) else "НЕ сохраняется")))
+    return out
+
+
+def t35(inp: Inputs, res) -> list:
+    out = []
+    for m in ("Гибрид", "LightGBM", "XGBoost", "HAR-J", "LSTM", "GRU", "GJR-GARCH"):
+        for h in spec.HS:
+            out.append(cell19(inp, "3.5", "3.6", LABEL[m], f"H = {h}", m, h) | {"строка": m})
+    for h in spec.HS:
+        vals = {m: num((t19v(inp, m, h)[1] or {"qlike_m17": ""})["qlike_m17"]) for m in spec.MODELS}
+        vals = {m: v for m, v in vals.items() if v is not None}
+        best = min(vals, key=vals.get)
+        out.append(mk("3.5", "первое место", f"H = {h}", None, None, None, best, "гибрид — «ждёт»: ряда теста 2019 нет до цикла 4", T19_SRC, T19_AGG, 4284,
+                      "научная цель «гибрид первый на всех h» проверяется после цикла 4; исторические ориентиры гибрида (блок 11.5) — не таргеты основной выборки"))
+    return out

@@ -101,7 +101,7 @@ def build() -> str:
 
 
 def main(argv: list) -> int:
-    return run(argv, OUT, build, "slozhnost")
+    return run(argv, OUT, build, "slozhnost", snap=True)
 
 
 if __name__ == "__main__":

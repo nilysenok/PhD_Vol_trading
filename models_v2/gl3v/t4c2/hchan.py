@@ -14,10 +14,9 @@ import numpy as np
 import pandas as pd
 
 from models_v2.gl3v.kal import calc as kcalc
-from models_v2.gl3v.t4c2 import chan
+from models_v2.gl3v.t4c2 import chan, fixarch
 
 ROOT = chan.ROOT
-FIX_DIR = ROOT / "docs/otchety/gl3v/FIX"
 R = "data/regen/gl3v/"
 ROLES = chan.ROLES
 HS = (1, 22)
@@ -36,7 +35,8 @@ def manifest_path(h: int) -> Path:
 
 
 def fix_path(h: int) -> Path:
-    return FIX_DIR / f"FIX_h{h}.json"
+    """FIX своего коммита (архив `FIX/arhiv/`), не живой: переиздание FIX закрытые циклы не трогает (№ 222 б)."""
+    return fixarch.fix_file(h)
 
 
 def _kal_files(model: str, variant: str, h: int) -> dict:
@@ -52,7 +52,7 @@ def files_of(h: int, role: str) -> dict:
 def build_manifest(h: int) -> dict:
     """Манифест из SPEC и `FIX_h<h>.json`: sha файлов с диска, числа full рекомендованной версии; расхождение sha с FIX — `NotFrozen`."""
     fix = json.loads(fix_path(h).read_text(encoding="utf-8"))
-    out = {"h": h, "source": f"docs/otchety/gl3v/FIX/FIX_h{h}.json", "commit": fix["commit"], "channels": {}}
+    out = {"h": h, "source": str(fix_path(h).relative_to(ROOT)), "commit": fix["commit"], "channels": {}}
     for role in ROLES:
         e = SPEC[h][role]
         v = next(x for x in fix["versions"] if x["series_id"] == e[3] and x["recommended"])

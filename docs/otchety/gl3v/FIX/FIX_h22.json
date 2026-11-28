@@ -19,7 +19,7 @@
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "8112d63e5305bb793f4b77739990648804741719b5412e197fa197b96c4ebb75",
+   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
    "models_v2/gl3v/t1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "models_v2/gl3v/t1/check.py": "f042ed51777825b0c402cf6385a8c0edf9bf70ba40dd521a43425934a2fdb9bd",
    "models_v2/gl3v/t1/cycle.py": "ce196b702dde84c1ab24f7eb004d15af458aebdc1c36a1f0232e345401cffd36",
@@ -180,7 +180,7 @@
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
-   "models_v2/gl3v/stat/series.py": "8112d63e5305bb793f4b77739990648804741719b5412e197fa197b96c4ebb75",
+   "models_v2/gl3v/stat/series.py": "598098d3a1a289e79b362578fc829782b17029a3ffabe780cbb9f130443eb884",
    "models_v2/gl3v/t1/engine.py": "b23fb8f6de32b1c5b6ab40c44faca407e4f803791b6a0f8e2824ddaf2afacb47",
    "models_v2/gl3v/t1/feat.py": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8",
    "models_v2/gl3v/t1/fit.py": "c52c9bd7911c558ead6280a8c5fa841910f623f670dd6546eb3ac16171e2fde7",
@@ -247,13 +247,13 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "c16f76d857965f0a5124fc596176224c37c24e34",
+ "commit": "f9c22c68fa6a8ae3fe96dcb1345687d4b6d4c185",
  "h": 22,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1",
-   "code_sha": "d00f5cf651814b4e2d8b0a2fac240deb96af94cc10adaf17b0807538d94762df",
+   "code_sha": "646037d9cc0f7f75a0831a66617cb7d34f055dcced9d7ed91c67c4ddcc27fce4",
    "d1_dev": null,
    "d1_full": null,
    "h": 22,
@@ -314,61 +314,6 @@
    "h": 22,
    "kl": "KL0",
    "m17_dev": null,
-   "m17_full_cal": 1.0755,
-   "m17_full_raw": 1.0755,
-   "model": "XGBoost",
-   "n_inputs": 234.0,
-   "numbers": {
-    "d1_dev": 0.559561951570102,
-    "d1_dev_raw": 0.559561951570102,
-    "d1_full": 1.124451496634792,
-    "d1_full_raw": 1.124451496634792,
-    "m17_dev": 0.5597199016539611,
-    "m17_dev_raw": 0.5597199016539611,
-    "m17_full": 1.0755446580166512,
-    "m17_full_raw": 1.0755446580166512
-   },
-   "numbers_source": "KAL_OSN/KAL3_OSN",
-   "problems": [],
-   "r4": {
-    "decision": "STAT/NI_FIX.csv h=22 XGBoost (точная T2-FULL против T2U.Kv); (49)",
-    "roles": [
-     "exact"
-    ]
-   },
-   "recommended": false,
-   "role": "exact",
-   "series": {
-    "data/regen/gl3v/T2/T2-FULL_h22_s42.parquet": "b17653eb05b8f01a83f0ac7d24307df4d5cb99a6787dc2b62055583295dec9dd",
-    "data/regen/gl3v/T2/T2-FULL_h22_s43.parquet": "deed6a6a3e6bef700b0dbb30c384164a5db9453ae38a0d01d7847f24d8384d78",
-    "data/regen/gl3v/T2/T2-FULL_h22_s44.parquet": "fa1ed307f115f75a5db3fa03270d0cbf0ed100ad071087ee7e46b037020e2a5f"
-   },
-   "series_id": "T2-FULL",
-   "team": "T2",
-   "verify": {
-    "kl": null,
-    "raw": {
-     "refs": [
-      "VERIFY_FULL.md: XGBoost T2 FULL h22 | 1,07554 / 1,12445 | 1,0755 / 1,1245 | 1,100 — достигнута по М17 — воспроизведено, с замечанием 1"
-     ],
-     "status": "с замечаниями"
-    },
-    "required": {
-     "refs": [
-      "VERIFY_FULL.md: XGBoost T2 FULL h22 | 1,07554 / 1,12445 | 1,0755 / 1,1245 | 1,100 — достигнута по М17 — воспроизведено, с замечанием 1"
-     ],
-     "status": "с замечаниями"
-    }
-   }
-  },
-  {
-   "code_group": "T2",
-   "code_sha": "76522abb20f5af2225ec7e0f4a6ac0fb92345ed45ead247fe67b77a0cd78003a",
-   "d1_dev": null,
-   "d1_full": null,
-   "h": 22,
-   "kl": "KL0",
-   "m17_dev": null,
    "m17_full_cal": 1.075,
    "m17_full_raw": 1.075,
    "model": "XGBoost",
@@ -386,14 +331,15 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=22 XGBoost: принята простая (а и б); (49)",
+    "decision": "STAT/NI_FIX.csv h=22 XGBoost: принята простая (а и б); T2U.Kv наиболее точная по М17 dev (0,5522 против 0,5597), (59): точная = простая = рекомендованная; (49)",
     "roles": [
+     "exact",
      "simplest",
      "recommended"
     ]
    },
    "recommended": true,
-   "role": "simple",
+   "role": "exact",
    "series": {
     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
@@ -418,8 +364,61 @@
    }
   },
   {
+   "code_group": "T2",
+   "code_sha": "76522abb20f5af2225ec7e0f4a6ac0fb92345ed45ead247fe67b77a0cd78003a",
+   "d1_dev": null,
+   "d1_full": null,
+   "h": 22,
+   "kl": "KL0",
+   "m17_dev": null,
+   "m17_full_cal": 1.0755,
+   "m17_full_raw": 1.0755,
+   "model": "XGBoost",
+   "n_inputs": 234.0,
+   "numbers": {
+    "d1_dev": 0.559561951570102,
+    "d1_dev_raw": 0.559561951570102,
+    "d1_full": 1.124451496634792,
+    "d1_full_raw": 1.124451496634792,
+    "m17_dev": 0.5597199016539611,
+    "m17_dev_raw": 0.5597199016539611,
+    "m17_full": 1.0755446580166512,
+    "m17_full_raw": 1.0755446580166512
+   },
+   "numbers_source": "KAL_OSN/KAL3_OSN",
+   "problems": [],
+   "r4": {
+    "decision": "STAT/NI_FIX.csv h=22 XGBoost (точная T2-FULL против T2U.Kv); по (59) — справочно: исходная полная, не наиболее точная; (49)",
+    "roles": []
+   },
+   "recommended": false,
+   "role": "extra:справочно: исходная полная",
+   "series": {
+    "data/regen/gl3v/T2/T2-FULL_h22_s42.parquet": "b17653eb05b8f01a83f0ac7d24307df4d5cb99a6787dc2b62055583295dec9dd",
+    "data/regen/gl3v/T2/T2-FULL_h22_s43.parquet": "deed6a6a3e6bef700b0dbb30c384164a5db9453ae38a0d01d7847f24d8384d78",
+    "data/regen/gl3v/T2/T2-FULL_h22_s44.parquet": "fa1ed307f115f75a5db3fa03270d0cbf0ed100ad071087ee7e46b037020e2a5f"
+   },
+   "series_id": "T2-FULL",
+   "team": "T2",
+   "verify": {
+    "kl": null,
+    "raw": {
+     "refs": [
+      "VERIFY_FULL.md: XGBoost T2 FULL h22 | 1,07554 / 1,12445 | 1,0755 / 1,1245 | 1,100 — достигнута по М17 — воспроизведено, с замечанием 1"
+     ],
+     "status": "с замечаниями"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_FULL.md: XGBoost T2 FULL h22 | 1,07554 / 1,12445 | 1,0755 / 1,1245 | 1,100 — достигнута по М17 — воспроизведено, с замечанием 1"
+     ],
+     "status": "с замечаниями"
+    }
+   }
+  },
+  {
    "code_group": "T3",
-   "code_sha": "10b967ee5c3ba764aed896317683d6d78e784edd48dd1626fd1e0eb96e4518e6",
+   "code_sha": "7087eac497a6ed93f8e32ca46beb02c33049467b729adc25aaac6c50962623f8",
    "d1_dev": 0.5261,
    "d1_full": 0.96,
    "h": 22,

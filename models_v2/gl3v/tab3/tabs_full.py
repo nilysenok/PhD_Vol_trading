@@ -1,0 +1,110 @@
+"""Таблицы 3.2, 3.6–3.9 (М17 full 2017–2025): оригинал / воспроизведённый / исправленный (точная версия или свои ключи) / итоговый (рекомендованная, общие ключи)."""
+from __future__ import annotations
+
+from . import snap as S, spec
+from .readers import Inputs, num
+from .tabs import mk
+
+FULL = "М17 full, даты прогноза 2017–2025, общие ключи семи рядов"
+HLAB = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная"}
+
+
+def _exact(snap: dict, model: str, h: int):
+    vs = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model]
+    got = [v for v in vs if "exact" in v["roles"]] or [v for v in vs if v["role"] == "exact"]  # роли — по (59): точная = наиболее точная по dev
+    return got[0] if got else None
+
+
+def t32(inp: Inputs, res, snap) -> list:
+    out = []
+    for y in [*spec.YEARS, "2026*", "Среднее 2017-2025"]:
+        for h in spec.HS:
+            r = res[h]
+            col, row = f"QLIKE H = {h}", str(y)
+            o, (rep, st, src) = inp.o("3.2", row, col), inp.r("3.2", row, f"H={h}")
+            if isinstance(y, int):
+                fin, fix = float(r["by_year"]["HAR-J"].loc[y]), float(r["own_by_year"]["HAR-J"].loc[y])
+                n = int((r["keys"]["year"] == y).sum())
+                expl = ("на общих ключах семи рядов в этом году меньше 17 бумаг (у GJR-GARCH M7 нет MTLR в 2017): М17 года не определён (отказ общего модуля); "
+                        "годовая оценка — на своих ключах HAR-J (столбец «исправленный»)" if fin != fin else f"вклад года в среднее девяти лет: {fin / len(spec.YEARS):.4f}".replace(".", ","))
+            elif y == "2026*":
+                fix = fin = None
+                n, expl = "", "не считается: окно М17 full — даты прогноза ≤ 2025-12-31 (60); показан только оригинал и его воспроизведение"
+            else:
+                fin, fix, n, expl = r["rows"]["HAR-J"]["qlike_d1"], r["own_m17"]["HAR-J"], len(r["keys"]), "итог — D1 (среднее девяти годовых) на общих ключах; исправленный — М17 full версии на своих ключах"
+            out.append(mk("3.2", row, col, o, rep, fix, fin, st, f"{src}; HAR-J {r['meta']['HAR-J']['series_id']} ({r['meta']['HAR-J']['kl']})", FULL, n, expl))
+    return out
+
+
+def _gap(x, goal) -> str:
+    return f"{100 * (x / goal - 1):+.1f} %".replace(".", ",")
+
+
+def t36(inp: Inputs, res, snap) -> list:
+    out = []
+    for m in ("HAR-J", "XGBoost", "LightGBM", "Гибрид"):
+        for h in spec.HS:
+            r, meta = res[h], res[h]["meta"][m]
+            lab, col = HLAB[m], f"H = {h}"
+            rep, st, src = inp.r("3.7", lab, col)
+            ex = _exact(snap, m, h) if m != "Гибрид" else None
+            fin = r["rows"][m]["qlike_m17"] if m in r["rows"] else None
+            goal = spec.TARGETS[(m, h)]
+            if m == "Гибрид":
+                state = meta["wait"] if "wait" in meta else (f"{meta['label']}; в достижения не входит (47)" if h > 1 else f"{meta['label']}")
+            else:
+                state = ("цель достигнута" if fin <= goal else "цель не достигнута") + f" ({_gap(fin, goal)}; цель {str(goal).replace('.', ',')})"
+            expl = state + (f"; исходное {inp.o('3.7', lab, col)} не воспроизводится (воспроизведение {float(rep):.3f}), причина не установлена" if (m, h) == ("LightGBM", 5) else "")
+            out.append(mk("3.6", m, col, inp.o("3.7", lab, col), rep, ex["m17_full_cal"] if ex else None, fin, st, f"{src}; FIX_h{h} (снимок)",
+                          f"{FULL}; исправленный — точная версия на своих ключах (FIX)", len(r["keys"]), expl))
+    for m in ("GJR-GARCH", "LSTM", "GRU"):
+        for h in spec.HS:
+            out.append(mk("3.6", m, f"H = {h}", None, None, None, res[h]["rows"][m]["qlike_m17"], "посчитано", res[h]["meta"][m]["series_id"], FULL, len(res[h]["keys"]),
+                          "расширение таблицы до семи моделей; исходного числа нет"))
+    return out
+
+
+def t37(inp: Inputs, res, snap) -> list:
+    out = []
+    for h in spec.HS:
+        a1 = next((x for x in inp.dm_old if int(x["h"]) == h and "hybrid_adaptive" in x["label"]), None)
+        o_t, o_p = inp.o("3.8", str(h), "t-стат."), inp.o("3.8", str(h), "p-value")
+        out.append(mk("3.7", f"h={h}", f"t (оригинал, p = {o_p} → простое t по пулу строк)", o_t, a1["t_simple_pool"] if a1 else None, None, None, "не воспроизводится (h5)" if h == 5 else "воспроизведено",
+                      "audit/A1_dm_recompute.csv; STAT/DM_STARY.md", "старая процедура: простое t по пулу строк, без учёта зависимости (52)", a1["n"] if a1 else "",
+                      "t = 3,41 из сохранённых рядов не получается (0,16); не утверждаем, что число вписано вручную"))
+    for x in inp.dm_tek:
+        if x["family"] == "main" and x["window"] == "full":
+            t = x["T"] or ""
+            fm = lambda v: "не определён" if v == "" else str(round(float(v), 4)).replace(".", ",")  # noqa: E731
+            out.append(mk("3.7", f"h={x['h']}: {x['base'].split(':')[0]}", "DM (HLN, Ньюи–Уэст) / p1 / p Холма / p бутстрапа", None, None, None,
+                          f"{fm(x['dm_hln'])} / {fm(x['p1'])} / {fm(x['p_holm'])} / {fm(x['p_boot'])}" if t else None, x["status"], "STAT/DM_TEKUSHCHIE.csv",
+                          "DM на D_t (45), основное семейство 9, Холм α = 5 %", t, f"гибрид: {x['hybrid'][:60] or 'ждёт Р4-T4C4a'}; {x['note'][:160]}"))
+    return out
+
+
+def t38(inp: Inputs, res, snap) -> list:
+    out = []
+    mets = (("QLIKE", "qlike_m17", "QLIKE (М17)", 4), ("RMSE (×10⁴)", "rmse_e4", "rmse_e4", 3), ("MAE (×10⁴)", "mae_e4", "mae_e4", 3))
+    for lab, key, _, _ in mets:
+        for m, a1m in (("HAR-J", "HAR-J"), ("Гибрид", "Гибрид")):
+            for h in spec.HS:
+                row, col = f"{lab} {HLAB[m]}", f"h = {h} день"
+                rep, st, src = inp.r("3.9", row, f"h={h}")
+                a1 = next((x for x in inp.rmse_a1 if int(x["h"]) == h and x["model"] == a1m), None)
+                if key != "qlike_m17" and a1:
+                    rep, src, st = a1["rmse_e4" if key == "rmse_e4" else "mae_e4"], "audit/A1_rmse_mae_recompute.csv", "пересчёт A1 (пул строк, 39 488 ключей)"
+                fin = res[h]["rows"][m][key] if m in res[h]["rows"] else None
+                note = "гибрид h1: ждёт Р4-T4C4a" if (m == "Гибрид" and h == 1) else (f"гибрид: {res[h]['meta'][m]['label']}" if m == "Гибрид" else "")
+                out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
+                              len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"))
+    return out
+
+
+def t39(inp: Inputs, res, snap) -> list:
+    out = []
+    for h in spec.HS:
+        ex = _exact(snap, "HAR-J", h)
+        rep, st, src = inp.r("3.3", f"H={h}", "QLIKE")
+        out.append(mk("3.9", f"H={h}", "QLIKE HAR-J", inp.o("3.3", f"H={h}", "QLIKE"), rep, ex["m17_full_cal"] if ex else None, res[h]["rows"]["HAR-J"]["qlike_m17"], st,
+                      f"{src}; FIX_h{h} (снимок)", FULL, len(res[h]["keys"]), "в блоке Ж-314 такой таблицы нет; это таблица docx 3.3 (девятая по аудиту A1); числа те же, что в docx 3.7 для HAR-J"))
+    return out

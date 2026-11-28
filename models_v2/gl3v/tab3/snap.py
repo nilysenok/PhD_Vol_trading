@@ -1,0 +1,86 @@
+"""Снимок входов (класс № 178): `--write` читает живой FIX один раз и пишет `TAB3_SNAPSHOT.json` с sha; `--check` работает только по снимку."""
+from __future__ import annotations
+
+import json
+import re
+
+from . import load, spec
+
+VERSION = "tab3-snap-1"
+KEEP = ("model", "series_id", "kl", "role", "recommended", "m17_full_cal", "m17_full_raw", "n_inputs", "team")
+
+
+def _version(v: dict) -> dict:
+    out = {k: v.get(k) for k in KEEP}
+    out["roles"] = v["r4"]["roles"] if v.get("r4") else []
+    out["h"] = v["h"]
+    out["files"] = [load.rel(p) for p in load.version_files(v)]
+    if v["series_id"].startswith("US.") and v["kl"] != "KL0":  # калиброванного файла нет: КЛ по закрытым парам на сохранённых зёрнах (`us.sel`)
+        out["calib"] = {"k": v["series_id"].split(".", 1)[1], "kl": v["kl"]}
+    return out
+
+
+def _hyb_h1() -> dict:
+    """Гибрид h = 1 на ключах FIX: ряд листа Р4-T4C4a — путь из `H1_FIX_KEYS.md`; нет файла или пути — «ждёт»."""
+    md = spec.HYB_H1_MD
+    if not md.exists():
+        return {"status": "ждёт", "files": [], "why": f"нет файла {load.rel(md)} (лист Р4-T4C4a)"}
+    found = re.findall(r"data/regen/gl3v/T4/[\w.\-]+\.parquet", md.read_text(encoding="utf-8"))
+    ok = [p for p in dict.fromkeys(found) if (spec.ROOT / p).exists()]
+    if not ok:
+        return {"status": "ждёт", "files": [], "why": "в H1_FIX_KEYS.md нет пути существующего ряда", "md": load.rel(md)}
+    return {"status": "готов", "files": ok[:1], "md": load.rel(md)}
+
+
+def build() -> dict:
+    """Собрать снимок из живых FIX и файлов; sha всех входов."""
+    fix, inputs = {}, {}
+    for h in spec.HS:
+        p = spec.DOCS / f"FIX/FIX_h{h}.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        vs = [_version(dict(v, h=h)) for v in d["versions"]]
+        fix[str(h)] = {"file": load.rel(p), "file_sha": load.sha(p), "commit": d.get("commit"), "versions": vs}  # sha FIX — справка, не вход --check
+    hyb = _hyb_h1()
+    m7 = {f"{m}|{h}": load.m7_files(m, h) for m in spec.M7_FILES for h in spec.HS}
+    files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | set(hyb["files"])
+    for f in sorted(files):
+        inputs[f] = load.sha(spec.ROOT / f)
+    for k, p in spec.INPUT_TABLES.items():
+        if p.exists():
+            inputs[load.rel(p)] = load.sha(p)
+    if hyb.get("md"):
+        inputs[hyb["md"]] = load.sha(spec.ROOT / hyb["md"])
+    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "inputs": inputs}
+
+
+def write(snap: dict) -> None:
+    spec.SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def read() -> dict:
+    return json.loads(spec.SNAPSHOT.read_text(encoding="utf-8"))
+
+
+def verify(snap: dict) -> list:
+    """Входы изменились после `--write`: список сообщений с именем файла (пусто — снимок актуален)."""
+    bad = []
+    for rel, s in snap["inputs"].items():
+        p = spec.ROOT / rel
+        if not p.exists():
+            bad.append(f"вход пропал: {rel}")
+        elif load.sha(p) != s:
+            bad.append(f"вход изменён после --write: {rel}")
+    return bad
+
+
+def pick(snap: dict, model: str, h: int) -> dict | None:
+    """Рекомендованная версия модели на горизонте (одна на все метрики); нет — None."""
+    got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model and v["recommended"]]
+    return got[0] if got else None
+
+
+def hybrid_reserve(snap: dict, h: int) -> dict | None:
+    """h = 5, 22: резерв гибрида — рекомендованная версия базового канала по SVOD/T4C3: h5 HAR-C, h22 HAR-J FINAL (толкование (47))."""
+    name = {5: "HAR-C", 22: "HAR-J"}.get(h)
+    got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == name and v["recommended"]]
+    return got[0] if got else None

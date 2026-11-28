@@ -1,7 +1,7 @@
 """Р4-T4C4: ряд `US.L4` + КЛ1 (h5) по зёрнам одним файлом для кадра гибрида: наиболее точная версия LightGBM h5 по М17 dev (0,37415 против 0,37657 у `T3c5.U5`, `FIX_h5.json`).
 
 Калиброванные кадры зёрен — `us.sel.calibrated_tp("L4", "KL1")` (КЛ1 по закрытым парам, `kal.calc`; только чтение сохранённых сырых рядов `Us.L4.h5.s42-44`, обучения нет).
-Файл: date, ticker, rv, tp, f_s0, f_s1, f_s2 (прогнозы зёрен 42, 43, 44 после КЛ1); ключи и факт зёрен обязаны совпасть; строки с t⁺ > 2025-12-31 не пишутся (фильтр до записи).
+Файл: date, ticker, rv, tp, f_s0, f_s1, f_s2 (прогнозы зёрен 42, 43, 44 после КЛ1); ключи и факт зёрен обязаны совпасть; строки с датой > 2025-12-31 или t+ > 2026-02-27 не пишутся (фильтр до записи; ключи FIX включают 85 пар с t+ в январе 2026).
 
   python3 -W ignore -m models_v2.gl3v.t4c4.l4 --write    пишет только новый файл (иное содержимое — отказ)
   python3 -W ignore -m models_v2.gl3v.t4c4.l4 --check    пересобирает и сверяет побитно с файлом, ничего не пишет
@@ -16,7 +16,7 @@ import pandas as pd
 from models_v2.gl3v.t4c4 import chan as CH
 
 OUT = CH.ROOT / CH.L4_KL1
-END = pd.Timestamp("2025-12-31")
+END, TP_END = pd.Timestamp("2025-12-31"), pd.Timestamp("2026-02-27")  # дата прогноза <= END; t+ <= TP_END: ключи FIX, толкование (60) (прежний файл с t+ <= END заменён новым именем)
 
 
 def assemble(frames: list) -> pd.DataFrame:
@@ -29,7 +29,7 @@ def assemble(frames: list) -> pd.DataFrame:
                 and np.array_equal(f["rv"].to_numpy(), base["rv"].to_numpy()) and (f["tp"].values == base["tp"].values).all()):
             raise ValueError(f"L4+КЛ1: зерно {k}: ключи, факт или t⁺ не совпали с первым зерном")
         out[f"f_s{k}"] = f["f"].to_numpy(float)
-    out = out[(out["tp"] <= END) & (out["date"] <= END)].reset_index(drop=True)
+    out = out[(out["tp"] <= TP_END) & (out["date"] <= END)].reset_index(drop=True)
     if (out[[c for c in out if c.startswith("f_s")]] <= 0).any().any():
         raise ValueError("L4+КЛ1: неположительный прогноз")
     return out

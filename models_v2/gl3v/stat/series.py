@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 from ..common import m17_series as ms
 from ..common.data import ROOT
@@ -30,9 +31,60 @@ def read_frame(path: Path) -> pd.DataFrame:
     return out[out["date"].dt.year.between(2017, LAST)].reset_index(drop=True)
 
 
+def read_frames(path: Path) -> list:
+    """Кадры файла ряда по зёрнам (61): столбцы `f_s0, f_s1, …` — по кадру на зерно; иначе один кадр. Потери зёрен усредняются в `core.pair_losses`."""
+    seeds = sorted(c for c in pq.read_schema(path).names if c.startswith("f_s") and c[3:].isdigit()) if Path(path).exists() else []
+    if len(seeds) < 2:
+        return [read_frame(path)]
+    d = pd.read_parquet(path, filters=[("date", "<=", pd.Timestamp(f"{LAST}-12-31"))])
+    rv = next(c for c in ("rv", "y", "rv_actual") if c in d.columns)
+    out = []
+    for c in seeds:
+        f = d.rename(columns={rv: "rv", c: "f"})[["date", "ticker", "rv", "f"]].copy()
+        f["date"] = pd.to_datetime(f["date"])
+        out.append(f[f["date"].dt.year.between(2017, LAST)].reset_index(drop=True))
+    return out
+
+
+_SNAP: dict | None = None  # снимок входов FIX активного генератора (класс № 178): `fix_versions` читает его, а не живой манифест
+SNAP_KEYS = ("model", "role", "series_id", "kl", "recommended", "n_inputs", "series")
+
+
+def _live(h: int) -> dict:
+    return json.loads((FIX / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+
+
+def take_snapshot() -> dict:
+    """Снимок входов из живых манифестов: sha файла манифеста, коммит заморозки и поля версий, которые читают генераторы STAT (М17 dev — в `numbers`)."""
+    import hashlib  # noqa: PLC0415
+
+    out = {}
+    for h in (1, 5, 22):
+        p = FIX / f"FIX_h{h}.json"
+        d = _live(h)
+        out[str(h)] = {"manifest_sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "commit": d["commit"],
+                       "versions": [{k: v[k] for k in SNAP_KEYS if k in v} | {"numbers": {"m17_dev": v["numbers"].get("m17_dev")}} for v in d["versions"]]}
+    return out
+
+
+class use_snapshot:
+    """Контекст: `fix_versions` читает снимок (None — живой манифест)."""
+
+    def __init__(self, snap: dict | None):
+        self.snap = snap
+
+    def __enter__(self):
+        global _SNAP
+        self.prev, _SNAP = _SNAP, self.snap
+
+    def __exit__(self, *a):
+        global _SNAP
+        _SNAP = self.prev
+
+
 def fix_versions(h: int) -> list:
-    """Версии манифеста FIX_h<h>.json (список словарей)."""
-    return json.loads((FIX / f"FIX_h{h}.json").read_text(encoding="utf-8"))["versions"]
+    """Версии манифеста FIX_h<h>.json (список словарей) или активного снимка."""
+    return _SNAP[str(h)]["versions"] if _SNAP is not None else _live(h)["versions"]
 
 
 def find_version(h: int, series_id: str, kl: str) -> dict:
@@ -51,8 +103,8 @@ def version_files(v: dict, window: str) -> list:
 
 
 def version_frames(v: dict, window: str) -> list:
-    """Кадры версии (по зёрнам) для окна dev | full."""
-    return [read_frame(p) for p in version_files(v, window)]
+    """Кадры версии (по зёрнам) для окна dev | full: файл с зёрнами в столбцах даёт кадр на каждое (61), файлы по зёрнам — по кадру на файл."""
+    return [f for p in version_files(v, window) for f in read_frames(p)]
 
 
 PRINT = {"har": "har", "hyb": "hybrid_adaptive"}  # печатные ряды диссертации (WF)

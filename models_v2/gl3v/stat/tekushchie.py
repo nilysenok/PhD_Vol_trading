@@ -77,7 +77,7 @@ def build(n_reg: int | None) -> str:
 
 
 def main(argv: list) -> int:
-    return run(argv, OUT, lambda: build(existing_n() if argv == ["--check"] else reestr.n_program()), "tekushchie")
+    return run(argv, OUT, lambda: build(existing_n() if argv == ["--check"] else reestr.n_program()), "tekushchie", snap=True)
 
 
 if __name__ == "__main__":
