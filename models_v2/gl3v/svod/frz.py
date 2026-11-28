@@ -17,7 +17,6 @@ FIX_DIR = "docs/otchety/gl3v/FIX"
 MODELS_FIX = ("HAR-J", "XGBoost", "LightGBM")
 HS = (1, 5, 22)
 TOL = 6e-5  # манифест печатает 4 знака
-CURRENT_FIX = {("LightGBM", 1)}  # текущий результат — рекомендованная версия манифеста: ряда нет в M17_ALL.csv (T3c5.F2f)
 REQ = ("model", "role", "series_id", "kl", "n_inputs", "m17_full_cal", "m17_full_raw", "recommended", "numbers", "problems")
 
 
@@ -51,6 +50,7 @@ class Ov(NamedTuple):
     sid: str | None = None
     shown: str = ""
     note: str = ""
+    calobj: object = None  # Cal выбранной калибровки для проверок статуса (ext.Cal); None — из KAL_OSN.csv
 
 
 def f4(x) -> str:
@@ -143,10 +143,14 @@ def overrides(m: str, h: int, target, src: dict, probs: list) -> Ov | None:
         if cm is not None and abs(cm.m17 - v.raw) > TOL:
             probs.append(f"{where}: манифест {v.sid}: М17 {v.raw:.6f} ≠ {cm.m17:.6f} в M17_ALL.csv")
     sid = rec.sid if rec.role == "simple" else None
-    key = cur = cal = None
-    if (m, h) in CURRENT_FIX:
-        from .data import M
-        key, cur = rec.sid, M(rec.raw, rec.d1, -1, float("nan"), "")
-        how = "поправка не принята, КЛ0" if rec.kl == "KL0" else kl(rec.kl)
-        cal = f"{f3(rec.cal)} ({how})" + ("" if target is None else " ≤ цели" if rec.cal <= target else " > цели")
-    return Ov(key, cur, cal, _cell(man), sid, status(man, target))
+    # «Текущий результат» и «С калибровкой» — версия роли «точная» манифеста (Р4-SVODc): число клетки только из FIX_h<h>.json, подпись источника рядом
+    from .data import M
+    from .ext import Cal
+    ex = next((v for v in man.vs if v.role == "exact"), rec)
+    cm = src["m17"].get((ex.sid, h, "full"))
+    nan = float("nan")
+    d1 = ex.d1 if ex.d1 == ex.d1 else (cm.d1 if cm else nan)
+    cur = M(ex.raw, d1, cm.n_rows if cm else -1, cm.loto_max if cm else nan, cm.loto_max_ticker if cm else "")
+    how = "поправка не принята, КЛ0" if ex.kl == "KL0" else kl(ex.kl)
+    cal = f"точная, FIX_h{h}.json ({ex.sid}): {f3(ex.cal)} ({how})" + ("" if target is None else " ≤ цели" if ex.cal <= target else " > цели")
+    return Ov(ex.sid, cur, cal, _cell(man), sid, status(man, target), "", Cal(ex.kl, ex.raw, ex.cal))

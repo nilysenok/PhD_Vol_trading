@@ -33,12 +33,13 @@ class Hyb(NamedTuple):
     o: float | None = None  # h=1: М17 F на шкале О (цель по (48)) на ключах шкалы С
     base: str = ""  # подпись резерва из `C4_FULL.md` (h=22, (67)); пусто — BASE[h]
     file: str = ""  # файл итога, если не `FILES[h][0]` (`C4_FULL.md`)
+    keys: int = 0  # число ключей full из строки «Ключей: N» цикла 4 (h=1: 39488, ключи FIX)
 
 
 MD1 = "C2H1_FULL.md"
 C4 = "docs/otchety/gl3v/T4/C4/C4_FULL.md"
 RESERVE_BASE = {"LightGBM": "LightGBM T3c3.F3, КЛ0", "HAR-C": BASE[5], "HAR-J": BASE[22]}  # имя после «резерв =» → подпись базы
-C4_H = (22,)  # горизонты, где итог гибрида берётся из цикла 4 (67); h=5 — цифра та же (HAR-C 0,6106), остаётся на C2
+C4_H = (1, 22)  # горизонты, где итог гибрида берётся из цикла 4 (67); h=5 — цифра та же (HAR-C 0,6106), остаётся на C2; h=1 — T4C4K.full_h1 на ключах FIX (60)
 
 
 def parse_c4(text: str, h: int, probs: list) -> Hyb | None:
@@ -54,7 +55,8 @@ def parse_c4(text: str, h: int, probs: list) -> Hyb | None:
         probs.append(f"{C4}: h = {h}: резерв «{res.group(1)}» не опознан")
         return None
     base = RESERVE_BASE[res.group(1)] if res else ""
-    return Hyb(h, float(v.group(1)), float(v.group(2)), bool(res), (), 0, None, None, {}, base=base, file="C4_FULL.md")
+    keys = re.search(r"Ключей: (\d+)", m.group(1))
+    return Hyb(h, float(v.group(1)), float(v.group(2)), bool(res), (), 0, None, None, {}, base=base, file="C4_FULL.md", keys=int(keys.group(1)) if keys else 0)
 
 
 def parse_md(text: str) -> tuple[float, float] | None:
@@ -108,7 +110,7 @@ def read(root: Path) -> tuple[dict, list, list]:
             hb = parse_c4(c4.read_text(encoding="utf-8"), h, probs)
             files.append(c4)
             if hb is not None:
-                out[h] = hb._replace(n_r1=out[h].n_r1)
+                out[h] = hb._replace(n_r1=out[h].n_r1, accepted=out[h].accepted if h == 1 else (), c=out[h].c, o=out[h].o)
     md = root / DIR / MD1
     if 1 in out and md.is_file():  # Р4-H1: full h=1 посчитан, шкала С — решение цикла 2, шкала О — цель по (48)
         files.append(md)
@@ -125,7 +127,9 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
     if hb is None:
         return None
     acc = f"принятых ступеней {len(hb.accepted)} из {hb.n_r1}" + (f": {', '.join(hb.accepted)}" if hb.accepted else "") + f" ({FILES[h][1]})"
-    if hb.file:  # цикл 4 последний (63): ступени цикла 2 для итога не важны, называется результат цикла 4
+    if hb.file and hb.accepted:  # h=1: принятая на dev ступень D1 цикла 2 над B0 = L, посчитана на ключах FIX
+        acc = f"цикл 4, ряд T4C4K.full_h1 ({hb.file}): новых ступеней не принято; {acc}"
+    elif hb.file:  # цикл 4 последний (63): ступени цикла 2 для итога не важны, называется результат цикла 4
         acc = f"цикл 4: ступени не приняты ((63), {hb.file}); цикл 2: {acc}"
     if hb.m17 is None and hb.o is not None:
         from .data import M
@@ -150,11 +154,14 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
         probs.append(f"{where}: vs_goal_pct таблицы T4 {hb.goal_pct:.3f} не соответствует цели {target} из TSELI.csv")
     ok = target is not None and hb.m17 <= target
     mark = "" if target is None else " ≤ цели" if ok else " > цели"
-    base, eq, fl = hb.base or BASE[h], "F ≡ B0 цикла 4" if hb.file else "F ≡ H", hb.file or FILES[h][0]
+    base, eq, fl = hb.base or BASE.get(h, ""), "F ≡ B0 цикла 4" if hb.file else "F ≡ H", hb.file or FILES[h][0]
     head = (f"резерв = {base} ({eq}; ступени не приняты, в достижения гибрида не входит, (47))" if not hb.accepted else f"{eq} ({base})") if hb.same else "F ≠ H"
+    if h == 1 and hb.file:  # подпись ключей: шкала О на ключах FIX, не шкала С цикла 2
+        head = f"F, D1 над B0 = L, М17 шкалы О на ключах FIX{f', {hb.keys} строк' if hb.keys else ''}, T4C4K.full_h1"
     cal = f"{f3(hb.m17)} ({head}){mark}"
     pct = f"{hb.goal_pct:+.2f}".replace(".", ",")
     goal = "" if target is None else f"; цель {f3(target)} {'достигнута' if ok else 'не достигнута'} ({pct} %)"
-    note = f"{head}: М17 full {f4(hb.m17)}; {acc}{goal} ({fl})"
+    sc = f"; прежние числа цикла 2 справочно: шкала С {f4(hb.c)}, шкала О на ключах шкалы С {f4(hb.o)} ({MD1})" if h == 1 and hb.c is not None and hb.o is not None else ""
+    note = f"{head}: М17 full {f4(hb.m17)}; {acc}{goal} ({fl}){sc}"
     return Ov(f"T4:{fl}:F",M(hb.m17, float("nan"), -1, float("nan"), ""), cal, None, None, "", note)
 

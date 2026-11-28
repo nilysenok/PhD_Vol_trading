@@ -237,7 +237,7 @@ def _k3(m: str, h: int, key: str, cur, target, simple, params, s: dict, src: dic
     """Третий круг (Ж-313 п. 14): (ячейка «С калибровкой», Cal, ячейка «Простая версия», дописка к проверке); без источников — (None, None, None, "")."""
     from . import ext
     where, kal = f"{m} h={h}", src.get("kal")
-    cell, cal = (ov.cal, None) if ov and ov.cal is not None else ext.cal_cell(where, cur, target, kal, key, h, probs) if kal is not None else (None, None)
+    cell, cal = (ov.cal, ov.calobj) if ov and ov.cal is not None else ext.cal_cell(where, cur, target, kal, key, h, probs) if kal is not None else (None, None)
     sc, sid = (ov.simple, ov.sid) if ov and ov.simple is not None else (None, None)
     if sc is None and (kal is not None or "fix" in src):
         base = (s["простая версия"], simple, params) if simple is not None else None
