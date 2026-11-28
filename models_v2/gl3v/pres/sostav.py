@@ -34,6 +34,17 @@ def archive17(src: Src) -> list[str]:
     return blk
 
 
+def issuers(src: Src) -> dict[str, str]:
+    """Тикер → название эмитента из примечания (5-й столбец) таблицы п. 4 SOSTAV_17.md: «…; название — X (подтвердить)» или «Сектор; X (подтвердить)»."""
+    out = {}
+    for ln in src.lines(SOSTAV):
+        m = re.match(r"\| \d+ \| ([A-Z]+) \| [^|]*\| [^|]*\| ([^|]+) \|", ln)
+        if m and ";" in m.group(2):
+            nm = re.sub(r"^название\s*[—-]\s*", "", m.group(2).split(";", 1)[1].strip())
+            out[m.group(1)] = re.sub(r"\s*\(подтвердить\)\s*$", "", nm).strip()
+    return out
+
+
 def names(src: Src) -> dict[str, tuple[str, str]]:
     """Тикер → (компания, сектор) из таблицы п. 4 SOSTAV_17.md (как есть, «нет в первоисточнике» сохраняется)."""
     out = {}

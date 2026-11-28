@@ -59,6 +59,15 @@ def slide16(src: Src) -> Slide:
     return S
 
 
+def comp_label(t: str, nm: dict, iss: dict) -> str:
+    """Название рядом с кодом: из docx 2.1; если строки нет — название эмитента из примечания п. 4 с пометкой (не тип акции)."""
+    if nm[t][0] != NOT_IN_SRC:
+        return nm[t][0]
+    if t not in iss:
+        raise sostav.BuildError(f"нет названия эмитента в примечании SOSTAV_17.md п. 4: {t}")
+    return f"{iss[t]} (не из docx 2.1, подтвердить)"
+
+
 def slide24(src: Src) -> Slide:
     S = Slide(24, "Состав 17 акций", src)
     S.status = "изменено"
@@ -72,21 +81,27 @@ def slide24(src: Src) -> Slide:
                 ("число бумаг: исходный слайд 24", str(len(old)), "блок Ж-314 п. 6.2"),
                 ("убрать", ", ".join(drop), "расчёт: исходный слайд 24 минус архивный состав"),
                 ("добавить", ", ".join(add), "расчёт: архивный состав минус исходный слайд 24")]
-    rows = [[str(i), t, nm[t][0], nm[t][1], "да" if t in old else "нет"] for i, t in enumerate(arch, 1)]
-    S.table("Исправленный перечень (архивный состав)", ["№", "тикер", "компания", "сектор", "есть на исходном слайде 24"], rows,
-            "`DATA/SOSTAV_17.md` п. 4 (компания и сектор — по таблице 2.1 текста диссертации), состав — `common/data.py`")
+    iss = sostav.issuers(src)
+    rows = [[str(i), t, comp_label(t, nm, iss), nm[t][1], "да" if t in old else "нет"] for i, t in enumerate(arch, 1)]
+    S.table("Исправленный перечень (архивный состав)", ["№", "тикер", "компания (эмитент)", "сектор", "есть на исходном слайде 24"], rows,
+            "`DATA/SOSTAV_17.md` п. 4 (компания и сектор — по таблице 2.1 текста диссертации; для бумаг без строки в ней название эмитента — из примечания п. 4, «не из docx, подтвердить»), состав — `common/data.py`")
     k = sum(1 for t in arch if nm[t][0] == NOT_IN_SRC)
     S.prop += [
         f"Слайд 24 привести к расчётному составу — {len(arch)} бумаг архива (п. 6 блока, толкование (44)): {', '.join(arch)}.",
         f"Расхождение с исходным слайдом: убрать {', '.join(drop)}; добавить {', '.join(add)}. Исходный список показан выше, молча не исправлен.",
-        f"Название компании и сектор для {k} бумаг в первоисточнике отсутствуют («{NOT_IN_SRC}»); подписи подтверждает владелец.",
+        f"Название компании и сектор для {k} бумаг в первоисточнике (docx 2.1) отсутствуют («{NOT_IN_SRC}»); показано название эмитента из примечания `SOSTAV_17.md` п. 4 (без типа акции); подписи подтверждает владелец.",
         "Правка слайда и таблицы 2.1 текста диссертации — решение владельца (класс A); этим листом презентация не изменялась.",
     ]
     S.notes += ["Происхождение исходного слайда 24 не установлено (PPTX нет; `DATA/SOSTAV_17.md` п. 3). Бумаги исходного слайда, которых нет в расчётах, не считались никогда."]
     return S
 
 
-def _metric_rows(src: Src) -> tuple[list[list[str]], int, int]:
+def keys_note(n: str) -> str:
+    """Оговорка к QLIKE-итогам слайда 25: общие ключи семи рядов, не ключи FIX слайдов 3, 5, 13, 14, 16."""
+    return f"итог — на общих ключах семи рядов (n = {n}), не на ключах FIX слайдов 3, 5, 13, 14, 16"
+
+
+def _metric_rows(src: Src, n: str) -> tuple[list[list[str]], int, int]:
     rows, filled, total = [], 0, 0
     note = f"h5: резерв = {reserve(src, 5)}; h22: резерв = {reserve(src, 22)}"
     for metric, f, key in (("QLIKE", q4, "QLIKE"), ("RMSE ×10⁴", q2, "RMSE (×10⁴)"), ("MAE ×10⁴", q2, "MAE (×10⁴)")):
@@ -97,15 +112,16 @@ def _metric_rows(src: Src) -> tuple[list[list[str]], int, int]:
                 line += [cm(r["оригинал"]), f(r["итоговый"])]
                 total += 1
                 filled += r["итоговый"].strip() != ""
-            rows.append(line + [note if model == "Гибрид" else "—"])
+            cell = note if model == "Гибрид" else "—"
+            rows.append(line + [f"{keys_note(n)}; {cell}" if metric == "QLIKE" else cell])
     return rows, filled, total
 
 
 def slide25(src: Src) -> Slide:
     S = Slide(25, "Дополнительные метрики (QLIKE, RMSE, MAE)", src)
     S.status = "изменено"
-    rows, filled, total = _metric_rows(src)
     n = src.row(tab("3.8"), строка="QLIKE HAR-J", столбец="h = 1 день")["n"]
+    rows, filled, total = _metric_rows(src, n)
     head = ["метрика", "модель"] + [f"{a} h{h}" for h in HS for a in ("было", "итог")] + ["примечание"]
     S.table("Таблица 18 ячеек", head, rows, "`TAB/TAB_ITOG_3.8.csv`, столбцы «оригинал», «итоговый»")
     S.prop += [

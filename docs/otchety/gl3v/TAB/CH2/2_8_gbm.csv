@@ -14,14 +14,14 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,XGBoost,T2-FULL,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,происхождение значений параметров,,,json диссертации,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
 1,XGBoost,T2-FULL,exact,да,версия пакета,,,2.1.4,data/regen/gl3v/T2/T2-FULL_h1_meta.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,num_leaves,31-127,4–255 (log),7; по годам 2018–2021: 4…72,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,num_leaves,31-127,4–255 (log),"7 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 4…72",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,n_estimators,500-2000,—,"среднее 327.111 (мин 53, макс 609)",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),0.0142325; по годам 2018–2021: 0.0115267…0.0220179,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),0.736432; по годам 2018–2021: 0.505366…0.774194,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),0.750279; по годам 2018–2021: 0.569219…0.991775,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,min_child_samples,20-100,5–200 (log),178; по годам 2018–2021: 18…228,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,reg_alpha,0-1.0,0.001–10 (log),1.14232; по годам 2018–2021: 0.00954901…6.58824,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-1,LightGBM,T3c5.F2f,exact,да,reg_lambda,0-5.0,0.001–30 (log),0.421236; по годам 2018–2021: 0.00138755…0.897303,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),"0.0142325 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.0115267…0.0220179",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),"0.736432 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.505366…0.774194",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),"0.750279 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.569219…0.991775",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,min_child_samples,20-100,5–200 (log),"178 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 18…228",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,reg_alpha,0-1.0,0.001–10 (log),"1.14232 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.00954901…6.58824",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
+1,LightGBM,T3c5.F2f,exact,да,reg_lambda,0-5.0,0.001–30 (log),"0.421236 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.00138755…0.897303",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,число признаков,,,234,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h1.json)",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
@@ -44,14 +44,14 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,XGBoost,T2U.Kv.r2,exact,да,окна обучения и переобучение,не указано,,"блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения; шаг — один год (переобучение раз в год)",data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,происхождение значений параметров,,,H0 (t2/spec.py),data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
 5,XGBoost,T2U.Kv.r2,exact,да,версия пакета,,,нет,data/regen/gl3v/U/T2U.Kv.r2_h5_meta.json,2.6
-5,LightGBM,US.L4,exact,да,num_leaves,31-127,4–255 (log),8; по годам 2018–2021: 6…9,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,num_leaves,31-127,4–255 (log),"8 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 6…9",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,n_estimators,500-2000,—,"среднее 213.333 (мин 30, макс 332)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),0.0276977; по годам 2018–2021: 0.0275527…0.0276977,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),0.758212; по годам 2018–2021: 0.649261…0.794529,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),0.527816; по годам 2018–2021: 0.502435…0.527816,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,min_child_samples,20-100,5–200 (log),43; по годам 2018–2021: 43…51,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,reg_alpha,0-1.0,0.001–10 (log),0.0936203; по годам 2018–2021: 0.0302674…0.599838,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
-5,LightGBM,US.L4,exact,да,reg_lambda,0-5.0,0.001–30 (log),0.00374932; по годам 2018–2021: 0.00287347…0.00832894,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,learning_rate,0.01-0.1,0.02–0.2 (log),"0.0276977 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.0275527…0.0276977",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,subsample,0.7-0.9,0.5–1.0 (lin),"0.758212 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.649261…0.794529",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),"0.527816 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.502435…0.527816",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,min_child_samples,20-100,5–200 (log),"43 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 43…51",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,reg_alpha,0-1.0,0.001–10 (log),"0.0936203 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.0302674…0.599838",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
+5,LightGBM,US.L4,exact,да,reg_lambda,0-5.0,0.001–30 (log),"0.00374932 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 0.00287347…0.00832894",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,число признаков,,,23,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,US.L4,exact,да,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h5.json)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6

@@ -56,3 +56,30 @@ EVIDENCE: rc 0; passed
 CHECK: `python3 -W ignore -m models_v2.gl3v.stat.final --check`
 EXPECT: rc 0
 EVIDENCE: «OK: FINAL_* совпадают с пересчётом», rc 0 (вне `PRES/` ничего не записано)
+
+# Раздел Р5-PRESFIX — подписи слайдов 7, 24, 25 и таблиц 2.1, 2.8 (28.11.2026)
+
+## F1 Слайд 25: у QLIKE-итогов оговорка «общие ключи семи рядов (n)»
+CHECK: `pytest -q tests/test_gl3v_pres_r5_labels.py`
+EXPECT: passed (мутант «оговорка снята» падает)
+EVIDENCE: 8 passed (pres_r5_labels); обе QLIKE-строки слайда 25 содержат «общих ключах семи рядов (n = 39236)»
+
+## F2 Слайд 7, «Гибрид h1»: подпись не противоречит n
+CHECK: `pytest -q tests/test_gl3v_pres_r5_labels.py`
+EXPECT: passed; «итог» объяснён как посчитанный на общих ключах семи рядов (n = 39236), а не на ключах FIX_h1
+EVIDENCE: passed; строка слайда 7: «D1 (цикл 2); ряд с ключами FIX_h1, но «итог» — на общих ключах семи рядов (n = 39236)»
+
+## F3 Слайд 24 и таблица 2.1: название эмитента, не тип акции
+CHECK: `pytest -q tests/test_gl3v_pres_r5_labels.py tests/test_gl3v_t2tab_r5_labels.py`
+EXPECT: passed; в колонках названий нет « ао», «-ао», «ап»; источник назван в подписи
+EVIDENCE: passed (14 passed вместе с F1, F2, F4); семь бумаг: Аэрофлот, РусГидро, Ростелеком, Мечел, ОГК-2, ФосАгро, ЛСР; источник — SOSTAV_17.md п. 4, сверка с tickers_list.csv без суффикса
+
+## F4 Таблица 2.8: подпись центрального значения по факту (равенство медиане проверяется кодом)
+CHECK: `pytest -q tests/test_gl3v_t2tab_r5_labels.py`
+EXPECT: passed; подпись «медиана выборов шагов 2018–2021, одна для шагов 2022–2026»; мутант «значение ≠ медиане» получает другую подпись
+EVIDENCE: passed; все 14 центральных значений LightGBM подтверждены пересчётом (0 «не совпало»). Центральное значение — НЕ медиана по всем годам: это hp шага 2022 = покомпонентная медиана (лог-шкала) выборов шагов 2018–2021 (`t3c5/fit.py:hp_ext`), копия на 2022–2026
+
+## F5 Пересборка и проверки
+CHECK: `pres.build --write`; `t2tab.build --write`; `cov.build --write`; три `--check`; `svod.build --check`; `pytest -q tests/test_gl3v_pres_*.py tests/test_gl3v_t2tab*.py tests/test_gl3v_cov_*.py`
+EXPECT: rc 0
+EVIDENCE: pres/t2tab/cov `--write` затем `--check` rc 0 у всех трёх; `svod.build --check` rc 0 («сверка ок»); pytest 218 passed

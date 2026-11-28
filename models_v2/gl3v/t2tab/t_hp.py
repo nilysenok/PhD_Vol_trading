@@ -1,6 +1,8 @@
 """Таблица 2.8 (docx 2.6): гиперпараметры бустингов по трём горизонтам — диапазоны первоначальные, диапазоны поиска и итоговые значения."""
 from __future__ import annotations
 
+import math
+
 from . import src, t_loss
 
 XGB_MAP = (("max_depth", "max_depth"), ("n_estimators", "n_estimators"), ("learning_rate", "learning_rate"),
@@ -42,7 +44,27 @@ def _lgb_actual(r: dict, key: str) -> str:
     v = by.get("2022", {}).get(key)
     dev = [by[y][key] for y in ("2018", "2019", "2020", "2021") if y in by and key in by[y]]
     rng = f"; по годам 2018–2021: {_fmt(min(dev))}…{_fmt(max(dev))}" if dev else ""
-    return (_fmt(v) + rng) if v is not None else "нет в метаданных"
+    return (_fmt(v) + center_label(v, dev, key) + rng) if v is not None else "нет в метаданных"
+
+
+LOG_KEYS = ("num_leaves", "min_child_samples", "learning_rate", "reg_alpha", "reg_lambda")  # как `t3/s4.py:med_hp`
+
+
+def med_hp(vals: list, key: str) -> float:
+    """Медиана выборов шагов (как `t3/s4.py:med_hp`): лог-шкала для LOG_KEYS (среднее двух средних в логарифме), целые — округление."""
+    lg = key in LOG_KEYS
+    xs = sorted(math.log(x) if lg else float(x) for x in vals)
+    n = len(xs)
+    m = xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+    m = math.exp(m) if lg else m
+    return float(round(m)) if key in ("num_leaves", "min_child_samples") else m
+
+
+def center_label(v, dev: list, key: str) -> str:
+    """Подпись центрального значения по факту: шаги 2022–2026 берут медиану выборов 2018–2021 (hp_ext median); равенство проверяется пересчётом."""
+    if dev and math.isclose(float(v), med_hp(dev, key), rel_tol=1e-9):
+        return " (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну)"
+    return " (значение шага 2022; не совпало с медианой выборов 2018–2021)" if dev else ""
 
 
 def _xgb_actual(r: dict, key: str) -> str:
