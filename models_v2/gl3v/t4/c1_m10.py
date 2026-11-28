@@ -1,4 +1,4 @@
-"""Цикл 1 гибрида: M10-вход 17 бумаг (только бары < 2022-01-01) — ворота П-1, шкала С, состояния ступеней X, W, U, D, G.
+"""Цикл 1 гибрида: M10-вход 17 бумаг (бары ≤ 2025-12-31, `END`; склад цикла 1 r2 построен до переноса границы и содержит даты ≤ 2021) —ворота П-1, шкала С, состояния ступеней X, W, U, D, G.
 
 Бары основной сессии 10:00…18:40 (`models_v2.daily`), r_1 = ln(close/open), r_k = ln(close_k/close_{k-1}) внутри дня. Сессия — рабочий по календарю день (пн–пт) с ≥ 42 барами; суббота и воскресенье (в т. ч. рабочие субботы) — не сессии.
 Таблица дня `day_table(t)` (всё — данные ≤ закрытия дня, PIT):
@@ -25,16 +25,17 @@ from models_v2.s18 import wa_filt as WF
 ROOT = Path(__file__).resolve().parents[3]
 BARS = ROOT / "data/iss_check/bars_10m_full"
 OUT = Path(os.environ.get("C1_DATA", ROOT / "data/regen/gl3v/T4")) / "C1_m10_tables.r2.parquet"  # r2: без выходных; прежний склад не трогается
-CUT = pd.Timestamp("2022-01-01")
+END = pd.Timestamp("2025-12-31")  # граница чтения баров (Ж-314 п. 5, толкование (41)): только для gl3v главы 3; бары 2026 не читаются
+CUT = END + pd.Timedelta(days=1)
 SLOTS, MIN_BARS, PROF_WIN, MIN_OBS, Q_EXT, N_PERM, SHIFT = 53, 42, 250, 20, 0.99, 1000, 252
 LAST = np.arange(47, 53)
 
 
 def load_main(t: str):
-    """Бары основной сессии бумаги (begin < 2022-01-01) -> (DataFrame, максимальный begin файла в чтении)."""
+    """Бары основной сессии бумаги (begin ≤ 2025-12-31) -> (DataFrame, максимальный begin файла в чтении)."""
     b = pd.read_parquet(BARS / f"{t}.parquet", filters=[("begin", "<", CUT)], columns=["begin", "open", "high", "low", "close"])
     if b["begin"].max() >= CUT:
-        raise data.ScopeError(f"{t}: бары >= 2022-01-01")
+        raise data.ScopeError(f"{t}: бары > {END.date()}")
     allb = b.sort_values("begin").reset_index(drop=True)
     return DL.main_session(allb).sort_values("begin").reset_index(drop=True), allb
 

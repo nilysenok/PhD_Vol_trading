@@ -31,7 +31,8 @@ def unit(h: int) -> dict:
 
 def n_registered(h: int) -> int:
     rows = [r for r in reestr.read() if r["kind"] == "reg"]
-    last = max(i for i, r in enumerate(rows) if r["id"].startswith(hreg.prefix(h)))
+    own = set(hreg.ids(h))  # по перечню 25 id, а не по префиксу: поздние регистрации `T4C2H1.*.full` (Р4-H1) день регистрации не двигают (класс № 178/215)
+    last = max(i for i, r in enumerate(rows) if r["id"] in own)
     return len({(r["id"], r.get("h")) for r in rows[: last + 1] if r["scope"] in reestr.COUNTED_SCOPES}) + reestr.n_prior()
 
 

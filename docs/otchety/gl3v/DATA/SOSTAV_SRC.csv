@@ -1,0 +1,31 @@
+id,описание,путь,число_тикеров,состав
+A01_docx_2.1,Таблица 2.1 в docx правки_5 (~/Downloads),/Users/nilysenok/Downloads/Диссертация_Лысенок_правки_5.docx,17,ALRS CHMF GAZP GMKN IRAO LKOH MGNT MOEX MTSS NLMK NVTK PLZL ROSN SBER SNGS TATN VTBR
+A02_blok_2.1,Список «табл. 2.1» по блоку Ж-314 п. 6.1,docs/zadaniya/2026-11-28_gl3_zavershenie_blok.md,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+A03_blok_sl24,Список «слайд 24» по блоку Ж-314 п. 6.2,docs/zadaniya/2026-11-28_gl3_zavershenie_blok.md,17,AFLT ALRS GAZP GMKN HYDR LKOH MGNT MOEX MTLR MTSS NVTK PHOR ROSN RTKM SBER TATN VTBR
+A04_zh309,Список Ж-309 (стр. 96),docs/zadaniya/2026-11-26_gl3_vosproizvedenie_blok.md,17,AFLT ALRS GAZP GMKN HYDR LKOH MGNT MOEX MTLR MTSS NVTK PHOR ROSN RTKM SBER TATN VTBR
+B05_pres_v5,"Скрипт презентации v5, список инструментов",moex_volatility/scripts/create_presentation_v5.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+B06_pres_v6,"Скрипт презентации v6, список инструментов",moex_volatility/scripts/create_presentation_v6.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+B07_pres_v8_sl6,"Скрипт презентации v8, слайд 6 (17 тикеров)",moex_volatility/scripts/create_presentation_v8.py,17,ALRS CHMF GAZP GMKN IRAO LKOH MGNT MOEX MTSS NLMK NVTK PLZL ROSN SBER SNGS TATN VTBR
+B08_pres_v8_excl,"Скрипт презентации v8, слайд 5 «исключены»",moex_volatility/scripts/create_presentation_v8.py,3,LSRG OGKB PHOR
+C09_code_build,Код 01_build_features.py STOCK_TICKERS,moex_volatility/results/final/code/01_build_features.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C10_cfg_features.yaml,Конфиг features.yaml (список «- XXXX»),moex_volatility/configs/features.yaml,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C10_cfg_training_config.yaml,Конфиг training_config.yaml (список «- XXXX»),moex_volatility/configs/training_config.yaml,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C11_gl3v_common,gl3v common/data.py TICKERS,models_v2/gl3v/common/data.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C12_s4_prov4,Старая линия SBER: s4/prov4.py PAPERS (+SBER отдельно),models_v2/s4/prov4.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C13_s10_MAIN17,Старая линия: s10/hp_paths.py MAIN17,models_v2/s10/hp_paths.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+C14_s19_POOL,"Старая линия: s19/dre2_src.py POOL (16, без SBER)",models_v2/s19/dre2_src.py,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D15_features_all,Исходные данные: features_all.parquet,moex_volatility/data/features/features_all.parquet,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D16_stock_features,Исходные данные: stock_features.parquet,moex_volatility/data/features/stock_features.parquet,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D17_prepared_train,Подготовленные: train.parquet,moex_volatility/data/prepared/train.parquet,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D18_prepared_test,Подготовленные: test.parquet,moex_volatility/data/prepared/test.parquet,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D19_prepared_wf,Подготовленные: walkforward_2020–2025 (2026 пропущен: ≥ 2026),moex_volatility/data/prepared/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+D20_bars10m,10-мин бары в проекте (имена файлов data/iss_hist/bars_10m),data/iss_hist/bars_10m/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+E21_pred_wf,Прогнозные ряды: predictions_walkforward/*.parquet (28 файлов),moex_volatility/results/final/data/predictions_walkforward/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+E22_pred_2019,Прогнозные ряды: predictions/test_2019/*.parquet (30 файлов),moex_volatility/data/predictions/test_2019/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+E23_pred_by_ticker,Каталоги predictions_by_ticker,moex_volatility/results/final/data/predictions_by_ticker/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+F24_hist_qlike_by_ticker,Исторические таблицы: final/tables/qlike_by_ticker_h*.csv,moex_volatility/results/final/tables/qlike_by_ticker_h1.csv,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+F25_hist_ticker_metrics,Исторические таблицы: results/metrics/ticker_metrics_h*.csv,moex_volatility/results/metrics/ticker_metrics_h1.csv,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+F26_hist_strategies,"Исторические таблицы стратегий (wf_A_results, baseline_by_ticker)",moex_volatility/results/final/strategies/walkforward/wf_A_results.csv,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+F27_hist_garch_v2b,Печатный ряд GJR: garch_10min_v2b/models/params.csv,moex_volatility/results/garch_10min_v2b/models/params.csv,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+G28_FIX_series,"Ряды из FIX_h1/h5/h22.json, поле series (59 файлов, найдено ticker-столбцов: 59)",docs/otchety/gl3v/FIX/,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR
+G29_iss_lead,Опережающий ряд data/iss_lead/raw (имена файлов),data/iss_lead/raw/,1,GAZP

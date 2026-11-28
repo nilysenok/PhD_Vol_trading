@@ -1,0 +1,55 @@
+"""NI_FIX.csv — не меньшая эффективность пар «точная — простая» из `FIX_h*.json` на dev (толкование (42), STAT_CARD §5). CLI: `--write` | `--check`.
+
+Только сохранённые ряды (КЛ каждой версии — её собственная, (37)); окно dev — строгий t⁺ ≤ 31.12.2021; бутстрап B = 2000, seed 2811.
+"""
+from __future__ import annotations
+
+import sys
+
+from . import boot, core
+from . import series as S
+from .csvio import run, to_text
+
+OUT = S.STAT / "NI_FIX.csv"
+# (h, модель, точная (id ряда, КЛ), простая (id ряда, КЛ)); пара объявлена в карточке до счёта
+PAIRS = [(1, "HAR-J", ("T1-FULL-FINAL", "KL1"), ("T1U.K6x0", "KL1")),
+         (5, "HAR-C (точная) против K6x0", ("T1-C3B-HARC-F", "KL1"), ("T1-U5-K6x0", "KL1")),
+         (5, "HAR-J FINAL (точная) против K6x0", ("T1-FULL-FINAL", "KL1"), ("T1-U5-K6x0", "KL1")),
+         (1, "XGBoost", ("T2-FULL", "KL2"), ("T2H.Kv", "KL1")),
+         (5, "XGBoost", ("T2-FULL.r2", "KL4"), ("T2U.Kv.r2", "KL1")),
+         (22, "XGBoost", ("T2-FULL", "KL0"), ("T2U.Kv", "KL0")),
+         (5, "LightGBM", ("T3-FULL", "KL4"), ("T3c5.U5", "KL1"))]
+NO_PAIR = [(22, "HAR-J", "точная ≡ простая: версия одна (T1-FULL-FINAL, КЛ0)"),
+           (5, "HAR-C", "точная ≡ простая (T1-C3B-HARC-F, КЛ1, 20 входов): пара совпадает с самой собой"),
+           (1, "LightGBM", "простой версии нет: в манифесте точная T3c5.F2f и прежняя точная T3-FULL"),
+           (22, "LightGBM", "версия одна (T3c3.F3)")]
+COLS = ["h", "model", "exact_id", "exact_kl", "exact_inputs", "simple_id", "simple_kl", "simple_inputs", "n_rows", "m17_exact", "m17_simple", "loss_pct",
+        "upper90_pct", "cond_a", "cond_b", "accepted", "B", "seed", "m17_dev_fix_exact", "m17_dev_fix_simple", "verdict"]
+
+
+def pair_row(h: int, model: str, e: tuple, s: tuple) -> dict:
+    ve, vs = S.find_version(h, *e), S.find_version(h, *s)
+    fe, fs = S.version_frames(ve, "dev"), S.version_frames(vs, "dev")
+    L = core.pair_losses(fs, fe, h, "dev")
+    core.require_years(L, "dev")
+    r = boot.ni_upper([], [], h, "dev", boot.B_NI, L=L)
+    verdict = "принята простая (а и б)" if r["accepted"] else "остаётся точная: " + ", ".join(
+        t for t, ok in (("(а) потеря > 0,5 %", r["cond_a"]), ("(б) верхняя граница > 1,0 %", r["cond_b"])) if not ok)
+    return {"h": h, "model": model, "exact_id": e[0], "exact_kl": e[1], "exact_inputs": ve.get("n_inputs"), "simple_id": s[0], "simple_kl": s[1],
+            "simple_inputs": vs.get("n_inputs"), "n_rows": len(L), "m17_exact": r["m17_exact"], "m17_simple": r["m17_simple"], "loss_pct": r["loss_pct"],
+            "upper90_pct": r["upper90_pct"], "cond_a": r["cond_a"], "cond_b": r["cond_b"], "accepted": r["accepted"], "B": r["B"], "seed": boot.SEED,
+            "m17_dev_fix_exact": ve["numbers"].get("m17_dev"), "m17_dev_fix_simple": vs["numbers"].get("m17_dev"), "verdict": verdict}
+
+
+def build() -> str:
+    rows = [pair_row(*p) for p in PAIRS]
+    rows += [{"h": h, "model": m, "verdict": "пары нет: " + why} for h, m, why in NO_PAIR]
+    return to_text(sorted(rows, key=lambda r: (r["model"].split()[0], r["h"])), COLS)
+
+
+def main(argv: list) -> int:
+    return run(argv, OUT, build, "ni_fix")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
