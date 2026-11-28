@@ -1,0 +1,87 @@
+"""Таблица 2.8 (docx 2.6): гиперпараметры бустингов по трём горизонтам — диапазоны первоначальные, диапазоны поиска и итоговые значения."""
+from __future__ import annotations
+
+from . import src
+
+XGB_MAP = (("max_depth", "max_depth"), ("n_estimators", "n_estimators"), ("learning_rate", "learning_rate"),
+           ("subsample", "subsample"), ("colsample_bytree", "colsample_bytree"), ("min_child_weight", "min_child_weight"),
+           ("reg_alpha", "reg_alpha"), ("reg_lambda", "reg_lambda"))
+LGB_MAP = (("max_depth / num_leaves", "num_leaves"), ("n_estimators", "n_estimators"), ("learning_rate", "learning_rate"),
+           ("subsample / bagging_fraction", "subsample"), ("colsample_bytree / feature_fraction", "colsample_bytree"),
+           ("min_child_weight / min_data_in_leaf", "min_child_samples"), ("reg_alpha (L1)", "reg_alpha"), ("reg_lambda (L2)", "reg_lambda"))
+XGB_ORIG_LABEL = {"max_depth": "max_depth / num_leaves", "n_estimators": "n_estimators", "learning_rate": "learning_rate",
+                  "subsample": "subsample / bagging_fraction", "colsample_bytree": "colsample_bytree / feature_fraction",
+                  "min_child_weight": "min_child_weight / min_data_in_leaf", "reg_alpha": "reg_alpha (L1)", "reg_lambda": "reg_lambda (L2)"}
+SPLIT_GLOSS = {"p1": "блок Y−1: обучение t⁺ ≤ 31.12.(Y−2), ранняя остановка на годе Y−1 (t⁺ ≤ 31.12.(Y−1)), без дообучения",
+               "p0": "как p1 + дообучение на t⁺ ≤ 31.12.(Y−1)", "diss": "год t < Y−1, ранняя остановка на годе Y−1"}
+
+
+def _fmt(x) -> str:
+    return f"{x:.6g}" if isinstance(x, float) else str(x)
+
+
+def _orig() -> dict:
+    return {lab.split(": ", 1)[1]: v for lab, v in src.ishodnye("Таблица 2.6")}
+
+
+def _search() -> tuple:
+    xr = {n: f"{lo}–{hi} ({kind})" for n, kind, lo, hi in src.literal(src.GL / "t2/spec.py", "RANGES")}
+    lr = {k: f"{v[0]}–{v[1]} ({v[2]})" for k, v in src.literal(src.GL / "t3/s4.py", "AXES")["S4a"].items()}
+    return xr, lr
+
+
+def _trees(r: dict) -> str:
+    t = r.get("trees") or {}
+    return f"среднее {_fmt(float(t['mean']))} (мин {t['min']}, макс {t['max']})" if t.get("mean") not in (None, "") else "нет данных"
+
+
+def _lgb_actual(r: dict, key: str) -> str:
+    by = r.get("hp_by_year", {})
+    if key == "n_estimators":
+        return _trees(r)
+    v = by.get("2022", {}).get(key)
+    dev = [by[y][key] for y in ("2018", "2019", "2020", "2021") if y in by and key in by[y]]
+    rng = f"; по годам 2018–2021: {_fmt(min(dev))}…{_fmt(max(dev))}" if dev else ""
+    return (_fmt(v) + rng) if v is not None else "нет в метаданных"
+
+
+def _xgb_actual(r: dict, key: str) -> str:
+    hp = r.get("hp", {})
+    if key == "n_estimators":
+        cap = hp.get("n_estimators")
+        return f"потолок {cap}; фактически деревьев {_trees(r)}" if cap else f"фактически деревьев {_trees(r)}"
+    return _fmt(hp[key]) if key in hp and hp[key] is not None else "нет в метаданных"
+
+
+def t28(hp: list) -> list:
+    o, (xr, lr) = _orig(), _search()
+    rows = []
+    for r in hp:
+        mp = XGB_MAP if r["model"] == "XGBoost" else LGB_MAP
+        for lab, key in mp:
+            ol = XGB_ORIG_LABEL[lab] if r["model"] == "XGBoost" else lab
+            rows.append({"h": r["h"], "model": r["model"], "series_id": r["series_id"], "role": r["role"],
+                         "recommended": "да" if r["recommended"] else "нет", "parameter": key,
+                         "original_range": o[ol][r["model"]], "search_range": (xr if r["model"] == "XGBoost" else lr).get(key, "—"),
+                         "actual": _xgb_actual(r, key) if r["model"] == "XGBoost" else _lgb_actual(r, key),
+                         "actual_source": r.get("hp_src") or r.get("meta") or "нет", "docx_number": "2.6"})
+        rows += _extra(r, o)
+    return rows
+
+
+def _extra(r: dict, o: dict) -> list:
+    sp = r.get("spec") or {}
+    base = {"h": r["h"], "model": r["model"], "series_id": r["series_id"], "role": r["role"],
+            "recommended": "да" if r["recommended"] else "нет", "search_range": "", "actual_source": r.get("meta") or "нет",
+            "docx_number": "2.6"}
+    obj = o["Целевая функция"][r["model"]]
+    metric = sp.get("metric") if r["model"] == "LightGBM" else None
+    items = [("число признаков", "", _fmt(r["n_inputs"]) if r["n_inputs"] is not None else "нет"),
+             ("калибровка (КЛ)", "нет", r["kl"] or "нет"),
+             ("целевая функция", obj, f"метрика обучения LightGBM: {metric}" if metric else "в json не задана: умолчание XGBoost (reg:squarederror)"),
+             ("метрика отбора", o["Метрика отбора"][r["model"]], "извлечь из метаданных рядов не удалось; см. карточки T2/T3"),
+             ("окна обучения и переобучение", "не указано",
+              SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — один год (переобучение раз в год)"),
+             ("происхождение значений параметров", "", r.get("hp_kind") or "нет"),
+             ("версия пакета", "",r.get("xgboost") or r.get("lightgbm") or "нет")]
+    return [{**base, "parameter": p, "original_range": a, "actual": b} for p, a, b in items]

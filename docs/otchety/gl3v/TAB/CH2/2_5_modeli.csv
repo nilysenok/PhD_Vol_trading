@@ -1,0 +1,25 @@
+h,model,series_id,role,recommended,features_orig,features_fact,reason,source
+1,HAR-J,T1-FULL-FINAL,exact,нет,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h1.json
+1,HAR-J,T1S.S1,simple,да,8,4,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h1.json
+1,XGBoost,T2-FULL,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h1.json
+1,LightGBM,T3c5.F2f,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h1.json
+5,HAR-J,T1-FULL-FINAL,exact,нет,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json
+5,HAR-J,T1-U5-K6x0,simple,да,8,20,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json
+5,HAR-C,T1-C3B-HARC-F,exact,да,,20,модели нет в первоначальном описании (новая конструкция),docs/otchety/gl3v/FIX/FIX_h5.json
+5,XGBoost,T2-FULL.r2,exact,нет,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h5.json
+5,XGBoost,T2U.Kv.r2,simple,да,234,8,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -13.73 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h5.json
+5,LightGBM,T3-FULL,exact,нет,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h5.json
+5,LightGBM,US.L4,simple,да,234,23,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -17.62 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h5.json
+22,HAR-J,T1-FULL-FINAL,exact,да,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h22.json
+22,XGBoost,T2-FULL,exact,нет,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h22.json
+22,XGBoost,T2U.Kv,simple,да,234,8,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -0.05 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h22.json
+22,LightGBM,T3c3.F3,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h22.json
+1,GJR-GARCH,M7-GJRZ,самостоятельная,нет,,,параметрическая модель без признаков,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+1,LSTM,M7-LSTM,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+1,GRU,M7-GRU,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+5,GJR-GARCH,M7-GJRZ,самостоятельная,нет,,,параметрическая модель без признаков,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+5,LSTM,M7-LSTM,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+5,GRU,M7-GRU,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+22,GJR-GARCH,M7-GJRZ,самостоятельная,нет,,,параметрическая модель без признаков,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+22,LSTM,M7-LSTM,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv
+22,GRU,M7-GRU,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv

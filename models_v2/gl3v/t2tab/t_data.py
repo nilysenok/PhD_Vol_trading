@@ -1,0 +1,83 @@
+"""Таблицы 2.1–2.4: выборка, индексы MOEX, глобальные активы, макро — первоначальные (docx) и фактические (код, config.json, SOSTAV_17)."""
+from __future__ import annotations
+
+import csv
+import re
+
+from . import src
+
+SRC_FACT = "расчёты: models_v2/gl3v/common/data.py TICKERS; признаки: moex_volatility/data/prepared/config.json"
+
+
+def _tickers() -> tuple:
+    return tuple(src.literal(src.GL / "common/data.py", "TICKERS"))
+
+
+def _sostav_notes() -> dict:
+    """SOSTAV_17.md: тикер -> (компания, сектор, примечание); для «нет в первоисточнике» сектор — из примечания (подтвердить)."""
+    out = {}
+    for ln in src.SOSTAV_MD.read_text().splitlines():
+        m = re.match(r"^\| \d+ \| ([A-Z]{4}) \| (.+?) \| (.+?) \| (.*?) \|$", ln)
+        if m:
+            out[m.group(1)] = (m.group(2), m.group(3), m.group(4))
+    return out
+
+
+def _names() -> dict:
+    with open(src.TICKER_NAMES, newline="", encoding="utf-8") as f:
+        return {r["ticker"]: r["name"] for r in csv.DictReader(f)}
+
+
+def t21() -> list:
+    docx = {lab.split(": ")[1]: v for lab, v in src.ishodnye("Таблица 2.1")}
+    notes, names = _sostav_notes(), _names()
+    calc = _tickers()
+    rows = []
+    for t in list(calc) + [x for x in docx if x not in calc]:
+        d = docx.get(t, {})
+        comp, sect, how = d.get("Компания", ""), d.get("Сектор", ""), "docx"
+        if t in calc and not d:
+            c0, s0, note = notes.get(t, ("", "", ""))
+            m = re.match(r"(?:сектор проекта: )?([^;]+); ?(.*)", note)
+            comp = names.get(t, "")
+            sect = m.group(1).strip() if m else ""
+            how = "название — moex_discovery tickers_list.csv; сектор — DATA/SOSTAV_17.md (примечание, подтвердить)"
+        rows.append({"ticker": t, "company_docx": d.get("Компания", ""), "sector_docx": d.get("Сектор", ""),
+                     "in_docx": "да" if d else "нет", "in_calc": "да" if t in calc else "нет",
+                     "company_fact": comp if t in calc else "", "sector_fact": sect if t in calc else "",
+                     "fact_source": how if t in calc else "в расчётах нет", "docx_number": "2.1"})
+    return rows
+
+
+def _assets_rows(table: str, fact_assets: list, per_asset: dict, col_desc: str, extra) -> list:
+    docx = {lab.split(": ")[1]: v for lab, v in src.ishodnye(table)}
+    rows = []
+    for a in list(docx) + [x for x in fact_assets if x not in docx]:
+        d = docx.get(a, {})
+        rows.append({"asset": a, "description_docx": d.get(col_desc, ""), "in_docx": "да" if d else "нет",
+                     "in_features": "да" if a in fact_assets else "нет", "features_fact": per_asset.get(a, 0), **extra(a, d)})
+    return rows
+
+
+def t22_t23_t24(cols: list) -> tuple:
+    g = src.groups(cols)
+    idx = {a: len([c for c in g["idx"] if c in (f"rv_{a}", f"close_{a}") or c.startswith(f"idx_{a}_")]) for a in g["idx_assets"]}
+    glb = {a: len([c for c in g["glob"] if c == a or c.startswith(f"yahoo_{a}_")]) for a in g["glob_assets"]}
+    mac = {a: len([c for c in g["macro"] if c == a or c.startswith(f"{a}_")]) for a in g["macro_assets"]}
+    o25 = {lab.split(": ")[1]: v for lab, v in src.ishodnye("Таблица 2.5")}
+    per = lambda k: o25[k]["Признаков на актив"]  # noqa: E731
+    t22 = _assets_rows("Таблица 2.2", g["idx_assets"], idx, "Описание",
+                       lambda a, d: {"features_orig": per("Секторальные индексы MOEX"), "docx_number": "2.2",
+                                     "feature_names": "rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"})
+    t23 = _assets_rows("Таблица 2.3", g["glob_assets"], glb, "Описание",
+                       lambda a, d: {"features_orig": per("Глобальные активы"), "docx_number": "2.3", "source_docx": "Yahoo Finance (docx 2.5)",
+                                     "lag_columns": "yahoo_A_lag1 в наборе" if f"yahoo_{a}_lag1" in cols else "нет",
+                                     "availability_check": "не выполнялась этим листом (сдвиг Д1 — отдельная проверка)"})
+    days = src.literal(src.GL / "common/data.py", "DAYS_SINCE")
+    t24 = _assets_rows("Таблица 2.4", g["macro_assets"], mac, "Описание",
+                       lambda a, d: {"features_orig": per("Макроэкономические индикаторы"), "docx_number": "2.4",
+                                     "source_docx": d.get("Источник", ""), "frequency_docx": d.get("Частота", ""),
+                                     "lag_columns": f"{a}_lag1, {a}_diff1, {a}_diff22" if f"{a}_diff22" in cols else "нет",
+                                     "days_since_upd_outside_234": "да" if f"{a}_days_since_upd" in days else "нет",
+                                     "publication_delay": "в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления"})
+    return t21(), t22, t23, t24

@@ -1,0 +1,105 @@
+"""Тест 2019: регистрация → расчёт → таблица. Порядок: `--register` (до счёта), `--rerun`, `--write`, `--check` (ничего не пишет)."""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import pandas as pd
+
+from ..common import reestr
+from . import bound, calc, render, spec
+
+NOTE = "тест 2019: срез шага Y=2019 ряда версии FIX; параметры из манифеста, подбора нет"
+
+
+def registered(path: Path) -> set:
+    return {(r["id"], r["h"]) for r in reestr.read(path) if r["kind"] == "reg"}
+
+
+def register(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> int:
+    """Регистрация пар (id, h) до счёта; уже зарегистрированные пропускаются. Возвращает число новых."""
+    if not spec.SPEC_MD.exists():
+        raise SystemExit("нет T2019_SPEC.md: спецификация пишется до регистрации")
+    have, n = registered(path), 0
+    for u in spec.all_units(fix_dir):
+        if (u["id"], str(u["h"])) not in have:
+            reestr.register(u["id"], spec.TEAM, spec.CYCLE, "dev", spec.code_sha(), spec.params_sha(fix_dir), NOTE, path=path, h=u["h"])
+            have.add((u["id"], str(u["h"])))
+            n += 1
+    return n
+
+
+def require_registered(units: list, path: Path) -> None:
+    have = registered(path)
+    miss = sorted({(u["id"], u["h"]) for u in units if (u["id"], str(u["h"])) not in have})
+    if miss:
+        raise SystemExit(f"не зарегистрировано до счёта: {miss[:3]}… ({len(miss)}); сначала --register")
+
+
+def compute(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> tuple:
+    """(строки CSV, кадры по единицам). Отказывает до расчёта, если пара не зарегистрирована."""
+    units = spec.all_units(fix_dir)
+    require_registered(units, path)
+    rows, frames = [], {}
+    for u in units:
+        r, fr = calc.unit_row(u)
+        rows.append(r)
+        frames[(u["id"], u["h"])] = fr
+    hist = calc.dissertation()
+    printed = {(m, h): calc.printed_row(m, h) for m in ("HAR-J", "XGBoost", "LightGBM", "LSTM", "GRU", "GJR-GARCH") for h in spec.HS}
+    return render.build_rows(rows, printed, hist), frames
+
+
+def read_rerun(doc: Path) -> list | None:
+    p = Path(doc) / "T2019_RERUN.csv"
+    if not p.exists():
+        return None
+    return [{"h": int(r["h"]), "n": int(r["n"]), "max_abs_diff": float(r["max_abs_diff"]), "bitwise": r["bitwise"] == "True"}
+            for r in csv.DictReader(open(p, encoding="utf-8"))]
+
+
+def rerun(doc: Path = spec.DOC) -> list:
+    out = [bound.rerun_harj(h) for h in spec.HS]
+    lines = ["h,n,max_abs_diff,bitwise"] + [f"{x['h']},{x['n']},{x['max_abs_diff']!r},{x['bitwise']}" for x in out]
+    (Path(doc) / "T2019_RERUN.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
+def series_2019(frames: list) -> pd.DataFrame:
+    base = None
+    for i, f in enumerate(frames):
+        d = f[pd.to_datetime(f["date"]).dt.year == spec.YEAR].sort_values(["date", "ticker"]).reset_index(drop=True)
+        base = d[["date", "ticker", "rv"]].copy() if base is None else base
+        if not (d[["date", "ticker"]].equals(base[["date", "ticker"]])):
+            raise ValueError("ключи зёрен 2019 не совпали")
+        base[f"f_s{i}"] = d["f"].to_numpy()
+    return base
+
+
+def outputs(path: Path, fix_dir: Path, doc: Path) -> tuple:
+    rows, frames = compute(path, fix_dir)
+    return render.to_csv(rows), render.to_md(rows, bound.boundary_table(), read_rerun(doc)), frames
+
+
+def write(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> None:
+    csv_text, md_text, frames = outputs(path, fix_dir, doc)  # всё посчитано до первой записи
+    Path(data_dir).mkdir(parents=True, exist_ok=True)
+    for (id_, h), fr in frames.items():
+        series_2019(fr).to_parquet(Path(data_dir) / f"{id_}_h{h}.parquet", index=False)
+    (Path(doc) / "T2019.csv").write_text(csv_text, encoding="utf-8")
+    (Path(doc) / "T2019.md").write_text(md_text, encoding="utf-8")
+
+
+def check(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> list:
+    """Замечания (пусто — всё сходится). Ничего не пишет."""
+    csv_text, md_text, frames = outputs(path, fix_dir, doc)
+    bad = [f"{n}: файл не совпал с пересборкой" for n, t in (("T2019.csv", csv_text), ("T2019.md", md_text))
+           if not (Path(doc) / n).exists() or (Path(doc) / n).read_text(encoding="utf-8") != t]
+    for (id_, h), fr in frames.items():
+        p = Path(data_dir) / f"{id_}_h{h}.parquet"
+        if not p.exists() or not pd.read_parquet(p).equals(series_2019(fr)):
+            bad.append(f"{p.name}: ряд не совпал")
+    rr = read_rerun(doc)
+    if rr is None or not (len(rr) == len(spec.HS) and all(x["bitwise"] for x in rr)):
+        bad.append("T2019_RERUN.csv: нет или повтор HAR-J FINAL не побитный")
+    return bad

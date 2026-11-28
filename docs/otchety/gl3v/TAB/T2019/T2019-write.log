@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/__main__.py", line 32, in <module>
+    sys.exit(main())
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/__main__.py", line 22, in main
+    run.write()
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/run.py", line 85, in write
+    csv_text, md_text, frames = outputs(path, fix_dir, doc)  # всё посчитано до первой записи
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/run.py", line 81, in outputs
+    return render.to_csv(rows), render.to_md(rows, bound.boundary_table(), read_rerun(doc)), frames
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/render.py", line 103, in to_md
+    + _numbers(rows) + _printed(rows) + "\n".join(b) + "\n" + "\n".join(rr) + "\n")
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/render.py", line 78, in _numbers
+    keys = list(dict.fromkeys((r["model"], r["version"]) for r in rows if r["n"] not in (None, "")))
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/models_v2/gl3v/t2019/render.py", line 78, in <genexpr>
+    keys = list(dict.fromkeys((r["model"], r["version"]) for r in rows if r["n"] not in (None, "")))
+KeyError: 'n'

@@ -1,0 +1,24 @@
+parameter,lstm_orig,gru_orig,lstm_fact,gru_fact,differs,source,docx_number
+hidden_size,64,64,64,64,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+num_layers,2,2,2,2,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+dropout,0.2,0.2,0.2,0.2,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+sequence_length,22 дня,22 дня,22,22,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+batch_size,32,32,32,32,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+learning_rate,0.001,0.001,0.001,0.001,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+epochs (max),100,100,50,50,да,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Early stopping patience,10,10,10,10,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+LR scheduler,ReduceLROnPlateau,-,"ReduceLROnPlateau(patience=5, factor=0.5), по val-MSE",нет,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Gradient clipping,max_norm = 1.0,-,max_norm = 1.0,нет,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Оптимизатор,Adam,Adam,Adam,Adam,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Функция потерь,MSE,MSE,MSE,MSE,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Число признаков,21,21,21,21,нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+Выходной слой,Linear(64 → 1),Linear(64 → 1),Linear(64 → 1),Linear(64 → 1),нет,"models_v2/gl3v/m7/nn.py, m7/spec.py",2.7
+число обучаемых параметров (расчёт по архитектуре),—,—,55617,41729,—,"m7/spec.py (FC, SEEDS); расчёт n_params",2.7
+зёрна,—,—,"42, 43, 44","42, 43, 44",—,"m7/spec.py (FC, SEEDS); расчёт n_params",2.7
+признаки (имена),21 (имена в docx не названы),21,"rv, rv_d0, rv_w0, rv_m0, bv, jump, rsv_pos, rsv_neg, rskew, rkurt, rv_morning, rv_midday, rv_evening, rv_IMOEX, rv_RVI, vix, sp500, brent, gold, key_rate_cbr, fed_rate","rv, rv_d0, rv_w0, rv_m0, bv, jump, rsv_pos, rsv_neg, rskew, rkurt, rv_morning, rv_midday, rv_evening, rv_IMOEX, rv_RVI, vix, sp500, brent, gold, key_rate_cbr, fed_rate",—,"m7/spec.py (FC, SEEDS); расчёт n_params",2.7
+число параметров по SLOZHNOST (h=1),—,—,55617,41729,сверка с расчётом,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7
+"время обучения шага, с (h=1)",—,—,10.526,10.503,—,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7
+число параметров по SLOZHNOST (h=5),—,—,55617,41729,сверка с расчётом,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7
+"время обучения шага, с (h=5)",—,—,7.763,7.405,—,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7
+число параметров по SLOZHNOST (h=22),—,—,55617,41729,сверка с расчётом,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7
+"время обучения шага, с (h=22)",—,—,7.209,6.518,—,docs/otchety/gl3v/STAT/SLOZHNOST.csv,2.7

@@ -1,0 +1,12 @@
+asset,description_docx,in_docx,in_features,features_fact,features_orig,docx_number,feature_names
+IMOEX,Основной индекс Московской биржи,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXOG,Отраслевой: нефть и газ,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXFN,Отраслевой: финансы,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXMM,Отраслевой: металлы и добыча,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXEU,Отраслевой: электроэнергетика,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXTL,Отраслевой: телекоммуникации,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXCN,Отраслевой: потребительский сектор,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+MOEXCH,Отраслевой: химия и нефтехимия,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+RGBI,Индекс государственных облигаций,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+RVI,Индекс волатильности российского рынка,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"
+CNYRUB_TOM,Курс юань/рубль,да,да,9,9,2.2,"rv_A, close_A, idx_A_rv_annualized_{lag1,ret1,ret5,ret22,ma5,ma22,vol22}"

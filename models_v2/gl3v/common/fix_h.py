@@ -5,7 +5,7 @@
 М17 и D1 dev/full, ссылки на независимые проверки. Манифест пишет только `--freeze` (дирижёр), не перезаписывается.
 Числа без строки в KAL (КЛ0) — из FIX_READY, источник в манифесте (`numbers_source`), сверка с пересчётом из рядов (`fix_h_num`).
 Отказ: нет таблицы или рекомендованной версии у команды; у рекомендованной нет рядов, чисел или проверки «воспроизведено» / «с замечаниями».
-`--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение."""
+`--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение. Переиздание Р4-FIX — `fix_h_r4`."""
 from __future__ import annotations
 
 import hashlib
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from ..m7z import frz
 from . import fix_h_num as N
+from . import fix_h_r4 as R4
 from . import fix_h_src as S
 from . import fix_h_ver as V
 
@@ -103,7 +104,7 @@ def team_plan(team: str, h: int, kal: dict, rows: list) -> dict:
 def plan(h: int, kal: dict | None = None, rows: list | None = None) -> dict:
     kal = S.read_kal() if kal is None else kal
     rows = V.read_rows() if rows is None else rows
-    return {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}}
+    return R4.apply(h, {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}})  # переиздание Р4-FIX: роли и новые версии из FIX_R4_SPEC.csv
 
 
 def blockers(pl: dict) -> list:

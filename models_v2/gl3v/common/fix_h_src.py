@@ -11,8 +11,8 @@ from ..m7 import spec
 ROOT = spec.ROOT
 DOCS = ROOT / "docs/otchety/gl3v"
 DATA = ROOT / "data/regen/gl3v"
-TEAMS = {"T1": ("HAR-J", ("t1", "t1c2", "t1c3", "t1c3b", "t1c4", "t1c5")), "T2": ("XGBoost", ("t2", "t2c3", "t2h")),
-         "T3": ("LightGBM", ("t3", "t3c3", "t3c4", "t3c5"))}
+TEAMS = {"T1": ("HAR-J", ("t1", "t1c2", "t1c3", "t1c3b", "t1c4", "t1c5", "t1s")), "T2": ("XGBoost", ("t2", "t2c3", "t2h")),
+         "T3": ("LightGBM", ("t3", "t3c3", "t3c4", "t3c5", "t3c6", "us"))}  # t1s, t3c6, us — коды новых версий T1S.S1, US.L4 (Р4-FIX)
 KAL_KEY = {"T1-FULL-FINAL": "t1_final", "T2-FULL": "t2", "T2-FULL.r2": "t2", "T3-FULL": "t3"}  # id FIX_READY -> ключ ряда в KAL_OSN; остальные совпадают
 
 

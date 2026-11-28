@@ -1,0 +1,9 @@
+asset,description_docx,in_docx,in_features,features_fact,features_orig,docx_number,source_docx,frequency_docx,lag_columns,days_since_upd_outside_234,publication_delay
+key_rate_cbr,Ключевая ставка Банка России,да,да,4,4,2.4,ЦБ РФ,Ежедневно,"key_rate_cbr_lag1, key_rate_cbr_diff1, key_rate_cbr_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+fed_rate,Целевая ставка ФРС США,да,да,4,4,2.4,FRED,Ежедневно,"fed_rate_lag1, fed_rate_diff1, fed_rate_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+cpi_ru,ИПЦ России,да,да,4,4,2.4,TradingEconomics,Месячно,"cpi_ru_lag1, cpi_ru_diff1, cpi_ru_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+cpi_us,ИПЦ США,да,да,4,4,2.4,TradingEconomics,Месячно,"cpi_us_lag1, cpi_us_diff1, cpi_us_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+unemp_us,Уровень безработицы (США),да,да,4,4,2.4,FRED,Месячно,"unemp_us_lag1, unemp_us_diff1, unemp_us_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+m2_ru,Денежная масса M2 (Россия),да,да,4,4,2.4,ЦБ РФ,Недельно,"m2_ru_lag1, m2_ru_diff1, m2_ru_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+pmi_ru,PMI производственного сектора (Россия),да,да,4,4,2.4,TradingEconomics,Месячно,"pmi_ru_lag1, pmi_ru_diff1, pmi_ru_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления
+si_fut,Фьючерс на курс доллар/рубль (SI),да,да,4,4,2.4,Мосбиржа,Ежедневно,"si_fut_lag1, si_fut_diff1, si_fut_diff22",да,в источниках листа не найдена; в наборе лаг 1 день и столбец дней с обновления

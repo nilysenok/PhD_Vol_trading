@@ -1,0 +1,235 @@
+n,feature,block,formula,source,in_boosters_full,in_lgb_U5_own23,in_xgb_simple_harj_d0,in_lstm_gru_21
+1,rv,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+2,rsv_pos,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+3,rsv_neg,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+4,rv_morning,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+5,rv_midday,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+6,rv_evening,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+7,volume,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+8,close,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+9,bv,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+10,jump,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,да,да
+11,rskew,Собственные признаки акции,"Σr³ / (RV^1,5 + 1e-10)","moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+12,rkurt,Собственные признаки акции,Σr⁴ / (RV² + 1e-10),"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,да
+13,rv_annualized,Собственные признаки акции,√RV · коэффициент годовой шкалы,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+14,bv_annualized,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+15,jump_annualized,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,да,нет
+16,rv_d,Собственные признаки акции,RV дня t−1 (shift лага),"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+17,rv_w,Собственные признаки акции,"среднее RV за 5 строк, кончая t−1","moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+18,rv_2w,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+19,rv_m,Собственные признаки акции,"среднее RV за 22 строки, кончая t−1","moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+20,rv_q,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,нет,нет
+21,jump_lag1,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,да,нет
+22,jump_lag5,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,да,нет
+23,jump_lag22,Собственные признаки акции,не воспроизведено листом,"moex_volatility/src/data/intraday_features.py, features.py",да,да,да,нет
+24,rv_MOEXMM,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+25,close_MOEXMM,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+26,idx_MOEXMM_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+27,idx_MOEXMM_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+28,idx_MOEXMM_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+29,idx_MOEXMM_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+30,idx_MOEXMM_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+31,idx_MOEXMM_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+32,idx_MOEXMM_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+33,rv_IMOEX,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,да
+34,close_IMOEX,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+35,idx_IMOEX_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+36,idx_IMOEX_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+37,idx_IMOEX_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+38,idx_IMOEX_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+39,idx_IMOEX_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+40,idx_IMOEX_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+41,idx_IMOEX_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+42,rv_MOEXTL,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+43,close_MOEXTL,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+44,idx_MOEXTL_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+45,idx_MOEXTL_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+46,idx_MOEXTL_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+47,idx_MOEXTL_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+48,idx_MOEXTL_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+49,idx_MOEXTL_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+50,idx_MOEXTL_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+51,rv_MOEXEU,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+52,close_MOEXEU,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+53,idx_MOEXEU_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+54,idx_MOEXEU_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+55,idx_MOEXEU_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+56,idx_MOEXEU_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+57,idx_MOEXEU_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+58,idx_MOEXEU_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+59,idx_MOEXEU_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+60,rv_CNYRUB_TOM,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+61,close_CNYRUB_TOM,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+62,idx_CNYRUB_TOM_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+63,idx_CNYRUB_TOM_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+64,idx_CNYRUB_TOM_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+65,idx_CNYRUB_TOM_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+66,idx_CNYRUB_TOM_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+67,idx_CNYRUB_TOM_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+68,idx_CNYRUB_TOM_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+69,rv_RVI,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,да
+70,close_RVI,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+71,idx_RVI_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+72,idx_RVI_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+73,idx_RVI_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+74,idx_RVI_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+75,idx_RVI_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+76,idx_RVI_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+77,idx_RVI_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+78,rv_MOEXCH,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+79,close_MOEXCH,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+80,idx_MOEXCH_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+81,idx_MOEXCH_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+82,idx_MOEXCH_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+83,idx_MOEXCH_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+84,idx_MOEXCH_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+85,idx_MOEXCH_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+86,idx_MOEXCH_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+87,rv_MOEXFN,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+88,close_MOEXFN,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+89,idx_MOEXFN_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+90,idx_MOEXFN_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+91,idx_MOEXFN_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+92,idx_MOEXFN_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+93,idx_MOEXFN_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+94,idx_MOEXFN_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+95,idx_MOEXFN_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+96,rv_MOEXCN,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+97,close_MOEXCN,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+98,idx_MOEXCN_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+99,idx_MOEXCN_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+100,idx_MOEXCN_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+101,idx_MOEXCN_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+102,idx_MOEXCN_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+103,idx_MOEXCN_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+104,idx_MOEXCN_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+105,rv_RGBI,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+106,close_RGBI,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+107,idx_RGBI_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+108,idx_RGBI_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+109,idx_RGBI_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+110,idx_RGBI_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+111,idx_RGBI_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+112,idx_RGBI_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+113,idx_RGBI_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+114,rv_MOEXOG,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+115,close_MOEXOG,Секторальные индексы MOEX,RV индекса (annualized) / цена закрытия индекса,moex_volatility/src/data/external_features.py,да,нет,нет,нет
+116,idx_MOEXOG_rv_annualized_lag1,Секторальные индексы MOEX,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+117,idx_MOEXOG_rv_annualized_ret1,Секторальные индексы MOEX,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+118,idx_MOEXOG_rv_annualized_ret5,Секторальные индексы MOEX,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+119,idx_MOEXOG_rv_annualized_ret22,Секторальные индексы MOEX,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+120,idx_MOEXOG_rv_annualized_ma5,Секторальные индексы MOEX,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+121,idx_MOEXOG_rv_annualized_ma22,Секторальные индексы MOEX,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+122,idx_MOEXOG_rv_annualized_vol22,Секторальные индексы MOEX,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+123,brent,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+124,vix,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+125,sp500,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+126,gold,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+127,dxy,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+128,eem,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+129,wti,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+130,tbill_3m,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+131,treasury_10y,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+132,treasury_5y,Глобальные активы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+133,yahoo_brent_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+134,yahoo_brent_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+135,yahoo_brent_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+136,yahoo_brent_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+137,yahoo_brent_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+138,yahoo_brent_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+139,yahoo_brent_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+140,yahoo_vix_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+141,yahoo_vix_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+142,yahoo_vix_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+143,yahoo_vix_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+144,yahoo_vix_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+145,yahoo_vix_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+146,yahoo_vix_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+147,yahoo_sp500_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+148,yahoo_sp500_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+149,yahoo_sp500_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+150,yahoo_sp500_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+151,yahoo_sp500_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+152,yahoo_sp500_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+153,yahoo_sp500_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+154,yahoo_gold_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+155,yahoo_gold_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+156,yahoo_gold_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+157,yahoo_gold_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+158,yahoo_gold_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+159,yahoo_gold_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+160,yahoo_gold_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+161,yahoo_dxy_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+162,yahoo_dxy_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+163,yahoo_dxy_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+164,yahoo_dxy_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+165,yahoo_dxy_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+166,yahoo_dxy_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+167,yahoo_dxy_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+168,yahoo_eem_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+169,yahoo_eem_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+170,yahoo_eem_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+171,yahoo_eem_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+172,yahoo_eem_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+173,yahoo_eem_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+174,yahoo_eem_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+175,yahoo_wti_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+176,yahoo_wti_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+177,yahoo_wti_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+178,yahoo_wti_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+179,yahoo_wti_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+180,yahoo_wti_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+181,yahoo_wti_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+182,yahoo_tbill_3m_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+183,yahoo_tbill_3m_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+184,yahoo_tbill_3m_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+185,yahoo_tbill_3m_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+186,yahoo_tbill_3m_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+187,yahoo_tbill_3m_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+188,yahoo_tbill_3m_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+189,yahoo_treasury_10y_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+190,yahoo_treasury_10y_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+191,yahoo_treasury_10y_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+192,yahoo_treasury_10y_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+193,yahoo_treasury_10y_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+194,yahoo_treasury_10y_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+195,yahoo_treasury_10y_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+196,yahoo_treasury_5y_lag1,Глобальные активы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+197,yahoo_treasury_5y_ret1,Глобальные активы,ln(X_t / X_{t−1}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+198,yahoo_treasury_5y_ret5,Глобальные активы,ln(X_t / X_{t−5}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+199,yahoo_treasury_5y_ret22,Глобальные активы,ln(X_t / X_{t−22}),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+200,yahoo_treasury_5y_ma5,Глобальные активы,среднее X за 5 дней (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+201,yahoo_treasury_5y_ma22,Глобальные активы,среднее X за 22 дня (min_periods=1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+202,yahoo_treasury_5y_vol22,Глобальные активы,СКО X за 22 дня (min_periods=5),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+203,cpi_ru,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+204,cpi_us,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+205,unemp_us,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+206,m2_ru,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+207,pmi_ru,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+208,key_rate_cbr,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+209,fed_rate,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,да
+210,si_fut,Макроэкономические индикаторы,значение ряда (сырой столбец),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+211,cpi_ru_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+212,cpi_ru_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+213,cpi_ru_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+214,cpi_us_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+215,cpi_us_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+216,cpi_us_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+217,unemp_us_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+218,unemp_us_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+219,unemp_us_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+220,m2_ru_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+221,m2_ru_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+222,m2_ru_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+223,pmi_ru_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+224,pmi_ru_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+225,pmi_ru_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+226,key_rate_cbr_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+227,key_rate_cbr_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+228,key_rate_cbr_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+229,fed_rate_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+230,fed_rate_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+231,fed_rate_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+232,si_fut_lag1,Макроэкономические индикаторы,X(t−1),moex_volatility/src/data/external_features.py,да,нет,нет,нет
+233,si_fut_diff1,Макроэкономические индикаторы,X_t − X_{t−1} (макро),moex_volatility/src/data/external_features.py (макро-разности),да,нет,нет,нет
+234,si_fut_diff22,Макроэкономические индикаторы,X_t − X_{t−22} (макро),moex_volatility/src/data/external_features.py,да,нет,нет,нет
