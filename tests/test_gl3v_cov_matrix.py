@@ -30,10 +30,49 @@ def test_docx_numbers_map_to_block_file_names(rows):
     assert rows["Таблица 3.9"][H[7]].endswith("TAB_ITOG_3.8.csv")  # RMSE/MAE
 
 
+def _ch2_status_of(key: str) -> str:
+    """Статус таблицы главы 2 прямо из строки `| 2.N | статус | … |` файла CH2_TABLES.md (независимо от кода cov)."""
+    import re
+    text = (src.ROOT / src.OT / "TAB" / "CH2" / "CH2_TABLES.md").read_text(encoding="utf-8")
+    m = re.search(rf"^\| {re.escape(key)} \| ([^|]+?) \|", text, re.M)
+    assert m, key
+    return m.group(1).strip()
+
+
+def _hybrid_cycle() -> str:
+    """Номер последнего цикла итогового гибрида — из частей `итоговый гибрид, цикл N` файла 2_10_gibrid.csv, а не из зашитого текста."""
+    import csv
+    import re
+    with (src.ROOT / src.OT / "TAB" / "CH2" / "2_10_gibrid.csv").open(encoding="utf-8", newline="") as f:
+        found = {m.group(1) for r in csv.DictReader(f) if (m := re.match(r"итоговый гибрид, цикл (\d+)", r["part"]))}
+    assert found, "в 2_10_gibrid.csv нет строк итогового гибрида"
+    return max(found, key=int)  # итог — последний цикл; ранние циклы в таблице — справочно
+
+
+def _check_table_2_10(row: dict) -> None:
+    """Смысл строки 2.10: статус «частично» (как в CH2_TABLES.md), ссылка на цикл гибрида из CSV; не «да» и не «готова»."""
+    cell = row[H[4]]
+    assert _ch2_status_of("2.10") == "частично"
+    assert cell.startswith("частично") and not cell.startswith("да"), cell
+    assert f"цикл {_hybrid_cycle()}" in cell, cell
+    assert row[H[8]] != "готова", row[H[8]]
+
+
 def test_chapter_two_from_ch2_files_and_statuses(rows):
     assert rows["Таблица 2.7"][H[7]].endswith("2_7_rv_stat.csv") and rows["Таблица 2.7"][H[8]] == "готова"
-    assert rows["Таблица 2.10"][H[4]].startswith("частично") and "после цикла 4" in rows["Таблица 2.10"][H[4]]
+    _check_table_2_10(rows["Таблица 2.10"])
     assert rows["Таблица 2.5"][H[7]].count("2_5_") == 2  # два файла
+
+
+def test_table_2_10_mutants_are_caught(rows):
+    """Мутанты: «да» / «готова» при неполной таблице; ссылка на чужой цикл; статус «готова» в тексте ячейки. Честная строка проходит."""
+    honest = dict(rows["Таблица 2.10"])
+    _check_table_2_10(honest)
+    cyc = _hybrid_cycle()
+    for mut in ({H[4]: "да"}, {H[8]: "готова"}, {H[4]: honest[H[4]].replace(f"цикл {cyc}", "цикл 99")},
+                {H[4]: "готова: " + honest[H[4]].split(": ", 1)[1]}):
+        with pytest.raises(AssertionError):
+            _check_table_2_10({**honest, **mut})
 
 
 def test_waiting_cells_are_shown_not_hidden(rows, tmp_path):
