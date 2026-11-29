@@ -5,6 +5,8 @@ from . import sostav
 from .slide import H1_OFF, Slide, final_row, reserve, vshort
 from .src import FINAL, Src, q4, tab_md
 
+RESERVE = FINAL.replace("FINAL_ZH5", "FINAL_ZH7")  # строка резерва HAR-C h5 (справочно)
+
 OWNER = ("«Не подгонять прогнозы под опубликованные цифры.» «Не объявлять весь проект завершённым только по факту "
          "окончания разрешённых циклов.» (решения владельца, блок Ж-314)")
 TO_CH4 = "Зависит от прежних прогнозных моделей: не пересчитывается этим листом, отметка «требует обновления главы 4»."
@@ -17,12 +19,14 @@ def slide3(src: Src) -> Slide:
     b1 = S.final("QLIKE гибрида", H1_OFF, 1, "QLIKE новой", q4, hybrid=True)
     d1 = S.final("Δ гибрида против HAR-J, %", H1_OFF, 1, "Δ, %", hybrid=True)
     p1 = S.final("p Холма", H1_OFF, 1, "p скорр.", hybrid=True)
-    b5 = S.final("QLIKE резерва", H1_OFF, 5, "QLIKE новой", q4, hybrid=True)
+    b5 = S.final("QLIKE гибрида", H1_OFF, 5, "QLIKE новой", q4, hybrid=True)  # h5 — гибрид C7 ANC (109); слово «резерва» здесь читалось как число резерва (DEF7, п. 3)
+    r5 = S.get("QLIKE резерва HAR-C h5 — справочно, не гибрид", RESERVE, "m17_base", q4, tag="reserve, full, h5", family="reserve", window="full", h="5")
     b22 = S.final("QLIKE резерва", H1_OFF, 22, "QLIKE новой", q4, hybrid=True)
     S.prop += [
         f"Задача «разработать гибридную модель и сравнить с HAR-J на трёх горизонтах» выполнена частично. На h1 гибрид построен (D1 над базой): "
         f"QLIKE {b1} против {a1} у исправленного HAR-J, Δ {d1} %, p Холма {p1} — улучшение статистически не подтверждено (66).",
-        f"На h5 гибрид — C7 ANC (ядро HAR-C + якорь ML), принят на dev: QLIKE {b5} на full, цель не достигнута; резерв HAR-C — справочно. На h22 — резерв = {reserve(src, 22)}, QLIKE {b22}. "
+        f"На h5 гибрид — C7 ANC (ядро HAR-C + якорь ML), принят на dev: QLIKE {b5} на full, цель не достигнута; "
+        f"резерв HAR-C (QLIKE {r5}) — справочно, не достижение гибрида. На h22 — резерв = {reserve(src, 22)}, QLIKE {b22}. "
         "Резерв — не достижение гибрида (47).",
         TO_CH4 + " Касается задач о стратегиях, портфелях, МСП, ΔCE и пороговом капитале.",
         OWNER,

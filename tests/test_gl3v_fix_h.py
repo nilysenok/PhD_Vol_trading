@@ -48,6 +48,18 @@ def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None) -> Path
         f = t / "data/regen/gl3v" / p
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(p.encode())
+    # Р5-FIXR7 (109): блок `hybrid` h5 обязателен — нужны три файла канала; parquet — копия действующего ряда (производный, 2017–2025), pkl — заглушки (sha)
+    h5 = Path("data/regen/gl3v/T4")
+    (t / h5).mkdir(parents=True, exist_ok=True)
+    shutil.copy(REAL / h5 / "T4C7H5.ANC.full_h5.parquet", t / h5 / "T4C7H5.ANC.full_h5.parquet")
+    for n in ("T4C7H5.full_h5_O.pkl", "T4C7H5.unit_h5_O.pkl"):
+        (t / h5 / n).write_bytes(n.encode())
+    # окно dev (`m17_extra.strict_keys`) в боевом коде строится по панели признаков (тяжёлые данные вне синтетического корня): в копии пары берутся из столбцов
+    # date, ticker, tp самого ряда канала — те же фильтры (rv > 0, год ≥ 2017, t⁺ ≤ 31.12.2021), числа гибрида в этом тесте проверяются независимым пересчётом ниже
+    mx = t / "models_v2/gl3v/common/m17_extra.py"
+    old = 'p = data.pairs(data.load("dev"), h)'
+    assert old in mx.read_text(encoding="utf-8")
+    mx.write_text(mx.read_text(encoding="utf-8").replace(old, 'p = pd.read_parquet(data.ROOT / "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet").rename(columns={"rv": "y"})', 1), encoding="utf-8")
     for rel, (old, new) in (mutate or {}).items():
         f = t / rel
         assert old in f.read_text(encoding="utf-8"), f"мутация {rel}: нет фрагмента"
@@ -72,7 +84,8 @@ MF = f"{D}/FIX/FIX_h5.json"
 
 def test_freeze_check_roundtrip(tmp_path):
     t = make_tree(tmp_path)
-    assert run(t, "--plan", "5")[0] == 0
+    rc, out = run(t, "--plan", "5")
+    assert rc == 0, out
     rc, out = run(t, "--freeze", "5", "HEAD")
     assert rc == 0 and (t / MF).exists(), out
     assert "заморозка h = 5: ряды и числа совпали" in run(t, "--check", "5")[1]
@@ -228,3 +241,58 @@ def test_mutant_fix_ready_number_without_series_check_is_caught(monkeypatch):
     assert any(x.startswith(fix_h.N.MISMATCH) and "d1_dev" in x for x in bad["problems"])  # честный: число не сходится с рядом — отказ
     mut = _t3_h1(monkeypatch, d1_shift=0.01, no_check=True)
     assert mut["problems"] == []  # мутант без сверки пропустил бы испорченное число
+
+
+# --- Р5-TESTYR7: блок `hybrid` (канал h5 = T4C7H5.ANC, толкование (109)) ---
+HYB = "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet"
+
+
+def _frozen(tmp_path):
+    t = make_tree(tmp_path)
+    rc, out = run(t, "--freeze", "5", "HEAD")
+    assert rc == 0, out
+    return t, __import__("json").loads((t / MF).read_text(encoding="utf-8"))
+
+
+def test_hybrid_block_numbers_equal_independent_recount(tmp_path):
+    """Числа блока гибрида в манифесте = пересчёт из ряда своей формулой (М17 dev / full гибрида и резерва B0); id и роль канала — ANC."""
+    import pandas as pd
+    from gl3v_fixt7_indep import m17_of
+
+    t, fz = _frozen(tmp_path)
+    b, d = fz["hybrid"], pd.read_parquet(t / HYB)
+    assert b["id"] == "T4C7H5.ANC" and b["role"] == "hybrid" and "hybrid" not in {v["role"] for v in fz["versions"]}
+    for w in ("dev", "full"):
+        assert b["numbers"][f"m17_{w}"] == pytest.approx(m17_of(d, "f", w), abs=1e-12), w
+        assert b["numbers"][f"m17_{w}_b0"] == pytest.approx(m17_of(d, "f_B0", w), abs=1e-12), w  # резерв B0 — справочно, отдельное число
+    assert b["numbers"]["m17_full"] != b["numbers"]["m17_full_b0"]  # мутант «канал указывает на резерв» дал бы равные числа
+
+
+def test_hybrid_series_substituted_is_red(tmp_path):
+    import pandas as pd
+    t, _ = _frozen(tmp_path)
+    d = pd.read_parquet(t / HYB)
+    d["f"] = d["f"] * 1.01  # читаемый ряд с другим прогнозом: sha и число расходятся
+    d.to_parquet(t / HYB, index=False)
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and "гибрид T4C7H5.ANC: ряд" in out
+
+
+def test_hybrid_number_changed_is_red(tmp_path):
+    """Число блока изменено при нетронутых рядах (мутант «число манифеста ≠ ряду») — красное с названием числа."""
+    import json
+    t, fz = _frozen(tmp_path)
+    fz["hybrid"]["numbers"]["m17_full"] += 0.01
+    (t / MF).write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and "m17_full" in out
+
+
+def test_manifest_without_hybrid_block_is_red_and_h1_has_none(tmp_path):
+    import json
+    t, fz = _frozen(tmp_path)
+    del fz["hybrid"]
+    (t / MF).write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and "нет блока hybrid" in out
+    assert fix_h.S7.block(1) is None and fix_h.S7.block(22) is None  # каналы h1, h22 манифест не меняет

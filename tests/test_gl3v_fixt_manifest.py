@@ -21,6 +21,10 @@ ARCH_SHA = {  # sha архивов `FIX/arhiv/`: архив не перезап�
     "FIX_h5_c16f76d8.json": "9f04be5fa4452d6bb2b7bda6db4fab19fec4d9fbaccabe15f22d353d8f2481e1",
     "FIX_h5_cb783044.json": "a0df83eed214c6d9bfcfd24e6dc01828aa298a47e1d8b414176f81e31d58ed4f",
     "FIX_h5_f9c22c68.json": "0cbdf4b286549711b9c4a220e349b5ff13f61e249ab437fb8d90393644f14a20",
+    # выпуск R6 (до канала гибрида R7), заархивирован при выпуске R7 (Р5-FIXR7): имя — commit действующего манифеста R7
+    "FIX_h1_e62e88e7.json": "47396bbd794ce3157e9596ef6ca8e973dc74ba6db1186cd46d103adfd5c1ab92",
+    "FIX_h5_e62e88e7.json": "8bb9930b3eb503a7c915f477143dc1d6ff813fd47fe5ec530bf3ff9ed8a39ae1",
+    "FIX_h22_e62e88e7.json": "1a8def546670c757eed09c37f4264ec529c8b49fe664f0b585b6b6842ccbda78",
 }
 ARCHIVES = sorted(p for p in FL.ARH.glob("FIX_h*_*.json"))
 
@@ -104,10 +108,40 @@ def test_every_version_has_decision_reference_and_honest_status(h):
     assert FL.decision_problems(vs(h), FL.prev(h)["versions"]) == []
 
 
+def new_items(docs: dict, prevs: dict) -> list:
+    """Новое в выпуске против прежнего (архив): версии, которых там нет, и блок `hybrid` (R7), которого там нет или с другим id: (вид, id, статус проверки)."""
+    out = []
+    for h, d in docs.items():
+        old = {FL.key(o) for o in prevs[h]["versions"]}
+        out += [("версия", v["series_id"], v["verify"]["required"]["status"]) for v in d["versions"] if FL.key(v) not in old]
+        hb = d.get("hybrid")
+        if hb and (prevs[h].get("hybrid") or {}).get("id") != hb["id"]:
+            out.append(("гибрид", hb["id"], hb["verify"]["status"]))
+    return out
+
+
+def pending_problems(items: list, verify_file_exists: bool) -> list:
+    """Новое ждёт проверки (106), пока нет отчёта проверяющего `VERIFY_R7.md`; потом статус обновляет координатор — тогда тест ничего не требует."""
+    return [] if verify_file_exists else [f"{k} {i}: статус «{s}»" for k, i, s in items if not s.startswith("ждёт проверки")]
+
+
 def test_new_versions_of_release_are_not_marked_reproduced():
-    """Версии, которых нет в прежнем выпуске (T1S4.*), ждут проверки; при отсутствии прежнего выпуска они находятся тестом."""
-    new = [v for h in (1, 5) for v in vs(h) if FL.key(v) not in {FL.key(o) for o in FL.prev(h)["versions"]}]
-    assert new and all(v["verify"]["required"]["status"].startswith("ждёт проверки") for v in new)
+    """Новое в выпуске (версии не из прежнего выпуска и блок `hybrid` h5, (109)) ждёт проверки (106), пока нет `VERIFY_R7.md`; ожидание — из манифеста и архива."""
+    docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
+    items = new_items(docs, prevs)
+    assert any(k == "гибрид" for k, _, _ in items)  # R7 нового в `versions` не вводит, но канал гибрида h5 — новый
+    assert pending_problems(items, (FL.ROOT / "docs/otchety/gl3v/VERIFY_R7.md").exists()) == []
+
+
+def test_mutation_new_item_marked_reproduced_is_caught():
+    """Мутанты: гибрид h5 помечен «воспроизведено» до проверки; новая версия (прежнего выпуска нет в архиве) — так же."""
+    docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
+    fake = {h: FL.mutate(d, lambda x: x["hybrid"]["verify"].update(status="воспроизведено") if x.get("hybrid") else None) for h, d in docs.items()}
+    assert pending_problems(new_items(fake, prevs), False)
+    no_prev = {h: dict(p, versions=[v for v in p["versions"] if v["series_id"] != docs[h]["versions"][0]["series_id"]]) for h, p in prevs.items()}
+    bad = FL.mutate(docs[1], lambda x: x["versions"][0]["verify"]["required"].update(status="воспроизведено"))
+    assert pending_problems(new_items({1: bad}, {1: no_prev[1]}), False)
+    assert pending_problems(new_items({1: bad}, {1: no_prev[1]}), True) == []  # отчёт проверяющего есть — статус вправе измениться
 
 
 def test_mutation_status_and_decision_reference_are_caught():

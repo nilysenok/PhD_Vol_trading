@@ -2,6 +2,11 @@
 
 Выигрыш на каждой бумаге или в каждом году не требуется: порог — 2/3 лет и бумаг. Режим — по состоянию на дату d, известному к d (цели закрыты), с порогом по датам ≤ d.
 Удаление бумаг и периодов не используется. `L` — таблица потерь пары (a — гибрид, b — эталон): date, ticker, rv, year, a, b.
+
+Определение режима У3 (не терцили В9 — это другое определение, блок В9 в `tab3/regimes.py`; воспроизведение — `FIX/DEF7_V9.md`, метки — `FIX/DEF7_U3_LABELS.csv`):
+даты ряда — отсортированные уникальные `date` строк L (дата прогноза d); `rv` строки — цель, то есть RV сессии d + h, поэтому «окно, последняя дата d − h» — это строки с датами i − h − 21 … i − h,
+а не RV самих сессий с этими датами. Состояние сессии i = среднее по этим 22 датам среднего по бумагам `rv`. Порог — медиана конечных состояний по датам ≤ i (расширяющееся окно, включая i),
+нужно ≥ 252 значений; режим 1 — состояние > порога, иначе 0; иначе −1 (даты без режима: 21 + h + 251, то есть 273 при h = 1). Δ режима — по строкам режима; М17 режима — среднее по бумагам среднего QLIKE бумаги в режиме.
 """
 from __future__ import annotations
 
@@ -29,6 +34,16 @@ def regime_labels(state: np.ndarray) -> np.ndarray:
     med = pd.Series(state).expanding(min_periods=BURN_IN).median().to_numpy()
     lab = np.where(state > med, 1, 0)
     return np.where(np.isfinite(med) & np.isfinite(state), lab, -1)
+
+
+def labels_table(L: pd.DataFrame, h: int) -> pd.DataFrame:
+    """Метки У3 по датам для воспроизведения (DEF7): date, rv_day (среднее по бумагам `rv` строк этой даты; `rv` строки даты j — цель, RV сессии j + h), state, med, regime.
+    state[i] = среднее rv_day по датам ряда с номерами i − h − 21 … i − h; med[i] — медиана state[0..i] (конечных; нужно ≥ BURN_IN значений); regime 1, если state[i] > med[i]."""
+    dates = np.sort(L["date"].unique())
+    r = L.groupby("date")["rv"].mean().reindex(dates).to_numpy()
+    st = state_series(r, h)
+    med = pd.Series(st).expanding(min_periods=BURN_IN).median().to_numpy()
+    return pd.DataFrame({"date": dates, "rv_day": r, "state": st, "med": med, "regime": regime_labels(st)})
 
 
 def _delta(T: pd.DataFrame) -> float:

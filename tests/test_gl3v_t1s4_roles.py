@@ -29,9 +29,14 @@ def test_every_harj_role_in_fix_has_jump_feature_h22():
     assert S.roles_without_jump({22: live(22)}) == []
 
 
+def _arh(h: int, commit: str) -> dict:
+    return json.loads((FIX / "arhiv" / f"FIX_h{h}_{commit[:8]}.json").read_text(encoding="utf-8"))
+
+
 def prev_manifest(h: int) -> dict:
-    """Прежний выпуск FIX (архив с именем коммита действующего манифеста): простая и рекомендованная HAR-J были HAR-RV."""
-    return json.loads((FIX / "arhiv" / f"FIX_h{h}_{live(h)['commit'][:8]}.json").read_text(encoding="utf-8"))
+    """Выпуск до R6 (простая и рекомендованная HAR-J были HAR-RV). Цепочка по архиву без зашитых id: файл архива назван коммитом выпуска,
+    который его заменил; действующий (R7) -> архив с его commit = R6 -> архив с commit R6 = выпуск до R6. R7 роли HAR-J не менял."""
+    return _arh(h, _arh(h, live(h)["commit"])["commit"])
 
 
 def test_previous_fix_h1_h5_violations_are_exactly_the_harrv_roles_and_live_has_none():
@@ -42,6 +47,7 @@ def test_previous_fix_h1_h5_violations_are_exactly_the_harrv_roles_and_live_has_
     bad = S.roles_without_jump(old)
     assert bad and {(h, sid) for h, sid, _ in bad} == held  # прежние роли HAR-J без скачков — ровно эти
     assert S.roles_without_jump({1: live(1), 5: live(5)}) == []
+    assert S.roles_without_jump({h: _arh(h, live(h)["commit"]) for h in (1, 5)}) == []  # R6, заменённый R7, тоже чисто
     now = {(h, v["series_id"]): v for h in (1, 5) for v in live(h)["versions"]}
     assert all(now[k]["r4"]["roles"] == [] for k in held)  # строки сохранены, роли сняты
 

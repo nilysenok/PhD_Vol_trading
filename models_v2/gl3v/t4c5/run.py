@@ -16,7 +16,7 @@ from pathlib import Path
 
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.t4c2 import chan as C2, hrun
-from models_v2.gl3v.t4c4 import chan as CH
+from models_v2.gl3v.t4c4 import fixarch as CH
 from models_v2.gl3v.t4c5 import ladder as LD, reg, run_full as RF, run_in as RI, run_unit as RU
 
 OUT = C2.ROOT / "data/regen/gl3v/T4"

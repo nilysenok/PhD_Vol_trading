@@ -74,9 +74,27 @@ def real_rows():
     return M.build(src.ROOT, C.build())
 
 
+def _own_last_ok(obj: str) -> bool:
+    """Последняя строка объекта в реестре — «воспроизведено» (свой разбор csv; sha не сверяется)."""
+    mine = _own_rows(src.ROOT / src.OT / "VERIFY_STATUS_ITOG.csv", obj)
+    return bool(mine) and mine[-1]["вердикт"].strip() == "воспроизведено"
+
+
+def _own_ready(obj: str, rel: str) -> bool:
+    """Объект готов: последняя строка «воспроизведено» и sha файла на диске = sha строки (R7: изменённые файлы ждут повторной проверки (106))."""
+    import hashlib
+    mine = _own_rows(src.ROOT / src.OT / "VERIFY_STATUS_ITOG.csv", obj)
+    p = src.ROOT / rel
+    return _own_last_ok(obj) and p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == mine[-1]["sha256"].strip()
+
+
 def test_real_counts_6_7_8(real_rows):
+    """Ожидание — из реестра и sha файлов на диске своим кодом; не (9, 9): после выпуска R7 изменённые файлы ждут повторной независимой проверки (106)."""
     c = M.counts(real_rows)
-    assert c["таблицы"] == (9, 9) and c["рисунки"] == (9, 9) and c["слайды"] == (0, 10)  # слайдов в VERIFY_STATUS_ITOG нет
+    rows = {r[M.HEAD[1]]: r for r in real_rows}
+    tabs = sum(_own_ready(f"Таблица {M.BLOCK_NO[k]}", rows[f"Таблица {k}"][M.HEAD[7]]) for k in M.TABLES[10:])
+    figs = sum(_own_ready(f"Рисунок {k}", rows[f"Рисунок {k}"][M.HEAD[7]]) for k in M.FIGS)
+    assert c["таблицы"] == (tabs, 9) and c["рисунки"] == (figs, 9) and c["слайды"] == (0, 10)  # слайдов в VERIFY_STATUS_ITOG нет
 
 
 def test_real_ready_rows_carry_sha_and_time_from_last_verdict(real_rows):
@@ -109,18 +127,24 @@ def test_own_parser_last_not_first_on_synthetic_and_first_mutant_caught(tmp_path
 def test_mutants_change_real_counts(monkeypatch):
     honest = M.counts(M.build(src.ROOT, C.build()))
     real = itog.last_rows(src.ROOT)
-    stale = {k: ({**v, "sha256": "0" * 64} if k == "Таблица 3.1" else v) for k, v in real.items()}
+    rows0 = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, C.build())}
+    ready = [k for k in M.TABLES[10:] if _own_ready(f"Таблица {M.BLOCK_NO[k]}", rows0[f"Таблица {k}"][M.HEAD[7]])]
+    assert ready  # честно готовая таблица нужна для мутации (свой разбор реестра и sha)
+    victim = f"Таблица {M.BLOCK_NO[ready[0]]}"
+    stale = {k: ({**v, "sha256": "0" * 64} if k == victim else v) for k, v in real.items()}  # копия реестра: sha строки ≠ файлу
     monkeypatch.setattr(itog, "last_rows", lambda root: stale)
     assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == (honest["таблицы"][0] - 1, 9)  # изменённый файл — не готов
     monkeypatch.setattr(itog, "sha_match", lambda *a: True)  # мутант «изменён после проверки засчитан»
-    assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == honest["таблицы"]  # возвращает «готов» — тест выше его ловит
+    allowed = M.counts(M.build(src.ROOT, C.build()))["таблицы"]
+    assert allowed[0] == honest["таблицы"][0]  # мутант вернул изменённый файл в «готов»: число выше честного (honest - 1)
     first: dict = {}
     for r in src.rows(src.ROOT, itog.FILE):
         first.setdefault(r["объект"], r)
     monkeypatch.undo()
     monkeypatch.setattr(itog, "last_rows", lambda root: first)  # мутант «первая строка вместо последней»
     got = M.counts(M.build(src.ROOT, C.build()))
-    assert got["таблицы"][0] < honest["таблицы"][0] and got["рисунки"][0] < honest["рисунки"][0]
+    multi = {o for o in first if len(_own_rows(src.ROOT / src.OT / "VERIFY_STATUS_ITOG.csv", o)) > 1}
+    assert multi and got != honest and got["таблицы"][0] <= honest["таблицы"][0] and got["рисунки"][0] <= honest["рисунки"][0]
 
 
 def test_itog_file_is_in_snapshot_and_change_is_refused():

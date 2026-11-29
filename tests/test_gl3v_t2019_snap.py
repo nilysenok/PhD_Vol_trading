@@ -9,9 +9,36 @@ import pytest
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.t2019 import run, spec
 
-LIVE_NEW = {("T2019.LGB.both", "5"), ("T2019.XGB.both", "5"), ("T2019.XGB.both", "22")}  # пар не было в реестре до переиздания FIX
-REF = {("T2019.LGB.exact", "5"): "0.3685", ("T2019.XGB.exact", "5"): "0.3644", ("T2019.XGB.exact", "22"): "0.4662"}  # прежние точные (T2019.csv до переиздания)
-NEW = {("T2019.LGB.both", "5"): "0.3961", ("T2019.XGB.both", "5"): "0.4194", ("T2019.XGB.both", "22"): "0.4659"}  # = прежние `.rec` тех же рядов
+def _vkey(h, v):
+    return (h, v["model"], v["series_id"], v["kl"])
+
+
+def _picked(d, h):
+    """Версии манифеста, попадающие в тест 2019 (роль exact или recommended), прямо из json: ключ -> exact | rec | both."""
+    got = {}
+    for v in d["versions"]:
+        if v["model"] in spec.CODE and (v["role"] == "exact" or v.get("recommended")):
+            e, r = got.get(_vkey(h, v), (False, False))
+            got[_vkey(h, v)] = (e or v["role"] == "exact", r or bool(v.get("recommended")))
+    return {k: "both" if e and r else ("exact" if e else "rec") for k, (e, r) in got.items()}
+
+
+def _live_old():
+    """Ожидания из манифестов, а не из закреплённых чисел: (живые версии, прежние версии c16f76d8)."""
+    live, old = {}, {}
+    for h in spec.HS:
+        live |= _picked(json.loads((spec.FIX_DIR / f"FIX_h{h}.json").read_text(encoding="utf-8")), h)
+        old |= _picked(json.loads((spec.FIX_DIR / "arhiv" / f"FIX_h{h}_c16f76d8.json").read_text(encoding="utf-8")), h)
+    return live, old
+
+
+def _csv(doc):
+    """Строки T2019.csv: ключ версии (h, модель, ряд, КЛ) -> строка; без гибрида и М7 (у них нет ряда манифеста)."""
+    out = {}
+    for r in csv.DictReader(open(doc / "T2019.csv", encoding="utf-8")):
+        if r["tag"] in ("both", "exact", "rec", "ref", "refr"):
+            out[(int(r["h"]), r["model"], r["series_id"], r["kl"])] = r
+    return out
 
 
 def _sha(p):
@@ -111,20 +138,29 @@ def test_snapshot_keeps_manifest_sha(old_state, old_fix):
 
 def test_new_roles_registered_before_compute_and_old_rows_kept_as_reference(old_state):
     reg, doc, dat = old_state
+    live, old = _live_old()  # ожидания — из манифестов (класс № 224 (г)), не зашитые id и числа
     before = _tree(doc, dat)
-    with pytest.raises(SystemExit, match="не зарегистрировано"):  # живой FIX: три новые пары без регистрации
+    with pytest.raises(SystemExit, match="не зарегистрировано"):  # живой FIX: новые пары без регистрации
         run.write(doc, dat, reg, spec.FIX_DIR)
     assert _tree(doc, dat) == before  # отказ до первой записи
+    old_rows = _csv(doc)
     have = run.registered(reg)
-    assert run.register(reg, spec.FIX_DIR) == 3
-    assert {p for p in run.registered(reg) if p not in have} == LIVE_NEW
+    n = run.register(reg, spec.FIX_DIR)
+    new_pairs = {p for p in run.registered(reg) if p not in have}
+    assert n == len(new_pairs) >= len(set(live) - set(old)) > 0  # каждая версия с новым рядом получила пару до счёта
     run.write(doc, dat, reg, spec.FIX_DIR)
-    rows = {(r["id"], r["h"]): r for r in csv.DictReader(open(doc / "T2019.csv", encoding="utf-8"))}
-    for k, v in NEW.items():
-        assert rows[k]["tag"] == "both" and rows[k]["qlike_pool"] == v, k
-    for k, v in REF.items():
-        assert rows[k]["tag"] == "ref" and rows[k]["qlike_pool"] == v and "справочно" in rows[k]["note"], k
-    assert {k for k, r in rows.items() if r["tag"] == "ref"} == set(REF)  # прежняя `.rec`, совпавшая рядом с `.both`, отдельной строки не даёт
+    rows = _csv(doc)
+    now = {k: r for k, r in rows.items() if r["tag"] in ("both", "exact", "rec")}
+    assert {k: r["tag"] for k, r in now.items()} == live  # строки текущих версий: ровно манифест, теги из ролей
+    for k, r in now.items():
+        if k in old_rows:  # тот же ряд, что в старом состоянии — то же число
+            assert r["qlike_pool"] == old_rows[k]["qlike_pool"], k
+        else:
+            assert 0 < float(r["qlike_pool"]) < 2 and r["n"] == "4284", k
+    ref = {k: r for k, r in rows.items() if r["tag"] in ("ref", "refr")}
+    assert set(ref) == set(old) - set(live)  # прежняя, совпавшая рядом с текущей, отдельной строки не даёт
+    for k, r in ref.items():
+        assert r["tag"] == ("ref" if old[k] == "exact" else "refr") and r["qlike_pool"] == old_rows[k]["qlike_pool"] and "справочно" in r["note"], k
     assert run.check(doc, dat, reg) == []
     md = (doc / "T2019.md").read_text(encoding="utf-8")
     assert "справочно: прежняя точная" in md and "T2019_FIX_SNAP.json" in md
@@ -134,14 +170,22 @@ def test_new_roles_series_equal_old_rec_bitwise(old_state):
     """Новая `.both` — тот же ряд, что прежняя `.rec` (манифест не менял ряды)."""
     import pandas as pd
     reg, doc, dat = old_state
+    old_rows = _csv(doc)
     run.register(reg, spec.FIX_DIR)
     run.write(doc, dat, reg, spec.FIX_DIR)
-    for new, old, h in (("LGB.both", "LGB.rec", 5), ("XGB.both", "XGB.rec", 5), ("XGB.both", "XGB.rec", 22)):
-        a, b = pd.read_parquet(dat / f"T2019.{new}_h{h}.parquet"), pd.read_parquet(dat / f"T2019.{old}_h{h}.parquet")
-        assert a.equals(b), (new, h)
+    now = _csv(doc)
+    same = [k for k in old_rows if k in now and old_rows[k]["id"] != now[k]["id"]]  # тот же ряд, другой id (переименование (105), `.rec` → `.both`)
+    for k in same:
+        a = pd.read_parquet(dat / f"{now[k]['id']}_h{k[0]}.parquet")
+        b = pd.read_parquet(dat / f"{old_rows[k]['id']}_h{k[0]}.parquet")
+        assert a.equals(b), k
+    assert same, "нет ни одной версии с тем же рядом и другим id: тест ничего не проверил"
 
 
 def test_ref_units_without_archive_empty_and_exactly_three_in_live():
     assert spec.ref_units(spec.FIX_DIR / "arhiv") == []  # в каталоге архива нет подкаталога arhiv
-    got = {(u["id"], str(u["h"])) for u in spec.ref_units()}
-    assert got == set(REF) and all(u["tag"] == "ref" and u["was"] == "exact" for u in spec.ref_units())
+    live, old = _live_old()
+    got = {(u["h"], u["model"], u["series_id"], u["kl"]): u for u in spec.ref_units()}
+    assert set(got) == set(old) - set(live) and got  # прежние версии, которых нет среди текущих — ровно по манифестам
+    assert all(u["tag"] == ("ref" if u["was"] == "exact" else "refr") and u["was"] == old[k] for k, u in got.items())
+    assert any(u["tag"] == "ref" for u in got.values())

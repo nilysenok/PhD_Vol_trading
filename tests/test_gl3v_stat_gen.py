@@ -85,7 +85,12 @@ def test_tekushchie_holm_m_and_status_rules():
         else:
             assert x["status"] == "нет ряда"
     assert all(x["note"].startswith("технический прогон") for x in r)
-    assert any("резерв = HAR-C" in x["hybrid"] for x in r) and any("резерв = LightGBM" in x["hybrid"] for x in r)  # (67): резерв h22 = LightGBM
+    import json
+    anc = json.loads((OUT.parents[0] / "FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]["id"].split(".")[-1]  # (109): канал h5 — из блока `hybrid` манифеста
+    h5 = [x for x in r if x["h"] == "5" and x["family"] == "main"]
+    assert h5 and all(anc in x["hybrid"] and "резерв" not in x["hybrid"].split("(")[0] for x in h5)  # h5 — канал ANC, не резерв HAR-C (мутант «канал указывает на резерв» даёт «резерв = HAR-C»)
+    assert not any("резерв = HAR-C" in x["hybrid"] for x in r if x["family"] == "main")
+    assert any("резерв = LightGBM" in x["hybrid"] for x in r)  # (67): резерв h22 = LightGBM
     assert not any("HAR-J FINAL" in x["hybrid"] for x in r)  # отменённый резерв
 
 

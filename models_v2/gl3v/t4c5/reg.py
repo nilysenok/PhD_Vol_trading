@@ -15,7 +15,7 @@ from pathlib import Path
 
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.t4c2 import chan as C2
-from models_v2.gl3v.t4c4 import chan as CH
+from models_v2.gl3v.t4c4 import fixarch as CH
 from models_v2.gl3v.t4c5 import ladder as LD
 
 PKG = Path(__file__).parent
@@ -50,7 +50,7 @@ def inputs_of(hs: tuple = LD.HS) -> list:
     files = [SVOD, CAL] + [card(h) for h in hs] + [CH.fix_path(h) for h in hs]
     for h in hs:
         files += CH.channel_files(h)
-    return sorted(set(files))
+    return sorted(set(files), key=CH.sort_key)
 
 
 def params_sha(hs: tuple = LD.HS) -> str:

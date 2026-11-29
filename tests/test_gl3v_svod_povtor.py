@@ -100,11 +100,15 @@ def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
 
 def test_real_svod_hybrid_reserve_and_h1_from_full_md():
     r = doc_rows(real_doc())
-    assert "резерв = HAR-C + КЛ1" in r[("Гибрид", 5)] and "резерв = LightGBM" in r[("Гибрид", 22)]  # (67): резерв h22 = F цикла 4 (LightGBM T3c3.F3, KL0)
+    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]  # (109): канал h5 — из блока `hybrid` манифеста
+    anc = hb["id"].split(".")[-1]
+    assert f"C7 {anc}" in r[("Гибрид", 5)] and "резерв HAR-C — справочно" in r[("Гибрид", 5)] and "резерв = HAR-C" not in r[("Гибрид", 5)]  # h5 — канал, HAR-C — справочная строка
+    assert f"{hb['numbers']['m17_full']:.4f}".replace(".", ",") in r[("Гибрид", 5)]  # число канала — из манифеста (пересчёт из ряда), не вписано
+    assert "резерв = LightGBM" in r[("Гибрид", 22)]  # (67): резерв h22 = F цикла 4 (LightGBM T3c3.F3, KL0)
     assert "HAR-J FINAL" not in r[("Гибрид", 22)] and "T3c3.F3" in r[("Гибрид", 22)]  # отменённый резерв (HAR-J) не показан
     assert "C2H1_FULL.md" in r[("Гибрид", 1)] and "шкалы О" in r[("Гибрид", 1)] and "full не посчитан" not in r[("Гибрид", 1)]
     t = real_doc()
-    assert s_cell(t, "Гибрид", 5) == "— (резерв)" and s_cell(t, "Гибрид", 22) == "— (резерв)" and s_cell(t, "Гибрид", 1) == "—"
+    assert s_cell(t, "Гибрид", 5) == "—" and s_cell(t, "Гибрид", 22) == "— (резерв)" and s_cell(t, "Гибрид", 1) == "—"  # h5 — канал (S не определена), резерв — только h22
 
 
 def test_s_table_known_answers_and_general_table_unchanged():
@@ -112,7 +116,16 @@ def test_s_table_known_answers_and_general_table_unchanged():
     for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5)):  # S — по рекомендованным версиям действующего FIX (68), не вписано руками
         v = fix_rec(m, h)
         assert s_cell(t, m, h) == f"{100 * (goal(m, h) - v['m17_full_cal']) / goal(m, h):.1f}".replace(".", ","), (m, h)
-    assert s_cell(t, "HAR-J", 1) != "22,0" and s_cell(t, "LightGBM", 5) != "19,1"  # прежние значения по отменённым рекомендованным (68)
+    changed = 0  # мутант «S по прежним рекомендованным (68)»: по архиву c16f76d8 те версии, чей ряд сменился, дают другое S
+    for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5), ("XGBoost", 22), ("HAR-J", 5)):
+        old = [v for v in json.loads((ROOT / f"docs/otchety/gl3v/FIX/arhiv/FIX_h{h}_c16f76d8.json").read_text(encoding="utf-8"))["versions"]
+               if v["model"] == m and v["recommended"] and v["series_id"] != "T1-C3B-HARC-F"]
+        new = fix_rec(m, h)
+        fmt = lambda v: f"{100 * (goal(m, h) - v['m17_full_cal']) / goal(m, h):.1f}".replace(".", ",")  # noqa: E731
+        if len(old) == 1 and old[0]["series_id"] != new["series_id"] and fmt(old[0]) != fmt(new):  # ряд сменился и округлённое S различается
+            changed += 1
+            assert s_cell(t, m, h) == fmt(new) != fmt(old[0]), (m, h)
+    assert changed >= 1
     assert len(render.HEAD_GENERAL) == 12 and render.HEAD_GENERAL[-1] == "Статус завершения"  # старые тесты читают столбцы по индексам
     assert doc_rows(t)[("HAR-J", 1)].rstrip().rsplit(" | ", 1)[-1].startswith("зафиксирован")
 

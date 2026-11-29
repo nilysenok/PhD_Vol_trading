@@ -3,12 +3,12 @@
 Генерируется; руками не править. Рисунки и таблицы строятся из одних рядов: снимок `TAB/TAB3_SNAPSHOT.json`; числа CSV рисунка равны ячейкам `TAB_ITOG_*` (проверяется `--check` и тестами). Три панели PNG: первоначальная (числа скриптов диссертации, `DISS/ISHODNYE.csv`), воспроизведённая (сохранённые прогнозы), итоговая (снимок TAB3). Рисунки 3.4–3.6 — плоские столбцы вместо 3D оригинала (читаемость трёх панелей; числа те же). Гибрид h5 — C7 ANC (109), принят на dev; h22 подписан по (47): резерв, не гибрид. 3.7–3.9 — та же версия гибрида, что в табл. 3.6 (проверка `tie`).
 
 Входы (sha256 байтов):
-- `docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json` `07bc6c47230b`
+- `docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json` `2a6ccf98765f`
 - `docs/otchety/gl3v/DISS/ISHODNYE.csv` `234bfa91a828`
 - `docs/otchety/gl3v/M17/M17_YEAR.csv` `4375624b7780`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.1.csv` `d00a05446515`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.2.csv` `2c3a749d2bbb`
-- `docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv` `33bf53778b7b`
+- `docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv` `7cbb4373679b`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv` `0f754fcadf9a`
 
 | № | Подпись | Период | Модели | Агрегация | Версия гибрида | CSV | Рисунок | Старый скрипт |

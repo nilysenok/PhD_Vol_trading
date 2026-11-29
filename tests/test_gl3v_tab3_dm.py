@@ -50,10 +50,28 @@ def _f(v):
     return "не определён" if v == "" else f"{float(v):.4g}".replace(".", ",")
 
 
-def test_h1_hybrid_computed_h5_h22_are_reserve_in_real_table():
+def reserve_channel_problems(rows: list, computed_hs: tuple) -> list:
+    """h из `computed_hs` — гибрид посчитан (статус без «резерв»); остальные h — строка резерва (47). Список нарушений."""
+    bad = []
+    for r in rows:
+        h = int(r["строка"].split(":")[0][2:])
+        res = r["статус"].startswith("резерв = ") and r["статус"].endswith("гипотеза: недостаточно данных")
+        if (h in computed_hs) == (res or "резерв" in r["статус"]):
+            bad.append((r["строка"], r["статус"]))
+    return bad
+
+
+def test_h1_h5_hybrid_computed_h22_is_reserve_in_real_table():
+    """(109): h5 — канал ANC (посчитан); канал берётся из блока `hybrid` манифеста FIX h5, h22 манифест гибрида не несёт — резерв."""
+    import json
+    assert "hybrid" in json.loads((spec.DOCS / "FIX/FIX_h5.json").read_text(encoding="utf-8")) and "hybrid" not in json.loads((spec.DOCS / "FIX/FIX_h22.json").read_text(encoding="utf-8"))
     rows = [r for r in csv.DictReader(open(spec.TAB / "TAB_ITOG_3.7.csv", encoding="utf-8")) if r["источник"].startswith("STAT/FINAL")]
-    assert all("резерв" not in r["статус"] for r in rows if r["строка"].startswith("h=1:"))
-    assert all(r["статус"].startswith("резерв = ") and r["статус"].endswith("гипотеза: недостаточно данных") for r in rows if not r["строка"].startswith("h=1:"))
+    assert {r["строка"].split(":")[0] for r in rows} == {"h=1", "h=5", "h=22"}
+    assert reserve_channel_problems(rows, (1, 5)) == []
+    mut = [dict(r, статус="резерв = HAR-C, гипотеза: недостаточно данных") if r["строка"].startswith("h=5:") else r for r in rows]  # мутант: канал h5 указывает на резерв
+    assert reserve_channel_problems(mut, (1, 5))
+    old = [dict(r) for r in rows]
+    assert reserve_channel_problems(old, (1,))  # прежнее ожидание (h5 — резерв) на новой таблице красное: тест различает выпуски
 
 
 def test_mutation_dm_from_old_file_is_caught(monkeypatch):

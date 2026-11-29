@@ -193,12 +193,24 @@ def check(h: int, out: Path = OUT) -> int:
     return frz.report(red + hr, warn + hw, f"заморозка h = {h}: ряды и числа совпали")
 
 
+def check_cli(h: int, out: Path = OUT) -> int:
+    """`--check`: ряд, который не читается (ArrowInvalid, OSError, …), — красное сообщение с именами изменённых рядов, а не трассировка (DEF7, п. 1)."""
+    try:
+        return check(h, out)
+    except Exception as e:  # noqa: BLE001
+        fz = frz.load(Path(out) / f"FIX_h{h}.json") or {}
+        rows = [(f"{v['team']} {v['role']} {v['series_id']}+{v['kl']}", v["series"]) for v in fz.get("versions", [])]
+        rows += [(f"гибрид {b['id']}", b["series"]) for b in [fz.get("hybrid")] if b]
+        red = [f"{tag}: ряд {f} изменён или отсутствует" for tag, ser in rows for f, s in ser.items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
+        return frz.report(red + [f"проверка не завершена: ряд не читается ({type(e).__name__}: {str(e)[:100]})"], [], "")
+
+
 def _ne(a, b) -> bool:
     return (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-12)
 
 
 def main(argv: list) -> int:
-    run = {("--plan", 2): lambda: print_plan(plan(int(argv[1]))) or 0, ("--freeze", 3): lambda: freeze(int(argv[1]), argv[2]), ("--check", 2): lambda: check(int(argv[1]))}
+    run = {("--plan", 2): lambda: print_plan(plan(int(argv[1]))) or 0, ("--freeze", 3): lambda: freeze(int(argv[1]), argv[2]), ("--check", 2): lambda: check_cli(int(argv[1]))}
     if argv and (argv[0], len(argv)) in run:
         return run[(argv[0], len(argv))]()
     print(__doc__)

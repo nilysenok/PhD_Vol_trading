@@ -16,6 +16,8 @@ HARRV = {"T1S.S1", "T1S2.R1", "T1U.K6x0", "T1-U5-K6x0"}
 HARRV_NOTE = "; HAR-RV без компоненты скачков — контроль, не замена HAR-J (101)"
 HYB_NOTE = "гибрид h1: D1 над B0 = L, обучение t⁺ ≤ 2018-12-31, подбора на 2019 нет; D1 выбрана на dev 2018–2021, включающем 2019 (58)"
 RES_NOTE = "резерв = {m} (47), (63): побитная копия ряда {i}, расчёта нет; в достижение целей не входит"
+RES_NOTE_H5 = ("гибрид h5 — C7 ANC (109): на тесте 2019 не считался (ряд C7 ANC — скользящая валидация 2017–2025, не обучение ≤ 2018; (46)); "
+               "строка — справочно резерв = {m} (47): побитная копия ряда {i}, расчёта нет; в достижение целей не входит")
 HEAD = ("# Тест 2019: шесть моделей × три горизонта, исторические числа рядом (лист Р4-T2019)\n\n"
         "> **Тест 2019 — не вне выборки отбора** (толкование (58)): версии моделей выбирались на dev 2017–2021, а он включает 2019. "
         "Здесь параметры не подбирались: версии заданы манифестами `FIX/FIX_h*.json` (снимок на момент записи — `T2019_FIX_SNAP.json`, `--check` читает его), "
@@ -32,7 +34,7 @@ def build_rows(units_rows: list, printed: dict, hist: dict) -> list:
     for r in units_rows:
         d = hist.get((r["model"], r["h"]))
         p = printed.get((r["model"], r["h"]))
-        note = {"ref": REF_NOTE, "refr": REFR_NOTE, "hyb": HYB_NOTE, "res": RES_NOTE.format(m=r["series_id"].removeprefix("резерв = "), i=r.get("res_id", ""))}.get(r["tag"], "")
+        note = {"ref": REF_NOTE, "refr": REFR_NOTE, "hyb": HYB_NOTE, "res": (RES_NOTE_H5 if r["h"] == 5 else RES_NOTE).format(m=r["series_id"].removeprefix("резерв = "), i=r.get("res_id", ""))}.get(r["tag"], "")
         note += HARRV_NOTE if r["tag"].startswith("ref") and r["series_id"] in HARRV else ""
         out.append({"model": r["model"], "version": r["series_id"] if r["tag"] == "res" else VERSION[r["tag"]], "tag": r["tag"], "h": r["h"], "id": r["id"], "kl": r["kl"], "series_id": r["series_id"],
                     "n_inputs": r["n_inputs"], "seeds": r["seeds"], "n": r["n"], "n_tickers": r["n_tickers"],
@@ -90,7 +92,7 @@ def _display(rows: list) -> list:
         if tags == {"later"}:
             out.append((m, "будет после цикла 4", ("later",)))
         elif tags <= {"hyb", "res"}:
-            out.append((m, "h1 — D1 над B0 = L; h5, h22 — резерв (47)", ("hyb", "res")))
+            out.append((m, "h1 — D1 над B0 = L; h5 — C7 ANC на тесте 2019 не считался, справочно резерв (47); h22 — резерв (47)", ("hyb", "res")))
         elif tags == {"m7"}:
             out.append((m, VERSION["m7"], ("m7",)))
         elif tags == {"both"}:

@@ -23,6 +23,22 @@ def strip_original(text: str) -> str:
     return "\n".join(out)
 
 
+BARE_H = re.compile(r"\s*h\s?(5|22)\s*")
+STATUS = re.compile(r"—\s*(?:не\s+)?подтвержд")  # перечень статусов «h5 — не подтверждена»: это не подпись гибрида
+
+
+def mention_segments(ln: str) -> list[str]:
+    """Подписи упоминаний h5/h22 в строке: отрезки, на которые строка делится по ячейкам таблицы («|») и по «;» и где есть упоминание горизонта.
+    Пропускаются ячейка со ссылкой на источник (`…`) и отрезок статуса «h5 — не подтверждена». Ячейка из одного «h22» (столбец горизонта) подписи не несёт:
+    её подпись — вся строка таблицы (подпись стоит в ячейке статуса); строка своего горизонта, поэтому соседние горизонты не мешают."""
+    out = []
+    for c in (c for c in ln.split("|") if "`" not in c):
+        if BARE_H.fullmatch(c):
+            out.append(ln)
+        out += [s for s in c.split(";") if LATE_H.search(s) and not BARE_H.fullmatch(s) and not STATUS.search(s)]
+    return out
+
+
 def check_text(text: str) -> list[str]:
     """Нарушения правил подписи в тексте слайда (пусто — чисто)."""
     bad = []
@@ -31,9 +47,11 @@ def check_text(text: str) -> list[str]:
         if BARE_H1.search(ln) and "подтвержд" in low and "не подтвержд" not in low and "недостаточно" not in low:
             bad.append(f"{i}: H1 подана как подтверждённая (66): {ln[:90]}")
         if "гибрид" in low and LATE_H.search(ln):
-            only5 = not re.search(r"\bh\s?22\b|H = 22", ln)  # h5 с выпуска FIX R7: гибрид — C7 ANC (109); подпись «C7 ANC» вместо «резерв»
-            if "резерв" not in low and not (only5 and "c7 anc" in low):
-                bad.append(f"{i}: гибрид h5/h22 без слова «резерв» (47): {ln[:90]}")
+            for seg in mention_segments(ln):  # каждое упоминание горизонта — со своей подписью, а не одна на строку (R7, дефект 2: VERIFY_R7)
+                sl = seg.lower()
+                has22 = re.search(r"\bh\s?22\b|H = 22", seg)  # h5 с выпуска FIX R7: гибрид — C7 ANC (109); подпись «C7 ANC» вместо «резерв»
+                if "резерв" not in sl and not (not has22 and "c7 anc" in sl):
+                    bad.append(f"{i}: гибрид {'h22' if has22 else 'h5'} без слова «резерв» в своей подписи (47): {seg.strip()[:90]}")
             if ACHIEVE.search(low):
                 bad.append(f"{i}: резерв подан как достижение гибрида (47): {ln[:90]}")
         if re.search(r"заверш[её]н", low) and "не объявл" not in low and "не заверш" not in low:

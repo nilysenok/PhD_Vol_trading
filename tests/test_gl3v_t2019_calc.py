@@ -107,7 +107,8 @@ def test_resolve_full_prefers_full_sibling_and_manifest_check_catches_dev_file(t
     full.write_bytes(b"")
     assert calc.resolve_full(dev) == full and calc.resolve_full(full) == full
     v = next(x for x in spec.fix_versions(22) if x["model"] == "LightGBM")
-    dev_manifest = dict(v, series=[p.replace(".full.", ".") for p in v["series"]])
+    # манифест выпуска может нести `files_by_window` (окна full заданы явно) — тогда `series` не читается и мутант не виден: окна убираются, остаются только файлы dev
+    dev_manifest = {k: x for k, x in v.items() if k != "files_by_window"} | {"series": sorted({p.replace(".full.", ".") for p in v["series"]})}
     assert calc.check_manifest(dev_manifest) == pytest.approx(v["m17_full"], abs=calc.TOL_FIX)  # через брата full
     monkeypatch.setattr(calc, "resolve_full", lambda p: p)  # мутант: файл dev принят за full (21 097 строк, М17 dev 0,5265)
     with pytest.raises(ValueError, match="манифест"):

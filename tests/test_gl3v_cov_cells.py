@@ -100,8 +100,12 @@ def test_counters_known(cs):
     assert cn["достигнуто"] == (6, 12)  # блок п. 3: шесть из девяти самостоятельных; гибрид 0 из 3
     assert [c.achieved for c in cs if c.model == "Гибрид"] == [False, False, False]
     assert cn["принято"] == (0, 12) and cn["оформлено"] == (10, 21)  # 9 самостоятельных + гибрид h1; резерв и М7 не входят
-    assert cn["основных подтверждено"] == (1, 9) and cn["основных частично"] == (1, 9)  # STAT/FINAL_ZH1.csv, Холм m = 9
-    assert cn["гипотез подтверждено"] == (3, 9) and cn["гипотез частично"] == (2, 9)  # H1.1–H1.3 × h, STAT/FINAL_ZH5.csv
+    zh1 = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH1.csv", encoding="utf-8")) if r["family"] == "main" and r["window"] == "full"]  # независимое чтение
+    zh5 = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH5.csv", encoding="utf-8")) if r["window"] == "full" and r["Гипотеза"][:5] in ("H1.1:", "H1.2:", "H1.3:")]
+    conf, part = "подтверждена по принятому критерию", "подтверждена частично"
+    assert cn["основных подтверждено"] == (sum(r["status"] == conf for r in zh1), 9) and cn["основных частично"] == (sum(r["status"] == part for r in zh1), 9)  # STAT/FINAL_ZH1.csv, Холм m = 9
+    assert cn["гипотез подтверждено"] == (sum(r["Вывод"].startswith(conf) for r in zh5), 9) and cn["гипотез частично"] == (sum(r["Вывод"].startswith(part) for r in zh5), 9)  # H1.1–H1.3 × h, STAT/FINAL_ZH5.csv
+    assert cn["основных подтверждено"][0] >= 1 and cn["основных частично"][0] >= 1  # счёт не пуст: тест различает
 
 
 def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
@@ -127,7 +131,11 @@ def test_matrix_separates_readiness_and_scientific_goal(cs):
     rows = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, cs)}
     t37 = rows["Таблица 3.7"]
     assert t37[M.HEAD[7]].endswith("TAB_ITOG_3.6.csv")  # docx 3.7 → TAB_ITOG_3.6
-    assert t37[M.HEAD[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") and t37[M.HEAD[8]] == "готова"  # материал готов по реестру независимой проверки…
+    import hashlib  # R7 изменил TAB_ITOG_3.6.csv после проверки: готовность — по реестру и sha на диске (своим разбором), а не «всегда да»
+    last = {r["объект"]: r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv", encoding="utf-8"))}["Таблица 3.6"]
+    ok = last["вердикт"].strip() == "воспроизведено" and hashlib.sha256((ROOT / "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv").read_bytes()).hexdigest() == last["sha256"].strip()
+    assert t37[M.HEAD[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") == ok and (t37[M.HEAD[8]] == "готова") == ok
+    assert ok or t37[M.HEAD[6]].startswith("ждёт повторной проверки")  # материал готов по реестру независимой проверки, иначе ждёт повторной (106)…
     assert "гибрид: 0 из 3" in t37[M.HEAD[9]] and "самостоятельные модели: 6 из 9" in t37[M.HEAD[9]]  # …а научная цель — отдельно и не достигнута
     assert "цель" not in t37[M.HEAD[8]] and "гипотез" not in t37[M.HEAD[8]]
     assert M.counts(list(rows.values()))["слайды"] == (0, 10)  # слайды без независимой проверки в VERIFY_STATUS_ITOG не готовы, в т. ч. 24

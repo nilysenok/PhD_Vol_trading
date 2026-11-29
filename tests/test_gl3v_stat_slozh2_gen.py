@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import json
+from pathlib import Path
 
 import pytest
 
@@ -59,7 +60,15 @@ def test_shape_seven_models_three_horizons():
 def test_s2_candidates_wait_for_check_and_recommended_have_why():
     t = table()
     s2 = [r for r in t if r["version"] in ("T1S2.R1", "T2S2.D1", "T2S2.K3", "T3S2.R2")]
-    assert len(s2) == 4 and all(r["status"].startswith("ждёт проверки") for r in s2)
+    assert len(s2) == 4
+    for r in s2:  # статус — из манифеста FIX (R6/R7: кандидаты S2 проверены; контроль HAR-RV — не роль), а не «ждёт проверки» навсегда
+        v = next(x for x in json.loads((Path(__file__).resolve().parents[1] / f"docs/otchety/gl3v/FIX/FIX_h{r['h']}.json").read_text(encoding="utf-8"))["versions"] if x["series_id"] == r["version"])
+        if v["role"].startswith("extra:контроль HAR-RV"):
+            assert r["status"].startswith("контроль HAR-RV"), r["version"]
+        elif str(v["verify"]["required"]["status"]).startswith("ждёт проверки"):
+            assert r["status"].startswith("ждёт проверки"), r["version"]
+        else:
+            assert r["status"] == ("рекомендована" if v["recommended"] else r["status"]) and not r["status"].startswith("ждёт"), r["version"]
     assert all(r["why"] for r in t if r["status"] == "рекомендована" or r["status"].startswith("ждёт"))
     assert all("не измерено" in r["time_note"] for r in t if r["fit_s"] == "" or r["pred_ms"] == "")
 

@@ -112,8 +112,10 @@ def test_independent_check_from_verify_status_itog(rows):
         ok = _verified(f"Таблица {M.BLOCK_NO[key]}", r[H[7]])
         assert r[H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") == ok, key
         assert (r[H[8]] == "готова") == (ok and r[H[4]].startswith("да")), key  # готовность не обходит проверку
-    assert rows["Таблица 3.9"][H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG")
-    assert rows["Таблица 3.6"][H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG")
+    for k in ("3.9", "3.6"):  # R7 изменил файл таблицы 3.6 (docx) после проверки — она ждёт повторной проверки (106); 3.9 не менялась: ожидание — по реестру и sha на диске
+        ok = _verified(f"Таблица {M.BLOCK_NO[k]}", rows[f"Таблица {k}"][H[7]])
+        assert rows[f"Таблица {k}"][H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") == ok, k
+        assert ok or rows[f"Таблица {k}"][H[6]].startswith("ждёт повторной проверки: файл изменён после проверки"), k  # красное «нет проверки» не подменяет «ждёт»
     assert rows["Таблица 2.7"][H[6]] != rows["Таблица 3.9"][H[6]]  # глава 2 по-прежнему по VERIFY_R4B
 
 
@@ -125,8 +127,11 @@ def test_figures_ready_by_verify_status_itog(rows):
         assert (r[H[8]] == "готова") == ok, k
         assert ok == r[H[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG"), k
     figs = [rows[f"Рисунок {k}"] for k in M.FIGS]
-    assert M.counts(list(rows.values()))["рисунки"] == (sum(r[H[8]] == "готова" for r in figs), 9) == (9, 9)
-    assert M.counts(list(rows.values()))["таблицы"] == (9, 9)
+    cnt = M.counts(list(rows.values()))
+    assert cnt["рисунки"] == (sum(r[H[8]] == "готова" for r in figs), 9)
+    tabs = [rows[f"Таблица {k}"] for k in M.TABLES[10:]]
+    want = sum(_verified(f"Таблица {M.BLOCK_NO[k]}", rows[f"Таблица {k}"][H[7]]) and rows[f"Таблица {k}"][H[4]].startswith("да") for k in M.TABLES[10:])
+    assert cnt["таблицы"] == (want, 9) == (sum(r[H[8]] == "готова" for r in tabs), 9)  # из реестра и sha на диске; после R7 меньше 9 до повторной проверки (106)
 
 
 def test_slides_wait_when_pres_directory_is_absent(tmp_path):

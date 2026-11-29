@@ -1,4 +1,12 @@
-"""Блок В9: результаты по режимам волатильности. Определение — PROTOKOL.md разд. 4: терцили RV рынка прошлого дня, пороги по данным ≤ t (диагностика)."""
+"""Блок В9: результаты по режимам волатильности. Определение — PROTOKOL.md разд. 4: терцили RV рынка прошлого дня, пороги по данным ≤ t (диагностика).
+
+Точное определение (воспроизведение — `docs/otchety/gl3v/FIX/DEF7_V9.md`, метки по датам — `FIX/DEF7_V9_LABELS.csv`):
+- Ряд h = 1 (общие ключи семи рядов, 39 236 строк): у строки дата d (момент прогноза), `rv` — цель, то есть RV сессии t⁺ (следующей за d).
+- RV рынка `m[d]` = среднее по бумагам, присутствующим в ряду на предыдущей дате ряда, их `rv` (то есть RV сессии d: известна на закрытии d); у первой даты — NaN.
+- Пороги дня d: q1, q2 = `np.quantile(m[≤ d, конечные], (1/3, 2/3))`, линейная интерполяция, окно расширяющееся, значение дня d входит в своё окно.
+- Режим: 0 «низкий» — m[d] ≤ q1; 2 «высокий» — m[d] > q2; иначе 1 «средний»; −1 «не определён» — m[d] не конечно или в окне меньше `MIN_PAST` = 250 конечных значений.
+- Режим один на дату для всех h (метки из ряда h = 1); строка ряда h получает режим своей даты d; даты, которых нет в ряду h = 1, — «не определён».
+- Значение в таблице — М17 в режиме: по каждой из 17 бумаг среднее QLIKE по строкам режима за все годы 2017–2025, затем равновзвешенное среднее по бумагам."""
 from __future__ import annotations
 
 import numpy as np
@@ -35,6 +43,22 @@ def labels(keys1: pd.DataFrame) -> pd.Series:
     """Режим по датам из ряда h = 1 (дневной RV есть только у него); индекс — дата."""
     m = market_rv(keys1)
     return pd.Series(day_regimes(m.to_numpy(float)), index=m.index)
+
+
+def labels_table(keys1: pd.DataFrame) -> pd.DataFrame:
+    """Таблица меток для воспроизведения: date, m (RV рынка), n_past, q1, q2, regime; пороги — те же, что в `day_regimes` (квантили по m[≤ d])."""
+    m = market_rv(keys1)
+    a = m.to_numpy(float)
+    rows = []
+    for i in range(len(a)):
+        past = a[: i + 1]
+        past = past[np.isfinite(past)]
+        q = np.quantile(past, (1 / 3, 2 / 3)) if len(past) else (np.nan, np.nan)
+        rows.append((len(past), q[0], q[1]))
+    t = pd.DataFrame(rows, columns=["n_past", "q1", "q2"], index=m.index)
+    t.insert(0, "m", m.to_numpy())
+    t["regime"] = day_regimes(a)
+    return t.rename_axis("date").reset_index()
 
 
 def by_regime(res: dict) -> tuple:

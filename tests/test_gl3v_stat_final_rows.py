@@ -80,14 +80,33 @@ def card_b0_letter(h):
     raise AssertionError(h)
 
 
-@pytest.mark.parametrize("h", [5, 22])
-def test_reserve_signature_h5_h22(h):
+@pytest.mark.parametrize("h", [22])
+def test_reserve_signature_h22(h):
     lab = {"H": "HAR-", "X": "XGBoost", "L": "LightGBM"}[card_b0_letter(h)]  # (67): резерв = F цикла 4 ≡ B0 из карточки, не HAR-J FINAL
     _, sig = R.hybrid(h, "full")
     assert R.is_reserve(sig) and lab in sig and "не входит" in sig  # (47): подпись «резерв = …», в таблицы достижения целей не входит
     assert "HAR-J FINAL" not in sig  # отменённый резерв (67)
-    if h == 22:
-        assert "LightGBM" in sig  # (67): h22 — LightGBM T3c3.F3, KL0
+    assert "LightGBM" in sig  # (67): h22 — LightGBM T3c3.F3, KL0
+
+
+def test_h5_hybrid_is_anc_channel_and_reserve_is_only_b0_reference():
+    """(109): h5 — канал ANC (id и ряд из блока `hybrid` манифеста), не резерв; B0 карточки (HAR-C) — справочный столбец `f_B0` того же файла, не канал."""
+    import json
+    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]
+    (d,), sig = R.hybrid(5, "full")
+    assert not R.is_reserve(sig) and hb["id"].split(".")[-1] in sig and "HAR-J FINAL" not in sig
+    src = pd.read_parquet(ROOT / next(p for p in hb["series"] if p.endswith(".parquet")))
+    assert np.array_equal(d["f"].to_numpy(), src["f"].to_numpy()) and not np.array_equal(d["f"].to_numpy(), src["f_B0"].to_numpy())
+    assert card_b0_letter(5) == "H" and R.tek_rows.reserve(5)[2] == "HAR-C"  # резерв h5 по карточке — HAR-C: справочная строка (FINAL_ZH7), а не канал
+
+
+def test_mutation_h5_channel_points_to_reserve_column_is_caught(monkeypatch):
+    """Мутант «канал h5 указывает на резерв»: столбец f_B0 вместо f — тест выше различает (ряды не равны)."""
+    path, _, lab = R.tek_rows.HYBRID_FULL[5]
+    monkeypatch.setitem(R.tek_rows.HYBRID_FULL, 5, (path, "f_B0", lab))
+    (d,), _ = R.hybrid(5, "full")
+    src = pd.read_parquet(path)
+    assert np.array_equal(d["f"].to_numpy(), src["f_B0"].to_numpy()) and not np.array_equal(d["f"].to_numpy(), src["f"].to_numpy())
 
 
 def test_lgb22_full_override_uses_t3c3_full_file(monkeypatch):

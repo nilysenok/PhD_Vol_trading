@@ -26,10 +26,13 @@ def man(h: int) -> list:
 def test_pair_m17_equals_manifest_mean_of_seed_m17():
     """Среднее потерь по зёрнам даёт М17 манифеста (среднее М17 зёрен) — прежнее первое зерно не давало (T3-FULL h5: 0,4058 против 0,4036)."""
     rows = ni_rows()
-    assert len(rows) == 7
+    assert len(rows) == len([p for p in N.PAIRS]) > 0  # строк пар — по объявленному списку (после R5, R6 их больше 7)
     for r in rows:
-        assert abs(float(r["m17_exact"]) - float(r["m17_dev_fix_exact"])) < 1e-9, (r["h"], r["model"])
-        assert abs(float(r["m17_simple"]) - float(r["m17_dev_fix_simple"])) < 1e-9, (r["h"], r["model"])
+        h = int(r["h"])
+        ve = next(v for v in man(h) if (v["series_id"], v["kl"]) == (r["exact_id"], r["exact_kl"]))  # числа — из манифеста FIX, не из столбцов самого файла
+        vs = next(v for v in man(h) if (v["series_id"], v["kl"]) == (r["simple_id"], r["simple_kl"]))
+        assert abs(float(r["m17_exact"]) - ve["numbers"]["m17_dev"]) < 1e-9, (r["h"], r["model"])
+        assert abs(float(r["m17_simple"]) - vs["numbers"]["m17_dev"]) < 1e-9, (r["h"], r["model"])
 
 
 def test_known_values_after_seed_fix_vs_verify_r4():
@@ -52,11 +55,17 @@ def test_base_is_most_accurate_by_dev_in_manifest():
 
 
 def test_roles_where_base_is_not_exact_pair_member():
-    by = {(r["h"], r["model"]): r for r in ni_rows()}
-    assert by[("5", "XGBoost")]["base_id"] == "T2U.Kv.r2" and by[("5", "XGBoost")]["base_role"].startswith("справочно: исходная полная")
-    assert by[("22", "XGBoost")]["base_id"] == "T2U.Kv" and by[("22", "XGBoost")]["base_role"].startswith("справочно: исходная полная")
-    assert by[("5", "LightGBM")]["base_id"] == "US.L4" and "U/S" in by[("5", "LightGBM")]["base_role"]  # пары с US.L4 нет: ряд КЛ1 по закрытым парам — в `us.sel`
-    assert by[("1", "XGBoost")]["base_id"] == "T2-FULL" and by[("1", "HAR-J")]["base_id"] == "T1-FULL-FINAL"
+    """Роль базы выводится из манифеста: наиболее точная по dev — член пары (точная — «точная = …»; простая — «исходная полная»), иначе «пара не содержит»."""
+    seen = set()
+    for r in ni_rows():
+        h = int(r["h"])
+        ve = next(v for v in man(h) if (v["series_id"], v["kl"]) == (r["exact_id"], r["exact_kl"]))
+        best = min((v for v in man(h) if v["model"] == ve["model"] and v["numbers"].get("m17_dev") is not None), key=lambda v: v["numbers"]["m17_dev"])
+        b, e, s = (best["series_id"], best["kl"]), (r["exact_id"], r["exact_kl"]), (r["simple_id"], r["simple_kl"])
+        want = "точная = наиболее точная" if b == e else ("справочно: исходная полная" if b == s else "справочно: пара не содержит")
+        assert r["base_role"].startswith(want) and (r["base_id"], r["base_kl"]) == b, (h, r["model"])
+        seen.add(want)
+    assert len(seen) == 3  # встречаются все три случая; иначе тест ничего не различает
 
 
 def test_decisions_equal_t1s_and_us_reports():
@@ -65,9 +74,10 @@ def test_decisions_equal_t1s_and_us_reports():
     dec = json.loads((DOCS / "T1/S/decision.json").read_text(encoding="utf-8"))
     st = {(s["h"], s["cand"]): s for h in ("h1", "h5") for s in dec[h]["steps"]}
     assert st[(1, "S1")]["passed"] and not st[(1, "S3")]["passed"] and not st[(5, "S1")]["passed"]
-    assert by[("1", "HAR-J")]["accepted"] == "да" and by[("5", "HAR-J FINAL (точная) против K6x0")]["accepted"] == "да"  # K6x0 принята, S1 h5 — нет
-    assert float(st[(1, "S1")]["m17_exact"]) == pytest.approx(float(by[("1", "HAR-J")]["m17_exact"]), abs=1e-9)  # база T1/S — та же наиболее точная FINAL
-    assert float(st[(5, "S1")]["m17_exact"]) == pytest.approx(float(by[("5", "HAR-J FINAL (точная) против K6x0")]["m17_exact"]), abs=1e-9)
+    ctl = {h: by[(h, "HAR-RV (контроль, не замена (101)): FINAL против K6x0")] for h in ("1", "5")}  # после R6 (101) пары HAR-RV — строки «контроль»; рабочие пары HAR-J — со скачками
+    assert by[("1", "HAR-J")]["accepted"] == "да" and by[("5", "HAR-J FINAL (точная) против Cjfe")]["accepted"] == "да" and ctl["5"]["accepted"] == "да"  # K6x0 принята, S1 h5 — нет
+    assert float(st[(1, "S1")]["m17_exact"]) == pytest.approx(float(ctl["1"]["m17_exact"]), abs=1e-9)  # база T1/S — та же наиболее точная FINAL
+    assert float(st[(5, "S1")]["m17_exact"]) == pytest.approx(float(ctl["5"]["m17_exact"]), abs=1e-9)
     us = (DOCS / "U/S/S_DEV.md").read_text(encoding="utf-8")
     assert "| US.X1 |" in us and "не принята: (б)" in next(x for x in us.splitlines() if x.startswith("| US.X1 |"))
     assert "принята (а и б)" in next(x for x in us.splitlines() if x.startswith("| US.L4 |"))
@@ -80,6 +90,7 @@ def test_mutation_base_is_first_of_pair_is_caught(monkeypatch):
     """Мутант: «база — точная версия пары» вместо наиболее точной: XGBoost h5 обязан не совпасть с T2U.Kv.r2."""
     ve = N.S.find_version(5, "T2-FULL.r2", "KL4")
     vs = N.S.find_version(5, "T2U.Kv.r2", "KL1")
-    assert N.base_role(5, ve, vs)[0] == "T2U.Kv.r2"
+    best = min((v for v in man(5) if v["model"] == "XGBoost" and v["numbers"].get("m17_dev") is not None), key=lambda v: v["numbers"]["m17_dev"])["series_id"]  # из манифеста
+    assert best not in ("T2-FULL.r2",) and N.base_role(5, ve, vs)[0] == best
     monkeypatch.setattr(N, "most_accurate", lambda h, model: ve)
-    assert N.base_role(5, ve, vs)[0] != "T2U.Kv.r2"
+    assert N.base_role(5, ve, vs)[0] != best

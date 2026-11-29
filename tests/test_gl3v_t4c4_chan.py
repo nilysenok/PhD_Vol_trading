@@ -4,9 +4,11 @@
 """
 import pytest
 
+from tests.gl3v_fixt7_indep import m17_of
 from tests.gl3v_t4c4_helpers import caught, mutant, real
 
 CH = real("chan")
+FA = real("fixarch")
 MODEL = {"H": "HAR-J", "X": "XGBoost", "L": "LightGBM"}
 
 
@@ -47,17 +49,63 @@ def _eq(a, b):
     assert a == b
 
 
+def _declared_ok(h: int, fa) -> dict:
+    """Каналы C4 объявлены наиболее точными в FIX, который отдаёт `fa` (вход цикла C4), sha рядов совпали."""
+    out = fa.check_versions(h)
+    assert {r: o["id"] for r, o in out.items()} == CH.DECLARED[h]
+    fa.check_manifest_ids(h)
+    return out
+
+
 @pytest.mark.parametrize("h", [1, 5, 22])
 def test_real_fix_declared_channels_are_most_accurate_and_sha_equal(h):
-    out = CH.check_versions(h)
-    assert {r: o["id"] for r, o in out.items()} == CH.DECLARED[h]
-    CH.check_manifest_ids(h)
+    """Вход C4 — FIX выпуска регистрации (`fixarch`, f9c22c68), не живой FIX (класс № 224 (г))."""
+    _declared_ok(h, FA)
+
+
+@pytest.mark.parametrize("h", [5, 22])
+def test_mutant_c4_input_from_live_fix_is_caught(h, monkeypatch):
+    """Мутант «вход C4 из живого FIX»: после переиздания R7 живой лидер другой — проверка краснеет; на копии выпуска — зелёная."""
+    _declared_ok(h, FA)
+    monkeypatch.setattr(FA, "fix_path", CH.fix_path)
+    assert caught(lambda: _declared_ok(h, FA)), "мутант «живой FIX» не пойман"
 
 
 def test_h5_lightgbm_is_us_l4_not_u5_by_dev():
-    """Наиболее точная LightGBM h5 по М17 dev — US.L4 (0,37415), а не T3c5.U5 цикла 3 (0,37657)."""
-    best = CH.most_accurate(CH.fix_of(5)["versions"])
+    """Наиболее точная LightGBM h5 выпуска C4 — US.L4 (0,37415), а не T3c5.U5 цикла 3 (0,37657)."""
+    versions = FA.fix_of(5)["versions"]
+    best = CH.most_accurate(versions)
     assert best["L"] == "US.L4" and CH.DECLARED[5]["L"] == "US.L4"
+    m = {v["series_id"]: v["numbers"]["m17_dev"] for v in versions if v["model"] == "LightGBM" and (v["numbers"] or {}).get("m17_dev") is not None}
+    assert m["US.L4"] == pytest.approx(0.37415, abs=5e-6) and m["US.L4"] < m["T3c5.U5"] == pytest.approx(0.37657, abs=5e-6)
+
+
+def _mean_seed_dev(rels, col_of, tp=None):
+    import pandas as pd
+    out = []
+    for rel in rels:
+        d = pd.read_parquet(CH.ROOT / rel)
+        d = d.merge(tp, on=["date", "ticker"]) if tp is not None else d
+        out.append(m17_of(d, col_of, "dev"))
+    return sum(out) / len(out)
+
+
+def test_h5_declared_numbers_equal_independent_recount():
+    """Числа FIX выпуска C4 у объявленных каналов h5 = независимый пересчёт М17 dev из рядов (формула `gl3v_fixt7_indep`, модули проекта не вызываются)."""
+    import pandas as pd
+    out = _declared_ok(5, FA)
+    harc = CH.SERIES[5]["H"][0]
+    tp = pd.read_parquet(CH.ROOT / harc)[["date", "ticker", "tp"]]
+    # H: КЛ1-ряд, одно зерно; X: КЛ1-ряд, среднее по зёрнам f_s0..f_s2; L: КЛ1-ряд C4 `L4_KL1`, среднее по зёрнам
+    h = m17_of(pd.read_parquet(CH.ROOT / harc), "f_s0", "dev")
+    x = pd.read_parquet(CH.ROOT / CH.SERIES[5]["X"][0])
+    xv = sum(m17_of(x, c, "dev") for c in ("f_s0", "f_s1", "f_s2")) / 3
+    l4 = pd.read_parquet(CH.ROOT / CH.L4_KL1)
+    lv = sum(m17_of(l4, c, "dev") for c in ("f_s0", "f_s1", "f_s2")) / 3
+    assert (out["H"]["m17_dev"], out["X"]["m17_dev"], out["L"]["m17_dev"]) == pytest.approx((h, xv, lv), abs=1e-9)
+    raw = _mean_seed_dev(CH.SERIES[5]["L"], "f", tp)  # US.L4 без калибровки (окно dev по tp из ряда HAR-C)
+    v = next(x for x in FA.fix_of(5)["versions"] if x["series_id"] == "US.L4" and (x["numbers"] or {}).get("m17_dev") is not None)
+    assert raw == pytest.approx(v["numbers"]["m17_dev_raw"], abs=1e-9)
 
 
 def test_sha_mismatch_refused_for_h1_and_h5():

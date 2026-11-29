@@ -18,7 +18,7 @@ from models_v2.gl3v.common import reestr, wf
 from models_v2.gl3v.t4 import c1_m10 as M, c1_stage as S1
 from models_v2.gl3v.t4c2 import chan as C2, hrun, m10full as MF
 from models_v2.gl3v.t4c3 import frame as FR3
-from models_v2.gl3v.t4c4 import chan as CH, final, frame as FR4, reg
+from models_v2.gl3v.t4c4 import final, fixarch as CH, frame as FR4, reg
 
 OUT = C2.ROOT / "data/regen/gl3v/T4"
 

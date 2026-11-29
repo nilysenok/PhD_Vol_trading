@@ -22,18 +22,32 @@ C4_TEXT = """# Гибрид, цикл 4
 """
 
 
-def _write(tmp_path, text):
+C7_TEXT = """# Гибрид, цикл 7
+## h = 5
+**Итог.** принято на dev: ступень ANC (ворота пройдены); М17 full шкалы О 0.6166; цель 0.600 **не достигнута** (+2.77 %).
+"""
+C7_RESERVE = "## h = 5\n**Итог.** **резерв = HAR-C (B0 = H, толкование (47))**: ступени не приняты; М17 full шкалы О 0.6106; цель 0.600.\n"
+
+
+def _write(tmp_path, text, c7=None):
     p = tmp_path / fin.C4_FILE
     p.parent.mkdir(parents=True)
     p.write_text(text, encoding="utf-8")
+    if c7 is not None:  # h5 с выпуска R7 читается из C7_FULL.md (109)
+        q = tmp_path / fin.C7_FILE
+        q.parent.mkdir(parents=True, exist_ok=True)
+        q.write_text(c7, encoding="utf-8")
     return tmp_path
 
 
 def test_hybrid_c4_known_answer(tmp_path):
-    root = _write(tmp_path, C4_TEXT)
+    root = _write(tmp_path, C4_TEXT, C7_TEXT)
     assert fin.hybrid_c4(root, 1) == (0.3689, 1, "")
-    assert fin.hybrid_c4(root, 5) == (0.6106, 0, "резерв = HAR-C")
+    assert fin.hybrid_c4(root, 5) == (0.6166, 1, "")  # h5 — C7 ANC (принято на dev), не резерв; число из C7_FULL.md, а не из C4 (там 0,6106)
     assert fin.hybrid_c4(root, 22) == (0.928, 0, "резерв = LightGBM")
+    assert fin.hybrid_c4(_write(tmp_path / "r", C4_TEXT, C7_RESERVE), 5) == (0.6106, 0, "резерв = HAR-C")  # мутант: канал h5 указывает на резерв — другое число и пометка
+    with pytest.raises(SystemExit):  # h5 читается из C7_FULL.md: без этого файла (мутант «h5 из C4») — отказ, не молчаливое число цикла 4
+        fin.hybrid_c4(_write(tmp_path / "n", C4_TEXT), 5)
 
 
 def test_hybrid_c4_refuses_without_summary_line(tmp_path):
@@ -42,10 +56,14 @@ def test_hybrid_c4_refuses_without_summary_line(tmp_path):
 
 
 def test_real_cells_hybrid_reserve_is_not_achievement():
+    import json
     cs = C.build()
     h = {c.h: c for c in cs if c.model == "Гибрид"}
-    assert h[5].rec_id == "резерв = HAR-C" and h[22].rec_id == "резерв = LightGBM"
-    assert not h[5].achieved and not h[22].achieved and h[5].status.endswith("резерв = HAR-C")
+    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]  # (109): канал h5 — из манифеста; число — пересчёт из ряда
+    assert h[5].rec_id == "F" and not h[5].status.endswith("резерв = HAR-C") and h[5].best == pytest.approx(hb["numbers"]["m17_full"], abs=5e-5)
+    assert h[22].rec_id == "резерв = LightGBM" and h[22].status.endswith("резерв = LightGBM")
+    assert not h[5].achieved and not h[22].achieved  # h5: 0,6166 против цели 0,600 — не достигнута; резерв h22 — не достижение (47)
+    assert h[5].best > h[5].target
 
 
 def test_mutant_reserve_counted_as_hybrid_is_caught(monkeypatch):
@@ -56,8 +74,10 @@ def test_mutant_reserve_counted_as_hybrid_is_caught(monkeypatch):
     # тот же гибрид без пометки резерва и с принятой ступенью — достижение (контроль: тест различает случаи)
     monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, "") if h in (5, 22) else fin.hybrid_c4(root, h))
     assert C.counters(C.build())["достигнуто"][0] == 8
-    monkeypatch.setattr(C, "build", lambda root=src.ROOT: cs)
-    assert known.run() == 0
+    monkeypatch.setattr(C, "build", lambda root=src.ROOT: cs)  # cs — мутант: h5 помечен резервом
+    assert known.run() == 1  # с R7 канал h5 не резерв: известный ответ краснеет на мутанте «канал h5 указывает на резерв»
+    monkeypatch.undo()
+    assert known.run() == 0  # на действующем итоге — зелёный
 
 
 def test_dm_comes_from_final_zh1_not_from_dm_tekushchie():
@@ -83,9 +103,14 @@ def test_mutant_dm_not_from_final_is_caught(monkeypatch):
 
 
 def test_main_dm_known_answer_from_final():
+    import csv
     rs = fin.dm_main(src.ROOT)
-    assert [r["status"] for r in rs].count(fin.CONFIRMED) == 1 and [r["status"] for r in rs].count(fin.PARTIAL) == 1
-    assert {int(r["h"]) for r in rs if r["reserve"] == "да"} == {5, 22}  # резерв — «недостаточно данных»
+    raw = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH1.csv", encoding="utf-8")) if r["family"] == "main" and r["window"] == "full"]  # независимое чтение
+    assert len(rs) == len(raw) == 9
+    for st in (fin.CONFIRMED, fin.PARTIAL):
+        assert [r["status"] for r in rs].count(st) == [r["status"] for r in raw].count(st) >= 1, st
+    res = {int(r["h"]) for r in raw if r["hybrid"].startswith("резерв")}
+    assert {int(r["h"]) for r in rs if r["reserve"] == "да"} == res == {22}  # (109): резерв только h22; h5 — канал ANC (резерв HAR-C — справочная строка вне девяти)
     assert all(r["status"] == "недостаточно данных" for r in rs if r["reserve"] == "да")
 
 

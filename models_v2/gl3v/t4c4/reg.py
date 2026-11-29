@@ -16,7 +16,7 @@ from pathlib import Path
 
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.t4c2 import chan as C2
-from models_v2.gl3v.t4c4 import chan as CH
+from models_v2.gl3v.t4c4 import fixarch as CH
 
 HS = (1, 5, 22)
 CARD = C2.ROOT / "docs/otchety/gl3v/T4/C4/C4_CARD.md"
@@ -69,7 +69,7 @@ def inputs_of(hs: tuple = HS) -> list:
     files = [CARD] + [CH.fix_path(h) for h in hs]
     for h in hs:
         files += CH.channel_files(h)
-    return sorted(set(files))
+    return sorted(set(files), key=CH.sort_key)
 
 
 def params_sha(hs: tuple = HS) -> str:
