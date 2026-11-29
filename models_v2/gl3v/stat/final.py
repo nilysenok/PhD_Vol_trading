@@ -103,10 +103,12 @@ def outputs(shot: dict) -> dict:
     zh5 = zh5_rows(rows, res, n_reg)
     hist = history(n_reg, rows)
     clean = [{k: v for k, v in r.items() if k != "_L"} for r in rows]
-    meta = {"commit": shot["1"]["commit"][:8], "sha_t4k": shot["extra"]["files"][str(R.T4K.relative_to(R.ROOT))][:12], "n_registry": n_reg}
+    meta = {"commit": shot["1"]["commit"][:8], "sha_t4k": shot["extra"]["files"][str(R.T4K.relative_to(R.ROOT))][:12],
+            "sha_c7": shot["extra"]["files"][str(R.tek_rows.C7H5.relative_to(R.ROOT))][:12], "n_registry": n_reg}
     sel = lambda fam: [r for r in clean if r["family"] == fam]  # noqa: E731
     return {"FINAL_ZH1.csv": to_text(sel("main"), C_ROW1), "FINAL_ZH1R.csv": to_text(sel("recommended"), C_ROW1), "FINAL_ZH2.csv": to_text(sel("extended"), C_ROW), "FINAL_ZH3.csv": to_text(ci_rows(clean), C_CI),
             "FINAL_ZH4.csv": to_text(holm_rows(clean), C_HOLM), "FINAL_ZH5.csv": to_text(zh5, FH.COLS5), "FINAL_ZH6.csv": to_text(hist, ["item", "value", "note"]),
+            "FINAL_ZH7.csv": to_text(sel("reserve"), C_ROW),
             "FINAL_H18.csv": to_text(h18r, C_H18), "FINAL.md": final_md.render(clean, zh5, h18r, hist, meta)}
 
 

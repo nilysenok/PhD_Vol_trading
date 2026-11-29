@@ -45,8 +45,13 @@ def run() -> int:
     rs = S.rows(cs, src.ROOT)
     if len(rs) != 21 or S.undefined(rs):
         bad.append(f"статусы: строк {len(rs)} (нужно 21) или статус без определения {S.undefined(rs)}")
-    if any(r["статус"] != "резерв" for r in rs if r["модель"] == "Гибрид" and r["h"] in ("5", "22")):
-        bad.append("гибрид h5/h22 не помечен «резерв» (толкование (47))")
+    if any(r["статус"] != "резерв" for r in rs if r["модель"] == "Гибрид" and r["h"] == "22"):
+        bad.append("гибрид h22 не помечен «резерв» (толкование (47))")
+    if any(r["статус"] == "резерв" for r in rs if r["модель"] == "Гибрид" and r["h"] == "5"):
+        bad.append("гибрид h5 (C7 ANC, принят на dev, (109)) помечен «резерв»")
+    h5 = next(c for c in cs if c.model == "Гибрид" and c.h == 5)
+    if h5.rec_id.startswith("резерв"):
+        bad.append("гибрид h5: канал не C7 ANC (толкование (109))")
     if cn["основных подтверждено"][1] != 9 or cn["гипотез подтверждено"][1] != 9:
         bad.append("статистика не из STAT/FINAL: нужно 9 основных сравнений и 9 пар H1.1–H1.3 × h")
     bad += _m7()

@@ -55,7 +55,8 @@ def rename(units: list, hist: dict, release: int) -> list:
         mine = (u["series_id"], u["kl"])
         bound = hist.get((u["id"], u["h"]))
         if bound is not None and bound != mine:
-            new = f"{u['id']}.F{release}"
+            prior = sorted(i for (i, h), b in hist.items() if h == u["h"] and b == mine and i.startswith(u["id"] + ".F"))
+            new = prior[-1] if prior else f"{u['id']}.F{release}"  # ряд уже стоит под суффиксным id прежнего выпуска (R6…) — id не меняется (105)
             other = hist.get((new, u["h"]))
             if other is not None and other != mine:
                 raise ValueError(f"{new} h={u['h']}: под id уже стоит ряд {other}, а роль указывает на {mine}")

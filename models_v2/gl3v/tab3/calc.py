@@ -19,6 +19,9 @@ def version_of(snap: dict, model: str, h: int) -> dict:
             if hy["status"] != "готов":
                 return {"wait": f"ждёт Р4-T4C4a: {hy['why']}"}
             return {"files": hy["files"], "series_id": "T4 D1 на ключах FIX", "kl": "—", "label": "D1 (цикл 2) на ключах FIX_h1"}
+        if h == 5:  # выпуск FIX R7, (109): гибрид h5 = C7 ANC, резерв HAR-C — справочно (47)
+            hy = snap["hyb_h5"]
+            return {"files": hy["files"], "series_id": hy["id"], "kl": hy["kl"], "label": "C7 ANC (ядро HAR-C+якорь ML), на dev (109)"}
         r = S.hybrid_reserve(snap, h)
         if r is None:
             return {"wait": "нет базового канала в снимке FIX"}
@@ -56,7 +59,9 @@ def per_h(snap: dict, h: int) -> dict:
         qs[m] = [metr.m17_of(keys, evalq.qlike(rv, A[:, s])) for s in range(A.shape[1])]
     owns = {m: _own(fr) for m, fr in frames.items()}
     own = {m: metr.m17_of(k, ls) for m, (k, ls) in owns.items()}
-    if h in (5, 22):  # резерв гибрида: М17 на своих ключах обязан совпасть с числом итога цикла 4 (C4_FULL.md)
+    if h == 5 and "Гибрид" in own and round(own["Гибрид"], 4) != round(snap["hyb_h5"]["m17_full"], 4):  # R7: гибрид h5 — на своих ключах совпасть с манифестом FIX
+        raise SystemExit(f"гибрид h=5: М17 ряда {own['Гибрид']:.4f} ≠ {snap['hyb_h5']['m17_full']:.4f} в FIX_h5.json")
+    if h == 22:  # резерв гибрида: М17 на своих ключах обязан совпасть с числом итога цикла 4 (C4_FULL.md)
         want = snap["hyb_res"][str(h)]["m17"]
         if "Гибрид" in own and round(own["Гибрид"], 4) != round(want, 4):
             raise SystemExit(f"резерв гибрида h={h}: М17 ряда {own['Гибрид']:.4f} ≠ {want} в C4_FULL.md")

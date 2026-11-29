@@ -39,24 +39,33 @@ class Hyb(NamedTuple):
 MD1 = "C2H1_FULL.md"
 C4 = "docs/otchety/gl3v/T4/C4/C4_FULL.md"
 RESERVE_BASE = {"LightGBM": "LightGBM T3c3.F3, КЛ0", "HAR-C": BASE[5], "HAR-J": BASE[22]}  # имя после «резерв =» → подпись базы
-C4_H = (1, 22)  # горизонты, где итог гибрида берётся из цикла 4 (67); h=5 — цифра та же (HAR-C 0,6106), остаётся на C2; h=1 — T4C4K.full_h1 на ключах FIX (60)
+C4_H = (1, 22)  # горизонты, где итог гибрида берётся из цикла 4 (67); h=1 — T4C4K.full_h1 на ключах FIX (60)
+C7 = "docs/otchety/gl3v/T4/C7/C7_FULL.md"  # h=5 с выпуска FIX R7 ((109)): итог цикла 7 — C7 ANC, принят на dev; резерв HAR-C — справочно
+C7_H = 5
 
 
-def parse_c4(text: str, h: int, probs: list) -> Hyb | None:
-    """Итог цикла 4 для h из `C4_FULL.md` (толкование (67)): резерв — это F цикла 4 (`**резерв = <модель>`), а не сильнейшая из моделей."""
+def parse_c4(text: str, h: int, probs: list, path: str = C4) -> Hyb | None:
+    """Итог цикла 4 для h из `C4_FULL.md` (толкование (67)): резерв — это F цикла 4 (`**резерв = <модель>`), а не сильнейшая из моделей. `path` — другой итог той же формы (`C7_FULL.md`, h=5)."""
     parts = re.split(r"^## h = (\d+)\s*$", text, flags=re.M)
     m = re.search(r"\*\*Итог\.\*\*(.*)", dict(zip(parts[1::2], parts[2::2])).get(str(h), ""))
     v = re.search(r"М17 full шкалы О ([0-9]+\.[0-9]+).*?\(\+?(-?[0-9]+\.[0-9]+) %\)", m.group(1)) if m else None
     if not v:
-        probs.append(f"{C4}: h = {h}: нет строки «Итог» с М17 full шкалы О и отклонением от цели")
+        probs.append(f"{path}: h = {h}: нет строки «Итог» с М17 full шкалы О и отклонением от цели")
         return None
     res = re.search(r"\*\*резерв = ([^\s(*]+)", m.group(1))
     if res and res.group(1) not in RESERVE_BASE:
-        probs.append(f"{C4}: h = {h}: резерв «{res.group(1)}» не опознан")
+        probs.append(f"{path}: h = {h}: резерв «{res.group(1)}» не опознан")
         return None
     base = RESERVE_BASE[res.group(1)] if res else ""
     keys = re.search(r"Ключей: (\d+)", m.group(1))
-    return Hyb(h, float(v.group(1)), float(v.group(2)), bool(res), (), 0, None, None, {}, base=base, file="C4_FULL.md", keys=int(keys.group(1)) if keys else 0)
+    return Hyb(h, float(v.group(1)), float(v.group(2)), bool(res), (), 0, None, None, {}, base=base, file=Path(path).name, keys=int(keys.group(1)) if keys else 0)
+
+
+def accepted_c7(text: str, h: int) -> tuple:
+    """Принятая на dev ступень цикла 7 из строки «Итог» (`принято на dev: ступень ANC`); нет — пусто (F ≡ B0)."""
+    parts = re.split(r"^## h = (\d+)\s*$", text, flags=re.M)
+    m = re.search(r"\*\*Итог\.\*\*\s*принято на dev: ступень (\w+)", dict(zip(parts[1::2], parts[2::2])).get(str(h), ""))
+    return (m.group(1),) if m else ()
 
 
 def parse_md(text: str) -> tuple[float, float] | None:
@@ -111,6 +120,15 @@ def read(root: Path) -> tuple[dict, list, list]:
             files.append(c4)
             if hb is not None:
                 out[h] = hb._replace(n_r1=out[h].n_r1, accepted=out[h].accepted if h == 1 else (), c=out[h].c, o=out[h].o)
+    c7 = root / C7
+    if C7_H in out and c7.is_file():  # выпуск R7, (109): h=5 — итог цикла 7 (ANC принят на dev), не резерв
+        text = c7.read_text(encoding="utf-8")
+        files.append(c7)
+        hb, acc7 = parse_c4(text, C7_H, probs, C7), accepted_c7(text, C7_H)
+        if hb is not None and not acc7:
+            probs.append(f"{C7}: h = {C7_H}: в «Итог» нет «принято на dev: ступень …» — канал гибрида h5 не C7")
+        elif hb is not None:
+            out[C7_H] = hb._replace(n_r1=out[C7_H].n_r1, accepted=acc7, same=False, c=out[C7_H].c, o=out[C7_H].o)
     md = root / DIR / MD1
     if 1 in out and md.is_file():  # Р4-H1: full h=1 посчитан, шкала С — решение цикла 2, шкала О — цель по (48)
         files.append(md)
@@ -127,7 +145,9 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
     if hb is None:
         return None
     acc = f"принятых ступеней {len(hb.accepted)} из {hb.n_r1}" + (f": {', '.join(hb.accepted)}" if hb.accepted else "") + f" ({FILES[h][1]})"
-    if hb.file and hb.accepted:  # h=1: принятая на dev ступень D1 цикла 2 над B0 = L, посчитана на ключах FIX
+    if hb.file == "C7_FULL.md":  # h=5: ступень цикла 7 принята на dev, full посчитан; прежние числа цикла 2 и 4 — справочно
+        acc = f"цикл 7: принята на dev ступень {', '.join(hb.accepted)} (якорь w·ℓ над HAR-C + КЛ1, (109), {hb.file}); цикл 4 — резерв HAR-C, справочно"
+    elif hb.file and hb.accepted:  # h=1: принятая на dev ступень D1 цикла 2 над B0 = L, посчитана на ключах FIX
         acc = f"цикл 4, ряд T4C4K.full_h1 ({hb.file}): новых ступеней не принято; {acc}"
     elif hb.file:  # цикл 4 последний (63): ступени цикла 2 для итога не важны, называется результат цикла 4
         acc = f"цикл 4: ступени не приняты ((63), {hb.file}); цикл 2: {acc}"
@@ -158,6 +178,8 @@ def overrides(h: int, target, src: dict, probs: list) -> Ov | None:
     head = (f"резерв = {base} ({eq}; ступени не приняты, в достижения гибрида не входит, (47))" if not hb.accepted else f"{eq} ({base})") if hb.same else "F ≠ H"
     if h == 1 and hb.file:  # подпись ключей: шкала О на ключах FIX, не шкала С цикла 2
         head = f"F, D1 над B0 = L, М17 шкалы О на ключах FIX{f', {hb.keys} строк' if hb.keys else ''}, T4C4K.full_h1"
+    if hb.file == "C7_FULL.md":  # h=5: C7 ANC; резерв HAR-C — справочная строка, не канал гибрида
+        head = f"C7 ANC (ядро HAR-C + якорь ML), принят на dev, М17 шкалы О на ключах FIX{f', {hb.keys} строк' if hb.keys else ''}; резерв HAR-C — справочно (47)"
     cal = f"{f3(hb.m17)} ({head}){mark}"
     pct = f"{hb.goal_pct:+.2f}".replace(".", ",")
     goal = "" if target is None else f"; цель {f3(target)} {'достигнута' if ok else 'не достигнута'} ({pct} %)"

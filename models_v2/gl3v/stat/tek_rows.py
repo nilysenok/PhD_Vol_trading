@@ -1,18 +1,22 @@
 """Строки текущей матрицы сравнений (Р4-STAT, п. 6): ряды гибрида, рекомендованные версии, расширенные модели; технический прогон модуля, не вывод по H1.
 
 Гибрид h = 1 — `f_F` файла `T4C4K.full_h1` (D1 над B0 = L, dev и full; RASH Д-1: прежний `T4.F.h1` цикла 1 ≡ B0 под подписью «D1 принята» убран).
-h = 5, 22 — резерв: при непринятых ступенях строка называется «резерв = <модель>» ((47)), в таблицы достижения целей не входит.
+h = 5 — `f` файла `T4C7H5.ANC.full_h5` (C7 ANC: якорь w·ℓ над HAR-C + КЛ1, принят на dev, выпуск FIX R7, толкование (109)); резерв HAR-C остаётся справочной строкой, не каналом гибрида.
+h = 22 — резерв: при непринятых ступенях строка называется «резерв = <модель>» ((47)), в таблицы достижения целей не входит.
 """
 from __future__ import annotations
 
 import pandas as pd
 
 from ..common.data import ROOT
+from . import c7h5
 from . import res as RES
 from . import series as S
 
 T4K = ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
-HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX")}  # h5, h22 — резерв из карточки цикла 4
+C7H5 = c7h5.OUT
+HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX"),
+               5: (C7H5, "f", c7h5.LABEL)}  # h22 — резерв из карточки цикла 4
 LGB22 = ROOT / "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"  # full-файл версии T3c3.F3: в FIX_h22.json перечислен только dev-файл
 OVERRIDE = {(22, "T3c3.F3", "KL0"): LGB22}
 
@@ -33,6 +37,7 @@ EXT = (("gjr", "GJR-GARCH (M7-GJRZ)"), ("lstm", "LSTM (M7)"), ("gru", "GRU (M7)"
 
 def read_hybrid_file(path, col: str) -> pd.DataFrame:
     d = pd.read_parquet(path, filters=[("date", "<=", pd.Timestamp(f"{S.LAST}-12-31"))])
+    d = d.drop(columns=["f"]) if col != "f" and "f" in d.columns else d  # файл с двумя рядами (f — гибрид, f_B0 — резерв): берётся только названный
     out = d.rename(columns={col: "f"})[["date", "ticker", "rv", "f"]].copy()
     out["date"] = pd.to_datetime(out["date"])
     return out[out["date"].dt.year.between(2017, S.LAST)].reset_index(drop=True)

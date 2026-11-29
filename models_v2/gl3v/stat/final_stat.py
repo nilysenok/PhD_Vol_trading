@@ -10,7 +10,7 @@ import numpy as np
 from ..common import stats
 from . import boot, core
 
-FAMILIES = {"main": 9, "extended": 9, "new_old": 12, "recommended": 9}  # объявленное число гипотез семейства (DMF_CARD §3); recommended — Р5-FIXV, (98): отдельный Холм, m = 9
+FAMILIES = {"main": 9, "extended": 9, "new_old": 12, "recommended": 9, "reserve": 1}  # объявленное число гипотез семейства (DMF_CARD §3); recommended — Р5-FIXV, (98): отдельный Холм, m = 9; reserve — Р5-FIXR7, (109): одна справочная строка h5 (гибрид против резерва HAR-C), статуса гипотезы не даёт
 ALPHA = 0.05
 CI_PCT = (2.5, 97.5)  # 95 % двусторонний интервал Δ
 NO_DATA = "недостаточно данных"

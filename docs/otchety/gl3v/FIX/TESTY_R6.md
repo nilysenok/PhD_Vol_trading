@@ -22,3 +22,17 @@
 - Вне моих файлов (RED_V6, классы а/г): `fixv5b_cov101` ×2, `t2019_calc::…resolve_full…`, `t2019_snap` ×3, `stat_kl_cols` ×2, `stat_res`, `stat_seed_ni` ×4, `stat_slozh2_gen`, `svod_povtor`, `cov_matrix` ×2, `cov_verify` ×2 (последние четыре — (106)).
 
 Прогон: `pytest -q tests/test_gl3v_{fix_h_r4,fix_h_r4b,cov_cells,t1s4_roles,fixt_manifest}*.py` — 74 passed, 1 failed (выше). Общий прогон по маске листа: 22 failed (21 различных; `fixv5b_cov101` собран двумя масками), 696 passed.
+
+## Р5-FIXV2 после R6: `fixv5b_cov101`
+
+Тесты были закреплены под промежуточный выпуск (пометка «HAR-RV, заменяется (101)», рекомендованная `T1S2.R1`; класс № 224 (г)). Переписаны под смысл, не зависящий от выпуска.
+- Основание HAR-J h1/h5 (STATUSY/cov): «со скачками», «HAR-RV», «контроль», «(101)»; у h22 HAR-RV нет. Мутанты: «контроль»→«замена», «со скачками»→«без скачков» — проверка основания их не пропускает.
+- Живой FIX: `roles_without_jump` пуст (h1, h5, h22); архив `*_5f5e6188.json` хранит прежние роли (`T1S2.R1`, `T1-U5-K6x0`), проверка скачков на нём красная. Мутант «архив переписан на новые роли» отличается от закреплённых ролей.
+- Прогон: `pytest -q tests/test_gl3v_fixv5b_*.py tests/test_gl3v_fixt_*.py tests/test_gl3v_t1s4_roles.py` — 53 passed.
+
+## Р5-COVT: `cov_verify` после повторной проверки (106), класс № 224 (г)
+
+- `cov_verify::test_real_ready_rows_carry_sha_and_time_from_last_verdict`: зашитые «14:42»/«13:59» убраны. Ожидание читается из `VERIFY_STATUS_ITOG.csv` своим разбором csv (`_own_rows`, не кодом `cov`): последняя строка «воспроизведено» объекта блока 3.7 (сейчас 29.11 00:52) — время и sha[:12] в ячейке матрицы «Таблица 3.8»; время первого вердикта не подставлено.
+- Новый `test_own_parser_last_not_first_on_synthetic_and_first_mutant_caught`: синтетический реестр («расхождение» раньше «воспроизведено»); последняя строка ≠ первой, мутант «первая строка» даёт другое время — ловится.
+- Остальные `cov_*` (cells, final, matrix, status, verify_slides): зашитых времён и sha вердиктов нет (в matrix/verify_slides sha и время — синтетические, из временного реестра).
+- Прогон: `pytest -q tests/test_gl3v_cov*.py` — 59 passed.

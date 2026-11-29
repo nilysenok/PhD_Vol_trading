@@ -15,6 +15,7 @@ from pathlib import Path
 from ..m7z import frz
 from . import fix_h_num as N
 from . import fix_h_r4 as R4
+from . import fix_h_s7 as S7
 from . import fix_h_src as S
 from . import fix_h_ver as V
 
@@ -104,11 +105,13 @@ def team_plan(team: str, h: int, kal: dict, rows: list) -> dict:
 def plan(h: int, kal: dict | None = None, rows: list | None = None) -> dict:
     kal = S.read_kal() if kal is None else kal
     rows = V.read_rows() if rows is None else rows
-    return R4.apply(h, {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}})  # переиздание Р4-FIX: роли и новые версии из FIX_R4_SPEC.csv
+    pl = R4.apply(h, {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}})  # переиздание Р4-FIX: роли и новые версии из FIX_R4_SPEC.csv
+    pl["hybrid"] = S7.block(h)  # Р5-FIXR7: канал гибрида h5 (C7 ANC), (109); для h1, h22 — None
+    return pl
 
 
 def blockers(pl: dict) -> list:
-    return [b for t in pl["teams"].values() for b in t["blockers"]]
+    return [b for t in pl["teams"].values() for b in t["blockers"]] + [f"гибрид: {x}" for x in (pl.get("hybrid") or {}).get("problems", [])]
 
 
 def print_plan(pl: dict) -> None:
@@ -125,6 +128,9 @@ def print_plan(pl: dict) -> None:
                 print("     не хватает:", x)
         for b in tp["blockers"] if not tp["versions"] else []:
             print("  НЕТ:", b)
+    if pl.get("hybrid"):
+        hb = pl["hybrid"]
+        print(f"-- канал гибрида {hb['id']} ({hb.get('kl', '—')}); М17 full {(hb.get('numbers') or {}).get('m17_full')}; рядов {len(hb.get('series', {}))}")
     bl = blockers(pl)
     print("Готово к заморозке: " + ("да" if not bl else "НЕТ"))
     for b in bl:
@@ -156,6 +162,8 @@ def freeze(h: int, rev: str, out: Path = OUT) -> int:
     groups, _ = _code(pl)
     Path(out).mkdir(parents=True, exist_ok=True)
     doc = {"v": VERSION, "h": h, "release": R4.RELEASE, "commit": frz.resolve_commit(rev), "code": groups, "versions": [v for t in pl["teams"].values() for v in t["versions"]]}
+    if pl.get("hybrid"):
+        doc["hybrid"] = pl["hybrid"]
     frz.write(path, doc)
     print(f"записано {path}")
     return 0
@@ -181,7 +189,8 @@ def check(h: int, out: Path = OUT) -> int:
         ch = [f for f, s in files.items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
         if ch:
             warn.append(f"код {g} изменён после заморозки: {', '.join(ch[:5])}" + (" …" if len(ch) > 5 else ""))
-    return frz.report(red, warn, f"заморозка h = {h}: ряды и числа совпали")
+    hr, hw = S7.check(fz, h)  # Р5-FIXR7: блок `hybrid` (h5) — sha рядов и числа красные, код — предупреждение
+    return frz.report(red + hr, warn + hw, f"заморозка h = {h}: ряды и числа совпали")
 
 
 def _ne(a, b) -> bool:

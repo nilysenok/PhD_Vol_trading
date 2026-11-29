@@ -1,0 +1,15 @@
+# Красные тесты после R7 (Р5-FIXR7, класс № 224 (г))
+
+Прогон: `pytest -q tests/test_gl3v_{fix,t2019,t2ust,stat,tab3,svod,pres,cov,fig4,t4fix,t1s4,fixv5b,fixt}*.py` — 41 красный, 688 зелёных. Все `--check` / `--check-known` команд цепочки — rc 0. Тесты не правились (автор реализации тесты не меняет).
+
+Причина у всех одна из трёх: тест закрепил прежний канал h5 («резерв HAR-C»), прежнее число, либо синтетический корень без данных гибрида.
+
+| группа | тесты | прежнее закреплённое | новое верное значение |
+|---|---|---|---|
+| (а) канал h5 | `stat_final_rows::test_reserve_signature_h5_h22[5]`, `stat_res::test_h5_reserve_is_harc`, `stat_res::test_signature_and_frames_h22_full_and_dev`, `tab3_dm::test_h1_hybrid_computed_h5_h22_are_reserve_in_real_table`, `svod_povtor::test_real_svod_hybrid_reserve_and_h1_from_full_md`, `svod_povtor::test_s_table_known_answers_and_general_table_unchanged`, `pres_claims::test_mutant_reserve_label_dropped_in_table_row_is_caught`, `pres_claims::test_mutant_h1_confirmed_is_caught[SLAJD_16.md]` | гибрид h5 = резерв HAR-C, М17 0,6106, «резерв» в каждой строке h5 | гибрид h5 = `T4C7H5.ANC`, М17 full 0,6166 (dev 0,3682), подпись «C7 ANC (ядро HAR-C + якорь ML), принят на dev»; резерв HAR-C — отдельная справочная строка (`FINAL_ZH7.csv`) |
+| (а) cov | `cov_cells::test_counters_known`, `cov_cells::test_matrix_separates_…`, `cov_final::test_hybrid_c4_known_answer`, `cov_final::test_real_cells_hybrid_reserve_is_not_achievement`, `cov_final::test_mutant_reserve_counted_as_hybrid_is_caught`, `cov_final::test_main_dm_known_answer_from_final`, `cov_matrix::test_independent_check_…`, `cov_matrix::test_figures_ready_…`, `cov_status::test_known_statuses`, `cov_verify::test_real_counts_6_7_8`, `cov_verify::test_mutants_change_real_counts` | гибрид h5 — «резерв», статус «резерв», 12 ячеек с прежними счётчиками | h5 читается из `T4/C7/C7_FULL.md`; статус «проводится проверка» до `VERIFY_R7.md` (106); число 0,6166; DM h5 против HAR-J +2,95 %, p Холма 0,2221 |
+| (а) stat | `stat_gen::test_tekushchie_holm_m_and_status_rules`, `stat_kl_cols::*` (2), `stat_seed_ni::*` (4), `stat_slozh2_gen::test_s2_candidates_…` | прежние базы / sha семейств и вердиктов | семейства Холма: main 9, extended 9, new_old 12, recommended 9, reserve 1 (новое); числа основных сравнений h5 — в `FINAL_ZH1.csv` |
+| (г) фикстура | `fix_h::*` (7), `fixt_manifest::test_new_versions_of_release_are_not_marked_reproduced` (2) | синтетический корень без данных гибрида; `--plan 5` в нём «НЕТ» (блок `hybrid` обязателен в h5) | фикстуре нужны `T4C7H5.full_h5_O.pkl`, parquet и `C7_FULL.md`; на живых данных `fix_h --plan 5` — «Готово к заморозке: да», `--check 5` — «ряды и числа совпали» |
+| (п) прежние | `t2019_calc::test_resolve_full_prefers_…`, `t2019_snap::*` (3), `t1s4_roles::test_previous_fix_h1_h5_…` | красные уже до R7 (число новых пар 6 вместо 3; снимок архива) | без изменений от R7; `t2019 --check` rc 0, ids `.F6` сохранены (105) |
+
+Не из этого листа: `tests/test_s18_w1_reg_dry_snap.py` (нет ключей `S.W12.*`) — вне владения.

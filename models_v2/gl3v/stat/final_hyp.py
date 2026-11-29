@@ -61,6 +61,8 @@ def row_h18(r: dict, res: dict, n_reg: int | None) -> dict:
 
 def status_row(r: dict) -> str:
     """Статус строки: нет данных или резерв гибрида — «недостаточно данных», иначе статус (45)."""
+    if r.get("family") == "reserve":  # Р5-FIXR7: строка против резерва HAR-C — справка, не гипотеза
+        return "справочно"
     return FS.NO_DATA if (r["data"] != "да" or r["reserve"]) else r["status_raw"]
 
 

@@ -58,6 +58,11 @@ def _own(c, ex: set, ind: dict, root) -> tuple:
 def _hybrid(c, root) -> tuple:
     if c.rec_id.startswith("резерв"):
         return "резерв", f"{c.rec_id}; цикл 4 исчерпан (63); цель не засчитывается (47); М17 резерва {src.f4(c.best)}"
+    if c.h == 5:  # выпуск FIX R7, (109): C7 ANC принят на dev; до независимой проверки итога h5 (106) — проверка
+        if not fin.hybrid_h5_verified(root):
+            return "проводится проверка", "независимой проверки итога h5 (C7 ANC, T4C7H5) нет: выпуск R7, повторная проверка итоговых файлов (106)"
+        return ("горизонт завершён, цель не достигнута",
+                f"цикл 7: принят ANC, М17 шкалы О {src.f4(c.best)} против цели {src.f4(c.target)}; против резерва HAR-C польза не доказана (справочно); VERIFY_R7.md")
     if not fin.hybrid_h1_verified(root):
         return "проводится проверка", "независимой проверки итога h1 нет (VERIFY_R4.md п. 1)"
     return ("горизонт завершён, цель не достигнута",

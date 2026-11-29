@@ -1,7 +1,7 @@
 {
  "1": {
-  "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
-  "manifest_sha256": "47396bbd794ce3157e9596ef6ca8e973dc74ba6db1186cd46d103adfd5c1ab92",
+  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
+  "manifest_sha256": "b4d51f6e292672872aeeb84a08a426a1521c67d692787fcbafe80778fadd99ab",
   "versions": [
    {
     "h": 1,
@@ -161,8 +161,8 @@
   ]
  },
  "22": {
-  "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
-  "manifest_sha256": "1a8def546670c757eed09c37f4264ec529c8b49fe664f0b585b6b6842ccbda78",
+  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
+  "manifest_sha256": "06855801c97a09d193f33629014a717bee7d341700d480d306e3f19fc21cec69",
   "versions": [
    {
     "h": 22,
@@ -261,8 +261,8 @@
   ]
  },
  "5": {
-  "commit": "5f5e6188e46e76f04df9a11fb986b1fd5a891c98",
-  "manifest_sha256": "8bb9930b3eb503a7c915f477143dc1d6ff813fd47fe5ec530bf3ff9ed8a39ae1",
+  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
+  "manifest_sha256": "deb9e7c99ad9707730f2e42f4eb9cee82322a00b991dc0dd132fc23ce23116a9",
   "versions": [
    {
     "h": 5,
@@ -514,9 +514,10 @@
   "files": {
    "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
    "data/regen/gl3v/T4/T4C4K.full_h1.parquet": "5fa3074d9d4d6871f1abc04a1eb9685b4e78400055fe22ae5034b6ec0136e5fe",
+   "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet": "7fce80242a25fe0bce6cf6efd4318057c939281ba55c7ddafe39a0420be23013",
    "docs/otchety/gl3v/T4/C4/C4_CARD.md": "f448d7316f7c6044e6daf8fe6a5d409fa2dff8ad1d5fca67ce8a468f01088cc9"
   },
-  "n_registry": 38556,
+  "n_registry": 38604,
   "ni_fix_sha": "861bfa18493da72b5e200881dddd34163577ccbe8e0c8e6b7c6eee17a6b3506c"
  }
 }

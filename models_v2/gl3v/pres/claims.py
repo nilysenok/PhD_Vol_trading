@@ -31,7 +31,8 @@ def check_text(text: str) -> list[str]:
         if BARE_H1.search(ln) and "подтвержд" in low and "не подтвержд" not in low and "недостаточно" not in low:
             bad.append(f"{i}: H1 подана как подтверждённая (66): {ln[:90]}")
         if "гибрид" in low and LATE_H.search(ln):
-            if "резерв" not in low:
+            only5 = not re.search(r"\bh\s?22\b|H = 22", ln)  # h5 с выпуска FIX R7: гибрид — C7 ANC (109); подпись «C7 ANC» вместо «резерв»
+            if "резерв" not in low and not (only5 and "c7 anc" in low):
                 bad.append(f"{i}: гибрид h5/h22 без слова «резерв» (47): {ln[:90]}")
             if ACHIEVE.search(low):
                 bad.append(f"{i}: резерв подан как достижение гибрида (47): {ln[:90]}")

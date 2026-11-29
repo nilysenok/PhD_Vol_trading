@@ -18,16 +18,30 @@ CONFIRMED = "подтверждена по принятому критерию"
 PARTIAL = "подтверждена частично"
 
 
+C7_FILE = f"{src.OT}/T4/C7/C7_FULL.md"  # цикл 7 гибрида: итог на full; h = 5 с выпуска FIX R7 ((109)) — C7 ANC, принят на dev
+VERIFY_R7_FILE = f"{src.OT}/VERIFY_R7.md"
+
+
 def hybrid_c4(root, h: int) -> tuple:
-    """(М17 гибрида шкалы О, принято ступеней, 'резерв = <модель>' или '') по `C4_FULL.md`; не нашли строку «Итог» — отказ."""
-    parts = re.split(r"^## h = (\d+)\s*$", src.text(root, C4_FILE), flags=re.M)
+    """(М17 гибрида шкалы О, принято ступеней, 'резерв = <модель>' или '') по `C4_FULL.md`; h = 5 — по `C7_FULL.md` («принято на dev: ступень …»); не нашли строку «Итог» — отказ."""
+    path = C7_FILE if h == 5 else C4_FILE
+    parts = re.split(r"^## h = (\d+)\s*$", src.text(root, path), flags=re.M)
     body = dict(zip(parts[1::2], parts[2::2])).get(str(h))
     m = re.search(r"\*\*Итог\.\*\*(.*)", body or "")
     v = re.search(r"М17 full шкалы О ([0-9]+\.[0-9]+)", m.group(1)) if m else None
     if not v:
-        raise SystemExit(f"ОТКАЗ: {C4_FILE}: h = {h}: нет строки «Итог» с «М17 full шкалы О»")
+        raise SystemExit(f"ОТКАЗ: {path}: h = {h}: нет строки «Итог» с «М17 full шкалы О»")
     res = re.search(r"\*\*резерв = ([^\s(*]+)", m.group(1))
-    return float(v.group(1)), int("принята цепочка" in m.group(1)), (f"резерв = {res.group(1)}" if res else "")
+    return float(v.group(1)), int("принята цепочка" in m.group(1) or "принято на dev: ступень" in m.group(1)), (f"резерв = {res.group(1)}" if res else "")
+
+
+def hybrid_h5_verified(root) -> bool:
+    """Независимая проверка итога h5 (C7 ANC, (106)): `VERIFY_R7.md` называет `T4C7H5` и «воспроизведено»; файла нет — не проверен."""
+    try:
+        t = src.text(root, VERIFY_R7_FILE)
+    except (OSError, SystemExit):
+        return False
+    return "T4C7H5" in t and "воспроизведено" in t and "не воспроизведено" not in t
 
 
 def dm_main(root) -> list:

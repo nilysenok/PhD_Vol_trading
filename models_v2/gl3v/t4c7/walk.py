@@ -1,14 +1,13 @@
 """Помесячный проход варианта цикла 7 (K7-9; ARH7 разд. 5–6): ANC, LIN, GBM и их контроли и абляции поверх `common/proc_r.py` (`closed_pool`, `blocks`, `decide`).
 Кадр подаёт вызывающий: `Rows` (ln F⁰, ℓ, блоки x, y, d, t⁺) и для GBMp `tree` (те же строки, сдвинутые входы деревьев); LINk, к2, абляции — иной набор или порядок
 столбцов X, проход их не знает; ANC проход лишает X сам. Месяц с первым торговым днём D: пул — пары с t⁺ < D строго, включение — ≥ 252 закрытых дат (иначе ln A ≡ 0).
-Блоки валидации — 3 последних по L_b = min(84, ⌊n/6⌋) дат t⁺; T_b — пары с t⁺ раньше min d блока (эмбарго h сессий), V_b ∉ T_b. Валидация — обычная QLIKE в
-М17-свёртке на итоге F = F⁰·A (S по бумаге по T_b); точка допущена при выигрыше против θ = 0 минимум в 2 блоках из 3. Выбор — `PR.decide` (`r_walk.py:51-59`: больше блоков
-с выигрышем, ничья — более сильное сжатие; ARH7 разд. 5 п. 6 пишет «средний выигрыш», но «действует реализация модуля»). GBM: сначала LIN на том же T_b, затем деревья
-(50, 100, 200 или 0 = LIN), выигрыш деревьев — против LIN. c_T, m_T, κ — по бумаге; q = 0,99 — `proc_r_loss.Q`."""
+Блоки валидации — 3 последних по L_b = min(84, ⌊n/6⌋) дат t⁺; T_b — пары с t⁺ раньше min d блока (эмбарго h сессий; `RSpec.embargo` None — из данных), V_b ∉ T_b. Валидация —
+обычная QLIKE в М17-свёртке на итоге F = F⁰·A (S по бумаге по T_b); точка допущена при выигрыше против θ = 0 минимум в 2 блоках из 3. Выбор — `PR.decide` (больше блоков
+с выигрышем, ничья — более сильное сжатие; «действует реализация модуля»). GBM: сначала LIN на том же T_b, затем деревья (50, 100, 200 или 0 = LIN), выигрыш деревьев — против LIN."""
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import SimpleNamespace as NS
 
 import numpy as np
@@ -17,7 +16,8 @@ from models_v2.gl3v.common import proc_r as PR
 from models_v2.gl3v.common.proc_r_loss import ell as QLIKE
 from models_v2.gl3v.t4c7 import s_op as S
 from models_v2.gl3v.t4c7.gbm import GRID as TREES, GbmDesign
-from models_v2.gl3v.t4c7.lin import LinDesign, Rows, std_apply, ticker_cm
+from models_v2.gl3v.t4c7.lin import LinDesign, Rows, ticker_cm
+from models_v2.gl3v.t4c7.walk_trees import Trees as _Trees
 
 V, LEVEL_TOL, NAN3 = "proc_r/1", 1e-12, (float("nan"),) * 3
 
@@ -31,7 +31,7 @@ class RSpec:
     block_max: int = 84
     rule_k: int = 2
     min_pool: int = 252
-    embargo: int = 1                    # сессий = h
+    embargo: int | None = None          # сессий; None — из данных: max (t⁺ − d) в сессиях кадра (= h), класс № 99; явное значение (в т. ч. 0) не трогается
 
     def block_len(self, n_dates: int) -> int:
         return min(self.block_max, n_dates // 6)
@@ -68,17 +68,6 @@ class RFit:  # снимок месяца (в ряд); point: None ⇒ θ = 0; li
                     n_dates=self.n_dates, n_pairs=self.n_pairs, params=json.dumps(self.params))
 
 
-class _Trees(GbmDesign):  # GBM с настраиваемым входом деревьев: столбцы X (GBM.nr — без r) и ℓ
-    def __init__(self, lin, var):
-        super().__init__(lin)
-        self.cols, self.use_ell = var.tree_cols, var.tree_ell
-
-    def _tree_x(self, gp, rows):
-        x = std_apply(gp.std, rows.X, rows.tk)
-        x = x if self.cols is None else x[:, list(self.cols)]
-        return np.column_stack([rows.ell, x]) if self.use_ell else x
-
-
 def m17(y, lnf, tk) -> float:
     q, tk = QLIKE(y, lnf), np.asarray(tk)
     return float(np.mean([q[tk == u].mean() for u in np.unique(tk)]))
@@ -89,9 +78,10 @@ def closed(tp, D) -> np.ndarray:
 
 def blocks_of(d, tp, P, spec: RSpec) -> list:
     """[(T_b, V_b)]: V_b — `PR.blocks`, T_b — пары пула с t⁺ строго раньше первой даты d блока (эмбарго `spec.embargo` сессий)."""
-    lb = spec.block_len(len(np.unique(tp[P])))
     cal = np.unique(np.concatenate([d[P], tp[P]]))
-    out = []
+    if spec.embargo is None:                # из данных: наибольший t⁺ − d пар пула в сессиях календаря (= h)
+        spec = replace(spec, embargo=int((np.searchsorted(cal, tp[P]) - np.searchsorted(cal, d[P])).max()))
+    lb, out = spec.block_len(len(np.unique(tp[P]))), []
     for _, Vb in PR.blocks(tp, P, spec.n_blocks, lb):
         i = int(np.searchsorted(cal, tp[Vb].min())) - spec.embargo
         if i < 0:

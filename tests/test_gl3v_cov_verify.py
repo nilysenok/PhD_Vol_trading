@@ -1,6 +1,7 @@
 """Р4-COV3: матрица читает VERIFY_STATUS_ITOG.csv со снимком sha; «готов» = файл на диске = sha последней строки «воспроизведено» (п. 18 блока)."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import sys
 from pathlib import Path
@@ -83,7 +84,26 @@ def test_real_ready_rows_carry_sha_and_time_from_last_verdict(real_rows):
     last = itog.last_rows(src.ROOT)
     for key, obj in (("Таблица 3.7", "Таблица 3.6"), ("Рисунок 3.5", "Рисунок 3.5")):  # docx 3.7 → объект блока «Таблица 3.6»; рисунок 3.5 исправлен в 14:42
         assert last[obj]["sha256"][:12] in rows[key][M.HEAD[6]] and last[obj]["время"] in rows[key][M.HEAD[6]]
-    assert "14:42" in rows["Таблица 3.8"][M.HEAD[6]] and "13:59" not in rows["Таблица 3.8"][M.HEAD[6]]  # docx 3.8 → блок 3.7: последняя строка 14:42, не первая 13:59 «расхождение»
+    # docx 3.8 → блок 3.7; ожидание читается из входа своим разбором csv (не кодом cov): последняя «воспроизведено», не первая
+    mine = _own_rows(src.ROOT / src.OT / "VERIFY_STATUS_ITOG.csv", "Таблица 3.7")
+    good = [r for r in mine if r["вердикт"].strip() == "воспроизведено"]
+    cell = rows["Таблица 3.8"][M.HEAD[6]]
+    assert len(mine) > 1 and good[-1]["время"] in cell and good[-1]["sha256"][:12] in cell
+    assert mine[0]["время"] == good[-1]["время"] or mine[0]["время"] not in cell  # время первого вердикта не подставлено
+
+
+def _own_rows(path, obj):
+    with open(path, encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if r["объект"].strip() == obj]
+
+
+def test_own_parser_last_not_first_on_synthetic_and_first_mutant_caught(tmp_path):
+    p = tmp_path / "r.csv"
+    p.write_text(HEAD + "О,расхождение," + "1" * 64 + ",28.11 13:59,a\nО,воспроизведено," + "2" * 64 + ",29.11 00:52,b\n", encoding="utf-8")
+    rs = _own_rows(p, "О")
+    last = [r for r in rs if r["вердикт"] == "воспроизведено"][-1]
+    assert last["время"] == "29.11 00:52" and last["sha256"] == "2" * 64
+    assert rs[0]["время"] != last["время"]  # мутант «первая строка объекта» даёт 28.11 13:59 — отличается
 
 
 def test_mutants_change_real_counts(monkeypatch):

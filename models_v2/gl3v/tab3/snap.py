@@ -37,6 +37,15 @@ def _hyb_h1() -> dict:
     return {"status": "готов", "files": ok[:1], "md": load.rel(md)}
 
 
+def _hyb_h5(d: dict) -> dict:
+    """Гибрид h = 5 — C7 ANC (выпуск FIX R7, (109)): блок `hybrid` манифеста FIX_h5.json; ряд — parquet `stat.c7h5` (колонки `f` — гибрид, `f_B0` — резерв HAR-C, справочно)."""
+    hb = d["hybrid"]
+    pq = [p for p in hb["series"] if p.endswith(".parquet")]
+    if not pq:
+        raise SystemExit("FIX_h5.json: в блоке hybrid нет parquet-ряда гибрида")
+    return {"status": "готов", "id": hb["id"], "kl": hb["kl"], "files": pq, "m17_full": hb["numbers"]["m17_full"], "m17_full_b0": hb["numbers"]["m17_full_b0"]}
+
+
 def _hyb_res() -> dict:
     """Резерв гибрида на h = 5, 22 из итога цикла 4 (`C4_FULL.md`): модель и её М17 full шкалы О; не вписывается константой (толкование (67))."""
     text = spec.C4_FULL_MD.read_text(encoding="utf-8")
@@ -53,15 +62,16 @@ def _hyb_res() -> dict:
 
 def build() -> dict:
     """Собрать снимок из живых FIX и файлов; sha всех входов."""
-    fix, inputs = {}, {}
+    fix, inputs, hyb5 = {}, {}, None
     for h in spec.HS:
         p = spec.DOCS / f"FIX/FIX_h{h}.json"
         d = json.loads(p.read_text(encoding="utf-8"))
+        hyb5 = _hyb_h5(d) if h == 5 else hyb5
         vs = [_version(dict(v, h=h)) for v in d["versions"]]
         fix[str(h)] = {"file": load.rel(p), "file_sha": load.sha(p), "commit": d.get("commit"), "versions": vs}  # sha FIX — справка, не вход --check
     hyb = _hyb_h1()
     m7 = {f"{m}|{h}": load.m7_files(m, h) for m in spec.M7_FILES for h in spec.HS}
-    files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | set(hyb["files"])
+    files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | set(hyb["files"]) | set(hyb5["files"])
     for f in sorted(files):
         inputs[f] = load.sha(spec.ROOT / f)
     for k, p in spec.INPUT_TABLES.items():
@@ -70,7 +80,7 @@ def build() -> dict:
     if hyb.get("md"):
         inputs[hyb["md"]] = load.sha(spec.ROOT / hyb["md"])
     inputs[load.rel(spec.C4_FULL_MD)] = load.sha(spec.C4_FULL_MD)
-    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "hyb_res": _hyb_res(), "inputs": inputs}
+    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "hyb_h5": hyb5, "hyb_res": _hyb_res(), "inputs": inputs}
 
 
 def write(snap: dict) -> None:
@@ -100,7 +110,7 @@ def pick(snap: dict, model: str, h: int) -> dict | None:
 
 
 def hybrid_reserve(snap: dict, h: int) -> dict | None:
-    """h = 5, 22: резерв гибрида — рекомендованная версия модели, названной в итоге цикла 4 (`snap['hyb_res']`: h5 HAR-C, h22 LightGBM; (47), (67))."""
+    """h = 22: резерв гибрида — рекомендованная версия модели, названной в итоге цикла 4 (`snap['hyb_res']`: h22 LightGBM; (47), (67)); h = 5 — справочно, гибрид h5 с выпуска R7 — C7 ANC."""
     name = snap["hyb_res"][str(h)]["model"]
     got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == name and v["recommended"]]
     return got[0] if got else None

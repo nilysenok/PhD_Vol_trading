@@ -25,7 +25,7 @@ CLOSED = (  # закрытые входы: их sha печатается и св
 )
 FINAL = (  # итоговые материалы волн 4c–4f (Р4-COV2): группы файлов, снимок sha при --write
     "TAB/TAB_ITOG_*", "TAB/TAB3_SNAPSHOT.json", "TAB/CH2/2_*.csv", "TAB/CH2/CH2_TABLES.md", "FIG/FIG_ITOG_*", "FIG/FIG_UTVERZHDENIYA.md",
-    "STAT/FINAL*", "T4/C4/C4_FULL.md", "PROTOKOL_OTLOZH.md", "VERIFY_R4.md", "VERIFY_R4B.md",
+    "STAT/FINAL*", "T4/C4/C4_FULL.md", "T4/C7/C7_FULL.md", "PROTOKOL_OTLOZH.md", "VERIFY_R4.md", "VERIFY_R4B.md", "VERIFY_R7.md",
     "PRES/SLAJD_*.md", "VERIFY_STATUS_ITOG.csv",
 )
 LIVE = (f"{OT}/SVOD/TSELI.csv", f"{OT}/SVOD/STATUSY.csv")  # правит дирижёр; значения берутся, sha не печатается
