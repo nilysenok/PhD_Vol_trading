@@ -1,0 +1,261 @@
+{
+ "cfg": {
+  "cap": 764,
+  "cols": "ALL",
+  "depth": 8,
+  "fixed": null,
+  "h": 1,
+  "refit": 1,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "id": "T2-FULL",
+ "models": [
+  {
+   "anchor": 2017,
+   "fit_sec": 2.211,
+   "leaves": 11097,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2017,
+   "seed": 42,
+   "trees": 116
+  },
+  {
+   "anchor": 2018,
+   "fit_sec": 2.861,
+   "leaves": 13105,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2018,
+   "seed": 42,
+   "trees": 110
+  },
+  {
+   "anchor": 2019,
+   "fit_sec": 4.451,
+   "leaves": 21372,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2019,
+   "seed": 42,
+   "trees": 179
+  },
+  {
+   "anchor": 2020,
+   "fit_sec": 3.749,
+   "leaves": 15421,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2020,
+   "seed": 42,
+   "trees": 114
+  },
+  {
+   "anchor": 2021,
+   "fit_sec": 4.66,
+   "leaves": 17835,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2021,
+   "seed": 42,
+   "trees": 123
+  },
+  {
+   "anchor": 2022,
+   "fit_sec": 4.729,
+   "leaves": 19757,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2022,
+   "seed": 42,
+   "trees": 135
+  },
+  {
+   "anchor": 2023,
+   "fit_sec": 5.072,
+   "leaves": 21839,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2023,
+   "seed": 42,
+   "trees": 145
+  },
+  {
+   "anchor": 2024,
+   "fit_sec": 4.664,
+   "leaves": 18508,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2024,
+   "seed": 42,
+   "trees": 118
+  },
+  {
+   "anchor": 2025,
+   "fit_sec": 4.716,
+   "leaves": 20010,
+   "pred_sec_sber": 0.0262,
+   "pred_year": 2025,
+   "seed": 42,
+   "trees": 126
+  },
+  {
+   "anchor": 2017,
+   "fit_sec": 2.26,
+   "leaves": 10405,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2017,
+   "seed": 43,
+   "trees": 108
+  },
+  {
+   "anchor": 2018,
+   "fit_sec": 2.633,
+   "leaves": 13226,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2018,
+   "seed": 43,
+   "trees": 111
+  },
+  {
+   "anchor": 2019,
+   "fit_sec": 3.094,
+   "leaves": 15351,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2019,
+   "seed": 43,
+   "trees": 120
+  },
+  {
+   "anchor": 2020,
+   "fit_sec": 3.056,
+   "leaves": 13497,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2020,
+   "seed": 43,
+   "trees": 97
+  },
+  {
+   "anchor": 2021,
+   "fit_sec": 3.703,
+   "leaves": 16847,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2021,
+   "seed": 43,
+   "trees": 115
+  },
+  {
+   "anchor": 2022,
+   "fit_sec": 5.025,
+   "leaves": 25095,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2022,
+   "seed": 43,
+   "trees": 180
+  },
+  {
+   "anchor": 2023,
+   "fit_sec": 4.558,
+   "leaves": 23132,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2023,
+   "seed": 43,
+   "trees": 156
+  },
+  {
+   "anchor": 2024,
+   "fit_sec": 4.53,
+   "leaves": 22038,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2024,
+   "seed": 43,
+   "trees": 147
+  },
+  {
+   "anchor": 2025,
+   "fit_sec": 3.945,
+   "leaves": 17211,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2025,
+   "seed": 43,
+   "trees": 106
+  },
+  {
+   "anchor": 2017,
+   "fit_sec": 2.219,
+   "leaves": 10657,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2017,
+   "seed": 44,
+   "trees": 115
+  },
+  {
+   "anchor": 2018,
+   "fit_sec": 2.671,
+   "leaves": 13646,
+   "pred_sec_sber": 0.001,
+   "pred_year": 2018,
+   "seed": 44,
+   "trees": 117
+  },
+  {
+   "anchor": 2019,
+   "fit_sec": 4.318,
+   "leaves": 24211,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2019,
+   "seed": 44,
+   "trees": 207
+  },
+  {
+   "anchor": 2020,
+   "fit_sec": 3.133,
+   "leaves": 15293,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2020,
+   "seed": 44,
+   "trees": 113
+  },
+  {
+   "anchor": 2021,
+   "fit_sec": 5.133,
+   "leaves": 24978,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2021,
+   "seed": 44,
+   "trees": 188
+  },
+  {
+   "anchor": 2022,
+   "fit_sec": 3.478,
+   "leaves": 15991,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2022,
+   "seed": 44,
+   "trees": 105
+  },
+  {
+   "anchor": 2023,
+   "fit_sec": 4.027,
+   "leaves": 18428,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2023,
+   "seed": 44,
+   "trees": 118
+  },
+  {
+   "anchor": 2024,
+   "fit_sec": 3.46,
+   "leaves": 15044,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2024,
+   "seed": 44,
+   "trees": 92
+  },
+  {
+   "anchor": 2025,
+   "fit_sec": 4.642,
+   "leaves": 23406,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2025,
+   "seed": 44,
+   "trees": 152
+  }
+ ]
+}

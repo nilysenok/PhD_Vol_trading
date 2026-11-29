@@ -1,0 +1,49 @@
+{
+ "exact_h5": {
+  "series_id": "T1-FULL-FINAL",
+  "m17_dev": 0.3740384753608417,
+  "m17_full": 0.6353523391869282,
+  "goal": 0.74
+ },
+ "cjfe": {
+  "cand": "Cjfe",
+  "params": 22,
+  "m17_simple": 0.3742402124666778,
+  "loss_pct": 0.05393485406588461,
+  "upper90_pct": 0.19020023409129788,
+  "passed": true
+ },
+ "s4_p1": {
+  "cand": "P1",
+  "params": 6,
+  "m17_simple": 0.379500441315054,
+  "loss_pct": 1.4602684787823117,
+  "upper90_pct": 3.263029118674602,
+  "passed": false
+ },
+ "s2_p1": {
+  "cand": "P1",
+  "params": 6,
+  "m17_simple": 0.38010737366671554,
+  "loss_pct": 1.6225331632044204,
+  "upper90_pct": 3.3168312251483427,
+  "passed": false
+ },
+ "cjfe_full": {
+  "cand": "Cjfe",
+  "h": 5,
+  "kl": "KL1",
+  "m17_full": 0.633736591965151,
+  "m17_exact_full": 0.635352339186928,
+  "rel_pct": 0.2543072752112185,
+  "goal": 0.74,
+  "goal_met": true,
+  "dm_p1": 0.1082080928965718,
+  "n_rows": 39488,
+  "years_ok": 4,
+  "tickers_ok": 8,
+  "n_years": 9,
+  "n_tickers": 17,
+  "comps": NaN
+ }
+}

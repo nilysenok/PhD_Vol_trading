@@ -1,0 +1,869 @@
+раздел,строка,показатель,значение,источник
+(а) циклы,C1 | 1 | O,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,Строк правила R1,5,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,Что проверялось,"P1, P1h, P1e (control), L1, L2",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,Что принято,ничего,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,Принято ступеней,0,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,F dev до,"0,2809",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,F dev после,"0,2809",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | O,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Строк правила R1,5,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Что проверялось,"P1, P1h, P1e (control), L1, L2",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Что принято,L2,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Принято ступеней,1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,F dev до,"0,3969",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,F dev после,"0,3702",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | O,Примечание,,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Строк правила R1,5,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Что проверялось,"P1, P1h, P1e (control), L1, L2",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Что принято,ничего,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Принято ступеней,0,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,F dev до,"0,5355",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,F dev после,"0,5355",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | O,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Строк правила R1,16,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Что проверялось,"P1, P1h, P1e (control), X1, X1n (control), L1, L2, W1, W1s (control), W1p (control), W1n (diag), U1, U1o (diag), D1, D1r (control), G1",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Что принято,"X1n, D1",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Принято ступеней,2,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,F dev до,"0,2498",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,F dev после,"0,2437",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 1 | C,Примечание,,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Строк правила R1,16,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Что проверялось,"P1, P1h, P1e (control), X1, X1n (control), L1, L2, W1, W1s (control), W1p (control), W1n (diag), U1, U1o (diag), D1, D1r (control), G1",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Что принято,ничего,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Принято ступеней,0,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,F dev до,"0,3478",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,F dev после,"0,3478",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 5 | C,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Метрика dev,D1,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Строк правила R1,16,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Что проверялось,"P1, P1h, P1e (control), X1, X1n (control), L1, L2, W1, W1s (control), W1p (control), W1n (diag), U1, U1o (diag), D1, D1r (control), G1",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Что принято,ничего,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Принято ступеней,0,docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,F dev до,"0,4750",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,F dev после,"0,4750",docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C1 | 22 | C,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C1/C1_R1.csv
+(а) циклы,C2 | 1 | C,Метрика dev,М17,docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,Строк правила R1,13,docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,Что проверялось,"P1, P1e (control), X1, X1n (control), R1, R2, R1s (control), W1, W1s (control), W1p (control), D1, D1r (control), G1",docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,Что принято,D1,docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,Принято ступеней,1,docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,F dev до,"0,2509",docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,F dev после,"0,2465",docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 1 | C,Примечание,,docs/otchety/gl3v/T4/C2/C2H1_R1.csv
+(а) циклы,C2 | 5 | C,Метрика dev,М17,docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,Строк правила R1,13,docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,Что проверялось,"P1, P1e (control), X1, X1n (control), R1, R2, R1s (control), W1, W1s (control), W1p (control), D1, D1r (control), G1",docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,Что принято,ничего,docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,Принято ступеней,0,docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,F dev до,"0,3492",docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,F dev после,"0,3492",docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 5 | C,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C2/C2_R1.csv
+(а) циклы,C2 | 22 | C,Метрика dev,М17,docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,Строк правила R1,13,docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,Что проверялось,"P1, P1e (control), X1, X1n (control), R1, R2, R1s (control), W1, W1s (control), W1p (control), D1, D1r (control), G1",docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,Что принято,ничего,docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,Принято ступеней,0,docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,F dev до,"0,4763",docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,F dev после,"0,4763",docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C2 | 22 | C,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C2/C2H22_R1.csv
+(а) циклы,C3 | 5 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,Строк правила R1,11,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,Что проверялось,"A1, A2, A1e (control), A2e (control), A3a, A3b, A3c (diag), A4, A4s (control), A6, A6p (control)",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,Что принято,ничего,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,F dev до,"0,3708",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,F dev после,"0,3708",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 5 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Строк правила R1,11,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Что проверялось,"A1, A2, A1e (control), A2e (control), A3a, A3b, A3c (diag), A4, A4s (control), A6, A6p (control)",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Что принято,ничего,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,F dev до,"0,5265",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,F dev после,"0,5265",docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C3 | 22 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C3/C3_R1.csv
+(а) циклы,C4 | 1 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,Строк правила R1,8,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,Что проверялось,"E1, E2, E3, E3s (control), E4, E4p (control), E5, E5p (control)",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,Что принято,ничего,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,F dev до,"0,2725",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,F dev после,"0,2725",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 1 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Строк правила R1,8,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Что проверялось,"E1, E2, E3, E3s (control), E4, E4p (control), E5, E5p (control)",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Что принято,ничего,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,F dev до,"0,3708",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,F dev после,"0,3708",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 5 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Строк правила R1,8,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Что проверялось,"E1, E2, E3, E3s (control), E4, E4p (control), E5, E5p (control)",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Что принято,ничего,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,F dev до,"0,5265",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,F dev после,"0,5265",docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C4 | 22 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C4/C4_R1.csv
+(а) циклы,C5 | 1 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,Строк правила R1,3,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,Что проверялось,"M1, M1o (control), M1p (control)",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,Что принято,ничего,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,F dev до,"0,2725",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,F dev после,"0,2725",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 1 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Строк правила R1,3,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Что проверялось,"M1w, M1wo (control), M1wp (control)",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Что принято,ничего,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,F dev до,"0,3708",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,F dev после,"0,3708",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 5 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Строк правила R1,5,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Что проверялось,"Z1, Z1t (control), Z1c (control), Z2, Z2t (control)",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Что принято,ничего,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,F dev до,"0,5265",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,F dev после,"0,5265",docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C5 | 22 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C5/C5_R1.csv
+(а) циклы,C6 | 1 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,Строк правила R1,4,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,Что проверялось,"N1, N1p (control), G2, G2p (control)",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,Что принято,ничего,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,F dev до,"0,2725",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,F dev после,"0,2725",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 1 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Строк правила R1,6,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Что проверялось,"RB, RBlin (simple), RBp (control), AG, AG0 (simple), AGp (control)",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Что принято,ничего,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,F dev до,"0,3708",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,F dev после,"0,3708",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 5 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Строк правила R1,5,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Что проверялось,"ZY, ZYpool (simple), CL (control), SB, SBp (control)",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Что принято,ничего,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,F dev до,"0,5265",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,F dev после,"0,5265",docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C6 | 22 | О,Примечание,F ≡ B0 (ступени не приняты),docs/otchety/gl3v/T4/C6/C6_R1.csv
+(а) циклы,C7 | 1 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,Строк правила R1,5,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,Что проверялось,"GBM, LIN, ANC, LINk (control), GBMp (control)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,Что принято,ничего,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,F dev до,"0,2725",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,F dev после,"0,2725",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 1 | О,Примечание,"R1 против F⁰ прошли: LIN. ступень LIN прошла R1 против F⁰, но **не прошла ворота замены против B0** (а<0,5%; в бумаги<10; г DM p>=0,10; д зерно 42): F ≡ B0 (резерв по (47)), М17 dev 0.2725; ступень справочно: 0.2733",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7
+(а) циклы,C7 | 5 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,Строк правила R1,5,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,Что проверялось,"GBM, LIN, ANC, LINk (control), GBMp (control)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,Что принято,ANC,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,Принято ступеней,1,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,F dev до,"0,3708",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,F dev после,"0,3682",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 5 | О,Примечание,R1 против F⁰ прошли: ANC. принята ступень ANC (ворот нет (B0 = ядро)); F М17 dev 0.3682 против B0 0.3708,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57
+(а) циклы,C7 | 22 | О,Метрика dev,М17,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,Строк правила R1,3,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,Что проверялось,"LIN, ANC, LINk (control)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,Что принято,ничего,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,Принято ступеней,0,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,F dev до,"0,5265",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,F dev после,"0,5265",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(а) циклы,C7 | 22 | О,Примечание,"R1 против F⁰ прошли: никто. ни одна ступень не принята (не прошли R1 или контроль); F ≡ B0 (резерв по (47)), М17 dev 0.5265",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:107
+(б) ANC и LIN,ANC | 5,Статус на dev,принята на dev,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,М17 dev ступени,"0,3682",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,М17 dev базы R1 (F⁰),"0,3708",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,М17 dev B0 (ворота замены),"0,3708",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,"Δ dev к F⁰, % (плюс — лучше)","0,689",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,"p по R1 (DM, dev)","0,0805",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,Лет лучше (dev),3,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,Бумаг лучше (dev),14,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,М17 full ступени,"0,6166",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,М17 full базы (B0),"0,6106",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,"Δ full, % (плюс — лучше)","-0,988",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,p DM full,"0,7900",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,p бутстрапа full,"0,7608",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,p Холма full,"1,0000",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,Лет лучше (full),5 из 9,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,Бумаг лучше (full),5 (хуже: 12),docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,ANC | 5,Доля отказов θ = 0,"14,9 % (47 активных месяцев из 60)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:57; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Статус на dev,"прошла R1 против F⁰, но не прошла ворота замены против B0: не принята",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,М17 dev ступени,"0,2733",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,М17 dev базы R1 (F⁰),"0,2836",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,М17 dev B0 (ворота замены),"0,2725",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,"Δ dev к F⁰, % (плюс — лучше)","3,632",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,"p по R1 (DM, dev)","2,8e-07",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Лет лучше (dev),4,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Бумаг лучше (dev),17,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,М17 full ступени,"не считалось (ступень не принята, full — только принятое на dev)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,М17 full базы (B0),—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,"Δ full, % (плюс — лучше)",—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,p DM full,—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,p бутстрапа full,—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,p Холма full,—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Лет лучше (full),—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Бумаг лучше (full),—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(б) ANC и LIN,LIN | 1,Доля отказов θ = 0,"4,3 % (47 активных месяцев из 60)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
+(в) сравнение,dev | 1 | H1.4,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,"Δ, % (плюс — лучше базы)","3,902",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p DM (односторонний),"6,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p Холма,"0,0042",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p бутстрапа,"0,0020",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p бутстрапа с Холмом,"0,0140",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,База,XGBoost: T2-FULL (KL2),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,"Δ, % (плюс — лучше базы)","4,382",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p DM (односторонний),"2,9e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p Холма,"2,6e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p бутстрапа,"0,0014",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p бутстрапа с Холмом,"0,0112",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,База,LightGBM: T3c5.F2f (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,"Δ, % (плюс — лучше базы)","2,012",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p DM (односторонний),"8,0e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p Холма,"6,4e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p бутстрапа,"0,0011",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p бутстрапа с Холмом,"0,0099",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,"Δ, % (плюс — лучше базы)","1,550",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p DM (односторонний),"0,0186",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p Холма,"0,0930",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p бутстрапа,"0,0294",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p бутстрапа с Холмом,"0,1470",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,База,XGBoost: T2U.Kv.r2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,"Δ, % (плюс — лучше базы)","3,145",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p DM (односторонний),"0,0010",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p Холма,"0,0062",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p бутстрапа,"0,0029",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p бутстрапа с Холмом,"0,0174",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,База,LightGBM: T3S2.R2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,"Δ, % (плюс — лучше базы)","-0,063",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,p DM (односторонний),"0,5206",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,p бутстрапа,"0,5507",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,Гибрид,резерв = LightGBM (ступени не приняты; F цикла 4 ≡ B0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,База,HAR-J: T1-FULL-FINAL (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,"Δ, % (плюс — лучше базы)","1,837",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,p DM (односторонний),"0,3922",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,p бутстрапа,"0,3406",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.4,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,Гибрид,резерв = LightGBM (ступени не приняты; F цикла 4 ≡ B0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,База,XGBoost: T2S2.K3 (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,"Δ, % (плюс — лучше базы)","1,740",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p DM (односторонний),"0,2565",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p бутстрапа,"0,2513",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,Гибрид,резерв = LightGBM (ступени не приняты; F цикла 4 ≡ B0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,База,LightGBM: T3c3.F3 (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,"Δ, % (плюс — лучше базы)","0,000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,p DM (односторонний),"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,p бутстрапа,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,"Δ, % (плюс — лучше базы)","1,287",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p DM (односторонний),"0,2138",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p Холма,"0,7344",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p бутстрапа,"0,2103",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p бутстрапа с Холмом,"0,7815",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,База,XGBoost: T2-FULL (KL2),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,"Δ, % (плюс — лучше базы)","1,664",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p DM (односторонний),"0,0214",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p Холма,"0,1712",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p бутстрапа,"0,0276",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p бутстрапа с Холмом,"0,2208",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,Гибрид,"T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,База,LightGBM: T3c5.F2f (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,"Δ, % (плюс — лучше базы)","1,278",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p DM (односторонний),"2,2e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p Холма,"0,0020",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p бутстрапа,"0,0018",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p бутстрапа с Холмом,"0,0162",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,"Δ, % (плюс — лучше базы)","2,949",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p DM (односторонний),"0,0358",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p Холма,"0,2221",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p бутстрапа,"0,0617",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p бутстрапа с Холмом,"0,3702",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,База,XGBoost: T2U.Kv.r2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,"Δ, % (плюс — лучше базы)","2,449",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p DM (односторонний),"0,0317",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p Холма,"0,2221",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p бутстрапа,"0,0438",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p бутстрапа с Холмом,"0,3066",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,Гибрид,"C7 ANC (ядро HAR-C + якорь ML), принят на dev",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,База,LightGBM: T3S2.R2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,"Δ, % (плюс — лучше базы)","3,005",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p DM (односторонний),"0,1653",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p Холма,"0,7344",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p бутстрапа,"0,1837",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p бутстрапа с Холмом,"0,7815",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,Гибрид,резерв = LightGBM (ступени не приняты; в таблицы достижения целей не входит),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,База,HAR-J: T1-FULL-FINAL (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,"Δ, % (плюс — лучше базы)","-1,567",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,p DM (односторонний),"0,6773",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,p бутстрапа,"0,6737",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,Гибрид,резерв = LightGBM (ступени не приняты; в таблицы достижения целей не входит),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,База,XGBoost: T2S2.K3 (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,"Δ, % (плюс — лучше базы)","11,572",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p DM (односторонний),"0,1469",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p Холма,"0,7344",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p бутстрапа,"0,1563",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p бутстрапа с Холмом,"0,7815",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,Гибрид,резерв = LightGBM (ступени не приняты; в таблицы достижения целей не входит),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,База,LightGBM: T3c3.F3 (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,"Δ, % (плюс — лучше базы)","0,000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p DM (односторонний),"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p Холма,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p бутстрапа,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p бутстрапа с Холмом,"1,0000",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,Статус,недостаточно данных,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,Резерв,да,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",Элемент C7,"ANC: w·ℓ, w ∈ [0, 1] общий, ℓ = ln(M/F_K)",docs/otchety/gl3v/T4/C7/ARH7.md:141
+(г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",h,"1, 5, 22",docs/otchety/gl3v/T4/C7/ARH7.md:141
+(г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:141
+(г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",Что не перенесено и почему,"энкодер M10 (905 параметров, частный R² z сверх Z = 0,0002, REK1 1.4) и MoE с маршрутизатором — дорого, сигнала нет; совместное обучение cfg10 хуже. Нулевой эксперт заменён правом отказа R (θ = 0)",docs/otchety/gl3v/T4/C7/ARH7.md:141
+(г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",Результат элемента в C7,ANC — h1: не принята (R1 не пройдена); h5: принята (прошла R1); h22: не принята (R1 не пройдена),docs/otchety/gl3v/T4/C7/ARH7.md:141
+(г1) перенос в C7,X1 | доверие M ↔ cfg8 по состоянию «экстремальный бар» (REK1 2),Элемент C7,не входит,docs/otchety/gl3v/T4/C7/ARH7.md:142
+(г1) перенос в C7,X1 | доверие M ↔ cfg8 по состоянию «экстремальный бар» (REK1 2),h,—,docs/otchety/gl3v/T4/C7/ARH7.md:142
+(г1) перенос в C7,X1 | доверие M ↔ cfg8 по состоянию «экстремальный бар» (REK1 2),Статус переноса,не перенесён,docs/otchety/gl3v/T4/C7/ARH7.md:142
+(г1) перенос в C7,X1 | доверие M ↔ cfg8 по состоянию «экстремальный бар» (REK1 2),Что не перенесено и почему,"польза — от пула, а не от состояния (+0,06 % к NTP2); над рядом с w·ℓ — двойной учёт ML (REK1 2.3). Совместное доверие А5 требует сначала проверки идентифицируемости синтетикой — вне C7",docs/otchety/gl3v/T4/C7/ARH7.md:142
+(г1) перенос в C7,X1 | доверие M ↔ cfg8 по состоянию «экстремальный бар» (REK1 2),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:142
+(г1) перенос в C7,W5-G | множитель перерыва β·gap над X1 (REK1 3),Элемент C7,не входит,docs/otchety/gl3v/T4/C7/ARH7.md:143
+(г1) перенос в C7,W5-G | множитель перерыва β·gap над X1 (REK1 3),h,—,docs/otchety/gl3v/T4/C7/ARH7.md:143
+(г1) перенос в C7,W5-G | множитель перерыва β·gap над X1 (REK1 3),Статус переноса,не перенесён,docs/otchety/gl3v/T4/C7/ARH7.md:143
+(г1) перенос в C7,W5-G | множитель перерыва β·gap над X1 (REK1 3),Что не перенесено и почему,"на dev вредит (+0,66 %); классы перерыва Δ_d ∈ {1; ≥ 3} — около 7 дат в год, мощности нет (REK1 3.7). Переносима только формула Йенсена — она уже в семействе КЛ (KL6b)",docs/otchety/gl3v/T4/C7/ARH7.md:143
+(г1) перенос в C7,W5-G | множитель перерыва β·gap над X1 (REK1 3),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:143
+(г1) перенос в C7,"S-RCK | процедура R: уровень F, ρ_κ с c_T, m_T, сетка с θ = 0, правило «2 из 3» (REK1 4.1, 4.3)",Элемент C7,"все обучаемые части C7 через `common/proc_r.py`; c_T, m_T — по бумаге; правило блоков — по М17-свёртке панели",docs/otchety/gl3v/T4/C7/ARH7.md:144
+(г1) перенос в C7,"S-RCK | процедура R: уровень F, ρ_κ с c_T, m_T, сетка с θ = 0, правило «2 из 3» (REK1 4.1, 4.3)",h,"1, 5, 22",docs/otchety/gl3v/T4/C7/ARH7.md:144
+(г1) перенос в C7,"S-RCK | процедура R: уровень F, ρ_κ с c_T, m_T, сетка с θ = 0, правило «2 из 3» (REK1 4.1, 4.3)",Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:144
+(г1) перенос в C7,"S-RCK | процедура R: уровень F, ρ_κ с c_T, m_T, сетка с θ = 0, правило «2 из 3» (REK1 4.1, 4.3)",Что не перенесено и почему,"форма C-K (γ на границе, REK1 4.6); порог включения 630 пар на бумагу заменён 252 датами пула (наклоны общие, REK1 4.6)",docs/otchety/gl3v/T4/C7/ARH7.md:144
+(г1) перенос в C7,"S-RCK | процедура R: уровень F, ρ_κ с c_T, m_T, сетка с θ = 0, правило «2 из 3» (REK1 4.1, 4.3)",Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:144
+(г1) перенос в C7,"S-RCD | разная персистентность рыночной и собственной частей RV: ln(c_d/c_m), ln(p_d/p_m), logit ŝ_c (REK1 5.5, 5.6)",Элемент C7,"блок CMP5 (h5); ŝ_c,22 (h22)",docs/otchety/gl3v/T4/C7/ARH7.md:145
+(г1) перенос в C7,"S-RCD | разная персистентность рыночной и собственной частей RV: ln(c_d/c_m), ln(p_d/p_m), logit ŝ_c (REK1 5.5, 5.6)",h,"5, 22",docs/otchety/gl3v/T4/C7/ARH7.md:145
+(г1) перенос в C7,"S-RCD | разная персистентность рыночной и собственной частей RV: ln(c_d/c_m), ln(p_d/p_m), logit ŝ_c (REK1 5.5, 5.6)",Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:145
+(г1) перенос в C7,"S-RCD | разная персистентность рыночной и собственной частей RV: ln(c_d/c_m), ln(p_d/p_m), logit ŝ_c (REK1 5.5, 5.6)",Что не перенесено и почему,"ρ_c (на границе в 97 % месяцев), ln(Ĥ_p/A_p) — нужна HAR по компоненте, это лишний компонент; h1 — разница ρ мала (0,15, REK1 5.5)",docs/otchety/gl3v/T4/C7/ARH7.md:145
+(г1) перенос в C7,"S-RCD | разная персистентность рыночной и собственной частей RV: ln(c_d/c_m), ln(p_d/p_m), logit ŝ_c (REK1 5.5, 5.6)",Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:145
+(г1) перенос в C7,W1-A | статический робастный масштаб L^stat − ln(RV/K) (REK2 2.4–2.7),Элемент C7,"блок ROB: x̃Ws (h1); среднее за 5 и 22 сессии (h5, h22)",docs/otchety/gl3v/T4/C7/ARH7.md:146
+(г1) перенос в C7,W1-A | статический робастный масштаб L^stat − ln(RV/K) (REK2 2.4–2.7),h,"1, 5, 22",docs/otchety/gl3v/T4/C7/ARH7.md:146
+(г1) перенос в C7,W1-A | статический робастный масштаб L^stat − ln(RV/K) (REK2 2.4–2.7),Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:146
+(г1) перенос в C7,W1-A | статический робастный масштаб L^stat − ln(RV/K) (REK2 2.4–2.7),Что не перенесено и почему,"динамика фильтра (на панели −0,09 %, на SBER не подтверждена), перенос через ночь, место внутри C-K",docs/otchety/gl3v/T4/C7/ARH7.md:146
+(г1) перенос в C7,W1-A | статический робастный масштаб L^stat − ln(RV/K) (REK2 2.4–2.7),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:146
+(г1) перенос в C7,W9 | форма U1 по z1…z3 и оператор S — уровень без RV (REK2 3),Элемент C7,"блоки SUR (z̃1) и CMP (z̃2, z̃3); оператор S **по бумаге**",docs/otchety/gl3v/T4/C7/ARH7.md:147
+(г1) перенос в C7,W9 | форма U1 по z1…z3 и оператор S — уровень без RV (REK2 3),h,"1 (5 — среднее z2, z3)",docs/otchety/gl3v/T4/C7/ARH7.md:147
+(г1) перенос в C7,W9 | форма U1 по z1…z3 и оператор S — уровень без RV (REK2 3),Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:147
+(г1) перенос в C7,W9 | форма U1 по z1…z3 и оператор S — уровень без RV (REK2 3),Что не перенесено и почему,"квадраты U1 — на h5/h22 вредят (−0,77 / −1,33 %), на h1 нелинейность отдана GBM; фиксированные λ — заменены сеткой R",docs/otchety/gl3v/T4/C7/ARH7.md:147
+(г1) перенос в C7,W9 | форма U1 по z1…z3 и оператор S — уровень без RV (REK2 3),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:147
+(г1) перенос в C7,DRe | ожидаемый квадрат диапазона er = E_перест[D]/RV — состав дня (REK2 4),Элемент C7,"блок ER: ẽr (h1); среднее за 5 и 22 сессии (h5, h22)",docs/otchety/gl3v/T4/C7/ARH7.md:148
+(г1) перенос в C7,DRe | ожидаемый квадрат диапазона er = E_перест[D]/RV — состав дня (REK2 4),h,"1, 5, 22",docs/otchety/gl3v/T4/C7/ARH7.md:148
+(г1) перенос в C7,DRe | ожидаемый квадрат диапазона er = E_перест[D]/RV — состав дня (REK2 4),Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:148
+(г1) перенос в C7,DRe | ожидаемый квадрат диапазона er = E_перест[D]/RV — состав дня (REK2 4),Что не перенесено и почему,DR1 (путь сверх состава) и DRr — хуже DRe; над W9 не строится — опора здесь ядро,docs/otchety/gl3v/T4/C7/ARH7.md:148
+(г1) перенос в C7,DRe | ожидаемый квадрат диапазона er = E_перест[D]/RV — состав дня (REK2 4),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:148
+(г1) перенос в C7,RG | режимная зависимость поправки DRe от уровня RV дня (REK2 5),Элемент C7,"режимный вход r = PIT-перцентиль RV_d (h1), RV^w (h5) — вход GBM и линейный член LIN",docs/otchety/gl3v/T4/C7/ARH7.md:149
+(г1) перенос в C7,RG | режимная зависимость поправки DRe от уровня RV дня (REK2 5),h,"1, 5",docs/otchety/gl3v/T4/C7/ARH7.md:149
+(г1) перенос в C7,RG | режимная зависимость поправки DRe от уровня RV дня (REK2 5),Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:149
+(г1) перенос в C7,RG | режимная зависимость поправки DRe от уровня RV дня (REK2 5),Что не перенесено и почему,"жёсткое правило «верхний терциль» (на панели G1 −0,90 %); порог, выбранный после просмотра",docs/otchety/gl3v/T4/C7/ARH7.md:149
+(г1) перенос в C7,RG | режимная зависимость поправки DRe от уровня RV дня (REK2 5),Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:149
+(г1) перенос в C7,"UE, AB | вчерашняя недооценка; совместная сила звеньев (REK2 5.3)",Элемент C7,не входят как ступени; AB-урок — совместная оценка с начала (это и есть LIN),docs/otchety/gl3v/T4/C7/ARH7.md:150
+(г1) перенос в C7,"UE, AB | вчерашняя недооценка; совместная сила звеньев (REK2 5.3)",h,—,docs/otchety/gl3v/T4/C7/ARH7.md:150
+(г1) перенос в C7,"UE, AB | вчерашняя недооценка; совместная сила звеньев (REK2 5.3)",Статус переноса,перенесён в C7,docs/otchety/gl3v/T4/C7/ARH7.md:150
+(г1) перенос в C7,"UE, AB | вчерашняя недооценка; совместная сила звеньев (REK2 5.3)",Что не перенесено и почему,"UE — дубль z1 (corr 0,932); AB — подстройка готовых звеньев, прироста нет",docs/otchety/gl3v/T4/C7/ARH7.md:150
+(г1) перенос в C7,"UE, AB | вчерашняя недооценка; совместная сила звеньев (REK2 5.3)",Результат элемента в C7,—,docs/otchety/gl3v/T4/C7/ARH7.md:150
+(г2) карта SBER,K01,Механизм,"V1: адаптивная смесь HAR-J + XGBoost (+LightGBM), вес по скользящему окну 126",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K01,Статус на SBER,отвергнут (потолок),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K01,Переносим в панель 17,"да, форма; уже на 17 бумагах",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K01,В главе 3,"да: V1 = исходный гибрид (L0, V1c, T4/C0_CARD §2); пул P1, P1e, E1, E2",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K01,Перенос и проверка,"перенесён и проверен: V1 = исходный гибрид (L0, V1c, T4/C0_CARD §2); пул P1, P1e, E1, E2",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K01,Причина (почему не сработал),"выбор по crit_wf на той же истории; второй бустинг не добавляет (H7 против H1 +0,0007, p 0,509)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №1–2; docs/otchety/gl3v/audit/A4.md №1; docs/otchety/gl3v/T4/C0_CARD.md §3 M01
+(г2) карта SBER,K02,Механизм,"ML-поправка к HAR-J: LGBM на S345, структурный XGB/LGBM (N1x/N1l, J212B)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K02,Статус на SBER,отвергнут,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K02,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K02,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K02,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K02,Причина (почему не сработал),"бустинг охватывает HAR-J (копия бустинга); корреляция ошибок LGBM–XGB 0,992","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №3, 4, 11"
+(г2) карта SBER,K03,Механизм,"V2: HAR-J по QLIKE (Q2), HARQ-J/QLIKE-HARQ-J, части дня, скачки/семивариации J1",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K03,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K03,Переносим в панель 17,нет (эффект = одно событие),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K03,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K03,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K03,Причина (почему не сработал),"весь выигрыш — 2022 (107 %); без 24.02.2022 Δ к A0 −0,0003 / +0,0001",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №7–10
+(г2) карта SBER,K04,Механизм,"V2 E8: рыночная общность в HAR-J (асимметрия семиковариаций, идиосинкратическая часть, окно 22)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K04,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K04,Переносим в панель 17,частично: рыночный блок уже в бустингах,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K04,В главе 3,нет (блок входит в признаки бустингов),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K04,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K04,Причина (почему не сработал),"информация рынка уже внутри K2/K3 (BASE 11 + IDX 6) и через M в X1, W5-G, S-RCK",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №12; docs/otchety/harj_struct/NSR_MECH.csv N1.1
+(г2) карта SBER,K05,Механизм,V2 R2T (согласование прямого прогноза и суммы частей) и Z7 (сезонно скорректированный вход),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K05,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K05,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K05,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K05,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K05,Причина (почему не сработал),хуже простой суммы частей; знак < 0 только в 2022,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №13–14
+(г2) карта SBER,K06,Механизм,"V3: панельная поправка HAR-J, одна g на бумаги (A1–A4: X+M+C, L2, без M/C, + признаки XGB) и глобальная + индивидуальная (B1, B2)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K06,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K06,Переносим в панель 17,уже на панели,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K06,В главе 3,нет (панельный уровень V3 исчерпан),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K06,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K06,Причина (почему не сработал),"бустинг охватывает HAR-J: γ ≈ 0 в 2022+; LOTO хуже пула; κ на максимуме сжатия (индивидуальная часть выключена, ICC 0,003)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №15–16; docs/otchety/gl3v/audit/A4.md §1 (оговорка панельных проб V3)
+(г2) карта SBER,K07,Механизм,"V3: рыночная/идиосинкратическая компонента (β²·RV_IMOEX + остаток; K7) и доверие по прошлому выигрышу и индексу надёжности (D1, D2)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K07,Статус на SBER,отвергнут (D2 — финалист),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K07,Переносим в панель 17,частично: идея разложения (S-C ниже),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K07,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K07,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K07,Причина (почему не сработал),"база K7 хуже K1; порог R9 не пройден с запасом 0,000246",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №17–18
+(г2) карта SBER,K08,Механизм,"V4 B: веса между H и M (линейный, геометрический, гармонический, степенной, три веса) и равновесная смесь K8 = √(H·M)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K08,Статус на SBER,отвергнут (K8 — контроль),"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K08,Переносим в панель 17,"да, форма: геометрический пул равных весов","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K08,В главе 3,"да: P1, P1e, E1, E2, A1e, A2e (T4/C1–C4)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K08,Перенос и проверка,"перенесён и проверен: P1, P1e, E1, E2, A1e, A2e (T4/C1–C4)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K08,Причина (почему не сработал),диапазон двух прогнозов узок: RV вне [H; M] в 92 % дней,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №19, №30; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А"
+(г2) карта SBER,K09,Механизм,"V4 C: логистический и нелинейные гейты w(Z) (GAM, монотонный, QLIKE-бустинг, иерархия), мягкие режимы (C8), три эксперта H/K2/K3 (C9)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K09,Статус на SBER,отвергнут,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K09,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K09,В главе 3,"да: A3 (адаптивный вес), A6 (режим) — отрицательно","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K09,Перенос и проверка,"перенесён и проверен: A3 (адаптивный вес), A6 (режим) — отрицательно","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K09,Причина (почему не сработал),"оценка веса по закрытым парам вносит дисперсию, соразмерную выигрышу; K2 и K3 почти одна модель (корреляция ошибок 0,995)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №20–23; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 А, Б"
+(г2) карта SBER,K10,Механизм,"V4 E и RQC: причинная калибровка смещения b_t (EWMA E1–E4, совместно с весом E6), фильтр Калмана E5, множитель a·K8 (RQC1–3)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K10,Статус на SBER,отвергнут,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K10,Переносим в панель 17,"принцип: уровень в шкале среднего отношения, не медианы ln","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K10,В главе 3,"да: КЛ0–КЛ6b (KAL), E3 (L1-уровень) — E3 h1 −0,34 %, h22 +0,86 % (p 0,394)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K10,Перенос и проверка,"перенесён и проверен: КЛ0–КЛ6b (KAL), E3 (L1-уровень) — E3 h1 −0,34 %, h22 +0,86 % (p 0,394)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K10,Причина (почему не сработал),"поправка перескакивает после шоков (b до +0,50 на 24.02–31.03.2022); смещение Йенсена в формуле (exp от ln-среднего)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №24–25, 30; docs/otchety/gl3v/KAL/KAL_OSN.csv; docs/otchety/gl3v/T4/C4/C4_R1.csv"
+(г2) карта SBER,K11,Механизм,"V4 NTP: доверие по прошлым потерям — EWMA (NTP1), обученный гейт (NTP3), шаг ≤ 0,02 (NTP4); fixed share между M и C8 (NTP2, α=0,02); холодный старт CS",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K11,Статус на SBER,"отвергнут (go нет, MCS не отделяет); основа X1",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K11,Переносим в панель 17,"да, форма: fixed share (η = 1/медиана потерь, α из малой сетки)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K11,В главе 3,да: X1n (T4/C1–C2),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K11,Перенос и проверка,перенесён и проверен: X1n (T4/C1–C2),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K11,Причина (почему не сработал),вклад HAR-J по группам доверия по DM не отличен от нуля,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №26–28; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K12,Механизм,"V4 CLD, H1–H8, I1–I3: условный дифференциал потерь D̂=E[D|z]; рыночный/секторный HAR-surprise, форма дня, вероятность скачка, CUSUM; согласованные компоненты RV = C + J","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K12,Статус на SBER,отвергнут,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K12,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K12,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K12,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K12,Причина (почему не сработал),"D не предсказывается; HAR-J уже учитывает вклад скачков (I1 хуже K1 на 6,04 %)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №29, 31–32"
+(г2) карта SBER,K13,Механизм,V5 GS1–GS5: score-driven поправка к K8 с передачей через граф бумаг,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K13,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K13,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K13,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K13,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K13,Причина (почему не сработал),"выигрыш GS4 держится на 2022; корреляция ошибок с K8 0,990",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №33; docs/otchety/harj_struct/NSR_MECH.csv N1.2
+(г2) карта SBER,K14,Механизм,V5 SP1–SP4: спектральная энергия по полосам DCT; Moments/Latent/Jump/Break,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K14,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K14,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K14,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K14,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K14,Причина (почему не сработал),"выигрыш SP1 — один 2018; спектр сверх формы дня информации не несёт (SP2 хуже H3, p 0,003)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №34–35
+(г2) карта SBER,K15,Механизм,"V6 A0 / A0g: линейная и GBM-поправка HAR-J на сводке состояния S (ln RV_d,w,m − ln H, RS⁻/RV, r_d/√RV, J/RV, объём, доли трети дня)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K15,Статус на SBER,"диагностика (A0g, Ж-230)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K15,Переносим в панель 17,"да, форма: GBM-поправка над HAR-J на сводке состояния",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K15,В главе 3,да: гл3 использует K1 + ML-каналы; A0g как отдельная ступень не переносилась,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K15,Перенос и проверка,перенесён и проверен: гл3 использует K1 + ML-каналы; A0g как отдельная ступень не переносилась,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K15,Причина (почему не сработал),интервалы к K2/K3 включают 0,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №36–37
+(г2) карта SBER,K16,Механизм,"V6: площади Леви (A1–A3), качество измерения (сетки 20/30 мин, Херфиндаль объёма, индекс u; C1–C4), шок и восстановление (E1–E3), исторические аналоги (D1–D3), комбинация CB1, робастная цель по средам (F1, F2)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K16,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K16,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K16,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K16,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K16,Причина (почему не сработал),"преимущество — 2018 (разность Δ 2022–25 и 2017–21 к K3 +13,57 % [+2,72; +27,14]); против A0g новой информации нет (Q +0,67 %, R +0,53 % К1); правило 2.2 не выполнено",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №38–43
+(г2) карта SBER,K17,Механизм,"V7 cfg1–4: энкодер M10 (TCN/CNN, задача-предлог) + плоский корректор g(z) или g(z, Z) к HAR-J",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K17,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K17,Переносим в панель 17,нет (дорогой: энкодер по бумаге × год),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K17,В главе 3,"нет (нейросеть вне схемы «HAR-J + бустинг», C4_ANALIZ §4)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K17,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K17,Причина (почему не сработал),"частный R² z сверх Z ≈ 0,0002; разрыв к K2 в 2022–25 +0,0154",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №44–45; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K18,Механизм,"V7 cfg5–7, cfg10: residual MoE (K=2, маршрутизаторы A, B, C) и совместное обучение энкодера и головы","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K18,Статус на SBER,отвергнут,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K18,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K18,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K18,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K18,Причина (почему не сработал),специализация экспертов не дала новой информации; правило 6.2 против cfg6 не выполнено (условие 11 ложно),"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №46, 48"
+(г2) карта SBER,K19,Механизм,V7 cfg8: residual MoE с якорем F = H·exp(w·ln(M/H) + Σ π_k g_k(z)) — компонента C в X1,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K19,Статус на SBER,отвергнут; компонента C в X1,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K19,Переносим в панель 17,частично: якорь w·ℓ (смесь H и M) — да; энкодер — нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K19,В главе 3,"нет (V7 «в цикле 2 не запускается», SBER_MEHANIZMY №22)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K19,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K19,Причина (почему не сработал),"выигрыш cfg8 против cfg6 — доля бустинга в базе (w 0,07 → 0,54), не сигнал энкодера; выигрыш почти целиком 2018",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/audit/A4.md №2; docs/otchety/harj_x1/W2_INVENTORY.md №47; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №22
+(г2) карта SBER,K20,Механизм,"X1 (DE E1): доверие π между M = √(K2·K3) и cfg8 по состоянию e_d «экстремальный M10-бар», fixed share, α из {0,01; 0,02; 0,05} помесячно",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K20,Статус на SBER,контрольная версия; польза состояния не подтверждена,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K20,Переносим в панель 17,"да, форма; порог бара — по бумаге из прошлых баров",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K20,В главе 3,"да: X1, X1n (T4/C1–C4)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K20,Перенос и проверка,"перенесён и проверен: X1, X1n (T4/C1–C4)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K20,Причина (почему не сработал),"польза состояния ≈ 0; X1 хуже M в 2019, 2020, 2022 — цена подмешивания C",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1; docs/otchety/harj_x1/W2_INVENTORY.md №49; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv
+(г2) карта SBER,K21,Механизм,"DE X2–X4: хвостовая смесь с меткой стресса (X2), устойчивая A0g + адаптивная по CUSUM (X3), ансамбль 5 QLIKE-GBM + затвор по разбросу (X4; ENS без затвора)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K21,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K21,Переносим в панель 17,частично: усреднение ансамбля без затвора,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K21,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K21,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K21,Причина (почему не сработал),"X3 против A0g +2,07 % К1 (p 0,991); затвор хуже ансамбля без затвора (+2,58 % К1, p 0,995)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №50–53
+(г2) карта SBER,K22,Механизм,"X1-Y: затухание доли закрытия над X1 (Y1, Y2) и обучаемая агрегация баров B(w) под остаток X1 (Y3, Y4)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K22,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K22,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K22,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K22,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K22,Причина (почему не сработал),"против X1 Δ +0,001866, p 0,960 (Y1); 6.2 против X1 p 0,460 / 0,697 (Y3/Y4); γ нестабильны (2023: 303)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №54–55
+(г2) карта SBER,K23,Механизм,"X1-Z: ZB (направленная поправка в дни e_d=1: g = e_d·(b + a·s_d)), ZC (затвор области), ZE (подстройка к разрыву G_d)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K23,Статус на SBER,"ZB заморожен как база, ZC, ZE отвергнуты","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K23,Переносим в панель 17,нет (событие 2022),"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K23,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K23,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K23,Причина (почему не сработал),"99,3 % выигрыша ZB — 2022; ZB против X1 6.2 p 0,454; вред обычным дням +0,476 % (ZA); ZC хуже контроля ZCp (+0,74 %); ZE вредит dev +0,374 %","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №56–59, 62, 64"
+(г2) карта SBER,K24,Механизм,ZD (предсказуемость пользы поправки) и Z2 (Hawkes-перенос шока),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K24,Статус на SBER,диагностика / не считался,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K24,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K24,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K24,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K24,Причина (почему не сработал),"Z2: условие L3 ложно — |corr(ξ_d, N_d)| = 0,931 (дубль счёта), менее 100 событий",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №60–61; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,K25,Механизм,W5-G: X1 + множитель β·g после остановки торгов (28.02–23.03.2022),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K25,Статус на SBER,контрольная версия; закрыт,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K25,Переносим в панель 17,нет (у других бумаг даты возобновления свои: 24.03 / 28.03),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K25,В главе 3,нет (на dev нечего проверять),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K25,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K25,Причина (почему не сработал),"состояние gap выбрано из 24 после просмотра окна; β — после просмотра 24.02.2022 (RV/X1 = 34,7)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/gl3v/T4/C0_CARD.md §3 M04; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1
+(г2) карта SBER,K26,Механизм,"Проверка вперёд 02.03–10.11.2026 (X1, ZB против K1–K3), n=180",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K26,Статус на SBER,проверка завершена,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K26,Переносим в панель 17,—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K26,В главе 3,—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K26,Перенос и проверка,—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K26,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md №64
+(г2) карта SBER,K27,Механизм,"S-A: совместная память HAR и внутридневная агрегация (A0–A2p, S-RA2)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K27,Статус на SBER,отвергнут (нет эффекта),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K27,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K27,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K27,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K27,Причина (почему не сработал),"перестановка времени даёт тот же выигрыш: информация в составе баров, не в порядке",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.3; docs/otchety/harj_struct/S_LINE_FINAL.md §4
+(г2) карта SBER,K28,Механизм,"S-B: память по качеству измерения (B-mix, B-lag)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K28,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K28,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K28,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K28,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K28,Причина (почему не сработал),"из мер качества на M10 SBER вариацию несёт одна q5, она отмечает скачки (Spearman с J/RV 0,554)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §4; S_B_DECISION.md
+(г2) карта SBER,K29,Механизм,"S-C: общая и специфическая части RV (S-CD, S-CK, S-CKA, S-C7, S-CKL)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K29,Статус на SBER,база для S-RCK,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K29,Переносим в панель 17,частично: форма C-K как база процедуры R,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K29,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K29,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K29,Причина (почему не сработал),—,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.3, N2.7; S_LINE_FINAL.md §4"
+(г2) карта SBER,K30,Механизм,"S-RCK (процедура R): поправка уровня C формы C-K (5 параметров) и доверие π, обучаемые по ошибке конечного F; включение с 630 закрытых пар","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K30,Статус на SBER,кандидат; не подтверждён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K30,Переносим в панель 17,"да, принцип: обучать по ошибке конечного F; сдвиг уровня одним параметром","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K30,В главе 3,"да: принцип R во всех ступенях; R1/R2 (гребень по разрывам каналов) — отрицательно: h1 +1,09 % (p 0,31), h5 −1,58 %, h22 −3,87 %","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K30,Перенос и проверка,"перенесён и проверен: принцип R во всех ступенях; R1/R2 (гребень по разрывам каналов) — отрицательно: h1 +1,09 % (p 0,31), h5 −1,58 %, h22 −3,87 %","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K30,Причина (почему не сработал),—,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md табл. 1, §2; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №16"
+(г2) карта SBER,K31,Механизм,S-RCD: то же с прямой коррекцией C-D,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K31,Статус на SBER,кандидат; закрыт (разница ниже шума),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K31,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K31,В главе 3,"нет (закрыт в цикле 1, C0_CARD M06)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K31,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K31,Причина (почему не сработал),разница к S-RCK не отличима от шума,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RCD_REPORT.md табл. 1; docs/otchety/gl3v/audit/A4_mehanizmy.csv
+(г2) карта SBER,K32,Механизм,"S-RL1 (+S-RL1a, b, b2): один сдвиг уровня C в месяц, обученный по ошибке F",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K32,Статус на SBER,упрощённая версия; не подтверждена,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K32,Переносим в панель 17,да: сдвиг уровня одним параметром,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K32,В главе 3,да: КЛ0–КЛ6b (KAL),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K32,Перенос и проверка,перенесён и проверен: КЛ0–КЛ6b (KAL),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K32,Причина (почему не сработал),связь сдвига уровня с доверием π не доказана,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_LINE_FINAL.md §2–3
+(г2) карта SBER,K33,Механизм,S-Z: z энкодера V7 как вход поправки C под R,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K33,Статус на SBER,не лучше S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K33,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K33,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K33,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K33,Причина (почему не сработал),нет различия от шума,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_Z_REPORT.md табл. 1
+(г2) карта SBER,K34,Механизм,"S-T: лаговая внутрисессионная передача рыночного фактора (N1.6, S-RCKT)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K34,Статус на SBER,нет эффекта,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K34,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K34,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K34,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K34,Причина (почему не сработал),нулевой сигнал; допуск (б) красный,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TL_REPORT.md табл. 1, §0"
+(г2) карта SBER,K35,Механизм,S-B10: совместное обучение доверия π и поправки C под R,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K35,Статус на SBER,численно не лучше S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K35,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K35,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K35,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K35,Причина (почему не сработал),красный гейт M.G4 листа IMPL-1 не закрыт (передача),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_B10_REPORT.md табл. 1
+(г2) карта SBER,K36,Механизм,S-IV: коррекция обратной дисперсии над S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K36,Статус на SBER,хуже S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K36,Переносим в панель 17,"нет; урок: КЛ-калибровка уровня сама даёт ~0,3 %",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K36,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K36,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K36,Причина (почему не сработал),поправки уровня сверх постоянной калибровки шумовые,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_IV_REPORT.md табл. 1; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K37,Механизм,S-AM: память компонент в часах торговой активности (К2),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K37,Статус на SBER,не проверен (допуск не пройден),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K37,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K37,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K37,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K37,Причина (почему не сработал),допуск синтетики,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AM_REPORT.md
+(г2) карта SBER,K38,Механизм,S-AL: доработка обучения К2 (ничьи в выборе λ),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K38,Статус на SBER,не проверен (AL-DEC-0д),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K38,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K38,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K38,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K38,Причина (почему не сработал),допуск (а′) не пройден,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AL_REPORT.md
+(г2) карта SBER,K39,Механизм,S-AC: согласованная проверка памяти по активности внутри гибрида,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K39,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K39,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K39,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K39,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K39,Причина (почему не сработал),на реальных данных преимущества нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_AC_REPORT.md
+(г2) карта SBER,K40,Механизм,S-TA: доверие X1 в часах активности,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K40,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K40,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K40,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K40,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K40,Причина (почему не сработал),подавление регуляризацией λ,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_TA_REPORT.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №23
+(г2) карта SBER,K41,Механизм,S-RR: менее шумная цель обучения R,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K41,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K41,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K41,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K41,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K41,Причина (почему не сработал),шум цели — не узкое место R; роль проиграла и в Д17 F,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/S_RR_REPORT.md
+(г2) карта SBER,K42,Механизм,"W1-A: робастный score-фильтр масштаба по барам M10 (Beta-t-EGARCH, перенос через ночь), состояние на закрытии как признак поправки C-K",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K42,Статус на SBER,кандидат; не подтверждён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K42,Переносим в панель 17,"да, форма; 5 параметров по бумаге, профиль слотов 250 сессий",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K42,В главе 3,да: ступень W (T4/C1–C2); не повторять (C4_ANALIZ §7),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K42,Перенос и проверка,перенесён и проверен: ступень W (T4/C1–C2); не повторять (C4_ANALIZ §7),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K42,Причина (почему не сработал),"на панели (цикл 1–2) контроль «те же бары без динамики» W1s не хуже: h1 +0,20 % (p 0,057) против W1 −0,09 %",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv; docs/otchety/gl3v/T4/C1/C1_R2_R1.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Б
+(г2) карта SBER,K43,Механизм,"W1-B, C, D, E: аналоги состояния рынка (B), бэггинг R (C), надёжность двух мер (D), синхронность 16 акций (E)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K43,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K43,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K43,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K43,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K43,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W1/W1_SUMMARY.csv
+(г2) карта SBER,K44,Механизм,"W2 J1, I1, G1, H1: обучаемое частичное обновление C-K (J1), взаимодействие W1-A × HAR (I1), копия W1-A1 (G1), динамический гибрид без C-K (H1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K44,Статус на SBER,нет пользы сверх W1-A,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K44,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K44,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K44,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K44,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W2/W2_SUMMARY.csv
+(г2) карта SBER,K45,Механизм,"W3 M1, L1, K1: PIT-амплитуда поправки W1-A (M1), BOCPD-память шока (L1), условное распределение ε по внутридневному состоянию (K1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K45,Статус на SBER,нет пользы сверх W1-A,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K45,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K45,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K45,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K45,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W3/W3_SUMMARY.csv
+(г2) карта SBER,K46,Механизм,W4-O1: вес α перехода от A (W1-A1) к K (W3-K1) по состоянию; W4-O1a — смесь 50/50,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K46,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K46,Переносим в панель 17,форма (равные веса) — да,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K46,В главе 3,"да: идея равных весов (A1e, E1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K46,Перенос и проверка,"перенесён и проверен: идея равных весов (A1e, E1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K46,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W4/W4_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №11
+(г2) карта SBER,K47,Механизм,W5-P1/P2: точечная поправка с квадратичными членами состояния и нелинейная точка против распределения K,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K47,Статус на SBER,отвергнут (эффект = одно событие),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K47,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K47,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K47,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K47,Причина (почему не сработал),99 % выигрыша — один день,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W5/W5_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №12
+(г2) карта SBER,K48,Механизм,W6-Q1/Q2 и W7-Q2L: раздельные штрафы линейной и квадратичной частей поправки,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K48,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K48,Переносим в панель 17,нет (раздельные штрафы не переносятся),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K48,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K48,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K48,Причина (почему не сработал),эффект одного дня,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W6_DX/REPORT.md §1–2; W6/W6_SUMMARY.csv
+(г2) карта SBER,K49,Механизм,"W8 S1n, T1, U1: закреплённый уровень (S1n), квадратичная форма ранга 1 (T1), поправка Q2 над W1-A (U1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K49,Статус на SBER,не подтверждены,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K49,Переносим в панель 17,форма U1 (гребень по z1…z3 + квадраты) — условно,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K49,В главе 3,да: ступень U (U1) — C1,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K49,Перенос и проверка,перенесён и проверен: ступень U (U1) — C1,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K49,Причина (почему не сработал),эффект одного дня,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W8/W8_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K50,Механизм,"W9-U1n: оператор нормировки S над поправкой U1 — среднее множителя поправки по пулу T месяца равно 1 (ln A = clip(h; min_T, max_T) − ln mean_T e^h)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K50,Статус на SBER,исследовательский ориентир; выбран после просмотра W8; не подтверждён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K50,Переносим в панель 17,"да, форма: оператор S (дёшево, один шаг); параметры U1 и склад wk-1 — нет",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K50,В главе 3,да: ступень U (C1); оператор S в цикле 4 не берётся (над E3/E6 тривиален),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K50,Перенос и проверка,перенесён и проверен: ступень U (C1); оператор S в цикле 4 не берётся (над E3/E6 тривиален),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K50,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W9/W9_SUMMARY.csv; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §4
+(г2) карта SBER,K51,Механизм,W10-Y1: натуральный кубический сплайн вместо квадратов под оператором S,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K51,Статус на SBER,отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K51,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K51,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K51,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K51,Причина (почему не сработал),хуже W9-U1n,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W10/W10_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №19
+(г2) карта SBER,K52,Механизм,W11-S1cA: прямая QLIKE-переоценка формы поправки на конечном нормированном прогнозе,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K52,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K52,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K52,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K52,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K52,Причина (почему не сработал),выигрыш держится на 24.02.2022,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W11/W11_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №24
+(г2) карта SBER,K53,Механизм,"W12-ME1: обучаемая многомасштабная память HAR-J (HARNet-подобные фильтры недели/месяца, квартальная и скачковая память)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K53,Статус на SBER,не лучше S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K53,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K53,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K53,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K53,Причина (почему не сработал),L-BFGS-B воспроизводим только при той же арифметике (λ* различается на 22 из 2198 строк; № 201),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; .claude/rules/mutations.md № 200–201
+(г2) карта SBER,K54,Механизм,W12-AG1: обучаемая контекстная агрегация M10 во входном состоянии HAR-J канала C,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K54,Статус на SBER,не лучше S-RCK,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K54,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K54,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K54,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K54,Причина (почему не сработал),истина допуска не была неподвижной точкой слоёв (№ 198); эффект мал,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K55,Механизм,W12-CL: классические конкуренты HARQ-J (BPQ 2016 + скачки) и RGARCH на прежней RV SBER,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K55,Статус на SBER,контроль; отвергнут,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K55,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K55,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K55,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K55,Причина (почему не сработал),классика слабее бустингов и гибрида,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W12/W12_SUMMARY.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §3
+(г2) карта SBER,K56,Механизм,W13 GT (градиентное обновление доверия) и W14 IT (проксимальное KL-обновление доверия),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K56,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K56,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K56,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K56,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K56,Причина (почему не сработал),допуск не пройден; класс fixed share / mirror descent,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/GT/CARD.md; IT/CARD.md; docs/otchety/gl3v/T4/C2/SBER_MEHANIZMY.md №15
+(г2) карта SBER,K57,Механизм,"W15-DR1: геометрия дневного диапазона сверх состава баров, u = (D − E_перест[D])/RV над W9-U1n",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K57,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K57,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K57,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K57,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K57,Причина (почему не сработал),сверх ожидаемого по составу баров диапазон информации не несёт,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K58,Механизм,"DRr / DRe (контроли волны W15): поправка по D/RV (DRr) и по ожидаемому диапазону E_перест[D]/RV, 1000 перестановок баров 2…K (DRe) над W9-U1n",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K58,Статус на SBER,разведочный; выбран после просмотра как контроль; не подтверждён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K58,Переносим в панель 17,"да, форма: H и L из баров дня и перестановки внутри дня",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K58,В главе 3,"да: ступень D1 (T4/C1–C4, принята на h1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K58,Перенос и проверка,"перенесён и проверен: ступень D1 (T4/C1–C4, принята на h1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K58,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/DRE_HIST.md табл. 1–2; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §2 Г
+(г2) карта SBER,K59,Механизм,W15-BD1: остаток направления расхождения K2/K3 после условного ожидания по прошлому,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K59,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K59,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K59,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K59,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K59,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,Механизм,"W15-SV1 / HW1: раздельное обучение на положительной и отрицательной полудисперсии (SV) и на коротких и медленных движениях внутри сессии, Хаар (HW)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K60,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,Механизм,"W15-HR1 / LB1 / BR1: копия графа W9 с опорой RV_d (HR), поправка обратного перехода из логарифма (LB), широта рыночного движения, сохранившегося к закрытию (BR)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,Статус на SBER,нет пользы,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K61,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2
+(г2) карта SBER,K62,Механизм,"W15-TW1: одна нормированная поправка на D/RV, оценённая на коротком (250 закрытых пар) и расширяющемся окне, выпуск — среднее с весами ½ и ½","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K62,Статус на SBER,численно лучше W9; не значимо,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K62,Переносим в панель 17,форма (усреднение двух окон) — условно,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K62,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K62,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K62,Причина (почему не сработал),против контроля DRr ряд хуже,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4"
+(г2) карта SBER,K63,Механизм,"W15-WP1: та же поправка, обученная с учётом убыточных периодов","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K63,Статус на SBER,численно лучше W9; не подтверждено после поиска,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K63,Переносим в панель 17,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K63,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K63,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K63,Причина (почему не сработал),против контроля DRr ряд хуже,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/W15/W15_REPORT.md §2, §4; W15/WP/CARD.md"
+(г2) карта SBER,K64,Механизм,"RG: режимное переключение — DRe только при верхней трети RV дня выпуска (≥ 60 дат истории бумаги), иначе W9",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K64,Статус на SBER,разведочный; правило выбрано после просмотра восьми признаков (Ж-304),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K64,Переносим в панель 17,"да, форма: терциль RV_d по истории бумаги",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K64,В главе 3,да: ступень G1 — отрицательно,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K64,Перенос и проверка,перенесён и проверен: ступень G1 — отрицательно,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K64,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/RG/RG_REPORT.md; docs/otchety/gl3v/T4/C4/C4_ANALIZ.md §7
+(г2) карта SBER,K65,Механизм,UE: повышение силы RG по вчерашней недооценке пользы поправки,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K65,Статус на SBER,не помогает,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K65,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K65,В главе 3,"нет (не повторять, Ж-314 п. 9.1)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K65,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K65,Причина (почему не сработал),гипотеза после просмотра 22 дат; пользы не показала,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/UE/UE_REPORT.md
+(г2) карта SBER,K66,Механизм,AB: совместное согласование двух работающих поправок (силы DRe и W9) над RG,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,K66,Статус на SBER,не помогает,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,K66,Переносим в панель 17,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,K66,В главе 3,нет (не повторять),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,K66,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,K66,Причина (почему не сработал),"выигрыш даёт один вклад (усиление DRe), не согласование",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/DRE/AB/AB_REPORT.md
+(г2) карта SBER,N01,Механизм,Системный против собственного шока (N1.5): экстремальный бар SBER совпал с экстремальным баром фактора/IMOEX,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N01,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N01,Переносим в панель 17,да (если проверять),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N01,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N01,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N01,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.5; docs/otchety/harj_x1/W2_INVENTORY.md Б4
+(г2) карта SBER,N02,Механизм,Двумерный Hawkes рынок → SBER (N1.7),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N02,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N02,Переносим в панель 17,"да, если проверять",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N02,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N02,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N02,Причина (почему не сработал),высокий риск дубля счёта (урок Z2),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N1.7
+(г2) карта SBER,N03,Механизм,Многозадачное обучение по третям сессии t⁺ (N2.6; Y5/Y6),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N03,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N03,Переносим в панель 17,да,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N03,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N03,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N03,Причина (почему не сработал),"аналог S-CKA около нуля (−0,019 % к S-CK)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N2.6
+(г2) карта SBER,N04,Механизм,"Барный Amihud и мультипликативное разложение RV = оборот × вариация на рубль (N3.3, N3.4); шок ликвидности рынка (N3.6)","docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N04,Статус на SBER,частично / не проверен,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N04,Переносим в панель 17,частично,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N04,В главе 3,нет,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N04,Перенос и проверка,не перенесён,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N04,Причина (почему не сработал),информация частично повторяет объём V6/V7,"docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_struct/NSR_MECH.csv N3.3, N3.4, N3.6"
+(г2) карта SBER,N05,Механизм,Онлайн-агрегация более двух экспертов со «спящими» и долей на состояние (Б1); адаптивная скорость доверия — AdaHedge (Б2); доверие на богатом PIT-разбиении (Б3),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N05,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N05,Переносим в панель 17,да,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N05,В главе 3,нет,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N05,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N05,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б1–Б3
+(г2) карта SBER,N06,Механизм,Условная дисперсия лог-ошибки → поправка уровня по Йенсену (Б5); поправка над M вместо H (Б6),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N06,Статус на SBER,не проверен,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N06,Переносим в панель 17,да,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N06,В главе 3,нет (КЛ6b — ближайшее),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N06,Перенос и проверка,не перенесён,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N06,Причина (почему не сработал),—,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б5–Б6
+(г2) карта SBER,N07,Механизм,"Заранее известные события t⁺ как состояние — экспирация, отсечка, заседание ЦБ (Б7); структура прогнозов h5/h22 как состояние доверия (Б8); счётная версия переноса шока (Б9)",docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv
+(г2) карта SBER,N07,Статус на SBER,не проверен (Б8 — в гл3 с отрицательным контролем),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv
+(г2) карта SBER,N07,Переносим в панель 17,да,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv
+(г2) карта SBER,N07,В главе 3,да: E5/E4 (T4/C4),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv
+(г2) карта SBER,N07,Перенос и проверка,перенесён и проверен: E5/E4 (T4/C4),docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv
+(г2) карта SBER,N07,Причина (почему не сработал),на h22 плацебо почти равно эффекту,docs/otchety/gl3v/KARTA_SBER/KARTA.csv; docs/otchety/harj_x1/W2_INVENTORY.md Б7–Б9; docs/otchety/gl3v/T4/C4/C4_R1.csv

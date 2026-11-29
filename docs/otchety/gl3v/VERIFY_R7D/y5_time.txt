@@ -1,0 +1,1 @@
+python3 -W ignore y5_dm.py > y5_log.txt  7,86s user 2,01s system 136% cpu 7,230 total

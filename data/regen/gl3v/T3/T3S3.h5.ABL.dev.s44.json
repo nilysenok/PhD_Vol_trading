@@ -1,0 +1,109 @@
+{
+ "cfg": {
+  "n": 250,
+  "refit": 2,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "train": "fit"
+ },
+ "code_sha": "c9cccdf9c8943d7a3fe8c4c8f27517ef385babdd158892bd0adace9b2f5b2b20",
+ "data_sha": "f40fe3fbcfe69fc697394a8ae4a56293cecc92eebacc1b02c02f04a87385867d",
+ "features": [
+  "rv_pit",
+  "rsv_pos",
+  "rsv_neg",
+  "rv_morning",
+  "rv_midday",
+  "rv_evening",
+  "volume",
+  "close",
+  "bv",
+  "jump",
+  "rskew",
+  "rkurt",
+  "rv_annualized",
+  "bv_annualized",
+  "jump_annualized",
+  "rv_d",
+  "rv_w",
+  "rv_2w",
+  "rv_m",
+  "rv_q",
+  "jump_lag1",
+  "jump_lag5",
+  "jump_lag22"
+ ],
+ "id": "T3S3.h5.ABL",
+ "lightgbm": "4.6.0",
+ "models": [
+  {
+   "fit_sec": 0.073,
+   "leaves": 2000,
+   "model_year": 2017,
+   "n_fit": 6586,
+   "n_test": 4284,
+   "n_trees": 250,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2017,
+   "year": 2017
+  },
+  {
+   "fit_sec": 0.073,
+   "leaves": 2000,
+   "model_year": 2017,
+   "n_fit": 6586,
+   "n_test": 4318,
+   "n_trees": 250,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2017,
+   "year": 2018
+  },
+  {
+   "fit_sec": 0.084,
+   "leaves": 2000,
+   "model_year": 2019,
+   "n_fit": 10870,
+   "n_test": 4284,
+   "n_trees": 250,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2019,
+   "year": 2019
+  },
+  {
+   "fit_sec": 0.084,
+   "leaves": 2000,
+   "model_year": 2019,
+   "n_fit": 10870,
+   "n_test": 4250,
+   "n_trees": 250,
+   "pred_sec_sber": 0.0006,
+   "pred_year": 2019,
+   "year": 2020
+  },
+  {
+   "fit_sec": 0.108,
+   "leaves": 2000,
+   "model_year": 2021,
+   "n_fit": 19472,
+   "n_test": 4335,
+   "n_trees": 250,
+   "pred_sec_sber": 0.0007,
+   "pred_year": 2021,
+   "year": 2021
+  }
+ ],
+ "n_jobs": 4,
+ "params_sha": "7d063404620e5beea5e31923e2fcfef660b17ab2474e660d3689322977b9533e",
+ "seed": 44,
+ "stage": "dev",
+ "years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ]
+}

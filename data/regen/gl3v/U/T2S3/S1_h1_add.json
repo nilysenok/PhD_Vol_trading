@@ -1,0 +1,72 @@
+{
+ "cfg": {
+  "cap": 764,
+  "cols": "ALL",
+  "depth": 8,
+  "fixed": 120,
+  "h": 1,
+  "refit": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "code_sha": "2d5d0b3ac14f4345037da299ea6c1e85ae79b5e7b5d605dcfad39f8cd78b187b",
+ "hp": {
+  "colsample_bylevel": 0.9978801078436069,
+  "colsample_bytree": 0.7371693920326022,
+  "gamma": 0.0017843657002955678,
+  "learning_rate": 0.030137739058209823,
+  "max_depth": 8,
+  "min_child_weight": 8,
+  "n_jobs": 4,
+  "reg_alpha": 0.42682164527182426,
+  "reg_lambda": 7.933782401368643e-06,
+  "subsample": 0.5523686499861999
+ },
+ "id": "T2S3.S1.full",
+ "models": [
+  {
+   "anchor": 2022,
+   "fit_sec": 2.57,
+   "leaves": 18563,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2022,
+   "seed": 42,
+   "trees": 120
+  },
+  {
+   "anchor": 2023,
+   "fit_sec": 2.608,
+   "leaves": 18743,
+   "pred_sec_sber": 0.0008,
+   "pred_year": 2023,
+   "seed": 42,
+   "trees": 120
+  },
+  {
+   "anchor": 2024,
+   "fit_sec": 2.837,
+   "leaves": 19178,
+   "pred_sec_sber": 0.0009,
+   "pred_year": 2024,
+   "seed": 42,
+   "trees": 120
+  },
+  {
+   "anchor": 2025,
+   "fit_sec": 2.96,
+   "leaves": 19427,
+   "pred_sec_sber": 0.001,
+   "pred_year": 2025,
+   "seed": 42,
+   "trees": 120
+  }
+ ],
+ "params_sha": "42c35917cc1e7e3f85b8724aec210b2868f1c32dcad5bf521d3028639acfbb1d",
+ "years": [
+  2022,
+  2023,
+  2024,
+  2025
+ ]
+}

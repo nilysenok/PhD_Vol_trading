@@ -1,0 +1,52 @@
+{
+ "exact_h1": {
+  "series_id": "T1-FULL-FINAL",
+  "m17_dev": 0.2836106420018244,
+  "m17_full": 0.37370257768692144,
+  "goal": 0.48
+ },
+ "r1_full": {
+  "cand": "R1",
+  "h": 1,
+  "kl": "KL1",
+  "m17_full": 0.374367020603252,
+  "m17_exact_full": 0.3737025776869214,
+  "rel_pct": -0.1777999286071807,
+  "goal": 0.48,
+  "goal_met": true,
+  "dm_p1": 0.7895248487057223,
+  "n_rows": 39488,
+  "years_ok": 5,
+  "tickers_ok": 7,
+  "n_years": 9,
+  "n_tickers": 17,
+  "comps": "R1"
+ },
+ "r1_s4": {
+  "cand": "R1",
+  "comps": "R1",
+  "h": 1,
+  "selected_kl": "KL1",
+  "params": 6,
+  "components": 5,
+  "slopes": 4,
+  "jump": true,
+  "het": "pool",
+  "refit_k": 2,
+  "refits": 5,
+  "n_rows": 21454,
+  "m17_simple": 0.2838527277475375,
+  "m17_exact": 0.2836106420018244,
+  "loss_pct": 0.08535848443640415,
+  "upper90_pct": 0.680573762527932,
+  "cond_a": true,
+  "cond_b": true,
+  "passed": true,
+  "years_ok": 3,
+  "n_years": 5,
+  "tickers_ok": 9,
+  "n_tickers": 17,
+  "loss_vs_harrv_pct": -0.18527945194282136
+ },
+ "card_sha": "d353454bff5217c870cb07dbfdd0d6644c2ebd53890b19cab84908085499ce46"
+}
