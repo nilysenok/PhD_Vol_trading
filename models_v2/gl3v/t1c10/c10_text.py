@@ -34,11 +34,15 @@ def _input_table(i: pd.DataFrame) -> list:
     return ["| показатель | значение |", "|---|---|"] + [f"| {k} | {r[k]} |" for k in keys]
 
 
+def _decision() -> dict:
+    return json.loads((S.DOCS / "decision.json").read_text(encoding="utf-8"))
+
+
 def dev_text() -> str:
     inp, v, st, kl, yr, rg = (_t(n) for n in ("dev_inputs.csv", "dev_variants.csv", "dev_simp.csv", "dev_kl.csv", "dev_simp_years.csv", "dev_reg.csv"))
-    co, dec = _t("dev_coef.csv"), json.loads((S.DOCS / "decision.json").read_text(encoding="utf-8"))
+    co, dec = _t("dev_coef.csv"), _decision()
     L = ["# C10_DEV — T1 цикл 10, HAR-J h = 22 и h = 5 (dev)", "", "## 1. Проверка входа (первая строка журнала)", "",
-         NOTE.format(w="разработка (dev, t⁺ ≤ 31.12.2021, шкала О, М17)", c=S.card_sha()[:12], k=S.code_sha()[:12]), ""] + _input_table(inp)
+         NOTE.format(w="разработка (dev, t⁺ ≤ 31.12.2021, шкала О, М17)", c=dec["card_sha"][:12], k=dec["code_sha"][:12]), ""] + _input_table(inp)
     nest = {c[5:]: inp.iloc[0][c] for c in inp.columns if c.startswith("nest_")}
     L += ["", "Вложение в FINAL (RS⁺ = RS⁻ = RV/2, rkurt = 0): максимум |ln F − ln F_B0| по вариантам: " + "; ".join(f"{k} {x}" for k, x in nest.items()) + ".", "",
           f"## 2. Что считалось", "", f"Зарегистрировано пар dev до счёта: {len(rg)} (по горизонтам: " + ", ".join(f"h = {h}: {n}" for h, n in rg.groupby('h').size().items()) + "); "
@@ -79,7 +83,8 @@ def dev_text() -> str:
 
 def full_text() -> str:
     r, y, rg, inp = (_t(n) for n in ("full_simp_rows.csv", "full_simp_years.csv", "full_reg.csv", "full_inputs.csv"))
-    L = ["# C10_FULL — T1 цикл 10 (full, принятые на dev)", "", NOTE.format(w="оценка принятых на dev на full 2017–2025 (потолок, в диссертацию не идёт; решение принято на dev)", c=S.card_sha()[:12], k=S.code_sha()[:12]), "",
+    dec = _decision()
+    L = ["# C10_FULL — T1 цикл 10 (full, принятые на dev)", "", NOTE.format(w="оценка принятых на dev на full 2017–2025 (потолок, в диссертацию не идёт; решение принято на dev)", c=dec["card_sha"][:12], k=dec["code_sha"][:12]), "",
          f"Зарегистрировано пар full до счёта: {len(rg)}; КЛ взята из `decision.json`, на full не выбиралась.", "",
          "| кандидат | что делает | h | КЛ | М17 full | М17 база | снижение % | цель | цель достигнута | p DM | лет не хуже | бумаг не хуже |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {a['cand']} | {NAMES[a['cand']]} | {a['h']} | {a['kl']} | {f4(a['m17_full'])} | {f4(a['m17_base_full'])} | {f2(a['rel_pct'])} | {f4(a['goal'])} | {yn(a['goal_met'])} | {f4(a['dm_p1'])} | "

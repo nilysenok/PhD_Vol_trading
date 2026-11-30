@@ -1,0 +1,58 @@
+{
+ "select": {
+  "selected": null,
+  "accepted": [],
+  "n_dates_grid": 1909,
+  "seed": 20261230
+ },
+ "g3": {
+  "step": {
+   "cand": "G3",
+   "h": 22,
+   "selected_kl": "KL0",
+   "params": 7,
+   "components": 1,
+   "n_rows": 21097,
+   "m17_simple": 0.5432221370640892,
+   "m17_exact": 0.5363203303364547,
+   "loss_pct": 1.2868814283629293,
+   "upper90_pct": 2.3516487589256645,
+   "cond_a": false,
+   "cond_b": false,
+   "passed": false,
+   "years_ok": 2,
+   "n_years": 5,
+   "tickers_ok": 9,
+   "n_tickers": 17,
+   "rel24_pct": -1.2868814283629293,
+   "years_better": 2,
+   "dm_p1": 0.918138519938459,
+   "vs": "FINAL"
+  },
+  "vs_j1b": {
+   "cand": "G3",
+   "vs": "J1b",
+   "n_rows": 21097,
+   "m17_simple": 0.5432221370640892,
+   "m17_exact": 0.5323168154520624,
+   "loss_pct": 2.0486524745166212,
+   "upper90_pct": 3.014594288246506,
+   "cond_a": false,
+   "cond_b": false,
+   "passed": false,
+   "selected_kl": "KL0"
+  },
+  "recommended": null,
+  "replaces_j1b": false
+ },
+ "nest": {
+  "J1b_vs_c10": 0.0,
+  "D1_off_vs_D0": 0.0,
+  "Q1_it0_vs_J1b": 0.0,
+  "L1_off_vs_KL6b": 0.0,
+  "P3_inf_vs_D0": 2.842170943040401e-14,
+  "G3_17_vs_J1b": 2.3092638912203256e-14
+ },
+ "code_sha": "991b9ef713ba91653b9fbce364b91e9c31f725d2588bb36e0c619f75c65bfb31",
+ "card_sha": "c1ad8d302d1ab057d5e3d84217e5a4dec1a79fc765659cddc7dd4046971cffc3"
+}

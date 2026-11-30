@@ -19,7 +19,7 @@ import pandas as pd
 from models_v2.gl3v.common import reestr, wf
 from models_v2.gl3v.t4c2 import chan as C2, fullrun as FR1, hrun, m10full as MF
 from models_v2.gl3v.t4c3 import frame as FR3, h1 as H1
-from models_v2.gl3v.t4c4 import chan as CH, frame as FR4, reg
+from models_v2.gl3v.t4c4 import fixarch as CH, frame as FR4, reg
 
 OUT = C2.ROOT / "data/regen/gl3v/T4"
 PKL, PQ = OUT / "T4C4K.full_h1.pkl", OUT / "T4C4K.full_h1.parquet"

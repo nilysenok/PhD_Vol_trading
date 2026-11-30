@@ -1,0 +1,17 @@
+S5_SNAP — сильнейшие (точные) версии не тронуты (30.11.2026, лист Р7-SB)
+
+FIX (сверка с git: `git diff --stat HEAD -- docs/otchety/gl3v/FIX` пусто; `git status` — манифесты не изменены):
+32463d11e2aa352c7ce889936f357e42a4af7ac4e37541dd12ee09516f81247d  docs/otchety/gl3v/FIX/FIX_h1.json
+654638e1f04533bfed37750b284e1fc0dd7cc8332305915c65150e25f5d8d59d  docs/otchety/gl3v/FIX/FIX_h5.json
+02c0cc438a54a480169f2631690a72bfc604cba47b78d6f8a26025cd44dc6b73  docs/otchety/gl3v/FIX/FIX_h22.json
+
+Ряды баз решений и действующих рекомендованных — только чтение (запись в чужие ряды отказывает: `calc.refuse_overwrite`, `fit.compute`);
+время изменения всех файлов баз раньше регистрации карточек (30.11 16:00:38):
+data/regen/gl3v/U/T2S3/G120_h1_*, S1_h1_*      29.11 12:0x–12:11
+data/regen/gl3v/U/T2S2/D1_h5_*                 29.11 10:32
+data/regen/gl3v/U/T2S4/D3_h22_*, Kc_h22_*      29.11 11:56
+data/regen/gl3v/T3/T3S2.h5.R2.*                28.11 20:53–20:54
+data/regen/gl3v/T3/T3S3.h5.ABL.*               29.11 12:17
+data/regen/gl3v/T3/T3S3.h5.S1.*                29.11 12:18
+
+Новые ряды листа — только с префиксами T2S5 и T3S4; выходы `S5_*`, `S4_*` (имена не заняты прежними этапами).

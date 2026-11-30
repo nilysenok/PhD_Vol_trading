@@ -1,0 +1,109 @@
+{
+ "cfg": "ME22",
+ "id": "T3c11.ME22",
+ "h": 22,
+ "seed": 43,
+ "scope": "dev",
+ "stage_cfg": {
+  "h": 22,
+  "refit": false,
+  "ew": true,
+  "ql": false,
+  "mono": true,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "spec": {
+  "boost": "gbdt",
+  "feat": "mix_med",
+  "split": "P",
+  "esy": 1,
+  "metric": "qlike",
+  "ntrees": [
+   1471
+  ],
+  "refit": null,
+  "hp": {},
+  "hp_by_year": {},
+  "perm": null
+ },
+ "lightgbm": "4.6.0",
+ "n_features": 234,
+ "code_sha": "e43ae2be408e5a1807225ab32454061f7d8cbb9aa6a1683d09e2fe5f19aacad0",
+ "data_sha": "f40fe3fbcfe69fc697394a8ae4a56293cecc92eebacc1b02c02f04a87385867d",
+ "steps": [
+  {
+   "year": 2017,
+   "n_fit": 6297,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees_es": 1468,
+   "b": 0.0,
+   "max_tp_fit": "2015-12-30",
+   "warnings": [],
+   "n_trees": 1468,
+   "leaves": 25193,
+   "fit_sec": 6.542
+  },
+  {
+   "year": 2018,
+   "n_fit": 10581,
+   "n_es": 0,
+   "n_test": 4318,
+   "best_iteration": 0,
+   "n_trees_es": 1271,
+   "b": 0.0,
+   "max_tp_fit": "2016-12-30",
+   "warnings": [],
+   "n_trees": 1271,
+   "leaves": 33849,
+   "fit_sec": 10.113
+  },
+  {
+   "year": 2019,
+   "n_fit": 14865,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees_es": 368,
+   "b": 0.0,
+   "max_tp_fit": "2017-12-29",
+   "warnings": [],
+   "n_trees": 368,
+   "leaves": 39728,
+   "fit_sec": 13.394
+  },
+  {
+   "year": 2020,
+   "n_fit": 19183,
+   "n_es": 0,
+   "n_test": 4250,
+   "best_iteration": 0,
+   "n_trees_es": 403,
+   "b": 0.0,
+   "max_tp_fit": "2018-12-29",
+   "warnings": [],
+   "n_trees": 403,
+   "leaves": 49973,
+   "fit_sec": 17.744
+  },
+  {
+   "year": 2021,
+   "n_fit": 23467,
+   "n_es": 0,
+   "n_test": 3961,
+   "best_iteration": 0,
+   "n_trees_es": 415,
+   "b": 0.0,
+   "max_tp_fit": "2019-12-30",
+   "warnings": [],
+   "n_trees": 415,
+   "leaves": 55693,
+   "fit_sec": 21.464
+  }
+ ]
+}

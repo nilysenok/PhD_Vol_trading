@@ -123,3 +123,16 @@ models_v2.gl3v.t4c9.kadr9 --check
 models_v2.gl3v.t4c9.run9 --check
 models_v2.gl3v.t4c9.rep9 --check dev
 models_v2.gl3v.t4c9.rep9 --check full
+# волна 7c/7d (30.11): упрощения S5/S4/S7, C10 гибрида, C11 LightGBM и HAR-J
+models_v2.gl3v.t2s5.report --check dev
+models_v2.gl3v.t2s5.report --check full
+models_v2.gl3v.t3s4.report --check dev
+models_v2.gl3v.t3s4.report --check full
+models_v2.gl3v.t1s7.report --check
+models_v2.gl3v.t4c10.kadr10 --check
+models_v2.gl3v.t4c10.run10 --check
+models_v2.gl3v.t4c10.rep10 --check dev
+models_v2.gl3v.t4c10.rep10 --check full
+models_v2.gl3v.t3c11.report --check dev
+models_v2.gl3v.t3c11.report --check full
+models_v2.gl3v.t1c11.c11_report --check

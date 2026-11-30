@@ -1,0 +1,64 @@
+{
+ "exact": {
+  "1": {
+   "series_id": "T1-FULL-FINAL",
+   "m17_dev": 0.2836106420018244,
+   "m17_full": 0.37370257768692144,
+   "goal": 0.48
+  },
+  "5": {
+   "series_id": "T1-FULL-FINAL",
+   "m17_dev": 0.3740384753608417,
+   "m17_full": 0.6353523391869282,
+   "goal": 0.74
+  }
+ },
+ "base_full": {
+  "1": {
+   "cand": "T1S5.h1.Z.K1E1",
+   "h": 1,
+   "kl": "KL0",
+   "m17_full": 0.3762702580980316,
+   "m17_exact_full": 0.37370257768692144,
+   "rel_pct": -0.6870919721782887,
+   "goal": 0.48,
+   "goal_met": true,
+   "dm_p1": 0.9985916818981746,
+   "n_rows": 39488,
+   "years_ok": 1,
+   "tickers_ok": 5,
+   "n_years": 9,
+   "n_tickers": 17
+  },
+  "5": {
+   "cand": "T1c10.E1",
+   "h": 5,
+   "kl": "KL1",
+   "m17_full": 0.6333795534751306,
+   "m17_exact_full": 0.635352339186928,
+   "rel_pct": 0.31050262824592334,
+   "goal": 0.74,
+   "goal_met": true,
+   "dm_p1": 0.07548813415653366,
+   "n_rows": 39488,
+   "years_ok": 4,
+   "tickers_ok": 10,
+   "n_years": 9,
+   "n_tickers": 17
+  }
+ },
+ "guard": {
+  "docs/otchety/gl3v/FIX/FIX_h1.json": "32463d11e2aa352c7ce889936f357e42a4af7ac4e37541dd12ee09516f81247d",
+  "docs/otchety/gl3v/FIX/FIX_h5.json": "654638e1f04533bfed37750b284e1fc0dd7cc8332305915c65150e25f5d8d59d",
+  "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet": "6bc63c86a3a0ce20dbd8aff9cda7852ccef8871531e6435c87de19f7333b4641",
+  "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet": "0b8f1482456f044c2f82e87435118a1f94e2945f76b4985a697a7daf40c1254b",
+  "data/regen/gl3v/T1/T1c10.E1.KL1.dev.h5.parquet": "b727e84a33b3d94212dba43635381fb333d92ee1080e7db44319d12c25916bc9",
+  "data/regen/gl3v/T1/T1c10.E1.KL1.full.h5.parquet": "afaa2f2bd60f0dccc69c29229fc1359abc60aab187696570013f10bd84fc06c0",
+  "models_v2/gl3v/t1s5/calc.py": "128ec5dacaae96d2780f3ec206eb74273b9dcac9dcc30a8000a39de2409a1818",
+  "models_v2/gl3v/t1s5/spec.py": "546992d0f07add3b84650e06ed99019c772aa662765d804bff7d666a81c5c012",
+  "models_v2/gl3v/t1c10/c10_eng.py": "dc4997c5b570e892acad509f233d86570b3383abedeaa01ad1964d834b3c2509",
+  "models_v2/gl3v/t1c10/c10_spec.py": "57154b2dd61e3653da3f651160b6401affcb113752e223b92d12ad263d44b137"
+ },
+ "card_sha": "fdddea1d86a1d0fe35f2e8b0291b78b22bcaa962eee693f527f1010e89ea3d2b",
+ "code_sha": "bda6b8cc94498a0a3a1db74b3f2d946090ccb933afe9e4d00f02f7989f816429"
+}

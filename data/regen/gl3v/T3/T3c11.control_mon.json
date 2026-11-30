@@ -1,0 +1,22 @@
+{
+ "base": "T3c7.MON",
+ "id": "T3c11.control_mon",
+ "seeds": [
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 42
+  },
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 43
+  },
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 44
+  }
+ ],
+ "series": "T3c11.M22"
+}

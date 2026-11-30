@@ -90,6 +90,15 @@ def spec_of_series_id(sid: str) -> tuple:
         h = int(m[1])
         sp = build(h, comps_of(h, m[2]))
         return sp.regs, sp.het
+    m = re.fullmatch(r"T1S5\.h1\.(.+)", sid)
+    if m:
+        from models_v2.gl3v.t1s5 import spec as S5  # t1s5.spec импортирует этот модуль: отложенный импорт
+
+        try:
+            sp = S5.build(S5.comps_of(m[1]))
+        except ValueError:
+            raise KeyError(sid) from None
+        return sp.regs, sp.het
     raise KeyError(sid)
 
 

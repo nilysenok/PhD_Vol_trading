@@ -1,0 +1,3 @@
+cand,h,selected_kl,params,components,n_rows,m17_simple,m17_exact,loss_pct,upper90_pct,cond_a,cond_b,passed,years_ok,n_years,tickers_ok,n_tickers,rel24_pct,years_better,dm_p1,vs
+G3,22.0,KL0,7.0,1.0,21097,0.5432221370640892,0.5363203303364547,1.2868814283629293,2.3516487589256645,False,False,False,2.0,5.0,9.0,17.0,-1.2868814283629293,2.0,0.918138519938459,FINAL
+G3,,KL0,,,21097,0.5432221370640892,0.5323168154520624,2.0486524745166212,3.014594288246506,False,False,False,,,,,,,,J1b

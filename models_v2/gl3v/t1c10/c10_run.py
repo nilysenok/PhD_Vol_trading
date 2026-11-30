@@ -111,7 +111,7 @@ def run_dev() -> int:
     ref = H5.reference()
     T |= {"dev_inputs.csv": pd.DataFrame([inp | {f"nest_{k}": x for k, x in nest.items()}]), "dev_simp.csv": pd.DataFrame(steps22 + steps5), "dev_kl.csv": pd.DataFrame(krows),
           "dev_simp_years.csv": pd.DataFrame(years), "dev_simp_tick.csv": pd.DataFrame(ticks), "dev_reg.csv": snapshot_reg("dev")}
-    dec = {"select": {"selected": next((r["variant"] for _, r in v.iterrows() if r["selected"]), None), "accepted": [r["variant"] for _, r in v.iterrows() if r["accepted"]],
+    dec = {"select": {"selected": next((r["variant"] for _, r in v.iterrows() if r["selected"]), None), "accepted": [r["variant"] for _, r in v.iterrows() if r["variant"] in S.SELECT and str(r["accepted"]) == "True"],
                       "n_dates_grid": int(p["date"].nunique()), "seed": S.SEED},
            "j1": {"steps": steps22, "recommended": TB.recommend(steps22)}, "h5": {"steps": steps5, "recommended": H5.recommend(steps5, ref["cjfe"]), "z_run": z_run},
            "nest": nest, "code_sha": S.code_sha(), "card_sha": S.card_sha()}

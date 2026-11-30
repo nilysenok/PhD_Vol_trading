@@ -1,0 +1,109 @@
+{
+ "cfg": "E22",
+ "id": "T3c11.E22",
+ "h": 22,
+ "seed": 43,
+ "scope": "dev",
+ "stage_cfg": {
+  "h": 22,
+  "refit": false,
+  "ew": true,
+  "ql": false,
+  "mono": false,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "spec": {
+  "boost": "gbdt",
+  "feat": "mix_med",
+  "split": "P",
+  "esy": 1,
+  "metric": "qlike",
+  "ntrees": [
+   1471
+  ],
+  "refit": null,
+  "hp": {},
+  "hp_by_year": {},
+  "perm": null
+ },
+ "lightgbm": "4.6.0",
+ "n_features": 234,
+ "code_sha": "e43ae2be408e5a1807225ab32454061f7d8cbb9aa6a1683d09e2fe5f19aacad0",
+ "data_sha": "f40fe3fbcfe69fc697394a8ae4a56293cecc92eebacc1b02c02f04a87385867d",
+ "steps": [
+  {
+   "year": 2017,
+   "n_fit": 6297,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees_es": 1471,
+   "b": 0.0,
+   "max_tp_fit": "2015-12-30",
+   "warnings": [],
+   "n_trees": 1471,
+   "leaves": 26113,
+   "fit_sec": 5.859
+  },
+  {
+   "year": 2018,
+   "n_fit": 10581,
+   "n_es": 0,
+   "n_test": 4318,
+   "best_iteration": 0,
+   "n_trees_es": 1275,
+   "b": 0.0,
+   "max_tp_fit": "2016-12-30",
+   "warnings": [],
+   "n_trees": 1275,
+   "leaves": 34103,
+   "fit_sec": 9.131
+  },
+  {
+   "year": 2019,
+   "n_fit": 14865,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees_es": 410,
+   "b": 0.0,
+   "max_tp_fit": "2017-12-29",
+   "warnings": [],
+   "n_trees": 410,
+   "leaves": 43013,
+   "fit_sec": 12.781
+  },
+  {
+   "year": 2020,
+   "n_fit": 19183,
+   "n_es": 0,
+   "n_test": 4250,
+   "best_iteration": 0,
+   "n_trees_es": 791,
+   "b": 0.0,
+   "max_tp_fit": "2018-12-29",
+   "warnings": [],
+   "n_trees": 791,
+   "leaves": 50872,
+   "fit_sec": 16.669
+  },
+  {
+   "year": 2021,
+   "n_fit": 23467,
+   "n_es": 0,
+   "n_test": 3961,
+   "best_iteration": 0,
+   "n_trees_es": 455,
+   "b": 0.0,
+   "max_tp_fit": "2019-12-30",
+   "warnings": [],
+   "n_trees": 455,
+   "leaves": 54864,
+   "fit_sec": 20.888
+  }
+ ]
+}

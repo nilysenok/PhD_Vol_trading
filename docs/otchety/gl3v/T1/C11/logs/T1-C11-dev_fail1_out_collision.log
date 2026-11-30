@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/models_v2/gl3v/t1c11/c11_run.py", line 161, in <module>
+    sys.exit(main(sys.argv[1:]))
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/models_v2/gl3v/t1c11/c11_run.py", line 157, in main
+    return {"--dev": run_dev, "--full": run_full, "--plateau": run_plateau}[argv[0]]()
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/models_v2/gl3v/t1c11/c11_run.py", line 100, in run_dev
+    write_tables(T)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/models_v2/gl3v/t1c11/c11_run.py", line 73, in write_tables
+    (S.DOCS / name).write_text(render.csv_text(df), encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+IsADirectoryError: [Errno 21] Is a directory: '/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/docs/otchety/gl3v/T1/C11/dev_variants.csv'

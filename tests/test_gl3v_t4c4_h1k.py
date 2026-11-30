@@ -15,10 +15,6 @@ from tests.gl3v_t4c4_helpers import caught, mutant, real
 H1K, REG = real("h1k"), real("reg")
 
 
-RED_R8_2 = pytest.mark.xfail(strict=True, reason="дефект кода: h1k.gate читает живой FIX через chan.check_versions, нужен fixarch.check_versions (RED_R8.md № 2); снять метку после исправления")
-
-
-@RED_R8_2
 def test_gate_requires_four_pairs_before_count_and_same_params(tmp_path, monkeypatch):
     p = tmp_path / "R.csv"
     with pytest.raises(C2.NotFrozen, match="не зарегистрировано"):
@@ -30,7 +26,6 @@ def test_gate_requires_four_pairs_before_count_and_same_params(tmp_path, monkeyp
         H1K.gate(p)
 
 
-@RED_R8_2
 def test_gate_refuses_when_b0_is_not_l_or_chain_is_other(tmp_path, monkeypatch):
     p = tmp_path / "R.csv"
     REG.register_k(path=p, dry=False)
