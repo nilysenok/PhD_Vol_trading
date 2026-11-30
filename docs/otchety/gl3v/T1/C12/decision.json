@@ -1,0 +1,25 @@
+{
+ "selected": null,
+ "accepted": [],
+ "picks": {
+  "A2": "KL0",
+  "A1": "KL0"
+ },
+ "step_b": {
+  "runs": false,
+  "coef_J1b": 0.510498,
+  "fact": 0.478657,
+  "gap": -0.03184100000000001,
+  "threshold": 0.05
+ },
+ "nest": {
+  "J1b_vs_saved": 0.0,
+  "A1_g0_vs_J1b": 0.0
+ },
+ "n_dates_grid": 1909,
+ "seed": 20261230,
+ "code_sha": "bed187af82f550b650cf41e672433ce58dfd30b41863ed210105db829221fafe",
+ "card_sha": "fe08a61a9b9924e71be717a1311051a48384018ccb89b6a61c3bb16a55f6ff90",
+ "m17_base": 0.5323168154520624,
+ "goal": 0.9
+}

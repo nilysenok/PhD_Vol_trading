@@ -27,12 +27,13 @@ for h in 1 5 22; do python3 -W ignore -m models_v2.gl3v.common.fix_h --check $h;
 ```
 
 4. Снимок: `python3 docs/otchety/gl3v/FIX/snap_w8.py snap /tmp/before.json` — до п. 5, `snap` после, `diff` — для сверки с `IZMENENO_R9.md`.
-5. `--write` в порядке (rc 0 все): `stat.final`, `stat.tekushchie`, `stat.slozhnost`, `stat.ni_fix`, `tab3`, `fig4.build`, `svod.build`, `pres.build`, `cov.build`, `otd.build`, `stat.r9_znach`, `otd.otchet` (все — `python3 -W ignore -m models_v2.gl3v.<модуль> --write`); затем `--check` тех же и `otd.build --check-known`, `otd.otchet --check-known`, `dx5.gen --check`.
+5. `--write` в порядке (rc 0 все; `stat.ni_fix` — до `stat.final`: NI_FIX — вход `FINAL_*`, иначе `stat.final --check` красный): `stat.ni_fix`, `stat.final`, `stat.tekushchie`, `stat.slozhnost`, `tab3`, `fig4.build`, `svod.build`, `pres.build`, `cov.build`, `otd.build`, `stat.r9_znach`, `otd.otchet` (все — `python3 -W ignore -m models_v2.gl3v.<модуль> --write`); затем `--check` тех же и `otd.build --check-known`, `otd.otchet --check-known`, `dx5.gen --check`.
 6. Тесты: `pytest -q -p no:cacheprovider tests/test_gl3v_{fix*,stat*,tab3*,svod*,cov*,otd*,pres*,fig4*}.py`; красные класса (а) — `FIX/RED_R9.md` (ожидания R8) правит тестировщик.
 
 ## 2. Что в R9
 
-См. `IZMENENO_R9.md`, таблица «Что в R9». Отступления ↺: роль «точная» у `T1-FULL-FINAL` на h5 и h22 (метка «(92) п. 3»); `T2S5.S1` — точная + простая + рекомендованная на h1.
+См. `IZMENENO_R9.md`, таблица «Что в R9» и раздел «Р7-R9b». Решения (125) Б1–Б3 в коде (лист Р7-R9b, 30.11): HAR-J h22 — точная `T1c10.J1b` (= простая = рекомендованная), `T1-FULL-FINAL` — «прежняя точная»; HAR-J h5 — точная `T1-FULL-FINAL` (метка «(92) п. 3» остаётся, ❓ толкование: `T1c10.E1` 0,3739 < 0,3740); реестр вердиктов — строки с id `T1S7.h5.Z.E2P6` читает код; у канала без `frame.ref` справочной строки резерва нет. Отступления ↺: `T2S5.S1` — точная + простая + рекомендованная на h1.
+Репетиция R9b в песочнице: `--plan 1|5|22` — «Готово к заморозке: да» ×3; freeze/check ×3 и `--write`/`--check` 12 генераторов — rc 0.
 
 ## 3. Не закрыто в листе
 

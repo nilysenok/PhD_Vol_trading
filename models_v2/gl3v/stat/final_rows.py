@@ -93,15 +93,18 @@ def plan(h: int, window: str) -> list:
     for key, lab in tek_rows.EXT:
         meta = {"family": "extended", "hyp": f"ext:{key}", "base": lab, "model": key, "hybrid": sig, "reserve": res}
         rows.append(compare(meta, lambda: hy, lambda key=key: S.current(key, h), h, window))
-    if "ref" in tek_rows.hybrid_block(h)["frame"]:  # справочный ряд канала (h = 5: резерв HAR-C)
-        rows.append(reserve_ref(hy, sig, h, window))
+    ref = reserve_ref(hy, sig, h, window)  # справочный ряд канала — только если он есть в блоке (R9: у каналов цикла 8–9 его нет, (125) Б3)
+    if ref is not None:
+        rows.append(ref)
     if window == "full":
         rows += plan_new_old(h, hy, sig, res)
     return rows
 
 
-def reserve_ref(hy: list, sig: str, h: int, window: str) -> dict:
+def reserve_ref(hy: list, sig: str, h: int, window: str) -> dict | None:
     """Гибрид против справочного ряда канала (`frame.ref` манифеста; h = 5: резерв HAR-C, столбец `lf0` ряда гибрида); одна справочная строка (109), статуса гипотезы нет."""
+    if "ref" not in tek_rows.hybrid_block(h)["frame"]:
+        return None
     base = tek_rows.hybrid_block(h)["frame"]["ref"]["label"]
     meta = {"family": "reserve", "hyp": "ref:B0", "base": base, "model": "HAR-C", "hybrid": sig, "reserve": False}
     return compare(meta, lambda: hy, lambda: [tek_rows.read_hybrid(h, "ref")], h, window)

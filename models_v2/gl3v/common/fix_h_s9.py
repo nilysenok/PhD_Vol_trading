@@ -20,7 +20,7 @@ KEYS = ["date", "ticker", "rv", "f"]
 PENDING = "ждёт проверки (R9)"
 # id версии -> объекты реестра (dev и full): `fix_h_ver._id_in` ищет каждую подстроку в ячейке «объект»; нужны обе строки
 REG_IDS = {"T1c10.J1b": ("T1c10.J1b.KL0 dev", "T1c10.J1b.KL0 full"), "T1c10.J1a": ("T1c10.J1a.KL0 dev", "T1c10.J1a.KL0 full"),
-           "T1c10.E1": ("T1c10.E1.KL1 dev", "T1c10.E1.KL1 full"), "T1S7.h5.Z.E2P6": ("T1S7.Z.E2P6 КЛ1 dev", "T1S7.Z.E2P6 КЛ1 full"),
+           "T1c10.E1": ("T1c10.E1.KL1 dev", "T1c10.E1.KL1 full"), "T1S7.h5.Z.E2P6": ("T1S7.h5.Z.E2P6 КЛ1 dev", "T1S7.h5.Z.E2P6 КЛ1 full"),  # (125) Б2: строки реестра с id серии манифеста; прежние строки «T1S7.Z.E2P6» остаются историей
            "T2S5.S1": ("T2S5.S1 dev", "T2S5.S1 full"), "T2S5.K2": ("T2S5.K2 dev", "T2S5.K2 full"), "T3S4.h5.S1": ("T3S4.h5.S1 dev", "T3S4.h5.S1 full")}
 IDS = tuple(REG_IDS)
 DECISIONS = {"T1c10.": "T1/C10/decision.json", "T1S7.": "T1/S7/decision.json", "T2S5.": "T2/S5/decisions_h{h}.json", "T3S4.": "T3/S4/decisions.json"}

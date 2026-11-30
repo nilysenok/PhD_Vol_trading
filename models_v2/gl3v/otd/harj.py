@@ -33,7 +33,7 @@ def _role(v: dict, old: bool) -> str:
     if r.startswith("extra:"):
         return r[6:]
     base = {"exact": "точная (сильнейшая)", "simple": "простая"}.get(r, r)
-    return base + (" и рекомендованная" if v["recommended"] and r != "exact" else "")
+    return base + (" и рекомендованная" if v["recommended"] else "")
 
 
 def _nums(v: dict) -> tuple:
@@ -55,14 +55,17 @@ def build(src: Src) -> Doc:
             hj_old = [v for v in old["versions"] if v["model"] == "HAR-J"]
             hj_cur = [v for v in cur["versions"] if v["model"] == "HAR-J"]
             ex_o, ex_c = [v for v in hj_old if v["role"] == "exact"], [v for v in hj_cur if v["role"] == "exact"]
-            if len(ex_o) != 1 or len(ex_c) != 1 or ex_o[0]["series_id"] != ex_c[0]["series_id"]:
-                raise OtdError(f"h={h}: точная версия HAR-J в архиве и в текущем FIX не совпадает")
+            same = len(ex_o) == 1 and len(ex_c) == 1 and ex_o[0]["series_id"] == ex_c[0]["series_id"]
+            prev = [] if same else [v for v in hj_cur if len(ex_o) == 1 and v["series_id"] == ex_o[0]["series_id"] and v["role"].startswith("extra:прежняя точная")]  # R9, h = 22 ((125) Б1): прежняя точная — отдельной строкой
+            if len(ex_o) != 1 or len(ex_c) != 1 or (not same and len(prev) != 1):
+                raise OtdError(f"h={h}: точная версия HAR-J в архиве и в текущем FIX не совпадает и прежняя точная не сохранена отдельной строкой")
             phases = [(v, f"до исправления (архив FIX {OLD})", True, F_ARCH) for v in hj_old if v["role"] != "exact"]
             phases += [(v, "после исправления: прежняя простая (выпуск R7), вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя простая")]
             phases += [(v, "после исправления: прежняя рекомендованная, вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя рекомендованная")]
             phases += [(v, "после исправления: справочно (выпуск R9)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:справочно")]
             phases += [(v, "после исправления (текущий FIX R9)", False, F_FIX) for v in hj_cur if v["role"] == "simple"]
-            phases += [(ex_c[0], "точная (оба выпуска)", False, F_FIX)]
+            phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
+            phases += [(ex_c[0], "точная (оба выпуска)" if same else "точная (текущий FIX R9)", False, F_FIX)]
             for v, ph, old_f, f in phases:
                 rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick)))
         for h in (1, 5):
@@ -72,7 +75,7 @@ def build(src: Src) -> Doc:
     lint(rows, harrv, jumps)
     notes = [
         "До исправления «простая» и «рекомендованная» версии HAR-J на деле были HAR-RV (без компоненты скачков): `T1S.S1`, `T1S2.R1` (h = 1), `T1-U5-K6x0` (h = 5). Идентификаторы — архивный выпуск `FIX/arhiv/FIX_h{1,5}_" + OLD + ".json`; список HAR-RV — `T1/S4/SPEC_MIN.md`.",
-        "После исправления: в выпуске R7 — `T1S4.h1.R1`, `T1S4.h5.Cjfe` (HAR-J со скачком ln J); в выпуске R8 простая и рекомендованная h = 1 — `T1S5.h1.Z.K1E1` ((116); `T1S4.h1.R1` вытеснена); в текущем выпуске R9 h = 1 без изменений, простая и рекомендованная h = 5 — `T1S7.h5.Z.E2P6` ((123); прежние `T1c10.E1` и `T1S4.h5.Cjfe` — отдельными строками), h = 22 — `T1c10.J1b` ((122): блок скачков — одна доля скачка за месяц; `T1c10.J1a` — справочно); точная `T1-FULL-FINAL` (пять столбцов скачков) остаётся сильнейшей версией (Ж-317 п. 2). Версии HAR-RV остались контролем, не заменой (101). Все М17 — по ряду версии с её КЛ (М17 dev — шкала О, окно dev 2017–2021; М17 full — 2017–2025, просмотр).",
+        "После исправления: в выпуске R7 — `T1S4.h1.R1`, `T1S4.h5.Cjfe` (HAR-J со скачком ln J); в выпуске R8 простая и рекомендованная h = 1 — `T1S5.h1.Z.K1E1` ((116); `T1S4.h1.R1` вытеснена); в текущем выпуске R9 h = 1 без изменений, простая и рекомендованная h = 5 — `T1S7.h5.Z.E2P6` ((123); прежние `T1c10.E1` и `T1S4.h5.Cjfe` — отдельными строками), h = 22 — `T1c10.J1b` ((122): блок скачков — одна доля скачка за месяц; `T1c10.J1a` — справочно) и она же точная, простая и рекомендованная ((125) Б1: наименьший М17 dev среди проверенных версий); `T1-FULL-FINAL` (пять столбцов скачков) на h = 22 — прежняя точная отдельной строкой, на h = 1 и h = 5 остаётся точной (Ж-317 п. 2). Версии HAR-RV остались контролем, не заменой (101). Все М17 — по ряду версии с её КЛ (М17 dev — шкала О, окно dev 2017–2021; М17 full — 2017–2025, просмотр).",
         "Признаков и параметров — `STAT/SLOZHNOST_V2.csv`; версии выпусков R8 и R9 — решения листов (`T1/S5/decision.json`, `T1/S7/decision.json`, `T1/C10/decision.json`): параметры модели без слоя калибровки; наклоны версий C10 = параметры − (компонент − 1) − число бумаг (`T1/C10/dev_inputs.csv`). Спецификации — `T1/S4/SPEC_MIN.md`, `S4_DEV.md`, `T1/S7/S7_CARD.md`, `T1/C10/CARD.md`; абляция — `T1/S3/S3_DEV.md`, `decision.json`; h = 22: подмены не было, до R9 все роли HAR-J — `T1-FULL-FINAL` (со скачками).",
     ]
     ver = [r for r in rows if r[0] and r[9] == DASH]

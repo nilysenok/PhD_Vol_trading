@@ -68,11 +68,13 @@ def frame_spec(h: int) -> dict:
 
 
 def frame(b: dict, which: str = "f", last: int = LAST, root=S.ROOT):
-    """Кадр (date, ticker, rv, f) канала по блоку `hybrid`: `which` — «f» (гибрид), «base» (B0) или «ref» (справочный); f = exp(ln F), строки после `last` не материализуются, годы 2017–`last`."""
+    """Кадр (date, ticker, rv, f) канала по блоку `hybrid`: `which` — «f» (гибрид), «base» (B0) или «ref» (справочный); f = exp(ln F), строки после `last` не материализуются, годы 2017–`last`. `which = "ref"` при отсутствии `frame.ref` — None (опорной строки нет; Р7-R9b, (125) Б3)."""
     import numpy as np  # noqa: PLC0415
     import pandas as pd  # noqa: PLC0415
 
     fr = b["frame"]
+    if which not in ("f", "base") and which not in fr:
+        return None  # опорного ряда у канала нет (R9: h5 — цикл 9, резерв по (67) — F последнего цикла): строка не печатается
     col = fr["forecast"] if which == "f" else fr[which]["col"]
     d = pd.read_parquet(root / fr["file"], columns=["date", "ticker", fr["target"], col], filters=[("date", "<=", pd.Timestamp(f"{last}-12-31"))])
     out = pd.DataFrame({"date": pd.to_datetime(d["date"]), "ticker": d["ticker"], "rv": d[fr["target"]].to_numpy(), "f": np.exp(d[col].to_numpy()) if fr["log"] else d[col].to_numpy()})

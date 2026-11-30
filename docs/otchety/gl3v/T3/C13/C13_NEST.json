@@ -1,0 +1,21 @@
+{
+ "base": "T3c3.NOES",
+ "id": "T3c13.nest",
+ "seeds": [
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 42
+  },
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 43
+  },
+  {
+   "bitwise": true,
+   "rows": 21097,
+   "seed": 44
+  }
+ ]
+}
