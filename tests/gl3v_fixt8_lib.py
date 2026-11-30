@@ -153,9 +153,9 @@ def block_from_series(h: int, pq: str, bid: str) -> dict:
     return out
 
 
-def report_m17(h: int) -> float:
-    """Число М17 full гибрида из итога цикла C8 (`T4/C8/C8_FULL.md`, раздел «h = N», «М17 full шкалы О **x**»)."""
-    text = (OT / "T4/C8/C8_FULL.md").read_text(encoding="utf-8")
+def report_m17(h: int, cycle: int = 8) -> float:
+    """Число М17 full гибрида из итога цикла `cycle` (`T4/C<n>/C<n>_FULL.md`, раздел «h = N», «М17 full шкалы О **x**»); по умолчанию C8 (R8)."""
+    text = (OT / f"T4/C{cycle}/C{cycle}_FULL.md").read_text(encoding="utf-8")
     sec = re.split(r"^## h = ", text, flags=re.M)
     body = next(s for s in sec[1:] if s.startswith(f"{h}\n"))
     return float(re.search(r"М17 full шкалы О \*\*([\d.]+)\*\*", body).group(1))
@@ -209,15 +209,22 @@ def registry_status_of(sids: list, reg: dict) -> str:
     return "не воспроизведено" if "не воспроизведено" in words else "с замечаниями" if "с замечаниями" in words else "воспроизведено"
 
 
-def hybrid_registry_objects(h: int, reg: dict) -> dict:
-    """Строки реестра канала C8 горизонта h: ряд full `T4C8H<h>.F.full_h<h>` и dev-единица `T4C8H<h>.unit_h<h>_O` (последние строки)."""
-    pat = re.compile(rf"^T4C8H{h}\.(F\.full_h{h}|unit_h{h}_O)\b")
+def hybrid_registry_objects(h: int, reg: dict, cycle: int = 8) -> dict:
+    """Строки реестра канала цикла `cycle` горизонта h: ряд full `T4C<цикл>H<h>.F.full_h<h>` и dev-единица `T4C<цикл>H<h>.unit_h<h>_O` (последние строки)."""
+    pat = re.compile(rf"^T4C{cycle}H{h}\.(F\.full_h{h}|unit_h{h}_O)\b")
     return {o: w for o, w in reg.items() if pat.match(o)}
 
 
-def hybrid_verified_by_registry(h: int, reg: dict | None = None) -> bool:
-    """Канал гибрида h проверен независимо (106): в реестре обе строки (ряд full и dev-единица) и обе — подтверждающие (`воспроизведено` / `с замечаниями`)."""
-    objs = hybrid_registry_objects(h, FL.registry_latest() if reg is None else reg)
+def cycle_of(b: dict) -> int:
+    """Номер цикла гибрида из id блока (`T4C<цикл>H<h>.F`): R8 — `T4C8H<h>`, R9 — h1 `T4C8H1`, h5 и h22 `T4C9H<h>`."""
+    m = re.match(r"T4C(\d+)H\d+\.", b["id"])
+    assert m, b["id"]
+    return int(m.group(1))
+
+
+def hybrid_verified_by_registry(h: int, reg: dict | None = None, d: dict | None = None) -> bool:
+    """Канал гибрида h (по блоку манифеста `d`, по умолчанию действующего) проверен независимо (106): в реестре обе строки (ряд full и dev-единица) и обе — подтверждающие (`воспроизведено` / `с замечаниями`)."""
+    objs = hybrid_registry_objects(h, FL.registry_latest() if reg is None else reg, cycle_of(hybrid(h, d)))
     return len(objs) == 2 and all(FL.verdict_ok(w) for w in objs.values())
 
 
@@ -236,10 +243,50 @@ R8_ROLES = [  # (h, модель, id, роли, рекомендована) — 
 C8_SERIES = {h: f"data/regen/gl3v/T4/T4C8H{h}.F.full_h{h}.parquet" for h in HS}
 
 
-def r8_role_problems(docs: dict, prevs: dict) -> list:
-    """Роли R8 в манифестах: у новых версий и у сохранившейся точной — ровно свои роли; роли непротиворечивы (`FL.role_problems`); потерявшие роль — `extra:` без рекомендации."""
+def goal(m: str, h: int) -> float:
+    """Цель Ж-312 модели m на горизонте h — независимое чтение `SVOD/TSELI.csv`."""
+    with open(OT / "SVOD/TSELI.csv", encoding="utf-8", newline="") as f:
+        return float(next(r for r in csv.DictReader(f) if r["модель"] == m and int(r["h"]) == h)["цель Ж-312"])
+
+
+def rec_value(m: str, h: int) -> float:
+    """М17 full с принятой калибровкой рекомендованной версии модели m (самостоятельной: HAR-C — другая модель) по действующему FIX (68) — чтение манифеста."""
+    got = [v for v in FL.load(h)["versions"] if v["model"] == m and v["recommended"]]
+    assert len(got) == 1, (m, h)
+    return got[0]["m17_full_cal"]
+
+
+def reached(m: str, h: int) -> bool:
+    """Цель достигнута: значение рекомендованной версии ≤ цели (из манифеста и `TSELI.csv`, не из `cov`); число достигнутых из девяти самостоятельных ячеек зависит от выпуска."""
+    return rec_value(m, h) <= goal(m, h)
+
+
+MODELS3 = ("HAR-J", "XGBoost", "LightGBM")
+
+
+def reached_count() -> int:
+    return sum(reached(m, h) for m in MODELS3 for h in HS)
+
+
+R9_ROLES = [  # состав R9 из `FIX/IZMENENO_R9.md` («Что в R9») и толкования (125) Б1: только новые и перенесённые версии; прежние держатели ролей — `extra:`
+    (1, "XGBoost", "T2S5.S1", {"exact", "simplest", "recommended"}),
+    (5, "HAR-J", "T1-FULL-FINAL", {"exact"}),  # (125) Б1: точная HAR-J h5 остаётся FINAL + КЛ1 (исключение (92) п. 3)
+    (5, "HAR-J", "T1S7.h5.Z.E2P6", {"simplest", "recommended"}),
+    (5, "XGBoost", "T2S5.K2", {"simplest", "recommended"}),
+    (5, "XGBoost", "T2U.Kv.r2", {"exact"}),
+    (5, "LightGBM", "T3S4.h5.S1", {"simplest", "recommended"}),
+    (5, "LightGBM", "T3S2.R2", {"exact"}),
+    (22, "HAR-J", "T1c10.J1b", {"exact", "simplest", "recommended"}),  # (125) Б1: точная = простая = рекомендованная; FINAL — «прежняя точная»
+]
+# канал гибрида по выпускам: цикл по горизонту, ступень, столбец B0, справочный ряд (задание Р7-T8 / `IZMENENO_R9.md`; у каналов R9 справочной строки «против ANC» нет — (125) Б3)
+CHANNELS = {8: {1: (8, "HH½", "lb0", None), 5: (8, "P5½", "lanc", "lf0"), 22: (8, "M22", "lb0", None)},
+            9: {1: (8, "HH½", "lb0", None), 5: (9, "F5c", "lb0", None), 22: (9, "HS22", "lb0", None)}}
+
+
+def r8_role_problems(docs: dict, prevs: dict, roles_list: list | None = None) -> list:
+    """Роли выпуска в манифестах (по умолчанию R8): у новых версий и у сохранившейся точной — ровно свои роли; роли непротиворечивы (`FL.role_problems`); потерявшие роль — `extra:` без рекомендации."""
     bad = []
-    for h, model, sid, roles in R8_ROLES:
+    for h, model, sid, roles in (R8_ROLES if roles_list is None else roles_list):
         v = next((x for x in docs[h]["versions"] if x["series_id"] == sid), None)
         if v is None:
             bad.append(f"h{h}: нет версии {sid}")
@@ -251,25 +298,33 @@ def r8_role_problems(docs: dict, prevs: dict) -> list:
     return bad
 
 
-def r8_hybrid_problems(h: int, d: dict) -> list:
-    """Блок гибрида C8 горизонта h: чист (`block_problems`), называет T4C8H<h>, число full = итог C8 (4 знака), ряд канала — C8-ряд горизонта."""
+def hybrid_problems(h: int, d: dict, release: int = 8) -> list:
+    """Блок гибрида выпуска `release` (8 или 9) горизонта h: чист (`block_problems`), называет `T4C<цикл>H<h>` по таблице `CHANNELS`, число full = итог цикла (4 знака), ряд канала — ряд цикла горизонта,
+    описание `frame` (`lnf`, `y`, log), столбец B0 и справочный ряд — по таблице."""
     b = hybrid(h, d)
     bad = block_problems(h, b, versions=d["versions"])
     if bad:
         return bad
-    bad = [] if d.get("release") == 8 else [f"h{h}: release {d.get('release')} ≠ 8"]
-    bad += [] if f"T4C8H{h}" in b["id"] and any(f"T4C8H{h}" in r for r in b["registry"]) else [f"h{h}: id/реестр блока не T4C8H{h}: {b['id']} {b['registry']}"]
-    bad += [] if round(b["numbers"]["m17_full"], 4) == report_m17(h) else [f"h{h}: m17_full {b['numbers']['m17_full']:.6f} ≠ итог C8 {report_m17(h)}"]
-    bad += [] if C8_SERIES[h] in b["series"] else [f"h{h}: ряд канала не {C8_SERIES[h]}"]
-    bad += [] if any(p.endswith(f"T4C8H{h}.unit_h{h}_O.pkl") for p in b["series"]) else [f"h{h}: в series нет dev-единицы T4C8H{h}.unit_h{h}_O.pkl"]
-    bad += [] if b.get("id") == f"T4C8H{h}.F" and b.get("stage") == C8_FRAME[h]["stage"] else [f"h{h}: id/ступень {b.get('id')}/{b.get('stage')} ≠ T4C8H{h}.F/{C8_FRAME[h]['stage']}"]
+    cyc, stage, base, ref = CHANNELS[release][h]
+    fam, series = f"T4C{cyc}H{h}", f"data/regen/gl3v/T4/T4C{cyc}H{h}.F.full_h{h}.parquet"
+    bad = [] if d.get("release") == release else [f"h{h}: release {d.get('release')} ≠ {release}"]
+    bad += [] if fam in b["id"] and any(fam in r for r in b["registry"]) else [f"h{h}: id/реестр блока не {fam}: {b['id']} {b['registry']}"]
+    bad += [] if round(b["numbers"]["m17_full"], 4) == report_m17(h, cyc) else [f"h{h}: m17_full {b['numbers']['m17_full']:.6f} ≠ итог C{cyc} {report_m17(h, cyc)}"]
+    bad += [] if series in b["series"] else [f"h{h}: ряд канала не {series}"]
+    bad += [] if any(p.endswith(f"{fam}.unit_h{h}_O.pkl") for p in b["series"]) else [f"h{h}: в series нет dev-единицы {fam}.unit_h{h}_O.pkl"]
+    bad += [] if b.get("id") == f"{fam}.F" and b.get("stage") == stage else [f"h{h}: id/ступень {b.get('id')}/{b.get('stage')} ≠ {fam}.F/{stage}"]
     bad += frame_problems(h, b)
     fr = b.get("frame") or {}
     if fr:
-        bad += [] if fr["file"] == C8_SERIES[h] and fr["forecast"] == "lnf" and fr["target"] == "y" and fr["log"] is True else [f"h{h}: frame не C8-ряд (lnf, y, log): {fr}"]
-        bad += [] if fr["base"]["col"] == C8_FRAME[h]["base"] else [f"h{h}: B0 в столбце {fr['base']['col']}, ожидался {C8_FRAME[h]['base']}"]
-        bad += [] if (fr.get("ref") or {}).get("col") == C8_FRAME[h]["ref"] else [f"h{h}: справочный ряд {(fr.get('ref') or {}).get('col')}, ожидался {C8_FRAME[h]['ref']}"]
+        bad += [] if fr["file"] == series and fr["forecast"] == "lnf" and fr["target"] == "y" and fr["log"] is True else [f"h{h}: frame не ряд цикла {cyc} (lnf, y, log): {fr}"]
+        bad += [] if fr["base"]["col"] == base else [f"h{h}: B0 в столбце {fr['base']['col']}, ожидался {base}"]
+        bad += [] if (fr.get("ref") or {}).get("col") == ref else [f"h{h}: справочный ряд {(fr.get('ref') or {}).get('col')}, ожидался {ref}"]
     return bad
+
+
+def r8_hybrid_problems(h: int, d: dict) -> list:
+    """Блок гибрида C8 горизонта h (выпуск R8): см. `hybrid_problems`."""
+    return hybrid_problems(h, d, 8)
 
 
 def is_r7_const(text: str, consts: tuple) -> list:

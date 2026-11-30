@@ -65,7 +65,8 @@ def test_real_manifests_exact_is_most_accurate_by_dev():
             if ex[0]["numbers"]["m17_dev"] > min(x["numbers"]["m17_dev"] for x in mine) + 1e-12:
                 assert FL.EXC_92 in ex[0]["r4"]["decision"] and ex[0]["series_id"] in prev_exact_ids(h, m), (h, m, ex[0]["series_id"])
                 exceptions.append((h, m))
-    assert exceptions == [(5, "XGBoost")]  # исключение одно; не более точная точная без объявления была бы красной
+    # исключения два (R9, толкование (125) Б1: HAR-J h5 — точная остаётся FINAL + КЛ1 (0,3740 < 0,3744 рекомендованной); XGBoost h5 — прежняя точная `T2U.Kv.r2`); не более точная точная без объявления была бы красной
+    assert sorted(exceptions) == [(5, "HAR-J"), (5, "XGBoost")]  # порядок моделей в множестве не фиксирован
 
 
 def test_mutation_exact_less_accurate_without_declared_exception_is_caught():

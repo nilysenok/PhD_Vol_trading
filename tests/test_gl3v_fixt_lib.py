@@ -34,6 +34,20 @@ def prev(h: int) -> dict:
     return json.loads((ARH / f"FIX_h{h}_{load(h)['commit'][:8]}.json").read_text(encoding="utf-8"))
 
 
+def chain(h: int, release: int) -> dict:
+    """Манифест выпуска `release` горизонта h из архива: идём от действующего назад по именам коммитов (закрытый выпуск проверяется по своему архиву, не по живому манифесту — класс № 178)."""
+    d = load(h)
+    while int(d["release"]) > release:
+        d = json.loads((ARH / f"FIX_h{h}_{d['commit'][:8]}.json").read_text(encoding="utf-8"))
+    assert int(d["release"]) == release, (h, release, d["release"])
+    return d
+
+
+def spec_archive(h_doc: dict) -> Path:
+    """Спецификация выпуска, заменённого манифестом `h_doc`: архив `FIX_R4_SPEC_<коммит заменяющего>.csv`."""
+    return ARH / f"FIX_R4_SPEC_{h_doc['commit'][:8]}.csv"
+
+
 def is_control(v: dict) -> bool:
     return v["role"].startswith(CONTROL)
 

@@ -6,10 +6,17 @@ import re
 
 import pytest
 
+import gl3v_fixt8_lib as L8
+
 from models_v2.gl3v.pres import build, claims, s_oth, s_res, s_text, slide
 from models_v2.gl3v.pres.src import FINAL, BuildError, Src
 
-H_CHAN = {1: "T4C8H1.F", 5: "T4C8H5.F", 22: "T4C8H22.F"}
+H_CHAN = {h: L8.hybrid(h)["id"] for h in (1, 5, 22)}  # подпись канала — из блока `hybrid` действующего манифеста (R8: T4C8H<h>.F; R9: h1 T4C8H1.F, h5 T4C9H5.F, h22 T4C9H22.F); не константа (класс № 224 (г))
+
+
+def TPL(h: int) -> str:
+    """Шаблон подписи в сообщении правила (`pres.claims`): `T4C<цикл>H<h>.F` — цикл зависит от выпуска, поэтому сообщение называет шаблон."""
+    return f"T4C<цикл>H{h}.F"
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +35,7 @@ def test_mutant_channel_label_removed_is_caught(rendered, h):
     t = rendered["SLAJD_13.md"]
     assert H_CHAN[h] in t and claims.check_text(t) == []
     bad = claims.check_text(t.replace(H_CHAN[h], "канал"))
-    assert bad and any(H_CHAN[h] in p for p in bad)
+    assert bad and any(TPL(h) in p for p in bad)
 
 
 def test_mutant_label_dropped_in_table_row_is_caught(rendered):
@@ -42,7 +49,7 @@ def test_mutant_label_dropped_in_table_row_is_caught(rendered):
         if h == 1:
             continue  # правило подписи (LATE_H) действует на h5 и h22; у h1 подпись — по таблице слайда
         mut = re.sub(rf"h{h}: {re.escape(ch)}: [^;|]+", f"h{h}: гибрид", t)
-        assert mut != t and any(ch in p for p in claims.check_text(mut)), h
+        assert mut != t and any(TPL(h) in p for p in claims.check_text(mut)), h
 
 
 def strip_status(t: str) -> str:
@@ -63,7 +70,7 @@ def test_mutant_hybrid_h22_reached_goal_is_caught(rendered):
     t = rendered["SLAJD_16.md"] + f"\n- Гибрид h22 ({ch}: M22) достиг цели 0,700.\n"
     assert any("достижение" in p for p in claims.check_text(t))
     assert claims.check_text(rendered["SLAJD_16.md"] + f"\n- Гибрид h22 ({ch}: M22) не достиг цели 0,700.\n") == []
-    assert any(ch in p for p in claims.check_text(rendered["SLAJD_16.md"] + "\n- Гибрид h22 не достиг цели.\n"))  # без подписи канала — нарушение (114)
+    assert any(TPL(22) in p for p in claims.check_text(rendered["SLAJD_16.md"] + "\n- Гибрид h22 не достиг цели.\n"))  # без подписи канала — нарушение (114)
 
 
 def test_mutant_project_declared_complete_is_caught(rendered):
@@ -96,7 +103,7 @@ def test_generator_that_drops_channel_from_hybrid_is_refused(monkeypatch):
     for mod in (s_text, s_res, s_oth):
         if hasattr(mod, "hyb"):
             monkeypatch.setattr(mod, "hyb", slide.hyb)
-    with pytest.raises(BuildError, match="T4C8H"):
+    with pytest.raises(BuildError, match="T4C<цикл>H"):
         build.render_all(Src())
 
 

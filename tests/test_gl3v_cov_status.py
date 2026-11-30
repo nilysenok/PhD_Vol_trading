@@ -41,10 +41,11 @@ def test_every_status_has_definition_with_block_reference(rs):
 
 
 def test_known_statuses(rs):
-    assert by(rs, "HAR-J", 22)["статус"] == "горизонт завершён, цель не достигнута"  # (56): циклы исчерпаны, 0,914 против 0,900
-    assert by(rs, "LightGBM", 1)["статус"] == "горизонт завершён, цель не достигнута"
-    assert by(rs, "XGBoost", 22)["статус"] == "горизонт завершён, цель достигнута"
-    assert by(rs, "HAR-J", 1)["статус"] == "горизонт завершён, цель достигнута"
+    done = {True: "горизонт завершён, цель достигнута", False: "горизонт завершён, цель не достигнута"}
+    for m, h in (("HAR-J", 22), ("LightGBM", 1), ("XGBoost", 22), ("HAR-J", 1)):  # (56): циклы исчерпаны; статус — по цели рекомендованной версии (независимое чтение манифеста и TSELI.csv)
+        assert by(rs, m, h)["статус"] == done[L8.reached(m, h)], (m, h)
+    assert not L8.reached("LightGBM", 1) and L8.reached("XGBoost", 22) and L8.reached("HAR-J", 1)  # известные ответы, не зависят от выпуска
+    assert L8.reached("HAR-J", 22) == (L8.release(22) >= 9)  # R8: 0,914 против 0,900 — не достигнута; R9 (125) Б1: точная T1c10.J1b 0,892 — достигнута
     pending = hybrid_pending_hs()  # горизонты с блоком канала в манифесте, итог которых ждёт повторной проверки (106)
     for h in (1, 5, 22):
         st = by(rs, "Гибрид", h)["статус"]
@@ -92,7 +93,8 @@ def test_accepted_requires_deferred_check(monkeypatch):
     monkeypatch.setattr(fin, "deferred_done", lambda root: True)
     rows = S.rows(cs, ROOT)
     assert by(rows, "HAR-J", 1)["статус"] == "горизонт окончательно принят"
-    assert by(rows, "HAR-J", 22)["статус"] == "горизонт завершён, цель не достигнута"  # цель не достигнута — принят быть не может
+    assert not L8.reached("LightGBM", 1) and by(rows, "LightGBM", 1)["статус"] == "горизонт завершён, цель не достигнута"  # цель не достигнута — принят быть не может
+    assert by(rows, "HAR-J", 22)["статус"] == ("горизонт окончательно принят" if L8.reached("HAR-J", 22) else "горизонт завершён, цель не достигнута")  # R9: цель достигнута — принимается при исполненной проверке
 
 
 def test_exhausted_cycles_come_from_interpretation_56(tmp_path):

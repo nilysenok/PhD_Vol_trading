@@ -99,6 +99,27 @@ def spec_of_series_id(sid: str) -> tuple:
         except ValueError:
             raise KeyError(sid) from None
         return sp.regs, sp.het
+    m = re.fullmatch(r"T1S7\.h(\d+)\.(.+)", sid)
+    if m:
+        from models_v2.gl3v.t1s7 import spec as S7  # отложенный импорт: листы S5–S7 импортируют этот модуль
+
+        if int(m[1]) not in S7.HS:
+            raise KeyError(sid)
+        try:
+            sp = S7.build(int(m[1]), m[2])
+        except ValueError:
+            raise KeyError(sid) from None
+        # регрессоры версии S7: блок RV (d_wm — d, w, m; dwm_sum — один член; ewma — один член) и блок скачков (jump = False — контроль HAR-RV)
+        rv = {"d_wm": ("d", "w", "m"), "dwm_sum": ("dwm",), "ewma": ("ewma",)}[sp.rv]
+        return rv + (("J0",) if sp.jump else ()), sp.het
+    m = re.fullmatch(r"T1c10\.(.+)", sid)
+    if m:
+        from models_v2.gl3v.t1c10 import c10_spec as C10  # отложенный импорт, как выше
+
+        if m[1] in C10.J1:  # h = 22: три наклона RV, один столбец скачков, свободные члены бумаг (`FINAL_CFG`)
+            return ("d", "w", "m", "J0"), C10.FINAL_CFG["het"]
+        sp = C10.h5_spec(m[1])  # неизвестное имя — KeyError
+        return sp.regs, sp.het
     raise KeyError(sid)
 
 

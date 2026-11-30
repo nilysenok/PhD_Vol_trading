@@ -94,13 +94,18 @@ def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2; S — по �
         s = 100 * (goal(m, h) - fix_rec(m, h)["m17_full_cal"]) / goal(m, h)
         assert s > C.S_LIMIT and c.s == pytest.approx(s, abs=1e-9) and c.status == C.STATUS[2], (m, h)
         assert "по (50)" in c.simp
-    assert cell(cs, "HAR-J", 22).status == C.STATUS[0] and cell(cs, "LightGBM", 22).status == C.STATUS[0]
-    assert cell(cs, "XGBoost", 22).status == C.STATUS[1]
+    for m in L8.MODELS3:  # статус каждой из девяти ячеек — по рекомендованной версии и цели (независимое чтение манифеста и TSELI.csv); R9: HAR-J h22 — J1b 0,892 ≤ 0,900, цель достигнута
+        for h in (1, 5, 22):
+            s = 100 * (goal(m, h) - fix_rec(m, h)["m17_full_cal"]) / goal(m, h)
+            want = C.STATUS[2] if (L8.reached(m, h) and s > C.S_LIMIT) else C.STATUS[1] if L8.reached(m, h) else C.STATUS[0]
+            assert cell(cs, m, h).status == want, (m, h)
+    assert cell(cs, "LightGBM", 22).status == C.STATUS[0] and cell(cs, "XGBoost", 22).status == C.STATUS[1]  # объявленные известные ответы, не зависят от выпуска
+    assert (cell(cs, "HAR-J", 22).status == C.STATUS[0]) == (L8.release(22) < 9)  # R8: 0,914 > 0,900; с R9 (125) Б1 точная HAR-J h22 — T1c10.J1b
 
 
 def test_counters_known(cs):
     cn = C.counters(cs)
-    assert cn["достигнуто"] == (6, 12)  # блок п. 3: шесть из девяти самостоятельных; гибрид 0 из 3
+    assert cn["достигнуто"] == (L8.reached_count(), 12)  # блок п. 3 (R8: шесть из девяти самостоятельных; R9: семь — HAR-J h22 достигнута); число — независимый счёт по манифесту и TSELI.csv; гибрид 0 из 3
     assert [c.achieved for c in cs if c.model == "Гибрид"] == [False, False, False]
     n_hyb = sum(1 for h in (1, 5, 22) if L8.hybrid(h))  # R8: канал гибрида на каждом h (R7 — только h1 и h5 по блоку/циклу 4)
     assert cn["принято"] == (0, 12) and cn["оформлено"] == (9 + n_hyb, 21)  # 9 самостоятельных + гибриды с каналом, итог которых проверен независимо; GJR, LSTM, GRU не входят
@@ -143,7 +148,7 @@ def test_matrix_separates_readiness_and_scientific_goal(cs):
     ok = last["вердикт"].strip() == "воспроизведено" and hashlib.sha256((ROOT / "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv").read_bytes()).hexdigest() == last["sha256"].strip()
     assert t37[M.HEAD[6]].startswith("да: воспроизведено (VERIFY_STATUS_ITOG") == ok and (t37[M.HEAD[8]] == "готова") == ok
     assert ok or t37[M.HEAD[6]].startswith("ждёт повторной проверки")  # материал готов по реестру независимой проверки, иначе ждёт повторной (106)…
-    assert "гибрид: 0 из 3" in t37[M.HEAD[9]] and "самостоятельные модели: 6 из 9" in t37[M.HEAD[9]]  # …а научная цель — отдельно и не достигнута
+    assert "гибрид: 0 из 3" in t37[M.HEAD[9]] and f"самостоятельные модели: {L8.reached_count()} из 9" in t37[M.HEAD[9]]  # …а научная цель — отдельно (гибрид не достиг, самостоятельные — по независимому счёту)
     assert "цель" not in t37[M.HEAD[8]] and "гипотез" not in t37[M.HEAD[8]]
     assert M.counts(list(rows.values()))["слайды"] == (0, 10)  # слайды без независимой проверки в VERIFY_STATUS_ITOG не готовы, в т. ч. 24
 

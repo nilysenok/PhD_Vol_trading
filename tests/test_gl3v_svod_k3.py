@@ -25,7 +25,10 @@ def test_real_svod_is_buildable_with_calibration_column():
     st5 = rows[("HAR-J", "h=5")].rstrip().rsplit(" | ", 1)[-1]
     st22 = rows[("HAR-J", "h=22")].rstrip().rsplit(" | ", 1)[-1]
     assert "(КЛ1) ≤ цели" in rows[("HAR-J", "h=5")] and st5.startswith("зафиксирован, таргет достигнут (FIX_h5, коммит ")
-    assert "> цели" in rows[("HAR-J", "h=22")] and st22.startswith("зафиксирован (FIX_h22, коммит ") and "таргет" not in st22
+    # h22: статус «таргет достигнут» стоит ровно тогда, когда значение с принятой калибровкой ≤ цели (R8: HAR-J h22 0,914 > цели; R9: точная T1c10.J1b 0,892 ≤ 0,900) — по самой строке, не по выпуску
+    c22 = rows[("HAR-J", "h=22")].split("|")[8]
+    assert ("≤ цели" in c22) != ("> цели" in c22)
+    assert st22.startswith("зафиксирован, таргет достигнут (FIX_h22, коммит ") if "≤ цели" in c22 else (st22.startswith("зафиксирован (FIX_h22, коммит ") and "таргет" not in st22)
     assert "ждёт Р3-КАЛ" not in text.split("## Окончательно закрыто")[0].split("| Модель | Горизонт")[1].split("Пояснения")[0]
     for sec in ("## Окончательно закрыто", "## Процессы", "## Чем заняты кодеры", "## Таблица управления работой"):
         assert sec in text

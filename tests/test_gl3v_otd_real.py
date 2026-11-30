@@ -119,9 +119,14 @@ def test_t3_cells_equal_sources():
         key = ("(в) сравнение", f"{r['window']} | {r['h']} | {r['hyp']}")
         assert got[key + ("Δ, % (плюс — лучше базы)",)] == c4(r["delta_pct"], 3)
         assert got[key + ("Резерв",)] == r["reserve"] and got[key + ("Статус",)] == r["status"]
-    hy = fx(5)["hybrid"]["numbers"]  # R8: канал h5 — P5½, его B0 = итог C7 ANC; строка «ANC | 5» — собственный итог C7 (C7_FULL_STATS, база H = HAR-C)
+    hyb5 = fx(5)["hybrid"]  # строка «ANC | 5» — собственный итог C7 (C7_FULL_STATS, база H = HAR-C); R8: канал h5 — P5½, его B0 = итог C7 ANC; R9: канал h5 — F5c цикла 9, B0 — P5½ (не ANC)
+    hy = hyb5["numbers"]
     st7 = next(r for r in rd("T4/C7/C7_FULL_STATS.csv") if r["h"] == "5" and r["base"] == "H")
-    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full ступени")] == c4(st7["m17_F"]) == c4(hy["m17_full_b0"])  # ANC = B0 блока R8
+    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full ступени")] == c4(st7["m17_F"])
+    if hyb5["frame"]["base"]["col"] == "lanc":  # B0 блока — столбец ANC: число ступени совпадает с B0 блока (только у R8); иначе B0 — другой ряд и равенства нет по определению
+        assert c4(st7["m17_F"]) == c4(hy["m17_full_b0"])
+    else:
+        assert "ANC" not in hyb5["frame"]["base"]["label"]  # у каналов R9 опорного ряда ANC нет ((125) Б3)
     assert got[("(б) ANC и LIN", "ANC | 5", "М17 full базы (B0)")] == c4(st7["m17_base"])
     assert got[("(б) ANC и LIN", "LIN | 1", "М17 full ступени")].startswith("не считалось")
     rf = {(r["run"], r["h"]): r for r in rd("T4/C7/C7_RFIT.csv")}

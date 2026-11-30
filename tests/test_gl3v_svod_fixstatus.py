@@ -141,6 +141,9 @@ def test_mutant_target_reached_without_verification_is_caught():
     mut = text.replace(row, bad)
     (_mut_dir("target_bez_proverki") / "table.md").write_text(mut, encoding="utf-8")
     assert any("HAR-J h=5" in p and "без независимой проверки" in p for p in problems(mut, FIX, check=lambda h: True))
-    # «таргет достигнут» при «С калибровкой > цели» (h22 HAR-J)
-    r22 = next(r for r in rows if r.startswith("| HAR-J | h=22 |"))
-    assert any("не ≤ цели" in p for p in problems(text.replace(r22, r22.rstrip()[:-len("зафиксирован (FIX_h22, коммит ca652fca) |")] + "зафиксирован, таргет достигнут (FIX_h22, коммит ca652fca) |"), FIX, check=lambda h: True))
+    # «таргет достигнут» при «С калибровкой > цели»: строка выбирается из действующей таблицы (в R9 HAR-J h22 цель достигнута, J1b 0,892 ≤ 0,900; в R8 была > цели) — не зашита под выпуск
+    status = re.compile(r"зафиксирован \((FIX_h\d+, коммит [0-9a-f]+)\) \|$")
+    not_reached = [r for r in rows if "> цели" in r.split("|")[8] and status.search(r.rstrip())]
+    assert not_reached, "в таблице нет строки «> цели» со статусом «зафиксирован» — мутанту не на чем строиться"
+    r0 = not_reached[0]
+    assert any("не ≤ цели" in p for p in problems(text.replace(r0, status.sub(r"зафиксирован, таргет достигнут (\1) |", r0.rstrip())), FIX, check=lambda h: True))

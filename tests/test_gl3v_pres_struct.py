@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.pres import build
@@ -43,8 +44,16 @@ def test_index_lists_all_slides_and_dependency_note(rendered):
     idx = rendered["PRES_INDEX.md"]
     for n, _ in build.SLIDES:
         assert f"SLAJD_{n}.md" in idx
-    assert "требует обновления главы 4" in idx and "FIX R8" in idx and "(114)" in idx  # R8: резерва по (47) нет, каналы — блок `hybrid` манифеста
-    assert all(f"T4C8H{h}.F" in idx for h in (1, 5, 22)) and "FINAL_ZH5.csv" in idx and "резерв" not in idx
+    assert "требует обновления главы 4" in idx and "каналы выпуска FIX" in idx and "(114)" in idx  # с R8 резерва по (47) нет, каналы — блок `hybrid` манифеста; номер выпуска в индексе не зашит (R9)
+    assert {int(n) for n in re.findall(r"FIX R(\d+)", idx)} <= {L8.release(1)}  # если номер выпуска назван — это действующий
+    assert "FINAL_ZH5.csv" in idx and "резерв" not in idx  # id каналов индекс не перечисляет (они в блоке манифеста и в подписи слайдов — `test_gl3v_pres_claims::test_channel_labels_are_in_slides_with_hybrid_numbers`)
+
+
+@pytest.mark.xfail(strict=True, reason="дефект кода: подпись «выпуска FIX R8» зашита литералом в pres/s_oth.py (26, 134), s_text.py (26), s_res.py (31); на R9 слайды 3, 7, 14, 25 называют R8 при каналах цикла 9 — RED_R9.md, Б-T11-1")
+def test_slides_name_only_the_live_fix_release(rendered):
+    """Номер выпуска FIX в тексте слайдов (если назван) — действующий; каналы h5 и h22 принадлежат R9, а слайды не должны называть их каналами R8."""
+    named = {(name, int(n)) for name, t in rendered.items() for n in re.findall(r"FIX R(\d+)", t)}
+    assert {n for _, n in named} <= {L8.release(1)}, sorted(named)
 
 
 def test_written_files_exist_on_disk():

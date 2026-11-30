@@ -85,15 +85,28 @@ def card_b0_letter(h):
     raise AssertionError(h)
 
 
-def test_h5_reference_row_is_the_frame_ref_not_the_channel():
-    """(109)/(47): справочная строка h5 — столбец `frame.ref` (резерв HAR-C) того же ряда, а не канал; у h1 и h22 справочного ряда в блоке нет."""
-    hb = L8.hybrid(5)
-    ref = R.tek_rows.read_hybrid(5, "ref")["f"].to_numpy()
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_reference_row_is_the_frame_ref_not_the_channel_and_absent_without_ref(h):
+    """(109)/(47): справочная строка — столбец `frame.ref` того же ряда, а не канал; она есть только у горизонта, у чьего блока в манифесте есть `frame.ref` (R8: h5, резерв HAR-C).
+    У каналов R9 справочного ряда нет ((125) Б3, «против ANC» не нужна): `read_hybrid(h, "ref")` — `None`, строки семейства `reserve` в плане нет, генератор не падает."""
+    hb = L8.hybrid(h)
+    ref_rows = [r for r in R.plan(h, "full") if r["family"] == "reserve"]
+    if "ref" not in hb["frame"]:
+        assert R.tek_rows.read_hybrid(h, "ref") is None and ref_rows == []
+        return
+    ref = R.tek_rows.read_hybrid(h, "ref")["f"].to_numpy()
     assert np.allclose(ref, L8.frame_of_block(hb, "ref")["f"].to_numpy(), rtol=1e-12, atol=0)
     assert not np.allclose(ref, L8.frame_of_block(hb, "f")["f"].to_numpy(), rtol=1e-9, atol=0)
-    assert [h for h in (1, 5, 22) if "ref" in L8.hybrid(h)["frame"]] == [5]
-    ref_rows = [r for r in R.plan(5, "full") if r["family"] == "reserve"]
     assert len(ref_rows) == 1 and ref_rows[0]["base"] == hb["frame"]["ref"]["label"] and not ref_rows[0]["reserve"]
+
+
+def test_known_reference_row_mutant_when_ref_exists_is_caught(monkeypatch):
+    """Известный ответ на синтетике: если у блока есть `frame.ref`, строка `reserve` строится из него; отсутствие ряда при заданном `ref` — не молчаливый пропуск (мутант «ref пуст» ловится)."""
+    hb = L8.hybrid(5)
+    fake ={**hb, "frame": {**hb["frame"], "ref": {"col": hb["frame"]["base"]["col"], "label": "синтетический справочный ряд"}}}
+    monkeypatch.setattr(R.tek_rows, "hybrid_block", lambda h: fake if h == 5 else L8.hybrid(h))
+    got = R.tek_rows.read_hybrid(5, "ref")
+    assert got is not None and np.allclose(got["f"].to_numpy(), L8.frame_of_block(fake, "ref")["f"].to_numpy(), rtol=1e-12, atol=0)
 
 
 @pytest.mark.parametrize("h", (1, 5, 22))

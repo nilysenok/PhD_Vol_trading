@@ -96,10 +96,12 @@ def test_exact_is_most_accurate_by_dev_except_declared_previous_exact():
         for v in vs(h):
             if "exact" in v["r4"]["roles"] and FL.EXC_92 in v["r4"]["decision"]:
                 exc.append((h, v["model"], v["series_id"]))
-    assert exc == [(5, "XGBoost", "T2U.Kv.r2")]  # единственное исключение; рекомендованная при этом — более точная простая
+    # два исключения (R9, (125) Б1): HAR-J h5 — FINAL остаётся точной (0,3740 против рекомендованной 0,3744); XGBoost h5 — прежняя точная; у остальных точная — наиболее точная по dev
+    assert exc == [(5, "HAR-J", "T1-FULL-FINAL"), (5, "XGBoost", "T2U.Kv.r2")]
+    # у XGBoost h5 наиболее точная по dev версия, кроме справочных, — рекомендованная либо помеченная «прежняя …» (R9: рекомендованная T2S5.K2 выбрана по простоте (42) и на dev хуже прежней T2S2.D1)
     best = min((v for v in vs(5) if v["model"] == "XGBoost" and v["numbers"].get("m17_dev") is not None and not v["role"].startswith("extra:справочно")),
                key=lambda v: v["numbers"]["m17_dev"])
-    assert best["recommended"] and best["role"] == "simple"
+    assert best["recommended"] or best["role"].startswith("extra:прежняя"), best["series_id"]
 
 
 def test_mutation_exact_not_most_accurate_is_caught():

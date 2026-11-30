@@ -47,7 +47,19 @@ def test_joint_mention_h5_h22_needs_both_channels():
     assert claims.check_text("- Гибрид h5/h22 — канал") != []
     assert claims.check_text("- Гибрид h5/h22 — каналы T4C8H5.F и T4C8H22.F") == []
     assert claims.check_text("- Гибрид h5/h22 — каналы T4C8H5.F")  # у h22 подписи нет
-    assert re.search(r"T4C8H22\.F", " ".join(claims.check_text("- Гибрид h5/h22 — каналы T4C8H5.F")))
+    assert re.search(r"T4C<цикл>H22\.F", " ".join(claims.check_text("- Гибрид h5/h22 — каналы T4C8H5.F")))  # сообщение называет шаблон подписи `T4C<цикл>H<h>.F` (R8: цикл 8; R9: h5, h22 — цикл 9)
+    assert claims.check_text("- Гибрид h5/h22 — каналы T4C9H5.F и T4C9H22.F") == []  # R9: каналы цикла 9
+    assert claims.check_text("- Гибрид h5/h22 — каналы T4C9H5.F")
+
+
+def test_r9_signature_is_checked_per_mention():
+    """R9 (h1 — канал цикла 8, h5 и h22 — цикла 9): подпись `T4C<цикл>H<h>.F` проверяется по каждому упоминанию, как у R8; снятая подпись у h22 ловится."""
+    ok9 = "| QLIKE | Гибрид | 0,361 | итог; h5: T4C9H5.F: F5c; h22: T4C9H22.F: HS22 |"
+    assert claims.check_text(ok9) == []
+    got = claims.check_text(ok9.replace("h22: T4C9H22.F: HS22", "h22: HS22"))
+    assert got and "h22" in got[0], got
+    got = claims.check_text(ok9.replace("h5: T4C9H5.F: F5c", "h5: F5c"))
+    assert got and "h5" in got[0], got
 
 
 def test_real_slides_are_clean():

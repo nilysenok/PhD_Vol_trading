@@ -60,9 +60,15 @@ def test_tampered_n_registry_in_snapshot_is_reflected_so_check_is_red(monkeypatc
 def test_written_holm_uses_declared_m_per_family_and_window():
     with open(OUT / "FINAL_ZH4.csv", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
+    # семейство `reserve` (справочная строка «против резерва») пишется, только если у блока гибрида есть `frame.ref` (R8: h5; R9, (125) Б3: ни у одного канала — строк нет, генератор не падает)
+    has_ref = any("ref" in (L8.hybrid(h) or {}).get("frame", {}) for h in (1, 5, 22))
+    written = {fam: [r for r in rows if r["family"] == fam and r["window"] == "full"] for fam in FS.FAMILIES}
+    assert {fam for fam, g in written.items() if not g} == (set() if has_ref else {"reserve"})
     for fam, m in FS.FAMILIES.items():
-        g = [r for r in rows if r["family"] == fam and r["window"] == "full"]
-        assert g and all(int(r["m_declared"]) == m for r in g)
+        g = written[fam]
+        if not g:
+            continue
+        assert all(int(r["m_declared"]) == m for r in g)
         g.sort(key=lambda r: int(r["rank"]))
         p = [float(r["p1"]) for r in g]
         assert p == sorted(p)  # ранги по возрастанию p
@@ -70,7 +76,7 @@ def test_written_holm_uses_declared_m_per_family_and_window():
         for i, r in enumerate(g):  # Холм «вручную»: max_{j ≤ i} min(1, (m − j)·p_j)
             run = max(run, min(1.0, (m - i) * p[i]))
             assert abs(float(r["p_holm"]) - run) < 1e-9, (fam, i)
-    assert {r["family"] for r in rows} == set(FS.FAMILIES)
+    assert {r["family"] for r in rows} == set(FS.FAMILIES) - {fam for fam, g in written.items() if not g}
 
 
 def test_h1_main_family_has_nine_rows_per_window_and_hybrid_h1_is_t4c4k():

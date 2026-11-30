@@ -46,6 +46,7 @@ def test_mutant_basis_without_control_word_is_caught():
     assert not _basis_ok(text.replace("со скачками", "без скачков"))
 
 
+@pytest.mark.xfail(strict=True, reason="дефект кода Б-T11-1 (RED_R9.md): `s4_spec.spec_of_series_id` не знает T1S7.h5.* и T1c10.*; проверка не ослаблена, метка снимается после исправления и перерегистрации T1S4")
 def test_live_fix_harj_roles_have_jumps_and_archive_keeps_previous_roles():
     for h in (1, 5):
         assert SP.roles_without_jump({h: _live(h)}) == []

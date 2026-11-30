@@ -1,0 +1,16 @@
+5baf123292c61ed530fa997659d8a455683cc171b083d1d8d2dfd6514d46302a  docs/otchety/gl3v/FIX/FIX_h22.json
+a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3  data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet
+29422e37de83de92d4e00a0223d35389ec824ffbe11bc13c814b640643f93d00  data/regen/gl3v/U/T2S4/Kc_h22.json
+a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3  data/regen/gl3v/U/T2S4/D3_h22_s42.parquet
+ec1f04b2af607274d0cfc98a4be0b7224c7a86a527573a922b9db5e49504fa43  data/regen/gl3v/U/T2S4/D3_h22_s43.parquet
+97ac7ca3493739f7845fbc749b6ad259471700d00f8e3eef49f8998be1483c07  data/regen/gl3v/U/T2S4/D3_h22_s44.parquet
+5ea5cd9c9e68e4c891f79443e63b067f4f77bb3fa9bb10227965c0d9134c2fdd  data/regen/gl3v/U/T2S4/D3_h22.json
+24fac85f60c55a0eac47172728a7722c40acf7eb6e4b1a99f2ec2602d93dad3f  docs/otchety/gl3v/T2/S4/decisions.json
+6ed8621ae6be1d2fb8a17bf383314cc42d3666a11f702d2c3ba8e15a6218aca9  docs/otchety/gl3v/T2/S4/S4_DEV.md
+93e302c22da768738fbdbf8fdb7d507183f8a083c429117d9b4aee645bb3bf3a  docs/otchety/gl3v/T2/S4/S4_FULL.md
+2b5eb8e5f8aba4d06cdd30a09e793727364bec6d1a823f238e1384723cc0a918  docs/otchety/gl3v/T2/S6/decisions.json
+cc3417496f181ae5190bec9b0044259bd57e0dd7787fd4764a3849fefc127ec9  docs/otchety/gl3v/T2/S6/S6_DEV.md
+e7a9b76c88ec9abd1363a3aee9e15ca6d21b39cb258ad2d4b03d23976e22e246  docs/otchety/gl3v/T2/S6/S6_FULL.md
+ae6100b4fce711a25173d56c0a5d59e0b9c42a0e84d78f097bbd76a91c12c7b0  docs/otchety/gl3v/T2/S6/S6_DX.md
+ceb2e517bfa492b3e19ed99af41c318aa76f5b3404d1043750eb0015b00a8625  docs/otchety/gl3v/T2/S6/USTOJ.csv
+6068157e0fe001e50a449449aa317555df1a635e1aea042b1cf40c6c5baf3e13  docs/otchety/gl3v/T2/S6/S6_CARD.md
