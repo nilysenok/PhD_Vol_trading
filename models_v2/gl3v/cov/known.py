@@ -37,26 +37,24 @@ def run() -> int:
     cs = C.build()
     if [(c.model, c.h) for c in cs] != [(m, h) for h in src.HS for m in src.MODELS[:3]] + [("Гибрид", h) for h in src.HS]:
         bad.append("12 ячеек: порядок или число")
-    if any(c.achieved for c in cs if c.model == "Гибрид" and c.status.endswith("резерв")):
-        bad.append("гибрид-резерв засчитан как достижение (толкование (47))")
+    if any("резерв" in c.status or c.rec_id.startswith("резерв") or not c.rec_id.startswith("T4C8H") for c in cs if c.model == "Гибрид"):
+        bad.append("гибрид: канал не из блока hybrid манифеста FIX R8 или строка помечена «резерв» (114)")
     cn = C.counters(cs)
     if cn["достигнуто"][0] != sum(c.achieved for c in cs):
         bad.append("счётчик 1 ≠ числу достигнутых ячеек")
     rs = S.rows(cs, src.ROOT)
     if len(rs) != 21 or S.undefined(rs):
         bad.append(f"статусы: строк {len(rs)} (нужно 21) или статус без определения {S.undefined(rs)}")
-    if any(r["статус"] != "резерв" for r in rs if r["модель"] == "Гибрид" and r["h"] == "22"):
-        bad.append("гибрид h22 не помечен «резерв» (толкование (47))")
-    if any(r["статус"] == "резерв" for r in rs if r["модель"] == "Гибрид" and r["h"] == "5"):
-        bad.append("гибрид h5 (C7 ANC, принят на dev, (109)) помечен «резерв»")
+    if any(r["статус"] == "резерв" for r in rs if r["модель"] == "Гибрид"):
+        bad.append("гибрид помечен «резерв»: у выпуска R8 резерва нет (114)")
     h5 = next(c for c in cs if c.model == "Гибрид" and c.h == 5)
-    if h5.rec_id.startswith("резерв"):
-        bad.append("гибрид h5: канал не C7 ANC (толкование (109))")
+    if h5.rec_id != "T4C8H5.F":
+        bad.append("гибрид h5: канал не T4C8H5.F блока hybrid манифеста FIX_h5.json (114)")
     if cn["основных подтверждено"][1] != 9 or cn["гипотез подтверждено"][1] != 9:
         bad.append("статистика не из STAT/FINAL: нужно 9 основных сравнений и 9 пар H1.1–H1.3 × h")
     bad += _m7()
     ids = {(c.model, c.h): c.rec_id for c in cs}
-    if (ids[("HAR-J", 1)], ids[("HAR-J", 5)]) != ("T1S4.h1.R1", "T1S4.h5.Cjfe") or ids[("LightGBM", 5)] != "T3S2.R2" or ids[("XGBoost", 5)] != "T2S2.D1" or ids[("XGBoost", 22)] != "T2S2.K3":  # Р5-FIXR6: рекомендованные по FIX после S2 и S4 (HAR-J — со скачками, (101), (107))
+    if (ids[("HAR-J", 1)], ids[("HAR-J", 5)]) != ("T1S5.h1.Z.K1E1", "T1S4.h5.Cjfe") or ids[("LightGBM", 5)] != "T3S3.h5.S1" or ids[("XGBoost", 5)] != "T2S2.D1" or ids[("XGBoost", 22)] != "T2S4.Kc":  # Р7-W8: рекомендованные по FIX R8 (HAR-J — со скачками, (101), (107))
         bad.append("рекомендованная версия не по действующему FIX (толкование (68))")
     print("; ".join(bad) if bad else f"известный ответ ок: S, 12 ячеек, резерв гибрида не достижение, 21 статус с определением, счётчик 1 = {cn['достигнуто'][0]}")
     return 1 if bad else 0

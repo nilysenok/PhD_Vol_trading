@@ -38,8 +38,9 @@ def test_slide25_mutant_caveat_removed_is_caught(monkeypatch):
 
 def test_slide7_hybrid_h1_row_no_bare_fix_h1_claim():
     t = _all()["SLAJD_7.md"]
-    row = next(ln for ln in t.splitlines() if ln.startswith("| Гибрид h1 |"))
-    assert "| 39236 |" in row and "на общих ключах семи рядов (n = 39236)" in row
+    row = next(ln for ln in t.splitlines() if ln.startswith("| Гибрид h1 ("))  # R8: подпись строки — с каналом блока манифеста
+    assert "| 39236 |" in row and "T4C8H1.F" in row
+    assert "n = 39236 общих ключей семи рядов" in t and "наборы разные" in t  # оговорка о ключах — примечание таблицы (слайд 7), не в строке
     assert not re.search(r"(?<!ряд с )(?<!но «итог» — )на ключах FIX_h1", row)
 
 

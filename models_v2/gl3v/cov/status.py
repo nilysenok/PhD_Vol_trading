@@ -56,8 +56,6 @@ def _own(c, ex: set, ind: dict, root) -> tuple:
 
 
 def _hybrid(c, root) -> tuple:
-    if c.rec_id.startswith("резерв"):
-        return "резерв", f"{c.rec_id}; цикл 4 исчерпан (63); цель не засчитывается (47); М17 резерва {src.f4(c.best)}"
     b = fin.hybrid_block(root, c.h)  # выпуск FIX R8, (114): канал, ступень и статус проверки — из блока `hybrid` манифеста FIX (одно определение канала)
     st = b["verify"]
     if not fin.hybrid_verified(root, c.h):
@@ -81,7 +79,7 @@ def rows(cells: list, root=src.ROOT) -> list:
             else:
                 st, why = _hybrid(c, root) if m == "Гибрид" else _own(c, ex, ind, root)
             out.append({"модель": m, "h": str(h), "статус": st, "определение": f"{DEFS[st][0]} [{DEFS[st][1]}]" if st in DEFS else "", "основание": why,
-                        "источник": f"{src.OT}/SVOD/STATUSY.csv; {src.OT}/T4/C4/C4_FULL.md; {fin.OTL_FILE}"})
+                        "источник": f"{src.OT}/SVOD/STATUSY.csv; {src.OT}/FIX/FIX_h{h}.json (hybrid); {fin.OTL_FILE}"})
     return out
 
 

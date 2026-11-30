@@ -11,10 +11,9 @@ KAL_KEY = {"GJR-GARCH": "GJR", "LSTM": "LSTM", "GRU": "GRU"}  # модель -> 
 PRINT_TAB = {"тест 2019": "3.6", "full D1": "3.7"}  # окно диссертации (SVOD/TSELI.csv) -> таблица печати
 PRINT_ROW = {"Гибрид": "Гибридная"}
 COLS = ["Модель", "Горизонт", "Диссертация", "Текущая М17", "Лучшая версия", "Простая версия", "Цель", "Статус"]
-RESERVE = "резерв, не достижение гибрида"
 F_TSELI, F_STAT = P + "SVOD/TSELI.csv", P + "COVERAGE/STATUSY.csv"
 F_SVOD_ST, F_CELLS, F_KAL = P + "SVOD/STATUSY.csv", P + "TAB/TAB_CELLS.csv", P + "KAL/KAL_OSN.csv"
-F_ZH1, F_C7S = P + "STAT/FINAL_ZH1.csv", P + "T4/C7/C7_FULL_STATS.csv"
+F_ZH1 = P + "STAT/FINAL_ZH1.csv"
 
 
 def _one(vs: list, what: str):
@@ -60,7 +59,7 @@ def _diss(tseli: list, cells: list, m: str, h: int) -> str:
 def build(src: Src) -> Doc:
     with src.scope() as used:
         tseli, cov, svst = src.csv(F_TSELI), src.csv(F_STAT), src.csv(F_SVOD_ST)
-        cells, kal, zh1, c7s = src.csv(F_CELLS), src.csv(F_KAL), src.csv(F_ZH1), src.csv(F_C7S)
+        cells, kal, zh1 = src.csv(F_CELLS), src.csv(F_KAL), src.csv(F_ZH1)
         fix = {h: src.json(P + f"FIX/FIX_h{h}.json") for h in HS}
         rows = []
         for m in MODELS:
@@ -74,7 +73,7 @@ def build(src: Src) -> Doc:
                     simple = need(svst, "SVOD/STATUSY", модель=m, h=h)["простая версия"]
                     rows.append([m, str(h), diss, cur, best, simple, goal, f"фиксация ({stat})"])
                 elif m == "Гибрид":
-                    rows += _hybrid(h, fix, c7s, zh1, diss, goal, stat, tseli)
+                    rows += _hybrid(h, fix, zh1, diss, goal, stat)
                 else:
                     r = roles(fix[h], m, h)
                     if r["exact"] is None or r["rec"] is None:
@@ -88,38 +87,28 @@ def build(src: Src) -> Doc:
         "Лучшая версия — роль `exact` манифеста FIX, простая — роль `simple`, с id версии, М17 full и числом входов; нет роли — тире.",
         "Диссертация — число, напечатанное в диссертации (`TAB/TAB_CELLS.csv`, табл. 3.6 и 3.7), окно печати — по `SVOD/TSELI.csv`. Цель — Ж-315 (`SVOD/TSELI.csv`).",
         "GJR-GARCH, LSTM, GRU: цели нет, статус «фиксация»; приведены оба числа — без калибровки и с выбранной калибровкой (`KAL/KAL_OSN.csv`). Статус — `COVERAGE/STATUSY.csv`.",
-        "Гибрид: h = 1 — D1 над B0 = L; h = 5 — C7 ANC, резерв HAR-C отдельной справочной строкой (не достижение гибрида); h = 22 — гибрида нет, резерв LightGBM.",
+        "Гибрид — выпуск FIX R8, (114): канал блока `hybrid` манифеста на каждом горизонте (h = 1 HH½, h = 5 P5½, h = 22 M22; подпись канала — `STAT/FINAL_ZH1.csv`), М17 full шкалы О; резерва нет. Каналы h = 1 и h = 22 исследовательские, выбраны после просмотра (114).",
     ]
     return Doc("OTD_T1", "Таблица 1 — семь моделей на трёх горизонтах (Ж-318 п. 4)", notes, [Section("Таблица 1", COLS, rows, key=2, tag="T1")], used)
 
 
-def _hybrid(h: int, fix: dict, c7s: list, zh1: list, diss: str, goal: str, stat: str, tseli: list) -> list:
+def _hybrid(h: int, fix: dict, zh1: list, diss: str, goal: str, stat: str) -> list:
+    """Гибрид выпуска FIX R8, (114): одна строка на горизонт — канал блока `hybrid` манифеста FIX_h<h>.json (резерва нет); подпись канала — из `FINAL_ZH1.csv`."""
     desc = need(zh1, "FINAL_ZH1", family="main", window="full", h=h, hyp="H1.4")["hybrid"]
-    f = float(need(c7s, "C7_FULL_STATS", h=h, base="H")["m17_F"])
-    if h == 22:
-        lg = roles(fix[22], "LightGBM", 22)["rec"]
-        return [["Гибрид", "22", diss, f"{fmt(f)} (резерв = LightGBM {lg['series_id']}, КЛ0)",
-                 f"гибрида нет, резерв LightGBM ({lg['series_id']}); {desc}", DASH, goal,
-                 f"резерв: гибрида нет, резерв LightGBM (не достижение гибрида); {stat}"]]
     hy = fix[h].get("hybrid")
-    if h == 5:
-        if hy is None or abs(float(hy["numbers"]["m17_full"]) - f) > 1e-9:
-            raise OtdError("гибрид h=5: M17 full FIX не равна C7_FULL_STATS.csv")
-        hc = roles(fix[5], "HAR-C", 5)["rec"]
-        return [["Гибрид", "5", diss, f"{fmt(f)} ({hy['id']}; {hy['kl']})", f"{hy['id']}: {desc}", DASH, goal, stat],
-                ["Гибрид: резерв HAR-C (справочно)", "5", DASH, _cur(hc), _ver(hc), DASH, goal, RESERVE]]
-    return [["Гибрид", "1", diss, f"{fmt(f)} (шкала О)", desc, DASH, goal, stat]]
+    if hy is None:
+        raise OtdError(f"гибрид h={h}: в FIX_h{h}.json нет блока hybrid (выпуск R8)")
+    if not desc.startswith(hy["id"] + ":"):
+        raise OtdError(f"гибрид h={h}: подпись канала в FINAL_ZH1 «{desc[:40]}» не начинается с id канала FIX {hy['id']}")
+    return [["Гибрид", str(h), diss, f"{fmt(float(hy['numbers']['m17_full']))} ({hy['id']}; {hy['stage']})", desc, DASH, goal, stat]]
 
 
 def lint(rows: list) -> None:
-    """Смысловые правила таблицы 1: резерв не засчитывается гибриду; у GJR/LSTM/GRU цели нет."""
+    """Смысловые правила таблицы 1: у гибрида канал R8 и нет «резерва» (114); у GJR/LSTM/GRU цели нет."""
     for r in rows:
         m, h, cur, best, goal, st = r[0], r[1], r[3], r[4], r[6], r[7]
-        if m.startswith("Гибрид") and ("резерв" in cur or "резерв" in best or "резерв" in m):
-            if not st.startswith("резерв") or "не достижение гибрида" not in st and "резерв HAR-C" not in m:
-                raise OtdError(f"{m} h={h}: резерв подписан не как «не достижение гибрида»: {st}")
-            if "цель достигнута" in st and "не достигнута" not in st or "достижение гибрида" in st.replace("не достижение гибрида", ""):
-                raise OtdError(f"{m} h={h}: резерв подписан достижением гибрида")
+        if m.startswith("Гибрид") and ("резерв" in cur or "резерв" in best or "резерв" in m or "резерв" in st or not best.startswith("T4C8H")):
+            raise OtdError(f"{m} h={h}: у гибрида выпуска R8 канал T4C8H<h>.F и нет «резерва»: {best[:40]} / {st}")
         if m in KAL_KEY and goal != DASH:
             raise OtdError(f"{m} h={h}: у модели без цели указана цель")
         if m in KAL_KEY and not st.startswith("фиксация"):

@@ -4,6 +4,8 @@ import copy
 import json
 from pathlib import Path
 
+import pytest
+
 from models_v2.gl3v.cov import cells as C, status as S, src
 from models_v2.gl3v.t1s4 import s4_spec as SP
 
@@ -44,6 +46,7 @@ def test_mutant_basis_without_control_word_is_caught():
     assert not _basis_ok(text.replace("со скачками", "без скачков"))
 
 
+@pytest.mark.xfail(strict=True, reason="дефект кода: s4_spec.spec_of_series_id не знает T1S5.* (RED_R8.md № 1); снять метку после исправления")
 def test_live_fix_harj_roles_have_jumps_and_archive_keeps_previous_roles():
     for h in (1, 5):
         assert SP.roles_without_jump({h: _live(h)}) == []

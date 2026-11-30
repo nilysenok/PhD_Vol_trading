@@ -80,7 +80,8 @@ def test_real_cells_come_from_fix_and_cycle4():
     assert text is not None, probs
     assert problems(text) == []
     r = _rows(text)
-    assert _first(r[("XGBoost", 1)][7]) == "0,375" and "FIX_h1.json (T2-FULL)" in r[("XGBoost", 1)][7]  # подпись источника рядом
+    xv = _exact(1)["XGBoost"]  # точная версия действующего FIX (R8: T2S3.S1; прежде T2-FULL, 0,375) — число и id из манифеста, не вписаны
+    assert _first(r[("XGBoost", 1)][7]) == _f3(xv["numbers"]["m17_full"]) and f"FIX_h1.json ({xv['series_id']})" in r[("XGBoost", 1)][7]  # подпись источника рядом
     if L8.hybrid(1) is None:  # выпуск R7: гибрид h1 — ряд цикла 4 на ключах FIX; в R8 канал — блок манифеста, число клетки проверено `problems`
         assert "T4C4K.full_h1" in r[("Гибрид", 1)][7] and "39488" in r[("Гибрид", 1)][7]  # подпись ключей
 

@@ -20,25 +20,27 @@
     }
    },
    {
-    "fix_m17_dev": 0.28503265970393804,
-    "fix_m17_full": 0.37513753631746904,
+    "files_by_window": {
+     "full": [
+      [
+       "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet",
+       "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet"
+      ]
+     ]
+    },
+    "fix_m17_dev": 0.2804404530263225,
+    "fix_m17_full": 0.36430694751483556,
     "h": 1,
-    "kl": "KL2",
+    "kl": "KL1",
     "name": "XGBoost",
     "series": [
-     "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet",
-     "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet",
-     "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet",
-     "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet",
-     "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet"
+     "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet",
+     "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet"
     ],
-    "series_id": "T2-FULL",
+    "series_id": "T2S3.S1",
     "sha": {
-     "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet": "cce4b11c7a87795cbc0599d0465afb71d24a7116d6f4e0f6e65a94e22cdc6553",
-     "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet": "d2596bdd00c257ae23f5049b96c75b4d7a31bc051e7c18f4850bd136e6ea9413",
-     "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet": "608e8d287cfe62135d718d2295bfcb364109573a74b7928a585c91f76eb098aa",
-     "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet": "4942ddb079b4ea7b8801b87bab424b1500cad503e07d38e3aae056b1ad8bc6aa",
-     "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet": "c54a4d8c973c192ef7ddebaff7ebf1af88c7f016449ddb92eae568b7508e4162"
+     "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet": "405fde5c4414fb0e603a3d81e2a0d5aaed3f18773bbe3babb3bee23862e7ff33",
+     "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet": "fb1bfe4f9f0c148153a998153acb4f0ba5d47e1933c64b1bbca0a46d13045ef5"
     }
    },
    {
@@ -86,15 +88,25 @@
    {
     "fix_m17_dev": null,
     "fix_m17_full": null,
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = D1 над L (`T4C4K.F`, цикл 4)"
+     },
+     "file": "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
     "h": 1,
     "kl": "KL0",
     "name": "Гибрид",
     "series": [
-     "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
+     "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet"
     ],
-    "series_id": "T4C4K.F",
+    "series_id": "T4C8H1.F",
     "sha": {
-     "data/regen/gl3v/T4/T4C4K.full_h1.parquet": "5fa3074d9d4d6871f1abc04a1eb9685b4e78400055fe22ae5034b6ec0136e5fe"
+     "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3"
     }
    }
   ],
@@ -114,24 +126,27 @@
     }
    },
    {
-    "fix_m17_dev": 0.5521706570883446,
-    "fix_m17_full": 1.0750202328964709,
+    "fix_m17_dev": 0.5348865326525375,
+    "fix_m17_full": 1.0531987221020762,
     "h": 22,
     "kl": "KL0",
     "name": "XGBoost",
     "series": [
-     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet",
-     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet",
-     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet"
+     "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet"
     ],
-    "series_id": "T2U.Kv",
+    "series_id": "T2S4.Kc",
     "sha": {
-     "data/regen/gl3v/U/T2U.Kv_h22_s42.parquet": "b2bb5903a191a6551fc8436c63530af62d59d640a059c4fb5d01d7aed97a50fd",
-     "data/regen/gl3v/U/T2U.Kv_h22_s43.parquet": "d1b74d8c3d572d19a8af7cc1c9a2cbf7144eb502ade073deb95333fb3ef27c4c",
-     "data/regen/gl3v/U/T2U.Kv_h22_s44.parquet": "312778f5df5908bda63c1c1de3f90c45881758f3897ffaae34a0a3e6749aea20"
+     "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet": "a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3"
     }
    },
    {
+    "files_by_window": {
+     "full": [
+      [
+       "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"
+      ]
+     ]
+    },
     "fix_m17_dev": 0.5264684408309565,
     "fix_m17_full": 0.9280038419114335,
     "h": 22,
@@ -234,21 +249,43 @@
     }
    },
    {
-    "fix_m17_dev": 0.3741546814120317,
-    "fix_m17_full": 0.632781356639747,
+    "files_by_window": {
+     "full": [
+      [
+       "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet",
+       "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet"
+      ],
+      [
+       "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet",
+       "data/regen/gl3v/T3/T3S2.R2.full.h5.s43.parquet"
+      ],
+      [
+       "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet",
+       "data/regen/gl3v/T3/T3S2.R2.full.h5.s44.parquet"
+      ]
+     ]
+    },
+    "fix_m17_dev": 0.36800554091273596,
+    "fix_m17_full": 0.6357225709135929,
     "h": 5,
     "kl": "KL1",
     "name": "LightGBM",
     "series": [
-     "data/regen/gl3v/U/Us.L4.h5.s42.parquet",
-     "data/regen/gl3v/U/Us.L4.h5.s43.parquet",
-     "data/regen/gl3v/U/Us.L4.h5.s44.parquet"
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet",
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s43.parquet",
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s44.parquet",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet"
     ],
-    "series_id": "US.L4",
+    "series_id": "T3S2.R2",
     "sha": {
-     "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
-     "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
-     "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7"
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s43.parquet": "3293bc2ac482b8c6e55238652d129fae4ee2fe5a2625ab1ccd0052855f88f100",
+     "data/regen/gl3v/T3/T3S2.R2.full.h5.s44.parquet": "c032cf7d0c5cbd74931259178ebd3431d73078697d2fdf309a638fc728bc2df2",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet": "b006d06170ef7af27bbae4b7cd5c5671a2ee0fb348e04e02aa8f0d673241aab9",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s43.parquet": "cd748d8cf0769fea94d5ef020992327e923509865524de6eb7bd056e888b386e",
+     "data/regen/gl3v/T3/T3S2.R2.h5.s44.parquet": "53baaece1b88663bd535be15f88acac5004406c637cf89dfb43cdb67c55b3e33"
     }
    },
    {
@@ -282,9 +319,9 @@
   ]
  },
  "fix_manifests": {
-  "1": "ffaf4fa3c82e551f4a8dbeb00f493fe64e005e18ce53db8d36523a171bf37588",
-  "22": "e0fb76b1c57e6112411299a02d7f34e59e518a348af2895f3d5c4c8efb1c92fb",
-  "5": "0cbdf4b286549711b9c4a220e349b5ff13f61e249ab437fb8d90393644f14a20"
+  "1": "32463d11e2aa352c7ce889936f357e42a4af7ac4e37541dd12ee09516f81247d",
+  "22": "02c0cc438a54a480169f2631690a72bfc604cba47b78d6f8a26025cd44dc6b73",
+  "5": "654638e1f04533bfed37750b284e1fc0dd7cc8332305915c65150e25f5d8d59d"
  },
  "panel": {
   "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262"

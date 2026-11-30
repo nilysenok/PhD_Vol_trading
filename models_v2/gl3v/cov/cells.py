@@ -61,7 +61,7 @@ def _versions(model: str, h: int, vers: list, ni: dict, goal: float) -> tuple:
 
 
 def _hybrid(root, h: int) -> tuple:
-    """(М17 гибрида шкалы О, принятых ступеней, резерв-текст или '') — итог цикла 4 (`T4/C4/C4_FULL.md`, толкование (63))."""
+    """(М17 гибрида шкалы О, принятых ступеней, резерв-текст или '') — блок `hybrid` манифеста FIX R8 (толкование (114)); резерва нет."""
     return fin.hybrid_c4(root, h)
 
 
@@ -82,12 +82,13 @@ def build(root=src.ROOT) -> list:
             out.append(Cell(m, h, tg, b, sm, rec, rid, s, status, simp, t, "", rec <= tg, c))
     for h in src.HS:
         v, acc, res = _hybrid(root, h)
+        b = fin.hybrid_block(root, h)
         tg = goals[("Гибрид", h)]
-        ok = acc > 0 and v <= tg and not res  # (47): засчитывается только при принятой ступени и достигнутой цели на full
+        ok = acc > 0 and v <= tg and not res  # засчитывается при принятой ступени и достигнутой цели на full
         sts = [fin.dm_text(dm, m, h) for m in src.MODELS[:3]]
-        note = res or f"принято ступеней: {acc}; шкала О (48)"
+        note = res or f"канал {b['id']}, ступень {b['stage']} (114); шкала О (48)"
         status = STATUS[1] if ok else STATUS[0]
-        out.append(Cell("Гибрид", h, tg, v, None, None, res or "F", None, status + (f"; {res}" if res else ""), "не применима (гибрид)",
+        out.append(Cell("Гибрид", h, tg, v, None, None, res or b["id"], None, status + (f"; {res}" if res else ""), "не применима (гибрид)",
                         "; ".join(t for t, _ in sts), note, ok, sum(c for _, c in sts)))
     return out
 

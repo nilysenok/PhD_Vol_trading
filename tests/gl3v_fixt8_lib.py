@@ -26,14 +26,6 @@ def release(h: int, d: dict | None = None) -> int:
     return int((d or FL.load(h)).get("release") or 0)
 
 
-def frozen(n: int) -> bool:
-    """Действующие манифесты всех горизонтов — выпуск не ниже n (пока нет — тесты R8 в xfail strict)."""
-    return all(release(h) >= n for h in HS)
-
-
-NEEDS_R8 = pytest.mark.xfail(condition=not frozen(8), strict=True, reason="читает блок `hybrid` с описанием канала из живого манифеста FIX: код выпуска R8 уже в дереве, манифесты — R7 до заморозки (дирижёр, Р7-FIX8)")
-
-
 def hybrid(h: int, d: dict | None = None) -> dict | None:
     return (d or FL.load(h)).get("hybrid")
 
@@ -200,32 +192,38 @@ def holders(vs: list, model: str, role: str) -> list:
     return [v["series_id"] for v in vs if v["model"] == model and role in v["r4"]["roles"]]
 
 
-# ---- проверка «воспроизведено» только при существующей проверке ----
-def backed(v: dict, root: Path = OT) -> bool:
-    """Статус «воспроизведено» версии подкреплён: хотя бы одна ссылка называет существующий файл `VERIFY*.md` под docs/otchety/gl3v, в котором есть id версии и слово «воспроизведено»."""
-    refs = v["verify"]["required"]["refs"]
-    names = {m for r in refs for m in re.findall(r"VERIFY[\w.-]*\.md", r)}
-    for n in names:
-        for f in root.rglob(n):
-            t = f.read_text(encoding="utf-8")
-            if v["series_id"] in t and "воспроизведено" in t:
-                return True
-    return False
+# ---- проверка «воспроизведено» только при существующей проверке: отчёт `VERIFY*.md` или строка реестра вердиктов (определения — в `test_gl3v_fixt_lib`) ----
+backed = FL.backed
+decision_problems = FL.decision_problems
 
 
-def decision_problems(vs: list, prev_vs: list, root: Path = OT) -> list:
-    """Как `FL.decision_problems`, но новая версия вправе быть «воспроизведено», когда есть отчёт проверки с её id (выпуск R8: VERIFY_B6 / S5 / C8 написаны до заморозки)."""
-    old = {FL.key(v) for v in prev_vs}
-    bad = []
-    for v in vs:
-        t, st = f"{v['series_id']} {v['kl']}", v["verify"]["required"]
-        d = v["r4"]["decision"]
-        bad += [] if d and FL.REF_DECISION.search(d) else [f"{t}: нет ссылки на решение или источник"]
-        if st["status"] == "воспроизведено" and not any("воспроизведено" in r for r in st["refs"]):
-            bad.append(f"{t}: «воспроизведено» без ссылки на проверку")
-        if FL.key(v) not in old and st["status"] == "воспроизведено" and not backed(v, root):
-            bad.append(f"{t}: новая версия выпуска выдана за воспроизведённую без отчёта проверки")
-    return bad
+def registry_status_of(sids: list, reg: dict) -> str:
+    """Ожидание статуса манифеста по реестру вердиктов — своё чтение (`FL.registry_latest`): объекты, чей id совпал, их последние строки; худший вердикт; нет объектов — «ждёт проверки (R8)»."""
+    words = []
+    for o, w in reg.items():
+        if any(FL.id_in(o, s) for s in sids):
+            words.append("не воспроизведено" if w.startswith("не ") else "с замечаниями" if ("замечани" in w or "оговор" in w) else "воспроизведено" if FL.verdict_ok(w) else None)
+    words = [x for x in words if x]
+    if not words:
+        return "ждёт проверки (R8)"
+    return "не воспроизведено" if "не воспроизведено" in words else "с замечаниями" if "с замечаниями" in words else "воспроизведено"
+
+
+def hybrid_registry_objects(h: int, reg: dict) -> dict:
+    """Строки реестра канала C8 горизонта h: ряд full `T4C8H<h>.F.full_h<h>` и dev-единица `T4C8H<h>.unit_h<h>_O` (последние строки)."""
+    pat = re.compile(rf"^T4C8H{h}\.(F\.full_h{h}|unit_h{h}_O)\b")
+    return {o: w for o, w in reg.items() if pat.match(o)}
+
+
+def hybrid_verified_by_registry(h: int, reg: dict | None = None) -> bool:
+    """Канал гибрида h проверен независимо (106): в реестре обе строки (ряд full и dev-единица) и обе — подтверждающие (`воспроизведено` / `с замечаниями`)."""
+    objs = hybrid_registry_objects(h, FL.registry_latest() if reg is None else reg)
+    return len(objs) == 2 and all(FL.verdict_ok(w) for w in objs.values())
+
+
+def backed_block(b: dict, root: Path = OT) -> bool:
+    """Блок `hybrid`: ссылки проверки — строки реестра вердиктов, чьи объекты называют семейство канала (`T4C8H1` у `T4C8H1.F`: ряд full и dev-единица), и последняя строка реестра каждого — подтверждающий вердикт."""
+    return FL.backed_refs(b["verify"]["refs"], b["id"].split(".")[0], root)
 
 
 R8_ROLES = [  # (h, модель, id, роли, рекомендована) — состав R8 из задания Р7-T8 / толкований (116), (119), (120)

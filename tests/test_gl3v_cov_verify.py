@@ -136,7 +136,7 @@ def test_mutants_change_real_counts(monkeypatch):
     assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == (honest["таблицы"][0] - 1, 9)  # изменённый файл — не готов
     monkeypatch.setattr(itog, "sha_match", lambda *a: True)  # мутант «изменён после проверки засчитан»
     allowed = M.counts(M.build(src.ROOT, C.build()))["таблицы"]
-    assert allowed[0] == honest["таблицы"][0]  # мутант вернул изменённый файл в «готов»: число выше честного (honest - 1)
+    assert allowed[0] > honest["таблицы"][0] - 1  # мутант вернул изменённый файл в «готов»: число выше счёта при изменённом файле (honest - 1); не равно honest — другие таблицы могли устареть после проверки (регенерация потребителей, R8)
     first: dict = {}
     for r in src.rows(src.ROOT, itog.FILE):
         first.setdefault(r["объект"], r)

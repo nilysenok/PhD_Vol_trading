@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import gl3v_fixt8_lib as L8  # noqa: E402
+
 from models_v2.gl3v.cov import build as B, cells as C, matrix as M, src  # noqa: E402
 
 
@@ -81,8 +83,9 @@ def test_recommended_versions_follow_current_fix_68_and_show_55(cs):
     # мутанты: рекомендованная выбрана контролем (id расходится с манифестом); решение (49) названо иной версией, а текст дополнения не показывает её (need ≠ shown)
     c = cell(cs, "HAR-J", 1)
     assert type(c)(**{**c.__dict__, "rec_id": "T1S2.R1"}).rec_id != fix_rec("HAR-J", 1)["series_id"]
-    assert show_55(c, "HAR-J", 1, named="T1U.K6x0") == (True, False)  # прежняя рекомендованная названа решением, дополнения в тексте нет — несовпадение ловится
-    assert show_55(c, "HAR-J", 1, named=fix_rec("HAR-J", 1)["series_id"]) == (False, False)
+    bare = type(c)(**{**c.__dict__, "simp": ""})  # текст ячейки без дополнения (55): состояние решения (49) в NI_FIX.csv от выпуска не зависит
+    assert show_55(bare, "HAR-J", 1, named="T1U.K6x0") == (True, False)  # прежняя рекомендованная названа решением, дополнения в тексте нет — несовпадение ловится
+    assert show_55(bare, "HAR-J", 1, named=fix_rec("HAR-J", 1)["series_id"]) == (False, False)
 
 
 def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2; S — по рекомендованным версиям действующего FIX (68), (55)
@@ -99,13 +102,15 @@ def test_counters_known(cs):
     cn = C.counters(cs)
     assert cn["достигнуто"] == (6, 12)  # блок п. 3: шесть из девяти самостоятельных; гибрид 0 из 3
     assert [c.achieved for c in cs if c.model == "Гибрид"] == [False, False, False]
-    assert cn["принято"] == (0, 12) and cn["оформлено"] == (10, 21)  # 9 самостоятельных + гибрид h1; резерв и М7 не входят
+    n_hyb = sum(1 for h in (1, 5, 22) if L8.hybrid(h))  # R8: канал гибрида на каждом h (R7 — только h1 и h5 по блоку/циклу 4)
+    assert cn["принято"] == (0, 12) and cn["оформлено"] == (9 + n_hyb, 21)  # 9 самостоятельных + гибриды с каналом, итог которых проверен независимо; GJR, LSTM, GRU не входят
+    assert n_hyb == sum(L8.hybrid_verified_by_registry(h) for h in (1, 5, 22))  # в «оформлено» гибрид входит, только если проверка его канала в реестре подтверждает (106)
     zh1 = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH1.csv", encoding="utf-8")) if r["family"] == "main" and r["window"] == "full"]  # независимое чтение
     zh5 = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH5.csv", encoding="utf-8")) if r["window"] == "full" and r["Гипотеза"][:5] in ("H1.1:", "H1.2:", "H1.3:")]
     conf, part = "подтверждена по принятому критерию", "подтверждена частично"
     assert cn["основных подтверждено"] == (sum(r["status"] == conf for r in zh1), 9) and cn["основных частично"] == (sum(r["status"] == part for r in zh1), 9)  # STAT/FINAL_ZH1.csv, Холм m = 9
     assert cn["гипотез подтверждено"] == (sum(r["Вывод"].startswith(conf) for r in zh5), 9) and cn["гипотез частично"] == (sum(r["Вывод"].startswith(part) for r in zh5), 9)  # H1.1–H1.3 × h, STAT/FINAL_ZH5.csv
-    assert cn["основных подтверждено"][0] >= 1 and cn["основных частично"][0] >= 1  # счёт не пуст: тест различает
+    assert cn["основных подтверждено"][0] >= 1 and len({r["status"] for r in zh1}) >= 2  # счёт не пуст и статусы различаются (у R8 «частично» может быть 0)
 
 
 def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
@@ -118,7 +123,9 @@ def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
 
 def test_hybrid_h1_o_scale_is_not_target(cs):
     h = cell(cs, "Гибрид", 1)
-    assert h.best == pytest.approx(0.3689, abs=1e-5) and h.achieved is False  # итог цикла 4 (C4_FULL.md), шкала О (48); цель 0,300 не достигнута
+    b = L8.hybrid(1)  # R8: канал h1 — HH½ (T4C8H1.F), число — блок манифеста = итог цикла 8 `C8_FULL.md`, шкала О (48)
+    assert h.best == pytest.approx(b["numbers"]["m17_full"], abs=1e-12) and h.best == pytest.approx(L8.report_m17(1), abs=1e-4)
+    assert h.achieved is False and h.best > goal("Гибрид", 1)  # цель 0,300 на шкале О не достигнута
 
 
 def test_mutant_s_sign_is_caught(monkeypatch, cs):

@@ -113,3 +113,13 @@ models_v2.gl3v.t1.full --check
 models_v2.gl3v.t2.full_report --check
 models_v2.gl3v.t3.full_report --check
 models_v2.gl3v.m7.report --check
+# волна 7 (30.11): циклы C10 самостоятельных и C9 гибрида
+models_v2.gl3v.t3c10.report --check dev
+models_v2.gl3v.t3c10.report --check full
+models_v2.gl3v.t3c10h22.report --check dev
+models_v2.gl3v.t3c10h22.report --check full
+models_v2.gl3v.t1c10.c10_report --check
+models_v2.gl3v.t4c9.kadr9 --check
+models_v2.gl3v.t4c9.run9 --check
+models_v2.gl3v.t4c9.rep9 --check dev
+models_v2.gl3v.t4c9.rep9 --check full

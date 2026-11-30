@@ -1,57 +1,53 @@
-"""Р4-TAB3c: резерв гибрида h5/h22 берётся из итога цикла 4 (C4_FULL.md), не константой: h22 = LightGBM, не HAR-J FINAL ((47), (67)); гибрид теста 2019 — из T2019.csv."""
+"""Р4-TAB3c → Р7-T8b (выпуск FIX R8): канал гибрида берётся из блока `hybrid` манифеста FIX, а не резерв из итога цикла 4 (`C4_FULL.md`, (47), (67)); гибрид теста 2019 — из T2019.csv."""
 import csv
+import json
 from types import SimpleNamespace
 
 import pytest
 
 from models_v2.gl3v.tab3 import calc, readers, snap as S, spec, tabs
 
-MD = """# x
-## h = 1
-итог
-## h = 5
-**Итог.** **резерв = HAR-C (B0 = H, толкование (47))**: ступени не приняты; М17 full шкалы О 0.6106; цель
-## h = 22
-**Итог.** **резерв = {m} (B0 = L, толкование (47))**: ступени не приняты; М17 full шкалы О 0.9280; цель
-"""
+FIX = spec.DOCS / "FIX"
 
 
-def test_reserve_parsed_from_c4_full_not_constant(tmp_path, monkeypatch):
-    for m in ("LightGBM", "HAR-J"):
-        p = tmp_path / f"{m}.md"
-        p.write_text(MD.format(m=m), encoding="utf-8")
-        monkeypatch.setattr(spec, "C4_FULL_MD", p)
-        assert S._hyb_res() == {"5": {"model": "HAR-C", "m17": 0.6106}, "22": {"model": m, "m17": 0.928}}
+def block(h: int) -> dict:
+    return json.loads((FIX / f"FIX_h{h}.json").read_text(encoding="utf-8"))["hybrid"]
 
 
-def test_reserve_missing_in_c4_full_is_refused(tmp_path, monkeypatch):
-    p = tmp_path / "c4.md"
-    p.write_text("## h = 5\n**резерв = HAR-C (B0 М17 full шкалы О 0.6\n", encoding="utf-8")
-    monkeypatch.setattr(spec, "C4_FULL_MD", p)
-    with pytest.raises(SystemExit):
-        S._hyb_res()
+@pytest.mark.parametrize("h", [1, 5, 22])
+def test_snapshot_hybrid_channel_is_manifest_block_not_c4_full_table(h):
+    """Р7-W8, R8: канал гибрида в снимке — блок `hybrid` манифеста (id, ступень, ряд, числа); итог цикла 4 `C4_FULL.md` и «резерв» из него (`_hyb_res`, `hybrid_reserve`) не читаются."""
+    d = json.loads((FIX / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+    got = S._hyb(d, h)
+    hb = d["hybrid"]
+    assert (got["id"], got["stage"], got["m17_full"], got["m17_full_b0"]) == (hb["id"], hb["stage"], hb["numbers"]["m17_full"], hb["numbers"]["m17_full_b0"])
+    assert got["files"] == [p for p in hb["series"] if p.endswith(".parquet")] and got["files"]
+    snap = S.read()
+    assert "hyb_res" not in snap and not any("C4_FULL" in k for k in snap["inputs"]) and not hasattr(spec, "C4_FULL_MD") and not hasattr(S, "hybrid_reserve")
+    assert snap[f"hyb_h{h}"]["id"] == hb["id"]
 
 
-def test_hybrid_reserve_follows_snapshot_model():
-    snap = {"hyb_res": {"22": {"model": "LightGBM"}}, "fix": {"22": {"versions": [{"model": "HAR-J", "recommended": True, "series_id": "J"},
-                                                                               {"model": "LightGBM", "recommended": True, "series_id": "L"}]}}}
-    assert S.hybrid_reserve(snap, 22)["series_id"] == "L"  # мутант «резерв h22 = HAR-J» вернул бы «J»
+def test_missing_hybrid_block_or_frame_or_series_is_refused():
+    d = json.loads((FIX / "FIX_h5.json").read_text(encoding="utf-8"))
+    for mut in ({k: v for k, v in d.items() if k != "hybrid"}, {**d, "hybrid": {k: v for k, v in d["hybrid"].items() if k != "frame"}},
+                {**d, "hybrid": {**d["hybrid"], "series": [p for p in d["hybrid"]["series"] if not p.endswith(".parquet")]}}):
+        with pytest.raises(SystemExit):
+            S._hyb(mut, 5)
 
 
-def test_real_hybrid_h22_reserve_equals_lightgbm_row_in_63():
+def test_real_hybrid_h22_is_channel_row_in_63_not_lightgbm_reserve():
     rows = list(csv.DictReader(open(spec.TAB / "TAB_ITOG_3.8_63.csv", encoding="utf-8")))
     g = {(r["модель"], r["метрика"]): r for r in rows if r["h"] == "22"}
     for met in ("QLIKE (М17)", "RMSE ×10⁴", "MAE ×10⁴"):
-        assert g[("Гибрид", met)]["ряд"] == g[("LightGBM", met)]["ряд"] and g[("Гибрид", met)]["значение"] == g[("LightGBM", met)]["значение"]
-        assert g[("Гибрид", met)]["ряд"] != g[("HAR-J", met)]["ряд"]
-    assert "резерв = LightGBM" in g[("Гибрид", "QLIKE (М17)")]["версия"]
+        assert g[("Гибрид", met)]["ряд"] == block(22)["id"] and g[("Гибрид", met)]["ряд"] != g[("LightGBM", met)]["ряд"]  # R8: канал M22, а не копия ряда резерва
+        assert g[("Гибрид", met)]["значение"] != g[("LightGBM", met)]["значение"] and g[("Гибрид", met)]["ряд"] != g[("HAR-J", met)]["ряд"]
+    assert "резерв" not in g[("Гибрид", "QLIKE (М17)")]["версия"]
 
 
-def test_reserve_m17_must_match_c4_full(monkeypatch):
+def test_per_h_hybrid_needs_no_reserve_key():
     snap = S.read()
-    snap["hyb_res"]["22"]["m17"] = 0.5
-    with pytest.raises(SystemExit, match="резерв гибрида h=22"):
-        calc.per_h(snap, 22)
+    assert "hyb_res" not in snap
+    assert calc.per_h(snap, 22)["rows_main4"]  # гибрид строится из блока канала; ключа резерва в снимке нет
 
 
 def test_hybrid_2019_cells_come_from_t2019_csv_not_full_series():

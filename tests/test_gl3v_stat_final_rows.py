@@ -32,7 +32,6 @@ def test_base_is_most_accurate_not_recommended(monkeypatch):
     assert seen == ["A"]  # тест выше на мутанте падает: B != A
 
 
-@L8.NEEDS_R8
 def test_real_bases_equal_ni_fix_definition():
     rows = [r for r in R.plan(22, "dev") if r["family"] == "main"]
     for r in rows:
@@ -66,7 +65,6 @@ def test_compare_refuses_on_key_or_target_difference_and_missing_series():
     assert r["data"] == "нет" and "нет файла x" in r["note"]
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("h", (1, 5, 22))
 def test_hybrid_channel_is_the_manifest_frame_forecast_and_nothing_after_2025(h):
     """Гибрид h: прогноз = столбец `frame.forecast` ряда из блока манифеста (свой пересчёт `L8.frame_of_block`), не B0 и не справочный; ключи FIX, годы 2017–2025; подпись называет id блока."""
@@ -87,7 +85,6 @@ def card_b0_letter(h):
     raise AssertionError(h)
 
 
-@L8.NEEDS_R8
 def test_h5_reference_row_is_the_frame_ref_not_the_channel():
     """(109)/(47): справочная строка h5 — столбец `frame.ref` (резерв HAR-C) того же ряда, а не канал; у h1 и h22 справочного ряда в блоке нет."""
     hb = L8.hybrid(5)
@@ -99,7 +96,6 @@ def test_h5_reference_row_is_the_frame_ref_not_the_channel():
     assert len(ref_rows) == 1 and ref_rows[0]["base"] == hb["frame"]["ref"]["label"] and not ref_rows[0]["reserve"]
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("h", (1, 5, 22))
 def test_mutation_channel_points_to_base_column_is_caught(h, monkeypatch):
     """Мутант «канал указывает на B0»: столбец прогноза подменён столбцом базы — сверка с прогнозом блока красная, с базой — зелёная (различает)."""
@@ -120,7 +116,6 @@ def test_lgb22_full_override_uses_t3c3_full_file(monkeypatch):
     assert got == [R.LGB22] and R.LGB22.name == "T3c3.F3.full.h22.s0.parquet"
 
 
-@L8.NEEDS_R8
 def test_real_new_old_rows_have_equal_keys_and_hybrid_h1_m17_matches_the_manifest_block():
     rows = [r for r in R.plan(1, "full") if r["family"] == "new_old"]
     assert [r["hyp"] for r in rows] == ["H1.1", "H1.2", "H1.3", "H1.7"] and all(r["data"] == "да" for r in rows)

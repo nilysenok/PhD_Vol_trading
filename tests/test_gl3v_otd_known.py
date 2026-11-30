@@ -67,15 +67,27 @@ def test_mutant_substituted_number_in_csv_is_caught(root):
     assert build.cmd_check(root) == 1
 
 
-def test_mutant_reserve_signed_as_hybrid_achievement_in_file_is_caught(root):
+def test_mutant_reserve_signed_as_hybrid_in_file_is_caught(root):
+    """R8, (114): у гибрида канал блока `hybrid`, резерва нет. Мутант: в файле таблицы 1 подпись канала заменена «резервом»."""
     p = written(root) / "OTD_T1.md"
-    p.write_text(p.read_text(encoding="utf-8").replace("резерв, не достижение гибрида", "достижение гибрида"), encoding="utf-8")
+    txt = p.read_text(encoding="utf-8")
+    assert "T4C8H" in txt and "резерв = " not in txt
+    p.write_text(txt.replace("T4C8H", "резерв = T4C8H", 1), encoding="utf-8")
     assert build.cmd_check(root) == 1
+
+
+def test_lint_refuses_reserve_or_missing_channel_in_hybrid_row():
+    ok = ["Гибрид", "5", "0,762 (печать)", "0,6168 (T4C8H5.F; P5½)", "T4C8H5.F: P5½ = ...", "—", "0,600", "горизонт завершён, цель не достигнута"]
+    t1.lint([ok])  # честная строка проходит
+    for i, bad in ((3, "0,6168 (резерв = HAR-C)"), (4, "резерв = HAR-C: ..."), (4, "HAR-C: без канала"), (7, "резерв, не достижение гибрида")):
+        with pytest.raises(OtdError):
+            t1.lint([ok[:i] + [bad] + ok[i + 1:]])
 
 
 def test_mutant_reserve_signed_as_achievement_in_generator_is_refused(root, monkeypatch):
     written(root)
-    monkeypatch.setattr(t1, "RESERVE", "резерв, достижение гибрида")
+    orig = t1._hybrid
+    monkeypatch.setattr(t1, "_hybrid", lambda *a, **k: [r[:7] + ["резерв, достижение гибрида"] for r in orig(*a, **k)])
     with pytest.raises(OtdError):
         build.outputs(root)
     assert build.cmd_check(root) == 1

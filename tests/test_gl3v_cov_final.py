@@ -54,29 +54,26 @@ def test_hybrid_verified_only_for_reproduced_statuses(tmp_path):
         assert fin.hybrid_verified(root, 5) is want, status
 
 
-@L8.NEEDS_R8
 def test_real_cells_hybrid_channel_comes_from_manifest_block():
     cs = C.build()
     hy = {c.h: c for c in cs if c.model == "Гибрид"}
     for h in (1, 5, 22):
         hb = L8.hybrid(h)  # канал — из манифеста выпуска; число — пересчёт из ряда (блок проверен независимо в test_gl3v_fix_r8)
-        assert hy[h].rec_id == "F" and "резерв" not in hy[h].status and hy[h].best == pytest.approx(hb["numbers"]["m17_full"], abs=1e-12), h
+        assert hy[h].rec_id == hb["id"] and "резерв" not in hy[h].status and hy[h].best == pytest.approx(hb["numbers"]["m17_full"], abs=1e-12), h
         assert hy[h].achieved == (hy[h].best <= hy[h].target), h  # достижение — по числу блока против цели, ступень принята
 
 
-@L8.NEEDS_R8
 def test_mutant_reserve_counted_as_hybrid_is_caught(monkeypatch):
     """Резерв ниже цели и даже «с принятой ступенью» (мутант счёта ступеней) — не достижение (47); число достигнутых = число негибридных достигнутых."""
     base = lambda cs: sum(1 for c in cs if c.model != "Гибрид" and c.achieved)  # noqa: E731
     monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, "резерв = X"))
     cs = C.build()
     assert C.counters(cs)["достигнуто"][0] == base(cs) and not any(c.achieved for c in cs if c.model == "Гибрид")
-    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, ""))  # тот же гибрид без пометки резерва и с принятой ступенью — достижение (контроль: тест различает случаи)
+    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.25, 1, ""))  # ниже цели на всех h (0,300 / 0,600 / 0,700); тот же гибрид без пометки резерва и с принятой ступенью — достижение (контроль: тест различает случаи)
     cs2 = C.build()
     assert C.counters(cs2)["достигнуто"][0] == base(cs2) + 3 and all(c.achieved for c in cs2 if c.model == "Гибрид")
 
 
-@L8.NEEDS_R8
 def test_dm_comes_from_final_zh1_not_from_dm_tekushchie():
     assert fin.DM_FILE.endswith("STAT/FINAL_ZH1.csv") and fin.HYP_FILE.endswith("STAT/FINAL_ZH5.csv")
     seen = []
@@ -104,10 +101,12 @@ def test_main_dm_known_answer_from_final():
     rs = fin.dm_main(src.ROOT)
     raw = [r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH1.csv", encoding="utf-8")) if r["family"] == "main" and r["window"] == "full"]  # независимое чтение
     assert len(rs) == len(raw) == 9
-    for st in (fin.CONFIRMED, fin.PARTIAL):
-        assert [r["status"] for r in rs].count(st) == [r["status"] for r in raw].count(st) >= 1, st
+    for st in (fin.CONFIRMED, fin.PARTIAL):  # счёт модуля = независимый счёт по файлу (у R8 «частично» может быть 0)
+        assert [r["status"] for r in rs].count(st) == [r["status"] for r in raw].count(st), st
+    assert [r["status"] for r in rs].count(fin.CONFIRMED) >= 1 and len({r["status"] for r in raw}) >= 2  # тест различает: есть подтверждённые и иные статусы
     res = {int(r["h"]) for r in raw if r["hybrid"].startswith("резерв")}
-    assert {int(r["h"]) for r in rs if r["reserve"] == "да"} == res == {22}  # (109): резерв только h22; h5 — канал ANC (резерв HAR-C — справочная строка вне девяти)
+    no_block = {h for h in (1, 5, 22) if not L8.hybrid(h)}  # резерв — только горизонт без блока канала в манифесте (R7: h22 (109); R8: каналы на всех h, резерва нет)
+    assert {int(r["h"]) for r in rs if r["reserve"] == "да"} == res == no_block
     assert all(r["status"] == "недостаточно данных" for r in rs if r["reserve"] == "да")
 
 
@@ -123,7 +122,8 @@ def test_snapshot_detects_changed_input_and_new_file():
 def test_snapshot_covers_every_final_group():
     names = list(src.snapshot(src.ROOT)["files"])
     for part in ("TAB_ITOG_3.1.csv", "FIG_ITOG_3.1.png", "FIG_ITOG_REESTR.md", "FIG_UTVERZHDENIYA.md", "TAB3_SNAPSHOT.json", "STAT/FINAL_ZH1.csv", "STAT/FINAL.md",
-                 "T4/C4/C4_FULL.md", "PROTOKOL_OTLOZH.md", "TAB/CH2/2_7_rv_stat.csv", "VERIFY_R4B.md"):
+                 "FIX/FIX_h1.json", "FIX/FIX_h5.json", "FIX/FIX_h22.json", "VERIFY_STATUS_ITOG.csv",  # R8: канал гибрида — блок манифеста FIX и реестр вердиктов (не итог цикла 4 `T4/C4/C4_FULL.md`)
+                 "PROTOKOL_OTLOZH.md", "TAB/CH2/2_7_rv_stat.csv", "VERIFY_R4B.md"):
         assert any(n.endswith(part) for n in names), part
 
 

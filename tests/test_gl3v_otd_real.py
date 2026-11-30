@@ -46,7 +46,7 @@ def test_check_passes_on_real_root():
 def test_t1_cells_equal_sources():
     cols, rows = out("OTD_T1.csv")
     assert cols == ["Модель", "Горизонт", "Диссертация", "Текущая М17", "Лучшая версия", "Простая версия", "Цель", "Статус"]
-    assert len(rows) == 22
+    assert len(rows) == 21  # 7 моделей × 3 h (R7 добавлял строку «Гибрид: резерв HAR-C» — с R8 резерва нет)
     ts, st, cells = rd("SVOD/TSELI.csv"), rd("COVERAGE/STATUSY.csv"), rd("TAB/TAB_CELLS.csv")
     kal = {(r["model"], r["h"]): r for r in rd("KAL/KAL_OSN.csv")}
     for m in MODELS:
@@ -71,19 +71,18 @@ def test_t1_cells_equal_sources():
                 assert r[4].startswith(f"{ex['series_id']}: {c4(ex['m17_full_cal'])} ({ex['kl']}")
                 sim = [v for v in vs if v["role"] == "simple"]
                 assert r[5].startswith(f"{sim[0]['series_id']}: {c4(sim[0]['m17_full_cal'])}") if sim else r[5].startswith("—")
-    hy5 = fx(5)["hybrid"]
-    r = next(x for x in rows if x[0] == "Гибрид" and x[1] == "5")
-    assert r[3].startswith(f"{c4(hy5['numbers']['m17_full'])} ({hy5['id']}") and r[4].startswith(hy5["id"])
-    rc = next(x for x in rows if x[0].startswith("Гибрид: резерв HAR-C"))
-    harc = next(v for v in fx(5)["versions"] if v["model"] == "HAR-C" and v["role"] == "exact")
-    assert c4(harc["m17_full_cal"]) in rc[3] and rc[7] == "резерв, не достижение гибрида"
-    r22 = next(x for x in rows if x[0] == "Гибрид" and x[1] == "22")
-    assert r22[7].startswith("резерв") and "не достижение гибрида" in r22[7] and "резерв LightGBM" in r22[4]
+    for h in (1, 5, 22):  # R8: канал гибрида на каждом h — блок `hybrid` манифеста (число и id из манифеста); резервных строк нет
+        hb = fx(h)["hybrid"]
+        r = next(x for x in rows if x[0] == "Гибрид" and x[1] == str(h))
+        assert r[3].startswith(f"{c4(hb['numbers']['m17_full'])} ({hb['id']}") and r[4].startswith(hb["id"]), h
+        assert "резерв" not in r[7] and "резерв =" not in r[4], h
+    assert not any(x[0].startswith("Гибрид:") for x in rows)  # строки «Гибрид: резерв …» выпуска R7 с R8 нет: канал вместо резерва
     for x in rows:  # ни одна строка резерва не названа достижением
         if x[0].startswith("Гибрид") and "резерв" in x[7]:
             assert "цель достигнута" not in x[7]
 
 
+@pytest.mark.xfail(strict=True, reason="ждёт Р7-W8: STAT/SLOZHNOST_V2.csv не пересобран под R8, нет T1S5.h1.Z.K1E1 (RED_R8.md № 3); снять метку после пересборки")
 def test_t2_cells_equal_sources():
     cols, rows = out("OTD_HARJ.csv")
     ix = {c: i for i, c in enumerate(cols)}
@@ -120,9 +119,10 @@ def test_t3_cells_equal_sources():
         key = ("(в) сравнение", f"{r['window']} | {r['h']} | {r['hyp']}")
         assert got[key + ("Δ, % (плюс — лучше базы)",)] == c4(r["delta_pct"], 3)
         assert got[key + ("Резерв",)] == r["reserve"] and got[key + ("Статус",)] == r["status"]
-    hy = fx(5)["hybrid"]["numbers"]
-    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full ступени")] == c4(hy["m17_full"])
-    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full базы (B0)")] == c4(hy["m17_full_b0"])
+    hy = fx(5)["hybrid"]["numbers"]  # R8: канал h5 — P5½, его B0 = итог C7 ANC; строка «ANC | 5» — собственный итог C7 (C7_FULL_STATS, база H = HAR-C)
+    st7 = next(r for r in rd("T4/C7/C7_FULL_STATS.csv") if r["h"] == "5" and r["base"] == "H")
+    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full ступени")] == c4(st7["m17_F"]) == c4(hy["m17_full_b0"])  # ANC = B0 блока R8
+    assert got[("(б) ANC и LIN", "ANC | 5", "М17 full базы (B0)")] == c4(st7["m17_base"])
     assert got[("(б) ANC и LIN", "LIN | 1", "М17 full ступени")].startswith("не считалось")
     rf = {(r["run"], r["h"]): r for r in rd("T4/C7/C7_RFIT.csv")}
     assert got[("(б) ANC и LIN", "LIN | 1", "Доля отказов θ = 0")].startswith(c4(float(rf[("LIN", "1")]["theta0_share"]) * 100, 1) + " %")

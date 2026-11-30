@@ -50,10 +50,9 @@ def t36(inp: Inputs, res, snap) -> list:
             ex = _exact(snap, m, h) if m != "Гибрид" else None
             fin = r["rows"][m]["qlike_m17"] if m in r["rows"] else None
             goal = spec.TARGETS[(m, h)]
-            if m == "Гибрид":
-                state = meta["wait"] if "wait" in meta else (f"{meta['label']}; в достижения не входит (47)" if h == 22 else f"{meta['label']}: принят на dev; резерв HAR-C — справочно (47)" if h == 5 else f"{meta['label']}")
-            else:
-                state = ("цель достигнута" if fin <= goal else "цель не достигнута") + f" ({_gap(fin, goal)}; цель {str(goal).replace('.', ',')})"
+            state = ("цель достигнута" if fin <= goal else "цель не достигнута") + f" ({_gap(fin, goal)}; цель {str(goal).replace('.', ',')})"
+            if m == "Гибрид":  # R8: канал — принятая ступень, статус по числу блока `hybrid`; слова ступени — справочно
+                state += f"; {meta['label']}"
             expl = state + (f"; исходное {inp.o('3.7', lab, col)} не воспроизводится (воспроизведение {float(rep):.3f}), причина не установлена" if (m, h) == ("LightGBM", 5) else "")
             out.append(mk("3.6", m, col, inp.o("3.7", lab, col), rep, ex["m17_full_cal"] if ex else None, fin, st, f"{src}; FIX_h{h} (снимок)",
                           f"{FULL}; исправленный — точная версия на своих ключах (FIX)", len(r["keys"]), expl))
@@ -81,11 +80,11 @@ def _fm(v: str) -> str:
 
 
 def dm_final(inp: Inputs) -> list:
-    """Строки DM из итоговой статистики (STAT/FINAL_ZH1.csv, FINAL_ZH2.csv; окно full). Гибрид h = 1 — посчитан (D1 над B0), h = 5 — посчитан (C7 ANC, (109)); h = 22 — резерв: гипотеза «недостаточно данных» (66)."""
+    """Строки DM из итоговой статистики (STAT/FINAL_ZH1.csv, FINAL_ZH2.csv; окно full). Гибрид — канал блока `hybrid` манифеста FIX (R8: HH½, P5½, M22; подпись ряда — в столбце «гибрид» итоговой статистики); строка резерва (47) — «недостаточно данных» (66)."""
     out = []
     for x in sorted((x for x in inp.final if x["window"] == "full"), key=lambda x: (int(x["h"]), x["family"] != "main", x["hyp"])):
         res = x["reserve"] == "да"
-        name = x["hybrid"].split(" (")[0] if res else ("C7 ANC (ядро HAR-C + якорь ML), принят на dev (109), ключи FIX" if x["h"] == "5" else "D1 над B0 = L (цикл 2), ключи FIX")
+        name = x["hybrid"].split(" (")[0]
         status = f"{name}, гипотеза: {x['status']}" if res else x["status"]
         fam = "основное семейство, Холм m = 9" if x["family"] == "main" else "расширенное семейство, Холм m = 9 (отдельный)"
         ex = [f"гибрид: {x['hybrid']}", f"база: {x['base']}", f"М17 гибрида {_fm(x['m17_new'])}, базы {_fm(x['m17_base'])}, Δ {_fm(x['delta_pct'])} %", f"T = {x['T']} дат"]
@@ -108,7 +107,7 @@ def t38(inp: Inputs, res, snap) -> list:
                 if key != "qlike_m17" and a1:
                     rep, src, st = a1["rmse_e4" if key == "rmse_e4" else "mae_e4"], "audit/A1_rmse_mae_recompute.csv", "пересчёт A1 (пул строк, 39 488 ключей)"
                 fin = res[h]["rows"][m][key] if m in res[h]["rows"] else None
-                note = "гибрид h1: D1 над B0 на ключах FIX_h1 (лист Р4-T4C4a); печать — прежний гибрид V1" if (m == "Гибрид" and h == 1) else (f"гибрид: {res[h]['meta'][m]['label']}" if m == "Гибрид" else "")
+                note = f"гибрид: {res[h]['meta'][m]['label']}; печать — прежний гибрид V1" if m == "Гибрид" else ""
                 out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
                               len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"))
     return out

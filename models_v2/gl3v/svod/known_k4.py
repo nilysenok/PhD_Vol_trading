@@ -1,4 +1,4 @@
-"""Самопроверка четвёртого круга сводки (Р3-K-SV): манифесты FIX_h<h>.json, VERIFY_KAL3/T3H/R3_H1, таблицы гибрида T4. Синтетика, файлов проекта не читает."""
+"""Самопроверка четвёртого круга сводки (Р3-K-SV): манифесты FIX_h<h>.json, VERIFY_KAL3/T3H/R3_H1, блок `hybrid` манифеста FIX (R8). Синтетика, файлов проекта не читает."""
 
 from __future__ import annotations
 
@@ -98,57 +98,31 @@ def _verify(bad: list) -> None:
         bad.append("VERIFY: таблица без колонки «вердикт» разобрана")
 
 
-FULL5 = [{"series": "F", "m17_full": "0.61", "vs_goal_pct": "1.6667"}, {"series": "H", "m17_full": "0.61", "vs_goal_pct": "1.6667"}]
-R1 = [{"name": "P1", "accepted": "False"}, {"name": "D1", "accepted": "True"}]
+BLOCK = {"id": "T4C8H5.F", "stage": "P5½", "form": "½ ln F⁰ + ½ ln L", "special": "принята по R1 на dev (114)", "frame": {"file": "x.parquet"}, "series": {"x.parquet": "sha"},
+         "numbers": {"m17_dev": 0.3651, "m17_dev_b0": 0.3682, "m17_full": 0.6168, "n_rows_full": 39488}}
 
 
 def _hyb(bad: list) -> None:
+    """Гибрид выпуска R8: канал и числа — из блока `hybrid` манифеста (Р7-W8); известный ответ — цель 0,600 против М17 0,6168: +2,80 %, не достигнута."""
     pr: list = []
-    h5 = hyb.parse(5, FULL5, R1[:1], [], "t", pr)
+    h5 = hyb.parse(5, BLOCK, "FIX_h5.json", pr)
     ov = hyb.overrides(5, 0.60, {"hyb": {5: h5}}, pr)
-    if pr or ov is None or ov.cur.m17 != 0.61 or "F ≡ H" not in ov.note or "0 из 1" not in ov.note or "не достигнута (+1,67 %)" not in ov.note or "> цели" not in ov.cal:
+    if pr or ov is None or ov.cur.m17 != 0.6168 or ov.cur.n_rows != 39488 or "P5½" not in ov.note or "не достигнута (+2,80 %)" not in ov.note or "> цели" not in ov.cal or "0,84 % лучше" not in ov.note:
         bad.append(f"гибрид h5: известный ответ не получен: {pr} {ov}")
-    h5x = hyb.parse(5, [FULL5[0], {**FULL5[1], "m17_full": "0.62"}], R1[:1], [], "t", [])
-    if "F ≠ H" not in hyb.overrides(5, 0.60, {"hyb": {5: h5x}}, []).note:
-        bad.append("гибрид: F ≠ H принят за F ≡ H")
+    if ov is not None and "резерв" in ov.note + ov.cal:
+        bad.append("гибрид: у канала R8 нет резерва (47), слово «резерв» в подписи")
+    if "≤ цели" not in hyb.overrides(5, 0.62, {"hyb": {5: h5}}, []).cal:
+        bad.append("гибрид: достигнутая цель не помечена")
+    for miss in ("numbers", "frame", "stage"):
+        pr = []
+        if hyb.parse(5, {k: v for k, v in BLOCK.items() if k != miss}, "FIX_h5.json", pr) is not None or not pr:
+            bad.append(f"гибрид: блок без «{miss}» принят")
     pr = []
-    hyb.overrides(5, 0.50, {"hyb": {5: h5}}, pr)
-    if not any("vs_goal_pct" in p for p in pr):
-        bad.append("гибрид: цель T4 ≠ цели TSELI не поймана")
+    if hyb.parse(5, None, "FIX_h5.json", pr) is not None or not pr:
+        bad.append("гибрид: манифест без блока hybrid принят")
     pr = []
-    h1 = hyb.parse(1, [{"series": "H", "m17_full": "0.37", "vs_goal_pct": "0"}], R1, [{"series": "F", "m17_dev": "0.2465"}, {"series": "B0", "m17_dev": "0.2509"}], "t", pr)
-    ov = hyb.overrides(1, 0.30, {"hyb": {1: h1}}, pr)
-    if pr or ov.cur is not None or "full не посчитан" not in ov.note or "1,75 % лучше" not in ov.note or "D1" not in ov.note or "H 0,3700" not in ov.note:
-        bad.append(f"гибрид h1: известный ответ не получен: {pr} {ov}")
-    pr = []
-    hyb.parse(1, [{"series": "F", "m17_full": "0.3", "vs_goal_pct": "0"}], R1, [{"series": "F", "m17_dev": "1"}, {"series": "B0", "m17_dev": "1"}], "t", pr)
-    if not any("устарел" in p for p in pr):
-        bad.append("гибрид h1: появившаяся строка F на full не поймана")
-    pr = []
-    hyb.parse(5, FULL5[:1], R1, [], "t", pr)
-    if not pr:
-        bad.append("гибрид h5: нет строки H не поймана")
-    _hyb_c4(bad)
-
-
-C4TXT = ("## h = 1\n\n**Итог.** принята цепочка **D1**; М17 full шкалы О 0.3689; цель 0.300 **не достигнута** (+22.96 %).\n\n## h = 22\n\n"
-         "**Итог.** **резерв = {res} (B0 = L, толкование (47))**: ступени не приняты; М17 full шкалы О 0.9280; цель 0.700 **не достигнута** (+32.57 %); "
-         "сильнейшая из трёх моделей — HAR-J (0.9137), F против неё +1.57 %.\n")
-
-
-def _hyb_c4(bad: list) -> None:
-    """(67): резерв h22 — F цикла 4 (LightGBM 0,9280), а не сильнейшая модель на full (HAR-J 0,9137)."""
-    pr: list = []
-    h22 = hyb.parse_c4(C4TXT.replace("{res}", "LightGBM"), 22, pr)
-    ov = h22 and hyb.overrides(22, 0.70, {"hyb": {22: h22._replace(n_r1=13)}}, pr)
-    if pr or ov is None or ov.cur.m17 != 0.928 or "резерв = LightGBM" not in ov.note or "HAR-J" in ov.cal or "> цели" not in ov.cal or "(+32,57 %)" not in ov.note:
-        bad.append(f"гибрид h22: резерв цикла 4 (LightGBM 0,9280) не получен: {pr} {ov}")
-    pr = []
-    if hyb.parse_c4(C4TXT.replace("{res}", "Неизвестная"), 22, pr) is not None or not any("не опознан" in p for p in pr):
-        bad.append("гибрид h22: неопознанный резерв принят")
-    pr = []
-    if hyb.parse_c4(C4TXT, 5, pr) is not None or not pr:
-        bad.append("гибрид: отсутствие раздела h в C4_FULL.md не поймано")
+    if hyb.parse(5, {**BLOCK, "numbers": {**BLOCK["numbers"], "m17_full": "0.6"}}, "FIX_h5.json", pr) is not None or not pr:
+        bad.append("гибрид: нечисловое М17 принято")
 
 
 def _line(bad: list) -> None:

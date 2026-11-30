@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 
 from . import load, spec
 
@@ -15,8 +14,8 @@ def _version(v: dict) -> dict:
     out["roles"] = v["r4"]["roles"] if v.get("r4") else []
     out["h"] = v["h"]
     out["files"] = [load.rel(p) for p in load.version_files(v)]
-    if v["series_id"].startswith(("T2S2.", "T3S2.")):  # Р5-FIXV: версии S2 без KAL-файла КЛ или с файлами по окнам — кадры по пути `stat.series` (КЛ по закрытым парам)
-        fbw = v.get("files_by_window")
+    fbw = v.get("files_by_window")
+    if fbw or v["series_id"].startswith(("T2S2.", "T3S2.")):  # Р5-FIXV, R8: версии с файлами по окнам (S2, S3, S4, T3c3.F3) или S2 без KAL-файла КЛ — кадры по пути `stat.series` (КЛ по закрытым парам)
         out["s2"] = {k: v.get(k) for k in ("series_id", "kl", "h", "series", "files_by_window")}
         if fbw:
             out["files"] = sorted({p for g in fbw["full"] for p in g})
@@ -37,20 +36,6 @@ def _hyb(d: dict, h: int) -> dict:
             "m17_full": hb["numbers"]["m17_full"], "m17_full_b0": hb["numbers"]["m17_full_b0"]}
 
 
-def _hyb_res() -> dict:
-    """Резерв гибрида на h = 5, 22 из итога цикла 4 (`C4_FULL.md`): модель и её М17 full шкалы О; не вписывается константой (толкование (67))."""
-    text = spec.C4_FULL_MD.read_text(encoding="utf-8")
-    out = {}
-    for part in re.split(r"^## h = ", text, flags=re.M)[1:]:
-        h = part.split("\n", 1)[0].strip()
-        m = re.search(r"\*\*резерв = ([\w\-]+) \(B0.*?М17 full шкалы О ([0-9.]+)", part, flags=re.S)
-        if m:
-            out[h] = {"model": m.group(1), "m17": float(m.group(2))}
-    if set(out) != {"5", "22"}:
-        raise SystemExit(f"{spec.C4_FULL_MD.name}: резерв найден для h = {sorted(out)}, ожидается 5 и 22")
-    return out
-
-
 def build() -> dict:
     """Собрать снимок из живых FIX и файлов; sha всех входов."""
     fix, inputs, hyb = {}, {}, {}
@@ -67,8 +52,7 @@ def build() -> dict:
     for k, p in spec.INPUT_TABLES.items():
         if p.exists():
             inputs[load.rel(p)] = load.sha(p)
-    inputs[load.rel(spec.C4_FULL_MD)] = load.sha(spec.C4_FULL_MD)
-    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb[1], "hyb_h5": hyb[5], "hyb_h22": hyb[22], "hyb_res": _hyb_res(), "inputs": inputs}
+    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb[1], "hyb_h5": hyb[5], "hyb_h22": hyb[22], "inputs": inputs}
 
 
 def write(snap: dict) -> None:
@@ -94,11 +78,4 @@ def verify(snap: dict) -> list:
 def pick(snap: dict, model: str, h: int) -> dict | None:
     """Рекомендованная версия модели на горизонте (одна на все метрики); нет — None."""
     got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model and v["recommended"]]
-    return got[0] if got else None
-
-
-def hybrid_reserve(snap: dict, h: int) -> dict | None:
-    """h = 22: резерв гибрида — рекомендованная версия модели, названной в итоге цикла 4 (`snap['hyb_res']`: h22 LightGBM; (47), (67)); h = 5 — справочно, гибрид h5 с выпуска R7 — C7 ANC."""
-    name = snap["hyb_res"][str(h)]["model"]
-    got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == name and v["recommended"]]
     return got[0] if got else None

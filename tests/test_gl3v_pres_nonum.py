@@ -26,7 +26,8 @@ def test_generator_code_has_no_typed_numbers():
 def test_scanner_catches_typed_number_in_text_template():
     src = (PKG / "s_text.py").read_text(encoding="utf-8")
     assert claims.scan_numbers(src) == []
-    assert claims.scan_numbers(src.replace("{b1}", "0,3689", 1))
+    typed = src.replace("{caveat(src, h)}", "0,3689", 1)  # подстановка из источника заменена набранным числом
+    assert typed != src and claims.scan_numbers(typed)
 
 
 @pytest.mark.parametrize("code", ['x = "0,3689"', "x = 0.3689", 'x = f"{a}, 12 %"', 'x = "QLIKE 0.61"'])

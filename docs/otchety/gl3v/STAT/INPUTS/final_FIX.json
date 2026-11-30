@@ -1,7 +1,29 @@
 {
  "1": {
-  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-  "manifest_sha256": "b4d51f6e292672872aeeb84a08a426a1521c67d692787fcbafe80778fadd99ab",
+  "commit": "6311809e6ae53f0946b437d5d1e081dc9d56d394",
+  "hybrid": {
+   "form": "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)",
+   "frame": {
+    "base": {
+     "col": "lb0",
+     "label": "B0 = D1 над L (`T4C4K.F`, цикл 4)"
+    },
+    "file": "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet",
+    "forecast": "lnf",
+    "log": true,
+    "target": "y"
+   },
+   "h": 1,
+   "id": "T4C8H1.F",
+   "kl": "KL0",
+   "series": {
+    "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
+    "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6"
+   },
+   "special": "исследовательская, после просмотра (114): точка HH½ известна до счёта",
+   "stage": "HH½"
+  },
+  "manifest_sha256": "32463d11e2aa352c7ce889936f357e42a4af7ac4e37541dd12ee09516f81247d",
   "versions": [
    {
     "h": 1,
@@ -22,14 +44,30 @@
    },
    {
     "h": 1,
+    "kl": "KL0",
+    "model": "HAR-J",
+    "n_inputs": 4.0,
+    "numbers": {
+     "m17_dev": 0.28474153679928643
+    },
+    "recommended": true,
+    "role": "simple",
+    "series": {
+     "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet": "6bc63c86a3a0ce20dbd8aff9cda7852ccef8871531e6435c87de19f7333b4641",
+     "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet": "0b8f1482456f044c2f82e87435118a1f94e2945f76b4985a697a7daf40c1254b"
+    },
+    "series_id": "T1S5.h1.Z.K1E1"
+   },
+   {
+    "h": 1,
     "kl": "KL1",
     "model": "HAR-J",
     "n_inputs": 5.0,
     "numbers": {
      "m17_dev": 0.2838527277475375
     },
-    "recommended": true,
-    "role": "simple",
+    "recommended": false,
+    "role": "extra:прежняя простая и рекомендованная (вытеснена T1S5.h1.Z.K1E1 по (42) и (116))",
     "series": {
      "data/regen/gl3v/T1/T1s4.R1.KL0.dev.h1.parquet": "4fb96673a2932e755f013407f0fb5dac0ff1d22a0295e766f149b6f4e9845c31",
      "data/regen/gl3v/T1/T1s4.R1.KL1.dev.h1.parquet": "7385b3829a39945078093b4515a137974ccb15b7f88ad4da42e12411dae18df3",
@@ -89,6 +127,35 @@
     "series_id": "T1U.K6x0"
    },
    {
+    "files_by_window": {
+     "dev": [
+      [
+       "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet"
+      ]
+     ],
+     "full": [
+      [
+       "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet",
+       "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet"
+      ]
+     ]
+    },
+    "h": 1,
+    "kl": "KL1",
+    "model": "XGBoost",
+    "n_inputs": 234.0,
+    "numbers": {
+     "m17_dev": 0.2804404530263225
+    },
+    "recommended": true,
+    "role": "exact",
+    "series": {
+     "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet": "405fde5c4414fb0e603a3d81e2a0d5aaed3f18773bbe3babb3bee23862e7ff33",
+     "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet": "fb1bfe4f9f0c148153a998153acb4f0ba5d47e1933c64b1bbca0a46d13045ef5"
+    },
+    "series_id": "T2S3.S1"
+   },
+   {
     "h": 1,
     "kl": "KL2",
     "model": "XGBoost",
@@ -96,8 +163,8 @@
     "numbers": {
      "m17_dev": 0.28503265970393804
     },
-    "recommended": true,
-    "role": "exact",
+    "recommended": false,
+    "role": "extra:прежняя точная и простая (вытеснена T2S3.S1 по (59), (92), (119))",
     "series": {
      "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet": "cce4b11c7a87795cbc0599d0465afb71d24a7116d6f4e0f6e65a94e22cdc6553",
      "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet": "d2596bdd00c257ae23f5049b96c75b4d7a31bc051e7c18f4850bd136e6ea9413",
@@ -161,8 +228,30 @@
   ]
  },
  "22": {
-  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-  "manifest_sha256": "06855801c97a09d193f33629014a717bee7d341700d480d306e3f19fc21cec69",
+  "commit": "6311809e6ae53f0946b437d5d1e081dc9d56d394",
+  "hybrid": {
+   "form": "½ ln X + ½ ln L (X = XGBoost T2S2.K3, L = LightGBM T3c3.F3)",
+   "frame": {
+    "base": {
+     "col": "lb0",
+     "label": "B0 = резерв LightGBM `T3c3.F3`, КЛ0"
+    },
+    "file": "data/regen/gl3v/T4/T4C8H22.F.full_h22.parquet",
+    "forecast": "lnf",
+    "log": true,
+    "target": "y"
+   },
+   "h": 22,
+   "id": "T4C8H22.F",
+   "kl": "KL0",
+   "series": {
+    "data/regen/gl3v/T4/T4C8H22.F.full_h22.parquet": "825b3fcb112302eab116e05139f6f0720d55da6b057e93a5e4dd7ec877a1243f",
+    "data/regen/gl3v/T4/T4C8H22.unit_h22_O.pkl": "4d3d7bb1407b999da52f75c661adec9f13d5ccc8484adafb8c21eb680c5a3a75"
+   },
+   "special": "исследовательская, после просмотра (114): точка M22 известна до счёта; «смешивание ML-каналов, эконометрическая часть вклада не показала» (114), (120)",
+   "stage": "M22"
+  },
+  "manifest_sha256": "02c0cc438a54a480169f2631690a72bfc604cba47b78d6f8a26025cd44dc6b73",
   "versions": [
    {
     "h": 22,
@@ -185,10 +274,25 @@
     "model": "XGBoost",
     "n_inputs": 1.0,
     "numbers": {
-     "m17_dev": 0.5357911151729837
+     "m17_dev": 0.5348865326525375
     },
     "recommended": true,
     "role": "exact",
+    "series": {
+     "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet": "a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3"
+    },
+    "series_id": "T2S4.Kc"
+   },
+   {
+    "h": 22,
+    "kl": "KL0",
+    "model": "XGBoost",
+    "n_inputs": 1.0,
+    "numbers": {
+     "m17_dev": 0.5357911151729837
+    },
+    "recommended": false,
+    "role": "extra:прежняя точная и простая (вытеснена T2S4.Kc по (59), (92), (119))",
     "series": {
      "data/regen/gl3v/U/T2S2/K3_h22_s42.parquet": "22cc44574333150c97406d7500872d95d9649112cb86ebe88ec4024894ba75f9",
      "data/regen/gl3v/U/T2S2/K3_h22_s43.parquet": "bffe02d157e3e802d7ce82a4b754b33eb6241815b2281d48e3101f2b97e9ce92",
@@ -261,8 +365,34 @@
   ]
  },
  "5": {
-  "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-  "manifest_sha256": "deb9e7c99ad9707730f2e42f4eb9cee82322a00b991dc0dd132fc23ce23116a9",
+  "commit": "6311809e6ae53f0946b437d5d1e081dc9d56d394",
+  "hybrid": {
+   "form": "½ ln F⁰ + ½ ln L (F⁰ = HAR-C + КЛ1, L = LightGBM T3S2.R2 + КЛ1)",
+   "frame": {
+    "base": {
+     "col": "lanc",
+     "label": "B0 = C7 ANC (цикл 7)"
+    },
+    "file": "data/regen/gl3v/T4/T4C8H5.F.full_h5.parquet",
+    "forecast": "lnf",
+    "log": true,
+    "ref": {
+     "col": "lf0",
+     "label": "резерв HAR-C + КЛ1 (`T1-C3B-HARC-F`), справочно: не достижение гибрида (47)"
+    },
+    "target": "y"
+   },
+   "h": 5,
+   "id": "T4C8H5.F",
+   "kl": "KL0",
+   "series": {
+    "data/regen/gl3v/T4/T4C8H5.F.full_h5.parquet": "f705a838f887b5279fdcee86fdc05360986367c87dbf7a121a16657a57d74a45",
+    "data/regen/gl3v/T4/T4C8H5.unit_h5_O.pkl": "8d2f125378ca315ba7e3a1703392e64d87e34f602c7c7c82484d8884da057834"
+   },
+   "special": "принята по R1 на dev (114); B0 h5 = C7 ANC, не HAR-C",
+   "stage": "P5½"
+  },
+  "manifest_sha256": "654638e1f04533bfed37750b284e1fc0dd7cc8332305915c65150e25f5d8d59d",
   "versions": [
    {
     "h": 5,
@@ -391,6 +521,35 @@
     "files_by_window": {
      "dev": [
       [
+       "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet"
+      ]
+     ],
+     "full": [
+      [
+       "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet",
+       "data/regen/gl3v/T3/T3S3.h5.S1.full.h5.s42.parquet"
+      ]
+     ]
+    },
+    "h": 5,
+    "kl": "KL1",
+    "model": "LightGBM",
+    "n_inputs": 23.0,
+    "numbers": {
+     "m17_dev": 0.36812355753601644
+    },
+    "recommended": true,
+    "role": "simple",
+    "series": {
+     "data/regen/gl3v/T3/T3S3.h5.S1.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
+     "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet": "b006d06170ef7af27bbae4b7cd5c5671a2ee0fb348e04e02aa8f0d673241aab9"
+    },
+    "series_id": "T3S3.h5.S1"
+   },
+   {
+    "files_by_window": {
+     "dev": [
+      [
        "data/regen/gl3v/T3/T3S2.R2.h5.s42.parquet"
       ],
       [
@@ -422,7 +581,7 @@
     "numbers": {
      "m17_dev": 0.36800554091273596
     },
-    "recommended": true,
+    "recommended": false,
     "role": "exact",
     "series": {
      "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
@@ -513,11 +672,86 @@
  "extra": {
   "files": {
    "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
-   "data/regen/gl3v/T4/T4C4K.full_h1.parquet": "5fa3074d9d4d6871f1abc04a1eb9685b4e78400055fe22ae5034b6ec0136e5fe",
-   "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet": "7fce80242a25fe0bce6cf6efd4318057c939281ba55c7ddafe39a0420be23013",
-   "docs/otchety/gl3v/T4/C4/C4_CARD.md": "f448d7316f7c6044e6daf8fe6a5d409fa2dff8ad1d5fca67ce8a468f01088cc9"
+   "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
+   "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6",
+   "data/regen/gl3v/T4/T4C8H22.F.full_h22.parquet": "825b3fcb112302eab116e05139f6f0720d55da6b057e93a5e4dd7ec877a1243f",
+   "data/regen/gl3v/T4/T4C8H22.unit_h22_O.pkl": "4d3d7bb1407b999da52f75c661adec9f13d5ccc8484adafb8c21eb680c5a3a75",
+   "data/regen/gl3v/T4/T4C8H5.F.full_h5.parquet": "f705a838f887b5279fdcee86fdc05360986367c87dbf7a121a16657a57d74a45",
+   "data/regen/gl3v/T4/T4C8H5.unit_h5_O.pkl": "8d2f125378ca315ba7e3a1703392e64d87e34f602c7c7c82484d8884da057834"
   },
-  "n_registry": 38604,
-  "ni_fix_sha": "861bfa18493da72b5e200881dddd34163577ccbe8e0c8e6b7c6eee17a6b3506c"
+  "hybrid": {
+   "1": {
+    "form": "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)",
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = D1 над L (`T4C4K.F`, цикл 4)"
+     },
+     "file": "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
+    "h": 1,
+    "id": "T4C8H1.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
+     "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6"
+    },
+    "special": "исследовательская, после просмотра (114): точка HH½ известна до счёта",
+    "stage": "HH½"
+   },
+   "22": {
+    "form": "½ ln X + ½ ln L (X = XGBoost T2S2.K3, L = LightGBM T3c3.F3)",
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = резерв LightGBM `T3c3.F3`, КЛ0"
+     },
+     "file": "data/regen/gl3v/T4/T4C8H22.F.full_h22.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
+    "h": 22,
+    "id": "T4C8H22.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C8H22.F.full_h22.parquet": "825b3fcb112302eab116e05139f6f0720d55da6b057e93a5e4dd7ec877a1243f",
+     "data/regen/gl3v/T4/T4C8H22.unit_h22_O.pkl": "4d3d7bb1407b999da52f75c661adec9f13d5ccc8484adafb8c21eb680c5a3a75"
+    },
+    "special": "исследовательская, после просмотра (114): точка M22 известна до счёта; «смешивание ML-каналов, эконометрическая часть вклада не показала» (114), (120)",
+    "stage": "M22"
+   },
+   "5": {
+    "form": "½ ln F⁰ + ½ ln L (F⁰ = HAR-C + КЛ1, L = LightGBM T3S2.R2 + КЛ1)",
+    "frame": {
+     "base": {
+      "col": "lanc",
+      "label": "B0 = C7 ANC (цикл 7)"
+     },
+     "file": "data/regen/gl3v/T4/T4C8H5.F.full_h5.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "ref": {
+      "col": "lf0",
+      "label": "резерв HAR-C + КЛ1 (`T1-C3B-HARC-F`), справочно: не достижение гибрида (47)"
+     },
+     "target": "y"
+    },
+    "h": 5,
+    "id": "T4C8H5.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C8H5.F.full_h5.parquet": "f705a838f887b5279fdcee86fdc05360986367c87dbf7a121a16657a57d74a45",
+     "data/regen/gl3v/T4/T4C8H5.unit_h5_O.pkl": "8d2f125378ca315ba7e3a1703392e64d87e34f602c7c7c82484d8884da057834"
+    },
+    "special": "принята по R1 на dev (114); B0 h5 = C7 ANC, не HAR-C",
+    "stage": "P5½"
+   }
+  },
+  "n_registry": 38869,
+  "ni_fix_sha": "ac264bebefde53a54aea85e758d535f56b1135b91cfc1154249362034a0f7a61"
  }
 }

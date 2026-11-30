@@ -13,31 +13,34 @@ def final_row(src: Src, hyp: str, h: int) -> dict:
     return src.row(FINAL, starts={"Гипотеза": hyp}, **{"Горизонт": f"h{h}", "window": "full"})
 
 
-def reserve(src: Src, h: int) -> str | None:
-    """Имя резерва на h5/h22 из «Вывод» официальной строки H1; h1 — гибрид построен (None). Нет слова «резерв» — отказ (47)."""
-    if h in (1, 5):  # h5 с выпуска FIX R7 — C7 ANC, принят на dev ((109)); резерва как канала гибрида нет
-        return None
-    v = final_row(src, H1_OFF, h)["Вывод"]
-    m = re.search(r"резерв = ([^(;]+?) \(", v)
+CHAN = re.compile(r"^(T4C8H\d+\.F: \S+) = ")
+
+
+def chan(src: Src, h: int) -> str:
+    """Канал гибрида на горизонте h выпуска FIX R8 («T4C8H5.F: P5½») из столбца «hybrid» официальной строки H1; нет подписи — отказ."""
+    m = CHAN.match(final_row(src, H1_OFF, h)["hybrid"])
     if not m:
-        raise BuildError(f"{FINAL}: h{h}: в «Вывод» нет «резерв = …» — гибрид h5/h22 нельзя подписывать как гибрид (47)")
-    return m.group(1).strip()
+        raise BuildError(f"{FINAL}: h{h}: в столбце «hybrid» нет подписи канала «T4C8H<h>.F: <ступень> = …» — гибрид нельзя подписывать без канала (114)")
+    return m.group(1)
+
+
+def caveat(src: Src, h: int) -> str:
+    """Оговорка статуса канала (после «ключи FIX; »): «исследовательская, после просмотра (114): …» или «принята по R1 на dev (114); …»."""
+    parts = final_row(src, H1_OFF, h)["hybrid"].split("; ключи FIX; ")
+    if len(parts) != 2:
+        raise BuildError(f"{FINAL}: h{h}: в столбце «hybrid» нет оговорки статуса канала после «; ключи FIX; »")
+    return parts[1].strip().replace("; ", ", ")  # одной ячейкой: «;» делит подписи в `claims.mention_segments`
 
 
 def hyb(src: Src, h: int, name: str = "Гибрид") -> str:
-    """Подпись гибрида на горизонте h: h1 — гибрид; h5/h22 — «резерв = модель», не достижение (47)."""
-    r = reserve(src, h)
-    if h == 5:
-        return f"{name} h5 (C7 ANC, принят на dev; резерв HAR-C — справочно)"
-    return f"{name} h{h}" if r is None else f"{name} h{h} (резерв = {r}, не достижение гибрида)"
+    """Подпись гибрида на горизонте h: канал выпуска FIX R8 в скобках (резерва по (47) у выпуска R8 нет)."""
+    return f"{name} h{h} ({chan(src, h)})"
 
 
 def vshort(src: Src, row: dict, h: int) -> str:
-    """Короткий вывод строки: статус, резерв (если есть), отметка об отложенной проверке."""
+    """Короткий вывод строки: статус и отметка об отложенной проверке."""
     v = row["Вывод"]
     head = re.split(r"[:;]", v)[0].strip()
-    if "резерв" in v and h not in (1, 5):
-        head += f" (гибрид не построен, резерв = {reserve(src, h)})"
     if "отложенная проверка" in v:
         head += "; окончательное подтверждение — отложенная проверка Ж7"
     return head

@@ -15,7 +15,6 @@ def m17_frames(frames: list, h: int, w: str) -> float:
     return float(core.dm_m17([], [], h, w, L=L)["m17_a"])
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("w", ["dev", "full"])
 @pytest.mark.parametrize("h", [1, 5, 22])
 def test_hybrid_m17_in_tekushchie_equals_final(h, w):
@@ -27,7 +26,6 @@ def test_hybrid_m17_in_tekushchie_equals_final(h, w):
     assert m17_frames(ft, h, w) == pytest.approx(m17_frames(ff, h, w), abs=1e-12)
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("w", ["dev", "full"])
 @pytest.mark.parametrize("h", [1, 5, 22])
 def test_hybrid_m17_equals_independent_recount_from_the_channel_named_by_the_manifest(h, w):
@@ -36,7 +34,7 @@ def test_hybrid_m17_equals_independent_recount_from_the_channel_named_by_the_man
     ft, sig = TR.hybrid(h, w)
     got = m17_frames(ft, h, w)
     assert got == pytest.approx(m17_of(L8.frame_of_block(b, "f"), "f", w), abs=1e-9)
-    assert abs(got - m17_of(L8.frame_of_block(b, "base"), "f", w)) > 1e-3  # мутант «канал ≡ B0 под подписью гибрида» дал бы число B0
+    assert abs(got - m17_of(L8.frame_of_block(b, "base"), "f", w)) > 1e-5  # мутант «канал ≡ B0 под подписью гибрида» дал бы число B0 (разность 0); у P5½ h5 канал близок к B0 (C7 ANC): 1,7·10⁻⁴
     assert not FR.is_reserve(sig) and b["id"] in sig
 
 

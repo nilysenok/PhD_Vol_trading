@@ -2,6 +2,7 @@
 import ast
 import csv
 import importlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -94,10 +95,10 @@ def test_tekushchie_holm_m_and_status_rules():
     assert not any("резерв = HAR-C" in x["hybrid"] for x in r if x["family"] == "main")
     has22 = json.loads((OUT.parents[0] / "FIX/FIX_h22.json").read_text(encoding="utf-8")).get("hybrid")
     assert any("резерв = LightGBM" in x["hybrid"] for x in r) == (not has22)  # (67): резерв h22 = LightGBM, пока у h22 нет блока канала; с выпуском R8 канал есть, резерва нет
-    assert not any("HAR-J FINAL" in x["hybrid"] for x in r)  # отменённый резерв
+    assert not any(re.search(r"резерв\s*=\s*HAR-J FINAL", x["hybrid"]) for x in r)  # отменённый резерв; «HAR-J FINAL» в описании канала (LIN = C7 над HAR-J FINAL, R8) — не резерв
 
 
-@pytest.mark.parametrize("gen", ["ni_fix", "slozhnost", pytest.param("tekushchie", marks=L8.NEEDS_R8)])
+@pytest.mark.parametrize("gen", ["ni_fix", "slozhnost", "tekushchie"])
 def test_check_passes_and_does_not_write(gen):
     mod = importlib.import_module(f"models_v2.gl3v.stat.{gen}")
     before = (OUT / GENS[gen]).stat().st_mtime_ns
@@ -113,7 +114,6 @@ def test_check_catches_substituted_number(tmp_path, monkeypatch):
     assert ni_fix.main(["--check"]) == 1 and bad.read_text(encoding="utf-8").count("0.05055552886") == 1
 
 
-@L8.NEEDS_R8
 def test_tekushchie_check_independent_of_live_registry(monkeypatch):
     from models_v2.gl3v.common import reestr
     from models_v2.gl3v.stat import tekushchie

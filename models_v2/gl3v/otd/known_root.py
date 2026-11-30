@@ -37,10 +37,12 @@ def _fix(h: int) -> dict:
         vs.append(_v("HAR-J", "HJ-S", "simple", True, "KL1", 0.31 + h / 100, 0.41, 5, 0.21))
     if h == 1:
         vs.append(_v("XGBoost", "XG-REJ", "extra:простая не принята по (42)", False, "KL1", 0.34, 0.44, 8, 0.24))
-    d = {"commit": "c0ffee", "h": h, "release": 7, "versions": vs}
+    d = {"commit": "c0ffee", "h": h, "release": 8, "versions": vs}
     if h == 5:
         vs.append(_v("HAR-C", "HC-EX", "exact", True, "KL1", 0.6106, 0.7234, 20, 0.37))
-        d["hybrid"] = {"id": "HY5", "kl": "KL1", "numbers": {"m17_full": 0.6166, "m17_full_b0": 0.6106}}
+    # выпуск R8: блок hybrid на каждом h (id канала T4C8H<h>.F, ступень, M17 full F и B0); B0 h5 = C7 ANC
+    d["hybrid"] = {"id": f"T4C8H{h}.F", "stage": {1: "HH½", 5: "P5½", 22: "M22"}[h], "form": "x", "special": "y",
+                   "numbers": {"m17_full": {1: 0.3606, 5: 0.6168, 22: 0.9433}[h], "m17_full_b0": {1: 0.3689, 5: 0.6166, 22: 0.9280}[h]}}
     return d
 
 
@@ -56,7 +58,7 @@ def make(root: Path) -> None:
     nn = ("GJR-GARCH", "LSTM", "GRU")
     w("SVOD/TSELI.csv", _csv([{"модель": m, "h": h, "окно диссертации": "тест 2019" if m in nn else "full D1", "цель Ж-312": GOALS.get((m, h), "—")} for m in MODELS for h in HS]))
     w("SVOD/STATUSY.csv", _csv([{"модель": m, "h": h, "простая версия": "—"} for m in MODELS for h in HS]))
-    w("COVERAGE/STATUSY.csv", _csv([{"модель": m, "h": h, "статус": "резерв" if (m, h) == ("Гибрид", 22) else f"статус {m} {h}"} for m in MODELS for h in HS]))
+    w("COVERAGE/STATUSY.csv", _csv([{"модель": m, "h": h, "статус": f"статус {m} {h}"} for m in MODELS for h in HS]))
     w("TAB/TAB_CELLS.csv", _csv([{"таблица": "3.6" if m in nn else "3.7", "строка": "Гибридная" if m == "Гибрид" else m, "столбец": f"H={h}",
                                   "диссертация_печать": f"0,{i}{h}", "статус_воспроизведения": "не совпало" if (m, h) == ("LightGBM", 5) else "совпало"}
                                  for i, m in enumerate(MODELS) for h in HS]))
@@ -71,9 +73,9 @@ def make(root: Path) -> None:
                           _v("HAR-J", "OLD-RV2", "extra:прежняя простая (x)", False, "KL1", 0.32, 0.42, 4, 0.22)]
         w(f"FIX/arhiv/FIX_h{h}_5f5e6188.json", a)
     w("STAT/FINAL_ZH1.csv", _csv([{"family": "main", "window": win, "h": h, "hyp": hyp, "hybrid": hy, "base": f"HAR-J {h}", "delta_pct": 1.5, "p1": 0.02,
-                                  "p_holm": 0.2, "p_boot": 0.03, "p_boot_holm": 0.3, "status": "частично", "reserve": "да" if h == 22 else "нет"}
+                                  "p_holm": 0.2, "p_boot": 0.03, "p_boot_holm": 0.3, "status": "частично", "reserve": "нет"}
                                  for win in ("dev", "full") for h in HS for hyp in ("H1.4",)
-                                 for hy in ({1: "T4C4K.F: D1 над L", 5: "C7 ANC (ядро)", 22: "резерв = LightGBM (x)"}[h],)]))
+                                 for hy in ({1: "T4C8H1.F: HH½: D1 над B0", 5: "T4C8H5.F: P5½: ANC (ядро)", 22: "T4C8H22.F: M22: калибровка"}[h],)]))
     w("T4/C7/C7_FULL_STATS.csv", _csv([{"base": "H", "m17_F": f, "m17_base": b, "adv_pct": a, "n_better": 5, "n_worse": 12, "years_better": 5, "n_years": 9,
                                        "p_nw": 0.79, "p_boot": 0.7608, "h": h, "p_holm": 1.0}
                                       for h, f, b, a in ((1, 0.3689, 0.3737, 1.3), (5, 0.6166, 0.6106, -0.988), (22, 0.928, 0.9137, -1.5))]))
@@ -101,6 +103,11 @@ def _t4(w) -> None:
       "## h = 5\n\n**Итог.** принята ступень ANC (ворот нет); F М17 dev 0.3682 против B0 0.3708; Λ = КЛ0\n\n"
       "## h = 22\n\n**Итог.** ни одна ступень не принята; F ≡ B0, М17 dev 0.5265; Λ = КЛ0\n")
     w("T4/C7/C7_FULL.md", "# итог на full\n\nfull для непринятых ступеней не считался\n")
+    w("T4/C8/C8_R1.csv", _csv([{"h": h, "slot": "S1", "name": n, "base": "B0", "m17_base": 0.3, "m17_alt": 0.29, "pass": "True" if n == acc else "False"}
+                              for h, acc, names in ((1, "HH½", ("HH", "HH½")), (5, "P5½", ("ANC-L", "P5½")), (22, "M22", ("P22", "M22"))) for n in names]))
+    w("T4/C8/C8_DEV.md", "# цикл 8\n\n## h = 1\n\n**Итог.** **принят F = HH½** (R1 пройдена): М17 dev 0.2695 против B0 0.2725 (+1.10 %). Точная по (92) не менялась.\n\n"
+      "## h = 5\n\n**Итог.** **принят F = P5½**: М17 dev 0.3600 против B0 0.3682 (+2.2 %). Точная по (92) не менялась.\n\n"
+      "## h = 22\n\n**Итог.** **принят F = M22**: М17 dev 0.5100 против B0 0.5265 (+3.1 %). Точная по (92) не менялась.\n")
     w("T4/C7/C7_RFIT.csv", _csv([{"run": "ANC", "months": 60, "active": 47, "theta0_share": 0.25, "h": 5}, {"run": "LIN", "months": 60, "active": 47, "theta0_share": 0.05, "h": 1}]))
 
 
@@ -116,6 +123,7 @@ def _karta(w) -> None:
 
 
 def _t2(w) -> None:
+    w("T1/S5/decision.json", {"h1": {"steps": [{"id": "S5-X", "slopes": 3, "params": 5, "components": 1, "jump": True}]}})  # шаги S5 (версии R8 вне SLOZHNOST_V2)
     w("T1/S4/SPEC_MIN.md", "# SPEC\n\nHAR-RV (`OLD-RV`, `OLD-RV2`) — только «контроль».\n")
     rows = [(h, v, f, p) for h in (1, 5) for v, f, p in (("HJ-EX", 8, 25), ("HJ-S", 4, 5), ("OLD-RV", 3, 4), ("OLD-RV2", 3, 4))]
     rows.append(rows[0])  # дубль строки с теми же значениями (в реальном файле есть)

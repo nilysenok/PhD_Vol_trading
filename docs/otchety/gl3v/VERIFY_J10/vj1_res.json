@@ -1,0 +1,196 @@
+{
+ "cmp": [
+  {
+   "name": "J1a KL0 dev h22",
+   "n_mine": 21097,
+   "n_auth": 21097,
+   "n_both": 21097,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 1.7763568394002505e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "J1b KL0 dev h22",
+   "n_mine": 21097,
+   "n_auth": 21097,
+   "n_both": 21097,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 1.7763568394002505e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "B0 (FINAL h22 \u041a\u041b0) dev \u043f\u0440\u043e\u0442\u0438\u0432 T1-FULL-FINAL",
+   "n_mine": 21097,
+   "n_auth": 21097,
+   "n_both": 21097,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "\u0442\u043e\u0447\u043d\u0430\u044f h5 (FINAL h5 + \u041a\u041b1 \u0441\u0432\u043e\u0439) dev \u043f\u0440\u043e\u0442\u0438\u0432 KAL.HARJ.KL1",
+   "n_mine": 21386,
+   "n_auth": 21386,
+   "n_both": 21386,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "E1 KL0 dev h5",
+   "n_mine": 21386,
+   "n_auth": 21386,
+   "n_both": 21386,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "E1 KL1 dev h5",
+   "n_mine": 21386,
+   "n_auth": 21386,
+   "n_both": 21386,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "K1 KL0 dev h5",
+   "n_mine": 21386,
+   "n_auth": 21386,
+   "n_both": 21386,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 3.552713678800501e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "Cjfe KL0 dev h5 (S4)",
+   "n_mine": 21386,
+   "n_auth": 21386,
+   "n_both": 21386,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 3.552713678800501e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "J1a KL0 full h22",
+   "n_mine": 39492,
+   "n_auth": 39492,
+   "n_both": 39492,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 1.7763568394002505e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "J1b KL0 full h22",
+   "n_mine": 39492,
+   "n_auth": 39492,
+   "n_both": 39492,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 1.7763568394002505e-15,
+   "max_drv": 0.0
+  },
+  {
+   "name": "B0 (FINAL h22 \u041a\u041b0) full \u043f\u0440\u043e\u0442\u0438\u0432 T1-FULL-FINAL",
+   "n_mine": 39492,
+   "n_auth": 39492,
+   "n_both": 39492,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "\u0442\u043e\u0447\u043d\u0430\u044f h5 (FINAL h5 + \u041a\u041b1 \u0441\u0432\u043e\u0439) full \u043f\u0440\u043e\u0442\u0438\u0432 KAL.HARJ.KL1",
+   "n_mine": 39492,
+   "n_auth": 39492,
+   "n_both": 39492,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  },
+  {
+   "name": "E1 KL1 full h5",
+   "n_mine": 39492,
+   "n_auth": 39492,
+   "n_both": 39492,
+   "only_mine": 0,
+   "only_auth": 0,
+   "max_dlnF": 0.0,
+   "max_drv": 0.0
+  }
+ ],
+ "m17": {
+  "J1a KL0 dev h22": {
+   "m17": 0.5339923104529513,
+   "m17_base": 0.5363203303364547,
+   "n": 21097,
+   "loss_pct": -0.43407265244689297
+  },
+  "J1b KL0 dev h22": {
+   "m17": 0.5323168154520624,
+   "m17_base": 0.5363203303364547,
+   "n": 21097,
+   "loss_pct": -0.7464782999892394
+  },
+  "E1 KL1 dev h5": {
+   "m17": 0.373893658366388,
+   "m17_base": 0.3740384753608417,
+   "n": 21386,
+   "loss_pct": -0.03871713847459768
+  },
+  "E1 KL0 dev h5": {
+   "m17": 0.3951167550092361,
+   "m17_base": 0.3740384753608417,
+   "n": 21386,
+   "loss_pct": 5.635323913685553
+  },
+  "K1 KL0 dev h5": {
+   "m17": 0.37613314364472766,
+   "m17_base": 0.3740384753608417,
+   "n": 21386,
+   "loss_pct": 0.5600141220405641
+  },
+  "J1a KL0 full h22": {
+   "m17": 0.9072953460223852,
+   "m17_base": 0.9136860544485499,
+   "n": 39488,
+   "loss_pct": -0.6994424830115031
+  },
+  "J1b KL0 full h22": {
+   "m17": 0.89210651699233,
+   "m17_base": 0.9136860544485499,
+   "n": 39488,
+   "loss_pct": -2.361810969003364
+  },
+  "E1 KL1 full h5": {
+   "m17": 0.6333795534751306,
+   "m17_base": 0.6353523391869282,
+   "n": 39488,
+   "loss_pct": -0.31050262824595665
+  },
+  "E1 KL0 full h5": {
+   "m17": 0.7582637769186606,
+   "m17_base": 0.6353523391869282,
+   "n": 39488,
+   "loss_pct": 19.345397844765056
+  },
+  "K1 KL0 full h5": {
+   "m17": 0.6361991310979241,
+   "m17_base": 0.6353523391869282,
+   "n": 39488,
+   "loss_pct": 0.13327910495766204
+  }
+ }
+}

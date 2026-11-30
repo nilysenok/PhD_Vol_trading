@@ -29,7 +29,7 @@ def sha_of(path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-HYB_KEYS = ("id", "h", "stage", "form", "special", "kl", "frame", "series")  # описание канала гибрида, которое читает генератор (блок `hybrid` манифеста FIX)
+HYB_KEYS = S.HYB_KEYS  # описание канала гибрида, которое читает генератор (блок `hybrid` манифеста FIX): одно определение в `series`
 
 
 def take_inputs() -> dict:

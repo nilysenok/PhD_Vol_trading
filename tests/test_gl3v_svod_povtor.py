@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -83,7 +84,6 @@ def test_note_known_answers():
     assert povtor.note("LSTM", 5, True, 0.435, 0.435, None) == ""  # без источника числа строк — прежний вывод
 
 
-@L8.NEEDS_R8
 def test_real_svod_lstm_gru_not_reproduced_and_gjr_unchanged():
     r = doc_rows(real_doc())
     for m in ("LSTM", "GRU"):
@@ -94,7 +94,6 @@ def test_real_svod_lstm_gru_not_reproduced_and_gjr_unchanged():
     assert "0,821 не воспроизводится (1,629), причина не установлена" in r[("LightGBM", 5)]
 
 
-@L8.NEEDS_R8
 def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
     """Мутант: пометка не выводится — в строке LSTM остаётся «совпало с печатью»; проверка выше его бы не пропустила."""
     monkeypatch.setattr(povtor, "note", lambda *a, **k: "")
@@ -102,7 +101,6 @@ def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
     assert "(совпало с печатью)" in r[("LSTM", 1)] and NOT_REPRO not in r[("LSTM", 1)]
 
 
-@L8.NEEDS_R8
 def test_real_svod_hybrid_channel_from_manifest_block():
     """Гибрид в своде: число каждого горизонта — из блока `hybrid` манифеста (пересчёт из ряда), id блока назван, резерва нет; S гибрида не определена («—»)."""
     r = doc_rows(real_doc())
@@ -110,12 +108,11 @@ def test_real_svod_hybrid_channel_from_manifest_block():
     for h in (1, 5, 22):
         hb = L8.hybrid(h)
         assert f"{hb['numbers']['m17_full']:.4f}".replace(".", ",") in r[("Гибрид", h)], h  # число канала — из манифеста, не вписано
-        assert "резерв = " not in r[("Гибрид", h)] and "HAR-J FINAL" not in r[("Гибрид", h)], h
+        assert "резерв = " not in r[("Гибрид", h)] and not re.search(r"резерв\s*=\s*HAR-J FINAL", r[("Гибрид", h)]), h  # «HAR-J FINAL» в описании канала (LIN = C7 над HAR-J FINAL) — не резерв
         assert s_cell(t, "Гибрид", h) == "—", h
-    assert "резерв HAR-C — справочно" in r[("Гибрид", 5)]  # h5: справочный ряд frame.ref — резерв HAR-C, не канал
+    assert all(L8.hybrid(h)["id"] in r[("Гибрид", h)] for h in (1, 5, 22))  # канал назван id блока; справочный резерв HAR-C R8 в свод не выводит (канал вместо резерва)
 
 
-@L8.NEEDS_R8
 def test_s_table_known_answers_and_general_table_unchanged():
     t = real_doc()
     for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5)):  # S — по рекомендованным версиям действующего FIX (68), не вписано руками
@@ -144,15 +141,19 @@ def test_s_table_without_smap_gives_dash():
     assert len(rows) == len(lines) and all(r.rstrip().endswith("| — |") for r in rows)
 
 
-MD = """| series   |   m17_C |   m17_O |
-|:---------|--------:|--------:|
-| F        | 0.29977 | 0.34756 |
-| B0       | 0.3053  | nan     |
-"""
+BLOCK = {"id": "T4C8H9.F", "stage": "S", "form": "f", "special": "sp", "series": [], "frame": {},
+         "numbers": {"m17_dev": 0.30, "m17_dev_b0": 0.31, "m17_full": 0.29977, "n_rows_full": 1000}}
 
 
-def test_parse_md_known_answer_and_refusals():
-    assert hyb.parse_md(MD) == (0.29977, 0.34756)
-    assert hyb.parse_md(MD.replace("| F ", "| Z ")) is None
-    assert hyb.parse_md(MD.replace("m17_O", "m17_X")) is None
-    assert hyb.parse_md(MD.replace("0.34756", "abc")) is None
+def test_parse_block_known_answer_and_refusals():
+    """Р8: канал сводки — блок `hybrid` манифеста (прежний разбор таблицы `parse_md` из итога цикла удалён, Р7-W8); `hyb.parse` — известный ответ и отказы."""
+    p = []
+    h = hyb.parse(9, BLOCK, "FIX_h9.json", p)
+    assert p == [] and (h.id, h.m17, h.dev_f, h.dev_b0, h.keys) == ("T4C8H9.F", 0.29977, 0.30, 0.31, 1000)
+    for key in ("numbers", "frame", "id"):  # нет обязательного поля — отказ с причиной
+        p = []
+        assert hyb.parse(9, {k: v for k, v in BLOCK.items() if k != key}, "x.json", p) is None and key in p[0]
+    p = []
+    assert hyb.parse(9, {**BLOCK, "numbers": {**BLOCK["numbers"], "m17_full": "abc"}}, "x.json", p) is None and "m17_full" in p[0]
+    p = []
+    assert hyb.parse(9, None, "x.json", p) is None and p

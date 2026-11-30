@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import csv
 import hashlib
 import json
 import re
@@ -77,9 +78,49 @@ def role_problems(vs: list, prev_vs: list | None = None) -> list:
     return bad
 
 
-def decision_problems(vs: list, prev_vs: list) -> list:
+OT = ROOT / "docs/otchety/gl3v"
+REGISTRY = "VERIFY_STATUS_ITOG.csv"  # реестр вердиктов независимых проверок (пишет дирижёр; последняя строка объекта главнее)
+REG_REF = re.compile(rf"{re.escape(REGISTRY)}: (.+) — ")  # ссылка манифеста на строку реестра: «<объект> — <вердикт> (<время>)»
+
+
+def registry_latest(root: Path = OT) -> dict:
+    """{объект: вердикт в нижнем регистре, без «*»} — последняя строка каждого объекта реестра под `root` (своё чтение csv; код `fix_h_ver` не вызывается)."""
+    p = Path(root) / REGISTRY
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8", newline="") as f:
+        return {r["объект"]: " ".join(r["вердикт"].replace("*", "").lower().split()) for r in csv.DictReader(f)}
+
+
+def verdict_ok(word: str | None) -> bool:
+    """Вердикт проверяющего подтверждает ряд: «воспроизведено [с замечанием…]» или «подтверждена [с оговор…]»; «не …» и всё прочее — нет."""
+    return bool(word) and (word.startswith("воспроизведено") or word.startswith("подтверждена"))
+
+
+def id_in(text: str, sid: str) -> bool:
+    return re.search(r"(?<![\w.-])" + re.escape(sid) + r"(?![\w-])", text) is not None
+
+
+def backed_refs(refs: list, sid: str, root: Path = OT) -> bool:
+    """Статус «воспроизведено» / «с замечаниями» ряда `sid` подкреплён: (а) ссылка называет существующий `VERIFY*.md` под `root`, в котором есть id и слово «воспроизведено»,
+    либо (б) ссылки на реестр вердиктов: хотя бы одна, каждая называет объект с id ряда, и последняя строка реестра этого объекта — подтверждающий вердикт (`verdict_ok`)."""
+    for n in {m for r in refs for m in re.findall(r"VERIFY[\w.-]*\.md", r)}:
+        for f in Path(root).rglob(n):
+            t = f.read_text(encoding="utf-8")
+            if sid in t and "воспроизведено" in t:
+                return True
+    objs = [m.group(1) for r in refs for m in [REG_REF.match(r)] if m]
+    reg = registry_latest(root)
+    return bool(objs) and all(id_in(o, sid) and verdict_ok(reg.get(o)) for o in objs)
+
+
+def backed(v: dict, root: Path = OT) -> bool:
+    return backed_refs(v["verify"]["required"]["refs"], v["series_id"], root)
+
+
+def decision_problems(vs: list, prev_vs: list, root: Path = OT) -> list:
     """У каждой версии есть ссылка на решение или файл-источник; «воспроизведено» — только при ссылке на проверку, в которой это слово есть;
-    версия, которой нет в прежнем выпуске, не выдаётся за воспроизведённую."""
+    версия, которой нет в прежнем выпуске, вправе быть «воспроизведено» / «с замечаниями» только при существующей проверке с её id (отчёт `VERIFY*.md` или строка реестра вердиктов)."""
     old = {key(v) for v in prev_vs}
     bad = []
     for v in vs:
@@ -88,8 +129,8 @@ def decision_problems(vs: list, prev_vs: list) -> list:
         bad += [] if d and REF_DECISION.search(d) else [f"{t}: нет ссылки на решение или источник"]
         if st["status"] == "воспроизведено" and not any("воспроизведено" in r for r in st["refs"]):
             bad.append(f"{t}: «воспроизведено» без ссылки на проверку")
-        if key(v) not in old and st["status"] == "воспроизведено":
-            bad.append(f"{t}: новая версия выпуска выдана за воспроизведённую")
+        if key(v) not in old and st["status"] in ("воспроизведено", "с замечаниями") and not backed(v, root):
+            bad.append(f"{t}: новая версия выпуска выдана за воспроизведённую без отчёта проверки")
     return bad
 
 
@@ -114,7 +155,10 @@ def moved_out_problems(prev_vs: list, vs: list) -> list:
     now = {key(v): v for v in vs}
     bad = []
     for o in prev_vs:
-        n = now[key(o)]
+        n = now.get(key(o))
+        if n is None:  # строка прежнего выпуска исчезла: проблема, а не KeyError
+            bad.append(f"{o['series_id']}: строка исчезла")
+            continue
         if o["r4"]["roles"] and not n["r4"]["roles"] and not (n["role"].startswith("extra:") and not n["recommended"]):
             bad.append(f"{o['series_id']}: роль снята, строка не помечена extra")
     return bad

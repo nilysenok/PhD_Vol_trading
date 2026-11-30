@@ -7,6 +7,7 @@ from pathlib import Path
 
 LATE_H = re.compile(r"\bh\s?(5|22)\b|H = (5|22)")
 BARE_H1 = re.compile(r"H1(?![.\d])")
+H1_QUALIFIERS = ("не подтвержд", "недостаточно", "частично", "по принятому критерию", "по горизонтам")  # статус H1 берётся из таблицы FINAL_ZH5 (выпуск R8: h1, h5 — по принятому критерию)
 ACHIEVE = re.compile(r"(?<!не )(достиг|превзош|превосход)")
 OTHER_H = re.compile(r"\bH[2-5]\b")
 NUM_LITERAL = re.compile(r"\d[.,]\d{2,}|\d\s?%")
@@ -44,16 +45,16 @@ def check_text(text: str) -> list[str]:
     bad = []
     for i, ln in enumerate(strip_original(text).splitlines(), 1):
         low = ln.lower()
-        if BARE_H1.search(ln) and "подтвержд" in low and "не подтвержд" not in low and "недостаточно" not in low:
-            bad.append(f"{i}: H1 подана как подтверждённая (66): {ln[:90]}")
+        if BARE_H1.search(ln) and "подтвержд" in low and not any(q in low for q in H1_QUALIFIERS):
+            bad.append(f"{i}: H1 подана как подтверждённая без статуса по горизонтам или оговорки (66): {ln[:90]}")
         if "гибрид" in low and LATE_H.search(ln):
-            for seg in mention_segments(ln):  # каждое упоминание горизонта — со своей подписью, а не одна на строку (R7, дефект 2: VERIFY_R7)
-                sl = seg.lower()
-                has22 = re.search(r"\bh\s?22\b|H = 22", seg)  # h5 с выпуска FIX R7: гибрид — C7 ANC (109); подпись «C7 ANC» вместо «резерв»
-                if "резерв" not in sl and not (not has22 and "c7 anc" in sl):
-                    bad.append(f"{i}: гибрид {'h22' if has22 else 'h5'} без слова «резерв» в своей подписи (47): {seg.strip()[:90]}")
+            for seg in mention_segments(ln):  # каждое упоминание горизонта — со своей подписью канала, а не одна на строку (R7, дефект 2: VERIFY_R7)
+                for m in LATE_H.finditer(seg):
+                    h = m.group(1) or m.group(2)
+                    if f"T4C8H{h}.F" not in seg:  # выпуск FIX R8, (114): гибрид h5/h22 подписан каналом блока `hybrid` манифеста; резерва по (47) нет
+                        bad.append(f"{i}: гибрид h{h} без подписи канала T4C8H{h}.F в своём упоминании (114): {seg.strip()[:90]}")
             if ACHIEVE.search(low):
-                bad.append(f"{i}: резерв подан как достижение гибрида (47): {ln[:90]}")
+                bad.append(f"{i}: достижение гибрида заявлено в строке с горизонтом h5/h22 (достижение — только по таблице статуса): {ln[:90]}")
         if re.search(r"заверш[её]н", low) and "не объявл" not in low and "не заверш" not in low:
             bad.append(f"{i}: объявлено завершение проекта: {ln[:90]}")
         if OTHER_H.search(ln) and "подтвержд" in low and "не " not in low and "требу" not in low:

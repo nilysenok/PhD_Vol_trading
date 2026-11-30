@@ -6,6 +6,7 @@ import re
 
 from .render import Section
 from .src import DASH, P, OtdError, Src, fmt, fp, need, num
+from .t1 import roles
 
 T4 = P + "T4/"
 # цикл -> файлы правила R1 (по одному на группу горизонтов); C2 разложен по горизонтам
@@ -13,6 +14,7 @@ CYCLES = {1: ["C1/C1_R1.csv"], 2: ["C2/C2H1_R1.csv", "C2/C2_R1.csv", "C2/C2H22_R
           4: ["C4/C4_R1.csv"], 5: ["C5/C5_R1.csv"], 6: ["C6/C6_R1.csv"]}
 C7_R1, C7_DEV, C7_FULL = T4 + "C7/C7_R1.csv", T4 + "C7/C7_DEV.md", T4 + "C7/C7_FULL.md"
 C7_STATS, C7_RFIT = T4 + "C7/C7_FULL_STATS.csv", T4 + "C7/C7_RFIT.csv"
+C8_R1, C8_DEV = T4 + "C8/C8_R1.csv", T4 + "C8/C8_DEV.md"
 F_FIX5 = P + "FIX/FIX_h5.json"
 COLS_A = ["Цикл", "h", "Шкала", "Метрика dev", "Строк правила R1", "Что проверялось", "Что принято", "Принято ступеней",
           "F dev до", "F dev после", "Примечание", "Источник"]
@@ -64,6 +66,22 @@ def c7_outcome(src: Src, h: int) -> dict:
             "text": t.replace("**Итог.**", "").split("; Λ")[0].strip()}
 
 
+def c8_outcome(src: Src, h: int) -> dict:
+    """Итог цикла 8 по h из `C8_DEV.md` («**Итог.**» раздела h): принятая ступень F, М17 dev F и B0, текст (до «Точная по (92)»)."""
+    lines = src.lines(C8_DEV)
+    i = next((k for k, ln in enumerate(lines) if re.match(rf"## h = {h}\b", ln)), None)
+    j = next((k for k in range((i or 0) + 1, len(lines)) if lines[k].startswith("**Итог.**")), None) if i is not None else None
+    if j is None:
+        raise OtdError(f"C8_DEV.md: нет «Итог» раздела h = {h}")
+    t = lines[j]
+    acc = re.search(r"принят F = ([^\s*]+)\*\*", t)
+    v = re.search(r"М17 dev ([0-9.]+) против B0 ([0-9.]+)", t)
+    if not v:
+        raise OtdError(f"C8_DEV.md h={h}: в итоге нет «М17 dev … против B0 …»")
+    return {"acc": acc.group(1) if acc else None, "F": fmt(v.group(1)), "B0": fmt(v.group(2)), "line": j + 1,
+            "text": t.replace("**Итог.**", "").split(" Точная по")[0].strip()}
+
+
 def cycles(src: Src) -> Section:
     rows = []
     for n in range(1, 7):
@@ -77,10 +95,20 @@ def cycles(src: Src) -> Section:
         note = f"R1 против F⁰ прошли: {pas or 'никто'}. " + o["text"]
         rows.append(["C7", str(h), "О", "М17", str(len(g)), ", ".join(r["name"] + ("" if r["role"] == "step" else f" ({r['role']})") for r in g),
                      o["acc"] or "ничего", "1" if o["acc"] else "0", o["B0"], o["F"], note, f"{C7_R1}; {C7_DEV}:{o['line']}"])
-    return Section("(а) Прогресс циклов гибрида C1–C7 по горизонтам",
+    r8 = src.csv(C8_R1)
+    for h in (1, 5, 22):
+        o = c8_outcome(src, h)
+        g = [r for r in r8 if r["h"] == str(h)]
+        if not g:
+            raise OtdError(f"C8_R1.csv: нет строк h = {h}")
+        pas = ", ".join(r["name"] for r in g if r["pass"] == "True")
+        rows.append(["C8", str(h), "О", "М17", str(len(g)), ", ".join(r["name"] for r in g), o["acc"] or "ничего", "1" if o["acc"] else "0", o["B0"], o["F"],
+                     f"R1 (а)–(е) против B0 прошли: {pas or 'никто'}. " + o["text"], f"{C8_R1}; {C8_DEV}:{o['line']}"])
+    return Section("(а) Прогресс циклов гибрида C1–C8 по горизонтам",
                    COLS_A, rows, key=3, tag="(а) циклы",
                    note="F dev до — М17 (в цикле 1 — D1) базы первой строки правила R1 группы; после — результат последней принятой ступени. "
-                        "Шкалы С и О не сопоставимы: сравнивать только внутри строки. Цикл 7: «до» — B0 (ворота замены), «после» — F по итогу `C7_DEV.md`.")
+                        "Шкалы С и О не сопоставимы: сравнивать только внутри строки. Цикл 7: «до» — B0 (ворота замены), «после» — F по итогу `C7_DEV.md`; "
+                        "цикл 8 (выпуск FIX R8): «до» — B0, «после» — принятый F по итогу `C8_DEV.md`, «Что принято» — F цикла 8.")
 
 
 COLS_B = ["Ступень", "h", "Статус на dev", "М17 dev ступени", "М17 dev базы R1 (F⁰)", "М17 dev B0 (ворота замены)", "Δ dev к F⁰, % (плюс — лучше)",
@@ -103,9 +131,10 @@ def anc_lin(src: Src) -> Section:
             if h != 5:
                 raise OtdError("C7: полный расчёт принятой ступени задан только для h = 5 (ANC)")
             hy, st = fx["hybrid"]["numbers"], need(fs, "C7_FULL_STATS", h=h, base="H")
-            if abs(num(st["m17_base"]) - hy["m17_full_b0"]) > 1e-9 or abs(num(st["m17_F"]) - hy["m17_full"]) > 1e-9:
-                raise OtdError("C7_FULL_STATS (база H) не совпала с B0 и итогом гибрида в FIX h5")
-            full = [fmt(hy["m17_full"]), fmt(hy["m17_full_b0"]), fmt(st["adv_pct"], 3), fp(st["p_nw"]), fp(st["p_boot"]), fp(st["p_holm"]),
+            hc = roles(fx, "HAR-C", 5)["rec"]  # выпуск R8: B0 h5 гибрида = C7 ANC (итог цикла 7), резерв HAR-C — версия манифеста
+            if abs(num(st["m17_base"]) - hc["m17_full_cal"]) > 6e-5 or abs(num(st["m17_F"]) - hy["m17_full_b0"]) > 1e-9:
+                raise OtdError("C7_FULL_STATS (база H) не совпала с HAR-C манифеста FIX h5 или ANC — с B0 гибрида FIX h5 (выпуск R8)")
+            full = [fmt(st["m17_F"]), fmt(st["m17_base"]), fmt(st["adv_pct"], 3), fp(st["p_nw"]), fp(st["p_boot"]), fp(st["p_holm"]),
                     f"{st['years_better']} из {st['n_years']}", f"{st['n_better']} (хуже: {st['n_worse']})"]
         else:
             if "full для непринятых ступеней не считался" not in full_txt:

@@ -4,6 +4,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..common import evalq, m17
+from ..common import fix_h_hyb as HB
 from . import load, metr, snap as S, spec
 
 HYB = "Гибрид"
@@ -13,19 +14,9 @@ def version_of(snap: dict, model: str, h: int) -> dict:
     """Описание ряда клетки (модель, h): {'files', 'series_id', 'kl', 'label'} или {'wait': причина}. Версия одна — рекомендованная по снимку."""
     if model in spec.M7_FILES:
         return {"files": snap["m7"][f"{model}|{h}"], "series_id": f"M7-{model}", "kl": "KL0", "label": "M7, КЛ0 (full)"}
-    if model == HYB:
-        if h == 1:
-            hy = snap["hyb_h1"]
-            if hy["status"] != "готов":
-                return {"wait": f"ждёт Р4-T4C4a: {hy['why']}"}
-            return {"files": hy["files"], "series_id": "T4 D1 на ключах FIX", "kl": "—", "label": "D1 (цикл 2) на ключах FIX_h1"}
-        if h == 5:  # выпуск FIX R7, (109): гибрид h5 = C7 ANC, резерв HAR-C — справочно (47)
-            hy = snap["hyb_h5"]
-            return {"files": hy["files"], "series_id": hy["id"], "kl": hy["kl"], "label": "C7 ANC (ядро HAR-C+якорь ML), на dev (109)"}
-        r = S.hybrid_reserve(snap, h)
-        if r is None:
-            return {"wait": "нет базового канала в снимке FIX"}
-        return {"files": r["files"], "series_id": r["series_id"], "kl": r["kl"], "label": f"резерв = {r['model']} {r['series_id']} ({r['kl']}), (47)"}
+    if model == HYB:  # выпуск FIX R8, (114): канал гибрида — блок `hybrid` манифеста (файл и столбцы `frame`), принятая ступень на dev; резерва (47) нет
+        hy = snap[f"hyb_h{h}"]
+        return {"files": hy["files"], "frame": hy["frame"], "series_id": hy["id"], "kl": hy["kl"], "label": f"{hy['stage']}: {hy['label']}"}
     v = S.pick(snap, model, h)
     if v is None:
         return {"wait": "в снимке FIX нет рекомендованной версии"}
@@ -34,6 +25,8 @@ def version_of(snap: dict, model: str, h: int) -> dict:
 
 def frames_of(x: dict) -> list:
     """Кадры ряда клетки: сохранённые файлы или (US.*) калибровка КЛ по закрытым парам из `us.sel` без обучения."""
+    if x.get("frame"):  # канал гибрида: файл и столбцы — из блока `hybrid` манифеста (f = exp ln F)
+        return [HB.frame({"frame": x["frame"]}, "f", spec.LAST)]
     if x.get("s2"):  # версии S2 (Р5-FIXV): тот же путь, что в STAT, окно full
         from ..stat import series as SS  # noqa: PLC0415
         return SS.version_frames(x["s2"], "full")
@@ -59,12 +52,9 @@ def per_h(snap: dict, h: int) -> dict:
         qs[m] = [metr.m17_of(keys, evalq.qlike(rv, A[:, s])) for s in range(A.shape[1])]
     owns = {m: _own(fr) for m, fr in frames.items()}
     own = {m: metr.m17_of(k, ls) for m, (k, ls) in owns.items()}
-    if h == 5 and "Гибрид" in own and round(own["Гибрид"], 4) != round(snap["hyb_h5"]["m17_full"], 4):  # R7: гибрид h5 — на своих ключах совпасть с манифестом FIX
-        raise SystemExit(f"гибрид h=5: М17 ряда {own['Гибрид']:.4f} ≠ {snap['hyb_h5']['m17_full']:.4f} в FIX_h5.json")
-    if h == 22:  # резерв гибрида: М17 на своих ключах обязан совпасть с числом итога цикла 4 (C4_FULL.md)
-        want = snap["hyb_res"][str(h)]["m17"]
-        if "Гибрид" in own and round(own["Гибрид"], 4) != round(want, 4):
-            raise SystemExit(f"резерв гибрида h={h}: М17 ряда {own['Гибрид']:.4f} ≠ {want} в C4_FULL.md")
+    want = snap[f"hyb_h{h}"]["m17_full"]  # R8: М17 ряда гибрида на своих ключах обязан совпасть с числом блока `hybrid` манифеста FIX
+    if "Гибрид" in own and round(own["Гибрид"], 4) != round(want, 4):
+        raise SystemExit(f"гибрид h={h}: М17 ряда {own['Гибрид']:.4f} ≠ {want:.4f} в FIX_h{h}.json")
     own_by_year = {m: m17.m17_by_year(k.assign(a=ls), ["a"], spec.YEARS)[0]["a"] for m, (k, ls) in owns.items()}
     main4 = {m: fr for m, fr in frames.items() if m in ("HAR-J", "XGBoost", "LightGBM", HYB)}  # чувствительность к набору: без M7-рядов
     k4, F4 = metr.align(main4)

@@ -1,0 +1,2 @@
+n_rows,n_tickers,last_date,max_rel_identity,n_rv_le0,n_nan,n_rsv_neg_zero,rkurt_min,rkurt_max,n_panel_changed,nest_B0_vs_engine,nest_RS1,nest_Q1,nest_RSQ
+32426,17,2021-12-30,2.41517221572191e-16,0,0,1,0.014304634048363947,0.9990596813516284,0,0.0,0.0,0.0,0.0

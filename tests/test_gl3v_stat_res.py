@@ -40,7 +40,6 @@ def channel_problems(fr, sig: str, b: dict) -> list:
     return bad
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("h", (1, 5, 22))
 def test_channel_is_manifest_block(h):
     """Где в манифесте есть блок `hybrid` (R7: h5; R8: все h), канал гибрида в `final` и `tekushchie` — его ряд, не резерв; мутанты: резерв B0 в кадре, подпись «резерв»."""
@@ -57,7 +56,6 @@ def test_channel_is_manifest_block(h):
     assert any("подпись" in x for x in channel_problems(fr, "резерв = HAR-C (ступени не приняты)", b)), "подпись «резерв» не поймана"
 
 
-@L8.NEEDS_R8
 @pytest.mark.parametrize("h", (1, 5, 22))
 def test_h22_channel_read_through_manifest_frame_and_window_cut(h):
     """Гибрид выпуска R8 читается по `frame` блока для окон full и dev: full — годы 2017–2025, dev — не позже 2021 по t⁺ (число строк dev < full); ряд один (блок), файлов версий самостоятельных моделей нет."""
@@ -84,7 +82,6 @@ def test_h5_harc_is_reference_row_in_release_r7():
         assert float(rows[w]["delta_pct"]) == pytest.approx((b - a) / b * 100, abs=1e-7)
 
 
-@L8.NEEDS_R8
 def test_mutation_reserve_label_for_channel_is_caught():
     """Мутант «канал h подписан резервом» (прежний резерв h22 = LightGBM): `channel_problems` ловит подпись, ряд при этом честный."""
     b = L8.hybrid(22)

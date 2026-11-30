@@ -43,7 +43,8 @@ def test_index_lists_all_slides_and_dependency_note(rendered):
     idx = rendered["PRES_INDEX.md"]
     for n, _ in build.SLIDES:
         assert f"SLAJD_{n}.md" in idx
-    assert "требует обновления главы 4" in idx and "(66)" in idx and "(47)" in idx
+    assert "требует обновления главы 4" in idx and "FIX R8" in idx and "(114)" in idx  # R8: резерва по (47) нет, каналы — блок `hybrid` манифеста
+    assert all(f"T4C8H{h}.F" in idx for h in (1, 5, 22)) and "FINAL_ZH5.csv" in idx and "резерв" not in idx
 
 
 def test_written_files_exist_on_disk():

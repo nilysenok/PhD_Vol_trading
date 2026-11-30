@@ -3,6 +3,7 @@ import ast
 import csv
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.stat import final_hyp as FH, final_stat as FS
@@ -66,7 +67,11 @@ def test_real_zh5_statuses_only_from_five_and_all_hypotheses_present():
         got = [r["Горизонт"] for r in rows if r["Гипотеза"].startswith(hyp)]
         assert got == ["h1", "h5", "h22"], hyp
     reserve = [r for r in rows if r["Горизонт"] in ("h5", "h22") and r["family"] in ("main", "extended") and r["hybrid"].startswith("резерв")]
-    assert reserve and all(r["Вывод"].startswith(FS.NO_DATA) for r in reserve)  # резерв ⇒ «недостаточно данных»
+    no_block = {f"h{h}" for h in (5, 22) if not L8.hybrid(h)}  # резерв там, где в манифесте нет блока канала (R7: h22; R8: каналы на всех h, резерва нет)
+    assert {r["Горизонт"] for r in reserve} == no_block and all(r["Вывод"].startswith(FS.NO_DATA) for r in reserve)  # резерв ⇒ «недостаточно данных»
+    ids = {f"h{h}": L8.hybrid(h)["id"] for h in (1, 5, 22) if L8.hybrid(h)}
+    got_ids = [r for r in rows if r["family"] in ("main", "extended") and r["Горизонт"] in ids]
+    assert got_ids and all(r["hybrid"].startswith(ids[r["Горизонт"]]) for r in got_ids)  # канал в строке — id блока манифеста своего горизонта
 
 
 def typed_numbers(src: str, values: set) -> list:

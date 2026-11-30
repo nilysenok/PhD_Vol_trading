@@ -36,8 +36,12 @@ def pick(h: int) -> list:
     out = []
     for v in d["versions"]:
         if "exact" in v["r4"]["roles"] and v["model"] in ORDER:
-            out.append({"name": v["model"], "series_id": v["series_id"], "kl": v["kl"], "h": h, "series": [FULL_OF.get(p, p) for p in v["series"]],
-                        "fix_m17_dev": v["numbers"]["m17_dev"], "fix_m17_full": v["numbers"]["m17_full"]})
+            c = {"name": v["model"], "series_id": v["series_id"], "kl": v["kl"], "h": h, "series": [FULL_OF.get(p, p) for p in v["series"]],
+                 "fix_m17_dev": v["numbers"]["m17_dev"], "fix_m17_full": v["numbers"]["m17_full"]}
+            if v.get("files_by_window"):  # выпуск R8: файлы по окнам явно (dev + добавка 2022–2025) — окно full берётся из манифеста, а не из списка `series`
+                c["files_by_window"] = {"full": v["files_by_window"]["full"]}
+                c["series"] = sorted({p for grp in c["files_by_window"]["full"] for p in grp})
+            out.append(c)
     for nn in NN:
         out.append({"name": nn, "series_id": f"KAL.{nn}.KL1", "kl": "KL1", "h": h, "fix_m17_dev": None, "fix_m17_full": None,
                     "series": [f"data/regen/gl3v/KAL/KAL.{nn}.KL1.full.h{h}.parquet"]})
@@ -75,7 +79,10 @@ def comp_frames(c: dict) -> list:
     """Кадры (date, ticker, rv, f) по зёрнам компонента из снимка (КЛ — как в манифесте FIX)."""
     if c["name"] == "Гибрид":
         return _hyb(c)
-    return ss.version_frames({"h": c["h"], "kl": c["kl"], "series": c["series"], "series_id": c["series_id"]}, "full")
+    v = {"h": c["h"], "kl": c["kl"], "series": c["series"], "series_id": c["series_id"]}
+    if c.get("files_by_window"):
+        v["files_by_window"] = c["files_by_window"]
+    return ss.version_frames(v, "full")
 
 
 def one(frames: list, name: str) -> pd.DataFrame:

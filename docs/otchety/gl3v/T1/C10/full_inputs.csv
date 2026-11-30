@@ -1,0 +1,2 @@
+n_rows,n_tickers,last_date,max_rel_identity,n_rv_le0,n_nan,n_rsv_neg_zero,rkurt_min,rkurt_max,n_panel_changed,n_rv_subst
+50906,17,2026-02-03,2.41517221572191e-16,4,0,5,0.0,0.9999123223726403,0,4

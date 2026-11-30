@@ -45,7 +45,7 @@ BASE_ORDER = ["HAR-J", "XGBoost", "LightGBM"]
 
 def hyb_line(meta: dict) -> str:
     """Каналы гибрида по h: id, ступень, файл, sha (из блока `hybrid` манифеста через снимок)."""
-    return "; ".join(f"h{h}: {b['id']} ({b['stage']}, `{b['file'].rsplit('/', 1)[-1]}`, sha {b['sha']})" for h, b in meta["hybrid"].items())
+    return "; ".join(f"h{h}: {b['id']} ({b['stage']}, `{b['file'].rsplit('/', 1)[-1]}`, sha {b['sha']})" for h, b in sorted(meta["hybrid"].items(), key=lambda kv: int(kv[0])))  # порядок по h: снимок JSON сортирует ключи как строки ("1", "22", "5")
 
 
 def render(rows: list, zh5: list, h18rows: list, hist: list, meta: dict) -> str:

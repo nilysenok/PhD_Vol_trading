@@ -50,6 +50,7 @@ def read_frames(path: Path) -> list:
 
 _SNAP: dict | None = None  # снимок входов FIX активного генератора (класс № 178): `fix_versions` читает его, а не живой манифест
 SNAP_KEYS = ("h", "model", "role", "series_id", "kl", "recommended", "n_inputs", "series", "files_by_window")
+HYB_KEYS = ("id", "h", "stage", "form", "special", "kl", "frame", "series")  # описание канала гибрида (блок `hybrid` манифеста R8), которое читают генераторы
 
 
 def _live(h: int) -> dict:
@@ -57,7 +58,7 @@ def _live(h: int) -> dict:
 
 
 def take_snapshot() -> dict:
-    """Снимок входов из живых манифестов: sha файла манифеста, коммит заморозки и поля версий, которые читают генераторы STAT (М17 dev — в `numbers`)."""
+    """Снимок входов из живых манифестов: sha файла манифеста, коммит заморозки, поля версий, которые читают генераторы STAT (М17 dev — в `numbers`), и описание канала гибрида (`hybrid`, выпуск R8): закрытый отчёт читает канал по снимку, не по живому манифесту (класс № 178)."""
     import hashlib  # noqa: PLC0415
 
     out = {}
@@ -66,6 +67,8 @@ def take_snapshot() -> dict:
         d = _live(h)
         out[str(h)] = {"manifest_sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "commit": d["commit"],
                        "versions": [{k: v[k] for k in SNAP_KEYS if k in v} | {"numbers": {"m17_dev": v["numbers"].get("m17_dev")}} for v in d["versions"]]}
+        if d.get("hybrid", {}).get("frame"):
+            out[str(h)]["hybrid"] = {k: d["hybrid"][k] for k in HYB_KEYS}
     return out
 
 
@@ -108,7 +111,11 @@ def _kl_files(v: dict, window: str) -> list:
 def version_files(v: dict, window: str) -> list:
     """Файлы ряда версии для окна: калиброванная (КЛ ≠ КЛ0) — файл с КЛ, если он есть; иначе (и КЛ0) — исходные файлы зёрен."""
     kl = _kl_files(v, window) if v["kl"] != "KL0" else []
-    return kl or [ROOT / p for p in v["series"] if "/KAL/" not in p]
+    own = [ROOT / p for p in v["series"] if "/KAL/" not in p]
+    tagged = [p for p in own if f".{window}." in p.name]
+    if v["kl"] == "KL0" and tagged and any(".dev." in p.name or ".full." in p.name for p in own if p not in tagged):
+        own = tagged  # R8: файлы окон названы в имени (`T1s5.Z.K1E1.KL0.dev.h1`, `….full.h1`) — окно full читает только full-файл, не склейку с dev
+    return kl or own
 
 
 def calibrate_raw(frames: list, h: int, kl: str) -> list:

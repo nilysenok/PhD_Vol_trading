@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from .s_text import OWNER, TO_CH4
-from .slide import H1_OFF, Slide, final_row, hyb, reserve, vshort
+from .slide import H1_OFF, Slide, chan, final_row, hyb, vshort
 from .src import FINAL, Src, cm, fig, q2, q3, q4, tab
 
 MODELS = ("HAR-J", "XGBoost", "LightGBM", "Гибрид", "GJR-GARCH", "LSTM", "GRU")
@@ -27,8 +27,8 @@ def _panel_2019(S: Slide, src: Src) -> None:
     head = ["модель"] + [f"{a} h{h}" for h in HS for a in ("было", "итог")]
     S.table("График: семь моделей, QLIKE, тест 2019 (М17, 17 бумаг; не вне выборки отбора, (58))", head, rows,
             "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`")
-    st = src.row(fig("3.6"), ряд="Гибрид", x="1")["статус"]
-    S.notes.append(f"Гибрид на тесте 2019: {st}. На h5 гибрид — C7 ANC, принят на dev (на тесте 2019 не считался; резерв HAR-C — справочно); на h22 подписывается как резерв ({reserve(src, 22)}), не как достижение гибрида (47).")
+    st = "; ".join(f"{hyb(src, h)}: {src.row(fig('3.6'), ряд='Гибрид', x=str(h))['статус']}" for h in HS)
+    S.notes.append(f"Гибрид на тесте 2019 (ряд T2019, строка таблицы 3.5; каналы FIX R8 на этом тесте не пересчитывались): {st}.")
 
 
 def _gjr_vs_harj(S: Slide, src: Src) -> list[str]:
@@ -54,7 +54,7 @@ def _panel_roll(S: Slide, src: Src) -> str:
             r = src.row(tab("3.6"), строка=m, столбец=f"H = {h}")
             n = r["n"]
             lab = hyb(src, h) if m == "Гибрид" else f"HAR-J h{h}"
-            rows.append([lab, cm(r["оригинал"]), q4(r["воспроизведённый"]), q4(r["итоговый"]), r["n"], expl(r)])
+            rows.append([lab, cm(r["оригинал"]), q4(r["воспроизведённый"]), q4(r["итоговый"]), r["n"], f"{chan(src, h)} — {expl(r).replace('; ', ', ')}" if m == "Гибрид" else expl(r)])  # гибрид: одной ячейкой с каналом, «;» делит подписи в `claims.mention_segments`
     S.table("Таблица: HAR-J и гибрид, скользящая валидация (М17 full)", ["модель, h", "было", "воспроизведено", "итог", "n ключей", "пояснение источника"], rows,
             "`TAB/TAB_ITOG_3.6.csv`, столбцы «оригинал», «воспроизведённый», «итоговый», «n», «объяснение»")
     return n
@@ -66,7 +66,7 @@ def _dm_rows(src: Src) -> tuple[list[list[str]], dict]:
         old = src.row(tab("3.7"), starts={"столбец": "t (оригинал"}, строка=f"h={h}")
         p_old = re.search(r"p = (<[\d,]+)", old["столбец"]).group(1)
         r = final_row(src, H1_OFF, h)
-        dm = cm(r["DM"]) if r["DM"] != "—" else "не определён (резерв совпадает с эталоном)"
+        dm = cm(r["DM"]) if r["DM"] != "—" else "не определён"
         rows.append([hyb(src, h, "Гибрид против HAR-J"), cm(old["оригинал"]), p_old, q2(old["воспроизведённый"]), dm, cm(r["p"]), cm(r["p скорр."]), cm(r["Δ, %"]),
                      vshort(src, r, h)])
         keep[h] = (dm, cm(r["p"]), cm(r["p скорр."]), q2(old["воспроизведённый"]), vshort(src, r, h))
@@ -88,9 +88,8 @@ def slide7(src: Src) -> Slide:
     S.prop += [
         "График: семь моделей на трёх горизонтах — `FIG/FIG_ITOG_3.6.png`; период — тест 2019, подписывается отдельно от таблицы скользящей валидации (58).",
         f"Таблица HAR-J и гибрида — М17 full (скользящая валидация, n = {n} общих ключей семи рядов); DM — на ключах FIX, наборы разные: числа таблицы и DM не смешивать.",
-        f"DM гибрида против HAR-J: h1 — t {k[1][0]}, p {k[1][1]}, p Холма {k[1][2]}; h5 — C7 ANC, принят на dev (резерв HAR-C — справочно): t {k[5][0]}, p {k[5][1]}, "
-        f"p Холма {k[5][2]}; h22 — резерв = {reserve(src, 22)}: t {k[22][0]}, p Холма {k[22][2]}.",
-        f"Вывод по H1: {overall}; h1 — {k[1][4]}; h5 — {k[5][4]}; h22 — {k[22][4]}.",
+        "DM гибрида против HAR-J: " + ". ".join(f"{hyb(src, h)} — t {k[h][0]}, p {k[h][1]}, p Холма {k[h][2]}" for h in HS) + ".",
+        f"Вывод по H1: {overall}; " + "; ".join(f"h{h} — {k[h][4]}" for h in HS) + ".",
         f"Старый t для h5 из сохранённых рядов не воспроизводится: {k[5][3]}; старая процедура — простое t по пулу строк без учёта зависимости (52).",
         f"Утверждение «{_quote(S, 'GJR-GARCH')}» (тест 2019): по итоговым числам разница {gj[0]} % (h1), {gj[1]} % (h5), {gj[2]} % (h22); утверждение об LSTM/GRU не пересчитывалось: "
         "понятие «бустинг» на первоначальном слайде не определено.",
@@ -105,7 +104,7 @@ def _h_table(S: Slide, src: Src) -> None:
         for h in HS:
             r = final_row(src, H1_OFF if hyp == "H1:" else hyp, h)
             name = "H1 (официальная): гибрид против HAR-J" if hyp == "H1:" else r["Гипотеза"].split(" (")[0]
-            rows.append([name, f"h{h}" + (" (гибрид — C7 ANC)" if h == 5 and "гибрид" in name.lower() else ""), cm(r["QLIKE эталона"]), cm(r["QLIKE новой"]), cm(r["Δ, %"]), cm(r["DM"]), cm(r["p скорр."]), vshort(src, r, h)])
+            rows.append([name, f"h{h}" + (f" ({chan(src, h)})" if "гибрид" in name.lower() else ""),cm(r["QLIKE эталона"]), cm(r["QLIKE новой"]), cm(r["Δ, %"]), cm(r["DM"]), cm(r["p скорр."]), vshort(src, r, h)])
     S.table("Таблица гипотез (окно full)", ["гипотеза", "h", "QLIKE эталона", "QLIKE новой", "Δ, %", "DM", "p Холма", "вывод"], rows,
             "`STAT/FINAL_ZH5.csv`, окно full, столбцы «QLIKE эталона», «QLIKE новой», «Δ, %», «DM», «p скорр.», «Вывод»")
 
@@ -114,14 +113,16 @@ def slide13(src: Src) -> Slide:
     S = Slide(13, "Проверка гипотез (новый статус H1)", src)
     S.status = "изменено"
     _h_table(S, src)
-    v = {h: vshort(src, final_row(src, H1_OFF, h), h) for h in HS}
+    v = {h: vshort(src, final_row(src, H1_OFF, h), h).replace("; ", ", ") for h in HS}
     t5 = S.get("t старой процедуры, h5 (воспроизведено)", tab("3.7"), "воспроизведённый", q2, starts={"столбец": "t (оригинал"}, строка="h=5")
+    overall = S.get("Вывод H1 по трём горизонтам", FINAL, "Вывод", lambda s: s.split(" (по")[0], tag="H1, все три горизонта",
+                    starts={"Гипотеза": "H1 (официальная формулировка): все три"}, window="full")
     S.prop += [
-        f"H1 (официальная формулировка, эталон — исправленный HAR-J) — не подтверждена. По горизонтам: h1 — {v[1]}; h5 — {v[5]}; h22 — {v[22]}.",
+        f"H1 (официальная формулировка, эталон — исправленный HAR-J): {overall}. По горизонтам: " + ". ".join(f"{hyb(src, h)} — {v[h]}" for h in HS) + ".",
         f"Первоначальный статус «подтверждено» снимается: старая процедура (простое t по пулу строк) не учитывала зависимость; t для h5 из сохранённых рядов — {t5}, не воспроизводится.",
         "Дополнительные гипотезы H1.1–H1.8 — в таблице; статус «подтверждена по принятому критерию» по окну full сопровождается отметкой «окончательное подтверждение — отложенная проверка Ж7».",
         "Гипотезы H2–H5: " + TO_CH4 + " Новый статус им не присваивается.",
         OWNER,
     ]
-    S.notes += ["Резерв на h22 (и HAR-C на h5) в таблицах сравнивается справочно; статус гипотез о гибриде при резерве — «недостаточно данных» (66)."]
+    S.notes += ["Гибрид во всех строках — канал выпуска FIX R8 (блок `hybrid` манифеста); каналы T4C8H1.F и T4C8H22.F исследовательские, выбраны после просмотра (114)."]
     return S

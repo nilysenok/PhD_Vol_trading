@@ -141,8 +141,8 @@ def test_new_versions_of_release_are_not_marked_reproduced():
     docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
     items = new_items(docs, prevs)
     assert any(k == "гибрид" for k, _, _ in items)  # R7: канал гибрида h5 — новый; R8: каналы C8 на трёх h
-    backed = frozenset(v["series_id"] for d in docs.values() for v in d["versions"] if L8.backed(v))
-    assert pending_problems(items, (FL.ROOT / f"docs/otchety/gl3v/VERIFY_R{docs[5]['release']}.md").exists(), backed) == []
+    backed = frozenset(v["series_id"] for d in docs.values() for v in d["versions"] if L8.backed(v)) | frozenset(d["hybrid"]["id"] for d in docs.values() if d.get("hybrid") and L8.backed_block(d["hybrid"]))
+    assert pending_problems(items, (FL.ROOT / f"docs/otchety/gl3v/VERIFY_R{docs[5]['release']}.md").exists(), backed) == []  # статус не «ждёт проверки» — только при строках реестра вердиктов (для канала гибрида C8 — VERIFY_C8)
 
 
 def test_mutation_new_item_marked_reproduced_is_caught():
@@ -252,7 +252,6 @@ def hybrid_achieved() -> int:
     return sum(1 for h in FL.HS if L8.hybrid(h) and L8.hybrid(h)["numbers"]["m17_full"] <= goal("Гибрид", h))
 
 
-@L8.NEEDS_R8
 def test_matrix_scientific_goal_half_equals_independent_count(monkeypatch):
     """Научная цель в матрице (п. 3.7) не зависит от статуса проверки таблицы: «самостоятельные модели: N из 9» = число рекомендованных версий с М17 full ≤ цели."""
     from models_v2.gl3v.cov import cells as C, matrix as M, src

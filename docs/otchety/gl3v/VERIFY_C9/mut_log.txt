@@ -1,0 +1,86 @@
+# запуск 30.11 15:25
+[база (чистая копия)] 31 с; rc 0; итог: 66 passed in 30.30s
+  база: упало 0, ошибок 0 [] []
+[M1a_h5_dplus1_join_dev] 31 с; rc 0; итог: 66 passed in 30.33s
+  мутант M1a_h5_dplus1_join_dev: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[M1b_h5_dplus1_join_full] 27 с; rc 1; итог: 1 failed, 65 passed in 27.07s
+  мутант M1b_h5_dplus1_join_full: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_calc_end_to_end_writes_new_files_records_results_and_refuses_overwrite
+[M1c_h5_dplus1_formula_hs22] 28 с; rc 1; итог: 4 failed, 62 passed in 27.36s
+  мутант M1c_h5_dplus1_formula_hs22: ловят 4 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_calc_end_to_end_writes_new_files_records_results_and_refuses_overwrite
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_full_series_use_hh_of_same_date_h5_and_p5_of_same_date_h22
+     - tests/test_gl3v_t4c9_mut_props.py::test_weight_is_one_third_fixed_not_from_data
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_f5c_and_algebra_and_known_answers
+[M2a_weight_from_frame_hs22] 30 с; rc 1; итог: 3 failed, 63 passed in 29.44s
+  мутант M2a_weight_from_frame_hs22: ловят 3 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_calc_end_to_end_writes_new_files_records_results_and_refuses_overwrite
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_full_series_use_hh_of_same_date_h5_and_p5_of_same_date_h22
+     - tests/test_gl3v_t4c9_mut_props.py::test_weight_is_one_third_fixed_not_from_data
+[M2c_weight_half_hs22] 28 с; rc 1; итог: 3 failed, 63 passed in 27.44s
+  мутант M2c_weight_half_hs22: ловят 3 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_calc_end_to_end_writes_new_files_records_results_and_refuses_overwrite
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_full_series_use_hh_of_same_date_h5_and_p5_of_same_date_h22
+     - tests/test_gl3v_t4c9_mut_props.py::test_weight_is_one_third_fixed_not_from_data
+[M3a_control_level_dropped_levmean_zero] 30 с; rc 1; итог: 1 failed, 65 passed in 30.13s
+  мутант M3a_control_level_dropped_levmean_zero: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_lev_mean_pit_excludes_row_d_and_future_and_y
+[M3b_control_level_nonpit_whole_sample] 30 с; rc 1; итог: 2 failed, 64 passed in 30.06s
+  мутант M3b_control_level_nonpit_whole_sample: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_prop_lev_mean_catches_window_with_row_d
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_lev_mean_pit_excludes_row_d_and_future_and_y
+[M3c_placebo_shifts_m22_not_p5] 30 с; rc 1; итог: 1 failed, 65 passed in 30.10s
+  мутант M3c_placebo_shifts_m22_not_p5: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_hs22p_first_252_rows_equal_m22_and_shift_by_row_of_ticker
+[M3d_c2k_perm_destroys_level] 30 с; rc 1; итог: 2 failed, 64 passed in 29.82s
+  мутант M3d_c2k_perm_destroys_level: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_prop_perm_catches_np_roll
+     - tests/test_gl3v_t4c9_perm9_stat9.py::test_perm_block_is_blockwise_not_roll_and_multiset_preserved
+# запуск 30.11 15:30
+[база (чистая копия)] 30 с; rc 0; итог: 66 passed in 29.97s
+  база: упало 0, ошибок 0 [] []
+[X1_join_by_tp_dev] 30 с; rc 1; итог: 1 failed, 65 passed in 30.03s
+  мутант X1_join_by_tp_dev: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_kadr9_mut.py::test_real_frames_dev_bound_and_counts_o12
+[X2_hg1_pool_closed_plus_one] 30 с; rc 1; итог: 3 failed, 63 passed in 29.97s
+  мутант X2_hg1_pool_closed_plus_one: ловят 3 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_prop_class_pit_catches_whole_sample_and_closed_plus_one
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_class_level_first_252_dates_zero_and_small_class_gets_common
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_class_level_pit_future_pairs_do_not_change_month
+[X3_state_sigma_whole_sample_quantile] 30 с; rc 1; итог: 1 failed, 65 passed in 30.12s
+  мутант X3_state_sigma_whole_sample_quantile: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_pit_state_sigma_future_does_not_change_past_states
+[X4_embargo_one_in_f5cs] 29 с; rc 1; итог: 2 failed, 64 passed in 29.22s
+  мутант X4_embargo_one_in_f5cs: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_procr9_mut.py::test_embargo_is_h_5_in_blocks_and_mutant_embargo_1_is_visible
+     - tests/test_gl3v_t4c9_procr9_mut.py::test_grid_box_and_lams_declared
+[X5_f5c_weight_swapped] 29 с; rc 1; итог: 4 failed, 62 passed in 28.77s
+  мутант X5_f5c_weight_swapped: ловят 4 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_dev_part_equals_unit_bitwise_and_mutant_shift_is_caught
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_full_series_use_hh_of_same_date_h5_and_p5_of_same_date_h22
+     - tests/test_gl3v_t4c9_mut_props.py::test_weight_is_one_third_fixed_not_from_data
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_f5c_and_algebra_and_known_answers
+[X6_kappa_f5cl] 29 с; rc 1; итог: 2 failed, 64 passed in 28.79s
+  мутант X6_kappa_f5cl: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_weight_is_one_third_fixed_not_from_data
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_f5c_and_algebra_and_known_answers
+[X7_shift_np_roll] 29 с; rc 1; итог: 4 failed, 62 passed in 29.10s
+  мутант X7_shift_np_roll: ловят 4 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_prop_shift_catches_roll_and_251
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_f5c_and_algebra_and_known_answers
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_hs22p_first_252_rows_equal_m22_and_shift_by_row_of_ticker
+     - tests/test_gl3v_t4c9_stupeni_known.py::test_shifted_fill_first_k_and_no_wraparound
+[X8_dm_old_method_in_r1] 30 с; rc 1; итог: 2 failed, 64 passed in 29.42s
+  мутант X8_dm_old_method_in_r1: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_full9_rep9.py::test_rep9_check_reads_only_and_is_green_o13
+     - tests/test_gl3v_t4c9_perm9_stat9.py::test_r1_decision_uses_card_dm_not_old_method
+[X9_c2k_np_roll] 29 с; rc 1; итог: 2 failed, 64 passed in 28.66s
+  мутант X9_c2k_np_roll: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_mut_props.py::test_prop_perm_catches_np_roll
+     - tests/test_gl3v_t4c9_perm9_stat9.py::test_perm_block_is_blockwise_not_roll_and_multiset_preserved
+# запуск 30.11 15:31
+[база (чистая копия)] 30 с; rc 0; итог: 66 passed in 29.27s
+  база: упало 0, ошибок 0 [] []
+[M1d_h1_dplus1_hh_dev_h5] 30 с; rc 1; итог: 1 failed, 65 passed in 29.59s
+  мутант M1d_h1_dplus1_hh_dev_h5: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c9_kadr9_mut.py::test_real_h5_h22_inputs_equal_joined_c8_series_by_key

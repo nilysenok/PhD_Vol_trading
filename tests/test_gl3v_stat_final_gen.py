@@ -27,7 +27,6 @@ def test_unknown_flag_refuses_without_write_or_calculation():
     assert r.returncode == 2 and mtimes() == before
 
 
-@L8.NEEDS_R8
 def test_check_is_green_writes_nothing_and_does_not_read_live_registry(monkeypatch, capsys):
     def boom(*a, **k):
         raise AssertionError("--check читает живой реестр")
@@ -49,7 +48,6 @@ def test_tampered_snapshot_input_sha_makes_check_red(monkeypatch, tmp_path, caps
     assert final.main(["--check"]) == 1 and "нужен `--write`" in capsys.readouterr().out
 
 
-@L8.NEEDS_R8
 def test_tampered_n_registry_in_snapshot_is_reflected_so_check_is_red(monkeypatch, tmp_path):
     shot = json.loads(final.SNAP.read_text(encoding="utf-8"))
     shot["extra"]["n_registry"] += 1  # N реестра берётся из снимка: подмена снимка краснит

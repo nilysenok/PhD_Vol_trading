@@ -49,14 +49,14 @@ def _year_problems(fig, rows: list, tabs: dict) -> list:
 
 
 def _hybrid_version(fig, rows: list, tabs: dict) -> list:
-    """Гибрид 3.7–3.9 — та же версия, что в табл. 3.6: подпись версии содержится в объяснении строки таблицы (резерв) либо ряд есть там же."""
+    """Гибрид 3.7–3.9 — та же версия, что в табл. 3.6: подпись версии (канал блока `hybrid`) содержится в объяснении строки таблицы."""
     expl = [r["объяснение"] for r in tabs["3.6"] if r["строка"] == "Гибрид" and r["столбец"] == f"H = {fig.h}"]
     expl = expl[0] if expl else ""
     vers = {r["версия"] for r in rows if r["ряд"] == "Гибрид"}
     if len(vers) != 1:
         return [f"{fig.num}: у гибрида версий {len(vers)}"]
     v = vers.pop()
-    if "резерв" in expl and v not in expl:
+    if v not in expl:
         return [f"{fig.num}: версия гибрида «{v}» не совпадает с табл. 3.6 («{expl}»)"]
     return []
 
