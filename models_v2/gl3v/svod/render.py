@@ -95,17 +95,18 @@ def _keys_note(lines: list) -> str:
     return "- Наборы ключей full различаются (строк): " + "; ".join(bad) + ". Сравнение на общем наборе ключей — `M17.md`, разд. 6."
 
 
-def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "", sections: list | None = None, smap: dict | None = None) -> str:
+def document(lines: list, och: dict, stamp: str, active: dict | None = None, extra: str = "", sections: list | None = None, smap: dict | None = None,
+             one: list | None = None) -> str:
     out = ["# Сводные таблицы Ж-312, разд. 10 (общая и управления работой)", "",
            f"{TIME_PREFIX} {stamp} (`date`, момент `--write`)", "",
            "Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, "
            "`docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии), `docs/otchety/gl3v/KAL/KAL_OSN.csv` "
            "(калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), "
            "манифесты заморозки `docs/otchety/gl3v/FIX/FIX_h{1,5,22}.json`, проверки `docs/otchety/gl3v/VERIFY_{KAL3,T3H,R3_H1}.md`, "
-           "блок `hybrid` тех же манифестов (канал гибрида выпуска R8), `docs/zadaniya/2026-11-27_gl3v_k3.md` (кодеры). "
+           "блок `hybrid` тех же манифестов (канал гибрида действующего выпуска), `docs/otchety/gl3v/OTD/AGENTY.csv` (задачи агентов). "
            "Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.", "",
            "## Общая таблица", ""] + general(lines) + [
-           "", "## Превышение цели S (толкование (42))", ""] + s_table(lines, smap) + [
+           "", "## Превышение цели S (толкование (42))", ""] + s_table(lines, smap) + [""] + list(one or []) + [
            "", "Пояснения:",
            "- «Диссертация» — печатное число из `TAB_CELLS.csv` (таблица 3.7 — full D1 для HAR-J, XGBoost, LightGBM, гибрида; таблица 3.6 — тест 2019 для GJR, LSTM, GRU) "
            "с подписью окна. «Воспроизведение» — D1 сохранённого печатного ряда, три знака; при расхождении с печатью — пометка, число печати не заменяется (А1).",
@@ -127,8 +128,8 @@ def document(lines: list, och: dict, stamp: str, active: dict | None = None, ext
            "У LightGBM h=1 текущий результат — рекомендованная версия манифеста (в `M17_ALL.csv` её ряда нет). Гибрид — числа из блока `hybrid` манифеста FIX (М17 full на ключах FIX).",
            "- Строка «HAR-C (модификация HAR-J)» — отдельная (толкование (25)); статус HAR-J она не меняет.",
            "- «Воспроизведение» у LSTM и GRU — «не воспроизведено: исходный запуск не найден…» (решение владельца 28.11: «Исправить обозначение «совпало» в последней сводке»); "
-           "число строк — из `M7/NN_CLOSE.md`. Гибрид с выпуска FIX R8 — принятая на dev ступень цикла 8 на всех горизонтах (h=1 HH½, h=5 P5½, h=22 M22; толкования (114), (118), (120)), "
-           "строка называется по блоку `hybrid` манифеста; «резерва» по (47) у выпуска R8 нет; резерв HAR-C на h=5 — справочная строка в итоговой статистике, не достижение гибрида.",
+           "число строк — из `M7/NN_CLOSE.md`. Гибрид — принятая на dev ступень блока `hybrid` манифеста (канал и число — в таблицах выше; толкования (114), (118), (120)), "
+           "строка называется по блоку `hybrid`; «резерва» по (47) нет; резерв HAR-C на h=5 — справочная строка в итоговой статистике, не достижение гибрида.",
            "- «S» — превышение цели по рекомендованной версии действующего FIX (толкования (42), (68)); полная главная таблица, восемь счётчиков и матрица готовности — "
            "`COVERAGE/TSELI_12.md`, `COVERAGE/DISSERTATION_COVERAGE.md`.", ""]
     out += list(sections or []) + ["## Таблица управления работой", ""] + control(lines, och, active)

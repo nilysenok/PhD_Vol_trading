@@ -66,6 +66,17 @@ class Src:
     def csv(self, rel: str) -> list:
         return list(csv.DictReader(io.StringIO(self.text(rel))))
 
+    def csv_part(self, rel: str, pick, label: str) -> list:
+        """Строки csv, выбранные `pick(строка)`; во входы идёт sha256 только выбранных строк: файл дописывают чужие листы (класс № 178 / 215)."""
+        p = self.root / rel
+        if not p.is_file():
+            raise OtdError(f"нет файла {rel}")
+        rows = [r for r in csv.DictReader(io.StringIO(p.read_text(encoding="utf-8"))) if pick(r)]
+        sha = hashlib.sha256(repr([sorted((str(k), str(v)) for k, v in r.items()) for r in rows]).encode()).hexdigest()
+        for sc in self._scopes:
+            sc[f"{rel} [{label}]"] = sha
+        return rows
+
     def json(self, rel: str):
         return json.loads(self.text(rel))
 

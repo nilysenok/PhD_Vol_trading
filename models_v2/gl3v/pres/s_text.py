@@ -1,7 +1,7 @@
 """Слайды 3–6 (цель и задачи, гипотезы, новизна, данные и выборка)."""
 from __future__ import annotations
 
-from . import sostav
+from . import cell, sostav
 from .slide import H1_OFF, Slide, caveat, final_row, hyb, vshort
 from .src import FINAL, Src, q4, tab_md
 
@@ -23,7 +23,7 @@ def slide3(src: Src) -> Slide:
         p = S.final("p Холма", H1_OFF, h, "p скорр.", hybrid=True)
         lines.append(f"{hyb(src, h)}: QLIKE {b} против {a} у исправленного HAR-J, Δ {d} %, p Холма {p} ({caveat(src, h)}) — {vshort(src, final_row(src, H1_OFF, h), h)}.")
     S.prop += [
-        "Задача «разработать гибридную модель и сравнить с HAR-J на трёх горизонтах»: гибрид построен на каждом горизонте (канал выпуска FIX R8, блок `hybrid` манифеста); результат по горизонтам:",
+        f"Задача «разработать гибридную модель и сравнить с HAR-J на трёх горизонтах»: гибрид построен на каждом горизонте (канал выпуска FIX {cell.release(src)}, блок `hybrid` манифеста); результат по горизонтам:",
         *lines,
         "Сравнение М17 full с целевыми показателями — `SVOD/SVOD.md`; статус гибрида определяет статистика, а не достижение числа (66).",
         TO_CH4 + " Касается задач о стратегиях, портфелях, МСП, ΔCE и пороговом капитале.",

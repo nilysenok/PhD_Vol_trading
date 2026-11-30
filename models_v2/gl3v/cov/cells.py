@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from . import fin, src
+from . import cur, fin, src
 
 S_LIMIT = 10.0  # (42): S > 10 % — обязательна проверка простоты
 SHEETS = {"HAR-J": "листы Р4-T1S, Р5-HJS4 (скачки, (101), (107))", "XGBoost": "лист Р4-T23S", "LightGBM": "лист Р4-T23S"}  # S > 10 %: проверка продолжается по (50)
@@ -27,6 +27,10 @@ class Cell:
     note: str
     achieved: bool
     confirmed: int  # основные сравнения со статусом «подтверждена» (гибрид против модели; у гибрида — сумма по трём)
+    release: int = 0  # номер выпуска FIX из манифеста (Р7-SVOD10)
+    rec_label: str = ""  # «текущая»: id и КЛ рекомендованной версии (у гибрида — канал блока `hybrid`)
+    best_label: str = ""  # «лучшая»: id и КЛ точной версии (у гибрида — тот же канал: версия одна)
+    printed: str = ""  # печатное число диссертации (табл. 3.7, full D1) — отдельный столбец, не М17
 
 
 def s_pct(target: float, rec: float) -> float:
@@ -44,7 +48,10 @@ def _versions(model: str, h: int, vers: list, ni: dict, goal: float) -> tuple:
     """(лучшая, простая, рекомендованная, id рекомендованной, текст проверки простоты): рекомендованная — по действующему FIX (толкование (68)), решение — по NI_FIX.csv (49)."""
     mine = [v for v in vers if v["model"] == model and v.get("series_id") != src.HARC_ID and not src.is_control(v)]  # контроль HAR-RV — не версия HAR-J (101)
     where = f"{model} h={h}"
-    best = min(v["m17_full_cal"] for v in mine)
+    exact = [v for v in mine if v["role"] == "exact"]  # «лучшая» — роль «точная» манифеста, не минимум по всем строкам (Р7-SVOD10)
+    if len(exact) != 1:
+        raise SystemExit(f"ОТКАЗ: {where}: точных версий в манифесте {len(exact)}, нужна одна")
+    best = exact[0]["m17_full_cal"]
     rec = [v for v in mine if v.get("recommended")]
     if len(rec) != 1:
         raise SystemExit(f"ОТКАЗ: {where}: рекомендованных версий в манифесте {len(rec)}, нужна одна")
@@ -69,9 +76,11 @@ def build(root=src.ROOT) -> list:
     mf, ni = src.manifests(root), src.ni_fix(root)
     goals = {(r["модель"], int(r["h"])): float(r["цель Ж-312"]) for r in src.rows(root, f"{src.OT}/SVOD/TSELI.csv") if r["цель Ж-312"] != "—"}
     dm = fin.dm_main(root)
+    ones, pr = cur.read(root), cur.printed(root)  # одно определение «текущая» (рекомендованная) и «лучшая» (точная) — Р7-SVOD10
     out = []
     for h in src.HS:
         for m in src.MODELS[:3]:
+            o = ones[(m, h)]
             b, sm, rec, rid, verdict = _versions(m, h, mf[h], ni, goals[(m, h)])
             tg, s = goals[(m, h)], s_pct(goals[(m, h)], rec)
             status = STATUS[0] if rec > tg else STATUS[2] if s > S_LIMIT else STATUS[1]  # «окончательно принят» назначает status.py (п. 20, отложенная проверка)
@@ -79,17 +88,18 @@ def build(root=src.ROOT) -> list:
             if s > S_LIMIT:
                 simp += f"; проверка по (50) выполнена: {SHEETS[m]}, толкование (55)"
             t, c = fin.dm_text(dm, m, h)
-            out.append(Cell(m, h, tg, b, sm, rec, rid, s, status, simp, t, "", rec <= tg, c))
+            out.append(Cell(m, h, tg, b, sm, rec, rid, s, status, simp, t + cur.against(dm, o), "", rec <= tg, c, o.release, o.cur.label, o.best.label, pr[(m, h)]))
     for h in src.HS:
         v, acc, res = _hybrid(root, h)
         b = fin.hybrid_block(root, h)
         tg = goals[("Гибрид", h)]
         ok = acc > 0 and v <= tg and not res  # засчитывается при принятой ступени и достигнутой цели на full
-        sts = [fin.dm_text(dm, m, h) for m in src.MODELS[:3]]
+        sts = [fin.dm_text(dm, m, h) + (cur.against(dm, ones[(m, h)]),) for m in src.MODELS[:3]]
         note = res or f"канал {b['id']}, ступень {b['stage']} (114); шкала О (48)"
         status = STATUS[1] if ok else STATUS[0]
+        lab = f"{b['id']}, {cur.kl_ru(b['kl'])}"
         out.append(Cell("Гибрид", h, tg, v, None, None, res or b["id"], None, status + (f"; {res}" if res else ""), "не применима (гибрид)",
-                        "; ".join(t for t, _ in sts), note, ok, sum(c for _, c in sts)))
+                        "; ".join(t + a for t, _, a in sts), note, ok, sum(c for _, c, _ in sts), ones[("HAR-J", h)].release, lab, lab, pr[("Гибрид", h)]))
     return out
 
 

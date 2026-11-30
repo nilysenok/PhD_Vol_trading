@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+import functools
 import subprocess
 import sys
 from pathlib import Path
 
+from . import cur as one_cell
 from . import data, ext, ext_ver, frz, hyb, m7t, povtor, render, sections, vrf
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "docs/otchety/gl3v/SVOD"
 KAL3_OSN = ROOT / "docs/otchety/gl3v/KAL/KAL3_OSN.csv"  # выбор калибровки простых версий по (37); нет файла — только KAL_OSN
 KAL_OSN = ROOT / "docs/otchety/gl3v/KAL/KAL_OSN.csv"  # основная спецификация по (30); живой — входит в «новее SVOD.md»
-K3 = "docs/zadaniya/2026-11-27_gl3v_k3.md"  # текущая волна — «Чем заняты кодеры»
 M17_ALL = ROOT / "docs/otchety/gl3v/M17/M17_ALL.csv"
 TAB_CELLS = ROOT / "docs/otchety/gl3v/TAB/TAB_CELLS.csv"
 U_TABLE = ROOT / "docs/otchety/gl3v/U/U_TABLE.csv"
@@ -50,11 +51,18 @@ def active(path: Path = ZAPUSKI, alive=None) -> tuple[dict | None, str]:
     return out, ("Не привязанные к модели активные расчёты (снимок журнала): " + "; ".join(other) if other else "")
 
 
+@functools.lru_cache(maxsize=4)
+def _cells(root: Path = ROOT) -> tuple:
+    """Ячейки главной таблицы `cov/cells.py` (одна сборка на процесс и корень): для столбца S и для таблицы «одна клетка — одно число». Отказ cov — SystemExit."""
+    from ..cov import cells
+    return tuple(cells.build(root))
+
+
 def _smap(root: Path = ROOT) -> tuple[dict, list, list]:
     """Столбец S из главной таблицы `cov/cells.py` ((модель, h) -> текст); отказ cov — в замечания сводки."""
-    from ..cov import cells, src as csrc
+    from ..cov import src as csrc
     try:
-        cs = cells.build(root)
+        cs = _cells(root)
     except SystemExit as e:
         return {}, [f"S: {e}"], []
     f = lambda c: "— (резерв)" if c.model == "Гибрид" and c.rec_id.startswith("резерв") else DASH_S if c.s is None else f"{c.s:.1f}".replace(".", ",")
@@ -90,15 +98,19 @@ def collect(src: Path = SRC, m17_path: Path = M17_ALL, tab: Path = TAB_CELLS, ut
     probs += p + p2 + p3 + pf + ph + pn + ps
     lines, och, p =data.assemble(parts["TSELI"], parts["STATUSY"], parts["OCHERED"], d, lambda rel: (root / rel).is_file())
     probs += p
-    k3 = root / K3
-    probs += [] if k3.is_file() else [f"нет файла {K3}"]
-    cod, p = sections.coders(k3.read_text(encoding="utf-8"), K3, lambda rel: (root / rel).is_file(), wave) if k3.is_file() else ([], [])
+    cod, p, _ = sections.agenty(root / sections.AGENTY_REL, sections.AGENTY_REL, wave)  # Р7-SVOD10: задачи агентов — из журнала `OTD/AGENTY.csv`, не из зашитого файла заданий 27.11
     probs += p
+    one = []  # таблица берёт те же ячейки, что столбец S; отказ cov уже назван замечанием «S: …»
+    if not ps:
+        try:
+            one = one_cell.section(list(_cells(root)), och, root)
+        except SystemExit as e:
+            probs.append(f"одна клетка — одно число: {e}")
     secs = sections.closed(lines, sections.freeze_names(root)) + sections.processes(ZAPUSKI) + cod
     ins = [src / f"{n}.csv" for n in parts] + need + ([kal3] if kal3.is_file() else []) + fixfiles + ffiles + vfiles + hfiles + tfiles + nnfiles + sfiles + [root / ext.SIMPLE_VERIFY] + [root / data.evidence_path(r["ссылка на доказательство"]) for r in parts["STATUSY"]
                                                       if data.evidence_path(r["ссылка на доказательство"]) != data.DASH]
     act, extra = active()
-    return (None if probs else render.document(lines, och, "{время}", act, extra, secs, smap)), probs, ins
+    return (None if probs else render.document(lines, och, "{время}", act, extra, secs, smap, one)), probs, ins
 
 
 def _stamp() -> str:
@@ -137,7 +149,7 @@ def cmd_check() -> int:
         print("ОТКАЗ: " + "; ".join(probs))
         return 1
     if (cur := sections.snapshot_of(text)) and cur[1] != snap[1]:
-        print(f"ОТКАЗ: блок волны «{snap[0]}» в файле заданий изменён после сборки SVOD.md (нужен --write)")
+        print(f"ОТКАЗ: блок волны «{snap[0]}» в `OTD/AGENTY.csv` изменён после сборки SVOD.md (нужен --write)")
         return 1
     if render.normalize(OUT.read_text(encoding="utf-8")) != render.normalize(text):
         print("ОТКАЗ: SVOD.md расходится с пересборкой из источников (строка времени не сравнивается)")
@@ -146,7 +158,7 @@ def cmd_check() -> int:
     if late:
         print("ОТКАЗ: входы новее SVOD.md (нужен --write): " + "; ".join(late))
         return 1
-    last = sections.waves((ROOT / K3).read_text(encoding="utf-8"))[-1][0]
+    last = sections.agenty(ROOT / sections.AGENTY_REL)[2]
     if last != snap[0]:
         print(f"ПРЕДУПРЕЖДЕНИЕ: сводка собрана на волне «{snap[0]}», текущая «{last}»")
     print("сверка ок")

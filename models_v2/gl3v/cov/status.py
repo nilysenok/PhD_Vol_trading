@@ -56,10 +56,10 @@ def _own(c, ex: set, ind: dict, root) -> tuple:
 
 
 def _hybrid(c, root) -> tuple:
-    b = fin.hybrid_block(root, c.h)  # выпуск FIX R8, (114): канал, ступень и статус проверки — из блока `hybrid` манифеста FIX (одно определение канала)
+    b = fin.hybrid_block(root, c.h)  # выпуск FIX (номер — c.release из манифеста), (114): канал, ступень и статус проверки — из блока `hybrid` манифеста FIX (одно определение канала)
     st = b["verify"]
     if not fin.hybrid_verified(root, c.h):
-        return "проводится проверка", f"независимой проверки канала гибрида {b['id']} ({b['stage']}) нет: статус «{st['status']}»; выпуск R8, {'; '.join(st['refs'])[:160]}"
+        return "проводится проверка", f"независимой проверки канала гибрида {b['id']} ({b['stage']}) нет: статус «{st['status']}»; выпуск R{c.release}, {'; '.join(st['refs'])[:160]}"
     return ("горизонт завершён, цель достигнута" if c.achieved else "горизонт завершён, цель не достигнута",
             f"{b['id']}: принята ступень {b['stage']} (114), М17 шкалы О {src.f4(c.best)} против цели {src.f4(c.target)}; статистика: {c.stat.split(';')[0]}; проверка: {st['refs'][0][:110]}")
 

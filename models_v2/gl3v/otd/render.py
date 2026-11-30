@@ -27,6 +27,7 @@ class Section:
     hide: tuple = ()
     key: int = 1  # число ведущих столбцов — ключ строки (длинный csv)
     tag: str = ""  # значение столбца «раздел» в csv
+    body: str = ""  # текст раздела вместо таблицы (вставляется как есть; столбцы и строки пусты)
 
 
 @dataclass
@@ -80,15 +81,22 @@ def csv_text(doc: Doc) -> str:
     return buf.getvalue()
 
 
-def md_text(doc: Doc, head: str) -> str:
+CODE_RE = re.compile(r"sha256 модулей `models_v2/gl3v/otd/` ([0-9a-f]{12})")
+
+
+def md_text(doc: Doc, head: str, code: str | None = None) -> str:
+    """`code` — sha кода из записи уже написанного файла (класс № 230 а: правка модуля после записи не краснит `--check`); нет — sha живых модулей."""
     L = [f"# {doc.title}", "", f"Статус: **{STATUS}.**",
-         f"Код: git {head}; sha256 модулей `models_v2/gl3v/otd/` {code_sha()[:12]}.",
+         f"Код: git {head}; sha256 модулей `models_v2/gl3v/otd/` {code or code_sha()[:12]}.",
          f"Генератор: `{GEN}`; времени в тексте нет, `--check` пересобирает и сверяет побайтно (строка «Код: git» — по формату).",
          "Входы (sha256, первые 12 знаков): " + "; ".join(f"`{k}` {v[:12]}" for k, v in sorted(doc.used.items())), ""]
     L += [*doc.notes, ""]
     for s in doc.sections:
         keep = [i for i, c in enumerate(s.cols) if c not in s.hide]
         L += [f"## {s.title}", ""] + ([s.note, ""] if s.note else [])
+        if s.body:
+            L += [s.body, ""]
+            continue
         L.append("| " + " | ".join(cell(s.cols[i]) for i in keep) + " |")
         L.append("|" + "---|" * len(keep))
         for r in s.rows:

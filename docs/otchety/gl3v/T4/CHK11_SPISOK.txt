@@ -1,0 +1,18 @@
+models_v2.gl3v.t1c12.report --check
+models_v2.gl3v.t2s6.report --check dev
+models_v2.gl3v.t2s6.report --check full
+models_v2.gl3v.t2s6.report --check dx
+models_v2.gl3v.t3c12.report --check dev
+models_v2.gl3v.t3c12.report --check full
+models_v2.gl3v.t3c13.report --check
+models_v2.gl3v.stat.r9_znach --check
+models_v2.gl3v.t4c11a.kadr11a --check
+models_v2.gl3v.t4c11a.run11a --check
+models_v2.gl3v.t4c11a.rep11a --check dev
+models_v2.gl3v.t4c11a.rep11a --check full
+models_v2.gl3v.t4c11v.kadr11 --check
+models_v2.gl3v.t4c11v.run11 --check
+models_v2.gl3v.t4c11v.rep11 --check dev
+models_v2.gl3v.t4c11v.rep11 --check full
+models_v2.gl3v.t4c11v.repg11 --check
+models_v2.gl3v.t4c11v.lens --check

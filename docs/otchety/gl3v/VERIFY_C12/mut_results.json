@@ -1,0 +1,341 @@
+{
+ "M1a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m1_l5_uses_release_date_d_not_tp"
+  ],
+  "last": "1 failed, 13 passed in 19.88s",
+  "sec": 20
+ },
+ "M2a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m2_l5_is_p5_minus_hh_not_hg_and_not_level"
+  ],
+  "last": "1 failed, 14 passed in 20.17s",
+  "sec": 20
+ },
+ "M2b": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 57.27s",
+  "sec": 58
+ },
+ "M3a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m3_pin_refuses_substituted_file_and_clip"
+  ],
+  "last": "1 failed, 15 passed in 20.19s",
+  "sec": 20
+ },
+ "M4a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m2_l5_is_p5_minus_hh_not_hg_and_not_level"
+  ],
+  "last": "1 failed, 14 passed in 20.18s",
+  "sec": 20
+ },
+ "M5a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_shift_l5_252_no_wrap - AssertionE..."
+  ],
+  "last": "1 failed, 5 passed in 17.18s",
+  "sec": 17
+ },
+ "M5b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_shift_l5_252_no_wrap - AssertionE..."
+  ],
+  "last": "1 failed, 5 passed in 17.00s",
+  "sec": 17
+ },
+ "M5c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m5_hgtp_shifts_only_l5_column"
+  ],
+  "last": "1 failed, 19 passed in 21.12s",
+  "sec": 21
+ },
+ "M6a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_past_mean_is_pit_and_has_minimum"
+  ],
+  "last": "1 failed, 6 passed in 17.04s",
+  "sec": 17
+ },
+ "M6b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_past_mean_is_pit_and_has_minimum"
+  ],
+  "last": "1 failed, 6 passed in 17.11s",
+  "sec": 17
+ },
+ "M6c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_past_mean_is_pit_and_has_minimum"
+  ],
+  "last": "1 failed, 6 passed in 17.05s",
+  "sec": 17
+ },
+ "M7a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_walk12_equals_walk10_bitwise_on_default_params"
+  ],
+  "last": "1 failed, 1 passed in 6.98s",
+  "sec": 7
+ },
+ "M7b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m7_grid_and_seed_declared - ass..."
+  ],
+  "last": "1 failed, 21 passed in 21.20s",
+  "sec": 21
+ },
+ "M8a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m8_embargo_equals_h_and_blocks_disjoint"
+  ],
+  "last": "1 failed, 23 passed in 22.27s",
+  "sec": 23
+ },
+ "M8b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m7_zero_trees_available_g_zero_bitwise_on_noise"
+  ],
+  "last": "1 failed, 22 passed in 22.21s",
+  "sec": 22
+ },
+ "M9a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_walk12_equals_walk10_bitwise_on_default_params"
+  ],
+  "last": "1 failed, 1 passed in 6.99s",
+  "sec": 7
+ },
+ "M9b": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 56.96s",
+  "sec": 57
+ },
+ "M10a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m10_mono_signs_columns_and_l5_unconstrained"
+  ],
+  "last": "1 failed, 25 passed in 22.92s",
+  "sec": 23
+ },
+ "M10b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m10_mono_signs_columns_and_l5_unconstrained"
+  ],
+  "last": "1 failed, 25 passed in 22.69s",
+  "sec": 23
+ },
+ "M10c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m10_mono_signs_columns_and_l5_unconstrained"
+  ],
+  "last": "1 failed, 25 passed in 23.04s",
+  "sec": 23
+ },
+ "M11a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_rule.py::test_m11_constants_declared - asser..."
+  ],
+  "last": "1 failed, 26 passed in 22.86s",
+  "sec": 23
+ },
+ "M11b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_rule.py::test_m11_constants_declared - asser..."
+  ],
+  "last": "1 failed, 26 passed in 23.27s",
+  "sec": 24
+ },
+ "M11c": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 58.79s",
+  "sec": 59
+ },
+ "M12a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h5_nesting_f5s_with_r2_is_f5c - A..."
+  ],
+  "last": "1 failed, 8 passed in 17.32s",
+  "sec": 18
+ },
+ "M13a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h22_nesting_hs22s_with_k3_is_hs22_and_ss_uses_p5s"
+  ],
+  "last": "1 failed, 9 passed in 17.69s",
+  "sec": 18
+ },
+ "M13b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h22_nesting_hs22s_with_k3_is_hs22_and_ss_uses_p5s"
+  ],
+  "last": "1 failed, 9 passed in 17.71s",
+  "sec": 18
+ },
+ "M13c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h22_nesting_hs22s_with_k3_is_hs22_and_ss_uses_p5s"
+  ],
+  "last": "1 failed, 9 passed in 17.13s",
+  "sec": 17
+ },
+ "M14a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h22_rule8_needs_f5s_flag_and_stops"
+  ],
+  "last": "1 failed, 12 passed in 19.84s",
+  "sec": 20
+ },
+ "M14b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_rule.py::test_m14_rule7_exact_is_hs22s_only_if_its_m17_is_smaller"
+  ],
+  "last": "1 failed, 33 passed in 25.34s",
+  "sec": 26
+ },
+ "M14c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_rule.py::test_m14_rule7_exact_is_hs22s_only_if_its_m17_is_smaller"
+  ],
+  "last": "1 failed, 33 passed in 25.41s",
+  "sec": 26
+ },
+ "M14d": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_known.py::test_h5_rule6_pass_and_fail - Assertio..."
+  ],
+  "last": "1 failed, 11 passed in 18.22s",
+  "sec": 19
+ },
+ "M15a": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_reg.py::test_m15_register_refused_after_results_and_for_unknown_pair"
+  ],
+  "last": "1 failed, 37 passed in 27.77s",
+  "sec": 28
+ },
+ "M15b": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_reg.py::test_m15_register_dry_run_writes_nothing_and_write_makes_16"
+  ],
+  "last": "1 failed, 36 passed in 27.87s",
+  "sec": 28
+ },
+ "M15c": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 56.96s",
+  "sec": 57
+ },
+ "M16a": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 56.98s",
+  "sec": 57
+ },
+ "M2c": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_pit.py::test_m2_l5_is_p5_minus_hh_not_hg_and_not_level"
+  ],
+  "last": "1 failed, 14 passed in 20.08s",
+  "sec": 20
+ },
+ "M16b": {
+  "status": "NOT_CAUGHT",
+  "rc": 0,
+  "first": [],
+  "last": "62 passed in 56.52s",
+  "sec": 57
+ },
+ "M15d": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_reg.py::test_m15_register_dry_run_writes_nothing_and_write_makes_16"
+  ],
+  "last": "1 failed, 36 passed in 27.64s",
+  "sec": 28
+ },
+ "M11d": {
+  "status": "CAUGHT",
+  "rc": 1,
+  "first": [
+   "FAILED tests/test_gl3v_t4c12_mut_rule.py::test_m11_constants_declared - asser..."
+  ],
+  "last": "1 failed, 26 passed in 21.84s",
+  "sec": 22
+ }
+}

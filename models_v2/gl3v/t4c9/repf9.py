@@ -3,11 +3,8 @@
 Full — только принятое на dev: ряд читается из `T4C9H<h>.F.full_h<h>.parquet` (`full9 calc`, пары `T4C9H<h>.F.full` и `.C2k.full` зарегистрированы до счёта); непринятое — F ≡ B0, новых расчётов нет.
 Рядом всегда печатается часть 2022–2025 отдельной строкой (толкование (114): вне окна выбора, справочно, не выбор). Сравнение — `stat` без правки (импорт): точные версии HAR-J, XGBoost, LightGBM
 (`final_rows.base_frames`, (98)), DM Ньюи–Уэста (HLN, одностороннее «F лучше»), бутстрап, Холм m = 9 (3 h × 3 модели, семейство H1). FIX читается только для самостоятельных моделей; sha — в шапке `C9_FULL.md`.
-Если FIX переиздан после записи, `--check` сверяет отчёт со своей же таблицей `C9_FULL_STATS.csv` (классы № 178/215)."""
+`--check` берёт выпуск FIX из шапки файла и пересчитывает статистику из рядов под архивом этого выпуска (`repfix9`, классы № 178/215/222); со своей таблицей `C9_FULL_STATS.csv` отчёт не сверяется."""
 from __future__ import annotations
-
-import hashlib
-import io
 
 import numpy as np
 import pandas as pd
@@ -16,7 +13,7 @@ from models_v2.gl3v.common import m17 as M17, stats
 from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS, series as S
 from models_v2.gl3v.t4c2 import chan as C2
 from models_v2.gl3v.t4c4 import tabs
-from models_v2.gl3v.t4c9 import full9 as F9, ladder9 as LD, rep9
+from models_v2.gl3v.t4c9 import full9 as F9, ladder9 as LD, rep9, repfix9 as FX
 
 DOC = C2.ROOT / "docs/otchety/gl3v/T4/C9"
 MODELS = ("HAR-J", "XGBoost", "LightGBM")
@@ -28,7 +25,8 @@ COMP_NAME = {5: "HH½", 22: "P5½"}
 
 
 def fix_sha() -> str:
-    return hashlib.sha256("".join(f"{h}:{C2.sha_file(S.FIX / f'FIX_h{h}.json')}" for h in LD.HS).encode()).hexdigest()[:16]
+    """sha ЖИВЫХ манифестов (для записи нового отчёта); закрытый отчёт сверяется с выпуском из своей шапки (`repfix9.of_report`)."""
+    return FX.sha_of(FX.live_paths())
 
 
 def series_of(h: int, out=F9.T4):
@@ -130,12 +128,7 @@ def _csv(tls: dict, sts: pd.DataFrame) -> dict:
 def outputs(check: bool = False) -> dict:
     srs = {h: series_of(h) for h in LD.HS}
     tls = {h: tables(sr[0], sr[1], h) for h, sr in srs.items() if sr is not None}
-    csv_p, md_p = DOC / "C9_FULL_STATS.csv", DOC / "C9_FULL.md"
-    fsha = fix_sha()
-    if check and csv_p.exists() and md_p.exists():
-        rec = next((ln.split("sha ")[1].split(" ")[0].rstrip(".") for ln in md_p.read_text(encoding="utf-8").splitlines() if "FIX на момент записи" in ln), "")
-        if rec and rec != fsha:                                                         # FIX переиздан после записи: статистика — из собственной таблицы отчёта
-            sts, fsha = pd.read_csv(io.StringIO(csv_p.read_text(encoding="utf-8"))), rec
-            return {"C9_FULL.md": md_of(sts, tls, srs, fsha)} | {n: v for n, v in _csv(tls, sts).items() if n != "C9_FULL_STATS.csv"}
-    sts = stat_table(stat_rows())
+    paths, fsha = FX.of_report(DOC / "C9_FULL.md", check)                              # --check: FIX выпуска, записанного в шапке (архив), не живой (№ 178/215/222)
+    with S.use_snapshot(FX.snapshot_of(paths)):
+        sts = stat_table(stat_rows())                                                   # статистика — пересчётом из рядов, не из собственной таблицы отчёта
     return {"C9_FULL.md": md_of(sts, tls, srs, fsha)} | _csv(tls, sts)

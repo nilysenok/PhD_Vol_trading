@@ -3,19 +3,18 @@
 Full — только принятое на dev: ряд читается из `T4C11V1H22.F.full_h22.parquet` (`full11 calc`, пары `T4C11V1H22.F.full` и `.C2k.full` зарегистрированы до счёта); непринятое — F ≡ B0 = HS22, новых расчётов нет, full ступеней S1/S2 не считался и не просматривался.
 Для справки при непринятом печатается только М17 full базы HS22 (ряд цикла 9, PIN) и остаток до цели — не оценка ступеней. Рядом при принятом — часть 2022–2025 отдельной строкой (толкование (114): вне окна выбора, справочно, не выбор).
 Сравнение — `stat` без правки (импорт): точные версии HAR-J, XGBoost, LightGBM (`final_rows.base_frames`, (59), (98)) из манифестов FIX (выпуск R8, коммит 6311809e), DM Ньюи–Уэста (HLN, одностороннее «F лучше»), бутстрап, Холм m = 9 (3 h × 3 модели, семейство H1);
-sha манифестов — в шапке. sha кода и карточек — из записи регистрации full-пары (не из живого модуля, № 230 а). Если FIX переиздан после записи, `--check` сверяет отчёт со своей же таблицей `C11V1_FULL_STATS.csv` (классы № 178/215)."""
+sha манифестов — в шапке. sha кода и карточек — из записи регистрации full-пары (не из живого модуля, № 230 а). `--check` берёт выпуск FIX (номер и sha) из шапки файла и пересчитывает статистику из рядов под архивом этого выпуска
+(`repfix9`, классы № 178/215/222); со своей таблицей `C11V1_FULL_STATS.csv` отчёт не сверяется."""
 from __future__ import annotations
-
-import io
 
 import numpy as np
 import pandas as pd
 
 from models_v2.gl3v.common import reestr, stats
-from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS
+from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS, series as S
 from models_v2.gl3v.t4c11v import full11 as F11, kadr11 as K, rep11
 from models_v2.gl3v.t4c4 import tabs
-from models_v2.gl3v.t4c9 import repf9 as RF, rep9 as R9
+from models_v2.gl3v.t4c9 import repf9 as RF, repfix9 as FX, rep9 as R9
 
 DOC = rep11.DOC
 MODELS, M_FAMILY, PART = RF.MODELS, RF.M_FAMILY, RF.PART
@@ -98,21 +97,11 @@ def _csv(tl, sts: pd.DataFrame) -> dict:
     return {"C11V1_FULL.csv": tl["main"].to_csv(index=False), "C11V1_FULL_YEARS.csv": tl["years"].to_csv(index=False), "C11V1_FULL_TICK.csv": tl["tick"].to_csv(index=False), "C11V1_FULL_STATS.csv": sts.to_csv(index=False)}
 
 
-def release() -> str:
-    import json
-    return f"R{json.loads((RF.S.FIX / 'FIX_h22.json').read_text(encoding='utf-8'))['release']}"
-
-
 def outputs(check: bool = False) -> dict:
     sr = series_of()
     tl = RF.tables(sr[0], sr[1], 22) if sr is not None else None
-    csv_p, md_p = DOC / "C11V1_FULL_STATS.csv", DOC / "C11V1_FULL.md"
-    fsha, rel = RF.fix_sha(), release()
-    if check and sr is not None and csv_p.exists() and md_p.exists():
-        rec = next((ln.split("sha ")[1].split(" ")[0].rstrip(".") for ln in md_p.read_text(encoding="utf-8").splitlines() if "FIX на момент записи" in ln), "")
-        if rec and rec != fsha:                                                         # FIX переиздан после записи: статистика — из собственной таблицы отчёта
-            sts, fsha = pd.read_csv(io.StringIO(csv_p.read_text(encoding="utf-8"))), rec
-            rel = next((ln.split("выпуск ")[1].split(",")[0] for ln in md_p.read_text(encoding="utf-8").splitlines() if "FIX на момент записи" in ln), rel)
-            return {"C11V1_FULL.md": md_of(sts, tl, sr, fsha, rel)} | {n: v for n, v in _csv(tl, sts).items() if n != "C11V1_FULL_STATS.csv"}
-    sts = RF.stat_table(stat_rows(sr)) if sr is not None else pd.DataFrame(columns=COLS)
+    paths, fsha = FX.of_report(DOC / "C11V1_FULL.md", check)                           # --check: FIX выпуска, записанного в шапке (архив), не живой (№ 178/215/222)
+    rel = FX.release_of(paths, 22)                                                      # номер выпуска — из найденных манифестов, не из живого FIX
+    with S.use_snapshot(FX.snapshot_of(paths)):
+        sts = RF.stat_table(stat_rows(sr)) if sr is not None else pd.DataFrame(columns=COLS)   # статистика — пересчётом из рядов, не из собственной таблицы отчёта
     return {"C11V1_FULL.md": md_of(sts, tl, sr, fsha, rel)} | _csv(tl, sts)

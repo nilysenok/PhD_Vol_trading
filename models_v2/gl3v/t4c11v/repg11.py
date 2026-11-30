@@ -13,7 +13,7 @@ import sys
 import pandas as pd
 
 from models_v2.gl3v.common import reestr
-from models_v2.gl3v.t4c11v import kadr11 as K, ladder11 as LD, reg11 as RG
+from models_v2.gl3v.t4c11v import kadr11 as K, ladder11 as LD, reg11 as RG, rep11
 from models_v2.gl3v.t4c2 import chan
 from models_v2.gl3v.t4c9 import rep9 as R9
 
@@ -40,10 +40,8 @@ def record(group: str, path=reestr.REESTR) -> dict:
 
 
 def n_program(path=reestr.REESTR) -> int:
-    rows = reestr.read(path)
-    last = max(i for i, r in enumerate(rows) if r["kind"] == "reg" and r["id"].startswith(RG.PREFIXES))
-    upto = {(r["id"], r.get("h")) for r in rows[: last + 1] if r["kind"] == "reg" and r["scope"] in reestr.COUNTED_SCOPES}
-    return len(upto) + reestr.n_prior()
+    """N программы на момент регистрации цикла C11: одно определение с `rep11.n_program` (граница — объявленные пары цикла, не префикс; будущие строки не сдвигают, № 178/215)."""
+    return rep11.n_program(path)
 
 
 def files_table(group: str) -> pd.DataFrame:

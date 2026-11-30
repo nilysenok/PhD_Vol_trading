@@ -135,5 +135,44 @@ def coders(text: str, src_name: str, exists, wave: str | None = None) -> tuple[l
     return out + [""], []
 
 
+AGENTY_REL = "docs/otchety/gl3v/OTD/AGENTY.csv"  # журнал задач агентов (пишет дирижёр): волна, лист, роль, модель, задача, итог, время
+AGENTY_HEAD = ("волна", "лист", "роль", "модель_агента", "задача", "итог", "время_мин")
+
+
+def agenty(path: Path, src_name: str = AGENTY_REL, wave: str | None = None) -> tuple[list, list, str | None]:
+    """(строки раздела, отказы, последняя волна): листы волны (по умолчанию последней) из журнала агентов, не из зашитого файла заданий (Р7-SVOD10).
+
+    Заголовок раздела и строка «Снимок файла заданий: волна «…», sha256 …» — как у `coders` (их читает `--check`); sha — по строкам выбранной волны.
+    """
+    import csv
+    if not path.is_file():
+        return [], [f"нет файла {src_name}"], None
+    with path.open(encoding="utf-8", newline="") as f:
+        rd = csv.DictReader(f)
+        if tuple(rd.fieldnames or ()) != AGENTY_HEAD:
+            return [], [f"{src_name}: столбцы {tuple(rd.fieldnames or ())} вместо {AGENTY_HEAD}"], None
+        rows = []
+        for r in rd:
+            extra = r.pop(None, None) or []  # запятая внутри неэкранированного «итога»: лишние поля возвращаются в «итог», последнее поле — время
+            if extra:
+                r["итог"] = ",".join([r["итог"], r["время_мин"]] + extra[:-1])
+                r["время_мин"] = extra[-1]
+            if not (r["время_мин"] or "").strip().isdigit():
+                return [], [f"{src_name}: волна {r['волна']}, лист {r['лист']}: «время_мин» не число ({r['время_мин']!r})"], None
+            rows.append(r)
+    if not rows:
+        return [], [f"{src_name}: нет строк"], None
+    last = rows[-1]["волна"]
+    name = wave or last
+    mine = [r for r in rows if r["волна"] == name]
+    if not mine:
+        return [], [f"{src_name}: нет волны {name}"], last
+    sha = hashlib.sha256("\n".join("\t".join(r[k] for k in AGENTY_HEAD) for r in mine).encode("utf-8")).hexdigest()
+    out = [f"## Чем заняты кодеры (волна {name}; из `{src_name}`)", "", f"Снимок файла заданий: волна «{name}», sha256 {sha}", "",
+           _row(("Лист", "Роль", "Модель агента", "Задача", "Итог", "Время, мин")), "|---|---|---|---|---|---|"]
+    out += [_row((r["лист"], r["роль"], r["модель_агента"], r["задача"], r["итог"], r["время_мин"])) for r in mine]
+    return out + [""], [], last
+
+
 def freeze_names(root: Path) -> list:
     return sorted(p.name for p in (root / "docs/otchety/gl3v").rglob("*FREEZE*.json"))

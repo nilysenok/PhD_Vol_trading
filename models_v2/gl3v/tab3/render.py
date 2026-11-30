@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 import io
 
-from . import blocks, calc, snap as S, spec, tabs, tabs_full
+from . import blocks, calc, cell, snap as S, spec, tabs, tabs_full
 from .readers import Inputs
 from .tabs import COLS
 
@@ -68,6 +68,15 @@ def matrix63(res: dict, rows63: list) -> list:
     return out + [""]
 
 
+def cell_md(rows: list) -> list:
+    """Раздел «Одна клетка — одно число» к таблице 3.6: текущая / лучшая / печать — разные подписанные величины, версия и выпуск FIX из манифеста."""
+    out = ["## Одна клетка — одно число (Р7-SVOD10)", "",
+           "«Текущая» — М17 full рекомендованной версии, «лучшая» — точной версии манифеста FIX (ключи FIX, не общие ключи семи рядов); столбец «итоговый» выше — М17 на общих ключах семи рядов "
+           "и с ними не сравнивается; печать диссертации — full D1 прежней агрегации. Цель достигнута, если текущая ≤ цели. У гибрида — один канал блока `hybrid` (после просмотра, исследовательский).", "",
+           "| " + " | ".join(cell.COLS) + " |", "|" + "---|" * len(cell.COLS)]
+    return out + ["| " + " | ".join(_cell(r[c]).replace("|", "/") for c in cell.COLS) + " |" for r in rows] + [""]
+
+
 def build(snap: dict, inp: Inputs) -> dict:
     res = calc.all_h(snap)
     rows63 = calc.table63(res)
@@ -78,10 +87,11 @@ def build(snap: dict, inp: Inputs) -> dict:
     out = {}
     for no, fn in fns.items():
         rows = fn(inp, res, snap) if fn.__module__.endswith("tabs_full") else fn(inp, res)
-        extra = matrix63(res, rows63) if no == "3.8" else []
+        extra = matrix63(res, rows63) if no == "3.8" else cell_md(cell.rows(inp, snap)) if no == "3.6" else []
         out[f"{spec.OUT_PREFIX}{no}.md"] = table_md(no, rows, extra)
         out[f"{spec.OUT_PREFIX}{no}.csv"] = to_csv(rows, COLS)
-    out[f"{spec.OUT_PREFIX}3.8_63.csv"] = to_csv(rows63, ("модель", "h", "метрика", "значение", "n_ключей", "ряд", "кл", "версия", "статус"))
+    out[f"{spec.OUT_PREFIX}3.6_CELL.csv"] = to_csv(cell.rows(inp, snap), cell.COLS)
+    out[f"{spec.OUT_PREFIX}3.8_63.csv"] =to_csv(rows63, ("модель", "h", "метрика", "значение", "n_ключей", "ряд", "кл", "версия", "статус"))
     out[f"{spec.OUT_PREFIX}B8_TICKERS.csv"] = to_csv(blocks.tickers_rows(res), ("модель", "h", "бумага", "QLIKE"))
     out[f"{spec.OUT_PREFIX}BLOCKS.md"] = "\n".join(["# Блоки В и Е (Р4-TAB3)", "", spec.FULL_NOTE, ""] + blocks.v_blocks(res) + blocks.e_blocks(res)) + "\n"
     return out

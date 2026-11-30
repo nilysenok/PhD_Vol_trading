@@ -12,6 +12,7 @@ KEEP = ("model", "series_id", "kl", "role", "recommended", "m17_full_cal", "m17_
 def _version(v: dict) -> dict:
     out = {k: v.get(k) for k in KEEP}
     out["roles"] = v["r4"]["roles"] if v.get("r4") else []
+    out["numbers"] = {"m17_dev": (v.get("numbers") or {}).get("m17_dev")}  # М17 dev версии — для «сильнейшей по dev» в слайдах и сводке (Р7-SVOD10)
     out["h"] = v["h"]
     out["files"] = [load.rel(p) for p in load.version_files(v)]
     fbw = v.get("files_by_window")
@@ -44,7 +45,7 @@ def build() -> dict:
         d = json.loads(p.read_text(encoding="utf-8"))
         hyb[h] = _hyb(d, h)
         vs = [_version(dict(v, h=h)) for v in d["versions"]]
-        fix[str(h)] = {"file": load.rel(p), "file_sha": load.sha(p), "commit": d.get("commit"), "versions": vs}  # sha FIX — справка, не вход --check
+        fix[str(h)] = {"file": load.rel(p), "file_sha": load.sha(p), "commit": d.get("commit"), "release": d.get("release"), "versions": vs}  # release — номер выпуска из манифеста (Р7-SVOD10)  # sha FIX — справка, не вход --check
     m7 = {f"{m}|{h}": load.m7_files(m, h) for m in spec.M7_FILES for h in spec.HS}
     files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | {f for b in hyb.values() for f in b["files"]}
     for f in sorted(files):

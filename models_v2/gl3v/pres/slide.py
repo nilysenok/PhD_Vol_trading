@@ -6,6 +6,7 @@ import re
 from .src import FINAL, BuildError, Src, cm
 
 STATUSES = ("подтверждается", "изменено", "снято")
+CEILING = "Числа гибрида — потолок: каналы выбраны после просмотра результатов (114), вне выборки не подтверждены; окончательное подтверждение — отложенная проверка Ж7."
 H1_OFF = "H1 (официальная"
 
 
@@ -74,7 +75,13 @@ class Slide:
     def table(self, title: str, header: list[str], rows: list[list[str]], ref: str) -> None:
         self.tables.append((title, header, rows, ref))
 
+    def mentions_hybrid(self) -> bool:
+        parts = [a for a, _, _ in self.cells] + self.prop + self.notes + [t for t, _, _, _ in self.tables] + [" ".join(r) for _, _, rows, _ in self.tables for r in rows]
+        return any("гибрид" in p.lower() for p in parts)
+
     def render(self) -> str:
+        if self.mentions_hybrid() and CEILING not in self.notes:  # числа гибрида — только с «потолок» и «после просмотра» (Р7-SVOD10)
+            self.notes.append(CEILING)
         o = [f"# Слайд {self.num} — {self.title}", "", f"Статус: **{self.status}**", "",
              "## Первоначальное утверждение", ""]
         o += [f"- «{q}» (`{rel}`)" for rel, q in self.orig]

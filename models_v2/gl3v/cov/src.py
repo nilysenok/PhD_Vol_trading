@@ -59,6 +59,14 @@ def manifests(root: Path) -> dict:
     return out
 
 
+def release(root: Path) -> int:
+    """Номер выпуска FIX — поле `release` манифестов FIX_h<h>.json (Р7-SVOD10: номер выпуска из манифеста, не литерал); у трёх горизонтов разный или не число — отказ."""
+    got = {h: json.loads(text(root, f"{OT}/FIX/FIX_h{h}.json")).get("release") for h in HS}
+    if len(set(got.values())) != 1 or not isinstance(got[HS[0]], int):
+        raise SystemExit(f"ОТКАЗ: выпуск FIX в манифестах не один или не число: {got}")
+    return got[HS[0]]
+
+
 def is_control(v: dict) -> bool:
     """Строка HAR-RV без компоненты скачков: в манифесте FIX метка роли «контроль HAR-RV, не замена (101)» (Р5-FIXR6)."""
     return "контроль HAR-RV" in v.get("role", "")

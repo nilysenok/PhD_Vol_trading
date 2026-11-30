@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from . import cells as C
+from . import cur
 from . import src
 from . import status as S
 
@@ -56,7 +57,12 @@ def run() -> int:
         bad.append("статистика не из STAT/FINAL: нужно 9 основных сравнений и 9 пар H1.1–H1.3 × h")
     bad += _m7()
     ids = {(c.model, c.h): c.rec_id for c in cs}
-    if (ids[("HAR-J", 1)], ids[("HAR-J", 5)]) != ("T1S5.h1.Z.K1E1", "T1S4.h5.Cjfe") or ids[("LightGBM", 5)] != "T3S3.h5.S1" or ids[("XGBoost", 5)] != "T2S2.D1" or ids[("XGBoost", 22)] != "T2S4.Kc":  # Р7-W8: рекомендованные по FIX R8 (HAR-J — со скачками, (101), (107))
+    ones = cur.read(src.ROOT)  # Р7-SVOD10: ожидаемые id читаются из манифестов действующего выпуска, не вписаны (после R10 роли меняются)
+    if any(ids[k] != o.cur.sid for k, o in ones.items()) or any(c.rec_id != o.cur.sid for c in cs if c.model != "Гибрид" for o in [ones[(c.model, c.h)]]):
         bad.append("рекомендованная версия не по действующему FIX (толкование (68))")
+    if any(c.best_label != ones[(c.model, c.h)].best.label or c.rec_label != ones[(c.model, c.h)].cur.label for c in cs if c.model != "Гибрид"):
+        bad.append("Р7-SVOD10: «лучшая» ячейки — не точная версия манифеста или подпись версии не из манифеста")
+    if {c.release for c in cs} != {src.release(src.ROOT)}:
+        bad.append("Р7-SVOD10: номер выпуска ячеек не из манифеста")
     print("; ".join(bad) if bad else f"известный ответ ок: S, 12 ячеек, резерв гибрида не достижение, 21 статус с определением, счётчик 1 = {cn['достигнуто'][0]}")
     return 1 if bad else 0

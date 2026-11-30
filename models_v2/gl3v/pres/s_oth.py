@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from . import sostav
+from . import cell, sostav
 from .s_res import HS
 from .s_text import OWNER, TO_CH4
 from .slide import H1_OFF, Slide, caveat, chan, final_row, hyb, vshort
@@ -23,7 +23,7 @@ def slide14(src: Src) -> Slide:
                 tag="H1.6, h1", starts={"Гипотеза": "H1.6:"}, Горизонт="h1", window="full")
     per19 = next(ln for ln in src.lines(tab_md("3.5")) if ln.startswith("**Тест 2019")).strip("* ")
     S.prop += [
-        "Каналы гибрида выпуска FIX R8: " + ". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ". Каналы h1 и h22 выбраны после просмотра результатов: их результаты — исследовательские, не предрегистрированные.",
+        f"Каналы гибрида выпуска FIX {cell.release(src)}: " +". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ". Каналы h1 и h22 выбраны после просмотра результатов: их результаты — исследовательские, не предрегистрированные.",
         "Улучшение гибрида над исправленным HAR-J: " + ". ".join(f"{hyb(src, h)} — p Холма {ph[h]}, {vshort(src, final_row(src, H1_OFF, h), h).replace('; ', ', ')}" for h in HS) + ".",
         f"Воспроизводимость: LightGBM h5 — {lgb}. Старый t h5 из сохранённых рядов — {t5}, первоначальное значение не воспроизводится.",
         f"Окно оценки: {win}. Протокол: {per19}",
@@ -131,7 +131,7 @@ def slide25(src: Src) -> Slide:
     S.table("Таблица 18 ячеек", head, rows, "`TAB/TAB_ITOG_3.8.csv`, столбцы «оригинал», «итоговый»")
     S.prop += [
         f"Слайд 25 обновить таблицей из {total} ячеек (QLIKE, RMSE ×10⁴, MAE ×10⁴ для HAR-J и гибрида по трём горизонтам); итоговые значения заполнены: {filled} из {total}.",
-        "Строка «Гибрид» — каналы выпуска FIX R8: " + ". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ".",
+        f"Строка «Гибрид» — каналы выпуска FIX {cell.release(src)}: " +". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ".",
         f"Метрики — на общих ключах семи рядов (n = {n}); RMSE и MAE — пул строк по уровням RV, ×10⁴; одна версия модели на все три метрики.",
     ]
     S.notes += ["Числа первоначальной таблицы — столбец «было» (источник — `DISS/ISHODNYE.csv` через TAB_ITOG_3.8)."]

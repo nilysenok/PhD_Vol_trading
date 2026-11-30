@@ -4,6 +4,7 @@
    "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
    "file": "docs/otchety/gl3v/FIX/FIX_h1.json",
    "file_sha": "9f761eeae9878e9d2ab75519606e7ae4c3f5a1cc807a5bd054403cad5c2a256d",
+   "release": 9,
    "versions": [
     {
      "files": [
@@ -15,6 +16,9 @@
      "m17_full_raw": 0.4204,
      "model": "HAR-J",
      "n_inputs": 25.0,
+     "numbers": {
+      "m17_dev": 0.2836106420018244
+     },
      "recommended": false,
      "role": "exact",
      "roles": [
@@ -33,6 +37,9 @@
      "m17_full_raw": 0.3762702580980316,
      "model": "HAR-J",
      "n_inputs": 4.0,
+     "numbers": {
+      "m17_dev": 0.28474153679928643
+     },
      "recommended": true,
      "role": "simple",
      "roles": [
@@ -52,6 +59,9 @@
      "m17_full_raw": 0.42171979425686035,
      "model": "HAR-J",
      "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.2838527277475375
+     },
      "recommended": false,
      "role": "extra:прежняя простая и рекомендованная (вытеснена T1S5.h1.Z.K1E1 по (42) и (116))",
      "roles": [],
@@ -68,6 +78,9 @@
      "m17_full_raw": 0.42193391419356335,
      "model": "HAR-J",
      "n_inputs": 4.0,
+     "numbers": {
+      "m17_dev": 0.28385766436375165
+     },
      "recommended": false,
      "role": "extra:контроль HAR-RV, не замена (101)",
      "roles": [],
@@ -84,6 +97,9 @@
      "m17_full_raw": 0.42194667327068924,
      "model": "HAR-J",
      "n_inputs": 4.0,
+     "numbers": {
+      "m17_dev": 0.28437962475772566
+     },
      "recommended": false,
      "role": "extra:контроль HAR-RV, не замена (101)",
      "roles": [],
@@ -100,6 +116,9 @@
      "m17_full_raw": 0.4211,
      "model": "HAR-J",
      "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.2837540228617581
+     },
      "recommended": false,
      "role": "extra:контроль HAR-RV, не замена (101)",
      "roles": [],
@@ -117,6 +136,9 @@
      "m17_full_raw": 0.41681962259225214,
      "model": "XGBoost",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.27917964944177903
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -160,6 +182,9 @@
      "m17_full_raw": 0.4022339571188018,
      "model": "XGBoost",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.2804404530263225
+     },
      "recommended": false,
      "role": "extra:прежняя точная и рекомендованная (вытеснена T2S5.S1 по (59) и (123))",
      "roles": [],
@@ -198,6 +223,9 @@
      "m17_full_raw": 0.408,
      "model": "XGBoost",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.28503265970393804
+     },
      "recommended": false,
      "role": "extra:прежняя точная и простая (вытеснена T2S3.S1 по (59), (92), (119))",
      "roles": [],
@@ -214,6 +242,9 @@
      "m17_full_raw": 0.4196,
      "model": "XGBoost",
      "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.28688399524263913
+     },
      "recommended": false,
      "role": "extra:простая не принята по (42)",
      "roles": [],
@@ -230,6 +261,9 @@
      "m17_full_raw": 0.3737,
      "model": "LightGBM",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.2781
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -252,6 +286,9 @@
      "m17_full_raw": 0.3843,
      "model": "LightGBM",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.2826789741654578
+     },
      "recommended": false,
      "role": "extra:справочно: исходная полная",
      "roles": [],
@@ -264,6 +301,7 @@
    "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
    "file": "docs/otchety/gl3v/FIX/FIX_h22.json",
    "file_sha": "5baf123292c61ed530fa997659d8a455683cc171b083d1d8d2dfd6514d46302a",
+   "release": 9,
    "versions": [
     {
      "files": [
@@ -275,6 +313,9 @@
      "m17_full_raw": 0.89210651699233,
      "model": "HAR-J",
      "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.5323168154520624
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -295,6 +336,9 @@
      "m17_full_raw": 0.9137,
      "model": "HAR-J",
      "n_inputs": 25.0,
+     "numbers": {
+      "m17_dev": 0.5363203303364547
+     },
      "recommended": false,
      "role": "extra:прежняя точная (вытеснена T1c10.J1b по (59), (92), (125) Б1)",
      "roles": [],
@@ -311,6 +355,9 @@
      "m17_full_raw": 0.907295346022385,
      "model": "HAR-J",
      "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.5339923104529513
+     },
      "recommended": false,
      "role": "extra:справочно: ближайшая принятая версия цикла C10",
      "roles": [],
@@ -327,6 +374,9 @@
      "m17_full_raw": 1.0531987221020762,
      "model": "XGBoost",
      "n_inputs": 1.0,
+     "numbers": {
+      "m17_dev": 0.5348865326525375
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -349,6 +399,9 @@
      "m17_full_raw": 1.049445225303377,
      "model": "XGBoost",
      "n_inputs": 1.0,
+     "numbers": {
+      "m17_dev": 0.5357911151729837
+     },
      "recommended": false,
      "role": "extra:прежняя точная и простая (вытеснена T2S4.Kc по (59), (92), (119))",
      "roles": [],
@@ -378,6 +431,9 @@
      "m17_full_raw": 1.075,
      "model": "XGBoost",
      "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.5521706570883446
+     },
      "recommended": false,
      "role": "extra:прежняя точная и простая (вытеснена T2S2.K3 по (59), (92))",
      "roles": [],
@@ -396,6 +452,9 @@
      "m17_full_raw": 1.0755,
      "model": "XGBoost",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.5597199016539611
+     },
      "recommended": false,
      "role": "extra:справочно: исходная полная",
      "roles": [],
@@ -412,6 +471,9 @@
      "m17_full_raw": 0.928,
      "model": "LightGBM",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.5264684408309565
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -449,6 +511,7 @@
    "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
    "file": "docs/otchety/gl3v/FIX/FIX_h5.json",
    "file_sha": "35c52317727f3eac027e1942e0e260be236001c7390b2ad530a26ba8848d0cdb",
+   "release": 9,
    "versions": [
     {
      "files": [
@@ -460,6 +523,9 @@
      "m17_full_raw": 0.7621,
      "model": "HAR-J",
      "n_inputs": 25.0,
+     "numbers": {
+      "m17_dev": 0.3740384753608417
+     },
      "recommended": false,
      "role": "exact",
      "roles": [
@@ -478,6 +544,9 @@
      "m17_full_raw": 0.773552059056503,
      "model": "HAR-J",
      "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.3744272085432785
+     },
      "recommended": true,
      "role": "simple",
      "roles": [
@@ -497,6 +566,9 @@
      "m17_full_raw": 0.7582637769186608,
      "model": "HAR-J",
      "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.37389365836638794
+     },
      "recommended": false,
      "role": "extra:прежняя рекомендованная R9 (вытеснена T1S7.h5.Z.E2P6 по (42) и (123))",
      "roles": [],
@@ -513,6 +585,9 @@
      "m17_full_raw": 0.7588396935396554,
      "model": "HAR-J",
      "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.3742402124666778
+     },
      "recommended": false,
      "role": "extra:прежняя рекомендованная R8 (вытеснена T1c10.E1 по (122) и T1S7.h5.Z.E2P6 по (123))",
      "roles": [],
@@ -529,6 +604,9 @@
      "m17_full_raw": 0.759,
      "model": "HAR-J",
      "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.3741959614344553
+     },
      "recommended": false,
      "role": "extra:контроль HAR-RV, не замена (101)",
      "roles": [],
@@ -545,6 +623,9 @@
      "m17_full_raw": 0.7234,
      "model": "HAR-C",
      "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.37079321689684225
+     },
      "recommended": true,
      "role": "exact",
      "roles": [
@@ -565,6 +646,9 @@
      "m17_full_raw": 0.7624,
      "model": "XGBoost",
      "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.3801950757634889
+     },
      "recommended": false,
      "role": "exact",
      "roles": [
@@ -588,6 +672,9 @@
      "m17_full_raw": 0.7494980052062286,
      "model": "XGBoost",
      "n_inputs": 7.0,
+     "numbers": {
+      "m17_dev": 0.37892720936088
+     },
      "recommended": true,
      "role": "simple",
      "roles": [
@@ -649,6 +736,9 @@
      "m17_full_raw": 0.7492173202233374,
      "model": "XGBoost",
      "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.3774208954440446
+     },
      "recommended": false,
      "role": "extra:прежняя рекомендованная R8 (вытеснена T2S5.K2 по (42) и (123))",
      "roles": [],
@@ -676,6 +766,9 @@
      "m17_full_raw": 0.8094,
      "model": "XGBoost",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.41337920506430487
+     },
      "recommended": false,
      "role": "extra:справочно: исходная полная",
      "roles": [],
@@ -693,6 +786,9 @@
      "m17_full_raw": 0.755665309137918,
      "model": "LightGBM",
      "n_inputs": 15.0,
+     "numbers": {
+      "m17_dev": 0.36848531550220154
+     },
      "recommended": true,
      "role": "simple",
      "roles": [
@@ -735,6 +831,9 @@
      "m17_full_raw": 0.760433129744009,
      "model": "LightGBM",
      "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": 0.36812355753601644
+     },
      "recommended": false,
      "role": "extra:прежняя рекомендованная R8 (вытеснена T3S4.h5.S1 по (42) и (123))",
      "roles": [],
@@ -778,6 +877,9 @@
      "m17_full_raw": 0.7632048172592089,
      "model": "LightGBM",
      "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": 0.36800554091273596
+     },
      "recommended": false,
      "role": "exact",
      "roles": [
@@ -842,6 +944,9 @@
      "m17_full_raw": 0.7631436551480766,
      "model": "LightGBM",
      "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": 0.3741546814120317
+     },
      "recommended": false,
      "role": "extra:прежняя точная и простая (вытеснена T3S2.R2 по (59), (92))",
      "roles": [],
@@ -858,6 +963,9 @@
      "m17_full_raw": 0.8468,
      "model": "LightGBM",
      "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.4035954639463267
+     },
      "recommended": false,
      "role": "extra:справочно: исходная полная",
      "roles": [],
@@ -874,6 +982,9 @@
      "m17_full_raw": 0.7841,
      "model": "LightGBM",
      "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": 0.37657460354821565
+     },
      "recommended": false,
      "role": "extra:промежуточная простая (принята по (42) не простейшая)",
      "roles": [],
@@ -890,6 +1001,9 @@
      "m17_full_raw": 0.7841,
      "model": "LightGBM",
      "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": null
+     },
      "recommended": false,
      "role": "extra:справочно (КЛ перенесена)",
      "roles": [],

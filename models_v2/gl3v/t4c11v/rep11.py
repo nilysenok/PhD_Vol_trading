@@ -40,16 +40,26 @@ def load_unit(out=IO.OUT) -> dict:
     return o["u"]
 
 
+def n_program(path=reestr.REESTR) -> int:
+    """N программы на момент регистрации цикла C11 (В1, Б, В2): пары (id, h) реестра до последней строки регистрации ОБЪЯВЛЕННЫХ пар цикла (`ladder11.all_pairs`, 14) плюс прежние.
+    Граница — по объявленным парам, не по префиксу: строки с префиксом Б/В2, записанные позже и не из объявленных пар, её не сдвигают (№ 178/215)."""
+    rows = reestr.read(path)
+    declared = {(a, str(b)) for a, b in LD.all_pairs()}
+    own = [i for i, r in enumerate(rows) if r["kind"] == "reg" and r["scope"] == "dev" and (r["id"], str(r.get("h"))) in declared]
+    if not own:
+        raise ValueError("цикл 11 не зарегистрирован")
+    upto = {(r["id"], r.get("h")) for r in rows[: own[-1] + 1] if r["kind"] == "reg" and r["scope"] in reestr.COUNTED_SCOPES}
+    return len(upto) + reestr.n_prior()
+
+
 def n_cycle(path=reestr.REESTR) -> dict:
-    """Пары dev `T4C11V1H22.*`, N Холма (без B0 и G) и N программы на момент последней регистрации цикла (по положению строки; хвост реестра не влияет)."""
+    """Пары dev `T4C11V1H22.*`, N Холма (без B0 и G) и N программы на момент регистрации цикла (по положению объявленных пар; хвост реестра не влияет, в том числе строки Б и В2)."""
     rows = reestr.read(path)
     own = [i for i, r in enumerate(rows) if r["kind"] == "reg" and r["scope"] == "dev" and r["id"].startswith(RG.PREFIXES[0])]
     if not own:
         raise ValueError("цикл 11 В1 не зарегистрирован")
-    last = max(i for i, r in enumerate(rows) if r["kind"] == "reg" and r["scope"] == "dev" and r["id"].startswith(RG.PREFIXES))
-    upto = {(r["id"], r.get("h")) for r in rows[: last + 1] if r["kind"] == "reg" and r["scope"] in reestr.COUNTED_SCOPES}
     first = rows[own[0]]
-    return {"всего": len(own), "N": RG.n_holm(path), "программа": len(upto) + reestr.n_prior(), "code_sha": first["code_sha"][:12], "params_sha": first["params_sha"][:12], "время": first["time"]}
+    return {"всего": len(own), "N": RG.n_holm(path), "программа": n_program(path), "code_sha": first["code_sha"][:12], "params_sha": first["params_sha"][:12], "время": first["time"]}
 
 
 def rows_again(u: dict) -> dict:

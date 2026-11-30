@@ -72,7 +72,6 @@ def _us_l4(h: int):
 
 NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW | S8.NEW | S9.NEW  # S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6), S8.NEW — упрощения R8, S9.NEW — версии R9 (HAR-J C10 и S7, XGBoost S5, LightGBM S4); результат 5 элементов: ..., n, src, extra
 RELEASE = 10  # номер выпуска FIX (R10 — канал гибрида h1 = HG цикла 10, самостоятельные версии как в R9, (125); R9 — HAR-J J1b h22 и E2P6 h5, XGBoost S5, LightGBM S4, канал гибрида C9 на h5 и h22; R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
-PIN = "(92) п. 3"  # метка в решении строки «точная»: точной остаётся прежняя версия, хотя принятая простая точнее по dev (Р5-FIXV, ↺ к (92) п. 1)
 
 
 def build_new(team: str, h: int, r: dict) -> dict | None:
@@ -105,7 +104,8 @@ def _roles(vs: list) -> None:
 
 
 def _most_accurate_gate(team: str, h: int, vs: list) -> list:
-    """(59): роль «точная» — у версии с наименьшим М17 dev среди версий той же модели (HAR-C — отдельная модель); версия без числа dev не сравнивается.
+    """(59), (92) п. 1, (126): роль «точная» — у версии с наименьшим М17 dev среди версий той же модели (HAR-C — отдельная модель); версия без числа dev не сравнивается.
+    Исключений нет: метка «(92) п. 3» снята в выпуске R10, прежняя точная идёт отдельной строкой «extra:прежняя точная».
     Исходная полная, если она не наиболее точная, обязана идти справочной строкой («extra:справочно: исходная полная»)."""
     bl = []
     for m in sorted({v["model"] for v in vs}):
@@ -114,7 +114,7 @@ def _most_accurate_gate(team: str, h: int, vs: list) -> list:
         if not mine or not exact:
             continue
         best = min(mine, key=lambda v: v["numbers"]["m17_dev"])
-        if exact[0]["numbers"]["m17_dev"] > best["numbers"]["m17_dev"] + 1e-12 and PIN not in (exact[0].get("r4") or {}).get("decision", ""):
+        if exact[0]["numbers"]["m17_dev"] > best["numbers"]["m17_dev"] + 1e-12:
             bl.append(f"{team}: {m} h{h}: роль «точная» у {exact[0]['series_id']} + {exact[0]['kl']} (М17 dev {exact[0]['numbers']['m17_dev']:.6f}), "
                       f"наиболее точная — {best['series_id']} + {best['kl']} ({best['numbers']['m17_dev']:.6f}) (59)")
     return bl

@@ -3,20 +3,18 @@
 Full — только принятое на dev: ряд читается из `T4C11AH1.F.full_h1.parquet` (`full11a calc`, пары `T4C11AH1.F.full` и `.C2k.full` зарегистрированы до счёта); не принято — F ≡ B0 (= HG цикла 10), новых расчётов нет, отчёт это говорит.
 Рядом печатается часть 2022–2025 отдельной строкой (толкование (114): вне окна выбора, справочно, не выбор). Сравнение — `stat` без правки (импорт): точные версии HAR-J, XGBoost, LightGBM (`final_rows.base_frames`, (98)),
 DM Ньюи–Уэста (HLN, одностороннее «F лучше»), бутстрап, Холм m = 9 (семейство H1). FIX читается только для самостоятельных моделей; выпуск и sha — в шапке. sha кода и карточек — из записи регистрации full-пары (№ 230 а).
-Если FIX переиздан после записи, `--check` сверяет отчёт со своей же таблицей `C11A_FULL_STATS.csv` (классы № 178/215)."""
+`--check` берёт выпуск FIX из шапки файла и пересчитывает статистику из рядов под архивом этого выпуска (`repfix9`, классы № 178/215/222); со своей таблицей `C11A_FULL_STATS.csv` отчёт не сверяется."""
 from __future__ import annotations
 
-import io
 import json
 
 import numpy as np
-import pandas as pd
 
 from models_v2.gl3v.common import reestr, stats
-from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS
+from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS, series as S
 from models_v2.gl3v.t4c11a import full11a as F11, rep11a
 from models_v2.gl3v.t4c4 import tabs
-from models_v2.gl3v.t4c9 import rep9 as R9, repf9 as RF
+from models_v2.gl3v.t4c9 import rep9 as R9, repf9 as RF, repfix9 as FX
 
 DOC = rep11a.DOC
 MODELS, M_FAMILY, PART, COLS = RF.MODELS, RF.M_FAMILY, RF.PART, RF.COLS
@@ -94,13 +92,8 @@ def outputs(check: bool = False) -> dict:
     if sr is None:
         return {"C11A_FULL.md": md_of(None, None, None, "", "")}
     t = RF.tables(sr[0], sr[1], 1)
-    csv_p, md_p = DOC / "C11A_FULL_STATS.csv", DOC / "C11A_FULL.md"
-    fsha, rel = RF.fix_sha(), f"R{json.loads((reestr.ROOT / 'docs/otchety/gl3v/FIX/FIX_h1.json').read_text(encoding='utf-8'))['release']} (текущий манифест `FIX_h*.json`)"
-    if check and csv_p.exists() and md_p.exists():
-        rec = next((ln.split("FIX на момент записи: sha ")[1].split(" ")[0].rstrip(".") for ln in md_p.read_text(encoding="utf-8").splitlines() if "FIX на момент записи" in ln), "")
-        if rec and rec != fsha:                                                         # FIX переиздан после записи: статистика — из собственной таблицы отчёта
-            sts = pd.read_csv(io.StringIO(csv_p.read_text(encoding="utf-8")))
-            rel_old = next((ln.split("выпуск FIX: ")[1].split(". N dev")[0] for ln in md_p.read_text(encoding="utf-8").splitlines() if "выпуск FIX: " in ln), rel)
-            return {"C11A_FULL.md": md_of(sts, t, sr, rec, rel_old)} | {k: v for k, v in _csv(t, sts).items() if k != "C11A_FULL_STATS.csv"}
-    sts = RF.stat_table(stat_rows(sr))
+    paths, fsha = FX.of_report(DOC / "C11A_FULL.md", check)                            # --check: FIX выпуска, записанного в шапке (архив), не живой (№ 178/215/222)
+    rel = f"{FX.release_of(paths, 1)} (текущий манифест `FIX_h*.json`)"                  # номер выпуска — из найденных манифестов, не из живого FIX
+    with S.use_snapshot(FX.snapshot_of(paths)):
+        sts = RF.stat_table(stat_rows(sr))                                              # статистика — пересчётом из рядов, не из собственной таблицы отчёта
     return {"C11A_FULL.md": md_of(sts, t, sr, fsha, rel)} | _csv(t, sts)
