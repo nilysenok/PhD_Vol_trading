@@ -128,8 +128,8 @@ def test_hybrid_reserve_is_never_an_achievement(monkeypatch):
 
 def test_hybrid_h1_o_scale_is_not_target(cs):
     h = cell(cs, "Гибрид", 1)
-    b = L8.hybrid(1)  # R8: канал h1 — HH½ (T4C8H1.F), число — блок манифеста = итог цикла 8 `C8_FULL.md`, шкала О (48)
-    assert h.best == pytest.approx(b["numbers"]["m17_full"], abs=1e-12) and h.best == pytest.approx(L8.report_m17(1), abs=1e-4)
+    b = L8.hybrid(1)  # канал h1 из блока манифеста (R8–R9: HH½ цикла 8, R10: HG цикла 10); число — блок = итог своего цикла `C<цикл>_FULL.md`, шкала О (48)
+    assert h.best == pytest.approx(b["numbers"]["m17_full"], abs=1e-12) and h.best == pytest.approx(L8.report_m17(1, cycle=L8.cycle_of(b)), abs=1e-4)
     assert h.achieved is False and h.best > goal("Гибрид", 1)  # цель 0,300 на шкале О не достигнута
 
 

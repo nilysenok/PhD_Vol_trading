@@ -278,9 +278,20 @@ R9_ROLES = [  # состав R9 из `FIX/IZMENENO_R9.md` («Что в R9») и 
     (5, "LightGBM", "T3S2.R2", {"exact"}),
     (22, "HAR-J", "T1c10.J1b", {"exact", "simplest", "recommended"}),  # (125) Б1: точная = простая = рекомендованная; FINAL — «прежняя точная»
 ]
+R10_ROLES = [  # состав R10 (толкование (126): точная h5 строго по dev, исключение (92) п. 3 снято): новые и перенесённые держатели ролей; прежние точные h5 — `extra:прежняя точная` без ролей
+    (1, "XGBoost", "T2S5.S1", {"exact", "simplest", "recommended"}),
+    (5, "HAR-J", "T1c10.E1", {"exact"}),
+    (5, "HAR-J", "T1S7.h5.Z.E2P6", {"simplest", "recommended"}),
+    (5, "XGBoost", "T2S2.D1", {"exact"}),
+    (5, "XGBoost", "T2S5.K2", {"simplest", "recommended"}),
+    (5, "LightGBM", "T3S4.h5.S1", {"simplest", "recommended"}),
+    (5, "LightGBM", "T3S2.R2", {"exact"}),
+    (22, "HAR-J", "T1c10.J1b", {"exact", "simplest", "recommended"}),
+]
 # канал гибрида по выпускам: цикл по горизонту, ступень, столбец B0, справочный ряд (задание Р7-T8 / `IZMENENO_R9.md`; у каналов R9 справочной строки «против ANC» нет — (125) Б3)
 CHANNELS = {8: {1: (8, "HH½", "lb0", None), 5: (8, "P5½", "lanc", "lf0"), 22: (8, "M22", "lb0", None)},
-            9: {1: (8, "HH½", "lb0", None), 5: (9, "F5c", "lb0", None), 22: (9, "HS22", "lb0", None)}}
+            9: {1: (8, "HH½", "lb0", None), 5: (9, "F5c", "lb0", None), 22: (9, "HS22", "lb0", None)},
+            10: {1: (10, "HG", "lb0", None), 5: (9, "F5c", "lb0", None), 22: (9, "HS22", "lb0", None)}}  # R10: h1 — HG цикла 10 (`T4C10H1.F`), h5 и h22 — цикл 9, как в R9
 
 
 def r8_role_problems(docs: dict, prevs: dict, roles_list: list | None = None) -> list:

@@ -175,11 +175,15 @@ def test_new_roles_series_equal_old_rec_bitwise(old_state):
     run.write(doc, dat, reg, spec.FIX_DIR)
     now = _csv(doc)
     same = [k for k in old_rows if k in now and old_rows[k]["id"] != now[k]["id"]]  # тот же ряд, другой id (переименование (105), `.rec` → `.both`)
+    live, old = _live_old()
+    renamed = sorted(k for k in set(live) & set(old) if live[k] != old[k])  # версии, сменившие тег exact / rec / both против c16f76d8 (читается из манифестов, не зашито)
+    assert sorted(same) == renamed, (same, renamed)  # переименованы ровно они: id зависит от тега
     for k in same:
         a = pd.read_parquet(dat / f"{now[k]['id']}_h{k[0]}.parquet")
         b = pd.read_parquet(dat / f"{old_rows[k]['id']}_h{k[0]}.parquet")
         assert a.equals(b), k
-    assert same, "нет ни одной версии с тем же рядом и другим id: тест ничего не проверил"
+    if not same:  # R10: роли h5 сменились на другие версии, а не переименованием — нет ни одной версии с тем же рядом и другим id
+        pytest.skip("в действующем выпуске нет версий, сменивших тег против c16f76d8: свойство «тот же ряд при переименовании» проверяется только если переименование есть (R4–R9)")
 
 
 def test_ref_units_without_archive_empty_and_exactly_three_in_live():

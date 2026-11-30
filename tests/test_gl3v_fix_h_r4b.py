@@ -53,20 +53,19 @@ def prev_exact_ids(h: int, model: str) -> list:
 
 
 def test_real_manifests_exact_is_most_accurate_by_dev():
-    """Точная = наиболее точная по М17 dev среди версий модели с числом dev. Исключение — только объявленное в решении версии «(92) п. 3» и совпадающее с прежней точной
-    по архиву (читается из манифеста и архива, а не зашито под пару); сам манифест при этом проверен независимо (`test_gl3v_fixt_manifest.py`)."""
-    exceptions = []
+    """Точная = наиболее точная по М17 dev среди версий модели с числом dev — строго, без исключений: с R10 толкование (126) сняло исключение «(92) п. 3» (R9 держал два на h5).
+    Версия с ролью читается из манифеста, прежняя точная — из архива; вытесненная прежняя точная остаётся отдельной строкой без ролей."""
     for h in (1, 5, 22):
         vs = man(h)
         for m in {x["model"] for x in vs}:
             mine = [x for x in vs if x["model"] == m and x["numbers"].get("m17_dev") is not None]
             ex = [x for x in mine if x["role"] == "exact"]
             assert len(ex) == 1, (h, m)
-            if ex[0]["numbers"]["m17_dev"] > min(x["numbers"]["m17_dev"] for x in mine) + 1e-12:
-                assert FL.EXC_92 in ex[0]["r4"]["decision"] and ex[0]["series_id"] in prev_exact_ids(h, m), (h, m, ex[0]["series_id"])
-                exceptions.append((h, m))
-    # исключения два (R9, толкование (125) Б1: HAR-J h5 — точная остаётся FINAL + КЛ1 (0,3740 < 0,3744 рекомендованной); XGBoost h5 — прежняя точная `T2U.Kv.r2`); не более точная точная без объявления была бы красной
-    assert sorted(exceptions) == [(5, "HAR-J"), (5, "XGBoost")]  # порядок моделей в множестве не фиксирован
+            assert ex[0]["numbers"]["m17_dev"] <= min(x["numbers"]["m17_dev"] for x in mine) + 1e-12, (h, m, ex[0]["series_id"])  # ни метки, ни архив не спасают менее точную
+            for sid in prev_exact_ids(h, m):
+                if sid != ex[0]["series_id"]:
+                    old = next(x for x in vs if x["model"] == m and x["series_id"] == sid)
+                    assert old["role"].startswith("extra:прежняя точная") and old["r4"]["roles"] == [], (h, m, sid)
 
 
 def test_mutation_exact_less_accurate_without_declared_exception_is_caught():

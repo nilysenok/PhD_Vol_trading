@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.pres import build, s_oth, s_res, sostav
@@ -38,8 +39,9 @@ def test_slide25_mutant_caveat_removed_is_caught(monkeypatch):
 
 def test_slide7_hybrid_h1_row_no_bare_fix_h1_claim():
     t = _all()["SLAJD_7.md"]
-    row = next(ln for ln in t.splitlines() if ln.startswith("| Гибрид h1 ("))  # R8: подпись строки — с каналом блока манифеста
-    assert "| 39236 |" in row and "T4C8H1.F" in row
+    row = next(ln for ln in t.splitlines() if ln.startswith("| Гибрид h1 ("))  # подпись строки — с каналом блока манифеста (R8–R9 `T4C8H1.F`, R10 `T4C10H1.F`)
+    chan = L8.hybrid(1)["id"]
+    assert "| 39236 |" in row and chan in row
     assert "n = 39236 общих ключей семи рядов" in t and "наборы разные" in t  # оговорка о ключах — примечание таблицы (слайд 7), не в строке
     assert not re.search(r"(?<!ряд с )(?<!но «итог» — )на ключах FIX_h1", row)
 

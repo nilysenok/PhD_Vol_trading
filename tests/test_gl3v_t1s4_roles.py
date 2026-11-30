@@ -19,10 +19,7 @@ def man(*versions) -> dict:
     return {"versions": [{"model": "HAR-J", "series_id": s, "r4": {"roles": r}} for s, r in versions]}
 
 
-DEFECT_S4 = "дефект кода Б-T11-1 (RED_R9.md): `s4_spec.spec_of_series_id` не знает T1S7.h5.* и T1c10.*; проверка не ослаблена, метка снимается после исправления и перерегистрации T1S4 (XPASS strict краснит)"
-
-
-@pytest.mark.parametrize("h", [1, pytest.param(5, marks=pytest.mark.xfail(strict=True, reason=DEFECT_S4))])
+@pytest.mark.parametrize("h", [1, 5])
 def test_every_harj_role_in_fix_has_jump_feature(h):
     assert S.roles_without_jump({h: live(h)}) == []
 
@@ -58,7 +55,6 @@ def test_t1s5_roles_of_live_fix_h1_have_jump_by_t1s5_own_spec():
     assert not S5.has_jump(tuple(r for r in S5.BASE_REGS if not r.startswith("J")))  # контроль без скачка (HAR-RV) определяется
 
 
-@pytest.mark.xfail(strict=True, reason=DEFECT_S4)
 def test_every_harj_role_in_fix_has_jump_feature_h22():
     """h22: все роли HAR-J (точная, простая, рекомендованная) — `T1-FULL-FINAL` с блоком скачков; счёта не нужно."""
     assert S.roles_without_jump({22: live(22)}) == []
@@ -90,7 +86,6 @@ def r6_manifest(h: int) -> dict:
     return d
 
 
-@pytest.mark.xfail(strict=True, reason=DEFECT_S4)
 def test_previous_fix_h1_h5_violations_are_exactly_the_harrv_roles_and_live_has_none():
     """Проверка красная на прежнем выпуске ровно на тех ролях, которые держал HAR-RV (id берутся из архива, не зашиты), и чистая на действующем:
     выпуск по (101) переносит эти строки в контроль без ролей (мутант «роли остались на HAR-RV» = прежний выпуск)."""

@@ -49,7 +49,6 @@ def test_index_lists_all_slides_and_dependency_note(rendered):
     assert "FINAL_ZH5.csv" in idx and "резерв" not in idx  # id каналов индекс не перечисляет (они в блоке манифеста и в подписи слайдов — `test_gl3v_pres_claims::test_channel_labels_are_in_slides_with_hybrid_numbers`)
 
 
-@pytest.mark.xfail(strict=True, reason="дефект кода: подпись «выпуска FIX R8» зашита литералом в pres/s_oth.py (26, 134), s_text.py (26), s_res.py (31); на R9 слайды 3, 7, 14, 25 называют R8 при каналах цикла 9 — RED_R9.md, Б-T11-1")
 def test_slides_name_only_the_live_fix_release(rendered):
     """Номер выпуска FIX в тексте слайдов (если назван) — действующий; каналы h5 и h22 принадлежат R9, а слайды не должны называть их каналами R8."""
     named = {(name, int(n)) for name, t in rendered.items() for n in re.findall(r"FIX R(\d+)", t)}

@@ -29,6 +29,8 @@ R7_SPEC_SHA = "54b7529ff109e3db33d9de922032260f4f3d694c0261ecd09447c1c027012431"
 C8_SERIES = L8.C8_SERIES
 LIVE = {h: FL.load(h) for h in FL.HS}  # действующий выпуск (после заморозки R9 — R9)
 DOCS = {h: FL.chain(h, 8) for h in FL.HS}  # R8 — закрытый выпуск: проверяется по своему архиву (имя = коммит заменившего R9), не по живому манифесту (класс № 178)
+R9 = {h: FL.chain(h, 9) for h in FL.HS}  # R9 — закрытый выпуск (с R10 — архив под именем коммита R10); тесты R9 идут по нему, не пропускаются
+R9_SPEC = FL.FIX / "FIX_R4_SPEC.csv" if L8.release(1) == 9 else FL.spec_archive(FL.chain(1, 10))  # спецификация R9: живая, пока R9 действует; потом — архив под коммитом R10
 R7 = {h: json.loads((FL.ARH / f"FIX_h{h}_{R7_COMMIT}.json").read_text(encoding="utf-8")) for h in FL.HS}  # выпуск R7 из архива (основа синтетического R8)
 R6 = {h: json.loads((FL.ARH / f"FIX_h{h}_{R7[h]['commit'][:8]}.json").read_text(encoding="utf-8")) for h in FL.HS}  # прежний для R7 (архив по имени коммита R7)
 
@@ -302,7 +304,7 @@ def test_r8_hybrid_block_on_three_horizons_from_manifest(h):
 def test_r8_roles_from_spec_and_manifest():
     """Роли R8: новые версии и сохранившиеся точные несут ровно свои роли; спецификация R8 (архив) = манифест R8; прежние держатели ролей — `extra:` без рекомендации."""
     assert L8.r8_role_problems(DOCS, R7) == []
-    assert L8.spec_problems(L8.spec_rows(FL.spec_archive(LIVE[1])), DOCS) == []
+    assert L8.spec_problems(L8.spec_rows(FL.spec_archive(FL.chain(1, 9))), DOCS) == []  # спецификация R8 — архив под именем коммита R9, а не действующего выпуска (класс № 178)
     assert L8.holders(DOCS[1]["versions"], "HAR-J", "recommended") == ["T1S5.h1.Z.K1E1"]
     assert not any(v["series_id"] == "T1S4.h1.R1" and v["r4"]["roles"] for v in DOCS[1]["versions"])  # прежняя рекомендованная — справочная
 
@@ -395,45 +397,37 @@ def test_r7_pins_are_the_live_release_or_its_archive():
 @pytest.mark.parametrize("h", FL.HS)
 def test_r9_hybrid_block_on_three_horizons_from_manifest(h):
     """Канал гибрида R9 в манифесте: h1 — `T4C8H1.F` (HH½, остаётся C8), h5 — `T4C9H5.F` (F5c), h22 — `T4C9H22.F` (HS22); блок чист (sha, числа — независимый пересчёт), число full = итог своего цикла."""
-    if L8.release(h) != 9:
-        pytest.skip(f"h{h}: действующий выпуск {L8.release(h)}, не R9 (R9 — архив, проверяет тест R10)")
-    assert L8.hybrid_problems(h, LIVE[h], 9) == []
+    assert L8.hybrid_problems(h, R9[h], 9) == []  # R9 закрыт: по своему архиву, не по живому манифесту (класс № 178)
 
 
 def test_r9_roles_from_spec_and_manifest():
     """Роли R9 (`FIX/IZMENENO_R9.md`, (125) Б1): новые/перенесённые версии несут ровно свои роли; спецификация = манифест; HAR-J h22 — точная = простая = рекомендованная `T1c10.J1b`, FINAL — «прежняя точная»;
     HAR-J h5 — точная остаётся FINAL (исключение (92) п. 3, (125) Б1); прежние держатели ролей (R8) — `extra:` без рекомендации."""
-    if L8.release(1) != 9:
-        pytest.skip("действующий выпуск не R9")
     prevs = {h: DOCS[h] for h in FL.HS}
-    assert L8.r8_role_problems(LIVE, prevs, L8.R9_ROLES) == []
-    assert L8.spec_problems(L8.spec_rows(), LIVE) == []
-    assert L8.holders(LIVE[22]["versions"], "HAR-J", "exact") == L8.holders(LIVE[22]["versions"], "HAR-J", "recommended") == ["T1c10.J1b"]
-    final22 = next(v for v in LIVE[22]["versions"] if v["series_id"] == "T1-FULL-FINAL")
+    assert L8.r8_role_problems(R9, prevs, L8.R9_ROLES) == []
+    assert L8.spec_problems(L8.spec_rows(R9_SPEC), R9) == []
+    assert L8.holders(R9[22]["versions"], "HAR-J", "exact") == L8.holders(R9[22]["versions"], "HAR-J", "recommended") == ["T1c10.J1b"]
+    final22 = next(v for v in R9[22]["versions"] if v["series_id"] == "T1-FULL-FINAL")
     assert final22["r4"]["roles"] == [] and final22["role"].startswith("extra:прежняя точная") and not final22["recommended"]
-    assert FL.EXC_92 in next(v for v in LIVE[5]["versions"] if v["series_id"] == "T1-FULL-FINAL")["r4"]["decision"]  # исключение h5 объявлено в решении версии
-    assert not any(v["series_id"] == "T1c10.E1" and v["r4"]["roles"] for v in LIVE[5]["versions"])  # прежняя рекомендованная R9 — справочная
+    assert FL.EXC_92 in next(v for v in R9[5]["versions"] if v["series_id"] == "T1-FULL-FINAL")["r4"]["decision"]  # исключение h5 объявлено в решении версии
+    assert not any(v["series_id"] == "T1c10.E1" and v["r4"]["roles"] for v in R9[5]["versions"])  # прежняя рекомендованная R9 — справочная
 
 
 @pytest.mark.parametrize("h", FL.HS)
 def test_r9_archive_of_r8_by_commit_name_is_bitwise_to_r8_and_versions_kept(h):
     """Архив R8 под именем коммита действующего манифеста: release 8, в R9 все версии R8 сохранены (sha рядов и числа), спецификация R8 лежит рядом; прежние id R8 не исчезли."""
-    if L8.release(h) != 9:
-        pytest.skip(f"h{h}: действующий выпуск не R9")
-    arch = FL.ARH / f"FIX_h{h}_{LIVE[h]['commit'][:8]}.json"
+    arch = FL.ARH / f"FIX_h{h}_{R9[h]['commit'][:8]}.json"
     assert arch.exists() and json.loads(arch.read_text(encoding="utf-8")) == DOCS[h] and DOCS[h]["release"] == 8
-    assert FL.reissue_problems(DOCS[h]["versions"], LIVE[h]["versions"], strict=False) == []
-    assert FL.spec_archive(LIVE[h]).exists()
+    assert FL.reissue_problems(DOCS[h]["versions"], R9[h]["versions"], strict=False) == []
+    assert FL.spec_archive(R9[h]).exists()
 
 
 def test_r9_new_versions_pending_or_backed_by_a_report():
     """Новые версии R9 против архива R8: статус «воспроизведено» / «с замечаниями» — только при строке реестра вердиктов с id; ссылка на решение есть у каждой."""
-    if L8.release(1) != 9:
-        pytest.skip("действующий выпуск не R9")
-    new = {sid for h in FL.HS for sid in (v["series_id"] for v in LIVE[h]["versions"] if FL.key(v) not in {FL.key(o) for o in DOCS[h]["versions"]})}
+    new = {sid for h in FL.HS for sid in (v["series_id"] for v in R9[h]["versions"] if FL.key(v) not in {FL.key(o) for o in DOCS[h]["versions"]})}
     assert {sid for _, _, sid, _ in L8.R9_ROLES} - {"T1-FULL-FINAL", "T2U.Kv.r2", "T3S2.R2"} <= new  # новые версии R9 из задания
     for h in FL.HS:
-        assert L8.decision_problems(LIVE[h]["versions"], DOCS[h]["versions"]) == [], h
+        assert L8.decision_problems(R9[h]["versions"], DOCS[h]["versions"]) == [], h
 
 
 def test_r9_manifest_status_of_new_items_and_hybrid_equals_registry():

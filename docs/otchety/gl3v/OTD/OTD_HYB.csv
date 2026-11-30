@@ -289,49 +289,49 @@
 (б) ANC и LIN,LIN | 1,Лет лучше (full),—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
 (б) ANC и LIN,LIN | 1,Бумаг лучше (full),—,docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
 (б) ANC и LIN,LIN | 1,Доля отказов θ = 0,"4,3 % (47 активных месяцев из 60)",docs/otchety/gl3v/T4/C7/C7_R1.csv; docs/otchety/gl3v/T4/C7/C7_DEV.md:7; docs/otchety/gl3v/T4/C7/C7_RFIT.csv; docs/otchety/gl3v/T4/C7/C7_FULL_STATS.csv; docs/otchety/gl3v/FIX/FIX_h5.json
-(в) сравнение,dev | 1 | H1.4,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.4,"Δ, % (плюс — лучше базы)","4,958",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.4,p DM (односторонний),"8,2e-08",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.4,p Холма,"7,4e-07",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.4,p бутстрапа,"1,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.4,p бутстрапа с Холмом,"9,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,"Δ, % (плюс — лучше базы)","7,137",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p DM (односторонний),"1,5e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p Холма,"1,2e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p бутстрапа,"4,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.4,p бутстрапа с Холмом,"0,0028",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.5,База,XGBoost: T2S5.S1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,"Δ, % (плюс — лучше базы)","3,450",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,p DM (односторонний),"7,9e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,p Холма,"0,0037",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,p бутстрапа,"0,0117",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.5,p бутстрапа с Холмом,"0,0351",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,"Δ, % (плюс — лучше базы)","5,663",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p DM (односторонний),"0,0024",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p Холма,"0,0095",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p бутстрапа,"0,0137",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.5,p бутстрапа с Холмом,"0,0411",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.6,База,LightGBM: T3c5.F2f (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,"Δ, % (плюс — лучше базы)","3,089",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,p DM (односторонний),"1,5e-06",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,p Холма,"1,2e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,p бутстрапа,"1,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 1 | H1.6,p бутстрапа с Холмом,"9,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,"Δ, % (плюс — лучше базы)","5,310",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p DM (односторонний),"5,2e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p Холма,"0,0031",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p бутстрапа,"0,0034",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 1 | H1.6,p бутстрапа с Холмом,"0,0204",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.6,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 1 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.4,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,"Δ, % (плюс — лучше базы)","3,503",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,p DM (односторонний),"0,0045",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,p Холма,"0,0135",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,p бутстрапа,"0,0087",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.4,p бутстрапа с Холмом,"0,0348",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,База,HAR-J: T1c10.E1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,"Δ, % (плюс — лучше базы)","3,465",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p DM (односторонний),"0,0032",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p Холма,"0,0095",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p бутстрапа,"0,0054",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.4,p бутстрапа с Холмом,"0,0270",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.5,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,База,XGBoost: T2U.Kv.r2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,"Δ, % (плюс — лучше базы)","5,065",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,p DM (односторонний),"3,6e-06",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,p Холма,"2,5e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,p бутстрапа,"3,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.5,p бутстрапа с Холмом,"0,0018",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,База,XGBoost: T2S2.D1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,"Δ, % (плюс — лучше базы)","4,367",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p DM (односторонний),"5,9e-06",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p Холма,"5,3e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p бутстрапа,"1,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.5,p бутстрапа с Холмом,"9,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.6,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
@@ -340,7 +340,7 @@
 (в) сравнение,dev | 5 | H1.6,p DM (односторонний),"0,0267",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.6,p Холма,"0,0534",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.6,p бутстрапа,"0,0181",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 5 | H1.6,p бутстрапа с Холмом,"0,0362",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 5 | H1.6,p бутстрапа с Холмом,"0,0411",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.6,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 5 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.4,Гибрид,"T4C9H22.F: HS22 = ⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
@@ -356,9 +356,9 @@
 (в) сравнение,dev | 22 | H1.5,База,XGBoost: T2S4.Kc (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.5,"Δ, % (плюс — лучше базы)","7,314",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.5,p DM (односторонний),"3,6e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 22 | H1.5,p Холма,"2,2e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p Холма,"2,5e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.5,p бутстрапа,"2,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 22 | H1.5,p бутстрапа с Холмом,"0,0014",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.5,p бутстрапа с Холмом,"0,0016",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.6,Гибрид,"T4C9H22.F: HS22 = ⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
@@ -367,61 +367,61 @@
 (в) сравнение,dev | 22 | H1.6,p DM (односторонний),"7,3e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.6,p Холма,"0,0037",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.6,p бутстрапа,"0,0058",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,dev | 22 | H1.6,p бутстрапа с Холмом,"0,0290",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,dev | 22 | H1.6,p бутстрапа с Холмом,"0,0270",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.6,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,dev | 22 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,"Δ, % (плюс — лучше базы)","3,501",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,p DM (односторонний),"1,6e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,p Холма,"1,4e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,p бутстрапа,"2,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.4,p бутстрапа с Холмом,"0,0018",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,"Δ, % (плюс — лучше базы)","6,667",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p DM (односторонний),"2,3e-06",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p Холма,"2,1e-05",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p бутстрапа,"1,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.4,p бутстрапа с Холмом,"9,0e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.5,База,XGBoost: T2S5.S1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,"Δ, % (плюс — лучше базы)","2,391",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,p DM (односторонний),"0,0149",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,p Холма,"0,0596",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,p бутстрапа,"0,0292",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,p бутстрапа с Холмом,"0,1168",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.5,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,"Δ, % (плюс — лучше базы)","5,593",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p DM (односторонний),"0,0056",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p Холма,"0,0339",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p бутстрапа,"0,0184",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,p бутстрапа с Холмом,"0,1001",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,Гибрид,"T4C8H1.F: HH½ = ½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1); ключи FIX; исследовательская, после просмотра (114): точка HH½ известна до счёта",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,Гибрид,"T4C10H1.F: HG = ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.6,База,LightGBM: T3c5.F2f (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,"Δ, % (плюс — лучше базы)","3,492",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,p DM (односторонний),"0,0023",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,p Холма,"0,0155",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,p бутстрапа,"0,0156",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 1 | H1.6,p бутстрапа с Холмом,"0,0936",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,"Δ, % (плюс — лучше базы)","6,659",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p DM (односторонний),"0,0030",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p Холма,"0,0213",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p бутстрапа,"0,0143",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 1 | H1.6,p бутстрапа с Холмом,"0,1001",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.6,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 1 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.4,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.4,База,HAR-J: T1-FULL-FINAL (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.4,"Δ, % (плюс — лучше базы)","1,983",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,База,HAR-J: T1c10.E1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,"Δ, % (плюс — лучше базы)","1,678",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.4,p DM (односторонний),"9,5e-04",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.4,p Холма,"0,0076",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.4,p бутстрапа,"0,0022",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.4,p бутстрапа с Холмом,"0,0176",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p бутстрапа,"0,0020",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.4,p бутстрапа с Холмом,"0,0160",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.5,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,База,XGBoost: T2U.Kv.r2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,"Δ, % (плюс — лучше базы)","1,479",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,p DM (односторонний),"0,0022",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,p Холма,"0,0155",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,p бутстрапа,"0,0051",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,p бутстрапа с Холмом,"0,0357",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.5,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,База,XGBoost: T2S2.D1 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,"Δ, % (плюс — лучше базы)","0,192",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p DM (односторонний),"0,4523",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p Холма,"0,4523",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p бутстрапа,"0,4859",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,p бутстрапа с Холмом,"0,4859",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.5,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,Гибрид,"T4C9H5.F: F5c = ⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,База,LightGBM: T3S2.R2 (KL1),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,"Δ, % (плюс — лучше базы)","2,040",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,p DM (односторонний),"0,1398",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.6,p Холма,"0,1649",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p Холма,"0,2795",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,p бутстрапа,"0,1558",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 5 | H1.6,p бутстрапа с Холмом,"0,1558",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 5 | H1.6,p бутстрапа с Холмом,"0,3116",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 5 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.4,Гибрид,"T4C9H22.F: HS22 = ⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
@@ -430,25 +430,25 @@
 (в) сравнение,full | 22 | H1.4,p DM (односторонний),"0,0087",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.4,p Холма,"0,0433",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.4,p бутстрапа,"0,0159",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 22 | H1.4,p бутстрапа с Холмом,"0,0936",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.4,p бутстрапа с Холмом,"0,1001",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.4,Статус,подтверждена по принятому критерию,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.4,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,Гибрид,"T4C9H22.F: HS22 = ⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,База,XGBoost: T2S4.Kc (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,"Δ, % (плюс — лучше базы)","23,385",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,p DM (односторонний),"0,0825",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 22 | H1.5,p Холма,"0,1649",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p Холма,"0,2474",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,p бутстрапа,"0,0754",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 22 | H1.5,p бутстрапа с Холмом,"0,1508",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.5,p бутстрапа с Холмом,"0,2262",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,Статус,не подтверждена,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.5,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,Гибрид,"T4C9H22.F: HS22 = ⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров); ключи FIX; принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,База,LightGBM: T3c3.F3 (KL0),docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,"Δ, % (плюс — лучше базы)","13,049",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,p DM (односторонний),"0,0227",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 22 | H1.6,p Холма,"0,0682",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p Холма,"0,0910",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,p бутстрапа,"0,0438",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
-(в) сравнение,full | 22 | H1.6,p бутстрапа с Холмом,"0,1314",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
+(в) сравнение,full | 22 | H1.6,p бутстрапа с Холмом,"0,1752",docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,Статус,подтверждена частично,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (в) сравнение,full | 22 | H1.6,Резерв,нет,docs/otchety/gl3v/STAT/FINAL_ZH1.csv
 (г1) перенос в C7,"V7 (cfg8) | якорь w·ℓ — разрыв ML–ядро как регрессор остатка, w — общий скаляр с помесячной переоценкой (REK1 1.5, 1.6)",Элемент C7,"ANC: w·ℓ, w ∈ [0, 1] общий, ℓ = ln(M/F_K)",docs/otchety/gl3v/T4/C7/ARH7.md:141

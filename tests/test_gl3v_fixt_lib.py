@@ -70,9 +70,10 @@ def derived_roles(v: dict) -> list:
     return (["exact"] if v["role"] == "exact" else []) + (["simplest", "recommended"] if v["recommended"] else [])
 
 
-def role_problems(vs: list, prev_vs: list | None = None) -> list:
+def role_problems(vs: list, prev_vs: list | None = None, exception_92: bool = True) -> list:
     """Нарушения ролей: контроль HAR-RV с ролью; r4.roles ≠ выведенным из role/recommended; роль не у одной версии модели; точная не наиболее точная по dev
-    без объявленного исключения (92) п. 3 (тогда она обязана быть точной и в прежнем выпуске)."""
+    без объявленного исключения (92) п. 3 (тогда она обязана быть точной и в прежнем выпуске). `exception_92=False` — выпуск R10 и позже ((126): исключение снято,
+    точная строго наиболее точная по dev, метка в решении не спасает)."""
     bad = [f"контроль {v['series_id']} {v['kl']} несёт роли {v['r4']['roles']}" for v in vs if is_control(v) and (v["r4"]["roles"] or v["recommended"])]
     for v in vs:
         want = [] if is_control(v) else derived_roles(v)
@@ -87,7 +88,7 @@ def role_problems(vs: list, prev_vs: list | None = None) -> list:
         nums = [x["numbers"].get("m17_dev") for x in mine if x["numbers"].get("m17_dev") is not None]
         if ex and ex[0]["numbers"].get("m17_dev") is not None and ex[0]["numbers"]["m17_dev"] > min(nums) + 1e-12:
             old_ex = [x["series_id"] for x in (prev_vs or []) if x["model"] == m and "exact" in x["r4"]["roles"]]
-            if EXC_92 not in ex[0]["r4"]["decision"] or ex[0]["series_id"] not in old_ex:
+            if not exception_92 or EXC_92 not in ex[0]["r4"]["decision"] or ex[0]["series_id"] not in old_ex:
                 bad.append(f"{m}: точная {ex[0]['series_id']} не наиболее точная по dev и не объявлена прежней точной (92) п. 3")
     return bad
 

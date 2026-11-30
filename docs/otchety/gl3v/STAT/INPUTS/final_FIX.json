@@ -1,29 +1,29 @@
 {
  "1": {
-  "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
+  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
   "hybrid": {
-   "form": "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)",
+   "form": "ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
    "frame": {
     "base": {
      "col": "lb0",
-     "label": "B0 = D1 над L (`T4C4K.F`, цикл 4)"
+     "label": "B0 = HH½ (гибрид h1 цикла 8, `T4C8H1.F`)"
     },
-    "file": "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet",
+    "file": "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet",
     "forecast": "lnf",
     "log": true,
     "target": "y"
    },
    "h": 1,
-   "id": "T4C8H1.F",
+   "id": "T4C10H1.F",
    "kl": "KL0",
    "series": {
-    "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
-    "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6"
+    "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879",
+    "data/regen/gl3v/T4/T4C10H1.unit_h1_O.pkl": "94cd0e2dcba301693bd0bdc718c583cb600327f2acaf1e968e6bb9762c69fae8"
    },
-   "special": "исследовательская, после просмотра (114): точка HH½ известна до счёта",
-   "stage": "HH½"
+   "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",
+   "stage": "HG"
   },
-  "manifest_sha256": "9f761eeae9878e9d2ab75519606e7ae4c3f5a1cc807a5bd054403cad5c2a256d",
+  "manifest_sha256": "26dc001fa58782c0d7763d0174785086f58ebcfa1a1ac2407cb0dfb1fa3e7554",
   "versions": [
    {
     "h": 1,
@@ -257,7 +257,7 @@
   ]
  },
  "22": {
-  "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
+  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
   "hybrid": {
    "form": "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -280,7 +280,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",
    "stage": "HS22"
   },
-  "manifest_sha256": "5baf123292c61ed530fa997659d8a455683cc171b083d1d8d2dfd6514d46302a",
+  "manifest_sha256": "e0e1ab44576535a8d10ea385213806a2ad562320467ffdf4385bde93662efd03",
   "versions": [
    {
     "h": 22,
@@ -426,7 +426,7 @@
   ]
  },
  "5": {
-  "commit": "5c425631c3c2696cb9a66d3cbdc45b8e3e294a77",
+  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
   "hybrid": {
    "form": "⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -449,7 +449,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",
    "stage": "F5c"
   },
-  "manifest_sha256": "35c52317727f3eac027e1942e0e260be236001c7390b2ad530a26ba8848d0cdb",
+  "manifest_sha256": "1773c0996e9d00576a5d3dfaaf9ea2316b7fb8b790e816a2411304ec945eef01",
   "versions": [
    {
     "h": 5,
@@ -460,7 +460,7 @@
      "m17_dev": 0.3740384753608417
     },
     "recommended": false,
-    "role": "exact",
+    "role": "extra:прежняя точная (вытеснена T1c10.E1 по (59), (92), (126))",
     "series": {
      "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet": "3e832f51589506c5c3c642a63767a6d3be8975685c6b1bfa61ef012e53c3dbbd",
      "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet": "f13db02d9ad8e2bc0bffd4e6f14cd8324b05d109ae2b92d9d920077c6b9d5ed0",
@@ -494,7 +494,7 @@
      "m17_dev": 0.37389365836638794
     },
     "recommended": false,
-    "role": "extra:прежняя рекомендованная R9 (вытеснена T1S7.h5.Z.E2P6 по (42) и (123))",
+    "role": "exact",
     "series": {
      "data/regen/gl3v/T1/T1c10.E1.KL0.dev.h5.parquet": "885326f471b222ee7701ea5d8a27e9713047ddb5fb64a2fbe7aa245e1dc9edf0",
      "data/regen/gl3v/T1/T1c10.E1.KL1.dev.h5.parquet": "b727e84a33b3d94212dba43635381fb333d92ee1080e7db44319d12c25916bc9",
@@ -562,7 +562,7 @@
      "m17_dev": 0.3801950757634889
     },
     "recommended": false,
-    "role": "exact",
+    "role": "extra:прежняя точная (вытеснена T2S2.D1 по (59), (92), (126))",
     "series": {
      "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
      "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet": "54ea466321fbc82729a1457184d5ae35ece17c49afcafe0a6712245b74dbb838",
@@ -628,7 +628,7 @@
      "m17_dev": 0.3774208954440446
     },
     "recommended": false,
-    "role": "extra:прежняя рекомендованная R8 (вытеснена T2S5.K2 по (42) и (123))",
+    "role": "exact",
     "series": {
      "data/regen/gl3v/U/T2S2/D1_h5_s42.parquet": "6827a4ac49770794fa13c80a8849ee2f33116ffd357da6cafcf7d56bfa2058f3",
      "data/regen/gl3v/U/T2S2/D1_h5_s43.parquet": "172c7a5968dfb7ace10733333d061b61f49657ec01b512ce955b8293ea3a2c2a",
@@ -839,8 +839,8 @@
  "extra": {
   "files": {
    "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
-   "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
-   "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6",
+   "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879",
+   "data/regen/gl3v/T4/T4C10H1.unit_h1_O.pkl": "94cd0e2dcba301693bd0bdc718c583cb600327f2acaf1e968e6bb9762c69fae8",
    "data/regen/gl3v/T4/T4C9H22.F.full_h22.parquet": "02d5d0d6d0682428a5480d9d375f16e8bfb3d0089cd5098de7474eba81b35864",
    "data/regen/gl3v/T4/T4C9H22.unit_h22_O.pkl": "fe31c178d6b756ce3a4aad67ada118728f2641d6054d50ea688c1dcf445fb40d",
    "data/regen/gl3v/T4/T4C9H5.F.full_h5.parquet": "f62377f3d9fa550e84ada6a9bd5c6326fc9abc89dcbca6baecbd3130ad654419",
@@ -848,26 +848,26 @@
   },
   "hybrid": {
    "1": {
-    "form": "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)",
+    "form": "ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
     "frame": {
      "base": {
       "col": "lb0",
-      "label": "B0 = D1 над L (`T4C4K.F`, цикл 4)"
+      "label": "B0 = HH½ (гибрид h1 цикла 8, `T4C8H1.F`)"
      },
-     "file": "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet",
+     "file": "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet",
      "forecast": "lnf",
      "log": true,
      "target": "y"
     },
     "h": 1,
-    "id": "T4C8H1.F",
+    "id": "T4C10H1.F",
     "kl": "KL0",
     "series": {
-     "data/regen/gl3v/T4/T4C8H1.F.full_h1.parquet": "fdc425f90202a87af1bced624fcbd7e780f5b9dfc53a1a6b87216a1ab12055f3",
-     "data/regen/gl3v/T4/T4C8H1.unit_h1_O.pkl": "922a6c1e7fc82d02ea92fe9b99ccc675b17d5fcc46b4f93e902f027b2259ead6"
+     "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879",
+     "data/regen/gl3v/T4/T4C10H1.unit_h1_O.pkl": "94cd0e2dcba301693bd0bdc718c583cb600327f2acaf1e968e6bb9762c69fae8"
     },
-    "special": "исследовательская, после просмотра (114): точка HH½ известна до счёта",
-    "stage": "HH½"
+    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",
+    "stage": "HG"
    },
    "22": {
     "form": "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)",
@@ -914,7 +914,7 @@
     "stage": "F5c"
    }
   },
-  "n_registry": 39406,
+  "n_registry": 39485,
   "ni_fix_sha": "7ac3ba617e9aa3bbf02ea9a2673cd563be16f87c0056c03cc9b48b8bed1205eb"
  }
 }

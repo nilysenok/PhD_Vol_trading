@@ -26,6 +26,13 @@ ARCH_SHA = {  # sha архивов `FIX/arhiv/`: архив не перезап�
     "FIX_h1_e62e88e7.json": "47396bbd794ce3157e9596ef6ca8e973dc74ba6db1186cd46d103adfd5c1ab92",
     "FIX_h5_e62e88e7.json": "8bb9930b3eb503a7c915f477143dc1d6ff813fd47fe5ec530bf3ff9ed8a39ae1",
     "FIX_h22_e62e88e7.json": "1a8def546670c757eed09c37f4264ec529c8b49fe664f0b585b6b6842ccbda78",
+    # выпуск R8 (архив при заморозке R9, имя — коммит манифеста R9) и выпуск R9 (архив при заморозке R10, имя — коммит манифеста R10, `af412bcc`)
+    "FIX_h1_5c425631.json": "32463d11e2aa352c7ce889936f357e42a4af7ac4e37541dd12ee09516f81247d",
+    "FIX_h5_5c425631.json": "654638e1f04533bfed37750b284e1fc0dd7cc8332305915c65150e25f5d8d59d",
+    "FIX_h22_5c425631.json": "02c0cc438a54a480169f2631690a72bfc604cba47b78d6f8a26025cd44dc6b73",
+    "FIX_h1_af412bcc.json": "9f761eeae9878e9d2ab75519606e7ae4c3f5a1cc807a5bd054403cad5c2a256d",
+    "FIX_h5_af412bcc.json": "35c52317727f3eac027e1942e0e260be236001c7390b2ad530a26ba8848d0cdb",
+    "FIX_h22_af412bcc.json": "5baf123292c61ed530fa997659d8a455683cc171b083d1d8d2dfd6514d46302a",
 }
 ARCHIVES = sorted(p for p in FL.ARH.glob("FIX_h*_*.json"))
 
@@ -46,7 +53,7 @@ def archive_problems(directory) -> list:
 # ---- роли ----
 @pytest.mark.parametrize("h", FL.HS)
 def test_live_roles_are_consistent_and_not_on_har_rv(h):
-    assert FL.role_problems(vs(h), FL.prev(h)["versions"]) == []
+    assert FL.role_problems(vs(h), FL.prev(h)["versions"], exception_92=L8.release(h) < 10) == []  # с R10 исключения нет ((126))
     assert FL.moved_out_problems(FL.prev(h)["versions"], vs(h)) == []
     assert all(not v["r4"]["roles"] and not v["recommended"] for v in vs(h) if FL.is_control(v))
 
@@ -89,29 +96,53 @@ def test_mutation_role_missing_duplicated_or_inconsistent_is_caught():
     assert FL.role_problems(FL.mutate(d, lambda x: ctl_of(x["versions"])["r4"].update(roles=["exact"]))["versions"], p)  # две точные
 
 
-def test_exact_is_most_accurate_by_dev_except_declared_previous_exact():
-    """Точная = наиболее точная по dev; исключение — только объявленное в решении версии «(92) п. 3» и совпавшее с прежней точной по архиву."""
-    exc = []
+def exact_exceptions(versions_by_h: dict) -> list:
+    """(h, модель, id) точных с меткой «(92) п. 3» в решении — читается из манифестов, id не зашиты."""
+    return [(h, v["model"], v["series_id"]) for h, vv in versions_by_h.items() for v in vv if "exact" in v["r4"]["roles"] and FL.EXC_92 in v["r4"]["decision"]]
+
+
+def test_exact_is_most_accurate_by_dev_without_exceptions_from_r10():
+    """(126): с R10 точная = наиболее точная по dev среди версий модели с числом dev, без исключений; прежние точные h5 живут отдельными строками «прежняя точная» без ролей.
+    Закрытый R9 — по своему архиву: у него два объявленных исключения h5 ((125) Б1: HAR-J FINAL, XGBoost `T2U.Kv.r2`)."""
+    if L8.release(1) < 10:
+        pytest.skip("действующий выпуск до R10: исключения (92) п. 3 ещё в манифесте (R9, (125) Б1)")
+    r9 = {h: FL.chain(h, 9)["versions"] for h in FL.HS}
+    assert exact_exceptions(r9) == [(5, "HAR-J", "T1-FULL-FINAL"), (5, "XGBoost", "T2U.Kv.r2")]  # архив R9 не переписан
+    assert exact_exceptions({h: vs(h) for h in FL.HS}) == []
     for h in FL.HS:
-        for v in vs(h):
-            if "exact" in v["r4"]["roles"] and FL.EXC_92 in v["r4"]["decision"]:
-                exc.append((h, v["model"], v["series_id"]))
-    # два исключения (R9, (125) Б1): HAR-J h5 — FINAL остаётся точной (0,3740 против рекомендованной 0,3744); XGBoost h5 — прежняя точная; у остальных точная — наиболее точная по dev
-    assert exc == [(5, "HAR-J", "T1-FULL-FINAL"), (5, "XGBoost", "T2U.Kv.r2")]
-    # у XGBoost h5 наиболее точная по dev версия, кроме справочных, — рекомендованная либо помеченная «прежняя …» (R9: рекомендованная T2S5.K2 выбрана по простоте (42) и на dev хуже прежней T2S2.D1)
-    best = min((v for v in vs(5) if v["model"] == "XGBoost" and v["numbers"].get("m17_dev") is not None and not v["role"].startswith("extra:справочно")),
-               key=lambda v: v["numbers"]["m17_dev"])
-    assert best["recommended"] or best["role"].startswith("extra:прежняя"), best["series_id"]
+        for m in {v["model"] for v in vs(h)}:
+            mine = [v for v in vs(h) if v["model"] == m and not FL.is_control(v) and v["numbers"].get("m17_dev") is not None]
+            ex = [v for v in mine if "exact" in v["r4"]["roles"]]
+            assert len(ex) == 1 and ex[0]["numbers"]["m17_dev"] <= min(v["numbers"]["m17_dev"] for v in mine) + 1e-12, (h, m)
+            old = [v["series_id"] for v in r9[h] if v["model"] == m and "exact" in v["r4"]["roles"]]
+            for sid in old:  # вытесненная точная R9 сохранена строкой без ролей, помеченной «прежняя точная»
+                if sid != ex[0]["series_id"]:
+                    row = next(v for v in vs(h) if v["series_id"] == sid and v["model"] == m)
+                    assert row["r4"]["roles"] == [] and not row["recommended"] and row["role"].startswith("extra:прежняя точная"), (h, m, sid)
 
 
 def test_mutation_exact_not_most_accurate_is_caught():
     d, p = FL.load(1), FL.prev(1)["versions"]
-    worse = FL.mutate(d, lambda x: find(x["versions"], "T1-FULL-FINAL")["numbers"].update(m17_dev=0.9))
-    assert FL.role_problems(worse["versions"], p)
-    d5, p5 = FL.load(5), FL.prev(5)["versions"]
-    no_exc = FL.mutate(d5, lambda x: find(x["versions"], "T2U.Kv.r2")["r4"].update(decision="точная прежняя"))
-    assert FL.role_problems(no_exc["versions"], p5)  # исключение без записи в решении не принимается
-    assert FL.role_problems(d5["versions"], [])  # и без прежней точной в архиве
+    sid1 = next(v["series_id"] for v in d["versions"] if v["model"] == "HAR-J" and "exact" in v["r4"]["roles"])
+    worse = FL.mutate(d, lambda x: find(x["versions"], sid1)["numbers"].update(m17_dev=0.9))
+    assert FL.role_problems(worse["versions"], p, exception_92=False)
+    # мутант R10: роль «точная» h5 возвращена прежней точной (менее точной) вместе с меткой «(92) п. 3» в решении; прежняя точная в архиве R9 есть, но (126) исключение снимает
+    d5, p5 = FL.load(5), FL.chain(5, 9)["versions"]
+
+    def back_to_previous(x):
+        for m, old_id in (("HAR-J", "T1-FULL-FINAL"), ("XGBoost", "T2U.Kv.r2")):
+            new = next(v for v in x["versions"] if v["model"] == m and "exact" in v["r4"]["roles"])
+            old = find(x["versions"], old_id)
+            assert old["numbers"]["m17_dev"] > new["numbers"]["m17_dev"]  # прежняя точная менее точная (основание (126))
+            new["r4"]["roles"], new["role"] = [], "extra:мутант"
+            old["r4"]["roles"], old["role"] = ["exact"], "exact"
+            old["r4"]["decision"] += " " + FL.EXC_92
+
+    mut = FL.mutate(d5, back_to_previous)
+    assert FL.role_problems(mut["versions"], p5) == []  # правила R9 такое исключение принимали бы (метка + прежняя точная в архиве) — поэтому с R10 нужен строгий режим
+    bad = FL.role_problems(mut["versions"], p5, exception_92=False)
+    assert any("не наиболее точная по dev" in b and "T1-FULL-FINAL" in b for b in bad) and any("T2U.Kv.r2" in b for b in bad)  # метка в решении больше не спасает
+    assert FL.role_problems(d5["versions"], p5, exception_92=False) == []  # честный R10 чист
 
 
 # ---- ссылки решений и статус проверки ----
