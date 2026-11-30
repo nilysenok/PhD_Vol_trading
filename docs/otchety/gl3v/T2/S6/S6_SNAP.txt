@@ -1,0 +1,7 @@
+02c0cc438a54a480169f2631690a72bfc604cba47b78d6f8a26025cd44dc6b73  docs/otchety/gl3v/FIX/FIX_h22.json
+a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3  data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet
+29422e37de83de92d4e00a0223d35389ec824ffbe11bc13c814b640643f93d00  data/regen/gl3v/U/T2S4/Kc_h22.json
+a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3  data/regen/gl3v/U/T2S4/D3_h22_s42.parquet
+24fac85f60c55a0eac47172728a7722c40acf7eb6e4b1a99f2ec2602d93dad3f  docs/otchety/gl3v/T2/S4/decisions.json
+6ed8621ae6be1d2fb8a17bf383314cc42d3666a11f702d2c3ba8e15a6218aca9  docs/otchety/gl3v/T2/S4/S4_DEV.md
+93e302c22da768738fbdbf8fdb7d507183f8a083c429117d9b4aee645bb3bf3a  docs/otchety/gl3v/T2/S4/S4_FULL.md

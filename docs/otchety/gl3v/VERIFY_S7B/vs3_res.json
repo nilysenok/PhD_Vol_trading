@@ -1,0 +1,609 @@
+{
+ "last_date": "2026-02-03",
+ "groups_Z.E2P6": {
+  "2017": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "NVTK",
+    "OGKB",
+    "TATN"
+   ],
+   "4": [
+    "ALRS",
+    "IRAO",
+    "PHOR"
+   ],
+   "5": [
+    "LSRG",
+    "MTLR"
+   ]
+  },
+  "2018": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2019": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2020": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "TATN"
+   ],
+   "4": [
+    "AFLT",
+    "IRAO",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2021": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "ALRS",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "AFLT",
+    "LSRG",
+    "NVTK"
+   ],
+   "4": [
+    "IRAO",
+    "PHOR",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2022": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "PHOR"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "NVTK"
+   ],
+   "4": [
+    "AFLT",
+    "IRAO",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2023": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "PHOR"
+   ],
+   "4": [
+    "IRAO",
+    "NVTK",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2024": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "PHOR"
+   ],
+   "4": [
+    "IRAO",
+    "NVTK",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2025": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "PHOR"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "NVTK"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  }
+ },
+ "group_changes_Z.E2P6": 6,
+ "groups_P6": {
+  "2017": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "NVTK",
+    "OGKB",
+    "TATN"
+   ],
+   "4": [
+    "ALRS",
+    "IRAO",
+    "PHOR"
+   ],
+   "5": [
+    "LSRG",
+    "MTLR"
+   ]
+  },
+  "2018": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2019": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2020": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "NVTK"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "TATN"
+   ],
+   "4": [
+    "AFLT",
+    "IRAO",
+    "PHOR"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2021": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "ALRS",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "AFLT",
+    "LSRG",
+    "NVTK"
+   ],
+   "4": [
+    "IRAO",
+    "PHOR",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2022": {
+   "0": [
+    "LKOH",
+    "RTKM",
+    "VTBR"
+   ],
+   "1": [
+    "MOEX",
+    "MTSS",
+    "SBER"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "PHOR"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "NVTK"
+   ],
+   "4": [
+    "AFLT",
+    "IRAO",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2023": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "PHOR"
+   ],
+   "4": [
+    "IRAO",
+    "NVTK",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2024": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "AFLT",
+    "HYDR",
+    "MGNT"
+   ],
+   "3": [
+    "ALRS",
+    "LSRG",
+    "PHOR"
+   ],
+   "4": [
+    "IRAO",
+    "NVTK",
+    "TATN"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  },
+  "2025": {
+   "0": [
+    "LKOH",
+    "MTSS",
+    "RTKM"
+   ],
+   "1": [
+    "MOEX",
+    "SBER",
+    "VTBR"
+   ],
+   "2": [
+    "HYDR",
+    "MGNT",
+    "PHOR"
+   ],
+   "3": [
+    "AFLT",
+    "ALRS",
+    "TATN"
+   ],
+   "4": [
+    "IRAO",
+    "LSRG",
+    "NVTK"
+   ],
+   "5": [
+    "MTLR",
+    "OGKB"
+   ]
+  }
+ },
+ "group_changes_P6": 6,
+ "pit_Z.E2P6": {
+  "d_old": 0.0,
+  "d_new": 1.238114400238226,
+  "groups_same_le2020": true,
+  "groups_changed_after": [],
+  "kl1_old": 0.0
+ },
+ "pit_P6": {
+  "d_old": 0.0,
+  "d_new": 1.165825115176526,
+  "groups_same_le2020": true,
+  "groups_changed_after": [],
+  "kl1_old": 0.0
+ },
+ "pit_E2": {
+  "d_old": 0.0,
+  "d_new": 1.2339871011479708,
+  "groups_same_le2020": null,
+  "groups_changed_after": null,
+  "kl1_old": 0.0
+ },
+ "mut_Z.E2P6": {
+  "honest": 1.5987211554602254e-14,
+  "groups_whole": 0.28168240432605884,
+  "train_plus_Am1": 0.36345372440277757,
+  "train_plus_Am1_A": 0.45164631049724946,
+  "kl1_by_date": 0.2660780660643738,
+  "anchors_group_diff": 9
+ },
+ "mut_P6": {
+  "honest": 1.4210854715202004e-14,
+  "groups_whole": 0.27568902208625,
+  "train_plus_Am1": 0.39433166548850185,
+  "train_plus_Am1_A": 0.4994961434591145,
+  "kl1_by_date": 0.26738554554078764,
+  "anchors_group_diff": 9
+ },
+ "h1_only_author": {
+  "n": 442,
+  "min": "2026-01-05",
+  "max": "2026-02-02"
+ }
+}

@@ -1,10 +1,13 @@
-"""Р7-FIX8: канал гибрида в манифесте FIX — цикл 8 (C8), три горизонта; толкования (114), (118), (120). Заменяет `fix_h_s7` (R7: h5 = C7 ANC).
+"""Р7-FIX8 / Р7-R9: канал гибрида в манифесте FIX — три горизонта; толкования (114), (118), (120), (122), (124). Заменяет `fix_h_s7` (R7: h5 = C7 ANC).
 
-Принятые на dev ступени — пулы без параметров (`t4c8/run_full.py`): h1 HH½ = ½ ln B0 + ½ ln LIN, h5 P5½ = ½ ln F⁰ + ½ ln L, h22 M22 = ½ ln X + ½ ln L. Ряд full — `T4C8H<h>.F.full_h<h>.parquet` (2017–2025, ключи FIX),
-dev-единица — `T4C8H<h>.unit_h<h>_O.pkl`. Гибрид не версия самостоятельной модели, поэтому в `versions` его нет: блок `hybrid` манифеста FIX_h<h>.json.
+Выпуск R9: h1 — цикл 8, HH½ = ½ ln B0 + ½ ln LIN (HG цикла 10 ждёт независимой проверки и войдёт в R10); h5 — цикл 9, F5c = ⅔ ln P5½ + ⅓ ln HH½; h22 — цикл 9, HS22 = ⅔ ln M22 + ⅓ ln P5½.
+Все три — пулы без параметров, принятые на dev (`t4c8/run_full.py`, `t4c9/full9.py`). Ряд full — `T4C<c>H<h>.F.full_h<h>.parquet` (2017–2025, ключи FIX), dev-единица — `T4C<c>H<h>.unit_h<h>_O.pkl`.
+Гибрид не версия самостоятельной модели, поэтому в `versions` его нет: блок `hybrid` манифеста FIX_h<h>.json.
 
-Блок называет ряд и столбцы сам (`frame`): потребители (`stat`, `cov`, `tab3`, `dx5`) читают файл и столбцы из манифеста, констант id канала у них нет (одно определение канала).
-`frame.forecast` — ln F гибрида, `frame.base` — ln базы B0 (h1 — D1 над L, цикл 4; h5 — C7 ANC; h22 — резерв LightGBM T3c3.F3), `frame.ref` — справочный ряд (h5: резерв HAR-C + КЛ1, (47), (109)).
+Блок называет ряд и столбцы сам (`frame`): потребители (`stat`, `cov`, `tab3`, `dx5`, `otd`) читают файл и столбцы из манифеста, констант id канала у них нет (одно определение канала).
+`frame.forecast` — ln F гибрида, `frame.base` — ln базы B0 (h1 — D1 над L, цикл 4; h5 — P5½ цикла 8; h22 — M22 цикла 8), `frame.ref` — справочный ряд (только если он есть в файле ряда).
+Статус независимой проверки канала — реестр вердиктов `VERIFY_STATUS_ITOG.csv` (обе строки: full и dev-единица); нет строки — вердикт отчёта проверяющего с отображением слов `fix_h_ver.MAP`; нет и его — «ждёт проверки (R9)».
+Версии без вердикта «воспроизведено» / «с замечаниями» в канал не включаются: блок отказывает (`problems`), заморозка не пишется.
 """
 from __future__ import annotations
 
@@ -16,31 +19,44 @@ from . import fix_h_ver as V
 
 T4 = S.DATA / "T4"
 LAST = 2025
-RECIPE = {1: "HH½", 5: "P5½", 22: "M22"}
-FORM = {1: "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)", 5: "½ ln F⁰ + ½ ln L (F⁰ = HAR-C + КЛ1, L = LightGBM T3S2.R2 + КЛ1)", 22: "½ ln X + ½ ln L (X = XGBoost T2S2.K3, L = LightGBM T3c3.F3)"}
-BASE = {1: ("lb0", "B0 = D1 над L (`T4C4K.F`, цикл 4)"), 5: ("lanc", "B0 = C7 ANC (цикл 7)"), 22: ("lb0", "B0 = резерв LightGBM `T3c3.F3`, КЛ0")}
-REF = {5: ("lf0", "резерв HAR-C + КЛ1 (`T1-C3B-HARC-F`), справочно: не достижение гибрида (47)")}
-SPECIAL = {1: "исследовательская, после просмотра (114): точка HH½ известна до счёта", 5: "принята по R1 на dev (114); B0 h5 = C7 ANC, не HAR-C",
-           22: "исследовательская, после просмотра (114): точка M22 известна до счёта; «смешивание ML-каналов, эконометрическая часть вклада не показала» (114), (120)"}
-DOCS = ("docs/otchety/gl3v/T4/C8/C8_DEV.md", "docs/otchety/gl3v/T4/C8/C8_FULL.md", "docs/otchety/gl3v/T4/C8/C8_FULL.csv")
-VERIFIED = ("VERIFY_C8.md", "ряды dev и full побитно (ln F), М17 до 2e-16, DM и статусы воспроизведены; мутант d+1 пойман", "воспроизведено")
+CYCLE = {1: 8, 5: 9, 22: 9}  # цикл, из которого взят канал горизонта в выпуске R9
+RECIPE = {1: "HH½", 5: "F5c", 22: "HS22"}
+FORM = {1: "½ ln B0 + ½ ln LIN (B0 = D1 над L, LIN = C7 над HAR-J FINAL + КЛ1)",
+        5: "⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров)",
+        22: "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)"}
+BASE = {1: ("lb0", "B0 = D1 над L (`T4C4K.F`, цикл 4)"), 5: ("lb0", "B0 = P5½ (гибрид h5 цикла 8, `T4C8H5.F`)"), 22: ("lb0", "B0 = M22 (гибрид h22 цикла 8, `T4C8H22.F`)")}
+REF = {}  # справочные ряды R8 (h5: резерв HAR-C) в рядах цикла 9 отсутствуют; блок `frame.ref` не пишется
+SPECIAL = {1: "исследовательская, после просмотра (114): точка HH½ известна до счёта",
+           5: "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",
+           22: "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)"}
+DOCS = {1: ("docs/otchety/gl3v/T4/C8/C8_DEV.md", "docs/otchety/gl3v/T4/C8/C8_FULL.md", "docs/otchety/gl3v/T4/C8/C8_FULL.csv"),
+        5: ("docs/otchety/gl3v/T4/C9/C9_DEV.md", "docs/otchety/gl3v/T4/C9/C9_FULL.md", "docs/otchety/gl3v/T4/C9/C9_FULL.csv"),
+        22: ("docs/otchety/gl3v/T4/C9/C9_DEV.md", "docs/otchety/gl3v/T4/C9/C9_FULL.md", "docs/otchety/gl3v/T4/C9/C9_FULL.csv")}
+VERIFIED = {1: ("VERIFY_C8.md", "ряды dev и full побитно (ln F), М17 до 2e-16, DM и статусы воспроизведены; мутант d+1 пойман", "воспроизведено"),
+            5: ("VERIFY_C9.md", "F5c: ряды dev и full побитно; М17 full хуже B0 — оговорка проверки", "воспроизведено с замечаниями"),
+            22: ("VERIFY_C9.md", "HS22: ряды dev и full побитно; смесь прогнозов разных целей — оговорка проверки", "воспроизведено с замечаниями")}
+OK = ("воспроизведено", "с замечаниями")
+
+
+def prefix(h: int) -> str:
+    return f"T4C{CYCLE[h]}H{h}"
 
 
 def files(h: int) -> tuple:
     """(ряд full, единица dev) канала h."""
-    return T4 / f"T4C8H{h}.F.full_h{h}.parquet", T4 / f"T4C8H{h}.unit_h{h}_O.pkl"
+    return T4 / f"{prefix(h)}.F.full_h{h}.parquet", T4 / f"{prefix(h)}.unit_h{h}_O.pkl"
 
 
 def ids(h: int) -> tuple:
-    return f"T4C8H{h}.F.full_h{h}", f"T4C8H{h}.unit_h{h}_O"
+    return f"{prefix(h)}.F.full_h{h}", f"{prefix(h)}.unit_h{h}_O"
 
 
 def verify(h: int, rows: list | None = None) -> dict:
-    """Реестр вердиктов (обе строки: full и dev-единица) → отчёт `VERIFY_C8.md` (с отображением слов `fix_h_ver.MAP`) → «ждёт проверки (R8)»."""
+    """Реестр вердиктов (обе строки: full и dev-единица) → отчёт проверяющего (с отображением слов `fix_h_ver.MAP`) → «ждёт проверки (R9)»."""
     st = V.registry_status(V.read_registry() if rows is None else rows, ids(h))
     if st is None:
-        doc, txt, word = VERIFIED
-        st = {"status": V.MAP[word], "refs": [f"{doc}: T4C8H{h} ({RECIPE[h]}): {txt} — {word}"]}
+        doc, txt, word = VERIFIED[h]
+        st = {"status": V.MAP[word], "refs": [f"{doc}: {prefix(h)} ({RECIPE[h]}): {txt} — {word}"]}
     return st
 
 
@@ -68,12 +84,12 @@ def label(b: dict) -> str:
     return f"{b['id']}: {b['stage']} = {b['form']}; ключи FIX; {b['special']}"
 
 
-def _numbers(h: int) -> dict:
-    """М17 dev / full гибрида и базы B0 из ряда (`stat.core`, окна STAT: dev t⁺ ≤ 2021, full 2017–2025); обучения нет."""
+def _numbers(h: int, fr: dict | None = None) -> dict:
+    """М17 dev / full гибрида и базы B0 из ряда (`stat.core`, окна STAT: dev t⁺ ≤ 2021, full 2017–2025); обучения нет. `fr` — описание канала из замороженного манифеста (`--check`), иначе из кода."""
     from ..common import m17  # noqa: PLC0415
     from ..stat import core  # noqa: PLC0415
 
-    b = {"frame": frame_spec(h)}
+    b = {"frame": fr or frame_spec(h)}
     new, old = [frame(b, "f")], [frame(b, "base")]
     out = {}
     for w in ("dev", "full"):
@@ -84,8 +100,8 @@ def _numbers(h: int) -> dict:
     return out
 
 
-def _code_group() -> dict:
-    fs = sorted((S.ROOT / "models_v2/gl3v/t4c8").glob("*.py"))
+def _code_group(h: int) -> dict:
+    fs = sorted((S.ROOT / f"models_v2/gl3v/t4c{CYCLE[h]}").glob("*.py"))
     return {frz.rel(f): frz.sha_of(f) for f in S.closure(fs)}
 
 
@@ -93,12 +109,15 @@ def block(h: int) -> dict:
     """Блок `hybrid` для h; `problems` — причины отказа заморозки."""
     pr = [f"нет файла {frz.rel(p)}" for p in files(h) if not p.exists()]
     if pr:
-        return {"id": f"T4C8H{h}.F", "h": h, "problems": pr}
-    code = _code_group()
-    return {"id": f"T4C8H{h}.F", "h": h, "stage": RECIPE[h], "form": FORM[h], "special": SPECIAL[h], "kl": "KL0", "role": "hybrid", "model": "Гибрид",
-            "decision": f"(114): по правилу R1 на dev принята ступень {RECIPE[h]} — {SPECIAL[h]}; full посчитан только для принятого, повторный выбор по full запрещён (Ж-315 п. 17); (118): пары перерегистрированы с суффиксом .r2",
-            "numbers": _numbers(h), "frame": frame_spec(h), "series": {frz.rel(p): frz.sha_of(p) for p in files(h)}, "docs": list(DOCS),
-            "registry": [f"T4C8H{h}.F", f"T4C8H{h}.{RECIPE[h]}", f"T4C8H{h}.F.full"], "verify": verify(h),
+        return {"id": f"{prefix(h)}.F", "h": h, "problems": pr}
+    code, ver = _code_group(h), verify(h)
+    if ver["status"] not in OK:
+        return {"id": f"{prefix(h)}.F", "h": h, "problems": [f"нет вердикта «воспроизведено» / «с замечаниями» для канала {prefix(h)}.F в реестре ({ver['status']})"]}
+    c, r = prefix(h), RECIPE[h]
+    return {"id": f"{c}.F", "h": h, "stage": r, "form": FORM[h], "special": SPECIAL[h], "kl": "KL0", "role": "hybrid", "model": "Гибрид",
+            "decision": f"(114), (122): по правилу R1 на dev принята ступень {r} — {SPECIAL[h]}; full посчитан только для принятого, повторный выбор по full запрещён (Ж-315 п. 17); пары зарегистрированы до счёта",
+            "numbers": _numbers(h), "frame": frame_spec(h), "series": {frz.rel(p): frz.sha_of(p) for p in files(h)}, "docs": list(DOCS[h]),
+            "registry": [f"{c}.F", f"{c}.{r}", f"{c}.F.full"], "verify": ver,
             "code": code, "code_sha": hashlib.sha256("".join(k + x for k, x in sorted(code.items())).encode()).hexdigest(), "problems": []}
 
 
@@ -106,10 +125,10 @@ def check(fz: dict, h: int) -> tuple:
     """(красные, предупреждения) по блоку `hybrid` замороженного манифеста: sha рядов и числа — красные, код — предупреждение."""
     b = fz.get("hybrid")
     if not b:
-        return [f"h{h}: в манифесте нет блока hybrid (канал гибрида C8, выпуск R8)"], []
+        return [f"h{h}: в манифесте нет блока hybrid (канал гибрида, выпуск R8 и позже)"], []
     red = [f"гибрид {b['id']}: ряд {f} изменён или отсутствует" for f, s in b["series"].items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
     if not red:
-        now = _numbers(h)
+        now = _numbers(h, b["frame"])  # канал и столбцы — из манифеста: правка кода после заморозки не меняет проверку закрытого выпуска (класс № 178)
         red += [f"гибрид {b['id']}: {k} {now[k]:.10f} ≠ манифест {b['numbers'][k]:.10f}" for k in ("m17_dev", "m17_full", "m17_dev_b0", "m17_full_b0") if abs(now[k] - b["numbers"][k]) > 1e-12]
     ch = [f for f, s in b["code"].items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
     return red, ([f"код гибрида {b['id']} изменён после заморозки: {', '.join(ch[:5])}" + (" …" if len(ch) > 5 else "")] if ch else [])

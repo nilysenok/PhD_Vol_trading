@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/docs/otchety/gl3v/VERIFY_C10/v10_run.py", line 152, in <module>
+    rows, acc = decide_h1(KEY, ser)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/docs/otchety/gl3v/VERIFY_C10/v10_run_lib.py", line 49, in decide_h1
+    rows[nm] = r1(key, 1, ser[base], ser[nm], ctls)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/docs/otchety/gl3v/VERIFY_C10/v10_run_lib.py", line 29, in r1
+    dmr = dm_full(key, base, alt, h)
+  File "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/docs/otchety/gl3v/VERIFY_C10/v10_run_lib.py", line 11, in dm_full
+    D = C.dt_card(key, base, alt)
+AttributeError: module 'v10_core' has no attribute 'dt_card'

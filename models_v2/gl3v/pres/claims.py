@@ -51,8 +51,8 @@ def check_text(text: str) -> list[str]:
             for seg in mention_segments(ln):  # каждое упоминание горизонта — со своей подписью канала, а не одна на строку (R7, дефект 2: VERIFY_R7)
                 for m in LATE_H.finditer(seg):
                     h = m.group(1) or m.group(2)
-                    if f"T4C8H{h}.F" not in seg:  # выпуск FIX R8, (114): гибрид h5/h22 подписан каналом блока `hybrid` манифеста; резерва по (47) нет
-                        bad.append(f"{i}: гибрид h{h} без подписи канала T4C8H{h}.F в своём упоминании (114): {seg.strip()[:90]}")
+                    if not re.search(rf"T4C\d+H{h}\.F", seg):  # выпуск FIX R8 и позже, (114): гибрид h5/h22 подписан каналом блока `hybrid` манифеста; резерва по (47) нет
+                        bad.append(f"{i}: гибрид h{h} без подписи канала T4C<цикл>H{h}.F в своём упоминании (114): {seg.strip()[:90]}")
             if ACHIEVE.search(low):
                 bad.append(f"{i}: достижение гибрида заявлено в строке с горизонтом h5/h22 (достижение — только по таблице статуса): {ln[:90]}")
         if re.search(r"заверш[её]н", low) and "не объявл" not in low and "не заверш" not in low:

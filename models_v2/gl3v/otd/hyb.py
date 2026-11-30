@@ -25,7 +25,7 @@ def versus(src: Src) -> Section:
     if not rows:
         raise OtdError("FINAL_ZH1.csv: нет строк семейства main")
     return Section("(в) Гибрид против сильнейших самостоятельных моделей (семейство main, Холм по 9)", COLS_V, rows, key=3, tag="(в) сравнение",
-                   note="Гибрид — канал выпуска FIX R8 (блок `hybrid`, (114)); столбец «Резерв» — признак прежнего правила (47), у выпуска R8 — «нет». Δ — к М17 базы, плюс — гибрид лучше.")
+                   note="Гибрид — канал выпуска FIX (блок `hybrid`, (114)); столбец «Резерв» — признак прежнего правила (47), у выпусков R8 и позже — «нет». Δ — к М17 базы, плюс — гибрид лучше.")
 
 
 def _arh7_rows(src: Src) -> list:
@@ -82,6 +82,6 @@ def mechanisms(src: Src) -> list:
 def build(src: Src) -> Doc:
     with src.scope() as used:
         secs = [hyb_a.cycles(src), hyb_a.anc_lin(src), versus(src), *mechanisms(src)]
-    notes = ["Прогресс циклов — файлы правила R1 `T4/C{n}/C{n}_R1.csv`; итог цикла 7 — `T4/C7/C7_DEV.md`, `C7_FULL.md`; цикл 8 — `T4/C8/C8_R1.csv`, `C8_DEV.md`. Сравнение (в) — `STAT/FINAL_ZH1.csv`; механизмы SBER (г) — `KARTA_SBER/KARTA.csv`, `T4/C7/ARH7.md`.",
+    notes = ["Прогресс циклов — файлы правила R1 `T4/C{n}/C{n}_R1.csv`; итог цикла 7 — `T4/C7/C7_DEV.md`, `C7_FULL.md`; циклы 8–10 — `T4/C<n>/C<n>_R1.csv`, `C<n>_DEV.md`. Сравнение (в) — `STAT/FINAL_ZH1.csv`; механизмы SBER (г) — `KARTA_SBER/KARTA.csv`, `T4/C7/ARH7.md`.",
              "CSV — длинный формат (раздел, строка, показатель, значение, источник): разделы имеют разные столбцы."]
-    return Doc("OTD_HYB", "Таблица 3 — гибрид: циклы C1–C8, ANC и LIN, сравнение, механизмы SBER (Ж-318 п. 6)", notes, secs, used, long=True)
+    return Doc("OTD_HYB", "Таблица 3 — гибрид: циклы C1–C10, ANC и LIN, сравнение, механизмы SBER (Ж-318 п. 6)", notes, secs, used, long=True)

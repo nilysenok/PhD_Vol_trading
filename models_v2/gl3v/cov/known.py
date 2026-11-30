@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from . import cells as C
 from . import src
 from . import status as S
@@ -37,8 +39,8 @@ def run() -> int:
     cs = C.build()
     if [(c.model, c.h) for c in cs] != [(m, h) for h in src.HS for m in src.MODELS[:3]] + [("Гибрид", h) for h in src.HS]:
         bad.append("12 ячеек: порядок или число")
-    if any("резерв" in c.status or c.rec_id.startswith("резерв") or not c.rec_id.startswith("T4C8H") for c in cs if c.model == "Гибрид"):
-        bad.append("гибрид: канал не из блока hybrid манифеста FIX R8 или строка помечена «резерв» (114)")
+    if any("резерв" in c.status or c.rec_id.startswith("резерв") or not c.rec_id.startswith("T4C") for c in cs if c.model == "Гибрид"):
+        bad.append("гибрид: канал не из блока hybrid манифеста FIX (R8 и позже) или строка помечена «резерв» (114)")
     cn = C.counters(cs)
     if cn["достигнуто"][0] != sum(c.achieved for c in cs):
         bad.append("счётчик 1 ≠ числу достигнутых ячеек")
@@ -48,8 +50,8 @@ def run() -> int:
     if any(r["статус"] == "резерв" for r in rs if r["модель"] == "Гибрид"):
         bad.append("гибрид помечен «резерв»: у выпуска R8 резерва нет (114)")
     h5 = next(c for c in cs if c.model == "Гибрид" and c.h == 5)
-    if h5.rec_id != "T4C8H5.F":
-        bad.append("гибрид h5: канал не T4C8H5.F блока hybrid манифеста FIX_h5.json (114)")
+    if not re.fullmatch(r"T4C\d+H5\.F", h5.rec_id):
+        bad.append("гибрид h5: канал не T4C<цикл>H5.F блока hybrid манифеста FIX_h5.json (114)")
     if cn["основных подтверждено"][1] != 9 or cn["гипотез подтверждено"][1] != 9:
         bad.append("статистика не из STAT/FINAL: нужно 9 основных сравнений и 9 пар H1.1–H1.3 × h")
     bad += _m7()

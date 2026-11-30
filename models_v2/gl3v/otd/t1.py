@@ -87,7 +87,7 @@ def build(src: Src) -> Doc:
         "Лучшая версия — роль `exact` манифеста FIX, простая — роль `simple`, с id версии, М17 full и числом входов; нет роли — тире.",
         "Диссертация — число, напечатанное в диссертации (`TAB/TAB_CELLS.csv`, табл. 3.6 и 3.7), окно печати — по `SVOD/TSELI.csv`. Цель — Ж-315 (`SVOD/TSELI.csv`).",
         "GJR-GARCH, LSTM, GRU: цели нет, статус «фиксация»; приведены оба числа — без калибровки и с выбранной калибровкой (`KAL/KAL_OSN.csv`). Статус — `COVERAGE/STATUSY.csv`.",
-        "Гибрид — выпуск FIX R8, (114): канал блока `hybrid` манифеста на каждом горизонте (h = 1 HH½, h = 5 P5½, h = 22 M22; подпись канала — `STAT/FINAL_ZH1.csv`), М17 full шкалы О; резерва нет. Каналы h = 1 и h = 22 исследовательские, выбраны после просмотра (114).",
+        "Гибрид — выпуск FIX R9, (114): канал блока `hybrid` манифеста на каждом горизонте (id, ступень и форма — в подписи канала, `STAT/FINAL_ZH1.csv`), М17 full шкалы О; резерва нет. Каналы гибрида исследовательские, выбраны после просмотра (114); статус каждого — в его подписи.",
     ]
     return Doc("OTD_T1", "Таблица 1 — семь моделей на трёх горизонтах (Ж-318 п. 4)", notes, [Section("Таблица 1", COLS, rows, key=2, tag="T1")], used)
 
@@ -107,8 +107,8 @@ def lint(rows: list) -> None:
     """Смысловые правила таблицы 1: у гибрида канал R8 и нет «резерва» (114); у GJR/LSTM/GRU цели нет."""
     for r in rows:
         m, h, cur, best, goal, st = r[0], r[1], r[3], r[4], r[6], r[7]
-        if m.startswith("Гибрид") and ("резерв" in cur or "резерв" in best or "резерв" in m or "резерв" in st or not best.startswith("T4C8H")):
-            raise OtdError(f"{m} h={h}: у гибрида выпуска R8 канал T4C8H<h>.F и нет «резерва»: {best[:40]} / {st}")
+        if m.startswith("Гибрид") and ("резерв" in cur or "резерв" in best or "резерв" in m or "резерв" in st or not best.startswith("T4C")):
+            raise OtdError(f"{m} h={h}: у гибрида выпуска R8 и позже канал T4C<цикл>H<h>.F из блока hybrid и нет «резерва»: {best[:40]} / {st}")
         if m in KAL_KEY and goal != DASH:
             raise OtdError(f"{m} h={h}: у модели без цели указана цель")
         if m in KAL_KEY and not st.startswith("фиксация"):

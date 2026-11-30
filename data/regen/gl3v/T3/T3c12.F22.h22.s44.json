@@ -1,0 +1,126 @@
+{
+ "cfg": "F22",
+ "id": "T3c12.F22",
+ "h": 22,
+ "seed": 44,
+ "scope": "dev",
+ "stage_cfg": {
+  "h": 22,
+  "feats": "own",
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "spec": {
+  "boost": "gbdt",
+  "feat": "mix_med",
+  "split": "P",
+  "esy": 1,
+  "metric": "qlike",
+  "ntrees": [
+   1471
+  ],
+  "refit": null,
+  "hp": {},
+  "hp_by_year": {},
+  "perm": null
+ },
+ "lightgbm": "4.6.0",
+ "n_features": 23,
+ "features": [
+  "rv",
+  "rsv_pos",
+  "rsv_neg",
+  "rv_morning",
+  "rv_midday",
+  "rv_evening",
+  "volume",
+  "close",
+  "bv",
+  "jump",
+  "rskew",
+  "rkurt",
+  "rv_annualized",
+  "bv_annualized",
+  "jump_annualized",
+  "rv_d",
+  "rv_w",
+  "rv_2w",
+  "rv_m",
+  "rv_q",
+  "jump_lag1",
+  "jump_lag5",
+  "jump_lag22"
+ ],
+ "code_sha": "604228669468ed87d0e66b1d959a8f5b680f4c2f416f3a61c12f85cc49b59492",
+ "data_sha": "f40fe3fbcfe69fc697394a8ae4a56293cecc92eebacc1b02c02f04a87385867d",
+ "steps": [
+  {
+   "year": 2017,
+   "n_fit": 6297,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees": 490,
+   "n_features": 23,
+   "leaves": 25832,
+   "max_tp_fit": "2015-12-30",
+   "warnings": [],
+   "fit_sec": 1.172
+  },
+  {
+   "year": 2018,
+   "n_fit": 10581,
+   "n_es": 0,
+   "n_test": 4318,
+   "best_iteration": 0,
+   "n_trees": 438,
+   "n_features": 23,
+   "leaves": 32722,
+   "max_tp_fit": "2016-12-30",
+   "warnings": [],
+   "fit_sec": 1.563
+  },
+  {
+   "year": 2019,
+   "n_fit": 14865,
+   "n_es": 0,
+   "n_test": 4284,
+   "best_iteration": 0,
+   "n_trees": 492,
+   "n_features": 23,
+   "leaves": 41575,
+   "max_tp_fit": "2017-12-29",
+   "warnings": [],
+   "fit_sec": 1.983
+  },
+  {
+   "year": 2020,
+   "n_fit": 19183,
+   "n_es": 0,
+   "n_test": 4250,
+   "best_iteration": 0,
+   "n_trees": 494,
+   "n_features": 23,
+   "leaves": 49861,
+   "max_tp_fit": "2018-12-29",
+   "warnings": [],
+   "fit_sec": 2.393
+  },
+  {
+   "year": 2021,
+   "n_fit": 23467,
+   "n_es": 0,
+   "n_test": 3961,
+   "best_iteration": 0,
+   "n_trees": 538,
+   "n_features": 23,
+   "leaves": 57248,
+   "max_tp_fit": "2019-12-30",
+   "warnings": [],
+   "fit_sec": 2.709
+  }
+ ]
+}

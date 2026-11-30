@@ -1,0 +1,27 @@
+{
+ "base": {
+  "1": "T3c2.RG4",
+  "22": "T3c3.NOES"
+ },
+ "id": "T3c12.control",
+ "seeds": [
+  {
+   "bitwise": true,
+   "h1_rows": 21454,
+   "h22_rows": 21097,
+   "seed": 42
+  },
+  {
+   "bitwise": true,
+   "h1_rows": 21454,
+   "h22_rows": 21097,
+   "seed": 43
+  },
+  {
+   "bitwise": true,
+   "h1_rows": 21454,
+   "h22_rows": 21097,
+   "seed": 44
+  }
+ ]
+}

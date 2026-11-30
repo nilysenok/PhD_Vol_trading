@@ -1,0 +1,79 @@
+# запуск 30.11 17:23
+[база (чистая копия)] 40 с; rc 1; итог: 72 passed, 3 errors in 39.87s
+  база: упало 0, ошибок 3 [] ['tests/test_gl3v_t4c10_kadr.py::test_dev_frames_bounds_keys_and_points', 'tests/test_gl3v_t4c10_kadr.py::test_x_columns_align_with_key_by_date_and_ticker', 'tests/test_gl3v_t4c10_kadr.py::test_k_h22_not_registered_and_support_is_fixed_not_refit']
+[W1_embargo_zero] 42 с; rc 1; итог: 5 failed, 67 passed, 3 errors in 41.66s
+  мутант W1_embargo_zero: ловят 5 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[1]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[22]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[5]
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_embargo_one_at_h5_caught
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_validation_in_training_caught
+# запуск 30.11 17:41
+[база (чистая копия)] 39 с; rc 1; итог: 72 passed, 3 errors in 39.04s
+  база: упало 0, ошибок 3 [] ['tests/test_gl3v_t4c10_kadr.py::test_dev_frames_bounds_keys_and_points', 'tests/test_gl3v_t4c10_kadr.py::test_x_columns_align_with_key_by_date_and_ticker', 'tests/test_gl3v_t4c10_kadr.py::test_k_h22_not_registered_and_support_is_fixed_not_refit']
+[F1_close_future_in_returns] 37 с; rc 1; итог: 2 failed, 73 passed in 36.73s
+  мутант F1_close_future_in_returns: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_feat_perm.py::test_feature_known_answer
+     - tests/test_gl3v_t4c10_feat_perm.py::test_features_pit_future_does_not_change_day_d
+[F2_volume_mean_with_future] 37 с; rc 1; итог: 1 failed, 74 passed in 37.03s
+  мутант F2_volume_mean_with_future: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_feat_perm.py::test_features_pit_future_does_not_change_day_d
+[F3_m10_e_next_session] 37 с; rc 1; итог: 1 failed, 74 passed in 37.08s
+  мутант F3_m10_e_next_session: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_feat_perm.py::test_features_pit_future_does_not_change_day_d
+[W1_embargo_zero] 38 с; rc 1; итог: 5 failed, 70 passed in 37.72s
+  мутант W1_embargo_zero: ловят 5 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[1]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[22]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[5]
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_embargo_one_at_h5_caught
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_validation_in_training_caught
+[W2_pool_closed_plus_week] 39 с; rc 0; итог: 75 passed in 38.20s
+  мутант W2_pool_closed_plus_week: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[W3_rule_one_of_three] 38 с; rc 0; итог: 75 passed in 37.65s
+  мутант W3_rule_one_of_three: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[W4_min_dates_252] 36 с; rc 1; итог: 1 failed, 74 passed in 36.11s
+  мутант W4_min_dates_252: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_grids_declared
+[W5_decide_picks_best_without_admission] 36 с; rc 1; итог: 1 failed, 74 passed in 35.86s
+  мутант W5_decide_picks_best_without_admission: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_decide_mean_known_answer_and_mutation
+[W6_final_fit_on_block_train_not_pool] 37 с; rc 0; итог: 75 passed in 36.35s
+  мутант W6_final_fit_on_block_train_not_pool: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[L1_hg_on_core_not_hh] 38 с; rc 0; итог: 75 passed in 37.58s
+  мутант L1_hg_on_core_not_hh: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[S1_f1_weight_06_04] 41 с; rc 0; итог: 75 passed in 40.91s
+  мутант S1_f1_weight_06_04: ловят 0 тестов; ошибок сбора/выполнения новых 0
+[S2_placebo_np_roll] 41 с; rc 1; итог: 1 failed, 74 passed in 40.61s
+  мутант S2_placebo_np_roll: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_kadr.py::test_placebo_shift_252_per_ticker_without_wraparound_m9
+[S3_placebo_shift_251] 36 с; rc 1; итог: 1 failed, 74 passed in 36.15s
+  мутант S3_placebo_shift_251: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_kadr.py::test_placebo_shift_252_per_ticker_without_wraparound_m9
+[G1_gbm_without_init_score] 52 с; rc 1; итог: 2 failed, 73 passed in 51.84s
+  мутант G1_gbm_without_init_score: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_form_known.py::test_gbm_init_score_is_the_support
+     - tests/test_gl3v_t4c10_form_known.py::test_gbm_zero_trees_is_support_bitwise_and_trees_help
+[G2_gbm_no_clip] 38 с; rc 1; итог: 1 failed, 74 passed in 37.47s
+  мутант G2_gbm_no_clip: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_form_known.py::test_mutation_clip_removed_caught
+[G3_std_ddof0] 37 с; rc 1; итог: 1 failed, 74 passed in 37.11s
+  мутант G3_std_ddof0: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_form_known.py::test_standardization_per_ticker_ddof1_clip_nan
+[G4_weights_uniform] 58 с; rc 1; итог: 2 failed, 73 passed in 57.96s
+  мутант G4_weights_uniform: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_form_known.py::test_weights_one_over_n_per_ticker
+     - tests/test_gl3v_t4c10_reg_run.py::test_h1_no_signal_keeps_base_and_no_c2
+[G5_std_whole_sample_not_pool] 40 с; rc 1; итог: 2 failed, 73 passed in 39.39s
+  мутант G5_std_whole_sample_not_pool: ловят 2 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_future_does_not_change_past_years
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_future_pool_caught
+[P1_c2k_roll] 37 с; rc 1; итог: 1 failed, 74 passed in 37.06s
+  мутант P1_c2k_roll: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_feat_perm.py::test_perm_rows_blocks_same_for_all_columns_and_no_roll
+[R1_order_int_first] 37 с; rc 1; итог: 1 failed, 74 passed in 36.65s
+  мутант R1_order_int_first: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_feat_perm.py::test_ladder_counts_and_cycle_n
+[R2_controls_dropped_for_hg] 37 с; rc 1; итог: 1 failed, 74 passed in 36.75s
+  мутант R2_controls_dropped_for_hg: ловят 1 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_stat.py::test_check_is_read_only_dev

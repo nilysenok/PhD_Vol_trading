@@ -13,14 +13,14 @@ def final_row(src: Src, hyp: str, h: int) -> dict:
     return src.row(FINAL, starts={"Гипотеза": hyp}, **{"Горизонт": f"h{h}", "window": "full"})
 
 
-CHAN = re.compile(r"^(T4C8H\d+\.F: \S+) = ")
+CHAN = re.compile(r"^(T4C\d+H\d+\.F: \S+) = ")
 
 
 def chan(src: Src, h: int) -> str:
     """Канал гибрида на горизонте h выпуска FIX R8 («T4C8H5.F: P5½») из столбца «hybrid» официальной строки H1; нет подписи — отказ."""
     m = CHAN.match(final_row(src, H1_OFF, h)["hybrid"])
     if not m:
-        raise BuildError(f"{FINAL}: h{h}: в столбце «hybrid» нет подписи канала «T4C8H<h>.F: <ступень> = …» — гибрид нельзя подписывать без канала (114)")
+        raise BuildError(f"{FINAL}: h{h}: в столбце «hybrid» нет подписи канала «T4C<цикл>H<h>.F: <ступень> = …» — гибрид нельзя подписывать без канала (114)")
     return m.group(1)
 
 

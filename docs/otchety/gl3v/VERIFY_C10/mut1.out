@@ -1,0 +1,10 @@
+[база (чистая копия)] 40 с; rc 1; итог: 72 passed, 3 errors in 39.87s
+  база: упало 0, ошибок 3 [] ['tests/test_gl3v_t4c10_kadr.py::test_dev_frames_bounds_keys_and_points', 'tests/test_gl3v_t4c10_kadr.py::test_x_columns_align_with_key_by_date_and_ticker', 'tests/test_gl3v_t4c10_kadr.py::test_k_h22_not_registered_and_support_is_fixed_not_refit']
+[W1_embargo_zero] 42 с; rc 1; итог: 5 failed, 67 passed, 3 errors in 41.66s
+  мутант W1_embargo_zero: ловят 5 тестов; ошибок сбора/выполнения новых 0
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[1]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[22]
+     - tests/test_gl3v_t4c10_walk.py::test_blocks_have_embargo_h[5]
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_embargo_one_at_h5_caught
+     - tests/test_gl3v_t4c10_walk.py::test_mutation_validation_in_training_caught
+готово за 83 с
