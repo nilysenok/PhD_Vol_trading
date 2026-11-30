@@ -11,8 +11,8 @@ from ..m7 import spec
 ROOT = spec.ROOT
 DOCS = ROOT / "docs/otchety/gl3v"
 DATA = ROOT / "data/regen/gl3v"
-TEAMS = {"T1": ("HAR-J", ("t1", "t1c2", "t1c3", "t1c3b", "t1c4", "t1c5", "t1s", "t1s2", "t1s4")), "T2": ("XGBoost", ("t2", "t2c3", "t2h", "t2s2")),
-         "T3": ("LightGBM", ("t3", "t3c3", "t3c4", "t3c5", "t3c6", "us", "t3s2"))}  # t1s, t3c6, us — коды новых версий T1S.S1, US.L4 (Р4-FIX); t1s2, t2s2, t3s2 — S2 (Р5-FIXV)
+TEAMS = {"T1": ("HAR-J", ("t1", "t1c2", "t1c3", "t1c3b", "t1c4", "t1c5", "t1s", "t1s2", "t1s4", "t1s5")), "T2": ("XGBoost", ("t2", "t2c3", "t2h", "t2s2", "t2s3", "t2s4")),
+         "T3": ("LightGBM", ("t3", "t3c3", "t3c4", "t3c5", "t3c6", "us", "t3s2", "t3s3"))}  # t1s, t3c6, us — коды новых версий T1S.S1, US.L4 (Р4-FIX); t1s2, t2s2, t3s2 — S2 (Р5-FIXV); t1s5, t2s3, t2s4, t3s3 — R8 (Р7-FIX8)
 KAL_KEY = {"T1-FULL-FINAL": "t1_final", "T2-FULL": "t2", "T2-FULL.r2": "t2", "T3-FULL": "t3"}  # id FIX_READY -> ключ ряда в KAL_OSN; остальные совпадают
 
 

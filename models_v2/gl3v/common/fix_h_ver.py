@@ -71,3 +71,46 @@ def status(rows: list, sid: str, h: int, kl: str, with_kl: bool) -> dict | None:
 
 def accepted(st) -> bool:
     return bool(st) and st["status"] in ("воспроизведено", "с замечаниями")
+
+
+# --- Р7-FIX8: реестр вердиктов `VERIFY_STATUS_ITOG.csv` (пишет дирижёр) для версий и канала гибрида выпуска R8 ---
+REGISTRY = DOCS / "VERIFY_STATUS_ITOG.csv"
+# Слова проверяющих → слова статуса манифеста. VERIFY_S5 пишет «воспроизведено», VERIFY_B6 — «подтверждена» / «подтверждена с оговорками»; в манифесте одно слово на смысл.
+# Слово вне таблицы («уточнено», «частично», пустое) статуса не даёт: строка пропускается, молча «воспроизведено» не засчитывается.
+MAP = {"воспроизведено": "воспроизведено", "воспроизведено с замечаниями": "с замечаниями", "воспроизведено с замечанием": "с замечаниями",
+       "подтверждена": "воспроизведено", "подтверждена с оговорками": "с замечаниями", "подтверждена с оговоркой": "с замечаниями",
+       "не воспроизведено": "не воспроизведено", "не подтверждена": "не воспроизведено"}
+PENDING = "ждёт проверки (R8)"
+
+
+def map_verdict(cell: str):
+    """Слово статуса манифеста по ячейке «вердикт» реестра (`MAP`) или None."""
+    return MAP.get(" ".join(cell.replace("*", "").lower().split()))
+
+
+def read_registry(path: Path = REGISTRY) -> list:
+    """[(объект, статус манифеста | None, ячейка вердикта, время)] в порядке файла; файла нет — пусто (реестр только дополняется, последняя строка объекта главнее)."""
+    import csv  # noqa: PLC0415
+
+    if not Path(path).exists():
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return [(r["объект"], map_verdict(r["вердикт"]), r["вердикт"], r["время"]) for r in csv.DictReader(f)]
+
+
+def registry_status(rows: list, ids: tuple, name: str = REGISTRY.name) -> dict | None:
+    """Статус по строкам реестра для всех `ids` (id ряда или файла в ячейке «объект»): по каждому id — последняя строка каждого объекта со словом из `MAP`; худший из найденных.
+    Нет строки хотя бы у одного id — None («ждёт проверки»)."""
+    latest = {}
+    for obj, st, raw, when in rows:
+        for i in ids:
+            if st is not None and _id_in(obj, i):
+                latest[(i, obj)] = (st, raw, when)
+    if any(not any(k[0] == i for k in latest) for i in ids):
+        return None
+    worst = max((v[0] for v in latest.values()), key=RANK.get)
+    return {"status": worst, "refs": [f"{name}: {o} — {v[1]} ({v[2]})" for (_, o), v in sorted(latest.items())]}
+
+
+def pending(ids: tuple) -> dict:
+    return {"status": PENDING, "refs": [f"нет строки в {REGISTRY.name} для: {', '.join(ids)}; числа — отчёты команды и пересчёт из рядов"]}

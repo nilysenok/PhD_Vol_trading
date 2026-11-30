@@ -11,6 +11,8 @@ from models_v2.gl3v.t4 import c1_fit as F
 from models_v2.gl3v.t4c4 import t2019h
 
 EDGE = pd.Timestamp("2018-12-31")
+# Р7-T8: это ряд ЗАКРЫТОГО цикла 4 (полная выборка, ежемесячные переобучения), а не канал гибрида действующего выпуска FIX: тест 2019 сравнивает свой ряд именно с ним и от R8 не зависит.
+# Канал выпуска (блок `hybrid` манифеста) здесь не используется; защита от смены выпуска — снимок `T2019_FIX_SNAP.json` (`tests/test_gl3v_t2019_snap.py`).
 FULL = spec.ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
 
 

@@ -1,6 +1,6 @@
 """Строки сравнений итоговой статистики (Р4-DMF, `DMF_CARD.md` §2–3): ряды гибрида, эталоны (наиболее точные версии (59)), расширенные модели, первоначальные ряды.
 
-Только чтение сохранённых рядов. Строки ≥ 2026 не читаются (фильтр при чтении). Гибрид h = 5 — C7 ANC (толкование (109)), h = 22 — резерв (47), оба через `tek_rows`.
+Только чтение сохранённых рядов. Строки ≥ 2026 не читаются (фильтр при чтении). Гибрид — канал из блока `hybrid` манифеста FIX (выпуск R8: HH½ h1, P5½ h5, M22 h22, (114)), через `tek_rows`.
 """
 from __future__ import annotations
 
@@ -12,8 +12,7 @@ from . import ni_fix, tek_rows
 from . import series as S
 from .core import pair_losses, require_years
 
-T4K = tek_rows.T4K  # ряд гибрида определён в `tek_rows` (одно место, RASH Д-1)
-LGB22 = tek_rows.LGB22  # full-файл версии T3c3.F3 (общий с резервом h22, (67))
+LGB22 = tek_rows.LGB22  # full-файл версии T3c3.F3 (LightGBM h22: в манифесте перечислен только dev-файл, (67))
 OVERRIDE = tek_rows.OVERRIDE
 BASES = ("HAR-J", "XGBoost", "LightGBM")
 HYP_OF = {"HAR-J": "H1.4", "XGBoost": "H1.5", "LightGBM": "H1.6"}
@@ -22,11 +21,14 @@ PRINTED_HYB = "hybrid_adaptive"
 
 
 def input_files() -> dict:
-    """Файлы входов вне манифестов FIX: sha записывается в снимок при `--write`."""
-    return {str(p.relative_to(ROOT)): p for p in (T4K, tek_rows.C7H5, LGB22, tek_rows.RES.CARD)}
+    """Файлы входов вне манифестов FIX: ряды канала гибрида трёх горизонтов (имена — из блока `hybrid` манифеста) и full-файл LightGBM h22; sha записывается в снимок при `--write`."""
+    out = {str(LGB22.relative_to(ROOT)): LGB22}
+    for h in (1, 5, 22):
+        out |= tek_rows.hybrid_files(h, ROOT)
+    return out
 
 
-hybrid = tek_rows.hybrid  # h = 1 — `T4C4K.full_h1`, h = 5 — `T4C7H5.ANC.full_h5`, иначе резерв (47): одно определение в `tek_rows`
+hybrid = tek_rows.hybrid  # канал и подпись гибрида — из блока `hybrid` манифеста FIX: одно определение в `tek_rows`
 
 
 def is_reserve(sig: str) -> bool:
@@ -91,20 +93,18 @@ def plan(h: int, window: str) -> list:
     for key, lab in tek_rows.EXT:
         meta = {"family": "extended", "hyp": f"ext:{key}", "base": lab, "model": key, "hybrid": sig, "reserve": res}
         rows.append(compare(meta, lambda: hy, lambda key=key: S.current(key, h), h, window))
-    if h == 5:
+    if "ref" in tek_rows.hybrid_block(h)["frame"]:  # справочный ряд канала (h = 5: резерв HAR-C)
         rows.append(reserve_ref(hy, sig, h, window))
     if window == "full":
         rows += plan_new_old(h, hy, sig, res)
     return rows
 
 
-RESERVE_BASE = "резерв HAR-C + КЛ1 (T1-C3B-HARC-F), справочно: не достижение гибрида (47)"
-
-
 def reserve_ref(hy: list, sig: str, h: int, window: str) -> dict:
-    """h = 5: гибрид C7 ANC против резерва HAR-C (B0 — тот же ключ, `f_B0` файла гибрида); одна справочная строка (109), статуса гипотезы нет."""
-    meta = {"family": "reserve", "hyp": "ref:B0", "base": RESERVE_BASE, "model": "HAR-C", "hybrid": sig, "reserve": False}
-    return compare(meta, lambda: hy, lambda: [tek_rows.read_hybrid_file(tek_rows.C7H5, "f_B0")], h, window)
+    """Гибрид против справочного ряда канала (`frame.ref` манифеста; h = 5: резерв HAR-C, столбец `lf0` ряда гибрида); одна справочная строка (109), статуса гипотезы нет."""
+    base = tek_rows.hybrid_block(h)["frame"]["ref"]["label"]
+    meta = {"family": "reserve", "hyp": "ref:B0", "base": base, "model": "HAR-C", "hybrid": sig, "reserve": False}
+    return compare(meta, lambda: hy, lambda: [tek_rows.read_hybrid(h, "ref")], h, window)
 
 
 def plan_new_old(h: int, hy: list, sig: str, res: bool) -> list:

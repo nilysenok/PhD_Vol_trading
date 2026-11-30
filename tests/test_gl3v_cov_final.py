@@ -12,74 +12,71 @@ if str(ROOT) not in sys.path:
 
 from models_v2.gl3v.cov import build as B, cells as C, fin, known, src  # noqa: E402
 
-C4_TEXT = """# Гибрид, цикл 4
-## h = 1
-**Итог.** принята цепочка **D1**; М17 full шкалы О 0.3689; цель 0.300 **не достигнута**.
-## h = 5
-**Итог.** **резерв = HAR-C (B0 = H, толкование (47))**: ступени не приняты; М17 full шкалы О 0.6106; цель 0.600.
-## h = 22
-**Итог.** **резерв = LightGBM (B0 = L, толкование (47))**: ступени не приняты; М17 full шкалы О 0.9280.
-"""
+import json  # noqa: E402
+
+import gl3v_fixt8_lib as L8  # noqa: E402
+
+# Р7-T8: канал гибрида читается из блока `hybrid` манифеста FIX (`fin.hybrid_block`), а не из итоговых файлов циклов (C4_FULL.md / C7_FULL.md) — известный ответ на синтетических манифестах
+NUM = {1: 0.3123, 5: 0.6234, 22: 0.7345}  # разные числа по горизонтам: подмена файла другого h даёт другой ответ
 
 
-C7_TEXT = """# Гибрид, цикл 7
-## h = 5
-**Итог.** принято на dev: ступень ANC (ворота пройдены); М17 full шкалы О 0.6166; цель 0.600 **не достигнута** (+2.77 %).
-"""
-C7_RESERVE = "## h = 5\n**Итог.** **резерв = HAR-C (B0 = H, толкование (47))**: ступени не приняты; М17 full шкалы О 0.6106; цель 0.600.\n"
+def _block(h: int, **kw) -> dict:
+    return {"id": f"T4C8H{h}.F", "stage": "ступень", "numbers": {"m17_full": NUM[h]}, "verify": {"status": "ждёт проверки (R8)", "refs": ["VERIFY_C8.md: ждёт"]}, **kw}
 
 
-def _write(tmp_path, text, c7=None):
-    p = tmp_path / fin.C4_FILE
-    p.parent.mkdir(parents=True)
-    p.write_text(text, encoding="utf-8")
-    if c7 is not None:  # h5 с выпуска R7 читается из C7_FULL.md (109)
-        q = tmp_path / fin.C7_FILE
-        q.parent.mkdir(parents=True, exist_ok=True)
-        q.write_text(c7, encoding="utf-8")
+def _write(tmp_path, blocks=None):
+    d = tmp_path / src.OT / "FIX"
+    d.mkdir(parents=True, exist_ok=True)
+    for h in (1, 5, 22):
+        b = (blocks or {}).get(h, _block(h))
+        (d / f"FIX_h{h}.json").write_text(json.dumps({"release": 8, "versions": [], **({"hybrid": b} if b is not None else {})}), encoding="utf-8")
     return tmp_path
 
 
-def test_hybrid_c4_known_answer(tmp_path):
-    root = _write(tmp_path, C4_TEXT, C7_TEXT)
-    assert fin.hybrid_c4(root, 1) == (0.3689, 1, "")
-    assert fin.hybrid_c4(root, 5) == (0.6166, 1, "")  # h5 — C7 ANC (принято на dev), не резерв; число из C7_FULL.md, а не из C4 (там 0,6106)
-    assert fin.hybrid_c4(root, 22) == (0.928, 0, "резерв = LightGBM")
-    assert fin.hybrid_c4(_write(tmp_path / "r", C4_TEXT, C7_RESERVE), 5) == (0.6106, 0, "резерв = HAR-C")  # мутант: канал h5 указывает на резерв — другое число и пометка
-    with pytest.raises(SystemExit):  # h5 читается из C7_FULL.md: без этого файла (мутант «h5 из C4») — отказ, не молчаливое число цикла 4
-        fin.hybrid_c4(_write(tmp_path / "n", C4_TEXT), 5)
+def test_hybrid_channel_known_answer(tmp_path):
+    root = _write(tmp_path)
+    for h in (1, 5, 22):
+        assert fin.hybrid_channel(root, h) == (NUM[h], 1, ""), h  # число — из блока своего горизонта; у выпуска R8 на каждом h принята ступень, резерва нет
+    assert fin.hybrid_c4(root, 5) == fin.hybrid_channel(root, 5)  # прежнее имя — тот же ответ
+    swapped = _write(tmp_path / "s", {1: _block(5), 5: _block(1)})  # мутант: блок другого горизонта под h
+    assert fin.hybrid_channel(swapped, 1)[0] != NUM[1] and fin.hybrid_channel(swapped, 5)[0] != NUM[5]
 
 
-def test_hybrid_c4_refuses_without_summary_line(tmp_path):
-    with pytest.raises(SystemExit):
-        fin.hybrid_c4(_write(tmp_path, "## h = 1\nтекст без итога\n"), 1)
+def test_hybrid_channel_refuses_without_block_or_numbers(tmp_path):
+    for bad in (None, {"id": "x", "stage": "s"}, {"id": "x", "numbers": {"m17_full": 0.5}}):  # нет блока; нет чисел; нет ступени
+        with pytest.raises(SystemExit):
+            fin.hybrid_channel(_write(tmp_path / str(id(bad)), {1: bad}), 1)
 
 
-def test_real_cells_hybrid_reserve_is_not_achievement():
-    import json
+def test_hybrid_verified_only_for_reproduced_statuses(tmp_path):
+    for status, want in (("воспроизведено", True), ("с замечаниями", True), ("ждёт проверки (R8)", False), ("не воспроизведено", False)):
+        root = _write(tmp_path / status.replace(" ", "_"), {5: _block(5, verify={"status": status, "refs": []})})
+        assert fin.hybrid_verified(root, 5) is want, status
+
+
+@L8.NEEDS_R8
+def test_real_cells_hybrid_channel_comes_from_manifest_block():
     cs = C.build()
-    h = {c.h: c for c in cs if c.model == "Гибрид"}
-    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]  # (109): канал h5 — из манифеста; число — пересчёт из ряда
-    assert h[5].rec_id == "F" and not h[5].status.endswith("резерв = HAR-C") and h[5].best == pytest.approx(hb["numbers"]["m17_full"], abs=5e-5)
-    assert h[22].rec_id == "резерв = LightGBM" and h[22].status.endswith("резерв = LightGBM")
-    assert not h[5].achieved and not h[22].achieved  # h5: 0,6166 против цели 0,600 — не достигнута; резерв h22 — не достижение (47)
-    assert h[5].best > h[5].target
+    hy = {c.h: c for c in cs if c.model == "Гибрид"}
+    for h in (1, 5, 22):
+        hb = L8.hybrid(h)  # канал — из манифеста выпуска; число — пересчёт из ряда (блок проверен независимо в test_gl3v_fix_r8)
+        assert hy[h].rec_id == "F" and "резерв" not in hy[h].status and hy[h].best == pytest.approx(hb["numbers"]["m17_full"], abs=1e-12), h
+        assert hy[h].achieved == (hy[h].best <= hy[h].target), h  # достижение — по числу блока против цели, ступень принята
 
 
+@L8.NEEDS_R8
 def test_mutant_reserve_counted_as_hybrid_is_caught(monkeypatch):
-    """Резерв ниже цели и даже «с принятой ступенью» (мутант счёта ступеней) — не достижение (47); счётчик 1 остаётся 6, известный ответ зелёный."""
-    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, "резерв = X") if h in (5, 22) else fin.hybrid_c4(root, h))
+    """Резерв ниже цели и даже «с принятой ступенью» (мутант счёта ступеней) — не достижение (47); число достигнутых = число негибридных достигнутых."""
+    base = lambda cs: sum(1 for c in cs if c.model != "Гибрид" and c.achieved)  # noqa: E731
+    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, "резерв = X"))
     cs = C.build()
-    assert C.counters(cs)["достигнуто"][0] == 6 and not any(c.achieved for c in cs if c.model == "Гибрид")
-    # тот же гибрид без пометки резерва и с принятой ступенью — достижение (контроль: тест различает случаи)
-    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, "") if h in (5, 22) else fin.hybrid_c4(root, h))
-    assert C.counters(C.build())["достигнуто"][0] == 8
-    monkeypatch.setattr(C, "build", lambda root=src.ROOT: cs)  # cs — мутант: h5 помечен резервом
-    assert known.run() == 1  # с R7 канал h5 не резерв: известный ответ краснеет на мутанте «канал h5 указывает на резерв»
-    monkeypatch.undo()
-    assert known.run() == 0  # на действующем итоге — зелёный
+    assert C.counters(cs)["достигнуто"][0] == base(cs) and not any(c.achieved for c in cs if c.model == "Гибрид")
+    monkeypatch.setattr(C, "_hybrid", lambda root, h: (0.5, 1, ""))  # тот же гибрид без пометки резерва и с принятой ступенью — достижение (контроль: тест различает случаи)
+    cs2 = C.build()
+    assert C.counters(cs2)["достигнуто"][0] == base(cs2) + 3 and all(c.achieved for c in cs2 if c.model == "Гибрид")
 
 
+@L8.NEEDS_R8
 def test_dm_comes_from_final_zh1_not_from_dm_tekushchie():
     assert fin.DM_FILE.endswith("STAT/FINAL_ZH1.csv") and fin.HYP_FILE.endswith("STAT/FINAL_ZH5.csv")
     seen = []

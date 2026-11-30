@@ -1,0 +1,34 @@
+{
+ "base": "T3c2.RG4",
+ "cfg": {
+  "feats": 234,
+  "hp": "year",
+  "refit": false,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "id": "T3c10.control",
+ "seeds": [
+  {
+   "bitwise": true,
+   "es_rows": 21335,
+   "rows": 21454,
+   "seed": 42
+  },
+  {
+   "bitwise": true,
+   "es_rows": 21335,
+   "rows": 21454,
+   "seed": 43
+  },
+  {
+   "bitwise": true,
+   "es_rows": 21335,
+   "rows": 21454,
+   "seed": 44
+  }
+ ]
+}

@@ -35,7 +35,7 @@ def test_s1_is_seed_42_on_g250_if_accepted_else_on_r2_not_chosen_by_loss(monkeyp
     _dec(monkeypatch, G250=False, ABL=False)
     c = chain.cfg_of("S1")
     assert c.seeds == (42,) and (c.n, c.train, c.refit) == (None, "es", 2)  # поверх R2: ES, три модели якорей
-    assert [p.name for p in S.files("S1", "dev", c.seeds)] == ["T3S3.h5.S1.dev.s42.parquet"]
+    assert [p.name for p in S.files("S1", "dev", c.seeds)] == ["T3S3.h5.S1.h5.s42.parquet"]  # имя по канону каталога T3: `<id реестра>.h5.s<зерно>`
     assert "loss" not in inspect.getsource(S.cfg_of) and "min(" not in inspect.getsource(S.cfg_of)
 
 

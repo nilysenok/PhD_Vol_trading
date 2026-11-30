@@ -1,0 +1,284 @@
+"""Р7-T8: общие функции проверок выпуска FIX, не привязанные к R7 (не тесты; имя без `test_`). Ожидания читаются из текущего манифеста `FIX_h*.json` (блок `hybrid`, роли),
+из архива `FIX/arhiv/` (имя — коммит действующего манифеста, правило `test_gl3v_fixt_lib.prev`) и из `FIX_R4_SPEC.csv`; id канала гибрида в тестах константой не пишется (класс № 224 (г)).
+Числа канала сверяются своим пересчётом М17 (`gl3v_fixt7_indep.m17_of`): модули `common.m17` / `stat.*` не вызываются.
+
+Схемы рядов канала: R7 — столбцы `rv`, `f` (гибрид), `f_B0` (резерв); R8 (цикл C8) — `y`, `lnf` = ln прогноза гибрида, резерв B0 — `lb0` (h1, h22) или `lf0` (h5). Функция `frame` приводит обе к (date, ticker, tp, rv, f).
+"""
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import test_gl3v_fixt_lib as FL
+from gl3v_fixt7_indep import m17_of
+
+ROOT, FIX, ARH, HS = FL.ROOT, FL.FIX, FL.ARH, FL.HS
+OT = ROOT / "docs/otchety/gl3v"
+TOL = 1e-9
+RESERVE_COLS = ("f_B0", "lb0", "lanc")  # столбец B0 в схемах R7 (f_B0 = HAR-C на h5) и R8 (lb0 на h1, h22; lanc на h5: B0 цикла 8 = канал C7 ANC, `lf0` — ядро HAR-C)
+
+
+def release(h: int, d: dict | None = None) -> int:
+    return int((d or FL.load(h)).get("release") or 0)
+
+
+def frozen(n: int) -> bool:
+    """Действующие манифесты всех горизонтов — выпуск не ниже n (пока нет — тесты R8 в xfail strict)."""
+    return all(release(h) >= n for h in HS)
+
+
+NEEDS_R8 = pytest.mark.xfail(condition=not frozen(8), strict=True, reason="читает блок `hybrid` с описанием канала из живого манифеста FIX: код выпуска R8 уже в дереве, манифесты — R7 до заморозки (дирижёр, Р7-FIX8)")
+
+
+def hybrid(h: int, d: dict | None = None) -> dict | None:
+    return (d or FL.load(h)).get("hybrid")
+
+
+def parquet_of(block: dict) -> str:
+    ps = [p for p in block["series"] if p.endswith(".parquet")]
+    ps = ps if len(ps) == 1 else [p for p in ps if ".F." in p]  # у блока R8 могут быть ещё ряды контролей (LIN): канал — `….F.full_h<h>.parquet`
+    assert len(ps) == 1, f"в блоке {block.get('id')} ровно один parquet-ряд канала, найдено {ps}"
+    return ps[0]
+
+
+def frame(path: Path | str, col: str = "channel") -> pd.DataFrame:
+    """(date, ticker, tp, rv, f): col = «channel» — прогноз гибрида, «reserve» — резерв B0. Незнакомая схема — исключение с перечнем столбцов."""
+    d = pd.read_parquet(path)
+    rv = d["rv"] if "rv" in d else d["y"] if "y" in d else None
+    if rv is None:
+        raise AssertionError(f"{path}: нет столбца rv / y ({list(d.columns)})")
+    if col == "channel":
+        f = d["f"] if "f" in d else np.exp(d["lnf"]) if "lnf" in d else None
+    else:
+        c = next((c for c in RESERVE_COLS if c in d), None)
+        f = None if c is None else d[c] if c == "f_B0" else np.exp(d[c])
+    if f is None:
+        raise AssertionError(f"{path}: нет столбца прогноза ({col}): {list(d.columns)}")
+    out = pd.DataFrame({"date": d["date"], "ticker": d["ticker"], "rv": rv.to_numpy(), "f": np.asarray(f, float)})
+    if "tp" in d:
+        out["tp"] = d["tp"]
+    return out
+
+
+def m17(path: Path | str, window: str, col: str = "channel") -> float:
+    return m17_of(frame(path, col), "f", window)
+
+
+C8_FRAME = {  # R8: блок называет ряд и столбцы сам (`frame`, `fix_h_hyb.frame_spec`): ожидание по горизонту — из задания, не из кода
+    1: {"stage": "HH½", "base": "lb0", "ref": None}, 5: {"stage": "P5½", "base": "lanc", "ref": "lf0"}, 22: {"stage": "M22", "base": "lb0", "ref": None}}
+
+
+def frame_of_block(b: dict, which: str = "f", root: Path = ROOT, last: int = 2025) -> pd.DataFrame:
+    """Кадр (date, ticker, rv, f) по описанию `b["frame"]` — своя реализация (не `fix_h_hyb.frame`): which = f | base | ref; f = exp(ln F), если `log`."""
+    fr = b["frame"]
+    col = fr["forecast"] if which == "f" else fr[which]["col"]
+    d = pd.read_parquet(root / fr["file"])
+    d = d[pd.to_datetime(d["date"]).dt.year <= last]
+    out = pd.DataFrame({"date": d["date"].to_numpy(), "ticker": d["ticker"].to_numpy(), "rv": d[fr["target"]].to_numpy(), "f": np.exp(d[col].to_numpy()) if fr["log"] else d[col].to_numpy()})
+    if "tp" in d:  # окно dev (t⁺ ≤ 2021) нужно независимому М17
+        out["tp"] = d["tp"].to_numpy()
+    return out
+
+
+def frame_problems(h: int, b: dict, root: Path = ROOT) -> list:
+    """Описание `frame` блока R8: файл — ряд из `series`, столбцы существуют, прогноз ≠ B0 ≠ ref, числа блока = пересчёт через `frame` (dev, full, b0)."""
+    fr = b.get("frame")
+    if not fr:
+        return [f"h{h}: нет описания канала `frame`"]
+    bad = [f"h{h}: frame без ключа {k}" for k in ("file", "target", "forecast", "log", "base") if k not in fr]
+    if bad:
+        return bad
+    if fr["file"] not in b["series"]:
+        bad.append(f"h{h}: frame.file {fr['file']} не в series")
+    if "col" not in fr["base"] or fr["base"]["col"] == fr["forecast"] or not fr["base"].get("label"):
+        bad.append(f"h{h}: frame.base без столбца/подписи или совпадает с прогнозом")
+    cols = set(pd.read_parquet(root / fr["file"], columns=None).columns) if (root / fr["file"]).exists() else set()
+    for c in (fr["target"], fr["forecast"], fr["base"].get("col"), (fr.get("ref") or {}).get("col")):
+        if c and c not in cols:
+            bad.append(f"h{h}: столбца {c} нет в {fr['file']}")
+    if bad:
+        return bad
+    for w in ("dev", "full"):
+        for key, which in ((f"m17_{w}", "f"), (f"m17_{w}_b0", "base")):
+            if key in b["numbers"] and abs(b["numbers"][key] - m17_of(frame_of_block(b, which, root), "f", w)) > TOL:
+                bad.append(f"h{h}: {key} манифеста ≠ пересчёт по frame ({which})")
+    return bad
+
+
+def block_problems(h: int, b: dict | None, root: Path = ROOT, versions: list | None = None) -> list:
+    """Нарушения блока `hybrid` горизонта h: поля, роль, sha рядов против файлов, числа блока против независимого пересчёта из parquet (dev, full, резерв B0),
+    id/реестр называют горизонт, канал — не версия самостоятельной модели."""
+    if b is None:
+        return [f"h{h}: нет блока hybrid"]
+    bad = [f"h{h}: нет поля {k}" for k in ("id", "role", "series", "numbers", "registry", "verify") if k not in b]
+    if bad:
+        return bad
+    if b["role"] != "hybrid" or b.get("h", h) != h:
+        bad.append(f"h{h}: роль {b['role']!r}, h {b.get('h')}")
+    if versions is not None and any(v["role"] == "hybrid" or v["series_id"] == b["id"] for v in versions):
+        bad.append(f"h{h}: гибрид попал в versions")
+    if not any(f"H{h}" in r for r in b["registry"] + [b["id"]]):
+        bad.append(f"h{h}: ни id, ни реестр блока не называют горизонт: {b['id']} {b['registry']}")
+    for f, s in b["series"].items():
+        if not (root / f).exists():
+            bad.append(f"{f}: нет файла")
+        elif FL.sha(root / f) != s:
+            bad.append(f"{f}: sha изменён")
+    if bad:
+        return bad
+    try:
+        p = root / parquet_of(b)
+    except AssertionError as e:
+        return [f"h{h}: {e}"]
+    for w in ("dev", "full"):
+        for key, col in ((f"m17_{w}", "channel"), (f"m17_{w}_b0", "reserve")):
+            if key in b["numbers"] and abs(b["numbers"][key] - m17(p, w, col)) > TOL:
+                bad.append(f"h{h}: {key} манифеста {b['numbers'][key]:.10f} ≠ пересчёт {m17(p, w, col):.10f}")
+        if f"m17_{w}" not in b["numbers"]:
+            bad.append(f"h{h}: нет числа m17_{w}")
+    if "m17_full_b0" in b["numbers"] and abs(b["numbers"]["m17_full"] - b["numbers"]["m17_full_b0"]) < 1e-12:
+        bad.append(f"h{h}: число канала равно резерву (канал указывает на резерв B0)")
+    return bad
+
+
+def block_from_series(h: int, pq: str, bid: str) -> dict:
+    """Синтетический честный блок для известного ряда parquet (для мутантов): числа — пересчёт из ряда, sha — файла."""
+    p = ROOT / pq
+    nums = {f"m17_{w}": m17(p, w) for w in ("dev", "full")} | {f"m17_{w}_b0": m17(p, w, "reserve") for w in ("dev", "full")}
+    out = {"id": bid, "h": h, "role": "hybrid", "model": "Гибрид", "series": {pq: FL.sha(p)}, "numbers": nums, "registry": [bid, f"{bid}.full"],
+           "verify": {"status": "ждёт проверки (106)", "refs": []}}
+    if "lnf" in pd.read_parquet(p, columns=None).columns:  # схема C8: блок R8 несёт dev-единицу, ступень и описание канала `frame` (как `fix_h_hyb.block`)
+        unit = f"data/regen/gl3v/T4/T4C8H{h}.unit_h{h}_O.pkl"
+        out["series"][unit] = FL.sha(ROOT / unit)
+        out["stage"] = C8_FRAME[h]["stage"]
+        out["frame"] = {"file": pq, "target": "y", "forecast": "lnf", "log": True, "base": {"col": C8_FRAME[h]["base"], "label": "B0"}}
+        if C8_FRAME[h]["ref"]:
+            out["frame"]["ref"] = {"col": C8_FRAME[h]["ref"], "label": "справочный ряд"}
+    return out
+
+
+def report_m17(h: int) -> float:
+    """Число М17 full гибрида из итога цикла C8 (`T4/C8/C8_FULL.md`, раздел «h = N», «М17 full шкалы О **x**»)."""
+    text = (OT / "T4/C8/C8_FULL.md").read_text(encoding="utf-8")
+    sec = re.split(r"^## h = ", text, flags=re.M)
+    body = next(s for s in sec[1:] if s.startswith(f"{h}\n"))
+    return float(re.search(r"М17 full шкалы О \*\*([\d.]+)\*\*", body).group(1))
+
+
+# ---- роли по FIX_R4_SPEC.csv ----
+def spec_rows(path: Path | None = None) -> list:
+    with open(path or FIX / "FIX_R4_SPEC.csv", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def spec_problems(rows: list, docs: dict) -> list:
+    """Строка спецификации против манифеста: версия есть; role (exact / simple / extra:…), КЛ, рекомендованность и ссылка на решение совпадают; лишних версий нет."""
+    bad = []
+    for h in HS:
+        mine = [r for r in rows if int(r["h"]) == h]
+        vs = {FL.key(v): v for v in docs[h]["versions"]}
+        for r in mine:
+            v = vs.get((r["team"], r["series_id"], r["kl"]))
+            if v is None:
+                bad.append(f"h{h} {r['series_id']} {r['kl']}: строки спецификации нет в манифесте")
+                continue
+            if v["role"] != r["role"]:
+                bad.append(f"h{h} {r['series_id']}: роль манифеста {v['role']!r} ≠ спецификации {r['role']!r}")
+            if v["recommended"] != (r["rec"] == "да"):
+                bad.append(f"h{h} {r['series_id']}: рекомендованность манифеста {v['recommended']} ≠ спецификации {r['rec']!r}")
+            if v["r4"]["decision"] != r["decision"]:
+                bad.append(f"h{h} {r['series_id']}: решение манифеста ≠ спецификации")
+        bad += [f"h{h} {k[1]} {k[2]}: версия манифеста без строки спецификации" for k in vs if k not in {(r["team"], r["series_id"], r["kl"]) for r in mine}]
+    return bad
+
+
+def holders(vs: list, model: str, role: str) -> list:
+    return [v["series_id"] for v in vs if v["model"] == model and role in v["r4"]["roles"]]
+
+
+# ---- проверка «воспроизведено» только при существующей проверке ----
+def backed(v: dict, root: Path = OT) -> bool:
+    """Статус «воспроизведено» версии подкреплён: хотя бы одна ссылка называет существующий файл `VERIFY*.md` под docs/otchety/gl3v, в котором есть id версии и слово «воспроизведено»."""
+    refs = v["verify"]["required"]["refs"]
+    names = {m for r in refs for m in re.findall(r"VERIFY[\w.-]*\.md", r)}
+    for n in names:
+        for f in root.rglob(n):
+            t = f.read_text(encoding="utf-8")
+            if v["series_id"] in t and "воспроизведено" in t:
+                return True
+    return False
+
+
+def decision_problems(vs: list, prev_vs: list, root: Path = OT) -> list:
+    """Как `FL.decision_problems`, но новая версия вправе быть «воспроизведено», когда есть отчёт проверки с её id (выпуск R8: VERIFY_B6 / S5 / C8 написаны до заморозки)."""
+    old = {FL.key(v) for v in prev_vs}
+    bad = []
+    for v in vs:
+        t, st = f"{v['series_id']} {v['kl']}", v["verify"]["required"]
+        d = v["r4"]["decision"]
+        bad += [] if d and FL.REF_DECISION.search(d) else [f"{t}: нет ссылки на решение или источник"]
+        if st["status"] == "воспроизведено" and not any("воспроизведено" in r for r in st["refs"]):
+            bad.append(f"{t}: «воспроизведено» без ссылки на проверку")
+        if FL.key(v) not in old and st["status"] == "воспроизведено" and not backed(v, root):
+            bad.append(f"{t}: новая версия выпуска выдана за воспроизведённую без отчёта проверки")
+    return bad
+
+
+R8_ROLES = [  # (h, модель, id, роли, рекомендована) — состав R8 из задания Р7-T8 / толкований (116), (119), (120)
+    (1, "HAR-J", "T1S5.h1.Z.K1E1", {"simplest", "recommended"}),
+    (1, "XGBoost", "T2S3.S1", {"exact", "simplest", "recommended"}),
+    (22, "XGBoost", "T2S4.Kc", {"exact", "simplest", "recommended"}),
+    (5, "LightGBM", "T3S3.h5.S1", {"simplest", "recommended"}),
+    (5, "LightGBM", "T3S2.R2", {"exact"}),  # точная LightGBM h5 остаётся прежней
+]
+C8_SERIES = {h: f"data/regen/gl3v/T4/T4C8H{h}.F.full_h{h}.parquet" for h in HS}
+
+
+def r8_role_problems(docs: dict, prevs: dict) -> list:
+    """Роли R8 в манифестах: у новых версий и у сохранившейся точной — ровно свои роли; роли непротиворечивы (`FL.role_problems`); потерявшие роль — `extra:` без рекомендации."""
+    bad = []
+    for h, model, sid, roles in R8_ROLES:
+        v = next((x for x in docs[h]["versions"] if x["series_id"] == sid), None)
+        if v is None:
+            bad.append(f"h{h}: нет версии {sid}")
+        elif set(v["r4"]["roles"]) != roles or v["model"] != model or v["recommended"] != ("recommended" in roles):
+            bad.append(f"h{h} {sid}: роли {v['r4']['roles']}, рекомендована {v['recommended']}, модель {v['model']}")
+    for h in HS:
+        bad += [f"h{h}: {x}" for x in FL.role_problems(docs[h]["versions"], prevs[h]["versions"]) + FL.moved_out_problems(prevs[h]["versions"], docs[h]["versions"])]
+        bad += [f"h{h}: контроль {v['series_id']} несёт роль" for v in docs[h]["versions"] if FL.is_control(v) and (v["r4"]["roles"] or v["recommended"])]
+    return bad
+
+
+def r8_hybrid_problems(h: int, d: dict) -> list:
+    """Блок гибрида C8 горизонта h: чист (`block_problems`), называет T4C8H<h>, число full = итог C8 (4 знака), ряд канала — C8-ряд горизонта."""
+    b = hybrid(h, d)
+    bad = block_problems(h, b, versions=d["versions"])
+    if bad:
+        return bad
+    bad = [] if d.get("release") == 8 else [f"h{h}: release {d.get('release')} ≠ 8"]
+    bad += [] if f"T4C8H{h}" in b["id"] and any(f"T4C8H{h}" in r for r in b["registry"]) else [f"h{h}: id/реестр блока не T4C8H{h}: {b['id']} {b['registry']}"]
+    bad += [] if round(b["numbers"]["m17_full"], 4) == report_m17(h) else [f"h{h}: m17_full {b['numbers']['m17_full']:.6f} ≠ итог C8 {report_m17(h)}"]
+    bad += [] if C8_SERIES[h] in b["series"] else [f"h{h}: ряд канала не {C8_SERIES[h]}"]
+    bad += [] if any(p.endswith(f"T4C8H{h}.unit_h{h}_O.pkl") for p in b["series"]) else [f"h{h}: в series нет dev-единицы T4C8H{h}.unit_h{h}_O.pkl"]
+    bad += [] if b.get("id") == f"T4C8H{h}.F" and b.get("stage") == C8_FRAME[h]["stage"] else [f"h{h}: id/ступень {b.get('id')}/{b.get('stage')} ≠ T4C8H{h}.F/{C8_FRAME[h]['stage']}"]
+    bad += frame_problems(h, b)
+    fr = b.get("frame") or {}
+    if fr:
+        bad += [] if fr["file"] == C8_SERIES[h] and fr["forecast"] == "lnf" and fr["target"] == "y" and fr["log"] is True else [f"h{h}: frame не C8-ряд (lnf, y, log): {fr}"]
+        bad += [] if fr["base"]["col"] == C8_FRAME[h]["base"] else [f"h{h}: B0 в столбце {fr['base']['col']}, ожидался {C8_FRAME[h]['base']}"]
+        bad += [] if (fr.get("ref") or {}).get("col") == C8_FRAME[h]["ref"] else [f"h{h}: справочный ряд {(fr.get('ref') or {}).get('col')}, ожидался {C8_FRAME[h]['ref']}"]
+    return bad
+
+
+def is_r7_const(text: str, consts: tuple) -> list:
+    """Литералы канала гибрида R7 в тексте теста (для сканера «константа вместо манифеста»)."""
+    return [c for c in consts if c in text]
+
+
+def skip_unless_block(h: int):
+    if hybrid(h) is None:
+        pytest.skip(f"h{h}: блока hybrid нет в манифесте (резерв (47))")

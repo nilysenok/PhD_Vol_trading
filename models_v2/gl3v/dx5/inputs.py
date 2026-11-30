@@ -12,13 +12,13 @@ import numpy as np
 import pandas as pd
 
 from ..common import data, evalq, m17_extra
+from ..common import fix_h_hyb as HB
 from ..common.data import ROOT
 from ..kal import calc as kcalc
 from ..stat import series as ss
 
 FIX = ss.FIX
 OUT = ROOT / "docs/otchety/gl3v/T4/DX5"
-HYB1 = "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
 ECON, ML, NN = ("HAR-J", "HAR-C"), ("XGBoost", "LightGBM"), ("GRU", "LSTM")
 ORDER = ("HAR-J", "HAR-C", "XGBoost", "LightGBM", "GRU", "LSTM")
 # манифест FIX_h22 перечисляет для LightGBM T3c3.F3 dev-файл; full-ряд — соседний файл (как в `m17_series`: `T3c3.F3.full.h{h}.s0`)
@@ -41,8 +41,9 @@ def pick(h: int) -> list:
     for nn in NN:
         out.append({"name": nn, "series_id": f"KAL.{nn}.KL1", "kl": "KL1", "h": h, "fix_m17_dev": None, "fix_m17_full": None,
                     "series": [f"data/regen/gl3v/KAL/KAL.{nn}.KL1.full.h{h}.parquet"]})
-    if h == 1:
-        out.append({"name": "Гибрид", "series_id": "T4C4K.F", "kl": "KL0", "h": 1, "series": [HYB1], "fix_m17_dev": None, "fix_m17_full": None})
+    if h == 1:  # канал гибрида — блок `hybrid` манифеста FIX (выпуск R8: HH½): файл и столбцы оттуда, констант id нет
+        b = d["hybrid"]
+        out.append({"name": "Гибрид", "series_id": b["id"], "kl": b["kl"], "h": 1, "series": [b["frame"]["file"]], "frame": b["frame"], "fix_m17_dev": None, "fix_m17_full": None})
     for c in out:
         c["sha"] = {p: sha(p) for p in c["series"]}
     return out
@@ -66,9 +67,8 @@ def verify(snap: dict) -> list:
 
 
 def _hyb(c: dict) -> list:
-    d = pd.read_parquet(ROOT / c["series"][0], columns=["date", "ticker", "rv", "f_F"]).rename(columns={"f_F": "f"})
-    d["date"] = pd.to_datetime(d["date"])
-    return [d]
+    """Кадр гибрида по описанию канала в снимке (`frame` блока `hybrid`): f = exp(ln F), строки после 2025 не материализуются."""
+    return [HB.frame({"frame": c["frame"]}, "f", ss.LAST)]
 
 
 def comp_frames(c: dict) -> list:

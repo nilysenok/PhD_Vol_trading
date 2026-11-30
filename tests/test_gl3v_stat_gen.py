@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,15 +87,17 @@ def test_tekushchie_holm_m_and_status_rules():
             assert x["status"] == "нет ряда"
     assert all(x["note"].startswith("технический прогон") for x in r)
     import json
-    anc = json.loads((OUT.parents[0] / "FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]["id"].split(".")[-1]  # (109): канал h5 — из блока `hybrid` манифеста
+    hb5 = json.loads((OUT.parents[0] / "FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]  # (109): канал h5 — из блока `hybrid` манифеста
+    key = hb5["id"] if hb5.get("frame") else hb5["id"].split(".")[-1]  # R8 пишет id блока целиком (T4C8H5.F), у R7 в подписи — имя ступени
     h5 = [x for x in r if x["h"] == "5" and x["family"] == "main"]
-    assert h5 and all(anc in x["hybrid"] and "резерв" not in x["hybrid"].split("(")[0] for x in h5)  # h5 — канал ANC, не резерв HAR-C (мутант «канал указывает на резерв» даёт «резерв = HAR-C»)
+    assert h5 and all(key in x["hybrid"] and "резерв" not in x["hybrid"].split("(")[0] for x in h5)  # h5 — канал из блока, не резерв HAR-C (мутант «канал указывает на резерв» даёт «резерв = HAR-C»)
     assert not any("резерв = HAR-C" in x["hybrid"] for x in r if x["family"] == "main")
-    assert any("резерв = LightGBM" in x["hybrid"] for x in r)  # (67): резерв h22 = LightGBM
+    has22 = json.loads((OUT.parents[0] / "FIX/FIX_h22.json").read_text(encoding="utf-8")).get("hybrid")
+    assert any("резерв = LightGBM" in x["hybrid"] for x in r) == (not has22)  # (67): резерв h22 = LightGBM, пока у h22 нет блока канала; с выпуском R8 канал есть, резерва нет
     assert not any("HAR-J FINAL" in x["hybrid"] for x in r)  # отменённый резерв
 
 
-@pytest.mark.parametrize("gen", ["ni_fix", "slozhnost", "tekushchie"])
+@pytest.mark.parametrize("gen", ["ni_fix", "slozhnost", pytest.param("tekushchie", marks=L8.NEEDS_R8)])
 def test_check_passes_and_does_not_write(gen):
     mod = importlib.import_module(f"models_v2.gl3v.stat.{gen}")
     before = (OUT / GENS[gen]).stat().st_mtime_ns
@@ -110,6 +113,7 @@ def test_check_catches_substituted_number(tmp_path, monkeypatch):
     assert ni_fix.main(["--check"]) == 1 and bad.read_text(encoding="utf-8").count("0.05055552886") == 1
 
 
+@L8.NEEDS_R8
 def test_tekushchie_check_independent_of_live_registry(monkeypatch):
     from models_v2.gl3v.common import reestr
     from models_v2.gl3v.stat import tekushchie

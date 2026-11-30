@@ -173,8 +173,57 @@ def test_cli_unknown_arguments_refuse_without_side_effects(tmp_path):
     assert snapshot(reestr.REESTR) == before
 
 
-def test_num_threads_is_two_and_files_not_longer_than_300_lines():
+THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")
+HEAVY = {"numpy", "pandas", "torch", "models_v2"}  # первый импорт любой из этих библиотек читает переменные потоков: установка — строго раньше
+
+
+def threads_set_by(src: str, monkeypatch) -> tuple:
+    """Что задаёт сам лист (Р7-T8, классы № 43/52): исполняет в изолированном словаре только начало исходника `run.py` до первого импорта numpy / pandas / torch / models_v2
+    при подменённом `os.environ` (все переменные потоков заранее «1», как после импорта `m7z/nn3_fit.py`). Окружение процесса pytest не читается и не меняется.
+    Возвращает (NUM_THREADS листа, значения переменных после установки, число операторов до первого тяжёлого импорта)."""
+    import ast
     import os
-    assert RUN.NUM_THREADS == 2 and os.environ["OMP_NUM_THREADS"] == "2"
+
+    head = []
+    for n in ast.parse(src).body:
+        mods = [a.name.split(".")[0] for a in n.names] if isinstance(n, ast.Import) else [(n.module or "").split(".")[0]] if isinstance(n, ast.ImportFrom) else []
+        if HEAVY & set(mods):
+            break
+        head.append(n)
+    env = dict.fromkeys(THREAD_VARS, "1")
+    monkeypatch.setattr(os, "environ", env)
+    ns = {"__name__": "t4c8_run_head_probe"}
+    exec(compile(ast.Module(body=head, type_ignores=[]), "run_head", "exec"), ns)
+    return ns.get("NUM_THREADS"), {k: env[k] for k in THREAD_VARS}, len(head)
+
+
+def test_num_threads_is_two_and_files_not_longer_than_300_lines(monkeypatch):
+    """Число потоков — то, что задаёт лист t4c8 (`NUM_THREADS` и установка переменных до импорта numpy), а не окружение процесса: другие модули (`m7z/nn3_fit.py`, `m7/run.py`)
+    при импорте ставят `OMP_NUM_THREADS=1`, и проверка `os.environ` падала в общем прогоне в зависимости от порядка импорта."""
+    n, env, k = threads_set_by(Path(RUN.__file__).read_text(encoding="utf-8"), monkeypatch)
+    assert RUN.NUM_THREADS == 2 and n == 2 and k >= 3
+    assert env == dict.fromkeys(THREAD_VARS, "2"), env
     for f in Path(RUN.__file__).parent.glob("run*.py"):
         assert len(f.read_text().splitlines()) <= 300, f.name
+
+
+@pytest.mark.parametrize("old,new", [
+    ("NUM_THREADS = 2", "NUM_THREADS = 1"),                                       # лист задаёт 1 поток
+    ("    os.environ[_v] = str(NUM_THREADS)", "    pass"),                           # цикл установки ничего не ставит
+    ("    os.environ[_v] = str(NUM_THREADS)", "    os.environ[_v] = '1'"),            # переменные — 1, константа — 2
+    ('"OMP_NUM_THREADS", ', ""),                                                    # OpenMP выпал из списка
+    ("import os\n\nNUM_THREADS", "import os\nimport numpy as _np\n\nNUM_THREADS"),   # установка после импорта numpy — поздно
+])
+def test_mutant_t4c8_does_not_set_two_threads_is_caught(old, new, monkeypatch):
+    src = Path(RUN.__file__).read_text(encoding="utf-8")
+    assert old in src, old
+    n, env, _ = threads_set_by(src.replace(old, new, 1), monkeypatch)
+    assert not (n == 2 and env == dict.fromkeys(THREAD_VARS, "2")), "мутант не пойман"
+
+
+def test_thread_check_ignores_process_environment(monkeypatch):
+    """Окружение процесса «1» (после импорта nn3_fit) честную проверку не ломает."""
+    import os
+    monkeypatch.setitem(os.environ, "OMP_NUM_THREADS", "1")
+    n, env, _ = threads_set_by(Path(RUN.__file__).read_text(encoding="utf-8"), monkeypatch)
+    assert n == 2 and env["OMP_NUM_THREADS"] == "2"

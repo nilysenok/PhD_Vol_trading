@@ -1,5 +1,6 @@
-"""DEF7 п. 1: `fix_h --check 5` с нечитаемым рядом канала гибрида отказывает сообщением (rc 1), а не трассировкой ArrowInvalid."""
-from test_gl3v_fix_h import HYB, _frozen, run
+"""DEF7 п. 1: `fix_h --check 5` с нечитаемым рядом канала гибрида отказывает сообщением (rc 1), а не трассировкой ArrowInvalid.
+Р7-T8: id и ряд канала — из блока `hybrid` действующего манифеста (`HYB_ID`, `HYB` в `test_gl3v_fix_h`), не константой выпуска."""
+from test_gl3v_fix_h import HYB, HYB_ID, _frozen, _perturb_forecast, run
 
 
 def test_unreadable_hybrid_series_is_red_message_not_traceback(tmp_path):
@@ -8,7 +9,7 @@ def test_unreadable_hybrid_series_is_red_message_not_traceback(tmp_path):
     rc, out = run(t, "--check", "5")
     assert rc == 1, out
     assert "Traceback" not in out and "ArrowInvalid" not in out.split("не читается")[0], out
-    assert "гибрид T4C7H5.ANC: ряд" in out and "не читается" in out, out
+    assert f"гибрид {HYB_ID}: ряд" in out and "не читается" in out, out
 
 
 def test_unreadable_version_series_is_red_message_too(tmp_path):
@@ -20,10 +21,7 @@ def test_unreadable_version_series_is_red_message_too(tmp_path):
 
 
 def test_readable_substituted_series_still_red_without_unreadable_note(tmp_path):
-    import pandas as pd
     t, _ = _frozen(tmp_path)
-    d = pd.read_parquet(t / HYB)
-    d["f"] = d["f"] * 1.01
-    d.to_parquet(t / HYB, index=False)
+    _perturb_forecast(t / HYB)
     rc, out = run(t, "--check", "5")
-    assert rc == 1 and "не читается" not in out and "гибрид T4C7H5.ANC: ряд" in out
+    assert rc == 1 and "не читается" not in out and f"гибрид {HYB_ID}: ряд" in out

@@ -15,6 +15,7 @@ from pathlib import Path
 from ..m7z import frz
 from . import fix_h_s2 as S2
 from . import fix_h_s4 as S4
+from . import fix_h_s8 as S8
 from . import fix_h_src as S
 
 SPEC = "FIX/FIX_R4_SPEC.csv"
@@ -33,6 +34,8 @@ def accepted_42(docs: Path, h: int, sid: str, kl: str) -> bool:
         return S2.accepted(docs, h, sid)
     if sid.startswith("T1S4."):
         return S4.accepted(docs, h, sid)
+    if sid.startswith(("T1S5.", "T2S3.", "T2S4.", "T3S3.")):  # R8: решения листов S5, S3, S4, L5
+        return S8.accepted(docs, h, sid)
     ni = docs / "STAT/NI_FIX.csv"
     if ni.exists() and any(r["h"] == str(h) and r["simple_id"] == sid and r["simple_kl"] == kl and r["accepted"] == "да" for r in _read(ni)):
         return True
@@ -64,8 +67,8 @@ def _us_l4(h: int):
     return {w: sel.m17_pair("L4", "KL1", w) for w in ("dev", "full")}, U.paths("L4"), 23, "пересчёт из рядов Us.L4.h5.s42-44 (КЛ1 по закрытым парам, kal.calc)"
 
 
-NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW  # S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6); результат 5 элементов: ..., n, src, extra
-RELEASE = 7  # номер выпуска FIX (R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC); пишется в манифест, от него суффикс id T2019 (105)
+NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW | S8.NEW  # S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6), S8.NEW — упрощения R8; результат 5 элементов: ..., n, src, extra
+RELEASE = 8  # номер выпуска FIX (R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
 PIN = "(92) п. 3"  # метка в решении строки «точная»: точной остаётся прежняя версия, хотя принятая простая точнее по dev (Р5-FIXV, ↺ к (92) п. 1)
 
 
@@ -82,7 +85,7 @@ def build_new(team: str, h: int, r: dict) -> dict | None:
     return {"team": team, "model": r["model"], "h": h, "role": r["role"], "series_id": r["series_id"], "n_inputs": float(n), "kl": r["kl"],
             "m17_full_raw": nm["m17_full_raw"], "m17_full_cal": nm["m17_full"], "m17_dev": nm["m17_dev"], "d1_dev": nm["d1_dev"], "d1_full": nm["d1_full"],
             "recommended": False, "numbers": nm, "numbers_source": src, "series": {frz.rel(p): frz.sha_of(p) for p in files if Path(p).exists()},
-            "verify": S2.verify(r["series_id"]) if r["series_id"] in S2.VERIFIED else S4.verify(r["series_id"]) if r["series_id"].startswith("T1S4.") else {"raw": PENDING, "kl": PENDING, "required": PENDING},
+            "verify": S2.verify(r["series_id"]) if r["series_id"] in S2.VERIFIED else S4.verify(r["series_id"]) if r["series_id"].startswith("T1S4.") else S8.verify(r["series_id"]) if r["series_id"] in S8.IDS else {"raw": PENDING, "kl": PENDING, "required": PENDING},
             "problems": pr} | ex
 
 

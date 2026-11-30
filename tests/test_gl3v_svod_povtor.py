@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import gl3v_fixt8_lib as L8  # noqa: E402
+
 from models_v2.gl3v.svod import build, hyb, povtor, render  # noqa: E402
 
 NN = {"LSTM": (4284, 3910), "GRU": (4284, 3910)}
@@ -81,6 +83,7 @@ def test_note_known_answers():
     assert povtor.note("LSTM", 5, True, 0.435, 0.435, None) == ""  # без источника числа строк — прежний вывод
 
 
+@L8.NEEDS_R8
 def test_real_svod_lstm_gru_not_reproduced_and_gjr_unchanged():
     r = doc_rows(real_doc())
     for m in ("LSTM", "GRU"):
@@ -91,6 +94,7 @@ def test_real_svod_lstm_gru_not_reproduced_and_gjr_unchanged():
     assert "0,821 не воспроизводится (1,629), причина не установлена" in r[("LightGBM", 5)]
 
 
+@L8.NEEDS_R8
 def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
     """Мутант: пометка не выводится — в строке LSTM остаётся «совпало с печатью»; проверка выше его бы не пропустила."""
     monkeypatch.setattr(povtor, "note", lambda *a, **k: "")
@@ -98,19 +102,20 @@ def test_mutant_without_note_leaves_soft_wording_and_is_caught(monkeypatch):
     assert "(совпало с печатью)" in r[("LSTM", 1)] and NOT_REPRO not in r[("LSTM", 1)]
 
 
-def test_real_svod_hybrid_reserve_and_h1_from_full_md():
+@L8.NEEDS_R8
+def test_real_svod_hybrid_channel_from_manifest_block():
+    """Гибрид в своде: число каждого горизонта — из блока `hybrid` манифеста (пересчёт из ряда), id блока назван, резерва нет; S гибрида не определена («—»)."""
     r = doc_rows(real_doc())
-    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]  # (109): канал h5 — из блока `hybrid` манифеста
-    anc = hb["id"].split(".")[-1]
-    assert f"C7 {anc}" in r[("Гибрид", 5)] and "резерв HAR-C — справочно" in r[("Гибрид", 5)] and "резерв = HAR-C" not in r[("Гибрид", 5)]  # h5 — канал, HAR-C — справочная строка
-    assert f"{hb['numbers']['m17_full']:.4f}".replace(".", ",") in r[("Гибрид", 5)]  # число канала — из манифеста (пересчёт из ряда), не вписано
-    assert "резерв = LightGBM" in r[("Гибрид", 22)]  # (67): резерв h22 = F цикла 4 (LightGBM T3c3.F3, KL0)
-    assert "HAR-J FINAL" not in r[("Гибрид", 22)] and "T3c3.F3" in r[("Гибрид", 22)]  # отменённый резерв (HAR-J) не показан
-    assert "C2H1_FULL.md" in r[("Гибрид", 1)] and "шкалы О" in r[("Гибрид", 1)] and "full не посчитан" not in r[("Гибрид", 1)]
     t = real_doc()
-    assert s_cell(t, "Гибрид", 5) == "—" and s_cell(t, "Гибрид", 22) == "— (резерв)" and s_cell(t, "Гибрид", 1) == "—"  # h5 — канал (S не определена), резерв — только h22
+    for h in (1, 5, 22):
+        hb = L8.hybrid(h)
+        assert f"{hb['numbers']['m17_full']:.4f}".replace(".", ",") in r[("Гибрид", h)], h  # число канала — из манифеста, не вписано
+        assert "резерв = " not in r[("Гибрид", h)] and "HAR-J FINAL" not in r[("Гибрид", h)], h
+        assert s_cell(t, "Гибрид", h) == "—", h
+    assert "резерв HAR-C — справочно" in r[("Гибрид", 5)]  # h5: справочный ряд frame.ref — резерв HAR-C, не канал
 
 
+@L8.NEEDS_R8
 def test_s_table_known_answers_and_general_table_unchanged():
     t = real_doc()
     for m, h in (("HAR-J", 1), ("XGBoost", 5), ("HAR-J", 22), ("LightGBM", 5)):  # S — по рекомендованным версиям действующего FIX (68), не вписано руками

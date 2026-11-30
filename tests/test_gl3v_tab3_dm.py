@@ -2,6 +2,7 @@
 import csv
 from types import SimpleNamespace
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.tab3 import readers, snap as S, spec, tabs_full
@@ -63,13 +64,13 @@ def reserve_channel_problems(rows: list, computed_hs: tuple) -> list:
 
 def test_h1_h5_hybrid_computed_h22_is_reserve_in_real_table():
     """(109): h5 — канал ANC (посчитан); канал берётся из блока `hybrid` манифеста FIX h5, h22 манифест гибрида не несёт — резерв."""
-    import json
-    assert "hybrid" in json.loads((spec.DOCS / "FIX/FIX_h5.json").read_text(encoding="utf-8")) and "hybrid" not in json.loads((spec.DOCS / "FIX/FIX_h22.json").read_text(encoding="utf-8"))
+    computed = tuple(h for h in (1, 5, 22) if L8.hybrid(h) or (h == 1 and L8.release(h) < 8))  # посчитаны: у кого в манифесте есть блок канала (R7: h5; R8: все), h1 выпуска R7 — ряд цикла 4; остальные — резерв
+    assert (5 in computed) and (L8.release(22) >= 8) == (22 in computed)
     rows = [r for r in csv.DictReader(open(spec.TAB / "TAB_ITOG_3.7.csv", encoding="utf-8")) if r["источник"].startswith("STAT/FINAL")]
     assert {r["строка"].split(":")[0] for r in rows} == {"h=1", "h=5", "h=22"}
-    assert reserve_channel_problems(rows, (1, 5)) == []
+    assert reserve_channel_problems(rows, computed) == []
     mut = [dict(r, статус="резерв = HAR-C, гипотеза: недостаточно данных") if r["строка"].startswith("h=5:") else r for r in rows]  # мутант: канал h5 указывает на резерв
-    assert reserve_channel_problems(mut, (1, 5))
+    assert reserve_channel_problems(mut, computed)
     old = [dict(r) for r in rows]
     assert reserve_channel_problems(old, (1,))  # прежнее ожидание (h5 — резерв) на новой таблице красное: тест различает выпуски
 

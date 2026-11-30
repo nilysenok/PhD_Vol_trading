@@ -68,7 +68,9 @@ def test_mutant_c4_input_from_live_fix_is_caught(h, monkeypatch):
     """Мутант «вход C4 из живого FIX»: после переиздания R7 живой лидер другой — проверка краснеет; на копии выпуска — зелёная."""
     _declared_ok(h, FA)
     monkeypatch.setattr(FA, "fix_path", CH.fix_path)
-    assert caught(lambda: _declared_ok(h, FA)), "мутант «живой FIX» не пойман"
+    # поимка — именно VersionMismatch (или AssertionError проверки); посторонние исключения не засчитываются
+    with pytest.raises((CH.VersionMismatch, AssertionError)):
+        _declared_ok(h, FA)
 
 
 def test_h5_lightgbm_is_us_l4_not_u5_by_dev():

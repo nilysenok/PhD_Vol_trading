@@ -1,0 +1,315 @@
+"""Р7-T8: тесты под выпуск FIX R8 (толкования (116), (119), (120), (121); состав — `docs/cikly/zh321_k1_n1.md`, разд. 4).
+
+R8: HAR-J h1 `T1S5.h1.Z.K1E1` (простая и рекомендованная), XGBoost h1 `T2S3.S1` и h22 `T2S4.Kc` (точная и простая), LightGBM h5 `T3S3.h5.S1` (простая; точная остаётся `T3S2.R2`),
+канал гибрида C8 на трёх горизонтах (HH½ h1, P5½ h5, M22 h22). Пока живые манифесты — R7, тесты, зависящие от заморозки, — `xfail(strict=True)`: после заморозки R8 они обязаны пройти
+(условие считается по `release` манифестов; XPASS при незамороженном R8 — красное, снять метку не нужно: она отключается сама). Независимые от заморозки части (число C8 из ряда = отчёт,
+хелперы на синтетическом R8 и мутанты) работают сейчас. Ничего не пишется: боевые `REESTR.csv`, `FIX/` и `arhiv/` — по sha до и после (классы № 222 (г), 226 (а)).
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+
+import pytest
+import test_gl3v_fixt_lib as FL
+import gl3v_fixt8_lib as L8
+
+from models_v2.gl3v.common import fix_h_ver, reestr
+
+R8 = pytest.mark.xfail(condition=not L8.frozen(8), strict=True, reason="выпуск R8 не заморожен: живые манифесты FIX_h*.json — R7 (заморозку делает дирижёр после коммита Р7-FIX8)")
+R7_SHA = {  # sha манифестов выпуска R7 (= blob HEAD на 30.11.2026): после заморозки R8 они лежат в `arhiv/FIX_h<h>_<commit R8>.json` побитно
+    1: "b4d51f6e292672872aeeb84a08a426a1521c67d692787fcbafe80778fadd99ab",
+    5: "deb9e7c99ad9707730f2e42f4eb9cee82322a00b991dc0dd132fc23ce23116a9",
+    22: "06855801c97a09d193f33629014a717bee7d341700d480d306e3f19fc21cec69",
+}
+R7_SPEC_SHA = "54b7529ff109e3db33d9de922032260f4f3d694c0261ecd09447c1c027012431"
+C8_SERIES = L8.C8_SERIES
+DOCS = {h: FL.load(h) for h in FL.HS}
+
+
+def sha_tree() -> dict:
+    out = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(FL.FIX.glob("*.json")) + sorted(FL.FIX.glob("*.csv")) + sorted(FL.ARH.glob("*"))}
+    out["REESTR"] = hashlib.sha256(reestr.REESTR.read_bytes()).hexdigest()
+    return out
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _nothing_written():
+    before = sha_tree()
+    yield
+    assert sha_tree() == before, "тест листа Р7-T8 изменил боевые FIX/ или REESTR.csv"
+
+
+# ---- независимо от заморозки: ряды C8 ----
+@pytest.mark.parametrize("h", FL.HS)
+def test_c8_series_m17_equals_report(h):
+    """Известный ответ: независимый М17 full ряда C8 (`y`, `lnf`) = число итога `C8_FULL.md`; резерв B0 — `B0 …` в итоге; канал ≠ резерв."""
+    p = L8.ROOT / C8_SERIES[h]
+    got, b0 = L8.m17(p, "full"), L8.m17(p, "full", "reserve")
+    assert round(got, 4) == L8.report_m17(h) and got != b0
+    text = (L8.OT / "T4/C8/C8_FULL.md").read_text(encoding="utf-8").split(f"## h = {h}\n")[1].split("## h")[0]
+    assert f"B0 {b0:.4f}" in text
+
+
+@pytest.mark.parametrize("h", FL.HS)
+def test_c8_block_helper_known_answer_and_mutants(h, tmp_path):
+    """`block_problems`: честный блок из ряда C8 чист; мутанты (число сдвинуто, канал = резерв, sha подменён, ряд другого горизонта, гибрид в versions, нет файла) ловятся."""
+    b = L8.block_from_series(h, C8_SERIES[h], f"T4C8H{h}.F")
+    assert L8.block_problems(h, b) == []
+    shifted = json.loads(json.dumps(b))
+    shifted["numbers"]["m17_full"] += 1e-4
+    assert L8.block_problems(h, shifted)
+    as_reserve = json.loads(json.dumps(b))
+    as_reserve["numbers"]["m17_full"] = as_reserve["numbers"]["m17_full_b0"]  # канал указывает на резерв B0
+    assert any("резерв" in x for x in L8.block_problems(h, as_reserve))
+    bad_sha = json.loads(json.dumps(b))
+    bad_sha["series"] = {f: "0" * 64 for f in b["series"]}
+    assert L8.block_problems(h, bad_sha)
+    other = next(x for x in FL.HS if x != h)
+    swapped = json.loads(json.dumps(b))
+    swapped["series"] = {C8_SERIES[other]: FL.sha(L8.ROOT / C8_SERIES[other])}  # ряд другого горизонта под блоком h
+    assert L8.block_problems(h, swapped)
+    assert L8.block_problems(h, dict(b, id=f"T4C8H{other}.F", registry=[f"T4C8H{other}.F"]))  # id называет другой горизонт
+    assert L8.block_problems(h, b, versions=[{"role": "hybrid", "series_id": "x"}])
+    assert L8.block_problems(h, b, root=tmp_path)  # файлов нет в корне
+    assert L8.block_problems(h, None)
+
+
+def test_live_blocks_are_clean_where_present():
+    """На действующем выпуске (R7: h5; R8: все три) блок hybrid чист; число по независимому пересчёту — не равно резерву."""
+    for h, d in DOCS.items():
+        if L8.hybrid(h, d):
+            assert L8.block_problems(h, L8.hybrid(h, d), versions=d["versions"]) == [], h
+
+
+def test_frame_schemas_r7_and_r8_agree_on_channel_and_reserve():
+    """Схемы R7 (`f`, `f_B0`) и R8 (`lnf`, `lb0`/`lf0`) читаются одной функцией; на h5 R7 и C8 каналы — разные ряды (ANC ≠ P5½ по числу)."""
+    r7 = L8.ROOT / "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet"
+    f7, b7 = L8.frame(r7), L8.frame(r7, "reserve")
+    assert list(f7.columns) == ["date", "ticker", "rv", "f", "tp"] and (f7["f"] != b7["f"]).any()
+    f8 = L8.frame(L8.ROOT / C8_SERIES[5])
+    assert (f8["rv"] > 0).all() and len(f8) == len(f7)
+    assert abs(L8.m17(r7, "full") - L8.m17(L8.ROOT / C8_SERIES[5], "full")) > 1e-5
+
+
+# ---- независимо от заморозки: роли R8-подобного манифеста (синтетика на живом) ----
+def r8_like(d: dict, model: str, new_id: str, team: str) -> dict:
+    """Синтетический R8: рекомендованная версия модели получает копию под новым id с теми же ролями; прежняя теряет роли и переходит в `extra:` (как делает выпуск)."""
+    out = FL.mutate(d, lambda x: None)
+    old = next(v for v in out["versions"] if v["model"] == model and v["recommended"] and not FL.is_control(v))
+    new = json.loads(json.dumps(old))
+    new.update(series_id=new_id, team=team)
+    out["versions"].append(new)
+    old["r4"]["roles"], old["recommended"], old["role"] = [], False, "extra:справочно: прежняя рекомендованная"
+    return out
+
+
+def test_r8_like_roles_known_answer_and_mutants():
+    d = DOCS[1]
+    p = FL.prev(1)["versions"]
+    ok = r8_like(d, "HAR-J", "T1S5.h1.Z.K1E1", "T1")
+    assert FL.role_problems(ok["versions"], p) == [] and FL.moved_out_problems(d["versions"], ok["versions"]) == []
+    assert L8.holders(ok["versions"], "HAR-J", "recommended") == ["T1S5.h1.Z.K1E1"]
+    both = FL.mutate(ok, lambda x: next(v for v in x["versions"] if v["series_id"] == "T1S4.h1.R1")["r4"].update(roles=["simplest", "recommended"]))
+    assert FL.role_problems(both["versions"], p), "роль у двух версий не поймана"  # прежняя не потеряла роль
+    not_moved = FL.mutate(ok, lambda x: next(v for v in x["versions"] if v["series_id"] == "T1S4.h1.R1").update(role="simple"))
+    assert FL.moved_out_problems(d["versions"], not_moved["versions"]), "роль снята, строка не помечена extra — не поймано"
+    on_control = FL.mutate(ok, lambda x: next(v for v in x["versions"] if v["series_id"] == "T1S2.R1")["r4"].update(roles=["simplest"]))
+    assert FL.role_problems(on_control["versions"], p), "роль на контроле HAR-RV не поймана"
+
+
+def spec_of(docs: dict) -> list:
+    """Спецификация, записанная по манифестам (известный ответ для `spec_problems`): живой `FIX_R4_SPEC.csv` обновляют до заморозки, поэтому на R7 он с манифестом не равен."""
+    return [{"h": str(h), "team": v["team"], "model": v["model"], "role": v["role"], "series_id": v["series_id"], "kl": v["kl"], "rec": "да" if v["recommended"] else "нет",
+             "source": "x", "decision": v["r4"]["decision"]} for h in FL.HS for v in docs[h]["versions"]]
+
+
+def test_spec_vs_manifest_known_answer_and_mutants_on_live_release():
+    """Строки спецификации против манифестов (роль, рекомендованность, решение); мутанты: рекомендованность строки, строка выброшена, роль строки, строка без версии. Ряды — по манифестам выпуска;
+    живой `FIX_R4_SPEC.csv` с манифестом сверяет R8-тест ниже (спецификацию меняют раньше манифестов)."""
+    rows = spec_of(DOCS)
+    assert L8.spec_problems(rows, DOCS) == []
+    flipped = [dict(r, rec="нет" if r["rec"] == "да" else "да") if i == 0 else r for i, r in enumerate(rows)]
+    assert L8.spec_problems(flipped, DOCS)
+    assert L8.spec_problems(rows[1:], DOCS)  # версия манифеста без строки
+    other_role = [dict(r, role="exact" if r["role"] != "exact" else "simple") if i == 1 else r for i, r in enumerate(rows)]
+    assert L8.spec_problems(other_role, DOCS)  # роль строки изменена
+    assert L8.spec_problems(rows + [dict(rows[0], series_id="NOPE")], DOCS)  # строка без версии
+
+
+def test_decision_problems_new_version_reproduced_needs_a_real_report(tmp_path):
+    """Новая версия выпуска вправе быть «воспроизведено», только если ссылка называет существующий `VERIFY*.md` с её id; без файла или без id — красное."""
+    d = DOCS[1]
+    p = FL.prev(1)["versions"]
+    new = r8_like(d, "HAR-J", "T1S5.h1.Z.K1E1", "T1")
+    v = next(x for x in new["versions"] if x["series_id"] == "T1S5.h1.Z.K1E1")
+    v["verify"]["required"].update(status="воспроизведено", refs=["VERIFY_NEW8.md разд. 1 (воспроизведено)"])
+    assert any("без отчёта проверки" in b for b in L8.decision_problems(new["versions"], p, root=tmp_path))  # файла нет
+    (tmp_path / "VERIFY_NEW8.md").write_text("| `T1S5.h1.Z.K1E1` h1 | воспроизведено |\n", encoding="utf-8")
+    assert L8.decision_problems(new["versions"], p, root=tmp_path) == []
+    (tmp_path / "VERIFY_NEW8.md").write_text("| `T1S5.h1.OTHER` h1 | воспроизведено |\n", encoding="utf-8")  # файл есть, id другой
+    assert any("без отчёта проверки" in b for b in L8.decision_problems(new["versions"], p, root=tmp_path))
+    v["verify"]["required"].update(refs=["VERIFY_NEW8.md разд. 1"])  # ссылка без слова «воспроизведено»
+    assert any("без ссылки на проверку" in b for b in L8.decision_problems(new["versions"], p, root=tmp_path))
+
+
+def test_verdict_mapping_checker_accepts_declared_mapping_and_rejects_r7_and_mutants():
+    """Объявленное отображение «подтверждена» → «воспроизведено», «подтверждена с оговорками» → «с замечаниями»; «не подтверждена» — не «воспроизведено»."""
+    table = [("подтверждена", {"воспроизведено"}), ("**подтверждена**", {"воспроизведено"}), ("подтверждена с оговорками", {"с замечаниями"}),
+             ("не подтверждена", {None, "не воспроизведено"}), ("воспроизведено", {"воспроизведено"}), ("не воспроизведено", {"не воспроизведено"}),
+             ("допустимо с оговоркой", {None})]
+
+    def accepts(fn) -> bool:
+        return all(fn(c) in w for c, w in table)
+
+    assert accepts(fix_h_ver.verdict_of) == L8.frozen(8)  # R7: отображения нет — проверяльщик отвергает прежнюю функцию; R8 — принимает
+    assert not accepts(lambda c: "воспроизведено")  # мутант «всё — воспроизведено»
+    assert not accepts(lambda c: "воспроизведено" if "подтвержд" in c else None)  # мутант: «не» и «с оговорками» потеряны
+
+
+# ---- синтетический R8 на живом R7: проверяльщики R8 исполняются сейчас (не только после заморозки) ----
+def promote(d: dict, model: str, new_id: str, team: str, roles: list, keep_exact: bool = False) -> None:
+    """Выпуск R8 в миниатюре: рекомендованная версия модели получает копию под новым id с ролями `roles`; прежняя — `extra:` без ролей (или остаётся точной, `keep_exact`)."""
+    old = next(v for v in d["versions"] if v["model"] == model and v["recommended"] and not FL.is_control(v))
+    new = json.loads(json.dumps(old))
+    new.update(series_id=new_id, team=team, role="exact" if "exact" in roles else "simple", recommended="recommended" in roles)
+    new["r4"]["roles"] = roles
+    d["versions"].append(new)
+    if keep_exact:
+        old["r4"]["roles"], old["recommended"], old["role"] = ["exact"], False, "exact"
+    else:
+        old["r4"]["roles"], old["recommended"], old["role"] = [], False, "extra:справочно: прежняя рекомендованная"
+
+
+def synthetic_r8() -> dict:
+    docs = {h: json.loads(json.dumps(DOCS[h])) for h in FL.HS}
+    for h, model, sid, roles in L8.R8_ROLES:
+        if "exact" in roles and sid in {"T3S2.R2"}:
+            continue
+        keep = model == "LightGBM"
+        promote(docs[h], model, sid, sid[:2], [r for r in ("exact", "simplest", "recommended") if r in roles], keep_exact=keep)
+    for h in FL.HS:
+        docs[h]["release"] = 8
+        docs[h]["hybrid"] = L8.block_from_series(h, C8_SERIES[h], f"T4C8H{h}.F")
+    return docs
+
+
+def test_synthetic_r8_is_clean_for_role_and_hybrid_checkers():
+    syn = synthetic_r8()
+    prevs = {h: DOCS[h] for h in FL.HS}  # в синтетике «прежний выпуск» — живой R7
+    assert L8.r8_role_problems(syn, prevs) == []
+    for h in FL.HS:
+        assert L8.r8_hybrid_problems(h, syn[h]) == [], h
+
+
+def test_synthetic_r8_mutants_are_caught():
+    syn, prevs = synthetic_r8(), {h: DOCS[h] for h in FL.HS}
+    both = copy.deepcopy(syn)
+    next(v for v in both[1]["versions"] if v["series_id"] == "T1S4.h1.R1")["r4"]["roles"] = ["simplest", "recommended"]
+    assert L8.r8_role_problems(both, prevs), "прежняя рекомендованная сохранила роли — не поймано"
+    missing = copy.deepcopy(syn)
+    missing[22]["versions"] = [v for v in missing[22]["versions"] if v["series_id"] != "T2S4.Kc"]
+    assert L8.r8_role_problems(missing, prevs), "нет T2S4.Kc — не поймано"
+    only_exact = copy.deepcopy(syn)
+    next(v for v in only_exact[5]["versions"] if v["series_id"] == "T3S3.h5.S1")["r4"]["roles"] = ["simplest"]
+    assert L8.r8_role_problems(only_exact, prevs), "у T3S3 снята рекомендованность — не поймано"
+    lost_exact = copy.deepcopy(syn)
+    next(v for v in lost_exact[5]["versions"] if v["series_id"] == "T3S2.R2")["r4"]["roles"] = []
+    assert L8.r8_role_problems(lost_exact, prevs), "T3S2.R2 потеряла роль точной — не поймано"
+    for h in FL.HS:
+        for fn, what in ((lambda b: b.update(id=f"T4C7H{h}.ANC", registry=[f"T4C7H{h}.ANC"]), "id канала R7"),
+                         (lambda b: b["numbers"].update(m17_full=b["numbers"]["m17_full"] + 1e-3), "число сдвинуто"),
+                         (lambda b: b.update(series={}), "нет рядов"),
+                         (lambda b: b.pop("frame"), "нет описания канала frame"),
+                         (lambda b: b["frame"].update(forecast=b["frame"]["base"]["col"]), "прогноз — столбец B0 (канал указывает на резерв)"),
+                         (lambda b: b["frame"]["base"].update(col="f_nope"), "столбца B0 нет в файле"),
+                         (lambda b: b["frame"].update(log=False), "ln F читается как F"),
+                         (lambda b: b["frame"].update(ref={"col": "lb0", "label": "x"}), "справочный ряд там, где его нет по решению (47)" if h != 5 else "справочный ряд h5 подменён"),
+                         (lambda b: b["series"].pop(next(p for p in b["series"] if p.endswith(".pkl"))), "нет dev-единицы"),
+                         (lambda b: b.update(stage="ANC"), "ступень R7")):
+            bad = json.loads(json.dumps(syn[h]))
+            fn(bad["hybrid"])
+            assert L8.r8_hybrid_problems(h, bad), (h, what)
+        no_block = json.loads(json.dumps(syn[h]))
+        del no_block["hybrid"]
+        assert L8.r8_hybrid_problems(h, no_block), h
+        still_7 = dict(syn[h], release=7)
+        assert L8.r8_hybrid_problems(h, still_7), h
+
+
+# ---- зависит от заморозки R8 ----
+@R8
+@pytest.mark.parametrize("h", FL.HS)
+def test_r8_hybrid_block_on_three_horizons_from_manifest(h):
+    """Канал гибрида C8 в манифесте каждого горизонта: блок чист (sha, числа — независимый пересчёт из ряда), название — T4C8H<h>, число full = итог C8 (4 знака), ≠ резерву."""
+    assert L8.r8_hybrid_problems(h, DOCS[h]) == []
+
+
+@R8
+def test_r8_roles_from_spec_and_manifest():
+    """Роли R8: новые версии и сохранившиеся точные несут ровно свои роли; спецификация = манифест; прежние держатели ролей — `extra:` без рекомендации."""
+    assert L8.r8_role_problems(DOCS, {h: FL.prev(h) for h in FL.HS}) == []
+    assert L8.spec_problems(L8.spec_rows(), DOCS) == []
+    assert L8.holders(DOCS[1]["versions"], "HAR-J", "recommended") == ["T1S5.h1.Z.K1E1"]
+    assert not any(v["series_id"] == "T1S4.h1.R1" and v["r4"]["roles"] for v in DOCS[1]["versions"])  # прежняя рекомендованная — справочная
+
+
+@R8
+@pytest.mark.parametrize("h", FL.HS)
+def test_r8_archive_of_r7_by_commit_name_is_bitwise(h):
+    """Правило `FL.prev`: архив прежнего выпуска лежит под именем коммита действующего манифеста; это R7 побитно (sha = blob HEAD до R8), в новом выпуске все его версии сохранены."""
+    live = DOCS[h]
+    arch = FL.ARH / f"FIX_h{h}_{live['commit'][:8]}.json"
+    assert arch.exists(), arch.name
+    assert FL.sha(arch) == R7_SHA[h] and FL.prev(h)["release"] == 7 and live["release"] == 8
+    assert FL.reissue_problems(FL.prev(h)["versions"], live["versions"], strict=False) == []
+    if h == 1:  # спецификация R7 — в архиве того же коммита
+        assert FL.sha(FL.ARH / f"FIX_R4_SPEC_{live['commit'][:8]}.csv") == R7_SPEC_SHA
+
+
+@R8
+def test_r8_new_versions_pending_or_backed_by_a_report():
+    docs, prevs = {h: DOCS[h] for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
+    new = {sid for h in FL.HS for sid in (v["series_id"] for v in docs[h]["versions"] if FL.key(v) not in {FL.key(o) for o in prevs[h]["versions"]})}
+    assert {"T1S5.h1.Z.K1E1", "T2S3.S1", "T2S4.Kc", "T3S3.h5.S1"} <= new
+    for h in FL.HS:
+        assert L8.decision_problems(docs[h]["versions"], prevs[h]["versions"]) == [], h
+
+
+@R8
+def test_r8_verdict_mapping_declared_in_code(tmp_path):
+    """Вердикт проверки «подтверждена» читается как «воспроизведено» (объявлено в коде), «с оговорками» — «с замечаниями»; через публичные `read_rows` и `status`."""
+    (tmp_path / "VERIFY_X.md").write_text("| объект | вердикт |\n|---|---|\n| `T3S3.h5.S1` h5 + КЛ1 | подтверждена |\n| `T2S4.Kc` h22 | подтверждена с оговорками |\n| `T2S3.S1` h1 + КЛ1 | не подтверждена |\n", encoding="utf-8")
+    rows = fix_h_ver.read_rows(tmp_path)
+    assert fix_h_ver.status(rows, "T3S3.h5.S1", 5, "KL1", True)["status"] == "воспроизведено"
+    assert fix_h_ver.status(rows, "T2S4.Kc", 22, "KL0", False)["status"] == "с замечаниями"
+    assert (fix_h_ver.status(rows, "T2S3.S1", 1, "KL1", True) or {"status": None})["status"] != "воспроизведено"
+
+
+@R8
+@pytest.mark.parametrize("h", FL.HS)
+def test_r8_consumers_read_hybrid_channel_from_manifest(h):
+    """Потребители `stat` (tekushchie и final) берут канал гибрида h из блока манифеста: прогноз = ряд блока, не резерв, число = блок; одно определение для обоих."""
+    from models_v2.gl3v.stat import final_rows as FR, tek_rows as TR
+
+    import numpy as np
+
+    b = L8.hybrid(h)
+    ref, res = (np.sort(L8.frame(L8.ROOT / L8.parquet_of(b), c)["f"].to_numpy()) for c in ("channel", "reserve"))
+    for fn in (FR.hybrid, TR.hybrid):
+        (fr,), sig = fn(h, "full")
+        got = np.sort(fr["f"].to_numpy())
+        assert not FR.is_reserve(sig), (h, sig)
+        assert len(got) == len(ref) and np.allclose(got, ref, rtol=1e-12, atol=0), (h, sig)  # прогноз — ряд канала из блока
+        assert not np.allclose(got, res, rtol=1e-9, atol=0), (h, sig)                          # а не резерв B0
+    assert round(b["numbers"]["m17_full"], 4) == L8.report_m17(h)
+
+
+def test_r7_pins_are_the_live_release_or_its_archive():
+    """Закрепление R7 не устаревает: пока живые манифесты — R7, их sha = pin; после R8 тот же sha лежит в архиве (проверяет R8-тест выше)."""
+    for h in FL.HS:
+        if L8.release(h) == 7:
+            assert FL.sha(FL.FIX / f"FIX_h{h}.json") == R7_SHA[h], h
+    # спецификацию правят до заморозки манифестов (Р7-FIX8): на R7 её sha не закреплён; прежний sha проверяет R8-тест по архиву
+    assert L8.release(1) in (7, 8) and len({L8.release(h) for h in FL.HS}) == 1

@@ -1,10 +1,11 @@
 """Р4-RES (толкование (67)): резерв гибрида — F последнего цикла (B0 из `T4/C4/C4_CARD.md`): h5 = HAR-C, h22 = LightGBM `T3c3.F3`; мутант «резерв h22 = HAR-J»."""
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
+import numpy as np
 import pytest
 
 from models_v2.gl3v.stat import final_rows as FR
-from models_v2.gl3v.stat import series as S
 from models_v2.gl3v.stat import tek_rows as TR
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,58 +30,64 @@ def test_reserve_is_derived_from_card_not_constant(tmp_path, monkeypatch):
     assert TR.reserve(22) == ("T1-FULL-FINAL", "KL0", "HAR-J")  # смена карточки меняет резерв: константы нет
 
 
-def test_signature_and_frames_h22_full_and_dev(monkeypatch):
-    import json
-
-    import pandas as pd
-    v = next(x for x in json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h22.json").read_text(encoding="utf-8"))["versions"] if x["series_id"] == "T3c3.F3")
-    want = {w: [Path(p).name for grp in v["files_by_window"][w] for p in grp] for w in ("dev", "full")}  # файлы окон — из манифеста (R6: окна заданы явно, склейка кадров)
-    got = []
-    monkeypatch.setattr(S, "read_frame", lambda p: got.append(p.name) or pd.DataFrame())
-    _, sig = FR.hybrid(22, "full")
-    assert "резерв = LightGBM" in sig and "HAR-J" not in sig
-    assert got == want["full"] == ["T3c3.F3.full.h22.s0.parquet"]  # full-файл версии, не ряд HAR-J
-    got.clear()
-    _, sig = FR.hybrid(22, "dev")
-    assert "резерв = LightGBM" in sig and got == want["dev"] and "full" not in got[0]
+def channel_problems(fr, sig: str, b: dict) -> list:
+    """Канал гибрида = ряд блока манифеста: прогноз совпадает с каналом (не с резервом B0), подпись не «резерв»; пустой список — честно. Мутанты подаются кадрами, внутренности `stat` не подменяются."""
+    ref = {c: np.sort(L8.frame(L8.ROOT / L8.parquet_of(b), c)["f"].to_numpy()) for c in ("channel", "reserve")}
+    got = np.sort(fr["f"].to_numpy())
+    bad = [] if len(got) == len(ref["channel"]) and np.allclose(got, ref["channel"], rtol=1e-12, atol=0) else ["прогноз ≠ ряду канала из манифеста"]
+    bad += ["прогноз равен резерву B0"] if np.allclose(got, ref["reserve"], rtol=1e-9, atol=0) else []
+    bad += ["подпись — резерв"] if FR.is_reserve(sig) or "резерв" in sig.split("(")[0] else []
+    return bad
 
 
-def test_h5_channel_is_anc_and_harc_is_reference_row():
-    """(109): канал гибрида h5 — ANC (подпись из манифеста, не «резерв»); HAR-C остаётся резервом h5 только справочной строкой (`reserve(5)`, `FINAL_ZH7.csv`)."""
+@L8.NEEDS_R8
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_channel_is_manifest_block(h):
+    """Где в манифесте есть блок `hybrid` (R7: h5; R8: все h), канал гибрида в `final` и `tekushchie` — его ряд, не резерв; мутанты: резерв B0 в кадре, подпись «резерв»."""
+    b = L8.hybrid(h)
+    if b is None:
+        assert L8.release(h) < 8, f"h{h}: выпуск R8 без блока hybrid"
+        pytest.skip(f"h{h}: блока hybrid нет (выпуск R7) — канал-наследие проверяют test_gl3v_stat_d1 и резерв ниже")
+    for fn in (FR.hybrid, TR.hybrid):
+        (fr,), sig = fn(h, "full")
+        assert channel_problems(fr, sig, b) == [], (h, sig)
+    (fr,), sig = FR.hybrid(h, "full")
+    res = L8.frame(L8.ROOT / L8.parquet_of(b), "reserve")
+    assert channel_problems(fr.assign(f=res["f"].to_numpy()[: len(fr)]) if len(res) == len(fr) else fr, sig, b), "кадр резерва вместо канала не пойман"
+    assert any("подпись" in x for x in channel_problems(fr, "резерв = HAR-C (ступени не приняты)", b)), "подпись «резерв» не поймана"
+
+
+@L8.NEEDS_R8
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_h22_channel_read_through_manifest_frame_and_window_cut(h):
+    """Гибрид выпуска R8 читается по `frame` блока для окон full и dev: full — годы 2017–2025, dev — не позже 2021 по t⁺ (число строк dev < full); ряд один (блок), файлов версий самостоятельных моделей нет."""
+    for w in ("full", "dev"):
+        (fr,), sig = TR.hybrid(h, w)
+        assert len(fr) > 0 and not FR.is_reserve(sig) and fr["date"].dt.year.max() <= 2025, (h, w)
+    n_full, n_dev = (len(TR.hybrid(h, w)[0][0]) for w in ("full", "dev"))
+    assert n_dev <= n_full  # окно dev не шире full: резервного h22-файла «full vs dev» (R7: T3c3.F3.full…) больше нет
+
+
+@pytest.mark.skipif(L8.release(5) != 7, reason="справочная строка резерва h5 в `FINAL_ZH7.csv` — файл выпуска R7; для R8 её имя задаёт код Р7-FIX8 (проверка — после заморозки)")
+def test_h5_harc_is_reference_row_in_release_r7():
+    """(109): HAR-C остаётся резервом h5 только справочной строкой (`reserve(5)`, `FINAL_ZH7.csv`); ряд — из блока манифеста, числа — независимый пересчёт."""
     import csv
-    import json
 
-    import pandas as pd
-    from gl3v_fixt7_indep import m17_of
-    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]
-    assert hb["id"] == "T4C7H5.ANC" and hb["id"].split(".")[-1] in FR.hybrid(5, "full")[1]
-    (d,), sig = FR.hybrid(5, "full")
-    assert not FR.is_reserve(sig) and "резерв" not in sig.split("(")[0]
-    src = pd.read_parquet(ROOT / next(p for p in hb["series"] if p.endswith(".parquet")))
-    assert (d["f"].to_numpy() == src["f"].to_numpy()).all() and not (d["f"].to_numpy() == src["f_B0"].to_numpy()).all()  # канал — f, а не резерв f_B0
+    hb = L8.hybrid(5)
+    src = L8.ROOT / L8.parquet_of(hb)
     assert TR.reserve(5) == ("T1-C3B-HARC-F", "KL1", "HAR-C")
     rows = {r["window"]: r for r in csv.DictReader(open(ROOT / "docs/otchety/gl3v/STAT/FINAL_ZH7.csv", encoding="utf-8")) if r["h"] == "5"}
     for w in ("dev", "full"):  # справочная строка: числа — независимый пересчёт из ряда, подпись базы — резерв HAR-C
         assert rows[w]["family"] == "reserve" and "HAR-C" in rows[w]["base"] and "не достижение гибрида" in rows[w]["base"] and rows[w]["status"] == "справочно"
-        a, b = m17_of(src, "f", w), m17_of(src, "f_B0", w)
+        a, b = L8.m17(src, w), L8.m17(src, w, "reserve")
         assert float(rows[w]["m17_new"]) == pytest.approx(a, abs=1e-9) and float(rows[w]["m17_base"]) == pytest.approx(b, abs=1e-9)
         assert float(rows[w]["delta_pct"]) == pytest.approx((b - a) / b * 100, abs=1e-7)
 
 
-def test_mutation_h5_channel_points_to_reserve_is_caught(monkeypatch):
-    """Мутанты: канал h5 читает столбец резерва `f_B0`; канал подписан как резерв."""
-    import pandas as pd
-    path, col, lab = TR.HYBRID_FULL[5]
-    src = pd.read_parquet(path)
-    monkeypatch.setitem(TR.HYBRID_FULL, 5, (path, "f_B0", lab))
-    (d,), _ = FR.hybrid(5, "full")
-    assert (d["f"].to_numpy() == src["f_B0"].to_numpy()).all() and not (d["f"].to_numpy() == src["f"].to_numpy()).all()  # проверка выше отличает
-    monkeypatch.setitem(TR.HYBRID_FULL, 5, (path, col, "резерв = HAR-C (ступени не приняты)"))
-    assert FR.is_reserve(FR.hybrid(5, "full")[1])  # подпись «резерв» ловится is_reserve (тест канала требует обратное)
-
-
-def test_mutation_reserve_h22_har_j_is_caught(monkeypatch):
-    monkeypatch.setattr(TR, "reserve", lambda h: ("T1-FULL-FINAL", "KL0", "HAR-J FINAL") if h == 22 else ("T1-C3B-HARC-F", "KL1", "HAR-C"))
-    _, sig = FR.hybrid(22, "full")
-    with pytest.raises(AssertionError):
-        assert "резерв = LightGBM" in sig  # подпись мутанта «HAR-J» тест роняет
+@L8.NEEDS_R8
+def test_mutation_reserve_label_for_channel_is_caught():
+    """Мутант «канал h подписан резервом» (прежний резерв h22 = LightGBM): `channel_problems` ловит подпись, ряд при этом честный."""
+    b = L8.hybrid(22)
+    (fr,), sig = FR.hybrid(22, "full")
+    assert channel_problems(fr, sig, b) == []
+    assert channel_problems(fr, "резерв = LightGBM (T3c3.F3, КЛ0): ступени не приняты", b)

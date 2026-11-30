@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.stat import final_rows as R, ni_fix
@@ -31,6 +32,7 @@ def test_base_is_most_accurate_not_recommended(monkeypatch):
     assert seen == ["A"]  # тест выше на мутанте падает: B != A
 
 
+@L8.NEEDS_R8
 def test_real_bases_equal_ni_fix_definition():
     rows = [r for r in R.plan(22, "dev") if r["family"] == "main"]
     for r in rows:
@@ -64,11 +66,16 @@ def test_compare_refuses_on_key_or_target_difference_and_missing_series():
     assert r["data"] == "нет" and "нет файла x" in r["note"]
 
 
-def test_hybrid_h1_is_t4c4k_f_column_and_nothing_after_2025():
-    (d,), sig = R.hybrid(1, "full")
-    assert "T4C4K" in sig and not R.is_reserve(sig) and len(d) == 39488 and d["date"].max() <= pd.Timestamp("2025-12-31")
-    src = pd.read_parquet(R.T4K, columns=["date", "ticker", "f_F"])
-    assert np.array_equal(d["f"].to_numpy(), src["f_F"].to_numpy()) and d["date"].dt.year.min() == 2017  # f_F, а не f_H / f_L
+@L8.NEEDS_R8
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_hybrid_channel_is_the_manifest_frame_forecast_and_nothing_after_2025(h):
+    """Гибрид h: прогноз = столбец `frame.forecast` ряда из блока манифеста (свой пересчёт `L8.frame_of_block`), не B0 и не справочный; ключи FIX, годы 2017–2025; подпись называет id блока."""
+    hb = L8.hybrid(h)
+    (d,), sig = R.hybrid(h, "full")
+    want, base = (L8.frame_of_block(hb, w)["f"].to_numpy() for w in ("f", "base"))
+    assert not R.is_reserve(sig) and hb["id"] in sig and len(d) == 39488 == len(want)
+    assert d["date"].max() <= pd.Timestamp("2025-12-31") and d["date"].dt.year.min() == 2017
+    assert np.allclose(d["f"].to_numpy(), want, rtol=1e-12, atol=0) and not np.allclose(d["f"].to_numpy(), base, rtol=1e-9, atol=0)  # прогноз, а не B0
 
 
 def card_b0_letter(h):
@@ -80,33 +87,28 @@ def card_b0_letter(h):
     raise AssertionError(h)
 
 
-@pytest.mark.parametrize("h", [22])
-def test_reserve_signature_h22(h):
-    lab = {"H": "HAR-", "X": "XGBoost", "L": "LightGBM"}[card_b0_letter(h)]  # (67): резерв = F цикла 4 ≡ B0 из карточки, не HAR-J FINAL
-    _, sig = R.hybrid(h, "full")
-    assert R.is_reserve(sig) and lab in sig and "не входит" in sig  # (47): подпись «резерв = …», в таблицы достижения целей не входит
-    assert "HAR-J FINAL" not in sig  # отменённый резерв (67)
-    assert "LightGBM" in sig  # (67): h22 — LightGBM T3c3.F3, KL0
+@L8.NEEDS_R8
+def test_h5_reference_row_is_the_frame_ref_not_the_channel():
+    """(109)/(47): справочная строка h5 — столбец `frame.ref` (резерв HAR-C) того же ряда, а не канал; у h1 и h22 справочного ряда в блоке нет."""
+    hb = L8.hybrid(5)
+    ref = R.tek_rows.read_hybrid(5, "ref")["f"].to_numpy()
+    assert np.allclose(ref, L8.frame_of_block(hb, "ref")["f"].to_numpy(), rtol=1e-12, atol=0)
+    assert not np.allclose(ref, L8.frame_of_block(hb, "f")["f"].to_numpy(), rtol=1e-9, atol=0)
+    assert [h for h in (1, 5, 22) if "ref" in L8.hybrid(h)["frame"]] == [5]
+    ref_rows = [r for r in R.plan(5, "full") if r["family"] == "reserve"]
+    assert len(ref_rows) == 1 and ref_rows[0]["base"] == hb["frame"]["ref"]["label"] and not ref_rows[0]["reserve"]
 
 
-def test_h5_hybrid_is_anc_channel_and_reserve_is_only_b0_reference():
-    """(109): h5 — канал ANC (id и ряд из блока `hybrid` манифеста), не резерв; B0 карточки (HAR-C) — справочный столбец `f_B0` того же файла, не канал."""
-    import json
-    hb = json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text(encoding="utf-8"))["hybrid"]
-    (d,), sig = R.hybrid(5, "full")
-    assert not R.is_reserve(sig) and hb["id"].split(".")[-1] in sig and "HAR-J FINAL" not in sig
-    src = pd.read_parquet(ROOT / next(p for p in hb["series"] if p.endswith(".parquet")))
-    assert np.array_equal(d["f"].to_numpy(), src["f"].to_numpy()) and not np.array_equal(d["f"].to_numpy(), src["f_B0"].to_numpy())
-    assert card_b0_letter(5) == "H" and R.tek_rows.reserve(5)[2] == "HAR-C"  # резерв h5 по карточке — HAR-C: справочная строка (FINAL_ZH7), а не канал
-
-
-def test_mutation_h5_channel_points_to_reserve_column_is_caught(monkeypatch):
-    """Мутант «канал h5 указывает на резерв»: столбец f_B0 вместо f — тест выше различает (ряды не равны)."""
-    path, _, lab = R.tek_rows.HYBRID_FULL[5]
-    monkeypatch.setitem(R.tek_rows.HYBRID_FULL, 5, (path, "f_B0", lab))
-    (d,), _ = R.hybrid(5, "full")
-    src = pd.read_parquet(path)
-    assert np.array_equal(d["f"].to_numpy(), src["f_B0"].to_numpy()) and not np.array_equal(d["f"].to_numpy(), src["f"].to_numpy())
+@L8.NEEDS_R8
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_mutation_channel_points_to_base_column_is_caught(h, monkeypatch):
+    """Мутант «канал указывает на B0»: столбец прогноза подменён столбцом базы — сверка с прогнозом блока красная, с базой — зелёная (различает)."""
+    hb = L8.hybrid(h)
+    orig = R.tek_rows.hybrid_block
+    monkeypatch.setattr(R.tek_rows, "hybrid_block", lambda hh: {**orig(hh), "frame": {**orig(hh)["frame"], "forecast": orig(hh)["frame"]["base"]["col"]}} if hh == h else orig(hh))
+    (d,), _ = R.hybrid(h, "full")
+    assert np.allclose(d["f"].to_numpy(), L8.frame_of_block(hb, "base")["f"].to_numpy(), rtol=1e-12, atol=0)
+    assert not np.allclose(d["f"].to_numpy(), L8.frame_of_block(hb, "f")["f"].to_numpy(), rtol=1e-9, atol=0)
 
 
 def test_lgb22_full_override_uses_t3c3_full_file(monkeypatch):
@@ -118,11 +120,10 @@ def test_lgb22_full_override_uses_t3c3_full_file(monkeypatch):
     assert got == [R.LGB22] and R.LGB22.name == "T3c3.F3.full.h22.s0.parquet"
 
 
-def test_real_new_old_rows_have_equal_keys_and_hybrid_h1_m17_matches_t4_report():
+@L8.NEEDS_R8
+def test_real_new_old_rows_have_equal_keys_and_hybrid_h1_m17_matches_the_manifest_block():
     rows = [r for r in R.plan(1, "full") if r["family"] == "new_old"]
     assert [r["hyp"] for r in rows] == ["H1.1", "H1.2", "H1.3", "H1.7"] and all(r["data"] == "да" for r in rows)
-    with open(ROOT / "docs/otchety/gl3v/T4/C4/H1_FIX_KEYS_F.csv", encoding="utf-8", newline="") as f:
-        f_row = next(x for x in csv.DictReader(f) if x["series"] == "F")
     h17 = next(r for r in rows if r["hyp"] == "H1.7")
-    assert h17["m17_new"] == pytest.approx(float(f_row["m17_O"]), abs=1e-9)  # М17 гибрида h1 full = отчёту Р4-T4C4a (0,36889)
+    assert h17["m17_new"] == pytest.approx(L8.hybrid(1)["numbers"]["m17_full"], abs=1e-9)  # М17 гибрида h1 full = число блока манифеста (пересчёт из ряда), не константа
     assert abs(h17["sum_check"]) < 1e-12

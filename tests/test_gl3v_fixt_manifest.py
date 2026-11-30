@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 
+import gl3v_fixt8_lib as L8
 import pytest
 import test_gl3v_fixt_lib as FL
 
@@ -58,25 +59,34 @@ def test_har_j_roles_h1_h5_are_not_controls_and_controls_exist():
         assert ctrl and har and not ({v["series_id"] for v in har} & ctrl), h
 
 
+def rec_of(versions: list, model: str = "HAR-J") -> dict:
+    """Рекомендованная версия модели действующего выпуска (R7: T1S4.h1.R1; R8: T1S5.h1.Z.K1E1) — по роли, не по id (Р7-T8)."""
+    return next(v for v in versions if v["model"] == model and v["recommended"] and not FL.is_control(v))
+
+
+def ctl_of(versions: list, model: str = "HAR-J") -> dict:
+    return next(v for v in versions if v["model"] == model and FL.is_control(v))
+
+
 def test_mutation_role_on_har_rv_is_caught():
     """Мутанты «роль указывает на HAR-RV»: роли перенесены с рекомендованной HAR-J на контроль; контроль объявлен рекомендованным."""
     d = FL.load(1)
 
     def move(x):
-        rec, ctl = find(x["versions"], "T1S4.h1.R1"), find(x["versions"], "T1S2.R1")
+        rec, ctl = rec_of(x["versions"]), ctl_of(x["versions"])
         ctl["r4"]["roles"], ctl["recommended"] = rec["r4"]["roles"], True
         rec["r4"]["roles"], rec["recommended"] = [], False
 
     assert FL.role_problems(FL.mutate(d, move)["versions"], FL.prev(1)["versions"])
-    ctl_only = FL.mutate(d, lambda x: find(x["versions"], "T1S.S1").update(recommended=True))
+    ctl_only = FL.mutate(d, lambda x: ctl_of(x["versions"]).update(recommended=True))
     assert FL.role_problems(ctl_only["versions"], FL.prev(1)["versions"])
 
 
 def test_mutation_role_missing_duplicated_or_inconsistent_is_caught():
     d, p = FL.load(1), FL.prev(1)["versions"]
-    assert FL.role_problems(FL.mutate(d, lambda x: find(x["versions"], "T1S4.h1.R1")["r4"].update(roles=[]))["versions"], p)  # у HAR-J нет рекомендованной
-    assert FL.role_problems(FL.mutate(d, lambda x: find(x["versions"], "T1S4.h1.R1")["r4"].update(roles=["recommended", "simplest"]))["versions"], p)  # порядок и состав
-    assert FL.role_problems(FL.mutate(d, lambda x: find(x["versions"], "T1S2.R1")["r4"].update(roles=["exact"]))["versions"], p)  # две точные
+    assert FL.role_problems(FL.mutate(d, lambda x: rec_of(x["versions"])["r4"].update(roles=[]))["versions"], p)  # у HAR-J нет рекомендованной
+    assert FL.role_problems(FL.mutate(d, lambda x: rec_of(x["versions"])["r4"].update(roles=["recommended", "simplest"]))["versions"], p)  # порядок и состав
+    assert FL.role_problems(FL.mutate(d, lambda x: ctl_of(x["versions"])["r4"].update(roles=["exact"]))["versions"], p)  # две точные
 
 
 def test_exact_is_most_accurate_by_dev_except_declared_previous_exact():
@@ -105,7 +115,7 @@ def test_mutation_exact_not_most_accurate_is_caught():
 # ---- ссылки решений и статус проверки ----
 @pytest.mark.parametrize("h", FL.HS)
 def test_every_version_has_decision_reference_and_honest_status(h):
-    assert FL.decision_problems(vs(h), FL.prev(h)["versions"]) == []
+    assert L8.decision_problems(vs(h), FL.prev(h)["versions"]) == []  # Р7-T8: новая версия «воспроизведено» — только при существующем отчёте проверки с её id
 
 
 def new_items(docs: dict, prevs: dict) -> list:
@@ -120,17 +130,19 @@ def new_items(docs: dict, prevs: dict) -> list:
     return out
 
 
-def pending_problems(items: list, verify_file_exists: bool) -> list:
-    """Новое ждёт проверки (106), пока нет отчёта проверяющего `VERIFY_R7.md`; потом статус обновляет координатор — тогда тест ничего не требует."""
-    return [] if verify_file_exists else [f"{k} {i}: статус «{s}»" for k, i, s in items if not s.startswith("ждёт проверки")]
+def pending_problems(items: list, verify_file_exists: bool, backed: frozenset = frozenset()) -> list:
+    """Новое ждёт проверки (106), пока нет отчёта проверяющего `VERIFY_R<выпуск>.md`; версия, у которой есть собственный отчёт проверки с её id (`backed`: VERIFY_B6 / S5 / C8 до заморозки R8),
+    вправе иметь иной статус; потом статус обновляет координатор — тогда тест ничего не требует."""
+    return [] if verify_file_exists else [f"{k} {i}: статус «{s}»" for k, i, s in items if not s.startswith("ждёт проверки") and i not in backed]
 
 
 def test_new_versions_of_release_are_not_marked_reproduced():
-    """Новое в выпуске (версии не из прежнего выпуска и блок `hybrid` h5, (109)) ждёт проверки (106), пока нет `VERIFY_R7.md`; ожидание — из манифеста и архива."""
+    """Новое в выпуске (версии не из прежнего выпуска и блок `hybrid`, (109)) ждёт проверки (106), пока нет `VERIFY_R<выпуск>.md`; ожидание — из манифеста и архива."""
     docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
     items = new_items(docs, prevs)
-    assert any(k == "гибрид" for k, _, _ in items)  # R7 нового в `versions` не вводит, но канал гибрида h5 — новый
-    assert pending_problems(items, (FL.ROOT / "docs/otchety/gl3v/VERIFY_R7.md").exists()) == []
+    assert any(k == "гибрид" for k, _, _ in items)  # R7: канал гибрида h5 — новый; R8: каналы C8 на трёх h
+    backed = frozenset(v["series_id"] for d in docs.values() for v in d["versions"] if L8.backed(v))
+    assert pending_problems(items, (FL.ROOT / f"docs/otchety/gl3v/VERIFY_R{docs[5]['release']}.md").exists(), backed) == []
 
 
 def test_mutation_new_item_marked_reproduced_is_caught():
@@ -146,12 +158,12 @@ def test_mutation_new_item_marked_reproduced_is_caught():
 
 def test_mutation_status_and_decision_reference_are_caught():
     d, p = FL.load(1), FL.prev(1)["versions"]
-    fake = FL.mutate(d, lambda x: find(x["versions"], "T1S4.h1.R1")["verify"]["required"].update(status="воспроизведено"))
-    assert any("новая версия" in b or "без ссылки" in b for b in FL.decision_problems(fake["versions"], p))
-    no_ref = FL.mutate(d, lambda x: find(x["versions"], "T1S2.R1")["r4"].update(decision="прежняя простая"))
-    assert any("нет ссылки" in b for b in FL.decision_problems(no_ref["versions"], p))
-    empty = FL.mutate(d, lambda x: find(x["versions"], "T1S2.R1")["r4"].update(decision=""))
-    assert FL.decision_problems(empty["versions"], p)
+    fake = FL.mutate(d, lambda x: rec_of(x["versions"])["verify"]["required"].update(status="воспроизведено", refs=["прежняя проверка"]))
+    assert any("новая версия" in b or "без ссылки" in b for b in L8.decision_problems(fake["versions"], p))
+    no_ref = FL.mutate(d, lambda x: ctl_of(x["versions"])["r4"].update(decision="прежняя простая"))
+    assert any("нет ссылки" in b for b in L8.decision_problems(no_ref["versions"], p))
+    empty = FL.mutate(d, lambda x: ctl_of(x["versions"])["r4"].update(decision=""))
+    assert L8.decision_problems(empty["versions"], p)
 
 
 # ---- прежние выпуски и архив ----
@@ -189,16 +201,17 @@ def test_mutation_reissue_changes_are_caught():
 def test_role_version_numbers_equal_independent_recompute(h):
     bad, done = FL.number_problems(vs(h))
     assert bad == [] and done, (h, done)
-    if h in (1, 5):  # рекомендованная HAR-J проверена независимо
-        assert any(sid.startswith("T1S4.") for sid, _ in done), done
+    if h in (1, 5):  # рекомендованная HAR-J (по роли: R7 — T1S4.*, R8 h1 — T1S5.*) проверена независимо
+        rec = rec_of(vs(h))
+        assert (rec["series_id"], rec["kl"]) in done, (rec["series_id"], done)
 
 
 def test_mutation_manifest_number_differs_from_series_is_caught():
     d = FL.load(1)
-    shifted = FL.mutate(d, lambda x: find(x["versions"], "T1S4.h1.R1")["numbers"].update(m17_full=find(x["versions"], "T1S4.h1.R1")["numbers"]["m17_full"] + 1e-3))
+    shifted = FL.mutate(d, lambda x: rec_of(x["versions"])["numbers"].update(m17_full=rec_of(x["versions"])["numbers"]["m17_full"] + 1e-3))
     assert FL.number_problems(shifted["versions"])[0]
-    other = find(vs(1), "T3c5.F2f")["series"]  # ряд другой версии подставлен под T1S4: число манифеста ≠ ряду
-    swapped = FL.mutate(d, lambda x: find(x["versions"], "T1S4.h1.R1").update(series=dict(other)))
+    other = find(vs(1), "T3c5.F2f")["series"]  # ряд другой версии подставлен под рекомендованную HAR-J: число манифеста ≠ ряду
+    swapped = FL.mutate(d, lambda x: rec_of(x["versions"]).update(series=dict(other)))
     assert FL.number_problems(swapped["versions"])[0]
 
 
@@ -234,13 +247,19 @@ def achieved_count(scale: float = 1.0) -> int:
     return n
 
 
+def hybrid_achieved() -> int:
+    """Достигнутые цели гибрида: блок `hybrid` манифеста (число full ≤ цели «Гибрид, h»); где блока нет (R7: h1, h22 — прежний канал/резерв, в достижения не входит) — 0."""
+    return sum(1 for h in FL.HS if L8.hybrid(h) and L8.hybrid(h)["numbers"]["m17_full"] <= goal("Гибрид", h))
+
+
+@L8.NEEDS_R8
 def test_matrix_scientific_goal_half_equals_independent_count(monkeypatch):
     """Научная цель в матрице (п. 3.7) не зависит от статуса проверки таблицы: «самостоятельные модели: N из 9» = число рекомендованных версий с М17 full ≤ цели."""
     from models_v2.gl3v.cov import cells as C, matrix as M, src
 
     cs = C.build()
     text = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, cs)}["Таблица 3.7"][M.HEAD[9]]
-    assert f"самостоятельные модели: {achieved_count()} из 9" in text and "гибрид: 0 из 3" in text
+    assert f"самостоятельные модели: {achieved_count()} из 9" in text and f"гибрид: {hybrid_achieved()} из 3" in text
     assert achieved_count(scale=10.0) != achieved_count()  # мутант независимого счёта (числа завышены) даёт другое — сверка чувствительна
     import dataclasses
 

@@ -29,15 +29,19 @@ def sha_of(path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+HYB_KEYS = ("id", "h", "stage", "form", "special", "kl", "frame", "series")  # описание канала гибрида, которое читает генератор (блок `hybrid` манифеста FIX)
+
+
 def take_inputs() -> dict:
-    """Снимок входов `--write`: манифесты FIX + sha файлов вне манифестов + sha NI_FIX + N реестра."""
+    """Снимок входов `--write`: манифесты FIX + описание канала гибрида (блок `hybrid`) + sha файлов вне манифестов + sha NI_FIX + N реестра."""
     files = {k: sha_of(p) for k, p in R.input_files().items()}
-    return S.take_snapshot() | {"extra": {"files": files, "ni_fix_sha": sha_of(NI), "n_registry": reestr.n_program()}}
+    hyb = {str(h): {k: R.tek_rows.hybrid_block(h)[k] for k in HYB_KEYS} for h in (1, 5, 22)}
+    return S.take_snapshot() | {"extra": {"files": files, "ni_fix_sha": sha_of(NI), "n_registry": reestr.n_program(), "hybrid": hyb}}
 
 
 def stale_inputs(shot: dict) -> list:
-    """Входы, чей sha расходится со снимком (пусто — все совпали)."""
-    now = {k: sha_of(p) for k, p in R.input_files().items()} | {"NI_FIX.csv": sha_of(NI)}
+    """Входы, чей sha расходится со снимком (пусто — все совпали); пути — из снимка (файл канала гибрида назван в нём), не из живого манифеста."""
+    now = {k: sha_of(R.ROOT / k) for k in shot["extra"]["files"] if (R.ROOT / k).exists()} | {"NI_FIX.csv": sha_of(NI)}
     was = shot["extra"]["files"] | {"NI_FIX.csv": shot["extra"]["ni_fix_sha"]}
     return [k for k in was if now.get(k) != was[k]]
 
@@ -103,8 +107,8 @@ def outputs(shot: dict) -> dict:
     zh5 = zh5_rows(rows, res, n_reg)
     hist = history(n_reg, rows)
     clean = [{k: v for k, v in r.items() if k != "_L"} for r in rows]
-    meta = {"commit": shot["1"]["commit"][:8], "sha_t4k": shot["extra"]["files"][str(R.T4K.relative_to(R.ROOT))][:12],
-            "sha_c7": shot["extra"]["files"][str(R.tek_rows.C7H5.relative_to(R.ROOT))][:12], "n_registry": n_reg}
+    hyb = shot["extra"]["hybrid"]
+    meta = {"commit": shot["1"]["commit"][:8], "n_registry": n_reg, "hybrid": {h: {"id": b["id"], "stage": b["stage"], "file": b["frame"]["file"], "sha": shot["extra"]["files"][b["frame"]["file"]][:12]} for h, b in hyb.items()}}
     sel = lambda fam: [r for r in clean if r["family"] == fam]  # noqa: E731
     return {"FINAL_ZH1.csv": to_text(sel("main"), C_ROW1), "FINAL_ZH1R.csv": to_text(sel("recommended"), C_ROW1), "FINAL_ZH2.csv": to_text(sel("extended"), C_ROW), "FINAL_ZH3.csv": to_text(ci_rows(clean), C_CI),
             "FINAL_ZH4.csv": to_text(holm_rows(clean), C_HOLM), "FINAL_ZH5.csv": to_text(zh5, FH.COLS5), "FINAL_ZH6.csv": to_text(hist, ["item", "value", "note"]),

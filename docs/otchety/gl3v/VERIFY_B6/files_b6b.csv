@@ -1,0 +1,10 @@
+старое_имя,новое_имя,json_байт_HEAD,json_байт_сейчас,json_побайтно_равен_HEAD,sha256_json,старое_имя_существует,parquet_есть
+T3S3.h5.ABL.dev.s42.json,T3S3.h5.ABL.h5.s42.json,1795,1795,True,e82aa978e4a264b7,False,True
+T3S3.h5.ABL.dev.s43.json,T3S3.h5.ABL.h5.s43.json,1796,1796,True,90ea1bdc381fc879,False,True
+T3S3.h5.ABL.dev.s44.json,T3S3.h5.ABL.h5.s44.json,1796,1796,True,d547399821fb7489,False,True
+T3S3.h5.G250.dev.s42.json,T3S3.h5.G250.h5.s42.json,1799,1799,True,38189174e1a659f6,False,True
+T3S3.h5.G250.dev.s43.json,T3S3.h5.G250.h5.s43.json,1799,1799,True,e1cccaac0895fc97,False,True
+T3S3.h5.G250.dev.s44.json,T3S3.h5.G250.h5.s44.json,1799,1799,True,be77c4a79d3c9fc8,False,True
+T3S3.h5.S1.dev.s42.json,T3S3.h5.S1.h5.s42.json,1781,1781,True,a25af1570eb07c3a,False,True
+T3S3.h5.S1.add.s42.json,T3S3.h5.S1.full.h5.s42.json,1585,1585,True,529f2fa2b3ef1dd9,False,True
+T3S3.h5.B_control.json,(без переименования),5793,5793,True,b258817bd0590b71,True,True

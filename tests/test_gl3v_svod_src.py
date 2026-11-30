@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
 import pytest
 
 from models_v2.gl3v.svod import build, frz, hyb, m7t
@@ -48,8 +49,17 @@ def c4_h1() -> float:
     return float(re.search(r"М17 full шкалы О ([0-9]+\.[0-9]+)", sec).group(1))
 
 
+def hyb_want(h: int):
+    """Ожидаемое число клетки гибрида: блок `hybrid` манифеста; h1 выпуска R7 (блока нет) — итог цикла 4; иначе None (h22 R7 — резерв, проверяет test_gl3v_stat_res)."""
+    b = L8.hybrid(h)
+    if b is not None:
+        return b["numbers"]["m17_full"]
+    assert L8.release(h) < 8, f"h{h}: выпуск R8 без блока hybrid"
+    return c4_h1() if h == 1 else None
+
+
 def problems(text: str) -> list:
-    """Клетки «full (М17)» и «С калибровкой» против манифеста FIX (точная версия) и гибрид h=1 против C4_FULL.md."""
+    """Клетки «full (М17)» и «С калибровкой» против манифеста FIX (точная версия) и гибрид против блока `hybrid` манифеста (R7, h1 — C4_FULL.md)."""
     rows, bad = _rows(text), []
     for h in (1, 5, 22):
         for m, v in ((m, v) for m, v in _exact(h).items() if m in FIX_MODELS):
@@ -57,9 +67,11 @@ def problems(text: str) -> list:
             for what, got, raw in (("full", c[5], v["numbers"]["m17_full_raw"]), ("cal", c[7], v["numbers"]["m17_full"])):
                 if _first(got) != _f3(raw):
                     bad.append(f"{m} h={h} {what}: {_first(got)} вместо {_f3(raw)} (FIX_h{h}.json, {v['series_id']})")
-    g = rows[("Гибрид", 1)]
-    if _first(g[5]) != _f3(c4_h1()) or _first(g[7]) != _f3(c4_h1()):
-        bad.append(f"Гибрид h=1: {_first(g[5])} / {_first(g[7])} вместо {_f3(c4_h1())} (C4_FULL.md)")
+    for h in (1, 5, 22):  # гибрид: число — из блока `hybrid` манифеста (R7: h5; R8: все h); без блока h1 выпуска R7 — из итога цикла 4
+        want = hyb_want(h)
+        g = rows[("Гибрид", h)]
+        if want is not None and (_first(g[5]) != _f3(want) or _first(g[7]) != _f3(want)):
+            bad.append(f"Гибрид h={h}: {_first(g[5])} / {_first(g[7])} вместо {_f3(want)} ({'блок hybrid FIX_h' + str(h) + '.json' if L8.hybrid(h) else 'C4_FULL.md'})")
     return bad
 
 
@@ -69,9 +81,14 @@ def test_real_cells_come_from_fix_and_cycle4():
     assert problems(text) == []
     r = _rows(text)
     assert _first(r[("XGBoost", 1)][7]) == "0,375" and "FIX_h1.json (T2-FULL)" in r[("XGBoost", 1)][7]  # подпись источника рядом
-    assert "T4C4K.full_h1" in r[("Гибрид", 1)][7] and "39488" in r[("Гибрид", 1)][7]  # подпись ключей
+    if L8.hybrid(1) is None:  # выпуск R7: гибрид h1 — ряд цикла 4 на ключах FIX; в R8 канал — блок манифеста, число клетки проверено `problems`
+        assert "T4C4K.full_h1" in r[("Гибрид", 1)][7] and "39488" in r[("Гибрид", 1)][7]  # подпись ключей
 
 
+legacy_h1 = pytest.mark.skipif(L8.hybrid(1) is not None, reason="h1: канал гибрида — блок манифеста (R8), итог цикла 4 не источник клетки")
+
+
+@legacy_h1
 def test_hybrid_h1_read_from_cycle4_file():
     out, probs, files = hyb.read(ROOT)
     assert probs == [] and C4 in files
@@ -93,6 +110,20 @@ def test_mutation_cell_not_from_fix_is_caught(monkeypatch):
     assert any(b.startswith("XGBoost h=1 cal: 0,372") for b in bad), bad
 
 
+@pytest.mark.parametrize("h", (1, 5, 22))
+def test_mutation_hybrid_cell_number_swapped_is_caught(h):
+    """Число клетки гибрида подменено (источник — не блок манифеста): сверка называет клетку. Работает в R7 (h1 — цикл 4, h5 — блок) и R8 (блоки всех h)."""
+    if hyb_want(h) is None:
+        pytest.skip(f"h{h}: выпуск R7, гибрид — резерв")
+    text, probs, _ = build.collect()
+    assert text is not None, probs
+    assert not [b for b in problems(text) if b.startswith(f"Гибрид h={h}")]
+    r = _rows(text)[("Гибрид", h)]
+    mutated = text.replace(f"| {r[5]} |", f"| {_f3(hyb_want(h) + 0.05)} |", 1)
+    assert any(b.startswith(f"Гибрид h={h}") for b in problems(mutated))
+
+
+@legacy_h1
 def test_mutation_hybrid_h1_not_from_cycle4_is_caught(monkeypatch):
     monkeypatch.setattr(hyb, "C4_H", (22,))  # гибрид h=1 снова из C2H1_FULL.md (шкала О на ключах шкалы С)
     text, probs, _ = build.collect()

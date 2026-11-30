@@ -18,6 +18,9 @@
 - `--check` rc 0: `t4c4.rep`, `t4c4.frep`, `t4c4.h1krep`, `t4c5.rep`, `t4c6.rep`, `t4c7.rep`.
 - Реестр не перерегистрировался, ряды не перезаписывались.
 
+## ZAKR7T закрыт
+`tests/test_gl3v_t4c4_chan.py::test_mutant_c4_input_from_live_fix_is_caught[5]`, `[22]` были красными: `VersionMismatch` поднимался внутри `_declared_ok(h, FA)`, а общий `caught` ловит только `AssertionError`. Правка (только тест): `pytest.raises((CH.VersionMismatch, AssertionError))`. Поимкой считается именно этот класс; посторонние исключения тест роняют. Честный путь (`fix_of(h)`, архив `f9c22c68`) проходит: `test_real_fix_declared_channels_are_most_accurate_and_sha_equal`. Проверено: `pytest -q tests/test_gl3v_t4c4_*.py tests/test_gl3v_zakr7_*.py` — 99 passed. Код не менялся.
+
 ## Латентно (не правил)
 - `t4c4/h1k.py` (в `K_CODE_FILES`) вызывает `chan.check_versions(1)` на живом FIX: пока h1 не менялся, зелёно; правка файла сломает `code_sha` пар `T4C4K`.
 - `t4c7/inputs.py` сверяет sha рядов и `n_inputs` с живым FIX «если версия там есть»: цикл C7 открыт, переиздание может его краснить; `rep --check` C7 и тесты на R7 зелёные.

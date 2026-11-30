@@ -15,7 +15,7 @@ from pathlib import Path
 from ..m7z import frz
 from . import fix_h_num as N
 from . import fix_h_r4 as R4
-from . import fix_h_s7 as S7
+from . import fix_h_hyb as HB
 from . import fix_h_src as S
 from . import fix_h_ver as V
 
@@ -106,7 +106,7 @@ def plan(h: int, kal: dict | None = None, rows: list | None = None) -> dict:
     kal = S.read_kal() if kal is None else kal
     rows = V.read_rows() if rows is None else rows
     pl = R4.apply(h, {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}})  # переиздание Р4-FIX: роли и новые версии из FIX_R4_SPEC.csv
-    pl["hybrid"] = S7.block(h)  # Р5-FIXR7: канал гибрида h5 (C7 ANC), (109); для h1, h22 — None
+    pl["hybrid"] = HB.block(h)  # Р7-FIX8: канал гибрида C8 (HH½ h1, P5½ h5, M22 h22), (114), (118); выпуск R7 (h5 = C7 ANC) заменён
     return pl
 
 
@@ -130,7 +130,9 @@ def print_plan(pl: dict) -> None:
             print("  НЕТ:", b)
     if pl.get("hybrid"):
         hb = pl["hybrid"]
-        print(f"-- канал гибрида {hb['id']} ({hb.get('kl', '—')}); М17 full {(hb.get('numbers') or {}).get('m17_full')}; рядов {len(hb.get('series', {}))}")
+        print(f"-- канал гибрида {hb['id']} ({hb.get('stage', '—')}, {hb.get('kl', '—')}); М17 full {(hb.get('numbers') or {}).get('m17_full')}; рядов {len(hb.get('series', {}))}; проверка: {(hb.get('verify') or {}).get('status', 'нет')}")
+        for r in (hb.get("verify") or {}).get("refs", []):
+            print("     ссылка:", r)
     bl = blockers(pl)
     print("Готово к заморозке: " + ("да" if not bl else "НЕТ"))
     for b in bl:
@@ -189,7 +191,7 @@ def check(h: int, out: Path = OUT) -> int:
         ch = [f for f, s in files.items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
         if ch:
             warn.append(f"код {g} изменён после заморозки: {', '.join(ch[:5])}" + (" …" if len(ch) > 5 else ""))
-    hr, hw = S7.check(fz, h)  # Р5-FIXR7: блок `hybrid` (h5) — sha рядов и числа красные, код — предупреждение
+    hr, hw = HB.check(fz, h)  # Р7-FIX8: блок `hybrid` (все h) — sha рядов и числа красные, код — предупреждение
     return frz.report(red + hr, warn + hw, f"заморозка h = {h}: ряды и числа совпали")
 
 

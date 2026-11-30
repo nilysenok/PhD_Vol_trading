@@ -15,7 +15,15 @@ import pytest
 
 from models_v2.gl3v.common import fix_h, fix_h_src, fix_h_ver
 
+import gl3v_fixt8_lib as L8
+
 REAL = Path(fix_h.__file__).resolve().parents[3]
+# Р7-T8: инструмент заморозки пишет блок канала по СВОЕМУ коду (R7: `fix_h_s7` — ANC; R8: `fix_h_hyb` — C8), а живой манифест обновляют заморозкой позже. Поэтому канал здесь — блок плана,
+# который строит сам инструмент (`fix_h.plan`): id, ряд и файлы — оттуда, не константой выпуска (класс № 224 (г)); числа блока сверяются независимым пересчётом из ряда.
+LIVE = fix_h.plan(5)["hybrid"]
+assert LIVE and not LIVE.get("problems"), f"инструмент не строит блок канала h5: {LIVE and LIVE.get('problems')}"
+HYB = L8.parquet_of(LIVE)
+HYB_ID = LIVE["id"]
 D = "docs/otchety/gl3v"
 READY = {"T1": "| версия | ряд | входов | вариант КЛ (выбор на dev) | М17 без калибровки | М17 с калибровкой |\n|---|---|---|---|---|---|\n"
                 "| точная | `T1-FULL-FINAL` | 25 | KL1 | 0,7621 | 0,6354 |\n\n**Рекомендованная:** точная + КЛ1 — по (10).\n",
@@ -48,18 +56,22 @@ def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None) -> Path
         f = t / "data/regen/gl3v" / p
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(p.encode())
-    # Р5-FIXR7 (109): блок `hybrid` h5 обязателен — нужны три файла канала; parquet — копия действующего ряда (производный, 2017–2025), pkl — заглушки (sha)
+    # Р5-FIXR7 (109): блок `hybrid` h5 обязателен — нужны файлы канала; parquet — копия действующего ряда (производный, 2017–2025), остальное — заглушки (sha). Р7-T8: файлы канала берутся
+    # не по зашитому id выпуска, а по префиксам рядов гибрида h5 (R7: `T4C7H5.*`, R8: `T4C8H5.*`) и по ряду из блока действующего манифеста
     h5 = Path("data/regen/gl3v/T4")
     (t / h5).mkdir(parents=True, exist_ok=True)
-    shutil.copy(REAL / h5 / "T4C7H5.ANC.full_h5.parquet", t / h5 / "T4C7H5.ANC.full_h5.parquet")
-    for n in ("T4C7H5.full_h5_O.pkl", "T4C7H5.unit_h5_O.pkl"):
-        (t / h5 / n).write_bytes(n.encode())
+    names = {Path(f).name for f in LIVE["series"]}  # файлы канала — из блока плана инструмента, префикс выпуска в тесте не пишется
+    for n in sorted(names):
+        if (REAL / h5 / n).exists() and n.endswith(".parquet"):
+            shutil.copy(REAL / h5 / n, t / h5 / n)
+        else:
+            (t / h5 / n).write_bytes(n.encode())
     # окно dev (`m17_extra.strict_keys`) в боевом коде строится по панели признаков (тяжёлые данные вне синтетического корня): в копии пары берутся из столбцов
     # date, ticker, tp самого ряда канала — те же фильтры (rv > 0, год ≥ 2017, t⁺ ≤ 31.12.2021), числа гибрида в этом тесте проверяются независимым пересчётом ниже
     mx = t / "models_v2/gl3v/common/m17_extra.py"
     old = 'p = data.pairs(data.load("dev"), h)'
     assert old in mx.read_text(encoding="utf-8")
-    mx.write_text(mx.read_text(encoding="utf-8").replace(old, 'p = pd.read_parquet(data.ROOT / "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet").rename(columns={"rv": "y"})', 1), encoding="utf-8")
+    mx.write_text(mx.read_text(encoding="utf-8").replace(old, f'p = pd.read_parquet(data.ROOT / "{HYB}").rename(columns={{"rv": "y"}})', 1), encoding="utf-8")
     for rel, (old, new) in (mutate or {}).items():
         f = t / rel
         assert old in f.read_text(encoding="utf-8"), f"мутация {rel}: нет фрагмента"
@@ -243,10 +255,7 @@ def test_mutant_fix_ready_number_without_series_check_is_caught(monkeypatch):
     assert mut["problems"] == []  # мутант без сверки пропустил бы испорченное число
 
 
-# --- Р5-TESTYR7: блок `hybrid` (канал h5 = T4C7H5.ANC, толкование (109)) ---
-HYB = "data/regen/gl3v/T4/T4C7H5.ANC.full_h5.parquet"
-
-
+# --- Р5-TESTYR7 / Р7-T8: блок `hybrid` (канал h5 действующего выпуска: R7 — T4C7H5.ANC (109), R8 — C8 P5½); id, ряд и числа — из манифеста, константы выпуска в тесте не пишутся ---
 def _frozen(tmp_path):
     t = make_tree(tmp_path)
     rc, out = run(t, "--freeze", "5", "HEAD")
@@ -255,27 +264,34 @@ def _frozen(tmp_path):
 
 
 def test_hybrid_block_numbers_equal_independent_recount(tmp_path):
-    """Числа блока гибрида в манифесте = пересчёт из ряда своей формулой (М17 dev / full гибрида и резерва B0); id и роль канала — ANC."""
-    import pandas as pd
-    from gl3v_fixt7_indep import m17_of
-
+    """Числа блока гибрида в манифесте = пересчёт из ряда своей формулой (М17 dev / full гибрида и резерва B0); id канала — как в манифесте выпуска, роль — hybrid."""
     t, fz = _frozen(tmp_path)
-    b, d = fz["hybrid"], pd.read_parquet(t / HYB)
-    assert b["id"] == "T4C7H5.ANC" and b["role"] == "hybrid" and "hybrid" not in {v["role"] for v in fz["versions"]}
+    b = fz["hybrid"]
+    assert b["id"] == HYB_ID and b["role"] == "hybrid" and "hybrid" not in {v["role"] for v in fz["versions"]}
+    assert L8.parquet_of(b) == HYB
     for w in ("dev", "full"):
-        assert b["numbers"][f"m17_{w}"] == pytest.approx(m17_of(d, "f", w), abs=1e-12), w
-        assert b["numbers"][f"m17_{w}_b0"] == pytest.approx(m17_of(d, "f_B0", w), abs=1e-12), w  # резерв B0 — справочно, отдельное число
+        assert b["numbers"][f"m17_{w}"] == pytest.approx(L8.m17(t / HYB, w), abs=1e-12), w
+        assert b["numbers"][f"m17_{w}_b0"] == pytest.approx(L8.m17(t / HYB, w, "reserve"), abs=1e-12), w  # резерв B0 — справочно, отдельное число
     assert b["numbers"]["m17_full"] != b["numbers"]["m17_full_b0"]  # мутант «канал указывает на резерв» дал бы равные числа
+    assert L8.block_problems(5, b, root=t) == []  # общий проверяльщик блока (Р7-T8) согласен с замороженным блоком
+
+
+def _perturb_forecast(path):
+    """Читаемый ряд с другим прогнозом: схема R7 (`f`) или R8 (`lnf`)."""
+    import pandas as pd
+    d = pd.read_parquet(path)
+    if "f" in d:
+        d["f"] = d["f"] * 1.01
+    else:
+        d["lnf"] = d["lnf"] + 0.01
+    d.to_parquet(path, index=False)
 
 
 def test_hybrid_series_substituted_is_red(tmp_path):
-    import pandas as pd
     t, _ = _frozen(tmp_path)
-    d = pd.read_parquet(t / HYB)
-    d["f"] = d["f"] * 1.01  # читаемый ряд с другим прогнозом: sha и число расходятся
-    d.to_parquet(t / HYB, index=False)
+    _perturb_forecast(t / HYB)  # sha и число расходятся
     rc, out = run(t, "--check", "5")
-    assert rc == 1 and "гибрид T4C7H5.ANC: ряд" in out
+    assert rc == 1 and f"гибрид {HYB_ID}: ряд" in out
 
 
 def test_hybrid_number_changed_is_red(tmp_path):
@@ -288,11 +304,17 @@ def test_hybrid_number_changed_is_red(tmp_path):
     assert rc == 1 and "m17_full" in out
 
 
-def test_manifest_without_hybrid_block_is_red_and_h1_has_none(tmp_path):
+def test_manifest_without_hybrid_block_is_red_and_other_h_follow_live_manifest(tmp_path):
     import json
     t, fz = _frozen(tmp_path)
     del fz["hybrid"]
     (t / MF).write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
     rc, out = run(t, "--check", "5")
     assert rc == 1 and "нет блока hybrid" in out
-    assert fix_h.S7.block(1) is None and fix_h.S7.block(22) is None  # каналы h1, h22 манифест не меняет
+    for h in (1, 22):  # блок канала у горизонта в плане: код выпуска R8 строит его на каждом h; у замороженного выпуска R8 он — тот же блок, что в действующем манифесте
+        pl = fix_h.plan(h).get("hybrid")
+        assert pl and not pl.get("problems"), h
+        if L8.release(h) >= 8:
+            assert pl["id"] == L8.hybrid(h)["id"], h
+        else:
+            assert bool(L8.hybrid(h)) == (L8.release(h) == 7 and h == 5), h  # R7: блок только у h5

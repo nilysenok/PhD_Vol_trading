@@ -25,25 +25,16 @@ def _version(v: dict) -> dict:
     return out
 
 
-def _hyb_h1() -> dict:
-    """Гибрид h = 1 на ключах FIX: ряд листа Р4-T4C4a — путь из `H1_FIX_KEYS.md`; нет файла или пути — «ждёт»."""
-    md = spec.HYB_H1_MD
-    if not md.exists():
-        return {"status": "ждёт", "files": [], "why": f"нет файла {load.rel(md)} (лист Р4-T4C4a)"}
-    found = re.findall(r"data/regen/gl3v/T4/[\w.\-]+\.parquet", md.read_text(encoding="utf-8"))
-    ok = [p for p in dict.fromkeys(found) if (spec.ROOT / p).exists()]
-    if not ok:
-        return {"status": "ждёт", "files": [], "why": "в H1_FIX_KEYS.md нет пути существующего ряда", "md": load.rel(md)}
-    return {"status": "готов", "files": ok[:1], "md": load.rel(md)}
-
-
-def _hyb_h5(d: dict) -> dict:
-    """Гибрид h = 5 — C7 ANC (выпуск FIX R7, (109)): блок `hybrid` манифеста FIX_h5.json; ряд — parquet `stat.c7h5` (колонки `f` — гибрид, `f_B0` — резерв HAR-C, справочно)."""
-    hb = d["hybrid"]
+def _hyb(d: dict, h: int) -> dict:
+    """Канал гибрида h — блок `hybrid` манифеста FIX_h<h>.json (выпуск R8, (114)): файл и столбцы описаны блоком (`frame`: цель `y`, ln F гибрида, ln базы B0, справочный ряд), констант id нет."""
+    hb = d.get("hybrid")
+    if not hb or "frame" not in hb:
+        raise SystemExit(f"FIX_h{h}.json: нет блока hybrid с описанием канала (`frame`): выпуск R8")
     pq = [p for p in hb["series"] if p.endswith(".parquet")]
     if not pq:
-        raise SystemExit("FIX_h5.json: в блоке hybrid нет parquet-ряда гибрида")
-    return {"status": "готов", "id": hb["id"], "kl": hb["kl"], "files": pq, "m17_full": hb["numbers"]["m17_full"], "m17_full_b0": hb["numbers"]["m17_full_b0"]}
+        raise SystemExit(f"FIX_h{h}.json: в блоке hybrid нет parquet-ряда гибрида")
+    return {"status": "готов", "id": hb["id"], "stage": hb["stage"], "kl": hb["kl"], "files": pq, "frame": hb["frame"], "label": hb["special"],
+            "m17_full": hb["numbers"]["m17_full"], "m17_full_b0": hb["numbers"]["m17_full_b0"]}
 
 
 def _hyb_res() -> dict:
@@ -62,25 +53,22 @@ def _hyb_res() -> dict:
 
 def build() -> dict:
     """Собрать снимок из живых FIX и файлов; sha всех входов."""
-    fix, inputs, hyb5 = {}, {}, None
+    fix, inputs, hyb = {}, {}, {}
     for h in spec.HS:
         p = spec.DOCS / f"FIX/FIX_h{h}.json"
         d = json.loads(p.read_text(encoding="utf-8"))
-        hyb5 = _hyb_h5(d) if h == 5 else hyb5
+        hyb[h] = _hyb(d, h)
         vs = [_version(dict(v, h=h)) for v in d["versions"]]
         fix[str(h)] = {"file": load.rel(p), "file_sha": load.sha(p), "commit": d.get("commit"), "versions": vs}  # sha FIX — справка, не вход --check
-    hyb = _hyb_h1()
     m7 = {f"{m}|{h}": load.m7_files(m, h) for m in spec.M7_FILES for h in spec.HS}
-    files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | set(hyb["files"]) | set(hyb5["files"])
+    files = {f for h in fix.values() for v in h["versions"] for f in v["files"]} | {f for fs in m7.values() for f in fs} | {f for b in hyb.values() for f in b["files"]}
     for f in sorted(files):
         inputs[f] = load.sha(spec.ROOT / f)
     for k, p in spec.INPUT_TABLES.items():
         if p.exists():
             inputs[load.rel(p)] = load.sha(p)
-    if hyb.get("md"):
-        inputs[hyb["md"]] = load.sha(spec.ROOT / hyb["md"])
     inputs[load.rel(spec.C4_FULL_MD)] = load.sha(spec.C4_FULL_MD)
-    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb, "hyb_h5": hyb5, "hyb_res": _hyb_res(), "inputs": inputs}
+    return {"v": VERSION, "fix": fix, "m7": m7, "hyb_h1": hyb[1], "hyb_h5": hyb[5], "hyb_h22": hyb[22], "hyb_res": _hyb_res(), "inputs": inputs}
 
 
 def write(snap: dict) -> None:

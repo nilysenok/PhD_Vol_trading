@@ -1,0 +1,15 @@
+id,мета,code_sha_меты,code_sha_реестра(reg),мета=реестр,мета=рабочее_дерево,мета=HEAD
+T2S4.D3,U/T2S4/D3_h22.json,b15d397f5c9e,b15d397f5c9e,True,False,False
+T2S4.D1,U/T2S4/D1_h22.json,b15d397f5c9e,b15d397f5c9e,True,False,False
+T2S4.S1,U/T2S4/S1_h22.json,b15d397f5c9e,b15d397f5c9e,True,False,False
+T2S4.Kc,U/T2S4/Kc_h22.json,b15d397f5c9e,b15d397f5c9e,True,False,False
+T2S3.D6,U/T2S3/D6_h1_dev.json,d06b0e317e4d,d06b0e317e4d,True,False,False
+T2S3.R2,U/T2S3/R2_h1_dev.json,2d5d0b3ac14f,2d5d0b3ac14f,True,False,False
+T2S3.G120,U/T2S3/G120_h1_dev.json,2d5d0b3ac14f,2d5d0b3ac14f,True,False,False
+T2S3.G120.full,U/T2S3/G120_h1_add.json,2d5d0b3ac14f,2d5d0b3ac14f,True,False,False
+T2S3.S1,U/T2S3/S1_h1_dev.json,2d5d0b3ac14f,2d5d0b3ac14f,True,False,False
+T2S3.S1.full,U/T2S3/S1_h1_add.json,2d5d0b3ac14f,2d5d0b3ac14f,True,False,False
+T3S3.h5.G250,T3/T3S3.h5.G250.h5.s42.json,c9cccdf9c894,c9cccdf9c894,True,False,True
+T3S3.h5.ABL,T3/T3S3.h5.ABL.h5.s42.json,c9cccdf9c894,c9cccdf9c894,True,False,True
+T3S3.h5.S1,T3/T3S3.h5.S1.h5.s42.json,c9cccdf9c894,c9cccdf9c894,True,False,True
+T3S3.h5.S1.full,T3/T3S3.h5.S1.full.h5.s42.json,c9cccdf9c894,c9cccdf9c894,True,False,True

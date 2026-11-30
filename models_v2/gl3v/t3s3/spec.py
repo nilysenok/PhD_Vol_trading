@@ -38,12 +38,17 @@ def cfg_of(k: str, g250_accepted: bool = False) -> fit.Cfg:
     return CAND[k][1]
 
 
+def stem(k: str, stage: str, seed: int) -> str:
+    """Имя ряда по канону каталога T3: `<id реестра>.h5.s<зерно>`; у добавки id — `…<k>.full` (так читают тесты каталога, `test_gl3v_t3_real`)."""
+    return f"{PREFIX}.h5.{k}" + (".full" if stage == "add" else "") + f".h5.s{seed}"
+
+
 def files(k: str, stage: str, seeds: tuple = SEEDS) -> list:
-    return [OUT / f"{PREFIX}.h5.{k}.{stage}.s{s}.parquet" for s in seeds]
+    return [OUT / f"{stem(k, stage, s)}.parquet" for s in seeds]
 
 
 def meta_path(k: str, stage: str, seed: int = 42) -> Path:
-    return OUT / f"{PREFIX}.h5.{k}.{stage}.s{seed}.json"
+    return OUT / f"{stem(k, stage, seed)}.json"
 
 
 def rid(k: str) -> str:

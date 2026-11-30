@@ -1,22 +1,18 @@
 """Строки текущей матрицы сравнений (Р4-STAT, п. 6): ряды гибрида, рекомендованные версии, расширенные модели; технический прогон модуля, не вывод по H1.
 
-Гибрид h = 1 — `f_F` файла `T4C4K.full_h1` (D1 над B0 = L, dev и full; RASH Д-1: прежний `T4.F.h1` цикла 1 ≡ B0 под подписью «D1 принята» убран).
-h = 5 — `f` файла `T4C7H5.ANC.full_h5` (C7 ANC: якорь w·ℓ над HAR-C + КЛ1, принят на dev, выпуск FIX R7, толкование (109)); резерв HAR-C остаётся справочной строкой, не каналом гибрида.
-h = 22 — резерв: при непринятых ступенях строка называется «резерв = <модель>» ((47)), в таблицы достижения целей не входит.
+Канал гибрида — блок `hybrid` манифеста FIX_h<h>.json (выпуск R8, Р7-FIX8, `common/fix_h_hyb.py`): файл ряда, столбцы гибрида и базы B0, подпись — из манифеста, констант id у потребителя нет (одно определение канала).
+Выпуск R8: h1 — HH½, h5 — P5½, h22 — M22 (цикл 8, (114)); все три приняты на dev, «резерв» по (47) нет. Резерв HAR-C h5 (`frame.ref`) остаётся справочной строкой, не каналом гибрида.
+Блок читается из активного снимка (`series.use_snapshot`: `<h>.hybrid` или `extra.hybrid`), иначе из живого манифеста.
 """
 from __future__ import annotations
 
 import pandas as pd
 
+from ..common import fix_h_hyb as HB
 from ..common.data import ROOT
-from . import c7h5
 from . import res as RES
 from . import series as S
 
-T4K = ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"
-C7H5 = c7h5.OUT
-HYBRID_FULL = {1: (T4K, "f_F", "T4C4K.F: D1 над B0 = L (ступень D1 принята на dev цикла 2), ключи FIX"),
-               5: (C7H5, "f", c7h5.LABEL)}  # h22 — резерв из карточки цикла 4
 LGB22 = ROOT / "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"  # full-файл версии T3c3.F3: в FIX_h22.json перечислен только dev-файл
 OVERRIDE = {(22, "T3c3.F3", "KL0"): LGB22}
 
@@ -35,22 +31,32 @@ BASES = (("HAR-J", "HAR-J"), ("XGBoost", "XGBoost"), ("LightGBM", "LightGBM"))
 EXT = (("gjr", "GJR-GARCH (M7-GJRZ)"), ("lstm", "LSTM (M7)"), ("gru", "GRU (M7)"))
 
 
-def read_hybrid_file(path, col: str) -> pd.DataFrame:
-    d = pd.read_parquet(path, filters=[("date", "<=", pd.Timestamp(f"{S.LAST}-12-31"))])
-    d = d.drop(columns=["f"]) if col != "f" and "f" in d.columns else d  # файл с двумя рядами (f — гибрид, f_B0 — резерв): берётся только названный
-    out = d.rename(columns={col: "f"})[["date", "ticker", "rv", "f"]].copy()
-    out["date"] = pd.to_datetime(out["date"])
-    return out[out["date"].dt.year.between(2017, S.LAST)].reset_index(drop=True)
+def hybrid_block(h: int) -> dict:
+    """Блок `hybrid` манифеста FIX_h<h>.json: из активного снимка (класс № 178), иначе из живого манифеста; нет блока с описанием канала (`frame`) — NoSeries."""
+    snap = S._SNAP  # noqa: SLF001
+    b = None
+    if snap is not None:
+        b = (snap.get(str(h)) or {}).get("hybrid") or ((snap.get("extra") or {}).get("hybrid") or {}).get(str(h))
+    if b is None:
+        b = S._live(h).get("hybrid")  # noqa: SLF001
+    if not b or "frame" not in b:
+        raise S.NoSeries(f"FIX_h{h}.json: нет блока hybrid с описанием канала (`frame`): выпуск R8")
+    return b
+
+
+def read_hybrid(h: int, which: str = "f") -> pd.DataFrame:
+    """Кадр канала гибрида h из манифеста: `which` — «f» (гибрид), «base» (B0) или «ref» (справочный ряд, h = 5: резерв HAR-C); читаются годы ≤ последнего."""
+    return HB.frame(hybrid_block(h), which, S.LAST)
+
+
+def hybrid_files(h: int, root=ROOT) -> dict:
+    """{путь от корня: путь} файлов ряда канала гибрида (для sha в снимке входов)."""
+    return {p: root / p for p in hybrid_block(h)["series"]}
 
 
 def hybrid(h: int, window: str) -> tuple:
-    """(кадры гибрида, подпись по (47)); нет ряда — S.NoSeries. Единственное место определения ряда гибрида (общее с `final_rows`)."""
-    if h in HYBRID_FULL:
-        path, col, sig = HYBRID_FULL[h]
-        return [read_hybrid_file(path, col)], sig
-    lab = reserve(h)[2]
-    tail = "ступени не приняты; F цикла 4 ≡ B0" if window == "dev" else "ступени не приняты; в таблицы достижения целей не входит"
-    return reserve_frames(h, window), f"резерв = {lab} ({tail})"
+    """(кадры гибрида, подпись); нет ряда — S.NoSeries. Единственное место определения ряда гибрида (общее с `final_rows`): канал и подпись — из блока `hybrid` манифеста."""
+    return [read_hybrid(h)], HB.label(hybrid_block(h))
 
 
 def base_version(h: int, model: str) -> dict:

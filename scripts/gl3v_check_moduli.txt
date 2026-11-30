@@ -1,0 +1,115 @@
+# Модули `--check` общей проверки gl3-v (scripts/gl3v_check.sh), по одной команде на строку, без «python3 -m».
+# Закрытые этапы проверяются по архиву своего выпуска FIX (Ж-318 п. 1). Список дополняется по мере новых этапов.
+models_v2.gl3v.common.fix_h --check 1
+models_v2.gl3v.common.fix_h --check 5
+models_v2.gl3v.common.fix_h --check 22
+models_v2.gl3v.t1.report --check
+models_v2.gl3v.t1c2.c2_report --check
+models_v2.gl3v.t1c4.c4_report --check
+models_v2.gl3v.t1c5.c5_report --check
+models_v2.gl3v.t1c6.c6_report --check
+models_v2.gl3v.t1c7.c7_report --check
+models_v2.gl3v.t1c8.c8_report --check
+models_v2.gl3v.t1c9.c9_report --check
+models_v2.gl3v.t1s5.report --check
+models_v2.gl3v.t1s6.report --check
+models_v2.gl3v.t2.c2_report --check
+models_v2.gl3v.t2s2.report --check dev
+models_v2.gl3v.t2s3.report --check dev
+models_v2.gl3v.t2s4.report --check dev
+models_v2.gl3v.t3.c2report --check
+models_v2.gl3v.t3c5.report --check dev
+models_v2.gl3v.t3c5.report --check full
+models_v2.gl3v.t3c6.report --check dev
+models_v2.gl3v.t3c6.report --check full
+models_v2.gl3v.t3c7.report --check dev
+models_v2.gl3v.t3c7.report --check full
+models_v2.gl3v.t3c8.report --check dev
+models_v2.gl3v.t3c8.report --check full
+models_v2.gl3v.t3c9.report --check dev
+models_v2.gl3v.t3c9.report --check full
+models_v2.gl3v.t3s2.report --check dev
+models_v2.gl3v.t3s3.report --check dev
+models_v2.gl3v.t3s3.report --check full
+models_v2.gl3v.t4c2.rep --check
+models_v2.gl3v.t4c3.rep --check
+models_v2.gl3v.t4c4.rep --check
+models_v2.gl3v.t4c5.rep --check
+models_v2.gl3v.t4c6.rep --check
+models_v2.gl3v.t4c7.rep --check
+models_v2.gl3v.t4c8.rep --check dev
+models_v2.gl3v.t4c8.rep --check full
+models_v2.gl3v.m7z.gjr3_report --check
+models_v2.gl3v.m7z.nn3_report --check
+models_v2.gl3v.otd.build --check
+models_v2.gl3v.stat.final --check
+models_v2.gl3v.stat.tekushchie --check
+models_v2.gl3v.cov.build --check
+models_v2.gl3v.svod.build --check
+models_v2.gl3v.t2tab.build --check
+models_v2.gl3v.fig4.build --check
+models_v2.gl3v.tab3 --check
+# добавлено 30.11 по аналитику Н1 круга 1 (все rc 0)
+models_v2.gl3v.t2s2.report --check full
+models_v2.gl3v.t2s3.report --check full
+models_v2.gl3v.t2s4.report --check full
+models_v2.gl3v.t3s2.report --check full
+models_v2.gl3v.us.report --check dev
+models_v2.gl3v.us.report --check full
+models_v2.gl3v.common.m17_table --check
+models_v2.gl3v.common.m17_steps --check
+models_v2.gl3v.dx5.gen --check
+models_v2.gl3v.fig.build --check
+models_v2.gl3v.pres.build --check
+models_v2.gl3v.gru22.run --check
+models_v2.gl3v.kal.report --check
+models_v2.gl3v.kal.k3.report3 --check
+models_v2.gl3v.m7z.gjr_close --check
+models_v2.gl3v.m7z.gjr_daily --check
+models_v2.gl3v.m7z.gjr_nn_years --check
+models_v2.gl3v.m7z.nn_close --check
+models_v2.gl3v.stat.c7h5 --check
+models_v2.gl3v.stat.old_dm --check
+models_v2.gl3v.stat.slozhnost2 --check
+models_v2.gl3v.t1c3.c3_report --check
+models_v2.gl3v.t1c3b.ad_report --check
+models_v2.gl3v.t1c3b.cb_report --check
+models_v2.gl3v.t1c4.u5_report --check
+models_v2.gl3v.t1c5.fix_ready --check
+models_v2.gl3v.t1c5.u6_report --check
+models_v2.gl3v.t1c8.c8_analiz --check
+models_v2.gl3v.t1s.s_report --check
+models_v2.gl3v.t1s2.s2_report --check
+models_v2.gl3v.t1s3.s3_report --check
+models_v2.gl3v.t1s4.s4_report --check
+models_v2.gl3v.t2c3.report --check dev
+models_v2.gl3v.t2c3.report --check full
+models_v2.gl3v.t2h.fix_ready --check
+models_v2.gl3v.t2h.hydr_report --check
+models_v2.gl3v.t2h.simp_out --check
+models_v2.gl3v.t2ust.build --check
+models_v2.gl3v.t3c3.report --check dev
+models_v2.gl3v.t3c3.report --check full
+models_v2.gl3v.t3c4.report --check dev
+models_v2.gl3v.t3c4.report --check full
+models_v2.gl3v.t3c5.fix --check
+models_v2.gl3v.t3c8.analiz --check
+models_v2.gl3v.t3s2.measure --check
+models_v2.gl3v.t4.c1_r2 --check
+models_v2.gl3v.t4.c1_rep --check
+models_v2.gl3v.t4c2.fullrep --check
+models_v2.gl3v.t4c2.hrep --check
+models_v2.gl3v.t4c2.m10audit --check
+models_v2.gl3v.t4c2.m10full --check
+models_v2.gl3v.t4c3.h1rep --check
+models_v2.gl3v.t4c4.h1krep --check
+models_v2.gl3v.t4c4.l4 --check
+models_v2.gl3v.t4c5.g0 --check
+models_v2.gl3v.t4c8.inputs --check
+models_v2.gl3v.t4c8.lin_full --check
+models_v2.gl3v.t4c8.run --check
+models_v2.gl3v.upr --check
+models_v2.gl3v.t1.full --check
+models_v2.gl3v.t2.full_report --check
+models_v2.gl3v.t3.full_report --check
+models_v2.gl3v.m7.report --check

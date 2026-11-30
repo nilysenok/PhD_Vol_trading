@@ -5,6 +5,7 @@ import ast
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -26,7 +27,7 @@ def sha(p: Path) -> str:
 
 
 def rel(p: Path) -> str:
-    return str(Path(p).resolve().relative_to(ROOT))
+    return str(Path(os.path.abspath(p)).relative_to(ROOT))
 
 
 def literal(path: Path, name: str):

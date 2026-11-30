@@ -27,8 +27,11 @@ def test_real_hybrid_h1_m17_own_keys_and_table_rows_computed():
 
     from models_v2.gl3v.tab3 import calc, metr, spec
 
-    keys, ls = calc._own(load.read_frames(spec.DATA / "T4/T4C4K.full_h1.parquet"))
-    assert len(keys) == 39488 and round(metr.m17_of(keys, ls), 4) == 0.3689
+    from gl3v_fixt7_indep import m17_of
+
+    path = spec.DATA / "T4/T4C4K.full_h1.parquet"  # ряд ЗАКРЫТОГО цикла 4 (схема f_F); канал гибрида действующего выпуска (блок `hybrid` манифеста) — не он (Р7-T8)
+    keys, ls = calc._own(load.read_frames(path))
+    assert len(keys) == 39488 and round(metr.m17_of(keys, ls), 4) == round(m17_of(pd.read_parquet(path), "f_F", "full"), 4)  # число — независимый пересчёт из файла, не константа
     rows = [r for r in csv.DictReader(open(spec.TAB / "TAB_ITOG_3.8_63.csv", encoding="utf-8")) if r["модель"] == "Гибрид" and r["h"] == "1"]
     assert len(rows) == 3 and all(r["статус"] == "посчитано" and float(r["значение"]) > 0 for r in rows)
 

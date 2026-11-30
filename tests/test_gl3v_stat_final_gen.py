@@ -5,6 +5,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gl3v_fixt8_lib as L8
+import pandas as pd
+from gl3v_fixt7_indep import m17_of
+
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.stat import final, final_stat as FS
 
@@ -23,6 +27,7 @@ def test_unknown_flag_refuses_without_write_or_calculation():
     assert r.returncode == 2 and mtimes() == before
 
 
+@L8.NEEDS_R8
 def test_check_is_green_writes_nothing_and_does_not_read_live_registry(monkeypatch, capsys):
     def boom(*a, **k):
         raise AssertionError("--check читает живой реестр")
@@ -44,6 +49,7 @@ def test_tampered_snapshot_input_sha_makes_check_red(monkeypatch, tmp_path, caps
     assert final.main(["--check"]) == 1 and "нужен `--write`" in capsys.readouterr().out
 
 
+@L8.NEEDS_R8
 def test_tampered_n_registry_in_snapshot_is_reflected_so_check_is_red(monkeypatch, tmp_path):
     shot = json.loads(final.SNAP.read_text(encoding="utf-8"))
     shot["extra"]["n_registry"] += 1  # N реестра берётся из снимка: подмена снимка краснит
@@ -73,4 +79,8 @@ def test_h1_main_family_has_nine_rows_per_window_and_hybrid_h1_is_t4c4k():
     with open(OUT / "FINAL_ZH1.csv", encoding="utf-8", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["window"] == "full"]
     assert len(rows) == 9 and {(r["hyp"], r["h"]) for r in rows} == {(h, k) for h in ("H1.4", "H1.5", "H1.6") for k in ("1", "5", "22")}
-    assert all("T4C4K" in r["hybrid"] for r in rows if r["h"] == "1") and all(abs(float(r["m17_new"]) - 0.3689) < 1e-4 for r in rows if r["h"] == "1" and r["hyp"] == "H1.4")
+    b1 = L8.hybrid(1)  # Р7-T8: канал h1 — блок манифеста (R8); без блока (R7) — ряд цикла 4 T4C4K
+    if b1 is None:
+        assert all("T4C4K" in r["hybrid"] for r in rows if r["h"] == "1") and all(abs(float(r["m17_new"]) - m17_of(pd.read_parquet(L8.ROOT / "data/regen/gl3v/T4/T4C4K.full_h1.parquet"), "f_F", "full")) < 1e-4 for r in rows if r["h"] == "1" and r["hyp"] == "H1.4")
+    else:
+        assert b1["id"].split(".")[-1] in " ".join(r["hybrid"] for r in rows if r["h"] == "1") and all(abs(float(r["m17_new"]) - b1["numbers"]["m17_full"]) < 1e-4 for r in rows if r["h"] == "1" and r["hyp"] == "H1.4")

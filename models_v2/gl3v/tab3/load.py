@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -22,7 +23,7 @@ def sha(path: Path) -> str:
 
 
 def rel(path: Path) -> str:
-    return str(Path(path).resolve().relative_to(spec.ROOT))
+    return str(Path(os.path.abspath(path)).relative_to(spec.ROOT))
 
 
 def read_frames(path: Path) -> list:
