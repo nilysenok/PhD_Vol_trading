@@ -133,6 +133,11 @@ def print_plan(pl: dict) -> None:
         print(f"-- канал гибрида {hb['id']} ({hb.get('stage', '—')}, {hb.get('kl', '—')}); М17 full {(hb.get('numbers') or {}).get('m17_full')}; рядов {len(hb.get('series', {}))}; проверка: {(hb.get('verify') or {}).get('status', 'нет')}")
         for r in (hb.get("verify") or {}).get("refs", []):
             print("     ссылка:", r)
+        if hb.get("simple"):
+            sb = hb["simple"]
+            print(f"-- простая версия гибрида {sb['id']} ({sb.get('stage', '—')}, {sb.get('kl', '—')}); М17 full {(sb.get('numbers') or {}).get('m17_full')}; рядов {len(sb.get('series', {}))}; проверка: {(sb.get('verify') or {}).get('status', 'нет')}")
+            for r in (sb.get("verify") or {}).get("refs", []):
+                print("     ссылка:", r)
     bl = blockers(pl)
     print("Готово к заморозке: " + ("да" if not bl else "НЕТ"))
     for b in bl:

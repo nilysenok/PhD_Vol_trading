@@ -1,7 +1,7 @@
 """Р7-C12, K12-5: отчёт `C12_DEV.md` (счёт dev цикла 12, шкала О) и таблицы `C12_R1.csv`, `C12_SIMP.csv`, `C12_MECH.csv`, `C12_YEARS.csv`, `C12_TICK.csv`, `C12_SNAPS.csv`; full — `repf12.py` (`C12_FULL*`).
 
-  python3 -W ignore -m models_v2.gl3v.t4c12.rep12 --write [dev|full]   пишет только новые файлы; файл есть с иным содержимым — отказ
-  python3 -W ignore -m models_v2.gl3v.t4c12.rep12 --check [dev|full]   пересобирает и сверяет с файлами, ничего не пишет
+  python3 -W ignore -m models_v2.gl3v.t4c12.rep12 --write [dev|full|v2]   пишет только новые файлы; файл есть с иным содержимым — отказ; v2 — исправление по VERIFY_C12 (`C12_DEV_V2.md`, `C12_FULL_V2*`, Р8-R11)
+  python3 -W ignore -m models_v2.gl3v.t4c12.rep12 --check [dev|full|v2]   пересобирает и сверяет с файлами, ничего не пишет
 
 Любой другой аргумент — отказ без записи. R1 (а)–(е) и (42) пересчитываются заново по рядам единиц, решения сверяются с итогом бегуна (`io12.decide_again`); sha кода и карточек в шапке — из ЗАПИСИ регистрации в реестре, не из живого модуля (№ 230 а).
 Закрытая проверка не читает живой FIX (классы № 178, 215, 222): источники — ряды единиц цикла и строки реестра цикла; N Холма — `reg12.n_own` (пары цикла без B0, с Г-парами, (114)) по своим строкам; N программы — по положению последней регистрации цикла.
@@ -14,7 +14,7 @@ import pandas as pd
 
 from models_v2.gl3v.common import reestr
 from models_v2.gl3v.t4c10 import rep10 as R10, stat10 as S10
-from models_v2.gl3v.t4c12 import io12 as IO, ladder12 as LD, reg12 as RG, stat12 as S
+from models_v2.gl3v.t4c12 import io12 as IO, ladder12 as LD, reg12 as RG, repf12v2 as V2, stat12 as S
 from models_v2.gl3v.t4c2 import chan
 from models_v2.gl3v.t4c9 import rep9 as R9
 
@@ -83,7 +83,7 @@ def mech_table(u: dict) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def verdict(h: int, u: dict, rows: dict) -> str:
+def verdict(h: int, u: dict, rows: dict, ver: bool = False) -> str:
     m = {k: v["m17"] for k, v in u["scores"].items()}
     ex, sp = u["exact"], u["simple"]
     txt = f"точная версия **{ex}** (М17 dev {m[ex]:.4f} против B0 {m['B0']:.4f}, {100 * (1 - m[ex] / m['B0']):+.2f} %), простая **{sp}** (М17 {m[sp]:.4f}); цель {GOAL[h]:.3f}, "
@@ -91,17 +91,18 @@ def verdict(h: int, u: dict, rows: dict) -> str:
     if h == 1:
         r = rows["HGT"]
         txt = (f"HGT {'принят' if u['accepted'] else 'не принят'} (R1 (а)–(е) против HG): {100 * r['adv']:+.2f} %, p DM {r['p_dm']:.4f}" + ("" if u["accepted"] else f"; не прошёл: {r['reason']}") + ". " + txt
-               + f" к1 (`C1k`, ℓ5 ≡ 0) М17 {m['C1k']:.4f}.")
+               + (f" Контроль к1 (`C1k`, ℓ5 ≡ 0) вырожден: М17 {m['C1k']:.4f} = B0 (HG) {m['B0']:.4f} побитно (ℓ5 ≡ 0 ≡ HG); вклад ℓ5 доказывают к2 и сдвиг 252 (`HGTp`), не к1." if ver
+                  else f" к1 (`C1k`, ℓ5 ≡ 0) М17 {m['C1k']:.4f}."))
         c2 = u["c2"]
         txt += (f" к2 ({c2['n']} перестановок блоками по {c2['block']}): p = {c2['p']:.3f}, не хуже HGT — {c2['n_le']} из {c2['n']}; к2 в (а)–(е) не входит, печатается рядом"
                 + ("; **p к2 ≥ 0,10: при строгом чтении «p < 0,10» контроль к2 не пройден**." if c2["p"] >= 0.10 - 1e-12 else "."))
     return f"**Итог.** {txt} **Пометка: {PEEK}.** {LD.POWER_NOTE[h]}."
 
 
-def md_h(h: int, u: dict, rows: dict, n: dict) -> list:
+def md_h(h: int, u: dict, rows: dict, n: dict, ver: bool = False) -> list:
     sers = ["B0", "F", *[k for k in u["series"] if k in LD.IDS[h] and k not in ("B0", "G")]]
     sn = pd.concat([R10.snaps_table(u)]) if u["snaps"] else pd.DataFrame()
-    out = [f"## h = {h}", "", verdict(h, u, rows), "", f"Кадр: {u['n_rows']} строк, даты и t⁺ ≤ 2021-12-31, вход другого горизонта у {u['n_in']} строк. Пар dev в реестре: {len(LD.registered(h))} (Г-пара — без числа).", "",
+    out = [f"## h = {h}", "", verdict(h, u, rows, ver), "", f"Кадр: {u['n_rows']} строк, даты и t⁺ ≤ 2021-12-31, вход другого горизонта у {u['n_in']} строк. Пар dev в реестре: {len(LD.registered(h))} (Г-пара — без числа).", "",
            f"### {h}.1 База B0 = {BASE[h]}; М17 и D1 dev рядов цикла", R9.md(pd.DataFrame([{"ряд": k, "М17": v["m17"], "D1": v["d1"]} for k, v in u["scores"].items()]), 4), ""]
     if rows:
         out += [f"### {h}.2 R1 (а)–(е), p = 0,10 (DM по STAT_CARD): adv — преимущество к базе; (а) ≥ 0,5 %, (б) ≥ 3 лет и худший год ≤ 5 %, (в) ≥ 10 бумаг, (г) p DM < 0,10, (д) М17 ≤ базы, (е) по точке лучше контролей; "
@@ -114,7 +115,8 @@ def md_h(h: int, u: dict, rows: dict, n: dict) -> list:
     return out
 
 
-def outputs(out_dir=IO.OUT, path=reestr.REESTR) -> dict:
+def outputs(out_dir=IO.OUT, path=reestr.REESTR, ver: bool = False) -> dict:
+    """Файлы dev; `ver` — только `C12_DEV_V2.md` (исправление по VERIFY_C12: формулировка о контроле к1 и раздел в конце; числа и таблицы те же, CSV не дублируются)."""
     us = {h: IO.load(h, out_dir) for h in LD.HS}
     res = {h: rows_again(us[h]) for h in LD.HS}
     n = n_cycle(path)
@@ -125,9 +127,12 @@ def outputs(out_dir=IO.OUT, path=reestr.REESTR) -> dict:
             f"{n['всего']} (из них 3 Г-пары — диагностика, посчитана до регистрации), N Холма = {n['N']} (без B0, с Г-парами, (114)), N программы на момент регистрации = {n['программа']} (по положению в реестре); "
             f"code_sha {n['code_sha']}, params_sha {n['params_sha']} (из записи регистрации). Выбор и счёт на одном dev, честной половины нет (окно 2022–2025 просмотрено); все числа SBER — потолок. "
             f"Точные / простые: " + "; ".join(f"h{h}: {us[h]['exact']} / {us[h]['simple']}" for h in LD.HS) + f". HGT к HG по Холму (m = {n['N']}): p_holm = {hp:.3f}" + (" (не значимо)" if hp >= 0.05 else "")
-            + ". FIX не выпускается: выпуск — интегратор после независимой проверки.", "", DEVIATIONS, ""]
+            + (". Версия V2 — исправление по `VERIFY_C12` (Ж-324 п. 4, (131)); записанный `C12_DEV.md` оставлен как есть. Выпуск R11 — интегратор." if ver else ". FIX не выпускается: выпуск — интегратор после независимой проверки."), "", DEVIATIONS, ""]
     for h in LD.HS:
-        body += md_h(h, us[h], res[h], n)
+        body += md_h(h, us[h], res[h], n, ver)
+    if ver:
+        body += V2.dev_section(us[1], hp, n["N"])
+        return {"C12_DEV_V2.md": "\n".join(body) + "\n"}
     cat = lambda f: pd.concat([f(h) for h in LD.HS])  # noqa: E731
     r1 = pd.concat([R10.r1_table(us[1], res[1], n["N"])])
     return {"C12_DEV.md": "\n".join(body) + "\n", "C12_R1.csv": r1.to_csv(index=False), "C12_SIMP.csv": cat(lambda h: simp_table(us[h])).to_csv(index=False), "C12_MECH.csv": cat(lambda h: mech_table(us[h])).to_csv(index=False),
@@ -138,7 +143,7 @@ def outputs(out_dir=IO.OUT, path=reestr.REESTR) -> dict:
 def main(argv: list) -> None:
     flags = [a for a in argv if a.startswith("-")]
     rest = [a for a in argv if not a.startswith("-")]
-    if len(flags) != 1 or flags[0] not in ("--write", "--check") or len(rest) > 1 or (rest and rest[0] not in ("dev", "full")):
+    if len(flags) != 1 or flags[0] not in ("--write", "--check") or len(rest) > 1 or (rest and rest[0] not in ("dev", "full", "v2")):
         raise SystemExit(__doc__)
     part, chk = (rest[0] if rest else None), flags[0] == "--check"
     out = {}
@@ -147,6 +152,10 @@ def main(argv: list) -> None:
     if part in (None, "full"):
         from models_v2.gl3v.t4c12 import repf12
         out.update(repf12.outputs(chk))
+    if part in (None, "v2"):  # Р8-R11: версия V2 (исправление по VERIFY_C12) — новые файлы `C12_DEV_V2.md`, `C12_FULL_V2*`
+        from models_v2.gl3v.t4c12 import repf12
+        out.update(outputs(ver=True))
+        out.update(repf12.outputs(chk, ver=True))
     bad = R9.sync(out, chk, DOC)
     if bad:
         raise SystemExit(f"расхождение с файлами: {bad}")

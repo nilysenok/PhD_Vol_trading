@@ -34,7 +34,7 @@ def render_all(src: Src) -> dict[str, str]:
     for num, fn in SLIDES:
         s = fn(src)
         text = s.render()
-        bad = claims.check_text(text) + claims.check_ceiling(text)
+        bad = claims.check_text(text) + claims.check_window(text) + claims.check_ceiling(text)
         if bad:
             raise BuildError(f"слайд {num}: " + "; ".join(bad))
         out[f"SLAJD_{num}.md"] = text

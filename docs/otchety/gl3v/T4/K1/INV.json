@@ -1,0 +1,97 @@
+{
+ "svod_rows": 247,
+ "usable": 244,
+ "usable_dev_record": 172,
+ "usable_2015_2016": 46,
+ "usable_2017_2021": 126,
+ "usable_2022_2025": 70,
+ "events_dev_gap": 171,
+ "raw_missing": [
+  {
+   "ticker": "VTBR",
+   "record_date": "2021-07-15",
+   "dps_rub": 0.001382,
+   "src": "2026-10-27_dividendy_2017_2021.csv"
+  }
+ ],
+ "quality": [
+  {
+   "period": "2022+",
+   "n": 72,
+   "pervichnoe": 15,
+   "vtoroy": 57,
+   "tip_net": 0,
+   "ann_two": 67,
+   "ann_equal": 59
+  },
+  {
+   "period": "dev",
+   "n": 172,
+   "pervichnoe": 89,
+   "vtoroy": 42,
+   "tip_net": 0,
+   "ann_two": 147,
+   "ann_equal": 97
+  }
+ ],
+ "tip_istochnika": {
+  "2022+": {
+   "vtoroy": 57,
+   "pervichnoe": 15
+  },
+  "dev": {
+   "pervichnoe": 89,
+   "vtoroy": 42,
+   "": 25,
+   "vtoroy_nezavisimyy": 11,
+   "pervichnoe_emitent": 3,
+   "pervichnoe_net_vtoroy_nezavisimyy": 1,
+   "vtoroy_nezavisimyy_plus_emitent": 1
+  }
+ },
+ "verified": {
+  "2022+": {
+   "yes": 58,
+   "rashozhdenie": 9,
+   "net_istochnika": 5
+  },
+  "dev": {
+   "yes": 95,
+   "rashozhdenie": 51,
+   "net_istochnika": 26
+  }
+ },
+ "src2_klass": {
+  "2022+": {
+   "неагрегатор": 57,
+   "первичный": 15
+  },
+  "dev": {
+   "первичный": 94,
+   "неагрегатор": 71,
+   "только агрегаторы": 7
+  }
+ },
+ "lag_sessions": {
+  "min": 5,
+  "p10": 30.0,
+  "median": 37.0,
+  "lt5": 0,
+  "lt22": 2
+ },
+ "price_check": {
+  "n": 171,
+  "ratio_median": 0.8259464430154081,
+  "ratio_q10": 0.48707201168581,
+  "ratio_q90": 0.9744633911620448,
+  "best_shift_counts": {
+   "-1": 4,
+   "0": 157,
+   "1": 10
+  },
+  "ratio_lt_03": 9,
+  "ratio_gt_2": 6
+ },
+ "unmatched_n": 64,
+ "events_csv_div": 127
+}

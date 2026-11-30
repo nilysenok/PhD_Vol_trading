@@ -1,0 +1,45 @@
+{
+ "alpha": 0.1,
+ "card_sha": "81f67799f6f93fa2ecc996f5be5d3a9bb2667d3fca25566c83f3aedc8cc02dc7",
+ "code_sha": "c3a8db821c58a9bf649e601ff2213cb2c0fc64bdf0e9dbfbe20bb9ed06be96e3",
+ "hypotheses": {
+  "H-K3.1": {
+   "text": "М17 MON < М17 F3",
+   "window": "окно 2022–2025 (t⁺ ≥ 2022-01-01, ключ C9 full, 18 391 строк); DM STAT_CARD h = 22, односторонний «ряд лучше», α = 0,10; Холм внутри K3 m = 2; предрегистрированная исследовательская проверка, окно просмотрено для других моделей, на выпуск и базу не влияет"
+  },
+  "H-K3.2": {
+   "text": "М17 HS22′ < М17 HS22",
+   "window": "окно 2022–2025 (t⁺ ≥ 2022-01-01, ключ C9 full, 18 391 строк); DM STAT_CARD h = 22, односторонний «ряд лучше», α = 0,10; Холм внутри K3 m = 2; предрегистрированная исследовательская проверка, окно просмотрено для других моделей, на выпуск и базу не влияет"
+  }
+ },
+ "inputs_sha": {
+  "T3c11.M22.h22.s42.parquet": "910551b4c8f3d5f43503df6d08e95d8f56d22398d890ec7a76945f0478fd1caa",
+  "T3c11.M22.h22.s43.parquet": "cb0ddf3563c09e1c6dd1b41c4b0390f02b0433ad7b027279d8c1c7854206293c",
+  "T3c11.M22.h22.s44.parquet": "355c35bf951210ab780a288ef869257cfb10903c822bbe4a9cba20617a96b295",
+  "T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
+  "T4C8H22.F.full_h22.parquet": "825b3fcb112302eab116e05139f6f0720d55da6b057e93a5e4dd7ec877a1243f",
+  "T4C9H22.F.full_h22.parquet": "02d5d0d6d0682428a5480d9d375f16e8bfb3d0089cd5098de7474eba81b35864",
+  "fit.py": "41d9715571838478afc80056d5dc467a48f02c7cc52f290ab4a92620e3c3a0b5",
+  "k3_cmp.txt": "92a9956decad6857e811902984ef8188ae252dff40ea48657993d4f23d6427d8",
+  "k3_common.py": "c75b0b062cb7c4c22ebc27fdefda928881e06624ad3c9954687efb8cec3cd84f"
+ },
+ "m_family": 2,
+ "n_own": 3,
+ "n_program": 39678,
+ "rows": {
+  "T4K3.HS22p.full": {
+   "params_sha": "fb7d123ae14d47dbd2b1d12b91bef679adfa8648649aab18a0a240327d9228ac",
+   "scope": "full"
+  },
+  "T4K3.MON.full": {
+   "params_sha": "b80c4809285d0af89994026bbef7c8ae222b92459f8e37e59353c50747602fca",
+   "scope": "full"
+  },
+  "T4K3H22.G": {
+   "params_sha": "ff3970509247ae1a48c106d701de41f0c31ab3f1fb63f2450717225f16778055",
+   "scope": "dev"
+  }
+ },
+ "sign": "MON и HS22′ — строки исследовательского сравнения (Ж-324 п. 3). На роль выпуска не претендуют, пока не пройдут предрегистрированное правило; решения по full не принимаются (70), база не заменяется (Ж-324 п. 2).",
+ "time": "2026-12-01T02:37:23"
+}

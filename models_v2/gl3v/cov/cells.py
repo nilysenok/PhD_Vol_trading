@@ -112,4 +112,5 @@ def counters(cells: list, root=src.ROOT) -> dict:
     return {"достигнуто": (sum(c.achieved for c in cells), len(cells)), "принято": (sum(r["статус"].startswith("горизонт окончательно принят") for r in rows), len(cells)),
             "оформлено": (sum(r["статус"].startswith("горизонт завершён") for r in rows), len(rows)),  # GJR, LSTM, GRU по (69) — иной статус, в счётчик не входят (решение дирижёра)
             "основных подтверждено": (sum(is_c(r["status"]) for r in main), len(main)), "основных частично": (sum(r["status"] == fin.PARTIAL for r in main), len(main)),
+            "основных подтверждено 2022–2025": (fin.oos_confirmed(main), len(main)),  # на full и на окне 2022–2025 (Ж-324 п. 8)
             "гипотез подтверждено": (sum(is_c(r["Вывод"]) for r in hyp), len(hyp)), "гипотез частично": (sum(r["Вывод"].startswith(fin.PARTIAL) for r in hyp), len(hyp))}

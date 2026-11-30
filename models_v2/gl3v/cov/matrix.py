@@ -76,7 +76,7 @@ def _goal(key: str, cells: list) -> tuple:
         add = "; RMSE и MAE — `TAB_ITOG_3.8` (VERIFY_R4B п. 3)" if key == "3.9" else ""
         return f"да: 12 ячеек (TSELI_12.md){add}", f"самостоятельные модели: {k(own)}; гибрид: {k([c for c in cells if c.model == 'Гибрид'])}"
     if key == "3.8":
-        return "статистика, а не цель: STAT/FINAL_ZH1.csv", f"основные сравнения подтверждены: {sum(c.confirmed for c in cells if c.model != 'Гибрид')} из 9"
+        return "статистика, а не цель: STAT/FINAL_ZH1.csv", f"основные сравнения подтверждены на full: {sum(c.confirmed for c in cells if c.model != 'Гибрид')} из 9 (окно 2022–2025 — в тексте каждой ячейки и в счётчике 4)"
     return "не применимо (цели не заданы)", "не применимо"
 
 

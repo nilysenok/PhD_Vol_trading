@@ -39,9 +39,8 @@ def slide4(src: Src) -> Slide:
     row = {h: final_row(src, H1_OFF, h) for h in (1, 5, 22)}
     ver = {h: vshort(src, row[h], h) for h in row}
     for h in row:
-        S.final(f"Вывод H1, h{h}", H1_OFF, h, "Вывод", lambda s: s.split(";")[0].split(":")[0], hybrid=True)
-    overall = S.get("Вывод H1 по трём горизонтам", FINAL, "Вывод", lambda s: s.split(" (по")[0], tag="H1, все три горизонта",
-                    starts={"Гипотеза": "H1 (официальная формулировка): все три"}, window="full")
+        S.vfinal(f"Вывод H1, h{h}", H1_OFF, h)
+    overall = S.overall()
     official = [q for rel, q in S.orig if rel.endswith(".md")][0]
     S.prop += [
         f"H1 сохраняется в официальной формулировке первоначальной презентации: «{official}». Эталон — исправленный HAR-J.",

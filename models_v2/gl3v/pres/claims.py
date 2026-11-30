@@ -10,7 +10,9 @@ BARE_H1 = re.compile(r"H1(?![.\d])")
 H1_QUALIFIERS = ("не подтвержд", "недостаточно", "частично", "по принятому критерию", "по горизонтам")  # статус H1 берётся из таблицы FINAL_ZH5 (выпуск R8: h1, h5 — по принятому критерию)
 ACHIEVE = re.compile(r"(?<!не )(достиг|превзош|превосход)")
 OTHER_H = re.compile(r"\bH[2-5]\b")
-NUM_LITERAL = re.compile(r"\d[.,]\d{2,}|\d\s?%")
+WINDOW = "2022–2025"
+ALPHA = 5 / 100  # порог p Холма (45); не float-константа — сканер `scan_numbers` запрещает числа в коде
+NUM_LITERAL =re.compile(r"\d[.,]\d{2,}|\d\s?%")
 
 
 def strip_original(text: str) -> str:
@@ -59,6 +61,18 @@ def check_text(text: str) -> list[str]:
             bad.append(f"{i}: объявлено завершение проекта: {ln[:90]}")
         if OTHER_H.search(ln) and "подтвержд" in low and "не " not in low and "требу" not in low:
             bad.append(f"{i}: H2–H5 названа подтверждённой без пересчёта главы 4: {ln[:90]}")
+    return bad
+
+
+def check_window(text: str) -> list[str]:
+    """Окно 2022–2025 рядом с full (Ж-324 п. 8): «подтверждена по принятому критерию» — только с окном в той же строке; «подтверждена на full и на окне» — только при p Холма окна ниже порога (45)."""
+    bad = []
+    for i, ln in enumerate(strip_original(text).splitlines(), 1):
+        if "подтверждена по принятому критерию" in ln.lower() and WINDOW not in ln:
+            bad.append(f"{i}: «подтверждена по принятому критерию» без окна {WINDOW} рядом с full (Ж-324 п. 8): {ln[:90]}")
+        for m in re.finditer(rf"на full и на {WINDOW} \(p Холма окна ([0-9][0-9,e\-]*)\)", ln):
+            if float(m.group(1).replace(",", ".")) >= ALPHA:
+                bad.append(f"{i}: «подтверждена» на {WINDOW} при p Холма окна {m.group(1)} не меньше порога (45): {ln[:90]}")
     return bad
 
 

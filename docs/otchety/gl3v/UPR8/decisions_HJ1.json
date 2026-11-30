@@ -1,0 +1,79 @@
+{
+ "base": {
+  "h": 1,
+  "het": "pool",
+  "jt": "lnJ",
+  "jump": true,
+  "k": 2,
+  "ng": 0,
+  "rv": "d_wm",
+  "sig": true
+ },
+ "base_cx": {
+  "features": 3,
+  "kl": "KL0",
+  "params": 5,
+  "wall_sec": 0.19730608300000008
+ },
+ "base_vs_other": {
+  "exact": {
+   "cond_a": true,
+   "cond_b": true,
+   "crisis": {
+    "2020-02…04": -1.764949733106469,
+    "2022-02…03": null
+   },
+   "loss_pct": 0.3987490700207097,
+   "m17_cand": 0.28474153679928643,
+   "m17_ref": 0.2836106420018244,
+   "n_rows": 21454,
+   "passed": true,
+   "stab": {
+    "n_tickers": 17,
+    "n_years": 5,
+    "tickers": {
+     "AFLT": -0.4875439155438088,
+     "ALRS": -0.035257776144026476,
+     "HYDR": -0.7625730897288352,
+     "IRAO": -0.5744894735694728,
+     "LKOH": 2.423255078724207,
+     "LSRG": 0.49953164716081133,
+     "MGNT": -0.2479119118113049,
+     "MOEX": 0.7517584564807889,
+     "MTLR": 3.9110549172411746,
+     "MTSS": 0.600800788574718,
+     "NVTK": -1.9489868271694744,
+     "OGKB": 0.028272060919110054,
+     "PHOR": -3.185335763829622,
+     "RTKM": 0.7945566030269191,
+     "SBER": 1.3567106192133416,
+     "TATN": -1.445185380243763,
+     "VTBR": 1.8151237038463774
+    },
+    "tickers_ok": 13,
+    "years": {
+     "2017": 0.823729763964498,
+     "2018": 1.3475797346475193,
+     "2019": -1.048185202149321,
+     "2020": 0.31066877821792627,
+     "2021": 0.43839043958007196
+    },
+    "years_ok": 4
+   },
+   "upper90_pct": 0.8319423424852945
+  }
+ },
+ "card_sha": "e88b235bbaf72cabdbfea445dc3f6988d295b8a77cf30db1c569b3e2757b61ea",
+ "cell": "HJ1",
+ "code_sha": "7f75e1105ac7a7aac16d5451cdc07cae493333dceb95269b644cf252b3c8bf44",
+ "full": null,
+ "h": 1,
+ "ref_files": [
+  "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h1.parquet",
+  "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h1.parquet",
+  "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet",
+  "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v/data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet"
+ ],
+ "steps": [],
+ "winner": null
+}

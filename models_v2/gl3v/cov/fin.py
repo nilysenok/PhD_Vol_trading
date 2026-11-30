@@ -11,7 +11,8 @@ import re
 from . import src
 
 DM_FILE = f"{src.OT}/STAT/FINAL_ZH1.csv"  # девять основных DM (Ж1), Холм m = 9
-HYP_FILE = f"{src.OT}/STAT/FINAL_ZH5.csv"  # проверка всех гипотез (Ж5)
+OOS_FILE = f"{src.OT}/STAT/R11_ZNACH.csv"  # окно 2022–2025 рядом с full
+HYP_FILE =f"{src.OT}/STAT/FINAL_ZH5.csv"  # проверка всех гипотез (Ж5)
 OTL_FILE = f"{src.OT}/PROTOKOL_OTLOZH.md"
 V4B_FILE = f"{src.OT}/VERIFY_R4B.md"
 CONFIRMED = "подтверждена по принятому критерию"
@@ -42,9 +43,16 @@ def hybrid_verified(root, h: int) -> bool:
 
 def dm_main(root) -> list:
     """Девять основных сравнений (family main, window full) из FINAL_ZH1.csv; не девять — отказ."""
-    rs = [r for r in src.rows(root, DM_FILE) if r["family"] == "main" and r["window"] == "full"]
+    rs = [dict(r) for r in src.rows(root, DM_FILE) if r["family"] == "main" and r["window"] == "full"]
     if len(rs) != 9:
         raise SystemExit(f"ОТКАЗ: {DM_FILE}: основных сравнений full {len(rs)}, нужно 9")
+    if (root / OOS_FILE).is_file():  # окно 2022–2025 рядом с full (Ж-324 п. 8): статус и p Холма окна — из R11_ZNACH.csv, те же девять сравнений
+        oos = {(r["h"], r["Гипотеза"]): r for r in src.rows(root, OOS_FILE) if r["Окно"] == "full" and r["Семейство"].startswith("точная")}
+        for r in rs:
+            o = oos.get((r["h"], r["hyp"]))
+            if o is None:
+                raise SystemExit(f"ОТКАЗ: {OOS_FILE}: нет окна 2022–2025 для {r['hyp']} h={r['h']}")
+            r["status_oos"], r["p_holm_oos"] = o["Статус, 2022–2025"], o["p Холма, 2022–2025"].replace(",", ".")  # в R11 десятичная запятая
     return rs
 
 
@@ -56,7 +64,13 @@ def dm_text(rs: list, model: str, h: int) -> tuple:
     r = sel[0]
     p = lambda x: f"{float(x):.3f}".replace(".", ",")
     ref = f" (резерв; справочно p Холма {p(r['p_holm'])})" if r["reserve"] == "да" else f" (p Холма {p(r['p_holm'])}; p бутстрапа {p(r['p_boot'])})"
-    return f"гибрид против {model}: {r['status']}{ref}", int(r["status"] == CONFIRMED)
+    win = f"; окно 2022–2025: {r['status_oos']} (p Холма окна {p(r['p_holm_oos'])})" if "status_oos" in r else ""
+    return f"гибрид против {model}: {r['status']}{ref}{win}", int(r["status"] == CONFIRMED)
+
+
+def oos_confirmed(rs: list) -> int:
+    """Основные сравнения, подтверждённые на full И на окне 2022–2025 (Ж-324 п. 8): статус окна — тем же критерием (45)."""
+    return sum(r["status"] == CONFIRMED and r.get("status_oos", "").startswith(CONFIRMED) for r in rs)
 
 
 def hypotheses(root) -> list:

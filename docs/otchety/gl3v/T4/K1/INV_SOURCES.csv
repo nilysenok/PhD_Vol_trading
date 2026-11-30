@@ -1,0 +1,245 @@
+ticker,record_date,dps,period,tip_istochnika,verified,src2_klass,source2_url
+AFLT,2017-07-14,17.48,dev,vtoroy,yes,неагрегатор,https://www.kommersant.ru/doc/3307316
+AFLT,2018-07-06,12.81,dev,vtoroy,rashozhdenie,неагрегатор,https://www.vedomosti.ru/business/news/2018/05/29/771144-aeroflot-mozhet
+AFLT,2019-07-05,2.69,dev,vtoroy,yes,неагрегатор,https://1prime.ru/business/20190531/830029065.html
+AFLT,2025-07-18,5.27,2022+,vtoroy,yes,неагрегатор,https://finance.mail.ru/article/sd-aeroflota-rekomendoval-dividendy-za-2024-god-v-razmere-5-27-na-akciyu-66366614/
+ALRS,2015-07-15,1.47,dev,,net_istochnika,неагрегатор,
+ALRS,2016-07-19,2.09,dev,,net_istochnika,неагрегатор,
+ALRS,2017-07-20,8.93,dev,vtoroy,yes,неагрегатор,https://interfax.com/newsroom/top-stories/28352/
+ALRS,2018-07-14,5.24,dev,vtoroy,yes,неагрегатор,https://interfax.com/newsroom/top-stories/23963/
+ALRS,2018-10-15,5.93,dev,,net_istochnika,неагрегатор,
+ALRS,2019-07-15,4.11,dev,,net_istochnika,неагрегатор,
+ALRS,2019-10-14,3.84,dev,,net_istochnika,неагрегатор,
+ALRS,2020-07-13,2.63,dev,pervichnoe,yes,первичный,https://www.alrosa.ru/press-center/news/2020/nabsovet-alrosa-rekomendoval-dividendy-v-100-svobodnogo-denezhnogo-potoka-za-2-e-polugodie-2019-g/ ; https://www.alrosa.ru/press-center/news/2020/alrosa-po-itogam-2019-g-vyplatit-dividendy-v-2-63-rub-na-aktsiyu/ ; https://www.alrosa.ru/investors/shareholders/dividends/ ; https://smart-lab.ru/q/ALRS/dividend/
+ALRS,2021-07-04,9.54,dev,pervichnoe,rashozhdenie,первичный,https://smart-lab.ru/blog/disclosure/693138.php ; https://www.alrosa.ru/investors/shareholders/dividends/ ; https://smart-lab.ru/q/ALRS/dividend/
+ALRS,2021-10-19,8.79,dev,vtoroy,rashozhdenie,неагрегатор,https://1prime.ru/20210830/834554468.html
+ALRS,2023-10-18,3.77,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/08/29/alrosa-rekomendovala-dividendy-za-1-pol-v-377-rub-na-akts-a53239
+ALRS,2024-05-31,2.02,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2024/04/16/alrosa-rekomenduet-finalnye-dividendy-za-23g-v-202-rubakts-a128012 | https://alrosa.ru/investors/dividends/
+ALRS,2024-10-19,2.49,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/978337 | https://alrosa.ru/investors/dividends/
+GAZP,2022-10-11,51.03,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/859951 | https://www.dp.ru/a/2022/08/30/Sovet_direktorov_Gazprom
+HYDR,2015-07-07,0.0156,dev,,net_istochnika,неагрегатор,
+HYDR,2016-07-08,0.0389,dev,,net_istochnika,неагрегатор,
+HYDR,2017-07-10,0.0466,dev,,net_istochnika,неагрегатор,
+HYDR,2018-07-07,0.0263,dev,vtoroy,rashozhdenie,только агрегаторы,https://investmint.ru/hydr/ | https://investfuture.ru/articles/rusgidro-opredelilas-s-razmerom-dividendov-za-2017-god | https://smart-lab.ru/q/HYDR/dividend/ | https://investfuture.ru/dividends/hydr
+HYDR,2019-07-09,0.0367,dev,,net_istochnika,неагрегатор,
+HYDR,2020-10-10,0.0357,dev,vtoroy,rashozhdenie,только агрегаторы,https://investmint.ru/hydr/ | https://investfuture.ru/articles/sovet-direktorov-rus-gidro-obsudit-segodnya-dividendy-za-2019-god-na-chto-rasschityvat
+HYDR,2021-07-10,0.053,dev,vtoroy,yes,неагрегатор,https://1prime.ru/20210528/833782756.html
+HYDR,2023-07-11,0.0503,2022+,vtoroy,yes,неагрегатор,https://www.rbc.ru/quote/amp/news/6479f2669a794701c141253d
+IRAO,2015-06-09,0.0010397,dev,,net_istochnika,неагрегатор,
+IRAO,2016-06-21,0.0178,dev,pervichnoe_net_vtoroy_nezavisimyy,yes,первичный,https://www.vedomosti.ru/business/articles/2016/04/08/636898-inter-rao-mozhet-viplatit-rekordnie-dividendi
+IRAO,2017-06-20,0.1468,dev,,net_istochnika,неагрегатор,https://www.vedomosti.ru/business/articles/2017/03/02/679580-inter-rao-peresvete
+IRAO,2018-06-01,0.1304,dev,vtoroy,yes,только агрегаторы,https://investfuture.ru/articles/inter-rao-opredelilas-s-razmerom-dividendov-za-2017-god ; https://smart-lab.ru/q/IRAO/dividend/
+IRAO,2019-05-31,0.1716,dev,,net_istochnika,неагрегатор,https://www.kommersant.ru/doc/3952980
+IRAO,2020-06-01,0.1962,dev,,net_istochnika,неагрегатор,
+IRAO,2021-06-07,0.1807,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/6051ad509a79475e1f3d174c
+IRAO,2022-06-10,0.2366,2022+,vtoroy,net_istochnika,неагрегатор,https://www.interfax.ru/business/843872
+IRAO,2023-05-30,0.2837,2022+,vtoroy,net_istochnika,неагрегатор,https://www.interfax.ru/business/902551
+IRAO,2024-06-03,0.326,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/951457
+IRAO,2025-06-09,0.3538,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/1015306
+LKOH,2015-07-14,94.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=54242 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2015-12-24,65.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=54634 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2016-07-12,112.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=54840 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2016-12-23,75.0,dev,pervichnoe,rashozhdenie,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=66697 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2017-07-10,120.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=108318 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2017-12-22,85.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=166473 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2018-07-11,130.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=216086 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2018-12-21,95.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=294323 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2019-07-09,155.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-rekomendoval ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2019-12-20,192.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=395559 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2020-07-10,350.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=463674 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2020-12-18,46.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=500542 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2021-07-05,213.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-prinial-resheniia_1 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2021-12-21,340.0,dev,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease?rid=562918 ; https://lukoil.ru/FileSystem/9/729054.xlsx
+LKOH,2022-12-21,537.0,2022+,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-sozval-vneocherednoe_4
+LKOH,2022-12-21,256.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/870718 | https://1prime.ru/finance/20221102/838684667.html
+LKOH,2023-06-05,438.0,2022+,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-prinial-resheniia_7
+LKOH,2023-12-17,447.0,2022+,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-sozval-vneocherednoe_5
+LKOH,2024-05-07,498.0,2022+,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-prinial-resheniia_8
+LKOH,2024-12-17,514.0,2022+,pervichnoe,yes,первичный,https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/sovet-direktorov-pao-lukoil-sozval-vneocherednoe_6
+LKOH,2025-06-03,541.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/1016420
+LKOH,2026-01-12,397.0,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2025/11/21/update-1-sd-lukoyla-rekomendoval-dividendy-za-9-mes-v-razmere-397-rakts-a180677
+LSRG,2015-04-18,78.0,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.vedomosti.ru/realty/news/2015/03/05/lsr-rekomenduet-za-2014-god-dividendi-v-78-rublei-na-aktsiyu
+LSRG,2016-04-18,78.0,dev,,net_istochnika,неагрегатор,https://www.dp.ru/a/2016/03/14/Pora_delit_pribil
+LSRG,2017-06-20,78.0,dev,,net_istochnika,неагрегатор,
+LSRG,2018-07-10,78.0,dev,vtoroy,yes,только агрегаторы,https://investfuture.ru/articles/lsr-chetvertiy-god-podryad-zaplatit-78-rub-na-aktsiyu ; https://smart-lab.ru/q/LSRG/dividend/
+LSRG,2019-07-10,78.0,dev,,net_istochnika,неагрегатор,https://www.kommersant.ru/doc/4017239
+LSRG,2020-05-12,30.0,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.rbc.ru/business/26/03/2020/5e7cd2709a79471b13fa5e2a
+LSRG,2020-10-12,20.0,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/5f4915de9a79470dd9ee258f
+LSRG,2021-05-11,39.0,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/605df1fb9a7947bb56387908
+LSRG,2023-07-07,78.0,2022+,vtoroy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/646721239a79470637a0c272
+LSRG,2024-05-02,100.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/950653
+LSRG,2025-04-29,78.0,2022+,vtoroy,net_istochnika,неагрегатор,https://www.interfax.ru/business/1021637
+MGNT,2015-06-19,132.57,dev,pervichnoe,yes,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2015-10-09,88.4,dev,pervichnoe,yes,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2016-01-08,179.77,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2016-06-17,42.3,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2016-09-23,84.6,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2016-12-23,126.12,dev,pervichnoe,yes,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2017-06-23,67.41,dev,pervichnoe,yes,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2017-09-15,115.51,dev,pervichnoe,yes,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2018-07-06,135.5,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2018-12-21,137.38,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2019-06-14,166.78,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2020-01-10,147.19,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2020-06-19,157.0,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2021-01-08,245.31,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2021-06-25,245.31,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2021-12-31,294.37,dev,pervichnoe,rashozhdenie,первичный,https://www.magnit.com/en/shareholders-and-investors/dividends/
+MGNT,2024-01-11,412.13,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/11/24/sd-magnita-rekomendoval-vyplatit-dividendy-v-razmere-41213-rub-na-aktsiyu-a114223
+MGNT,2024-07-15,412.13,2022+,vtoroy,yes,неагрегатор,https://www.retail.ru/news/sovet-direktorov-magnita-rekomendoval-vyplatit-dividendy-v-razmere-42-001-mlrd-r-31-maya-2024-241350/
+MOEX,2015-05-12,3.87,dev,pervichnoe,rashozhdenie,первичный,https://www.moex.com/n8873 ; https://investmint.ru/moex/divs/
+MOEX,2016-05-16,7.11,dev,pervichnoe,rashozhdenie,первичный,https://www.moex.com/n12311
+MOEX,2017-05-16,7.68,dev,pervichnoe,yes,первичный,https://www.moex.com/n15263
+MOEX,2017-09-29,2.49,dev,pervichnoe,yes,первичный,https://www.moex.com/n16794
+MOEX,2018-05-15,5.47,dev,pervichnoe,yes,первичный,https://www.moex.com/n18767
+MOEX,2019-05-14,7.7,dev,pervichnoe,rashozhdenie,первичный,https://www.moex.com/n22822
+MOEX,2020-05-15,7.93,dev,pervichnoe,rashozhdenie,первичный,https://www.moex.com/n27209
+MOEX,2021-05-14,9.45,dev,pervichnoe,rashozhdenie,первичный,https://www.moex.com/n32916
+MOEX,2023-06-16,4.84,2022+,pervichnoe,rashozhdenie,первичный,https://www.vedomosti.ru/finance/articles/2023/03/10/966033-investorov-razocharoval-razmer-dividendov | https://www.moex.com/n56516
+MOEX,2024-06-14,17.35,2022+,pervichnoe,yes,первичный,https://www.moex.com/n68147 | https://www.moex.com/n69868
+MOEX,2025-07-10,26.11,2022+,pervichnoe,yes,первичный,https://www.moex.com/n89164
+MTSS,2015-07-07,19.56,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/91208/2015-04-16/mts-vyplatit-po-itogam-2014-goda-dividendy-v-533-mlrd-rubley
+MTSS,2015-10-14,5.61,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/96825/2015-07-31/sovet-direktorov-mts-rekomendoval-razmer-dividendov
+MTSS,2016-07-05,14.01,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/100448/2016-04-12/mts-obnovila-dividendy
+MTSS,2016-10-14,11.99,dev,pervichnoe,yes,первичный,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/103093/2016-08-01/mts-obyavil-rekomendacii-soveta-direktorov-po-razmeru-promezhutochnyh-dividendov | https://www.prnewswire.co.uk/news-releases/mts-announces-the-results-of-the-extraordinary-general-meeting-of-shareholders-595623651.html
+MTSS,2017-07-10,15.6,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.vedomosti.ru/technology/articles/2017/04/12/685381-mts-viplatu-dividendov | https://smart-lab.ru/q/MTSS/dividend/
+MTSS,2017-10-13,10.4,dev,pervichnoe,yes,первичный,https://www.sec.gov/Archives/edgar/data/1115837/000110465917047934/a17-18135_46k.htm
+MTSS,2018-07-09,23.4,dev,vtoroy,rashozhdenie,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/112651/2018-04-11/mts-obyavila-rekomendacii-soveta-direktorov-po-razmeru-dividendov-za-2017-god
+MTSS,2018-10-09,2.6,dev,vtoroy,yes,только агрегаторы,https://investmint.ru/mtss/divs/ | https://investfuture.ru/articles/sovet-direktorov-mts-dal-rekomendatsiyu-po-dividendam-za-i-polugodie
+MTSS,2019-07-09,19.98,dev,vtoroy,rashozhdenie,неагрегатор,https://investmint.ru/mtss/divs/ | https://1prime.ru/20190410/829883180.html
+MTSS,2019-10-14,8.68,dev,pervichnoe,yes,первичный,https://www.sec.gov/Archives/edgar/data/1115837/000110465919042450/a19-16319_16k.htm
+MTSS,2020-01-10,13.25,dev,pervichnoe,rashozhdenie,первичный,https://investmint.ru/mtss/divs/ | https://www.sec.gov/Archives/edgar/data/1115837/000110465919066787/a19-23811_16k.htm
+MTSS,2020-07-09,20.57,dev,pervichnoe,yes,первичный,https://www.sec.gov/Archives/edgar/data/1115837/000110465920044991/a20-15519_16k.htm
+MTSS,2020-10-12,8.93,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://1prime.ru/20200731/831854161.html
+MTSS,2021-07-08,26.51,dev,vtoroy,yes,неагрегатор,https://investmint.ru/mtss/divs/ | https://www.comnews.ru/content/214149/2021-04-16/2021-w15/mts-obyavila-rekomendacii-soveta-direktorov-razmeru-dividendov-za-2020-god
+MTSS,2021-10-12,10.55,dev,pervichnoe,yes,первичный,https://www.sec.gov/Archives/edgar/data/1115837/000110465921098013/tm2123722d1_6k.htm
+MTSS,2022-07-12,33.85,2022+,vtoroy,yes,неагрегатор,https://investfunds.ru/news/83949/
+MTSS,2023-06-29,34.29,2022+,vtoroy,yes,неагрегатор,https://investfunds.ru/news/162898/
+MTSS,2024-07-16,35.0,2022+,pervichnoe,rashozhdenie,первичный,https://ir.mts.ru/news_and_events/corporate_releases/details/741898
+MTSS,2025-07-07,35.0,2022+,pervichnoe,yes,первичный,https://ir.mts.ru/news_and_events/corporate_releases/details/742264
+NVTK,2015-05-05,5.2,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=953
+NVTK,2015-10-06,6.6,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=983
+NVTK,2016-05-04,6.9,dev,pervichnoe,rashozhdenie,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=1158
+NVTK,2016-10-11,6.9,dev,pervichnoe,rashozhdenie,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=1288 ; https://www.novatek.ru/en/press/releases/index.php?id_4=1316
+NVTK,2017-05-02,7.0,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=1577
+NVTK,2017-10-10,6.95,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=1819 ; https://www.novatek.ru/en/press/releases/index.php?id_4=1887
+NVTK,2018-05-03,8.0,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=2271
+NVTK,2018-10-10,9.25,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=2614 ; https://www.novatek.ru/en/press/releases/index.php?id_4=2697
+NVTK,2019-05-06,16.81,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=3085
+NVTK,2019-10-10,14.23,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=3381 ; https://www.novatek.ru/en/press/releases/index.php?id_4=3462
+NVTK,2020-05-08,18.1,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=3818
+NVTK,2020-10-12,11.82,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=3905 ; https://www.novatek.ru/en/press/releases/index.php?id_4=4056
+NVTK,2021-05-07,23.74,dev,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=4331
+NVTK,2021-10-11,27.67,dev,pervichnoe,rashozhdenie,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=4626
+NVTK,2022-05-05,43.77,2022+,pervichnoe,yes,первичный,https://www.novatek.ru/en/investors/events/index.php?id_4=4926
+NVTK,2022-10-09,45.0,2022+,pervichnoe,yes,первичный,https://www.novatek.ru/en/press/releases/index.php?id_4=5151
+NVTK,2023-05-03,60.58,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/03/17/sd-novateka-rekomendoval-finalnye-dividendy-za-2022g-v-razmere-6058-rakts-a37261
+NVTK,2023-10-10,34.5,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/08/25/update-1-sd-novateka-rekomendoval-dividendy-za-1-pol-23g-v-razmere-345-rakts-a53041
+NVTK,2024-03-26,44.09,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2024/02/09/sd-novateka-rekomendoval-finalnye-dividendy-v-razmere-4409-rakts-za-23g-a121233
+NVTK,2024-10-11,35.5,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2024/08/28/sd-novateka-rekomendoval-dividendy-za-i-pol-24g-v-razmere-355-rubakts-a140479
+NVTK,2025-04-28,46.65,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2025/03/12/sd-novateka-rekomendoval-finalnye-dividendy-za-24g-v-razmere-4665-rakts-a157729
+NVTK,2025-10-06,35.5,2022+,vtoroy,yes,неагрегатор,https://finance.mail.ru/article/sd-novateka-rekomendoval-dividendy-za-pervoe-polugodie-67552052/
+OGKB,2015-06-25,0.0081415,dev,pervichnoe_emitent,rashozhdenie,первичный,https://www.ogk2.ru/aktsioneram-i-investoram/informatsiya-dlya-aktsionerov/materialy-k-obshchim-sobraniyam-aktsionerov-pao-ogk-2/godovye-sobraniya-aktsionerov/2015/
+OGKB,2016-06-20,0.0056738,dev,pervichnoe_emitent,yes,первичный,https://www.ogk2.ru/aktsioneram-i-investoram/informatsiya-dlya-aktsionerov/materialy-k-obshchim-sobraniyam-aktsionerov-pao-ogk-2/godovye-sobraniya-aktsionerov/2016/
+OGKB,2017-06-20,0.008253,dev,,net_istochnika,неагрегатор,
+OGKB,2018-07-10,0.0163,dev,vtoroy,yes,только агрегаторы,https://investfuture.ru/articles/ogk-2-mozhet-vyplatit-dividendy-za-2017-god-v-razmere-0-01632-rub-na-aktsiyu ; https://smart-lab.ru/q/OGKB/dividend/
+OGKB,2019-06-28,0.0368,dev,pervichnoe_emitent,rashozhdenie,первичный,https://www.ogk2.ru/aktsioneram-i-investoram/informatsiya-dlya-aktsionerov/materialy-k-obshchim-sobraniyam-aktsionerov-pao-ogk-2/godovye-sobraniya-aktsionerov/2019/
+OGKB,2020-07-10,0.0544,dev,,net_istochnika,неагрегатор,
+OGKB,2021-07-02,0.06,dev,vtoroy_nezavisimyy_plus_emitent,yes,первичный,https://1prime.ru/business/20210519/833704364.html
+OGKB,2022-07-11,0.0966,2022+,pervichnoe,net_istochnika,первичный,https://www.ogk2.ru/aktsioneram-i-investoram/informatsiya-dlya-aktsionerov/dividendy/
+OGKB,2023-07-10,0.0581,2022+,pervichnoe,net_istochnika,первичный,https://www.ogk2.ru/aktsioneram-i-investoram/informatsiya-dlya-aktsionerov/dividendy/
+OGKB,2025-11-05,0.0598,2022+,vtoroy,rashozhdenie,неагрегатор,https://ru.themoscowtimes.com/2025/05/23/ogk-2-mozhet-zaplatit-dividendy-za-24g-a164220
+PHOR,2015-01-11,20.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rekomendoval-aktsioneram-utverdit-promezhutochnye-dividendy-za-9-mesyatsev-/
+PHOR,2015-06-19,15.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-utverdil-finalnye-dividendy-za-2014-g-i-uvelichenie-obema-chistoy-pribyli-n/
+PHOR,2015-07-25,48.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-oao-fosagro-rassmotrel-otchetnost-po-msfo-za-pervyy-kvartal-i-rekomendoval-sobraniyu/
+PHOR,2015-10-17,57.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-oao-fosagro-rekomendoval-sobraniyu-aktsionerov-prinyat-reshenie-o-vyplate-dividendo/
+PHOR,2016-01-26,63.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rekomendoval-sobraniyu-aktsionerov-prinyat-reshenie-o-vyplate-dividendov-v-/
+PHOR,2016-06-11,57.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rekomendoval-godovomu-sobraniyu-aktsionerov-prinyat-reshenie-o-vyplate-fina/
+PHOR,2016-08-10,63.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rekomendoval-aktsioneram-prinyat-reshenie-o-vyplate-dividendov/
+PHOR,2016-10-14,33.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rassmotrel-otchetnost-po-msfo-za-pervoe-polugodie-i-rekomendoval-aktsionera/
+PHOR,2017-01-27,39.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-rassmotrel-otchetnost-po-msfo-za-9-mesyatsev-i-rekomendoval-aktsioneram-pri/
+PHOR,2017-06-13,30.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-priznal-uspeshnymi-rezultaty-raboty-fosagro-v-2016-g-i-rekomendoval-godovomu-sobran/
+PHOR,2017-07-17,21.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-zaslushal-vopros-o-realizatsii-strategii-razvitiya-kompanii-a-takzhe-po-ito/
+PHOR,2017-10-13,24.0,dev,pervichnoe,yes,первичный,https://www.phosagro.com/press/company/phosagro-board-recommends-dividends/
+PHOR,2018-03-12,21.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/covet-direktorov-na-vyezdnom-zasedanii-v-cherepovtse-opredelil-prioritetnye-napravleniya-razvitiya-g/ | https://www.phosagro.com/press/company/phosagro-board-recommends-dividends-1/
+PHOR,2018-06-13,15.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/investors/dividends/ | https://fertilizerdaily.ru/20180320-fosagro-potratit-na-dividendy-okolo-2-mlrd-rub | https://investfuture.ru/articles/sovet-direktorov-fosagro-rekomendoval-dividendy-v-razmere-15-rub-na-aktsiyu
+PHOR,2018-07-23,24.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/investors/dividends/ | https://fertilizerdaily.ru/20180530-fosagro-potratit-na-dividendy-311-mlrd-rub
+PHOR,2018-10-12,45.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-priznal-effektivnoy-rabotu-andreya-a-gureva-vo-glave-kompanii/
+PHOR,2019-02-04,72.0,dev,pervichnoe,yes,первичный,https://www.phosagro.com/press/company/phosagro-board-recommends-9m-2018-dividends/
+PHOR,2019-06-10,51.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-priznal-uspeshnymi-rezultaty-raboty-kompanii-v-2018-g/
+PHOR,2019-07-10,72.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-utverdil-sozdanie-komiteta-po-ustoychivomu-razvitiyu-i-rekomendoval-aktsion/
+PHOR,2019-10-15,54.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-priznal-effektivnoy-rabotu-andreya-gureva-na-postu-generalnogo-direktora-re/
+PHOR,2020-02-04,48.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-utverdil-prioritetnye-napravleniya-deyatelnosti-kompanii-na-2020-god-i-reko/
+PHOR,2020-06-02,18.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-priznal-uspeshnymi-rezultaty-raboty-kompanii-v-2019-g/
+PHOR,2020-07-06,78.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-priznal-effektivnoy-rabotu-fosagro-v-usloviyakh-pandemii-obsudil-finansovuyu-otchet/
+PHOR,2020-10-15,33.0,dev,pervichnoe,rashozhdenie,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-priznal-effektivnoy-rabotu-andreya-gureva-na-postu-generalnogo-direktora-r/
+PHOR,2020-12-25,123.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-odobril-khod-realizatsii-kompaniey-klyuchevykh-investitsionnykh-proektov-v-/
+PHOR,2021-06-07,63.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/godovoe-sobranie-aktsionerov-fosagro-proydet-25-maya-v-zaochnoy-forme/
+PHOR,2021-07-05,105.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-pao-fosagro-priznal-uspeshnym-khod-realizatsii-strategii-2025-i-obsudil-finansovuyu/
+PHOR,2021-09-24,156.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-otmetil-dinamichnoe-razvitie-rost-operatsionnykh-i-finansovykh-rezultatov-k/
+PHOR,2021-12-20,234.0,dev,pervichnoe,yes,первичный,https://www.phosagro.ru/press/company/sovet-direktorov-fosagro-odobril-khod-realizatsii-kompaniey/
+PHOR,2022-10-03,780.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/857287
+PHOR,2022-12-19,318.0,2022+,vtoroy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/6363f7059a79474efce94d76
+PHOR,2023-04-04,465.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/889630
+PHOR,2023-07-11,264.0,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.rbc.ru/quote/news/article/6470a7c79a7947e86167b4a4
+PHOR,2023-12-25,291.0,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/11/09/sd-fosagro-rekomendoval-dividendy-v-razmere-291-rubakts-a112762
+PHOR,2024-07-11,294.0,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.interfax.ru/business/962571
+PHOR,2024-07-11,15.0,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.interfax.ru/business/962571
+PHOR,2024-09-22,117.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/975515
+PHOR,2024-12-22,126.0,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/990664 | https://www.interfax.ru/business/997360
+PHOR,2025-06-09,87.0,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.rbc.ru/quote/news/article/67ae1fa89a79477d46626dae
+PHOR,2025-10-01,273.0,2022+,vtoroy,yes,неагрегатор,https://1prime.ru/20250807/fosagro-860445692.html
+RTKM,2015-07-03,3.34,dev,vtoroy_nezavisimyy,rashozhdenie,неагрегатор,https://www.vedomosti.ru/business/news/2015/05/15/rostelekom-mozhet-napravit-9452-mlrd-rublei-na-viplatu-dividendov-za-2014-god
+RTKM,2016-07-08,5.92,dev,vtoroy,rashozhdenie,неагрегатор,https://investmint.ru/rtkm/divs/ ; https://smart-lab.ru/q/RTKM/dividend/ ; https://www.comnews.ru/content/102066/2016-05-18/rostelekom-predlagaet-napravit-na-dividendy-165-mlrd-rubley
+RTKM,2017-07-07,5.39,dev,vtoroy,yes,неагрегатор,https://1prime.ru/20170515/827454575.html ; https://smart-lab.ru/q/RTKM/dividend/
+RTKM,2018-07-08,5.05,dev,vtoroy,yes,только агрегаторы,https://investfuture.ru/articles/rostelekom-mozhet-vyplatit-dividendy-v-razmere-5-05-rub-na-bumagu ; https://smart-lab.ru/q/RTKM/dividend/
+RTKM,2019-01-13,2.5,dev,,net_istochnika,неагрегатор,https://www.vedomosti.ru/technology/articles/2018/12/24/790113-rostelekom
+RTKM,2019-07-04,2.5,dev,vtoroy_nezavisimyy,net_istochnika,неагрегатор,https://www.vedomosti.ru/technology/news/2019/05/16/801610-rostelekom-mozhet
+RTKM,2020-08-21,5.0,dev,vtoroy_nezavisimyy,rashozhdenie,неагрегатор,https://1prime.ru/telecommunications_and_technologies/20200706/831728399.html
+RTKM,2021-07-12,5.0,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/60ae703d9a7947f6d82677f7
+RTKM,2022-07-20,4.56,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.interfax.ru/business/843678
+RTKM,2023-12-01,5.45,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/926309
+RTKM,2024-09-27,6.06,2022+,vtoroy,yes,неагрегатор,https://www.comnews.ru/content/234712/2024-08-13/2024-w33/1010/sovet-direktorov-rostelekoma-dal-rekomendacii-dividendam-za-2023-god
+RTKM,2025-08-13,2.71,2022+,pervichnoe,yes,первичный,https://www.company.rt.ru/press/news_ir/news/d473640/
+SBER,2015-06-15,0.45,dev,vtoroy,yes,неагрегатор,https://www.vedomosti.ru/finance/news/2015/04/17/gref-nazval-vozmozhnie-dividendi-sberbanka-za-2014-god-i-obvalil-aktsii-banka-na-4
+SBER,2016-06-14,1.97,dev,vtoroy,yes,неагрегатор,https://www.vedomosti.ru/finance/news/2016/04/12/637390-nablyudatelnii-sovet-sberbanka-dividendi
+SBER,2017-06-14,6.0,dev,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/559272 ; https://investmint.ru/sber/divs/
+SBER,2018-06-26,12.0,dev,vtoroy,rashozhdenie,неагрегатор,https://www.kommersant.ru/doc/3606108
+SBER,2019-06-13,16.0,dev,vtoroy,rashozhdenie,неагрегатор,https://1prime.ru/20190417/829902604.html
+SBER,2020-10-05,18.7,dev,vtoroy,rashozhdenie,неагрегатор,https://1prime.ru/20200317/831094560.html
+SBER,2021-05-12,18.7,dev,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/756858 ; https://investmint.ru/sber/divs/
+SBER,2023-05-11,25.0,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2023/03/17/update-1-sberbank-mozhet-vyplatit-rekordnye-565-milliardov-rubley-dividendov-za-22g-a37163
+SBER,2024-07-11,33.3,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2024/04/23/update-1-nabsovet-sberbanka-rekomendoval-rekordnye-dividendy-za-23g-a128756 | https://www.interfax.ru/business/967492
+SBER,2025-07-18,34.84,2022+,vtoroy,yes,неагрегатор,https://ru.themoscowtimes.com/2025/04/22/update-1-sberbank-planiruet-vyplatit-rekordnye-dividendy-za-24g-a161661
+TATN,2015-07-15,10.58,dev,vtoroy,yes,неагрегатор,https://1prime.ru/INDUSTRY/20150427/808830864.html
+TATN,2016-07-08,10.96,dev,vtoroy,rashozhdenie,неагрегатор,https://www.kommersant.ru/doc/2973338
+TATN,2017-07-07,22.81,dev,,net_istochnika,неагрегатор,
+TATN,2017-12-23,27.78,dev,vtoroy,yes,неагрегатор,https://www.evening-kazan.ru/obshhestvo/news/sovet-direktorov-tatnefti-prinial-resenie-o-sozyve-vneocerednogo-obshhego-sobraniia-akcionerov-i-rekomendoval-vyplatit-dividendy-za-9-mesiacev-2017-goda
+TATN,2018-07-06,12.16,dev,vtoroy,yes,неагрегатор,https://1prime.ru/20180424/828751378.html
+TATN,2018-10-12,30.27,dev,,net_istochnika,неагрегатор,
+TATN,2019-01-09,22.26,dev,,net_istochnika,неагрегатор,
+TATN,2019-07-05,32.38,dev,vtoroy,yes,неагрегатор,https://www.kommersant.ru/doc/3959427
+TATN,2019-09-27,40.11,dev,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/671720
+TATN,2019-12-30,24.36,dev,vtoroy,yes,неагрегатор,https://www.kommersant.ru/doc/4157376
+TATN,2020-10-12,9.94,dev,vtoroy,yes,неагрегатор,https://1prime.ru/energy/20200818/831923866.html
+TATN,2021-07-09,12.3,dev,vtoroy,yes,неагрегатор,https://1prime.ru/finance/20210428/833558765.html
+TATN,2021-10-12,16.52,dev,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/786668
+TATN,2022-01-10,9.98,2022+,vtoroy,yes,неагрегатор,https://rt.rbc.ru/tatarstan/freenews/619ca90c9a7947073378468a | https://m.business-gazeta.ru/news/534772
+TATN,2022-07-08,16.14,2022+,vtoroy,yes,неагрегатор,https://www.business-gazeta.ru/news/550971
+TATN,2022-10-11,32.71,2022+,vtoroy,yes,неагрегатор,https://www.kommersant.ru/doc/5513868 | https://www.interfax.ru/business/863498
+TATN,2023-01-10,6.86,2022+,vtoroy,yes,неагрегатор,https://www.rbc.ru/quote/news/article/63736b119a7947d6d71b1a25 | https://1prime.ru/20221116/838837864.html
+TATN,2023-10-11,27.54,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/916358
+TATN,2024-01-09,35.17,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/931548
+TATN,2024-07-09,25.17,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/957270 | https://www.interfax.ru/business/968313
+TATN,2024-10-08,38.2,2022+,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/976501
+TATN,2025-01-08,17.39,2022+,vtoroy,yes,неагрегатор,https://1prime.ru/20241114/tatneft-852819796.html
+TATN,2025-06-02,43.11,2022+,vtoroy,rashozhdenie,неагрегатор,https://www.interfax.ru/business/1020262
+TATN,2025-10-14,14.35,2022+,vtoroy,yes,неагрегатор,https://finance.mail.ru/article/sd-tatnefti-rekomendoval-vyplatit-dividendy-za-pervoe-polugodie-67488309/
+TATN,2026-01-11,8.13,2022+,vtoroy,yes,неагрегатор,https://finance.mail.ru/article/sovet-direktorov-tatnefti-rekomendoval-dividendy-v-razmere-8-13-na-akciyu-68741696/
+VTBR,2015-07-06,0.00117,dev,,net_istochnika,неагрегатор,
+VTBR,2016-07-04,0.00117,dev,,net_istochnika,неагрегатор,
+VTBR,2017-05-10,0.00117,dev,,net_istochnika,неагрегатор,
+VTBR,2018-06-04,0.003454,dev,vtoroy,yes,неагрегатор,https://www.interfax.ru/business/608778 ; https://investmint.ru/vtbr/divs/
+VTBR,2019-06-24,0.001098,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://www.vedomosti.ru/finance/articles/2019/04/23/799964-nabsovet-vtb
+VTBR,2020-10-05,0.000774,dev,vtoroy_nezavisimyy,yes,неагрегатор,https://1prime.ru/20200821/831937421.html
+VTBR,2025-07-11,25.58,2022+,vtoroy,yes,неагрегатор,https://www.eanews.ru/rossiya/20250428162745/vtb-vozobnovlyaet-vyplatu-dividendov

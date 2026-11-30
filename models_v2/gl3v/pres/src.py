@@ -67,6 +67,7 @@ class Src:
         self.root = Path(root)
         self.overlay = overlay or {}
         self.used: dict[str, str] = {}
+        self.touched: dict = {}  # строки R11, прочитанные текущим слайдом (окно 2022–2025); слайд сбрасывает при создании
 
     def text(self, rel: str) -> str:
         t = self.overlay[rel] if rel in self.overlay else (self.root / rel).read_text(encoding="utf-8")

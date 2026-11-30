@@ -44,8 +44,7 @@ def slide16(src: Src) -> Slide:
         d = S.final("Δ гибрида против HAR-J, %", H1_OFF, h, "Δ, %", hybrid=True)
         p = S.final("p Холма", H1_OFF, h, "p скорр.", hybrid=True)
         hl.append(f"{hyb(src, h)} — QLIKE {b} против {a} у исправленного HAR-J, Δ {d} %, p Холма {p}: {vshort(src, final_row(src, H1_OFF, h), h).replace('; ', ', ')}")
-    overall = S.get("Вывод H1 по трём горизонтам", FINAL, "Вывод", lambda s: s.split(" (по")[0], tag="H1, все три горизонта",
-                    starts={"Гипотеза": "H1 (официальная формулировка): все три"}, window="full")
+    overall = S.overall()
     s11 = (S.final("Δ H1.1 (HAR-J новый против первоначального), %", "H1.1:", 1, "Δ, %"), S.final("p Холма H1.1", "H1.1:", 1, "p скорр."),
            vshort(src, final_row(src, "H1.1:", 1), 1))
     s16 = (S.final("Δ H1.6 (против LightGBM), %", "H1.6:", 1, "Δ, %"), S.final("p Холма H1.6", "H1.6:", 1, "p скорр."),

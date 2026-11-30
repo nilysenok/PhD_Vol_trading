@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 
 from ..cov import cur as K
+from . import win as W
 from .slide import hyb
 from .src import GL, BuildError, Src, cm, q4
 
@@ -68,16 +69,19 @@ def significance_rows(src: Src) -> tuple[list, list]:
                 raise BuildError(f"{ZH1}: {m} h{h}: строк основной статистики {len(sel)}")
             z = sel[0]
             base = (z["base_id"], z["base_kl"])
+            w = W.oos_row(src, z["hyp"] + ":", h)  # окно 2022–2025 рядом с full (Ж-324 п. 8); статус — по обоим окнам
+            st = W.combine(z["status"], w)
             if base == o.best.key and o.best_is_strongest:
-                verdict = "против точной и сильнейшей версии: " + z["status"]
+                verdict = "против точной и сильнейшей версии: " + st
             elif base == o.best.key:
-                verdict = f"против точной версии (не сильнейшей по dev); против сильнейшей (`{o.strongest.label}`) значимость не посчитана: " + z["status"]
+                verdict = f"против точной версии (не сильнейшей по dev); против сильнейшей (`{o.strongest.label}`) значимость не посчитана: " + st
             else:
                 verdict = "против иной версии, чем точная: значимость против точной не посчитана"
-            rows.append([hyb(src, h, f"Гибрид против {m}"), q4(z["p_holm"]), f"`{z['base_id']}, {K.kl_ru(z['base_kl'])}`", f"`{o.best.label}`", f"`{o.strongest.label}`", verdict])
+            rows.append([hyb(src, h, f"Гибрид против {m}"), q4(z["p_holm"]), q4(w["p Холма, 2022–2025"]) if w else "нет",
+                         f"`{z['base_id']}, {K.kl_ru(z['base_kl'])}`", f"`{o.best.label}`", f"`{o.strongest.label}`", verdict])
             if base != o.best.key or not o.best_is_strongest:
                 notes.append(f"{m} h{h}: " + verdict)
     return rows, notes
 
 
-SIG_HEAD = ["сравнение", "p Холма", "база сравнения (версия)", "точная версия манифеста", "сильнейшая по М17 dev", "вывод"]
+SIG_HEAD = ["сравнение", "p Холма (full)", "p Холма (2022–2025)", "база сравнения (версия)", "точная версия манифеста", "сильнейшая по М17 dev", "вывод"]

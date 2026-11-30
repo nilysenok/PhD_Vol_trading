@@ -11,7 +11,7 @@ import pandas as pd
 
 from models_v2.gl3v.common import reestr, stats
 from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS, series as S
-from models_v2.gl3v.t4c12 import full12 as F12, ladder12 as LD, rep12, reg12 as RG
+from models_v2.gl3v.t4c12 import full12 as F12, ladder12 as LD, rep12, repf12v2 as V2, reg12 as RG
 from models_v2.gl3v.t4c4 import tabs
 from models_v2.gl3v.t4c9 import repf9 as RF, repfix9 as FX, rep9 as R9
 
@@ -82,7 +82,7 @@ def stat_table(rs: list) -> pd.DataFrame:
     return pd.DataFrame([{k: v for k, v in r.items() if not k.startswith("_")} for r in rs]).rename(columns={"m17_new": "m17_hyb"}).reindex(columns=COLS)
 
 
-def md_h(h: int, sr, st: pd.DataFrame, t) -> list:
+def md_h(h: int, sr, st: pd.DataFrame, t, ver: bool = False) -> list:
     if sr is None:
         return [f"## h = {h}", "", "**Итог.** на dev ничего не принято → full цикла 12 не считался; резерв — прежний итог цикла 9–10 (`C9_FULL.md`, `C10_FULL.md`).", ""]
     key, ser, names, c2 = sr
@@ -97,7 +97,9 @@ def md_h(h: int, sr, st: pd.DataFrame, t) -> list:
                     + (f"; сильнейшая точная самостоятельная — {top['model']} {top['m17_base']:.4f}; {lab} против неё {top['adv_pct']:+.2f} % (плюс — лучше), p DM {top['p1']:.4f}, Холм (m = {M_FAMILY}) {top['p_holm']:.4f}, "
                        f"бутстрап {top['p_boot']:.4f}, статус «{top['status']}»" if top is not None else ""))
     extra = ""
-    if h == 1:
+    if h == 1 and ver:
+        extra = V2.k1_extra(t, c2)
+    elif h == 1:
         extra = (f" B0 (HG C10) {m['B0']:.4f}; контроль к1 (`C1k`, ℓ5 ≡ 0) {m['C1k']:.4f}; к2 full ({c2['n']} перестановок блоками по {c2['block']}): p = {c2['p']:.3f} (не хуже HGT — {c2['n_le']} из {c2['n']}); к2 в решение не входит.")
     out = [f"## h = {h}", "", "**Итог.** " + "; ".join(bits) + "." + extra + f" Принято на dev (исследовательская, после просмотра, (114)); цель засчитывается только при принятом и достигнутом на full с проверками ((47)).", "",
            f"Строк full {len(key)}, вход другого горизонта у {sr[3]['n_in'] if c2 else len(key)}.", "",
@@ -107,7 +109,7 @@ def md_h(h: int, sr, st: pd.DataFrame, t) -> list:
     return out
 
 
-def md_of(sts: pd.DataFrame, tls: dict, srs: dict, paths: dict, fsha: str) -> str:
+def md_of(sts: pd.DataFrame, tls: dict, srs: dict, paths: dict, fsha: str, ver: bool = False) -> str:
     acc = [f"h{h}: {', '.join(sr[2])}" for h, sr in srs.items() if sr is not None]
     n = rep12.n_cycle()
     reg = next(r for r in reestr.read() if r["kind"] == "reg" and r["id"].startswith("T4C12") and r["scope"] == "full")
@@ -117,9 +119,13 @@ def md_of(sts: pd.DataFrame, tls: dict, srs: dict, paths: dict, fsha: str) -> st
             f"Цель гибрида засчитывается только при принятой ступени и достижении на full с проверками (толкование (47)); числа SBER и панели — не подтверждение. Часть 2022–2025 печатается отдельной строкой по (114): окно просмотрено, справочно, не выбор. "
             f"Сравнение — точные и рекомендованные версии ((98), роли из манифестов выпуска FIX {rel}), Холм m = {M_FAMILY} по (вид × роль). N dev цикла — {n['всего']} пар (N Холма {n['N']}, по строкам `T4C12*` scope dev); "
             f"full-пары `T4C12H<h>.<имя>.full` — по принятым (в N dev не входят); регистрация full {reg['time']}, code_sha {reg['code_sha'][:12]}, params_sha {reg['params_sha'][:12]} (из записи). "
-            f"FIX на момент записи: sha {fsha}. FIX не выпускается: выпуск — интегратор после независимой проверки.", ""]
+            f"FIX на момент записи: sha {fsha}. " + ("Выпуск R11 после этого исправления — интегратор (Ж-324 п. 4)." if ver else "FIX не выпускается: выпуск — интегратор после независимой проверки."), ""]
     for h in LD.HS:
-        body += md_h(h, srs[h], sts, tls.get(h))
+        body += md_h(h, srs[h], sts, tls.get(h), ver)
+    if ver:
+        body.insert(2, "**Версия V2 — исправление по `VERIFY_C12` (Ж-324 п. 4, (131)).** Записанный `C12_FULL.md` (30.11, роли выпуска FIX R9) оставлен как есть; эта версия — новые файлы `C12_FULL_V2*`, "
+                       "сравнение h5 — по ролям манифестов выпуска, записанного в шапке (точные по (126)); причины и числа — раздел «Исправление по VERIFY_C12» в конце. Решения на dev и ряды не менялись.\n")
+        body += V2.section(tls, sts, paths, fsha)
     return "\n".join(body) + "\n"
 
 
@@ -128,10 +134,12 @@ def _csv(tls: dict, sts: pd.DataFrame) -> dict:
     return {"C12_FULL.csv": cat("main"), "C12_FULL_YEARS.csv": cat("years"), "C12_FULL_TICK.csv": cat("tick"), "C12_FULL_STATS.csv": sts.to_csv(index=False)}
 
 
-def outputs(check: bool = False) -> dict:
+def outputs(check: bool = False, ver: bool = False) -> dict:
+    """Файлы full; `ver` — версия V2 (новые имена `C12_FULL_V2*`, исправление по VERIFY_C12; выпуск FIX — из шапки своего файла)."""
     srs = {h: series_of(h) for h in LD.HS}
     tls = {h: RF.tables(sr[0], sr[1], h) for h, sr in srs.items() if sr is not None}
-    paths, fsha = FX.of_report(DOC / "C12_FULL.md", check)                             # --check: FIX выпуска, записанного в шапке (архив), не живой (№ 178/215/222)
+    paths, fsha = FX.of_report(DOC / ("C12_FULL_V2.md" if ver else "C12_FULL.md"), check)                           # --check: FIX выпуска, записанного в шапке (архив), не живой (№ 178/215/222)
     with S.use_snapshot(FX.snapshot_of(paths)):
         sts = stat_table(stat_rows())                                                   # статистика — пересчётом из рядов, не из собственной таблицы отчёта
-    return {"C12_FULL.md": md_of(sts, tls, srs, paths, fsha)} | _csv(tls, sts)
+    out = {"C12_FULL.md": md_of(sts, tls, srs, paths, fsha, ver)} | _csv(tls, sts)
+    return {k.replace("C12_FULL", "C12_FULL_V2", 1): v for k, v in out.items()} if ver else out
