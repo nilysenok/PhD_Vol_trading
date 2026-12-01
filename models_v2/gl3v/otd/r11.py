@@ -105,7 +105,9 @@ def k1s_status(rows: list) -> str:
     if not last:
         return K1S_WAIT
     ok = sum(1 for v in last.values() if v == "воспроизведено")
-    return f"K1s: объектов в реестре {len(last)}; воспроизведено: {ok}; иной вердикт: {len(last) - ok}"
+    rem = sum(1 for v in last.values() if v.startswith("воспроизведено с замечани"))
+    bad = sorted(f"{o[:40]}: {v}" for o, v in last.items() if v != "воспроизведено" and not v.startswith("воспроизведено с замечани"))
+    return f"K1s: объектов в реестре {len(last)}; воспроизведено: {ok}; с замечаниями: {rem}; иной вердикт: {len(bad)}" + (f" ({'; '.join(bad)})" if bad else "")
 
 
 def study_status(rows: list, code: str) -> str:

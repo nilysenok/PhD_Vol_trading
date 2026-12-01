@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .src import ROOT, P, OtdError
 
-FILES = ("OTD/PLAN.md", "OTD/AGENTY.csv")
+FILES = ("OTD/PLAN.md", "OTD/AGENTY.csv", "VERIFY_STATUS_ITOG.csv")
 
 
 def _git(root: Path, *a: str) -> bytes:

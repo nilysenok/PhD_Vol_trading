@@ -1,7 +1,7 @@
 # Таблица 1 — семь моделей на трёх горизонтах (Ж-318 п. 4)
 
 Статус: **разработка, после аудита.**
-Код: git 93f1170d2bf5244bdf135600e6f2dd72d4a74c77; sha256 модулей `models_v2/gl3v/otd/` 4dfa3877c33a.
+Код: git 76c1feb973c5c15b5df60a8eda56450931c99559; sha256 модулей `models_v2/gl3v/otd/` b0c0e00d3fdc.
 Генератор: `python3 -W ignore -m models_v2.gl3v.otd.build --write | --check | --check-known`; времени в тексте нет, `--check` пересобирает и сверяет побайтно (строка «Код: git» — по формату).
 Входы (sha256, первые 12 знаков): `docs/otchety/gl3v/COVERAGE/STATUSY.csv` 1ee06dcb749f; `docs/otchety/gl3v/FIX/FIX_h1.json` 58f03e31ab5a; `docs/otchety/gl3v/FIX/FIX_h22.json` e1a39fa1f78a; `docs/otchety/gl3v/FIX/FIX_h5.json` 8fcb7adedf57; `docs/otchety/gl3v/KAL/KAL_OSN.csv` 5337d28768fc; `docs/otchety/gl3v/STAT/FINAL_ZH1.csv` 30931f15e0df; `docs/otchety/gl3v/SVOD/STATUSY.csv` f0f24e8ae0a1; `docs/otchety/gl3v/SVOD/TSELI.csv` 37045721313a; `docs/otchety/gl3v/T4/ABL/ABL.md` d9d6745b61c5; `docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv` 67240c157780; `docs/otchety/gl3v/TAB/TAB_CELLS.csv` 5d9e8d4050fa
 
