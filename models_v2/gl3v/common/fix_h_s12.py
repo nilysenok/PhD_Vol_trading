@@ -86,7 +86,8 @@ def _hj22(h: int):
         return _from_decisions("UPR8.HJ22.N1"), list(HJ22_FILES), n, "числа из decisions_HJ22.json: файлов ряда N1 нет (VERIFY_UPR8: «ряд N1 на диске нет»)", {}
     from ..stat import series as sser  # noqa: PLC0415
 
-    return S2._checks([sser.read_frame(HJ22_FILES[1])], h, "KL0"), list(HJ22_FILES), n, src, {}
+    fbw = {"dev": [[frz.rel(HJ22_FILES[0])]], "full": [[frz.rel(HJ22_FILES[1])]]}  # класс № 223 (а): окна читателя STAT — по файлам `_dev` / `_full`
+    return S2._checks([sser.read_frame(HJ22_FILES[1])], h, "KL0"), list(HJ22_FILES), n, src, {"files_by_window": fbw}
 
 
 NEW = {("UPR8.HJ22.N1", 22): _hj22, ("UPR8.XG1.I120", 1): _stage("UPR8.XG1.I120"), ("UPR8.XG5.I5", 5): _stage("UPR8.XG5.I5"),
