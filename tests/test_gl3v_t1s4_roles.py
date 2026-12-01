@@ -57,15 +57,12 @@ def test_t1s5_roles_of_live_fix_h1_have_jump_by_t1s5_own_spec():
 
 def test_every_harj_role_in_fix_has_jump_feature_h22():
     """h22: все роли HAR-J (точная, простая, рекомендованная) держат версию с блоком скачков; счёта не нужно.
-    R12: роли держит `UPR8.HJ22.N1` (без дневного члена + доля скачка, (126), (135)): `s4_spec` её не знает (дефект кода — см. xfail ниже), поэтому скачок проверяется по её листу (`upr8.lad.merged`)."""
-    bad = S.roles_without_jump({22: live(22)})
-    assert all(sid.startswith("UPR8.HJ22.") for _, sid, _ in bad), bad  # кроме версий UPR8 — прежней проверкой чисто
+    R12: роли держит `UPR8.HJ22.N1` (доля скачка); `s4_spec` знает версии UPR8 (исправлено, Р9-S4) — проверка по `s4_spec` без обхода."""
+    assert S.roles_without_jump({22: live(22)}) == []
     held = [v["series_id"] for v in live(22)["versions"] if v["model"] == "HAR-J" and v["r4"]["roles"]]
     assert held and all(jump_by_own_spec(22, s) is True for s in held if s.startswith("UPR8.HJ22.")), held
-    assert [b[1] for b in bad] == [s for s in held if s.startswith("UPR8.HJ22.")]  # нарушения проверки — ровно версии UPR8 (неизвестная ей спецификация)
 
 
-@pytest.mark.xfail(strict=True, reason="дефект кода R12: `s4_spec.spec_of_series_id` не знает версии UPR8 -> `roles_without_jump` считает роль UPR8.HJ22.N1 без скачков (RED_R12.md, Р9-T12d)")
 def test_s4_spec_knows_upr8_versions_defect():
     assert S.roles_without_jump({22: live(22)}) == []
 

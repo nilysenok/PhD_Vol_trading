@@ -46,6 +46,8 @@
 
 ## Исправление тестов (лист Р9-T12d, 01.12.2026)
 
+Дефект исправлен (Р9-S4), метки сняты (Р9-T12e): `spec_of_series_id` знает версии UPR8, `roles_without_jump` на живом FIX пуст, обход по собственной спецификации листа убран, xfail снят.
+
 Прогон четырёх файлов: 76 passed, 1 xfailed (strict). Код `models_v2/` не менялся.
 
 **Дефект кода (1):** `t1s4/s4_spec.spec_of_series_id` не знает версии UPR8 (`UPR8.HJ<h>.<ступень>`), поэтому `roles_without_jump` считает роль `UPR8.HJ22.N1` (точная, простая, рекомендованная) «без скачков» — хотя N1 сохраняет компоненту скачков (доля скачка за 22 сессии, `upr8.lad.merged("HJ22", ["N1"]).jump is True`, `decisions_HJ22.json`: `base.jump = true`, `jt = share22`; Ж-323). Воспроизведение: `S.roles_without_jump({22: live(22)})` -> `[(22, 'UPR8.HJ22.N1', ('exact','simplest','recommended'))]`. Зафиксировано `test_gl3v_t1s4_roles.py::test_s4_spec_knows_upr8_versions_defect` (xfail strict; станет XPASS = красный, когда кодер научит `spec_of_series_id` UPR8: ветка `UPR8\.HJ(\d+)\.(\w+)` -> `lad.merged`). Нужна правка s4_spec отдельным листом.

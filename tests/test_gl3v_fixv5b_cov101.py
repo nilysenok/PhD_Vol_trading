@@ -52,13 +52,7 @@ def test_live_fix_harj_roles_have_jumps_and_archive_keeps_previous_roles():
         assert _harj_roles(_arch(h)) == OLD_ROLES[h]  # архив не переписан
         assert set(_harj_roles(_live(h))) != set(OLD_ROLES[h])  # живые роли вынесены на версии со скачками
         assert SP.roles_without_jump({h: _arch(h)})  # прежние роли без скачков ловятся
-    # h22: R12 — роли HAR-J держит UPR8.HJ22.N1 (скачок — доля скачка в её листе `upr8.lad.merged`); `s4_spec` версии UPR8 не знает — дефект кода, xfail strict в test_gl3v_t1s4_roles.py
-    from models_v2.gl3v.upr8 import lad
-
-    bad = SP.roles_without_jump({22: _live(22)})
-    own = [v["series_id"] for v in _live(22)["versions"] if v["model"] == "HAR-J" and v["r4"]["roles"] and v["series_id"].startswith("UPR8.HJ22.")]
-    assert [b[1] for b in bad] == own  # нарушения — только версии UPR8; прежней проверкой остальные роли чисты
-    assert all(lad.merged("HJ22", [s.rsplit(".", 1)[1]]).jump is True for s in own)
+    assert SP.roles_without_jump({22: _live(22)}) == []  # h22: R12 — роли держит UPR8.HJ22.N1, `s4_spec` её знает (Р9-S4)
 
 
 def test_mutant_archive_rewritten_to_new_roles_is_caught():

@@ -120,6 +120,16 @@ def spec_of_series_id(sid: str) -> tuple:
             return ("d", "w", "m", "J0"), C10.FINAL_CFG["het"]
         sp = C10.h5_spec(m[1])  # неизвестное имя — KeyError
         return sp.regs, sp.het
+    m = re.fullmatch(r"UPR8\.(HJ\d+)\.([A-Za-z0-9]+)", sid)
+    if m:
+        from models_v2.gl3v.upr8 import lad as LAD  # отложенный импорт: как выше
+        from models_v2.gl3v.upr8 import spec as U8
+
+        if m[1] not in U8.CAND or m[2] not in U8.CAND[m[1]]:
+            raise KeyError(sid)
+        sp = LAD.merged(m[1], [m[2]])  # собственная спецификация ступени UPR8 (база клетки + изменения ступени)
+        rv = {"dwm": ("d", "w", "m"), "d_wm": ("d", "wm"), "sum": ("dwm",), "w_m": ("d", "w_m"), "wm": ("wm",)}[sp.rv]
+        return rv + (("J0",) if sp.jump else ()), sp.het
     raise KeyError(sid)
 
 
