@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -91,6 +92,16 @@ class Src:
         for sc in self._scopes:
             sc[f"{rel} [{label}]"] = sha
         return out
+
+    def git_text(self, rev: str, rel: str) -> str:
+        """Файл `rel` в коммите `rev` (`git show`): выход закрытого выпуска, которого нет в живом дереве; sha256 записывается во входы."""
+        r = subprocess.run(["git", "-C", str(self.root), "show", f"{rev}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            raise OtdError(f"нет файла {rel} в коммите {rev}")
+        sha = hashlib.sha256(r.stdout).hexdigest()
+        for sc in self._scopes:
+            sc[f"{rel} @ git {rev}"] = sha
+        return r.stdout.decode("utf-8")
 
     def raw_sha(self, rel: str) -> str | None:
         """sha256 байтов бинарного файла (ряд parquet) во входы; файла нет — None (проверка по рядам тогда не выполняется)."""

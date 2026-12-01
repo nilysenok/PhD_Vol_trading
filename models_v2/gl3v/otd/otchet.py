@@ -6,16 +6,17 @@
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
 
-from . import harj, hyb_a, itog, r11, r11chk, r11res, render, sloz, status, t1, znach
+from . import harj, hyb_a, itog, r11, r11chk, r11res, r12res, render, sloz, status, t1, znach
 from .render import Doc, Section
 from .src import DASH, P, ROOT, OtdError, Src, fmt, md_row, num
 
 GEN_NEW = "python3 -W ignore -m models_v2.gl3v.otd.otchet --write | --check | --check-known"
-MODS = ("otchet", "itog", "status", "sloz", "znach", "r11", "r11res", "r11chk", "r11k1")  # модули, в тексте которых не должно быть вписанных чисел отчёта
+MODS = ("otchet", "itog", "status", "sloz", "znach", "r11", "r11res", "r11chk", "r11k1", "r12res")  # модули, в тексте которых не должно быть вписанных чисел отчёта
 CYC_FULL = {8: P + "T4/C8/C8_FULL_STATS.csv", 9: P + "T4/C9/C9_FULL_STATS.csv", 10: P + "T4/C10/C10_FULL_STATS.csv"}
 
 
@@ -27,6 +28,9 @@ def _prev_release(src: Src, h: int, cur: dict, rel: int) -> dict:
     """Манифест FIX предыдущего выпуска (релиз − 1) из архива `FIX/arhiv/`; нет — отказ."""
     want = rel - 1
     for p in sorted((src.root / P / "FIX/arhiv").glob(f"FIX_h{h}_*.json")):
+        newer = json.loads(p.read_text(encoding="utf-8")).get("release")
+        if isinstance(newer, int) and newer > want:  # архив более нового выпуска не нужен и входом отчёта не становится (закрытые R10 и R11 не краснеют от новых архивов)
+            continue
         d = src.json(str(p.relative_to(src.root)))
         if d.get("release") == want and d.get("h", h) == h:
             return d
@@ -136,6 +140,8 @@ def build(src: Src) -> Doc:
                      ["Модель", "h", f"R{rel - 1}: рекомендованная", f"М17 full R{rel - 1}", f"R{rel}: рекомендованная", f"М17 full R{rel}", "Δ, % (минус — лучше)", f"R{rel - 1}: точная", f"R{rel}: точная"],
                      _changes(src, rel), key=2, tag="(е)")
         more = (r11.cycle_tables(src) + r11res.research(src, rel)) if rel >= 11 else []
+        chg = [r12res.changes(src, rel), r12res.znach_harj22(src, rel)] if rel >= 12 else []  # R12: что изменилось с R11 — роли и версии, значимость h22 при смене базы
+        more += r12res.after(src, rel) if rel >= 12 else []  # R12: исследования после R11 — K1X, UPR9, CAL
     used |= own
     notes = [
         f"Выпуск FIX R{rel} (ветка `gl3-v`; номер — из манифестов). Самостоятельные версии и каналы гибрида — id в таблицах (а), «Итог»; статус независимой проверки циклов — раздел (в3), из реестра `VERIFY_STATUS_ITOG.csv`. "
@@ -145,8 +151,11 @@ def build(src: Src) -> Doc:
     if rel >= 11:
         notes.append(f"Волна 8 (Ж-324): таблицы цикла по п. 11 — (ж) самостоятельные модели, (з) гибрид; исследования K1, K3, C13, C15 — разделы (и1)–(и4), они {r11chk.OUT} R{rel}: в итог по целям, манифесты FIX и таблицы моделей не входят. "
                      "Статус независимой проверки каждого — из реестра вердиктов `VERIFY_STATUS_ITOG.csv` (последняя строка по объекту). Шок 2020 — историческая стресс-проверка (изученный период), не отложенная выборка.")
+    if rel >= 12:
+        notes.append(f"Выпуск R{rel} ((134), (135)): самостоятельные упрощения UPR8 получили роли «простая / рекомендованная» (HAR-J h22 N1 — точная и рекомендованная по (126)), простые версии гибрида — кандидаты абляции (таблица (е2)); "
+                     f"дивидендный гэп K1s в выпуск не входит (раздел (и1), {r11chk.OUT} R{rel}); после R{rel - 1} сделаны K1X, UPR9, CAL — раздел (и5). Что изменилось — (е), (е2), (е3).")
     return Doc(f"OTCHET_R{rel}", f"Отчёт владельцу — выпуск FIX R{rel}, гибрид и самостоятельные модели", notes,
-               [s_goal, s_ag, s_plan, itog.where(rel), sa, sb, sc, sc2, sc3, sg, sd, sf, se, *more, itog.glossary(rel)], used)
+               [s_goal, s_ag, s_plan, itog.where(rel), sa, sb, sc, sc2, sc3, sg, sd, sf, se, *chg, *more, itog.glossary(rel)], used)
 
 
 def text(src: Src, head: str, code: str | None = None) -> str:

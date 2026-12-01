@@ -1,10 +1,10 @@
 {
  "fix": {
   "1": {
-   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
+   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
    "file": "docs/otchety/gl3v/FIX/FIX_h1.json",
-   "file_sha": "4598b13546b87683d5be8b858989aa10226670b24ea4bec23f7fa417bcc623ad",
-   "release": 11,
+   "file_sha": "b1337681a2aba53f00d76df6891a8b05eaaf8a70b8d0dc4de4f9b351df4ede15",
+   "release": 12,
    "versions": [
     {
      "files": [
@@ -139,12 +139,10 @@
      "numbers": {
       "m17_dev": 0.27917964944177903
      },
-     "recommended": true,
+     "recommended": false,
      "role": "exact",
      "roles": [
-      "exact",
-      "simplest",
-      "recommended"
+      "exact"
      ],
      "s2": {
       "files_by_window": {
@@ -253,6 +251,73 @@
     },
     {
      "files": [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet"
+     ],
+     "h": 1,
+     "kl": "KL1",
+     "m17_full_cal": 0.36860238530016587,
+     "m17_full_raw": 0.4156746213469057,
+     "model": "XGBoost",
+     "n_inputs": 120.0,
+     "numbers": {
+      "m17_dev": 0.27940361725474494
+     },
+     "recommended": true,
+     "role": "simple",
+     "roles": [
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet"
+        ]
+       ]
+      },
+      "h": 1,
+      "kl": "KL1",
+      "series": {
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet": "9303a2c1e942447b85ff97c43da42acf5397b6b466b3b31940fc487027a2b94c",
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet": "0ab877556de41418166133db48c4aa13dc3624fb7f53c8490a1dfe95db1bfb7f",
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet": "dc345b87b9ec2fbcb22d21c585e51b5976d652079226429d40634b1157684eca",
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet": "d9731b2fb96b9dbf82597ba7645cb486ea21c2fe0c703869d1b0923b2d7fb3eb",
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet": "4f683a073d5ba88b961c4072d9a209bd0725b383d2ed1494c6bf389162d5834c",
+       "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet": "9cb2314303bfb2e97e0081d7f858e88bd1191496bc9a564660e03c1061106a9b"
+      },
+      "series_id": "UPR8.XG1.I120"
+     },
+     "series_id": "UPR8.XG1.I120",
+     "team": "T2"
+    },
+    {
+     "files": [
       "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet"
      ],
      "h": 1,
@@ -298,10 +363,10 @@
    ]
   },
   "22": {
-   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
+   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
    "file": "docs/otchety/gl3v/FIX/FIX_h22.json",
-   "file_sha": "b4416b8a19839aea855184eb4f4b1be1c33914b0e59033b479214c1df2998e19",
-   "release": 11,
+   "file_sha": "3411d702730120dd6ff8dd908169f3db24d29afde972fb2e5a557e3291ad618c",
+   "release": 12,
    "versions": [
     {
      "files": [
@@ -316,13 +381,9 @@
      "numbers": {
       "m17_dev": 0.5323168154520624
      },
-     "recommended": true,
-     "role": "exact",
-     "roles": [
-      "exact",
-      "simplest",
-      "recommended"
-     ],
+     "recommended": false,
+     "role": "extra:прежняя точная и простая (вытеснена UPR8.HJ22.N1 по (126))",
+     "roles": [],
      "series_id": "T1c10.J1b",
      "team": "T1"
     },
@@ -366,6 +427,50 @@
     },
     {
      "files": [
+      "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+     ],
+     "h": 22,
+     "kl": "KL0",
+     "m17_full_cal": 0.8953304076912313,
+     "m17_full_raw": 0.8953304076912313,
+     "model": "HAR-J",
+     "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.5322341892863182
+     },
+     "recommended": true,
+     "role": "exact",
+     "roles": [
+      "exact",
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+        ]
+       ]
+      },
+      "h": 22,
+      "kl": "KL0",
+      "series": {
+       "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet": "8d6dd0052642469aaa126a4b92f1aacbd2b9ab67e49a79355dac21b8f3d6bcb5",
+       "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet": "ebf2563f7dce21ce7109f0d3d9d7aa9090565ba5121c5ccc05cd92119846cf37"
+      },
+      "series_id": "UPR8.HJ22.N1"
+     },
+     "series_id": "UPR8.HJ22.N1",
+     "team": "T1"
+    },
+    {
+     "files": [
       "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet"
      ],
      "h": 22,
@@ -377,12 +482,10 @@
      "numbers": {
       "m17_dev": 0.5348865326525375
      },
-     "recommended": true,
+     "recommended": false,
      "role": "exact",
      "roles": [
-      "exact",
-      "simplest",
-      "recommended"
+      "exact"
      ],
      "series_id": "T2S4.Kc",
      "team": "T2"
@@ -463,6 +566,73 @@
     },
     {
      "files": [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet"
+     ],
+     "h": 22,
+     "kl": "KL0",
+     "m17_full_cal": 1.0549850377775185,
+     "m17_full_raw": 1.0549850377775185,
+     "model": "XGBoost",
+     "n_inputs": 1.0,
+     "numbers": {
+      "m17_dev": 0.5365526167019933
+     },
+     "recommended": true,
+     "role": "simple",
+     "roles": [
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet"
+        ]
+       ]
+      },
+      "h": 22,
+      "kl": "KL0",
+      "series": {
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet": "ad2ac539faa20cfa8b8e205b3b4e890d9fbc1fcf882930df156ce34344440e1a",
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet": "ed9bc1ba71e182b85498dc03b6a5472061f7b396be2215c9f518cc2fd591bd44",
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet": "5818aa47e1e1ccd170ba783d0cba1e2d51d68aa2bd358fe735c8a59fb68094b8",
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet": "21fd5ec6d1f4eb0f27d2a83e72ccaf4ce11f1c18135d2fcbc31c543d58da45b9",
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet": "30059832ea6f4b4288a9b55a0d75899fc7108292952d32fc27ef8627e6ab934d",
+       "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet": "312805e059c65e17a66b7cde507c27c1b5154f62cbdee81e9c92b9ced4807749"
+      },
+      "series_id": "UPR8.XG22.L6"
+     },
+     "series_id": "UPR8.XG22.L6",
+     "team": "T2"
+    },
+    {
+     "files": [
       "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet"
      ],
      "h": 22,
@@ -508,10 +678,10 @@
    ]
   },
   "5": {
-   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
+   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
    "file": "docs/otchety/gl3v/FIX/FIX_h5.json",
-   "file_sha": "4bbf57be5c25e14b2d1e342847b38ab2ee0cdce88f9d9d252c1d396391de889f",
-   "release": 11,
+   "file_sha": "f03cbb71dea8fe6f7682749cd18db5ea81f2a4a3b57a5690417f72abdaed7467",
+   "release": 12,
    "versions": [
     {
      "files": [
@@ -673,12 +843,9 @@
      "numbers": {
       "m17_dev": 0.37892720936088
      },
-     "recommended": true,
-     "role": "simple",
-     "roles": [
-      "simplest",
-      "recommended"
-     ],
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR8.XG5.I5 по (134))",
+     "roles": [],
      "s2": {
       "files_by_window": {
        "dev": [
@@ -777,6 +944,73 @@
     },
     {
      "files": [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet"
+     ],
+     "h": 5,
+     "kl": "KL1",
+     "m17_full_cal": 0.6230091032395748,
+     "m17_full_raw": 0.7449853400566767,
+     "model": "XGBoost",
+     "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.3791181340142546
+     },
+     "recommended": true,
+     "role": "simple",
+     "roles": [
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet",
+         "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet"
+        ]
+       ]
+      },
+      "h": 5,
+      "kl": "KL1",
+      "series": {
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet": "0869772b1be10ca7359128df31451f7823729dff2fe46ea5e115fcc00f1bcc38",
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet": "8bea04590bd0821dd58f99e60f7483b32996fa3559abf5f7dea79dedab6d97e3",
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet": "5b7bc2209757235133235ff43c33eedd4cab8f18019e47fb83eda5a9597a47eb",
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet": "32e04799c559b32607c170d6597c021e6cce8f202c633373547e2034ed597aed",
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet": "4ca05bfaaf54afec3ade53eef42d39a892940ba9457985466a3787b5b425df4b",
+       "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet": "c7c64e16d86c2194394431f09b19e52b88c8c1a4df51fe82d7541786f457181c"
+      },
+      "series_id": "UPR8.XG5.I5"
+     },
+     "series_id": "UPR8.XG5.I5",
+     "team": "T2"
+    },
+    {
+     "files": [
       "data/regen/gl3v/T3/T3S4.h5.S1.full.h5.s42.parquet",
       "data/regen/gl3v/T3/T3S4.h5.S1.h5.s42.parquet"
      ],
@@ -789,12 +1023,9 @@
      "numbers": {
       "m17_dev": 0.36848531550220154
      },
-     "recommended": true,
-     "role": "simple",
-     "roles": [
-      "simplest",
-      "recommended"
-     ],
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR8.LG5.GF175 по (134))",
+     "roles": [],
      "s2": {
       "files_by_window": {
        "dev": [
@@ -1009,6 +1240,73 @@
      "roles": [],
      "series_id": "T3c5.U5",
      "team": "T3"
+    },
+    {
+     "files": [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet"
+     ],
+     "h": 5,
+     "kl": "KL1",
+     "m17_full_cal": 0.625725804365881,
+     "m17_full_raw": 0.7502193588043469,
+     "model": "LightGBM",
+     "n_inputs": 15.0,
+     "numbers": {
+      "m17_dev": 0.3693627561804216
+     },
+     "recommended": true,
+     "role": "simple",
+     "roles": [
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet",
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet",
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet"
+        ],
+        [
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet",
+         "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet"
+        ]
+       ]
+      },
+      "h": 5,
+      "kl": "KL1",
+      "series": {
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet": "1cf003ea1d0dd2c0e92891cff902a43e4e0b19a40ed0e0b90ffa2db68cdc1235",
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet": "93e143e139ed1dfae3642a7f655417344f71b600a02cba9b8d6318fbb8238ef1",
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet": "a66393b078f5cff7ca7bee56fe41f8d1b0cf84b7f86c75a703e8dba753883b40",
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet": "74c89d865a054d79dd0542110b693bcccb602fc8a39b8f2fd0c626b85eae541e",
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet": "379c5856012af50296720ef4ff61153cfaaa5a0a4b63b970b3f09925cf33e362",
+       "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet": "adb8b3be8287f8428962fcf57990bd9e4c53e049428aa7f605e3a7d2b51e0947"
+      },
+      "series_id": "UPR8.LG5.GF175"
+     },
+     "series_id": "UPR8.LG5.GF175",
+     "team": "T3"
     }
    ]
   }
@@ -1155,8 +1453,33 @@
   "data/regen/gl3v/U/Us.L4.h5.s42.parquet": "955cc700b0ae53c22e1dff71c7cbafc73002aeeef68297a8ebca910ea7bc5d1e",
   "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
   "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7",
+  "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet": "ebf2563f7dce21ce7109f0d3d9d7aa9090565ba5121c5ccc05cd92119846cf37",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet": "1cf003ea1d0dd2c0e92891cff902a43e4e0b19a40ed0e0b90ffa2db68cdc1235",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet": "93e143e139ed1dfae3642a7f655417344f71b600a02cba9b8d6318fbb8238ef1",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet": "a66393b078f5cff7ca7bee56fe41f8d1b0cf84b7f86c75a703e8dba753883b40",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet": "74c89d865a054d79dd0542110b693bcccb602fc8a39b8f2fd0c626b85eae541e",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet": "379c5856012af50296720ef4ff61153cfaaa5a0a4b63b970b3f09925cf33e362",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet": "adb8b3be8287f8428962fcf57990bd9e4c53e049428aa7f605e3a7d2b51e0947",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet": "9303a2c1e942447b85ff97c43da42acf5397b6b466b3b31940fc487027a2b94c",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet": "0ab877556de41418166133db48c4aa13dc3624fb7f53c8490a1dfe95db1bfb7f",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet": "dc345b87b9ec2fbcb22d21c585e51b5976d652079226429d40634b1157684eca",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet": "d9731b2fb96b9dbf82597ba7645cb486ea21c2fe0c703869d1b0923b2d7fb3eb",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet": "4f683a073d5ba88b961c4072d9a209bd0725b383d2ed1494c6bf389162d5834c",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet": "9cb2314303bfb2e97e0081d7f858e88bd1191496bc9a564660e03c1061106a9b",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet": "ad2ac539faa20cfa8b8e205b3b4e890d9fbc1fcf882930df156ce34344440e1a",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet": "ed9bc1ba71e182b85498dc03b6a5472061f7b396be2215c9f518cc2fd591bd44",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet": "5818aa47e1e1ccd170ba783d0cba1e2d51d68aa2bd358fe735c8a59fb68094b8",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet": "21fd5ec6d1f4eb0f27d2a83e72ccaf4ce11f1c18135d2fcbc31c543d58da45b9",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet": "30059832ea6f4b4288a9b55a0d75899fc7108292952d32fc27ef8627e6ab934d",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet": "312805e059c65e17a66b7cde507c27c1b5154f62cbdee81e9c92b9ced4807749",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet": "0869772b1be10ca7359128df31451f7823729dff2fe46ea5e115fcc00f1bcc38",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet": "8bea04590bd0821dd58f99e60f7483b32996fa3559abf5f7dea79dedab6d97e3",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet": "5b7bc2209757235133235ff43c33eedd4cab8f18019e47fb83eda5a9597a47eb",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet": "32e04799c559b32607c170d6597c021e6cce8f202c633373547e2034ed597aed",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet": "4ca05bfaaf54afec3ade53eef42d39a892940ba9457985466a3787b5b425df4b",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet": "c7c64e16d86c2194394431f09b19e52b88c8c1a4df51fe82d7541786f457181c",
   "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50",
-  "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "6104d260b8a86c7996d31763b2f0d814d01c90353c1d746b623d03455e101dc5",
+  "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "30931f15e0dfba42dba23ea671d80b2da1956dc9645b7fe3f6bc3501dfeb1904",
   "docs/otchety/gl3v/STAT/FINAL_ZH2.csv": "245f2fb9cbcc9e5b4b5ab8a47414b8179074aab4c43d39076ff12c8f1fcd8df1",
   "docs/otchety/gl3v/STAT/NI_FIX.csv": "7ac3ba617e9aa3bbf02ea9a2673cd563be16f87c0056c03cc9b48b8bed1205eb",
   "docs/otchety/gl3v/TAB/T2019/T2019.csv": "89c9821ae75b51fd2ad119dc6e739607c3fec3b3308219d55a719c4af1ea97e0",

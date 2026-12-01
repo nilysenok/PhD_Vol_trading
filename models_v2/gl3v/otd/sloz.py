@@ -58,20 +58,29 @@ def build(src: Src, rel: int) -> Section:
     dec = (src.json(harj.S5_DEC), src.json(harj.S7_DEC), src.json(harj.C10_DEC), int(src.csv(harj.C10_INP)[0]["n_tickers"]))
     harrv = harj.harrv_ids(src.text(harj.SPEC))
     items = []
+    upr = lambda: harj.upr8_steps(src)  # noqa: E731  R12: версии UPR8 читаются из решений клеток (`UPR8/decisions_<клетка>.json`) лениво
+    dec = dec + (upr,)
     for r in v1:
         o = two.get((r["h"], r["model"], r["version"], r["kl"]))
         f, p = _fp(r, o, v2, dec)
-        items.append({"r": r, "o": o, "h": r["h"], "model": r["model"], "ctl": "контроль HAR-RV" in r["role"] or r["version"] in harrv,
+        cx = (upr().get(r["version"]) or {}).get("cx") or {} if o is None and r["version"].startswith("UPR8.") else {}
+        if cx.get("features") is not None:
+            f = _int(cx["features"])
+            p = _int(cx["params"]) if cx.get("params") is not None else p
+        items.append({"r": r, "o": o, "cx": cx, "h": r["h"], "model": r["model"], "ctl": "контроль HAR-RV" in r["role"] or r["version"] in harrv,
                       "feat": f, "params": p, "q": num(r["m17_dev"])})
     pareto(items)
     rows = []
     for it in items:
-        r, o = it["r"], it["o"]
+        r, o, cx = it["r"], it["o"], it["cx"]
         t_fit, t_pred = (num(o["fit_s"]), num(o["pred_ms"])) if o else (None, None)
+        if cx:  # версия UPR8: время — из решения клетки (медиана по моделям, прогноз — SBER на год; у HAR-J — время шага `wall_sec`)
+            t_fit = cx.get("fit_sec", cx.get("wall_sec"))
+            t_pred = cx["pred_sec"] * 1000 if cx.get("pred_sec") is not None else None
         rows.append([r["model"], r["h"], r["version"], _role(r["role"]), r["kl"], fmt(it["q"]), DASH if it["feat"] is None else str(it["feat"]), DASH if it["params"] is None else str(it["params"]),
                      (o or {}).get("components") or DASH, fmt(num(r["trees_mean"]), 0) if num(r["trees_mean"]) is not None else DASH,
                      fmt(t_fit, 4) if t_fit is not None else NOT_MEASURED, fmt(t_pred, 3) if t_pred is not None else NOT_MEASURED,
-                     (o or {}).get("time_note") or f"{NOT_MEASURED}: версии нет в {SLOZ2}", r["recommended"], it["par"], it["fea"]])
+                     (o or {}).get("time_note") or (f"UPR8: ход dev, медиана по моделям, прогноз — SBER на год ({harj.UPR8_DIR.format(cell=r['version'].split('.')[1])}, `cx`)" if cx else f"{NOT_MEASURED}: версии нет в {SLOZ2}"), r["recommended"], it["par"], it["fea"]])
     if not rows:
         raise OtdError("SLOZHNOST.csv пуст")
     rows += _hybrid(src, v2)

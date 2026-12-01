@@ -39,6 +39,19 @@ def report() -> str:
     return otchet.text(Src(ROOT), "нет git")
 
 
+@pytest.fixture(scope="module")
+def report11() -> str:
+    """Закрытый отчёт R11: пересборка по архиву своего выпуска (как `otchet.check_report` для закрытых), sha кода — из записи."""
+    from models_v2.gl3v.otd import render as _r
+    if not (G / "OTCHET_R11.md").is_file():
+        pytest.skip("OTCHET_R11.md не записан")
+    src = Src(ROOT, closed=11)
+    assert itog.release(src) == 11  # номер выпуска — из архива манифестов
+    m = _r.CODE_RE.search((G / "OTCHET_R11.md").read_text(encoding="utf-8"))
+    assert m is not None
+    return otchet.text(src, "нет git", m.group(1))
+
+
 def section(t: str, start: str) -> list:
     lines = t.split("\n")
     i = next(k for k, ln in enumerate(lines) if ln.startswith("## " + start))
@@ -112,14 +125,14 @@ def test_znach_new_family_bootstrap_and_window_columns_present(report):
         assert r[head.index("Статус")] == s["Статус"]
 
 
-def test_research_sections_are_outside_release_and_k1_status_from_registry(report):
+def test_research_sections_are_outside_release_and_k1_status_from_registry(report11):
     reg = rd("VERIFY_STATUS_ITOG.csv")
     k1 = [r for r in reg if (r["примечание"] or "").startswith("VERIFY_K1") or re.match(r"(T4)?K1[\s._]|S-K1", (r["объект"] or "").strip())]
-    titles = [ln for ln in report.split("\n") if ln.startswith("## (и")]
+    titles = [ln for ln in report11.split("\n") if ln.startswith("## (и")]
     assert len(titles) == 5 and all("вне выпуска R11" in t.split(";")[0] for t in titles)
     k1_titles = [t for t in titles if t.startswith(("## (и1)", "## (и1б)"))]
     assert all(("ждёт независимой проверки VERIFY_K1" in t) == (not k1) for t in k1_titles)
-    assert not re.search(r"T4K1|S-K1|MON|HS22′", "\n".join(section(report, "Итог:")))
+    assert not re.search(r"T4K1|S-K1|MON|HS22′", "\n".join(section(report11, "Итог:")))
 
 
 def test_k3_hypotheses_equal_independent_csv_and_stress_is_not_deferred(report):
@@ -143,13 +156,13 @@ def test_every_report_mutant_is_caught_and_honest_text_is_clean(report):
         assert m != report and itog.check_text(m), what
 
 
-def test_substituted_number_in_new_sections_is_caught_by_rebuild(report):
+def test_substituted_number_in_new_sections_is_caught_by_rebuild(report11):
     written = render.norm((G / "OTCHET_R11.md").read_text(encoding="utf-8"))
-    assert written == render.norm(report)
+    assert written == render.norm(report11)
     for start in ("(ж)", "(з)", "(и1)", "(и2)"):
-        sec = section(report, start)
+        sec = section(report11, start)
         ln = next(x for x in sec if x.startswith("| ") and re.search(r"\d,\d{3,}", x))
-        bad = report.replace(ln, re.sub(r"\d,\d{3,}", "9,9999", ln, count=1), 1)
+        bad = report11.replace(ln, re.sub(r"\d,\d{3,}", "9,9999", ln, count=1), 1)
         assert render.norm(bad) != written, start
 
 

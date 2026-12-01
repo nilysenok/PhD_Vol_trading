@@ -173,7 +173,10 @@ def test_new_versions_of_release_are_not_marked_reproduced():
     """Новое в выпуске (версии не из прежнего выпуска и блок `hybrid`, (109)) ждёт проверки (106), пока нет `VERIFY_R<выпуск>.md`; ожидание — из манифеста и архива."""
     docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
     items = new_items(docs, prevs)
-    assert any(k == "гибрид" for k, _, _ in items)  # R7: канал гибрида h5 — новый; R8: каналы C8 на трёх h
+    # блок гибрида есть у каждого h; «новым» он считается только при другом id против архива (R7: канал h5; R8: каналы C8; R12: id канала не менялся — новое только версии UPR8)
+    assert all(d.get("hybrid") for d in docs.values())
+    assert [k for k, i, _ in items if k == "гибрид"] == [("гибрид") for h, d in docs.items() if (prevs[h].get("hybrid") or {}).get("id") != d["hybrid"]["id"]]
+    assert items, "новое в выпуске есть всегда (версия или блок): иначе проверка пуста"
     backed = frozenset(v["series_id"] for d in docs.values() for v in d["versions"] if L8.backed(v)) | frozenset(d["hybrid"]["id"] for d in docs.values() if d.get("hybrid") and L8.backed_block(d["hybrid"]))
     assert pending_problems(items, (FL.ROOT / f"docs/otchety/gl3v/VERIFY_R{docs[5]['release']}.md").exists(), backed) == []  # статус не «ждёт проверки» — только при строках реестра вердиктов (для канала гибрида C8 — VERIFY_C8)
 
@@ -183,6 +186,9 @@ def test_mutation_new_item_marked_reproduced_is_caught():
     docs, prevs = {h: FL.load(h) for h in FL.HS}, {h: FL.prev(h) for h in FL.HS}
     fake = {h: FL.mutate(d, lambda x: x["hybrid"]["verify"].update(status="воспроизведено") if x.get("hybrid") else None) for h, d in docs.items()}
     assert pending_problems(new_items(fake, prevs), False)
+    no_hyb = {h: dict(p, hybrid=None) for h, p in prevs.items()}  # прежнего блока гибрида нет (как R7): гибрид — новое, и «воспроизведено» без проверки ловится
+    assert any(k == "гибрид" for k, _, _ in new_items(docs, no_hyb))
+    assert any(p.startswith("гибрид") for p in pending_problems(new_items(fake, no_hyb), False))
     no_prev = {h: dict(p, versions=[v for v in p["versions"] if v["series_id"] != docs[h]["versions"][0]["series_id"]]) for h, p in prevs.items()}
     bad = FL.mutate(docs[1], lambda x: x["versions"][0]["verify"]["required"].update(status="воспроизведено"))
     assert pending_problems(new_items({1: bad}, {1: no_prev[1]}), False)

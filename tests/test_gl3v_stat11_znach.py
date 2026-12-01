@@ -178,6 +178,17 @@ def hybrid_id(h: int, arch: bool) -> str:
     return json.loads(p.read_text(encoding="utf-8"))["hybrid"]["id"]
 
 
+def manifest_ids(h: int, arch: bool) -> set:
+    """Все series_id версий из манифеста: архив R10 или живой."""
+    p = R.ROOT / "docs/otchety/gl3v/FIX" / ("arhiv/FIX_h%d_e7419cd2.json" % h if arch else "FIX_h%d.json" % h)
+    return {v["series_id"] for v in json.loads(p.read_text(encoding="utf-8"))["versions"]}
+
+
+def base_id(cell: str) -> str:
+    """id версии в ячейке базы вида «Модель: id (KL…)»; у ячеек без id — вся ячейка."""
+    return cell.split(": ", 1)[1].split(" (", 1)[0] if ": " in cell else cell
+
+
 def r10_rows_problems(a: list, b: list, old: dict, new: dict) -> list:
     """Строки R10 в таблице R11. Канал горизонта в R11 заменён (`old[h]` → `new[h]`) — у такой строки законно другие столбцы гибрида, остальные (база, окно, m, статус) — прежние;
     у строк с прежним каналом все столбцы прежние, кроме p Холма: семейство общее, и замена канала h1 сдвигает порядок p."""
@@ -186,6 +197,10 @@ def r10_rows_problems(a: list, b: list, old: dict, new: dict) -> list:
         h = int(ra[1])
         if ra[4] != old[h] or rb[4] != new[h]:
             bad.append(f"канал строки {ra[:4]}: {ra[4]} → {rb[4]}, ожидалось {old[h]} → {new[h]}")
+            continue
+        if ra[5] != rb[5]:  # база заменена после R10: прежний id — в архиве R10, новый — в живом манифесте (id из манифестов); остальные столбцы законно другие
+            if ra[:4] != rb[:4] or base_id(ra[5]) not in manifest_ids(h, True) or base_id(rb[5]) not in manifest_ids(h, False) or base_id(ra[5]) == base_id(rb[5]):
+                bad.append(f"{ra[:4]} база {ra[5]} → {rb[5]}: замена не подтверждена манифестами")
             continue
         skip = HOLM_COLS | (HYB_COLS if old[h] != new[h] else set())
         bad += [f"{ra[:4]} столбец {j}: {ra[j]} ≠ {rb[j]}" for j in range(len(ra)) if j not in skip and ra[j] != rb[j]]

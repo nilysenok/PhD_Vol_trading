@@ -11,9 +11,28 @@ from pathlib import Path
 import numpy as np
 
 from models_v2.gl3v.common import reestr
+from models_v2.gl3v.stat import series as S
+from models_v2.gl3v.t4c9 import repfix9 as RF
+from models_v2.gl3v.t4k1 import inp
 from models_v2.gl3v.t4k1s import calc as CA, io as IO, ladder as LD, repfull
 
 TOL = IO.TOL
+
+
+def release_snapshot(h: int, refs: dict, key) -> dict | None:
+    """Снимок FIX того выпуска, под которым записаны справочные ряды «модель + K1s» (класс № 178/215): живой манифест переиздаётся, закрытая проверка его не читает.
+    Выпуск восстанавливается по рядам баз (`lb_s*` в файлах X.*), не по времени: первый из (живой, архивы) с теми же рядами точных версий всех моделей h. Нет совпадения — None (живой, проверка красная)."""
+    cands = [RF.live_paths()] + [RF.archive_paths(r) for r in sorted(RF.archive_revs(), reverse=True)]
+    for paths in cands:
+        snap = RF.snapshot_of(paths)
+        try:
+            with S.use_snapshot(snap):
+                if all(len(fs) == len(r["lnf0"]) and all(np.array_equal(np.log(f), x) for f, x in zip(fs, r["lnf0"]))
+                       for n, r in refs.items() for fs in [inp.model_frames(h, n, key, "dev")[0]]):
+                    return snap
+        except Exception:  # noqa: BLE001 — выпуск без нужной версии или другой ключ: не он
+            continue
+    return None
 
 
 def check_dev(h: int, out: Path = IO.OUT, path: Path = reestr.REESTR) -> list:
@@ -23,7 +42,8 @@ def check_dev(h: int, out: Path = IO.OUT, path: Path = reestr.REESTR) -> list:
         old = IO.load_dev(h, out)
     except (FileNotFoundError, ValueError) as e:
         return [f"h{h}: нет рядов или чужая шапка ({e})"]
-    new = CA.compute(h, "dev", True, True, True, lambda *_: None)
+    with S.use_snapshot(release_snapshot(h, old["refs"], old["key"])):
+        new = CA.compute(h, "dev", True, True, True, lambda *_: None)
     new_ser = new["ser"] | {"B0": new["key"]["lb0"].to_numpy(float)}
     for k in CA.VARIANTS + ("B0",):
         dv = float(np.abs(old["ser"][k] - new_ser[k]).max())
@@ -49,7 +69,9 @@ def check_full(out: Path = IO.OUT) -> list:
     bad = []
     for h, n in repfull.names().items():
         old = IO.load_full(h, n, out)
-        new = CA.compute_full(h, n, log=lambda *_: None)
+        dev = IO.load_dev(h, out)
+        with S.use_snapshot(release_snapshot(h, dev["refs"], dev["key"])):
+            new = CA.compute_full(h, n, log=lambda *_: None)
         if not np.array_equal(old["g2"], new["g2"]) or float(np.abs(old["lnf"] - new["lnf"]).max()) > TOL:
             bad.append(f"h{h} full K1s: ряд не совпал с пересчётом")
     return bad

@@ -73,7 +73,7 @@ def build(src: Src) -> Doc:
                     simple = need(svst, "SVOD/STATUSY", модель=m, h=h)["простая версия"]
                     rows.append([m, str(h), diss, cur, best, simple, goal, f"фиксация ({stat})"])
                 elif m == "Гибрид":
-                    rows += _hybrid(h, fix, zh1, diss, goal, stat)
+                    rows += _hybrid(h, fix, zh1, diss, goal, stat, hyb_simple(src, fix[h], h) if release(src) >= 12 else DASH)
                 else:
                     r = roles(fix[h], m, h)
                     if r["exact"] is None or r["rec"] is None:
@@ -92,7 +92,25 @@ def build(src: Src) -> Doc:
     return Doc("OTD_T1", "Таблица 1 — семь моделей на трёх горизонтах (Ж-318 п. 4)", notes, [Section("Таблица 1", COLS, rows, key=2, tag="T1")], used)
 
 
-def _hybrid(h: int, fix: dict, zh1: list, diss: str, goal: str, stat: str) -> list:
+ABL_CSV, ABL_MD = P + "T4/ABL/ABL_TABLE.csv", P + "T4/ABL/ABL.md"
+
+
+def hyb_simple(src: Src, fix: dict, h: int) -> str:
+    """Простая версия гибрида R12 ((134)): блок `hybrid.simple` манифеста сверяется со строкой `T4/ABL/ABL_TABLE.csv` (числа) и перечнем кандидатов `ABL.md` (имя); печатаются числа таблицы абляции."""
+    sm = (fix.get("hybrid") or {}).get("simple")
+    if sm is None:
+        raise OtdError(f"гибрид h={h}: в манифесте FIX нет блока hybrid.simple (выпуск R12)")
+    r = need(src.csv(ABL_CSV), "ABL_TABLE", h=h, id=sm["stage"])
+    if sm["id"] != f"T4ABLH{h}.{sm['stage']}" or r["role"] != "off" or abs(float(r["m17_full"]) - float(sm["numbers"]["m17_full"])) > 1e-9 or abs(float(r["m17_dev"]) - float(sm["numbers"]["m17_dev"])) > 1e-9:
+        raise OtdError(f"гибрид h={h}: простая версия манифеста {sm['id']} не совпадает со строкой ABL_TABLE.csv")
+    cand = next((ln for ln in src.lines(ABL_MD) if ln.startswith(f"- **h = {h} (") and "Кандидаты на исключение" in ln), "")
+    if f" {sm['stage']}" not in cand.split("Кандидаты на исключение", 1)[-1]:
+        raise OtdError(f"гибрид h={h}: {sm['stage']} не назван кандидатом на исключение в ABL.md")
+    return (f"{sm['id']}: {fmt(float(r['m17_full']))} ({sm['kl']}; атомов {r['atoms_b']} → {r['atoms']}, М17 dev {fmt(float(r['m17_dev_b']))} → {fmt(float(r['m17_dev']))}; "
+            f"кандидат абляции по правилу (134): {r['text']}; исследовательская, не канал выпуска)")
+
+
+def _hybrid(h: int, fix: dict, zh1: list, diss: str, goal: str, stat: str, simple: str = DASH) -> list:
     """Гибрид выпуска FIX R8, (114): одна строка на горизонт — канал блока `hybrid` манифеста FIX_h<h>.json (резерва нет); подпись канала — из `FINAL_ZH1.csv`."""
     desc = need(zh1, "FINAL_ZH1", family="main", window="full", h=h, hyp="H1.4")["hybrid"]
     hy = fix[h].get("hybrid")
@@ -100,7 +118,7 @@ def _hybrid(h: int, fix: dict, zh1: list, diss: str, goal: str, stat: str) -> li
         raise OtdError(f"гибрид h={h}: в FIX_h{h}.json нет блока hybrid (выпуск R8)")
     if not desc.startswith(hy["id"] + ":"):
         raise OtdError(f"гибрид h={h}: подпись канала в FINAL_ZH1 «{desc[:40]}» не начинается с id канала FIX {hy['id']}")
-    return [["Гибрид", str(h), diss, f"{fmt(float(hy['numbers']['m17_full']))} ({hy['id']}; {hy['stage']})", desc, DASH, goal, stat]]
+    return [["Гибрид", str(h), diss, f"{fmt(float(hy['numbers']['m17_full']))} ({hy['id']}; {hy['stage']})", desc, simple, goal, stat]]
 
 
 def lint(rows: list) -> None:

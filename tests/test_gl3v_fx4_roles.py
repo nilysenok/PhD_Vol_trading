@@ -9,6 +9,7 @@ import csv
 from pathlib import Path
 
 import pytest
+import test_gl3v_fixt_lib as FL
 
 from models_v2.gl3v.common import fix_h, fix_h_r4 as R4
 
@@ -81,14 +82,28 @@ def test_h5_exact_by_126_prior_exact_as_separate_rows_recommended_unchanged(plan
         prev = [v for v in vs if v["model"] == m and v["series_id"] == PREV_EXACT[(h, m)]]
         assert len(prev) == 1 and prev[0]["role"].startswith("extra:прежняя точная") and not prev[0]["recommended"] and prev[0]["r4"]["roles"] == []
         rec = [v for v in vs if v["model"] == m and v["recommended"]]
-        assert [v["series_id"] for v in rec] == [RECOMMENDED[(h, m)]]
+        # ожидание — из архива R11 (класс № 224 г): рекомендованная та же, либо заменена версией UPR8 ((134)), тогда прежняя рекомендованная осталась строкой без ролей
+        old_rec = [v["series_id"] for v in FL.chain(h, 11)["versions"] if v["model"] == m and v["recommended"]]
+        assert old_rec == [RECOMMENDED[(h, m)]]
+        assert len(rec) == 1
+        if rec[0]["series_id"] != old_rec[0]:
+            assert rec[0]["series_id"].startswith("UPR8.") and "recommended" in rec[0]["r4"]["roles"]
+            kept = [v for v in vs if v["model"] == m and v["series_id"] == old_rec[0]]
+            assert len(kept) == 1 and not kept[0]["recommended"] and kept[0]["r4"]["roles"] == []
         assert ex[0]["r4"]["roles"] == ["exact"]  # у модели есть отдельная простая версия — «простейшая» ей не достаётся
 
 
 def test_prior_exact_remain_exact_where_they_are_minimum(plans):
     """Горизонты 1 и 22 не меняются: HAR-J h1 — FINAL; h22 — J1b, FINAL отдельной строкой; XGBoost h1 — S1, h22 — Kc."""
     got = {(h, v["model"]): v["series_id"] for h in (1, 22) for v in versions(plans[h]) if v["role"] == "exact"}
-    assert got[(1, "HAR-J")] == "T1-FULL-FINAL" and got[(22, "HAR-J")] == "T1c10.J1b"
+    # R12 ((126), (135)): точная HAR-J h22 — UPR8.HJ22.N1 (dev меньше, чем у прежней точной J1b); прежняя точная — по архиву R11 — осталась отдельной строкой без ролей
+    assert got[(1, "HAR-J")] == "T1-FULL-FINAL" and got[(22, "HAR-J")] == "UPR8.HJ22.N1"
+    old22 = [v["series_id"] for v in FL.chain(22, 11)["versions"] if v["model"] == "HAR-J" and v["role"] == "exact"]
+    assert old22 == ["T1c10.J1b"]
+    vs22 = {v["series_id"]: v for v in versions(plans[22]) if v["model"] == "HAR-J"}
+    assert vs22[old22[0]]["role"].startswith("extra:прежняя точная") and vs22[old22[0]]["r4"]["roles"] == []
+    assert vs22["UPR8.HJ22.N1"]["numbers"]["m17_dev"] < vs22[old22[0]]["numbers"]["m17_dev"]
+    assert "T1-FULL-FINAL" in vs22 and vs22["T1-FULL-FINAL"]["r4"]["roles"] == []  # FINAL — отдельной строкой
     assert got[(1, "XGBoost")] == "T2S5.S1" and got[(22, "XGBoost")] == "T2S4.Kc"
 
 

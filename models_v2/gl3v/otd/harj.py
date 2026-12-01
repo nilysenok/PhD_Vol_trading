@@ -19,6 +19,21 @@ ABL = ("Ad", "Aw", "Am")  # абляция S3: дневной, недельны�
 F_ARCH, F_FIX = P + "FIX/arhiv/FIX_h{h}_" + OLD + ".json", P + "FIX/FIX_h{h}.json"
 
 
+UPR8_MD, UPR8_DIR = P + "UPR8/UPR8.md", P + "UPR8/decisions_{cell}.json"
+
+
+def upr8_steps(src: Src) -> dict:
+    """Ступени UPR8 из `UPR8/decisions_<клетка>.json` (клетки — коды `###`-заголовков `UPR8.md`): id -> шаг со сложностью `cx` (признаки, параметры, время)."""
+    cells = re.findall(r"^### .+? \(`(\w+)`\)\s*$", src.text(UPR8_MD), flags=re.M)
+    if not cells:
+        raise OtdError("UPR8.md: нет клеток")
+    out = {}
+    for c in cells:
+        for st in src.json(UPR8_DIR.format(cell=c))["steps"]:
+            out[st["id"]] = st
+    return out
+
+
 def harrv_ids(spec: str) -> set:
     """Идентификаторы HAR-RV (без скачков) — строка SPEC_MIN «HAR-RV (`…`, `…`)»."""
     m = re.search(r"HAR-RV \(([^)]*)\)", spec)
@@ -49,6 +64,7 @@ def build(src: Src) -> Doc:
         v2, s5 = src.csv(V2), src.json(S5_DEC)
         s7, c10 = src.json(S7_DEC), src.json(C10_DEC)
         ntick = int(src.csv(C10_INP)[0]["n_tickers"])
+        upr = lambda: upr8_steps(src)  # noqa: E731  читается только для версий `UPR8.*`: закрытые выпуски до R12 входов UPR8 не получают
         rel = release(src)  # номер текущего выпуска — из манифеста, не литералом
         rows = []
         for h in HS:
@@ -64,20 +80,24 @@ def build(src: Src) -> Doc:
             phases += [(v, "после исправления: прежняя простая (выпуск R7), вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя простая")]
             phases += [(v, "после исправления: прежняя рекомендованная, вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя рекомендованная")]
             phases += [(v, "после исправления: справочно (выпуск R9)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:справочно")]
+            phases += [(v, "после исправления: прежняя точная и простая (выпуски R9–R11), вытеснена в R12 по (126)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя точная и простая")]
             phases += [(v, f"после исправления (текущий FIX R{rel})", False, F_FIX) for v in hj_cur if v["role"] == "simple"]
             phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
             phases += [(ex_c[0], "точная (оба выпуска)" if same else f"точная (текущий FIX R{rel})", False, F_FIX)]
             for v, ph, old_f, f in phases:
-                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick)))
+                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr)))
         for h in (1, 5):
             rows += _abl(src, h)
     jumps = {s["id"]: bool(s["jump"]) for g in (s5, s7) for k, x in g.items() if k in ("h1", "h5") for s in x["steps"]}
     jumps |= {f"T1c10.{s['cand']}": True for k in ("j1", "h5") for s in c10[k]["steps"] if s["cand"] in ("J1a", "J1b", "E1")}  # блок скачков есть у всех версий C10 (замена пяти столбцов одним или общий коэффициент w+m)
+    if any(r[0].startswith("UPR8.HJ") for r in rows):  # R12: блок скачков версии UPR8 — `cfg.jump` решения клетки (N1: доля скачка при трёх признаках)
+        jumps |= {sid: bool(st["cfg"]["jump"]) for sid, st in upr().items() if sid.startswith("UPR8.HJ")}
     lint(rows, harrv, jumps)
     notes = [
         "До исправления «простая» и «рекомендованная» версии HAR-J на деле были HAR-RV (без компоненты скачков): `T1S.S1`, `T1S2.R1` (h = 1), `T1-U5-K6x0` (h = 5). Идентификаторы — архивный выпуск `FIX/arhiv/FIX_h{1,5}_" + OLD + ".json`; список HAR-RV — `T1/S4/SPEC_MIN.md`.",
         "После исправления: в выпуске R7 — `T1S4.h1.R1`, `T1S4.h5.Cjfe` (HAR-J со скачком ln J); в выпуске R8 простая и рекомендованная h = 1 — `T1S5.h1.Z.K1E1` ((116); `T1S4.h1.R1` вытеснена); в выпусках R9 и R10 (версии HAR-J в R10 те же, что в R9) h = 1 без изменений, простая и рекомендованная h = 5 — `T1S7.h5.Z.E2P6` ((123); прежние `T1c10.E1` и `T1S4.h5.Cjfe` — отдельными строками), h = 22 — `T1c10.J1b` ((122): блок скачков — одна доля скачка за месяц; `T1c10.J1a` — справочно) и она же точная, простая и рекомендованная ((125) Б1: наименьший М17 dev среди проверенных версий); `T1-FULL-FINAL` (пять столбцов скачков) на h = 22 — прежняя точная отдельной строкой, на h = 1 и h = 5 остаётся точной (Ж-317 п. 2). Версии HAR-RV остались контролем, не заменой (101). Все М17 — по ряду версии с её КЛ (М17 dev — шкала О, окно dev 2017–2021; М17 full — 2017–2025, просмотр).",
         "Признаков и параметров — `STAT/SLOZHNOST_V2.csv`; версии выпусков R8 и R9 — решения листов (`T1/S5/decision.json`, `T1/S7/decision.json`, `T1/C10/decision.json`): параметры модели без слоя калибровки; наклоны версий C10 = параметры − (компонент − 1) − число бумаг (`T1/C10/dev_inputs.csv`). Спецификации — `T1/S4/SPEC_MIN.md`, `S4_DEV.md`, `T1/S7/S7_CARD.md`, `T1/C10/CARD.md`; абляция — `T1/S3/S3_DEV.md`, `decision.json`; h = 22: подмены не было, до R9 все роли HAR-J — `T1-FULL-FINAL` (со скачками).",
+        "Выпуск R12 ((134), (135)): h = 22 — `UPR8.HJ22.N1` (без дневного члена: ln RV^w и ln RV^m раздельно плюс доля скачка) — точная и простая по (126), `T1c10.J1b` — прежняя точная и простая отдельной строкой; признаки и параметры версий UPR8 — из `UPR8/decisions_<клетка>.json` (сложность выбранной ступени, параметры без слоя КЛ), описание — `UPR8/UPR8.md`.",
     ]
     ver = [r for r in rows if r[0] and r[9] == DASH]
     abl = [r for r in rows if r[9] != DASH]
@@ -89,12 +109,16 @@ def build(src: Src) -> Doc:
 
 def _fp(sid: str, h: int, v2: list, dec: tuple) -> tuple:
     """(признаков, параметров, источник): строка SLOZHNOST_V2, а для версий выпусков R8–R9 — шаг решения листа (S5, S7, C10; одно определение: параметры без слоя КЛ)."""
-    s5, s7, c10, ntick = dec
+    s5, s7, c10, ntick, upr = dec
     got = [r for r in v2 if r["model"] == "HAR-J" and r["h"] == str(h) and r["version"] == sid]
     if got and any((r["features"], r["params"]) != (got[0]["features"], got[0]["params"]) for r in got):
         raise OtdError(f"SLOZHNOST_V2.csv: неоднозначная строка HAR-J h={h} {sid}")
     if got:
         return got[0]["features"], got[0]["params"], V2
+    if sid.startswith("UPR8."):  # R12: версии UPR8 — сложность из решения клетки (параметры без слоя КЛ)
+        cx = (upr().get(sid) or {}).get("cx") or {}
+        if cx.get("params") is not None:
+            return str(int(cx["features"])), str(int(cx["params"])), UPR8_DIR.format(cell=sid.split(".")[1])
     for d, srcf in ((s5, S5_DEC), (s7, S7_DEC)):
         st = [s for s in d.get(f"h{h}", {}).get("steps", []) if s["id"] == sid]
         if len(st) == 1:

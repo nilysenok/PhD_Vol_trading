@@ -56,8 +56,33 @@ def test_t1s5_roles_of_live_fix_h1_have_jump_by_t1s5_own_spec():
 
 
 def test_every_harj_role_in_fix_has_jump_feature_h22():
-    """h22: все роли HAR-J (точная, простая, рекомендованная) — `T1-FULL-FINAL` с блоком скачков; счёта не нужно."""
+    """h22: все роли HAR-J (точная, простая, рекомендованная) держат версию с блоком скачков; счёта не нужно.
+    R12: роли держит `UPR8.HJ22.N1` (без дневного члена + доля скачка, (126), (135)): `s4_spec` её не знает (дефект кода — см. xfail ниже), поэтому скачок проверяется по её листу (`upr8.lad.merged`)."""
+    bad = S.roles_without_jump({22: live(22)})
+    assert all(sid.startswith("UPR8.HJ22.") for _, sid, _ in bad), bad  # кроме версий UPR8 — прежней проверкой чисто
+    held = [v["series_id"] for v in live(22)["versions"] if v["model"] == "HAR-J" and v["r4"]["roles"]]
+    assert held and all(jump_by_own_spec(22, s) is True for s in held if s.startswith("UPR8.HJ22.")), held
+    assert [b[1] for b in bad] == [s for s in held if s.startswith("UPR8.HJ22.")]  # нарушения проверки — ровно версии UPR8 (неизвестная ей спецификация)
+
+
+@pytest.mark.xfail(strict=True, reason="дефект кода R12: `s4_spec.spec_of_series_id` не знает версии UPR8 -> `roles_without_jump` считает роль UPR8.HJ22.N1 без скачков (RED_R12.md, Р9-T12d)")
+def test_s4_spec_knows_upr8_versions_defect():
     assert S.roles_without_jump({22: live(22)}) == []
+
+
+def test_mutant_upr8_without_jump_is_caught(monkeypatch):
+    """Мутант: ступень UPR8 с `jump=False` (HAR-RV) — проверка по собственной спецификации листа отказывает."""
+    from dataclasses import replace
+
+    from models_v2.gl3v.upr8 import lad as LAD
+
+    monkeypatch.setattr(LAD, "merged", lambda cell, ks: replace(LAD.S.BASE[cell], jump=False))
+    with pytest.raises(AssertionError):
+        jump_by_own_spec(22, "UPR8.HJ22.N1")
+    monkeypatch.undo()
+    assert jump_by_own_spec(22, "UPR8.HJ22.N1") is True
+    with pytest.raises(AssertionError):
+        jump_by_own_spec(22, "UPR8.HJ22.NOPE")
 
 
 def _arh(h: int, commit: str) -> dict:
@@ -130,6 +155,14 @@ def jump_by_own_spec(h: int, sid: str) -> bool | None:
             return S.has_jump(C10.h5_spec(name).regs)
         steps = json.loads((S.ROOT / "docs/otchety/gl3v/T1/C10/decision.json").read_text(encoding="utf-8"))["j1"]["steps"]
         return any(s["cand"] == name and str(s["jump"]) == "1" for s in steps)
+    if sid.startswith("UPR8.HJ"):  # R12: версия UPR8 (Ж-323, «компонента скачков обязательна»): спецификация ступени — `upr8.lad.merged` (база клетки + изменения ступени), флаг `jump`
+        from models_v2.gl3v.upr8 import lad as LAD
+
+        m = re.fullmatch(r"UPR8\.(HJ(\d+))\.([A-Za-z0-9]+)", sid)
+        assert m and int(m[2]) == h and m[3] in LAD.S.CAND[m[1]], sid  # неизвестная ступень — ошибка, не молчаливый пропуск
+        sp = LAD.merged(m[1], [m[3]])
+        assert sp.jump is True and sp.jt == ("share22" if h == 22 else "lnJ"), sid  # скачок есть и в нужной форме (доля скачка за 22 сессии на h22)
+        return True
     return None
 
 
