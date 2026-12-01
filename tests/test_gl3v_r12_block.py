@@ -73,7 +73,8 @@ def plans():
 
 
 def test_release_is_12():
-    assert R4.RELEASE == 12
+    """Закрытый R12; с R13 номер выпуска растёт (класс № 224 г): свойство «блок простой версии введён в R12» — RELEASE ≥ 12."""
+    assert R4.RELEASE >= 12
 
 
 @pytest.mark.parametrize("h", (1, 5, 22))
@@ -151,7 +152,8 @@ def _write(h: int, doc: dict, tmp_path: Path) -> Path:
 
 
 def test_freeze_release_12_simple_at_every_h_and_check_green(frozen):
-    assert _load(frozen, 1)["release"] == 12 and _load(frozen, 1)["hybrid"]["simple"]["stage"] == "A_L" and _load(frozen, 5)["hybrid"]["simple"]["stage"] == "HH_B"
+    """Закрытый R12: номер выпуска — действующий (RELEASE ≥ 12, класс № 224 г); блок простой версии гибрида на каждом h."""
+    assert R4.RELEASE >= 12 and _load(frozen, 1)["release"] == R4.RELEASE and _load(frozen, 1)["hybrid"]["simple"]["stage"] == "A_L" and _load(frozen, 5)["hybrid"]["simple"]["stage"] == "HH_B"
     assert fix_h.check(1, frozen) == 0 and fix_h.check(5, frozen) == 0
 
 

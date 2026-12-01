@@ -82,12 +82,12 @@ def test_h5_exact_by_126_prior_exact_as_separate_rows_recommended_unchanged(plan
         prev = [v for v in vs if v["model"] == m and v["series_id"] == PREV_EXACT[(h, m)]]
         assert len(prev) == 1 and prev[0]["role"].startswith("extra:прежняя точная") and not prev[0]["recommended"] and prev[0]["r4"]["roles"] == []
         rec = [v for v in vs if v["model"] == m and v["recommended"]]
-        # ожидание — из архива R11 (класс № 224 г): рекомендованная та же, либо заменена версией UPR8 ((134)), тогда прежняя рекомендованная осталась строкой без ролей
+        # ожидание — из архива R11 (класс № 224 г): рекомендованная та же, либо заменена версией UPR8 ((134)) или UPR11 ((138), R13), тогда прежняя рекомендованная осталась строкой без ролей
         old_rec = [v["series_id"] for v in FL.chain(h, 11)["versions"] if v["model"] == m and v["recommended"]]
         assert old_rec == [RECOMMENDED[(h, m)]]
         assert len(rec) == 1
         if rec[0]["series_id"] != old_rec[0]:
-            assert rec[0]["series_id"].startswith("UPR8.") and "recommended" in rec[0]["r4"]["roles"]
+            assert rec[0]["series_id"].startswith(("UPR8.", "UPR11.")) and "recommended" in rec[0]["r4"]["roles"]
             kept = [v for v in vs if v["model"] == m and v["series_id"] == old_rec[0]]
             assert len(kept) == 1 and not kept[0]["recommended"] and kept[0]["r4"]["roles"] == []
         assert ex[0]["r4"]["roles"] == ["exact"]  # у модели есть отдельная простая версия — «простейшая» ей не достаётся

@@ -85,25 +85,37 @@ def _tree(*dirs):
     return {str(p): _sha(p) for d in dirs for p in sorted(d.rglob("*")) if p.is_file()}
 
 
-def test_republish_check_independent_of_live_fix(old_state):
-    """Расследование № 222 (б): до правки check читал живой FIX, где пар `.both` h5/h22 в реестре нет, и отказывал (xfail strict)."""
+def test_republish_check_fresh_for_snapshot_release_and_red_for_live(old_state, old_fix):
+    """Расследование № 222 (б), заменено в R13 (класс № 224 г): `--check` сверяет свежесть снимка с выпуском манифестов.
+    На манифестах, с которых снят снимок, зелёный; на манифестах другого выпуска (живой FIX) — красный «не того выпуска»."""
     reg, doc, dat = old_state
-    assert run.check(doc, dat, reg, spec.FIX_DIR) == []
+    assert run.check(doc, dat, reg, old_fix) == []
+    live = run.check(doc, dat, reg, spec.FIX_DIR)
+    assert live and all("не того выпуска" in b for b in live)
 
 
-def test_check_never_touches_live_manifests(old_state, monkeypatch):
+def test_check_takes_units_from_snapshot_not_rebuilt(old_state, old_fix, monkeypatch):
     reg, doc, dat = old_state
-    boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("check обратился к живому FIX"))  # noqa: E731
+    boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("check пересобрал единицы из FIX"))  # noqa: E731
     monkeypatch.setattr(spec, "all_units", boom)
-    monkeypatch.setattr(spec, "fix_manifest", boom)
     monkeypatch.setattr(spec, "units_all", boom)
-    assert run.check(doc, dat, reg, spec.FIX_DIR / "нет-такого-каталога") == []
+    assert run.check(doc, dat, reg, old_fix) == []
 
 
-def test_check_writes_nothing(old_state):
+def test_check_reads_manifests_only_from_given_fix_dir(old_state, old_fix, monkeypatch):
+    """Манифесты — только из переданного каталога (на живой FIX не смотрит)."""
+    reg, doc, dat = old_state
+    seen = []
+    real = spec.fix_manifest
+    monkeypatch.setattr(spec, "fix_manifest", lambda h, fix_dir=spec.FIX_DIR, suffix="": (seen.append(fix_dir), real(h, fix_dir, suffix))[1])
+    assert run.check(doc, dat, reg, old_fix) == []
+    assert seen and all(d == old_fix for d in seen)
+
+
+def test_check_writes_nothing(old_state, old_fix):
     reg, doc, dat = old_state
     before = _tree(doc, dat) | {"reg": _sha(reg)}
-    run.check(doc, dat, reg)
+    assert run.check(doc, dat, reg, old_fix) == []  # свежий снимок: проверка доходит до пересборки, а не отказывает рано
     assert _tree(doc, dat) | {"reg": _sha(reg)} == before
 
 
@@ -118,8 +130,8 @@ def test_no_snapshot_and_tampered_snapshot_refuse(old_state):
     assert "нет снимка" in run.check(doc, dat, reg)[0]
 
 
-def test_snapshot_unit_with_substituted_number_is_caught(old_state):
-    """Согласованная подмена (sha пересчитан): число манифеста в снимке не сходится с пересчётом ряда."""
+def test_snapshot_unit_with_substituted_number_is_caught(old_state, old_fix):
+    """Согласованная подмена (sha пересчитан): число манифеста в снимке не сходится с пересчётом ряда (манифесты — свежие для снимка, R13)."""
     reg, doc, dat = old_state
     s = json.loads((doc / spec.SNAP_NAME).read_text(encoding="utf-8"))
     u = next(x for x in s["units"] if x["src"] == "fix")
@@ -127,7 +139,7 @@ def test_snapshot_unit_with_substituted_number_is_caught(old_state):
     s["units_sha256"] = hashlib.sha256(json.dumps(s["units"], sort_keys=True).encode()).hexdigest()
     (doc / spec.SNAP_NAME).write_text(json.dumps(s), encoding="utf-8")
     with pytest.raises(ValueError, match="манифест"):
-        run.check(doc, dat, reg)
+        run.check(doc, dat, reg, old_fix)
 
 
 def test_snapshot_keeps_manifest_sha(old_state, old_fix):

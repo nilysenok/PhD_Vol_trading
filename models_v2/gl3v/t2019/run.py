@@ -52,7 +52,7 @@ def compute(path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR, units: lis
             if kind == ("hyb",):
                 r, fr = hyb.hyb_row(u, units, frames)
             elif kind == ("res",):
-                r, fr = hyb.res_row(u, {(x["id"], x["h"]): x for x in rows}, frames)
+                r, fr = hyb.res_row(u, {(x["id"], x["h"]): x for x in rows}, frames, fix_dir)
             else:
                 r, fr = calc.unit_row(u)
             rows.append(r)

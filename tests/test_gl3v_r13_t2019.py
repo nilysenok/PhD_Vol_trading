@@ -69,6 +69,32 @@ def test_reissued_manifest_same_release_is_stale(tmp_path):
     assert len(st) == 1 and "h22" in st[0] and "переиздан" in st[0]
 
 
+def test_mutation_manifest_number_substituted_same_release_is_red_in_check(tmp_path):
+    """Мутант «снимок с подменённым числом»: число версии в манифесте того же выпуска изменено после `--write` — `--check` красный по свежести."""
+    fix = _fix(tmp_path, 13)
+    doc = tmp_path / "doc"
+    doc.mkdir()
+    spec.save_snapshot(doc, [], fix)
+    m = json.loads((fix / "FIX_h5.json").read_text(encoding="utf-8"))
+    m["versions"][0]["numbers"]["m17_full"] += 0.01
+    (fix / "FIX_h5.json").write_text(json.dumps(m), encoding="utf-8")
+    bad = run.check(doc, tmp_path / "d", tmp_path / "R.csv", fix)
+    assert len(bad) == 1 and "h5" in bad[0] and "переиздан" in bad[0]
+
+
+def test_mutation_snapshot_manifest_sha_substituted_is_red_in_check(tmp_path):
+    """Мутант «подменённый снимок»: в снимке подменён sha манифеста (список единиц согласован) — красный, а не зелёный."""
+    fix = _fix(tmp_path, 13)
+    doc = tmp_path / "doc"
+    doc.mkdir()
+    spec.save_snapshot(doc, [], fix)
+    s = json.loads((doc / spec.SNAP_NAME).read_text(encoding="utf-8"))
+    s["manifests_sha256"]["1"] = "0" * 64
+    (doc / spec.SNAP_NAME).write_text(json.dumps(s), encoding="utf-8")
+    bad = run.check(doc, tmp_path / "d", tmp_path / "R.csv", fix)
+    assert len(bad) == 1 and "h1" in bad[0]
+
+
 def test_no_snapshot_is_not_stale_message(tmp_path):
     assert spec.stale(tmp_path, _fix(tmp_path, 13)) == []  # об отсутствии снимка говорит load_snapshot
     assert run.check(tmp_path, tmp_path / "d", tmp_path / "R.csv", _fix(tmp_path, 13)) == [f"{spec.SNAP_NAME}: нет снимка единиц (сначала --write)"]

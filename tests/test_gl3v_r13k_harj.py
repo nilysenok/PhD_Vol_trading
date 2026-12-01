@@ -35,8 +35,11 @@ def test_roles_and_exact_unchanged(monkeypatch, h):
 
 
 @pytest.mark.parametrize("h", [1, 5])
-def test_without_verdict_freeze_is_refused_only_for_that(h):
-    """Заморозка только после вердикта «воспроизведено» по UPR11: нет строки в реестре — единственное препятствие."""
+def test_without_verdict_freeze_is_refused_only_for_that(monkeypatch, h):
+    """Заморозка только после вердикта «воспроизведено» по UPR11: нет строки в реестре — единственное препятствие.
+    Боевой реестр уже содержит вердикт (01.12), поэтому строки версии UPR11 из него убираются подменой читателя (класс № 224 г)."""
+    rows = [r for r in V.read_registry() if not str(r[0]).startswith(NEW[h])]
+    monkeypatch.setattr(V, "read_registry", lambda path=V.REGISTRY: rows)
     pl = fix_h.plan(h)
     bl = fix_h.blockers(pl)
     assert len(bl) == 1 and NEW[h] in bl[0] and "нет вердикта" in bl[0]
