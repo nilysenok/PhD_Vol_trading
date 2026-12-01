@@ -1,0 +1,263 @@
+id,величина,было,источник_было,стало,значение_исходное,источник_файл,источник_место,sha256_16,вывод,статус
+N001,HAR-J h1 точная: входов,25,FIX/arhiv/FIX_h1_93f1170d.json,25,25.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T1-FULL-FINAL].n_inputs,58f03e31ab5a287b,нет,не изменилось
+N002,HAR-J h1 точная: М17 dev,"0,2836",FIX/arhiv/FIX_h1_93f1170d.json,"0,2836",0.2836106420018244,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T1-FULL-FINAL].numbers.m17_dev,58f03e31ab5a287b,нет,не изменилось
+N003,"HAR-J h1 точная: было, входов",,,25,25.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1-FULL-FINAL].n_inputs,4598b13546b87683,нет,нет источника «было»
+N004,"HAR-J h1 точная: было, М17 dev",,,"0,2836",0.2836106420018244,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1-FULL-FINAL].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
+N005,HAR-J h1 простая: входов,4,FIX/arhiv/FIX_h1_93f1170d.json,4,4.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T1S5.h1.Z.K1E1].n_inputs,58f03e31ab5a287b,нет,не изменилось
+N006,HAR-J h1 простая: М17 dev,"0,2847",FIX/arhiv/FIX_h1_93f1170d.json,"0,2847",0.28474153679928643,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T1S5.h1.Z.K1E1].numbers.m17_dev,58f03e31ab5a287b,нет,не изменилось
+N007,"HAR-J h1 простая: было, входов",,,4,4.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1S5.h1.Z.K1E1].n_inputs,4598b13546b87683,нет,нет источника «было»
+N008,"HAR-J h1 простая: было, М17 dev",,,"0,2847",0.28474153679928643,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1S5.h1.Z.K1E1].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
+N009,HAR-J h5 точная: входов,20,FIX/arhiv/FIX_h5_93f1170d.json,20,20.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].n_inputs,8fcb7adedf57e223,нет,не изменилось
+N010,HAR-J h5 точная: М17 dev,"0,3739",FIX/arhiv/FIX_h5_93f1170d.json,"0,3739",0.37389365836638794,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].numbers.m17_dev,8fcb7adedf57e223,нет,не изменилось
+N011,"HAR-J h5 точная: было, входов",,,20,20.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1c10.E1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N012,"HAR-J h5 точная: было, М17 dev",,,"0,3739",0.37389365836638794,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1c10.E1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N013,HAR-J h5 простая: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,8,8.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1S7.h5.Z.E2P6].n_inputs,8fcb7adedf57e223,нет,не изменилось
+N014,HAR-J h5 простая: М17 dev,"0,3744",FIX/arhiv/FIX_h5_93f1170d.json,"0,3744",0.3744272085432785,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1S7.h5.Z.E2P6].numbers.m17_dev,8fcb7adedf57e223,нет,не изменилось
+N015,"HAR-J h5 простая: было, входов",,,8,8.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1S7.h5.Z.E2P6].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N016,"HAR-J h5 простая: было, М17 dev",,,"0,3744",0.3744272085432785,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1S7.h5.Z.E2P6].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N017,HAR-J h22 точная: входов,21,FIX/arhiv/FIX_h22_93f1170d.json,20,20.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.HJ22.N1].n_inputs,e1a39fa1f78a1a4d,нет,изменилось
+N018,HAR-J h22 точная: М17 dev,"0,5323",FIX/arhiv/FIX_h22_93f1170d.json,"0,5322",0.5322341892863182,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.HJ22.N1].numbers.m17_dev,e1a39fa1f78a1a4d,нет,изменилось
+N019,"HAR-J h22 точная: было, входов",,,21,21.0,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T1c10.J1b].n_inputs,b4416b8a19839aea,нет,нет источника «было»
+N020,"HAR-J h22 точная: было, М17 dev",,,"0,5323",0.5323168154520624,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T1c10.J1b].numbers.m17_dev,b4416b8a19839aea,нет,нет источника «было»
+N021,XGBoost h1 точная: входов,234,FIX/arhiv/FIX_h1_93f1170d.json,234,234.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T2S5.S1].n_inputs,58f03e31ab5a287b,нет,не изменилось
+N022,XGBoost h1 точная: М17 dev,"0,2792",FIX/arhiv/FIX_h1_93f1170d.json,"0,2792",0.27917964944177903,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T2S5.S1].numbers.m17_dev,58f03e31ab5a287b,нет,не изменилось
+N023,"XGBoost h1 точная: было, входов",,,234,234.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T2S5.S1].n_inputs,4598b13546b87683,нет,нет источника «было»
+N024,"XGBoost h1 точная: было, М17 dev",,,"0,2792",0.27917964944177903,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T2S5.S1].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
+N025,XGBoost h1 простая: входов,,,120,120.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR8.XG1.I120].n_inputs,58f03e31ab5a287b,нет,нет источника «было»
+N026,XGBoost h1 простая: М17 dev,,,"0,2794",0.27940361725474494,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR8.XG1.I120].numbers.m17_dev,58f03e31ab5a287b,нет,нет источника «было»
+N027,XGBoost h5 точная: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,8,8.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].n_inputs,8fcb7adedf57e223,нет,не изменилось
+N028,XGBoost h5 точная: М17 dev,"0,3774",FIX/arhiv/FIX_h5_93f1170d.json,"0,3774",0.3774208954440446,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].numbers.m17_dev,8fcb7adedf57e223,нет,не изменилось
+N029,"XGBoost h5 точная: было, входов",,,8,8.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S2.D1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N030,"XGBoost h5 точная: было, М17 dev",,,"0,3774",0.3774208954440446,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S2.D1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N031,XGBoost h5 простая: входов,7,FIX/arhiv/FIX_h5_93f1170d.json,5,5.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].n_inputs,8fcb7adedf57e223,нет,изменилось
+N032,XGBoost h5 простая: М17 dev,"0,3789",FIX/arhiv/FIX_h5_93f1170d.json,"0,3791",0.3791181340142546,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].numbers.m17_dev,8fcb7adedf57e223,нет,изменилось
+N033,"XGBoost h5 простая: было, входов",,,7,7.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S5.K2].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N034,"XGBoost h5 простая: было, М17 dev",,,"0,3789",0.37892720936088,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S5.K2].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N035,XGBoost h22 точная: входов,1,FIX/arhiv/FIX_h22_93f1170d.json,1,1.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T2S4.Kc].n_inputs,e1a39fa1f78a1a4d,нет,не изменилось
+N036,XGBoost h22 точная: М17 dev,"0,5349",FIX/arhiv/FIX_h22_93f1170d.json,"0,5349",0.5348865326525375,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T2S4.Kc].numbers.m17_dev,e1a39fa1f78a1a4d,нет,не изменилось
+N037,"XGBoost h22 точная: было, входов",,,1,1.0,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T2S4.Kc].n_inputs,b4416b8a19839aea,нет,нет источника «было»
+N038,"XGBoost h22 точная: было, М17 dev",,,"0,5349",0.5348865326525375,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T2S4.Kc].numbers.m17_dev,b4416b8a19839aea,нет,нет источника «было»
+N039,XGBoost h22 простая: входов,,,1,1.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.XG22.L6].n_inputs,e1a39fa1f78a1a4d,нет,нет источника «было»
+N040,XGBoost h22 простая: М17 dev,,,"0,5366",0.5365526167019933,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.XG22.L6].numbers.m17_dev,e1a39fa1f78a1a4d,нет,нет источника «было»
+N041,LightGBM h1 точная: входов,234,FIX/arhiv/FIX_h1_93f1170d.json,234,234.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T3c5.F2f].n_inputs,58f03e31ab5a287b,нет,не изменилось
+N042,LightGBM h1 точная: М17 dev,"0,2781",FIX/arhiv/FIX_h1_93f1170d.json,"0,2781",0.2781,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T3c5.F2f].numbers.m17_dev,58f03e31ab5a287b,нет,не изменилось
+N043,"LightGBM h1 точная: было, входов",,,234,234.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T3c5.F2f].n_inputs,4598b13546b87683,нет,нет источника «было»
+N044,"LightGBM h1 точная: было, М17 dev",,,"0,2781",0.2781,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T3c5.F2f].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
+N045,LightGBM h5 точная: входов,23,FIX/arhiv/FIX_h5_93f1170d.json,23,23.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].n_inputs,8fcb7adedf57e223,нет,не изменилось
+N046,LightGBM h5 точная: М17 dev,"0,3680",FIX/arhiv/FIX_h5_93f1170d.json,"0,3680",0.36800554091273596,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].numbers.m17_dev,8fcb7adedf57e223,нет,не изменилось
+N047,"LightGBM h5 точная: было, входов",,,23,23.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S2.R2].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N048,"LightGBM h5 точная: было, М17 dev",,,"0,3680",0.36800554091273596,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S2.R2].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N049,LightGBM h5 простая: входов,15,FIX/arhiv/FIX_h5_93f1170d.json,15,15.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].n_inputs,8fcb7adedf57e223,нет,не изменилось
+N050,LightGBM h5 простая: М17 dev,"0,3685",FIX/arhiv/FIX_h5_93f1170d.json,"0,3694",0.3693627561804216,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].numbers.m17_dev,8fcb7adedf57e223,нет,изменилось
+N051,"LightGBM h5 простая: было, входов",,,15,15.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S4.h5.S1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
+N052,"LightGBM h5 простая: было, М17 dev",,,"0,3685",0.36848531550220154,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S4.h5.S1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N053,LightGBM h22 точная: входов,234,FIX/arhiv/FIX_h22_93f1170d.json,234,234.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T3c3.F3].n_inputs,e1a39fa1f78a1a4d,нет,не изменилось
+N054,LightGBM h22 точная: М17 dev,"0,5265",FIX/arhiv/FIX_h22_93f1170d.json,"0,5265",0.5264684408309565,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T3c3.F3].numbers.m17_dev,e1a39fa1f78a1a4d,нет,не изменилось
+N055,"LightGBM h22 точная: было, входов",,,234,234.0,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T3c3.F3].n_inputs,b4416b8a19839aea,нет,нет источника «было»
+N056,"LightGBM h22 точная: было, М17 dev",,,"0,5265",0.5264684408309565,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,versions[T3c3.F3].numbers.m17_dev,b4416b8a19839aea,нет,нет источника «было»
+N057,HAR-J h22: потеря,,,"-0,02",-0.015521990541311759,docs/otchety/gl3v/UPR8/decisions_HJ22.json,steps[id=UPR8.HJ22.N1].vs_base.loss_pct,61bf5f80dfedff07,нет,нет источника «было»
+N058,HAR-J h22: граница,,,"0,32",0.3178690402438567,docs/otchety/gl3v/UPR8/decisions_HJ22.json,steps[id=UPR8.HJ22.N1].vs_base.upper90_pct,61bf5f80dfedff07,нет,нет источника «было»
+N059,HAR-J h22: features до,,,4,4,docs/otchety/gl3v/UPR8/decisions_HJ22.json,base_cx.features,61bf5f80dfedff07,нет,нет источника «было»
+N060,HAR-J h22: features после,,,3,3,docs/otchety/gl3v/UPR8/decisions_HJ22.json,steps[id=UPR8.HJ22.N1].cx.features,61bf5f80dfedff07,нет,нет источника «было»
+N061,HAR-J h22: params до,,,21,21,docs/otchety/gl3v/UPR8/decisions_HJ22.json,base_cx.params,61bf5f80dfedff07,нет,нет источника «было»
+N062,HAR-J h22: params после,,,20,20,docs/otchety/gl3v/UPR8/decisions_HJ22.json,steps[id=UPR8.HJ22.N1].cx.params,61bf5f80dfedff07,нет,нет источника «было»
+N063,XGBoost h1: потеря,,,"-0,07",-0.06918780652115375,docs/otchety/gl3v/UPR8/decisions_XG1.json,steps[id=UPR8.XG1.I120].vs_base.loss_pct,8ea35428acd73a58,нет,нет источника «было»
+N064,XGBoost h1: граница,,,"0,22",0.22072262394564837,docs/otchety/gl3v/UPR8/decisions_XG1.json,steps[id=UPR8.XG1.I120].vs_base.upper90_pct,8ea35428acd73a58,нет,нет источника «было»
+N065,XGBoost h1: features до,,,234,234.0,docs/otchety/gl3v/UPR8/decisions_XG1.json,base_cx.features,8ea35428acd73a58,нет,нет источника «было»
+N066,XGBoost h1: features после,,,120,120.0,docs/otchety/gl3v/UPR8/decisions_XG1.json,steps[id=UPR8.XG1.I120].cx.features,8ea35428acd73a58,нет,нет источника «было»
+N067,XGBoost h1: trees до,,,120,120.0,docs/otchety/gl3v/UPR8/decisions_XG1.json,base_cx.trees,8ea35428acd73a58,нет,нет источника «было»
+N068,XGBoost h1: trees после,,,120,120.0,docs/otchety/gl3v/UPR8/decisions_XG1.json,steps[id=UPR8.XG1.I120].cx.trees,8ea35428acd73a58,нет,нет источника «было»
+N069,XGBoost h1: leaves до,,,1855,1854.6,docs/otchety/gl3v/UPR8/decisions_XG1.json,base_cx.leaves,8ea35428acd73a58,нет,нет источника «было»
+N070,XGBoost h1: leaves после,,,1856,1856.2,docs/otchety/gl3v/UPR8/decisions_XG1.json,steps[id=UPR8.XG1.I120].cx.leaves,8ea35428acd73a58,нет,нет источника «было»
+N071,XGBoost h5: потеря,,,"0,05",0.05038557502814456,docs/otchety/gl3v/UPR8/decisions_XG5.json,steps[id=UPR8.XG5.I5].vs_base.loss_pct,5cfe7366a526ad95,нет,нет источника «было»
+N072,XGBoost h5: граница,,,"0,11",0.1061969013036124,docs/otchety/gl3v/UPR8/decisions_XG5.json,steps[id=UPR8.XG5.I5].vs_base.upper90_pct,5cfe7366a526ad95,нет,нет источника «было»
+N073,XGBoost h5: features до,,,7,7.0,docs/otchety/gl3v/UPR8/decisions_XG5.json,base_cx.features,5cfe7366a526ad95,нет,нет источника «было»
+N074,XGBoost h5: features после,,,5,5.0,docs/otchety/gl3v/UPR8/decisions_XG5.json,steps[id=UPR8.XG5.I5].cx.features,5cfe7366a526ad95,нет,нет источника «было»
+N075,XGBoost h5: trees до,,,187,187.2,docs/otchety/gl3v/UPR8/decisions_XG5.json,base_cx.trees,5cfe7366a526ad95,нет,нет источника «было»
+N076,XGBoost h5: trees после,,,187,187.4,docs/otchety/gl3v/UPR8/decisions_XG5.json,steps[id=UPR8.XG5.I5].cx.trees,5cfe7366a526ad95,нет,нет источника «было»
+N077,XGBoost h5: leaves до,,,374,374.4,docs/otchety/gl3v/UPR8/decisions_XG5.json,base_cx.leaves,5cfe7366a526ad95,нет,нет источника «было»
+N078,XGBoost h5: leaves после,,,375,374.8,docs/otchety/gl3v/UPR8/decisions_XG5.json,steps[id=UPR8.XG5.I5].cx.leaves,5cfe7366a526ad95,нет,нет источника «было»
+N079,XGBoost h22: потеря,,,"0,29",0.28757910707579715,docs/otchety/gl3v/UPR8/decisions_XG22.json,steps[id=UPR8.XG22.L6].vs_base.loss_pct,57d0951474827f00,нет,нет источника «было»
+N080,XGBoost h22: граница,,,"0,41",0.41313361310477253,docs/otchety/gl3v/UPR8/decisions_XG22.json,steps[id=UPR8.XG22.L6].vs_base.upper90_pct,57d0951474827f00,нет,нет источника «было»
+N081,XGBoost h22: features до,,,1,1.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,base_cx.features,57d0951474827f00,нет,нет источника «было»
+N082,XGBoost h22: features после,,,1,1.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,steps[id=UPR8.XG22.L6].cx.features,57d0951474827f00,нет,нет источника «было»
+N083,XGBoost h22: trees до,,,51,51.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,base_cx.trees,57d0951474827f00,нет,нет источника «было»
+N084,XGBoost h22: trees после,,,51,51.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,steps[id=UPR8.XG22.L6].cx.trees,57d0951474827f00,нет,нет источника «было»
+N085,XGBoost h22: leaves до,,,408,408.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,base_cx.leaves,57d0951474827f00,нет,нет источника «было»
+N086,XGBoost h22: leaves после,,,306,306.0,docs/otchety/gl3v/UPR8/decisions_XG22.json,steps[id=UPR8.XG22.L6].cx.leaves,57d0951474827f00,нет,нет источника «было»
+N087,LightGBM h5: потеря,,,"0,28",0.2834686717802626,docs/otchety/gl3v/UPR8/decisions_LG5.json,steps[id=UPR8.LG5.GF175].vs_base.loss_pct,31011f3851cafc18,нет,нет источника «было»
+N088,LightGBM h5: граница,,,"0,50",0.49947103876939025,docs/otchety/gl3v/UPR8/decisions_LG5.json,steps[id=UPR8.LG5.GF175].vs_base.upper90_pct,31011f3851cafc18,нет,нет источника «было»
+N089,LightGBM h5: features до,,,15,15.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,base_cx.features,31011f3851cafc18,нет,нет источника «было»
+N090,LightGBM h5: features после,,,15,15.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,steps[id=UPR8.LG5.GF175].cx.features,31011f3851cafc18,нет,нет источника «было»
+N091,LightGBM h5: trees до,,,250,250.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,base_cx.trees,31011f3851cafc18,нет,нет источника «было»
+N092,LightGBM h5: trees после,,,175,175.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,steps[id=UPR8.LG5.GF175].cx.trees,31011f3851cafc18,нет,нет источника «было»
+N093,LightGBM h5: leaves до,,,2000,2000.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,base_cx.leaves,31011f3851cafc18,нет,нет источника «было»
+N094,LightGBM h5: leaves после,,,1400,1400.0,docs/otchety/gl3v/UPR8/decisions_LG5.json,steps[id=UPR8.LG5.GF175].cx.leaves,31011f3851cafc18,нет,нет источника «было»
+N095,LightGBM h22: потеря,,,"-0,03",-0.03247424039110047,docs/otchety/gl3v/UPR10/decisions_LG22.json,steps[id=UPR10.LG22.T400].vs_base.loss_pct,0c6a7148f034c08c,нет,нет источника «было»
+N096,LightGBM h22: граница,,,"0,01",0.012114286938638147,docs/otchety/gl3v/UPR10/decisions_LG22.json,steps[id=UPR10.LG22.T400].vs_base.upper90_pct,0c6a7148f034c08c,нет,нет источника «было»
+N097,LightGBM h22: features до,,,234,234.0,docs/otchety/gl3v/UPR10/decisions_LG22.json,base_cx.features,0c6a7148f034c08c,нет,нет источника «было»
+N098,LightGBM h22: features после,,,234,234.0,docs/otchety/gl3v/UPR10/decisions_LG22.json,steps[id=UPR10.LG22.T400].cx.features,0c6a7148f034c08c,нет,нет источника «было»
+N099,LightGBM h22: trees до,,,759,759.2,docs/otchety/gl3v/UPR10/decisions_LG22.json,base_cx.trees,0c6a7148f034c08c,нет,нет источника «было»
+N100,LightGBM h22: trees после,,,392,392.0,docs/otchety/gl3v/UPR10/decisions_LG22.json,steps[id=UPR10.LG22.T400].cx.trees,0c6a7148f034c08c,нет,нет источника «было»
+N101,LightGBM h22: leaves до,,,41260,41259.8,docs/otchety/gl3v/UPR10/decisions_LG22.json,base_cx.leaves,0c6a7148f034c08c,нет,нет источника «было»
+N102,LightGBM h22: leaves после,,,38388,38388.4,docs/otchety/gl3v/UPR10/decisions_LG22.json,steps[id=UPR10.LG22.T400].cx.leaves,0c6a7148f034c08c,нет,нет источника «было»
+N103,гибрид h1 точная: М17 dev,"0,2602",FIX/arhiv/FIX_h1_93f1170d.json,"0,2602",0.2601960051883432,docs/otchety/gl3v/FIX/FIX_h1.json,hybrid.numbers.m17_dev,58f03e31ab5a287b,нет,не изменилось
+N104,гибрид h1 простая: М17 dev,,FIX/arhiv/FIX_h1_93f1170d.json,"0,2601",0.2600919816266407,docs/otchety/gl3v/FIX/FIX_h1.json,hybrid.simple.numbers.m17_dev,58f03e31ab5a287b,нет,нет источника «было»
+N105,гибрид h1 точная: было,,,"0,2602",0.2601960051883432,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,hybrid.numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
+N106,гибрид h5 точная: М17 dev,"0,3609",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36093755958391577,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.numbers.m17_dev,8fcb7adedf57e223,нет,не изменилось
+N107,гибрид h5 простая: М17 dev,"0,3611",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36090125765453107,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.simple.numbers.m17_dev,8fcb7adedf57e223,нет,изменилось
+N108,гибрид h5 точная: было,,,"0,3609",0.36093755958391577,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,hybrid.numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N109,гибрид h5 простая: было,,,"0,3611",0.36113816760819367,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,hybrid.simple.numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
+N110,гибрид h22 точная: М17 dev,"0,4958",FIX/arhiv/FIX_h22_93f1170d.json,"0,4958",0.4957656106197863,docs/otchety/gl3v/FIX/FIX_h22.json,hybrid.numbers.m17_dev,e1a39fa1f78a1a4d,нет,не изменилось
+N111,гибрид h22 простая: М17 dev,"0,4957",FIX/arhiv/FIX_h22_93f1170d.json,"0,4928",0.4928012167607188,docs/otchety/gl3v/FIX/FIX_h22.json,hybrid.simple.numbers.m17_dev,e1a39fa1f78a1a4d,нет,изменилось
+N112,гибрид h22 точная: было,,,"0,4958",0.4957656106197863,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,hybrid.numbers.m17_dev,b4416b8a19839aea,нет,нет источника «было»
+N113,гибрид h22 простая: было,,,"0,4957",0.49574017489766053,docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,hybrid.simple.numbers.m17_dev,b4416b8a19839aea,нет,нет источника «было»
+N114,абляция h1: атомов опоры,,,11,11,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=BASE, atoms",67240c157780064c,нет,нет источника «было»
+N115,абляция h1: листьев опоры,,,5,5,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=BASE, leaves",67240c157780064c,нет,нет источника «было»
+N116,абляция h1: входов деревьев опоры,,,14,14.0,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=BASE, inputs",67240c157780064c,нет,нет источника «было»
+N117,абляция h1: М17 dev опоры,,,"0,2602",0.26019600518834324,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=BASE, m17_dev",67240c157780064c,нет,нет источника «было»
+N118,абляция h1: число вариантов класса «необходима»,,,11,11,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, число строк final=необходима",67240c157780064c,да,нет источника «было»
+N119,абляция h1: число вариантов класса «кандидат на исключение»,,,7,7,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, число строк final=кандидат на исключение",67240c157780064c,да,нет источника «было»
+N120,абляция h1: число вариантов класса «не принято: устойчивость»,,,5,5,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, число строк final=не принято: устойчивость",67240c157780064c,да,нет источника «было»
+N121,абляция h1 T0: М17 dev,,,"0,2695",0.2695483857448922,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=T0, m17_dev",67240c157780064c,нет,нет источника «было»
+N122,абляция h1 T0: потеря,,,"3,59",3.5943597788057113,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=T0, loss_pct",67240c157780064c,нет,нет источника «было»
+N123,абляция h1 T0: граница,,,"5,92",5.919235184503828,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=T0, upper90",67240c157780064c,нет,нет источника «было»
+N124,абляция h1 L0: М17 dev,,,"0,2634",0.2633693235767419,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=L0, m17_dev",67240c157780064c,нет,нет источника «было»
+N125,абляция h1 L0: потеря,,,"1,22",1.2195876666521555,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=L0, loss_pct",67240c157780064c,нет,нет источника «было»
+N126,абляция h1 L0: граница,,,"1,99",1.9881378108507042,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=L0, upper90",67240c157780064c,нет,нет источника «было»
+N127,абляция h1 G4: М17 dev,,,"0,2653",0.26525494230820046,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G4, m17_dev",67240c157780064c,нет,нет источника «было»
+N128,абляция h1 G4: потеря,,,"1,94",1.9442793198132913,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G4, loss_pct",67240c157780064c,нет,нет источника «было»
+N129,абляция h1 G4: граница,,,"2,80",2.797189807083079,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G4, upper90",67240c157780064c,нет,нет источника «было»
+N130,абляция h1 G5: М17 dev,,,"0,2641",0.2641449002613243,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G5, m17_dev",67240c157780064c,нет,нет источника «было»
+N131,абляция h1 G5: потеря,,,"1,52",1.5176616835921974,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G5, loss_pct",67240c157780064c,нет,нет источника «было»
+N132,абляция h1 G5: граница,,,"2,96",2.9592081513383195,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G5, upper90",67240c157780064c,нет,нет источника «было»
+N133,абляция h1 G2: М17 dev,,,"0,2613",0.2612974101113911,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G2, m17_dev",67240c157780064c,нет,нет источника «было»
+N134,абляция h1 G2: потеря,,,"0,42",0.42329816795250164,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G2, loss_pct",67240c157780064c,нет,нет источника «было»
+N135,абляция h1 G2: граница,,,"0,99",0.9940154669760526,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=G2, upper90",67240c157780064c,нет,нет источника «было»
+N136,абляция h1 F_r1: М17 dev,,,"0,2617",0.2616880639101403,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r1, m17_dev",67240c157780064c,нет,нет источника «было»
+N137,абляция h1 F_r1: потеря,,,"0,57",0.573436444851283,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r1, loss_pct",67240c157780064c,нет,нет источника «было»
+N138,абляция h1 F_r1: граница,,,"1,04",1.0437162552779278,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r1, upper90",67240c157780064c,нет,нет источника «было»
+N139,абляция h1 F_r5: М17 dev,,,"0,2605",0.26048020415702655,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r5, m17_dev",67240c157780064c,нет,нет источника «было»
+N140,абляция h1 F_r5: потеря,,,"0,11",0.10922495465588433,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r5, loss_pct",67240c157780064c,нет,нет источника «было»
+N141,абляция h1 F_r5: граница,,,"0,28",0.2790055897446342,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r5, upper90",67240c157780064c,нет,нет источника «было»
+N142,абляция h1 F_r22: М17 dev,,,"0,2604",0.26041957322420234,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r22, m17_dev",67240c157780064c,нет,нет источника «было»
+N143,абляция h1 F_r22: потеря,,,"0,09",0.08592293171350018,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r22, loss_pct",67240c157780064c,нет,нет источника «было»
+N144,абляция h1 F_r22: граница,,,"0,20",0.20383820749490078,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_r22, upper90",67240c157780064c,нет,нет источника «было»
+N145,абляция h1 F_rn1: М17 dev,,,"0,2619",0.26188008890427455,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn1, m17_dev",67240c157780064c,нет,нет источника «было»
+N146,абляция h1 F_rn1: потеря,,,"0,65",0.6472365764079724,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn1, loss_pct",67240c157780064c,нет,нет источника «было»
+N147,абляция h1 F_rn1: граница,,,"1,09",1.092247750363311,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn1, upper90",67240c157780064c,нет,нет источника «было»
+N148,абляция h1 F_rn5: М17 dev,,,"0,2603",0.26027043638705066,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn5, m17_dev",67240c157780064c,нет,нет источника «было»
+N149,абляция h1 F_rn5: потеря,,,"0,03",0.028605819160643087,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn5, loss_pct",67240c157780064c,нет,нет источника «было»
+N150,абляция h1 F_rn5: граница,,,"0,09",0.093307719257949,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn5, upper90",67240c157780064c,нет,нет источника «было»
+N151,абляция h1 F_rn22: М17 dev,,,"0,2602",0.26021485977841724,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn22, m17_dev",67240c157780064c,нет,нет источника «было»
+N152,абляция h1 F_rn22: потеря,,,"0,01",0.007246302671082283,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn22, loss_pct",67240c157780064c,нет,нет источника «было»
+N153,абляция h1 F_rn22: граница,,,"0,09",0.09214577632048693,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rn22, upper90",67240c157780064c,нет,нет источника «было»
+N154,абляция h1 F_vol22: М17 dev,,,"0,2614",0.26143825315249425,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol22, m17_dev",67240c157780064c,нет,нет источника «было»
+N155,абляция h1 F_vol22: потеря,,,"0,48",0.4774277619104206,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol22, loss_pct",67240c157780064c,нет,нет источника «было»
+N156,абляция h1 F_vol22: граница,,,"0,80",0.7973133593381099,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol22, upper90",67240c157780064c,нет,нет источника «было»
+N157,абляция h1 F_vol250: М17 dev,,,"0,2611",0.2611463480517553,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol250, m17_dev",67240c157780064c,нет,нет источника «было»
+N158,абляция h1 F_vol250: потеря,,,"0,37",0.36524114300842125,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol250, loss_pct",67240c157780064c,нет,нет источника «было»
+N159,абляция h1 F_vol250: граница,,,"0,85",0.8503645753378453,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_vol250, upper90",67240c157780064c,нет,нет источника «было»
+N160,абляция h1 F_neg_sh: М17 dev,,,"0,2618",0.26182274610706396,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_neg_sh, m17_dev",67240c157780064c,нет,нет источника «было»
+N161,абляция h1 F_neg_sh: потеря,,,"0,63",0.6251982683375124,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_neg_sh, loss_pct",67240c157780064c,нет,нет источника «было»
+N162,абляция h1 F_neg_sh: граница,,,"1,08",1.0843740512639877,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_neg_sh, upper90",67240c157780064c,нет,нет источника «было»
+N163,абляция h1 F_morn_sh: М17 dev,,,"0,2603",0.26033921192867365,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_morn_sh, m17_dev",67240c157780064c,нет,нет источника «было»
+N164,абляция h1 F_morn_sh: потеря,,,"0,06",0.05503802421056303,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_morn_sh, loss_pct",67240c157780064c,нет,нет источника «было»
+N165,абляция h1 F_morn_sh: граница,,,"0,16",0.16462749357054607,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_morn_sh, upper90",67240c157780064c,нет,нет источника «было»
+N166,абляция h1 F_even_sh: М17 dev,,,"0,2615",0.2614718470387324,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_even_sh, m17_dev",67240c157780064c,нет,нет источника «было»
+N167,абляция h1 F_even_sh: потеря,,,"0,49",0.4903387542271487,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_even_sh, loss_pct",67240c157780064c,нет,нет источника «было»
+N168,абляция h1 F_even_sh: граница,,,"1,05",1.0470918808230278,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_even_sh, upper90",67240c157780064c,нет,нет источника «было»
+N169,абляция h1 F_bv_rv: М17 dev,,,"0,2613",0.2613041850923348,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_bv_rv, m17_dev",67240c157780064c,нет,нет источника «было»
+N170,абляция h1 F_bv_rv: потеря,,,"0,43",0.42590196693812477,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_bv_rv, loss_pct",67240c157780064c,нет,нет источника «было»
+N171,абляция h1 F_bv_rv: граница,,,"0,90",0.8970276037044367,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_bv_rv, upper90",67240c157780064c,нет,нет источника «было»
+N172,абляция h1 F_rskew: М17 dev,,,"0,2602",0.2602268702731101,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rskew, m17_dev",67240c157780064c,нет,нет источника «было»
+N173,абляция h1 F_rskew: потеря,,,"0,01",0.011862243905125247,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rskew, loss_pct",67240c157780064c,нет,нет источника «было»
+N174,абляция h1 F_rskew: граница,,,"0,09",0.08725838828521293,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=F_rskew, upper90",67240c157780064c,нет,нет источника «было»
+N175,абляция h1 A_B: М17 dev,,,"0,2620",0.26202729125521146,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_B, m17_dev",67240c157780064c,нет,нет источника «было»
+N176,абляция h1 A_B: потеря,,,"0,70",0.7038102162800763,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_B, loss_pct",67240c157780064c,нет,нет источника «было»
+N177,абляция h1 A_B: граница,,,"1,71",1.710311825589631,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_B, upper90",67240c157780064c,нет,нет источника «было»
+N178,абляция h1 A_N: М17 dev,,,"0,2661",0.2661388987248153,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_N, m17_dev",67240c157780064c,нет,нет источника «было»
+N179,абляция h1 A_N: потеря,,,"2,28",2.284006448204434,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_N, loss_pct",67240c157780064c,нет,нет источника «было»
+N180,абляция h1 A_N: граница,,,"3,23",3.230094055999827,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_N, upper90",67240c157780064c,нет,нет источника «было»
+N181,абляция h1 A_L: М17 dev,,,"0,2601",0.26009198162664077,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N182,абляция h1 A_L: потеря,,,"-0,04",-0.039978923437800074,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N183,абляция h1 A_L: граница,,,"0,35",0.346558694121587,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_L, upper90",67240c157780064c,нет,нет источника «было»
+N184,абляция h1 A_J: М17 dev,,,"0,2696",0.26957387358457274,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_J, m17_dev",67240c157780064c,нет,нет источника «было»
+N185,абляция h1 A_J: потеря,,,"3,60",3.604155409473475,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_J, loss_pct",67240c157780064c,нет,нет источника «было»
+N186,абляция h1 A_J: граница,,,"4,84",4.83693828015761,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=A_J, upper90",67240c157780064c,нет,нет источника «было»
+N187,абляция h1 JOINT: М17 dev,,,"0,2613",0.26129687473917435,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=JOINT, m17_dev",67240c157780064c,нет,нет источника «было»
+N188,абляция h1 JOINT: потеря,,,"0,42",0.4230924106748635,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=JOINT, loss_pct",67240c157780064c,нет,нет источника «было»
+N189,абляция h1 JOINT: граница,,,"0,89",0.8927593983323656,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=1, id=JOINT, upper90",67240c157780064c,нет,нет источника «было»
+N190,абляция h5: атомов опоры,,,10,10,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=BASE, atoms",67240c157780064c,нет,нет источника «было»
+N191,абляция h5: листьев опоры,,,5,5,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=BASE, leaves",67240c157780064c,нет,нет источника «было»
+N192,абляция h5: М17 dev опоры,,,"0,3611",0.36113816760819345,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=BASE, m17_dev",67240c157780064c,нет,нет источника «было»
+N193,абляция h5: число вариантов класса «необходима»,,,6,6,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, число строк final=необходима",67240c157780064c,да,нет источника «было»
+N194,абляция h5: число вариантов класса «кандидат на исключение»,,,2,2,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, число строк final=кандидат на исключение",67240c157780064c,да,нет источника «было»
+N195,абляция h5: число вариантов класса «не принято: устойчивость»,,,1,1,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, число строк final=не принято: устойчивость",67240c157780064c,да,нет источника «было»
+N196,абляция h5 X_HH: М17 dev,,,"0,3651",0.36507995698769485,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_HH, m17_dev",67240c157780064c,нет,нет источника «было»
+N197,абляция h5 X_HH: потеря,,,"1,09",1.0914906628695098,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_HH, loss_pct",67240c157780064c,нет,нет источника «было»
+N198,абляция h5 X_HH: граница,,,"2,37",2.3733921700925573,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_HH, upper90",67240c157780064c,нет,нет источника «было»
+N199,абляция h5 X_F0: М17 dev,,,"0,3625",0.3624805167755788,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_F0, m17_dev",67240c157780064c,нет,нет источника «было»
+N200,абляция h5 X_F0: потеря,,,"0,37",0.3716996118896976,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_F0, loss_pct",67240c157780064c,нет,нет источника «было»
+N201,абляция h5 X_F0: граница,,,"1,24",1.2359089954795688,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_F0, upper90",67240c157780064c,нет,нет источника «было»
+N202,абляция h5 X_L: М17 dev,,,"0,3640",0.3639636854780078,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N203,абляция h5 X_L: потеря,,,"0,78",0.7823924811180438,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N204,абляция h5 X_L: граница,,,"1,93",1.9330294911948342,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=X_L, upper90",67240c157780064c,нет,нет источника «было»
+N205,абляция h5 KL_F0: М17 dev,,,"0,3637",0.3636678766184517,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_F0, m17_dev",67240c157780064c,нет,нет источника «было»
+N206,абляция h5 KL_F0: потеря,,,"0,70",0.7004823187236386,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_F0, loss_pct",67240c157780064c,нет,нет источника «было»
+N207,абляция h5 KL_F0: граница,,,"2,65",2.651082899450896,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_F0, upper90",67240c157780064c,нет,нет источника «было»
+N208,абляция h5 KL_L: М17 dev,,,"0,3639",0.36389170722659747,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N209,абляция h5 KL_L: потеря,,,"0,76",0.7624615356057296,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N210,абляция h5 KL_L: граница,,,"2,79",2.791945024003486,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=KL_L, upper90",67240c157780064c,нет,нет источника «было»
+N211,абляция h5 HH_B: М17 dev,,,"0,3609",0.3609012576545311,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_B, m17_dev",67240c157780064c,нет,нет источника «было»
+N212,абляция h5 HH_B: потеря,,,"-0,07",-0.0656009181282724,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_B, loss_pct",67240c157780064c,нет,нет источника «было»
+N213,абляция h5 HH_B: граница,,,"0,15",0.1496026172147058,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_B, upper90",67240c157780064c,нет,нет источника «было»
+N214,абляция h5 HH_N: М17 dev,,,"0,3621",0.36206595190065594,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_N, m17_dev",67240c157780064c,нет,нет источника «было»
+N215,абляция h5 HH_N: потеря,,,"0,26",0.25690563215929885,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_N, loss_pct",67240c157780064c,нет,нет источника «было»
+N216,абляция h5 HH_N: граница,,,"0,51",0.5101560776605862,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_N, upper90",67240c157780064c,нет,нет источника «было»
+N217,абляция h5 HH_D: М17 dev,,,"0,3615",0.36149246015450426,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_D, m17_dev",67240c157780064c,нет,нет источника «было»
+N218,абляция h5 HH_D: потеря,,,"0,10",0.09810443151359038,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_D, loss_pct",67240c157780064c,нет,нет источника «было»
+N219,абляция h5 HH_D: граница,,,"0,30",0.3025896455606425,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_D, upper90",67240c157780064c,нет,нет источника «было»
+N220,абляция h5 HH_J: М17 dev,,,"0,3653",0.3653022942272981,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_J, m17_dev",67240c157780064c,нет,нет источника «было»
+N221,абляция h5 HH_J: потеря,,,"1,15",1.1530563625227641,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_J, loss_pct",67240c157780064c,нет,нет источника «было»
+N222,абляция h5 HH_J: граница,,,"1,90",1.9008078875832046,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=5, id=HH_J, upper90",67240c157780064c,нет,нет источника «было»
+N223,абляция h22: атомов опоры,,,6,6,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=BASE, atoms",67240c157780064c,нет,нет источника «было»
+N224,абляция h22: листьев опоры,,,4,4,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=BASE, leaves",67240c157780064c,нет,нет источника «было»
+N225,абляция h22: М17 dev опоры,,,"0,4957",0.49574017489766076,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=BASE, m17_dev",67240c157780064c,нет,нет источника «было»
+N226,абляция h22: число вариантов класса «необходима»,,,6,6,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, число строк final=необходима",67240c157780064c,да,нет источника «было»
+N227,абляция h22: число вариантов класса «кандидат на исключение»,,,1,1,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, число строк final=кандидат на исключение",67240c157780064c,да,нет источника «было»
+N228,абляция h22 X_P5: М17 dev,,,"0,5104",0.5104158726098238,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_P5, m17_dev",67240c157780064c,нет,нет источника «было»
+N229,абляция h22 X_P5: потеря,,,"2,96",2.9603607807644483,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_P5, loss_pct",67240c157780064c,нет,нет источника «было»
+N230,абляция h22 X_P5: граница,,,"4,55",4.548035966031497,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_P5, upper90",67240c157780064c,нет,нет источника «было»
+N231,абляция h22 X_X: М17 dev,,,"0,4996",0.4995593455528083,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_X, m17_dev",67240c157780064c,нет,нет источника «было»
+N232,абляция h22 X_X: потеря,,,"0,77",0.7703976495219589,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_X, loss_pct",67240c157780064c,нет,нет источника «было»
+N233,абляция h22 X_X: граница,,,"2,62",2.6164890023299026,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_X, upper90",67240c157780064c,нет,нет источника «было»
+N234,абляция h22 X_L: М17 dev,,,"0,5091",0.5090971965498047,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N235,абляция h22 X_L: потеря,,,"2,69",2.694359329441376,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N236,абляция h22 X_L: граница,,,"4,15",4.154613485488752,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=X_L, upper90",67240c157780064c,нет,нет источника «было»
+N237,абляция h22 P_F0: М17 dev,,,"0,4928",0.4928012167607188,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_F0, m17_dev",67240c157780064c,нет,нет источника «было»
+N238,абляция h22 P_F0: потеря,,,"-0,59",-0.592842437583041,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_F0, loss_pct",67240c157780064c,нет,нет источника «было»
+N239,абляция h22 P_F0: граница,,,"-0,24",-0.24090332719310992,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_F0, upper90",67240c157780064c,нет,нет источника «было»
+N240,абляция h22 P_L: М17 dev,,,"0,4997",0.4997156369068153,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N241,абляция h22 P_L: потеря,,,"0,80",0.8019245182167456,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N242,абляция h22 P_L: граница,,,"1,08",1.083221001127137,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=P_L, upper90",67240c157780064c,нет,нет источника «было»
+N243,абляция h22 KL_F0: М17 dev,,,"0,5029",0.5028600013993955,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_F0, m17_dev",67240c157780064c,нет,нет источника «было»
+N244,абляция h22 KL_F0: потеря,,,"1,44",1.436201232471146,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_F0, loss_pct",67240c157780064c,нет,нет источника «было»
+N245,абляция h22 KL_F0: граница,,,"2,88",2.8833760285253995,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_F0, upper90",67240c157780064c,нет,нет источника «было»
+N246,абляция h22 KL_L: М17 dev,,,"0,5032",0.5031851575579086,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_L, m17_dev",67240c157780064c,нет,нет источника «было»
+N247,абляция h22 KL_L: потеря,,,"1,50",1.5017912683362722,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_L, loss_pct",67240c157780064c,нет,нет источника «было»
+N248,абляция h22 KL_L: граница,,,"3,01",3.0055724961782113,docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv,"h=22, id=KL_L, upper90",67240c157780064c,нет,нет источника «было»
+N249,K1s: запас дней до реестра,,,10,10,docs/otchety/gl3v/T4/K1/K1S_CARD.md,разд. 1: d ≥ record_date − 10 дней,381c68ec47b54a99,нет,нет источника «было»
+N250,K1s h1: строк с гэпом,,,118,118,docs/otchety/gl3v/T4/K1/K1S_R1.csv,"h=1, n_rows_gap",ec71695ddeda7339,нет,нет источника «было»
+N251,K1s h1: эффект dev,,,"10,67",10.67004023,docs/otchety/gl3v/T4/K1/K1S_R1.csv,"h=1, adv_pct",ec71695ddeda7339,нет,нет источника «было»
+N252,K1s h5: строк с гэпом,,,99,99,docs/otchety/gl3v/T4/K1/K1S_R1.csv,"h=5, n_rows_gap",ec71695ddeda7339,нет,нет источника «было»
+N253,K1s h22: строк с гэпом,,,0,0,docs/otchety/gl3v/T4/K1/K1S_R1.csv,"h=22, n_rows_gap",ec71695ddeda7339,нет,нет источника «было»
+N254,"K1s h1: семейство B full, Δ",,,"6,11",6.112852045,docs/otchety/gl3v/T4/K1/K1S_FULL.csv,"family=B, h=1, window=full, delta_pct",0bc6828074a2e972,нет,нет источника «было»
+N255,"K1s h1: семейство B full, p Холма",,,"0,039",0.03932789715,docs/otchety/gl3v/T4/K1/K1S_FULL.csv,"family=B, h=1, window=full, p_holm",0bc6828074a2e972,нет,нет источника «было»
+N256,потолок h5: ORA dev,,,"7,05",7.053780316,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=5, base=гибрид F5c, dev, ORA",eeb0bfdd459283a0,нет,нет источника «было»
+N257,потолок h5: K1s dev,,,"5,34",5.335387884,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=5, base=гибрид F5c, dev, K1s",eeb0bfdd459283a0,нет,нет источника «было»
+N258,потолок h22: ORA dev,,,"4,42",4.418862659,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=22, base=гибрид HS22, dev, ORA",eeb0bfdd459283a0,нет,нет источника «было»
+N259,потолок h22: K1s dev,,,"0,00",0,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=22, base=гибрид HS22, dev, K1s",eeb0bfdd459283a0,нет,нет источника «было»
+F001,HAR-J h22 точная: состав версии,версия другая (R11),T1c10.J1b,версия другая (R12),UPR8.HJ22.N1,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.HJ22.N1].series_id,e1a39fa1f78a1a4d,нет,изменилось
+F002,XGBoost h5 простая: состав версии,версия другая (R11),T2S5.K2,версия другая (R12),UPR8.XG5.I5,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].series_id,8fcb7adedf57e223,нет,изменилось
+F003,LightGBM h5 простая: состав версии,версия другая (R11),T3S4.h5.S1,версия другая (R12),UPR8.LG5.GF175,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].series_id,8fcb7adedf57e223,нет,изменилось
