@@ -1,9 +1,9 @@
 {
  "fix": {
   "1": {
-   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
+   "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
    "file": "docs/otchety/gl3v/FIX/FIX_h1.json",
-   "file_sha": "b1337681a2aba53f00d76df6891a8b05eaaf8a70b8d0dc4de4f9b351df4ede15",
+   "file_sha": "58f03e31ab5a287bce4d16d0887c97bb0ada0b5dec204397f6f753c3c736005c",
    "release": 12,
    "versions": [
     {
@@ -363,9 +363,9 @@
    ]
   },
   "22": {
-   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
+   "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
    "file": "docs/otchety/gl3v/FIX/FIX_h22.json",
-   "file_sha": "3411d702730120dd6ff8dd908169f3db24d29afde972fb2e5a557e3291ad618c",
+   "file_sha": "e1a39fa1f78a1a4da26547edef8d46d979ff3694945faf12737d6eb583848fba",
    "release": 12,
    "versions": [
     {
@@ -678,9 +678,9 @@
    ]
   },
   "5": {
-   "commit": "2c5535b9962d40ac3a664b250909850a6b3c7e23",
+   "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
    "file": "docs/otchety/gl3v/FIX/FIX_h5.json",
-   "file_sha": "f03cbb71dea8fe6f7682749cd18db5ea81f2a4a3b57a5690417f72abdaed7467",
+   "file_sha": "8fcb7adedf57e223357d66e128fc3ebd04ccc9a228482c7ac8ba0f192e44837d",
    "release": 12,
    "versions": [
     {

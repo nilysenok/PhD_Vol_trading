@@ -112,19 +112,24 @@
   ],
   "22": [
    {
-    "fix_m17_dev": 0.5323168154520624,
-    "fix_m17_full": 0.89210651699233,
+    "files_by_window": {
+     "full": [
+      [
+       "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+      ]
+     ]
+    },
+    "fix_m17_dev": 0.5322341892863182,
+    "fix_m17_full": 0.8953304076912313,
     "h": 22,
     "kl": "KL0",
     "name": "HAR-J",
     "series": [
-     "data/regen/gl3v/T1/T1c10.J1b.KL0.dev.h22.parquet",
-     "data/regen/gl3v/T1/T1c10.J1b.KL0.full.h22.parquet"
+     "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
     ],
-    "series_id": "T1c10.J1b",
+    "series_id": "UPR8.HJ22.N1",
     "sha": {
-     "data/regen/gl3v/T1/T1c10.J1b.KL0.dev.h22.parquet": "9dded3fa3d54f1ec3a747a33fb8d5dd4edb85ade32c55c11c93df9b231d1723c",
-     "data/regen/gl3v/T1/T1c10.J1b.KL0.full.h22.parquet": "8edaf0ca7c8865d7470700abdba3335237a5439b00deef45b8cd4ceb4f14a86a"
+     "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet": "ebf2563f7dce21ce7109f0d3d9d7aa9090565ba5121c5ccc05cd92119846cf37"
     }
    },
    {
@@ -317,9 +322,9 @@
   ]
  },
  "fix_manifests": {
-  "1": "4598b13546b87683d5be8b858989aa10226670b24ea4bec23f7fa417bcc623ad",
-  "22": "b4416b8a19839aea855184eb4f4b1be1c33914b0e59033b479214c1df2998e19",
-  "5": "4bbf57be5c25e14b2d1e342847b38ab2ee0cdce88f9d9d252c1d396391de889f"
+  "1": "58f03e31ab5a287bce4d16d0887c97bb0ada0b5dec204397f6f753c3c736005c",
+  "22": "e1a39fa1f78a1a4da26547edef8d46d979ff3694945faf12737d6eb583848fba",
+  "5": "8fcb7adedf57e223357d66e128fc3ebd04ccc9a228482c7ac8ba0f192e44837d"
  },
  "panel": {
   "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262"

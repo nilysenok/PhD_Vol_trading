@@ -149,60 +149,60 @@
 потери,LightGBM,GRU,0.664936,5,full
 потери,LightGBM,LSTM,0.679342,5,full
 потери,GRU,LSTM,0.919465,5,full
-ошибка e,HAR-J,XGBoost,0.941932,22,dev
-ошибка e,HAR-J,LightGBM,0.905500,22,dev
-ошибка e,HAR-J,GRU,0.882153,22,dev
-ошибка e,HAR-J,LSTM,0.921376,22,dev
+ошибка e,HAR-J,XGBoost,0.942838,22,dev
+ошибка e,HAR-J,LightGBM,0.906254,22,dev
+ошибка e,HAR-J,GRU,0.882364,22,dev
+ошибка e,HAR-J,LSTM,0.922115,22,dev
 ошибка e,XGBoost,LightGBM,0.909039,22,dev
 ошибка e,XGBoost,GRU,0.852031,22,dev
 ошибка e,XGBoost,LSTM,0.898630,22,dev
 ошибка e,LightGBM,GRU,0.854227,22,dev
 ошибка e,LightGBM,LSTM,0.872435,22,dev
 ошибка e,GRU,LSTM,0.958008,22,dev
-динамика e,HAR-J,XGBoost,0.984425,22,dev
-динамика e,HAR-J,LightGBM,0.946305,22,dev
-динамика e,HAR-J,GRU,0.963198,22,dev
-динамика e,HAR-J,LSTM,0.958363,22,dev
+динамика e,HAR-J,XGBoost,0.985112,22,dev
+динамика e,HAR-J,LightGBM,0.947580,22,dev
+динамика e,HAR-J,GRU,0.963874,22,dev
+динамика e,HAR-J,LSTM,0.959122,22,dev
 динамика e,XGBoost,LightGBM,0.961331,22,dev
 динамика e,XGBoost,GRU,0.978559,22,dev
 динамика e,XGBoost,LSTM,0.974835,22,dev
 динамика e,LightGBM,GRU,0.943357,22,dev
 динамика e,LightGBM,LSTM,0.942280,22,dev
 динамика e,GRU,LSTM,0.985450,22,dev
-потери,HAR-J,XGBoost,0.794203,22,dev
-потери,HAR-J,LightGBM,0.710066,22,dev
-потери,HAR-J,GRU,0.683359,22,dev
-потери,HAR-J,LSTM,0.775474,22,dev
+потери,HAR-J,XGBoost,0.798138,22,dev
+потери,HAR-J,LightGBM,0.712189,22,dev
+потери,HAR-J,GRU,0.684376,22,dev
+потери,HAR-J,LSTM,0.778006,22,dev
 потери,XGBoost,LightGBM,0.697246,22,dev
 потери,XGBoost,GRU,0.612851,22,dev
 потери,XGBoost,LSTM,0.721557,22,dev
 потери,LightGBM,GRU,0.614484,22,dev
 потери,LightGBM,LSTM,0.647140,22,dev
 потери,GRU,LSTM,0.868840,22,dev
-ошибка e,HAR-J,XGBoost,0.949373,22,full
-ошибка e,HAR-J,LightGBM,0.868796,22,full
-ошибка e,HAR-J,GRU,0.849034,22,full
-ошибка e,HAR-J,LSTM,0.892328,22,full
+ошибка e,HAR-J,XGBoost,0.950220,22,full
+ошибка e,HAR-J,LightGBM,0.870492,22,full
+ошибка e,HAR-J,GRU,0.850115,22,full
+ошибка e,HAR-J,LSTM,0.893732,22,full
 ошибка e,XGBoost,LightGBM,0.846224,22,full
 ошибка e,XGBoost,GRU,0.816473,22,full
 ошибка e,XGBoost,LSTM,0.868108,22,full
 ошибка e,LightGBM,GRU,0.798745,22,full
 ошибка e,LightGBM,LSTM,0.831317,22,full
 ошибка e,GRU,LSTM,0.967332,22,full
-динамика e,HAR-J,XGBoost,0.980141,22,full
-динамика e,HAR-J,LightGBM,0.920375,22,full
-динамика e,HAR-J,GRU,0.954526,22,full
-динамика e,HAR-J,LSTM,0.959595,22,full
+динамика e,HAR-J,XGBoost,0.980818,22,full
+динамика e,HAR-J,LightGBM,0.922041,22,full
+динамика e,HAR-J,GRU,0.955070,22,full
+динамика e,HAR-J,LSTM,0.960322,22,full
 динамика e,XGBoost,LightGBM,0.914282,22,full
 динамика e,XGBoost,GRU,0.966052,22,full
 динамика e,XGBoost,LSTM,0.974916,22,full
 динамика e,LightGBM,GRU,0.883338,22,full
 динамика e,LightGBM,LSTM,0.888079,22,full
 динамика e,GRU,LSTM,0.985564,22,full
-потери,HAR-J,XGBoost,0.814855,22,full
-потери,HAR-J,LightGBM,0.632115,22,full
-потери,HAR-J,GRU,0.584832,22,full
-потери,HAR-J,LSTM,0.655010,22,full
+потери,HAR-J,XGBoost,0.819388,22,full
+потери,HAR-J,LightGBM,0.636565,22,full
+потери,HAR-J,GRU,0.586991,22,full
+потери,HAR-J,LSTM,0.658672,22,full
 потери,XGBoost,LightGBM,0.615229,22,full
 потери,XGBoost,GRU,0.524445,22,full
 потери,XGBoost,LSTM,0.611914,22,full
