@@ -1,0 +1,15 @@
+# GATES_K1X — лист Р9-K1X (arhitektor, 01.12.2026): гибрид h1 с учётом механического компонента цели (дивидендного гэпа)
+
+Рабочая копия `PhD_Vol_trading_gl3v`, ветка `gl3-v`. Скрипты лежат в `diag/` и только читают входы. Пишут только в `T4/K1X/`. Dev — t⁺ ≤ 2021-12-31. Full, отложенная выборка, `test_locked/`, `data/fwd*`, `.env` не читаются.
+
+Команды запускаются из корня копии: `cd /Users/nilysenok/Desktop/Старое/PhD_Vol_trading_gl3v`. Потоки ограничены: `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 NUMEXPR_NUM_THREADS=2`.
+
+Закрыто 5 из 5 (01.12 04:4x).
+
+| id | результат | CHECK | EXPECT | EVIDENCE |
+|---|---|---|---|---|
+| G1 | Вклад строк гэпа в М17 dev гибрида HGT и трёх самостоятельных до и после K1s; М17 HGT и HGT + K1s совпадают с `K1S_DEV.md` | `python3 -W ignore docs/otchety/gl3v/T4/K1X/diag/k1x_lvl.py` (строки `DEC`, `REPRO`) | `REPRO ok`: 0,26020 / 0,23243 до 5 знаков; строк гэпа 118 | rc 0. `REPRO HGT: М17 база 0.26020 (final.scores 0.26020), + K1s 0.23243 (0.23243), строк гэпа 118 из 21454 (0.55 %) ok`; у HAR-J, XGBoost, LightGBM тоже `ok`. `DEC HGT: доля М17 от строк гэпа: база 10.91 %, + K1s 0.27 %` |
+| G2 | Потолок «калибровка без строк гэпа»: PIT-множители (уровень, форма КЛ1, по бумаге) и in-sample оракулы над HGT + K1s и над самостоятельными + K1s | тот же запуск, строки `LVL`, `ORA` | Δ к «+ K1s» напечатаны для 4 рядов; файл `K1X_LVL.csv` | rc 0. HGT: P1 −0,440 %, P2 −0,180 %, P3 −0,346 %, O1 +0,000 % (s 1,0010), O2 +0,842 %. LightGBM: P3 +0,351 % (p 0,178), O1 +0,027 %. Записаны `K1X_LVL.csv` (sha1 `d21088ef`) и `K1X_LVL_YEARS.csv` |
+| G3 | Переобучение деревьев HGT без строк гэпа (V1 — исключение из T, V и пула; V2 — цель y − g² на днях гэпа) по боевому пути `walk12`, V0 = HGT побитно; прокси линейной компоненты (`k1x_har.py`) | `python3 -W ignore docs/otchety/gl3v/T4/K1X/diag/k1x_hgt.py`; `python3 -W ignore docs/otchety/gl3v/T4/K1X/diag/k1x_har.py` | `V0 bitwise ok`; Δ V1 и V2 к HGT + K1s; число деревьев по годам; файлы `K1X_HGT.csv`, `K1X_HAR.csv` | rc 0 и rc 0. `V0 bitwise ok: max \|Δ ln F\| к HGT выпуска 0.000e+00`; V1 −0,048 % (p 0,568), V1v −0,412 %, V2 −0,102 %; деревья V1 400/100/400/400. HAR C +0,221 %, Ck +0,071 %. CSV при 2 потоках совпали побитно с первым прогоном |
+| G4 | Решение против MDE dev h1 1,63 % записано в `ARH_K1X.md` (регистрировать или «потолок») с числами из G1–G3 | `grep -n "Решение" docs/otchety/gl3v/T4/K1X/ARH_K1X.md` | строка с решением и ссылками на `K1X_LVL.csv`, `K1X_HGT.csv` | rc 0. `87:**Решение: не регистрировать; «потолок»** (\`K1X_LVL.csv\`, \`K1X_HGT.csv\`, \`K1X_HAR.csv\`).` |
+| G5 | Запись только в `T4/K1X/`: реестр, ряды и боевой код не тронуты | `git status --short -- models_v2 data/regen docs/otchety/gl3v/REESTR.csv tests \| shasum` и `shasum docs/otchety/gl3v/REESTR.csv` | как до листа (04:4x): `54b6e980bc1d…`, 1240 строк; реестр `ec76b780315e…` | rc 0. `54b6e980bc1d93f4d361cab6f11285b80ebf5cbd`, 1240 строк; `ec76b780315ef652f2f402d3b41bf6e31e27a50e` — без изменений |

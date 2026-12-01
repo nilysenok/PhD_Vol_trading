@@ -1,9 +1,10 @@
-"""Р9-R12: роли самостоятельных моделей по (134) — упрощения UPR8 как «простая / рекомендованная», «точная» по (126) не меняется, прежняя простая — отдельная строка.
+"""Р9-R12 (Р9-T12b): роли самостоятельных моделей по (134), (126), (135) — упрощения UPR8 как «простая / рекомендованная»; «точная» — наименьшая М17 dev среди принятых версий (вычисляется, не литерал): у HAR-J h22 это UPR8.HJ22.N1, J1b — «прежняя точная и простая (вытеснена по (126))»; прежняя простая — отдельная строка.
 
 Числа версий сверяются с решениями клеток `UPR8/decisions_*.json` (другой путь, чем пересчёт из рядов); вердикт — строка реестра, без неё рекомендованная отказывает; наложение `FIX_R12_SPEC.csv` — отдельные тесты.
-Мутанты: подмена КЛ версии, снятие вердикта, решение (42) не принято, patch без строки, дубль new."""
+Мутанты: «точная» оставлена прежней при более точной принятой, подмена КЛ версии, снятие вердикта, решение (42) не принято, patch без строки, дубль new."""
 from __future__ import annotations
 
+import copy
 import csv
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs/otchety/gl3v"
 H = {"UPR8.HJ22.N1": 22, "UPR8.XG1.I120": 1, "UPR8.XG5.I5": 5, "UPR8.XG22.L6": 22, "UPR8.LG5.GF175": 5}
 MODEL = {"UPR8.HJ22.N1": "HAR-J", "UPR8.XG1.I120": "XGBoost", "UPR8.XG5.I5": "XGBoost", "UPR8.XG22.L6": "XGBoost", "UPR8.LG5.GF175": "LightGBM"}
-EXACT = {(1, "XGBoost"): "T2S5.S1", (5, "XGBoost"): "T2S2.D1", (5, "LightGBM"): "T3S2.R2", (22, "HAR-J"): "T1c10.J1b", (22, "XGBoost"): "T2S4.Kc"}  # точные по (126), не меняются
+EXACT_KEYS = [(1, "XGBoost"), (5, "XGBoost"), (5, "LightGBM"), (22, "HAR-J"), (22, "XGBoost")]  # клетки, где есть точная; её id вычисляется по (126)
 PRIOR_SIMPLE = {(5, "XGBoost"): "T2S5.K2", (5, "LightGBM"): "T3S4.h5.S1"}  # прежняя простая — отдельная строка; в остальных клетках она и была точной
 
 
@@ -31,17 +32,51 @@ def _versions(plans, h, model):
 
 @pytest.mark.parametrize("sid", S12.IDS)
 def test_upr8_version_is_recommended_simple(plans, sid):
+    """UPR8 — рекомендованная и простейшая версия клетки; у HAR-J h22 она же и точная по (126), (135): роль «exact»."""
     h, m = H[sid], MODEL[sid]
     vs = _versions(plans, h, m)
     rec = [v for v in vs if v["recommended"]]
-    assert len(rec) == 1 and rec[0]["series_id"] == sid and rec[0]["role"] == "simple" and rec[0]["r4"]["roles"] == ["simplest", "recommended"]
+    assert len(rec) == 1 and rec[0]["series_id"] == sid
+    if sid == "UPR8.HJ22.N1":
+        assert rec[0]["role"] == "exact" and rec[0]["r4"]["roles"] == ["exact", "simplest", "recommended"]
+    else:
+        assert rec[0]["role"] == "simple" and rec[0]["r4"]["roles"] == ["simplest", "recommended"]
 
 
-@pytest.mark.parametrize("key", sorted(EXACT))
-def test_exact_unchanged_by_126(plans, key):
+def _exact_by_126(vs) -> bool:
+    """(126): роль «exact» одна и у версии с наименьшей М17 dev среди принятых (все, кроме справочных строк «extra:справочно»)."""
+    acc = [v for v in vs if not v["role"].startswith("extra:справочно")]
+    ex = [v for v in vs if v["role"] == "exact"]
+    return len(ex) == 1 and ex[0]["numbers"]["m17_dev"] == min(v["numbers"]["m17_dev"] for v in acc)
+
+
+@pytest.mark.parametrize("key", EXACT_KEYS)
+def test_exact_is_minimum_dev_by_126(plans, key):
     h, m = key
-    ex = [v for v in _versions(plans, h, m) if v["role"] == "exact"]
-    assert [v["series_id"] for v in ex] == [EXACT[key]] and "exact" in ex[0]["r4"]["roles"] and not ex[0]["recommended"]
+    vs = _versions(plans, h, m)
+    ex = [v for v in vs if v["role"] == "exact"]
+    assert _exact_by_126(vs) and "exact" in ex[0]["r4"]["roles"]
+
+
+def test_har_j_h22_exact_is_n1_and_j1b_is_displaced_by_126(plans):
+    vs = {v["series_id"]: v for v in _versions(plans, 22, "HAR-J")}
+    n1, j1b = vs["UPR8.HJ22.N1"], vs["T1c10.J1b"]
+    assert n1["numbers"]["m17_dev"] < j1b["numbers"]["m17_dev"] and n1["role"] == "exact" and n1["recommended"]  # 0,532234 < 0,532317
+    assert j1b["role"].startswith("extra:прежняя точная и простая") and "(126)" in j1b["role"] and not j1b["recommended"] and j1b["r4"]["roles"] == []
+
+
+def test_mutation_exact_left_prior_when_more_accurate_accepted_is_caught(plans):
+    """Мутант: «точная» оставлена прежней (J1b), хотя принятая N1 точнее; и мутант «роль exact у версии, не минимальной по dev»."""
+    vs = copy.deepcopy(_versions(plans, 22, "HAR-J"))
+    assert _exact_by_126(vs)
+    for v in vs:
+        v["role"] = {"UPR8.HJ22.N1": "simple", "T1c10.J1b": "exact"}.get(v["series_id"], v["role"])
+    assert not _exact_by_126(vs)
+    vs2 = copy.deepcopy(_versions(plans, 5, "XGBoost"))
+    for v in vs2:
+        if v["role"] == "exact":
+            v["numbers"]["m17_dev"] = 9.0
+    assert not _exact_by_126(vs2)
 
 
 @pytest.mark.parametrize("key", sorted(PRIOR_SIMPLE))

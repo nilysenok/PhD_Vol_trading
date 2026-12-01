@@ -16,6 +16,7 @@ import pytest
 from models_v2.gl3v.common import fix_h, fix_h_src, fix_h_ver
 
 import gl3v_fixt8_lib as L8
+from gl3v_fixt7_indep import m17_of
 
 REAL = Path(fix_h.__file__).resolve().parents[3]
 # Р7-T8: инструмент заморозки пишет блок канала по СВОЕМУ коду (R7: `fix_h_s7` — ANC; R8: `fix_h_hyb` — C8), а живой манифест обновляют заморозкой позже. Поэтому канал здесь — блок плана,
@@ -75,7 +76,12 @@ def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None, reg: bo
     assert old in mx.read_text(encoding="utf-8")
     mx.write_text(mx.read_text(encoding="utf-8").replace(old, f'p = pd.read_parquet(data.ROOT / "{HYB}").rename(columns={{"rv": "y"}})', 1), encoding="utf-8")
     # реестр вердиктов простой версии (у неё запасного отчёта нет — без строк реестра блок отказывает): по строке на ряд full и dev-единицу, статус «воспроизведено»
-    objs = [Path(f).name.rsplit(".", 1)[0] for f in SIMPLE.get("series", {})] if reg else []
+    objs = ([Path(f).name.rsplit(".", 1)[0] for f in SIMPLE.get("series", {})] + list(SIMPLE.get("registry", [])[:1])) if reg else []  # R12: строка `ABL h<h> <id>` — из блока плана
+    # R12 (134): простая версия — кандидат абляции; таблица выбора и документы блока — копии живых (ожидание берётся из плана инструмента, не литералом); единицы-заглушки уже созданы выше
+    for rel in [SIMPLE["selection"]["table"], *SIMPLE.get("docs", [])]:
+        if (REAL / rel).exists():
+            (t / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REAL / rel, t / rel)
     (t / D / "VERIFY_STATUS_ITOG.csv").write_text("объект,вердикт,sha256,время,примечание\n" + "".join(f"{o},воспроизведено,—,01.12 00:00,синтетика теста\n" for o in objs), encoding="utf-8")
     for rel, (old, new) in (mutate or {}).items():
         f = t / rel
@@ -287,8 +293,11 @@ def _perturb_forecast(path):
     d = pd.read_parquet(path)
     if "f" in d:
         d["f"] = d["f"] * 1.01
-    else:
+    elif "lnf" in d:
         d["lnf"] = d["lnf"] + 0.01
+    else:  # ряд абляции R12: прогнозы вариантов `lnf_<id>` (и база `lnf_BASE`)
+        for c in [c for c in d.columns if c.startswith("lnf_")]:
+            d[c] = d[c] + 0.01
     d.to_parquet(path, index=False)
 
 
@@ -325,18 +334,19 @@ def test_manifest_without_hybrid_block_is_red_and_other_h_follow_live_manifest(t
             assert bool(L8.hybrid(h)) == (L8.release(h) == 7 and h == 5), h  # R7: блок только у h5
 
 
-# --- Р8d-T (R11): вложенный блок `hybrid.simple` (простая версия канала: h5 — F5s, h22 — HS22ss; у h1 её нет) ---
+# --- Р9-T12 (R12, (134)): вложенный блок `hybrid.simple` — кандидат абляции `T4ABLH<h>`, у всех h; ряд несёт `lnf_<id>` и базу `lnf_BASE` (простая версия R11) ---
 def test_simple_block_numbers_equal_independent_recount(tmp_path):
-    """Числа блока простой версии = пересчёт из её ряда (М17 dev / full и резерв B0 — столбец `lb0` её же ряда); id — как в плане инструмента, ряд — не ряд канала."""
+    """Числа блока простой версии = независимый пересчёт из её ряда по описанию `frame` (М17 dev / full; база `lnf_BASE` — справочное число b0); id — как в плане инструмента, ряд — не ряд канала."""
     t, fz = _frozen(tmp_path)
     s = fz["hybrid"]["simple"]
     assert s["id"] == SIMPLE["id"] and s["role"] == "hybrid_simple" and s["id"] != HYB_ID and "hybrid_simple" not in {v["role"] for v in fz["versions"]}
     pq = L8.parquet_of(s)
-    assert pq != HYB and pq in s["series"]
+    assert pq != HYB and pq in s["series"] and s["frame"]["file"] == pq
+    assert s["frame"]["forecast"] != s["frame"]["base"]["col"]
     for w in ("dev", "full"):
-        assert s["numbers"][f"m17_{w}"] == pytest.approx(L8.m17(t / pq, w), abs=1e-12), w
-        assert s["numbers"][f"m17_{w}_b0"] == pytest.approx(L8.m17(t / pq, w, "reserve"), abs=1e-12), w
-    assert s["numbers"]["m17_full"] != s["numbers"]["m17_full_b0"]  # мутант «простая указывает на резерв» дал бы равные числа
+        assert s["numbers"][f"m17_{w}"] == pytest.approx(m17_of(L8.frame_of_block(s, "f", t), "f", w), abs=1e-12), w
+        assert s["numbers"][f"m17_{w}_b0"] == pytest.approx(m17_of(L8.frame_of_block(s, "base", t), "f", w), abs=1e-12), w
+    assert s["numbers"]["m17_full"] != s["numbers"]["m17_full_b0"]  # мутант «простая указывает на базу» дал бы равные числа
     assert s["numbers"]["m17_full"] != fz["hybrid"]["numbers"]["m17_full"]  # мутант «простая = канал» дал бы равные числа
     assert all((t / f).exists() for f in s["series"])
 
@@ -374,8 +384,33 @@ def test_freeze_refused_without_simple_verdict_in_registry(tmp_path):
     assert rc == 2 and not (t / MF).exists() and "простая версия" in out
 
 
-def test_simple_block_h1_absent_h5_h22_present_in_plan():
-    assert not fix_h.plan(1)["hybrid"].get("simple")  # у h1 простой версии нет (HGT принят, HGMb — нет)
-    for h in (5, 22):
+def _simple_equals_base(t: Path) -> bool:
+    """Заморозка в дереве `t`; True, если числа простой версии совпали с базой (прогноз простой = `lnf_BASE`) — признак мутанта «простая указывает на базу»."""
+    import json
+    assert run(t, "--freeze", "5", "HEAD")[0] == 0
+    n = json.loads((t / MF).read_text(encoding="utf-8"))["hybrid"]["simple"]["numbers"]
+    return abs(n["m17_full"] - n["m17_full_b0"]) < 1e-12
+
+
+def test_mutant_simple_points_to_base_is_caught(tmp_path):
+    assert not _simple_equals_base(make_tree(tmp_path / "a"))
+    old = '"forecast": f"lnf_{sname(h, True)}" if simple else "lnf"'
+    mut = make_tree(tmp_path / "b", mutate={"models_v2/gl3v/common/fix_h_hyb.py": (old, '"forecast": "lnf_BASE" if simple else "lnf"')})
+    assert _simple_equals_base(mut)  # детектор числа «простая ≠ база» видит мутант
+
+
+def test_freeze_refused_without_abl_table(tmp_path):
+    """R12: таблицы абляции нет — кандидатов нет, заморозка отказывает сообщением (правило (134)), а не трассировкой; манифест не пишется."""
+    t = make_tree(tmp_path)
+    (t / SIMPLE["selection"]["table"]).unlink()
+    _git(t, "add", "-A")
+    _git(t, "commit", "-q", "-m", "no table")
+    rc, out = run(t, "--freeze", "5", "HEAD")
+    assert rc == 2 and not (t / MF).exists() and "не нашло кандидата" in out and "Traceback" not in out, out
+
+
+def test_simple_block_present_at_every_h_in_plan():
+    """R12: блок простой версии есть у всех трёх горизонтов (у h1 в R11 его не было)."""
+    for h in (1, 5, 22):
         s = fix_h.plan(h)["hybrid"].get("simple")
-        assert s and not s.get("problems") and s["role"] == "hybrid_simple", h
+        assert s and not s.get("problems") and s["role"] == "hybrid_simple" and s["id"].startswith(f"T4ABLH{h}."), h
