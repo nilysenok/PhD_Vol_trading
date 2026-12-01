@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import harj, hyb_a, itog, r11, r11chk, r11res, r12res, render, sloz, status, t1, znach
+from . import harj, hyb_a, itog, r11, r11chk, r11res, r12res, r13res, render, sloz, status, t1, znach
 from .render import Doc, Section
 from .src import DASH, P, ROOT, OtdError, Src, fmt, md_row, num
 
@@ -152,8 +152,10 @@ def build(src: Src) -> Doc:
         notes.append(f"Волна 8 (Ж-324): таблицы цикла по п. 11 — (ж) самостоятельные модели, (з) гибрид; исследования K1, K3, C13, C15 — разделы (и1)–(и4), они {r11chk.OUT} R{rel}: в итог по целям, манифесты FIX и таблицы моделей не входят. "
                      "Статус независимой проверки каждого — из реестра вердиктов `VERIFY_STATUS_ITOG.csv` (последняя строка по объекту). Шок 2020 — историческая стресс-проверка (изученный период), не отложенная выборка.")
     if rel >= 12:
-        notes.append(f"Выпуск R{rel} ((134), (135)): самостоятельные упрощения UPR8 получили роли «простая / рекомендованная» (HAR-J h22 N1 — точная и рекомендованная по (126)), простые версии гибрида — кандидаты абляции (таблица (е2)); "
-                     f"дивидендный гэп K1s в выпуск не входит (раздел (и1), {r11chk.OUT} R{rel}); после R{rel - 1} сделаны K1X, UPR9, CAL — раздел (и5). Что изменилось — (е), (е2), (е3).")
+        notes.append("Выпуск R12 ((134), (135)): самостоятельные упрощения UPR8 получили роли «простая / рекомендованная» (HAR-J h22 N1 — точная и рекомендованная по (126)), простые версии гибрида — кандидаты абляции (таблица (е2)); "
+                     f"дивидендный гэп K1s в выпуск не входит (раздел (и1), {r11chk.OUT} R12); после R11 сделаны K1X, UPR9, CAL — раздел (и5). Что изменилось — (е), (е2), (е3).")
+    if rel >= 13:
+        notes.append(r13res.paragraph(src, rel))
     return Doc(f"OTCHET_R{rel}", f"Отчёт владельцу — выпуск FIX R{rel}, гибрид и самостоятельные модели", notes,
                [s_goal, s_ag, s_plan, itog.where(rel), sa, sb, sc, sc2, sc3, sg, sd, sf, se, *chg, *more, itog.glossary(rel)], used)
 

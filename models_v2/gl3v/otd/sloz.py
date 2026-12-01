@@ -25,13 +25,16 @@ def _role(role: str) -> str:
     return role[6:] if role.startswith("extra:") else {"exact": "точная", "simple": "простая"}.get(role, role)
 
 
+NIN: dict = {}  # R13: (h, версия) -> входы манифеста FIX; заполняется в build
+
+
 def _fp(r: dict, o, v2: list, dec: tuple) -> tuple:
     """(признаков, параметров): V2 главнее; HAR-J вне V2 — решения листов; иначе числовое прежнее значение."""
     if o is not None:
         return _int(o["features"]), _int(o["params"])
     if r["model"] == "HAR-J":
         try:
-            f, p, _ = harj._fp(r["version"], int(r["h"]), v2, dec)
+            f, p, _ = harj._fp(r["version"], int(r["h"]), v2, dec, NIN.get((r["h"], r["version"])))
             return _int(f), _int(p)
         except OtdError:
             return None, None
@@ -59,7 +62,9 @@ def build(src: Src, rel: int) -> Section:
     harrv = harj.harrv_ids(src.text(harj.SPEC))
     items = []
     upr = lambda: harj.upr8_steps(src)  # noqa: E731  R12: версии UPR8 читаются из решений клеток (`UPR8/decisions_<клетка>.json`) лениво
-    dec = dec + (upr,)
+    dec = dec + (upr, src.json(harj.S4_DEC))
+    NIN.clear()
+    NIN.update({(str(h), v["series_id"]): v.get("n_inputs") for h in (1, 5, 22) for v in src.json(P + f"FIX/FIX_h{h}.json")["versions"] if v["model"] == "HAR-J" and v.get("n_inputs") is not None})
     for r in v1:
         o = two.get((r["h"], r["model"], r["version"], r["kl"]))
         f, p = _fp(r, o, v2, dec)

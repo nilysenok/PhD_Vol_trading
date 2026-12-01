@@ -130,6 +130,30 @@ def spec_of_series_id(sid: str) -> tuple:
         sp = LAD.merged(m[1], [m[2]])  # собственная спецификация ступени UPR8 (база клетки + изменения ступени)
         rv = {"dwm": ("d", "w", "m"), "d_wm": ("d", "wm"), "sum": ("dwm",), "w_m": ("d", "w_m"), "wm": ("wm",)}[sp.rv]
         return rv + (("J0",) if sp.jump else ()), sp.het
+    m = re.fullmatch(r"UPR11\.(HJ\d+)\.([A-Za-z0-9]+)", sid)
+    if m:
+        import json  # noqa: PLC0415
+
+        from models_v2.gl3v.upr11 import harj as H11  # отложенный импорт: как выше
+        from models_v2.gl3v.upr11 import lad as L11
+        from models_v2.gl3v.upr11 import spec as U11
+
+        cell, k = m[1], m[2]
+        if cell not in U11.CELLS:
+            raise KeyError(sid)
+        if k in U11.CAND[cell]:
+            ks = [k]
+        elif k in U11.COMBO:  # сочетание: его ступени записаны в решении клетки
+            dec = L11.dec_path(cell)
+            if not dec.exists():
+                raise KeyError(sid)
+            ks = next((s["steps"] for s in json.loads(dec.read_text())["steps"] if s["id"] == sid), None)
+            if not ks:
+                raise KeyError(sid)
+        else:
+            raise KeyError(sid)
+        sp = U11.cfg_of(cell, ks)
+        return tuple(n.replace("+", "") for n in H11.NAMES[sp.rv]) + (("J0",) if sp.jump else ()), sp.het
     raise KeyError(sid)
 
 

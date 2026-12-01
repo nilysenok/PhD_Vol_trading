@@ -21,6 +21,7 @@ def _tree(tmp: Path, drop_arhiv: int | None = None) -> Path:
     g = tmp / P
     g.mkdir(parents=True)
     os.symlink(ROOT / "docs/resheniya", tmp / "docs/resheniya")
+    os.symlink(ROOT / ".git", tmp / ".git")  # R12 читает выход закрытого R11 через `git_text` из коммита
     if (ROOT / "data").exists():
         os.symlink(ROOT / "data", tmp / "data")
     for c in G.iterdir():

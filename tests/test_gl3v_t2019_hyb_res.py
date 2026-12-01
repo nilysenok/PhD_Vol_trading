@@ -27,7 +27,7 @@ def computed(tmp_path_factory):
 
 def test_reserve_series_bitwise_equal_to_source_model(computed):
     _, frames = computed
-    for h, (sid, _) in spec.RES_SRC.items():
+    for h, (sid, _) in spec.res_src().items():  # id точной версии — из манифеста выпуска
         res = run.series_2019(frames[(spec.RES_ID, h)])
         assert t2019h.reserve_ok(res, run.series_2019(frames[(sid, h)]))
         assert t2019h.reserve_ok(res, pd.read_parquet(spec.OUT_DATA / f"{sid}_h{h}.parquet"))  # и с рядом, записанным листом T2019
@@ -38,14 +38,14 @@ def test_mutation_reserve_not_bitwise_is_caught(computed):
     src = run.series_2019(frames[("T2019.HARC.both", 5)])
     for bad in (src.assign(f_s0=src["f_s0"] * (1 + 1e-12)), src.iloc[::-1].reset_index(drop=True), src.assign(f_s0=src["f_s0"].astype("float32"))):
         assert not t2019h.reserve_ok(bad, src)
-    assert not t2019h.reserve_ok(run.series_2019(frames[("T2019.LGB.both", 22)]).assign(ticker="X"), src)
+    assert not t2019h.reserve_ok(run.series_2019(frames[(spec.res_src()[22][0], 22)]).assign(ticker="X"), src)
 
 
 def test_reserve_rows_signature_numbers_and_wiring(computed):
     rows, _ = computed
     by = {(r["id"], r["h"]): r for r in rows}
     for h, name in ((5, "HAR-C"), (22, "LightGBM")):
-        r, s = by[(spec.RES_ID, h)], by[(spec.RES_SRC[h][0], h)]
+        r, s = by[(spec.RES_ID, h)], by[(spec.res_src()[h][0], h)]
         assert r["series_id"] == f"резерв = {name}" and r["tag"] == "res" and r["n"] == 4284 and r["version"] == f"резерв = {name}"
         assert (r["qlike_pool"], r["qlike_m17"]) == (s["qlike_pool"], s["qlike_m17"])  # числа резерва = числа модели побитно
     assert spec.RES_SRC == t2019h.RESERVE

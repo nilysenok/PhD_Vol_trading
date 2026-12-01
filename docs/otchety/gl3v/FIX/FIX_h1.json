@@ -543,7 +543,7 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
+ "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
  "h": 1,
  "hybrid": {
   "code": {
@@ -915,7 +915,7 @@
    "status": "с замечаниями"
   }
  },
- "release": 12,
+ "release": 13,
  "v": "fix-h-1",
  "versions": [
   {
@@ -1004,14 +1004,11 @@
    "numbers_source": "пересчёт из ряда T1s5.Z.K1E1.KL0.full.h1 (КЛ0: σ̂²/2 внутри модели, слоя КЛ нет)",
    "problems": [],
    "r4": {
-    "decision": "T1/S5/decision.json h1 Z.K1E1 (R1 + σ̂²/2 внутри модели, слоя КЛ нет + общий коэффициент у ln RV^w + ln RV^m; 5 параметров, 3 наклона, КЛ0): потеря 0,399 % граница 0,832 % против точной FINAL — принята (а и б) и проходит проверку против R1 (0,313 % / 0,664 %); ступень R3 не принята; T1/S5/S5_DEV.md, SPEC_MIN.md; VERIFY_S5.md (воспроизведено); толкования (42), (116), Ж-317 п. 2",
-    "roles": [
-     "simplest",
-     "recommended"
-    ]
+    "decision": "T1/S5/decision.json h1 Z.K1E1 (R1 + σ̂²/2 внутри модели, слоя КЛ нет + общий коэффициент у ln RV^w + ln RV^m; 5 параметров, 3 наклона, КЛ0): потеря 0,399 % граница 0,832 % против точной FINAL — принята (а и б) и проходит проверку против R1 (0,313 % / 0,664 %); ступень R3 не принята; T1/S5/S5_DEV.md, SPEC_MIN.md; VERIFY_S5.md (воспроизведено); толкования (42), (116), Ж-317 п. 2 · R13 (136): простая и рекомендованная — UPR11.HJ1.R9 (138): параметры те же (5), оценок 5 вместо 15, переоценка один раз на старте вместо раза в 2 года; прежняя сохранена отдельной строкой",
+    "roles": []
    },
-   "recommended": true,
-   "role": "simple",
+   "recommended": false,
+   "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ1.R9 по (138))",
    "series": {
     "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet": "6bc63c86a3a0ce20dbd8aff9cda7852ccef8871531e6435c87de19f7333b4641",
     "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet": "0b8f1482456f044c2f82e87435118a1f94e2945f76b4985a697a7daf40c1254b"
@@ -1275,6 +1272,103 @@
    }
   },
   {
+   "code_group": "T1",
+   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "complexity": {
+    "base": {
+     "estimates": 15,
+     "kl": "KL0",
+     "params": 5,
+     "per_ticker": 1,
+     "reest": 3,
+     "reest_freq": "раз в 2 года",
+     "reest_full": 5,
+     "wall_sec": 0.21182,
+     "window": 22
+    },
+    "new": {
+     "estimates": 5,
+     "kl": "KL0",
+     "params": 5,
+     "per_ticker": 1,
+     "reest": 1,
+     "reest_freq": "один раз на старте",
+     "reest_full": 1,
+     "wall_sec": 0.0334605830000001,
+     "window": 22
+    },
+    "source": "UPR11/decisions_HJ1.json (cx); UPR11/UPR11.md п. 2"
+   },
+   "d1_dev": 0.28835426748549886,
+   "d1_full": 0.36772625638465894,
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet"
+     ]
+    ]
+   },
+   "h": 1,
+   "kl": "KL0",
+   "m17_dev": 0.2883733038370308,
+   "m17_full_cal": 0.37030760205636304,
+   "m17_full_raw": 0.37030760205636304,
+   "model": "HAR-J",
+   "n_inputs": 5.0,
+   "numbers": {
+    "d1_dev": 0.28835426748549886,
+    "d1_dev_raw": 0.28835426748549886,
+    "d1_full": 0.36772625638465894,
+    "d1_full_raw": 0.36772625638465894,
+    "m17_dev": 0.2883733038370308,
+    "m17_dev_raw": 0.2883733038370308,
+    "m17_full": 0.37030760205636304,
+    "m17_full_raw": 0.37030760205636304
+   },
+   "numbers_source": "пересчёт из рядов UPR11.HJ1.R9 (KL0: слоя калибровки нет)",
+   "problems": [],
+   "r4": {
+    "decision": "UPR11/decisions_HJ1.json R9 (один раз на старте: якорь 2017, дальше модель не обновляется; те же 5 параметров, 1 общий свободный член, окно 22 дня, КЛ0; оценок 5 вместо 15, переоценок 1 вместо 3 на dev): потеря +1,28 % при допуске 3,0 % против базы T1S5.h1.Z.K1E1; ворота full выполнены (М17 full 0,3703 при цели 0,48; на 2022–2025 −3,59 %); скачки сохранены (HAR-J, не HAR-RV); точная версия HAR-J не меняется (Ж-327); реестр вердиктов — VERIFY_STATUS_ITOG.csv (строка UPR11.HJ1.R9); UPR11/UPR11.md; толкования (42), (138), Ж-327",
+    "roles": [
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "simple",
+   "series": {
+    "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet": "df9079c4f84d3d3b54ed57187e039baef28432a9de96f979cc43be09b414a213",
+    "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet": "c378da6af82b57ebaf8a7df8f61d10265af7f1d8e4dc52aaf7e0d0de1534e03b"
+   },
+   "series_id": "UPR11.HJ1.R9",
+   "team": "T1",
+   "verify": {
+    "kl": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ1.R9 — воспроизведено (2026-12-01T12:22)"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ1.R9 — воспроизведено (2026-12-01T12:22)"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ1.R9 — воспроизведено (2026-12-01T12:22)"
+     ],
+     "status": "воспроизведено"
+    }
+   }
+  },
+  {
    "code_group": "T2+kal",
    "code_sha": "b7e49094ba4ab8b1b0405c18f79b54d2c70aa327f107354cdf92bc8dd685a94c",
    "d1_dev": 0.2792367615867311,
@@ -1293,6 +1387,29 @@
     ]
    },
    "h": 1,
+   "hp": {
+    "h": 1,
+    "hp_by_year": null,
+    "id": "T2S5.S1",
+    "model": "XGBoost",
+    "note": "hp из служебного файла ряда версии (решение листа T2)",
+    "params": {
+     "colsample_bylevel": 0.9978801078436069,
+     "colsample_bytree": 0.7371693920326022,
+     "gamma": 0.0017843657002955678,
+     "learning_rate": 0.030137739058209823,
+     "max_depth": 4,
+     "min_child_weight": 8,
+     "n_jobs": 2,
+     "reg_alpha": 0.42682164527182426,
+     "reg_lambda": 7.933782401368643e-06,
+     "subsample": 0.5523686499861999
+    },
+    "sources": {
+     "data/regen/gl3v/T2/T2S5.S1_h1_add_s42.json": "584a9c39e862e6d0bc804a819c7261c9e5a54bd4df2308b583527198d852dee3",
+     "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json": "1a6ec91d544b28b192ffa15a616e846a0250609ff1b89af4976d97fd63c6657b"
+    }
+   },
    "kl": "KL1",
    "m17_dev": 0.27917964944177903,
    "m17_full_cal": 0.3694518576779295,
@@ -1631,6 +1748,94 @@
    "d1_dev": 0.2782,
    "d1_full": 0.3717,
    "h": 1,
+   "hp": {
+    "h": 1,
+    "hp_by_year": {
+     "2017": {
+      "learning_rate": 0.05280452249900211,
+      "min_child_samples": 20,
+      "n_estimators": 1568,
+      "num_leaves": 16
+     },
+     "2018": {
+      "colsample_bytree": 0.9192287366184917,
+      "learning_rate": 0.022017925935295113,
+      "min_child_samples": 18,
+      "n_estimators": 1568,
+      "num_leaves": 6,
+      "reg_alpha": 0.009549006940434951,
+      "reg_lambda": 0.38896554273534006,
+      "subsample": 0.774193641104832,
+      "subsample_freq": 1
+     },
+     "2019": {
+      "colsample_bytree": 0.5692190974700491,
+      "learning_rate": 0.011526719208483062,
+      "min_child_samples": 148,
+      "n_estimators": 1568,
+      "num_leaves": 8,
+      "reg_alpha": 6.588237039940968,
+      "reg_lambda": 0.4561846730616934,
+      "subsample": 0.7338367962901678,
+      "subsample_freq": 1
+     },
+     "2020": {
+      "colsample_bytree": 0.9917752118546045,
+      "learning_rate": 0.012175761727475273,
+      "min_child_samples": 228,
+      "n_estimators": 1568,
+      "num_leaves": 72,
+      "reg_alpha": 0.7149001615346645,
+      "reg_lambda": 0.0013875505538802695,
+      "subsample": 0.505366175055757,
+      "subsample_freq": 1
+     },
+     "2021": {
+      "colsample_bytree": 0.5813296990175575,
+      "learning_rate": 0.016636761425518874,
+      "min_child_samples": 214,
+      "n_estimators": 1568,
+      "num_leaves": 4,
+      "reg_alpha": 1.825286996464864,
+      "reg_lambda": 0.8973025054828159,
+      "subsample": 0.7390268064607401,
+      "subsample_freq": 1
+     }
+    },
+    "id": "T3c5.F2f",
+    "model": "LightGBM",
+    "note": "основа — json диссертации (`params_h1.json`), при обучении поверх неё: boosting_type = spec.boost, random_state = зерно, n_jobs = 1, deterministic, force_row_wise (`t3.core.make_params`); спецификация цепочки h1 (`t3c5.fit`: `chain_h1.json`)",
+    "params": {
+     "boosting_type": "dart",
+     "colsample_bytree": 0.6903150410685449,
+     "learning_rate": 0.10560904499800422,
+     "max_depth": 6,
+     "min_child_samples": 10,
+     "min_split_gain": 0.03891144753410175,
+     "n_estimators": 784,
+     "n_jobs": -1,
+     "num_leaves": 33,
+     "random_state": 42,
+     "reg_alpha": 2.424187126069769e-06,
+     "reg_lambda": 3.0512988647149206,
+     "subsample": 0.6490782492808197,
+     "verbosity": -1
+    },
+    "sources": {
+     "docs/otchety/gl3v/T3/C2/chain_h1.json": "33c6c88e1eaf5e9622cee609729dc778476a0e9f184605fe7b48724bd1e4171b",
+     "moex_volatility/models/lightgbm/params_h1.json": "301bb70a3cebdb38630cd3a0f8bdd69e7802ba98e77a70bdfb2105781dad2ee8"
+    },
+    "spec": {
+     "boost": "gbdt",
+     "esy": 1,
+     "feat": "mix_nan",
+     "metric": "l2",
+     "ntrees": null,
+     "refit": null,
+     "split": "P"
+    },
+    "spec_hp": {}
+   },
    "kl": "KL0",
    "m17_dev": 0.2781,
    "m17_full_cal": 0.3737,

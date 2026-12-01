@@ -62,9 +62,44 @@ def harj_composition() -> dict:
     return out
 
 
+def upr11_composition(sid: str, n: int | None) -> str:
+    """Состав HAR-J серии UPR11: регрессоры — `s4_spec.spec_of_series_id`, счёт по мерам ступени из `UPR11/decisions_HJ*.json`; не сошлось с n_inputs — пусто."""
+    m = re.fullmatch(r"UPR11\.(HJ\d+)\.\w+", sid)
+    if not m:
+        return ""
+    import json  # noqa: PLC0415
+
+    from models_v2.gl3v.t1s4 import s4_spec  # noqa: PLC0415
+
+    path = src.G / f"UPR11/decisions_{m[1]}.json"
+    if not path.exists():
+        return ""
+    cx = next((s["cx"] for s in json.loads(path.read_text(encoding="utf-8"))["steps"] if s["id"] == sid), None)
+    try:
+        regs, het = s4_spec.spec_of_series_id(sid)
+    except KeyError:
+        return ""
+    if cx is None or n is None or cx["params"] != n:
+        return ""
+    jump = [r for r in regs if r == "J0"]
+    rv = [r for r in regs if r != "J0"]
+    parts = [f"{len(rv)} наклон. RV ({', '.join(rv)})"]
+    if jump:
+        parts.append("1 наклон скачков (J0, признак скачков сохранён: это HAR-J, а не HAR-RV)")
+    parts.append(f"{cx['per_ticker']} свободн. ({'общий' if het == 'pool' else 'по бумагам'})")
+    if cx["sig"]:
+        parts.append("1 σ̂²/2 внутри модели")
+    if cx["kl"] != "KL0":
+        parts.append("1 калибровка")
+    return f"{n} коэффициентов: {' + '.join(parts)} (UPR11/{path.name}, t1s4/s4_spec)"
+
+
 def _composition(v: dict, comp: dict) -> str:
     n = int(v["n_inputs"]) if v["n_inputs"] is not None else None
     if v["model"] == "HAR-J":
+        u = upr11_composition(v.get("series_id", ""), n)
+        if u:
+            return u
         return f"{n} коэффициентов: {comp[n]} (T1/S/S_CARD.md)" if n in comp else f"нет источника: состав {n} коэффициентов (искали: T1/S/S_CARD.md)"
     if v["model"] == "HAR-C":
         ntk = len(src.literal(src.GL / "common/data.py", "TICKERS"))

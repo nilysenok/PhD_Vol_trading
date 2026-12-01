@@ -56,7 +56,12 @@ def test_center_label_says_median_of_2018_2021_only_when_equal():
 
 def test_real_table_28_every_lightgbm_center_value_is_confirmed_median():
     rows = [r for r in _csv("2_8_gbm.csv") if r["model"] == "LightGBM" and "по годам 2018–2021" in r["actual"]]
-    assert len(rows) >= 10
+    # число строк — из таблицы, не литерал выпуска: у каждой версии с выбором по годам («происхождение» = по годам шагов) подписаны все параметры, кроме n_estimators (там среднее по шагам)
+    allrows = [r for r in _csv("2_8_gbm.csv") if r["model"] == "LightGBM"]
+    by_year = {(r["h"], r["series_id"]) for r in allrows if r["parameter"] == "происхождение значений параметров" and r["actual"].startswith("по годам шагов")}
+    hp = {b for _, b in t_hp.LGB_MAP} - {"n_estimators"}
+    assert by_year, "ни у одной версии LightGBM нет выбора по годам — проверка ничего не охватила"
+    assert len(rows) == sum(1 for r in allrows if (r["h"], r["series_id"]) in by_year and r["parameter"] in hp)
     assert all("медиана выборов шагов 2018–2021" in r["actual"] for r in rows)
     assert not [r for r in _csv("2_8_gbm.csv") if "не совпало с медианой" in r["actual"]]
     assert not [r for r in _csv("2_8_gbm.csv") if "по годам 2017/18" in r["actual"]]

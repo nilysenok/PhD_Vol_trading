@@ -1,7 +1,7 @@
 """Входы листа: пути и первые 16 знаков sha256 из задания (`2026-12-01_gl3v_k11_cyc.md`, «Входы»); источники циклов."""
 from __future__ import annotations
 
-from .src import P, Src
+from .src import P, Src, fix_closed
 
 # путь от docs/otchety/gl3v/ -> sha256[:16] (из задания)
 SHA = {
@@ -63,9 +63,10 @@ def check_one(src: Src, rel: str, want: str) -> str | None:
         if not src.exists(a):
             return f"нет архивной копии {a} (нужен report --write)"
         return None if src.sha16(a) == want else f"sha архива {rel}: {src.sha16(a)} ≠ {want}"
-    if not src.exists(P + rel):
-        return f"нет файла {rel}"
-    return None if src.sha16(P + rel) == want else f"sha {rel}: {src.sha16(P + rel)} ≠ {want}"
+    a = fix_closed(P + rel)  # манифесты FIX — по архиву выпуска R12 (класс № 178)
+    if not src.exists(a):
+        return f"нет файла {a}"
+    return None if src.sha16(a) == want else f"sha {a}: {src.sha16(a)} ≠ {want}"
 
 
 def check(src: Src) -> tuple:

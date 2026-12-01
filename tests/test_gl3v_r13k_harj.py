@@ -117,10 +117,8 @@ def test_h22_untouched_and_overlay_known_answer(tmp_path):
     pl = fix_h.plan(22)
     assert all(not v["series_id"].startswith("UPR11.") for t in pl["teams"].values() for v in t["versions"])
     rows = R4._read(S.DOCS / R4.SPEC)
-    (tmp_path / "FIX").mkdir()
-    (tmp_path / S13.SPEC13).write_bytes((S.DOCS / S13.SPEC13).read_bytes())
-    out = S13.overlay(S12.overlay(rows, S.DOCS), tmp_path)
-    got = {r["series_id"]: (r["role"][:6], r["rec"]) for r in out}
+    assert not (S.DOCS / S13.SPEC13).exists()  # слито в FIX_R4_SPEC.csv: читаем слитую спецификацию
+    got = {r["series_id"]: (r["role"][:6], r["rec"]) for r in rows}
     for h in (1, 5):
         assert got[OLD[h][0]] == ("extra:", "нет") and got[NEW[h]] == ("simple", "да")
 

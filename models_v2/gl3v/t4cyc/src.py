@@ -18,6 +18,15 @@ DASH = "—"
 SC = {"O": "О", "C": "С"}  # латиница из CSV → кириллица отчёта
 
 
+FIX_ARCH_COMMIT = "ac7437be"  # коммит выпуска FIX R12: манифесты читаются из `FIX/arhiv/FIX_h<h>_<commit>.json`, не из живых (класс № 178)
+
+
+def fix_closed(rel: str) -> str:
+    """Путь, из которого читается манифест FIX: для `FIX/FIX_h<h>.json` — архивная копия выпуска R12; прочие пути без изменений."""
+    m = re.fullmatch(re.escape(P) + r"FIX/FIX_h(\d+)\.json", rel)
+    return f"{P}FIX/arhiv/FIX_h{m.group(1)}_{FIX_ARCH_COMMIT}.json" if m else rel
+
+
 class CycError(Exception):
     pass
 

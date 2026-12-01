@@ -128,9 +128,18 @@ def test_mutants_change_real_counts(monkeypatch):
     honest = M.counts(M.build(src.ROOT, C.build()))
     real = itog.last_rows(src.ROOT)
     rows0 = {r[M.HEAD[1]]: r for r in M.build(src.ROOT, C.build())}
-    ready = [k for k in M.TABLES[10:] if _own_ready(f"Таблица {M.BLOCK_NO[k]}", rows0[f"Таблица {k}"][M.HEAD[7]])]
-    assert ready  # честно готовая таблица нужна для мутации (свой разбор реестра и sha)
-    victim = f"Таблица {M.BLOCK_NO[ready[0]]}"
+    tmpl = next(iter(real.values()))
+    fresh = {}  # после выпуска файлы таблиц изменены и ждут повторной проверки (106): честно готовое состояние строим копией реестра, sha строки = sha файла на диске
+    for k in M.TABLES[10:]:
+        rel = rows0[f"Таблица {k}"][M.HEAD[7]]
+        if rel != "нет" and (src.ROOT / rel.split("; ")[0]).is_file():
+            fresh[f"Таблица {M.BLOCK_NO[k]}"] = {**real.get(f"Таблица {M.BLOCK_NO[k]}", tmpl), "объект": f"Таблица {M.BLOCK_NO[k]}", "вердикт": "воспроизведено", "sha256": itog.sha_full(src.ROOT, rel.split("; ")[0])}
+    assert fresh  # хотя бы один файл таблицы есть на диске
+    real = {**real, **fresh}
+    monkeypatch.setattr(itog, "last_rows", lambda root: real)
+    honest = M.counts(M.build(src.ROOT, C.build()))
+    assert honest["таблицы"][0] >= len(fresh)  # честно готовые таблицы нужны для мутации
+    victim = sorted(fresh)[0]
     stale = {k: ({**v, "sha256": "0" * 64} if k == victim else v) for k, v in real.items()}  # копия реестра: sha строки ≠ файлу
     monkeypatch.setattr(itog, "last_rows", lambda root: stale)
     assert M.counts(M.build(src.ROOT, C.build()))["таблицы"] == (honest["таблицы"][0] - 1, 9)  # изменённый файл — не готов
@@ -141,10 +150,12 @@ def test_mutants_change_real_counts(monkeypatch):
     for r in src.rows(src.ROOT, itog.FILE):
         first.setdefault(r["объект"], r)
     monkeypatch.undo()
-    monkeypatch.setattr(itog, "last_rows", lambda root: first)  # мутант «первая строка вместо последней»
-    got = M.counts(M.build(src.ROOT, C.build()))
     multi = {o for o in first if len(_own_rows(src.ROOT / src.OT / "VERIFY_STATUS_ITOG.csv", o)) > 1}
-    assert multi and got != honest and got["таблицы"][0] <= honest["таблицы"][0] and got["рисунки"][0] <= honest["рисунки"][0]
+    assert multi  # есть объект с несколькими строками: первая и последняя различаются
+    first_mut = {**real, **{o: first[o] for o in multi}}  # мутант «первая строка вместо последней»: объекты с историей берут первую строку, остальные — как в честной копии
+    monkeypatch.setattr(itog, "last_rows", lambda root: first_mut)
+    got = M.counts(M.build(src.ROOT, C.build()))
+    assert got != honest and got["таблицы"][0] <= honest["таблицы"][0] and got["рисунки"][0] <= honest["рисунки"][0]
 
 
 def test_itog_file_is_in_snapshot_and_change_is_refused():

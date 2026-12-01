@@ -99,7 +99,10 @@ def test_check_independent_of_reissued_manifests(tmp_path, monkeypatch):
 def test_check_catches_tampered_table_and_changed_source(tmp_path):
     d = _copy_out(tmp_path)
     f = d / "2_8_gbm.csv"
-    f.write_text(f.read_text().replace("potolok", "x", 1).replace("потолок", "ПОДМЕНА", 1))
+    lines = f.read_text().split("\n")
+    assert len(lines) > 2 and lines[1]  # подмена берётся из самой таблицы, не из литерала прежнего выпуска
+    lines[1] += "ПОДМЕНА"
+    f.write_text("\n".join(lines))
     assert any("2_8_gbm" in m for m in build.check(d))
     d2 = _copy_out(tmp_path / "b")
     s = json.loads((d2 / build.SNAP).read_text())

@@ -1,33 +1,33 @@
 {
  "inputs": {
   "docs/otchety/gl3v/DATA/SOSTAV_17.md": "d9813e10a2e23d6ccb1040b6ddc6869f8b01a3c39f193d5cc23e1178d0ba5a9f",
-  "docs/otchety/gl3v/FIG/FIG_ITOG_3.6.csv": "f8c562a422536557c91fa49d9d33dd7f1e32e8e224a805b745e8e917a3ad7cf1",
+  "docs/otchety/gl3v/FIG/FIG_ITOG_3.6.csv": "6d8d5173f55cf5357ac23ae1437c3d411de3c37ec29c1e5be5450720783a68b6",
   "docs/otchety/gl3v/PRES/ORIGINAL.md": "4bb58a2331d95dc1b79edcb5397a51c3c615c8fe1aa2e8c95613b61ceeaec71a",
   "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "30931f15e0dfba42dba23ea671d80b2da1956dc9645b7fe3f6bc3501dfeb1904",
-  "docs/otchety/gl3v/STAT/FINAL_ZH5.csv": "4a4f65936e251a11d60e434c04c6f3110450f426f64857d9353b1a238d0a1cb6",
-  "docs/otchety/gl3v/STAT/R11_ZNACH.csv": "38beccb7c09ff3ae73701e7d85c02fb5b8a38ae6ac4e2c0707c9ae2e3160ff42",
-  "docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json": "e35815eb35d8bafad26a13e4281ced7587c9a9050b8da3395fe10c79f7604ad2",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.md": "ed82b08f23db33baae48e952ef14f825151591bdbdfb0a69075186b7000c4cdb",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv": "6906ac6ceb45c72a429a2358a84693b422a1b338d0ae4edaa073f20cc7c236f3",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6_CELL.csv": "bf1cc034843cec7d4ce56b5747a9e15019d07fc4debbc656feef75554ce6f168",
+  "docs/otchety/gl3v/STAT/FINAL_ZH5.csv": "bd88f1de2d28ee3bd80ec7bf07ee47272fc80c9ab215f91d857a86af054f5316",
+  "docs/otchety/gl3v/STAT/R11_ZNACH.csv": "6f2656efddf9adf91d181c9ae66bc12b2d58f0ca8322c7ac5ab3355dfef3d0a6",
+  "docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json": "dc848af742c50b23269dc126a243f14a1d4aca8b899d8ab19630fdc20b5e9f78",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.md": "fb661f302437c236d6e9ec43c54ba0bf0febcc5d2594d7d06ff1555862bb5cd6",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv": "de8aabdd22d2df3900cdcef6af50968aa87e76fa601d1cbc1238ae57218ad299",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6_CELL.csv": "82976de78788799706dd7637ad024eac561843261fed5d58a492f4df1ac130f9",
   "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.csv": "c46048e578848f2201709a3074791e359c275caa308bf435f4425cefe3314644",
   "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.md": "3fec1092c30ba1b178940c6dbc97ec910a3d8d5a8cdfec51a59664ee17d6a5ad",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.8.csv": "e7dbf4a6838577b189ab929a66ee4c78c61afcb0df0ac05903c36e06255f427d",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.8.csv": "d8baa8b98be3028671f12ee417a0e2ab4c31c045e1dcedf1bbf853e74d92ba2e",
   "docs/zadaniya/2026-11-28_gl3_zavershenie_blok.md": "568a8e4f18bd97f955000b9dd12958bcdc6fe36468778038dce03b3d61d8ccf0",
   "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
   "moex_volatility/scripts/create_presentation_v8.py": "0f59b8066e9d400430787d85c6e0fd24fb5dae0f5da62bb6ca0fe06098e2cfcf"
  },
  "outputs": {
   "PRES_INDEX.md": "75b6afc67bc899df636d2209ff42340028103a39dd68d34f4bcfc356e537f347",
-  "SLAJD_13.md": "553f381283308189f3710032accab9abff18d03ae67d8c483cca33b58d3b5314",
-  "SLAJD_14.md": "eabf52aaf9db6e76fbc4451b9f66e0d498948b378a22dcae762cef54a32aca3a",
+  "SLAJD_13.md": "f001044f595ab69659a5672a0360287035f852f6dd56928b2cf7ad40d3c88ab6",
+  "SLAJD_14.md": "ee0bd0cd72c9e1ac6676430bf02f2af671486b9e3dba601abdabdc8d076ab898",
   "SLAJD_16.md": "dcc51cc9d6af6d53503c7b5236679616501105855dda7f1ad47e44ced18dccf3",
   "SLAJD_24.md": "44ca06ae387db958acd8ed463655ae2a6b0a96be8fc01db26bacd5b4c0635437",
-  "SLAJD_25.md": "7c618de9112291403b02dfe95fa87de9885126afbb7bcdfa905f94b7557eb806",
-  "SLAJD_3.md": "23c1d11092b032647422078d2dd07d35ddebc5255bf175824bbd41972ca630d1",
+  "SLAJD_25.md": "ee780e990d078ab9bef1b53b963fc35c5cd91c5365e138c69222dd500376632c",
+  "SLAJD_3.md": "d511e7e723a54e29ac210fbeaa669276d90c1e3dbe8743c9a4aa3d6ce7580699",
   "SLAJD_4.md": "5c8a26aebc58bd100732ae719e139e39b5f70e0921d7332d558a3b058c2fb4d0",
   "SLAJD_5.md": "09b6db25c09e15866641d1ff8b2fdf74e3e0e4de0e1b9c8ad6661faf84cd7937",
   "SLAJD_6.md": "4e9d2ecdaf23cebd51656c8081ff7b3167d6783584563511df944ca2b9d1ab6d",
-  "SLAJD_7.md": "c3b632aee1358566d8e0068865f7a011d918e4013e54f9d5ecf0368d6a69a0da"
+  "SLAJD_7.md": "5bbaf87c236e45761e2484ecbe440a36fdcd32c584e2a12f13eafd6ee30322e0"
  }
 }

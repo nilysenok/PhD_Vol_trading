@@ -30,14 +30,16 @@ def r12_only():
 
 
 def test_mutation_upr8_params_not_from_decisions_is_caught(monkeypatch):
-    real = harj.upr8_steps
+    """R13: параметры `UPR8.HJ22.N1` читаются из строки SLOZHNOST_V2 (там же 20, как в решении клетки); мутант — другое число в этой строке."""
+    real = Src.csv
 
-    def bent(src):
-        d = real(src)
-        d["UPR8.HJ22.N1"] = {**d["UPR8.HJ22.N1"], "cx": {**d["UPR8.HJ22.N1"]["cx"], "params": d["UPR8.HJ22.N1"]["cx"]["params"] + 1}}
-        return d
+    def bent(self, rel):
+        rows = real(self, rel)
+        if rel.endswith("SLOZHNOST_V2.csv"):
+            rows = [dict(r, params=str(int(r["params"]) + 1)) if (r["h"], r["version"]) == ("22", "UPR8.HJ22.N1") else r for r in rows]
+        return rows
     assert build.cmd_check(ROOT) == 0
-    monkeypatch.setattr(harj, "upr8_steps", bent)
+    monkeypatch.setattr(Src, "csv", bent)
     assert build.cmd_check(ROOT) == 1  # таблица (д) расходится с пересборкой
 
 

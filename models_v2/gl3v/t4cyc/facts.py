@@ -5,7 +5,7 @@ import csv
 import io
 import re
 
-from .src import DASH, P, T4, CycError, Src, flag, fmt, num
+from .src import DASH, P, T4, CycError, Src, fix_closed, flag, fmt, num
 
 REESTR, VERIFY = P + "REESTR.csv", P + "VERIFY_STATUS_ITOG.csv"
 REG_IDS = {n: [f"C{n}"] for n in range(0, 14)} | {11: ["C11", "C11A"], "ABL": ["ABL"]}
@@ -76,7 +76,7 @@ def full_m17(src: Src) -> dict:
                 out[(n, r["h"])] = (num(r["m17_hyb"]), T4 + f)
     for h in (1, 5, 22):
         rel = P + f"FIX/FIX_h{h}.json"
-        hy = src.json(rel).get("hybrid") or {}
+        hy = src.json(fix_closed(rel)).get("hybrid") or {}
         m = re.match(r"T4C(\d+)H", hy.get("id", ""))
         if m and int(m.group(1)) >= 11:
             out[(int(m.group(1)), str(h))] = (float(hy["numbers"]["m17_full"]), rel)
@@ -87,7 +87,7 @@ def release_channels(src: Src) -> list:
     """Каналы гибрида выпуска FIX: (h, id, стадия, номер цикла, выпуск, commit[:8]) — из блока `hybrid` манифестов."""
     out = []
     for h in (1, 5, 22):
-        d = src.json(P + f"FIX/FIX_h{h}.json")
+        d = src.json(fix_closed(P + f"FIX/FIX_h{h}.json"))
         hy = d.get("hybrid") or {}
         m = re.match(r"T4C(\d+)H", hy.get("id", ""))
         if not m:

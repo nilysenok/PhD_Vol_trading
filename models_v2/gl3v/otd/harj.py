@@ -34,6 +34,18 @@ def upr8_steps(src: Src) -> dict:
     return out
 
 
+UPR11_DIR = P + "UPR11/decisions_HJ{h}.json"
+
+
+def upr11_steps(src: Src) -> dict:
+    """R13: ступени UPR11 (простая и рекомендованная HAR-J h = 1, 5) из `UPR11/decisions_HJ<h>.json`: id -> шаг (`cfg.jump`, `cx`)."""
+    out = {}
+    for h in (1, 5):
+        for st in src.json(UPR11_DIR.format(h=h))["steps"]:
+            out[st["id"]] = st
+    return out
+
+
 def harrv_ids(spec: str) -> set:
     """Идентификаторы HAR-RV (без скачков) — строка SPEC_MIN «HAR-RV (`…`, `…`)»."""
     m = re.search(r"HAR-RV \(([^)]*)\)", spec)
@@ -62,7 +74,7 @@ def build(src: Src) -> Doc:
         spec = src.text(SPEC)
         harrv = harrv_ids(spec)
         v2, s5 = src.csv(V2), src.json(S5_DEC)
-        s7, c10 = src.json(S7_DEC), src.json(C10_DEC)
+        s7, c10, s4 = src.json(S7_DEC), src.json(C10_DEC), src.json(S4_DEC)
         ntick = int(src.csv(C10_INP)[0]["n_tickers"])
         upr = lambda: upr8_steps(src)  # noqa: E731  читается только для версий `UPR8.*`: закрытые выпуски до R12 входов UPR8 не получают
         rel = release(src)  # номер текущего выпуска — из манифеста, не литералом
@@ -85,13 +97,20 @@ def build(src: Src) -> Doc:
             phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
             phases += [(ex_c[0], "точная (оба выпуска)" if same else f"точная (текущий FIX R{rel})", False, F_FIX)]
             for v, ph, old_f, f in phases:
-                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr)))
+                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr, s4)))
         for h in (1, 5):
             rows += _abl(src, h)
     jumps = {s["id"]: bool(s["jump"]) for g in (s5, s7) for k, x in g.items() if k in ("h1", "h5") for s in x["steps"]}
     jumps |= {f"T1c10.{s['cand']}": True for k in ("j1", "h5") for s in c10[k]["steps"] if s["cand"] in ("J1a", "J1b", "E1")}  # блок скачков есть у всех версий C10 (замена пяти столбцов одним или общий коэффициент w+m)
     if any(r[0].startswith("UPR8.HJ") for r in rows):  # R12: блок скачков версии UPR8 — `cfg.jump` решения клетки (N1: доля скачка при трёх признаках)
         jumps |= {sid: bool(st["cfg"]["jump"]) for sid, st in upr().items() if sid.startswith("UPR8.HJ")}
+    if any(r[0].startswith("UPR11.HJ") for r in rows):  # R13: блок скачков версии UPR11 — `cfg.jump` решения клетки; версия не найдена — отказ, не молчание
+        up11 = upr11_steps(src)
+        for r in rows:
+            if r[0].startswith("UPR11.HJ"):
+                if r[0] not in up11:
+                    raise OtdError(f"{r[0]}: нет в UPR11/decisions_HJ*.json")
+                jumps[r[0]] = bool(up11[r[0]]["cfg"]["jump"])
     lint(rows, harrv, jumps)
     notes = [
         "До исправления «простая» и «рекомендованная» версии HAR-J на деле были HAR-RV (без компоненты скачков): `T1S.S1`, `T1S2.R1` (h = 1), `T1-U5-K6x0` (h = 5). Идентификаторы — архивный выпуск `FIX/arhiv/FIX_h{1,5}_" + OLD + ".json`; список HAR-RV — `T1/S4/SPEC_MIN.md`.",
@@ -107,9 +126,10 @@ def build(src: Src) -> Doc:
     return Doc("OTD_HARJ", "Таблица 2 — HAR-J после исправления подмены HAR-RV (Ж-318 п. 5)", notes, [sa, sb], used)
 
 
-def _fp(sid: str, h: int, v2: list, dec: tuple) -> tuple:
+def _fp(sid: str, h: int, v2: list, dec: tuple, n_inputs=None) -> tuple:
     """(признаков, параметров, источник): строка SLOZHNOST_V2, а для версий выпусков R8–R9 — шаг решения листа (S5, S7, C10; одно определение: параметры без слоя КЛ)."""
-    s5, s7, c10, ntick, upr = dec
+    s5, s7, c10, ntick, upr = dec[:5]
+    s4 = dec[5] if len(dec) > 5 else {}  # R13: версии R7 (T1S4.h5.Cjfe) вытеснены из SLOZHNOST_V2 — берутся из решения листа S4
     got = [r for r in v2 if r["model"] == "HAR-J" and r["h"] == str(h) and r["version"] == sid]
     if got and any((r["features"], r["params"]) != (got[0]["features"], got[0]["params"]) for r in got):
         raise OtdError(f"SLOZHNOST_V2.csv: неоднозначная строка HAR-J h={h} {sid}")
@@ -127,12 +147,19 @@ def _fp(sid: str, h: int, v2: list, dec: tuple) -> tuple:
     if len(st) == 1 and h in (5, 22):
         par = st[0]["params"] - (st[0]["components"] - 1)
         return str(par - ntick), str(par), C10_DEC
-    raise OtdError(f"нет однозначной строки HAR-J h={h} {sid}: ни в SLOZHNOST_V2.csv, ни в решениях T1/S5, T1/S7, T1/C10")
+    if n_inputs is not None:  # R13: версии прежних выпусков вне SLOZHNOST_V2 — параметры = входы манифеста (определение V2); признаки — решение S4 или та же версия V2 на другом горизонте
+        st = [s for s in s4.get(f"h{h}", {}).get("steps", []) if f"T1S4.h{h}.{s['cand']}" == sid]
+        if len(st) == 1:
+            return str(st[0]["slopes"]), str(int(n_inputs)), S4_DEC
+        oth = {(r["features"], r["params"]) for r in v2 if r["model"] == "HAR-J" and r["version"] == sid}
+        if len(oth) == 1 and next(iter(oth))[1] == str(int(n_inputs)):
+            return next(iter(oth))[0], str(int(n_inputs)), V2
+    raise OtdError(f"нет однозначной строки HAR-J h={h} {sid}: ни в SLOZHNOST_V2.csv, ни в решениях T1/S4, T1/S5, T1/S7, T1/C10")
 
 
 def _ver_row(v: dict, h: int, ph: str, old: bool, f: str, harrv: set, v2: list, s5: dict) -> list:
     sid = v["series_id"]
-    feat, par, srcf = _fp(sid, h, v2, s5)
+    feat, par, srcf = _fp(sid, h, v2, s5, v.get("n_inputs"))
     dev, full = _nums(v)
     return [sid, str(h), ph, _role(v, old), "нет (HAR-RV)" if sid in harrv else "да", feat, par,
             fmt(dev), fmt(full), DASH, DASH, DASH, DASH, DASH, f"{f.format(h=h)}; {srcf}; {SPEC}"]

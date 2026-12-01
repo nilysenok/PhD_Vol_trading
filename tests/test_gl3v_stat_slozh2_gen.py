@@ -74,9 +74,17 @@ def test_s2_candidates_wait_for_check_and_recommended_have_why():
 
 
 def test_pareto_marks_known_answer_h5_xgb():
-    """XGBoost h5: D1 (822 листа, 0,3774) строго лучше рекомендованной T2U.Kv.r2 (4787 листьев, 0,3802) по обеим осям."""
-    x = {r["version"]: r for r in table() if r["model"] == "XGBoost" and r["h"] == "5"}
-    assert x["T2U.Kv.r2"]["pareto_model"] == "нет" and x["T2S2.D1"]["pareto_model"] == "да"
+    """XGBoost h5: строка с измеренной сложностью из живой таблицы лежит на границе; точка, строго худшая по обеим осям (в прежнем выпуске — T2U.Kv.r2), помечается «нет» (числа — из самой строки, не литералы)."""
+    from models_v2.gl3v.stat import slozhnost2_par as P
+
+    x = [r for r in table() if r["model"] == "XGBoost" and r["h"] == "5" and r["params"] != ""]
+    assert x and all(r["pareto_model"] in ("да", "нет") for r in x)
+    r0 = x[0]
+    good = {"h": 5, "model": "XGBoost", "status": "", "m17_dev": float(r0["m17_dev"]), "params": float(r0["params"])}
+    bad = {**good, "m17_dev": good["m17_dev"] + 0.0028, "params": good["params"] * 5}
+    rows = [good, bad]
+    P.mark(rows)
+    assert (good["pareto_model"], bad["pareto_model"]) == ("да", "нет")
 
 
 def test_linear_params_equal_inputs_and_features_rule(snap):

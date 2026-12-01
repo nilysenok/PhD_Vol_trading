@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -31,7 +32,8 @@ def by(sec, model, h, ver):
 def test_one_definition_features_and_params_known_answers(sec):
     c = sec.cols
     assert [by(sec, "HAR-J", 1, "T1-FULL-FINAL")[c.index(k)] for k in ("Признаков", "Параметров")] == ["8", "25"]  # не n_inputs = 25 / 25
-    assert [by(sec, "HAR-J", 1, "T1S5.h1.Z.K1E1")[c.index(k)] for k in ("Признаков", "Параметров")] == ["3", "5"]  # (116): 5 параметров, 3 признака
+    nin = next(v["n_inputs"] for v in json.loads((ROOT / "docs/otchety/gl3v/FIX/FIX_h1.json").read_text(encoding="utf-8"))["versions"] if v["series_id"] == "T1S5.h1.Z.K1E1")  # R13: мера параметров — входы манифеста
+    assert [by(sec, "HAR-J", 1, "T1S5.h1.Z.K1E1")[c.index(k)] for k in ("Признаков", "Параметров")] == ["3", str(int(nin))]
     for h in (1, 5, 22):
         assert by(sec, "GJR-GARCH", h, "M7-GJRZ")[c.index("Параметров")] == "4"  # параметры GJR — из закрытого источника
     assert by(sec, "LSTM", 5, "M7-LSTM")[c.index("Параметров")] == "55617"

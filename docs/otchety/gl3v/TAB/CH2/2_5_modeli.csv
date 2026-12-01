@@ -1,16 +1,21 @@
 h,model,series_id,role,recommended,features_orig,features_fact,reason,source,composition
 1,HAR-J,T1-FULL-FINAL,exact,нет,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h1.json,25 коэффициентов: 3 наклона RV + 5 скачков + 17 свободных членов бумаг (T1/S/S_CARD.md)
-1,HAR-J,T1S.S1,simple,да,8,4,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h1.json,4 коэффициентов: 3 наклона + 1 (свободные члены бумаг (К5a) → один общий свободный член) (T1/S/S_CARD.md)
-1,XGBoost,T2-FULL,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h1.json,
+1,HAR-J,UPR11.HJ1.R9,simple,да,8,5,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h1.json,"5 коэффициентов: 2 наклон. RV (d, wm) + 1 наклон скачков (J0, признак скачков сохранён: это HAR-J, а не HAR-RV) + 1 свободн. (общий) + 1 σ̂²/2 внутри модели (UPR11/decisions_HJ1.json, t1s4/s4_spec)"
+1,XGBoost,T2S5.S1,exact,нет,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h1.json,
+1,XGBoost,UPR8.XG1.I120,simple,да,234,120,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -0.23 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h1.json,
 1,LightGBM,T3c5.F2f,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h1.json,
-5,HAR-J,T1-FULL-FINAL,exact,нет,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json,25 коэффициентов: 3 наклона RV + 5 скачков + 17 свободных членов бумаг (T1/S/S_CARD.md)
-5,HAR-J,T1-U5-K6x0,simple,да,8,20,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json,20 коэффициентов: 3 наклона + 17 свободных членов (T1/S/S_CARD.md)
+5,HAR-J,T1c10.E1,exact,нет,8,20,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json,20 коэффициентов: 3 наклона + 17 свободных членов (T1/S/S_CARD.md)
 5,HAR-C,T1-C3B-HARC-F,exact,да,,20,модели нет в первоначальном описании (новая конструкция),docs/otchety/gl3v/FIX/FIX_h5.json,"20 коэффициентов: общие наклоны + свободный член каждой из 17 бумаг; наклонов 3 (вывод из n_inputs); МНК, het=fe (T1/C3B/SPEC_HARC.md, строка «Оценка»)"
-5,XGBoost,T2U.Kv.r2,exact,да,234,8,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h5.json,
-5,LightGBM,US.L4,exact,да,234,23,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h5.json,
-22,HAR-J,T1-FULL-FINAL,exact,да,8,25,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h22.json,25 коэффициентов: 3 наклона RV + 5 скачков + 17 свободных членов бумаг (T1/S/S_CARD.md)
-22,XGBoost,T2U.Kv,exact,да,234,8,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h22.json,
-22,LightGBM,T3c3.F3,exact,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h22.json,
+5,HAR-J,UPR11.HJ5.C1,simple,да,8,3,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h5.json,"3 коэффициентов: 1 наклон. RV (dwm) + 1 наклон скачков (J0, признак скачков сохранён: это HAR-J, а не HAR-RV) + 1 свободн. (общий) (UPR11/decisions_HJ5.json, t1s4/s4_spec)"
+5,XGBoost,T2S2.D1,exact,нет,234,8,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h5.json,
+5,XGBoost,UPR8.XG5.I5,simple,да,234,5,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -0.15 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h5.json,
+5,LightGBM,T3S2.R2,exact,нет,234,23,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h5.json,
+5,LightGBM,UPR8.LG5.GF175,simple,да,234,15,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной -1.57 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h5.json,
+22,HAR-J,UPR8.HJ22.N1,exact,да,8,20,"HAR-J: число коэффициентов манифеста (n_inputs), а не число признаков; состав — T1/C1_CARD, T1/C3B",docs/otchety/gl3v/FIX/FIX_h22.json,20 коэффициентов: 3 наклона + 17 свободных членов (T1/S/S_CARD.md)
+22,XGBoost,T2S4.Kc,exact,нет,234,1,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере,docs/otchety/gl3v/FIX/FIX_h22.json,
+22,XGBoost,UPR8.XG22.L6,simple,да,234,1,сокращено по правилу упрощения (10) tolkovaniya.md: наименьшее число параметров при допустимой потере; М17 full против точной +0.17 % (рекомендация — не хуже +2 %),docs/otchety/gl3v/FIX/FIX_h22.json,
+22,LightGBM,T3c3.F3,exact,нет,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h22.json,
+22,LightGBM,UPR10.LG22.T400,simple,да,234,234,набор не менялся,docs/otchety/gl3v/FIX/FIX_h22.json,
 1,GJR-GARCH,M7-GJRZ,самостоятельная,нет,,,параметрическая модель без признаков,docs/otchety/gl3v/STAT/SLOZHNOST.csv,
 1,LSTM,M7-LSTM,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv,
 1,GRU,M7-GRU,самостоятельная,нет,21,21,набор из 21 как в таблице 2.9; не менялся,docs/otchety/gl3v/STAT/SLOZHNOST.csv,

@@ -1,8 +1,13 @@
 {
  "manifests_sha256": {
-  "1": "b4d51f6e292672872aeeb84a08a426a1521c67d692787fcbafe80778fadd99ab",
-  "22": "06855801c97a09d193f33629014a717bee7d341700d480d306e3f19fc21cec69",
-  "5": "deb9e7c99ad9707730f2e42f4eb9cee82322a00b991dc0dd132fc23ce23116a9"
+  "1": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
+  "22": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
+  "5": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d"
+ },
+ "releases": {
+  "1": 13,
+  "22": 13,
+  "5": 13
  },
  "units": [
   {
@@ -20,22 +25,78 @@
    "tag": "both"
   },
   {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet",
+      "data/regen/gl3v/T2/T2S5.S1_h1_add_s42.parquet"
+     ]
+    ]
+   },
    "h": 1,
-   "id": "T2019.XGB.both",
-   "kl": "KL2",
-   "m17_full": 0.37513753631746904,
+   "id": "T2019.XGB.exact",
+   "kl": "KL1",
+   "m17_full": 0.3694518576779295,
    "model": "XGBoost",
    "n_inputs": 234.0,
    "series": [
-    "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet",
-    "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet",
-    "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet",
-    "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet",
-    "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet"
+    "data/regen/gl3v/T2/T2S5.S1_h1_add_s42.parquet",
+    "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet"
    ],
-   "series_id": "T2-FULL",
+   "series_id": "T2S5.S1",
    "src": "fix",
-   "tag": "both"
+   "tag": "exact"
+  },
+  {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet"
+     ]
+    ]
+   },
+   "h": 1,
+   "id": "T2019.XGB.rec",
+   "kl": "KL1",
+   "m17_full": 0.36860238530016587,
+   "model": "XGBoost",
+   "n_inputs": 120.0,
+   "series": [
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet"
+   ],
+   "series_id": "UPR8.XG1.I120",
+   "src": "fix",
+   "tag": "rec"
   },
   {
    "h": 1,
@@ -54,18 +115,29 @@
    "tag": "exact"
   },
   {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet"
+     ]
+    ]
+   },
    "h": 1,
-   "id": "T2019.HARJ.rec.F6",
-   "kl": "KL1",
-   "m17_full": 0.3743670206032521,
+   "id": "T2019.HARJ.rec.F13",
+   "kl": "KL0",
+   "m17_full": 0.37030760205636304,
    "model": "HAR-J",
    "n_inputs": 5.0,
    "series": [
-    "data/regen/gl3v/T1/T1s4.R1.KL0.dev.h1.parquet",
-    "data/regen/gl3v/T1/T1s4.R1.KL1.dev.h1.parquet",
-    "data/regen/gl3v/T1/T1s4.R1.KL1.full.h1.parquet"
+    "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet",
+    "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet"
    ],
-   "series_id": "T1S4.h1.R1",
+   "series_id": "UPR11.HJ1.R9",
    "src": "fix",
    "tag": "rec"
   },
@@ -98,7 +170,7 @@
     ]
    },
    "h": 5,
-   "id": "T2019.LGB.both.F6",
+   "id": "T2019.LGB.exact.F13",
    "kl": "KL1",
    "m17_full": 0.6357225709135929,
    "model": "LightGBM",
@@ -113,29 +185,57 @@
    ],
    "series_id": "T3S2.R2",
    "src": "fix",
-   "tag": "both"
-  },
-  {
-   "h": 5,
-   "id": "T2019.XGB.exact.F6",
-   "kl": "KL1",
-   "m17_full": 0.6320964379129457,
-   "model": "XGBoost",
-   "n_inputs": 8.0,
-   "series": [
-    "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet",
-    "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet",
-    "data/regen/gl3v/U/T2U.Kv.r2_h5_s42.parquet",
-    "data/regen/gl3v/U/T2U.Kv.r2_h5_s43.parquet",
-    "data/regen/gl3v/U/T2U.Kv.r2_h5_s44.parquet"
-   ],
-   "series_id": "T2U.Kv.r2",
-   "src": "fix",
    "tag": "exact"
   },
   {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet"
+     ]
+    ]
+   },
    "h": 5,
-   "id": "T2019.XGB.rec.F6",
+   "id": "T2019.LGB.rec.F13",
+   "kl": "KL1",
+   "m17_full": 0.625725804365881,
+   "model": "LightGBM",
+   "n_inputs": 15.0,
+   "series": [
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet",
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet"
+   ],
+   "series_id": "UPR8.LG5.GF175",
+   "src": "fix",
+   "tag": "rec"
+  },
+  {
+   "h": 5,
+   "id": "T2019.XGB.exact.F13",
    "kl": "KL1",
    "m17_full": 0.623946744459791,
    "model": "XGBoost",
@@ -147,37 +247,94 @@
    ],
    "series_id": "T2S2.D1",
    "src": "fix",
+   "tag": "exact"
+  },
+  {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet"
+     ]
+    ]
+   },
+   "h": 5,
+   "id": "T2019.XGB.rec.F13",
+   "kl": "KL1",
+   "m17_full": 0.6230091032395748,
+   "model": "XGBoost",
+   "n_inputs": 5.0,
+   "series": [
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet"
+   ],
+   "series_id": "UPR8.XG5.I5",
+   "src": "fix",
    "tag": "rec"
   },
   {
    "h": 5,
-   "id": "T2019.HARJ.exact",
+   "id": "T2019.HARJ.exact.F13",
    "kl": "KL1",
-   "m17_full": 0.6353523391869282,
+   "m17_full": 0.6333795534751306,
    "model": "HAR-J",
-   "n_inputs": 25.0,
+   "n_inputs": 20.0,
    "series": [
-    "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet",
-    "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet",
-    "data/regen/gl3v/T1/T1-FULL-FINAL_h5.parquet"
+    "data/regen/gl3v/T1/T1c10.E1.KL0.dev.h5.parquet",
+    "data/regen/gl3v/T1/T1c10.E1.KL1.dev.h5.parquet",
+    "data/regen/gl3v/T1/T1c10.E1.KL1.full.h5.parquet"
    ],
-   "series_id": "T1-FULL-FINAL",
+   "series_id": "T1c10.E1",
    "src": "fix",
    "tag": "exact"
   },
   {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
+     ]
+    ]
+   },
    "h": 5,
-   "id": "T2019.HARJ.rec.F6",
-   "kl": "KL1",
-   "m17_full": 0.633736591965151,
+   "id": "T2019.HARJ.rec.F13",
+   "kl": "KL0",
+   "m17_full": 0.6890099264838644,
    "model": "HAR-J",
-   "n_inputs": 21.0,
+   "n_inputs": 3.0,
    "series": [
-    "data/regen/gl3v/T1/T1s4.Cjfe.KL0.dev.h5.parquet",
-    "data/regen/gl3v/T1/T1s4.Cjfe.KL1.dev.h5.parquet",
-    "data/regen/gl3v/T1/T1s4.Cjfe.KL1.full.h5.parquet"
+    "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet",
+    "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
    ],
-   "series_id": "T1S4.h5.Cjfe",
+   "series_id": "UPR11.HJ5.C1",
    "src": "fix",
    "tag": "rec"
   },
@@ -211,7 +368,7 @@
     ]
    },
    "h": 22,
-   "id": "T2019.LGB.both",
+   "id": "T2019.LGB.exact",
    "kl": "KL0",
    "m17_full": 0.9280038419114335,
    "model": "LightGBM",
@@ -222,35 +379,135 @@
    ],
    "series_id": "T3c3.F3",
    "src": "fix",
-   "tag": "both"
+   "tag": "exact"
+  },
+  {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet"
+     ]
+    ]
+   },
+   "h": 22,
+   "id": "T2019.LGB.rec",
+   "kl": "KL0",
+   "m17_full": 0.9331486520661253,
+   "model": "LightGBM",
+   "n_inputs": 234.0,
+   "series": [
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet"
+   ],
+   "series_id": "UPR10.LG22.T400",
+   "src": "fix",
+   "tag": "rec"
   },
   {
    "h": 22,
-   "id": "T2019.XGB.both.F6",
+   "id": "T2019.XGB.exact.F13",
    "kl": "KL0",
-   "m17_full": 1.049445225303377,
+   "m17_full": 1.0531987221020762,
    "model": "XGBoost",
    "n_inputs": 1.0,
    "series": [
-    "data/regen/gl3v/U/T2S2/K3_h22_s42.parquet",
-    "data/regen/gl3v/U/T2S2/K3_h22_s43.parquet",
-    "data/regen/gl3v/U/T2S2/K3_h22_s44.parquet"
+    "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet"
    ],
-   "series_id": "T2S2.K3",
+   "series_id": "T2S4.Kc",
    "src": "fix",
-   "tag": "both"
+   "tag": "exact"
   },
   {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet"
+     ]
+    ]
+   },
    "h": 22,
-   "id": "T2019.HARJ.both",
+   "id": "T2019.XGB.rec.F13",
    "kl": "KL0",
-   "m17_full": 0.9136860544485499,
-   "model": "HAR-J",
-   "n_inputs": 25.0,
+   "m17_full": 1.0549850377775185,
+   "model": "XGBoost",
+   "n_inputs": 1.0,
    "series": [
-    "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet"
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet",
+    "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet"
    ],
-   "series_id": "T1-FULL-FINAL",
+   "series_id": "UPR8.XG22.L6",
+   "src": "fix",
+   "tag": "rec"
+  },
+  {
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+     ]
+    ]
+   },
+   "h": 22,
+   "id": "T2019.HARJ.both.F13",
+   "kl": "KL0",
+   "m17_full": 0.8953304076912313,
+   "model": "HAR-J",
+   "n_inputs": 20.0,
+   "series": [
+    "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet",
+    "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+   ],
+   "series_id": "UPR8.HJ22.N1",
    "src": "fix",
    "tag": "both"
   },
@@ -404,12 +661,31 @@
    "m17_full": null,
    "model": "Гибрид",
    "n_inputs": null,
-   "res_id": "T2019.LGB.both",
+   "res_id": "T2019.LGB.exact",
    "res_name": "LightGBM",
    "series": [],
    "series_id": "резерв = LightGBM",
    "src": "res",
    "tag": "res"
+  },
+  {
+   "h": 1,
+   "id": "T2019.XGB.both",
+   "kl": "KL2",
+   "m17_full": 0.37513753631746904,
+   "model": "XGBoost",
+   "n_inputs": 234.0,
+   "series": [
+    "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet",
+    "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet",
+    "data/regen/gl3v/T2/T2-FULL_h1_s42.parquet",
+    "data/regen/gl3v/T2/T2-FULL_h1_s43.parquet",
+    "data/regen/gl3v/T2/T2-FULL_h1_s44.parquet"
+   ],
+   "series_id": "T2-FULL",
+   "src": "fix",
+   "tag": "refr",
+   "was": "both"
   },
   {
    "h": 1,
@@ -485,6 +761,42 @@
   },
   {
    "h": 5,
+   "id": "T2019.XGB.rec",
+   "kl": "KL1",
+   "m17_full": 0.6320964379129457,
+   "model": "XGBoost",
+   "n_inputs": 8.0,
+   "series": [
+    "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet",
+    "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet",
+    "data/regen/gl3v/U/T2U.Kv.r2_h5_s42.parquet",
+    "data/regen/gl3v/U/T2U.Kv.r2_h5_s43.parquet",
+    "data/regen/gl3v/U/T2U.Kv.r2_h5_s44.parquet"
+   ],
+   "series_id": "T2U.Kv.r2",
+   "src": "fix",
+   "tag": "refr",
+   "was": "rec"
+  },
+  {
+   "h": 5,
+   "id": "T2019.HARJ.exact",
+   "kl": "KL1",
+   "m17_full": 0.6353523391869282,
+   "model": "HAR-J",
+   "n_inputs": 25.0,
+   "series": [
+    "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet",
+    "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet",
+    "data/regen/gl3v/T1/T1-FULL-FINAL_h5.parquet"
+   ],
+   "series_id": "T1-FULL-FINAL",
+   "src": "fix",
+   "tag": "ref",
+   "was": "exact"
+  },
+  {
+   "h": 5,
    "id": "T2019.HARJ.rec",
    "kl": "KL1",
    "m17_full": 0.6337479438496394,
@@ -533,7 +845,22 @@
    "src": "fix",
    "tag": "refr",
    "was": "rec"
+  },
+  {
+   "h": 22,
+   "id": "T2019.HARJ.both",
+   "kl": "KL0",
+   "m17_full": 0.9136860544485499,
+   "model": "HAR-J",
+   "n_inputs": 25.0,
+   "series": [
+    "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet"
+   ],
+   "series_id": "T1-FULL-FINAL",
+   "src": "fix",
+   "tag": "refr",
+   "was": "both"
   }
  ],
- "units_sha256": "c4d0a6880c33954eea0c6e2b234d57bfda0a57c48fb5c8d88c777ad50f142aed"
+ "units_sha256": "da411b588ca0f7ea76ffb0c57148c3d862e151df8dc52cb232e8008bc5ffe92f"
 }

@@ -94,16 +94,20 @@ def test_r12_overlay_unchanged_after_refactor(tmp_path):
     assert S12.overlay(rows, tmp_path)[0]["decision"] == "d0 · R12 (134): d1"
 
 
-def test_spec_file_has_two_rows_and_merge_gives_same_plan(tmp_path):
+def test_merged_spec_has_t400_rows_and_merge_mechanics(tmp_path):
+    """Наложение R13 слито в `FIX_R4_SPEC.csv` (файла наложения нет); механика слияния — на временном дереве с синтетическим наложением."""
+    assert not (S.DOCS / S13.SPEC13).exists()
+    got = {(r["h"], r["series_id"]): (r["role"], r["rec"]) for r in csv.DictReader(open(S.DOCS / "FIX/FIX_R4_SPEC.csv", encoding="utf-8", newline=""))}
+    assert got[("22", SID)] == ("simple", "да") and got[("22", "T3c3.F3")] == ("exact", "нет")
     docs = tmp_path
     (docs / "FIX").mkdir()
-    base = S.DOCS / "FIX/FIX_R4_SPEC.csv"
-    (docs / "FIX/FIX_R4_SPEC.csv").write_bytes(base.read_bytes())
-    (docs / S13.SPEC13).write_bytes((S.DOCS / S13.SPEC13).read_bytes())
-    want = S13.overlay(S12.overlay(list(csv.DictReader(open(base, encoding="utf-8", newline=""))), docs), docs)
+    head = "h,team,model,role,series_id,kl,rec,source,decision\n"
+    (docs / "FIX/FIX_R4_SPEC.csv").write_text(head + "22,T3,LightGBM,exact,T3c3.F3,KL0,да,old,d0\n", encoding="utf-8")
+    (docs / S13.SPEC13).write_text(head + "22,T3,LightGBM,exact,T3c3.F3,KL0,нет,patch,p1\n22,T3,LightGBM,simple,UPR10.LG22.T400,KL0,да,new,n1\n", encoding="utf-8")
+    rows = list(csv.DictReader(open(docs / "FIX/FIX_R4_SPEC.csv", encoding="utf-8", newline="")))
+    want = S13.overlay(rows, docs)
     assert S13.merge(docs) == 0 and not (docs / S13.SPEC13).exists()
-    got = list(csv.DictReader(open(docs / "FIX/FIX_R4_SPEC.csv", encoding="utf-8", newline="")))
-    assert got == want
+    assert list(csv.DictReader(open(docs / "FIX/FIX_R4_SPEC.csv", encoding="utf-8", newline=""))) == want
     assert S13.merge(docs) == 2  # наложения больше нет — отказ
 
 

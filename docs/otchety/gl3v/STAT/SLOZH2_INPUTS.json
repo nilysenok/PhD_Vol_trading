@@ -1,7 +1,7 @@
 {
  "files": {
   "M17/M17_ALL.csv": "92badb4be3ecb50e89da1616a726cefc7825ab49e61c8c450932f89f9df29b68",
-  "STAT/NI_FIX.csv": "861bfa18493da72b5e200881dddd34163577ccbe8e0c8e6b7c6eee17a6b3506c",
+  "STAT/NI_FIX.csv": "7ac3ba617e9aa3bbf02ea9a2673cd563be16f87c0056c03cc9b48b8bed1205eb",
   "STAT/SLOZH2_TIME.json": "7e960cd4744246f82c725f782c12070cf9955488271eac3e142d5263e98cb284",
   "T1/S2/S2_SLOZHNOST.csv": "b7a030f7f235903c2949ba35d0d30f357af821368c94bd2556eaf1c1ab18e88a",
   "T1/S2/decision.json": "7dc682e2a417e39dd91df28bdbda16251ba01beea2e31b8fd6a7f93e6ab3c490",
@@ -14,8 +14,30 @@
  },
  "fix": {
   "1": {
-   "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-   "manifest_sha256": "b4d51f6e292672872aeeb84a08a426a1521c67d692787fcbafe80778fadd99ab",
+   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "hybrid": {
+    "form": "ln HH½ + Σ η f_k(x̃) (HGT: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов HG + ℓ5 = ln P5½ − ln HH½ — всего 14 столбцов в кадре, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = HG (гибрид h1 цикла 10, `T4C10H1.F`; в ряду цикла 12 совпадает с HG побитно)"
+     },
+     "file": "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
+    "h": 1,
+    "id": "T4C12H1.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet": "79e6148ed9d7ef0a5f0a0e1d65560a7528101c02d8ab506030e2f5473a1d3522",
+     "data/regen/gl3v/T4/T4C12H1.unit_h1_O.pkl": "a7680c30f0d4b7e2471e203a739ca5d5b3d11bdbfd36fb616e14cec4ae54bed3"
+    },
+    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH12: точка HGT и вход ℓ5 (выбран из 6 вариантов) известны до регистрации; первая цифра — потолок; контроль к1 вырожден (ℓ5 ≡ 0 ≡ HG), вклад ℓ5 доказывают к2 и сдвиг 252 (VERIFY_C12)",
+    "stage": "HGT"
+   },
+   "manifest_sha256": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
    "versions": [
     {
      "h": 1,
@@ -36,14 +58,30 @@
     },
     {
      "h": 1,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 4.0,
+     "numbers": {
+      "m17_dev": 0.28474153679928643
+     },
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ1.R9 по (138))",
+     "series": {
+      "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet": "6bc63c86a3a0ce20dbd8aff9cda7852ccef8871531e6435c87de19f7333b4641",
+      "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet": "0b8f1482456f044c2f82e87435118a1f94e2945f76b4985a697a7daf40c1254b"
+     },
+     "series_id": "T1S5.h1.Z.K1E1"
+    },
+    {
+     "h": 1,
      "kl": "KL1",
      "model": "HAR-J",
      "n_inputs": 5.0,
      "numbers": {
       "m17_dev": 0.2838527277475375
      },
-     "recommended": true,
-     "role": "simple",
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена T1S5.h1.Z.K1E1 по (42) и (116))",
      "series": {
       "data/regen/gl3v/T1/T1s4.R1.KL0.dev.h1.parquet": "4fb96673a2932e755f013407f0fb5dac0ff1d22a0295e766f149b6f4e9845c31",
       "data/regen/gl3v/T1/T1s4.R1.KL1.dev.h1.parquet": "7385b3829a39945078093b4515a137974ccb15b7f88ad4da42e12411dae18df3",
@@ -103,6 +141,92 @@
      "series_id": "T1U.K6x0"
     },
     {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet"
+       ]
+      ]
+     },
+     "h": 1,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.2883733038370308
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet": "df9079c4f84d3d3b54ed57187e039baef28432a9de96f979cc43be09b414a213",
+      "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet": "c378da6af82b57ebaf8a7df8f61d10265af7f1d8e4dc52aaf7e0d0de1534e03b"
+     },
+     "series_id": "UPR11.HJ1.R9"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet",
+        "data/regen/gl3v/T2/T2S5.S1_h1_add_s42.parquet"
+       ]
+      ]
+     },
+     "h": 1,
+     "kl": "KL1",
+     "model": "XGBoost",
+     "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.27917964944177903
+     },
+     "recommended": false,
+     "role": "exact",
+     "series": {
+      "data/regen/gl3v/T2/T2S5.S1_h1_add_s42.parquet": "873f18e38115214dfa3818203405d7b09c22794542aef9b4ebb4dd2196625ba6",
+      "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.parquet": "49e66cfce8e11477b4c583b1797228afd8c6b9f6516db75024df59b9f80c26ea"
+     },
+     "series_id": "T2S5.S1"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet",
+        "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet"
+       ]
+      ]
+     },
+     "h": 1,
+     "kl": "KL1",
+     "model": "XGBoost",
+     "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.2804404530263225
+     },
+     "recommended": false,
+     "role": "extra:прежняя точная и рекомендованная (вытеснена T2S5.S1 по (59) и (123))",
+     "series": {
+      "data/regen/gl3v/U/T2S3/S1_h1_add_s42.parquet": "405fde5c4414fb0e603a3d81e2a0d5aaed3f18773bbe3babb3bee23862e7ff33",
+      "data/regen/gl3v/U/T2S3/S1_h1_dev_s42.parquet": "fb1bfe4f9f0c148153a998153acb4f0ba5d47e1933c64b1bbca0a46d13045ef5"
+     },
+     "series_id": "T2S3.S1"
+    },
+    {
      "h": 1,
      "kl": "KL2",
      "model": "XGBoost",
@@ -110,8 +234,8 @@
      "numbers": {
       "m17_dev": 0.28503265970393804
      },
-     "recommended": true,
-     "role": "exact",
+     "recommended": false,
+     "role": "extra:прежняя точная и простая (вытеснена T2S3.S1 по (59), (92), (119))",
      "series": {
       "data/regen/gl3v/KAL/KAL.XGB.KL2.dev.h1.parquet": "cce4b11c7a87795cbc0599d0465afb71d24a7116d6f4e0f6e65a94e22cdc6553",
       "data/regen/gl3v/KAL/KAL.XGB.KL2.full.h1.parquet": "d2596bdd00c257ae23f5049b96c75b4d7a31bc051e7c18f4850bd136e6ea9413",
@@ -139,6 +263,53 @@
       "data/regen/gl3v/T2/T2H.Kv_h1_s44.parquet": "564b6678a49bf1811979d09827b5cab22d3668abd07a213c0df2b6296fd1d01c"
      },
      "series_id": "T2H.Kv"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet"
+       ]
+      ]
+     },
+     "h": 1,
+     "kl": "KL1",
+     "model": "XGBoost",
+     "n_inputs": 120.0,
+     "numbers": {
+      "m17_dev": 0.27940361725474494
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.parquet": "9303a2c1e942447b85ff97c43da42acf5397b6b466b3b31940fc487027a2b94c",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.parquet": "0ab877556de41418166133db48c4aa13dc3624fb7f53c8490a1dfe95db1bfb7f",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.parquet": "dc345b87b9ec2fbcb22d21c585e51b5976d652079226429d40634b1157684eca",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.parquet": "d9731b2fb96b9dbf82597ba7645cb486ea21c2fe0c703869d1b0923b2d7fb3eb",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.parquet": "4f683a073d5ba88b961c4072d9a209bd0725b383d2ed1494c6bf389162d5834c",
+      "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.parquet": "9cb2314303bfb2e97e0081d7f858e88bd1191496bc9a564660e03c1061106a9b"
+     },
+     "series_id": "UPR8.XG1.I120"
     },
     {
      "h": 1,
@@ -175,9 +346,47 @@
    ]
   },
   "22": {
-   "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-   "manifest_sha256": "06855801c97a09d193f33629014a717bee7d341700d480d306e3f19fc21cec69",
+   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "hybrid": {
+    "form": "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)",
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = M22 (гибрид h22 цикла 8, `T4C8H22.F`)"
+     },
+     "file": "data/regen/gl3v/T4/T4C9H22.F.full_h22.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
+    "h": 22,
+    "id": "T4C9H22.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C9H22.F.full_h22.parquet": "02d5d0d6d0682428a5480d9d375f16e8bfb3d0089cd5098de7474eba81b35864",
+     "data/regen/gl3v/T4/T4C9H22.unit_h22_O.pkl": "fe31c178d6b756ce3a4aad67ada118728f2641d6054d50ea688c1dcf445fb40d"
+    },
+    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",
+    "stage": "HS22"
+   },
+   "manifest_sha256": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
    "versions": [
+    {
+     "h": 22,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.5323168154520624
+     },
+     "recommended": false,
+     "role": "extra:прежняя точная и простая (вытеснена UPR8.HJ22.N1 по (126))",
+     "series": {
+      "data/regen/gl3v/T1/T1c10.J1b.KL0.dev.h22.parquet": "9dded3fa3d54f1ec3a747a33fb8d5dd4edb85ade32c55c11c93df9b231d1723c",
+      "data/regen/gl3v/T1/T1c10.J1b.KL0.full.h22.parquet": "8edaf0ca7c8865d7470700abdba3335237a5439b00deef45b8cd4ceb4f14a86a"
+     },
+     "series_id": "T1c10.J1b"
+    },
     {
      "h": 22,
      "kl": "KL0",
@@ -186,12 +395,71 @@
      "numbers": {
       "m17_dev": 0.5363203303364547
      },
-     "recommended": true,
-     "role": "exact",
+     "recommended": false,
+     "role": "extra:прежняя точная (вытеснена T1c10.J1b по (59), (92), (125) Б1)",
      "series": {
       "data/regen/gl3v/T1/T1-FULL-FINAL_h22.parquet": "35873b303b8f96064f878498e25eb60aca10ca6382a92865307d94a79aad9091"
      },
      "series_id": "T1-FULL-FINAL"
+    },
+    {
+     "h": 22,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 21.0,
+     "numbers": {
+      "m17_dev": 0.5339923104529513
+     },
+     "recommended": false,
+     "role": "extra:справочно: ближайшая принятая версия цикла C10",
+     "series": {
+      "data/regen/gl3v/T1/T1c10.J1a.KL0.dev.h22.parquet": "e2e0ac03aac83a9870884e8c00075621542e44ceb65b928fef5006894f73048e",
+      "data/regen/gl3v/T1/T1c10.J1a.KL0.full.h22.parquet": "f89f077dd8b5e2c5cfbe1822d4bd79f5db2590b8b2310bded980a83143b86b35"
+     },
+     "series_id": "T1c10.J1a"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet"
+       ]
+      ]
+     },
+     "h": 22,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.5322341892863182
+     },
+     "recommended": true,
+     "role": "exact",
+     "series": {
+      "data/regen/gl3v/UPR8/UPR8.HJ22.N1_dev.parquet": "8d6dd0052642469aaa126a4b92f1aacbd2b9ab67e49a79355dac21b8f3d6bcb5",
+      "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet": "ebf2563f7dce21ce7109f0d3d9d7aa9090565ba5121c5ccc05cd92119846cf37"
+     },
+     "series_id": "UPR8.HJ22.N1"
+    },
+    {
+     "h": 22,
+     "kl": "KL0",
+     "model": "XGBoost",
+     "n_inputs": 1.0,
+     "numbers": {
+      "m17_dev": 0.5348865326525375
+     },
+     "recommended": false,
+     "role": "exact",
+     "series": {
+      "data/regen/gl3v/U/T2S4/Kc_h22_s42.parquet": "a66a8becd0f23ad631266356e944656ea5b77bfe73aa6b36371eb7dbaf2228a3"
+     },
+     "series_id": "T2S4.Kc"
     },
     {
      "h": 22,
@@ -201,8 +469,8 @@
      "numbers": {
       "m17_dev": 0.5357911151729837
      },
-     "recommended": true,
-     "role": "exact",
+     "recommended": false,
+     "role": "extra:прежняя точная и простая (вытеснена T2S4.Kc по (59), (92), (119))",
      "series": {
       "data/regen/gl3v/U/T2S2/K3_h22_s42.parquet": "22cc44574333150c97406d7500872d95d9649112cb86ebe88ec4024894ba75f9",
       "data/regen/gl3v/U/T2S2/K3_h22_s43.parquet": "bffe02d157e3e802d7ce82a4b754b33eb6241815b2281d48e3101f2b97e9ce92",
@@ -248,6 +516,53 @@
      "files_by_window": {
       "dev": [
        [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet"
+       ]
+      ]
+     },
+     "h": 22,
+     "kl": "KL0",
+     "model": "XGBoost",
+     "n_inputs": 1.0,
+     "numbers": {
+      "m17_dev": 0.5365526167019933
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.parquet": "ad2ac539faa20cfa8b8e205b3b4e890d9fbc1fcf882930df156ce34344440e1a",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.parquet": "ed9bc1ba71e182b85498dc03b6a5472061f7b396be2215c9f518cc2fd591bd44",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.parquet": "5818aa47e1e1ccd170ba783d0cba1e2d51d68aa2bd358fe735c8a59fb68094b8",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.parquet": "21fd5ec6d1f4eb0f27d2a83e72ccaf4ce11f1c18135d2fcbc31c543d58da45b9",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.parquet": "30059832ea6f4b4288a9b55a0d75899fc7108292952d32fc27ef8627e6ab934d",
+      "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.parquet": "312805e059c65e17a66b7cde507c27c1b5154f62cbdee81e9c92b9ced4807749"
+     },
+     "series_id": "UPR8.XG22.L6"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
         "data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet"
        ]
       ],
@@ -264,19 +579,85 @@
      "numbers": {
       "m17_dev": 0.5264684408309565
      },
-     "recommended": true,
+     "recommended": false,
      "role": "exact",
      "series": {
       "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
       "data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet": "4718216733c75200d963cc1345a023f1c56ab0c63e929c53c7bb1ba3be282437"
      },
      "series_id": "T3c3.F3"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet"
+       ]
+      ]
+     },
+     "h": 22,
+     "kl": "KL0",
+     "model": "LightGBM",
+     "n_inputs": 234.0,
+     "numbers": {
+      "m17_dev": 0.529379557724227
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet": "d76731520bec13327f06717466d9cf6a2dd97db1a8c7734284809d9af7cc481d",
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet": "37e02faccacc57d8370debd61c8246a9df77d2c7eab1ab05dc11761500d439c1",
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet": "dfd6f860ec0826c71ec8468fbbc90221c603ee83af3cc4ec08da5f23eb7285be",
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet": "e3707f1be799aa040e8a3da203fd04101744f168c9a6f9702c3fefdde14e664a",
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet": "013b48e8b787e651f87b8ed8a0483293c24d0515c5abd75bdbad23dfed42214c",
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet": "2ac1e8d0dd439c8276187e2f9631e3d2551a58d14492e3b319fd02adc1928761"
+     },
+     "series_id": "UPR10.LG22.T400"
     }
    ]
   },
   "5": {
-   "commit": "e62e88e7fa9f78120d0936934062ff87dedec323",
-   "manifest_sha256": "deb9e7c99ad9707730f2e42f4eb9cee82322a00b991dc0dd132fc23ce23116a9",
+   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "hybrid": {
+    "form": "⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров)",
+    "frame": {
+     "base": {
+      "col": "lb0",
+      "label": "B0 = P5½ (гибрид h5 цикла 8, `T4C8H5.F`)"
+     },
+     "file": "data/regen/gl3v/T4/T4C9H5.F.full_h5.parquet",
+     "forecast": "lnf",
+     "log": true,
+     "target": "y"
+    },
+    "h": 5,
+    "id": "T4C9H5.F",
+    "kl": "KL0",
+    "series": {
+     "data/regen/gl3v/T4/T4C9H5.F.full_h5.parquet": "f62377f3d9fa550e84ada6a9bd5c6326fc9abc89dcbca6baecbd3130ad654419",
+     "data/regen/gl3v/T4/T4C9H5.unit_h5_O.pkl": "e15e72f17ec7a57b550cac5aa538970fb23f70cadfec4ebb279aa68ad78af3b9"
+    },
+    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",
+    "stage": "F5c"
+   },
+   "manifest_sha256": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d",
    "versions": [
     {
      "h": 5,
@@ -287,7 +668,7 @@
       "m17_dev": 0.3740384753608417
      },
      "recommended": false,
-     "role": "exact",
+     "role": "extra:прежняя точная (вытеснена T1c10.E1 по (59), (92), (126))",
      "series": {
       "data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h5.parquet": "3e832f51589506c5c3c642a63767a6d3be8975685c6b1bfa61ef012e53c3dbbd",
       "data/regen/gl3v/KAL/KAL.HARJ.KL1.full.h5.parquet": "f13db02d9ad8e2bc0bffd4e6f14cd8324b05d109ae2b92d9d920077c6b9d5ed0",
@@ -299,12 +680,46 @@
      "h": 5,
      "kl": "KL1",
      "model": "HAR-J",
+     "n_inputs": 8.0,
+     "numbers": {
+      "m17_dev": 0.3744272085432785
+     },
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
+     "series": {
+      "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL0.dev.parquet": "b668107fc296f050b2abe8653e2b0148de363fd522ce21bd163c6c51697bad8c",
+      "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL1.dev.parquet": "a9aca40286a13a4d19f9fd2b890740035f3c461dc6350dc0709b314f7ee61e4d",
+      "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL1.full.parquet": "3270344e6530546de3c2c672c8f459704c8ed730ba83618460cd151678b4f720"
+     },
+     "series_id": "T1S7.h5.Z.E2P6"
+    },
+    {
+     "h": 5,
+     "kl": "KL1",
+     "model": "HAR-J",
+     "n_inputs": 20.0,
+     "numbers": {
+      "m17_dev": 0.37389365836638794
+     },
+     "recommended": false,
+     "role": "exact",
+     "series": {
+      "data/regen/gl3v/T1/T1c10.E1.KL0.dev.h5.parquet": "885326f471b222ee7701ea5d8a27e9713047ddb5fb64a2fbe7aa245e1dc9edf0",
+      "data/regen/gl3v/T1/T1c10.E1.KL1.dev.h5.parquet": "b727e84a33b3d94212dba43635381fb333d92ee1080e7db44319d12c25916bc9",
+      "data/regen/gl3v/T1/T1c10.E1.KL1.full.h5.parquet": "afaa2f2bd60f0dccc69c29229fc1359abc60aab187696570013f10bd84fc06c0"
+     },
+     "series_id": "T1c10.E1"
+    },
+    {
+     "h": 5,
+     "kl": "KL1",
+     "model": "HAR-J",
      "n_inputs": 21.0,
      "numbers": {
       "m17_dev": 0.3742402124666778
      },
-     "recommended": true,
-     "role": "simple",
+     "recommended": false,
+     "role": "extra:прежняя рекомендованная R8 (вытеснена T1c10.E1 по (122) и T1S7.h5.Z.E2P6 по (123))",
      "series": {
       "data/regen/gl3v/T1/T1s4.Cjfe.KL0.dev.h5.parquet": "0e16129f0f6a5c5fdf76058f605536429a51c0f9644c55abbd788b612d3591ad",
       "data/regen/gl3v/T1/T1s4.Cjfe.KL1.dev.h5.parquet": "dfed2a388035892297b639a9da6a1cc5b37f3454071cfd02f600509a4a38dde5",
@@ -347,6 +762,34 @@
      "series_id": "T1-C3B-HARC-F"
     },
     {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL0",
+     "model": "HAR-J",
+     "n_inputs": 3.0,
+     "numbers": {
+      "m17_dev": 0.3847369177222606
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet": "80c708f95ca0c2b1d85b8d9dc8a232fd065efcc685172384e64e6ec48f691954",
+      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet": "3ddc295071799d1466596ab86350df18d09b29a06faf0205c09193c3d4cdc386"
+     },
+     "series_id": "UPR11.HJ5.C1"
+    },
+    {
      "h": 5,
      "kl": "KL1",
      "model": "XGBoost",
@@ -355,7 +798,7 @@
       "m17_dev": 0.3801950757634889
      },
      "recommended": false,
-     "role": "exact",
+     "role": "extra:прежняя точная (вытеснена T2S2.D1 по (59), (92), (126))",
      "series": {
       "data/regen/gl3v/KAL/KAL.XGBU.KL1.dev.h5.parquet": "12a93483b0bae22a81c209f942762bd91a5642ef2b84b9cab4aed8ecd5ab7368",
       "data/regen/gl3v/KAL/KAL.XGBU.KL1.full.h5.parquet": "54ea466321fbc82729a1457184d5ae35ece17c49afcafe0a6712245b74dbb838",
@@ -366,6 +809,53 @@
      "series_id": "T2U.Kv.r2"
     },
     {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s42.parquet",
+        "data/regen/gl3v/T2/T2S5.K2_h5_add_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s43.parquet",
+        "data/regen/gl3v/T2/T2S5.K2_h5_add_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/T2/T2S5.K2_h5_dev_s44.parquet",
+        "data/regen/gl3v/T2/T2S5.K2_h5_add_s44.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL1",
+     "model": "XGBoost",
+     "n_inputs": 7.0,
+     "numbers": {
+      "m17_dev": 0.37892720936088
+     },
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR8.XG5.I5 по (134))",
+     "series": {
+      "data/regen/gl3v/T2/T2S5.K2_h5_add_s42.parquet": "9f6b247a97f5e5882ec048458950a11853bfd05f8bdd3e1e121ca71cfb7ea22a",
+      "data/regen/gl3v/T2/T2S5.K2_h5_add_s43.parquet": "d0461935cc14593b19173501d63fb3e5b54e1072719aec38a9f6217b33d0b940",
+      "data/regen/gl3v/T2/T2S5.K2_h5_add_s44.parquet": "8593f243bf9d14d90357505b91a69e1215fbcab431d59a49957802c4503bf2e3",
+      "data/regen/gl3v/T2/T2S5.K2_h5_dev_s42.parquet": "588614ce135bfd786beb94855bc10bb0ba272a78a2839e5b8c421090e23ad017",
+      "data/regen/gl3v/T2/T2S5.K2_h5_dev_s43.parquet": "6153727635f01cbe8d7452cdf5e0485a02e1c8241b01913880352834dcf777a5",
+      "data/regen/gl3v/T2/T2S5.K2_h5_dev_s44.parquet": "ebe5bc00a6d8e104d2ca11d5e3c07f03f17932b7348b908612a0e3fe3d411e6e"
+     },
+     "series_id": "T2S5.K2"
+    },
+    {
      "h": 5,
      "kl": "KL1",
      "model": "XGBoost",
@@ -373,8 +863,8 @@
      "numbers": {
       "m17_dev": 0.3774208954440446
      },
-     "recommended": true,
-     "role": "simple",
+     "recommended": false,
+     "role": "exact",
      "series": {
       "data/regen/gl3v/U/T2S2/D1_h5_s42.parquet": "6827a4ac49770794fa13c80a8849ee2f33116ffd357da6cafcf7d56bfa2058f3",
       "data/regen/gl3v/U/T2S2/D1_h5_s43.parquet": "172c7a5968dfb7ace10733333d061b61f49657ec01b512ce955b8293ea3a2c2a",
@@ -400,6 +890,111 @@
       "data/regen/gl3v/T2/T2-FULL.r2_h5_s44.parquet": "397a02e011da6a9ffd7563ed41caf1d277197e7ec40fdb13d3bdf0f27b519a46"
      },
      "series_id": "T2-FULL.r2"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet",
+        "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL1",
+     "model": "XGBoost",
+     "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.3791181340142546
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet": "0869772b1be10ca7359128df31451f7823729dff2fe46ea5e115fcc00f1bcc38",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet": "8bea04590bd0821dd58f99e60f7483b32996fa3559abf5f7dea79dedab6d97e3",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet": "5b7bc2209757235133235ff43c33eedd4cab8f18019e47fb83eda5a9597a47eb",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet": "32e04799c559b32607c170d6597c021e6cce8f202c633373547e2034ed597aed",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet": "4ca05bfaaf54afec3ade53eef42d39a892940ba9457985466a3787b5b425df4b",
+      "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet": "c7c64e16d86c2194394431f09b19e52b88c8c1a4df51fe82d7541786f457181c"
+     },
+     "series_id": "UPR8.XG5.I5"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/T3/T3S4.h5.S1.h5.s42.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/T3/T3S4.h5.S1.h5.s42.parquet",
+        "data/regen/gl3v/T3/T3S4.h5.S1.full.h5.s42.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL1",
+     "model": "LightGBM",
+     "n_inputs": 15.0,
+     "numbers": {
+      "m17_dev": 0.36848531550220154
+     },
+     "recommended": false,
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR8.LG5.GF175 по (134))",
+     "series": {
+      "data/regen/gl3v/T3/T3S4.h5.S1.full.h5.s42.parquet": "2a724974d53935747f76c274c16d6e99786ab1a931d595d13d3746d888cd8fd9",
+      "data/regen/gl3v/T3/T3S4.h5.S1.h5.s42.parquet": "f76869f8fac0a984235a35b52fffc3837a1b42ace22f93fc490f43d0fdfc9fd2"
+     },
+     "series_id": "T3S4.h5.S1"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet",
+        "data/regen/gl3v/T3/T3S3.h5.S1.full.h5.s42.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL1",
+     "model": "LightGBM",
+     "n_inputs": 23.0,
+     "numbers": {
+      "m17_dev": 0.36812355753601644
+     },
+     "recommended": false,
+     "role": "extra:прежняя рекомендованная R8 (вытеснена T3S4.h5.S1 по (42) и (123))",
+     "series": {
+      "data/regen/gl3v/T3/T3S3.h5.S1.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
+      "data/regen/gl3v/T3/T3S3.h5.S1.h5.s42.parquet": "b006d06170ef7af27bbae4b7cd5c5671a2ee0fb348e04e02aa8f0d673241aab9"
+     },
+     "series_id": "T3S3.h5.S1"
     },
     {
      "files_by_window": {
@@ -436,7 +1031,7 @@
      "numbers": {
       "m17_dev": 0.36800554091273596
      },
-     "recommended": true,
+     "recommended": false,
      "role": "exact",
      "series": {
       "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.parquet": "2f12adce830fd5a09a4c734013c8a26c12365c3fde8e5ed6addf85bcf4406d5f",
@@ -521,6 +1116,53 @@
       "data/regen/gl3v/T3/T3c5.U5.h5.s44.parquet": "4357f99208329ca5941eee5e92aa4fe658103ad59b22011eb8af5f9b8d034956"
      },
      "series_id": "T3c5.U5"
+    },
+    {
+     "files_by_window": {
+      "dev": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet"
+       ]
+      ],
+      "full": [
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet",
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet",
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet"
+       ],
+       [
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet",
+        "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet"
+       ]
+      ]
+     },
+     "h": 5,
+     "kl": "KL1",
+     "model": "LightGBM",
+     "n_inputs": 15.0,
+     "numbers": {
+      "m17_dev": 0.3693627561804216
+     },
+     "recommended": true,
+     "role": "simple",
+     "series": {
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet": "1cf003ea1d0dd2c0e92891cff902a43e4e0b19a40ed0e0b90ffa2db68cdc1235",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet": "93e143e139ed1dfae3642a7f655417344f71b600a02cba9b8d6318fbb8238ef1",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s44.parquet": "a66393b078f5cff7ca7bee56fe41f8d1b0cf84b7f86c75a703e8dba753883b40",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet": "74c89d865a054d79dd0542110b693bcccb602fc8a39b8f2fd0c626b85eae541e",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet": "379c5856012af50296720ef4ff61153cfaaa5a0a4b63b970b3f09925cf33e362",
+      "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet": "adb8b3be8287f8428962fcf57990bd9e4c53e049428aa7f605e3a7d2b51e0947"
+     },
+     "series_id": "UPR8.LG5.GF175"
     }
    ]
   }
@@ -634,9 +1276,9 @@
   {
    "B": "2000",
    "accepted": "да",
-   "base_id": "T1-FULL-FINAL",
+   "base_id": "T1c10.E1",
    "base_kl": "KL1",
-   "base_role": "точная = наиболее точная (59)",
+   "base_role": "справочно: пара не содержит наиболее точную T1c10.E1 + KL1 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "да",
    "cond_b": "да",
    "exact_id": "T1-FULL-FINAL",
@@ -681,7 +1323,7 @@
    "simple_inputs": "",
    "simple_kl": "",
    "upper90_pct": "",
-   "verdict": "пары нет: точная ≡ простая: версия одна (T1-FULL-FINAL, КЛ0)"
+   "verdict": "пары нет: точная ≡ простая ≡ рекомендованная (T1c10.J1b, КЛ0, (125) Б1); прежняя точная T1-FULL-FINAL — отдельная строка манифеста, решение (42) по ней — T1/C10"
   },
   {
    "B": "2000",
@@ -738,9 +1380,9 @@
   {
    "B": "2000",
    "accepted": "да",
-   "base_id": "T1-FULL-FINAL",
+   "base_id": "T1c10.E1",
    "base_kl": "KL1",
-   "base_role": "точная = наиболее точная (59)",
+   "base_role": "справочно: пара не содержит наиболее точную T1c10.E1 + KL1 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "да",
    "cond_b": "да",
    "exact_id": "T1-FULL-FINAL",
@@ -868,9 +1510,9 @@
   {
    "B": "2000",
    "accepted": "нет",
-   "base_id": "T2-FULL",
-   "base_kl": "KL2",
-   "base_role": "точная = наиболее точная (59)",
+   "base_id": "T2S5.S1",
+   "base_kl": "KL1",
+   "base_role": "справочно: пара не содержит наиболее точную T2S5.S1 + KL1 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "нет",
    "cond_b": "нет",
    "exact_id": "T2-FULL",
@@ -920,9 +1562,9 @@
   {
    "B": "2000",
    "accepted": "да",
-   "base_id": "T2S2.K3",
+   "base_id": "T2S4.Kc",
    "base_kl": "KL0",
-   "base_role": "справочно: пара не содержит наиболее точную T2S2.K3 + KL0 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
+   "base_role": "справочно: пара не содержит наиболее точную T2S4.Kc + KL0 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "да",
    "cond_b": "да",
    "exact_id": "T2-FULL",
@@ -972,9 +1614,9 @@
   {
    "B": "2000",
    "accepted": "да",
-   "base_id": "T2S2.K3",
+   "base_id": "T2S4.Kc",
    "base_kl": "KL0",
-   "base_role": "справочно: исходная полная; наиболее точная — простая версия (59)",
+   "base_role": "справочно: пара не содержит наиболее точную T2S4.Kc + KL0 (59); решение (42) по ней — T1/S, U/S, T1–T3/S2",
    "cond_a": "да",
    "cond_b": "да",
    "exact_id": "T2U.Kv",

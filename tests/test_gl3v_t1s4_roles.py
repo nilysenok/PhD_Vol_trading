@@ -44,12 +44,22 @@ def test_s4_spec_knows_t1s5_versions_by_t1s5_own_spec_and_unknown_is_keyerror(mo
 
 
 def test_t1s5_roles_of_live_fix_h1_have_jump_by_t1s5_own_spec():
-    """R8: роли HAR-J h1 держит версия T1S5 (простая и рекомендованная). Нарушения (101) нет — скачок в её спецификации `t1s5.spec` есть (независимо от `t1s4.s4_spec`)."""
+    """Роли HAR-J h1 держит версия, выбранная манифестом (R8 — T1S5, R13 — UPR11); id берутся из манифеста, не зашиты. Нарушения (101) нет: у держателя роли скачок есть в спецификации,
+    а все версии T1S5 манифеста (в том числе после снятия ролей) имеют скачок по собственной спецификации `t1s5.spec` (независимо от `t1s4.s4_spec`)."""
     from models_v2.gl3v.t1s5 import spec as S5
 
-    held = [v["series_id"] for v in live(1)["versions"] if v["model"] == "HAR-J" and v["r4"]["roles"] and v["series_id"].startswith("T1S5.h1.")]
-    assert held == ["T1S5.h1.Z.K1E1"]
-    for sid in held:
+    vs = [v for v in live(1)["versions"] if v["model"] == "HAR-J"]
+    holders = [v["series_id"] for v in vs if v["r4"]["roles"]]
+    assert holders and S.roles_without_jump({1: live(1)}) == []
+    for sid in holders:
+        if sid.startswith("T1S5.h1."):
+            assert S5.has_jump(S5.build(S5.comps_of(sid.removeprefix("T1S5.h1."))).regs), sid
+        else:
+            regs, _ = S.spec_of_series_id(sid)
+            assert S.has_jump(regs), sid
+    t1s5 = [v["series_id"] for v in vs if v["series_id"].startswith("T1S5.h1.")]
+    assert t1s5
+    for sid in t1s5:
         sp = S5.build(S5.comps_of(sid.removeprefix("T1S5.h1.")))
         assert S5.has_jump(sp.regs), sid
     assert not S5.has_jump(tuple(r for r in S5.BASE_REGS if not r.startswith("J")))  # контроль без скачка (HAR-RV) определяется

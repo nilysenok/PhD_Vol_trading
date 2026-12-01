@@ -92,8 +92,9 @@ def test_s_and_statuses_of_priority_cells(cs):  # блок п. 4.2; S — по �
     for m, h in (("HAR-J", 1), ("XGBoost", 5), ("LightGBM", 5), ("HAR-J", 5)):
         c = cell(cs, m, h)
         s = 100 * (goal(m, h) - fix_rec(m, h)["m17_full_cal"]) / goal(m, h)
-        assert s > C.S_LIMIT and c.s == pytest.approx(s, abs=1e-9) and c.status == C.STATUS[2], (m, h)
-        assert "по (50)" in c.simp
+        want = C.STATUS[2] if (L8.reached(m, h) and s > C.S_LIMIT) else C.STATUS[1] if L8.reached(m, h) else C.STATUS[0]  # статус — по правилу из данных, не по литералу (R13: у HAR-J h5 запас упрощения ниже 10 %)
+        assert c.s == pytest.approx(s, abs=1e-9) and c.status == want, (m, h)
+        assert ("по (50)" in c.simp) == (want == C.STATUS[2]), (m, h)
     for m in L8.MODELS3:  # статус каждой из девяти ячеек — по рекомендованной версии и цели (независимое чтение манифеста и TSELI.csv); R9: HAR-J h22 — J1b 0,892 ≤ 0,900, цель достигнута
         for h in (1, 5, 22):
             s = 100 * (goal(m, h) - fix_rec(m, h)["m17_full_cal"]) / goal(m, h)

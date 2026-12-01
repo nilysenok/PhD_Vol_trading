@@ -131,5 +131,6 @@ def test_changes_table_covers_roles_and_after_r11_section_lists_three_studies(re
 
 
 def test_plan_and_agents_files_are_the_sources(report):
-    assert (G / "OTD/PLAN.md").read_text(encoding="utf-8").strip()[:200] in report
+    # закрытый R12 сверяется с архивом своего плана (класс № 178), живой PLAN.md — уже R13
+    assert (G / "OTD/arhiv/R12/OTD/PLAN.md").read_text(encoding="utf-8").strip()[:200] in report
     assert harj.UPR8_DIR.format(cell="HJ22") == P + "UPR8/decisions_HJ22.json"

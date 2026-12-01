@@ -370,7 +370,7 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
+ "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
  "h": 22,
  "hybrid": {
   "code": {
@@ -709,7 +709,7 @@
    "status": "с замечаниями"
   }
  },
- "release": 12,
+ "release": 13,
  "v": "fix-h-1",
  "versions": [
   {
@@ -962,6 +962,28 @@
    "d1_dev": 0.5342316632073061,
    "d1_full": 1.0991480149503117,
    "h": 22,
+   "hp": {
+    "h": 22,
+    "hp_by_year": null,
+    "id": "T2S4.Kc",
+    "model": "XGBoost",
+    "note": "hp из служебного файла ряда версии (решение листа T2)",
+    "params": {
+     "colsample_bylevel": 0.541098295348558,
+     "colsample_bytree": 0.7473545294826871,
+     "gamma": 0.258988855705526,
+     "learning_rate": 0.009724532011900608,
+     "max_depth": 3,
+     "min_child_weight": 5,
+     "n_jobs": 4,
+     "reg_alpha": 0.6137488788750699,
+     "reg_lambda": 3.275619579979364e-08,
+     "subsample": 0.6399995409280457
+    },
+    "sources": {
+     "data/regen/gl3v/U/T2S4/Kc_h22.json": "29422e37de83de92d4e00a0223d35389ec824ffbe11bc13c814b640643f93d00"
+    }
+   },
    "kl": "KL0",
    "m17_dev": 0.5348865326525375,
    "m17_full_cal": 1.0531987221020762,
@@ -1291,6 +1313,43 @@
     ]
    },
    "h": 22,
+   "hp": {
+    "h": 22,
+    "hp_by_year": null,
+    "id": "T3c3.F3",
+    "model": "LightGBM",
+    "note": "основа — json диссертации (`params_h22.json`), при обучении поверх неё: boosting_type = spec.boost, random_state = зерно, n_jobs = 1, deterministic, force_row_wise (`t3.core.make_params`); спецификация цепочки h22 (`t3c3.fit.noes_spec`: `chain_h22.json`, число деревьев = `n_estimators` из json диссертации)",
+    "params": {
+     "boosting_type": "dart",
+     "colsample_bytree": 0.9836370549146359,
+     "learning_rate": 0.03391802230798407,
+     "max_depth": 15,
+     "min_child_samples": 58,
+     "min_split_gain": 0.09051658716901709,
+     "n_estimators": 1471,
+     "n_jobs": -1,
+     "num_leaves": 182,
+     "random_state": 42,
+     "reg_alpha": 0.0014896680770926391,
+     "reg_lambda": 8.504491280614954e-05,
+     "subsample": 0.6022489208534375,
+     "verbosity": -1
+    },
+    "sources": {
+     "docs/otchety/gl3v/T3/C2/chain_h22.json": "186cde814802994aa69a5696c1832afb3da7830ae67d96d00127c55cd67ea0fa",
+     "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336"
+    },
+    "spec": {
+     "boost": "gbdt",
+     "esy": 1,
+     "feat": "mix_med",
+     "metric": "qlike",
+     "ntrees": null,
+     "refit": null,
+     "split": "P"
+    },
+    "spec_hp": {}
+   },
    "kl": "KL0",
    "m17_dev": 0.5265,
    "m17_full_cal": 0.928,
@@ -1310,14 +1369,12 @@
    "numbers_source": "KAL_OSN/KAL3_OSN",
    "problems": [],
    "r4": {
-    "decision": "STAT/NI_FIX.csv h=22 LightGBM: версия одна; T3/C6/C6_DEV.md и T3/C7/C7_DEV.md: циклы C6, C7 не приняты; (53), (56); манифест перечисляет full-файл версии (Р5-FIXV, класс № 225 (г))",
+    "decision": "STAT/NI_FIX.csv h=22 LightGBM: версия одна; T3/C6/C6_DEV.md и T3/C7/C7_DEV.md: циклы C6, C7 не приняты; (53), (56); манифест перечисляет full-файл версии (Р5-FIXV, класс № 225 (г)) · R13 (136): точная остаётся (126): наименьшая М17 dev 0,526468 среди принятых версий LightGBM h22; рекомендованной больше не является — простая и рекомендованная UPR10.LG22.T400 (136)",
     "roles": [
-     "exact",
-     "simplest",
-     "recommended"
+     "exact"
     ]
    },
-   "recommended": true,
+   "recommended": false,
    "role": "exact",
    "series": {
     "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
@@ -1336,6 +1393,94 @@
     "required": {
      "refs": [
       "VERIFY_T3H.md: `T3c3.F3` | 22 | КЛ0 | КЛ0 | 0,526468 | 0,928004 | да — воспроизведено"
+     ],
+     "status": "воспроизведено"
+    }
+   }
+  },
+  {
+   "code_group": "T3",
+   "code_sha": "b9e87d8694c8eeb25de866870e101eb28a6a27cc720b7457d82bcb97a210cf74",
+   "d1_dev": 0.5290231530183291,
+   "d1_full": 0.9654220508942751,
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet"
+     ],
+     [
+      "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet"
+     ]
+    ]
+   },
+   "h": 22,
+   "kl": "KL0",
+   "m17_dev": 0.529379557724227,
+   "m17_full_cal": 0.9331486520661253,
+   "m17_full_raw": 0.9331486520661253,
+   "model": "LightGBM",
+   "n_inputs": 234.0,
+   "numbers": {
+    "d1_dev": 0.5290231530183291,
+    "d1_dev_raw": 0.5290231530183291,
+    "d1_full": 0.9654220508942751,
+    "d1_full_raw": 0.9654220508942751,
+    "m17_dev": 0.529379557724227,
+    "m17_dev_raw": 0.529379557724227,
+    "m17_full": 0.9331486520661253,
+    "m17_full_raw": 0.9331486520661253
+   },
+   "numbers_source": "пересчёт из рядов UPR10.LG22.T400 (зёрна 42, 43, 44, 400 деревьев без ES, KL0)",
+   "problems": [],
+   "r4": {
+    "decision": "UPR10/decisions_LG22.json T400 (400 деревьев без ранней остановки вместо потолка ES; признаки те же 234; три зерна 42–44; КЛ0): потеря −0,032 % граница +0,012 % против базы NOES (759 деревьев, листья 41 260 → 38 388, деревьев на модель 759 → 392); 17 из 17 бумаг, 5 из 5 лет, кризис 2020 +0,04 %; M17 dev 0,529380 против 0,526468 у точной F3 (точная лучше на dev, роль точной не меняется); full только у принятой ступени; реестр вердиктов: воспроизведено (VERIFY_UPR10, побитно на трёх зёрнах); толкования (42), (126), (136)",
+    "roles": [
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "simple",
+   "series": {
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet": "d76731520bec13327f06717466d9cf6a2dd97db1a8c7734284809d9af7cc481d",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet": "37e02faccacc57d8370debd61c8246a9df77d2c7eab1ab05dc11761500d439c1",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet": "dfd6f860ec0826c71ec8468fbbc90221c603ee83af3cc4ec08da5f23eb7285be",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet": "e3707f1be799aa040e8a3da203fd04101744f168c9a6f9702c3fefdde14e664a",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet": "013b48e8b787e651f87b8ed8a0483293c24d0515c5abd75bdbad23dfed42214c",
+    "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet": "2ac1e8d0dd439c8276187e2f9631e3d2551a58d14492e3b319fd02adc1928761"
+   },
+   "series_id": "UPR10.LG22.T400",
+   "team": "T3",
+   "verify": {
+    "kl": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR10.LG22.T400 — воспроизведено (2026-12-01T08:59)"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR10.LG22.T400 — воспроизведено (2026-12-01T08:59)"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR10.LG22.T400 — воспроизведено (2026-12-01T08:59)"
      ],
      "status": "воспроизведено"
     }

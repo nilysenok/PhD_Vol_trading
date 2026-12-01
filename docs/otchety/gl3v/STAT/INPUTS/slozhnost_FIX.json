@@ -1,6 +1,6 @@
 {
  "1": {
-  "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
+  "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
   "hybrid": {
    "form": "ln HH½ + Σ η f_k(x̃) (HGT: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов HG + ℓ5 = ln P5½ − ln HH½ — всего 14 столбцов в кадре, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
    "frame": {
@@ -23,7 +23,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH12: точка HGT и вход ℓ5 (выбран из 6 вариантов) известны до регистрации; первая цифра — потолок; контроль к1 вырожден (ℓ5 ≡ 0 ≡ HG), вклад ℓ5 доказывают к2 и сдвиг 252 (VERIFY_C12)",
    "stage": "HGT"
   },
-  "manifest_sha256": "58f03e31ab5a287bce4d16d0887c97bb0ada0b5dec204397f6f753c3c736005c",
+  "manifest_sha256": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
   "versions": [
    {
     "h": 1,
@@ -50,8 +50,8 @@
     "numbers": {
      "m17_dev": 0.28474153679928643
     },
-    "recommended": true,
-    "role": "simple",
+    "recommended": false,
+    "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ1.R9 по (138))",
     "series": {
      "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.dev.h1.parquet": "6bc63c86a3a0ce20dbd8aff9cda7852ccef8871531e6435c87de19f7333b4641",
      "data/regen/gl3v/T1/T1s5.Z.K1E1.KL0.full.h1.parquet": "0b8f1482456f044c2f82e87435118a1f94e2945f76b4985a697a7daf40c1254b"
@@ -125,6 +125,34 @@
      "data/regen/gl3v/U/T1U.K6x0_h1.parquet": "50e4fbce210c52ebc17f9ebea81478766c5cd9e86bd3d5388b96662fb426e141"
     },
     "series_id": "T1U.K6x0"
+   },
+   {
+    "files_by_window": {
+     "dev": [
+      [
+       "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet"
+      ]
+     ],
+     "full": [
+      [
+       "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet"
+      ]
+     ]
+    },
+    "h": 1,
+    "kl": "KL0",
+    "model": "HAR-J",
+    "n_inputs": 5.0,
+    "numbers": {
+     "m17_dev": 0.2883733038370308
+    },
+    "recommended": true,
+    "role": "simple",
+    "series": {
+     "data/regen/gl3v/UPR11/UPR11.HJ1.R9.dev.parquet": "df9079c4f84d3d3b54ed57187e039baef28432a9de96f979cc43be09b414a213",
+     "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet": "c378da6af82b57ebaf8a7df8f61d10265af7f1d8e4dc52aaf7e0d0de1534e03b"
+    },
+    "series_id": "UPR11.HJ1.R9"
    },
    {
     "files_by_window": {
@@ -304,7 +332,7 @@
   ]
  },
  "22": {
-  "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
+  "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
   "hybrid": {
    "form": "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -327,7 +355,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",
    "stage": "HS22"
   },
-  "manifest_sha256": "e1a39fa1f78a1a4da26547edef8d46d979ff3694945faf12737d6eb583848fba",
+  "manifest_sha256": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
   "versions": [
    {
     "h": 22,
@@ -537,18 +565,62 @@
     "numbers": {
      "m17_dev": 0.5264684408309565
     },
-    "recommended": true,
+    "recommended": false,
     "role": "exact",
     "series": {
      "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
      "data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet": "4718216733c75200d963cc1345a023f1c56ab0c63e929c53c7bb1ba3be282437"
     },
     "series_id": "T3c3.F3"
+   },
+   {
+    "files_by_window": {
+     "dev": [
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet"
+      ],
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet"
+      ],
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet"
+      ]
+     ],
+     "full": [
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet"
+      ],
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet"
+      ],
+      [
+       "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet"
+      ]
+     ]
+    },
+    "h": 22,
+    "kl": "KL0",
+    "model": "LightGBM",
+    "n_inputs": 234.0,
+    "numbers": {
+     "m17_dev": 0.529379557724227
+    },
+    "recommended": true,
+    "role": "simple",
+    "series": {
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.parquet": "d76731520bec13327f06717466d9cf6a2dd97db1a8c7734284809d9af7cc481d",
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s43.parquet": "37e02faccacc57d8370debd61c8246a9df77d2c7eab1ab05dc11761500d439c1",
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s44.parquet": "dfd6f860ec0826c71ec8468fbbc90221c603ee83af3cc4ec08da5f23eb7285be",
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s42.parquet": "e3707f1be799aa040e8a3da203fd04101744f168c9a6f9702c3fefdde14e664a",
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s43.parquet": "013b48e8b787e651f87b8ed8a0483293c24d0515c5abd75bdbad23dfed42214c",
+     "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet": "2ac1e8d0dd439c8276187e2f9631e3d2551a58d14492e3b319fd02adc1928761"
+    },
+    "series_id": "UPR10.LG22.T400"
    }
   ]
  },
  "5": {
-  "commit": "93f1170d2bf5244bdf135600e6f2dd72d4a74c77",
+  "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
   "hybrid": {
    "form": "⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -571,7 +643,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",
    "stage": "F5c"
   },
-  "manifest_sha256": "8fcb7adedf57e223357d66e128fc3ebd04ccc9a228482c7ac8ba0f192e44837d",
+  "manifest_sha256": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d",
   "versions": [
    {
     "h": 5,
@@ -598,8 +670,8 @@
     "numbers": {
      "m17_dev": 0.3744272085432785
     },
-    "recommended": true,
-    "role": "simple",
+    "recommended": false,
+    "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
     "series": {
      "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL0.dev.parquet": "b668107fc296f050b2abe8653e2b0148de363fd522ce21bd163c6c51697bad8c",
      "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL1.dev.parquet": "a9aca40286a13a4d19f9fd2b890740035f3c461dc6350dc0709b314f7ee61e4d",
@@ -674,6 +746,34 @@
      "data/regen/gl3v/T1/T1-C3B-HARC-F_h5.parquet": "77d5ac9f96c24721ac104e48eb258032280c2ce9c28d9a654ca64d45001a7748"
     },
     "series_id": "T1-C3B-HARC-F"
+   },
+   {
+    "files_by_window": {
+     "dev": [
+      [
+       "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet"
+      ]
+     ],
+     "full": [
+      [
+       "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
+      ]
+     ]
+    },
+    "h": 5,
+    "kl": "KL0",
+    "model": "HAR-J",
+    "n_inputs": 3.0,
+    "numbers": {
+     "m17_dev": 0.3847369177222606
+    },
+    "recommended": true,
+    "role": "simple",
+    "series": {
+     "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet": "80c708f95ca0c2b1d85b8d9dc8a232fd065efcc685172384e64e6ec48f691954",
+     "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet": "3ddc295071799d1466596ab86350df18d09b29a06faf0205c09193c3d4cdc386"
+    },
+    "series_id": "UPR11.HJ5.C1"
    },
    {
     "h": 5,
