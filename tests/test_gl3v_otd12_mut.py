@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -100,10 +101,20 @@ def test_mutation_closed_r11_reads_live_inputs_is_caught(monkeypatch):
     assert otchet.check_report(ROOT, 11, True) == 1  # живой R11_ZNACH — числа R12, закрытый отчёт краснеет
 
 
+def _archive_of_release(h: int, rel: int) -> str:
+    """Имя архива FIX_h{h}_*.json, у которого поле `release` равно rel (имя = коммит выпуска, см. манифесты архива)."""
+    names = [p.name for p in sorted((G / "FIX/arhiv").glob(f"FIX_h{h}_*.json"))
+             if json.loads(p.read_text(encoding="utf-8")).get("release") == rel]
+    assert len(names) == 1, names
+    return names[0]
+
+
 def test_mutation_newer_archive_becomes_input_of_closed_reports_is_caught(monkeypatch):
+    newer = _archive_of_release(1, 11)
+    assert (G / "FIX/arhiv" / newer).is_file()
     for rel in (10, 11):
         doc = otchet.build(Src(ROOT, closed=rel))
-        assert not any("FIX_h1_2c5535b9" in k and rel == 10 for k in doc.used)  # архив R11 входом закрытого R10 не становится
+        assert not any(newer in k and rel == 10 for k in doc.used)  # архив R11 входом закрытого R10 не становится
     real = Path.read_text
 
     def no_release(self, *a, **k):
