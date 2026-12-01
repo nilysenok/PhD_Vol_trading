@@ -8,8 +8,10 @@ import csv
 import io
 import re
 
+from . import r11chk
 from .render import Section
 from .src import P, OtdError, Src, fmt, need, num
+from .src import release as src_release
 from .t1 import HS, roles
 
 TSELI, AGENTY, PLAN = P + "SVOD/TSELI.csv", P + "OTD/AGENTY.csv", P + "OTD/PLAN.md"
@@ -22,11 +24,7 @@ TITLE_RE = re.compile(r"^## Итог: целей достигнуто (\d+) из
 
 def release(src: Src) -> int:
     """Номер выпуска — из манифестов FIX; манифесты разных выпусков или без номера — отказ."""
-    rels = {h: src.json(P + f"FIX/FIX_h{h}.json").get("release") for h in HS}
-    got = set(rels.values())
-    if len(got) != 1 or not isinstance(next(iter(got)), int):
-        raise OtdError(f"манифесты FIX разных выпусков или без номера выпуска: {rels}")
-    return next(iter(got))
+    return src_release(src)
 
 
 def goal_rows(src: Src) -> list:
@@ -95,8 +93,14 @@ MAP = [("текущие и предыдущие значения М17", "(е), (
        ("продолжительность вычислений", "Задачи агентов и время, (б)"), ("план следующего цикла", "План следующего цикла")]
 
 
-def where() -> Section:
-    return Section("Где в отчёте пункты Ж-323 п. 7", ["Пункт Ж-323 п. 7", "Раздел отчёта"], [list(r) for r in MAP], key=1, tag="Карта",
+MAP11 = [("таблица цикла (Ж-324 п. 11): исходная и новая сложность, QLIKE до и после, значимость, вычислительные затраты, решение", "(ж), (з)"),
+         ("исследования волны 8 вне выпуска (K1, K3, C13, C15)", "(и1), (и1б), (и2), (и3), (и4)"),
+         ("значимость на 2022–2025 рядом с full, новое семейство, MDE окна, бутстрап (Ж-324 п. 8)", "(г)")]
+
+
+def where(rel: int = 10) -> Section:
+    rows = [list(r) for r in MAP] + ([list(r) for r in MAP11] if rel >= 11 else [])
+    return Section("Где в отчёте пункты Ж-323 п. 7", ["Пункт Ж-323 п. 7", "Раздел отчёта"], rows, key=1, tag="Карта",
                    note="Раздел — по началу его заголовка. Научный прогресс — отклонение от цели и значимость, а не число тестов, коммитов и документов (Ж-323 п. 7).")
 
 
@@ -112,8 +116,16 @@ GLOSS = [
 ]
 
 
-def glossary() -> Section:
-    return Section("Глоссарий", ["Термин", "Значение"], [list(r) for r in GLOSS], key=1, tag="Глоссарий")
+GLOSS11 = [
+    ("MDE", "Наименьший эффект (в % М17 базы), который тест различает на данном окне при заданной мощности (0,5 или 0,8); эффект ниже MDE при незначимости — недостаток мощности, а не отсутствие эффекта."),
+    ("Кандидат на исключение / необходима", "Итог абляции гибрида: «необходима» — выключение компоненты не проходит критерий (42); «кандидат на исключение» — проходит, но упрощение выпускается только после независимого воспроизведения."),
+    ("Вне выпуска", "Исследования волны 8 (K1, K3, C13, C15): их числа в итоге по целям, манифестах FIX и таблицах моделей не используются; статус независимой проверки — из реестра вердиктов."),
+    ("Историческая стресс-проверка", "Окно февраль–апрель 2020: период изучен при выборе, поэтому это не отложенная выборка; число окна — справочное."),
+]
+
+
+def glossary(rel: int = 10) -> Section:
+    return Section("Глоссарий", ["Термин", "Значение"], [list(r) for r in GLOSS] + ([list(r) for r in GLOSS11] if rel >= 11 else []), key=1, tag="Глоссарий")
 
 
 def check_text(text: str) -> list:
@@ -136,4 +148,24 @@ def check_text(text: str) -> list:
             bad.append(f"{r[0]} h={r[1]}: строка итога не разбирается")
         elif (cur < g and r[-1] != "да") or (cur > g and r[-1] != "нет"):
             bad.append(f"{r[0]} h={r[1]}: текущая {r[3]} и цель {r[4]} не согласованы с «{r[-1]}»")
-    return bad
+    return bad + release_check(text) + r11chk.check(text)
+
+
+REL_HEAD = re.compile(r"^# Отчёт владельцу — выпуск FIX R(\d+)", re.M)
+REL_LIT = re.compile(r"текущий FIX R(\d+)")
+
+
+def release_check(text: str) -> list:
+    """Номер выпуска в строках «текущий FIX R<n>» совпадает с номером в заголовке отчёта (номер берётся из манифеста, не литералом генератора)."""
+    m = REL_HEAD.search(text)
+    if m is None:
+        return []
+    return [f"«текущий FIX R{x}» при выпуске R{m.group(1)} в заголовке" for x in sorted(set(REL_LIT.findall(text))) if x != m.group(1)]
+
+
+def release_mutant(text: str) -> str:
+    """Подложенная ошибка: первая строка «текущий FIX R<n>» с номером прежнего выпуска."""
+    m = REL_LIT.search(text)
+    if m is None:
+        return text
+    return text[:m.start()] + f"текущий FIX R{int(m.group(1)) - 1}" + text[m.end():]

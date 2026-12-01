@@ -1,10 +1,10 @@
 {
  "fix": {
   "1": {
-   "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
    "file": "docs/otchety/gl3v/FIX/FIX_h1.json",
-   "file_sha": "26dc001fa58782c0d7763d0174785086f58ebcfa1a1ac2407cb0dfb1fa3e7554",
-   "release": 10,
+   "file_sha": "4598b13546b87683d5be8b858989aa10226670b24ea4bec23f7fa417bcc623ad",
+   "release": 11,
    "versions": [
     {
      "files": [
@@ -298,10 +298,10 @@
    ]
   },
   "22": {
-   "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
    "file": "docs/otchety/gl3v/FIX/FIX_h22.json",
-   "file_sha": "e0e1ab44576535a8d10ea385213806a2ad562320467ffdf4385bde93662efd03",
-   "release": 10,
+   "file_sha": "b4416b8a19839aea855184eb4f4b1be1c33914b0e59033b479214c1df2998e19",
+   "release": 11,
    "versions": [
     {
      "files": [
@@ -508,10 +508,10 @@
    ]
   },
   "5": {
-   "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+   "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
    "file": "docs/otchety/gl3v/FIX/FIX_h5.json",
-   "file_sha": "1773c0996e9d00576a5d3dfaaf9ea2316b7fb8b790e816a2411304ec945eef01",
-   "release": 10,
+   "file_sha": "4bbf57be5c25e14b2d1e342847b38ab2ee0cdce88f9d9d252c1d396391de889f",
+   "release": 11,
    "versions": [
     {
      "files": [
@@ -1015,24 +1015,24 @@
  },
  "hyb_h1": {
   "files": [
-   "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet"
+   "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet"
   ],
   "frame": {
    "base": {
     "col": "lb0",
-    "label": "B0 = HH½ (гибрид h1 цикла 8, `T4C8H1.F`)"
+    "label": "B0 = HG (гибрид h1 цикла 10, `T4C10H1.F`; в ряду цикла 12 совпадает с HG побитно)"
    },
-   "file": "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet",
+   "file": "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet",
    "forecast": "lnf",
    "log": true,
    "target": "y"
   },
-  "id": "T4C10H1.F",
+  "id": "T4C12H1.F",
   "kl": "KL0",
-  "label": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",
-  "m17_full": 0.3487866013380553,
-  "m17_full_b0": 0.3606187132182386,
-  "stage": "HG",
+  "label": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH12: точка HGT и вход ℓ5 (выбран из 6 вариантов) известны до регистрации; первая цифра — потолок; контроль к1 вырожден (ℓ5 ≡ 0 ≡ HG), вклад ℓ5 доказывают к2 и сдвиг 252 (VERIFY_C12)",
+  "m17_full": 0.3448586203984831,
+  "m17_full_b0": 0.3487866013380553,
+  "stage": "HGT",
   "status": "готов"
  },
  "hyb_h22": {
@@ -1137,7 +1137,7 @@
   "data/regen/gl3v/T3/T3S4.h5.S1.h5.s42.parquet": "f76869f8fac0a984235a35b52fffc3837a1b42ace22f93fc490f43d0fdfc9fd2",
   "data/regen/gl3v/T3/T3c3.F3.full.h22.s0.parquet": "5204cca832e8ff7dd52e1165a7b842121b9cd8ee02f945e7eaa1d6ecd5a6e695",
   "data/regen/gl3v/T3/T3c5.F2f.full.h1.s0.parquet": "529ac003203da207c68e02ca8aba32a1c7d3d2a8d5fb1a87ba1d5097edc38f30",
-  "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879",
+  "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet": "79e6148ed9d7ef0a5f0a0e1d65560a7528101c02d8ab506030e2f5473a1d3522",
   "data/regen/gl3v/T4/T4C9H22.F.full_h22.parquet": "02d5d0d6d0682428a5480d9d375f16e8bfb3d0089cd5098de7474eba81b35864",
   "data/regen/gl3v/T4/T4C9H5.F.full_h5.parquet": "f62377f3d9fa550e84ada6a9bd5c6326fc9abc89dcbca6baecbd3130ad654419",
   "data/regen/gl3v/U/T2S2/D1_h5_s42.parquet": "6827a4ac49770794fa13c80a8849ee2f33116ffd357da6cafcf7d56bfa2058f3",
@@ -1156,8 +1156,8 @@
   "data/regen/gl3v/U/Us.L4.h5.s43.parquet": "8b503d2a14c1f8e0a8ddcdead7171e42a86bddae2fd301f425030fadff51c9c6",
   "data/regen/gl3v/U/Us.L4.h5.s44.parquet": "3d85703ec26d1cbe0c370664cbd90823dba73b7dfddd9675c2f56c974bd95fa7",
   "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50",
-  "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "eed8faa0b8623e93468f2b46c6e53a5708dafded6b9b9232e69487e90adf5c52",
-  "docs/otchety/gl3v/STAT/FINAL_ZH2.csv": "0806d80f839a2fa5e67e9f7b1a68d65626c1e0d8f62be6381baf1155386fe85c",
+  "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "6104d260b8a86c7996d31763b2f0d814d01c90353c1d746b623d03455e101dc5",
+  "docs/otchety/gl3v/STAT/FINAL_ZH2.csv": "245f2fb9cbcc9e5b4b5ab8a47414b8179074aab4c43d39076ff12c8f1fcd8df1",
   "docs/otchety/gl3v/STAT/NI_FIX.csv": "7ac3ba617e9aa3bbf02ea9a2673cd563be16f87c0056c03cc9b48b8bed1205eb",
   "docs/otchety/gl3v/TAB/T2019/T2019.csv": "89c9821ae75b51fd2ad119dc6e739607c3fec3b3308219d55a719c4af1ea97e0",
   "docs/otchety/gl3v/TAB/TAB_CELLS.csv": "5d9e8d4050fa70cd510b47c38ca447a11beb0f1169f2024b079d1e0f8c0b9111",

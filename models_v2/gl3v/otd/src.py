@@ -49,12 +49,30 @@ def cell(s) -> str:
 class Src:
     """Корень данных + журнал прочитанного. `scope()` собирает входы одной таблицы."""
 
-    def __init__(self, root: Path = ROOT):
+    def __init__(self, root: Path = ROOT, closed: int | None = None):
+        """`closed` — номер закрытого выпуска: манифесты FIX берутся из архива `FIX/arhiv/` этого выпуска, прочие входы — из `OTD/arhiv/R<n>/` (если файл там есть), иначе живые. Во входы пишется прежний путь."""
         self.root = Path(root)
+        self.closed = closed
         self._scopes: list = []
 
+    def real(self, rel: str) -> str:
+        """Путь, который читается вместо `rel` для закрытого выпуска (класс № 178/215); живой выпуск — `rel`."""
+        if self.closed is None:
+            return rel
+        m = re.fullmatch(re.escape(P) + r"FIX/FIX_h(\d+)\.json", rel)
+        if m:
+            for p in sorted((self.root / P / "FIX/arhiv").glob(f"FIX_h{m.group(1)}_*.json")):
+                if json.loads(p.read_text(encoding="utf-8")).get("release") == self.closed:
+                    return str(p.relative_to(self.root))
+            raise OtdError(f"нет архива FIX_h{m.group(1)}_*.json выпуска R{self.closed}")
+        if rel.startswith(P):
+            a = f"{P}OTD/arhiv/R{self.closed}/{rel[len(P):]}"
+            if (self.root / a).is_file():
+                return a
+        return rel
+
     def text(self, rel: str) -> str:
-        p = self.root / rel
+        p = self.root / self.real(rel)
         if not p.is_file():
             raise OtdError(f"нет файла {rel}")
         data = p.read_bytes()
@@ -63,12 +81,33 @@ class Src:
             sc[rel] = sha
         return data.decode("utf-8")
 
+    def text_part(self, rel: str, pick, label: str) -> str:
+        """Часть текстового файла, выбранная `pick(текст)`; во входы идёт sha256 только выбранной части: файл дописывают чужие листы (класс № 178 / 215)."""
+        p = self.root / self.real(rel)
+        if not p.is_file():
+            raise OtdError(f"нет файла {rel}")
+        out = pick(p.read_text(encoding="utf-8"))
+        sha = hashlib.sha256(out.encode("utf-8")).hexdigest()
+        for sc in self._scopes:
+            sc[f"{rel} [{label}]"] = sha
+        return out
+
+    def raw_sha(self, rel: str) -> str | None:
+        """sha256 байтов бинарного файла (ряд parquet) во входы; файла нет — None (проверка по рядам тогда не выполняется)."""
+        p = self.root / self.real(rel)
+        if not p.is_file():
+            return None
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        for sc in self._scopes:
+            sc[rel] = sha
+        return sha
+
     def csv(self, rel: str) -> list:
         return list(csv.DictReader(io.StringIO(self.text(rel))))
 
     def csv_part(self, rel: str, pick, label: str) -> list:
         """Строки csv, выбранные `pick(строка)`; во входы идёт sha256 только выбранных строк: файл дописывают чужие листы (класс № 178 / 215)."""
-        p = self.root / rel
+        p = self.root / self.real(rel)
         if not p.is_file():
             raise OtdError(f"нет файла {rel}")
         rows = [r for r in csv.DictReader(io.StringIO(p.read_text(encoding="utf-8"))) if pick(r)]
@@ -95,6 +134,15 @@ class Src:
             def __exit__(s, *a):
                 src._scopes.remove(s.used)
         return _S()
+
+
+def release(src: Src) -> int:
+    """Номер выпуска — из манифестов FIX (для закрытого выпуска — из его архива); манифесты разных выпусков или без номера — отказ. Номер выпуска в текст не вписывается литералом."""
+    rels = {h: src.json(P + f"FIX/FIX_h{h}.json").get("release") for h in (1, 5, 22)}
+    got = set(rels.values())
+    if len(got) != 1 or not isinstance(next(iter(got)), int):
+        raise OtdError(f"манифесты FIX разных выпусков или без номера выпуска: {rels}")
+    return next(iter(got))
 
 
 def need(rows: list, what: str, **kw) -> dict:

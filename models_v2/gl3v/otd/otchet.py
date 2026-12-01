@@ -10,12 +10,12 @@ import re
 import sys
 from pathlib import Path
 
-from . import harj, hyb_a, itog, render, sloz, status, t1, znach
+from . import harj, hyb_a, itog, r11, r11chk, r11res, render, sloz, status, t1, znach
 from .render import Doc, Section
 from .src import DASH, P, ROOT, OtdError, Src, fmt, md_row, num
 
 GEN_NEW = "python3 -W ignore -m models_v2.gl3v.otd.otchet --write | --check | --check-known"
-MODS = ("otchet", "itog", "status", "sloz", "znach")  # модули, в тексте которых не должно быть вписанных чисел отчёта
+MODS = ("otchet", "itog", "status", "sloz", "znach", "r11", "r11res", "r11chk", "r11k1")  # модули, в тексте которых не должно быть вписанных чисел отчёта
 CYC_FULL = {8: P + "T4/C8/C8_FULL_STATS.csv", 9: P + "T4/C9/C9_FULL_STATS.csv", 10: P + "T4/C10/C10_FULL_STATS.csv"}
 
 
@@ -57,9 +57,15 @@ def _changes(src: Src, rel: int) -> list:
     return rows
 
 
-def _full_cycles(src: Src) -> Section:
+def _full_cycles(src: Src, rel: int = 10) -> Section:
     cols = ["Цикл", "h", "М17 full гибрида", "База B0 на full", "Источник"]
     rows = []
+    if rel >= 11:  # каналы циклов 11 и позже, вошедшие в манифест выпуска (цикл 12 — h1 в R11): число — из блока `hybrid` манифеста
+        for h in (1, 5, 22):
+            hy = src.json(P + f"FIX/FIX_h{h}.json").get("hybrid") or {}
+            m = re.match(r"T4C(\d+)H", hy.get("id", ""))
+            if m and int(m.group(1)) >= 11:
+                rows.append([f"C{m.group(1)}", str(h), fmt(float(hy["numbers"]["m17_full"])), DASH, P + f"FIX/FIX_h{h}.json"])
     for n, f in CYC_FULL.items():
         seen = set()
         for r in src.csv(f):
@@ -121,7 +127,7 @@ def build(src: Src) -> Doc:
         sb = sloz.build(src, rel)
         sc = hyb_a.cycles(src)
         sc = Section("(в) Прогресс гибрида по циклам C1–C10 по горизонтам: М17 dev, принято / нет, механизм (имя ступени)", sc.cols, sc.rows, note=sc.note, key=sc.key, tag="(в)")
-        sc2, sc3 = _full_cycles(src), status.cycles(src)
+        sc2, sc3 = _full_cycles(src, rel), status.cycles(src)
         sg = znach.section(src, rel)
         sd = dh.sections[0]
         sd = Section("(д) HAR-J до и после исправления: формулы (по версиям), параметры, М17", sd.cols, sd.rows, note=sd.note, hide=sd.hide, key=sd.key, tag="(д)")
@@ -129,14 +135,18 @@ def build(src: Src) -> Doc:
         se = Section(f"(е) Что изменилось с выпуском R{rel - 1} (рекомендованные и точные версии, канал гибрида; М17 full)",
                      ["Модель", "h", f"R{rel - 1}: рекомендованная", f"М17 full R{rel - 1}", f"R{rel}: рекомендованная", f"М17 full R{rel}", "Δ, % (минус — лучше)", f"R{rel - 1}: точная", f"R{rel}: точная"],
                      _changes(src, rel), key=2, tag="(е)")
+        more = (r11.cycle_tables(src) + r11res.research(src, rel)) if rel >= 11 else []
     used |= own
     notes = [
         f"Выпуск FIX R{rel} (ветка `gl3-v`; номер — из манифестов). Самостоятельные версии и каналы гибрида — id в таблицах (а), «Итог»; статус независимой проверки циклов — раздел (в3), из реестра `VERIFY_STATUS_ITOG.csv`. "
         "Прежние рекомендованные и точные версии сохранены отдельными строками манифестов. Отложенная выборка 2026 года не открывалась. Термины — в конце отчёта (раздел «Глоссарий»).",
         "Числа — только из таблиц и рядов; `--check` пересобирает отчёт из источников и сверяет побайтно. Первая цифра гибрида — потолок: каналы выбраны после просмотра (114); подтверждение — отложенная проверка (Ж7).",
     ]
+    if rel >= 11:
+        notes.append(f"Волна 8 (Ж-324): таблицы цикла по п. 11 — (ж) самостоятельные модели, (з) гибрид; исследования K1, K3, C13, C15 — разделы (и1)–(и4), они {r11chk.OUT} R{rel}: в итог по целям, манифесты FIX и таблицы моделей не входят. "
+                     "Статус независимой проверки каждого — из реестра вердиктов `VERIFY_STATUS_ITOG.csv` (последняя строка по объекту). Шок 2020 — историческая стресс-проверка (изученный период), не отложенная выборка.")
     return Doc(f"OTCHET_R{rel}", f"Отчёт владельцу — выпуск FIX R{rel}, гибрид и самостоятельные модели", notes,
-               [s_goal, s_ag, s_plan, itog.where(), sa, sb, sc, sc2, sc3, sg, sd, sf, se, itog.glossary()], used)
+               [s_goal, s_ag, s_plan, itog.where(rel), sa, sb, sc, sc2, sc3, sg, sd, sf, se, *more, itog.glossary(rel)], used)
 
 
 def text(src: Src, head: str, code: str | None = None) -> str:
@@ -159,10 +169,17 @@ def cmd_write(root: Path = ROOT) -> int:
     return 0
 
 
-def cmd_check(root: Path = ROOT) -> int:
+def _closed_rels(root: Path, live: int) -> list:
+    """Закрытые отчёты: файлы `OTCHET_R<n>.md` с n меньше номера живого выпуска."""
+    got = [int(m.group(1)) for p in (Path(root) / P).glob("OTCHET_R*.md") if (m := re.fullmatch(r"OTCHET_R(\d+)\.md", p.name))]
+    return sorted(n for n in got if n < live)
+
+
+def check_report(root: Path, rel: int, closed: bool) -> int:
+    """Сверка одного отчёта. Закрытый — по архиву своего выпуска (`FIX/arhiv/`, `OTD/arhiv/R<n>/`), не по живому: новый выпуск его не краснит (классы № 178/215)."""
+    label = f"R{rel}" + (" (закрытый, по архиву своего выпуска)" if closed else "")
     try:
-        src = Src(root)
-        rel = itog.release(src)
+        src = Src(root, closed=rel if closed else None)
         p = Path(root) / out_path(rel)
         if not p.is_file():
             raise OtdError(f"нет файла {out_path(rel)} (нужен --write)")
@@ -170,19 +187,35 @@ def cmd_check(root: Path = ROOT) -> int:
         m = render.CODE_RE.search(old)
         if m is None:
             raise OtdError(f"{out_path(rel)}: в шапке нет sha кода")
+        if itog.release(src) != rel:
+            raise OtdError(f"манифесты выпуска для {out_path(rel)} дают номер {itog.release(src)}")
         t = text(src, "нет git", m.group(1))  # sha кода — из записи, не из живых модулей (№ 230 а)
         bad = itog.check_text(old)
     except OtdError as e:
-        print(f"ОТКАЗ: {e}")
+        print(f"ОТКАЗ: {label}: {e}")
         return 1
     if bad:
-        print("ОТКАЗ: " + "; ".join(bad))
+        print(f"ОТКАЗ: {label}: " + "; ".join(bad))
         return 1
     if render.norm(old) != render.norm(t):
-        print(f"ОТКАЗ: {out_path(rel)} расходится с пересборкой из источников (нужен --write)")
+        print(f"ОТКАЗ: {out_path(rel)} расходится с пересборкой из источников (нужен --write)" + (" — закрытый отчёт менять нельзя: правка генератора изменила его текст" if closed else ""))
         return 1
-    print("сверка ок")
+    print(f"{label}: сверка ок")
     return 0
+
+
+def cmd_check(root: Path = ROOT) -> int:
+    try:
+        live = itog.release(Src(root))
+    except OtdError as e:
+        print(f"ОТКАЗ: {e}")
+        return 1
+    rc = check_report(root, live, False)
+    for n in _closed_rels(root, live):
+        rc |= check_report(root, n, True)
+    if rc == 0:
+        print("сверка ок")
+    return rc
 
 
 def cmd_known(root: Path = ROOT) -> int:
@@ -206,6 +239,25 @@ def cmd_known(root: Path = ROOT) -> int:
     rows = [{"объект": "T4C10H1.F", "вердикт": "воспроизведено", "примечание": ""}, {"объект": "T4C10H1.F", "вердикт": "не воспроизведено", "примечание": ""}]
     if "иной вердикт: 1" not in status.cycle_status(rows, 10)[0] or "ждёт" not in status.cycle_status(rows, 11)[0]:
         print("ОТКАЗ: статус цикла не из последней строки реестра")
+        return 1
+    if "## (и1)" in t:
+        for what, mut in r11chk.mutants(t) + r11chk.mutants_k1(t):
+            if mut == t or not itog.check_text(mut):
+                print(f"ОТКАЗ: мутант выпуска R11 не ловится: {what}")
+                return 1
+        if len(r11chk.mutants_k1(t)) != 4:
+            print("ОТКАЗ: мутантов раздела K1s меньше четырёх (нет строки для подмены)")
+            return 1
+    rm = itog.release_mutant(t)
+    if rm == t or not itog.check_text(rm):
+        print("ОТКАЗ: литерал номера выпуска «текущий FIX R<n>» не сверяется с заголовком")
+        return 1
+    lit = []
+    for p in sorted(Path(__file__).parent.glob("*.py")):
+        if p.name not in ("known.py", "known_root.py"):
+            lit += [f"{p.name}: {x}" for x in re.findall(r"(?:текущий|выпуск) FIX R\d+", p.read_text(encoding="utf-8"))]
+    if lit:
+        print(f"ОТКАЗ: в модулях генератора номер выпуска вписан литералом: {lit[:3]}")
         return 1
     typed = []
     for mod in MODS:

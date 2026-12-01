@@ -114,6 +114,9 @@ def snap(roots) -> dict:
     return out
 
 
+# Каталоги, куда пишут проверяемые модули (`DOC` = M7 у всех шести; ряды — `OUT`). Весь `docs/otchety/gl3v` не снимается: там общие файлы (`REESTR.csv`, `ZAPUSKI.csv`, отчёты других листов),
+# которые параллельные листы дописывают в любую минуту (класс № 185, 222 (г), 224 (г)) — красное от чужой записи не доказывает запись модулем.
+WATCH = [M7, OUT]
 MODS = ["gjr3_report", "nn3_report", "gjr_daily", "gjr_close", "nn_close", "gjr_nn_years"]
 
 
@@ -123,27 +126,27 @@ def _run(mod, *args):
 
 
 def test_check_writes_nothing_and_is_green():
-    before = snap([DOC, OUT])
+    before = snap(WATCH)
     for m in MODS:
         r = _run(m, "--check")
         assert r.returncode == 0, (m, r.stdout[-400:], r.stderr[-400:])
-    assert snap([DOC, OUT]) == before, "--check изменил файлы"
+    assert snap(WATCH) == before, "--check изменил файлы"
 
 
 @pytest.mark.parametrize("arg", ["--chek", "--help", "--check-all"])
 def test_unknown_flag_refuses_without_write(arg):
-    before = snap([DOC, OUT])
+    before = snap(WATCH)
     for m in MODS:
         r = _run(m, arg)
         assert r.returncode != 0, (m, arg)
-    assert snap([DOC, OUT]) == before
+    assert snap(WATCH) == before
 
 
 def test_no_args_refuses_without_write():
-    before = snap([DOC, OUT])
+    before = snap(WATCH)
     for m in MODS:
         assert _run(m).returncode != 0, m
-    assert snap([DOC, OUT]) == before
+    assert snap(WATCH) == before
 
 
 def _nowrite_case(mod, tmp_path):

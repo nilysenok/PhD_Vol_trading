@@ -24,6 +24,8 @@ LIVE = fix_h.plan(5)["hybrid"]
 assert LIVE and not LIVE.get("problems"), f"инструмент не строит блок канала h5: {LIVE and LIVE.get('problems')}"
 HYB = L8.parquet_of(LIVE)
 HYB_ID = LIVE["id"]
+SIMPLE = LIVE.get("simple") or {}  # R11: у h5 и h22 канал несёт вложенный блок простой версии (F5s / HS22ss), у h1 его нет
+assert SIMPLE and not SIMPLE.get("problems"), f"инструмент не строит блок простой версии h5: {SIMPLE and SIMPLE.get('problems')}"
 D = "docs/otchety/gl3v"
 READY = {"T1": "| версия | ряд | входов | вариант КЛ (выбор на dev) | М17 без калибровки | М17 с калибровкой |\n|---|---|---|---|---|---|\n"
                 "| точная | `T1-FULL-FINAL` | 25 | KL1 | 0,7621 | 0,6354 |\n\n**Рекомендованная:** точная + КЛ1 — по (10).\n",
@@ -42,7 +44,7 @@ def _git(t: Path, *a: str) -> None:
     subprocess.run(["git", "-C", str(t), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
 
 
-def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None) -> Path:
+def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None, reg: bool = True) -> Path:
     shutil.copytree(REAL / "models_v2/gl3v", t / "models_v2/gl3v", ignore=shutil.ignore_patterns("__pycache__"))
     (t / "models_v2/__init__.py").write_text("")
     for k, s in READY.items():
@@ -60,7 +62,7 @@ def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None) -> Path
     # не по зашитому id выпуска, а по префиксам рядов гибрида h5 (R7: `T4C7H5.*`, R8: `T4C8H5.*`) и по ряду из блока действующего манифеста
     h5 = Path("data/regen/gl3v/T4")
     (t / h5).mkdir(parents=True, exist_ok=True)
-    names = {Path(f).name for f in LIVE["series"]}  # файлы канала — из блока плана инструмента, префикс выпуска в тесте не пишется
+    names = {Path(f).name for f in LIVE["series"]} | {Path(f).name for f in SIMPLE.get("series", {})}  # файлы канала и простой версии (R11, `hybrid.simple`) — из блока плана инструмента, префикс выпуска в тесте не пишется
     for n in sorted(names):
         if (REAL / h5 / n).exists() and n.endswith(".parquet"):
             shutil.copy(REAL / h5 / n, t / h5 / n)
@@ -72,6 +74,9 @@ def make_tree(t: Path, verify: str = VERIFY, mutate: dict | None = None) -> Path
     old = 'p = data.pairs(data.load("dev"), h)'
     assert old in mx.read_text(encoding="utf-8")
     mx.write_text(mx.read_text(encoding="utf-8").replace(old, f'p = pd.read_parquet(data.ROOT / "{HYB}").rename(columns={{"rv": "y"}})', 1), encoding="utf-8")
+    # реестр вердиктов простой версии (у неё запасного отчёта нет — без строк реестра блок отказывает): по строке на ряд full и dev-единицу, статус «воспроизведено»
+    objs = [Path(f).name.rsplit(".", 1)[0] for f in SIMPLE.get("series", {})] if reg else []
+    (t / D / "VERIFY_STATUS_ITOG.csv").write_text("объект,вердикт,sha256,время,примечание\n" + "".join(f"{o},воспроизведено,—,01.12 00:00,синтетика теста\n" for o in objs), encoding="utf-8")
     for rel, (old, new) in (mutate or {}).items():
         f = t / rel
         assert old in f.read_text(encoding="utf-8"), f"мутация {rel}: нет фрагмента"
@@ -318,3 +323,59 @@ def test_manifest_without_hybrid_block_is_red_and_other_h_follow_live_manifest(t
             assert pl["id"] == L8.hybrid(h)["id"], h
         else:
             assert bool(L8.hybrid(h)) == (L8.release(h) == 7 and h == 5), h  # R7: блок только у h5
+
+
+# --- Р8d-T (R11): вложенный блок `hybrid.simple` (простая версия канала: h5 — F5s, h22 — HS22ss; у h1 её нет) ---
+def test_simple_block_numbers_equal_independent_recount(tmp_path):
+    """Числа блока простой версии = пересчёт из её ряда (М17 dev / full и резерв B0 — столбец `lb0` её же ряда); id — как в плане инструмента, ряд — не ряд канала."""
+    t, fz = _frozen(tmp_path)
+    s = fz["hybrid"]["simple"]
+    assert s["id"] == SIMPLE["id"] and s["role"] == "hybrid_simple" and s["id"] != HYB_ID and "hybrid_simple" not in {v["role"] for v in fz["versions"]}
+    pq = L8.parquet_of(s)
+    assert pq != HYB and pq in s["series"]
+    for w in ("dev", "full"):
+        assert s["numbers"][f"m17_{w}"] == pytest.approx(L8.m17(t / pq, w), abs=1e-12), w
+        assert s["numbers"][f"m17_{w}_b0"] == pytest.approx(L8.m17(t / pq, w, "reserve"), abs=1e-12), w
+    assert s["numbers"]["m17_full"] != s["numbers"]["m17_full_b0"]  # мутант «простая указывает на резерв» дал бы равные числа
+    assert s["numbers"]["m17_full"] != fz["hybrid"]["numbers"]["m17_full"]  # мутант «простая = канал» дал бы равные числа
+    assert all((t / f).exists() for f in s["series"])
+
+
+def test_simple_series_substituted_is_red(tmp_path):
+    t, fz = _frozen(tmp_path)
+    pq = L8.parquet_of(fz["hybrid"]["simple"])
+    _perturb_forecast(t / pq)
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and f"гибрид (простая) {fz['hybrid']['simple']['id']}: ряд" in out and f"гибрид {HYB_ID}: ряд" not in out
+
+
+def test_simple_number_changed_is_red(tmp_path):
+    import json
+    t, fz = _frozen(tmp_path)
+    fz["hybrid"]["simple"]["numbers"]["m17_full"] += 0.01
+    (t / MF).write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and "гибрид (простая)" in out and "m17_full" in out
+
+
+def test_manifest_without_simple_block_is_red(tmp_path):
+    import json
+    t, fz = _frozen(tmp_path)
+    del fz["hybrid"]["simple"]
+    (t / MF).write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
+    rc, out = run(t, "--check", "5")
+    assert rc == 1 and "нет блока hybrid.simple" in out
+
+
+def test_freeze_refused_without_simple_verdict_in_registry(tmp_path):
+    """Реестр вердиктов простой версии пуст (запасного отчёта у неё нет): заморозка отказывает, манифест не пишется."""
+    t = make_tree(tmp_path, reg=False)
+    rc, out = run(t, "--freeze", "5", "HEAD")
+    assert rc == 2 and not (t / MF).exists() and "простая версия" in out
+
+
+def test_simple_block_h1_absent_h5_h22_present_in_plan():
+    assert not fix_h.plan(1)["hybrid"].get("simple")  # у h1 простой версии нет (HGT принят, HGMb — нет)
+    for h in (5, 22):
+        s = fix_h.plan(h)["hybrid"].get("simple")
+        assert s and not s.get("problems") and s["role"] == "hybrid_simple", h

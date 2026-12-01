@@ -91,9 +91,9 @@
     "frame": {
      "base": {
       "col": "lb0",
-      "label": "B0 = HH½ (гибрид h1 цикла 8, `T4C8H1.F`)"
+      "label": "B0 = HG (гибрид h1 цикла 10, `T4C10H1.F`; в ряду цикла 12 совпадает с HG побитно)"
      },
-     "file": "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet",
+     "file": "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet",
      "forecast": "lnf",
      "log": true,
      "target": "y"
@@ -102,11 +102,11 @@
     "kl": "KL0",
     "name": "Гибрид",
     "series": [
-     "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet"
+     "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet"
     ],
-    "series_id": "T4C10H1.F",
+    "series_id": "T4C12H1.F",
     "sha": {
-     "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879"
+     "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet": "79e6148ed9d7ef0a5f0a0e1d65560a7528101c02d8ab506030e2f5473a1d3522"
     }
    }
   ],
@@ -317,9 +317,9 @@
   ]
  },
  "fix_manifests": {
-  "1": "26dc001fa58782c0d7763d0174785086f58ebcfa1a1ac2407cb0dfb1fa3e7554",
-  "22": "e0e1ab44576535a8d10ea385213806a2ad562320467ffdf4385bde93662efd03",
-  "5": "1773c0996e9d00576a5d3dfaaf9ea2316b7fb8b790e816a2411304ec945eef01"
+  "1": "4598b13546b87683d5be8b858989aa10226670b24ea4bec23f7fa417bcc623ad",
+  "22": "b4416b8a19839aea855184eb4f4b1be1c33914b0e59033b479214c1df2998e19",
+  "5": "4bbf57be5c25e14b2d1e342847b38ab2ee0cdce88f9d9d252c1d396391de889f"
  },
  "panel": {
   "moex_volatility/data/features/features_all.parquet": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262"

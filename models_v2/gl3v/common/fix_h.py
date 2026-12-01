@@ -5,7 +5,8 @@
 М17 и D1 dev/full, ссылки на независимые проверки. Манифест пишет только `--freeze` (дирижёр), не перезаписывается.
 Числа без строки в KAL (КЛ0) — из FIX_READY, источник в манифесте (`numbers_source`), сверка с пересчётом из рядов (`fix_h_num`).
 Отказ: нет таблицы или рекомендованной версии у команды; у рекомендованной нет рядов, чисел или проверки «воспроизведено» / «с замечаниями».
-`--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение. Переиздание Р4-FIX — `fix_h_r4`."""
+`--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение. Переиздание Р4-FIX — `fix_h_r4`.
+Выпуск R12 (Р9-R12, (134)): простые версии самостоятельных моделей — упрощения UPR8 (`fix_h_s12`), простая версия гибрида — по правилу выбора из абляции T4/ABL (`fix_h_abl`, блок `hybrid.simple` у всех h)."""
 from __future__ import annotations
 
 import hashlib
@@ -138,6 +139,11 @@ def print_plan(pl: dict) -> None:
             print(f"-- простая версия гибрида {sb['id']} ({sb.get('stage', '—')}, {sb.get('kl', '—')}); М17 full {(sb.get('numbers') or {}).get('m17_full')}; рядов {len(sb.get('series', {}))}; проверка: {(sb.get('verify') or {}).get('status', 'нет')}")
             for r in (sb.get("verify") or {}).get("refs", []):
                 print("     ссылка:", r)
+            if sb.get("selection"):
+                sl = sb["selection"]
+                print(f"     выбор (134): {sl['chosen']} — атомов {sl['atoms'][0]} → {sl['atoms'][1]}, потеря dev {sl['loss_dev_pct']:+.3f} %, ворота (131) да"
+                      + ("" if sl["matches_expected"] else f"; НЕ совпадает с ожиданием (134): {sl['expected_134']}")
+                      + "; ранжирование: " + ", ".join(f"{x['id']} (−{x['atoms_cut']} атомов, {x['loss_dev_pct']:+.3f} %)" for x in sl["ranked"]))
     bl = blockers(pl)
     print("Готово к заморозке: " + ("да" if not bl else "НЕТ"))
     for b in bl:
@@ -186,7 +192,7 @@ def check(h: int, out: Path = OUT) -> int:
     for v in fz["versions"]:
         k, tag = (v["team"], v["role"], v["series_id"], v["kl"]), f"{v['team']} {v['role']} {v['series_id']}+{v['kl']}"
         red += [f"{tag}: ряд {f} изменён или отсутствует" for f, s in v["series"].items() if not (S.ROOT / f).exists() or frz.sha_of(S.ROOT / f) != s]
-        n = cur.get(k)
+        n = cur.get(k) or next((x for kk, x in cur.items() if (kk[0], kk[2], kk[3]) == (k[0], k[2], k[3])), None)  # R12: роль версии могла смениться в выпуске (прежняя простая); числа и ряды — по id и КЛ
         if n is None or any(_ne(n["numbers"][x], v["numbers"][x]) for x in NUMS):
             red.append(f"{tag}: числа в источниках не совпали с манифестом")
         red += [f"{tag}: {x}" for x in (n or {}).get("problems", []) if x.startswith(N.MISMATCH)]

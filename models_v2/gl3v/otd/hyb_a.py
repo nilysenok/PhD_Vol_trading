@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from .render import Section
-from .src import DASH, P, OtdError, Src, fmt, fp, need, num
+from .src import DASH, P, OtdError, Src, fmt, fp, need, num, release
 from .t1 import roles
 
 T4 = P + "T4/"
@@ -98,6 +98,21 @@ def cn_outcome(src: Src, n: int, h: int) -> dict:
             "text": t.replace("**Итог.**", "").split(" Точная по")[0].strip()}
 
 
+def _release_cycles(src: Src) -> str:
+    """Какие циклы вошли в выпуск FIX: номер выпуска и каналы — из манифестов, не литералом. Для R10 — прежняя формулировка (закрытый отчёт не меняется)."""
+    rel = release(src)
+    if rel <= 10:
+        return f"в выпуск FIX R{rel} входят цикл 10 (h1: HG) и цикл 9 (h5, h22); в R{rel - 1} на h1 был цикл 8"
+    got = []
+    for h in (1, 5, 22):
+        hy = src.json(P + f"FIX/FIX_h{h}.json").get("hybrid") or {}
+        m = re.match(r"T4C(\d+)H", hy.get("id", ""))
+        if not m:
+            raise OtdError(f"FIX_h{h}.json: у канала гибрида нет номера цикла (id {hy.get('id')!r})")
+        got.append(f"h{h} — цикл {m.group(1)} ({hy['stage']})")
+    return f"в выпуск FIX R{rel} входят каналы: {'; '.join(got)} (номера циклов — из блока `hybrid` манифестов; цикл 11 и позже — раздел (в2))"
+
+
 def cycles(src: Src) -> Section:
     rows = []
     for n in range(1, 7):
@@ -111,7 +126,7 @@ def cycles(src: Src) -> Section:
         note = f"R1 против F⁰ прошли: {pas or 'никто'}. " + o["text"]
         rows.append(["C7", str(h), "О", "М17", str(len(g)), ", ".join(r["name"] + ("" if r["role"] == "step" else f" ({r['role']})") for r in g),
                      o["acc"] or "ничего", "1" if o["acc"] else "0", o["B0"], o["F"], note, f"{C7_R1}; {C7_DEV}:{o['line']}"])
-    for n in (8, 9, 10):  # выпуск FIX R9: циклы 8–10 одним правилом (R1 «pass» против B0; итог раздела h в `C<n>_DEV.md`)
+    for n in (8, 9, 10):  # циклы 8–10 (введены с выпуска R9) одним правилом (R1 «pass» против B0; итог раздела h в `C<n>_DEV.md`)
         rn = src.csv(T4 + f"C{n}/C{n}_R1.csv")
         for h in (1, 5, 22):
             o = cn_outcome(src, n, h)
@@ -125,7 +140,7 @@ def cycles(src: Src) -> Section:
                    COLS_A, rows, key=3, tag="(а) циклы",
                    note="F dev до — М17 (в цикле 1 — D1) базы первой строки правила R1 группы; после — результат последней принятой ступени. "
                         "Шкалы С и О не сопоставимы: сравнивать только внутри строки. Цикл 7: «до» — B0 (ворота замены), «после» — F по итогу `C7_DEV.md`; "
-                        "циклы 8–10: «до» — B0, «после» — принятый F по итогу `C<n>_DEV.md`, «Что принято» — F цикла; в выпуск FIX R10 входят цикл 10 (h1: HG) и цикл 9 (h5, h22); в R9 на h1 был цикл 8. Статус независимой проверки циклов в этой таблице не печатается: он берётся из реестра `VERIFY_STATUS_ITOG.csv` (отчёт владельцу, раздел (в3)).")
+                        f"циклы 8–10: «до» — B0, «после» — принятый F по итогу `C<n>_DEV.md`, «Что принято» — F цикла; {_release_cycles(src)}. Статус независимой проверки циклов в этой таблице не печатается: он берётся из реестра `VERIFY_STATUS_ITOG.csv` (отчёт владельцу, раздел (в3)).")
 
 
 COLS_B = ["Ступень", "h", "Статус на dev", "М17 dev ступени", "М17 dev базы R1 (F⁰)", "М17 dev B0 (ворота замены)", "Δ dev к F⁰, % (плюс — лучше)",

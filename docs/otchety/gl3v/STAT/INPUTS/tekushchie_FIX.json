@@ -1,29 +1,29 @@
 {
  "1": {
-  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+  "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
   "hybrid": {
-   "form": "ln HH½ + Σ η f_k(x̃) (HG: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов G4 + G5 + G2, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
+   "form": "ln HH½ + Σ η f_k(x̃) (HGT: деревья LightGBM gamma над HH½, init_score = ln HH½, 13 входов HG + ℓ5 = ln P5½ − ln HH½ — всего 14 столбцов в кадре, число деревьев ∈ {0; 50; 100; 200; 400} под процедурой R; HH½ = ½ ln B0 + ½ ln LIN — гибрид h1 цикла 8)",
    "frame": {
     "base": {
      "col": "lb0",
-     "label": "B0 = HH½ (гибрид h1 цикла 8, `T4C8H1.F`)"
+     "label": "B0 = HG (гибрид h1 цикла 10, `T4C10H1.F`; в ряду цикла 12 совпадает с HG побитно)"
     },
-    "file": "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet",
+    "file": "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet",
     "forecast": "lnf",
     "log": true,
     "target": "y"
    },
    "h": 1,
-   "id": "T4C10H1.F",
+   "id": "T4C12H1.F",
    "kl": "KL0",
    "series": {
-    "data/regen/gl3v/T4/T4C10H1.F.full_h1.parquet": "bd9ab1a136411e68b14c80c7209caabb09b9aa5d953074f083ef0e48fff01879",
-    "data/regen/gl3v/T4/T4C10H1.unit_h1_O.pkl": "94cd0e2dcba301693bd0bdc718c583cb600327f2acaf1e968e6bb9762c69fae8"
+    "data/regen/gl3v/T4/T4C12H1.F.full_h1.parquet": "79e6148ed9d7ef0a5f0a0e1d65560a7528101c02d8ab506030e2f5473a1d3522",
+    "data/regen/gl3v/T4/T4C12H1.unit_h1_O.pkl": "a7680c30f0d4b7e2471e203a739ca5d5b3d11bdbfd36fb616e14cec4ae54bed3"
    },
-   "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH10: точка HG известна до регистрации; первая цифра — потолок; на full лучше B0 (HH½), эффект dev ниже MDE — оговорка проверки (VERIFY_C10)",
-   "stage": "HG"
+   "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH12: точка HGT и вход ℓ5 (выбран из 6 вариантов) известны до регистрации; первая цифра — потолок; контроль к1 вырожден (ℓ5 ≡ 0 ≡ HG), вклад ℓ5 доказывают к2 и сдвиг 252 (VERIFY_C12)",
+   "stage": "HGT"
   },
-  "manifest_sha256": "26dc001fa58782c0d7763d0174785086f58ebcfa1a1ac2407cb0dfb1fa3e7554",
+  "manifest_sha256": "4598b13546b87683d5be8b858989aa10226670b24ea4bec23f7fa417bcc623ad",
   "versions": [
    {
     "h": 1,
@@ -257,7 +257,7 @@
   ]
  },
  "22": {
-  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+  "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
   "hybrid": {
    "form": "⅔ ln M22 + ⅓ ln P5½ (M22 = ½ ln X + ½ ln L — гибрид горизонта 22 цикла 8, P5½ — гибрид горизонта 5 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -280,7 +280,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка HS22 известна до счёта; смесь прогнозов разных горизонтов (прогноз горизонта 22 из горизонта 5 на дату d), оговорка проверки (122)",
    "stage": "HS22"
   },
-  "manifest_sha256": "e0e1ab44576535a8d10ea385213806a2ad562320467ffdf4385bde93662efd03",
+  "manifest_sha256": "b4416b8a19839aea855184eb4f4b1be1c33914b0e59033b479214c1df2998e19",
   "versions": [
    {
     "h": 22,
@@ -426,7 +426,7 @@
   ]
  },
  "5": {
-  "commit": "af412bcc1d33211365d86412c1b2d54192016c43",
+  "commit": "e7419cd2a47c382140c5df3174c79728c064894c",
   "hybrid": {
    "form": "⅔ ln P5½ + ⅓ ln HH½ (P5½ = ½ ln F⁰ + ½ ln L — гибрид горизонта 5 цикла 8, HH½ — гибрид горизонта 1 цикла 8 на дату d; пул без параметров)",
    "frame": {
@@ -449,7 +449,7 @@
    "special": "принята по R1 на dev (114), исследовательская, после просмотра dev-диагностики Р7-ARH9: точка F5c известна до счёта; на full F5c хуже B0 — оговорка (122), выбор только по dev (70)",
    "stage": "F5c"
   },
-  "manifest_sha256": "1773c0996e9d00576a5d3dfaaf9ea2316b7fb8b790e816a2411304ec945eef01",
+  "manifest_sha256": "4bbf57be5c25e14b2d1e342847b38ab2ee0cdce88f9d9d252c1d396391de889f",
   "versions": [
    {
     "h": 5,

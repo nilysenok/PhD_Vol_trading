@@ -1,0 +1,26 @@
+{
+ "read_end": "2026-03-02",
+ "max_date_read": "2026-02-13",
+ "dev_saturdays": [
+  "2018-04-28",
+  "2018-06-09",
+  "2018-12-29",
+  "2021-02-20"
+ ],
+ "dev_short": [
+  "2017-01-16",
+  "2020-05-08"
+ ],
+ "inputs_sha16": {
+  "data/events.csv": "16c5f003e7916ef0",
+  "data/calendar/expirations.csv": "7f6cab68dedd1178",
+  "data/calendar/cbr.csv": "45a3cc6bebf79822",
+  "data/calendar/fomc.csv": "ec33e29c59bcd5f3",
+  "data/calendar/cpi_us.csv": "44220cf2af495d66",
+  "data/calendar/imoex_rebal_official.csv": "ec5df5e50e38121a",
+  "data/calendar/torgovye_dni_moex.csv": "45e216d39ab8b150",
+  "T4K1H1.K1": "ad8d4916b0e84dec",
+  "T4K1H5.K1": "11e20a3167b41cc3",
+  "T4K1H22.K1": "4d4b0908630e7091"
+ }
+}

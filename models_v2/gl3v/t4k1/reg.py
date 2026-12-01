@@ -25,7 +25,7 @@ CALC = ("events", "layer", "ctl", "inp", "ladder", "calc", "dec", "io")
 EXTERNAL = ("models_v2/gl3v/t4c5/events.py", "models_v2/gl3v/t4c5/px.py", "models_v2/gl3v/t4c2/rule.py", "models_v2/gl3v/t4c2/final.py", "models_v2/gl3v/t4/c1_data.py",
             "models_v2/gl3v/t4c9/stat9.py", "models_v2/gl3v/t4c10/stat10.py", "models_v2/gl3v/common/evalq.py", "models_v2/gl3v/common/m17.py", "models_v2/gl3v/common/data.py",
             "models_v2/gl3v/stat/core.py", "scripts/div_svod.py")
-PREFIX = "T4K1"
+PREFIX = "T4K1H"   # не "T4K1": строки замены K1s (`T4K1SH*`, Ж-324/(133)) не должны попадать в N и сторож закрытого K1
 FLAGS = {"--write", "--dry-run"}
 
 

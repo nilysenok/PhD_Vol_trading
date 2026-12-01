@@ -78,7 +78,7 @@ def later_cycles(src: Src, fix: dict) -> list:
     """Циклы гибрида, новее всех, вошедших в манифесты (id канала `T4C<n>H…`): их в выпуск нет, но каталоги идут."""
     used = [int(m.group(1)) for hs in fix.values() if (m := re.match(r"T4C(\d+)H", hs["hybrid"]["id"]))]
     top = max(used) if used else 0
-    return [n for n in range(top + 1, top + 6) if (src.root / T4 / f"C{n}").is_dir()]
+    return [n for n in range(top + 1, top + 6) if next(iter((src.root / T4 / f"C{n}").glob(f"**/C{n}*_R1.csv")), None) is not None]  # цикл идёт, когда есть файл правила R1 (архитектурный разбор без R1 — не цикл)
 
 
 def print_status(src: Src, model: str, h: int):

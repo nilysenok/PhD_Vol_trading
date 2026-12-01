@@ -170,3 +170,13 @@ models_v2.gl3v.t4c12.kadr12 --check
 models_v2.gl3v.t4c12.run12 --check
 models_v2.gl3v.t4c12.rep12 --check dev
 models_v2.gl3v.t4c12.rep12 --check full
+models_v2.gl3v.t4k1s.reg --check
+models_v2.gl3v.t4k1s.rep --check
+models_v2.gl3v.t4k1s.chk --check
+models_v2.gl3v.t4cal.reg --check
+models_v2.gl3v.upr9.run --card-check
+models_v2.gl3v.upr9.run --reg-check
+models_v2.gl3v.upr9.run --dec-check
+models_v2.gl3v.upr9.run --full-check
+models_v2.gl3v.upr9.run --ref-check
+models_v2.gl3v.upr9.report --check

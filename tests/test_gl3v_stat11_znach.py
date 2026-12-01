@@ -169,12 +169,51 @@ def load_csv(rel):
     return list(csv.reader(io.StringIO((R.ROOT / rel).read_text(encoding="utf-8"))))
 
 
-def test_real_r10_rows_unchanged_in_r11():
-    """Первые 20 столбцов R10 (строки, окна full, Δ, p, p Холма 2022–2025) в `R11_ZNACH.csv` совпадают с `R10_ZNACH.csv` (одно определение)."""
-    a, b = load_csv("docs/otchety/gl3v/STAT/R10_ZNACH.csv"), load_csv(R.OUT_CSV)
-    assert a[0] == b[0][:len(a[0])] and len(b) > len(a)
+HOLM_COLS = {11, 12, 19}  # p Холма, p бутстрапа с Холмом, p Холма 2022–2025: семейство общее для всех h, меняется при любом сдвиге p другого канала (R11: h1 — HGT)
+HYB_COLS = {4, 6, 8, 9, 10, 15, 17, 18}  # канал, М17 гибрида, Δ, DM, p и их окно 2022–2025: у строки с заменённым каналом законно другие
+
+
+def hybrid_id(h: int, arch: bool) -> str:
+    p = R.ROOT / "docs/otchety/gl3v/FIX" / ("arhiv/FIX_h%d_e7419cd2.json" % h if arch else "FIX_h%d.json" % h)  # архив R10 — своего выпуска; живой — R11
+    return json.loads(p.read_text(encoding="utf-8"))["hybrid"]["id"]
+
+
+def r10_rows_problems(a: list, b: list, old: dict, new: dict) -> list:
+    """Строки R10 в таблице R11. Канал горизонта в R11 заменён (`old[h]` → `new[h]`) — у такой строки законно другие столбцы гибрида, остальные (база, окно, m, статус) — прежние;
+    у строк с прежним каналом все столбцы прежние, кроме p Холма: семейство общее, и замена канала h1 сдвигает порядок p."""
+    bad = [] if a[0] == b[0][:len(a[0])] and len(b) > len(a) else ["шапка или число строк"]
     for ra, rb in zip(a[1:], b[1:len(a)]):
-        assert ra == rb[:len(ra)], (ra[:4], rb[:4])
+        h = int(ra[1])
+        if ra[4] != old[h] or rb[4] != new[h]:
+            bad.append(f"канал строки {ra[:4]}: {ra[4]} → {rb[4]}, ожидалось {old[h]} → {new[h]}")
+            continue
+        skip = HOLM_COLS | (HYB_COLS if old[h] != new[h] else set())
+        bad += [f"{ra[:4]} столбец {j}: {ra[j]} ≠ {rb[j]}" for j in range(len(ra)) if j not in skip and ra[j] != rb[j]]
+    return bad
+
+
+def test_real_r10_rows_unchanged_in_r11():
+    """Столбцы R10 в `R11_ZNACH.csv` совпадают с `R10_ZNACH.csv` (одно определение), кроме канала h1 (в R11 заменён — id из манифестов: архив R10 и живой) и p Холма (общее семейство)."""
+    a, b = load_csv("docs/otchety/gl3v/STAT/R10_ZNACH.csv"), load_csv(R.OUT_CSV)
+    old, new = {h: hybrid_id(h, True) for h in (1, 5, 22)}, {h: hybrid_id(h, False) for h in (1, 5, 22)}
+    assert old[1] != new[1] and old[5] == new[5] and old[22] == new[22], (old, new)  # R11: заменён только канал h1
+    assert r10_rows_problems(a, b, old, new) == []
+
+
+def test_r10_rows_check_catches_mutants():
+    a, b = load_csv("docs/otchety/gl3v/STAT/R10_ZNACH.csv"), load_csv(R.OUT_CSV)
+    old, new = {h: hybrid_id(h, True) for h in (1, 5, 22)}, {h: hybrid_id(h, False) for h in (1, 5, 22)}
+    i = next(k for k, r in enumerate(b[1:len(a)], 1) if r[1] == "5")  # строка с прежним каналом: подменённый Δ
+    m = copy.deepcopy(b)
+    m[i][8] = "9,999"
+    assert r10_rows_problems(a, m, old, new)
+    j = next(k for k, r in enumerate(b[1:len(a)], 1) if r[1] == "1")  # строка с новым каналом: подменённая база
+    m = copy.deepcopy(b)
+    m[j][7] = "9,999"
+    assert r10_rows_problems(a, m, old, new)
+    m = copy.deepcopy(b)
+    m[j][4] = old[1]  # канал h1 не заменён
+    assert r10_rows_problems(a, m, old, new)
 
 
 def test_real_new_family_has_declared_eight_and_kl_from_table_a():

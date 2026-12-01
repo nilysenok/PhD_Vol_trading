@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from .render import Doc, Section
-from .src import DASH, P, OtdError, Src, fmt, md_row, need
+from .src import DASH, P, OtdError, Src, fmt, md_row, need, release
 
 OLD = "5f5e6188"  # архивный выпуск FIX до исправления подмены (архив FIX/arhiv/FIX_h{h}_5f5e6188.json)
 HS = (1, 5, 22)
@@ -49,6 +49,7 @@ def build(src: Src) -> Doc:
         v2, s5 = src.csv(V2), src.json(S5_DEC)
         s7, c10 = src.json(S7_DEC), src.json(C10_DEC)
         ntick = int(src.csv(C10_INP)[0]["n_tickers"])
+        rel = release(src)  # номер текущего выпуска — из манифеста, не литералом
         rows = []
         for h in HS:
             old, cur = src.json(F_ARCH.format(h=h)), src.json(F_FIX.format(h=h))
@@ -63,9 +64,9 @@ def build(src: Src) -> Doc:
             phases += [(v, "после исправления: прежняя простая (выпуск R7), вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя простая")]
             phases += [(v, "после исправления: прежняя рекомендованная, вытеснена", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя рекомендованная")]
             phases += [(v, "после исправления: справочно (выпуск R9)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:справочно")]
-            phases += [(v, "после исправления (текущий FIX R10)", False, F_FIX) for v in hj_cur if v["role"] == "simple"]
+            phases += [(v, f"после исправления (текущий FIX R{rel})", False, F_FIX) for v in hj_cur if v["role"] == "simple"]
             phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
-            phases += [(ex_c[0], "точная (оба выпуска)" if same else "точная (текущий FIX R10)", False, F_FIX)]
+            phases += [(ex_c[0], "точная (оба выпуска)" if same else f"точная (текущий FIX R{rel})", False, F_FIX)]
             for v, ph, old_f, f in phases:
                 rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick)))
         for h in (1, 5):
