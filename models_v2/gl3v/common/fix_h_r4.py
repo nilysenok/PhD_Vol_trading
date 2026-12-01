@@ -18,6 +18,8 @@ from . import fix_h_s4 as S4
 from . import fix_h_s8 as S8
 from . import fix_h_s9 as S9
 from . import fix_h_s12 as S12
+from . import fix_h_s13 as S13
+from . import fix_h_s14 as S14
 from . import fix_h_src as S
 
 SPEC = "FIX/FIX_R4_SPEC.csv"
@@ -42,7 +44,11 @@ def accepted_42(docs: Path, h: int, sid: str, kl: str) -> bool:
         return S9.accepted(docs, h, sid)
     if sid.startswith("UPR8."):  # R12: упрощения UPR8 (решения клеток `UPR8/decisions_*.json`)
         return S12.accepted(docs, h, sid)
-    ni = docs / "STAT/NI_FIX.csv"
+    if sid.startswith("UPR10."):  # R13: упрощение UPR10 (решение клетки `UPR10/decisions_LG22.json`)
+        return S13.accepted(docs, h, sid)
+    if sid.startswith("UPR11."):  # R13: упрощение HAR-J h1 и h5 (решения клеток `UPR11/decisions_*.json`)
+        return S14.accepted(docs, h, sid)
+    ni =docs / "STAT/NI_FIX.csv"
     if ni.exists() and any(r["h"] == str(h) and r["simple_id"] == sid and r["simple_kl"] == kl and r["accepted"] == "да" for r in _read(ni)):
         return True
     if sid.startswith("T1S.") and (docs / "T1/S/decision.json").exists():
@@ -73,8 +79,8 @@ def _us_l4(h: int):
     return {w: sel.m17_pair("L4", "KL1", w) for w in ("dev", "full")}, U.paths("L4"), 23, "пересчёт из рядов Us.L4.h5.s42-44 (КЛ1 по закрытым парам, kal.calc)"
 
 
-NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW | S8.NEW | S9.NEW | S12.NEW  # S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6), S8.NEW — упрощения R8, S9.NEW — версии R9 (HAR-J C10 и S7, XGBoost S5, LightGBM S4), S12.NEW — упрощения UPR8 (R12); результат 5 элементов: ..., n, src, extra
-RELEASE = 12  # номер выпуска FIX (R12 — простые / рекомендованные версии самостоятельных моделей из UPR8 и простая версия гибрида `hybrid.simple` у всех h по правилу (134) из абляции T4/ABL, точные и канал гибрида как в R11; R11 — канал гибрида h1 = HGT цикла 12, простые версии гибрида h5 = F5s и h22 = HS22ss в блоке `hybrid.simple`, остальное как в R10, (131); R10 — канал гибрида h1 = HG цикла 10, самостоятельные версии как в R9, (125); R9 — HAR-J J1b h22 и E2P6 h5, XGBoost S5, LightGBM S4, канал гибрида C9 на h5 и h22; R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
+NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW | S8.NEW | S9.NEW | S12.NEW | S13.NEW | S14.NEW  # S14.NEW — UPR11 (R13, HAR-J h1 и h5); S13.NEW — UPR10 (R13); S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6), S8.NEW — упрощения R8, S9.NEW — версии R9 (HAR-J C10 и S7, XGBoost S5, LightGBM S4), S12.NEW — упрощения UPR8 (R12); результат 5 элементов: ..., n, src, extra
+RELEASE = 13  # номер выпуска FIX (R13 — простая / рекомендованная LightGBM h22 `UPR10.LG22.T400` по (136), роли и версии остальных как в R12, `t2019` в цепочке выпуска; R12 — простые / рекомендованные версии самостоятельных моделей из UPR8 и простая версия гибрида `hybrid.simple` у всех h по правилу (134) из абляции T4/ABL, точные и канал гибрида как в R11; R11 — канал гибрида h1 = HGT цикла 12, простые версии гибрида h5 = F5s и h22 = HS22ss в блоке `hybrid.simple`, остальное как в R10, (131); R10 — канал гибрида h1 = HG цикла 10, самостоятельные версии как в R9, (125); R9 — HAR-J J1b h22 и E2P6 h5, XGBoost S5, LightGBM S4, канал гибрида C9 на h5 и h22; R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
 
 
 def build_new(team: str, h: int, r: dict) -> dict | None:
@@ -90,7 +96,7 @@ def build_new(team: str, h: int, r: dict) -> dict | None:
     return {"team": team, "model": r["model"], "h": h, "role": r["role"], "series_id": r["series_id"], "n_inputs": float(n), "kl": r["kl"],
             "m17_full_raw": nm["m17_full_raw"], "m17_full_cal": nm["m17_full"], "m17_dev": nm["m17_dev"], "d1_dev": nm["d1_dev"], "d1_full": nm["d1_full"],
             "recommended": False, "numbers": nm, "numbers_source": src, "series": {frz.rel(p): frz.sha_of(p) for p in files if Path(p).exists()},
-            "verify": S2.verify(r["series_id"]) if r["series_id"] in S2.VERIFIED else S4.verify(r["series_id"]) if r["series_id"].startswith("T1S4.") else S8.verify(r["series_id"]) if r["series_id"] in S8.IDS else S9.verify(r["series_id"]) if r["series_id"] in S9.IDS else S12.verify(r["series_id"]) if r["series_id"] in S12.IDS else {"raw": PENDING, "kl": PENDING, "required": PENDING},
+            "verify": S2.verify(r["series_id"]) if r["series_id"] in S2.VERIFIED else S4.verify(r["series_id"]) if r["series_id"].startswith("T1S4.") else S8.verify(r["series_id"]) if r["series_id"] in S8.IDS else S9.verify(r["series_id"]) if r["series_id"] in S9.IDS else S12.verify(r["series_id"]) if r["series_id"] in S12.IDS else S13.verify(r["series_id"]) if r["series_id"] in S13.IDS else S14.verify(r["series_id"]) if r["series_id"] in S14.IDS else {"raw": PENDING, "kl": PENDING, "required": PENDING},
             "problems": pr} | ex
 
 
@@ -136,7 +142,7 @@ def _validate(team: str, h: int, vs: list, docs: Path) -> list:
         if v["recommended"]:
             bl += [f"{team}: рекомендованная {v['series_id']} + {v['kl']}: {x}" for x in v["problems"]]
             st = ((v.get("verify") or {}).get("required") or {}).get("status")
-            if v["series_id"] in S9.IDS + S12.IDS and st not in ("воспроизведено", "с замечаниями"):  # R9 (Р7-R9): без вердикта проверки в реестре версия не включается
+            if v["series_id"] in S9.IDS + S12.IDS + S13.IDS + S14.IDS and st not in ("воспроизведено", "с замечаниями"):  # R9 (Р7-R9): без вердикта проверки в реестре версия не включается
                 bl.append(f"{team}: рекомендованная {v['series_id']} + {v['kl']} h{h}: нет вердикта «воспроизведено» / «с замечаниями» в реестре ({st})")
     return bl
 
@@ -144,7 +150,7 @@ def _validate(team: str, h: int, vs: list, docs: Path) -> list:
 def apply(h: int, pl: dict, docs: Path | None = None) -> dict:
     docs = Path(docs) if docs else S.DOCS
     p = docs / SPEC
-    rows = [r for r in S12.overlay(_read(p), docs) if int(r["h"]) == h] if p.exists() else []  # R12: наложение FIX_R12_SPEC.csv (роли упрощений UPR8, (134))
+    rows = [r for r in S13.overlay(S12.overlay(_read(p), docs), docs) if int(r["h"]) == h] if p.exists() else []  # R12: наложение FIX_R12_SPEC.csv (роли упрощений UPR8, (134)); R13: FIX_R13_SPEC.csv (UPR10, (136))
     for team, tp in pl["teams"].items():
         mine = [r for r in rows if r["team"] == team]
         if not mine:

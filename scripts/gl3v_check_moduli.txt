@@ -48,6 +48,7 @@ models_v2.gl3v.cov.build --check
 models_v2.gl3v.svod.build --check
 models_v2.gl3v.t2tab.build --check
 models_v2.gl3v.fig4.build --check
+models_v2.gl3v.t2019 --check
 models_v2.gl3v.tab3 --check
 # добавлено 30.11 по аналитику Н1 круга 1 (все rc 0)
 models_v2.gl3v.t2s2.report --check full

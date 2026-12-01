@@ -64,12 +64,22 @@ HYB_ID, RES_ID = "T2019.HYB.d1", "T2019.HYB.res"
 RES_SRC = {5: ("T2019.HARC.both", "HAR-C"), 22: ("T2019.LGB.both", "LightGBM")}  # резерв по (63); совпадает с `t4c4.t2019h.RESERVE` (тест)
 
 
-def hyb_units() -> list:
+def res_src(fix_dir: Path = FIX_DIR) -> dict:
+    """Резерв по (63): модель — `RES_SRC` (h5 — HAR-C, h22 — LightGBM), id единицы — точная версия модели в манифесте выпуска (тег `both` или `exact`).
+    R13: у LightGBM h22 рекомендованной стала простая версия, id точной сменился `T2019.LGB.both` → `T2019.LGB.exact`; константа `RES_SRC` — выпуск R12. Нет единственной точной — id из `RES_SRC`."""
+    out = {}
+    for h, (i, m) in RES_SRC.items():
+        c = [v["id"] for v in fix_versions(h, fix_dir) if v["model"] == m and v["tag"] in ("both", "exact")]
+        out[h] = (c[0] if len(c) == 1 else i, m)
+    return out
+
+
+def hyb_units(fix_dir: Path = FIX_DIR) -> list:
     """Гибрид: h1 — D1 над B0 = L (`src` hyb, считается); h5, h22 — резерв (`src` res, копия ряда `res_id`, не считается и не регистрируется)."""
     base = {"model": "Гибрид", "n_inputs": None, "m17_full": None, "series": []}
     out = [{**base, "id": HYB_ID, "tag": "hyb", "h": 1, "src": "hyb", "kl": "D1 над L", "series_id": "D1(T3c5.F2f)"}]
     return out + [{**base, "id": RES_ID, "tag": "res", "h": h, "src": "res", "kl": "резерв", "series_id": f"резерв = {m}", "res_id": i, "res_name": m}
-                  for h, (i, m) in RES_SRC.items()]
+                  for h, (i, m) in res_src(fix_dir).items()]
 
 
 def all_units(fix_dir: Path = FIX_DIR) -> list:
@@ -78,7 +88,7 @@ def all_units(fix_dir: Path = FIX_DIR) -> list:
     for name, code, key in M7_ROWS:
         units += [{"id": f"T2019.{code}", "model": name, "tag": "m7", "h": h, "src": "m7", "key": key, "kl": "KL0",
                    "series_id": f"M7-{code}", "series": [], "n_inputs": None, "m17_full": None} for h in HS]
-    return units + hyb_units()
+    return units + hyb_units(fix_dir)
 
 
 def ref_units(fix_dir: Path = FIX_DIR) -> list:
@@ -108,7 +118,25 @@ def units_all(fix_dir: Path = FIX_DIR) -> list:
 def snapshot(units: list, fix_dir: Path = FIX_DIR) -> dict:
     """Снимок входов `--write`: sha манифестов FIX, список единиц, sha списка (защита от ручной правки)."""
     man = {str(h): _sha(Path(fix_dir, f"FIX_h{h}.json").read_bytes()) for h in HS}
-    return {"manifests_sha256": man, "units": units, "units_sha256": _sha(json.dumps(units, sort_keys=True).encode())}
+    rel = {str(h): fix_manifest(h, fix_dir).get("release") for h in HS}  # R13: номер выпуска FIX, из которого собран снимок (свежесть, `stale`)
+    return {"manifests_sha256": man, "releases": rel, "units": units, "units_sha256": _sha(json.dumps(units, sort_keys=True).encode())}
+
+
+def stale(doc: Path, fix_dir: Path = FIX_DIR) -> list:
+    """Свежесть снимка (класс № 178 наоборот: живой выход по устаревшему снимку остаётся зелёным): замечания, если манифесты FIX
+    другого выпуска или переизданы после `--write` (sha манифестов снимка ≠ живых). Нет снимка — пусто (об этом говорит `load_snapshot`)."""
+    p = Path(doc) / SNAP_NAME
+    if not p.exists():
+        return []
+    s = json.loads(p.read_text(encoding="utf-8"))
+    out = []
+    for h in HS:
+        live_rel, snap_rel = fix_manifest(h, fix_dir).get("release"), (s.get("releases") or {}).get(str(h))
+        live_sha, snap_sha = _sha(Path(fix_dir, f"FIX_h{h}.json").read_bytes()), (s.get("manifests_sha256") or {}).get(str(h))
+        if snap_sha != live_sha or snap_rel != live_rel:
+            out.append(f"{SNAP_NAME}: снимок не того выпуска FIX (h{h}: выпуск снимка {snap_rel if snap_rel is not None else 'не записан'}, живой {live_rel}"
+                       f"{'; манифест переиздан' if snap_rel == live_rel else ''}): сначала t2019 --write")
+    return out
 
 
 def save_snapshot(doc: Path, units: list, fix_dir: Path = FIX_DIR) -> None:

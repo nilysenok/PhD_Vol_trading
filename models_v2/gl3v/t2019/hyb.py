@@ -25,7 +25,7 @@ def hyb_row(u: dict, units: list, frames: dict) -> tuple:
 def res_row(u: dict, rows: dict, frames: dict) -> tuple:
     """(строка, кадры) резерва: те же кадры и числа, что у модели-источника (побитно); id, подпись и тег — гибрида."""
     from ..t4c4 import t2019h
-    if t2019h.RESERVE[u["h"]] != spec.RES_SRC[u["h"]] or (u["res_id"], u["res_name"]) != spec.RES_SRC[u["h"]]:
+    if t2019h.RESERVE[u["h"]][1] != spec.RES_SRC[u["h"]][1] or (u["res_id"], u["res_name"]) != spec.res_src()[u["h"]]:  # R13: модель резерва — по (63), id точной версии — по манифесту выпуска (`spec.res_src`)
         raise ValueError(f"резерв h={u['h']}: единица не совпала с (63)")
     key = (u["res_id"], u["h"])
     if key not in rows:

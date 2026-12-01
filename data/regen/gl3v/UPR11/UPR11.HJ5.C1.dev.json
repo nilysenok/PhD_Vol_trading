@@ -1,0 +1,22 @@
+{
+ "cfg": {
+  "h": 5,
+  "het": "pool",
+  "jt": "lnJ",
+  "jump": true,
+  "k": 9,
+  "ng": 0,
+  "rv": "sum",
+  "sig": false
+ },
+ "code_sha": "a9d16fa3a5927bc5659b345328ea39e3e001bc1eb9e5ffe79c7bc3e52a0c7f27",
+ "files_by_window": {
+  "dev": "UPR11.HJ5.C1.dev.parquet",
+  "full": "UPR11.HJ5.C1.full.parquet"
+ },
+ "id": "UPR11.HJ5.C1",
+ "kl": "KL0",
+ "n_rows": 21386,
+ "note": "окно dev — t⁺ ≤ 31.12.2021 (2017–2021), full — 2017–2025; КЛ выбрана на dev",
+ "stage": "dev"
+}

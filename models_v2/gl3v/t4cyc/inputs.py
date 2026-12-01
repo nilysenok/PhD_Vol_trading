@@ -37,14 +37,40 @@ CYCLE_SRC = {0: ["T4/C0/C0_DEV.md"], 1: ["T4/C1/C1_R1.csv", "T4/C1/C1_DEV.md"], 
 LGB_SRC = {14: ["T3/C14/C14_DEV.md", "T3/C14/C14_DECISIONS.json"], 15: ["T3/C15/C15_DEV.md"]}
 
 
+# Класс № 178: три входа законно меняются после записи CYC. Живой файл сверять целиком нельзя.
+# Дописываемые реестры — хэш своего префикса: (число строк при сборке, sha256[:16] этих строк). У VERIFY_STATUS_ITOG.csv
+# последняя строка при сборке (162-я) позже переписана с кавычками, поэтому префикс — 161 строка.
+PREFIX = {"REESTR.csv": (6084, "8279285139cf7d85"), "VERIFY_STATUS_ITOG.csv": (161, "17923586e481db84")}
+# Перезаписываемый отчёт — архивная копия входа, сохранённая `report --write` (sha копии = SHA из задания).
+ARCHIVE_DIR = P + "T4/CYC/arhiv/"
+ARCHIVED = ["OTCHET_R12.md"]
+
+
+def archive_path(rel: str) -> str:
+    return ARCHIVE_DIR + rel
+
+
+def check_one(src: Src, rel: str, want: str) -> str | None:
+    """Проблема входа `rel` или None. Дописываемый — по префиксу, перезаписываемый — по архивной копии, прочие — целиком."""
+    if rel in PREFIX:
+        n, pre = PREFIX[rel]
+        if not src.exists(P + rel):
+            return f"нет файла {rel}"
+        got = src.prefix_sha16(P + rel, n)
+        return None if got == pre else f"sha первых {n} строк {rel}: {got} ≠ {pre}"
+    if rel in ARCHIVED:
+        a = archive_path(rel)
+        if not src.exists(a):
+            return f"нет архивной копии {a} (нужен report --write)"
+        return None if src.sha16(a) == want else f"sha архива {rel}: {src.sha16(a)} ≠ {want}"
+    if not src.exists(P + rel):
+        return f"нет файла {rel}"
+    return None if src.sha16(P + rel) == want else f"sha {rel}: {src.sha16(P + rel)} ≠ {want}"
+
+
 def check(src: Src) -> tuple:
     """(проблемы, строка вывода). Все входы есть, sha совпали; у каждого цикла найден источник."""
-    bad = []
-    for rel, want in SHA.items():
-        if not src.exists(P + rel):
-            bad.append(f"нет файла {rel}")
-        elif src.sha16(P + rel) != want:
-            bad.append(f"sha {rel}: {src.sha16(P + rel)} ≠ {want}")
+    bad = [b for b in (check_one(src, rel, want) for rel, want in SHA.items()) if b]
     for rel in EXTRA:
         if not src.exists(P + rel):
             bad.append(f"нет файла {rel}")

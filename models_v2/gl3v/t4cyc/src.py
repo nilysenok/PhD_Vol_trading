@@ -76,6 +76,14 @@ class Src:
         return hashlib.sha256(self._raw(rel)).hexdigest()[:16]
 
 
+    def prefix_sha16(self, rel: str, n: int):
+        """sha256[:16] первых `n` строк файла (с их переводами строки); None, если в файле меньше `n` строк."""
+        parts = self._raw(rel).split(b"\n")
+        if len(parts) - 1 < n:
+            return None
+        return hashlib.sha256(b"\n".join(parts[:n]) + b"\n").hexdigest()[:16]
+
+
 def md_rows(text: str, header_start: str) -> list:
     """Строки markdown-таблицы под заголовком раздела `header_start` (до следующего «##»): список ячеек без пустых краёв."""
     out, on = [], False

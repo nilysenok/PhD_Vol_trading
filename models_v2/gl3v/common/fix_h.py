@@ -6,6 +6,7 @@
 Числа без строки в KAL (КЛ0) — из FIX_READY, источник в манифесте (`numbers_source`), сверка с пересчётом из рядов (`fix_h_num`).
 Отказ: нет таблицы или рекомендованной версии у команды; у рекомендованной нет рядов, чисел или проверки «воспроизведено» / «с замечаниями».
 `--check` ничего не пишет; красный — расхождение sha рядов или чисел, правка кода и проверок — предупреждение. Переиздание Р4-FIX — `fix_h_r4`.
+Выпуск R13 (Р12-R13, (136), Ж-326): простая LightGBM h22 — `UPR10.LG22.T400` (`fix_h_s13`); у точных версий XGBoost и LightGBM — блок `hp` из файлов-источников (`fix_h_hp`); тест 2019 — в цепочке выпуска.
 Выпуск R12 (Р9-R12, (134)): простые версии самостоятельных моделей — упрощения UPR8 (`fix_h_s12`), простая версия гибрида — по правилу выбора из абляции T4/ABL (`fix_h_abl`, блок `hybrid.simple` у всех h)."""
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from pathlib import Path
 from ..m7z import frz
 from . import fix_h_num as N
 from . import fix_h_r4 as R4
+from . import fix_h_hp as HP
 from . import fix_h_hyb as HB
 from . import fix_h_src as S
 from . import fix_h_ver as V
@@ -107,6 +109,7 @@ def plan(h: int, kal: dict | None = None, rows: list | None = None) -> dict:
     kal = S.read_kal() if kal is None else kal
     rows = V.read_rows() if rows is None else rows
     pl = R4.apply(h, {"h": h, "teams": {t: team_plan(t, h, kal, rows) for t in S.TEAMS}})  # переиздание Р4-FIX: роли и новые версии из FIX_R4_SPEC.csv
+    HP.attach(pl)  # R13 (Ж-326): гиперпараметры точных версий XGBoost и LightGBM — из файлов-источников, не литералами
     pl["hybrid"] = HB.block(h)  # Р7-FIX8: канал гибрида C8 (HH½ h1, P5½ h5, M22 h22), (114), (118); выпуск R7 (h5 = C7 ANC) заменён
     return pl
 
@@ -129,6 +132,8 @@ def print_plan(pl: dict) -> None:
                 print("     не хватает:", x)
         for b in tp["blockers"] if not tp["versions"] else []:
             print("  НЕТ:", b)
+    for ln in HP.lines(pl):
+        print(ln)
     if pl.get("hybrid"):
         hb = pl["hybrid"]
         print(f"-- канал гибрида {hb['id']} ({hb.get('stage', '—')}, {hb.get('kl', '—')}); М17 full {(hb.get('numbers') or {}).get('m17_full')}; рядов {len(hb.get('series', {}))}; проверка: {(hb.get('verify') or {}).get('status', 'нет')}")
@@ -203,7 +208,7 @@ def check(h: int, out: Path = OUT) -> int:
         if ch:
             warn.append(f"код {g} изменён после заморозки: {', '.join(ch[:5])}" + (" …" if len(ch) > 5 else ""))
     hr, hw = HB.check(fz, h)  # Р7-FIX8: блок `hybrid` (все h) — sha рядов и числа красные, код — предупреждение
-    return frz.report(red + hr, warn + hw, f"заморозка h = {h}: ряды и числа совпали")
+    return frz.report(red + hr + HP.check(fz), warn + hw, f"заморозка h = {h}: ряды и числа совпали")
 
 
 def check_cli(h: int, out: Path = OUT) -> int:

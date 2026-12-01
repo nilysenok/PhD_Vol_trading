@@ -96,15 +96,19 @@ NEW = {("UPR8.HJ22.N1", 22): _hj22, ("UPR8.XG1.I120", 1): _stage("UPR8.XG1.I120"
 
 def merge(docs: Path | None = None) -> int:
     """`--merge`: наложение `FIX_R12_SPEC.csv` записывается в `FIX_R4_SPEC.csv`, файл наложения удаляется (поведение плана не меняется: те же строки). Делает дирижёр после архива спецификации R11; наложения нет — отказ."""
-    docs = Path(docs) if docs else S.DOCS
-    p, o = docs / "FIX/FIX_R4_SPEC.csv", docs / SPEC12
+    return merge_overlay(Path(docs) if docs else S.DOCS, SPEC12, overlay)
+
+
+def merge_overlay(docs: Path, name: str, fn) -> int:
+    """Общее слияние наложения `name` в `FIX_R4_SPEC.csv` функцией наложения `fn(rows, docs)` (R12, R13)."""
+    p, o = docs / "FIX/FIX_R4_SPEC.csv", docs / name
     if not o.exists() or not p.exists():
         print(f"ОТКАЗ: нет {o.name if not o.exists() else p.name}, слияние не выполнено")
         return 2
     with open(p, encoding="utf-8", newline="") as f:
         rd = csv.DictReader(f)
         head, rows = rd.fieldnames, list(rd)
-    rows = overlay(rows, docs)
+    rows = fn(rows, docs)
     tmp = p.with_suffix(".csv.tmp")
     with open(tmp, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, head, lineterminator="\n")
@@ -118,7 +122,11 @@ def merge(docs: Path | None = None) -> int:
 
 def overlay(rows: list, docs: Path) -> list:
     """Наложение `FIX_R12_SPEC.csv` на строки спецификации: `patch` меняет роль и рекомендацию найденной строки (id, КЛ, h, команда) и дописывает решение, `new` добавляет версию; нет файла — без изменений."""
-    p = Path(docs) / SPEC12
+    return apply_overlay(rows, Path(docs) / SPEC12, "R12 (134)")
+
+
+def apply_overlay(rows: list, p: Path, tag: str) -> list:
+    """Общее наложение файла `p`: `patch` — роль, рекомендация и дописанное решение с пометкой `tag`; `new` — новая строка; нет файла — без изменений."""
     if not p.exists():
         return rows
     with open(p, encoding="utf-8", newline="") as f:
@@ -129,10 +137,10 @@ def overlay(rows: list, docs: Path) -> list:
         hit = [r for r in out if key(r) == key(a)]
         if a["source"] == "patch":
             if not hit:
-                raise ValueError(f"FIX_R12_SPEC: нет строки для patch {key(a)}")
-            hit[0] |= {"role": a["role"], "rec": a["rec"], "decision": hit[0]["decision"] + " · R12 (134): " + a["decision"]}
+                raise ValueError(f"{p.name}: нет строки для patch {key(a)}")
+            hit[0] |= {"role": a["role"], "rec": a["rec"], "decision": hit[0]["decision"] + f" · {tag}: " + a["decision"]}
         elif hit:
-            raise ValueError(f"FIX_R12_SPEC: строка new уже есть в спецификации {key(a)}")
+            raise ValueError(f"{p.name}: строка new уже есть в спецификации {key(a)}")
         else:
             out.append(dict(a))
     return out

@@ -106,13 +106,16 @@ def write(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = ree
 
 
 def check(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> list:
-    """Замечания (пусто — всё сходится). Ничего не пишет. Единицы — из снимка `--write`; живой FIX (`fix_dir`) не читается."""
+    """Замечания (пусто — всё сходится). Ничего не пишет. Единицы — из снимка `--write`; манифесты FIX (`fix_dir`) читаются только ради свежести снимка (`spec.stale`, R13): снимок другого выпуска — красный."""
     try:
         units = spec.load_snapshot(doc)
     except ValueError as e:
         return [str(e)]
     if units is None:
         return [f"{spec.SNAP_NAME}: нет снимка единиц (сначала --write)"]
+    old = spec.stale(doc, fix_dir)  # R13: снимок не того выпуска FIX — красный, а не зелёный по устаревшему входу
+    if old:
+        return old
     csv_text, md_text, frames = outputs(path, fix_dir, doc, units)
     bad = [f"{n}: файл не совпал с пересборкой" for n, t in (("T2019.csv", csv_text), ("T2019.md", md_text))
            if not (Path(doc) / n).exists() or (Path(doc) / n).read_text(encoding="utf-8") != t]

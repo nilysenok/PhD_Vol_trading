@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import sys
 
-from . import build, doc
+from . import build, doc, inputs
 from .build import COLS_ABL, COLS_LGB, COLS_REASONS, COLS_TABLE, FILES, OUT, to_csv
 from .lgb import MARK
-from .src import CycError, Src
+from .src import CycError, P, Src
 
 
 def render_all(src: Src, d: dict | None = None) -> dict:
@@ -15,10 +15,23 @@ def render_all(src: Src, d: dict | None = None) -> dict:
             FILES["abl"]: to_csv(COLS_ABL, d["abl"]), FILES["lgb"]: to_csv(COLS_LGB, d["c14"] + d["c15"]), FILES["doc"]: doc.render(d)}
 
 
+def archive_inputs(src: Src) -> None:
+    """Архивная копия перезаписываемых входов (класс № 178). Существующая копия не меняется; нет копии — берётся живой файл, если его sha из задания."""
+    for rel in inputs.ARCHIVED:
+        a = src.root / inputs.archive_path(rel)
+        if a.is_file():
+            continue
+        if src.sha16(P + rel) != inputs.SHA[rel]:
+            raise CycError(f"{rel} изменён после записи CYC и архивной копии нет: восстановить из коммита выпуска")
+        a.parent.mkdir(parents=True, exist_ok=True)
+        a.write_bytes(src.text(P + rel).encode("utf-8"))
+
+
 def write(src: Src) -> int:
     files = render_all(src)
     out = src.root / OUT
     out.mkdir(parents=True, exist_ok=True)
+    archive_inputs(src)
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8")
     print(f"записано файлов: {len(files)} в {OUT}")
