@@ -16,7 +16,7 @@ from .render import Doc, Section
 from .src import DASH, P, ROOT, OtdError, Src, fmt, md_row, num
 
 GEN_NEW = "python3 -W ignore -m models_v2.gl3v.otd.otchet --write | --check | --check-known"
-MODS = ("otchet", "itog", "status", "sloz", "znach", "r11", "r11res", "r11chk", "r11k1", "r12res")  # модули, в тексте которых не должно быть вписанных чисел отчёта
+MODS = ("otchet", "itog", "status", "sloz", "znach", "r11", "r11res", "r11chk", "r11k1", "r12res", "r13k1")  # модули, в тексте которых не должно быть вписанных чисел отчёта
 CYC_FULL = {8: P + "T4/C8/C8_FULL_STATS.csv", 9: P + "T4/C9/C9_FULL_STATS.csv", 10: P + "T4/C10/C10_FULL_STATS.csv"}
 
 
@@ -259,6 +259,10 @@ def cmd_known(root: Path = ROOT) -> int:
         if len(r11chk.mutants_k1(t)) != 4:
             print("ОТКАЗ: мутантов раздела K1s меньше четырёх (нет строки для подмены)")
             return 1
+    bad_line = r11chk.known_line(t, itog.check_text) if "## (и1в) " in t else None
+    if bad_line:
+        print(f"ОТКАЗ: {bad_line}")
+        return 1
     rm = itog.release_mutant(t)
     if rm == t or not itog.check_text(rm):
         print("ОТКАЗ: литерал номера выпуска «текущий FIX R<n>» не сверяется с заголовком")

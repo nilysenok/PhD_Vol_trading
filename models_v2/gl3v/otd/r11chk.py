@@ -17,7 +17,7 @@ RULES = (("(г)", "Статус", ("p Холма",), ALPHA), ("(г)", "Стат�
          ("(з)", "Статус full после", ("p Холма full после",), ALPHA), ("(и1б)", "Статус full", ("p Холма full",), ALPHA),
          ("(и1б)", "Статус 2022–2025", ("p Холма 2022–2025",), ALPHA), ("(и2)", "Исход предрегистрации", ("p Холма (m = 2)",), ALPHA_K3))
 FREE_SKIP = ("План следующего цикла", "Задачи агентов")  # слова дирижёра вставляются как есть: в них проверка 2020 не применяется
-RESEARCH_IN_GOALS = r"T4K1|S-K1|T4K3|K3_|T4C13|T3c15|MON|HS22′"
+RESEARCH_IN_GOALS = r"T4K1|S-K1|K1s|T4K3|K3_|T4C13|T3c15|MON|HS22′"
 
 
 def sections(text: str) -> list:
@@ -82,6 +82,82 @@ def mutants_k1(t: str) -> list:
     return out
 
 
+GOAL_NO = "нет"          # столбец «В таблице целей «Итог»» разделов (и1в): с сигналом — всегда «нет…»
+GOAL_OK = r"(?<!не )достигнута"
+
+
+def mutants_line(t: str) -> list:
+    """Подложенные ошибки второй линии сигнала (Ж-332, Л1): гибрид с сигналом в таблице целей «Итог»; цель засчитана в (и1в); одна версия плацебо в (и1в3). `check` обязан ловить каждую."""
+    lines = t.split("\n")
+    out = []
+
+    def mut(pred, fn, what):
+        k = next((n for n, ln in enumerate(lines) if pred(ln)), None)
+        if k is not None:
+            m = list(lines)
+            m[k] = fn(m[k])
+            out.append((what, "\n".join(m)))
+    sec = sections(t)
+    sig = next((r[5] for title, ls in sec if title.startswith("(и1в) ") for r in (table(ls) or ([], []))[1] if r[0].startswith("Гибрид")), None)
+    if sig is not None:
+        mut(lambda ln: ln.startswith("| Гибрид | 1 |"), lambda ln: re.sub(r"\| \d,\d{4} \|", f"| {sig} |", ln, count=1), "число гибрида с сигналом в таблице целей «Итог»")
+    mut(lambda ln: ln.startswith("| Гибрид h1 + K1s |"), lambda ln: ln.replace(NOT_REACHED_TXT, "достигнута", 1), "цель засчитана гибриду с сигналом (и1в)")
+    mut(lambda ln: ln.startswith("| Гибрид h1 + K1s |"), lambda ln: ln.replace("| нет — с сигналом, в основной выпуск не включён |", "| да |", 1), "гибрид с сигналом включён в таблицу целей (и1в)")
+    k = next((n for n, ln in enumerate(lines) if ln.startswith("| 1 | основной | dev |") and "| 10000 |" in ln), None)
+    if k is not None:
+        out.append(("одна версия плацебо, нет R = 10000 (и1в3)", "\n".join(ln for n, ln in enumerate(lines) if not (ln.startswith("| ") and "| 10000 |" in ln and re.match(r"^\| \d+ \| (основной|справочно) \|", ln)))))
+    return out
+
+
+NOT_REACHED_TXT = "— не достигнута"
+
+
+def known_line(t: str, check_text) -> str | None:
+    """Известный ответ для `--check-known`: все четыре мутанта второй линии ловятся полной проверкой `check_text`; иначе — текст отказа."""
+    line = mutants_line(t)
+    if len(line) != 4:
+        return "мутантов второй линии сигнала (и1в) меньше четырёх (нет строки для подмены)"
+    bad = next((what for what, mut in line if mut == t or not check_text(mut)), None)
+    return None if bad is None else f"мутант второй линии сигнала не ловится: {bad}"
+
+
+def check_line(secs: list) -> list:
+    """Вторая линия сигнала (и1в…): с сигналом в «Итог» не входит и цель не засчитана; плацебо — обе версии (R = 200 и R = 10000) для каждой строки (h, окно); число гибрида с сигналом не стоит в «Итог»."""
+    bad = []
+    sig = None
+    for title, lines in secs:
+        tb = table(lines)
+        if tb is None:
+            continue
+        head, rows = tb
+        if title.startswith("(и1в) ") and "Цель Ж-312" in head:
+            ig, ic, im = head.index("В таблице целей «Итог»"), head.index("Цель Ж-312"), head.index("М17 full, с K1s")
+            for r in rows:
+                if not r[ig].startswith(GOAL_NO):
+                    bad.append(f"(и1в): {r[0]} с сигналом показан в таблице целей «Итог»: {r[ig][:40]}")
+                if re.search(GOAL_OK, r[ic]) or r[ic].startswith("да"):
+                    bad.append(f"(и1в): цель засчитана строке с сигналом: {r[0]}: {r[ic][:50]}")
+                if r[0].startswith("Гибрид"):
+                    sig = r[im]
+        if title.startswith("(и1в3) ") and "R перестановок" in head:
+            ir, ih, iw = head.index("R перестановок"), head.index("h"), head.index("Окно")
+            got: dict = {}
+            for r in rows:
+                got.setdefault((r[ih], r[iw]), set()).add(r[ir])
+            for k, v in got.items():
+                if v != {"200", "10000"}:
+                    bad.append(f"(и1в3): h{k[0]} {k[1]}: версии плацебо {sorted(v)} вместо R = 200 и R = 10000")
+            if not got:
+                bad.append("(и1в3): нет строк плацебо")
+    if sig is not None:
+        for title, lines in secs:
+            if title.startswith("Итог:"):
+                tb = table(lines)
+                if tb and any(r[3] == sig for r in tb[1]):
+                    bad.append("Итог: в таблице целей стоит число гибрида с сигналом")
+    return bad
+
+
 def check_k1(secs: list) -> list:
     """(и1): основная строка — K1s, прежний K1 только с пометкой «до исправления PIT»; (и1б): основное семейство — «гибрид + K1s против самостоятельной + K1s», смешанное — «не цитировать»."""
     bad = []
@@ -116,6 +192,7 @@ def check(text: str) -> list:
     bad = []
     secs = sections(text)
     bad += check_k1(secs)
+    bad += check_line(secs)
     for sec, st_col, pcols, thr in RULES:
         for title, lines in secs:
             if not title.startswith(sec + " "):

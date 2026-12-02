@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from .r11 import col, md_rows, reg_rows, ru, status_line, study_status
+from . import r13k1
 from .r11chk import OUT
 from .r11k1 import k1
 from .render import Section
@@ -61,4 +62,5 @@ def c15(src: Src, rel: int, rows: list) -> Section:
 
 def research(src: Src, rel: int) -> list:
     rows = reg_rows(src)
-    return [*k1(src, rel, rows), k3(src, rel, rows), c13(src, rel, rows), c15(src, rel, rows)]
+    line2 = r13k1.sections(src, rel) if rel >= 13 else []   # вторая линия сигнала (Ж-332): с R13; закрытые R11 и R12 текст не меняют
+    return [*k1(src, rel, rows), *line2, k3(src, rel, rows), c13(src, rel, rows), c15(src, rel, rows)]
