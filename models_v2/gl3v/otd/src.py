@@ -70,6 +70,10 @@ class Src:
             a = f"{P}OTD/arhiv/R{self.closed}/{rel[len(P):]}"
             if (self.root / a).is_file():
                 return a
+        elif rel.startswith("docs/zadaniya/"):  # постановка владельца вне `docs/otchety/gl3v/`: копия в архиве выпуска (`OTD/arhiv/R<n>/ZADANIYA/`)
+            a = f"{P}OTD/arhiv/R{self.closed}/ZADANIYA/{rel[len('docs/zadaniya/'):]}"
+            if (self.root / a).is_file():
+                return a
         return rel
 
     def text(self, rel: str) -> str:

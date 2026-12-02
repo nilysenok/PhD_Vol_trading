@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import re
 
 from .r11 import REG
@@ -24,6 +25,9 @@ MODELS = ("HAR-J", "XGBoost", "LightGBM")
 def prev_manifest(src: Src, h: int, rel: int) -> dict:
     """Манифест FIX предыдущего выпуска (релиз − 1) из архива `FIX/arhiv/`; нет — отказ."""
     for p in sorted((src.root / P / "FIX/arhiv").glob(f"FIX_h{h}_*.json")):
+        newer = json.loads(p.read_text(encoding="utf-8")).get("release")
+        if isinstance(newer, int) and newer > rel - 1:  # архив более нового выпуска не нужен и входом отчёта не становится (закрытые R12 и ниже не краснеют от новых архивов)
+            continue
         d = src.json(str(p.relative_to(src.root)))
         if d.get("release") == rel - 1 and d.get("h", h) == h:
             return d
