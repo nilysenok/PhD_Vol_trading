@@ -7,7 +7,7 @@ docs/otchety/gl3v/FIX/FIX_h5.json,33459227785f14fb,33459227785f14fb,да
 docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,4598b13546b87683,,да
 docs/otchety/gl3v/FIX/arhiv/FIX_h22_93f1170d.json,b4416b8a19839aea,,да
 docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,4bbf57be5c25e14b,,да
-docs/otchety/gl3v/OTCHET_R13.md,138b003e2261c8fe,138b003e2261c8fe,да
+docs/otchety/gl3v/OTCHET_R13.md,7e6453a40435e447,7e6453a40435e447,да
 docs/otchety/gl3v/T1/C10/C10_DEV.md,337b622f2e62ded0,337b622f2e62ded0,да
 docs/otchety/gl3v/T1/S4/SPEC_MIN.md,f168cc430c4d0cad,f168cc430c4d0cad,да
 docs/otchety/gl3v/T1/S5/decision.json,301e27cb7e7627ab,301e27cb7e7627ab,да
@@ -21,7 +21,7 @@ docs/otchety/gl3v/T4/K1/K1S_FULL.csv,0bc6828074a2e972,,да
 docs/otchety/gl3v/T4/K1/K1S_R1.csv,ec71695ddeda7339,,да
 docs/otchety/gl3v/T4/K1/K1_CARD.md,74d67dfd71b109b3,74d67dfd71b109b3,да
 docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,eeb0bfdd459283a0,,да
-docs/otchety/gl3v/T4/K1/K1_POTOLOK.md,006b6c73c6e614ae,006b6c73c6e614ae,да
+docs/otchety/gl3v/T4/K1/K1_POTOLOK.md,11a80f5c83fdcb32,11a80f5c83fdcb32,да
 docs/otchety/gl3v/T4/K1/K1_ZAMENA.md,24a80ebdb62036cd,24a80ebdb62036cd,да
 docs/otchety/gl3v/T4/K1/VERIFY_K1S.md,9633f617325faeb0,9633f617325faeb0,да
 docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv,4567ef4f3eb77a48,4567ef4f3eb77a48,да
@@ -32,6 +32,8 @@ docs/otchety/gl3v/UPR10/decisions_LG1.json,ddafa405005f0432,ddafa405005f0432,д�
 docs/otchety/gl3v/UPR10/decisions_LG22.json,0c6a7148f034c08c,0c6a7148f034c08c,да
 docs/otchety/gl3v/UPR11/VERIFY_S1.md,53b30b73c88033ae,53b30b73c88033ae,да
 docs/otchety/gl3v/UPR11/VERIFY_UPR11.md,4c50a01a61ebd186,4c50a01a61ebd186,да
+docs/otchety/gl3v/UPR11/decisions_HJ1.json,43d14fce791638ae,,да
+docs/otchety/gl3v/UPR11/decisions_HJ5.json,d4623d6bddb9b8c1,,да
 docs/otchety/gl3v/UPR8/UPR8.md,0a9b8314042faad1,0a9b8314042faad1,да
 docs/otchety/gl3v/UPR8/decisions_HJ1.json,1c54cb4d85a42c25,1c54cb4d85a42c25,да
 docs/otchety/gl3v/UPR8/decisions_HJ22.json,61bf5f80dfedff07,61bf5f80dfedff07,да
@@ -41,7 +43,7 @@ docs/otchety/gl3v/UPR8/decisions_XG1.json,8ea35428acd73a58,8ea35428acd73a58,да
 docs/otchety/gl3v/UPR8/decisions_XG22.json,57d0951474827f00,57d0951474827f00,да
 docs/otchety/gl3v/UPR8/decisions_XG5.json,5cfe7366a526ad95,5cfe7366a526ad95,да
 docs/otchety/gl3v/VERIFY_K1.md,66c8e284357a2667,66c8e284357a2667,да
-docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv,ef1c4fb359eb7ae7,ef1c4fb359eb7ae7,да
+docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv,4d9119245eb0b29e,4d9119245eb0b29e,да
 docs/resheniya/tolkovaniya.md,10b87ac572171097,10b87ac572171097,да
 docs/tekst_chernoviki/2_1_5_okno.md,36a6c265ce46188f,36a6c265ce46188f,да
 docs/tekst_chernoviki/2_2_1_popravka.md,788dbb3b4550c69c,788dbb3b4550c69c,да

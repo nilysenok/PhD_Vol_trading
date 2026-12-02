@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from ..m7z import frz
@@ -19,7 +20,8 @@ from . import fix_h_ver as V
 
 U11 = S.DATA / "UPR11"
 PENDING = "ждёт проверки (R13)"
-CELLS = {"UPR11.HJ1.R9": ("HJ1", "R9", 1), "UPR11.HJ5.C1": ("HJ5", "C1", 5)}  # id версии -> (клетка, шаг, h)
+CELLS = {"UPR11.HJ1.R9": ("HJ1", "R9", 1), "UPR11.HJ5.C1": ("HJ5", "C1", 5), "UPR11.HJ5.S1": ("HJ5", "S1", 5)}  # id версии -> (клетка, шаг, h); S1 — R14 (141, Ж-329), решение клетки выбрало C1 до (141)
+S1_FULL = "UPR11/S1_FULL.md"  # ворота full ступени S1 (лист П1, (141)): строка «М17 full … при цели … — ворота (2) пройдены»
 IDS = tuple(CELLS)
 KL = "KL0"  # обе принятые ступени без слоя КЛ (σ̂²/2 внутри модели у h1; у h5 КЛ0 выбрана на dev)
 
@@ -39,6 +41,13 @@ def verify(sid: str, rows: list | None = None) -> dict:
     return {"raw": st, "kl": st, "required": st}
 
 
+def s1_full_ok(docs: Path) -> bool:
+    """Ворота (2) для S1 по `S1_FULL.md`: М17 full не выше цели, строка «ворота (2) пройдены»; нет файла или строки — нет."""
+    p = Path(docs) / S1_FULL
+    m = re.search(r"`UPR11\.HJ5\.S1`: М17 full ([0-9.]+) при цели ([0-9.]+) — ворота \(2\) пройдены", p.read_text(encoding="utf-8")) if p.exists() else None
+    return bool(m) and float(m.group(1)) <= float(m.group(2))
+
+
 def accepted(docs: Path, h: int, sid: str) -> bool:
     """Решение (42): победитель клетки — эта версия, шаг её принят (`verdict.passed`) и ворота full выполнены (`choice.tried[].ok`)."""
     if sid not in CELLS or CELLS[sid][2] != h:
@@ -47,6 +56,8 @@ def accepted(docs: Path, h: int, sid: str) -> bool:
     if not p.exists():
         return False
     d = json.loads(p.read_text(encoding="utf-8"))
+    if sid == "UPR11.HJ5.S1":  # R14: победитель в решении клетки — C1 (до (141)); принятие S1 — шаг прошёл dev и ворота full по S1_FULL.md
+        return any(s["id"] == sid and s["verdict"]["passed"] is True for s in d["steps"]) and s1_full_ok(docs)
     return (d.get("winner") == sid or (d.get("choice") or {}).get("winner") == sid) \
         and any(s["id"] == sid and s["verdict"]["passed"] is True for s in d["steps"]) \
         and any(t["id"] == sid and t["ok"] is True for t in (d.get("choice") or {}).get("tried", []))
@@ -72,7 +83,7 @@ def complexity(sid: str, docs: Path | None = None) -> dict:
 
 def _from_decisions(sid: str) -> dict:
     """Числа без рядов на диске: М17 dev — из шага, full — из решения клетки; D1 нет (препятствие «нет файла ряда» остаётся)."""
-    m_dev, m_full = step(sid)["m17_dev"], decisions(sid)["full"][sid]["m17_cand"]
+    m_dev, m_full = step(sid)["m17_dev"], (decisions(sid)["full"].get(sid) or {}).get("m17_cand")  # у S1 в решении клетки full нет (числа — `S1_FULL.md`, ряды)
     return {"dev": {"M17_KL0": m_dev, "D1_KL0": None, "M17": m_dev, "D1": None}, "full": {"M17_KL0": m_full, "D1_KL0": None, "M17": m_full, "D1": None}}
 
 
@@ -93,4 +104,4 @@ def _stage(sid: str):
     return run
 
 
-NEW = {("UPR11.HJ1.R9", 1): _stage("UPR11.HJ1.R9"), ("UPR11.HJ5.C1", 5): _stage("UPR11.HJ5.C1")}
+NEW = {(sid, c[2]): _stage(sid) for sid, c in CELLS.items()}

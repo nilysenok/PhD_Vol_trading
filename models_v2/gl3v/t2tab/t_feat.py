@@ -38,6 +38,9 @@ def t25_blocks(cols: list) -> list:
     return rows + [tot]
 
 
+MIN_ROLE = "extra:минимальная"   # роль в манифесте FIX R14: `extra:минимальная, коэффициенты фиксированы`
+
+
 def _reason(v: dict, exact, orig) -> str:
     n = v["n_inputs"]
     if orig is None:
@@ -117,10 +120,10 @@ def t25_models(fx: dict, slo: list, ntot: int) -> list:
     for h in src.HORIZONS:
         vs = fx[str(h)]["versions"]
         for v in vs:
-            if not (v["role"] in ("exact", "simple") or v["recommended"]):
+            if not (v["role"] in ("exact", "simple") or v["recommended"] or v["role"].startswith(MIN_ROLE)):   # R14: «минимальная, коэффициенты фиксированы» (HAR-J h5, C1) — отдельной строкой
                 continue
             ex = next((x for x in vs if x["model"] == v["model"] and x["role"] == "exact" and x["series_id"] != v["series_id"]), None)
-            rows.append({"h": h, "model": v["model"], "series_id": v["series_id"], "role": v["role"], "recommended": "да" if v["recommended"] else "нет",
+            rows.append({"h": h, "model": v["model"], "series_id": v["series_id"], "role": v["role"].removeprefix("extra:") if v["role"].startswith(MIN_ROLE) else v["role"], "recommended": "да" if v["recommended"] else "нет",
                          "features_orig": o.get(v["model"], ""), "features_fact": int(v["n_inputs"]) if v["n_inputs"] is not None else "",
                          "reason": _reason(v, ex if ex and ex["role"] == "exact" else None, o.get(v["model"])), "source": src.rel(src.FIX[h]),
                          "composition": _composition(v, comp)})

@@ -26,6 +26,22 @@ def md_cells(path):
     return out
 
 
+def upr11_check(sec, model, h, p, w):
+    """Строка 2.5 версии `w` серии UPR11 (HAR-J h1, h5): ровно одна, с идентификатором версии; сложность «до → после», потеря и граница равны решению клетки; версия есть среди шагов."""
+    d = lib.jload(p)
+    s = [x for x in d["steps"] if x["id"] == w]
+    row = [ln for ln in sec.splitlines() if ln.startswith("| %s | h = %d |" % (model, h)) and ("`%s`" % w) in ln]
+    if len(s) != 1 or len(row) != 1:
+        return ["%s: шагов %d, строк в тексте %d" % (w, len(s), len(row))]
+    cells = [c.strip() for c in row[0].strip("|").split("|")]
+    s, bad = s[0], []
+    want = "%s → %s" % (lib.ru(d["base"]["cx"]["params"], 0), lib.ru(s["cx"]["params"], 0))
+    for name, got, exp in (("параметры", cells[6], want), ("потеря", cells[7], lib.ru(s["vs_base"]["loss_pct"], 2)), ("граница", cells[8], lib.ru(s["vs_base"]["upper90_pct"], 2))):
+        if got != exp:
+            bad.append("%s: %s текст %s, json %s" % (w, name, got, exp))
+    return bad
+
+
 def check(doc=None):
     doc = doc if doc is not None else open(lib.GL2 + "CH2_MODELI_R12.md", encoding="utf-8").read()
     i = doc.index("## 2.5.")
@@ -34,7 +50,9 @@ def check(doc=None):
     md.update(md_cells("UPR8/UPR8.md"))
     md.update(md_cells("UPR10/UPR10.md"))
     bad, n = [], 0
-    for model, h, p in build.CELLS:
+    for model, h, p, w in [(m, h, p, build.CHOSEN[(m, h)]) for m, h, p in build.CELLS if (m, h) in build.CHOSEN] + list(build.EXTRA):   # HAR-J h1, h5 (R14): версии серии UPR11
+        bad += upr11_check(sec, model, h, p, w)
+    for model, h, p in [c for c in build.CELLS if (c[0], c[1]) not in build.CHOSEN]:
         d = lib.jload(p)
         cell = d["cell"]
         n += 1
@@ -69,5 +87,5 @@ def check(doc=None):
 
 if __name__ == "__main__":
     n, bad = check()
-    print("решений %d из 9 (UPR8: HJ1, HJ5, HJ22, XG1, XG5, XG22, LG5; UPR10: LG1, LG22); расхождений %d%s" % (n, len(bad), (": " + "; ".join(bad)) if bad else ""))
-    sys.exit(1 if bad or n != 9 else 0)
+    print("решений %d из 7 (UPR8: HJ22, XG1, XG5, XG22, LG5; UPR10: LG1, LG22) и 3 версии UPR11 (HJ1 R9, HJ5 S1, HJ5 C1); расхождений %d%s" % (n, len(bad), (": " + "; ".join(bad)) if bad else ""))
+    sys.exit(1 if bad or n != 7 else 0)

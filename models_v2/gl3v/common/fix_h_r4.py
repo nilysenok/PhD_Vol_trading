@@ -20,6 +20,7 @@ from . import fix_h_s9 as S9
 from . import fix_h_s12 as S12
 from . import fix_h_s13 as S13
 from . import fix_h_s14 as S14
+from . import fix_h_s15 as S15
 from . import fix_h_src as S
 
 SPEC = "FIX/FIX_R4_SPEC.csv"
@@ -80,7 +81,7 @@ def _us_l4(h: int):
 
 
 NEW = {("T1S.S1", 1): _t1s_s1, ("US.L4", 5): _us_l4} | S2.NEW | S4.NEW | S8.NEW | S9.NEW | S12.NEW | S13.NEW | S14.NEW  # S14.NEW — UPR11 (R13, HAR-J h1 и h5); S13.NEW — UPR10 (R13); S2.NEW — версии упрощения S2 (Р5-FIXV), S4.NEW — HAR-J со скачками (Р5-FIXR6), S8.NEW — упрощения R8, S9.NEW — версии R9 (HAR-J C10 и S7, XGBoost S5, LightGBM S4), S12.NEW — упрощения UPR8 (R12); результат 5 элементов: ..., n, src, extra
-RELEASE = 13  # номер выпуска FIX (R13 — простая / рекомендованная LightGBM h22 `UPR10.LG22.T400` по (136), роли и версии остальных как в R12, `t2019` в цепочке выпуска; R12 — простые / рекомендованные версии самостоятельных моделей из UPR8 и простая версия гибрида `hybrid.simple` у всех h по правилу (134) из абляции T4/ABL, точные и канал гибрида как в R11; R11 — канал гибрида h1 = HGT цикла 12, простые версии гибрида h5 = F5s и h22 = HS22ss в блоке `hybrid.simple`, остальное как в R10, (131); R10 — канал гибрида h1 = HG цикла 10, самостоятельные версии как в R9, (125); R9 — HAR-J J1b h22 и E2P6 h5, XGBoost S5, LightGBM S4, канал гибрида C9 на h5 и h22; R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
+RELEASE = 14  # номер выпуска FIX (R14 — простая / рекомендованная HAR-J h5 `UPR11.HJ5.S1` вместо C1 по (141), C1 — отдельная строка «минимальная, коэффициенты фиксированы», остальное как в R13; R13 — простая / рекомендованная LightGBM h22 `UPR10.LG22.T400` по (136), роли и версии остальных как в R12, `t2019` в цепочке выпуска; R12 — простые / рекомендованные версии самостоятельных моделей из UPR8 и простая версия гибрида `hybrid.simple` у всех h по правилу (134) из абляции T4/ABL, точные и канал гибрида как в R11; R11 — канал гибрида h1 = HGT цикла 12, простые версии гибрида h5 = F5s и h22 = HS22ss в блоке `hybrid.simple`, остальное как в R10, (131); R10 — канал гибрида h1 = HG цикла 10, самостоятельные версии как в R9, (125); R9 — HAR-J J1b h22 и E2P6 h5, XGBoost S5, LightGBM S4, канал гибрида C9 на h5 и h22; R4 — первое переиздание Р4-FIX, R4B, R5 — Р5-FIXV, R6 — HAR-J со скачками, R7 — канал гибрида h5 = C7 ANC, R8 — упрощения S5, S3, S4, L5 и канал гибрида C8 на трёх h); пишется в манифест, от него суффикс id T2019 (105)
 
 
 def build_new(team: str, h: int, r: dict) -> dict | None:
@@ -150,7 +151,7 @@ def _validate(team: str, h: int, vs: list, docs: Path) -> list:
 def apply(h: int, pl: dict, docs: Path | None = None) -> dict:
     docs = Path(docs) if docs else S.DOCS
     p = docs / SPEC
-    rows = [r for r in S13.overlay(S12.overlay(_read(p), docs), docs) if int(r["h"]) == h] if p.exists() else []  # R12: наложение FIX_R12_SPEC.csv (роли упрощений UPR8, (134)); R13: FIX_R13_SPEC.csv (UPR10, (136))
+    rows = [r for r in S15.overlay(S13.overlay(S12.overlay(_read(p), docs), docs), docs) if int(r["h"]) == h] if p.exists() else []  # R12: наложение FIX_R12_SPEC.csv (роли упрощений UPR8, (134)); R13: FIX_R13_SPEC.csv (UPR10, (136))
     for team, tp in pl["teams"].items():
         mine = [r for r in rows if r["team"] == team]
         if not mine:

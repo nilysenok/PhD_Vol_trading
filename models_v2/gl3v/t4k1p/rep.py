@@ -2,6 +2,8 @@
 Читает входы t4k1 (PIN рядов гибрида, свод Д8, закрытия, точные версии моделей FIX); данные >= 2026-03-02 и сеть не используются; реестр не пишется."""
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from models_v2.gl3v.common import data as D, reestr
+from models_v2.gl3v.stat import ni_fix as NI
 from models_v2.gl3v.t4k1 import calc as CA, events as E, inp, layer as L
 from models_v2.gl3v.t4k1p import calc as K
 from models_v2.gl3v.t4k1s import events as KS
@@ -90,8 +93,18 @@ def inventory() -> dict:
     return dict(per=per, tip=tip, note=int(note), n_sverka=len(rows), lag=lag, n=int(len(g)), n_bez_ann=int(g["announce_pit"].isna().sum()))
 
 
+def exact_fp(h: int) -> str:
+    """Отпечаток входов из манифеста FIX: точные версии моделей горизонта h (id, КЛ, sha256 файлов рядов). Не зависит от номера выпуска, ролей простых версий и подписей: красным становится только при смене самих рядов (класс № 178 / 215)."""
+    out = []
+    for n in inp.MODELS_OF[h]:
+        v = NI.exact_version(h, inp.MODEL_NAMES[n])
+        paths = sorted(set(v["series"]) | {p for w in (v.get("files_by_window") or {}).values() for g in w for p in g})
+        out.append([n, v["series_id"], v["kl"], [hashlib.sha256((reestr.ROOT / p).read_bytes()).hexdigest() for p in paths]])
+    return hashlib.sha256(json.dumps(out, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def shas() -> dict:
-    out = {"свод Д8": inp.sha_file(E.EV.SVOD), "corporate_actions": inp.sha_file(E.CORP), "FIX_h5.json": inp.sha_file(FIX / "FIX_h5.json"), "FIX_h22.json": inp.sha_file(FIX / "FIX_h22.json")}
+    out = {"свод Д8": inp.sha_file(E.EV.SVOD), "corporate_actions": inp.sha_file(E.CORP), "точные версии FIX h5": exact_fp(5), "точные версии FIX h22": exact_fp(22)}
     out.update({f: inp.sha_file(inp.T4 / f) for f in ("T4C9H5.F.full_h5.parquet", "T4C9H22.F.full_h22.parquet")})
     for n in ("calc.py", "rep.py"):
         out["код " + n] = inp.sha_file(Path(__file__).with_name(n))

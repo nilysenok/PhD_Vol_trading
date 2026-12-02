@@ -139,6 +139,13 @@ def check_line(secs: list) -> list:
                     bad.append(f"(и1в): цель засчитана строке с сигналом: {r[0]}: {r[ic][:50]}")
                 if r[0].startswith("Гибрид"):
                     sig = r[im]
+            for ln in lines:                                                  # примечание раздела (проза): цель не засчитана и «выше цели» не обращено в «ниже»
+                if ln.startswith("|") or "Цель" not in ln:
+                    continue
+                if re.search(GOAL_OK, ln):
+                    bad.append(f"(и1в): цель засчитана в примечании: {ln[:60]}")
+                if NOT_REACHED_TXT.lstrip("— ") not in ln or "ниже цели" in ln:
+                    bad.append(f"(и1в): примечание не говорит «цель не достигнута, выше цели»: {ln[:60]}")
         if title.startswith("(и1в3) ") and "R перестановок" in head:
             ir, ih, iw = head.index("R перестановок"), head.index("h"), head.index("Окно")
             got: dict = {}
