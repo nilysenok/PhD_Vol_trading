@@ -3,6 +3,8 @@
   "T1": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
    "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+   "models_v2/gl3v/common/fix_h_s2.py": "4f07a3817b0f4e5404ea299bc5dcc4fcc80d6125d9b7c729dfcae6c689bdcd31",
+   "models_v2/gl3v/common/fix_h_src.py": "6973e3c428cf65d4ab34657b66a451b3645eff14209b913734bc840d5b6c52b8",
    "models_v2/gl3v/common/m17.py": "04518500143f1b66b8099bc2941f2a3629136d8246ce1dc732fa5bcb382ad4fe",
    "models_v2/gl3v/common/m17_extra.py": "fab3d7dff81edca2d14cf7cda211d9530640b948ed3fe5fcb0027a6eb0511b9a",
    "models_v2/gl3v/common/m17_known_extra.py": "aec9fb5e0ac612c7c74159be8ae24d396400b2e2cc65050831e840db76590ac2",
@@ -17,6 +19,8 @@
    "models_v2/gl3v/kal/pit.py": "1f4accb378a1a6f678e600d6ec03e1bd8aab798499afd0cb3970f1a901553842",
    "models_v2/gl3v/kal/render.py": "182236af816dbffc7247a4ea16b836b994d80e26455d7fe98c848f0af1669e2a",
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
+   "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+   "models_v2/gl3v/m7z/frz.py": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
    "models_v2/gl3v/stat/series.py": "0cb5a0e5c48cfb52aae76eb7df2ecd375758812493c58c151fe6a0dccf1c0d98",
@@ -112,7 +116,7 @@
    "models_v2/gl3v/t1s3/s3_specdoc.py": "552474b8eb8f292e7bf00999644bc9a89fc29cfc187d97ee85d63a6f456c6a84",
    "models_v2/gl3v/t1s4/s4_report.py": "920fbece1dbe42e16db4a277dbd6836d7d4bb901113d00f153659c15099cfcbd",
    "models_v2/gl3v/t1s4/s4_run.py": "c3a4e3b164ee9c724c7e0962f390e2ba2a68ad808b2a49806585f8ba0e77abe4",
-   "models_v2/gl3v/t1s4/s4_spec.py": "45a0274ef5f141797a702457cac2ff5a2eb153dbfa998429f8edfa7d69c3acfb",
+   "models_v2/gl3v/t1s4/s4_spec.py": "14a1fd10013e50df0ab6641f9f738463974224dbce50ede2f3cc3e4e003eb7d3",
    "models_v2/gl3v/t1s4/s4_specdoc.py": "182a5970d8ec7fc21158525891c869cf83f77b6c287382691dfbeb96e5377c3b",
    "models_v2/gl3v/t1s4/s4_tables.py": "d95a914501349c2b14d2d08b895f209f70e6f4b6d53aba96c9fdcbf5e2e2448f",
    "models_v2/gl3v/t1s5/calc.py": "128ec5dacaae96d2780f3ec206eb74273b9dcac9dcc30a8000a39de2409a1818",
@@ -158,6 +162,10 @@
    "models_v2/gl3v/upr/nums.py": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3",
    "models_v2/gl3v/upr/series.py": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219",
    "models_v2/gl3v/upr/spec.py": "7fd5502d4d0c36bfdad13ea10b1c5f2b5408ce73ce33598fa55cd41fffc5bae3",
+   "models_v2/gl3v/upr11/gates.py": "02f45eeab0137ef2ee2fd1409d3860ae267fb0c607cc3745438269b70e9a47d1",
+   "models_v2/gl3v/upr11/harj.py": "8d9201ae7317dd3dd36b2a78c27065d5ad72e657fc642b47f86f378ed960fb25",
+   "models_v2/gl3v/upr11/lad.py": "7c1ef1bac13da98702d48438823fda66e1b961005b8c768956a2e2d01f6ae52e",
+   "models_v2/gl3v/upr11/spec.py": "bd3a691ae07d7738537699a5396881ac9b7f1224220282db438e8f89a3f94d50",
    "models_v2/gl3v/upr8/evalr.py": "518d1f79cdb7ea8c1ff00116de1f033b08865c65607bf0649936756b8227d3d5",
    "models_v2/gl3v/upr8/gbm.py": "9648bb3b7fd3b6ad16ef652f307a1757eef1c07d142df35c0895e6338265e5b1",
    "models_v2/gl3v/upr8/harj.py": "e99416a7526abb42998f7f6604000f7277ddb6db01cfe9f691d442c21d892175",
@@ -370,7 +378,7 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+ "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
  "h": 22,
  "hybrid": {
   "code": {
@@ -709,12 +717,12 @@
    "status": "с замечаниями"
   }
  },
- "release": 13,
+ "release": 14,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1",
-   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
    "d1_dev": 0.5312573940615576,
    "d1_full": 0.9219882528429173,
    "h": 22,
@@ -774,7 +782,7 @@
   },
   {
    "code_group": "T1",
-   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
    "d1_dev": null,
    "d1_full": null,
    "h": 22,
@@ -825,7 +833,7 @@
   },
   {
    "code_group": "T1",
-   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
    "d1_dev": 0.533106621158255,
    "d1_full": 0.9382399406757522,
    "h": 22,
@@ -885,7 +893,7 @@
   },
   {
    "code_group": "T1",
-   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
    "d1_dev": 0.5312086484524677,
    "d1_full": 0.9260071884466379,
    "files_by_window": {

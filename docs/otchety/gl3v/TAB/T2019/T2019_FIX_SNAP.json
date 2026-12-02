@@ -1,13 +1,13 @@
 {
  "manifests_sha256": {
-  "1": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
-  "22": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
-  "5": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d"
+  "1": "1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c",
+  "22": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
+  "5": "6228369592cb7fb03dd98e45a86fe222a3237b1e705313472009d085fa61cdd0"
  },
  "releases": {
-  "1": 13,
-  "22": 13,
-  "5": 13
+  "1": 14,
+  "22": 14,
+  "5": 14
  },
  "units": [
   {
@@ -315,26 +315,26 @@
    "files_by_window": {
     "dev": [
      [
-      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet"
+      "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet"
      ]
     ],
     "full": [
      [
-      "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
+      "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet"
      ]
     ]
    },
    "h": 5,
-   "id": "T2019.HARJ.rec.F13",
+   "id": "T2019.HARJ.rec.F14",
    "kl": "KL0",
-   "m17_full": 0.6890099264838644,
+   "m17_full": 0.6323739307243138,
    "model": "HAR-J",
-   "n_inputs": 3.0,
+   "n_inputs": 5.0,
    "series": [
-    "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet",
-    "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet"
+    "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet",
+    "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet"
    ],
-   "series_id": "UPR11.HJ5.C1",
+   "series_id": "UPR11.HJ5.S1",
    "src": "fix",
    "tag": "rec"
   },
@@ -862,5 +862,5 @@
    "was": "both"
   }
  ],
- "units_sha256": "da411b588ca0f7ea76ffb0c57148c3d862e151df8dc52cb232e8008bc5ffe92f"
+ "units_sha256": "fbd3a31da6f7937b2c93eb134e049f99170eb45a78ad04041791b6155b83a45e"
 }

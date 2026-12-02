@@ -1,11 +1,11 @@
 {
  "fix": {
   "1": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "v": "fix-h-1",
    "versions": [
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.3737,
      "m17_full_raw": 0.4204,
@@ -17,7 +17,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.3762702580980316,
      "m17_full_raw": 0.3762702580980316,
@@ -29,7 +29,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.3743670206032521,
      "m17_full_raw": 0.42171979425686035,
@@ -41,7 +41,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.3744476999279828,
      "m17_full_raw": 0.42193391419356335,
@@ -53,7 +53,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.3733431227018749,
      "m17_full_raw": 0.42194667327068924,
@@ -65,7 +65,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.3742,
      "m17_full_raw": 0.4211,
@@ -77,7 +77,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.37030760205636304,
      "m17_full_raw": 0.37030760205636304,
@@ -175,11 +175,11 @@
    ]
   },
   "22": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "v": "fix-h-1",
    "versions": [
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.89210651699233,
      "m17_full_raw": 0.89210651699233,
@@ -191,7 +191,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.9137,
      "m17_full_raw": 0.9137,
@@ -203,7 +203,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.907295346022385,
      "m17_full_raw": 0.907295346022385,
@@ -215,7 +215,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.8953304076912313,
      "m17_full_raw": 0.8953304076912313,
@@ -313,11 +313,11 @@
    ]
   },
   "5": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "v": "fix-h-1",
    "versions": [
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.6354,
      "m17_full_raw": 0.7621,
@@ -329,19 +329,19 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.6439158459919663,
      "m17_full_raw": 0.773552059056503,
      "model": "HAR-J",
      "n_inputs": 8.0,
      "recommended": false,
-     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.S1 по (141))",
      "series_id": "T1S7.h5.Z.E2P6",
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.6333795534751306,
      "m17_full_raw": 0.7582637769186608,
@@ -353,7 +353,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.633736591965151,
      "m17_full_raw": 0.7588396935396554,
@@ -365,7 +365,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.6337,
      "m17_full_raw": 0.759,
@@ -377,7 +377,7 @@
      "team": "T1"
     },
     {
-     "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+     "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
      "kl": "KL1",
      "m17_full_cal": 0.6106,
      "m17_full_raw": 0.7234,
@@ -389,15 +389,27 @@
      "team": "T1"
     },
     {
-     "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
      "kl": "KL0",
      "m17_full_cal": 0.6890099264838644,
      "m17_full_raw": 0.6890099264838644,
      "model": "HAR-J",
      "n_inputs": 3.0,
+     "recommended": false,
+     "role": "extra:минимальная, коэффициенты фиксированы",
+     "series_id": "UPR11.HJ5.C1",
+     "team": "T1"
+    },
+    {
+     "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
+     "kl": "KL0",
+     "m17_full_cal": 0.6323739307243138,
+     "m17_full_raw": 0.6323739307243138,
+     "model": "HAR-J",
+     "n_inputs": 5.0,
      "recommended": true,
      "role": "simple",
-     "series_id": "UPR11.HJ5.C1",
+     "series_id": "UPR11.HJ5.S1",
      "team": "T1"
     },
     {
@@ -869,10 +881,10 @@
  "pins_soft": {
   "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json": "6dd101d0b4dff9790db8551178896632c986aa1ec52cad05109cf28b2610b1c0",
   "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json": "731db264cfce4adea421ace0716f414c0c962d2be7532d8afa2b8768aa7cc16c",
-  "docs/otchety/gl3v/FIX/FIX_h1.json": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
-  "docs/otchety/gl3v/FIX/FIX_h22.json": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
-  "docs/otchety/gl3v/FIX/FIX_h5.json": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d",
-  "docs/otchety/gl3v/STAT/SLOZHNOST.csv": "36910fdb4c370de258b33af2796bcb5cbb9864dc67a528dba6fed97f59c8ddbe",
+  "docs/otchety/gl3v/FIX/FIX_h1.json": "1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c",
+  "docs/otchety/gl3v/FIX/FIX_h22.json": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
+  "docs/otchety/gl3v/FIX/FIX_h5.json": "6228369592cb7fb03dd98e45a86fe222a3237b1e705313472009d085fa61cdd0",
+  "docs/otchety/gl3v/STAT/SLOZHNOST.csv": "b168359c28cf24f6fc29202264dd263dd257dbc91c0b18fb05f7abbf358ca0a0",
   "moex_volatility/models/lightgbm/params_h1.json": "301bb70a3cebdb38630cd3a0f8bdd69e7802ba98e77a70bdfb2105781dad2ee8",
   "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336"
  },
@@ -1251,7 +1263,7 @@
    "pareto_features": "да",
    "pareto_params": "да",
    "recommended": "нет",
-   "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
+   "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.S1 по (141))",
    "seed_files": "3",
    "time_fit": "не измерено",
    "time_source": "нет записи времени на бумагу и горизонт",
@@ -1370,6 +1382,30 @@
    "params_source": "n_inputs манифеста = число коэффициентов (подпись ряда)",
    "pareto_features": "да",
    "pareto_params": "да",
+   "recommended": "нет",
+   "role": "extra:минимальная, коэффициенты фиксированы",
+   "seed_files": "2",
+   "time_fit": "не измерено",
+   "time_source": "нет записи времени на бумагу и горизонт",
+   "trees_max": "",
+   "trees_mean": "",
+   "trees_min": "",
+   "trees_source": "нет файла модели",
+   "version": "UPR11.HJ5.C1"
+  },
+  {
+   "depth": "нет файла модели",
+   "features": "5",
+   "h": "5",
+   "hyperparams": "нет файла модели",
+   "kl": "KL0",
+   "leaves": "нет файла модели",
+   "m17_dev": "0.3802051347",
+   "model": "HAR-J",
+   "params": "5",
+   "params_source": "n_inputs манифеста = число коэффициентов (подпись ряда)",
+   "pareto_features": "нет",
+   "pareto_params": "да",
    "recommended": "да",
    "role": "simple",
    "seed_files": "2",
@@ -1379,7 +1415,7 @@
    "trees_mean": "",
    "trees_min": "",
    "trees_source": "нет файла модели",
-   "version": "UPR11.HJ5.C1"
+   "version": "UPR11.HJ5.S1"
   },
   {
    "depth": "нет файла модели",

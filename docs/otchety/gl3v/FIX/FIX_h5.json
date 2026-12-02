@@ -3,6 +3,8 @@
   "T1": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
    "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+   "models_v2/gl3v/common/fix_h_s2.py": "4f07a3817b0f4e5404ea299bc5dcc4fcc80d6125d9b7c729dfcae6c689bdcd31",
+   "models_v2/gl3v/common/fix_h_src.py": "6973e3c428cf65d4ab34657b66a451b3645eff14209b913734bc840d5b6c52b8",
    "models_v2/gl3v/common/m17.py": "04518500143f1b66b8099bc2941f2a3629136d8246ce1dc732fa5bcb382ad4fe",
    "models_v2/gl3v/common/m17_extra.py": "fab3d7dff81edca2d14cf7cda211d9530640b948ed3fe5fcb0027a6eb0511b9a",
    "models_v2/gl3v/common/m17_known_extra.py": "aec9fb5e0ac612c7c74159be8ae24d396400b2e2cc65050831e840db76590ac2",
@@ -17,6 +19,8 @@
    "models_v2/gl3v/kal/pit.py": "1f4accb378a1a6f678e600d6ec03e1bd8aab798499afd0cb3970f1a901553842",
    "models_v2/gl3v/kal/render.py": "182236af816dbffc7247a4ea16b836b994d80e26455d7fe98c848f0af1669e2a",
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
+   "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+   "models_v2/gl3v/m7z/frz.py": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
    "models_v2/gl3v/stat/series.py": "0cb5a0e5c48cfb52aae76eb7df2ecd375758812493c58c151fe6a0dccf1c0d98",
@@ -112,7 +116,7 @@
    "models_v2/gl3v/t1s3/s3_specdoc.py": "552474b8eb8f292e7bf00999644bc9a89fc29cfc187d97ee85d63a6f456c6a84",
    "models_v2/gl3v/t1s4/s4_report.py": "920fbece1dbe42e16db4a277dbd6836d7d4bb901113d00f153659c15099cfcbd",
    "models_v2/gl3v/t1s4/s4_run.py": "c3a4e3b164ee9c724c7e0962f390e2ba2a68ad808b2a49806585f8ba0e77abe4",
-   "models_v2/gl3v/t1s4/s4_spec.py": "45a0274ef5f141797a702457cac2ff5a2eb153dbfa998429f8edfa7d69c3acfb",
+   "models_v2/gl3v/t1s4/s4_spec.py": "14a1fd10013e50df0ab6641f9f738463974224dbce50ede2f3cc3e4e003eb7d3",
    "models_v2/gl3v/t1s4/s4_specdoc.py": "182a5970d8ec7fc21158525891c869cf83f77b6c287382691dfbeb96e5377c3b",
    "models_v2/gl3v/t1s4/s4_tables.py": "d95a914501349c2b14d2d08b895f209f70e6f4b6d53aba96c9fdcbf5e2e2448f",
    "models_v2/gl3v/t1s5/calc.py": "128ec5dacaae96d2780f3ec206eb74273b9dcac9dcc30a8000a39de2409a1818",
@@ -158,6 +162,10 @@
    "models_v2/gl3v/upr/nums.py": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3",
    "models_v2/gl3v/upr/series.py": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219",
    "models_v2/gl3v/upr/spec.py": "7fd5502d4d0c36bfdad13ea10b1c5f2b5408ce73ce33598fa55cd41fffc5bae3",
+   "models_v2/gl3v/upr11/gates.py": "02f45eeab0137ef2ee2fd1409d3860ae267fb0c607cc3745438269b70e9a47d1",
+   "models_v2/gl3v/upr11/harj.py": "8d9201ae7317dd3dd36b2a78c27065d5ad72e657fc642b47f86f378ed960fb25",
+   "models_v2/gl3v/upr11/lad.py": "7c1ef1bac13da98702d48438823fda66e1b961005b8c768956a2e2d01f6ae52e",
+   "models_v2/gl3v/upr11/spec.py": "bd3a691ae07d7738537699a5396881ac9b7f1224220282db438e8f89a3f94d50",
    "models_v2/gl3v/upr8/evalr.py": "518d1f79cdb7ea8c1ff00116de1f033b08865c65607bf0649936756b8227d3d5",
    "models_v2/gl3v/upr8/gbm.py": "9648bb3b7fd3b6ad16ef652f307a1757eef1c07d142df35c0895e6338265e5b1",
    "models_v2/gl3v/upr8/harj.py": "e99416a7526abb42998f7f6604000f7277ddb6db01cfe9f691d442c21d892175",
@@ -169,6 +177,8 @@
   "T1+kal": {
    "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
    "models_v2/gl3v/common/evalq.py": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4",
+   "models_v2/gl3v/common/fix_h_s2.py": "4f07a3817b0f4e5404ea299bc5dcc4fcc80d6125d9b7c729dfcae6c689bdcd31",
+   "models_v2/gl3v/common/fix_h_src.py": "6973e3c428cf65d4ab34657b66a451b3645eff14209b913734bc840d5b6c52b8",
    "models_v2/gl3v/common/m17.py": "04518500143f1b66b8099bc2941f2a3629136d8246ce1dc732fa5bcb382ad4fe",
    "models_v2/gl3v/common/m17_extra.py": "fab3d7dff81edca2d14cf7cda211d9530640b948ed3fe5fcb0027a6eb0511b9a",
    "models_v2/gl3v/common/m17_known_extra.py": "aec9fb5e0ac612c7c74159be8ae24d396400b2e2cc65050831e840db76590ac2",
@@ -186,6 +196,8 @@
    "models_v2/gl3v/kal/report.py": "b2835437d3d03e628e0f430e868f329855c88f1abb4dec17ca5c2298e98e42d4",
    "models_v2/gl3v/kal/spec.py": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e",
    "models_v2/gl3v/kal/tables.py": "6843162202da1a487f1a8cb05fe691437a56aa521fffc2e6e44bc3d9f6a0b1c3",
+   "models_v2/gl3v/m7/spec.py": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040",
+   "models_v2/gl3v/m7z/frz.py": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4",
    "models_v2/gl3v/stat/boot.py": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00",
    "models_v2/gl3v/stat/core.py": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0",
    "models_v2/gl3v/stat/series.py": "0cb5a0e5c48cfb52aae76eb7df2ecd375758812493c58c151fe6a0dccf1c0d98",
@@ -281,7 +293,7 @@
    "models_v2/gl3v/t1s3/s3_specdoc.py": "552474b8eb8f292e7bf00999644bc9a89fc29cfc187d97ee85d63a6f456c6a84",
    "models_v2/gl3v/t1s4/s4_report.py": "920fbece1dbe42e16db4a277dbd6836d7d4bb901113d00f153659c15099cfcbd",
    "models_v2/gl3v/t1s4/s4_run.py": "c3a4e3b164ee9c724c7e0962f390e2ba2a68ad808b2a49806585f8ba0e77abe4",
-   "models_v2/gl3v/t1s4/s4_spec.py": "45a0274ef5f141797a702457cac2ff5a2eb153dbfa998429f8edfa7d69c3acfb",
+   "models_v2/gl3v/t1s4/s4_spec.py": "14a1fd10013e50df0ab6641f9f738463974224dbce50ede2f3cc3e4e003eb7d3",
    "models_v2/gl3v/t1s4/s4_specdoc.py": "182a5970d8ec7fc21158525891c869cf83f77b6c287382691dfbeb96e5377c3b",
    "models_v2/gl3v/t1s4/s4_tables.py": "d95a914501349c2b14d2d08b895f209f70e6f4b6d53aba96c9fdcbf5e2e2448f",
    "models_v2/gl3v/t1s5/calc.py": "128ec5dacaae96d2780f3ec206eb74273b9dcac9dcc30a8000a39de2409a1818",
@@ -327,6 +339,10 @@
    "models_v2/gl3v/upr/nums.py": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3",
    "models_v2/gl3v/upr/series.py": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219",
    "models_v2/gl3v/upr/spec.py": "7fd5502d4d0c36bfdad13ea10b1c5f2b5408ce73ce33598fa55cd41fffc5bae3",
+   "models_v2/gl3v/upr11/gates.py": "02f45eeab0137ef2ee2fd1409d3860ae267fb0c607cc3745438269b70e9a47d1",
+   "models_v2/gl3v/upr11/harj.py": "8d9201ae7317dd3dd36b2a78c27065d5ad72e657fc642b47f86f378ed960fb25",
+   "models_v2/gl3v/upr11/lad.py": "7c1ef1bac13da98702d48438823fda66e1b961005b8c768956a2e2d01f6ae52e",
+   "models_v2/gl3v/upr11/spec.py": "bd3a691ae07d7738537699a5396881ac9b7f1224220282db438e8f89a3f94d50",
    "models_v2/gl3v/upr8/evalr.py": "518d1f79cdb7ea8c1ff00116de1f033b08865c65607bf0649936756b8227d3d5",
    "models_v2/gl3v/upr8/gbm.py": "9648bb3b7fd3b6ad16ef652f307a1757eef1c07d142df35c0895e6338265e5b1",
    "models_v2/gl3v/upr8/harj.py": "e99416a7526abb42998f7f6604000f7277ddb6db01cfe9f691d442c21d892175",
@@ -547,7 +563,7 @@
    "models_v2/gl3v/us/xgbc.py": "bcf55e1ab65b7e194edd3b09e7b374f0fc7a5ad9b4f3de2314deb76084845f5e"
   }
  },
- "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+ "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
  "h": 5,
  "hybrid": {
   "code": {
@@ -891,12 +907,12 @@
    "status": "с замечаниями"
   }
  },
- "release": 13,
+ "release": 14,
  "v": "fix-h-1",
  "versions": [
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -954,7 +970,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": 0.374311158823197,
    "d1_full": 0.659848658790477,
    "h": 5,
@@ -977,11 +993,11 @@
    "numbers_source": "пересчёт из ряда T1S7.h5.Z.E2P6.KL1.full (сырой f = f / c; 2 наклона + 6 групповых свободных членов, КЛ1 — слой сверх них)",
    "problems": [],
    "r4": {
-    "decision": "T1/S7/decision.json h5 Z.E2P6 (один коэффициент у суммы ln RV^d + ln RV^w + ln RV^m и один скачок ln J_t, 6 групповых свободных членов вместо 17 бумаг, КЛ1: 8 параметров модели + слой КЛ = 9): потеря +0,104 % граница +0,491 % против точной FINAL — принята (а и б); против прежней рекомендованной T1c10.E1 те же пороги выполнены; E2 и P6 приняты по одиночке, G94, G80, P3 не приняты; реестр вердиктов: воспроизведено (VERIFY_S7B); на full хуже E1 (просмотр (71)); T1/S7/SPEC_MIN.md; толкования (42), (101), (123) · R13 (136): простая и рекомендованная — UPR11.HJ5.C1 (138): параметров 3 вместо 9, оценок 3 вместо 45, один общий свободный член вместо 6 групповых, переоценка один раз на старте вместо раза в год; прежняя сохранена отдельной строкой",
+    "decision": "T1/S7/decision.json h5 Z.E2P6 (один коэффициент у суммы ln RV^d + ln RV^w + ln RV^m и один скачок ln J_t, 6 групповых свободных членов вместо 17 бумаг, КЛ1: 8 параметров модели + слой КЛ = 9): потеря +0,104 % граница +0,491 % против точной FINAL — принята (а и б); против прежней рекомендованной T1c10.E1 те же пороги выполнены; E2 и P6 приняты по одиночке, G94, G80, P3 не приняты; реестр вердиктов: воспроизведено (VERIFY_S7B); на full хуже E1 (просмотр (71)); T1/S7/SPEC_MIN.md; толкования (42), (101), (123) · R13 (136): простая и рекомендованная — UPR11.HJ5.C1 (138): параметров 3 вместо 9, оценок 3 вместо 45, один общий свободный член вместо 6 групповых, переоценка один раз на старте вместо раза в год; прежняя сохранена отдельной строкой · R14 (141): простая и рекомендованная — UPR11.HJ5.S1 (141): переоценка раз в 2 года, оценок 15 вместо 45; прежняя сохранена отдельной строкой",
     "roles": []
    },
    "recommended": false,
-   "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
+   "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.S1 по (141))",
    "series": {
     "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL0.dev.parquet": "b668107fc296f050b2abe8653e2b0148de363fd522ce21bd163c6c51697bad8c",
     "data/regen/gl3v/T1/T1S7.h5.Z.E2P6.KL1.dev.parquet": "a9aca40286a13a4d19f9fd2b890740035f3c461dc6350dc0709b314f7ee61e4d",
@@ -1015,7 +1031,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": 0.37378227162636035,
    "d1_full": 0.648719005024958,
    "h": 5,
@@ -1078,7 +1094,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": 0.3741287659173348,
    "d1_full": 0.6490391357580202,
    "h": 5,
@@ -1136,7 +1152,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -1191,7 +1207,7 @@
   },
   {
    "code_group": "T1+kal",
-   "code_sha": "b54dc5c312fb9ac14849be019deaa1145aded5a18eeacf24ce783a3badd360d2",
+   "code_sha": "2975fb8879859ae1e9208396033abfceb5913da7c2125f2c3f77de085cb13c2c",
    "d1_dev": null,
    "d1_full": null,
    "h": 5,
@@ -1257,7 +1273,7 @@
   },
   {
    "code_group": "T1",
-   "code_sha": "485b836f99e53716193e75b55d45af485fd37e6be522c3f65c908bc95697e290",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
    "complexity": {
     "base": {
      "estimates": 45,
@@ -1317,14 +1333,11 @@
    "numbers_source": "пересчёт из рядов UPR11.HJ5.C1 (KL0: слоя калибровки нет)",
    "problems": [],
    "r4": {
-    "decision": "UPR11/decisions_HJ5.json C1 (сочетание R9 и P1: один раз на старте и один общий свободный член; 3 параметра, окно 22 дня, КЛ0; оценок 3 вместо 45 за dev): потеря +2,75 % при допуске 3,0 % против базы T1S7.h5.Z.E2P6; ворота full выполнены (М17 full 0,6890 при цели 0,74; на 2022–2025 +8,96 %, справочно (71)); скачки сохранены (HAR-J, не HAR-RV); точная версия HAR-J не меняется (Ж-327); реестр вердиктов — VERIFY_STATUS_ITOG.csv (строка UPR11.HJ5.C1); UPR11/UPR11.md; толкования (42), (138), Ж-327",
-    "roles": [
-     "simplest",
-     "recommended"
-    ]
+    "decision": "UPR11/decisions_HJ5.json C1 (сочетание R9 и P1: один раз на старте и один общий свободный член; 3 параметра, окно 22 дня, КЛ0; оценок 3 вместо 45 за dev): потеря +2,75 % при допуске 3,0 % против базы T1S7.h5.Z.E2P6; ворота full выполнены (М17 full 0,6890 при цели 0,74; на 2022–2025 +8,96 %, справочно (71)); скачки сохранены (HAR-J, не HAR-RV); точная версия HAR-J не меняется (Ж-327); реестр вердиктов — VERIFY_STATUS_ITOG.csv (строка UPR11.HJ5.C1); UPR11/UPR11.md; толкования (42), (138), Ж-327 · R14 (141): больше не простая и не рекомендованная: простая и рекомендованная — UPR11.HJ5.S1 (141, Ж-329); C1 сохранена отдельной строкой «минимальная, коэффициенты фиксированы» (3 параметра, оценок 3 за dev, один раз на старте); S1 против C1: потеря М17 −8,22 % на full (DM p 0,095), −11,28 % на 2022–2025 (DM p 0,101), UPR11/S1_FULL.md",
+    "roles": []
    },
-   "recommended": true,
-   "role": "simple",
+   "recommended": false,
+   "role": "extra:минимальная, коэффициенты фиксированы",
    "series": {
     "data/regen/gl3v/UPR11/UPR11.HJ5.C1.dev.parquet": "80c708f95ca0c2b1d85b8d9dc8a232fd065efcc685172384e64e6ec48f691954",
     "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet": "3ddc295071799d1466596ab86350df18d09b29a06faf0205c09193c3d4cdc386"
@@ -1349,6 +1362,103 @@
       "VERIFY_STATUS_ITOG.csv: UPR11.HJ5.C1 — воспроизведено с замечаниями (2026-12-01T12:22)"
      ],
      "status": "с замечаниями"
+    }
+   }
+  },
+  {
+   "code_group": "T1",
+   "code_sha": "1ae305c17c344ee0a50c0ee62e62b250740a4bbf446839f139f59dfa84dd65ee",
+   "complexity": {
+    "base": {
+     "estimates": 45,
+     "kl": "KL1",
+     "params": 9,
+     "per_ticker": 6,
+     "reest": 5,
+     "reest_freq": "раз в год",
+     "reest_full": 9,
+     "wall_sec": 0.23877483300000013,
+     "window": 22
+    },
+    "new": {
+     "estimates": 15,
+     "kl": "KL0",
+     "params": 5,
+     "per_ticker": 1,
+     "reest": 3,
+     "reest_freq": "раз в 2 года",
+     "reest_full": 5,
+     "wall_sec": 0.03905124999999998,
+     "window": 22
+    },
+    "source": "UPR11/decisions_HJ5.json (cx); UPR11/UPR11.md п. 2"
+   },
+   "d1_dev": 0.38004886996061893,
+   "d1_full": 0.6470335174455214,
+   "files_by_window": {
+    "dev": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet"
+     ]
+    ],
+    "full": [
+     [
+      "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet"
+     ]
+    ]
+   },
+   "h": 5,
+   "kl": "KL0",
+   "m17_dev": 0.38020513474019735,
+   "m17_full_cal": 0.6323739307243138,
+   "m17_full_raw": 0.6323739307243138,
+   "model": "HAR-J",
+   "n_inputs": 5.0,
+   "numbers": {
+    "d1_dev": 0.38004886996061893,
+    "d1_dev_raw": 0.38004886996061893,
+    "d1_full": 0.6470335174455214,
+    "d1_full_raw": 0.6470335174455214,
+    "m17_dev": 0.38020513474019735,
+    "m17_dev_raw": 0.38020513474019735,
+    "m17_full": 0.6323739307243138,
+    "m17_full_raw": 0.6323739307243138
+   },
+   "numbers_source": "пересчёт из рядов UPR11.HJ5.S1 (KL0: слоя калибровки нет)",
+   "problems": [],
+   "r4": {
+    "decision": "UPR11/decisions_HJ5.json S1 (переоценка раз в 2 года вместо одного раза на старте у C1; 5 параметров: 3 наклона с учётом скачка, 1 общий свободный член, σ̂²; окно 22 дня, КЛ0; оценок 15 вместо 45 за dev, переоценок 3): потеря +1,54 % при допуске 3,0 % против базы T1S7.h5.Z.E2P6; ворота full выполнены (М17 full 0,6324 при цели 0,74; на 2022–2025 0,9335, справочно (71)); скачки сохранены (HAR-J, не HAR-RV); точная версия HAR-J не меняется (Ж-327); реестр вердиктов — VERIFY_STATUS_ITOG.csv (строка UPR11.HJ5.S1); UPR11/S1_FULL.md, VERIFY_S1.md; толкования (42), (141), Ж-329",
+    "roles": [
+     "simplest",
+     "recommended"
+    ]
+   },
+   "recommended": true,
+   "role": "simple",
+   "series": {
+    "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet": "25c88165d09e71ab57a7bdccdfa501cfc58d07de3429ac4d06b04b8ff3f144bc",
+    "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet": "f3690381bc5caba75776c797b6da39e56b5b26111aa59679479783a24a843e0f"
+   },
+   "series_id": "UPR11.HJ5.S1",
+   "team": "T1",
+   "verify": {
+    "kl": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ5.S1 — воспроизведено (2026-12-01 23:01)"
+     ],
+     "status": "воспроизведено"
+    },
+    "raw": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ5.S1 — воспроизведено (2026-12-01 23:01)"
+     ],
+     "status": "воспроизведено"
+    },
+    "required": {
+     "refs": [
+      "VERIFY_STATUS_ITOG.csv: UPR11.HJ5.S1 — воспроизведено (2026-12-01 23:01)"
+     ],
+     "status": "воспроизведено"
     }
    }
   },

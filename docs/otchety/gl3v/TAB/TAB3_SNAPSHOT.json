@@ -1,10 +1,10 @@
 {
  "fix": {
   "1": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "file": "docs/otchety/gl3v/FIX/FIX_h1.json",
-   "file_sha": "0327990234f6cb05b494ed3572a6ec80025df34c925ab40ce5d57b8e89c304e2",
-   "release": 13,
+   "file_sha": "1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c",
+   "release": 14,
    "versions": [
     {
      "files": [
@@ -403,10 +403,10 @@
    ]
   },
   "22": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "file": "docs/otchety/gl3v/FIX/FIX_h22.json",
-   "file_sha": "60f82d2eb01fc241aa1e93dfb7ad2d4b4d0d04c32c6a36438d18b7d3c5c25236",
-   "release": 13,
+   "file_sha": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
+   "release": 14,
    "versions": [
     {
      "files": [
@@ -777,10 +777,10 @@
    ]
   },
   "5": {
-   "commit": "ac7437bebc617db9851c54c52a40b0861123fad1",
+   "commit": "9010324dacb0f304d47269c6e752b7b4086f16b6",
    "file": "docs/otchety/gl3v/FIX/FIX_h5.json",
-   "file_sha": "33459227785f14fb16b883a84ee6834ae25df1cb68a23aac358c915bd5fba02d",
-   "release": 13,
+   "file_sha": "6228369592cb7fb03dd98e45a86fe222a3237b1e705313472009d085fa61cdd0",
+   "release": 14,
    "versions": [
     {
      "files": [
@@ -815,7 +815,7 @@
       "m17_dev": 0.3744272085432785
      },
      "recommended": false,
-     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.C1 по (138))",
+     "role": "extra:прежняя простая и рекомендованная (вытеснена UPR11.HJ5.S1 по (141))",
      "roles": [],
      "series_id": "T1S7.h5.Z.E2P6",
      "team": "T1"
@@ -915,12 +915,9 @@
      "numbers": {
       "m17_dev": 0.3847369177222606
      },
-     "recommended": true,
-     "role": "simple",
-     "roles": [
-      "simplest",
-      "recommended"
-     ],
+     "recommended": false,
+     "role": "extra:минимальная, коэффициенты фиксированы",
+     "roles": [],
      "s2": {
       "files_by_window": {
        "dev": [
@@ -943,6 +940,49 @@
       "series_id": "UPR11.HJ5.C1"
      },
      "series_id": "UPR11.HJ5.C1",
+     "team": "T1"
+    },
+    {
+     "files": [
+      "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet"
+     ],
+     "h": 5,
+     "kl": "KL0",
+     "m17_full_cal": 0.6323739307243138,
+     "m17_full_raw": 0.6323739307243138,
+     "model": "HAR-J",
+     "n_inputs": 5.0,
+     "numbers": {
+      "m17_dev": 0.38020513474019735
+     },
+     "recommended": true,
+     "role": "simple",
+     "roles": [
+      "simplest",
+      "recommended"
+     ],
+     "s2": {
+      "files_by_window": {
+       "dev": [
+        [
+         "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet"
+        ]
+       ],
+       "full": [
+        [
+         "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet"
+        ]
+       ]
+      },
+      "h": 5,
+      "kl": "KL0",
+      "series": {
+       "data/regen/gl3v/UPR11/UPR11.HJ5.S1.dev.parquet": "25c88165d09e71ab57a7bdccdfa501cfc58d07de3429ac4d06b04b8ff3f144bc",
+       "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet": "f3690381bc5caba75776c797b6da39e56b5b26111aa59679479783a24a843e0f"
+      },
+      "series_id": "UPR11.HJ5.S1"
+     },
+     "series_id": "UPR11.HJ5.S1",
      "team": "T1"
     },
     {
@@ -1597,6 +1637,7 @@
   "data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet": "2ac1e8d0dd439c8276187e2f9631e3d2551a58d14492e3b319fd02adc1928761",
   "data/regen/gl3v/UPR11/UPR11.HJ1.R9.full.parquet": "c378da6af82b57ebaf8a7df8f61d10265af7f1d8e4dc52aaf7e0d0de1534e03b",
   "data/regen/gl3v/UPR11/UPR11.HJ5.C1.full.parquet": "3ddc295071799d1466596ab86350df18d09b29a06faf0205c09193c3d4cdc386",
+  "data/regen/gl3v/UPR11/UPR11.HJ5.S1.full.parquet": "f3690381bc5caba75776c797b6da39e56b5b26111aa59679479783a24a843e0f",
   "data/regen/gl3v/UPR8/UPR8.HJ22.N1_full.parquet": "ebf2563f7dce21ce7109f0d3d9d7aa9090565ba5121c5ccc05cd92119846cf37",
   "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s42.parquet": "1cf003ea1d0dd2c0e92891cff902a43e4e0b19a40ed0e0b90ffa2db68cdc1235",
   "data/regen/gl3v/UPR8/UPR8.LG5.GF175_add_s43.parquet": "93e143e139ed1dfae3642a7f655417344f71b600a02cba9b8d6318fbb8238ef1",
@@ -1626,7 +1667,7 @@
   "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "30931f15e0dfba42dba23ea671d80b2da1956dc9645b7fe3f6bc3501dfeb1904",
   "docs/otchety/gl3v/STAT/FINAL_ZH2.csv": "245f2fb9cbcc9e5b4b5ab8a47414b8179074aab4c43d39076ff12c8f1fcd8df1",
   "docs/otchety/gl3v/STAT/NI_FIX.csv": "7ac3ba617e9aa3bbf02ea9a2673cd563be16f87c0056c03cc9b48b8bed1205eb",
-  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "cdce232cae2d67af224d847f346d38d83e134f7f607e86649af26a4242610d10",
+  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "54cc31bbd956410a15af2553733572e16418df24a410d4b52402caabc0b969cb",
   "docs/otchety/gl3v/TAB/TAB_CELLS.csv": "5d9e8d4050fa70cd510b47c38ca447a11beb0f1169f2024b079d1e0f8c0b9111",
   "docs/otchety/gl3v/audit/A1_dm_recompute.csv": "c26dacec587d48d938dcf5767ef3bf64ea130af1baea1e1b15937b8b4c395562",
   "docs/otchety/gl3v/audit/A1_rmse_mae_recompute.csv": "dab8301c102872eafa8f06f6a5c2e6184102fb81c4762cde5f85b3fe724325af"
