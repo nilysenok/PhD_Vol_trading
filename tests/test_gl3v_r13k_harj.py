@@ -7,13 +7,14 @@ import pytest
 from models_v2.gl3v.common import fix_h, fix_h_r4 as R4, fix_h_s12 as S12, fix_h_s13 as S13, fix_h_s14 as S14, fix_h_src as S, fix_h_ver as V
 
 OLD = {1: ("T1S5.h1.Z.K1E1", "KL0"), 5: ("T1S7.h5.Z.E2P6", "KL1")}
-NEW = {1: "UPR11.HJ1.R9", 5: "UPR11.HJ5.C1"}
+NEW = {1: "UPR11.HJ1.R9", 5: "UPR11.HJ5.C1"}  # версии R13; в R14 у h5 C1 — отдельная строка «минимальная», не простая
+SIMPLE = {1: "UPR11.HJ1.R9", 5: "UPR11.HJ5.S1"}  # простая и рекомендованная с R14 (141, Ж-329)
 EXACT = {1: "T1-FULL-FINAL", 5: "T1c10.E1"}
 
 
 def _verdicts(monkeypatch, status="воспроизведено"):
     """Реестр с вердиктом проверки UPR11 (его пишет координатор после независимой проверки)."""
-    rows = V.read_registry() + [(i, status, status, "t") for i in NEW.values()]
+    rows = V.read_registry() + [(i, status, status, "t") for i in set(NEW.values()) | set(SIMPLE.values())]
     monkeypatch.setattr(V, "read_registry", lambda path=V.REGISTRY: rows)
 
 
@@ -26,8 +27,12 @@ def test_roles_and_exact_unchanged(monkeypatch, h):
     _verdicts(monkeypatch)
     pl = fix_h.plan(h)
     vs = _t1(pl)
-    new, old, ex = vs[(NEW[h], "KL0")], vs[OLD[h]], next(v for v in vs.values() if v["series_id"] == EXACT[h])
+    """R14: простая у h5 — S1 (роли из плана, не литералом версии R13); C1 h5 — отдельная строка «минимальная», не рекомендованная."""
+    new, old, ex = vs[(SIMPLE[h], "KL0")], vs[OLD[h]], next(v for v in vs.values() if v["series_id"] == EXACT[h])
     assert (new["role"], new["recommended"]) == ("simple", True)
+    if h == 5:
+        c1 = vs[(NEW[5], "KL0")]
+        assert c1["role"].startswith("extra:минимальная") and c1["recommended"] is False
     assert old["role"].startswith("extra:прежняя простая и рекомендованная") and old["recommended"] is False
     assert (ex["role"], ex["recommended"]) == ("exact", False)  # точная HAR-J не меняется (Ж-327)
     assert sum(v["recommended"] for v in vs.values() if v["model"] == "HAR-J") == 1  # HAR-C — отдельная модель со своей рекомендованной
@@ -38,11 +43,11 @@ def test_roles_and_exact_unchanged(monkeypatch, h):
 def test_without_verdict_freeze_is_refused_only_for_that(monkeypatch, h):
     """Заморозка только после вердикта «воспроизведено» по UPR11: нет строки в реестре — единственное препятствие.
     Боевой реестр уже содержит вердикт (01.12), поэтому строки версии UPR11 из него убираются подменой читателя (класс № 224 г)."""
-    rows = [r for r in V.read_registry() if not str(r[0]).startswith(NEW[h])]
+    rows = [r for r in V.read_registry() if not str(r[0]).startswith(SIMPLE[h])]  # R14: у h5 вердикт нужен S1
     monkeypatch.setattr(V, "read_registry", lambda path=V.REGISTRY: rows)
     pl = fix_h.plan(h)
     bl = fix_h.blockers(pl)
-    assert len(bl) == 1 and NEW[h] in bl[0] and "нет вердикта" in bl[0]
+    assert len(bl) == 1 and SIMPLE[h] in bl[0] and "нет вердикта" in bl[0]
 
 
 def test_unreproduced_verdict_blocks(monkeypatch):

@@ -94,12 +94,13 @@ def test_republish_check_fresh_for_snapshot_release_and_red_for_live(old_state, 
     assert live and all("не того выпуска" in b for b in live)
 
 
-def test_check_takes_units_from_snapshot_not_rebuilt(old_state, old_fix, monkeypatch):
+def test_check_rebuilds_units_from_manifests_not_taken_from_snapshot(old_state, old_fix, monkeypatch):
+    """R14 (Ж-332, Ж-328): вместо прежнего свойства «единицы из снимка, не пересобраны» (R13) — `--check` берёт единицы из манифестов и пересчитывает из рядов."""
     reg, doc, dat = old_state
-    boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("check пересобрал единицы из FIX"))  # noqa: E731
-    monkeypatch.setattr(spec, "all_units", boom)
-    monkeypatch.setattr(spec, "units_all", boom)
-    assert run.check(doc, dat, reg, old_fix) == []
+    calls = []
+    real = spec.units_all
+    monkeypatch.setattr(spec, "units_all", lambda *a, **k: (calls.append(a), real(*a, **k))[1])
+    assert run.check(doc, dat, reg, old_fix) == [] and calls, "check не пересобрал единицы из манифестов"
 
 
 def test_check_reads_manifests_only_from_given_fix_dir(old_state, old_fix, monkeypatch):
@@ -131,15 +132,34 @@ def test_no_snapshot_and_tampered_snapshot_refuse(old_state):
 
 
 def test_snapshot_unit_with_substituted_number_is_caught(old_state, old_fix):
-    """Согласованная подмена (sha пересчитан): число манифеста в снимке не сходится с пересчётом ряда (манифесты — свежие для снимка, R13)."""
+    """R14: подмена числа в снимке (sha пересчитан) — единицы берутся из манифестов, не из снимка, поэтому снимок расходится с ними: красный (прежде — ValueError «манифест», R13)."""
     reg, doc, dat = old_state
     s = json.loads((doc / spec.SNAP_NAME).read_text(encoding="utf-8"))
     u = next(x for x in s["units"] if x["src"] == "fix")
     u["m17_full"] += 0.01
     s["units_sha256"] = hashlib.sha256(json.dumps(s["units"], sort_keys=True).encode()).hexdigest()
     (doc / spec.SNAP_NAME).write_text(json.dumps(s), encoding="utf-8")
-    with pytest.raises(ValueError, match="манифест"):
-        run.check(doc, dat, reg, old_fix)
+    bad = run.check(doc, dat, reg, old_fix)
+    assert any("список единиц снимка не совпал" in b for b in bad)
+
+
+def test_consistent_substitution_of_snapshot_and_table_is_caught(old_state, old_fix):
+    """Мутант «снимок и таблица подменены согласованно» (R14): число подменено и в снимке (sha пересчитан), и в `T2019.csv` — пересборка из рядов краснит файл."""
+    reg, doc, dat = old_state
+    s = json.loads((doc / spec.SNAP_NAME).read_text(encoding="utf-8"))
+    u = next(x for x in s["units"] if x["src"] == "fix")
+    u["m17_full"] += 0.01
+    s["units_sha256"] = hashlib.sha256(json.dumps(s["units"], sort_keys=True).encode()).hexdigest()
+    (doc / spec.SNAP_NAME).write_text(json.dumps(s), encoding="utf-8")
+    rows = list(csv.DictReader(open(doc / "T2019.csv", encoding="utf-8")))
+    k = next(i for i, r in enumerate(rows) if r["tag"] in ("both", "exact", "rec"))
+    rows[k]["qlike_pool"] = repr(float(rows[k]["qlike_pool"]) + 0.01)
+    with open(doc / "T2019.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    bad = run.check(doc, dat, reg, old_fix)
+    assert any("T2019.csv: файл не совпал с пересборкой" in b for b in bad)
 
 
 def test_snapshot_keeps_manifest_sha(old_state, old_fix):

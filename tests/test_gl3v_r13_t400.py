@@ -21,7 +21,8 @@ def _t3(pl):
 
 
 def test_release_is_13():
-    assert R4.RELEASE == 13
+    """Закрытый R13 живёт в архиве; в дереве R14+ проверяем, что выпуск не ниже 13 (перевод с `== 13`)."""
+    assert R4.RELEASE >= 13
 
 
 def test_roles_t400_simple_recommended_f3_exact_not_recommended(plan22):

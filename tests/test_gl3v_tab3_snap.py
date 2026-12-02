@@ -1,6 +1,7 @@
 """Р4-TAB3: снимок входов (класс № 178), отказ на неизвестный флаг, 63 значения в записанном файле."""
 import csv
 import hashlib
+import re
 from pathlib import Path
 
 import pytest
@@ -26,22 +27,45 @@ def test_verify_names_changed_input(tmp_path, monkeypatch):
     assert S.verify(snap) == ["вход изменён после --write: in.csv"]
 
 
-def test_check_does_not_read_live_fix_manifests(monkeypatch):
-    """Переиздание FIX после `--write` не краснит `--check`: живые FIX_h*.json не читаются, `S.build` не вызывается."""
-    seen = []
-    orig_rt, orig_rb = Path.read_text, Path.read_bytes
+def test_check_rebuilds_from_live_manifests_and_series(monkeypatch):
+    """R14 (Ж-332, Ж-328): вместо прежнего свойства «`--check` не читает живые FIX» (R13) — `--check` пересобирает таблицы из живых манифестов (`S.build`) и читает FIX_h*.json."""
+    seen, calls = [], []
+    orig_rt, orig_rb, real = Path.read_text, Path.read_bytes, S.build
     monkeypatch.setattr(Path, "read_text", lambda s, *a, **k: (seen.append(s.name), orig_rt(s, *a, **k))[1])
     monkeypatch.setattr(Path, "read_bytes", lambda s, *a, **k: (seen.append(s.name), orig_rb(s, *a, **k))[1])
-    monkeypatch.setattr(S, "build", lambda: (_ for _ in ()).throw(AssertionError("--check читает живой FIX")))
+    monkeypatch.setattr(S, "build", lambda: (calls.append(1), real())[1])
     assert M._check() == 0
-    assert not [n for n in seen if n.startswith("FIX_h") and n.endswith(".json")]
+    assert calls and [n for n in seen if n.startswith("FIX_h") and n.endswith(".json")]
 
 
-def test_mutation_check_reads_live_fix_is_detected(monkeypatch):
-    """Мутант: `--check` вызывает `S.build()` (читает FIX) — тест выше падает на этом вызове."""
-    monkeypatch.setattr(S, "build", lambda: (_ for _ in ()).throw(AssertionError("--check читает живой FIX")))
-    with pytest.raises(AssertionError):
-        S.build()
+def _bump(x):
+    """Подменить первое число в структуре снимка (глубоко), вернуть копию."""
+    done = []
+
+    def go(v):
+        if isinstance(v, dict):
+            return {k: go(w) for k, w in v.items()}
+        if isinstance(v, list):
+            return [go(w) for w in v]
+        if isinstance(v, float) and not done:
+            done.append(1)
+            return v + 0.01
+        return v
+    return go(x)
+
+
+def test_consistent_substitution_of_snapshot_and_table_is_caught(monkeypatch, tmp_path):
+    """Мутант «снимок и таблица подменены согласованно»: число подменено и в снимке (sha входов «сошёлся»), и в `TAB_ITOG_*` — пересборка из рядов краснит выпуск."""
+    for p in TAB.glob("TAB_ITOG_*"):
+        (tmp_path / p.name).write_bytes(p.read_bytes())
+    t = next(p for p in sorted(tmp_path.glob("TAB_ITOG_*.csv")))
+    t.write_text(re.sub(r"\d", lambda m: str((int(m.group()) + 1) % 10), t.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+    stored = _bump(S.read())
+    assert stored != S.read()
+    monkeypatch.setattr(spec, "TAB", tmp_path)
+    monkeypatch.setattr(S, "read", lambda: stored)
+    monkeypatch.setattr(S, "verify", lambda snap: [])
+    assert M._check() == 1
 
 
 def test_63_values_one_version_per_model_h():

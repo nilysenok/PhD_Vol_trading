@@ -31,10 +31,18 @@ def test_main_column_is_m9_without_signal_and_equals_r11(O):
         assert all(x["m_main"] == 9 for x in fam)
 
 
-def test_with_signal_actual_m3_and_reference_m3_next_to_main(O):
+def test_with_signal_m9_family_as_in_release_and_reference_m3_next_to_main(O):
+    """R14 (Ж-332): с сигналом основная колонка — m = 9 (3 пары h1 с сигналом + 6 пар h5, h22 без сигнала); m = 3 — справочно рядом.
+    Ожидание считается из сырых p строк, не литералом (прежнее свойство «m = 3 основной, p_holm_m9 = NaN» закреплял R13)."""
+    for w in V.WINDOWS:
+        sig = [x for x in O["rows"] if x["variant"] == "с сигналом" and x["window"] == w]
+        oth = [x for x in O["other"] if x["variant"] == "без сигнала" and x["window"] == w and x["h"] in (5, 22)]
+        assert len(sig) == 3 and len(oth) == 6
+        want = stats.holm([x["p_dm"] for x in sig + oth], 9)[:3]
+        assert [x["p_holm_m9"] for x in sig] == pytest.approx(list(want))
+        assert all(x["m_main"] == V.M_MAIN == 9 and x["m_ref"] == 3 and not np.isnan(x["p_holm_m9"]) for x in sig)
+        assert [x["p_holm"] for x in sig] == pytest.approx(list(stats.holm([x["p_dm"] for x in sig], 3)))  # справочно: семейство из 3 моделей h1
     for x in O["rows"]:
-        if x["variant"] == "с сигналом":
-            assert x["m_main"] == 3 and np.isnan(x["p_holm_m9"])
         assert x["p_holm"] >= x["p_dm"] and x["p_holm_m9"] != x["p_holm"] if x["variant"] == "без сигнала" else True
     nos = [x for x in O["rows"] if x["variant"] == "без сигнала" and x["window"] == "full"]
     assert all(x["p_holm_m9"] >= x["p_holm"] for x in nos)                 # m = 9 строже m = 3
@@ -42,7 +50,7 @@ def test_with_signal_actual_m3_and_reference_m3_next_to_main(O):
 
 def test_report_text_has_both_versions_and_missing_pairs():
     md = (V.OUT / "K1S_VKL_H1.md").read_text(encoding="utf-8")
-    assert "m = 9" in md and "поправка на 3 сравнения (справочно)" in md and "фактическое" in md
+    assert "m = 9" in md and "поправка на 3 сравнения (справочно)" in md and "3 пары h1 с сигналом + 6 пар h5, h22 без сигнала" in md  # R14: «фактическое m = 3» заменено на m = 9 с составом семейства
     assert "Пары без ряда с сигналом" in md and md.count("GJR-GARCH") == 1 and "LSTM" in md and "GRU" in md
 
 
