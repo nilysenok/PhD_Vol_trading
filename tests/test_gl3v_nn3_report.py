@@ -1,6 +1,8 @@
 """Р3-NN: таблицы отчёта на синтетике (знак «простой − основной», DM к FINAL, Холм по N), N по своим id, строка КЛ1. Тест в сеть не ходит."""
 from __future__ import annotations
 
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
+
 import numpy as np
 import pandas as pd
 import pytest

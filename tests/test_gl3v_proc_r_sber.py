@@ -3,6 +3,8 @@
 Не сверяется целиком `r_walk.choose` / `fit_month`: они обучают архитектуры A2 / C-K с 6 параметрами и стартами по seed, линейной формы в них нет."""
 from __future__ import annotations
 
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
+
 from types import SimpleNamespace
 
 import numpy as np

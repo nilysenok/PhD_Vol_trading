@@ -1,6 +1,8 @@
 """Р3-TST3: отказ на неизвестном флаге без записи (все CLI круга 3), журнал запусков, N гибкого GJR по чужим ключам."""
 from __future__ import annotations
 
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
+
 import hashlib
 import subprocess
 import sys

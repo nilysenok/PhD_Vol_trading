@@ -32,7 +32,7 @@ def _rows(doc):
 def test_upr11_rows_come_from_series_sources():
     rows = _rows(harj.build(Src(ROOT)))
     steps = harj.upr11_steps(Src(ROOT))
-    for sid, h in (("UPR11.HJ1.R9", "1"), ("UPR11.HJ5.C1", "5")):
+    for sid, h in (("UPR11.HJ1.R9", "1"), ("UPR11.HJ5.S1", "5")):  # R14: простая h5 — S1; C1 — extra (Ж-332), см. тест ниже
         r = rows[(sid, h)]
         assert r[4] == "да"
         assert steps[sid]["cfg"]["jump"] is True
@@ -51,10 +51,10 @@ def test_mutation_upr11_version_not_found_is_refused(monkeypatch):
 
     def lost(src):
         d = real(src)
-        d.pop("UPR11.HJ5.C1")
+        d.pop("UPR11.HJ5.S1")
         return d
     monkeypatch.setattr(harj, "upr11_steps", lost)
-    with pytest.raises(OtdError, match="UPR11.HJ5.C1"):
+    with pytest.raises(OtdError, match="UPR11.HJ5.S1"):
         harj.build(Src(ROOT))
 
 

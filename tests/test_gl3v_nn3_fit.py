@@ -1,6 +1,8 @@
 """Р3-NN: ширина сети, побитное совпадение с основным кэшем при hidden = 64, ключ кэша и регистрация до счёта. Тест в сеть не ходит; обучает один шаг (≈ 20 с)."""
 from __future__ import annotations
 
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
+
 import numpy as np
 import pandas as pd
 import pytest

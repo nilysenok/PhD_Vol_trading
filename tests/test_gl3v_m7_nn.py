@@ -1,4 +1,5 @@
 """M7-R, LSTM/GRU: очистка по t⁺, PIT признаков, одинаковость кэша dev/full, зёрна, охрана регистрации, дыра в прогнозе."""
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
 import numpy as np
 import pandas as pd
 import pytest

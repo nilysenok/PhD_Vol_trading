@@ -124,8 +124,11 @@ def test_h22_untouched_and_overlay_known_answer(tmp_path):
     rows = R4._read(S.DOCS / R4.SPEC)
     assert not (S.DOCS / S13.SPEC13).exists()  # слито в FIX_R4_SPEC.csv: читаем слитую спецификацию
     got = {r["series_id"]: (r["role"][:6], r["rec"]) for r in rows}
-    for h in (1, 5):
-        assert got[OLD[h][0]] == ("extra:", "нет") and got[NEW[h]] == ("simple", "да")
+    for h in (1, 5):  # выпуск R14: простая и рекомендованная — SIMPLE (h5 — S1); прежняя — extra
+        assert got[OLD[h][0]] == ("extra:", "нет") and got[SIMPLE[h]] == ("simple", "да")
+    # Ж-332: C1 h5 — отдельная строка «минимальная, коэффициенты фиксированы», не простая и не рекомендованная
+    role = next(r["role"] for r in rows if r["series_id"] == NEW[5])
+    assert role.startswith("extra:минимальная") and got[NEW[5]][1] == "нет"
 
 
 def test_plan_note_states_freeze_condition():

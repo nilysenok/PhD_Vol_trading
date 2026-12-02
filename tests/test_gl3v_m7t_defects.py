@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import models_v2.s14  # noqa: F401  № 152: torch на 1 поток до любых вычислений torch (lightgbm/xgboost в том же процессе)
+
 import pytest
 
 import gl3v_m7t_helpers as H
