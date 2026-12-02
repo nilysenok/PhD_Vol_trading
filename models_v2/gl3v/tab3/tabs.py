@@ -85,9 +85,17 @@ def t35(inp: Inputs, res) -> list:
     out = []
     for m in ("Гибрид", "LightGBM", "XGBoost", "HAR-J", "LSTM", "GRU", "GJR-GARCH"):
         for h in spec.HS:
-            out.append(cell19(inp, "3.5", "3.6", LABEL[m], f"H = {h}", m, h) | {"строка": m})
+            c = cell19(inp, "3.5", "3.6", LABEL[m], f"H = {h}", m, h) | {"строка": m}
+            if m == "HAR-J":  # R14 (Ж-332): рядом с гибридом — сильнейшая (точная) HAR-J; простая (рекомендованная) — отдельной строкой
+                ex, rc = t19v(inp, m, h)
+                c |= {"итоговый": num(ex["qlike_m17"]), "объяснение": f"сильнейшая (точная) версия {ex['series_id']} рядом с гибридом (R14); простая (рекомендованная) — строка «HAR-J (простая)»"}
+                out.append(c)
+                out.append(mk("3.5", "HAR-J (простая)", f"H = {h}", None, None, None, num(rc["qlike_m17"]), "посчитано", f"{T19_SRC}", T19_AGG, rc["n"],
+                              f"простая (рекомендованная) версия {rc['series_id']}; исходного числа диссертации у неё нет (число диссертации — у строки «HAR-J»)"))
+                continue
+            out.append(c)
     for h in spec.HS:
-        rcs = {m: t19v(inp, m, h)[1] for m in spec.MODELS}
+        rcs = {m: t19v(inp, m, h)[0 if m == "HAR-J" else 1] for m in spec.MODELS}  # HAR-J — точная (сильнейшая), как в строке таблицы
         vals = {m: num(r["qlike_m17"]) for m, r in rcs.items() if r and r["tag"] != "res"}  # резерв — копия чужого ряда, на первое место не претендует (47)
         best = min(vals, key=vals.get)
         kind = "посчитан" if rcs["Гибрид"] and rcs["Гибрид"]["tag"] == "hyb" else "резерв, в сравнение не входит (47)"

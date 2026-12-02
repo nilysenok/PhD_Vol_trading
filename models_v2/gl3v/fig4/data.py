@@ -72,10 +72,11 @@ def _cat(fig, c: Ctx) -> list:
 def _year_val(c: Ctx, m: str, h: int, y: int) -> tuple:
     """(значение, статус): общие ключи семи рядов; 2017 — свои ключи модели (год на общих ключах не определён)."""
     r = c.res[h]
-    v = r["by_year"][m].get(y) if m in r["by_year"] else None
+    by_year, own_by_year = ((r["hjx"]["by_year"], r["hjx"]["own_by_year"]) if m == "HAR-J" else (r["by_year"].get(m), r["own_by_year"].get(m)))  # R14: рядом с гибридом — точная HAR-J
+    v = by_year.get(y) if by_year is not None else None
     if v is not None and math.isfinite(v):
         return float(v), "ок"
-    own = r["own_by_year"].get(m, {}).get(y)
+    own = own_by_year.get(y) if own_by_year is not None else None
     if own is not None and math.isfinite(own):
         return float(own), "свои ключи модели (на общих ключах год не определён)"
     return None, WAIT
@@ -90,12 +91,12 @@ def _repro_year(c: Ctx, m: str, h: int, y: int):
 def _year(fig, c: Ctx) -> list:
     r, rows = c.res[fig.h], []
     for m in fig.models:
-        meta = r["meta"][m]
+        meta = r["hjx"]["meta"] if m == "HAR-J" else r["meta"][m]  # R14 (Ж-332): HAR-J рядом с гибридом — сильнейшая (точная) версия
         ver = meta["label"] if "label" in meta else f"нет: {meta.get('wait', '')}"
-        full = r["rows"][m]["qlike_m17"] if m in r["rows"] else None
+        full = r["hjx"]["row"]["qlike_m17"] if m == "HAR-J" else (r["rows"][m]["qlike_m17"] if m in r["rows"] else None)
         for y in spec.YEARS:
             v, st = _year_val(c, m, fig.h, y)
-            srcname = ("TAB_ITOG_3.2.csv, столбец «итоговый» (2017 — «исправленный»)" if m == "HAR-J"
+            srcname = ("TAB_ITOG_3.2_HJX.csv, столбец «итоговый» (2017 — «исправленный»): точная HAR-J" if m == "HAR-J"
                        else "ряд версии из снимка TAB3 (те же ряды и ключи, что в TAB_ITOG_3.6)")
             rows.append(_row(fig, m, y, первоначальная=c.orig[fig.num][m][y], воспроизведённая=_repro_year(c, m, fig.h, y),
                              итоговая=v, статус=st, версия=ver, источник_итоговой=srcname, **{"полная_М17_табл_3.6": full}))

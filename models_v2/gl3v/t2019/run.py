@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -105,19 +106,33 @@ def write(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = ree
     spec.save_snapshot(doc, units, fix_dir)
 
 
+TOL_CHECK = 0.0  # допуск сверки записанных файлов с пересборкой: текст таблицы (6 знаков CSV) и ряды parquet — побитно; число манифеста против пересчёта М17 — `calc.TOL_FIX` (1,5·10⁻⁴)
+
+
+def _canon(units: list) -> str:
+    return json.dumps(units, sort_keys=True, ensure_ascii=False)
+
+
 def check(doc: Path = spec.DOC, data_dir: Path = spec.OUT_DATA, path: Path = reestr.REESTR, fix_dir: Path = spec.FIX_DIR) -> list:
-    """Замечания (пусто — всё сходится). Ничего не пишет. Единицы — из снимка `--write`; манифесты FIX (`fix_dir`) читаются только ради свежести снимка (`spec.stale`, R13): снимок другого выпуска — красный."""
+    """Замечания (пусто — всё сходится). Ничего не пишет. R14: основание «ок» — пересборка из рядов по живым манифестам FIX (`fix_dir`): единицы берутся из манифестов,
+    М17 теста 2019 и ряды считаются заново, записанные `T2019.csv`, `T2019.md`, ряды — сверка с допуском `TOL_CHECK`. Снимок `--write` — журнал входов: он сверяется с живыми манифестами (свежесть `spec.stale`, список единиц),
+    но «ок» не даёт: согласованная подмена снимка и таблицы не проходит, потому что единицы и числа берутся не из снимка."""
     try:
-        units = spec.load_snapshot(doc)
+        snap_units = spec.load_snapshot(doc)
     except ValueError as e:
         return [str(e)]
-    if units is None:
+    if snap_units is None:
         return [f"{spec.SNAP_NAME}: нет снимка единиц (сначала --write)"]
     old = spec.stale(doc, fix_dir)  # R13: снимок не того выпуска FIX — красный, а не зелёный по устаревшему входу
     if old:
         return old
-    csv_text, md_text, frames = outputs(path, fix_dir, doc, units)
-    bad = [f"{n}: файл не совпал с пересборкой" for n, t in (("T2019.csv", csv_text), ("T2019.md", md_text))
+    units = spec.units_all(fix_dir)  # R14: единицы — из живых манифестов, не из снимка
+    bad = [] if _canon(units) == _canon(snap_units) else [f"{spec.SNAP_NAME}: список единиц снимка не совпал с живыми манифестами (журнал входов расходится): сначала --write"]
+    try:
+        csv_text, md_text, frames = outputs(path, fix_dir, doc, units)
+    except ValueError as e:  # число манифеста не сошлось с пересчётом М17 (`calc.check_manifest`)
+        return bad + [str(e)]
+    bad += [f"{n}: файл не совпал с пересборкой" for n, t in (("T2019.csv", csv_text), ("T2019.md", md_text))
            if not (Path(doc) / n).exists() or (Path(doc) / n).read_text(encoding="utf-8") != t]
     for (id_, h), fr in frames.items():
         p = Path(data_dir) / f"{id_}_h{h}.parquet"

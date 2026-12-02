@@ -23,6 +23,14 @@ def version_of(snap: dict, model: str, h: int) -> dict:
     return {"files": v["files"], "series_id": v["series_id"], "kl": v["kl"], "label": f"{v['series_id']} ({v['kl']}), рекомендованная", "calib": v.get("calib"), "s2": v.get("s2")}
 
 
+def version_exact(snap: dict, model: str, h: int) -> dict:
+    """Описание ряда точной (сильнейшей, толкование (126)) версии модели на горизонте — как `version_of`, но роль `exact` манифеста."""
+    v = S.exact(snap, model, h)
+    if v is None:
+        raise SystemExit(f"{model} h={h}: в снимке FIX нет точной версии")
+    return {"files": v["files"], "series_id": v["series_id"], "kl": v["kl"], "label": f"{v['series_id']} ({v['kl']}), точная (сильнейшая)", "calib": v.get("calib"), "s2": v.get("s2")}
+
+
 def frames_of(x: dict) -> list:
     """Кадры ряда клетки: сохранённые файлы или (US.*) калибровка КЛ по закрытым парам из `us.sel` без обучения."""
     if x.get("frame"):  # канал гибрида: файл и столбцы — из блока `hybrid` манифеста (f = exp ln F)
@@ -40,8 +48,16 @@ def per_h(snap: dict, h: int) -> dict:
     """Все семь моделей на горизонте: общий набор ключей, строки метрик, годы, бумаги, зёрна."""
     meta = {m: version_of(snap, m, h) for m in spec.MODELS}
     frames = {m: frames_of(x) for m, x in meta.items() if "files" in x}
+    hjx_meta = version_exact(snap, "HAR-J", h)  # R14: сильнейшая HAR-J рядом с гибридом; в `rows`, `F`, `ql_rows` и в 63 значения не входит
     keys, F = metr.align(frames)
+    keys8, F8 = metr.align({**frames, spec.HJX: frames_of(hjx_meta)})
+    if len(keys8) != len(keys):  # точная HAR-J на других ключах сузила бы общий набор семи рядов — не молча
+        raise SystemExit(f"h={h}: ключи точной HAR-J ({len(keys8)}) не совпали с общими ключами семи рядов ({len(keys)})")
+    hjx_F = F8[spec.HJX]
     rv = keys["rv"].to_numpy()
+    hk, hl = _own(frames_of(hjx_meta))
+    hjx = {"meta": hjx_meta, "row": metr.row_for(keys, rv, hjx_F), "by_year": m17.m17_by_year(keys.assign(a=metr.qlike_rows(rv, hjx_F)), ["a"], spec.YEARS)[0]["a"],
+           "own_by_year": m17.m17_by_year(hk.assign(a=hl), ["a"], spec.YEARS)[0]["a"]}  # свои ключи — год 2017, где общих ключей мало
     rows, qy, qt, qs = {}, {}, {}, {}
     for m, A in F.items():
         rows[m] = metr.row_for(keys, rv, A)
@@ -59,7 +75,7 @@ def per_h(snap: dict, h: int) -> dict:
     main4 = {m: fr for m, fr in frames.items() if m in ("HAR-J", "XGBoost", "LightGBM", HYB)}  # чувствительность к набору: без M7-рядов
     k4, F4 = metr.align(main4)
     rows4 = {m: metr.row_for(k4, k4["rv"].to_numpy(), A) for m, A in F4.items()}
-    return {"h": h, "rows_main4": rows4, "own_by_year": own_by_year, "n_main4": len(k4), "meta": meta, "keys": keys, "F": F, "rows": rows, "by_year": qy, "by_ticker": qt, "by_seed": qs, "own_m17": own,
+    return {"h": h, "hjx": hjx, "rows_main4": rows4, "own_by_year": own_by_year, "n_main4": len(k4), "meta": meta, "keys": keys, "F": F, "rows": rows, "by_year": qy, "by_ticker": qt, "by_seed": qs, "own_m17": own,
             "n_frames": {m: len(fr) for m, fr in frames.items()}, "ql_rows": {m: metr.qlike_rows(rv, A) for m, A in F.items()}}
 
 

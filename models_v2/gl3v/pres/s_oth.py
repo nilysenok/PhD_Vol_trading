@@ -110,12 +110,13 @@ def _metric_rows(src: Src, n: str) -> tuple[list[list[str]], int, int]:
     note = "; ".join(f"h{h}: {chan(src, h)}" for h in HS)
     for metric, f, key in (("QLIKE", q4, "QLIKE"), ("RMSE ×10⁴", q2, "RMSE (×10⁴)"), ("MAE ×10⁴", q2, "MAE (×10⁴)")):
         for model, tag in (("HAR-J", "HAR-J"), ("Гибрид", "Гибридная")):
-            line = [metric, model]
+            line = [metric, "HAR-J (точная)" if model == "HAR-J" else model]  # R14 (Ж-332): рядом с гибридом — сильнейшая HAR-J (точная); «было» — число диссертации
             for h in HS:
                 r = src.row(tab("3.8"), строка=f"{key} {tag}", столбец=f"h = {h} день")
-                line += [cm(r["оригинал"]), f(r["итоговый"])]
+                rf = src.row(tab("3.8"), строка=f"{key} HAR-J (точная)", столбец=f"h = {h} день") if model == "HAR-J" else r
+                line += [cm(r["оригинал"]), f(rf["итоговый"])]
                 total += 1
-                filled += r["итоговый"].strip() != ""
+                filled += rf["итоговый"].strip() != ""
             cell = note if model == "Гибрид" else "—"
             rows.append(line + [f"{keys_note(n)}; {cell}" if metric == "QLIKE" else cell])
     return rows, filled, total
@@ -131,7 +132,7 @@ def slide25(src: Src) -> Slide:
     S.prop += [
         f"Слайд 25 обновить таблицей из {total} ячеек (QLIKE, RMSE ×10⁴, MAE ×10⁴ для HAR-J и гибрида по трём горизонтам); итоговые значения заполнены: {filled} из {total}.",
         f"Строка «Гибрид» — каналы выпуска FIX {cell.release(src)}: " +". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ".",
-        f"Метрики — на общих ключах семи рядов (n = {n}); RMSE и MAE — пул строк по уровням RV, ×10⁴; одна версия модели на все три метрики.",
+        f"Метрики — на общих ключах семи рядов (n = {n}); RMSE и MAE — пул строк по уровням RV, ×10⁴; одна версия модели на все три метрики; HAR-J — сильнейшая (точная) версия рядом с гибридом (R14), простая — строки без пометки в `TAB/TAB_ITOG_3.8.csv`.",
     ]
     S.notes += ["Числа первоначальной таблицы — столбец «было» (источник — `DISS/ISHODNYE.csv` через TAB_ITOG_3.8)."]
     return S

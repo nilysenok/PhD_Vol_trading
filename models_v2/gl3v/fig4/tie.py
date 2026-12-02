@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 
 from . import spec
-from .src import cell, num
+from .src import cell, num, tab_rows
 
 EPS = 1 / 10 ** 6  # CSV и таблицы хранят шесть знаков
 
@@ -35,16 +35,18 @@ def _expected(fig, r: dict, tabs: dict, field: str):
 
 def _year_problems(fig, rows: list, tabs: dict) -> list:
     bad = []
+    tabs = tabs if "3.2_HJX" in tabs else {**tabs, "3.2_HJX": tab_rows("3.2_HJX")}  # R14: точная HAR-J по годам; вызывающий мог передать прежний набор таблиц
     for r in rows:
         tag = f"{fig.num} {r['ряд']} {r['x']}"
-        full = cell(tabs["3.6"], r["ряд"], f"H = {fig.h}", "итоговый")
+        hj = r["ряд"] == "HAR-J"  # R14 (Ж-332): HAR-J рядом с гибридом — точная версия, числа из TAB_ITOG_3.2_HJX.csv (таблица 3.2 диссертации — простая версия)
+        full = cell(tabs["3.2_HJX"], "М17 full", f"QLIKE H = {fig.h}", "итоговый") if hj else cell(tabs["3.6"], r["ряд"], f"H = {fig.h}", "итоговый")
         if not _same(r["полная_М17_табл_3.6"], full):
-            bad.append(f"{tag}: полная М17 {r['полная_М17_табл_3.6']} ≠ табл. 3.6 {full} (другая версия ряда)")
-        if r["ряд"] == "HAR-J":
-            want = cell(tabs["3.2"], str(r["x"]), f"QLIKE H = {fig.h}", "итоговый")
-            want = cell(tabs["3.2"], str(r["x"]), f"QLIKE H = {fig.h}", "исправленный") if want is None else want
+            bad.append(f"{tag}: полная М17 {r['полная_М17_табл_3.6']} ≠ табл. {'3.2_HJX' if hj else '3.6'} {full} (другая версия ряда)")
+        if hj:
+            want = cell(tabs["3.2_HJX"], str(r["x"]), f"QLIKE H = {fig.h}", "итоговый")
+            want = cell(tabs["3.2_HJX"], str(r["x"]), f"QLIKE H = {fig.h}", "исправленный") if want is None else want
             if not _same(r["итоговая"], want):
-                bad.append(f"{tag}: итоговая {r['итоговая']} ≠ табл. 3.2 {want}")
+                bad.append(f"{tag}: итоговая {r['итоговая']} ≠ табл. 3.2_HJX {want}")
     return bad + _hybrid_version(fig, rows, tabs)
 
 

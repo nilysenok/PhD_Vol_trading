@@ -14,7 +14,7 @@ from ..fig import spec as old_spec
 from ..fig.build import png_description
 from . import claims, data, orig, plot, spec, src, tie
 
-TABLES = ("3.1", "3.2", "3.5", "3.6")
+TABLES = ("3.1", "3.2", "3.2_HJX", "3.5", "3.6")  # 3.2_HJX — сильнейшая (точная) HAR-J по годам для рисунков 3.7–3.9 (R14, Ж-332)
 REESTR, UTV = "FIG_ITOG_REESTR.md", "FIG_UTVERZHDENIYA.md"
 
 

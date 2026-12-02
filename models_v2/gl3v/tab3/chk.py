@@ -5,6 +5,8 @@ import ast
 import re
 from pathlib import Path
 
+from . import spec
+
 PKG = Path(__file__).resolve().parent
 EXEMPT = {"spec.py"}  # цели п. 11.6 и масштаб — объявленные константы с источником
 SMALL = re.compile(r"\d[.,]\d{3,}")
@@ -19,6 +21,36 @@ def scan_source(src: str, name: str = "<src>") -> list:
                 bad.append(f"{name}:{n.lineno}: число {n.value!r} вписано в код")
             elif isinstance(n.value, str) and SMALL.search(n.value):
                 bad.append(f"{name}:{n.lineno}: число в строке {n.value[:40]!r} вписано в код")
+    return bad
+
+
+def beside_exact_35(rows: list, inp) -> list:
+    """R14 (Ж-332): в таблице 3.5 гибрид стоит рядом с HAR-J — строка «HAR-J» обязана нести точную (сильнейшую) версию из T2019.csv, простая — отдельной строкой «HAR-J (простая)»."""
+    from .readers import num  # noqa: PLC0415
+    bad = []
+    for h in spec.HS:
+        ex = inp.t2019("HAR-J", h, ("exact", "both"))
+        r = [x for x in rows if x["строка"] == "HAR-J" and x["столбец"] == f"H = {h}"]
+        if len(r) != 1 or ex is None or r[0]["итоговый"] is None or abs(float(r[0]["итоговый"]) - num(ex["qlike_m17"])) > 1e-9:
+            bad.append(f"3.5 h={h}: рядом с гибридом строка HAR-J — не точная версия")
+        if sum(1 for x in rows if x["строка"] == "HAR-J (простая)" and x["столбец"] == f"H = {h}") != 1:
+            bad.append(f"3.5 h={h}: нет отдельной строки простой HAR-J")
+    return bad
+
+
+def beside_exact_38(rows: list, res: dict) -> list:
+    """R14: в таблице 3.8 рядом с гибридом есть строка «(точная)» на каждую метрику и h; при разных рядах точной и простой версий значения QLIKE различаются."""
+    bad = []
+    for lab in ("QLIKE", "RMSE (×10⁴)", "MAE (×10⁴)"):
+        for h in spec.HS:
+            col = f"h = {h} день"
+            ex = [x for x in rows if x["строка"] == f"{lab} HAR-J (точная)" and x["столбец"] == col]
+            if len(ex) != 1 or ex[0]["итоговый"] is None:
+                bad.append(f"3.8 {lab} h={h}: нет строки точной HAR-J")
+                continue
+            simple = [x for x in rows if x["строка"] == f"{lab} HAR-J" and x["столбец"] == col]
+            if lab == "QLIKE" and simple and res[h]["hjx"]["meta"]["series_id"] != res[h]["meta"]["HAR-J"]["series_id"] and ex[0]["итоговый"] == simple[0]["итоговый"]:
+                bad.append(f"3.8 {lab} h={h}: точная HAR-J совпала с простой при разных рядах")
     return bad
 
 

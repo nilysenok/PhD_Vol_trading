@@ -17,16 +17,22 @@ def _write() -> int:
     return 0
 
 
+TOL_CHECK = 0.0  # допуск сверки: файлы `TAB_ITOG_*` совпадают с пересборкой текстом побитно (числа напечатаны с 4–6 знаками); М17 канала гибрида против манифеста — до 4-го знака (`calc.per_h`)
+
+
 def _check() -> int:
+    """R14: основание «ок» — пересборка таблиц 3.1–3.9 из рядов по живым манифестам FIX и живым входным таблицам (`S.build()` + `render.build`), а не по записанному снимку.
+    Снимок `TAB3_SNAPSHOT.json` — журнал входов: он сверяется с пересобранным и с sha входов, но сам «ок» не даёт (согласованная подмена снимка и таблиц краснеет)."""
     bad = chk.scan_package()
-    snap = S.read()
-    bad += S.verify(snap)
-    if not bad:
-        for name, text in render.build(snap, Inputs()).items():
-            p = spec.TAB / name
-            if not p.exists() or p.read_text(encoding="utf-8") != text:
-                bad.append(f"расходится с пересборкой: {name}")
-    print("\n".join(bad) if bad else "OK: выходы совпали с пересборкой по снимку")
+    stored = S.read()
+    bad += S.verify(stored)
+    fresh = S.build()
+    bad += [f"снимок {spec.SNAPSHOT.name} расходится с живыми манифестами и входами (журнал входов устарел; сначала --write): {d}" for d in S.diff(stored, S.normalized(fresh))]
+    for name, text in render.build(fresh, Inputs()).items():
+        p = spec.TAB / name
+        if not p.exists() or p.read_text(encoding="utf-8") != text:
+            bad.append(f"расходится с пересборкой: {name}")
+    print("\n".join(bad) if bad else "OK: выходы совпали с пересборкой из рядов по живым манифестам (допуск 0)")
     return 1 if bad else 0
 
 

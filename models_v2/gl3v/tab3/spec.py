@@ -15,7 +15,8 @@ YEARS = tuple(range(2017, LAST + 1))
 SCALE = 10_000  # ×10⁴, MET_SPEC.md п. 2
 MODELS = ("HAR-J", "XGBoost", "LightGBM", "Гибрид", "GJR-GARCH", "LSTM", "GRU")
 M7_FILES = {"GJR-GARCH": "M7/M7-GJRZ-full_h{h}.parquet", "LSTM": "M7/M7-LSTM-full_h{h}.parquet", "GRU": "M7/M7-GRU-full_h{h}.parquet"}
-FIX_MODELS = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM"}
+HJX = "HAR-J (точная)"  # R14 (Ж-332): рядом с гибридом — сильнейшая HAR-J (точная, наименьшая М17 dev, толкование (126)); рекомендованная (простая) — отдельной строкой
+FIX_MODELS ={"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM"}
 # цели таблицы 3.6 (блок Ж-314 п. 11.6; М17 full) — столбец «цель»; гибрид выпуска R8 — принятая ступень на всех h, сравнивается с целью как остальные (число — из блока `hybrid` манифеста)
 TARGETS = {("HAR-J", 1): 0.480, ("HAR-J", 5): 0.740, ("HAR-J", 22): 0.900, ("XGBoost", 1): 0.390, ("XGBoost", 5): 0.930, ("XGBoost", 22): 1.100,
            ("LightGBM", 1): 0.370, ("LightGBM", 5): 0.800, ("LightGBM", 22): 0.850, ("Гибрид", 1): 0.300, ("Гибрид", 5): 0.600, ("Гибрид", 22): 0.700}

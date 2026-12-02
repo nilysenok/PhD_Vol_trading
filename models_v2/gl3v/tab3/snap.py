@@ -76,6 +76,33 @@ def verify(snap: dict) -> list:
     return bad
 
 
+def normalized(snap: dict) -> dict:
+    """Снимок после записи и чтения (json): так сравниваются «записанный» и «собранный заново»."""
+    return json.loads(json.dumps(snap, ensure_ascii=False, sort_keys=True))
+
+
+def diff(a: dict, b: dict, path: str = "") -> list:
+    """Пути, по которым снимки различаются (первые отличия, не больше 8): имя ключа — в сообщении `--check`."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = []
+        for k in sorted(set(a) | set(b)):
+            out += [f"{path}/{k}: нет в записанном"] if k not in a else [f"{path}/{k}: нет в пересборке"] if k not in b else diff(a[k], b[k], f"{path}/{k}")
+        return out[:8]
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        out = []
+        for i, (x, y) in enumerate(zip(a, b)):
+            out += diff(x, y, f"{path}[{i}]")
+        return out[:8]
+    return [] if a == b else [f"{path}: записано {str(a)[:60]!r}, пересобрано {str(b)[:60]!r}"]
+
+
+def exact(snap: dict, model: str, h: int) -> dict | None:
+    """Точная версия модели на горизонте (сильнейшая по М17 dev, толкование (126)): роль `exact` манифеста (R14: гибрид рядом с HAR-J показывается с ней)."""
+    vs = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model]
+    got = [v for v in vs if "exact" in v["roles"]] or [v for v in vs if v["role"] == "exact"]
+    return got[0] if got else None
+
+
 def pick(snap: dict, model: str, h: int) -> dict | None:
     """Рекомендованная версия модели на горизонте (одна на все метрики); нет — None."""
     got = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model and v["recommended"]]

@@ -6,13 +6,11 @@ from .readers import Inputs, num
 from .tabs import mk
 
 FULL = "М17 full, даты прогноза 2017–2025, общие ключи семи рядов"
-HLAB = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная"}
+HLAB = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная", spec.HJX: spec.HJX}
 
 
 def _exact(snap: dict, model: str, h: int):
-    vs = [v for v in snap["fix"][str(h)]["versions"] if v["model"] == model]
-    got = [v for v in vs if "exact" in v["roles"]] or [v for v in vs if v["role"] == "exact"]  # роли — по (59): точная = наиболее точная по dev
-    return got[0] if got else None
+    return S.exact(snap, model, h)  # роли — по (59): точная = наиболее точная по dev
 
 
 def t32(inp: Inputs, res, snap) -> list:
@@ -33,6 +31,23 @@ def t32(inp: Inputs, res, snap) -> list:
             else:
                 fin, fix, n, expl = r["rows"]["HAR-J"]["qlike_d1"], r["own_m17"]["HAR-J"], len(r["keys"]), "итог — D1 (среднее девяти годовых) на общих ключах; исправленный — М17 full версии на своих ключах"
             out.append(mk("3.2", row, col, o, rep, fix, fin, st, f"{src}; HAR-J {r['meta']['HAR-J']['series_id']} ({r['meta']['HAR-J']['kl']})", FULL, n, expl))
+    return out
+
+
+def t32x(inp: Inputs, res, snap) -> list:
+    """R14 (Ж-332): сильнейшая (точная) HAR-J по годам и М17 full — для рисунков 3.7–3.9, где гибрид стоит рядом с HAR-J (файл `TAB_ITOG_3.2_HJX.csv`; таблица 3.2 диссертации — простая версия)."""
+    out = []
+    for y in [*spec.YEARS, "М17 full"]:
+        for h in spec.HS:
+            hx = res[h]["hjx"]
+            col = f"QLIKE H = {h}"
+            if y == "М17 full":
+                fin, fix, n, expl = hx["row"]["qlike_m17"], None, len(res[h]["keys"]), "М17 full точной HAR-J на общих ключах семи рядов (то же число, что строка «QLIKE HAR-J (точная)» таблицы 3.8)"
+            else:
+                fin, fix = float(hx["by_year"].loc[y]), float(hx["own_by_year"].loc[y])
+                n = int((res[h]["keys"]["year"] == y).sum())
+                expl = "на общих ключах в этом году меньше 17 бумаг: годовая оценка — на своих ключах (столбец «исправленный»)" if fin != fin else ""
+            out.append(mk("3.2", str(y), col, None, None, fix, fin, "посчитано", f"FIX_h{h} (снимок); {hx['meta']['label']}", FULL, n, expl))
     return out
 
 
@@ -99,9 +114,15 @@ def t38(inp: Inputs, res, snap) -> list:
     out = []
     mets = (("QLIKE", "qlike_m17", "QLIKE (М17)", 4), ("RMSE (×10⁴)", "rmse_e4", "rmse_e4", 3), ("MAE (×10⁴)", "mae_e4", "mae_e4", 3))
     for lab, key, _, _ in mets:
-        for m, a1m in (("HAR-J", "HAR-J"), ("Гибрид", "Гибрид")):
+        for m, a1m in (("HAR-J", "HAR-J"), (spec.HJX, None), ("Гибрид", "Гибрид")):
             for h in spec.HS:
                 row, col = f"{lab} {HLAB[m]}", f"h = {h} день"
+                if m == spec.HJX:  # R14 (Ж-332): сильнейшая (точная) HAR-J рядом с гибридом; исходного числа и воспроизведения у этой версии нет
+                    hx = res[h]["hjx"]
+                    out.append(mk("3.8", row, col, None, None, None, hx["row"][key], "посчитано", f"FIX_h{h} (снимок); MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
+                                  len(res[h]["keys"]), f"HAR-J: {hx['meta']['label']} — сильнейшая версия рядом с гибридом (R14); строка «{lab} HAR-J» — простая (рекомендованная) версия; "
+                                  "одна версия модели на все три метрики"))
+                    continue
                 rep, st, src = inp.r("3.9", row, f"h={h}")
                 a1 = next((x for x in inp.rmse_a1 if int(x["h"]) == h and x["model"] == a1m), None)
                 if key != "qlike_m17" and a1:
@@ -109,7 +130,8 @@ def t38(inp: Inputs, res, snap) -> list:
                 fin = res[h]["rows"][m][key] if m in res[h]["rows"] else None
                 note = f"гибрид: {res[h]['meta'][m]['label']}; печать — прежний гибрид V1" if m == "Гибрид" else ""
                 out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
-                              len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"))
+                              len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"
+                              + (" — простая; сильнейшая (точная) — строка «(точная)» рядом с гибридом" if m == "HAR-J" else "")))
     return out
 
 

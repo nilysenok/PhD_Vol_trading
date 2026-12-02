@@ -50,7 +50,9 @@ def v_blocks(res: dict) -> list:
     o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(_f(res[h]["rows"][m]["qlike_d1"]) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
     for n, key, nd, name in (("В4", "qlike_m17", 4, "QLIKE (М17)"), ("В5", "rmse_e4", 3, "RMSE ×10⁴"), ("В6", "mae_e4", 3, "MAE ×10⁴")):
         o += [f"**{n}** — {name} всех моделей (63 значения: `TAB_ITOG_3.8_63.csv`):", ""]
-        o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(_f(res[h]["rows"][m][key], nd) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+        tbl = [[m] + [(_f(res[h]["rows"][m][key], nd) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS]
+        tbl.insert(1, [spec.HJX] + [_f(res[h]["hjx"]["row"][key], nd) for h in spec.HS])  # R14: сильнейшая HAR-J рядом с гибридом; строка HAR-J — простая (рекомендованная)
+        o += _md(["модель"] + [f"h={h}" for h in spec.HS], tbl)
     o += ["**В7** — М17 по годам (общие ключи), модели в столбцах:", ""]
     for h in spec.HS:
         ms = [m for m in spec.MODELS if m in res[h]["by_year"]]
@@ -68,7 +70,12 @@ def v_blocks(res: dict) -> list:
     for h in spec.HS:
         base = res[h]["rows"]["HAR-J"]["qlike_m17"]
         rows.append([f"h={h}"] + [f"{m}: {calc.rel_adv(r['qlike_m17'], base):+.1f} %" for m, r in res[h]["rows"].items() if m != "HAR-J"])
-    return o + ["**В12** — относительное преимущество QLIKE к HAR-J, % ((1 − Q/Q_HAR-J)·100; положительное — лучше):", ""] + [", ".join(r) + "  " for r in rows] + [""]
+    o += ["**В12** — относительное преимущество QLIKE к HAR-J (простая, рекомендованная версия), % ((1 − Q/Q_HAR-J)·100; положительное — лучше):", ""] + [", ".join(r) + "  " for r in rows] + [""]
+    rows = []
+    for h in spec.HS:
+        base = res[h]["hjx"]["row"]["qlike_m17"]
+        rows.append([f"h={h}"] + [f"{m}: {calc.rel_adv(r['qlike_m17'], base):+.1f} %" for m, r in res[h]["rows"].items() if m != "HAR-J"])
+    return o + ["**В12б** — то же к сильнейшей (точной) HAR-J, % (R14: гибрид рядом с сильнейшей версией HAR-J; положительное — лучше):", ""] + [", ".join(r) + "  " for r in rows] + [""]
 
 
 def e_blocks(res: dict) -> list:

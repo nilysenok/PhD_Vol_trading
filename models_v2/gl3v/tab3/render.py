@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 import io
 
-from . import blocks, calc, cell, snap as S, spec, tabs, tabs_full
+from . import blocks, calc, cell, chk, snap as S, spec, tabs, tabs_full
 from .readers import Inputs
 from .tabs import COLS
 
@@ -35,7 +35,8 @@ def to_csv(rows: list, cols) -> str:
 
 
 def table_md(no: str, rows: list, extra: list) -> str:
-    head = [f"# Таблица {no} — {TITLE[no]}", "", "Сгенерировано `models_v2/gl3v/tab3` из сохранённых рядов и входов снимка (`TAB3_SNAPSHOT.json`); числа вручную не заполнялись.", ""]
+    head = [f"# Таблица {no} — {TITLE[no]}", "", "Сгенерировано `models_v2/gl3v/tab3` из сохранённых рядов по манифестам FIX (`TAB3_SNAPSHOT.json` — журнал входов; `--check` пересобирает таблицы из рядов, допуск 0); числа вручную не заполнялись. "
+            "Рядом с гибридом HAR-J показана сильнейшая (точная) версия, простая (рекомендованная) — отдельной строкой (R14, Ж-332).", ""]
     head += [("**" + spec.TEST2019_NOTE + "**") if no in TEST19 else ("**" + spec.FULL_NOTE + "**"), "",
              f"Столбцы: оригинал (первоисточник, `DISS/ISHODNYE.csv`) / воспроизведённый (`TAB_CELLS.csv`, A1) / исправленный / итоговый; "
              f"нумерация docx → блока: {spec.DOCX_NO[no]} → {no}.", ""]
@@ -58,6 +59,13 @@ def matrix63(res: dict, rows63: list) -> list:
                 r = next(x for x in rows63 if x["модель"] == m and x["h"] == h and x["метрика"] == met)
                 cells += [r["версия"][:42], _cell(r["значение"]) if r["значение"] is not None else "ждёт"]
             out.append(f"| {m} | " + " | ".join(cells) + " |")
+            if m == "HAR-J":  # R14 (Ж-332): рядом с гибридом — сильнейшая (точная) HAR-J; строка HAR-J выше — простая (рекомендованная)
+                key = {"QLIKE (М17)": "qlike_m17", "RMSE ×10⁴": "rmse_e4", "MAE ×10⁴": "mae_e4"}[met]
+                cx = []
+                for h in spec.HS:
+                    hx = res[h]["hjx"]
+                    cx += [hx["meta"]["label"][:42], _cell(hx["row"][key])]
+                out.append(f"| {spec.HJX} | " + " | ".join(cx) + " |")
         out.append("")
     out += ["**Чувствительность к набору ключей** (без GJR/LSTM/GRU: HAR-J, XGBoost, LightGBM, гибрид; не 63 значения):", ""]
     for h in spec.HS:
@@ -87,10 +95,14 @@ def build(snap: dict, inp: Inputs) -> dict:
     out = {}
     for no, fn in fns.items():
         rows = fn(inp, res, snap) if fn.__module__.endswith("tabs_full") else fn(inp, res)
+        guard = chk.beside_exact_35(rows, inp) if no == "3.5" else chk.beside_exact_38(rows, res) if no == "3.8" else []
+        if guard:  # R14 (Ж-332): гибрид рядом с простой HAR-J без точной — отказ до записи
+            raise SystemExit("R14: " + "; ".join(guard))
         extra = matrix63(res, rows63) if no == "3.8" else cell_md(cell.rows(inp, snap)) if no == "3.6" else []
         out[f"{spec.OUT_PREFIX}{no}.md"] = table_md(no, rows, extra)
         out[f"{spec.OUT_PREFIX}{no}.csv"] = to_csv(rows, COLS)
     out[f"{spec.OUT_PREFIX}3.6_CELL.csv"] = to_csv(cell.rows(inp, snap), cell.COLS)
+    out[f"{spec.OUT_PREFIX}3.2_HJX.csv"] = to_csv(tabs_full.t32x(inp, res, snap), COLS)  # R14: сильнейшая HAR-J по годам для рисунков 3.7–3.9
     out[f"{spec.OUT_PREFIX}3.8_63.csv"] =to_csv(rows63, ("модель", "h", "метрика", "значение", "n_ключей", "ряд", "кл", "версия", "статус"))
     out[f"{spec.OUT_PREFIX}B8_TICKERS.csv"] = to_csv(blocks.tickers_rows(res), ("модель", "h", "бумага", "QLIKE"))
     out[f"{spec.OUT_PREFIX}BLOCKS.md"] = "\n".join(["# Блоки В и Е (Р4-TAB3)", "", spec.FULL_NOTE, ""] + blocks.v_blocks(res) + blocks.e_blocks(res)) + "\n"
