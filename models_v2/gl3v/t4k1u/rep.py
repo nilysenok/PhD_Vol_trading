@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from models_v2.gl3v.common import reestr, stats
-from models_v2.gl3v.t4k1u import calc as C, data as D, reg as RG, spec as S
+from models_v2.gl3v.t4k1u import calc as C, data as D, plc as PL, reg as RG, spec as S
 
 OUT = reestr.ROOT / "docs/otchety/gl3v/T4/K1"
 FAMS = ("A",) + tuple("B." + m for m in S.MODELS)
@@ -77,7 +77,7 @@ def compute() -> dict:
                     rows.append(_row(h, window, fam, 4, f"год {y}", delta_pct=v, value=r4["loyo"][y]))
                 res[(h, window, fam)] = dict(base=b0, v1=r1, v2=r2, v3=r3, v4=r4)
             fact, sh, lost, pm = placebo(d, ys)
-            res[(h, window, "plc")] = dict(fact=fact, shift=sh, lost=lost, perm=pm, summary=C.placebo_summary(sh, pm, fact))
+            res[(h, window, "plc")] = dict(fact=fact, shift=sh, lost=lost, perm=pm, summary=C.placebo_summary(sh, pm, fact), perm2=PL.perm_deltas(d, ys))   # perm2 — отступление 1 (Ж-331), R = 10 000
             rows.append(_row(h, window, "A", 5, "факт", delta_pct=fact))
             rows += [_row(h, window, "A", 5, f"сдвиг k = {k}", delta_pct=v, value=lost[k]) for k, v in sh.items()]
             rows.append(_row(h, window, "A", 6, f"перестановки: p, среднее Δ, макс Δ (R = {S.R_PERM})", delta_pct=float(np.mean(pm)), value=res[(h, window, "plc")]["summary"]["p_perm"], p_dm=float(np.max(pm))))
@@ -88,6 +88,43 @@ def compute() -> dict:
     out = dict(rows=rows, res=res, info=info, strong=strong)
     out["rule"] = {h: rule(out, h) for h in S.HS}
     add_holm(out)
+    out["v2"] = {h: versions(out, h) for h in S.HS}
+    return out
+
+
+def holm_plc(O: dict, h: int, window: str, p_perm: float) -> tuple:
+    """Холм (m = 36) по семейству проверок (а), (д) (+ вариант 2 на full) с заданным p перестановки: ({(семейство, вариант): p Холма}, p Холма перестановки)."""
+    ks = [(f, 1) for f in FAMS] + ([(f, 2) for f in FAMS] if window == "full" else [])
+    ps = [O["res"][(h, window, f)]["v" + str(v)]["p"] for f, v in ks] + [p_perm]
+    adj = PL.holm36(ps)
+    return {k: float(a) for k, a in zip(ks, adj[:-1])}, float(adj[-1])
+
+
+def verdicts(O: dict, h: int, p_perm: float) -> dict:
+    """Вердикт dev при заданном p перестановки: по сырым p (карточка) и по Холму (m = 36: (а) p Холма < 0,10, (д) p Холма < 0,05)."""
+    R, st = O["res"], O["strong"][h]
+    main = ("A", "B." + st)
+    hv, hp = holm_plc(O, h, "dev", p_perm)
+    shift_ok = R[(h, "dev", "plc")]["summary"]["shift_ok"]
+    c = all(R[(h, "dev", f)]["v3"]["n_ge0"] >= S.N_TICK_MIN for f in main)
+    g = all(R[(h, "dev", f)]["v4"]["n_pos"] >= S.N_YEARS_MIN for f in main)
+    a_raw = C.rule_a([R[(h, "dev", f)]["v1"] for f in main])
+    a_holm = all(R[(h, "dev", f)]["v1"]["delta"] > 0 and hv[(f, 1)] < S.P_A for f in main)
+    d_raw, d_holm = bool(shift_ok and p_perm < S.P_PLACEBO), bool(shift_ok and hp < S.P_PLACEBO)
+    return dict(p_perm=p_perm, p_holm=hp, raw=dict(a=a_raw, c=c, g=g, d=d_raw, verdict=C.decide(a_raw, c, g, d_raw)), holm=dict(a=a_holm, c=c, g=g, d=d_holm, verdict=C.decide(a_holm, c, g, d_holm)))
+
+
+def versions(O: dict, h: int) -> dict:
+    """Обе версии плацебо-перестановки: R = 200 (карточка, зерно 20261201) и R = 10 000 (отступление 1, зерно 20261202). Параметры сверяются (`plc.params_ok`)."""
+    PL.params_ok(PL.R_PERM2, PL.SEED2)
+    out = {}
+    for window in ("dev", "full"):
+        x = O["res"][(h, window, "plc")]
+        p2 = C.p_perm(x["perm2"], x["fact"])
+        hv, hp = holm_plc(O, h, window, p2)
+        out[window] = dict(p_perm2=p2, p_holm2=hp, mean2=float(np.mean(x["perm2"])), max2=float(np.max(x["perm2"])), n_ge2=int((x["perm2"] >= x["fact"]).sum()), holm_v=hv)
+    out["r200"] = verdicts(O, h, O["res"][(h, "dev", "plc")]["summary"]["p_perm"])
+    out["r10k"] = verdicts(O, h, out["dev"]["p_perm2"])
     return out
 
 
@@ -144,6 +181,53 @@ def yn(x) -> str:
     return "да" if x else "нет"
 
 
+def extra_rows(O: dict) -> list:
+    """Строки CSV отступления 1: R = 10 000 (значение — p перестановки; Δ — среднее; p_dm — максимум Δ, как в строке R = 200) и p Холма (m = 36)."""
+    out = []
+    for h in S.HS:
+        for w in ("dev", "full"):
+            v, x = O["v2"][h][w], O["res"][(h, w, "plc")]
+            out.append(_row(h, w, "A", 6, f"отступление 1: перестановки R = {PL.R_PERM2}, зерно {PL.SEED2}: p, среднее Δ, макс Δ", delta_pct=v["mean2"], value=v["p_perm2"], p_dm=v["max2"]))
+            out.append(_row(h, w, "A", 6, f"отступление 1: p Холма (m = 36) перестановок R = {PL.R_PERM2}", value=v["p_holm2"]))
+            out.append(_row(h, w, "A", 6, f"отступление 1: перестановок с Δ ≥ факта из {PL.R_PERM2}", delta_pct=x["fact"], value=v["n_ge2"]))
+    return out
+
+
+def section7(O: dict) -> list:
+    md = ["", "## 7. Отступление от предрегистрации 1 (Ж-331): плацебо-перестановка, обе версии", "",
+          f"- ↺ **Отступление от предрегистрации 1.** Причина — ошибка дирижёра в карточке: при R = 200 наименьшее p перестановок 1/201 ≈ 0,005, с поправкой Холма на m = 36 это 0,179 > 0,05, условие (д) невыполнимо при любом результате. Новые параметры: R = {PL.R_PERM2}, зерно {PL.SEED2} (записаны до счёта, `K1S_UST_CARD.md` разд. 3а, коммит `50257d27`). Не менялись: формула p = (1 + #{{Δ_плацебо ≥ Δ_факт}}) / (R + 1), способ (внутри «бумага × год»), Холм на m = 36, порог 0,05, регистрация (36 пар, новых нет). Откат — решение владельца.",
+          "- Версия R = 200 (зерно 20261201) — прежняя, остаётся в разд. 1–6 и в реестре. Версия R = 10 000 — только в этом разделе и в CSV (строки «отступление 1»). Решения — по dev; full — просмотр; h5 — справочно.",
+          "- Вердикт «по Холму»: (а) p Холма < 0,10 и (д) p Холма < 0,05 по семейству проверок (а), (д) с m = 36; (б), (в), (г) как в карточке. Вердикт «по сырым p» — карточка буквально.", "",
+          "| h | окно | версия | R | зерно | Δ факт, % | среднее Δ перестановок, % | макс Δ перестановок, % | перестановок с Δ ≥ факта | p перестановки | p Холма (m = 36) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for h in S.HS:
+        for w in ("dev", "full"):
+            x, v = O["res"][(h, w, "plc")], O["v2"][h][w]
+            s = x["summary"]
+            md.append(f"| {h} | {w} | прежняя | {S.R_PERM} | {S.SEED} | {f(x['fact'])} | {f(float(np.mean(x['perm'])))} | {f(float(np.max(x['perm'])))} | {int((np.asarray(x['perm']) >= x['fact']).sum())} | {s['p_perm']:.5f} | {s['p_holm']:.4f} |")
+            md.append(f"| {h} | {w} | **отступление 1** | {PL.R_PERM2} | {PL.SEED2} | {f(x['fact'])} | {f(v['mean2'])} | {f(v['max2'])} | {v['n_ge2']} | {v['p_perm2']:.5f} | {v['p_holm2']:.4f} |")
+    md += ["", "Вердикт на dev (правило карточки, разд. 3):", "", "| h | версия | p перестановки | (а) | (в) | (г) | (д) | вердикт по сырым p | (а) по Холму | (д) по Холму | вердикт по Холму |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for h in S.HS:
+        for lab, k in (("R = 200 (прежняя)", "r200"), ("R = 10 000 — отступление от предрегистрации 1", "r10k")):
+            v = O["v2"][h][k]
+            r, q = v["raw"], v["holm"]
+            md.append(f"| {h}{' (основной)' if h == 1 else ' (справочно)'} | {lab} | {v['p_perm']:.5f} | {yn(r['a'])} | {yn(r['c'])} | {yn(r['g'])} | {yn(r['d'])} | **{r['verdict']}** | {yn(q['a'])} | {yn(q['d'])} | **{q['verdict']}** |")
+    md += ["", "Новый вердикт h1 — с пометкой «отступление от предрегистрации 1». Холм в обеих версиях — m = 36, порог 0,05; p перестановок при R = 10 000 не меньше 1/10 001 (≈ 0,0001).", ""]
+    return md
+
+
+def section8(O: dict) -> list:
+    """Справочно (Ж-331), не для вердикта: эффект сигнала h1 на full без всех пяти главных дат — семейство A и семейство B против каждой модели."""
+    md = ["## 8. Справочно, не для вердикта (Ж-331): сигнал h1 на full без всех пяти главных дат", "",
+          "Пять дат — список `TOP5` (разд. «Отступления», Т1), записан до счёта; убираются все строки этих d-дат по всем бумагам. Full 2017–2025 — просмотр. p Холма — из разд. 2 (m = 36).", "",
+          "| семейство | Δ на full, % | Δ без пяти дат, % | p | p Холма | удалено строк (дата × бумага) |", "|---|---|---|---|---|---|"]
+    for fam in FAMS:
+        x = O["res"][(1, "full", fam)]
+        lab = "A: гибрид + K1s против гибрида" if fam == "A" else f"B: гибрид + K1s против {NAME[fam[2:]]} + K1s"
+        md.append(f"| {lab} | {f(x['base']['delta'])} | {f(x['v1']['delta'])} | {x['v1']['p']:.2e} | {x['v1'].get('p_holm', float('nan')):.2e} | {x['v1']['n_dropped']} |")
+    md += ["", f"Эффект сигнала без пяти дат: {'положителен во всех четырёх строках' if all(O['res'][(1, 'full', fm)]['v1']['delta'] > 0 for fm in FAMS) else 'не во всех строках положителен'}.", ""]
+    return md
+
+
 def build(O: dict) -> dict:
     R, info, rl = O["res"], O["info"], O["rule"]
     md = ["# K1S_UST — устойчивость K1s (лист П3; Ж-326, Ж-328, Ж-330 п. 3)", "",
@@ -152,7 +236,7 @@ def build(O: dict) -> dict:
     md += ["## Отступления от задания и толкования (до выводов)", "",
            "- ↺ **Т1.** Пять главных дат — d-даты из `VERIFY_K1S.md` разд. 5 (семейство B, full, LightGBM): " + ", ".join(str(x.date()) for x in S.TOP5) + ". Записаны до счёта, не пересчитывались. Для h5 использован тот же список (не пересчитывался). На dev из них лежит одна дата (2020-03-06).",
            "- ↺ **Т2.** Правила (а), (в), (г) требуют выполнения у A и у B против сильнейшей самостоятельной (по М17 dev без K1s); (д) — у A. Версии «только A» и «B против каждой модели» — в разд. 3.",
-           "- ↺ **Т3.** Перестановка «внутри бумага × год»: событие кладётся в случайную строку той же бумаги и того же года t⁺, g — исходного события, R = 200, seed 20261201 (один генератор, порядок событий по строкам).",
+           "- ↺ **Т3.** Перестановка «внутри бумага × год»: событие кладётся в случайную строку той же бумаги и того же года t⁺, g — исходного события, R = 200, seed 20261201 (один генератор, порядок событий по строкам); версия R = 10 000, зерно 20261202 — отступление от предрегистрации 1 (разд. 7).",
            "- ↺ **Т4.** Плацебо со сдвигом: g² исходной строки слоя кладётся на строку той же бумаги со сдвигом k сессий её календаря; условие `announce_pit ≤ d` в плацебо не применяется; событие за краем календаря или без строки ключа потеряно (число — в CSV).",
            "- ↺ **Т5.** Решения — по сырым p порогов карточки; p Холма (m = 36 — число регистрируемых пар) показан рядом. Вариант 2 (22.02.2022) на dev не отличается от базы, решает только на full и идёт с пометкой «просмотр».",
            f"- Список пяти дат пересчитан **после** счёта как контроль (в счёте не используется): {', '.join(str(x.date()) for x in info['top5_recomputed'])}; "
@@ -195,7 +279,8 @@ def build(O: dict) -> dict:
             s = x["summary"]
             md.append(f"| {h} | {w} | {f(x['fact'])} | " + " | ".join(f(x["shift"][k]) for k in S.SHIFTS) + f" | {f(s['max_shift'])} | {yn(s['shift_ok'])} | {s['p_perm']:.4f} | {s['p_holm']:.3f} | {f(float(np.mean(x['perm'])))} | {f(float(np.max(x['perm'])))} |")
     md += ["", "Сдвиги ±1…±4 не берутся (перекрытие с окном цели и соседними сессиями события); сдвиг 0 — это факт. Мутанты тестов: `tests/test_gl3v_t4k1u_*.py`.", ""]
-    df = pd.DataFrame(O["rows"])
+    md += section7(O) + section8(O)
+    df = pd.DataFrame(O["rows"] + extra_rows(O))
     return {"K1S_UST.md": "\n".join(md) + "\n", "K1S_UST.csv": df.to_csv(index=False, float_format="%.10g")}
 
 
@@ -214,6 +299,33 @@ def write(path=reestr.REESTR) -> dict:
     return O
 
 
+def result_gaps(O: dict, path=reestr.REESTR) -> list:
+    res = {(r["id"], r["h"]): r["qlike_dev"] for r in reestr.read(path) if r["kind"] == "res" and r["id"].startswith(S.PREFIX)}
+    bad = []
+    for i, v in results(O).items():
+        h = i[len(S.PREFIX):].split(".", 1)[0]
+        if res.get((i, h)) != repr(float(v)):
+            bad.append(f"{i}: результат реестра {res.get((i, h))} ≠ пересчёт {float(v)!r}")
+    return bad
+
+
+def rewrite(path=reestr.REESTR, out=None) -> dict:
+    """Отступление 1 (Ж-331): единственный разрешённый случай перезаписи — добавление разд. 7–8 и строк CSV в уже записанные файлы.
+    Условия: пары и результаты реестра на месте и равны пересчёту (реестр не меняется); в файле ещё нет разд. 7; прежний текст до разд. 7 новым не изменён, кроме строки Т3."""
+    out = OUT if out is None else out
+    O = compute()
+    bad = RG.check(path) + result_gaps(O, path)
+    if bad:
+        raise Refusal("перезапись отказана: " + "; ".join(bad))
+    for n, t in build(O).items():
+        p = out / n
+        old = p.read_text(encoding="utf-8") if p.exists() else ""
+        if "## 7. Отступление" in old and old != t:
+            raise Refusal(f"{n}: разд. 7 уже записан, перезапись иным содержимым запрещена")
+        p.write_text(t, encoding="utf-8")
+    return O
+
+
 def check(path=reestr.REESTR) -> list:
     """Только чтение: файлы равны пересчёту; результаты реестра равны пересчёту; пары на месте."""
     bad = RG.check(path)
@@ -222,17 +334,16 @@ def check(path=reestr.REESTR) -> list:
         p = OUT / n
         if not p.exists() or p.read_text(encoding="utf-8") != t:
             bad.append(f"{n}: расходится с пересчётом")
-    res = {(r["id"], r["h"]): r["qlike_dev"] for r in reestr.read(path) if r["kind"] == "res" and r["id"].startswith(S.PREFIX)}
-    for i, v in results(O).items():
-        h = i[len(S.PREFIX):].split(".", 1)[0]
-        if res.get((i, h)) != repr(float(v)):
-            bad.append(f"{i}: результат реестра {res.get((i, h))} ≠ пересчёт {float(v)!r}")
-    return bad
+    return bad + result_gaps(O, path)
 
 
 def main(a: list):
-    if len(a) != 1 or a[0] not in ("--write", "--check"):
-        raise SystemExit("нужен ровно один из --write, --check; иное — отказ без записи")
+    if len(a) != 1 or a[0] not in ("--write", "--check", "--rewrite-otstuplenie1"):
+        raise SystemExit("нужен ровно один из --write, --check, --rewrite-otstuplenie1; иное — отказ без записи")
+    if a[0] == "--rewrite-otstuplenie1":
+        O = rewrite()
+        print({h: (O["v2"][h]["r200"]["holm"]["verdict"], O["v2"][h]["r10k"]["holm"]["verdict"]) for h in S.HS})
+        return
     if a[0] == "--write":
         O = write()
         print({h: O["rule"][h]["verdict"] for h in S.HS})

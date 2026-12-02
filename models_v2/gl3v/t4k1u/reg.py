@@ -43,6 +43,15 @@ def code_sha() -> str:
     return h.hexdigest()
 
 
+def card_at_registration(b: bytes) -> bytes:
+    """Карточка в виде, хэшированном при регистрации (01.12): без разд. 3а «Отступление от предрегистрации 1» (Ж-331, дописано 02.12 до счёта, коммит 50257d27).
+    Раздел 3а отдельно закреплён коммитом; без этого `params_sha` регистрации краснел бы от законной записи отступления."""
+    t = b.decode("utf-8")
+    i = t.find("## 3а. ")
+    j = t.find("## 4. ", i + 1)
+    return (t[:i] + t[j:]).encode("utf-8") if i >= 0 and j > i else b
+
+
 def input_files() -> list:
     return [ROOT / S.CARD, ROOT / S.VERIFY] + [ROOT / p for p in FIXES]
 
@@ -54,7 +63,10 @@ def params_sha() -> str:
         raise Refusal(f"нет карточки, VERIFY_K1S или манифеста FIX: регистрация невозможна ({miss[:3]})")
     m = hashlib.sha256()
     for p in fl:
-        m.update(f"{p.name}:{hashlib.sha256(p.read_bytes()).hexdigest()}".encode())
+        b = p.read_bytes()
+        if p.name == Path(S.CARD).name:
+            b = card_at_registration(b)
+        m.update(f"{p.name}:{hashlib.sha256(b).hexdigest()}".encode())
     for name, v in sorted(inp.PIN.items()):
         m.update(f"{name}:{v}".encode())
     m.update(repr((S.TOP5, S.SHIFTS, S.R_PERM, S.SEED, S.MODELS)).encode())

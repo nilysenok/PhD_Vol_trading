@@ -12,10 +12,12 @@ DOCX = "/Users/nilysenok/Downloads/Диссертация_Лысенок_пра�
 
 # Входы листа: путь от корня копии -> sha256[:16] на момент начала работы (снято до первой правки).
 PIN = {
-    "docs/otchety/gl3v/OTCHET_R12.md": "949b6843f0a93278",
-    "docs/otchety/gl3v/FIX/FIX_h1.json": "58f03e31ab5a287b",
-    "docs/otchety/gl3v/FIX/FIX_h5.json": "8fcb7adedf57e223",
-    "docs/otchety/gl3v/FIX/FIX_h22.json": "e1a39fa1f78a1a4d",
+    "docs/otchety/gl3v/OTCHET_R13.md": "138b003e2261c8fe",
+    "docs/otchety/gl3v/UPR11/VERIFY_S1.md": "53b30b73c88033ae",
+    "docs/otchety/gl3v/UPR11/VERIFY_UPR11.md": "4c50a01a61ebd186",
+    "docs/otchety/gl3v/FIX/FIX_h1.json": "0327990234f6cb05",
+    "docs/otchety/gl3v/FIX/FIX_h5.json": "33459227785f14fb",
+    "docs/otchety/gl3v/FIX/FIX_h22.json": "60f82d2eb01fc241",
     "docs/otchety/gl3v/T1/S4/SPEC_MIN.md": "f168cc430c4d0cad",
     "docs/otchety/gl3v/T1/S7/S7_CARD.md": "fdddea1d86a1d0fe",
     "docs/otchety/gl3v/T1/S7/decision.json": "4495f768c467cebe",
@@ -42,12 +44,12 @@ PIN = {
     "docs/otchety/gl3v/T4/K1/VERIFY_K1S.md": "9633f617325faeb0",
     "docs/otchety/gl3v/VERIFY_K1.md": "66c8e284357a2667",
     "docs/zadaniya/2026-12-01_gl3_paket18_blok.md": "fe22a8a3187047b9",
-    "docs/resheniya/tolkovaniya.md": "e1978060dc1e3bfb",
-    "docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv": "de890793b619d04c",
+    "docs/resheniya/tolkovaniya.md": "10b87ac572171097",
+    "docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv": "ef1c4fb359eb7ae7",
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
-    "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "37d006e97f6194d8",
-    "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "dfd082b21b9a5c1c",
-    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "5baecab8fa9beb0d",
+    "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "44fc2b2d6c00be89",
+    "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "4567ef4f3eb77a48",
+    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "87c93d3a012463e8",
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",
     "docs/tekst_chernoviki/2_1_5_okno.md": "36a6c265ce46188f",
@@ -127,12 +129,12 @@ class Reg:
 
     def n(self, key, raw, nd, file_g, place, was=None, was_src="", derived=False, scale=1.0):
         """raw — значение из источника (число или строка ячейки); возвращает текст для вставки."""
-        x = float(raw) * scale
+        x = float(str(raw).replace(",", ".")) * scale      # число из текстового источника может быть с десятичной запятой
         shown = ru(x, nd)
         was_shown = ""
         status = "нет источника «было»"
         if was is not None:
-            was_shown = ru(float(was) * scale, nd)
+            was_shown = ru(float(str(was).replace(",", ".")) * scale, nd)
             status = "не изменилось" if was_shown == shown else "изменилось"
         self.rows.append({
             "id": "N%03d" % (len(self.rows) + 1), "величина": key, "было": was_shown,
