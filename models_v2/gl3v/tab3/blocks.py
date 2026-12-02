@@ -18,6 +18,33 @@ def _f(x, nd=4) -> str:
     return "—" if x is None or x != x else f"{x:.{nd}f}".replace(".", ",")
 
 
+def _split_harj(res: dict, cell_of, exact_of) -> list:
+    """Строки по моделям; (142): рядом с гибридом основная строка HAR-J — точная версия, рекомендованная — следующей строкой «HAR-J (рекомендованная)»."""
+    out = []
+    for m in spec.MODELS:
+        if m == "HAR-J":
+            out.append(["HAR-J"] + [exact_of(h) for h in spec.HS])
+            out.append([spec.HJR] + [cell_of(m, h) for h in spec.HS])
+        else:
+            out.append([m] + [cell_of(m, h) for h in spec.HS])
+    return out
+
+
+def harj_problems(text: str, res: dict) -> list:
+    """(142): в таблицах В4–В6 основная строка HAR-J — точная версия (числа `hjx`), следующая строка — рекомендованная."""
+    bad = []
+    lines = text.split("\n")
+    want_of = {"В2": lambda h: f"{_f(res[h]['hjx']['row']['qlike_m17'])} ({_f(res[h]['hjx']['own_m17'])})", "В3": lambda h: _f(res[h]["hjx"]["row"]["qlike_d1"]),
+               "В4": lambda h: _f(res[h]["hjx"]["row"]["qlike_m17"], 4), "В5": lambda h: _f(res[h]["hjx"]["row"]["rmse_e4"], 3), "В6": lambda h: _f(res[h]["hjx"]["row"]["mae_e4"], 3)}
+    for n, f in want_of.items():
+        at = next((i for i, ln in enumerate(lines) if ln.startswith(f"**{n}**")), None)
+        rows = [ln for ln in lines[at:at + 12] if ln.startswith("| HAR-J")] if at is not None else []
+        want = "| HAR-J | " + " | ".join(f(h) for h in spec.HS) + " |"
+        if len(rows) != 2 or rows[0] != want or not rows[1].startswith(f"| {spec.HJR} |"):
+            bad.append(f"{n}: основная строка HAR-J не точная версия или нет строки «{spec.HJR}»")
+    return bad
+
+
 def _wide(r: dict):
     """Широкая таблица потерь на общих ключах: ключи + QLIKE каждой модели."""
     return r["keys"].assign(**{m: v for m, v in r["ql_rows"].items()}), list(r["ql_rows"])
@@ -45,24 +72,36 @@ def v_blocks(res: dict) -> list:
     o = ["## Блок В. Результаты моделей (М17 full, общие ключи; тест 2019 — в TAB_ITOG_3.5)", ""]
     o += ["**В1** — все семь моделей, тест 2019: см. `TAB_ITOG_3.5.md` (подпись: тест 2019, не вне выборки отбора, (58)).", ""]
     o += ["**В2** — М17 full; в скобках — на своих ключах ряда:", ""]
-    o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(f"{_f(res[h]['rows'][m]['qlike_m17'])} ({_f(res[h]['own_m17'][m])})" if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+    o += _md(["модель"] + [f"h={h}" for h in spec.HS], _split_harj(res, lambda m, h: (f"{_f(res[h]['rows'][m]['qlike_m17'])} ({_f(res[h]['own_m17'][m])})" if m in res[h]["rows"] else "ждёт"),
+                                                                 lambda h: f"{_f(res[h]['hjx']['row']['qlike_m17'])} ({_f(res[h]['hjx']['own_m17'])})"))
     o += ["**В3** — исходная годовая агрегация D1 (среднее годовых пулов QLIKE) на общих ключах:", ""]
-    o += _md(["модель"] + [f"h={h}" for h in spec.HS], [[m] + [(_f(res[h]["rows"][m]["qlike_d1"]) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS])
+    o += _md(["модель"] + [f"h={h}" for h in spec.HS], _split_harj(res, lambda m, h: (_f(res[h]["rows"][m]["qlike_d1"]) if m in res[h]["rows"] else "ждёт"),
+                                                                 lambda h: _f(res[h]["hjx"]["row"]["qlike_d1"])))
     for n, key, nd, name in (("В4", "qlike_m17", 4, "QLIKE (М17)"), ("В5", "rmse_e4", 3, "RMSE ×10⁴"), ("В6", "mae_e4", 3, "MAE ×10⁴")):
         o += [f"**{n}** — {name} всех моделей (63 значения: `TAB_ITOG_3.8_63.csv`):", ""]
         tbl = [[m] + [(_f(res[h]["rows"][m][key], nd) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS]
-        tbl.insert(1, [spec.HJX] + [_f(res[h]["hjx"]["row"][key], nd) for h in spec.HS])  # R14: сильнейшая HAR-J рядом с гибридом; строка HAR-J — простая (рекомендованная)
+        tbl.insert(0, ["HAR-J"] + [_f(res[h]["hjx"]["row"][key], nd) for h in spec.HS])  # (142): рядом с гибридом основная строка HAR-J — точная; рекомендованная — отдельной строкой
+        tbl[1][0] = spec.HJR
         o += _md(["модель"] + [f"h={h}" for h in spec.HS], tbl)
     o += ["**В7** — М17 по годам (общие ключи), модели в столбцах:", ""]
     for h in spec.HS:
-        ms = [m for m in spec.MODELS if m in res[h]["by_year"]]
-        o += [f"h = {h}", ""] + _md(["год"] + ms, [[y] + [_f(res[h]["by_year"][m].get(y)) for m in ms] for y in spec.YEARS])
+        cols = []
+        for m in (m for m in spec.MODELS if m in res[h]["by_year"]):
+            if m == "HAR-J":  # (142): рядом с гибридом основная колонка HAR-J — точная версия; рекомендованная — отдельной колонкой
+                cols += [("HAR-J", res[h]["hjx"]["by_year"]), (spec.HJR, res[h]["by_year"][m])]
+            else:
+                cols.append((m, res[h]["by_year"][m]))
+        o += [f"h = {h}", ""] + _md(["год"] + [c[0] for c in cols], [[y] + [_f(c[1].get(y)) for c in cols] for y in spec.YEARS])
     o += ["**В8** — по 17 бумагам: `TAB_ITOG_B8_TICKERS.csv` (модель, h, бумага, QLIKE бумаги).", ""]
     o += v9(res) + v10()
     rows = []
     for m in ("HAR-J", "XGBoost", "LightGBM", "Гибрид"):
         for h in spec.HS:
             q, g = res[h]["rows"].get(m, {}).get("qlike_m17"), spec.TARGETS[(m, h)]
+            if m == "HAR-J" and res[h]["hjx"]["meta"]["series_id"] != res[h]["meta"][m]["series_id"]:  # (142): основная строка — точная, статус цели — в строке рекомендованной
+                rows.append([m, h, _f(g, 3), _f(res[h]["hjx"]["row"]["qlike_m17"]), "—", f"точная версия {res[h]['hjx']['meta']['label']}; статус цели — в строке «{spec.HJR}»"])
+                rows.append([spec.HJR, h, _f(g, 3), _f(q), "достигнута" if q <= g else "не достигнута", res[h]["meta"][m]["label"]])
+                continue
             rows.append([m, h, _f(g, 3), _f(q), "—" if q is None else ("достигнута" if q <= g else "не достигнута"),
                          f"{res[h]['meta'][m]['label']} (канал блока `hybrid` манифеста FIX)" if m == "Гибрид" else ""])
     o += ["**В11** — достижение целей (М17 full, рекомендованные версии, общие ключи):", ""] + _md(["модель", "h", "цель", "М17", "итог", "примечание"], rows)

@@ -17,7 +17,7 @@ def section(doc, head):
 
 def check(doc=None):
     doc = doc if doc is not None else open(lib.GL2 + "CH2_MODELI_R12.md", encoding="utf-8").read()
-    otchet = open(lib.G + "OTCHET_R13.md", encoding="utf-8").read()
+    otchet = open(lib.G + "OTCHET_R14.md", encoding="utf-8").read()
     n, bad = 0, []
     for m in lib.MODELS:
         sec = section(doc, SECT[m])
@@ -39,7 +39,7 @@ def check(doc=None):
                 v = vs[0]
                 n += 1
                 if v["series_id"] not in otchet:
-                    bad.append("%s: %s не назван в OTCHET_R13.md" % (m, v["series_id"]))
+                    bad.append("%s: %s не назван в OTCHET_R14.md" % (m, v["series_id"]))
                 if cells[4] != lib.ru(float(v["n_inputs"]), 0):
                     bad.append("%s h%d %s: входов %s != %s" % (m, h, word, cells[4], v["n_inputs"]))
                 mm = lib.m17dev(v)

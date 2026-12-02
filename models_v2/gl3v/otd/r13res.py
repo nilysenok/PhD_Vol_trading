@@ -19,7 +19,10 @@ def _cx(d: dict, sid: str) -> dict:
 
 def _harj(src: Src, h: int) -> str:
     d = src.json(UPR11.format(h=h))
-    w = d["choice"]["winner"]
+    rec = [v["series_id"] for v in src.json(P + f"FIX/FIX_h{h}.json")["versions"] if v["model"] == "HAR-J" and v.get("recommended")]
+    if len(rec) != 1:
+        raise OtdError(f"h{h}: рекомендованных версий HAR-J в манифесте {len(rec)}, нужна одна")
+    w = rec[0]  # рекомендованная версия выпуска (R14: h5 — S1, не победитель решения клетки C1)
     b, a = d["base"]["cx"], _cx(d, w)
     jump = next(s["cfg"]["jump"] for s in d["steps"] if s["id"] == w)
     return (f"h{h} — `{w}` по (138): параметры {fmt(b['params'], 0)} → {fmt(a['params'], 0)}, оценки за dev {fmt(b['estimates'], 0)} → {fmt(a['estimates'], 0)}, "

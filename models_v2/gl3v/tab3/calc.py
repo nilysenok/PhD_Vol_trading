@@ -57,7 +57,7 @@ def per_h(snap: dict, h: int) -> dict:
     rv = keys["rv"].to_numpy()
     hk, hl = _own(frames_of(hjx_meta))
     hjx = {"meta": hjx_meta, "row": metr.row_for(keys, rv, hjx_F), "by_year": m17.m17_by_year(keys.assign(a=metr.qlike_rows(rv, hjx_F)), ["a"], spec.YEARS)[0]["a"],
-           "own_by_year": m17.m17_by_year(hk.assign(a=hl), ["a"], spec.YEARS)[0]["a"]}  # свои ключи — год 2017, где общих ключей мало
+           "own_by_year": m17.m17_by_year(hk.assign(a=hl), ["a"], spec.YEARS)[0]["a"], "own_m17": metr.m17_of(hk, hl)}  # свои ключи — год 2017, где общих ключей мало
     rows, qy, qt, qs = {}, {}, {}, {}
     for m, A in F.items():
         rows[m] = metr.row_for(keys, rv, A)

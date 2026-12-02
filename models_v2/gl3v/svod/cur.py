@@ -18,6 +18,31 @@ HEAD = ("Модель", "h", "Текущая М17 full (рекомендован
 TITLE = "## Одна клетка — одно число (Р7-SVOD10)"
 
 
+DASH = "—"
+HJ_SIMPLE = "HAR-J (простая)"
+HJ_STATUS = f"статус цели — в строке «{HJ_SIMPLE}» (по рекомендованной версии, (142))"
+
+
+def split_harj(c: C.Cell) -> bool:
+    """(142) Ж-332: у HAR-J, где точная и рекомендованная версии различаются, строк две (точная — основная; рекомендованная — отдельная, с пометкой)."""
+    return c.model == "HAR-J" and c.best_label != c.rec_label
+
+
+def harj_problems(tab: list, cells: list) -> list:
+    """(142): основная строка HAR-J — точная версия (`best_label`); рекомендованная — отдельной строкой «HAR-J (простая)» со статусом, если версии различаются; иначе одна строка."""
+    bad = []
+    for c in (x for x in cells if x.model == "HAR-J"):
+        main = [r for r in tab if r[0] == "HAR-J" and r[1] == c.h]
+        simp = [r for r in tab if r[0] == HJ_SIMPLE and r[1] == c.h]
+        if len(main) != 1 or main[0][3] != c.best_label:
+            bad.append(f"HAR-J h={c.h}: основная строка не точная версия {c.best_label}")
+        if c.best_label != c.rec_label and (len(simp) != 1 or simp[0][3] != c.rec_label or simp[0][7] not in ("да", "нет")):
+            bad.append(f"HAR-J h={c.h}: нет отдельной строки рекомендованной версии со статусом")
+        if c.best_label == c.rec_label and simp:
+            bad.append(f"HAR-J h={c.h}: лишняя строка при совпадении версий")
+    return bad
+
+
 def _yes(c: C.Cell) -> str:
     return "да" if c.achieved else "нет"
 
@@ -27,6 +52,10 @@ def rows(cells: list, root=src.ROOT) -> list:
     st = {(r["модель"], int(r["h"])): r["статус"] for r in S.rows(cells, root)}
     out = []
     for c in cells:
+        if split_harj(c):  # (142): рядом с гибридом основная строка HAR-J — точная; рекомендованная — отдельной строкой со статусом цели
+            out.append([c.model, c.h, src.f4(c.best), c.best_label, src.f4(c.best), c.best_label, src.f4(c.target), DASH, HJ_STATUS, c.printed, f"R{c.release}"])
+            out.append([HJ_SIMPLE, c.h, src.f4(c.rec), c.rec_label, src.f4(c.best), c.best_label, src.f4(c.target), _yes(c), st[(c.model, c.h)], DASH, f"R{c.release}"])
+            continue
         out.append([c.model, c.h,src.f4(c.rec if c.model != "Гибрид" else c.best), c.rec_label, src.f4(c.best), c.best_label, src.f4(c.target), _yes(c),
                     st[(c.model, c.h)], c.printed, f"R{c.release}"])
     return out
@@ -70,8 +99,14 @@ def section(cells: list, och: dict, root=src.ROOT) -> list:
            "Правило цели: цель достигнута, если М17 full рекомендованной версии ≤ цели; единственный источник статусов — `COVERAGE/STATUSY.csv` "
            "(определения в `COVERAGE/STATUSY.md`), прежние слова «горизонт завершён» и «не достигнута» одной ячейки согласованы этим правилом. "
            "«Горизонт завершён, цель …» — технический статус (циклы исчерпаны, простота проверена), а не окончательное закрытие: раздел «Окончательно закрыто» остаётся пустым до отложенной проверки. "
-           "У гибрида текущая и лучшая — один канал блока `hybrid` (шкала О, после просмотра, исследовательский; число — потолок до отложенной проверки).", ""]
-    out += _table(HEAD, rows(cells, root)) + [""]
+           "У гибрида текущая и лучшая — один канал блока `hybrid` (шкала О, после просмотра, исследовательский; число — потолок до отложенной проверки). "
+           f"Рядом с гибридом основная строка HAR-J — точная версия; рекомендованная идёт отдельной строкой «{HJ_SIMPLE}», статус цели HAR-J считается по ней и стоит в её строке ((142)); "
+           "где версии совпадают, строка одна.", ""]
+    tab = rows(cells, root)
+    bad_hj = harj_problems(tab, cells)
+    if bad_hj:
+        raise SystemExit("ОТКАЗ: (142): " + "; ".join(bad_hj))
+    out += _table(HEAD, tab) + [""]
     notes = [n for n in strongest(root) if n]
     out += (["Точная версия не сильнейшая по М17 dev ((126)); значимость гибрида посчитана против версии, названной в `COVERAGE/TSELI_12.md`:"] + [f"- {n}" for n in notes] + [""]) if notes else []
     bad = contradictions(och, cells)
