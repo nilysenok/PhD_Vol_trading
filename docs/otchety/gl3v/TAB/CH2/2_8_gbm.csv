@@ -85,7 +85,7 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,LightGBM,T3S2.R2,exact,нет,число признаков,,,23,docs/otchety/gl3v/FIX/FIX_h5.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,калибровка (КЛ),нет,,KL1,docs/otchety/gl3v/FIX/FIX_h5.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,целевая функция,MSE,,"L2 (regression) по ln(RV + 1e-10); objective и metric в параметрах не заданы (умолчание LGBMRegressor) (t3/core.py, fit_step; moex_volatility/models/lightgbm/params_h5.json)",moex_volatility/models/lightgbm/params_h5.json,2.6
-5,LightGBM,T3S2.R2,exact,нет,метрика отбора,QLIKE (val),,"l2 (умолчание) на блоке ES (esy=2); patience 50 (t3/core.py, fit_step)",moex_volatility/models/lightgbm/params_h5.json,2.6
+5,LightGBM,T3S2.R2,exact,нет,метрика отбора,QLIKE (val),,"l2 (умолчание) на блоке ES (esy=2); patience 50 (t3/core.py, fit_step)",data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py,2.6
 5,LightGBM,T3S2.R2,exact,нет,окна обучения и переобучение,не указано,,split=P; шаг — один год; переобучение каждые 2 г. (state.retr в метаданных ряда),data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,происхождение значений параметров,,,state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда data/regen/gl3v/U/Us.L4.h5.s42.json (t3s2/spec.py:spec_of),data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3S2.R2.h5.s42.json,2.6

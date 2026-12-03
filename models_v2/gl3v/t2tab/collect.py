@@ -85,7 +85,7 @@ def _state_source(sid: str, h: int):
     lj = src.rel(src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json")
     both = f"{dv}; {fl}"  # число деревьев — шаги dev (2017–2021) и full (2022–2025) ряда; признаки и КЛ — из манифеста FIX
     row_src = {"n_estimators": both, "число признаков": src.rel(src.FIX[h]), "калибровка (КЛ)": src.rel(src.FIX[h]),
-               "целевая функция": lj, "метрика отбора": lj, "окна обучения и переобучение": f"{dv}; {us}",
+               "целевая функция": lj, "метрика отбора": f"{us}; {src.rel(src.GL / 't3/core.py')}", "окна обучения и переобучение": f"{dv}; {us}",
                "происхождение значений параметров": f"{dv}; {us}"}
     ex = {"meta": dv, "meta_more": [fl, us], "hp_src": us, "row_src": row_src, "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
           "hp_common": True, "note": f"state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда {src.rel(pu)} (t3s2/spec.py:spec_of)"}
