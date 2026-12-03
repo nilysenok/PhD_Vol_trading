@@ -1,6 +1,7 @@
 """R14, лист Л2б (Ж-332), раскладка (142): везде, где гибрид стоит рядом с HAR-J, основная строка «HAR-J» — сильнейшая (точная) версия, рекомендованная (простая) — отдельной строкой «HAR-J (простая)» на h1, h5.
 Мутант «гибрид рядом с простой HAR-J без точной» ловится охраной `tab3.chk` (до записи) и связью рисунков с таблицами `fig4.tie`."""
 import csv
+import json
 
 import pytest
 
@@ -20,18 +21,71 @@ def res():
     return calc.all_h(S.read())
 
 
-def test_t35_harj_row_is_exact_and_simple_is_separate(inp, res):
+def _manifest_has_simple(h: int) -> bool:
+    """Оракул раскладки, независимый от кода построения: в манифесте FIX_h<h>.json у HAR-J есть версия роли simple (h22 — нет, (144)(а))."""
+    d = json.loads((spec.DOCS / "FIX" / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+    return any(v["model"] == "HAR-J" and v.get("role") == "simple" for v in d["versions"])
+
+
+def _t35_layout_problems(rows: list, inp) -> list:
+    """Таблица 3.5 по горизонтам: основная строка HAR-J — точная (T2019, exact); строка простой — на h1, h5 (число T2019, rec), на h22 её нет вовсе."""
+    bad = []
+    for h in spec.HS:
+        col = f"H = {h}"
+        ex = inp.t2019("HAR-J", h, ("exact", "both"))
+        main = [r for r in rows if r["строка"] == "HAR-J" and r["столбец"] == col]
+        simple = [r for r in rows if r["строка"] == spec.HJS and r["столбец"] == col]
+        if len(main) != 1 or main[0]["итоговый"] != num(ex["qlike_m17"]) or main[0]["исправленный"] != main[0]["итоговый"]:
+            bad.append(f"h{h}: основная строка не точная")
+        if not _manifest_has_simple(h):
+            bad += [f"h{h}: строка простой там, где роли simple нет"] if simple else []
+        else:
+            rec = inp.t2019("HAR-J", h, ("rec", "both"))
+            if len(simple) != 1 or simple[0]["итоговый"] != num(rec["qlike_m17"]):
+                bad.append(f"h{h}: строка простой не совпадает с рядом рекомендованной версии")
+    return bad
+
+
+def test_t35_harj_row_is_exact_and_simple_is_separate_on_h1_h5_only(inp, res):
+    """(144)(а): на h1, h5 — точная основная строка и отдельная простая; на h22 простой версии нет (в манифесте роли simple нет) — строки простой нет, основная — точная."""
+    assert [h for h in spec.HS if _manifest_has_simple(h)] == [1, 5]
     rows = tabs.t35(inp, res)
     assert chk.beside_exact_35(rows, inp) == []
-    for h in spec.HS:
-        ex = inp.t2019("HAR-J", h, ("exact", "both"))
-        main = next(r for r in rows if r["строка"] == "HAR-J" and r["столбец"] == f"H = {h}")
-        simple = next(r for r in rows if r["строка"] == "HAR-J (простая)" and r["столбец"] == f"H = {h}")
-        assert main["итоговый"] == num(ex["qlike_m17"]) == main["исправленный"]
-        rec = inp.t2019("HAR-J", h, ("rec", "both"))
-        assert simple["итоговый"] == num(rec["qlike_m17"])
+    assert _t35_layout_problems(rows, inp) == []
+    assert [r["столбец"] for r in rows if r["строка"] == spec.HJS] == ["H = 1", "H = 5"]
+    for h in (1, 5):  # проверка различает версии: числа точной и простой разные
+        assert num(inp.t2019("HAR-J", h, ("exact", "both"))["qlike_m17"]) != num(inp.t2019("HAR-J", h, ("rec", "both"))["qlike_m17"])
     first = [r for r in rows if r["строка"] == "первое место"]
     assert len(first) == 3
+
+
+def test_mutation_t35_simple_row_on_h22_is_caught(inp, res, monkeypatch):
+    """Мутант: на h22 рекомендованная версия помечена другим рядом — `t35` строит строку «HAR-J (простая)» с числом на h22. Ловят оракул теста и охрана `chk`."""
+    real = tabs.t19v
+
+    def fake(i, m, h):
+        ex, rc = real(i, m, h)
+        return (ex, dict(rc, series_id="MUT.NOT.THE.SAME")) if m == "HAR-J" and h == 22 else (ex, rc)
+
+    monkeypatch.setattr(tabs, "t19v", fake)
+    rows = tabs.t35(inp, res)
+    assert any(r["строка"] == spec.HJS and r["столбец"] == "H = 22" for r in rows)  # мутант действительно строит строку
+    assert any("там, где роли simple нет" in b for b in _t35_layout_problems(rows, inp))
+    assert any("нет роли simple" in b for b in chk.beside_exact_35(rows, inp))
+
+
+def test_mutation_t35_simple_row_lost_on_h1_is_caught(inp, res):
+    rows = [r for r in tabs.t35(inp, res) if not (r["строка"] == spec.HJS and r["столбец"] == "H = 1")]
+    assert any("h1: строка простой" in b for b in _t35_layout_problems(rows, inp))
+    assert any("нет отдельной строки простой" in b for b in chk.beside_exact_35(rows, inp))
+
+
+def test_mutation_t35_exact_number_under_simple_label_is_caught(inp, res):
+    """Мутант: под подписью простой на h1 стоит число точной."""
+    rows = [dict(r, **{"итоговый": next(x for x in tabs.t35(inp, res) if x["строка"] == "HAR-J" and x["столбец"] == "H = 1")["итоговый"]})
+            if (r["строка"] == spec.HJS and r["столбец"] == "H = 1") else r for r in tabs.t35(inp, res)]
+    assert any("h1: строка простой не совпадает" in b for b in _t35_layout_problems(rows, inp))
+    assert any("число простой HAR-J не совпадает" in b for b in chk.beside_exact_35(rows, inp))
 
 
 def test_mutation_t35_hybrid_beside_simple_harj_is_caught(inp, res, monkeypatch):
@@ -82,6 +136,7 @@ def test_t38_has_exact_rows_and_mutation_is_caught(inp, res, monkeypatch):
 def test_written_tables_and_figures_carry_exact_harj():
     tab = spec.TAB
     r35 = {(r["строка"], r["столбец"]): r for r in csv.DictReader(open(tab / "TAB_ITOG_3.5.csv", encoding="utf-8"))}
+    assert (spec.HJS, "H = 5") in r35 and (spec.HJS, "H = 22") not in r35 and ("HAR-J", "H = 22") in r35  # (144)(а): на h22 простой строки в 3.5 нет
     assert (spec.HJS, "H = 1") in r35 and r35[("HAR-J", "H = 1")]["итоговый"] == r35[("HAR-J", "H = 1")]["исправленный"]
     r38 = {(r["строка"], r["столбец"]) for r in csv.DictReader(open(tab / "TAB_ITOG_3.8.csv", encoding="utf-8"))}
     assert ("QLIKE HAR-J", "h = 22 день") in r38 and ("MAE (×10⁴) HAR-J", "h = 5 день") in r38  # основная строка — точная

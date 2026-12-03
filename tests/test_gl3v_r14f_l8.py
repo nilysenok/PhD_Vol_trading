@@ -2,11 +2,16 @@
 
 Исполнение мутантов — monkeypatch (восстанавливается); живые манифесты и таблицы только читаются.
 """
+import csv
+import json
 import re
 
+import numpy as np
+import pandas as pd
 import pytest
 
 from models_v2.gl3v.pres import build, s_res
+from models_v2.gl3v.pres.simple import problems7
 from models_v2.gl3v.pres.src import BuildError, Src
 from models_v2.gl3v.tab3 import blocks, calc, snap as S, spec
 
@@ -130,11 +135,188 @@ def test_blocks_written_file_matches_independent_oracle(res):
 
 
 def test_mutant_blocks_exact_value_under_simple_label_is_caught(monkeypatch, res):
-    """Мутант: `has_simple` всегда истина — на h22 под подписью простой значение точной (ряд один). `blocks.harj_problems` опирается на ту же `has_simple` и мутанта не видит (самосогласован); ловит независимый оракул."""
+    """Мутант: `has_simple` всегда истина — на h22 под подписью простой значение точной (ряд один). Ловят независимый оракул раскладки и `blocks.harj_problems` (после Л9 берёт наличие простой из манифеста, а не из `has_simple`)."""
     monkeypatch.setattr(blocks, "has_simple", lambda r, h: True)
     assert len(_simple_layout_problems(_blocks_of(res), res)) == 5
+    assert any("число там, где простой версии нет" in b for b in blocks.harj_problems(_blocks_of(res), res))
 
 
 def test_mutant_blocks_dash_on_h1_where_simple_exists_is_caught(monkeypatch, res):
     monkeypatch.setattr(blocks, "has_simple", lambda r, h: False)
     assert len(_simple_layout_problems(_blocks_of(res), res)) == 5
+
+
+# ---- Л9: числа простой строки — оракул из ряда роли simple манифеста FIX_h*.json, посчитанный здесь, не функциями `tab3/simple.py` / `pres/simple.py` ----
+
+def _f(x, nd=4) -> str:
+    return f"{x:.{nd}f}".replace(".", ",")
+
+
+def _manifest_simple(h: int) -> dict:
+    d = json.loads((spec.DOCS / "FIX" / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+    got = [v for v in d["versions"] if v["model"] == "HAR-J" and v.get("role") == "simple"]
+    assert len(got) == 1
+    return got[0]
+
+
+def _loss_series(h: int, keys) -> tuple:
+    """(потери QLIKE на общих ключах `keys`, прогноз f на них, потери на собственных ключах ряда) для версии роли simple — прямое чтение parquet окна full."""
+    v = _manifest_simple(h)
+    parts = [pd.read_parquet(spec.ROOT / p) for p in v["files_by_window"]["full"][0]]
+    assert len(parts) == 1
+    d = parts[0]
+    d["date"] = pd.to_datetime(d["date"])
+    d = d[(d["date"].dt.year >= 2017) & (d["date"].dt.year <= 2025) & (d["rv"] > 0)]
+    own = d.assign(a=d["rv"] / d["f"] - np.log(d["rv"] / d["f"]) - 1)
+    k = keys[["date", "ticker", "rv"]].merge(d[["date", "ticker", "f"]], on=["date", "ticker"], how="left")
+    assert len(k) == len(keys) and k["f"].notna().all()  # ряд покрывает общие ключи
+    k["a"] = k["rv"] / k["f"] - np.log(k["rv"] / k["f"]) - 1
+    k["year"] = k["date"].dt.year
+    return k, own
+
+
+def _oracle(res: dict, h: int) -> dict:
+    k, own = _loss_series(h, res[h]["keys"])
+    e = k["rv"] - k["f"]
+    return {"m17": k.groupby("ticker")["a"].mean().mean(), "own_m17": own.groupby("ticker")["a"].mean().mean(),
+            "d1": k.groupby("year")["a"].mean().mean(), "rmse": float(np.sqrt((e ** 2).mean()) * 1e4), "mae": float(e.abs().mean() * 1e4)}
+
+
+@pytest.fixture(scope="module")
+def orc(res):
+    return {h: _oracle(res, h) for h in (1, 5)}
+
+
+def test_oracle_is_independent_and_differs_from_exact(res, orc):
+    """Оракул согласован с рядом роли simple (m17 на своих ключах ≈ `m17_full_cal` манифеста при КЛ0) и отличим от числа точной на h1, h5."""
+    for h in (1, 5):
+        v = _manifest_simple(h)
+        assert v["kl"] == "KL0" and round(orc[h]["own_m17"], 4) == round(v["m17_full_cal"], 4)
+        ex = res[h]["hjx"]["row"]
+        assert _f(orc[h]["m17"]) != _f(ex["qlike_m17"]) and _f(orc[h]["rmse"], 3) != _f(ex["rmse_e4"], 3) and _f(orc[h]["mae"], 3) != _f(ex["mae_e4"], 3)
+    # оракул и путь построения (две независимые реализации) сходятся на честной сборке
+    for h in (1, 5):
+        r = res[h]["rows"]["HAR-J"]
+        assert _f(orc[h]["m17"]) == _f(r["qlike_m17"]) and _f(orc[h]["d1"]) == _f(r["qlike_d1"])
+        assert _f(orc[h]["rmse"], 3) == _f(r["rmse_e4"], 3) and _f(orc[h]["mae"], 3) == _f(r["mae_e4"], 3)
+
+
+def _blocks_number_problems(text: str, orc: dict) -> list:
+    """В2–В6: число строки «HAR-J (простая)» на h1, h5 равно оракулу из ряда роли simple; h22 — прочерк."""
+    want = {"В2": lambda o: f"{_f(o['m17'])} ({_f(o['own_m17'])})", "В3": lambda o: _f(o["d1"]), "В4": lambda o: _f(o["m17"]),
+            "В5": lambda o: _f(o["rmse"], 3), "В6": lambda o: _f(o["mae"], 3)}
+    lines, bad = text.splitlines(), []
+    for n, w in want.items():
+        at = next(i for i, ln in enumerate(lines) if ln.startswith(f"**{n}**"))
+        row = next(_cells(ln) for ln in lines[at:at + 12] if ln.startswith(f"| {spec.HJR} |"))
+        bad += [f"{n} h{h}: {c} ≠ {w(orc[h])}" for h, c in zip((1, 5), row[1:3]) if c != w(orc[h])]
+        bad += [f"{n} h22: {row[3]}"] if row[3] != DASH else []
+    return bad
+
+
+def _swap_simple_with_exact(text: str) -> str:
+    """Мутант: в строке простой каждого блока В2–В6 на h1, h5 стоит число основной строки (точной)."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith(f"| {spec.HJR} |") and len(_cells(ln)) == 4 and lines[i - 1].startswith("| HAR-J |"):
+            ex = _cells(lines[i - 1])
+            lines[i] = "| " + " | ".join([spec.HJR, ex[1], ex[2], DASH]) + " |"
+    return "\n".join(lines) + "\n"
+
+
+def test_blocks_simple_numbers_equal_independent_oracle_written_and_rebuilt(res, orc):
+    assert _blocks_number_problems(_blocks_text(), orc) == []
+    assert _blocks_number_problems(_blocks_of(res), orc) == []
+
+
+def test_mutant_blocks_exact_number_under_simple_label_h1_h5_is_caught_by_oracle_and_check(res, orc):
+    mut = _swap_simple_with_exact(_blocks_text())
+    assert mut != _blocks_text()
+    bad = _blocks_number_problems(mut, orc)
+    assert {b.split(" ")[0] for b in bad} == {"В2", "В3", "В4", "В5", "В6"}
+    assert any("В5 h1" in b for b in blocks.harj_problems(mut, res)) and blocks.harj_problems(mut, res)  # охрана генератора тоже ловит
+
+
+def test_mutant_blocks_built_from_exact_row_is_caught(res, orc, monkeypatch):
+    """Мутант на уровне построения: в данных строка простой (`rows['HAR-J']`) подменена рядом точной; текст строится честным `v_blocks`/`e_blocks`."""
+    mres = {h: dict(res[h], rows=dict(res[h]["rows"], **{"HAR-J": res[h]["hjx"]["row"]}), own_m17=dict(res[h]["own_m17"], **{"HAR-J": res[h]["hjx"]["own_m17"]})) for h in spec.HS}
+    text = _blocks_of(mres)
+    assert _blocks_number_problems(text, orc)
+    assert blocks.harj_problems(text, mres)
+
+
+def _slide7_number_problems(text: str, orc: dict, res: dict) -> list:
+    """Слайд 7, строки простой: график (итог h1, h5 — T2019, rec), таблица 3.6 (итог М17 на общих ключах — оракул), статус (текущая М17 и ряд — манифест роли simple); h22 — прочерк."""
+    t19 = {int(r["h"]): r for r in csv.DictReader(open(spec.TAB / "T2019" / "T2019.csv", encoding="utf-8")) if r["model"] == "HAR-J" and r["tag"] == "rec"}
+    bad = []
+    g = next(_cells(ln) for ln in text.splitlines() if ln.startswith(f"| {spec.HJR} |") and len(_cells(ln)) == 7)
+    bad += [f"график h{h}: {g[c]}" for h, c in ((1, 2), (5, 4)) if g[c] != _f(float(t19[h]["qlike_m17"]))]
+    bad += ["график h22"] if g[6] != DASH else []
+    for h in (1, 5):
+        t = next(_cells(ln) for ln in text.splitlines() if ln.startswith(f"| {spec.HJR} h{h} |") and len(_cells(ln)) == 6)
+        if t[3] != _f(orc[h]["m17"]):
+            bad.append(f"таблица 3.6 h{h}: {t[3]}")
+        v = _manifest_simple(h)
+        s = next(_cells(ln) for ln in text.splitlines() if ln.startswith(f"| {spec.HJR} h{h} |") and len(_cells(ln)) == 9)
+        if s[1:3] != [_f(v["m17_full_cal"]), f"`{v['series_id']}, {v['kl'].replace('KL', 'КЛ')}`"]:
+            bad.append(f"статус h{h}: {s[1:3]}")
+    assert not any(ln.startswith(f"| {spec.HJR} h22") for ln in text.splitlines())  # на h22 строк простой нет ни в таблице 3.6, ни в статусе
+    return bad
+
+
+@pytest.fixture(scope="module")
+def slide7():
+    return build.render_all(Src())["SLAJD_7.md"]
+
+
+def test_slide7_simple_numbers_equal_independent_oracle(slide7, orc, res):
+    assert _slide7_number_problems(slide7, orc, res) == []
+    assert _slide7_number_problems((spec.DOCS / "PRES" / "SLAJD_7.md").read_text(encoding="utf-8"), orc, res) == []  # и записанный файл
+
+
+def _swap_in(text: str, prefix: str, ncells: int, pairs: dict) -> str:
+    """Мутант слайда 7: в строках с префиксом и числом ячеек `ncells` ячейка с индексом i заменена на `pairs[i]` (число точной)."""
+    out = []
+    for ln in text.splitlines():
+        c = _cells(ln) if ln.startswith(prefix) else []
+        if len(c) == ncells and ln.startswith(prefix):
+            h = int(c[0].rsplit("h", 1)[1]) if ncells != 7 else None
+            for i, val in pairs.items():
+                c[i] = val if h is None else pairs[i][h]
+            ln = "| " + " | ".join(c) + " |"
+        out.append(ln)
+    return "\n".join(out) + "\n"
+
+
+def test_mutants_slide7_exact_number_under_simple_label_chart_table_status_are_caught(slide7, orc, res):
+    ex = {h: res[h]["hjx"]["row"]["qlike_m17"] for h in (1, 5)}
+    exs = {h: S.exact(S.read(), "HAR-J", h) for h in (1, 5)}
+    exact_row = next(_cells(ln) for ln in slide7.splitlines() if ln.startswith("| HAR-J (точная) |"))
+    chart = _swap_in(slide7, f"| {spec.HJR} |", 7, {2: exact_row[2], 4: exact_row[4]})
+    table = _swap_in(slide7, f"| {spec.HJR} h", 6, {3: {h: _f(ex[h]) for h in (1, 5)}})
+    status = _swap_in(slide7, f"| {spec.HJR} h", 9, {1: {h: _f(exs[h]["m17_full_cal"]) for h in (1, 5)},
+                                                      2: {h: f"`{exs[h]['series_id']}, {exs[h]['kl'].replace('KL', 'КЛ')}`" for h in (1, 5)}})
+    for name, m in {"график": chart, "таблица 3.6": table, "статус": status}.items():
+        assert m != slide7, name  # мутант меняет текст
+        bad = _slide7_number_problems(m, orc, res)
+        assert bad and name.split()[0] in bad[0], (name, bad)  # ловит оракул теста
+        assert problems7(m, Src(), s_res.SIMPLE), name  # и охрана `pres.simple`
+
+
+@pytest.mark.parametrize("which", ["график", "таблица 3.6", "статус"])
+def test_mutant_slide7_build_refuses_exact_number_under_simple_label(monkeypatch, slide7, res, which):
+    """Мутант в сборке слайда 7: `build.render_all` отказывает (BuildError), а не пишет слайд."""
+    exact_row = next(_cells(ln) for ln in slide7.splitlines() if ln.startswith("| HAR-J (точная) |"))
+    ex = {h: _f(res[h]["hjx"]["row"]["qlike_m17"]) for h in (1, 5)}
+    exs = {h: S.exact(S.read(), "HAR-J", h) for h in (1, 5)}
+
+    def edit(text):
+        if which == "график":
+            return _swap_in(text, f"| {spec.HJR} |", 7, {2: exact_row[2], 4: exact_row[4]})
+        if which == "таблица 3.6":
+            return _swap_in(text, f"| {spec.HJR} h", 6, {3: ex})
+        return _swap_in(text, f"| {spec.HJR} h", 9, {1: {h: _f(exs[h]["m17_full_cal"]) for h in (1, 5)}})
+
+    _mutant_slide7(monkeypatch, edit)
+    with pytest.raises(BuildError, match=r"слайд 7"):
+        build.render_all(Src())
