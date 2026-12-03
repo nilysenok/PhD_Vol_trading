@@ -228,7 +228,8 @@ def test_qlike_numbers_and_other_tables_equal_commit_4930f746c():
             continue
         assert f.read_text(encoding="utf-8") == _show(f"{REL}/{f.name}"), f.name
     prev = list(csv.DictReader(_show(f"{REL}/2_8_gbm.csv").splitlines()))
-    assert _rest_equal(prev, _rows()) and len(_keep(prev)) > 50
+    no_s1 = lambda rows: [r for r in rows if r["series_id"] != "T2S5.S1"]  # noqa: E731  # T2S5.S1: Л16-К2, обращение как у четырёх версий
+    assert _rest_equal(no_s1(prev), no_s1(_rows())) and len(_keep(prev)) > 50
     assert [r for r in prev if r["series_id"] in (R2, GF)] != [r for r in _rows() if r["series_id"] in (R2, GF)]  # правка действительно есть
     for sid in FOUR:
         assert [r for r in prev if r["series_id"] == sid] != [r for r in _rows() if r["series_id"] == sid], sid
@@ -492,8 +493,7 @@ _S1_WHY = ("таблица 2.8 пишет у T2S5.S1 h1 «нет в метада
            "а data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json есть: hp (max_depth 4, learning_rate 0.0301…, …) и models[].trees = 120")
 
 
-@pytest.mark.parametrize("sid,h", [pytest.param(s, h, marks=pytest.mark.xfail(strict=True, reason=_S1_WHY)) if (s, h) == _S1 else (s, h)
-                                   for s, h in _ABS_VERS])
+@pytest.mark.parametrize("sid,h", _ABS_VERS)
 def test_absence_claims_in_table_match_metadata(sid, h):
     assert _absence_problems(_rows(), sid, h) == []
 

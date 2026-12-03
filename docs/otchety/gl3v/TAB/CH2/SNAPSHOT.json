@@ -575,14 +575,18 @@
   {
    "h": 1,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL1",
-   "meta": null,
+   "meta": "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json",
    "model": "XGBoost",
    "n_inputs": 234.0,
    "recommended": false,
+   "retr": 1,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
-   "series_id": "T2S5.S1"
+   "series_id": "T2S5.S1",
+   "xgboost": null
   },
   {
    "h": 1,
@@ -1018,6 +1022,7 @@
   "moex_volatility/src/data/intraday_features.py": "1b8d79b4aa5c2dd6581ef292d6193d0ffd72ff95b1ceafd9bf3044104a3e868f"
  },
  "pins_soft": {
+  "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json": "1a6ec91d544b28b192ffa15a616e846a0250609ff1b89af4976d97fd63c6657b",
   "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.json": "0b072784e5b9283916a5f66069413d05d850f1ddff107025c32d31e35694752a",
   "data/regen/gl3v/T3/T3S2.R2.h5.s42.json": "9a021322a6492d3e363b7efffa81be5ac8b2e78acfcc708110a3c2a515f3ba45",
   "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json": "6dd101d0b4dff9790db8551178896632c986aa1ec52cad05109cf28b2610b1c0",
