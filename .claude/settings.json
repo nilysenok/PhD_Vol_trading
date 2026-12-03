@@ -1,0 +1,400 @@
+{
+  "subagentPromptCacheTtl": "1h",
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "120000",
+    "BASH_MAX_TIMEOUT_MS": "600000",
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS": "1",
+    "FASTBT_BARS1M": "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/D25/bars1m",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cargo fmt:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo build:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo xtask:*)",
+      "Bash(cargo run -q -p xtask:*)",
+      "Bash(cargo run -p analyzer:*)",
+      "Bash(cargo run -p universe:*)",
+      "Bash(cargo run -p record:*)",
+      "Bash(cargo tree:*)",
+      "Bash(cargo metadata:*)",
+      "Bash(cargo --version)",
+      "Bash(rustc --version)",
+      "Bash(python3 -m py_compile:*)",
+      "Bash(python3 scripts/*.py:*)",
+      "Bash(python3 skriner/*.py:*)",
+      "Bash(bash -n:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(git push -u origin:*)",
+      "Bash(git push origin main)",
+      "Bash(git pull --ff-only:*)",
+      "Bash(git fetch:*)",
+      "Bash(git switch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git merge:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git merge-tree:*)",
+      "Bash(git branch:*)",
+      "Bash(git worktree list)",
+      "Bash(git rev-parse:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr comment:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh repo view:*)",
+      "Bash(scripts/setup.sh)",
+      "Bash(scripts/check.sh)",
+      "Bash(scripts/check.sh --konets)",
+      "Bash(scripts/finish.sh:*)",
+      "Bash(scripts/sliyanie.sh:*)",
+      "Bash(scripts/kopii.sh:*)",
+      "Bash(scripts/server.sh bg:*)",
+      "Bash(scripts/server.sh bg-status)",
+      "Bash(scripts/server.sh bg-stop:*)",
+      "Bash(scripts/server.sh status)",
+      "Bash(scripts/server.sh logs:*)",
+      "Bash(scripts/server.sh probe)",
+      "Bash(scripts/server.sh push)",
+      "Bash(scripts/server.sh restart:*)",
+      "Bash(curl -s https://*)",
+      "Bash(date:*)",
+      "Bash(uptime)",
+      "Bash(uname:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(du -sh:*)",
+      "Bash(df -h:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "WebFetch(domain:hyperliquid.gitbook.io)",
+      "WebFetch(domain:docs.trade.xyz)",
+      "WebFetch(domain:developers.binance.com)",
+      "WebFetch(domain:binance-docs.github.io)",
+      "WebFetch(domain:docs.rs)",
+      "WebFetch(domain:crates.io)",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:doc.rust-lang.org)",
+      "WebFetch(domain:core.telegram.org)",
+      "WebFetch(domain:github.com)"
+    ],
+    "deny": [
+      "Agent(fork)",
+      "Bash(awk * >*)",
+      "Bash(cargo run --bin trader:*)",
+      "Bash(cargo run -p trader:*)",
+      "Bash(cat .env:*)",
+      "Bash(cat <<:*)",
+      "Bash(cat >:*)",
+      "Bash(cat >>:*)",
+      "Bash(curl * @*)",
+      "Bash(curl *--data-binary @*)",
+      "Bash(curl *--upload-file*)",
+      "Bash(curl *-F*)",
+      "Bash(curl *-H *)",
+      "Bash(curl *-T*)",
+      "Bash(curl *-X POST*)",
+      "Bash(echo *>*)",
+      "Bash(gh release:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh secret:*)",
+      "Bash(git checkout -- .)",
+      "Bash(git clean:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push --mirror:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git restore .)",
+      "Bash(git tag -d:*)",
+      "Bash(git worktree add:*)",
+      "Bash(git worktree remove:*)",
+      "Bash(kill -9:*)",
+      "Bash(killall:*)",
+      "Bash(node -e:*)",
+      "Bash(nohup:*)",
+      "Bash(perl -i:*)",
+      "Bash(perl -pi:*)",
+      "Bash(pkill:*)",
+      "Bash(printf *>*)",
+      "Bash(pytest fastbt/tests/test_core.py:*)",
+      "Bash(python -c:*)",
+      "Bash(python3 - <<:*)",
+      "Bash(python3 -c:*)",
+      "Bash(python3 -m pytest fastbt/tests/test_core.py:*)",
+      "Bash(rm -R:*)",
+      "Bash(rm -fr:*)",
+      "Bash(rm -r:*)",
+      "Bash(rm -rf:*)",
+      "Bash(rsync:*)",
+      "Bash(scp:*)",
+      "Bash(scripts/server.sh pull)",
+      "Bash(scripts/server.sh run:*)",
+      "Bash(scripts/server.sh setup)",
+      "Bash(scripts/server.sh stop:*)",
+      "Bash(sed --in-place:*)",
+      "Bash(sed -E -i:*)",
+      "Bash(sed -i:*)",
+      "Bash(ssh:*)",
+      "Bash(sudo:*)",
+      "Bash(systemctl:*)",
+      "Bash(target/debug/trader:*)",
+      "Bash(target/release/trader:*)",
+      "Bash(tee:*)",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "Edit(**/.claude/hooks/**)",
+      "Edit(**/.claude/settings*.json)",
+      "Edit(**/OPENED_*.json)",
+      "Edit(**/arhiv_*/**)",
+      "Edit(**/conftest.py)",
+      "Edit(**/docs/tables/strat_dev/*_final3.csv)",
+      "Edit(**/fastbt/designs/final/main.yaml)",
+      "Edit(**/fastbt/final_test.py)",
+      "Edit(**/pytest.ini)",
+      "Edit(**/scripts/analysis/final_test_r2.py)",
+      "Edit(**/test_locked/**)",
+      "EnterWorktree",
+      "ExitWorktree",
+      "LSP",
+      "ListAgents",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "Read(**/OPENED_*.json)",
+      "Read(**/test_locked/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(/data/**/*_test.*)",
+      "Read(/data/**/*_test_*)",
+      "Read(/docs/tables/strat_test/**)",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "SendFeedback",
+      "SendMessage",
+      "TaskStop",
+      "WebSearch",
+      "Workflow"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py start",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/szhatie.sh\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py pre",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/cennoe.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/vvod.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/agent.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ls \"$CLAUDE_PROJECT_DIR/\" > /dev/null 2>&1 || { echo \"Канон: папка проекта не читается (macOS закрыла доступ?) — хуки канона не работают: ни защиты удаления, ни коммитов. Скажи владельцу: Системные настройки → Конфиденциальность и безопасность → Полный доступ к диску — добавить Терминал и Claude Dash.\" >&2; exit 2; }"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py post",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/vernut.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/otvet.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/zapis.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/otvet.sh\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py stop",
+            "timeout": 600
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/kommit.sh\"",
+            "timeout": 600
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/kontekst.sh\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py stop",
+            "timeout": 600
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/etap.sh\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/sdf_hook.py precompact",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/poruchenie.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/vernut.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/otvet.sh\""
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/kanon/kommit.sh\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "autoMemoryEnabled": false,
+  "disableBundledSkills": true,
+  "disableClaudeAiConnectors": true
+}

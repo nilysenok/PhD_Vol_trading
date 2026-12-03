@@ -1,0 +1,12 @@
+{
+  "kanon": "Канон",
+  "kanon_versiya": "v8.11",
+  "adaptirovan": false,
+  "limit_strok": 500,
+  "proverka_sek": 120,
+  "chuzhie_navyki": false,
+  "profil": "",
+  "kontekst_okno": 400000,
+  "kontekst_porog": 400000,
+  "granica": "cc5f73018c1c3d190286f3cc66caab81343a5118"
+}
