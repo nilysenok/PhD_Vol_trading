@@ -101,10 +101,19 @@ def test_r2_oracle_known_values():  # оракул сам не пустой: и�
 
 
 # ---- (2) версии, где кодер ошибку не подтвердил, и все прочие строки «окна обучения и переобучение»
+META_EXTRA = {  # метаданные, лежащие не по шаблону `*/{sid}[._]*.json` (прямые пути, не из таблицы)
+    "T2S2.D1": ["U/T2S2/D1_h5.json"], "T2S4.Kc": ["U/T2S4/Kc_h22.json"],
+    "T3c5.F2f": ["T3/T3c5.RG4f.full.h1.s42.json"], "T3c3.F3": ["T3/T3c3.NOES.full.h22.s42.json"]}
+
+
+def _meta_paths(sid):
+    return sorted({*R.glob(f"*/{sid}[._]*.json"), *(R / x for x in META_EXTRA.get(sid, []))})
+
+
 def _expected_retr(sid, h):
     """Период переобучения по метаданным ряда: state.retr / cfg.refit; None — поля нет (или файла нет)."""
     vals = set()
-    for p in sorted(R.glob(f"*/{sid}[._]*.json")):
+    for p in _meta_paths(sid):
         d = _j(p)
         cfg = d.get("cfg") if isinstance(d.get("cfg"), dict) else {}
         if cfg.get("h") not in (None, h) or d.get("h") not in (None, h):
@@ -121,17 +130,27 @@ _XFAIL = {"UPR8.XG22.L6": "cfg.refit = 2 во всех 6 метаданных UP
                           "collect.xgb_hp ищет `{sid}_h{h}_meta.json` в T2/U и метаданных не находит (hp_kind «нет файла метаданных ряда»)"}
 
 
+def _retr_bad(rows, sid, h):
+    """Период в строке RETR против cfg.refit / state.retr из метаданных (чтение json прямое); пусто — верно."""
+    text = [r["actual"] for r in rows if r["series_id"] == sid and r["h"] == str(h) and r["parameter"] == RETR]
+    if len(text) != 1:
+        return [f"{sid}: строк RETR {len(text)}"]
+    t, n = text[0], _expected_retr(sid, h)
+    if n is None:  # поля в метаданных нет — «каждые N г.» утверждать нельзя
+        return [f"{sid}: {t!r} при отсутствии поля"] if "каждые" in t else []
+    if n == 1:
+        return [f"{sid}: refit 1, {t!r}"] if "раз в год" not in t or "каждые" in t else []
+    return [f"{sid}: refit {n}, {t!r}"] if f"переобучение каждые {n} г." not in t or "раз в год" in t else []
+
+
 @pytest.mark.parametrize("sid,h", [(s, h) for s, h in _ALL])
 def test_retrain_period_consistent_with_series_metadata(sid, h):
-    text = [r["actual"] for r in _rows() if r["series_id"] == sid and r["h"] == str(h) and r["parameter"] == RETR]
-    assert len(text) == 1
-    n = _expected_retr(sid, h)
-    if n is None:  # поля в метаданных нет — «каждые N г.» утверждать нельзя
-        assert "каждые" not in text[0], text[0]
-    elif n == 1:
-        assert "раз в год" in text[0] and "каждые" not in text[0], text[0]
-    else:
-        assert f"переобучение каждые {n} г." in text[0] and "раз в год" not in text[0], text[0]
+    assert _retr_bad(_rows(), sid, h) == []
+
+
+def test_retr_oracle_reads_kc_and_d1_from_u_metadata_not_from_table():
+    assert (_expected_retr("T2S4.Kc", 22), _expected_retr("T2S2.D1", 5)) == (2, 1)  # cfg.refit в U/T2S4/Kc_h22.json, U/T2S2/D1_h5.json
+    assert _j(R / "U/T2S4/Kc_h22.json")["cfg"]["refit"] == 2 and _j(R / "U/T2S2/D1_h5.json")["cfg"]["refit"] == 1
 
 
 @pytest.mark.parametrize("path,sid", [("T3/T3c5.RG4f.full.h1.s42.json", "T3c5.F2f"), ("T3/T3c3.NOES.full.h22.s42.json", "T3c3.F3")])
@@ -228,11 +247,11 @@ def test_qlike_numbers_and_other_tables_equal_commit_4930f746c():
             continue
         assert f.read_text(encoding="utf-8") == _show(f"{REL}/{f.name}"), f.name
     prev = list(csv.DictReader(_show(f"{REL}/2_8_gbm.csv").splitlines()))
-    no_s1 = lambda rows: [r for r in rows if r["series_id"] != "T2S5.S1"]  # noqa: E731  # T2S5.S1: Л16-К2, обращение как у четырёх версий
-    assert _rest_equal(no_s1(prev), no_s1(_rows())) and len(_keep(prev)) > 50
-    assert [r for r in prev if r["series_id"] in (R2, GF)] != [r for r in _rows() if r["series_id"] in (R2, GF)]  # правка действительно есть
-    for sid in FOUR:
+    assert len(prev) == len(_rows()) and _rest_equal(prev, _rows()) and len(_keep(prev)) > 20  # допустимо — ровно ALLOWED, только actual/actual_source
+    for sid in ALLOWED:  # правка по каждой названной версии действительно есть
         assert [r for r in prev if r["series_id"] == sid] != [r for r in _rows() if r["series_id"] == sid], sid
+    for sid in ("T3c5.F2f", "T3c3.F3"):  # значения этих версий закреплены: равны базе
+        assert [r for r in prev if r["series_id"] == sid] == [r for r in _rows() if r["series_id"] == sid], sid
 
 
 # ---- (5) расширение допустимого: ровно четыре версии Л14-К2, с оракулом по метаданным
@@ -243,14 +262,18 @@ HPL = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_chil
 STALE = ("нет файла метаданных ряда", "нет в метаданных", "нет данных", "значений HP в них нет")  # у четырёх версий метаданные есть: утверждать отсутствие нельзя
 
 
+# версии, названные в гейтах Л14-К, Л16-К, Л16-К2, Л16-К3 (девять); у них меняются только actual / actual_source
+ALLOWED = {R2, GF, *FOUR, "T2S5.S1", "T2S2.D1", "T2S4.Kc"}
+
+
 def _keep(rows):
-    return [r for r in rows if not (r["series_id"] in (R2, GF) and r["h"] == "5") and r["series_id"] not in FOUR]
+    return [r for r in rows if r["series_id"] not in ALLOWED]
 
 
 def _rest_equal(prev, cur):
-    """Вне R2/GF175 h5 и четырёх версий — строки равны; у четырёх версий меняться могут только actual и actual_source."""
+    """Вне ALLOWED — строки равны базе; у ALLOWED меняться могут только actual и actual_source."""
     free = ("actual", "actual_source")
-    strip = lambda rows: [{k: v for k, v in r.items() if k not in free} for r in rows if r["series_id"] in FOUR]  # noqa: E731
+    strip = lambda rows: [{k: v for k, v in r.items() if k not in free} for r in rows if r["series_id"] in ALLOWED]  # noqa: E731
     return _keep(prev) == _keep(cur) and strip(prev) == strip(cur)
 
 
@@ -338,8 +361,12 @@ def test_mutant_fifth_version_row_changed_is_caught_by_base_comparison():
     prev = _rows()  # в качестве базы — живая таблица; «новая» отличается строкой неразрешённой версии
     assert _rest_equal(prev, _rows())
     cur = _rows()
-    i = next(i for i, r in enumerate(cur) if r["series_id"] == "T2S5.S1" and r["parameter"] == RETR)
+    i = next(i for i, r in enumerate(cur) if r["series_id"] == "T3c5.F2f" and r["parameter"] == RETR)  # версия вне ALLOWED
     cur[i] = {**cur[i], "actual": cur[i]["actual"] + "; переобучение каждые 2 г."}
+    assert not _rest_equal(prev, cur)
+    cur = _rows()
+    i = next(i for i, r in enumerate(cur) if r["series_id"] == "T2S2.D1" and r["parameter"] == "версия пакета")  # ALLOWED, но столбец не actual
+    cur[i] = {**cur[i], "recommended": cur[i]["recommended"] + " (изменено)"}
     assert not _rest_equal(prev, cur)
 
 
@@ -450,9 +477,24 @@ ABS = {"нет в метаданных": "hp", "нет данных": "trees", "
 TREE_KEYS = ("n_estimators", "trees", "n_trees", "ntrees")
 
 
+OBJ_KEYS = ("objective", "eval_metric", "metric", "loss")  # что искали по «целевая функция» (ключи метаданных, подстрока)
+MET_KEYS = ("eval_metric", "metric", "early_stop", "es_metric")  # по «метрика отбора»
+
+
+def _all_keys(o, acc):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            acc.add(str(k).lower())
+            _all_keys(v, acc)
+    elif isinstance(o, list):
+        for v in o:
+            _all_keys(v, acc)
+    return acc
+
+
 def _meta_files(sid, h):
     out = []
-    for p in sorted(R.glob(f"*/{sid}[._]*.json")):
+    for p in _meta_paths(sid):
         d = _j(p)
         cfg = d.get("cfg") if isinstance(d.get("cfg"), dict) else {}
         if cfg.get("h") not in (None, h) or d.get("h") not in (None, h):
@@ -472,9 +514,36 @@ def _has(d, keys):
     return any(k in b and b[k] is not None for b in _blocks(d) for k in keys)
 
 
-def _absence_problems(rows, sid, h):
-    bad, metas = [], _meta_files(sid, h)
+def _is_claim(a):
+    return a.startswith("нет") or any(p in a for p in ABS)
+
+
+def _source_claim_problems(r, metas, sid):
+    """«нет источника … (искали: …)» и «нет» у версии пакета: в метаданных версии нет соответствующих ключей."""
+    a, par = r["actual"], r["parameter"]
+    if not metas:
+        return [f"{sid} {par}: нет файла метаданных для проверки утверждения"]
+    keys = set().union(*(_all_keys(d, set()) for d in metas))
+    if a.startswith("нет источника"):
+        if "(искали:" not in a:
+            return [f"{sid} {par}: «нет источника» без перечня «искали»"]
+        wanted = {"целевая функция": OBJ_KEYS, "метрика отбора": MET_KEYS}.get(par)
+        if wanted is None:
+            return [f"{sid} {par}: «нет источника» для неизвестного параметра"]
+    elif a == "нет" and par == "версия пакета":
+        wanted = ("version",)
+    else:
+        return [f"{sid} {par}: неразобранное утверждение отсутствия {a!r}"]
+    hit = sorted(k for k in keys if any(w in k for w in wanted))
+    return [f"{sid} {par}: «{a[:20]}», а в метаданных есть ключи {hit}"] if hit else []
+
+
+def _absence_problems(rows, sid, h, metas=None):
+    bad = []
+    metas = _meta_files(sid, h) if metas is None else metas
     for r in (r for r in rows if r["series_id"] == sid and r["h"] == str(h)):
+        if r["actual"].startswith("нет") and not any(p in r["actual"] for p in ABS):
+            bad += _source_claim_problems(r, metas, sid)
         for phrase, kind in ABS.items():
             if phrase not in r["actual"]:
                 continue
@@ -487,10 +556,9 @@ def _absence_problems(rows, sid, h):
     return bad
 
 
-_ABS_VERS = sorted({(r["series_id"], int(r["h"])) for r in _rows() if any(p in r["actual"] for p in ABS)})
-_S1 = ("T2S5.S1", 1)
-_S1_WHY = ("таблица 2.8 пишет у T2S5.S1 h1 «нет в метаданных» (7 строк HP), «нет данных» (деревья) и «нет файла метаданных ряда», "
-           "а data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json есть: hp (max_depth 4, learning_rate 0.0301…, …) и models[].trees = 120")
+_ABS_VERS = sorted({(r["series_id"], int(r["h"])) for r in _rows() if _is_claim(r["actual"])})  # версии с любым утверждением отсутствия
+_ALL_VERS = sorted({(r["series_id"], int(r["h"])) for r in _rows()})
+NEUTRAL8 = {"T2S5.S1", "UPR8.XG1.I120", "UPR8.XG5.I5", "UPR8.XG22.L6", "T2S2.D1", "T2S4.Kc", "UPR8.LG5.GF175", "UPR10.LG22.T400"}  # по гейтам Л16-К…К3
 
 
 @pytest.mark.parametrize("sid,h", _ABS_VERS)
@@ -498,10 +566,91 @@ def test_absence_claims_in_table_match_metadata(sid, h):
     assert _absence_problems(_rows(), sid, h) == []
 
 
-def test_absence_oracle_not_empty_and_catches_mutants():
-    assert ("T2S2.D1", 5) in _ABS_VERS and ("T2S4.Kc", 22) in _ABS_VERS and _S1 in _ABS_VERS
-    assert _absence_problems(_rows(), "T2S2.D1", 5) == [] and _absence_problems(_rows(), "T2S4.Kc", 22) == []
-    assert len(_absence_problems(_rows(), *_S1)) >= 9  # 7 HP + деревья + файл
-    # мутант: «нет файла метаданных ряда» у версии, чей файл есть (XG22.L6), ловится
-    rows = [{**r, "actual": "нет файла метаданных ряда"} if (r["series_id"] == "UPR8.XG22.L6" and r["parameter"] == RETR) else r for r in _rows()]
-    assert _absence_problems(rows, "UPR8.XG22.L6", 22)
+def _sub(rows, sid, par, val):
+    return [{**r, "actual": val} if (r["series_id"] == sid and r["parameter"] == par) else r for r in rows]
+
+
+def test_absence_statements_of_metadata_kind_are_gone_and_source_claims_remain():
+    rows = _rows()
+    assert not [r for r in rows if any(p in c for c in r.values() for p in (*ABS, "значений HP в них нет"))]  # пустой перечень — допустимо
+    src = [r for r in rows if r["actual"].startswith("нет источника")]
+    assert len(src) == 2 * len(NEUTRAL8) and all("(искали:" in r["actual"] for r in src)
+    assert {r["parameter"] for r in src} == {"целевая функция", "метрика отбора"}
+    assert len(_ABS_VERS) == 8 and {s for s, _ in _ABS_VERS} == NEUTRAL8  # оракул не пуст: проверяет утверждения восьми версий
+
+
+def test_absence_oracle_mutant_file_phrase_caught_for_every_version_with_file():
+    for sid, h in _ALL_VERS:
+        assert _meta_files(sid, h), sid  # у всех версий таблицы файл метаданных существует
+        assert _absence_problems(_sub(_rows(), sid, RETR, "нет файла метаданных ряда"), sid, h), sid
+
+
+def test_absence_oracle_mutant_not_in_metadata_caught_in_hp_cell():
+    caught = []
+    for sid, h in _ALL_VERS:
+        par = next(p for p in ("max_depth", "num_leaves") if any(r["series_id"] == sid and r["parameter"] == p for r in _rows()))
+        if any(_has(d, (par,)) for d in _meta_files(sid, h)):  # значение в метаданных есть ⇒ «нет в метаданных» ложно
+            assert _absence_problems(_sub(_rows(), sid, par, "нет в метаданных"), sid, h), sid
+            caught.append(sid)
+    # у GF175 в метаданных нет значений HP (только cfg.leaves), у R2 они в U/Us.L4 — «нет в метаданных» там не опровергается файлом версии
+    assert set(caught) >= NEUTRAL8 - {GF}, caught
+
+
+def test_absence_oracle_mutant_no_data_in_trees_cell_caught():
+    caught = [sid for sid, h in _ALL_VERS if any(_has(d, TREE_KEYS) for d in _meta_files(sid, h))
+              and _absence_problems(_sub(_rows(), sid, "n_estimators", "нет данных"), sid, h)]
+    assert set(caught) >= NEUTRAL8 - {"UPR10.LG22.T400"} | {R2}, caught
+
+
+def test_absence_oracle_mutant_source_claim_with_key_present_caught():
+    for sid, h in _ABS_VERS:
+        for par, key in (("целевая функция", "objective"), ("метрика отбора", "eval_metric")):
+            assert _absence_problems(_rows(), sid, h, metas=[{"cfg": {key: "x"}}]), (sid, par)  # ключ найден ⇒ «нет источника» ложно
+        assert _absence_problems(_rows(), sid, h, metas=[]), sid  # без файла метаданных утверждение непроверяемо ⇒ красное
+
+
+def test_retr_mutant_kc_changed_to_yearly_caught_by_oracle():
+    rows = _sub(_rows(), "T2S4.Kc", RETR, "split=не задан в метаданных; шаг — один год (переобучение раз в год)")
+    assert _retr_bad(rows, "T2S4.Kc", 22) and _retr_bad(_rows(), "T2S4.Kc", 22) == []
+    assert _retr_bad(_sub(_rows(), "T2S2.D1", RETR, "шаг — один год; переобучение каждые 2 г."), "T2S2.D1", 5)
+
+
+def test_number_in_neutral_cell_caught_for_every_neutral_version():
+    for sid in sorted(NEUTRAL8):
+        pars = [r["parameter"] for r in _rows() if r["series_id"] == sid and (r["parameter"] in (*HPX, *HPL) or r["parameter"] == "n_estimators")]
+        assert len(pars) == 8, (sid, pars)
+        for par in pars:
+            assert _neutral_problems(_sub(_rows(), sid, par, "12")), (sid, par)
+            assert _neutral_problems(_sub(_rows(), sid, par, "нет в метаданных")), (sid, par)
+
+
+# ---- (8) нейтральное обращение и закреплённые значения
+def _neutral_problems(rows):
+    bad = []
+    got = {r["series_id"] for r in rows if r["parameter"] == "n_estimators" and r["actual"] == NEUT}
+    if got != NEUTRAL8:
+        bad.append(f"нейтральные версии {sorted(got ^ NEUTRAL8)}")
+    for r in rows:
+        if r["series_id"] in NEUTRAL8 and (r["parameter"] in (*HPX, *HPL) or r["parameter"] == "n_estimators"):
+            if r["actual"] != NEUT or any(ch.isdigit() for ch in r["actual"]):
+                bad.append(f"{r['series_id']} {r['parameter']}: {r['actual']!r}")
+            if not (ROOT / r["actual_source"]).exists():
+                bad.append(f"{r['series_id']}: actual_source {r['actual_source']!r} не существует")
+    return bad
+
+
+def test_neutral_versions_from_table_equal_gate_list_and_have_no_numbers():
+    assert _neutral_problems(_rows()) == []
+
+
+def test_pinned_versions_f2f_f3_r2_keep_values_equal_metadata():
+    rows = _rows()
+    by = lambda sid: {r["parameter"]: r["actual"] for r in rows if r["series_id"] == sid}  # noqa: E731
+    for sid, rel, name in (("T3c5.F2f", "T3/T3c5.RG4f.full.h1.s42.json", "T3c5.RG4f"), ("T3c3.F3", "T3/T3c3.NOES.full.h22.s42.json", "T3c3.NOES")):
+        t = [s["n_trees"] for s in _j(R / rel)["steps"] if 2017 <= s["year"] <= 2025]
+        assert by(sid)["n_estimators"] == f"среднее {_g(sum(t) / len(t))} (мин {min(t)}, макс {max(t)})", sid
+        assert (ROOT / next(r["actual_source"] for r in rows if r["series_id"] == sid)).exists()
+    p = _j(ROOT / "moex_volatility/models/lightgbm/params_h22.json")
+    for k in HPL:
+        assert by("T3c3.F3")[k] == _g(p[k]), k
+    assert by("T3c5.F2f")["num_leaves"].split(" ")[0] == "7" and by(R2)["n_estimators"] == _r2_expect()["trees"]
