@@ -48,7 +48,8 @@ def _lgb_actual(r: dict, key: str) -> str:
         return _trees(r)
     v = by.get("2022", {}).get(key)
     if r.get("hp_common"):  # state.hp = common: один набор на все годы, медианы выборов шагов нет
-        return _fmt(v) + " (одно значение на все годы 2017–2026: HP шага 2022 US.L4, state.hp = common)" if v is not None else "нет в метаданных"
+        yrs = r.get("hp_years", "—")  # годы — из текста spec_of (collect.py), не литерал
+        return _fmt(v) + f" (одно значение на все годы {yrs}: state.hp = common в метаданных ряда ⇒ t3s2/spec.py:spec_of копирует HP шага 2022 US.L4 на эти годы)" if v is not None else "нет в метаданных"
     dev = [by[y][key] for y in ("2018", "2019", "2020", "2021") if y in by and key in by[y]]
     rng = f"; по годам 2018–2021: {_fmt(min(dev))}…{_fmt(max(dev))}" if dev else ""
     return (_fmt(v) + center_label(v, dev, key) + rng) if v is not None else "нет в метаданных"

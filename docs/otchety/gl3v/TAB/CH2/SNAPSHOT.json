@@ -851,6 +851,7 @@
    "hp_common": true,
    "hp_kind": "state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда data/regen/gl3v/U/Us.L4.h5.s42.json (t3s2/spec.py:spec_of)",
    "hp_src": "data/regen/gl3v/U/Us.L4.h5.s42.json",
+   "hp_years": "2017–2026",
    "kind": null,
    "kl": "KL1",
    "lightgbm": "4.6.0",
@@ -869,12 +870,19 @@
    "retr_src": "state.retr в метаданных ряда",
    "role": "exact",
    "row_src": {
+    "colsample_bytree": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "learning_rate": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "min_child_samples": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "n_estimators": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/T3/T3S2.R2.full.h5.s42.json",
+    "num_leaves": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "reg_alpha": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "reg_lambda": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "subsample": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "калибровка (КЛ)": "docs/otchety/gl3v/FIX/FIX_h5.json",
-    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py",
+    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py",
     "окна обучения и переобучение": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
-    "происхождение значений параметров": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
-    "целевая функция": "moex_volatility/models/lightgbm/params_h5.json",
+    "происхождение значений параметров": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
+    "целевая функция": "moex_volatility/models/lightgbm/params_h5.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
     "число признаков": "docs/otchety/gl3v/FIX/FIX_h5.json"
    },
    "series_id": "T3S2.R2",
@@ -1007,6 +1015,11 @@
    "series_id": "UPR10.LG22.T400"
   }
  ],
+ "pins_code": {
+  "models_v2/gl3v/t3/eng.py": "cf695ae668c9d40dc342b03c88d90a575dcfd78d8d1dce1efb9f9a19a2f9a3c3",
+  "models_v2/gl3v/t3s2/fit.py": "2c1fdcac18f7c05b885ee47e1766286c005af261f2c72de030001f2d62bc84e8",
+  "models_v2/gl3v/t3s2/spec.py": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5"
+ },
  "pins_hard": {
   "DATA/SOSTAV_17.csv": "a63e668caba62f27863c80371cd66e0c7f6dc6b81d7a817098d626db3cdd5e04",
   "DATA/SOSTAV_17.md": "d9813e10a2e23d6ccb1040b6ddc6869f8b01a3c39f193d5cc23e1178d0ba5a9f",

@@ -17,6 +17,7 @@ HARD_ABS = ("moex_volatility/data/prepared/config.json", "moex_discovery/data/ra
             "models_v2/gl3v/t2/steps.py", "models_v2/gl3v/t2/ctx.py", "models_v2/gl3v/t3/core.py", "models_v2/gl3v/t3/c2core.py", "moex_volatility/src/data/intraday_features.py",
             "docs/otchety/2026-10-25_vneshnie_dannye.md", "docs/otchety/m0/inventar.csv", "docs/otchety/m0/pit_changes.csv",
             "moex_volatility/results/final/tables/hybrid_strategies_v2.csv", "moex_volatility/results/final/tables/strategies_v3.csv")
+CODE_PINS = ("models_v2/gl3v/t3/eng.py", "models_v2/gl3v/t3s2/spec.py", "models_v2/gl3v/t3s2/fit.py")  # код, названный в actual_source строк R2 (Л18-К); отдельно от pins_hard
 TITLES = {"2_1_vyborka": "Таблица 2.1 — выборка (docx 2.1)", "2_1_sostav": "Таблица 2.1 (сверка составов) — архивный состав и списки docx, блока, слайда 24, презентаций",
           "2_2_indeksy": "Таблица 2.2 — индексы и инструменты MOEX (docx 2.2)",
           "2_3_global": "Таблица 2.3 — глобальные активы (docx 2.3)", "2_4_makro": "Таблица 2.4 — макро (docx 2.4)",
@@ -111,6 +112,7 @@ def hp_recount(snap: dict) -> list:
 def write(out: Path = src.OUT) -> None:
     snap = collect.collect()
     snap["pins_hard"] = pins()
+    snap["pins_code"] = {p: src.sha(src.ROOT / p) for p in CODE_PINS}
     snap["pins_soft"] = {p: src.sha(src.ROOT / p) for p in soft_paths(snap)}
     tabs = tables(snap)
     out.mkdir(parents=True, exist_ok=True)
@@ -129,6 +131,9 @@ def check(out: Path = src.OUT, features_path=src.FEATURES) -> list:
         base = src.G / p if p in HARD else src.ROOT / p
         if src.sha(base) != s:
             bad.append(f"источник изменён после записи: {p}")
+    bad += [f"код, названный в actual_source, изменён после записи: {p}" for p, s in snap.get("pins_code", {}).items() if src.sha(src.ROOT / p) != s]
+    if set(snap.get("pins_code", {})) != set(CODE_PINS):
+        bad.append("pins_code снимка не совпал с CODE_PINS")
     bad += hp_recount(snap)
     tabs = tables(snap, features_path)
     for n, rows in tabs.items():

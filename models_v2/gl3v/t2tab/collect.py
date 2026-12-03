@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 
 from . import src
 
 R = src.ROOT / "data/regen/gl3v"
+HP_KEYS = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_child_samples", "reg_alpha", "reg_lambda")  # строки HP таблицы 2.8 (без n_estimators)
 YEARS_OK = tuple(str(y) for y in range(2017, 2026))  # годы ≥ 2026 из метаданных не берутся
 LGB_BASE = {"T3-FULL": "T3/T3-FULL.h{h}", "T3c5.U5": "T3/T3c5.U5.full.h{h}", "T3c5.F2f": "T3/T3c5.RG4f.full.h{h}",
             "T3c3.F3": "T3/T3c3.NOES.full.h{h}", "US.L4": "U/Us.L4.h{h}"}  # F2f = геом. среднее зёрен RG4f, F3 = NOES (T3/C5, T3/C3 карточки)
@@ -80,14 +82,21 @@ def _state_source(sid: str, h: int):
         raise SystemExit(f"{sid}: состояние {st} не разобрано collect.py (ожидали hp=common, feat/trees/mcs не заданы)")
     pu = R / (LGB_BASE["US.L4"].format(h=h) + ".s42.json")
     sp = json.loads(pu.read_text())["spec"]
-    sp["hp_by_year"] = {str(y): dict(sp["hp_by_year"]["2022"]) for y in range(2017, 2027)}
+    s2 = src.GL / "t3s2/spec.py"  # годы «common» — из текста spec_of (`for y in range(a, b)`), не литерал генератора
+    m = re.search(r'if state\["hp"\] == "common":(?:(?!\n    if ).)*?for y in range\((\d+), (\d+)\)', s2.read_text(encoding="utf-8"), re.S)
+    if not m:
+        raise SystemExit("t3s2/spec.py::spec_of: ветка hp == common не разобрана collect.py")
+    y0, y1 = int(m.group(1)), int(m.group(2)) - 1
+    sp["hp_by_year"] = {str(y): dict(sp["hp_by_year"]["2022"]) for y in range(y0, y1 + 1)}
     dv, fl, us = src.rel(pd_), src.rel(pf), src.rel(pu)
+    spc, eng, fit = src.rel(s2), src.rel(src.GL / "t3/eng.py"), src.rel(src.GL / "t3s2/fit.py")
+    core = src.rel(src.GL / "t3/core.py")
     lj = src.rel(src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json")
     both = f"{dv}; {fl}"  # число деревьев — шаги dev (2017–2021) и full (2022–2025) ряда; признаки и КЛ — из манифеста FIX
     row_src = {"n_estimators": both, "число признаков": src.rel(src.FIX[h]), "калибровка (КЛ)": src.rel(src.FIX[h]),
-               "целевая функция": lj, "метрика отбора": f"{us}; {src.rel(src.GL / 't3/core.py')}", "окна обучения и переобучение": f"{dv}; {us}",
-               "происхождение значений параметров": f"{dv}; {us}"}
-    ex = {"meta": dv, "meta_more": [fl, us], "hp_src": us, "row_src": row_src, "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
+               "целевая функция": f"{lj}; {core}; {eng}; {fit}", "метрика отбора": f"{us}; {core}; {eng}", "окна обучения и переобучение": f"{dv}; {us}",
+               "происхождение значений параметров": f"{dv}; {us}; {spc}", **{k: f"{dv}; {us}; {spc}" for k in HP_KEYS}}
+    ex = {"meta": dv, "meta_more": [fl, us], "hp_src": us, "row_src": row_src, "hp_years": f"{y0}–{y1}", "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
           "hp_common": True, "note": f"state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда {src.rel(pu)} (t3s2/spec.py:spec_of)"}
     return dev, sp, dev["steps"] + full["steps"], ex
 
