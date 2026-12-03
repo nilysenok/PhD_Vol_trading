@@ -49,7 +49,7 @@ PIN = {
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
     "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "bfc289fb6de50420",
     "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "b6917550f5e10c26",
-    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "a2316bdc1819c7a7",   # Л15-К: + значения HP из блока hp метаданных (XG1.I120, XG5.I5, XG22.L6), число деревьев по шагам метаданных (в т. ч. GF175, T400)
+    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "e80ea69c91406516",   # Л16-К: перенос значений HP и деревьев (Л15-К) отменён; пять версий UPR8/UPR10 — «в таблицу не перенесено; см. метаданные ряда»
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",
     "docs/tekst_chernoviki/2_1_5_okno.md": "36a6c265ce46188f",

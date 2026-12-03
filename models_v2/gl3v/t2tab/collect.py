@@ -109,28 +109,9 @@ def _cfg_only(sid: str, h: int, out: dict) -> dict:
         return {**out, "hp_kind": "нет файла метаданных ряда", "hp": {}}
     d = json.loads(p.read_text())
     cfg = d.get("cfg") or {}
-    blk = d.get("hp") if isinstance(d.get("hp"), dict) else None
-    if blk:  # блок hp метаданных (пишет upr8/gbm.py: "hp": hp_of(c)): значения идут в таблицу как есть
-        keys = XGB_KEYS if out["model"] == "XGBoost" else HP_KEYS
-        note = (f"значения параметров — из блока hp метаданных ряда {src.rel(p)} (upr8/gbm.py: hp_of); "
-                "в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены" + (f"; cfg.hp = {cfg['hp']}" if cfg.get("hp") else ""))
-        hp = {k: blk[k] for k in keys if k in blk}
-    else:
-        note = (f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)"
-                if sid in CFG_SRC else f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет" + (f"; cfg.hp = {cfg['hp']}" if cfg.get("hp") else ""))
-        hp = {}
-    ret = {"retr": int(cfg["refit"]), "retr_src": "cfg.refit в метаданных ряда"} if cfg.get("refit") is not None else {}
-    return {**out, "hp": hp, "meta": src.rel(p), out["model"].lower(): d.get(out["model"].lower()), **ret, "hp_kind": note, **_meta_trees(d, cfg)}
-
-
-def _meta_trees(d: dict, cfg: dict) -> dict:
-    """Число деревьев по шагам метаданных (как у R2: среднее, мин, макс по шагам; поле `trees` или `n_trees`); иначе cfg.trees / cfg.n; иначе не задано."""
-    tr = [m.get("trees", m.get("n_trees")) for m in d.get("models") or []]
-    tr = [int(t) for t in tr if t is not None]
-    if not tr:
-        c = cfg.get("trees", cfg.get("n"))
-        tr = [int(c)] if c is not None else []
-    return {"trees": {"mean": sum(tr) / len(tr), "min": min(tr), "max": max(tr)}} if tr else {}
+    note = f"метаданные ряда {src.rel(p)}; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)"
+    ret = {"retr": int(cfg["refit"]), "retr_src": "cfg.refit в метаданных ряда"} if cfg.get("refit") is not None else {"retr": None}  # cfg.refit не задан: период переобучения не утверждается
+    return {**out, "hp": {}, "meta": src.rel(p), out["model"].lower(): d.get(out["model"].lower()), **ret, "hp_kind": note, "hp_moved": True}
 
 
 def lgb_hp(v: dict, h: int) -> dict:

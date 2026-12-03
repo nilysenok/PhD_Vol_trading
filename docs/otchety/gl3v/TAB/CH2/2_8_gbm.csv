@@ -14,20 +14,20 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,XGBoost,T2S5.S1,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),нет,2.6
 1,XGBoost,T2S5.S1,exact,нет,происхождение значений параметров,,,нет файла метаданных ряда,нет,2.6
 1,XGBoost,T2S5.S1,exact,нет,версия пакета,,,нет,нет,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,max_depth,3-8,3–8 (int),4,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,n_estimators,500-2000,—,"фактически деревьев среднее 120 (мин 120, макс 120)",data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.0301377,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.552369,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.737169,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,min_child_weight,5-50,1.0–60.0 (log),8,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),0.426822,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),7.93378e-06,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,min_child_weight,5-50,1.0–60.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,число признаков,,,120,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
-1,XGBoost,UPR8.XG1.I120,simple,да,происхождение значений параметров,,,"значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = json",data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
+1,XGBoost,UPR8.XG1.I120,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,XGBoost,UPR8.XG1.I120,simple,да,версия пакета,,,нет,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,num_leaves,31-127,4–255 (log),"7 (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну); по годам 2018–2021: 4…72",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,n_estimators,500-2000,—,"среднее 327.111 (мин 53, макс 609)",data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
@@ -59,20 +59,20 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,XGBoost,T2S2.D1,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),нет,2.6
 5,XGBoost,T2S2.D1,exact,нет,происхождение значений параметров,,,нет файла метаданных ряда,нет,2.6
 5,XGBoost,T2S2.D1,exact,нет,версия пакета,,,нет,нет,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,max_depth,3-8,3–8 (int),1,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,n_estimators,500-2000,—,"фактически деревьев среднее 187.4 (мин 137, макс 200)",data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.04,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.7,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.6,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,min_child_weight,5-50,1.0–60.0 (log),20,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),0.1,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),1,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,min_child_weight,5-50,1.0–60.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,число признаков,,,5,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
-5,XGBoost,UPR8.XG5.I5,simple,да,происхождение значений параметров,,,"значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = h0",data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
+5,XGBoost,UPR8.XG5.I5,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,версия пакета,,,нет,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,num_leaves,31-127,4–255 (log),"8 (одно значение на все годы 2017–2026: HP шага 2022 US.L4, state.hp = common)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,n_estimators,500-2000,—,"среднее 251.778 (мин 131, макс 332)",data/regen/gl3v/U/Us.L4.h5.s42.json,2.6
@@ -89,20 +89,20 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,LightGBM,T3S2.R2,exact,нет,окна обучения и переобучение,не указано,,split=P; шаг — один год; переобучение каждые 2 г. (state.retr в метаданных ряда),data/regen/gl3v/T3/T3S2.R2.h5.s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,происхождение значений параметров,,,state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда data/regen/gl3v/U/Us.L4.h5.s42.json (t3s2/spec.py:spec_of),data/regen/gl3v/T3/T3S2.R2.h5.s42.json,2.6
 5,LightGBM,T3S2.R2,exact,нет,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3S2.R2.h5.s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,num_leaves,31-127,4–255 (log),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,n_estimators,500-2000,—,"среднее 175 (мин 175, макс 175)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,learning_rate,0.01-0.1,0.02–0.2 (log),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,min_child_samples,20-100,5–200 (log),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,reg_alpha,0-1.0,0.001–10 (log),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,reg_lambda,0-5.0,0.001–30 (log),нет в метаданных,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,num_leaves,31-127,4–255 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,learning_rate,0.01-0.1,0.02–0.2 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,min_child_samples,20-100,5–200 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,reg_alpha,0-1.0,0.001–10 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,reg_lambda,0-5.0,0.001–30 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,число признаков,,,15,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,калибровка (КЛ),нет,,KL1,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,целевая функция,MSE,,"нет источника: метаданные ряда или код LightGBM (искали: t3/core.py, ряд *.s42.json)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t3/core.py, ряд *.s42.json)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год; переобучение каждые 2 г. (cfg.refit в метаданных ряда),data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-5,LightGBM,UPR8.LG5.GF175,simple,да,происхождение значений параметров,,,"метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
+5,LightGBM,UPR8.LG5.GF175,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,версия пакета,,,4.6.0,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 22,XGBoost,T2S4.Kc,exact,нет,max_depth,3-8,3–8 (int),нет в метаданных,нет,2.6
 22,XGBoost,T2S4.Kc,exact,нет,n_estimators,500-2000,—,фактически деревьев нет данных,нет,2.6
@@ -119,20 +119,20 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 22,XGBoost,T2S4.Kc,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),нет,2.6
 22,XGBoost,T2S4.Kc,exact,нет,происхождение значений параметров,,,нет файла метаданных ряда,нет,2.6
 22,XGBoost,T2S4.Kc,exact,нет,версия пакета,,,нет,нет,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,max_depth,3-8,3–8 (int),3,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,n_estimators,500-2000,—,"фактически деревьев среднее 51 (мин 51, макс 51)",data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),0.00972453,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),0.64,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),0.747355,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,min_child_weight,5-50,1.0–60.0 (log),5,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),0.613749,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),3.27562e-08,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,colsample_bytree,0.5-0.8,0.4–0.9 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,min_child_weight,5-50,1.0–60.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,reg_alpha,0-1.0,0.001–5.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,reg_lambda,0-5.0,0.01–10.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,число признаков,,,1,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год; переобучение каждые 2 г. (cfg.refit в метаданных ряда),data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
-22,XGBoost,UPR8.XG22.L6,simple,да,происхождение значений параметров,,,"значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = json",data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
+22,XGBoost,UPR8.XG22.L6,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,версия пакета,,,нет,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,LightGBM,T3c3.F3,exact,нет,num_leaves,31-127,4–255 (log),182,moex_volatility/models/lightgbm/params_h22.json,2.6
 22,LightGBM,T3c3.F3,exact,нет,n_estimators,500-2000,—,"среднее 633 (мин 369, макс 1471)",moex_volatility/models/lightgbm/params_h22.json,2.6
@@ -149,18 +149,18 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 22,LightGBM,T3c3.F3,exact,нет,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,нет,происхождение значений параметров,,,hp пусты в метаданных ряда ⇒ json диссертации moex_volatility/models/lightgbm/params_h22.json (t3/core.py:43),data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
 22,LightGBM,T3c3.F3,exact,нет,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,num_leaves,31-127,4–255 (log),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,n_estimators,500-2000,—,"среднее 392 (мин 369, макс 400)",data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,learning_rate,0.01-0.1,0.02–0.2 (log),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,min_child_samples,20-100,5–200 (log),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,reg_alpha,0-1.0,0.001–10 (log),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,reg_lambda,0-5.0,0.001–30 (log),нет в метаданных,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,num_leaves,31-127,4–255 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,learning_rate,0.01-0.1,0.02–0.2 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,colsample_bytree,0.5-0.8,0.4–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,min_child_samples,20-100,5–200 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,reg_alpha,0-1.0,0.001–10 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,reg_lambda,0-5.0,0.001–30 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
 22,LightGBM,UPR10.LG22.T400,simple,да,число признаков,,,234,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
 22,LightGBM,UPR10.LG22.T400,simple,да,калибровка (КЛ),нет,,KL0,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
 22,LightGBM,UPR10.LG22.T400,simple,да,целевая функция,MSE,,"нет источника: метаданные ряда или код LightGBM (искали: t3/core.py, ряд *.s42.json)",data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
 22,LightGBM,UPR10.LG22.T400,simple,да,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t3/core.py, ряд *.s42.json)",data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
-22,LightGBM,UPR10.LG22.T400,simple,да,происхождение значений параметров,,,"метаданные ряда есть (data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json: cfg), значений HP в них нет",data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год; период переобучения не утверждается (cfg.refit в метаданных ряда не задан),data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
+22,LightGBM,UPR10.LG22.T400,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6
 22,LightGBM,UPR10.LG22.T400,simple,да,версия пакета,,,4.6.0,data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json,2.6

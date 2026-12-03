@@ -586,16 +586,9 @@
   },
   {
    "h": 1,
-   "hp": {
-    "colsample_bytree": 0.7371693920326022,
-    "learning_rate": 0.030137739058209823,
-    "max_depth": 4,
-    "min_child_weight": 8,
-    "reg_alpha": 0.42682164527182426,
-    "reg_lambda": 7.933782401368643e-06,
-    "subsample": 0.5523686499861999
-   },
-   "hp_kind": "значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = json",
+   "hp": {},
+   "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL1",
    "meta": "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json",
    "model": "XGBoost",
@@ -605,11 +598,6 @@
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
    "series_id": "UPR8.XG1.I120",
-   "trees": {
-    "max": 120,
-    "mean": 120.0,
-    "min": 120
-   },
    "xgboost": null
   },
   {
@@ -743,16 +731,9 @@
   },
   {
    "h": 5,
-   "hp": {
-    "colsample_bytree": 0.6,
-    "learning_rate": 0.04,
-    "max_depth": 1,
-    "min_child_weight": 20,
-    "reg_alpha": 0.1,
-    "reg_lambda": 1.0,
-    "subsample": 0.7
-   },
-   "hp_kind": "значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = h0",
+   "hp": {},
+   "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL1",
    "meta": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json",
    "model": "XGBoost",
@@ -762,11 +743,6 @@
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
    "series_id": "UPR8.XG5.I5",
-   "trees": {
-    "max": 200,
-    "mean": 187.4,
-    "min": 137
-   },
    "xgboost": null
   },
   {
@@ -901,7 +877,8 @@
   {
    "h": 5,
    "hp": {},
-   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)",
+   "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL1",
    "lightgbm": "4.6.0",
    "meta": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json",
@@ -911,12 +888,7 @@
    "retr": 2,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
-   "series_id": "UPR8.LG5.GF175",
-   "trees": {
-    "max": 175,
-    "mean": 175.0,
-    "min": 175
-   }
+   "series_id": "UPR8.LG5.GF175"
   },
   {
    "h": 22,
@@ -932,16 +904,9 @@
   },
   {
    "h": 22,
-   "hp": {
-    "colsample_bytree": 0.7473545294826871,
-    "learning_rate": 0.009724532011900608,
-    "max_depth": 3,
-    "min_child_weight": 5,
-    "reg_alpha": 0.6137488788750699,
-    "reg_lambda": 3.275619579979364e-08,
-    "subsample": 0.6399995409280457
-   },
-   "hp_kind": "значения параметров — из блока hp метаданных ряда data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json (upr8/gbm.py: hp_of); в блоке есть и другие поля (gamma, colsample_bylevel, n_jobs и т. п.) — в таблицу не перенесены; cfg.hp = json",
+   "hp": {},
+   "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL0",
    "meta": "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json",
    "model": "XGBoost",
@@ -951,11 +916,6 @@
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
    "series_id": "UPR8.XG22.L6",
-   "trees": {
-    "max": 51,
-    "mean": 51.0,
-    "min": 51
-   },
    "xgboost": null
   },
   {
@@ -1013,20 +973,17 @@
   {
    "h": 22,
    "hp": {},
-   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json: cfg), значений HP в них нет",
+   "hp_kind": "метаданные ряда data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL0",
    "lightgbm": "4.6.0",
    "meta": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json",
    "model": "LightGBM",
    "n_inputs": 234.0,
    "recommended": true,
+   "retr": null,
    "role": "simple",
-   "series_id": "UPR10.LG22.T400",
-   "trees": {
-    "max": 400,
-    "mean": 392.0,
-    "min": 369
-   }
+   "series_id": "UPR10.LG22.T400"
   }
  ],
  "pins_hard": {

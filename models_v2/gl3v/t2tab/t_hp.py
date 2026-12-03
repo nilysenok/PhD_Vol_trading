@@ -37,7 +37,12 @@ def _trees(r: dict) -> str:
     return f"среднее {_fmt(float(t['mean']))} (мин {t['min']}, макс {t['max']})" if t.get("mean") not in (None, "") else "нет данных"
 
 
+MOVED = "в таблицу не перенесено; см. метаданные ряда"  # ряды с метаданными cfg/hp: значения HP и деревьев не переносятся (толкование (147) г)
+
+
 def _lgb_actual(r: dict, key: str) -> str:
+    if r.get("hp_moved"):
+        return MOVED
     by = r.get("hp_by_year", {})
     if key == "n_estimators":
         return _trees(r)
@@ -70,6 +75,8 @@ def center_label(v, dev: list, key: str) -> str:
 
 
 def _xgb_actual(r: dict, key: str) -> str:
+    if r.get("hp_moved"):
+        return MOVED
     hp = r.get("hp", {})
     if key == "n_estimators":
         cap = hp.get("n_estimators")
@@ -99,8 +106,9 @@ def _extra(r: dict, o: dict, facts: dict) -> list:
             "recommended": "да" if r["recommended"] else "нет", "search_range": "", "actual_source": r.get("meta") or "нет",
             "docx_number": "2.6"}
     obj, met = (t_loss.xgb if r["model"] == "XGBoost" else t_loss.lgb)(r, facts)
-    retr = int(r.get("retr", 1))
-    step = "один год (переобучение раз в год)" if retr == 1 else f"один год; переобучение каждые {retr} г. ({r['retr_src']})"
+    retr = r.get("retr", 1)
+    step = ("один год; период переобучения не утверждается (cfg.refit в метаданных ряда не задан)" if retr is None else
+            "один год (переобучение раз в год)" if int(retr) == 1 else f"один год; переобучение каждые {int(retr)} г. ({r['retr_src']})")
     items = [("число признаков", "", _fmt(r["n_inputs"]) if r["n_inputs"] is not None else "нет"),
              ("калибровка (КЛ)", "нет", r["kl"] or "нет"),
              ("целевая функция", o["Целевая функция"][r["model"]], obj),
