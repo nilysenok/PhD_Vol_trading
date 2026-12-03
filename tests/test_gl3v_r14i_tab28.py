@@ -6,6 +6,7 @@
 import ast
 import csv
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from models_v2.gl3v.t2tab import build, collect, src, t_hp
+from models_v2.gl3v.t3 import eng
 from models_v2.gl3v.t3s2 import spec as s2spec
 
 ROOT = src.ROOT
@@ -251,8 +253,9 @@ def test_qlike_numbers_and_other_tables_equal_commit_4930f746c():
     assert len(prev) == len(_rows()) and _rest_equal(prev, _rows()) and len(_keep(prev)) > 20  # допустимо — ровно ALLOWED, только actual/actual_source
     for sid in ALLOWED:  # правка по каждой названной версии действительно есть
         assert [r for r in prev if r["series_id"] == sid] != [r for r in _rows() if r["series_id"] == sid], sid
-    for sid in ("T3c5.F2f", "T3c3.F3"):  # значения этих версий закреплены: равны базе
-        assert [r for r in prev if r["series_id"] == sid] == [r for r in _rows() if r["series_id"] == sid], sid
+    for sid, pars in NARROW.items():  # значения (HP, деревья, периоды) закреплены: равны базе; изменены ровно две строки подписей
+        for p, q in zip([r for r in prev if r["series_id"] == sid], [r for r in _rows() if r["series_id"] == sid]):
+            assert (p == q) == (p["parameter"] not in pars), (sid, p["parameter"])
 
 
 # ---- (5) расширение допустимого: ровно четыре версии Л14-К2, с оракулом по метаданным
@@ -267,14 +270,22 @@ STALE = ("нет файла метаданных ряда", "нет в мета�
 ALLOWED = {R2, GF, *FOUR, "T2S5.S1", "T2S2.D1", "T2S4.Kc"}
 
 
+# Л18-Т: F2f и F3 — только строки «целевая функция» и «метрика отбора» (подписи пути обучения, actual_source, ячейки F3)
+NARROW = {"T3c5.F2f": ("целевая функция", "метрика отбора"), "T3c3.F3": ("целевая функция", "метрика отбора")}
+
+
+def _free(r):
+    return r["series_id"] in ALLOWED or r["parameter"] in NARROW.get(r["series_id"], ())
+
+
 def _keep(rows):
-    return [r for r in rows if r["series_id"] not in ALLOWED]
+    return [r for r in rows if not _free(r)]
 
 
 def _rest_equal(prev, cur):
-    """Вне ALLOWED — строки равны базе; у ALLOWED меняться могут только actual и actual_source."""
+    """Вне допустимого — строки равны базе; у допустимых меняться могут только actual и actual_source."""
     free = ("actual", "actual_source")
-    strip = lambda rows: [{k: v for k, v in r.items() if k not in free} for r in rows if r["series_id"] in ALLOWED]  # noqa: E731
+    strip = lambda rows: [{k: v for k, v in r.items() if k not in free} for r in rows if _free(r)]  # noqa: E731
     return _keep(prev) == _keep(cur) and strip(prev) == strip(cur)
 
 
@@ -696,28 +707,132 @@ def _find_key(o, key):
     return []
 
 
-def _patience_in_code(r):
-    """Числа PATIENCE из названных .py (AST: присваивание константы), без импорта."""
+def _consts(r, name):
+    """Числа-константы `name = <число>` (AST присваивания) из названных .py, без импорта."""
     out = []
     for p in _named(r):
         if p.suffix == ".py" and p.exists():
             for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
-                if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "PATIENCE" for t in n.targets) and isinstance(n.value, ast.Constant):
+                if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in n.targets) and isinstance(n.value, ast.Constant):
                     out.append(n.value.value)
     return out
 
 
-def _metric_row_problem(r, ds):
-    """metric и esy — из spec названного json; patience — из названного кода; лишних частей в ячейке нет."""
-    a = r["actual"]
-    sp = [d["spec"] for d in ds if isinstance(d.get("spec"), dict) and "metric" in d["spec"] and "esy" in d["spec"]]
-    if len(sp) != 1:
-        return f"метрика отбора: metric/esy в spec названных json не найдены ({len(sp)})"
-    pat = _patience_in_code(r)
-    if len(pat) != 1:
-        return f"метрика отбора: patience в названном коде не найден ({pat})"
-    e = f"{sp[0]['metric']} (умолчание) на блоке ES (esy={sp[0]['esy']}); patience {pat[0]} (t3/core.py, fit_step)"
-    return "" if a == e else f"метрика отбора: {a!r} ≠ {e!r}"
+# ---- Л18-Т: подпись пути обучения и утверждения о цели / метрике — по AST кода и данным, не по закреплённой строке
+GL = ROOT / "models_v2/gl3v"
+TRAIN = {R2: ("t3s2/fit.py", "fit_model"), "T3c5.F2f": ("t3/c2core.py", "fit_one"), "T3c3.F3": ("t3c3/fit.py", "fit_noes")}
+_LBL = re.compile(r"([\w/]+\.py)\s*[,:]\s*([A-Za-z_]\w*(?![\w/.])(?:\s*(?:;|,|и)\s*[A-Za-z_]\w*(?![\w/.]))*)")
+
+
+def _labels(a):
+    """Пары (файл, функция) из подписи пути в ячейке: «t3s2/fit.py, fit_model; t3/eng.py, matrix и _params»."""
+    return [(f, n) for f, names in _LBL.findall(a) for n in re.split(r"\s*(?:;|,|и)\s*", names)]
+
+
+def _fn(f, n):
+    p = GL / f
+    return next((x for x in ast.walk(ast.parse(p.read_text(encoding="utf-8"))) if isinstance(x, ast.FunctionDef) and x.name == n), None) if p.exists() else None
+
+
+def _cn(c):
+    return c.func.attr if isinstance(c.func, ast.Attribute) else getattr(c.func, "id", "")
+
+
+def _calls(fn, name):
+    return [c for c in ast.walk(fn) if isinstance(c, ast.Call) and _cn(c) == name]
+
+
+def _log_eps(fn):
+    return any(isinstance(a, ast.BinOp) and isinstance(a.op, ast.Add) and any(isinstance(x, ast.Name) and x.id == "EPS" for x in ast.walk(a))
+               for c in _calls(fn, "log") for a in c.args)
+
+
+def _path_problems(r):
+    """Файлы подписи названы в actual_source; функции есть в файлах; обучающая функция версии названа и вызывает LGBMRegressor(...).fit."""
+    named, lab, bad = [str(p.relative_to(ROOT)) for p in _named(r)], _labels(r["actual"]), []
+    for f, n in lab:
+        if f"models_v2/gl3v/{f}" not in named:
+            bad.append(f"{f} не назван в actual_source")
+        elif _fn(f, n) is None:
+            bad.append(f"в {f} нет функции {n}")
+    tf, tn = TRAIN[r["series_id"]]
+    t = _fn(tf, tn)
+    if (tf, tn) not in lab:
+        bad.append(f"обучающая функция {tf}, {tn} в подписи не названа ({lab})")
+    elif t is None or not _calls(t, "LGBMRegressor") or not _calls(t, "fit"):
+        bad.append(f"{tn} не вызывает LGBMRegressor(...).fit")
+    return bad
+
+
+def _spec_h(sid):
+    if sid == R2:
+        return s2spec.spec_of(_j(R / "T3/T3S2.R2.h5.s42.json")["state"])[0], 5
+    return (_j(R / "T3/T3c5.RG4f.full.h1.s42.json")["spec"], 1) if sid == "T3c5.F2f" else (_j(R / "T3/T3c3.NOES.full.h22.s42.json")["spec"], 22)
+
+
+def _obj_problem(r):
+    a, sid = r["actual"], r["series_id"]
+    spec, h = _spec_h(sid)
+    p = eng._params(spec, h, 42, 2018, (spec.get("ntrees") or [None])[0])  # настоящий код сборки параметров
+    prm = [d for q, d in _nj(r) if q.name.startswith("params_h")]
+    eps = _consts(r, "EPS")
+    if not prm or any(_find_key(d, k) for d in prm for k in ("objective", "metric", "eval_metric")) or "objective" in p:
+        return "целевая функция: objective/metric заданы в params или не назван params-файл"
+    if len(eps) != 1 or not a.startswith("L2 (regression") or f"ln(RV + {eps[0]!r})" not in a:
+        return f"целевая функция: L2 / ln(RV + EPS={eps}) не подтверждены: {a!r}"
+    m = p.get("metric")
+    if (m is None and "objective и metric в параметрах не заданы" not in a) or (m is not None and (f"metric='{m}'" not in a or "objective в параметрах не задан" not in a)):
+        return f"целевая функция: _params даёт metric={m!r}, ячейка: {a!r}"
+    if not any(_fn(f, n) and _log_eps(_fn(f, n)) for f, n in _labels(a) if n in ("matrix", "matrix2")):
+        return "целевая функция: среди названных функций нет matrix/matrix2 с np.log(… + EPS)"
+    return ""
+
+
+def _pats(a):
+    return re.findall(r"patience (\d+)(?!\d| не используется)", a)
+
+
+def _es_args(fn):
+    return [x.args[0].attr if isinstance(x.args[0], ast.Attribute) else getattr(x.args[0], "id", "") for x in _calls(fn, "early_stopping")]
+
+
+def _met_problem(r):
+    a, sid = r["actual"], r["series_id"]
+    spec, h = _spec_h(sid)
+    fn, ds = _fn(*TRAIN[sid]), [d for _, d in _nj(r)]
+    fit_kw = {k.arg for c in _calls(fn, "fit") for k in c.keywords}
+    if _calls(fn, "early_stopping") or {"eval_set", "callbacks"} & fit_kw:  # ранняя остановка есть: metric, esy — из spec названного json, patience — из кода
+        if "eval_set" not in fit_kw or _es_args(fn) != ["PATIENCE"]:
+            return "метрика отбора: в пути нет eval_set + early_stopping(PATIENCE)"
+        sp = [d["spec"] for d in ds if isinstance(d.get("spec"), dict) and "metric" in d["spec"] and "esy" in d["spec"]]
+        pat = _consts(r, "PATIENCE")
+        if len(sp) != 1 or len(pat) != 1:
+            return f"метрика отбора: metric/esy в spec названных json ({len(sp)}) или patience в названном коде ({pat}) не найдены"
+        if "metric" in eng._params(spec, h, 42, 2018) or sp[0]["metric"] != "l2" or not a.startswith(f"l2 (умолчание) на блоке ES (esy={sp[0]['esy']}") or _pats(a) != [str(pat[0])]:
+            return f"метрика отбора: {a!r} ≠ l2 (умолчание), esy={sp[0]['esy']}, patience {pat}"
+        if sid == R2:
+            mf = _consts(r, "MIN_FIT_DAYS")
+            if sp[0]["esy"] != 2 or len(mf) != 1 or "блок Y−2…Y−1" not in a or f"если fit короче {mf[0]} торговых дней — только Y−1" not in a:
+                return f"метрика отбора: блок ES R2 / MIN_FIT_DAYS={mf} не подтверждены: {a!r}"
+        return ""
+    prm = [d for d in ds if "n_estimators" in d]  # ранней остановки нет: ячейка её не утверждает и называет источник числа деревьев
+    nj, ns = (prm[0]["n_estimators"] if len(prm) == 1 else None), _fn("t3c3/fit.py", "noes_spec")
+    meta = [d["spec"]["ntrees"] for d in ds if isinstance(d.get("spec"), dict) and "ntrees" in d["spec"]]
+    m = re.search(r"n_estimators из [\w/.]*params_h\d+\.json \((\d+);", a)
+    if nj is None or meta != [[nj]] or not m or int(m[1]) != nj or ns is None or not _calls(ns, "load_params") or "n_estimators" not in {x.value for x in ast.walk(ns) if isinstance(x, ast.Constant)}:
+        return f"метрика отбора: число деревьев в ячейке {m and m[1]} ≠ n_estimators params-файла {nj} / ntrees метаданных {meta} / noes_spec"
+    if not a.startswith("не применяется") or "qlike" in a.lower() or "на блоке ES" in a or _pats(a):
+        return f"метрика отбора: ранней остановки в коде нет, а ячейка её утверждает: {a!r}"
+    return ""
+
+
+def _ver_problem(r):
+    """Пустая строка — ячейка «целевая функция» / «метрика отбора» подтверждена кодом и данными; иначе причина."""
+    miss = [str(p) for p in _named(r) if not p.exists()]
+    if miss:
+        return f"названного файла нет {miss}"
+    bad = _path_problems(r)
+    return "; ".join(bad) if bad else (_obj_problem(r) if r["parameter"] == "целевая функция" else _met_problem(r))
 
 
 def _r2_row_problem(r):
@@ -730,7 +845,15 @@ def _r2_row_problem(r):
         hp = _hp22(r)
         if hp is None:
             return f"{par}: в названных файлах нет spec.hp_by_year['2022']"
-        return "" if a.split(" ")[0] == _g(hp[par]) else f"{par}: {a.split(' ')[0]!r} ≠ {_g(hp[par])}"
+        if a.split(" ")[0] != _g(hp[par]):
+            return f"{par}: {a.split(' ')[0]!r} ≠ {_g(hp[par])}"
+        com = [d["state"] for _, d in _nj(r) if isinstance(d.get("state"), dict) and d["state"].get("hp") == "common"]
+        if not com or "state.hp = common" not in a:
+            return f"{par}: state.hp = common не найден в названных файлах или не назван в ячейке"
+        if "models_v2/gl3v/t3s2/spec.py" not in [str(p.relative_to(ROOT)) for p in _named(r)] or _fn("t3s2/spec.py", "spec_of") is None or "t3s2/spec.py:spec_of" not in a:
+            return f"{par}: t3s2/spec.py:spec_of не назван в источнике / в ячейке или функции нет"
+        yrs = sorted(int(y) for y in s2spec.spec_of(com[0])[0]["hp_by_year"])  # годы — из кода spec_of при state.hp = common
+        return "" if f"{yrs[0]}–{yrs[-1]}" in a and len(yrs) == yrs[-1] - yrs[0] + 1 else f"{par}: годы {yrs[0]}–{yrs[-1]} из spec_of не в ячейке {a!r}"
     if par == "n_estimators":
         e = _trees_text(r)
         return "" if e == a else f"{par}: {a!r} ≠ {e!r} (steps названных файлов)"
@@ -741,13 +864,8 @@ def _r2_row_problem(r):
         e = str(int(v["n_inputs"])) if par == "число признаков" else v["kl"]
         return "" if a == e else f"{par}: {a!r} ≠ {e!r}"
     ds = [d for _, d in _nj(r)]
-    if par == "метрика отбора":
-        return _metric_row_problem(r, ds)
-    if par == "целевая функция":
-        ok = ds and all(not _find_key(d, k) for d in ds for k in ("objective", "metric", "eval_metric"))
-        if not ok:
-            return f"{par}: в названном файле нет params без objective/metric"
-        return "" if a.startswith("L2 (regression)") and "не заданы" in a else f"{par}: {a!r}"
+    if par in ("метрика отбора", "целевая функция"):
+        return _ver_problem(r)
     if par == RETR:
         retr = {d["state"]["retr"] for d in ds if isinstance(d.get("state"), dict) and "retr" in d["state"]}
         split = {d["spec"]["split"] for d in ds if isinstance(d.get("spec"), dict) and "split" in d["spec"]}
@@ -852,3 +970,87 @@ def test_metric_row_ok_and_mutants_caught():
     assert _r2_row_problem(_metric_row(actual=ok.replace("esy=2", "esy=3")))
     assert _r2_row_problem(_metric_row(actual=ok.replace("patience 50", "patience 40")))
     assert _r2_row_problem(_metric_row(src="data/regen/gl3v/U/Us.L4.h5.s42.json"))  # кода среди названных нет ⇒ patience не воспроизводится
+    assert _r2_row_problem(_metric_row(actual=ok.replace("378", "300")))  # MIN_FIT_DAYS — константа eng.py, не число из строки
+
+
+# ---- Л18-Т: оракул подписей пути и ячеек «целевая функция» / «метрика отбора» у R2, F2f, F3 (AST кода + данные); мутанты — строки в памяти
+def _cell(sid, par, **ch):
+    r = next(r for r in _rows() if r["series_id"] == sid and r["parameter"] == par)
+    return {**r, **ch}
+
+
+F3, F2F = "T3c3.F3", "T3c5.F2f"
+_PATHS = [(sid, par) for sid in sorted(TRAIN) for par in ("целевая функция", "метрика отбора")]
+
+
+@pytest.mark.parametrize("sid,par", _PATHS)
+def test_training_path_cells_confirmed_by_code_and_data(sid, par):
+    assert _ver_problem(_cell(sid, par)) == ""
+
+
+def test_labels_parser_known_answer():
+    assert _labels("x (t3s2/fit.py, fit_model; t3/eng.py, matrix и _params; moex/p.json)") == [("t3s2/fit.py", "fit_model"), ("t3/eng.py", "matrix"), ("t3/eng.py", "_params")]
+    assert _labels("(t3c3/fit.py, fit_noes: fit без eval_set; … (1471; t3c3/fit.py: noes_spec)") == [("t3c3/fit.py", "fit_noes"), ("t3c3/fit.py", "noes_spec")]
+
+
+def test_f3_no_early_stopping_in_code_and_params_metric_none_and_trees_from_json():
+    fn = _fn(*TRAIN[F3])
+    assert not _calls(fn, "early_stopping") and not ({"eval_set", "callbacks"} & {k.arg for c in _calls(fn, "fit") for k in c.keywords})  # AST fit_noes
+    spec, h = _spec_h(F3)
+    p = eng._params(spec, h, 42, 2018, spec["ntrees"][0])
+    nj = _j(ROOT / "moex_volatility/models/lightgbm/params_h22.json")["n_estimators"]
+    assert p["metric"] == "None" and "objective" not in p and p["n_estimators"] == nj == spec["ntrees"][0] == 1471
+    a, o = _cell(F3, "метрика отбора")["actual"], _cell(F3, "целевая функция")["actual"]
+    assert a.startswith("не применяется") and "(1471;" in a and "metric='None'" in o  # ячейки следуют коду, а не наоборот
+
+
+def _mut_path(sid, par, old, new):
+    r = _cell(sid, par)
+    assert old in r["actual"], (sid, par, old)
+    return _ver_problem({**r, "actual": r["actual"].replace(old, new)})
+
+
+def test_mutant_f3_old_qlike_on_es_block_patience_50_caught():
+    old = ("QLIKE (пользовательская eval_metric eng.qlike_eval, t3c3/fit.py, fit_noes: fit без eval_set) на блоке ES (esy=1); patience 50; kind=NOES "
+           "(в метаданных: ES-блок шага не используется для обучения — поле n_es_unused)")
+    assert _ver_problem(_cell(F3, "метрика отбора", actual=old)) != ""
+    for bad in ("QLIKE на блоке ES, patience 50", "l2 (умолчание) на блоке ES (esy=1); patience 50 (t3c3/fit.py, fit_noes)"):
+        assert _ver_problem(_cell(F3, "метрика отбора", actual=bad))
+
+
+def test_mutant_f3_ast_with_eval_set_demands_es_wording(monkeypatch):
+    src = (GL / "t3c3/fit.py").read_text(encoding="utf-8").replace(".fit(X[fit], y[fit])", ".fit(X[fit], y[fit], eval_set=[(X[es], y[es])])")
+    assert src != (GL / "t3c3/fit.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    real = _fn
+    monkeypatch.setitem(globals(), "_fn", lambda f, n: next(x for x in ast.walk(tree) if isinstance(x, ast.FunctionDef) and x.name == n) if f == "t3c3/fit.py" else real(f, n))
+    assert _ver_problem(_cell(F3, "метрика отбора"))  # код стал с eval_set, ячейка «не применяется» — ловится
+
+
+def test_mutant_r2_label_back_to_core_fit_step_caught():
+    for par in ("целевая функция", "метрика отбора"):
+        assert hasattr(__import__("models_v2.gl3v.t3.core", fromlist=["x"]), "fit_step")  # функция существует, но это не путь R2
+        assert "обучающая функция" in _mut_path(R2, par, "t3s2/fit.py, fit_model", "t3/core.py, fit_step")
+    assert "обучающая функция" in _mut_path(R2, "метрика отбора", "fit_model", "fit_modelx")  # названной функции нет в файле — тоже ловится
+
+
+def test_mutant_r2_eps_1e_8_caught():
+    assert "EPS" in _mut_path(R2, "целевая функция", "ln(RV + 1e-10)", "ln(RV + 1e-8)")
+    assert _mut_path(F2F, "целевая функция", "ln(RV + 1e-10)", "ln(RV + 1e-8)") and _mut_path(F3, "целевая функция", "ln(RV + 1e-10)", "ln(RV + 1e-8)")
+    r = _cell(R2, "целевая функция", actual_source="data/regen/gl3v/T3/T3S2.R2.h5.s42.json; moex_volatility/models/lightgbm/params_h5.json; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py")
+    assert _ver_problem(r)  # EPS живёт в core.py: без него в названных файлах значения нет
+
+
+def test_mutant_r2_hp_years_2022_2026_and_source_without_series_file_caught():
+    for par in HP7:
+        r = next(r for r in _rows() if r["series_id"] == R2 and r["parameter"] == par)
+        assert _r2_row_problem(r) == ""
+        assert "годы" in _r2_row_problem({**r, "actual": r["actual"].replace("2017–2026", "2022–2026")})
+        assert "state.hp = common" in _r2_row_problem({**r, "actual_source": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py"})  # без файла ряда
+        assert "spec_of" in _r2_row_problem({**r, "actual_source": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json"})  # без spec.py
+
+
+def test_mutant_f3_trees_not_equal_params_json_caught():
+    assert "число деревьев" in _mut_path(F3, "метрика отбора", "(1471;", "(1400;")
+    r = _cell(F3, "метрика отбора", actual_source="data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3c3/fit.py")
+    assert "число деревьев" in _ver_problem(r)  # источник числа (params_h22.json) не назван
