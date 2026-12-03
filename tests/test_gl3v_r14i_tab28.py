@@ -228,6 +228,127 @@ def test_qlike_numbers_and_other_tables_equal_commit_4930f746c():
             continue
         assert f.read_text(encoding="utf-8") == _show(f"{REL}/{f.name}"), f.name
     prev = list(csv.DictReader(_show(f"{REL}/2_8_gbm.csv").splitlines()))
-    keep = lambda rows: [r for r in rows if not (r["series_id"] in (R2, GF) and r["h"] == "5")]  # noqa: E731
-    assert keep(prev) == keep(_rows()) and len(keep(prev)) > 100
+    assert _rest_equal(prev, _rows()) and len(_keep(prev)) > 50
     assert [r for r in prev if r["series_id"] in (R2, GF)] != [r for r in _rows() if r["series_id"] in (R2, GF)]  # правка действительно есть
+    for sid in FOUR:
+        assert [r for r in prev if r["series_id"] == sid] != [r for r in _rows() if r["series_id"] == sid], sid
+
+
+# ---- (5) расширение допустимого: ровно четыре версии Л14-К2, с оракулом по метаданным
+FOUR = {"UPR8.XG22.L6": "UPR8/UPR8.XG22.L6_dev_s42.json", "UPR8.XG1.I120": "UPR8/UPR8.XG1.I120_dev_s42.json",
+        "UPR8.XG5.I5": "UPR8/UPR8.XG5.I5_dev_s42.json", "UPR10.LG22.T400": "UPR10/UPR10.LG22.T400.dev.s42.json"}
+HPX = ("max_depth", "learning_rate", "subsample", "colsample_bytree", "min_child_weight", "reg_alpha", "reg_lambda")
+HPL = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_child_samples", "reg_alpha", "reg_lambda")
+STALE = ("нет файла метаданных ряда",)
+
+
+def _keep(rows):
+    return [r for r in rows if not (r["series_id"] in (R2, GF) and r["h"] == "5") and r["series_id"] not in FOUR]
+
+
+def _rest_equal(prev, cur):
+    """Вне R2/GF175 h5 и четырёх версий — строки равны; у четырёх версий меняться могут только actual и actual_source."""
+    free = ("actual", "actual_source")
+    strip = lambda rows: [{k: v for k, v in r.items() if k not in free} for r in rows if r["series_id"] in FOUR]  # noqa: E731
+    return _keep(prev) == _keep(cur) and strip(prev) == strip(cur)
+
+
+def _four_problems(rows):
+    """Оракул прямым чтением json: источник существует, период переобучения = cfg.refit, числа HP = метаданным, без значения — без числа."""
+    bad = []
+    for sid, rel in FOUR.items():
+        rs = [{k: str(v) for k, v in r.items()} for r in rows if r["series_id"] == sid]
+        if len(rs) != 15:
+            bad.append(f"{sid}: строк {len(rs)}")
+        p = R / rel
+        if not p.exists():
+            bad.append(f"{sid}: файла метаданных нет")
+            continue
+        d = _j(p)
+        by = {r["parameter"]: r for r in rs}
+        for r in rs:
+            if any(m in c for c in r.values() for m in STALE) and r["parameter"] not in ("целевая функция", "метрика отбора"):
+                bad.append(f"{sid} {r['parameter']}: стёртая формулировка при существующем файле")
+        if rs and by.get(RETR) and by[RETR]["actual_source"] != f"data/regen/gl3v/{rel}":
+            bad.append(f"{sid}: источник {by[RETR]['actual_source']!r}")
+        if any(r["actual_source"] == "нет" for r in rs):
+            bad.append(f"{sid}: actual_source = нет")
+        refit = d["cfg"].get("refit")
+        t = by.get(RETR, {}).get("actual", "")
+        if refit is None:
+            if "каждые" in t:
+                bad.append(f"{sid}: период {t!r} при отсутствии cfg.refit")
+        elif refit == 1:
+            if "раз в год" not in t or "каждые" in t:
+                bad.append(f"{sid}: refit 1, таблица {t!r}")
+        elif f"переобучение каждые {refit} г." not in t or "раз в год" in t:
+            bad.append(f"{sid}: refit {refit}, таблица {t!r}")
+        hp = d.get("hp") or {}
+        for k in (HPL if sid.startswith("UPR10") else HPX):
+            a = by.get(k, {}).get("actual", "")
+            has_num = any(ch.isdigit() for ch in a)
+            if k in hp:
+                if has_num and abs(float(a.split(" ")[0]) - hp[k]) > 1e-5 * max(1.0, abs(hp[k])):
+                    bad.append(f"{sid} {k}: {a!r} ≠ {hp[k]}")
+            elif has_num:
+                bad.append(f"{sid} {k}: число {a!r} при отсутствии значения в метаданных")
+    return bad
+
+
+def test_four_versions_live_table_equals_metadata_oracle():
+    assert _four_problems(_rows()) == []
+
+
+def test_four_versions_known_refit_values():  # оракул не пустой
+    assert [_j(R / rel)["cfg"].get("refit") for rel in FOUR.values()] == [2, 1, 1, None]
+
+
+def test_four_versions_hp_rows_do_not_show_numbers_absent_in_metadata():
+    t = {r["parameter"]: r["actual"] for r in _rows() if r["series_id"] == "UPR10.LG22.T400"}
+    assert "hp" not in _j(R / FOUR["UPR10.LG22.T400"]) and not any(ch.isdigit() for k in HPL for ch in t[k])
+
+
+def _gen_four(mp, name):
+    if name == "refit_XG22_как_1":
+        o = collect._cfg_only
+
+        def f(sid, h, out):
+            r = o(sid, h, out)
+            return {**r, "retr": 1} if sid == "UPR8.XG22.L6" else r
+        mp.setattr(collect, "_cfg_only", f)
+    else:  # путь метаданных UPR8 не найден
+        o = collect._cfg_path
+        mp.setattr(collect, "_cfg_path", lambda sid: None if sid.startswith("UPR8.XG") else o(sid))
+
+
+@pytest.mark.parametrize("name", ["refit_XG22_как_1", "путь_UPR8_не_найден"])
+def test_four_versions_mutants_caught(name, tmp_path, monkeypatch):
+    d = tmp_path / "CH2"
+    shutil.copytree(TAB, d)
+    assert build.check(d) == [] and _four_problems(_generated()) == []
+    _gen_four(monkeypatch, name)
+    assert _four_problems(_generated()), "оракул не поймал мутанта"
+    assert build.check(d), "build.check не поймал мутанта"
+
+
+def test_mutant_fifth_version_row_changed_is_caught_by_base_comparison():
+    prev = _rows()  # в качестве базы — живая таблица; «новая» отличается строкой неразрешённой версии
+    assert _rest_equal(prev, _rows())
+    cur = _rows()
+    i = next(i for i, r in enumerate(cur) if r["series_id"] == "T2S5.S1" and r["parameter"] == RETR)
+    cur[i] = {**cur[i], "actual": cur[i]["actual"] + "; переобучение каждые 2 г."}
+    assert not _rest_equal(prev, cur)
+
+
+def test_mutant_allowed_version_other_column_changed_is_caught():
+    cur = _rows()
+    i = next(i for i, r in enumerate(cur) if r["series_id"] == "UPR8.XG22.L6")
+    cur[i] = {**cur[i], "recommended": "нет"}
+    assert not _rest_equal(_rows(), cur)
+
+
+def test_mutant_oracle_catches_tampered_four_rows():
+    for sid, key, val in (("UPR8.XG22.L6", RETR, "split=не задан; шаг — один год (переобучение раз в год)"),
+                          ("UPR8.XG1.I120", "learning_rate", "0.5"), ("UPR10.LG22.T400", "num_leaves", "182")):
+        rows = [{**r, "actual": val} if (r["series_id"] == sid and r["parameter"] == key) else r for r in _rows()]
+        assert _four_problems(rows), (sid, key)

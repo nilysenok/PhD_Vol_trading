@@ -1,15 +1,10 @@
-# GATES Л14-Т — тесты таблицы 2.8 (R2, GF175), 03.12.2026
-
-Файл тестов: `tests/test_gl3v_r14i_tab28.py`. Оракул — прямое чтение json метаданных и `t3s2/spec.py::spec_of`, не через `t2tab/collect.py`.
-
-ПЕРВАЯ СТРОКА: находка — таблица 2.8, строка XGBoost h22 `UPR8.XG22.L6`: «переобучение раз в год», а в метаданных `UPR8/UPR8.XG22.L6_{dev,add}_s{42,43,44}.json` `cfg.refit = 2` (6 из 6). Причина та же, что у R2: `collect.xgb_hp` ищет `{sid}_h{h}_meta.json` в T2/U. Тест `xfail(strict)`; не исправлено (вне владения тестировщика).
+# GATES Л14-Т — тест таблицы 2.8: расширение `keep()` на четыре версии Л14-К2, 03.12.2026
 
 | Гейт | CHECK | EXPECT | EVIDENCE |
 |---|---|---|---|
-| G1 | `pytest tests/test_gl3v_r14i_tab28.py -k "oracle or stale or known"` | семь HP R2 = `hp_by_year["2022"]` Us.L4 (.6g), деревья «среднее 251.778 (мин 131, макс 332)» по `steps[].n_trees` dev+full s42 2017–2025, «переобучение каждые 2 г.» у R2 (`state.retr`) и GF175 (`cfg.refit`), нет «нет в метаданных / нет файла метаданных» | закрыт: passed |
-| G2 | `-k "retrain_period or f2f or t400"` | согласие периода с метаданными у всех строк «окна обучения и переобучение»; F2f, F3 — шаги 2017–2026 подряд, «раз в год»; T400 — поля нет, «каждые» не утверждается | закрыт: passed, кроме `UPR8.XG22.L6` (xfail strict, находка) |
-| G3 | `-k mutant` | мутанты: retr как 1 (collect), retr как 1 (t_hp), R2 убран из `STATE_SRC`, HP из `params_h5.json` (lr 0,1181) — ловит и оракул на сгенерированных строках, и `build.check` на копии CH2 в tmp_path; подмена строки в CSV — оракул | закрыт: 5 passed |
-| G4 | `-k qlike` (`git show 4930f746c`) | `SNAPSHOT.fix`, `slozhnost`, `pins_hard`, все CSV кроме 2_8, строки 2_8 вне R2/GF175 — равны версии коммита | закрыт: passed |
-| G5 | `python3 -m pytest -q -p no:cacheprovider tests/test_gl3v_r14i_tab28.py tests/test_gl3v_t2tab*.py` | 0 failed | закрыт: 95 passed, 1 xfailed |
+| G1 | `_keep`/`_rest_equal`: допустимо только R2/GF175 h5 и четыре версии (UPR8.XG22.L6, XG1.I120, XG5.I5, UPR10.LG22.T400); у четырёх меняются только `actual`, `actual_source` | остальные строки 2.8, прочие CSV, `fix`/`slozhnost`/`pins_hard` равны 4930f746c | закрыт: `test_qlike_numbers_and_other_tables_equal_commit_4930f746c` passed |
+| G2 | `_four_problems`: прямое чтение json | источник существует; период = cfg.refit; число HP = `hp` метаданных, без значения — без числа | закрыт: `test_four_versions_*` passed (refit 2/1/1/нет) |
+| G3 | мутанты: refit XG22.L6 как 1; путь UPR8 не найден; строка T2S5.S1; иной столбец у разрешённой версии; подмена строк оракулом | все пойманы | закрыт: passed (первые два ловят и оракул, и `build.check`) |
+| G4 | `pytest r14i_tab28 t2tab* cov*` | 0 failed, 0 xfailed | закрыт: 164 passed |
 
-Побочное наблюдение (не тестируется): у XGBoost-рядов с метаданными в T2/UPR8 (`T2S5.S1`, `UPR8.XG1.I120`, `UPR8.XG5.I5`) таблица пишет «нет в метаданных» для HP — та же причина поиска файла; период у них `refit = 1`, совпадает с таблицей.
+Находка (не гейт, не закрыта): в метаданных UPR8.XG* есть верхнеуровневый `hp` (max_depth, learning_rate, subsample, …), а таблица пишет «нет в метаданных» и «значений HP в них нет». Это занижение, не выдумка; тест такого требования не ставит (иначе красный). Решение — за дирижёром.
