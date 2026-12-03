@@ -193,8 +193,8 @@ def run_v1() -> str | None:
 
 
 def declared_after() -> str | None:
-    p = S.OUT / "CODE_CHANGE_V1.json"
-    return json.loads(p.read_text())["after"] if p.exists() else None
+    p = next((q for q in (S.OUT / "CODE_CHANGE_KOR.json", S.OUT / "CODE_CHANGE_V1.json") if q.exists()), None)  # последнее объявленное изменение sha (Ж-349 — KOR)
+    return json.loads(p.read_text())["after"] if p else None
 
 
 def check() -> list:

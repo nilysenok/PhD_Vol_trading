@@ -118,8 +118,7 @@ CTRL_ORDER = ("К1 ", "К2 S1", "К2 L1", "К3 ", "К4 ")
 
 def after_change() -> str | None:
     """sha кода после единственной правки пути проверки, сделанной ПОСЛЕ регистрации и счёта (`CODE_CHANGE.json` рядом с рядами; числа выходов не затронуты)."""
-    p = S.OUT / "CODE_CHANGE_V1.json"  # Ж-348: в пакет добавлены v1.py, v1tab.py и эта строка; расчётный путь В2 не менялся
-    p = p if p.exists() else S.OUT / "CODE_CHANGE.json"
+    p = next((q for q in (S.OUT / "CODE_CHANGE_KOR.json", S.OUT / "CODE_CHANGE_V1.json", S.OUT / "CODE_CHANGE.json") if q.exists()), S.OUT / "CODE_CHANGE.json")  # Ж-348: v1.py, v1tab.py; Ж-349: kor.py, kor_tab.py; расчётный путь В2 не менялся
     return json.loads(p.read_text())["after"] if p.exists() else None
 
 
