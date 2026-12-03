@@ -239,7 +239,7 @@ FOUR = {"UPR8.XG22.L6": "UPR8/UPR8.XG22.L6_dev_s42.json", "UPR8.XG1.I120": "UPR8
         "UPR8.XG5.I5": "UPR8/UPR8.XG5.I5_dev_s42.json", "UPR10.LG22.T400": "UPR10/UPR10.LG22.T400.dev.s42.json"}
 HPX = ("max_depth", "learning_rate", "subsample", "colsample_bytree", "min_child_weight", "reg_alpha", "reg_lambda")
 HPL = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_child_samples", "reg_alpha", "reg_lambda")
-STALE = ("нет файла метаданных ряда",)
+STALE = ("нет файла метаданных ряда", "нет в метаданных", "нет данных", "значений HP в них нет")  # у четырёх версий метаданные есть: утверждать отсутствие нельзя
 
 
 def _keep(rows):
@@ -284,6 +284,8 @@ def _four_problems(rows):
         elif f"переобучение каждые {refit} г." not in t or "раз в год" in t:
             bad.append(f"{sid}: refit {refit}, таблица {t!r}")
         hp = d.get("hp") or {}
+        if any(ch.isdigit() for ch in by.get("n_estimators", {}).get("actual", "")):  # число деревьев в таблицу не переносится
+            bad.append(f"{sid} n_estimators: число в ячейке деревьев")
         for k in (HPL if sid.startswith("UPR10") else HPX):
             a = by.get(k, {}).get("actual", "")
             has_num = any(ch.isdigit() for ch in a)
@@ -349,6 +351,157 @@ def test_mutant_allowed_version_other_column_changed_is_caught():
 
 def test_mutant_oracle_catches_tampered_four_rows():
     for sid, key, val in (("UPR8.XG22.L6", RETR, "split=не задан; шаг — один год (переобучение раз в год)"),
-                          ("UPR8.XG1.I120", "learning_rate", "0.5"), ("UPR10.LG22.T400", "num_leaves", "182")):
+                          ("UPR8.XG1.I120", "learning_rate", "0.5"), ("UPR10.LG22.T400", "num_leaves", "182"),
+                          ("UPR10.LG22.T400", "num_leaves", "нет в метаданных"), ("UPR10.LG22.T400", "n_estimators", "392")):
         rows = [{**r, "actual": val} if (r["series_id"] == sid and r["parameter"] == key) else r for r in _rows()]
         assert _four_problems(rows), (sid, key)
+        assert _five_problems(rows), (sid, key)  # «182» больше не «подмена значения», а любая цифра в нейтральной ячейке
+
+
+# ---- (6) Л16-К: пять версий — HP и деревья в таблицу не перенесены; нейтральная фраза; период — из cfg.refit
+NEUT = "в таблицу не перенесено; см. метаданные ряда"
+FIVE = {**FOUR, "UPR8.LG5.GF175": "UPR8/UPR8.LG5.GF175_dev_s42.json"}
+BANNED = ("нет в метаданных", "нет данных", "значений HP в них нет", "нет файла метаданных")
+
+
+def _five_problems(rows):
+    """Прямое чтение json: источник существует, ячейки HP и деревьев = нейтральной фразе без цифр, период = cfg.refit, запретных фраз нет."""
+    bad = []
+    for sid, rel in FIVE.items():
+        rs = {r["parameter"]: {k: str(v) for k, v in r.items()} for r in rows if r["series_id"] == sid}
+        p = R / rel
+        if not p.exists() or not rs:
+            bad.append(f"{sid}: файла/строк нет")
+            continue
+        for r in rs.values():
+            for c in r.values():
+                if any(b in c for b in BANNED):
+                    bad.append(f"{sid} {r['parameter']}: запретная формулировка {c!r}")
+        if rs[RETR]["actual_source"] != f"data/regen/gl3v/{rel}":
+            bad.append(f"{sid}: actual_source {rs[RETR]['actual_source']!r}")
+        for k in (HPL if sid.startswith(("UPR10", "UPR8.LG")) else HPX) + ("n_estimators",):
+            a = rs.get(k, {}).get("actual", "")
+            if a != NEUT or any(ch.isdigit() for ch in a):
+                bad.append(f"{sid} {k}: {a!r} ≠ нейтральной фразе")
+        refit = _j(p)["cfg"].get("refit")
+        t = rs[RETR]["actual"]
+        if refit is None:
+            if "каждые" in t or "раз в год" in t or "не утверждается" not in t:
+                bad.append(f"{sid}: refit не задан, таблица {t!r}")
+        elif refit == 1:
+            if "раз в год" not in t or "каждые" in t:
+                bad.append(f"{sid}: refit 1, таблица {t!r}")
+        elif f"переобучение каждые {refit} г." not in t or "раз в год" in t:
+            bad.append(f"{sid}: refit {refit}, таблица {t!r}")
+    return bad
+
+
+def test_five_versions_live_table_neutral_and_equal_metadata_oracle():
+    assert _five_problems(_rows()) == []
+
+
+def test_five_versions_known_refit_values():  # оракул не пустой
+    assert [_j(R / rel)["cfg"].get("refit") for rel in FIVE.values()] == [2, 1, 1, None, 2]
+
+
+def _csv_check(tmp_path, rows):
+    d = tmp_path / "CH2"
+    shutil.copytree(TAB, d)
+    assert build.check(d) == []
+    with open(d / "2_8_gbm.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return build.check(d)
+
+
+def _edit(sid, param, val):
+    return [{**r, "actual": val} if (r["series_id"] == sid and r["parameter"] == param) else r for r in _rows()]
+
+
+@pytest.mark.parametrize("name,sid,param,val", [
+    ("фраза_нет_в_метаданных_T400_num_leaves", "UPR10.LG22.T400", "num_leaves", "нет в метаданных"),
+    ("число_392_в_деревьях_T400", "UPR10.LG22.T400", "n_estimators", "392"),
+    ("HP_перенесено_в_XG22_L6", "UPR8.XG22.L6", "max_depth", "3"),
+    ("деревья_перенесены_в_XG22_L6", "UPR8.XG22.L6", "n_estimators", "среднее 51 (мин 40, макс 60)"),
+])
+def test_five_mutants_caught_by_oracle_and_build_check(name, sid, param, val, tmp_path):
+    rows = _edit(sid, param, val)
+    assert _five_problems(rows), f"{name}: оракул не поймал"
+    assert _csv_check(tmp_path, rows), f"{name}: build.check не поймал"
+
+
+def test_five_mutant_cfg_leaves_value_copied_into_cell_is_caught():  # cfg.leaves = 6 у XG22.L6 перенесено в ячейку
+    leaves = _j(R / FIVE["UPR8.XG22.L6"])["cfg"]["leaves"]
+    assert leaves == 6 and _five_problems(_edit("UPR8.XG22.L6", "n_estimators", str(leaves)))
+
+
+def test_five_mutant_refit_xg22_read_as_1_caught_by_oracle_and_build_check(tmp_path, monkeypatch):
+    d = tmp_path / "CH2"
+    shutil.copytree(TAB, d)
+    assert build.check(d) == [] and _five_problems(_generated()) == []
+    _gen_four(monkeypatch, "refit_XG22_как_1")
+    assert _five_problems(_generated()) and build.check(d)
+
+
+# ---- (7) общий оракул: утверждение «нет» в ячейке сверяется с метаданными прямым чтением
+ABS = {"нет в метаданных": "hp", "нет данных": "trees", "нет файла метаданных": "file"}
+TREE_KEYS = ("n_estimators", "trees", "n_trees", "ntrees")
+
+
+def _meta_files(sid, h):
+    out = []
+    for p in sorted(R.glob(f"*/{sid}[._]*.json")):
+        d = _j(p)
+        cfg = d.get("cfg") if isinstance(d.get("cfg"), dict) else {}
+        if cfg.get("h") not in (None, h) or d.get("h") not in (None, h):
+            continue
+        out.append(d)
+    return out
+
+
+def _blocks(d):
+    sp = d.get("spec") if isinstance(d.get("spec"), dict) else {}
+    hba = sp.get("hp_by_year") if isinstance(sp.get("hp_by_year"), dict) else {}
+    cand = [d.get("hp"), sp.get("hp"), *hba.values(), *(d.get("models") or []), *(d.get("steps") or []), d.get("cfg"), sp]
+    return [b for b in cand if isinstance(b, dict)]
+
+
+def _has(d, keys):
+    return any(k in b and b[k] is not None for b in _blocks(d) for k in keys)
+
+
+def _absence_problems(rows, sid, h):
+    bad, metas = [], _meta_files(sid, h)
+    for r in (r for r in rows if r["series_id"] == sid and r["h"] == str(h)):
+        for phrase, kind in ABS.items():
+            if phrase not in r["actual"]:
+                continue
+            if kind == "file" and metas:
+                bad.append(f"{sid} {r['parameter']}: «{phrase}», а файл метаданных есть")
+            elif kind == "hp" and any(_has(d, (r["parameter"],)) for d in metas):
+                bad.append(f"{sid} {r['parameter']}: «{phrase}», а значение в метаданных есть")
+            elif kind == "trees" and any(_has(d, TREE_KEYS) for d in metas):
+                bad.append(f"{sid} {r['parameter']}: «{phrase}», а число деревьев в метаданных есть")
+    return bad
+
+
+_ABS_VERS = sorted({(r["series_id"], int(r["h"])) for r in _rows() if any(p in r["actual"] for p in ABS)})
+_S1 = ("T2S5.S1", 1)
+_S1_WHY = ("таблица 2.8 пишет у T2S5.S1 h1 «нет в метаданных» (7 строк HP), «нет данных» (деревья) и «нет файла метаданных ряда», "
+           "а data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json есть: hp (max_depth 4, learning_rate 0.0301…, …) и models[].trees = 120")
+
+
+@pytest.mark.parametrize("sid,h", [pytest.param(s, h, marks=pytest.mark.xfail(strict=True, reason=_S1_WHY)) if (s, h) == _S1 else (s, h)
+                                   for s, h in _ABS_VERS])
+def test_absence_claims_in_table_match_metadata(sid, h):
+    assert _absence_problems(_rows(), sid, h) == []
+
+
+def test_absence_oracle_not_empty_and_catches_mutants():
+    assert ("T2S2.D1", 5) in _ABS_VERS and ("T2S4.Kc", 22) in _ABS_VERS and _S1 in _ABS_VERS
+    assert _absence_problems(_rows(), "T2S2.D1", 5) == [] and _absence_problems(_rows(), "T2S4.Kc", 22) == []
+    assert len(_absence_problems(_rows(), *_S1)) >= 9  # 7 HP + деревья + файл
+    # мутант: «нет файла метаданных ряда» у версии, чей файл есть (XG22.L6), ловится
+    rows = [{**r, "actual": "нет файла метаданных ряда"} if (r["series_id"] == "UPR8.XG22.L6" and r["parameter"] == RETR) else r for r in _rows()]
+    assert _absence_problems(rows, "UPR8.XG22.L6", 22)
