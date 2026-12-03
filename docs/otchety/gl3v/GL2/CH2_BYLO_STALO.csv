@@ -7,12 +7,12 @@ N005,HAR-J h1 простая: входов,4,FIX/arhiv/FIX_h1_93f1170d.json,5,5.
 N006,HAR-J h1 простая: М17 dev,"0,2847",FIX/arhiv/FIX_h1_93f1170d.json,"0,2884",0.2883733038370308,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR11.HJ1.R9].numbers.m17_dev,1a1fba6a9d2fd342,нет,изменилось
 N007,"HAR-J h1 простая: было, входов",,,4,4.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1S5.h1.Z.K1E1].n_inputs,4598b13546b87683,нет,нет источника «было»
 N008,"HAR-J h1 простая: было, М17 dev",,,"0,2847",0.28474153679928643,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T1S5.h1.Z.K1E1].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
-N009,HAR-J h5 точная: входов,20,FIX/arhiv/FIX_h5_93f1170d.json,20,20.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].n_inputs,6228369592cb7fb0,нет,не изменилось
-N010,HAR-J h5 точная: М17 dev,"0,3739",FIX/arhiv/FIX_h5_93f1170d.json,"0,3739",0.37389365836638794,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].numbers.m17_dev,6228369592cb7fb0,нет,не изменилось
+N009,HAR-J h5 точная: входов,20,FIX/arhiv/FIX_h5_93f1170d.json,20,20.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].n_inputs,ce66ec7291b674cf,нет,не изменилось
+N010,HAR-J h5 точная: М17 dev,"0,3739",FIX/arhiv/FIX_h5_93f1170d.json,"0,3739",0.37389365836638794,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T1c10.E1].numbers.m17_dev,ce66ec7291b674cf,нет,не изменилось
 N011,"HAR-J h5 точная: было, входов",,,20,20.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1c10.E1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N012,"HAR-J h5 точная: было, М17 dev",,,"0,3739",0.37389365836638794,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1c10.E1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
-N013,HAR-J h5 простая: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,5,5.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].n_inputs,6228369592cb7fb0,нет,изменилось
-N014,HAR-J h5 простая: М17 dev,"0,3744",FIX/arhiv/FIX_h5_93f1170d.json,"0,3802",0.38020513474019735,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].numbers.m17_dev,6228369592cb7fb0,нет,изменилось
+N013,HAR-J h5 простая: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,5,5.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].n_inputs,ce66ec7291b674cf,нет,изменилось
+N014,HAR-J h5 простая: М17 dev,"0,3744",FIX/arhiv/FIX_h5_93f1170d.json,"0,3802",0.38020513474019735,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].numbers.m17_dev,ce66ec7291b674cf,нет,изменилось
 N015,"HAR-J h5 простая: было, входов",,,8,8.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1S7.h5.Z.E2P6].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N016,"HAR-J h5 простая: было, М17 dev",,,"0,3744",0.3744272085432785,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T1S7.h5.Z.E2P6].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
 N017,HAR-J h22 точная: входов,21,FIX/arhiv/FIX_h22_93f1170d.json,20,20.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.HJ22.N1].n_inputs,5b94b7d04946e740,нет,изменилось
@@ -32,12 +32,12 @@ N030,"XGBoost h1 точная: было, входов",,,234,234.0,docs/otchety/
 N031,"XGBoost h1 точная: было, М17 dev",,,"0,2792",0.27917964944177903,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T2S5.S1].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
 N032,XGBoost h1 простая: входов,,,120,120.0,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR8.XG1.I120].n_inputs,1a1fba6a9d2fd342,нет,нет источника «было»
 N033,XGBoost h1 простая: М17 dev,,,"0,2794",0.27940361725474494,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR8.XG1.I120].numbers.m17_dev,1a1fba6a9d2fd342,нет,нет источника «было»
-N034,XGBoost h5 точная: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,8,8.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].n_inputs,6228369592cb7fb0,нет,не изменилось
-N035,XGBoost h5 точная: М17 dev,"0,3774",FIX/arhiv/FIX_h5_93f1170d.json,"0,3774",0.3774208954440446,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].numbers.m17_dev,6228369592cb7fb0,нет,не изменилось
+N034,XGBoost h5 точная: входов,8,FIX/arhiv/FIX_h5_93f1170d.json,8,8.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].n_inputs,ce66ec7291b674cf,нет,не изменилось
+N035,XGBoost h5 точная: М17 dev,"0,3774",FIX/arhiv/FIX_h5_93f1170d.json,"0,3774",0.3774208954440446,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T2S2.D1].numbers.m17_dev,ce66ec7291b674cf,нет,не изменилось
 N036,"XGBoost h5 точная: было, входов",,,8,8.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S2.D1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N037,"XGBoost h5 точная: было, М17 dev",,,"0,3774",0.3774208954440446,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S2.D1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
-N038,XGBoost h5 простая: входов,7,FIX/arhiv/FIX_h5_93f1170d.json,5,5.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].n_inputs,6228369592cb7fb0,нет,изменилось
-N039,XGBoost h5 простая: М17 dev,"0,3789",FIX/arhiv/FIX_h5_93f1170d.json,"0,3791",0.3791181340142546,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].numbers.m17_dev,6228369592cb7fb0,нет,изменилось
+N038,XGBoost h5 простая: входов,7,FIX/arhiv/FIX_h5_93f1170d.json,5,5.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].n_inputs,ce66ec7291b674cf,нет,изменилось
+N039,XGBoost h5 простая: М17 dev,"0,3789",FIX/arhiv/FIX_h5_93f1170d.json,"0,3791",0.3791181340142546,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].numbers.m17_dev,ce66ec7291b674cf,нет,изменилось
 N040,"XGBoost h5 простая: было, входов",,,7,7.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S5.K2].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N041,"XGBoost h5 простая: было, М17 dev",,,"0,3789",0.37892720936088,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T2S5.K2].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
 N042,XGBoost h22 точная: входов,1,FIX/arhiv/FIX_h22_93f1170d.json,1,1.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T2S4.Kc].n_inputs,5b94b7d04946e740,нет,не изменилось
@@ -50,12 +50,12 @@ N048,LightGBM h1 точная: входов,234,FIX/arhiv/FIX_h1_93f1170d.json,2
 N049,LightGBM h1 точная: М17 dev,"0,2781",FIX/arhiv/FIX_h1_93f1170d.json,"0,2781",0.2781,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=T3c5.F2f].numbers.m17_dev,1a1fba6a9d2fd342,нет,не изменилось
 N050,"LightGBM h1 точная: было, входов",,,234,234.0,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T3c5.F2f].n_inputs,4598b13546b87683,нет,нет источника «было»
 N051,"LightGBM h1 точная: было, М17 dev",,,"0,2781",0.2781,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,versions[T3c5.F2f].numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
-N052,LightGBM h5 точная: входов,23,FIX/arhiv/FIX_h5_93f1170d.json,23,23.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].n_inputs,6228369592cb7fb0,нет,не изменилось
-N053,LightGBM h5 точная: М17 dev,"0,3680",FIX/arhiv/FIX_h5_93f1170d.json,"0,3680",0.36800554091273596,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].numbers.m17_dev,6228369592cb7fb0,нет,не изменилось
+N052,LightGBM h5 точная: входов,23,FIX/arhiv/FIX_h5_93f1170d.json,23,23.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].n_inputs,ce66ec7291b674cf,нет,не изменилось
+N053,LightGBM h5 точная: М17 dev,"0,3680",FIX/arhiv/FIX_h5_93f1170d.json,"0,3680",0.36800554091273596,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=T3S2.R2].numbers.m17_dev,ce66ec7291b674cf,нет,не изменилось
 N054,"LightGBM h5 точная: было, входов",,,23,23.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S2.R2].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N055,"LightGBM h5 точная: было, М17 dev",,,"0,3680",0.36800554091273596,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S2.R2].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
-N056,LightGBM h5 простая: входов,15,FIX/arhiv/FIX_h5_93f1170d.json,15,15.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].n_inputs,6228369592cb7fb0,нет,не изменилось
-N057,LightGBM h5 простая: М17 dev,"0,3685",FIX/arhiv/FIX_h5_93f1170d.json,"0,3694",0.3693627561804216,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].numbers.m17_dev,6228369592cb7fb0,нет,изменилось
+N056,LightGBM h5 простая: входов,15,FIX/arhiv/FIX_h5_93f1170d.json,15,15.0,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].n_inputs,ce66ec7291b674cf,нет,не изменилось
+N057,LightGBM h5 простая: М17 dev,"0,3685",FIX/arhiv/FIX_h5_93f1170d.json,"0,3694",0.3693627561804216,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].numbers.m17_dev,ce66ec7291b674cf,нет,изменилось
 N058,"LightGBM h5 простая: было, входов",,,15,15.0,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S4.h5.S1].n_inputs,4bbf57be5c25e14b,нет,нет источника «было»
 N059,"LightGBM h5 простая: было, М17 dev",,,"0,3685",0.36848531550220154,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,versions[T3S4.h5.S1].numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
 N060,LightGBM h22 точная: входов,234,FIX/arhiv/FIX_h22_93f1170d.json,234,234.0,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=T3c3.F3].n_inputs,5b94b7d04946e740,нет,не изменилось
@@ -126,8 +126,8 @@ N124,LightGBM h22: leaves после,,,38388,38388.4,docs/otchety/gl3v/UPR10/dec
 N125,гибрид h1 точная: М17 dev,"0,2602",FIX/arhiv/FIX_h1_93f1170d.json,"0,2602",0.2601960051883432,docs/otchety/gl3v/FIX/FIX_h1.json,hybrid.numbers.m17_dev,1a1fba6a9d2fd342,нет,не изменилось
 N126,гибрид h1 простая: М17 dev,,FIX/arhiv/FIX_h1_93f1170d.json,"0,2601",0.2600919816266407,docs/otchety/gl3v/FIX/FIX_h1.json,hybrid.simple.numbers.m17_dev,1a1fba6a9d2fd342,нет,нет источника «было»
 N127,гибрид h1 точная: было,,,"0,2602",0.2601960051883432,docs/otchety/gl3v/FIX/arhiv/FIX_h1_93f1170d.json,hybrid.numbers.m17_dev,4598b13546b87683,нет,нет источника «было»
-N128,гибрид h5 точная: М17 dev,"0,3609",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36093755958391577,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.numbers.m17_dev,6228369592cb7fb0,нет,не изменилось
-N129,гибрид h5 простая: М17 dev,"0,3611",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36090125765453107,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.simple.numbers.m17_dev,6228369592cb7fb0,нет,изменилось
+N128,гибрид h5 точная: М17 dev,"0,3609",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36093755958391577,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.numbers.m17_dev,ce66ec7291b674cf,нет,не изменилось
+N129,гибрид h5 простая: М17 dev,"0,3611",FIX/arhiv/FIX_h5_93f1170d.json,"0,3609",0.36090125765453107,docs/otchety/gl3v/FIX/FIX_h5.json,hybrid.simple.numbers.m17_dev,ce66ec7291b674cf,нет,изменилось
 N130,гибрид h5 точная: было,,,"0,3609",0.36093755958391577,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,hybrid.numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
 N131,гибрид h5 простая: было,,,"0,3611",0.36113816760819367,docs/otchety/gl3v/FIX/arhiv/FIX_h5_93f1170d.json,hybrid.simple.numbers.m17_dev,4bbf57be5c25e14b,нет,нет источника «было»
 N132,гибрид h22 точная: М17 dev,"0,4958",FIX/arhiv/FIX_h22_93f1170d.json,"0,4958",0.4957656106197863,docs/otchety/gl3v/FIX/FIX_h22.json,hybrid.numbers.m17_dev,5b94b7d04946e740,нет,не изменилось
@@ -281,7 +281,7 @@ N279,потолок h5: K1s dev,,,"5,34",5.335387884,docs/otchety/gl3v/T4/K1/K1_
 N280,потолок h22: ORA dev,,,"4,42",4.418862659,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=22, base=гибрид HS22, dev, ORA",eeb0bfdd459283a0,нет,нет источника «было»
 N281,потолок h22: K1s dev,,,"0,00",0,docs/otchety/gl3v/T4/K1/K1_POTOLOK.csv,"h=22, base=гибрид HS22, dev, K1s",eeb0bfdd459283a0,нет,нет источника «было»
 F001,HAR-J h1 простая: состав версии,версия другая (R11),T1S5.h1.Z.K1E1,версия другая (R12),UPR11.HJ1.R9,docs/otchety/gl3v/FIX/FIX_h1.json,versions[series_id=UPR11.HJ1.R9].series_id,1a1fba6a9d2fd342,нет,изменилось
-F002,HAR-J h5 простая: состав версии,версия другая (R11),T1S7.h5.Z.E2P6,версия другая (R12),UPR11.HJ5.S1,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].series_id,6228369592cb7fb0,нет,изменилось
+F002,HAR-J h5 простая: состав версии,версия другая (R11),T1S7.h5.Z.E2P6,версия другая (R12),UPR11.HJ5.S1,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR11.HJ5.S1].series_id,ce66ec7291b674cf,нет,изменилось
 F003,HAR-J h22 точная: состав версии,версия другая (R11),T1c10.J1b,версия другая (R12),UPR8.HJ22.N1,docs/otchety/gl3v/FIX/FIX_h22.json,versions[series_id=UPR8.HJ22.N1].series_id,5b94b7d04946e740,нет,изменилось
-F004,XGBoost h5 простая: состав версии,версия другая (R11),T2S5.K2,версия другая (R12),UPR8.XG5.I5,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].series_id,6228369592cb7fb0,нет,изменилось
-F005,LightGBM h5 простая: состав версии,версия другая (R11),T3S4.h5.S1,версия другая (R12),UPR8.LG5.GF175,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].series_id,6228369592cb7fb0,нет,изменилось
+F004,XGBoost h5 простая: состав версии,версия другая (R11),T2S5.K2,версия другая (R12),UPR8.XG5.I5,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.XG5.I5].series_id,ce66ec7291b674cf,нет,изменилось
+F005,LightGBM h5 простая: состав версии,версия другая (R11),T3S4.h5.S1,версия другая (R12),UPR8.LG5.GF175,docs/otchety/gl3v/FIX/FIX_h5.json,versions[series_id=UPR8.LG5.GF175].series_id,ce66ec7291b674cf,нет,изменилось

@@ -1,9 +1,9 @@
 # Таблица 1 — семь моделей на трёх горизонтах (Ж-318 п. 4)
 
 Статус: **разработка, после аудита.**
-Код: git bfcce158bf5b5c21cabcaa6aafe0e9e1fc49e7ef; sha256 модулей `models_v2/gl3v/otd/` 967ed9ad85ef.
+Код: git edbefc9cc5a8ecc98b8d51f15a70d3ea05737a8a; sha256 модулей `models_v2/gl3v/otd/` 967ed9ad85ef.
 Генератор: `python3 -W ignore -m models_v2.gl3v.otd.build --write | --check | --check-known`; времени в тексте нет, `--check` пересобирает и сверяет побайтно (строка «Код: git» — по формату).
-Входы (sha256, первые 12 знаков): `docs/otchety/gl3v/COVERAGE/STATUSY.csv` 7090a1eaa7bc; `docs/otchety/gl3v/FIX/FIX_h1.json` 1a1fba6a9d2f; `docs/otchety/gl3v/FIX/FIX_h22.json` 5b94b7d04946; `docs/otchety/gl3v/FIX/FIX_h5.json` 6228369592cb; `docs/otchety/gl3v/KAL/KAL_OSN.csv` 5337d28768fc; `docs/otchety/gl3v/STAT/FINAL_ZH1.csv` 30931f15e0df; `docs/otchety/gl3v/SVOD/STATUSY.csv` f0f24e8ae0a1; `docs/otchety/gl3v/SVOD/TSELI.csv` 37045721313a; `docs/otchety/gl3v/T4/ABL/ABL.md` d9d6745b61c5; `docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv` 67240c157780; `docs/otchety/gl3v/TAB/TAB_CELLS.csv` 5d9e8d4050fa
+Входы (sha256, первые 12 знаков): `docs/otchety/gl3v/COVERAGE/STATUSY.csv` 7090a1eaa7bc; `docs/otchety/gl3v/FIX/FIX_h1.json` 1a1fba6a9d2f; `docs/otchety/gl3v/FIX/FIX_h22.json` 5b94b7d04946; `docs/otchety/gl3v/FIX/FIX_h5.json` ce66ec7291b6; `docs/otchety/gl3v/KAL/KAL_OSN.csv` 5337d28768fc; `docs/otchety/gl3v/STAT/FINAL_ZH1.csv` 30931f15e0df; `docs/otchety/gl3v/SVOD/STATUSY.csv` f0f24e8ae0a1; `docs/otchety/gl3v/SVOD/TSELI.csv` 37045721313a; `docs/otchety/gl3v/T4/ABL/ABL.md` d9d6745b61c5; `docs/otchety/gl3v/T4/ABL/ABL_TABLE.csv` 67240c157780; `docs/otchety/gl3v/TAB/TAB_CELLS.csv` 5d9e8d4050fa
 
 Текущая М17 — М17 full 2017–2025 рекомендованной (или принятой) версии текущего выпуска FIX (`FIX/FIX_h{1,5,22}.json`, основная спецификация с калибровкой по (30); в скобках — версия и слой калибровки).
 Лучшая версия — роль `exact` манифеста FIX, простая — роль `simple`, с id версии, М17 full и числом входов; нет роли — тире.

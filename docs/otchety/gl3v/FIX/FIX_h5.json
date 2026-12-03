@@ -2026,7 +2026,7 @@
     "hp_by_year": null,
     "id": "T3S2.R2",
     "model": "LightGBM",
-    "note": "HP по годам: нет источника; основа — json диссертации (`params_h5.json`), при обучении поверх неё: boosting_type = spec.boost, random_state = зерно, n_jobs = 1, deterministic, force_row_wise (`t3.core.make_params`); общие HP (кандидат H1 `S2_CARD.md`: HP шага 2022 состояния L4, покомпонентная медиана выборов 2018–2021); в служебных файлах ряда только `params_sha`, значений нет",
+    "note": "HP по годам в манифест не перенесены (`hp_by_year` = null; в служебных файлах ряда только `params_sha`), значения лежат в метаданных: `data/regen/gl3v/U/Us.L4.h5.s{42,43,44}.json`, ключ `spec.hp_by_year` (у трёх зёрен одинаков; годы 2018–2026); для `T3S2.R2` (кандидат H1 `S2_CARD.md`) все годы 2017–2026 заменены записью 2022 (`t3s2/spec.py::spec_of`, hp = common). `params` в этом блоке — база `params_h5.json` (в ней boosting_type = dart); при обучении она перекрыта (`t3/eng.py::_params`, `t3/core.py::make_params`): boosting_type = gbdt (`spec.boost`); learning_rate, num_leaves, min_child_samples, colsample_bytree, subsample, subsample_freq (в базе его нет), reg_alpha, reg_lambda — из записи 2022; random_state = зерно, n_jobs = 1, deterministic, force_row_wise; не перекрыты max_depth, min_split_gain, n_estimators (потолок: число деревьев задаёт ранняя остановка), verbosity. Итоговая таблица — `docs/plany/lg5_tochnaya/VOSSTANOVLENIE.md`, разд. 2",
     "params": {
      "boosting_type": "dart",
      "colsample_bytree": 0.9090229387575617,
