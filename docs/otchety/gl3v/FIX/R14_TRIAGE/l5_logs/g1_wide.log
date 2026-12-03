@@ -1,0 +1,45 @@
+...............................FF....................................... [ 28%]
+..............s....s.................................................... [ 57%]
+........................................................................ [ 86%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+________________ test_t38_has_exact_rows_and_mutation_is_caught ________________
+
+inp = <models_v2.gl3v.tab3.readers.Inputs object at 0x11c089910>
+res = {1: {'F': {'GJR-GARCH': array([[0.00143053],
+       [0.00049869],
+       [0.0004229 ],
+       ...,
+       [0.0001444 ]...21    0.661835
+2022    3.910904
+2023    0.876284
+2024    0.598219
+2025    0.684159
+Name: a, dtype: float64, ...}, ...}}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11aa841c0>
+
+    def test_t38_has_exact_rows_and_mutation_is_caught(inp, res, monkeypatch):
+        snap = S.read()
+        rows = tabs_full.t38(inp, res, snap)
+        assert chk.beside_exact_38(rows, res) == []
+        ex = {(r["строка"], r["столбец"]): r["итоговый"] for r in rows}
+        simple = ex[("QLIKE HAR-J", "h = 1 день")]
+>       exact = ex[("QLIKE HAR-J (точная)", "h = 1 день")]
+E       KeyError: ('QLIKE HAR-J (точная)', 'h = 1 день')
+
+tests/test_gl3v_r14b_hjx.py:52: KeyError
+_______________ test_written_tables_and_figures_carry_exact_harj _______________
+
+    def test_written_tables_and_figures_carry_exact_harj():
+        tab = spec.TAB
+        r35 = {(r["строка"], r["столбец"]): r for r in csv.DictReader(open(tab / "TAB_ITOG_3.5.csv", encoding="utf-8"))}
+        assert ("HAR-J (простая)", "H = 1") in r35 and r35[("HAR-J", "H = 1")]["итоговый"] == r35[("HAR-J", "H = 1")]["исправленный"]
+        r38 = {(r["строка"], r["столбец"]) for r in csv.DictReader(open(tab / "TAB_ITOG_3.8.csv", encoding="utf-8"))}
+>       assert ("QLIKE HAR-J (точная)", "h = 22 день") in r38 and ("MAE (×10⁴) HAR-J (точная)", "h = 5 день") in r38
+E       AssertionError: assert (('QLIKE HAR-J (точная)', 'h = 22 день') in {('MAE (×10⁴) HAR-J', 'h = 1 день'), ('MAE (×10⁴) HAR-J', 'h = 22 день'), ('MAE (×10⁴) HAR-J', 'h = 5 день'), ('MAE (×...J (простая)', 'h = 1 день'), ('MAE (×10⁴) HAR-J (простая)', 'h = 5 день'), ('MAE (×10⁴) Гибридная', 'h = 1 день'), ...})
+
+tests/test_gl3v_r14b_hjx.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gl3v_r14b_hjx.py::test_t38_has_exact_rows_and_mutation_is_caught
+FAILED tests/test_gl3v_r14b_hjx.py::test_written_tables_and_figures_carry_exact_harj
+2 failed, 246 passed, 2 skipped in 396.81s (0:06:36)
