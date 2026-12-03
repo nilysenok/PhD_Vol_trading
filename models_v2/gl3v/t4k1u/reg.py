@@ -24,7 +24,9 @@ PKG = Path(__file__).parent
 ROOT = reestr.ROOT
 CALC = ("spec", "calc", "data")
 EXTERNAL = tuple(R1.EXTERNAL) + ("models_v2/gl3v/t4k1s/events.py", "models_v2/gl3v/t4k1s/calc.py", "models_v2/gl3v/stat/final_rows.py")
-FIXES = tuple(f"docs/otchety/gl3v/FIX/FIX_h{h}.json" for h in S.HS)
+FIX_REL = "9010324d"                                                          # коммит заморозки R13, манифесты на момент регистрации 01.12 (класс № 178/215: закрытый этап не читает живой FIX)
+FIXES = tuple(f"docs/otchety/gl3v/FIX/arhiv/FIX_h{h}_{FIX_REL}.json" for h in S.HS)
+FIX_NAMES = {f: f"FIX_h{h}.json" for f, h in zip(FIXES, S.HS)}               # имя в хэше — как при регистрации
 FLAGS = {"--write", "--dry-run", "--check"}
 
 
@@ -66,7 +68,8 @@ def params_sha() -> str:
         b = p.read_bytes()
         if p.name == Path(S.CARD).name:
             b = card_at_registration(b)
-        m.update(f"{p.name}:{hashlib.sha256(b).hexdigest()}".encode())
+        name = FIX_NAMES.get(str(p.relative_to(ROOT)), p.name)
+        m.update(f"{name}:{hashlib.sha256(b).hexdigest()}".encode())
     for name, v in sorted(inp.PIN.items()):
         m.update(f"{name}:{v}".encode())
     m.update(repr((S.TOP5, S.SHIFTS, S.R_PERM, S.SEED, S.MODELS)).encode())
