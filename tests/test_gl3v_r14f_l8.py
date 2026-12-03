@@ -320,3 +320,98 @@ def test_mutant_slide7_build_refuses_exact_number_under_simple_label(monkeypatch
     _mutant_slide7(monkeypatch, edit)
     with pytest.raises(BuildError, match=r"слайд 7"):
         build.render_all(Src())
+
+
+# --- Л10-Т: строка «GJR к HAR-J» слайда 7 — собственный оракул (подпись по манифесту, процент по T2019.csv), не через pres/simple.py ---
+
+def _own_has_simple(h: int) -> bool:
+    d = json.loads((spec.DOCS / "FIX" / f"FIX_h{h}.json").read_text(encoding="utf-8"))
+    return any(v["model"] == "HAR-J" and v.get("role") == "simple" for v in d["versions"])
+
+
+def _gjr_oracle() -> dict:
+    rows = list(csv.DictReader(open(spec.TAB / "T2019" / "T2019.csv", encoding="utf-8")))
+    out = {}
+    for h in (1, 5, 22):
+        has = _own_has_simple(h)
+        base = [float(r["qlike_m17"]) for r in rows if int(r["h"]) == h and r["model"] == "HAR-J" and r["tag"] == ("rec" if has else "both")]
+        gjr = [float(r["qlike_m17"]) for r in rows if int(r["h"]) == h and r["model"] == "GJR-GARCH" and r["tag"] == "m7"]
+        assert len(base) == 1 and len(gjr) == 1
+        out[h] = (f"{(gjr[0] - base[0]) / base[0] * 100:+.0f}".replace(".", ","),
+                  "простая версия HAR-J" if has else "точная версия HAR-J (простой версии нет)")
+    return out
+
+
+def _gjr_problems(text: str) -> list:
+    bad = []
+    for h, (pct, label) in _gjr_oracle().items():
+        rows = [_cells(ln) for ln in text.splitlines() if ln.startswith(f"| GJR-GARCH к HAR-J, % (тест 2019, h{h})")]
+        if len(rows) != 1:
+            bad.append(f"h{h}: строк {len(rows)}")
+            continue
+        if rows[0][1] != pct:
+            bad.append(f"h{h}: процент {rows[0][1]} ≠ {pct}")
+        if label not in rows[0][2]:
+            bad.append(f"h{h}: подпись без «{label}»")
+        if label.startswith("точная") and "простая версия" in rows[0][2]:
+            bad.append(f"h{h}: лишняя «простая версия»")
+    return bad
+
+
+def _render7_direct() -> str:
+    return s_res.slide7(Src()).render()
+
+
+def test_gjr_row_oracle_known_values_and_labels():
+    orc = _gjr_oracle()
+    assert [orc[h][0] for h in (1, 5, 22)] == ["+37", "+80", "+94"]
+    assert [orc[h][1].split()[0] for h in (1, 5, 22)] == ["простая", "простая", "точная"]
+
+
+def test_gjr_row_honest_rebuild_and_written_slide_pass():
+    assert _gjr_problems(_render7_direct()) == []
+    assert _gjr_problems((spec.DOCS / "PRES" / "SLAJD_7.md").read_text(encoding="utf-8")) == []
+
+
+GJR_MUTANTS = {
+    "m13_label_simple_on_h22": ("vers_label", lambda h: "простая версия HAR-J"),
+    "m17_label_bare": ("vers_label", lambda h: "HAR-J"),
+    "m15_number_from_exact_row": ("manifest_has", lambda h: False),
+}
+
+
+@pytest.mark.parametrize("name", sorted(GJR_MUTANTS))
+def test_mutants_gjr_row_caught_by_oracle_and_by_build(monkeypatch, name):
+    attr, repl = GJR_MUTANTS[name]
+    monkeypatch.setattr(s_res, attr, repl)
+    assert _gjr_problems(_render7_direct()), name  # собственный оракул теста
+    with pytest.raises(BuildError, match=r"слайд 7"):  # и охрана сборки
+        build.render_all(Src())
+
+
+def test_gjr_mutants_do_not_leak():
+    assert _gjr_problems(_render7_direct()) == []
+
+
+def _simple_h_problems(values: dict) -> list:
+    want = tuple(h for h in (1, 5, 22) if _own_has_simple(h))
+    return [f"{k}: {v} ≠ {want}" for k, v in values.items() if tuple(v) != want]
+
+
+def _simple_h_modules() -> dict:
+    from models_v2.gl3v.pres import s_oth, simple
+    return {"s_res": s_res, "s_oth": s_oth, "simple": simple}
+
+
+def test_simple_h_literals_equal_manifest_roles():
+    assert [h for h in (1, 5, 22) if _own_has_simple(h)] == [1, 5]
+    assert _simple_h_problems({k: m.SIMPLE_H for k, m in _simple_h_modules().items()}) == []
+
+
+@pytest.mark.parametrize("mod", ["s_res", "s_oth", "simple"])
+@pytest.mark.parametrize("lit", [(1, 5, 22), (1,)])
+def test_mutant_simple_h_literal_is_caught(monkeypatch, mod, lit):
+    mods = _simple_h_modules()
+    monkeypatch.setattr(mods[mod], "SIMPLE_H", lit)
+    bad = _simple_h_problems({k: m.SIMPLE_H for k, m in mods.items()})
+    assert bad and mod in bad[0]
