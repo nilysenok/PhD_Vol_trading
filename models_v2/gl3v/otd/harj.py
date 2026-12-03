@@ -94,10 +94,11 @@ def build(src: Src) -> Doc:
             phases += [(v, "после исправления: справочно (выпуск R9)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:справочно")]
             phases += [(v, "после исправления: прежняя точная и простая (выпуски R9–R11), вытеснена в R12 по (126)", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:прежняя точная и простая")]
             phases += [(v, f"после исправления (текущий FIX R{rel})", False, F_FIX) for v in hj_cur if v["role"] == "simple"]
+            phases += [(v, f"после исправления: минимальная версия UPR11 (текущий FIX R{rel}), не заменяет рекомендованную", False, F_FIX) for v in hj_cur if v["role"].startswith("extra:минимальная, коэффициенты фиксированы")]
             phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
             phases += [(ex_c[0], "точная (оба выпуска)" if same else f"точная (текущий FIX R{rel})", False, F_FIX)]
             for v, ph, old_f, f in phases:
-                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr, s4)))
+                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr, s4, lambda: upr11_steps(src))))
         for h in (1, 5):
             rows += _abl(src, h)
     jumps = {s["id"]: bool(s["jump"]) for g in (s5, s7) for k, x in g.items() if k in ("h1", "h5") for s in x["steps"]}
@@ -147,6 +148,10 @@ def _fp(sid: str, h: int, v2: list, dec: tuple, n_inputs=None) -> tuple:
     if len(st) == 1 and h in (5, 22):
         par = st[0]["params"] - (st[0]["components"] - 1)
         return str(par - ntick), str(par), C10_DEC
+    if sid.startswith("UPR11.HJ"):  # (143): версия UPR11 вне SLOZHNOST_V2 (C1 h5) — сложность из решения клетки; признаки = наклоны + сигма, параметры сверены с входами манифеста
+        cx = (dec[6]().get(sid) or {}).get("cx") or {}
+        if cx.get("params") is not None and (n_inputs is None or int(cx["params"]) == int(n_inputs)):
+            return str(int(cx["slopes"]) + int(cx["sig"])), str(int(cx["params"])), UPR11_DIR.format(h=h)
     if n_inputs is not None:  # R13: версии прежних выпусков вне SLOZHNOST_V2 — параметры = входы манифеста (определение V2); признаки — решение S4 или та же версия V2 на другом горизонте
         st = [s for s in s4.get(f"h{h}", {}).get("steps", []) if f"T1S4.h{h}.{s['cand']}" == sid]
         if len(st) == 1:
