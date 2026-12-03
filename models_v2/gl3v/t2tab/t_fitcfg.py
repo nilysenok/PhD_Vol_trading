@@ -15,6 +15,7 @@ LGB_CODE = {"UPR8.LG5.GF175": ("upr8/gbm.py", "lgb_fit_model"), "UPR10.LG22.T400
 LGB_CHAIN = {"UPR8.LG5.GF175": ((("upr8/gbm.py", "lgb_fit_model"), ("upr8/gbm.py", "lgb_params"), ("t3s4/fit.py", "params"), ("t3/eng.py", "_params"), ("t3/core.py", "make_params")),
                                 ("t3/eng.py", "matrix")),
              "UPR10.LG22.T400": ((("upr10/gbm.py", "_train"), ("upr10/gbm.py", "params"), ("t3/eng.py", "_params"), ("t3/core.py", "make_params")), ("t3/c2core.py", "matrix2"))}
+LGB_CALLER = {"UPR10.LG22.T400": ("upr10/gbm.py", "fit_year")}  # `_train` и `params` вызываются из fit_year, а не одна другой
 CH1 = src.G / "T3/C2/chain_h1.json"
 S4A = "T3/C1/S4_h1_S4a_Y{y}.json"
 RG4_TEXT = ('"num_leaves": max(4, int(round(int(p["num_leaves"]) / 2)))', '"min_child_samples": int(p["min_child_samples"]) * 2', '"learning_rate": float(p["learning_rate"]) * 0.5')
@@ -37,11 +38,35 @@ def code_of(sid: str, model: str) -> tuple:
 
 
 def chain_text(sid: str) -> str:
-    """Цепочка функций пути LightGBM (каждая проверена по тексту) и функция цели."""
+    """Цепочка функций пути LightGBM (каждая проверена по тексту) и функция цели. Если первые две функции вызываются из одной (T400: `fit_year`),
+    подпись говорит это, а не «_train → params»."""
     chain, tgt = LGB_CHAIN[sid]
     for f, fn in (*chain, tgt):
         _body(f, fn)
+    if sid in LGB_CALLER:
+        cf, cn = LGB_CALLER[sid]
+        calls = {m.group(1) for m in re.finditer(r"(\w+)\(", _body(cf, cn))}
+        (f1, n1), (f2, n2) = chain[:2]
+        if cf != f1 or f1 != f2 or not {n1, n2} <= calls:
+            raise SystemExit(f"t_fitcfg: {cf}::{cn} не вызывает {n1} и {n2} — подпись пути {sid} неверна")
+        head = f"{cf}: {cn} вызывает {f1}, {n1} и {f2}, {n2}; {n2} → "
+        return head + " → ".join(f"{f}, {fn}" for f, fn in chain[2:]) + f"; цель — {tgt[0]}, {tgt[1]}"
     return " → ".join(f"{f}, {fn}" for f, fn in chain) + f"; цель — {tgt[0]}, {tgt[1]}"
+
+
+def path_metric(sid: str, cfg: dict) -> dict:
+    """Параметры, которые на самом деле собирает код пути версии (без обучения): metric / objective в них и spec.metric."""
+    if sid.startswith("UPR10"):
+        from models_v2.gl3v.upr10 import gbm
+        sp = gbm.spec_of(22, "dev")
+        p = gbm.params(sp, gbm.LCfg(22, (42,)), 42, 2019)
+    else:
+        from types import SimpleNamespace
+
+        from models_v2.gl3v.upr8 import gbm
+        sp = gbm.S2.spec_of(gbm.f3.STATE)[0]
+        p = gbm.lgb_params(sp, 42, 2019, cfg["n"], SimpleNamespace(leaves=None))
+    return {"metric": p.get("metric"), "objective_set": "objective" in p, "spec_metric": sp.get("metric")}
 
 
 def check(sid: str, model: str, no_es: bool) -> None:
@@ -72,7 +97,8 @@ def cfg_extra(out: dict, d: dict, cfg: dict, sid: str, h: int, meta: str) -> dic
     else:
         p = src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json"
         lj = src.rel(p)
-        ex = {"loss_json": lj, "explicit_loss_keys": [k for k in ("objective", "eval_metric", "metric") if k in json.loads(p.read_text())]}
+        ex = {"loss_json": lj, "explicit_loss_keys": [k for k in ("objective", "eval_metric", "metric") if k in json.loads(p.read_text())],
+              "path_metric": path_metric(sid, cfg)}
         if sid.startswith("UPR10"):
             no_es, field = not src.literal(src.GL / "upr10/gbm.py", "ES")[h], "cfg.trees"
         else:

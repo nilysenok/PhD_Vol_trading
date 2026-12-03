@@ -32,6 +32,19 @@ def _explicit(keys: list, default: str) -> str:
     return "заданы явно: " + ", ".join(keys) if keys else f"в параметрах не заданы ({default})"
 
 
+def _lgb_loss_keys(r: dict, default) -> str:
+    """Текст об objective и metric LightGBM — по параметрам, которые собирает код пути версии (`r['path_metric']`: `eng._params` / `params` пути), а не по json диссертации."""
+    pm, keys = r["path_metric"], r.get("explicit_loss_keys", [])
+    if pm["objective_set"] or any(k in keys for k in ("objective", "eval_metric")):
+        raise SystemExit(f"t_loss: {r['series_id']}: objective/eval_metric заданы явно — текст ячейки не покрывает")
+    d = f" ({default})" if default else ""
+    if pm["metric"] is None:
+        return f"objective и metric {_explicit(keys, default or 'умолчание LGBMRegressor')}"
+    if pm["metric"] != "None" or keys:
+        raise SystemExit(f"t_loss: {r['series_id']}: metric={pm['metric']!r}, явные ключи {keys} — текст ячейки не покрывает")
+    return f"objective в параметрах не задан{d}; metric='None' (встроенная метрика отключена: spec.metric = {pm['spec_metric']}, t3/eng.py: _params)"
+
+
 def _xgb_cfg(r: dict, f: dict) -> tuple:
     """Версия XGBoost с метаданными cfg: путь обучения и ранняя остановка — из кода (t_fitcfg.check), число деревьев — только ссылкой на поле cfg."""
     ft, keys = r["fit"], r.get("explicit_loss_keys", [])
@@ -106,8 +119,7 @@ def _lgb_noes(r: dict, f: dict) -> tuple:
     _noes_fit_text()
     n = (r.get("ntrees") or [None])[0]
     so, sm = _fit_sig(r.get("series_id"))
-    obj = (f"L2 (regression, объектив по умолчанию LGBMRegressor) по ln(RV + {f['lgb_eps']}); objective в параметрах не задан; metric='None' "
-           f"(встроенная метрика отключена: spec.metric = {(r.get('spec') or {}).get('metric')}, t3/eng.py: _params) ({so}; {r.get('loss_json')})")
+    obj = (f"L2 (regression, объектив по умолчанию LGBMRegressor) по ln(RV + {f['lgb_eps']}); {_lgb_loss_keys(r, None)} ({so}; {r.get('loss_json')})")
     met = (f"не применяется: ранней остановки нет — {sm}; блок ES в обучение и остановку не входит (в метаданных шагов n_es_unused); "
            f"число деревьев не выбирается, а задано спецификацией: n = n_json = n_estimators из {r.get('loss_json')} ({n}; t3c3/fit.py: noes_spec), "
            f"меньше n — только если LightGBM прекращает рост сам (min_split_gain), patience {f['lgb_patience']} не используется")
@@ -119,7 +131,7 @@ def _lgb_cfg(r: dict, f: dict) -> tuple:
     ft, sid = r["fit"], r["series_id"]
     if not ft["no_es"]:
         raise SystemExit(f"t_loss: {sid}: ранняя остановка есть — текст ячейки не покрывает")
-    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(r.get('explicit_loss_keys', []), 'умолчание LGBMRegressor, объектив L2')} "
+    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); {_lgb_loss_keys(r, 'умолчание LGBMRegressor, объектив L2')} "
            f"({r['loss_json']}); путь: {t_fitcfg.chain_text(sid)}")
     met = (f"не применяется: ранней остановки нет — {ft['code']}, {ft['fn']}: fit без eval_set и callbacks"
            + ("" if sid.startswith("UPR8") else f" (upr10/gbm.py: ES[22] = False)") + f"; число деревьев задано полем {ft['field']} метаданных ряда (в таблицу не переносится)")
@@ -134,9 +146,8 @@ def lgb(r: dict, f: dict) -> tuple:
         return _no("метаданные ряда или код LightGBM", "t3/core.py, ряд *.s42.json"), _no("метрика ранней остановки", "t3/core.py, ряд *.s42.json")
     if r.get("series_id") == "T3c3.F3" and r.get("kind") == "NOES":
         return _lgb_noes(r, f)
-    keys = r.get("explicit_loss_keys", [])
     so, sm = _fit_sig(r.get("series_id"))
-    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(keys, 'умолчание LGBMRegressor')} ({so}; {r.get('loss_json')})")
+    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); {_lgb_loss_keys(r, 'умолчание LGBMRegressor')} ({so}; {r.get('loss_json')})")
     if sp.get("metric") == "qlike" and f["lgb_qlike_eval"]:
         met = f"QLIKE (пользовательская eval_metric eng.qlike_eval, {sm if r.get('series_id') in FIT_PATH else 't3/c2core.py, fit_one'}) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']}"
     elif sp.get("metric") == "qlike":

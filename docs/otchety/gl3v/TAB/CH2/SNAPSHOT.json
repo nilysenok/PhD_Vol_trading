@@ -743,6 +743,11 @@
    "n_features": 234,
    "n_inputs": 234.0,
    "ntrees": null,
+   "path_metric": {
+    "metric": null,
+    "objective_set": false,
+    "spec_metric": "l2"
+   },
    "recommended": true,
    "role": "exact",
    "row_src": {
@@ -938,6 +943,11 @@
    "n_features": 23,
    "n_inputs": 23.0,
    "ntrees": null,
+   "path_metric": {
+    "metric": null,
+    "objective_set": false,
+    "spec_metric": "l2"
+   },
    "recommended": false,
    "retr": 2,
    "retr_src": "state.retr в метаданных ряда",
@@ -990,6 +1000,11 @@
    "meta": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json",
    "model": "LightGBM",
    "n_inputs": 15.0,
+   "path_metric": {
+    "metric": null,
+    "objective_set": false,
+    "spec_metric": "l2"
+   },
    "recommended": true,
    "retr": 2,
    "retr_src": "cfg.refit в метаданных ряда",
@@ -1090,6 +1105,11 @@
    "ntrees": [
     1471
    ],
+   "path_metric": {
+    "metric": "None",
+    "objective_set": false,
+    "spec_metric": "qlike"
+   },
    "recommended": false,
    "role": "exact",
    "row_src": {
@@ -1131,6 +1151,11 @@
    "meta": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json",
    "model": "LightGBM",
    "n_inputs": 234.0,
+   "path_metric": {
+    "metric": "None",
+    "objective_set": false,
+    "spec_metric": "qlike"
+   },
    "recommended": true,
    "retr": null,
    "role": "simple",

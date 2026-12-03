@@ -325,9 +325,7 @@ def test_lgb_objective_chain_and_metric_cells_confirmed_by_code_and_data(sid):
 
 @pytest.mark.parametrize("sid", [
     "UPR8.LG5.GF175",
-    pytest.param("UPR10.LG22.T400", marks=pytest.mark.xfail(strict=True, reason=(
-        "РАСХОЖДЕНИЕ: ячейка T400 «objective и metric в параметрах не заданы», а upr10/gbm.params → t3/eng._params при spec.metric = qlike (noes_spec) "
-        "задаёт metric='None' (как у F3, где ячейка это говорит); objective не задан — верно"))),
+    "UPR10.LG22.T400",
 ])
 def test_lgb_cell_metric_claim_equals_params_built_by_code(sid):
     assert _lgb_metric_claim_problem(_row(sid, "целевая функция")) == ""

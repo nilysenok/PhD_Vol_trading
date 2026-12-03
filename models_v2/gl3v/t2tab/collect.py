@@ -7,6 +7,8 @@ import csv
 import json
 import re
 
+from models_v2.gl3v.t3 import eng
+
 from . import src, t_fitcfg
 
 R = src.ROOT / "data/regen/gl3v"
@@ -155,6 +157,8 @@ def lgb_hp(v: dict, h: int) -> dict:
     lj = src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json"  # база параметров t3/core.py:load_params: есть ли в ней явные objective / metric
     out["loss_json"] = src.rel(lj)
     out["explicit_loss_keys"] = [k for k in (*LOSS_KEYS, "metric") if k in json.loads(lj.read_text())]
+    pm = eng._params(sp, h, 42, 2018)  # фактические параметры пути (t3/eng.py: _params), а не только json диссертации
+    out["path_metric"] = {"metric": pm.get("metric"), "objective_set": "objective" in pm, "spec_metric": sp.get("metric")}
     trees = [s["n_trees"] for s in steps if str(s["year"]) in YEARS_OK and s.get("n_trees") is not None]
     out.update(meta=ex["meta"], hp_kind=note, hp_by_year=by, lightgbm=d.get("lightgbm"), kind=d.get("kind"), ntrees=sp.get("ntrees"),
                spec={k: sp.get(k) for k in ("boost", "feat", "split", "esy", "metric")},
