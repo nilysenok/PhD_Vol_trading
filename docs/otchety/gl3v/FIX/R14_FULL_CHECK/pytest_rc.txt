@@ -1,0 +1,4 @@
+pytest часть 1: rc ≠ 0
+pytest часть 2: rc ≠ 0
+pytest часть 3: rc ≠ 0
+pytest часть 4: rc ≠ 0

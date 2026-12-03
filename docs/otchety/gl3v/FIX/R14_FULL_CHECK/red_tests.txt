@@ -1,0 +1,7 @@
+FAILED tests/test_gl3v_fig4_cli.py::test_check_is_green_and_writes_nothing - ...
+FAILED tests/test_gl3v_fig4_mut.py::test_mutation_png_from_other_csv_and_edited_csv_are_caught
+FAILED tests/test_gl3v_t4_c1_stats.py::test_check_writes_nothing_on_real_files
+FAILED tests/test_gl3v_t4k1u_otst1.py::test_both_versions_in_report_files_and_check_is_green
+FAILED tests/test_gl3v_t4k1u_otst1.py::test_card_amendment_3a_does_not_break_registration_hash
+FAILED tests/test_gl3v_t4k1u_rep.py::test_honest_check_is_green_and_reads_only
+FAILED tests/test_gl3v_t4k1u_rep.py::test_registered_36_before_any_result_and_n_own

@@ -1,0 +1,8 @@
+pytest:
+1 failed, 1617 passed, 2 skipped in 764.69s (0:12:44)
+2 failed, 1716 passed, 4 skipped, 1 xfailed in 773.59s (0:12:53)
+1 failed, 1540 passed, 14 skipped, 2 xfailed in 663.87s (0:11:03)
+3 failed, 1648 passed, 10 skipped, 2 xfailed, 2 warnings in 779.51s (0:12:59)
+красных тестов:        7
+--check красных: 2
+RC=1
