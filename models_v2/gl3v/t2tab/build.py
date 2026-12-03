@@ -17,7 +17,7 @@ HARD_ABS = ("moex_volatility/data/prepared/config.json", "moex_discovery/data/ra
             "models_v2/gl3v/t2/steps.py", "models_v2/gl3v/t2/ctx.py", "models_v2/gl3v/t3/core.py", "models_v2/gl3v/t3/c2core.py", "moex_volatility/src/data/intraday_features.py",
             "docs/otchety/2026-10-25_vneshnie_dannye.md", "docs/otchety/m0/inventar.csv", "docs/otchety/m0/pit_changes.csv",
             "moex_volatility/results/final/tables/hybrid_strategies_v2.csv", "moex_volatility/results/final/tables/strategies_v3.csv")
-CODE_PINS = ("models_v2/gl3v/t3/eng.py", "models_v2/gl3v/t3s2/spec.py", "models_v2/gl3v/t3s2/fit.py")  # код, названный в actual_source строк R2 (Л18-К); отдельно от pins_hard
+CODE_PINS = ("models_v2/gl3v/t3/eng.py", "models_v2/gl3v/t3s2/spec.py", "models_v2/gl3v/t3s2/fit.py", "models_v2/gl3v/t3c3/fit.py")  # код, названный в actual_source строк R2 (Л18-К) и F3 (Л18-К3); отдельно от pins_hard
 TITLES = {"2_1_vyborka": "Таблица 2.1 — выборка (docx 2.1)", "2_1_sostav": "Таблица 2.1 (сверка составов) — архивный состав и списки docx, блока, слайда 24, презентаций",
           "2_2_indeksy": "Таблица 2.2 — индексы и инструменты MOEX (docx 2.2)",
           "2_3_global": "Таблица 2.3 — глобальные активы (docx 2.3)", "2_4_makro": "Таблица 2.4 — макро (docx 2.4)",

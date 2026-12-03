@@ -707,6 +707,10 @@
    "ntrees": null,
    "recommended": true,
    "role": "exact",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py; models_v2/gl3v/t3/eng.py",
+    "целевая функция": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; moex_volatility/models/lightgbm/params_h1.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py"
+   },
    "series_id": "T3c5.F2f",
    "spec": {
     "boost": "gbdt",
@@ -879,7 +883,7 @@
     "reg_lambda": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "subsample": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "калибровка (КЛ)": "docs/otchety/gl3v/FIX/FIX_h5.json",
-    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py",
+    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
     "окна обучения и переобучение": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
     "происхождение значений параметров": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "целевая функция": "moex_volatility/models/lightgbm/params_h5.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
@@ -985,6 +989,10 @@
    ],
    "recommended": false,
    "role": "exact",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3c3/fit.py",
+    "целевая функция": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3/c2core.py; models_v2/gl3v/t3c3/fit.py"
+   },
    "series_id": "T3c3.F3",
    "spec": {
     "boost": "gbdt",
@@ -1017,6 +1025,7 @@
  ],
  "pins_code": {
   "models_v2/gl3v/t3/eng.py": "cf695ae668c9d40dc342b03c88d90a575dcfd78d8d1dce1efb9f9a19a2f9a3c3",
+  "models_v2/gl3v/t3c3/fit.py": "6fc41ee87a281b401c11a1be34cb148ee16cf5bbb7a82933fdc1dfd46ffd69df",
   "models_v2/gl3v/t3s2/fit.py": "2c1fdcac18f7c05b885ee47e1766286c005af261f2c72de030001f2d62bc84e8",
   "models_v2/gl3v/t3s2/spec.py": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5"
  },

@@ -49,7 +49,7 @@ PIN = {
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
     "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "bfc289fb6de50420",
     "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "b6917550f5e10c26",
-    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "673b9bc5fda861ed",   # Л18-К: actual_source строк R2 h5 — все файлы частей значения (HP: + t3s2/spec.py, годы из его текста; целевая функция: + t3/core.py, eng.py, t3s2/fit.py; метрика: + eng.py); Л17-К2: actual_source «метрика отбора» R2 h5 — spec ряда Us.L4 + t3/core.py; Л17-К: actual_source строк R2 h5 — фактические файлы значений; Л16-К3: то же у T2S2.D1 и T2S4.Kc (метаданные U/T2S2/D1_h5.json, U/T2S4/Kc_h22.json); Л16-К2: пять версий UPR8/UPR10 и T2S5.S1 — «в таблицу не перенесено; см. метаданные ряда»
+    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "2cebff6c86d803af",   # Л18-К3: подписи пути обучения F3 (без eval_set, n = n_json, metric None), esy=2 с запасным Y−1 у R2; actual_source целевой функции и метрики F2f/F3 — файлы кода; Л18-К: actual_source строк R2 h5 — все файлы частей значения (HP: + t3s2/spec.py, годы из его текста; целевая функция: + t3/core.py, eng.py, t3s2/fit.py; метрика: + eng.py); Л17-К2: actual_source «метрика отбора» R2 h5 — spec ряда Us.L4 + t3/core.py; Л17-К: actual_source строк R2 h5 — фактические файлы значений; Л16-К3: то же у T2S2.D1 и T2S4.Kc (метаданные U/T2S2/D1_h5.json, U/T2S4/Kc_h22.json); Л16-К2: пять версий UPR8/UPR10 и T2S5.S1 — «в таблицу не перенесено; см. метаданные ряда»
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",
     "docs/tekst_chernoviki/2_1_5_okno.md": "36a6c265ce46188f",

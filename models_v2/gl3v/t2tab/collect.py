@@ -14,6 +14,11 @@ HP_KEYS = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_
 YEARS_OK = tuple(str(y) for y in range(2017, 2026))  # годы ≥ 2026 из метаданных не берутся
 LGB_BASE = {"T3-FULL": "T3/T3-FULL.h{h}", "T3c5.U5": "T3/T3c5.U5.full.h{h}", "T3c5.F2f": "T3/T3c5.RG4f.full.h{h}",
             "T3c3.F3": "T3/T3c3.NOES.full.h{h}", "US.L4": "U/Us.L4.h{h}"}  # F2f = геом. среднее зёрен RG4f, F3 = NOES (T3/C5, T3/C3 карточки)
+_P = "models_v2/gl3v/"
+_LJ = "moex_volatility/models/lightgbm/params_h{h}.json"
+# файлы кода по ячейкам (целевая функция; метрика отбора): F3 — fit_noes без eval_set, F2f — c2core.fit_one с ES (Л18-К3)
+CODE_ROW_SRC = {"T3c3.F3": ((_LJ, _P + "t3/core.py", _P + "t3/eng.py", _P + "t3/c2core.py", _P + "t3c3/fit.py"), (_LJ, _P + "t3/eng.py", _P + "t3c3/fit.py")),
+                "T3c5.F2f": ((_LJ, _P + "t3/core.py", _P + "t3/c2core.py"), (_P + "t3/core.py", _P + "t3/c2core.py", _P + "t3/eng.py"))}
 STATE_SRC = {"T3S2.R2": ("T3/T3S2.R2.h{h}.s42.json", "T3/T3S2.R2.full.h{h}.s42.json")}  # ряды с `state` в метаданных: спецификация и HP — от US.L4 (t3s2/spec.py::spec_of)
 CFG_SRC = {"UPR8.LG5.GF175": "UPR8/UPR8.LG5.GF175_dev_s42.json",  # метаданные без spec и HP: есть cfg.refit
            "T2S5.S1": "T2/T2S5.S1_h1_dev_s42.json",  # метаданные есть (cfg, hp, models[].trees), файла `{sid}_h{h}_meta.json` нет
@@ -94,7 +99,7 @@ def _state_source(sid: str, h: int):
     lj = src.rel(src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json")
     both = f"{dv}; {fl}"  # число деревьев — шаги dev (2017–2021) и full (2022–2025) ряда; признаки и КЛ — из манифеста FIX
     row_src = {"n_estimators": both, "число признаков": src.rel(src.FIX[h]), "калибровка (КЛ)": src.rel(src.FIX[h]),
-               "целевая функция": f"{lj}; {core}; {eng}; {fit}", "метрика отбора": f"{us}; {core}; {eng}", "окна обучения и переобучение": f"{dv}; {us}",
+               "целевая функция": f"{lj}; {core}; {eng}; {fit}", "метрика отбора": f"{us}; {core}; {eng}; {fit}", "окна обучения и переобучение": f"{dv}; {us}",
                "происхождение значений параметров": f"{dv}; {us}; {spc}", **{k: f"{dv}; {us}; {spc}" for k in HP_KEYS}}
     ex = {"meta": dv, "meta_more": [fl, us], "hp_src": us, "row_src": row_src, "hp_years": f"{y0}–{y1}", "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
           "hp_common": True, "note": f"state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда {src.rel(pu)} (t3s2/spec.py:spec_of)"}
@@ -155,6 +160,8 @@ def lgb_hp(v: dict, h: int) -> dict:
                n_features=d.get("n_features") or len(d.get("features") or []),
                trees={"mean": sum(trees) / len(trees), "min": min(trees), "max": max(trees)} if trees else {})
     out["hp"] = by.get("2022") or {}
+    if v["series_id"] in CODE_ROW_SRC:  # ячейки «целевая функция» / «метрика отбора» названы по коду пути обучения версии, не только по метаданным
+        out["row_src"] = {k: "; ".join([ex["meta"], *(f.format(h=h) for f in files)]) for k, files in zip(("целевая функция", "метрика отбора"), CODE_ROW_SRC[v["series_id"]])}
     return out
 
 

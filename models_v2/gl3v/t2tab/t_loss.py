@@ -7,7 +7,7 @@ import re
 
 from . import src
 
-STEPS2, CTX2, CORE3, C2CORE3 = src.GL / "t2/steps.py", src.GL / "t2/ctx.py", src.GL / "t3/core.py", src.GL / "t3/c2core.py"
+STEPS2, CTX2, CORE3, C2CORE3, ENG3 = src.GL / "t2/steps.py", src.GL / "t2/ctx.py", src.GL / "t3/core.py", src.GL / "t3/c2core.py", src.GL / "t3/eng.py"
 TARGET = {"abs": "ln RV_{t+h}", "rel": "ln RV_{t+h} − ln rv_m0", "avg": "ln среднего RV за [t+1, t+h]"}  # t2/spec.py, docstring Spec
 SPLIT = {"p1": "блок года Y−1 (обучение t⁺ ≤ 31.12.(Y−2))", "p0": "блок года Y−1 (+ дообучение на t⁺ ≤ 31.12.(Y−1))", "diss": "год Y−1 (обучение t < Y−1)"}
 
@@ -21,7 +21,7 @@ def code_facts() -> dict:
     return {"xgb_patience": _find(STEPS2, r"^PATIENCE, CAP = (\d+),"),
             "xgb_eps": _find(CTX2, r'kind == "abs":\s*\n\s*t = np\.log\(self\.y \+ ([0-9e.\-]+)\)'),
             "lgb_patience": _find(CORE3, r"^PATIENCE = (\d+)"), "lgb_eps": _find(CORE3, r"^EPS = ([0-9e.\-]+)"),
-            "lgb_qlike_eval": _find(C2CORE3, r'(eval_metric": eng\.qlike_eval)')}
+            "lgb_qlike_eval": _find(C2CORE3, r'(eval_metric": eng\.qlike_eval)'), "lgb_min_fit_days": _find(ENG3, r"^MIN_FIT_DAYS = (\d+)")}
 
 
 def _no(what: str, where: str) -> str:
@@ -68,10 +68,39 @@ def _fit_sig(sid) -> tuple:
     return so, sm
 
 
+def _noes_fit_text() -> str:
+    """Текст `t3c3/fit.py::fit_noes` без комментариев; отказ, если в нём появились eval_set / early_stopping или n не из json диссертации."""
+    full = (src.GL / "t3c3/fit.py").read_text(encoding="utf-8")
+    m = re.search(r"^def fit_noes\(.*?(?=^def )", full, re.M | re.S)
+    if not m:
+        raise SystemExit("t_loss: fit_noes не найдена в t3c3/fit.py")
+    body = re.sub(r"#.*", "", m.group(0))
+    if "eval_set" in body or "early_stopping" in body or "callbacks" in body:
+        raise SystemExit("t_loss: fit_noes использует eval_set/callbacks — текст ячейки F3 неверен")
+    if not re.search(r'"ntrees": \[int\(core\.load_params\(H\)\["n_estimators"\]\)\]', full):
+        raise SystemExit("t_loss: noes_spec в t3c3/fit.py больше не берёт n из params_h{H}.json")
+    return body
+
+
+def _lgb_noes(r: dict, f: dict) -> tuple:
+    """Ступень NOES / F3 (t3c3): без eval_set, n = n_json (t3c3/fit.py: noes_spec, fit_noes); metric='None' (t3/eng.py: _params)."""
+    _noes_fit_text()
+    n = (r.get("ntrees") or [None])[0]
+    so, sm = _fit_sig(r.get("series_id"))
+    obj = (f"L2 (regression, объектив по умолчанию LGBMRegressor) по ln(RV + {f['lgb_eps']}); objective в параметрах не задан; metric='None' "
+           f"(встроенная метрика отключена: spec.metric = {(r.get('spec') or {}).get('metric')}, t3/eng.py: _params) ({so}; {r.get('loss_json')})")
+    met = (f"не применяется: ранней остановки нет — {sm}; блок ES в обучение и остановку не входит (в метаданных шагов n_es_unused); "
+           f"число деревьев не выбирается, а задано спецификацией: n = n_json = n_estimators из {r.get('loss_json')} ({n}; t3c3/fit.py: noes_spec), "
+           f"меньше n — только если LightGBM прекращает рост сам (min_split_gain), patience {f['lgb_patience']} не используется")
+    return obj, met
+
+
 def lgb(r: dict, f: dict) -> tuple:
     sp = r.get("spec") or {}
     if not sp or not f["lgb_patience"] or not f["lgb_eps"]:
         return _no("метаданные ряда или код LightGBM", "t3/core.py, ряд *.s42.json"), _no("метрика ранней остановки", "t3/core.py, ряд *.s42.json")
+    if r.get("series_id") == "T3c3.F3" and r.get("kind") == "NOES":
+        return _lgb_noes(r, f)
     keys = r.get("explicit_loss_keys", [])
     so, sm = _fit_sig(r.get("series_id"))
     obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(keys, 'умолчание LGBMRegressor')} ({so}; {r.get('loss_json')})")
@@ -81,6 +110,8 @@ def lgb(r: dict, f: dict) -> tuple:
         met = _no("пользовательская метрика QLIKE в коде", "t3/c2core.py")
     else:
         met = f"l2 (умолчание) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']} ({sm})"
+        if sp.get("esy") == 2 and sp.get("split") == "P" and f["lgb_min_fit_days"]:  # t3/eng.py: make_split — короткий fit даёт блок Y−1 (k=1)
+            met = met.replace(f"(esy=2)", "(esy=2: блок Y−2…Y−1; если fit короче " + f["lgb_min_fit_days"] + " торговых дней — только Y−1, t3/eng.py: make_split)")
 
     if r.get("kind") == "NOES":
         met += "; kind=NOES (в метаданных: ES-блок шага не используется для обучения — поле n_es_unused); " + _no("прямое описание NOES", "ряд .s42.json, t3/c2core.py")
