@@ -250,12 +250,13 @@ def test_qlike_numbers_and_other_tables_equal_commit_4930f746c():
             continue
         assert f.read_text(encoding="utf-8") == _show(f"{REL}/{f.name}"), f.name
     prev = list(csv.DictReader(_show(f"{REL}/2_8_gbm.csv").splitlines()))
-    assert len(prev) == len(_rows()) and _rest_equal(prev, _rows()) and len(_keep(prev)) > 20  # допустимо — ровно ALLOWED, только actual/actual_source
+    assert len(prev) == len(_rows()) and _rest_equal(prev, _rows()) and len(_keep(prev)) > 10  # допустимо — ровно ALLOWED, только actual/actual_source
     for sid in ALLOWED:  # правка по каждой названной версии действительно есть
         assert [r for r in prev if r["series_id"] == sid] != [r for r in _rows() if r["series_id"] == sid], sid
     for sid, pars in NARROW.items():  # значения (HP, деревья, периоды) закреплены: равны базе; изменены ровно две строки подписей
         for p, q in zip([r for r in prev if r["series_id"] == sid], [r for r in _rows() if r["series_id"] == sid]):
             assert (p == q) == (p["parameter"] not in pars), (sid, p["parameter"])
+    assert _numbers_equal_base(prev, _rows()) == []  # Л19-Т: числа (признаки, КЛ, HP, деревья F2f/F3) — как в базе, тексты — только в названных ячейках
 
 
 # ---- (5) расширение допустимого: ровно четыре версии Л14-К2, с оракулом по метаданным
@@ -270,8 +271,27 @@ STALE = ("нет файла метаданных ряда", "нет в мета�
 ALLOWED = {R2, GF, *FOUR, "T2S5.S1", "T2S2.D1", "T2S4.Kc"}
 
 
-# Л18-Т: F2f и F3 — только строки «целевая функция» и «метрика отбора» (подписи пути обучения, actual_source, ячейки F3)
-NARROW = {"T3c5.F2f": ("целевая функция", "метрика отбора"), "T3c3.F3": ("целевая функция", "метрика отбора")}
+# Л18-Т/Л19-Т: F2f и F3 — только строки, названные в гейтах Л18-К…К3 и Л19-К (подписи пути обучения и происхождения, источники, суффиксы «шаги 2017–2025, зерно s42»)
+NARROW = {"T3c5.F2f": ("целевая функция", "метрика отбора", "n_estimators", "калибровка (КЛ)", *HP7),
+          "T3c3.F3": ("целевая функция", "метрика отбора", "n_estimators", "калибровка (КЛ)", "происхождение значений параметров")}
+
+
+def _numbers_equal_base(prev, cur):
+    """Числовая часть ячеек равна базе 4930f746c: число признаков и КЛ у всех версий; HP (значение и размах по годам) и деревья F2f/F3 — прежние, допускается только добавленный суффикс."""
+    p, c = ({(r["series_id"], r["parameter"]): r["actual"] for r in rows} for rows in (prev, cur))
+    bad, tail = [], "; по годам 2018–2021: "
+    if p.keys() != c.keys():
+        return ["набор строк (версия, параметр) изменился"]
+    bad += [f"{k}: {p[k]!r} → {c[k]!r}" for k in p if k[1] in ("число признаков", "калибровка (КЛ)") and p[k] != c[k]]
+    for sid in ("T3c5.F2f", "T3c3.F3"):
+        n = (sid, "n_estimators")
+        if not c[n].startswith(p[n]) or not c[n][len(p[n]):].startswith(" (шаги 2017–2025, зерно s42"):  # добавлен только суффикс «(шаги 2017–2025, зерно s42; …)»
+            bad.append(f"{n}: число деревьев {p[n]!r} → {c[n]!r}")
+    for k in HP7:
+        a, b = p[("T3c5.F2f", k)], c[("T3c5.F2f", k)]
+        if a.split(" ")[0] != b.split(" ")[0] or a.rsplit(tail, 1)[-1] != b.rsplit(tail, 1)[-1] or tail not in b:
+            bad.append(f"T3c5.F2f {k}: значение или размах по годам изменились: {a[:40]!r} → {b[:40]!r}")
+    return bad
 
 
 def _free(r):
@@ -543,7 +563,7 @@ def _source_claim_problems(r, metas, sid):
         if wanted is None:
             return [f"{sid} {par}: «нет источника» для неизвестного параметра"]
     elif a == "нет" and par == "версия пакета":
-        wanted = ("version",)
+        wanted = ("version", "xgboost")
     else:
         return [f"{sid} {par}: неразобранное утверждение отсутствия {a!r}"]
     hit = sorted(k for k in keys if any(w in k for w in wanted))
@@ -582,13 +602,20 @@ def _sub(rows, sid, par, val):
     return [{**r, "actual": val} if (r["series_id"] == sid and r["parameter"] == par) else r for r in rows]
 
 
-def test_absence_statements_of_metadata_kind_are_gone_and_source_claims_remain():
+BANNED_ALL = ("нет источника", "нет в метаданных", "нет файла", "нет данных", "значений HP в них нет")  # Л19-Т: ни одной такой фразы ни в одном столбце
+XGB6 = {"T2S5.S1", "UPR8.XG1.I120", "UPR8.XG5.I5", "UPR8.XG22.L6", "T2S2.D1", "T2S4.Kc"}
+
+
+def _banned_problems(rows):
+    return [f"{r['series_id']} {r['parameter']}: {p!r}" for r in rows for c in r.values() for p in BANNED_ALL if p in c]
+
+
+def test_absence_statements_are_gone_from_every_column_only_package_version_claim_remains():
     rows = _rows()
-    assert not [r for r in rows if any(p in c for c in r.values() for p in (*ABS, "значений HP в них нет"))]  # пустой перечень — допустимо
-    src = [r for r in rows if r["actual"].startswith("нет источника")]
-    assert len(src) == 2 * len(NEUTRAL8) and all("(искали:" in r["actual"] for r in src)
-    assert {r["parameter"] for r in src} == {"целевая функция", "метрика отбора"}
-    assert len(_ABS_VERS) == 8 and {s for s, _ in _ABS_VERS} == NEUTRAL8  # оракул не пуст: проверяет утверждения восьми версий
+    assert _banned_problems(rows) == [] and len(rows) == 165  # пустой перечень — допустимо; непустота оракула — мутантами ниже
+    claims = {(r["series_id"], r["parameter"]) for r in rows if _is_claim(r["actual"])}
+    assert {p for _, p in claims} == {"версия пакета"} and {s for s, _ in claims} == XGB6  # «нет» у XGBoost: ключа xgboost в метаданных нет
+    assert len(_ABS_VERS) == 6 and {s for s, _ in _ABS_VERS} == XGB6
 
 
 def test_absence_oracle_mutant_file_phrase_caught_for_every_version_with_file():
@@ -615,10 +642,20 @@ def test_absence_oracle_mutant_no_data_in_trees_cell_caught():
 
 
 def test_absence_oracle_mutant_source_claim_with_key_present_caught():
-    for sid, h in _ABS_VERS:
-        for par, key in (("целевая функция", "objective"), ("метрика отбора", "eval_metric")):
-            assert _absence_problems(_rows(), sid, h, metas=[{"cfg": {key: "x"}}]), (sid, par)  # ключ найден ⇒ «нет источника» ложно
-        assert _absence_problems(_rows(), sid, h, metas=[]), sid  # без файла метаданных утверждение непроверяемо ⇒ красное
+    for sid, h in _ABS_VERS:  # остаток утверждений отсутствия — «версия пакета: нет»: ключ версии найден ⇒ ложно; файла нет ⇒ непроверяемо
+        assert _absence_problems(_rows(), sid, h, metas=[{"cfg": {"xgboost": "2.1.4"}}]), sid
+        assert _absence_problems(_rows(), sid, h, metas=[{"version": "2.1.4"}]), sid
+        assert _absence_problems(_rows(), sid, h, metas=[]), sid
+    for sid, h in _ALL_VERS:  # любая фраза «нет источника…» возвращена в целевую функцию или метрику отбора любой из 11 версий — ловится общим оракулом
+        for par in ("целевая функция", "метрика отбора"):
+            bad = _sub(_rows(), sid, par, "нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py)")
+            assert _banned_problems(bad) and not _banned_problems(_rows()), (sid, par)
+        for par, val in ((RETR, "нет файла метаданных ряда"), ("происхождение значений параметров", "нет файла метаданных ряда"),
+                         ("n_estimators", "нет данных"), ("число признаков", "нет в метаданных"), ("версия пакета", "значений HP в них нет")):
+            assert _banned_problems(_sub(_rows(), sid, par, val)), (sid, par)
+    assert len(_ALL_VERS) == 11
+    cell = next(r for r in _rows() if r["series_id"] == "T2S2.D1" and r["parameter"] == "метрика отбора")
+    assert _banned_problems([{**cell, "actual_source": "нет файла метаданных"}])  # и столбец источника
 
 
 def test_retr_mutant_kc_changed_to_yearly_caught_by_oracle():
@@ -655,13 +692,51 @@ def test_neutral_versions_from_table_equal_gate_list_and_have_no_numbers():
     assert _neutral_problems(_rows()) == []
 
 
+def _trees_cell_problem(r):
+    """n_estimators F2f/F3: среднее/мин/макс по steps[].n_trees 2017–2025 единственного названного json шагов (зерно s42; шаг 2026 в среднее не входит); суффикс называет шаги и зерно."""
+    js = [(p, d) for p, d in _nj(r) if isinstance(d, dict) and "steps" in d]
+    if len(js) != 1:
+        return f"названных json шагов {len(js)}"
+    p, d = js[0]
+    t = [s["n_trees"] for s in d["steps"] if 2017 <= s["year"] <= 2025]
+    exp = f"среднее {_g(sum(t) / len(t))} (мин {min(t)}, макс {max(t)}) (шаги 2017–2025, зерно s42; другие шаги и зёрна в среднее не входят)"
+    if ".s42." not in p.name or d.get("seed", 42) != 42 or len(t) != 9 or 2026 not in [s["year"] for s in d["steps"]]:
+        return f"{p.name}: не зерно s42 / не 9 шагов 2017–2025 / нет шага 2026"
+    return "" if r["actual"] == exp else f"{r['actual']!r} ≠ {exp!r}"
+
+
+def test_trees_f2f_f3_recomputed_known_values_and_mutants_caught():
+    cell = lambda sid: next(r for r in _rows() if r["series_id"] == sid and r["parameter"] == "n_estimators")  # noqa: E731
+    assert cell("T3c5.F2f")["actual"].startswith("среднее 327.111 (мин 53, макс 609)") and cell("T3c3.F3")["actual"].startswith("среднее 633 (мин 369, макс 1471)")
+    for sid, subs in (("T3c3.F3", (("633", "634"), ("369", "370"), ("1471", "1470"), ("зерно s42", "зерно s43"), (" (шаги 2017–2025, зерно s42; другие шаги и зёрна в среднее не входят)", ""))),
+                      ("T3c5.F2f", (("327.111", "327.2"), ("мин 53", "мин 54"), ("609", "610"), ("2017–2025", "2017–2026")))):
+        for old, new in subs:
+            r = cell(sid)
+            assert old in r["actual"] and _trees_cell_problem({**r, "actual": r["actual"].replace(old, new)}), (sid, old)
+    r = cell("T3c3.F3")  # источник — другой ряд (F2f): шаги другие
+    assert _trees_cell_problem({**r, "actual_source": cell("T3c5.F2f")["actual_source"]})
+    assert _trees_cell_problem({**r, "actual_source": "moex_volatility/models/lightgbm/params_h22.json"})  # в params-файле шагов нет
+
+
+def test_numbers_equal_base_oracle_catches_mutants():
+    prev = list(csv.DictReader(_show(f"{REL}/2_8_gbm.csv").splitlines()))
+    assert _numbers_equal_base(prev, _rows()) == []
+    for sid, par, old, new in (("T3c3.F3", "n_estimators", "633", "634"), ("T3c5.F2f", "num_leaves", "7 ", "8 "), ("T3c5.F2f", "learning_rate", "0.0142325", "0.0142"),
+                               ("T3c5.F2f", "reg_alpha", "6.58824", "6.5"), ("T3S2.R2", "калибровка (КЛ)", "KL1", "KL0"), ("UPR10.LG22.T400", "число признаков", "234", "233")):
+        cur = _rows()
+        i = next(i for i, r in enumerate(cur) if r["series_id"] == sid and r["parameter"] == par)
+        assert old in cur[i]["actual"], (sid, par)
+        cur[i] = {**cur[i], "actual": cur[i]["actual"].replace(old, new, 1)}
+        assert _numbers_equal_base(prev, cur), (sid, par)
+
+
 def test_pinned_versions_f2f_f3_r2_keep_values_equal_metadata():
     rows = _rows()
     by = lambda sid: {r["parameter"]: r["actual"] for r in rows if r["series_id"] == sid}  # noqa: E731
-    for sid, rel, name in (("T3c5.F2f", "T3/T3c5.RG4f.full.h1.s42.json", "T3c5.RG4f"), ("T3c3.F3", "T3/T3c3.NOES.full.h22.s42.json", "T3c3.NOES")):
-        t = [s["n_trees"] for s in _j(R / rel)["steps"] if 2017 <= s["year"] <= 2025]
-        assert by(sid)["n_estimators"] == f"среднее {_g(sum(t) / len(t))} (мин {min(t)}, макс {max(t)})", sid
-        assert (ROOT / next(r["actual_source"] for r in rows if r["series_id"] == sid)).exists()
+    for sid in ("T3c5.F2f", "T3c3.F3"):  # деревья — пересчёт по шагам 2017–2025 зерна s42 из файла, названного в actual_source этой строки
+        r = next(r for r in rows if r["series_id"] == sid and r["parameter"] == "n_estimators")
+        assert _trees_cell_problem(r) == "", sid
+        assert all((ROOT / x.strip()).exists() for x in r["actual_source"].split(";"))
     p = _j(ROOT / "moex_volatility/models/lightgbm/params_h22.json")
     for k in HPL:
         assert by("T3c3.F3")[k] == _g(p[k]), k
