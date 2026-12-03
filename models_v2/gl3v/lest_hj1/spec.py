@@ -131,8 +131,14 @@ def code_sha() -> str:
     return h.hexdigest()
 
 
+CARD_TAIL = "\n\n## 11. Критерий по Ж-348"  # раздел дописан 03.12 ПОСЛЕ просмотра результатов (отступление от В2); в sha карточки «до счёта» не входит
+
+
 def card_sha() -> str:
-    return hashlib.sha256(CARD.read_bytes()).hexdigest()
+    """sha карточки до счёта: текст до раздела 11 (Ж-348) + перевод строки; без раздела — как прежде sha всего файла (регистрация 03.12: 5159d720eea21f19)."""
+    b = CARD.read_bytes()
+    i = b.find(CARD_TAIL.encode("utf-8"))
+    return hashlib.sha256(b if i < 0 else b[:i] + b"\n").hexdigest()
 
 
 def inputs_sha() -> str:
