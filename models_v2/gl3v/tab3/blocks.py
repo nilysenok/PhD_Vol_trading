@@ -1,12 +1,10 @@
 """Блоки В (В1–В12) и Е (Е1–Е10) из сохранённых рядов: markdown. Удаления (Е6–Е8) — только диагностика; основной результат на полной выборке."""
 from __future__ import annotations
 
-import json
-
 import numpy as np
 
 from ..common import m17
-from . import calc, regimes, spec
+from . import calc, regimes, simple, spec
 
 TOL = 1e-9
 NO = "нет ряда / нужен расчёт"
@@ -37,16 +35,13 @@ def _split_harj(res: dict, cell_of, exact_of) -> list:
     return out
 
 
-def _manifest_has_simple(h: int) -> bool:
-    """Независимо от `has_simple`: в манифесте `FIX_h<h>.json` у HAR-J есть версия с ролью simple (на h22 её нет — только точная)."""
-    d = json.loads((spec.DOCS / f"FIX/FIX_h{h}.json").read_text(encoding="utf-8"))
-    return any(v.get("model") == "HAR-J" and v.get("role") == "simple" for v in d["versions"])
-
-
 def harj_problems(text: str, res: dict) -> list:
-    """(142): в таблицах В4–В6 основная строка HAR-J — точная версия (числа `hjx`), следующая строка — рекомендованная."""
+    """(142): в таблицах В2–В6 основная строка HAR-J — точная версия (числа `hjx`), следующая строка — простая: на h1, h5 число ряда роли simple манифеста (независимый счёт, `simple`), на h22 прочерк."""
     bad = []
-    has = {h: _manifest_has_simple(h) for h in spec.HS}
+    has = {h: simple.manifest_has(h) for h in spec.HS}  # независимо от `has_simple`
+    orc = simple.oracle()
+    s_of = {"В2": lambda r: f"{_f(r['qlike_m17'])} ({_f(r['own_m17'])})", "В3": lambda r: _f(r["qlike_d1"]), "В4": lambda r: _f(r["qlike_m17"], 4),
+            "В5": lambda r: _f(r["rmse_e4"], 3), "В6": lambda r: _f(r["mae_e4"], 3)}
     lines = text.split("\n")
     want_of = {"В2": lambda h: f"{_f(res[h]['hjx']['row']['qlike_m17'])} ({_f(res[h]['hjx']['own_m17'])})", "В3": lambda h: _f(res[h]["hjx"]["row"]["qlike_d1"]),
                "В4": lambda h: _f(res[h]["hjx"]["row"]["qlike_m17"], 4), "В5": lambda h: _f(res[h]["hjx"]["row"]["rmse_e4"], 3), "В6": lambda h: _f(res[h]["hjx"]["row"]["mae_e4"], 3)}
@@ -58,6 +53,9 @@ def harj_problems(text: str, res: dict) -> list:
             bad.append(f"{n}: основная строка HAR-J не точная версия или нет строки «{spec.HJR}»")
         elif any((c.strip() == "—") != (not has[h]) for h, c in zip(spec.HS, rows[1].strip().strip("|").split("|")[1:])):
             bad.append(f"{n}: в строке «{spec.HJR}» число там, где простой версии нет, или прочерк там, где она есть (на h22 — прочерк)")
+        else:
+            cells = [c.strip() for c in rows[1].strip().strip("|").split("|")[1:]]
+            bad += [f"{n} h{h}: число простой {c} ≠ ряд роли simple манифеста {s_of[n](orc[h])}" for h, c in zip(spec.HS, cells) if has[h] and c != s_of[n](orc[h])]
     return bad
 
 

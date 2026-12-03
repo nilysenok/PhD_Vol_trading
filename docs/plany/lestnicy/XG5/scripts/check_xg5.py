@@ -243,7 +243,7 @@ def cmd_cons():
     raw = (min(v["m17_full_raw"] for v in xg), max(v["m17_full_raw"] for v in xg))
     cal = (min(v["m17_full_cal"] for v in xg), max(v["m17_full_cal"] for v in xg))
     S = lambda f: (g - f) / g * 100
-    k0 = f"{ru(S(0.80), 1)}–{ru(S(0.75), 1)} %"
+    k0 = f"{ru(S(0.80), 1)}–{ru(S(raw[0]), 1)} %"  # D4: нижняя граница full — записанный минимум КЛ0 (0,7450), не округлённая 0,75
     k1 = f"{round(S(0.65))}–{round(S(0.63))} %"
     s1 = ru(S(fix["UPR8.XG5.I5"]["m17_full_cal"]), 1)
     bad = []
@@ -259,7 +259,11 @@ def cmd_cons():
     for need in (ru(raw[0], 4), ru(raw[1], 4), f"{ru(cal[0], 4)}–{ru(cal[1], 4)}", s1 + " %"):
         if need not in BODY:
             bad.append(("число", need))
-    for old in ("19–32 %", "14–20 %", "0,63–0,75", "почти не сократится"):
+    lo = f"{ru(raw[0], 4)}–0,80"
+    for name, text in sec.items():
+        if name != "§8" and lo not in text:
+            bad.append((name, "нет границы full " + lo))
+    for old in ("19–32 %", "14–20 %", "0,63–0,75", "почти не сократится", "0,75–0,80", "14,0–19,4"):
         if old in BODY:
             bad.append(("старая формулировка", old))
     if bad:
@@ -289,7 +293,25 @@ def cmd_spec():
     print("SPEC OK: I5 со скачком (out_sel.txt); состав I4 не записан (topk 4 из F7), оговорка в карточке; XL1, XL2 контроль, XL3 со скачком"); return 0
 
 
+def cmd_d4():
+    """D4: единое определение В2 (строки upr8/spec.py сверены с файлом; база K2 — основной счёт; D1 — справочно; без (42)); строка «оценки»; старых формулировок нет."""
+    spec = (ROOT / "models_v2/gl3v/upr8/spec.py").read_text(encoding="utf-8").splitlines()
+    at = lambda n, *w: n <= len(spec) and all(x in spec[n - 1] for x in w)
+    bad = []
+    if not (at(24, "LIM_PCT") and at(25, "MIN_TICKERS", "MIN_YEARS") and at(26, "CRISIS") and at(27, "GATE_WINDOW") and at(39, '"XG5"', "K2")):
+        bad.append("upr8/spec.py: строки 24–27 и 39 не содержат LIM_PCT, MIN_TICKERS/MIN_YEARS, CRISIS, GATE_WINDOW, XG5 (K2)")
+    for must in ("upr8/spec.py:24–27", "upr8/spec.py:39", "без условия (42)", "Основной счёт — против базы K2", "Что считается «оценкой»", "Справочно — против точной D1"):
+        if must not in BODY:
+            bad.append(f"нет «{must}»")
+    for old in ("опора — точная D1 или база K2", "(опора этой лестницы)", "Смена опоры — **отступление от UPR8**", "ни одна из них (разрешает владелец"):
+        if old in BODY:
+            bad.append(f"осталась старая формулировка «{old}»")
+    if bad:
+        print("D4 FAIL", bad); return 1
+    print("D4 OK: В2 против базы K2 без (42), D1 справочно; строки spec.py 24–27, 39 сверены; строка «оценки» есть"); return 0
+
+
 if __name__ == "__main__":
-    f = {"--order": cmd_order, "--mut": cmd_mut, "--basis": cmd_basis, "--numbers": cmd_numbers, "--stab": cmd_stab, "--n": cmd_n,
+    f = {"--d4": cmd_d4,"--order": cmd_order, "--mut": cmd_mut, "--basis": cmd_basis, "--numbers": cmd_numbers, "--stab": cmd_stab, "--n": cmd_n,
          "--cons": cmd_cons, "--spec": cmd_spec}
     sys.exit(f[sys.argv[1]]() if len(sys.argv) > 1 and sys.argv[1] in f else 2)

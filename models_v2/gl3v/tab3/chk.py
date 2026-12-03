@@ -5,7 +5,7 @@ import ast
 import re
 from pathlib import Path
 
-from . import spec
+from . import simple, spec
 
 PKG = Path(__file__).resolve().parent
 EXEMPT = {"spec.py"}  # цели п. 11.6 и масштаб — объявленные константы с источником
@@ -33,8 +33,16 @@ def beside_exact_35(rows: list, inp) -> list:
         r = [x for x in rows if x["строка"] == "HAR-J" and x["столбец"] == f"H = {h}"]
         if len(r) != 1 or ex is None or r[0]["итоговый"] is None or abs(float(r[0]["итоговый"]) - num(ex["qlike_m17"])) > 1e-9:
             bad.append(f"3.5 h={h}: рядом с гибридом строка HAR-J — не точная версия")
-        if sum(1 for x in rows if x["строка"] == "HAR-J (простая)" and x["столбец"] == f"H = {h}") != 1:
+        sim = [x for x in rows if x["строка"] == spec.HJS and x["столбец"] == f"H = {h}"]
+        if not simple.manifest_has(h):  # (144) а: роли simple в манифесте нет (h22) — строки простой нет
+            if sim:
+                bad.append(f"3.5 h={h}: строка простой HAR-J там, где в манифесте нет роли simple")
+            continue
+        rc = inp.t2019("HAR-J", h, ("rec",))  # число — строка T2019.csv версии рекомендованной (роль simple), не путь построения таблицы
+        if len(sim) != 1:
             bad.append(f"3.5 h={h}: нет отдельной строки простой HAR-J")
+        elif rc is None or sim[0]["итоговый"] is None or abs(float(sim[0]["итоговый"]) - num(rc["qlike_m17"])) > 1e-9:
+            bad.append(f"3.5 h={h}: число простой HAR-J не совпадает с рядом рекомендованной версии (T2019)")
     return bad
 
 

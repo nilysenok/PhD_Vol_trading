@@ -285,6 +285,45 @@ def check(text, E, verbose=True):
             errs.append("таблица объёма: сумма обучений бустинга не сходится")
     except (KeyError, AttributeError, TypeError) as e:
         errs.append(f"таблица объёма не разобрана: {e!r}")
+    errs += d4_checks(text, verbose)
+    return errs
+
+
+def d4_checks(text, verbose=True):
+    """D4: единое определение В2 (строки upr8/spec.py сверены с файлом), запас XGBoost h5 из записанного минимума КЛ0,
+    определения несведённых чисел (K1E1, точная LightGBM h5) с источниками, состав прироста N."""
+    errs = []
+
+    def chk(ok, msg):
+        if verbose:
+            print(("OK  " if ok else "ERR ") + "D4: " + msg)
+        if not ok:
+            errs.append("D4: " + msg)
+
+    sp = (ROOT / "models_v2/gl3v/upr8/spec.py").read_text(encoding="utf-8").splitlines()
+    at = lambda n, *w: n <= len(sp) and all(x in sp[n - 1] for x in w)
+    chk(at(24, "LIM_PCT") and at(25, "MIN_TICKERS", "MIN_YEARS") and at(26, "CRISIS") and at(27, "GATE_WINDOW")
+        and at(35, '"HJ1"') and at(36, '"HJ5"') and at(39, '"XG5"') and at(41, '"LG5"'),
+        "upr8/spec.py: строки 24–27 (пороги, кризис, окно) и 35/36/39/41 (базы HJ1, HJ5, XG5, LG5) на местах")
+    s3 = section(text, "3. Главный вопрос")
+    chk("upr8/spec.py:24–27" in s3 and "без условия (42)" in s3 and "против базы UPR8 клетки" in s3, "раздел 3: В2 — пороги против базы клетки без (42)")
+    chk("без условия (42)" in section(text, "8. Вопросы") and "против базы клетки" in section(text, "8. Вопросы"), "вопрос 1 разд. 8 содержит единое определение В2")
+    # запас XGBoost h5 при В1: границы из записанных full КЛ0 версий XGBoost h5 (FIX_h5.json), не округлённые
+    g = TSELI[("XGBoost", "h=5")]
+    raw = [ver(5, i)["m17_full_raw"] for i in ("T2S2.D1", "T2S5.K2", "UPR8.XG5.I5", "T2U.Kv.r2")]
+    lo, hi = ru((g - 0.80) / g * 100, 1), ru((g - min(raw)) / g * 100, 1)
+    rng = f"{lo}–{hi} %"
+    chk(rng in text and "14,0–19,4" not in text, f"запас XGBoost h5 при В1 = {rng} (нижняя граница full {ru(min(raw), 4)} — записанный минимум КЛ0)")
+    # несведённые числа: определения и источники названы
+    s9 = section(text, "9. Противоречия")
+    k = jload("UPR11/decisions_HJ1.json")["base"]["cx"]["params"]
+    p4 = SLO[("1", "T1S5.h1.Z.K1E1")]["params"]
+    chk(f"**{k}**" in s9 and f"**{p4}**" in s9 and "SLOZHNOST_V2.csv" in s9 and "decisions_HJ1.json" in s9, f"K1E1: названы оба числа ({k} и {p4}) с источниками")
+    r2 = SLO[("5", "T3S2.R2")]["params"]
+    s4 = (G / "T3/S4/S4_FULL.md").read_text(encoding="utf-8")
+    m = re.search(r"(\d{4}) \((\d{3,4})–(\d{4})\)", s4)
+    avg = m.group(1) if m else None
+    chk(f"**{r2}**" in s9 and avg is not None and f"**≈ {avg}**" in s9 and "S4_FULL.md" in s9, f"точная LightGBM h5: названы {r2} (SLOZHNOST_V2.csv) и ≈ {avg} (S4_FULL.md)")
     return errs
 
 
@@ -313,8 +352,14 @@ def main():
         hit = len(check(t3, E, verbose=False)) > len(errs)
         caught += hit
         print(("поймана " if hit else "НЕ ПОЙМАНА ") + f"подмена базы N {base_line}")
-        if caught != len(probes) + 1:
-            errs.append(f"self-test: поймано {caught} из {len(probes) + 1}")
+        d4m = [("14,0–19,9", "14,0–19,4", "старая граница запаса XGBoost h5"), ("без условия (42)", "с условием (42)", "В2 с условием (42)"),
+               ("≤ 54 → N 40 140 → ≤ 40 194", "≤ 54 → N 40 140 → ≤ 40 185", "N не сходится с суммой"), ("**≈ 1974**", "**≈ 1975**", "число листьев точной LightGBM h5")]
+        for old, new, what in d4m:
+            hit = old in text and len(check(text.replace(old, new), E, verbose=False)) > len(errs)
+            caught += hit
+            print(("поймана " if hit else "НЕ ПОЙМАНА ") + f"подмена D4 «{old}» → «{new}» ({what})")
+        if caught != len(probes) + 1 + len(d4m):
+            errs.append(f"self-test: поймано {caught} из {len(probes) + 1 + len(d4m)}")
     print(f"\nпроверок чисел таблицы: {len(E)}; расхождений: {len(errs)}")
     for e in errs:
         print("  -", e)

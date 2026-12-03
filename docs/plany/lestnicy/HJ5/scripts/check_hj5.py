@@ -171,6 +171,17 @@ def recorded():
         fail(f"E1: параметры по составу {d['params']} ≠ S1_FULL.md «{E1_ROW[5]}»")
     R["E1"] = (d, E1_DEV, E1_FULL)
     R["S1"] = (R["S1"][0], R["S1"][1], S1_FULL)
+    # D4: варианты без калибровки (`.0`) записанных ступеней с КЛ ≠ КЛ0. М17 dev — `cal_rows[0].M17_KL0` из decisions (сырой ряд), у E2P6 и E1 — dev/full
+    # сырого ряда из FIX_h5.json (m17_dev_raw, m17_full_raw). Состав — тот же cfg, параметры без параметра калибровки (derive(..., "KL0")).
+    fixid = {"E2P6": "T1S7.h5.Z.E2P6", "E1": "T1c10.E1"}
+    for key in [k for k, v in R.items() if v[0]["kl"] != "KL0" and k not in CONTROL]:
+        d0 = derive(R[key][0]["cfg"], "KL0")
+        if key in fixid:
+            nn = FIXV[fixid[key]]["numbers"]
+            dev0, full0 = nn["m17_dev_raw"], nn["m17_full_raw"]
+        else:
+            dev0, full0 = STEPS[key]["cal_rows"][0]["M17_KL0"], None
+        R[key + "k0"] = (d0, dev0, full0)
     return R
 
 
@@ -254,7 +265,11 @@ def ladder():
     for c in CONTROL:
         if REC[c][0]["k"] <= 2:
             fail(f"контроль {c} должен нарушать k ≤ 2")
-    print("новых ступеней (UPR12):", sum(L[k]["row"]["id"].startswith("UPR12") for k in L), "| число строк таблицы:", len(doc_rows()))
+    print("новых ступеней (UPR12):", sum(L[k]["row"]["id"].startswith("UPR12.HJ5.L") for k in L), "| число строк таблицы:", len(doc_rows()))
+    k0 = [k for k in L if k.endswith("k0")]
+    print(f"вариантов без калибровки (`k0`, D4): {len(k0)}: {', '.join(k0)}; различных моделей (обучений сверх ступени `.K` нет): {len(L) - len(k0)}")
+    if len(k0) != len([k for k in REC if k.endswith('k0')]):
+        fail("варианты `.0` в документе не равны записанным ступеням с КЛ ≠ КЛ0")
     sl = {k: (SLOPES[L[k]['cfg']['rv']] + 1) for k in L}
     print("число наклонов (справочно):", sl)
 

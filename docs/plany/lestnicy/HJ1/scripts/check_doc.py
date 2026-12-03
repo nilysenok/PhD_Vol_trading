@@ -81,6 +81,17 @@ if f"{registered} новых id" not in text:
     bad.append(f"раздел 5: нет «{registered} новых id»")
 if exp not in text:
     bad.append(f"раздел 5: нет «{exp}»")
+# D4: единое определение В2 — ссылки на строки upr8/spec.py сверяются с самим файлом (чтение); обязательные формулировки
+spec = (ROOT / "models_v2/gl3v/upr8/spec.py").read_text(encoding="utf-8").splitlines()
+at = lambda n, *w: n <= len(spec) and all(x in spec[n - 1] for x in w)
+if not (at(24, "LIM_PCT") and at(25, "MIN_TICKERS", "MIN_YEARS") and at(26, "CRISIS") and at(27, "GATE_WINDOW") and at(35, '"HJ1"', "K1E1")):
+    bad.append("upr8/spec.py: строки 24–27 и 35 не содержат LIM_PCT, MIN_TICKERS/MIN_YEARS, CRISIS, GATE_WINDOW, HJ1 (K1E1)")
+for must in ("upr8/spec.py:24–27", "без условия (42)", "Что считается «оценкой»", "«компонента» = член модели (d, w, m, J)", "upr8/spec.py:35"):
+    if must not in text:
+        bad.append(f"D4: в тексте нет «{must}»")
+for old in ("upr8/spec.py:25–28", "**Вопрос 2.**", "оценка, потолок"):
+    if old in text:
+        bad.append(f"D4: осталась старая формулировка «{old}»")
 if "A13" in text:
     bad.append("в тексте осталась метка «A13»")
 if "оценка, потолок" in text:

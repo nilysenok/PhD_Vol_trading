@@ -1,7 +1,7 @@
 """Проверки карточки LG5: только чтение отчётных таблиц и кода спецификаций, без обучения и записи.
 
 Запуск из корня копии: python3 -I docs/plany/lestnicy/LG5/scripts/check_lg5.py <проверка>
-Проверки: nest, spec, order, nums, sens, years, stab, var, kl0, gate, counts, mut, rules, selftest, all.
+Проверки: nest, spec, order, nums, sens, years, stab, var, kl0, gate, counts, mut, rules, d4, selftest, all.
 Состав каждой ступени (число признаков, деревьев, листьев) берётся из кода спецификаций (`t3s4/spec.py`, `t3s4/fit.py`,
 `t3s2/spec.py`, `upr8/spec.py`; разбор через `ast`, без импорта и запуска) и из `UPR8/decisions_LG5.json`, а не из названия id.
 Числа — чтением файлов. Код возврата 0 — все утверждения проверки выполнены.
@@ -224,13 +224,18 @@ def var():
     res = {}
     for k in ("C1", "L4", "GF175", "L6", "GF200", "I12"):
         s = by[k]
-        ve = s["vs_exact"]
+        ve, vb = s["vs_exact"], s["vs_base"]
         t, y, c = max(ve["stab"]["tickers"].values()), max(ve["stab"]["years"].values()), ve["crisis"]["2020-02…04"]
         b3 = t <= 4.0 and y <= 3.0 and c <= 1.0
-        res[k] = (s["verdict"]["accepted"], b3)
-        print("     %-6s В2 (вердикт UPR8): %-5s | В3 (бумага %+.2f<=4, год %+.2f<=3, кризис %+.2f<=1): %s" % (k, s["verdict"]["accepted"], t, y, c, b3))
+        # D4: В2 — пороги устойчивости против базы (spec.py:24–27) без условия (42); вердикт UPR8 (в нём есть (42)) — только справка
+        tk, yr = sum(x <= 1.0 for x in vb["stab"]["tickers"].values()), sum(x <= 1.0 for x in vb["stab"]["years"].values())
+        b2 = tk >= 14 and yr >= 4 and vb["crisis"]["2020-02…04"] <= 1.0
+        res[k] = (b2, b3)
+        print("     %-6s В2 (против базы, без (42): бумаг %d/17, лет %d/5, кризис %+.2f): %-5s | вердикт UPR8 с (42): %s | В3 (бумага %+.2f<=4, год %+.2f<=3, кризис %+.2f<=1): %s" % (
+            k, tk, yr, vb["crisis"]["2020-02…04"], b2, s["verdict"]["accepted"], t, y, c, b3))
     ok(res["GF175"] == (True, True) and res["C1"] == (False, True), "A7 (GF175): В2 да, В3 да; A6 (C1): В2 нет, В3 да")
     ok(res["L4"] == (False, False), "A5b (L4): В2 нет, В3 нет (кризис против точной > 1,0)")
+    ok(all(("cal_rows" in by[k]) for k in ("C1", "GF175", "L4")), "`.0`: в decisions записан только агрегат dev (cal_rows), устойчивость против базы не записана — В2 для .0 не определён")
     ok(by["L4"]["vs_base"]["crisis"]["2020-02…04"] > 5.3 and by["L4"]["vs_base"]["stab"]["tickers"] is not None,
        "L4 против базы: кризис %+.2f" % by["L4"]["vs_base"]["crisis"]["2020-02…04"])
     # В3 против порога, без «.0»: потеря .0 против точной на dev (годовой максимум не меньше среднего)
@@ -279,12 +284,19 @@ def counts():
     need_full = [r[0] for r in LADDER if r[0] != "A7"]
     models_dev, models_full = 3 * 3, 2 * 3  # зёрна × модели шагов 2017, 2019, 2021 | 2023, 2025
     trainings = len(need_dev) * models_dev + len(need_full) * models_full
-    reg = len(need_dev) + len(need_full)
+    # D4: варианты без калибровки — отдельные id (как в XG5): новые структуры × (.0, .K) + .0 у уже зарегистрированных .K (A5b, A6, A7)
+    n_new_struct = len(need_dev)
+    n_zero_existing = len([r for r in LADDER if r[4] is not None])
+    reg = 2 * n_new_struct + n_zero_existing
     kl_extra = 6 * len(need_dev)
     print("     dev нужен: %s; full нужен: %s" % (need_dev, need_full))
-    print("     обучений: %d·%d + %d·%d = %d; reg %d + res %d = %d строк; N %d -> %d" % (len(need_dev), models_dev, len(need_full), models_full, trainings, reg, reg, 2 * reg, now, now + reg))
-    print("     если калибровки регистрировать отдельными id по образцу T3S2.pairs_of (ряд + 6 КЛ): +%d строк reg, N <= %d" % (kl_extra, now + reg + kl_extra))
-    ok(trainings == 102 and reg == 14 and need_dev == ["A1", "A2", "A3", "A4", "A5", "A6b"], "102 обучения; 14 reg; dev считается у A1…A5 и A6b")
+    print("     обучений: %d·%d + %d·%d = %d; новых id %d = 2×%d + %d; reg %d + res %d = %d строк; N %d -> %d" % (
+        len(need_dev), models_dev, len(need_full), models_full, trainings, reg, n_new_struct, n_zero_existing, reg, reg, 2 * reg, now, now + reg))
+    print("     если калибровки внутри .K регистрировать отдельными id по образцу T3S2.pairs_of (ряд + 6 КЛ): +%d строк reg, N <= %d" % (kl_extra, now + reg + kl_extra))
+    ok(trainings == 102 and reg == 15 and need_dev == ["A1", "A2", "A3", "A4", "A5", "A6b"], "102 обучения; 15 новых id (12 + 3 `.0`); dev считается у A1…A5 и A6b")
+    doc = (ROOT / "docs/plany/lestnicy/LG5/LESTNICA.md").read_text(encoding="utf-8").split("\n## 0. ", 1)[1]
+    sp = lambda n: f"{n:,}".replace(",", " ")
+    ok("15 новых id" in doc and sp(now + reg) in doc and sp(now) in doc, "в тексте: «15 новых id», N %s -> %s" % (sp(now), sp(now + reg)))
     ok(round(100 * reg / now, 3) < 0.1, "прирост N %.3f%% (< 0,1%%)" % (100 * reg / now))
     from datetime import datetime
     ts = {}
@@ -316,6 +328,19 @@ def rules():
     ok(all("не открыв" in h or "не откры" in h or "выборк" in h for h in hits), "упоминания 2026/fwd/OTL только как запрет: %s" % hits)
 
 
+def d4():
+    """D4: строки upr8/spec.py сверены с файлом; в теле карточки — единое определение В2 (база K2, без (42)), строка «оценки», старых формулировок нет."""
+    sp = (ROOT / "models_v2/gl3v/upr8/spec.py").read_text(encoding="utf-8").splitlines()
+    at = lambda n, *w: n <= len(sp) and all(x in sp[n - 1] for x in w)
+    ok(at(24, "LIM_PCT") and at(25, "MIN_TICKERS", "MIN_YEARS") and at(26, "CRISIS") and at(27, "GATE_WINDOW") and at(41, '"LG5"', "LCfg"),
+       "upr8/spec.py: строки 24–27 (LIM_PCT, MIN_TICKERS/MIN_YEARS, CRISIS, GATE_WINDOW) и 41 (база LG5) на местах")
+    body = (ROOT / "docs/plany/lestnicy/LG5/LESTNICA.md").read_text(encoding="utf-8").split("\n## 0. ", 1)[1]
+    for must in ("upr8/spec.py:24–27", "upr8/spec.py:41", "без условия (42)", "Что считается «оценкой»", "15 новых id"):
+        ok(must in body, "в тексте есть «%s»" % must)
+    for old in ("spec.py:25`, `LIM_PCT", "решение (42) — потеря ≤ 0,5 %", "Все `.0`-ступени с известным dev (A5b.0, A6.0, A7.0) отклонены"):
+        ok(old not in body, "старой формулировки «%s» нет" % old)
+
+
 def selftest():
     """Проверка проверки: ошибка второго круга (A6b := T3S4.h5.GF150, «15 признаков») обязана давать FAIL в `spec`; честная лестница — нет."""
     import contextlib
@@ -345,7 +370,7 @@ def selftest():
 
 
 CH = {"nest": nest, "spec": spec, "order": order, "nums": nums, "sens": sens, "years": years, "stab": stab, "var": var, "kl0": kl0, "gate": gate,
-      "counts": counts, "mut": mut, "rules": rules, "selftest": selftest}
+      "counts": counts, "mut": mut, "rules": rules, "d4": d4, "selftest": selftest}
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "all"

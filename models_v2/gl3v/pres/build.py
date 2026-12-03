@@ -17,6 +17,7 @@ from . import claims
 from .s_oth import slide14, slide16, slide24, slide25
 from .s_res import SIMPLE, slide7, slide13
 from .s_text import slide3, slide4, slide5, slide6
+from .simple import problems7
 from .src import GL, ROOT, BuildError, Src
 
 SLIDES = ((3, slide3), (4, slide4), (5, slide5), (6, slide6), (7, slide7), (13, slide13), (14, slide14), (16, slide16), (24, slide24), (25, slide25))
@@ -62,6 +63,8 @@ def render_all(src: Src) -> dict[str, str]:
         text = s.render()
         bad = claims.check_text(text) + claims.check_window(text) + claims.check_ceiling(text)
         bad += need_simple(num, text)
+        if num == 7:  # (144) в: числа простой строки — по ряду роли simple манифеста, не по пути построения слайда
+            bad += problems7(text, src, SIMPLE)
         if bad:
             raise BuildError(f"слайд {num}: " + "; ".join(bad))
         out[f"SLAJD_{num}.md"] = text

@@ -1,7 +1,7 @@
 # Таблица 2 — HAR-J после исправления подмены HAR-RV (Ж-318 п. 5)
 
 Статус: **разработка, после аудита.**
-Код: git 6a7400d38134fe791bec2760663917e39f1538a8; sha256 модулей `models_v2/gl3v/otd/` 62f915a9b885.
+Код: git 226ec7850b255eae364cbb3c8d9f7fa84eef451a; sha256 модулей `models_v2/gl3v/otd/` 62f915a9b885.
 Генератор: `python3 -W ignore -m models_v2.gl3v.otd.build --write | --check | --check-known`; времени в тексте нет, `--check` пересобирает и сверяет побайтно (строка «Код: git» — по формату).
 Входы (sha256, первые 12 знаков): `docs/otchety/gl3v/FIX/FIX_h1.json` 1a1fba6a9d2f; `docs/otchety/gl3v/FIX/FIX_h22.json` 5b94b7d04946; `docs/otchety/gl3v/FIX/FIX_h5.json` 6228369592cb; `docs/otchety/gl3v/FIX/arhiv/FIX_h1_5f5e6188.json` 32a0211db116; `docs/otchety/gl3v/FIX/arhiv/FIX_h22_5f5e6188.json` adbc20119673; `docs/otchety/gl3v/FIX/arhiv/FIX_h5_5f5e6188.json` 3e02331d5c35; `docs/otchety/gl3v/STAT/SLOZHNOST_V2.csv` 5871d686f4ab; `docs/otchety/gl3v/T1/C10/decision.json` 4d9997779734; `docs/otchety/gl3v/T1/C10/dev_inputs.csv` 77e2c48749d2; `docs/otchety/gl3v/T1/S3/S3_DEV.md` b11b070d1327; `docs/otchety/gl3v/T1/S3/decision.json` f8ad10a8f303; `docs/otchety/gl3v/T1/S4/S4_DEV.md` 2759f11a2cbe; `docs/otchety/gl3v/T1/S4/SPEC_MIN.md` f168cc430c4d; `docs/otchety/gl3v/T1/S4/decision.json` 7ef750a0213b; `docs/otchety/gl3v/T1/S5/decision.json` 301e27cb7e76; `docs/otchety/gl3v/T1/S7/decision.json` 4495f768c467
 
