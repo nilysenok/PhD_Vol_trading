@@ -1,0 +1,12 @@
+{
+ "card_sha": "be5930e46a194ef63b31da0a8a69d895a6170179dcc64f57e04a1a9bd8fd8a86",
+ "code_sha": "1ccb7da386e89584dabeec06936ffb1a5f09cca5463b4e6db68649b6906d73a1",
+ "inputs_sha": "d7762c7becd4784faebd131f6b2d3f45351a299f3ddbb2ff9d67b2911987d979",
+ "registry": {
+  "mine_before": 0,
+  "n_program": 40181,
+  "reg": 14,
+  "res": 14
+ },
+ "status": "разработка, dev; full — только ворота"
+}

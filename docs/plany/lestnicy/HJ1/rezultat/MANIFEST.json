@@ -1,0 +1,72 @@
+{
+ "card_sha": "5159d720eea21f19db29be3f5aceb82f2bb4f823f1020a6b9d2ac166089eaef3",
+ "code_sha": "289ade9d1a2cba572c7a197efbfd8b7c05f720dd9360977b65fd6d835ae88443",
+ "inputs_sha": "a9d3f8461291e6822d65d07e0b738e087d95851b321df490e6065e007c440833",
+ "reg_before": {
+  "all": 6258,
+  "reg": 0,
+  "res": 0,
+  "n_program": 40169
+ },
+ "reg_after": {
+  "all": 6282,
+  "reg": 12,
+  "res": 12,
+  "n_program": 40181
+ },
+ "controls": [
+  "метрика: М17 готового ряда K1E1 (dev) нашей функцией 0.28474154, записано 0.28474154, |Δ| = 0.0e+00 (допуск 1e-06)",
+  "метрика: М17 готового ряда K1E1 (full) нашей функцией 0.37627026, записано 0.37627026, |Δ| = 0.0e+00 (допуск 1e-06)",
+  "ряд K1E1 dev: строк 21454 (сохранённый 21454), общих 21454, только у сохранённого 0, макс. отн. расхождение f 0.0e+00 (допуск 1e-09), rv и tp равны: True",
+  "ряд K1E1 full: строк 39475 (сохранённый 39492), общих 39475, только у сохранённого 17 (цель 2026-01-05 позже 2025), макс. отн. расхождение f 0.0e+00 (допуск 1e-09), rv и tp равны: True",
+  "ряд E2 dev: строк 21454 (сохранённый 21454), общих 21454, только у сохранённого 0, макс. отн. расхождение f 0.0e+00 (допуск 1e-09), rv и tp равны: True",
+  "ряд G80 dev: строк 21454 (сохранённый 21454), общих 21454, только у сохранённого 0, макс. отн. расхождение f 0.0e+00 (допуск 1e-09), rv и tp равны: True",
+  "ряд G94 dev: строк 21454 (сохранённый 21454), общих 21454, только у сохранённого 0, макс. отн. расхождение f 0.0e+00 (допуск 1e-09), rv и tp равны: True",
+  "ступень DJ dev: М17 0.3139554880, записано в UPR11 (UPR11.HJ1.DJ) 0.3139554880, |Δ| = 0.0e+00",
+  "ступень DW dev: М17 0.2866694961, записано в UPR11 (UPR11.HJ1.DW) 0.2866694961, |Δ| = 0.0e+00"
+ ],
+ "thresholds": {
+  "lim_pct": 1.0,
+  "min_tickers": 14,
+  "min_years": 4,
+  "crisis": [
+   "2020-02-01",
+   "2020-04-30"
+  ],
+  "crisis_name": "2020-02…04"
+ },
+ "gate": 0.4656,
+ "decision": {
+  "B2": "K1E1",
+  "B1": "DJ",
+  "B3": "Dw1"
+ },
+ "series_files": [
+  "LEST.HJ1.DJ.dev.parquet",
+  "LEST.HJ1.DJ.full.parquet",
+  "LEST.HJ1.DM.dev.parquet",
+  "LEST.HJ1.DM.full.parquet",
+  "LEST.HJ1.DW.dev.parquet",
+  "LEST.HJ1.DW.full.parquet",
+  "LEST.HJ1.Dm1.dev.parquet",
+  "LEST.HJ1.Dm1.full.parquet",
+  "LEST.HJ1.Dw1.dev.parquet",
+  "LEST.HJ1.Dw1.full.parquet",
+  "LEST.HJ1.E2.dev.parquet",
+  "LEST.HJ1.E2.full.parquet",
+  "LEST.HJ1.G80.dev.parquet",
+  "LEST.HJ1.G80.full.parquet",
+  "LEST.HJ1.G94.dev.parquet",
+  "LEST.HJ1.G94.full.parquet",
+  "LEST.HJ1.K1E1.dev.parquet",
+  "LEST.HJ1.K1E1.full.parquet",
+  "LEST.HJ1.MJ.dev.parquet",
+  "LEST.HJ1.MJ.full.parquet",
+  "LEST.HJ1.WJ.dev.parquet",
+  "LEST.HJ1.WJ.full.parquet",
+  "LEST.HJ1.WM.dev.parquet",
+  "LEST.HJ1.WM.full.parquet",
+  "LEST.HJ1.Wm1.dev.parquet",
+  "LEST.HJ1.Wm1.full.parquet"
+ ]
+}
