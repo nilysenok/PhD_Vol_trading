@@ -5,6 +5,7 @@ import re
 
 from . import cell
 from .s_text import OWNER, TO_CH4
+from ..tab3.simple import manifest_has
 from .simple import vers_label
 from .slide import H1_OFF, Slide, chan, final_row, hyb, vshort
 from .src import FINAL, Src, cm, fig, q2, q3, q4, tab
@@ -47,7 +48,7 @@ def _gjr_vs_harj(S: Slide, src: Src) -> list[str]:
     for h in HS:
         # R14: GJR против HAR-J без гибрида рядом — простая (рекомендованная) версия, как в таблице 3.1; на рисунке 3.6 рядом с гибридом HAR-J — точная
         d = src.row(tab("3.1"), строка=f"H={h}", столбец="GJR − HAR-J, абсолютная")["итоговый"]
-        j = float(src.row(tab("3.5"), строка=SIMPLE if h in SIMPLE_H else "HAR-J", столбец=f"H = {h}")["итоговый"].replace(",", "."))  # (144) а: на h22 простой строки нет — точная и рекомендованная там один ряд
+        j = float(src.row(tab("3.5"), строка=SIMPLE if manifest_has(h) else "HAR-J", столбец=f"H = {h}")["итоговый"].replace(",", "."))  # (144) а: на h22 простой строки нет — точная и рекомендованная там один ряд
         g = j + float(d.replace(",", "."))
         v = f"{(g - j) / j * 100:+.0f}".replace(".", ",")
         S.cells.append((f"GJR-GARCH к HAR-J, % (тест 2019, h{h})", v, f"расчёт: (GJR − HAR-J) / HAR-J, {vers_label(h)}, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv`"))
