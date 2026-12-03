@@ -18,13 +18,18 @@ def _f(x, nd=4) -> str:
     return "—" if x is None or x != x else f"{x:.{nd}f}".replace(".", ",")
 
 
+def has_simple(res: dict, h: int) -> bool:
+    """(142), решение (а): простая версия HAR-J есть, только если её ряд отличается от точной (в манифесте нет роли simple на h = 22 — там строки нет, прочерк)."""
+    return res[h]["hjx"]["meta"]["series_id"] != res[h]["meta"]["HAR-J"]["series_id"]
+
+
 def _split_harj(res: dict, cell_of, exact_of) -> list:
-    """Строки по моделям; (142): рядом с гибридом основная строка HAR-J — точная версия, рекомендованная — следующей строкой «HAR-J (простая)»."""
+    """Строки по моделям; (142): рядом с гибридом основная строка HAR-J — точная версия, рекомендованная — следующей строкой «HAR-J (простая)» (на h без простой версии — прочерк)."""
     out = []
     for m in spec.MODELS:
         if m == "HAR-J":
             out.append(["HAR-J"] + [exact_of(h) for h in spec.HS])
-            out.append([spec.HJR] + [cell_of(m, h) for h in spec.HS])
+            out.append([spec.HJR] + [cell_of(m, h) if has_simple(res, h) else "—" for h in spec.HS])
         else:
             out.append([m] + [cell_of(m, h) for h in spec.HS])
     return out
@@ -42,6 +47,8 @@ def harj_problems(text: str, res: dict) -> list:
         want = "| HAR-J | " + " | ".join(f(h) for h in spec.HS) + " |"
         if len(rows) != 2 or rows[0] != want or not rows[1].startswith(f"| {spec.HJR} |"):
             bad.append(f"{n}: основная строка HAR-J не точная версия или нет строки «{spec.HJR}»")
+        elif any((c.strip() == "—") != (not has_simple(res, h)) for h, c in zip(spec.HS, rows[1].strip().strip("|").split("|")[1:])):
+            bad.append(f"{n}: в строке «{spec.HJR}» число там, где простой версии нет, или прочерк там, где она есть (на h22 — прочерк)")
     return bad
 
 
@@ -82,13 +89,14 @@ def v_blocks(res: dict) -> list:
         tbl = [[m] + [(_f(res[h]["rows"][m][key], nd) if m in res[h]["rows"] else "ждёт") for h in spec.HS] for m in spec.MODELS]
         tbl.insert(0, ["HAR-J"] + [_f(res[h]["hjx"]["row"][key], nd) for h in spec.HS])  # (142): рядом с гибридом основная строка HAR-J — точная; рекомендованная — отдельной строкой
         tbl[1][0] = spec.HJR
+        tbl[1] = [tbl[1][0]] + [c if has_simple(res, h) else "—" for h, c in zip(spec.HS, tbl[1][1:])]
         o += _md(["модель"] + [f"h={h}" for h in spec.HS], tbl)
     o += ["**В7** — М17 по годам (общие ключи), модели в столбцах:", ""]
     for h in spec.HS:
         cols = []
         for m in (m for m in spec.MODELS if m in res[h]["by_year"]):
             if m == "HAR-J":  # (142): рядом с гибридом основная колонка HAR-J — точная версия; рекомендованная — отдельной колонкой
-                cols += [("HAR-J", res[h]["hjx"]["by_year"]), (spec.HJR, res[h]["by_year"][m])]
+                cols += [("HAR-J", res[h]["hjx"]["by_year"])] + ([(spec.HJR, res[h]["by_year"][m])] if has_simple(res, h) else [])
             else:
                 cols.append((m, res[h]["by_year"][m]))
         o += [f"h = {h}", ""] + _md(["год"] + [c[0] for c in cols], [[y] + [_f(c[1].get(y)) for c in cols] for y in spec.YEARS])

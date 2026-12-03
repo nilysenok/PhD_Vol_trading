@@ -65,7 +65,8 @@ def matrix63(res: dict, rows63: list) -> list:
                     hx = res[h]["hjx"]
                     cx += [hx["meta"]["label"][:42], _cell(hx["row"][key])]
                 out.append(f"| HAR-J | " + " | ".join(cx) + " |")
-                out.append(f"| {spec.HJR} | " + " | ".join(cells) + " |")
+                cs = [c for h in spec.HS for c in (cells[2 * spec.HS.index(h):2 * spec.HS.index(h) + 2] if blocks.has_simple(res, h) else ["—", "—"])]  # на h без простой версии — прочерк (№ 225 а)
+                out.append(f"| {spec.HJR} | " + " | ".join(cs) + " |")
                 continue
             out.append(f"| {m} | " + " | ".join(cells) + " |")
         out.append("")

@@ -96,7 +96,93 @@ def test_written_tables_and_figures_carry_exact_harj():
     assert (spec.HJS, "H = 1") in r36 and (spec.HJS, "H = 5") in r36 and (spec.HJS, "H = 22") not in r36
     text7 = (spec.DOCS / "PRES" / "SLAJD_7.md").read_text(encoding="utf-8")
     assert spec.HJS in text7  # слайд 7: строка простой рядом с основной (h1, h5)
-    assert "HAR-J" in (spec.DOCS / "PRES" / "SLAJD_25.md").read_text(encoding="utf-8")
+
+
+def _f4(x) -> str:
+    return f"{float(x):.4f}".replace(".", ",")
+
+
+def _cells(text: str, prefix: str) -> list:
+    got = [ln for ln in text.splitlines() if ln.startswith(prefix)]
+    assert len(got) == 1, prefix
+    return [c.strip() for c in got[0].strip().strip("|").split("|")]
+
+
+def _slide(n: int) -> str:
+    return (spec.DOCS / "PRES" / f"SLAJD_{n}.md").read_text(encoding="utf-8")
+
+
+def _problems7(text: str, snap, res, inp) -> list:
+    """Основная строка HAR-J слайда 7 — точная: график (число роли exact на тесте 2019), таблица 3.6 (итог на общих ключах), статус (id и число манифеста)."""
+    bad = []
+    g = _cells(text, "| HAR-J (точная) |")
+    for h, col in zip(spec.HS, (2, 4, 6)):
+        want = _f4(inp.t2019("HAR-J", h, ("exact", "both"))["qlike_m17"])
+        if g[col] != want:
+            bad.append(f"график h{h}: {g[col]} ≠ {want}")
+    for h in spec.HS:
+        t = _cells(text, f"| HAR-J (точная) h{h} |")
+        if t[3] != _f4(res[h]["hjx"]["row"]["qlike_m17"]):
+            bad.append(f"таблица 3.6 h{h}: {t[3]}")
+        ex = S.exact(snap, "HAR-J", h)
+        s = _cells(text, f"| HAR-J h{h} |")
+        lab = f"`{ex['series_id']}, {ex['kl'].replace('KL', 'КЛ')}`"
+        if (s[1], s[2], s[3], s[4]) != (_f4(ex["m17_full_cal"]), lab, _f4(ex["m17_full_cal"]), lab):
+            bad.append(f"статус h{h}: {s[1:5]}")
+    return bad
+
+
+def _problems25(text: str, res) -> list:
+    """Слайд 25, QLIKE: «HAR-J (точная)» несёт итог точной версии, «(простая)» — рекомендованной (h1, h5), на h22 простой нет."""
+    main, simple = _cells(text, "| QLIKE | HAR-J (точная) |"), _cells(text, "| QLIKE | HAR-J (простая) |")
+    bad = [f"h{h}: {main[c]}" for h, c in zip(spec.HS, (3, 5, 7)) if main[c] != _f4(res[h]["hjx"]["row"]["qlike_m17"])]
+    bad += [f"простая h{h}: {simple[c]}" for h, c in zip((1, 5), (3, 5)) if simple[c] != _f4(res[h]["rows"]["HAR-J"]["qlike_m17"])]
+    return bad + ([] if simple[7] == "—" else ["простая на h22"])
+
+
+def test_slides_7_and_25_main_harj_row_is_exact_and_differs_from_simple(inp, res):
+    snap = S.read()
+    for h in (1, 5):  # проверка различает версии: числа точной и простой разные
+        assert res[h]["hjx"]["row"]["qlike_m17"] != res[h]["rows"]["HAR-J"]["qlike_m17"]
+        assert S.exact(snap, "HAR-J", h)["m17_full_cal"] != inp.t2019("HAR-J", h, ("rec", "both"))["qlike_m17"]
+    assert _problems7(_slide(7), snap, res, inp) == []
+    assert _problems25(_slide(25), res) == []
+
+
+def _swap(text: str, prefix: str, pairs: list) -> str:
+    """Мутант: в строках с префиксом числа точной заменены числами простой."""
+    out = []
+    for ln in text.splitlines():
+        if ln.startswith(prefix):
+            for a, b in pairs:
+                ln = ln.replace(a, b)
+        out.append(ln)
+    return "\n".join(out)
+
+
+def test_mutation_slide7_main_row_is_simple_is_caught(inp, res):
+    snap = S.read()
+    text = _slide(7)
+    ex = {h: S.exact(snap, "HAR-J", h) for h in spec.HS}
+    rec = {h: inp.t2019("HAR-J", h, ("rec", "both")) for h in (1, 5)}
+    g = [(_f4(inp.t2019("HAR-J", h, ("exact", "both"))["qlike_m17"]), _f4(rec[h]["qlike_m17"])) for h in (1, 5)]
+    t = [(_f4(res[h]["hjx"]["row"]["qlike_m17"]), _f4(res[h]["rows"]["HAR-J"]["qlike_m17"])) for h in (1, 5)]
+    muts = {
+        "график": _swap(text, "| HAR-J (точная) |", g),
+        "таблица 3.6": _swap(text, "| HAR-J (точная) h", t),
+        "статус": _swap(text, "| HAR-J h", [(f"`{ex[h]['series_id']}, КЛ1`", f"`{'UPR11.HJ1.R9' if h == 1 else 'UPR11.HJ5.S1'}, КЛ0`") for h in (1, 5)]
+                        + [(_f4(ex[h]["m17_full_cal"]), _f4(rec[h]["qlike_m17"])) for h in (1, 5)]),
+    }
+    for name, m in muts.items():
+        assert m != text, name  # мутант действительно меняет текст
+        assert _problems7(m, snap, res, inp), name
+
+
+def test_mutation_slide25_main_row_is_simple_is_caught(res):
+    text = _slide(25)
+    pairs = [(_f4(res[h]["hjx"]["row"]["qlike_m17"]), _f4(res[h]["rows"]["HAR-J"]["qlike_m17"])) for h in (1, 5)]
+    mut = _swap(text, "| QLIKE | HAR-J (точная) |", pairs)
+    assert mut != text and _problems25(mut, res)
 
 
 @pytest.fixture(scope="module")

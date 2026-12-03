@@ -107,6 +107,46 @@ def test_mutation_svod_status_by_exact_is_caught(monkeypatch):
     assert got == ["да", "нет"]
 
 
+def _fake_versions(model, h, vers, ni, goal):
+    """Синтетика на входе боевой `build`: у HAR-J h1 точная проходит цель, рекомендованная нет; на h5 наоборот; остальные — обе проходят."""
+    if model == "HAR-J" and h == 1:
+        best, rec = goal - 0.05, goal + 0.05
+    elif model == "HAR-J" and h == 5:
+        best, rec = goal + 0.05, goal - 0.05
+    else:
+        best, rec = goal - 0.01, goal - 0.01
+    return best, None, rec, f"{model}{h}", "пары нет"
+
+
+def _build_with_fake(monkeypatch, mutant: bool):
+    monkeypatch.setattr(CC, "_versions", _fake_versions)  # откат — монкипатчем, без утечки между тестами
+    if not mutant:
+        return CC.build(csrc.ROOT)
+    src = inspect.getsource(CC.build)
+    old = '"", rec <= tg, c, o.release'
+    assert old in src  # мутант применим: иначе боевой код изменился и тест слеп
+    ns = dict(vars(CC))  # копия глобалов с уже подменённой `_versions`; модуль CC не меняется
+    exec(src.replace(old, '"", b <= tg, c, o.release'), ns)
+    return ns["build"](csrc.ROOT)
+
+
+def _harj_ach(cells):
+    return {c.h: c.achieved for c in cells if c.model == "HAR-J"}
+
+
+def test_build_achieved_by_recommended_on_synthetic_cells(monkeypatch):
+    """Боевая `cov.cells.build` (не готовый `achieved`): h1 точная проходит, рекомендованная нет → «нет»; h5 наоборот → «да»."""
+    got = _harj_ach(_build_with_fake(monkeypatch, False))
+    assert got[1] is False and got[5] is True
+
+
+def test_mutation_build_achieved_by_exact_is_caught(monkeypatch):
+    """Мутант (г3): `achieved` по точной (`b <= tg`) — на синтетике h1 «да», h5 «нет»; тест выше на нём упал бы."""
+    got = _harj_ach(_build_with_fake(monkeypatch, True))
+    assert got[1] is True and got[5] is False
+    assert got != _harj_ach(_build_with_fake(monkeypatch, False))
+
+
 def test_real_cells_achieved_is_by_recommended():
     """Боевой `cov.cells.build` на данных: достигнута ⇔ рекомендованная ≤ цели (не точная)."""
     cells = CC.build(csrc.ROOT)

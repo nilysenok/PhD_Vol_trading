@@ -20,7 +20,8 @@ from .s_text import slide3, slide4, slide5, slide6
 from .src import GL, ROOT, BuildError, Src
 
 SLIDES = ((3, slide3), (4, slide4), (5, slide5), (6, slide6), (7, slide7), (13, slide13), (14, slide14), (16, slide16), (24, slide24), (25, slide25))
-NEED_SIMPLE = {7: 5, 25: 3}  # строк «HAR-J (простая)»: слайд 7 — график 1 + таблица М17 full h1, h5 (2) + таблица статуса цели h1, h5 (2); слайд 25 — по метрике (3)
+NEED_SIMPLE = {7: 5, 25: 3}  # носители «HAR-J (простая)»: слайд 7 — график 1 + таблица М17 full h1, h5 (2) + таблица статуса цели h1, h5 (2); слайд 25 — по метрике (3)
+WIDE_ROWS = {7: 1, 25: 3}  # из них строк сразу по трём горизонтам (график; метрики слайда 25); остальные — с горизонтом в подписи: h1, h5 дважды на слайде 7
 SNAP_NAME = "PRES_SNAPSHOT.json"
 INDEX = "PRES_INDEX.md"
 
@@ -33,8 +34,24 @@ def need_simple(num: int, text: str) -> list[str]:
     """(142): на слайдах 7 и 25 рядом с гибридом есть строки «HAR-J (простая)» на h1 и h5 (в таблице слайда 7 и графике — строкой, в слайде 25 — по метрике), на h22 их нет."""
     if num not in NEED_SIMPLE:
         return []
-    rows = [ln for ln in text.splitlines() if ln.startswith("|") and f"| {SIMPLE}" in ln]
-    return [] if len(rows) >= NEED_SIMPLE[num] else [f"(142): строк «{SIMPLE}» {len(rows)}, нужно не меньше {NEED_SIMPLE[num]}"]
+    bad, labelled, wide = [], [], []
+    for ln in text.splitlines():
+        if not ln.startswith("|") or SIMPLE not in ln:
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if cells[0].startswith(f"{SIMPLE} h"):  # строка таблицы с горизонтом в подписи
+            labelled.append(cells[0][len(SIMPLE) + 2:])
+        elif SIMPLE in cells[:2]:  # график (слайд 7) и таблица метрик (слайд 25): три пары «было / итог» после подписи
+            wide.append(cells[cells.index(SIMPLE) + 1:][:6])
+    want_lab = ["1", "1", "5", "5"] if num == 7 else []
+    if sorted(labelled) != want_lab:
+        bad.append(f"(142): строки «{SIMPLE} h…» — {sorted(labelled)}, нужно {want_lab} (h1 и h5, h22 нет)")
+    if len(wide) != WIDE_ROWS[num]:
+        bad.append(f"(142): строк «{SIMPLE}» по трём горизонтам {len(wide)}, нужно {WIDE_ROWS[num]}")
+    for w in wide:
+        if len(w) < 6 or w[1] == "—" or w[3] == "—" or w[4] != "—" or w[5] != "—":
+            bad.append(f"(142): строка «{SIMPLE}» — число на h1 и h5, прочерк на h22; получено {w}")
+    return bad
 
 
 def render_all(src: Src) -> dict[str, str]:

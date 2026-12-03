@@ -36,7 +36,7 @@ def _panel_2019(S: Slide, src: Src) -> None:
             rows.append(line)
     head = ["модель"] + [f"{a} h{h}" for h in HS for a in ("было", "итог")]
     S.table("График: семь моделей, QLIKE, тест 2019 (М17, 17 бумаг; не вне выборки отбора, (58))", head, rows,
-            "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`")
+            "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`; строка «HAR-J (простая)» — не на рисунке (на нём одна HAR-J, точная): `TAB/TAB_ITOG_3.5.csv`, столбец «итоговый», h1 и h5")
     st = "; ".join(f"{hyb(src, h)}: {src.row(fig('3.6'), ряд='Гибрид', x=str(h))['статус']}" for h in HS)
     S.notes.append(f"Гибрид на тесте 2019 (ряд T2019, строка таблицы 3.5; каналы FIX {rel(src)} на этом тесте не пересчитывались): {st}.")
 
