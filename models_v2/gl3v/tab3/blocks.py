@@ -1,6 +1,8 @@
 """Блоки В (В1–В12) и Е (Е1–Е10) из сохранённых рядов: markdown. Удаления (Е6–Е8) — только диагностика; основной результат на полной выборке."""
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 from ..common import m17
@@ -35,9 +37,16 @@ def _split_harj(res: dict, cell_of, exact_of) -> list:
     return out
 
 
+def _manifest_has_simple(h: int) -> bool:
+    """Независимо от `has_simple`: в манифесте `FIX_h<h>.json` у HAR-J есть версия с ролью simple (на h22 её нет — только точная)."""
+    d = json.loads((spec.DOCS / f"FIX/FIX_h{h}.json").read_text(encoding="utf-8"))
+    return any(v.get("model") == "HAR-J" and v.get("role") == "simple" for v in d["versions"])
+
+
 def harj_problems(text: str, res: dict) -> list:
     """(142): в таблицах В4–В6 основная строка HAR-J — точная версия (числа `hjx`), следующая строка — рекомендованная."""
     bad = []
+    has = {h: _manifest_has_simple(h) for h in spec.HS}
     lines = text.split("\n")
     want_of = {"В2": lambda h: f"{_f(res[h]['hjx']['row']['qlike_m17'])} ({_f(res[h]['hjx']['own_m17'])})", "В3": lambda h: _f(res[h]["hjx"]["row"]["qlike_d1"]),
                "В4": lambda h: _f(res[h]["hjx"]["row"]["qlike_m17"], 4), "В5": lambda h: _f(res[h]["hjx"]["row"]["rmse_e4"], 3), "В6": lambda h: _f(res[h]["hjx"]["row"]["mae_e4"], 3)}
@@ -47,7 +56,7 @@ def harj_problems(text: str, res: dict) -> list:
         want = "| HAR-J | " + " | ".join(f(h) for h in spec.HS) + " |"
         if len(rows) != 2 or rows[0] != want or not rows[1].startswith(f"| {spec.HJR} |"):
             bad.append(f"{n}: основная строка HAR-J не точная версия или нет строки «{spec.HJR}»")
-        elif any((c.strip() == "—") != (not has_simple(res, h)) for h, c in zip(spec.HS, rows[1].strip().strip("|").split("|")[1:])):
+        elif any((c.strip() == "—") != (not has[h]) for h, c in zip(spec.HS, rows[1].strip().strip("|").split("|")[1:])):
             bad.append(f"{n}: в строке «{spec.HJR}» число там, где простой версии нет, или прочерк там, где она есть (на h22 — прочерк)")
     return bad
 
