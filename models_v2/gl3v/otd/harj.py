@@ -69,14 +69,19 @@ def _nums(v: dict) -> tuple:
     return dev, v["m17_full_cal"]
 
 
+def decisions(src: Src) -> tuple:
+    """Единственный источник состава `dec` для `_fp`: (S5, S7, C10, число бумаг, UPR8 лениво, S4, UPR11 лениво). Версии UPR8/UPR11 читаются только по требованию."""
+    return (src.json(S5_DEC), src.json(S7_DEC), src.json(C10_DEC), int(src.csv(C10_INP)[0]["n_tickers"]),
+            lambda: upr8_steps(src), src.json(S4_DEC), lambda: upr11_steps(src))
+
+
 def build(src: Src) -> Doc:
     with src.scope() as used:
         spec = src.text(SPEC)
         harrv = harrv_ids(spec)
-        v2, s5 = src.csv(V2), src.json(S5_DEC)
-        s7, c10, s4 = src.json(S7_DEC), src.json(C10_DEC), src.json(S4_DEC)
-        ntick = int(src.csv(C10_INP)[0]["n_tickers"])
-        upr = lambda: upr8_steps(src)  # noqa: E731  читается только для версий `UPR8.*`: закрытые выпуски до R12 входов UPR8 не получают
+        v2 = src.csv(V2)
+        dec = decisions(src)
+        s5, s7, c10, upr = dec[0], dec[1], dec[2], dec[4]
         rel = release(src)  # номер текущего выпуска — из манифеста, не литералом
         rows = []
         for h in HS:
@@ -98,7 +103,7 @@ def build(src: Src) -> Doc:
             phases += [(v, "после исправления: прежняя точная (выпуски R4–R8), вытеснена в R9", False, F_FIX) for v in prev]
             phases += [(ex_c[0], "точная (оба выпуска)" if same else f"точная (текущий FIX R{rel})", False, F_FIX)]
             for v, ph, old_f, f in phases:
-                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, (s5, s7, c10, ntick, upr, s4, lambda: upr11_steps(src))))
+                rows.append(_ver_row(v, h, ph, old_f, f, harrv, v2, dec))
         for h in (1, 5):
             rows += _abl(src, h)
     jumps = {s["id"]: bool(s["jump"]) for g in (s5, s7) for k, x in g.items() if k in ("h1", "h5") for s in x["steps"]}

@@ -58,11 +58,10 @@ def pareto(items: list) -> None:
 def build(src: Src, rel: int) -> Section:
     v1, v2 = src.csv(SLOZ), src.csv(SLOZ2)
     two = {(r["h"], r["model"], r["version"], r["kl"]): r for r in v2}
-    dec = (src.json(harj.S5_DEC), src.json(harj.S7_DEC), src.json(harj.C10_DEC), int(src.csv(harj.C10_INP)[0]["n_tickers"]))
+    dec = harj.decisions(src)
     harrv = harj.harrv_ids(src.text(harj.SPEC))
     items = []
-    upr = lambda: harj.upr8_steps(src)  # noqa: E731  R12: версии UPR8 читаются из решений клеток (`UPR8/decisions_<клетка>.json`) лениво
-    dec = dec + (upr, src.json(harj.S4_DEC))
+    upr = dec[4]  # R12: версии UPR8 читаются из решений клеток (`UPR8/decisions_<клетка>.json`) лениво
     NIN.clear()
     NIN.update({(str(h), v["series_id"]): v.get("n_inputs") for h in (1, 5, 22) for v in src.json(P + f"FIX/FIX_h{h}.json")["versions"] if v["model"] == "HAR-J" and v.get("n_inputs") is not None})
     for r in v1:
