@@ -8,6 +8,7 @@ import pytest
 
 from models_v2.gl3v.pres import build, s_oth, s_res, sostav
 from models_v2.gl3v.pres.src import SOSTAV, BuildError, Src
+from models_v2.gl3v.tab3.spec import HJS
 
 SEVEN = ("AFLT", "HYDR", "RTKM", "MTLR", "OGKB", "PHOR", "LSRG")
 ISSUERS = {"AFLT": "Аэрофлот", "HYDR": "РусГидро", "RTKM": "Ростелеком", "MTLR": "Мечел", "OGKB": "ОГК-2", "PHOR": "ФосАгро", "LSRG": "ЛСР"}
@@ -22,13 +23,43 @@ def _all():
     return build.render_all(Src())
 
 
-def test_slide25_both_qlike_rows_carry_keys_caveat():
-    rows = _s25(_all()["SLAJD_25.md"])
-    assert len(rows) == 2
+def _labels(rows: list) -> list:
+    return [r.split("|")[2].strip() for r in rows]
+
+
+def test_slide25_every_qlike_row_carries_keys_caveat():
+    """(142): строки QLIKE слайда 25 — точная HAR-J, простая (имя из spec.HJS; на h1, h5), гибрид; оговорка об общих ключах — в каждой."""
+    text = _all()["SLAJD_25.md"]
+    rows = _s25(text)
+    assert _labels(rows) == ["HAR-J (точная)", HJS, "Гибрид"]
     for r in rows:
         assert CAVEAT in r and "n = 39236" in r and "слайдов 3, 5, 13, 14, 16" in r
-    others = [ln for ln in _all()["SLAJD_25.md"].splitlines() if ln.startswith(("| RMSE", "| MAE"))]
+    simple = [c.strip() for c in rows[1].split("|")]
+    assert simple[4] != "—" and simple[6] != "—" and simple[7] == simple[8] == "—"  # итог h1, h5 есть; h22 — прочерки
+    others = [ln for ln in text.splitlines() if ln.startswith(("| RMSE", "| MAE"))]
     assert others and not any(CAVEAT in ln for ln in others)
+    assert sum(HJS in ln for ln in others) == 2  # простая есть и у RMSE, и у MAE
+
+
+def test_slide25_mutant_simple_row_lost_is_caught(monkeypatch):
+    monkeypatch.setattr(s_oth, "SIMPLE_H", ())
+    with pytest.raises(AssertionError):
+        test_slide25_every_qlike_row_carries_keys_caveat()
+
+
+def test_slide25_mutant_caveat_lost_in_simple_row_is_caught(monkeypatch):
+    real = s_oth._metric_rows
+
+    def mut(src, n):
+        rows, f, t = real(src, n)
+        for r in rows:
+            if r[1] == HJS and r[0] == "QLIKE":
+                r[-1] = r[-1].replace(s_oth.keys_note(n) + "; ", "")
+        return rows, f, t
+
+    monkeypatch.setattr(s_oth, "_metric_rows", mut)
+    with pytest.raises(AssertionError):
+        test_slide25_every_qlike_row_carries_keys_caveat()
 
 
 def test_slide25_mutant_caveat_removed_is_caught(monkeypatch):
