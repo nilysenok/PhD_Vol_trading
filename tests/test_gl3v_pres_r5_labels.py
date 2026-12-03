@@ -42,7 +42,16 @@ def test_slide25_every_qlike_row_carries_keys_caveat():
 
 
 def test_slide25_mutant_simple_row_lost_is_caught(monkeypatch):
+    """Простая потеряна на слайде 25 (прочерки на h1 и h5): сборка отказывает правилом (142) `need_simple` с причиной «число на h1 и h5» (L8: отказ раньше проверки теста)."""
     monkeypatch.setattr(s_oth, "SIMPLE_H", ())
+    with pytest.raises(BuildError, match=r"слайд 25: \(142\): строка «HAR-J \(простая\)» — число на h1 и h5, прочерк на h22"):
+        test_slide25_every_qlike_row_carries_keys_caveat()
+
+
+def test_slide25_mutant_simple_row_lost_is_caught_by_own_check_without_build_rule(monkeypatch):
+    """Прежний уровень: правило сборки снято — собственная проверка теста (итог h1, h5 не прочерк) всё равно ловит потерянную простую."""
+    monkeypatch.setattr(s_oth, "SIMPLE_H", ())
+    monkeypatch.setattr(build, "need_simple", lambda num, text: [])
     with pytest.raises(AssertionError):
         test_slide25_every_qlike_row_carries_keys_caveat()
 
