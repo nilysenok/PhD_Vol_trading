@@ -738,24 +738,146 @@
    "series_id": "UPR8.XG5.I5"
   },
   {
+   "explicit_loss_keys": [],
    "h": 5,
-   "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp": {
+    "colsample_bytree": 0.5278157918256439,
+    "learning_rate": 0.02769771973560242,
+    "min_child_samples": 43,
+    "num_leaves": 8,
+    "reg_alpha": 0.09362030568149007,
+    "reg_lambda": 0.0037493167768524703,
+    "subsample": 0.7582121057297435
+   },
+   "hp_by_year": {
+    "2017": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2018": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2019": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2020": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2021": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2022": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2023": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2024": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    },
+    "2025": {
+     "colsample_bytree": 0.5278157918256439,
+     "learning_rate": 0.02769771973560242,
+     "min_child_samples": 43,
+     "num_leaves": 8,
+     "reg_alpha": 0.09362030568149007,
+     "reg_lambda": 0.0037493167768524703,
+     "subsample": 0.7582121057297435
+    }
+   },
+   "hp_common": true,
+   "hp_kind": "state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда data/regen/gl3v/U/Us.L4.h5.s42.json (t3s2/spec.py:spec_of)",
+   "hp_src": "data/regen/gl3v/U/Us.L4.h5.s42.json",
+   "kind": null,
    "kl": "KL1",
+   "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h5.json",
+   "meta": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json",
+   "meta_more": [
+    "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.json",
+    "data/regen/gl3v/U/Us.L4.h5.s42.json"
+   ],
    "model": "LightGBM",
+   "n_features": 23,
    "n_inputs": 23.0,
+   "ntrees": null,
    "recommended": false,
+   "retr": 2,
+   "retr_src": "state.retr в метаданных ряда",
    "role": "exact",
-   "series_id": "T3S2.R2"
+   "series_id": "T3S2.R2",
+   "spec": {
+    "boost": "gbdt",
+    "esy": 2,
+    "feat": "pit_med",
+    "metric": "l2",
+    "split": "P"
+   },
+   "trees": {
+    "max": 332,
+    "mean": 251.77777777777777,
+    "min": 131
+   }
   },
   {
    "h": 5,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)",
    "kl": "KL1",
+   "lightgbm": "4.6.0",
+   "meta": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json",
    "model": "LightGBM",
    "n_inputs": 15.0,
    "recommended": true,
+   "retr": 2,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
    "series_id": "UPR8.LG5.GF175"
   },
@@ -879,14 +1001,19 @@
   "moex_volatility/src/data/intraday_features.py": "1b8d79b4aa5c2dd6581ef292d6193d0ffd72ff95b1ceafd9bf3044104a3e868f"
  },
  "pins_soft": {
+  "data/regen/gl3v/T3/T3S2.R2.full.h5.s42.json": "0b072784e5b9283916a5f66069413d05d850f1ddff107025c32d31e35694752a",
+  "data/regen/gl3v/T3/T3S2.R2.h5.s42.json": "9a021322a6492d3e363b7efffa81be5ac8b2e78acfcc708110a3c2a515f3ba45",
   "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json": "6dd101d0b4dff9790db8551178896632c986aa1ec52cad05109cf28b2610b1c0",
   "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json": "731db264cfce4adea421ace0716f414c0c962d2be7532d8afa2b8768aa7cc16c",
+  "data/regen/gl3v/U/Us.L4.h5.s42.json": "fbf3c3a0b91d899df5ae22b4e14e1e00b8f8ea62adf86e433acec6b21d1a9c63",
+  "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json": "21526b8bb6e84729d4b93c6c932db69b30b4e33852e0a9438d7f1b33119017df",
   "docs/otchety/gl3v/FIX/FIX_h1.json": "1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c",
   "docs/otchety/gl3v/FIX/FIX_h22.json": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
-  "docs/otchety/gl3v/FIX/FIX_h5.json": "6228369592cb7fb03dd98e45a86fe222a3237b1e705313472009d085fa61cdd0",
+  "docs/otchety/gl3v/FIX/FIX_h5.json": "ce66ec7291b674cf5f5f642c5200748e50d1ffd529ebfb88eee5020cbac4f5b5",
   "docs/otchety/gl3v/STAT/SLOZHNOST.csv": "b168359c28cf24f6fc29202264dd263dd257dbc91c0b18fb05f7abbf358ca0a0",
   "moex_volatility/models/lightgbm/params_h1.json": "301bb70a3cebdb38630cd3a0f8bdd69e7802ba98e77a70bdfb2105781dad2ee8",
-  "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336"
+  "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336",
+  "moex_volatility/models/lightgbm/params_h5.json": "7247b4f0e3791802ddf9916bc7042656ebb41c5885a6b785670b5ea0b5ab72cf"
  },
  "slozhnost": [
   {

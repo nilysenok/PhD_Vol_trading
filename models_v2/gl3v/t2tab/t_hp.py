@@ -42,6 +42,8 @@ def _lgb_actual(r: dict, key: str) -> str:
     if key == "n_estimators":
         return _trees(r)
     v = by.get("2022", {}).get(key)
+    if r.get("hp_common"):  # state.hp = common: один набор на все годы, медианы выборов шагов нет
+        return _fmt(v) + " (одно значение на все годы 2017–2026: HP шага 2022 US.L4, state.hp = common)" if v is not None else "нет в метаданных"
     dev = [by[y][key] for y in ("2018", "2019", "2020", "2021") if y in by and key in by[y]]
     rng = f"; по годам 2018–2021: {_fmt(min(dev))}…{_fmt(max(dev))}" if dev else ""
     return (_fmt(v) + center_label(v, dev, key) + rng) if v is not None else "нет в метаданных"
@@ -97,12 +99,14 @@ def _extra(r: dict, o: dict, facts: dict) -> list:
             "recommended": "да" if r["recommended"] else "нет", "search_range": "", "actual_source": r.get("meta") or "нет",
             "docx_number": "2.6"}
     obj, met = (t_loss.xgb if r["model"] == "XGBoost" else t_loss.lgb)(r, facts)
+    retr = int(r.get("retr", 1))
+    step = "один год (переобучение раз в год)" if retr == 1 else f"один год; переобучение каждые {retr} г. ({r['retr_src']})"
     items = [("число признаков", "", _fmt(r["n_inputs"]) if r["n_inputs"] is not None else "нет"),
              ("калибровка (КЛ)", "нет", r["kl"] or "нет"),
              ("целевая функция", o["Целевая функция"][r["model"]], obj),
              ("метрика отбора", o["Метрика отбора"][r["model"]], met),
              ("окна обучения и переобучение", "не указано",
-              SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — один год (переобучение раз в год)"),
+              SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — " + step),
              ("происхождение значений параметров", "", r.get("hp_kind") or "нет"),
              ("версия пакета", "",r.get("xgboost") or r.get("lightgbm") or "нет")]
     return [{**base, "parameter": p, "original_range": a, "actual": b} for p, a, b in items]

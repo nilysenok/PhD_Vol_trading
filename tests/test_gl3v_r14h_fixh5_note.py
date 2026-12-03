@@ -103,6 +103,64 @@ def test_overridden_fields_differ_from_manifest_params_or_set_by_make_params():
         assert k not in rec and mp.get(k) == base[k], k
 
 
+def _oracle_sets(hp):
+    """(перекрыты, не перекрыты) по коду: итоговые параметры `eng._params` R2 против базы `hp.params`, по трём зёрнам."""
+    from models_v2.gl3v.t3 import eng
+    from models_v2.gl3v.t3s2 import spec as S
+    st = dict(S.START, hp="common", retr=2)
+    sp, _, _ = S.spec_of(st)
+    base = hp["params"]
+    over, keys = set(), set(base)
+    for seed in SEEDS:
+        p = eng._params(sp, 5, seed, 2022)
+        keys |= set(p)
+        over |= {k for k in p if k not in base or p[k] != base[k]}
+    return over, keys - over
+
+
+def _note_sets(note, universe):
+    """Списки из текста пометки: поля между «перекрыта» и «не перекрыты» / после «не перекрыты» до «Итоговая»."""
+    assert note.count("не перекрыты") == 1 and "она перекрыта" in note
+    left, right = note.split("не перекрыты")
+    left = left.split("она перекрыта", 1)[1]
+    right = right.split("Итоговая", 1)[0]
+    tok = lambda s: set(re.findall(r"[a-z][a-z_]*", s)) & universe
+    return tok(left), tok(right)
+
+
+def _list_problems(note, hp):
+    over, same = _oracle_sets(hp)
+    got_o, got_s = _note_sets(note, over | same)
+    bad = []
+    if got_o != over:
+        bad.append(f"перекрыты: пометка {sorted(got_o)} ≠ оракул {sorted(over)}")
+    if got_s != same:
+        bad.append(f"не перекрыты: пометка {sorted(got_s)} ≠ оракул {sorted(same)}")
+    return bad
+
+
+def test_note_lists_equal_oracle_sets():
+    hp = _hp(_manifest())
+    over, same = _oracle_sets(hp)
+    assert {"learning_rate", "boosting_type", "subsample_freq", "n_jobs"} <= over
+    assert {"max_depth", "min_split_gain", "n_estimators", "verbosity"} <= same
+    assert _list_problems(hp["note"], hp) == []
+
+
+def test_mutant_max_depth_moved_to_overridden_is_caught():  # М5
+    hp = _hp(_manifest())
+    note = hp["note"].replace("не перекрыты max_depth, ", "не перекрыты ").replace("boosting_type = gbdt (", "max_depth, boosting_type = gbdt (", 1)
+    assert note != hp["note"]
+    assert any("перекрыты" in p for p in _list_problems(note, hp))
+
+
+def test_mutant_overridden_field_named_not_overridden_is_caught():
+    hp = _hp(_manifest())
+    note = hp["note"].replace("не перекрыты ", "не перекрыты learning_rate, ", 1).replace("learning_rate, num_leaves", "num_leaves", 1)
+    assert note != hp["note"]
+    assert any("перекрыты" in p for p in _list_problems(note, hp))
+
+
 def test_manifest_without_note_equals_freeze_commit():
     r = subprocess.run(["git", "show", f"{FREEZE}:{REL}"], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:

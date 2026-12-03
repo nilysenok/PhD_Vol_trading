@@ -92,11 +92,20 @@ def pins() -> tuple:
     return hard
 
 
+def hp_paths(snap: dict) -> list:
+    return sorted({x for r in snap["hp"] for x in (r.get("meta"), r.get("hp_src"), r.get("loss_json"), *r.get("meta_more", [])) if x} - set(HARD_ABS))
+
+
 def soft_paths(snap: dict) -> list:
-    ps = [src.rel(p) for p in src.FIX.values()] + [src.rel(src.SLOZHNOST)]
-    for r in snap["hp"]:
-        ps += [x for x in (r.get("meta"), r.get("hp_src"), r.get("loss_json")) if x]
-    return sorted(set(ps) - set(HARD_ABS))
+    return sorted(set([src.rel(p) for p in src.FIX.values()] + [src.rel(src.SLOZHNOST)] + hp_paths(snap)) - set(HARD_ABS))
+
+
+def hp_recount(snap: dict) -> list:
+    """Строки HP пересобираются из метаданных рядов (`collect.hp_rows`) и сверяются со снимком — если сами файлы метаданных не переизданы."""
+    if [p for p in hp_paths(snap) if src.sha(src.ROOT / p) != snap["pins_soft"].get(p)]:
+        return []
+    dump = lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True)
+    return [] if dump(collect.hp_rows(snap["fix"], snap["slozhnost"])) == dump(snap["hp"]) else ["строки гиперпараметров снимка не совпали с пересборкой из метаданных рядов (collect.py)"]
 
 
 def write(out: Path = src.OUT) -> None:
@@ -120,6 +129,7 @@ def check(out: Path = src.OUT, features_path=src.FEATURES) -> list:
         base = src.G / p if p in HARD else src.ROOT / p
         if src.sha(base) != s:
             bad.append(f"источник изменён после записи: {p}")
+    bad += hp_recount(snap)
     tabs = tables(snap, features_path)
     for n, rows in tabs.items():
         f = out / f"{n}.csv"

@@ -49,7 +49,7 @@ PIN = {
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
     "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "bfc289fb6de50420",
     "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "b6917550f5e10c26",
-    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "87c93d3a012463e8",
+    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "daafe0f1fedc659c",   # Л14: строки T3S2.R2 и GF175 (источник HP и переобучение R2)
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",
     "docs/tekst_chernoviki/2_1_5_okno.md": "36a6c265ce46188f",

@@ -12,6 +12,8 @@ R = src.ROOT / "data/regen/gl3v"
 YEARS_OK = tuple(str(y) for y in range(2017, 2026))  # годы ≥ 2026 из метаданных не берутся
 LGB_BASE = {"T3-FULL": "T3/T3-FULL.h{h}", "T3c5.U5": "T3/T3c5.U5.full.h{h}", "T3c5.F2f": "T3/T3c5.RG4f.full.h{h}",
             "T3c3.F3": "T3/T3c3.NOES.full.h{h}", "US.L4": "U/Us.L4.h{h}"}  # F2f = геом. среднее зёрен RG4f, F3 = NOES (T3/C5, T3/C3 карточки)
+STATE_SRC = {"T3S2.R2": ("T3/T3S2.R2.h{h}.s42.json", "T3/T3S2.R2.full.h{h}.s42.json")}  # ряды с `state` в метаданных: спецификация и HP — от US.L4 (t3s2/spec.py::spec_of)
+CFG_SRC = {"UPR8.LG5.GF175": "UPR8/UPR8.LG5.GF175_dev_s42.json"}  # метаданные без spec и HP: есть cfg.refit
 XGB_KEYS = ("max_depth", "learning_rate", "min_child_weight", "subsample", "colsample_bytree", "reg_alpha", "reg_lambda",
             "n_estimators", "early_stopping_rounds")
 LOSS_KEYS = ("objective", "eval_metric")  # заданы ли явно в параметрах XGBoost (иначе — умолчание reg:squarederror / rmse)
@@ -66,16 +68,51 @@ def xgb_hp(v: dict, h: int, slo: list) -> dict:
     return out
 
 
-def lgb_hp(v: dict, h: int) -> dict:
-    base = LGB_BASE.get(v["series_id"])
-    out = {"model": "LightGBM"}
+def _state_source(sid: str, h: int):
+    """Ряд с `state` (R2): метаданные dev и full, спецификация US.L4, HP «common» = HP шага 2022 для всех лет (`t3s2/spec.py::spec_of`)."""
+    pd_, pf = (R / t.format(h=h) for t in STATE_SRC[sid])
+    dev, full = json.loads(pd_.read_text()), json.loads(pf.read_text())
+    st = dev["state"]
+    if st != full["state"] or st["hp"] != "common" or any(st[k] is not None for k in ("feat", "trees", "mcs")):
+        raise SystemExit(f"{sid}: состояние {st} не разобрано collect.py (ожидали hp=common, feat/trees/mcs не заданы)")
+    pu = R / (LGB_BASE["US.L4"].format(h=h) + ".s42.json")
+    sp = json.loads(pu.read_text())["spec"]
+    sp["hp_by_year"] = {str(y): dict(sp["hp_by_year"]["2022"]) for y in range(2017, 2027)}
+    ex = {"meta": src.rel(pd_), "meta_more": [src.rel(pf), src.rel(pu)], "hp_src": src.rel(pu), "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
+          "hp_common": True, "note": f"state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда {src.rel(pu)} (t3s2/spec.py:spec_of)"}
+    return dev, sp, dev["steps"] + full["steps"], ex
+
+
+def _lgb_source(sid: str, h: int):
+    if sid in STATE_SRC:
+        return _state_source(sid, h)
+    base = LGB_BASE.get(sid)
     p = R / (base.format(h=h) + ".s42.json") if base else None
+    if p is None or not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    return d, d["spec"], d["steps"], {"meta": src.rel(p)}
+
+
+def _cfg_only(sid: str, h: int, out: dict) -> dict:
+    p = R / CFG_SRC[sid] if sid in CFG_SRC else None
     if p is None or not p.exists():
         return {**out, "hp_kind": "нет файла метаданных ряда", "hp": {}}
     d = json.loads(p.read_text())
-    sp = d["spec"]
+    return {**out, "hp": {}, "meta": src.rel(p), "lightgbm": d.get("lightgbm"), "retr": int(d["cfg"]["refit"]),
+            "retr_src": "cfg.refit в метаданных ряда",
+            "hp_kind": f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)"}
+
+
+def lgb_hp(v: dict, h: int) -> dict:
+    out = {"model": "LightGBM"}
+    s = _lgb_source(v["series_id"], h)
+    if s is None:
+        return _cfg_only(v["series_id"], h, out)
+    d, sp, steps, ex = s
     by = _by_year(sp)
-    note = "по годам шагов (метаданные ряда)"
+    note = ex.pop("note", "по годам шагов (метаданные ряда)")
+    out.update({k: x for k, x in ex.items() if k != "meta"})
     if not by and not sp.get("hp"):  # hp пусты ⇒ t3/core.py:43 берёт params_h{h}.json диссертации
         pj = src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json"
         by = {"2022": {k: v for k, v in json.loads(pj.read_text()).items() if k in HP_KEYS}}
@@ -84,8 +121,8 @@ def lgb_hp(v: dict, h: int) -> dict:
     lj = src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json"  # база параметров t3/core.py:load_params: есть ли в ней явные objective / metric
     out["loss_json"] = src.rel(lj)
     out["explicit_loss_keys"] = [k for k in (*LOSS_KEYS, "metric") if k in json.loads(lj.read_text())]
-    trees = [s["n_trees"] for s in d["steps"] if str(s["year"]) in YEARS_OK and s.get("n_trees") is not None]
-    out.update(meta=src.rel(p), hp_kind=note, hp_by_year=by, lightgbm=d.get("lightgbm"), kind=d.get("kind"), ntrees=sp.get("ntrees"),
+    trees = [s["n_trees"] for s in steps if str(s["year"]) in YEARS_OK and s.get("n_trees") is not None]
+    out.update(meta=ex["meta"], hp_kind=note, hp_by_year=by, lightgbm=d.get("lightgbm"), kind=d.get("kind"), ntrees=sp.get("ntrees"),
                spec={k: sp.get(k) for k in ("boost", "feat", "split", "esy", "metric")},
                n_features=d.get("n_features") or len(d.get("features") or []),
                trees={"mean": sum(trees) / len(trees), "min": min(trees), "max": max(trees)} if trees else {})

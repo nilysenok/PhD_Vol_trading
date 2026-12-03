@@ -9,4 +9,5 @@
 | G3 | `test_manifest_without_note_equals_freeze_commit` (git show 4098f1eb3) | passed | passed |
 | G4 | `test_generator_note_equals_manifest` | passed | passed |
 | G5 | мутанты: прежняя фраза, несуществующий файл, расхождение зёрен, число изменено вместе с пометкой | каждый ловится | passed (4 теста) |
+| G7 (Л14) | `test_note_lists_equal_oracle_sets`, мутанты М5 (`max_depth` в перекрытые) и обратный (`learning_rate` в неперекрытые) | списки пометки = оракул `eng._params` (R2, зёрна 42–44, год 2022); мутанты ловятся | passed (3 теста; файл 13 passed) |
 | G6 | свой файл + `tests/test_gl3v_fix*.py tests/test_gl3v_r14*.py` | 0 failed | см. отчёт |
