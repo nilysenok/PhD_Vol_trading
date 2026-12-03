@@ -6,11 +6,14 @@
 """
 from __future__ import annotations
 
+import functools
 import json
+from unittest import mock
 
+import numpy as np
 import pandas as pd
 
-from models_v2.gl3v.common import m17
+from models_v2.gl3v.common import data, m17
 from models_v2.gl3v.common.m17_table import WINDOWS
 from models_v2.gl3v.stat import core, series as sser
 
@@ -21,6 +24,8 @@ OUT = S.REZ / "V1"
 REEST_MAX = 2  # не реже раза в 2 года
 C22 = ("2022-02-01", "2022-04-30")  # окно добавлено дирижёром по слову «кризисам»; только full, справочно
 W = ("dev", "full")
+TP_END = pd.Timestamp(f"{S.LAST_YEAR}-12-31")  # окно full по дате цели (ряды лестницы); у R9 и точной — по дате прогноза (выпуск R14)
+FWD_CUT = pd.Timestamp("2026-01-05")  # дата цели пар h = 1 с датой прогноза 30.12.2025: читается в памяти только ради поправки 2026, ряды не пишутся
 FINAL_CX = {"params": 26, "est": {"dev": 5, "full": 9}}  # LESTNICA.md табл. 1.3, строка «верх»: 26 параметров, раз в год (5 / 9 переоценок)
 
 
@@ -83,18 +88,93 @@ def pair(cand: pd.DataFrame, ref: pd.DataFrame, w: str) -> dict:
             "crisis20": b2.E.window_loss(L, lo, hi), "crisis22": b2.E.window_loss(L, *C22) if w == "full" else None}
 
 
+@functools.lru_cache(maxsize=None)
+def kl_values() -> dict:
+    """Множитель КЛ1 точной версии пересчитывается каждый день по закрытым парам (`kal/pit.py:56–58`). {окно: {dates, distinct}}: торговых дат и разных значений множителя
+    по столбцу `c_s0` рядов KAL (даты ≤ 2025); у даты одно значение для всех бумаг (пул), иначе отказ."""
+    out = {}
+    for w, p in _paths(fix_version("exact")).items():
+        c = pd.read_parquet(p, columns=["date", "c_s0"], filters=[("date", "<=", TP_END)]).groupby("date")["c_s0"]
+        if (c.nunique() != 1).any():
+            raise SystemExit(f"{p.name}: у даты больше одного значения множителя КЛ1")
+        v = c.first()
+        out[w] = {"dates": len(v), "distinct": int(v.nunique())}
+    return out
+
+
 def meta(key: str) -> dict:
-    """Состав, параметры, переоценка, число оценок. Ступени — из `spec.Step` (оценок = параметров × число якорей, давших прогнозы окна: 3 / 5; прогревочный якорь 2016 не считается)."""
+    """Состав, параметры, переоценка, число оценок, КЛ. Ступени — из `spec.Step` (оценок = параметров × число якорей, давших прогнозы окна: 3 / 5; прогревочный якорь 2016 не считается);
+    у ступеней и R9 КЛ0 (K1 = σ̂²/2 внутри модели); у точной FINAL + КЛ1 множитель — отдельно, ежедневно (`kl_mult`: число разных значений)."""
     if key in {s.name for s in S.ALL}:
         s = S.by_name(key)
-        return {"id": s.id, "n": s.n, **s.flags, "params": s.params, "reest_years": 2, "reest": "раз в 2 года", "est_dev": s.estimates[0], "est_full": s.estimates[1]}
+        return {"id": s.id, "n": s.n, **s.flags, "params": s.params, "reest_years": 2, "reest": "раз в 2 года", "est_dev": s.estimates[0], "est_full": s.estimates[1], "kl": "KL0", "kl_mult": None}
     if key == "R9":
         c = fix_version("simple")["complexity"]["new"]
         return {"id": "UPR11.HJ1.R9", "n": 100, "d": True, "w": True, "m": True, "J": True, "params": c["params"], "reest_years": None, "reest": "один раз на старте (2017)",
-                "est_dev": c["estimates"], "est_full": c["estimates"]}
+                "est_dev": c["estimates"], "est_full": c["estimates"], "kl": fix_version("simple")["kl"], "kl_mult": None}
     p = FINAL_CX["params"]
-    return {"id": "T1-FULL-FINAL + КЛ1", "n": 101, "d": True, "w": True, "m": True, "J": True, "params": p, "reest_years": 1, "reest": "раз в год",
-            "est_dev": p * FINAL_CX["est"]["dev"], "est_full": p * FINAL_CX["est"]["full"]}
+    return {"id": "T1-FULL-FINAL + КЛ1", "n": 101, "d": True, "w": True, "m": True, "J": True, "params": p, "reest_years": 1, "reest": "коэффициенты — раз в год; множитель КЛ1 — ежедневно",
+            "est_dev": p * FINAL_CX["est"]["dev"], "est_full": p * FINAL_CX["est"]["full"], "kl": fix_version("exact")["kl"], "kl_mult": kl_values()}
+
+
+_PE: dict = {}
+
+
+def panel_ext() -> pd.DataFrame:
+    """Панель шкалы О до 2026-01-05 (последняя дата цели пар с датой прогноза ≤ 2025, h = 1), та же загрузка, что `calc.load_panel`; только в памяти — ради 17 пар «по дате прогноза» (поправка 2026)."""
+    if "p" not in _PE:
+        orig = pd.read_parquet
+
+        def rp(path, *a, **kw):
+            if str(path) == str(data.FEATURES_DISS):
+                kw["filters"] = [("date", "<=", FWD_CUT)]
+            return orig(path, *a, **kw)
+        with mock.patch.dict(data.CUT, {"full": FWD_CUT}), mock.patch.object(pd, "read_parquet", rp):
+            _PE["p"] = data.load("full", "diss", fill="median")
+    return _PE["p"]
+
+
+def by_forecast(name: str, stored: pd.DataFrame) -> pd.DataFrame:
+    """Ряд ступени по дате прогноза (все даты ≤ 2025, цель может быть в 2026) — расчётным кодом `calc.forecast` без изменений, в памяти. Часть с t⁺ ≤ 31.12.2025 обязана совпасть
+    с сохранённым рядом лестницы побитно, иначе отказ."""
+    fr = calc.forecast(panel_ext(), S.by_name(name), "full")
+    ext = calc.C3.frame(fr[fr["date"].dt.year <= S.LAST_YEAR].reset_index(drop=True))
+    k = ["date", "ticker"]
+    head = ext[pd.to_datetime(ext["tp"]) <= TP_END].sort_values(k).reset_index(drop=True)
+    old = stored.sort_values(k).reset_index(drop=True)
+    if not (head[k].equals(old[k]) and np.array_equal(head["f"].to_numpy(), old["f"].to_numpy()) and np.array_equal(head["rv"].to_numpy(), old["rv"].to_numpy())):
+        raise SystemExit(f"{name}: достройка по дате прогноза не совпала с сохранённым рядом на общих строках")
+    return ext
+
+
+def choose_by(m17_full: dict) -> str | None:
+    """Выбор В1-Ж348 по заданным М17 full ступеней {имя: число}."""
+    rows = [{"name": s.name, "n": s.n, **{c: meta(s.name)[c] for c in "dwmJ"}, "reest_years": meta(s.name)["reest_years"], "m17_full": m17_full[s.name]} for s in S.ALL]
+    return choose(rows, S.gate())
+
+
+def popravka_rows(fr: dict) -> dict:
+    """Поправка 2026: М17 full обоими способами. Ступени — по дате прогноза (достройка), по дате цели (сохранённые ряды); R9 и FINAL — по дате прогноза (ряды выпуска), по дате цели
+    (общие ключи с рядом K1E1 лестницы). {rows: {ключ: {fwd, tgt}}, n, date, tp_min, tp_max, choice_fwd, choice_tgt, gate_same}; число лишних пар у всех рядов одно (иначе отказ)."""
+    out, extra, keys = {}, set(), fr["K1E1"]["full"][["date", "ticker"]]
+    for s in S.ALL:
+        ext = by_forecast(s.name, fr[s.name]["full"])
+        add = ext[pd.to_datetime(ext["tp"]) > TP_END]
+        extra.add((len(add), add["date"].max(), add["tp"].min(), add["tp"].max()))
+        out[s.name] = {"fwd": m17_own(ext, "full")[0], "tgt": m17_own(fr[s.name]["full"], "full")[0]}
+    for key in ("R9", "FINAL"):
+        full = fr[key]["full"]
+        t = full.merge(keys, on=["date", "ticker"])
+        extra.add((len(full) - len(t), full["date"].max(), None, None))
+        out[key] = {"fwd": m17_own(full, "full")[0], "tgt": m17_own(t, "full")[0]}
+    n = {e[0] for e in extra}
+    if len(n) != 1:
+        raise SystemExit(f"число пар с датой цели в 2026 различается по рядам: {sorted(extra, key=str)}")
+    ref = next(e for e in extra if e[2] is not None)
+    gate = S.gate()
+    return {"rows": out, "n": ref[0], "date": ref[1], "tp_min": ref[2], "tp_max": ref[3],
+            "choice_fwd": choose_by({s.name: out[s.name]["fwd"] for s in S.ALL}), "choice_tgt": choose_by({s.name: out[s.name]["tgt"] for s in S.ALL}),
+            "gate_same": all((x["fwd"] <= gate) == (x["tgt"] <= gate) for x in out.values())}
 
 
 def ladder_rows(fr: dict) -> list:
