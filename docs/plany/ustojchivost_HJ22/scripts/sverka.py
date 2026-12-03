@@ -18,6 +18,7 @@ def dec():
     print("crisis_full=%s" % {k: round(v, 4) for k, v in f["crisis"].items()})
     s = [x for x in d["steps"] if x["id"] == "UPR8.HJ22.N1"] if "id" in d["steps"][0] else [d["steps"][1]]
     print("step_N1_crisis=%s" % {k: (None if v is None else round(v, 4)) for k, v in s[0]["vs_base"]["crisis"].items()})
+    print("step_N1_cfg_k=%s" % d["steps"][1]["cfg"]["k"])
     print("winner=%s cell=%s h=%d jt=%s k=%d" % (d["winner"], d["cell"], d["h"], d["base"]["jt"], d["base"]["k"]))
 
 
