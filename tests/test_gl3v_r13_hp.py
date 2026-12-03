@@ -44,11 +44,39 @@ def test_lgb_hp_from_dissertation_json_and_chain_spec(plans):
     assert _exact(plans[22], "T3")[0]["hp"]["hp_by_year"] is None  # chain_h22: hp_by_year пуст — не выдумывается
 
 
+def _r2_problems(hp):
+    """T3S2.R2: значения по годам в манифест не перенесены, но источник назван (файл существует и содержит spec.hp_by_year)."""
+    bad = []
+    if hp["hp_by_year"] is not None:
+        bad.append("hp_by_year не null")
+    if "нет источника" in hp["note"]:
+        bad.append("устаревшая фраза «нет источника»")
+    meta = "data/regen/gl3v/U/Us.L4.h5.s42.json"
+    if "Us.L4.h5.s{42,43,44}.json" not in hp["note"] or "spec.hp_by_year" not in hp["note"]:
+        bad.append("файл метаданных не назван")
+    if not (json.loads((S.ROOT / meta).read_text(encoding="utf-8")).get("spec") or {}).get("hp_by_year"):
+        bad.append("в файле нет spec.hp_by_year")
+    return bad
+
+
 def test_no_source_is_stated_not_invented(plans):
-    r2 = _exact(plans[5], "T3")[0]["hp"]
-    assert r2["hp_by_year"] is None and "нет источника" in r2["note"]  # T3S2.R2: в служебных файлах только params_sha
+    assert _r2_problems(_exact(plans[5], "T3")[0]["hp"]) == []  # T3S2.R2: источник назван — метаданные рядов
     v = {"series_id": "ЧУЖАЯ", "h": 5, "model": "XGBoost"}
     assert HP.block(v)["params"] is None and "нет источника" in HP.block(v)["note"]
+
+
+def test_mutant_generator_returns_no_source_for_r2_is_caught(monkeypatch):
+    orig = HP.block
+
+    def mutant(v):
+        b = dict(orig(v))
+        if v.get("series_id") == "T3S2.R2":
+            b["note"] = "нет источника: в служебных файлах только params_sha"
+        return b
+
+    monkeypatch.setattr(HP, "block", mutant)
+    hp = HP.block({"series_id": "T3S2.R2", "h": 5, "model": "LightGBM"})
+    assert any("устаревшая" in p for p in _r2_problems(hp))
 
 
 def test_missing_sidecar_gives_none_and_note(monkeypatch, tmp_path):
