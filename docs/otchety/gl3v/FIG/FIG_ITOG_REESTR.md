@@ -10,7 +10,7 @@
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.2.csv` `33665b7f44cd`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.2_HJX.csv` `09e3061a20b3`
 - `docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv` `5fe1d4c6be66`
-- `docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv` `9962a7af1540`
+- `docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv` `d387568459a9`
 
 | № | Подпись | Период | Модели | Агрегация | Версия гибрида | CSV | Рисунок | Старый скрипт |
 |---|---|---|---|---|---|---|---|---|

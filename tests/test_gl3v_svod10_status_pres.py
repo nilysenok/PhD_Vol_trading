@@ -39,10 +39,20 @@ def test_status_has_one_source_and_follows_rule_reached_iff_recommended_le_goal(
 def test_svod_table_status_column_is_the_coverage_status(cells):
     rows = {(r[0], int(r[1])): r for r in one_cell.rows(cells, src.ROOT)}
     rs = {(r["модель"], int(r["h"])): r["статус"] for r in cov_status.rows(cells, src.ROOT)}
-    assert {k: v[8] for k, v in rows.items()} == {k: rs[k] for k in rows} and len(rows) == 12
+    simple = {k: v for k, v in rows.items() if k[0] == "HAR-J (простая)"}
+    main = {k: v for k, v in rows.items() if k[0] != "HAR-J (простая)"}
+    assert sorted(simple) == [("HAR-J (простая)", 1), ("HAR-J (простая)", 5)] and len(main) == 12 and len(rows) == 14
+    # (142): статус цели HAR-J — в строке рекомендованной («простая»), основная строка (точная) отсылает к ней; прочие — статус покрытия
+    for (m, h), v in main.items():
+        if (m, h) in {("HAR-J", 1), ("HAR-J", 5)}:
+            assert v[7] == "—" and "статус цели — в строке «HAR-J (простая)»" in v[8], (m, h, v[7], v[8])
+            assert simple[("HAR-J (простая)", h)][8] == rs[(m, h)]
+        else:
+            assert v[8] == rs[(m, h)], (m, h)
     for c in cells:
-        assert rows[(c.model, c.h)][7] == ("да" if c.achieved else "нет")
-        assert (rows[(c.model, c.h)][7] == "нет") == ("цель не достигнута" in rows[(c.model, c.h)][8])  # одной ячейкой «завершён» и «не достигнута» не противоречат правилу
+        row = simple.get(("HAR-J (простая)", c.h)) if c.model == "HAR-J" and ("HAR-J (простая)", c.h) in simple else rows[(c.model, c.h)]
+        assert row[7] == ("да" if c.achieved else "нет")
+        assert (row[7] == "нет") == ("цель не достигнута" in row[8])  # одной ячейкой «завершён» и «не достигнута» не противоречат правилу
 
 
 def test_contradiction_detector_flags_not_reached_for_reached_cell_and_only_that(cells):

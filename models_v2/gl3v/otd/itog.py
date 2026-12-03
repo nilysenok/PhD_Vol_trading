@@ -10,7 +10,7 @@ import re
 
 from . import r11chk
 from .render import Section
-from .src import P, OtdError, Src, fmt, need, num
+from .src import DASH, P, OtdError, Src, fmt, need, num
 from .src import release as src_release
 from .t1 import HS, roles
 
@@ -50,15 +50,53 @@ def goal_rows(src: Src) -> list:
     return out
 
 
+HJ_REL = 14  # с этого выпуска рядом с гибридом основная строка HAR-J — точная версия ((142), Ж-332)
+HJ_NOTE = ("Рядом с гибридом основная строка HAR-J — точная версия (сильнейшая по М17 dev, (126)); простая (рекомендованная) идёт отдельной строкой «HAR-J (простая)», "
+           "статус цели HAR-J считается по рекомендованной версии и стоит в её строке ((142)); у точной строки статус «—». Где точная и рекомендованная совпадают, строка одна и несёт статус.")
+
+
+def harj_label(rec: dict) -> str:
+    """Подпись отдельной строки рекомендованной HAR-J: «простая» по роли манифеста, иначе «рекомендованная»."""
+    return "HAR-J (простая)" if rec["role"] == "simple" else "HAR-J (рекомендованная)"
+
+
+def harj_rows(src: Src) -> dict:
+    """h -> (точная, рекомендованная) версии HAR-J манифеста FIX."""
+    out = {}
+    for h in HS:
+        r = roles(src.json(P + f"FIX/FIX_h{h}.json"), "HAR-J", h)
+        if r["exact"] is None or r["rec"] is None:
+            raise OtdError(f"HAR-J h={h}: в манифесте FIX нет точной или рекомендованной версии")
+        out[h] = (r["exact"], r["rec"])
+    return out
+
+
+def goal_table(src: Src, rel: int) -> list:
+    """Строки таблицы итога: до R14 — 12 строк; с R14 у HAR-J при разных точной и рекомендованной — две строки: точная («—» вместо статуса) и «HAR-J (простая)» со статусом."""
+    rows = goal_rows(src)
+    out = []
+    hj = harj_rows(src) if rel >= HJ_REL else {}
+    for m, h, sid, cur, g in rows:
+        st = [fmt(cur), fmt(g, 3), f"{(cur / g - 1) * 100:+.1f}".replace(".", ","), "да" if cur <= g else "нет"]
+        if m == "HAR-J" and h in hj and hj[h][0]["series_id"] != sid:
+            ex = hj[h][0]
+            out.append([m, str(h), ex["series_id"], fmt(float(ex["m17_full_cal"])), fmt(g, 3), DASH, DASH])
+            out.append([harj_label(hj[h][1]), str(h), sid] + st)
+        else:
+            out.append([m, str(h), sid] + st)
+    return out
+
+
 def goals(src: Src, rel: int) -> Section:
     rows = goal_rows(src)
     if len(rows) != N_GOALS:
         raise OtdError(f"целей {len(rows)}, нужно {N_GOALS}")
     n = sum(1 for r in rows if r[3] <= r[4])
-    out = [[m, str(h), sid, fmt(cur), fmt(g, 3), f"{(cur / g - 1) * 100:+.1f}".replace(".", ","), "да" if cur <= g else "нет"] for m, h, sid, cur, g in rows]
+    out = goal_table(src, rel)
     note = (f"Текущая М17 — М17 full 2017–2025 рекомендованной версии выпуска FIX R{rel} с калибровкой (гибрид — канал блока `hybrid` манифеста: исследовательский, выбран после просмотра (114), первая цифра — потолок). "
             "Отклонение = (текущая / цель − 1) × 100 %: плюс — хуже цели, минус — лучше. Достигнута — текущая не выше цели по записи манифеста без округления; это точечная оценка, запас и значимость — разделы (г), (в2). "
-            "Цель — `SVOD/TSELI.csv` (Ж-312). Одно определение «текущей» на весь отчёт; числа таблиц диссертации (`TAB_ITOG_*`, слайды) считаются иначе и называются в них по имени файла.")
+            "Цель — `SVOD/TSELI.csv` (Ж-312). Одно определение «текущей» на весь отчёт; числа таблиц диссертации (`TAB_ITOG_*`, слайды) считаются иначе и называются в них по имени файла."
+            + (" " + HJ_NOTE if rel >= HJ_REL else ""))
     return Section(f"Итог: целей достигнуто {n} из {len(rows)}", COLS_G, out, note=note, key=2, tag="Итог")
 
 
@@ -141,7 +179,8 @@ def check_text(text: str) -> list:
     n, tot = (int(x) for x in TITLE_RE.match(lines[heads[0]]).groups())
     end = heads[1] if len(heads) > 1 else len(lines)
     tab = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines[heads[0]:end] if ln.startswith("|") and not ln.startswith("|---")][1:]
-    bad = []
+    bad = harj_text_check(tab)
+    tab = [r for r in tab if r[-1] != DASH]  # строка точной HAR-J (R14, (142)) статуса не несёт
     if len(tab) != tot or tot != N_GOALS:
         bad.append(f"в таблице итога {len(tab)} строк, в заголовке {tot}, нужно {N_GOALS}")
     if sum(1 for r in tab if r[-1] == "да") != n:
@@ -153,6 +192,42 @@ def check_text(text: str) -> list:
         elif (cur < g and r[-1] != "да") or (cur > g and r[-1] != "нет"):
             bad.append(f"{r[0]} h={r[1]}: текущая {r[3]} и цель {r[4]} не согласованы с «{r[-1]}»")
     return bad + release_check(text) + r11chk.check(text)
+
+
+def harj_text_check(tab: list) -> list:
+    """Строка HAR-J без статуса («—») — точная версия ((142)): за ней обязана идти отдельная строка «HAR-J (…)» того же h с иной версией и со статусом."""
+    bad = []
+    for i, r in enumerate(tab):
+        if r[-1] != DASH:
+            continue
+        nxt = tab[i + 1] if i + 1 < len(tab) else None
+        if r[0] != "HAR-J" or nxt is None or not nxt[0].startswith("HAR-J (") or nxt[1] != r[1] or nxt[-1] not in ("да", "нет"):
+            bad.append(f"{r[0]} h={r[1]}: строка без статуса не точная HAR-J или нет отдельной строки рекомендованной со статусом")
+        elif nxt[2] == r[2]:
+            bad.append(f"HAR-J h={r[1]}: точная и рекомендованная строки названы одной версией {r[2]}")
+    return bad
+
+
+def harj_check(src: Src, text: str, rel: int) -> list:
+    """Источник против текста (R14, (142)): основная строка HAR-J итога — точная версия манифеста; рекомендованная — отдельной строкой, если отличается; иначе одна строка со статусом."""
+    if rel < HJ_REL:
+        return []
+    lines = text.split("\n")
+    heads = [i for i, ln in enumerate(lines) if ln.startswith("## ")]
+    end = heads[1] if len(heads) > 1 else len(lines)
+    tab = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines[heads[0]:end] if ln.startswith("|") and not ln.startswith("|---")][1:]
+    bad = []
+    for h, (ex, rc) in harj_rows(src).items():
+        main = [r for r in tab if r[0] == "HAR-J" and r[1] == str(h)]
+        if len(main) != 1 or main[0][2] != ex["series_id"]:
+            bad.append(f"HAR-J h={h}: основная строка не точная версия {ex['series_id']}")
+        other = [r for r in tab if r[0].startswith("HAR-J (") and r[1] == str(h)]
+        if ex["series_id"] != rc["series_id"]:
+            if len(other) != 1 or other[0][2] != rc["series_id"] or other[0][0] != harj_label(rc):
+                bad.append(f"HAR-J h={h}: нет отдельной строки рекомендованной версии {rc['series_id']}")
+        elif other:
+            bad.append(f"HAR-J h={h}: лишняя строка при совпадении точной и рекомендованной")
+    return bad
 
 
 REL_HEAD = re.compile(r"^# Отчёт владельцу — выпуск FIX R(\d+)", re.M)

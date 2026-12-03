@@ -6,15 +6,16 @@
   "docs/otchety/gl3v/STAT/FINAL_ZH1.csv": "30931f15e0dfba42dba23ea671d80b2da1956dc9645b7fe3f6bc3501dfeb1904",
   "docs/otchety/gl3v/STAT/FINAL_ZH5.csv": "63d56dca4128d49f4cb08848810aa4653c4663f50b30687e4d1ed6e10fa7b3a7",
   "docs/otchety/gl3v/STAT/R11_ZNACH.csv": "39efa494f627a6021c44ea19d59370b273cf440188b4b9a9a1237a5e5f5b28b8",
+  "docs/otchety/gl3v/TAB/T2019/T2019.csv": "54cc31bbd956410a15af2553733572e16418df24a410d4b52402caabc0b969cb",
   "docs/otchety/gl3v/TAB/TAB3_SNAPSHOT.json": "750af3ac19cf0a8a52cc81cf9b1cd3afd7615c5a78515d7bd3de1e1bb6449853",
   "docs/otchety/gl3v/TAB/TAB_ITOG_3.1.csv": "23e7752148823fc50bd1c2cbdc77ea5708b88f53f6df02df49c2b1ecb3ae48ff",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv": "5fe1d4c6be6695bc36f6a3551eaf0de36f0607fe0eb2e11bb1f140cb460e0018",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.md": "19b174a1b070324f897e4eda3a096c0275f574789a7a7d9e892e90774b0e7799",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv": "9962a7af154093b5794969c6d467d8d8c913afa741ec3c22a6fbd8724e582c07",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6_CELL.csv": "afa665531d23bc01294ee50caa03b77ce13b4f978599777be61252030d46c686",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.csv": "0b369edb59e6ec7cbcc92bef395200e7e74fba7babecc6837fda8d67c42e4a51",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.5.md": "ecc949d8d79f0cba8aac5a60503172559bce6ee81a07f455010a9074ce592318",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6.csv": "5d1f2328841226f1101c395411950043d1eb539494ccae303468a8fb898b7205",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.6_CELL.csv": "e63237c9b132f7236a9a1e34e8576a0fc8e95ba655f988fd33e9edcfc98c5d3c",
   "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.csv": "c46048e578848f2201709a3074791e359c275caa308bf435f4425cefe3314644",
   "docs/otchety/gl3v/TAB/TAB_ITOG_3.7.md": "a5722d891fd731ff419f496cce2f6f4a12002716d90518631f74a5079392824d",
-  "docs/otchety/gl3v/TAB/TAB_ITOG_3.8.csv": "682c06438c6abc4c4cac6633ba12c0f91bb7a9e0aa6ed313d52af216a7b574a0",
+  "docs/otchety/gl3v/TAB/TAB_ITOG_3.8.csv": "4382ff796277682568d815425a3742cff8a0b7ab8d3ef8b3fc21201b4163a644",
   "docs/zadaniya/2026-11-28_gl3_zavershenie_blok.md": "568a8e4f18bd97f955000b9dd12958bcdc6fe36468778038dce03b3d61d8ccf0",
   "models_v2/gl3v/common/data.py": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46",
   "moex_volatility/scripts/create_presentation_v8.py": "0f59b8066e9d400430787d85c6e0fd24fb5dae0f5da62bb6ca0fe06098e2cfcf"
@@ -25,11 +26,11 @@
   "SLAJD_14.md": "ec7bbe807e4bcbba6ebfba353b668b57d42fbb8d4950d197cee66f54547e07ef",
   "SLAJD_16.md": "dcc51cc9d6af6d53503c7b5236679616501105855dda7f1ad47e44ced18dccf3",
   "SLAJD_24.md": "44ca06ae387db958acd8ed463655ae2a6b0a96be8fc01db26bacd5b4c0635437",
-  "SLAJD_25.md": "09d34b210b2efbf404a3bedaf9aaac6320286b47cba8d645e63906e9a3e6909a",
+  "SLAJD_25.md": "de8495ad62ae52984a9d953e20bfdcb8ae3bf6df22efcd419b76d5b61067d7df",
   "SLAJD_3.md": "fe48f8e521f5f608f8f70239e2e94a397d02cc93d5273b3b2c810e7834cece5f",
   "SLAJD_4.md": "5c8a26aebc58bd100732ae719e139e39b5f70e0921d7332d558a3b058c2fb4d0",
   "SLAJD_5.md": "09b6db25c09e15866641d1ff8b2fdf74e3e0e4de0e1b9c8ad6661faf84cd7937",
   "SLAJD_6.md": "4e9d2ecdaf23cebd51656c8081ff7b3167d6783584563511df944ca2b9d1ab6d",
-  "SLAJD_7.md": "6205d406d36cb0c79ef35a806f517be74b0d3417df6f904fe1445d6f5aefdc86"
+  "SLAJD_7.md": "044cd011c24390ba55073bc4d0d2ccf7a07ad4e22c044e79a5e24dee800a4b32"
  }
 }

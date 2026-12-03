@@ -6,7 +6,7 @@ from .readers import Inputs, num
 from .tabs import mk
 
 FULL = "М17 full, даты прогноза 2017–2025, общие ключи семи рядов"
-HLAB = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная", spec.HJX: spec.HJX}
+HLAB = {"HAR-J": "HAR-J", "XGBoost": "XGBoost", "LightGBM": "LightGBM", "Гибрид": "Гибридная", spec.HJX: spec.HJX, spec.HJS: spec.HJS}
 
 
 def _exact(snap: dict, model: str, h: int):
@@ -69,6 +69,14 @@ def t36(inp: Inputs, res, snap) -> list:
             if m == "Гибрид":  # R8: канал — принятая ступень, статус по числу блока `hybrid`; слова ступени — справочно
                 state += f"; {meta['label']}"
             expl = state + (f"; исходное {inp.o('3.7', lab, col)} не воспроизводится (воспроизведение {float(rep):.3f}), причина не установлена" if (m, h) == ("LightGBM", 5) else "")
+            if m == "HAR-J" and r["hjx"]["meta"]["series_id"] != meta["series_id"]:  # (142) Ж-332: рядом с гибридом основная строка HAR-J — точная; рекомендованная — отдельной строкой со статусом цели
+                hx = r["hjx"]
+                out.append(mk("3.6", m, col, inp.o("3.7", lab, col), rep, ex["m17_full_cal"] if ex else None, hx["row"]["qlike_m17"], st, f"{src}; FIX_h{h} (снимок)",
+                              f"{FULL}; исправленный — точная версия на своих ключах (FIX)", len(r["keys"]),
+                              f"основная строка HAR-J — версия {hx['meta']['label']} ((142)); статус цели HAR-J — по рекомендованной версии, в строке «HAR-J (простая)»"))
+                out.append(mk("3.6", "HAR-J (простая)", col, None, None, None, fin, "посчитано", f"FIX_h{h} (снимок)", FULL, len(r["keys"]),
+                              f"{state}; простая (рекомендованная) версия {meta['label']}; исходного числа диссертации у неё нет (число диссертации — у строки «HAR-J»)"))
+                continue
             out.append(mk("3.6", m, col, inp.o("3.7", lab, col), rep, ex["m17_full_cal"] if ex else None, fin, st, f"{src}; FIX_h{h} (снимок)",
                           f"{FULL}; исправленный — точная версия на своих ключах (FIX)", len(r["keys"]), expl))
     for m in ("GJR-GARCH", "LSTM", "GRU"):
@@ -114,14 +122,15 @@ def t38(inp: Inputs, res, snap) -> list:
     out = []
     mets = (("QLIKE", "qlike_m17", "QLIKE (М17)", 4), ("RMSE (×10⁴)", "rmse_e4", "rmse_e4", 3), ("MAE (×10⁴)", "mae_e4", "mae_e4", 3))
     for lab, key, _, _ in mets:
-        for m, a1m in (("HAR-J", "HAR-J"), (spec.HJX, None), ("Гибрид", "Гибрид")):
+        for m, a1m in (("HAR-J", "HAR-J"), (spec.HJS, None), ("Гибрид", "Гибрид")):
             for h in spec.HS:
                 row, col = f"{lab} {HLAB[m]}", f"h = {h} день"
-                if m == spec.HJX:  # R14 (Ж-332): сильнейшая (точная) HAR-J рядом с гибридом; исходного числа и воспроизведения у этой версии нет
-                    hx = res[h]["hjx"]
-                    out.append(mk("3.8", row, col, None, None, None, hx["row"][key], "посчитано", f"FIX_h{h} (снимок); MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
-                                  len(res[h]["keys"]), f"HAR-J: {hx['meta']['label']} — сильнейшая версия рядом с гибридом (R14); строка «{lab} HAR-J» — простая (рекомендованная) версия; "
-                                  "одна версия модели на все три метрики"))
+                differs = res[h]["hjx"]["meta"]["series_id"] != res[h]["meta"]["HAR-J"]["series_id"]
+                if m == spec.HJS:  # (142) Ж-332: рекомендованная (простая) HAR-J — отдельной строкой, если отличается от точной; исходного числа и воспроизведения у неё нет
+                    if differs:
+                        out.append(mk("3.8", row, col, None, None, None, res[h]["rows"]["HAR-J"][key], "посчитано", f"FIX_h{h} (снимок); MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
+                                      len(res[h]["keys"]), f"простая (рекомендованная) версия {res[h]['meta']['HAR-J']['label']}; основная строка «{lab} HAR-J» — точная версия рядом с гибридом ((142)); "
+                                      "одна версия модели на все три метрики"))
                     continue
                 rep, st, src = inp.r("3.9", row, f"h={h}")
                 a1 = next((x for x in inp.rmse_a1 if int(x["h"]) == h and x["model"] == a1m), None)
@@ -129,9 +138,12 @@ def t38(inp: Inputs, res, snap) -> list:
                     rep, src, st = a1["rmse_e4" if key == "rmse_e4" else "mae_e4"], "audit/A1_rmse_mae_recompute.csv", "пересчёт A1 (пул строк, 39 488 ключей)"
                 fin = res[h]["rows"][m][key] if m in res[h]["rows"] else None
                 note = f"гибрид: {res[h]['meta'][m]['label']}; печать — прежний гибрид V1" if m == "Гибрид" else ""
+                if m == "HAR-J":  # (142): рядом с гибридом основная строка — точная версия; печать и воспроизведение — числа диссертации
+                    fin = res[h]["hjx"]["row"][key]
+                    note = f"HAR-J: {res[h]['hjx']['meta']['label']} — версия рядом с гибридом ((142))" + (f"; рекомендованная — строка «{lab} HAR-J (простая)»" if differs else "")
                 out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
-                              len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики; исправленный столбец не заполняется: версия одна (рекомендованная)"
-                              + (" — простая; сильнейшая (точная) — строка «(точная)» рядом с гибридом" if m == "HAR-J" else "")))
+                              len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики"
+                              + ("; исправленный столбец не заполняется: версия одна" if m != "HAR-J" else "; исправленный столбец не заполняется")))
     return out
 
 

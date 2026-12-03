@@ -5,6 +5,8 @@ import re
 
 from . import cell
 from .s_text import OWNER, TO_CH4
+from ..tab3.simple import manifest_has
+from .simple import vers_label
 from .slide import H1_OFF, Slide, chan, final_row, hyb, vshort
 from .src import FINAL, Src, cm, fig, q2, q3, q4, tab
 
@@ -12,6 +14,8 @@ rel = cell.release  # номер выпуска FIX («R<n>») — из сним
 
 MODELS = ("HAR-J", "XGBoost", "LightGBM", "Гибрид", "GJR-GARCH", "LSTM", "GRU")
 HS = (1, 5, 22)
+SIMPLE = "HAR-J (простая)"  # одно имя строки простой (рекомендованной) версии во всех материалах (Ж-332, (142))
+SIMPLE_H = (1, 5)
 
 
 def _quote(S: Slide, key: str) -> str:
@@ -27,9 +31,14 @@ def _panel_2019(S: Slide, src: Src) -> None:
             r = src.row(fig("3.6"), ряд=m, x=str(h))
             line += [q3(r["первоначальная"]), q4(r["итоговая"]) if r["итоговая"] else "нет ряда"]
         rows.append(line)
+        if m == "HAR-J":  # (142): простая версия рядом с гибридом — отдельной строкой графика (тест 2019, таблица 3.5), h22 — нет
+            line = [SIMPLE]
+            for h in HS:
+                line += ["—", q4(src.row(tab("3.5"), строка=SIMPLE, столбец=f"H = {h}")["итоговый"]) if h in SIMPLE_H else "—"]
+            rows.append(line)
     head = ["модель"] + [f"{a} h{h}" for h in HS for a in ("было", "итог")]
     S.table("График: семь моделей, QLIKE, тест 2019 (М17, 17 бумаг; не вне выборки отбора, (58))", head, rows,
-            "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`")
+            "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`; строка «HAR-J (простая)» — не на рисунке (на нём одна HAR-J, точная): `TAB/TAB_ITOG_3.5.csv`, столбец «итоговый», h1 и h5")
     st = "; ".join(f"{hyb(src, h)}: {src.row(fig('3.6'), ряд='Гибрид', x=str(h))['статус']}" for h in HS)
     S.notes.append(f"Гибрид на тесте 2019 (ряд T2019, строка таблицы 3.5; каналы FIX {rel(src)} на этом тесте не пересчитывались): {st}.")
 
@@ -39,10 +48,10 @@ def _gjr_vs_harj(S: Slide, src: Src) -> list[str]:
     for h in HS:
         # R14: GJR против HAR-J без гибрида рядом — простая (рекомендованная) версия, как в таблице 3.1; на рисунке 3.6 рядом с гибридом HAR-J — точная
         d = src.row(tab("3.1"), строка=f"H={h}", столбец="GJR − HAR-J, абсолютная")["итоговый"]
-        j = float(src.row(tab("3.5"), строка="HAR-J (простая)", столбец=f"H = {h}")["итоговый"].replace(",", "."))
+        j = float(src.row(tab("3.5"), строка=SIMPLE if manifest_has(h) else "HAR-J", столбец=f"H = {h}")["итоговый"].replace(",", "."))  # (144) а: на h22 простой строки нет — точная и рекомендованная там один ряд
         g = j + float(d.replace(",", "."))
         v = f"{(g - j) / j * 100:+.0f}".replace(".", ",")
-        S.cells.append((f"GJR-GARCH к HAR-J, % (тест 2019, h{h})", v, "расчёт: (GJR − HAR-J) / HAR-J, простая версия HAR-J, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv`"))
+        S.cells.append((f"GJR-GARCH к HAR-J, % (тест 2019, h{h})", v, f"расчёт: (GJR − HAR-J) / HAR-J, {vers_label(h)}, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv`"))
         out.append(v)
     return out
 
@@ -54,12 +63,17 @@ def expl(r: dict) -> str:
 
 def _panel_roll(S: Slide, src: Src) -> str:
     rows, n = [], ""
-    for m in ("HAR-J", "Гибрид"):
+    for m in ("HAR-J", SIMPLE, "Гибрид"):
         for h in HS:
+            if m == SIMPLE:  # (142): простая (рекомендованная) HAR-J — отдельной строкой, только h1 и h5; на h22 её нет
+                if h in SIMPLE_H:
+                    r = src.row(tab("3.6"), строка=SIMPLE, столбец=f"H = {h}")
+                    rows.append([f"{SIMPLE} h{h}", "—", "—", q4(r["итоговый"]), r["n"], expl(r)])
+                continue
             r = src.row(tab("3.6"), строка=m, столбец=f"H = {h}")
             n = r["n"]
             lab = hyb(src, h) if m == "Гибрид" else f"HAR-J (точная) h{h}"
-            fin = r["итоговый"] if m == "Гибрид" else src.row(tab("3.8"), строка="QLIKE HAR-J (точная)", столбец=f"h = {h} день")["итоговый"]  # R14: рядом с гибридом — сильнейшая HAR-J (М17 full на общих ключах)
+            fin = r["итоговый"]  # (142): основная строка HAR-J таблицы 3.6 рядом с гибридом — точная версия (М17 full на общих ключах)
             e = f"{chan(src, h)} — {expl(r).replace('; ', ', ')}" if m == "Гибрид" else expl(r) + ", итог — точная (сильнейшая) версия, не рекомендованная (простая)"
             rows.append([lab, cm(r["оригинал"]), q4(r["воспроизведённый"]), q4(fin), r["n"], e])  # гибрид: одной ячейкой с каналом, «;» делит подписи в `claims.mention_segments`
     S.table("Таблица: HAR-J и гибрид, скользящая валидация (М17 full)", ["модель, h", "было", "воспроизведено", "итог", "n ключей", "пояснение источника"], rows,

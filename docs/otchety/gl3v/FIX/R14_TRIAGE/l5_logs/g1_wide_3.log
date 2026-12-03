@@ -1,0 +1,58 @@
+........................................................................ [ 24%]
+............................................................s....s...... [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /Users/nilysenok/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /Users/nilysenok/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /Users/nilysenok/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../Library/Python/3.9/lib/python/site-packages/matplotlib/_mathtext.py:45
+  /Users/nilysenok/Library/Python/3.9/lib/python/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4/c1_fit.py:72: RuntimeWarning: divide by zero encountered in matmul
+    h = X @ g
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4/c1_fit.py:72: RuntimeWarning: overflow encountered in matmul
+    h = X @ g
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4/c1_fit.py:72: RuntimeWarning: invalid value encountered in matmul
+    h = X @ g
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4c3/h1.py:41: RuntimeWarning: divide by zero encountered in matmul
+    lnA, mean_a = F.apply_s(Xt @ g, Xr @ g)
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4c3/h1.py:41: RuntimeWarning: overflow encountered in matmul
+    lnA, mean_a = F.apply_s(Xt @ g, Xr @ g)
+
+tests/test_gl3v_r14b_check.py: 15 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v/models_v2/gl3v/t4c3/h1.py:41: RuntimeWarning: invalid value encountered in matmul
+    lnA, mean_a = F.apply_s(Xt @ g, Xr @ g)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+297 passed, 2 skipped, 104 warnings in 374.96s (0:06:14)

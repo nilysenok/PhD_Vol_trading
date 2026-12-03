@@ -15,9 +15,9 @@ PIN = {
     "docs/otchety/gl3v/OTCHET_R13.md": "7e6453a40435e447",   # R14 (Л2а): пересборка после m = 9 «с сигналом» и правки генератора
     "docs/otchety/gl3v/UPR11/VERIFY_S1.md": "53b30b73c88033ae",
     "docs/otchety/gl3v/UPR11/VERIFY_UPR11.md": "4c50a01a61ebd186",
-    "docs/otchety/gl3v/FIX/FIX_h1.json": "0327990234f6cb05",
-    "docs/otchety/gl3v/FIX/FIX_h5.json": "33459227785f14fb",
-    "docs/otchety/gl3v/FIX/FIX_h22.json": "60f82d2eb01fc241",
+    "docs/otchety/gl3v/FIX/FIX_h1.json": "1a1fba6a9d2fd342",   # R14: после заморозки 9010324d
+    "docs/otchety/gl3v/FIX/FIX_h5.json": "6228369592cb7fb0",
+    "docs/otchety/gl3v/FIX/FIX_h22.json": "5b94b7d04946e740",
     "docs/otchety/gl3v/T1/S4/SPEC_MIN.md": "f168cc430c4d0cad",
     "docs/otchety/gl3v/T1/S7/S7_CARD.md": "fdddea1d86a1d0fe",
     "docs/otchety/gl3v/T1/S7/decision.json": "4495f768c467cebe",
@@ -44,11 +44,11 @@ PIN = {
     "docs/otchety/gl3v/T4/K1/VERIFY_K1S.md": "9633f617325faeb0",
     "docs/otchety/gl3v/VERIFY_K1.md": "66c8e284357a2667",
     "docs/zadaniya/2026-12-01_gl3_paket18_blok.md": "fe22a8a3187047b9",
-    "docs/resheniya/tolkovaniya.md": "10b87ac572171097",
+    "docs/resheniya/tolkovaniya.md": "ded37a569accd633",   # R14: до толкования (142)
     "docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv": "4d9119245eb0b29e",   # R14 (Л2а): реестр дополнен вердиктами после пина начала работы
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
-    "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "44fc2b2d6c00be89",
-    "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "4567ef4f3eb77a48",
+    "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "bfc289fb6de50420",
+    "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "b6917550f5e10c26",
     "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "87c93d3a012463e8",
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",

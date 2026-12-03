@@ -169,7 +169,7 @@ def cmd_write(root: Path = ROOT) -> int:
         src = Src(root)
         rel = itog.release(src)
         t = text(src, render.head_sha(Path(root)))
-        bad = itog.check_text(t)
+        bad = itog.check_text(t) + itog.harj_check(src, t, rel)
         if bad:
             raise OtdError("собранный отчёт несогласован: " + "; ".join(bad))
     except OtdError as e:
@@ -201,7 +201,7 @@ def check_report(root: Path, rel: int, closed: bool) -> int:
         if itog.release(src) != rel:
             raise OtdError(f"манифесты выпуска для {out_path(rel)} дают номер {itog.release(src)}")
         t = text(src, "нет git", m.group(1))  # sha кода — из записи, не из живых модулей (№ 230 а)
-        bad = itog.check_text(old)
+        bad = itog.check_text(old) + itog.harj_check(src, old, rel)
     except OtdError as e:
         print(f"ОТКАЗ: {label}: {e}")
         return 1

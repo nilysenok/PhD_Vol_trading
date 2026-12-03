@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from . import cell, sostav
-from .s_res import HS
+from .s_res import HS, SIMPLE, SIMPLE_H
 from .s_text import OWNER, TO_CH4
 from .slide import H1_OFF, Slide, caveat, chan, final_row, hyb, vshort
 from .src import FINAL, Src, cm, q2, q4, tab, tab_md
@@ -113,12 +113,14 @@ def _metric_rows(src: Src, n: str) -> tuple[list[list[str]], int, int]:
             line = [metric, "HAR-J (точная)" if model == "HAR-J" else model]  # R14 (Ж-332): рядом с гибридом — сильнейшая HAR-J (точная); «было» — число диссертации
             for h in HS:
                 r = src.row(tab("3.8"), строка=f"{key} {tag}", столбец=f"h = {h} день")
-                rf = src.row(tab("3.8"), строка=f"{key} HAR-J (точная)", столбец=f"h = {h} день") if model == "HAR-J" else r
-                line += [cm(r["оригинал"]), f(rf["итоговый"])]
+                line += [cm(r["оригинал"]), f(r["итоговый"])]  # (142): основная строка HAR-J таблицы 3.8 — точная версия
                 total += 1
-                filled += rf["итоговый"].strip() != ""
+                filled += r["итоговый"].strip() != ""
             cell = note if model == "Гибрид" else "—"
             rows.append(line + [f"{keys_note(n)}; {cell}" if metric == "QLIKE" else cell])
+            if model == "HAR-J":  # (142): простая (рекомендованная) HAR-J — отдельной строкой на h1 и h5, на h22 её нет; в 18 ячеек не входит
+                rows.append([metric, SIMPLE] + sum((["—", f(src.row(tab("3.8"), строка=f"{key} {SIMPLE}", столбец=f"h = {h} день")["итоговый"])]
+                                                    if h in SIMPLE_H else ["—", "—"] for h in HS), []) + [(f"{keys_note(n)}; " if metric == "QLIKE" else "") + "простая (рекомендованная) версия; на h22 строки нет"])
     return rows, filled, total
 
 
@@ -132,7 +134,7 @@ def slide25(src: Src) -> Slide:
     S.prop += [
         f"Слайд 25 обновить таблицей из {total} ячеек (QLIKE, RMSE ×10⁴, MAE ×10⁴ для HAR-J и гибрида по трём горизонтам); итоговые значения заполнены: {filled} из {total}.",
         f"Строка «Гибрид» — каналы выпуска FIX {cell.release(src)}: " +". ".join(f"{hyb(src, h)} — {caveat(src, h)}" for h in HS) + ".",
-        f"Метрики — на общих ключах семи рядов (n = {n}); RMSE и MAE — пул строк по уровням RV, ×10⁴; одна версия модели на все три метрики; HAR-J — сильнейшая (точная) версия рядом с гибридом (R14), простая — строки без пометки в `TAB/TAB_ITOG_3.8.csv`.",
+        f"Метрики — на общих ключах семи рядов (n = {n}); RMSE и MAE — пул строк по уровням RV, ×10⁴; одна версия модели на все три метрики; HAR-J — сильнейшая (точная) версия рядом с гибридом (R14), простая (рекомендованная) — строки «(простая)» в `TAB/TAB_ITOG_3.8.csv`.",
     ]
     S.notes += ["Числа первоначальной таблицы — столбец «было» (источник — `DISS/ISHODNYE.csv` через TAB_ITOG_3.8)."]
     return S

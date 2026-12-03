@@ -58,14 +58,17 @@ def matrix63(res: dict, rows63: list) -> list:
             for h in spec.HS:
                 r = next(x for x in rows63 if x["модель"] == m and x["h"] == h and x["метрика"] == met)
                 cells += [r["версия"][:42], _cell(r["значение"]) if r["значение"] is not None else "ждёт"]
-            out.append(f"| {m} | " + " | ".join(cells) + " |")
-            if m == "HAR-J":  # R14 (Ж-332): рядом с гибридом — сильнейшая (точная) HAR-J; строка HAR-J выше — простая (рекомендованная)
+            if m == "HAR-J":  # (142) Ж-332: рядом с гибридом основная строка HAR-J — сильнейшая (точная); рекомендованная — отдельной строкой ниже
                 key = {"QLIKE (М17)": "qlike_m17", "RMSE ×10⁴": "rmse_e4", "MAE ×10⁴": "mae_e4"}[met]
                 cx = []
                 for h in spec.HS:
                     hx = res[h]["hjx"]
                     cx += [hx["meta"]["label"][:42], _cell(hx["row"][key])]
-                out.append(f"| {spec.HJX} | " + " | ".join(cx) + " |")
+                out.append(f"| HAR-J | " + " | ".join(cx) + " |")
+                cs = [c for h in spec.HS for c in (cells[2 * spec.HS.index(h):2 * spec.HS.index(h) + 2] if blocks.has_simple(res, h) else ["—", "—"])]  # на h без простой версии — прочерк (№ 225 а)
+                out.append(f"| {spec.HJR} | " + " | ".join(cs) + " |")
+                continue
+            out.append(f"| {m} | " + " | ".join(cells) + " |")
         out.append("")
     out += ["**Чувствительность к набору ключей** (без GJR/LSTM/GRU: HAR-J, XGBoost, LightGBM, гибрид; не 63 значения):", ""]
     for h in spec.HS:
@@ -80,13 +83,17 @@ def cell_md(rows: list) -> list:
     """Раздел «Одна клетка — одно число» к таблице 3.6: текущая / лучшая / печать — разные подписанные величины, версия и выпуск FIX из манифеста."""
     out = ["## Одна клетка — одно число (Р7-SVOD10)", "",
            "«Текущая» — М17 full рекомендованной версии, «лучшая» — точной версии манифеста FIX (ключи FIX, не общие ключи семи рядов); столбец «итоговый» выше — М17 на общих ключах семи рядов "
-           "и с ними не сравнивается; печать диссертации — full D1 прежней агрегации. Цель достигнута, если текущая ≤ цели. У гибрида — один канал блока `hybrid` (после просмотра, исследовательский).", "",
+           "и с ними не сравнивается; печать диссертации — full D1 прежней агрегации. Цель достигнута, если текущая ≤ цели. У гибрида — один канал блока `hybrid` (после просмотра, исследовательский). "
+           "Основная строка HAR-J — точная версия; рекомендованная — отдельной строкой «HAR-J (простая)», статус цели HAR-J — в ней ((142)).", "",
            "| " + " | ".join(cell.COLS) + " |", "|" + "---|" * len(cell.COLS)]
     return out + ["| " + " | ".join(_cell(r[c]).replace("|", "/") for c in cell.COLS) + " |" for r in rows] + [""]
 
 
 def build(snap: dict, inp: Inputs) -> dict:
     res = calc.all_h(snap)
+    bad_cell = cell.harj_problems(cell.rows(inp, snap), snap)
+    if bad_cell:  # (142): основная строка HAR-J рядом с гибридом — не точная версия
+        raise SystemExit("(142): " + "; ".join(bad_cell))
     rows63 = calc.table63(res)
     bad = calc.same_version_check(rows63)
     if bad:
@@ -95,7 +102,7 @@ def build(snap: dict, inp: Inputs) -> dict:
     out = {}
     for no, fn in fns.items():
         rows = fn(inp, res, snap) if fn.__module__.endswith("tabs_full") else fn(inp, res)
-        guard = chk.beside_exact_35(rows, inp) if no == "3.5" else chk.beside_exact_38(rows, res) if no == "3.8" else []
+        guard = chk.beside_exact_35(rows, inp) if no == "3.5" else chk.beside_exact_38(rows, res) if no == "3.8" else chk.beside_exact_36(rows, res) if no == "3.6" else []
         if guard:  # R14 (Ж-332): гибрид рядом с простой HAR-J без точной — отказ до записи
             raise SystemExit("R14: " + "; ".join(guard))
         extra = matrix63(res, rows63) if no == "3.8" else cell_md(cell.rows(inp, snap)) if no == "3.6" else []
@@ -105,5 +112,9 @@ def build(snap: dict, inp: Inputs) -> dict:
     out[f"{spec.OUT_PREFIX}3.2_HJX.csv"] = to_csv(tabs_full.t32x(inp, res, snap), COLS)  # R14: сильнейшая HAR-J по годам для рисунков 3.7–3.9
     out[f"{spec.OUT_PREFIX}3.8_63.csv"] =to_csv(rows63, ("модель", "h", "метрика", "значение", "n_ключей", "ряд", "кл", "версия", "статус"))
     out[f"{spec.OUT_PREFIX}B8_TICKERS.csv"] = to_csv(blocks.tickers_rows(res), ("модель", "h", "бумага", "QLIKE"))
-    out[f"{spec.OUT_PREFIX}BLOCKS.md"] = "\n".join(["# Блоки В и Е (Р4-TAB3)", "", spec.FULL_NOTE, ""] + blocks.v_blocks(res) + blocks.e_blocks(res)) + "\n"
+    blk = "\n".join(["# Блоки В и Е (Р4-TAB3)", "", spec.FULL_NOTE, ""] + blocks.v_blocks(res) + blocks.e_blocks(res)) + "\n"
+    bad_blk = blocks.harj_problems(blk, res)
+    if bad_blk:
+        raise SystemExit("(142): " + "; ".join(bad_blk))
+    out[f"{spec.OUT_PREFIX}BLOCKS.md"] = blk
     return out
