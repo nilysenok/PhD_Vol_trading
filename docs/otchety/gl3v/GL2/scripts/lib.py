@@ -44,12 +44,12 @@ PIN = {
     "docs/otchety/gl3v/T4/K1/VERIFY_K1S.md": "9633f617325faeb0",
     "docs/otchety/gl3v/VERIFY_K1.md": "66c8e284357a2667",
     "docs/zadaniya/2026-12-01_gl3_paket18_blok.md": "fe22a8a3187047b9",
-    "docs/resheniya/tolkovaniya.md": "11c3f2c9a10384fd",   # R14: до толкования (142)
+    "docs/resheniya/tolkovaniya.md": "c65e3fc78c90db2a",   # Л15: журнал толкований после записи толкования (147)
     "docs/otchety/gl3v/VERIFY_STATUS_ITOG.csv": "99fc574a90256c5c",   # R14 (Л2а): реестр дополнен вердиктами после пина начала работы
     "docs/otchety/gl3v/DISS/ISHODNYE.csv": "234bfa91a828eae1",
     "docs/otchety/gl3v/TAB/CH2/CH2_TABLES.md": "bfc289fb6de50420",
     "docs/otchety/gl3v/TAB/CH2/2_5_modeli.csv": "b6917550f5e10c26",
-    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "14e75706e301d738",   # Л14-К2: + метаданные cfg у XG22.L6 (переобучение раз в 2 г.), XG1.I120, XG5.I5, T400
+    "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv": "a2316bdc1819c7a7",   # Л15-К: + значения HP из блока hp метаданных (XG1.I120, XG5.I5, XG22.L6), число деревьев по шагам метаданных (в т. ч. GF175, T400)
     "docs/tekst_chernoviki/2_2_1_popravka.md": "788dbb3b4550c69c",
     "docs/tekst_chernoviki/2_2_5_struktura_gibrida.md": "78ba2f8b4c2c2181",
     "docs/tekst_chernoviki/2_1_5_okno.md": "36a6c265ce46188f",
