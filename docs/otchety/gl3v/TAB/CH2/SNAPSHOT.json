@@ -573,6 +573,13 @@
  },
  "hp": [
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "t2s5/calc.py",
+    "field": "cfg.fixed",
+    "fn": "fit_anchor",
+    "no_es": true
+   },
    "h": 1,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -585,10 +592,21 @@
    "retr": 1,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json; models_v2/gl3v/t2s5/calc.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/T2/T2S5.S1_h1_dev_s42.json; models_v2/gl3v/t2s5/calc.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "T2S5.S1",
    "xgboost": null
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "upr8/gbm.py",
+    "field": "cfg.fixed",
+    "fn": "_fit",
+    "no_es": true
+   },
    "h": 1,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -601,6 +619,10 @@
    "retr": 1,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "UPR8.XG1.I120",
    "xgboost": null
   },
@@ -696,11 +718,27 @@
     }
    },
    "hp_kind": "по годам шагов (метаданные ряда)",
+   "hp_origin": {
+    "colsample_bytree": "s4a",
+    "learning_rate": "rg4",
+    "min_child_samples": "rg4",
+    "num_leaves": "rg4",
+    "reg_alpha": "s4a",
+    "reg_lambda": "s4a",
+    "subsample": "s4a"
+   },
    "kind": null,
    "kl": "KL0",
    "lightgbm": "4.6.0",
    "loss_json": "moex_volatility/models/lightgbm/params_h1.json",
    "meta": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json",
+   "meta_more": [
+    "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json",
+    "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json",
+    "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json",
+    "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json",
+    "docs/otchety/gl3v/T3/C2/chain_h1.json"
+   ],
    "model": "LightGBM",
    "n_features": 234,
    "n_inputs": 234.0,
@@ -708,8 +746,16 @@
    "recommended": true,
    "role": "exact",
    "row_src": {
+    "colsample_bytree": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json",
+    "learning_rate": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json; docs/otchety/gl3v/T3/C2/chain_h1.json; models_v2/gl3v/t3/c2core.py",
+    "min_child_samples": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json; docs/otchety/gl3v/T3/C2/chain_h1.json; models_v2/gl3v/t3/c2core.py",
+    "n_estimators": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json",
+    "num_leaves": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json; docs/otchety/gl3v/T3/C2/chain_h1.json; models_v2/gl3v/t3/c2core.py",
+    "reg_alpha": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json",
+    "reg_lambda": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json",
+    "subsample": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3c5/fit.py; models_v2/gl3v/t3/s4.py; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json; docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json",
     "метрика отбора": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py; models_v2/gl3v/t3/eng.py",
-    "целевая функция": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; moex_volatility/models/lightgbm/params_h1.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py"
+    "целевая функция": "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json; moex_volatility/models/lightgbm/params_h1.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py; models_v2/gl3v/t3/eng.py"
    },
    "series_id": "T3c5.F2f",
    "spec": {
@@ -723,9 +769,17 @@
     "max": 609,
     "mean": 327.1111111111111,
     "min": 53
-   }
+   },
+   "trees_scope": "шаги 2017–2025, зерно s42; другие шаги и зёрна в среднее не входят"
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "t2s2/calc.py",
+    "field": "cfg.fixed",
+    "fn": "fit_anchor",
+    "no_es": false
+   },
    "h": 5,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/U/T2S2/D1_h5.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -738,10 +792,21 @@
    "retr": 1,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/U/T2S2/D1_h5.json; models_v2/gl3v/t2s2/calc.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/U/T2S2/D1_h5.json; models_v2/gl3v/t2s2/calc.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "T2S2.D1",
    "xgboost": null
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "upr8/gbm.py",
+    "field": "cfg.fixed",
+    "fn": "_fit",
+    "no_es": false
+   },
    "h": 5,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -754,6 +819,10 @@
    "retr": 1,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "UPR8.XG5.I5",
    "xgboost": null
   },
@@ -883,10 +952,10 @@
     "reg_lambda": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "subsample": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
     "калибровка (КЛ)": "docs/otchety/gl3v/FIX/FIX_h5.json",
-    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
+    "метрика отбора": "data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
     "окна обучения и переобучение": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
     "происхождение значений параметров": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3s2/spec.py",
-    "целевая функция": "moex_volatility/models/lightgbm/params_h5.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
+    "целевая функция": "moex_volatility/models/lightgbm/params_h5.json; data/regen/gl3v/U/Us.L4.h5.s42.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3s2/fit.py",
     "число признаков": "docs/otchety/gl3v/FIX/FIX_h5.json"
    },
    "series_id": "T3S2.R2",
@@ -904,12 +973,20 @@
    }
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "upr8/gbm.py",
+    "field": "cfg.n",
+    "fn": "lgb_fit_model",
+    "no_es": true
+   },
    "h": 5,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
    "hp_moved": true,
    "kl": "KL1",
    "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h5.json",
    "meta": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json",
    "model": "LightGBM",
    "n_inputs": 15.0,
@@ -917,9 +994,20 @@
    "retr": 2,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; models_v2/gl3v/upr8/gbm.py",
+    "целевая функция": "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; moex_volatility/models/lightgbm/params_h5.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t3s4/fit.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3/core.py"
+   },
    "series_id": "UPR8.LG5.GF175"
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "t2s4/calc.py",
+    "field": "cfg.fixed",
+    "fn": "fit_anchor",
+    "no_es": false
+   },
    "h": 22,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/U/T2S4/Kc_h22.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -932,10 +1020,21 @@
    "retr": 2,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/U/T2S4/Kc_h22.json; models_v2/gl3v/t2s4/calc.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/U/T2S4/Kc_h22.json; models_v2/gl3v/t2s4/calc.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "T2S4.Kc",
    "xgboost": null
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "upr8/gbm.py",
+    "field": "cfg.fixed",
+    "fn": "_fit",
+    "no_es": false
+   },
    "h": 22,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
@@ -948,6 +1047,10 @@
    "retr": 2,
    "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py",
+    "целевая функция": "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json; models_v2/gl3v/upr8/gbm.py; models_v2/gl3v/t2/steps.py; models_v2/gl3v/t2/ctx.py"
+   },
    "series_id": "UPR8.XG22.L6",
    "xgboost": null
   },
@@ -990,7 +1093,9 @@
    "recommended": false,
    "role": "exact",
    "row_src": {
+    "n_estimators": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json",
     "метрика отбора": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3c3/fit.py",
+    "происхождение значений параметров": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/t3/core.py",
     "целевая функция": "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3/c2core.py; models_v2/gl3v/t3c3/fit.py"
    },
    "series_id": "T3c3.F3",
@@ -1005,29 +1110,49 @@
     "max": 1471,
     "mean": 633.0,
     "min": 369
-   }
+   },
+   "trees_scope": "шаги 2017–2025, зерно s42; другие шаги и зёрна в среднее не входят"
   },
   {
+   "explicit_loss_keys": [],
+   "fit": {
+    "code": "upr10/gbm.py",
+    "field": "cfg.trees",
+    "fn": "_train",
+    "no_es": true
+   },
    "h": 22,
    "hp": {},
    "hp_kind": "метаданные ряда data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
    "hp_moved": true,
    "kl": "KL0",
    "lightgbm": "4.6.0",
+   "loss_json": "moex_volatility/models/lightgbm/params_h22.json",
    "meta": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json",
    "model": "LightGBM",
    "n_inputs": 234.0,
    "recommended": true,
    "retr": null,
    "role": "simple",
+   "row_src": {
+    "метрика отбора": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json; models_v2/gl3v/upr10/gbm.py",
+    "целевая функция": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json; moex_volatility/models/lightgbm/params_h22.json; models_v2/gl3v/upr10/gbm.py; models_v2/gl3v/t3/eng.py; models_v2/gl3v/t3/core.py; models_v2/gl3v/t3/c2core.py"
+   },
    "series_id": "UPR10.LG22.T400"
   }
  ],
  "pins_code": {
+  "models_v2/gl3v/t2s2/calc.py": "0adfe708686898c004e01dd99cbf184b691fc9719e7af65a69f8fb33351d8be2",
+  "models_v2/gl3v/t2s4/calc.py": "7d71e6147bb8a9fd7eb5721a09701060b5c53b446fa0c5446ba20716b8b49f4f",
+  "models_v2/gl3v/t2s5/calc.py": "77597c7fa1a92d25a3a079cfcdf8c2b421cddf655a285f946c8bf10dafc52e8d",
   "models_v2/gl3v/t3/eng.py": "cf695ae668c9d40dc342b03c88d90a575dcfd78d8d1dce1efb9f9a19a2f9a3c3",
   "models_v2/gl3v/t3c3/fit.py": "6fc41ee87a281b401c11a1be34cb148ee16cf5bbb7a82933fdc1dfd46ffd69df",
+  "models_v2/gl3v/t3c5/fit.py": "85217c4d27e224736d080625298b8a5031c86e3af894bc8b16969723cf3e41d1",
   "models_v2/gl3v/t3s2/fit.py": "2c1fdcac18f7c05b885ee47e1766286c005af261f2c72de030001f2d62bc84e8",
-  "models_v2/gl3v/t3s2/spec.py": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5"
+  "models_v2/gl3v/t3s2/spec.py": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5",
+  "models_v2/gl3v/t3s4/fit.py": "c3db5afca9adb83b9b965035a4d4a87c6a93bba916a2907b50cf798e9dcd9400",
+  "models_v2/gl3v/upr10/gbm.py": "762c74b62e5235e0acb168f89fc32f87009b80870a88029aa6b0c47049fa9311",
+  "models_v2/gl3v/upr8/gbm.py": "9648bb3b7fd3b6ad16ef652f307a1757eef1c07d142df35c0895e6338265e5b1"
  },
  "pins_hard": {
   "DATA/SOSTAV_17.csv": "a63e668caba62f27863c80371cd66e0c7f6dc6b81d7a817098d626db3cdd5e04",
@@ -1078,6 +1203,11 @@
   "docs/otchety/gl3v/FIX/FIX_h22.json": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
   "docs/otchety/gl3v/FIX/FIX_h5.json": "ce66ec7291b674cf5f5f642c5200748e50d1ffd529ebfb88eee5020cbac4f5b5",
   "docs/otchety/gl3v/STAT/SLOZHNOST.csv": "b168359c28cf24f6fc29202264dd263dd257dbc91c0b18fb05f7abbf358ca0a0",
+  "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2018.json": "51897528b75c6f39d156b09254f464541eabda0aae631cb84d6a63920e5e0b79",
+  "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2019.json": "bd43b0c1592e5ddb9ad166152706ad6280053f0e847d9d822dd3015af8e702d2",
+  "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2020.json": "8cf2518af4c83e02187869ebf5ce6b19b845d4fe9e616f14b0ba81b249c22dac",
+  "docs/otchety/gl3v/T3/C1/S4_h1_S4a_Y2021.json": "790db4aa7ab1b7a636b631e1b8730f775dd707ab623538fd7023f64df30e203f",
+  "docs/otchety/gl3v/T3/C2/chain_h1.json": "33c6c88e1eaf5e9622cee609729dc778476a0e9f184605fe7b48724bd1e4171b",
   "moex_volatility/models/lightgbm/params_h1.json": "301bb70a3cebdb38630cd3a0f8bdd69e7802ba98e77a70bdfb2105781dad2ee8",
   "moex_volatility/models/lightgbm/params_h22.json": "59adab838ffeb148092e3f634236bbb5b9558798d14f77ba92bf92f42aa18336",
   "moex_volatility/models/lightgbm/params_h5.json": "7247b4f0e3791802ddf9916bc7042656ebb41c5885a6b785670b5ea0b5ab72cf"

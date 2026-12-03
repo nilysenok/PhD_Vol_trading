@@ -45,16 +45,18 @@ def _lgb_actual(r: dict, key: str) -> str:
         return MOVED
     by = r.get("hp_by_year", {})
     if key == "n_estimators":
-        return _trees(r)
+        return _trees(r) + (f" ({r['trees_scope']})" if r.get("trees_scope") else "")
     v = by.get("2022", {}).get(key)
     if r.get("hp_common"):  # state.hp = common: один набор на все годы, медианы выборов шагов нет
         yrs = r.get("hp_years", "—")  # годы — из текста spec_of (collect.py), не литерал
         return _fmt(v) + f" (одно значение на все годы {yrs}: state.hp = common в метаданных ряда ⇒ t3s2/spec.py:spec_of копирует HP шага 2022 US.L4 на эти годы)" if v is not None else "нет в метаданных"
     dev = [by[y][key] for y in ("2018", "2019", "2020", "2021") if y in by and key in by[y]]
     rng = f"; по годам 2018–2021: {_fmt(min(dev))}…{_fmt(max(dev))}" if dev else ""
-    return (_fmt(v) + center_label(v, dev, key) + rng) if v is not None else "нет в метаданных"
+    return (_fmt(v) + center_label(v, dev, key, (r.get("hp_origin") or {}).get(key)) + rng) if v is not None else "нет в метаданных"
 
 
+ORIGIN = {"s4a": "значение шага = выбор S4a этого года, поле winner файла S4_h1_S4a_Y<год>.json",
+          "rg4": "значение шага = выбор S4a этого года, пересчитанный RG4 (t3/c2core.py, RG: num_leaves/2, min_child_samples×2, learning_rate×0,5; значения — hp_by_year файла chain_h1.json)"}
 LOG_KEYS = ("num_leaves", "min_child_samples", "learning_rate", "reg_alpha", "reg_lambda")  # как `t3/s4.py:med_hp`
 
 
@@ -68,10 +70,11 @@ def med_hp(vals: list, key: str) -> float:
     return float(round(m)) if key in ("num_leaves", "min_child_samples") else m
 
 
-def center_label(v, dev: list, key: str) -> str:
-    """Подпись центрального значения по факту: шаги 2022–2026 берут медиану выборов 2018–2021 (hp_ext median); равенство проверяется пересчётом."""
+def center_label(v, dev: list, key: str, org: str | None = None) -> str:
+    """Подпись центрального значения по факту: шаги 2022–2026 берут медиану значений шагов 2018–2021 (t3c5/fit.py: hp_ext; t3/s4.py: med_hp); равенство проверяется пересчётом.
+    Происхождение значений шагов 2018–2021 (org) — по файлам (t_fitcfg.f2f_origin); без него о выборе по окнам ничего не утверждается."""
     if dev and math.isclose(float(v), med_hp(dev, key), rel_tol=1e-9):
-        return " (шаги 2022–2026: медиана выборов шагов 2018–2021, каждый выбран по своему окну)"
+        return f" (шаги 2022–2026: медиана значений шагов 2018–2021 в метаданных ряда (t3c5/fit.py: hp_ext; t3/s4.py: med_hp); {ORIGIN[org]})" if org else " (шаги 2022–2026: медиана значений шагов 2018–2021 в метаданных ряда)"
     return " (значение шага 2022; не совпало с медианой выборов 2018–2021)" if dev else ""
 
 
@@ -118,5 +121,5 @@ def _extra(r: dict, o: dict, facts: dict) -> list:
               SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — " + step),
              ("происхождение значений параметров", "", r.get("hp_kind") or "нет"),
              ("версия пакета", "",r.get("xgboost") or r.get("lightgbm") or "нет")]
-    rs = r.get("row_src", {})  # источник строки, если значение берётся не из файла `meta` (R2)
+    rs = {"калибровка (КЛ)": src.rel(src.FIX[r["h"]]), **r.get("row_src", {})}  # КЛ — из манифеста FIX, не из метаданных ряда; прочие — если значение не из файла `meta` (R2, F2f, F3, cfg)
     return [{**base, "parameter": p, "original_range": a, "actual": b, **({"actual_source": rs[p]} if p in rs else {})} for p, a, b in items]

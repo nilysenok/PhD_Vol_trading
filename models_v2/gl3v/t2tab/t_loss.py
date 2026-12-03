@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import re
 
-from . import src
+from . import src, t_fitcfg
 
 STEPS2, CTX2, CORE3, C2CORE3, ENG3 = src.GL / "t2/steps.py", src.GL / "t2/ctx.py", src.GL / "t3/core.py", src.GL / "t3/c2core.py", src.GL / "t3/eng.py"
 TARGET = {"abs": "ln RV_{t+h}", "rel": "ln RV_{t+h} − ln rv_m0", "avg": "ln среднего RV за [t+1, t+h]"}  # t2/spec.py, docstring Spec
@@ -32,8 +32,27 @@ def _explicit(keys: list, default: str) -> str:
     return "заданы явно: " + ", ".join(keys) if keys else f"в параметрах не заданы ({default})"
 
 
+def _xgb_cfg(r: dict, f: dict) -> tuple:
+    """Версия XGBoost с метаданными cfg: путь обучения и ранняя остановка — из кода (t_fitcfg.check), число деревьев — только ссылкой на поле cfg."""
+    ft, keys = r["fit"], r.get("explicit_loss_keys", [])
+    if "eval_metric" in keys or "objective" in keys:
+        raise SystemExit(f"t_loss: {r['series_id']}: objective/eval_metric заданы явно — текст ячейки не покрывает")
+    path = f"{ft['code']}, {ft['fn']}"
+    obj = (f"квадратичная ошибка (reg:squarederror, умолчание XGBRegressor) по цели ln(RV + {f['xgb_eps']}); objective и eval_metric в параметрах (поле hp метаданных) не заданы; "
+           f"путь обучения: {path} → t2/steps.py, make; цель — t2/ctx.py, target('abs')")
+    if ft["no_es"]:
+        met = (f"не применяется: ранней остановки нет — {path}: t2/steps.py, fit_n (fit без eval_set, early_stopping_rounds не задан); "
+               f"число деревьев задано полем {ft['field']} метаданных ряда (в таблицу не переносится)")
+    else:
+        met = (f"RMSE (eval_metric не задан: умолчание reg:squarederror) на блоке ранней остановки — год A−1 (t⁺ ≤ 31.12.(A−1)), обучение t⁺ ≤ 31.12.(A−2) (A — год якоря); "
+               f"patience {f['xgb_patience']} (t2/steps.py: PATIENCE; {path}: t2/steps.py, fit_es); число деревьев — best_iteration + 1, потолок — cfg.cap метаданных ряда")
+    return obj, met
+
+
 def xgb(r: dict, f: dict) -> tuple:
     """(целевая функция, метрика отбора) строки XGBoost."""
+    if r.get("fit"):
+        return _xgb_cfg(r, f)
     sp = r.get("spec") or {}
     if not sp or not f["xgb_patience"] or not f["xgb_eps"]:
         return _no("метаданные ряда или код XGBoost", "t2/steps.py, t2/ctx.py, ряд *_meta.json"), _no("метрика ранней остановки", "t2/steps.py, ряд *_meta.json")
@@ -95,7 +114,21 @@ def _lgb_noes(r: dict, f: dict) -> tuple:
     return obj, met
 
 
+def _lgb_cfg(r: dict, f: dict) -> tuple:
+    """Версия LightGBM с метаданными cfg (GF175, T400): без ранней остановки; путь функций и число деревьев — только ссылкой на поле cfg."""
+    ft, sid = r["fit"], r["series_id"]
+    if not ft["no_es"]:
+        raise SystemExit(f"t_loss: {sid}: ранняя остановка есть — текст ячейки не покрывает")
+    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(r.get('explicit_loss_keys', []), 'умолчание LGBMRegressor, объектив L2')} "
+           f"({r['loss_json']}); путь: {t_fitcfg.chain_text(sid)}")
+    met = (f"не применяется: ранней остановки нет — {ft['code']}, {ft['fn']}: fit без eval_set и callbacks"
+           + ("" if sid.startswith("UPR8") else f" (upr10/gbm.py: ES[22] = False)") + f"; число деревьев задано полем {ft['field']} метаданных ряда (в таблицу не переносится)")
+    return obj, met
+
+
 def lgb(r: dict, f: dict) -> tuple:
+    if r.get("fit"):
+        return _lgb_cfg(r, f)
     sp = r.get("spec") or {}
     if not sp or not f["lgb_patience"] or not f["lgb_eps"]:
         return _no("метаданные ряда или код LightGBM", "t3/core.py, ряд *.s42.json"), _no("метрика ранней остановки", "t3/core.py, ряд *.s42.json")

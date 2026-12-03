@@ -7,7 +7,7 @@ import csv
 import json
 import re
 
-from . import src
+from . import src, t_fitcfg
 
 R = src.ROOT / "data/regen/gl3v"
 HP_KEYS = ("num_leaves", "learning_rate", "subsample", "colsample_bytree", "min_child_samples", "reg_alpha", "reg_lambda")  # строки HP таблицы 2.8 (без n_estimators)
@@ -18,7 +18,7 @@ _P = "models_v2/gl3v/"
 _LJ = "moex_volatility/models/lightgbm/params_h{h}.json"
 # файлы кода по ячейкам (целевая функция; метрика отбора): F3 — fit_noes без eval_set, F2f — c2core.fit_one с ES (Л18-К3)
 CODE_ROW_SRC = {"T3c3.F3": ((_LJ, _P + "t3/core.py", _P + "t3/eng.py", _P + "t3/c2core.py", _P + "t3c3/fit.py"), (_LJ, _P + "t3/eng.py", _P + "t3c3/fit.py")),
-                "T3c5.F2f": ((_LJ, _P + "t3/core.py", _P + "t3/c2core.py"), (_P + "t3/core.py", _P + "t3/c2core.py", _P + "t3/eng.py"))}
+                "T3c5.F2f": ((_LJ, _P + "t3/core.py", _P + "t3/c2core.py", _P + "t3/eng.py"), (_P + "t3/core.py", _P + "t3/c2core.py", _P + "t3/eng.py"))}
 STATE_SRC = {"T3S2.R2": ("T3/T3S2.R2.h{h}.s42.json", "T3/T3S2.R2.full.h{h}.s42.json")}  # ряды с `state` в метаданных: спецификация и HP — от US.L4 (t3s2/spec.py::spec_of)
 CFG_SRC = {"UPR8.LG5.GF175": "UPR8/UPR8.LG5.GF175_dev_s42.json",  # метаданные без spec и HP: есть cfg.refit
            "T2S5.S1": "T2/T2S5.S1_h1_dev_s42.json",  # метаданные есть (cfg, hp, models[].trees), файла `{sid}_h{h}_meta.json` нет
@@ -99,7 +99,7 @@ def _state_source(sid: str, h: int):
     lj = src.rel(src.ROOT / f"moex_volatility/models/lightgbm/params_h{h}.json")
     both = f"{dv}; {fl}"  # число деревьев — шаги dev (2017–2021) и full (2022–2025) ряда; признаки и КЛ — из манифеста FIX
     row_src = {"n_estimators": both, "число признаков": src.rel(src.FIX[h]), "калибровка (КЛ)": src.rel(src.FIX[h]),
-               "целевая функция": f"{lj}; {core}; {eng}; {fit}", "метрика отбора": f"{us}; {core}; {eng}; {fit}", "окна обучения и переобучение": f"{dv}; {us}",
+               "целевая функция": f"{lj}; {us}; {core}; {eng}; {fit}", "метрика отбора": f"{us}; {spc}; {core}; {eng}; {fit}", "окна обучения и переобучение": f"{dv}; {us}",
                "происхождение значений параметров": f"{dv}; {us}; {spc}", **{k: f"{dv}; {us}; {spc}" for k in HP_KEYS}}
     ex = {"meta": dv, "meta_more": [fl, us], "hp_src": us, "row_src": row_src, "hp_years": f"{y0}–{y1}", "retr": int(st["retr"]), "retr_src": "state.retr в метаданных ряда",
           "hp_common": True, "note": f"state.hp = common в метаданных ряда ⇒ HP шага 2022 из spec.hp_by_year ряда {src.rel(pu)} (t3s2/spec.py:spec_of)"}
@@ -134,7 +134,8 @@ def _cfg_only(sid: str, h: int, out: dict) -> dict:
     cfg = d.get("cfg") or {}
     note = f"метаданные ряда {src.rel(p)}; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)"
     ret = {"retr": int(cfg["refit"]), "retr_src": "cfg.refit в метаданных ряда"} if cfg.get("refit") is not None else {"retr": None}  # cfg.refit не задан: период переобучения не утверждается
-    return {**out, "hp": {}, "meta": src.rel(p), out["model"].lower(): d.get(out["model"].lower()), **ret, "hp_kind": note, "hp_moved": True}
+    ex = t_fitcfg.cfg_extra(out, d, cfg, sid, h, src.rel(p))  # путь обучения: ранняя остановка, цель, явные objective/metric (t_fitcfg)
+    return {**out, "hp": {}, "meta": src.rel(p), out["model"].lower(): d.get(out["model"].lower()), **ret, "hp_kind": note, "hp_moved": True, **ex}
 
 
 def lgb_hp(v: dict, h: int) -> dict:
@@ -160,8 +161,18 @@ def lgb_hp(v: dict, h: int) -> dict:
                n_features=d.get("n_features") or len(d.get("features") or []),
                trees={"mean": sum(trees) / len(trees), "min": min(trees), "max": max(trees)} if trees else {})
     out["hp"] = by.get("2022") or {}
+    rs = {"n_estimators": ex["meta"], **out.get("row_src", {})}  # число деревьев — из шагов метаданных ряда, а не из json диссертации (hp_src)
     if v["series_id"] in CODE_ROW_SRC:  # ячейки «целевая функция» / «метрика отбора» названы по коду пути обучения версии, не только по метаданным
-        out["row_src"] = {k: "; ".join([ex["meta"], *(f.format(h=h) for f in files)]) for k, files in zip(("целевая функция", "метрика отбора"), CODE_ROW_SRC[v["series_id"]])}
+        rs.update({k: "; ".join([ex["meta"], *(f.format(h=h) for f in files)]) for k, files in zip(("целевая функция", "метрика отбора"), CODE_ROW_SRC[v["series_id"]])})
+        yrs = sorted(int(s["year"]) for s in steps if str(s["year"]) in YEARS_OK and s.get("n_trees") is not None)
+        out["trees_scope"] = f"шаги {yrs[0]}–{yrs[-1]}, зерно s{d.get('seed')}; другие шаги и зёрна в среднее не входят"
+    if v["series_id"] == "T3c3.F3" and out.get("hp_src") == src.rel(lj):  # hp пусты ⇒ HP и их происхождение — json диссертации и t3/core.py:load_params
+        rs["происхождение значений параметров"] = "; ".join([ex["meta"], src.rel(lj), _P + "t3/core.py"])
+    if v["series_id"] == "T3c5.F2f":  # HP шагов 2022–2026 — медиана шагов 2018–2021 (t3c5/fit.py: hp_ext); шаги 2018–2021 — выбор S4a или RG4 от него
+        org, files = t_fitcfg.f2f_origin(by, tuple(k for k in HP_KEYS if k != "n_estimators"))
+        out["hp_origin"], out["meta_more"] = org, sorted({x for fs in files.values() for x in fs})
+        rs.update({k: "; ".join([ex["meta"], _P + "t3c5/fit.py", _P + "t3/s4.py", *files[k], *([_P + "t3/c2core.py"] if org[k] == "rg4" else [])]) for k in org})
+    out["row_src"] = rs
     return out
 
 
