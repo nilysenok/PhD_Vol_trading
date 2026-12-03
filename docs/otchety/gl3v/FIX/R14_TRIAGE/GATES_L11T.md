@@ -9,4 +9,6 @@
 - G5. `otd.otchet --check` на боевом дереве rc 0 (`test_otchet_check_live_tree_rc0`, без записи). EVIDENCE: passed.
 - G6. Широкий набор: `pytest -q -p no:cacheprovider tests/test_gl3v_r14*.py tests/test_gl3v_r13k_harj.py tests/test_gl3v_r13_otd.py tests/test_gl3v_svod*.py tests/test_gl3v_tab3*.py tests/test_gl3v_pres*.py tests/test_gl3v_otd*.py` — 418 passed, 9 skipped, 1 xfailed, 0 failed. EVIDENCE: закрыт.
 
-Закрыто 6 из 6.
+- G7. Статус цели HAR-J на h1, h5, h22 (OTCHET_R14.md, OTD/OTD_T1.md, SVOD/SVOD.md, SVOD/STATUSY.csv) равен базе `24e99fa41`; статус h5 выводится из числа рекомендованной версии `UPR11.HJ5.S1` (0,6324) против цели 0,740 (`SVOD/TSELI.csv`), не из C1. CHECK: `pytest -q -p no:cacheprovider tests/test_gl3v_r14g_c1h5.py tests/test_gl3v_r14d_harj.py tests/test_gl3v_r13k_harj.py`. EXPECT: 0 failed. EVIDENCE: 45 passed (`test_harj_goal_status_unchanged_against_base[4 файла]`, `test_status_text_mutant_caught_by_base_comparison`, `test_h5_status_derived_from_recommended_not_from_c1`).
+
+Закрыто 7 из 7.

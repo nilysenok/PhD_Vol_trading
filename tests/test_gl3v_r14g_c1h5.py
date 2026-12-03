@@ -253,3 +253,79 @@ def test_modules_use_single_dec_source():
     assert "harj.decisions(src)" in text
     assert "upr8_steps" not in text and "upr11_steps" not in text and "S5_DEC" not in text
     assert types.ModuleType  # (не пусто для линтера)
+
+
+# ---------------- (5) статус цели HAR-J по h: HEAD равен базе, h5 выводится из рекомендованной версии ----------------
+STATUS_FILES = ["OTCHET_R14.md", "OTD/OTD_T1.md", "SVOD/SVOD.md", "SVOD/STATUSY.csv"]
+_PHRASE = r"горизонт завершён, цель (?:не )?достигнута|таргет достигнут|результат получен"
+
+
+def _status_map(text: str, csv_mode: bool) -> dict:
+    """{(модель, h): [фразы статуса]} по строкам HAR-J / HAR-J (простая) в таблицах."""
+    import re
+    out: dict = {}
+    if csv_mode:
+        for r in csv.reader(io.StringIO(text)):
+            if r and r[0] == "HAR-J" and r[1] in ("1", "5", "22"):
+                out[(r[0], r[1])] = [r[2]]
+        return out
+    for ln in text.split("\n"):
+        c = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if ln.startswith("|") and c[0] in ("HAR-J", "HAR-J (простая)") and len(c) > 2:
+            h = re.sub(r"\D", "", c[1])
+            found = re.findall(_PHRASE, ln)
+            if h in ("1", "5", "22") and found:  # строки других таблиц без статуса пропускаются
+                out.setdefault((c[0], h), []).extend(found)
+    return out
+
+
+def _git_base(rel: str) -> str:
+    g = subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE}:{P}{rel}"], capture_output=True)
+    if g.returncode != 0:
+        pytest.skip(f"нет коммита {BASE} или файла {rel}")
+    return g.stdout.decode("utf-8")
+
+
+@pytest.mark.parametrize("rel", STATUS_FILES)
+def test_harj_goal_status_unchanged_against_base(rel):
+    csv_mode = rel.endswith(".csv")
+    new = _status_map((G / rel).read_text(encoding="utf-8"), csv_mode)
+    old = _status_map(_git_base(rel), csv_mode)
+    assert {h for _, h in new} == {"1", "5", "22"} and all(new.values()), f"статусы HAR-J не найдены в {rel}"
+    assert new == old
+
+
+def test_status_text_mutant_caught_by_base_comparison():
+    rel = "OTCHET_R14.md"
+    t = (G / rel).read_text(encoding="utf-8")
+    old = _status_map(_git_base(rel), False)
+    mut = "\n".join(ln.replace("цель достигнута", "цель не достигнута") if ln.startswith("| HAR-J | 5 |") and "горизонт завершён" in ln else ln for ln in t.split("\n"))
+    assert mut != t and _status_map(mut, False) != old
+
+
+def _target_h5() -> float:
+    rows = list(csv.reader((G / "SVOD/TSELI.csv").read_text(encoding="utf-8").splitlines()))
+    return float(next(r for r in rows if r[0] == "HAR-J" and r[1] == "5")[3])
+
+
+def _status_h5(manifest: dict, by: str = "recommended") -> str:
+    """Оракул: статус h5 — по числу рекомендованной (simple, recommended) версии против цели; by='c1' — мутант."""
+    ver = {v["series_id"]: v for v in manifest["versions"]}
+    sid = C1 if by == "c1" else next(k for k, v in ver.items() if v["model"] == "HAR-J" and v["role"] == "simple" and v["recommended"])
+    return "цель достигнута" if ver[sid]["m17_full_cal"] <= _target_h5() else "цель не достигнута"
+
+
+def test_h5_status_derived_from_recommended_not_from_c1():
+    import copy
+    m = _j("FIX/FIX_h5.json")
+    assert _target_h5() == 0.740
+    exp = _status_h5(m)
+    assert exp == "цель достигнута"
+    for rel in ("OTCHET_R14.md", "OTD/OTD_T1.md"):  # статус в материалах = оракулу
+        row = next(ln for ln in (G / rel).read_text(encoding="utf-8").split("\n") if ln.startswith("| HAR-J | 5 |") and "горизонт завершён" in ln)
+        assert f"горизонт завершён, {exp}" in row
+    hi = copy.deepcopy(m)
+    next(v for v in hi["versions"] if v["series_id"] == C1)["m17_full_cal"] = 0.90  # C1 выше цели
+    assert _status_h5(hi) == exp  # статус от C1 не зависит
+    assert _status_h5(hi, by="c1") != exp  # мутант «по C1» различим
+    assert _status_h5(m, by="c1") == exp  # на боевом числе он бы не отличался — поэтому подмена нужна
