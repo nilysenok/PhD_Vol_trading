@@ -17,8 +17,8 @@ G = "data/regen/gl3v"
 T4 = "docs/otchety/gl3v/T4"
 
 INPUTS = {
-    "docs/otchety/gl3v/FIX/FIX_h5.json": "8fcb7adedf57e223",
-    "docs/otchety/gl3v/FIX/FIX_h22.json": "e1a39fa1f78a1a4d",
+    "docs/otchety/gl3v/FIX/arhiv/FIX_h5_ac7437be.json": "8fcb7adedf57e223",    # манифест R12 из архива (был: живой FIX_h5.json с тем же sha до R13)
+    "docs/otchety/gl3v/FIX/arhiv/FIX_h22_ac7437be.json": "e1a39fa1f78a1a4d",
     f"{G}/T4/T4C9H5.F.full_h5.parquet": "f62377f3d9fa550e",
     f"{G}/T4/T4C9H22.F.full_h22.parquet": "02d5d0d6d0682428",
     f"{G}/T1/T1c10.E1.KL1.dev.h5.parquet": "b727e84a33b3d942",

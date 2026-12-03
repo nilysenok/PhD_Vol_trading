@@ -3,14 +3,18 @@
 Гибрид — из блока `hybrid` манифеста R12 (`frame.file`, столбец `lnf`, логарифм). Точные версии — `stat.series.find_version`
 (HAR-J, XGBoost, LightGBM, HAR-C h5); HAR-C h22 — ряд T1c9.HARC22 + КЛ1 по закрытым парам (путь `stat.r11_eval`, без обучения);
 GRU — справочный ряд `KAL.GRU.KL1.dev.h*` (не версия R12). Зёрна усредняются в потерях (толкование (61)). Только чтение.
+Манифест R12 — из архива `FIX/arhiv/FIX_h<h>_ac7437be.json` (`common.fixrel`, выпуск 12, коммит 93f1170d), не живой `FIX/FIX_h<h>.json`: после следующей заморозки числа карты не меняются (класс № 178/215/222).
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
+from ..common import fixrel
 from ..common.data import ROOT
 from .inputs import DEV_END
+
+REV, RELEASE, COMMIT = "ac7437be", 12, "93f1170d"  # архив выпуска R12: суффикс имени, номер выпуска, коммит внутри манифеста
 
 NAMES = ("HAR-J", "XGBoost", "LightGBM", "HAR-C", "GRU")
 EXACT = {5: {"HAR-J": ("T1c10.E1", "KL1"), "XGBoost": ("T2S2.D1", "KL1"), "LightGBM": ("T3S2.R2", "KL1"), "HAR-C": ("T1-C3B-HARC-F", "KL1")},
@@ -28,8 +32,7 @@ def qlike(rv, f):
 
 def hybrid_dev(h: int, root=ROOT) -> pd.DataFrame:
     """Гибрид на dev: строки с t⁺ ≤ 2021-12-31 (фильтр parquet: строки позже не материализуются); столбцы date, ticker, tp, y, lnf."""
-    import json  # noqa: PLC0415
-    m = json.loads((root / f"docs/otchety/gl3v/FIX/FIX_h{h}.json").read_text(encoding="utf-8"))["hybrid"]
+    m = fixrel.load(h, REV, RELEASE, COMMIT, root)["hybrid"]
     if m["id"] != HYB_ID[h] or not m["frame"]["log"] or m["frame"]["forecast"] != "lnf":
         raise SystemExit(f"гибрид h{h}: манифест описывает {m['id']}, ожидался {HYB_ID[h]} (lnf, логарифм)")
     d = pd.read_parquet(root / m["frame"]["file"], columns=["date", "ticker", "tp", "y", "lnf"], filters=[("tp", "<=", DEV_END)])
@@ -50,7 +53,8 @@ def opponent_frames(name: str, h: int, root=ROOT) -> list:
         fr = S.calibrate_raw([S.read_frame(root / HARC22)], 22, "KL1")
     else:
         sid, kl = EXACT[h][name]
-        fr = S.version_frames(S.find_version(h, sid, kl), "full")
+        with S.use_snapshot(fixrel.snapshot(REV, RELEASE, COMMIT, root)):  # версия — из манифеста R12, не из живого
+            fr = S.version_frames(S.find_version(h, sid, kl), "full")
     return [f[f["date"] <= DEV_END].reset_index(drop=True) for f in fr]
 
 

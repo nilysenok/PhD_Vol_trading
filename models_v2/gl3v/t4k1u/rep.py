@@ -11,7 +11,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-from models_v2.gl3v.common import reestr, stats
+from models_v2.gl3v.common import fixrel, reestr, stats
+from models_v2.gl3v.stat import series as SR
 from models_v2.gl3v.t4k1u import calc as C, data as D, plc as PL, reg as RG, spec as S
 
 OUT = reestr.ROOT / "docs/otchety/gl3v/T4/K1"
@@ -55,6 +56,12 @@ def placebo(d: dict, years) -> tuple:
 
 
 def compute() -> dict:
+    """Пересчёт под манифестом выпуска регистрации (R13, архив `RG.FIX_REL`), не под живым `FIX_h*.json`: ряды самостоятельных моделей — «точные» версии своего выпуска (класс № 178/215/222)."""
+    with SR.use_snapshot(fixrel.snapshot(RG.FIX_REL, release=13)):
+        return _compute()
+
+
+def _compute() -> dict:
     rows, info, res = [], {}, {}
     strong = {h: D.strongest(D.load(h, "dev")) for h in S.HS}
     for h in S.HS:

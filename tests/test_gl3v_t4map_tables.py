@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from models_v2.gl3v.common import fixrel
 from models_v2.gl3v.t4map import frames as Fr, inputs as In, regime as Rg, tables as Tb
 
 TK = [f"T{i:02d}" for i in range(17)]
@@ -235,10 +236,16 @@ def test_build_refuses_missing_keys_and_rv_mismatch():
         Fr.build(hyb, {"X": [opp.assign(f=-opp["f"])]})
 
 
-def _fake_root(tmp_path, tps):
+def _fake_root(tmp_path, tps, archive=True, release=12, live=True):
+    """Фальшивый корень. Манифест R12 — АРХИВ `FIX/arhiv/FIX_h5_ac7437be.json` (`release` 12, коммит `93f1170d…`; так его ждёт `fixrel`, Л21-К);
+    живой `FIX/FIX_h5.json` — другой (имитация R15: чужой id канала, несуществующий файл ряда): читать его нельзя."""
     fix = tmp_path / "docs/otchety/gl3v/FIX"
-    fix.mkdir(parents=True)
-    (fix / "FIX_h5.json").write_text(json.dumps({"hybrid": {"id": "T4C9H5.F", "frame": {"file": "hyb.parquet", "forecast": "lnf", "log": True}}}), encoding="utf-8")
+    (fix / "arhiv").mkdir(parents=True)
+    hyb = {"hybrid": {"id": "T4C9H5.F", "frame": {"file": "hyb.parquet", "forecast": "lnf", "log": True}}}
+    if archive:
+        (fix / "arhiv" / "FIX_h5_ac7437be.json").write_text(json.dumps({"release": release, "commit": "93f1170d2bf5" + "0" * 28} | hyb), encoding="utf-8")
+    if live:
+        (fix / "FIX_h5.json").write_text(json.dumps({"release": 15, "commit": "15" * 20, "hybrid": {"id": "T4C9H5.F.R15", "frame": {"file": "net_takogo.parquet", "forecast": "lnf", "log": True}}}), encoding="utf-8")
     n = len(tps)
     pd.DataFrame({"date": pd.bdate_range("2021-12-01", periods=n), "ticker": "AAA", "tp": pd.to_datetime(tps), "y": 1e-4, "lnf": np.log(1e-4)}).to_parquet(tmp_path / "hyb.parquet")
     return tmp_path
@@ -248,6 +255,16 @@ def test_hybrid_dev_keeps_only_tplus_up_to_2021(tmp_path):
     root = _fake_root(tmp_path, ["2021-12-20", "2021-12-31", "2022-01-03", "2022-01-10"])
     d = Fr.hybrid_dev(5, root)
     assert len(d) == 2 and d["tp"].max() == pd.Timestamp("2021-12-31")
+
+
+def test_hybrid_dev_reads_archive_not_live_and_refuses_without_archive_or_other_release(tmp_path):
+    """Л21-К: канал гибрида — из архива R12; живой манифест (R15) не читается; нет архива или в нём иной выпуск — отказ, а не живой."""
+    tps = ["2021-12-20", "2021-12-31"]
+    assert len(Fr.hybrid_dev(5, _fake_root(tmp_path / "a", tps))) == 2
+    with pytest.raises(fixrel.NoRelease):
+        Fr.hybrid_dev(5, _fake_root(tmp_path / "b", tps, archive=False))
+    with pytest.raises(fixrel.NoRelease):
+        Fr.hybrid_dev(5, _fake_root(tmp_path / "c", tps, release=13))
 
 
 def test_mutation_target_beyond_2021_is_caught_15(tmp_path, monkeypatch):

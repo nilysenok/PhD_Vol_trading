@@ -2,7 +2,9 @@
 Боевые отчёты не перезаписываются: каталог отчётов подменяется на tmp_path; реестр читается из tmp_path."""
 from __future__ import annotations
 
+import contextlib
 import inspect
+import json
 import pickle
 
 import numpy as np
@@ -10,7 +12,9 @@ import pandas as pd
 import pytest
 
 from models_v2.gl3v.common import reestr
+from models_v2.gl3v.stat import series as S
 from models_v2.gl3v.t4c2 import chan as C2
+from models_v2.gl3v.t4c9 import repfix9 as FX
 from models_v2.gl3v.t4c6 import ladder as LD, rep, rep_cmp as CMP, rep_full as RFU, rep_tab as T, reg as REG, run
 
 
@@ -94,17 +98,79 @@ def test_cmp_hybrid_frame_drops_2026_dates_and_keeps_keys():
     assert fr["date"].tolist() == list(pd.to_datetime(["2017-01-03", "2025-12-30"])) and np.allclose(fr["f"], [2.0, 3.0]) and np.allclose(fr["rv"], [2.0, 3.0])
 
 
-def test_cmp_check_by_snapshot_when_fix_changed(tmp_path, monkeypatch):
-    monkeypatch.setattr(CMP, "DOC", tmp_path)
-    csv = pd.DataFrame({"h": [1, 5, 22], "model": ["m"] * 3, "kind": ["точная"] * 3, "p1": [0.5, 0.5, 0.5]}).to_csv(index=False)
-    (tmp_path / "C6_CMP.csv").write_text(csv, encoding="utf-8")
-    (tmp_path / "C6_CMP.md").write_text(CMP.md_of(csv, "oldfix") + "\n", encoding="utf-8")
-    monkeypatch.setattr(CMP, "fix_sha", lambda: "newfix")
-    monkeypatch.setattr(CMP, "rows", lambda: (_ for _ in ()).throw(AssertionError("при переизданном FIX отчёт не пересчитывается")))
-    assert CMP.outputs(check=True) == {}
-    (tmp_path / "C6_CMP.md").write_text(CMP.md_of(csv, "oldfix") + "\nпривкус\n", encoding="utf-8")
-    with pytest.raises(SystemExit):
+def _arch(tmp_path, monkeypatch, tag="ARCH") -> tuple:
+    """Фальшивый архив выпуска (три манифеста `FIX_h<h>_r15t.json`), `repfix9.ARH` указывает на него; (пути, sha выпуска как в шапке отчёта)."""
+    d = tmp_path / "arhiv"
+    d.mkdir()
+    for h in (1, 5, 22):
+        v = {"h": h, "model": "M", "role": "exact", "series_id": f"{tag}.{h}", "kl": "KL1", "recommended": False, "n_inputs": 3, "series": {}, "numbers": {"m17_dev": 0.5}}
+        (d / f"FIX_h{h}_r15t.json").write_text(json.dumps({"release": 7, "commit": "c0ffee00", "versions": [v]}), encoding="utf-8")
+    monkeypatch.setattr(FX, "ARH", d)
+    paths = FX.archive_paths("r15t")
+    return paths, FX.sha_of(paths)
+
+
+def _cmp_world(tmp_path, monkeypatch, rec, p1=0.5):
+    """Отчёт C6 записан при выпуске `rec`; живой sha — другой («newfix»); `rows` — заглушка, фиксирующая, КАКОЙ манифест видят расчёты (снимок и версии)."""
+    doc = tmp_path / "doc"
+    doc.mkdir()
+    monkeypatch.setattr(CMP, "DOC", doc)
+    monkeypatch.setattr(rep, "DOC", doc)
+    seen = {}
+
+    def rows():
+        seen["snap"] = S._SNAP
+        seen["ids"] = {h: [v["series_id"] for v in S.fix_versions(h)] for h in (1, 5, 22)}
+        return [dict(h=5, model="m", kind="точная", p1=p1, p_boot=0.4)]
+
+    monkeypatch.setattr(CMP, "rows", rows)
+    monkeypatch.setattr(CMP, "fix_sha", lambda: rec)
+    rep.sync(CMP.outputs(check=False), check=False)                       # запись при выпуске rec
+    monkeypatch.setattr(CMP, "fix_sha", lambda: "newfix")                 # FIX переиздан
+    seen.clear()
+    return seen
+
+
+def test_cmp_check_recomputes_under_release_archive_when_fix_changed(tmp_path, monkeypatch):
+    """Было: при переизданном FIX — сверка md с csv, числа не пересчитывались (`rows` бросал AssertionError, ждали `{}`). Стало: ПЕРЕСЧЁТ под манифестом выпуска с sha шапки (архив);
+    сохранено: подделка md/csv обнаруживается (раньше — SystemExit внутри `outputs`, теперь — расхождение в `sync --check`)."""
+    paths, rec = _arch(tmp_path, monkeypatch)
+    seen = _cmp_world(tmp_path, monkeypatch, rec)
+    out = CMP.outputs(check=True)
+    assert out and f"sha {rec}" in out["C6_CMP.md"] and "newfix" not in out["C6_CMP.md"], "в шапке — sha выпуска отчёта, не живой"
+    assert seen["snap"] is not None and seen["ids"] == {1: ["ARCH.1"], 5: ["ARCH.5"], 22: ["ARCH.22"]}, "расчёт видит манифест выпуска (архив), не живой"
+    assert S._SNAP is None, "снимок снят после пересчёта"
+    assert rep.sync(out, check=True) == []
+    monkeypatch.setattr(CMP, "rows", lambda: [dict(h=5, model="m", kind="точная", p1=0.01, p_boot=0.4)])  # числа в архиве выпуска иные — пересчёт это видит (раньше сверка md/csv пропускала)
+    assert rep.sync(CMP.outputs(check=True), check=True) == ["C6_CMP.csv", "C6_CMP.md"]
+    monkeypatch.setattr(CMP, "rows", lambda: [dict(h=5, model="m", kind="точная", p1=0.5, p_boot=0.4)])
+    (CMP.DOC / "C6_CMP.md").write_text((CMP.DOC / "C6_CMP.md").read_text(encoding="utf-8") + "\nпривкус\n", encoding="utf-8")
+    assert rep.sync(CMP.outputs(check=True), check=True) == ["C6_CMP.md"]
+
+
+def test_cmp_check_refuses_without_release_archive(tmp_path, monkeypatch):
+    """Нет архива выпуска с записанным sha — отказ `FixNotFound` (не живой манифест и не сверка md/csv)."""
+    _, rec = _arch(tmp_path, monkeypatch)
+    _cmp_world(tmp_path, monkeypatch, rec)
+    (tmp_path / "arhiv2").mkdir()
+    monkeypatch.setattr(FX, "ARH", tmp_path / "arhiv2")
+    with pytest.raises(FX.FixNotFound):
         CMP.outputs(check=True)
+
+
+@pytest.mark.parametrize("mutant", ["resolve_live", "no_snapshot"])
+def test_cmp_mutants_reading_live_or_without_snapshot_are_caught(tmp_path, monkeypatch, mutant):
+    """Мутанты: (resolve_live) выпуск находится как «живой» (`FX.resolve` → живые пути); (no_snapshot) `use_snapshot` пуст.
+    Расчёт видит живой манифест, а не архив: предикат честной версии (`ids == архив`) ложен — тест выше упал бы."""
+    _, rec = _arch(tmp_path, monkeypatch)
+    seen = _cmp_world(tmp_path, monkeypatch, rec)
+    if mutant == "resolve_live":
+        monkeypatch.setattr(CMP.FX, "resolve", lambda sha: FX.live_paths())
+    else:
+        monkeypatch.setattr(CMP.S, "use_snapshot", lambda snap: contextlib.nullcontext())
+    CMP.outputs(check=True)
+    assert seen["ids"][5] != ["ARCH.5"]
+    assert (seen["snap"] is None) == (mutant == "no_snapshot")
 
 
 def test_full_inputs_need_full_file_when_accepted_and_b0_must_match(tmp_path, monkeypatch):

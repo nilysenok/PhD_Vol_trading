@@ -3,11 +3,10 @@
 Full — только принятое на dev: ряд читается из `T4C8H<h>.F.full_h<h>.parquet` (`run_full calc`, пара `T4C8H<h>.F.full` зарегистрирована до счёта); непринятое — F ≡ B0, новых расчётов нет.
 Рядом всегда печатается часть 2022–2025 отдельной строкой (толкование (114): вне окна выбора, справочно, не выбор).
 Сравнение — `stat` без правки (импорт): точные версии HAR-J, XGBoost, LightGBM (`final_rows.base_frames`, (98)), DM Ньюи–Уэста (HLN, одностороннее «F лучше»), бутстрап, Холм m = 9 (3 h × 3 модели, семейство H1).
-FIX читается только для самостоятельных моделей; sha трёх файлов — в шапке `C8_FULL.md`. Если FIX переиздан после записи, `--check` сверяет отчёт со своей же таблицей `C8_FULL_STATS.csv` (классы № 178/215)."""
+FIX читается только для самостоятельных моделей; sha трёх файлов — в шапке `C8_FULL.md`. Если FIX переиздан после записи, `--check` пересчитывает статистику под манифестом выпуска с записанным sha из архива `FIX/arhiv` (классы № 178/215); нет архива — отказ."""
 from __future__ import annotations
 
 import hashlib
-import io
 
 import numpy as np
 import pandas as pd
@@ -16,6 +15,7 @@ from models_v2.gl3v.common import evalq, m17 as M17, stats
 from models_v2.gl3v.stat import core, final_rows as FR, final_stat as FS, series as S
 from models_v2.gl3v.t4c2 import chan as C2
 from models_v2.gl3v.t4c4 import tabs
+from models_v2.gl3v.t4c9 import repfix9 as FX
 from models_v2.gl3v.t4c8 import ladder as LD, rep_tab as T, run_full as RF
 
 DOC = C2.ROOT / "docs/otchety/gl3v/T4/C8"
@@ -128,9 +128,10 @@ def outputs(check: bool = False) -> dict:
     fsha = fix_sha()
     if check and csv_p.exists() and md_p.exists():
         rec = next((ln.split("sha ")[1].split(" ")[0].rstrip(".") for ln in md_p.read_text(encoding="utf-8").splitlines() if "FIX на момент записи" in ln), "")
-        if rec and rec != fsha:                                                         # FIX переиздан после записи: статистика — из собственной таблицы отчёта
-            sts, fsha = pd.read_csv(io.StringIO(csv_p.read_text(encoding="utf-8"))), rec
-            return {"C8_FULL.md": md_of(sts, tls, srs, fsha)} | {n: v for n, v in _csv(tls, sts).items() if n != "C8_FULL_STATS.csv"}
+        if rec and rec != fsha:                                                         # FIX переиздан после записи: статистика — пересчёт под манифестом своего выпуска (архив по sha шапки); нет архива — `FixNotFound`
+            with S.use_snapshot(FX.snapshot_of(FX.resolve(rec))):
+                sts = stat_table(stat_rows())
+            return {"C8_FULL.md": md_of(sts, tls, srs, rec)} | _csv(tls, sts)
     sts = stat_table(stat_rows())
     return {"C8_FULL.md": md_of(sts, tls, srs, fsha)} | _csv(tls, sts)
 

@@ -2,7 +2,7 @@
 
 Всё через `models_v2/gl3v/stat/` без правки: `ni_fix.most_accurate` (точная по М17 dev), `tek_rows.base_version` (рекомендованная), `S.version_frames` (full), `final_rows.compare` (DM по D_t М17, бутстрап, интервал).
 Ряд гибрида — F цикла 7 (F ≡ B0, если на dev ничего не принято). Холм — по объявленному семейству из 18 строк (3 h × 3 модели × {точная, рекомендованная}); m = 18; строки резерва и цикла 4 — справочные.
-FIX — на момент записи: sha трёх файлов в шапке `C7_CMP.md`. `--check` пересчитывает, только если sha FIX совпал; иначе (FIX переиздан после записи, классы № 178/215) сверяет `C7_CMP.md` с `C7_CMP.csv`."""
+FIX — на момент записи: sha трёх файлов в шапке `C7_CMP.md`. `--check` пересчитывает под живым манифестом, если sha FIX совпал; иначе (FIX переиздан после записи, классы № 178/215) — под манифестом выпуска с записанным sha из архива `FIX/arhiv` (`repfix9.resolve`); нет архива — отказ."""
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +13,7 @@ import pandas as pd
 
 from models_v2.gl3v.common import stats
 from models_v2.gl3v.t4c2 import chan as C2
+from models_v2.gl3v.t4c9 import repfix9 as FX
 from models_v2.gl3v.t4c4 import tabs  # noqa: F401
 from models_v2.gl3v.stat import final_rows as FR, final_stat as FS, ni_fix, series as S, tek_rows
 from models_v2.gl3v.t4c7 import ladder as LD, rep_full, rep_tab as T
@@ -82,12 +83,14 @@ def outputs(check: bool = False) -> dict:
     if check and md_p.exists() and csv_p.exists():
         old = md_p.read_text(encoding="utf-8")
         rec = next((ln.split("sha ")[1].split(" ")[0] for ln in old.splitlines() if ln.startswith("FIX на момент записи")), "")
-        if rec != fix_sha():
-            csv = csv_p.read_text(encoding="utf-8")
-            if md_of(csv, rec) + "\n" != old:
-                raise SystemExit("C7_CMP.md не равен генерации из C7_CMP.csv (FIX переиздан, сверка по снимку)")
-            return {}
+        if rec != fix_sha():                                       # FIX переиздан: пересчёт под манифестом СВОЕГО выпуска (архив по sha шапки), нет архива — `FixNotFound`
+            with S.use_snapshot(FX.snapshot_of(FX.resolve(rec))):
+                return _build(rec)
+    return _build(fix_sha())
+
+
+def _build(sha_fix: str) -> dict:
     rs = rows()
     adjust(rs)
     csv = table(rs).to_csv(index=False)
-    return {"C7_CMP.csv": csv, "C7_CMP.md": md_of(csv, fix_sha()) + "\n"}
+    return {"C7_CMP.csv": csv, "C7_CMP.md": md_of(csv, sha_fix) + "\n"}
