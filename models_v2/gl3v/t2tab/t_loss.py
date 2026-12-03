@@ -46,18 +46,42 @@ def xgb(r: dict, f: dict) -> tuple:
     return obj, met
 
 
+# Путь обучения по ряду: (функции для проверки по тексту, подпись целевой функции, подпись метрики); нет ряда — общий путь t3/core.py::fit_step
+FIT_PATH = {
+    "T3S2.R2": ((("t3s2/fit.py", "fit_model"), ("t3/eng.py", "matrix"), ("t3/eng.py", "_params")),
+                "t3s2/fit.py, fit_model; t3/eng.py, matrix и _params", "t3s2/fit.py, fit_model"),
+    "T3c5.F2f": ((("t3/c2core.py", "fit_one"), ("t3/c2core.py", "matrix2")),
+                 "t3/c2core.py, fit_one; matrix2", "t3/c2core.py, fit_one"),
+    "T3c3.F3": ((("t3c3/fit.py", "fit_noes"), ("t3/c2core.py", "matrix2")),
+                "t3c3/fit.py, fit_noes; t3/c2core.py, matrix2", "t3c3/fit.py, fit_noes: fit без eval_set"),
+}
+
+
+def _fit_sig(sid) -> tuple:
+    """(подпись целевой функции, подпись метрики) исполняемого пути ряда; функции проверены по тексту файлов, нет — отказ."""
+    if sid not in FIT_PATH:
+        return "t3/core.py, fit_step", "t3/core.py, fit_step"
+    funcs, so, sm = FIT_PATH[sid]
+    for f, fn in funcs:
+        if not re.search(rf"^def {fn}\(", (src.GL / f).read_text(encoding="utf-8"), re.M):
+            raise SystemExit(f"t_loss.FIT_PATH[{sid}]: функции {fn} нет в {f}")
+    return so, sm
+
+
 def lgb(r: dict, f: dict) -> tuple:
     sp = r.get("spec") or {}
     if not sp or not f["lgb_patience"] or not f["lgb_eps"]:
         return _no("метаданные ряда или код LightGBM", "t3/core.py, ряд *.s42.json"), _no("метрика ранней остановки", "t3/core.py, ряд *.s42.json")
     keys = r.get("explicit_loss_keys", [])
-    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(keys, 'умолчание LGBMRegressor')} (t3/core.py, fit_step; {r.get('loss_json')})")
+    so, sm = _fit_sig(r.get("series_id"))
+    obj = (f"L2 (regression) по ln(RV + {f['lgb_eps']}); objective и metric {_explicit(keys, 'умолчание LGBMRegressor')} ({so}; {r.get('loss_json')})")
     if sp.get("metric") == "qlike" and f["lgb_qlike_eval"]:
-        met = f"QLIKE (пользовательская eval_metric eng.qlike_eval, t3/c2core.py, fit_one) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']}"
+        met = f"QLIKE (пользовательская eval_metric eng.qlike_eval, {sm if r.get('series_id') in FIT_PATH else 't3/c2core.py, fit_one'}) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']}"
     elif sp.get("metric") == "qlike":
         met = _no("пользовательская метрика QLIKE в коде", "t3/c2core.py")
     else:
-        met = f"l2 (умолчание) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']} (t3/core.py, fit_step)"
+        met = f"l2 (умолчание) на блоке ES (esy={sp.get('esy')}); patience {f['lgb_patience']} ({sm})"
+
     if r.get("kind") == "NOES":
         met += "; kind=NOES (в метаданных: ES-блок шага не используется для обучения — поле n_es_unused); " + _no("прямое описание NOES", "ряд .s42.json, t3/c2core.py")
     return obj, met
