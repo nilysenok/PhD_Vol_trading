@@ -587,14 +587,17 @@
   {
    "h": 1,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json: cfg), значений HP в них нет; cfg.hp = json",
    "kl": "KL1",
-   "meta": null,
+   "meta": "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json",
    "model": "XGBoost",
    "n_inputs": 120.0,
    "recommended": true,
+   "retr": 1,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
-   "series_id": "UPR8.XG1.I120"
+   "series_id": "UPR8.XG1.I120",
+   "xgboost": null
   },
   {
    "explicit_loss_keys": [],
@@ -728,14 +731,17 @@
   {
    "h": 5,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json: cfg), значений HP в них нет; cfg.hp = h0",
    "kl": "KL1",
-   "meta": null,
+   "meta": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json",
    "model": "XGBoost",
    "n_inputs": 5.0,
    "recommended": true,
+   "retr": 1,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
-   "series_id": "UPR8.XG5.I5"
+   "series_id": "UPR8.XG5.I5",
+   "xgboost": null
   },
   {
    "explicit_loss_keys": [],
@@ -896,14 +902,17 @@
   {
    "h": 22,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json: cfg), значений HP в них нет; cfg.hp = json",
    "kl": "KL0",
-   "meta": null,
+   "meta": "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json",
    "model": "XGBoost",
    "n_inputs": 1.0,
    "recommended": true,
+   "retr": 2,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "simple",
-   "series_id": "UPR8.XG22.L6"
+   "series_id": "UPR8.XG22.L6",
+   "xgboost": null
   },
   {
    "explicit_loss_keys": [],
@@ -960,8 +969,10 @@
   {
    "h": 22,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда есть (data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json: cfg), значений HP в них нет",
    "kl": "KL0",
+   "lightgbm": "4.6.0",
+   "meta": "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json",
    "model": "LightGBM",
    "n_inputs": 234.0,
    "recommended": true,
@@ -1006,7 +1017,11 @@
   "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json": "6dd101d0b4dff9790db8551178896632c986aa1ec52cad05109cf28b2610b1c0",
   "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json": "731db264cfce4adea421ace0716f414c0c962d2be7532d8afa2b8768aa7cc16c",
   "data/regen/gl3v/U/Us.L4.h5.s42.json": "fbf3c3a0b91d899df5ae22b4e14e1e00b8f8ea62adf86e433acec6b21d1a9c63",
+  "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json": "8bf70872849893ef3fdb763ca1e31f2d83c06426e37c8e932c9dc2735ea096c6",
   "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json": "21526b8bb6e84729d4b93c6c932db69b30b4e33852e0a9438d7f1b33119017df",
+  "data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json": "ff942e88f815da689bd8198d1e0b595598260417b750b58da33812aa85796bd3",
+  "data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json": "dcc61b382cc1329ebbf53f2a70ed2452f4c3403aa92ca70abc0624a39083d30d",
+  "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json": "74d66d25b32f63ecfb1b6a1ac40e53fc275c6b30c0e9d9c37e0b968382b8b881",
   "docs/otchety/gl3v/FIX/FIX_h1.json": "1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c",
   "docs/otchety/gl3v/FIX/FIX_h22.json": "5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6",
   "docs/otchety/gl3v/FIX/FIX_h5.json": "ce66ec7291b674cf5f5f642c5200748e50d1ffd529ebfb88eee5020cbac4f5b5",

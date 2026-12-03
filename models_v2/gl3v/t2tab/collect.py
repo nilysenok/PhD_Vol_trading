@@ -47,7 +47,7 @@ def xgb_hp(v: dict, h: int, slo: list) -> dict:
     meta, path = _meta_spec(v["series_id"], h)
     out = {"model": "XGBoost", "meta": path}
     if meta is None:
-        return {**out, "hp_kind": "нет файла метаданных ряда", "hp": {}}
+        return _cfg_only(v["series_id"], h, out)
     sp = meta["spec"]
     out["spec"] = {k: sp[k] for k in ("feat", "cols8", "split", "hp", "trees", "target", "level")}
     out["xgboost"] = meta.get("xgboost")
@@ -94,14 +94,25 @@ def _lgb_source(sid: str, h: int):
     return d, d["spec"], d["steps"], {"meta": src.rel(p)}
 
 
+def _cfg_path(sid: str):
+    """Метаданные ряда без spec (только cfg) лежат в UPR8/UPR10/UPR11 как `{sid}_dev_s42.json` или `{sid}.dev.s42.json`."""
+    for sub in ("UPR8", "UPR10", "UPR11"):
+        for name in (f"{sid}_dev_s42.json", f"{sid}.dev.s42.json"):
+            if (R / sub / name).exists():
+                return R / sub / name
+    return CFG_SRC.get(sid) and R / CFG_SRC[sid]
+
+
 def _cfg_only(sid: str, h: int, out: dict) -> dict:
-    p = R / CFG_SRC[sid] if sid in CFG_SRC else None
+    p = _cfg_path(sid)
     if p is None or not p.exists():
         return {**out, "hp_kind": "нет файла метаданных ряда", "hp": {}}
     d = json.loads(p.read_text())
-    return {**out, "hp": {}, "meta": src.rel(p), "lightgbm": d.get("lightgbm"), "retr": int(d["cfg"]["refit"]),
-            "retr_src": "cfg.refit в метаданных ряда",
-            "hp_kind": f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)"}
+    cfg = d.get("cfg") or {}
+    note = (f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет; HP — состояние R2 по коду (t3s4/fit.py: STATE = f3.STATE, t3s3/fit.py: hp = common)"
+            if sid in CFG_SRC else f"метаданные ряда есть ({src.rel(p)}: cfg), значений HP в них нет" + (f"; cfg.hp = {cfg['hp']}" if cfg.get("hp") else ""))
+    ret = {"retr": int(cfg["refit"]), "retr_src": "cfg.refit в метаданных ряда"} if cfg.get("refit") is not None else {}
+    return {**out, "hp": {}, "meta": src.rel(p), out["model"].lower(): d.get(out["model"].lower()), **ret, "hp_kind": note}
 
 
 def lgb_hp(v: dict, h: int) -> dict:

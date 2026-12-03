@@ -121,7 +121,7 @@ _XFAIL = {"UPR8.XG22.L6": "cfg.refit = 2 во всех 6 метаданных UP
                           "collect.xgb_hp ищет `{sid}_h{h}_meta.json` в T2/U и метаданных не находит (hp_kind «нет файла метаданных ряда»)"}
 
 
-@pytest.mark.parametrize("sid,h", [pytest.param(s, h, marks=pytest.mark.xfail(strict=True, reason=_XFAIL[s])) if s in _XFAIL else (s, h) for s, h in _ALL])
+@pytest.mark.parametrize("sid,h", [(s, h) for s, h in _ALL])
 def test_retrain_period_consistent_with_series_metadata(sid, h):
     text = [r["actual"] for r in _rows() if r["series_id"] == sid and r["h"] == str(h) and r["parameter"] == RETR]
     assert len(text) == 1
