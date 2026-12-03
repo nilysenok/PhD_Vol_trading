@@ -44,21 +44,21 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 1,LightGBM,T3c5.F2f,exact,да,окна обучения и переобучение,не указано,,split=P; шаг — один год (переобучение раз в год),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,происхождение значений параметров,,,по годам шагов (метаданные ряда),data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
 1,LightGBM,T3c5.F2f,exact,да,версия пакета,,,4.6.0,data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json,2.6
-5,XGBoost,T2S2.D1,exact,нет,max_depth,3-8,3–8 (int),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,n_estimators,500-2000,—,фактически деревьев нет данных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,min_child_weight,5-50,1.0–60.0 (log),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),нет в метаданных,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,число признаков,,,8,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,калибровка (КЛ),нет,,KL1,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,происхождение значений параметров,,,нет файла метаданных ряда,нет,2.6
-5,XGBoost,T2S2.D1,exact,нет,версия пакета,,,нет,нет,2.6
+5,XGBoost,T2S2.D1,exact,нет,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,min_child_weight,5-50,1.0–60.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,число признаков,,,8,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,калибровка (КЛ),нет,,KL1,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/U/T2S2/D1_h5.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/U/T2S2/D1_h5.json,2.6
+5,XGBoost,T2S2.D1,exact,нет,версия пакета,,,нет,data/regen/gl3v/U/T2S2/D1_h5.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
 5,XGBoost,UPR8.XG5.I5,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json,2.6
@@ -104,21 +104,21 @@ h,model,series_id,role,recommended,parameter,original_range,search_range,actual,
 5,LightGBM,UPR8.LG5.GF175,simple,да,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год; переобучение каждые 2 г. (cfg.refit в метаданных ряда),data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
 5,LightGBM,UPR8.LG5.GF175,simple,да,версия пакета,,,4.6.0,data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json,2.6
-22,XGBoost,T2S4.Kc,exact,нет,max_depth,3-8,3–8 (int),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,n_estimators,500-2000,—,фактически деревьев нет данных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,min_child_weight,5-50,1.0–60.0 (log),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),нет в метаданных,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,число признаков,,,1,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,калибровка (КЛ),нет,,KL0,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год (переобучение раз в год),нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,происхождение значений параметров,,,нет файла метаданных ряда,нет,2.6
-22,XGBoost,T2S4.Kc,exact,нет,версия пакета,,,нет,нет,2.6
+22,XGBoost,T2S4.Kc,exact,нет,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,subsample,0.7-0.9,0.5–1.0 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,colsample_bytree,0.5-0.8,0.4–0.9 (lin),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,min_child_weight,5-50,1.0–60.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,reg_alpha,0-1.0,0.001–5.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,reg_lambda,0-5.0,0.01–10.0 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,число признаков,,,1,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,калибровка (КЛ),нет,,KL0,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,целевая функция,MSE,,"нет источника: метаданные ряда или код XGBoost (искали: t2/steps.py, t2/ctx.py, ряд *_meta.json)",data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,метрика отбора,QLIKE (val),,"нет источника: метрика ранней остановки (искали: t2/steps.py, ряд *_meta.json)",data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,окна обучения и переобучение,не указано,,split=не задан в метаданных; шаг — один год; переобучение каждые 2 г. (cfg.refit в метаданных ряда),data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,происхождение значений параметров,,,"метаданные ряда data/regen/gl3v/U/T2S4/Kc_h22.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
+22,XGBoost,T2S4.Kc,exact,нет,версия пакета,,,нет,data/regen/gl3v/U/T2S4/Kc_h22.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,max_depth,3-8,3–8 (int),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,n_estimators,500-2000,—,в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6
 22,XGBoost,UPR8.XG22.L6,simple,да,learning_rate,0.01-0.1,0.02–0.1 (log),в таблицу не перенесено; см. метаданные ряда,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,2.6

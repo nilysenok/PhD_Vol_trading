@@ -724,14 +724,18 @@
   {
    "h": 5,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда data/regen/gl3v/U/T2S2/D1_h5.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL1",
-   "meta": null,
+   "meta": "data/regen/gl3v/U/T2S2/D1_h5.json",
    "model": "XGBoost",
    "n_inputs": 8.0,
    "recommended": false,
+   "retr": 1,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
-   "series_id": "T2S2.D1"
+   "series_id": "T2S2.D1",
+   "xgboost": null
   },
   {
    "h": 5,
@@ -897,14 +901,18 @@
   {
    "h": 22,
    "hp": {},
-   "hp_kind": "нет файла метаданных ряда",
+   "hp_kind": "метаданные ряда data/regen/gl3v/U/T2S4/Kc_h22.json; значения в таблицу не перенесены (перенос — до следующей заморозки, толкование (147) г)",
+   "hp_moved": true,
    "kl": "KL0",
-   "meta": null,
+   "meta": "data/regen/gl3v/U/T2S4/Kc_h22.json",
    "model": "XGBoost",
    "n_inputs": 1.0,
    "recommended": false,
+   "retr": 2,
+   "retr_src": "cfg.refit в метаданных ряда",
    "role": "exact",
-   "series_id": "T2S4.Kc"
+   "series_id": "T2S4.Kc",
+   "xgboost": null
   },
   {
    "h": 22,
@@ -1027,6 +1035,8 @@
   "data/regen/gl3v/T3/T3S2.R2.h5.s42.json": "9a021322a6492d3e363b7efffa81be5ac8b2e78acfcc708110a3c2a515f3ba45",
   "data/regen/gl3v/T3/T3c3.NOES.full.h22.s42.json": "6dd101d0b4dff9790db8551178896632c986aa1ec52cad05109cf28b2610b1c0",
   "data/regen/gl3v/T3/T3c5.RG4f.full.h1.s42.json": "731db264cfce4adea421ace0716f414c0c962d2be7532d8afa2b8768aa7cc16c",
+  "data/regen/gl3v/U/T2S2/D1_h5.json": "aac13a5b9ad857f279b18d76fe54656a45a866e1846ec76786a06a6b780303e2",
+  "data/regen/gl3v/U/T2S4/Kc_h22.json": "29422e37de83de92d4e00a0223d35389ec824ffbe11bc13c814b640643f93d00",
   "data/regen/gl3v/U/Us.L4.h5.s42.json": "fbf3c3a0b91d899df5ae22b4e14e1e00b8f8ea62adf86e433acec6b21d1a9c63",
   "data/regen/gl3v/UPR10/UPR10.LG22.T400.dev.s42.json": "8bf70872849893ef3fdb763ca1e31f2d83c06426e37c8e932c9dc2735ea096c6",
   "data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.json": "21526b8bb6e84729d4b93c6c932db69b30b4e33852e0a9438d7f1b33119017df",

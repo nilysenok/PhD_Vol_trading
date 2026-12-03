@@ -14,7 +14,9 @@ LGB_BASE = {"T3-FULL": "T3/T3-FULL.h{h}", "T3c5.U5": "T3/T3c5.U5.full.h{h}", "T3
             "T3c3.F3": "T3/T3c3.NOES.full.h{h}", "US.L4": "U/Us.L4.h{h}"}  # F2f = геом. среднее зёрен RG4f, F3 = NOES (T3/C5, T3/C3 карточки)
 STATE_SRC = {"T3S2.R2": ("T3/T3S2.R2.h{h}.s42.json", "T3/T3S2.R2.full.h{h}.s42.json")}  # ряды с `state` в метаданных: спецификация и HP — от US.L4 (t3s2/spec.py::spec_of)
 CFG_SRC = {"UPR8.LG5.GF175": "UPR8/UPR8.LG5.GF175_dev_s42.json",  # метаданные без spec и HP: есть cfg.refit
-           "T2S5.S1": "T2/T2S5.S1_h1_dev_s42.json"}  # метаданные есть (cfg, hp, models[].trees), файла `{sid}_h{h}_meta.json` нет
+           "T2S5.S1": "T2/T2S5.S1_h1_dev_s42.json",  # метаданные есть (cfg, hp, models[].trees), файла `{sid}_h{h}_meta.json` нет
+           "T2S2.D1": "U/T2S2/D1_h5.json",  # id внутри = T2S2.D1, h = 5, cfg.refit = 1
+           "T2S4.Kc": "U/T2S4/Kc_h22.json"}  # id внутри = T2S4.Kc, h = 22, cfg.refit = 2
 XGB_KEYS = ("max_depth", "learning_rate", "min_child_weight", "subsample", "colsample_bytree", "reg_alpha", "reg_lambda",
             "n_estimators", "early_stopping_rounds")
 LOSS_KEYS = ("objective", "eval_metric")  # заданы ли явно в параметрах XGBoost (иначе — умолчание reg:squarederror / rmse)
