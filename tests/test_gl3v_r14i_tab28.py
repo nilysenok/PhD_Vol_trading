@@ -3,6 +3,7 @@
 Оракул — прямое чтение json метаданных (`T3/T3S2.R2*.h5.s*.json`, `U/Us.L4.h5.s*.json`, `UPR8/...GF175...json`) и `t3s2/spec.py::spec_of`;
 `t2tab/collect.py` как источник ожиданий не используется (только как объект мутаций). Боевые файлы тест не пишет: мутации — monkeypatch, копии в tmp_path.
 """
+import ast
 import csv
 import json
 import shutil
@@ -695,6 +696,30 @@ def _find_key(o, key):
     return []
 
 
+def _patience_in_code(r):
+    """Числа PATIENCE из названных .py (AST: присваивание константы), без импорта."""
+    out = []
+    for p in _named(r):
+        if p.suffix == ".py" and p.exists():
+            for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+                if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "PATIENCE" for t in n.targets) and isinstance(n.value, ast.Constant):
+                    out.append(n.value.value)
+    return out
+
+
+def _metric_row_problem(r, ds):
+    """metric и esy — из spec названного json; patience — из названного кода; лишних частей в ячейке нет."""
+    a = r["actual"]
+    sp = [d["spec"] for d in ds if isinstance(d.get("spec"), dict) and "metric" in d["spec"] and "esy" in d["spec"]]
+    if len(sp) != 1:
+        return f"метрика отбора: metric/esy в spec названных json не найдены ({len(sp)})"
+    pat = _patience_in_code(r)
+    if len(pat) != 1:
+        return f"метрика отбора: patience в названном коде не найден ({pat})"
+    e = f"{sp[0]['metric']} (умолчание) на блоке ES (esy={sp[0]['esy']}); patience {pat[0]} (t3/core.py, fit_step)"
+    return "" if a == e else f"метрика отбора: {a!r} ≠ {e!r}"
+
+
 def _r2_row_problem(r):
     """Пустая строка — значение `actual` воспроизведено заново из названных файлов; иначе причина."""
     par, a = r["parameter"], r["actual"]
@@ -716,15 +741,12 @@ def _r2_row_problem(r):
         e = str(int(v["n_inputs"])) if par == "число признаков" else v["kl"]
         return "" if a == e else f"{par}: {a!r} ≠ {e!r}"
     ds = [d for _, d in _nj(r)]
-    if par in ("целевая функция", "метрика отбора"):
+    if par == "метрика отбора":
+        return _metric_row_problem(r, ds)
+    if par == "целевая функция":
         ok = ds and all(not _find_key(d, k) for d in ds for k in ("objective", "metric", "eval_metric"))
         if not ok:
             return f"{par}: в названном файле нет params без objective/metric"
-        if par == "метрика отбора":
-            esy = [x for d in ds for x in _find_key(d, "esy")]  # блок ES — не из params_h5.json
-            if not esy or f"esy={esy[0]}" not in a:
-                return f"{par}: esy в названных файлах не найден (esy={esy})"
-            return "" if "l2 (умолчание)" in a else f"{par}: {a!r}"
         return "" if a.startswith("L2 (regression)") and "не заданы" in a else f"{par}: {a!r}"
     if par == RETR:
         retr = {d["state"]["retr"] for d in ds if isinstance(d.get("state"), dict) and "retr" in d["state"]}
@@ -743,11 +765,9 @@ def _r2_row_problem(r):
 
 
 _R2_PARS = [r["parameter"] for r in _rows() if r["series_id"] == R2]
-_R2_XFAIL = {"метрика отбора": "первая строка отчёта: esy=2 в «метрика отбора» названа только params_h5.json, а блок ES (esy) в нём не лежит — "
-                               "он в spec/метаданных ряда (Us.L4, T3S2.R2.*.json), не названных в этой строке; воспроизвести только из названного нельзя"}
 
 
-@pytest.mark.parametrize("par", [pytest.param(p, marks=pytest.mark.xfail(strict=True, reason=_R2_XFAIL[p])) if p in _R2_XFAIL else p for p in _R2_PARS])
+@pytest.mark.parametrize("par", _R2_PARS)
 def test_r2_value_reproduced_from_named_source_only(par):
     r = next(r for r in _rows() if r["series_id"] == R2 and r["parameter"] == par)
     assert _r2_row_problem(r) == ""
@@ -818,3 +838,17 @@ def test_mutant_nonexistent_named_file_caught_for_r2_and_all_versions():
         bad = _src(_rows(), RETR, "data/regen/gl3v/NET/нет_такого.json", sid)
         assert _missing_sources([r for r in bad if r["series_id"] == sid]), sid
     assert _retr_named_bad(_src(_rows(), RETR, "data/regen/gl3v/U/Us.L4.h5.s42.json", "UPR8.XG22.L6"), "UPR8.XG22.L6", 22)  # другой файл ⇒ другой период
+
+
+def _metric_row(src=None, actual=None):
+    r = next(r for r in _rows() if r["series_id"] == R2 and r["parameter"] == "метрика отбора")
+    return {**r, **({"actual_source": src} if src else {}), **({"actual": actual} if actual else {})}
+
+
+def test_metric_row_ok_and_mutants_caught():
+    assert _r2_row_problem(_metric_row()) == ""
+    ok = _metric_row()["actual"]
+    assert _r2_row_problem(_metric_row(src="moex_volatility/models/lightgbm/params_h5.json"))  # источник снова только params_h5.json
+    assert _r2_row_problem(_metric_row(actual=ok.replace("esy=2", "esy=3")))
+    assert _r2_row_problem(_metric_row(actual=ok.replace("patience 50", "patience 40")))
+    assert _r2_row_problem(_metric_row(src="data/regen/gl3v/U/Us.L4.h5.s42.json"))  # кода среди названных нет ⇒ patience не воспроизводится
