@@ -95,7 +95,7 @@ def t28(hp: list) -> list:
                          "recommended": "да" if r["recommended"] else "нет", "parameter": key,
                          "original_range": o[ol][r["model"]], "search_range": (xr if r["model"] == "XGBoost" else lr).get(key, "—"),
                          "actual": _xgb_actual(r, key) if r["model"] == "XGBoost" else _lgb_actual(r, key),
-                         "actual_source": r.get("hp_src") or r.get("meta") or "нет", "docx_number": "2.6"})
+                         "actual_source": r.get("row_src", {}).get(key) or r.get("hp_src") or r.get("meta") or "нет", "docx_number": "2.6"})
         rows += _extra(r, o, facts)
     return rows
 
@@ -117,4 +117,5 @@ def _extra(r: dict, o: dict, facts: dict) -> list:
               SPLIT_GLOSS.get(sp.get("split"), f"split={sp.get('split') or 'не задан в метаданных'}") + "; шаг — " + step),
              ("происхождение значений параметров", "", r.get("hp_kind") or "нет"),
              ("версия пакета", "",r.get("xgboost") or r.get("lightgbm") or "нет")]
-    return [{**base, "parameter": p, "original_range": a, "actual": b} for p, a, b in items]
+    rs = r.get("row_src", {})  # источник строки, если значение берётся не из файла `meta` (R2)
+    return [{**base, "parameter": p, "original_range": a, "actual": b, **({"actual_source": rs[p]} if p in rs else {})} for p, a, b in items]

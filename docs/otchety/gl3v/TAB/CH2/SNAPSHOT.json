@@ -868,6 +868,15 @@
    "retr": 2,
    "retr_src": "state.retr в метаданных ряда",
    "role": "exact",
+   "row_src": {
+    "n_estimators": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/T3/T3S2.R2.full.h5.s42.json",
+    "калибровка (КЛ)": "docs/otchety/gl3v/FIX/FIX_h5.json",
+    "метрика отбора": "moex_volatility/models/lightgbm/params_h5.json",
+    "окна обучения и переобучение": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
+    "происхождение значений параметров": "data/regen/gl3v/T3/T3S2.R2.h5.s42.json; data/regen/gl3v/U/Us.L4.h5.s42.json",
+    "целевая функция": "moex_volatility/models/lightgbm/params_h5.json",
+    "число признаков": "docs/otchety/gl3v/FIX/FIX_h5.json"
+   },
    "series_id": "T3S2.R2",
    "spec": {
     "boost": "gbdt",
