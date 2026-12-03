@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from . import cell, sostav
-from .s_res import HS
+from .s_res import HS, SIMPLE, SIMPLE_H
 from .s_text import OWNER, TO_CH4
 from .slide import H1_OFF, Slide, caveat, chan, final_row, hyb, vshort
 from .src import FINAL, Src, cm, q2, q4, tab, tab_md
@@ -118,6 +118,9 @@ def _metric_rows(src: Src, n: str) -> tuple[list[list[str]], int, int]:
                 filled += r["итоговый"].strip() != ""
             cell = note if model == "Гибрид" else "—"
             rows.append(line + [f"{keys_note(n)}; {cell}" if metric == "QLIKE" else cell])
+            if model == "HAR-J":  # (142): простая (рекомендованная) HAR-J — отдельной строкой на h1 и h5, на h22 её нет; в 18 ячеек не входит
+                rows.append([metric, SIMPLE] + sum((["—", f(src.row(tab("3.8"), строка=f"{key} {SIMPLE}", столбец=f"h = {h} день")["итоговый"])]
+                                                    if h in SIMPLE_H else ["—", "—"] for h in HS), []) + [(f"{keys_note(n)}; " if metric == "QLIKE" else "") + "простая (рекомендованная) версия; на h22 строки нет"])
     return rows, filled, total
 
 

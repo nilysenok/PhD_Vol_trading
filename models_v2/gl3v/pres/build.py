@@ -15,17 +15,26 @@ from pathlib import Path
 
 from . import claims
 from .s_oth import slide14, slide16, slide24, slide25
-from .s_res import slide7, slide13
+from .s_res import SIMPLE, slide7, slide13
 from .s_text import slide3, slide4, slide5, slide6
 from .src import GL, ROOT, BuildError, Src
 
 SLIDES = ((3, slide3), (4, slide4), (5, slide5), (6, slide6), (7, slide7), (13, slide13), (14, slide14), (16, slide16), (24, slide24), (25, slide25))
+NEED_SIMPLE = {7: 5, 25: 3}  # строк «HAR-J (простая)»: слайд 7 — график 1 + таблица М17 full h1, h5 (2) + таблица статуса цели h1, h5 (2); слайд 25 — по метрике (3)
 SNAP_NAME = "PRES_SNAPSHOT.json"
 INDEX = "PRES_INDEX.md"
 
 
 def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def need_simple(num: int, text: str) -> list[str]:
+    """(142): на слайдах 7 и 25 рядом с гибридом есть строки «HAR-J (простая)» на h1 и h5 (в таблице слайда 7 и графике — строкой, в слайде 25 — по метрике), на h22 их нет."""
+    if num not in NEED_SIMPLE:
+        return []
+    rows = [ln for ln in text.splitlines() if ln.startswith("|") and f"| {SIMPLE}" in ln]
+    return [] if len(rows) >= NEED_SIMPLE[num] else [f"(142): строк «{SIMPLE}» {len(rows)}, нужно не меньше {NEED_SIMPLE[num]}"]
 
 
 def render_all(src: Src) -> dict[str, str]:
@@ -35,6 +44,7 @@ def render_all(src: Src) -> dict[str, str]:
         s = fn(src)
         text = s.render()
         bad = claims.check_text(text) + claims.check_window(text) + claims.check_ceiling(text)
+        bad += need_simple(num, text)
         if bad:
             raise BuildError(f"слайд {num}: " + "; ".join(bad))
         out[f"SLAJD_{num}.md"] = text

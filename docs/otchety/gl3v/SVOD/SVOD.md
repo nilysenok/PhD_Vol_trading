@@ -1,6 +1,6 @@
 # Сводные таблицы Ж-312, разд. 10 (общая и управления работой)
 
-Время сборки: 02.12.2026 12:29 (`date`, момент `--write`)
+Время сборки: 03.12.2026 04:49 (`date`, момент `--write`)
 
 Источники: `docs/otchety/gl3v/SVOD/{TSELI,STATUSY,OCHERED}.csv` (правит дирижёр), `docs/otchety/gl3v/M17/M17_ALL.csv`, `docs/otchety/gl3v/TAB/TAB_CELLS.csv` (печатные числа), `docs/otchety/gl3v/U/U_TABLE.csv` (простые версии), `docs/otchety/gl3v/KAL/KAL_OSN.csv` (калибровка), `docs/otchety/gl3v/{T1,T2,T3}/FIX/FIX_READY.md` и `docs/otchety/gl3v/VERIFY_R3_SIMP.md` (если есть), манифесты заморозки `docs/otchety/gl3v/FIX/FIX_h{1,5,22}.json`, проверки `docs/otchety/gl3v/VERIFY_{KAL3,T3H,R3_H1}.md`, блок `hybrid` тех же манифестов (канал гибрида действующего выпуска), `docs/otchety/gl3v/OTD/AGENTY.csv` (задачи агентов). Сборка: `python3 -W ignore -m models_v2.gl3v.svod.build --write`.
 

@@ -12,6 +12,8 @@ rel = cell.release  # номер выпуска FIX («R<n>») — из сним
 
 MODELS = ("HAR-J", "XGBoost", "LightGBM", "Гибрид", "GJR-GARCH", "LSTM", "GRU")
 HS = (1, 5, 22)
+SIMPLE = "HAR-J (простая)"  # одно имя строки простой (рекомендованной) версии во всех материалах (Ж-332, (142))
+SIMPLE_H = (1, 5)
 
 
 def _quote(S: Slide, key: str) -> str:
@@ -27,6 +29,11 @@ def _panel_2019(S: Slide, src: Src) -> None:
             r = src.row(fig("3.6"), ряд=m, x=str(h))
             line += [q3(r["первоначальная"]), q4(r["итоговая"]) if r["итоговая"] else "нет ряда"]
         rows.append(line)
+        if m == "HAR-J":  # (142): простая версия рядом с гибридом — отдельной строкой графика (тест 2019, таблица 3.5), h22 — нет
+            line = [SIMPLE]
+            for h in HS:
+                line += ["—", q4(src.row(tab("3.5"), строка=SIMPLE, столбец=f"H = {h}")["итоговый"]) if h in SIMPLE_H else "—"]
+            rows.append(line)
     head = ["модель"] + [f"{a} h{h}" for h in HS for a in ("было", "итог")]
     S.table("График: семь моделей, QLIKE, тест 2019 (М17, 17 бумаг; не вне выборки отбора, (58))", head, rows,
             "`FIG/FIG_ITOG_3.6.csv`, столбцы «первоначальная», «итоговая»; рисунок `FIG/FIG_ITOG_3.6.png`")
@@ -54,8 +61,13 @@ def expl(r: dict) -> str:
 
 def _panel_roll(S: Slide, src: Src) -> str:
     rows, n = [], ""
-    for m in ("HAR-J", "Гибрид"):
+    for m in ("HAR-J", SIMPLE, "Гибрид"):
         for h in HS:
+            if m == SIMPLE:  # (142): простая (рекомендованная) HAR-J — отдельной строкой, только h1 и h5; на h22 её нет
+                if h in SIMPLE_H:
+                    r = src.row(tab("3.6"), строка=SIMPLE, столбец=f"H = {h}")
+                    rows.append([f"{SIMPLE} h{h}", "—", "—", q4(r["итоговый"]), r["n"], expl(r)])
+                continue
             r = src.row(tab("3.6"), строка=m, столбец=f"H = {h}")
             n = r["n"]
             lab = hyb(src, h) if m == "Гибрид" else f"HAR-J (точная) h{h}"

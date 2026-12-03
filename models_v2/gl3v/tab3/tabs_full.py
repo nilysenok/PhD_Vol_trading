@@ -73,7 +73,7 @@ def t36(inp: Inputs, res, snap) -> list:
                 hx = r["hjx"]
                 out.append(mk("3.6", m, col, inp.o("3.7", lab, col), rep, ex["m17_full_cal"] if ex else None, hx["row"]["qlike_m17"], st, f"{src}; FIX_h{h} (снимок)",
                               f"{FULL}; исправленный — точная версия на своих ключах (FIX)", len(r["keys"]),
-                              f"основная строка HAR-J — точная (сильнейшая) версия {hx['meta']['label']} ((142)); статус цели HAR-J — по рекомендованной версии, в строке «HAR-J (простая)»"))
+                              f"основная строка HAR-J — версия {hx['meta']['label']} ((142)); статус цели HAR-J — по рекомендованной версии, в строке «HAR-J (простая)»"))
                 out.append(mk("3.6", "HAR-J (простая)", col, None, None, None, fin, "посчитано", f"FIX_h{h} (снимок)", FULL, len(r["keys"]),
                               f"{state}; простая (рекомендованная) версия {meta['label']}; исходного числа диссертации у неё нет (число диссертации — у строки «HAR-J»)"))
                 continue
@@ -140,7 +140,7 @@ def t38(inp: Inputs, res, snap) -> list:
                 note = f"гибрид: {res[h]['meta'][m]['label']}; печать — прежний гибрид V1" if m == "Гибрид" else ""
                 if m == "HAR-J":  # (142): рядом с гибридом основная строка — точная версия; печать и воспроизведение — числа диссертации
                     fin = res[h]["hjx"]["row"][key]
-                    note = f"HAR-J: {res[h]['hjx']['meta']['label']} — точная (сильнейшая) версия рядом с гибридом ((142))" + (f"; рекомендованная — строка «{lab} HAR-J (простая)»" if differs else "")
+                    note = f"HAR-J: {res[h]['hjx']['meta']['label']} — версия рядом с гибридом ((142))" + (f"; рекомендованная — строка «{lab} HAR-J (простая)»" if differs else "")
                 out.append(mk("3.8", row, col, inp.o("3.9", row, col), rep, None, fin, st, f"{src}; MET_SPEC.md", f"{FULL}; RMSE/MAE — пул строк, уровни RV, ×10⁴",
                               len(res[h]["keys"]), (note + "; " if note else "") + "одна версия модели на все три метрики"
                               + ("; исправленный столбец не заполняется: версия одна" if m != "HAR-J" else "; исправленный столбец не заполняется")))
