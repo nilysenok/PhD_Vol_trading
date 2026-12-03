@@ -654,3 +654,167 @@ def test_pinned_versions_f2f_f3_r2_keep_values_equal_metadata():
     for k in HPL:
         assert by("T3c3.F3")[k] == _g(p[k]), k
     assert by("T3c5.F2f")["num_leaves"].split(" ")[0] == "7" and by(R2)["n_estimators"] == _r2_expect()["trees"]
+
+
+# ---- (9) Л17-Т: значение строк R2 воспроизводится ТОЛЬКО из файлов, названных в actual_source этой строки
+def _named(r):
+    return [ROOT / x.strip() for x in r["actual_source"].split(";")]
+
+
+def _nj(r):
+    """Названные файлы строки → [(путь, json)]; отсутствие файла — проблема на стороне вызывающего."""
+    return [(p, _j(p)) for p in _named(r) if p.exists() and p.suffix == ".json"]
+
+
+def _hp22(r):
+    for _, d in _nj(r):
+        v = ((d.get("spec") or {}).get("hp_by_year") or {}).get("2022") if isinstance(d, dict) else None
+        if v:
+            return v
+    return None
+
+
+def _trees_text(r):
+    t = [s["n_trees"] for _, d in _nj(r) for s in (d.get("steps") or []) if 2017 <= s["year"] <= 2025]
+    return f"среднее {_g(sum(t) / len(t))} (мин {min(t)}, макс {max(t)})" if t else None
+
+
+def _fix_row(r):
+    for _, d in _nj(r):
+        for v in d.get("versions", []):
+            if v.get("series_id") == R2:
+                return v
+    return None
+
+
+def _find_key(o, key):
+    if isinstance(o, dict):
+        return ([o[key]] if key in o else []) + [x for v in o.values() for x in _find_key(v, key)]
+    if isinstance(o, list):
+        return [x for v in o for x in _find_key(v, key)]
+    return []
+
+
+def _r2_row_problem(r):
+    """Пустая строка — значение `actual` воспроизведено заново из названных файлов; иначе причина."""
+    par, a = r["parameter"], r["actual"]
+    miss = [str(p) for p in _named(r) if not p.exists()]
+    if miss:
+        return f"{par}: названного файла нет {miss}"
+    if par in HP7:
+        hp = _hp22(r)
+        if hp is None:
+            return f"{par}: в названных файлах нет spec.hp_by_year['2022']"
+        return "" if a.split(" ")[0] == _g(hp[par]) else f"{par}: {a.split(' ')[0]!r} ≠ {_g(hp[par])}"
+    if par == "n_estimators":
+        e = _trees_text(r)
+        return "" if e == a else f"{par}: {a!r} ≠ {e!r} (steps названных файлов)"
+    if par in ("число признаков", "калибровка (КЛ)"):
+        v = _fix_row(r)
+        if v is None:
+            return f"{par}: в названных файлах нет версии {R2}"
+        e = str(int(v["n_inputs"])) if par == "число признаков" else v["kl"]
+        return "" if a == e else f"{par}: {a!r} ≠ {e!r}"
+    ds = [d for _, d in _nj(r)]
+    if par in ("целевая функция", "метрика отбора"):
+        ok = ds and all(not _find_key(d, k) for d in ds for k in ("objective", "metric", "eval_metric"))
+        if not ok:
+            return f"{par}: в названном файле нет params без objective/metric"
+        if par == "метрика отбора":
+            esy = [x for d in ds for x in _find_key(d, "esy")]  # блок ES — не из params_h5.json
+            if not esy or f"esy={esy[0]}" not in a:
+                return f"{par}: esy в названных файлах не найден (esy={esy})"
+            return "" if "l2 (умолчание)" in a else f"{par}: {a!r}"
+        return "" if a.startswith("L2 (regression)") and "не заданы" in a else f"{par}: {a!r}"
+    if par == RETR:
+        retr = {d["state"]["retr"] for d in ds if isinstance(d.get("state"), dict) and "retr" in d["state"]}
+        split = {d["spec"]["split"] for d in ds if isinstance(d.get("spec"), dict) and "split" in d["spec"]}
+        ok = len(retr) == 1 and f"переобучение каждые {next(iter(retr))} г." in a and len(split) == 1 and f"split={next(iter(split))}" in a
+        return "" if ok else f"{par}: retr {retr}, split {split} ≠ {a!r}"
+    if par == "происхождение значений параметров":
+        com = [d for d in ds if isinstance(d.get("state"), dict) and d["state"].get("hp") == "common"]
+        us = [p for p, d in _nj(r) if (d.get("spec") or {}).get("hp_by_year")]
+        ok = com and us and "state.hp = common" in a and all(str(p.relative_to(ROOT)) in a for p in us)
+        return "" if ok else f"{par}: {a!r}"
+    if par == "версия пакета":
+        v = [d["lightgbm"] for d in ds if "lightgbm" in d]
+        return "" if v and a == v[0] else f"{par}: {a!r} ≠ {v}"
+    return f"{par}: нет правила воспроизведения"
+
+
+_R2_PARS = [r["parameter"] for r in _rows() if r["series_id"] == R2]
+_R2_XFAIL = {"метрика отбора": "первая строка отчёта: esy=2 в «метрика отбора» названа только params_h5.json, а блок ES (esy) в нём не лежит — "
+                               "он в spec/метаданных ряда (Us.L4, T3S2.R2.*.json), не названных в этой строке; воспроизвести только из названного нельзя"}
+
+
+@pytest.mark.parametrize("par", [pytest.param(p, marks=pytest.mark.xfail(strict=True, reason=_R2_XFAIL[p])) if p in _R2_XFAIL else p for p in _R2_PARS])
+def test_r2_value_reproduced_from_named_source_only(par):
+    r = next(r for r in _rows() if r["series_id"] == R2 and r["parameter"] == par)
+    assert _r2_row_problem(r) == ""
+
+
+def test_r2_has_all_15_rows_covered_by_oracle():
+    assert len(_R2_PARS) == 15
+    assert not [p for p in _R2_PARS if _r2_row_problem(next(r for r in _rows() if r["series_id"] == R2 and r["parameter"] == p)).endswith("нет правила воспроизведения")]
+
+
+# остальные версии: названные файлы существуют; период переобучения — из названного файла
+_VERS = sorted({(r["series_id"], int(r["h"])) for r in _rows()})
+
+
+def _missing_sources(rows):
+    return [f"{r['series_id']} {r['parameter']}: {p}" for r in rows for p in _named(r) if not p.exists()]
+
+
+def _retr_named_bad(rows, sid, h):
+    r = [r for r in rows if r["series_id"] == sid and r["h"] == str(h) and r["parameter"] == RETR][0]
+    vals = set()
+    for _, d in _nj(r):
+        st, cfg = d.get("state"), d.get("cfg")
+        for v in ((st.get("retr") if isinstance(st, dict) else None), (cfg.get("refit") if isinstance(cfg, dict) else None)):
+            if v is not None:
+                vals.add(int(v))
+    t = r["actual"]
+    if len(vals) > 1:
+        return [f"{sid}: в названных файлах разные периоды {vals}"]
+    n = vals.pop() if vals else None
+    if n is None:
+        return [f"{sid}: {t!r} при отсутствии поля"] if "каждые" in t else []
+    if n == 1:
+        return [] if "раз в год" in t and "каждые" not in t else [f"{sid}: refit 1, {t!r}"]
+    return [] if f"переобучение каждые {n} г." in t and "раз в год" not in t else [f"{sid}: refit {n}, {t!r}"]
+
+
+@pytest.mark.parametrize("sid,h", _VERS)
+def test_every_named_source_exists_and_retr_matches_named_file(sid, h):
+    rows = [r for r in _rows() if r["series_id"] == sid and r["h"] == str(h)]
+    assert rows and _missing_sources(rows) == []
+    assert _retr_named_bad(_rows(), sid, h) == []
+
+
+# ---- мутанты оракула источника (правка строк в памяти; боевые файлы не пишутся)
+def _src(rows, par, src, sid=R2):
+    return [{**r, "actual_source": src} if (r["series_id"] == sid and r["parameter"] == par) else r for r in rows]
+
+
+def test_mutant_r2_trees_source_back_to_us_l4_caught_by_oracle():
+    us = "data/regen/gl3v/U/Us.L4.h5.s42.json"
+    r = next(r for r in _src(_rows(), "n_estimators", us) if r["series_id"] == R2 and r["parameter"] == "n_estimators")
+    assert _trees_text(r) == "среднее 213.333 (мин 30, макс 332)"  # по Us.L4 выходит 213,33
+    p = _r2_row_problem(r)
+    assert "251.778" in p and "213.333" in p  # значение ячейки ≠ воспроизведённому из названного файла
+
+
+def test_mutant_r2_hp_source_without_hp_by_year_caught_by_oracle():
+    for par in HP7:
+        r = next(r for r in _src(_rows(), par, "data/regen/gl3v/T3/T3S2.R2.h5.s42.json") if r["series_id"] == R2 and r["parameter"] == par)
+        assert "hp_by_year" in _r2_row_problem(r), par
+
+
+def test_mutant_nonexistent_named_file_caught_for_r2_and_all_versions():
+    r = next(r for r in _src(_rows(), "n_estimators", "data/regen/gl3v/T3/T3S2.R2.NET.h5.s42.json") if r["series_id"] == R2 and r["parameter"] == "n_estimators")
+    assert "названного файла нет" in _r2_row_problem(r)
+    for sid, h in _VERS:
+        bad = _src(_rows(), RETR, "data/regen/gl3v/NET/нет_такого.json", sid)
+        assert _missing_sources([r for r in bad if r["series_id"] == sid]), sid
+    assert _retr_named_bad(_src(_rows(), RETR, "data/regen/gl3v/U/Us.L4.h5.s42.json", "UPR8.XG22.L6"), "UPR8.XG22.L6", 22)  # другой файл ⇒ другой период
