@@ -110,76 +110,89 @@ def expectations():
 
     # HAR-J h1: точная FINAL; простая до счёта — K1E1 (роль extra в R14); R9 — справочно (simple в R14, исключена)
     row("HAR-J h1", "HAR-J", 1, "T1-FULL-FINAL", "T1S5.h1.Z.K1E1", simple_role=None, ref="UPR11.HJ1.R9")
+    # единое определение сложности (V-PLAN, замечание 1): П · вх. · Д · Л · О · переоц.; КЛ1 — один параметр
     p = int(SLO[("1", "T1-FULL-FINAL")]["params"])
-    E.append(("HAR-J h1", 7, f"{p} параметров", "SLOZHNOST: параметры FINAL"))
-    E.append(("HAR-J h1", 7, f"{(p + 1) * 5} / {(p + 1) * 9}", "оценки FINAL dev/full = (параметры + КЛ1) × 5 / 9 якорей"))
+    E.append(("HAR-J h1", 7, f"П {p + 1} (", "SLOZHNOST: параметры FINAL + КЛ1"))
+    E.append(("HAR-J h1", 7, f"вх. {SLO[('1', 'T1-FULL-FINAL')]['features']} ", "SLOZHNOST: входы FINAL"))
+    E.append(("HAR-J h1", 7, f"О {(p + 1) * 5} / {(p + 1) * 9} ", "оценки FINAL dev/full = (параметры + КЛ1) × 5 / 9 якорей"))
     k = jload("UPR11/decisions_HJ1.json")["base"]["cx"]  # база UPR11 h1 = K1E1
-    E.append(("HAR-J h1", 8, f"{k['params']} параметров", "UPR11 cx K1E1: параметры"))
-    E.append(("HAR-J h1", 8, f"{k['estimates']} / {k['params'] * k['reest_full']}", "UPR11 cx K1E1: оценки dev/full"))
+    E.append(("HAR-J h1", 8, f"П {k['params']} ", "UPR11 cx K1E1: параметры"))
+    E.append(("HAR-J h1", 8, f"вх. {SLO[('1', 'T1S5.h1.Z.K1E1')]['features']} ", "SLOZHNOST: входы K1E1"))
+    E.append(("HAR-J h1", 8, f"О {k['estimates']} / {k['params'] * k['reest_full']} ", "UPR11 cx K1E1: оценки dev/full"))
 
     # HAR-J h5: точная E1; простая до счёта — S1 (R14 simple)
     row("HAR-J h5", "HAR-J", 5, "T1c10.E1", "UPR11.HJ5.S1")
     p = int(SLO[("5", "T1c10.E1")]["params"])
-    E.append(("HAR-J h5", 7, f"{p + 1} параметр", "SLOZHNOST: параметры E1 + КЛ1"))
+    E.append(("HAR-J h5", 7, f"П {p + 1} (", "SLOZHNOST: параметры E1 + КЛ1"))
+    E.append(("HAR-J h5", 7, f"вх. {SLO[('5', 'T1c10.E1')]['features']} ", "SLOZHNOST: входы E1"))
+    E.append(("HAR-J h5", 7, f"О {(p + 1) * 5} / {(p + 1) * 9} (оценка)", "оценки E1: параметры × 5 / 9 якорей (в карточке HJ5 dev 105 — оценка)"))
     s1 = cx_step("UPR11/decisions_HJ5.json", "UPR11.HJ5.S1")
-    E.append(("HAR-J h5", 8, f"{s1['params']} параметров", "UPR11 cx S1: параметры"))
-    E.append(("HAR-J h5", 8, f"{s1['estimates']} оценок", "UPR11 cx S1: оценки dev"))
+    E.append(("HAR-J h5", 8, f"П {s1['params']} (", "UPR11 cx S1: параметры"))
+    E.append(("HAR-J h5", 8, f"вх. {SLO[('5', 'UPR11.HJ5.S1')]['features']} ", "SLOZHNOST: входы S1"))
+    E.append(("HAR-J h5", 8, f"О {s1['estimates']} / {s1['params'] * s1['reest_full']} ", "UPR11 cx S1: оценки dev; full = параметры × переоценок full"))
 
     # HAR-J h22: только точная
     row("HAR-J h22", "HAR-J", 22, "UPR8.HJ22.N1")
     n1 = cx_step("UPR8/decisions_HJ22.json", "UPR8.HJ22.N1")
-    E.append(("HAR-J h22", 7, f"{n1['params']} параметров", "UPR8 cx N1"))
+    kk = [s for s in jload("UPR8/decisions_HJ22.json")["steps"] if s.get("id") == "UPR8.HJ22.N1"][0]["cfg"]["k"]
+    a_dev, a_full = (5, 9) if kk == 1 else (3, 5)  # якоря: раз в год 5 / 9, раз в 2 года 3 / 5
+    E.append(("HAR-J h22", 7, f"П {n1['params']} (", "UPR8 cx N1: параметры"))
+    E.append(("HAR-J h22", 7, f"вх. {n1['features']} ", "UPR8 cx N1: входы"))
+    E.append(("HAR-J h22", 7, f"О {n1['params'] * a_dev} / {n1['params'] * a_full} (оценка)", f"оценки N1 = параметры × якоря (k = {kk})"))
 
     # XGBoost
     row("XGBoost h1", "XGBoost", 1, "T2S5.S1", "UPR8.XG1.I120", ref="T2H.Kv")
+    def boost(conf, col, cx, tag, o_text, features=None):
+        """Поля бустинга в ячейке: П —, вх., Д, Л, О (схема якорей × зёрна, текст О — по карточке/схеме), переоц."""
+        E.append((conf, col, "П — ·", f"{tag}: параметров у деревьев нет"))
+        E.append((conf, col, f"вх. {int(features if features is not None else cx['features'])} ", f"{tag}: входы"))
+        if "trees" in cx:
+            E.append((conf, col, f"Д {ru(cx['trees'], 1) if cx['trees'] != int(cx['trees']) else int(cx['trees'])} ", f"{tag}: деревья"))
+        E.append((conf, col, f"Л {ru(cx['leaves'], 1) if cx['leaves'] != int(cx['leaves']) else int(cx['leaves'])} ", f"{tag}: листья"))
+        E.append((conf, col, f"О {o_text}", f"{tag}: оценки dev / full (якоря × зёрна)"))
+
+    def anch(k, seeds):  # якоря dev / full × зёрна: раз в год 5 / 9, раз в 2 года 3 / 5 (карточки HJ5, XG5 XL6)
+        a, f = (5, 9) if k == 1 else (3, 5)
+        return f"{a * seeds} / {f * seeds}"
+
     b = base_cx("UPR8/decisions_XG1.json")
-    E.append(("XGBoost h1", 7, f"{int(b['features'])} вход", "UPR8 XG1 base_cx: входы"))
-    E.append(("XGBoost h1", 7, ru(b["leaves"], 1), "UPR8 XG1 base_cx: листья"))
+    boost("XGBoost h1", 7, b, "UPR8 XG1 base_cx", anch(1, 1) + " (оценка")
     c = cx_step("UPR8/decisions_XG1.json", "UPR8.XG1.I120")
-    E.append(("XGBoost h1", 8, f"{int(c['features'])} вход", "I120 cx: входы"))
-    E.append(("XGBoost h1", 8, f"{int(c['trees'])} деревьев", "I120 cx: деревья"))
-    E.append(("XGBoost h1", 8, ru(c["leaves"], 1), "I120 cx: листья"))
+    boost("XGBoost h1", 8, c, "I120 cx", anch(1, 3) + " (оценка")
 
     row("XGBoost h5", "XGBoost", 5, "T2S2.D1", "UPR8.XG5.I5")
     sd = SLO[("5", "T2S2.D1")]
-    E.append(("XGBoost h5", 7, f"{sd['features']} вход", "SLOZHNOST D1: входы"))
-    E.append(("XGBoost h5", 7, f"{sd['params']} лист", "SLOZHNOST D1: листья на модель"))
+    E.append(("XGBoost h5", 7, f"вх. {sd['features']} ", "SLOZHNOST D1: входы"))
+    E.append(("XGBoost h5", 7, f"Л {sd['params']} ", "SLOZHNOST D1: листья на модель"))
+    E.append(("XGBoost h5", 7, f"О {anch(1, 3)} (оценка", "D1: якоря × 3 зерна, раз в год"))
     c = cx_step("UPR8/decisions_XG5.json", "UPR8.XG5.I5")
-    E.append(("XGBoost h5", 8, f"{int(c['features'])} вход", "I5 cx: входы"))
-    E.append(("XGBoost h5", 8, ru(c["trees"], 1), "I5 cx: деревья"))
-    E.append(("XGBoost h5", 8, ru(c["leaves"], 1), "I5 cx: листья"))
+    boost("XGBoost h5", 8, c, "I5 cx", "30 / 54 (3 зерна")  # 30 / 54 — карточка XG5 § 2, обучений dev / full у I5
 
     row("XGBoost h22", "XGBoost", 22, "T2S4.Kc", "UPR8.XG22.L6")
     b = base_cx("UPR8/decisions_XG22.json")
-    E.append(("XGBoost h22", 7, f"{int(b['trees'])} дерев", "UPR8 XG22 base_cx: деревья"))
-    E.append(("XGBoost h22", 7, f"{int(b['leaves'])} лист", "UPR8 XG22 base_cx: листья"))
+    boost("XGBoost h22", 7, b, "UPR8 XG22 base_cx", anch(2, 1) + " (оценка")
     c = cx_step("UPR8/decisions_XG22.json", "UPR8.XG22.L6")
-    E.append(("XGBoost h22", 8, f"{int(c['trees'])} дерев", "L6 cx: деревья"))
-    E.append(("XGBoost h22", 8, f"{int(c['leaves'])} лист", "L6 cx: листья"))
+    boost("XGBoost h22", 8, c, "L6 cx", anch(2, 3) + " (оценка")
 
     # LightGBM
     row("LightGBM h1", "LightGBM", 1, "T3c5.F2f")
     b = base_cx("UPR10/decisions_LG1.json")
-    E.append(("LightGBM h1", 7, f"{int(b['features'])} признак", "UPR10 LG1 base_cx: признаки"))
-    E.append(("LightGBM h1", 7, ru(b["trees"], 1), "UPR10 LG1 base_cx: деревья"))
-    E.append(("LightGBM h1", 7, ru(b["leaves"], 1), "UPR10 LG1 base_cx: листья"))
+    boost("LightGBM h1", 7, b, "UPR10 LG1 base_cx", anch(1, 3) + " (оценка")
 
     row("LightGBM h5", "LightGBM", 5, "T3S2.R2", "UPR8.LG5.GF175")
     sr = SLO[("5", "T3S2.R2")]
-    E.append(("LightGBM h5", 7, f"{sr['features']} признак", "SLOZHNOST R2: признаки"))
-    E.append(("LightGBM h5", 7, f"{sr['params']} лист", "SLOZHNOST R2: листья шага 2021"))
+    E.append(("LightGBM h5", 7, f"вх. {sr['features']} ", "SLOZHNOST R2: признаки"))
+    E.append(("LightGBM h5", 7, f"Л {sr['params']} ", "SLOZHNOST R2: листья шага 2021"))
+    E.append(("LightGBM h5", 7, f"О {anch(2, 3)} (оценка", "R2: якоря × 3 зерна, раз в 2 года"))
     c = cx_step("UPR8/decisions_LG5.json", "UPR8.LG5.GF175")
-    E.append(("LightGBM h5", 8, f"{int(c['features'])} признак", "GF175 cx: признаки"))
-    E.append(("LightGBM h5", 8, f"{int(c['trees'])} деревьев", "GF175 cx: деревья"))
-    E.append(("LightGBM h5", 8, f"{int(c['leaves'])}", "GF175 cx: листья"))
+    boost("LightGBM h5", 8, c, "GF175 cx", anch(2, 3) + " (оценка")
 
     row("LightGBM h22", "LightGBM", 22, "T3c3.F3", ref="UPR10.LG22.T400")
     b = base_cx("UPR10/decisions_LG22.json")
-    E.append(("LightGBM h22", 7, ru(b["trees"], 1), "UPR10 LG22 base_cx: деревья"))
-    E.append(("LightGBM h22", 7, ru(b["leaves"], 1), "UPR10 LG22 base_cx: листья"))
+    boost("LightGBM h22", 7, b, "UPR10 LG22 base_cx", anch(1, 3) + " (оценка")
     c = cx_step("UPR10/decisions_LG22.json", "UPR10.LG22.T400")
-    E.append(("LightGBM h22", 8, ru(c["trees"], 1), "T400 cx: деревья"))
-    E.append(("LightGBM h22", 8, ru(c["leaves"], 1), "T400 cx: листья"))
+    E.append(("LightGBM h22", 8, f"Д {ru(c['trees'], 1)} ", "T400 cx: деревья"))
+    E.append(("LightGBM h22", 8, f"Л {ru(c['leaves'], 1)}", "T400 cx: листья"))
     return E
 
 
@@ -286,6 +299,70 @@ def check(text, E, verbose=True):
     except (KeyError, AttributeError, TypeError) as e:
         errs.append(f"таблица объёма не разобрана: {e!r}")
     errs += d4_checks(text, verbose)
+    errs += vplan_checks(text, verbose)
+    return errs
+
+
+def vplan_checks(text, verbose=True):
+    """V-PLAN (`VERIFY_PLAN.md`, 6 замечаний): единые поля сложности, столбец (в) и раздел 3, диапазон N и одно время счёта,
+    словарь и описания id, «по числам» у HAR-J h22, формулировка про буфер LightGBM h1."""
+    errs = []
+
+    def chk(ok, msg):
+        if verbose:
+            print(("OK  " if ok else "ERR ") + "V-PLAN: " + msg)
+        if not ok:
+            errs.append("V-PLAN: " + msg)
+
+    def cells_of(head):
+        return table_rows(section(text, head))
+
+    # 1. сложность: шесть полей в каждой непустой ячейке сложности
+    fields = ("П ", "вх. ", "Д ", "Л ", "О ", "переоц.")
+    t10 = cells_of("10. Итоговая таблица")
+    bad = [f"{c}[{i}]" for c, cs in t10.items() for i in (7, 8)
+           if len(cs) > i and not cs[i].startswith("—") and any(f not in cs[i] for f in fields)]
+    chk(not bad and len(t10) == 9, f"сложность: у всех строк все шесть полей (П, вх., Д, Л, О, переоц.); нарушения: {bad}")
+    sec10 = section(text, "10. Итоговая таблица")
+    chk("КЛ1 считается за один" in sec10 and "не записано" in sec10 and "оценка" in sec10, "раздел 10: определение полей, пометки «оценка» и «не записано»")
+    # 2. (в) и раздел 3
+    s4 = cells_of("4. Девять конфигураций")
+    chk("В2 и В3" in s4["HAR-J h5"][3] and "10 из 17" in s4["HAR-J h5"][3] and "В1" in s4["HAR-J h5"][3], "HAR-J h5, (в): S1 — только при В1; при В2/В3 её не проходит (10 из 17, 2 из 5)")
+    chk(all(s4[c][3].strip() != "—" for c in CONFS), "(в): ни у одной из девяти конфигураций нет голого «—»")
+    chk(all("потом" in s4[c][3] for c in ("LightGBM h1", "LightGBM h22")), "(в) LightGBM h1, h22: «сначала точность, потом упрощение» отдельной строкой")
+    s3 = section(text, "3. Главный вопрос")
+    chk("N2, которая ниже S1" in s3 and "выбирают ступень сложнее нынешней S1" not in s3, "раздел 3: «В3, 4 из 5» → N2 ниже S1; фраза «В2 и В3 выбирают сложнее S1» убрана")
+    # 3. N и время
+    lg5 = (LAD / "LG5/LESTNICA.md").read_text(encoding="utf-8")
+    hj1 = (LAD / "HJ1/LESTNICA.md").read_text(encoding="utf-8")
+    m1, m2 = re.search(r"добавится ещё до (\d+) строк", lg5), re.search(r"двух разбиений по вопросу 3 — ещё \+(\d+)", hj1)
+    vol = section(text, "6. Порядок и объём")
+    mt = re.search(r"→ ≤ (\d\d \d\d\d) \(при умолчаниях\)", vol)
+    if m1 and m2 and mt:
+        top = int(mt.group(1).replace(" ", "")) + int(m1.group(1)) + int(m2.group(1))
+        chk(f"**Верхняя — {ru(top, 0)}:**" in vol, f"раздел 6: верхняя граница N = {mt.group(1)} + {m1.group(1)} (LG5 § 8) + {m2.group(1)} (HJ1, вопрос 3) = {ru(top, 0)}")
+    else:
+        chk(False, "раздел 6: условия верхней границы N не найдены в карточках LG5 / HJ1")
+    chk("до получаса" not in text and "меньше часа" not in text and text.count("менее часа") >= 3 and "07:36" not in text, "время счёта одно — «менее часа»; устаревшие «до получаса», «меньше часа», «07:36» убраны")
+    # 4. словарь и описания id
+    gl = section(text, "Словарь")
+    items = [l for l in gl.splitlines() if l.startswith("- **")]
+    need = ("КЛ0 / КЛ1", "Решение (42)", "База клетки", "В1 / В2 / В3", "K1E1")
+    chk(10 <= len(items) <= 15 and all(n in gl for n in need), f"словарь: {len(items)} пунктов (10–15) и обязательные термины {need}")
+    ids = ["DJ", "E2", "DW", "N2", "P1", "P3", "P5", r"XL3(?:·К[01])?", r"I4(?:·К[01])?", r"I5", r"A1\.0", r"A7\.K", r"A6\.K", r"T2H\.Kv", "D1", "D2", "L5", "L6", "K2",
+           "L0a", "L0b", "L1", "L2", "L3"]
+    t3 = "\n".join(l for l in section(text, "3. Главный вопрос").splitlines() if l.startswith("| ") and not l.startswith("|---") and "В1 → простая" not in l)
+    undescribed = []
+    for i in ids:
+        m = re.search(r"(?<![\w.])" + i + r"(?![\w.])(.{0,3})", t3)
+        if not m or not re.match(r"( \(| —| «)", m.group(1)):
+            undescribed.append(i)
+    chk(not undescribed, f"раздел 3: у первого вхождения каждого id краткое описание; без описания: {undescribed}")
+    # 5. HAR-J h22 (а); 6. буфер LightGBM h1
+    chk("по числам" in s4["HAR-J h22"][1] and "sha" in s4["HAR-J h22"][1] and "не воспроизводился" in s4["HAR-J h22"][1], "HAR-J h22 (а): «воспроизведено» по числам, ряд независимо не воспроизводился, первый шаг — сверка sha")
+    s5 = section(text, "5. Отдельные разделы")
+    chk("из трёх переносов" in s5 and "ни при каком переносе" not in s5 and "0,3596" in s5 and "0,3608" in s5, "раздел 5, LightGBM h1: буфер — «из трёх переносов, при эффекте до 2,0 % dev», 0,3596 — вне трёх прецедентов")
+    chk("круг V-PLAN" in text and "VERIFY_PLAN.md" in text, "раздел «Изменения после проверки»: круг V-PLAN")
     return errs
 
 
@@ -353,7 +430,14 @@ def main():
         caught += hit
         print(("поймана " if hit else "НЕ ПОЙМАНА ") + f"подмена базы N {base_line}")
         d4m = [("14,0–19,9", "14,0–19,4", "старая граница запаса XGBoost h5"), ("без условия (42)", "с условием (42)", "В2 с условием (42)"),
-               ("≤ 54 → N 40 140 → ≤ 40 194", "≤ 54 → N 40 140 → ≤ 40 185", "N не сходится с суммой"), ("**≈ 1974**", "**≈ 1975**", "число листьев точной LightGBM h5")]
+               ("≤ 54 → N 40 140 → ≤ 40 194", "≤ 54 → N 40 140 → ≤ 40 185", "N не сходится с суммой"), ("**≈ 1974**", "**≈ 1975**", "число листьев точной LightGBM h5"),
+               # V-PLAN: подмены, которые должны ловиться проверками замечаний
+               ("из трёх переносов (0,64", "ни при каком переносе (0,64", "V-PLAN 6: формулировка про буфер LightGBM h1"),
+               ("**Верхняя — 40 232:**", "**Верхняя — 40 194:**", "V-PLAN 3: верхняя граница N"),
+               ("менее часа (оценка; верхняя", "до получаса (оценка; верхняя", "V-PLAN 3: время счёта в Итоге"),
+               ("· Л 1856,2 ·", "·", "V-PLAN 1: поле Л снято у XGBoost h1"),
+               ("10 из 17 бумаг, 2 из 5 лет", "ничего", "V-PLAN 2: (в) HAR-J h5 без причины, по которой S1 не проходит"),
+               ("DJ («вчерашний RV + скачок»", "DJ: «вчерашний RV + скачок»", "V-PLAN 4: id без описания")]
         for old, new, what in d4m:
             hit = old in text and len(check(text.replace(old, new), E, verbose=False)) > len(errs)
             caught += hit

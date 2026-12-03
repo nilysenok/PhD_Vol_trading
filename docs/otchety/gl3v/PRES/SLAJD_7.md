@@ -14,7 +14,7 @@
 |---|---|---|
 | GJR-GARCH к HAR-J, % (тест 2019, h1) | +37 | расчёт: (GJR − HAR-J) / HAR-J, простая версия HAR-J, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv` |
 | GJR-GARCH к HAR-J, % (тест 2019, h5) | +80 | расчёт: (GJR − HAR-J) / HAR-J, простая версия HAR-J, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv` |
-| GJR-GARCH к HAR-J, % (тест 2019, h22) | +94 | расчёт: (GJR − HAR-J) / HAR-J, простая версия HAR-J, `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv` |
+| GJR-GARCH к HAR-J, % (тест 2019, h22) | +94 | расчёт: (GJR − HAR-J) / HAR-J, точная версия HAR-J (простой версии нет), `TAB/TAB_ITOG_3.1.csv`, `TAB/TAB_ITOG_3.5.csv` |
 | Вывод H1 по трём горизонтам | подтверждена частично | `STAT/FINAL_ZH5.csv`, `STAT/R11_ZNACH.csv` · H1, все три горизонта · «Вывод», «Статус, 2022–2025» |
 | p Холма окна 2022–2025: H1.4, h1 | 0,0044 | `STAT/R11_ZNACH.csv` · H1.4, h1 · «p Холма, 2022–2025» |
 | p Холма окна 2022–2025: H1.4, h5 | 0,2257 | `STAT/R11_ZNACH.csv` · H1.4, h5 · «p Холма, 2022–2025» |

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from ..tab3 import simple as T
 from .cell import SNAP
@@ -12,6 +13,25 @@ from .src import GL, Src
 
 T2019 = f"{GL}/TAB/T2019/T2019.csv"
 SIMPLE_H = (1, 5)
+
+
+def vers_label(h: int) -> str:
+    """Подпись версии HAR-J, чей ряд показан на h: роль simple есть в манифесте FIX_h<h> — простая, иначе точная (имена — из `tab3.spec`)."""
+    if T.manifest_has(h):
+        return "простая версия HAR-J"
+    return "точная версия HAR-J (простой версии нет)"
+
+
+def problems_gjr(text: str) -> list[str]:
+    """Подпись «простая версия HAR-J» у строки GJR к HAR-J — только на горизонтах, где роль simple есть в манифесте."""
+    bad = []
+    for ln in text.splitlines():
+        m = re.match(r"\| GJR-GARCH к HAR-J, % \(тест 2019, h(\d+)\)", ln)
+        if m:
+            h = int(m[1])
+            if vers_label(h) not in ln:
+                bad.append(f"(144): GJR к HAR-J h{h}: подпись версии должна быть «{vers_label(h)}»")
+    return bad
 
 
 def _f4(x) -> str:
@@ -27,7 +47,7 @@ def problems7(text: str, src: Src, name: str) -> list[str]:
     snap = json.loads(src.text(SNAP))
     orc = T.oracle(snap)
     t19 = {int(r["h"]): r for r in src.rows(T2019) if r["model"] == "HAR-J" and r["tag"] == "rec"}
-    bad = []
+    bad = problems_gjr(text)
     for ln in text.splitlines():
         c = _cells(ln) if ln.startswith("|") else []
         if not c or name not in c[0]:
