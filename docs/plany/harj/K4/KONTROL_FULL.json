@@ -1,0 +1,62 @@
+{
+ "h1.full": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h5.full": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h22.full": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ }
+}

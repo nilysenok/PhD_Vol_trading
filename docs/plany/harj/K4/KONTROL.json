@@ -1,0 +1,62 @@
+{
+ "h1.dev": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    21454,
+    21454
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    21454,
+    21454
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h5.dev": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    21386,
+    21386
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    21386,
+    21386
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h22.dev": {
+  "K3.S3k": {
+   "ok": true,
+   "n": [
+    21097,
+    21097
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "K3.S3k1": {
+   "ok": true,
+   "n": [
+    21097,
+    21097
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ }
+}
