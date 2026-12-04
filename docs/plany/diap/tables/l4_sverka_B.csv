@@ -1,0 +1,3 @@
+strategy,dnej,tolko_v_odnom,dolya_vse_dni,dolya_dni_s_poziciej,dolya_dni_s_poziciej_1e-2,max_abs_diff,dnej_s_poziciej,sharpe_B_file,sharpe_B_vosstanovlen,sharpe_A
+S5,18021,0,0.998668,0.875,0.994792,0.014189,192,1.23,1.229,1.217
+S6,18021,0,0.997281,0.911871,0.996403,0.066896,556,2.031,2.029,2.059

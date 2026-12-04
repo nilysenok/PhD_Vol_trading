@@ -1,0 +1,32 @@
+  ALRS: 64 с
+  IRAO: 75 с
+  HYDR: 79 с
+  AFLT: 86 с
+  LSRG: 72 с
+  MGNT: 74 с
+  LKOH: 106 с
+  MOEX: 88 с
+  MTLR: 76 с
+  OGKB: 70 с
+  MTSS: 97 с
+  NVTK: 121 с
+  RTKM: 77 с
+  PHOR: 101 с
+  SBER: 81 с
+  TATN: 85 с
+  VTBR: 68 с
+  Numba warmup done (V4.1)
+  Numba warmup done (V4.1)
+  Numba warmup done (V4.1)
+позиции: 164092 строк; время 389 с
+strategy podhod  sharpe_ew  sharpe_sxema         sxema  napechatano_sharpe  sharpe_trading  ann_ret_pct  exposure_pct  trades_yr  max_dd_pct  win_rate_pct  korrel_S5_S6_A
+      S5      A      1.217         1.279     W2_InvVol                1.28           1.691        1.844         1.066      0.741      -1.865        57.807           0.213
+      S5      B      1.229         1.228         W1_EW                1.23           1.797        1.773         1.104      0.741      -1.894        57.807             NaN
+      S5  B_v41      1.491         1.490         W1_EW                 NaN           1.987        2.251         1.016      0.658      -1.010        57.000             NaN
+      S5      C      1.182         1.257 W3_RiskParity                1.39           2.001        1.431         0.666      0.629      -1.341        59.739             NaN
+      S5      D      1.221         1.388 W3_RiskParity                1.39           1.696        1.725         0.711      0.517      -1.150        64.952             NaN
+      S6      A      2.059         2.057         W1_EW                2.06           2.755        3.705         3.086      1.972      -4.664        61.384             NaN
+      S6      B      2.029         2.027         W1_EW                2.03           2.726        3.665         3.132      1.972      -4.696        61.384             NaN
+      S6  B_v41      2.173         2.170         W1_EW                 NaN           2.929        3.718         2.664      1.875      -3.811        64.982             NaN
+      S6      C      2.306         2.305         W1_EW                2.31           3.100        3.675         2.176      1.916      -2.649        65.195             NaN
+      S6      D      2.468         2.465         W1_EW                2.47           3.333        3.878         2.325      1.595      -2.790        65.530             NaN
