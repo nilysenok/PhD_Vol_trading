@@ -290,8 +290,12 @@ def write_all():
     (TREND / "CHEST_KRUG1.md").write_text(krug1_md())
     import chest_doc2 as D2
     import chest_doc3 as D3
+    import chest_doc4 as D4
+    import chest_itog_doc as ID
     D2.write_all()
-    return D3.write_all()
+    D3.write_all()
+    D4.write_all()
+    return ID.write_all()
 
 
 if __name__ == "__main__":

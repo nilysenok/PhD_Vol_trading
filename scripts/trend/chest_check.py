@@ -82,15 +82,27 @@ def _sprav(bad):
 def _docs(bad):
     import chest_doc2 as D2
     import chest_doc3 as D3
-    for fn, text in (("CHEST_RAZBOR.md", CD.razbor_md), ("CHEST_KRUG1.md", CD.krug1_md), ("CHEST_KRUG2.md", D2.krug2_md), ("CHEST_KRUG3.md", D3.krug3_md)):
+    import chest_doc4 as D4
+    import chest_itog_doc as ID
+    for fn, text in (("CHEST_RAZBOR.md", CD.razbor_md), ("CHEST_KRUG1.md", CD.krug1_md), ("CHEST_KRUG2.md", D2.krug2_md), ("CHEST_KRUG3.md", D3.krug3_md),
+                     ("CHEST_KRUG4.md", D4.krug4_md), ("CHEST_ITOG.md", ID.itog_md)):
         p = CD.TREND / fn
         if not p.exists() or p.read_text() != text():
             bad.append(f"{fn} не равен пересборке из выходов")
+
+
+def _k4(bad):
+    """Круг 4 и итог: META/OBSH пересобираются из выходов (sha сверены), таблица выбора и бутстрап/DSR/честная половина итога равны пересчёту."""
+    import chest_itog as IT
+    import chest_k4 as K4
+    K4.check(bad)
+    IT.check(bad)
 
 
 def check():
     bad = []
     _reestr(bad)
     _sprav(bad)
+    _k4(bad)
     _docs(bad)
     return bad

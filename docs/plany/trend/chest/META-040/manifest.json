@@ -1,0 +1,48 @@
+{
+ "name": "META-040",
+ "num": 49,
+ "config": "правило отбора для года Y выбирается по прошлому: из пяти правил (R-040, O3-040, OB-040, UZ-040, VSE-SR) — то, у которого наибольший торговый Шарп портфеля с равными весами по 17 бумагам после комиссии 0,05 % на честных псевдовневыборочных годах 2019 … Y−1 (отдельно для S3 и S4; параметры каждого года y — только по данным до 1 января y); в году Y действуют позиции выбранного правила",
+ "cfg": {
+  "name": "META-040",
+  "num": "49",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "meta",
+  "years": "()"
+ },
+ "derived_from": {
+  "R-040": "eaee046feadba93cd83a1156256453316b7b8890069a7384cbf16bc837890d08",
+  "O3-040": "651b84b29d7b8c26ae7f5b3db5be7b57557323d21d516d168996e3f2679c1211",
+  "OB-040": "4ac63a1d7609fdacbc353e828fcf5df92f255ce6b9044c87718f93d1aa0495cf",
+  "UZ-040": "5f7bd41f2ad28bf1e2ccdd8f405e07f7743575266e10fbb9dd97ca7291ff6c23",
+  "VSE-SR": "d9e09e1ec152185326c01b1945efd02086c0812ca26a75eb8166eed0fd17ee09",
+  "pseudo/R-040": "e136125013d48a97356015739397221e9e3025f53223041e9b8f0c145a222d21",
+  "pseudo/O3-040": "28c72c3a263088f6aa3a9092a48d05cf68beb842f391435c24e20199006421db",
+  "pseudo/OB-040": "8d71cb17acf5d5dd30b145e59f5ee3103c40af80704508935b40c52298b92e93",
+  "pseudo/UZ-040": "71a6eaefb348e7cd7c693a2d9d24e3a419cc5273726372e0a4cd62f4aa364046",
+  "pseudo/VSE-SR": "41412dd8923c006fe9c4bf31229dab1d50d024c10c2af8eaabc43e76f4b769ab"
+ },
+ "cutoff": "2026-02-27",
+ "wall_sec": 516.3,
+ "started": "2026-12-05 00:35:50",
+ "sha256": {
+  "daily_positions.parquet": "241be31a2c3df6c4c0256029bd6042ba55c5ce6b705fd7ac6fc78127a6c2a9a6",
+  "params.csv": "024bf2b3dfcf69f0b7ce19aa1e73422a9f5827b8b13b8672b3cbf35b6e0c642c"
+ },
+ "pseudo_years": [
+  2019,
+  2020,
+  2021
+ ]
+}

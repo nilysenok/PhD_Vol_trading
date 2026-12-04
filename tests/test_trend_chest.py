@@ -278,7 +278,7 @@ def test_krug2_matches_card_and_krug1_text_unchanged():
     assert by["OBD-040"].common == "rank_ret" and by["OBK-040"].common == "rank_rr"
     assert by["VSE-SR"].vse and by["VSE-SR"].ensemble == "gridmean" and by["VSE-GOL"].ensemble == "gridvote"
     assert all(c.bar == "excl" for c in cs) and all(c.common for c in cs if not c.vse)
-    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 2                                     # круг 3 добавил 10 вариантов (№ 39–48); счёт кругов 1–2 не менялся
+    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 8 + 2                                 # круг 3 добавил 10 вариантов (№ 39–48), круг 4 — 8 (№ 49–56); счёт кругов 1–2 не менялся
     assert [c.num for c in CL.krug1() + cs] == list(range(1, 37))
     # описание варианта круга 1 не изменилось (его читают манифесты и --check)
     assert CL.all_cfgs()["OB-040"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
@@ -629,6 +629,196 @@ def test_krug3_text_and_diag_known_answers():
     assert K3.top_pct([9, 8, 0, 0], year, 0, topn=2) == pytest.approx((0.125 + 0.375) / 2)      # лучшие по обучению — наборы 0, 1: процентили 0,125 и 0,375
     assert K3.top_pct([0, 0, 8, 9], year, 0, topn=2) == pytest.approx((0.875 + 0.625) / 2)
     assert list(K3.common_top({"A": np.array([3.0, 2.0, 1.0]), "B": np.array([0.0, 2.0, 1.0])}, 1)) == [1]    # средние ранги наборов 0, 1, 2: 2; 1,5; 2,5
+
+
+# ───────────── круг 4 (Л15): карточка, META, стягивание, бутстрап, «без бумаги», сдвиг, DSR N = 56 ─────────────
+def test_krug4_matches_card():
+    cs = CL.krug4()
+    assert [c.num for c in cs] == list(range(49, 57)) and len({c.name for c in cs}) == 8 and all(c.bar == "excl" for c in cs)
+    by, allc = {c.name: c for c in cs}, CL.all_cfgs()
+    assert by["META-040"].derived == "meta" and by["OBSH-040"].derived == "blend" and not any(c.derived for c in CL.krug1() + CL.krug2() + CL.krug3())
+    assert by["OB1-040"].ensemble == "single" and by["OB1-040"].common == "rank" and CS.NSETS["single"] == 1
+    assert by["OBW-040"].pool == "grid" and by["OBW-040"].common == "rank" and allc["OB-040"].pool == "top30"
+    assert [by[n].comm for n in ("OB-020", "OB-080", "OBM-080")] == [0.0020, 0.0080, 0.0080] and by["OBM-080"].common == "rank_med"
+    assert by["OBU30-040"].ensemble == "mean30" and CS.NSETS["mean30"] == 30 and CS.STEP["mean30"] == 30
+    assert CL.META_RULES == ("R-040", "O3-040", "OB-040", "UZ-040", "VSE-SR") and all(n in allc for n in CL.META_RULES)
+    assert [c.num for c in CL.krug1() + CL.krug2() + CL.krug3() + cs] == list(range(1, 37)) + list(range(39, 57))
+    assert len({by["OB1-040"].sel_key(), by["OBU30-040"].sel_key(), allc["OB-040"].sel_key()}) == 1                # делят отбор с OB-040
+    assert by["OBW-040"].sel_key() != allc["OB-040"].sel_key() and by["OB-080"].sel_key() == by["OBM-080"].sel_key() != by["OB-020"].sel_key()
+    assert [CL.free_decisions(by[n]) for n in ("OB1-040", "OBW-040", "OBSH-040")] == [4, 4, 4]
+    assert "пул кандидатов — вся грубая сетка" in by["OBW-040"].describe() and by["OB1-040"].describe().count("без ансамбля") == 1
+
+
+def test_pseudo_years_rows_window_and_grid_pool(mods):
+    c = ctx_of(mods, synth())
+    sel, arrs = CS.stage1(c, replace(CFG, lit=True, comm=0.0, years=(2019, 2020)), ["single"])
+    rows = CS.final_rows(c, arrs["single"])
+    assert {r[5] for r in rows} == {2019, 2020} and {r[1] for r in rows} == {"S3_Donchian", "S4_Supertrend"}
+    for Y in (2019, 2020, 2021):                                                     # псевдо-годы: окно обучения заканчивается до 1 января Y
+        assert c.dates[CS.window(c, Y, CFG)[2] - 1] < pd.Timestamp(f"{Y}-01-01")
+    assert len(CS.grid_pool(c, "S3")) == 4 * 118 and len(CS.grid_pool(c, "S4")) == 12 * 118
+    assert all(x[2] == CS.grid_pool(c, "S3")[0][2] for x in CS.grid_pool(c, "S3"))        # исполнение — первый элемент сетки у всех
+
+
+def _syn_pos(means, seed, tickers=("A", "B")):
+    """Позиции 1 на все дни 2019–2022; дневная доходность — нормальная, среднее по годам из means {год: среднее}."""
+    d, rows = pd.bdate_range("2019-01-01", "2022-12-30"), []
+    for s in ("S3", "S4"):
+        for t in tickers:
+            g = np.random.default_rng((seed, ord(s[1]), ord(t))).normal(0, 0.005, len(d)) + np.array([means[x.year] for x in d])
+            rows.append(pd.DataFrame({"date": d, "ticker": t, "strategy": s, "year": d.year, "position": 1.0, "daily_gross_return": g}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_meta_chooses_by_years_before_Y_only_and_mutation_including_Y():
+    import chest_k4 as K4
+    good = _syn_pos({2019: 0.002, 2020: 0.002, 2021: 0.002, 2022: -0.004}, 1)       # хорош на прошлом, плох в году Y = 2022
+    bad = _syn_pos({2019: -0.002, 2020: -0.002, 2021: -0.002, 2022: 0.050}, 2)      # плох на прошлом, очень хорош в году Y
+    t = K4.past_table({"good": good, "bad": bad}, years=(2022,))
+    assert K4.choice_of(t) == {("S3", 2022): "good", ("S4", 2022): "good"}
+    assert (t.groupby(["strategy", "rule"])["n_days"].first() == len(pd.bdate_range("2019-01-01", "2021-12-31"))).all()       # три года, не четыре
+    bad_y = bad.assign(daily_gross_return=np.where(bad["date"] >= "2022-01-01", 5.0, bad["daily_gross_return"]))              # порча года Y ничего не меняет
+    assert K4.past_table({"good": good, "bad": bad_y}, years=(2022,)).equals(t)
+    mut = K4.past_table({"good": good, "bad": bad}, years=(2023,))                   # мутация: прошлое включает год Y (оценка «до 1 января Y + 1»)
+    assert K4.choice_of(mut) == {("S3", 2023): "bad", ("S4", 2023): "bad"} and K4.choice_of(mut) != {("S3", 2023): "good", ("S4", 2023): "good"}
+    with pytest.raises(ValueError):
+        K4.choice_of(pd.DataFrame([{"strategy": "S3", "test_year": 2022, "rule": r, "chosen": 1} for r in "ab"]))
+
+
+def _raw(rule_pos, years=(2022, 2023)):
+    rows = [(f"{y}-01-03", "S3_Donchian", "daily", "A", "A", y, rule_pos, rule_pos * 0.01) for y in years]
+    return pd.DataFrame(rows, columns=["date", "strategy", "tf", "ticker", "approach", "test_year", "position", "daily_gross_return"]).assign(date=lambda d: pd.to_datetime(d["date"]))
+
+
+def test_assemble_meta_takes_year_from_chosen_rule_and_blend_is_half_and_half():
+    import chest_k4 as K4
+    a, b = _raw(1.0), _raw(-1.0)
+    m = K4.assemble_meta({("S3", 2022): "a", ("S3", 2023): "b"}, {"a": a, "b": b})
+    assert list(m["position"]) == [1.0, -1.0] and list(m["test_year"]) == [2022, 2023]
+    assert list(K4.assemble_meta({("S3", 2022): "b", ("S3", 2023): "a"}, {"a": a, "b": b})["position"]) == [-1.0, 1.0]
+    bl = K4.assemble_blend(_raw(1.0), _raw(0.0))                                     # стягивание: ½ · 1 + ½ · 0
+    assert list(bl["position"]) == [0.5, 0.5] and list(bl["daily_gross_return"]) == pytest.approx([0.005, 0.005])
+    assert list(K4.assemble_blend(_raw(1.0), _raw(-1.0))["position"]) == [0.0, 0.0] and list(K4.assemble_blend(_raw(1.0), _raw(0.0), w=1.0)["position"]) == [1.0, 1.0]
+    with pytest.raises(ValueError):                                                  # наборы строк разные — ошибка, а не молчаливое объединение
+        K4.assemble_blend(_raw(1.0), _raw(0.0, years=(2022,)))
+
+
+def test_block_bootstrap_blocks_seed_and_coverage_and_mutation_without_blocks():
+    import chest_boot as CB
+    idx = CB.block_indices(100, 20, 50, np.random.default_rng(1))
+    assert idx.shape == (50, 100) and idx.min() >= 0 and idx.max() <= 99
+    assert (np.diff(idx[:, :20], axis=1) == 1).all() and (np.diff(idx[:, 20:40], axis=1) == 1).all()   # внутри блока дни идут подряд
+    assert (np.diff(CB.block_indices(100, 1, 50, np.random.default_rng(1))[:, :20], axis=1) != 1).any()       # блок 1 — перемешивание: подряд не идут
+    x = np.random.default_rng(5).normal(0.001, 0.01, 800)
+    a, b = CB.boot_stats(x, x, x, repeats=200), CB.boot_stats(x, x, x, repeats=200)
+    assert (a[0] == b[0]).all() and (a[1] == b[1]).all() and not (CB.boot_stats(x, x, x, seed=1, repeats=200)[0] == a[0]).all()   # seed воспроизводит
+    true_sr, hits = 0.0008 / 0.01 * np.sqrt(252), 0
+    for k in range(40):                                                              # интервал содержит истинный Шарп в большинстве независимых синтетик
+        y = np.random.default_rng(100 + k).normal(0.0008, 0.01, 1000)
+        sh, rt = CB.boot_stats(y, y, y, repeats=300)
+        s = CB.summarize(sh, rt, 0.0)
+        hits += s["sharpe_lo"] <= true_sr <= s["sharpe_hi"]
+    assert hits / 40 >= 0.75
+    reg = np.concatenate([np.random.default_rng(k).normal(0.004 * (-1) ** k, 0.005, 60) for k in range(20)])      # режимы по 60 дней: блоки сохраняют разброс
+    w = lambda blk: np.subtract(*np.percentile(CB.boot_stats(reg, reg, reg, block=blk, repeats=400)[0], [95, 5]))  # noqa: E731
+    assert w(20) > 1.4 * w(1)                                                        # бутстрап без блоков (мутация) занижает интервал на сериях с режимами
+    s = CB.summarize(np.array([-1.0, 0.5, 1.0, 2.0]), np.array([1.0, 2.0, 3.0, 4.0]), 0.9)
+    assert s["share_above_target"] == 0.5 and s["share_above_zero"] == 0.75
+
+
+def _st_state(ranks, extra=False):
+    """Состояние отбора для трёх наборов и бумаг A…: ранги наборов (строка = набор) по бумагам → Шарп = −ранг; extra — набор 99 только в пуле последней бумаги, лучший у всех."""
+    sy, tk = ("S3", 2022), list("ABCD")[:len(ranks[0])]
+    base = [({"dc_window": 10 + i}, {"initial_sl_mult": 2.0}, {"consec_entry": 1}) for i in range(len(ranks))]
+    ext = [({"dc_window": 99}, {"initial_sl_mult": 2.0}, {"consec_entry": 1})]
+    pools = {t: {sy: {"pool": [(*x, 0.0) for x in base + (ext if extra and t == tk[-1] else [])]}} for t in tk}
+    union = {sy: CR.union_sets(pools, sy, tk)}
+    evals = {t: {sy: _ev_sets([-ranks[i][j] for i in range(len(ranks))] + ([10.0] if extra else []))} for j, t in enumerate(tk)}
+    return {"pools": pools, "union": union, "evals": evals, "dates": {t: {} for t in tk}}, sy
+
+
+def test_without_ticker_second_way_excludes_ticker_from_selection_and_pool():
+    import chest_stab as ST
+    ranks = [[2, 3, 2, 2], [1, 1, 3, 3], [3, 2, 1, 1]]                               # средние ранги наборов: 2,25; 2,0; 1,75 → с D лучший 12; без D: 2,33; 1,67; 2,0 → лучший 11
+    st, sy = _st_state(ranks)
+    cfg = replace(CFG, common="rank")
+    first = lambda ex: ST.choose_without(cfg, st, ex)[0][sy][0][0]               # noqa: E731
+    assert first(None) == {"dc_window": 12} and first("D") == {"dc_window": 11} and first("A") == {"dc_window": 12}
+    assert ST.choose_without(cfg, st, "D")[1] == ["A", "B", "C"] and first("D") != first(None)    # мутация «бумага не исключена из отбора» дала бы 12
+    st2, sy = _st_state(ranks, extra=True)                                           # набор 99 — только в пуле D и лучший у всех
+    assert ST.choose_without(cfg, st2, None)[0][sy][0][0] == {"dc_window": 99}
+    out = ST.choose_without(cfg, st2, "D")[0][sy]
+    assert all(x[0] != {"dc_window": 99} for x in out) and out[0][0] == {"dc_window": 11}   # пул остальных бумаг: набор D недоступен, ранги — по A, B, C
+    full = [({"dc_window": w}, {"r": 1}, {"e": 1}) for w in (10, 11, 12)]
+    assert ST.reindex_evals(["e10", "e11", "e12"], full, [full[2], full[0]]) == ["e12", "e10"]       # критерии подмножества пула — по ключу набора, не по номеру
+
+
+def test_without_ticker_first_way_drops_only_that_ticker(monkeypatch):
+    import chest_itog as IT
+    seen = []
+    monkeypatch.setattr(IT, "port_stats", lambda pos: seen.append(sorted(pos["ticker"].unique())) or {s: (1.0, 2.0) for s in CL.STRATS})
+    pos = pd.DataFrame({"ticker": list("ABC") * 2, "strategy": "S3"})
+    r = IT.without_a(pos, tickers=list("ABC"))
+    assert seen == [["B", "C"], ["A", "C"], ["A", "B"]] and list(r["excluded"].unique()) == list("ABC") and (r["n_tickers"] == 2).all()
+    assert set(r["way"]) == {"портфель"} and len(r) == 6
+
+
+def test_shift_one_step_edges_only_chosen_strategy_and_mutation():
+    import chest_stab as ST
+    vals = [10, 15, 20, 25]
+    sets = [({"dc_window": v}, {"r": 1}, {"e": 1}, 0.5) for v in (10, 20, 25)]
+    up, m_up = ST.shift_sets(sets, vals, "dc_window", 1)
+    dn, m_dn = ST.shift_sets(sets, vals, "dc_window", -1)
+    assert [x[0]["dc_window"] for x in up] == [15, 25, 25] and m_up == 2 and [x[0]["dc_window"] for x in dn] == [10, 15, 20] and m_dn == 2
+    assert all(x[1] == {"r": 1} and x[2] == {"e": 1} and x[3] == 0.5 for x in up) and sets[0][0] == {"dc_window": 10}           # остальное и исходные наборы не тронуты
+    ch = {"A": {("S3", 2022): sets, ("S4", 2022): [({"atr_period": 10, "multiplier": 3.0}, {}, {}, 0.0)]}}
+    res, moved, total = ST.shifted(ch, "S3", vals, "dc_window", 1)
+    assert list(res["A"]) == [("S3", 2022)] and (moved, total) == (2, 3)             # другая стратегия убрана
+    assert [x[0]["dc_window"] for x in res["A"][("S3", 2022)]] == [15, 25, 25] != [x[0]["dc_window"] for x in sets]   # мутация «ничего не сдвигать» отличается
+    assert ST.same_set({"a": 25.0, "b": None}, {"a": 25}) and not ST.same_set({"a": 25, "b": 1}, {"a": 25})
+
+
+def test_restore_params_reproduces_grid_values_and_types(mods):
+    import chest_stab as ST
+    ch = ST.restore(CL.OUT / "OB-040" / "params.csv", *mods)
+    assert sorted(ch) == sorted(CS.AI.L.TICKERS) and all(len(v) == 8 for v in ch.values())          # 2 стратегии × 4 года
+    sets = ch["SBER"][("S3", 2024)]
+    assert len(sets) == 10 and all(isinstance(x[0]["dc_window"], int) for x in sets)                  # тип значения — из сетки кода (int), не float из csv
+    assert all(any(ST.same_set(x[1], g) for g in mods[1].TREND_RM_GRID_V4) for x in sets)
+
+
+def test_dsr_with_56_trials_is_harsher_than_with_36_and_trials_frame_requires_56():
+    import chest_itog as IT
+    tr = np.random.default_rng(3).normal(0.0, 0.3, 56)
+    d56, s56 = K2.dsr(0.9, tr, 1000, 0.0, 3.0, n_trials=56)
+    d36, s36 = K2.dsr(0.9, tr[:36], 1000, 0.0, 3.0, n_trials=36)
+    assert s56 > s36 > 0 and d56 < d36
+    with pytest.raises(SystemExit):
+        IT.trials_frame(pd.DataFrame({"name": [f"v{i}" for i in range(55)]}))
+    with pytest.raises(SystemExit):
+        IT.trials_frame(pd.DataFrame({"name": ["a"] * 56}))
+
+
+def test_honest_rows_over_all_trials_and_krug4_counter_known_answers():
+    import chest_doc4 as D4
+    import chest_itog as IT
+    import chest_itog_doc as ID
+    h1, h2 = list(K2.HALVES)
+    mk = lambda n, a, b, f: [{"name": n, "half": h1, "mera_pct": a, "free": f, **{f"{s}_{k}": 0.0 for s in CL.STRATS for k in CL.IND}},  # noqa: E731
+                             {"name": n, "half": h2, "mera_pct": b, "free": f, **{f"{s}_{k}": 0.0 for s in CL.STRATS for k in CL.IND}}]
+    sp = pd.DataFrame(mk("x", 10.0, 50.0, 68) + mk("y", 20.0, 15.0, 4) + mk("z", 30.0, 40.0, 0))
+    hh = IT.honest_rows(sp)
+    assert list(hh["name"]) == ["x", "y"] and list(hh["rank_on_eval"]) == [3, 2] and list(hh["n_trials"]) == [3, 3]       # как test_honest_half: выбор по одной половине, место на другой
+    r = pd.DataFrame({"num": [1, 25, 39, 49], "mera_pct": [100.0, 100.0, 100.0, 100.0]})
+    assert D4.counter(r) == (100.0, 100.0, 3) and D4.counter(r.assign(mera_pct=[100.0, 100.0, 100.0, 90.0])) == (100.0, 90.0, 0)
+    assert D4.counter(r.assign(mera_pct=[100.0, 99.0, 98.0, 97.0])) == (98.0, 97.0, 0)
+    assert D4.counter(r.assign(mera_pct=[100.0, 100.0 - 1e-12, 100.0, 100.0]))[2] == 3          # равенство в пределах 1e-9 — не улучшение
+    assert ID.planka_of(4.9) == "≤ 5 %" and ID.planka_of(-10.0) == "≤ 10 %" and ID.planka_of(20.1) == "вне 20 %"
+
+
+def test_ensemble_single_and_mean30_known_answers():
+    s = np.arange(40, dtype=float)[:, None] * np.ones((40, 2))
+    assert list(CS.combine(s, "single")) == [0.0, 0.0] and list(CS.combine(s, "mean30")) == [14.5, 14.5] and list(CS.combine(s, "mean10")) == [4.5, 4.5]
 
 
 # ───────────── тяжёлое: реальные данные ─────────────

@@ -1,0 +1,41 @@
+{
+ "name": "OBU30-040",
+ "num": 56,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: среднее 30; общие параметры на 17 бумаг: средний ранг",
+ "cfg": {
+  "name": "OBU30-040",
+  "num": "56",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "mean30",
+  "sig": "full",
+  "common": "rank",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "",
+  "years": "()"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 246.8,
+ "sum_sec": 374.2,
+ "started": "2026-12-05 00:21:09",
+ "sha256": {
+  "daily_positions.parquet": "329a516fe505427b8495429b07ca94900babb9a9f08bc6a5eeb56c2e096160d7",
+  "params.csv": "26eb0b3393b4f26b4e16ce4269db5d4522d098543108c889829b41a8f0fca302",
+  "diag.csv": "9a6c8bf2791c342fd08923e4d6677bf5453ba38cf8b62c3df0ac068bba3c864b"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

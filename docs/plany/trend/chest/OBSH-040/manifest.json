@@ -1,0 +1,35 @@
+{
+ "name": "OBSH-040",
+ "num": 51,
+ "config": "позиция = ½ позиции OB-040 + ½ позиции VSE-SR (стягивание к среднему по сетке)",
+ "cfg": {
+  "name": "OBSH-040",
+  "num": "51",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "blend",
+  "years": "()"
+ },
+ "derived_from": {
+  "OB-040": "4ac63a1d7609fdacbc353e828fcf5df92f255ce6b9044c87718f93d1aa0495cf",
+  "VSE-SR": "d9e09e1ec152185326c01b1945efd02086c0812ca26a75eb8166eed0fd17ee09"
+ },
+ "cutoff": "2026-02-27",
+ "wall_sec": 0.1,
+ "started": "2026-12-05 00:35:51",
+ "sha256": {
+  "daily_positions.parquet": "a9787a4eb167c33d1d05867b91578bda7fdfdaa71d281497cc7f58585faf152f",
+  "params.csv": "e3271ee17a795d537166cfc07ea842e320319d2212f785140ab67ee0d42111a7"
+ }
+}

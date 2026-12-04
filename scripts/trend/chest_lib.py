@@ -35,6 +35,10 @@ COMMON_RU = {"rank": "средний ранг", "ust": "доля прибыль�
 GROUPS = {"нефть и газ": ("LKOH", "TATN", "NVTK"), "финансы": ("SBER", "VTBR", "MOEX"), "энергетика": ("HYDR", "IRAO", "OGKB"),
           "сырьё": ("ALRS", "MTLR", "PHOR"), "прочие": ("MGNT", "MTSS", "RTKM", "AFLT", "LSRG")}
 HALF_LIFE = 504                                  # полураспад весов дней: 2 года × 252 сессии
+META_RULES = ("R-040", "O3-040", "OB-040", "UZ-040", "VSE-SR")
+META_TEXT = ("правило отбора для года Y выбирается по прошлому: из пяти правил (" + ", ".join(META_RULES) + ") — то, у которого наибольший торговый Шарп "
+             "портфеля с равными весами по 17 бумагам после комиссии 0,05 % на честных псевдовневыборочных годах 2019 … Y−1 (отдельно для S3 и S4; параметры "
+             "каждого года y — только по данным до 1 января y); в году Y действуют позиции выбранного правила")
 
 
 def group_of(ticker):
@@ -62,12 +66,20 @@ class Cfg:
     lit: bool = False
     vse: bool = False                            # круг 2: без отбора, вся грубая сетка (сигнал × каждая 3-я комбинация риска), исполнение как в LIT
     note: str = ""
+    pool: str = "top30"                          # круг 4: top30 — пул общих параметров = 30 лучших наборов каждой бумаги; grid — вся грубая сетка (№ 52)
+    derived: str = ""                            # круг 4: meta | blend — позиции собираются из готовых выходов (chest_k4), своего отбора нет
+    years: tuple = ()                            # годы отбора; пусто = 2022–2025 (псевдовневыборочные годы META — chest_k4.PSEUDO)
 
     def sel_key(self):
         """Всё, что влияет на отбор наборов бумаги (без способа ансамбля и без способа выбора общих): варианты с равным ключом делят отбор."""
-        return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, bool(self.common), self.lit, self.vse)
+        return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, bool(self.common), self.lit, self.vse,
+                self.pool, self.years)
 
     def describe(self):
+        if self.derived == "meta":
+            return META_TEXT
+        if self.derived == "blend":
+            return "позиция = ½ позиции OB-040 + ½ позиции VSE-SR (стягивание к среднему по сетке)"
         w = {"code": "как в коде (до конца года Y)", "expand": "с начала данных до 1 января Y", "lastK": f"последние {self.K} лет до Y",
              "fixed": "с начала данных до 1 января 2022, одни параметры на 2022–2025"}[self.window]
         parts = [f"окно: {w}", f"комиссия отбора {self.comm * 100:.2f} %", f"бар на стыке: {'исключён' if self.bar == 'excl' else 'как в заплате'}"]
@@ -80,11 +92,14 @@ class Cfg:
                                      "excess": "избыточный Шарп после комиссии (ставка — ряд репозитория, даты до 1 января Y)"}[self.criterion])
         parts.append("основной фильтр " + ("вкл" if self.main_filter else "выкл"))
         parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10",
-                      "vote30": "ансамбль: голосование 30", "vote100": "ансамбль: голосование 100"}[self.ensemble])
+                      "vote30": "ансамбль: голосование 30", "vote100": "ансамбль: голосование 100", "single": "без ансамбля: один набор",
+                      "mean30": "ансамбль: среднее 30"}[self.ensemble])
         if self.sig == "narrow":
             parts.append("узкая сетка сигнала")
         if self.common:
             parts.append("общие параметры на 17 бумаг: " + COMMON_RU[self.common])
+        if self.pool == "grid":
+            parts.append("пул кандидатов — вся грубая сетка (сигнал × каждая 3-я комбинация управления риском, исполнение — первый элемент сетки)")
         return "; ".join(parts)
 
 
@@ -131,6 +146,15 @@ def krug3():
             Cfg(name="OB100-040", num=48, common="rank", ensemble="vote100")]
 
 
+def krug4():
+    """8 вариантов карточки (CHEST_KARTOCHKA.md, круг 4, № 49–56) в порядке номеров. Все с баром стыка «исключён». № 49, 51 собираются из готовых
+    выходов (derived), остальные считает движок; пул общих параметров — как раньше, кроме № 52 (вся грубая сетка)."""
+    return [Cfg(name="META-040", num=49, derived="meta"), Cfg(name="OB1-040", num=50, common="rank", ensemble="single"),
+            Cfg(name="OBSH-040", num=51, derived="blend"), Cfg(name="OBW-040", num=52, common="rank", pool="grid"),
+            Cfg(name="OB-020", num=53, comm=0.0020, common="rank"), Cfg(name="OB-080", num=54, comm=0.0080, common="rank"),
+            Cfg(name="OBM-080", num=55, comm=0.0080, common="rank_med"), Cfg(name="OBU30-040", num=56, common="rank", ensemble="mean30")]
+
+
 def zaplata():
     """Режим «как в заплате» для № 1, 2 (бар не исключён) — сверка с do_goda_Y, do_goda_Y_kom_005 и строками б, г A_ITOG.md."""
     return [replace(c, name=c.name + "-zap", bar="zaplata", note="как в заплате (сверка)") for c in krug1()[:2]]
@@ -141,7 +165,7 @@ def baza_code():
 
 
 def all_cfgs():
-    return {c.name: c for c in krug1() + krug2() + krug3() + zaplata()}
+    return {c.name: c for c in krug1() + krug2() + krug3() + krug4() + zaplata()}
 
 
 # ---------------------------------------------------------------- цели, мера, планки
@@ -254,6 +278,10 @@ def free_decisions(cfg):
     на год (4); одни параметры на все годы — один выбор на бумагу (17); остальные — на каждую пару (бумага, год) (17 × 4 = 68)."""
     if cfg.lit or cfg.vse:
         return 0
+    if cfg.derived == "meta":                    # выбор правила — по году и стратегии (8), поверх свободных решений самого свободного из пяти правил (R-040: 68)
+        return len(YEARS) * len(STRATS) + len(L.TICKERS) * len(YEARS)
+    if cfg.derived == "blend":                   # половина — OB-040 (общие: 4 выбора), половина — без отбора
+        return len(YEARS)
     if cfg.common == "sector":
         return len(GROUPS) * len(YEARS)
     if cfg.common:

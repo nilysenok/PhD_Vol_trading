@@ -1,0 +1,41 @@
+{
+ "name": "UZ-040",
+ "num": 0,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; узкая сетка сигнала",
+ "cfg": {
+  "name": "UZ-040",
+  "num": "0",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "narrow",
+  "common": "",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "",
+  "years": "(2019, 2020, 2021)"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 51.5,
+ "sum_sec": 98.7,
+ "started": "2026-12-05 00:35:42",
+ "sha256": {
+  "daily_positions.parquet": "71a6eaefb348e7cd7c693a2d9d24e3a419cc5273726372e0a4cd62f4aa364046",
+  "params.csv": "a520db0746c90b0a69208cc1317eb6022660ba6811cd414fb990a41d54a5d3b0",
+  "diag.csv": "6701cae8572a8902abc469c7ea78908ec3e735bbdf74c760bec98665f4d2fc81"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

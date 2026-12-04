@@ -18,6 +18,7 @@ CIRCLES = (("круг 1", 1, 24), ("круг 2", 25, 36), ("круг 3", 39, 48)
 
 def krug3_md(reestr=None):
     r = CL.read_reestr() if reestr is None else reestr
+    r = r[r["num"] <= 48]                                                                  # круг 4 (№ 49–56) — в CHEST_KRUG4.md; этот текст не меняется
     rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0)]
     r3 = rk[rk["num"] >= 39].sort_values("num")
     L = ["# CHEST_KRUG3 — круг 3: честный отбор параметров A (S3, S4), Т-003", ""]
@@ -142,7 +143,7 @@ def _diag():
           "и лучший вариант из 48.", ""]
     rows = []
     r = CL.read_reestr()
-    b = CL.best(r[~r["name"].str.endswith("-zap") & (r["num"] > 0)])
+    b = CL.best(r[~r["name"].str.endswith("-zap") & (r["num"] > 0) & (r["num"] <= 48)])
     for s in CL.STRATS:
         for x in orc[orc["strategy"] == s].itertuples():
             rows.append((s, {"oracle": "оракул (лучший по году Y)", "q75": "набор на 75-м процентиле года Y"}[x.variant], CD.f(x.sharpe_excess), CD.f(x.ret, 2), CD.f(x.expo, 1)))

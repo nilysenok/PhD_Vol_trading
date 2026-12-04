@@ -1,0 +1,10 @@
+{
+ "best": "OBM-080",
+ "num": 55,
+ "engine_parts": true,
+ "sha256_positions": "5beeb3556ca16d368cd068cec05d5eecb374f6ce757746c89339267b6aa7b07d",
+ "seed": 20261204,
+ "block": 20,
+ "repeats": 2000,
+ "n_trials": 56
+}

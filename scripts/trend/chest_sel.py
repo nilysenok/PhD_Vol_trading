@@ -21,8 +21,8 @@ import perezapusk_lib as PL  # noqa: E402
 
 ROOT, COMMIT, YEARS = PL.ROOT, AS.COMMIT, AS.YEARS
 SIDS = ("S3", "S4")
-STEP = {"vote10": 10, "mean5": 5, "mean10": 10}
-NSETS = {"vote30": 30, "vote100": 100}              # сколько наборов в ансамбле (по умолчанию 10)
+STEP = {"vote10": 10, "mean5": 5, "mean10": 10, "mean30": 30}
+NSETS = {"vote30": 30, "vote100": 100, "mean30": 30, "single": 1}              # сколько наборов в ансамбле (по умолчанию 10)
 NARROW = {"S3": {"dc_window": [15, 20, 25]}, "S4": {"atr_period": [10, 14], "multiplier": [2.5, 3.0, 3.5]}}
 LIT_SP = {"S3": {"dc_window": 20}, "S4": {"atr_period": 10, "multiplier": 3.0}}
 
@@ -318,14 +318,21 @@ def eval_dates(ctx, Y, cfg):
     return None if w is None else ctx.dates[w[0]:w[2]].values.astype("datetime64[ns]").astype("int64")
 
 
+def grid_pool(ctx, sid):
+    """Пул общих параметров № 52 (OBW): вся грубая сетка — сигналы × каждая 3-я комбинация управления риском, исполнение — первый элемент сетки
+    (как в LIT и VSE). Без отбора по бумагам; критерий в записи — 0."""
+    swf, v4 = ctx.swf, ctx.v4
+    ep0 = swf.expand_grid(v4.EXEC_GRID_DAILY)[0]
+    return [(sp, rm, ep0, 0.0) for sp in swf.expand_grid(swf.SIGNAL_GRIDS[sid]) for rm in coarse_rm_of(v4)]
+
+
 def rows_for(ctx, sid, arrs):
     """Строки формата daily_positions: arrs {год: массив позиций}; 2026 — массив 2025, как run_v4_2026_fix."""
     swf, sname, rows = ctx.swf, ctx.swf.STRATEGY_NAMES[sid], []
     ys26 = swf._year_bounds(ctx.dates, 2026)[0]
-    for y in YEARS:
-        if y in arrs:
-            s, e = swf._year_bounds(ctx.dates, y)[0], swf._year_bounds(ctx.dates, y + 1)[0]
-            rows.extend(PL._rows(ctx.dates, sname, ctx.ticker, "A", y, arrs[y], ctx.lr, s, e))
+    for y in sorted(arrs):
+        s, e = swf._year_bounds(ctx.dates, y)[0], swf._year_bounds(ctx.dates, y + 1)[0]
+        rows.extend(PL._rows(ctx.dates, sname, ctx.ticker, "A", y, arrs[y], ctx.lr, s, e))
     if 2025 in arrs and ys26 < ctx.n:
         rows.extend(PL._rows(ctx.dates, sname, ctx.ticker, "A", 2026, arrs[2025], ctx.lr, ys26, ctx.n))
     return rows
@@ -335,19 +342,23 @@ def stage1(ctx, cfg, kinds):
     """Отбор по бумаге для всех (стратегия, год). Возвращает {sel: {(sid, Y): запись}, rows: {вид: строки}, params: [...]}.
     Для общих параметров (cfg.common) позиции не строятся — только пулы."""
     sel, arrs = {}, {k: {sid: {} for sid in SIDS} for k in kinds}
+    years = cfg.years or YEARS
     for sid in SIDS:
         if cfg.vse:
             g = grid_positions(ctx, sid, kinds)
-            for Y in YEARS:
+            for Y in years:
                 sel[(sid, Y)] = {"top10": [], "reserve": False, "pool": [], "mask_end": None}
                 for k, a in g.items():
                     arrs[k][sid][Y] = a
             continue
-        for Y in YEARS:
-            if cfg.window == "fixed" and Y != YEARS[0]:
-                sel[(sid, Y)] = sel.get((sid, YEARS[0]))
+        for Y in years:
+            if cfg.window == "fixed" and Y != years[0]:
+                sel[(sid, Y)] = sel.get((sid, years[0]))
             elif cfg.lit:
                 sel[(sid, Y)] = {"top10": lit_sets(ctx, sid), "reserve": False, "pool": [], "mask_end": None}
+            elif cfg.pool == "grid":
+                w = window(ctx, Y, cfg)
+                sel[(sid, Y)] = None if w is None else {"top10": [], "reserve": False, "pool": grid_pool(ctx, sid), "mask_end": w[2]}
             else:
                 w = window(ctx, Y, cfg)
                 sel[(sid, Y)] = None if w is None else select(ctx, sid, cfg, *w, Y=Y)
