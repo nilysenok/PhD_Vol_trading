@@ -110,7 +110,8 @@ def bumagi_s_vesom(d, w, god):
 
 def po_godam(st, d, rf, years=YEARS):
     """Шарп и показатели по календарным годам; ряды считаются на всём периоде, режутся по году (комиссия на границе
-    года учтена, как в L7). Доходность — два столбца: торговая (без ставки) и полная (со ставкой на свободный капитал)."""
+    года учтена, как в L7). Доходность — два столбца: торговая (без ставки) и полная (со ставкой на свободный капитал).
+    dat_v_vyhodnye — сколько дат года приходится на субботу и воскресенье (генератор их включил; делитель n/252 считает их днями)."""
     ew, pech = portfel_ravnye(d, rf, years), portfel_pechat(st, d, rf, years)
     (otr, vh), nv, ves = sdelok_po_godam(d), nulevaya_vol(d, years), vesa_po_godam(d, SHEMA_PECHATI[st], years)
     rows = []
@@ -121,7 +122,7 @@ def po_godam(st, d, rf, years=YEARS):
         me, mp = Y.metrics(e), Y.metrics(p)
         sv = bumagi_s_vesom(d, ves[y], y)
         plosk = sv["bumag_s_vesom_torguyut"] == 0
-        rows.append({"god": y, "dnej": len(e), "sharpe_ravnye_vesa": me["sharpe"], "sharpe_skhema_pechati": mp["sharpe"],
+        rows.append({"god": y, "dnej": len(e), "dat_v_vyhodnye": int((e.index.dayofweek >= 5).sum()), "sharpe_ravnye_vesa": me["sharpe"], "sharpe_skhema_pechati": mp["sharpe"],
                      "sharpe_torgovyj_ravnye_vesa": me["sharpe_trading"], "sharpe_torgovyj_skhema_pechati": mp["sharpe_trading"],
                      "dohodnost_torgovaya_pct": float(e["portfolio_return"].sum() * 100),
                      "dohodnost_polnaya_pct": float(e["portfolio_total"].sum() * 100),

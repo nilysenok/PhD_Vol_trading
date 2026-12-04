@@ -6,10 +6,10 @@
 
 ## Порядок пересборки с нуля
 1. Исходные позиции L4 (`vyhod/l4/pozicii_S5S6_daily.parquet`, эталон V0) и L2 (`tables/l2_ustojch_bumagi.csv`, `l2_svod.csv`).
-2. **L7** — эта команда. Полный прогон (позиции четырёх вариантов, ~20 минут при двух процессах, `manifest.json` → `vremya_vsego_s`) строит `vyhod/l7/` (не в git); дальше достаточно `--bez-rascheta` (3–4 с: сверка хэшей и пересчёт таблиц оценки).
+2. **L7** — эта команда. Полный прогон (позиции четырёх вариантов, ~20 минут при двух процессах, `manifest.json` → `vremya_vsego_s`) строит `vyhod/l7/` (в git); дальше достаточно `--bez-rascheta` (3–4 с: сверка хэшей и пересчёт таблиц оценки).
 3. **L6** — `python3 scripts/diap/l6_a_tablicy.py` (читает `vyhod/l7/parametry_A_varianty.csv`, `vyhod/l4`, `l2_ustojch_bumagi.csv`; без `vyhod/l7` — отказ, код 2, с указанием).
 4. **L9** — `python3 scripts/diap/l9_otchet.py` (отчёт A из таблиц L6 и L7).
-5. Проверка цепочки одной командой, ничего не пишет: `python3 scripts/diap/a_proverka.py` (l7 `--bez-rascheta --sverka`, l7 `--bez-rascheta --check`, l6 `--check`, l9 `--check`, `pytest tests/diap -k "not integr"`).
+5. Проверка цепочки одной командой, ничего не пишет: `python3 scripts/diap/a_proverka.py` (l7 `--bez-rascheta --sverka`, `--check`, `--proverka-svoda`; l6 `--check`; сверка таблиц l6 и l7 между собой — Шарп V0 при равных весах и по схеме печати, 1e-6; l9 `--check`; `pytest tests/diap -k "not integr"`). Лимит 600 с на шаг; зависший шаг и отсутствующий файл шага — `НЕ OK` (L12a).
 
 ## Команда
 `python3 scripts/diap/l7_otbory.py --vyhod docs/plany/diap/vyhod/l7 [--bez-rascheta] [--sverka] [--check] [--proverka-svoda] [--stavka <csv|parquet>] [--tablicy <каталог>] [--processy 2]`
@@ -89,5 +89,6 @@
 3. Хвост 2026 — 27 дней; П2 отличается от П1 мало, это не отдельная оценка.
 4. Сквозная проверка сдвига цен в `gross_from_prices` (`l2_yadro`) здесь не делается: оценка берёт `daily_gross_return` из файла позиций; сверка по ценам — только в проверке L2/L6.
 5. Предупреждения: в `l7_varianty.py` глушение убрано (оно дублировало глобальное `warnings.filterwarnings("ignore")` в исходном `l3_dvizhok.py:15` и legacy `strategies_walkforward_v4_1.py:26`, которые действуют при импорте); в `l7_ocenka.py` заглушены только RuntimeWarning «… encountered in matmul» (ложные срабатывания numpy на macOS, как в `l2_metriki`).
-6. `vyhod/l7` не в git (как и раньше); без него `--bez-rascheta` не работает (отказ, код 2, с указанием), нужен полный прогон (около 20 минут при двух процессах); L6 без него тоже отказывает (код 2).
+6. `vyhod/l7` лежит в git (L12a: прежнее «не в git» устарело); без него `--bez-rascheta` не работает (отказ, код 2, с указанием), нужен полный прогон (около 20 минут при двух процессах); L6 без него тоже отказывает (код 2).
 7. Конец периода 1 (30.12.2025) и год хвоста (2026) — константы `P1_END`, `HVOST_GOD` в `a_obshchee.py` (раньше 30.12 и 31.12 жили в трёх местах); числа не изменились: строк на 31.12.2025 в позициях нет.
+8. L12a: расчёт и таблицы `l7_*.csv` не менялись (побайтно те же; SHA-256 позиций и параметров `47797723…`, `9518967d…` прежние). Изменились `a_obshchee.py` (константы хвоста `HVOST_NACHALO` = 05.01.2026, `HVOST_DAT` = 27; `napechatano()`) и `l7_stavka.py` (убран неиспользуемый `MSP_POZICII`), поэтому `kod_ocenki_sha256` в разделе `ocenka` манифеста пересчитан штатной командой `l7_otbory.py --bez-rascheta`. В `a_proverka.py` добавлен шаг `--proverka-svoda` и сверка таблиц l6 и l7 между собой.

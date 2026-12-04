@@ -10,6 +10,5 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l2_yadro as Y  # noqa: E402,F401  (тест берёт S.Y.load_rf_stored)
-from a_obshchee import F_MSP_POS as MSP_POZICII  # noqa: E402,F401
 from a_obshchee import F_STAVKA as STAVKA_HVOST  # noqa: E402,F401
 from a_obshchee import hashi_stavki, stavka_rascheta as stavka  # noqa: E402,F401

@@ -1,8 +1,6 @@
-"""A: общие определения L6 и L7 — по одному разу (Д7): портфели stage5b (схема печати, равные веса), ряд ставки, SHA-256, защита дат.
-
-Портфель — формула stage5b (веса по данным до 1 января года, пропуск = 0, делитель — число бумаг); l2_vesa.portfolio_weighted — для L2.
-Ставка: доля годовых, ступенчатая; ряд обязан покрывать период расчёта, заполнения назад (bfill в l2_yadro.finish) нет.
-Отказ — `Otkaz`: ловится и как OtkazVhoda (код 2 в L7), и как ValueError (код 2 в L6).
+"""A: общие определения L6 и L7 — по одному разу (Д7): портфели stage5b (веса по данным до 1 января года, пропуск = 0, делитель — число
+бумаг; для L2 — l2_vesa.portfolio_weighted), ряд ставки (доля годовых, ступенчатая, покрывает период, без bfill), SHA-256, защита дат,
+напечатанное A. Отказ — `Otkaz`: ловится и как OtkazVhoda (код 2 в L7), и как ValueError (код 2 в L6).
 """
 import sys
 from pathlib import Path
@@ -21,11 +19,13 @@ LAST = Y.LAST  # 03.02.2026
 START = pd.Timestamp("2022-01-03")
 P1_END = pd.Timestamp("2025-12-30")  # конец периода 1: последняя дата wf_positions_A (источник печати); одна константа на L6 и L7
 HVOST_GOD = 2026  # год хвоста: движок V4, в L4/печати его нет
+HVOST_NACHALO, HVOST_DAT = pd.Timestamp("2026-01-05"), 27  # первая торговая дата после 30.12.2025; число торговых дат ряда, не календарных
 YEARS = [2022, 2023, 2024, 2025, HVOST_GOD]  # Y.OOS_YEARS с 2026: хвост в L2 отбрасывается
 SHEMA_PECHATI = {"S5": "W2_InvVol", "S6": "W1_EW"}
 VES_MIN, ZNAKOV_CSV = 1e-6, 6  # вес выше VES_MIN — «бумага с весом»; знаков после запятой в таблицах l6_*, l7_*
 F_MSP_POS = Y.STR / "msp/msp_positions.parquet"
 F_STAVKA = Y.ROOT / "docs/issledovaniya/2026-10-30_kluchevaya_stavka_2025_2026.csv"
+F_NAPECHATANO = Y.ROOT / "docs/plany/diap/napechatano_A.csv"  # единственное место напечатанных чисел A (слова владельца, Д-006)
 STOLBCY_DATY, STOLBCY_STAVKI = ("data_vstupleniya", "date", "data"), ("stavka_pct", "stavka", "rate", "key_rate")  # проценты годовых
 
 
@@ -70,8 +70,7 @@ def vesa_po_godam(d, shema, years=YEARS, comm=Y.COMM):
 
 
 def portfel_vesa(d, rf, shema, years=YEARS, comm=Y.COMM):
-    """Портфель stage5b для списка тестовых лет: веса года — по данным до 1 января года (2022 — меньше 30 строк, равные).
-    Пропуск = 0, делитель — число бумаг в `d` (17; при исключении бумаги — 16)."""
+    """Портфель stage5b: веса года — по данным до 1 января (2022 — равные); пропуск = 0, делитель — число бумаг в `d` (17; без одной — 16)."""
     proverit_daty(d, "позиции (portfel_vesa)")
     net, ap = V.wide_net(d, comm)
     chunks = []
@@ -85,9 +84,7 @@ def portfel_vesa(d, rf, shema, years=YEARS, comm=Y.COMM):
         if not (np.isfinite(r).all() and np.isfinite(e).all()):
             raise ValueError(f"портфель {y}: нечисловые значения в произведении весов на доходности")
         chunks.append(pd.DataFrame({"portfolio_return": r, "portfolio_exposure": e}, index=net.index[m]))
-    port = pd.concat(chunks).sort_index()
-    port["turnover"] = 0.0
-    return Y.finish(port, rf)
+    return Y.finish(pd.concat(chunks).sort_index().assign(turnover=0.0), rf)
 
 
 def portfel_pechat(st, d, rf, years=YEARS):
@@ -96,8 +93,7 @@ def portfel_pechat(st, d, rf, years=YEARS):
 
 
 def portfel_ravnye(d, rf, years=YEARS):
-    """«Равные веса» — одно определение на L6 и L7 (Д7): stage5b W1_EW, пропуск = 0, делитель — число бумаг в `d` (17; без
-    одной — 16). Определение stage5 (Y.portfolio_ew) — только для сверки с файлами печати (sharpe_srednee_po_bumagam_s_dannymi)."""
+    """«Равные веса» — одно определение на L6 и L7 (Д7): W1_EW, пропуск = 0, делитель — число бумаг в `d` (17; без одной — 16); не stage5."""
     return portfel_vesa(d, rf, "W1_EW", years)
 
 
@@ -112,9 +108,8 @@ def proverit_pokrytie(ryad, dni, imya):
 
 
 def chitat_stavku(path, dni=None, pozdnie_otkaz=False):
-    """(дневной ряд, доля годовых, до 03.02.2026; число строк файла позже границы). csv или parquet, проценты годовых.
-    Строки позже границы без `pozdnie_otkaz` не применяются (справочник дат вступления), с ним — отказ.
-    `dni` — даты расчёта: ряд обязан их покрывать (None — не проверять: календарь-хвост)."""
+    """(дневной ряд — доля годовых до 03.02.2026; число строк файла позже границы). csv/parquet, проценты. Строки позже границы
+    не применяются (справочник дат вступления), с `pozdnie_otkaz` — отказ. `dni` — даты расчёта, ряд обязан их покрывать (None — нет)."""
     p = Path(path)
     try:
         f = pd.read_parquet(p) if p.suffix.lower() == ".parquet" else pd.read_csv(p, comment="#")
@@ -146,8 +141,7 @@ def stavka_iz_faila(path):
 
 
 def stavka_vstuplenie(path=F_STAVKA):
-    """Календарь по датам вступления в силу: шаги позже LAST отбрасываются явно (сообщение в stderr; шаг после LAST на расчёт не
-    влияет). Начало ряда не проверяется: он нужен только как хвост после ряда печати."""
+    """Календарь по датам вступления в силу: шаги позже LAST отбрасываются явно (stderr). Начало ряда не проверяется (хвост после печати)."""
     ryad, pozdnie = chitat_stavku(path)
     if pozdnie:
         print(f"ставка {Path(path).name}: {pozdnie} шагов позже {LAST.date()} не используются", file=sys.stderr)
@@ -178,14 +172,21 @@ def stavka_diagnostika():
 
 
 def stavka_rascheta(fajl, dni):
-    """L7: (ряд ставки, строк файла позже границы) для дат `dni`: файл заменяет ряд на всём периоде; без файла — ряд печати
-    плюс хвост календаря. Не покрывает период — отказ."""
+    """L7: (ряд ставки, строк файла позже границы) для дат `dni`: файл заменяет ряд; без файла — ряд печати плюс хвост календаря."""
     if fajl is not None:
         return chitat_stavku(fajl, dni)
     hv, pozdnie = chitat_stavku(F_STAVKA)
     ryad = _sklejka(stavka_hranimaya(), hv)
     proverit_pokrytie(ryad, dni, "ряд по умолчанию")
     return ryad, pozdnie
+
+
+def napechatano(path=F_NAPECHATANO):
+    """{(стратегия, показатель): (число, знаков после запятой)} — 13 напечатанных чисел A; L6 читает их только отсюда."""
+    f = pd.read_csv(path, dtype={"strategiya": str, "pokazatel": str})
+    if len(f) != 13 or f.duplicated(["strategiya", "pokazatel"]).any():
+        raise Otkaz(f"{Path(path).name}: нужно 13 разных строк (6 показателей × S5, S6 и корреляция), найдено {len(f)}")
+    return {(r.strategiya, r.pokazatel): (float(r.znachenie), int(r.znakov_posle_zapyatoj)) for r in f.itertuples()}
 
 
 def tekst_csv(df):
@@ -195,6 +196,5 @@ def tekst_csv(df):
 
 def hashi_stavki(fajl):
     """SHA-256 входов ставки для раздела оценки манифеста L7."""
-    if fajl is not None:
-        return {"stavka_fajl_sha256": sha256(fajl)}
-    return {"stavka_p1_sha256": sha256(F_MSP_POS), "stavka_hvost_sha256": sha256(F_STAVKA)}
+    return ({"stavka_fajl_sha256": sha256(fajl)} if fajl is not None
+            else {"stavka_p1_sha256": sha256(F_MSP_POS), "stavka_hvost_sha256": sha256(F_STAVKA)})

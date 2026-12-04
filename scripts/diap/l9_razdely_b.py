@@ -1,10 +1,15 @@
 """L9: таблицы 4 (Шарп по годам), 5а–5г (справочные строки), 6 и 6б (без каждой бумаги), 7, 7б, 7в. Все числа — из таблиц."""
+import re
 from decimal import Decimal
 
-from l9_format import fmt, fmt_kak_est, fmt_stavka, md_table, ochistit, stavki, stroka
+from l9_format import fmt, fmt_kak_est, fmt_stavka, komissiya, md_table, ochistit, stavki, stroka
 
+KOMISSIYA_OTBORA = komissiya("COMM_SNIZHENNAYA")  # из кода l7_varianty.py, «0,05»
 VAR = {"V0": "Напечатанный отбор", "V1": "Параметры года выбраны только по данным до этого года¹",
-       "V2": "Отбор параметров при комиссии 0,05 %", "V3": "Оба условия сразу"}
+       "V2": f"Отбор параметров при комиссии {KOMISSIYA_OTBORA} %", "V3": "Оба условия сразу"}
+KRATKO = {"V0": "напечатанный отбор", "V1": "только по данным до года", "V2": f"комиссия отбора {KOMISSIYA_OTBORA} %",
+          "V3": "оба условия"}
+RAVNYE = "ravnye_vesa_W1_EW"
 KOLONKI = [("dohodnost_pct", "Доходность, % годовых", 2, True), ("ekspoziciya_pct", "Экспозиция", 2, True),
            ("sdelok_vhodov_v_god", "Сделок в год", 2, False), ("prosadka_pct", "Просадка", 2, True),
            ("dolya_pribylnyh_dnej_pct", "Доля прибыльных (дней в позиции)", 2, True)]
@@ -17,19 +22,21 @@ def po_godam(dannye, n):
     """Раздел 5: Шарп по годам, сделки за год, сколько бумаг с весом торгует; хвост 2026 — отдельной строкой."""
     out = ["## 5. Таблица 4. Шарп по годам 2022–2025", "",
            "Годы считаются срезом ряда за весь период (не пересборкой портфеля на строках года). Строка «хвост 2026» — "
-           "отдельно, это не годовой показатель.", ""]
+           "отдельно, это не годовой показатель. «Дат в выходные» — сколько дат года приходится на субботу и воскресенье; "
+           "делитель «дат / 252» считает их торговыми днями.", ""]
     st, prim = [], []
     hvost = max(r["god"] for r in dannye["l6_po_godam"])
     for r in dannye["l6_po_godam"]:
         god = r["god"] + (" (хвост, не годовой показатель)" if r["god"] == hvost else "")
         st.append([r["strategiya"], god, r["dnej"], fmt(r["sharpe_ravnye_vesa"], 3),
                    fmt(r["sharpe_skhema_pechati"], 3), fmt(r["sharpe_torgovyj_ravnye_vesa"], 3),
-                   fmt(r["sdelok_vhodov_goda"], 0), f"{r['bumag_s_vesom']} / {r['bumag_s_vesom_torguyut']}"])
+                   fmt(r["sdelok_vhodov_goda"], 0), f"{r['bumag_s_vesom']} / {r['bumag_s_vesom_torguyut']}",
+                   r["dat_v_vyhodnye"]])
         prim += _primechanie_goda(r)
     out += md_table(["Стратегия", "Год", "Дней", f"Шарп при равных весах по всем {n} бумагам", "Шарп по схеме печати",
                      "Торговый Шарп без ставки (равные веса)", "Сделок за год (входов)",
-                     "Бумаг с весом / из них торгуют (схема печати)"], st)
-    out += ["", "У S6 схема печати — равные веса, поэтому два Шарпа совпадают.", *prim, ""]
+                     "Бумаг с весом / из них торгуют (схема печати)", "Дат в выходные"], st)
+    out += ["", *prim, ""]
     return out + tablica_hvosta(dannye)
 
 
@@ -65,30 +72,28 @@ def _stroka5(imya, sharpe_p, sharpe_e, row):
     return [imya, sharpe_p, sharpe_e] + [fmt(row[k], nd, pct) for k, _, nd, pct in KOLONKI]
 
 
-def tablica5(dannye, strat, period, nomer, podpis, n, hvost):
-    """Справочные строки рядом с напечатанным: одна строка на вариант отбора."""
+SNOSKA = ("¹ В окно отбора попадает один бар: доходность последнего дня прошлого года считается по цене закрытия первого дня "
+          "года. Это свойство исходного кода, оно есть и в напечатанном отборе (`P4_VERDIKT.md`, п. 1 раздела «Что не сошлось»). "
+          "В хвосте 2026 этот вариант совпадает с напечатанным отбором, потому что исходный код для 2026 года и так отбирает по "
+          "данным до 1 января 2026.")
+
+
+def tablica5(dannye, strat, period, nomer, podpis, n):
+    """Справочные строки рядом с напечатанным: одна строка на вариант отбора; в конце — итог одной строкой из чисел."""
     sv = dannye["l7_svod"]
     pech = {k: stroka(dannye["l6_svod"], period=period, strategiya=strat, pokazatel=p)["napechatano"]
             for k, p in PECH.items()}
     pech_sh = stroka(dannye["l6_svod"], period=period, strategiya=strat, pokazatel="sharpe_skhema_pechati")["napechatano"]
     st = [["Напечатано в диссертации", fmt_kak_est(pech_sh), "—"] + [fmt_kak_est(pech[k], pct) for k, _, _, pct in KOLONKI]]
+    ew = {}
     for v in ("V0", "V1", "V2", "V3"):
         r = stroka(sv, variant=v, strategiya=strat, period=period)
-        st.append(_stroka5(VAR[v], fmt(r["sharpe_pechat"], 3), fmt(r["sharpe_ew"], 3), r))
-    out = [f"### Таблица {nomer}. {podpis}", "",
-           *md_table(["Вариант отбора", "Шарп по схеме печати", f"Шарп при равных весах по всем {n} бумагам"] +
-                     [t for _, t, _, _ in KOLONKI], st), "",
-           "Доходность, экспозиция, сделки в год, просадка и доля прибыльных — средние по бумагам и от схемы весов не "
-           "зависят; различается только Шарп."]
-    if strat == "S6":
-        out.append("У S6 схема печати — равные веса, поэтому два Шарпа совпадают.")
-    snoska = ("¹ В окно отбора попадает один бар: доходность последнего дня прошлого года считается по цене закрытия "
-              "первого дня года. Это свойство исходного кода, оно есть и в напечатанном отборе (`P4_VERDIKT.md`, п. 1 "
-              "раздела «Что не сошлось»).")
-    if hvost:
-        snoska += (" В хвосте 2026 этот вариант совпадает с напечатанным отбором, потому что исходный код для 2026 года "
-                   "и так отбирает по данным до 1 января 2026.")
-    return out + [snoska, ""]
+        ew[v] = fmt(r["sharpe_ew"], 3)
+        st.append(_stroka5(VAR[v], fmt(r["sharpe_pechat"], 3), ew[v], r))
+    itog = "Шарп при равных весах: " + "; ".join(f"{KRATKO[v]} — {ew[v]}" for v in ew) + "."
+    return [f"### Таблица {nomer}. {podpis}", "",
+            *md_table(["Вариант отбора", "Шарп по схеме печати", f"Шарп при равных весах по всем {n} бумагам"] +
+                      [t for _, t, _, _ in KOLONKI], st), "", itog, ""]
 
 
 # ---------- таблицы 6 и 6б ----------
@@ -131,15 +136,29 @@ def tablica6(dannye, strat, nomer, podpis, periody, n):
             row = [f"**{c}**" for c in row]
         st.append(row)
     out = [f"### Таблица {nomer}. {podpis}", "", *md_table(zag, st), ""]
-    if strat == "S6":
-        out += ["У S6 схема печати — это и есть равные веса, поэтому база одна.", ""]
     if padenie:
         d = _bez(sp, strat, osn_p, osn_sk, hudshaya)["delta"]
-        out.append(f"Полужирным выделена бумага, без которой Шарп периода 1 ({skhemy[-1][1]}) падает сильнее всего: "
-                   f"{hudshaya} ({fmt(d, 3, False, True)}).")
+        out.append(f"Наибольшее падение Шарпа {strat} при исключении одной бумаги (период 1, {skhemy[-1][1]}): {hudshaya}, "
+                   f"{fmt(d, 3, False, True)}; строка выделена.")
     else:
-        out.append("Шарп периода 1 ни без одной бумаги не падает.")
-    return out + [""]
+        out.append(f"Шарп {strat} периода 1 ни без одной бумаги не падает.")
+    return out + _bez_pozicij(sp, strat, periody) + [""]
+
+
+def _bez_pozicij(sp, strat, periody):
+    """Фраза про бумаги без позиций: изменение Шарпа — только от делителя (из пометки справочной таблицы)."""
+    chasti, pr = [], None
+    for p, pn in periody:
+        rows = [r for r in sp if r["tip"] == "bez_bumagi" and r["period"] == p and r["strategiya"] == strat
+                and r["skhema"] == RAVNYE and r["primechanie"].startswith("бумага без позиций")]
+        if rows:
+            chasti.append(f"{pn.lower()}: {', '.join(r['isklyucheno'] for r in rows)}")
+            pr = pr or rows[0]
+    m = pr and re.search(r"от делителя (\d+) вместо (\d+).*× (\d+/\d+) даёт ([\d.]+)", pr["primechanie"])
+    if not m:
+        return []
+    return [f"Бумаги без позиций ({'; '.join(chasti)}): при их исключении Шарп меняется только от делителя {m[1]} вместо {m[2]}; "
+            f"тот же портфель, умноженный на {m[3]}, даёт тот же Шарп (без {pr['isklyucheno']}, равные веса: {fmt(m[4], 3)})."]
 
 
 # ---------- таблицы 7, 7б, 7в ----------

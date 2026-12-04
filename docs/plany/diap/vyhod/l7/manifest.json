@@ -13,12 +13,12 @@
  },
  "ocenka": {
   "kod_ocenki_sha256": {
-   "scripts/diap/a_obshchee.py": "06dd0b7a6e4ed85c62146f970cc507c1f3722f139e7beea1890add3cb65b1966",
+   "scripts/diap/a_obshchee.py": "ce83bec4c66d514c4e3de9feeb8a979b04c57047fbbebcdd0467f9ed2f2ef06f",
    "scripts/diap/l2_vesa.py": "0be94758d2f4ec6108c585e8c7992130796bddf4d582a39215ec63d9d34c627c",
    "scripts/diap/l2_yadro.py": "27c03ad24956a34065ed09ce7211aa1bb27a9e1d64fe11e7b0327e02ae4cc872",
    "scripts/diap/l7_ocenka.py": "684eb5ef65d8bf3adf5700bbe4f2c89a1d00a0fe1e42e6126039d554c76cdc06",
    "scripts/diap/l7_otbory.py": "748891c4bb3e4d7bfee7a49b877074ccc8d9b6a8ff9f8b06f5bcdaa9ba940635",
-   "scripts/diap/l7_stavka.py": "82276d4420ee1c5fadaaaf0e22ecc07809a0fe4a129470d11109490a5ea38728"
+   "scripts/diap/l7_stavka.py": "acd32a90fb2922424fda7fac51433930192e6f8d1f43ba06efb80d6b899954f3"
   },
   "stavka_hvost_sha256": "938be70d848dc88edc8f499db7ef907965e507c1e59f6fbbc1e7c41dbe9e1040",
   "stavka_p1_sha256": "eee53094059c222804b60f0fbcefe4f31455ce5d2cc19b843ade85065ba1cecd"

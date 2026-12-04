@@ -10,12 +10,16 @@ import l6_param as P  # noqa: E402
 import l6_prichiny as Pr  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
+from a_obshchee import napechatano  # noqa: E402
 
 Y = R.Y
-PRINT = {"S5": {"sharpe": 1.28, "ann_ret_pct": 1.8, "exposure": 1.1, "trades_yr": 0.7, "max_dd_pct": -1.9, "win_rate": 57.8},
-         "S6": {"sharpe": 2.06, "ann_ret_pct": 3.7, "exposure": 3.1, "trades_yr": 2.0, "max_dd_pct": -4.7, "win_rate": 61.4}}
-PRINT_CORR = 0.21
-DEC = {"sharpe": 2, "ann_ret_pct": 1, "exposure": 1, "trades_yr": 1, "max_dd_pct": 1, "win_rate": 1, "korrelyaciya": 2}
+POKAZATELI = ("sharpe", "ann_ret_pct", "exposure", "trades_yr", "max_dd_pct", "win_rate")
+_NAP = napechatano()  # напечатанное — только из docs/plany/diap/napechatano_A.csv (a_obshchee.napechatano)
+PRINT = {st: {k: _NAP[(st, k)][0] for k in POKAZATELI} for st in ("S5", "S6")}
+PRINT_CORR = _NAP[("S5-S6", "korrelyaciya")][0]
+DEC = {**{k: _NAP[("S5", k)][1] for k in POKAZATELI}, "korrelyaciya": _NAP[("S5-S6", "korrelyaciya")][1]}
+MALO_DNEJ = 10  # бумага с меньшим числом дней в позиции: Шарп бумаги не показателен (sqrt(252/N) при любом доходе)
+POMETKA_MALO = f"меньше {MALO_DNEJ} дней в позиции: Шарп бумаги не показателен"
 NAME = {"sharpe": "sharpe_skhema_pechati", "ann_ret_pct": "dohodnost_pct", "exposure": "ekspoziciya_pct", "trades_yr": "sdelok_v_god",
         "max_dd_pct": "prosadka_pct", "win_rate": "dolya_pribylnyh_dnej_pct"}
 OPR = {"sharpe": "mean(excess)·√252/std(total, ddof=1), портфель схемы печати stage5b (пропуск = 0, делитель 17; perstrat_results.csv): "
@@ -73,7 +77,7 @@ def svod(res, per, kont=None):
 
 def korr_row(per, d5, d6, rf, kont=None):
     c = R.korrelyaciya(d5, d6, rf)
-    return _stroka_svoda(per, "S5-S6", "korrelyaciya", PRINT_CORR, c["portfolio_return"], 2, kont,
+    return _stroka_svoda(per, "S5-S6", "korrelyaciya", PRINT_CORR, c["portfolio_return"], DEC["korrelyaciya"], kont,
                          f"с учётом ставки (portfolio_total): {c['portfolio_total']:.6f}")
 
 
@@ -114,12 +118,12 @@ def opredeleniya(res, d):
             for ag in ("srednee_po_17", "srednee_po_bumagam_s_poziciyami", "portfel_celikom"):
                 std = (ev, dl, ag) == ("vhody_iz_nulya", "n_dnej/252", "srednee_po_17")
                 rows.append(stroka("sdelok_v_god", ev, dl, ag, {st: _per_ticker(res[st][1], key, dl, ag, nd[st]) for st in ("S5", "S6")},
-                                   {"S5": 0.7, "S6": 2.0}, std, "stage5_msp.py:137-138 (входы из нуля; n_years = n/BPY); среднее по 17 — вне кода"))
+                                   {st: PRINT[st]["trades_yr"] for st in ("S5", "S6")}, std, "stage5_msp.py:137-138 (входы из нуля; n_years = n/BPY); среднее по 17 — вне кода"))
     for base in ("dni_s_poziciej", "sdelki"):
         for ag in ("srednee_po_17", "srednee_po_bumagam_s_poziciyami", "vse_vmeste"):
             std = (base, ag) == ("dni_s_poziciej", "srednee_po_17")
             rows.append(stroka("dolya_pribylnyh", base, "", ag, {st: _win(res[st][1], base, ag) for st in ("S5", "S6")},
-                               {"S5": 57.8, "S6": 61.4}, std, "stage5_msp.py:146-148 (дни с |pos|>0, net>0); среднее по 17 — вне кода"))
+                               {st: PRINT[st]["win_rate"] for st in ("S5", "S6")}, std, "stage5_msp.py:146-148 (дни с |pos|>0, net>0); среднее по 17 — вне кода"))
     return pd.DataFrame(rows)
 
 
@@ -165,14 +169,15 @@ TIK_ORDER = ["strategiya", "period", "bumaga", "sharpe_torgovyj", "sharpe_stavka
 
 def po_tikeram(res, per, par):
     """Строка на (период, стратегия, бумага) + «параметры по годам» (l6_param). Просадка — отрицательная (Д7);
-    сделки — два столбца: входы из нуля и отрезки одного знака; Шарп бумаги без единой позиции — пусто, пометка «нет позиций»."""
+    сделки — два столбца: входы из нуля и отрезки одного знака; Шарп бумаги без единой позиции — пусто, пометка «нет позиций»;
+    меньше MALO_DNEJ дней в позиции — значение остаётся, пометка «Шарп бумаги не показателен»."""
     stroki, out = P.po_bumagam(par, per), []
     for st in ("S5", "S6"):
         t = res[st][1].copy()
         t["max_dd_pct"] = 0.0 - t["max_dd_pct"]  # без «-0.0» у бумаг без позиций
         net = t["dney_v_pozicii"] == 0
         t.loc[net, ["sharpe_trading", "sharpe_stavka"]] = float("nan")
-        t["pometka"] = net.map({True: "нет позиций", False: ""})
+        t["pometka"] = ["нет позиций" if n == 0 else POMETKA_MALO if n < MALO_DNEJ else "" for n in t["dney_v_pozicii"]]
         t["parametry_po_godam"] = [stroki.get((st, tk), "") for tk in t["ticker"]]
         t.insert(0, "period", per)
         t.insert(0, "strategiya", st)

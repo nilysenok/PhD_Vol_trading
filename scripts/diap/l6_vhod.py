@@ -7,8 +7,6 @@
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l2_yadro as Y  # noqa: E402
 from a_obshchee import (F_MSP_POS, F_STAVKA, LAST, P1_END, START, chitat, proverit_daty, sha256,  # noqa: E402,F401

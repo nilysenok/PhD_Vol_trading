@@ -32,9 +32,12 @@ def zap(v, nd):
     return ("−" if d < 0 else "") + format(abs(d), "f").replace(".", ",")
 
 
-def test_glavnoe_pyat_shest_punktov_v_nachale(tekst):
+def test_glavnoe_devyat_punktov_v_nachale(tekst):
+    """L12b: восемь пунктов в заданном порядке и девятый — про скрипт рисунка."""
     punkty = [s for s in glavnoe(tekst).splitlines() if s.startswith("- ")]
-    assert 5 <= len(punkty) <= 7
+    nachala = ["Воспроизведение", "Почему его не", "Отбор параметров", "Отбор при комиссии", "Веса S5", "Число торговых дат",
+               "Ставка", "Период до", "Скрипт рисунка"]
+    assert len(punkty) == 9 and all(p.startswith(f"- **{n}") for p, n in zip(punkty, nachala))
     assert tekst.index("## 0. Главное") < tekst.index("## 1.")
 
 
@@ -46,9 +49,16 @@ def test_glavnoe_chisla_ravny_yachejkam_tablic(tekst):
     s = sv[("P1", "S5", "sdelok_v_god")]
     ozhid = [f"{sum(r['v_predelah_5pct'] == 'да' for r in p1)} из {len(p1)}",  # 12 из 13
              f"расчётное {zap(s['vosproizvedeno'], 2)}", f"допуск от {zap(s['dopusk_min'], 3)} до {zap(s['dopusk_max'], 3)}",
-             f"это {zap(s['vosproizvedeno'], 3)}",
-             f"{zap(l7[('V1', 'S5', 'P1')]['sharpe_ew'], 3)} у S5", f"{zap(l7[('V1', 'S6', 'P1')]['sharpe_ew'], 3)} у S6",
-             f"против {zap(l7[('V0', 'S5', 'P1')]['sharpe_ew'], 3)} и {zap(l7[('V0', 'S6', 'P1')]['sharpe_ew'], 3)}",
+             f"из того же расчёта ({zap(s['vosproizvedeno'], 3)}) округлением до одного знака",
+             f"S5 — {zap(l7[('V1', 'S5', 'P1')]['sharpe_pechat'], 3)} по схеме печати и {zap(l7[('V1', 'S5', 'P1')]['sharpe_ew'], 3)} "
+             f"при равных весах; S6 — {zap(l7[('V1', 'S6', 'P1')]['sharpe_ew'], 3)}",
+             f"Против напечатанных {sv[('P1', 'S5', 'sharpe_skhema_pechati')]['napechatano'].replace('.', ',')} и "
+             f"{sv[('P1', 'S6', 'sharpe_skhema_pechati')]['napechatano'].replace('.', ',')}",
+             f"S5 {zap(l7[('V2', 'S5', 'P1')]['sharpe_ew'], 3)}, S6 {zap(l7[('V2', 'S6', 'P1')]['sharpe_ew'], 3)}",
+             f"сделок в год {zap(l7[('V2', 'S5', 'P1')]['sdelok_vhodov_v_god'], 2)} и {zap(l7[('V2', 'S6', 'P1')]['sdelok_vhodov_v_god'], 2)} "
+             f"против {zap(l7[('V0', 'S5', 'P1')]['sdelok_vhodov_v_god'], 2)} и {zap(l7[('V0', 'S6', 'P1')]['sdelok_vhodov_v_god'], 2)}",
+             "комиссии отбора 0,40 %", "оценивается при 0,05 %", "Отбор при комиссии 0,05 %",
+             "В 2025 году в данных 318 дат, из них 65 — выходные", "1062 даты", "4,21 «года»",
              f"воспроизведено {zap(sv[('P1', 'S5', 'sharpe_skhema_pechati')]['vosproizvedeno'], 3)}",
              f"Шарп S5 — {zap(l7[('V0', 'S5', 'P1')]['sharpe_ew'], 3)}"]
     for o in ozhid:
@@ -59,7 +69,9 @@ def test_glavnoe_chisla_ravny_yachejkam_tablic(tekst):
     assert [r["god"] for r in po_godam] == ["2023"]
     assert f"в 2023 году из {po_godam[0]['bumag_s_vesom']} бумаг с весом не торгует ни одна" in g
     st = chitat("l6_stavka")
-    assert f"{zap(st[-2]['stavka_pct_godovyh'], 0)} % держится до конца 2025 года" in g
+    assert f"{zap(st[-2]['stavka_pct_godovyh'], 0)} % держится до 30 декабря 2025" in g
+    assert "расходится с ключевой ставкой в 2025 году (до 5 п. п.)" in g and "Для 2022–2024 источника для сверки" in g
+    assert "(5 января 2026 — 3 февраля 2026)" in g
     assert f"— {zap(st[-1]['stavka_pct_godovyh'], 0)} % по датам вступления" in g
     dnej = [int(l7[("V0", "S5", p)]["dnej"]) for p in ("P1", "P2")]
     assert f"от {dnej[1] - dnej[0]} добавленных дней" in g
@@ -80,7 +92,7 @@ def test_glavnoe_znacheniya_podstavlyayutsya_iz_tablic(tmp_path):
                                             if r["variant"] == "V1" and r["strategiya"] == "S5" and r["period"] == "P1"])
     pravit(d / "l6_stavka.csv", lambda rows: rows[-1].update(stavka_pct_godovyh="12.5"))
     g = glavnoe(O.sobrat(d))
-    assert "−0,123 у S5" in g and "— 12,5 % по датам" in g
+    assert "−0,123 при равных весах" in g and "— 12,5 % по датам" in g
 
 
 def test_pravki_teksta_chisla_i_tablica_opredelenij(tekst):
@@ -94,7 +106,8 @@ def test_pravki_teksta_chisla_i_tablica_opredelenij(tekst):
     assert "по 30 декабря 2025, а не по 3 февраля 2026" in t
     assert "обратных волатильности" in t
     stroki = [s for s in t.splitlines() if s.startswith("| ") and "Показатель" not in s]
-    assert len(stroki) == 7 and sum(s.endswith("| да |") for s in stroki) == 2  # генератор печати — по одному на показатель
+    # L12b: генератор печати и два соседних на показатель — 6 строк; генератор — по одному на показатель
+    assert len(stroki) == 6 and sum(s.endswith("| да |") for s in stroki) == 2
 
 
 def test_polnyj_spisok_opredelenij_18_strok_v_prilozhenii(tekst):

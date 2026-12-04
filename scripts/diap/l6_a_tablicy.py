@@ -5,7 +5,7 @@ python3 scripts/diap/l6_a_tablicy.py --check                        — свер
 python3 scripts/diap/l6_a_tablicy.py --check-svod                   — в l6_svod.csv по 13 строк на период, поля заполнены
 Данные позже 03.02.2026 не читаются: вход с такой строкой — отказ, код 2. --stavka: ряд обязан покрывать весь период
 расчёта (с 03.01.2022) и не содержать дат после 03.02.2026, иначе отказ, код 2. Определения показателей — l6_raschet.py (Д7).
-Порядок: L4 → L7 (`l7_otbory.py`, полный прогон ~20 минут) → L6; нет выхода L7 (vyhod/l7, не в git) — отказ, код 2, с указанием.
+Порядок: L4 → L7 (`l7_otbory.py`, полный прогон ~20 минут) → L6; нет выхода L7 (docs/plany/diap/vyhod/l7, он в git) — отказ, код 2, с указанием.
 Таблицы: числа — 6 знаков после запятой; l6_stavka.csv — отрезки ставки периода 2. Код возврата 0 — расчёт исполнен (и сверка прошла).
 """
 import argparse
@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import l6_dop as Dop  # noqa: E402
 import l6_param as P  # noqa: E402
 import l6_prichiny as Pr  # noqa: E402
 import l6_raschet as R  # noqa: E402
@@ -22,7 +23,7 @@ import l6_sverka as S  # noqa: E402
 import l6_stavka as V  # noqa: E402
 import l6_tabl as T  # noqa: E402
 import l6_vhod as I  # noqa: E402
-from a_obshchee import HVOST_GOD, tekst_csv  # noqa: E402
+from a_obshchee import F_NAPECHATANO, HVOST_DAT, HVOST_GOD, HVOST_NACHALO, tekst_csv  # noqa: E402
 
 Y = R.Y
 OUT = I.ROOT / "docs/plany/diap/tables"
@@ -37,7 +38,7 @@ def vhody(stavka=None):
           "msp_positions.parquet (ставка П1)": I.F_MSP_POS, "kluchevaya_stavka_2025_2026.csv (ставка хвоста)": I.F_STAVKA,
           "per_ticker_stats.csv": I.F_PTK, "msp_results.csv": I.F_MSP, "perstrat_results.csv": I.F_PERSTRAT,
           "parametry.csv (L4)": P.F_L4, "parametry_A_varianty.csv (L7, V0, 2026)": P.F_L7, "l2_ustojch_bumagi.csv": I.F_USTOJ,
-          "fig_4_1_4_2.py": I.F_FIG}
+          "fig_4_1_4_2.py": I.F_FIG, "napechatano_A.csv (напечатанное A, слова владельца Д-006)": F_NAPECHATANO}
     if stavka:
         fs["--stavka (файл ставки расчёта)"] = Path(stavka).resolve()
     return pd.DataFrame([{"vhod": k, "sha256": I.sha256(v), "put": _put(v)} for k, v in fs.items()])
@@ -51,7 +52,7 @@ def proverit_nalichie():
     """l6 читает выход L7 (параметры V0 за 2026), выход L4 (позиции П2), таблицу L2: нет — отказ с указанием, что запустить."""
     net = [_put(f) for f in (P.F_L7, I.F_POZ, P.F_L4, I.F_USTOJ) if not f.exists()]
     if net:
-        raise ValueError(f"нет входов: {', '.join(net)}. Порядок: L4 → L7 → L6. Выход L7 (vyhod/l7, не в git) строится: {VYHOD_L7}; "
+        raise ValueError(f"нет входов: {', '.join(net)}. Порядок: L4 → L7 → L6. Выход L7 (vyhod/l7, он в git) строится: {VYHOD_L7}; "
                          "выход L4 и таблица L2 — своими листами")
 
 
@@ -75,8 +76,9 @@ def postroit(stavka=None):
     par = P.parametry()
     tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res["P1"], dd["P1"]),
           "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par) for p in dd]), "parametry": par,
-          "po_godam": pd.DataFrame(god), "spravochnye": S.spravochnye(dd, rf, I.stavka_diagnostika()),
-          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max()),
+          "po_godam": pd.DataFrame(god),
+          "spravochnye": pd.concat([S.spravochnye(dd, rf, I.stavka_diagnostika()), pd.DataFrame(Dop.stroki_perioda(dd, res))], ignore_index=True),
+          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max(), dni=dd["P2"]["S5"]["date"].unique()),
           "fig41_sverka": T.sverka_fig(res["P1"]), "vhody": vhody(stavka)}
     return tb, {"dd": dd, "res": res, "rf": rf}
 
@@ -113,13 +115,24 @@ def sverit_chislo_strok(tb):
     return bad
 
 
+def sverit_hvost(dd, stavka):
+    """Хвост 2026: даты позиций после конца периода 1 — HVOST_DAT торговых дат с HVOST_NACHALO; последний отрезок l6_stavka — они же."""
+    t, bad = Pr.dni_hvosta(dd), []
+    if len(t) != HVOST_DAT or t.min() != HVOST_NACHALO:
+        bad.append(f"хвост в позициях: {len(t)} дат с {t.min():%d.%m.%Y}, нужно {HVOST_DAT} с {HVOST_NACHALO:%d.%m.%Y}")
+    p = stavka.iloc[-1]
+    if p["data_nachala"] != HVOST_NACHALO.date().isoformat() or p["chislo_dat"] != HVOST_DAT:
+        bad.append(f"l6_stavka: последний отрезок {p['data_nachala']}, {p['chislo_dat']} дат; нужно {HVOST_NACHALO:%Y-%m-%d}, {HVOST_DAT}")
+    return bad
+
+
 def sverka(tb, ctx):
     dd, res, rf = ctx["dd"], ctx["res"], ctx["rf"]
     bad, info = proverit_svod(tb["svod"]), []
     for st in ("S5", "S6"):
         bad += S.sverit_per_ticker(res["P1"][st][1], st) + S.sverit_msp(st, dd["P1"][st], rf)
         bad += S.sverit_perstrat(st, dd["P1"][st], rf) + S.sverit_skhema_pechati(st, res["P1"][st][2])
-    bad += S.sverit_ustojch(tb["spravochnye"]) + sverit_chislo_strok(tb)
+    bad += S.sverit_ustojch(tb["spravochnye"]) + S.sverit_delitel(tb["spravochnye"]) + sverit_chislo_strok(tb) + sverit_hvost(dd, tb["stavka"])
     b, i = S.sverit_p1_p2(dd["P1"], dd["P2"])
     b2, i2 = S.sverit_ceny(dd)
     b3, i3 = P.sverit_parametry(*P.chitat())

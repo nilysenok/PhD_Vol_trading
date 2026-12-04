@@ -126,28 +126,32 @@ def test_tablica1_vne_5_procentov_s_prichinoj(tekst):
     # известный ответ: S5 «сделок в год» период 1: 0,7414 против 0,7, +5,909 %, допуск 0,665–0,735, нет
     r = [c for c in razdel(tekst, "### Таблица 1.") if c[0] == "S5: Сделок в год"][0]
     assert r == ["S5: Сделок в год", "0,7", "0,74", "+5,91 %", "от 0,665 до 0,735", "нет"]
-    assert "12 из 13" in tekst and "0,741 → 0,7" in tekst
+    assert "12 из 13" in tekst
+    assert "расчётное 0,741 при округлении до одного знака даёт напечатанное 0,7" in tekst  # L12b: текст причин человеческий
 
 
 def test_tablica2_prichiny_iz_tablicy_a_ne_shablon_stavki(tekst):
-    """Под таблицей 2 — причины из столбца prichina (вклад AFLT +5,88 п. п.), шаблона «другая ставка» нет."""
-    assert "AFLT: дней в позиции 0 → 1" in tekst and "+5,8824 п. п." in tekst
+    """Под таблицей 2 — причины из столбца prichina (вклад AFLT +5,88 п. п.), шаблона «другая ставка» нет; машинной записи нет."""
+    assert "у AFLT в позиции 1 день вместо 0" in tekst and "+5,88 п. п. к среднему" in tekst
     assert "другая ставка" not in tekst
+    assert "значение 5,5660" not in tekst and "→ 5,4278" not in tekst and "l6_svod.csv" not in tekst.split("## 3.")[0]
 
 
 def test_tablica3_17_strok_na_strategiyu_snachala_s5(tekst):
+    """L12b: после 17 строк каждой стратегии — строка «Среднее по 17 бумагам»."""
     for nach in ("### Таблица 3.", "### Таблица 3б."):
         rows = razdel(tekst, nach)
-        strat = [r[0] for r in rows]
-        assert strat == ["S5"] * 17 + ["S6"] * 17
+        assert [r[0] for r in rows] == ["S5"] * 18 + ["S6"] * 18
         assert len({r[1] for r in rows[:17]}) == 17
+        assert rows[17][1] == rows[35][1] == "Среднее по 17 бумагам"
 
 
 def test_tablica3_bumaga_bez_pozicij_pomechena(tekst):
+    """L12b: у бумаги без позиций Шарп — «—», пометка «нет позиций» — в столбце «Примечание» (индекс 9)."""
     rows = razdel(tekst, "### Таблица 3.")
-    bez = {r[1] for r in rows if r[0] == "S5" and r[2] == "нет позиций"}
+    bez = {r[1] for r in rows if r[0] == "S5" and r[9] == "нет позиций"}
     assert bez == {"AFLT", "HYDR", "MTSS"}  # l6_po_tikeram, период 1, S5
-    assert all(r[3] == "нет позиций" for r in rows if r[2] == "нет позиций")
+    assert all(r[2] == r[3] == "—" for r in rows if r[9] == "нет позиций")
 
 
 def test_tablica3_i_3b_znacheniya_iz_l6_po_tikeram(tekst):

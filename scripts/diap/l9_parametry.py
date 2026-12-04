@@ -1,8 +1,9 @@
-"""L9: таблицы 3 и 3б (по бумагам) и легенда к строке параметров. Смысл полей — по исходному коду
-`scripts/diap/legacy_c22a4b3/` (ссылки файл:строка — только в легенде)."""
+"""L9: таблицы 3 и 3б (по бумагам). Смысл полей параметров — по исходному коду `scripts/diap/legacy_c22a4b3/` (легенда — в l9_legenda.py)."""
 import re
 
-from l9_format import Otkaz, fmt, md_table
+from l9_format import Otkaz, fmt, md_table, stroka
+from l9_glavnoe import konec, svod
+from l9_legenda import legenda  # noqa: F401  (точка входа для l9_otchet)
 
 _PER = {"monthly": "месячные", "weekly": "недельные"}
 _TYP = {"classic": "классические", "fibonacci": "Фибоначчи"}
@@ -70,17 +71,22 @@ def _god(chast):
     return g[1], g[2], f"{_signal(p[1])}; {_vyhod(p[2])}; не дольше {h[1]} дн."
 
 
-def parametry_slovami(s, chislo):
-    """Параметры по годам русскими словами; подряд идущие годы с одним набором сливаются; «10 конф.» не повторяется."""
+def parametry_slovami(s, chislo, tolko_god=None):
+    """Параметры по годам русскими словами; подряд идущие годы с одним набором сливаются; «10 конф.» не повторяется.
+    `tolko_god` — только этот год (иначе «—»)."""
     gruppy = []
     for chast in s.split(" | "):
         god, k, t = _god(chast)
+        if tolko_god is not None and god != tolko_god:
+            continue
         if k != chislo:
             t += f" ({k} конф.)"
         if gruppy and gruppy[-1][2] == t:
             gruppy[-1][1] = god
         else:
             gruppy.append([god, god, t])
+    if tolko_god is not None:
+        return "<br>".join(t for _, _, t in gruppy) or "—"
     return "<br>".join(f"{a if a == b else a + '–' + b}: {t}" for a, b, t in gruppy)
 
 
@@ -92,49 +98,41 @@ def chislo_konfiguracij(dannye):
     return k.pop()
 
 
-def legenda(k):
-    """Легенда к строке параметров (смысл полей — по исходному коду, со ссылками)."""
-    return [
-        "### Как читать строку «Параметры по годам»", "",
-        f"Для каждой бумаги и каждого года тестового периода алгоритм по прошлым данным отбирает {k} наборов параметров "
-        f"(конфигураций) с лучшим Шарпом на обучении. У каждой из {k} считается своя позиция; итоговая позиция — большинство "
-        f"голосов: позиция ненулевая, если более половины из {k} в позиции, направление — знак суммы позиций "
-        "(`L6_OTCHET.md:76`; код `strategies_walkforward_v4_1.py:352-356` для S5 и `:567-570` для S6). В таблице показаны "
-        f"параметры только первой из {k} (лучшей по обучающему Шарпу); остальные — в `tables/l6_parametry.csv`. "
-        "Годы с одинаковым набором слиты в одну запись.", "",
-        "Поля (все бары — дневные, «дн.» — торговые дни):",
-        "- **S5, уровни.** Опорные уровни (pivot): центральный P, поддержка S1 (и S2), сопротивление R1 (и R2), "
-        "рассчитанные по прошлой неделе или прошлому месяцу, классические или по Фибоначчи (`s5_rerun.py:87-170`). Вход "
-        "против движения: покупка, если цена ниже S1; продажа, если выше R1 (`s5_rerun.py:245-262`).",
-        "- **S6, VWAP.** VWAP за скользящее окно в W дней; σ — стандартное отклонение разности «цена − VWAP» в том же окне "
-        "(`s5s6_rerun.py:201-214`). Вход: покупка, если цена ниже VWAP − D·σ, продажа, если выше VWAP + D·σ "
-        "(`s5s6_rerun.py:228-229`); D — «отклонение» в таблице.",
-        "- **S6, смещение.** «По тренду»: покупки только при скользящей средней за 50 дней выше средней за 200 дней, "
-        "продажи только при обратном соотношении; «без смещения» — оба направления (`s5s6_rerun.py:264-269`, "
-        "`strategies_walkforward.py:464-473`).",
-        "- **Фильтры — набор 1–4** (чем больше номер, тем строже; ограничивают входы по ADX, наклону средней и режиму "
-        "волатильности — отношению ATR за 14 дней к его средней за 50 дней, `strategies_walkforward.py:346-348`): "
-        "1 — ADX < 35 (только S6); 2 — ADX < 30 и модуль наклона 20-дневной средней < 0,02; 3 — то же и режим волатильности "
-        "< 0,95; 4 — ADX < 25, ширина полос Боллинджера ниже своего 30-го перцентиля, наклон < 0,01, режим волатильности "
-        "< 0,9 (`s5s6_rerun.py:217-258`, `s5_rerun.py:245-278`).",
-        "- **Выход «цель X ATR, стоп Y ATR».** Цель и стоп отложены от цены входа на X и Y средних истинных диапазонов "
-        "за 14 дней (`strategies_walkforward.py:993-1004`).",
-        "- **Выход по уровням (S5).** Цель: центральный уровень P; «следующий уровень» — расстояние между S1 и R1; "
-        "«полпути» — половина этого расстояния. Стоп: «следующий уровень» — расстояние от S1 до S2 (для продажи — от R1 "
-        "до R2); «полпути» — половина (`s5_rerun.py:327-362`).",
-        "- **Выход по VWAP (S6).** Цель — сам VWAP; стоп — на Z·σ от VWAP с противоположной стороны (`s5s6_rerun.py:279-304`).",
-        "- **«Не дольше N дн.»** Позиция закрывается принудительно, когда продержана N баров (`strategies_walkforward.py:970`).",
-        "- **Не показаны:** поля исполнения (подтверждение входа, пауза после выхода, минимальное удержание, минимальная "
-        "сила сигнала; `ex_*` в `l6_parametry.csv`) и прочие поля выхода (перевод стопа в безубыток, сужение цели).", "",
-        "**Параметры 2026.** Хвост 2026 считает другой движок кода: у S5 нет подбираемых параметров сигнала "
-        "(`SIGNAL_GRIDS[\"S5\"] = {}`, `strategies_walkforward.py:83`; уровни — дневные классические, `:420-427` и `:593-595`), у S6 "
-        "подбираются только окно VWAP и отклонение (`:84`), выход — по ATR (`strategies_walkforward_v4.py:301-318`). "
-        "Поэтому в строках 2026 сигнал «по умолчанию кода 2026, не подбирался», а выход, как и у прочих лет, показан "
-        "(`L6_OTCHET.md:71-75`).", ""]
+def _chislo_ili_tire(v):
+    return fmt(v, 3) if str(v).strip() else "—"
 
 
-def po_bumagam(dannye, period, nomer, podpis, chislo):
-    """Таблица 3/3б: бумага × стратегия (все S5, затем все S6)."""
+def stroka_bumagi(r):
+    """Числа строки таблицы 3/3б; у бумаги без Шарпа — «—», пометка в столбце «Примечание», число не заменяется текстом."""
+    return [r["strategiya"], r["bumaga"], _chislo_ili_tire(r["sharpe_torgovyj"]), _chislo_ili_tire(r["sharpe_stavka"]),
+            fmt(r["dohodnost_god_pct"], 2, True), fmt(r["ekspoziciya_pct"], 2, True), fmt(r["prosadka_pct"], 2, True),
+            fmt(r["sdelok_vhodov"], 0), fmt(r["sdelok_v_god"], 2), r["pometka"]]
+
+
+def stroka_srednego(dannye, period, strat, chislo):
+    """«Среднее по N бумагам»: доходность, экспозиция, сделок в год, просадка — из l6_svod (те же числа, что в таблице 1)."""
+    s = {p: svod(dannye, period, strat, p)["vosproizvedeno"] for p in
+         ("dohodnost_pct", "ekspoziciya_pct", "sdelok_v_god", "prosadka_pct")}
+    return [strat, f"Среднее по {chislo} бумагам", "—", "—", fmt(s["dohodnost_pct"], 2, True), fmt(s["ekspoziciya_pct"], 2, True),
+            fmt(s["prosadka_pct"], 2, True), "—", fmt(s["sdelok_v_god"], 2), ""]
+
+
+def poslednij_den(dannye, period):
+    """Строка про входы в последний день периода — из строк `vhodov_v_poslednij_den` справочной таблицы."""
+    sp = dannye["l6_spravochnye"]
+    chasti, poyasn = [], ""
+    for s in ("S5", "S6"):
+        r = stroka(sp, tip="vhodov_v_poslednij_den", period=period, strategiya=s)
+        imena = re.search(r"\)\s*;\s*(.+)$", r["primechanie"])
+        skobka = re.search(r"\(([^)]*)\)", r["primechanie"])
+        chasti.append(f"{s} — {fmt(r['chislo'], 0)}" + (f" ({imena[1]})" if imena else ""))
+        if skobka and float(r["chislo"]) > 0:
+            poyasn = f" Для такого входа {skobka[1]}."
+    return f"Входов в последний день периода ({konec(dannye, period)}): " + ", ".join(chasti) + "." + poyasn
+
+
+def po_bumagam(dannye, period, nomer, podpis, chislo, god_hvosta=None):
+    """Таблица 3/3б: бумага × стратегия (все S5, затем все S6; в конце каждой — среднее по бумагам). В 3б параметры — только `god_hvosta`."""
     rows = [r for r in dannye["l6_po_tikeram"] if r["period"] == period]
     k = chislo_konfiguracij(dannye)
     out = [f"### Таблица {nomer}. {podpis}", ""]
@@ -144,12 +142,13 @@ def po_bumagam(dannye, period, nomer, podpis, chislo):
         if len(part) != chislo:
             raise Otkaz(f"l6_po_tikeram: {s}, период {period}: строк {len(part)}, нужно {chislo}")
         for r in part:
-            net = r["pometka"] or None
-            st.append([s, r["bumaga"], net or fmt(r["sharpe_torgovyj"], 3), net or fmt(r["sharpe_stavka"], 3),
-                       fmt(r["dohodnost_god_pct"], 2, True), fmt(r["ekspoziciya_pct"], 2, True),
-                       fmt(r["prosadka_pct"], 2, True), fmt(r["sdelok_vhodov"], 0), fmt(r["sdelok_v_god"], 2),
-                       parametry_slovami(r["parametry_po_godam"], k)])
-    out += md_table(["Стратегия", "Бумага", "Торговый Шарп (без ставки)", "Шарп с учётом ставки",
-                     "Доходность, % годовых", "Экспозиция", "Просадка", "Входов за период", "Сделок в год",
-                     f"Параметры по годам (первая из {k} конфигураций ансамбля)"], st)
-    return out + [""]
+            st.append(stroka_bumagi(r) + [parametry_slovami(r["parametry_po_godam"], k, god_hvosta)])
+        st.append(stroka_srednego(dannye, period, s, chislo) + [""])
+    zag = ["Стратегия", "Бумага", "Торговый Шарп (без ставки)", "Шарп с учётом ставки", "Доходность, % годовых", "Экспозиция",
+           "Просадка", "Сделок за период (входов)", "Сделок в год", "Примечание"]
+    zag.append(f"Параметры {god_hvosta} (первая из {k} конфигураций ансамбля)" if god_hvosta
+               else f"Параметры по годам (первая из {k} конфигураций ансамбля)")
+    out += md_table(zag, st)
+    if god_hvosta:
+        out += ["", "Параметры остальных лет периода — как в таблице 3."]
+    return out + ["", poslednij_den(dannye, period), ""]

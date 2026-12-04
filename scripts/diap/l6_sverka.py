@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import l6_dop as Dop  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
 from l6_stavka import EW, W2, stroki_hvosta  # noqa: E402
@@ -39,8 +40,8 @@ def spravochnye(dd, rf, rf_diag):
             d = dd[per][st]
             base = Y.metrics(R.portfel_ravnye(d, rf))
             rows.append(_stroka("ravnye_17", per, st, EW, "", base, base, _stage5(d, rf)))
-            rows += [_stroka("bez_bumagi", per, st, EW, tk, R.bez_bumagi(d, rf, tk), base, _stage5(d, rf, tk))
-                     for tk in sorted(d["ticker"].unique())]
+            rows += [_stroka("bez_bumagi", per, st, EW, tk, R.bez_bumagi(d, rf, tk), base, _stage5(d, rf, tk),
+                             *Dop.primechanie_bez_pozicij(d, rf, tk)) for tk in sorted(d["ticker"].unique())]
             rows += _bez_pechat(d, rf, per, st) if st == "S5" else []  # у S6 «без бумаги» — только равные веса, как в L6
     for st in ("S5", "S6"):
         d = dd["P1"][st]
@@ -118,6 +119,13 @@ def sverit_ustojch(sprav):
         bad += [f"{st} l2_ustojch без {tk}: файл {th[tk]} ≠ {mine[tk]:.5f}" for tk in mine.index.intersection(th.index)
                 if abs(mine[tk] - th[tk]) > 1.5e-5]
     return bad
+
+
+def sverit_delitel(sprav):
+    """«Без бумаги без позиций» (равные веса): Шарп строки = Шарп базового портфеля × n/(n−1) (число в столбце chislo)."""
+    s = sprav[sprav["primechanie"].fillna("").str.startswith(Dop.NET_POZ) & (sprav["skhema"] == EW)]
+    return [f"{r.period} {r.strategiya} без {r.isklyucheno}: Шарп {r.sharpe_stavka:.6f} ≠ базовый × n/(n−1) {r.chislo:.6f}"
+            for r in s.itertuples() if not abs(r.sharpe_stavka - r.chislo) <= 1e-9]
 
 
 def sverit_p1_p2(p1, p2):

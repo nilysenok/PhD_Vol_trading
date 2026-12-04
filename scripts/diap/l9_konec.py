@@ -2,9 +2,10 @@
 import json
 import re
 
-from l9_format import ROOT, VHODY_SHA, Otkaz, data_slovami, fmt, fmt_stavka, md_table, sha256, stavki, stroka
+from l9_format import (ROOT, VHODY_SHA, Otkaz, chisl, data_slovami, fmt, fmt_stavka, gody_perioda, md_table, ochistit,
+                       sha256, stavki, stroka)
+from l9_glavnoe import rashozhdenie_stavki
 from l9_razdely_a import opredeleniya_polnye, sverka_risunka
-from l9_razdely_b import tablicy_smen
 
 MANIFEST_L7 = ROOT / "docs/plany/diap/vyhod/l7/manifest.json"
 
@@ -25,12 +26,15 @@ def stavka(dannye):
     a, b = fmt_stavka(hv["stavka_pct_godovyh"]), fmt_stavka(pech["stavka_pct_godovyh"])
     sp = dannye["l6_spravochnye"]
     out = ["## 9. Ставка", "",
-           f"2022–2025: ряд, по которому считалась диссертация (ряд печати); по `L6_OTCHET.md:19` он ошибочный для 2025 года "
-           f"({b} держится до {data_slovami(pech['data_konca'])}). Хвост: {a} по датам вступления в силу. Файла ставки "
-           "владельца пока нет; как пересчитать с ним — в разделе 11.", ""]
-    out += md_table(["С", "По", "Ставка, % годовых", "Число дат", "Источник"],
+           f"{gody_perioda(dannye, 'P1')}: ряд, по которому считалась диссертация (ряд печати).{rashozhdenie_stavki(dannye)} "
+           f"Хвост: {a} по датам вступления в силу, с {data_slovami(hv['data_nachala'])} "
+           f"({chisl(hv['chislo_dat'], 'торговая дата', 'торговые даты', 'торговых дат')}). Файла ставки владельца пока нет; "
+           "как пересчитать с ним — в разделе 11.", ""]
+    out += md_table(["С", "По", "Ставка, % годовых", "Торговых дат", "Источник", "Ключевая ставка по датам вступления в силу",
+                     "Ряд равен ключевой", "Пометка"],
                     [[data_slovami(r["data_nachala"]), data_slovami(r["data_konca"]), fmt_stavka(r["stavka_pct_godovyh"]),
-                      r["chislo_dat"], _istochnik(r["istochnik"])] for r in dannye["l6_stavka"]])
+                      r["chislo_dat"], _istochnik(r["istochnik"]), ochistit(r["klyuchevaya_stavka_po_datam_vstupleniya"]) or "—",
+                      r["ryad_raven_klyuchevoj"] or "—", ochistit(r["klyuchevaya_pometka"]) or "—"] for r in dannye["l6_stavka"]])
     out += ["", "### Таблица 8. Период 1: ставка 2025 года по датам вступления вместо ряда печати", ""]
     st = []
     for imya, s, sk in (("S5, равные веса", "S5", "ravnye_vesa_W1_EW"), ("S5, схема печати", "S5", "pechat_W2_InvVol"),
@@ -49,8 +53,8 @@ def stavka(dannye):
 
 
 def prilozhenie(dannye):
-    """Раздел 10: полная таблица определений, сверка со скриптом рисунка, таблицы 7б и 7в."""
-    return ["## 10. Приложение", "", *opredeleniya_polnye(dannye), *sverka_risunka(dannye), *tablicy_smen(dannye)]
+    """Раздел 10: полная таблица определений и сверка со скриптом рисунка."""
+    return ["## 10. Приложение", "", *opredeleniya_polnye(dannye), *sverka_risunka(dannye)]
 
 
 def minuty_polnogo_progona():

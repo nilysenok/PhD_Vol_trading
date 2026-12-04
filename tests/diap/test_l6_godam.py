@@ -148,7 +148,8 @@ def test_l6_po_tikeram_stolbcy_i_pometki():
     out = T.po_tikeram({"S5": (None, t, None), "S6": (None, t, None)}, "P1", par)
     assert "sdelok_za_period" not in out.columns and {"sdelok_vhodov", "sdelok_otrezkov"} <= set(out.columns)
     b, c = out[(out.strategiya == "S5") & (out.bumaga == "BBB")].iloc[0], out[(out.strategiya == "S5") & (out.bumaga == "CCC")].iloc[0]
-    assert b["prosadka_pct"] == pytest.approx(-2.1) and b["sdelok_vhodov"] == 2 and b["sdelok_otrezkov"] == 2 and b["pometka"] == ""
+    assert b["prosadka_pct"] == pytest.approx(-2.1) and b["sdelok_vhodov"] == 2 and b["sdelok_otrezkov"] == 2
+    assert b["dnej_v_pozicii"] == 5 and b["pometka"] == T.POMETKA_MALO  # L12a: 5 дней в позиции < 10 — помечено, значение осталось
     assert b["sharpe_torgovyj"] == pytest.approx(1.1568490973502976) and b["sharpe_stavka"] == pytest.approx(0.1451087203140073)
     assert np.isnan(c["sharpe_torgovyj"]) and np.isnan(c["sharpe_stavka"]) and c["pometka"] == "нет позиций" and c["prosadka_pct"] == 0.0
     assert "2024: 10 конф." in b["parametry_po_godam"] and "2026" not in b["parametry_po_godam"]  # П1 — без хвоста 2026
