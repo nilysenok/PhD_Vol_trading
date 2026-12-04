@@ -1,0 +1,35 @@
+--- a/moex_volatility/scripts/strategies_walkforward_v4.py@c22a4b367
++++ b/moex_volatility/scripts/strategies_walkforward_v4.py[do_goda_Y]
+@@ -116,6 +116,7 @@
+ COMM_HOURLY = 0.0035   # 0.35% per side
+ 
+ N_WORKERS = min(cpu_count(), 8)
++CAPTURE = []  # Л9: запись выбранных параметров A, счёт не меняет
+ 
+ ALL_APPROACHES = ["A", "B", "C", "D"]
+ BCD_APPROACHES = ["B", "C", "D"]
+@@ -491,7 +492,7 @@
+     exec_params_by_year = {}
+ 
+     for test_year in A_TEST_YEARS:
+-        _, train_end = _year_bounds(dates, test_year)
++        train_end, _ = _year_bounds(dates, test_year)  # Л9: отбор только по данным до 1 января года Y
+         if test_year == 2026:
+             test_end = n
+         else:
+@@ -541,6 +542,7 @@
+         # Filter & select top-50
+         passing = [r for r in coarse_results
+                    if r[2] > 0 and r[3] > -0.30 and r[4] > 5]
++        _fb = not passing  # Л9
+         if not passing:
+             passing = sorted(coarse_results, key=lambda x: x[2], reverse=True)[:10]
+         top50 = sorted(passing, key=lambda x: x[2], reverse=True)[:50]
+@@ -605,6 +607,7 @@
+ 
+         # Select top-10 by net Sharpe
+         top10 = sorted(best_combos, key=lambda x: x[3], reverse=True)[:10]
++        CAPTURE.append(dict(year=test_year, reserve=_fb, train_end=int(train_end), top10=[(dict(sp), dict(rm), dict(ep), float(sh)) for sp, rm, ep, sh in top10]))  # Л9
+ 
+         # ──── Build ensemble ────
+         if not top10:

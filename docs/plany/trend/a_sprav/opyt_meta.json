@@ -1,0 +1,18 @@
+{
+ "seed": 20261204,
+ "sigma": 0.15,
+ "tickers": [
+  "SBER",
+  "LKOH",
+  "MTLR"
+ ],
+ "years": [
+  2023,
+  2025
+ ],
+ "sec": {
+  "baza": 41.8,
+  "do_goda_Y": 46.9
+ },
+ "csv_sha256": "2a333ee97605596d3756e1c803e290d918c26c2c71f6c0534d450db11c37ceb6"
+}

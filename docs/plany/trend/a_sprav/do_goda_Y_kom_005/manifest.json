@@ -1,0 +1,47 @@
+{
+ "variant": "do_goda_Y_kom_005",
+ "commit": "c22a4b367",
+ "patches": [
+  "capture_decl",
+  "capture_pass",
+  "capture_top10",
+  "train_before_Y",
+  "comm_005"
+ ],
+ "comm_selection": 0.0005,
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "started": "2026-12-04 16:00:03",
+ "wall_sec": 91.9,
+ "sec_by_ticker": {
+  "AFLT": 9.7,
+  "ALRS": 9.2,
+  "HYDR": 9.3,
+  "IRAO": 9.9,
+  "LKOH": 11.4,
+  "LSRG": 12.2,
+  "MGNT": 12.2,
+  "MOEX": 10.5,
+  "MTLR": 12.2,
+  "MTSS": 12.2,
+  "NVTK": 7.8,
+  "OGKB": 9.8,
+  "PHOR": 11.2,
+  "RTKM": 11.1,
+  "SBER": 9.9,
+  "TATN": 9.7,
+  "VTBR": 8.1
+ },
+ "walkforward_v4_digest": "0f276c9eb2f8322e77a2fc735e698ec63543cc8f1ebb1f3745c8af518c724221",
+ "sha256": {
+  "daily_positions.parquet": "003b3c54c6fc03e9ddd09c06a518b31bd6699cddee304ef8f90990d12e3fdda5",
+  "params.csv": "57a0cdc34d3eb0f229405fe752656ab3ee3ed965aeb26e36ae16aef1f36c9f34",
+  "kod.diff": "3a35a9d518357e631a8d5c34478f18d69c8462d8b4f9632f6f8bb782550bc5d3"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py[patched]": "20830b011aa205e2bf83dec71c321fa07a1922a5b16445cb6ce557ccace5565f"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

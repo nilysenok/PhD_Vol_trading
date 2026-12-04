@@ -1,0 +1,46 @@
+{
+ "variant": "kom_005",
+ "commit": "c22a4b367",
+ "patches": [
+  "capture_decl",
+  "capture_pass",
+  "capture_top10",
+  "comm_005"
+ ],
+ "comm_selection": 0.0005,
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "started": "2026-12-04 15:58:25",
+ "wall_sec": 87.6,
+ "sec_by_ticker": {
+  "AFLT": 10.1,
+  "ALRS": 9.8,
+  "HYDR": 10.6,
+  "IRAO": 10.7,
+  "LKOH": 10.5,
+  "LSRG": 11.0,
+  "MGNT": 10.5,
+  "MOEX": 9.9,
+  "MTLR": 10.4,
+  "MTSS": 10.5,
+  "NVTK": 7.9,
+  "OGKB": 8.6,
+  "PHOR": 10.3,
+  "RTKM": 10.2,
+  "SBER": 9.0,
+  "TATN": 8.5,
+  "VTBR": 8.2
+ },
+ "walkforward_v4_digest": "0f276c9eb2f8322e77a2fc735e698ec63543cc8f1ebb1f3745c8af518c724221",
+ "sha256": {
+  "daily_positions.parquet": "efc0768c400eae3c39a2e56c32f3e6233cdac82caf3ea09c497a938fad3acec5",
+  "params.csv": "847ffb31cef2abb0e0c63deb654747e434a530feced20b75e0cb1d18fae5f954",
+  "kod.diff": "747c79526f60d8bbb44897311a3224cc59b97393333c795ab68b8ac887d529e5"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py[patched]": "01bf3fb6b16dc851cdc9d13ab7c76d1c3b2c10a18cf6f7c977e572be25920459"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}
