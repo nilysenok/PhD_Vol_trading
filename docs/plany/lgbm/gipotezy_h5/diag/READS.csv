@@ -1,0 +1,10 @@
+path
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s42.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s43.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/data/regen/gl3v/UPR8/UPR8.LG5.GF175_dev_s44.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/calendar/expirations.csv
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/t19/UPR8.LG5.GF175.t19.s42.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/t19/UPR8.LG5.GF175.t19.s43.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/t19/UPR8.LG5.GF175.t19.s44.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/moex_volatility/data/features/features_all.parquet
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/moex_volatility/data/predictions/test_2019/lightgbm_h5.parquet
