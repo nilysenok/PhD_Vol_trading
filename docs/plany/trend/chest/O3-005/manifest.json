@@ -1,0 +1,37 @@
+{
+ "name": "O3-005",
+ "num": 6,
+ "config": "окно: последние 3 лет до Y; комиссия отбора 0.05 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10",
+ "cfg": {
+  "name": "O3-005",
+  "num": "6",
+  "comm": "0.0005",
+  "window": "lastK",
+  "K": "3",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 67.8,
+ "sum_sec": 128.1,
+ "started": "2026-12-04 22:21:56",
+ "sha256": {
+  "daily_positions.parquet": "5048bd1996ff3d6e2910d1e5b26feb209551c8e1a07e84e0b206354c68799344",
+  "params.csv": "0a65142812bad9267e436abcc85e17012f857f26b265a025d3e0f7df1e4e83a4",
+  "diag.csv": "68f4f0f2534006c9e5b12cf91d740db8255105b2cc69bf728ec3bc57ec776493"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

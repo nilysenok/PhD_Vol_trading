@@ -1,0 +1,37 @@
+{
+ "name": "R-005-zap",
+ "num": 2,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.05 %; бар на стыке: как в заплате; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10",
+ "cfg": {
+  "name": "R-005-zap",
+  "num": "2",
+  "comm": "0.0005",
+  "window": "expand",
+  "K": "0",
+  "bar": "zaplata",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "note": "как в заплате (сверка)"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 45.9,
+ "sum_sec": 86.6,
+ "started": "2026-12-04 22:09:53",
+ "sha256": {
+  "daily_positions.parquet": "003b3c54c6fc03e9ddd09c06a518b31bd6699cddee304ef8f90990d12e3fdda5",
+  "params.csv": "57a0cdc34d3eb0f229405fe752656ab3ee3ed965aeb26e36ae16aef1f36c9f34",
+  "diag.csv": "fc3b4452116e254cfca25bfca055d9f6c9076fcd6a03acc4cb0a4e9cf08ffe76"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

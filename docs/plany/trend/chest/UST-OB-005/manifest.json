@@ -1,0 +1,37 @@
+{
+ "name": "UST-OB-005",
+ "num": 22,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.05 %; бар на стыке: исключён; критерий: доля прибыльных лет, затем Шарп; основной фильтр выкл; ансамбль: голосование 10; общие параметры на 17 бумаг: доля прибыльных пар",
+ "cfg": {
+  "name": "UST-OB-005",
+  "num": "22",
+  "comm": "0.0005",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "ust",
+  "main_filter": "False",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "ust",
+  "lit": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 154.3,
+ "sum_sec": 290.9,
+ "started": "2026-12-04 22:46:00",
+ "sha256": {
+  "daily_positions.parquet": "6e3abc3c2715a94db9b5ac3a98bbec5d0b95eae4e4f74a65a109dabadaead94b",
+  "params.csv": "4c90f39d8f4a8335491968875d242cdacc0f663ee3ec60c199ccf78afb40e9b0",
+  "diag.csv": "d71d420c11fd1f301a4fa13a860cf996f12f85b8af2509b2b99f919abb805097"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

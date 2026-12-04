@@ -1,0 +1,37 @@
+{
+ "name": "UST-040",
+ "num": 20,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: доля прибыльных лет, затем Шарп; основной фильтр выкл; ансамбль: голосование 10",
+ "cfg": {
+  "name": "UST-040",
+  "num": "20",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "ust",
+  "main_filter": "False",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 109.5,
+ "sum_sec": 208.9,
+ "started": "2026-12-04 22:41:58",
+ "sha256": {
+  "daily_positions.parquet": "1fedf6cf779c1966428edbb2abee92d7fa16b55675fe1bad9e4155cac0f2b05b",
+  "params.csv": "6a029ce5c3d0db4dda345911f9341264a89a780f3564d358f07e9a1da90ba20e",
+  "diag.csv": "0c28e6eb13c766d324fe8b369dc302ef5dab4c50cbaf8a0a33e6a701f2dd0cbe"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

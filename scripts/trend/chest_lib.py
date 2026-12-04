@@ -1,0 +1,220 @@
+"""Л12 (Т-003): варианты честного отбора A (S3, S4, daily) — конфигурации, цели, мера, планки, показатели, реестр.
+
+Сетка круга 1 — `docs/plany/trend/CHEST_KARTOCHKA.md` (не менять). Определения показателей — `a_itog_lib` (те же, что дали
+справочные строки б, г A_ITOG.md). Данные позже 2026-02-27 не читаются (обрезка при чтении).
+"""
+from __future__ import annotations
+
+import sys
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import a_itog_lib as AI  # noqa: E402
+import sharpe_pech_lib as L  # noqa: E402
+
+ROOT = AI.ROOT
+OUT = ROOT / "docs" / "plany" / "trend" / "chest"
+REESTR = OUT / "reestr.csv"
+SPRAV = ROOT / "docs" / "plany" / "trend" / "a_sprav"
+YEARS = (2022, 2023, 2024, 2025)
+STRATS = ("S3", "S4")
+PRINTED = AI.PRINTED
+IND = AI.IND                                     # sharpe, ret, expo, tpy, dd, wr
+PLANKI = (5, 10, 20)
+
+
+@dataclass(frozen=True)
+class Cfg:
+    """Конфигурация варианта. window: code (как в коде: до конца года Y) | expand (до 1 января Y) | lastK | fixed (до 1 января 2022)."""
+    name: str
+    num: int = 0
+    comm: float = 0.0040                         # комиссия отбора
+    window: str = "expand"
+    K: int = 0
+    bar: str = "excl"                            # excl: бар с доходностью на первом закрытии Y исключён из критерия | zaplata: как в do_goda_Y
+    criterion: str = "sharpe"                    # sharpe | ust (доля прибыльных календарных лет, затем Шарп)
+    main_filter: bool = True
+    ensemble: str = "vote10"                     # vote10 | mean5 | mean10
+    sig: str = "full"                            # full | narrow
+    common: str = ""                             # "" | rank (средний ранг) | ust (доля прибыльных пар бумага-год)
+    lit: bool = False
+    note: str = ""
+
+    def sel_key(self):
+        """Всё, что влияет на отбор наборов (без способа ансамбля): варианты с равным ключом делят отбор."""
+        return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, self.common, self.lit)
+
+    def describe(self):
+        w = {"code": "как в коде (до конца года Y)", "expand": "с начала данных до 1 января Y", "lastK": f"последние {self.K} лет до Y",
+             "fixed": "с начала данных до 1 января 2022, одни параметры на 2022–2025"}[self.window]
+        parts = [f"окно: {w}", f"комиссия отбора {self.comm * 100:.2f} %", f"бар на стыке: {'исключён' if self.bar == 'excl' else 'как в заплате'}"]
+        if self.lit:
+            return "; ".join(["без отбора: канал 20 баров; ATR 10 × 3; RM и исполнение — первые значения сеток кода"])
+        parts.append("критерий: " + ("Шарп после комиссии" if self.criterion == "sharpe" else "доля прибыльных лет, затем Шарп"))
+        parts.append("основной фильтр " + ("вкл" if self.main_filter else "выкл"))
+        parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10"}[self.ensemble])
+        if self.sig == "narrow":
+            parts.append("узкая сетка сигнала")
+        if self.common:
+            parts.append("общие параметры на 17 бумаг: " + ("средний ранг" if self.common == "rank" else "доля прибыльных пар"))
+        return "; ".join(parts)
+
+
+def _pair(num, tag, **kw):
+    return [Cfg(name=f"{tag}-040", num=num, comm=0.0040, **kw), Cfg(name=f"{tag}-005", num=num + 1, comm=0.0005, **kw)]
+
+
+def krug1():
+    """24 варианта карточки (CHEST_KARTOCHKA.md, круг 1) в порядке номеров; № 1, 2 — в режиме «бар исключён»."""
+    v = _pair(1, "R")
+    for num, tag, k in ((3, "O2", 2), (5, "O3", 3), (7, "O5", 5)):
+        v += _pair(num, tag, window="lastK", K=k)
+    v += _pair(9, "F21", window="fixed")
+    v += _pair(11, "OB", common="rank")
+    v += _pair(13, "U5", ensemble="mean5")
+    v += _pair(15, "U10", ensemble="mean10")
+    v += [Cfg(name="LIT", num=17, comm=0.0, lit=True)]
+    v += _pair(18, "UZ", sig="narrow")
+    v += _pair(20, "UST", criterion="ust", main_filter=False)
+    v += [Cfg(name="UST-OB-005", num=22, comm=0.0005, criterion="ust", main_filter=False, common="ust")]
+    v += _pair(23, "BF", main_filter=False)
+    return v
+
+
+def zaplata():
+    """Режим «как в заплате» для № 1, 2 (бар не исключён) — сверка с do_goda_Y, do_goda_Y_kom_005 и строками б, г A_ITOG.md."""
+    return [replace(c, name=c.name + "-zap", bar="zaplata", note="как в заплате (сверка)") for c in krug1()[:2]]
+
+
+def baza_code():
+    return Cfg(name="baza", num=0, comm=0.0040, window="code", bar="zaplata", note="как в коде (сверка с a_sprav/baza)")
+
+
+def all_cfgs():
+    return {c.name: c for c in krug1() + zaplata()}
+
+
+# ---------------------------------------------------------------- цели, мера, планки
+def targets():
+    return {(s, k): PRINTED[s][k] for s in STRATS for k in IND}
+
+
+def deviations(vals):
+    """vals: {(s, k): значение} → {(s, k): (значение − цель) / |цель| · 100}. Делится на ЦЕЛЬ, не на значение."""
+    t = targets()
+    return {k: (vals[k] - t[k]) / abs(t[k]) * 100.0 for k in t}
+
+
+def mera(dev):
+    """Мера = max |отклонение| по ВСЕМ 12 числам, %."""
+    if len(dev) != 12:
+        raise ValueError(f"в мере должно быть 12 чисел, получено {len(dev)}")
+    return max(abs(x) for x in dev.values())
+
+
+def planka(m):
+    """Достигнутая планка: 5 | 10 | 20 (≤ порога, %) или 0 — ни одной."""
+    for p in PLANKI:
+        if m <= p:
+            return p
+    return 0
+
+
+# ---------------------------------------------------------------- показатели варианта (функции a_itog_lib)
+_KR = {}
+
+
+def kr_diss():
+    if "d" not in _KR:
+        imp, _, _ = AI.implied_rate()
+        _KR["d"] = AI.rate_series(imp)
+    return _KR["d"]
+
+
+def kr_fact():
+    if "f" not in _KR:
+        _KR["f"] = L.kr_series("vladelec")
+    return _KR["f"]
+
+
+def read_pos(path):
+    """Позиции формата daily_positions, A, S3/S4, 2022–2025 (обрезка по 2025-12-31 и CUTOFF при чтении)."""
+    return AI.read_v4_positions(path, AI.END1)
+
+
+def indicators(pos):
+    """12 показателей ({(s, k): x}) и Шарп с фактической ставкой ({s: x}). Шарп — избыточный ALL/EW (stage5c), ставка диссертации;
+    остальные пять — compute_per_ticker_stats, среднее по бумагам (a_itog_lib)."""
+    agg = AI.agg_indicators(AI.per_ticker_table(pos))
+    res, _ = AI.run_cells(pos, kr_diss(), light=True)
+    res_f, _ = AI.run_cells(pos, kr_fact(), light=True)
+    out, ref = {}, {}
+    for s in STRATS:
+        out[(s, "sharpe")] = float(AI.pick(res, s, "ALL", "EW")["sharpe_excess"])
+        ref[s] = float(AI.pick(res_f, s, "ALL", "EW")["sharpe_excess"])
+        for k in IND[1:]:
+            out[(s, k)] = float(agg[s][k])
+    return out, ref
+
+
+def reestr_row(cfg, pos, seconds):
+    """Строка реестра: №, имя, конфигурация, 12 показателей, 12 отклонений, мера, планка, Шарп с фактической ставкой, время."""
+    vals, ref = indicators(pos)
+    dev = deviations(vals)
+    m = mera(dev)
+    row = {"num": cfg.num, "name": cfg.name, "config": cfg.describe(), "note": cfg.note}
+    row.update({f"{s}_{k}": vals[(s, k)] for s in STRATS for k in IND})
+    row.update({f"dev_{s}_{k}": dev[(s, k)] for s in STRATS for k in IND})
+    row.update({"mera_pct": m, "planka": planka(m), "S3_sharpe_fact": ref["S3"], "S4_sharpe_fact": ref["S4"], "seconds": round(seconds, 1)})
+    return row
+
+
+REESTR_COLS = (["num", "name", "config", "note"] + [f"{s}_{k}" for s in STRATS for k in IND] + [f"dev_{s}_{k}" for s in STRATS for k in IND]
+               + ["mera_pct", "planka", "S3_sharpe_fact", "S4_sharpe_fact", "seconds"])
+
+
+def read_reestr(path=REESTR):
+    if not Path(path).exists():
+        return pd.DataFrame(columns=REESTR_COLS)
+    return pd.read_csv(path, float_precision="round_trip")
+
+
+def append_reestr(row, path=REESTR):
+    """Только дописывание: имя, уже записанное в реестр, не перезаписывается."""
+    cur = read_reestr(path)
+    if row["name"] in set(cur["name"]):
+        raise SystemExit(f"реестр: {row['name']} уже записан (реестр только дополняется)")
+    pd.DataFrame([row]).reindex(columns=REESTR_COLS).to_csv(path, mode="a" if Path(path).exists() else "w",
+                                                          header=not Path(path).exists(), index=False)
+
+
+def best(reestr):
+    """Лучший вариант — наименьшая мера среди нумерованных вариантов (без строк «как в заплате»); при равенстве (до 1e-9) — меньше
+    свободных решений: упорядочение сложности — LIT < фиксированные < общие < окно/критерий/ансамбль (по числу номеров осей)."""
+    r = reestr[~reestr["name"].str.endswith("-zap")]
+    r = r[r["num"] > 0]
+    mn = r["mera_pct"].min()
+    c = r[r["mera_pct"] <= mn + 1e-9].copy()
+    c["free"] = c["name"].map(lambda n: free_decisions(all_cfgs()[n]))
+    return c.sort_values(["free", "num"]).iloc[0]
+
+
+def free_decisions(cfg):
+    """Число свободных решений варианта = число независимых выборов наборов параметров по данным: LIT — 0; общие параметры — один выбор
+    на год (4); одни параметры на все годы — один выбор на бумагу (17); остальные — на каждую пару (бумага, год) (17 × 4 = 68)."""
+    if cfg.lit:
+        return 0
+    if cfg.common:
+        return len(YEARS)
+    return len(L.TICKERS) if cfg.window == "fixed" else len(L.TICKERS) * len(YEARS)
+
+
+if __name__ == "__main__":
+    cs = krug1()
+    assert len(cs) == 24 and sorted({c.num for c in cs}) == list(range(1, 25)) and len({c.name for c in cs}) == 24
+    assert [free_decisions(c) for c in (cs[0], cs[8], cs[10], cs[16])] == [68, 17, 4, 0]
+    print(len(cs), "вариантов; мера:", mera({k: 1.0 for k in targets()}))

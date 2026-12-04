@@ -1,0 +1,275 @@
+"""Л12: движок отбора A (S3, S4, daily). Обвязка `approach_a_v4` (коммит c22a4b367) с конфигурируемым окном, комиссией, критерием,
+фильтром, ансамблем; примитивы (сигналы, управление риском, исполнение, сетки, Шарп) — из копии кода коммита, не переписаны.
+moex_volatility/** не правится; цены читаются с обрезкой date <= 2026-02-27.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+from math import sqrt
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import a_sprav_lib as AS  # noqa: E402
+import perezapusk_lib as PL  # noqa: E402
+
+ROOT, COMMIT, YEARS = PL.ROOT, AS.COMMIT, AS.YEARS
+SIDS = ("S3", "S4")
+STEP = {"vote10": 10, "mean5": 5, "mean10": 10}
+NARROW = {"S3": {"dc_window": [15, 20, 25]}, "S4": {"atr_period": [10, 14], "multiplier": [2.5, 3.0, 3.5]}}
+LIT_SP = {"S3": {"dc_window": 20}, "S4": {"atr_period": 10, "multiplier": 3.0}}
+
+
+def code_dir():
+    """Копия scripts/ коммита c22a4b367 без заплат во временном каталоге."""
+    d = Path(tempfile.mkdtemp(prefix="chest_code_"))
+    p = subprocess.run(f"git archive {COMMIT} moex_volatility/scripts | tar -x -C {d}", shell=True, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        raise SystemExit(f"git archive: {p.stderr}")
+    return d / "moex_volatility" / "scripts"
+
+
+class Ctx:
+    """Данные и кэши одной бумаги (как в a_sprav_lib.run_a)."""
+
+    def __init__(self, swf, v4, daily, ticker):
+        self.swf, self.v4, self.ticker = swf, v4, ticker
+        t = daily[daily["ticker"] == ticker].sort_values("date").reset_index(drop=True)
+        self.close, self.high, self.low, self.open = (t[c].values.astype(np.float64) for c in ("close", "high", "low", "open"))
+        self.volume = t["volume"].values.astype(np.float64)
+        self.dates = pd.to_datetime(t["date"].values)
+        self.n = n = len(self.close)
+        self.lr = np.zeros(n)
+        self.lr[:-1] = np.log(self.close[1:] / np.maximum(self.close[:-1], 1e-12))
+        self.years = self.dates.year.values
+        self.ind = swf.compute_base(self.close, self.high, self.low, self.open, self.volume, False)
+        sg = swf.SIGNAL_GRIDS
+        self.sma = swf.precompute_sma_cache(self.close, sorted(set(sg["S1"].get("ma_window", []) + sg["S2"].get("bb_window", []))))
+        self.dc = swf.precompute_donchian_cache(self.high, self.low, sg["S3"].get("dc_window", []))
+        self.st = swf.precompute_supertrend_cache(self.high, self.low, self.close, sg["S4"].get("atr_period", []), sg["S4"].get("multiplier", []))
+        self.vw = swf.precompute_vwap_cache(self.close, self.high, self.low, self.volume, sg["S6"].get("vwap_window", []))
+        self.pivot = {"classic": swf.calc_pivot_daily(self.high, self.low, self.close, "classic")}
+        self._sig, self._str = {}, {}
+
+    def sig(self, sid, sp):
+        k = (sid, tuple(sorted(sp.items())))
+        if k not in self._sig:
+            self._sig[k] = self.swf.dispatch_signals(sid, self.close, self.high, self.low, self.volume, self.ind, self.sma, self.dc, self.st,
+                                                     self.vw, self.pivot, None, sp)
+        return self._sig[k]
+
+    def strength(self, sid, sp):
+        k = (sid, tuple(sorted(sp.items())))
+        if k not in self._str:
+            self._str[k] = self.v4.dispatch_strength(sid, self.close, self.ind, self.sma, self.dc, self.st, self.vw, self.pivot, sp)
+        return self._str[k]
+
+    def bt(self, sid, sp, rm, end, log=0):
+        sig, ex = self.sig(sid, sp)
+        return self.swf.dispatch_bt_atr_v3(sid, sig, ex, self.close, self.high, self.low, self.ind, rm, self.swf.WARMUP, end, log)[0]
+
+    def exec_(self, sid, sp, pos_raw, ep):
+        return self.v4.execution_layer(pos_raw, self.strength(sid, sp), ep["consec_entry"], ep["min_hold"], ep["cooldown_bars"], ep["min_strength"])
+
+
+def window(ctx, Y, cfg):
+    """Окно обучения для года Y → (старт, конец backtest, конец маски) или None. Маска — [старт, конец маски)."""
+    yb, W = ctx.swf._year_bounds, ctx.swf.WARMUP
+    if cfg.window == "code":
+        te = me = yb(ctx.dates, Y)[1]
+    else:
+        te = yb(ctx.dates, 2022 if cfg.window == "fixed" else Y)[0]
+        me = te - 1 if cfg.bar == "excl" else te
+    start = max(W, yb(ctx.dates, Y - cfg.K)[0]) if cfg.window == "lastK" else W
+    if te <= W or te >= ctx.n or me - start < 2:
+        return None
+    return start, te, me
+
+
+def make_mask(n, start, me):
+    m = np.zeros(n, dtype=bool)
+    m[start:me] = True
+    return m
+
+
+def year_sums(ctx, pos, mask, comm):
+    """Сумма net по календарным годам внутри маски (net = pos·lr − |Δpos|·comm; Δpos — внутри маски, как calc_sharpe_v4)."""
+    p, r = pos[mask], ctx.lr[mask]
+    net = p * r - np.abs(np.diff(p, prepend=0.0)) * comm
+    y = ctx.years[mask]
+    return np.bincount(y - y.min(), weights=net)
+
+
+def score_fn(ctx, cfg, mask):
+    """Критерий отбора по позициям: возвращает (ключ сортировки, Шарп). Шарп — calc_sharpe_v4 (примитив)."""
+    ann = sqrt(252)
+
+    def f(pos):
+        sh = ctx.v4.calc_sharpe_v4(pos, ctx.lr, mask, ann, cfg.comm)
+        if cfg.criterion == "sharpe":
+            return sh, sh
+        return (float((year_sums(ctx, pos, mask, cfg.comm) > 0).mean()), sh), sh
+    return f
+
+
+def select(ctx, sid, cfg, start, te, me):  # xtask: длинная — три фазы approach_a_v4 подряд, порядок сортировок и id() соседей должен совпадать с кодом диссертации
+    """Фазы 1–3 approach_a_v4 (грубая сетка → соседи → исполнение) с критерием/фильтром/сеткой конфигурации.
+    Возвращает {top10: [(sp, rm, ep, ключ)], reserve, pool: 30 лучших комбинаций фазы 3, mask_end}."""
+    v4, swf = ctx.v4, ctx.swf
+    mask = make_mask(ctx.n, start, me)
+    score = score_fn(ctx, cfg, mask)
+    grid = swf.SIGNAL_GRIDS[sid] if cfg.sig == "full" else NARROW[sid]
+    sig_grid = swf.expand_grid(grid)
+    rm_grid = v4.TREND_RM_GRID_V4
+    coarse_rm = rm_grid[::3] if len(rm_grid) > 200 else (rm_grid[::2] if len(rm_grid) > 20 else rm_grid)
+    coarse = []
+    for sp in sig_grid:
+        for rm in coarse_rm:
+            pos = ctx.bt(sid, sp, rm, te)
+            key, _ = score(pos)
+            coarse.append((sp, rm, key, v4.compute_max_dd(pos, ctx.lr, mask, cfg.comm), v4.compute_exposure(pos, mask)))
+    reserve = False
+    shv = (lambda k: k[1]) if cfg.criterion == "ust" else (lambda k: k)             # Шарп из ключа критерия
+    diag = {"n_coarse": len(coarse), "n_sh_pos": sum(shv(r[2]) > 0 for r in coarse), "n_dd_ok": sum(r[3] > -0.30 for r in coarse),
+            "n_expo_ok": sum(r[4] > 5 for r in coarse), "n_sig": len(sig_grid), "n_coarse_rm": len(coarse_rm), "n_rm": len(rm_grid)}
+    if cfg.main_filter:
+        passing = [r for r in coarse if r[2] > 0 and r[3] > -0.30 and r[4] > 5]
+        diag["n_pass"] = len(passing)
+        reserve = not passing
+        if reserve:
+            passing = sorted(coarse, key=lambda x: x[2], reverse=True)[:10]
+    else:
+        passing = sorted(coarse, key=lambda x: x[2], reverse=True)[:10]
+    top50 = sorted(passing, key=lambda x: x[2], reverse=True)[:50]
+    fine, seen = [], set()
+    for sp, rm, key, mdd, ex in top50:
+        seen.add((tuple(sorted(sp.items())), id(rm)))
+        for rm_n in v4.get_rm_neighbors(rm, rm_grid):
+            ck = (tuple(sorted(sp.items())), id(rm_n))
+            if ck in seen:
+                continue
+            seen.add(ck)
+            fine.append((sp, rm_n, score(ctx.bt(sid, sp, rm_n, te))[0], 0.0, 0.0))
+    dedup = {}
+    for sp, rm, key, mdd, ex in top50 + fine:
+        k = (tuple(sorted(sp.items())), str(sorted(rm.items())))
+        if k not in dedup or key > dedup[k][2]:
+            dedup[k] = (sp, rm, key, mdd, ex)
+    top20 = sorted(dedup.values(), key=lambda x: x[2], reverse=True)[:20]
+    exec_grid = swf.expand_grid(v4.EXEC_GRID_DAILY)
+    combos = []
+    for sp, rm, key, mdd, ex in top20:
+        pos_raw = ctx.bt(sid, sp, rm, te)
+        for ep in exec_grid:
+            combos.append((sp, rm, ep, score(ctx.exec_(sid, sp, pos_raw, ep))[0]))
+    ranked = sorted(combos, key=lambda x: x[3], reverse=True)
+    diag.update({"n_fine": len(fine), "n_exec": len(combos), "start": start, "mask_end": me})
+    return {"top10": ranked[:10], "reserve": reserve, "pool": ranked[:30], "mask_end": me, "diag": diag}
+
+
+def lit_sets(ctx, sid):
+    """Литературная точка (вариант 17): сигнал — канал 20 / ATR 10 × 3; RM и исполнение — первые элементы сеток кода."""
+    return [(dict(LIT_SP[sid]), ctx.v4.TREND_RM_GRID_V4[0], ctx.swf.expand_grid(ctx.v4.EXEC_GRID_DAILY)[0], 0.0)]
+
+
+def positions(ctx, sid, sets, kinds, test_end):
+    """Позиции ансамбля по наборам (бэктест до test_end, как approach_a_v4): {вид ансамбля: массив}. Голосование — как в коде (:627-631)."""
+    tp = []
+    for sp, rm, ep, _ in sets[:10]:
+        sig, ex = ctx.sig(sid, sp)
+        raw, _ = ctx.swf.dispatch_bt_atr_v3(sid, sig, ex, ctx.close, ctx.high, ctx.low, ctx.ind, rm, ctx.swf.WARMUP, test_end, 1)
+        tp.append(ctx.exec_(sid, sp, raw, ep))
+    stack = np.array(tp)
+    out = {}
+    for k in kinds:
+        if k == "vote10":
+            mag, d = np.mean(np.abs(stack), axis=0), np.sign(np.sum(stack, axis=0))
+            out[k] = np.where(mag > 0.5, 1.0, 0.0) * d
+        elif k == "single":
+            out[k] = stack[0]
+        else:
+            out[k] = np.mean(stack[:STEP[k]], axis=0)
+    return out
+
+
+def eval_sets(ctx, sid, sets, cfg, Y):
+    """Критерии наборов (sp, rm, ep) на обучающем окне бумаги: [(Шарп, суммы net по календарным годам)] или None, если окна нет."""
+    w = window(ctx, Y, cfg)
+    if w is None:
+        return None
+    start, te, me = w
+    mask = make_mask(ctx.n, start, me)
+    raw, out = {}, []
+    for sp, rm, ep in sets:
+        k = (tuple(sorted(sp.items())), str(sorted(rm.items())))
+        if k not in raw:
+            raw[k] = ctx.bt(sid, sp, rm, te)
+        pos = ctx.exec_(sid, sp, raw[k], ep)
+        out.append((ctx.v4.calc_sharpe_v4(pos, ctx.lr, mask, sqrt(252), cfg.comm), year_sums(ctx, pos, mask, cfg.comm)))
+    return out
+
+
+def rows_for(ctx, sid, arrs):
+    """Строки формата daily_positions: arrs {год: массив позиций}; 2026 — массив 2025, как run_v4_2026_fix."""
+    swf, sname, rows = ctx.swf, ctx.swf.STRATEGY_NAMES[sid], []
+    ys26 = swf._year_bounds(ctx.dates, 2026)[0]
+    for y in YEARS:
+        if y in arrs:
+            s, e = swf._year_bounds(ctx.dates, y)[0], swf._year_bounds(ctx.dates, y + 1)[0]
+            rows.extend(PL._rows(ctx.dates, sname, ctx.ticker, "A", y, arrs[y], ctx.lr, s, e))
+    if 2025 in arrs and ys26 < ctx.n:
+        rows.extend(PL._rows(ctx.dates, sname, ctx.ticker, "A", 2026, arrs[2025], ctx.lr, ys26, ctx.n))
+    return rows
+
+
+def stage1(ctx, cfg, kinds):
+    """Отбор по бумаге для всех (стратегия, год). Возвращает {sel: {(sid, Y): запись}, rows: {вид: строки}, params: [...]}.
+    Для общих параметров (cfg.common) позиции не строятся — только пулы."""
+    sel, arrs = {}, {k: {sid: {} for sid in SIDS} for k in kinds}
+    for sid in SIDS:
+        for Y in YEARS:
+            if cfg.window == "fixed" and Y != YEARS[0]:
+                sel[(sid, Y)] = sel.get((sid, YEARS[0]))
+            elif cfg.lit:
+                sel[(sid, Y)] = {"top10": lit_sets(ctx, sid), "reserve": False, "pool": [], "mask_end": None}
+            else:
+                w = window(ctx, Y, cfg)
+                sel[(sid, Y)] = None if w is None else select(ctx, sid, cfg, *w)
+            rec = sel[(sid, Y)]
+            if rec is None or cfg.common:
+                continue
+            te = ctx.swf._year_bounds(ctx.dates, Y + 1)[1] if Y < 2026 else ctx.n
+            for k, a in positions(ctx, sid, rec["top10"], ["single"] if cfg.lit else kinds, te).items():
+                arrs[k if not cfg.lit else kinds[0]][sid][Y] = a
+    return sel, arrs
+
+
+def final_rows(ctx, arrs_k):
+    return [r for sid in SIDS for r in rows_for(ctx, sid, arrs_k[sid])]
+
+
+def diag_records(ctx, sel):
+    """Диагностика отбора по (бумага, стратегия, год): размеры сеток, сколько комбинаций прошли каждое условие фильтра, окно обучения."""
+    out = []
+    for (sid, Y), rec in sel.items():
+        if rec is None or "diag" not in rec:
+            continue
+        d = dict(rec["diag"])
+        d.update({"ticker": ctx.ticker, "strategy": sid, "test_year": Y, "reserve": rec["reserve"],
+                  "first_train_date": str(ctx.dates[d.pop("start")].date()), "last_train_date": str(ctx.dates[d.pop("mask_end") - 1].date())})
+        out.append(d)
+    return out
+
+
+def param_records(ctx, sel):
+    """Записи для params.csv: (стратегия, бумага, год, резерв, дата последнего бара обучения, top10)."""
+    out = []
+    for (sid, Y), rec in sel.items():
+        if rec is None or rec["mask_end"] is None:
+            continue
+        out.append((ctx.swf.STRATEGY_NAMES[sid], ctx.ticker, Y, rec["reserve"], str(ctx.dates[rec["mask_end"] - 1].date()), rec["top10"]))
+    return out

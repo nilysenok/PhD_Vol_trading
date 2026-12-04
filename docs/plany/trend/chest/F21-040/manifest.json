@@ -1,0 +1,37 @@
+{
+ "name": "F21-040",
+ "num": 9,
+ "config": "окно: с начала данных до 1 января 2022, одни параметры на 2022–2025; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10",
+ "cfg": {
+  "name": "F21-040",
+  "num": "9",
+  "comm": "0.004",
+  "window": "fixed",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 21.4,
+ "sum_sec": 39.8,
+ "started": "2026-12-04 22:24:56",
+ "sha256": {
+  "daily_positions.parquet": "bce177cdff53d70371d2f922f979e3b52e6a76956d207f1b843ff38af090fcae",
+  "params.csv": "3a57f13d80e719cc7aee91ef55fd88ebd44a962307397e61ab40c2da3ab9d024",
+  "diag.csv": "883bc68a27b014b833b30d28e6f3056ce748cd4c170b2a63ac68ec50fba454f0"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}
