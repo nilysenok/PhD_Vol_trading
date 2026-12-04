@@ -162,5 +162,89 @@
   }
  },
  "допуск": 1e-12,
- "ok": true
+ "ok": true,
+ "сравнение": {
+  "K5.k1-N-W6": {
+   "ряды_равны": {
+    "full.h1": true,
+    "test.h1": true,
+    "full.h5": true,
+    "test.h5": true,
+    "full.h22": true,
+    "test.h22": true
+   },
+   "числа_STUPENI_равны": {
+    "full.h1": true,
+    "test2019.h1": true,
+    "full.h5": true,
+    "test2019.h5": true,
+    "full.h22": true,
+    "test2019.h22": true
+   },
+   "ok": true
+  },
+  "K9.B60-W55": {
+   "ряды_равны": {
+    "full.h1": true,
+    "test.h1": true,
+    "full.h5": true,
+    "test.h5": true,
+    "full.h22": true,
+    "test.h22": true
+   },
+   "числа_STUPENI_равны": {
+    "full.h1": true,
+    "test2019.h1": true,
+    "full.h5": true,
+    "test2019.h5": true,
+    "full.h22": true,
+    "test2019.h22": true
+   },
+   "ok": true
+  },
+  "K10.Jlag-625": {
+   "ряды_равны": {
+    "full.h1": true,
+    "test.h1": true,
+    "full.h5": true,
+    "test.h5": true,
+    "full.h22": true,
+    "test.h22": true
+   },
+   "числа_STUPENI_равны": {
+    "full.h1": true,
+    "test2019.h1": true,
+    "full.h5": true,
+    "test2019.h5": true,
+    "full.h22": true,
+    "test2019.h22": true
+   },
+   "ok": true
+  },
+  "EXACT": {
+   "ok": true
+  },
+  "K5.k1-W6": {
+   "ряды_равны": {
+    "full.h1": true,
+    "test.h1": true,
+    "full.h5": true,
+    "test.h5": true,
+    "full.h22": true,
+    "test.h22": true
+   },
+   "числа_STUPENI_равны": {
+    "full.h1": true,
+    "test2019.h1": true,
+    "full.h5": true,
+    "test2019.h5": true,
+    "full.h22": true,
+    "test2019.h22": true
+   },
+   "ok": true
+  },
+  "K3.S1": {
+   "ok": true
+  }
+ }
 }

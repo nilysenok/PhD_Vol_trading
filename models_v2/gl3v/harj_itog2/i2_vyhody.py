@@ -6,20 +6,21 @@ import json
 
 import pandas as pd
 
-from . import i2_dannye as Dn, i2_filtr as F, i2_ryady as X, i2_spec as S, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+from . import i2_dannye as Dn, i2_filtr as F, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
 
 
 def csv(df: pd.DataFrame) -> str:
     return S.STATUS + "\n" + df.to_csv(index=False)
 
 
-def tables(Z: dict, lam: float) -> dict:
+def tables(Z: dict, lam: float, V: dict) -> dict:
+    """Таблицы итога; `V` — ряды строк сравнения (`i2_sravn_dann.load_all`)."""
     Zf, Zd, Zt = ({h: Z[(k, h)] for h in S.HORIZONS} for k in ("full", "dev", "test"))
     Fp, Tp = U.point(*U.frames(Z, S.FILTERS[0]))
     ex = [U.exclusions(*U.frames(Z, flt), flt) for flt in S.FILTERS]
-    return {"SVOD.csv": T.svod(Fp, Tp), "TIKERY.csv": T.tikery(Zf, Zd), "GODA.csv": T.goda(Zf), "T2019.csv": T.t2019(Zt, Zf), "FILTR_M17.csv": F.m17_table(Z, lam),
+    return {"USTOJCH_SRAVNENIE.csv": R.table(V, Z), **{"SVOD.csv": T.svod(Fp, Tp), "TIKERY.csv": T.tikery(Zf, Zd), "GODA.csv": T.goda(Zf), "T2019.csv": T.t2019(Zt, Zf), "FILTR_M17.csv": F.m17_table(Z, lam),
             "FILTR_ZAMENY.csv": F.zameny_table(Z), "FILTR_GODA.csv": F.goda_table(Z, lam), "USTOJCH_GOD.csv": pd.concat([e[0] for e in ex], ignore_index=True),
-            "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}
+            "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}}
 
 
 def build(panels=None) -> dict:
@@ -28,7 +29,10 @@ def build(panels=None) -> dict:
     pf, pdv = panels or Dn.panels()
     Z = Dn.recompute(c, pf, pdv)
     kontrol = Dn.control(Z)
-    tabs = tables(Z, c.lam)
+    V = Sd.load_all(pf)
+    kontrol["сравнение"] = {k: v["ctl"] for k, v in V.items()}
+    kontrol["ok"] = bool(kontrol["ok"] and all(v["ctl"]["ok"] for v in V.values()))
+    tabs = tables(Z, c.lam, V)
     files = {n: csv(df) for n, df in tabs.items()}
     files["KONTROL.json"] = json.dumps(kontrol, ensure_ascii=False, indent=1, default=str)
     files["ITOG.md"] = TX.itog(tabs, kontrol, c)
@@ -44,8 +48,9 @@ def out() -> int:
     for n, t in b["files"].items():
         (S.DOCS / n).write_text(t, encoding="utf-8")
     Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
-    shas = X.write(Zf)
-    (S.RYADY / "README.md").write_text(X.readme(Zf, shas, b["c"].lam, b["c"].param), encoding="utf-8")
+    if not (S.RYADY / "README.md").exists():  # выданные потребителям ряды и README с их sha не перезаписываются; расхождение с пересборкой ловит `check`
+        shas = X.write(Zf)
+        (S.RYADY / "README.md").write_text(X.readme(Zf, shas, b["c"].lam, b["c"].param), encoding="utf-8")
     S.OUT.mkdir(parents=True, exist_ok=True)
     for h in S.HORIZONS:
         b["Z"][("test", h)].to_parquet(S.test_out(h), index=False)

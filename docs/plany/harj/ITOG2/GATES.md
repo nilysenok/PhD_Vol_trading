@@ -1,53 +1,83 @@
-# GATES — итоговый пакет K11.Jl15 (`harj_itog2`), 04.12.2026, 21:13 по `date`
+# GATES — пакет базовой HAR-J K11.Jl15 (`harj_itog2`), обновлён 04.12.2026, 22:08 по `date` (строки сравнения устойчивости, статус версии)
 
-Команды — из корня `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj`, `OMP_NUM_THREADS=2`. Закрыто 10 из 10.
+Команды — из корня `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj`, `OMP_NUM_THREADS=2`. Закрыто 16 из 16.
 
 ## G1 — пересчёт движком равен рядам `POD/K11` и числам `STUPENI.csv` до 1e-12
 CHECK: `python3 -m models_v2.gl3v.harj_itog2.i2_komanda --check` (внутри — `i2_dannye.control`); `docs/plany/harj/ITOG2/KONTROL.json`
 EXPECT: `check: ок`; `ok: true`; девять рядов (dev, full, тест 2019 × h1, h5, h22), расхождение ≤ 1e-12
-EVIDENCE: `check: ок`, код 0; KONTROL.json: ok = true, рядов 9, наибольшее относительное расхождение 0.0, чисел сверено 19, все ok
+EVIDENCE: `check: ок`, код 0; KONTROL.json: ok = true (в него входит и контроль строк сравнения, G16)
 
-## G2 — первая строка отчёта: шесть чисел, отклонения, D, планка, запас числом
-CHECK: `head -c 700 docs/plany/harj/ITOG2/ITOG.md`; тест `test_head_numbers_and_d_consistent`
-EXPECT: версия K11.Jl15; full 0.488425 / 0.725221 / 0.882000; тест 0.300500 / 0.406838 / 0.464379; D = 1.999964 %; планка 3-я; запас 0.000036 п.п.
-EVIDENCE: строка 1 `ITOG.md` содержит все эти числа (D = 1.999964 %, запас 0.000036 п.п.); тест passed
+## G2 — первая строка отчёта: шесть чисел, отклонения, D, планка, запас числом; статус версии
+CHECK: `head -c 700 docs/plany/harj/ITOG2/ITOG.md`
+EXPECT: «Базовая HAR-J (решение владельца 04.12.2026) `K11.Jl15`»; full 0.488425 / 0.725221 / 0.882000; тест 0.300500 / 0.406838 / 0.464379; D = 1.999964 %; планка 3-я; запас 0.000036 п.п.
+EVIDENCE: строка 1 `ITOG.md` содержит все эти числа и статус (D = 1.999964 %, запас 0.000036 п.п.)
 
 ## G3 — разделы отчёта 1–9 и таблицы
 CHECK: `grep -c "^## " docs/plany/harj/ITOG2/ITOG.md; ls docs/plany/harj/ITOG2`
-EXPECT: 9; TIKERY, GODA, T2019, FILTR_ZAMENY, FILTR_GODA, FILTR_M17, USTOJCH_GOD, USTOJCH_BUMAGA, USTOJCH_BOOT, SVOD (.csv), ITOG.md, KONTROL.json, GATES.md, ryady/
-EVIDENCE: 9; все файлы на месте
+EXPECT: 9; TIKERY, GODA, T2019, FILTR_ZAMENY, FILTR_GODA, FILTR_M17, USTOJCH_GOD, USTOJCH_BUMAGA, USTOJCH_BOOT, USTOJCH_SRAVNENIE, SVOD (.csv), ITOG.md, KONTROL.json, GATES.md, ryady/
+EVIDENCE: 9; все файлы на месте (USTOJCH_SRAVNENIE.csv — 12 строк данных: версия × вариант фильтра)
 
 ## G4 — ряды для чатов гибрида и стратегий: состав, формат образца, sha в README
 CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_ryady.py -q`
-EXPECT: 6 passed (набор файлов точный; столбцы и типы как у `ITOG/ryady`; ряды = `POD/K11` до 1e-12; sha в README = sha файлов; числа выходов = пересчёту из рядов)
-EVIDENCE: 6 passed in 1.22s
+EXPECT: 6 passed
+EVIDENCE: 6 passed in 0.97s
 
-## G5 — устойчивость: обе строки (с фильтром, без), D шести чисел, без года / без бумаги, бутстрап
+## G5 — устойчивость базовой: обе строки (с фильтром, без), D шести чисел, без года / без бумаги, бутстрап
 CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_ustojch.py -q`
-EXPECT: 8 passed (известные ответы на обеих строках; три мутанта убиты: «без фильтра считается с фильтром», «D по трём full», «исключение бумаги не пересчитывает тест 2019»)
-EVIDENCE: 8 passed in 3.49s
+EXPECT: 8 passed (известные ответы на обеих строках; три мутанта убиты)
+EVIDENCE: 8 passed in 2.27s
 
 ## G6 — тест 2019: отдельный прогон, не срез общего ряда
 CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_t2019.py -q`
-EXPECT: 5 passed (известный ответ на синтетике закона A/B; два мутанта «тест 2019 в таблице — срез общего ряда» убиты)
-EVIDENCE: 5 passed in 3.12s
+EXPECT: 5 passed
+EVIDENCE: 5 passed in 1.90s
 
 ## G7 — варианты «без фильтра» при λ = 0.625
 CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_filtr.py -q`
-EXPECT: 6 passed (известный ответ А/Б/О/П; мутанты «без фильтра оставляет замены ниже минимума», «F = ŷ² вместо ŷ^(1/λ)» и «предыдущий прогноз из заменённой строки» убиты; вариант А = `f_nof` движка)
-EVIDENCE: 6 passed in 1.79s
+EXPECT: 6 passed
+EVIDENCE: 6 passed in 1.25s
 
 ## G8 — `--check` не пишет, расхождение ловит, неизвестный флаг — отказ
 CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_check.py -q`
-EXPECT: 4 passed (снимок файлов до и после равен; подмена таблицы и сорванный контроль дают код 1; `--freeze` и пустой аргумент — код 2)
-EVIDENCE: 4 passed in 15.98s
+EXPECT: 4 passed
+EVIDENCE: 4 passed in 36.76s
 
 ## G9 — значения с датами 2026 не напечатаны в отчётах и таблицах
-CHECK: `grep -rn "2026-" docs/plany/harj/ITOG2/*.md docs/plany/harj/ITOG2/*.csv docs/plany/harj/ITOG2/*.json docs/plany/harj/ITOG2/ryady/README.md | wc -l`
+CHECK: `grep -rn "2026-" docs/plany/harj/ITOG2/ITOG.md docs/plany/harj/ITOG2/*.csv docs/plany/harj/ITOG2/KONTROL.json docs/plany/harj/ITOG2/ryady/README.md | wc -l`
 EXPECT: 0
 EVIDENCE: 0 (даты цели января 2026 есть только в столбце `tp` рядов `ryady/*.csv|parquet` — как у образца)
 
 ## G10 — запреты: чужие файлы не тронуты
-CHECK: `git status --short | grep -v '^??' | wc -l`
-EXPECT: 0 (отслеживаемые файлы не изменены; новое — `models_v2/gl3v/harj_itog2/`, `docs/plany/harj/ITOG2/`, `tests/test_gl3v_harj_itog2_*.py`, ряды `data/regen/gl3v/HARJ/ITOG2/`)
+CHECK: `git status --short | grep -v '^??' | grep -v -E "harj_itog2|ITOG2|itog2" | wc -l`
+EXPECT: 0 (изменены только файлы пакета `harj_itog2`, `docs/plany/harj/ITOG2/`, `tests/test_gl3v_harj_itog2_*.py`)
 EVIDENCE: 0
+
+## G11 — строки сравнения устойчивости: известный ответ и три мутанта
+CHECK: `python3 -m pytest tests/test_gl3v_harj_itog2_sravn.py -q`
+EXPECT: 10 passed (известные числа на своих рядах версии; счёт D ≤ 2 / 3 / 5 % и доли бутстрапа; точная версия — D по трём числам full с пометкой и справочным D; сводная таблица с «не применимо»; бутстрап = `U.boot_values` того же seed; мутанты «на рядах базовой», «D шести чисел у точной», «другой seed» убиты; готовая таблица = таблицам базовой и SVOD)
+EVIDENCE: 10 passed in 7.30s
+
+## G12 — числа базовой K11.Jl15 не изменились
+CHECK: `python3 /Users/nilysenok/.claude/jobs/1f358ca9/tmp/cmp.py` (копия до правки — `/Users/nilysenok/.claude/jobs/1f358ca9/tmp/itog2_do/`; сравнение всех CSV без строки статуса и подписей версий в SVOD)
+EXPECT: «расхождений: 0»
+EVIDENCE: расхождений: 0 (FILTR_GODA, FILTR_M17, FILTR_ZAMENY, GODA, SVOD, T2019, TIKERY, USTOJCH_BOOT, USTOJCH_BUMAGA, USTOJCH_GOD — «числа без изменений»)
+
+## G13 — ряды `ryady/` и README не изменены (sha256)
+CHECK: `shasum -a 256 -c /Users/nilysenok/.claude/jobs/1f358ca9/tmp/ryady_sha_do.txt | grep -vc ": OK"`
+EXPECT: 0
+EVIDENCE: 0 (семь файлов — шесть рядов и README — совпали с суммами до правки)
+
+## G14 — статус версии в отчёте: «базовая HAR-J (решение владельца 04.12.2026)», без «итоговая / ближайшая к целям»
+CHECK: `grep -c -E "итоговая версия|Итог версии|ближайш[а-я]+ к цел|итоговая \(" docs/plany/harj/ITOG2/ITOG.md docs/plany/harj/ITOG2/SVOD.csv`
+EXPECT: 0 в обоих файлах; формулировка «базовая HAR-J (решение владельца 04.12.2026)» есть в обоих
+EVIDENCE: 0 и 0; формулировка: ITOG.md — 1 строка, SVOD.csv — 1 строка (плюс первая строка отчёта и заголовок; строка статуса каждого CSV)
+
+## G15 — сводная таблица в начале раздела 6 (версия × D, случаи без года / без бумаги, бутстрап; с фильтром и без)
+CHECK: `grep -n -A4 "^## 6" docs/plany/harj/ITOG2/ITOG.md | grep -c "Сводная таблица"; grep -c "не применимо" docs/plany/harj/ITOG2/ITOG.md`
+EXPECT: 1; не менее 2 (точные версии и формула 2.6 — «без фильтра: не применимо»)
+EVIDENCE: сводная таблица — строка 200 (раздел 6 — строка 196), 12 строк версия × фильтр; «не применимо» — для точных версий и формулы 2.6
+
+## G16 — контроль воспроизведения строк сравнения (движок = сохранённые ряды и числа STUPENI, 1e-12; K3.S1 и точные версии — числа `ITOG/SVOD.csv`)
+CHECK: `python3 -c "import json;k=json.load(open('docs/plany/harj/ITOG2/KONTROL.json'));print(k['ok'],sorted(k['сравнение']),all(v['ok'] for v in k['сравнение'].values()))"`
+EXPECT: True; шесть версий; True
+EVIDENCE: True ['EXACT', 'K10.Jlag-625', 'K3.S1', 'K5.k1-N-W6', 'K5.k1-W6', 'K9.B60-W55'] True

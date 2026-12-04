@@ -46,13 +46,13 @@ def _row(name: str, vid: str, F: dict, T: dict, src: str, tsrc: str) -> dict:
 
 
 def svod(F: dict, T: dict) -> pd.DataFrame:
-    """Итоговая K11.Jl15 (пересчёт) и отдельные строки сравнения — числа ВЗЯТЫ из файлов образца и круга 6, не пересчитывались: базовая K5.k1-N-W6, K5.k1-W6, формула 2.6 (K3.S1), точные версии."""
+    """Базовая K11.Jl15 (пересчёт) и отдельные строки сравнения — числа ВЗЯТЫ из файлов образца и круга 6, не пересчитывались (в таблице устойчивости они пересчитаны движком и сверены): K5.k1-N-W6, K5.k1-W6, формула 2.6 (K3.S1), точные версии."""
     sv = pd.read_csv(S.ITOG_DOCS / "SVOD.csv", comment="#")
     k6 = pd.read_csv(S.ROOT / "docs/plany/harj/POD/K6/STUPENI.csv")
     k6 = k6[k6["id"] == "K5.k1-W6"].iloc[0]
     sep, com = "отдельный прогон", "строка 2019 общего ряда full (справочно; отдельный прогон не делался)"
-    rows = [_row("итоговая (круг 11)", S.SEL_ID, F, T, "пересчёт движком `harj_pod` (POD/K11)", sep)]
-    rows.append(_row("базовая K5.k1-N-W6 (корень, один скачок, непересекающиеся окна)", "K5.k1-N-W6", *_from_svod(sv, "K5.k1-N-W6", "2019_отдельный_прогон"), "ITOG/SVOD.csv", sep))
+    rows = [_row("базовая HAR-J (решение владельца 04.12.2026)", S.SEL_ID, F, T, "пересчёт движком `harj_pod` (POD/K11)", sep)]
+    rows.append(_row("K5.k1-N-W6 (прежняя базовая; корень, один скачок, непересекающиеся окна) — строка сравнения", "K5.k1-N-W6", *_from_svod(sv, "K5.k1-N-W6", "2019_отдельный_прогон"), "ITOG/SVOD.csv", sep))
     rows.append(_row("K5.k1-W6 (корень, один скачок, пересекающиеся окна, 6 лет)", "K5.k1-W6", {h: float(k6[f"full_h{h}"]) for h in S.HORIZONS}, {h: float(k6[f"test2019_h{h}"]) for h in S.HORIZONS}, "POD/K6/STUPENI.csv", sep))
     rows.append(_row("формула 2.6 по тикерам (логарифмы, пять скачков)", "K3.S1", *_from_svod(sv, "K3.S1", "2019_отдельный_прогон"), "ITOG/SVOD.csv", sep))
     ex = sv[sv["версия"] == "точная версия"].set_index("h")
