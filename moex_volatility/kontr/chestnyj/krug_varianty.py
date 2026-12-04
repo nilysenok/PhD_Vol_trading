@@ -36,7 +36,7 @@ class Variant:
 
     @property
     def imeet_rezerv(self):
-        return self.filtr and self.poisk in ("etap", "polnaya", "obsh_dop", "szhatie", "kalmar", "minprosadka")
+        return self.filtr and self.poisk in ("etap", "polnaya", "obsh_dop", "szhatie", "kalmar", "minprosadka", "redkie")
 
 
 KARTA_1 = (
@@ -81,4 +81,21 @@ KARTA_2 = (
     Variant("W12", "без фильтра + допуск бумаги", filtr=False, dopusk=True),
     Variant("W13", "контроль: случайные комбинации", poisk="sluchajnye", kriterij="sluchajnyj", filtr=False),
 )
-KARTY = {1: KARTA_1, 2: KARTA_2}
+
+# K9, круг 3 (KARTOCHKA_3.md; определения — KRUG_3_opredeleniya.md). Новые виды выбора — krug3_vybor, сборка больших наборов — krug3_sborka.
+# poisk: "signal_zakr" (X01, X02) · "polnaya_top" (X06, X07: топ-50) · "pribyl" (X08–X10: все с Шарпом окна > 0; sborka "ves" — мягкие веса) · "redkie" (X12: допуск + резерв).
+KARTA_3 = (
+    Variant("X01", "литературный сигнал, риск и слой по прошлому, усреднение", poisk="signal_zakr", filtr=False, sborka="usr"),
+    Variant("X02", "литературный сигнал, риск и слой по прошлому, голосование", poisk="signal_zakr", filtr=False),
+    Variant("X03", "W01 при окне 5 лет", okno=("n", 5), filtr=False, sborka="usr"),
+    Variant("X04", "W01 один раз по 2015–2021", okno=("fiks", 2021), filtr=False, sborka="usr"),
+    Variant("X05", "полная сетка без фильтра, усреднение топ-10", poisk="polnaya", filtr=False, sborka="usr"),
+    Variant("X06", "полная сетка, топ-50, голосование", poisk="polnaya_top", filtr=False, top=50),
+    Variant("X07", "полная сетка, топ-50, усреднение", poisk="polnaya_top", filtr=False, sborka="usr", top=50),
+    Variant("X08", "все прибыльные в прошлом, голосование", poisk="pribyl", filtr=False, top=0),
+    Variant("X09", "все прибыльные в прошлом, усреднение", poisk="pribyl", filtr=False, sborka="usr", top=0),
+    Variant("X10", "мягкие веса", poisk="pribyl", filtr=False, sborka="ves", top=0),
+    Variant("X11", "W01 при комиссии отбора 0,05 %", ic=1, filtr=False, sborka="usr"),
+    Variant("X12", "редкие сделки", poisk="redkie"),
+)
+KARTY = {1: KARTA_1, 2: KARTA_2, 3: KARTA_3}

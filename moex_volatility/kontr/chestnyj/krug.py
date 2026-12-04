@@ -67,6 +67,9 @@ def main(argv=None):
     if a.karta == 2:                                  # K8: круг 2 — отдельный поток (krug2.py); круг 1 не затронут
         from . import krug2
         return krug2.main(a)
+    if a.karta == 3:                                  # K9: круг 3 — отдельный поток (krug3.py); круги 1 и 2 не затронуты
+        from . import krug3
+        return krug3.main(a)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()

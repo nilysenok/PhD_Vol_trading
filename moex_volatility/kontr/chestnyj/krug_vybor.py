@@ -6,7 +6,7 @@
 """
 import numpy as np
 
-from . import dvizhok, krug2_vybor, krug_okno as ko, otbor_kuba
+from . import dvizhok, krug2_vybor, krug3_vybor, krug_okno as ko, otbor_kuba
 from .krug_varianty import LITERATURA, NEJTRAL_RISK, NEJTRAL_SLOJ
 
 
@@ -114,6 +114,8 @@ def vybor(kub, klyuch, sid, t, god, e, bumagi=None):
         return {"top10": None, "rezerv": None}
     if poisk in krug2_vybor.POISKI_KRUGA_2:                    # K8: виды круга 2 (W04–W10, W13)
         return krug2_vybor.vybor(kub, klyuch, sid, t, god, e, bumagi)
+    if poisk in krug3_vybor.POISKI_KRUGA_3:                    # K9: виды круга 3 (X01, X02, X06–X10, X12)
+        return krug3_vybor.vybor(kub, klyuch, sid, t, god, e, bumagi)
     raise ValueError(f"поиск {poisk}")
 
 
