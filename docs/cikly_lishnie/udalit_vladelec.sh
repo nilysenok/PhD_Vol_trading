@@ -6,7 +6,7 @@
 # Всё ниже воспроизводимо (кэши, сборка), есть в истории git (п. 2) или сохранено заранее
 # (рабочие копии — refs/sohraneno/worktree/*). Части независимы: пропуск одной не останавливает остальные.
 set -u
-cd "/Users/nilysenok/Desktop/Старое/PhD_Vol_trading" || exit 1
+cd "/Users/nilysenok/Developer/PhD_Vol_trading" || exit 1
 echo "До:"; df -h . | tail -1
 
 # 1. Рабочие копии агентов (22 ГБ). HEAD, незакоммиченное (git stash create) и индекс каждой сохранены в

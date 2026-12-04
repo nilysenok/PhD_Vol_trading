@@ -188,4 +188,20 @@
 
 Проверка: `test_p2.sh` → P2 OK; `git fsck --connectivity-only` → rc 0; `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped.
 
-Проверка: `sh docs/cikly_lishnie/test_p2.sh` → P2 OK. `sh -n` скрипта → ok. `git fsck --connectivity-only` → rc 0. `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Манифесты → 76 553 / 0.
+## 04.12.2026, 10:33 — повторный разбор и п. 2
+
+Поручение (дословно): «Проаналзириуй проект на предмест лишних файлов и удали их».
+Ъ 04.12 10:5x на вопрос с цитатой Ж-318 п. 8 («Не удалять 85 путей из git без отдельного разрешения»): «Удалить все 89». Номер Ж не присвоен: журнал этой копии кончается на Ж-318, нумерация идёт в копии `gl3-v` — ❓ перенести запись туда (для дирижёра `gl3-v`).
+
+Разбор (≡ `du`, `find`, 10:33–10:45): после 27.11 новое — только результаты соседних сессий (`data/regen` 279 МБ, `docs/otchety` 46 МБ, код и тесты `gl3v`) и аудит хуков; нового мусора — ≈ 1,5 МБ.
+
+Сделано:
+1. ✔ Неотслеживаемое: 17 `.DS_Store`, 3 `__pycache__` (`fastbt`, `fastbt/signals`, `scripts/analysis`), `.pytest_cache`, pid умершего процесса в `.claude/audit/fon`, пустой `.claude/worktrees`.
+2. ✔ П. 2 скрипта владельца выполнен вручную (в скрипте остался путь до переезда проекта — `Desktop/Старое`): 85 путей `udalit_iz_git.txt` + 2 отслеживаемых `.DS_Store` (`docs/otchety/s1_all_tickers`) + 2 pid умерших процессов (`docs/tables/N_proshlyh_setok/meta/logs`). 73 пути вне HEAD сняты из индекса и с диска, 16 из HEAD — коммит `30ca196fa`. Перед удалением сверено: 61 файл вне HEAD побайтно равен blob в `033c53e0b^`, 10 — симлинки-петли. Пустой `target/` снят.
+3. В корне осталось 9 `GATES*`: 7 с открытыми гейтами, `GATES_perenos.md` (на него ссылаются задания), `GATES.md`.
+
+Не взято (как 27.11, решение владельца): `R2/cache/*_lnall.parquet` 7,6 ГБ, `data/server_2021` 8,5 ГБ, сырые дампы с тестовой частью 1,18 ГБ, `arhiv/wt_2026-10-28`; `data/fastbt/legacy_c22a4b3/__pycache__` (`data/` агенту закрыта); строка прав `Bash(scripts/kopii.sh:*)` в `.claude/settings.json` (скрипта больше нет, вреда нет).
+
+Проверка: на диске из 89 путей — 0; `git fsck --connectivity-only` → rc 0; `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Свободно 244 ГиБ (мелочь, места не прибавила).
+
+Проверка (27.11): `sh docs/cikly_lishnie/test_p2.sh` → P2 OK. `sh -n` скрипта → ok. `git fsck --connectivity-only` → rc 0. `pytest tests/audit_fastbt fastbt/tests --ignore=fastbt/tests/test_core.py` → 197 passed, 1 skipped. Манифесты → 76 553 / 0.
