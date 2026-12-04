@@ -1,0 +1,75 @@
+{
+ "card_sha": "55eb22b37599190675c85aab0bad70bffe98008069f6f18c7565f141b4c2f5cd",
+ "code_sha": "0f326def47a23d7ecaf53fdf6b786bd8e7a0fc76a4dddacf7816fc463950507d",
+ "controls": {
+  "bad": [],
+  "m17": {
+   "UPR8.LG5.C1": {
+    "crisis": 0.0,
+    "m17_base_dev": 0.0,
+    "m17_dev": 0.0,
+    "tickers_ok": [
+     12,
+     12
+    ],
+    "years_ok": [
+     5,
+     5
+    ]
+   },
+   "UPR8.LG5.GF175": {
+    "crisis": 0.0,
+    "m17_base_dev": 0.0,
+    "m17_base_full": 0.0,
+    "m17_dev": 0.0,
+    "m17_full": 0.0,
+    "tickers_ok": [
+     14,
+     14
+    ],
+    "years_ok": [
+     5,
+     5
+    ]
+   },
+   "UPR8.LG5.L4": {
+    "crisis": 0.0,
+    "m17_base_dev": 0.0,
+    "m17_dev": 0.0,
+    "tickers_ok": [
+     13,
+     13
+    ],
+    "years_ok": [
+     4,
+     4
+    ]
+   }
+  },
+  "ok": true,
+  "series": {
+   "UPR8.LG5.C1.s42": 0.0,
+   "UPR8.LG5.C1.s43": 0.0,
+   "UPR8.LG5.C1.s44": 0.0,
+   "UPR8.LG5.GF175.s42": 0.0,
+   "UPR8.LG5.GF175.s43": 0.0,
+   "UPR8.LG5.GF175.s44": 0.0,
+   "UPR8.LG5.L4.s42": 0.0,
+   "UPR8.LG5.L4.s43": 0.0,
+   "UPR8.LG5.L4.s44": 0.0
+  }
+ },
+ "gate": 0.776,
+ "goal": 0.8,
+ "kl": {
+  "A1": "KL4",
+  "A2": "KL4",
+  "A3": "KL4",
+  "A4": "KL4",
+  "A5": "KL4",
+  "A5b": "KL1",
+  "A6": "KL1",
+  "A6b": "KL4",
+  "A7": "KL1"
+ }
+}
