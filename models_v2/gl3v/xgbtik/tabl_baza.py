@@ -1,0 +1,62 @@
+"""Описание ступени для блока «Состав модели»: начальное приближение (опора — линейная HAR своей бумаги: регрессоры), входы деревьев.
+
+Источник состава — реестры ступеней (`st10_stages.ST10`, `st11_stages.ST11`, `st8_stages` — только чтение) и мета ячеек; число коэффициентов
+в `har_final` сверяется с числом регрессоров в `tabl_koef` (расхождение — ValueError). Ступень без `har_final` в мете — опоры нет (base_margin не задаётся).
+"""
+from __future__ import annotations
+
+from . import st10_har, st11_har
+from .consts import OWN_NAMES
+from .st10_stages import ST10, cols_of as cols10
+from .st11_stages import ST11, cols_of as cols11
+
+D0 = ("ln d0", "RV дня t")
+W0 = ("ln w0", f"среднее RV дней t−{st10_har.W_DAYS - 1}…t")
+M0 = ("ln m0", f"среднее RV дней t−{st10_har.M_DAYS - 1}…t")
+EXT11 = {"q": ("ln q0", f"среднее RV дней t−{st11_har.Q_DAYS - 1}…t"),
+         "s": ("sn0", "доля отрицательной полудисперсии дня t (rsv_neg / RV)"),
+         "r": ("ln mk0", "ln RV индекса IMOEX дня t")}
+H13 = (("ln rv_d", "признак rv_d"), ("ln rv_w", "признак rv_w"), ("ln rv_m", "признак rv_m"))
+J10 = ("j0", "jump / RV дня t")
+PREFIX13 = ("T13", "T6_13", "T12_13", "T14", "T6_14")  # ступени опоры по признакам rv_d, rv_w, rv_m
+
+
+def regressors(stage: str, meta: dict):
+    """[(метка, определение)] регрессоров опоры сверх константы; None — опоры нет."""
+    if "har_final" not in meta:
+        return None
+    if stage in ST11:
+        out = [D0, W0, M0, EXT11[ST11[stage]["var"]]]
+    elif stage in ST10:
+        out = [D0, W0, M0] + ([J10] if ST10[stage]["jump"] else [])
+    elif stage.startswith(PREFIX13):
+        out = list(H13) + ([("j", "jump / rv_d")] if meta.get("jump") else [])
+    else:
+        raise ValueError(f"состав опоры ступени {stage} не описан в tabl_baza")
+    return out
+
+
+def base_notes(meta: dict) -> list:
+    """Особенности опоры из меты: окно оценки, усадка."""
+    out = []
+    if meta.get("W"):
+        out.append(f"коэффициенты оценены по последним {meta['W']} годам перед прогнозным")
+    if meta.get("alpha"):
+        out.append(f"base_margin = α·опора + (1 − α)·среднее ln RV обучающей части, α = {meta['alpha']:g}")
+    return out
+
+
+def tree_inputs(stage: str, n: int) -> tuple:
+    """(перечень имён | None, описание): входы деревьев ступени; перечень сверяется с числом n из меты."""
+    if stage in ST11:
+        names = cols11(ST11[stage]["var"], list(OWN_NAMES))
+    elif stage in ST10:
+        names = cols10(list(OWN_NAMES))
+    elif n == len(OWN_NAMES):
+        names = list(OWN_NAMES)
+    else:
+        return None, f"{n} входов; перечень в мете ячеек не сохранён"
+    if len(names) != n:
+        raise ValueError(f"{stage}: в мете {n} входов, в реестре {len(names)}")
+    extra = names[len(OWN_NAMES):]
+    return names, f"{n}: собственные признаки бумаги ({len(OWN_NAMES)})" + "".join(f" + {e}" for e in extra)
