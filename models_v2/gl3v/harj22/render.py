@@ -2,29 +2,25 @@
 from __future__ import annotations
 
 from . import build, meas, spec
-
-
-def f4(x, nd: int = 4) -> str:
-    return f"{x:.{nd}f}".replace(".", ",")
-
-
-def pc(x: float, nd: int = 1) -> str:
-    return f"{100 * x:.{nd}f} %".replace(".", ",")
-
-
-def yn(b) -> str:
-    return "да" if b else "нет"
-
-
-def _row(*cells) -> str:
-    return "| " + " | ".join(str(c) for c in cells) + " |"
+from . import obuch as rule
+from .render_fmt import f4, pc, row as _row, yn
+from .render_y import sec_2019, sec_years
 
 
 def first_line(R: dict) -> str:
-    """Вывод: «цель держится / не держится при …» — механически из чисел; условия потери цели перечислены с числами."""
+    """Вывод: цель выполнена / не выполнена по точке и доля бутстрап-реплик с М17* ≤ цели — механически из чисел."""
     v, m = build.verdict(R), R["boots"][0]
     g = f4(spec.GOAL, 3)
-    head = f"Вывод: цель {g} " + ("не держится по точке" if v["point_lost"] else f"держится по точке (М17 full {f4(R['point'])}, запас {pc((spec.GOAL - R['point']) / spec.GOAL, 2)})")
+    gap = pc(abs(spec.GOAL - R["point"]) / spec.GOAL, 2)
+    head = (f"Вывод: цель {g} не выполнена по точке (М17 full {f4(R['point'])}, превышение {gap})" if v["point_lost"]
+            else f"Вывод: цель {g} выполнена по точке (М17 full {f4(R['point'])}, запас {gap})")
+    return f"{head}; доля бутстрап-реплик с М17* ≤ {g} — {pc(m['share_le'])}."
+
+
+def lost_line(R: dict) -> str:
+    """Условия, при которых цель теряется (строго М17 > цели), с числами — механически из чисел."""
+    v, m = build.verdict(R), R["boots"][0]
+    g = f4(spec.GOAL, 3)
     parts = []
     if v["case"] != "П1":
         parts.append(f"блочном бутстрапе по датам (цель {'внутри' if v['case'] == 'П2' else 'ниже'} [p10; p90] = [{f4(m['p10'], 3)}; {f4(m['p90'], 3)}], М17* ≤ {g} в {pc(m['share_le'])} выборок)")
@@ -35,7 +31,7 @@ def first_line(R: dict) -> str:
         parts.append(f"исключении одного года ({len(v['years'])} из {n_y}: {', '.join(map(str, v['years']))})")
     if v["windows"]:
         parts.append(f"сдвиге окна ({len(v['windows'])} из {n_w})")
-    return head + ("; не держится при " + "; ".join(parts) if parts else "; держится при всех проверках карточки") + "."
+    return "Цель " + g + (" не выполняется при: " + "; ".join(parts) if parts else " выполняется при всех проверках карточки") + "."
 
 
 def sec_boot(R: dict) -> list:
@@ -60,25 +56,8 @@ def sec_tickers(R: dict) -> list:
         o.append(_row(t, f4(R["q"][t]), f4(R["loto"][t]), yn(meas.lose(R["loto"][t]))))
     lo = R["loto"]
     o += ["", f"Цель теряется при исключении {len(build.verdict(R)['tickers'])} из {len(lo)} бумаг; min {f4(lo.min())} ({lo.idxmin()}), max {f4(lo.max())} ({lo.idxmax()}), размах {f4(lo.max() - lo.min())}. "
-          f"Бумаг с q_i > цели: {int((R['q'] > spec.GOAL).sum())}. Механика среднего: исключение бумаги с q_i ниже порога (17·М17 − 16·цель = {f4(17 * R['point'] - 16 * spec.GOAL)}) поднимает среднее выше цели — свойство среднего, не вывод о модели.", ""]
-    return o
-
-
-def sec_years(R: dict) -> list:
-    y, t = R["yearly"], R["totals"]
-    o = ["## 4. По годам 2017–2025 в двух усреднениях (владелец) и без каждого года (М4)", "",
-         "«По годам, как в таблице 3.2» — годовое значение: пул строк года (`evalq.by_year`, evalq.py:66-68), итог — простое среднее девяти годовых (D1: `evalq.d1`, evalq.py:71-74; `tab3/metr.py:81-83`, итог таблицы 3.2 — `tab3/tabs_full.py:32`; "
-         "m17.py:3-4: исходный способ диссертации). Замечание: годовые строки таблицы 3.2 R14 (`tabs_full.py:24`) печатают М17_y, а итог — D1; здесь оба усреднения даны полностью и раздельно. "
-         "«По бумагам» — за год среднее по 17 бумагам от средней потери бумаги за год (`m17.m17_by_year`).", "",
-         _row("год", "по годам (пул строк)", "по бумагам (М17_y)", "строк", "бумаг", "М17 без этого года", "цель теряется"), _row(*["---"] * 7)]
-    for yr in y.index:
-        o.append(_row(yr, f4(y.loc[yr, "pooled"]), f4(y.loc[yr, "m17y"]), int(y.loc[yr, "n_rows"]), int(y.loc[yr, "n_tickers"]), f4(R["without_year"][yr]), yn(meas.lose(R["without_year"][yr]))))
-    o += [_row("**итог: среднее девяти годовых**", f"**{f4(t['mean_pooled'])}** (= D1 {f4(t['d1'])})", f"**{f4(t['mean_m17y'])}**", int(y["n_rows"].sum()), "", "", ""),
-          _row("**М17 full (бумага → все годы)**", "", f"**{f4(t['m17_full'])}**", "", "", "", "")]
-    c = R["crisis"]
-    o += ["", f"М17 full не равен среднему годовых М17_y ({f4(t['m17_full'])} против {f4(t['mean_m17y'])}) и пулу ({f4(t['d1'])}): другое взвешивание лет. Срезы `m17.CRISES` (целые годы): "
-          + "; ".join(f"{k} {f4(v)}" for k, v in c.items()) + " («только …» — справка, с целью не сравнивается). "
-          f"Цель теряется при исключении {len(build.verdict(R)['years'])} из {len(R['without_year'])} лет: исключение обычного года поднимает долю кризисных 2020 и 2022 — свойство среднего.", ""]
+          f"Бумаг с q_i > цели: {int((R['q'] > spec.GOAL).sum())}. Исключение бумаги i даёт М17 > цели при q_i < n·М17 − (n − 1)·цель = {f4(17 * R['point'] - 16 * spec.GOAL)} (n = 17); таких бумаг {int((R['q'] < 17 * R['point'] - 16 * spec.GOAL).sum())}, "
+          f"цель теряется при исключении {len(build.verdict(R)['tickers'])}.", ""]
     return o
 
 
@@ -92,24 +71,13 @@ def sec_windows(R: dict) -> list:
     return o
 
 
-def sec_2019(R: dict) -> list:
-    t, s = R["t2019"], R["y2019_series"]
-    eq = abs(t["qlike_m17"] - round(s["m17"], 4)) < 1e-4
-    return ["## 6. Год 2019 двумя способами (цель теста 2019: " + f4(spec.GOAL_2019, 3) + ")", "",
-            _row("способ", "QLIKE (М17)", "строк", "против цели"), _row(*["---"] * 4),
-            _row("год 2019 скользящей валидации (из ряда full)", f4(s["m17"]), s["n"], f"{f4(s['m17'] - spec.GOAL_2019, 4)} ({'ниже цели' if s['m17'] <= spec.GOAL_2019 else 'выше цели'})"),
-            _row(f"протокол «тест 2019» проекта (`{t['id']}`, `TAB/T2019/T2019.csv`, только чтение)", f4(t["qlike_m17"]), t["n"], f"{f4(t['qlike_m17'] - spec.GOAL_2019, 4)} ({'ниже цели' if t['qlike_m17'] <= spec.GOAL_2019 else 'выше цели'})"),
-            "", f"Числа {'совпадают' if eq else 'РАСХОДЯТСЯ'} (обучение шага 2019 — только пары с t⁺ ≤ 31.12.2018; отбор версии шёл на dev 2017–2021, включающем 2019 — тест не вне выборки отбора, (58)). "
-            f"Для справки: исходное число диссертации (табл. 3.5) {f4(t['diss_t35'], 3)}.", ""]
-
-
 def sec_params(R: dict) -> list:
     p = R["params"]
     c = p["cfg"]
     return ["## 7. Параметры, оценки, переоценка (по `decisions_HJ22.json` шаг N1; `upr8/harj.py`; `t1s5/spec.py:92-96`)", "",
             f"- Параметров: **{p['params']}** = {p['slopes']} наклона ({', '.join(p['regs'])}) + {p['intercepts']} свободных членов (по бумагам, `het = {c['het']}`); число сверено с `cx.params`.",
-            f"- Переоценка: каждые {p['k']} г. (`k = {p['k']}`), расширяющееся окно, МНК по ln(y + 1e-10), якоря {p['anchors_full'][0]}…{p['anchors_full'][-1]} "
-            f"(`C5.anchor(y, k)`, harj.py:89).",
+            f"- Переоценка: каждые {p['k']} г. (`k = {p['k']}`), МНК по ln(y + 1e-10), якоря {p['anchors_full'][0]}…{p['anchors_full'][-1]} (`C5.anchor(y, k)`).",
+            rule.text(p["k"], R["rule"]),
             f"- Оценок (якоря × параметры): dev — {len(p['anchors_dev'])} × {p['params']} = **{p['est_dev']}**; full — {len(p['anchors_full'])} × {p['params']} = **{p['est_full']}**. "
             "Якоря dev входят в якоря full (те же обучающие пары), поэтому 100 и 180 не складываются.", ""]
 
@@ -136,7 +104,7 @@ def sec_gates() -> list:
 
 def md(R: dict) -> str:
     D, p = R["D"], R["params"]
-    o = [first_line(R), "",
+    o = [first_line(R), "", lost_line(R), "",
          "Статус: исследовательский результат, до аудита; часть А карточки `docs/plany/ustojchivost_HJ22/KARTOCHKA.md`; 0 обучений; не регистрировалось.", "",
          f"Шапка: sha карточки `{R['card_sha']}`; sha кода листа `{R['code_sha']}`; sha манифеста FIX_h22 `{D['manifest_sha']}`.",
          *[f"Вход `{k}`: `{v}`" for k, v in D["shas"].items()],
@@ -153,14 +121,21 @@ def _csv(header: list, rows: list) -> str:
 
 
 def csvs(R: dict) -> dict:
-    y, wy = R["yearly"], R["without_year"]
+    y, wy, w = R["yearly"], R["without_year"], R["weights"]
+    n = int(y["n_rows"].sum())
     return {
         spec.PREFIX + "BOOT.csv": _csv(["label", "block", "seed", "B", "n_invalid", "share_le_goal", "p2_5", "p10", "p50", "p90", "p97_5", "bias", "sd"],
                                        [[b["label"], b["block"], b["seed"], b["B"], b["n_invalid"], b["share_le"], b["p2_5"], b["p10"], b["p50"], b["p90"], b["p97_5"], b["bias"], b["sd"]] for b in R["boots"]]),
         spec.PREFIX + "TICKERS.csv": _csv(["ticker", "q_i", "m17_without", "goal_lost"], [[t, float(R["q"][t]), float(R["loto"][t]), meas.lose(R["loto"][t])] for t in R["q"].index]),
-        spec.PREFIX + "YEARS.csv": _csv(["year", "pooled_by_year", "m17_by_ticker", "n_rows", "n_tickers", "m17_without_year", "goal_lost"],
-                                        [[int(a), float(y.loc[a, "pooled"]), float(y.loc[a, "m17y"]), int(y.loc[a, "n_rows"]), int(y.loc[a, "n_tickers"]), float(wy[a]), meas.lose(wy[a])] for a in y.index]
-                                        + [["mean_of_nine", R["totals"]["mean_pooled"], R["totals"]["mean_m17y"], "", "", "", ""], ["m17_full", "", R["totals"]["m17_full"], "", "", "", ""]]),
+        spec.PREFIX + "YEARS.csv": _csv(["year", "pooled_by_year", "m17_by_ticker", "n_rows", "n_tickers", "m17_without_year", "goal_lost", "row_share", "contrib_m17_full", "contrib_share", "goal_threshold"],
+                                        [[int(a), float(y.loc[a, "pooled"]), float(y.loc[a, "m17y"]), int(y.loc[a, "n_rows"]), int(y.loc[a, "n_tickers"]), float(wy[a]), meas.lose(wy[a]),
+                                          float(w.loc[a, "w"]), float(w.loc[a, "contrib"]), float(w.loc[a, "contrib_share"]), float(w.loc[a, "thr"])] for a in y.index]
+                                        + [["mean_of_nine", R["totals"]["mean_pooled"], R["totals"]["mean_m17y"], "", "", "", "", "", "", "", ""],
+                                           ["m17_full", "", R["totals"]["m17_full"], "", "", "", "", float(w["w"].sum()), float(w["contrib"].sum()), float(w["contrib_share"].sum()), ""]]),
+        spec.PREFIX + "TOTALS.csv": _csv(["total", "value", "rows", "weight_of_year", "source"],
+                                         [["m17_full", R["totals"]["m17_full"], n, "row_share", "ряд N1"], ["mean_of_nine_pooled", R["totals"]["mean_pooled"], n, "1/9", "ряд N1"],
+                                          ["mean_of_nine_m17y", R["totals"]["mean_m17y"], n, "1/9", "ряд N1"], ["pool_all_rows", float(w["pool_all"].iloc[0]), n, "row_share", "ряд N1"],
+                                          ["table_3_2_total", R["tab32"]["itog"], R["tab32"]["n"], "1/9", spec.TAB32.name]]),
         spec.PREFIX + "WINDOWS.csv": _csv(["window", "years", "m17", "goal_lost"], [[f"{w['from']}-{w['to']}", w["len"], w["m17"], meas.lose(w["m17"])] for w in R["windows"]]
                                           + [["2022-2025", 4, R["extra"]["m17_2022_2025"], ""], ["no_weekend", "", R["extra"]["m17_no_weekend"], ""],
                                              ["y2019_series", 1, R["y2019_series"]["m17"], ""], ["y2019_protocol", 1, R["t2019"]["qlike_m17"], ""]]),

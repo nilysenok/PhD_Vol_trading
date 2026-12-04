@@ -1,0 +1,6 @@
+total,value,rows,weight_of_year,source
+m17_full,0.8953304076912313,39488,row_share,ряд N1
+mean_of_nine_pooled,0.9260071884466379,39488,1/9,ряд N1
+mean_of_nine_m17y,0.9257893036778886,39488,1/9,ряд N1
+pool_all_rows,0.8953047621184589,39488,row_share,ряд N1
+table_3_2_total,0.925768,39236,1/9,TAB_ITOG_3.2.csv

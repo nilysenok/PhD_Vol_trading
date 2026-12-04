@@ -66,4 +66,4 @@ def load() -> dict:
     n_dec = int(json.loads(spec.DECISIONS.read_text(encoding="utf-8"))["full"]["n_rows"])
     if len(full) != n_dec:
         raise Stop(f"строк full {len(full)} ≠ {n_dec} (decisions_HJ22.json)")
-    return {"full": full, "dev": dev, "m17_full": q, "m17_dev": qd, "shas": shas, "manifest_sha": sha256(spec.MANIFEST), "ver": ver}
+    return {"full": full, "dev": dev, "m17_full": q, "m17_dev": qd, "shas": shas, "manifest_sha": sha256(spec.MANIFEST), "ver": ver, "files": files}

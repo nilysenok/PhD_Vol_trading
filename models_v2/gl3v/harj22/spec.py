@@ -12,11 +12,15 @@ MANIFEST = ROOT / "docs/otchety/gl3v/FIX/FIX_h22.json"
 CARD = ROOT / "docs/plany/ustojchivost_HJ22/KARTOCHKA.md"
 DECISIONS = ROOT / "docs/otchety/gl3v/UPR8/decisions_HJ22.json"
 T2019_CSV = ROOT / "docs/otchety/gl3v/TAB/T2019/T2019.csv"
+T2019_SPEC = ROOT / "docs/otchety/gl3v/TAB/T2019/T2019_SPEC.md"
+T2019_DIR = ROOT / "data/regen/gl3v/T2019"  # ряды протокола «тест 2019»: `<id>_h<h>.parquet` (только чтение)
+TAB32 = ROOT / "docs/otchety/gl3v/TAB/TAB_ITOG_3.2.csv"
 OUT = ROOT / "docs/plany/harj/H22"
 PREFIX = "H22_"
 
 SERIES_ID = "UPR8.HJ22.N1"
 H = 22
+TAB32_ROW, TAB32_COL = "Среднее 2017-2025", f"QLIKE H = {H}"  # итог таблицы 3.2 проекта для h = 22
 GOAL = 0.900  # цель М17 full (Ж-341; карточка §0): «цель теряется» — строго М17 > GOAL
 GOAL_2019 = 0.456  # цель теста 2019 для h22 (блок 1 владельца, ZHURNAL.md)
 YEARS = tuple(range(2017, 2026))

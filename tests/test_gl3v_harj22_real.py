@@ -13,7 +13,7 @@ import pytest
 from models_v2.gl3v.harj22 import __main__ as cli, build, params, render, spec, src
 
 GOAL_FULL = 0.8953304076912313  # карточка §0
-OUT_NAMES = ["USTOYCHIVOST.md", "H22_BOOT.csv", "H22_TICKERS.csv", "H22_YEARS.csv", "H22_WINDOWS.csv"]
+OUT_NAMES = ["USTOYCHIVOST.md", "H22_BOOT.csv", "H22_TICKERS.csv", "H22_YEARS.csv", "H22_TOTALS.csv", "H22_WINDOWS.csv"]
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +104,7 @@ def test_mutation_substituted_number_or_flipped_word_makes_check_red(tmp_path, m
     monkeypatch.setattr(spec, "OUT", tmp_path)
     assert cli.main(["--check"]) == 0
     t = (tmp_path / "USTOYCHIVOST.md").read_text(encoding="utf-8")
-    (tmp_path / "USTOYCHIVOST.md").write_text(t.replace("не держится при", "держится при", 1), encoding="utf-8")
+    (tmp_path / "USTOYCHIVOST.md").write_text(t.replace("не выполняется при", "выполняется при", 1), encoding="utf-8")
     assert cli.main(["--check"]) == 1
     (tmp_path / "USTOYCHIVOST.md").write_text(t, encoding="utf-8")
     c = (tmp_path / "H22_TICKERS.csv").read_text(encoding="utf-8")
@@ -115,11 +115,12 @@ def test_mutation_substituted_number_or_flipped_word_makes_check_red(tmp_path, m
 def test_first_line_is_derived_from_numbers():
     ok = {"point": 0.85, "boots": [{"p10": 0.8, "p90": 0.88, "share_le": 0.99}], "case": "П1", "loto": pd.Series({"A": 0.85, "B": 0.86}),
           "without_year": pd.Series({2017: 0.86}), "windows": [{"from": 2017, "to": 2024, "m17": 0.87}]}
-    assert render.first_line(ok).startswith("Вывод: цель 0,900 держится по точке") and "держится при всех проверках" in render.first_line(ok)
+    assert render.first_line(ok).startswith("Вывод: цель 0,900 выполнена по точке") and "доля бутстрап-реплик с М17* ≤ 0,900 — 99,0 %" in render.first_line(ok)
+    assert "выполняется при всех проверках" in render.lost_line(ok)
     bad = {**ok, "loto": pd.Series({"A": 0.85, "B": 0.95}), "case": "П2"}
-    s = render.first_line(bad)
-    assert "не держится при" in s and "исключении одной бумаги (1 из 2: B)" in s and "бутстрапе" in s
-    assert render.first_line({**ok, "point": 0.901}).startswith("Вывод: цель 0,900 не держится по точке")
+    s = render.lost_line(bad)
+    assert "не выполняется при" in s and "исключении одной бумаги (1 из 2: B)" in s and "бутстрапе" in s
+    assert render.first_line({**ok, "point": 0.901}).startswith("Вывод: цель 0,900 не выполнена по точке")
 
 
 def test_params_known_answer_and_estimates():

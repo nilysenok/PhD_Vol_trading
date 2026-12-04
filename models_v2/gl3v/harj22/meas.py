@@ -58,6 +58,20 @@ def yearly_totals(L: pd.DataFrame, years=spec.YEARS) -> dict:
             "m17_full": m17_of(L, years)}
 
 
+def weights(L: pd.DataFrame, years=spec.YEARS) -> pd.DataFrame:
+    """Три итога и веса лет. Пул всех строк: вес года w_y = доля его строк, итог P = Σ w_y·пул_y. М17 full — бумага → все годы: вес года у бумаги — доля её строк.
+    Вклад года в М17 full — точный: c_y = среднее по бумагам от (Σ потерь бумаги в году y) / (число строк бумаги); Σ c_y = М17 full.
+    Порог «цель теряется при исключении года»: пул года p_y < GOAL + (P − GOAL)/w_y (алгебра пула строк; сверяется с `without_year` в тесте)."""
+    s = L[L["year"].isin(list(years))]
+    n_i = s.groupby("ticker").size()
+    c = s.groupby(["ticker", "year"])["a"].sum().unstack().div(n_i, axis=0).mean().loc[list(years)]
+    n = s.groupby("year").size().loc[list(years)]
+    w = n / len(s)
+    pool = float(s["a"].mean())
+    p_y = s.groupby("year")["a"].mean().loc[list(years)]
+    return pd.DataFrame({"w": w, "contrib": c, "contrib_share": c / c.sum(), "dmean": (1.0 / len(w) - w) * p_y, "thr": spec.GOAL + (pool - spec.GOAL) / w}).assign(pool_all=pool)
+
+
 def windows(L: pd.DataFrame, wins=spec.WINDOWS5) -> list:
     """М5: М17 в окнах подряд идущих лет (список окон объявлен до счёта, spec.WINDOWS5)."""
     return [{"from": a, "to": b, "len": b - a + 1, "m17": m17_of(L, range(a, b + 1))} for a, b in wins]
