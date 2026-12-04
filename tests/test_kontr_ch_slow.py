@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from moex_volatility.kontr import a_tablicy, dannye, pozicii_a, run_a
-from moex_volatility.kontr.chestnyj import dvizhok, otbor, portfel_e, razbor_otbor as ro, sverka_kuba, yakor
+from moex_volatility.kontr.chestnyj import dvizhok, otbor_kuba as otbor, portfel_e, razbor_otbor as ro, sverka_kuba, yakor_k6 as yakor
 from moex_volatility.kontr.chestnyj.kub_chtenie import Kub
 
 KUB = Path(__file__).resolve().parents[1] / "moex_volatility" / "kontr" / "out" / "kub" / "k6_2026-12-04"

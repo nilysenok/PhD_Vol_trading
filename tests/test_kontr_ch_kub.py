@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from moex_volatility.kontr import dannye, pozicii_a
-from moex_volatility.kontr.chestnyj import dvizhok, ispolnenie as isp, kub as kub_mod
+from moex_volatility.kontr.chestnyj import dvizhok, tri_ispolneniya as isp, kub as kub_mod
 from moex_volatility.kontr.chestnyj.kub_chtenie import Kub
 
 GODA = [2015, 2016, 2017, 2018]      # как в кубе: первый год — с бара WARMUP=200 (2015-03-26)
@@ -138,7 +138,7 @@ def test_mutant_okno_vklyuchaet_poslednyuyu_sessiyu_lovitsya(tmp_path):
 
 def mini_otbor(tmp_path, monkeypatch, d, op, cl, god, e, variant, sdvig_okna=0):
     """Отбор `otbor.otbor` на мини-сетке 3×6×24 со случайными позициями; sdvig_okna=1 — мутант: окно «до Y» на строку длиннее."""
-    from moex_volatility.kontr.chestnyj import otbor
+    from moex_volatility.kontr.chestnyj import otbor_kuba as otbor
     sg, rg, eg = dvizhok.seti("S1")
     znak = np.where(np.arange(432) % 5 == 0, -1, 1)[:, None].astype(np.int8)
     p = pozicii(len(cl), 9)[[i % N_KOMB for i in range(3 * 6 * 24)]] * znak

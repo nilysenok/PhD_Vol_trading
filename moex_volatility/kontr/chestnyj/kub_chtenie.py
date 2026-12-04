@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from .. import pozicii_a
-from . import dvizhok, ispolnenie as isp
+from . import dvizhok, tri_ispolneniya as isp
 
 ISP = isp.ISPOLNENIYA
 

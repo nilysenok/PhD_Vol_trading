@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from . import dvizhok, ispolnenie as isp
+from . import dvizhok, tri_ispolneniya as isp
 
 EP0 = dict(consec_entry=1, min_hold=0, cooldown_bars=0, min_strength=0.0)
 

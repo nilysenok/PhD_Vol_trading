@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import dannye, pozicii_a, run_a
-from . import dvizhok, ispolnenie as isp
+from . import dvizhok, tri_ispolneniya as isp
 
 GODA = list(range(2015, 2026))
 BLOK = 2048

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .. import dannye, metriki, run_a
-from . import ispolnenie as isp
+from . import tri_ispolneniya as isp
 
 KLYUCHI = ("sharpe_izbytochnyj", "dohodnost_pct", "ekspoziciya_pct", "sdelok_v_god", "prosadka_pct", "pribylnyh_pct")
 

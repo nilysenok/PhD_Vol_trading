@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 from .. import metriki
-from . import dvizhok, ispolnenie as isp
+from . import dvizhok, tri_ispolneniya as isp
 from .kub_chtenie import Kub
 
 

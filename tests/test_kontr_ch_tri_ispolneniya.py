@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from moex_volatility.kontr import metriki
-from moex_volatility.kontr.chestnyj import ispolnenie as isp
+from moex_volatility.kontr.chestnyj import tri_ispolneniya as isp
 from moex_volatility.kontr.chestnyj import sverka_kuba
 
 # Ряд из 6 баров. Логарифмы цен — «круглые»: ln C = [0; .1; .3; .2; .5; .4], ln O = [0; .05; .25; .25; .4; .45].

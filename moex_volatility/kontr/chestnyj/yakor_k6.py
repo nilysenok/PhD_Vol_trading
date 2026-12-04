@@ -1,6 +1,6 @@
 """K6, гейт G1: голосование топ-10 из `A2_PARAMETRY.csv` через движок = позиции-якоря в 272 клетках из 272.
 
-python3 -m moex_volatility.kontr.chestnyj.yakor --anchors <каталог прогона run_a_itog> [--ticker X]
+python3 -m moex_volatility.kontr.chestnyj.yakor_k6 --anchors <каталог прогона run_a_itog> [--ticker X]
 Якоря: positions_kak_napechatano.parquet, positions_do_goda_Y.parquet (позиция и daily_gross_return = pos·lr, 8 знаков).
 """
 import argparse

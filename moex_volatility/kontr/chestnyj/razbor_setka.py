@@ -51,7 +51,7 @@ def _stat(v, polozhit):
 
 def tablica(res):
     """Длинная таблица: группа × стратегия × исполнение × показатель."""
-    from .ispolnenie import ISPOLNENIYA
+    from .tri_ispolneniya import ISPOLNENIYA
     rows = []
     for (s, e), v in sorted(res.items()):
         sg, rg, eg = dvizhok.seti(s)

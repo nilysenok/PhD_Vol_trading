@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import dvizhok, ispolnenie as isp, otbor, portfel_e
+from . import dvizhok, tri_ispolneniya as isp, otbor_kuba as otbor, portfel_e
 from .kub_chtenie import Kub
 
 IMYA = {"pech": "kak_napechatano", "chest": "do_goda_Y"}

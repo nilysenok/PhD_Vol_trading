@@ -1,6 +1,6 @@
 """K6: разбор провала честного варианта (R1–R5). Из корня копии:
 
-python3 -m moex_volatility.kontr.chestnyj.razbor --kub moex_volatility/kontr/out/kub/<метка> \
+python3 -m moex_volatility.kontr.chestnyj.razbor_k6 --kub moex_volatility/kontr/out/kub/<метка> \
     --out docs/plany/kontr/chestnyj/razbor --anchors moex_volatility/kontr/out/k6_yakor [--processy 6]
 Пишет R1_kak_schitalsya.md, R2_proshloe_protiv_goda.csv, R3_setka.csv, R3_razlozhenie.csv, R4_rezerv.csv, R5_ispolnenie.csv, R0_sverka.txt.
 Выводы — вручную в RAZBOR.md (по этим файлам).
