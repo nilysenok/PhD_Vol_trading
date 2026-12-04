@@ -68,7 +68,7 @@ def honest_half(mera_a, mera_b, free):
 
 
 def best36(r):
-    rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0)]
+    rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0) & (r["num"] <= 36)]
     if len(rk) != 36 or sorted(rk["num"]) != list(range(1, 37)):
         raise SystemExit(f"в реестре {len(rk)} вариантов, нужно 36 (№ 1–36): сначала chest.py --run krug2")
     return rk

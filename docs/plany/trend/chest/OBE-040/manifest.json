@@ -1,0 +1,38 @@
+{
+ "name": "OBE-040",
+ "num": 47,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: средний ранг по Шарпу с экспоненциальными весами дней (полураспад 504 сессии)",
+ "cfg": {
+  "name": "OBE-040",
+  "num": "47",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "rankw",
+  "lit": "False",
+  "vse": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 650.7,
+ "sum_sec": 350.5,
+ "started": "2026-12-04 23:55:23",
+ "sha256": {
+  "daily_positions.parquet": "a2b0195ae3469e367713672c2517c85729ab96097fd31932174f66391daae58b",
+  "params.csv": "244b8c730902373f853927bf6ce3dbb7b582cba16310f062b1751447cdd2cb44",
+  "diag.csv": "9a6c8bf2791c342fd08923e4d6677bf5453ba38cf8b62c3df0ac068bba3c864b"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

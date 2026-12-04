@@ -1,0 +1,38 @@
+{
+ "name": "OBG-040",
+ "num": 43,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: средний ранг по ячейкам (бумага × календарный год обучения), Шарп ячейки",
+ "cfg": {
+  "name": "OBG-040",
+  "num": "43",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "cell",
+  "lit": "False",
+  "vse": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 650.7,
+ "sum_sec": 444.7,
+ "started": "2026-12-04 23:55:21",
+ "sha256": {
+  "daily_positions.parquet": "1603e6491ff33fdfc482e2a36e07a0981f1c1c8eb677d5207576c09c90c113ef",
+  "params.csv": "52a4fa90b12b6b481273c45206618f367ff7f7d66cfc87498ada749656412206",
+  "diag.csv": "9a6c8bf2791c342fd08923e4d6677bf5453ba38cf8b62c3df0ac068bba3c864b"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

@@ -28,7 +28,7 @@ def worst_txt(d):
 
 def krug2_md(reestr=None):
     r = CL.read_reestr() if reestr is None else reestr
-    rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0)]
+    rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0) & (r["num"] <= 36)]            # круг 3 (№ 39–48) — в CHEST_KRUG3.md
     r2 = rk[rk["num"] >= 25].sort_values("num")
     L = ["# CHEST_KRUG2 — круг 2: честный отбор параметров A (S3, S4), Т-003", ""]
     L += ["Статус: **потолок** — выбор лучшего варианта по мере на оцениваемых годах 2022–2025; числа в диссертацию не идут (см. блок «потолок и контроль»). "

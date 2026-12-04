@@ -26,7 +26,23 @@ PRINTED = AI.PRINTED
 IND = AI.IND                                     # sharpe, ret, expo, tpy, dd, wr
 PLANKI = (5, 10, 20)
 COMMON_RU = {"rank": "средний ранг", "ust": "доля прибыльных пар", "port": "Шарп портфеля с равными весами по 17 бумагам на обучении",
-             "rank_ret": "средний ранг по доходности", "rank_rr": "средний ранг по отношению доходности к просадке"}
+             "rank_ret": "средний ранг по доходности", "rank_rr": "средний ранг по отношению доходности к просадке",
+             "rankx": "средний ранг по избыточному Шарпу (ставка — ряд репозитория, даты до 1 января Y)",
+             "cell": "средний ранг по ячейкам (бумага × календарный год обучения), Шарп ячейки",
+             "rank_med": "медианный ранг по бумагам", "rank_p80": "80-й процентиль рангов по бумагам",
+             "sector": "средний ранг внутри отраслевой группы (пять групп; свои наборы у каждой группы)",
+             "rankw": "средний ранг по Шарпу с экспоненциальными весами дней (полураспад 504 сессии)"}
+GROUPS = {"нефть и газ": ("LKOH", "TATN", "NVTK"), "финансы": ("SBER", "VTBR", "MOEX"), "энергетика": ("HYDR", "IRAO", "OGKB"),
+          "сырьё": ("ALRS", "MTLR", "PHOR"), "прочие": ("MGNT", "MTSS", "RTKM", "AFLT", "LSRG")}
+HALF_LIFE = 504                                  # полураспад весов дней: 2 года × 252 сессии
+
+
+def group_of(ticker):
+    """Отраслевая группа бумаги (карточка, круг 3, № 46); бумага вне групп — ошибка, не «прочие» по умолчанию."""
+    for g, ts in GROUPS.items():
+        if ticker in ts:
+            return g
+    raise KeyError(f"бумага {ticker} не входит ни в одну группу")
 
 
 @dataclass(frozen=True)
@@ -38,11 +54,11 @@ class Cfg:
     window: str = "expand"
     K: int = 0
     bar: str = "excl"                            # excl: бар с доходностью на первом закрытии Y исключён из критерия | zaplata: как в do_goda_Y
-    criterion: str = "sharpe"                    # sharpe | ust (доля прибыльных календарных лет, затем Шарп)
+    criterion: str = "sharpe"                    # sharpe | ust (доля прибыльных календарных лет, затем Шарп) | excess (избыточный Шарп, круг 3)
     main_filter: bool = True
-    ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 (общие) | gridmean | gridvote (без отбора, вся грубая сетка)
+    ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 | vote100 (общие) | gridmean | gridvote (без отбора, вся грубая сетка)
     sig: str = "full"                            # full | narrow
-    common: str = ""                             # "" | rank (средний ранг) | ust (доля прибыльных пар) | port (Шарп портфеля) | rank_ret | rank_rr
+    common: str = ""                             # "" | rank | ust | port | rank_ret | rank_rr | rankx | cell | rank_med | rank_p80 | sector | rankw (круг 3)
     lit: bool = False
     vse: bool = False                            # круг 2: без отбора, вся грубая сетка (сигнал × каждая 3-я комбинация риска), исполнение как в LIT
     note: str = ""
@@ -60,10 +76,11 @@ class Cfg:
         if self.vse:
             return "без отбора: все комбинации грубой сетки (сигналы × каждая 3-я комбинация управления риском), исполнение — первый элемент сетки (как в LIT); " + (
                 "позиция = среднее позиций (дробная)" if self.ensemble == "gridmean" else "голосование большинства")
-        parts.append("критерий: " + ("Шарп после комиссии" if self.criterion == "sharpe" else "доля прибыльных лет, затем Шарп"))
+        parts.append("критерий: " + {"sharpe": "Шарп после комиссии", "ust": "доля прибыльных лет, затем Шарп",
+                                     "excess": "избыточный Шарп после комиссии (ставка — ряд репозитория, даты до 1 января Y)"}[self.criterion])
         parts.append("основной фильтр " + ("вкл" if self.main_filter else "выкл"))
         parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10",
-                      "vote30": "ансамбль: голосование 30"}[self.ensemble])
+                      "vote30": "ансамбль: голосование 30", "vote100": "ансамбль: голосование 100"}[self.ensemble])
         if self.sig == "narrow":
             parts.append("узкая сетка сигнала")
         if self.common:
@@ -103,6 +120,17 @@ def krug2():
     return v
 
 
+def krug3():
+    """10 вариантов карточки (CHEST_KARTOCHKA.md, круг 3, № 39–48) в порядке номеров. Все с баром стыка «исключён». Пул кандидатов общих
+    параметров — как в кругах 1–2 (отбор по бумагам по Шарпу); критерий круга 3 действует при выборе общих наборов (и у № 39 — при отборе по бумаге)."""
+    return [Cfg(name="RX-040", num=39, criterion="excess"), Cfg(name="OBX-040", num=40, common="rankx"),
+            Cfg(name="OBX-005", num=41, comm=0.0005, common="rankx"),
+            Cfg(name="UST-OB-040", num=42, criterion="ust", main_filter=False, common="ust"), Cfg(name="OBG-040", num=43, common="cell"),
+            Cfg(name="OBM-040", num=44, common="rank_med"), Cfg(name="OBH-040", num=45, common="rank_p80"),
+            Cfg(name="SEK-040", num=46, common="sector"), Cfg(name="OBE-040", num=47, common="rankw"),
+            Cfg(name="OB100-040", num=48, common="rank", ensemble="vote100")]
+
+
 def zaplata():
     """Режим «как в заплате» для № 1, 2 (бар не исключён) — сверка с do_goda_Y, do_goda_Y_kom_005 и строками б, г A_ITOG.md."""
     return [replace(c, name=c.name + "-zap", bar="zaplata", note="как в заплате (сверка)") for c in krug1()[:2]]
@@ -113,7 +141,7 @@ def baza_code():
 
 
 def all_cfgs():
-    return {c.name: c for c in krug1() + krug2() + zaplata()}
+    return {c.name: c for c in krug1() + krug2() + krug3() + zaplata()}
 
 
 # ---------------------------------------------------------------- цели, мера, планки
@@ -226,6 +254,8 @@ def free_decisions(cfg):
     на год (4); одни параметры на все годы — один выбор на бумагу (17); остальные — на каждую пару (бумага, год) (17 × 4 = 68)."""
     if cfg.lit or cfg.vse:
         return 0
+    if cfg.common == "sector":
+        return len(GROUPS) * len(YEARS)
     if cfg.common:
         return 1 if cfg.window == "fixed" else len(YEARS)
     return len(L.TICKERS) if cfg.window == "fixed" else len(L.TICKERS) * len(YEARS)

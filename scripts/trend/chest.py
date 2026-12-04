@@ -2,10 +2,11 @@
 """Л12 (Т-003): честный отбор параметров A (S3, S4, daily) — движок вариантов.
 
   --run sverka                 три прогона для сверки движка с a_sprav (baza; R-040-zap = do_goda_Y; R-005-zap = do_goda_Y_kom_005)
-  --run <имя|krug1|krug2>      вариант карточки (CHEST_KARTOCHKA.md) или все варианты круга 1 / 2, ещё не записанные в реестр
+  --run <имя|krug1|krug2|krug3> вариант карточки (CHEST_KARTOCHKA.md) или все варианты круга 1 / 2 / 3, ещё не записанные в реестр
   --razbor                     счёт разбора (CHEST_RAZBOR.md): csv в chest/razbor/
   --krug2                      счёт блока «потолок и контроль» круга 2: csv в chest/krug2/ (DSR, честная половина, устойчивость к подпериодам)
-  --report                     пишет CHEST_RAZBOR.md, CHEST_KRUG1.md и CHEST_KRUG2.md из csv и реестра
+  --krug3                      счёт диагностики круга 3 (замечание проверяющего): csv в chest/krug3/ (процентили лучших по обучению, оракул, 75-й процентиль)
+  --report                     пишет CHEST_RAZBOR.md, CHEST_KRUG1.md, CHEST_KRUG2.md и CHEST_KRUG3.md из csv и реестра
   --check                      ничего не пишет: sha выходов против манифестов, реестр и документы против пересборки, сверка с a_sprav
 Не более 2 процессов счёта. moex_volatility/** не правится; данные позже 2026-02-27 не читаются.
 """
@@ -86,7 +87,8 @@ def cmd_run(target, workers, tickers=None):
     if not sverka_ok():
         raise SystemExit("нет успешной сверки движка (chest/sverka.json): без неё варианты не считаются; сначала --run sverka")
     allc = CL.all_cfgs()
-    names = [c.name for c in CL.krug1()] if target == "krug1" else [c.name for c in CL.krug2()] if target == "krug2" else [target]
+    circles = {"krug1": CL.krug1, "krug2": CL.krug2, "krug3": CL.krug3}
+    names = [c.name for c in circles[target]()] if target in circles else [target]
     if any(n not in allc for n in names):
         raise SystemExit(f"неизвестный вариант {target}; есть: {list(allc)}")
     done = set(CL.read_reestr()["name"])
@@ -126,6 +128,7 @@ def main():
     ap.add_argument("--razbor", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--krug2", action="store_true")
+    ap.add_argument("--krug3", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--tickers")
     ap.add_argument("--workers", type=int, default=2)
@@ -140,10 +143,13 @@ def main():
     if a.krug2:
         import chest_k2 as K2
         return K2.run()
+    if a.krug3:
+        import chest_k3 as K3
+        return K3.run(a.workers)
     if a.report:
         import chest_doc as CD
         return CD.write_all()
-    ap.error("нужен --run, --razbor, --krug2, --report или --check")
+    ap.error("нужен --run, --razbor, --krug2, --krug3, --report или --check")
 
 
 if __name__ == "__main__":

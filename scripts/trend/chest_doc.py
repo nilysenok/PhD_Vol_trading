@@ -289,7 +289,9 @@ def write_all():
     (TREND / "CHEST_RAZBOR.md").write_text(razbor_md())
     (TREND / "CHEST_KRUG1.md").write_text(krug1_md())
     import chest_doc2 as D2
-    return D2.write_all()
+    import chest_doc3 as D3
+    D2.write_all()
+    return D3.write_all()
 
 
 if __name__ == "__main__":

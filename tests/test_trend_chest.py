@@ -278,7 +278,8 @@ def test_krug2_matches_card_and_krug1_text_unchanged():
     assert by["OBD-040"].common == "rank_ret" and by["OBK-040"].common == "rank_rr"
     assert by["VSE-SR"].vse and by["VSE-SR"].ensemble == "gridmean" and by["VSE-GOL"].ensemble == "gridvote"
     assert all(c.bar == "excl" for c in cs) and all(c.common for c in cs if not c.vse)
-    assert len(CL.all_cfgs()) == 24 + 12 + 2
+    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 2                                     # круг 3 добавил 10 вариантов (№ 39–48); счёт кругов 1–2 не менялся
+    assert [c.num for c in CL.krug1() + cs] == list(range(1, 37))
     # описание варианта круга 1 не изменилось (его читают манифесты и --check)
     assert CL.all_cfgs()["OB-040"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
                                                    "основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: средний ранг")
@@ -445,6 +446,189 @@ def test_honest_half_known_answer_and_same_period_mutation():
     same = K2.honest_half(a, a, free)                                                  # мутация: выбор и оценка на одном подпериоде — мера 10, место 1
     assert same[2] == 10.0 and same[3] == 1 and same != K2.honest_half(a, b, free)
     assert K2.honest_half({"p": 5.0, "q": 5.0}, {"p": 1.0, "q": 2.0}, {"p": 68, "q": 4})[0] == "q"   # равенство меры — меньше свободных решений
+
+
+# ───────────── круг 3 (Л14): карточка, избыточный критерий, веса, ранги, группы ─────────────
+def test_krug3_matches_card():
+    cs = CL.krug3()
+    assert [c.num for c in cs] == list(range(39, 49)) and len({c.name for c in cs}) == 10
+    by = {c.name: c for c in cs}
+    assert by["RX-040"].criterion == "excess" and not by["RX-040"].common
+    assert by["OBX-040"].common == "rankx" and by["OBX-040"].comm == 0.0040 and by["OBX-005"].comm == 0.0005
+    assert by["UST-OB-040"].common == "ust" and by["UST-OB-040"].criterion == "ust" and not by["UST-OB-040"].main_filter
+    assert [by[n].common for n in ("OBG-040", "OBM-040", "OBH-040", "SEK-040", "OBE-040")] == ["cell", "rank_med", "rank_p80", "sector", "rankw"]
+    assert by["OB100-040"].ensemble == "vote100" and by["OB100-040"].common == "rank" and all(c.bar == "excl" for c in cs)
+    assert CL.free_decisions(by["SEK-040"]) == 20 and CL.free_decisions(by["OBX-040"]) == 4 and CL.free_decisions(by["RX-040"]) == 68
+
+
+def test_groups_partition_all_tickers_and_mutation_swapped_group():
+    allt = [t for ts in CL.GROUPS.values() for t in ts]
+    assert sorted(allt) == sorted(CS.AI.L.TICKERS) and len(allt) == len(set(allt)) == 17 and [len(v) for v in CL.GROUPS.values()] == [3, 3, 3, 3, 5]
+    assert CL.group_of("LKOH") == "нефть и газ" and CL.group_of("LSRG") == "прочие"
+    with pytest.raises(KeyError):
+        CL.group_of("XXXX")
+
+
+def _pools_n(tk, n):
+    s = [({"dc_window": 10 + i}, {"initial_sl_mult": 2.0}, {"consec_entry": 1}) for i in range(n)]
+    return {t: {("S3", 2022): {"pool": [(*x, 0.0) for x in s]}} for t in tk}
+
+
+def test_sector_choice_uses_own_group_and_swapped_group_is_caught():
+    tk = ["LKOH", "TATN", "SBER", "VTBR"]
+    pools = _pools_n(tk, 2)
+    best0 = (1.0, 0.0)                                                                # набор 0 лучший у нефти, набор 1 — у финансов
+    ev = {t: {("S3", 2022): [(best0[0 if t in CL.GROUPS["нефть и газ"] else 1] if i == 0 else best0[1 if t in CL.GROUPS["нефть и газ"] else 0], np.array([1.0]), -0.1)
+                             for i in range(2)]} for t in tk}
+    cfg = replace(CFG, common="sector")
+    ch = CR.choose_common(cfg, pools, ev, tk)
+    assert ch[("S3", 2022)]["нефть и газ"][0][0] == {"dc_window": 10} and ch[("S3", 2022)]["финансы"][0][0] == {"dc_window": 11}
+    assert CR.chosen_for(cfg, ch, "LKOH")[("S3", 2022)][0][0] == {"dc_window": 10}
+    assert CR.chosen_for(cfg, ch, "SBER")[("S3", 2022)][0][0] == {"dc_window": 11}
+    wrong = CR.choose_common(replace(CFG, common="rank"), pools, ev, tk)[("S3", 2022)]   # мутация: все в одной группе — наборы общие, разницы нет
+    assert wrong[0][0] != ch[("S3", 2022)]["нефть и газ"][0][0] or wrong[0][0] != ch[("S3", 2022)]["финансы"][0][0]
+    assert CR.chosen_for(replace(cfg, common="rank"), ch, "LKOH") is ch                # у не отраслевых способов наборы общие
+
+
+def test_excess_sharpe_known_answer_and_mutations():
+    lr, rf, cd = np.array([0.01, -0.01, 0.02, 0.0]), np.full(4, 0.10), np.array([1.0, 1.0, 3.0, 1.0])
+    pos = np.ones(4)
+    want = (0.005 - 0.10 / 365 * 1.5) / np.sqrt(5e-4 / 3) * np.sqrt(252)               # total = [.01, -.01, .02, 0]; excess = total − rf/365·cd
+    assert CS.excess_sharpe(pos, lr, 0.0, rf, cd) == pytest.approx(want)
+    assert CS.excess_sharpe(np.zeros(4), lr, 0.0, rf, cd) == pytest.approx(0.0)       # вне рынка: total = ставка, избыточная доходность 0
+    assert CS.excess_sharpe(-pos, lr, 0.0, rf, cd) < 0 < want                         # перепутанный знак позиции
+    assert CS.excess_sharpe(pos, lr, 0.0, rf * 2, cd) < want                          # ставка входит в числитель
+    assert CS.excess_sharpe(pos, lr, 0.01, rf, cd) < want                             # комиссия за вход вычтена
+    assert CS.excess_sharpe(pos, np.zeros(4), 0.0, rf, cd) == 0.0                     # пустая лента (нулевой разброс) — 0, не inf и не nan
+
+
+def test_train_rate_cuts_at_jan_1_Y_and_cal_days(mods):
+    df = synth()
+    kr = pd.Series(0.05, index=pd.bdate_range("2013-09-13", "2026-02-27"))
+    kr[kr.index >= "2023-01-01"] = 0.30                                              # скачок ставки ровно с года Y
+    c = CS.Ctx(mods[0], mods[1], df, "SYN", kr)
+    s, te, me = CS.window(c, 2023, CFG)
+    rf, cd = CS.train_rate(c, s, me, 2023)
+    assert len(rf) == me - s and np.all(rf == 0.05) and cd[0] == 1.0 and set(cd) <= {1.0, 3.0}
+    assert cd[1:].sum() == (c.dates[me - 1] - c.dates[s]).days
+    leaky = float(kr[kr.index.year == 2023].mean())                                  # мутация: ставка года Y вместо ставки до 1 января Y
+    assert leaky == 0.30 and not np.allclose(rf, leaky)
+    kr2 = kr.copy()
+    kr2[kr2.index >= "2023-01-01"] = 0.99
+    c2 = CS.Ctx(mods[0], mods[1], df, "SYN", kr2)
+    assert np.array_equal(CS.train_rate(c2, s, me, 2023)[0], rf)                     # значения с 1 января Y ни на что не влияют
+    with pytest.raises(ValueError):
+        CS.train_rate(CS.Ctx(mods[0], mods[1], df, "SYN"), s, me, 2023)
+
+
+def test_excess_selection_ignores_rates_from_year_Y_but_uses_earlier_rates(mods):
+    df = synth()
+    kr = pd.Series(0.05, index=pd.bdate_range("2013-09-13", "2026-02-27"))
+    cfg = replace(CFG, criterion="excess")
+
+    def top(k):
+        c = CS.Ctx(mods[0], mods[1], df, "SYN", k)
+        return [x[3] for x in CS.select(c, "S3", cfg, *CS.window(c, 2023, cfg), Y=2023)["top10"]]
+    base = top(kr)
+    after = kr.copy()
+    after[after.index >= "2023-01-01"] = 0.40
+    before = kr.copy()
+    before[before.index < "2023-01-01"] = 0.40
+    assert top(after) == base and top(before) != base
+
+
+def test_extra_rankx_is_excess_sharpe_and_rate_dates(mods):
+    df = synth()
+    kr = pd.Series(0.07, index=pd.bdate_range("2013-09-13", "2026-02-27"))
+    c = CS.Ctx(mods[0], mods[1], df, "SYN", kr)
+    ep = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0]
+    st = [({"dc_window": 20}, mods[1].TREND_RM_GRID_V4[0], ep)]
+    cfg = replace(CFG, common="rankx")
+    rec = CS.eval_sets(c, "S3", st, cfg, 2023)[0]
+    s, te, me = CS.window(c, 2023, cfg)
+    pos = c.exec_("S3", st[0][0], c.bt("S3", st[0][0], st[0][1], te), ep)
+    mask = CS.make_mask(c.n, s, me)
+    assert rec[3] == pytest.approx(CS.excess_sharpe(pos[mask], c.lr[mask], cfg.comm, *CS.train_rate(c, s, me, 2023))) and rec[3] != rec[0]
+
+
+def test_weighted_sharpe_known_answer_and_mutations():
+    assert CL.HALF_LIFE == 2 * 252
+    x = np.array([0.0, 3.0])                                                         # half_life 1: веса 0,5 и 1 → mu 2, дисперсия 4,5
+    assert CS.weighted_sharpe(x, 1) == pytest.approx(2 / np.sqrt(4.5) * np.sqrt(252))
+    assert CS.weighted_sharpe(x[::-1], 1) != pytest.approx(CS.weighted_sharpe(x, 1))   # мутация: вес старых дней больше
+    y = np.array([0.01, -0.02, 0.03, 0.0, 0.015])
+    assert CS.weighted_sharpe(y, 1e12) == pytest.approx(y.mean() / y.std(ddof=1) * np.sqrt(252))   # равные веса — обычный Шарп
+    assert CS.weighted_sharpe(np.zeros(5), 504) == 0.0
+
+
+def test_cell_sharpes_known_answer():
+    net = np.array([0.01, 0.03, -0.02, 0.0, 0.0, 0.5])
+    yrs = np.array([2020, 2020, 2021, 2021, 2021, 2022])
+    out = CS.cell_sharpes(net, yrs)
+    assert out[0] == pytest.approx(0.02 / np.std([0.01, 0.03], ddof=1) * np.sqrt(252))
+    assert out[1] == pytest.approx(np.mean([-0.02, 0, 0]) / np.std([-0.02, 0, 0], ddof=1) * np.sqrt(252)) and np.isnan(out[2])   # один день — NaN
+
+
+def _ev_sets(vals, n_sets=None):
+    """Записи критериев (Шарп, суммы по годам, просадка) по наборам из списка Шарпов."""
+    return [(float(v), np.array([1.0]), -0.1) for v in vals]
+
+
+def test_rank_median_p80_vs_mean_known_answer_and_median_replaced_by_mean():
+    R = np.array([[1, 1, 1, 5, 5], [2, 2, 2, 2, 2], [3, 3, 3, 1, 1], [4, 4, 4, 3, 3], [5, 5, 5, 4, 4]], float)
+    tk = list("ABCDE")
+    pools = _pools_n(tk, 5)
+    ev = {t: {("S3", 2022): _ev_sets(-R[:, j])} for j, t in enumerate(tk)}
+    pick = lambda common: CR.choose_common(replace(CFG, common=common), pools, ev, tk)[("S3", 2022)]   # noqa: E731
+    assert pick("rank")[0][0] == {"dc_window": 11} and pick("rank")[0][3] == pytest.approx(2.0)          # средний ранг: набор B (2,0 против 2,6 у A)
+    assert pick("rank_med")[0][0] == {"dc_window": 10} and pick("rank_med")[0][3] == pytest.approx(1.0)  # медиана рангов A = 1
+    assert pick("rank_p80")[0][0] == {"dc_window": 11} and pick("rank_p80")[0][3] == pytest.approx(2.0)  # 80-й процентиль: у A — 5, у B — 2
+    assert pick("rank_med")[0][0] != pick("rank")[0][0]                              # медиана заменена средним — результат другой
+    r = CR.rank_stat(-R, "p80")
+    assert list(r) == pytest.approx([5, 2, 3, 4, 5])                                 # линейная интерполяция: позиция 0,8·4 = 3,2 в отсортированных рангах
+
+
+def test_cell_rank_differs_from_ticker_rank():
+    tk = ["A", "B"]
+    pools = _pools_n(tk, 3)
+    cells = {"A": [[3.0, -1.0], [0.0, 2.0], [1.0, 1.0]], "B": [[0.5], [0.4], [0.1]]}
+    sharpe = {"A": [0.1, 0.5, 0.3], "B": [0.5, 0.4, 0.1]}
+    ev = {t: {("S3", 2022): [(sharpe[t][i], np.array([1.0]), -0.1, np.array(cells[t][i])) for i in range(3)]} for t in tk}
+    cell = CR.choose_common(replace(CFG, common="cell"), pools, ev, tk)[("S3", 2022)]
+    rank = CR.choose_common(replace(CFG, common="rank"), pools, ev, tk)[("S3", 2022)]
+    assert cell[0][0] == {"dc_window": 10} and cell[0][3] == pytest.approx(5 / 3)    # ранги по трём ячейкам набора 0: 1, 3, 1
+    assert rank[0][0] == {"dc_window": 11} and rank[0][3] == pytest.approx(1.5)
+
+
+def test_rankx_and_rankw_use_fourth_element_not_sharpe():
+    tk = ["A", "B"]
+    pools = _pools_n(tk, 2)
+    ev = {t: {("S3", 2022): [(1.0, np.array([1.0]), -0.1, 0.0), (0.0, np.array([1.0]), -0.1, 2.0)]} for t in tk}   # по Шарпу лучше набор 0, по 4-му — набор 1
+    assert CR.choose_common(replace(CFG, common="rank"), pools, ev, tk)[("S3", 2022)][0][0] == {"dc_window": 10}
+    for c in ("rankx", "rankw"):
+        assert CR.choose_common(replace(CFG, common=c), pools, ev, tk)[("S3", 2022)][0][0] == {"dc_window": 11}
+
+
+def test_vote100_picks_hundred_and_combines_by_majority():
+    pools = _pools_n(["A"], 120)
+    ev = {"A": {("S3", 2022): _ev_sets(range(120))}}
+    r = CR.choose_common(replace(CFG, common="rank", ensemble="vote100"), pools, ev, ["A"])[("S3", 2022)]
+    assert len(r) == 100 and r[0][0] == {"dc_window": 129}
+    s = np.zeros((100, 2))
+    s[:51, 0], s[:50, 1] = 1.0, 1.0
+    assert list(CS.combine(s, "vote100")) == [1.0, 0.0] and CS.NSETS["vote100"] == 100
+
+
+def test_krug3_text_and_diag_known_answers():
+    import chest_k3 as K3
+    S = np.array([[1.0, 5.0], [3.0, 4.0], [2.0, 3.0], [0.0, 9.0], [4.0, 1.0]])
+    assert list(K3.pick_sets(S, "oracle")) == [4, 3] and list(K3.pick_sets(S, "q75")) == [1, 0]
+    Pt = np.array([[1.0, 1.0, 1.0, 1.0], [-1.0, -1.0, 0.0, 0.0]])
+    assert list(K3.picked_positions(Pt, [(0, 2), (2, 4)], [1, 0])) == [-1.0, -1.0, 1.0, 1.0]
+    year = np.array([[0.0], [1.0], [2.0], [3.0]])
+    assert K3.top_pct([9, 8, 0, 0], year, 0, topn=2) == pytest.approx((0.125 + 0.375) / 2)      # лучшие по обучению — наборы 0, 1: процентили 0,125 и 0,375
+    assert K3.top_pct([0, 0, 8, 9], year, 0, topn=2) == pytest.approx((0.875 + 0.625) / 2)
+    assert list(K3.common_top({"A": np.array([3.0, 2.0, 1.0]), "B": np.array([0.0, 2.0, 1.0])}, 1)) == [1]    # средние ранги наборов 0, 1, 2: 2; 1,5; 2,5
 
 
 # ───────────── тяжёлое: реальные данные ─────────────

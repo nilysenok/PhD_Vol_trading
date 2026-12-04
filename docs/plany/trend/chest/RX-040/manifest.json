@@ -1,0 +1,38 @@
+{
+ "name": "RX-040",
+ "num": 39,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: избыточный Шарп после комиссии (ставка — ряд репозитория, даты до 1 января Y); основной фильтр вкл; ансамбль: голосование 10",
+ "cfg": {
+  "name": "RX-040",
+  "num": "39",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "excess",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "vse": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 145.3,
+ "sum_sec": 275.5,
+ "started": "2026-12-04 23:44:25",
+ "sha256": {
+  "daily_positions.parquet": "7c53bb171ee5dd7e65fa0eeeb9712fc74ea35f0e54989360cc05370a28c123c6",
+  "params.csv": "9c75b974e63d0a10c4405fc868aa946af70f35c3737f115640b9a10db4ee5318",
+  "diag.csv": "5a29394cf17e9d6486f70343424de130bfb01f8e4ad74ffa3d2f4ddc0cadd0a7"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

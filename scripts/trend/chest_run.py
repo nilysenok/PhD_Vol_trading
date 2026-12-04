@@ -24,12 +24,13 @@ _G = {}
 def _init(sd):
     _G["swf"], _G["v4"] = PL.load_modules(sd)
     _G["daily"] = AS.load_daily()
+    _G["kr"] = CS.AI.L.kr_series("macro")                      # ставка репозитория для критерия круга 3; обрезка date <= 2026-02-27 при чтении
     _G["ctx"] = {}
 
 
 def ctx_of(ticker):
     if ticker not in _G["ctx"]:
-        _G["ctx"][ticker] = CS.Ctx(_G["swf"], _G["v4"], _G["daily"], ticker)
+        _G["ctx"][ticker] = CS.Ctx(_G["swf"], _G["v4"], _G["daily"], ticker, _G.get("kr"))
     return _G["ctx"][ticker]
 
 
@@ -68,9 +69,16 @@ def _skey(sp, rm, ep):
     return (tuple(sorted(sp.items())), str(sorted(rm.items())), tuple(sorted(ep.items())))
 
 
+def rank_stat(mat, how="mean"):
+    """Сводка рангов набора по столбцам (бумагам или ячейкам): ранг 1 — наибольшее значение в столбце; NaN (нет окна) пропускается.
+    how: mean — средний ранг; median — медианный; p80 — 80-й процентиль рангов (линейная интерполяция numpy/pandas)."""
+    r = pd.DataFrame(mat).rank(axis=0, ascending=False, method="average")
+    return {"mean": r.mean(axis=1, skipna=True), "median": r.median(axis=1, skipna=True), "p80": r.quantile(0.8, axis=1)}[how].to_numpy()
+
+
 def mean_rank(mat):
     """Средний ранг набора по бумагам: ранг 1 — наибольшее значение в столбце (бумаге); NaN (нет окна) пропускается."""
-    return pd.DataFrame(mat).rank(axis=0, ascending=False, method="average").mean(axis=1, skipna=True).to_numpy()
+    return rank_stat(mat, "mean")
 
 
 def port_sharpe(evals, dates, tickers, sy, n_sets):
@@ -86,34 +94,66 @@ def port_sharpe(evals, dates, tickers, sy, n_sets):
     return np.where(sd > 1e-12, acc.mean(axis=1) * np.sqrt(252) / np.where(sd > 1e-12, sd, 1.0), 0.0)
 
 
+RANK_F = {"rank": lambda r: r[0], "rank_ret": lambda r: float(r[1].sum()), "rank_rr": lambda r: float(r[1].sum()) / max(-r[2], 1e-9),
+          "rankx": lambda r: r[3], "rankw": lambda r: r[3], "rank_med": lambda r: r[0], "rank_p80": lambda r: r[0], "sector": lambda r: r[0]}
+RANK_HOW = {"rank_med": "median", "rank_p80": "p80"}
+
+
+def _mat(ev, n, f):
+    return np.array([[np.nan if e is None else f(e[i]) for e in ev] for i in range(n)])
+
+
+def _cells(ev, n):
+    """Матрица (наборы × ячейки «бумага × календарный год обучения»): Шарпы ячеек (4-й элемент записи) по бумагам подряд; бумага без окна пропускается."""
+    return np.hstack([np.array([e[i][3] for i in range(n)]) for e in ev if e is not None])
+
+
+def _top(union, crit, npick):
+    order = np.argsort(crit, kind="mergesort")
+    return [(*union[i], float(crit[i])) for i in order[:npick]]
+
+
 def choose_common(cfg, pools, evals, tickers, dates=None):
     """Общие параметры на 17 бумаг. pools[t][(sid,Y)] — запись отбора бумаги; evals[t][(sid,Y)] — критерии объединённого пула
-    ((Шарп, суммы net по годам, просадка[, ряд net])); dates[t][(sid,Y)] — даты рядов net (только для port).
+    ((Шарп, суммы net по годам, просадка[, 4-й элемент])); dates[t][(sid,Y)] — даты рядов net (только для port).
     rank — наименьший средний ранг по Шарпу на обучении; ust — наибольшая доля прибыльных пар (бумага, год), при равенстве — средний Шарп;
     port — наибольший Шарп портфеля с равными весами по всем бумагам; rank_ret — средний ранг по доходности (сумма net); rank_rr — средний ранг по
-    отношению доходности к просадке. Возвращает {(sid,Y): [(sp, rm, ep, критерий)] × 10 (30 при голосовании 30)}."""
-    out, npick = {}, 30 if cfg.ensemble == "vote30" else 10
+    отношению доходности к просадке. Круг 3: rankx — средний ранг по избыточному Шарпу; cell — средний ранг по ячейкам (бумага × год), Шарп ячейки;
+    rank_med, rank_p80 — медианный и 80-й процентиль рангов по бумагам; rankw — средний ранг по Шарпу с экспоненциальными весами дней;
+    sector — средний ранг внутри отраслевой группы (результат — словарь {группа: наборы}).
+    Возвращает {(sid,Y): [(sp, rm, ep, критерий)] × 10 (30 при голосовании 30, 100 при голосовании 100)}."""
+    out, npick = {}, CS.NSETS.get(cfg.ensemble, 10)
     for sy in next(iter(pools.values())):
         union = union_sets(pools, sy, tickers)
         ev = [evals[t][sy] for t in tickers]
-
-        def mat(f):
-            return np.array([[np.nan if e is None else f(e[i]) for e in ev] for i in range(len(union))])
-        if cfg.common in ("rank", "rank_ret", "rank_rr"):
-            f = {"rank": lambda r: r[0], "rank_ret": lambda r: float(r[1].sum()), "rank_rr": lambda r: float(r[1].sum()) / max(-r[2], 1e-9)}[cfg.common]
-            crit = mean_rank(mat(f))
-            order = np.argsort(crit, kind="mergesort")
+        n = len(union)
+        if cfg.common == "sector":
+            m = _mat(ev, n, RANK_F["sector"])
+            cols = {g: [i for i, t in enumerate(tickers) if t in ts] for g, ts in CL.GROUPS.items()}
+            out[sy] = {g: _top(union, rank_stat(m[:, c]), npick) for g, c in cols.items() if c}
+        elif cfg.common in RANK_F:
+            out[sy] = _top(union, rank_stat(_mat(ev, n, RANK_F[cfg.common]), RANK_HOW.get(cfg.common, "mean")), npick)
+        elif cfg.common == "cell":
+            out[sy] = _top(union, mean_rank(_cells(ev, n)), npick)
         elif cfg.common == "port":
-            crit = port_sharpe(evals, dates, tickers, sy, len(union))
-            order = np.argsort(-crit, kind="mergesort")
+            crit = port_sharpe(evals, dates, tickers, sy, n)
+            out[sy] = [(*union[i], float(crit[i])) for i in np.argsort(-crit, kind="mergesort")[:npick]]
         else:
-            sh = mat(lambda r: r[0])
-            pairs = np.array([[0 if e is None else len(e[i][1]) for e in ev] for i in range(len(union))])
-            win = np.array([[0 if e is None else int((e[i][1] > 0).sum()) for e in ev] for i in range(len(union))])
+            sh = _mat(ev, n, lambda r: r[0])
+            pairs = np.array([[0 if e is None else len(e[i][1]) for e in ev] for i in range(n)])
+            win = np.array([[0 if e is None else int((e[i][1] > 0).sum()) for e in ev] for i in range(n)])
             crit = win.sum(axis=1) / np.maximum(pairs.sum(axis=1), 1)
             order = np.lexsort((-np.nanmean(sh, axis=1), -crit))
-        out[sy] = [(*union[i], float(crit[i])) for i in order[:npick]]
+            out[sy] = [(*union[i], float(crit[i])) for i in order[:npick]]
     return out
+
+
+def chosen_for(cfg, chosen, ticker):
+    """Наборы бумаги из результата choose_common: у отраслевых общих параметров — наборы её группы, у остальных — общие."""
+    if cfg.common != "sector":
+        return chosen
+    g = CL.group_of(ticker)
+    return {sy: v[g] for sy, v in chosen.items()}
 
 
 def union_sets(pools, sy, tickers):
@@ -160,8 +200,8 @@ def run_common(pool, cfg, r1, tickers):
     union = {sy: union_sets(pools, sy, tickers) for sy in next(iter(pools.values()))}
     r2 = sorted(pool.imap_unordered(t_eval, [(t, cfg, union) for t in tickers]), key=lambda x: x[0])
     chosen = choose_common(cfg, pools, {x[0]: x[1] for x in r2}, tickers, {x[0]: x[3] for x in r2})
-    r3 = sorted(pool.imap_unordered(t_pos, [(t, cfg, chosen) for t in tickers]), key=lambda x: x[0])
-    params = [(sn, t, Y, False, last, chosen[(sn[:2], Y)]) for x in r1 for (sn, t, Y, _, last, _) in x[3]]
+    r3 = sorted(pool.imap_unordered(t_pos, [(t, cfg, chosen_for(cfg, chosen, t)) for t in tickers]), key=lambda x: x[0])
+    params = [(sn, t, Y, False, last, chosen_for(cfg, chosen, t)[(sn[:2], Y)]) for x in r1 for (sn, t, Y, _, last, _) in x[3]]
     return [r for x in r3 for r in x[1]], params, sum(x[2] for x in r2) + sum(x[2] for x in r3)
 
 
