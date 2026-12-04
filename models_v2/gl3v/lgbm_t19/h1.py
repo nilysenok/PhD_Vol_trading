@@ -53,8 +53,9 @@ def prepare(c: S.Cand, ext: Path = cut.EXT, log: list | None = None) -> tuple:
         panel = data.load("dev", "diss")
     if log is not None:
         log.extend(sh.calls)
-    cut.check_max(inp[0], ("date", "tp"), "панель пар")
-    cut.check_max(panel, ("date",), "панель")
+    cut.check_pairs(inp[0], "панель пар")
+    cut.check_n_test(inp[0], "панель пар h1")
+    cut.check_panel(panel)
     return inp, pipe.matrix(c, inp, features(c, panel, ext))
 
 

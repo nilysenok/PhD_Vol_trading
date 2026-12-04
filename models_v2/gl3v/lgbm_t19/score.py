@@ -9,11 +9,20 @@ import pandas as pd
 
 from models_v2.gl3v.common import evalq
 from models_v2.gl3v.common.m17 import N_TICKERS
+from models_v2.gl3v.t3 import c2final
 
 
-def loss_rows(frames) -> pd.DataFrame:
-    """Строки (date, ticker, rv, L): L — среднее QLIKE по зёрнам; frames — кадр или список кадров (date, ticker, rv, f) с одинаковыми ключами."""
+def loss_rows(frames, how: str = "loss") -> pd.DataFrame:
+    """Строки (date, ticker, rv, L); frames — кадр или список кадров по зёрнам (date, ticker, rv, f) с одинаковыми ключами.
+
+    how = «loss»: L — среднее QLIKE по зёрнам (определение UPR8 / h5 и общего ряда `ITOG_2019.csv` для h5); «geo»: сначала ряд геометрического среднего прогнозов зёрен
+    (`lgbm_h1a.metrics.geo` = `t3.c2final.geo`), затем QLIKE ряда — определение h1 (листы H1A / H1B / H1F, ворота, ITOG_2019.csv). Один кадр — обе свёртки совпадают.
+    """
+    if how not in ("loss", "geo"):
+        raise ValueError(f"свёртка зёрен {how!r}: допустимы loss | geo")
     fr = [frames] if isinstance(frames, pd.DataFrame) else list(frames)
+    if how == "geo" and len(fr) > 1:
+        fr = [c2final.geo(fr)]
     L = evalq.align({f"s{i}": f for i, f in enumerate(fr)})
     names = [f"s{i}" for i in range(len(fr))]
     out = L[["date", "ticker", "rv"]].copy()

@@ -46,7 +46,8 @@ def prepare(ext: Path = cut.EXT, log: list | None = None) -> tuple:
         pr, X, y, cols = eng.matrix(lf.H, spec["feat"], "dev")
     if log is not None:
         log.extend(sh.calls)
-    cut.check_max(pr, ("date", "tp"), "пары h5")
+    cut.check_pairs(pr, "пары h5")
+    cut.check_n_test(pr, "пары h5")
     idx = lf.sel_idx(cols, CFG.cols)
     return spec, pr, X[:, idx], y, [cols[i] for i in idx]
 
@@ -79,7 +80,7 @@ def train_seed(seed: int, ext: Path = cut.EXT, out: Path = OUT, prep: tuple | No
             parts.append(pr.loc[te, ["date", "ticker", "tp"]].assign(rv=pr.loc[te, "y"].to_numpy(), f=eng._pred(m, Xs[:, sc], te), year=Y))
         meta.append({"anchor": A, "n_fit": n_fit, "n_trees": int(m.booster_.num_trees())})
     df = pd.concat(parts, ignore_index=True)
-    cut.check_max(df, ("date", "tp"), "ряд h5")
+    cut.check_pairs(df, "ряд h5")
     out.mkdir(parents=True, exist_ok=True)
     df.to_parquet(pq.with_suffix(".tmp"))
     pq.with_suffix(".tmp").replace(pq)
