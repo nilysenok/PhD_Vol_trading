@@ -152,7 +152,7 @@ def test_gate_end_to_end_known_answer_files_and_check_reads_only(env, capsys):
     years = sorted(KW.DATES[i].year for i in (*exp_rows.values(), d6, d7))
     assert int(r["gap_rows"]) == 4 and json.loads(r["gap_rows_by_year"]) == {str(y): years.count(y) for y in range(2017, 2026)}
     assert (S["g2"] > 0).sum() == 4 and json.loads(r["events_dropped"]) == {"прочитано_до_границы": 9, "dps_не_больше_0": 0, "нет_даты_объявления": 1, "не_подтверждено_вторым_источником": 1,
-                                                                            "только_агрегаторы": 1, "годных_по_правилу": 6}
+                                                                            "второй_источник_не_подтверждён": 0, "только_агрегаторы": 1, "годных_по_правилу": 6}
     assert float(r["base_series_max_dlnF"]) == 0.0
     before = KW.tree(tmp)
     assert check.main(paths) == 0 and KW.tree(tmp) == before  # --check ничего не пишет (№ 123)

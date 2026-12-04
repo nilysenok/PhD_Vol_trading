@@ -66,22 +66,22 @@ def event_tables(o: dict, root, win) -> tuple:
     return pd.DataFrame(rows), in_frame
 
 
-def sverka_table(o: dict, SS: dict, nest: dict, bars_last: str) -> pd.DataFrame:
-    """Сверка: строки гэпа по календарю и по tp панели (диагностика 117), K1 над F3 против 0,50347, вложение, границы чтения."""
+def sverka_table(o: dict, SS: dict, nest: dict, bars_last: str, root) -> pd.DataFrame:
+    """Сверка: строки гэпа по календарю и по tp панели, K1 над F3 против 0,50347 — на НАБОРЕ ДИАГНОСТИКИ (`godna_korr`, 117 строк, правило t4c5; `EVT.load_diag`), а не на строгом наборе слоя; вложение, границы чтения."""
     e, k = o["e"], o["k"]
     D, g2 = e.D, k["g2"]
     date, tk = D["date"].to_numpy("datetime64[ns]"), D["ticker"].to_numpy()
     tpp = D["tp"].to_numpy("datetime64[ns]")
     g2p = layer.g2_rows(date, tk, tpp, k["ev"], k["close"])
-    g2t = layer.g2_rows(date, tk, tpp, EV4.with_gap(k["ev_all"], k["cal"]), k["close"])  # правило `t4c5` (реестр позже последней сессии — события нет): как диагностика
+    g2t = layer.g2_rows(date, tk, tpp, EV4.with_gap(EVT.load_diag(root, W.DEV), k["cal"]), k["close"])  # набор диагностики + правило `t4c5` (реестр позже последней сессии — события нет)
     both, only_c, only_p = int(((g2 > 0) & (g2p > 0)).sum()), int(((g2 > 0) & ~(g2p > 0)).sum()), int((~(g2 > 0) & (g2p > 0)).sum())
     q_cal, q_pan, q_t4 = T.m17q(D, layer.apply(SS["F3"], g2)), T.m17q(D, layer.apply(SS["F3"], g2p)), T.m17q(D, layer.apply(SS["F3"], g2t))
-    rows = [("строк в кадре dev", len(D)), ("строк гэпа: правило t4c5 (с проверкой «реестр позже последней сессии»), tp панели — как диагностика (карточка: 117)", int((g2t > 0).sum())),
+    rows = [("строк в кадре dev", len(D)), ("строк гэпа: набор диагностики (godna_korr), правило t4c5 (с проверкой «реестр позже последней сессии»), tp панели — как диагностика (карточка: 117)", int((g2t > 0).sum())),
             ("строк гэпа: слой листа, tp панели бумаги", int((g2p > 0).sum())), ("строк гэпа: слой листа, календарь, видимый на d (используется)", int((g2 > 0).sum())),
             ("из них в обоих наборах (календарь ∩ tp панели)", both), ("только календарь", only_c), ("только tp панели", only_p), ("M17 dev F3", T.m17q(D, SS["F3"])),
-            ("K1 над F3, правило t4c5, tp панели", q_t4), ("K1 над F3, слой листа, tp панели", q_pan), ("K1 над F3, слой листа, календарь (используется)", q_cal),
-            ("известное K1 над F3 (K1_DEV.md разд. 4)", W.K1_F3_DEV), ("|K1 над F3, правило t4c5 − известное|", abs(q_t4 - W.K1_F3_DEV)), ("допуск", W.K1_F3_TOL),
-            ("сверка K1 над F3 (правило t4c5, tp панели) в допуске", "да" if abs(q_t4 - W.K1_F3_DEV) <= W.K1_F3_TOL else "НЕТ"),
+            ("K1 над F3, набор диагностики, правило t4c5, tp панели", q_t4), ("K1 над F3, слой листа, tp панели", q_pan), ("K1 над F3, слой листа, календарь (используется)", q_cal),
+            ("известное K1 над F3 (K1_DEV.md разд. 4)", W.K1_F3_DEV), ("|K1 над F3, набор диагностики − известное|", abs(q_t4 - W.K1_F3_DEV)), ("допуск", W.K1_F3_TOL),
+            ("сверка K1 над F3 (набор диагностики, правило t4c5, tp панели) в допуске", "да" if abs(q_t4 - W.K1_F3_DEV) <= W.K1_F3_TOL else "НЕТ"),
             ("строк с датой цели по календарю: без даты (календарь не виден) / отличается от tp панели", f"{k['target_counts']['nat']} / {k['target_counts']['differs_from_panel']}"),
             ("max t⁺ кадра (панель)", str(D["tp"].max().date())), ("max дата d кадра", str(D["date"].max().date())), ("max реестр прочитанных событий свода", str(k["ev_all"]["record_date"].max().date())),
             ("строк свода с реестром ≥ 2022-01-01 прочитано", 0), ("последний бар прочитан", bars_last), ("вложение: S4 с весом 1 всем парам против S4, max |Δ ln F|", nest["nest"])]
@@ -137,7 +137,7 @@ def main(root, pathsd: dict) -> int:
     srows, crows = verdicts(D, SS, k)
     evt, _ = event_tables(o, root, W.DEV)
     bars_last = max(r["последний_бар"] for r in log if "последний_бар" in r)
-    sv = sverka_table(o, SS, nest, bars_last)
+    sv = sverka_table(o, SS, nest, bars_last, root)
     st = pd.DataFrame(srows)
     write_all(pathsd, o, SS, st, pd.DataFrame(crows), evt, sv)
     for r in srows:

@@ -2,6 +2,10 @@
 контроли, маска H22-17. Мутанты подменяют одну функцию слоя; тест-проверка (`check_*`) обязана на мутанте упасть. Мир — `test_gl3v_lgbm_h22k_world` (tmp)."""
 from __future__ import annotations
 
+import csv
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -137,6 +141,35 @@ def test_event_selection_rule_counts_and_mutants(monkeypatch):
     with monkeypatch.context() as m:
         m.setattr(EVT.K, "fix_units", lambda e, f=None: e)
         assert float(EVT.load(root, W.DEV)[0].query("ticker == 'VTBR'")["dps"].iloc[0]) == pytest.approx(0.005), "MUTANT-CAUGHT: DPS без множителя VTBR"
+
+
+def test_d8_event_with_second_source_not_confirmed_is_not_selected(tmp_path):
+    """В7b: строка свода godna_korr = 1, но godna = 0 (`net_istochnika`: второй источник не подтверждён) в слой не входит; godna = 1 входит (Д8: первичное раскрытие или два источника)."""
+    rows = [["SBER", "2019-07-10", 5.0, "2019-05-01", 1, "", 1], ["ALRS", "2019-07-10", 6.0, "2019-05-01", 0, "net_istochnika", 1],
+            ["LKOH", "2019-07-11", 7.0, "2019-05-01", 0, "reestr_ne_sovpal", 0], ["GAZP", "2019-07-12", 0.0, "2019-05-01", 1, "", 1], ["MGNT", "2019-07-12", 4.0, "", 1, "", 1],
+            ["PLZL", "2019-07-13", 3.0, "", 0, "net_daty_obyavleniya", 1]]  # последняя: причина — нет даты объявления, не второй источник
+    (tmp_path / "docs/issledovaniya").mkdir(parents=True)
+    pd.DataFrame(rows, columns=KW.COLS_SVOD).to_csv(tmp_path / W.SVOD_REL, index=False)
+    ev, c = EVT.stream_svod(tmp_path, pd.Timestamp("2022-01-01"))
+    assert ev["ticker"].tolist() == ["SBER"]
+    assert c["второй_источник_не_подтверждён"] == 1 and c["не_подтверждено_вторым_источником"] == 1 and c["dps_не_больше_0"] == 1 and c["нет_даты_объявления"] == 2
+
+
+REAL = Path("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v")
+D8_GAP_ROWS = 95  # независимый счёт проверяющего (VERIFY_H22K, замечание 1): строк гэпа по календарю на d при godna = 1
+
+
+@pytest.mark.skipif(not (REAL / W.SVOD_REL).exists(), reason="нет реального свода (нужен data-root основной копии)")
+def test_real_dev_svod_events_are_godna_1_only_and_dev_series_has_95_gap_rows():
+    with open(REAL / W.SVOD_REL, encoding="utf-8", newline="") as fh:  # потоком, строка с реестром ≥ 2022 не сохраняется
+        bad = {(r["ticker"], r["record_date"]) for r in csv.DictReader(fh) if r["record_date"] and r["record_date"] < "2022-01-01" and r["godna"] != "1"}
+    ev, cnt, _ = EVT.load(REAL, W.DEV)
+    assert bad and not ({(t, r.strftime("%Y-%m-%d")) for t, r in zip(ev["ticker"], ev["record_date"])} & bad)  # ни одного события с godna = 0 (net_istochnika и др.)
+    assert cnt["второй_источник_не_подтверждён"] > 0 and ev["record_date"].max() < W.DEV_END
+    for name in W.CANDS:  # ряды dev листа (после `--dev`): строк гэпа по календарю на d
+        p = W.Paths(W.CANDS[name])
+        S = pd.read_parquet(p.dev_series)
+        assert int((S["g2"] > 0).sum()) == D8_GAP_ROWS == json.loads(p.dev_summary.read_text())["gap_rows"], name
 
 
 def test_gap_date_same_on_dev_and_full_calendar_at_window_edge_and_mutant_t4c5_guard_is_caught(monkeypatch):
