@@ -17,7 +17,6 @@
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -25,38 +24,7 @@ import l2_sdelki as K  # noqa: E402
 import l2_vesa as V  # noqa: E402
 import l2_yadro as Y  # noqa: E402
 import l6_vhod as I  # noqa: E402
-
-YEARS = [2022, 2023, 2024, 2025, 2026]  # l2_yadro.OOS_YEARS без 2026: хвост там отбрасывается
-SHEMA_PECHATI = {"S5": "W2_InvVol", "S6": "W1_EW"}
-
-
-def portfel_vesa(d, rf, scheme, years=YEARS, comm=Y.COMM):
-    """l2_vesa.portfolio_weighted с явным списком тестовых годов (для П2 — с 2026: веса по данным до года)."""
-    I.proverit_daty(d, "позиции (portfel_vesa)")
-    net, ap = V.wide_net(d, comm)
-    chunks = []
-    n = net.shape[1]
-    for y in years:
-        m = (net.index >= pd.Timestamp(f"{y}-01-01")) & (net.index < pd.Timestamp(f"{y + 1}-01-01"))
-        if not m.any():
-            continue
-        train = net[net.index < pd.Timestamp(f"{y}-01-01")]
-        w = np.ones(n) / n if len(train) < 30 else V.weights(train)[scheme]
-        # Ложные флаги FP в matmul (numpy + Accelerate на macOS: «divide by zero / overflow / invalid» при конечных
-        # входах и результате) глушатся адресно, только на этих двух произведениях; результат проверяется на конечность.
-        with np.errstate(all="ignore"):
-            r, e = net[m].values @ w, ap[m].values @ w
-        if not (np.isfinite(r).all() and np.isfinite(e).all()):
-            raise ValueError(f"портфель {y}: нечисловые значения в произведении весов на доходности")
-        chunks.append(pd.DataFrame({"portfolio_return": r, "portfolio_exposure": e}, index=net.index[m]))
-    port = pd.concat(chunks).sort_index()
-    port["turnover"] = 0.0
-    return Y.finish(port, rf)
-
-
-def portfel_pechat(st, d, rf, years=YEARS):
-    """Схема печати (stage5b, perstrat_results.csv): S5 — W2_InvVol, S6 — W1_EW (пропуск = 0, делитель 17)."""
-    return portfel_vesa(d, rf, SHEMA_PECHATI[st], years)
+from a_obshchee import SHEMA_PECHATI, YEARS, portfel_pechat, portfel_vesa  # noqa: E402,F401  (портфель — один, в a_obshchee)
 
 
 def metriki_bumagi(d, rf, comm=Y.COMM):

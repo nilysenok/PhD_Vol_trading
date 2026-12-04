@@ -1,0 +1,175 @@
+"""A: общие определения L6 и L7 — по одному разу (Д7): взвешенный портфель схемы печати, ряд ставки, SHA-256, защита дат.
+
+Взвешенный портфель — формула stage5b (веса по данным до 1 января года, пропуск = 0, делитель — число бумаг),
+вместо трёх копий (l6_raschet, l7_ocenka, l2_vesa.portfolio_weighted: там фиксированные годы печати, он остаётся для L2).
+Ставка: доля годовых, ступенчатая; ряд обязан покрывать период расчёта, заполнения назад (bfill в l2_yadro.finish) нет.
+Отказ — `Otkaz`: ловится и как OtkazVhoda (код 2 в L7), и как ValueError (код 2 в L6).
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pyarrow.dataset as ds
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import l2_vesa as V  # noqa: E402
+import l2_yadro as Y  # noqa: E402
+import l3_proverka as pr  # noqa: E402
+from l3_proverka import sha256  # noqa: E402,F401  (одно определение — в l3_proverka; здесь точка входа L6/L7)
+
+LAST = Y.LAST  # 03.02.2026
+START = pd.Timestamp("2022-01-03")
+YEARS = [2022, 2023, 2024, 2025, 2026]  # Y.OOS_YEARS с 2026: хвост в L2 отбрасывается
+SHEMA_PECHATI = {"S5": "W2_InvVol", "S6": "W1_EW"}
+F_MSP_POS = Y.STR / "msp/msp_positions.parquet"
+F_STAVKA = Y.ROOT / "docs/issledovaniya/2026-10-30_kluchevaya_stavka_2025_2026.csv"
+STOLBCY_DATY = ("data_vstupleniya", "date", "data")
+STOLBCY_STAVKI = ("stavka_pct", "stavka", "rate", "key_rate")  # проценты годовых
+
+
+class Otkaz(pr.OtkazVhoda, ValueError):
+    """Вход не принят: даты после границы, ставка не покрывает период, файл не читается."""
+
+
+def proverit_daty(d, imya):
+    """Вход с датой позже 03.02.2026 — отказ, а не молчаливая обрезка (дата бывает столбцом или индексом)."""
+    dates = d["date"] if "date" in d.columns else d.index
+    if len(d) and pd.Timestamp(dates.max()) > LAST:
+        raise Otkaz(f"{imya}: есть даты после {LAST.date()} (макс. {pd.Timestamp(dates.max()).date()}) — расчёт отказан; "
+                    "отложенная выборка не открывается")
+    return d
+
+
+def chitat(path, columns=None, extra=None):
+    """Чтение parquet. Файл со строкой позже LAST отвергается целиком: число таких строк считает pyarrow по фильтру,
+    сами строки не загружаются."""
+    pozdnih = ds.dataset(str(path), format="parquet").count_rows(filter=ds.field("date") > LAST.to_pydatetime())
+    if pozdnih:
+        raise Otkaz(f"{Path(path).name}: {pozdnih} строк с датой после {LAST.date()} — расчёт отказан")
+    flt = [("date", "<=", LAST)] + (extra or [])
+    return proverit_daty(pd.read_parquet(path, columns=columns, filters=flt), Path(path).name)
+
+
+def portfel_vesa(d, rf, shema, years=YEARS, comm=Y.COMM):
+    """Портфель stage5b для списка тестовых лет: веса года — по данным до 1 января года (2022 — меньше 30 строк, равные)."""
+    proverit_daty(d, "позиции (portfel_vesa)")
+    net, ap = V.wide_net(d, comm)
+    chunks = []
+    n = net.shape[1]
+    for y in years:
+        m = (net.index >= pd.Timestamp(f"{y}-01-01")) & (net.index < pd.Timestamp(f"{y + 1}-01-01"))
+        if not m.any():
+            continue
+        train = net[net.index < pd.Timestamp(f"{y}-01-01")]
+        # Ложные флаги FP в matmul (numpy + Accelerate на macOS: «divide by zero / overflow / invalid» при конечных
+        # входах и результате) глушатся адресно, только здесь; результат проверяется на конечность.
+        with np.errstate(all="ignore"):
+            w = np.ones(n) / n if len(train) < 30 else V.weights(train)[shema]
+            r, e = net[m].values @ w, ap[m].values @ w
+        if not (np.isfinite(r).all() and np.isfinite(e).all()):
+            raise ValueError(f"портфель {y}: нечисловые значения в произведении весов на доходности")
+        chunks.append(pd.DataFrame({"portfolio_return": r, "portfolio_exposure": e}, index=net.index[m]))
+    port = pd.concat(chunks).sort_index()
+    port["turnover"] = 0.0
+    return Y.finish(port, rf)
+
+
+def portfel_pechat(st, d, rf, years=YEARS):
+    """Схема печати (stage5b, perstrat_results.csv): S5 — W2_InvVol, S6 — W1_EW (пропуск = 0, делитель 17)."""
+    return portfel_vesa(d, rf, SHEMA_PECHATI[st], years)
+
+
+def proverit_pokrytie(ryad, dni, imya):
+    """Ряд обязан покрывать каждый день расчёта `dni`; ставка до начала файла не определена — отказ, не bfill."""
+    nachalo = pd.Timestamp(dni.min())
+    if ryad.index.min() > nachalo:
+        raise Otkaz(f"ставка: {imya}: ряд начинается {ryad.index.min().date()}, период расчёта — с {nachalo.date()}; "
+                    "ряд не покрывает период, заполнение назад не делается — расчёт отказан")
+    if ryad.reindex(dni).isna().any():
+        raise Otkaz(f"ставка: {imya} не покрывает все даты расчёта — расчёт отказан")
+
+
+def chitat_stavku(path, dni=None, pozdnie_otkaz=False):
+    """(дневной ряд, доля годовых, до 03.02.2026; число строк файла позже границы). csv или parquet, проценты годовых.
+    Строки позже границы без `pozdnie_otkaz` не применяются (справочник дат вступления), с ним — отказ.
+    `dni` — даты расчёта: ряд обязан их покрывать (None — не проверять: календарь-хвост)."""
+    p = Path(path)
+    try:
+        f = pd.read_parquet(p) if p.suffix.lower() == ".parquet" else pd.read_csv(p, comment="#")
+    except (OSError, ValueError) as e:
+        raise Otkaz(f"ставка: файл {p} не читается ({type(e).__name__})") from e
+    f = f.reset_index() if f.index.name else f
+    dc = next((c for c in STOLBCY_DATY if c in f.columns), None)
+    rc = next((c for c in STOLBCY_STAVKI if c in f.columns), None)
+    if dc is None or rc is None:
+        raise Otkaz(f"ставка: в {p.name} нет столбцов даты {STOLBCY_DATY} и ставки {STOLBCY_STAVKI}")
+    if f[rc].isna().any() or f[dc].isna().any():
+        raise Otkaz(f"ставка: в {p.name} есть пустые значения")
+    s = pd.Series(f[rc].astype(float).values / 100.0, index=pd.to_datetime(f[dc])).sort_index()
+    pozdnie = int((s.index > LAST).sum())
+    if pozdnie and pozdnie_otkaz:
+        raise Otkaz(f"--stavka {p.name}: есть даты после {LAST.date()} (уберите строки позже границы) — расчёт отказан")
+    s = s[s.index <= LAST]
+    if s.empty:
+        raise Otkaz(f"ставка: в {p.name} нет строк до {LAST.date()}")
+    ryad = s.reindex(pd.date_range(s.index[0], LAST)).ffill()
+    if dni is not None:
+        proverit_pokrytie(ryad, dni, p.name)
+    return ryad, pozdnie
+
+
+def stavka_iz_faila(path):
+    """L6 --stavka: файл заменяет ряд на всём периоде с START; позже границы или не с начала периода — отказ."""
+    return chitat_stavku(path, pd.DatetimeIndex([START]), pozdnie_otkaz=True)[0]
+
+
+def stavka_vstuplenie(path=F_STAVKA):
+    """Календарь проекта по датам вступления в силу: шаги позже LAST отбрасываются явно, с сообщением в stderr
+    (отступление от «вход с поздней датой — отказ»: ступенчатый календарь, шаг после LAST на расчёт не влияет).
+    Начало ряда не проверяется: он нужен только как хвост после ряда печати."""
+    ryad, pozdnie = chitat_stavku(path)
+    if pozdnie:
+        print(f"ставка {Path(path).name}: {pozdnie} шагов позже {LAST.date()} не используются", file=sys.stderr)
+    return ryad
+
+
+def stavka_hranimaya():
+    """rf_daily·365 из msp_positions.parquet (S5_A_inst) — ряд, по которому считалась печать."""
+    m = chitat(F_MSP_POS, columns=["date", "rf_daily", "variant"])
+    m = m if "date" in m.columns else m.rename_axis("date").reset_index()
+    return (m[m["variant"] == "S5_A_inst"].set_index("date")["rf_daily"] * 365.0).sort_index()
+
+
+def _sklejka(pechat, hvost):
+    """До последней даты ряда печати — он; позже — календарь по датам вступления."""
+    return pd.concat([pechat, hvost[hvost.index > pechat.index.max()]])
+
+
+def stavka_umolchanie():
+    """П1 — как в печати; даты после последней сохранённой (после 30.12.2025) — по датам вступления."""
+    return _sklejka(stavka_hranimaya(), stavka_vstuplenie())
+
+
+def stavka_diagnostika():
+    """Диагностика: до 2025 — как в печати; с 01.01.2025 — по датам вступления в силу."""
+    s, v = stavka_hranimaya(), stavka_vstuplenie()
+    return pd.concat([s[s.index < "2025-01-01"], v[v.index >= "2025-01-01"]])
+
+
+def stavka_rascheta(fajl, dni):
+    """L7: (ряд ставки, строк файла позже границы) для дат расчёта `dni` (DatetimeIndex). Файл заменяет ряд на всём
+    периоде; без файла — ряд печати плюс хвост календаря. Не покрывает период — отказ."""
+    if fajl is not None:
+        return chitat_stavku(fajl, dni)
+    hv, pozdnie = chitat_stavku(F_STAVKA)
+    ryad = _sklejka(stavka_hranimaya(), hv)
+    proverit_pokrytie(ryad, dni, "ряд по умолчанию")
+    return ryad, pozdnie
+
+
+def hashi_stavki(fajl):
+    """SHA-256 входов ставки для раздела оценки манифеста L7."""
+    if fajl is not None:
+        return {"stavka_fajl_sha256": sha256(fajl)}
+    return {"stavka_p1_sha256": sha256(F_MSP_POS), "stavka_hvost_sha256": sha256(F_STAVKA)}

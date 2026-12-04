@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
 
+import a_obshchee as G  # noqa: E402
 import l3_proverka as pr  # noqa: E402
 import l7_ocenka as O  # noqa: E402
 import l7_raschet as R  # noqa: E402
@@ -31,7 +32,7 @@ ETALON = ROOT / "docs" / "plany" / "diap" / "vyhod" / "l4" / "pozicii_S5S6_daily
 KOD_POZICIJ = ["scripts/diap/l7_raschet.py", "scripts/diap/l7_varianty.py", "scripts/diap/l3_dvizhok.py",
                "scripts/diap/l3_proverka.py"]
 KOD_OCENKI = ["scripts/diap/l7_otbory.py", "scripts/diap/l7_ocenka.py", "scripts/diap/l7_stavka.py",
-              "scripts/diap/l2_yadro.py", "scripts/diap/l2_vesa.py"]
+              "scripts/diap/a_obshchee.py", "scripts/diap/l2_yadro.py", "scripts/diap/l2_vesa.py"]
 FAJLY_POZICIJ = {"pozicii_sha256": "pozicii_A_varianty.parquet", "parametry_sha256": "parametry_A_varianty.csv"}
 
 
@@ -74,7 +75,7 @@ def proverit_manifest(vyhod):
 
 def sverit_s_etalonom(pos):
     """V0 против позиций A из L4: строк только с одной стороны и max |Δ|."""
-    e = R.proverit_daty(pd.read_parquet(ETALON), "эталон L4")
+    e = G.proverit_daty(pd.read_parquet(ETALON), "эталон L4")
     e = e[(e["approach"] == "A") & (e["test_year"] >= 2022)]
     k = ["strategy", "ticker", "test_year", "date"]
     m = pos[pos["variant"] == "V0"].merge(e, on=k, how="outer", suffixes=("_n", "_e"), indicator=True)
@@ -149,7 +150,7 @@ def poluchit_pozicii(a, t0):
 
 def vypolnit(a, t0):
     pos, parametry = poluchit_pozicii(a, t0)
-    R.proverit_daty(pos, "позиции")
+    G.proverit_daty(pos, "позиции")
     print(f"позиции: {len(pos)} строк; время {time.time() - t0:.0f} с")
     rf, pozdnie = S.stavka(a.stavka, pd.DatetimeIndex(sorted(pos["date"].unique())))
     if pozdnie:

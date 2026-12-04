@@ -10,23 +10,18 @@
 """
 import json
 import sys
-import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import l2_vesa as V  # noqa: E402
+import l2_vesa as V  # noqa: E402,F401  (тесты патчат O.V.wide_net; сам портфель — в a_obshchee)
 import l2_yadro as Y  # noqa: E402
+from a_obshchee import SHEMA_PECHATI, portfel_vesa  # noqa: E402  (схема печати и портфель — одни на L6 и L7)
 
-# numpy на macOS (Accelerate) даёт ложные «divide by zero / overflow / invalid value encountered in matmul» на
-# матричных произведениях весов в vesa_po_godam; заглушены только они (как в l2_metriki), прочее видно.
-warnings.filterwarnings("ignore", message=r".*encountered in matmul", category=RuntimeWarning)
 P1_KONEC = pd.Timestamp("2025-12-31")
 PERIODY = {"P1": ("2022-01-03..2025-12-30", P1_KONEC), "P2": ("2022-01-03..2026-02-03", Y.LAST)}
-# Схема весов печати (l2_metriki.SCHEME для подхода A): S5 — W2_InvVol, S6 — равные (stage5b)
-SHEMA_PECHATI = {"S5": "W2_InvVol", "S6": "W1_EW"}
 SVOD_KOLONKI = ["variant", "strategiya", "period", "diapazon", "sharpe_ew", "sharpe_pechat", "shema_pechati",
                 "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god", "prosadka_pct",
                 "dolya_pribylnyh_dnej_pct", "sdelok_vhodov", "sdelok_otrezkov", "bumag_bez_pozicij",
@@ -41,31 +36,13 @@ def chislo_otrezkov(pos):
     return int(np.sum((s != 0) & (s != prev)))
 
 
-def vesa_po_godam(d, rf, shema, goda):
-    """Как l2_vesa.portfolio_weighted, но список годов задаётся: веса года — по данным до 1 января года."""
-    net, ap = V.wide_net(d, Y.COMM)
-    chunks = []
-    for y in goda:
-        m = (net.index >= pd.Timestamp(f"{y}-01-01")) & (net.index < pd.Timestamp(f"{y + 1}-01-01"))
-        if not m.any():
-            continue
-        train = net[net.index < pd.Timestamp(f"{y}-01-01")]
-        n = net.shape[1]
-        w = np.ones(n) / n if len(train) < 30 else V.weights(train)[shema]
-        chunks.append(pd.DataFrame({"portfolio_return": net[m].values @ w,
-                                    "portfolio_exposure": ap[m].values @ w}, index=net.index[m]))
-    port = pd.concat(chunks).sort_index()
-    port["turnover"] = 0.0
-    return Y.finish(port, rf)
-
-
 def ocenit(pos, rf, strat, konec):
     """Показатели одного варианта×стратегии за период до `konec` (pos: date, ticker, position, daily_gross_return)."""
     d = pos[pos["date"] <= konec].sort_values(["ticker", "date"]).reset_index(drop=True)
     ew = Y.portfolio_ew(d, rf)
     me = Y.metrics(ew)
     goda = [y for y in Y.OOS_YEARS + [2026] if (d["date"].dt.year == y).any()]
-    sh = Y.metrics(vesa_po_godam(d, rf, SHEMA_PECHATI[strat], goda))["sharpe"]
+    sh = Y.metrics(portfel_vesa(d, rf, SHEMA_PECHATI[strat], goda))["sharpe"]
     t = Y.stats_table(d)
     t["otrezkov"] = [chislo_otrezkov(d.loc[d["ticker"] == tk, "position"]) for tk in t["ticker"]]
     bez = sorted(t.loc[t["exposure"] == 0, "ticker"])
