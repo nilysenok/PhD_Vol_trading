@@ -303,3 +303,30 @@ EVIDENCE: `343 passed in 232 s` (04.12 21:48); M — только эти чет�
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st9_otchet --otkryt --stupeni T12_13_a,T12_a,T6_13_a,T6_14u75,T6_14u50,T10_a,T6_5a --formy T2c30,T2c35,T2c40 --krug 2 --da "<строка решения дирижёра>"`; `st9_otchet --svodka`; `st9_otchet --svodka --check`; `wc -l docs/plany/xgb/tik/POPYTKI.csv`
 EXPECT: попыток добавлено 21 (было 105); сводка записана; сверка совпала; 127 строк с шапкой
 EVIDENCE: `127` строк (126 попыток), «сверка: 8 файлов совпали» (04.12 21:53); T12_13_a: T2c30 B = 4,21 %, T2c35 B = 3,85 %, T2c40 B = 4,25 %; картина А — T12_13_a · T2c35, B = 3,85 %; T13_0 в выбор не вошла. ЗАКРЫТ
+
+## Лист Т-ступени-10 (круг 3, Т15: опора на компонентах дня t)
+
+### G60. Компоненты дня t совпадают с запаздывающими признаками снимка; j0 — в [0, 1]
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st10_real.py -q`
+EXPECT: passed: rv_d(t+1) = d0(t), rv_w(t+1) = w0(t), rv_m(t+1) = m0(t) с допуском 1e-12 по всем бумагам; j0 в [0, 1], j0 = 0 при rv ≤ 0; будущее со 2-го дня года Y не меняет модель и прогноз 1-го дня
+EVIDENCE: `3 passed` (04.12 22:35); максимум расхождения 0,0. ЗАКРЫТ
+
+### G61. Ячейки T15* = независимый пересчёт; мутанты пойманы
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st10_cell.py tests/test_gl3v_xgbtik_st10_mutanty.py tests/test_gl3v_xgbtik_st10_otchet.py -q`
+EXPECT: все passed (16 + 19 + 5); мутанты: w0 / m0 с t+1, окно 6 / без дня t, смесь бумаг, обрезка окна, j0 из t+1, опора с валидационным / прогнозным годом, 23 входа, чужой источник, справки выпали
+EVIDENCE: `40 passed` (04.12 22:36). ЗАКРЫТ
+
+### G62. Все `tests/test_gl3v_xgbtik_*.py` зелёные; ключи кэша идущих прогонов не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q`; `git status --short models_v2 tests`
+EXPECT: все passed; M — только `otchet_odnost.py` и `otchet_svodka_md.py`, остальное `??`
+EVIDENCE: `386 passed in 369 s` (04.12 22:37); M — только эти два файла. ЗАКРЫТ
+
+### G63. T15_0 и T15j_0 посчитаны (459 из 459), dev М17 против T13_0
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st10_ocenka --stupen T15_0,T15j_0,T13_0`
+EXPECT: T13_0 exp = 0,3633 / 0,4239 / 0,5625, Т2а = 0,3305 / 0,3842 / 0,5030 (как в листе 7)
+EVIDENCE: T13_0 — совпало; T15_0 exp 0,3097 / 0,4117 / 0,5613, Т2а 0,2842 / 0,3733 / 0,5019; T15j_0 exp 0,3089 / 0,4120 / 0,5616, Т2а 0,2841 / 0,3739 / 0,5020 (04.12 22:28). ЗАКРЫТ
+
+### G64. Цепочки T15_5 → T12_15 и T15j_5 → T12_15j досчитаны (идут)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st10.txt data/regen/gl3v/XGBTIK/PROGRESS_st10j.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st10.log data/regen/gl3v/XGBTIK/logs/st10j.log`
+EXPECT: по 459 из 459 у T15_5, T12_15, T15j_5, T12_15j; ошибок 0
+EVIDENCE: pending (запуск 22:27, pid в `logs/st10.pid`, `logs/st10j.pid`; к 22:38 — T15_5 64 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
