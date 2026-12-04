@@ -1,0 +1,15 @@
+variant,max_abs_diff_on_A_nonzero_rows,rows_differ,verdict
+"sigma_h5, gamma 0.5, ewm span 5, floor 0.3, cap 3, median over 2022-2025 dates, no final clip (reconstruction)",0.0,0,matches all 108126 rows
+"same, floor 0.2 cap 1.5",0.0,0,matches (floor below 0.416 and cap above 1.257 never bind)
+"same, floor 0.5",0.032548,181,rejected
+"same, cap 1.0",0.227435,14537,rejected
+"same, no smoothing",0.221139,17008,rejected
+"same, ewm span 10",0.102967,17009,rejected
+"same, ewm span 20",0.188045,17009,rejected
+"same, gamma 0.25",0.202845,17022,rejected
+"same, gamma 0.75",0.141454,17022,rejected
+"same, gamma 1.0",0.279919,17020,rejected
+"same, sigma_h1",0.323027,17022,rejected
+"same, sigma_h22",0.233222,17022,rejected
+"same, median of sigma_h5 before 2022 (no look-ahead)",0.066840,17022,rejected
+"apply_B_sizing as written in stage3c (median over all bars 2014-2026, ewm over full series), best of 342 grid points x 3 horizons, without final clip",0.092595,not counted (mean abs 0.012528),rejected

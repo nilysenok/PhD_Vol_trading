@@ -1,0 +1,9 @@
+0db7edddacefab938a6a1a5008b56f6c95526dc144470f3f3da5da36f491ff7f  s5_rerun.py
+052f311eb311998966982b05da00fdefcb433a07a06e2899e8bfcc4b5f18ea9e  s5s6_rerun.py
+4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea  strategies_walkforward_v4.py
+85fe8568053e2b6721c002a7271171f3a98d9cdeaf2680b6b0397e6f81526871  strategies_walkforward.py
+# git-объекты коммита c22a4b367 (moex_volatility/scripts/<имя>.py):
+# strategies_walkforward.py     2048fe6923002005301eea04532124496647c1a7
+# strategies_walkforward_v4.py  359fbee0c63f42ef2d4e75dbe51e81e92147999f
+# s5_rerun.py                   98e5eeb5d0c27c3f21e5c6dd20673348e2e74fcf
+# s5s6_rerun.py                 85d5147045c089c169c5aa18e2d8564d27256747
