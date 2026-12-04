@@ -143,3 +143,23 @@ EVIDENCE: pending (идёт; pid `logs/st3.pid`)
 CHECK: `cat data/regen/gl3v/XGBTIK/logs/st3_queue.log`; `PROGRESS_st3_ochered.txt`
 EXPECT: «КОНЕЦ очереди»; по 459 из 459
 EVIDENCE: pending (ждёт; pid `logs/st3_queue.pid`)
+
+### G24. Т9 (опорный уровень): тождество base_margin, правило замены, экстраполяция, 8+ мутантов
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st4_marzha.py tests/test_gl3v_xgbtik_st4_mutanty.py -q`
+EXPECT: модель с 0 деревьев / нулевыми листами = ровно base_margin; шум-0 ячейка даёт ŷ = ln(x_t); экстраполяция в 10 раз выше максимума — с опорой да, без неё нет; мутанты (t+1, без маржи при прогнозе / в кривой / в s²-вал, чужая бумага, x ≤ 0 и inf без замены, rv_w→rv_d, среднее по всем строкам) пойманы
+EVIDENCE: `25 passed`. ЗАКРЫТ
+
+### G25. Все `tests/test_gl3v_xgbtik_*.py` зелёные, файлы ключа кэша идущих прогонов не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; в статусе только новые `?? st4_*` и `?? test_..._st4_*` (ни одной `M`)
+EVIDENCE: `167 passed in 90 s`; статус — только `??` (st4_cell/ocenka/otchet/run/stages, два теста). ЗАКРЫТ
+
+### G26. Шкала опоры и цели совпадает (стоп-условие карточки)
+CHECK: `matrica_234.parquet` (строки ≤ 2021): среднее ln по rv_d / rv_w / rv_m / y1; json первой ячейки T9n_a (`bm_mean_final`, `y_mean_final`)
+EXPECT: одна шкала (дневная RV, не годовая)
+EVIDENCE: средние ln (≤ 2021): rv_d −8,217; rv_w −8,080; rv_m −7,984; y1 −8,217 (rv_annualized −1,344 — не используется). SBER h5 2017 T9n_a: bm −8,082 / y −8,168. ЗАКРЫТ. Замечание: rv_d на день t = RV дня t−1 (проверено на SBER 09–10.06.2014), собственный `rv` дня t остаётся среди входов.
+
+### G27. Прогон T9n_a → T9d_a → T9m_a → T6_9n_a → T6_9d_a → T6_9m_a (3×1)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st4.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st4.log`
+EXPECT: по 459 из 459; ошибок 0
+EVIDENCE: pending (идёт; pid `logs/st4.pid`, на 17:13 — T9n_a 78+ ячеек, ошибок 0)
