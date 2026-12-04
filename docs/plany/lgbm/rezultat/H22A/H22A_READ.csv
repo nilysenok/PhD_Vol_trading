@@ -1,0 +1,10 @@
+file,sha256
+data/regen/gl3v/T3/T3c11.M22.h22.s42.parquet,910551b4c8f3d5f4
+data/regen/gl3v/T3/T3c11.M22.h22.s43.parquet,cb0ddf3563c09e1c
+data/regen/gl3v/T3/T3c11.M22.h22.s44.parquet,355c35bf951210ab
+data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet,4718216733c75200
+data/regen/gl3v/T3/T3c3.NOES.h22.s42.parquet,02f828b5bd6eba1b
+data/regen/gl3v/T3/T3c3.NOES.h22.s43.parquet,e2f7caa378e9c52b
+data/regen/gl3v/T3/T3c3.NOES.h22.s44.parquet,6eb18d5a72a296b7
+data/regen/gl3v/T3/T3c7.S10av.h22.s0.parquet,037ec363e940f674
+moex_volatility/data/features/features_all.parquet,e8ce91413d0a808d
