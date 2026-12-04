@@ -1,0 +1,38 @@
+{
+ "kod_sha256": {
+  "legacy_c22a4b3/s5_rerun.py": "0db7edddacefab938a6a1a5008b56f6c95526dc144470f3f3da5da36f491ff7f",
+  "legacy_c22a4b3/s5s6_rerun.py": "052f311eb311998966982b05da00fdefcb433a07a06e2899e8bfcc4b5f18ea9e",
+  "legacy_c22a4b3/strategies_walkforward.py": "85fe8568053e2b6721c002a7271171f3a98d9cdeaf2680b6b0397e6f81526871",
+  "legacy_c22a4b3/strategies_walkforward_v4.py": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea",
+  "legacy_c22a4b3/strategies_walkforward_v4_1.py": "05b81295e4002ee42c13cb667217d0f06bb5667480fda1f687069d8cab9c6dd1",
+  "scripts/diap/l3_dvizhok.py": "44a630b1b7d92cc81665fb8dd7cad485929cbcc887ffdac46963351ef340db15",
+  "scripts/diap/l3_proverka.py": "338ba0596af45b9055b3b8511f23de198cf6922f844072eb7b1c95ba1875f177",
+  "scripts/diap/l3_sverka.py": "db065587129f516c8edd9100cac51a2295d606bb2d2a898002b47fc14c2c75ed",
+  "scripts/diap/pereschet.py": "b5182e0d0d94bf020429ce54eeae78cc63349dcb052a5e6fdefd6ae0e5238d95"
+ },
+ "ohlcv_daily_sha256": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400",
+ "pozicii_sha256": "09622b8d95a6280a3ec79a66f1f7db5601a05f02277762b73ce0d296c66cd17b",
+ "prognozy_sha256": "8906a88bd9c1f9e38f0c40af0310fa7bcee54903679a91df62544b222def0e1d",
+ "python": "3.9.6",
+ "stroki_pozicij": 164092,
+ "vremya_tikerov_s": {
+  "AFLT": 83.6,
+  "ALRS": 62.7,
+  "HYDR": 77.3,
+  "IRAO": 72.9,
+  "LKOH": 107.0,
+  "LSRG": 76.8,
+  "MGNT": 79.1,
+  "MOEX": 89.0,
+  "MTLR": 64.4,
+  "MTSS": 81.8,
+  "NVTK": 108.0,
+  "OGKB": 59.6,
+  "PHOR": 97.5,
+  "RTKM": 74.4,
+  "SBER": 79.8,
+  "TATN": 83.2,
+  "VTBR": 64.8
+ },
+ "vremya_vsego_s": 372.3
+}
