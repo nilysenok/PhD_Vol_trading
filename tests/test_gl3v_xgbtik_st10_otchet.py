@@ -29,7 +29,7 @@ def picks(mod) -> tuple:
 
 
 def test_reference_stages_in_list_note_and_out_of_selection():
-    assert set(O0.SPRAVKA) == {"T13_0", "T15_0", "T15j_0"}
+    assert set(O0.SPRAVKA) >= {"T13_0", "T15_0", "T15j_0"}  # круг 4 добавил T16q_0, T16s_0, T16r_0 (тест — test_gl3v_xgbtik_st11_forms)
     assert [O0.note(s) for s in ("T15_0", "T15j_0", "T13_0")] == [NOTE] * 3 and [O0.note(s) for s in ("T15_5", "T12_15", "T15j_5", "T12_15j")] == [""] * 4
     assert picks(O0) == ("T12_15", {1: "T12_15", 5: "T12_15", 22: "T12_15"})
 

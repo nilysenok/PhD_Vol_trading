@@ -337,3 +337,35 @@ EVIDENCE: pending (запуск 22:27, pid в `logs/st10.pid`, `logs/st10j.pid`;
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_t13_dop.py tests/test_gl3v_xgbtik_st9_forms.py -q`; `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q`; `git status --short models_v2/gl3v/xgbtik`
 EXPECT: все passed; для M09 / M12 / M15 тест на мутанте падает (фрагмент мутации найден); st9-тест проходит и на копии без `data/`; вывод git status пуст
 EVIDENCE: `8 passed` (t13_dop); все `tests/test_gl3v_xgbtik_*.py` явным списком — `394 passed in 375 s` (05.12 00:08); мутанты: M15 — на `fallback_final` / `fallback_tune`, M09 — на числе раундов бустера, M12 — оба набора; `test_st9_ocenka_writes_eight_forms` на чистой копии (без `data/`): старый вариант FAILED (0 строк), новый passed; `git status --short models_v2/gl3v/xgbtik` — пусто. ЗАКРЫТ
+
+## Лист Т-ступени-11 (круг 4, Т16: состав опоры; формы Т2с15, Т2с20)
+
+### G66. Проверка сдвига `rv_IMOEX` (Д1) и сверка q0 / sn0 с данными; будущее не влияет (T16q, T16s, T16r)
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st11_real.py -q`
+EXPECT: passed: максимум корреляции `rv_IMOEX` на k = 0 (контроль: `…_lag1` — на k = −1); q0(t) = rv_q(t+1) побитно; sn0 в [0, 1], rsv_pos + rsv_neg = rv; подмена будущего со 2-го дня года Y не меняет модель и прогноз 1-го дня
+EVIDENCE: `5 passed` (05.12 01:13); корреляции по k = −2…+2: 0,626 / 0,684 / 0,797 / 0,675 / 0,620, по приращениям максимум +0,474 на k = 0. ЗАКРЫТ
+
+### G67. Ячейки T16* = независимый пересчёт; мутанты пойманы
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st11_cell.py tests/test_gl3v_xgbtik_st11_mutanty.py -q`
+EXPECT: все passed; мутанты: q0 с t+1 / окно 67 / чужие бумаги, sn0 с t+1 / без защит, рынок с t+1, заглушка по всем строкам, опора с валидационным / прогнозным годом, деревья T16q на 25 входах, медиана в общем выборе, общий выбор по одному году / чужому источнику, n_estimators = 2000
+EVIDENCE: `44 passed` (05.12 01:12): 25 + 19. ЗАКРЫТ
+
+### G68. Формы Т2с15, Т2с20; справки T16*_0 в SPRAVKA; единые команды st11_*
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st11_forms.py tests/test_gl3v_xgbtik_st10_otchet.py -q`
+EXPECT: все passed: exp(ŷ + c·s²-обуч), c = 0,15 / 0,20; побитное тождество c = 0,25 → Т2п, 0,50 → Т2а; `--formy T2c15,T2c20` открывает только эти пары, `--svodka` их не теряет; мутанты (c перепутаны, s²-вал, c к s, сводка на восьми формах, `--formy` без новых форм, справки выпали) пойманы
+EVIDENCE: `17 passed` (st11_forms, 05.12 01:21); `test_gl3v_xgbtik_st10_otchet.py` — в итоговом прогоне G69 (проверка состава `SPRAVKA` — `>=`). ЗАКРЫТ
+
+### G69. Все `tests/test_gl3v_xgbtik_*.py` зелёные; ключи кэша идущих прогонов не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests | grep -v '^??'`
+EXPECT: все passed; M — только `otchet_odnost.py` и `tests/test_gl3v_xgbtik_st10_otchet.py`
+EVIDENCE: `460 passed in 425 s` (05.12 01:27, явным списком файлов; до правки фикстуры `ten` — 1 failed: `test_inputs_of_stages`, словари ступеней не возвращались после `st11_otchet.main`; исправлено в тесте st11); M — только `otchet_odnost.py` и `tests/test_gl3v_xgbtik_st10_otchet.py`. ЗАКРЫТ
+
+### G70. T16q_0, T16s_0, T16r_0 посчитаны (459 из 459), dev М17 против T15_0
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st11_ocenka --stupen T16q_0,T16s_0,T16r_0,T15_0`
+EXPECT: T15_0 exp = 0,3097 / 0,4117 / 0,5613, Т2а = 0,2842 / 0,3733 / 0,5019
+EVIDENCE: T15_0 совпала; exp h1 / h5 / h22: T16q_0 0,3153 / 0,4255 / 0,5941; T16s_0 0,3091 / 0,4120 / 0,5604; T16r_0 0,3059 / 0,4062 / 0,5648; Т2а: 0,2861 / 0,3794 / 0,5225; 0,2838 / 0,3734 / 0,5012; 0,2805 / 0,3682 / 0,5021 (05.12 01:02). ЗАКРЫТ
+
+### G71. Цепочки T16x_5 → T12_16x (x = q, s, r) досчитаны (идут)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st11q.txt data/regen/gl3v/XGBTIK/PROGRESS_st11s.txt data/regen/gl3v/XGBTIK/PROGRESS_st11r.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st11q.log data/regen/gl3v/XGBTIK/logs/st11s.log data/regen/gl3v/XGBTIK/logs/st11r.log`
+EXPECT: по 459 из 459 у T16x_5 и T12_16x; ошибок 0
+EVIDENCE: pending (запуск 01:01, pid в `logs/st11q.pid`, `st11s.pid`, `st11r.pid`; к 01:19 — T16x_5 по ≈ 80 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
