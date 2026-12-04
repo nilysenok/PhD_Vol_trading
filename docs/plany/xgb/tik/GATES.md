@@ -220,3 +220,25 @@ EVIDENCE: 720 строк; T6_5a exp 0,3020 / 0,4463 / 0,6590. ЗАКРЫТ
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
 EXPECT: все passed; в статусе только `??`
 EVIDENCE: `210 passed in 71 s` (до st6-тестов 181 + 29); статус — только `??`. ЗАКРЫТ
+
+## Лист Т-ступени-7 (Т13, опора — линейная HAR), 04.12.2026
+
+### G39. Тесты st7: известный ответ + мутанты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st7_cell.py tests/test_gl3v_xgbtik_st7_mutanty.py -q`
+EXPECT: все passed (15 + 21; мутанты: регрессия с валидационным / прогнозным годом, чужая и общая опора, опора не подана при прогнозе / в кривую / в s²-вал / в s²-обуч, уровни вместо логарифмов (признаки и цель), x ≤ 0 и inf, будущий якорь в общем выборе)
+EVIDENCE: `15 passed` + `21 passed`. ЗАКРЫТ
+
+### G40. Все `tests/test_gl3v_xgbtik_*.py` зелёные; прежние файлы ключа кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; в статусе только `??`
+EVIDENCE: `250 passed in 163 s` (19:20); статус — только `??` (новые st7_*.py и два теста). ЗАКРЫТ
+
+### G41. T13_0, T13_a, T6_13_a: 459 из 459, ошибок 0, остатки Т2в 459 из 459
+CHECK: `grep КОНЕЦ data/regen/gl3v/XGBTIK/logs/st7.log`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st7.log`; `python3 -c "from models_v2.gl3v.xgbtik import st6_ostatki as O; print([O.ready(s) for s in ('T13_0','T13_a','T6_13_a')])"`
+EXPECT: КОНЕЦ по обоим пакетам якорей; ошибок 0; (459, 459) ×3
+EVIDENCE: см. ZHURNAL_tik.md, запись «Лист Т-ступени-7» (проверено на последнем шаге). 
+
+### G42. T13_5a и T12_13_a
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st7.txt`; `tail -3 data/regen/gl3v/XGBTIK/logs/st7.log`
+EXPECT: «КОНЕЦ»; по 459 json
+EVIDENCE: pending (идёт; pid `logs/st7.pid`)
