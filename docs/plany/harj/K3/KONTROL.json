@@ -1,0 +1,82 @@
+{
+ "h1.dev": {
+  "S3k1~LS2.h1.1b.dev": {
+   "ok": true,
+   "n": [
+    21454,
+    21454
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "S3u1~LS2.h1.1a.dev": {
+   "ok": true,
+   "n": [
+    21454,
+    21454
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h1.full": {
+  "S3k1~LS2.h1.1b.full": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "S3u1~LS2.h1.1a.full": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h5.dev": {
+  "S3k1~LS2.h5.1b.dev": {
+   "ok": true,
+   "n": [
+    21386,
+    21386
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "S3u1~LS2.h5.1a.dev": {
+   "ok": true,
+   "n": [
+    21386,
+    21386
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ },
+ "h5.full": {
+  "S3k1~LS2.h5.1b.full": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  },
+  "S3u1~LS2.h5.1a.full": {
+   "ok": true,
+   "n": [
+    39492,
+    39492
+   ],
+   "max_rel_f": 0.0,
+   "rv_tp_equal": true
+  }
+ }
+}
