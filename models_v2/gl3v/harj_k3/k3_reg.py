@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from models_v2.gl3v.common import reestr
+from models_v2.gl3v.common import reestr, reestr_pary as P
 
 from . import k3_spec as S
 
@@ -39,7 +39,7 @@ def need_registered() -> None:
     miss = [f"{s.id}.h{h}" for s, h in S.PAIRS if not is_registered(s, h)]
     if miss:
         raise SystemExit(f"не зарегистрированы до счёта: {miss}")
-    reg = [r for r in rows() if r["kind"] == "reg" and r["id"].startswith(S.PFX + ".")]
+    reg = P.rows_of_pairs(rows(), [(s.id, h) for s, h in S.PAIRS], "reg")
     if any(r["code_sha"] != S.code_sha() for r in reg):
         raise SystemExit("sha счётного кода изменился после регистрации — расчёт остановлен")
     if any(f"карточка {S.card_sha()[:16]}" not in r["note"] for r in reg):
@@ -52,7 +52,7 @@ def record(st: S.St, h: int, m17_dev: float) -> None:
 
 def counts() -> dict:
     rs = rows()
-    mine = [r for r in rs if r["id"].startswith(S.PFX + ".")]
+    mine = P.rows_of_pairs(rs, [(s.id, h) for s, h in S.PAIRS])
     return {"all": len(rs), "reg": sum(r["kind"] == "reg" for r in mine), "res": sum(r["kind"] == "res" for r in mine), "n_program": reestr.n_program(registry(), reestr.N_PRIOR_CSV)}
 
 

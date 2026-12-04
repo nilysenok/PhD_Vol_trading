@@ -1,0 +1,407 @@
+{
+ "K3.S1.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K3.S1.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K3.S1.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K3.S1.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K3.S1.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K3.S1.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 0.0,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h1.test2019": {
+  "ok": true,
+  "n": [
+   8602,
+   8602
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h5.test2019": {
+  "ok": true,
+  "n": [
+   8602,
+   8602
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W6.h22.test2019": {
+  "ok": true,
+  "n": [
+   8602,
+   8602
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-W6.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k5-N-W6.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W5.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-W6.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h1.dev": {
+  "ok": true,
+  "n": [
+   21454,
+   21454
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h1.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h5.dev": {
+  "ok": true,
+  "n": [
+   21386,
+   21386
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h5.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h22.dev": {
+  "ok": true,
+  "n": [
+   21097,
+   21097
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ },
+ "K5.k1-N-W5.h22.full": {
+  "ok": true,
+  "n": [
+   39492,
+   39492
+  ],
+  "max_rel_f": 2.220446049250313e-16,
+  "rv_tp_equal": true
+ }
+}
