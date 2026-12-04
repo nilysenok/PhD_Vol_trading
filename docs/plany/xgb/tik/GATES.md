@@ -73,3 +73,13 @@ EVIDENCE: идёт, pid — см. ZHURNAL_tik.md; pending до конца про
 CHECK: `tail -1 data/regen/gl3v/XGBTIK/logs/krug1.log` (строка `КОНЕЦ`) и `ls data/regen/gl3v/XGBTIK/cells/*/*.json | wc -l`
 EXPECT: `КОНЕЦ`, 1404 json, ошибок в логе нет
 EVIDENCE: pending — идёт, pid в ZHURNAL_tik.md
+
+### G15. Тесты выбора и поправок ловят мутанты V1, V2, V3, V7, V9, V11
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_vybor.py -q; git status --short models_v2/gl3v/xgbtik`
+EXPECT: 12 passed; статус каталога кода пуст
+EVIDENCE: 12 passed (04.12); 56 passed во всех `test_gl3v_xgbtik_*.py`; `git status --short models_v2/gl3v/xgbtik` пуст. ЗАКРЫТ
+
+### G16. Генератор отчёта круга: тесты с мутантами, сухой режим на реальных данных, full не открыт
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q; python3 -m models_v2.gl3v.xgbtik.otchet_run --suhoj --stupeni T3a; ls docs/plany/xgb/tik/POPYTKI.csv docs/plany/xgb/tik/krug_1`
+EXPECT: все passed; `--suhoj` — 459 из 459, М17 dev совпал с OCENKA_dev.csv, «ошибок нет»; POPYTKI.csv и krug_1 отсутствуют (ls: нет такого файла)
+EVIDENCE: 90 passed (04.12); suhoj T3a: 9 строк «совпало», «сухая проверка: ошибок нет»; POPYTKI.csv и krug_1 не созданы. ЗАКРЫТ

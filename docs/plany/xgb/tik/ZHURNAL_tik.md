@@ -40,3 +40,7 @@
 
 - Тест `test_pit_v3_leak.py` не выполнен — см. первую строку (не по вине листа).
 - Проба раскладки на 6 ячейках якоря 2021 (T1, h5) вместо одной; ячейки пробы удалены, после чего посчитаны в круге заново.
+
+- 04.12 15:05 · `tests/test_gl3v_xgbtik_vybor.py` (12 тестов, 6 мутантов): закрыты V1, V2, V3, V7, V9, V11 из VERIFY_TIK п. 6; боевой код не менялся; все `test_gl3v_xgbtik_*.py` при OMP_NUM_THREADS=1: 56 passed, 5.9 с.
+- 04.12 · Лист Т-отчёт: генератор отчёта круга `models_v2/gl3v/xgbtik/otchet_{metrika,vybor,popytki,tablicy,md,run}.py` (новые файлы; `cell/windows/consts/grid` — ключ кэша — и `store/run/ocenka` не тронуты). Команды: `python3 -m models_v2.gl3v.xgbtik.otchet_run --otkryt --stupeni T1,T3a --krug N --da "<решение с датой>"` (только по команде владельца), `--check --krug N`, `--suhoj --stupeni T3a`. full и 2019 на реальных данных не открывались; `--suhoj T3a`: 459 из 459, М17 dev совпал с OCENKA_dev.csv. Тесты `tests/test_gl3v_xgbtik_otchet_*.py` + прежние: 90 passed.
+  Решения класса B: разделитель CSV круга «;», числа с запятой; ранг среднего ранга — среди попадающих по всем шести; Т0 — справка, не кандидат; в POPYTKI.csv добавлена графа `reshenie_vladeltsa`; отчёт круга N строится по всем парам POPYTKI с кругом ≤ N; `--check` читает full открытых ступеней, но ничего не пишет и повторным просмотром не считается; dev М17 (как в OCENKA_dev.csv) содержит наблюдения 2019 года.
