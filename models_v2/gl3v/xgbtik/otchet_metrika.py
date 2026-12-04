@@ -49,9 +49,12 @@ def clean(rows: pd.DataFrame, tmax: pd.Timestamp) -> pd.DataFrame:
     return rows[ok].reset_index(drop=True)
 
 
-def read_rows(stage: str, h: int, root, years=YEARS_FULL, tmax=TMAX_FULL) -> pd.DataFrame | None:
-    """Прогнозы ступени и h за якоря `years` (None — окно неполно), очищенные `clean`."""
-    rows = ocenka.read_stage(stage, h, years, tmax, root)
+def read_rows(stage: str, h: int, root, years=YEARS_FULL, tmax=TMAX_FULL, strict: bool = True) -> pd.DataFrame | None:
+    """Прогнозы ступени и h за якоря `years` (None — окно неполно), очищенные `clean`.
+
+    `strict=False` (st6_forms включён): неполные остатки Т2в не делают ступень «не готовой» — строки без s2_v, форма T2v не строится."""
+    kw = {} if strict or not getattr(ocenka.read_stage, "_st6", False) else {"strict": False}
+    rows = ocenka.read_stage(stage, h, years, tmax, root, **kw)
     return None if rows is None else clean(rows, tmax)
 
 
@@ -91,10 +94,11 @@ def evaluate(stages: list, root, log=print, forms_by_stage=None) -> dict:
     res: dict = {}
     for st in stages:
         for h in HORIZONS:
-            rows = read_rows(st, h, root)
+            forms = None if forms_by_stage is None else forms_by_stage[st]
+            rows = read_rows(st, h, root, strict=forms is None or "T2v" in forms)  # остатки Т2в нужны, только если пара (ступень, T2v) открыта
             if rows is None:
-                raise ValueError(f"{st} h{h}: ячейки не готовы")
-            for f, m in pair_metrics(rows, None if forms_by_stage is None else forms_by_stage[st]).items():
+                raise ValueError(f"{st} h{h}: ячейки не готовы (или остатки Т2в, если пара (ступень, T2v) открыта)")
+            for f, m in pair_metrics(rows, forms).items():
                 res.setdefault((st, f), {})[h] = m
             log(f"{st} h{h}: посчитано")
     return res

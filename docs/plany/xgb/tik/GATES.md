@@ -183,3 +183,40 @@ EVIDENCE: pending (ждёт; pid `logs/st5_queue.pid`)
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
 EXPECT: все passed; в статусе только `??`
 EVIDENCE: `181 passed in 79 s`; статус — только `??` (st5_* и два теста). ЗАКРЫТ
+
+## Лист Т-ступени-6 (Т12, форма Т2в, Т11), 04.12.2026
+
+### G32. Общий выбор Т12: якоря 2017…Y, равные веса годов; s²_в: своя бумага, якоря ≤ Y, ddof = 1; отбор Т11 по моделям Y−1, k; мутанты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st6_pick.py tests/test_gl3v_xgbtik_st6_stages.py -q`
+EXPECT: известные ответы (независимый перебор) и мутанты пойманы: кривая якоря Y+1, вес по числу строк, кривые Т11 из T5a, s²_в по всем бумагам / с якорем Y+1 / ddof = 0, отбор по моделям якоря Y, k подменён
+EVIDENCE: `19 passed`. ЗАКРЫТ
+
+### G33. Ячейка Т12/Т11, остатки валидации, пересчёт остатков, форма Т2в
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st6_cell.py -q`
+EXPECT: независимый пересчёт xgboost совпал; мутанты пойманы (остатки по итоговой модели, модель без валидационного года с ним, пересчёт по итоговому обучению, нет проверки якоря 2017); Т2в = exp(ŷ + s²_в/2) по известному ответу; неполные остатки — ступень «не готова»
+EVIDENCE: `10 passed`. ЗАКРЫТ
+
+### G34. T12_a: 459 из 459; якорь 2017 побитно = T6_5a
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st6.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st6.log`; сверка точки, n, ŷ, s²_вал T12_a и T6_5a на якоре 2017 (17 × 3)
+EXPECT: 459 ячеек; ошибок 0; расхождений 0 из 51
+EVIDENCE: 459 json; ошибок 0; расхождений 0 из 51 (18:15). ЗАКРЫТ
+
+### G35. Остатки Т2в: T6_5a, T10_a, T12_a, T6a, T3a, T6_4a_3 — 459 из 459, s² пересчёта = s2_val ячейки
+CHECK: `python3 -c "from models_v2.gl3v.xgbtik import st6_ostatki as O; print([O.ready(s) for s in ('T6_5a','T10_a','T12_a','T6a','T3a','T6_4a_3')])"`
+EXPECT: (459, 459) у всех шести
+EVIDENCE: (459, 459) ×6, ошибок сверки 0 (18:19). ЗАКРЫТ
+
+### G36. Прогон T11_8 и T11_12 (3×1)
+CHECK: `tail -3 data/regen/gl3v/XGBTIK/logs/st6.log`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st6.log`; `ls data/regen/gl3v/XGBTIK/cells/T11_8 | grep -c json`
+EXPECT: «КОНЕЦ»; по 459 json; ошибок 0
+EVIDENCE: pending (идёт; pid `logs/st6.pid`)
+
+### G37. Единые команды dev с пятью формами; фильтр не обрезает общий csv
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st6_ocenka --stupen T6_5a,T12_a`
+EXPECT: файл `OCENKA_dev_5form_T6_5a+T12_a.csv`, пять форм, T6_5a exp = 0,3020 / 0,4463 / 0,6590
+EVIDENCE: 720 строк; T6_5a exp 0,3020 / 0,4463 / 0,6590. ЗАКРЫТ
+
+### G38. Все `tests/test_gl3v_xgbtik_*.py` зелёные, файлы ключа кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; в статусе только `??`
+EVIDENCE: `210 passed in 71 s` (до st6-тестов 181 + 29); статус — только `??`. ЗАКРЫТ

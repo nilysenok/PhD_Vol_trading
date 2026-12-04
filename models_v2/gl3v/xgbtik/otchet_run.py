@@ -2,6 +2,7 @@
 
   python3 -m models_v2.gl3v.xgbtik.otchet_run --otkryt --stupeni T1,T3a --krug 1 --da "да, 05.12.2026 ..."
   python3 -m models_v2.gl3v.xgbtik.otchet_run --check --krug 1        # пересборка открытых ступеней без записи, сверка с файлами
+  python3 -m models_v2.gl3v.xgbtik.otchet_run --peresobrat --krug 1   # пересборка по парам из POPYTKI.csv, без новых попыток (повторные просмотры)
   python3 -m models_v2.gl3v.xgbtik.otchet_run --suhoj --stupeni T3a   # полнота и формат ячеек; считает только dev (t⁺ ≤ 31.12.2021)
 
 Порядок `--otkryt`: проверка строки решения и готовности всех ячеек (прогнозы не читаются) → запись попыток в POPYTKI.csv → расчёт
@@ -62,6 +63,31 @@ def otkryt(ctx: P.Ctx, stages: list, krug: int, da: str, log=print) -> int:
     return 0
 
 
+def peresobrat(ctx: P.Ctx, krug: int, log=print, da: str = "") -> int:
+    """Пересборка круга по парам, УЖЕ записанным в POPYTKI.csv (круг ≤ N): новых попыток нет; каждая пара — «повторный просмотр» в PROSMOTRY.csv.
+
+    Готовность ячеек проверяется до записи; формы пары — только из POPYTKI.csv (build)."""
+    cnt = P.counts(ctx, krug)
+    if not cnt["stupeni"]:
+        raise Refusal(f"в {ctx.popytki.name} нет попыток круга ≤ {krug}")
+    for s in cnt["stupeni"]:
+        ok, need = P.ready(s, ctx.cells)
+        if ok != need:
+            raise Refusal(f"ступень {s} не готова: ячеек {ok} из {need}; full не открыт, прогнозы не читались")
+    stamp, text = f"{ctx.now():{P.FMT}}", da or "пересборка круга по уже открытым парам (--peresobrat), новых попыток нет"
+    rep = [{"data_vremya": stamp, "krug": krug, "stupen": r["stupen"], "forma": r["forma"], "okna_otkryty": P.OPENED,
+            "reshenie_vladeltsa": text, "primechanie": "повторный просмотр"} for r in cnt["pop"]]
+    P.append_rows(ctx.prosmotry, P.PROSMOTRY_HEAD, rep)
+    log(f"попыток добавлено 0, повторных просмотров {len(rep)}")
+    files = build(ctx, krug, log)
+    out = ctx.krug_dir(krug)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, body in files.items():
+        (out / name).write_text(body, encoding="utf-8")
+    log(f"записано {len(files)} файлов в {out}")
+    return 0
+
+
 def check(ctx: P.Ctx, krug: int, log=print) -> int:
     files, bad = build(ctx, krug, log), []
     for name, text in files.items():
@@ -89,7 +115,7 @@ def suhoj(ctx: P.Ctx, stages: list, log=print) -> int:
             for y in ANCHORS:  # формат — по схеме файла (строки не читаются)
                 for t in (["ALL"] if STAGES[s][1] else data.TICKERS):
                     bad += not COLUMNS <= set(pq.read_schema(store.paths(s, t, h, y, ctx.cells)[0]).names)
-            rows = M.read_rows(s, h, ctx.cells, M.YEARS_DEV, M.TMAX_DEV)
+            rows = M.read_rows(s, h, ctx.cells, M.YEARS_DEV, M.TMAX_DEV, strict=False)
             for f, v in M.dev_only(rows).items():
                 r = ref.get((s, h, f))
                 note = "" if r is None else f"; OCENKA_dev {r:.6f} {'совпало' if abs(r - v) < 1e-9 else 'РАСХОДИТСЯ'}"
@@ -102,7 +128,7 @@ def suhoj(ctx: P.Ctx, stages: list, log=print) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
-    for k in ("otkryt", "check", "suhoj"):
+    for k in ("otkryt", "check", "suhoj", "peresobrat"):
         g.add_argument(f"--{k}", action="store_true")
     ap.add_argument("--stupeni", default="")
     ap.add_argument("--krug", type=int)
@@ -114,6 +140,8 @@ def main(argv=None) -> int:
             return suhoj(ctx, stages)
         if a.krug is None:
             raise Refusal("нужен --krug N")
+        if a.peresobrat:
+            return peresobrat(ctx, a.krug, da=a.da)
         return otkryt(ctx, stages, a.krug, a.da) if a.otkryt else check(ctx, a.krug)
     except (Refusal, ValueError) as e:
         print(f"ОТКАЗ: {e}")
