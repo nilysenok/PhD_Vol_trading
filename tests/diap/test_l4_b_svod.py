@@ -136,3 +136,29 @@ def test_flag_svod_est_v_pereschet(capsys):
     with pytest.raises(SystemExit):
         pereschet.main(["--help"])
     assert "--svod" in capsys.readouterr().out
+
+
+def test_svod_otdelnoj_komandoj_bez_argumentov_spravka_i_kod_2(capsys):
+    assert SV.main([]) == 2
+    assert "--vyhod" in capsys.readouterr().out
+    assert SV.main(["--vyhod", "/net/takogo/kataloga"]) == 2  # нет второго аргумента — тоже справка, не молчание
+
+
+def test_svod_otdelnoj_komandoj_net_fajla_otkaz_kod_2(tmp_path, capsys):
+    vp = tmp_path / "v.parquet"
+    _vpred(0.02).to_parquet(vp)
+    assert SV.main(["--vyhod", str(tmp_path), "--prognozy", str(vp)]) == 2  # в каталоге нет позиций
+    assert "ОТКАЗ" in capsys.readouterr().err
+    assert not (tmp_path / "svod.csv").exists()
+
+
+def test_svod_otdelnoj_komandoj_pishet_svod_csv_10_strok(tmp_path, capsys):
+    _pos_sintetika().to_parquet(tmp_path / "pozicii_S5S6_daily.parquet")
+    vp = tmp_path / "v.parquet"
+    _vpred(lambda x: 0.02 * (1 + 0.4 * np.sin(np.arange(len(x)) / 7.0)), ("AAA", "BBB", "CCC")).to_parquet(vp)
+    assert SV.main(["--vyhod", str(tmp_path), "--prognozy", str(vp)]) == 0
+    t = pd.read_csv(tmp_path / "svod.csv")
+    assert len(t) == 10 and list(t.columns) == SV.KOLONKI
+    assert "sharpe_ew" in capsys.readouterr().out  # таблица напечатана
+    ref = SV.svod(pd.read_parquet(tmp_path / "pozicii_S5S6_daily.parquet"), pd.read_parquet(vp))
+    assert np.allclose(t["sharpe_ew"], ref["sharpe_ew"])  # тот же расчёт, что в pereschet --svod

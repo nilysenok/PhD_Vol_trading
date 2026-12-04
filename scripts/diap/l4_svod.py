@@ -6,6 +6,8 @@ l4_b_pechat (A × f, f из тех же прогнозов; не исходны�
 (S5: A W2, C/D W3, B W1; S6 — W1) и равные веса EW; показатели бумаги — среднее по 17 бумагам.
 Ставка — ряд из msp_positions.parquet (ошибочный, но по нему считана печать; L2_OTCHET п. 4).
 """
+import sys
+
 import numpy as np
 import pandas as pd
 
@@ -68,3 +70,29 @@ def svod(pos, vpred, rf=None):
     k = float(ews[("S5", "A")]["portfolio_return"].corr(ews[("S6", "A")]["portfolio_return"]))
     t.loc[(t["strategy"] == "S5") & (t["podhod"] == "A"), "korrel_S5_S6_A"] = k
     return t.round(3)
+
+
+def main(argv=None):
+    """Отдельная команда: svod.csv из готового выхода pereschet.py (без пересчёта позиций)."""
+    import argparse
+    from pathlib import Path
+    ap = argparse.ArgumentParser(description="Сквозная таблица S5/S6 из выхода pereschet.py: пишет <vyhod>/svod.csv и печатает её.")
+    ap.add_argument("--vyhod", type=Path, help="каталог с pozicii_S5S6_daily.parquet (выход pereschet.py)")
+    ap.add_argument("--prognozy", type=Path, help="файл прогнозов (формат vpred_aligned; нужен для B печати)")
+    a = ap.parse_args(argv)
+    if a.vyhod is None or a.prognozy is None:
+        ap.print_help()
+        return 2
+    f = a.vyhod / "pozicii_S5S6_daily.parquet"
+    for p in (f, a.prognozy):
+        if not p.exists():
+            print(f"ОТКАЗ: нет файла {p}", file=sys.stderr)
+            return 2
+    t = svod(pd.read_parquet(f), pd.read_parquet(a.prognozy))
+    t.to_csv(a.vyhod / "svod.csv", index=False)
+    print(t.to_string(index=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

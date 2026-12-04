@@ -27,6 +27,8 @@ PRINT_CORR = 0.21
 # Схема весов, давшая напечатанное (perstrat_results.csv, best_weight по sharpe_trading; B — W1)
 SCHEME = {"S5": {"A": "W2_InvVol", "B": "W1_EW", "C": "W3_RiskParity", "D": "W3_RiskParity"},
           "S6": {a: "W1_EW" for a in "ABCD"}}
+W3_CAUSE = ("схема весов W3_RiskParity численно неустойчива (ранг ковариации 7–10 из 17): значение зависит от порядка вычислений; "
+            "у проверяющего та же формула даёт C 1,388, при шуме 1e-15 — 0,73…1,22 (C) и 1,00…1,36 (D)")
 CAUSE_SH = {"S5": "печать = лучшая по sharpe_trading схема весов из perstrat_results.csv (A: W2_InvVol, C/D: W3_RiskParity; B: W1_EW); "
                   "msp_results.csv (равные веса) даёт 1,217/1,230/1,182/1,221",
             "S6": "печать = равные веса (msp_results.csv, level per_strategy)"}
@@ -61,6 +63,30 @@ def rank_cause(printed, got, cause):
     return "в пределах округления печати до 0,01" if abs(printed - got) <= 0.0055 else cause
 
 
+def def_rows(st, a, r, pr, sch):
+    """Д7: два определения равных весов рядом (П2 п. 1); какое из двух вошло в печать."""
+    e5, e5b = r["m_ew"]["sharpe"], r["w"]["W1_EW"][1]["sharpe"]
+    taken = {"W1_EW": "печать S6 — stage5b (msp_results и perstrat_results совпадают до округления)"}.get(sch, f"печать — схема {sch}, не равные веса")
+    return [[f"Шарп {st} {a}, равные веса, определение stage5 (среднее по бумагам со строкой на дату)", pr, round(e5, 3), round(e5 - pr, 3),
+             "msp_results.csv; в таблице устойчивости (l2_ustojch_*.csv) взято ЭТО определение; " + taken],
+            [f"Шарп {st} {a}, равные веса, определение stage5b (пропуск = 0, делитель 17)", pr, round(e5b, 3), round(e5b - pr, 3),
+             "perstrat_results.csv, W1_EW; в таблицу устойчивости не взято"]]
+
+
+def pozicii_rows(R, podhody):
+    """П2 п. 3: доля прибыльных дней — среднее по бумагам, у которых были позиции; число бумаг без позиций."""
+    rows = []
+    for st in ("S5", "S6"):
+        for a in podhody:
+            t = R[(st, a)]["tbl"]
+            w = t[t["exposure"] > 0]
+            rows.append([f"win_rate {st} {a}, среднее по бумагам с позициями (без бумаг без позиций)", "", round(w.win_rate.mean(), 2), "",
+                         f"{len(w)} из {len(t)} бумаг; бумаги без позиций: {', '.join(sorted(t[t['exposure'] == 0].ticker)) or 'нет'}"
+                         + ("; печать 57,8 % включает их нулями" if (st, a) == ("S5", "A") else "")])
+            rows.append([f"Бумаг без позиций {st} {a}", "", len(t) - len(w), "", "из 17; входят в среднее показателей нулями"])
+    return rows
+
+
 def svod_rows(R, rf, podhody):
     rows = []
     for st in ("S5", "S6"):
@@ -71,10 +97,10 @@ def svod_rows(R, rf, podhody):
             sser = stored_series_sharpe(st, a, sch)[0]
             pr = PRINT_SH[st][a]
             cause = rank_cause(pr, got, CAUSE_SH[st])
-            if sch == "W3_RiskParity" and abs(pr - got) > 0.0055:
-                cause = (f"W3_RiskParity на вырожденной ковариации (ранг 8 из 17, +1e-10·I) численно неустойчив: 2022–2024 совпадает с сохранённым "
-                         f"рядом до 1e-6, в 2025 расходится до 0,5 %/день; сохранённый ряд даёт Шарп {sser:.3f} = печать")
+            if sch == "W3_RiskParity":
+                cause = W3_CAUSE + f"; сохранённый ряд даёт {sser:.3f}; наш расчёт по формуле {got:.3f} (см. l2_w3_neustojchivost.csv)"
             rows.append([f"Шарп {st} {a} ({sch})", pr, round(got, 3), round(got - pr, 3), cause])
+            rows += def_rows(st, a, r, pr, SCHEME[st][a])
         if "A" in podhody:
             A = R[(st, "A")]
             t = A["tbl"]
@@ -90,6 +116,7 @@ def svod_rows(R, rf, podhody):
                 rows.append([f"{k} {st} A", pv, round(mean[k], 2), round(mean[k] - pv, 2), why[k] if abs(mean[k] - pv) <= 0.06 else "не воспроизведено"])
     if "A" in podhody:
         rows.append(["Корреляция S5–S6 (A)", PRINT_CORR] + corr_row(R))
+    rows += pozicii_rows(R, podhody)
     return pd.DataFrame(rows, columns=["pokazatel", "napechatano", "vosproizvedeno", "rashozhdenie", "prichina"])
 
 

@@ -1,46 +1,50 @@
 # GATES — S5/S6, этап 1, ветка gl3-v-diap, дирижёр, 04.12.2026
 
-Команды — из корня копии `PhD_Vol_trading_gl3v_diap`.
+Команды — из корня копии `PhD_Vol_trading_gl3v_diap`. EVIDENCE — вывод перезапуска дирижёром 04.12.2026 14:2x–14:31 (по `date`).
 
 ## G1 — инвентаризация: код, сетки, параметры, прогнозы по подходам B, C, D
 CHECK: python3 scripts/diap/check_l1.py
 EXPECT: OK (все разделы есть, каждая ссылка файл:строка существует)
-EVIDENCE: pending
+EVIDENCE: `OK (разделов 6, ссылок проверено: 138)`, код 0. Оговорка: таблиц 2.16–2.25 диссертации в репозитории нет — сетки даны по коду, сверка с печатными таблицами не сделана (см. ABANDON G1a).
 
 ## G2 — подход A воспроизведён из сохранённых позиций, расхождения показаны по бумагам и годам
 CHECK: python3 scripts/diap/l2_metriki.py --check
 EXPECT: OK; таблица «напечатано / воспроизведено / расхождение / причина» по S5 и S6 записана
-EVIDENCE: pending
+EVIDENCE: `OK`, код 0; `docs/plany/diap/tables/l2_svod.csv`, `l2_po_bumagam_godam.csv`. S5 A 1,279 (напечатано 1,28), S6 A 2,057 (2,06); остальные показатели A — в пределах округления.
 
 ## G3 — подходы B, C, D воспроизведены на исходных прогнозах
 CHECK: python3 scripts/diap/l2_metriki.py --check --podhody BCD
 EXPECT: OK
-EVIDENCE: pending
+EVIDENCE: `OK`, код 0. S6 B/C/D 2,029 / 2,305 / 2,465 (2,03 / 2,31 / 2,47); S5 B 1,229 (1,23); S5 C и D — схема W3_RiskParity численно неустойчива: по формуле 1,257 и 1,388 при напечатанных 1,39 и 1,39 (`tables/l2_w3_neustojchivost.csv`).
 
 ## G4 — число сделок и устойчивость Шарпа S5 к исключению сделок и бумаг
 CHECK: python3 scripts/diap/l2_ustojchivost.py --check
 EXPECT: OK; таблицы в docs/plany/diap/tables/
-EVIDENCE: pending
+EVIDENCE: `OK`, код 0; `S5 A: база 1.217; без 1 сделки 1.112..1.260 …; без k лучших k=1: 1.112, k=2: 1.032, k=3: 0.946, k=5: 0.805; без бумаги 0.971..1.280`; `l2_sdelki.csv`, `l2_sdelki_svod.csv`, `l2_ustojch_sdelki.csv`, `l2_ustojch_bumagi.csv`.
 
 ## G5 — позиции S5/S6 A–D пересчитаны исходным кодом и совпали с сохранёнными
 CHECK: python3 scripts/diap/pereschet.py --prognozy moex_volatility/results/final/strategies/data/vpred_aligned.parquet --sverka
 EXPECT: OK; доля совпадения позиций по (стратегия, подход, бумага, год) записана
-EVIDENCE: pending
+EVIDENCE: полный прогон дирижёра 13:3x (`--vyhod <scratch>/dirizher --sverka`): `позиции: 164092 строк; время 436 с`, `OK`, код 0, SHA-256 `09622b8d…cd17b` = выход автора; повтор 14:3x на `vyhod/l4` с `--bez-rascheta --sverka --svod`: `OK`, код 0. `tables/l3_sverka.csv`: 646 ключей, минимальная доля совпавших 1,0000.
 
 ## G6 — одна команда пересчёта принимает файл прогнозов; тесты и мутации зелёные
 CHECK: python3 -m pytest tests/diap -q
 EXPECT: passed, 0 failed
-EVIDENCE: pending
+EVIDENCE: `58 passed, 156 warnings in 153.93s` (с интеграционным тестом), код 0. Команда этапа 2: `python3 scripts/diap/pereschet.py --prognozy <файл> --vyhod <каталог> --svod`.
 
 ## G7 — независимая проверка L2 и L3
 CHECK: РУЧНОЙ — вердикты проверяющих в docs/plany/diap/P2_VERDIKT.md и P3_VERDIKT.md
 EXPECT: оба «подтверждено» либо перечень расхождений, возвращённых авторам
-EVIDENCE: pending
+EVIDENCE: П2 — 10 из 12 подтверждены, 2 с замечаниями; П3 — 7 из 9 подтверждены, п. 6 опровергнут частично, п. 7 подтверждён. Замечания возвращены автору листом L5 (`GATES_L5.md`: 9 из 9). Правки L5 независимым проверяющим повторно не проверялись — только перезапуск CHECK дирижёром.
 
 ## G8 — отложенная выборка и чужие файлы не тронуты
 CHECK: git diff --name-only gl3-v...HEAD | grep -v -E '^(docs/plany/diap/|scripts/diap/|tests/diap/)' | wc -l
 EXPECT: 0
-EVIDENCE: pending
+EVIDENCE: `0` (и 0 строк вне владения в `git status --short -uall`). Данные после 03.02.2026 не читались: вход команды отказывает на датах после 03.02.2026 (проверено П3, п. 5).
+
+## ABANDON (только с причиной; гейт не удалять и не переписывать)
+ABANDON: G1a (часть G1) сверка сеток с таблицами 2.16, 2.17, 2.18–2.25 — текста диссертации с этими таблицами в репозитории нет.
+ABANDON: L4-G1 генератор `wf_positions_B.parquet` — в репозитории и его истории не найден; вместо него восстановление по структуре файла (совпадение 99,5 % при допуске 1e-2).
 
 ## Реестр
-закрыто 0 из 8; ABANDON: 0; pending: 8
+закрыто 8 из 8; ABANDON: 2 (части гейтов, см. выше); pending: 0. При ABANDON и вопросах владельцу отчёт — «передача», не «готово» (`polnota.md` п. 12).

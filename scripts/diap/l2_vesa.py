@@ -29,10 +29,15 @@ def risk_parity(cov, n_iter=100):
     return w
 
 
-def weights(train):
-    """stage5b:181-210 без W4: равный, 1/vol, равный вклад в риск (по обучающим чистым доходностям)."""
+def weights(train, reg=1e-10, rng=None, shum=0.0):
+    """stage5b:181-210 без W4: равный, 1/vol, равный вклад в риск (по обучающим чистым доходностям).
+    reg — регуляризация ковариации (в исходнике 1e-10); rng и shum — только для проверки неустойчивости
+    (l2_w3_shum.py): симметричный шум с σ = shum добавляется к ковариации."""
     n = train.shape[1]
-    cov = train.cov().values + np.eye(n) * 1e-10
+    cov = train.cov().values + np.eye(n) * reg
+    if rng is not None and shum > 0:
+        e = rng.normal(0.0, shum, (n, n))
+        cov = cov + (e + e.T) / 2
     return {"W1_EW": np.ones(n) / n, "W2_InvVol": inv_vol(train.std().values),
             "W3_RiskParity": risk_parity(cov)}
 
@@ -46,8 +51,9 @@ def wide_net(d, comm=COMM):
     return net, ap
 
 
-def portfolio_weighted(d, rf, scheme, comm=COMM):
-    """stage5b:277-340: веса по данным до года теста (2022 — <30 строк, равные), применяются в году."""
+def portfolio_weighted(d, rf, scheme, comm=COMM, **wkw):
+    """stage5b:277-340: веса по данным до года теста (2022 — <30 строк, равные), применяются в году.
+    wkw — reg, rng, shum для weights (по умолчанию как в исходнике)."""
     net, ap = wide_net(d, comm)
     chunks = []
     for y in OOS_YEARS:
@@ -56,7 +62,7 @@ def portfolio_weighted(d, rf, scheme, comm=COMM):
             continue
         train = net[net.index < pd.Timestamp(f"{y}-01-01")]
         n = net.shape[1]
-        w = np.ones(n) / n if len(train) < 30 else weights(train)[scheme]
+        w = np.ones(n) / n if len(train) < 30 else weights(train, **wkw)[scheme]
         chunks.append(pd.DataFrame({"portfolio_return": net[m].values @ w,
                                     "portfolio_exposure": ap[m].values @ w}, index=net.index[m]))
     port = pd.concat(chunks).sort_index()
