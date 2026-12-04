@@ -1,0 +1,14 @@
+# GATES V1 — HJ5, критерий В1-Ж348 (Ж-348), 03.12.2026 23:5x MSK
+
+Команды — из корня копии `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lest`, `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2`. Закрыто 8 из 8.
+
+| Гейт | Требование | CHECK | EXPECT | EVIDENCE |
+|---|---|---|---|---|
+| G1 | Раздел карточки добавлен в конец, прежний текст не менялся | `grep -c "Критерий по Ж-348" docs/plany/lestnicy/HJ5/LESTNICA.md`; `git diff --numstat -- docs/plany/lestnicy/HJ5/LESTNICA.md` | 1; только добавленные строки (удалённых 0) | 1; `20  0  docs/plany/lestnicy/HJ5/LESTNICA.md` (закрыт) |
+| G2 | Регистрация full раньше рядов: пара (id, h) со scope full до счёта; код отказывает без регистрации | `grep "LEST.V1.HJ5" docs/otchety/gl3v/REESTR.csv` (времена); `ls -lT data/regen/gl3v/LEST/HJ5 \| grep full.parquet`; `pytest tests/test_gl3v_lest_hj5_v1.py -k "refuses_before_registration or registered_then"` | reg раньше или в ту же секунду, что файл ряда; тест отказа проходит | reg L1 23:51:43, ряд L1 23:51:43; reg P1k0 23:51:43, ряд 23:51:44; reg L2 23:51:44, ряд 23:51:44. Время — с точностью до секунды: порядок задаёт код (`v1.need_reg` до `compute_full`, тест отказа без регистрации — `eng.calls == 0`, ряда нет), а не метки времени (закрыт) |
+| G3 | Прежние выходы В2 не менялись | `git diff --stat -- docs/plany/lestnicy/HJ5/rezultat \| wc -l` | 0 | 0 (закрыт) |
+| G4 | Таблица воспроизводится командой из рядов, только чтение | `python3 -m models_v2.gl3v.lest_hj5.v1 --check`; `python3 -m models_v2.gl3v.lest_hj5.run --check` | `ok` обе | `LEST HJ5 V1: выбор, ряды, регистрация и выходы совпадают с пересборкой: ok`; `LEST HJ5: ряды, выходы и регистрация совпадают с пересборкой: ok` (закрыт) |
+| G5 | Тесты листа | `python3 -m pytest -q -p no:cacheprovider tests/test_gl3v_lest_hj5_*.py` | все проходят | `91 passed` (из них новые V1: правило, мутанты, регистрация, таблица, реальные выходы) (закрыт) |
+| G6 | 2026 (`data/fwd*`, `OTL`) не открывались | `grep -c "data/fwd\|OTL\|test_locked" models_v2/gl3v/lest_hj5/*.py`; тесты `guard_dates`, `test_package_never_opens_forbidden_places`; максимум даты рядов full ≤ 2025-12-31 | 0 совпадений; тесты проходят | 0 совпадений во всех файлах пакета; тесты проходят в G5 (закрыт) |
+| G7 | Контроль воспроизведения: метрика готовых рядов и S1 пересчитана = сохранённому ряду | строки «Контроли» в `REZULTAT_V1.md` | ok, расхождение ≤ 1e-6 / 1e-9 | К1 ok, макс. расхождение 0.00e+00; К2 S1 ok, макс. \|Δf\| 0.00e+00 (закрыт) |
+| G8 | Обход снизу вверх до первой прошедшей; выше выбранной full не считался | `OBHOD.csv`; `pytest tests/test_gl3v_lest_hj5_v1_real.py` | L1, P1k0 не проходят, L2 проходит; L3 и выше — «не считался» (кроме рядов прежнего расчёта P3, P5) | L1 0.769924 нет; P1k0 0.770552 нет; L2 0.643511 да; L3, P1, S1, P3k0 … — не считался (закрыт) |
