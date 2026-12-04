@@ -174,7 +174,10 @@ def run_blend(cfg):
 
 
 def run_derived(cfg, workers):
-    """Собирает вариант cfg.derived из готовых выходов; возвращает секунды (для реестра)."""
+    """Собирает вариант cfg.derived (meta | blend | mean3) из готовых выходов; возвращает секунды (для реестра)."""
+    if cfg.derived == "mean3":                                # круг 7, № 79 (chest_k6)
+        import chest_k6 as K6
+        return K6.run_mean3(cfg)
     return run_meta(cfg, workers) if cfg.derived == "meta" else run_blend(cfg)
 
 

@@ -1,0 +1,39 @@
+{
+ "name": "KOMB-3",
+ "num": 79,
+ "config": "позиция = среднее позиций трёх вариантов: OB-040, OBW-040, OBM-080 (по трети каждого; дробная)",
+ "cfg": {
+  "name": "KOMB-3",
+  "num": "79",
+  "comm": "0.004",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "mean3",
+  "years": "()",
+  "point": "",
+  "trail_off": "False",
+  "slow": "False"
+ },
+ "derived_from": {
+  "OB-040": "4ac63a1d7609fdacbc353e828fcf5df92f255ce6b9044c87718f93d1aa0495cf",
+  "OBW-040": "2c0e1caf0c38a13345638837682d7f89691f40170bbafd963e42a0da3986c018",
+  "OBM-080": "5beeb3556ca16d368cd068cec05d5eecb374f6ce757746c89339267b6aa7b07d"
+ },
+ "cutoff": "2026-02-27",
+ "wall_sec": 0.1,
+ "started": "2026-12-05 01:57:45",
+ "sha256": {
+  "daily_positions.parquet": "8441095fe9e78c9e680af9bb8d45e29f1a17269880bd0a1dcd5baa2d2b448a9c",
+  "params.csv": "5439f4d3534ba5c1dee23f9bd61b4334d3f94bdebe27d6974e84aadc2f4f22d5"
+ }
+}

@@ -32,10 +32,13 @@ COMMON_RU = {"rank": "средний ранг", "ust": "доля прибыль�
              "rank_med": "медианный ранг по бумагам", "rank_p80": "80-й процентиль рангов по бумагам",
              "sector": "средний ранг внутри отраслевой группы (пять групп; свои наборы у каждой группы)",
              "rankw": "средний ранг по Шарпу с экспоненциальными весами дней (полураспад 504 сессии)",
-             "rank_medx": "медианный ранг по бумагам по избыточному Шарпу (ставка — ряд репозитория, даты до 1 января Y)"}
+             "rank_medx": "медианный ранг по бумагам по избыточному Шарпу (ставка — ряд репозитория, даты до 1 января Y)",
+             "rank_mede": "медианный ранг по бумагам по доходности на единицу экспозиции (Σ net после комиссии отбора / Σ |позиции| на обучении)"}
+POINT_RU = {"": "канал 20 баров; ATR 10 × 3", "ugol": "«медленный угол» сетки: канал 25 баров; ATR 20 × 3,5"}
 GROUPS = {"нефть и газ": ("LKOH", "TATN", "NVTK"), "финансы": ("SBER", "VTBR", "MOEX"), "энергетика": ("HYDR", "IRAO", "OGKB"),
           "сырьё": ("ALRS", "MTLR", "PHOR"), "прочие": ("MGNT", "MTSS", "RTKM", "AFLT", "LSRG")}
 HALF_LIFE = 504                                  # полураспад весов дней: 2 года × 252 сессии
+KOMB_PARTS = ("OB-040", "OBW-040", "OBM-080")     # круг 7, № 79: среднее позиций трёх готовых вариантов
 META_RULES = ("R-040", "O3-040", "OB-040", "UZ-040", "VSE-SR")
 META_TEXT = ("правило отбора для года Y выбирается по прошлому: из пяти правил (" + ", ".join(META_RULES) + ") — то, у которого наибольший торговый Шарп "
              "портфеля с равными весами по 17 бумагам после комиссии 0,05 % на честных псевдовневыборочных годах 2019 … Y−1 (отдельно для S3 и S4; параметры "
@@ -61,31 +64,43 @@ class Cfg:
     bar: str = "excl"                            # excl: бар с доходностью на первом закрытии Y исключён из критерия | zaplata: как в do_goda_Y
     criterion: str = "sharpe"                    # sharpe | ust (доля прибыльных календарных лет, затем Шарп) | excess (избыточный Шарп, круг 3)
     main_filter: bool = True
-    ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 | vote100 (общие) | gridmean | gridvote (без отбора, вся грубая сетка)
+    ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 | vote100 (общие) | gridmean | gridvote (без отбора, вся грубая сетка) | g7 | g10 (круг 6: порог голосования)
     sig: str = "full"                            # full | narrow
-    common: str = ""                             # "" | rank | ust | port | rank_ret | rank_rr | rankx | cell | rank_med | rank_p80 | sector | rankw (круг 3) | rank_medx (круг 5)
+    common: str = ""                             # "" | rank | ust | port | rank_ret | rank_rr | rankx | cell | rank_med | rank_p80 | sector | rankw (круг 3) | rank_medx (круг 5) | rank_mede (круг 6)
     lit: bool = False
     vse: bool = False                            # круг 2: без отбора, вся грубая сетка (сигнал × каждая 3-я комбинация риска), исполнение как в LIT
     note: str = ""
     pool: str = "top30"                          # круг 4: top30 — пул общих параметров = 30 лучших наборов каждой бумаги; grid — вся грубая сетка (№ 52)
-    derived: str = ""                            # круг 4: meta | blend — позиции собираются из готовых выходов (chest_k4), своего отбора нет
+    derived: str = ""                            # круг 4: meta | blend — позиции собираются из готовых выходов (chest_k4), своего отбора нет; круг 7: mean3 (chest_k6)
     years: tuple = ()                            # годы отбора; пусто = 2022–2025 (псевдовневыборочные годы META — chest_k4.PSEUDO)
+    point: str = ""                              # круг 7, без отбора (lit): "" — литературная точка (канал 20; ATR 10 × 3) | ugol — «медленный угол» (канал 25; ATR 20 × 3,5)
+    trail_off: bool = False                      # круг 7: трейлинг отключён (trail_atr_mult = 99 в сетке кода): у lit — управление риском точки; у общих параметров — пул только из таких наборов
+    slow: bool = False                           # круг 7, vse (№ 78): «медленная» половина грубой сетки (S3: канал ≥ 20; S4: множитель ATR ≥ 3)
 
     def sel_key(self):
         """Всё, что влияет на отбор наборов бумаги (без способа ансамбля и без способа выбора общих): варианты с равным ключом делят отбор."""
         return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, bool(self.common), self.lit, self.vse,
-                self.pool, self.years)
+                self.pool, self.years, self.point, self.trail_off, self.slow)
 
     def describe(self):
         if self.derived == "meta":
             return META_TEXT
         if self.derived == "blend":
             return "позиция = ½ позиции OB-040 + ½ позиции VSE-SR (стягивание к среднему по сетке)"
+        if self.derived == "mean3":
+            return "позиция = среднее позиций трёх вариантов: " + ", ".join(KOMB_PARTS) + " (по трети каждого; дробная)"
         w = {"code": "как в коде (до конца года Y)", "expand": "с начала данных до 1 января Y", "lastK": f"последние {self.K} лет до Y",
              "fixed": "с начала данных до 1 января 2022, одни параметры на 2022–2025"}[self.window]
         parts = [f"окно: {w}", f"комиссия отбора {self.comm * 100:.2f} %", f"бар на стыке: {'исключён' if self.bar == 'excl' else 'как в заплате'}"]
+        if self.lit and (self.point or self.trail_off):
+            return (f"без отбора: {POINT_RU[self.point]}; управление риском — " + (
+                "первый элемент сетки кода с отключённым трейлингом (trail_atr_mult = 99; начальный стоп — как у первого элемента сетки)" if self.trail_off
+                else "первый элемент сетки кода") + "; исполнение — первый элемент сетки")
         if self.lit:
             return "; ".join(["без отбора: канал 20 баров; ATR 10 × 3; RM и исполнение — первые значения сеток кода"])
+        if self.vse and self.slow:
+            return ("без отбора: «медленная» половина грубой сетки (S3: канал ≥ 20; S4: множитель ATR ≥ 3) × каждая 3-я комбинация управления риском, исполнение — первый "
+                    "элемент сетки (как в LIT); позиция = среднее позиций (дробная)")
         if self.vse:
             return "без отбора: все комбинации грубой сетки (сигналы × каждая 3-я комбинация управления риском), исполнение — первый элемент сетки (как в LIT); " + (
                 "позиция = среднее позиций (дробная)" if self.ensemble == "gridmean" else "голосование большинства")
@@ -94,13 +109,16 @@ class Cfg:
         parts.append("основной фильтр " + ("вкл" if self.main_filter else "выкл"))
         parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10",
                       "vote30": "ансамбль: голосование 30", "vote100": "ансамбль: голосование 100", "single": "без ансамбля: один набор",
-                      "mean30": "ансамбль: среднее 30"}[self.ensemble])
+                      "mean30": "ансамбль: среднее 30", "g7": "ансамбль: позиция открыта, только если за неё не менее 7 из 10 наборов",
+                      "g10": "ансамбль: позиция открыта, только если за неё все 10 наборов"}[self.ensemble])
         if self.sig == "narrow":
             parts.append("узкая сетка сигнала")
         if self.common:
             parts.append("общие параметры на 17 бумаг: " + COMMON_RU[self.common])
         if self.pool == "grid":
             parts.append("пул кандидатов — вся грубая сетка (сигнал × каждая 3-я комбинация управления риском, исполнение — первый элемент сетки)")
+        if self.trail_off:
+            parts.append("пул кандидатов — только наборы с отключённым трейлингом (trail_atr_mult = 99)")
         return "; ".join(parts)
 
 
@@ -168,9 +186,28 @@ def krug5():
             Cfg(name="OBMX-080", num=66, comm=0.0080, common="rank_medx")]
 
 
+def krug6():
+    """8 вариантов карточки (CHEST_KARTOCHKA.md, круги 6 и 7, № 67–74) в порядке номеров. Общие параметры, окно 2014 … Y−1, медианный ранг, комиссия отбора 0,80 %, если
+    не сказано иное; бар на стыке исключён. № 67 — новый способ выбора `rank_mede`; № 68, 69 — порог голосования (ансамбль g7, g10); № 71, 72 — голосование 30, один набор."""
+    return [Cfg(name="OBME-080", num=67, comm=0.0080, common="rank_mede"), Cfg(name="OBM-G7-080", num=68, comm=0.0080, common="rank_med", ensemble="g7"),
+            Cfg(name="OBM-G10-080", num=69, comm=0.0080, common="rank_med", ensemble="g10"),
+            Cfg(name="OBM5-080", num=70, comm=0.0080, window="lastK", K=5, common="rank_med"),
+            Cfg(name="OBM30-080", num=71, comm=0.0080, common="rank_med", ensemble="vote30"),
+            Cfg(name="OBM1-080", num=72, comm=0.0080, common="rank_med", ensemble="single"),
+            Cfg(name="OBM-060", num=73, comm=0.0060, common="rank_med"), Cfg(name="OBM-100", num=74, comm=0.0100, common="rank_med")]
+
+
+def krug7():
+    """6 вариантов карточки (круг 7, № 75–80) в порядке номеров. № 75–77 — фиксированные точки без отбора (lit + point / trail_off); № 78 — среднее по «медленной»
+    половине грубой сетки; № 79 — среднее позиций трёх готовых вариантов (derived mean3, chest_k6); № 80 — как OBM-080, пул только из наборов без трейлинга."""
+    return [Cfg(name="UGOL", num=75, comm=0.0, lit=True, point="ugol"), Cfg(name="UGOL-BT", num=76, comm=0.0, lit=True, point="ugol", trail_off=True),
+            Cfg(name="LIT-BT", num=77, comm=0.0, lit=True, trail_off=True), Cfg(name="VSE-MED", num=78, comm=0.0, vse=True, slow=True, ensemble="gridmean"),
+            Cfg(name="KOMB-3", num=79, derived="mean3"), Cfg(name="OBM-BT-080", num=80, comm=0.0080, common="rank_med", trail_off=True)]
+
+
 def circles():
     """Круги карточки {номер: функция сетки}. Новый круг N — функция `krugN` выше и одна строка здесь; всё остальное (запуск, сводка, итог, проверка) — по этому списку."""
-    return {1: krug1, 2: krug2, 3: krug3, 4: krug4, 5: krug5}
+    return {1: krug1, 2: krug2, 3: krug3, 4: krug4, 5: krug5, 6: krug6, 7: krug7}
 
 
 def circle_nums(n):
@@ -318,6 +355,8 @@ def free_decisions(cfg):
         return len(YEARS) * len(STRATS) + len(L.TICKERS) * len(YEARS)
     if cfg.derived == "blend":                   # половина — OB-040 (общие: 4 выбора), половина — без отбора
         return len(YEARS)
+    if cfg.derived == "mean3":                   # три варианта с общими параметрами: по 4 выбора на каждый
+        return len(KOMB_PARTS) * len(YEARS)
     if cfg.common == "sector":
         return len(GROUPS) * len(YEARS)
     if cfg.common:

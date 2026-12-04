@@ -1,0 +1,43 @@
+{
+ "name": "UGOL",
+ "num": 75,
+ "config": "без отбора: «медленный угол» сетки: канал 25 баров; ATR 20 × 3,5; управление риском — первый элемент сетки кода; исполнение — первый элемент сетки",
+ "cfg": {
+  "name": "UGOL",
+  "num": "75",
+  "comm": "0.0",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "",
+  "lit": "True",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "",
+  "years": "()",
+  "point": "ugol",
+  "trail_off": "False",
+  "slow": "False"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 9.7,
+ "sum_sec": 16.9,
+ "started": "2026-12-05 01:53:42",
+ "sha256": {
+  "daily_positions.parquet": "afec562ab2d42c5ba4f80138a903253532e6ea6f5a21049e50c7f6e8c2bcf3ca",
+  "params.csv": "940895726a94df704866d444f721d802130a75901ae6efffc9f19d7c5877362a"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

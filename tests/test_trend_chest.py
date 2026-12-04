@@ -278,7 +278,7 @@ def test_krug2_matches_card_and_krug1_text_unchanged():
     assert by["OBD-040"].common == "rank_ret" and by["OBK-040"].common == "rank_rr"
     assert by["VSE-SR"].vse and by["VSE-SR"].ensemble == "gridmean" and by["VSE-GOL"].ensemble == "gridvote"
     assert all(c.bar == "excl" for c in cs) and all(c.common for c in cs if not c.vse)
-    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 8 + 10 + 2                            # круг 3 добавил 10 вариантов (№ 39–48), круг 4 — 8 (№ 49–56), круг 5 — 10 (№ 57–66); счёт кругов 1–2 не менялся
+    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 8 + 10 + 8 + 6 + 2                   # круг 3 добавил 10 вариантов (№ 39–48), круг 4 — 8 (№ 49–56), круг 5 — 10 (№ 57–66), Л17: круг 6 — 8 (№ 67–74), круг 7 — 6 (№ 75–80); счёт кругов 1–2 не менялся
     assert [c.num for c in CL.krug1() + cs] == list(range(1, 37))
     # описание варианта круга 1 не изменилось (его читают манифесты и --check)
     assert CL.all_cfgs()["OB-040"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
@@ -831,7 +831,8 @@ def test_krug5_matches_card_and_circles_registry():
     assert [by[n].common for n in by] == ["rank_med", "rank_med", "rank", "rank", "rank_med", "rank_rr", "rank", "", "rank_med", "rank_medx"]
     assert by["OBW-080"].pool == by["OBWM-080"].pool == "grid" and by["OBU10-080"].ensemble == "mean10" and by["OBMF21-080"].window == "fixed"
     assert not by["R-080"].common and by["R-080"].sel_key() != allc["OBM-080"].sel_key()
-    assert [c.num for f in CL.circles().values() for c in f()] == list(range(1, 37)) + list(range(39, 67)) and len(allc) == 66
+    assert [c.num for f in CL.circles().values() for c in f()] == list(range(1, 37)) + list(range(39, 81)) and len(allc) == 80      # Л17: круги 6, 7 дописаны (было 66 → 80 с «-zap»)
+    assert [c.num for n, f in CL.circles().items() if n <= 5 for c in f()] == list(range(1, 37)) + list(range(39, 67))              # круги 1–5 — прежние номера
     assert [CL.free_decisions(by[n]) for n in by] == [4, 4, 4, 4, 4, 4, 4, 68, 1, 4]
     assert "комиссия отбора 1.20 %" in by["OBM-120"].describe() and "медианный ранг по бумагам по избыточному Шарпу" in by["OBMX-080"].describe()
     assert allc["OBM-080"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.80 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
@@ -888,10 +889,10 @@ def test_extra_rank_medx_is_excess_sharpe_like_rankx(mods):
 
 
 def _reestr_all(mera_by_circle, special=None):
-    """Реестр из всех 66 попыток (включая «-zap») с заданной мерой по кругам; special {имя: мера}."""
+    """Реестр из всех 80 попыток (включая «-zap») с заданной мерой по кругам (круги, которых нет в словаре, — 100,0); special {имя: мера}."""
     rows = []
     for name, c in CL.all_cfgs().items():
-        m = (special or {}).get(name, mera_by_circle[CL.circle_of(c.num)])
+        m = (special or {}).get(name, mera_by_circle.get(CL.circle_of(c.num), 100.0))
         row = {col: 1.0 for col in CL.REESTR_COLS}
         row.update(num=c.num, name=name, config=c.describe(), note="", mera_pct=m, planka=CL.planka(m), seconds=10.0)
         rows.append(row)
@@ -926,9 +927,11 @@ def test_trials_frame_and_itog_reuse_follow_registry_not_a_constant(tmp_path, mo
     import json
     import chest_itog as IT
     names = list(CL.all_cfgs())
-    assert CL.n_expected(names) == 66 and len(IT.trials_frame(pd.DataFrame({"name": names}))) == 66
-    assert len(IT.trials_frame(pd.DataFrame({"name": [n for n in names if n not in {c.name for c in CL.krug5()}]}))) == 56            # состояние после круга 4 тоже годно
-    for bad in (names[:-1], [n for n in names if n != "OB-040"], names + ["R-040"]):                  # неполный круг 5, дыра в круге 1, повтор имени
+    assert CL.n_expected(names) == 80 and len(IT.trials_frame(pd.DataFrame({"name": names}))) == 80                                    # Л17: 66 → 80 (круги 6, 7)
+    cut = lambda *ks: [n for n in names if n not in {c.name for k in ks for c in CL.circles()[k]()}]  # noqa: E731
+    assert len(IT.trials_frame(pd.DataFrame({"name": cut(5, 6, 7)}))) == 56 and len(IT.trials_frame(pd.DataFrame({"name": cut(6, 7)}))) == 66    # состояния после кругов 4 и 5 тоже годны
+    assert len(IT.trials_frame(pd.DataFrame({"name": cut(7)}))) == 74                                  # после круга 6
+    for bad in (names[:-1], [n for n in names if n != "OB-040"], names + ["R-040"]):                  # неполный круг 7 (нет «-zap»), дыра в круге 1, повтор имени
         with pytest.raises(SystemExit):
             IT.trials_frame(pd.DataFrame({"name": bad}))
     with pytest.raises(SystemExit):
@@ -951,6 +954,393 @@ def test_trials_frame_and_itog_reuse_follow_registry_not_a_constant(tmp_path, mo
     (out / "X" / CR.OUTS[0]).write_bytes(b"pos")
     (d / "sdvig.csv").unlink()
     assert IT.best_unchanged({"name": "X"}) is None                                  # нет прежнего csv — считать всё
+
+
+# ───────────── Л17: круги 6 и 7 (карточка, порог голосования, доходность на экспозицию, фиксированные точки, среднее по половине сетки, KOMB-3, пул без трейлинга) ─────────────
+def test_krug6_krug7_match_card_selection_groups_and_unchanged_descriptions():
+    k6, k7, allc = CL.krug6(), CL.krug7(), CL.all_cfgs()
+    assert [c.name for c in k6] == ["OBME-080", "OBM-G7-080", "OBM-G10-080", "OBM5-080", "OBM30-080", "OBM1-080", "OBM-060", "OBM-100"] and [c.num for c in k6] == list(range(67, 75))
+    assert [c.name for c in k7] == ["UGOL", "UGOL-BT", "LIT-BT", "VSE-MED", "KOMB-3", "OBM-BT-080"] and [c.num for c in k7] == list(range(75, 81)) and len(allc) == 80
+    assert [c.comm for c in k6] == [0.0080] * 6 + [0.0060, 0.0100] and all(c.bar == "excl" and not c.derived for c in k6)
+    assert [c.common for c in k6] == ["rank_mede"] + ["rank_med"] * 7 and [c.ensemble for c in k6] == ["vote10", "g7", "g10", "vote10", "vote30", "single", "vote10", "vote10"]
+    assert (k6[3].window, k6[3].K) == ("lastK", 5) and all(c.window == "expand" for c in k6 if c.name != "OBM5-080")
+    base = allc["OBM-080"].sel_key()
+    assert {c.name for c in k6 if c.sel_key() == base} == {"OBME-080", "OBM-G7-080", "OBM-G10-080", "OBM30-080", "OBM1-080"}          # общий отбор по бумагам; свой — у № 70, 73, 74
+    keys = [allc[n].sel_key() for n in ("LIT", "UGOL", "UGOL-BT", "LIT-BT", "VSE-SR", "VSE-MED", "OBM-080", "OBM-BT-080", "OBM5-080", "OBM-060", "OBM-100")]
+    assert len(set(keys)) == len(keys)                                                                               # фиксированные точки, половина сетки, пул без трейлинга — разные отборы
+    assert len({k[:-3] for k in keys}) < len(keys)                                                                   # мутация: ключ без point / trail_off / slow слил бы разные варианты
+    assert [(c.lit, c.vse, c.point, c.trail_off, c.slow, c.derived) for c in k7[:5]] == [
+        (True, False, "ugol", False, False, ""), (True, False, "ugol", True, False, ""), (True, False, "", True, False, ""), (False, True, "", False, True, ""), (False, False, "", False, False, "mean3")]
+    assert [CL.free_decisions(c) for c in k7] == [0, 0, 0, 0, 12, 4] and CL.free_decisions(allc["OBM1-080"]) == 4 and len(set(CL.KOMB_PARTS)) == 3 and set(CL.KOMB_PARTS) <= set(allc)
+    assert [CL.circle_of(x) for x in (66, 67, 74, 75, 80)] == [5, 6, 6, 7, 7] and CL.circle_nums(6) == (67, 74) and CL.circle_nums(7) == (75, 80)
+    assert allc["LIT"].describe() == "без отбора: канал 20 баров; ATR 10 × 3; RM и исполнение — первые значения сеток кода"        # описания прежних вариантов не изменились
+    assert allc["VSE-SR"].describe().startswith("без отбора: все комбинации") and allc["OBM-080"].describe().endswith("общие параметры на 17 бумаг: медианный ранг по бумагам")
+    assert "не менее 7 из 10" in allc["OBM-G7-080"].describe() and "все 10 наборов" in allc["OBM-G10-080"].describe()
+    assert "канал 25 баров; ATR 20 × 3,5" in allc["UGOL"].describe() and "отключённым трейлингом" in allc["UGOL-BT"].describe() and "канал 20 баров" in allc["LIT-BT"].describe()
+    assert "только наборы с отключённым трейлингом" in allc["OBM-BT-080"].describe() and "доходности на единицу экспозиции" in allc["OBME-080"].describe()
+    assert allc["KOMB-3"].describe().endswith("OB-040, OBW-040, OBM-080 (по трети каждого; дробная)")
+
+
+def test_gate_vote_known_answers_simple_majority_mutation_and_positions(mods):
+    s = np.zeros((10, 6))
+    s[:6, 0] = 1.0                                                                    # 6 за при 4 в нуле: простое большинство есть, порога 7 нет
+    s[:7, 1] = 1.0                                                                    # ровно 7 за — открыта
+    s[:8, 2] = -1.0                                                                   # 8 в короткую — −1
+    s[:, 3] = 1.0                                                                     # все 10
+    s[:9, 4] = 1.0                                                                    # 9 из 10: порог 7 есть, порога 10 нет
+    s[:5, 5], s[5:, 5] = 1.0, -1.0                                                    # 5 / 5 — ни одной стороны
+    assert list(CS.gate_vote(s, 7)) == [0.0, 1.0, -1.0, 1.0, 1.0, 0.0] and list(CS.gate_vote(s, 10)) == [0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    assert list(CS.combine(s, "g7")) == list(CS.gate_vote(s, 7)) and list(CS.combine(s, "g10")) == list(CS.gate_vote(s, 10))
+    assert CS.combine(s, "vote10")[0] == 1.0 != CS.combine(s, "g7")[0]                # прежнее голосование (6 из 10 — больше половины) открыло бы позицию
+    assert CS.gate_vote(s, 6)[0] == 1.0 != CS.gate_vote(s, 7)[0]                      # мутация: порог 7 считает простое большинство (6 из 10) — тест выше на такой код упал бы
+    with pytest.raises(ValueError):
+        CS.gate_vote(s, 5)                                                           # k не больше половины: обе стороны могли бы пройти порог
+    with pytest.raises(ValueError):
+        CS.gate_vote(s[:6], 7)                                                        # наборов меньше порога
+    assert CS.GATE == {"g7": 7, "g10": 10} and CL.all_cfgs()["OBM-G7-080"].ensemble in CS.GATE
+    c = ctx_of(mods, synth())                                                         # на настоящих позициях: 7 наборов a + 3 набора b
+    ep = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0]
+    a = ({"dc_window": 10}, mods[1].TREND_RM_GRID_V4[0], ep, 0.0)
+    b = ({"dc_window": 25}, mods[1].TREND_RM_GRID_V4[5], ep, 0.0)
+    end = mods[0]._year_bounds(c.dates, 2024)[0]
+    out = CS.positions(c, "S3", [a] * 7 + [b] * 3, ["g7", "g10", "vote10"], end)
+    pa, pb = (CS.positions(c, "S3", [x], ["single"], end)["single"] for x in (a, b))
+    assert np.array_equal(out["g7"], pa) and np.array_equal(out["g10"], np.where(pa == pb, pa, 0.0)) and not np.array_equal(pa, pb) and not np.array_equal(out["g10"], pa)
+
+
+def test_ret_per_exposure_known_answers_and_mutations_and_selection_by_it():
+    pos, lr = np.array([1.0, 1.0, 0.0, -1.0]), np.array([0.01, 0.02, 0.5, -0.03])
+    assert CS.ret_per_exposure(pos * lr, pos) == pytest.approx(0.06 / 3)
+    net = pos * lr - np.abs(np.diff(pos, prepend=0.0)) * 0.01                         # [0, 0.02, −0.01, 0.02]: Σ = 0,03; Σ|позиции| = 3
+    assert CS.ret_per_exposure(net, pos) == pytest.approx(0.01) and CS.ret_per_exposure(net, -pos) == pytest.approx(0.01)
+    assert CS.ret_per_exposure(net, pos / 2) == pytest.approx(0.02)                   # та же доходность при вдвое меньшей экспозиции — вдвое лучше
+    assert CS.ret_per_exposure(np.zeros(4), np.zeros(4)) == 0.0 and CS.ret_per_exposure(np.array([]), np.array([])) == 0.0      # пустая лента, нулевая экспозиция
+    assert CS.ret_per_exposure(net, pos) != pytest.approx(net.sum() / len(net)) and CS.ret_per_exposure(-net, pos) == pytest.approx(-0.01)   # мутации: деление на число баров; знак
+    R = np.array([[1, 1, 1, 5, 5], [2, 2, 2, 2, 2], [3, 3, 3, 1, 1], [4, 4, 4, 3, 3], [5, 5, 5, 4, 4]], float)         # как в test_rank_medx…
+    tk = list("ABCDE")
+    pools = _pools_n(tk, 5)
+    ev = {t: {("S3", 2022): [(float(R[i, j]), np.array([1.0]), -0.1, float(-R[i, j])) for i in range(5)]} for j, t in enumerate(tk)}
+    pick = lambda common: CR.choose_common(replace(CFG, common=common), pools, ev, tk)[("S3", 2022)]   # noqa: E731
+    assert pick("rank_mede")[0][0] == {"dc_window": 10} and pick("rank_mede")[0][3] == pytest.approx(1.0) and pick("rank_mede")[:3] == pick("rank_medx")[:3]
+    assert pick("rankx")[0][0] == {"dc_window": 11} and pick("rank_med")[0][0] != pick("rank_mede")[0][0]       # мутации: среднее вместо медианы; Шарп (элемент 0) вместо доходности на экспозицию
+
+
+def test_extra_rank_mede_is_return_per_exposure_in_training_mask(mods):
+    c = ctx_of(mods, synth())
+    ep, rm = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0], mods[1].TREND_RM_GRID_V4[0]
+    st = [({"dc_window": 20}, rm, ep)]
+    cfg = replace(CFG, comm=0.0080, common="rank_mede")
+    s, te, me = CS.window(c, 2023, cfg)
+    pos = c.exec_("S3", st[0][0], c.bt("S3", st[0][0], rm, te), ep)
+    mask = CS.make_mask(c.n, s, me)
+    want = CS.ret_per_exposure(CS.net_series(c, pos, mask, 0.0080), pos[mask])
+    got = CS.eval_sets(c, "S3", st, cfg, 2023)[0]
+    assert got[3] == pytest.approx(want) and got[3] != pytest.approx(got[0]) and got[3] != 0.0
+    assert got[3] != pytest.approx(CS.ret_per_exposure(CS.net_series(c, pos, mask, 0.0), pos[mask]))       # комиссия отбора 0,80 % входит в доходность
+    assert CS.eval_sets(c, "S3", st, replace(cfg, common="rank_med"), 2023)[0][3:] == ()                   # у прежнего способа 4-го элемента нет
+
+
+def test_fixed_points_values_trail_off_in_code_grid_and_notes_match_code(mods):
+    import chest_notes67 as N67
+    c, g = ctx_of(mods, synth()), mods[1].TREND_RM_GRID_V4
+    ex = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0]
+    assert len(g) == 352 and [i for i, rm in enumerate(g) if rm["trail_atr_mult"] == CS.TRAIL_OFF] == list(range(336, 352)) and CS.TRAIL_OFF == 99.0
+    assert sum(CS.is_off(rm) for rm in CS.coarse_rm_of(mods[1])) == 6 and not CS.is_off(g[0]) and CS.trail_off_rm(mods[1]) is g[336]
+    assert N67.RM_FIRST == g[0] and N67.RM_OFF == g[336] and N67.EX_FIRST == ex                                     # текст CHEST_KRUG7.md = сетки кода
+    by = {x.name: x for x in CL.krug7()}
+    ugol = ({"dc_window": 25}, {"atr_period": 20, "multiplier": 3.5})
+    lit = ({"dc_window": 20}, {"atr_period": 10, "multiplier": 3.0})
+    for name, (sp3, sp4), rm in (("UGOL", ugol, g[0]), ("UGOL-BT", ugol, g[336]), ("LIT-BT", lit, g[336])):
+        assert CS.lit_sets(c, "S3", by[name]) == [(sp3, rm, ex, 0.0)] and CS.lit_sets(c, "S4", by[name]) == [(sp4, rm, ex, 0.0)]
+    assert CS.lit_sets(c, "S3") == CS.lit_sets(c, "S3", CL.all_cfgs()["LIT"]) == [({"dc_window": 20}, g[0], ex, 0.0)]       # LIT не изменился
+    assert all(set(sp) <= set(mods[0].SIGNAL_GRIDS[s]) and all(v in mods[0].SIGNAL_GRIDS[s][k] for k, v in sp.items()) for s, sp in (("S3", ugol[0]), ("S4", ugol[1])))
+    p0 = CS.stage1(c, by["UGOL"], ["vote10"])[1]["vote10"]["S3"][2022]
+    p1 = CS.stage1(c, by["UGOL-BT"], ["vote10"])[1]["vote10"]["S3"][2022]
+    assert not np.array_equal(p0, p1)                                                                                 # отключённый трейлинг меняет позиции
+
+
+def test_fixed_point_never_reads_training_and_mutation_selection_does(mods, monkeypatch):
+    df = synth()
+    bad = _corrupt(df, (df["date"] < "2022-01-01").to_numpy())                                                        # порча всего обучения до 2022
+    c0, c1 = ctx_of(mods, df), ctx_of(mods, bad)
+    for cfg in CL.krug7()[:3]:
+        assert all(CS.lit_sets(c0, sid, cfg) == CS.lit_sets(c1, sid, cfg) for sid in ("S3", "S4"))                    # параметры точки от обучения не зависят
+    assert _top(mods, df, CFG) != _top(mods, bad, CFG)                                                                # мутация: отбор по обучению на тех же данных даёт другие наборы
+
+    def boom(*a, **k):
+        raise AssertionError("фиксированная точка вызвала отбор по обучению")
+    monkeypatch.setattr(CS, "select", boom)
+    for cfg in CL.krug7()[:3]:
+        rec = CS.stage1(c0, cfg, ["vote10"])[0]
+        assert all(rec[(sid, Y)]["top10"] and rec[(sid, Y)]["mask_end"] is None for sid in ("S3", "S4") for Y in CL.YEARS)
+
+
+def test_vse_med_uses_slow_half_only_known_answer_and_mutations(mods):
+    c = ctx_of(mods, synth())
+    sigs = {sid: mods[0].expand_grid(mods[0].SIGNAL_GRIDS[sid]) for sid in ("S3", "S4")}
+    slow = {sid: [sp for sp in v if CS.SLOW_SIG[sid](sp)] for sid, v in sigs.items()}
+    assert [sp["dc_window"] for sp in slow["S3"]] == [20, 25] and sorted({sp["multiplier"] for sp in slow["S4"]}) == [3.0, 3.5]
+    assert len(slow["S3"]) * 2 == len(sigs["S3"]) and len(slow["S4"]) * 2 == len(sigs["S4"]) and len(slow["S3"]) * 118 == 236 and len(slow["S4"]) * 118 == 708
+    ep0, crm = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0], CS.coarse_rm_of(mods[1])
+    mk = lambda sps: np.array([c.exec_("S3", sp, c.bt("S3", sp, rm, c.n), ep0) for sp in sps for rm in crm])   # noqa: E731
+    g = CS.grid_positions(c, "S3", ["gridmean"], slow=True)["gridmean"]
+    assert np.allclose(g, mk(slow["S3"]).mean(axis=0)) and not np.allclose(g, CS.grid_positions(c, "S3", ["gridmean"])["gridmean"])
+    fast = [sp for sp in sigs["S3"] if sp["dc_window"] < 20]
+    assert not np.allclose(g, mk(fast).mean(axis=0))                                                                  # мутация: быстрая половина вместо медленной
+    assert not np.allclose(g, mk([sp for sp in sigs["S3"] if sp["dc_window"] > 20]).mean(axis=0))                      # мутация: «> 20» вместо «≥ 20»
+    ref = CS.stage1(c, CL.all_cfgs()["VSE-MED"], ["gridmean"])[1]["gridmean"]
+    assert all(np.array_equal(ref["S3"][y], g) for y in CL.YEARS)                                                     # без отбора: одна и та же позиция для всех лет
+
+
+def test_trail_off_pool_contains_only_trail_off_sets_and_mutations(mods):
+    c = ctx_of(mods, synth())
+    cfg = CL.all_cfgs()["OBM-BT-080"]
+    rec = CS.select(c, "S3", cfg, *CS.window(c, 2023, cfg), Y=2023)
+    assert len(rec["pool"]) == 30 and all(CS.is_off(rm) for _, rm, _, _ in rec["pool"] + rec["top10"]) and rec["diag"]["n_coarse_rm"] == 6
+    cfg0 = replace(cfg, trail_off=False)
+    rec0 = CS.select(c, "S3", cfg0, *CS.window(c, 2023, cfg0), Y=2023)
+    assert rec0["diag"]["n_coarse_rm"] == 118 and any(not CS.is_off(rm) for _, rm, _, _ in rec0["pool"])             # без ограничения пул содержит наборы с трейлингом
+    assert sum(CS.is_off(rm) for _, rm, _, _ in rec0["pool"]) < len(rec["pool"])                                      # мутация: фильтр готового пула вместо ограничения сетки дал бы меньше 30 наборов
+
+
+def _komb_dir(out, name, v):
+    import json
+    d = out / name
+    d.mkdir(parents=True)
+    dates = pd.to_datetime(["2022-01-03", "2022-01-04", "2023-01-09"])
+    rows = [{"date": t, "strategy": s, "tf": "daily", "ticker": tk, "approach": "A", "test_year": t.year, "position": v * (1 + i), "daily_gross_return": 0.01 * v * (1 + i)}
+            for s in ("S3_Donchian", "S4_Supertrend") for tk in ("A", "B") for i, t in enumerate(dates)]
+    pd.DataFrame(rows).to_parquet(d / CR.OUTS[0], index=False)
+    (d / "manifest.json").write_text(json.dumps({"sha256": {CR.OUTS[0]: CR.sha(d / CR.OUTS[0])}}))
+
+
+def test_komb3_is_mean_of_three_distinct_variants_and_one_variant_thrice_mutation(tmp_path, monkeypatch):
+    import chest_k6 as K6
+    out = tmp_path / "chest"
+    for n, v in zip(CL.KOMB_PARTS, (1.0, 0.0, -0.5)):
+        _komb_dir(out, n, v)
+    monkeypatch.setattr(CL, "OUT", out)
+    monkeypatch.setattr(CL, "read_reestr", lambda path=None: pd.DataFrame({"name": ["KOMB-3"]}))
+    cfg = CL.all_cfgs()["KOMB-3"]
+    K6.run_mean3(cfg)
+    got = pd.read_parquet(out / "KOMB-3" / CR.OUTS[0]).sort_values(["strategy", "ticker", "date"])
+    one = pd.read_parquet(out / CL.KOMB_PARTS[0] / CR.OUTS[0]).sort_values(["strategy", "ticker", "date"])
+    mult = np.array([1.0, 2.0, 3.0] * 4)
+    assert np.allclose(got["position"].to_numpy(), (1.0 + 0.0 - 0.5) / 3 * mult) and np.allclose(got["daily_gross_return"].to_numpy(), 0.01 * (1.0 + 0.0 - 0.5) / 3 * mult)
+    assert not np.allclose(got["position"].to_numpy(), one["position"].to_numpy())                                    # мутация: позиции одного варианта (OB-040) трижды — другой результат
+    assert np.allclose(K6.assemble_mean([one, one, one])["position"].to_numpy(), one["position"].to_numpy()) and not np.allclose(
+        K6.assemble_mean([one, one, one])["position"].to_numpy(), got["position"].to_numpy())
+    import json
+    man = json.loads((out / "KOMB-3" / "manifest.json").read_text())
+    assert list(man["derived_from"]) == list(CL.KOMB_PARTS) and len(set(man["derived_from"].values())) == 3
+    bad = []
+    K6.check(bad)
+    assert bad == []
+    (out / CL.KOMB_PARTS[1] / CR.OUTS[0]).write_bytes((out / CL.KOMB_PARTS[0] / CR.OUTS[0]).read_bytes())          # второй источник подменён первым (тот же sha-файл, манифест прежний)
+    with pytest.raises(SystemExit):
+        K6.parts_frames()                                                                                              # sha источника не совпал с манифестом
+    (out / CL.KOMB_PARTS[1] / "manifest.json").write_text((out / CL.KOMB_PARTS[0] / "manifest.json").read_text())      # манифест подогнан под подмену
+    bad = []
+    K6.check(bad)
+    assert bad and any("различны" in x or "совпадают" in x or "KOMB-3" in x for x in bad)                              # три источника — не один трижды: проверка ловит
+    with pytest.raises(ValueError):
+        K6.assemble_mean([one])
+    with pytest.raises(ValueError):
+        K6.assemble_mean([one, one.iloc[:-1]])                                                                         # наборы строк не совпали
+
+
+def test_krug67_summary_counters_precount_notes_and_older_texts_unchanged():
+    import chest_krug as KR
+    real = {1: 111.5, 2: 111.5, 3: 111.5, 4: 101.5, 5: 107.7}
+    r = _reestr_all({**real, 6: 103.0, 7: 90.0})
+    t6 = KR.krug_md(6, r)
+    assert "Кругов подряд без улучшения лучшей меры — 2**" in t6 and "Правило остановки: продолжение" in t6 and "Следующий круг (7)" in t6 and "круг 6 не улучшил лучшую меру" in t6
+    assert "Число попыток N = 74" in t6 and "Счёт: 24 + 12 + 10 + 8 + 10 + 8 + 2 = 74" in t6 and "Лучшая мера до круга 6: 101.5 %" in t6 and "реестр дописан строками № 67–74" in t6
+    t7 = KR.krug_md(7, r)
+    assert "Кругов подряд без улучшения лучшей меры — 0**" in t7 and "круг 7 улучшил лучшую меру" in t7 and "Число попыток N = 80" in t7 and "Счёт: 24 + 12 + 10 + 8 + 10 + 8 + 6 + 2 = 80" in t7
+    t7s = KR.krug_md(7, _reestr_all({**real, 6: 103.0, 7: 104.0}))
+    assert "Кругов подряд без улучшения лучшей меры — 3**" in t7s and "Правило остановки: остановка — три круга подряд без улучшения лучшей меры (круги 5, 6, 7)" in t7s and "Следующий круг" not in t7s
+    assert "Кругов подряд без улучшения лучшей меры — 0**" in KR.krug_md(6, _reestr_all({**real, 6: 90.0})) and "Правило остановки: остановка — мера ≤ 5 % достигнута" in KR.krug_md(
+        7, _reestr_all({**real, 6: 103.0, 7: 104.0}, {"UGOL": 4.0}))
+    pre = r[r["num"] <= 66]                                                                                            # круги 6, 7 ещё не посчитаны: запись до счёта
+    p7, p6 = KR.krug_md(7, pre), KR.krug_md(6, pre)
+    assert "будет дописан строками № 75–80" in p7 and "ещё не посчитаны" in p7 and "trail_atr_mult = 99.0" in p7 and "dc_window = 25" in p7
+    assert "будет дописан строками № 67–74" in p6 and "ещё не посчитаны" in p6 and "rank_mede" in p6 and not KR.complete(6, pre) and KR.complete(6, r)
+    assert KR.krug_md(5, r) == KR.krug_md(5, pre) and "Число попыток N = 66" in KR.krug_md(5, r)                      # текст круга 5 строки кругов 6 и 7 не меняют
+    mut = r.copy()
+    mut.loc[mut["name"] == "OBM-100", "mera_pct"] = 1.0
+    assert KR.krug_md(6, mut) != t6                                                                                    # мера круга 6 «потерялась» — текст другой
+
+
+def test_expo_table_known_answers_and_mutations():
+    import a_itog_lib as AI
+    import chest_expo as XP
+    idx = pd.bdate_range("2022-01-03", "2023-12-29")
+    kr = pd.Series(0.10, index=idx)
+    x = np.tile([0.01, -0.005, 0.002], len(idx) // 3 + 1)[:len(idx)]
+    e = np.where(np.arange(len(idx)) % 2 == 0, 0.2, 0.6)
+    cd = AI.cal_days(idx)
+    c = pd.DataFrame({"exposure": e, "total_ret": x, "excess_ret": x - 0.10 / 365 * cd, "trading_ret": x}, index=idx)
+    rows = XP.year_rows(c, kr, "v", "S3")
+    assert [q["period"] for q in rows] == ["2022", "2023", XP.WHOLE] and [q["n_sessions"] for q in rows][2] == len(idx)
+    y22 = c.index.year == 2022
+    net = c["total_ret"].to_numpy() - np.maximum(0, 1 - e) * 0.10 / 365 * cd                                           # net = total − процент на свободный капитал
+    assert rows[0]["exposure_pct"] == pytest.approx(e[y22].mean() * 100) and rows[2]["exposure_pct"] == pytest.approx(e.mean() * 100)
+    assert rows[0]["sharpe_trading"] == pytest.approx(net[y22].mean() * np.sqrt(252) / net[y22].std(ddof=1))
+    assert rows[0]["sharpe_excess"] == pytest.approx((x - 0.10 / 365 * cd)[y22].mean() * np.sqrt(252) / x[y22].std(ddof=1)) and rows[0]["sharpe_excess"] != pytest.approx(rows[0]["sharpe_trading"])
+    assert rows[0]["exposure_pct"] != pytest.approx((1 - e[y22]).mean() * 100)                                         # мутация: доля свободного капитала вместо экспозиции
+    t = pd.DataFrame([{"variant": v, "strategy": "S3", "period": XP.WHOLE, "n_sessions": 1, "exposure_pct": ex, "sharpe_trading": st, "sharpe_excess": se}
+                      for v, ex, st, se in (("baza", 50.0, 1.0, 0.6), ("R-040", 70.0, 0.4, -0.1), ("OBM-080", 65.0, 0.5, 0.0))]
+                     + [{"variant": v, "strategy": "S4", "period": XP.WHOLE, "n_sessions": 1, "exposure_pct": 1.0, "sharpe_trading": 1.0, "sharpe_excess": 1.0} for v in ("baza", "R-040", "OBM-080")])
+    g = XP.gap_rows(t, "OBM-080").set_index(["strategy", "variant"])
+    assert g.loc[("S3", "OBM-080"), "gap_trading"] == pytest.approx(0.5) and g.loc[("S3", "OBM-080"), "gap_excess"] == pytest.approx(0.6) and g.loc[("S3", "OBM-080"), "gap_rate"] == pytest.approx(0.1)
+    assert g.loc[("S3", "R-040"), "gap_rate"] == pytest.approx(0.7 - 0.6) and len(XP.gap_rows(t, "R-040")) == 2 and len(g) == 4 and g.loc[("S4", "R-040"), "gap_rate"] == 0.0
+
+
+def _ogov_series(seed=3):
+    """Синтетический ряд портфеля (формат stage5c): 2022-01-03 … 2022-06-30, экспозиция 1 (net = total), ставка 0; в строке 22.02.2022 — большая доходность."""
+    idx = pd.bdate_range("2022-01-03", "2022-06-30")
+    x = np.random.default_rng(seed).normal(0.001, 0.01, len(idx))
+    x[list(idx).index(pd.Timestamp("2022-02-22"))] = 0.26
+    return pd.DataFrame({"exposure": 1.0, "total_ret": x, "excess_ret": x, "trading_ret": x}, index=idx), pd.Series(0.0, index=idx)
+
+
+def test_ogov_window_and_day_known_answers_and_mutations():
+    import chest_ogov as OG
+    c, kr = _ogov_series()
+    idx = c.index
+    keep = OG.keep_outside(idx, *OG.WIN)
+    want = np.array([not ("2022-02-21" <= str(d.date()) <= "2022-04-15") for d in idx])                                  # независимая запись окна, границы входят
+    assert (keep == want).all() and (~keep).sum() == len(pd.bdate_range("2022-02-21", "2022-04-15"))
+    x = c["total_ret"].to_numpy()
+    assert OG.sharpe_kept(c, keep) == pytest.approx(x[want].mean() * np.sqrt(252) / x[want].std(ddof=1))
+    half_open = ~((idx >= OG.WIN[0]) & (idx < OG.WIN[1]))                                                              # мутация: правая граница не входит в окно
+    shifted = ~((idx >= OG.WIN[0] + pd.Timedelta(days=1)) & (idx <= OG.WIN[1]))                                         # мутация: окно начинается днём позже
+    assert (half_open != keep).sum() == 1 and (shifted != keep).sum() == 1
+    assert OG.sharpe_kept(c, half_open) != pytest.approx(OG.sharpe_kept(c, keep)) and OG.sharpe_kept(c, shifted) != pytest.approx(OG.sharpe_kept(c, keep))
+    r = OG.day_row(c, kr, "v", "S3")
+    d = np.asarray(idx == OG.DAY)
+    assert r["day_gross_pct"] == pytest.approx(26.0) and r["day_net_pct"] == pytest.approx(26.0) and r["sum_net_pct"] == pytest.approx(x.sum() * 100)
+    assert r["share_pct"] == pytest.approx(0.26 / x.sum() * 100) and r["n_window_sessions"] == (~keep).sum()
+    assert r["sharpe_no_day"] == pytest.approx(x[~d].mean() * np.sqrt(252) / x[~d].std(ddof=1)) and r["sharpe_no_day"] != pytest.approx(r["sharpe_full"])
+    assert r["sharpe_no_window"] == pytest.approx(OG.sharpe_kept(c, keep)) and r["sharpe_no_window"] != pytest.approx(r["sharpe_no_day"])   # окно ≠ одна строка
+    with pytest.raises(SystemExit):
+        OG.day_row(c.drop(OG.DAY), kr, "v", "S3")                                                                      # нет строки дня — отказ, а не молчаливый ноль
+
+
+def _ogov_pos_px():
+    d = pd.bdate_range("2022-01-03", "2022-01-14")                                                                     # 10 баров
+    r = np.log([1.0, 1.1, 1.0, 1.2, 1.2, 0.9, 1.0, 1.1, 1.2, 1.0])                                                      # доходность бара d → d+1 у A; у B — тот же ряд ×2
+    px = pd.concat([pd.DataFrame({"ticker": t, "date": d, "r": r * m}) for t, m in (("A", 1.0), ("B", 2.0))])
+    p = np.array([0, 1, 1, -1, 0, 1, 1, 0, -1, -1.0])
+    pos = pd.concat([pd.DataFrame({"date": d, "ticker": t, "strategy": "S3", "year": 2022, "position": p, "daily_gross_return": p * r * m}) for t, m in (("A", 1.0), ("B", 2.0))])
+    return pos.reset_index(drop=True), px.reset_index(drop=True), p, r
+
+
+def test_ogov_shift_one_bar_known_answer_and_peek_mutation():
+    import chest_ogov as OG
+    pos, px, p, r = _ogov_pos_px()
+    a0 = OG.shift_bars(pos, px, 0)
+    assert np.allclose(a0["daily_gross_return"], pos.sort_values(["strategy", "ticker", "date"])["daily_gross_return"])  # k = 0 — выход движка (позиция d × доходность d → d+1)
+    a = OG.shift_bars(pos, px, 1)
+    ga = a[a["ticker"] == "A"]
+    assert np.allclose(ga["position"], np.r_[0.0, p[:-1]]) and np.allclose(ga["daily_gross_return"], np.r_[0.0, p[:-1]] * r)     # позиция d−1 × доходность d → d+1
+    gb = a[a["ticker"] == "B"]
+    assert np.allclose(gb["daily_gross_return"], np.r_[0.0, p[:-1]] * r * 2.0)
+    peek = OG.shift_bars(pos, px, -1)                                                                                   # мутация: сдвиг в обратную сторону — заглядывание на бар вперёд
+    gp = peek[peek["ticker"] == "A"]
+    assert np.allclose(gp["position"], np.r_[p[1:], 0.0]) and not np.allclose(gp["daily_gross_return"], ga["daily_gross_return"])
+    assert (a.groupby("ticker")["position"].first() == 0).all()                                                         # первый бар бумаги — 0
+    holes = pos[~((pos["ticker"] == "A") & (pos["date"] == pd.Timestamp("2022-01-06")))]                                # у A нет бара 06.01: сдвиг — по собственным барам бумаги
+    ha = OG.shift_bars(holes, px, 1)
+    assert np.allclose(ha[ha["ticker"] == "A"]["position"], np.r_[0.0, np.delete(p, 3)[:-1]])
+
+
+def test_ogov_always_long_missing_bar_is_zero_not_skip():
+    import a_itog_lib as AI
+    import chest_itog as IT
+    import chest_ogov as OG
+    import a_sprav_lib as AS
+    kr = CL.kr_diss()
+    d = kr.index[kr.index >= "2022-01-03"][:40]
+    rng = np.random.default_rng(5)
+    px = pd.concat([pd.DataFrame({"ticker": t, "date": d, "r": rng.normal(0.0, 0.01, len(d))}) for t in AS.TICKERS]).reset_index(drop=True)
+    rows = px[~((px["ticker"] == "SBER") & (px["date"] == d[10]))]                                                      # у SBER нет бара d[10]
+    pos = rows[["date", "ticker"]].assign(strategy="S3", year=2022, position=0.0, daily_gross_return=0.0).reset_index(drop=True)
+    pos = pd.concat([pos, pos.assign(strategy="S4")]).reset_index(drop=True)
+    ref = OG.always_long(pos, px)
+    assert (ref["position"] == 1.0).all() and len(ref) == len(pos)
+    c = IT.port_series(ref)["S3"][3]
+    day = px[px["date"] == d[10]]
+    assert c["exposure"].iloc[10] == pytest.approx(16 / 17) and c["exposure"].iloc[9] == pytest.approx(1.0)               # нет бара — позиция 0 при весе 1/17
+    assert c["trading_ret"].iloc[10] == pytest.approx(day[day["ticker"] != "SBER"]["r"].sum() / 17)
+    wide = ref[ref["strategy"] == "S3"].pivot(index="date", columns="ticker", values="daily_gross_return")
+    assert wide.reindex(d).iloc[10].isna().sum() == 1 and wide.reindex(d).fillna(0.0).sum(axis=1).iloc[10] / 17 == pytest.approx(c["trading_ret"].iloc[10])
+    skipped = wide.reindex(d).mean(axis=1).iloc[10]                                                                     # мутация: пропуск вместо нуля — вес 1/16
+    assert skipped != pytest.approx(c["trading_ret"].iloc[10])
+    c1 = IT.port_series(ref)["S4"][3]
+    assert np.allclose(c1["trading_ret"], c["trading_ret"]) and AI.cal_days(c.index)[0] == 1.0
+
+
+def test_ogov_short_shares_and_forward_returns():
+    import chest_ogov as OG
+    pos = pd.DataFrame({"strategy": ["S3"] * 4, "position": [-1.0, 0.0, 1.0, -0.5]})
+    assert OG.short_shares(pos)["S3"] == (pytest.approx(50.0), pytest.approx(2 / 3 * 100))
+    daily = pd.DataFrame({"ticker": ["A", "A", "B", "B"], "date": pd.to_datetime(["2022-01-03", "2022-01-04"] * 2), "close": [100.0, 110.0, 10.0, 5.0]})
+    f = OG.forward_returns(daily).set_index(["ticker", "date"])["r"]
+    assert f[("A", pd.Timestamp("2022-01-03"))] == pytest.approx(np.log(1.1)) and f[("B", pd.Timestamp("2022-01-03"))] == pytest.approx(np.log(0.5))
+    assert f[("A", pd.Timestamp("2022-01-04"))] == 0.0                                                                  # последний бар бумаги — 0, не перенос на другую бумагу
+
+
+def test_expo_pct_columns_gap_and_share_words_known_answers():
+    import a_itog_lib as AI
+    import chest_expo as XP
+    import chest_itog_doc as ID
+    idx = pd.bdate_range("2022-01-03", "2022-12-30")
+    kr = pd.Series(0.10, index=idx)
+    x = np.tile([0.01, -0.005, 0.002], len(idx) // 3 + 1)[:len(idx)]
+    e = np.where(np.arange(len(idx)) % 2 == 0, 0.2, 0.6)
+    cd = AI.cal_days(idx)
+    c = pd.DataFrame({"exposure": e, "total_ret": x, "excess_ret": x - 0.10 / 365 * cd, "trading_ret": x}, index=idx)
+    q = XP.year_rows(c, kr, "v", "S3")[-1]
+    assert q["rate_deduction_pct"] == pytest.approx((e * 0.10 / 365 * cd).mean() * 252 * 100)                         # вычет = ставка на занятую долю
+    assert q["rate_deduction_pct"] != pytest.approx(((1 - e) * 0.10 / 365 * cd).mean() * 252 * 100)                    # мутация: на свободную долю
+    net = x - (1 - e) * 0.10 / 365 * cd
+    assert q["trading_ret_pct"] == pytest.approx(net.mean() * 252 * 100)
+    t = pd.DataFrame([{"variant": v, "strategy": s, "period": XP.WHOLE, "trading_ret_pct": tr, "rate_deduction_pct": dd}
+                      for s in ("S3", "S4") for v, tr, dd in (("baza", 16.0, 7.0), ("R-040", 3.0, 6.5), ("OBM-080", 9.0, 9.0))])
+    g = XP.gap_pct_rows(t, "OBM-080").set_index(["strategy", "variant"])
+    o, f = g.loc[("S3", "OBM-080")], g.loc[("S3", "R-040")]
+    assert o["gap_excess_ret"] == pytest.approx(9.0) and o["gap_trading_ret"] == pytest.approx(7.0) and o["gap_rate_ret"] == pytest.approx(2.0) and o["share_rate_pct"] == pytest.approx(200 / 9)
+    assert f["gap_excess_ret"] == pytest.approx(12.5) and f["gap_rate_ret"] == pytest.approx(-0.5) and f["share_rate_pct"] == pytest.approx(-4.0)
+    assert "пятой части" in ID._share_words(200 / 9) and "сужает" in ID._share_words(-4.0) and "не от ставки" in ID._share_words(5.0) and "пятой" not in ID._share_words(40.0)
+
+
+def test_ogov_stop_section_compares_mera_gap_with_bootstrap_noise(tmp_path, monkeypatch):
+    import chest_itog as IT
+    import chest_ogov as OG
+    bt = pd.DataFrame({"strategy": ["S3", "S4"], "sharpe_lo": [-0.7, -0.8], "sharpe_hi": [0.5, 0.6]})
+    bt.to_csv(tmp_path / "bootstrap.csv", index=False)
+    monkeypatch.setattr(IT, "DIR", tmp_path)
+
+    def reestr(s3):
+        n = ["A", "B", "C", "D", "E", "F-zap"]
+        return pd.DataFrame({"name": n, "num": [1, 2, 3, 4, 5, 6], "mera_pct": [101.5, 105.1, 105.7, 105.8, 107.7, 100.0], "S3_sharpe": s3, "S4_sharpe": [0.0, 0.01, -0.02, 0.03, 0.0, 9.0]})
+
+    txt = "\n".join(OG.sec_stop(reestr([0.01, 0.02, 0.0, -0.01, 0.0, 9.0]), None))
+    assert "101.5 / 105.1 / 105.7 / 105.8 / 107.7" in txt and "F-zap" not in txt and "0.60 / 0.70" in txt and "статистически неотличим" in txt
+    far = "\n".join(OG.sec_stop(reestr([0.01, 0.9, 0.0, -0.01, 0.0, 9.0]), None))                                      # мутация: соседи дальше шума бутстрапа — вывода «неотличим» быть не должно
+    assert "статистически неотличим" not in far and "не меньше шума" in far
+
+
+def test_krug7_note_label_80_matches_params_and_card():
+    import chest_notes67 as N67
+    p = pd.read_csv(CL.OUT / "OBM-080" / "params.csv")
+    share = float((p["rm_trail_atr_mult"] == 99.0).mean() * 100)
+    assert round(share) == 75 and "в пуле OBM-080 таких наборов уже 75 %" in N67.OTKAT_80                              # число в записи — из выбранных наборов OBM-080
+    text = "\n".join(N67.NOTES[7]["interp"])
+    assert N67.OTKAT_80 in text and text.startswith("**Точные значения") and "c22a4b367" in text and "числами не записаны" in text
+    assert "99" not in (ROOT / "docs/plany/trend/CHEST_KARTOCHKA.md").read_text()                                       # в карточке числами не записано
 
 
 # ───────────── тяжёлое: реальные данные ─────────────

@@ -26,6 +26,10 @@ NSETS = {"vote30": 30, "vote100": 100, "mean30": 30, "single": 1}              #
 NARROW = {"S3": {"dc_window": [15, 20, 25]}, "S4": {"atr_period": [10, 14], "multiplier": [2.5, 3.0, 3.5]}}
 LIT_SP = {"S3": {"dc_window": 20}, "S4": {"atr_period": 10, "multiplier": 3.0}}
 RATE_COMMON = ("rankx", "rank_medx")                                            # способы выбора общих параметров с избыточным Шарпом (нужна ставка до 1 января Y)
+GATE = {"g7": 7, "g10": 10}                                                     # круг 6: порог голосования — не менее k из 10 наборов за одну сторону
+UGOL_SP = {"S3": {"dc_window": 25}, "S4": {"atr_period": 20, "multiplier": 3.5}}   # круг 7, № 75, 76: «медленный угол» сетки сигнала
+TRAIL_OFF = 99.0                                                                # trail_atr_mult, отключающий трейлинг (сетка кода: «OFF max_hold variants: disable trail»)
+SLOW_SIG = {"S3": lambda sp: sp["dc_window"] >= 20, "S4": lambda sp: sp["multiplier"] >= 3}   # круг 7, № 78: «медленная» половина сетки сигнала
 
 
 def code_dir():
@@ -188,7 +192,7 @@ def select(ctx, sid, cfg, start, te, me, Y=None):  # xtask: длинная — �
     grid = swf.SIGNAL_GRIDS[sid] if cfg.sig == "full" else NARROW[sid]
     sig_grid = swf.expand_grid(grid)
     rm_grid = v4.TREND_RM_GRID_V4
-    coarse_rm = coarse_rm_of(v4)
+    coarse_rm = [rm for rm in coarse_rm_of(v4) if is_off(rm)] if cfg.trail_off else coarse_rm_of(v4)       # круг 7, № 80: пул только из наборов без трейлинга
     coarse = []
     for sp in sig_grid:
         for rm in coarse_rm:
@@ -211,8 +215,8 @@ def select(ctx, sid, cfg, start, te, me, Y=None):  # xtask: длинная — �
     fine, seen = [], set()
     for sp, rm, key, mdd, ex in top50:
         seen.add((tuple(sorted(sp.items())), id(rm)))
-        for rm_n in v4.get_rm_neighbors(rm, rm_grid):
-            ck = (tuple(sorted(sp.items())), id(rm_n))
+        for rm_n in (n for n in v4.get_rm_neighbors(rm, rm_grid) if not cfg.trail_off or is_off(n)):
+            ck =(tuple(sorted(sp.items())), id(rm_n))
             if ck in seen:
                 continue
             seen.add(ck)
@@ -234,13 +238,43 @@ def select(ctx, sid, cfg, start, te, me, Y=None):  # xtask: длинная — �
     return {"top10": ranked[:10], "reserve": reserve, "pool": ranked[:30], "mask_end": me, "diag": diag}
 
 
-def lit_sets(ctx, sid):
-    """Литературная точка (вариант 17): сигнал — канал 20 / ATR 10 × 3; RM и исполнение — первые элементы сеток кода."""
-    return [(dict(LIT_SP[sid]), ctx.v4.TREND_RM_GRID_V4[0], ctx.swf.expand_grid(ctx.v4.EXEC_GRID_DAILY)[0], 0.0)]
+def is_off(rm):
+    """Управление риском без трейлинга: в сетке кода трейлинг отключает trail_atr_mult = 99."""
+    return rm["trail_atr_mult"] == TRAIL_OFF
+
+
+def trail_off_rm(v4):
+    """Первый элемент сетки кода с отключённым трейлингом, начальный стоп — как у первого элемента сетки (круг 7, № 76, 77)."""
+    g = v4.TREND_RM_GRID_V4
+    return next(rm for rm in g if is_off(rm) and rm["initial_sl_mult"] == g[0]["initial_sl_mult"])
+
+
+def lit_sets(ctx, sid, cfg=None):
+    """Фиксированная точка без отбора. По умолчанию — литературная (вариант 17): сигнал — канал 20 / ATR 10 × 3; RM и исполнение — первые элементы сеток кода.
+    cfg.point = ugol — «медленный угол» (канал 25; ATR 20 × 3,5); cfg.trail_off — RM с отключённым трейлингом. Данных обучения точка не читает."""
+    sp = (UGOL_SP if cfg is not None and cfg.point == "ugol" else LIT_SP)[sid]
+    rm = trail_off_rm(ctx.v4) if cfg is not None and cfg.trail_off else ctx.v4.TREND_RM_GRID_V4[0]
+    return [(dict(sp), rm, ctx.swf.expand_grid(ctx.v4.EXEC_GRID_DAILY)[0], 0.0)]
+
+
+def gate_vote(s, k):
+    """Порог голосования (круг 6): позиция открыта (+1 / −1), только если за неё не менее k наборов матрицы s (наборы × бары); иначе ноль. k должно быть больше половины
+    наборов — тогда обе стороны пройти порог не могут (простое большинство из 10 — это 6, а не 7)."""
+    if 2 * k <= len(s) or len(s) < k:
+        raise ValueError(f"порог {k} из {len(s)} наборов: нужно k > n/2 и k ≤ n")
+    return (np.sum(s > 0, axis=0) >= k).astype(float) - (np.sum(s < 0, axis=0) >= k).astype(float)
+
+
+def ret_per_exposure(net, pos):
+    """Доходность на единицу экспозиции (круг 6, № 67): Σ net / Σ |позиции| внутри окна; позиции нет (Σ |позиции| = 0) — 0."""
+    e = float(np.abs(pos).sum())
+    return float(np.sum(net)) / e if e > 0 else 0.0
 
 
 def combine(stack, k):
     """Ансамбль матрицы позиций (наборы × бары). Голосование большинства — как в коде (:627-631): доля наборов в позиции > 0,5, знак — по сумме."""
+    if k in GATE:
+        return gate_vote(stack[:10], GATE[k])
     if k in ("vote10", "vote30", "vote100", "gridvote"):
         n = {"vote10": 10, "vote30": 30, "vote100": 100}.get(k, len(stack))
         s = stack[:n]
@@ -261,12 +295,14 @@ def positions(ctx, sid, sets, kinds, test_end):
     return {k: combine(stack, k) for k in kinds}
 
 
-def grid_positions(ctx, sid, kinds):
+def grid_positions(ctx, sid, kinds, slow=False):
     """Без отбора (круг 2, № 35–36): все комбинации грубой сетки (сигналы × каждая 3-я комбинация риска), исполнение — первый элемент сетки (как LIT).
-    Ничто не зависит от обучения, комиссии и года; бэктест причинный, поэтому один прогон до конца данных годен для всех лет."""
+    Ничто не зависит от обучения, комиссии и года; бэктест причинный, поэтому один прогон до конца данных годен для всех лет.
+    slow (круг 7, № 78): только «медленная» половина сигналов (`SLOW_SIG`: S3 — канал ≥ 20; S4 — множитель ATR ≥ 3)."""
     swf, v4 = ctx.swf, ctx.v4
     ep0 = swf.expand_grid(v4.EXEC_GRID_DAILY)[0]
-    stack = np.array([ctx.exec_(sid, sp, ctx.bt(sid, sp, rm, ctx.n), ep0) for sp in swf.expand_grid(swf.SIGNAL_GRIDS[sid]) for rm in coarse_rm_of(v4)])
+    sigs = [sp for sp in swf.expand_grid(swf.SIGNAL_GRIDS[sid]) if not slow or SLOW_SIG[sid](sp)]
+    stack = np.array([ctx.exec_(sid, sp, ctx.bt(sid, sp, rm, ctx.n), ep0) for sp in sigs for rm in coarse_rm_of(v4)])
     return {k: combine(stack, k) for k in kinds}
 
 
@@ -298,6 +334,8 @@ def extra_of(ctx, cfg, pos, mask, rate):
     c = cfg.common
     if c == "port":
         return net_series(ctx, pos, mask, cfg.comm)
+    if c == "rank_mede":
+        return ret_per_exposure(net_series(ctx, pos, mask, cfg.comm), pos[mask])
     if c in RATE_COMMON:
         return excess_sharpe(pos[mask], ctx.lr[mask], cfg.comm, *rate)
     if c == "rankw":
@@ -346,7 +384,7 @@ def stage1(ctx, cfg, kinds):
     years = cfg.years or YEARS
     for sid in SIDS:
         if cfg.vse:
-            g = grid_positions(ctx, sid, kinds)
+            g = grid_positions(ctx, sid, kinds, cfg.slow)
             for Y in years:
                 sel[(sid, Y)] = {"top10": [], "reserve": False, "pool": [], "mask_end": None}
                 for k, a in g.items():
@@ -356,7 +394,7 @@ def stage1(ctx, cfg, kinds):
             if cfg.window == "fixed" and Y != years[0]:
                 sel[(sid, Y)] = sel.get((sid, years[0]))
             elif cfg.lit:
-                sel[(sid, Y)] = {"top10": lit_sets(ctx, sid), "reserve": False, "pool": [], "mask_end": None}
+                sel[(sid, Y)] = {"top10": lit_sets(ctx, sid, cfg), "reserve": False, "pool": [], "mask_end": None}
             elif cfg.pool == "grid":
                 w = window(ctx, Y, cfg)
                 sel[(sid, Y)] = None if w is None else {"top10": [], "reserve": False, "pool": grid_pool(ctx, sid), "mask_end": w[2]}

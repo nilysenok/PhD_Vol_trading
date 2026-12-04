@@ -1,0 +1,1 @@
+strategy,ticker,test_year,rank,criterion_train,selection_pass,train_last_date,sp_dc_window,sp_atr_period,sp_multiplier,rm_initial_sl_mult,rm_trail_type,rm_trail_n,rm_trail_atr_mult,rm_breakeven_thresh,rm_cooldown_bars,rm_parabolic_step,rm_parabolic_max,ep_consec_entry,ep_min_hold,ep_cooldown_bars,ep_min_strength

@@ -230,6 +230,9 @@ def run(workers):
         ok = man["engine_parts"]
         print(f"лучший не сменился ({b['name']}, sha позиций совпал): по годам, бутстрап, без бумаги, сдвиг — прежние csv; считаются DSR и честная половина", flush=True)
     dsr_rows(r, b, pos).to_csv(DIR / "dsr.csv", index=False)
+    import chest_expo as XP                                                       # Л17: таблица «экспозиция и ставка» (база, R-040, лучший) — каждый раз, она дёшева
+    import chest_ogov as OG                                                       # Л18: таблица экспозиции (с % годовых) и csv оговорок — тоже каждый раз
+    OG.write(b["name"])
     sp = half_rows(r)
     sp.to_csv(DIR / pfile(len(r)), index=False)
     honest_rows(sp).to_csv(DIR / hfile(len(r)), index=False)
@@ -262,6 +265,11 @@ def check(bad):
     for fn, new in (("po_godam.csv", by_year(pos)), ("bootstrap.csv", bootstrap(pos)), ("dsr.csv", dsr_rows(r, b, pos)), ("baza.csv", baza_row())):
         if not _same(pd.read_csv(DIR / fn, float_precision="round_trip"), new):
             bad.append(f"itog: {fn} != пересчёт")
+    import chest_expo as XP
+    if not (DIR / XP.FILE).exists() or not _same(pd.read_csv(DIR / XP.FILE, float_precision="round_trip"), XP.table(XP.variants(b["name"]))):
+        bad.append(f"itog: {XP.FILE} != пересчёт (chest.py --itog)")
+    import chest_ogov as OG
+    OG.check(bad, b["name"])
     old = pd.read_csv(DIR / "bez_bumagi.csv", float_precision="round_trip")
     if not _same(old[old["way"] == "портфель"], without_a(pos)):
         bad.append("itog: bez_bumagi.csv (способ «портфель») != пересчёт")
@@ -278,7 +286,7 @@ def check(bad):
         for h, yrs in K2.HALVES.items():
             m = CL.mera(CL.deviations(K2.sub_indicators(p, yrs)))
             if abs(m - float(sp[(sp["name"] == x["name"]) & (sp["half"] == h)]["mera_pct"].iloc[0])) > 1e-9:
-                bad.append(f"itog: podperiody56.csv: {x['name']} {h}: мера != пересчёт")
+                bad.append(f"itog: {pfile(len(r))}: {x['name']} {h}: мера != пересчёт")
 
 
 if __name__ == "__main__":

@@ -96,8 +96,9 @@ def port_sharpe(evals, dates, tickers, sy, n_sets):
 
 RANK_F = {"rank": lambda r: r[0], "rank_ret": lambda r: float(r[1].sum()), "rank_rr": lambda r: float(r[1].sum()) / max(-r[2], 1e-9),
           "rankx": lambda r: r[3], "rankw": lambda r: r[3], "rank_med": lambda r: r[0], "rank_p80": lambda r: r[0], "sector": lambda r: r[0],
-          "rank_medx": lambda r: r[3]}                       # круг 5: избыточный Шарп (как rankx), медианный ранг (как rank_med)
-RANK_HOW = {"rank_med": "median", "rank_p80": "p80", "rank_medx": "median"}
+          "rank_medx": lambda r: r[3],                       # круг 5: избыточный Шарп (как rankx), медианный ранг (как rank_med)
+          "rank_mede": lambda r: r[3]}                       # круг 6: доходность на единицу экспозиции (4-й элемент записи), медианный ранг
+RANK_HOW = {"rank_med": "median", "rank_p80": "p80", "rank_medx": "median", "rank_mede": "median"}
 
 
 def _mat(ev, n, f):
