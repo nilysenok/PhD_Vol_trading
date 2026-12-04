@@ -35,12 +35,22 @@ def equal_cell(D: Data, h: int) -> str:
     rel, base, ph = D.num(r, "rel_pct"), D.num(raw, "rel_pct"), D.num(r, "p_holm")
     if None in (rel, base, ph):
         return f"h{h}: нет числа"
-    return f"h{h} {pct(rel, 2, True)} ({r['a_kl']} у обеих; {T.remain_phrase(rel, base)}; p Холма (m = {len(HS)}) {pval(ph)}, {T.p_mark(ph)})"
+    return (f"h{h} {pct(rel, 2, True)} ({r['a_kl']} у обеих; {T.remain_phrase(rel, base)}; p Холма (m = {len(HS)}) {pval(ph)} — семейство «{family_label(r)}», {T.p_mark(ph)})")
+
+
+def family_label(r) -> str:
+    """Название семейства сравнения (cmp_id строки `S6_KAL_PARA.csv`), по трём горизонтам которого считается p Холма (m = 3)."""
+    return dict(CMPS)[r["cmp_id"]]
 
 
 def equal_line(D: Data) -> str:
+    fam = {h: equal_row(D, h)["cmp_id"] for h in HS if equal_row(D, h)}
+    note = ""
+    if len(set(fam.values())) > 1:  # семейства различаются по горизонтам — сказать явно, p из разных семейств не сопоставляются между горизонтами
+        by = {c: [f"h{h}" for h in HS if fam.get(h) == c] for c in dict.fromkeys(fam.values())}
+        note = " Семейство, из которого взято p Холма, у горизонтов разное: " + "; ".join(f"{', '.join(v)} — «{dict(CMPS)[c]}»" for c, v in by.items()) + "."
     return ("исходная против текущей при одинаковой калибровке (разница М17 текущей к исходной, full; отрицательная — текущая лучше): "
-            + "; ".join(equal_cell(D, h) for h in HS) + ".")
+            + "; ".join(equal_cell(D, h) for h in HS) + "." + note)
 
 
 def neutral_line(D: Data) -> str:

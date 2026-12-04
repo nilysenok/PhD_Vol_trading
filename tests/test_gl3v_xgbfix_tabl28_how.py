@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import glob
+import importlib.util
 import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -61,10 +63,39 @@ def own_count(h: int) -> tuple:
 
 
 def test_cap_counts_independent_recount_h1_h5_h22():
-    P = pd.read_csv(TR.OUT / TR.POT, encoding="utf-8").set_index("h")
+    P = pd.read_csv(TR.OUT / TR.POT, encoding="utf-8")
+    P = P[P["итоговая версия"] != HW.I5_ID].set_index("h")  # строка действующей I5 (h5) — в test_cap_count_i5_independent_recount
     got = {h: (int(P.loc[h, "моделей с числом деревьев = потолку"]), int(P.loc[h, "моделей (якорь × зерно)"])) for h in (1, 5, 22)}
     assert got == {h: own_count(h) for h in (1, 5, 22)} == {1: (27, 27), 5: (12, 27), 22: (15, 15)}
     assert "потолок" in P.loc[5, "пометка"] and "не выбрано данными" in P.loc[22, "пометка"] and "остановки нет" in P.loc[1, "пометка"]
+
+
+def test_cap_count_i5_independent_recount_and_mutants(tmp_path):
+    """Строка действующей `UPR8.XG5.I5` (потолок 200) в TABL_2_8_POTOLOK.csv: число и N — независимый пересчёт из служебных json ряда I5; мутанты «счёт по файлам XL6», «потолок не из cfg» и «строка пропущена» ловятся."""
+    P = pd.read_csv(TR.OUT / TR.POT, encoding="utf-8")
+    r = P[P["итоговая версия"] == HW.I5_ID]
+    assert len(r) == 1 and int(r.iloc[0]["h"]) == 5 and r.iloc[0]["режим числа деревьев"] == "ранняя остановка, потолок" and (P["h"] == 5).sum() == 2
+    seen, lim = {}, None
+    for f in sorted(glob.glob(str(D.R / "UPR8/UPR8.XG5.I5_*_s*.json"))):
+        j = json.loads(open(f, encoding="utf-8").read())
+        lim = j["cfg"]["fixed"] or j["cfg"]["cap"]
+        for m in j["models"]:
+            seen.setdefault((m["anchor"], m["seed"]), m["trees"])
+    k, n = sum(1 for t in seen.values() if t == lim), len(seen)
+    assert (int(r.iloc[0]["моделей с числом деревьев = потолку"]), int(r.iloc[0]["моделей (якорь × зерно)"]), int(r.iloc[0]["потолок / фиксированное число"])) == (k, n, lim) and n == 27
+    assert abs(float(r.iloc[0]["доля, %"]) - 100.0 * k / n) < 1e-9
+    assert k > 0 and HW.pot_row(5, "I5", HW.I5_ID)[HW.POT_COLS[5]] == k
+    assert HW.pot_row(5, "XL6", HW.I5_ID)[HW.POT_COLS[5]] != k  # мутант «счёт по рядам XL6» (12 из 27) даёт другое число
+    src = Path(HW.__file__).read_text(encoding="utf-8")
+    old = "lim = fixed or cap"
+    assert src.count(old) == 1
+    mp = tmp_path / "tabl28_how_mut.py"
+    mp.write_text(src.replace(old, "lim = cap + 1"), encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("models_v2.gl3v.xgbfix.tabl28_how_mut", mp)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.pot_row(5, "I5", HW.I5_ID)[HW.POT_COLS[5]] != k  # потолок сдвинут — счёт обязан измениться
+    assert [(int(h), v) for h, v in zip(HW.potolok_table()["h"], HW.potolok_table()["итоговая версия"])][1:3] == [(5, "LAD.XG5.XL6.К1"), (5, HW.I5_ID)]
 
 
 def test_exact_versions_from_manifests_and_lightgbm_line():

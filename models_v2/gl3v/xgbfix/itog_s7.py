@@ -107,7 +107,7 @@ def consistency_block(D: Data) -> list[str]:
 
 def section7(D: Data) -> list[str]:
     out = ["## 7. Проверки", "", "### 7.1. Реестр гейтов по листам", ""] + gates_block(D)
-    out += ["", "### 7.2. Независимые проверки", ""] + verify_block(D) + [""] + S7B.analyst_block(D)
+    out += ["", "### 7.2. Независимые проверки", ""] + verify_block(D) + [""] + S7B.h22_boot_block(D) + [""] + S7B.analyst_block(D)
     out += ["", "### 7.3. Согласованность цифр между листами", ""] + consistency_block(D)
     out += ["", "### 7.4. Тесты и команды", "", f"Число тестов в отчёт не вписано: его печатает `bash {SCRIPT}` (итог pytest по явному списку файлов); перечень команд — `{CMD}`."]
     return out

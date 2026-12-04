@@ -242,3 +242,28 @@ def test_state_section_splits_ready_and_left_by_status():
         assert (mark in done_txt) == (r["status"] == "выполнено") and (mark in left_txt) == (r["status"] != "выполнено"), r["step"]
     flipped = [{**r, "status": "выполнено" if r["status"] != "выполнено" else "остаётся"} for r in ready]
     assert "\n".join(D.s_state(flipped)) != "\n".join(ln)
+
+
+@need
+def test_status_line_takes_verdict_and_left_steps_from_csv_not_stale_text(tmp_path):
+    """Статус карточки (правка 04.12): вердикт проверки и шаги, остающиеся до заморозки, — из `h5_verify.csv` / `h5_gotovnost.csv`; устаревшее «проверка — отдельным агентом, к этому файлу не относится» запрещено;
+    подмена вердикта или статуса шага доходит до строки; без вердикта — «проверка не учтена»; мутант «берёт шаги со статусом выполнено» ловится."""
+    T = M.read_tables()
+    st = D.status_line(T)
+    verdict = next(r["text"] for r in T["h5_verify.csv"] if r["kind"] == "verdict")
+    left = [r["step"] for r in T["h5_gotovnost.csv"] if r["status"] != "выполнено"]
+    assert f"«{verdict}»" in st and f"шаги {', '.join(left)} " in st and "не относится" not in st
+    assert D.card(T).splitlines()[2].startswith(st) and "к этому файлу не относится" not in D.card(T)
+    T2 = copy.deepcopy(T)
+    for r in T2["h5_verify.csv"]:
+        if r["kind"] == "verdict":
+            r["text"] = "не воспроизведено"
+    assert "«не воспроизведено»" in D.status_line(T2)
+    T3 = copy.deepcopy(T)
+    T3["h5_verify.csv"] = [r for r in T3["h5_verify.csv"] if r["kind"] != "verdict"]
+    assert "не учтена" in D.status_line(T3) and verdict not in D.status_line(T3)
+    T4 = copy.deepcopy(T)
+    T4["h5_gotovnost.csv"][0]["status"] = "остаётся"
+    assert D.status_line(T4) != st
+    m = load_mut(tmp_path, 'if r["status"] != "выполнено"]\n    chk', 'if r["status"] == "выполнено"]\n    chk')
+    assert m.status_line(T) != st

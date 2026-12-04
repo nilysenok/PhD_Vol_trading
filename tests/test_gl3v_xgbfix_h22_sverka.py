@@ -123,3 +123,28 @@ def test_sverka_csv_has_no_missing_series_when_inputs_exist() -> None:
         absent = (s[(s["version"] == name) & s["prior"].notna()]["status"] == "ряда нет в копии").all()
         assert absent == (not have(key))
     assert C.GOAL == 1.1
+
+
+def test_p2_deviation_row_takes_numbers_from_csv_and_catches_wrong_source(tmp_path) -> None:
+    """Отступление (г) USTOJCHIVOST_H22.md (правка 04.12): порог П2 записан при известном прежнем «без HYDR» другой версии; числа — из `SVERKA.csv`, `VERDIKT.csv`, `P2_SVODKA.csv`.
+    Независимая сверка: числа читаются из csv тестом отдельно; подмена прежнего числа доходит до текста; мутанты «число от другой версии (T2U.Kv)» и «выше ↔ не выше» ловятся; текст есть в записанном md."""
+    from models_v2.gl3v.xgbfix import h22_doc, h22_doc4  # noqa: PLC0415
+    T = h22_doc.load(h22_run.OUT)
+    txt = h22_doc4.p2_text(T)
+    s = pd.read_csv(h22_run.OUT / "SVERKA.csv")
+    old = s[(s["id"] == "S5")].iloc[0]
+    assert old["version"] == "T2-FULL" and old["quantity"] == "М17 full без HYDR"
+    sv = pd.read_csv(h22_run.OUT / "P2_SVODKA.csv")
+    mx = sv[(sv["version"] == "UPR8.XG22.L6") & (sv["window"] == "osn")].iloc[0]
+    f4 = lambda x: f"{x:.4f}".replace(".", ",")  # noqa: E731
+    assert f"«без HYDR {f4(old['prior'])}»" in txt and f"{f4(mx['max'])} ({mx['max_ticker']}" in txt and "T2-FULL" in txt and old["source"] in txt
+    assert "значение выше порога 1,100" in txt and "то есть не выше порога" in txt and "1,1031" in txt
+    assert txt in (h22_run.OUT / h22_run.MD).read_text(encoding="utf-8")
+    T2 = {**T, "SVERKA": T["SVERKA"].copy()}
+    T2["SVERKA"].loc[T2["SVERKA"]["id"] == "S5", "prior"] = 1.0900
+    t2 = h22_doc4.p2_text(T2)
+    assert "«без HYDR 1,0900»" in t2 and "значение не выше порога" in t2 and t2 != txt
+    m = mutant(tmp_path, h22_doc4, '(s["version"] == "T2-FULL") & (s["applies_to"] == "T2-FULL")', '(s["version"] == "T2U.Kv") & (s["applies_to"] == "T2U.Kv")')
+    assert "«без HYDR 1,1028»" in m.p2_text(T) and m.p2_text(T) != txt
+    m = mutant(tmp_path, h22_doc4, 'rel = "выше" if float(old["prior"]) > thr else "не выше"', 'rel = "выше" if float(old["prior"]) < thr else "не выше"')
+    assert m.p2_text(T) != txt

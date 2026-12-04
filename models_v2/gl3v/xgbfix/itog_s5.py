@@ -65,7 +65,7 @@ def ceiling_table(D: Data) -> list[str]:
 
 
 def ceiling_line(D: Data) -> str:
-    return "Потолок деревьев достигнут: " + "; ".join(f"h{r['h']} — {D.i(r, 'моделей с числом деревьев = потолку')} из {D.i(r, 'моделей (якорь × зерно)')}" for r in D.table(POT)) + "."
+    return "Потолок деревьев достигнут: " + "; ".join(f"h{r['h']} ({r['итоговая версия']}) — {D.i(r, 'моделей с числом деревьев = потолку')} из {D.i(r, 'моделей (якорь × зерно)')}" for r in D.table(POT)) + "."
 
 
 def md_row(D: Data, name: str) -> list[str]:

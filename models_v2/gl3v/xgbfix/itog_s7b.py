@@ -51,6 +51,31 @@ def analyst_block(D: Data) -> list[str]:
     return [head, ""] + rows
 
 
+H22_BOOT_ROW = re.compile(r"^\|\s*мой собственный бутстрап, блок \S+: доля\s*\|")
+H22_BOOT_NOTE = re.compile(r"^Мой бутстрап на B")
+H22_HEAD = re.compile(r"^\|\s*величина\s*\|")
+
+
+def quoted(lines: list[str], idx: int, rel: str) -> str:
+    return f"> `{rel}:{idx + 1}`: {lines[idx]}"
+
+
+def h22_boot_block(D: Data) -> list[str]:
+    """Расхождение собственного бутстрапа проверяющего h22 с функцией проекта: строки файла проверки дословно (путь:строка), без чисел в генераторе."""
+    rel = "docs/plany/xgb/proverki/VERIFY_H22.md"
+    p = D.base / "proverki/VERIFY_H22.md"
+    lines = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
+    row = next((i for i, ln in enumerate(lines) if H22_BOOT_ROW.search(ln)), None)
+    if row is None:
+        return [D.gap("proverki/VERIFY_H22.md", "нет строки «мой собственный бутстрап» в таблице раздела 1")]
+    head = max((i for i in range(row) if H22_HEAD.search(lines[i])), default=None)
+    note = next((i for i, ln in enumerate(lines) if H22_BOOT_NOTE.search(ln)), None)
+    out = ["Независимая проверка h22: собственный бутстрап проверяющего даёт долю выборок, отличную от числа в csv листа (в файле проверки «автор» — csv `h22/`, «моё» — проверяющий; "
+           "строки файла проверки дословно, путь:строка):", ""]
+    out += [x for i in (head, row, note) if i is not None for x in (quoted(lines, i, rel), ">")]
+    return out[:-1]
+
+
 def window_note(D: Data) -> str:
     text = (D.base / RULES).read_text(encoding="utf-8") if (D.base / RULES).exists() else ""
     line = next((i for i, ln in enumerate(text.splitlines(), 1) if WIN_KEY.search(ln)), None)

@@ -69,21 +69,31 @@ def how_of(h: int, par: str, m: dict, oj: dict, h0: dict, jp: str) -> tuple:
     return other_how(h, par, cfg, jp)
 
 
+I5_ID = "UPR8.XG5.I5"  # действующая в R14 версия h5 (XL6·К1 — принимаемая, в строке выше); та же функция строки, ряды I5
+
+
+def pot_row(h: int, key: str, vid: str) -> dict:
+    """Строка потолка деревьев по служебным json ряда `key`: сколько моделей (якорь × зерно) имеют число деревьев = потолку (или фиксированному числу)."""
+    m = D.meta(key)
+    cap, fixed = m["cfg"]["cap"], m["cfg"]["fixed"]
+    fs = sorted(D.R.glob(D.JSON_GLOB[key]))  # все файлы зёрен и окон (dev, добавка 2022–2025), модели без повторов по (якорь, зерно)
+    tr = [mod["trees"] for _, mod in D.unique_models([json.loads(f.read_text(encoding="utf-8")) for f in fs])]
+    lim = fixed or cap
+    k = sum(1 for t in tr if t == lim)
+    mode = "фиксировано (без ES)" if fixed else "ранняя остановка, потолок"
+    return {POT_COLS[0]: h, POT_COLS[1]: vid, POT_COLS[2]: len(tr), POT_COLS[3]: mode, POT_COLS[4]: lim, POT_COLS[5]: k, POT_COLS[6]: 100.0 * k / len(tr),
+            POT_COLS[7]: "число деревьев задано, остановки нет" if fixed else (NOTE if k else "потолок не достигнут ни одной моделью"), POT_COLS[8]: "; ".join(f"{f.relative_to(ROOT)}#models[].trees" for f in fs)}
+
+
 def potolok_table() -> pd.DataFrame:
-    """Сколько моделей (якорь × зерно) остановилось на потолке деревьев: h1 — число фиксировано; h5, h22 — ES-потолок. Число — по `models[].trees` служебных json итоговой версии."""
+    """Сколько моделей (якорь × зерно) остановилось на потолке деревьев: h1 — число фиксировано; h5, h22 — ES-потолок. Число — по `models[].trees` служебных json; строки итоговых версий и (h5) действующей I5."""
     from . import tabl28_build as B  # noqa: PLC0415
     rows = []
     for h in (1, 5, 22):
-        key, vid, jp = B.final_row_sources(h)
-        m = D.meta(key)
-        cap, fixed = m["cfg"]["cap"], m["cfg"]["fixed"]
-        fs = sorted(D.R.glob(D.JSON_GLOB[key]))  # все файлы зёрен и окон (dev, добавка 2022–2025), модели без повторов по (якорь, зерно)
-        tr = [mod["trees"] for _, mod in D.unique_models([json.loads(f.read_text(encoding="utf-8")) for f in fs])]
-        lim = fixed or cap
-        k = sum(1 for t in tr if t == lim)
-        mode = "фиксировано (без ES)" if fixed else "ранняя остановка, потолок"
-        rows.append({POT_COLS[0]: h, POT_COLS[1]: vid, POT_COLS[2]: len(tr), POT_COLS[3]: mode, POT_COLS[4]: lim, POT_COLS[5]: k, POT_COLS[6]: 100.0 * k / len(tr),
-                     POT_COLS[7]: "число деревьев задано, остановки нет" if fixed else (NOTE if k else "потолок не достигнут ни одной моделью"), POT_COLS[8]: "; ".join(f"{f.relative_to(ROOT)}#models[].trees" for f in fs)})
+        key, vid, _ = B.final_row_sources(h)
+        rows.append(pot_row(h, key, vid))
+        if h == 5:
+            rows.append(pot_row(5, "I5", I5_ID))
     return pd.DataFrame(rows, columns=POT_COLS)
 
 

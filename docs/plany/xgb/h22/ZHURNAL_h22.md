@@ -76,3 +76,4 @@
 | 12:46 | `cmp` 17 csv до/после круга 2; `grep -c "0.0e+00"` md | 17 SAME; 0 |
 | 12:47 | pytest, 11 файлов h22 | 106 passed (31,7 с) |
 | 12:48 | `GATES.md` (G13–G20 закрыты, 8 из 8), `OTCHET.md` («Передача»), этот журнал | круг 2 записан |
+| 13:49 | `h22_doc4.p2_text`: в раздел 11 `USTOJCHIVOST_H22.md` добавлено отступление (г) — порог П2 (все 17 значений «без бумаги» ≤ 1,100) записан при известном прежнем «без HYDR» другой версии (`T2-FULL`; числа и источник из `SVERKA.csv` S5/S8, `VERDIKT.csv`, `P2_SVODKA.csv`; `KARTA_VHODOV.md`, раздел D); тест `test_p2_deviation_row_takes_numbers_from_csv_and_catches_wrong_source` (подмена прежнего числа, мутанты «версия T2U.Kv» и «выше ↔ не выше») | `h22_run --write`: csv П1–П10 побитно прежние (изменились только `USTOJCHIVOST_H22.md` и строки sha кода в `VHODY.csv`); `--check` rc 0 |

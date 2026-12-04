@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 from . import itog_s2b as S2B
+from . import itog_s3b as S3B
 from . import itog_s5 as S5
 from . import itog_s6b as S6B
 from . import itog_text as T
@@ -30,6 +31,23 @@ def h22_wording(D: Data) -> str:
     return f"вердикт листа h22: «{D.txt(v, 'rule')}»"
 
 
+def h22_numbers(D: Data) -> str:
+    """Числа к формулировке h22 (все из csv листа h22): точка против цели в М17 и D1, доля бутстрап-выборок и порог, дата с наибольшим вкладом, L6 против исходной."""
+    ver = version_id(D, row_of(D, "cur", 22))
+    pt, p4 = D.one(S3B.P9T, spec=ver, window="osn"), D.one(S3B.VER, window="osn", id="П4")
+    top = {r["item"]: r for r in D.table(S3B.P8S)}
+    m, d, g = D.num(pt, "m17"), D.num(pt, "d1"), D.num(pt, "goal")
+    dm = (D.table(S3B.P10D) or [None])[0]  # одна строка: окно full, L6 против исходной
+    sv = {r["item"]: r for r in D.table(S3B.P10S)}
+    boot = {r["stat"]: r for r in D.table(S3B.P10B)}
+    pts = (f"точка против цели: М17 {dec(m)} и D1 {dec(d)} при цели {dec(g, 3)} ({T.reach_both(m, d, g)})" if None not in (m, d, g) else "точка против цели: нет числа")
+    sh = "; ".join(f"{k} {D.fr(r, 'share_not_better')}" for k, r in boot.items())
+    return (f"{pts}; доля бутстрап-выборок с М17* ≥ цели {D.fr(p4, 'value')} при пороге {D.fr(p4, 'threshold')}; "
+            f"дата прогноза с наибольшим вкладом {D.txt(top.get('top_date'), 'value')} — {D.fr(top.get('top_share'), 'value')} М17; "
+            f"L6 против исходной: Δ М17 {D.pc(dm, 'delta_pct', 2, True)}, Δ D1 {pct(D.num(sv.get('delta_d1_pct'), 'value'), 2, True)}, "
+            f"доля выборок, где L6 не лучше исходной: {sh}")
+
+
 def goals2019(D: Data) -> str:
     parts = []
     for h in HS:
@@ -42,7 +60,7 @@ def goals2019(D: Data) -> str:
 
 def target_gap(D: Data) -> str:
     parts = []
-    for h in (5, 22):
+    for h in HS:
         r = D.one(S2B.CELI, spec="cur", h=h)
         t, x, y = D.num(r, "target_pct"), D.num(r, "full_rel_pct"), D.num(r, "no2022_rel_pct")
         if None in (t, x, y):
@@ -71,7 +89,7 @@ def items(D: Data) -> list[tuple[str, str, str]]:
     cur5, i5 = version_id(D, row_of(D, "cur", 5)), version_id(D, row_of(D, "cur_i5", 5))
     out = [
         ("Усреднение цели: М17 или D1", d1_vs_m17(D), "цель сверяется с М17 (среднее по бумагам), как в таблицах R14; D1 показан рядом"),
-        ("Формулировка для h22", h22_wording(D) + f"; текущая версия {version_id(D, row_of(D, 'cur', 22))}",
+        ("Формулировка для h22", h22_wording(D) + f"; текущая версия {version_id(D, row_of(D, 'cur', 22))}; " + h22_numbers(D),
          "в тексте остаётся формулировка вердикта «достигнута в точке, запас неустойчив» без слов «подтверждена»"),
         ("Цели теста 2019 против факта (обе спецификации, три h)", goals2019(D), "цели теста 2019 не меняются; отклонения показываются как есть, ни одна версия не подгоняется"),
         ("Расхождение с целевым документом: бустинг против HAR-J", target_gap(D), "числа документа не правятся; расчёт показан рядом с ними и без 2022 года"),
