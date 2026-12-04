@@ -163,3 +163,23 @@ EVIDENCE: средние ln (≤ 2021): rv_d −8,217; rv_w −8,080; rv_m −7,
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st4.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st4.log`
 EXPECT: по 459 из 459; ошибок 0
 EVIDENCE: pending (идёт; pid `logs/st4.pid`, на 17:13 — T9n_a 78+ ячеек, ошибок 0)
+
+### G28. Т10_a: зерно 42 побитно воспроизводит ŷ T6_5a; усреднение, s², точка источника, 12 мутантов
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st5_seeds.py tests/test_gl3v_xgbtik_st5_real.py -q`
+EXPECT: независимый пересчёт совпал; мутанты пойманы; реальная ячейка SBER h5 2017: `np.array_equal` ŷ_42 и T6_5a
+EVIDENCE: `14 passed`; реальная ячейка — точка 32, n 500, совпало побитно. ЗАКРЫТ
+
+### G29. Прогон T10_a (3×1)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st5.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st5.log`
+EXPECT: 459 из 459; ошибок 0
+EVIDENCE: `T10_a: готово 459 из 459`, ошибок 0 (17:58). ЗАКРЫТ
+
+### G30. Очередь T5b → T6_5b → T10_b (5×1) после krug1.pid и st5.pid
+CHECK: `cat data/regen/gl3v/XGBTIK/logs/st5_queue.log`; `PROGRESS_st5_ochered.txt`
+EXPECT: «КОНЕЦ очереди»; по 459 из 459
+EVIDENCE: pending (ждёт; pid `logs/st5_queue.pid`)
+
+### G31. Все `tests/test_gl3v_xgbtik_*.py` зелёные, файлы ключа кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; в статусе только `??`
+EVIDENCE: `181 passed in 79 s`; статус — только `??` (st5_* и два теста). ЗАКРЫТ
