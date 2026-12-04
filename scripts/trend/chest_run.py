@@ -44,7 +44,8 @@ def t_stage1(a):
 def t_eval(a):
     ticker, cfg, union = a
     t, ctx = time.time(), ctx_of(ticker)
-    return ticker, {sy: CS.eval_sets(ctx, sy[0], sets, cfg, sy[1]) for sy, sets in union.items()}, round(time.time() - t, 1)
+    dates = {sy: CS.eval_dates(ctx, sy[1], cfg) for sy in union} if cfg.common == "port" else {}
+    return ticker, {sy: CS.eval_sets(ctx, sy[0], sets, cfg, sy[1]) for sy, sets in union.items()}, round(time.time() - t, 1), dates
 
 
 def t_pos(a):
@@ -53,7 +54,7 @@ def t_pos(a):
     arrs = {sid: {} for sid in CS.SIDS}
     for (sid, Y), sets in chosen.items():
         te = ctx.swf._year_bounds(ctx.dates, Y + 1)[1]
-        arrs[sid][Y] = CS.positions(ctx, sid, sets, ["vote10"], te)["vote10"]
+        arrs[sid][Y] = CS.positions(ctx, sid, sets, [cfg.ensemble], te)[cfg.ensemble]
     return ticker, CS.final_rows(ctx, arrs), round(time.time() - t, 1)
 
 
@@ -67,24 +68,51 @@ def _skey(sp, rm, ep):
     return (tuple(sorted(sp.items())), str(sorted(rm.items())), tuple(sorted(ep.items())))
 
 
-def choose_common(cfg, pools, evals, tickers):
-    """Общие параметры на 17 бумаг. pools[t][(sid,Y)] — запись отбора бумаги; evals[t][(sid,Y)] — критерии объединённого пула.
-    rank — наименьший средний ранг (ранг по Шарпу на обучении в пуле, по бумагам); ust — наибольшая доля прибыльных пар (бумага, год),
-    при равенстве — средний Шарп. Возвращает {(sid,Y): [(sp, rm, ep, критерий)] × 10}."""
-    out = {}
+def mean_rank(mat):
+    """Средний ранг набора по бумагам: ранг 1 — наибольшее значение в столбце (бумаге); NaN (нет окна) пропускается."""
+    return pd.DataFrame(mat).rank(axis=0, ascending=False, method="average").mean(axis=1, skipna=True).to_numpy()
+
+
+def port_sharpe(evals, dates, tickers, sy, n_sets):
+    """Шарп (√252, ddof=1) портфеля с равными весами по ВСЕМ бумагам списка на обучении: сумма дневных net набора по бумагам / число бумаг;
+    день, где у бумаги нет бара (или окна), — ноль (как в stage5c). Возвращает массив по наборам объединённого пула."""
+    have = [t for t in tickers if evals[t][sy] is not None]
+    D = np.unique(np.concatenate([dates[t][sy] for t in have]))
+    acc = np.zeros((n_sets, len(D)))
+    for t in have:
+        acc[:, np.searchsorted(D, dates[t][sy])] += np.array([e[3] for e in evals[t][sy]])
+    acc /= len(tickers)
+    sd = acc.std(axis=1, ddof=1)
+    return np.where(sd > 1e-12, acc.mean(axis=1) * np.sqrt(252) / np.where(sd > 1e-12, sd, 1.0), 0.0)
+
+
+def choose_common(cfg, pools, evals, tickers, dates=None):
+    """Общие параметры на 17 бумаг. pools[t][(sid,Y)] — запись отбора бумаги; evals[t][(sid,Y)] — критерии объединённого пула
+    ((Шарп, суммы net по годам, просадка[, ряд net])); dates[t][(sid,Y)] — даты рядов net (только для port).
+    rank — наименьший средний ранг по Шарпу на обучении; ust — наибольшая доля прибыльных пар (бумага, год), при равенстве — средний Шарп;
+    port — наибольший Шарп портфеля с равными весами по всем бумагам; rank_ret — средний ранг по доходности (сумма net); rank_rr — средний ранг по
+    отношению доходности к просадке. Возвращает {(sid,Y): [(sp, rm, ep, критерий)] × 10 (30 при голосовании 30)}."""
+    out, npick = {}, 30 if cfg.ensemble == "vote30" else 10
     for sy in next(iter(pools.values())):
         union = union_sets(pools, sy, tickers)
         ev = [evals[t][sy] for t in tickers]
-        sh = np.array([[np.nan if e is None else e[i][0] for e in ev] for i in range(len(union))])
-        if cfg.common == "rank":
-            crit = pd.DataFrame(sh).rank(axis=0, ascending=False, method="average").mean(axis=1, skipna=True).to_numpy()
+
+        def mat(f):
+            return np.array([[np.nan if e is None else f(e[i]) for e in ev] for i in range(len(union))])
+        if cfg.common in ("rank", "rank_ret", "rank_rr"):
+            f = {"rank": lambda r: r[0], "rank_ret": lambda r: float(r[1].sum()), "rank_rr": lambda r: float(r[1].sum()) / max(-r[2], 1e-9)}[cfg.common]
+            crit = mean_rank(mat(f))
             order = np.argsort(crit, kind="mergesort")
+        elif cfg.common == "port":
+            crit = port_sharpe(evals, dates, tickers, sy, len(union))
+            order = np.argsort(-crit, kind="mergesort")
         else:
+            sh = mat(lambda r: r[0])
             pairs = np.array([[0 if e is None else len(e[i][1]) for e in ev] for i in range(len(union))])
             win = np.array([[0 if e is None else int((e[i][1] > 0).sum()) for e in ev] for i in range(len(union))])
             crit = win.sum(axis=1) / np.maximum(pairs.sum(axis=1), 1)
             order = np.lexsort((-np.nanmean(sh, axis=1), -crit))
-        out[sy] = [(*union[i], float(crit[i])) for i in order[:10]]
+        out[sy] = [(*union[i], float(crit[i])) for i in order[:npick]]
     return out
 
 
@@ -112,15 +140,7 @@ def run_group(cfgs, workers=2, tickers=None, pool=None):
         secs = sum(x[4] for x in r1)
         params = {k: [p for x in r1 for p in x[3]] for k in kinds}
         rows = {k: [r for x in r1 for r in x[2].get(k, [])] for k in kinds}
-        if cfg0.common:
-            pools = {x[0]: x[1] for x in r1}
-            union = {sy: union_sets(pools, sy, tickers) for sy in next(iter(pools.values()))}
-            r2 = sorted(pool.imap_unordered(t_eval, [(t, cfg0, union) for t in tickers]), key=lambda x: x[0])
-            chosen = choose_common(cfg0, pools, {x[0]: x[1] for x in r2}, tickers)
-            r3 = sorted(pool.imap_unordered(t_pos, [(t, cfg0, chosen) for t in tickers]), key=lambda x: x[0])
-            secs += sum(x[2] for x in r2) + sum(x[2] for x in r3)
-            rows = {"vote10": [r for x in r3 for r in x[1]]}
-            params = {"vote10": [(sn, t, Y, False, last, chosen[(sn[:2], Y)]) for x in r1 for (sn, t, Y, _, last, _) in x[3]]}
+        common = {c.name: run_common(pool, c, r1, tickers) for c in cfgs} if cfg0.common else {}
     finally:
         if own:
             pool.close()
@@ -128,9 +148,21 @@ def run_group(cfgs, workers=2, tickers=None, pool=None):
     wall = round(time.time() - t0, 1)
     out = {}
     for c in cfgs:
-        k = "vote10" if c.common or c.lit else c.ensemble
-        out[c.name] = (to_pos(rows[k]), params[k], secs, wall, pd.DataFrame([d for x in r1 for d in x[5]]))
+        rw, pr, extra = common[c.name] if c.common else (rows[c.ensemble], params[c.ensemble], 0.0)
+        out[c.name] = (to_pos(rw), pr, secs + extra, wall, pd.DataFrame([d for x in r1 for d in x[5]]))
     return out
+
+
+def run_common(pool, cfg, r1, tickers):
+    """Общие параметры одного варианта по готовым пулам r1 (отбор по бумагам): оценка объединённого пула → выбор → позиции.
+    Возвращает (строки позиций, params, секунды счёта сверх отбора)."""
+    pools = {x[0]: x[1] for x in r1}
+    union = {sy: union_sets(pools, sy, tickers) for sy in next(iter(pools.values()))}
+    r2 = sorted(pool.imap_unordered(t_eval, [(t, cfg, union) for t in tickers]), key=lambda x: x[0])
+    chosen = choose_common(cfg, pools, {x[0]: x[1] for x in r2}, tickers, {x[0]: x[3] for x in r2})
+    r3 = sorted(pool.imap_unordered(t_pos, [(t, cfg, chosen) for t in tickers]), key=lambda x: x[0])
+    params = [(sn, t, Y, False, last, chosen[(sn[:2], Y)]) for x in r1 for (sn, t, Y, _, last, _) in x[3]]
+    return [r for x in r3 for r in x[1]], params, sum(x[2] for x in r2) + sum(x[2] for x in r3)
 
 
 def to_pos(rows):

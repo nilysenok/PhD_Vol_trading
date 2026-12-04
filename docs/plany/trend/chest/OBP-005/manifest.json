@@ -1,0 +1,38 @@
+{
+ "name": "OBP-005",
+ "num": 32,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.05 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: Шарп портфеля с равными весами по 17 бумагам на обучении",
+ "cfg": {
+  "name": "OBP-005",
+  "num": "32",
+  "comm": "0.0005",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "port",
+  "lit": "False",
+  "vse": "False",
+  "note": ""
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 165.0,
+ "sum_sec": 304.2,
+ "started": "2026-12-04 23:23:48",
+ "sha256": {
+  "daily_positions.parquet": "97e25f873960242c17f3f88634d1f3b910c14285933e4bd1d083d661fe1e1446",
+  "params.csv": "13fc59d91f4493020849fe50bd6d6894b4c277022a5f825959e1fc5a15b23688",
+  "diag.csv": "2f506fdbefe62b2b64f5d9b5a097ad3da08a9f5d24442f1023c83d1db1bbc1fa"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

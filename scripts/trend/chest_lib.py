@@ -25,6 +25,8 @@ STRATS = ("S3", "S4")
 PRINTED = AI.PRINTED
 IND = AI.IND                                     # sharpe, ret, expo, tpy, dd, wr
 PLANKI = (5, 10, 20)
+COMMON_RU = {"rank": "средний ранг", "ust": "доля прибыльных пар", "port": "Шарп портфеля с равными весами по 17 бумагам на обучении",
+             "rank_ret": "средний ранг по доходности", "rank_rr": "средний ранг по отношению доходности к просадке"}
 
 
 @dataclass(frozen=True)
@@ -38,15 +40,16 @@ class Cfg:
     bar: str = "excl"                            # excl: бар с доходностью на первом закрытии Y исключён из критерия | zaplata: как в do_goda_Y
     criterion: str = "sharpe"                    # sharpe | ust (доля прибыльных календарных лет, затем Шарп)
     main_filter: bool = True
-    ensemble: str = "vote10"                     # vote10 | mean5 | mean10
+    ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 (общие) | gridmean | gridvote (без отбора, вся грубая сетка)
     sig: str = "full"                            # full | narrow
-    common: str = ""                             # "" | rank (средний ранг) | ust (доля прибыльных пар бумага-год)
+    common: str = ""                             # "" | rank (средний ранг) | ust (доля прибыльных пар) | port (Шарп портфеля) | rank_ret | rank_rr
     lit: bool = False
+    vse: bool = False                            # круг 2: без отбора, вся грубая сетка (сигнал × каждая 3-я комбинация риска), исполнение как в LIT
     note: str = ""
 
     def sel_key(self):
-        """Всё, что влияет на отбор наборов (без способа ансамбля): варианты с равным ключом делят отбор."""
-        return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, self.common, self.lit)
+        """Всё, что влияет на отбор наборов бумаги (без способа ансамбля и без способа выбора общих): варианты с равным ключом делят отбор."""
+        return (self.comm, self.window, self.K, self.bar, self.criterion, self.main_filter, self.sig, bool(self.common), self.lit, self.vse)
 
     def describe(self):
         w = {"code": "как в коде (до конца года Y)", "expand": "с начала данных до 1 января Y", "lastK": f"последние {self.K} лет до Y",
@@ -54,13 +57,17 @@ class Cfg:
         parts = [f"окно: {w}", f"комиссия отбора {self.comm * 100:.2f} %", f"бар на стыке: {'исключён' if self.bar == 'excl' else 'как в заплате'}"]
         if self.lit:
             return "; ".join(["без отбора: канал 20 баров; ATR 10 × 3; RM и исполнение — первые значения сеток кода"])
+        if self.vse:
+            return "без отбора: все комбинации грубой сетки (сигналы × каждая 3-я комбинация управления риском), исполнение — первый элемент сетки (как в LIT); " + (
+                "позиция = среднее позиций (дробная)" if self.ensemble == "gridmean" else "голосование большинства")
         parts.append("критерий: " + ("Шарп после комиссии" if self.criterion == "sharpe" else "доля прибыльных лет, затем Шарп"))
         parts.append("основной фильтр " + ("вкл" if self.main_filter else "выкл"))
-        parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10"}[self.ensemble])
+        parts.append({"vote10": "ансамбль: голосование 10", "mean5": "ансамбль: среднее 5", "mean10": "ансамбль: среднее 10",
+                      "vote30": "ансамбль: голосование 30"}[self.ensemble])
         if self.sig == "narrow":
             parts.append("узкая сетка сигнала")
         if self.common:
-            parts.append("общие параметры на 17 бумаг: " + ("средний ранг" if self.common == "rank" else "доля прибыльных пар"))
+            parts.append("общие параметры на 17 бумаг: " + COMMON_RU[self.common])
         return "; ".join(parts)
 
 
@@ -85,6 +92,17 @@ def krug1():
     return v
 
 
+def krug2():
+    """12 вариантов карточки (CHEST_KARTOCHKA.md, круг 2, № 25–36) в порядке номеров. Все с баром стыка «исключён»."""
+    v = [Cfg(name=f"OB{k}-040", num=n, window="lastK", K=k, common="rank") for n, k in ((25, 2), (26, 3), (27, 5))]
+    v += [Cfg(name="OBF21-040", num=28, window="fixed", common="rank"), Cfg(name="OBU10-040", num=29, common="rank", ensemble="mean10"),
+          Cfg(name="OB30-040", num=30, common="rank", ensemble="vote30")]
+    v += [Cfg(name="OBP-040", num=31, common="port"), Cfg(name="OBP-005", num=32, comm=0.0005, common="port"),
+          Cfg(name="OBD-040", num=33, common="rank_ret"), Cfg(name="OBK-040", num=34, common="rank_rr"),
+          Cfg(name="VSE-SR", num=35, comm=0.0, vse=True, ensemble="gridmean"), Cfg(name="VSE-GOL", num=36, comm=0.0, vse=True, ensemble="gridvote")]
+    return v
+
+
 def zaplata():
     """Режим «как в заплате» для № 1, 2 (бар не исключён) — сверка с do_goda_Y, do_goda_Y_kom_005 и строками б, г A_ITOG.md."""
     return [replace(c, name=c.name + "-zap", bar="zaplata", note="как в заплате (сверка)") for c in krug1()[:2]]
@@ -95,7 +113,7 @@ def baza_code():
 
 
 def all_cfgs():
-    return {c.name: c for c in krug1() + zaplata()}
+    return {c.name: c for c in krug1() + krug2() + zaplata()}
 
 
 # ---------------------------------------------------------------- цели, мера, планки
@@ -206,10 +224,10 @@ def best(reestr):
 def free_decisions(cfg):
     """Число свободных решений варианта = число независимых выборов наборов параметров по данным: LIT — 0; общие параметры — один выбор
     на год (4); одни параметры на все годы — один выбор на бумагу (17); остальные — на каждую пару (бумага, год) (17 × 4 = 68)."""
-    if cfg.lit:
+    if cfg.lit or cfg.vse:
         return 0
     if cfg.common:
-        return len(YEARS)
+        return 1 if cfg.window == "fixed" else len(YEARS)
     return len(L.TICKERS) if cfg.window == "fixed" else len(L.TICKERS) * len(YEARS)
 
 

@@ -80,7 +80,8 @@ def _sprav(bad):
 
 
 def _docs(bad):
-    for fn, text in (("CHEST_RAZBOR.md", CD.razbor_md), ("CHEST_KRUG1.md", CD.krug1_md)):
+    import chest_doc2 as D2
+    for fn, text in (("CHEST_RAZBOR.md", CD.razbor_md), ("CHEST_KRUG1.md", CD.krug1_md), ("CHEST_KRUG2.md", D2.krug2_md)):
         p = CD.TREND / fn
         if not p.exists() or p.read_text() != text():
             bad.append(f"{fn} не равен пересборке из выходов")

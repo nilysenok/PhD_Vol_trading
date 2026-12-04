@@ -116,6 +116,12 @@ def score_fn(ctx, cfg, mask):
     return f
 
 
+def coarse_rm_of(v4):
+    """Грубая сетка управления риском фазы 1 кода (:522-546): каждая 3-я комбинация (118 из 352)."""
+    rm_grid = v4.TREND_RM_GRID_V4
+    return rm_grid[::3] if len(rm_grid) > 200 else (rm_grid[::2] if len(rm_grid) > 20 else rm_grid)
+
+
 def select(ctx, sid, cfg, start, te, me):  # xtask: длинная — три фазы approach_a_v4 подряд, порядок сортировок и id() соседей должен совпадать с кодом диссертации
     """Фазы 1–3 approach_a_v4 (грубая сетка → соседи → исполнение) с критерием/фильтром/сеткой конфигурации.
     Возвращает {top10: [(sp, rm, ep, ключ)], reserve, pool: 30 лучших комбинаций фазы 3, mask_end}."""
@@ -125,7 +131,7 @@ def select(ctx, sid, cfg, start, te, me):  # xtask: длинная — три ф
     grid = swf.SIGNAL_GRIDS[sid] if cfg.sig == "full" else NARROW[sid]
     sig_grid = swf.expand_grid(grid)
     rm_grid = v4.TREND_RM_GRID_V4
-    coarse_rm = rm_grid[::3] if len(rm_grid) > 200 else (rm_grid[::2] if len(rm_grid) > 20 else rm_grid)
+    coarse_rm = coarse_rm_of(v4)
     coarse = []
     for sp in sig_grid:
         for rm in coarse_rm:
@@ -176,28 +182,40 @@ def lit_sets(ctx, sid):
     return [(dict(LIT_SP[sid]), ctx.v4.TREND_RM_GRID_V4[0], ctx.swf.expand_grid(ctx.v4.EXEC_GRID_DAILY)[0], 0.0)]
 
 
+def combine(stack, k):
+    """Ансамбль матрицы позиций (наборы × бары). Голосование большинства — как в коде (:627-631): доля наборов в позиции > 0,5, знак — по сумме."""
+    if k in ("vote10", "vote30", "gridvote"):
+        n = {"vote10": 10, "vote30": 30}.get(k, len(stack))
+        s = stack[:n]
+        return np.where(np.mean(np.abs(s), axis=0) > 0.5, 1.0, 0.0) * np.sign(np.sum(s, axis=0))
+    if k == "single":
+        return stack[0]
+    return np.mean(stack if k == "gridmean" else stack[:STEP[k]], axis=0)
+
+
 def positions(ctx, sid, sets, kinds, test_end):
     """Позиции ансамбля по наборам (бэктест до test_end, как approach_a_v4): {вид ансамбля: массив}. Голосование — как в коде (:627-631)."""
     tp = []
-    for sp, rm, ep, _ in sets[:10]:
+    for sp, rm, ep, _ in sets[:30 if "vote30" in kinds else 10]:
         sig, ex = ctx.sig(sid, sp)
         raw, _ = ctx.swf.dispatch_bt_atr_v3(sid, sig, ex, ctx.close, ctx.high, ctx.low, ctx.ind, rm, ctx.swf.WARMUP, test_end, 1)
         tp.append(ctx.exec_(sid, sp, raw, ep))
     stack = np.array(tp)
-    out = {}
-    for k in kinds:
-        if k == "vote10":
-            mag, d = np.mean(np.abs(stack), axis=0), np.sign(np.sum(stack, axis=0))
-            out[k] = np.where(mag > 0.5, 1.0, 0.0) * d
-        elif k == "single":
-            out[k] = stack[0]
-        else:
-            out[k] = np.mean(stack[:STEP[k]], axis=0)
-    return out
+    return {k: combine(stack, k) for k in kinds}
+
+
+def grid_positions(ctx, sid, kinds):
+    """Без отбора (круг 2, № 35–36): все комбинации грубой сетки (сигналы × каждая 3-я комбинация риска), исполнение — первый элемент сетки (как LIT).
+    Ничто не зависит от обучения, комиссии и года; бэктест причинный, поэтому один прогон до конца данных годен для всех лет."""
+    swf, v4 = ctx.swf, ctx.v4
+    ep0 = swf.expand_grid(v4.EXEC_GRID_DAILY)[0]
+    stack = np.array([ctx.exec_(sid, sp, ctx.bt(sid, sp, rm, ctx.n), ep0) for sp in swf.expand_grid(swf.SIGNAL_GRIDS[sid]) for rm in coarse_rm_of(v4)])
+    return {k: combine(stack, k) for k in kinds}
 
 
 def eval_sets(ctx, sid, sets, cfg, Y):
-    """Критерии наборов (sp, rm, ep) на обучающем окне бумаги: [(Шарп, суммы net по календарным годам)] или None, если окна нет."""
+    """Критерии наборов (sp, rm, ep) на обучающем окне бумаги: [(Шарп, суммы net по календарным годам, максимальная просадка)] или None, если окна нет.
+    Для критерия «Шарп портфеля» (cfg.common == "port") четвёртым элементом — дневной ряд net внутри маски (даты — `eval_dates`)."""
     w = window(ctx, Y, cfg)
     if w is None:
         return None
@@ -209,8 +227,22 @@ def eval_sets(ctx, sid, sets, cfg, Y):
         if k not in raw:
             raw[k] = ctx.bt(sid, sp, rm, te)
         pos = ctx.exec_(sid, sp, raw[k], ep)
-        out.append((ctx.v4.calc_sharpe_v4(pos, ctx.lr, mask, sqrt(252), cfg.comm), year_sums(ctx, pos, mask, cfg.comm)))
+        rec = (ctx.v4.calc_sharpe_v4(pos, ctx.lr, mask, sqrt(252), cfg.comm), year_sums(ctx, pos, mask, cfg.comm),
+               ctx.v4.compute_max_dd(pos, ctx.lr, mask, cfg.comm))
+        out.append(rec + (net_series(ctx, pos, mask, cfg.comm),) if cfg.common == "port" else rec)
     return out
+
+
+def net_series(ctx, pos, mask, comm):
+    """Дневной net внутри маски: pos·lr − |Δpos|·comm (Δpos — внутри маски, как calc_sharpe_v4)."""
+    p = pos[mask]
+    return p * ctx.lr[mask] - np.abs(np.diff(p, prepend=0.0)) * comm
+
+
+def eval_dates(ctx, Y, cfg):
+    """Даты (int64) дней маски обучения бумаги для года Y — ось рядов net критерия «Шарп портфеля»."""
+    w = window(ctx, Y, cfg)
+    return None if w is None else ctx.dates[w[0]:w[2]].values.astype("datetime64[ns]").astype("int64")
 
 
 def rows_for(ctx, sid, arrs):
@@ -231,6 +263,13 @@ def stage1(ctx, cfg, kinds):
     Для общих параметров (cfg.common) позиции не строятся — только пулы."""
     sel, arrs = {}, {k: {sid: {} for sid in SIDS} for k in kinds}
     for sid in SIDS:
+        if cfg.vse:
+            g = grid_positions(ctx, sid, kinds)
+            for Y in YEARS:
+                sel[(sid, Y)] = {"top10": [], "reserve": False, "pool": [], "mask_end": None}
+                for k, a in g.items():
+                    arrs[k][sid][Y] = a
+            continue
         for Y in YEARS:
             if cfg.window == "fixed" and Y != YEARS[0]:
                 sel[(sid, Y)] = sel.get((sid, YEARS[0]))

@@ -200,6 +200,7 @@ def _sec4(dc, co, gp):
 # ---------------------------------------------------------------- круг 1
 def krug1_md(reestr=None):
     r = CL.read_reestr() if reestr is None else reestr
+    r = r[r["num"] <= 24]                                          # круг 1; варианты круга 2 — в CHEST_KRUG2.md
     rk, rz = r[~r["name"].str.endswith("-zap")], r[r["name"].str.endswith("-zap")]
     L = ["# CHEST_KRUG1 — круг 1: честный отбор параметров A (S3, S4), Т-003", ""]
     L += ["Статус: **потолок** — выбор лучшего варианта по мере на оцениваемых годах 2022–2025; числа лучшего варианта в диссертацию не идут, пока нет DSR с N, честной половины и "
@@ -287,7 +288,8 @@ def _best17(name):
 def write_all():
     (TREND / "CHEST_RAZBOR.md").write_text(razbor_md())
     (TREND / "CHEST_KRUG1.md").write_text(krug1_md())
-    return 0
+    import chest_doc2 as D2
+    return D2.write_all()
 
 
 if __name__ == "__main__":
