@@ -1,0 +1,66 @@
+{
+ "admission": {
+  "1a": {
+   "admitted": true,
+   "why": []
+  },
+  "1b": {
+   "admitted": true,
+   "why": []
+  },
+  "1v": {
+   "admitted": true,
+   "why": []
+  },
+  "2": {
+   "admitted": true,
+   "why": []
+  },
+  "3": {
+   "admitted": true,
+   "why": []
+  },
+  "4": {
+   "admitted": true,
+   "why": []
+  },
+  "5": {
+   "admitted": true,
+   "why": []
+  },
+  "6": {
+   "admitted": true,
+   "why": []
+  }
+ },
+ "controls": {
+  "К1 метрика": "ok: метрика на записанных рядах: S1 full 0.6323739, точная dev 0.3738937; макс. расхождение с FIX 5.55e-17 (допуск 1e-09)",
+  "К2 L2 (ln, пул, d + w + m, σ̂²/2, k = 2)": "ok: L2: макс. |Δf| 0.00e+00 (допуск 1e-09) на dev+full",
+  "К3 S1 (ln, пул, d + (w + m), σ̂²/2, k = 2)": "ok: S1: макс. |Δf| 0.00e+00 (допуск 1e-09) на dev+full",
+  "К4 точная E1 без КЛ1 и с КЛ1 (dev)": "ok: точная E1 dev: сырой ряд |Δf| 0.00e+00; слой КЛ1 над ним |Δf| 0.00e+00 (допуск 1e-09)",
+  "К5 K1 (ln, α бумаг, σ̂²/2 с p = 4 + 17, k = 1; dev)": "ok: K1: макс. |Δf| 0.00e+00 (допуск 1e-09) на dev",
+  "К6 готовая точная full (после выбора)": "ok: М17 full 0.6333796; FIX 0.6333796; округление 0.6334 (ожидается 0,6334)"
+ },
+ "registration": {
+  "ids": [
+   "LS.H5.1a",
+   "LS.H5.1b",
+   "LS.H5.1v",
+   "LS.H5.2",
+   "LS.H5.3",
+   "LS.H5.4",
+   "LS.H5.5"
+  ],
+  "n_after": 40211,
+  "n_before": 40204,
+  "pairs_after": 3530,
+  "pairs_before": 3523,
+  "time": "2026-12-04T11:25:39"
+ },
+ "selected": "2",
+ "sha": {
+  "card": "ebdf5a1be89164fe7de7a8e647ed228591c7da7aaa9f14566e0e769a0ea48418",
+  "code": "f629ad9e8b37e613c0b573e813630b82d40ffaf477822df4fd738bcd255348ba",
+  "inputs": "447aacdc0eb96c23f28db29150804c493e56566adeec084f087f708421c18b21"
+ }
+}
