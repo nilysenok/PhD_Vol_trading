@@ -11,11 +11,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l2_yadro as Y  # noqa: E402
-from a_obshchee import (F_MSP_POS, F_STAVKA, LAST, START, chitat, proverit_daty, sha256,  # noqa: E402,F401
-                        stavka_diagnostika, stavka_iz_faila, stavka_umolchanie, stavka_vstuplenie)
+from a_obshchee import (F_MSP_POS, F_STAVKA, LAST, P1_END, START, chitat, proverit_daty, sha256,  # noqa: E402,F401
+                        stavka_diagnostika, stavka_hranimaya, stavka_iz_faila, stavka_umolchanie, stavka_vstuplenie)
 
 ROOT = Y.ROOT
-P1_END = pd.Timestamp("2025-12-30")  # последняя дата wf_positions_A (источник печати)
 PERIODS = {"P1": (START, P1_END), "P2": (START, LAST)}
 STRAT = {"S5": "S5_PivotPoints", "S6": "S6_VWAP"}
 F_WF = Y.STR / "walkforward/wf_positions_A.parquet"

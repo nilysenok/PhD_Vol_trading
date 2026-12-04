@@ -1,9 +1,12 @@
 """L7: оценка позиций вариантов — комиссия 0,05 %, формулы печати (l2_yadro, l2_vesa, l2_metriki, без правок).
 
 Определения (Д7, общие с L6):
-  sharpe_ew        «Шарп при равных весах» — определение stage5: среднее по бумагам со строкой на дату;
+  sharpe_ew        «Шарп при равных весах» — формула stage5b W1_EW: пропуск = 0, делитель = число бумаг (17), как у
+                   владельца («равные веса по всем 17 бумагам»); sharpe_torgovyj — тот же портфель без ставки;
+  sharpe_srednee_po_bumagam_s_dannymi  определение stage5 (среднее по бумагам со строкой на дату) — только для
+                   сверки с l2_svod.csv и файлами печати;
   sharpe_pechat    «Шарп по схеме печати» — формула stage5b: пропуск = 0, делитель = число бумаг (17);
-                   S5 — W2_InvVol (веса по данным до 1 января года), S6 — равные;
+                   S5 — W2_InvVol (веса по данным до 1 января года), S6 — W1_EW (совпадает с sharpe_ew);
   prosadka_pct     отрицательное число, %: среднее по бумагам max(running max − cumsum) чистой доходности;
   sdelok_vhodov    входы из нуля (stage5_msp.py:137-138), сумма по бумагам;
   sdelok_otrezkov  отрезки ненулевой позиции одного знака, разворот = 2 (l2_sdelki.journal), сумма по бумагам.
@@ -18,15 +21,14 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l2_vesa as V  # noqa: E402,F401  (тесты патчат O.V.wide_net; сам портфель — в a_obshchee)
 import l2_yadro as Y  # noqa: E402
-from a_obshchee import SHEMA_PECHATI, portfel_vesa  # noqa: E402  (схема печати и портфель — одни на L6 и L7)
+from a_obshchee import (HVOST_GOD, LAST, P1_END, SHEMA_PECHATI, START, ZNAKOV_CSV, portfel_ravnye,  # noqa: E402
+                        portfel_vesa)  # схема печати, равные веса, границы периодов — одни на L6 и L7
 
-P1_KONEC = pd.Timestamp("2025-12-31")
-PERIODY = {"P1": ("2022-01-03..2025-12-30", P1_KONEC), "P2": ("2022-01-03..2026-02-03", Y.LAST)}
-SVOD_KOLONKI = ["variant", "strategiya", "period", "diapazon", "sharpe_ew", "sharpe_pechat", "shema_pechati",
-                "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god", "prosadka_pct",
-                "dolya_pribylnyh_dnej_pct", "sdelok_vhodov", "sdelok_otrezkov", "bumag_bez_pozicij",
-                "bumagi_bez_pozicij", "dnej"]
-HVOST_GOD = 2026
+PERIODY = {"P1": (f"{START.date()}..{P1_END.date()}", P1_END), "P2": (f"{START.date()}..{LAST.date()}", LAST)}
+SVOD_KOLONKI = ["variant", "strategiya", "period", "diapazon", "sharpe_ew", "sharpe_srednee_po_bumagam_s_dannymi",
+                "sharpe_pechat", "shema_pechati", "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct",
+                "sdelok_vhodov_v_god", "prosadka_pct", "dolya_pribylnyh_dnej_pct", "sdelok_vhodov", "sdelok_otrezkov",
+                "bumag_bez_pozicij", "bumagi_bez_pozicij", "dnej"]
 
 
 def chislo_otrezkov(pos):
@@ -39,15 +41,16 @@ def chislo_otrezkov(pos):
 def ocenit(pos, rf, strat, konec):
     """Показатели одного варианта×стратегии за период до `konec` (pos: date, ticker, position, daily_gross_return)."""
     d = pos[pos["date"] <= konec].sort_values(["ticker", "date"]).reset_index(drop=True)
-    ew = Y.portfolio_ew(d, rf)
+    goda = [y for y in Y.OOS_YEARS + [HVOST_GOD] if (d["date"].dt.year == y).any()]
+    ew = portfel_ravnye(d, rf, goda)
     me = Y.metrics(ew)
-    goda = [y for y in Y.OOS_YEARS + [2026] if (d["date"].dt.year == y).any()]
     sh = Y.metrics(portfel_vesa(d, rf, SHEMA_PECHATI[strat], goda))["sharpe"]
     t = Y.stats_table(d)
     t["otrezkov"] = [chislo_otrezkov(d.loc[d["ticker"] == tk, "position"]) for tk in t["ticker"]]
     bez = sorted(t.loc[t["exposure"] == 0, "ticker"])
     return d, ew, {
-        "sharpe_ew": me["sharpe"], "sharpe_pechat": sh, "shema_pechati": SHEMA_PECHATI[strat],
+        "sharpe_ew": me["sharpe"], "sharpe_srednee_po_bumagam_s_dannymi": Y.metrics(Y.portfolio_ew(d, rf))["sharpe"],
+        "sharpe_pechat": sh, "shema_pechati": SHEMA_PECHATI[strat],
         "sharpe_torgovyj": me["sharpe_trading"], "dohodnost_pct": t["ann_ret_pct"].mean(),
         "ekspoziciya_pct": t["exposure"].mean(), "sdelok_vhodov_v_god": t["trades_yr"].mean(),
         "prosadka_pct": -t["max_dd_pct"].mean(), "dolya_pribylnyh_dnej_pct": t["win_rate"].mean(),
@@ -76,7 +79,7 @@ def tablicy(poz, rf):
                     godam.append({"variant": v, "strategiya": strat, "god": y, "sharpe_ew": Y.metrics(e)["sharpe"],
                                   "dnej": len(e), "primechanie": "" if y != HVOST_GOD else
                                   f"{len(e)} дней, не годовой показатель"})
-    r = lambda df: df.round(4)  # noqa: E731
+    r = lambda df: df.round(ZNAKOV_CSV)  # noqa: E731
     return (r(pd.DataFrame(svod, columns=SVOD_KOLONKI)), r(pd.DataFrame(godam)), r(pd.DataFrame(tikeram)))
 
 

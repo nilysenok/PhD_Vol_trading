@@ -1,21 +1,20 @@
-"""L9a: отчёт владельцу OTCHET_A.md — формат чисел, соответствие таблицам, состав, отказы, мутации.
+"""L9: отчёт владельцу OTCHET_A.md — формат чисел, соответствие таблицам 1–3, состав, отказы, мутации.
 
 Известные ответы — руками из таблиц l6_svod.csv (комментарии у данных). Тесты в сеть не ходят, данные после 03.02.2026 не читают.
+Таблицы 4–9, «Главное», параметры — в test_l9_znacheniya.py и test_l9_glavnoe.py.
 """
-import csv
 import re
-import shutil
 import sys
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 import l9_format as F  # noqa: E402
 import l9_otchet as O  # noqa: E402
-
-TABLICY = F.TABL
+from test_l9_pomoshch import chislo, chitat, kopiya, kvant, pravit, razdel  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -23,65 +22,25 @@ def tekst():
     return O.sobrat()
 
 
-def kopiya(tmp_path):
-    d = tmp_path / "tables"
-    d.mkdir()
-    for imya in F.VHODY:
-        shutil.copy(TABLICY / f"{imya}.csv", d / f"{imya}.csv")
-    return d
-
-
-def pravit(f, izmenit):
-    """Перезаписать CSV: izmenit(rows) меняет список словарей на месте."""
-    with f.open(newline="", encoding="utf-8") as fh:
-        rd = csv.DictReader(fh)
-        pol, rows = rd.fieldnames, list(rd)
-    izmenit(rows)
-    with f.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=pol)
-        w.writeheader()
-        w.writerows(rows)
-
-
-def razdel(tekst, nachalo):
-    """Строки таблицы (без шапки) под заголовком, начинающимся с `nachalo`."""
-    lines = tekst.splitlines()
-    i = next(k for k, s in enumerate(lines) if s.startswith(nachalo))
-    out = []
-    for s in lines[i + 1:]:
-        if s.startswith("#"):
-            break
-        shapka = s.startswith(("| Показатель", "| Стратегия", "| Исключённая"))
-        if s.startswith("| ") and not shapka:
-            out.append([c.strip() for c in s.strip().strip("|").split(" | ")])
-    return out
-
-
-def chislo(s):
-    s = s.replace("%", "").replace("−", "-").replace("+", "").replace(",", ".").strip()
-    return Decimal(s)
-
-
-def kvant(v, nd):
-    return Decimal(v).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
-
-
 def nesovpadeniya_tablicy1(tekst, svod, period, nachalo):
-    """Каждое число таблицы 1/2 против l6_svod.csv: воспроизведено и отклонение — по строке, напечатано — как в таблице."""
+    """Каждое число таблицы 1/2 против l6_svod.csv: воспроизведено, отклонение, допуск и «в пределах» — по строке, напечатано — как есть."""
     rows = razdel(tekst, nachalo)
     sv = [r for r in svod if r["period"] == period]
     bad = []
     if len(rows) != len(sv):
         return [f"строк {len(rows)} вместо {len(sv)}"]
     for r, s in zip(rows, sv):
-        nd = 3 if s["pokazatel"] == "sharpe_skhema_pechati" else 2
+        nd = 3 if s["pokazatel"] in ("sharpe_skhema_pechati", "korrelyaciya") else 2
         if chislo(r[2]) != kvant(s["vosproizvedeno"], nd):
             bad.append(("воспроизведено", r[0]))
         if chislo(r[3]) != kvant(s["otklonenie_pct"], 2):
             bad.append(("отклонение", r[0]))
         if chislo(r[1]) != Decimal(s["napechatano"]):
             bad.append(("напечатано", r[0]))
-        if r[4] != s["v_predelah_5pct"]:
+        lo, hi = re.findall(r"−?\d+,\d+|−?\d+", r[4].replace("%", ""))
+        if (chislo(lo), chislo(hi)) != (Decimal(s["dopusk_min"]), Decimal(s["dopusk_max"])):
+            bad.append(("допуск", r[0]))
+        if r[5] != s["v_predelah_5pct"]:
             bad.append(("в пределах", r[0]))
     return bad
 
@@ -100,29 +59,56 @@ def test_format_okruglenie_polovina_vverh_i_nul_bez_minusa():
     assert F.fmt("0.0", 2, True, True) == "0,00 %"
 
 
+def test_format_odno_okruglenie_iz_shesti_znakov():
+    """L10: 2,219457 → 2,219 (двойное округление через 2,2195 дало бы 2,220); −0,311457 → −0,311."""
+    assert F.fmt("2.219457", 3) == "2,219"
+    assert F.fmt("-0.311457", 3) == "−0,311"
+    assert F.fmt("0.563464", 3) == "0,563"
+
+
 def test_format_pustoe_i_napechatannoe_kak_est():
     assert F.fmt("", 2) == F.NET
     assert F.fmt_kak_est("-1.9", True) == "−1,9 %"  # знаки напечатанного не добавляются
     assert F.fmt_kak_est("0.7") == "0,7"
+    assert F.fmt_stavka("21.0") == "21 %" and F.fmt_stavka("8.5") == "8,5 %"
+    assert F.znakov_v_pechati("0.7") == 1 and F.znakov_v_pechati("1.28") == 2
 
 
 def test_ochistit_daty_i_desyatichnye():
-    s = F.ochistit("0.741 → 0.7: хвост 05.01–03.02.2026 (27 дней), П2 длиннее, с 22.12.2025")
-    assert s == "0,741 → 0,7: хвост 5 января – 3 февраля 2026 (27 дней), период 2 длиннее, с 22 декабря 2025"
+    s = F.ochistit("0.741 → 0.7: хвост 05.01–03.02.2026 (27 дней), П2 длиннее, с 22.12.2025, изменение -0.0211 п. п.")
+    assert s == ("0,741 → 0,7: хвост 5 января – 3 февраля 2026 (27 дней), период 2 длиннее, с 22 декабря 2025, "
+                 "изменение −0,0211 п. п.")
     assert not re.search(r"\d\.\d", s)
 
 
+def test_sha256_odno_opredelenie():
+    """Своего определения хэша в l9_format нет: это функция l3_proverka."""
+    import l3_proverka
+    assert F.sha256 is l3_proverka.sha256
+
+
 def test_net_chisel_s_tochkoj_vne_gde_lezhit(tekst):
-    do8 = tekst.split("## 8. Где лежит")[0]
-    assert not re.findall(r"[0-9]\.[0-9]", do8)
-    assert not re.findall(r"\|\s*-\d", do8)  # ASCII-минус в начале ячейки
-    assert not re.findall(r"[a-z]+_[a-z]+", do8)  # имён столбцов и кодов значений нет
-    assert "nan" not in do8
+    do11 = tekst.split("## 11. Где лежит")[0]
+    assert not re.findall(r"[0-9]\.[0-9]", do11)
+    assert not re.findall(r"\|\s*-\d", do11)  # ASCII-минус в начале ячейки
+    bez_kodov = re.sub(r"`[^`]*`", "", do11)
+    assert not re.findall(r"[a-z]+_[a-z]+", bez_kodov)  # имён столбцов и кодов значений вне обратных кавычек нет
+
+
+def test_net_nan_i_net_dannyh_v_otchete(tekst):
+    assert not re.search(r"nan|нет данных", tekst, re.IGNORECASE)
+
+
+def test_pustaya_yachejka_tablicy_vidna_v_otchete_a_ne_zameneyna(tmp_path):
+    """Пропуск в таблице не подменяется нулём: в отчёте стоит «нет данных»."""
+    d = kopiya(tmp_path)
+    pravit(d / "l6_po_tikeram.csv", lambda rows: rows[1].update(dohodnost_god_pct=""))
+    assert F.NET in O.sobrat(d)
 
 
 # ---------- соответствие таблицам ----------
 def test_tablica1_i_2_raven_l6_svod(tekst):
-    svod = list(csv.DictReader((TABLICY / "l6_svod.csv").open(encoding="utf-8")))
+    svod = chitat("l6_svod")
     assert nesovpadeniya_tablicy1(tekst, svod, "P1", "### Таблица 1.") == []
     assert nesovpadeniya_tablicy1(tekst, svod, "P2", "### Таблица 2.") == []
 
@@ -132,15 +118,21 @@ def test_tablica1_oshibka_znaka_lovitsya(tmp_path, tekst):
     d = kopiya(tmp_path)
     pravit(d / "l6_svod.csv", lambda rows: rows[4].update(vosproizvedeno="1.8653"))  # S5, просадка (была −1,8653)
     tekst2 = O.sobrat(d)
-    svod = list(csv.DictReader((TABLICY / "l6_svod.csv").open(encoding="utf-8")))
-    assert nesovpadeniya_tablicy1(tekst2, svod, "P1", "### Таблица 1.") == [("воспроизведено", "S5: Просадка")]
+    bad = nesovpadeniya_tablicy1(tekst2, chitat("l6_svod"), "P1", "### Таблица 1.")
+    assert bad == [("воспроизведено", "S5: Просадка")]
 
 
 def test_tablica1_vne_5_procentov_s_prichinoj(tekst):
-    # известный ответ: S5 «сделок в год» период 1: 0,7414 против 0,7, +5,909 %, нет
+    # известный ответ: S5 «сделок в год» период 1: 0,7414 против 0,7, +5,909 %, допуск 0,665–0,735, нет
     r = [c for c in razdel(tekst, "### Таблица 1.") if c[0] == "S5: Сделок в год"][0]
-    assert r == ["S5: Сделок в год", "0,7", "0,74", "+5,91 %", "нет"]
+    assert r == ["S5: Сделок в год", "0,7", "0,74", "+5,91 %", "от 0,665 до 0,735", "нет"]
     assert "12 из 13" in tekst and "0,741 → 0,7" in tekst
+
+
+def test_tablica2_prichiny_iz_tablicy_a_ne_shablon_stavki(tekst):
+    """Под таблицей 2 — причины из столбца prichina (вклад AFLT +5,88 п. п.), шаблона «другая ставка» нет."""
+    assert "AFLT: дней в позиции 0 → 1" in tekst and "+5,8824 п. п." in tekst
+    assert "другая ставка" not in tekst
 
 
 def test_tablica3_17_strok_na_strategiyu_snachala_s5(tekst):
@@ -158,21 +150,21 @@ def test_tablica3_bumaga_bez_pozicij_pomechena(tekst):
     assert all(r[3] == "нет позиций" for r in rows if r[2] == "нет позиций")
 
 
-def test_tablica3_znacheniya_iz_l6_po_tikeram(tekst):
-    rows = {(r[0], r[1]): r for r in razdel(tekst, "### Таблица 3.")}
-    for t in csv.DictReader((TABLICY / "l6_po_tikeram.csv").open(encoding="utf-8")):
-        if t["period"] != "P1" or not t["sharpe_torgovyj"]:
-            continue
-        r = rows[(t["strategiya"], t["bumaga"])]
-        assert chislo(r[2]) == kvant(t["sharpe_torgovyj"], 3)
-        assert chislo(r[4]) == kvant(t["dohodnost_god_pct"], 2)
-        assert int(r[6]) == int(t["sdelok_vhodov"])
-
-
-def test_tablica6_17_strok_i_baza(tekst):
-    rows = razdel(tekst, "### Таблица 6.")
-    assert len(rows) == 18 and rows[0][0].startswith("Без исключений")
-    assert rows[0][1] == "1,217"  # l6_spravochnye: ravnye_17, P1, S5
+def test_tablica3_i_3b_znacheniya_iz_l6_po_tikeram(tekst):
+    for period, nach in (("P1", "### Таблица 3."), ("P2", "### Таблица 3б.")):
+        rows = {(r[0], r[1]): r for r in razdel(tekst, nach)}
+        for t in chitat("l6_po_tikeram"):
+            if t["period"] != period:
+                continue
+            r = rows[(t["strategiya"], t["bumaga"])]
+            if t["sharpe_torgovyj"]:
+                assert chislo(r[2]) == kvant(t["sharpe_torgovyj"], 3)
+                assert chislo(r[3]) == kvant(t["sharpe_stavka"], 3)
+            assert chislo(r[4]) == kvant(t["dohodnost_god_pct"], 2)
+            assert chislo(r[5]) == kvant(t["ekspoziciya_pct"], 2)
+            assert chislo(r[6]) == kvant(t["prosadka_pct"], 2)
+            assert int(r[7]) == int(t["sdelok_vhodov"])
+            assert chislo(r[8]) == kvant(t["sdelok_v_god"], 2)
 
 
 # ---------- отказы и сверка ----------
@@ -209,8 +201,3 @@ def test_check_lovit_izmenenie_tablicy(tmp_path):
     d = kopiya(tmp_path)
     pravit(d / "l7_svod.csv", lambda rows: rows[0].update(sharpe_ew="9.9999"))
     assert O.main(["--check", "--fajl", str(f), "--tablicy", str(d)]) == 1
-
-
-def test_sha256_vhodov_v_otchete(tekst):
-    for imya in F.VHODY:
-        assert F.sha256(TABLICY / f"{imya}.csv") in tekst

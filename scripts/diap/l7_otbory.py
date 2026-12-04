@@ -5,9 +5,9 @@ python3 scripts/diap/l7_otbory.py --vyhod <каталог> [--bez-rascheta] [--s
                                   [--stavka <csv|parquet>] [--tablicy <каталог>] [--processy 2]
 Варианты: V0 как в диссертации; V1 окно «до 1 января Y»; V2 комиссия отбора 0,05 %; V3 оба сразу.
 Оценка всех вариантов одинакова: комиссия 0,05 %, формулы печати. Прогнозы не нужны: B, C, D не считаются.
-Коды возврата: 0 — OK; 1 — расхождение (сверка, --check); 2 — отказ (хэши, даты после 03.02.2026, ставка).
-Манифест: позиции (входы, код позиций, SHA-256 файлов позиций и параметров) сверяются при --bez-rascheta;
-раздел «ocenka» (код оценки, ставка) от позиций не зависит и обновляется при записи таблиц (без --check).
+Коды возврата: 0 — OK; 1 — расхождение (сверка, --check); 2 — отказ (нет выхода, хэши, даты после 03.02.2026, ставка).
+Манифест: позиции (входы, код, SHA-256 файлов) сверяются при --bez-rascheta; раздел «ocenka» (код оценки, ставка) от позиций не
+зависит. Таблицы и «ocenka» пишет ТОЛЬКО обычный запуск (без --sverka, --proverka-svoda, --check): ключи проверки не пишут.
 """
 import argparse
 import json
@@ -79,10 +79,8 @@ def sverit_s_etalonom(pos):
     e = e[(e["approach"] == "A") & (e["test_year"] >= 2022)]
     k = ["strategy", "ticker", "test_year", "date"]
     m = pos[pos["variant"] == "V0"].merge(e, on=k, how="outer", suffixes=("_n", "_e"), indicator=True)
-    tolko = int((m["_merge"] != "both").sum())
-    b = m[m["_merge"] == "both"]
-    dp = float((b["position_n"] - b["position_e"]).abs().max())
-    dr = float((b["daily_gross_return_n"] - b["daily_gross_return_e"]).abs().max())
+    tolko, b = int((m["_merge"] != "both").sum()), m[m["_merge"] == "both"]
+    dp, dr = (float((b[f"{c}_n"] - b[f"{c}_e"]).abs().max()) for c in ("position", "daily_gross_return"))
     print(f"сверка V0 с L4 (A, 2022–2026): строк V0 {int((m['_merge'] != 'right_only').sum())}, "
           f"эталон {int((m['_merge'] != 'left_only').sum())}, только с одной стороны {tolko}, "
           f"max |Δ позиции| {dp}, max |Δ доходности| {dr}")
@@ -90,14 +88,14 @@ def sverit_s_etalonom(pos):
 
 
 def proverka_svoda(svod):
-    """16 строк; V0/П1 — Шарп при равных весах и по схеме печати совпадают с tables/l2_svod.csv (S5 1,217; S6 2,059)."""
+    """16 строк; V0/П1 — Шарп stage5 (среднее по бумагам с данными) и по схеме печати совпадают с tables/l2_svod.csv."""
     l2 = pd.read_csv(TABLICY / "l2_svod.csv").set_index("pokazatel")["vosproizvedeno"]
     ok = len(svod) == 16
     print(f"строк в l7_svod.csv: {len(svod)} (нужно 16)")
     ew = "Шарп {} A, равные веса, определение stage5 (среднее по бумагам со строкой на дату)"
     for st, pech_key in (("S5", "Шарп S5 A (W2_InvVol)"), ("S6", "Шарп S6 A (W1_EW)")):
         r = svod[(svod["variant"] == "V0") & (svod["strategiya"] == st) & (svod["period"] == "P1")].iloc[0]
-        for ours, key in ((r["sharpe_ew"], ew.format(st)), (r["sharpe_pechat"], pech_key)):
+        for ours, key in ((r["sharpe_srednee_po_bumagam_s_dannymi"], ew.format(st)), (r["sharpe_pechat"], pech_key)):
             same = abs(ours - l2[key]) < 0.0006
             ok &= bool(same)
             print(f"V0/П1 {key[:40]}: l7 {ours:.3f}, l2_svod {l2[key]:.3f} -> {'совпало' if same else 'НЕ СОВПАЛО'}")
@@ -116,7 +114,7 @@ def sverit_tablicy(tabl, katalog):
     ok = True
     for imya, df in tabl.items():
         f = katalog / imya
-        if not f.exists() or f.read_text() != df.to_csv(index=False):
+        if not f.exists() or f.read_text() != G.tekst_csv(df):
             print(f"РАСХОЖДЕНИЕ: {f} не совпал с пересчётом")
             ok = False
     return ok
@@ -137,6 +135,9 @@ def razobrat(argv):
 
 def poluchit_pozicii(a, t0):
     if a.bez_rascheta:
+        if not (a.vyhod / "manifest.json").exists():
+            raise pr.OtkazVhoda(f"нет {a.vyhod / 'manifest.json'}: позиции не посчитаны (vyhod/l7 не в git). Запустите полный прогон "
+                                f"без --bez-rascheta: python3 scripts/diap/l7_otbory.py --vyhod {a.vyhod} (около 20 минут, 2 процесса)")
         proverit_manifest(a.vyhod)
         return pd.read_parquet(a.vyhod / FAJLY_POZICIJ["pozicii_sha256"]), \
             pd.read_csv(a.vyhod / FAJLY_POZICIJ["parametry_sha256"])
@@ -161,6 +162,7 @@ def vypolnit(a, t0):
         ok &= sverit_s_etalonom(pos)
     if a.proverka_svoda:
         ok &= proverka_svoda(tabl["l7_svod.csv"])
+    proverka = a.sverka or a.proverka_svoda or a.check
     if a.check:
         ok &= sverit_tablicy(tabl, a.tablicy)
         m = json.loads((a.vyhod / "manifest.json").read_text())
@@ -168,16 +170,21 @@ def vypolnit(a, t0):
         if plohoe:
             print(f"РАСХОЖДЕНИЕ: код оценки или ставка не совпали с манифестом: {plohoe}")
             ok = False
-    else:
-        a.tablicy.mkdir(parents=True, exist_ok=True)
-        for imya, df in tabl.items():
-            df.to_csv(a.tablicy / imya, index=False)
-        m = json.loads((a.vyhod / "manifest.json").read_text())
-        m["ocenka"] = hashi_ocenki(a.stavka)
-        (a.vyhod / "manifest.json").write_text(json.dumps(m, indent=1, sort_keys=True))
-    if a.sverka or a.proverka_svoda or a.check:
+    if proverka:
         print("OK" if ok else "РАСХОЖДЕНИЕ")
+    else:  # пишет только обычный запуск
+        zapisat(tabl, a)
     return 0 if ok else 1
+
+
+def zapisat(tabl, a):
+    """Таблицы l7_*.csv и раздел «ocenka» манифеста — только обычный запуск."""
+    a.tablicy.mkdir(parents=True, exist_ok=True)
+    for imya, df in tabl.items():
+        (a.tablicy / imya).write_text(G.tekst_csv(df))
+    m = json.loads((a.vyhod / "manifest.json").read_text())
+    m["ocenka"] = hashi_ocenki(a.stavka)
+    (a.vyhod / "manifest.json").write_text(json.dumps(m, indent=1, sort_keys=True))
 
 
 def main(argv=None):

@@ -13,11 +13,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_vhod as I  # noqa: E402
+from a_obshchee import HVOST_GOD  # noqa: E402
 
 F_L4 = I.ROOT / "docs/plany/diap/vyhod/l4/parametry.csv"
 F_L7 = I.ROOT / "docs/plany/diap/vyhod/l7/parametry_A_varianty.csv"
-GOD_HVOST = 2026
+GOD_HVOST = HVOST_GOD
 CHAST = ("sig", "rm", "ex")
+NE_PODBIRAETSYA = "не подбирается в коде хвоста 2026"  # SIGNAL_GRIDS["S5"] = {}, у S6 только окно и dev (strategies_walkforward.py:83-84)
 
 
 def chitat():
@@ -38,15 +40,16 @@ def sverit_parametry(a, b):
 
 
 def parametry():
-    """170 строк: стратегия, бумага, год, число конфигураций и поля первой (sig_*, rm_*, ex_*), источник."""
+    """170 строк: стратегия, бумага, год, число конфигураций и поля первой (sig_*, rm_*, ex_*), источник, движок
+    (V41 — 2022–2025, V4 — хвост 2026)."""
     a, b = chitat()
-    p = pd.concat([a.assign(istochnik="L4"), b[b["test_year"] == GOD_HVOST].assign(istochnik="L7 V0")])
+    p = pd.concat([a.assign(istochnik="L4", dvizhok="V41"), b[b["test_year"] == GOD_HVOST].assign(istochnik="L7 V0", dvizhok="V4")])
     inv = {v: k for k, v in I.STRAT.items()}
     rows = []
     for r in p.sort_values(["strategy", "ticker", "test_year"]).itertuples():
         cfg = json.loads(r.parametry_json)
         row = {"strategiya": inv[r.strategy], "bumaga": r.ticker, "god_testa": int(r.test_year), "chislo_konfiguracij": len(cfg),
-               "istochnik": r.istochnik}
+               "istochnik": r.istochnik, "dvizhok": r.dvizhok}
         for pref, part in zip(CHAST, cfg[0]):
             row.update({f"{pref}_{k.lstrip('_')}": v for k, v in part.items()})
         rows.append(row)
@@ -58,6 +61,11 @@ def kratko(r):
     def g(k):
         v = r.get(k)
         return int(v) if isinstance(v, float) and v == v and v == int(v) and k.endswith(("set", "hold", "window")) else v
+    if r.get("dvizhok") == "V4":  # хвост 2026: движок V4, другой состав полей (l7_varianty.py:78-95)
+        sig = (f"pivot — {NE_PODBIRAETSYA}" if r["strategiya"] == "S5" else
+               f"VWAP-окно {g('sig_vwap_window')}, dev {g('sig_dev_mult')}, bias и фильтры — {NE_PODBIRAETSYA}")
+        return (f"{int(r['god_testa'])}: {int(r['chislo_konfiguracij'])} конф.; {sig}; "
+                f"atr tp {g('rm_tp_mult')} sl {g('rm_sl_mult')}; hold {g('rm_max_hold')}")
     if r["strategiya"] == "S5":
         sig = f"pivot {g('sig_pivot_period')} {g('sig_pivot_type')}, фильтры {g('sig_filter_set')}"
     else:

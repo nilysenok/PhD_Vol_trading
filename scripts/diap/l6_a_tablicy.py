@@ -5,7 +5,8 @@ python3 scripts/diap/l6_a_tablicy.py --check                        — свер
 python3 scripts/diap/l6_a_tablicy.py --check-svod                   — в l6_svod.csv по 13 строк на период, поля заполнены
 Данные позже 03.02.2026 не читаются: вход с такой строкой — отказ, код 2. --stavka: ряд обязан покрывать весь период
 расчёта (с 03.01.2022) и не содержать дат после 03.02.2026, иначе отказ, код 2. Определения показателей — l6_raschet.py (Д7).
-Код возврата 0 — расчёт исполнен (и сверка прошла).
+Порядок: L4 → L7 (`l7_otbory.py`, полный прогон ~20 минут) → L6; нет выхода L7 (vyhod/l7, не в git) — отказ, код 2, с указанием.
+Таблицы: числа — 6 знаков после запятой; l6_stavka.csv — отрезки ставки периода 2. Код возврата 0 — расчёт исполнен (и сверка прошла).
 """
 import argparse
 import sys
@@ -15,16 +16,20 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_param as P  # noqa: E402
+import l6_prichiny as Pr  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_sverka as S  # noqa: E402
+import l6_stavka as V  # noqa: E402
 import l6_tabl as T  # noqa: E402
 import l6_vhod as I  # noqa: E402
+from a_obshchee import HVOST_GOD, tekst_csv  # noqa: E402
 
 Y = R.Y
 OUT = I.ROOT / "docs/plany/diap/tables"
-NAMES = ["svod", "opredeleniya", "po_tikeram", "parametry", "po_godam", "spravochnye", "fig41_sverka", "vhody"]
-SVOD_COLS = ["period", "strategiya", "pokazatel", "napechatano", "vosproizvedeno", "otklonenie_pct", "v_predelah_5pct",
-             "sovpadaet_pri_okruglenii", "opredelenie", "istochnik", "prichina", "ryadom"]
+NAMES = ["svod", "opredeleniya", "po_tikeram", "parametry", "po_godam", "spravochnye", "stavka", "fig41_sverka", "vhody"]
+SVOD_COLS = ["period", "strategiya", "pokazatel", "napechatano", "dopusk_min", "dopusk_max", "vosproizvedeno", "otklonenie_pct",
+             "v_predelah_5pct", "sovpadaet_pri_okruglenii", "opredelenie", "istochnik", "prichina", "ryadom"]
+VYHOD_L7 = "python3 scripts/diap/l7_otbory.py --vyhod docs/plany/diap/vyhod/l7 (полный прогон идёт около 20 минут при двух процессах)"
 
 
 def vhody(stavka=None):
@@ -42,33 +47,41 @@ def _put(v):
     return str(v.relative_to(I.ROOT)) if v.is_relative_to(I.ROOT) else str(v)
 
 
+def proverit_nalichie():
+    """l6 читает выход L7 (параметры V0 за 2026), выход L4 (позиции П2), таблицу L2: нет — отказ с указанием, что запустить."""
+    net = [_put(f) for f in (P.F_L7, I.F_POZ, P.F_L4, I.F_USTOJ) if not f.exists()]
+    if net:
+        raise ValueError(f"нет входов: {', '.join(net)}. Порядок: L4 → L7 → L6. Выход L7 (vyhod/l7, не в git) строится: {VYHOD_L7}; "
+                         "выход L4 и таблица L2 — своими листами")
+
+
 def postroit(stavka=None):
     """Все таблицы в памяти. Возвращает (таблицы, контекст для сверки)."""
+    proverit_nalichie()
     dd = {"P1": I.pozicii_p1(), "P2": I.pozicii_p2()}
     rf_pech = I.stavka_umolchanie()
     rf = I.stavka_iz_faila(stavka) if stavka else rf_pech
     yrs = {"P1": Y.OOS_YEARS, "P2": R.YEARS}
     res = {p: {st: R.pokazateli(st, dd[p][st], rf, yrs[p]) for st in ("S5", "S6")} for p in dd}
-    sv = []
+    kont, sv = Pr.kontekst(res, dd, rf), []
     for p in dd:
-        sv += T.svod({st: res[p][st] for st in res[p]}, p)
-        sv.append(T.korr_row(p, dd[p]["S5"], dd[p]["S6"], rf))
+        sv += T.svod({st: res[p][st] for st in res[p]}, p, kont)
+        sv.append(T.korr_row(p, dd[p]["S5"], dd[p]["S6"], rf, kont))
     god = []
     for st in ("S5", "S6"):
         for r in R.po_godam(st, dd["P2"][st], rf):
-            hv = "27 дней, не годовой показатель" if r["god"] == 2026 else ""
+            hv = f"{kont['dnej_hvosta']} дней, не годовой показатель" if r["god"] == HVOST_GOD else ""
             god.append({"strategiya": st, **r, "pometka": "; ".join(x for x in (r["pometka"], hv) if x)})
     par = P.parametry()
     tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res["P1"], dd["P1"]),
           "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par) for p in dd]), "parametry": par,
           "po_godam": pd.DataFrame(god), "spravochnye": S.spravochnye(dd, rf, I.stavka_diagnostika()),
+          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max()),
           "fig41_sverka": T.sverka_fig(res["P1"]), "vhody": vhody(stavka)}
     return tb, {"dd": dd, "res": res, "rf": rf}
 
 
-def tekst(df):
-    """CSV: числа с плавающей точкой округлены до 4 знаков (9.26e-08 → 0.0), без экспоненты."""
-    return df.round(4).to_csv(index=False)
+tekst = tekst_csv  # одно определение текста таблиц (6 знаков после запятой) — a_obshchee
 
 
 def zapisat(tb):

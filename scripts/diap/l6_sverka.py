@@ -8,17 +8,10 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
+from l6_stavka import EW, W2, stroki_hvosta  # noqa: E402
+from l6_stavka import stroka as _stroka  # noqa: E402
 
 Y = R.Y
-
-
-EW = "ravnye_vesa_stage5"
-W2 = "pechat_W2_InvVol"
-
-
-def _stroka(tip, per, st, sk, tk, m, b):
-    return {"tip": tip, "period": per, "strategiya": st, "skhema": sk, "isklyucheno": tk, "sharpe_stavka": m["sharpe"],
-            "sharpe_torgovyj": m["sharpe_trading"], "bazovyj_sharpe_stavka": b["sharpe"], "delta": m["sharpe"] - b["sharpe"]}
 
 
 def _bez_pechat(d, rf, per, st):
@@ -32,25 +25,31 @@ def _bez_pechat(d, rf, per, st):
     return rows
 
 
+def _stage5(d, rf, tk=None):
+    """Определение stage5 (среднее по бумагам со строкой на дату) — только для сверки с msp_results и l2_ustojch_bumagi."""
+    return Y.metrics(Y.portfolio_ew(d if tk is None else d[d["ticker"] != tk], rf))
+
+
 def spravochnye(dd, rf, rf_diag):
-    """(а) равные веса по 17 бумагам; (б) без каждой бумаги — равные веса (stage5) и для S5 схема печати W2_InvVol;
-    диагностика ставки по датам вступления."""
+    """(а) равные веса W1_EW (делитель 17); (б) без каждой бумаги — равные веса (делитель 16) и для S5 схема печати W2_InvVol;
+    диагностика ставки по датам вступления; ставка хвоста как в конце 2025 (l6_stavka). stage5 — отдельный столбец."""
     rows = []
     for per in ("P1", "P2"):
         for st in ("S5", "S6"):
             d = dd[per][st]
-            base = Y.metrics(Y.portfolio_ew(d, rf))
-            rows.append(_stroka("ravnye_17", per, st, EW, "", base, base))
-            rows += [_stroka("bez_bumagi", per, st, EW, tk, R.bez_bumagi(d, rf, tk), base) for tk in sorted(d["ticker"].unique())]
+            base = Y.metrics(R.portfel_ravnye(d, rf))
+            rows.append(_stroka("ravnye_17", per, st, EW, "", base, base, _stage5(d, rf)))
+            rows += [_stroka("bez_bumagi", per, st, EW, tk, R.bez_bumagi(d, rf, tk), base, _stage5(d, rf, tk))
+                     for tk in sorted(d["ticker"].unique())]
             rows += _bez_pechat(d, rf, per, st) if st == "S5" else []  # у S6 «без бумаги» — только равные веса, как в L6
     for st in ("S5", "S6"):
         d = dd["P1"][st]
-        schemes = [(EW, lambda r: Y.portfolio_ew(d, r))]
+        schemes = [(EW, lambda r: R.portfel_ravnye(d, r))]
         if st == "S5":  # у S6 схема печати = равные веса (строка выше)
             schemes.append((W2, lambda r: R.portfel_pechat(st, d, r, Y.OOS_YEARS)))
         for sk, f in schemes:
             rows.append(_stroka("diagnostika_stavka_vstuplenie", "P1", st, sk, "", Y.metrics(f(rf_diag)), Y.metrics(f(rf))))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows + stroki_hvosta(dd, rf))
 
 
 def _ok(mine, theirs, dec):
@@ -112,7 +111,7 @@ def sverit_ustojch(sprav):
     bad = []
     for st in ("S5", "S6"):
         sel = (sprav.tip == "bez_bumagi") & (sprav.period == "P1") & (sprav.strategiya == st) & (sprav.skhema == EW)
-        mine = sprav[sel].set_index("isklyucheno")["sharpe_stavka"]
+        mine = sprav[sel].set_index("isklyucheno")["sharpe_srednee_po_bumagam_s_dannymi"]  # stage5, как в l2_ustojch
         th = u[u.strategiya == st].set_index("klyuch")["sharpe"]
         if set(mine.index) != set(th.index):
             bad.append(f"{st} l2_ustojch: набор бумаг")

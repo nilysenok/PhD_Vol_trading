@@ -64,10 +64,10 @@ def test_l6_po_godam_sharpe_srez_ryada_za_ves_period():
     """Шарп года = срез года из ряда всего периода: комиссия на границе года учтена, ряд не пересобирается по году."""
     d = mk()
     r = {x["god"]: x for x in R.po_godam("S6", d, RF365, years=[2023, 2024])}
-    ew = Y.portfolio_ew(d, RF365)
+    ew = R.portfel_ravnye(d, RF365)  # L10: «равные веса» = W1_EW (на одной бумаге совпадает со stage5, число прежнее)
     for y in (2023, 2024):
         assert r[y]["sharpe_ravnye_vesa"] == pytest.approx(Y.metrics(ew[ew.index.year == y])["sharpe"], abs=1e-12)
-    god24 = Y.portfolio_ew(d[d["date"].dt.year == 2024], RF365)  # пересборка на строках года: комиссия 01.01 теряется
+    god24 = R.portfel_ravnye(d[d["date"].dt.year == 2024], RF365)  # пересборка на строках года: комиссия 01.01 теряется
     assert Y.metrics(god24)["sharpe"] != pytest.approx(r[2024]["sharpe_ravnye_vesa"], abs=1e-6)
 
 
@@ -184,7 +184,8 @@ def test_l6_chislo_strok_170_i_68():
     assert A.sverit_chislo_strok({**ok, "po_tikeram": pd.DataFrame({"parametry_po_godam": [""] * 68})})  # без параметров
 
 
-# ── запись CSV: без экспоненты, 4 знака ───────────────────────────────────────────────────────────────────────
-def test_l6_tekst_okruglyaet_do_4_znakov_bez_eksponenty():
-    t = A.tekst(pd.DataFrame({"a": [9.26028e-08, 1.23456789, 3.0], "b": ["x", "y", "z"], "n": [1, 2, 3]}))
-    assert "e-" not in t and t.splitlines()[1] == "0.0,x,1" and t.splitlines()[2] == "1.2346,y,2"
+# ── запись CSV: без экспоненты, 6 знаков (L10; было 4 — отчёт округлял второй раз и ошибался в последней цифре) ────────
+def test_l6_tekst_okruglyaet_do_6_znakov_bez_eksponenty():
+    t = A.tekst(pd.DataFrame({"a": [9.26028e-08, 1.23456789, 3.0, 2.2194649], "b": ["x", "y", "z", "w"], "n": [1, 2, 3, 4]}))
+    assert "e-" not in t and t.splitlines()[1] == "0.0,x,1" and t.splitlines()[2] == "1.234568,y,2"
+    assert t.splitlines()[4] == "2.219465,w,4"  # не 2,2195 (4 знака): последняя цифра для округления в отчёте сохранена

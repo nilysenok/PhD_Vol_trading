@@ -9,8 +9,11 @@
   просадка        max(пик − cumsum) чистой доходности, %; в таблицах — отрицательное число (stage5_msp.py:141-144);
   доля прибыльных доля дней с позицией, где чистая доходность > 0 (stage5_msp.py:147-148);
   Шарп по схеме печати  портфель stage5b (пропуск = 0, делитель 17; источник — msp/perstrat_results.csv):
-                  S5 W2_InvVol, S6 W1_EW; Шарп при равных весах — stage5 (среднее по бумагам со строкой на дату;
-                  msp/msp_results.csv). Шарп по годам — срез года из ряда портфеля за весь период;
+                  S5 W2_InvVol, S6 W1_EW; Шарп по годам — срез года из ряда портфеля за весь период;
+  Шарп при равных весах  тоже stage5b W1_EW: пропуск = 0, делитель всегда число бумаг (17; без одной бумаги 16) —
+                  «равные веса по всем 17 бумагам»; у S6 совпадает со схемой печати. Определение stage5 (среднее по
+                  бумагам со строкой на дату; msp_results.csv, l2_ustojch_bumagi.csv) — только столбец
+                  sharpe_srednee_po_bumagam_s_dannymi, для сверки с файлами печати;
   доходность в годах: торговая — без ставки; полная — со ставкой на свободный капитал (portfolio_total).
 Комиссия 0,05 % (Y.COMM).
 """
@@ -24,7 +27,8 @@ import l2_sdelki as K  # noqa: E402
 import l2_vesa as V  # noqa: E402
 import l2_yadro as Y  # noqa: E402
 import l6_vhod as I  # noqa: E402
-from a_obshchee import SHEMA_PECHATI, YEARS, portfel_pechat, portfel_vesa  # noqa: E402,F401  (портфель — один, в a_obshchee)
+from a_obshchee import (SHEMA_PECHATI, VES_MIN, YEARS, portfel_pechat, portfel_ravnye,  # noqa: E402,F401
+                        portfel_vesa, vesa_po_godam)  # портфели и веса — одни, в a_obshchee
 
 
 def metriki_bumagi(d, rf, comm=Y.COMM):
@@ -51,23 +55,24 @@ def metriki_bumagi(d, rf, comm=Y.COMM):
 
 def pokazateli(st, d, rf, years=YEARS):
     """Шесть показателей печати: Шарп схемы печати и пять средних по 17 бумагам (stage5: нули входят);
-    sharpe_ravnye — Шарп при равных весах (stage5), справочно."""
+    sharpe_ravnye — Шарп при равных весах (W1_EW), sharpe_srednee — определение stage5; оба справочно."""
     tbl = metriki_bumagi(d, rf)
     port = portfel_pechat(st, d, rf, years)
-    return {"sharpe": Y.metrics(port)["sharpe"], "sharpe_ravnye": Y.metrics(Y.portfolio_ew(d, rf))["sharpe"], "ann_ret_pct": tbl["ann_ret_pct"].mean(),
+    return {"sharpe": Y.metrics(port)["sharpe"], "sharpe_ravnye": Y.metrics(portfel_ravnye(d, rf, years))["sharpe"],
+            "sharpe_srednee": Y.metrics(Y.portfolio_ew(d, rf))["sharpe"], "ann_ret_pct": tbl["ann_ret_pct"].mean(),
             "exposure": tbl["exposure"].mean(), "trades_yr": tbl["trades_yr"].mean(),
             "max_dd_pct": -tbl["max_dd_pct"].mean(), "win_rate": tbl["win_rate_dney"].mean()}, tbl, port
 
 
 def korrelyaciya(d5, d6, rf):
-    """Корреляция дневных торговых доходностей портфелей S5 и S6 (равные веса, stage5); со ставкой — рядом."""
-    a, b = Y.portfolio_ew(d5, rf), Y.portfolio_ew(d6, rf)
+    """Корреляция дневных торговых доходностей портфелей S5 и S6 (равные веса W1_EW); со ставкой — рядом."""
+    a, b = portfel_ravnye(d5, rf), portfel_ravnye(d6, rf)
     return {k: float(a[k].corr(b[k])) for k in ("portfolio_return", "portfolio_total")}
 
 
 def bez_bumagi(d, rf, tk):
-    """Равные веса без одной бумаги (stage5)."""
-    return Y.metrics(Y.portfolio_ew(d[d["ticker"] != tk], rf))
+    """Равные веса без одной бумаги: W1_EW, делитель 16."""
+    return Y.metrics(portfel_ravnye(d[d["ticker"] != tk], rf))
 
 
 def sdelok_po_godam(d):
@@ -93,25 +98,36 @@ def nulevaya_vol(d, years=YEARS):
     return out
 
 
+def bumagi_s_vesom(d, w, god):
+    """Схема печати в году: бумаги с весом > 1e-6, из них — те, что торгуют в этом году (хоть один день |позиция| > 0)."""
+    s = d[d["date"].dt.year == god]
+    torg = set(s.loc[s["position"].abs() > 0, "ticker"])
+    veshchie = sorted(w.index[w > VES_MIN])
+    iz_nih = [t for t in veshchie if t in torg]
+    return {"bumag_s_vesom": len(veshchie), "bumag_s_vesom_torguyut": len(iz_nih),
+            "bumagi_s_vesom": " ".join(veshchie), "bumagi_s_vesom_torguyut": " ".join(iz_nih)}
+
+
 def po_godam(st, d, rf, years=YEARS):
     """Шарп и показатели по календарным годам; ряды считаются на всём периоде, режутся по году (комиссия на границе
     года учтена, как в L7). Доходность — два столбца: торговая (без ставки) и полная (со ставкой на свободный капитал)."""
-    ew, pech = Y.portfolio_ew(d, rf), portfel_pechat(st, d, rf, years)
-    (otr, vh), nv = sdelok_po_godam(d), nulevaya_vol(d, years)
+    ew, pech = portfel_ravnye(d, rf, years), portfel_pechat(st, d, rf, years)
+    (otr, vh), nv, ves = sdelok_po_godam(d), nulevaya_vol(d, years), vesa_po_godam(d, SHEMA_PECHATI[st], years)
     rows = []
     for y in years:
         e, p = ew[ew.index.year == y], pech[pech.index.year == y]
         if not len(e):
             continue
         me, mp = Y.metrics(e), Y.metrics(p)
-        plosk = bool(nv[y]) and abs(mp["sharpe"]) < 1e-3
+        sv = bumagi_s_vesom(d, ves[y], y)
+        plosk = sv["bumag_s_vesom_torguyut"] == 0
         rows.append({"god": y, "dnej": len(e), "sharpe_ravnye_vesa": me["sharpe"], "sharpe_skhema_pechati": mp["sharpe"],
                      "sharpe_torgovyj_ravnye_vesa": me["sharpe_trading"], "sharpe_torgovyj_skhema_pechati": mp["sharpe_trading"],
                      "dohodnost_torgovaya_pct": float(e["portfolio_return"].sum() * 100),
                      "dohodnost_polnaya_pct": float(e["portfolio_total"].sum() * 100),
                      "ekspoziciya_pct": me["exposure"], "sdelok_vhodov_goda": vh.get(y, 0),
                      "sdelok_otrezkov_goda": int(otr.get(y, 0)),
-                     "bumag_s_nulevoj_vol_v_obuchenii": "" if nv[y] is None else nv[y],
+                     "bumag_s_nulevoj_vol_v_obuchenii": "" if nv[y] is None else nv[y], **sv,
                      "pometka": "плоский портфель: вес только у бумаг без позиций, Шарп 0 по построению, не оценка; "
                                   "торговый Шарп схемы — на весах ~1e-10, тоже не оценка" if plosk else ""})
     return rows

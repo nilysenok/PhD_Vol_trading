@@ -72,8 +72,10 @@ def _ozhidaemoe(pos, dni):
         exc = tot - RF / 365 * cal
         base = r.values if torg else tot
         return float(np.mean(r.values if torg else exc) * sqrt(252) / np.std(base, ddof=1))
-    return {"sharpe_ew": sharpe(ew_r, ew_e), "sharpe_pechat": sharpe(pe_r, pe_e),
-            "sharpe_torgovyj": sharpe(ew_r, ew_e, torg=True), "dohodnost_pct": np.mean(st["ret"]),
+    # L10 (Д7): «равные веса» — формула stage5b W1_EW (пропуск = 0, делитель 3); stage5 — отдельный столбец
+    return {"sharpe_ew": sharpe(pe_r, pe_e), "sharpe_srednee_po_bumagam_s_dannymi": sharpe(ew_r, ew_e),
+            "sharpe_pechat": sharpe(pe_r, pe_e),
+            "sharpe_torgovyj": sharpe(pe_r, pe_e, torg=True), "dohodnost_pct": np.mean(st["ret"]),
             "ekspoziciya_pct": np.mean(st["exp"]), "sdelok_vhodov_v_god": np.mean(st["trd"]),
             "prosadka_pct": -np.mean(st["dd"]), "dolya_pribylnyh_dnej_pct": np.mean(st["win"]),
             "sdelok_vhodov": sum(st["ent"]), "sdelok_otrezkov": sum(st["ot"]), "bumag_bez_pozicij": 1,
@@ -94,11 +96,12 @@ def test_l7_ocenka_izvestnyj_otvet_kazhdyj_stolbec(strat):
     assert row["prosadka_pct"] <= 0
 
 
-def test_l7_sharpe_ew_i_pechat_raznye_pri_propuske_dat():
-    """Определение stage5 (среднее по бумагам со строкой) и stage5b (пропуск = 0, делитель 3) дают разные числа."""
+def test_l7_sharpe_ew_ravno_skheme_pechati_s6_a_stage5_otdelno_pri_propuske_dat():
+    """«Равные веса» = stage5b W1_EW: у S6 совпадает со схемой печати; stage5 (среднее по бумагам со строкой) — другое число."""
     pos, dni = _pozicii()
     _, _, row, _ = O.ocenit(pos, _rf(dni), "S6", Y.LAST)
-    assert abs(row["sharpe_ew"] - row["sharpe_pechat"]) > 0.05
+    assert abs(row["sharpe_ew"] - row["sharpe_pechat"]) < 1e-12
+    assert abs(row["sharpe_ew"] - row["sharpe_srednee_po_bumagam_s_dannymi"]) > 0.05
 
 
 def test_l7_otrezki_sovpadayut_s_zhurnalom_sdelok():

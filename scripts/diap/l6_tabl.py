@@ -7,6 +7,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_param as P  # noqa: E402
+import l6_prichiny as Pr  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
 
@@ -24,53 +25,56 @@ OPR = {"sharpe": "mean(excess)·√252/std(total, ddof=1), портфель сх
        "trades_yr": "среднее по 17 бумагам: входы из нуля/(n_дней/252); бумаги без входов — нули (stage5_msp.py:137-138)",
        "max_dd_pct": "минус среднее по 17 бумагам: max(пик − cumsum) чистой доходности бумаги, % (stage5_msp.py:141-144)",
        "win_rate": "среднее по 17 бумагам: доля дней с позицией и чистой доходностью > 0 (stage5_msp.py:147-148); бумаги без позиций — нули",
-       "korrelyaciya": "corr дневных торговых доходностей портфелей S5 и S6, равные веса (stage5), без ставки"}
+       "korrelyaciya": "corr дневных торговых доходностей портфелей S5 и S6, равные веса W1_EW (пропуск = 0, делитель 17), без ставки"}
 IST = {"P1": "wf_positions_A.parquet (S5, S6), цены/ставка сохранённые; формулы stage5_msp.py → per_ticker_stats.csv",
        "P2": "pozicii_S5S6_daily.parquet (approach A, 2022–2026); ставка: сохранённая до 30.12.2025, далее по датам вступления"}
 
 
-def _prichina(per, pr, v, dec, v5, rnd):
+def _prichina(v, dec, v5, rnd):
+    """Период 1 и совпавшие при округлении: что именно не сошлось (для периода 2 — плюс вклад из данных, l6_prichiny)."""
     if v5 and rnd:
         return ""
     if rnd and not v5:
         return f"{v:.3f} → {round(v, dec)} при округлении до {dec} зн.: вне ±5 % от несокруглённого, но печать совпадает при округлении"
-    base = "не совпадает и при округлении"
-    return base + ("; П2 длиннее печати: хвост 05.01–03.02.2026 (27 дней), другая ставка в хвосте" if per == "P2" else "")
+    return "не совпадает и при округлении"
 
 
 def _ryadom(torg, x):
-    """Рядом с Шарпом схемы печати: торговый (без ставки) и при равных весах (stage5, msp_results.csv)."""
-    s = f"торговый Шарп без ставки (та же схема): {torg:.3f}"
-    return s + (f"; Шарп при равных весах (stage5): {x['sharpe_ravnye']:.4f}" if "sharpe_ravnye" in x else "")
+    """Рядом с Шарпом схемы печати: торговый (без ставки), при равных весах (W1_EW) и определение stage5 (msp_results.csv)."""
+    s = f"торговый Шарп без ставки (та же схема): {torg:.6f}"
+    if "sharpe_ravnye" in x:
+        s += f"; Шарп при равных весах (W1_EW, делитель 17): {x['sharpe_ravnye']:.6f}"
+    return s + (f"; среднее по бумагам с данными (stage5, msp_results.csv): {x['sharpe_srednee']:.6f}" if "sharpe_srednee" in x else "")
 
 
-def svod(res, per):
-    """12 строк: 6 показателей × S5, S6 (+ корреляция — korr_row). res[st] = (pokazateli, tbl, port)."""
+def _stroka_svoda(per, st, k, pr, v, dec, kont, x_ryadom=""):
+    """Одна строка l6_svod: напечатанное, допуск ±5 %, воспроизведённое, отклонение, причина. kont — контекст периода 2."""
+    dev = (v - pr) / abs(pr) * 100
+    v5, rnd = abs(dev) <= 5.0, abs(round(v, dec) - pr) < 1e-9
+    prichina = _prichina(v, dec, v5, rnd)
+    if per == "P2" and kont and not rnd:
+        prichina += "; " + (Pr.prichina_korr(v, kont) if k == "korrelyaciya" else Pr.prichina_p2(st, k, kont))
+    return {"period": per, "strategiya": st, "pokazatel": NAME.get(k, k), "napechatano": pr, "dopusk_min": min(pr * 0.95, pr * 1.05),
+            "dopusk_max": max(pr * 0.95, pr * 1.05), "vosproizvedeno": v, "otklonenie_pct": dev, "v_predelah_5pct": "да" if v5 else "нет",
+            "sovpadaet_pri_okruglenii": "да" if rnd else "нет", "opredelenie": OPR[k], "istochnik": IST[per],
+            "prichina": prichina, "ryadom": x_ryadom}
+
+
+def svod(res, per, kont=None):
+    """12 строк: 6 показателей × S5, S6 (+ корреляция — korr_row). res[st] = (pokazateli, tbl, port); kont — l6_prichiny.kontekst."""
     rows = []
     for st in ("S5", "S6"):
         x, tbl, port = res[st]
         torg = Y.metrics(port)["sharpe_trading"]
-        for k, pr in PRINT[st].items():
-            v, dec = float(x[k]), DEC[k]
-            dev = (v - pr) / abs(pr) * 100
-            v5, rnd = abs(dev) <= 5.0, abs(round(v, dec) - pr) < 1e-9
-            rows.append({"period": per, "strategiya": st, "pokazatel": NAME[k], "napechatano": pr, "vosproizvedeno": round(v, 4),
-                         "otklonenie_pct": round(dev, 3), "v_predelah_5pct": "да" if v5 else "нет",
-                         "sovpadaet_pri_okruglenii": "да" if rnd else "нет", "opredelenie": OPR[k], "istochnik": IST[per],
-                         "prichina": _prichina(per, pr, v, dec, v5, rnd),
-                         "ryadom": _ryadom(torg, x) if k == "sharpe" else ""})
+        rows += [_stroka_svoda(per, st, k, pr, float(x[k]), DEC[k], kont, _ryadom(torg, x) if k == "sharpe" else "")
+                 for k, pr in PRINT[st].items()]
     return rows
 
 
-def korr_row(per, d5, d6, rf):
+def korr_row(per, d5, d6, rf, kont=None):
     c = R.korrelyaciya(d5, d6, rf)
-    v = c["portfolio_return"]
-    dev = (v - PRINT_CORR) / PRINT_CORR * 100
-    v5, rnd = abs(dev) <= 5.0, abs(round(v, 2) - PRINT_CORR) < 1e-9
-    return {"period": per, "strategiya": "S5-S6", "pokazatel": "korrelyaciya", "napechatano": PRINT_CORR, "vosproizvedeno": round(v, 4),
-            "otklonenie_pct": round(dev, 3), "v_predelah_5pct": "да" if v5 else "нет",
-            "sovpadaet_pri_okruglenii": "да" if rnd else "нет", "opredelenie": OPR["korrelyaciya"], "istochnik": IST[per],
-            "prichina": _prichina(per, PRINT_CORR, v, 2, v5, rnd), "ryadom": f"с учётом ставки (portfolio_total): {c['portfolio_total']:.3f}"}
+    return _stroka_svoda(per, "S5-S6", "korrelyaciya", PRINT_CORR, c["portfolio_return"], 2, kont,
+                         f"с учётом ставки (portfolio_total): {c['portfolio_total']:.6f}")
 
 
 def _per_ticker(tbl, key, divisor, agg, n_dates):
@@ -95,24 +99,27 @@ def _win(tbl, base, agg):
 
 
 def opredeleniya(res, d):
-    """Все разумные определения «сделок в год» и «доли прибыльных» для S5, S6 в П1; какое стоит в per_ticker_stats.csv."""
+    """Все разумные определения «сделок в год» и «доли прибыльных» для S5, S6 в П1: значение, даёт ли оно напечатанное при округлении
+    до точности печати (отдельно S5 и S6) и какое определение стоит в генераторе печати (`stoit_v_per_ticker_stats` — «да» у одного)."""
     rows = []
     nd = {st: d[st]["date"].nunique() for st in ("S5", "S6")}
+
+    def stroka(pok, osnova, delitel, ag, znach, pech, std, kod):
+        daet = {st: "да" if abs(round(znach[st], 1) - pech[st]) < 1e-9 else "нет" for st in ("S5", "S6")}
+        return {"period": "P1", "pokazatel": pok, "osnova": osnova, "delitel": delitel, "usrednenie": ag, **znach,
+                "napechatano_S5": pech["S5"], "napechatano_S6": pech["S6"], "daet_napechatannoe_S5": daet["S5"],
+                "daet_napechatannoe_S6": daet["S6"], "stoit_v_per_ticker_stats": "да" if std else "нет", "stroka_koda": kod if std else ""}
     for ev, key in (("vhody_iz_nulya", "vhodov_iz_nulya"), ("otrezki_odnogo_znaka", "sdelok")):
         for dl in ("4_kalendarnyh_goda", "n_dnej/252"):
             for ag in ("srednee_po_17", "srednee_po_bumagam_s_poziciyami", "portfel_celikom"):
                 std = (ev, dl, ag) == ("vhody_iz_nulya", "n_dnej/252", "srednee_po_17")
-                rows.append({"pokazatel": "sdelok_v_god", "osnova": ev, "delitel": dl, "usrednenie": ag,
-                             **{st: round(_per_ticker(res[st][1], key, dl, ag, nd[st]), 4) for st in ("S5", "S6")},
-                             "napechatano_S5": 0.7, "napechatano_S6": 2.0, "stoit_v_per_ticker_stats": "да" if std else "нет",
-                             "stroka_koda": "stage5_msp.py:137-138 (входы из нуля; n_years = n/BPY); среднее по 17 — вне кода" if std else ""})
+                rows.append(stroka("sdelok_v_god", ev, dl, ag, {st: _per_ticker(res[st][1], key, dl, ag, nd[st]) for st in ("S5", "S6")},
+                                   {"S5": 0.7, "S6": 2.0}, std, "stage5_msp.py:137-138 (входы из нуля; n_years = n/BPY); среднее по 17 — вне кода"))
     for base in ("dni_s_poziciej", "sdelki"):
         for ag in ("srednee_po_17", "srednee_po_bumagam_s_poziciyami", "vse_vmeste"):
             std = (base, ag) == ("dni_s_poziciej", "srednee_po_17")
-            rows.append({"pokazatel": "dolya_pribylnyh", "osnova": base, "delitel": "", "usrednenie": ag,
-                         **{st: round(_win(res[st][1], base, ag), 4) for st in ("S5", "S6")},
-                         "napechatano_S5": 57.8, "napechatano_S6": 61.4, "stoit_v_per_ticker_stats": "да" if std else "нет",
-                         "stroka_koda": "stage5_msp.py:146-148 (дни с |pos|>0, net>0); среднее по 17 — вне кода" if std else ""})
+            rows.append(stroka("dolya_pribylnyh", base, "", ag, {st: _win(res[st][1], base, ag) for st in ("S5", "S6")},
+                               {"S5": 57.8, "S6": 61.4}, std, "stage5_msp.py:146-148 (дни с |pos|>0, net>0); среднее по 17 — вне кода"))
     return pd.DataFrame(rows)
 
 
@@ -141,9 +148,9 @@ def sverka_fig(res):
             mean_csv = float(sub[col].mean()) * sgn
             ours = float(res[st][1][{"win_rate": "win_rate_dney"}.get(col, col)].mean()) * sgn
             rows.append({"strategiya": st, "massiv": nm, "n_bumag_csv": len(sub), "v_fig": f[nm][i],
-                         "srednee_csv": round(mean_csv, 4), "okrugleno_do_1": round(mean_csv, 1),
+                         "srednee_csv": mean_csv, "okrugleno_do_1": round(mean_csv, 1),
                          "sovpadaet": "да" if abs(round(mean_csv, 1) - f[nm][i]) < 1e-9 else "нет",
-                         "srednee_nashe_neokrugl": round(ours, 4)})
+                         "srednee_nashe_neokrugl": ours})
     return pd.DataFrame(rows)
 
 

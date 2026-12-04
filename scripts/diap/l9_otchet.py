@@ -10,6 +10,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import l9_format as FM  # noqa: E402
+import l9_glavnoe as G  # noqa: E402
+import l9_konec as K  # noqa: E402
+import l9_parametry as P  # noqa: E402
 import l9_razdely_a as A  # noqa: E402
 import l9_razdely_b as B  # noqa: E402
 from l9_format import ROOT, TABL, Otkaz, zagruzit  # noqa: E402
@@ -21,33 +25,40 @@ def sobrat(papka=None):
     """Текст отчёта целиком из таблиц каталога `papka` (по умолчанию docs/plany/diap/tables)."""
     papka = Path(papka) if papka else TABL
     d = zagruzit(papka)
-    p1, p2 = A.period_iz_svoda(d, "P1"), A.period_iz_svoda(d, "P2")
-    n = sum(1 for r in d["l6_po_tikeram"] if r["strategiya"] == "S5" and r["period"] == "P1")
+    p1, p2 = FM.period_iz_svoda(d, "P1"), FM.period_iz_svoda(d, "P2")
+    n = FM.chislo_bumag(d)
     periody = [("P1", "Период 1"), ("P2", "Период 2")]
+    dop = G.dobavleno_dnej(d)
     t = ["# Подход A: S5 (Pivot Points) и S6 (VWAP) — напечатанное и воспроизведённое", "",
          "Статус: проверка напечатанного, до аудита. Числа получены на одной выборке без честной половины: "
-         "потолок, не оценка вне выборки. Дата сборки не пишется.", "",
+         "потолок, не оценка вне выборки.", "",
          f"Период 1: {p1}. Период 2: {p2}. Показатели — в процентах, Шарп — с тремя знаками. "
          "Напечатанные числа показаны так, как они стоят в тексте диссертации.", ""]
-    t += ["## 1. Напечатано и воспроизведено, период 1", ""]
-    t += A.tablica1(d, "P1", 1, f"Напечатано и воспроизведено, {p1}")
-    t += ["## 2. Напечатано и воспроизведено, период 2", ""]
-    t += A.tablica1(d, "P2", 2, f"То же на периоде {p2}")
-    t += A.opredeleniya(d)
-    t += ["## 4. По бумагам", ""]
-    t += A.po_bumagam(d, "P1", 3, f"По бумагам, {p1}", n)
-    t += A.po_bumagam(d, "P2", "3б", f"По бумагам, {p2}", n)
-    t += A.po_godam(d)
-    t += ["## 6. Справочные строки рядом с напечатанным", ""]
-    for s in ("S5", "S6"):
-        for p, nm in periody:
-            t += B.tablica5(d, s, p, "5", f"{s}, {nm.lower()}: {p1 if p == 'P1' else p2}", n)
-    t += ["В таблицах 6 и 6б «изменение» — разность Шарпа без бумаги и Шарпа со всеми бумагами той же базы.", ""]
+    t += G.glavnoe(d, n)
+    t += ["## 1. Таблица 1. Напечатано и воспроизведено, период 1", ""]
+    t += A.tablica1(d, "P1", 1, f"Напечатано и воспроизведено, {p1}", n)
+    t += ["## 2. Таблица 2. Напечатано и воспроизведено, период 2", ""]
+    t += A.tablica1(d, "P2", 2, f"То же на периоде {p2}", None, [
+        f"Период 2 сравнивается с числами, напечатанными для периода 1; он длиннее на {dop} торговых дней, поэтому "
+        "расхождения здесь ожидаемы. Причины ниже — из таблицы `l6_svod.csv`, по каждому показателю."])
+    t += G.pravki_teksta(d, n)
+    t += ["## 4. Таблицы 3 и 3б. По бумагам", "", *P.legenda(P.chislo_konfiguracij(d))]
+    t += P.po_bumagam(d, "P1", 3, f"По бумагам, {p1}", n)
+    t += P.po_bumagam(d, "P2", "3б", f"По бумагам, {p2}", n)
+    t += B.po_godam(d, n)
+    t += ["## 6. Таблицы 5а–5г. Справочные строки рядом с напечатанным", ""]
+    for nomer, s, p in (("5а", "S5", "P1"), ("5б", "S5", "P2"), ("5в", "S6", "P1"), ("5г", "S6", "P2")):
+        t += B.tablica5(d, s, p, nomer, f"{s}, {'период 1: ' + p1 if p == 'P1' else 'период 2: ' + p2}", n, p == "P2")
+    t += ["## 7. Таблицы 6 и 6б. Шарп без каждой бумаги", "",
+          "«Изменение» — разность Шарпа без бумаги и Шарпа со всеми бумагами той же базы (при исключении одной бумаги "
+          "делитель портфеля — на единицу меньше).", ""]
     t += B.tablica6(d, "S5", "6", "S5: Шарп без каждой бумаги по очереди, две базы", periody, n)
     t += B.tablica6(d, "S6", "6б", "S6: Шарп без каждой бумаги по очереди", periody, n)
-    t += ["## 7. Варианты отбора параметров по годам", ""]
+    t += ["## 8. Таблица 7. Варианты отбора параметров по годам", ""]
     t += B.tablica7(d)
-    t += B.gde_lezhit(papka)
+    t += K.stavka(d)
+    t += K.prilozhenie(d)
+    t += K.gde_lezhit(papka, G.konec(d, "P2"))
     return "\n".join(t).rstrip("\n") + "\n"
 
 

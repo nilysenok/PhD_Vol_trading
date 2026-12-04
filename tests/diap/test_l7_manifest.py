@@ -70,7 +70,7 @@ def test_l7_check_chistyj_vyhod_OK_i_nichego_ne_pishet(kopiya, capsys):
 def test_l7_check_isporchennaya_yachejka_ne_OK_kod_1(kopiya, capsys):
     vyhod, tabl = kopiya
     f = tabl / "l7_svod.csv"
-    isporcheno = f.read_text().replace("1.2169", "1.2170", 1)
+    isporcheno = f.read_text().replace("1.215528", "1.215529", 1)  # V0/S5/П1, sharpe_ew (L10: W1_EW, 6 знаков)
     assert isporcheno != f.read_text()
     f.write_text(isporcheno)
     assert M.main(_args(vyhod, tabl, "--check")) == 1
@@ -102,7 +102,48 @@ def test_l7_obychnyj_zapusk_pishet_tablicy_i_obnovlyaet_ocenku(kopiya):
     m = json.loads((vyhod / "manifest.json").read_text())
     m.pop("ocenka", None)
     (vyhod / "manifest.json").write_text(json.dumps(m))
-    assert M.main(_args(vyhod, tabl, "--sverka")) == 0
+    assert M.main(_args(vyhod, tabl)) == 0  # обычный запуск, без ключей проверки
     assert (tabl / "l7_svod.csv").read_text().startswith("variant,strategiya,period")
     assert set(json.loads((vyhod / "manifest.json").read_text())["ocenka"]) >= {"kod_ocenki_sha256", "stavka_p1_sha256"}
     assert M.main(_args(vyhod, tabl, "--check")) == 0
+
+
+def _bajty(vyhod, tabl):
+    return {f.name: f.read_bytes() for f in [*tabl.iterdir(), vyhod / "manifest.json"]}
+
+
+@pytest.mark.parametrize("klyuch", ["--sverka", "--proverka-svoda", "--check"])
+def test_l7_klyuchi_proverki_ne_pishut_ni_tablicy_ni_manifest(kopiya, klyuch):
+    """Раньше --sverka и --proverka-svoda переписывали таблицы и раздел «ocenka» и «лечили» ошибку кода оценки."""
+    vyhod, tabl = kopiya
+    (tabl / "l7_svod.csv").write_text("x\n")  # испорченная таблица
+    m = json.loads((vyhod / "manifest.json").read_text())
+    m["ocenka"]["kod_ocenki_sha256"]["scripts/diap/l7_ocenka.py"] = "0" * 64  # и испорченный манифест
+    (vyhod / "manifest.json").write_text(json.dumps(m))
+    do = _bajty(vyhod, tabl)
+    M.main(_args(vyhod, tabl, klyuch))
+    assert _bajty(vyhod, tabl) == do
+
+
+def test_l7_sverka_ne_pishet_i_oshibka_ocenki_vidna_v_check(kopiya, monkeypatch, capsys):
+    """Мутация кода оценки в памяти (просадка −1 п. п.): --sverka (V0 = L4 — позиции целы), затем --check → не OK, код 1."""
+    vyhod, tabl = kopiya
+    orig = M.O.ocenit
+
+    def mut(pos, rf, strat, konec):
+        d, ew, row, t = orig(pos, rf, strat, konec)
+        return d, ew, {**row, "prosadka_pct": row["prosadka_pct"] - 1.0}, t
+    monkeypatch.setattr(M.O, "ocenit", mut)
+    do = _bajty(vyhod, tabl)
+    M.main(_args(vyhod, tabl, "--sverka"))
+    assert _bajty(vyhod, tabl) == do  # --sverka не переписала таблицы под мутацию
+    capsys.readouterr()
+    assert M.main(_args(vyhod, tabl, "--check")) == 1
+    vyvod = capsys.readouterr().out
+    assert "РАСХОЖДЕНИЕ" in vyvod and not vyvod.rstrip().endswith("OK")
+
+
+def test_l7_net_vyhoda_otkaz_kod_2_s_ukazaniem(tmp_path, capsys):
+    assert M.main(["--vyhod", str(tmp_path / "net"), "--bez-rascheta", "--check"]) == 2
+    err = capsys.readouterr().err
+    assert "ОТКАЗ" in err and "20 минут" in err and "Traceback" not in err
