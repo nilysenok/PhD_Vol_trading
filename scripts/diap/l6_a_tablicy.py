@@ -5,6 +5,8 @@ python3 scripts/diap/l6_a_tablicy.py --check                        — свер
 python3 scripts/diap/l6_a_tablicy.py --check-svod                   — в l6_svod.csv по 13 строк на период, поля заполнены
 Данные позже 03.02.2026 не читаются: вход с такой строкой — отказ, код 2. --stavka: ряд обязан покрывать весь период
 расчёта (с 03.01.2022) и не содержать дат после 03.02.2026, иначе отказ, код 2. Определения показателей — l6_raschet.py (Д7).
+Ставка (Д-008): ОСНОВНОЙ ряд — ключевая по датам вступления (`docs/plany/diap/stavka_klyuchevaya.csv`, собирает `l7_stavka.py`); Шарп считается
+при нём и (справочно, столбцы `*_ryad_dissertacii`) при ряде диссертации. `--check` сверяет с файлами печати по ряду диссертации.
 Порядок: L4 → L7 (`l7_otbory.py`, полный прогон ~20 минут) → L6; нет выхода L7 (docs/plany/diap/vyhod/l7, он в git) — отказ, код 2, с указанием.
 Таблицы: числа — 6 знаков после запятой; l6_stavka.csv — отрезки ставки периода 2. Код возврата 0 — расчёт исполнен (и сверка прошла).
 """
@@ -25,18 +27,24 @@ import l6_stavka as V  # noqa: E402
 import l6_tabl as T  # noqa: E402
 import l6_vhod as I  # noqa: E402
 from a_obshchee import F_NAPECHATANO, HVOST_DAT, HVOST_GOD, HVOST_NACHALO, tekst_csv  # noqa: E402
+from l7_stavka import F_POPRAVKI  # noqa: E402
 
 Y = R.Y
 OUT = I.ROOT / "docs/plany/diap/tables"
 SVOD_COLS = ["period", "strategiya", "pokazatel", "napechatano", "dopusk_min", "dopusk_max", "vosproizvedeno", "otklonenie_pct",
-             "v_predelah_5pct", "sovpadaet_pri_okruglenii", "opredelenie", "istochnik", "prichina", "ryadom"]
+             "v_predelah_5pct", "sovpadaet_pri_okruglenii", "vosproizvedeno_ryad_dissertacii", "otklonenie_ryad_dissertacii_pct",
+             "v_predelah_5pct_ryad_dissertacii", "sovpadaet_pri_okruglenii_ryad_dissertacii", "opredelenie", "istochnik", "prichina",
+             "ryadom", "resheno_vladelcem"]
 VYHOD_L7 = "python3 scripts/diap/l7_otbory.py --vyhod docs/plany/diap/vyhod/l7 (полный прогон идёт около 20 минут при двух процессах)"
 
 
 def vhody(stavka=None):
     fs = {"wf_positions_A.parquet (П1)": I.F_WF, "pozicii_S5S6_daily.parquet (П2)": I.F_POZ, "ohlcv_daily_full.parquet": I.F_OHLCV,
-          "msp_positions.parquet (ставка П1)": I.F_MSP_POS, "kluchevaya_stavka_2025_2026.csv (ставка хвоста)": I.F_STAVKA,
-          "key_rate_cbr_vladelec.csv (ключевая ставка владельца)": K.F_VLADELEC,
+          "msp_positions.parquet (ряд ставки диссертации, П1)": I.F_MSP_POS,
+          "stavka_klyuchevaya.csv (ОСНОВНОЙ ряд ставки: ключевая по датам вступления)": I.F_STAVKA_OSN,
+          "kluchevaya_stavka_2025_2026.csv (вход основного ряда, 2025–2026)": I.F_STAVKA,
+          "key_rate_cbr_vladelec.csv (вход основного ряда: ключевая ставка владельца)": K.F_VLADELEC,
+          "klyuchevaya_stavka_fevral_2022.csv (вход основного ряда: поправка по первоисточнику)": F_POPRAVKI,
           "per_ticker_stats.csv": I.F_PTK, "msp_results.csv": I.F_MSP, "perstrat_results.csv": I.F_PERSTRAT,
           "parametry.csv (L4)": P.F_L4, "parametry_A_varianty.csv (L7, V0, 2026)": P.F_L7, "l2_ustojch_bumagi.csv": I.F_USTOJ,
           "fig_4_1_4_2.py": I.F_FIG, "napechatano_A.csv (напечатанное A, слова владельца Д-006)": F_NAPECHATANO}
@@ -61,29 +69,30 @@ def postroit(stavka=None):
     """Все таблицы в памяти. Возвращает (таблицы, контекст для сверки)."""
     proverit_nalichie()
     dd = {"P1": I.pozicii_p1(), "P2": I.pozicii_p2()}
-    rf_pech = I.stavka_umolchanie()
-    rf = I.stavka_iz_faila(stavka) if stavka else rf_pech
+    rf = I.stavka_iz_faila(stavka) if stavka else I.stavka_umolchanie()  # ОСНОВНОЙ ряд (Д-008): ключевая по датам вступления
+    rf2 = I.stavka_dissertacii()  # справочный ряд диссертации: как в печати до 30.12.2025, дальше основной
     yrs = {"P1": Y.OOS_YEARS, "P2": R.YEARS}
     res = {p: {st: R.pokazateli(st, dd[p][st], rf, yrs[p]) for st in ("S5", "S6")} for p in dd}
+    res2 = {p: {st: R.pokazateli(st, dd[p][st], rf2, yrs[p]) for st in ("S5", "S6")} for p in dd}
     kont, sv = Pr.kontekst(res, dd, rf), []
     for p in dd:
-        sv += T.svod({st: res[p][st] for st in res[p]}, p, kont)
-        sv.append(T.korr_row(p, dd[p]["S5"], dd[p]["S6"], rf, kont))
+        sv += T.svod(res[p], p, kont, res2[p])
+        sv.append(T.korr_row(p, dd[p]["S5"], dd[p]["S6"], rf, kont, rf2))
     god = []
     for st in ("S5", "S6"):
-        for r in R.po_godam(st, dd["P2"][st], rf):
+        for r in R.po_godam(st, dd["P2"][st], rf, rf2=rf2):
             hv = f"{kont['dnej_hvosta']} дней, не годовой показатель" if r["god"] == HVOST_GOD else ""
             god.append({"strategiya": st, **r, "pometka": "; ".join(x for x in (r["pometka"], hv) if x)})
-    par, kl, dni = P.parametry(), K.klyuchevaya_stavka(), dd["P2"]["S5"]["date"].unique()
-    tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res["P1"], dd["P1"]),
-          "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par) for p in dd]), "parametry": par,
+    par, dni = P.parametry(), dd["P2"]["S5"]["date"].unique()
+    tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res2["P1"], dd["P1"]),
+          "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par, res2[p]) for p in dd]), "parametry": par,
           "po_godam": pd.DataFrame(god),
-          "spravochnye": pd.concat([S.spravochnye(dd, rf, I.stavka_diagnostika(), kl), pd.DataFrame(Dop.stroki_perioda(dd, res))],
-                                   ignore_index=True),
-          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max(), dni=dni, kl=kl),
-          "stavka_rashozhdeniya": K.otrezki_rashozhdeniya(K.ryad_rascheta(rf, dni), kl),
+          "spravochnye": pd.concat([S.spravochnye(dd, rf, rf2), pd.DataFrame(Dop.stroki_perioda(dd, res))], ignore_index=True),
+          "stavka": V.tablica_stavki(rf2, None, I.stavka_hranimaya().index.max(), dni=dni, kl=rf * 100),
+          "stavka_rashozhdeniya": K.otrezki_rashozhdeniya(K.ryad_rascheta(rf2, dni), rf * 100),
+          "stavka_osnovnaya": V.tablica_osnovnogo(),
           "fig41_sverka": T.sverka_fig(res["P1"]), "vhody": vhody(stavka)}
-    return tb, {"dd": dd, "res": res, "rf": rf}
+    return tb, {"dd": dd, "res": res2, "rf": rf2, "res_osn": res, "rf_osn": rf}
 
 
 tekst = tekst_csv  # одно определение текста таблиц (6 знаков после запятой) — a_obshchee

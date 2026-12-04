@@ -46,7 +46,8 @@ def pojasneniya_tablicy1(n):
             "корреляция — по портфелю.",
             "«Торговый Шарп (без ставки)» — средняя дневная доходность стратегии, умноженная на √252 и делённая на её "
             "стандартное отклонение; ставка не учитывается. «Шарп с учётом ставки» — средняя дневная доходность сверх ставки, "
-            "умноженная на √252 и делённая на стандартное отклонение полной дневной доходности (формула печати)."]
+            "умноженная на √252 и делённая на стандартное отклонение полной дневной доходности (формула печати). Ставка в Шарпе: "
+            "основной ряд — ключевая ставка Банка России по датам вступления в силу; справочно — ряд ставки диссертации (раздел 9)."]
 
 
 def tablica1(dannye, period, nomer, podpis, n=None, vstuplenie=(), prichiny=()):
@@ -58,12 +59,18 @@ def tablica1(dannye, period, nomer, podpis, n=None, vstuplenie=(), prichiny=()):
     for r in rows:
         imya, nd, pct = NAZV[r["pokazatel"]]
         pref = "" if r["strategiya"] == "S5-S6" else f"{r['strategiya']}: "
+        dis = (["—"] * 3 if r["pokazatel"] != "sharpe_skhema_pechati" else  # от ставки зависит только Шарп; у остальных — те же числа
+               [fmt(r["vosproizvedeno_ryad_dissertacii"], nd, pct), fmt(r["otklonenie_ryad_dissertacii_pct"], 2, True, True),
+                r["v_predelah_5pct_ryad_dissertacii"]])
         stroki.append([pref + imya, fmt_kak_est(r["napechatano"], pct), fmt(r["vosproizvedeno"], nd, pct),
-                       fmt(r["otklonenie_pct"], 2, True, True), dopusk(r, pct), r["v_predelah_5pct"]])
-    out += md_table(["Показатель", "Напечатано", "Воспроизведено", "Отклонение, %", "Допуск ±5 % (от — до)",
-                     "В пределах"], stroki)
+                       fmt(r["otklonenie_pct"], 2, True, True), dopusk(r, pct), r["v_predelah_5pct"], *dis])
+    out += md_table(["Показатель", "Напечатано", "Воспроизведено (Шарп — ключевая ставка, основной)", "Отклонение, %",
+                     "Допуск ±5 % (от — до)", "В пределах", "Шарп при ряде ставки диссертации (как напечатано)",
+                     "Отклонение, % (ряд диссертации)", "В пределах (ряд диссертации)"], stroki)
     v = sum(r["v_predelah_5pct"] == "да" for r in rows)
-    out += ["", f"В пределах ±5 %: {v} из {len(rows)}."]
+    v2 = sum(r["v_predelah_5pct_ryad_dissertacii"] == "да" for r in rows)
+    out += ["", f"В пределах ±5 %: {v} из {len(rows)} (при ряде ставки диссертации — {v2} из {len(rows)}). Доходность, экспозиция, "
+            "сделки, просадка, доля прибыльных и корреляция от ставки не зависят: в столбцах ряда диссертации у них «—»."]
     out += list(vstuplenie) + list(prichiny)
     if n:
         out += pojasneniya_tablicy1(n)

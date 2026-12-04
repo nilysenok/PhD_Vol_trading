@@ -2,6 +2,7 @@
 строка «Соблюдение правил», отсутствие ссылок «файл.py:строки» и «~1e-10» вне приложения и раздела «Где лежит»."""
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 import l9_format as F  # noqa: E402
 import l9_otchet as O  # noqa: E402
-from test_l9_pomoshch import chitat, kopiya, pravit  # noqa: E402
+from test_l9_pomoshch import chislo, chitat, kopiya, pravit, razdel  # noqa: E402
 
 ZAPRET = re.compile(r"нет источника|\.py:[0-9]|1e-10")
 
@@ -34,18 +35,28 @@ def test_l13_stavka_vse_otrezki_iz_tablicy_i_zamena_tablicy_menyaet_otchet(tekst
     rs = chitat("l6_stavka_rashozhdeniya")
     sec = tekst.split("## 9. Ставка")[1].split("## 10.")[0]
     tab = sec.split("### Таблица 9а.")[1].split("### Таблица 9б.")[0]
-    assert len([s for s in tab.splitlines() if s.startswith("| ") and "Ставка ряда печати" not in s]) == len(rs) >= 1
+    assert len([s for s in tab.splitlines() if s.startswith("| ") and "Ставка ряда диссертации" not in s]) == len(rs) >= 1  # было: «ряда печати»
+    assert any(r["data_nachala"] == "2022-02-14" for r in rs) and "14 февраля 2022 | 25 февраля 2022" in tab  # февраль 2022 — в расхождениях
     d = kopiya(tmp_path)
     pravit(d / "l6_stavka_rashozhdeniya.csv", lambda rows: rows[0].update(chislo_dat="777"))
     assert O.sobrat(d).count("777") >= 2  # и в главном, и в таблице 9а
+
+
+def test_l14_tablica_8a_shagi_osnovnogo_ryada_s_istochnikom_i_fevral_2022(tekst):
+    osn, shagi = chitat("l6_stavka_osnovnaya"), razdel(tekst, "### Таблица 8а.")
+    assert len(shagi) == len(osn) and all(chislo(r[1]) == Decimal(s["stavka_pct"]) for r, s in zip(shagi, osn))
+    fev = next(r for r in shagi if r[0] == "14 февраля 2022")  # 9,5 % с 14.02.2022 — из первоисточника; в файле владельца шага нет
+    assert fev[1] == "9,5 %" and "первоисточник cbr.ru, решение 11 февраля 2022: https://www.cbr.ru/press/pr/?file=11022022_133000key.htm" in fev[2]
+    assert next(r for r in shagi if r[0] == "28 февраля 2022")[1] == "20 %"
 
 
 def test_l13_pustaya_tablica_rashozhdenij_ne_otkaz_a_ryad_raven_klyuchevoj(tmp_path):
     d = kopiya(tmp_path)
     pravit(d / "l6_stavka_rashozhdeniya.csv", lambda rows: rows.clear())
     t = O.sobrat(d)
-    assert "Ряд печати равен ключевой ставке по датам вступления в силу на всех датах расчёта." in t
-    assert "Ряд печати не равен ключевой ставке по датам вступления в силу (ряд владельца в ветке) в " not in t
+    # было: «Ряд печати равен ключевой ставке по датам вступления в силу на всех датах расчёта.» / «Ряд печати не равен ключевой …»
+    assert "Ряд диссертации равен основному на всех датах расчёта." in t
+    assert "Ряд диссертации не равен основному в " not in t
     (d / "l6_stavka_rashozhdeniya.csv").unlink()
     with pytest.raises(F.Otkaz, match="нет входной таблицы"):  # а нет файла — отказ, не «равно»
         O.sobrat(d)

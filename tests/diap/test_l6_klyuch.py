@@ -85,21 +85,24 @@ def _pozicii():
     return pd.concat([a, a.assign(ticker="BBB", position=0.0, daily_gross_return=0.0)], ignore_index=True)
 
 
-def test_l6_klyuch_stroki_sharpe_pri_klyuchevoj_izvestnyj_otvet_i_raznost():
+def test_l6_klyuch_stroki_sharpe_osnovnoj_ryad_protiv_ryada_dissertacii_izvestnyj_otvet_i_raznost():
+    """Было: stroki_klyuch(dd, rf, kl) — Шарп при ключевой (kl, %) против ряда расчёта rf (21 %). Теперь stroki_klyuch(dd, rf_osnovnoj, rf_dis):
+    основной столбец — основной ряд (16 %), база и двойник — ряд диссертации (21 %), delta = основной − диссертации."""
     d = _pozicii()
     dd = {p: {"S5": d, "S6": d} for p in ("P1", "P2")}
-    rf = pd.Series(0.21, index=pd.date_range("2025-12-01", "2026-02-03"))
-    kl = rf * 100 - 5.0  # ключевая 16 %
-    rows = pd.DataFrame(V.stroki_klyuch(dd, rf, kl))
+    dis = pd.Series(0.21, index=pd.date_range("2025-12-01", "2026-02-03"))
+    osn = dis - 0.05  # основной ряд 16 %
+    rows = pd.DataFrame(V.stroki_klyuch(dd, osn, dis))
     assert len(rows) == 6 and set(rows["tip"]) == {"stavka_vstuplenie_ves_period"}
     assert set(rows[rows.strategiya == "S5"]["skhema"]) == {V.EW, V.W2} and set(rows[rows.strategiya == "S6"]["skhema"]) == {V.EW}
     for r in rows.itertuples():
         yrs = Y.OOS_YEARS if r.period == "P1" else R.YEARS
         f = (lambda x: R.portfel_pechat("S5", d, x, yrs)) if r.skhema == V.W2 else (lambda x: R.portfel_ravnye(d, x, yrs))
-        assert r.sharpe_stavka == pytest.approx(Y.metrics(f(rf - 0.05))["sharpe"], abs=1e-12)  # ставка 16 %, не 0,16 п. п. и не 1600 %
-        assert r.bazovyj_sharpe_stavka == pytest.approx(Y.metrics(f(rf))["sharpe"], abs=1e-12)
+        assert r.sharpe_stavka == pytest.approx(Y.metrics(f(dis - 0.05))["sharpe"], abs=1e-12)  # ставка 16 %, не 0,16 п. п. и не 1600 %
+        assert r.bazovyj_sharpe_stavka == pytest.approx(Y.metrics(f(dis))["sharpe"], abs=1e-12)
+        assert r.sharpe_stavka_ryad_dissertacii == pytest.approx(r.bazovyj_sharpe_stavka, abs=1e-12) and r.delta_ryad_dissertacii == 0
         assert r.delta == pytest.approx(r.sharpe_stavka - r.bazovyj_sharpe_stavka, abs=1e-12) and r.delta != 0
-    ravno = pd.DataFrame(V.stroki_klyuch(dd, rf, rf * 100))  # ключевая = ряду расчёта — разность ровно нуль
+    ravno = pd.DataFrame(V.stroki_klyuch(dd, dis, dis))  # основной ряд = ряду диссертации — разность ровно нуль
     assert (ravno["delta"].abs() < 1e-12).all()
 
 

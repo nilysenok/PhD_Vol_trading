@@ -51,11 +51,15 @@ def test_glavnoe_chisla_ravny_yachejkam_tablic(tekst):
     ozhid = [f"{sum(r['v_predelah_5pct'] == 'да' for r in p1)} из {len(p1)}",  # 12 из 13
              f"расчётное {zap(s['vosproizvedeno'], 2)}", f"допуск от {zap(s['dopusk_min'], 3)} до {zap(s['dopusk_max'], 3)}",
              f"из того же расчёта ({zap(s['vosproizvedeno'], 3)}) округлением до одного знака",
-             f"S5 — {zap(l7[('V1', 'S5', 'P1')]['sharpe_pechat'], 3)} по схеме печати и {zap(l7[('V1', 'S5', 'P1')]['sharpe_ew'], 3)} "
-             f"при равных весах; S6 — {zap(l7[('V1', 'S6', 'P1')]['sharpe_ew'], 3)}",
+             # было: «S5 — 0,205 по схеме печати и −0,350 при равных весах; S6 — −0,344»; теперь в скобках — ряд диссертации
+             f"S5 — {zap(l7[('V1', 'S5', 'P1')]['sharpe_pechat'], 3)} ({zap(l7[('V1', 'S5', 'P1')]['sharpe_pechat_ryad_dissertacii'], 3)}) "
+             f"по схеме печати и {zap(l7[('V1', 'S5', 'P1')]['sharpe_ew'], 3)} ({zap(l7[('V1', 'S5', 'P1')]['sharpe_ew_ryad_dissertacii'], 3)}) "
+             f"при равных весах; S6 — {zap(l7[('V1', 'S6', 'P1')]['sharpe_ew'], 3)} ({zap(l7[('V1', 'S6', 'P1')]['sharpe_ew_ryad_dissertacii'], 3)})",
              f"Против напечатанных {sv[('P1', 'S5', 'sharpe_skhema_pechati')]['napechatano'].replace('.', ',')} и "
              f"{sv[('P1', 'S6', 'sharpe_skhema_pechati')]['napechatano'].replace('.', ',')}",
-             f"S5 {zap(l7[('V2', 'S5', 'P1')]['sharpe_ew'], 3)}, S6 {zap(l7[('V2', 'S6', 'P1')]['sharpe_ew'], 3)}",
+             # было: «S5 1,467, S6 2,095»; теперь рядом в скобках — ряд диссертации
+             f"S5 {zap(l7[('V2', 'S5', 'P1')]['sharpe_ew'], 3)} ({zap(l7[('V2', 'S5', 'P1')]['sharpe_ew_ryad_dissertacii'], 3)}), "
+             f"S6 {zap(l7[('V2', 'S6', 'P1')]['sharpe_ew'], 3)} ({zap(l7[('V2', 'S6', 'P1')]['sharpe_ew_ryad_dissertacii'], 3)})",
              f"сделок в год {zap(l7[('V2', 'S5', 'P1')]['sdelok_vhodov_v_god'], 2)} и {zap(l7[('V2', 'S6', 'P1')]['sdelok_vhodov_v_god'], 2)} "
              f"против {zap(l7[('V0', 'S5', 'P1')]['sdelok_vhodov_v_god'], 2)} и {zap(l7[('V0', 'S6', 'P1')]['sdelok_vhodov_v_god'], 2)}",
              "комиссии отбора 0,40 %", "оценивается при 0,05 %", "Отбор при комиссии 0,05 %",
@@ -76,15 +80,16 @@ def test_glavnoe_chisla_ravny_yachejkam_tablic(tekst):
     rs = chitat("l6_stavka_rashozhdeniya")
     assert f"в {len(rs)} отрезках, всего {sum(int(r['chislo_dat']) for r in rs)} торговых дат из" in g
     st1 = lambda v: zap(v, 0 if Decimal(v) == Decimal(v).to_integral_value() else 1)  # noqa: E731  (21 → «21», 16.5 → «16,5»)
-    for r in rs:  # все отрезки расхождения, не только 2025 год
-        assert f"в ряду {st1(r['stavka_pechati_pct'])} %, ключевая {st1(r['klyuchevaya_stavka_pct'])} %" in g
+    for r in rs:  # все отрезки расхождения, не только 2025 год; было: «в ряду X %, ключевая Y %»
+        assert f"в ряду диссертации {st1(r['stavka_pechati_pct'])} %, в основном {st1(r['klyuchevaya_stavka_pct'])} %" in g
     sp = {(r["period"], r["strategiya"], r["skhema"]): r for r in chitat("l6_spravochnye") if r["tip"] == "stavka_vstuplenie_ves_period"}
     assert len(sp) == 6
     for (p, s, sk), r in sp.items():
         znak = "+" if kvant(r["delta"], 3) > 0 else ""
+        # было: «Шарп при ставке по датам вступления против Шарпа ряда печати»; теперь «основной ряд против ряда диссертации»
         assert f"{zap(r['sharpe_stavka'], 3)} против {zap(r['bazovyj_sharpe_stavka'], 3)} ({znak}{zap(r['delta'], 3)})" in g, (p, s, sk)
     assert "(5 января 2026 — 3 февраля 2026)" in g
-    assert f"— {zap(st[-1]['stavka_pct_godovyh'], 0)} % по датам вступления" in g
+    assert f"— {zap(st[-1]['stavka_pct_godovyh'], 0)} % по основному ряду" in g  # было: «% по датам вступления»
     dnej = [int(l7[("V0", "S5", p)]["dnej"]) for p in ("P1", "P2")]
     assert f"от {dnej[1] - dnej[0]} добавленных дней" in g
 
@@ -104,7 +109,7 @@ def test_glavnoe_znacheniya_podstavlyayutsya_iz_tablic(tmp_path):
                                             if r["variant"] == "V1" and r["strategiya"] == "S5" and r["period"] == "P1"])
     pravit(d / "l6_stavka.csv", lambda rows: rows[-1].update(stavka_pct_godovyh="12.5"))
     g = glavnoe(O.sobrat(d))
-    assert "−0,123 при равных весах" in g and "— 12,5 % по датам" in g
+    assert "−0,123 (" in g and "— 12,5 % по основному ряду" in g  # было: «−0,123 при равных весах», «— 12,5 % по датам»
 
 
 def test_pravki_teksta_chisla_i_tablica_opredelenij(tekst):

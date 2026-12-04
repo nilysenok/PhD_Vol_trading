@@ -130,8 +130,8 @@ def test_l7_sverka_ne_pishet_i_oshibka_ocenki_vidna_v_check(kopiya, monkeypatch,
     vyhod, tabl = kopiya
     orig = M.O.ocenit
 
-    def mut(pos, rf, strat, konec):
-        d, ew, row, t = orig(pos, rf, strat, konec)
+    def mut(pos, rf, strat, konec, rf2=None):
+        d, ew, row, t = orig(pos, rf, strat, konec, rf2)
         return d, ew, {**row, "prosadka_pct": row["prosadka_pct"] - 1.0}, t
     monkeypatch.setattr(M.O, "ocenit", mut)
     do = _bajty(vyhod, tabl)

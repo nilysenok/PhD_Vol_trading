@@ -30,12 +30,13 @@ def nesovpadeniya_tablicy4(tekst, godam):
         return [("строк", len(rows))]
     for g in godam:
         r = rows[(g["strategiya"], g["god"])]
-        for i, k in ((3, "sharpe_ravnye_vesa"), (4, "sharpe_skhema_pechati"), (5, "sharpe_torgovyj_ravnye_vesa")):
+        for i, k in ((3, "sharpe_ravnye_vesa"), (4, "sharpe_ravnye_vesa_ryad_dissertacii"), (5, "sharpe_skhema_pechati"),
+                     (6, "sharpe_skhema_pechati_ryad_dissertacii"), (7, "sharpe_torgovyj_ravnye_vesa")):
             if not jachejka(r[i], g[k], 3):
                 bad.append((g["strategiya"], g["god"], k))
-        if r[2] != g["dnej"] or int(r[6]) != int(g["sdelok_vhodov_goda"]):
+        if r[2] != g["dnej"] or int(r[8]) != int(g["sdelok_vhodov_goda"]):
             bad.append((g["strategiya"], g["god"], "дни или сделки"))
-        if r[7] != f"{g['bumag_s_vesom']} / {g['bumag_s_vesom_torguyut']}":
+        if r[9] != f"{g['bumag_s_vesom']} / {g['bumag_s_vesom_torguyut']}":
             bad.append((g["strategiya"], g["god"], "бумаг с весом"))
     return bad
 
@@ -46,7 +47,7 @@ def test_tablica4_znacheniya_iz_l6_po_godam(tekst):
 
 def test_tablica4_shema_pechati_2023_nul_i_bumagi_s_vesom(tekst):
     r = {(c[0], c[1][:4]): c for c in razdel(tekst, "## 5. Таблица 4.")}[("S5", "2023")]
-    assert r[4] == "0,000" and r[7] == "9 / 0"  # известный ответ: плоский портфель, торгуют 0 из 9
+    assert r[5] == "0,000" and r[9] == "9 / 0"  # известный ответ: плоский портфель, торгуют 0 из 9 (было: столбцы 4 и 7)
     assert "S5, 2023: бумаг с весом 9" in tekst and "по построению" in tekst
     assert "2026 (хвост, не годовой показатель)" in tekst
 
@@ -71,8 +72,9 @@ def test_tablica4b_hvost_pri_dvuh_stavkah(tekst):
 
     for imya, s, sk in (("S5, равные веса", "S5", "ravnye_vesa_W1_EW"), ("S5, схема печати", "S5", "pechat_W2_InvVol"),
                         ("S6, равные веса (= схема печати)", "S6", "ravnye_vesa_W1_EW")):
-        assert jachejka(rows[imya][1], v("hvost_2026_stavka_hvosta", s, sk)["sharpe_stavka"], 3)
-        assert jachejka(rows[imya][2], v("hvost_2026_stavka_kak_2025", s, sk)["sharpe_stavka"], 3)
+        x, y = v("hvost_2026_stavka_hvosta", s, sk), v("hvost_2026_stavka_kak_2025", s, sk)
+        assert jachejka(rows[imya][1], x["sharpe_stavka"], 3) and jachejka(rows[imya][2], x["sharpe_stavka_ryad_dissertacii"], 3)
+        assert jachejka(rows[imya][3], y["sharpe_stavka_ryad_dissertacii"], 3) and jachejka(rows[imya][4], y["delta_ryad_dissertacii"], 3)
 
 
 # ---------- таблицы 5а–5г ----------
@@ -89,13 +91,12 @@ def nesovpadeniya_tablicy5(tekst, sv, svod):
             bad.append((nomer, "строк"))
             continue
         pech = next(r for r in svod if r["period"] == p and r["strategiya"] == s and r["pokazatel"] == "sharpe_skhema_pechati")
-        if chislo(rows[0][1]) != Decimal(pech["napechatano"]) or rows[0][2] != "—":
+        if rows[0][1] != "—" or chislo(rows[0][2]) != Decimal(pech["napechatano"]) or rows[0][3:5] != ["—", "—"]:
             bad.append((nomer, "напечатано"))
         for r, v in zip(rows[1:], ("V0", "V1", "V2", "V3")):
             x = next(t for t in sv if t["variant"] == v and t["strategiya"] == s and t["period"] == p)
-            if not jachejka(r[1], x["sharpe_pechat"], 3) or not jachejka(r[2], x["sharpe_ew"], 3):
-                bad.append((nomer, v, "Шарп"))
-            for i, (k, nd) in enumerate(POLYA5, 3):
+            shark = [(k, 3) for k in ("sharpe_pechat", "sharpe_pechat_ryad_dissertacii", "sharpe_ew", "sharpe_ew_ryad_dissertacii")]
+            for i, (k, nd) in enumerate(shark + POLYA5, 1):  # 4 Шарпа (ключевая / ряд диссертации), затем 5 показателей
                 if not jachejka(r[i], x[k], nd):
                     bad.append((nomer, v, k))
     return bad
@@ -115,7 +116,7 @@ def test_tablicy_5_perestanovka_periodov_lovitsya(tmp_path):
 
 def test_tablica5_s6_shema_pechati_ravna_ravnym_vesam(tekst):
     for nomer in ("5в", "5г"):
-        assert all(r[1] == r[2] for r in razdel(tekst, f"### Таблица {nomer}.")[1:])
+        assert all(r[1] == r[3] and r[2] == r[4] for r in razdel(tekst, f"### Таблица {nomer}.")[1:])  # при обоих рядах ставки
 
 
 # ---------- таблицы 6 и 6б ----------
@@ -126,9 +127,10 @@ def nesovpadeniya_tablicy6(tekst, nachalo, strat, sp):
     for r in sp:
         if r["tip"] != "bez_bumagi" or r["strategiya"] != strat:
             continue
-        kol = 1 + 2 * (len(skhemy) * ["P1", "P2"].index(r["period"]) + skhemy.index(r["skhema"]))
+        kol = 1 + 3 * (len(skhemy) * ["P1", "P2"].index(r["period"]) + skhemy.index(r["skhema"]))  # было 2 столбца на схему; теперь 3: + ряд диссертации
         cell = rows[r["isklyucheno"]]
-        if not jachejka(cell[kol], r["sharpe_stavka"], 3) or not jachejka(cell[kol + 1], r["delta"], 3):
+        if not (jachejka(cell[kol], r["sharpe_stavka"], 3) and jachejka(cell[kol + 1], r["delta"], 3)
+                and jachejka(cell[kol + 2], r["sharpe_stavka_ryad_dissertacii"], 3)):
             bad.append((r["isklyucheno"], r["period"], r["skhema"]))
     return bad
 
@@ -142,7 +144,8 @@ def test_tablica6_vse_stroki_s5_i_s6(tekst):
 
 def test_tablica6_baza_i_zagolovok_s6(tekst):
     rows = razdel(tekst, "### Таблица 6.")
-    assert rows[0][0].startswith("Без исключений") and rows[0][1] == "1,216" and rows[0][3] == "1,279"
+    assert rows[0][0].startswith("Без исключений") and rows[0][1] == "1,225" and rows[0][3] == "1,216"
+    assert rows[0][4] == "1,288" and rows[0][6] == "1,279"
     assert "равные веса = схема печати" in tekst  # у S6 одна база — написано, а не «нет данных»
 
 
@@ -175,8 +178,9 @@ def test_tablica7_vse_40_yacheek(tekst):
     assert len(pg) == 40 and len(rows) == 8
     var = {"V0": "Напеч", "V1": "Парам", "V2": "Отбор", "V3": "Оба у"}
     gody = sorted({r["god"] for r in pg})
-    for r in pg:
-        assert jachejka(rows[(r["strategiya"], var[r["variant"]])][2 + gody.index(r["god"])], r["sharpe_ew"], 3)
+    for r in pg:  # ячейка «ключевая (ряд диссертации)»; было — одно число
+        osn, dis = rows[(r["strategiya"], var[r["variant"]])][2 + gody.index(r["god"])].replace(")", "").split(" (")
+        assert jachejka(osn, r["sharpe_ew"], 3) and jachejka(dis, r["sharpe_ew_ryad_dissertacii"], 3)
 
 
 def test_tablica7_perestanovka_variantov_lovitsya(tmp_path):
@@ -186,13 +190,11 @@ def test_tablica7_perestanovka_variantov_lovitsya(tmp_path):
     rows = {(r[0], r[1][:5]): r for r in razdel(O.sobrat(d), "### Таблица 7.")}
     pg = chitat("l7_po_godam")
     x = next(r for r in pg if r["variant"] == "V1" and r["strategiya"] == "S5" and r["god"] == "2022")
-    assert not jachejka(rows[("S5", "Парам")][2], x["sharpe_ew"], 3)
+    assert not jachejka(rows[("S5", "Парам")][2].split(" (")[0], x["sharpe_ew"], 3)
 
 
 def test_stavka_vse_otrezki_i_diagnostika(tekst):
     st = chitat("l6_stavka")
-    rows = razdel(tekst, "## 9. Ставка")
-    assert len(rows) == len(st) == 16
-    for r, s in zip(rows, st):
-        assert chislo(r[2]) == Decimal(s["stavka_pct_godovyh"]) and r[3] == s["chislo_dat"]
-    assert rows[-1][2] == "16 %" and rows[-2][2] == "21 %"
+    rows = razdel(tekst, "### Отрезки ряда диссертации")  # было: первая таблица раздела 9 — отрезки ряда печати
+    assert len(rows) == len(st) == 16 and rows[-1][2] == "16 %" and rows[-2][2] == "21 %"
+    assert all(chislo(r[2]) == Decimal(s["stavka_pct_godovyh"]) and r[3] == s["chislo_dat"] for r, s in zip(rows, st))

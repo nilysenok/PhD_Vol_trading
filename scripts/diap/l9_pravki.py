@@ -1,5 +1,5 @@
 """L9: раздел «Что править в тексте диссертации». Выводы берутся из флагов таблиц (`v_predelah_5pct`, `sovpadaet_pri_okruglenii`)."""
-from l9_format import ZNAKOV, fmt, fmt_kak_est, komissiya, md_table, stroka, znakov_v_pechati
+from l9_format import ZNAKOV, fmt, fmt_kak_est, komissiya, md_table, ochistit, stroka, znakov_v_pechati
 from l9_glavnoe import god_s_vyhodnymi, konec, opr, svod
 from l9_razdely_a import DA, ZAG_OPR, dopusk, kak_schitaetsya
 
@@ -37,7 +37,7 @@ def _sdelki(dannye, strat):
     t += (f"печатать {fmt(r['vosproizvedeno'], 2)} вместо {nap}: " if vne else f"число {nap} менять не требуется: ")
     t += (f"расчётное {fmt(r['vosproizvedeno'], 3)} {'вне допуска' if vne else 'в пределах допуска'} ±5 % от напечатанного "
           f"({dopusk(r, False)}); при округлении до {z} {'совпадает' if sovp else 'не совпадает'}.")
-    return t
+    return t + (f" Решение владельца: {ochistit(r['resheno_vladelcem'])}." if r["resheno_vladelcem"] else "")
 
 
 def pravki_teksta(dannye, n):

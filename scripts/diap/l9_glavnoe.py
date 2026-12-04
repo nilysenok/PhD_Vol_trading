@@ -40,9 +40,10 @@ def _popadayut(dannye, r):
 def punkt_dopusk(dannye):
     rows = [r for r in dannye["l6_svod"] if r["period"] == "P1"]
     v = sum(r["v_predelah_5pct"] == "да" for r in rows)
+    v2 = sum(r["v_predelah_5pct_ryad_dissertacii"] == "да" for r in rows)
     vne = vne_dopuska(dannye)
     t = (f"**Воспроизведение.** За период печати ({period_iz_svoda(dannye, 'P1')}) в пределах ±5 % от напечатанного {v} из "
-         f"{len(rows)} показателей. ")
+         f"{len(rows)} показателей (Шарп — по ключевой ставке; при ряде ставки диссертации — {v2} из {len(rows)}). ")
     if not vne:
         return t + "Вне допуска — ни одного."
     chasti = []
@@ -85,20 +86,26 @@ def _sh(dannye, v, s, p="P1", pole="sharpe_ew"):
     return stroka(dannye["l7_svod"], variant=v, strategiya=s, period=p)[pole]
 
 
+def _dva(dannye, v, s, pole, p="P1"):
+    """«X (Y)»: Шарп при основном ряду ставки и в скобках при ряде диссертации (поле `<pole>_ryad_dissertacii` l7_svod)."""
+    return f"{fmt(_sh(dannye, v, s, p, pole), 3)} ({fmt(_sh(dannye, v, s, p, pole + '_ryad_dissertacii'), 3)})"
+
+
 def punkt_otbor(dannye):
     g = gody_perioda(dannye, "P1")
     nap = {s: svod(dannye, "P1", s, "sharpe_skhema_pechati")["napechatano"] for s in ("S5", "S6")}
     return (f"**Отбор параметров.** В коде диссертации параметры года выбираются на окне данных, которое включает сам этот "
             f"год, при комиссии отбора {komissiya('COMM_ISHODNAYA')} % (результат оценивается при {komissiya('COMM', 'l2_yadro.py')} %). "
-            f"Если выбирать параметры года только по данным до этого года, Шарп за {g}: S5 — {fmt(_sh(dannye, 'V1', 'S5', pole='sharpe_pechat'), 3)} "
-            f"по схеме печати и {fmt(_sh(dannye, 'V1', 'S5'), 3)} при равных весах; S6 — {fmt(_sh(dannye, 'V1', 'S6'), 3)}. "
+            f"Если выбирать параметры года только по данным до этого года, Шарп за {g} (ключевая ставка; в скобках — ряд ставки диссертации): "
+            f"S5 — {_dva(dannye, 'V1', 'S5', 'sharpe_pechat')} по схеме печати и {_dva(dannye, 'V1', 'S5', 'sharpe_ew')} при равных весах; "
+            f"S6 — {_dva(dannye, 'V1', 'S6', 'sharpe_ew')}. "
             f"Против напечатанных {fmt_kak_est(nap['S5'])} и {fmt_kak_est(nap['S6'])}. Что из этого писать в диссертации — "
             "решение владельца.")
 
 
 def punkt_komissiya(dannye):
-    return (f"**Отбор при комиссии {komissiya('COMM_SNIZHENNAYA')} % (окно как в диссертации).** Шарп при равных весах: "
-            f"S5 {fmt(_sh(dannye, 'V2', 'S5'), 3)}, S6 {fmt(_sh(dannye, 'V2', 'S6'), 3)}; сделок в год "
+    return (f"**Отбор при комиссии {komissiya('COMM_SNIZHENNAYA')} % (окно как в диссертации).** Шарп при равных весах (ключевая ставка; "
+            f"в скобках — ряд диссертации): S5 {_dva(dannye, 'V2', 'S5', 'sharpe_ew')}, S6 {_dva(dannye, 'V2', 'S6', 'sharpe_ew')}; сделок в год "
             f"{fmt(_sh(dannye, 'V2', 'S5', pole='sdelok_vhodov_v_god'), 2)} и {fmt(_sh(dannye, 'V2', 'S6', pole='sdelok_vhodov_v_god'), 2)} "
             f"против {fmt(_sh(dannye, 'V0', 'S5', pole='sdelok_vhodov_v_god'), 2)} и {fmt(_sh(dannye, 'V0', 'S6', pole='sdelok_vhodov_v_god'), 2)}.")
 
@@ -113,13 +120,14 @@ def nulevye_gody(dannye):
 
 def punkt_vesa(dannye, n):
     s5 = svod(dannye, "P1", "S5", "sharpe_skhema_pechati")
-    t = (f"**Веса S5.** Напечатанный Шарп S5 ({fmt_kak_est(s5['napechatano'])}; воспроизведено {fmt(s5['vosproizvedeno'], 3)}) "
+    t = (f"**Веса S5.** Напечатанный Шарп S5 ({fmt_kak_est(s5['napechatano'])}; воспроизведено {fmt(s5['vosproizvedeno'], 3)} при ключевой "
+         f"ставке и {fmt(s5['vosproizvedeno_ryad_dissertacii'], 3)} при ряде ставки диссертации) "
          "получен по схеме весов, обратных волатильности бумаги на обучающем окне")
     nul = nulevye_gody(dannye)
     if nul:
         t += ": " + ", ".join(f"в {g} году из {b} бумаг с весом не торгует ни одна (Шарп года {fmt(sh, 3)} по построению)"
                               for g, b, sh in nul)
-    return t + f". При равных весах по всем {n} бумагам Шарп S5 — {fmt(_sh(dannye, 'V0', 'S5'), 3)}."
+    return t + f". При равных весах по всем {n} бумагам Шарп S5 — {_dva(dannye, 'V0', 'S5', 'sharpe_ew')} (в скобках — ряд диссертации)."
 
 
 def god_s_vyhodnymi(dannye):

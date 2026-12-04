@@ -9,8 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l2_yadro as Y  # noqa: E402
-from a_obshchee import (F_MSP_POS, F_STAVKA, LAST, P1_END, START, chitat, proverit_daty, sha256,  # noqa: E402,F401
-                        stavka_diagnostika, stavka_hranimaya, stavka_iz_faila, stavka_umolchanie, stavka_vstuplenie)
+from a_obshchee import (F_MSP_POS, F_STAVKA, F_STAVKA_OSN, LAST, P1_END, START, chitat, proverit_daty, sha256,  # noqa: E402,F401
+                        stavka_diagnostika, stavka_dissertacii, stavka_hranimaya, stavka_iz_faila, stavka_osnovnaya,
+                        stavka_umolchanie, stavka_vstuplenie)
 
 ROOT = Y.ROOT
 PERIODS = {"P1": (START, P1_END), "P2": (START, LAST)}

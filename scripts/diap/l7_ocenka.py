@@ -25,8 +25,9 @@ from a_obshchee import (HVOST_GOD, LAST, P1_END, SHEMA_PECHATI, START, ZNAKOV_CS
                         portfel_vesa)  # схема печати, равные веса, границы периодов — одни на L6 и L7
 
 PERIODY = {"P1": (f"{START.date()}..{P1_END.date()}", P1_END), "P2": (f"{START.date()}..{LAST.date()}", LAST)}
-SVOD_KOLONKI = ["variant", "strategiya", "period", "diapazon", "sharpe_ew", "sharpe_srednee_po_bumagam_s_dannymi",
-                "sharpe_pechat", "shema_pechati", "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct",
+SVOD_KOLONKI = ["variant", "strategiya", "period", "diapazon", "sharpe_ew", "sharpe_ew_ryad_dissertacii",
+                "sharpe_srednee_po_bumagam_s_dannymi", "sharpe_srednee_ryad_dissertacii", "sharpe_pechat",
+                "sharpe_pechat_ryad_dissertacii", "shema_pechati", "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct",
                 "sdelok_vhodov_v_god", "prosadka_pct", "dolya_pribylnyh_dnej_pct", "sdelok_vhodov", "sdelok_otrezkov",
                 "bumag_bez_pozicij", "bumagi_bez_pozicij", "dnej"]
 
@@ -38,19 +39,28 @@ def chislo_otrezkov(pos):
     return int(np.sum((s != 0) & (s != prev)))
 
 
-def ocenit(pos, rf, strat, konec):
-    """Показатели одного варианта×стратегии за период до `konec` (pos: date, ticker, position, daily_gross_return)."""
+def sharpy_ryada(d, rf, strat, goda):
+    """(портфель равных весов, три Шарпа со ставкой `rf`: равные веса, среднее по бумагам с данными stage5, схема печати)."""
+    ew = portfel_ravnye(d, rf, goda)
+    return ew, (Y.metrics(ew)["sharpe"], Y.metrics(Y.portfolio_ew(d, rf))["sharpe"],
+                Y.metrics(portfel_vesa(d, rf, SHEMA_PECHATI[strat], goda))["sharpe"])
+
+
+def ocenit(pos, rf, strat, konec, rf2=None):
+    """Показатели одного варианта×стратегии за период до `konec` (pos: date, ticker, position, daily_gross_return).
+    Шарпы со ставкой — при основном ряду `rf` и (двойники `*_ryad_dissertacii`) при ряде диссертации `rf2` (нет — тот же ряд)."""
     d = pos[pos["date"] <= konec].sort_values(["ticker", "date"]).reset_index(drop=True)
     goda = [y for y in Y.OOS_YEARS + [HVOST_GOD] if (d["date"].dt.year == y).any()]
-    ew = portfel_ravnye(d, rf, goda)
+    ew, (sh_ew, sh_s5, sh) = sharpy_ryada(d, rf, strat, goda)
+    sh2_ew, sh2_s5, sh2 = (sh_ew, sh_s5, sh) if rf2 is None else sharpy_ryada(d, rf2, strat, goda)[1]
     me = Y.metrics(ew)
-    sh = Y.metrics(portfel_vesa(d, rf, SHEMA_PECHATI[strat], goda))["sharpe"]
     t = Y.stats_table(d)
     t["otrezkov"] = [chislo_otrezkov(d.loc[d["ticker"] == tk, "position"]) for tk in t["ticker"]]
     bez = sorted(t.loc[t["exposure"] == 0, "ticker"])
     return d, ew, {
-        "sharpe_ew": me["sharpe"], "sharpe_srednee_po_bumagam_s_dannymi": Y.metrics(Y.portfolio_ew(d, rf))["sharpe"],
-        "sharpe_pechat": sh, "shema_pechati": SHEMA_PECHATI[strat],
+        "sharpe_ew": sh_ew, "sharpe_ew_ryad_dissertacii": sh2_ew, "sharpe_srednee_po_bumagam_s_dannymi": sh_s5,
+        "sharpe_srednee_ryad_dissertacii": sh2_s5, "sharpe_pechat": sh, "sharpe_pechat_ryad_dissertacii": sh2,
+        "shema_pechati": SHEMA_PECHATI[strat],
         "sharpe_torgovyj": me["sharpe_trading"], "dohodnost_pct": t["ann_ret_pct"].mean(),
         "ekspoziciya_pct": t["exposure"].mean(), "sdelok_vhodov_v_god": t["trades_yr"].mean(),
         "prosadka_pct": -t["max_dd_pct"].mean(), "dolya_pribylnyh_dnej_pct": t["win_rate"].mean(),
@@ -58,13 +68,15 @@ def ocenit(pos, rf, strat, konec):
         "bumag_bez_pozicij": len(bez), "bumagi_bez_pozicij": " ".join(bez), "dnej": me["n_days"]}, t
 
 
-def tablicy(poz, rf):
-    """(svod, po_godam, po_tikeram) для позиций poz: variant, strategy, ticker, date, position, daily_gross_return."""
+def tablicy(poz, rf, rf2=None):
+    """(svod, po_godam, po_tikeram) для позиций poz: variant, strategy, ticker, date, position, daily_gross_return.
+    rf — основной ряд ставки, rf2 — справочный ряд диссертации (двойники `*_ryad_dissertacii`; нет — тот же ряд)."""
     svod, godam, tikeram = [], [], []
     for (v, sname), g in poz.groupby(["variant", "strategy"], sort=True):
         strat = sname[:2]
         for p, (diap, konec) in PERIODY.items():
-            d, ew, row, t = ocenit(g, rf, strat, konec)
+            d, ew, row, t = ocenit(g, rf, strat, konec, rf2)
+            ew2 = ew if rf2 is None else portfel_ravnye(d, rf2, [y for y in Y.OOS_YEARS + [HVOST_GOD] if (d["date"].dt.year == y).any()])
             svod.append({"variant": v, "strategiya": strat, "period": p, "diapazon": diap, **row})
             tk = d.assign(net=Y.ticker_net(d)["net"].values).groupby("ticker")["net"].sum() * 100
             tt = t.set_index("ticker")
@@ -77,6 +89,7 @@ def tablicy(poz, rf):
                 e = ew[ew.index.year == y]
                 if len(e):
                     godam.append({"variant": v, "strategiya": strat, "god": y, "sharpe_ew": Y.metrics(e)["sharpe"],
+                                  "sharpe_ew_ryad_dissertacii": Y.metrics(ew2[ew2.index.year == y])["sharpe"],
                                   "dnej": len(e), "primechanie": "" if y != HVOST_GOD else
                                   f"{len(e)} дней, не годовой показатель"})
     r = lambda df: df.round(ZNAKOV_CSV)  # noqa: E731

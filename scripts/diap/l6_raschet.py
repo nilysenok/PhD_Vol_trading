@@ -108,24 +108,30 @@ def bumagi_s_vesom(d, w, god):
             "bumagi_s_vesom": " ".join(veshchie), "bumagi_s_vesom_torguyut": " ".join(iz_nih)}
 
 
-def po_godam(st, d, rf, years=YEARS):
+def po_godam(st, d, rf, years=YEARS, rf2=None):
     """Шарп и показатели по календарным годам; ряды считаются на всём периоде, режутся по году (комиссия на границе
     года учтена, как в L7). Доходность — два столбца: торговая (без ставки) и полная (со ставкой на свободный капитал).
-    dat_v_vyhodnye — сколько дат года приходится на субботу и воскресенье (генератор их включил; делитель n/252 считает их днями)."""
+    dat_v_vyhodnye — сколько дат года приходится на субботу и воскресенье (генератор их включил; делитель n/252 считает их днями).
+    Шарп и полная доходность — при основном ряду `rf` и (двойники `*_ryad_dissertacii`) при ряде диссертации `rf2` (нет — тот же)."""
     ew, pech = portfel_ravnye(d, rf, years), portfel_pechat(st, d, rf, years)
+    ew2, pech2 = (ew, pech) if rf2 is None else (portfel_ravnye(d, rf2, years), portfel_pechat(st, d, rf2, years))
     (otr, vh), nv, ves = sdelok_po_godam(d), nulevaya_vol(d, years), vesa_po_godam(d, SHEMA_PECHATI[st], years)
     rows = []
     for y in years:
         e, p = ew[ew.index.year == y], pech[pech.index.year == y]
         if not len(e):
             continue
-        me, mp = Y.metrics(e), Y.metrics(p)
+        e2, p2 = ew2[ew2.index.year == y], pech2[pech2.index.year == y]
+        me, mp, me2, mp2 = Y.metrics(e), Y.metrics(p), Y.metrics(e2), Y.metrics(p2)
         sv = bumagi_s_vesom(d, ves[y], y)
         plosk = sv["bumag_s_vesom_torguyut"] == 0
-        rows.append({"god": y, "dnej": len(e), "dat_v_vyhodnye": int((e.index.dayofweek >= 5).sum()), "sharpe_ravnye_vesa": me["sharpe"], "sharpe_skhema_pechati": mp["sharpe"],
+        rows.append({"god": y, "dnej": len(e), "dat_v_vyhodnye": int((e.index.dayofweek >= 5).sum()), "sharpe_ravnye_vesa": me["sharpe"],
+                     "sharpe_ravnye_vesa_ryad_dissertacii": me2["sharpe"], "sharpe_skhema_pechati": mp["sharpe"],
+                     "sharpe_skhema_pechati_ryad_dissertacii": mp2["sharpe"],
                      "sharpe_torgovyj_ravnye_vesa": me["sharpe_trading"], "sharpe_torgovyj_skhema_pechati": mp["sharpe_trading"],
                      "dohodnost_torgovaya_pct": float(e["portfolio_return"].sum() * 100),
                      "dohodnost_polnaya_pct": float(e["portfolio_total"].sum() * 100),
+                     "dohodnost_polnaya_pct_ryad_dissertacii": float(e2["portfolio_total"].sum() * 100),
                      "ekspoziciya_pct": me["exposure"], "sdelok_vhodov_goda": vh.get(y, 0),
                      "sdelok_otrezkov_goda": int(otr.get(y, 0)),
                      "bumag_s_nulevoj_vol_v_obuchenii": "" if nv[y] is None else nv[y], **sv,

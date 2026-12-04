@@ -25,6 +25,7 @@ SHEMA_PECHATI = {"S5": "W2_InvVol", "S6": "W1_EW"}
 VES_MIN, ZNAKOV_CSV = 1e-6, 6  # вес выше VES_MIN — «бумага с весом»; знаков после запятой в таблицах l6_*, l7_*
 F_MSP_POS = Y.STR / "msp/msp_positions.parquet"
 F_STAVKA = Y.ROOT / "docs/issledovaniya/2026-10-30_kluchevaya_stavka_2025_2026.csv"
+F_STAVKA_OSN = Y.ROOT / "docs/plany/diap/stavka_klyuchevaya.csv"  # основной ряд: ключевая по датам вступления (Д-008)
 F_NAPECHATANO = Y.ROOT / "docs/plany/diap/napechatano_A.csv"  # единственное место напечатанных чисел A (слова владельца, Д-006)
 STOLBCY_DATY, STOLBCY_STAVKI = ("data_vstupleniya", "date", "data"), ("stavka_pct", "stavka", "rate", "key_rate")  # проценты годовых
 
@@ -155,30 +156,29 @@ def stavka_hranimaya():
     return (m[m["variant"] == "S5_A_inst"].set_index("date")["rf_daily"] * 365.0).sort_index()
 
 
-def _sklejka(pechat, hvost):
-    """До последней даты ряда печати — он; позже — календарь по датам вступления."""
-    return pd.concat([pechat, hvost[hvost.index > pechat.index.max()]])
+def stavka_osnovnaya(dni=None):
+    """ОСНОВНОЙ ряд (Д-008): ключевая ставка по датам вступления в силу, `stavka_klyuchevaya.csv` (собирает `l7_stavka.py`)."""
+    return chitat_stavku(F_STAVKA_OSN, dni, pozdnie_otkaz=True)[0]
 
 
-def stavka_umolchanie():
-    """П1 — как в печати; даты после последней сохранённой (после 30.12.2025) — по датам вступления."""
-    return _sklejka(stavka_hranimaya(), stavka_vstuplenie())
+def stavka_dissertacii(osnovnoj=None):
+    """СПРАВОЧНЫЙ ряд диссертации: как в печати до 30.12.2025 (последняя дата ряда печати), дальше — основной ряд (16 %)."""
+    pechat, osn = stavka_hranimaya(), stavka_osnovnaya() if osnovnoj is None else osnovnoj
+    return pd.concat([pechat, osn[osn.index > pechat.index.max()]])
 
 
-def stavka_diagnostika():
-    """Диагностика: до 2025 — как в печати; с 01.01.2025 — по датам вступления в силу."""
-    s, v = stavka_hranimaya(), stavka_vstuplenie()
+stavka_umolchanie = stavka_osnovnaya  # ставка по умолчанию во всех расчётах L6 и L7 — основной ряд на всём периоде
+
+
+def stavka_diagnostika(rf=None):
+    """Диагностика: до 2025 — ряд `rf` (по умолчанию ряд печати); с 01.01.2025 — основной ряд (по датам вступления в силу)."""
+    s, v = stavka_hranimaya() if rf is None else rf, stavka_osnovnaya()
     return pd.concat([s[s.index < "2025-01-01"], v[v.index >= "2025-01-01"]])
 
 
 def stavka_rascheta(fajl, dni):
-    """L7: (ряд ставки, строк файла позже границы) для дат `dni`: файл заменяет ряд; без файла — ряд печати плюс хвост календаря."""
-    if fajl is not None:
-        return chitat_stavku(fajl, dni)
-    hv, pozdnie = chitat_stavku(F_STAVKA)
-    ryad = _sklejka(stavka_hranimaya(), hv)
-    proverit_pokrytie(ryad, dni, "ряд по умолчанию")
-    return ryad, pozdnie
+    """L7: (основной ряд ставки, строк файла позже границы) для дат `dni`: файл заменяет ряд; без файла — `stavka_klyuchevaya.csv`."""
+    return chitat_stavku(fajl, dni) if fajl is not None else (stavka_osnovnaya(dni), 0)
 
 
 def napechatano(path=F_NAPECHATANO):
@@ -195,6 +195,6 @@ def tekst_csv(df):
 
 
 def hashi_stavki(fajl):
-    """SHA-256 входов ставки для раздела оценки манифеста L7."""
-    return ({"stavka_fajl_sha256": sha256(fajl)} if fajl is not None
-            else {"stavka_p1_sha256": sha256(F_MSP_POS), "stavka_hvost_sha256": sha256(F_STAVKA)})
+    """SHA-256 входов ставки для раздела оценки манифеста L7: основной ряд и ряд печати (справочный) — всегда; файл `--stavka` — если задан."""
+    return {"stavka_osnovnaya_sha256": sha256(F_STAVKA_OSN), "stavka_p1_sha256": sha256(F_MSP_POS),
+            **({"stavka_fajl_sha256": sha256(fajl)} if fajl is not None else {})}

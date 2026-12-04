@@ -42,6 +42,12 @@ def nesovpadeniya_tablicy1(tekst, svod, period, nachalo):
             bad.append(("допуск", r[0]))
         if r[5] != s["v_predelah_5pct"]:
             bad.append(("в пределах", r[0]))
+        if s["pokazatel"] == "sharpe_skhema_pechati":  # три новых столбца: ряд диссертации (только у Шарпа; у остальных «—»)
+            if (chislo(r[6]) != kvant(s["vosproizvedeno_ryad_dissertacii"], 3) or chislo(r[7]) != kvant(s["otklonenie_ryad_dissertacii_pct"], 2)
+                    or r[8] != s["v_predelah_5pct_ryad_dissertacii"]):
+                bad.append(("ряд диссертации", r[0]))
+        elif r[6:9] != ["—", "—", "—"]:
+            bad.append(("ряд диссертации не у Шарпа", r[0]))
     return bad
 
 
@@ -125,7 +131,7 @@ def test_tablica1_oshibka_znaka_lovitsya(tmp_path, tekst):
 def test_tablica1_vne_5_procentov_s_prichinoj(tekst):
     # известный ответ: S5 «сделок в год» период 1: 0,7414 против 0,7, +5,909 %, допуск 0,665–0,735, нет
     r = [c for c in razdel(tekst, "### Таблица 1.") if c[0] == "S5: Сделок в год"][0]
-    assert r == ["S5: Сделок в год", "0,7", "0,74", "+5,91 %", "от 0,665 до 0,735", "нет"]
+    assert r == ["S5: Сделок в год", "0,7", "0,74", "+5,91 %", "от 0,665 до 0,735", "нет", "—", "—", "—"]  # было 6 ячеек; +3 столбца ряда диссертации
     assert "12 из 13" in tekst
     assert "расчётное 0,741 при округлении до одного знака даёт напечатанное 0,7" in tekst  # L12b: текст причин человеческий
 
@@ -147,11 +153,11 @@ def test_tablica3_17_strok_na_strategiyu_snachala_s5(tekst):
 
 
 def test_tablica3_bumaga_bez_pozicij_pomechena(tekst):
-    """L12b: у бумаги без позиций Шарп — «—», пометка «нет позиций» — в столбце «Примечание» (индекс 9)."""
+    """L12b: у бумаги без позиций Шарп — «—», пометка «нет позиций» — в столбце «Примечание» (было индекс 9, стало 10: добавлен столбец ряда диссертации)."""
     rows = razdel(tekst, "### Таблица 3.")
-    bez = {r[1] for r in rows if r[0] == "S5" and r[9] == "нет позиций"}
+    bez = {r[1] for r in rows if r[0] == "S5" and r[10] == "нет позиций"}
     assert bez == {"AFLT", "HYDR", "MTSS"}  # l6_po_tikeram, период 1, S5
-    assert all(r[2] == r[3] == "—" for r in rows if r[9] == "нет позиций")
+    assert all(r[2] == r[3] == r[4] == "—" for r in rows if r[10] == "нет позиций")
 
 
 def test_tablica3_i_3b_znacheniya_iz_l6_po_tikeram(tekst):
@@ -164,11 +170,12 @@ def test_tablica3_i_3b_znacheniya_iz_l6_po_tikeram(tekst):
             if t["sharpe_torgovyj"]:
                 assert chislo(r[2]) == kvant(t["sharpe_torgovyj"], 3)
                 assert chislo(r[3]) == kvant(t["sharpe_stavka"], 3)
-            assert chislo(r[4]) == kvant(t["dohodnost_god_pct"], 2)
-            assert chislo(r[5]) == kvant(t["ekspoziciya_pct"], 2)
-            assert chislo(r[6]) == kvant(t["prosadka_pct"], 2)
-            assert int(r[7]) == int(t["sdelok_vhodov"])
-            assert chislo(r[8]) == kvant(t["sdelok_v_god"], 2)
+                assert chislo(r[4]) == kvant(t["sharpe_stavka_ryad_dissertacii"], 3)  # новый столбец; дальше индексы сдвинуты на 1 (было 4…8)
+            assert chislo(r[5]) == kvant(t["dohodnost_god_pct"], 2)
+            assert chislo(r[6]) == kvant(t["ekspoziciya_pct"], 2)
+            assert chislo(r[7]) == kvant(t["prosadka_pct"], 2)
+            assert int(r[8]) == int(t["sdelok_vhodov"])
+            assert chislo(r[9]) == kvant(t["sdelok_v_god"], 2)
 
 
 # ---------- отказы и сверка ----------

@@ -105,7 +105,7 @@ def _chislo_ili_tire(v):
 def stroka_bumagi(r):
     """Числа строки таблицы 3/3б; у бумаги без Шарпа — «—», пометка в столбце «Примечание», число не заменяется текстом."""
     return [r["strategiya"], r["bumaga"], _chislo_ili_tire(r["sharpe_torgovyj"]), _chislo_ili_tire(r["sharpe_stavka"]),
-            fmt(r["dohodnost_god_pct"], 2, True), fmt(r["ekspoziciya_pct"], 2, True), fmt(r["prosadka_pct"], 2, True),
+            _chislo_ili_tire(r["sharpe_stavka_ryad_dissertacii"]), fmt(r["dohodnost_god_pct"], 2, True), fmt(r["ekspoziciya_pct"], 2, True), fmt(r["prosadka_pct"], 2, True),
             fmt(r["sdelok_vhodov"], 0), fmt(r["sdelok_v_god"], 2), r["pometka"]]
 
 
@@ -113,7 +113,7 @@ def stroka_srednego(dannye, period, strat, chislo):
     """«Среднее по N бумагам»: доходность, экспозиция, сделок в год, просадка — из l6_svod (те же числа, что в таблице 1)."""
     s = {p: svod(dannye, period, strat, p)["vosproizvedeno"] for p in
          ("dohodnost_pct", "ekspoziciya_pct", "sdelok_v_god", "prosadka_pct")}
-    return [strat, f"Среднее по {chislo} бумагам", "—", "—", fmt(s["dohodnost_pct"], 2, True), fmt(s["ekspoziciya_pct"], 2, True),
+    return [strat, f"Среднее по {chislo} бумагам", "—", "—", "—", fmt(s["dohodnost_pct"], 2, True), fmt(s["ekspoziciya_pct"], 2, True),
             fmt(s["prosadka_pct"], 2, True), "—", fmt(s["sdelok_v_god"], 2), ""]
 
 
@@ -144,7 +144,8 @@ def po_bumagam(dannye, period, nomer, podpis, chislo, god_hvosta=None):
         for r in part:
             st.append(stroka_bumagi(r) + [parametry_slovami(r["parametry_po_godam"], k, god_hvosta)])
         st.append(stroka_srednego(dannye, period, s, chislo) + [""])
-    zag = ["Стратегия", "Бумага", "Торговый Шарп (без ставки)", "Шарп с учётом ставки", "Доходность, % годовых", "Экспозиция",
+    zag = ["Стратегия", "Бумага", "Торговый Шарп (без ставки)", "Шарп с учётом ставки (ключевая ставка)",
+           "Шарп с учётом ставки (ряд диссертации)", "Доходность, % годовых", "Экспозиция",
            "Просадка", "Сделок за период (входов)", "Сделок в год", "Примечание"]
     zag.append(f"Параметры {god_hvosta} (первая из {k} конфигураций ансамбля)" if god_hvosta
                else f"Параметры по годам (первая из {k} конфигураций ансамбля)")

@@ -37,7 +37,8 @@ def test_flag_v_predelah_menyaet_glavnoe_i_razdel3(tmp_path, tekst):
     """Подмена флага «в пределах» у «сделок в год S5» (в памяти) меняет «Главное» и раздел 3."""
     assert "12 из 13" in glavnoe(tekst) and "печатать 0,74 вместо 0,7" in razdel3(tekst)
     d = kopiya(tmp_path)
-    pravit(d / "l6_svod.csv", lambda rows: [r.update(v_predelah_5pct="да") for r in sdelki_s5(rows)])
+    # пометка владельца «печатать 0,74» (Д-008) лежит в столбце resheno_vladelcem и печатается всегда; для проверки флага она снята
+    pravit(d / "l6_svod.csv", lambda rows: [r.update(v_predelah_5pct="да", resheno_vladelcem="") for r in sdelki_s5(rows)])
     t = O.sobrat(d)
     g = glavnoe(t)
     assert "13 из 13" in g and "Вне допуска — ни одного" in g and "Показателей вне допуска нет" in g
@@ -104,8 +105,8 @@ def test_napechatano_sverka_s_faylom(tmp_path):
 # ---------- среднее по 17 бумагам ----------
 def test_srednee_po_17_tablicy_3_ravno_tablice_1_i_srednemu_po_bumagam(tekst):
     """Доходность, экспозиция, просадка, сделок в год: строка «Среднее по 17 бумагам» = таблица 1/2 и среднее 17 строк бумаг."""
-    kol = {4: ("Доходность, % годовых", "dohodnost_god_pct"), 5: ("Экспозиция", "ekspoziciya_pct"),
-           6: ("Просадка", "prosadka_pct"), 8: ("Сделок в год", "sdelok_v_god")}
+    kol = {5: ("Доходность, % годовых", "dohodnost_god_pct"), 6: ("Экспозиция", "ekspoziciya_pct"),  # было 4, 5, 6, 8: +1 столбец ряда диссертации
+           7: ("Просадка", "prosadka_pct"), 9: ("Сделок в год", "sdelok_v_god")}
     for nach, tab1, period in (("### Таблица 3.", "### Таблица 1.", "P1"), ("### Таблица 3б.", "### Таблица 2.", "P2")):
         rows, t1 = razdel(tekst, nach), {r[0]: r for r in razdel(tekst, tab1)}
         for s in ("S5", "S6"):
@@ -113,7 +114,7 @@ def test_srednee_po_17_tablicy_3_ravno_tablice_1_i_srednemu_po_bumagam(tekst):
             tik = [t for t in chitat("l6_po_tikeram") if t["period"] == period and t["strategiya"] == s]
             assert len(tik) == 17
             for i, (imya, pole) in kol.items():
-                assert sr[i] == t1[f"{s}: {imya.split(',')[0] if i != 4 else imya}"][2], (nach, s, imya)
+                assert sr[i] == t1[f"{s}: {imya.split(',')[0] if i != 5 else imya}"][2], (nach, s, imya)
                 sredn = sum(Decimal(t[pole]) for t in tik) / 17
                 assert abs(sredn - chislo(sr[i])) < Decimal("0.0051"), (nach, s, imya, sredn)
 
@@ -124,7 +125,7 @@ def test_srednee_menyaetsya_vmeste_s_tablicej_1(tmp_path):
                                             if r["period"] == "P1" and r["strategiya"] == "S6" and r["pokazatel"] == "ekspoziciya_pct"])
     t = O.sobrat(d)
     sr = next(r for r in razdel(t, "### Таблица 3.") if r[0] == "S6" and r[1].startswith("Среднее"))
-    assert sr[5] == "9,87 %"
+    assert sr[6] == "9,87 %"  # было sr[5]: экспозиция сдвинута на столбец ряда диссертации
 
 
 # ---------- новые столбцы и пункты ----------
@@ -134,21 +135,21 @@ def test_tablica3_malo_dnej_chislo_ostaetsya_primechanie_otdelno(tekst):
     assert len(malo) == 9
     for t in malo:
         r = rows[(t["strategiya"], t["bumaga"])]
-        assert chislo(r[2]) == Decimal(t["sharpe_torgovyj"]).quantize(Decimal("0.001")) and r[9] == t["pometka"]
+        assert chislo(r[2]) == Decimal(t["sharpe_torgovyj"]).quantize(Decimal("0.001")) and r[10] == t["pometka"]  # было r[9]
 
 
 def test_tablica3b_tolko_parametry_2026(tekst):
     rows = razdel(tekst, "### Таблица 3б.")
     zag = next(s for s in tekst.splitlines() if s.startswith("| Стратегия | Бумага") and "Параметры 2026" in s)
     assert "Параметры 2026 (первая из 10" in zag and "Сделок за период (входов)" in zag
-    assert all("2022" not in r[10] and "2025" not in r[10] for r in rows) and "как в таблице 3" in tekst
+    assert all("2022" not in r[11] and "2025" not in r[11] for r in rows) and "как в таблице 3" in tekst  # было r[10]
 
 
 def test_tablica4_stolbec_dat_v_vyhodnye(tekst):
     rows = {(r[0], r[1][:4]): r for r in razdel(tekst, "## 5. Таблица 4.")}
     for g in chitat("l6_po_godam"):
-        assert rows[(g["strategiya"], g["god"])][8] == g["dat_v_vyhodnye"]
-    assert rows[("S5", "2025")][8] == "65"
+        assert rows[(g["strategiya"], g["god"])][10] == g["dat_v_vyhodnye"]  # было [8]: +2 столбца ряда диссертации
+    assert rows[("S5", "2025")][10] == "65"
 
 
 def test_chislo_dat_i_vyhodnyh_iz_tablicy(tmp_path):
@@ -190,7 +191,8 @@ def test_tablicy_7b_7v_srazu_posle_7_i_ne_v_prilozhenii(tekst):
 def test_stavka_klyuchevaya_i_vhod_v_posledniy_den(tekst):
     st = chitat("l6_stavka")
     sec = tekst.split("## 9. Ставка")[1].split("### Таблица 8.")[0]
-    assert "Ключевая ставка по датам вступления в силу" in sec and "Торговых дат" in sec
+    # было: «Ключевая ставка по датам вступления в силу» (заголовок столбца); теперь это основной ряд — раздел начинается с его описания
+    assert "ключевая ставка Банка России по датам вступления в силу" in sec and "Торговых дат" in sec
     assert "нет источника" not in tekst and not any(r["klyuchevaya_pometka"] == "нет источника в ветке" for r in st)  # L13: ряд владельца
     assert all(r["klyuchevaya_stavka_po_datam_vstupleniya"] for r in st) and "key_rate_cbr_vladelec.csv" in sec
     assert "27 торговых дат" in sec and "21,00 % (с 28 октября 2024); 20,00 % (с 9 июня 2025)" in sec
@@ -206,7 +208,7 @@ def test_tablicy_5_6_povtory_i_itogi(tekst):
           and r["skhema"] == "pechat_W2_InvVol"]
     hud = min(sp, key=lambda r: Decimal(r["delta"]))
     d = Decimal(hud["delta"]).quantize(Decimal("0.001"))
-    assert f"Наибольшее падение Шарпа S5 при исключении одной бумаги (период 1, схема печати): {hud['isklyucheno']}, −{abs(d)}".replace(".", ",") in tekst
+    assert f"Наибольшее падение Шарпа S5 при исключении одной бумаги (период 1, схема печати, ключевая ставка): {hud['isklyucheno']}, −{abs(d)}".replace(".", ",") in tekst
     assert "Бумаги без позиций (период 1: AFLT, HYDR, MTSS; период 2: HYDR, MTSS)" in tekst
     assert "только от делителя 16 вместо 17" in tekst and "умноженный на 17/16" in tekst
 

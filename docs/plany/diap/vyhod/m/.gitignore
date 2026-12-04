@@ -1,0 +1,5 @@
+pos_*.npy
+idx_*.npy
+nizhnyaya_*.npy
+povtor/
+*.log

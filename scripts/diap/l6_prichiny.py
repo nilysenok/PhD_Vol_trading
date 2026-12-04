@@ -66,7 +66,7 @@ def _sharpe(st, k):
     w = R.vesa_po_godam(s["d2"], R.SHEMA_PECHATI[st], [HVOST_GOD])[HVOST_GOD]
     sv = R.bumagi_s_vesom(s["d2"], w, HVOST_GOD)
     return (f"Шарп схемы печати {s1:.4f} → {s2:.4f}, прирост {s2 - s1:+.4f}: ставка хвоста {stavka:+.4f} (Шарп периода 2 при ставке "
-            f"последнего дня ряда печати 30.12.2025 — {s['sharpe_alt']:.4f}), остальное {s2 - s1 - stavka:+.4f}; в хвосте вес получили {sv['bumag_s_vesom']} бумаг, "
+            f"последнего дня периода 1, 30.12.2025 — {s['sharpe_alt']:.4f}), остальное {s2 - s1 - stavka:+.4f}; в хвосте вес получили {sv['bumag_s_vesom']} бумаг, "
             f"торгуют {sv['bumag_s_vesom_torguyut']}: {sv['bumagi_s_vesom_torguyut'] or 'нет'}")
 
 

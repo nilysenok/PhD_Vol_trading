@@ -184,17 +184,17 @@ def test_obshchee_stavka_rascheta_s_faylom_vozvrashchaet_ryad_i_chislo_pozdnih(t
         G.stavka_rascheta(_csv(tmp_path, [("2024-10-28", 21.0)], "k.csv"), pd.bdate_range("2022-01-03", "2026-02-03"))
 
 
-def test_obshchee_sklejka_ryad_pechati_potom_kalendar():
+def test_obshchee_stavka_dissertacii_ryad_pechati_potom_osnovnoj(monkeypatch):
     pech = pd.Series([0.1, 0.1], index=pd.to_datetime(["2025-12-29", "2025-12-30"]))
-    hv = pd.Series([0.16, 0.16, 0.17], index=pd.to_datetime(["2025-12-30", "2025-12-31", "2026-01-01"]))
-    r = G._sklejka(pech, hv)
-    assert list(r.round(2)) == [0.1, 0.1, 0.16, 0.17]  # 30.12 — из ряда печати, не из календаря
+    osn = pd.Series([0.16, 0.16, 0.17], index=pd.to_datetime(["2025-12-30", "2025-12-31", "2026-01-01"]))
+    monkeypatch.setattr(G, "stavka_hranimaya", lambda: pech)
+    monkeypatch.setattr(G, "stavka_osnovnaya", lambda dni=None: osn)
+    assert list(G.stavka_dissertacii().round(2)) == [0.1, 0.1, 0.16, 0.17]  # 30.12 — из ряда печати, не из основного
 
 
 def test_obshchee_hashi_stavki(tmp_path, monkeypatch):
-    f, p1 = _csv(tmp_path, [("2022-01-03", 10.0)]), tmp_path / "msp.bin"
-    p1.write_bytes(b"abc")
-    assert G.hashi_stavki(f) == {"stavka_fajl_sha256": G.sha256(f)}
+    f, osn, p1 = (_csv(tmp_path, [("2022-01-03", x)], n) for x, n in ((10.0, "st.csv"), (11.0, "osn.csv"), (12.0, "msp.csv")))
     monkeypatch.setattr(G, "F_MSP_POS", p1)
-    monkeypatch.setattr(G, "F_STAVKA", f)
-    assert G.hashi_stavki(None) == {"stavka_p1_sha256": G.sha256(p1), "stavka_hvost_sha256": G.sha256(f)}
+    monkeypatch.setattr(G, "F_STAVKA_OSN", osn)
+    bazovye = {"stavka_osnovnaya_sha256": G.sha256(osn), "stavka_p1_sha256": G.sha256(p1)}
+    assert G.hashi_stavki(None) == bazovye and G.hashi_stavki(f) == {**bazovye, "stavka_fajl_sha256": G.sha256(f)}

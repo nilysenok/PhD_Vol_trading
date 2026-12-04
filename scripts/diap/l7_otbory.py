@@ -3,11 +3,10 @@
 
 python3 scripts/diap/l7_otbory.py --vyhod <каталог> [--bez-rascheta] [--sverka] [--check] [--proverka-svoda]
                                   [--stavka <csv|parquet>] [--tablicy <каталог>] [--processy 2]
-Варианты: V0 как в диссертации; V1 окно «до 1 января Y»; V2 комиссия отбора 0,05 %; V3 оба сразу.
-Оценка всех вариантов одинакова: комиссия 0,05 %, формулы печати. Прогнозы не нужны: B, C, D не считаются.
+Варианты: V0 как в диссертации; V1 окно «до 1 января Y»; V2 комиссия отбора 0,05 %; V3 оба сразу. Оценка одинакова: комиссия 0,05 %,
+формулы печати; ставка — основной ряд (ключевая по датам вступления), рядом столбцы ряда диссертации. B, C, D не считаются.
 Коды возврата: 0 — OK; 1 — расхождение (сверка, --check); 2 — отказ (нет выхода, хэши, даты после 03.02.2026, ставка).
-Манифест: позиции (входы, код, SHA-256 файлов) сверяются при --bez-rascheta; раздел «ocenka» (код оценки, ставка) от позиций не
-зависит. Таблицы и «ocenka» пишет ТОЛЬКО обычный запуск (без --sverka, --proverka-svoda, --check): ключи проверки не пишут.
+Манифест: позиции сверяются при --bez-rascheta; «ocenka» (код оценки, ставка) от них не зависит; её и таблицы пишет только обычный запуск.
 """
 import argparse
 import json
@@ -93,18 +92,18 @@ def proverka_svoda(svod):
     ok = len(svod) == 16
     print(f"строк в l7_svod.csv: {len(svod)} (нужно 16)")
     ew = "Шарп {} A, равные веса, определение stage5 (среднее по бумагам со строкой на дату)"
-    for st, pech_key in (("S5", "Шарп S5 A (W2_InvVol)"), ("S6", "Шарп S6 A (W1_EW)")):
+    for st, pech_key in (("S5", "Шарп S5 A (W2_InvVol)"), ("S6", "Шарп S6 A (W1_EW)")):  # сверка с печатью — по ряду диссертации
         r = svod[(svod["variant"] == "V0") & (svod["strategiya"] == st) & (svod["period"] == "P1")].iloc[0]
-        for ours, key in ((r["sharpe_srednee_po_bumagam_s_dannymi"], ew.format(st)), (r["sharpe_pechat"], pech_key)):
+        for ours, key in ((r["sharpe_srednee_ryad_dissertacii"], ew.format(st)), (r["sharpe_pechat_ryad_dissertacii"], pech_key)):
             same = abs(ours - l2[key]) < 0.0006
             ok &= bool(same)
             print(f"V0/П1 {key[:40]}: l7 {ours:.3f}, l2_svod {l2[key]:.3f} -> {'совпало' if same else 'НЕ СОВПАЛО'}")
     return ok
 
 
-def vse_tablicy(pos, parametry, rf):
-    """Четыре таблицы l7_*.csv в памяти: {имя файла: DataFrame}."""
-    svod, godam, tikeram = O.tablicy(pos, rf)
+def vse_tablicy(pos, parametry, rf, rf2=None):
+    """Четыре таблицы l7_*.csv в памяти: {имя файла: DataFrame}. rf — основной ряд ставки, rf2 — ряд диссертации (справочный)."""
+    svod, godam, tikeram = O.tablicy(pos, rf, rf2)
     return {"l7_svod.csv": svod, "l7_po_godam.csv": godam, "l7_po_tikeram.csv": tikeram,
             "l7_parametry_sravnenie.csv": O.sravnenie_parametrov(parametry, pos)}
 
@@ -153,10 +152,11 @@ def vypolnit(a, t0):
     pos, parametry = poluchit_pozicii(a, t0)
     G.proverit_daty(pos, "позиции")
     print(f"позиции: {len(pos)} строк; время {time.time() - t0:.0f} с")
-    rf, pozdnie = S.stavka(a.stavka, pd.DatetimeIndex(sorted(pos["date"].unique())))
+    dni = pd.DatetimeIndex(sorted(pos["date"].unique()))
+    rf, pozdnie = S.stavka(a.stavka, dni)
     if pozdnie:
         print(f"ставка: строк файла после 03.02.2026: {pozdnie} — не применены (справочник дат вступления)")
-    tabl = vse_tablicy(pos, parametry, rf)
+    tabl = vse_tablicy(pos, parametry, rf, S.stavka_dis(dni))
     ok = True
     if a.sverka:
         ok &= sverit_s_etalonom(pos)

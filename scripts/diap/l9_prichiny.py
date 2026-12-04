@@ -44,7 +44,16 @@ def _summa(m, pct, nd):
 
 
 def predlozhenie(r):
-    """Одно предложение о причине расхождения показателя по строке l6_svod."""
+    """Одно предложение о причине расхождения показателя по строке l6_svod; у Шарпа — плюс значение при ряде ставки диссертации."""
+    t = _predlozhenie(r)
+    if r["pokazatel"] != "sharpe_skhema_pechati":
+        return t
+    sovp = "совпадает" if r["sovpadaet_pri_okruglenii_ryad_dissertacii"] == "да" else "не совпадает"
+    return t + (f"; при ряде ставки диссертации (как напечатано) расчётное {fmt(r['vosproizvedeno_ryad_dissertacii'], 3)}, при округлении "
+                f"до напечатанных знаков {sovp}")
+
+
+def _predlozhenie(r):
     imya, nd, pct = NAZV[r["pokazatel"]]
     p = r["prichina"]
     if m := _SHARPE.search(p):

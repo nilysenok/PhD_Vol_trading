@@ -1,10 +1,10 @@
-"""L6: ставка периода 2 — отрезки применённого ряда; справочные строки «ставка хвоста как в конце 2025» и «ставка по датам вступления
-в силу на всём периоде» (Д7: одна ставка на таблицу).
+"""L6: ставка — отрезки ряда диссертации против основного ряда; справочные строки «ставка хвоста как в конце 2025» и «основной ряд
+против ряда диссертации» (Д7: одна ставка на столбец).
 
-Ряд печати (`rf_daily`·365 из msp_positions) идёт до 30.12.2025 (21 % весь 2025 год), хвост — 27 торговых дат ряда с 05.01.2026
-(a_obshchee.HVOST_NACHALO, HVOST_DAT) до 03.02.2026 — по датам вступления в силу (16 %). Хвост чувствителен к ставке, поэтому рядом с
-базовыми Шарпами лежат Шарпы при ставке хвоста = ставке последнего дня 2025. Рядом с каждым отрезком — ключевая ставка по датам
-вступления в силу на всём периоде (l6_klyuch: ряд владельца, после его последней даты — файл 2025–2026).
+ОСНОВНОЙ ряд (Д-008) — ключевая ставка по датам вступления в силу (`stavka_klyuchevaya.csv`) на всём периоде. Справочный ряд диссертации:
+`rf_daily`·365 из msp_positions до 30.12.2025 (21 % весь 2025 год), дальше — основной ряд (16 %; хвост — 27 торговых дат с 05.01.2026,
+a_obshchee.HVOST_NACHALO, HVOST_DAT). Каждая справочная строка считается дважды — при основном ряду (столбцы без суффикса) и при ряде
+диссертации (суффикс `_ryad_dissertacii`): `slit`. Рядом с каждым отрезком ряда диссертации — основной ряд на тех же датах.
 """
 import sys
 from pathlib import Path
@@ -15,16 +15,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
 from a_obshchee import HVOST_GOD  # noqa: E402
-from l6_klyuch import klyuchevaya_stavka, ryad_rascheta  # noqa: E402
+from l6_klyuch import ryad_rascheta  # noqa: E402
 
 Y = R.Y
 S_PECHAT = "ряд печати из msp_positions (rf_daily·365)"
-S_KALENDAR = "даты вступления в силу, файл docs/issledovaniya/2026-10-30_kluchevaya_stavka_2025_2026.csv"
+S_KALENDAR = "основной ряд по датам вступления в силу, файл docs/plany/diap/stavka_klyuchevaya.csv"
 STAVKA_COLS = ["data_nachala", "data_konca", "stavka_pct_godovyh", "chislo_dat", "istochnik", "klyuchevaya_stavka_po_datam_vstupleniya",
                "ryad_raven_klyuchevoj", "klyuchevaya_pometka"]
 NET_ISTOCHNIKA = "нет источника в ветке"
 EW, W2 = "ravnye_vesa_W1_EW", "pechat_W2_InvVol"
 NAN = float("nan")
+SUF = "_ryad_dissertacii"
+DIS = {"sharpe_stavka": "sharpe_stavka" + SUF, "bazovyj_sharpe_stavka": "bazovyj_sharpe" + SUF, "delta": "delta" + SUF,
+       "sharpe_srednee_po_bumagam_s_dannymi": "sharpe_srednee" + SUF}  # поля строки, зависящие от ставки → их двойники
 
 
 def stroka(tip, per, st, sk, tk, m, b, m5=None, prim="", chislo=NAN):
@@ -35,6 +38,21 @@ def stroka(tip, per, st, sk, tk, m, b, m5=None, prim="", chislo=NAN):
             "sharpe_srednee_po_bumagam_s_dannymi": m5["sharpe"] if m5 else NAN, "primechanie": prim, "chislo": chislo}
 
 
+def slit(osn, dis):
+    """Строка при основном ряду + двойники зависящих от ставки полей при ряде диссертации (сразу после своих). Ключи строк совпадают.
+    Примечание у строк про ставку хвоста: текст при каждом ряду (ставки разные)."""
+    ki = ("tip", "period", "strategiya", "skhema", "isklyucheno")
+    if any(osn[k] != dis[k] for k in ki):
+        raise ValueError(f"строки двух рядов не совпали: {[osn[k] for k in ki]} / {[dis[k] for k in ki]}")
+    out = {}
+    for k, v in osn.items():
+        out[k] = (f"основной ряд: {v}; ряд диссертации: {dis[k]}" if k == "primechanie" and v != dis[k]
+                  and osn["tip"].startswith(("p2_stavka_hvosta", "hvost_2026")) else v)
+        if k in DIS:
+            out[DIS[k]] = dis[k]
+    return out
+
+
 def stroka_chisla(tip, per, st, chislo, prim):
     """Строка l6_spravochnye без Шарпов: одно число и пояснение (даты периода, выходные, годы, сделки в год, входы)."""
     nul = {"sharpe": NAN, "sharpe_trading": NAN}
@@ -42,7 +60,8 @@ def stroka_chisla(tip, per, st, chislo, prim):
 
 
 def rf_kak_2025(rf):
-    """Ряд, у которого даты после конца периода 1 (30.12.2025, последний день ряда печати) заменены ставкой этого дня."""
+    """Ряд, у которого даты после конца периода 1 (30.12.2025, последний день ряда печати) заменены ставкой этого дня
+    (у основного ряда она равна ставке хвоста — замена ничего не меняет)."""
     alt = rf.copy()
     alt[alt.index > I.P1_END] = rf[I.P1_END]
     return alt
@@ -60,7 +79,7 @@ def stroki_hvosta(dd, rf):
         return []  # в данных нет хвоста — строк нет
     alt, rows = rf_kak_2025(rf), []
     prim = (f"ставка хвоста {rf[rf.index > I.P1_END].iloc[0] * 100:.2f} %, "
-            f"ставка последнего дня ряда печати {I.P1_END:%d.%m.%Y} {rf[I.P1_END] * 100:.2f} %")
+            f"ставка последнего дня периода 1 {I.P1_END:%d.%m.%Y} {rf[I.P1_END] * 100:.2f} %")
     hv = lambda p: Y.metrics(p[p.index.year == HVOST_GOD])  # noqa: E731  (хвост — срез года из ряда периода 2)
     for st in ("S5", "S6"):
         d = dd["P2"][st]
@@ -73,16 +92,20 @@ def stroki_hvosta(dd, rf):
     return rows
 
 
-def stroki_klyuch(dd, rf, kl):
-    """Шарп при ключевой ставке по датам вступления в силу на всём периоде (kl — % годовых) рядом с Шарпом при ряде расчёта rf:
-    периоды 1 и 2, S5 (равные веса и схема печати) и S6 (равные веса = схема печати); delta — их разность."""
-    rk, rows = kl / 100, []
-    prim = "ключевая ставка по датам вступления в силу на всём периоде (файл владельца, дальше файл 2025–2026)"
+def stroki_klyuch(dd, rf, rf2):
+    """Основной ряд (ключевая ставка по датам вступления в силу) на всём периоде рядом с рядом диссертации rf2: периоды 1 и 2, S5 (равные
+    веса и схема печати) и S6 (равные веса = схема печати). Основной столбец — основной ряд; базовый и двойник — ряд диссертации;
+    delta — основной минус ряд диссертации."""
+    rows = []
+    prim = "основной ряд (ключевая ставка по датам вступления в силу) против ряда диссертации; двойник — ряд диссертации"
     for per, yrs in (("P1", Y.OOS_YEARS), ("P2", R.YEARS)):
         for st in ("S5", "S6"):
             d = dd[per][st]
             fs = [(EW, lambda r: R.portfel_ravnye(d, r, yrs))] + ([(W2, lambda r: R.portfel_pechat(st, d, r, yrs))] if st == "S5" else [])
-            rows += [stroka("stavka_vstuplenie_ves_period", per, st, sk, "", Y.metrics(f(rk)), Y.metrics(f(rf)), prim=prim) for sk, f in fs]
+            for sk, f in fs:
+                b = Y.metrics(f(rf2))
+                rows.append(slit(stroka("stavka_vstuplenie_ves_period", per, st, sk, "", Y.metrics(f(rf)), b, prim=prim),
+                                 stroka("stavka_vstuplenie_ves_period", per, st, sk, "", b, b, prim=prim)))
     return rows
 
 
@@ -100,11 +123,12 @@ def klyuchevaya_otrezka(dates, pct, kl):
 
 
 def tablica_stavki(rf, fajl=None, pechat_konec=None, dni=None, kl=None):
-    """Отрезки постоянной ставки ряда, применённого в расчёте периода 2 (03.01.2022–03.02.2026), с источником каждого отрезка.
+    """Отрезки постоянной ставки ряда `rf` (ряд диссертации) в расчёте периода 2 (03.01.2022–03.02.2026), с источником каждого отрезка.
     dni — торговые даты позиций: считаются только они (хвост — 27 дат, не календарные дни); без dni — все даты ряда.
-    kl — ключевая ставка по датам вступления (по умолчанию из ветки): для каждого отрезка текст, «ряд равен ключевой», пометка."""
+    kl — основной ряд, % годовых (по умолчанию из ветки: `stavka_klyuchevaya.csv`): для каждого отрезка текст, «ряд равен основному»
+    (поле `ryad_raven_klyuchevoj`), пометка."""
     r = ryad_rascheta(rf, dni)
-    kl = klyuchevaya_stavka() if kl is None else kl
+    kl = I.stavka_osnovnaya() * 100 if kl is None else kl
     pct = (r * 100).round(6)
     if fajl:
         ist = pd.Series(f"--stavka: файл {Path(fajl).name}", index=r.index)
@@ -116,3 +140,10 @@ def tablica_stavki(rf, fajl=None, pechat_konec=None, dni=None, kl=None):
              **dict(zip(STAVKA_COLS[5:], klyuchevaya_otrezka(g.index, float(pct[g.index[0]]), kl)))}
             for _, g in r.groupby(kluch)]
     return pd.DataFrame(rows, columns=STAVKA_COLS)
+
+
+def tablica_osnovnogo(path=I.F_STAVKA_OSN):
+    """Шаги основного ряда, действующие на периоде расчёта (со шага, бывшего в силе на 03.01.2022, до 03.02.2026), с источником каждого."""
+    f = pd.read_csv(path)
+    d = pd.to_datetime(f["data_vstupleniya"])
+    return f[(d >= d[d <= I.START].max()) & (d <= I.LAST)].reset_index(drop=True)

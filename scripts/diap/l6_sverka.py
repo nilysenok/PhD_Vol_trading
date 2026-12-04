@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_dop as Dop  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
-from l6_stavka import EW, W2, stroki_hvosta, stroki_klyuch  # noqa: E402
+from l6_stavka import EW, W2, slit, stroki_hvosta, stroki_klyuch  # noqa: E402
 from l6_stavka import stroka as _stroka  # noqa: E402
 
 Y = R.Y
@@ -31,11 +31,11 @@ def _stage5(d, rf, tk=None):
     return Y.metrics(Y.portfolio_ew(d if tk is None else d[d["ticker"] != tk], rf))
 
 
-def spravochnye(dd, rf, rf_diag, kl=None):
+def _stroki(dd, rf):
     """(а) равные веса W1_EW (делитель 17); (б) без каждой бумаги — равные веса (делитель 16) и для S5 схема печати W2_InvVol;
-    диагностика ставки по датам вступления; ставка хвоста как в конце 2025 (l6_stavka); kl — ключевая ставка по датам вступления
-    в силу на всём периоде, % годовых (нет — этих строк нет). stage5 — отдельный столбец."""
-    rows = []
+    диагностика ставки по датам вступления (ряд `rf` до 2025, основной — после); ставка хвоста как в конце 2025 (l6_stavka). Всё —
+    при одном ряду `rf`. stage5 — отдельный столбец."""
+    rows, rf_diag = [], I.stavka_diagnostika(rf)
     for per in ("P1", "P2"):
         for st in ("S5", "S6"):
             d = dd[per][st]
@@ -51,7 +51,16 @@ def spravochnye(dd, rf, rf_diag, kl=None):
             schemes.append((W2, lambda r: R.portfel_pechat(st, d, r, Y.OOS_YEARS)))
         for sk, f in schemes:
             rows.append(_stroka("diagnostika_stavka_vstuplenie", "P1", st, sk, "", Y.metrics(f(rf_diag)), Y.metrics(f(rf))))
-    return pd.DataFrame(rows + stroki_hvosta(dd, rf) + (stroki_klyuch(dd, rf, kl) if kl is not None else []))
+    return rows + stroki_hvosta(dd, rf)
+
+
+def spravochnye(dd, rf, rf2):
+    """Справочная таблица: каждая строка — при основном ряду `rf` и при ряде диссертации `rf2` (двойники `*_ryad_dissertacii`, slit);
+    строки «основной ряд против ряда диссертации» (stroki_klyuch) — в конце."""
+    osn, dis = _stroki(dd, rf), _stroki(dd, rf2)
+    if len(osn) != len(dis):
+        raise ValueError(f"справочных строк при двух рядах разное число: {len(osn)} и {len(dis)}")
+    return pd.DataFrame([slit(a, b) for a, b in zip(osn, dis)] + stroki_klyuch(dd, rf, rf2))
 
 
 def _ok(mine, theirs, dec):
@@ -113,7 +122,7 @@ def sverit_ustojch(sprav):
     bad = []
     for st in ("S5", "S6"):
         sel = (sprav.tip == "bez_bumagi") & (sprav.period == "P1") & (sprav.strategiya == st) & (sprav.skhema == EW)
-        mine = sprav[sel].set_index("isklyucheno")["sharpe_srednee_po_bumagam_s_dannymi"]  # stage5, как в l2_ustojch
+        mine = sprav[sel].set_index("isklyucheno")["sharpe_srednee_ryad_dissertacii"]  # stage5 при ряде диссертации, как в l2_ustojch
         th = u[u.strategiya == st].set_index("klyuch")["sharpe"]
         if set(mine.index) != set(th.index):
             bad.append(f"{st} l2_ustojch: набор бумаг")

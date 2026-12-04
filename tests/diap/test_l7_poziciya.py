@@ -162,9 +162,19 @@ def test_l7_stavka_proekta_ne_pokryvaet_2022_2024():
         S.stavka(S.STAVKA_HVOST, pd.bdate_range("2022-01-03", "2026-02-03"))
 
 
-def test_l7_stavka_po_umolchaniyu_hvost_ne_nol():
+def test_l7_stavka_po_umolchaniyu_osnovnoj_ryad_klyuchevaya_hvost_ne_nol():
+    """Прежнее ожидание: ряд печати 21 % на 30.12.2025. Теперь по умолчанию — основной ряд (ключевая по датам вступления): 16 %;
+    21 % остаётся только в справочном ряду диссертации (stavka_dis)."""
     dni = S.Y.load_rf_stored().index.union(pd.bdate_range("2025-12-31", "2026-02-03"))  # торговые дни расчёта
-    r, _ = S.stavka(None, dni)
-    assert r.loc["2025-12-30"] == pytest.approx(0.21) and r.loc["2026-01-15"] == pytest.approx(0.16)
+    r, pozdnie = S.stavka(None, dni)
+    assert pozdnie == 0 and r.loc["2025-12-30"] == pytest.approx(0.16) and r.loc["2026-01-15"] == pytest.approx(0.16)
+    assert r.loc["2022-02-15"] == pytest.approx(0.095) and r.loc["2022-03-01"] == pytest.approx(0.20)  # поправка первоисточника в основном ряду
     assert r.loc["2022-06-01"] != r.loc["2026-01-15"]
-    assert r.loc["2026-02-03"] == pytest.approx(0.16) and not r.isna().any()
+    assert r.loc["2026-02-03"] == pytest.approx(0.16) and not r.isna().any() and r.index.max() == pd.Timestamp("2026-02-03")
+
+
+def test_l7_stavka_dis_ryad_dissertacii_do_30_12_2025_dalshe_osnovnoj():
+    dni = S.Y.load_rf_stored().index.union(pd.bdate_range("2025-12-31", "2026-02-03"))
+    r2, (r1, _) = S.stavka_dis(dni), S.stavka(None, dni)
+    assert r2.loc["2025-12-30"] == pytest.approx(0.21) and r2.loc["2026-01-15"] == pytest.approx(0.16)
+    assert r2.loc["2022-02-15"] == pytest.approx(0.085) and r1.loc["2022-02-15"] == pytest.approx(0.095)  # февраль 2022: ряд диссертации ≠ основной

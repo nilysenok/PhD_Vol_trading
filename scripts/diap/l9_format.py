@@ -20,7 +20,7 @@ NET = "нет данных"
 MES = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
        "ноября", "декабря"]
 VHODY = ["l6_svod", "l6_opredeleniya", "l6_fig41_sverka", "l6_po_tikeram", "l6_po_godam", "l6_spravochnye",
-         "l6_stavka", "l6_stavka_rashozhdeniya", "l7_svod", "l7_po_godam", "l7_parametry_sravnenie"]
+         "l6_stavka", "l6_stavka_rashozhdeniya", "l6_stavka_osnovnaya", "l7_svod", "l7_po_godam", "l7_parametry_sravnenie"]
 MOZHNO_PUSTO = {"l6_stavka_rashozhdeniya"}  # пустая таблица — «ряд печати равен ключевой ставке на всех датах»
 VHODY_SHA = VHODY + ["l6_vhody"]  # l6_vhody — хэши исходных входов (только ссылка и SHA-256 самого файла)
 
