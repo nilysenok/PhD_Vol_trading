@@ -1,0 +1,22 @@
+{
+ "n_both": 36042,
+ "only_replay": 0,
+ "only_saved": 0,
+ "share_same": 0.5886743243993119,
+ "max_dpos": 2.038611,
+ "phases_chosen": {
+  "B.10": 32,
+  "B.04": 24,
+  "B.01": 22,
+  "B.06": 14,
+  "B.05": 13,
+  "B.03": 9,
+  "B.02": 9,
+  "A": 5,
+  "B.08": 5,
+  "B.07": 3
+ },
+ "saved_B_same_support_as_A": true,
+ "saved_B_over_A_min": 0.508303,
+ "saved_B_over_A_max": 1.227402
+}

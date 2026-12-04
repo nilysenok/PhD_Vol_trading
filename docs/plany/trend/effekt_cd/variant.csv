@@ -1,0 +1,7 @@
+strategy,approach,printed_best,best_variant,printed_all_ew,recomputed_all_ew,variant_gain
+S3,A,0.622,POSITIVE/EW,0.593,0.603634,0.029
+S3,C,1.356,ALL/EW,1.356,1.36077,0
+S3,D,1.812,ALL/IV,1.31,1.32308,0.502
+S4,A,0.921,ALL/IV,0.881,0.885662,0.04
+S4,C,1.616,ALL/EW,1.616,1.61812,0
+S4,D,1.961,ALL/EW,1.961,1.96569,0

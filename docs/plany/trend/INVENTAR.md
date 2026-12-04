@@ -3,24 +3,31 @@
 Пути — от корня копии `PhD_Vol_trading_gl3v_trend`. Счёта стратегий не было; сравнивались только числа в готовых таблицах, число строк до/после обрезки `date <= 2026-02-27` и столбцы. Значения после 27.02.2026 не читались и не печатались.
 Проверка: `python3 scripts/trend/inventar_check.py` (пути и sha из таблицы «Реестр файлов» в конце).
 
-## 0. Главный результат: два конвейера, напечатанное — из старого
+## 0. Главный результат: цепочка одна — позиции V4 → `stage5c` → напечатанный Шарп (исправлено в Л7а)
 
-В репозитории два разных конвейера для A/B/C/D, их нельзя смешивать:
+Раньше здесь было «два конвейера, напечатанное — из старого». Это неверно (проверка П2 и пересчёт Л7а). Сверка `walkforward/wf_positions_{A,B,C,D}.parquet` (S3, S4, 2022-01-03 … 2025-12-30, ≤ 2026-02-27) с `walkforward_v4/daily_positions.parquet` (tf = daily) по ключу (дата, бумага, стратегия), доля строк с равными `position` и `daily_gross_return`:
 
-| | Конвейер «stage» (источник напечатанных чисел) | Конвейер V4 |
-|---|---|---|
-| Код | `moex_volatility/scripts/stage3_walkforward.py` (A, B, C, D), правка B — `stage3b_reoptimize_b.py`, ❓ C/D — `stage3c_bcd_30phases.py` (пишет `wf_positions_{approach}.parquet` в `out_dir`, строка 1183) | `moex_volatility/scripts/strategies_walkforward_v4.py` (+ `strategies_walkforward.py`) |
-| Позиции | `results/final/strategies/walkforward/wf_positions_{A,B,C,D}.parquet`, 2022-01-03 … 2025-12-30 | `walkforward_v4/daily_positions.parquet`, 2020-01-03 … 2026-02-03 |
-| Комиссия | 0,0005 (и 0,0006) за сторону: `stage3_walkforward.py` строки 126–160, `COMM_DAILY` в `stage5c_extended_portfolio.py:56` | `COMM_DAILY = 0.0040` (0,40 %), `COMM_HOURLY = 0.0035` — `strategies_walkforward_v4.py:115–116` |
-| Метрика | «Шарп избыточный»: `(доходность + (1−|поз|)·ставка·дни − ставка·дни) / σ`, `calc_excess_sharpe` (`stage3_walkforward.py:126`), ставка — ключевая ставка ЦБ (файл вне репозитория: `KR_PATH` в `stage5c_extended_portfolio.py:50` = `/Users/nilysenok/Desktop/PhD/.../cbr_key_rate.parquet`; ❓ если файла нет — код берёт 0,16 плоско, строка 90) | торговый Шарп без ставки (`calc_sharpe_v4`, `strategies_walkforward_v4.py:359`) |
-| Период | OOS 2022–2025 (`OOS_YEARS`, `stage5c:58`) | 2022–2026-02-03 (2026 — `run_v4_2026_fix.py`) |
+| подход | строк | позиция равна V4 | доход gross равен V4 |
+|---|---|---|---|
+| A | 36 042 | 100 % | 100 % |
+| B | 36 042 | 58,1 % | 58,4 % |
+| C | 34 814 | 100 % | 100 % |
+| D | 36 042 | 100 % | 100 % |
 
-Следствие: ориентир «2022 — февраль 2026» в `_obshchee.md` расходится с кодом печатных таблиц: `wf_positions_*` и `extended_perstrat.csv` заканчиваются 2025-12-30. Строки 2026 есть только в конвейере V4.
+Сохранённые A, C, D 2022–2025 — побитно позиции V4; отличается только B (его источник — `SHARPE_PECH.md`, п. 4: ❓ не найден). Цепочка:
+
+1. Позиции V4 — `moex_volatility/scripts/strategies_walkforward_v4.py` (+ `strategies_walkforward.py`) → `walkforward_v4/daily_positions.parquet` (2020-01-03 … 2026-02-03; параметры подбираются при комиссии `COMM_DAILY = 0.0040`, `strategies_walkforward_v4.py:115, 475`; 2026 — `run_v4_2026_fix.py`).
+2. `walkforward/wf_positions_{A,C,D}` — те же позиции 2022–2025 (B — другой объект); их читает `stage5c_extended_portfolio.py`.
+3. `stage5c_extended_portfolio.py` (комиссия 0,0005 / 0,0006: `COMM_DAILY` в `stage5c:62`; «Шарп избыточный» — `SHARPE_PECH.md`, п. 2; ставка — файл вне репозитория, `KR_PATH` строка 50, не найден) → `msp/extended_perstrat.csv` → напечатанные Шарпы: 2022–2025 (`OOS_YEARS`, `stage5c:58`).
+
+«Старый конвейер stage3» (`stage3_walkforward.py`, `stage3b_reoptimize_b.py`, `stage3c_bcd_30phases.py`) напечатанного не давал: числа считает `stage5c` по сохранённым позициям, а позиции A, C, D побитно равны V4. Что именно записало сохранённые `wf_positions_{A,C,D}` (V4 или stage3 с тем же результатом), по коду не установлено ❓; повтор `stage3c` (B.01–B.10) сохранённый B не воспроизвёл (`SHARPE_PECH.md`, п. 4). Другой цепочки, дающей напечатанные числа, не найдено.
+
+Следствие: ориентир «2022 — февраль 2026» в `_obshchee.md` расходится с кодом печатных таблиц: `wf_positions_*` и `extended_perstrat.csv` заканчиваются 2025-12-30; строки 2026 есть только в `daily_positions` V4.
 
 ## 1. Напечатанные 0,62 / 0,65 / 1,36 / 1,81 и 0,92 / 1,01 / 1,62 / 1,96 — откуда (пункт в)
 
-1. Жёстко вписаны (литералы) в скрипты: `moex_volatility/scripts/fig_4_5_to_4_9.py:51–54` (рис. 4.5, столбцы S1…S6, подпись «Шарп») и `moex_volatility/scripts/create_presentation_v8.py:406–407` (слайд 10, `data10`). Больше нигде в коде: поиск по `.py/.csv/.md/.txt/.json/.docx` (без `models*`) по набору из 4 чисел вернул эти два скрипта, `FINAL_RESULTS.md`, `STATUS.md` и результаты старых прогонов (`walkforward*/data/*.csv`) — в последних числа случайные по совпадению значений.
-2. Числовой источник — столбец `sharpe_excess`, `comm_label=inst` (0,0005), строка `best_variant=True` в `moex_volatility/results/final/strategies/msp/extended_perstrat.csv`; пишет `stage5c_extended_portfolio.py` (Часть 1: выбор × веса × подход, 720 вариантов). Сверка (из файла):
+1. Эти Шарпы — лучший вариант по тесту 2022–2025 (`stage5c_extended_portfolio.py:505–510`) — потолок. Жёстко вписаны (литералы) в скрипты: `moex_volatility/scripts/fig_4_5_to_4_9.py:51–54` (рис. 4.5, столбцы S1…S6, подпись «Шарп») и `moex_volatility/scripts/create_presentation_v8.py:406–407` (слайд 10, `data10`). Больше нигде в коде: поиск по `.py/.csv/.md/.txt/.json/.docx` (без `models*`) по набору из 4 чисел вернул эти два скрипта, `FINAL_RESULTS.md`, `STATUS.md` и результаты старых прогонов (`walkforward*/data/*.csv`) — в последних числа случайные по совпадению значений.
+2. Числовой источник — столбец `sharpe_excess`, `comm_label=inst` (0,0005), строка `best_variant=True` в `moex_volatility/results/final/strategies/msp/extended_perstrat.csv`; пишет `stage5c_extended_portfolio.py` (Часть 1: выбор × веса × подход, 720 вариантов). Шарпы ниже — **лучший вариант по тесту 2022–2025** (`idxmax` по `sharpe_trading`, `stage5c_extended_portfolio.py:505–510`) — **потолок**, не оценка вне выборки. Сверка (из файла):
 
 | | A | B | C | D |
 |---|---|---|---|---|
@@ -57,7 +64,8 @@
 ## 4. Прогнозы, которые читают B, C, D (пункт 4)
 
 - **Файл**: `moex_volatility/results/final/strategies/data/vpred_aligned.parquet` (sha ниже), 39 934 строки, столбцы `date, ticker, sigma_h1, sigma_h5, sigma_h22`, даты 2017-01-03 … 2026-02-02; строк после 2026-02-27 — 0 (сравнение: 39 934 до обрезки, 39 934 после). 17 бумаг. NaN у SBER: h1 0, h5 4, h22 21.
-- **Модель**: `sigma = sqrt(clip(pred_V1_Adaptive, 0))`, где `pred_V1_Adaptive` — столбец `walkforward_all_h{1,5,22}.parquet` (`prepare_strategy_data_v2.py:116–137`), колонка «V1 Adaptive» (адаптивный гибрид; рядом в тех же файлах `pred_HAR-J, pred_XGBoost, pred_LightGBM`). Проверка: `sigma² = rv_pred` из `predictions_aligned.parquet` с расхождением 3,5·10⁻¹⁸. ❓ Это не «гибрид V4–V7 диссертации (harj/hybrid_v7)» из `docs/otchety/`: источник `results/final/data/predictions_walkforward/walkforward_all_h*.parquet` (обученные до 2022, годовое переобучение — ❓ не проверено). Файл `vpred_aligned_harj.parquet` — другой sha (HAR-J вариант); какая версия использовалась в напечатанном — ❓: оба кода читают `vpred_aligned.parquet`.
+- **Заглядывания вперёд в прогнозе нет (проверено П1, пересчитано в Л7а):** корреляция `sigma_h1²[d]` с `r²` дней d−1 / d / d+1 / d+2 (r — лог-доходность `close` из `ohlcv_daily_full.parquet`, ≤ 2026-02-27): SBER 0,634 / 0,401 / 0,206 / 0,222 (П1: 0,639 / 0,403 / 0,208 / 0,224); LKOH 0,676 / 0,414 / 0,321 / 0,257 (П1: 0,678 / 0,412 / 0,320 / 0,256). Максимум на d−1, то есть прогноз строки d опирается на данные не позже d−1; расхождения с П1 в третьем знаке — способ расчёта доходности, вывод тот же.
+- **Модель**: `sigma = sqrt(clip(pred_V1_Adaptive, 0))`, где `pred_V1_Adaptive` — столбец `walkforward_all_h{1,5,22}.parquet` (`prepare_strategy_data_v2.py:116–137`), колонка «V1 Adaptive» (адаптивный гибрид; рядом в тех же файлах `pred_HAR-J, pred_XGBoost, pred_LightGBM`). **Состав «V1 Adaptive»** (`moex_volatility/scripts/walk_forward_adaptive.py:262–330`, `train_hybrid_adaptive`): HAR-J + лучшая из XGBoost / LightGBM по QLIKE валидационного (прошлого) года; вес HAR-J подбирается сеткой 0…0,60 с шагом 0,01 по QLIKE прошлого года, обрезка веса в [0,05; 0,55]; резерв — обратные QLIKE (`inverse_qlike`), без года валидации — вес 0,20. Прогноз 2026 — `walk_forward_extend_2026.py:351` (та же схема, валидация — 2025). Проверка: `sigma² = rv_pred` из `predictions_aligned.parquet` с расхождением 3,5·10⁻¹⁸. ❓ Это не «гибрид V4–V7 диссертации (harj/hybrid_v7)» из `docs/otchety/`: источник `results/final/data/predictions_walkforward/walkforward_all_h*.parquet` (обученные до 2022, годовое переобучение — ❓ не проверено). Файл `vpred_aligned_harj.parquet` — другой sha (HAR-J вариант); какая версия использовалась в напечатанном — ❓: оба кода читают `vpred_aligned.parquet`.
 - **Горизонт**: не один. В B, C, D каждый горизонт — параметр сетки (h1, h5, h22), выбирается по Шарпу валидации для каждой бумаги и года (`bp["horizon"]`, `cp["horizon"]`, `dp["horizon"]`). Таблица выбора V4: `walkforward_v4/tables/v4_horizon_selections.csv` (скрипт `v4_extract_horizons.py`), число выборов за 2022–2025 по 17 бумагам (h1/h5/h22): S3 B 34/18/16, S3 C 33/14/20, S3 D 26/25/17; S4 B 32/21/15, S4 C 37/13/14, S4 D 30/24/14. Для C дополнительно всегда используются σ_h22 и σ_h1 (term_filter). Для старого конвейера: B — `best_horizon` в `wf_B_results.csv`; для C/D — ❓.
 - Все прогнозы σ в расчёте используют метку-бар даты t для бара t; сам прогноз сделан на закрытии t (см. п. 3).
 
@@ -81,10 +89,10 @@
 
 ## 8. Найденные расхождения и вопросы (кратко)
 
-1. Источник напечатанного — `stage5c_extended_portfolio.py` + старые `wf_positions`, а не V4; период 2022–2025, а не «до февраля 2026».
+1. Источник напечатанного — `stage5c_extended_portfolio.py` на `wf_positions`, которые для A, C, D побитно равны позициям V4 (п. 0); период 2022–2025, а не «до февраля 2026».
 2. Напечатанное — Шарп **портфеля** с выбором лучшего из 720 вариантов по тесту (потолок), а не метрика по бумаге.
 3. D в старом конвейере почти константа из-за `vol_floor` (≥ 0,1 при σ ≈ 0,017) — гипотеза по коду; проверить.
-4. Комиссия V4 — 0,40 %/сторона в коде против 0,05 % в ориентире; в старом конвейере 0,05 %.
+4. Комиссия отбора A: `COMM_DAILY = 0.0040` (`strategies_walkforward_v4.py:115, 475`) — параметры подбираются при 0,40 % за сторону, итог (`stage5c`) считается при 0,05 % (подтверждено П1).
 5. Ряд ❓: параметры C/D по годам, параметры сигнала A по бумагам, номера таблиц 2.xx, ключевая ставка ЦБ (внешний файл), HAR-J-версия прогноза.
 
 ## Реестр файлов (путь и sha256; проверяет `scripts/trend/inventar_check.py`)
@@ -138,3 +146,5 @@
 | `moex_volatility/results/final/data/predictions_walkforward/walkforward_all_h5.parquet` | 5dfa9cbf66896ee7ea3e8b65d6fb67dc1f0ffd4d55da15b431deefbf6710c507 |
 | `moex_volatility/results/final/data/predictions_walkforward/walkforward_all_h22.parquet` | 1c338564df8c2fdc87000d4b5785e6bb8385e804e3f2f7c1309a785dc997a4cf |
 | `moex_volatility/FINAL_RESULTS.md` | d2f217dd6f55ced2fddfe7730c7f15d3435fa3adbebbf7e1a2519b6e2f9cf760 |
+| `moex_volatility/scripts/walk_forward_adaptive.py` | 99836cb86a4f06ec2bdc6d405846888e04385557fad7efbe6dd87a24dd2bcc2f |
+| `moex_volatility/scripts/walk_forward_extend_2026.py` | 9e003608d8938488e3b0f7252cfbd4b6ef949277061c1a1f147ae0116b5c5590 |

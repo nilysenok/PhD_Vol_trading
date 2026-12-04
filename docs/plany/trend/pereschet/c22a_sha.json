@@ -1,0 +1,19 @@
+{
+"pos_AFLT.parquet": "70165600f00b3dba53aaf193fe3c96661a60e5d50ccd97cba2a1bc4120b88cd8",
+"pos_ALRS.parquet": "cf07b648f71b868379af9ed9f98e8e7d7cc18522d5c59e0178d1d2b759c98618",
+"pos_HYDR.parquet": "074c3a6034d4eb772409cd302a6c9bd9c86a3a341ed1327de36c5759f617c4a5",
+"pos_IRAO.parquet": "d3454e7ca6da72dce91665c7ecee584ad6169ab879bf22b7abd66c1a7da516ad",
+"pos_LKOH.parquet": "566d8240273bb10734d5955eb256a47616e316ec5cf0372fd37a48814b06c1aa",
+"pos_LSRG.parquet": "c9b987623e798e998126bead0c27b6c04c56aeb31ac48356ccd02940b3714648",
+"pos_MGNT.parquet": "75702b82f9b4b690b99c6d04b5b4e37b507a2c9f1cd9c8a4a099c4f00c422adf",
+"pos_MOEX.parquet": "cb9ebaeea4cf36785a68aad72beba2fd22bb1b2e4f0475d56e8dd40ad2bbc506",
+"pos_MTLR.parquet": "7e0d35f9162063ec57f097d82c40a3f8e27c3f62a4b6c7f91c65ad6e119e6c38",
+"pos_MTSS.parquet": "5c944d140f3b2306127fcd675598dbe43790d949045b6af1648b39765205e649",
+"pos_NVTK.parquet": "118475dc16bb308ec2c753eead4a0dbc688ae253d89e227ab993f3dd117f9ba7",
+"pos_OGKB.parquet": "38fa0b94cd91c2635b0c418b70f9dc73874d5376fdff8a145fe65c4c4f56cbc3",
+"pos_PHOR.parquet": "8df3cf6db46558cefaa7d1353558c7dc230026c8513063686255c3467083d766",
+"pos_RTKM.parquet": "1f710144d7bcd7b085dc08e80fd042fe35d55130e9bda90276ce98d2bf354e6e",
+"pos_SBER.parquet": "9dfad6eb544a14905bcd0fa09f240ffb22aad27cc30a5760ee02d3261b83ffc0",
+"pos_TATN.parquet": "6a3e388705cb5516a9a449a1de5bb8965415ff55bd8e634f6b12de691dac2385",
+"pos_VTBR.parquet": "c07e43712cf2fa59551b86fb2ebc346f5cd9561b08e0b1710ebbf6ad993501f3"
+}

@@ -1,7 +1,11 @@
 # Л3. Перезапуск S3/S4 (daily, A/B/C/D) из сырых данных
 
 **Статус:** перезапуск выполнен, позиции A, B, D совпали побитно; C совпал там, где сохранён (в сохранённом нет 5 блоков — см. ниже). Дата: 04.12.2026.
-**Код перезапуска:** `scripts/trend/perezapusk.py`, `perezapusk_lib.py`; скрипты диссертации — коммит `c22a4b367` (23.02.2026), `strategies_walkforward.py` sha256 `85fe8568…526871`, `strategies_walkforward_v4.py` sha256 `4ed96c72…ea`.
+**Код перезапуска:** `scripts/trend/perezapusk.py`, `perezapusk_lib.py`; скрипты диссертации — коммит `c22a4b367` (23.02.2026), sha256 исполняемых файлов этого коммита (`git show c22a4b367:moex_volatility/scripts/<файл> | shasum -a 256`, пересчитано в Л7а, совпало с П1):
+- `strategies_walkforward_v4.py` — `4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea`
+- `strategies_walkforward.py` — `85fe8568053e2b6721c002a7271171f3a98d9cdeaf2680b6b0397e6f81526871`
+
+При будущих запусках `perezapusk.py --run` пишет эти sha256 (файлов запуска: из `git archive` коммита или из рабочего дерева) в `meta_run_*.json`, ключ `scripts_sha256`. Существующие `meta_run_*` и результаты не перезаписывались.
 **Входы (sha256):** `ohlcv_daily_full.parquet` `5453fb8f…ca400`; `vpred_aligned.parquet` `8906a88b…0e1d`. Каталог `walkforward_v4/` — sha 14 файлов верхнего уровня до == после (`perezapusk/c22a/snap_before.json`, `snap_after.json`). Код `moex_volatility/**` не менялся.
 
 ## Какая версия дала сохранённое

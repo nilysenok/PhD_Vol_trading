@@ -52,6 +52,16 @@ def _work(args):
     return ticker, round(time.time() - t, 1), len(rows)
 
 
+EXEC_FILES = ("strategies_walkforward_v4.py", "strategies_walkforward.py")
+
+
+def exec_shas(scripts=None):
+    """sha256 исполняемых файлов запуска: из каталога `scripts` (git archive коммита) или из рабочего дерева."""
+    import hashlib
+    base = Path(scripts) if scripts else L.ROOT / "moex_volatility" / "scripts"
+    return {n: hashlib.sha256((base / n).read_bytes()).hexdigest() for n in EXEC_FILES}
+
+
 def _snap(path):
     d = L.dir_shas(L.SAVED)
     Path(path).write_text(json.dumps(d, indent=1, sort_keys=True))
@@ -77,7 +87,8 @@ def cmd_run(a):
                 f.write(json.dumps({"ticker": tk, "sec": sec, "rows": n}) + "\n")
             print(f"{tk} {sec}s rows={n}", flush=True)
     meta = {"tag": a.tag, "commit": a.commit or "worktree", "workers": a.workers,
-            "wall_sec": round(time.time() - t0, 1), "cutoff": str(L.CUTOFF.date())}
+            "wall_sec": round(time.time() - t0, 1), "cutoff": str(L.CUTOFF.date()),
+            "scripts_sha256": exec_shas(scripts)}
     (d / f"meta_run_{int(t0)}.json").write_text(json.dumps(meta, indent=1))
     after = _snap(d / "snap_after.json")
     if before != after:

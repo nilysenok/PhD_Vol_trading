@@ -1,0 +1,25 @@
+вход: принято 39934 строк из 39934; после 27.02.2026 отрезано 0 (значения не читались)
+NaN σ в периоде (не заполняются, как в исходном): 437 значений, по бумаге.столбцу {'AFLT.sigma_h1': 1, 'AFLT.sigma_h5': 5, 'AFLT.sigma_h22': 22, 'ALRS.sigma_h5': 4, 'ALRS.sigma_h22': 21, 'HYDR.sigma_h5': 4, 'HYDR.sigma_h22': 21, 'IRAO.sigma_h5': 4, 'IRAO.sigma_h22': 21, 'LKOH.sigma_h5': 4, 'LKOH.sigma_h22': 21, 'LSRG.sigma_h5': 4, 'LSRG.sigma_h22': 21, 'MGNT.sigma_h5': 4, 'MGNT.sigma_h22': 21, 'MOEX.sigma_h1': 1, 'MOEX.sigma_h5': 5, 'MOEX.sigma_h22': 22, 'MTLR.sigma_h5': 4, 'MTLR.sigma_h22': 21, 'MTSS.sigma_h5': 4, 'MTSS.sigma_h22': 21, 'NVTK.sigma_h5': 4, 'NVTK.sigma_h22': 21, 'OGKB.sigma_h5': 4, 'OGKB.sigma_h22': 21, 'PHOR.sigma_h5': 4, 'PHOR.sigma_h22': 21, 'RTKM.sigma_h1': 1, 'RTKM.sigma_h5': 5, 'RTKM.sigma_h22': 22, 'SBER.sigma_h5': 4, 'SBER.sigma_h22': 21, 'TATN.sigma_h5': 4, 'TATN.sigma_h22': 21, 'VTBR.sigma_h1': 1, 'VTBR.sigma_h5': 5, 'VTBR.sigma_h22': 22}
+Подбор параметров B, C, D по валидации выполняется внутри кода c22a4b367 заново на присланных прогнозах (метод диссертации); параметры стратегий, сетки, комиссии и период не менялись.
+AFLT 124.5s rows=8712
+ALRS 226.7s rows=8712
+HYDR 152.8s rows=8712
+IRAO 134.4s rows=8696
+LSRG 50.2s rows=8632
+LKOH 189.3s rows=8712
+MGNT 98.8s rows=8712
+MOEX 115.4s rows=8712
+MTLR 73.6s rows=8696
+MTSS 151.8s rows=8704
+NVTK 191.2s rows=8680
+OGKB 113.7s rows=8664
+PHOR 184.0s rows=8696
+RTKM 114.4s rows=8712
+SBER 178.9s rows=8712
+TATN 224.7s rows=8696
+VTBR 107.3s rows=8680
+сверка с c22a (позиции A, B, C, D): {'only_a': 0, 'only_b': 0, 'dpos': 0, 'dret': 0, 'n': 147840}
+OK
+real 1246,14
+user 1997,16
+sys 9,43

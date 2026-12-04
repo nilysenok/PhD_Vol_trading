@@ -73,3 +73,32 @@ def test_duplicate_keys_counted():
     new = pd.concat([old, old.iloc[:1]], ignore_index=True)
     meta, _, _ = L.compare(new, old)
     assert meta["dup_new"] == 1 and meta["dup_old"] == 0
+
+
+def test_exec_shas_known_answer_and_content_sensitive(tmp_path):
+    import perezapusk as P
+    for n in P.EXEC_FILES:
+        (tmp_path / n).write_bytes(b"abc")
+    abc = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    assert P.exec_shas(tmp_path) == {n: abc for n in P.EXEC_FILES}
+    (tmp_path / P.EXEC_FILES[0]).write_bytes(b"abd")                      # мутация: правка файла меняет sha
+    got = P.exec_shas(tmp_path)
+    assert got[P.EXEC_FILES[0]] != abc and got[P.EXEC_FILES[1]] == abc
+
+
+def test_exec_shas_of_commit_c22a_match_recorded_values(tmp_path):
+    import subprocess
+    import perezapusk as P
+    for n in P.EXEC_FILES:
+        src = subprocess.run(["git", "show", f"c22a4b367:moex_volatility/scripts/{n}"], cwd=L.ROOT, capture_output=True)
+        if src.returncode:
+            import pytest
+            pytest.skip("коммит c22a4b367 недоступен")
+        (tmp_path / n).write_bytes(src.stdout)
+    got = P.exec_shas(tmp_path)
+    assert got["strategies_walkforward_v4.py"].startswith("4ed96c72") and got["strategies_walkforward.py"].startswith("85fe8568")
+
+
+def test_run_meta_contains_script_shas():
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "trend" / "perezapusk.py").read_text(encoding="utf-8")
+    assert '"scripts_sha256": exec_shas(scripts)' in src                   # запись sha в meta_run_*.json при запуске

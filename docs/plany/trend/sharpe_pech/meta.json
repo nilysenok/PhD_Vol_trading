@@ -1,0 +1,12 @@
+{
+ "best_kr": "macro",
+ "inputs": {
+  "walkforward/wf_positions_A.parquet": "36f713d2cd33f8776b2a6f4f07099acaf39d8ad83226ceeddf3f5436fa6203e6",
+  "walkforward/wf_positions_B.parquet": "b10c27096a1ca31d53d0d359493755e524d7b63323bc6a163f8d34751d6f0e5c",
+  "walkforward/wf_positions_C.parquet": "fb7a0354ef7894fa0b893e2bca8da85990147ed6ac0012554eb19daa41b8dd37",
+  "walkforward/wf_positions_D.parquet": "a551fc79671de96336f6a7f4ed88e5b53e9740943c86269a6f7d7bdff3072825",
+  "msp/extended_perstrat.csv": "6c6cb77e00b0718109cab33b57d43a426d99daef7e9abf34c6aa35506e61cad3",
+  "macro/key_rate_cbr.parquet": "245eba076657221f6d0a9b312b839f3dc45b747947e7584cabe42adb011e80c5",
+  "fastbt/rates/key_rate_cbr_vladelec.csv": "66e7d976d2ab4f0561f285cfd96d48a1633e25a6029be8610c671b1573495286"
+ }
+}
