@@ -1,0 +1,101 @@
+"""HARJ-ITOG2: сборка всех выходов. `build()` — единственный путь от движка к файлам: `out()` пишет его результат (таблицы, `ITOG.md`, `KONTROL.json`, ряды `ryady/`, ряды теста 2019), `check()` сверяет файлы с пересборкой
+и НИЧЕГО не пишет. Контроль воспроизведения (`POD/K11`, 1e-12) не пройден — `out()` отказывает без записи."""
+from __future__ import annotations
+
+import json
+
+import pandas as pd
+
+from . import i2_dannye as Dn, i2_filtr as F, i2_ryady as X, i2_spec as S, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+
+
+def csv(df: pd.DataFrame) -> str:
+    return S.STATUS + "\n" + df.to_csv(index=False)
+
+
+def tables(Z: dict, lam: float) -> dict:
+    Zf, Zd, Zt = ({h: Z[(k, h)] for h in S.HORIZONS} for k in ("full", "dev", "test"))
+    Fp, Tp = U.point(*U.frames(Z, S.FILTERS[0]))
+    ex = [U.exclusions(*U.frames(Z, flt), flt) for flt in S.FILTERS]
+    return {"SVOD.csv": T.svod(Fp, Tp), "TIKERY.csv": T.tikery(Zf, Zd), "GODA.csv": T.goda(Zf), "T2019.csv": T.t2019(Zt, Zf), "FILTR_M17.csv": F.m17_table(Z, lam),
+            "FILTR_ZAMENY.csv": F.zameny_table(Z), "FILTR_GODA.csv": F.goda_table(Z, lam), "USTOJCH_GOD.csv": pd.concat([e[0] for e in ex], ignore_index=True),
+            "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}
+
+
+def build(panels=None) -> dict:
+    """{'files': {имя: текст}, 'Z': кадры рядов, 'kontrol': контроль, 'c': клетка}; `panels` — (full, dev) панели (тесты подменяют)."""
+    c = S.cell()
+    pf, pdv = panels or Dn.panels()
+    Z = Dn.recompute(c, pf, pdv)
+    kontrol = Dn.control(Z)
+    tabs = tables(Z, c.lam)
+    files = {n: csv(df) for n, df in tabs.items()}
+    files["KONTROL.json"] = json.dumps(kontrol, ensure_ascii=False, indent=1, default=str)
+    files["ITOG.md"] = TX.itog(tabs, kontrol, c)
+    return {"files": files, "Z": Z, "kontrol": kontrol, "c": c}
+
+
+def out() -> int:
+    b = build()
+    if not b["kontrol"]["ok"]:
+        print("контроль воспроизведения не пройден (POD/K11, 1e-12): запись отменена")
+        return 1
+    S.DOCS.mkdir(parents=True, exist_ok=True)
+    for n, t in b["files"].items():
+        (S.DOCS / n).write_text(t, encoding="utf-8")
+    Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
+    shas = X.write(Zf)
+    (S.RYADY / "README.md").write_text(X.readme(Zf, shas, b["c"].lam, b["c"].param), encoding="utf-8")
+    S.OUT.mkdir(parents=True, exist_ok=True)
+    for h in S.HORIZONS:
+        b["Z"][("test", h)].to_parquet(S.test_out(h), index=False)
+    return 0
+
+
+def check(builder=build) -> int:
+    """Только чтение: файлы = пересборка; ряды на диске = ряды движка (значения) = ряды `POD/K11` (1e-12); sha в README = sha файлов; М17 из csv = доложенному; ряды теста 2019 = пересборка."""
+    b, bad = builder(), []
+    if not b["kontrol"]["ok"]:
+        bad.append("контроль воспроизведения (POD/K11, 1e-12) не пройден")
+    for n, t in b["files"].items():
+        if not (S.DOCS / n).exists() or (S.DOCS / n).read_text(encoding="utf-8") != t:
+            bad.append(f"файл {n} не равен пересборке")
+    shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
+    rd = S.RYADY / "README.md"
+    Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
+    if not rd.exists() or rd.read_text(encoding="utf-8") != X.readme(Zf, shas, b["c"].lam, b["c"].param):
+        bad.append("README.md не равен пересборке (или sha файлов изменился)")
+    bad += _series_bad(b)
+    print("\n".join(bad) or "check: ок")
+    return 1 if bad else 0
+
+
+def _series_bad(b: dict) -> list:
+    bad = []
+    for h in S.HORIZONS:
+        src = X.frame(b["Z"][("full", h)])
+        ref = X.frame(Dn.stored("full", h))
+        for lab, p in (("parquet", S.RYADY / X.name(h, "parquet")), ("csv", S.RYADY / X.name(h, "csv"))):
+            if not p.exists():
+                bad.append(f"нет файла {p.name}")
+                continue
+            d = X.read_csv(p) if lab == "csv" else pd.read_parquet(p)
+            try:
+                pd.testing.assert_frame_equal(d[X.COLS].reset_index(drop=True), src[X.COLS], check_exact=False, rtol=1e-15, atol=0)
+                pd.testing.assert_frame_equal(d[X.COLS].reset_index(drop=True), ref[X.COLS], check_exact=False, rtol=S.TOL, atol=0)
+            except AssertionError as e:
+                bad.append(f"{p.name}: {str(e).splitlines()[0]}")
+        if X.csv_m17(h) is not None and abs(X.csv_m17(h) - Dn.numbers(b["Z"])["full"][h]) > 1e-12:
+            bad.append(f"М17 из csv h{h} расходится")
+        t = S.test_out(h)
+        if not t.exists() or not _same(pd.read_parquet(t), b["Z"][("test", h)]):
+            bad.append(f"{t.name}: ряд теста 2019 не равен пересборке")
+    return bad
+
+
+def _same(a: pd.DataFrame, b: pd.DataFrame) -> bool:
+    try:
+        pd.testing.assert_frame_equal(a.reset_index(drop=True), b.reset_index(drop=True)[list(a.columns)], check_exact=False, rtol=1e-15, atol=0)
+    except AssertionError:
+        return False
+    return True
