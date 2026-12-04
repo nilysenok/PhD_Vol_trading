@@ -64,6 +64,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--processy", type=int, default=6)
     a = ap.parse_args(argv)
+    if a.karta == 2:                                  # K8: круг 2 — отдельный поток (krug2.py); круг 1 не затронут
+        from . import krug2
+        return krug2.main(a)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()

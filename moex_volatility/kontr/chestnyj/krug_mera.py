@@ -74,3 +74,8 @@ def mera(otkl):
 
 def planka(m):
     return next((f"±{p} %" for p in PLANKI if m <= p), "нет")
+
+
+def vyrozhdennyj(ekspoziciya_s1, ekspoziciya_s2):
+    """PRAVILA, дополнение 05.12: вырожденный, если экспозиция S1 < половины цели (2,05 %) или S2 < половины цели (1,95 %) при данном исполнении."""
+    return bool(ekspoziciya_s1 < 0.5 * CELI["S1"][2] or ekspoziciya_s2 < 0.5 * CELI["S2"][2])

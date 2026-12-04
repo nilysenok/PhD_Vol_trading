@@ -15,14 +15,14 @@ def klyuchi_pokazatelej():
     return [(s, k) for s in ("S1", "S2") for k in km.KL]
 
 
-def tablica_kruga(varianty, res, chestnost, vse=None):
+def tablica_kruga(varianty, res, chestnost, vse=None, smeshenie=0):
     """Строка на (вариант × исполнение): 12 показателей, корреляция, 12 отклонений в %, мера, планка, признак честности, клетки с резервом.
-    Номер попытки — порядок в полной карточке `vse` (V01 — 1–3, V02 — 4–6, …)."""
+    Номер попытки — порядок в полной карточке `vse` (V01 — 1–3, V02 — 4–6, …), плюс смещение (круг 2: 54 попытки круга 1)."""
     rows = []
     poryadok = {v.nomer: i for i, v in enumerate(vse or varianty)}
     for v in varianty:
         for e in range(3):
-            nomer = 3 * poryadok[v.nomer] + e + 1
+            nomer = smeshenie + 3 * poryadok[v.nomer] + e + 1
             zn = res[(v.nomer, e)]["zn"]
             otkl = km.otkloneniya(zn)
             m = km.mera(otkl)

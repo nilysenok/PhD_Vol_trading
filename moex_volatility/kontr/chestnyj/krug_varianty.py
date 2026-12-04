@@ -28,6 +28,7 @@ class Variant:
     filtr: bool = True
     sborka: str = "golos"
     top: int = 10
+    dopusk: bool = False        # K8: позиция года умножается на допуск бумаги по своему честному прошлому (W11, W12)
 
     @property
     def klyuch_vybora(self):
@@ -35,7 +36,7 @@ class Variant:
 
     @property
     def imeet_rezerv(self):
-        return self.filtr and self.poisk in ("etap", "polnaya")
+        return self.filtr and self.poisk in ("etap", "polnaya", "obsh_dop", "szhatie", "kalmar", "minprosadka")
 
 
 KARTA_1 = (
@@ -58,4 +59,26 @@ KARTA_1 = (
     Variant("V17", "вся сетка, усреднение", poisk="nichego", filtr=False, sborka="usr"),
     Variant("V18", "вся сетка, голосование", poisk="nichego", filtr=False, sborka="golos"),
 )
-KARTY = {1: KARTA_1}
+
+# K8, круг 2 (KARTOCHKA_2.md; определения — KRUG_2_opredeleniya.md). Новые виды выбора — krug2_vybor; допуск бумаги — krug2_dopusk; W13 — krug2_sluchajnyj.
+# poisk: "plato" (W04 kriterij "vse": голосуют все 2592 комбинации сигнала; W05 "top10") · "plato_obsh" (W06) · "obsh_dop" (W07) · "szhatie" (W08) ·
+#        "kalmar" (W09) · "minprosadka" (W10) · "sluchajnye" (W13: выбор не читает цен).
+KOMB_SIGNALA = 2592
+POISKI_OBSHCHIE = ("obshchie", "plato_obsh", "obsh_dop", "szhatie")      # выбор считается на всех 17 бумагах сразу (t не нужен)
+POISKI_BEZ_DANNYH = ("tochka", "nichego", "sluchajnye")                   # выбор не читает цен вовсе
+KARTA_2 = (
+    Variant("W01", "без фильтра, усреднение топ-10", filtr=False, sborka="usr"),
+    Variant("W02", "без фильтра, один раз по 2015–2021", okno=("fiks", 2021), filtr=False),
+    Variant("W03", "без фильтра, полная сетка", poisk="polnaya", filtr=False),
+    Variant("W04", "плато сигнала, все комбинации", poisk="plato", kriterij="vse", filtr=False, top=KOMB_SIGNALA),
+    Variant("W05", "плато сигнала, топ-10 внутри", poisk="plato", kriterij="top10", filtr=False),
+    Variant("W06", "плато сигнала, общий сигнал", poisk="plato_obsh", kriterij="vse", filtr=False, top=KOMB_SIGNALA),
+    Variant("W07", "общие, средний ранг, торгующие", poisk="obsh_dop", kriterij="sr_rang"),
+    Variant("W08", "сжатие к общему", poisk="szhatie", kriterij="sr_rang"),
+    Variant("W09", "критерий Кальмара", poisk="kalmar", kriterij="kalmar"),
+    Variant("W10", "наименьшая просадка", poisk="minprosadka", kriterij="prosadka"),
+    Variant("W11", "база + допуск бумаги по своему прошлому", dopusk=True),
+    Variant("W12", "без фильтра + допуск бумаги", filtr=False, dopusk=True),
+    Variant("W13", "контроль: случайные комбинации", poisk="sluchajnye", kriterij="sluchajnyj", filtr=False),
+)
+KARTY = {1: KARTA_1, 2: KARTA_2}
