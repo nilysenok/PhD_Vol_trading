@@ -117,7 +117,8 @@ def test_dev_eight_forms_known_answer_and_old_forms_unchanged(tmp_path, eight, m
 
 def test_st9_ocenka_writes_eight_forms(tmp_path, eight, monkeypatch, capsys):
     O.make_stage(tmp_path, "T1")
-    monkeypatch.setattr(st9_ocenka, "CELLS", tmp_path)
+    real_evaluate = st9_ocenka.evaluate  # root=CELLS в сигнатуре вычислен при импорте: подмена атрибута CELLS модуля его не меняет — подменяем сам evaluate
+    monkeypatch.setattr(st9_ocenka, "evaluate", lambda stages, root=tmp_path: real_evaluate(stages, root))
     monkeypatch.setattr(st9_ocenka, "DOC", tmp_path)
     monkeypatch.setitem(consts.STAGES, "T1", consts.STAGES["T1"])
     st9_ocenka.main(["--stupen", "T1"])

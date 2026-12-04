@@ -330,3 +330,10 @@ EVIDENCE: T13_0 — совпало; T15_0 exp 0,3097 / 0,4117 / 0,5613, Т2а 0,
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st10.txt data/regen/gl3v/XGBTIK/PROGRESS_st10j.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st10.log data/regen/gl3v/XGBTIK/logs/st10j.log`
 EXPECT: по 459 из 459 у T15_5, T12_15, T15j_5, T12_15j; ошибок 0
 EVIDENCE: pending (запуск 22:27, pid в `logs/st10.pid`, `logs/st10j.pid`; к 22:38 — T15_5 64 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
+
+## Лист Т-тесты-13 (замечания независимой проверки T12_13_a · T2c35, `VERIFY_TIK_T13.md` п. 7)
+
+### G65. Мутанты M09, M12, M15 ловятся; st9-тест не зависит от реальных ячеек; боевой код не тронут
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_t13_dop.py tests/test_gl3v_xgbtik_st9_forms.py -q`; `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q`; `git status --short models_v2/gl3v/xgbtik`
+EXPECT: все passed; для M09 / M12 / M15 тест на мутанте падает (фрагмент мутации найден); st9-тест проходит и на копии без `data/`; вывод git status пуст
+EVIDENCE: `8 passed` (t13_dop); все `tests/test_gl3v_xgbtik_*.py` явным списком — `394 passed in 375 s` (05.12 00:08); мутанты: M15 — на `fallback_final` / `fallback_tune`, M09 — на числе раундов бустера, M12 — оба набора; `test_st9_ocenka_writes_eight_forms` на чистой копии (без `data/`): старый вариант FAILED (0 строк), новый passed; `git status --short models_v2/gl3v/xgbtik` — пусто. ЗАКРЫТ

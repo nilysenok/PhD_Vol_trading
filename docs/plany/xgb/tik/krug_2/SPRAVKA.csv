@@ -1,3 +1,4 @@
 stroka;istochnik;h1_M17_dev;h1_M17_full;h1_D1_full;h1_otkl_full_pct;h1_spec_id;h5_M17_dev;h5_M17_full;h5_D1_full;h5_otkl_full_pct;h5_spec_id;h22_M17_dev;h22_M17_full;h22_D1_full;h22_otkl_full_pct;h22_spec_id
+T0 общая модель, exp;расчёт круга;0,2997;0,4007;0,3979;+2,75;;0,4593;0,7310;0,7519;-21,40;;0,7492;1,0815;1,1198;-1,68;
 текущие версии проекта (I120 · XL6·К1 · L6);S2_ITOG.csv;;0,3686;0,3662;-5,49;UPR8.XG1.I120;;0,6228;0,6371;-33,04;LAD.XG5.XL6.К1;;1,0550;1,1010;-4,09;UPR8.XG22.L6
 исходная печатная (xgboost_h*_annual);S2_ITOG.csv;;0,4031;0,4002;+3,36;xgboost_h1_annual.parquet;;0,9187;0,9555;-1,22;xgboost_h5_annual.parquet;;1,0798;1,1274;-1,84;xgboost_h22_annual.parquet
