@@ -9,6 +9,7 @@ import csv
 import io
 from math import isnan
 
+from . import otchet_odnost as O
 from .consts import STAGES
 from .otchet_metrika import FORMS, WINDOWS, in_band, otkl
 from .otchet_vybor import HS, Cand, n_inputs, worst
@@ -50,14 +51,32 @@ def n_in(c: Cand, T: dict) -> int:
     return sum(in_band(c.fact[(w, h)], T[(w, h)]) for h in HS for w in WINDOWS)
 
 
+MARK = "dvustoronnee_pravilo_do_X-012_spravochno_grafy_nizhe"  # пометка шапки: koridor_*, chisl_v_koridore_iz_6 — прежнее правило
+
+
+def pc(x: float) -> str:
+    """Доля -> проценты без знака: 0,0688 -> «6,88»."""
+    return f"{x * 100:.2f}".replace(".", ",")
+
+
+def huzhe_txt(v: dict, hs=HS) -> str:
+    """Числа хуже цели больше чем на 5 %: «h1 2019 +6,88 %, h22 full +5,10 %»; таких нет — «нет»."""
+    return ", ".join(f"h{h} {'2019' if w == 'test2019' else w} +{pc(x)} %" for h, w, x in O.huzhe(v, hs)) or "нет"
+
+
 def stupeni(R: dict, T: dict) -> str:
+    """Графы одностороннего правила (X-012) — после n_vhodov; прежние графы двустороннего правила — после пометки MARK, без изменений."""
     head = ["stupen", "forma", "n_vhodov"]
+    head += [f"h{h}_vklad_{w}_pct" for h in HS for w in ("full", "2019")] + ["B_pct", "planka", "v_vorotah_B_do_5pct", "chisla_huzhe_5pct", MARK]
     for h in HS:
         head += [f"h{h}_{s}" for s in ("M17_dev", "M17_full", "D1_full", "M17_2019", "otkl_full_pct", "otkl_2019_pct",
                                        "koridor_full", "koridor_2019", "M16_bez_IRAO_full", "M16_bez_IRAO_2019")]
     rows = []
     for c in cands(R):
-        r = [c.key[0], c.key[1], c.n_inputs]
+        v = O.vklady(c.fact, T)
+        b = O.mera(v)
+        r = [c.key[0], c.key[1], c.n_inputs] + [pc(v[(w, h)]) for h in HS for w in WINDOWS]
+        r += [pc(b), O.planka(b), yn(O.v_vorotah(b)), huzhe_txt(v), ""]
         for h in HS:
             m, ff, f9 = R[c.key][h], c.fact[("full", h)], c.fact[("test2019", h)]
             r += [num(m["dev"]), num(ff), num(m["d1"]), num(f9), pct(otkl(ff, T[("full", h)])), pct(otkl(f9, T[("test2019", h)])),

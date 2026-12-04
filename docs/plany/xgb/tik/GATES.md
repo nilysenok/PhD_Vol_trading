@@ -242,3 +242,42 @@ EVIDENCE: см. ZHURNAL_tik.md, запись «Лист Т-ступени-7» (�
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st7.txt`; `tail -3 data/regen/gl3v/XGBTIK/logs/st7.log`
 EXPECT: «КОНЕЦ»; по 459 json
 EVIDENCE: pending (идёт; pid `logs/st7.pid`)
+
+## Лист Т-отчёт-2 (правило X-012, форма отчёта X-011), 04.12.2026
+
+### G43. Сводка по одностороннему правилу: тесты на известном ответе и мутанты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_otchet2_pravilo.py tests/test_gl3v_xgbtik_otchet2_svodka.py -q`
+EXPECT: все passed (мутанты: модуль вместо max(0, ·); граница 5 % и 5,01 %; планка 3 % при B = 3,2 %; Б по общей B; при равной мере не по dev (А и Б); равенство только точное и шире 0,1 п. п.; Т0 кандидатом; сводка добавляет попытку)
+EVIDENCE: `24 passed in 72 s`. ЗАКРЫТ
+
+### G44. Сводка на реальных данных: попыток 0, сверка, прежние графы STUPENI.csv без изменений
+CHECK: `python3 -m models_v2.gl3v.xgbtik.otchet_run --svodka` затем `--svodka --check`; `wc -l docs/plany/xgb/tik/POPYTKI.csv`; `python3 -m models_v2.gl3v.xgbtik.st7_otchet --check --krug 1`
+EXPECT: «попыток добавлено 0, повторных просмотров 85; записано 7 файлов»; «сверка: 7 файлов совпали»; POPYTKI.csv — 86 строк (md5 прежний); прежние графы krug_1/STUPENI.csv совпали построчно со старым файлом
+EVIDENCE: см. ZHURNAL_tik.md, запись «Лист Т-отчёт-2» (20:26: 0 попыток, 85 строк в PROSMOTRY.csv; сверка 7 файлов совпала; POPYTKI.csv md5 cca4aa34… до и после; 85 из 85 строк, все прежние графы равны).
+
+### G45. Все `tests/test_gl3v_xgbtik_*.py` зелёные; файлы ключей кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; изменены только `otchet_{popytki,run,tablicy}.py`, остальное — `??`
+EVIDENCE: `327 passed in 300 s` (включая st8-тесты другого листа, присутствовавшие в каталоге на момент прогона); статус — `M` только у трёх файлов `otchet_*.py`. ЗАКРЫТ
+
+## Лист Т-ступени-8 (круг 2: Т14, Т6_14), 04.12.2026
+
+### G46. Тесты st8: независимый пересчёт, известные ответы, реальная ячейка, мутанты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st8_cell.py tests/test_gl3v_xgbtik_st8_mutanty.py -q`
+EXPECT: все passed; α = 1 и W = 50 на реальной ячейке SBER h5 2017 дают ŷ T13_a побитно; мутанты пойманы (окно W + 1; опора с валидационным / прогнозным годом; деревья на окне опоры; α ↔ 1 − α; α проигнорирована; fb по всем строкам; j из t+1; j проигнорирована; j без защиты; p4 с чужим входом; p122 = 23; общий выбор по кривым другой ступени — в коде и в таблице)
+EVIDENCE: `28 passed` + `25 passed` (04.12 20:20). ЗАКРЫТ
+
+### G47. Все `tests/test_gl3v_xgbtik_*.py` зелёные; файлы ключей кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; мои файлы — только `??` (st8_*.py, тесты st8)
+EVIDENCE: `303 passed in 201 s` (20:22; в каталоге были и правки `otchet_*.py` другого листа). Мои файлы — только `??`; прежние файлы ключей (cell, windows, consts, grid, store, run, st2–st7) не менялись. ЗАКРЫТ
+
+### G48. Прогон круга 2: 16 ступеней, 459 из 459, ошибок 0, остатки Т2в 459 из 459
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st8.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st8.log`; `tail -2 data/regen/gl3v/XGBTIK/logs/st8.log | cut -c1-80`; `python3 -c "from models_v2.gl3v.xgbtik import st6_ostatki as O, st8_stages as S; S.register(); print([O.ready(s) for s in S.ORDER])"`
+EXPECT: «КОНЕЦ»; ошибок 0; (459, 459) ×16
+EVIDENCE: pending (идёт; pid `logs/st8.pid`; на 21:25 — T14u75, T6_14u75, T14u50, T6_14u50 по (459, 459), ошибок 0)
+
+### G49. Единая команда dev с пятью формами видит ступени круга 2
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st8_ocenka --stupen T6_14u75,T6_14u50,T6_13_a`
+EXPECT: файл `OCENKA_dev_5form_T6_14u75+T6_14u50+T6_13_a.csv`, 1080 строк, пять форм; T6_13_a exp = 0,3066 / 0,4642 / 0,7072 (как прежде)
+EVIDENCE: 1080 строк; T6_13_a exp 0,3066 / 0,4642 / 0,7072; T6_14u75 exp 0,3043 / 0,4650 / 0,7108; T6_14u50 exp 0,3041 / 0,4656 / 0,7111 (21:25). ЗАКРЫТ

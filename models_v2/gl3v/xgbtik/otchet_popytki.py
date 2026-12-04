@@ -37,6 +37,9 @@ class Ctx:
     s2itog: Path = ROOT / "docs/plany/xgb/spec/S2_ITOG.csv"
     now: callable = field(default=datetime.now)
     shas: callable = field(default=_shas)
+    s2_2019: Path = ROOT / "docs/plany/xgb/spec/S2_2019.csv"
+    s2_gody: Path = ROOT / "docs/plany/xgb/spec/S2_GODY.csv"
+    s2_bumagi: Path = ROOT / "docs/plany/xgb/spec/S2_BUMAGI.csv"
 
     @property
     def popytki(self) -> Path:

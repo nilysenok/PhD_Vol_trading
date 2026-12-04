@@ -4,6 +4,7 @@
   python3 -m models_v2.gl3v.xgbtik.otchet_run --check --krug 1        # пересборка открытых ступеней без записи, сверка с файлами
   python3 -m models_v2.gl3v.xgbtik.otchet_run --peresobrat --krug 1   # пересборка по парам из POPYTKI.csv, без новых попыток (повторные просмотры)
   python3 -m models_v2.gl3v.xgbtik.otchet_run --suhoj --stupeni T3a   # полнота и формат ячеек; считает только dev (t⁺ ≤ 31.12.2021)
+  python3 -m models_v2.gl3v.xgbtik.otchet_run --svodka [--check]      # правило X-012 (одностороннее): OTCHET_TIK.md, svodka/, STUPENI.csv; см. otchet_svodka
 
 Порядок `--otkryt`: проверка строки решения и готовности всех ячеек (прогнозы не читаются) → запись попыток в POPYTKI.csv → расчёт
 и запись `krug_N/`. Отчёт круга N строится по всем парам из POPYTKI.csv с кругом ≤ N (повторимо `--check`).
@@ -126,6 +127,10 @@ def suhoj(ctx: P.Ctx, stages: list, log=print) -> int:
 
 
 def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--svodka" in argv:  # сводка по правилу X-012: ступени st2–st8 регистрируются там (otchet_svodka.register_all)
+        from . import otchet_svodka
+        return otchet_svodka.main([a for a in argv if a != "--svodka"])
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     for k in ("otkryt", "check", "suhoj", "peresobrat"):
