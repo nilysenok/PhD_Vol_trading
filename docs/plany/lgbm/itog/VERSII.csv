@@ -1,0 +1,9 @@
+id,h,role,kl,src,series_id,path
+T3c5.F2f,1,точная и рекомендованная,KL0,fix,T3c5.F2f,
+T3S2.R2,5,точная,KL1,fix,T3S2.R2,
+UPR8.LG5.GF175,5,простая,KL1,fix,UPR8.LG5.GF175,
+T3c3.F3,22,точная,KL0,fix,T3c3.F3,
+UPR10.LG22.T400,22,простая,KL0,fix,UPR10.LG22.T400,
+S0.print.h22,22,справочно: печатный ряд диссертации S0 (dart; 1 зерно),KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h22_annual.parquet
+S0.print.h5,5,справочно: печатный ряд диссертации S0,KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h5_annual.parquet
+S0.print.h1,1,справочно: печатный ряд диссертации S0,KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h1_annual.parquet

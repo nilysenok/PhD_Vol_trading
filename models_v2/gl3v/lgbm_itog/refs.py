@@ -1,0 +1,96 @@
+"""Справочные числа для сверки (лист В1-ITOG): TSELI_12.csv, C3_FULL.md, цели теста 2019, сложность. Только чтение документов."""
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+from .load import REPO
+
+DOCS = REPO / "docs/otchety/gl3v"
+TSELI = DOCS / "COVERAGE/TSELI_12.csv"
+C3_FULL = DOCS / "T3/C3/C3_FULL.md"
+TARGETS2019 = REPO / "docs/plany/Целевые_значения_глава3.md"
+SLOZH_V2 = DOCS / "STAT/SLOZHNOST_V2.csv"
+SLOZH_IN = REPO / "docs/plany/lgbm/itog/SLOZHNOST.csv"
+T2019_CSV = DOCS / "TAB/T2019/T2019.csv"
+PRINT_COL = "Печать диссертации (табл. 3.7, full D1; не М17)"
+
+
+def num(s: str) -> float | None:
+    """Первое число строки с запятой или точкой (`0,9331 (UPR10…)` → 0.9331); нет числа — None."""
+    m = re.search(r"-?\d+(?:[.,]\d+)?", s or "")
+    return float(m.group().replace(",", ".")) if m else None
+
+
+def decimals(s: str) -> int:
+    """Число знаков после запятой в записи числа (точность печати)."""
+    m = re.search(r"\d+[.,](\d+)", s or "")
+    return len(m.group(1)) if m else 0
+
+
+def tseli(h: int, role: str) -> tuple[float | None, int]:
+    """Число LightGBM h из TSELI_12: роль «точная» — «Лучшая QLIKE», «простая» — «Простая QLIKE»; (значение, знаков)."""
+    col = "Лучшая QLIKE" if role.startswith("точная") else "Простая QLIKE"
+    for r in csv.DictReader(open(TSELI, encoding="utf-8", newline="")):
+        if r["Модель"] == "LightGBM" and r["h"] == f"h={h}":
+            return num(r[col]), decimals(r[col])
+    raise ValueError(f"нет строки LightGBM h={h} в TSELI_12.csv")
+
+
+def tseli_print(h: int) -> tuple[float, int]:
+    """Печать диссертации (табл. 3.7, full D1) для LightGBM h."""
+    for r in csv.DictReader(open(TSELI, encoding="utf-8", newline="")):
+        if r["Модель"] == "LightGBM" and r["h"] == f"h={h}":
+            return num(r[PRINT_COL]), decimals(r[PRINT_COL])
+    raise ValueError(f"нет строки LightGBM h={h}")
+
+
+def tseli_target(h: int) -> float:
+    """Цель М17 full для LightGBM h (столбец «Цель» TSELI_12)."""
+    for r in csv.DictReader(open(TSELI, encoding="utf-8", newline="")):
+        if r["Модель"] == "LightGBM" and r["h"] == f"h={h}":
+            return num(r["Цель"])
+    raise ValueError(f"нет строки LightGBM h={h}")
+
+
+def c3_s0() -> dict:
+    """Строка «S0 печатный» таблицы М17 / D1 / D2 в C3_FULL.md: {'m17','d1','d2'}."""
+    for ln in C3_FULL.read_text(encoding="utf-8").splitlines():
+        if ln.startswith("| S0 печатный") and "0." in ln:
+            c = [x.strip() for x in ln.strip("|").split("|")]
+            return {"m17": float(c[1]), "d1": float(c[2]), "d2": float(c[3]), "digits": decimals(c[1])}
+    raise ValueError("нет строки S0 в C3_FULL.md")
+
+
+def targets2019() -> dict:
+    """Цели теста 2019 LightGBM (§3.1 «Целевые_значения_глава3.md», «итог» по h) и напечатанные: {h: (print, target)}."""
+    inside = False
+    for ln in TARGETS2019.read_text(encoding="utf-8").splitlines():
+        inside = inside or ln.startswith("### 3.1.")
+        if inside and ln.startswith("| LightGBM |"):
+            v = [num(x) for x in ln.strip("|").split("|")[1:7]]
+            if None not in v:
+                return {1: (v[0], v[1]), 5: (v[2], v[3]), 22: (v[4], v[5])}
+    raise ValueError("нет строки LightGBM таблицы 3.5 в Целевые_значения_глава3.md")
+
+
+def t2019_row(series_id: str, h: int) -> dict | None:
+    """Строка `T2019.csv` по id ряда и h (первая с КЛ из выпуска), None — нет."""
+    for r in csv.DictReader(open(T2019_CSV, encoding="utf-8", newline="")):
+        if r["series_id"] == series_id and r["h"] == str(h) and r["model"] == "LightGBM":
+            return r
+    return None
+
+
+def features_v2(h: int, version: str) -> int | None:
+    """Число входов версии в `STAT/SLOZHNOST_V2.csv` (поле features); None — версии нет."""
+    for r in csv.DictReader(open(SLOZH_V2, encoding="utf-8", newline="")):
+        if r["h"] == str(h) and r["model"] == "LightGBM" and r["version"] == version:
+            return int(float(r["features"])) if r["features"] else None
+    return None
+
+
+def slozhnost() -> dict:
+    """Сложность по id версии из входного файла `SLOZHNOST.csv`: {id: строка}."""
+    return {r["id"]: r for r in csv.DictReader(open(SLOZH_IN, encoding="utf-8", newline=""))}

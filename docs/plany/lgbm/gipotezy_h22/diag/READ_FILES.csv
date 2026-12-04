@@ -1,0 +1,14 @@
+file,source
+data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h22.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/M7/M7-GRU-dev_h22.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+moex_volatility/data/features/features_all.parquet,копия lgbm
