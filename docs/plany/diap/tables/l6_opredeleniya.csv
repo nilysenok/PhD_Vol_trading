@@ -1,0 +1,19 @@
+pokazatel,osnova,delitel,usrednenie,S5,S6,napechatano_S5,napechatano_S6,stoit_v_per_ticker_stats,stroka_koda
+sdelok_v_god,vhody_iz_nulya,4_kalendarnyh_goda,srednee_po_17,0.7794,2.0735,0.7,2.0,нет,
+sdelok_v_god,vhody_iz_nulya,4_kalendarnyh_goda,srednee_po_bumagam_s_poziciyami,0.9464,2.0735,0.7,2.0,нет,
+sdelok_v_god,vhody_iz_nulya,4_kalendarnyh_goda,portfel_celikom,13.25,35.25,0.7,2.0,нет,
+sdelok_v_god,vhody_iz_nulya,n_dnej/252,srednee_po_17,0.7414,1.9724,0.7,2.0,да,stage5_msp.py:137-138 (входы из нуля; n_years = n/BPY); среднее по 17 — вне кода
+sdelok_v_god,vhody_iz_nulya,n_dnej/252,srednee_po_bumagam_s_poziciyami,0.9002,1.9724,0.7,2.0,нет,
+sdelok_v_god,vhody_iz_nulya,n_dnej/252,portfel_celikom,12.5763,33.4576,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,4_kalendarnyh_goda,srednee_po_17,0.7941,2.0882,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,4_kalendarnyh_goda,srednee_po_bumagam_s_poziciyami,0.9643,2.0882,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,4_kalendarnyh_goda,portfel_celikom,13.5,35.5,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,n_dnej/252,srednee_po_17,0.7553,1.9864,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,n_dnej/252,srednee_po_bumagam_s_poziciyami,0.9172,1.9864,0.7,2.0,нет,
+sdelok_v_god,otrezki_odnogo_znaka,n_dnej/252,portfel_celikom,12.8136,33.6949,0.7,2.0,нет,
+dolya_pribylnyh,dni_s_poziciej,,srednee_po_17,57.8067,61.3842,57.8,61.4,да,"stage5_msp.py:146-148 (дни с |pos|>0, net>0); среднее по 17 — вне кода"
+dolya_pribylnyh,dni_s_poziciej,,srednee_po_bumagam_s_poziciyami,70.1938,61.3842,57.8,61.4,нет,
+dolya_pribylnyh,dni_s_poziciej,,vse_vmeste,64.0625,58.8129,57.8,61.4,нет,
+dolya_pribylnyh,sdelki,,srednee_po_17,74.1363,78.3792,57.8,61.4,нет,
+dolya_pribylnyh,sdelki,,srednee_po_bumagam_s_poziciyami,90.0227,78.3792,57.8,61.4,нет,
+dolya_pribylnyh,sdelki,,vse_vmeste,75.9259,73.9437,57.8,61.4,нет,

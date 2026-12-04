@@ -1,0 +1,51 @@
+{
+ "etalon_l4_sha256": "09622b8d95a6280a3ec79a66f1f7db5601a05f02277762b73ce0d296c66cd17b",
+ "kod_sha256": {
+  "legacy_c22a4b3/s5_rerun.py": "0db7edddacefab938a6a1a5008b56f6c95526dc144470f3f3da5da36f491ff7f",
+  "legacy_c22a4b3/s5s6_rerun.py": "052f311eb311998966982b05da00fdefcb433a07a06e2899e8bfcc4b5f18ea9e",
+  "legacy_c22a4b3/strategies_walkforward.py": "85fe8568053e2b6721c002a7271171f3a98d9cdeaf2680b6b0397e6f81526871",
+  "legacy_c22a4b3/strategies_walkforward_v4.py": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea",
+  "legacy_c22a4b3/strategies_walkforward_v4_1.py": "05b81295e4002ee42c13cb667217d0f06bb5667480fda1f687069d8cab9c6dd1",
+  "scripts/diap/l3_dvizhok.py": "44a630b1b7d92cc81665fb8dd7cad485929cbcc887ffdac46963351ef340db15",
+  "scripts/diap/l3_proverka.py": "46d3d1e23aa1726edd42e52b0eb1e7b445fe0b21aa2fdf70f148ad51a59e0e88",
+  "scripts/diap/l7_raschet.py": "498682238bbb8165e9ee93c263bc043ee007e812f6e3a201bc6754e80de29a23",
+  "scripts/diap/l7_varianty.py": "fde515b580dce825092c420f1a5666a3a732fe5768b308e09adb69fe651c33b0"
+ },
+ "ocenka": {
+  "kod_ocenki_sha256": {
+   "scripts/diap/l2_vesa.py": "0be94758d2f4ec6108c585e8c7992130796bddf4d582a39215ec63d9d34c627c",
+   "scripts/diap/l2_yadro.py": "27c03ad24956a34065ed09ce7211aa1bb27a9e1d64fe11e7b0327e02ae4cc872",
+   "scripts/diap/l7_ocenka.py": "768512676c6adbd29f75ee10b0318397b6b05e27326a6f86a91bfaa72c751d61",
+   "scripts/diap/l7_otbory.py": "0ecfa037c8e45c4331d1da9ef3a82f41d0b785c7570f8fd2a0227b94e073f877",
+   "scripts/diap/l7_stavka.py": "4c2e683515e794b829a8c42d5e1b868e3a5f2e94ebb1f1a9db194a734c9e4622"
+  },
+  "stavka_hvost_sha256": "938be70d848dc88edc8f499db7ef907965e507c1e59f6fbbc1e7c41dbe9e1040",
+  "stavka_p1_sha256": "eee53094059c222804b60f0fbcefe4f31455ce5d2cc19b843ade85065ba1cecd"
+ },
+ "ohlcv_daily_sha256": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400",
+ "parametry_sha256": "9518967d04f53cde37cf5d0e9dfb6c4e259ad6cb63ec7999d7b00a91013505da",
+ "pozicii_sha256": "47797723c79b3fb345f1d63ae7743d767b34beabd2617759e5573e7afb92ec3a",
+ "processy": 2,
+ "python": "3.9.6",
+ "stroki_pozicij": 147840,
+ "vremya_tikerov_s": {
+  "AFLT": 118.8,
+  "ALRS": 119.9,
+  "HYDR": 122.5,
+  "IRAO": 121.9,
+  "LKOH": 130.2,
+  "LSRG": 129.6,
+  "MGNT": 118.2,
+  "MOEX": 119.2,
+  "MTLR": 118.8,
+  "MTSS": 123.4,
+  "NVTK": 127.5,
+  "OGKB": 127.2,
+  "PHOR": 148.5,
+  "RTKM": 149.9,
+  "SBER": 145.3,
+  "TATN": 147.8,
+  "VTBR": 139.8
+ },
+ "vremya_vsego_s": 1171.2
+}

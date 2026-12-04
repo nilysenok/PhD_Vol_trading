@@ -1,0 +1,153 @@
+"""L6: итоговые таблицы подхода A по S5/S6 из готовых позиций (новых прогонов стратегий нет).
+
+python3 scripts/diap/l6_a_tablicy.py [--stavka файл.csv|.parquet]   — построить и записать таблицы в docs/plany/diap/tables/l6_*.csv
+python3 scripts/diap/l6_a_tablicy.py --check                        — сверка с файлами печати и с записанными таблицами; последняя строка OK
+python3 scripts/diap/l6_a_tablicy.py --check-svod                   — в l6_svod.csv по 13 строк на период, поля заполнены
+Данные позже 03.02.2026 не читаются: вход с такой строкой — отказ, код 2. --stavka: ряд обязан покрывать весь период
+расчёта (с 03.01.2022) и не содержать дат после 03.02.2026, иначе отказ, код 2. Определения показателей — l6_raschet.py (Д7).
+Код возврата 0 — расчёт исполнен (и сверка прошла).
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import l6_param as P  # noqa: E402
+import l6_raschet as R  # noqa: E402
+import l6_sverka as S  # noqa: E402
+import l6_tabl as T  # noqa: E402
+import l6_vhod as I  # noqa: E402
+
+Y = R.Y
+OUT = I.ROOT / "docs/plany/diap/tables"
+NAMES = ["svod", "opredeleniya", "po_tikeram", "parametry", "po_godam", "spravochnye", "fig41_sverka", "vhody"]
+SVOD_COLS = ["period", "strategiya", "pokazatel", "napechatano", "vosproizvedeno", "otklonenie_pct", "v_predelah_5pct",
+             "sovpadaet_pri_okruglenii", "opredelenie", "istochnik", "prichina", "ryadom"]
+
+
+def vhody(stavka=None):
+    fs = {"wf_positions_A.parquet (П1)": I.F_WF, "pozicii_S5S6_daily.parquet (П2)": I.F_POZ, "ohlcv_daily_full.parquet": I.F_OHLCV,
+          "msp_positions.parquet (ставка П1)": I.F_MSP_POS, "kluchevaya_stavka_2025_2026.csv (ставка хвоста)": I.F_STAVKA,
+          "per_ticker_stats.csv": I.F_PTK, "msp_results.csv": I.F_MSP, "perstrat_results.csv": I.F_PERSTRAT,
+          "parametry.csv (L4)": P.F_L4, "parametry_A_varianty.csv (L7, V0, 2026)": P.F_L7, "l2_ustojch_bumagi.csv": I.F_USTOJ,
+          "fig_4_1_4_2.py": I.F_FIG}
+    if stavka:
+        fs["--stavka (файл ставки расчёта)"] = Path(stavka).resolve()
+    return pd.DataFrame([{"vhod": k, "sha256": I.sha256(v), "put": _put(v)} for k, v in fs.items()])
+
+
+def _put(v):
+    return str(v.relative_to(I.ROOT)) if v.is_relative_to(I.ROOT) else str(v)
+
+
+def postroit(stavka=None):
+    """Все таблицы в памяти. Возвращает (таблицы, контекст для сверки)."""
+    dd = {"P1": I.pozicii_p1(), "P2": I.pozicii_p2()}
+    rf_pech = I.stavka_umolchanie()
+    rf = I.stavka_iz_faila(stavka) if stavka else rf_pech
+    yrs = {"P1": Y.OOS_YEARS, "P2": R.YEARS}
+    res = {p: {st: R.pokazateli(st, dd[p][st], rf, yrs[p]) for st in ("S5", "S6")} for p in dd}
+    sv = []
+    for p in dd:
+        sv += T.svod({st: res[p][st] for st in res[p]}, p)
+        sv.append(T.korr_row(p, dd[p]["S5"], dd[p]["S6"], rf))
+    god = []
+    for st in ("S5", "S6"):
+        for r in R.po_godam(st, dd["P2"][st], rf):
+            hv = "27 дней, не годовой показатель" if r["god"] == 2026 else ""
+            god.append({"strategiya": st, **r, "pometka": "; ".join(x for x in (r["pometka"], hv) if x)})
+    par = P.parametry()
+    tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res["P1"], dd["P1"]),
+          "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par) for p in dd]), "parametry": par,
+          "po_godam": pd.DataFrame(god), "spravochnye": S.spravochnye(dd, rf, I.stavka_diagnostika()),
+          "fig41_sverka": T.sverka_fig(res["P1"]), "vhody": vhody(stavka)}
+    return tb, {"dd": dd, "res": res, "rf": rf}
+
+
+def tekst(df):
+    """CSV: числа с плавающей точкой округлены до 4 знаков (9.26e-08 → 0.0), без экспоненты."""
+    return df.round(4).to_csv(index=False)
+
+
+def zapisat(tb):
+    OUT.mkdir(parents=True, exist_ok=True)
+    for k, df in tb.items():
+        (OUT / f"l6_{k}.csv").write_text(tekst(df), encoding="utf-8")
+    return [f"l6_{k}.csv: {len(df)} строк" for k, df in tb.items()]
+
+
+def proverit_svod(sv):
+    bad = []
+    for p, g in sv.groupby("period"):
+        if len(g) != 13:
+            bad.append(f"svod {p}: {len(g)} строк, нужно 13")
+        pustye = g[["otklonenie_pct", "v_predelah_5pct", "sovpadaet_pri_okruglenii"]].isna().sum().sum()
+        if pustye or not set(g["v_predelah_5pct"]) <= {"да", "нет"} or not set(g["sovpadaet_pri_okruglenii"]) <= {"да", "нет"}:
+            bad.append(f"svod {p}: пустых/неверных полей {pustye}")
+    return bad
+
+
+def sverit_chislo_strok(tb):
+    """170 строк параметров (2×17×5); 68 строк по тикерам, у каждой заполнен «параметры по годам»."""
+    bad = []
+    if len(tb["parametry"]) != 170:
+        bad.append(f"parametry: {len(tb['parametry'])} строк, нужно 170")
+    pt = tb["po_tikeram"]
+    if len(pt) != 68 or (pt["parametry_po_godam"] == "").any():
+        bad.append(f"po_tikeram: {len(pt)} строк (нужно 68), без параметров: {int((pt['parametry_po_godam'] == '').sum())}")
+    return bad
+
+
+def sverka(tb, ctx):
+    dd, res, rf = ctx["dd"], ctx["res"], ctx["rf"]
+    bad, info = proverit_svod(tb["svod"]), []
+    for st in ("S5", "S6"):
+        bad += S.sverit_per_ticker(res["P1"][st][1], st) + S.sverit_msp(st, dd["P1"][st], rf)
+        bad += S.sverit_perstrat(st, dd["P1"][st], rf) + S.sverit_skhema_pechati(st, res["P1"][st][2])
+    bad += S.sverit_ustojch(tb["spravochnye"]) + sverit_chislo_strok(tb)
+    b, i = S.sverit_p1_p2(dd["P1"], dd["P2"])
+    b2, i2 = S.sverit_ceny(dd)
+    b3, i3 = P.sverit_parametry(*P.chitat())
+    bad, info = bad + b + b2 + b3, i + i2 + i3
+    for k, df in tb.items():
+        f = OUT / f"l6_{k}.csv"
+        if not f.exists() or f.read_text(encoding="utf-8") != tekst(df):
+            bad.append(f"{f.name}: файл отсутствует или не совпадает с пересчётом")
+    return bad, info
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stavka")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-svod", action="store_true")
+    a = ap.parse_args(argv)
+    if a.check and a.stavka:
+        print("--check сверяется с печатью и с сохранённой ставкой печати: --stavka не совмещается", file=sys.stderr)
+        return 2
+    if a.check_svod:
+        sv = pd.read_csv(OUT / "l6_svod.csv")
+        bad = proverit_svod(sv)
+        print("; ".join(f"{p}: {len(g)} строк" for p, g in sv.groupby("period")) + f"; пустых полей: {sv[['otklonenie_pct']].isna().sum().sum()}")
+        print("\n".join(bad) if bad else "OK")
+        return 1 if bad else 0
+    try:
+        if a.stavka:
+            I.stavka_iz_faila(a.stavka)  # отказ до чтения позиций: ряд не покрывает период или есть поздние даты
+        tb, ctx = postroit(a.stavka)
+    except ValueError as e:
+        print(f"ОТКАЗ: {e}", file=sys.stderr)
+        return 2
+    if not a.check:
+        print("\n".join(zapisat(tb)))
+        return 0
+    bad, info = sverka(tb, ctx)
+    print("\n".join(info))
+    print("\n".join(bad) if bad else "OK")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

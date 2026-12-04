@@ -1,0 +1,171 @@
+strategiya,bumaga,god_testa,chislo_konfiguracij,istochnik,sig_filter_set,sig_pivot_period,sig_pivot_type,rm_rm_type,rm_breakeven_trigger,rm_cooldown_bars,rm_max_hold,rm_sl_mult,rm_time_decay,rm_tp_mult,ex_consec_entry,ex_cooldown_bars,ex_min_hold,ex_min_strength,rm_breakeven,rm_buffer,rm_sl_target,rm_tp_target,sig_dev_mult,sig_dir_bias,sig_vwap_window,rm_sl_dev
+S5,AFLT,2022,10,L4,3.0,monthly,classic,atr,1.0,5,5,0.75,False,0.3,2,0,5,0.3,,,,,,,,
+S5,AFLT,2023,10,L4,3.0,monthly,classic,atr,1.0,5,5,0.75,False,0.3,2,0,5,0.3,,,,,,,,
+S5,AFLT,2024,10,L4,4.0,monthly,classic,pivot,,0,5,,,,1,0,0,0.5,False,0.0,next_level,half_to_next,,,,
+S5,AFLT,2025,10,L4,3.0,monthly,classic,atr,1.0,5,5,0.75,False,0.3,2,0,5,0.3,,,,,,,,
+S5,AFLT,2026,10,L7 V0,,,,,,0,8,1.5,False,1.0,2,0,5,0.5,,,,,,,,
+S5,ALRS,2022,10,L4,4.0,monthly,classic,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,ALRS,2023,10,L4,4.0,monthly,classic,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,ALRS,2024,10,L4,4.0,monthly,classic,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,ALRS,2025,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,5,0.3,False,0.0,next_level,half_to_next,,,,
+S5,ALRS,2026,10,L7 V0,,,,,1.0,5,8,0.75,False,1.5,2,0,0,0.5,,,,,,,,
+S5,HYDR,2022,10,L4,4.0,monthly,fibonacci,pivot,,5,8,,,,1,0,0,0.5,False,0.1,next_level,half_to_next,,,,
+S5,HYDR,2023,10,L4,4.0,monthly,fibonacci,pivot,,5,8,,,,1,0,0,0.5,False,0.1,next_level,half_to_next,,,,
+S5,HYDR,2024,10,L4,4.0,monthly,fibonacci,pivot,,5,8,,,,1,0,0,0.5,False,0.1,next_level,half_to_next,,,,
+S5,HYDR,2025,10,L4,4.0,monthly,fibonacci,pivot,,5,8,,,,1,0,0,0.5,False,0.1,next_level,half_to_next,,,,
+S5,HYDR,2026,10,L7 V0,,,,,1.0,5,8,1.5,False,1.5,2,0,0,0.5,,,,,,,,
+S5,IRAO,2022,10,L4,4.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.2,next_level,half_to_next,,,,
+S5,IRAO,2023,10,L4,4.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.2,next_level,next_R,,,,
+S5,IRAO,2024,10,L4,4.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.2,next_level,next_R,,,,
+S5,IRAO,2025,10,L4,3.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.5,False,0.2,next_level,half_to_next,,,,
+S5,IRAO,2026,10,L7 V0,,,,,1.0,5,8,1.0,False,1.0,2,0,0,0.5,,,,,,,,
+S5,LKOH,2022,10,L4,4.0,weekly,classic,pivot,,5,8,,,,2,10,0,0.0,False,0.2,next_level,next_R,,,,
+S5,LKOH,2023,10,L4,4.0,weekly,classic,pivot,,5,5,,,,2,10,5,0.0,False,0.2,next_level,next_R,,,,
+S5,LKOH,2024,10,L4,4.0,weekly,classic,pivot,,5,5,,,,2,10,5,0.0,False,0.2,next_level,next_R,,,,
+S5,LKOH,2025,10,L4,4.0,weekly,classic,pivot,,5,5,,,,2,10,0,0.0,False,0.2,next_level_half,next_R,,,,
+S5,LKOH,2026,10,L7 V0,,,,,,5,8,1.5,False,1.5,2,0,0,0.5,,,,,,,,
+S5,LSRG,2022,10,L4,4.0,monthly,fibonacci,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level_half,next_R,,,,
+S5,LSRG,2023,10,L4,4.0,monthly,fibonacci,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level_half,next_R,,,,
+S5,LSRG,2024,10,L4,4.0,monthly,fibonacci,pivot,,0,8,,,,2,0,0,0.0,False,0.0,next_level_half,next_R,,,,
+S5,LSRG,2025,10,L4,4.0,monthly,fibonacci,pivot,,0,10,,,,2,0,0,0.0,False,0.0,next_level_half,next_R,,,,
+S5,LSRG,2026,10,L7 V0,,,,,,5,8,1.5,False,1.5,2,0,0,0.5,,,,,,,,
+S5,MGNT,2022,10,L4,3.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.5,True,0.0,next_level_half,P,,,,
+S5,MGNT,2023,10,L4,3.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.5,True,0.0,next_level_half,P,,,,
+S5,MGNT,2024,10,L4,3.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.5,True,0.0,next_level_half,P,,,,
+S5,MGNT,2025,10,L4,3.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.5,True,0.0,next_level_half,P,,,,
+S5,MGNT,2026,10,L7 V0,,,,,1.0,5,8,1.5,False,1.5,2,0,0,0.5,,,,,,,,
+S5,MOEX,2022,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.0,False,0.0,next_level_half,next_R,,,,
+S5,MOEX,2023,10,L4,3.0,monthly,fibonacci,pivot,,5,8,,,,1,0,5,0.5,False,0.2,next_level_half,next_R,,,,
+S5,MOEX,2024,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.0,False,0.1,next_level_half,next_R,,,,
+S5,MOEX,2025,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.0,False,0.1,next_level_half,next_R,,,,
+S5,MOEX,2026,10,L7 V0,,,,,,0,8,1.0,False,1.5,2,0,5,0.5,,,,,,,,
+S5,MTLR,2022,10,L4,3.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.0,next_level,P,,,,
+S5,MTLR,2023,10,L4,3.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.0,next_level,P,,,,
+S5,MTLR,2024,10,L4,3.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,True,0.0,next_level,next_R,,,,
+S5,MTLR,2025,10,L4,3.0,monthly,classic,pivot,,0,10,,,,1,0,5,0.5,False,0.0,next_level,P,,,,
+S5,MTLR,2026,10,L7 V0,,,,,,5,8,0.75,False,1.5,2,0,0,0.5,,,,,,,,
+S5,MTSS,2022,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.5,False,0.0,next_level_half,next_R,,,,
+S5,MTSS,2023,10,L4,4.0,monthly,classic,pivot,,0,10,,,,2,0,0,0.5,False,0.0,next_level_half,next_R,,,,
+S5,MTSS,2024,10,L4,4.0,monthly,classic,pivot,,5,10,,,,2,0,0,0.5,False,0.0,next_level_half,next_R,,,,
+S5,MTSS,2025,10,L4,4.0,monthly,classic,atr,,5,5,0.5,False,1.0,2,0,0,0.0,,,,,,,,
+S5,MTSS,2026,10,L7 V0,,,,,,0,8,1.5,False,1.0,2,0,0,0.5,,,,,,,,
+S5,NVTK,2022,10,L4,2.0,monthly,classic,pivot,,0,10,,,,2,10,0,0.0,True,0.2,next_level,half_to_next,,,,
+S5,NVTK,2023,10,L4,2.0,monthly,classic,pivot,,5,8,,,,2,10,5,0.0,False,0.2,next_level_half,P,,,,
+S5,NVTK,2024,10,L4,2.0,monthly,classic,pivot,,5,10,,,,1,10,5,0.5,False,0.2,next_level,half_to_next,,,,
+S5,NVTK,2025,10,L4,3.0,monthly,classic,pivot,,5,10,,,,1,0,0,0.0,True,0.0,next_level,half_to_next,,,,
+S5,NVTK,2026,10,L7 V0,,,,,1.0,5,8,1.5,False,1.5,2,0,5,0.5,,,,,,,,
+S5,OGKB,2022,10,L4,3.0,monthly,classic,pivot,,5,10,,,,1,0,5,0.5,False,0.2,next_level_half,P,,,,
+S5,OGKB,2023,10,L4,3.0,monthly,classic,pivot,,5,8,,,,1,0,5,0.5,False,0.2,next_level_half,next_R,,,,
+S5,OGKB,2024,10,L4,4.0,monthly,fibonacci,pivot,,5,10,,,,2,0,0,0.0,False,0.0,next_level,P,,,,
+S5,OGKB,2025,10,L4,4.0,monthly,fibonacci,pivot,,5,10,,,,2,0,0,0.0,False,0.0,next_level,P,,,,
+S5,OGKB,2026,10,L7 V0,,,,,,0,8,1.0,False,1.5,2,0,5,0.5,,,,,,,,
+S5,PHOR,2022,10,L4,2.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,PHOR,2023,10,L4,3.0,monthly,fibonacci,pivot,,0,8,,,,1,10,5,0.3,False,0.2,next_level,next_R,,,,
+S5,PHOR,2024,10,L4,3.0,monthly,fibonacci,pivot,,0,8,,,,1,10,5,0.3,False,0.2,next_level,next_R,,,,
+S5,PHOR,2025,10,L4,2.0,monthly,classic,pivot,,5,5,,,,1,0,0,0.0,False,0.2,next_level,P,,,,
+S5,PHOR,2026,10,L7 V0,,,,,,5,8,1.0,False,2.0,2,0,5,0.5,,,,,,,,
+S5,RTKM,2022,10,L4,4.0,monthly,classic,pivot,,5,5,,,,1,0,5,0.3,True,0.0,next_level,next_R,,,,
+S5,RTKM,2023,10,L4,3.0,monthly,classic,atr,1.0,5,5,0.75,False,0.75,1,0,0,0.5,,,,,,,,
+S5,RTKM,2024,10,L4,3.0,monthly,classic,atr,,5,5,0.75,False,0.75,1,0,5,0.5,,,,,,,,
+S5,RTKM,2025,10,L4,3.0,monthly,classic,atr,1.0,5,5,0.75,False,0.75,1,0,0,0.5,,,,,,,,
+S5,RTKM,2026,10,L7 V0,,,,,,0,8,1.5,False,2.0,2,0,0,0.5,,,,,,,,
+S5,SBER,2022,10,L4,3.0,monthly,classic,pivot,,0,8,,,,1,10,0,0.5,True,0.2,next_level,P,,,,
+S5,SBER,2023,10,L4,4.0,monthly,classic,atr,,5,5,0.5,False,0.3,1,0,5,0.3,,,,,,,,
+S5,SBER,2024,10,L4,4.0,monthly,classic,atr,,5,5,0.5,False,0.3,1,0,5,0.3,,,,,,,,
+S5,SBER,2025,10,L4,4.0,monthly,classic,atr,,5,5,0.5,False,0.3,1,0,5,0.3,,,,,,,,
+S5,SBER,2026,10,L7 V0,,,,,,5,12,0.75,False,1.0,2,0,0,0.5,,,,,,,,
+S5,TATN,2022,10,L4,3.0,monthly,fibonacci,pivot,,5,10,,,,1,10,0,0.3,False,0.1,next_level_half,next_R,,,,
+S5,TATN,2023,10,L4,3.0,monthly,fibonacci,pivot,,5,10,,,,1,10,0,0.3,False,0.1,next_level_half,next_R,,,,
+S5,TATN,2024,10,L4,3.0,monthly,fibonacci,pivot,,5,10,,,,1,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,TATN,2025,10,L4,3.0,monthly,fibonacci,pivot,,5,10,,,,2,10,0,0.0,False,0.1,next_level_half,next_R,,,,
+S5,TATN,2026,10,L7 V0,,,,,,0,8,1.5,False,1.0,2,0,5,0.5,,,,,,,,
+S5,VTBR,2022,10,L4,4.0,monthly,classic,pivot,,0,5,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,VTBR,2023,10,L4,4.0,monthly,classic,pivot,,0,5,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,VTBR,2024,10,L4,4.0,monthly,classic,pivot,,0,5,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,VTBR,2025,10,L4,4.0,monthly,classic,pivot,,0,5,,,,2,0,0,0.0,False,0.0,next_level,next_R,,,,
+S5,VTBR,2026,10,L7 V0,,,,,1.0,5,12,0.75,False,1.0,2,0,0,0.5,,,,,,,,
+S6,AFLT,2022,10,L4,4.0,,,atr,,0,5,1.5,True,1.0,2,10,0,0.0,,,,,2.0,ON,20.0,
+S6,AFLT,2023,10,L4,4.0,,,atr,,0,5,1.5,False,1.5,2,0,0,0.0,,,,,2.0,ON,20.0,
+S6,AFLT,2024,10,L4,1.0,,,vwap,,5,5,,,,1,10,0,0.5,False,,,,1.5,ON,60.0,2.5
+S6,AFLT,2025,10,L4,1.0,,,vwap,,5,5,,,,1,10,0,0.5,False,,,,1.5,ON,60.0,2.5
+S6,AFLT,2026,10,L7 V0,,,,,,0,8,1.5,False,2.0,2,10,0,0.5,,,,,2.0,,20.0,
+S6,ALRS,2022,10,L4,1.0,,,atr,,5,10,1.5,False,1.5,2,0,5,0.5,,,,,1.5,ON,20.0,
+S6,ALRS,2023,10,L4,1.0,,,atr,,5,10,1.5,False,1.5,1,10,0,0.5,,,,,1.5,ON,20.0,
+S6,ALRS,2024,10,L4,4.0,,,atr,,0,8,1.0,False,0.75,1,0,0,0.0,,,,,2.0,ON,5.0,
+S6,ALRS,2025,10,L4,4.0,,,atr,,0,8,1.0,False,0.75,1,0,0,0.0,,,,,2.0,ON,5.0,
+S6,ALRS,2026,10,L7 V0,,,,,,5,8,0.75,False,1.5,2,0,5,0.5,,,,,2.0,,10.0,
+S6,HYDR,2022,10,L4,3.0,,,vwap,,5,8,,,,1,10,0,0.0,False,,,,2.0,OFF,60.0,2.0
+S6,HYDR,2023,10,L4,1.0,,,vwap,,0,10,,,,2,10,5,0.5,True,,,,2.0,ON,60.0,1.5
+S6,HYDR,2024,10,L4,1.0,,,vwap,,0,10,,,,2,10,5,0.5,True,,,,2.0,ON,60.0,1.5
+S6,HYDR,2025,10,L4,1.0,,,vwap,,0,10,,,,2,10,5,0.5,True,,,,2.0,ON,60.0,1.5
+S6,HYDR,2026,10,L7 V0,,,,,,0,8,1.5,False,1.0,2,0,0,0.0,,,,,2.0,,15.0,
+S6,IRAO,2022,10,L4,2.0,,,atr,,5,8,1.5,True,1.0,1,10,0,0.0,,,,,1.5,ON,20.0,
+S6,IRAO,2023,10,L4,2.0,,,atr,,5,8,1.5,True,1.0,1,10,0,0.0,,,,,1.5,ON,20.0,
+S6,IRAO,2024,10,L4,3.0,,,atr,,0,8,1.5,True,1.5,1,0,5,0.5,,,,,1.5,ON,20.0,
+S6,IRAO,2025,10,L4,3.0,,,atr,,0,8,1.5,True,1.5,2,10,5,0.0,,,,,1.5,ON,20.0,
+S6,IRAO,2026,10,L7 V0,,,,,,0,12,1.0,False,2.0,2,0,5,0.3,,,,,2.0,,20.0,
+S6,LKOH,2022,10,L4,2.0,,,vwap,,5,10,,,,1,10,5,0.5,True,,,,1.0,ON,60.0,1.5
+S6,LKOH,2023,10,L4,2.0,,,vwap,,5,10,,,,1,10,5,0.5,True,,,,1.0,ON,60.0,1.5
+S6,LKOH,2024,10,L4,2.0,,,vwap,,5,10,,,,1,0,5,0.5,False,,,,1.0,ON,60.0,1.5
+S6,LKOH,2025,10,L4,2.0,,,vwap,,5,10,,,,1,0,5,0.5,False,,,,1.0,ON,60.0,1.5
+S6,LKOH,2026,10,L7 V0,,,,,,0,8,1.0,False,1.5,2,10,0,0.0,,,,,1.0,,15.0,
+S6,LSRG,2022,10,L4,1.0,,,vwap,,0,5,,,,1,10,0,0.0,False,,,,2.0,ON,60.0,3.0
+S6,LSRG,2023,10,L4,1.0,,,atr,,0,5,1.5,False,1.5,1,10,0,0.0,,,,,2.0,ON,60.0,
+S6,LSRG,2024,10,L4,1.0,,,vwap,,0,5,,,,1,10,0,0.0,False,,,,2.0,ON,60.0,3.0
+S6,LSRG,2025,10,L4,1.0,,,vwap,,0,5,,,,1,10,0,0.0,False,,,,2.0,ON,60.0,2.5
+S6,LSRG,2026,10,L7 V0,,,,,,0,16,0.75,False,2.0,2,0,0,0.0,,,,,2.0,,20.0,
+S6,MGNT,2022,10,L4,4.0,,,vwap,,5,5,,,,2,10,5,0.5,False,,,,1.0,OFF,60.0,2.0
+S6,MGNT,2023,10,L4,4.0,,,vwap,,5,5,,,,2,10,5,0.5,False,,,,1.0,OFF,60.0,2.0
+S6,MGNT,2024,10,L4,4.0,,,vwap,,5,5,,,,2,10,5,0.5,False,,,,1.0,OFF,60.0,2.0
+S6,MGNT,2025,10,L4,4.0,,,atr,1.0,5,8,0.75,False,1.5,2,0,0,0.0,,,,,2.0,OFF,60.0,
+S6,MGNT,2026,10,L7 V0,,,,,,0,12,0.75,False,1.5,2,0,0,0.0,,,,,2.0,,20.0,
+S6,MOEX,2022,10,L4,2.0,,,atr,,0,5,1.5,False,1.5,2,0,5,0.5,,,,,1.0,ON,60.0,
+S6,MOEX,2023,10,L4,2.0,,,atr,,0,5,1.5,False,1.5,1,10,5,0.0,,,,,1.5,ON,20.0,
+S6,MOEX,2024,10,L4,2.0,,,atr,,0,5,1.5,False,1.5,2,10,5,0.0,,,,,1.0,ON,60.0,
+S6,MOEX,2025,10,L4,2.0,,,vwap,,0,5,,,,2,10,0,0.0,False,,,,1.0,ON,60.0,3.0
+S6,MOEX,2026,10,L7 V0,,,,,,0,8,1.5,False,2.0,1,10,0,0.5,,,,,2.0,,20.0,
+S6,MTLR,2022,10,L4,2.0,,,atr,,5,10,1.0,True,1.5,2,10,0,0.5,,,,,0.5,ON,60.0,
+S6,MTLR,2023,10,L4,3.0,,,vwap,,0,8,,,,2,0,0,0.0,False,,,,2.0,ON,60.0,1.5
+S6,MTLR,2024,10,L4,3.0,,,vwap,,0,8,,,,2,0,0,0.0,False,,,,2.0,ON,60.0,1.5
+S6,MTLR,2025,10,L4,3.0,,,vwap,,0,8,,,,2,0,0,0.0,False,,,,2.0,ON,60.0,1.5
+S6,MTLR,2026,10,L7 V0,,,,,,0,16,1.5,False,2.0,2,0,0,0.5,,,,,1.0,,10.0,
+S6,MTSS,2022,10,L4,1.0,,,atr,,5,8,1.0,False,1.0,2,0,0,0.0,,,,,2.0,OFF,60.0,
+S6,MTSS,2023,10,L4,2.0,,,atr,,5,8,1.5,False,1.5,2,10,5,0.0,,,,,2.0,OFF,60.0,
+S6,MTSS,2024,10,L4,2.0,,,atr,,5,8,1.5,False,1.5,2,10,5,0.0,,,,,2.0,OFF,60.0,
+S6,MTSS,2025,10,L4,2.0,,,atr,,5,8,1.5,False,1.5,2,10,5,0.0,,,,,2.0,OFF,60.0,
+S6,MTSS,2026,10,L7 V0,,,,,,0,12,0.75,False,1.5,2,0,0,0.5,,,,,2.0,,20.0,
+S6,NVTK,2022,10,L4,1.0,,,atr,1.0,0,10,1.5,False,1.5,1,10,5,0.5,,,,,1.0,ON,60.0,
+S6,NVTK,2023,10,L4,1.0,,,vwap,,0,8,,,,1,10,5,0.5,False,,,,1.0,ON,60.0,2.5
+S6,NVTK,2024,10,L4,1.0,,,vwap,,0,8,,,,1,10,5,0.0,False,,,,1.5,ON,60.0,2.5
+S6,NVTK,2025,10,L4,1.0,,,vwap,,0,8,,,,1,10,5,0.0,False,,,,1.5,ON,60.0,2.5
+S6,NVTK,2026,10,L7 V0,,,,,,5,12,1.0,False,1.5,2,0,5,0.5,,,,,2.0,,15.0,
+S6,OGKB,2022,10,L4,3.0,,,atr,1.0,5,8,1.0,True,1.0,1,0,5,0.5,,,,,0.5,ON,20.0,
+S6,OGKB,2023,10,L4,3.0,,,atr,1.0,5,8,1.0,True,1.0,1,0,5,0.5,,,,,0.5,ON,20.0,
+S6,OGKB,2024,10,L4,3.0,,,atr,1.0,5,8,1.0,True,1.0,1,0,5,0.5,,,,,0.5,ON,20.0,
+S6,OGKB,2025,10,L4,3.0,,,atr,1.0,5,8,1.0,False,1.0,1,0,5,0.5,,,,,0.5,ON,20.0,
+S6,OGKB,2026,10,L7 V0,,,,,,5,12,1.5,False,1.0,2,0,0,0.0,,,,,2.0,,15.0,
+S6,PHOR,2022,10,L4,3.0,,,vwap,,0,8,,,,2,10,0,0.5,False,,,,1.5,OFF,60.0,1.5
+S6,PHOR,2023,10,L4,3.0,,,vwap,,0,8,,,,2,0,5,0.0,False,,,,1.5,OFF,60.0,2.5
+S6,PHOR,2024,10,L4,4.0,,,vwap,,0,10,,,,2,0,5,0.0,False,,,,1.5,OFF,60.0,2.5
+S6,PHOR,2025,10,L4,3.0,,,vwap,,0,8,,,,2,10,0,0.5,False,,,,1.5,OFF,60.0,1.5
+S6,PHOR,2026,10,L7 V0,,,,,,0,12,1.0,False,2.0,1,10,0,0.0,,,,,1.5,,20.0,
+S6,RTKM,2022,10,L4,3.0,,,vwap,,0,10,,,,2,10,0,0.5,False,,,,2.0,OFF,60.0,2.5
+S6,RTKM,2023,10,L4,3.0,,,vwap,,0,10,,,,1,10,0,0.3,False,,,,2.0,OFF,60.0,2.5
+S6,RTKM,2024,10,L4,4.0,,,vwap,,0,5,,,,1,0,0,0.0,False,,,,1.5,ON,60.0,1.5
+S6,RTKM,2025,10,L4,4.0,,,vwap,,0,5,,,,1,0,0,0.0,False,,,,1.5,ON,60.0,1.5
+S6,RTKM,2026,10,L7 V0,,,,,1.0,5,16,1.0,False,2.0,1,10,5,0.0,,,,,1.0,,20.0,
+S6,SBER,2022,10,L4,3.0,,,atr,,5,10,1.5,False,0.75,2,10,5,0.0,,,,,1.5,OFF,60.0,
+S6,SBER,2023,10,L4,4.0,,,vwap,,0,10,,,,2,0,0,0.0,False,,,,2.0,ON,20.0,3.0
+S6,SBER,2024,10,L4,4.0,,,vwap,,0,8,,,,2,0,0,0.0,False,,,,2.0,ON,20.0,1.5
+S6,SBER,2025,10,L4,4.0,,,vwap,,0,8,,,,2,0,0,0.0,False,,,,2.0,ON,20.0,1.5
+S6,SBER,2026,10,L7 V0,,,,,1.0,0,8,1.5,False,2.0,2,0,0,0.0,,,,,2.0,,20.0,
+S6,TATN,2022,10,L4,4.0,,,atr,,5,5,1.5,False,1.5,1,0,5,0.5,,,,,0.5,OFF,10.0,
+S6,TATN,2023,10,L4,4.0,,,atr,,5,5,1.5,False,1.5,1,0,5,0.5,,,,,0.5,OFF,10.0,
+S6,TATN,2024,10,L4,3.0,,,atr,,5,8,1.0,False,1.5,2,10,5,0.0,,,,,1.0,OFF,60.0,
+S6,TATN,2025,10,L4,4.0,,,atr,,5,5,1.5,False,1.5,1,0,5,0.5,,,,,0.5,OFF,10.0,
+S6,TATN,2026,10,L7 V0,,,,,,5,16,1.5,False,1.5,1,0,5,0.5,,,,,1.0,,10.0,
+S6,VTBR,2022,10,L4,3.0,,,atr,,0,5,0.75,False,0.75,1,0,0,0.0,,,,,2.0,ON,60.0,
+S6,VTBR,2023,10,L4,2.0,,,atr,,5,10,1.5,False,1.0,1,10,0,0.5,,,,,1.0,ON,60.0,
+S6,VTBR,2024,10,L4,2.0,,,atr,1.0,5,8,1.5,False,1.0,1,10,0,0.0,,,,,2.0,ON,10.0,
+S6,VTBR,2025,10,L4,3.0,,,atr,,0,5,0.75,False,0.75,1,0,0,0.0,,,,,2.0,ON,60.0,
+S6,VTBR,2026,10,L7 V0,,,,,1.0,0,16,1.5,False,2.0,1,10,0,0.3,,,,,1.5,,10.0,
