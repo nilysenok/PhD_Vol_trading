@@ -57,6 +57,13 @@ def proverit_out(out):
     return None
 
 
+def ubrat_sledy(papka, kesh, bylo):
+    """Отказ входа не оставляет следов: пустые каталоги кэша и вывода по умолчанию, созданные при чтении списка бумаг."""
+    for p, ranshe in ((kesh, bylo[1]), (papka, bylo[0])):
+        if not ranshe and p.is_dir() and not any(p.iterdir()):
+            p.rmdir()
+
+
 def vhod(prognozy_fajl):
     """Цены (sha256, граница дат) и файл прогнозов (проверка, граница дат, покрытие). Отказ — PrognozyOtkaz/SystemExit
     до любого счёта и записи. Возвращает (сведения о ценах, сведения о прогнозах, покрытие, бумаги)."""
@@ -71,6 +78,7 @@ def vhod(prognozy_fajl):
     bumagi = pozicii_a.spisok_bumag()
     _PROG, sved = prognozy.chitat(prognozy_fajl, bumagi)
     pokr = prognozy.pokrytie(_PROG, _CENY)
+    sved["dyry_sigmy_po_bumagam_gorizontam"] = prognozy.proverit_dyry(_PROG, _CENY).to_dict("records")
     print(f"прогнозы: {sved['strok_posle_obrezki']} строк, отброшено по границе дат {sved['strok_otbrosheno_po_granice_dat']}; "
           f"NaN σ по горизонтам {sved['nan_po_gorizontam']}")
     print(f"сессий периода без строки прогноза (σ переносится последняя): {int(pokr['bez_stroki_prognoza'].sum())}")
@@ -106,9 +114,12 @@ def main(argv=None):
     if proverit_out(out):
         print(f"ОТКАЗ: {proverit_out(out)}")
         return 2
+    papka, kesh = pozicii_a.OUT_PO_UMOLCHANIYU, pozicii_a.OUT_PO_UMOLCHANIYU / "numba_cache"
+    bylo = (papka.exists(), kesh.exists())
     try:
         ceny_sved, sved, pokr, bumagi = vhod(a.prognozy)
     except prognozy.PrognozyOtkaz as e:
+        ubrat_sledy(papka, kesh, bylo)
         print(f"ОТКАЗ: {e}")
         return 2
     out.mkdir(parents=True, exist_ok=True)

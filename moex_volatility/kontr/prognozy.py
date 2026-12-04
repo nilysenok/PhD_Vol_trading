@@ -19,6 +19,7 @@ KOLONKI = ["date", "ticker", "sigma_h1", "sigma_h5", "sigma_h22"]
 SIGMA = KOLONKI[2:]
 MASHTAB = (0.002, 0.2)         # допустимая медиана дневной σ (защита от дисперсии и годовой σ)
 CHISLO_BUMAG = 17
+MAKS_SESSIJ_BEZ_SIGMY = 5      # порог дыр (К-010): больше — отказ до счёта; в исходном файле максимум 1
 ISHODNYJ_SHA256 = "8906a88bd9c1f9e38f0c40af0310fa7bcee54903679a91df62544b222def0e1d"
 
 
@@ -109,3 +110,32 @@ def pokrytie(prog, ceny):
             row["nan_" + c] = int(p[p["date"].isin(set(g["date"]))][c].isna().sum())
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def dyry(prog, ceny):
+    """Дыры σ: по (бумага, горизонт) сессии периода оценки без действующего значения — нет строки ровно на дату
+    сессии либо NaN. Возвращает таблицу (ticker, gorizont, sessij, pervaya, poslednyaya) только для горизонтов с дырами."""
+    a, b = dannye.OCENKA_START, dannye.OCENKA_KONEC
+    rows = []
+    for t, g in ceny[(ceny["date"] >= a) & (ceny["date"] <= b)].groupby("ticker"):
+        sessii = sorted(set(g["date"]))
+        p = prog[prog["ticker"] == t]
+        for c in SIGMA:
+            est = set(p.loc[p[c].notna(), "date"])
+            net = [d for d in sessii if d not in est]
+            if net:
+                rows.append({"ticker": t, "gorizont": c.replace("sigma_", ""), "sessij": len(net),
+                             "pervaya": str(net[0].date()), "poslednyaya": str(net[-1].date())})
+    return pd.DataFrame(rows, columns=["ticker", "gorizont", "sessij", "pervaya", "poslednyaya"])
+
+
+def proverit_dyry(prog, ceny, maks=None):
+    """Отказ, если у какой-либо бумаги по какому-либо горизонту дыр больше порога. Возвращает таблицу дыр."""
+    maks = MAKS_SESSIJ_BEZ_SIGMY if maks is None else maks
+    d = dyry(prog, ceny)
+    plohie = d[d["sessij"] > maks]
+    if not plohie.empty:
+        r = plohie.sort_values("sessij", ascending=False).iloc[0]
+        raise PrognozyOtkaz(f"дыры σ: {r.ticker}, {r.gorizont}: {r.sessij} сессий периода без действующего значения "
+                            f"(порог {maks}), с {r.pervaya} по {r.poslednyaya}; всего бумаг×горизонтов выше порога {len(plohie)}")
+    return d

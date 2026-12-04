@@ -14,6 +14,8 @@ python3 -m moex_volatility.kontr.pereschet --prognozy <файл.parquet|csv> --o
 
 **NaN в σ** допускается (в исходном файле: h1 — 4, h5 — 72, h22 — 361 строка; в периоде оценки по 4 строки: AFLT, MOEX, RTKM, VTBR) — считаются и пишутся в манифест и `pokrytie_prognozov.csv`. Нули, отрицательные и бесконечные значения — отказ.
 
+**K3 — порог дыр.** После покрытия: если у какой-либо бумаги по какому-либо из `sigma_h1`, `sigma_h5`, `sigma_h22` больше **5** сессий периода оценки без действующего значения σ (нет строки ровно на дату сессии либо NaN) — отказ (код 2) до счёта и до создания `--out`; сообщение: бумага, горизонт, число сессий, первая и последняя дата. Константа `prognozy.MAKS_SESSIJ_BEZ_SIGMY` (журнал К-010), аргумента нет. В исходном файле максимум 1. Каталог numba-кэша по умолчанию (`kontr/out/numba_cache`), созданный при чтении списка бумаг, при отказе убирается, если его не было до запуска. Манифест дополнен: `etalony_sha256` (16 файлов: `wf_positions_{A,B,B_006,C,D}`, `perstrat_results.csv`, `per_ticker_stats.csv`, `v4_horizon_selections.csv`, 8 `perstrat_daily_returns/*`), `kommit_kopii`, `derevo_chistoe_po_kontr` (да/нет; каталог `kontr/out/` не считается), `porog_dyr_sessij`, таблица дыр в `prognozy.dyry_sigmy_po_bumagam_gorizontam`.
+
 ## Что пишет команда в `--out`
 
 | Файл | Содержимое |

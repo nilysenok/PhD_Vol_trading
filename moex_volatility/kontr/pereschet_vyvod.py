@@ -1,6 +1,7 @@
 """Портфели, показатели, сверка с эталонами и манифест команды пересчёта K2."""
 import json
 import platform
+import subprocess
 import sys
 from pathlib import Path
 
@@ -114,7 +115,28 @@ def sha(path):
     return prognozy.sha256(path)
 
 
+def fajly_etalonov():
+    """Эталонные файлы, с которыми идёт сверка на исходном файле."""
+    d = sverka.D
+    f = [d / "walkforward" / f"{v}.parquet" for v in FAJL_ETALONA.values()]
+    f += [sverka.PERSTRAT, sverka.PER_TICKER, d / "walkforward_v4" / "tables" / "v4_horizon_selections.csv"]
+    f += [sverka.DAILY / f"{s}_{ap}_W1_EW_inst.csv" for s in sverka.STRAT for ap in FAJL_REZULTATOV.values()]
+    return f
+
+
+def git_sostoyanie():
+    """(идентификатор коммита копии, рабочее дерево чистое по moex_volatility/kontr/ — да/нет). Каталог результатов
+    `kontr/out/` не считается: он не коммитится."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=dannye.KOREN, capture_output=True, text=True, check=True).stdout
+    kommit = git("rev-parse", "HEAD").strip()
+    gryaznye = [s for s in git("status", "--porcelain", "--", "moex_volatility/kontr/").splitlines()
+                if not s[3:].startswith("moex_volatility/kontr/out/")]
+    return kommit, "нет" if gryaznye else "да"
+
+
 def manifest(args, sved, pokr, ceny_sved, polozhenie, pozicii_fajly):
+    kommit, chistoe = git_sostoyanie()
     kor = dannye.KOREN
     moduli = sorted((Path(__file__).parent).glob("*.py"))
     kod_v4 = sorted(pozicii_a.KOD.glob("*.py")) + sorted((pozicii_a.KOD.parent / "v41_c22a").glob("*.py"))
@@ -138,6 +160,9 @@ def manifest(args, sved, pokr, ceny_sved, polozhenie, pozicii_fajly):
             "kod_vynesennyj_sha256": {str(p.relative_to(kor)): sha(p) for p in kod_v4},
             "moduli_kontr_sha256": {str(p.relative_to(kor)): sha(p) for p in moduli},
             "biblioteki": versii, "fajly_pozicij_sha256": pozicii_fajly,
+            "etalony_sha256": {str(p.relative_to(kor)): sha(p) for p in fajly_etalonov()},
+            "kommit_kopii": kommit, "derevo_chistoe_po_kontr": chistoe,
+            "porog_dyr_sessij": prognozy.MAKS_SESSIJ_BEZ_SIGMY,
             "sverka_s_etalonami": polozhenie}
 
 
