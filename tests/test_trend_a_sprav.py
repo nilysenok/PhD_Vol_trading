@@ -314,3 +314,21 @@ def test_slow_real_corruption_baza_changes_do_goda_does_not():
                 del sys.modules[m]
     assert all(r["criterion_changed"] for r in res["baza"])
     assert not any(r["criterion_changed"] or r["params_changed"] for r in res["do_goda_Y"])
+
+
+# ───────────── Л11: цены позже границы до счёта не доходят ─────────────
+def test_load_daily_drops_prices_after_cutoff_and_mutation_without_filter_is_caught(tmp_path, monkeypatch):
+    """Синтетические цены: 26.02 и 27.02.2026 остаются, 02.03 и 05.03.2026 — нет (данные с 02.03.2026 не читаются). Мутация: фильтр `date <= CUTOFF` снят."""
+    import inspect
+    d = pd.DataFrame({"ticker": "SBER", "date": pd.to_datetime(["2026-02-26", "2026-02-27", "2026-03-02", "2026-03-05"]),
+                      "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 10.0})
+    d.to_parquet(tmp_path / "ohlcv_daily_full.parquet")
+    monkeypatch.setattr(A, "DATA", tmp_path)
+    got = A.load_daily()
+    assert list(got["date"]) == list(pd.to_datetime(["2026-02-26", "2026-02-27"])) and got["date"].max() == A.PL.CUTOFF
+    src = inspect.getsource(A.load_daily)
+    flt = ', filters=[("date", "<=", PL.CUTOFF)]'
+    assert flt in src
+    g = dict(vars(A))
+    exec(src.replace(flt, ""), g)                                       # копия функции с подложенной ошибкой
+    assert g["load_daily"]()["date"].max() == pd.Timestamp("2026-03-05")   # мутация: строка после границы дошла до счёта — тест выше её ловит

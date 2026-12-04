@@ -182,6 +182,28 @@ def table_calendar() -> tuple[pd.DataFrame, list[str]]:
     return g, notes
 
 
+NOTE = "уточнено 04.12.2026, Т-002"
+
+
+def doc_final(fin: pd.DataFrame) -> pd.DataFrame:
+    """Итоговая таблица для документа (CSV не меняется): у «сделок в год» и «доли прибыльных» A напечатанное воспроизводит
+    `compute_per_ticker_stats` (`stage5_msp.py:104-170`; значения — `a_itog/main_table.csv`, `A_ITOG.md`), а определения этого листа
+    (TR*, WR*) — альтернативные; прежняя причина сохраняется («было: …; стало: …»)."""
+    f, src = fin.copy(), OUT / "a_itog/main_table.csv"
+    if not src.exists():
+        return f
+    mt = pd.read_csv(src).set_index(["strategy", "indicator"])
+    for i, r in f.iterrows():
+        if r["approach"] == "A" and r["indicator"] in (LABEL["tpy"], LABEL["win"]):
+            tpy = r["indicator"] == LABEL["tpy"]
+            v = float(mt.loc[(r["strategy"][:2], "tpy" if tpy else "wr"), "repro"])
+            what = "сделок в год" if tpy else "доля прибыльных дней в позиции, %"
+            f.at[i, "причина"] = (f"({NOTE}) было: {r['причина']}; стало: напечатанное воспроизводит `compute_per_ticker_stats` "
+                                  f"(`stage5_msp.py:104-170`): {what} = {v:.2f} (`A_ITOG.md`, разд. 1 и 3); показанное в столбце «воспроизведено» "
+                                  f"{r['воспроизведено']} — альтернативное определение этого листа")
+    return f
+
+
 def md_table(df: pd.DataFrame) -> str:
     cols = list(df.columns)
     out = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
@@ -217,7 +239,8 @@ def render(date, shas, notes, T) -> str:
          "sha256 входов (первые 16 знаков): " + "; ".join(f"{k} {v}" for k, v in shas.items()),
          "Код: `scripts/trend/metriki.py`, `metriki_lib.py`, `metriki_defs.py`, `metriki_effect.py`. "
          "Ставка ЦБ: `moex_discovery/.../key_rate_cbr.parquet` (путь из `calc_final_comparison.py:206`; "
-         "файл Desktop из `unified_sharpe.py:40` в копии отсутствует — другая сборка ряда не исключена).", "",
+         "файл Desktop из `unified_sharpe.py:40` в копии отсутствует — другая сборка ряда не исключена; уточнено 04.12.2026, Т-002: ряд диссертации восстановлен из сохранённых рядов и "
+         "отличается от макро-ряда, `A_ITOG.md`, разд. 2).", "",
          "## 1. Календарь и состав позиций", ""] + [f"- {n}" for n in notes] + ["", md_table(T["calendar"]), "",
          "## 2. Итог: напечатано / воспроизведено (S3 и S4)", "",
          "«Воспроизведено» — значение определения из кода диссертации, совпавшего с напечатанным (период 2022–2025); "
@@ -226,7 +249,13 @@ def render(date, shas, notes, T) -> str:
          "воспроизведён формулой `stage5c` (портфель, избыточный над ставкой, выбор варианта) — `SHARPE_PECH.md`; он потолок по выбору варианта. "
          "Просадка — максимальная просадка накопленной суммы дневных доходностей (cumsum), среднее по 17 бумагам (DD3: −34,86 / −28,00 %); "
          "по составной кривой (cumprod, DD6, разд. 3) −30,93 / −25,03 %.", "",
-         md_table(T["final"]), "", "## 3. Все перебранные определения, подход A (S3 = S3, S4 = S4)", "",
+         f"({NOTE}) Сделок в год и доля прибыльных: напечатанные 4,0 / 2,8 и 51,6 / 52,2 воспроизводит `compute_per_ticker_stats` "
+         "(`moex_volatility/scripts/stage5_msp.py:104-170`; 3,97 / 2,77 и 51,57 / 52,24 — `A_ITOG.md`, разд. 1 и 3), генератор найден. "
+         "Столбец «воспроизведено» в этих строках — определения этого листа (TR1, WR1: 4,31 / 3,10 и 50,2 / 52,6), они остаются как альтернативные; "
+         "прежняя запись «ни одно определение не даёт» — в ячейке «причина» после «было:».", "",
+         md_table(doc_final(T["final"])), "", "## 3. Все перебранные определения, подход A (S3 = S3, S4 = S4)", "",
+         f"({NOTE}) В этом перечне нет определения `compute_per_ticker_stats` (напечатанные tpy и win): строки TR* и WR* ниже — альтернативные "
+         "определения, не напечатанные; основное — в `A_ITOG.md`, разд. 3.", "",
          md_table(T["defs_A"]), "", "## 4. Шарп B, C, D по определениям", "", md_table(T["defs_BCD"]), "",
          "## 5. Корреляция S3–S4 (A)", "", md_table(T["corr"]), "",
          "## 6. Подход A по бумагам (2022–2025; вклад = (значение бумаги − напечатано)/число бумаг)", "", md_table(T["by_ticker"]), "",

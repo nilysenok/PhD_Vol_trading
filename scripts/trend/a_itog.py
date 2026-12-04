@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import a_itog_dop as D  # noqa: E402
 import a_itog_lib as A  # noqa: E402
 import a_itog_tab as T  # noqa: E402
 import sharpe_pech_lib as L  # noqa: E402
@@ -74,12 +75,14 @@ def compute(stavka):
         "sharpe_po_godam_portfel": yp, "sharpe_po_godam_bumagi": ty,
         "sharpe_po_godam_chislo_polozhitelnyh": T.positive_counts(ty),
         "sprav_stroki": T.reference_rows(A.SPRAV, kr, agg1, res1, c1),
-        "vne_vyborki_2026": T.oos_table(A.oos_period(p2), yp)}
+        "vne_vyborki_2026": T.oos_table(A.oos_period(p2), yp),
+        "na_kalendarnyj_god": D.calendar_year_table(p1)}
     ts = L.trade_summary(L.trade_stats(p1))
     flips = int(sum(((g["position"].values[1:] * g["position"].values[:-1]) < 0).sum() for _, g in p1.groupby(["strategy", "ticker"])))
     chk = _check_saved(res1, c1)
     ctx = {"nfiles": nfiles, "spread": spread, "owner": owner is not None, "params": params is not None, "res1": res1,
            "agg1": agg1, "agg2": agg2, "ts": ts, "flips": flips, "chk": chk, "n1": p1["date"].nunique(), "n2": p2["date"].nunique(),
+           "weekend": D.weekend_sessions(p2["date"]), "last_bar": D.last_bar(p2),
            "best": {s: A.best_by_rule(res1, s) for s in L.STRATS},
            "inputs": A.inputs_sha([("cbr_key_rate.parquet владельца", A.OWNER_RATE), ("a_sprav/baza/params.csv", params_f)] +
                                   [(f"a_sprav/{d}/daily_positions.parquet", A.SPRAV / d / "daily_positions.parquet") for d in A.SPRAV_DIRS.values()]),
@@ -138,7 +141,7 @@ def _sprav_block(csv):
     return out
 
 
-def _oos_block(csv):
+def _oos_block(csv, ctx):
     """Вне выборки: строки 05.01–03.02.2026, параметры 2025 (обучены по 30.12.2025) — база."""
     out = ["**Вне выборки: 05.01–03.02.2026** (база; параметры 2025, обученные по 30.12.2025, к этим строкам не подгонялись). "
            "Доходность — Σ net после комиссии за период по бумаге, среднее по 17 бумагам (не годовая); экспозиция — mean|pos|, среднее по бумагам; "
@@ -148,7 +151,7 @@ def _oos_block(csv):
     out += md(t, [("стратегия", "strategy", None), ("сессий", "sessions", None), ("бумаг", "n_tickers", None),
                   ("доходность за период, %", "ret_period", 2), ("экспозиция, %", "expo", 1),
                   (f"Шарп торговый ALL/EW ({n} сессий — не статистика)", "sharpe_trading_net_all_ew", 3)])
-    return out + [""]
+    return out + [""] + D.notes_oos(int(t["sessions"].iloc[0]), ctx["last_bar"])
 
 
 def _key_param(s, p):
@@ -168,7 +171,7 @@ def _params_block(csv, ctx):
     out = ["Параметры по годам: `a_itog/per_ticker_p*.csv`, столбцы `params_<год>` (набор ранга 1), `same_crit_<год>` (сколько из 10 наборов имеют тот же критерий обучения, "
            "что ранг 1; точное равенство), `pass_<год>` (проход отбора). **«Выбранные параметры» — набор ранга 1 из ансамбля 10 наборов** (top-10 по критерию на обучении, "
            "Шарп при комиссии отбора 0,40 %); позиции A строятся не им одним, а голосованием большинства всех 10 наборов (`strategies_walkforward_v4.py:627-631`: позиция, "
-           "если среднее |pos| по 10 наборам > 0,5; направление — знак суммы). Все 10 наборов с рангом и критерием — `a_sprav/baza/params.csv`.", ""]
+           "если среднее |pos| по 10 наборам > 0,5; направление — знак суммы). Все 10 наборов с рангом и критерием — `a_sprav/baza/params.csv`.", ""] + D.PARAM_LEGEND
     res, same = {}, {}
     for s in L.STRATS:
         g = t[t["strategy"] == s]
@@ -195,7 +198,7 @@ def render(csv, ctx, stamp):
     L_ = [WARN, "", "# A_ITOG — подход A, итоговые таблицы S3 и S4", "",
           "**Статус:** подход A, до проверки. B, C, D не считались.",
           f"**Время сборки:** {stamp}",
-          "**Код:** `scripts/trend/a_itog.py`, `a_itog_lib.py`, `a_itog_tab.py`; тесты `tests/test_trend_a_itog.py`; CSV — `docs/plany/trend/a_itog/`.",
+          "**Код:** `scripts/trend/a_itog.py`, `a_itog_lib.py`, `a_itog_tab.py`, `a_itog_dop.py`; тесты `tests/test_trend_a_itog.py`; CSV — `docs/plany/trend/a_itog/`.",
           "**Границы:** данные позже 27.02.2026 не читаются (обрезка при чтении); сохранённые позиции кончаются 2025-12-30 (файл 2022–2025) и "
           "2026-02-03 (файл 2026). `moex_volatility/**` не менялся: `stage5c_extended_portfolio.py` импортируется, записи уходят во временный каталог.",
           "Определения — из кода диссертации; под напечатанные числа ничего не подбиралось. Признак «в пределах ±5 %» — от напечатанного: |воспроизведено − напечатано| / |напечатано| ≤ 5 %.",
@@ -212,7 +215,7 @@ def render(csv, ctx, stamp):
     L_ += ["", f"В пределах ±5 %: {ok} из {len(m)} строк. Шарп воспроизведён по варианту, напечатанному (S3 POSITIVE/EW, S4 ALL/IV); "
            "вариант выбран по максимуму `sharpe_trading` (брутто, `stage5c:429-430`, `:508`) на тех же годах, по которым оценивается, — "
            f"Шарп потолок по выбору варианта. Выбор по правилу даёт: S3 {'/'.join(ctx['best']['S3'])}, S4 {'/'.join(ctx['best']['S4'])}.", ""]
-    L_ += _sprav_block(csv) + _oos_block(csv)
+    L_ += _sprav_block(csv) + _oos_block(csv, ctx)
     c = ctx["chk"]
     L_ += ["## 2. Ставка диссертации против ставки репозитория", "",
            f"Ряд «ставка × календарные дни» = `total_ret − excess_ret` (stage5c:460-461) из {ctx['nfiles']} сохранённых дневных рядов "
@@ -270,14 +273,16 @@ def render(csv, ctx, stamp):
                   ("вариант по правилу", "best_by_rule", None), ("корр. S3–S4", "corr_s3_s4", 3), ("ставка", "rate", None)])
     L_ += ["", f"Годовая шкала — n/252 по числу строк (сессий: {ctx['n1']} и {ctx['n2']}). В 2026 ряда ставки диссертации нет — взят ряд репозитория (макро). "
            "Шарп второго периода: тот же напечатанный вариант (не перевыбирался) и ALL/EW; годы теста 2022–2026, веса 2026 — по обучению до 2025.", ""]
+    L_ += D.notes_oos(ctx["n2"] - ctx["n1"], ctx["last_bar"], "**Граница второго периода** (то же, что в блоке «Вне выборки», раздел 1).")
     L_ += ["## 5. По бумагам 17 × 2", "",
            "Таблицы: `a_itog/per_ticker_p1.csv` (2022–2025), `per_ticker_p2.csv` (2022–03.02.2026). Торговый Шарп — после комиссии, по строкам бумаги (как `sharpe_trading` в `per_ticker_stats.csv`); "
-           "избыточный — формула stage5c для одной бумаги (календарь объединения дат, пропуски — нули, ставка диссертации); доли прибыльных: дней (код) и сделок (вход→выход с комиссиями).", ""]
+           "избыточный — формула stage5c для одной бумаги (календарь объединения дат, пропуски — нули, ставка диссертации); доли прибыльных: дней (код) и сделок (вход→выход с комиссиями). "
+           + D.TICKER_NOTE + "«Доходность, %/год» — Σnet/(n/252) по шкале кода (см. раздел 6, «на календарный год»), «просадка» — по накопленной сумме одной бумаги.", ""]
     for s in L.STRATS:
         t = csv["per_ticker_p1"]
         L_ += [f"**{s}**", ""] + md(t[t["strategy"] == s], [("бумага", "ticker", None), ("Шарп торг.", "sharpe_trading", 3), ("Шарп изб.", "sharpe_excess", 3),
-                                                           ("доходн., %", "ann_ret_pct", 2), ("экспоз., %", "exposure", 1), ("сделок", "trades_total", None),
-                                                           ("в год", "trades_per_year", 1), ("просадка, %", "max_dd_pct", 2), ("приб. дней, %", "win_rate_days", 1),
+                                                           ("доходность, %/год", "ann_ret_pct", 2), ("экспоз., %", "exposure", 1), ("входов за период", "trades_total", None),
+                                                           ("входов в год", "trades_per_year", 1), ("просадка, %", "max_dd_pct", 2), ("приб. дней, %", "win_rate_days", 1),
                                                            ("приб. сделок, %", "win_rate_trades", 1)]) + [""]
     L_ += _params_block(csv, ctx)
     L_ += ["## 6. Шарп по годам (портфель; избыточный — формула stage5c, торговый — Σw·net после комиссии)", ""]
@@ -287,7 +292,8 @@ def render(csv, ctx, stamp):
     L_ += ["", "Число бумаг с положительным Шарпом по годам (по бумагам — `sharpe_po_godam_bumagi.csv`; 2026 — 27 сессий, неполный год):", ""]
     L_ += md(csv["sharpe_po_godam_chislo_polozhitelnyh"], [("стратегия", "strategy", None), ("год", "year", None), ("бумаг", "n_tickers", None),
                                                         ("торговый > 0", "positive_trading_net", None), ("избыточный > 0", "positive_excess", None)])
-    L_ += ["", "## 7. Справочные строки: Шарп напечатанного варианта (в ±5 % не входят, не подгоняются)", "",
+    L_ += [""] + D.notes_year_scale(ctx["weekend"], yp, csv["na_kalendarnyj_god"], ctx["n1"])
+    L_ += ["## 7. Справочные строки: Шарп напечатанного варианта (в ±5 % не входят, не подгоняются)", "",
            "Основной справочный блок — в разделе 1. Здесь — избыточный Шарп варианта, напечатанного в диссертации (S3 POSITIVE/EW, S4 ALL/IV); в (б)–(г) набор POSITIVE "
            "определяется правилом stage5c по обучению на новых позициях, список бумаг не переносится.", ""]
     sp = csv["sprav_stroki"]
@@ -304,6 +310,7 @@ def render(csv, ctx, stamp):
            "- Ждёт Л9: " + ("; ".join(x for x in [("параметры (`a_sprav/baza/params.csv`)" if not ctx["params"] else ""),
                                                   ("справочные строки " + ", ".join(sp.loc[sp["status"] != "посчитано", "ref"]) if (sp["status"] != "посчитано").any() else "")] if x)
                                   or "ничего: params.csv и каталоги (б)–(г) найдены на момент сборки; при дополнении Л9 — перезапустить `--write`"), ""]
+    L_ += D.fix_list(ctx["agg1"])
     return "\n".join(L_)
 
 

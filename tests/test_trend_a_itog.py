@@ -11,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "trend"))
 import a_itog as I  # noqa: E402
+import a_itog_dop as D  # noqa: E402
 import a_itog_lib as A  # noqa: E402
 import a_itog_tab as T  # noqa: E402
 import sharpe_pech_lib as L  # noqa: E402
@@ -330,3 +331,142 @@ def test_trade_pools_two_definitions_named_and_differ(real):
     assert round(ts.loc["S3", "wr_pooled"], 1) == 47.4 and round(ts.loc["S4", "wr_pooled"], 1) == 51.1        # пул по ячейкам бумага×год
     assert ag["S3"]["n_trades_sum"] == 285 and ag["S4"]["n_trades_sum"] == 198 and ts.loc["S3", "n_trades"] == 310
     assert round(ag["S3"]["tpy"], 2) == 3.97 and round(ts.loc["S3", "tpy_mean_cells"], 2) == 4.31             # два определения «сделок в год»
+
+
+# ---------- Л11: справочные строки б, в, г против независимого пересчёта из своего каталога a_sprav
+def _indep_ref(path, comm=0.0005):
+    """Независимый пересчёт справочной строки из daily_positions.parquet: чистый Python по каждой бумаге, без a_itog_lib / numpy-кода счёта.
+    Шесть показателей — определения compute_per_ticker_stats (округление по бумаге, среднее по бумагам); портфель ALL/EW — как stage5c: равные веса, лента на объединении дат, у бумаги без строки позиция и доход 0 (Δпозиции считается по этой ленте)."""
+    q = pd.read_parquet(path)
+    q = q[(q["tf"] == "daily") & (q["approach"] == "A") & (q["date"] <= pd.Timestamp("2025-12-31"))]
+    out = {}
+    for strat, s in (("S3_Donchian", "S3"), ("S4_Supertrend", "S4")):
+        per, nets = [], {}
+        for t, g in q[q["strategy"] == strat].groupby("ticker"):
+            g = g.sort_values("date")
+            pos, gr, dts = g["position"].tolist(), g["daily_gross_return"].tolist(), g["date"].tolist()
+            net = [gr[i] - abs(pos[i] - (pos[i - 1] if i else 0.0)) * comm for i in range(len(pos))]
+            if len(net) < 30:
+                continue
+            yrs, cum, peak, dd = len(net) / 252, 0.0, None, 0.0
+            for x in net:
+                cum += x
+                peak = cum if peak is None else max(peak, cum)
+                dd = max(dd, peak - cum)
+            act = [x for x, p in zip(net, pos) if abs(p) > 0]
+            ent = sum(1 for i in range(1, len(pos)) if abs(pos[i]) > 0 and abs(pos[i - 1]) == 0)
+            per.append({"ret": round(sum(net) / yrs * 100, 2), "expo": round(sum(abs(p) for p in pos) / len(pos) * 100, 1), "tpy": round(ent / yrs, 1),
+                        "dd": round(dd * 100, 2), "wr": round(sum(1 for x in act if x > 0) / len(act) * 100, 1)})
+            nets[t] = (dict(zip(dts, pos)), dict(zip(dts, gr)))
+        days = sorted(set().union(*[set(v[0]) for v in nets.values()]))
+        wide = []                                       # stage5c:340-360: ленты на объединении дат, нет строки — позиция и доход 0, Δпозиции с первой даты = 0
+        for pw, gw in nets.values():
+            p = [pw.get(d, 0.0) for d in days]
+            wide.append([gw.get(d, 0.0) - abs(p[i] - (p[i - 1] if i else 0.0)) * comm for i, d in enumerate(days)])
+        pnet = [sum(col) / len(wide) for col in zip(*wide)]
+        m = sum(pnet) / len(pnet)
+        sd = (sum((x - m) ** 2 for x in pnet) / (len(pnet) - 1)) ** 0.5
+        cum, peak, pdd = 0.0, None, 0.0
+        for x in pnet:
+            cum += x
+            peak = cum if peak is None else max(peak, cum)
+            pdd = max(pdd, peak - cum)
+        out[s] = {k: sum(r[k] for r in per) / len(per) for k in ("ret", "expo", "tpy", "wr")}
+        out[s].update(dd=-sum(r["dd"] for r in per) / len(per), sharpe_trading_net=m * 252 ** 0.5 / sd, dd_portfolio_cumsum=-pdd * 100)
+    return out
+
+
+REF_DIRS = {"а": "baza", "б": "do_goda_Y", "в": "kom_005", "г": "do_goda_Y_kom_005"}
+REF_COLS = ["ret", "expo", "tpy", "dd", "wr", "sharpe_trading_net", "dd_portfolio_cumsum"]
+
+
+def _ref_mismatch(sp, ref, indep, tol=1e-7):
+    """Столбцы (стратегия, столбец) строки ref, где значение таблицы расходится с независимым пересчётом."""
+    r = sp[sp["ref"] == ref].set_index("strategy")
+    return [(s, c) for s in L.STRATS for c in REF_COLS if not abs(float(r.loc[s, c]) - indep[s][c]) <= tol]
+
+
+def test_reference_rows_equal_independent_recount_from_own_directory(real):
+    """Каждая справочная строка (а, б, в, г) равна пересчёту по daily_positions.parquet СВОЕГО каталога; б ≠ а (иначе ничто не доказывает, что б считана по своему каталогу)."""
+    sp = real[0]["sprav_stroki"]
+    ind = {k: _indep_ref(A.SPRAV / d / "daily_positions.parquet") for k, d in REF_DIRS.items()}
+    for k in REF_DIRS:
+        assert _ref_mismatch(sp, k, ind[k]) == [], k
+    for k in "бвг":                                   # строки различаются между собой и с базой — по доходности и просадке портфеля
+        for s in L.STRATS:
+            assert abs(ind[k][s]["ret"] - ind["а"][s]["ret"]) > 0.1 and abs(ind[k][s]["dd_portfolio_cumsum"] - ind["а"][s]["dd_portfolio_cumsum"]) > 0.1
+
+
+def test_reference_rows_mutation_do_goda_Y_takes_base_positions_is_caught(real, monkeypatch):
+    """Мутация: для строки б вместо каталога do_goda_Y читаются позиции базы — независимый пересчёт обязан это поймать (с мутацией красный, без неё зелёный)."""
+    _, ctx = real
+    kr = A.rate_series(A.implied_rate()[0])
+    monkeypatch.setattr(A, "SPRAV_DIRS", {"б": "do_goda_Y"})
+    own, base = _indep_ref(A.SPRAV / "do_goda_Y" / "daily_positions.parquet"), _indep_ref(A.SPRAV / "baza" / "daily_positions.parquet")
+    ok = T.reference_rows(A.SPRAV, kr, ctx["agg1"], ctx["res1"])
+    assert _ref_mismatch(ok, "б", own) == []                                           # без мутации — зелёный
+    m = mutant(T.reference_rows, 'pos = A.read_v4_positions(f, A.END1)', 'pos = A.read_v4_positions(sprav / "baza" / "daily_positions.parquet", A.END1)', ns=vars(T))
+    bad = m(A.SPRAV, kr, ctx["agg1"], ctx["res1"])
+    assert _ref_mismatch(bad, "б", own) != []                                          # с мутацией — красный: строка б не равна счёту по своему каталогу
+    assert _ref_mismatch(bad, "б", base) == []                                         # и равна счёту по базе, то есть мутация применилась
+
+
+# ---------- Л11: выходные сессии, шкала «на календарный год», последний бар
+def test_weekend_sessions_known_answer_and_mutation_caught():
+    dts = pd.to_datetime(["2024-04-27", "2025-02-28", "2025-03-01", "2025-03-02", "2025-03-03", "2025-03-03"])      # повтор даты — одна сессия
+    w = D.weekend_sessions(dts).set_index("year")
+    assert w.loc[2024, "weekend"] == 1 and w.loc[2025, "sessions"] == 4 and w.loc[2025, "weekend"] == 2 and w.loc[2025, "first_weekend"] == "2025-03-01"
+    m = mutant(D.weekend_sessions, "dy.dayofweek >= 5", "dy.dayofweek > 5")           # мутация: суббота не считается выходным днём
+    assert m(dts).set_index("year").loc[2025, "weekend"] == 1 != w.loc[2025, "weekend"]
+
+
+def _toy_pos(n=126):
+    pos = np.zeros(n)
+    pos[10:20], pos[50:60] = 1.0, -1.0
+    gross = np.zeros(n)
+    gross[10:20], gross[50:60] = 0.001, 0.002
+    rows = [{"date": d, "strategy": s, "ticker": "SBER", "position": p, "daily_gross_return": g}
+            for s in L.STRATS for d, p, g in zip(pd.bdate_range("2022-01-03", periods=n), pos, gross)]
+    return pd.DataFrame(rows)
+
+
+def test_calendar_year_table_known_answer_and_scale_mutation_caught():
+    """126 строк = 0,5 «года» кода; Σnet = 20·0,001·… = 0,028 (комиссия на 4 переключениях); 2 входа. На календарный год (1 год): 2,8 % и 2 входа; по шкале кода: 5,6 % и 4,0."""
+    t = D.calendar_year_table(_toy_pos(), years=1).set_index("strategy")
+    assert t.loc["S3", "ret_calendar_pct"] == pytest.approx(2.8) and t.loc["S3", "tpy_calendar"] == pytest.approx(2.0)
+    assert t.loc["S3", "ret_code_pct"] == pytest.approx(5.6) and t.loc["S3", "tpy_code"] == pytest.approx(4.0)
+    assert t.loc["S3", "code_years_mean"] == pytest.approx(0.5) and t.loc["S3", "n_rows_min"] == 126
+    m = mutant(D.calendar_year_table, "net.sum() * 100 / years", "net.sum() * 100 / (len(net) / A.BPY)")     # мутация: делим на n/252, как код
+    mut = m(_toy_pos(), years=1).set_index("strategy").loc["S3", "ret_calendar_pct"]
+    assert mut == pytest.approx(5.6) and mut != pytest.approx(2.8)                                           # мутант даёт не календарное значение
+    m2 = mutant(D.calendar_year_table, "tc.append(entries / years)", "tc.append(entries)")                    # мутация: годы не учтены
+    assert m2(_toy_pos(), years=2).set_index("strategy").loc["S3", "tpy_calendar"] == 2.0 != D.calendar_year_table(_toy_pos(), years=2).set_index("strategy").loc["S3", "tpy_calendar"]
+
+
+def test_calendar_year_row_real_equals_code_scale_times_ratio(real):
+    c = real[0]["na_kalendarnyj_god"].set_index("strategy")
+    ratio = c["code_years_mean"] / c["calendar_years"]
+    assert list(c["calendar_years"]) == [4, 4] and 4.2 < c.loc["S3", "code_years_mean"] < 4.22 and c.loc["S3", "n_rows_min"] == 1052
+    assert (c["ret_calendar_pct"] / (c["ret_code_pct"] * ratio) - 1).abs().max() < 1e-3          # деление на 4 вместо n/252, масштаб по числу строк бумаги
+    assert (c["tpy_calendar"] / (c["tpy_code"] * ratio) - 1).abs().max() < 1e-2                  # у кода входы в год округлены до 0,1 по бумаге
+    assert (c["ret_calendar_pct"] > c["ret_code_pct"]).all() and (c["tpy_calendar"] > c["tpy_code"]).all()
+
+
+def test_last_bar_zero_return_and_oos_note():
+    pos = pd.DataFrame({"date": pd.to_datetime(["2026-02-02", "2026-02-03"] * 2), "daily_gross_return": [0.01, 0.0, -0.02, 0.0]})
+    lb = D.last_bar(pos)
+    assert lb["max_abs_gross"] == 0.0 and lb["rows"] == 2
+    assert "содержательных — 26" in " ".join(D.notes_oos(27, lb)) and "03.02.2026" in " ".join(D.notes_oos(27, lb))
+    lb2 = D.last_bar(pos.assign(daily_gross_return=[0.01, 0.002, -0.02, 0.0]))
+    assert "содержательных" not in " ".join(D.notes_oos(27, lb2))                               # ненулевая последняя сессия — вывода о нулевой нет
+
+
+def test_document_has_l11_sections(real):
+    csv, ctx = real
+    doc = I.render(csv, ctx, "2026-12-04 00:00:00 MSK")
+    assert "**(а) 318 сессий в 2025.**" in doc and "65 — суббота/воскресенье" in doc and "во всей выборке 2022–2025 — 68" in doc
+    assert "(:374)" in doc and "(:387)" in doc and "`w_equal` (:421-422)" in doc and "**(б) 2022 одинаков у напечатанного варианта и ALL/EW**" in doc
+    assert "на календарный год (справочно)" in doc and "напечатано — по шкале кода n/252" in doc
+    assert "содержательных — 26" in doc and doc.count("содержательных — 26") == 2           # блок «Вне выборки» и раздел второго периода
+    assert "| доходность, %/год |" in doc and "входов за период" in doc and "**DC<N>**" in doc and "a_sprav/baza/params.csv" in doc
+    assert "## 9. Что править в тексте и рисунках диссертации" in doc and "`fig_4_1_4_2.py:4, 102`" in doc and "`fig_4_3_4_4.py:4, 147`" in doc and "`v4_data_42.py:67–74`" in doc
