@@ -44,9 +44,7 @@ def result_lines(pics: dict) -> list:
             f"h{r['h']}: {r['stupen']}" + ("" if k.startswith("obshchaya") else f" · {r['forma']}") for r in P["rows"])
         L.append(f"- {TITLES[k]}: **B = {q(P['B'])}**, планка «{P['planka']}», в воротах (B ≤ 5 %): {'да' if P['vorota'] else 'нет'}; версия: {who}; "
                  f"числа хуже цели больше чем на 5 %: {P['huzhe']}.")
-    bare = [f"{SHORT[k]} h{r['h']}" for k in ("A", "B") if k in pics for r in pics[k]["rows"] if r["stupen"] == "T13_0"]
-    if bare:
-        L.append(f"- Среди выбранных пар есть T13_0 ({', '.join(bare)}): ступень без деревьев, прогноз = линейная HAR своей бумаги (ŷ = опора).")
+    L.append("- T13_0 (ŷ = линейная HAR своей бумаги, без деревьев) — справочная строка: в полной таблице есть, в выбор картин А и Б не входит.")
     return L
 
 
@@ -98,8 +96,10 @@ def all_pairs(cs: list, T: dict) -> list:
     for c in by_b(cs, T):
         v = O.vklady(c.fact, T)
         b = O.mera(v)
-        rows.append([c.key[0], c.key[1]] + [p(otkl(c.fact[(w, h)], T[(w, h)])) for h in HS for w in ("full", "test2019")] + [q(b), O.planka(b), huzhe_txt(v)])
-    return table(["ступень", "форма"] + [f"h{h} {w}" for h in HS for w in ("full", "2019")] + ["B", "планка", "числа хуже цели больше чем на 5 %"], rows)
+        rows.append([c.key[0], c.key[1]] + [p(otkl(c.fact[(w, h)], T[(w, h)])) for h in HS for w in ("full", "test2019")]
+                    + [q(b), O.planka(b), huzhe_txt(v), O.note(c.key[0])])
+    return table(["ступень", "форма"] + [f"h{h} {w}" for h in HS for w in ("full", "2019")]
+                 + ["B", "планка", "числа хуже цели больше чем на 5 %", "примечание"], rows)
 
 
 def reference(G: dict, T: dict, t0: dict | None) -> list:

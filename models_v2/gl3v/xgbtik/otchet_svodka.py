@@ -4,13 +4,11 @@
                                                                   # каждая пара — строка «повторный просмотр» в PROSMOTRY.csv
   python3 -m models_v2.gl3v.xgbtik.otchet_run --svodka --check   # сверка с файлами без записи
 
-Ступени st2–st8 регистрируются по именам (`register_all`); имя ступени из POPYTKI.csv, которого нет в реестре, — отказ до чтения прогнозов.
+Ступени st2–st8 и восемь форм регистрируются по именам (`register_all`; команда-обёртка — `st9_otchet --svodka`); имя ступени из POPYTKI.csv, которого нет в реестре, — отказ до чтения прогнозов.
 Общая модель — числа из csv листа spec (`otchet_obshchaya`); Т0 — только dev (full не открыт). Метка времени в файлы не пишется (сверка `--check`).
 """
 from __future__ import annotations
 
-import importlib
-import importlib.util
 import sys
 
 from . import consts, otchet_metrika as M, otchet_obshchaya as G0, otchet_popytki as P, otchet_svodka_csv as C, otchet_svodka_md as MD, otchet_tablicy as T
@@ -24,14 +22,12 @@ class Refusal(Exception):
 
 
 def register_all() -> None:
-    """Имена ступеней st2–st7 (st7_stages регистрирует все прежние) и, если файл уже есть, st8 — в реестры ТЕКУЩЕГО процесса."""
-    from . import st7_stages
+    """Имена ступеней st2–st7 (st7_stages регистрирует все прежние), st8 и восемь форм (st9_forms, ПОСЛЕДНИМ: прежние register сбрасывают список форм)
+    — в реестры ТЕКУЩЕГО процесса. Пары в POPYTKI.csv берутся как есть: форма из пяти старых читается и при восьми включённых."""
+    from . import st7_stages, st8_stages, st9_forms
     st7_stages.register()
-    name = f"{__package__}.st8_stages"
-    if importlib.util.find_spec(name) is not None:
-        reg = getattr(importlib.import_module(name), "register", None)
-        if reg is not None:
-            reg()
+    st8_stages.register()
+    st9_forms.enable()
 
 
 def state(ctx: P.Ctx, log) -> tuple:

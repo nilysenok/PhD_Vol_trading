@@ -281,3 +281,25 @@ EVIDENCE: pending (идёт; pid `logs/st8.pid`; на 21:25 — T14u75, T6_14u75
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st8_ocenka --stupen T6_14u75,T6_14u50,T6_13_a`
 EXPECT: файл `OCENKA_dev_5form_T6_14u75+T6_14u50+T6_13_a.csv`, 1080 строк, пять форм; T6_13_a exp = 0,3066 / 0,4642 / 0,7072 (как прежде)
 EVIDENCE: 1080 строк; T6_13_a exp 0,3066 / 0,4642 / 0,7072; T6_14u75 exp 0,3043 / 0,4650 / 0,7108; T6_14u50 exp 0,3041 / 0,4656 / 0,7111 (21:25). ЗАКРЫТ
+
+## Лист Т-формы-3 (формы Т2с, `--formy`, T13_0 — справка)
+
+### G50. Формы Т2с: тождество c = 0,25 и 0,50 с Т2п и Т2а на реальной ступени
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st9_forms.py -q`
+EXPECT: все passed; в том числе `test_identity_on_real_stage_dev_window` (T12_13_a, T6_13_a, h1, окно dev, `np.array_equal`) и три мутанта (c перепутаны; s²-вал; c к s)
+EVIDENCE: `11 passed` (04.12 21:30). ЗАКРЫТ
+
+### G51. `--formy` открывает только названные пары; сводка с восемью формами; T13_0 — справка
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st9_otchet.py -q`
+EXPECT: все passed; мутанты пойманы: `--formy` открыл лишнюю форму / не ограничил список; T13_0 в выборе А и Б (три варианта отсечки)
+EVIDENCE: `5 passed` (04.12 21:40; вместе с G50 — `16 passed in 61 s`). ЗАКРЫТ
+
+### G52. Все `tests/test_gl3v_xgbtik_*.py` зелёные; файлы ключей кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q`; `git status --short models_v2 tests`
+EXPECT: все passed; M — только `otchet_{odnost,svodka,svodka_csv,svodka_md}.py`, остальное `??`
+EVIDENCE: `343 passed in 232 s` (04.12 21:48); M — только эти четыре файла. ЗАКРЫТ
+
+### G53. Открытие форм Т2с (7 ступеней × 3 формы, круг 2) и сводка
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st9_otchet --otkryt --stupeni T12_13_a,T12_a,T6_13_a,T6_14u75,T6_14u50,T10_a,T6_5a --formy T2c30,T2c35,T2c40 --krug 2 --da "<строка решения дирижёра>"`; `st9_otchet --svodka`; `st9_otchet --svodka --check`; `wc -l docs/plany/xgb/tik/POPYTKI.csv`
+EXPECT: попыток добавлено 21 (было 105); сводка записана; сверка совпала; 127 строк с шапкой
+EVIDENCE: `127` строк (126 попыток), «сверка: 8 файлов совпали» (04.12 21:53); T12_13_a: T2c30 B = 4,21 %, T2c35 B = 3,85 %, T2c40 B = 4,25 %; картина А — T12_13_a · T2c35, B = 3,85 %; T13_0 в выбор не вошла. ЗАКРЫТ

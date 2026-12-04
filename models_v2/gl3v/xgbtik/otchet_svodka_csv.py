@@ -91,13 +91,13 @@ def by_b(cs: list, T: dict) -> list:
 
 def vse_pary(R: dict, T: dict, cs: list) -> str:
     """VSE_PARY.csv: все открытые пары по возрастанию B (при равенстве — порядок ступеней)."""
-    head = ["stupen", "forma"] + [f"h{h}_otkl_{w}_pct" for h in HS for w in ("full", "2019")] + ["B_pct", "planka", "chisla_huzhe_5pct"]
+    head = ["stupen", "forma"] + [f"h{h}_otkl_{w}_pct" for h in HS for w in ("full", "2019")] + ["B_pct", "planka", "chisla_huzhe_5pct", "primechanie"]
     rows = []
     for c in by_b(cs, T):
         v = O.vklady(c.fact, T)
         b = O.mera(v)
         rows.append([c.key[0], c.key[1]] + [pct(otkl(c.fact[(w, h)], T[(w, h)])) for h in HS for w in ("full", "test2019")]
-                    + [pc(b), O.planka(b), huzhe_txt(v)])
+                    + [pc(b), O.planka(b), huzhe_txt(v), O.note(c.key[0])])
     return to_csv(head, rows)
 
 
