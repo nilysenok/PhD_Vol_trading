@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 
 from models_v2.gl3v.common import m17
-from models_v2.gl3v.lgbm_itog import calc, load, refs, tables
+from models_v2.gl3v.lgbm_itog import calc, load, refs, session, tables
 
 HEX = "ab" * 32
 
@@ -23,30 +23,30 @@ def _series(tmp_path, dates):
 
 def test_session_wrong_sha_refuses_before_reading_data(tmp_path, monkeypatch):
     p, sha = _series(tmp_path, ["2025-12-30"])
-    monkeypatch.setattr(load.pd, "read_parquet", lambda *a, **k: pytest.fail("данные прочитаны до проверки sha"))
+    monkeypatch.setattr(session.pd, "read_parquet", lambda *a, **k: pytest.fail("данные прочитаны до проверки sha"))
     with pytest.raises(ValueError, match="sha256 файла"):
-        load.load_session(p.name, "0" * 64, tmp_path)
+        session.load_session(p.name, "0" * 64, tmp_path)
     monkeypatch.undo()
-    (fr,), files = load.load_session(p.name, sha, tmp_path)
+    (fr,), files = session.load_session(p.name, sha, tmp_path)
     assert len(fr) == 1 and files == [(p.name, sha, sha)]
 
 
 def test_session_filter_never_loads_rows_from_2026_03_02_and_mutant_caught(tmp_path, monkeypatch):
     p, sha = _series(tmp_path, ["2025-12-30", "2026-03-01", "2026-03-02", "2026-04-10"])
     assert (pd.read_parquet(p)["date"] >= load.FORBIDDEN_FROM).any(), "в тестовом файле отложенные строки есть"
-    (fr,), _ = load.load_session(p.name, sha, tmp_path)
+    (fr,), _ = session.load_session(p.name, sha, tmp_path)
     assert fr["date"].max() < load.FORBIDDEN_FROM and len(fr) == 1            # 2026-03-01 отсечён clip (> 2025-12-31), ≥ 03-02 не загружены
     real = pd.read_parquet
-    monkeypatch.setattr(load.pd, "read_parquet", lambda *a, **k: real(*a, **{x: y for x, y in k.items() if x != "filters"}))  # мутант: чтение без фильтра
+    monkeypatch.setattr(session.pd, "read_parquet", lambda *a, **k: real(*a, **{x: y for x, y in k.items() if x != "filters"}))  # мутант: чтение без фильтра
     with pytest.raises(ValueError, match="≥ 2026-03-02"):
-        load.load_session(p.name, sha, tmp_path)
+        session.load_session(p.name, sha, tmp_path)
 
 
 def test_expected_sha_requires_prefix_and_64_hex():
-    assert load.expected_sha("sha256:" + HEX) == HEX
+    assert session.expected_sha("sha256:" + HEX) == HEX
     for bad in ("", HEX, "sha256:" + HEX[:-1], "T3c5.F2f"):
         with pytest.raises(ValueError):
-            load.expected_sha(bad)
+            session.expected_sha(bad)
 
 
 def _rs(L, sha_file, sha_vorota, m17_ref, base_ref):
@@ -83,7 +83,7 @@ def test_versii_session_rows_have_sha_and_real_file_matches():
     rows = [v for v in tables.read_versions() if v["src"] == "session"]
     assert [v["id"] for v in rows] == ["H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1"]
     for v in rows:
-        sha = load.expected_sha(v["series_id"])
+        sha = session.expected_sha(v["series_id"])
         p = load.REPO / v["path"]
         if p.exists():
             assert load.sha256(p) == sha

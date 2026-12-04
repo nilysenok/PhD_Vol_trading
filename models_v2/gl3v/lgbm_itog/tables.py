@@ -9,7 +9,7 @@ import pandas as pd
 
 from ..common.m17_table import WINDOWS
 from ..t2019 import calc as t19calc
-from . import calc, load, refs, render
+from . import calc, load, refs, render, session
 
 OUT = load.REPO / "docs/plany/lgbm/itog"
 VERSII = OUT / "VERSII.csv"
@@ -48,7 +48,7 @@ def one(ver: dict, root: Path) -> dict:
         entry = load.fix_entry(h, ver["series_id"], ver["kl"])
         frames, files = load.load_fix(entry, root)
     elif ver["src"] == "session":
-        frames, files = load.load_session(ver["path"], load.expected_sha(ver["series_id"]))
+        frames, files = session.load_session(ver["path"], session.expected_sha(ver["series_id"]))
     else:
         frames, files = load.load_printed(ver["path"], root)
     L = load.build_L(frames)

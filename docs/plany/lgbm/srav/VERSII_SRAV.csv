@@ -1,0 +1,5 @@
+id,h,kl,src,series_id,path
+H1-5.VOL,1,KL0,session,sha256:aa546a9997229c9443ba59eb362c589999dbde2905cb7cdd03dd7be355e8795c,data/regen/gl3v_lgbm/h1f/H1-5.VOL.full.s0.parquet
+UPR8.LG5.GF175,5,KL1,fix,UPR8.LG5.GF175,
+H22-11.ENS,22,KL0,session,sha256:87ab4c087aeeeae44e6569f44e69a9f65044e1fcfa41d1952d8f946cb88afdca,data/regen/gl3v_lgbm/h22g/H22-11.ENS.full.h22.parquet
+H22-18.ENSK1,22,KL0,session,sha256:e6f543e4e719651075edfb06843daf9bfb08d9ca1450f961fd547a6af4d7dab2,data/regen/gl3v_lgbm/h22k/H22-18.ENSK1.full.h22.parquet
