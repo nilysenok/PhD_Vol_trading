@@ -13,6 +13,7 @@ from models_v2.gl3v.lgbm_itog import __main__ as cli
 from models_v2.gl3v.lgbm_itog import calc, load, refs, render, tables
 
 YEARS = (2019, 2020, 2022)
+SESSION_IDS = ("H1-5.VOL", "H22-2.S3")
 
 
 def _frame():
@@ -183,7 +184,7 @@ def test_written_summary_matches_fix_manifest_numbers():
     if not p.exists():
         pytest.skip("таблица ещё не собрана")
     for r in csv.DictReader(open(p, encoding="utf-8")):
-        if r["id"].startswith("S0."):
+        if r["id"].startswith("S0.") or r["id"] in SESSION_IDS:  # печатные ряды и версии сессии — не в манифестах FIX (сверка сессии — test_gl3v_lgbm_itog_session.py)
             continue
         n = load.fix_entry(int(r["h"]), r["id"], r["kl"])["numbers"]
         assert abs(float(r["m17_full"]) - n["m17_full"]) <= tables.tol_of(n["m17_full"]), r["id"]

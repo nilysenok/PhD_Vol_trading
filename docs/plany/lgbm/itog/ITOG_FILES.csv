@@ -23,3 +23,5 @@ UPR10.LG22.T400,data/regen/gl3v/UPR10/UPR10.LG22.T400.full.s44.parquet,2ac1e8d0d
 S0.print.h22,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h22_annual.parquet,031bccab076a33bdfc474d439ee85cff18fa5b6955f861f6a84ddfa39100a7d5,,
 S0.print.h5,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h5_annual.parquet,400200332712edf05b661e685c966e09de39311eb958ee47605199bcaf34cf04,,
 S0.print.h1,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h1_annual.parquet,4197e962196fb8262eac9296450616dd6cd6c836687ad7872f0bbffa4aabca37,,
+H1-5.VOL,data/regen/gl3v_lgbm/h1f/H1-5.VOL.full.s0.parquet,aa546a9997229c9443ba59eb362c589999dbde2905cb7cdd03dd7be355e8795c,aa546a9997229c9443ba59eb362c589999dbde2905cb7cdd03dd7be355e8795c,ok
+H22-2.S3,data/regen/gl3v_lgbm/h22f/F3_S3.h22.full.parquet,b2a3b115b77c1af97a8a9ff41f7db74111667cfecc2dbedf2eaee61fcdf0e16b,b2a3b115b77c1af97a8a9ff41f7db74111667cfecc2dbedf2eaee61fcdf0e16b,ok

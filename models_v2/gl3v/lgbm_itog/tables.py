@@ -47,6 +47,8 @@ def one(ver: dict, root: Path) -> dict:
     if ver["src"] == "fix":
         entry = load.fix_entry(h, ver["series_id"], ver["kl"])
         frames, files = load.load_fix(entry, root)
+    elif ver["src"] == "session":
+        frames, files = load.load_session(ver["path"], load.expected_sha(ver["series_id"]))
     else:
         frames, files = load.load_printed(ver["path"], root)
     L = load.build_L(frames)
@@ -76,7 +78,7 @@ def rows_2019(rs: list) -> str:
     """2019: (А) строки 2019 года ряда full — определение выпуска T2019; (Б) печатный ряд теста 2019 (обучение ≤ 2018); (В) цель."""
     tg, rows = refs.targets2019(), []
     for r in rs:
-        if r["ver"]["src"] != "fix":
+        if r["ver"]["src"] == "printed":
             continue
         p = calc.year_pair(r["L"], 2019)
         rows.append([r["ver"]["id"], r["h"], "A: строки 2019 ряда full (определение T2019)", f9(p["view_a"]), f9(p["view_b"]), p["n_rows"], p["n_tickers"], f9(tg[r["h"]][1])])
@@ -92,12 +94,31 @@ def ok_row(vid, h, what, got, ref, src, tol) -> list:
     return [vid, h, what, f9(got), f9(ref), src, f"{tol:.1e}", f9(d), "ok" if d is not None and d <= tol else "FAIL"]
 
 
+BASE_OF = {1: "T3c5.F2f", 22: "T3c3.F3"}  # база версии сессии: ряд, с которым ворота сверяли свою «базу»
+TOL_VOROTA = 1e-9
+
+
+def sverka_session(r: dict, rs: list) -> list:
+    """Версия сессии против `VOROTA_REZULTAT.csv` своего кандидата: М17 full и dev (1e-9), строки, даты, sha ряда; база — наша версия того же ряда."""
+    v, s, h = r["ver"], r["sum"], r["h"]
+    ref, src = refs.vorota(v["id"]), f"vorota/{v['id']}/VOROTA_REZULTAT.csv"
+    out = [ok_row(v["id"], h, "М17 full", s["m17"], ref["m17_full"], src, TOL_VOROTA), ok_row(v["id"], h, "М17 dev", r["dev_m17"], ref["m17_dev"], src, TOL_VOROTA),
+           ok_row(v["id"], h, "строк full", float(len(r["L"])), float(ref["rows"]), src, 0.0), ok_row(v["id"], h, "дат full", float(r["L"]["date"].nunique()), float(ref["dates"]), src, 0.0)]
+    same = r["files"][0][1] == ref["series_sha256"]
+    out.append([v["id"], h, "sha256 ряда = ворота", "", "", src, "", "", "ok" if same else "FAIL"])
+    base = next(x for x in rs if x["ver"]["id"] == BASE_OF[h])
+    out.append(ok_row(v["id"], h, f"база {BASE_OF[h]} М17 full", base["sum"]["m17"], ref["base_m17_full"], src, 5e-7))
+    return out
+
+
 def sverka_rows(rs: list) -> list:
-    """Сверка с FIX, TSELI_12, C3_FULL, T2019.csv, печатью диссертации; строка = одно сравнение."""
+    """Сверка с FIX, TSELI_12, C3_FULL, T2019.csv, печатью диссертации, воротами сессии; строка = одно сравнение."""
     out = []
     for r in rs:
         v, s, h = r["ver"], r["sum"], r["h"]
-        if r["entry"] is not None:
+        if v["src"] == "session":
+            out += sverka_session(r, rs)
+        elif r["entry"] is not None:
             n = r["entry"]["numbers"]
             for what, got, key in (("М17 full", s["m17"], "m17_full"), ("М17 dev", r["dev_m17"], "m17_dev"), ("D1 full (по годам, вид б)", s["years_b"], "d1_full"),
                                    ("D1 dev", r["dev_d1"], "d1_dev")):

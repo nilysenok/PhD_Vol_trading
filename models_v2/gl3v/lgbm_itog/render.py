@@ -32,7 +32,7 @@ def main_table(rs: list) -> str:
     rows = []
     for r in rs:
         s, h = r["sum"], r["h"]
-        tg = refs.tseli_target(h) if r["ver"]["src"] == "fix" else None
+        tg = refs.tseli_target(h) if r["ver"]["src"] != "printed" else None
         gap = "" if tg is None else f"{(1 - s['m17'] / tg) * 100:+.1f}".replace(".", ",")
         rows.append([r["ver"]["id"], h, r["ver"]["kl"], p(s["m17"]), p(s["years_a"]), p(s["years_b"]), p(s["rows"]), p(r["dev_m17"]), "" if tg is None else p(tg), gap])
     return table(["версия", "h", "КЛ", "М17 full", "по годам (а)", "по годам (б)", "по строкам", "М17 dev", "цель М17", "запас к цели, %"], rows)
@@ -64,6 +64,21 @@ def claim(rs: list) -> str:
     return "\n".join(lines)
 
 
+def session_table(rs: list) -> str:
+    """Версии сессии рядом со своей базой: М17 full, по годам (а), 2019 (вид б, определение А), М17 dev; Δ — улучшение к базе в процентах (плюс — лучше базы)."""
+    from .tables import BASE_OF
+    by = {r["ver"]["id"]: r for r in rs}
+    rows = []
+    for r in rs:
+        if r["ver"]["src"] != "session":
+            continue
+        for x, tag in ((r, "версия"), (by[BASE_OF[r["h"]]], "база")):
+            s, y19 = x["sum"], calc.year_pair(x["L"], 2019)
+            d = lambda k: "" if tag == "база" else f"{(1 - s[k] / by[BASE_OF[r['h']]]['sum'][k]) * 100:+.1f}".replace(".", ",")
+            rows.append([x["ver"]["id"], tag, r["h"], p(s["m17"]), d("m17"), p(s["years_a"]), p(y19["view_b"]), p(x["dev_m17"])])
+    return table(["версия", "роль", "h", "М17 full", "к базе, %", "по годам (а)", "2019 (определение А)", "М17 dev"], rows)
+
+
 def slozh(t: dict) -> str:
     rd = list(csv.reader(io.StringIO(t["ITOG_SLOZHNOST.csv"])))
     return table(["версия", "h", "П", "вх.", "Д", "Л", "О dev / full", "переоц.", "сверка вх."], [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]] for r in rd[1:]])
@@ -82,4 +97,5 @@ def md(rs: list, sv: list, t: dict) -> str:
                         "## 5. Сложность (определение раздела 10 плана Ж-341)\n\n«не записано» — источника нет.", slozh(t),
                         "## 6. Строки и даты рядов", counts_table(rs),
                         "## 7. 0,870 и 0,928 на h22 (расчёт)", claim(rs),
-                        f"## 8. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"])
+                        "## 8. Версии сессии LightGBM и их базы\n\n«Ворота пройдены» / «не пройдены» — результат ворот цели (одно открытие); версии между собой по full не сравниваются.", session_table(rs),
+                        f"## 9. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"])

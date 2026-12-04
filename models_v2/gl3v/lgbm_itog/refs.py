@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -89,6 +90,31 @@ def features_v2(h: int, version: str) -> int | None:
         if r["h"] == str(h) and r["model"] == "LightGBM" and r["version"] == version:
             return int(float(r["features"])) if r["features"] else None
     return None
+
+
+VOROTA = REPO / "docs/plany/lgbm/vorota"
+VOL_JSON = REPO / "data/regen/gl3v_lgbm/h1f/H1-5.VOL.full.json"
+
+
+def vorota(cand: str) -> dict:
+    """Результат ворот кандидата (`vorota/<cand>/VOROTA_REZULTAT.csv`): m17_full, m17_dev, base_m17_full, rows, dates, series_sha256 (имена столбцов двух листов сведены)."""
+    r = next(csv.DictReader(open(VOROTA / cand / "VOROTA_REZULTAT.csv", encoding="utf-8", newline="")))
+    if r["candidate"] != cand:
+        raise ValueError(f"VOROTA_REZULTAT.csv: кандидат {r['candidate']} ≠ {cand}")
+    return {"m17_full": float(r["m17_full"]), "m17_dev": float(r["m17_dev"]), "base_m17_full": float(r["base_m17_full"]),
+            "rows": int(r.get("n_rows") or r["rows"]), "dates": int(r.get("n_dates") or r["dates"]), "series_sha256": r["series_sha256"]}
+
+
+def vol_trees() -> dict:
+    """Деревья и листья H1-5.VOL из журнала обучения `H1-5.VOL.full.json` (3 зерна × 9 шагов × [цепочка, TR первая (ES), TR итоговая]).
+    Листья записаны только у TR итоговой; у цепочки и первой TR — нет (None)."""
+    st =json.loads(VOL_JSON.read_text(encoding="utf-8"))["steps"]
+    chain = [r["n_trees"] for s in st.values() for r in s["chain"]]
+    es = [r["n_trees_es"] for s in st.values() for r in s["tr"]]
+    fin = [r["n_trees"] for s in st.values() for r in s["tr"]]
+    leaves = [r["leaves"] for s in st.values() for r in s["tr"]]
+    return {"models": len(chain + es + fin), "trees_mean": sum(chain + es + fin) / len(chain + es + fin), "chain": len(chain), "tr_es": len(es), "tr_final": len(fin),
+            "leaves_tr_final_mean": sum(leaves) / len(leaves), "leaves_n": len(leaves)}
 
 
 def slozhnost() -> dict:

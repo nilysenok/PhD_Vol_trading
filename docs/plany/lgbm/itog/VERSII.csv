@@ -7,3 +7,5 @@ UPR10.LG22.T400,22,простая,KL0,fix,UPR10.LG22.T400,
 S0.print.h22,22,справочно: печатный ряд диссертации S0 (dart; 1 зерно),KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h22_annual.parquet
 S0.print.h5,5,справочно: печатный ряд диссертации S0,KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h5_annual.parquet
 S0.print.h1,1,справочно: печатный ряд диссертации S0,KL0,printed,lgb_pr,moex_volatility/results/final/data/predictions_walkforward/lightgbm_h1_annual.parquet
+H1-5.VOL,1,"сессия LightGBM: ворота пройдены 04.12, М17 full 0,364666",KL0,session,sha256:aa546a9997229c9443ba59eb362c589999dbde2905cb7cdd03dd7be355e8795c,data/regen/gl3v_lgbm/h1f/H1-5.VOL.full.s0.parquet
+H22-2.S3,22,"сессия LightGBM: лучшая по dev, ворота не пройдены, М17 full 0,894874",KL0,session,sha256:b2a3b115b77c1af97a8a9ff41f7db74111667cfecc2dbedf2eaee61fcdf0e16b,data/regen/gl3v_lgbm/h22f/F3_S3.h22.full.parquet
