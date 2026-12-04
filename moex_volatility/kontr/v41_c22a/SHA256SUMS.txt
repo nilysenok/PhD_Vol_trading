@@ -1,0 +1,5 @@
+# git-объект коммита c22a4b367 (moex_volatility/scripts/<имя>.py), побайтно:
+# strategies_walkforward_v4_1.py  8ee4d4d5c6eeebf5b56edb7ce51c7c48435565a1
+# Нужен для подхода C у S1, S2 (дневной ТФ): в V4.1 `approach_c_v41` с ослабленными ограничениями и откатом к A.
+# Зависимости (strategies_walkforward*.py, s5_rerun.py, s5s6_rerun.py) — в соседнем каталоге v4_c22a/.
+05b81295e4002ee42c13cb667217d0f06bb5667480fda1f687069d8cab9c6dd1  strategies_walkforward_v4_1.py
