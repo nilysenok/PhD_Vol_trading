@@ -1,0 +1,45 @@
+file,source
+data/calendar/cbr.csv,копия lgbm
+data/calendar/cpi_us.csv,копия lgbm
+data/calendar/fomc.csv,копия lgbm
+data/calendar/imoex_rebal.csv,копия lgbm
+data/calendar/imoex_rebal_official.csv,копия lgbm
+data/calendar/torgovye_dni_moex.csv,копия lgbm
+data/corporate_actions.csv,копия lgbm
+data/events.csv,копия lgbm
+data/iss_check/bars_10m/AFLT.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/ALRS.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/HYDR.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/IRAO.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/LKOH.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/LSRG.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/MGNT.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/MOEX.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/MTLR.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/MTSS.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/NVTK.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/OGKB.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/PHOR.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/RTKM.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/SBER.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/TATN.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/iss_check/bars_10m/VTBR.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/KAL/KAL.HARJ.KL1.dev.h22.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/M7/M7-GRU-dev_h22.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c10H22.Y1.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c11.M22.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s42.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s43.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T3/T3c3.NOES.h22.s44.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v/T4/T4K1H22.X.LGBM.dev_h22.parquet,PhD_Vol_trading_gl3v (только чтение)
+data/regen/gl3v_lgbm/h22a/F3_S3.h22.dev.parquet,копия lgbm
+data/regen/gl3v_lgbm/h22c/MON_ALL.h22.dev.parquet,копия lgbm
+data/regen/gl3v_lgbm/h22c/S4.h22.dev.parquet,копия lgbm
+docs/issledovaniya/div_sverka_svod.csv,копия lgbm
+docs/otchety/gl3v/T4/K1/INV_SOURCES.csv,копия lgbm
+moex_volatility/data/features/features_all.parquet,копия lgbm
