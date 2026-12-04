@@ -1,0 +1,9 @@
+strategy,approach,n,share_same,max_dpos,max_dret,only_new,only_old
+S3_Donchian,A,18480,1.0,0.0,0.0,0,0
+S3_Donchian,B,18480,1.0,0.0,0.0,0,0
+S3_Donchian,C,18248,1.0,0.0,0.0,232,0
+S3_Donchian,D,18480,1.0,0.0,0.0,0,0
+S4_Supertrend,A,18480,1.0,0.0,0.0,0,0
+S4_Supertrend,B,18480,1.0,0.0,0.0,0,0
+S4_Supertrend,C,17484,1.0,0.0,0.0,996,0
+S4_Supertrend,D,18480,1.0,0.0,0.0,0,0

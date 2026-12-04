@@ -1,0 +1,9 @@
+strategy,approach,log_rows,log_unique,trades_from_positions
+S3_Donchian,A,11240,776,300
+S3_Donchian,B,17587,1043,365
+S3_Donchian,C,798,798,797
+S3_Donchian,D,365,365,334
+S4_Supertrend,A,7747,586,208
+S4_Supertrend,B,7737,493,163
+S4_Supertrend,C,626,626,623
+S4_Supertrend,D,241,241,212

@@ -1,0 +1,16 @@
+{
+ "bootstrap_significance.csv": "44c5f9175e4fda9bc09ac2f886c4665c236971ada613899c0434f0ea0ba68c7e",
+ "daily_positions.parquet": "beb42a8ab249c78d70d23d3d1030808e146aa2715c8dbd833c28c981a159ccfa",
+ "daily_positions_2026.parquet": "2460fee05e99499e6d7d82599b763e7ecdb6a67c2c7a591580ad71102fbf585d",
+ "daily_positions_pre2026.parquet": "dd5ba5e22e36cf135664b72fc8a450d15c0f00eb211f8618174a7b9fddceeb2a",
+ "final_grid.json": "f442706ac063158bc084cd130337292e51a9d6abe4f1077b6f653d0292d90481",
+ "grid_scan_best_configs.md": "e9a4c284016116088c02160f7c543b898ae8adbbe0be4fb03dfc41391bd19708",
+ "grid_scan_daily_TRAIN.parquet": "307f6acfad49f9cfbc94c58177642b779da8a8614eb18db520f07060b8bddfdf",
+ "grid_scan_daily_phase1.parquet": "ebcff00cac8aaf8db7cab456450e03edbe8cbaf60982055ce4a6c5b3c9c004de",
+ "grid_scan_daily_phase2.parquet": "655f9868261cb7d8adcbf0c9d6132349d0fb2e006ac0b53ef2cb037002a6c1c7",
+ "grid_scan_daily_phase3.parquet": "715b3c0be7aa971fa0a1bb67e19654ac3fd9eb2d6a0917aa631ded3e64346653",
+ "grid_scan_daily_phase4_extensions.parquet": "0809e384b756d32205865d3cc405c9ee32e4af0920e7e219866a17943274c25c",
+ "narrowed_grid.json": "a1a2c9c71147e62b56e785788b58de55deb4f1358b18ab35a54cb1317ee6074d",
+ "narrowed_grid_v2.json": "c6f237e60da8211cb2b63fc7ed7dc1ef103bf814e165f8ab03b1b0fd0b3939d1",
+ "trade_log.parquet": "af6b972c4b54ae1dc16020fa2fcbd745244120bf3c6c3ba0c1e988325347c7f3"
+}
