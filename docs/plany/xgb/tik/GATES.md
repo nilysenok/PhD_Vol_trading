@@ -110,3 +110,36 @@ EVIDENCE: 116 passed in 55 s (04.12). ЗАКРЫТ
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st2_otchet --suhoj --stupeni T7,T6a,T7_6`; `tail data/regen/gl3v/XGBTIK/logs/st2.log`
 EXPECT: «ошибок нет»; в логе нет «ОШИБКА»
 EVIDENCE: «сухая проверка: ошибок нет» для T7, T6a, T7_6 (04.12 16:06); T5a, T6_5a — pending, идёт (PROGRESS_st2.txt)
+
+## Лист Т-ступени-3 (04.12.2026 16:1x): закрыто 4 из 6; G22–G23 — идут
+
+### G17s3. Окно W = 2, 3, 4 и общий выбор Т6_4х_W; Т2п; единые команды
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st3_okno.py tests/test_gl3v_xgbtik_st3_t2p.py -q`
+EXPECT: окна — известный ответ перебором (n обучения/валидации/итога), 4 мутанта окна + «валидационный год в настройке» + «чужой W у Т6» + «Т6 без окна» + «будущее» + Т2п (s²/2; s²-вал) пойманы
+EVIDENCE: `17 passed` (окна) и `9 passed` (Т2п). ЗАКРЫТ
+
+### G18s3. Все `tests/test_gl3v_xgbtik_*.py` зелёные, ключ кэша прежних ступеней не тронут
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
+EXPECT: все passed; изменены только ocenka.py, otchet_metrika.py, otchet_run.py + новые st3_*; cell/windows/consts/grid/store/run, st2_* — не в списке
+EVIDENCE: `142 passed in 91 s`; в статусе только `M ocenka.py otchet_metrika.py otchet_run.py` и `?? st3_*`, тесты st3. ЗАКРЫТ
+
+### G19s3. Прежние формы не меняются; Т2п — новая попытка
+CHECK: тесты `test_report_metrics_only_opened_forms_and_old_values_equal`, `test_dev_four_forms_known_answer_and_old_forms_unchanged`, `test_t2p_is_new_attempt_old_forms_are_repeats`
+EXPECT: значения exp/T2a/T2b при четырёх формах = при трёх (побитно, ==); (ступень, T2p) — новая попытка, exp/T2a/T2b открытых ступеней — повторные просмотры
+EVIDENCE: passed (в составе 9). Сверка `--check --krug 1` на реальных данных НЕ запускалась (читает full открытых ступеней; не поручено). ЗАКРЫТ по синтетике
+**Отступление:** четвёртая форма включается в процессе единых команд (`st3_forms.enable()`), в `ocenka.FORMS` по умолчанию остаются три — иначе падают прежние тесты (`SHIFT` в `otchet_helpers`), которые лист менять не вправе.
+
+### G20s3. Первые ячейки T4a_2 посчитаны, окно видно в мета
+CHECK: `ls data/regen/gl3v/XGBTIK/cells/T4a_2 | wc -l`; json ячейки `AFLT_h1_2017`: `window`, `n_train_final`
+EXPECT: ячейки есть; window = 2; n_train_final < n_train_final у T3a (расширяющееся окно)
+EVIDENCE: 56 файлов к 16:20; `window 2, n_train_final 501` против 645 у T3a. ЗАКРЫТ
+
+### G22. T4a_2 → T4a_3 → T4a_4 → T6_4a_2/3/4 (2×1)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st3.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st3.log`
+EXPECT: по 459 из 459; ошибок 0
+EVIDENCE: pending (идёт; pid `logs/st3.pid`)
+
+### G23. Очередь: T6b,T6v → T4b_* → T6_4b_* → T4_* → T6_4_* после st2.pid и krug1.pid
+CHECK: `cat data/regen/gl3v/XGBTIK/logs/st3_queue.log`; `PROGRESS_st3_ochered.txt`
+EXPECT: «КОНЕЦ очереди»; по 459 из 459
+EVIDENCE: pending (ждёт; pid `logs/st3_queue.pid`)

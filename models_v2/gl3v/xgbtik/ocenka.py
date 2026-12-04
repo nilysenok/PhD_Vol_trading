@@ -1,6 +1,6 @@
 """Оценка ячеек: `python3 -m models_v2.gl3v.xgbtik.ocenka --okno dev` (full — только по команде владельца).
 
-Формы прогноза: exp(ŷ); Т2а = exp(ŷ + s²-обуч/2); Т2б = exp(ŷ + s²-вал/2). М17, D1, по бумагам, по годам — функциями проекта
+Формы прогноза: exp(ŷ); Т2а = exp(ŷ + s²-обуч/2); Т2б = exp(ŷ + s²-вал/2); Т2п = exp(ŷ + s²-обуч/4). М17, D1, по бумагам, по годам — функциями проекта
 (`common/m17.py`, `common/evalq.py`). Окно dev: даты прогноза 2017–2021 и цель t⁺ ≤ 31.12.2021; файлы якорей ≥ 2022 не открываются,
 строки с t⁺ > 2021 не читаются (фильтр parquet). Годовая строка 2019 в окне dev не выдаётся (2019 — тестовый год, по команде).
 """
@@ -20,7 +20,7 @@ from .consts import CELLS, DOC, EPS, HORIZONS, STAGES
 
 DEV = {"years": tuple(range(2017, 2022)), "tmax": pd.Timestamp("2021-12-31"), "hide": (2019,)}
 FULL = {"years": tuple(range(2017, 2026)), "tmax": None, "hide": ()}
-FORMS = ("exp", "T2a", "T2b")
+FORMS = ("exp", "T2a", "T2b")  # формы по умолчанию; четвёртая (T2p) включается `st3_forms.enable()` в процессе единых команд листа 3
 TICKERS = data.TICKERS
 
 
@@ -39,9 +39,11 @@ def read_stage(stage: str, h: int, years, tmax, root=CELLS) -> pd.DataFrame | No
 
 
 def form_frames(rows: pd.DataFrame) -> dict:
-    """Три формы прогноза в формате evalq: (date, ticker, rv, f)."""
+    """Формы прогноза из `FORMS` в формате evalq: (date, ticker, rv, f). Т2п (карточка, Т8): exp(ŷ + s²-обуч/4), без переобучения."""
     out = {}
-    for name, add in (("exp", 0.0), ("T2a", rows["s2_tr"] / 2), ("T2b", rows["s2_val"] / 2)):
+    for name, add in (("exp", 0.0), ("T2a", rows["s2_tr"] / 2), ("T2b", rows["s2_val"] / 2), ("T2p", rows["s2_tr"] / 4)):
+        if name not in FORMS:
+            continue
         f = np.clip(np.exp(rows["yhat"] + add), EPS, None)
         out[name] = pd.DataFrame({"date": rows["date"], "ticker": rows["ticker"], "rv": rows["rv"], "f": f})
     return out

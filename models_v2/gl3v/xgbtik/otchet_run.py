@@ -34,7 +34,8 @@ def build(ctx: P.Ctx, krug: int, log=print) -> dict:
     if not cnt["stupeni"]:
         raise Refusal(f"в {ctx.popytki.name} нет попыток круга ≤ {krug}")
     targets = M.load_targets(ctx.tseli)
-    R = M.evaluate(cnt["stupeni"], ctx.cells, log)
+    forms = {s: [f for f in M.FORMS if any(r["stupen"] == s and r["forma"] == f for r in cnt["pop"])] for s in cnt["stupeni"]}
+    R = M.evaluate(cnt["stupeni"], ctx.cells, log, forms)  # только формы, открытые по POPYTKI.csv (круг ≤ N)
     sel = V.select(T.cands(R), targets)
     return {"STUPENI.csv": T.stupeni(R, targets), "VYBOR.csv": T.vybor(sel, targets), "TIKERY.csv": T.tikery(R, sel),
             "PO_GODAM.csv": T.po_godam(R, sel), "SPRAVKA.csv": otchet_md.spravka(R, targets, ctx, ctx.doc / "OCENKA_dev.csv"),

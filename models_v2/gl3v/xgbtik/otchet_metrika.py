@@ -55,19 +55,26 @@ def read_rows(stage: str, h: int, root, years=YEARS_FULL, tmax=TMAX_FULL) -> pd.
     return None if rows is None else clean(rows, tmax)
 
 
-def dev_only(rows: pd.DataFrame) -> dict:
+def _frames(fr: dict, forms) -> dict:
+    """Формы, открытые для пары (ступень, форма) по POPYTKI.csv (None — все формы `FORMS`): неоткрытая форма не считается."""
+    return fr if forms is None else {f: fr[f] for f in forms}
+
+
+def dev_only(rows: pd.DataFrame, forms=None) -> dict:
     """М17 dev по формам (строки с t⁺ ≤ 31.12.2021, годы 2017–2021) — как `ocenka --okno dev`; после 2021 ничего не считает."""
     d = clean(rows, TMAX_DEV)
-    L = evalq.align(ocenka.form_frames(d))
-    return {f: float(m17.m17(m17.per_ticker(L, [f], YEARS_DEV))[f]) for f in FORMS}
+    fr = _frames(ocenka.form_frames(d), forms)
+    L = evalq.align(fr)
+    return {f: float(m17.m17(m17.per_ticker(L, [f], YEARS_DEV))[f]) for f in fr}
 
 
-def pair_metrics(rows: pd.DataFrame) -> dict:
+def pair_metrics(rows: pd.DataFrame, forms=None) -> dict:
     """Метрики ступени и h по формам из очищенных строк окна full (якоря 2017–2025): dev, full, d1, t19, М16, бумаги, годы."""
-    dev = dev_only(rows)
-    L = evalq.align(ocenka.form_frames(rows))
+    dev = dev_only(rows, forms)
+    fr = _frames(ocenka.form_frames(rows), forms)
+    L = evalq.align(fr)
     out = {}
-    for f in FORMS:
+    for f in fr:
         T, T19 = m17.per_ticker(L, [f], YEARS_FULL)[f], m17.per_ticker(L, [f], [TEST_YEAR])[f]
         yr, _ = m17.m17_by_year(L, [f], YEARS_FULL)
         out[f] = {"dev": dev[f], "full": float(m17.m17(T.to_frame())[f]),
@@ -77,15 +84,17 @@ def pair_metrics(rows: pd.DataFrame) -> dict:
     return out
 
 
-def evaluate(stages: list, root, log=print) -> dict:
-    """{(ступень, форма): {h: метрики}} — читает прогнозы окна full; неполную ступень не принимает (ValueError)."""
+def evaluate(stages: list, root, log=print, forms_by_stage=None) -> dict:
+    """{(ступень, форма): {h: метрики}} — читает прогнозы окна full; неполную ступень не принимает (ValueError).
+
+    `forms_by_stage` — {ступень: формы, открытые по POPYTKI.csv}; без него — все формы `FORMS`."""
     res: dict = {}
     for st in stages:
         for h in HORIZONS:
             rows = read_rows(st, h, root)
             if rows is None:
                 raise ValueError(f"{st} h{h}: ячейки не готовы")
-            for f, m in pair_metrics(rows).items():
+            for f, m in pair_metrics(rows, None if forms_by_stage is None else forms_by_stage[st]).items():
                 res.setdefault((st, f), {})[h] = m
             log(f"{st} h{h}: посчитано")
     return res
