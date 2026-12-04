@@ -28,7 +28,9 @@ def m17(path, window: str) -> float:
 
 
 def test_registration_before_every_series_and_dev_before_full():
-    rs = [r for r in reg.rows() if r["id"].startswith("K5.")]
+    pairs = {(s.id, str(h)) for s, h in S.PAIRS}  # ровно пары цикла круга 5 (не по префиксу: K5.k1-N-W6.T2019 — позднейший отдельный прогон)
+    assert len(pairs) == 36 and len({i for i, _ in pairs}) == 12
+    rs = [r for r in reg.rows() if (r["id"], r["h"]) in pairs]
     assert sum(r["kind"] == "reg" for r in rs) == 36 and sum(r["kind"] == "res" for r in rs) == 36
     t_reg = max(datetime.fromisoformat(r["time"]).timestamp() for r in rs if r["kind"] == "reg")
     first_dev = min(S.series_path(s, h, "dev").stat().st_mtime for s, h in S.PAIRS)
