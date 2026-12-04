@@ -1,0 +1,75 @@
+# GATES: лист Т-движок (XGBoost по тикерам), 04.12.2026
+
+Рабочая копия `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb`, ветка `gl3-v-xgb`. Время — по `date` (МСК). Правила — `KARTOCHKA_STUPENEJ.md` (не менялась).
+
+## Сводка: закрыто 11 из 14; G9 красный (тест не запускается), G13–G14 идут (pid в `ZHURNAL_tik.md`)
+
+### G1. Снимок матрицы: 234 признака, строки ≤ 31.12.2025, sha в VHODY_SHA.csv
+CHECK: `python3 -m models_v2.gl3v.xgbtik.snimok && cat docs/plany/xgb/tik/VHODY_SHA.csv`
+EXPECT: 50 447 строк, последняя дата ≤ 2025-12-31, sha источников = известным из KARTA_TIK.md п. 1 (8c51bf…, e8ce91…, abc0b4…)
+EVIDENCE: `50447 2025-12-30 2cc8acf8…b954e`; в VHODY_SHA.csv `features_pit_v3 8c51bfa1…e0bc`, `features_all e8ce9141…8f8262`, `config_234 abc0b4d0…350329`, `matrica_234 2cc8acf8…`, `SETKA 5b556702…`. ЗАКРЫТ
+
+### G2. Снимок = источники (независимая сверка, строки ≤ 2021) и цели = RV дня t+h
+CHECK: `python3 <scratchpad>/check_snimok.py` (читает источники с фильтром даты ≤ 2021-12-31)
+EXPECT: расхождений признаков 0 из 234; цели h1, h5, h22 совпадают
+EVIDENCE: `столбцов в снимке: 234 расхождений признаков: 0 []`; `h1 … True` (32 409 строк), `h5 … True` (32 341), `h22 … True` (32 052). ЗАКРЫТ
+
+### G3. SETKA.csv: 8 точек LHS, зерно 2811, диапазоны таблицы 2.6, sha в VHODY_SHA.csv
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_grid.py -q`
+EXPECT: все тесты зелёные (диапазоны выписаны в тесте независимо от кода; по одной точке в каждой из 8 страт; мутанты пойманы)
+EVIDENCE: `6 passed`. sha SETKA `5b5567027134fcb9caf5a92e0e7c67b34bcca8caf2efe2f32119ab1f3919be9e`. ЗАКРЫТ
+
+### G4. Окна: валидационный год не в обучении; t⁺ прогнозного года не в обучении; окно Т4 ≤ W лет
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_windows.py -q`
+EXPECT: известный ответ перебором + 4 мутанта пойманы
+EVIDENCE: `5 passed`. ЗАКРЫТ
+
+### G5. Ячейка: чужая бумага не в обучении; будущее не влияет; s²(Т2а) и s²(Т2б) не перепутаны; параметр вне диапазона отвергается
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_cell.py -q`
+EXPECT: известные ответы + 4 мутанта пойманы (foreign ticker, t⁺ в году Y, swap s², проверка диапазона выключена)
+EVIDENCE: `8 passed`. ЗАКРЫТ
+
+### G6. Снимок: признак не сдвинут в будущее, строки после отсечки не материализуются, ±inf → NaN
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_snimok.py -q`
+EXPECT: известный ответ + «будущее не влияет» + 4 мутанта пойманы
+EVIDENCE: `6 passed`. ЗАКРЫТ
+
+### G7. Ключ кэша: подмена любого входа при том же ключе — промах; порядок задач; наборы признаков 23/122/234
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_store.py -q`
+EXPECT: ключ зависит от sha матрицы, сетки, кода, параметров ступени, бумаги, h, года; мутанты пойманы
+EVIDENCE: `11 passed`. ЗАКРЫТ
+
+### G8. Оценка dev: М17, D1, по бумагам, по годам; физически не читает строки вне окна; 2019 не выдаётся
+CHECK: `python3 -m pytest tests/test_gl3v_xgbtik_ocenka.py -q`
+EXPECT: известный ответ перебором; файлы якорей ≥ 2022 не открываются; фильтр t⁺ ≤ 31.12.2021 при чтении; 4 мутанта пойманы
+EVIDENCE: `8 passed`. ЗАКРЫТ
+
+### G9. Тест `tests/test_pit_v3_leak.py` (сборка features_pit_v3 не заглядывает вперёд)
+CHECK: `python3 tests/test_pit_v3_leak.py`
+EXPECT: код выхода 0
+EVIDENCE: rc=1, `FileNotFoundError … /Desktop/Старое/PhD_Vol_trading/.claude/worktrees/agent-a51b95b5ae61fb6bc/data/iss_check/rv_1850_noquar.parquet` (путь зашит в `scripts/analysis/m0_pit_lib.py:18`, каталог worktree удалён уборкой 04.12). НЕ ЗАКРЫТ: тест не запускается, не по вине листа; `pytest tests/test_pit_v3_leak.py` собирает 0 тестов (это скрипт). Замена в рамках листа — тест «будущее не влияет» на снимке (G6) и сверка G2; сам файл PIT v3 тот же по sha (G1)
+
+### G10. Код: файлы ≤ 500 строк, компиляция
+CHECK: `python3 -m py_compile models_v2/gl3v/xgbtik/*.py tests/test_gl3v_xgbtik_*.py && wc -l models_v2/gl3v/xgbtik/*.py tests/test_gl3v_xgbtik_*.py`
+EXPECT: rc 0; максимум < 200 строк
+EVIDENCE: см. ZHURNAL_tik.md (итог проверок); наибольший файл `ocenka.py` 125 строк. ЗАКРЫТ
+
+### G11. Проба: одна ячейка SBER h5 2017 Т1, раскладка процессов
+CHECK: `python3 -m models_v2.gl3v.xgbtik.run --stupen T1 --tiker SBER --h 5 --yakor 2017 --workers 1 --threads 1`
+EXPECT: ячейка посчитана; 6 процессов × 1 поток быстрее, чем 3 × 2
+EVIDENCE: 34 с (якорь 2017). 6 ячеек h5 якоря 2021: 6×1 — 138 с на все шесть, 3×2 — 248 с. Выбрано 6 × 1. ЗАКРЫТ
+
+### G12. Оценка `--okno dev` на реальных ячейках запускается
+CHECK: `python3 -m models_v2.gl3v.xgbtik.ocenka --okno dev --stupen T3a` после готовности якорей 2017–2021 ступени T3a
+EXPECT: таблица М17/D1 по формам; без строки 2019
+EVIDENCE: 14:43 `окно dev: записано 216 строк в docs/plany/xgb/tik/OCENKA_dev.csv`; выданы M17, M16_bez_IRAO, D1 по формам exp/T2a/T2b для h1, h5, h22; метрик `god_2019` в файле 0, годы `god_2017 god_2018 god_2020 god_2021`. ЗАКРЫТ
+
+### G13. Запуск круга 1 в фоне (T3a → T1 → T3b → T0), PROGRESS.txt обновляется, процессы живы
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS.txt; kill -0 $(cat data/regen/gl3v/XGBTIK/logs/krug1.pid)`
+EXPECT: готово растёт, процесс жив
+EVIDENCE: идёт, pid — см. ZHURNAL_tik.md; pending до конца прогона
+
+### G14. Круг 1 посчитан целиком (459 + 459 + 459 + 27 ячеек)
+CHECK: `tail -1 data/regen/gl3v/XGBTIK/logs/krug1.log` (строка `КОНЕЦ`) и `ls data/regen/gl3v/XGBTIK/cells/*/*.json | wc -l`
+EXPECT: `КОНЕЦ`, 1404 json, ошибок в логе нет
+EVIDENCE: pending — идёт, pid в ZHURNAL_tik.md
