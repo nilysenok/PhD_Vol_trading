@@ -117,6 +117,27 @@ def vol_trees() -> dict:
             "leaves_tr_final_mean": sum(leaves) / len(leaves), "leaves_n": len(leaves)}
 
 
+MON_JSON = "data/regen/gl3v/T4/T4K3.MON.full.h22.s{}.json"  # журнал обучения MON full (cfg M22); лежит в корне данных, не в этой копии
+GATE_NO = {"H22-2.S3": 1, "H1-5.VOL": 2, "H22-11.ENS": 3, "H22-18.ENSK1": 4}  # номер открытия full за сессию: `vorota/*/VOROTA_REZULTAT.md` (заголовок), `OTCHET_V4_H1F.md` (VOL: «ворота № 2»)
+
+
+def gate_status(cand: str) -> str:
+    """«пройдены» / «не пройдены» из `VOROTA_REZULTAT.csv` (столбец `status`; у H1-5.VOL — `passed`: да / нет)."""
+    r = next(csv.DictReader(open(VOROTA / cand / "VOROTA_REZULTAT.csv", encoding="utf-8", newline="")))
+    return r["status"] if "status" in r else ("пройдены" if r["passed"] == "да" else "не пройдены")
+
+
+def mon_trees(root) -> dict:
+    """Деревья и листья MON full (3 зерна × шаги 2017–2025) из журналов обучения; шаги с годом > 2025 не берутся (только счётчики, строк данных нет)."""
+    n, lv = [], []
+    for s in (42, 43, 44):
+        d = json.loads((Path(root) / MON_JSON.format(s)).read_text(encoding="utf-8"))
+        st = [x for x in d["steps"] if x["year"] <= 2025]
+        n += [x["n_trees"] for x in st]
+        lv += [x["leaves"] for x in st]
+    return {"models": len(n), "trees_mean": sum(n) / len(n), "leaves_mean": sum(lv) / len(lv)}
+
+
 def slozhnost() -> dict:
     """Сложность по id версии из входного файла `SLOZHNOST.csv`: {id: строка}."""
     return {r["id"]: r for r in csv.DictReader(open(SLOZH_IN, encoding="utf-8", newline=""))}

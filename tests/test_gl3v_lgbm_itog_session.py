@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -80,7 +81,7 @@ def test_sverka_session_known_answer_and_mutants(monkeypatch, what, kw, bad):
 
 def test_versii_session_rows_have_sha_and_real_file_matches():
     rows = [v for v in tables.read_versions() if v["src"] == "session"]
-    assert [v["id"] for v in rows] == ["H1-5.VOL", "H22-2.S3"]
+    assert [v["id"] for v in rows] == ["H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1"]
     for v in rows:
         sha = load.expected_sha(v["series_id"])
         p = load.REPO / v["path"]
@@ -104,7 +105,65 @@ def test_written_session_rows_equal_vorota_csv():
     if not p.exists():
         pytest.skip("таблица ещё не собрана")
     got = {r["id"]: r for r in csv.DictReader(open(p, encoding="utf-8"))}
-    for cand in ("H1-5.VOL", "H22-2.S3"):
+    for cand in ("H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1"):
+        assert cand in got or cand in ("H1-5.VOL", "H22-2.S3"), f"{cand}: нет в записанной ITOG_SUMMARY.csv"
         if cand in got:
             ref = refs.vorota(cand)
             assert abs(float(got[cand]["m17_full"]) - ref["m17_full"]) <= 1e-9 and abs(float(got[cand]["m17_dev"]) - ref["m17_dev"]) <= 1e-9
+
+
+def test_gate_status_and_numbers_follow_vorota_files():
+    """Статус и номер открытия: пройдены только H1-5.VOL и H22-18.ENSK1 (цель ≤ 0,850 / 0,370 по файлу), номера 2 и 4 — из заголовков результатов ворот."""
+    assert {c: refs.gate_status(c) for c in refs.GATE_NO} == {"H22-2.S3": "не пройдены", "H1-5.VOL": "пройдены", "H22-11.ENS": "не пройдены", "H22-18.ENSK1": "пройдены"}
+    for c, n in refs.GATE_NO.items():
+        head = (refs.VOROTA / c / "VOROTA_REZULTAT.md").read_text(encoding="utf-8").splitlines()[0]
+        assert f"ворота № {n}" in head or c == "H1-5.VOL", (c, head)   # у H1-5.VOL номер — в OTCHET_V4_H1F.md («ворота № 2»)
+    assert "ворота № 2" in (refs.VOROTA / "H1-5.VOL/OTCHET_V4_H1F.md").read_text(encoding="utf-8")
+    for c in ("H22-11.ENS", "H22-18.ENSK1", "H22-2.S3"):   # статус = сравнение М17 full с целью по самим числам, не слова
+        r = refs.vorota(c)
+        assert (r["m17_full"] <= 0.85) == (refs.gate_status(c) == "пройдены")
+
+
+def _mon_json(tmp_path, steps_by_seed):
+    for s, steps in steps_by_seed.items():
+        p = tmp_path / refs.MON_JSON.format(s)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(__import__("json").dumps({"steps": [{"year": y, "n_trees": n, "leaves": lv} for y, n, lv in steps]}), encoding="utf-8")
+
+
+def test_mon_trees_known_answer_and_year_cut(tmp_path):
+    base = [(2017, 100, 1000), (2025, 300, 3000)]
+    _mon_json(tmp_path, {42: base + [(2026, 9999, 99999)], 43: base, 44: base})   # год 2026 в журнале есть — в счёт не входит
+    t = refs.mon_trees(tmp_path)
+    assert t["models"] == 6 and t["trees_mean"] == 200.0 and t["leaves_mean"] == 2000.0
+
+
+def test_ens_complexity_rows_follow_f3_plus_mon_logs():
+    sl = refs.slozhnost()
+    f3, ens, k1 = sl["T3c3.F3"], sl["H22-11.ENS"], sl["H22-18.ENSK1"]
+    num = lambda s: float(s.split(" (")[0].replace(" ", "").replace(",", "."))
+    roots = [load.data_root(), Path("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v")]
+    root = next((r for r in roots if (r / refs.MON_JSON.format(42)).exists()), None)
+    if root is None:
+        pytest.skip("нет журналов обучения MON full в корне данных")
+    m = refs.mon_trees(root)
+    assert m["models"] == 27
+    fmt = lambda x: (f"{x:,.1f}".replace(",", " ") if x >= 1e4 else f"{x:.1f}").replace(".", ",")   # 95 571,5; 1392,3 (пробел — только от 10 000, как в прежних строках)
+    assert ens["trees"].startswith(fmt(num(f3["trees"]) + m["trees_mean"])) and ens["leaves"].startswith(fmt(num(f3["leaves"]) + m["leaves_mean"]))
+    assert f"MON {fmt(m['trees_mean'])}" in ens["trees"] and f"MON {fmt(m['leaves_mean'])}" in ens["leaves"]
+    assert k1["trees"].startswith(ens["trees"].split(" (")[0]) and k1["leaves"].startswith(ens["leaves"].split(" (")[0])
+    assert "K1 — 0 параметров" in k1["params"] and ens["inputs"] == "234" and "30 / 54" in ens["estimates"] and "30 / 54" in k1["estimates"]
+
+
+def test_final_table_has_six_rows_with_gate_status_and_numbers():
+    p = tables.OUT / "ITOG.md"
+    if not p.exists():
+        pytest.skip("таблица ещё не собрана")
+    md = p.read_text(encoding="utf-8")
+    sec = md.split("## 9. Итоговые версии сессии 04.12")[1].split("## 10.")[0]
+    rows = [r for r in sec.splitlines() if r.startswith("| `")]
+    ids = [r.split("`")[1] for r in rows]
+    assert ids == ["H1-5.VOL", "UPR8.LG5.GF175", "H22-18.ENSK1", "H22-11.ENS", "H22-2.S3", "T3c3.F3"]
+    by = {r.split("`")[1]: [c.strip() for c in r.strip("|").split("|")] for r in rows}
+    assert by["H22-18.ENSK1"][4:6] == ["пройдены", "№ 4"] and by["H22-11.ENS"][4:6] == ["не пройдены", "№ 3"]
+    assert by["H22-18.ENSK1"][3] == "0,8475" and by["H22-11.ENS"][3] == "0,8655" and by["H1-5.VOL"][8] == "0,2840"

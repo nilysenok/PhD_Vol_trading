@@ -24,6 +24,11 @@ def p(x) -> str:
     return f"{x:.4f}"
 
 
+def pc(x) -> str:
+    """Число с десятичной запятой (текст владельцу)."""
+    return p(x).replace(".", ",")
+
+
 def table(head: list, rows: list) -> str:
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
 
@@ -79,6 +84,27 @@ def session_table(rs: list) -> str:
     return table(["версия", "роль", "h", "М17 full", "к базе, %", "по годам (а)", "2019 (определение А)", "М17 dev"], rows)
 
 
+FINAL = (("H1-5.VOL", "h1"), ("UPR8.LG5.GF175", "h5"), ("H22-18.ENSK1", "h22"), ("H22-11.ENS", "h22"), ("H22-2.S3", "h22"), ("T3c3.F3", "h22 (база)"))
+
+
+def final_table(rs: list, t: dict) -> str:
+    """«Итоговые версии сессии 04.12»: цель М17 full, статус ворот и номер открытия, среднее по годам (а), 2019 и цель теста 2019, М17 dev, сложность (одной строкой)."""
+    by = {r["ver"]["id"]: r for r in rs}
+    sl = {r[0]: r for r in csv.reader(io.StringIO(t["ITOG_SLOZHNOST.csv"]))}
+    tg, rows = refs.targets2019(), []
+    for vid, tag in FINAL:
+        r, h = by[vid], by[vid]["h"]
+        if r["ver"]["src"] == "session":
+            gate, no = refs.gate_status(vid), f"№ {refs.GATE_NO[vid]}"
+        else:
+            gate, no = ("цель пройдена ранее, в сессии не открывалась" if vid.startswith("UPR8") else "база: ворот нет"), "—"
+        s = sl[vid]
+        cx = f"П: {s[2]}; вх.: {s[3]}; Д: {s[4]}; Л: {s[5]}; О: {s[6]}; переоц.: {s[7]}"
+        rows.append([f"`{vid}`", tag, pc(refs.tseli_target(h)), pc(r["sum"]["m17"]), gate, no, pc(r["sum"]["years_a"]), pc(calc.year_pair(r["L"], 2019)["view_a"]),
+                     pc(tg[h][1]), pc(r["dev_m17"]), cx])
+    return table(["версия", "h", "цель М17 full", "М17 full", "ворота", "открытие", "по годам (а)", "2019 (А, вид а)", "цель теста 2019", "М17 dev", "сложность"], rows)
+
+
 def slozh(t: dict) -> str:
     rd = list(csv.reader(io.StringIO(t["ITOG_SLOZHNOST.csv"])))
     return table(["версия", "h", "П", "вх.", "Д", "Л", "О dev / full", "переоц.", "сверка вх."], [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]] for r in rd[1:]])
@@ -98,4 +124,7 @@ def md(rs: list, sv: list, t: dict) -> str:
                         "## 6. Строки и даты рядов", counts_table(rs),
                         "## 7. 0,870 и 0,928 на h22 (расчёт)", claim(rs),
                         "## 8. Версии сессии LightGBM и их базы\n\n«Ворота пройдены» / «не пройдены» — результат ворот цели (одно открытие); версии между собой по full не сравниваются.", session_table(rs),
-                        f"## 9. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"])
+                        "## 9. Итоговые версии сессии 04.12\n\nЦель — М17 full (QLIKE шкалы О, годы даты 2017–2025); «по годам (а)» — среднее девяти годовых М17; 2019 — строки 2019 года ряда full (определение А), "
+                        "цель теста 2019 — «итог» таблицы 3.5 (`Целевые_значения_глава3.md`); сложность — раздел 5. Номер открытия — порядковый номер открытия full за сессию. "
+                        "Версии между собой по full не сравниваются: каждая — своё одно открытие.", final_table(rs, t),
+                        f"## 10. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"])

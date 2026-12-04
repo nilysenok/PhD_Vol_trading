@@ -13,7 +13,7 @@ from models_v2.gl3v.lgbm_itog import __main__ as cli
 from models_v2.gl3v.lgbm_itog import calc, load, refs, render, tables
 
 YEARS = (2019, 2020, 2022)
-SESSION_IDS = ("H1-5.VOL", "H22-2.S3")
+SESSION_IDS = ("H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1")
 
 
 def _frame():
