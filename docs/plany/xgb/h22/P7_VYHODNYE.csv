@@ -1,0 +1,11 @@
+item,value,source
+rows_osn,39488,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_weekend,1201,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+dates_weekend,72,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_saturday,669,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_sunday,532,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_weekend_before_2025,119,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+dates_weekend_before_2025,7,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_sunday_before_2025,0,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_weekend_2025,1082,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4
+rows_nowk,38287,common/m17_extra.extra_cols (dayofweek ≥ 5); VERIFY_H22.md п. 4

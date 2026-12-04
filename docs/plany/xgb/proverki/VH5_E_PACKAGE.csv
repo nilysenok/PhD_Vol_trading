@@ -1,0 +1,24 @@
+item,ok,detail
+sha256 12 файлов рядов XL6 (parquet + json) = диск,True,12 файлов
+"sha256 22 файлов сравнения (I5, K2, D1, панель) = диск",True,"расхождений 0, отсутствует 0"
+sha256 21 файла кода = диск (на момент проверки),True,21 файлов
+sha в ZAMOROZKA.md ⊂ ZAMOROZKA.json и наоборот,True,"md 57, json 57"
+"реестр LAD.XG5.XL6.К0: reg раньше res (позиция и время), по одной строке",True,reg 6240 2026-12-03T23:06:30 / res 6254 2026-12-03T23:06:42; sha кода reg=res True; =ряд True
+"реестр LAD.XG5.XL6.К1: reg раньше res (позиция и время), по одной строке",True,reg 6241 2026-12-03T23:06:30 / res 6255 2026-12-03T23:06:42; sha кода reg=res True; =ряд True
+в реестре нет лишних строк LAD.XG5.XL6.*,True,строк 4
+прежний code_sha воспроизведён (= MANIFEST.json = мета рядов),True,1ccb7da386e8
+"расширенный code_sha воспроизведён (4 файла + run.py + report.py, затем EXT)",True,ea7c25b948e0
+расширенный ≠ прежнего (run.py и report.py реально вошли),True,
+расширенный code_sha покрывает модули пути обучения XL6 (ручной список из 8 модулей),False,"вне sha: t2/core.py, t2/spec.py (t2/spec.py: H0 — шаг, subsample, colsample, mcw, alpha, lambda, gamma)"
+"вход порядка строк `T2/x0_order.parquet` (влияет на subsample: M17 full до ±0,0004) есть в списках sha пакета",False,sha256 ecd1abfc3c00…; в ZAMOROZKA.json нет; косвенно покрыт `inputs_key` рядов
+заготовка FIX_R<N>_SPEC.csv: 2 строки по 9 полей (md),True,2 строк
+заготовка md = ZAMOROZKA.json fix_spec_rows,True,
+"сухое наложение: patch попал ровно в 1 строку (I5), new — новой строкой",True,
+"после наложения у XGBoost h5: ровно одна simple+рекомендованная = LAD.XG5.XL6.К1, точная = T2S2.D1",True,"simple/rec ['LAD.XG5.XL6.К1'], exact ['T2S2.D1']"
+"заготовка VERIFY_STATUS_ITOG: 5 полей (объект, вердикт, sha256, время, примечание)",True,
+"имя файла в заготовке — `VERIFY_h5.md`, файл проверки назван `VERIFY_H5.md` (регистр различается; файловая система Mac его не различает, Linux — да)",False,мелкое замечание: имя в заготовке `VERIFY_h5.md`
+числа версии из заготовки (9 полей) = мой пересчёт из рядов,True,max|Δ| = 1.11e-16
+"`h5_main --check`: rc 0, «check: ok», каталоги h5, lestnicy/XG5, ряды LEST/XG5 и REESTR.csv не изменились",True,check: ok; не пишет: True
+"`lest_xg5.run --check`: rc 0, ok, не пишет",True,check: ok; не пишет: True
+"тесты автора h5_calc + h5_doc зелёные, пакет и реестр не изменились",True,31 passed in 2.45s
+`h5_main --g4` (sha рядов и code_sha),True,G4: ok: 12 файлов рядов XL6 совпали; code_sha прежний 1ccb7da3… = MANIFEST.json; расширенный ea7c25b9… = пересчёт

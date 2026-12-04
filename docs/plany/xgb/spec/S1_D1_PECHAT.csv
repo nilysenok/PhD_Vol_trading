@@ -1,0 +1,7 @@
+h,kind,computed,print,abs_diff,tol,ok,source_print
+1,D1 walk-forward 2017–2025,0.40021803261702504,0.4,0.0002180326170250213,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.7, XGBoost, H = 1)"
+1,QLIKE теста 2019 (печатный ряд test_2019),0.27668392054794455,0.277,0.0003160794520554733,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.4, XGBoost, H = 1)"
+5,D1 walk-forward 2017–2025,0.9555191734404175,0.956,0.0004808265595824812,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.7, XGBoost, H = 5)"
+5,QLIKE теста 2019 (печатный ряд test_2019),0.39570978877472707,0.396,0.0002902112252729516,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.4, XGBoost, H = 5)"
+22,D1 walk-forward 2017–2025,1.1273852732518306,1.127,0.0003852732518305757,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.7, XGBoost, H = 22)"
+22,QLIKE теста 2019 (печатный ряд test_2019),0.470124053820957,0.47,0.00012405382095703743,0.001,да,"docs/otchety/gl3v/DISS/ISHODNYE.csv (Таблица 3.4, XGBoost, H = 22)"

@@ -1,0 +1,27 @@
+ряд,вариант,окно,метрика,записано,пересчитано,допуск,разность,сошлось,источник записи
+K2,без КЛ,full,М17,0.7494980052062286,0.7494980052062288,1e-09,2.220446049250313e-16,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S5.K2, numbers)"
+K2,без КЛ,dev,М17,0.40778863681660493,0.4077886368166049,1e-09,-5.551115123125783e-17,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S5.K2, numbers)"
+K2,КЛ1,full,М17,0.6258414235238341,0.6258414235238341,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S5.K2, numbers)"
+K2,КЛ1,dev,М17,0.37892720936088,0.3789272093608799,1e-09,-5.551115123125783e-17,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S5.K2, numbers)"
+I5,без КЛ,full,М17,0.7449853400566767,0.7449853400566768,1e-09,1.1102230246251565e-16,да,"docs/otchety/gl3v/FIX/FIX_h5.json (UPR8.XG5.I5, numbers)"
+I5,без КЛ,dev,М17,0.40779047479482733,0.40779047479482733,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (UPR8.XG5.I5, numbers)"
+I5,КЛ1,full,М17,0.6230091032395748,0.6230091032395748,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (UPR8.XG5.I5, numbers)"
+I5,КЛ1,dev,М17,0.3791181340142546,0.37911813401425454,1e-09,-5.551115123125783e-17,да,"docs/otchety/gl3v/FIX/FIX_h5.json (UPR8.XG5.I5, numbers)"
+D1,без КЛ,full,М17,0.7492173202233374,0.7492173202233373,1e-09,-1.1102230246251565e-16,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S2.D1, numbers)"
+D1,без КЛ,dev,М17,0.41065009034581373,0.4106500903458137,1e-09,-5.551115123125783e-17,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S2.D1, numbers)"
+D1,КЛ1,full,М17,0.623946744459791,0.6239467444597911,1e-09,1.1102230246251565e-16,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S2.D1, numbers)"
+D1,КЛ1,dev,М17,0.3774208954440446,0.3774208954440446,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2S2.D1, numbers)"
+KVR2,без КЛ,full,М17,0.7623617909906669,0.7623617909906669,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2U.Kv.r2, numbers)"
+KVR2,без КЛ,dev,М17,0.411365831475121,0.411365831475121,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2U.Kv.r2, numbers)"
+KVR2,КЛ1,full,М17,0.6320964379129457,0.6320964379129457,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2U.Kv.r2, numbers)"
+KVR2,КЛ1,dev,М17,0.3801950757634889,0.3801950757634889,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2U.Kv.r2, numbers)"
+T2FULLR2,без КЛ,full,М17,0.8094266539150331,0.8094266539150331,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2-FULL.r2, numbers)"
+T2FULLR2,без КЛ,dev,М17,0.43622918056629995,0.43622918056629995,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2-FULL.r2, numbers)"
+T2FULLR2,КЛ4 (записана у версии),full,М17,0.7326511372583951,0.7326511372583951,1e-09,0.0,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2-FULL.r2, numbers)"
+T2FULLR2,КЛ4 (записана у версии),dev,М17,0.41337920506430487,0.4133792050643048,1e-09,-5.551115123125783e-17,да,"docs/otchety/gl3v/FIX/FIX_h5.json (T2-FULL.r2, numbers)"
+XL6,без КЛ,dev,М17,0.4047,0.40473365628373975,5e-05,3.365628373974694e-05,да,docs/plany/lestnicy/XG5/rezultat/STUPENI.csv
+XL6,без КЛ,full,М17,0.743,0.7430021102666471,5e-05,2.1102666470929066e-06,да,docs/plany/lestnicy/XG5/rezultat/STUPENI.csv
+XL6,КЛ1,dev,М17,0.3793,0.3793442693493856,5e-05,4.426934938556171e-05,да,docs/plany/lestnicy/XG5/rezultat/STUPENI.csv
+XL6,КЛ1,full,М17,0.6228,0.6227651807698222,5e-05,-3.481923017778499e-05,да,docs/plany/lestnicy/XG5/rezultat/STUPENI.csv
+PRINT,без КЛ,full,М17,0.9187,0.9186718673962225,5e-05,-2.8132603777430987e-05,да,"docs/otchety/gl3v/M17/M17.md (строка 42, XGBoost печатный, full)"
+PRINT,без КЛ,full,D1,0.9555,0.9555191734404175,5e-05,1.9173440417463716e-05,да,"docs/otchety/gl3v/M17/M17.md (строка 42, XGBoost печатный, full)"

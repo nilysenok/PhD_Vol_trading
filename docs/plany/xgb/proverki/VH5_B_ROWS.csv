@@ -1,0 +1,4 @@
+seed,n_old,n_new,n_both,only_old,only_new,max_abs_dF,max_rel_dF,share_abs_gt_1e-6,share_rel_gt_1e-6,share_exact_equal,trees_equal_share
+42,39492,39492,39492,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+43,39492,39492,39492,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+44,39492,39492,39492,0,0,0.0,0.0,0.0,0.0,1.0,1.0

@@ -1,0 +1,9 @@
+mutant,pytest_all_rc,failed_all,pytest_synthetic_only_rc,failed_synthetic_only,h5_main_check_rc,caught_by_tests,caught_by_synthetic_tests,caught_by_check,failing_tests
+control_no_change,0,0,0,0,0,,,,
+M1_first_seed_instead_of_mean_of_losses,1,1,0,0,1,True,False,True,tests/test_gl3v_xgbfix_h5_calc.py::test_real_xl6_k1_numbers_equal_resheniye
+M2_strict_by_forecast_date_5_calendar_days,1,1,0,0,1,True,False,True,tests/test_gl3v_xgbfix_h5_calc.py::test_real_xl6_k1_numbers_equal_resheniye
+M3_rel_pct_base_swapped,1,3,1,3,1,True,True,True,tests/test_gl3v_xgbfix_h5_calc.py::test_rel_pct_negative_when_a_better | tests/test_gl3v_xgbfix_h5_calc.py::test_dm_row_one_sided_two_sided_and_sign | tests/test_gl3v_xgbfix_h5_calc.py::test_mutant_rel_pct_sign_flipped_is_caught
+M4_two_sided_p_equals_2_p1,0,0,0,0,1,False,False,True,
+M5_gate_without_3pct_buffer,0,0,0,0,1,False,False,True,
+M6_d1_pooled_over_rows_instead_of_mean_of_years,1,2,1,2,1,True,True,True,tests/test_gl3v_xgbfix_h5_calc.py::test_own_metrics_known_answer_and_two_averagings_differ | tests/test_gl3v_xgbfix_h5_calc.py::test_mutant_d1_replaced_by_m17_is_caught
+M7_dev_window_by_forecast_year_instead_of_target,1,1,0,0,1,True,False,True,tests/test_gl3v_xgbfix_h5_calc.py::test_real_xl6_k1_numbers_equal_resheniye

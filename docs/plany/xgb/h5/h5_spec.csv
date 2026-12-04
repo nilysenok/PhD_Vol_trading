@@ -1,0 +1,18 @@
+parameter,value,source
+входы,rv_d0 + rv_w0 + rv_m0 + jump,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (features)
+глубина деревьев,1,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (cfg.depth): пни
+потолок деревьев (ES),200,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (cfg.cap)
+ранняя остановка,patience 50 по rmse на ln-шкале; блок ES — год A−1 по t⁺; в обучение блок не входит,"models_v2/gl3v/t2/steps.py (PATIENCE, fit_es); t2s5/calc.py (fit_anchor)"
+обучение якоря A,пары с t⁺ ≤ 31.12.(A−2); блок ES — t⁺ в году A−1,t2s5/calc.py (fit_anchor: assert по t⁺)
+зёрна,"42, 43, 44; потери зёрен усредняются, не прогнозы",lest_xg5/spec.py (SEEDS3); PRAVILA п. 0.4
+частота переоценки,раз в год (якорь = год теста: 2017…2025),lest_xg5/spec.py (STEPS['XL6'].refit = 1); t2s5/calc.py (anchor)
+шаг (learning_rate),0.04,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+subsample,0.7,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+colsample_bytree,0.6,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+min_child_weight,20,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+reg_alpha,0.1,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+reg_lambda,1.0,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+gamma,0.0,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (hp)
+калибровка КЛ1,"множитель exp(Var(ln(y/F))/2) по закрытым парам (t⁺ ≤ d), при < 60 закрытых парах — 1; пост-обработка того же ряда","models_v2/gl3v/kal/pit.py (_from_sums, MIN_PAIRS); kal/calc.py"
+КЛ0 (К0),тот же ряд без калибровки,lest_xg5/spec.py (KL_OF)
+ключ входов матрицы,5|mix|0|1|8f6643b95d7f91f2e32adec65e813663c246639ea66905efb8fa13f577029556|full,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json (inputs_key)

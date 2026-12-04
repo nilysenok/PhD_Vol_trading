@@ -1,0 +1,4 @@
+h,n_rows,n_rv_nonpos,n_tickers,tickers,date_min,date_max,n_dup_keys,source
+1,39492,4,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR,2017-01-03,2025-12-30,0,moex_volatility/results/final/data/predictions_walkforward/xgboost_h1_annual.parquet
+5,39492,4,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR,2017-01-03,2025-12-30,0,moex_volatility/results/final/data/predictions_walkforward/xgboost_h5_annual.parquet
+22,39492,4,17,AFLT ALRS HYDR IRAO LKOH LSRG MGNT MOEX MTLR MTSS NVTK OGKB PHOR RTKM SBER TATN VTBR,2017-01-03,2025-12-30,0,moex_volatility/results/final/data/predictions_walkforward/xgboost_h22_annual.parquet

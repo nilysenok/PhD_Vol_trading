@@ -1,0 +1,37 @@
+key,value
+inputs,rv_d0+rv_w0+rv_m0+jump
+n_inputs,4
+depth,1
+tree_cap,200
+seeds,42+43+44
+anchors,2017–2025
+trainings_dev,15
+trainings_add_new,12
+trainings_add_recheck_2021,3
+trainings_full_distinct,27
+trees_mean,180.11111111111111
+trees_min,101
+trees_max,200
+leaves_mean,360.22222222222223
+leaves_min,202
+leaves_max,400
+fit_sec_sum_dev,0.664
+fit_sec_sum_full_distinct,1.4089999999999998
+trees_mean_dev,182.86666666666667
+leaves_mean_dev,365.73333333333335
+i5_models_dev,15
+i5_n_inputs,5
+i5_trees_mean_dev,189.13333333333333
+i5_leaves_mean_dev,378.26666666666665
+code_sha_old,1ccb7da386e89584dabeec06936ffb1a5f09cca5463b4e6db68649b6906d73a1
+code_sha_ext,ea7c25b948e0f0788dd728239d4da1f34069371d585f17c857e96124cf3caad1
+code_sha_manifest,1ccb7da386e89584dabeec06936ffb1a5f09cca5463b4e6db68649b6906d73a1
+target_test2019,0.385
+target_test2019_source,"docs/plany/xgb/PRAVILA.md, п. 3 (С2): цели теста 2019 0,270 / 0,385 / 0,459 (h1 / h5 / h22)"
+d1_series_symlinks,3
+code_sha_closure,bcd6ffc11273d8aa0af0bc72bed6727503adc4d2895f2feebdbaa571cbbe4304
+closure_n_files,124
+closure_entries,models_v2.gl3v.lest_xg5.run + models_v2.gl3v.lest_xg5.report
+x0_order_path,data/regen/gl3v/T2/x0_order.parquet
+x0_order_sha256,ecd1abfc3c006a196fc405a5347badd50fc55ae00f5bf748d4ccff882379cfb6
+xgboost_version,2.1.4

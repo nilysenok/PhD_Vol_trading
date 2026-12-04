@@ -1,0 +1,3 @@
+упоминание best_params.json,режим,поиск
+moex_volatility/results/final/code/03_train_boosting.py:186,запись (open … 'w'),"поиск `best_params.json` в .py/.sh/.ipynb под moex_volatility, models_v2 (кроме xgbfix), scripts — `models_v2/gl3v/xgbfix/spec_orig.py` (best_params_refs)"
+moex_volatility/results/final/code/03_train_boosting.py:236,запись (open … 'w'),"поиск `best_params.json` в .py/.sh/.ipynb под moex_volatility, models_v2 (кроме xgbfix), scripts — `models_v2/gl3v/xgbfix/spec_orig.py` (best_params_refs)"

@@ -1,0 +1,7 @@
+mutant,module,change,unit_tests_core_boot_mut_33,all_tests_incl_real_sverka_48,caught_by
+M1_butstrap_pul_vmesto_srednego_po_bumagam,h22_boot,"dates(): ((W@A)/(W@P)).mean(axis=1) -> (W@A).sum(1)/(W@P).sum(1) (пул строк вместо среднего по бумагам)",33 passed (НЕ поймано),2 failed,"real::test_check_writes_nothing_and_matches; sverka::test_no_series_gives_absent_status_and_l6_tables_do_not_depend_on_old_versions (только сверка с записанными csv)"
+M2_blok_ignoriruetsya_iid,h22_boot,"dates(): stationary_indices(T, block, ...) -> stationary_indices(T, 1, ...) (блоки отброшены, iid по датам)",33 passed (НЕ поймано),2 failed,"те же два теста на реальных рядах (сверка с csv)"
+M3_loto_bez_vyvoda_p2_v_verdikte,h22_verdict,"conditions(): П2 -> (True, ...)",failed (2 теста core::test_verdict_rules),failed,"core::test_verdict_rules[...]"
+M4_zerno_p5_pervoe_a_ne_naibolshee,h22_verdict,"П5: max(seeds) <= GOAL -> seeds[0] <= GOAL",failed (2 теста core::test_verdict_rules),failed,"core::test_verdict_rules"
+M5_bez_vyhodnyh_tolko_subbota,h22_data,"no_weekend: dayofweek < 5 -> != 5 (воскресенье не убирается)",failed (2),failed (5),"core::test_no_weekend_drops_saturday_sunday; mut::test_no_weekend_mutant_is_caught; real; sverka"
+M6_gody_bez_vozvrashcheniya,h22_boot,"years(): integers(0, ny) -> перестановка лет (без возвращения)",failed (1),failed (3),"boot::test_years_known_answer_from_explicit_draws"

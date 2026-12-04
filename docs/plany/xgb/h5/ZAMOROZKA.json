@@ -1,0 +1,1209 @@
+{
+ "closure_entries": [
+  "models_v2.gl3v.lest_xg5.run",
+  "models_v2.gl3v.lest_xg5.report"
+ ],
+ "code_files": [
+  {
+   "file": "models_v2/gl3v/lest_xg5/spec.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "f3dc5014f3bb135d5a851fd3ec1aefae8029427af8e1df73b8401ff54ac225e5"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/series.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "79f7f6f8e4be8462f5c4999a07da9ecf51a07694a4060fac86206c1ce8a9774b"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/decide.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "232f2b314626ad7b73da7b59aaa93300b0362601a0ddb37725b1dd96b269987f"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/frames.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ff22082900ec8de6a9af1b73fce448c5e046b39d811ed968073dd51533af7708"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/run.py",
+   "in_ext": "1",
+   "in_old": "0",
+   "sha256": "3670cac74d18413a130af5892ccf6c47327b8e1c153a7e829f1a8c7f77894059"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/report.py",
+   "in_ext": "1",
+   "in_old": "0",
+   "sha256": "987c47d9bc1782a5639e3795757206b880fbe11d108a1dae95cb23db13177c49"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/evalr.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "518d1f79cdb7ea8c1ff00116de1f033b08865c65607bf0649936756b8227d3d5"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/spec.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "51ade36777a4681aa3e88eabe00ee458d753fc9666fbaf16468ad308f7ffaafd"
+  },
+  {
+   "file": "models_v2/gl3v/t2s5/calc.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "77597c7fa1a92d25a3a079cfcdf8c2b421cddf655a285f946c8bf10dafc52e8d"
+  },
+  {
+   "file": "models_v2/gl3v/t2/steps.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "23b39039d09ed11047531c3182c43881673ee715dc63adf1dee7346dc40c0029"
+  },
+  {
+   "file": "models_v2/gl3v/t2/ctx.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "23a70298eddfce8ae2caa56c9d3c78a93aae2b6ac022380e1b52486d9a92d3ac"
+  },
+  {
+   "file": "models_v2/gl3v/t2s4/sel.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0478668bdcddb9c3d4eae25b4c20365dbcd4e4f0fbdc4849e00e5bff1aa954fd"
+  },
+  {
+   "file": "models_v2/gl3v/kal/calc.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ed59e8a9d49d5f5a16c51ccaa09742c920d0a593c073249035f7867d62b3c027"
+  },
+  {
+   "file": "models_v2/gl3v/kal/pit.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "1f4accb378a1a6f678e600d6ec03e1bd8aab798499afd0cb3970f1a901553842"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "04518500143f1b66b8099bc2941f2a3629136d8246ce1dc732fa5bcb382ad4fe"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_table.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "b6aa081461f877d63a07d0b117ed5b1f421938d85ad55e534d56c1433d1f71e3"
+  },
+  {
+   "file": "models_v2/gl3v/common/evalq.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_extra.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "fab3d7dff81edca2d14cf7cda211d9530640b948ed3fe5fcb0027a6eb0511b9a"
+  },
+  {
+   "file": "models_v2/gl3v/stat/core.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0"
+  },
+  {
+   "file": "models_v2/gl3v/stat/series.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0cb5a0e5c48cfb52aae76eb7df2ecd375758812493c58c151fe6a0dccf1c0d98"
+  },
+  {
+   "file": "models_v2/gl3v/common/data.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46"
+  }
+ ],
+ "code_files_closure": [
+  {
+   "file": "models_v2/gl3v/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "59810e5f3ed65d98855b105ce1b0b18021061488b769c6ef2551e9a0e1a8dc77"
+  },
+  {
+   "file": "models_v2/gl3v/common/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "12f4fccabfab729c5d87a6a024b2e9b3a607bebb3eb1148091967d9f9ffaca10"
+  },
+  {
+   "file": "models_v2/gl3v/common/data.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ed16ad3627aedea04e0dd89c638c05bf4932903329e4a2b4d6288ed067759c46"
+  },
+  {
+   "file": "models_v2/gl3v/common/evalq.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "cb9f82be4242fe76431611d195f9fa4824128ce79a4ebc7ce16cb7c2f28480f4"
+  },
+  {
+   "file": "models_v2/gl3v/common/fix_h_s2.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "4f07a3817b0f4e5404ea299bc5dcc4fcc80d6125d9b7c729dfcae6c689bdcd31"
+  },
+  {
+   "file": "models_v2/gl3v/common/fix_h_src.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "6973e3c428cf65d4ab34657b66a451b3645eff14209b913734bc840d5b6c52b8"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "04518500143f1b66b8099bc2941f2a3629136d8246ce1dc732fa5bcb382ad4fe"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_extra.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "fab3d7dff81edca2d14cf7cda211d9530640b948ed3fe5fcb0027a6eb0511b9a"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_known_extra.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "aec9fb5e0ac612c7c74159be8ae24d396400b2e2cc65050831e840db76590ac2"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_series.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "948b7e5d9a122b21090766b66424c2055f591257119566da1c16ae2b7c119504"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_seven.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "65d236ed7be17571aea4852815dbaae820a50950239dd2c901ee607d2cdd200f"
+  },
+  {
+   "file": "models_v2/gl3v/common/m17_table.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "b6aa081461f877d63a07d0b117ed5b1f421938d85ad55e534d56c1433d1f71e3"
+  },
+  {
+   "file": "models_v2/gl3v/common/reestr.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "2c1d30edd70de2e59cee92b80011b3324e5199a34fcd813002d62eef16237f3f"
+  },
+  {
+   "file": "models_v2/gl3v/common/stats.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a472d260c7be50c19f6f01b30485e96c3ff11a8934f03fb0a083b10b02c7e73d"
+  },
+  {
+   "file": "models_v2/gl3v/common/wf.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "41142adde7e9b0fd2cd6cadc73d6fc2c13f3c7a2a70c9e3289686f881fa14279"
+  },
+  {
+   "file": "models_v2/gl3v/kal/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "688e0cc4075ae7be028a95ccdacf0bd4e0cb637b52a60f027513199375f8d3d3"
+  },
+  {
+   "file": "models_v2/gl3v/kal/calc.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ed59e8a9d49d5f5a16c51ccaa09742c920d0a593c073249035f7867d62b3c027"
+  },
+  {
+   "file": "models_v2/gl3v/kal/evalu.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "7be65531744766f4871f10c4317451cc0c22800d4bc670488187efd9a6fa434f"
+  },
+  {
+   "file": "models_v2/gl3v/kal/pit.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "1f4accb378a1a6f678e600d6ec03e1bd8aab798499afd0cb3970f1a901553842"
+  },
+  {
+   "file": "models_v2/gl3v/kal/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "6d0ae809b8725794b00676686ae66e9e18af2cd6cc45062e7925daeba603211e"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/decide.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "232f2b314626ad7b73da7b59aaa93300b0362601a0ddb37725b1dd96b269987f"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/frames.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "ff22082900ec8de6a9af1b73fce448c5e046b39d811ed968073dd51533af7708"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/report.py",
+   "in_ext": "1",
+   "in_old": "0",
+   "sha256": "987c47d9bc1782a5639e3795757206b880fbe11d108a1dae95cb23db13177c49"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/run.py",
+   "in_ext": "1",
+   "in_old": "0",
+   "sha256": "3670cac74d18413a130af5892ccf6c47327b8e1c153a7e829f1a8c7f77894059"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/series.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "79f7f6f8e4be8462f5c4999a07da9ecf51a07694a4060fac86206c1ce8a9774b"
+  },
+  {
+   "file": "models_v2/gl3v/lest_xg5/spec.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "f3dc5014f3bb135d5a851fd3ec1aefae8029427af8e1df73b8401ff54ac225e5"
+  },
+  {
+   "file": "models_v2/gl3v/m7/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "29f19a1d31975b595a125c5183dca82b2e4c277dd01c590452b095d58ff6f487"
+  },
+  {
+   "file": "models_v2/gl3v/m7/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "629d7813bbb9f1354f4b219a41a6a515774fd9462892d66e22aa7b99f0560040"
+  },
+  {
+   "file": "models_v2/gl3v/m7z/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/m7z/frz.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "37a7ff9ac3da6c6ac6388fa86a0adcdb7afa85b6750c39e34eb21435040e40e4"
+  },
+  {
+   "file": "models_v2/gl3v/stat/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "d7edccc3599a60449f814d4618bd718325f10ba5f11c2a7254ff399dc1731bb7"
+  },
+  {
+   "file": "models_v2/gl3v/stat/boot.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "3d843d0307d3469bb143ffff110b5c338f1e20e1c88e72b4dfaa22db1d841c00"
+  },
+  {
+   "file": "models_v2/gl3v/stat/core.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0fa7b2010d63d11867ae42f9a47df641f66b41540b86bc9c8afd2ea2643e0cd0"
+  },
+  {
+   "file": "models_v2/gl3v/stat/family.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "5d8e355980beedd884e41728ddebaf6fa1b3454ef551d8c64838fa01a1f77497"
+  },
+  {
+   "file": "models_v2/gl3v/stat/series.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0cb5a0e5c48cfb52aae76eb7df2ecd375758812493c58c151fe6a0dccf1c0d98"
+  },
+  {
+   "file": "models_v2/gl3v/t1/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t1/engine.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "b23fb8f6de32b1c5b6ab40c44faca407e4f803791b6a0f8e2824ddaf2afacb47"
+  },
+  {
+   "file": "models_v2/gl3v/t1/feat.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8"
+  },
+  {
+   "file": "models_v2/gl3v/t1/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "c52c9bd7911c558ead6280a8c5fa841910f623f670dd6546eb3ac16171e2fde7"
+  },
+  {
+   "file": "models_v2/gl3v/t1c10/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t1c10/c10_feat.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "7d08c32e3b0300ac032996a736228e0ef3446b81492e0d94855c16ecad490b6f"
+  },
+  {
+   "file": "models_v2/gl3v/t1c10/c10_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "57154b2dd61e3653da3f651160b6401affcb113752e223b92d12ad263d44b137"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/c2_bns.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "b58c4e59dd8d61975c59d82d2f6d3a7ebbcdb1eaa0f5a470f3e989b50cdc81d4"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/c2_engine.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a1e008882b0efeab40d74227bfcd2dceaad5b9706605a1154d21d48f5c3aa5b0"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/c2_feat.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "da10a4e1a112e7b3d839f18bb18306b41104de668fb0d0cd6275804bcfcf7eb5"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/c2_fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "15b424c0548b46ec78a95888619f67ff26ed01c8da2fee94e07ee768dbfaab4c"
+  },
+  {
+   "file": "models_v2/gl3v/t1c2/c2_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "4cabff900f200e6adb8fe6f66b572bdad3a72184d241a3960c279b5b2a1c4bf9"
+  },
+  {
+   "file": "models_v2/gl3v/t1s/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t1s/s_calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "84fe2a8b18082c9977e38b258192b045b82911ab03462af14829a009e37d1259"
+  },
+  {
+   "file": "models_v2/gl3v/t1s/s_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "61ecafacfe6535efb0da017a87ae23c870aad275b468a37122650b25cd232d90"
+  },
+  {
+   "file": "models_v2/gl3v/t1s2/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t1s2/s2_calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a39a4780d1817aa75ba31a299dd949ac7c60ca7ce3e26f737e6d9402bedb1736"
+  },
+  {
+   "file": "models_v2/gl3v/t1s2/s2_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a1e06251ea622386f05fae7d3b8b30ad1e3fd951d7ed7b1a0816872fd47184fe"
+  },
+  {
+   "file": "models_v2/gl3v/t1s3/s3_calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "0928a2a65f49e4a1dcd6fd20fbc42711cd0495d1549b45e344fd68905c8e11fd"
+  },
+  {
+   "file": "models_v2/gl3v/t1s3/s3_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "3bfe791d477a139199d9631a3e17b2d3e82010fdf37e630a3db7be2508fc71a2"
+  },
+  {
+   "file": "models_v2/gl3v/t1s4/s4_spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "14a1fd10013e50df0ab6641f9f738463974224dbce50ede2f3cc3e4e003eb7d3"
+  },
+  {
+   "file": "models_v2/gl3v/t1s5/calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "128ec5dacaae96d2780f3ec206eb74273b9dcac9dcc30a8000a39de2409a1818"
+  },
+  {
+   "file": "models_v2/gl3v/t1s5/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "546992d0f07add3b84650e06ed99019c772aa662765d804bff7d666a81c5c012"
+  },
+  {
+   "file": "models_v2/gl3v/t1s7/calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "4caadfc9218f2245dbeddfb003b4fa9ce35e422727dae942b133e7266afe4db9"
+  },
+  {
+   "file": "models_v2/gl3v/t1s7/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "1c201ab2501a0f0dc99bc9fa9ddff95ee9e634204aafa6f8af1e25f8d46274a7"
+  },
+  {
+   "file": "models_v2/gl3v/t2/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "372fdb5115e12df3c83241b318c7e2eb72a41870761145d706dfe16185343e71"
+  },
+  {
+   "file": "models_v2/gl3v/t2/core.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "ad3aed5178ae7fd8fe7f4bad74dcc4b3d6bca767471a843d85c90d347da394f6"
+  },
+  {
+   "file": "models_v2/gl3v/t2/ctx.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "23a70298eddfce8ae2caa56c9d3c78a93aae2b6ac022380e1b52486d9a92d3ac"
+  },
+  {
+   "file": "models_v2/gl3v/t2/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "877cc19053fdf96992971083698419852787be9137f2b67fad395aeaf5cb9018"
+  },
+  {
+   "file": "models_v2/gl3v/t2/steps.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "23b39039d09ed11047531c3182c43881673ee715dc63adf1dee7346dc40c0029"
+  },
+  {
+   "file": "models_v2/gl3v/t2s2/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t2s2/sel.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "2f3aeb4fe2a741c38f401dabe774afeee53a51155ebfa432bedd4a284cc8242f"
+  },
+  {
+   "file": "models_v2/gl3v/t2s2/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "9bc8a3035b4d03a49c8f4da37adfe0e298ce9974afe14dc6704c890c6bacd79c"
+  },
+  {
+   "file": "models_v2/gl3v/t2s4/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t2s4/reg.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "2deaa99ea5eb080f0c6f28f470d470867f27126f521949fb8b8bea05281c57cd"
+  },
+  {
+   "file": "models_v2/gl3v/t2s4/sel.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "0478668bdcddb9c3d4eae25b4c20365dbcd4e4f0fbdc4849e00e5bff1aa954fd"
+  },
+  {
+   "file": "models_v2/gl3v/t2s5/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t2s5/calc.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "77597c7fa1a92d25a3a079cfcdf8c2b421cddf655a285f946c8bf10dafc52e8d"
+  },
+  {
+   "file": "models_v2/gl3v/t2ust/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "3182cc7de95154cfd1751001c0bfcb229663b7ea7b6b88988b958c52ad9600ff"
+  },
+  {
+   "file": "models_v2/gl3v/t2ust/calc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a11a2ab061091e623b917aef2d1fc80d8667e63c9e495dcd5bcebf9448a32687"
+  },
+  {
+   "file": "models_v2/gl3v/t3/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "99d53f77d766ea22c1512fbf4f4597a86edd6d3e38a63b2a1e656c03785aac33"
+  },
+  {
+   "file": "models_v2/gl3v/t3/c2core.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "b6e0fa620877c18860842a4a2291c67a307212e132dd33054416cdcb6bac1a5b"
+  },
+  {
+   "file": "models_v2/gl3v/t3/c2dart.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "c34682d123af03d0f94ada18ed699793887985ee029cd8a60333b5f5b6e1020c"
+  },
+  {
+   "file": "models_v2/gl3v/t3/c2final.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "21506495ead2d852364ae035d9b5b04fb6a8b08f434af5d08e84a81fec4fe6b1"
+  },
+  {
+   "file": "models_v2/gl3v/t3/c2r6.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "597104c850b55103139dccd2a4d2e4f45429020bce84e7e378f0bbb2c4fa19ae"
+  },
+  {
+   "file": "models_v2/gl3v/t3/c2stage.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "26d34c9572238d7c9508c2613dc4358dfa6b407b1f8fbddf282c697761032d41"
+  },
+  {
+   "file": "models_v2/gl3v/t3/core.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "772ab6f1c384fa9be8880d3a55fc79db12f38b4b374aeffb06f8cb0dfff4c045"
+  },
+  {
+   "file": "models_v2/gl3v/t3/eng.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "cf695ae668c9d40dc342b03c88d90a575dcfd78d8d1dce1efb9f9a19a2f9a3c3"
+  },
+  {
+   "file": "models_v2/gl3v/t3/fstage.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "78c8523688d04d27c71990d7f526da63f176d173cc2457e3e06526d5ad6e7fa7"
+  },
+  {
+   "file": "models_v2/gl3v/t3/keys.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "12c4906f4c6114caa19b5937f4db396223f9d878cf308032430f248e5b3ed8e7"
+  },
+  {
+   "file": "models_v2/gl3v/t3/post.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "8603e5b28dcc1d4a816763afd90c77062bf19b31f4dc3b4e184a39a5111d15f4"
+  },
+  {
+   "file": "models_v2/gl3v/t3/s4.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "1014ce93851a8816f6720063742a7fb66f7afedfaec8ee6ab427d050ea3baf11"
+  },
+  {
+   "file": "models_v2/gl3v/t3/stage.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e50b7ca882dfc514718e0b0ee64a663ab7f5e37bfd86cb134a5977f49f1c13ad"
+  },
+  {
+   "file": "models_v2/gl3v/t3c3/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "62d890658a13c94a4d96bc4fe021e0c2ebb537e3cd05c28ddac2057e88409a52"
+  },
+  {
+   "file": "models_v2/gl3v/t3c3/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "6fc41ee87a281b401c11a1be34cb148ee16cf5bbb7a82933fdc1dfd46ffd69df"
+  },
+  {
+   "file": "models_v2/gl3v/t3c3/report.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "806ff78fef4e29d824df7d9b4ac57ac88e9f5763b1a25b7499ca9e29c8e0f7fc"
+  },
+  {
+   "file": "models_v2/gl3v/t3c5/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t3c5/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "85217c4d27e224736d080625298b8a5031c86e3af894bc8b16969723cf3e41d1"
+  },
+  {
+   "file": "models_v2/gl3v/t3c5/fix.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "3bf6eebf62cd1fc9685d4f6d6aaf4f56fdcf6279498e9385c017bc05f611de81"
+  },
+  {
+   "file": "models_v2/gl3v/t3c5/report.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "d36221e50c434a2489cdcffb263ae0deaaad1d2dabc63d9c88f8b2ec73314604"
+  },
+  {
+   "file": "models_v2/gl3v/t3c6/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t3c6/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "cfd4cfe7702118d94adf8b4a1e6d81fd3c0d38e2fa0fb6a5748e877f29b98e5f"
+  },
+  {
+   "file": "models_v2/gl3v/t3c6/report.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "883b632862e7686da49279bfedb278176ee1ee3d2b66d431f6c36d63d4aca11b"
+  },
+  {
+   "file": "models_v2/gl3v/t3s2/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t3s2/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "a39a58d0a26668dcd404b2e586df73d062c0b8b54d55295aa242785bae23b8a5"
+  },
+  {
+   "file": "models_v2/gl3v/t3s3/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t3s3/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "ace855561052504c4aa2525ec77043a6f71f55de70b3413d5f94baa770112620"
+  },
+  {
+   "file": "models_v2/gl3v/t3s4/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/t3s4/fit.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "c3db5afca9adb83b9b965035a4d4a87c6a93bba916a2907b50cf798e9dcd9400"
+  },
+  {
+   "file": "models_v2/gl3v/upr/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "adc348ad0d7a2461378c73ba0b7a3036790199660c5d489e9d8bc3c8ea30d06c"
+  },
+  {
+   "file": "models_v2/gl3v/upr/nums.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "d653bb7830f53a7250262eae4b8b94104fbc8133919f4f20894154c3782939e3"
+  },
+  {
+   "file": "models_v2/gl3v/upr/series.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "ecfa4be2fae1d39bb85de50fae590d1de7e373a6e078b674f85a5de6be32b219"
+  },
+  {
+   "file": "models_v2/gl3v/upr/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "7fd5502d4d0c36bfdad13ea10b1c5f2b5408ce73ce33598fa55cd41fffc5bae3"
+  },
+  {
+   "file": "models_v2/gl3v/upr11/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/upr11/gates.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "02f45eeab0137ef2ee2fd1409d3860ae267fb0c607cc3745438269b70e9a47d1"
+  },
+  {
+   "file": "models_v2/gl3v/upr11/harj.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "8d9201ae7317dd3dd36b2a78c27065d5ad72e657fc642b47f86f378ed960fb25"
+  },
+  {
+   "file": "models_v2/gl3v/upr11/lad.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "7c1ef1bac13da98702d48438823fda66e1b961005b8c768956a2e2d01f6ae52e"
+  },
+  {
+   "file": "models_v2/gl3v/upr11/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "bd3a691ae07d7738537699a5396881ac9b7f1224220282db438e8f89a3f94d50"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/evalr.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "518d1f79cdb7ea8c1ff00116de1f033b08865c65607bf0649936756b8227d3d5"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/gbm.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "9648bb3b7fd3b6ad16ef652f307a1757eef1c07d142df35c0895e6338265e5b1"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/harj.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e99416a7526abb42998f7f6604000f7277ddb6db01cfe9f691d442c21d892175"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/lad.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "bc6bedb408adb3e5d13faf83a86b6813f8071027352a9cc3e47972147cff9d2f"
+  },
+  {
+   "file": "models_v2/gl3v/upr8/spec.py",
+   "in_ext": "1",
+   "in_old": "1",
+   "sha256": "51ade36777a4681aa3e88eabe00ee458d753fc9666fbaf16468ad308f7ffaafd"
+  },
+  {
+   "file": "models_v2/gl3v/us/__init__.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "models_v2/gl3v/us/lgbc.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "9c11474f493bdfe2ab2c7e9b726f7f4d5e98450d3d3845024b37ee78493e1784"
+  },
+  {
+   "file": "models_v2/gl3v/us/spec.py",
+   "in_ext": "0",
+   "in_old": "0",
+   "sha256": "98755cca2ad3daa53dbdade43c8907397f08479931e76998f5e2e77ab7273baf"
+  }
+ ],
+ "code_sha_closure": "bcd6ffc11273d8aa0af0bc72bed6727503adc4d2895f2feebdbaa571cbbe4304",
+ "code_sha_ext": "ea7c25b948e0f0788dd728239d4da1f34069371d585f17c857e96124cf3caad1",
+ "code_sha_old": "1ccb7da386e89584dabeec06936ffb1a5f09cca5463b4e6db68649b6906d73a1",
+ "code_sha_old_equals_manifest": true,
+ "comparators": [
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet",
+   "sha256": "32e04799c559b32607c170d6597c021e6cce8f202c633373547e2034ed597aed",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json",
+   "sha256": "74d66d25b32f63ecfb1b6a1ac40e53fc275c6b30c0e9d9c37e0b968382b8b881",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet",
+   "sha256": "4ca05bfaaf54afec3ade53eef42d39a892940ba9457985466a3787b5b425df4b",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.json",
+   "sha256": "cca4a5605b28accc4d99f1bbd05f13abf511107c5528254df5cddc4daaa40559",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet",
+   "sha256": "c7c64e16d86c2194394431f09b19e52b88c8c1a4df51fe82d7541786f457181c",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.json",
+   "sha256": "02b4916f2e778b23e0213ad52d5a485b47c7de7c46f64b89fa601dba7e003f20",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet",
+   "sha256": "0869772b1be10ca7359128df31451f7823729dff2fe46ea5e115fcc00f1bcc38",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.json",
+   "sha256": "379b41e49a83e3d2292cc066eb2975499962dd7f75cbdcae9ff392c2ddef3888",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet",
+   "sha256": "8bea04590bd0821dd58f99e60f7483b32996fa3559abf5f7dea79dedab6d97e3",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.json",
+   "sha256": "0ae70fd025b2e82efd63fb65f9facd356c6be415ebc741c12ad355f059c52aeb",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet",
+   "sha256": "5b7bc2209757235133235ff43c33eedd4cab8f18019e47fb83eda5a9597a47eb",
+   "status": "есть"
+  },
+  {
+   "of": "I5",
+   "path": "data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.json",
+   "sha256": "d876487dc9e89c7261deab2285bdd5dd9c526d1a65f31e67de1aa12a9105efae",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_dev_s42.parquet",
+   "sha256": "588614ce135bfd786beb94855bc10bb0ba272a78a2839e5b8c421090e23ad017",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_dev_s43.parquet",
+   "sha256": "6153727635f01cbe8d7452cdf5e0485a02e1c8241b01913880352834dcf777a5",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_dev_s44.parquet",
+   "sha256": "ebe5bc00a6d8e104d2ca11d5e3c07f03f17932b7348b908612a0e3fe3d411e6e",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_add_s42.parquet",
+   "sha256": "9f6b247a97f5e5882ec048458950a11853bfd05f8bdd3e1e121ca71cfb7ea22a",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_add_s43.parquet",
+   "sha256": "d0461935cc14593b19173501d63fb3e5b54e1072719aec38a9f6217b33d0b940",
+   "status": "есть"
+  },
+  {
+   "of": "K2",
+   "path": "data/regen/gl3v/T2/T2S5.K2_h5_add_s44.parquet",
+   "sha256": "8593f243bf9d14d90357505b91a69e1215fbcab431d59a49957802c4503bf2e3",
+   "status": "есть"
+  },
+  {
+   "of": "D1",
+   "path": "data/regen/gl3v/U/T2S2/D1_h5_s42.parquet",
+   "sha256": "6827a4ac49770794fa13c80a8849ee2f33116ffd357da6cafcf7d56bfa2058f3",
+   "status": "есть"
+  },
+  {
+   "of": "D1",
+   "path": "data/regen/gl3v/U/T2S2/D1_h5_s43.parquet",
+   "sha256": "172c7a5968dfb7ace10733333d061b61f49657ec01b512ce955b8293ea3a2c2a",
+   "status": "есть"
+  },
+  {
+   "of": "D1",
+   "path": "data/regen/gl3v/U/T2S2/D1_h5_s44.parquet",
+   "sha256": "f4629cc546ad827e8ea60c41bac4e3b5768d7efa3987797280a2bcb355442973",
+   "status": "есть"
+  },
+  {
+   "of": "t_plus",
+   "path": "moex_volatility/data/features/features_all.parquet",
+   "sha256": "e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262",
+   "status": "есть"
+  }
+ ],
+ "fix_spec_rows": [
+  {
+   "decision": "версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: разница -0,039 % на full, p1 0,4000",
+   "h": "5",
+   "kl": "KL1",
+   "model": "XGBoost",
+   "rec": "нет",
+   "role": "extra:прежняя простая и рекомендованная (вытеснена LAD.XG5.XL6.К1 по Ж-348 п. 4)",
+   "series_id": "UPR8.XG5.I5",
+   "source": "patch",
+   "team": "T2"
+  },
+  {
+   "decision": "Ж-348 п. 4, LESTNICA.md (В2): LAD.XG5.XL6.К1 (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок 200 деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev 0,3793, full 0,6228 (строгое 0,6232); потеря +0,110 % против базы T2S5.K2; бумаг 15 из 17, лет 4 из 5, кризис -2,996 %; карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md",
+   "h": "5",
+   "kl": "KL1",
+   "model": "XGBoost",
+   "rec": "да",
+   "role": "simple",
+   "series_id": "LAD.XG5.XL6.К1",
+   "source": "new",
+   "team": "T2"
+  }
+ ],
+ "h": 5,
+ "id": "LAD.XG5.XL6.К1",
+ "id_note": "буква «К» кириллическая (U+041A), как в REESTR.csv и рядах",
+ "id_registry": {
+  "К0": "LAD.XG5.XL6.К0",
+  "К1": "LAD.XG5.XL6.К1"
+ },
+ "kl": "KL1",
+ "model": "XGBoost",
+ "numbers": {
+  "d1_dev": 0.37919987043312353,
+  "d1_dev_raw": 0.4047240352259033,
+  "d1_full": 0.6371003717670299,
+  "d1_full_raw": 0.7636550144739308,
+  "m17_dev": 0.3793442693493856,
+  "m17_dev_raw": 0.40473365628373975,
+  "m17_full": 0.6227651807698222,
+  "m17_full_raw": 0.7430021102666471,
+  "m17_full_strict": 0.6231621048151225
+ },
+ "readiness": [
+  {
+   "evidence": "h5_reestr.csv; h5_sha.csv",
+   "status": "выполнено",
+   "step": "1",
+   "what": "ряды XL6 посчитаны; регистрации К0/К1 (`reg`) раньше `res`"
+  },
+  {
+   "evidence": "в FIX_R4_SPEC.csv нет строки LAD.XG5.XL6.К1; заготовка — ZAMOROZKA.md",
+   "status": "остаётся",
+   "step": "2",
+   "what": "строка в `FIX/FIX_R4_SPEC.csv` через наложение `FIX_R<N>_SPEC.csv` (роль версии)"
+  },
+  {
+   "evidence": "строк LAD в KAL_OSN.csv: 0; заготовка чисел — ZAMOROZKA.md",
+   "status": "остаётся",
+   "step": "3",
+   "what": "числа версии в `KAL/KAL_OSN.csv` или `FIX_READY.md` (М17 dev / full, D1)"
+  },
+  {
+   "evidence": "строк LAD.XG5.XL6.К1 в VERIFY_STATUS_ITOG.csv: 0; проверка H5 — отдельный агент (PRAVILA п. 0.11)",
+   "status": "остаётся",
+   "step": "4",
+   "what": "независимая проверка: строка в `VERIFY_STATUS_ITOG.csv` и `VERIFY_*.md`"
+  },
+  {
+   "evidence": "`lest_xg5.report.check()` (выполнен): check: ok",
+   "status": "выполнено",
+   "step": "5",
+   "what": "метаданные и критерий: `RESHENIE.csv`, `REZULTAT.md`, `MANIFEST.json` есть; `lest_xg5.run --check` зелёный в этой копии"
+  },
+  {
+   "evidence": "('LAD.XG5.XL6.К1', 5) в fix_h_r4.NEW: False; `fix_h_src.raw_files`: 0 файлов (имена рядов LEST.XG5.XL6_* другого образца)",
+   "status": "остаётся",
+   "step": "6",
+   "what": "обработчик версии в `common/fix_h_r4.NEW` (образец `fix_h_s12.NEW`): без него `fix_h --plan 5` версию не видит"
+  },
+  {
+   "evidence": "plan() файлов не пишет (запись — freeze и merge_overlay); XL6 в план не входит, пока нет шагов 2, 3, 4, 6; `--freeze` — дирижёр основной линии",
+   "status": "остаётся",
+   "step": "7",
+   "what": "`fix_h --plan 5` («Готово к заморозке: да»), затем `--freeze 5 REV` и `--check 5`"
+  }
+ ],
+ "registry": [
+  {
+   "id": "LAD.XG5.XL6.К0",
+   "ok": "1",
+   "reg_pos": "6240",
+   "reg_time": "2026-12-03T23:06:30",
+   "res_pos": "6254",
+   "res_time": "2026-12-03T23:06:42",
+   "same_code_sha": "1",
+   "series_code_sha_eq_reg": "1"
+  },
+  {
+   "id": "LAD.XG5.XL6.К1",
+   "ok": "1",
+   "reg_pos": "6241",
+   "reg_time": "2026-12-03T23:06:30",
+   "res_pos": "6255",
+   "res_time": "2026-12-03T23:06:42",
+   "same_code_sha": "1",
+   "series_code_sha_eq_reg": "1"
+  }
+ ],
+ "reproducibility_note": "Побитная воспроизводимость рядов зависит от файла порядка строк (он задаёт порядок строк обучения и тем самым subsample XGBoost) и от версии xgboost; при замене любого из них ряды могут отличаться (проверка H5, разделы 2 и 7 `VERIFY_H5.md`); критерий сохранности — sha256 рядов (раздел 3 `ZAMOROZKA.md`).",
+ "role_proposal": {
+  "exact": "T2S2.D1 (без изменений)",
+  "replaces": "UPR8.XG5.I5 (остаётся отдельной строкой, роль extra)",
+  "simple_and_recommended": "LAD.XG5.XL6.К1"
+ },
+ "series": [
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet",
+   "sha256": "3738840f62d5a24e05b39631e6468d2566eca23d8d1cba37c67af8015dc459e4"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json",
+   "sha256": "eb7fe0103bb598b9a2ad5cf2b205082d5c8dc90f614912d8c4456cf54d3b9e70"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet",
+   "sha256": "4244fb1308bdb7a9cb939a9913810c515f671cccf23aa4cdd31bc4610a29dfff"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.json",
+   "sha256": "f50347081d504efaba6afc9ac051d9abd3b854f8dca1d94071b3b437547bb9dc"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet",
+   "sha256": "23f1e407922fa308d1706954007e05365ac685eb9803144310c9f2992d6dfce9"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.json",
+   "sha256": "258aa20dd3e09fb8f7adde7371d950280c36d8c41b1a895bfcb56bcf79ef64bb"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.parquet",
+   "sha256": "d9761e0fbacca1dfa6a4f4193c06c6e9dec814690e583206cf60b5a3337582cc"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.json",
+   "sha256": "f09772cc77006d49b431e3b912dd00086f92ffc89cf190accd092387990d8297"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.parquet",
+   "sha256": "a335b3371045553ff71e936b6a0b73001baa90f6af3166de0efe55045af73b11"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.json",
+   "sha256": "13638fbf1e07bec71f0feab2574179789411b1e2cae5047b8796de31cab0a645"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.parquet",
+   "sha256": "e0169b1712283f9733930e6c5089112d6d5145606e4873c161797af328d2b09c"
+  },
+  {
+   "kind": "series",
+   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.json",
+   "sha256": "2438e149c1fa54eb156b7c8f927d63c40654a01a3871dbe4fa9921886f3220a1"
+  }
+ ],
+ "team": "T2",
+ "verify_status_row": {
+  "sha256": "4dae265f790ace7b643536af0689d27441b59369b81c4628e4752b5b8aa9213f",
+  "вердикт": "воспроизведено с замечаниями",
+  "время": "<ДД.ММ ЧЧ:ММ — время записи строки дирижёром>",
+  "объект": "LAD.XG5.XL6.К1",
+  "примечание": "docs/plany/xgb/proverki/VERIFY_H5.md: числа, ряды, переобучение, В2, PIT и пакет заморозки подтверждены; замечаний, меняющих числа или решение, нет; есть слабые места в охране (тесты автора не ловят 2 мутанта, code_sha не покрывает HP)."
+ },
+ "x0_order": {
+  "path": "data/regen/gl3v/T2/x0_order.parquet",
+  "sha256": "ecd1abfc3c006a196fc405a5347badd50fc55ae00f5bf748d4ccff882379cfb6"
+ },
+ "xgboost_version": "2.1.4"
+}

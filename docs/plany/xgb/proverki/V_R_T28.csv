@@ -1,0 +1,25 @@
+h,параметр,исходная_моя,исходная_автор,итог_моя,итог_автор,исх_ок,итог_ок,диапазон_ок,флаги_ок
+1,max_depth,8.0,8,4.0,4,True,True,True,True
+1,learning_rate,0.030137739058209823,0.0301377,0.030137739058209823,0.0301377,True,True,True,True
+1,subsample,0.5523686499861999,0.552369,0.5523686499861999,0.552369,True,True,True,True
+1,colsample_bytree,0.7371693920326022,0.737169,0.7371693920326022,0.737169,True,True,True,True
+1,min_child_weight,8.0,8,8.0,8,True,True,True,True
+1,reg_alpha,0.42682164527182426,0.426822,0.42682164527182426,0.426822,True,True,True,True
+1,reg_lambda,7.933782401368643e-06,7.93378e-06,7.933782401368643e-06,7.93378e-06,True,True,True,True
+1,n_estimators,764.0,764 (потолок; ES patience 50),120.0,"120 (фиксировано, без ES)",True,True,True,True
+5,max_depth,10.0,10,1.0,1,True,True,True,True
+5,learning_rate,0.012332776993526,0.0123328,0.04,0.04,True,True,True,True
+5,subsample,0.7102404860724276,0.71024,0.7,0.7,True,True,True,True
+5,colsample_bytree,0.9272420429255714,0.927242,0.6,0.6,True,True,True,True
+5,min_child_weight,1.0,1,20.0,20,True,True,True,True
+5,reg_alpha,6.071223797469798,6.07122,0.1,0.1,True,True,True,True
+5,reg_lambda,0.00030860021719517826,0.0003086,1.0,1,True,True,True,True
+5,n_estimators,96.0,96 (потолок; ES patience 50),200.0,200 (потолок ES),True,True,True,True
+22,max_depth,12.0,12,3.0,3,True,True,True,True
+22,learning_rate,0.009724532011900608,0.00972453,0.009724532011900608,0.00972453,True,True,True,True
+22,subsample,0.6399995409280457,0.64,0.6399995409280457,0.64,True,True,True,True
+22,colsample_bytree,0.7473545294826871,0.747355,0.7473545294826871,0.747355,True,True,True,True
+22,min_child_weight,5.0,5,5.0,5,True,True,True,True
+22,reg_alpha,0.6137488788750699,0.613749,0.6137488788750699,0.613749,True,True,True,True
+22,reg_lambda,3.275619579979364e-08,3.27562e-08,3.275619579979364e-08,3.27562e-08,True,True,True,True
+22,n_estimators,51.0,51 (потолок; ES patience 50),51.0,51 (потолок ES),True,True,True,True

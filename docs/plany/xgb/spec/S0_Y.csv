@@ -1,0 +1,13 @@
+h,compare,other_id,n_common,share_equal,share_close,max_abs,max_rel
+1,печатный XGBoost против cur,UPR8.XG1.I120,39492,1.0,1.0,0.0,0.0
+1,печатный XGBoost против har_exact,T1-FULL-FINAL,39492,1.0,1.0,0.0,0.0
+1,печатный XGBoost против har_simple,UPR11.HJ1.R9,39492,1.0,1.0,0.0,0.0
+1,печатный XGBoost против har_print,har_h1_annual.parquet,39492,1.0,1.0,0.0,0.0
+5,печатный XGBoost против cur,LAD.XG5.XL6.К1,39492,1.0,1.0,0.0,0.0
+5,печатный XGBoost против cur_i5,UPR8.XG5.I5,39492,1.0,1.0,0.0,0.0
+5,печатный XGBoost против har_exact,T1c10.E1,39492,1.0,1.0,0.0,0.0
+5,печатный XGBoost против har_simple,UPR11.HJ5.S1,39492,1.0,1.0,0.0,0.0
+5,печатный XGBoost против har_print,har_h5_annual.parquet,39492,1.0,1.0,0.0,0.0
+22,печатный XGBoost против cur,UPR8.XG22.L6,39492,1.0,1.0,0.0,0.0
+22,печатный XGBoost против har_exact,UPR8.HJ22.N1,39492,1.0,1.0,0.0,0.0
+22,печатный XGBoost против har_print,har_h22_annual.parquet,39492,1.0,1.0,0.0,0.0

@@ -1,0 +1,8 @@
+step,what,status,evidence
+1,ряды XL6 посчитаны; регистрации К0/К1 (`reg`) раньше `res`,выполнено,h5_reestr.csv; h5_sha.csv
+2,строка в `FIX/FIX_R4_SPEC.csv` через наложение `FIX_R<N>_SPEC.csv` (роль версии),остаётся,в FIX_R4_SPEC.csv нет строки LAD.XG5.XL6.К1; заготовка — ZAMOROZKA.md
+3,"числа версии в `KAL/KAL_OSN.csv` или `FIX_READY.md` (М17 dev / full, D1)",остаётся,строк LAD в KAL_OSN.csv: 0; заготовка чисел — ZAMOROZKA.md
+4,независимая проверка: строка в `VERIFY_STATUS_ITOG.csv` и `VERIFY_*.md`,остаётся,строк LAD.XG5.XL6.К1 в VERIFY_STATUS_ITOG.csv: 0; проверка H5 — отдельный агент (PRAVILA п. 0.11)
+5,"метаданные и критерий: `RESHENIE.csv`, `REZULTAT.md`, `MANIFEST.json` есть; `lest_xg5.run --check` зелёный в этой копии",выполнено,`lest_xg5.report.check()` (выполнен): check: ok
+6,обработчик версии в `common/fix_h_r4.NEW` (образец `fix_h_s12.NEW`): без него `fix_h --plan 5` версию не видит,остаётся,"('LAD.XG5.XL6.К1', 5) в fix_h_r4.NEW: False; `fix_h_src.raw_files`: 0 файлов (имена рядов LEST.XG5.XL6_* другого образца)"
+7,"`fix_h --plan 5` («Готово к заморозке: да»), затем `--freeze 5 REV` и `--check 5`",остаётся,"plan() файлов не пишет (запись — freeze и merge_overlay); XL6 в план не входит, пока нет шагов 2, 3, 4, 6; `--freeze` — дирижёр основной линии"
