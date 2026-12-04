@@ -25,6 +25,7 @@ STEP = {"vote10": 10, "mean5": 5, "mean10": 10, "mean30": 30}
 NSETS = {"vote30": 30, "vote100": 100, "mean30": 30, "single": 1}              # сколько наборов в ансамбле (по умолчанию 10)
 NARROW = {"S3": {"dc_window": [15, 20, 25]}, "S4": {"atr_period": [10, 14], "multiplier": [2.5, 3.0, 3.5]}}
 LIT_SP = {"S3": {"dc_window": 20}, "S4": {"atr_period": 10, "multiplier": 3.0}}
+RATE_COMMON = ("rankx", "rank_medx")                                            # способы выбора общих параметров с избыточным Шарпом (нужна ставка до 1 января Y)
 
 
 def code_dir():
@@ -277,7 +278,7 @@ def eval_sets(ctx, sid, sets, cfg, Y):
         return None
     start, te, me = w
     mask = make_mask(ctx.n, start, me)
-    rate = train_rate(ctx, start, me, Y) if cfg.common == "rankx" else None
+    rate = train_rate(ctx, start, me, Y) if cfg.common in RATE_COMMON else None
     raw, out = {}, []
     for sp, rm, ep in sets:
         k = (tuple(sorted(sp.items())), str(sorted(rm.items())))
@@ -297,7 +298,7 @@ def extra_of(ctx, cfg, pos, mask, rate):
     c = cfg.common
     if c == "port":
         return net_series(ctx, pos, mask, cfg.comm)
-    if c == "rankx":
+    if c in RATE_COMMON:
         return excess_sharpe(pos[mask], ctx.lr[mask], cfg.comm, *rate)
     if c == "rankw":
         return weighted_sharpe(net_series(ctx, pos, mask, cfg.comm))

@@ -1,6 +1,7 @@
 """Л15: текст CHEST_ITOG.md целиком из реестра, выходов вариантов и csv chest/itog/, chest/krug3/. Чисел от руки нет."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -11,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import a_itog_lib as AI  # noqa: E402
 import chest_doc as CD  # noqa: E402
 import chest_doc2 as D2  # noqa: E402
-import chest_doc4 as D4  # noqa: E402
 import chest_itog as IT  # noqa: E402
 import chest_lib as CL  # noqa: E402
 
@@ -130,12 +130,13 @@ def _sec_boot():
 
 
 def _sec_d(b, r):
-    ds, hh = _csv("dsr.csv"), _csv("chestnaya_polovina56.csv")
+    ds, hh = _csv("dsr.csv"), _csv(IT.hfile(len(r)))
     N = int(ds["N"].iloc[0])
+    nz = int(r["name"].str.endswith("-zap").sum())
     L = [f"## (г) DSR с N = {N} и честная половина по всем {N}", "", f"### DSR избыточного Шарпа портфеля {b['name']} (N = {N})", "",
          f"Формула (Bailey, López de Prado 2014), шкала одного дня: SR = SR_год/√252; V = дисперсия (ddof = 1) годовых избыточных Шарпов всех {N} попыток той же стратегии, /252; "
          "SR0 = √V · ((1 − γ)·Φ⁻¹(1 − 1/N) + γ·Φ⁻¹(1 − 1/(N·e))), γ = 0,5772; DSR = Φ((SR − SR0)·√(T − 1) / √(1 − g3·SR + (g4 − 1)/4·SR²)); g3, g4 — асимметрия и эксцесс (не избыточный) "
-         "дневного ряда `excess_ret` портфеля ALL/EW лучшего, T — число дней ряда. Попытки — 54 нумерованных варианта и две строки «-zap» (R-040-zap, R-005-zap; попытки 37, 38).", ""]
+         f"дневного ряда `excess_ret` портфеля ALL/EW лучшего, T — число дней ряда. Попытки — {N - nz} нумерованных вариантов и {nz} строки «-zap» (R-040-zap, R-005-zap; попытки 37, 38).", ""]
     L += CD.table(["страт.", "Шарп (ряд)", "Шарп (реестр)", "T", "g3", "g4", "N", "дисперсия Шарпов", "минимум / максимум по попыткам", "SR0 (год)", "DSR"],
                   [(x.strategy, F(x.sharpe_series), F(x.sharpe_reestr), x.T, F(x.skew), F(x.kurt), x.N, F(x.var_trials_annual, 4), f"{x.trials_min:.3f} / {x.trials_max:.3f}",
                     F(x.sr0_annual), F(x.dsr, 4)) for x in ds.itertuples()])
@@ -174,7 +175,7 @@ def _sec_e(b, r):
 
 def _sec_f(r):
     t = r.sort_values(["mera_pct", "num"])
-    rows = [(i, x.num, x.name, "круг 1, режим «как в заплате» (попытка 37 / 38)" if x.name.endswith("-zap") else D4.circle_of(int(x.num)), F(x.mera_pct, 1),
+    rows = [(i, x.num, x.name, "круг 1, режим «как в заплате» (попытка 37 / 38)" if x.name.endswith("-zap") else f"круг {CL.circle_of(int(x.num))}", F(x.mera_pct, 1),
              D2.PL[int(x.planka)]) for i, x in enumerate(t.itertuples(), 1)]
     return [f"## (е) Полный реестр {len(r)} попыток по возрастанию меры", "",
             "Попытки 1 и 2 посчитаны в двух режимах стыка (строки «-zap» — попытки 37, 38); номер строки реестра у них 1 и 2. Реестр только дописывается — "
@@ -184,13 +185,14 @@ def _sec_f(r):
 def itog_md(reestr=None):
     r = CL.read_reestr() if reestr is None else reestr
     L = ["# CHEST_ITOG — итог по лучшему из всех попыток: честный отбор параметров A (S3, S4), Т-003", ""]
-    if len(r) != IT.N_TRIALS or not (I / "manifest.json").exists():
-        return "\n".join(L + ["Итог ещё не посчитан (`chest.py --run krug4`, затем `chest.py --itog`).", ""]) + "\n"
+    if len(r) != CL.n_expected(r["name"]) or not (I / "manifest.json").exists() or json.loads((I / "manifest.json").read_text()).get("n_trials") != len(r):
+        return "\n".join(L + ["Итог ещё не посчитан (`chest.py --run krugN`, затем `chest.py --itog`)."
+                              + (" Итог в каталоге относится к другому числу попыток." if (I / "manifest.json").exists() else ""), ""]) + "\n"
     b = IT.best_of(r)
     cfg = CL.all_cfgs()[b["name"]]
     L += [f"Статус: **потолок** — лучший выбран по мере на оцениваемых годах 2022–2025 из {len(r)} попыток (N = {len(r)}); числа в диссертацию не идут. Правило, цели и сетки — "
           "`CHEST_KARTOCHKA.md` (не менялись). Только подход A, S3 и S4, дневной ТФ; параметры года Y — только по барам < 1 января Y; данные позже 27.02.2026 не читались.", "",
-          f"**Лучший из {len(r)}: {b['name']} (№ {int(b['num'])}, {D4.circle_of(int(b['num']))})**, мера {b['mera_pct']:.1f} %, планка: {D2.PL[int(b['planka'])] if b['planka'] else 'ни одна'}; "
+          f"**Лучший из {len(r)}: {b['name']} (№ {int(b['num'])}, круг {CL.circle_of(int(b['num']))})**, мера {b['mera_pct']:.1f} %, планка: {D2.PL[int(b['planka'])] if b['planka'] else 'ни одна'}; "
           f"меру задаёт {D2.worst_txt(b)}. Конфигурация: {cfg.describe()}.", ""]
     L += _sec_a(b) + _sec_b(cfg) + _sec_c(b) + _sec_d(b, r) + _sec_e(b, r) + _sec_f(r)
     return "\n".join(L) + "\n"

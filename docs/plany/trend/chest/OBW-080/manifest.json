@@ -1,0 +1,40 @@
+{
+ "name": "OBW-080",
+ "num": 60,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 0.80 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: средний ранг; пул кандидатов — вся грубая сетка (сигнал × каждая 3-я комбинация управления риском, исполнение — первый элемент сетки)",
+ "cfg": {
+  "name": "OBW-080",
+  "num": "60",
+  "comm": "0.008",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "rank",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "grid",
+  "derived": "",
+  "years": "()"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 81.6,
+ "sum_sec": 55.9,
+ "started": "2026-12-05 00:54:15",
+ "sha256": {
+  "daily_positions.parquet": "b180fa4a0afb04fc58692cbfa0d00f2443ddda8dbe510a9f21a1d569adac2f71",
+  "params.csv": "ee8557e8f422d2b4a618e9ea8520ddb2ee3f0ffa917e9a62cd4ac34374ea2f5a"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

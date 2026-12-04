@@ -31,7 +31,8 @@ COMMON_RU = {"rank": "средний ранг", "ust": "доля прибыль�
              "cell": "средний ранг по ячейкам (бумага × календарный год обучения), Шарп ячейки",
              "rank_med": "медианный ранг по бумагам", "rank_p80": "80-й процентиль рангов по бумагам",
              "sector": "средний ранг внутри отраслевой группы (пять групп; свои наборы у каждой группы)",
-             "rankw": "средний ранг по Шарпу с экспоненциальными весами дней (полураспад 504 сессии)"}
+             "rankw": "средний ранг по Шарпу с экспоненциальными весами дней (полураспад 504 сессии)",
+             "rank_medx": "медианный ранг по бумагам по избыточному Шарпу (ставка — ряд репозитория, даты до 1 января Y)"}
 GROUPS = {"нефть и газ": ("LKOH", "TATN", "NVTK"), "финансы": ("SBER", "VTBR", "MOEX"), "энергетика": ("HYDR", "IRAO", "OGKB"),
           "сырьё": ("ALRS", "MTLR", "PHOR"), "прочие": ("MGNT", "MTSS", "RTKM", "AFLT", "LSRG")}
 HALF_LIFE = 504                                  # полураспад весов дней: 2 года × 252 сессии
@@ -62,7 +63,7 @@ class Cfg:
     main_filter: bool = True
     ensemble: str = "vote10"                     # vote10 | mean5 | mean10 | vote30 | vote100 (общие) | gridmean | gridvote (без отбора, вся грубая сетка)
     sig: str = "full"                            # full | narrow
-    common: str = ""                             # "" | rank | ust | port | rank_ret | rank_rr | rankx | cell | rank_med | rank_p80 | sector | rankw (круг 3)
+    common: str = ""                             # "" | rank | ust | port | rank_ret | rank_rr | rankx | cell | rank_med | rank_p80 | sector | rankw (круг 3) | rank_medx (круг 5)
     lit: bool = False
     vse: bool = False                            # круг 2: без отбора, вся грубая сетка (сигнал × каждая 3-я комбинация риска), исполнение как в LIT
     note: str = ""
@@ -155,6 +156,41 @@ def krug4():
             Cfg(name="OBM-080", num=55, comm=0.0080, common="rank_med"), Cfg(name="OBU30-040", num=56, common="rank", ensemble="mean30")]
 
 
+def krug5():
+    """10 вариантов карточки (CHEST_KARTOCHKA.md, круг 5, № 57–66) в порядке номеров. Все с баром стыка «исключён»; все из имеющихся осей движка: комиссия отбора
+    0,80 / 1,20 / 1,60 %, медианный и средний ранг, пул — вся грубая сетка, отношение доходности к просадке, среднее позиций 10, по бумаге, одни параметры по
+    2014–2021, избыточный критерий (№ 66 — медианный ранг по избыточному Шарпу: способ выбора `rank_medx` = ранг по `rankx` + свёртка `rank_med`)."""
+    return [Cfg(name="OBM-120", num=57, comm=0.0120, common="rank_med"), Cfg(name="OBM-160", num=58, comm=0.0160, common="rank_med"),
+            Cfg(name="OB-120", num=59, comm=0.0120, common="rank"),
+            Cfg(name="OBW-080", num=60, comm=0.0080, common="rank", pool="grid"), Cfg(name="OBWM-080", num=61, comm=0.0080, common="rank_med", pool="grid"),
+            Cfg(name="OBK-080", num=62, comm=0.0080, common="rank_rr"), Cfg(name="OBU10-080", num=63, comm=0.0080, common="rank", ensemble="mean10"),
+            Cfg(name="R-080", num=64, comm=0.0080), Cfg(name="OBMF21-080", num=65, comm=0.0080, window="fixed", common="rank_med"),
+            Cfg(name="OBMX-080", num=66, comm=0.0080, common="rank_medx")]
+
+
+def circles():
+    """Круги карточки {номер: функция сетки}. Новый круг N — функция `krugN` выше и одна строка здесь; всё остальное (запуск, сводка, итог, проверка) — по этому списку."""
+    return {1: krug1, 2: krug2, 3: krug3, 4: krug4, 5: krug5}
+
+
+def circle_nums(n):
+    """(наименьший, наибольший) номер варианта круга n."""
+    nums = [c.num for c in circles()[n]()]
+    return min(nums), max(nums)
+
+
+def circle_of(num):
+    """Номер круга по номеру варианта (номера 37, 38 — «-zap», в реестре они под номерами 1, 2, то есть в круге 1)."""
+    return next(n for n in circles() if circle_nums(n)[0] <= num <= circle_nums(n)[1])
+
+
+def n_expected(names):
+    """Сколько попыток должно быть в реестре, когда посчитаны все круги до последнего начатого: варианты кругов 1…k и строки «-zap» (попытки 37, 38)."""
+    have = set(names)
+    last = max((n for n, f in circles().items() if any(c.name in have for c in f())), default=0)
+    return sum(len(f()) for n, f in circles().items() if n <= last) + (len(zaplata()) if last else 0)
+
+
 def zaplata():
     """Режим «как в заплате» для № 1, 2 (бар не исключён) — сверка с do_goda_Y, do_goda_Y_kom_005 и строками б, г A_ITOG.md."""
     return [replace(c, name=c.name + "-zap", bar="zaplata", note="как в заплате (сверка)") for c in krug1()[:2]]
@@ -165,7 +201,7 @@ def baza_code():
 
 
 def all_cfgs():
-    return {c.name: c for c in krug1() + krug2() + krug3() + krug4() + zaplata()}
+    return {c.name: c for c in [c for f in circles().values() for c in f()] + zaplata()}
 
 
 # ---------------------------------------------------------------- цели, мера, планки

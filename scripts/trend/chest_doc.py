@@ -292,9 +292,11 @@ def write_all():
     import chest_doc3 as D3
     import chest_doc4 as D4
     import chest_itog_doc as ID
+    import chest_krug as KR
     D2.write_all()
     D3.write_all()
     D4.write_all()
+    KR.write_all()
     return ID.write_all()
 
 

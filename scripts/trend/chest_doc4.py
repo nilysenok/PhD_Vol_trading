@@ -122,6 +122,7 @@ def _verdict(r, rk):
 
 def krug4_md(reestr=None):
     r = CL.read_reestr() if reestr is None else reestr
+    r = r[r["num"] <= 56]                                                                  # круг 5 (№ 57–66) — в CHEST_KRUG5.md (chest_krug.py); этот текст не меняется
     rk = r[~r["name"].str.endswith("-zap") & (r["num"] > 0)]
     r4 = rk[rk["num"] >= 49].sort_values("num")
     L = ["# CHEST_KRUG4 — круг 4: честный отбор параметров A (S3, S4), Т-003", ""]

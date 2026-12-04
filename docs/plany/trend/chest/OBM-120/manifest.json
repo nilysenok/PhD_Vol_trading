@@ -1,0 +1,41 @@
+{
+ "name": "OBM-120",
+ "num": 57,
+ "config": "окно: с начала данных до 1 января Y; комиссия отбора 1.20 %; бар на стыке: исключён; критерий: Шарп после комиссии; основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: медианный ранг по бумагам",
+ "cfg": {
+  "name": "OBM-120",
+  "num": "57",
+  "comm": "0.012",
+  "window": "expand",
+  "K": "0",
+  "bar": "excl",
+  "criterion": "sharpe",
+  "main_filter": "True",
+  "ensemble": "vote10",
+  "sig": "full",
+  "common": "rank_med",
+  "lit": "False",
+  "vse": "False",
+  "note": "",
+  "pool": "top30",
+  "derived": "",
+  "years": "()"
+ },
+ "commit": "c22a4b367",
+ "cutoff": "2026-02-27",
+ "workers": 2,
+ "wall_sec": 108.9,
+ "sum_sec": 158.6,
+ "started": "2026-12-05 00:51:17",
+ "sha256": {
+  "daily_positions.parquet": "bc06e0ec7e700e273ae04050431058d4ffe3b70af7cd3ef3100290bf491348e7",
+  "params.csv": "fe26d043efd7a5bb55be505cad1376f94212d321e1c9cf751ea6bb685863b274",
+  "diag.csv": "6def8734de61c1533c2ec9090ff6070cd08093e5e972b04f77133d67961687ed"
+ },
+ "code_sha256": {
+  "strategies_walkforward_v4.py@c22a4b367": "4ed96c72644e6ca19f895d59ffb84882330e34325e8d89f5d8953ca974ec03ea"
+ },
+ "data_sha256": {
+  "ohlcv_daily_full.parquet": "5453fb8f15b96ffbf7ecb4944db659161f29caef521fb15263a474e9168ca400"
+ }
+}

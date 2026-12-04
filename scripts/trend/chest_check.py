@@ -84,8 +84,11 @@ def _docs(bad):
     import chest_doc3 as D3
     import chest_doc4 as D4
     import chest_itog_doc as ID
+    import chest_krug as KR
+    r = CL.read_reestr()
+    later = [(f"CHEST_KRUG{n}.md", lambda n=n: KR.krug_md(n)) for n in CL.circles() if n >= KR.FIRST and KR.complete(n, r)]      # посчитанные круги 5, 6, …
     for fn, text in (("CHEST_RAZBOR.md", CD.razbor_md), ("CHEST_KRUG1.md", CD.krug1_md), ("CHEST_KRUG2.md", D2.krug2_md), ("CHEST_KRUG3.md", D3.krug3_md),
-                     ("CHEST_KRUG4.md", D4.krug4_md), ("CHEST_ITOG.md", ID.itog_md)):
+                     ("CHEST_KRUG4.md", D4.krug4_md), *later, ("CHEST_ITOG.md", ID.itog_md)):
         p = CD.TREND / fn
         if not p.exists() or p.read_text() != text():
             bad.append(f"{fn} не равен пересборке из выходов")

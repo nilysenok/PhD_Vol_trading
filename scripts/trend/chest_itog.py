@@ -1,6 +1,9 @@
-"""Л15 (Т-003): итог по лучшему из всех 56 — устойчивость (Шарп по годам, «без бумаги» двумя способами, сдвиг параметров на шаг сетки, блочный бутстрап),
-DSR с N = 56, честная половина по всем 56. Счёт пишет csv в docs/plany/trend/chest/itog/; текст CHEST_ITOG.md — chest_itog_doc.py из этих csv и реестра.
-Ничего не подбирается: лучший — по правилу карточки (наименьшая мера среди 56). Данные позже 27.02.2026 не читаются."""
+"""Л15, Л16 (Т-003): итог по лучшему из всех попыток реестра — устойчивость (Шарп по годам, «без бумаги» двумя способами, сдвиг параметров на шаг сетки, блочный бутстрап),
+DSR с N = числу попыток, честная половина по всем попыткам. Число попыток и круги — из реестра и `chest_lib.circles()` (новый круг ничего здесь не меняет).
+Счёт пишет csv в docs/plany/trend/chest/itog/ (честная половина — `podperiodyN.csv`, `chestnaya_polovinaN.csv`: файлы прежних N остаются);
+текст CHEST_ITOG.md — chest_itog_doc.py из этих csv и реестра. Ничего не подбирается: лучший — по правилу карточки (наименьшая мера среди нумерованных).
+Если лучший не сменился (имя и sha позиций совпали с манифестом), тяжёлые части (по годам, бутстрап, без бумаги, сдвиг) не пересчитываются — берутся прежние csv;
+`--check` всё равно пересчитывает их и сверяет. Данные позже 27.02.2026 не читаются."""
 from __future__ import annotations
 
 import json
@@ -20,14 +23,24 @@ import chest_lib as CL  # noqa: E402
 import chest_run as CR  # noqa: E402
 
 DIR = CL.OUT / "itog"
-N_TRIALS = 56
+HEAVY = ("po_godam.csv", "bootstrap.csv", "baza.csv", "bez_bumagi.csv", "sdvig.csv")      # не зависят от числа попыток: пересчёт только при смене лучшего
+
+
+def pfile(n):
+    return f"podperiody{n}.csv"
+
+
+def hfile(n):
+    return f"chestnaya_polovina{n}.csv"
 
 
 def trials_frame(r=None):
-    """56 попыток: нумерованные варианты и строки «-zap» (попытки 37, 38); без строки «baza» (в реестре её нет)."""
+    """Все попытки реестра: нумерованные варианты посчитанных кругов и строки «-zap» (попытки 37, 38); без строки «baza» (в реестре её нет).
+    Должны быть посчитаны целиком все круги до последнего начатого (`chest_lib.n_expected`), имена не повторяются."""
     r = CL.read_reestr() if r is None else r
-    if len(r) != N_TRIALS or r["name"].duplicated().any():
-        raise SystemExit(f"в реестре {len(r)} попыток, нужно {N_TRIALS} (сначала chest.py --run krug4)")
+    n = CL.n_expected(r["name"])
+    if n == 0 or len(r) != n or r["name"].duplicated().any():
+        raise SystemExit(f"в реестре {len(r)} попыток, нужно {n} (сначала chest.py --run krugN)")
     return r
 
 
@@ -90,7 +103,7 @@ def bootstrap(pos):
 
 
 def dsr_rows(r, b, pos):
-    """DSR избыточного Шарпа портфеля лучшего; N = число попыток (56), дисперсия — по Шарпам всех попыток той же стратегии (формула — `chest_k2.dsr`)."""
+    """DSR избыточного Шарпа портфеля лучшего; N = число попыток реестра (len(r)), дисперсия — по Шарпам всех попыток той же стратегии (формула — `chest_k2.dsr`)."""
     out = []
     for s, (ex, tot, _, _) in port_series(pos).items():
         trials = r[f"{s}_sharpe"].to_numpy(float)
@@ -104,7 +117,7 @@ def dsr_rows(r, b, pos):
 
 
 def half_rows(r):
-    """Мера на каждом подпериоде (2022–2023, 2024–2025) для каждой из 56 попыток — тот же расчёт, что в круге 2 (`chest_k2.sub_indicators`)."""
+    """Мера на каждом подпериоде (2022–2023, 2024–2025) для каждой попытки реестра — тот же расчёт, что в круге 2 (`chest_k2.sub_indicators`)."""
     allc, rows = CL.all_cfgs(), []
     for x in r.itertuples():
         pos = CL.read_pos(CL.OUT / x.name / CR.OUTS[0])
@@ -117,7 +130,7 @@ def half_rows(r):
 
 
 def honest_rows(sp):
-    """Честная половина по всем 56: выбор по мере на одном подпериоде → показатели на другом (и наоборот)."""
+    """Честная половина по всем попыткам: выбор по мере на одном подпериоде → показатели на другом (и наоборот)."""
     h1, h2 = list(K2.HALVES)
     free = dict(sp.drop_duplicates("name").set_index("name")["free"])
     out = []
@@ -188,25 +201,40 @@ def _without_b(pool, cfg, pos, ST):
 
 
 # ---------------------------------------------------------------- запуск, проверка
+def best_unchanged(b):
+    """Лучший тот же (имя и sha позиций совпали с манифестом итога) и прежние csv тяжёлых частей на месте — их пересчёт не нужен."""
+    mf = DIR / "manifest.json"
+    if not mf.exists() or not all((DIR / f).exists() for f in HEAVY):
+        return None
+    man = json.loads(mf.read_text())
+    same = man["best"] == b["name"] and man["sha256_positions"] == CR.sha(CL.OUT / b["name"] / CR.OUTS[0])
+    return man if same else None
+
+
 def run(workers):
     r = trials_frame()
     b = best_of(r)
     cfg = CL.all_cfgs()[b["name"]]
     pos = CL.read_pos(CL.OUT / b["name"] / CR.OUTS[0])
     DIR.mkdir(parents=True, exist_ok=True)
-    by_year(pos).to_csv(DIR / "po_godam.csv", index=False)
-    bootstrap(pos).to_csv(DIR / "bootstrap.csv", index=False)
+    man = best_unchanged(b)
+    if man is None:
+        by_year(pos).to_csv(DIR / "po_godam.csv", index=False)
+        bootstrap(pos).to_csv(DIR / "bootstrap.csv", index=False)
+        baza_row().to_csv(DIR / "baza.csv", index=False)
+        wa = without_a(pos)
+        sh, wb, ok = engine_parts(cfg, pos, workers)
+        pd.concat([wa, wb]).to_csv(DIR / "bez_bumagi.csv", index=False)
+        sh.to_csv(DIR / "sdvig.csv", index=False)
+    else:
+        ok = man["engine_parts"]
+        print(f"лучший не сменился ({b['name']}, sha позиций совпал): по годам, бутстрап, без бумаги, сдвиг — прежние csv; считаются DSR и честная половина", flush=True)
     dsr_rows(r, b, pos).to_csv(DIR / "dsr.csv", index=False)
-    baza_row().to_csv(DIR / "baza.csv", index=False)
     sp = half_rows(r)
-    sp.to_csv(DIR / "podperiody56.csv", index=False)
-    honest_rows(sp).to_csv(DIR / "chestnaya_polovina56.csv", index=False)
-    wa = without_a(pos)
-    sh, wb, ok = engine_parts(cfg, pos, workers)
-    pd.concat([wa, wb]).to_csv(DIR / "bez_bumagi.csv", index=False)
-    sh.to_csv(DIR / "sdvig.csv", index=False)
+    sp.to_csv(DIR / pfile(len(r)), index=False)
+    honest_rows(sp).to_csv(DIR / hfile(len(r)), index=False)
     man = {"best": b["name"], "num": int(b["num"]), "engine_parts": ok, "sha256_positions": CR.sha(CL.OUT / b["name"] / CR.OUTS[0]), "seed": CB.SEED, "block": CB.BLOCK,
-           "repeats": CB.REPEATS, "n_trials": N_TRIALS}
+           "repeats": CB.REPEATS, "n_trials": len(r)}
     (DIR / "manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
     return 0
 
@@ -219,7 +247,7 @@ def _same(a, b, tol=1e-9):
 
 def check(bad):
     """Для --check: лучший по реестру совпал с манифестом итога, sha позиций, бутстрап / DSR / по годам / без бумаги (способ 1) пересчитаны и равны csv; честная
-    половина равна выбору из podperiody56.csv, а мера на подпериодах лучшего и первой попытки — пересчёту."""
+    половина равна выбору из podperiodyN.csv (N = число попыток реестра), а мера на подпериодах лучшего и первой попытки — пересчёту; n_trials манифеста равно N."""
     mf = DIR / "manifest.json"
     if not mf.exists():
         bad.append("itog: нет manifest.json (chest.py --itog)")
@@ -237,11 +265,14 @@ def check(bad):
     old = pd.read_csv(DIR / "bez_bumagi.csv", float_precision="round_trip")
     if not _same(old[old["way"] == "портфель"], without_a(pos)):
         bad.append("itog: bez_bumagi.csv (способ «портфель») != пересчёт")
-    sp = pd.read_csv(DIR / "podperiody56.csv", float_precision="round_trip")
-    if not _same(pd.read_csv(DIR / "chestnaya_polovina56.csv", float_precision="round_trip"), honest_rows(sp)):
-        bad.append("itog: chestnaya_polovina56.csv != выбор из podperiody56.csv")
+    if man.get("n_trials") != len(r) or not (DIR / pfile(len(r))).exists() or not (DIR / hfile(len(r))).exists():
+        bad.append(f"itog: манифест или csv итога не по {len(r)} попыткам реестра (chest.py --itog)")
+        return
+    sp = pd.read_csv(DIR / pfile(len(r)), float_precision="round_trip")
+    if not _same(pd.read_csv(DIR / hfile(len(r)), float_precision="round_trip"), honest_rows(sp)):
+        bad.append(f"itog: {hfile(len(r))} != выбор из {pfile(len(r))}")
     if sorted(sp["name"].unique()) != sorted(r["name"]):
-        bad.append("itog: podperiody56.csv не по всем 56 попыткам реестра")
+        bad.append(f"itog: {pfile(len(r))} не по всем {len(r)} попыткам реестра")
     for x in (r[r["name"] == b["name"]].iloc[0], r.iloc[0]):
         p = CL.read_pos(CL.OUT / x["name"] / CR.OUTS[0])
         for h, yrs in K2.HALVES.items():

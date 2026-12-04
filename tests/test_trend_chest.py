@@ -278,7 +278,7 @@ def test_krug2_matches_card_and_krug1_text_unchanged():
     assert by["OBD-040"].common == "rank_ret" and by["OBK-040"].common == "rank_rr"
     assert by["VSE-SR"].vse and by["VSE-SR"].ensemble == "gridmean" and by["VSE-GOL"].ensemble == "gridvote"
     assert all(c.bar == "excl" for c in cs) and all(c.common for c in cs if not c.vse)
-    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 8 + 2                                 # круг 3 добавил 10 вариантов (№ 39–48), круг 4 — 8 (№ 49–56); счёт кругов 1–2 не менялся
+    assert len(CL.all_cfgs()) == 24 + 12 + 10 + 8 + 10 + 2                            # круг 3 добавил 10 вариантов (№ 39–48), круг 4 — 8 (№ 49–56), круг 5 — 10 (№ 57–66); счёт кругов 1–2 не менялся
     assert [c.num for c in CL.krug1() + cs] == list(range(1, 37))
     # описание варианта круга 1 не изменилось (его читают манифесты и --check)
     assert CL.all_cfgs()["OB-040"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.40 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
@@ -819,6 +819,138 @@ def test_honest_rows_over_all_trials_and_krug4_counter_known_answers():
 def test_ensemble_single_and_mean30_known_answers():
     s = np.arange(40, dtype=float)[:, None] * np.ones((40, 2))
     assert list(CS.combine(s, "single")) == [0.0, 0.0] and list(CS.combine(s, "mean30")) == [14.5, 14.5] and list(CS.combine(s, "mean10")) == [4.5, 4.5]
+
+
+# ───────────── круг 5 (Л16): карточка, комиссия отбора, rank_medx, общий генератор сводки, итог по числу попыток ─────────────
+def test_krug5_matches_card_and_circles_registry():
+    cs, allc = CL.krug5(), CL.all_cfgs()
+    by = {c.name: c for c in cs}
+    assert [c.num for c in cs] == list(range(57, 67)) and len(by) == 10 and all(c.bar == "excl" and not c.derived and c.window in ("expand", "fixed") for c in cs)
+    assert [by[n].comm for n in ("OBM-120", "OBM-160", "OB-120", "OBW-080", "OBWM-080", "OBK-080", "OBU10-080", "R-080", "OBMF21-080", "OBMX-080")] == [
+        0.0120, 0.0160, 0.0120, 0.0080, 0.0080, 0.0080, 0.0080, 0.0080, 0.0080, 0.0080]
+    assert [by[n].common for n in by] == ["rank_med", "rank_med", "rank", "rank", "rank_med", "rank_rr", "rank", "", "rank_med", "rank_medx"]
+    assert by["OBW-080"].pool == by["OBWM-080"].pool == "grid" and by["OBU10-080"].ensemble == "mean10" and by["OBMF21-080"].window == "fixed"
+    assert not by["R-080"].common and by["R-080"].sel_key() != allc["OBM-080"].sel_key()
+    assert [c.num for f in CL.circles().values() for c in f()] == list(range(1, 37)) + list(range(39, 67)) and len(allc) == 66
+    assert [CL.free_decisions(by[n]) for n in by] == [4, 4, 4, 4, 4, 4, 4, 68, 1, 4]
+    assert "комиссия отбора 1.20 %" in by["OBM-120"].describe() and "медианный ранг по бумагам по избыточному Шарпу" in by["OBMX-080"].describe()
+    assert allc["OBM-080"].describe() == ("окно: с начала данных до 1 января Y; комиссия отбора 0.80 %; бар на стыке: исключён; критерий: Шарп после комиссии; "
+                                          "основной фильтр вкл; ансамбль: голосование 10; общие параметры на 17 бумаг: медианный ранг по бумагам")       # описание варианта круга 4 не изменилось
+    assert [CL.circle_of(x) for x in (1, 2, 24, 25, 39, 56, 57, 66)] == [1, 1, 1, 2, 3, 4, 5, 5]
+
+
+def test_selection_groups_never_mix_commissions_and_one_twenty_counts_with_one_twenty_not_point_eight(mods):
+    groups = {}
+    for c in CL.krug5() + [CL.all_cfgs()["OBM-080"]]:                                # как chest.cmd_run: общий отбор у вариантов с равным sel_key
+        groups.setdefault(c.sel_key(), []).append(c)
+    assert all(len({c.comm for c in g}) == 1 for g in groups.values())
+    assert {c.name for c in groups[CL.all_cfgs()["OBM-080"].sel_key()]} == {"OBM-080", "OBK-080", "OBU10-080", "OBMX-080"}
+    assert {c.name for c in next(g for g in groups.values() if g[0].name == "OBM-120")} == {"OBM-120", "OB-120"} and any(g[0].name == "OBM-160" for g in groups.values())
+    mixed = {}                                                                       # мутация: ключ отбора без комиссии — 1,20 % попало бы в группу с 0,80 %
+    for c in CL.krug5() + [CL.all_cfgs()["OBM-080"]]:
+        mixed.setdefault(tuple(x for i, x in enumerate(c.sel_key()) if i != 0), []).append(c)
+    assert any(len({c.comm for c in g}) > 1 for g in mixed.values())
+    c, cfg = ctx_of(mods, synth()), CL.all_cfgs()["OBM-120"]
+    ep, rm = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0], mods[1].TREND_RM_GRID_V4[0]
+    st = [({"dc_window": 10}, rm, ep)]
+    s, te, me = CS.window(c, 2023, cfg)
+    pos = c.exec_("S3", st[0][0], c.bt("S3", st[0][0], rm, te), ep)
+    mask = CS.make_mask(c.n, s, me)
+    ref = lambda comm: mods[1].calc_sharpe_v4(pos, c.lr, mask, np.sqrt(252), comm)  # noqa: E731
+    assert (np.abs(np.diff(pos[mask], prepend=0.0)) > 0).any() and ref(0.0120) != pytest.approx(ref(0.0080))
+    assert CS.eval_sets(c, "S3", st, cfg, 2023)[0][0] == pytest.approx(ref(0.0120))          # оценка общих параметров — с комиссией варианта (1,20 %)
+    assert CS.score_fn(c, cfg, mask)(pos)[1] == pytest.approx(ref(0.0120))                    # отбор по бумаге — с ней же
+    mut = replace(cfg, comm=0.0080)                                                           # мутация: вариант 1,20 % на деле считает с 0,80 %
+    assert CS.eval_sets(c, "S3", st, mut, 2023)[0][0] != pytest.approx(CS.eval_sets(c, "S3", st, cfg, 2023)[0][0])
+    assert CS.score_fn(c, mut, mask)(pos)[1] != pytest.approx(CS.score_fn(c, cfg, mask)(pos)[1])
+
+
+def test_rank_medx_is_median_of_excess_sharpe_ranks_not_of_trading_sharpe_and_not_mean():
+    R = np.array([[1, 1, 1, 5, 5], [2, 2, 2, 2, 2], [3, 3, 3, 1, 1], [4, 4, 4, 3, 3], [5, 5, 5, 4, 4]], float)   # как в test_rank_median…: медиана A = 1, средний ранг A = 2,6, B = 2
+    tk = list("ABCDE")
+    pools = _pools_n(tk, 5)
+    ev = {t: {("S3", 2022): [(float(R[i, j]), np.array([1.0]), -0.1, float(-R[i, j])) for i in range(5)]} for j, t in enumerate(tk)}    # 4-й элемент — избыточный Шарп; торговый — «наоборот»
+    pick = lambda common: CR.choose_common(replace(CFG, common=common), pools, ev, tk)[("S3", 2022)]   # noqa: E731
+    assert pick("rank_medx")[0][0] == {"dc_window": 10} and pick("rank_medx")[0][3] == pytest.approx(1.0)       # медиана рангов по избыточному Шарпу
+    assert pick("rankx")[0][0] == {"dc_window": 11}                                  # мутация: среднее вместо медианы — другой набор
+    assert pick("rank_med")[0][0] != pick("rank_medx")[0][0]                         # мутация: торговый Шарп (элемент 0) вместо избыточного — другой набор
+    assert CS.RATE_COMMON == ("rankx", "rank_medx") and CL.all_cfgs()["OBMX-080"].common in CS.RATE_COMMON
+
+
+def test_extra_rank_medx_is_excess_sharpe_like_rankx(mods):
+    kr = pd.Series(0.07, index=pd.bdate_range("2013-09-13", "2026-02-27"))
+    c = CS.Ctx(mods[0], mods[1], synth(), "SYN", kr)
+    ep = mods[0].expand_grid(mods[1].EXEC_GRID_DAILY)[0]
+    st = [({"dc_window": 20}, mods[1].TREND_RM_GRID_V4[0], ep)]
+    a = CS.eval_sets(c, "S3", st, replace(CFG, common="rank_medx"), 2023)[0]
+    b = CS.eval_sets(c, "S3", st, replace(CFG, common="rankx"), 2023)[0]
+    assert a[3] == pytest.approx(b[3]) and a[3] != a[0]                              # ставка найдена и избыточный Шарп посчитан (без неё — ValueError, как в test_train_rate)
+
+
+def _reestr_all(mera_by_circle, special=None):
+    """Реестр из всех 66 попыток (включая «-zap») с заданной мерой по кругам; special {имя: мера}."""
+    rows = []
+    for name, c in CL.all_cfgs().items():
+        m = (special or {}).get(name, mera_by_circle[CL.circle_of(c.num)])
+        row = {col: 1.0 for col in CL.REESTR_COLS}
+        row.update(num=c.num, name=name, config=c.describe(), note="", mera_pct=m, planka=CL.planka(m), seconds=10.0)
+        rows.append(row)
+    return pd.DataFrame(rows).reindex(columns=CL.REESTR_COLS)
+
+
+def test_krug_summary_counter_verdict_known_answers_and_mutations():
+    import chest_doc4 as D4
+    import chest_krug as KR
+    flat = {1: 100.0, 2: 100.0, 3: 100.0, 4: 100.0, 5: 100.0}
+    r = _reestr_all(flat)
+    assert KR.counter(r[r["num"] > 0], KR.ranges(4))[2] == D4.counter(r[r["num"] > 0])[2] == 3 and KR.counter(r, KR.ranges(5))[2] == 4          # прежний счётчик круга 4 — тот же
+    real = {1: 111.5, 2: 111.5, 3: 111.5, 4: 101.5}                                  # как в реестре после круга 4: круг 4 улучшил, счётчик 0
+    t = KR.krug_md(5, _reestr_all({**real, 5: 105.0}))
+    assert "Кругов подряд без улучшения лучшей меры — 1**" in t and "Правило остановки: продолжение" in t and "Следующий круг (6)" in t and "--run krug6" in t
+    assert "круг 5 не улучшил лучшую меру" in t and "Лучшая мера до круга 5: 101.5 %" in t
+    t = KR.krug_md(5, _reestr_all({**real, 5: 90.0}))
+    assert "Кругов подряд без улучшения лучшей меры — 0**" in t and "круг 5 улучшил лучшую меру" in t and "Правило остановки: продолжение" in t
+    t = KR.krug_md(5, _reestr_all({1: 100.0, 2: 90.0, 3: 90.0, 4: 90.0, 5: 90.0}))                                                       # круги 3, 4, 5 без улучшения
+    assert "Кругов подряд без улучшения лучшей меры — 3**" in t and "Правило остановки: остановка — три круга подряд без улучшения лучшей меры (круги 3, 4, 5)" in t
+    assert "Следующий круг" not in t and "Число попыток N = 66" in t and "Счёт: 24 + 12 + 10 + 8 + 10 + 2 = 66" in t
+    assert "Правило остановки: остановка — мера ≤ 5 % достигнута" in KR.krug_md(5, _reestr_all(flat, {"OBMX-080": 4.0}))
+    part = r[~r["name"].isin([c.name for c in CL.krug5()][:3])]                                                                           # круг 5 посчитан не весь
+    assert "ещё не посчитаны" in KR.krug_md(5, part) and not KR.complete(5, part) and KR.complete(4, part)
+    assert D4.krug4_md(r) == D4.krug4_md(r[r["num"] <= 56]) and "Число попыток N = 56" in D4.krug4_md(r)                                 # строки круга 5 текст круга 4 не меняют
+    mut = r.copy()                                                                                                                       # мутация: мера круга 5 «потерялась» (≠ реестру) — текст другой
+    mut.loc[mut["name"] == "OBM-120", "mera_pct"] = 1.0
+    assert KR.krug_md(5, mut) != KR.krug_md(5, r)
+
+
+def test_trials_frame_and_itog_reuse_follow_registry_not_a_constant(tmp_path, monkeypatch):
+    import json
+    import chest_itog as IT
+    names = list(CL.all_cfgs())
+    assert CL.n_expected(names) == 66 and len(IT.trials_frame(pd.DataFrame({"name": names}))) == 66
+    assert len(IT.trials_frame(pd.DataFrame({"name": [n for n in names if n not in {c.name for c in CL.krug5()}]}))) == 56            # состояние после круга 4 тоже годно
+    for bad in (names[:-1], [n for n in names if n != "OB-040"], names + ["R-040"]):                  # неполный круг 5, дыра в круге 1, повтор имени
+        with pytest.raises(SystemExit):
+            IT.trials_frame(pd.DataFrame({"name": bad}))
+    with pytest.raises(SystemExit):
+        IT.trials_frame(pd.DataFrame({"name": []}))
+    assert IT.pfile(66) == "podperiody66.csv" and IT.hfile(66) == "chestnaya_polovina66.csv"
+    out, d = tmp_path / "chest", tmp_path / "itog"
+    (out / "X").mkdir(parents=True)
+    d.mkdir()
+    (out / "X" / CR.OUTS[0]).write_bytes(b"pos")
+    monkeypatch.setattr(CL, "OUT", out)
+    monkeypatch.setattr(IT, "DIR", d)
+    assert IT.best_unchanged({"name": "X"}) is None                                  # нет манифеста — считать всё
+    for f in IT.HEAVY:
+        (d / f).write_text("x")
+    man = {"best": "X", "sha256_positions": CR.sha(out / "X" / CR.OUTS[0]), "engine_parts": True}
+    (d / "manifest.json").write_text(json.dumps(man))
+    assert IT.best_unchanged({"name": "X"}) == man and IT.best_unchanged({"name": "Y"}) is None      # лучший сменился — считать всё
+    (out / "X" / CR.OUTS[0]).write_bytes(b"pos2")
+    assert IT.best_unchanged({"name": "X"}) is None                                  # позиции лучшего изменились при том же имени — считать всё
+    (out / "X" / CR.OUTS[0]).write_bytes(b"pos")
+    (d / "sdvig.csv").unlink()
+    assert IT.best_unchanged({"name": "X"}) is None                                  # нет прежнего csv — считать всё
 
 
 # ───────────── тяжёлое: реальные данные ─────────────

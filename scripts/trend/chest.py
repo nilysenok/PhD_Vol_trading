@@ -2,13 +2,14 @@
 """Л12 (Т-003): честный отбор параметров A (S3, S4, daily) — движок вариантов.
 
   --run sverka                 три прогона для сверки движка с a_sprav (baza; R-040-zap = do_goda_Y; R-005-zap = do_goda_Y_kom_005)
-  --run <имя|krug1|krug2|krug3|krug4> вариант карточки (CHEST_KARTOCHKA.md) или все варианты круга 1 / 2 / 3 / 4, ещё не записанные в реестр
+  --run <имя|krugN>            вариант карточки (CHEST_KARTOCHKA.md) или все варианты круга N (круги — `chest_lib.circles()`), ещё не записанные в реестр
                                (№ 49 META и № 51 OBSH собираются из готовых выходов, chest_k4.py; псевдо-годы 2019–2021 — в chest/krug4/pseudo/)
-  --itog                       счёт итога по лучшему из всех 56 (CHEST_ITOG.md): csv в chest/itog/ (устойчивость, бутстрап, DSR, честная половина)
+  --itog                       счёт итога по лучшему из всех попыток реестра (CHEST_ITOG.md): csv в chest/itog/ (устойчивость, бутстрап, DSR, честная половина);
+                               если лучший не сменился — только DSR и честная половина (остальное — прежние csv, sha позиций сверен)
   --razbor                     счёт разбора (CHEST_RAZBOR.md): csv в chest/razbor/
   --krug2                      счёт блока «потолок и контроль» круга 2: csv в chest/krug2/ (DSR, честная половина, устойчивость к подпериодам)
   --krug3                      счёт диагностики круга 3 (замечание проверяющего): csv в chest/krug3/ (процентили лучших по обучению, оракул, 75-й процентиль)
-  --report                     пишет CHEST_RAZBOR.md, CHEST_KRUG1.md … CHEST_KRUG4.md и CHEST_ITOG.md из csv и реестра
+  --report                     пишет CHEST_RAZBOR.md, CHEST_KRUG1.md … CHEST_KRUG4.md, CHEST_KRUG5.md (и следующих кругов — `chest_krug.py`) и CHEST_ITOG.md из csv и реестра
   --check                      ничего не пишет: sha выходов против манифестов, реестр и документы против пересборки, сверка с a_sprav
 Не более 2 процессов счёта. moex_volatility/** не правится; данные позже 2026-02-27 не читаются.
 """
@@ -89,7 +90,7 @@ def cmd_run(target, workers, tickers=None):
     if not sverka_ok():
         raise SystemExit("нет успешной сверки движка (chest/sverka.json): без неё варианты не считаются; сначала --run sverka")
     allc = CL.all_cfgs()
-    circles = {"krug1": CL.krug1, "krug2": CL.krug2, "krug3": CL.krug3, "krug4": CL.krug4}
+    circles = {f"krug{n}": f for n, f in CL.circles().items()}
     names = [c.name for c in circles[target]()] if target in circles else [target]
     if any(n not in allc for n in names):
         raise SystemExit(f"неизвестный вариант {target}; есть: {list(allc)}")
