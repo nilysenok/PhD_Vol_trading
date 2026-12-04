@@ -1,9 +1,10 @@
-"""L6: ставка периода 2 — отрезки применённого ряда; справочные строки «ставка хвоста как в конце 2025» (Д7: одна ставка на таблицу).
+"""L6: ставка периода 2 — отрезки применённого ряда; справочные строки «ставка хвоста как в конце 2025» и «ставка по датам вступления
+в силу на всём периоде» (Д7: одна ставка на таблицу).
 
 Ряд печати (`rf_daily`·365 из msp_positions) идёт до 30.12.2025 (21 % весь 2025 год), хвост — 27 торговых дат ряда с 05.01.2026
 (a_obshchee.HVOST_NACHALO, HVOST_DAT) до 03.02.2026 — по датам вступления в силу (16 %). Хвост чувствителен к ставке, поэтому рядом с
 базовыми Шарпами лежат Шарпы при ставке хвоста = ставке последнего дня 2025. Рядом с каждым отрезком — ключевая ставка по датам
-вступления в силу там, где в ветке есть проверенный источник (F_STAVKA, с 28.10.2024); раньше — «нет источника в ветке».
+вступления в силу на всём периоде (l6_klyuch: ряд владельца, после его последней даты — файл 2025–2026).
 """
 import sys
 from pathlib import Path
@@ -13,7 +14,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
-from a_obshchee import F_STAVKA, HVOST_GOD, chitat_stavku  # noqa: E402
+from a_obshchee import HVOST_GOD  # noqa: E402
+from l6_klyuch import klyuchevaya_stavka, ryad_rascheta  # noqa: E402
 
 Y = R.Y
 S_PECHAT = "ряд печати из msp_positions (rf_daily·365)"
@@ -71,9 +73,17 @@ def stroki_hvosta(dd, rf):
     return rows
 
 
-def klyuchevaya_stavka():
-    """Ключевая ставка по датам вступления в силу — дневной ряд, проценты годовых (источник в ветке — с 28.10.2024)."""
-    return chitat_stavku(F_STAVKA)[0] * 100
+def stroki_klyuch(dd, rf, kl):
+    """Шарп при ключевой ставке по датам вступления в силу на всём периоде (kl — % годовых) рядом с Шарпом при ряде расчёта rf:
+    периоды 1 и 2, S5 (равные веса и схема печати) и S6 (равные веса = схема печати); delta — их разность."""
+    rk, rows = kl / 100, []
+    prim = "ключевая ставка по датам вступления в силу на всём периоде (файл владельца, дальше файл 2025–2026)"
+    for per, yrs in (("P1", Y.OOS_YEARS), ("P2", R.YEARS)):
+        for st in ("S5", "S6"):
+            d = dd[per][st]
+            fs = [(EW, lambda r: R.portfel_ravnye(d, r, yrs))] + ([(W2, lambda r: R.portfel_pechat(st, d, r, yrs))] if st == "S5" else [])
+            rows += [stroka("stavka_vstuplenie_ves_period", per, st, sk, "", Y.metrics(f(rk)), Y.metrics(f(rf)), prim=prim) for sk, f in fs]
+    return rows
 
 
 def klyuchevaya_otrezka(dates, pct, kl):
@@ -93,8 +103,7 @@ def tablica_stavki(rf, fajl=None, pechat_konec=None, dni=None, kl=None):
     """Отрезки постоянной ставки ряда, применённого в расчёте периода 2 (03.01.2022–03.02.2026), с источником каждого отрезка.
     dni — торговые даты позиций: считаются только они (хвост — 27 дат, не календарные дни); без dni — все даты ряда.
     kl — ключевая ставка по датам вступления (по умолчанию из ветки): для каждого отрезка текст, «ряд равен ключевой», пометка."""
-    r = rf[(rf.index >= I.START) & (rf.index <= I.LAST)].sort_index()
-    r = r[r.index.isin(dni)] if dni is not None else r
+    r = ryad_rascheta(rf, dni)
     kl = klyuchevaya_stavka() if kl is None else kl
     pct = (r * 100).round(6)
     if fajl:

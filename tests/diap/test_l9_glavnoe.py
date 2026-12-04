@@ -5,6 +5,7 @@
 import hashlib
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -70,7 +71,18 @@ def test_glavnoe_chisla_ravny_yachejkam_tablic(tekst):
     assert f"в 2023 году из {po_godam[0]['bumag_s_vesom']} бумаг с весом не торгует ни одна" in g
     st = chitat("l6_stavka")
     assert f"{zap(st[-2]['stavka_pct_godovyh'], 0)} % держится до 30 декабря 2025" in g
-    assert "расходится с ключевой ставкой в 2025 году (до 5 п. п.)" in g and "Для 2022–2024 источника для сверки" in g
+    assert "нет источника" not in g and "источника для сверки" not in g  # ряд владельца есть на всём периоде
+    assert "`cbr_key_rate.parquet` нет" in g and "в `docs/plany/trend/` ветки трендовых стратегий файла владельца пока нет" in g
+    rs = chitat("l6_stavka_rashozhdeniya")
+    assert f"в {len(rs)} отрезках, всего {sum(int(r['chislo_dat']) for r in rs)} торговых дат из" in g
+    st1 = lambda v: zap(v, 0 if Decimal(v) == Decimal(v).to_integral_value() else 1)  # noqa: E731  (21 → «21», 16.5 → «16,5»)
+    for r in rs:  # все отрезки расхождения, не только 2025 год
+        assert f"в ряду {st1(r['stavka_pechati_pct'])} %, ключевая {st1(r['klyuchevaya_stavka_pct'])} %" in g
+    sp = {(r["period"], r["strategiya"], r["skhema"]): r for r in chitat("l6_spravochnye") if r["tip"] == "stavka_vstuplenie_ves_period"}
+    assert len(sp) == 6
+    for (p, s, sk), r in sp.items():
+        znak = "+" if kvant(r["delta"], 3) > 0 else ""
+        assert f"{zap(r['sharpe_stavka'], 3)} против {zap(r['bazovyj_sharpe_stavka'], 3)} ({znak}{zap(r['delta'], 3)})" in g, (p, s, sk)
     assert "(5 января 2026 — 3 февраля 2026)" in g
     assert f"— {zap(st[-1]['stavka_pct_godovyh'], 0)} % по датам вступления" in g
     dnej = [int(l7[("V0", "S5", p)]["dnej"]) for p in ("P1", "P2")]
@@ -148,7 +160,9 @@ def test_vse_stroki_parametrov_razbirayutsya_i_legenda_so_ssylkami(tekst):
     for r in chitat("l6_po_tikeram"):
         assert "конф" not in P.parametry_slovami(r["parametry_po_godam"], k).replace(f"({k} конф.)", "")
     leg = tekst.split("### Как читать строку")[1].split("### Таблица 3.")[0]
-    assert re.search(r"`strategies_walkforward_v4_1\.py:352-356`", leg) and "`L6_OTCHET.md:76`" in leg
+    ssylki = tekst.split("### Строки исходного кода")[1].split("## 11.")[0]  # L13: строки кода — одним списком в приложении, не в легенде
+    assert re.search(r"`strategies_walkforward_v4_1\.py:352-356`", ssylki) and "`L6_OTCHET.md:76`" in ssylki
+    assert not re.search(r"\.py:\d|L6_OTCHET\.md:\d", leg)
     assert "по умолчанию кода 2026" in leg and "полпути" in leg and "ATR" in leg
     assert "10 наборов" in leg and "Не дольше N дн." in leg
     assert not re.search(r"`[^`]*`", tekst.split("### Таблица 3.")[1].split("### Таблица 3б.")[0])  # ссылки — только в легенде

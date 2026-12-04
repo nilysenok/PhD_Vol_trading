@@ -130,5 +130,5 @@ def po_godam(st, d, rf, years=YEARS):
                      "sdelok_otrezkov_goda": int(otr.get(y, 0)),
                      "bumag_s_nulevoj_vol_v_obuchenii": "" if nv[y] is None else nv[y], **sv,
                      "pometka": "плоский портфель: вес только у бумаг без позиций, Шарп 0 по построению, не оценка; "
-                                  "торговый Шарп схемы — на весах ~1e-10, тоже не оценка" if plosk else ""})
+                                  "торговый Шарп схемы — на исчезающе малых весах, тоже не оценка" if plosk else ""})
     return rows

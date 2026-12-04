@@ -18,6 +18,7 @@ import l9_pravki as PV  # noqa: E402
 import l9_prichiny as PR  # noqa: E402
 import l9_razdely_a as A  # noqa: E402
 import l9_razdely_b as B  # noqa: E402
+import l9_stavka as ST  # noqa: E402
 from l9_format import ROOT, TABL, Otkaz, chisl, zagruzit  # noqa: E402
 
 OTCHET = ROOT / "docs/plany/diap/OTCHET_A.md"
@@ -54,7 +55,8 @@ def sobrat(papka=None):
     t += B.po_godam(d, n)
     t += ["## 6. Таблицы 5а–5г. Справочные строки рядом с напечатанным", "",
           "Доходность, экспозиция, сделки в год, просадка и доля прибыльных — средние по бумагам и от схемы весов не зависят; "
-          "различается только Шарп.", ""]
+          "различается только Шарп. «Сделок в год» — среднее по бумагам входов из нуля, делённых на число лет бумаги (дат / 252); "
+          "вход в первую дату ряда бумаги не считается, как в генераторе печати (строка исходного кода — в приложении).", ""]
     for nomer, s, p in (("5а", "S5", "P1"), ("5б", "S5", "P2"), ("5в", "S6", "P1"), ("5г", "S6", "P2")):
         t += B.tablica5(d, s, p, nomer, f"{s}, {'период 1: ' + p1 if p == 'P1' else 'период 2: ' + p2}", n)
     t += [B.SNOSKA, ""]
@@ -65,7 +67,7 @@ def sobrat(papka=None):
     t += B.tablica6(d, "S6", "6б", "S6: Шарп без каждой бумаги по очереди", periody, n)
     t += ["## 8. Таблица 7. Варианты отбора параметров по годам", ""]
     t += B.tablica7(d) + B.tablicy_smen(d)
-    t += K.stavka(d)
+    t += ST.stavka(d)
     t += K.prilozhenie(d)
     t += K.gde_lezhit(papka, G.konec(d, "P2"))
     return "\n".join(t).rstrip("\n") + "\n"

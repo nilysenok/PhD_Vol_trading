@@ -163,6 +163,24 @@ def test_sverka_tablic_perepyutannye_strategii_lovyatsya(tmp_path):
     assert len(bad) == 4 and all("схема печати" in b for b in bad)
 
 
+@pytest.mark.parametrize("tablica,pole,kluch", [
+    ("l7_svod", "sharpe_ew", {"variant": "V0"}), ("l7_svod", "sharpe_pechat", {"variant": "V0"}),
+    ("l6_spravochnye", "sharpe_stavka", {"tip": "ravnye_17"}), ("l6_svod", "vosproizvedeno", {"pokazatel": "sharpe_skhema_pechati"})])
+def test_sverka_tablic_nan_i_pustaya_yachejka_ne_ok(tmp_path, tablica, pole, kluch):
+    """NaN (пустая ячейка CSV) в любом сверяемом числе — расхождение, а не молчаливое «сошлось» (сравнение с NaN всегда ложно)."""
+    t = _tablicy(tmp_path)
+    f = pd.read_csv(t / f"{tablica}.csv")
+    m = (f["period"] == "P2") & (f["strategiya"] == "S5")
+    for k, v in kluch.items():
+        m &= f[k] == v
+    assert m.sum() == 1
+    f.loc[m, pole] = float("nan")
+    f.to_csv(t / f"{tablica}.csv", index=False)
+    assert pd.read_csv(t / f"{tablica}.csv").loc[m, pole].isna().all()  # в файле ячейка пуста
+    info, bad = AP.sverit_tablicy(t)
+    assert len(bad) == 1 and bad[0].startswith("P2 S5") and "nan" in bad[0]
+
+
 def test_sverka_tablic_nastoyashchie_tablicy_vetki(capsys):
     """Таблицы, записанные в ветке: l7_svod = l6 (то, что запускает шаг 5 цепочки)."""
     assert AP.main(["--sverka-tablic"]) == 0

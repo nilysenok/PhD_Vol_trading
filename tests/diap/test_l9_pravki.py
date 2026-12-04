@@ -169,12 +169,16 @@ def test_komissiya_otbora_iz_koda():
 
 def test_legenda_po_kodu_i_ssylki_odnoj_strokoj(tekst):
     leg = tekst.split("### Как читать строку")[1].split("### Таблица 3.")[0]
-    do_ssylok = leg.split("Ссылки на код")[0]
+    ssylki = tekst.split("### Строки исходного кода")[1].split("## 11.")[0]  # L13: ссылки — одним списком в приложении
     assert "по прошлым данным" not in leg and "включает и сам год" in leg
+    assert "Входной фильтр по объёму" in leg and "меньше 0,5 от средней за 20 дней" in leg and "не больше нуля" in leg
+    assert all(s in ssylki for s in ("`strategies_walkforward.py:361`", "`s5_rerun.py:282-283`", "`s5s6_rerun.py:149-150`", "`:260-261`",
+                                     "`stage5_msp.py:137`"))
     assert "выход, когда ADX выше 30" in leg and "пересекает центральный уровень P" in leg and "ближе чем на 0,5σ" in leg
     assert "При Z меньше D" in leg and "дальше входа, а не у границы" in leg
     assert "Параметры есть и у бумаг с пометкой «нет позиций»" in leg
-    assert not re.search(r"`[^`]*\.py:\d", do_ssylok) and "`strategies_walkforward_v4_1.py:207-212`" in leg
+    assert not re.search(r"\.py:\d", leg) and "`strategies_walkforward_v4_1.py:207-212`" in ssylki
+    assert len([s for s in tekst.splitlines() if "strategies_walkforward_v4_1.py:207-212" in s]) == 1  # один список, не россыпь
 
 
 def test_tablicy_7b_7v_srazu_posle_7_i_ne_v_prilozhenii(tekst):
@@ -187,7 +191,8 @@ def test_stavka_klyuchevaya_i_vhod_v_posledniy_den(tekst):
     st = chitat("l6_stavka")
     sec = tekst.split("## 9. Ставка")[1].split("### Таблица 8.")[0]
     assert "Ключевая ставка по датам вступления в силу" in sec and "Торговых дат" in sec
-    assert sec.count("нет источника в ветке") == sum(r["klyuchevaya_pometka"] == "нет источника в ветке" for r in st) == 14
+    assert "нет источника" not in tekst and not any(r["klyuchevaya_pometka"] == "нет источника в ветке" for r in st)  # L13: ряд владельца
+    assert all(r["klyuchevaya_stavka_po_datam_vstupleniya"] for r in st) and "key_rate_cbr_vladelec.csv" in sec
     assert "27 торговых дат" in sec and "21,00 % (с 28 октября 2024); 20,00 % (с 9 июня 2025)" in sec
     t3b = tekst.split("### Таблица 3б.")[1].split("## 5.")[0]
     assert "Входов в последний день периода (3 февраля 2026): S5 — 0, S6 — 1 (TATN)" in t3b

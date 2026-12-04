@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_dop as Dop  # noqa: E402
 import l6_raschet as R  # noqa: E402
 import l6_vhod as I  # noqa: E402
-from l6_stavka import EW, W2, stroki_hvosta  # noqa: E402
+from l6_stavka import EW, W2, stroki_hvosta, stroki_klyuch  # noqa: E402
 from l6_stavka import stroka as _stroka  # noqa: E402
 
 Y = R.Y
@@ -31,9 +31,10 @@ def _stage5(d, rf, tk=None):
     return Y.metrics(Y.portfolio_ew(d if tk is None else d[d["ticker"] != tk], rf))
 
 
-def spravochnye(dd, rf, rf_diag):
+def spravochnye(dd, rf, rf_diag, kl=None):
     """(а) равные веса W1_EW (делитель 17); (б) без каждой бумаги — равные веса (делитель 16) и для S5 схема печати W2_InvVol;
-    диагностика ставки по датам вступления; ставка хвоста как в конце 2025 (l6_stavka). stage5 — отдельный столбец."""
+    диагностика ставки по датам вступления; ставка хвоста как в конце 2025 (l6_stavka); kl — ключевая ставка по датам вступления
+    в силу на всём периоде, % годовых (нет — этих строк нет). stage5 — отдельный столбец."""
     rows = []
     for per in ("P1", "P2"):
         for st in ("S5", "S6"):
@@ -50,7 +51,7 @@ def spravochnye(dd, rf, rf_diag):
             schemes.append((W2, lambda r: R.portfel_pechat(st, d, r, Y.OOS_YEARS)))
         for sk, f in schemes:
             rows.append(_stroka("diagnostika_stavka_vstuplenie", "P1", st, sk, "", Y.metrics(f(rf_diag)), Y.metrics(f(rf))))
-    return pd.DataFrame(rows + stroki_hvosta(dd, rf))
+    return pd.DataFrame(rows + stroki_hvosta(dd, rf) + (stroki_klyuch(dd, rf, kl) if kl is not None else []))
 
 
 def _ok(mine, theirs, dec):

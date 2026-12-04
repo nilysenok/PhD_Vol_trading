@@ -1,10 +1,8 @@
 """L9: раздел «Главное» (в начале отчёта). Каждое число и каждый вывод — из таблиц и их флагов, руками ничего не вписано."""
-import re
-from decimal import Decimal
-
-from l9_format import (KOLICHESTVO, ZNAKOV, chisl, data_slovami, fmt, fmt_kak_est, fmt_kratko, fmt_stavka, gody_perioda,
-                       komissiya, period_iz_svoda, stavki, stroka, znakov_v_pechati)
+from l9_format import (KOLICHESTVO, ZNAKOV, chisl, data_slovami, fmt, fmt_kak_est, gody_perioda, komissiya, period_iz_svoda,
+                       stroka, znakov_v_pechati)
 from l9_razdely_a import NAZV, dopusk, imya_pokazatelya, kak_schitaetsya
+from l9_stavka import punkt_stavka
 
 
 def konec(dannye, period):
@@ -141,41 +139,6 @@ def punkt_dati(dannye):
             f"{chisl(float(ch('chislo_dat_perioda')['chislo']), 'дата', 'даты', 'дат')}, или {fmt(ch('let_po_delitelyu_generatora')['chislo'], 2)} "
             f"«года» по делителю 252, при {fmt(ch('let_kalendarnyh')['chislo'], 2)} календарного года периода; от этого "
             "зависят «сделок в год» и годовые величины.")
-
-
-def gody_rashozhdeniya(r):
-    """Годы, в которых ряд печати отличается от ключевой ставки: от первой ступени с другой ставкой до конца отрезка."""
-    stupeni = re.findall(r"([\d.]+) % \(с \d{2}\.\d{2}\.(\d{4})\)", r["klyuchevaya_stavka_po_datam_vstupleniya"])
-    drugie = [g for s, g in stupeni if Decimal(s) != Decimal(r["stavka_pct_godovyh"])]
-    if not drugie:
-        return r["data_konca"][:4]
-    a, b = drugie[0], r["data_konca"][:4]
-    return a if a == b else f"{a}–{b}"
-
-
-def rashozhdenie_stavki(dannye):
-    """Где ряд печати расходится с ключевой ставкой (по флагам l6_stavka) и где источника для сверки в ветке нет."""
-    st = dannye["l6_stavka"]
-    t = ""
-    for r in (x for x in st if x["ryad_raven_klyuchevoj"] == "нет"):
-        m = re.search(r"до ([\d.]+) п\. п\.", r["klyuchevaya_pometka"])
-        god = gody_rashozhdeniya(r)
-        t += (f" Ряд печати расходится с ключевой ставкой в {god} {'году' if len(god) == 4 else 'годах'}"
-              + (f" (до {fmt_kratko(m[1])} п. п.)" if m else "") + ".")
-    bez = [x for x in st if x["klyuchevaya_pometka"] == "нет источника в ветке"]
-    if bez:
-        t += f" Для {bez[0]['data_nachala'][:4]}–{bez[-1]['data_konca'][:4]} источника для сверки в ветке нет."
-    return t
-
-
-def punkt_stavka(dannye):
-    pech, hv = stavki(dannye)
-    t = (f"**Ставка.** За {gody_perioda(dannye, 'P1')} взят ряд, по которому считалась диссертация (в нём "
-         f"{fmt_stavka(pech['stavka_pct_godovyh'])} держится до {data_slovami(pech['data_konca'])}); за хвост "
-         f"({data_slovami(hv['data_nachala'])} — {data_slovami(hv['data_konca'])}) — {fmt_stavka(hv['stavka_pct_godovyh'])} "
-         "по датам вступления в силу.")
-    return t + rashozhdenie_stavki(dannye) + (" Файла ставки владельца в ветке трендовых стратегий пока нет; пересчёт с ним — "
-                                              "те же команды с ключом ставки (раздел 11).")
 
 
 def punkt_risunok(dannye, n):

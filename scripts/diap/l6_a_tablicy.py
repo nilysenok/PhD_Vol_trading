@@ -16,6 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l6_dop as Dop  # noqa: E402
+import l6_klyuch as K  # noqa: E402
 import l6_param as P  # noqa: E402
 import l6_prichiny as Pr  # noqa: E402
 import l6_raschet as R  # noqa: E402
@@ -27,7 +28,6 @@ from a_obshchee import F_NAPECHATANO, HVOST_DAT, HVOST_GOD, HVOST_NACHALO, tekst
 
 Y = R.Y
 OUT = I.ROOT / "docs/plany/diap/tables"
-NAMES = ["svod", "opredeleniya", "po_tikeram", "parametry", "po_godam", "spravochnye", "stavka", "fig41_sverka", "vhody"]
 SVOD_COLS = ["period", "strategiya", "pokazatel", "napechatano", "dopusk_min", "dopusk_max", "vosproizvedeno", "otklonenie_pct",
              "v_predelah_5pct", "sovpadaet_pri_okruglenii", "opredelenie", "istochnik", "prichina", "ryadom"]
 VYHOD_L7 = "python3 scripts/diap/l7_otbory.py --vyhod docs/plany/diap/vyhod/l7 (полный прогон идёт около 20 минут при двух процессах)"
@@ -36,6 +36,7 @@ VYHOD_L7 = "python3 scripts/diap/l7_otbory.py --vyhod docs/plany/diap/vyhod/l7 (
 def vhody(stavka=None):
     fs = {"wf_positions_A.parquet (П1)": I.F_WF, "pozicii_S5S6_daily.parquet (П2)": I.F_POZ, "ohlcv_daily_full.parquet": I.F_OHLCV,
           "msp_positions.parquet (ставка П1)": I.F_MSP_POS, "kluchevaya_stavka_2025_2026.csv (ставка хвоста)": I.F_STAVKA,
+          "key_rate_cbr_vladelec.csv (ключевая ставка владельца)": K.F_VLADELEC,
           "per_ticker_stats.csv": I.F_PTK, "msp_results.csv": I.F_MSP, "perstrat_results.csv": I.F_PERSTRAT,
           "parametry.csv (L4)": P.F_L4, "parametry_A_varianty.csv (L7, V0, 2026)": P.F_L7, "l2_ustojch_bumagi.csv": I.F_USTOJ,
           "fig_4_1_4_2.py": I.F_FIG, "napechatano_A.csv (напечатанное A, слова владельца Д-006)": F_NAPECHATANO}
@@ -73,12 +74,14 @@ def postroit(stavka=None):
         for r in R.po_godam(st, dd["P2"][st], rf):
             hv = f"{kont['dnej_hvosta']} дней, не годовой показатель" if r["god"] == HVOST_GOD else ""
             god.append({"strategiya": st, **r, "pometka": "; ".join(x for x in (r["pometka"], hv) if x)})
-    par = P.parametry()
+    par, kl, dni = P.parametry(), K.klyuchevaya_stavka(), dd["P2"]["S5"]["date"].unique()
     tb = {"svod": pd.DataFrame(sv)[SVOD_COLS], "opredeleniya": T.opredeleniya(res["P1"], dd["P1"]),
           "po_tikeram": pd.concat([T.po_tikeram(res[p], p, par) for p in dd]), "parametry": par,
           "po_godam": pd.DataFrame(god),
-          "spravochnye": pd.concat([S.spravochnye(dd, rf, I.stavka_diagnostika()), pd.DataFrame(Dop.stroki_perioda(dd, res))], ignore_index=True),
-          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max(), dni=dd["P2"]["S5"]["date"].unique()),
+          "spravochnye": pd.concat([S.spravochnye(dd, rf, I.stavka_diagnostika(), kl), pd.DataFrame(Dop.stroki_perioda(dd, res))],
+                                   ignore_index=True),
+          "stavka": V.tablica_stavki(rf, stavka, None if stavka else I.stavka_hranimaya().index.max(), dni=dni, kl=kl),
+          "stavka_rashozhdeniya": K.otrezki_rashozhdeniya(K.ryad_rascheta(rf, dni), kl),
           "fig41_sverka": T.sverka_fig(res["P1"]), "vhody": vhody(stavka)}
     return tb, {"dd": dd, "res": res, "rf": rf}
 
