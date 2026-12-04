@@ -1,0 +1,45 @@
+{
+  "kartochka": "K1",
+  "opisanie": "Описания 26 вариантов круга 1 по таблице карточки K1.md (одинаковые для S5 и S6; поля — m_otbor.UMOLCHANIE; база B0 = все поля по умолчанию). pole — поля, отличающиеся от B0; pole_S5 / pole_S6 — добавка для одной стратегии (узкая сетка, толкование 3 карточки).",
+  "uzkaya_S5": {
+    "sig.pivot_type": ["classic"], "sig.pivot_period": ["weekly", "monthly"], "sig.filter_set": [2],
+    "rm._rm_type": ["pivot"], "rm.sl_target": ["next_level"], "rm.tp_target": ["P"], "rm.buffer": [0, 0.1],
+    "rm.max_hold": [5, 8, 10], "rm.breakeven": [false], "rm.cooldown_bars": [0],
+    "ex.consec_entry": [1], "ex.min_hold": [0], "ex.cooldown_bars": [0], "ex.min_strength": [0.0]
+  },
+  "uzkaya_S6": {
+    "sig.vwap_window": [10, 20], "sig.dev_mult": [1.5, 2.0], "sig.filter_set": [1], "sig.dir_bias": ["OFF"],
+    "rm._rm_type": ["vwap"], "rm.sl_dev": [2.5, 3.0], "rm.max_hold": [5, 8, 10], "rm.breakeven": [false],
+    "rm.cooldown_bars": [0],
+    "ex.consec_entry": [1], "ex.min_hold": [0], "ex.cooldown_bars": [0], "ex.min_strength": [0.0]
+  },
+  "chislo_konfiguracij_uzkoj": {"S5": 12, "S6": 24},
+  "varianty": {
+    "01": {"gruppa": "база", "otlichie": "—", "pole": {}},
+    "02": {"gruppa": "окно", "otlichie": "последние 2 года до даты переотбора", "pole": {"okno": "poslednie_2_let"}},
+    "03": {"gruppa": "окно", "otlichie": "последние 3 года", "pole": {"okno": "poslednie_3_let"}},
+    "04": {"gruppa": "окно", "otlichie": "последние 5 лет", "pole": {"okno": "poslednie_5_let"}},
+    "05": {"gruppa": "окно", "otlichie": "одни параметры на весь период, выбранные по данным до 01.01.2022", "pole": {"okno": "fiks_do_2021"}},
+    "06": {"gruppa": "переотбор", "otlichie": "раз в полгода", "pole": {"pereotbor": "polgoda"}},
+    "07": {"gruppa": "переотбор", "otlichie": "раз в квартал", "pole": {"pereotbor": "kvartal"}},
+    "08": {"gruppa": "что выбирается", "otlichie": "одни параметры на все 17 бумаг, лучший средний ранг по Шарпу", "pole": {"ob_ekt": "obshchie"}},
+    "09": {"gruppa": "что выбирается", "otlichie": "одни на все 17, критерий — доля прибыльных бумаг", "pole": {"ob_ekt": "obshchie", "kriterij": "dolya_pribylnyh_bumag"}},
+    "10": {"gruppa": "что выбирается", "otlichie": "ансамбль 1 (одна лучшая конфигурация)", "pole": {"ansambl": 1}},
+    "11": {"gruppa": "что выбирается", "otlichie": "ансамбль 5", "pole": {"ansambl": 5}},
+    "12": {"gruppa": "что выбирается", "otlichie": "ансамбль 20", "pole": {"ansambl": 20}},
+    "13": {"gruppa": "критерий", "otlichie": "доходность", "pole": {"kriterij": "dohodnost"}},
+    "14": {"gruppa": "критерий", "otlichie": "доходность к просадке", "pole": {"kriterij": "dohodnost_k_prosadke"}},
+    "15": {"gruppa": "критерий", "otlichie": "доля прибыльных лет", "pole": {"kriterij": "dolya_pribylnyh_let"}},
+    "16": {"gruppa": "комиссия отбора", "otlichie": "0,05 %", "pole": {"komissiya_otbora": 0.0005}},
+    "17": {"gruppa": "комиссия отбора", "otlichie": "0,10 %", "pole": {"komissiya_otbora": 0.001}},
+    "18": {"gruppa": "комиссия отбора", "otlichie": "0,20 %", "pole": {"komissiya_otbora": 0.002}},
+    "19": {"gruppa": "порог сделок", "otlichie": "не меньше 5 входов на окне отбора", "pole": {"min_sdelok": 5}},
+    "20": {"gruppa": "порог сделок", "otlichie": "не меньше 10", "pole": {"min_sdelok": 10}},
+    "21": {"gruppa": "порог сделок", "otlichie": "не меньше 20", "pole": {"min_sdelok": 20}},
+    "22": {"gruppa": "сетка", "otlichie": "узкая, ансамбль 1", "pole": {"setka": "uzkaya", "ansambl": 1}, "uzkaya": true},
+    "23": {"gruppa": "сетка", "otlichie": "узкая, ансамбль 5", "pole": {"setka": "uzkaya", "ansambl": 5}, "uzkaya": true},
+    "24": {"gruppa": "сетка (свой рычаг)", "otlichie": "узкая, без отбора: голосуют все конфигурации узкой сетки", "pole": {"setka": "uzkaya", "ansambl": "vse"}, "uzkaya": true},
+    "25": {"gruppa": "состав", "otlichie": "торгуются только бумаги, прибыльные на окне отбора", "pole": {"sostav": "tolko_pribylnye_na_okne"}},
+    "26": {"gruppa": "что выбирается (свой рычаг)", "otlichie": "ансамбль 10 по разным рядам позиций: конфигурации с одинаковым рядом позиций на окне считаются одной", "pole": {"ansambl_po_raznym_ryadam": true}}
+  }
+}

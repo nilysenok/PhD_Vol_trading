@@ -138,7 +138,8 @@ def test_m_reestr_dopolnyaet_ne_dubliruet_i_pomechaet_chestnost(tmp_path):
     assert M.zapisat_reestr(v2, z, otkl, m, pl, 3, put) == (True, 2)
     f = pd.read_csv(put)
     assert list(f["chestnyj"]) == ["да", "нет"] and list(f["krug"]) == [3, 3] and f["hash"].nunique() == 2
-    assert f.shape[1] == 3 + 12 + 12 + 4
+    # смена формата реестра (M2): прежнее ожидание 3 + 12 + 12 + 4 = 31 столбец; новое — 32: справа добавлен столбец strategiya
+    assert f.shape[1] == 3 + 12 + 12 + 4 + 1 and list(f.columns)[-1] == "strategiya"
     assert M.hash_opisaniya(v1) == M.hash_opisaniya(M.normirovat(dict(v1)))
 
 
