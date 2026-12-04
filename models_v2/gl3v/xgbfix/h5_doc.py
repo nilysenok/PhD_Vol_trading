@@ -93,10 +93,13 @@ def s_years(T: dict) -> list:
 
 def s_target2019(T: dict) -> list:
     """Цель таблицы «тест 2019» (h5) и факт 2019 года рядом, без оценок: М17 года и годовое значение пулом, окно full; цель — из `h5_summary.csv`."""
+    from models_v2.gl3v.xgbfix import h5_doc2 as D2  # noqa: PLC0415
     Y, tg = T["h5_years.csv"], kv(T, "target_test2019")
-    row = lambda s: [NAMES[s], fm(pick(Y, series=s, window="full", year="2019")["m17_year"]), fm(pick(Y, series=s, window="full", year="2019")["loss_pooled"])]  # noqa: E731
+    cell = lambda s, k: pick(Y, series=s, window="full", year="2019")[k]  # noqa: E731
+    row = lambda s: [NAMES[s], fm(cell(s, "m17_year")), fm(cell(s, "loss_pooled"))]  # noqa: E731
     return ["**Цель «тест 2019» (h = 5) и факт 2019 года**", "", f"Цель: {fm(tg, 3)} (источник: {kv(T, 'target_test2019_source')}). Метрика цели в источнике не названа, поэтому рядом обе графы 2019 года (окно full, год даты прогноза 2019): М17 года и потеря пулом.", ""] \
-        + tab(["Ряд", "М17 года", "пулом (слагаемое D1)"], [["цель теста 2019", fm(tg, 3), fm(tg, 3)]] + [row(s) for s in ("XL6K1", "I5K1", "D1K1")]) + [""]
+        + tab(["Ряд", "М17 года", "пулом (слагаемое D1)"], [["цель теста 2019", fm(tg, 3), fm(tg, 3)]] + [row(s) for s in ("XL6K1", "I5K1", "D1K1")]) \
+        + ["", *[f"- {NAMES[s]}: {D2.target_line(cell(s, 'm17_year'), tg)} (М17 года); {D2.target_line(cell(s, 'loss_pooled'), tg)} (пулом)." for s in ("XL6K1", "I5K1", "D1K1")], ""]
 
 
 def s_tickers(T: dict) -> list:
@@ -156,23 +159,33 @@ def card(T: dict) -> str:
           "## 1. Что это", "", f"Ступень лестницы упрощения XGBoost h = 5 (`docs/plany/lestnicy/XG5/LESTNICA.md`): `{ID}` = ряд `LEST.XG5.XL6_{{dev,add}}_s{{42,43,44}}` + калибровка КЛ1; тот же ряд без калибровки — `LAD.XG5.XL6.К0`. "
           "Буква «К» в id — кириллическая (как в реестре).", "",
           "## 2. Спецификация", ""] + tab(["Параметр", "Значение", "Источник"], [[r["parameter"], r["value"], f"`{r['source']}`"] for r in T["h5_spec.csv"]]) + [""]
-    ln += s_windows(T) + s_years(T) + s_tickers(T) + s_complexity(T) + s_dm(T) + s_b2(T)
+    from models_v2.gl3v.xgbfix import h5_doc2 as D2  # noqa: PLC0415  — разделы круга 2; ленивый импорт: h5_doc2 сам импортирует этот модуль
+    ln += s_windows(T) + s_years(T) + s_tickers(T) + s_complexity(T) + s_dm(T) + s_b2(T) + D2.s_replace(T)
     ld = [r for r in T["h5_dm.csv"] if r["ref"] == "D1K1"]
-    ln += ["## 9. Оговорки", "", f"- Окно full основное — по дате прогноза, как в выпуске R14; строгое — по дате цели (раздел 3). Решение владельца Ж-348 п. 1 сохранено.",
+    ln += ["## 10. Оговорки", "", f"- Окно full основное — по дате прогноза, как в выпуске R14; строгое — по дате цели (раздел 3). Решение владельца Ж-348 п. 1 сохранено.",
            "- `GATES_R.md` лестницы написан после расчёта (отступление от `polnota.md` п. 1, раскрыто в самом файле); `code_sha` лестницы не покрывал `run.py` и `report.py` — расширенный sha — в `ZAMOROZKA.md`."]
     if any(not r["p1"] for r in ld):  # пустой p1 = ряда нет (note у посчитанных окон — «справочно»)
         ln += ["- **Ряд `T2S2.D1` (КЛ1) отсутствует в этой копии** (`data/regen/gl3v/U/T2S2/D1_h5_s{42,43,44}.parquet`): сравнение с D1 в разделах 3–5 и 7 не посчитано (пустые ячейки), оценок вместо него нет. Пересборка — `h5_main --write` после появления файлов."]
     return "\n".join(ln) + "\n"
 
 
+def vs_i5(T: dict) -> str:
+    """Разница XL6·К1 к I5·К1 по окнам dev, full, 2019 — все числа, не только выгодное (p1 — односторонний, p2 — двусторонний)."""
+    from models_v2.gl3v.xgbfix import h5_doc2 as D2  # noqa: PLC0415
+    d = lambda w: pick(T["h5_dm.csv"], ref="I5K1", window=w)  # noqa: E731
+    return "; ".join(f"{D2.SHORT[w]} {sg(d(w)['rel_pct'])} % (p1 {fm(d(w)['p1'])}, p2 {fm(d(w)['p_two'])})" for w in ("dev", "full", "y2019"))
+
+
 def spec_rows(T: dict) -> list:
-    W, B = T["h5_windows.csv"], T["h5_b2.csv"]
+    from models_v2.gl3v.xgbfix import h5_doc2 as D2  # noqa: PLC0415
+    W, B, R = T["h5_windows.csv"], T["h5_b2.csv"], T["h5_b2cmp.csv"]
     g = lambda s, w, k: pick(W, series=s, window=w)[k]  # noqa: E731
     dec = (f"Ж-348 п. 4, LESTNICA.md (В2): {ID} (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок {kv(T, 'tree_cap')} деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev {fm(g('XL6K1', 'dev', 'm17'))}, "
            f"full {fm(g('XL6K1', 'full', 'm17'))} (строгое {fm(g('XL6K1', 'full_strict', 'm17'))}); потеря {sg(pick(B, item='потеря dev к K2, %')['recomputed'])} % против базы T2S5.K2; бумаг {fm(pick(B, item='бумаг ≤ 1,0 % (из 17)')['recomputed'], 0)} из 17, "
-           f"лет {fm(pick(B, item='лет ≤ 1,0 % (из 5)')['recomputed'], 0)} из 5, кризис {sg(pick(B, item='кризис 2020-02…04 к K2, %')['recomputed'])} %; карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md")
+           f"лет {fm(pick(B, item='лет ≤ 1,0 % (из 5)')['recomputed'], 0)} из 5, кризис {sg(pick(B, item='кризис 2020-02…04 к K2, %')['recomputed'])} %; В2 у XL6·К1 — {D2.fail_text(R, 'XL6K1')}; у I5·К1 — {D2.fail_text(R, 'I5K1')}; "
+           f"против I5·К1: {vs_i5(T)}; карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md")
     return [{"h": "5", "team": "T2", "model": "XGBoost", "role": "extra:прежняя простая и рекомендованная (вытеснена LAD.XG5.XL6.К1 по Ж-348 п. 4)", "series_id": "UPR8.XG5.I5", "kl": "KL1", "rec": "нет", "source": "patch",
-             "decision": f"версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: разница {sg(pick(T['h5_dm.csv'], ref='I5K1', window='full')['rel_pct'])} % на full, p1 {fm(pick(T['h5_dm.csv'], ref='I5K1', window='full')['p1'])}"},
+             "decision": f"версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: {vs_i5(T)}; {D2.conf_phrase(T['h5_dm.csv'])}"},
             {"h": "5", "team": "T2", "model": "XGBoost", "role": "simple", "series_id": ID, "kl": "KL1", "rec": "да", "source": "new", "decision": dec}]
 
 
@@ -183,11 +196,29 @@ def num_stub(T: dict) -> dict:
             "m17_dev": g("XL6K1", "dev", "m17"), "m17_full": g("XL6K1", "full", "m17"), "d1_dev": g("XL6K1", "dev", "d1"), "d1_full": g("XL6K1", "full", "d1"), "m17_full_strict": g("XL6K1", "full_strict", "m17")}
 
 
+def series_split(T: dict) -> tuple:
+    """Ряды XL6: ({путь: sha256} только parquet, {путь: sha256} служебные json) — отдельные ключи, как `series` манифеста выпуска (класс № 223 а)."""
+    xs = [r for r in T["h5_sha.csv"] if r["of"] == "XL6"]
+    return {r["path"]: r["sha256"] for r in xs if r["path"].endswith(".parquet")}, {r["path"]: r["sha256"] for r in xs if r["path"].endswith(".json")}
+
+
+def files_by_window(T: dict) -> dict:
+    """`files_by_window` в формате манифеста выпуска (`FIX_h5.json`): по окну и зерну — список файлов parquet; dev = [dev], full = [dev, add] (склейка по строкам, `stat.series.version_frames`)."""
+    par, _ = series_split(T)
+    seeds = [int(x) for x in kv(T, "seeds").split("+")]
+    one = lambda st, s: [p for p in sorted(par) if p.endswith(f"_{st}_s{s}.parquet")]  # noqa: E731
+    out = {"dev": [one("dev", s) for s in seeds], "full": [one("dev", s) + one("add", s) for s in seeds]}
+    assert all(len(g) == (1 if w == "dev" else 2) for w, gs in out.items() for g in gs), "files_by_window: у каждого зерна один файл dev и (для full) один файл добавки"
+    return out
+
+
 def zam_json(T: dict) -> str:
     sha, code = T["h5_sha.csv"], T["h5_code.csv"]
+    par, meta = series_split(T)
     doc = {"id": ID, "id_registry": {"К0": "LAD.XG5.XL6.К0", "К1": ID}, "id_note": "буква «К» кириллическая (U+041A), как в REESTR.csv и рядах", "h": 5, "kl": "KL1", "team": "T2", "model": "XGBoost",
            "role_proposal": {"simple_and_recommended": ID, "replaces": "UPR8.XG5.I5 (остаётся отдельной строкой, роль extra)", "exact": "T2S2.D1 (без изменений)"},
-           "registry": T["h5_reestr.csv"], "series": [{"path": r["path"], "sha256": r["sha256"], "kind": r["kind"]} for r in sha if r["of"] == "XL6"],
+           "registry": T["h5_reestr.csv"], "series": par, "series_meta": meta, "files_by_window": files_by_window(T), "n_inputs": int(kv(T, "n_inputs")),
+           "numbers_source": "пересчёт из рядов LAD.XG5.XL6.К1 (зёрна 42, 43, 44; dev + добавка 2022–2025; КЛ1 — `kal.calc` по закрытым парам; `lest_xg5.frames.final`)",
            "comparators": [{"of": r["of"], "path": r["path"], "sha256": r["sha256"], "status": r["status"]} for r in sha if r["of"] != "XL6"],
            "code_sha_old": kv(T, "code_sha_old"), "code_sha_old_equals_manifest": kv(T, "code_sha_old") == kv(T, "code_sha_manifest"), "code_sha_ext": kv(T, "code_sha_ext"), "code_files": code,
            "numbers": num_stub(T), "fix_spec_rows": spec_rows(T),
@@ -236,7 +267,9 @@ def s_closure(T: dict) -> list:
     return ["**Замыкание импортов** (замечание проверяющего H5: расширенный sha не покрывал путь обучения): статический разбор `ast` от " + ", ".join(f"`{x}`" for x in kv(T, "closure_entries").split(" + "))
             + f", включая импорты внутри функций и относительные, только файлы `models_v2/gl3v/**` — это верхняя оценка (файл мог бы исполняться не на каждом пути), зато без пропусков; динамические импорты (`importlib`) и файлы данных не видны. "
             f"Всего {len(C)} файлов (`h5_closure.csv`, `code_files_closure` в `ZAMOROZKA.json`); не входили в расширенный sha {len(new)}, среди них " + ", ".join(f"`{x}`" for x in t2) + " (порядок строк `x0_order` и гиперпараметры).", "",
-            f"- файл порядка строк: `{kv(T, 'x0_order_path')}`, sha256 `{kv(T, 'x0_order_sha256')}`; версия xgboost: `{kv(T, 'xgboost_version')}`.", f"- {REPRO}", ""]
+            f"- файл порядка строк: `{kv(T, 'x0_order_path')}`, sha256 `{kv(T, 'x0_order_sha256')}`; версия xgboost: `{kv(T, 'xgboost_version')}`.", f"- {REPRO}",
+            "- Перечень и sha256 замыкания — **на момент сборки** (снимок `h5_snap.csv`). Правка основной линией инструментов выпуска `common/fix_h*.py` (они в замыкании через ленивый импорт) после сборки не краснит `--check`: "
+            "она выводится строкой в `h5_main --gotovnost` и замечанием `--g4`; правка прочего кода замыкания — ошибка `--g4`.", ""]
 
 
 def s_verify(T: dict) -> list:
@@ -281,12 +314,15 @@ def zam_md(T: dict) -> str:
     ln += [",".join([('"' + r[k].replace('"', '""') + '"') if k in ("role", "decision") else r[k] for k in ("h", "team", "model", "role", "series_id", "kl", "rec", "source", "decision")]) for r in sp] + ["```", ""]
     ln += ["**Числа версии** (`KAL/KAL_OSN.csv` или `FIX_READY.md`; поля `fix_h.NUMS`; `_raw` — КЛ0, то есть `LAD.XG5.XL6.К0`):", "", "```"] + [f"{k}: {v!r}" for k, v in num_stub(T).items()] + ["```", ""]
     ln += ["**`VERIFY_STATUS_ITOG.csv`** (`объект,вердикт,sha256,время,примечание`) — строка по независимой проверке H5; вердикт, sha256 файла проверки и примечание собраны генератором из файла проверки, время вносит дирижёр при записи:", "", "```", verify_line(T), "```", ""]
-    ln += ["## 6. Сухая проверка готовности (шаги §G `KARTA_VHODOV.md`)", ""] + tab(["№", "Шаг", "Статус", "Основание"], [[r["step"], r["what"], r["status"], r["evidence"]] for r in ready]) + [""]
+    ln += ["## 6. Сухая проверка готовности (шаги §G `KARTA_VHODOV.md`)", "", "Таблица — **снимок на момент сборки пакета** (`h5_snap.csv`: sha256 прочитанных файлов выпуска и нужные строки, `h5_snap_reestr.csv`): `h5_main --check` живых файлов выпуска не читает "
+          "и не краснеет от выпуска (класс № 178 / 215). **Текущее** состояние шагов по живым файлам и изменённые после сборки файлы выпуска и код (в том числе `common/fix_h_src.py`) показывает `h5_main --gotovnost` (только чтение).", ""] \
+        + tab(["№", "Шаг", "Статус", "Основание"], [[r["step"], r["what"], r["status"], r["evidence"]] for r in ready]) + [""]
     ln += ["`fix_h --plan 5` не запускался: код `plan()` файлов не пишет (запись — `freeze` и `merge_overlay`), но XL6·К1 в план не входит, пока нет шагов 2, 3, 4, 6; запуск дал бы план прежнего выпуска без этой версии и не проверил бы ничего нового (строка 7 таблицы).", "",
            "## 7. Известные замечания", "", "- Окно 2026: в full основное входят пары с датой прогноза в 2025 году и датой цели в январе 2026 (счёт — раздел 3 карточки); решение владельца Ж-348 п. 1 — оставить «по дате прогноза».",
            "- `GATES_R.md` лестницы написан после расчёта; расширенный `code_sha` покрывает `run.py` и `report.py` (замечание проверяющих `ITOG_V2.md`).",
            notes_data(T, ready), ""]
-    ln += s_verify(T) + s_state(ready)
+    from models_v2.gl3v.xgbfix import h5_doc2 as D2  # noqa: PLC0415
+    ln += s_verify(T) + s_state(ready) + D2.s_release(T) + D2.s_outside(T)
     return "\n".join(ln) + "\n"
 
 

@@ -84,7 +84,54 @@ CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.h5_main --check; python3 -m py
 EXPECT: «check: ok»; passed; «check: ok»; изменённых строк прежних csv 0, KARTOCHKA_XL6K1.md побайтно равна
 EVIDENCE (04.12 12:04–12:06): `h5_main --check`: `check: ok`, rc=0, shasum файлов `docs/plany/xgb/h5` и `data/regen/gl3v/LEST/XG5` до и после совпали («ничего не записано»); `pytest` трёх файлов: `70 passed, 13 warnings` (было 31); `lest_xg5.run --check`: `check: ok`, rc=0. Сверка снимка каталога до правок кода (≈ 11:58, копия в scratchpad) и после `--write` 12:02 (`cmp`): 13 из 13 прежних csv (`h5_windows, h5_years, h5_tickers, h5_dm, h5_b2, h5_b2_reject, h5_complexity, h5_spec, h5_sha, h5_code, h5_reestr, h5_parity, h5_gotovnost`) и `KARTOCHKA_XL6K1.md` — побайтно равны; `h5_summary.csv`: первые 31 строка те же, добавлено 6 строк (code_sha_closure, closure_n_files, closure_entries, x0_order_path, x0_order_sha256, xgboost_version); изменены `ZAMOROZKA.md` и `ZAMOROZKA.json` (новые разделы и ключи, строка статуса); новые csv `h5_closure.csv`, `h5_verify.csv`. Числа не изменились — ЗАКРЫТ (`git status` целиком в этот момент менялся от параллельных листов h22 / razl / spec / tabl28 в той же копии, в каталогах других листов; каталоги h5 и LEST/XG5 — без изменений)
 
+## Круг 2 (04.12 12:3x–12:5x): гейты G17–G25 написаны до правок (EVIDENCE — после запуска)
+
+## G17 — `ZAMOROZKA.json`: `files_by_window` в формате манифеста выпуска (dev — `[[dev_sN]]`, full — `[[dev_sN, add_sN]]`, только parquet), служебные json — отдельным ключом `series_meta`, `n_inputs`, `numbers_source`; версия в памяти через `stat.series.version_frames` даёт М17 full 0,6227651807698222 побитно и dev 0,3793; мутант «json в списке parquet» ловится
+CHECK: python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py -k "files_by_window or version_in_memory or json_in or json_among"; python3 -c "import json;z=json.load(open('docs/plany/xgb/h5/ZAMOROZKA.json'));print(len(z['series']),len(z['series_meta']),z['n_inputs'],[len(g) for g in z['files_by_window']['dev']],[len(g) for g in z['files_by_window']['full']])"
+EXPECT: `4 passed`; `6 6 4 [1, 1, 1] [2, 2, 2]`
+EVIDENCE (04.12 12:54, rc=0): `4 passed, 24 deselected in 1.65s`; `6 6 4 [1, 1, 1] [2, 2, 2]`; в тесте `version_frames` на версии из памяти: full `0.6227651807698222` (`==`), dev `0.3793442693493856` → 0,3793. Мутант `series_split` без фильтра parquet кладёт 6 json в `series` (12 ключей) — `test_mutant_json_in_parquet_list_is_caught`; json в списке файлов окна → `version_frames` падает (`test_json_among_parquet_files_makes_version_unreadable`) — ЗАКРЫТ
+
+## G18 — `--check` не краснеет от будущего выпуска: всё, что читалось из живых файлов выпуска (`FIX_R4_SPEC`, `KAL_OSN`, `VERIFY_STATUS_ITOG`, `FIX_h5.json`, реестр, `fix_h_r4.RELEASE`, замыкание кода), закреплено снимком `h5_snap.csv`, `h5_snap_reestr.csv`; подмена живых файлов выпуска во временной копии `--check` не краснит; мутант «читает живой файл» (и живое замыкание) ловится
+CHECK: python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py -k "check_stays or mutant_check_reading or closure_drift or g4_does_not or refuses_without or mutant_closure"
+EXPECT: `7 passed`
+EVIDENCE (04.12 12:54, rc=0): `7 passed, 21 deselected in 35.50s`. Подмена в тесте: строки версии в `FIX_R4_SPEC.csv`, `KAL_OSN.csv`, `VERIFY_STATUS_ITOG.csv`, `RELEASE = 15`, три лишние строки в начале реестра (позиции сдвинуты) — живой путь (`SN.take`) это видит (`spec_rows_ident` 1 против 0 в снимке), `h5_main.check()` = 0 и файлов не пишет; мутант `compute` без условия `frozen is None` даёт другой `h5_gotovnost.csv`; мутант `t_closure` по живому замыканию отличается; честный путь живое замыкание не читает (`P.closure` подменена на исключение). Без файлов снимка `--check` отказывает (rc 1), а не читает живое — ЗАКРЫТ
+
+## G19 — `h5_main --gotovnost` (только чтение, rc 0) показывает ТЕКУЩЕЕ состояние по живым файлам и расхождения с снимком; правка `common/fix_h_src.py` — строка в `--gotovnost` и замечание `--g4`, не красный `--check`
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.h5_main --gotovnost (shasum файлов пакета до и после); python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py -k "gotovnost or closure_drift or g4_does_not"
+EXPECT: rc 0, «Расхождения с снимком … нет», файлы не менялись; `4 passed`
+EVIDENCE (04.12 12:46–12:54, rc=0): вывод — 7 шагов («ТЕКУЩЕЕ состояние … (в скобках — при сборке)»), «Расхождения … нет»; `shasum docs/plany/xgb/h5/*` до и после совпали; `1 passed` (подмена живых файлов: «шаг 2: выполнено (остаётся) <- изменилось», `FIX_R4_SPEC.csv` в расхождениях); `test_closure_drift_tool_change_is_soft_and_code_change_is_hard`, `test_closure_drift_sees_added_and_removed_files`, `test_g4_does_not_fail_on_changed_release_tool_but_names_it` — ЗАКРЫТ
+
+## G20 — `KARTOCHKA_XL6K1.md`, раздел 9 «Что меняется при замене I5 на XL6·К1» (генератор, из csv, нейтрально): (а) наборы входов (I5 — различных наборов; XL6 — один), (б) разница М17 по окнам с p одностор. и двустор. и фраза кодом, (в) В2 рядом, (г) 2019 — четыре ряда и цель, строка «факт 2019 выше / ниже цели на X %» выведена из чисел, (д) выбор ступени
+CHECK: grep -n "^## 9\|различие не подтверждено\|факт 2019" docs/plany/xgb/h5/KARTOCHKA_XL6K1.md; python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py tests/test_gl3v_xgbfix_h5_doc.py -k "target_line or conf_phrase or t_y2019 or b2_side or fail_text or card_target or input_sets or target_2019"
+EXPECT: раздел и строки есть; tests passed; мутант «знак отклонения перевёрнут» ловится
+EVIDENCE (04.12 12:54, rc=0): `224:## 9. Что меняется при замене …`; `264:различие не подтверждено (p двуст. ≥ 0,05) в окнах: dev, full основное, full строгое, 2019, 2022–2025.`; `291:- XL6·К1: факт 2019 выше цели на 8,3 %`; тесты: `9 passed` (r2) + `3 passed` (input_sets) + doc `2 passed`; мутант знака (`'выше' if d < 0`) — `test_mutant_target_line_sign_flipped_is_caught`; граница p = 0,05 — `test_conf_phrase_known_answer_and_threshold`. Прежний тест слов (`doc.py` ~140) заменён сверкой строки с независимой формулой 100·(факт / цель − 1) — ЗАКРЫТ
+
+## G21 — `ZAMOROZKA.md`: раздел 10 «Что нужно в коде выпуска для id `LAD.*`» (6 пунктов: путь:строки, что вернул код выпуска, вывод, что нужно, чем проверить) и раздел 11 «Входы вне git и восстановление» (таблица файлов: в git, ссылка → назначение, sha256, копии; ветки реестра; команды пересчёта с предупреждением о записи)
+CHECK: python3 -W ignore /private/tmp/claude-501/-Users-nilysenok-Developer-PhD-Vol-trading/e4bfa5d9-529c-4705-a3f5-d82cc04223f3/scratchpad/probe_release.py (читающий скрипт; shasum REESTR.csv и FIX/*.csv до и после); python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py -k "release_table or lineof or overlay_probe or outside_table"
+EXPECT: 6 пунктов «подтверждено»; выпуск не изменён; `4 passed`
+EVIDENCE (04.12 12:5x, rc=0): все шесть — «подтверждено» (accepted_42 = False; `LAD.*` не в `IDS`; наложения R12–R14, `RELEASE` = 14, проба `FIX_R14_SPEC.csv` +1 строка, `FIX_R15_SPEC.csv` +0; группа T2: 0 файлов `lest_xg5/`, `t2s5/calc.py` не входит; `build_nums` без `KAL_OSN`; кириллица U+041A — `_id_in` True / латиница False); shasum `REESTR.csv` и `FIX/*.csv` до и после совпали; `3 passed` + `1 passed`; при подмене факта (`acc_lad = True` и др.) пункт переходит в «опровергнуто» (`test_release_table_six_items_confirmed_and_flips_when_code_changed`) — ЗАКРЫТ
+
+## G22 — наборы входов I5 по обучениям: различных наборов 4 из 27 обучений (9 якорей × 3 зерна), XL6 — один; В2 XL6·К1 и I5·К1 — один код `decide`, числа XL6·К1 равны основной таблице `h5_b2.csv`
+CHECK: python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_r2.py -k "input_sets or fit_sets or merge_sets or b2_side or fail_text"; grep -c "" docs/plany/xgb/h5/h5_inputs.csv
+EXPECT: tests passed; 55 строк (шапка + 54)
+EVIDENCE (04.12 12:54, rc=0): `3 passed` (наборы: синтетика `cols` / `features` / «не записано», мутант «наборы повторного обучения не сверяются») и `2 passed` (В2); `h5_inputs.csv`: 55 строк — I5·К1: 4 набора (10 / 8 / 7 / 2 обучений), XL6·К1: 1 — ЗАКРЫТ
+
+## G23 — прежние csv пакета (16 шт.) побайтно равны прежним после `--write`; новые csv добавлены; `h5_main --check` rc 0 и ничего не пишет
+CHECK: cmp снимка каталога до правок (`scratchpad/h5_before`, 22 файла) и текущего; python3 -W ignore -m models_v2.gl3v.xgbfix.h5_main --check (shasum до и после)
+EXPECT: `same` для 16 csv, `GATES.md`, `OTCHET.md`, `ZHURNAL_h5.md` до дописи; «check: ok»
+EVIDENCE (04.12 12:45–12:53, rc=0): `same` — 16 csv (`h5_windows` … `h5_verify`), DIFF — только `KARTOCHKA_XL6K1.md`, `ZAMOROZKA.json`, `ZAMOROZKA.md`; добавлены `h5_inputs`, `h5_b2cmp`, `h5_y2019`, `h5_release`, `h5_outside`, `h5_snap`, `h5_snap_reestr`, `h5_copies`; `check: ok`, rc 0, `no_writes` (shasum `docs/plany/xgb/h5/*` до и после) — ЗАКРЫТ
+
+## G24 — тесты листа зелёные (явный список), `lest_xg5.run --check` ok
+CHECK: python3 -W ignore -m pytest -q -p no:cacheprovider tests/test_gl3v_xgbfix_h5_calc.py tests/test_gl3v_xgbfix_h5_doc.py tests/test_gl3v_xgbfix_h5_pack.py tests/test_gl3v_xgbfix_h5_r2.py; python3 -W ignore -m models_v2.gl3v.lest_xg5.run --check; --g1, --g4, --g5, --verify
+EXPECT: passed; «check: ok»; G1/G4/G5 ok, verify ok
+EVIDENCE (04.12 12:53, rc=0): `98 passed` (было 70 в трёх прежних файлах; +28 в `test_gl3v_xgbfix_h5_r2.py`; в `pack.py` одна правка — `lambda *a, **k` для новой сигнатуры `compute(frozen)`); `lest_xg5.run --check`: `check: ok`; `G1: ok`, `G4: ok` (замыкание 124 файла), `G5: ok` (реестр: `reg` 6240/6241 раньше `res` 6254/6255), `verify: ok` — ЗАКРЫТ
+
+## G25 — п. 4 задания (перечень для дирижёра): ни один файл выпуска и код выпуска не правился
+CHECK: shasum docs/otchety/gl3v/REESTR.csv docs/otchety/gl3v/FIX/*.csv models_v2/gl3v/common/fix_h*.py до и после работы (git diff --stat по этим путям)
+EXPECT: пусто
+EVIDENCE (04.12 12:5x): `git diff --stat -- docs/otchety/gl3v models_v2/gl3v/common` — пусто (см. строку в OTCHET.md, раздел «Проверено») — ЗАКРЫТ (подтверждено выводом ниже в отчёте)
+
 ## ABANDON (только с причиной; гейт не удалять и не переписывать)
 
 ## Реестр
-закрыто 16 из 16 (G1–G16); ABANDON: 0; pending: 0
+закрыто 25 из 25 (G1–G25); ABANDON: 0; pending: 0

@@ -15,7 +15,7 @@ def test_final_versions_per_horizon_in_csv_and_md():
     T = pd.read_csv(TR.OUT / TR.CSV, dtype=str, keep_default_na=False)
     for h, vid in (("1", "UPR8.XG1.I120"), ("5", "LAD.XG5.XL6.К1"), ("22", "UPR8.XG22.L6")):
         assert set(T[T["h"] == h]["итоговая версия"]) == {vid}
-        assert f"## h = {h}: итоговая версия {vid}" in (TR.OUT / TR.MD).read_text(encoding="utf-8")
+        assert f"h{h}: {vid}" in (TR.OUT / TR.MD).read_text(encoding="utf-8")  # круг 2: таблица по параметрам, версии перечислены в шапке
 
 
 def test_sverka_counts_recomputed_independently_from_params_json_and_docx():

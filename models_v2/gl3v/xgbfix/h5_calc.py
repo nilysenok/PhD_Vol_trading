@@ -16,13 +16,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from models_v2.gl3v.common import evalq, m17, reestr
+from models_v2.gl3v.common import evalq, m17
 from models_v2.gl3v.lest_xg5 import decide, frames as LF, report as LR, spec as S
 from models_v2.gl3v.stat import core, series as sser
 from models_v2.gl3v.t2 import core as T2C, steps as T2
 from models_v2.gl3v.upr8 import evalr as E
 
-from models_v2.gl3v.xgbfix import h5_pack as P  # абсолютный импорт: копия модуля во временном каталоге (мутанты тестов) загружается без пакета
+from models_v2.gl3v.xgbfix import h5_more as MORE, h5_pack as P, h5_rel as REL, h5_snap as SN  # абсолютный импорт: копия модуля во временном каталоге (мутанты тестов) загружается без пакета
 
 H = 5
 OUT = S.ROOT / "docs/plany/xgb/h5"
@@ -79,9 +79,10 @@ def dm_row(L: pd.DataFrame, w: str) -> dict:
 
 
 def reg_before_res(rows: list, ident: str) -> dict:
-    """Позиция и время строк `reg` / `res` пары (id, h = 5) в реестре; `ok` — `reg` раньше `res` и по позиции, и по времени."""
-    reg = [(i, r) for i, r in enumerate(rows) if r["kind"] == "reg" and r["id"] == ident and r.get("h") == str(H)]
-    res = [(i, r) for i, r in enumerate(rows) if r["kind"] == "res" and r["id"] == ident and r.get("h") == str(H)]
+    """Позиция и время строк `reg` / `res` пары (id, h = 5) в реестре; `ok` — `reg` раньше `res` и по позиции, и по времени. Строки снимка несут свою позицию в поле `pos`."""
+    at = lambda i, r: int(r["pos"]) if "pos" in r else i  # noqa: E731
+    reg = [(at(i, r), r) for i, r in enumerate(rows) if r["kind"] == "reg" and r["id"] == ident and r.get("h") == str(H)]
+    res = [(at(i, r), r) for i, r in enumerate(rows) if r["kind"] == "res" and r["id"] == ident and r.get("h") == str(H)]
     if not reg or not res:
         return {"id": ident, "ok": False, "reg_pos": reg[0][0] if reg else None, "res_pos": res[0][0] if res else None, "reg_time": "", "res_time": "", "same_code_sha": False}
     (pr, r0), (ps, r1) = reg[0], res[0]
@@ -216,8 +217,9 @@ def t_complexity() -> tuple:
     return ["series", "stage", "seed", "anchor", "trees", "leaves", "fit_sec"], rows
 
 
-def t_summary(cx_rows: list) -> tuple:
-    """Сложность XL6·К1 по рядам; расчётные суммы — только по различным парам (якорь, зерно): повторный расчёт 2021 в добавке — детерминизм, в сумму не входит."""
+def t_summary(cx_rows: list, F: dict) -> tuple:
+    """Сложность XL6·К1 по рядам; расчётные суммы — только по различным парам (якорь, зерно): повторный расчёт 2021 в добавке — детерминизм, в сумму не входит.
+    Замыкание кода — из снимка `F` (на момент сборки; живое замыкание сверяют `--g4` и `--gotovnost`)."""
     d = pd.DataFrame([r for r in cx_rows if r["series"] == "XL6K1"])
     uniq = d[(d["stage"] == "dev") | (d["anchor"] > 2021)]
     i5 = pd.DataFrame([r for r in cx_rows if r["series"] == "I5K1" and r["stage"] == "dev"])
@@ -231,7 +233,7 @@ def t_summary(cx_rows: list) -> tuple:
           ("i5_trees_mean_dev", float(i5["trees"].mean())), ("i5_leaves_mean_dev", float(i5["leaves"].mean())), ("code_sha_old", S.code_sha()), ("code_sha_ext", ext_code_sha()),
           ("code_sha_manifest", json.loads((S.REZ / "MANIFEST.json").read_text())["code_sha"]),
           ("target_test2019", TARGET_2019), ("target_test2019_source", TARGET_2019_SRC), ("d1_series_symlinks", sum(os.path.islink(S.ROOT / f"data/regen/gl3v/U/T2S2/D1_h5_s{x}.parquet") for x in S.SEEDS3)),
-          ("code_sha_closure", P.closure_sha(P.closure(root=S.ROOT), S.ROOT)), ("closure_n_files", len(P.closure(root=S.ROOT))), ("closure_entries", " + ".join(P.ENTRIES)),
+          ("code_sha_closure", SN.closure_listing_sha(F)), ("closure_n_files", len(SN.closure_rows(F))), ("closure_entries", " + ".join(P.ENTRIES)),
           ("x0_order_path", str(T2C.ORDER.relative_to(S.ROOT))), ("x0_order_sha256", P.sha256_file(T2C.ORDER)), ("xgboost_version", P.xgboost_version())]
     return ["key", "value"], [{"key": k, "value": v} for k, v in kv]
 
@@ -267,11 +269,11 @@ def t_code() -> tuple:
     return ["file", "sha256", "in_old", "in_ext"], rows
 
 
-def t_closure() -> tuple:
-    """Замыкание импортов расчёта ступени (статически, `h5_pack.closure`): файл, sha256, входил ли в прежний и в расширенный code_sha."""
+def t_closure(F: dict) -> tuple:
+    """Замыкание импортов расчёта ступени (статически, `h5_pack.closure`) на момент сборки — из снимка: файл, sha256, входил ли в прежний и в расширенный code_sha."""
     old = {f"models_v2/gl3v/lest_xg5/{n}" for n in S.CODE_FILES} | {f"models_v2/gl3v/{n}" for n in S.EXT}
     ext = old | {f"models_v2/gl3v/lest_xg5/{n}" for n in ("run.py", "report.py")}
-    rows = [{"file": f, "sha256": sha_file(S.ROOT / f), "in_old": int(f in old), "in_ext": int(f in ext)} for f in P.closure(root=S.ROOT)]
+    rows = [{"file": f, "sha256": sha, "in_old": int(f in old), "in_ext": int(f in ext)} for f, sha in SN.closure_rows(F)]
     return ["file", "sha256", "in_old", "in_ext"], rows
 
 
@@ -282,8 +284,8 @@ def t_verify() -> tuple:
     return ["kind", "section", "text"], P.verify_rows(p.read_text(encoding="utf-8") if ok else "", sha_file(p) if ok else "")
 
 
-def t_reestr() -> tuple:
-    rows = reestr.read(reestr.REESTR)
+def t_reestr(rows: list) -> tuple:
+    """`reg` раньше `res` по строкам реестра пакета на момент сборки (`h5_snap_reestr.csv`, у строк своя позиция `pos`); живой реестр читает `--g5` и `--gotovnost`."""
     out = []
     for v in ("К0", "К1"):
         c = reg_before_res(rows, f"LAD.XG5.XL6.{v}")
@@ -292,58 +294,59 @@ def t_reestr() -> tuple:
     return ["id", "ok", "reg_pos", "res_pos", "reg_time", "res_time", "same_code_sha", "series_code_sha_eq_reg"], out
 
 
-def t_parity(A: dict) -> tuple:
-    """Определения М17 / D1 этого листа против чисел манифеста FIX_h5 (R14) на тех же версиях — проверка одного определения (Д7)."""
-    man = {v["series_id"]: v["numbers"] for v in json.loads((S.ROOT / "docs/otchety/gl3v/FIX/FIX_h5.json").read_text())["versions"]}
+def t_parity(A: dict, F: dict) -> tuple:
+    """Определения М17 / D1 этого листа против чисел манифеста FIX_h5 (R14) на тех же версиях — проверка одного определения (Д7). Числа манифеста — из снимка `F` (R14 на момент сборки)."""
     rows = []
-    for sid, mid in (("I5K1", "UPR8.XG5.I5"), ("D1K1", "T2S2.D1")):
+    for sid, mid in SN.MANIFEST_IDS.items():
         for w, k in (("dev", "dev"), ("full", "full")):
             mine = own_metrics(pair_L(A[sid], A[sid], w), YEARS[w]) if A[sid] is not None else {"m17": "", "d1": ""}
             for key in ("m17", "d1"):
-                mv = man[mid][f"{key}_{k}"]
+                mv = SN.manifest_number(F, mid, f"{key}_{k}")
                 rows.append({"series": sid, "window": w, "metric": key, "mine": mine[key], "manifest_R14": mv, "abs_diff": abs(mine[key] - mv) if mine[key] != "" else ""})
     return ["series", "window", "metric", "mine", "manifest_R14", "abs_diff"], rows
 
 
-def t_ready() -> tuple:
-    """Сухая проверка готовности к заморозке (шаги §G карты входов): что выполнено, что остаётся дирижёру основной линии. Только чтение."""
-    fx, ident = S.ROOT / "docs/otchety/gl3v", XL6_ID["K1"]
-    spec_ids = {r["series_id"] for r in csv.DictReader((fx / "FIX/FIX_R4_SPEC.csv").open(encoding="utf-8"))}
-    kal = [r for r in csv.DictReader((fx / "KAL/KAL_OSN.csv").open(encoding="utf-8")) if "LAD" in (r["series"] + r["label"] + r["model"])]
-    ver = [r for r in csv.DictReader((fx / "VERIFY_STATUS_ITOG.csv").open(encoding="utf-8")) if r["объект"] == ident]
-    try:
-        chk = LR.check()
-        chk_s, chk_e = ("выполнен", "check: ok") if not chk else ("красный", "; ".join(chk)[:200])
-    except Exception as e:  # noqa: BLE001
-        chk_s, chk_e = "красный", f"{type(e).__name__}: {str(e)[:160]}"
-    try:
-        from models_v2.gl3v.common import fix_h_r4, fix_h_src  # noqa: PLC0415
-        hand, files = (ident, H) in fix_h_r4.NEW, fix_h_src.raw_files(ident, H)
-    except Exception as e:  # noqa: BLE001
-        hand, files = None, [type(e).__name__]
-    reg = [reg_before_res(reestr.read(reestr.REESTR), f"LAD.XG5.XL6.{v}")["ok"] for v in ("К0", "К1")]
+def t_ready(F: dict, reg_rows: list) -> tuple:
+    """Сухая проверка готовности к заморозке (шаги §G карты входов): что выполнено, что остаётся дирижёру основной линии. Из снимка `F` и строк реестра снимка; живые файлы выпуска не читаются."""
     have = all(S.series_path("XL6", st, s).exists() for st in ("dev", "add") for s in S.SEEDS3)
-    rows = [(1, "ряды XL6 посчитаны; регистрации К0/К1 (`reg`) раньше `res`", "выполнено" if all(reg) and have else "не выполнено", "h5_reestr.csv; h5_sha.csv"),
-            (2, "строка в `FIX/FIX_R4_SPEC.csv` через наложение `FIX_R<N>_SPEC.csv` (роль версии)", "остаётся" if ident not in spec_ids else "выполнено", f"в FIX_R4_SPEC.csv {'нет' if ident not in spec_ids else 'есть'} строки {ident}; заготовка — ZAMOROZKA.md"),
-            (3, "числа версии в `KAL/KAL_OSN.csv` или `FIX_READY.md` (М17 dev / full, D1)", "остаётся" if not kal else "выполнено", f"строк LAD в KAL_OSN.csv: {len(kal)}; заготовка чисел — ZAMOROZKA.md"),
-            (4, "независимая проверка: строка в `VERIFY_STATUS_ITOG.csv` и `VERIFY_*.md`", "остаётся" if not ver else "выполнено", f"строк {ident} в VERIFY_STATUS_ITOG.csv: {len(ver)}; проверка H5 — отдельный агент (PRAVILA п. 0.11)"),
-            (5, "метаданные и критерий: `RESHENIE.csv`, `REZULTAT.md`, `MANIFEST.json` есть; `lest_xg5.run --check` зелёный в этой копии", "выполнено" if chk_s == "выполнен" else "не выполнено", f"`lest_xg5.report.check()` ({chk_s}): {chk_e}"),
-            (6, "обработчик версии в `common/fix_h_r4.NEW` (образец `fix_h_s12.NEW`): без него `fix_h --plan 5` версию не видит", "остаётся" if not hand else "выполнено", f"({ident!r}, {H}) в fix_h_r4.NEW: {hand}; `fix_h_src.raw_files`: {len(files)} файлов (имена рядов LEST.XG5.XL6_* другого образца)"),
-            (7, "`fix_h --plan 5` («Готово к заморозке: да»), затем `--freeze 5 REV` и `--check 5`", "остаётся", "plan() файлов не пишет (запись — freeze и merge_overlay); XL6 в план не входит, пока нет шагов 2, 3, 4, 6; `--freeze` — дирижёр основной линии")]
-    cols = ("step", "what", "status", "evidence")
-    return list(cols), [dict(zip(cols, r)) for r in rows]
+    return SN.ready_rows(F, all(reg_before_res(reg_rows, i)["ok"] for i in SN.IDS), have)
 
 
-def compute() -> dict:
-    """Все таблицы пакета: имя файла → (столбцы, строки). Читает ряды; ничего не пишет."""
+def snap_tables(frozen: dict | None) -> dict:
+    """Таблицы снимка (`h5_snap.csv`, `h5_snap_reestr.csv`, `h5_copies.csv`): живые файлы выпуска, реестр, git и другие копии читаются только при `--write` (`frozen is None`);
+    `--check` берёт эти csv с диска (класс № 178 / 215: закрытый пакет не краснеет от будущего выпуска)."""
+    if frozen is None:
+        snap = SN.take(extra=REL.probes() + MORE.s3dm_facts() + MORE.branch_facts())
+        snap["h5_copies.csv"] = (SN.HEAD["h5_copies.csv"], MORE.copies_live())
+        return snap
+    return {n: (SN.HEAD[n], frozen[n]) for n in SN.RAW}
+
+
+def derived(A: dict, snap: dict, wrows: list) -> dict:
+    """Таблицы, выведенные из снимка и рядов (без живых файлов выпуска): готовность, паритет с R14, реестр, замыкание, код выпуска для `LAD.*`, 2019, вне git. `wrows` — строки `h5_windows.csv`."""
+    F = SN.facts(snap["h5_snap.csv"][1])
+    return {"h5_gotovnost.csv": t_ready(F, snap["h5_snap_reestr.csv"][1]), "h5_parity.csv": t_parity(A, F), "h5_reestr.csv": t_reestr(snap["h5_snap_reestr.csv"][1]), "h5_closure.csv": t_closure(F),
+            "h5_release.csv": REL.table(F), "h5_y2019.csv": MORE.t_y2019(wrows, F, TARGET_2019), "h5_outside.csv": MORE.t_outside(snap["h5_copies.csv"][1])}
+
+
+def t_b2cmp(A: dict) -> tuple:
+    """В2 рядом для XL6·К1 и I5·К1 (против K2, dev): тот же код `decide` для обоих."""
+    return MORE.t_b2cmp(lambda s: decide.loss_table(A[s]["dev"], A["K2K1"]["dev"], "dev"), lambda s: own_metrics(pair_L(A[s], A[s], "full"), YEARS["full"])["m17"])
+
+
+def compute(frozen: dict | None = None) -> dict:
+    """Все таблицы пакета: имя файла → (столбцы, строки). Читает ряды; ничего не пишет. `frozen` — csv пакета с диска (`--check`) или None (`--write`: снимок живых файлов)."""
     A = load_all()
     need = [s for s in ("XL6K1", "XL6K0", "I5K1", "K2K1") if A[s] is None]
     if need:
         raise SystemExit(f"нет рядов {need}: пакет не строится")
     cx = t_complexity()
-    return {"h5_windows.csv": t_windows(A), "h5_years.csv": t_years(A), "h5_tickers.csv": t_tickers(A), "h5_dm.csv": t_dm(A), "h5_b2.csv": t_b2(A), "h5_b2_reject.csv": t_reject(),
-            "h5_complexity.csv": cx, "h5_summary.csv": t_summary(cx[1]), "h5_spec.csv": t_spec(), "h5_sha.csv": t_sha(A), "h5_code.csv": t_code(), "h5_reestr.csv": t_reestr(), "h5_parity.csv": t_parity(A), "h5_gotovnost.csv": t_ready(),
-            "h5_closure.csv": t_closure(), "h5_verify.csv": t_verify()}
+    snap = snap_tables(frozen)
+    F = SN.facts(snap["h5_snap.csv"][1])
+    out = {"h5_windows.csv": t_windows(A), "h5_years.csv": t_years(A), "h5_tickers.csv": t_tickers(A), "h5_dm.csv": t_dm(A), "h5_b2.csv": t_b2(A), "h5_b2_reject.csv": t_reject(),
+           "h5_complexity.csv": cx, "h5_summary.csv": t_summary(cx[1], F), "h5_spec.csv": t_spec(), "h5_sha.csv": t_sha(A), "h5_code.csv": t_code(), "h5_verify.csv": t_verify(),
+           "h5_inputs.csv": MORE.t_inputs(), "h5_b2cmp.csv": t_b2cmp(A)}
+    return out | snap | derived(A, snap, out["h5_windows.csv"][1])
 
 
 def to_text(cols: list, rows: list) -> str:

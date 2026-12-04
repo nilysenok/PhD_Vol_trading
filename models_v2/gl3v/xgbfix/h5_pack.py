@@ -76,6 +76,18 @@ def closure_sha(files: list, root: Path) -> str:
     return h.hexdigest()
 
 
+TOOLING = "models_v2/gl3v/common/fix_h"  # инструменты выпуска: в замыкание попали через ленивый импорт; их правка основной линией — замечание, а не красное
+
+
+def closure_drift(rec: dict, root: Path) -> tuple:
+    """Живое замыкание против записанного {файл: sha256}: (жёсткие, мягкие) строки. Мягкие — файлы `common/fix_h*.py` (инструменты выпуска), жёсткие — всё остальное (код расчёта и данные ступени)."""
+    live = closure(root=root)
+    diff = [(f, "нет в пакете") for f in live if f not in rec] + [(f, "нет в замыкании") for f in rec if f not in live]
+    diff += [(f, "sha256 изменился") for f in live if f in rec and (Path(root) / f).is_file() and sha256_file(Path(root) / f) != rec[f]]
+    hard = [f"{f}: {why}" for f, why in diff if not f.startswith(TOOLING)]
+    return hard, [f"{f}: {why}" for f, why in diff if f.startswith(TOOLING)]
+
+
 # ---- файл независимой проверки ------------------------------------------------------------------------------------------------------------------------------------------
 def verdict_of(text: str) -> str:
     """Вердикт — начало первой строки файла проверки (одно из `VERDICTS`); иначе пусто."""

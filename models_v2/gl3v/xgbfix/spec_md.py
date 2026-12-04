@@ -169,12 +169,14 @@ def sec_protiv(T: dict) -> str:
 def sec_para(T: dict) -> str:
     p = T["S4_PARA"]
     s = "## 4. С4. Исходная против текущей\n\na — текущая, b — исходная (печатный ряд). Разница = 100·(М17 текущей / М17 исходной − 1): отрицательная — текущая лучше. Общие строки — пересечение (дата × бумага); DM — только на общих. Число строк напечатано.\n\n"
-    return s + table(["h", "текущая", "строки", "окно", "строк исх.", "строк тек.", "строк общих", "М17 исх.", "М17 тек.", "D1 исх.", "D1 тек.", "разница", "лучше/хуже", "DM (HLN)", "p (тек. лучше)", "p (обратная)", "p двусторонний"],
-                     [[int(r.h), NAME[r.cur_spec], r.scope, r.window, r.n_rows_orig, r.n_rows_cur, r.n_rows, f(r.m17_orig), f(r.m17_cur), f(r.d1_orig), f(r.d1_cur), sg(r.rel_pct), C.word(r.rel_pct), f(r.dm_hln, 3), pv(r.p_one), pv(r.p_rev), pv(r.p_two)] for r in p.itertuples()])
+    s += "Столбец «p Холм (m = 3)» (дополнение 04.12, круг 2): Холм по трём горизонтам внутри окна, только для строк «общие строки» основной текущей версии; сырые p — рядом без изменений.\n\n"
+    return s + table(["h", "текущая", "строки", "окно", "строк исх.", "строк тек.", "строк общих", "М17 исх.", "М17 тек.", "D1 исх.", "D1 тек.", "разница", "лучше/хуже", "DM (HLN)", "p (тек. лучше)", "p (обратная)", "p двусторонний", "p Холм (m = 3)"],
+                     [[int(r.h), NAME[r.cur_spec], r.scope, r.window, r.n_rows_orig, r.n_rows_cur, r.n_rows, f(r.m17_orig), f(r.m17_cur), f(r.d1_orig), f(r.d1_cur), sg(r.rel_pct), C.word(r.rel_pct), f(r.dm_hln, 3), pv(r.p_one), pv(r.p_rev), pv(r.p_two), pv(r.p_holm)] for r in p.itertuples()])
 
 
 def render_key(T: dict) -> str:
     """Ключевые числа: на каждую спецификацию и h — D1, М17 full, 2019 (М17 года) и отклонения, разница к точной HAR-J R14 и p (из csv)."""
+    from . import spec_md2  # noqa: PLC0415 — как в `render`
     I, Y, D = T["S2_ITOG"], T["S2_2019"], T["S3_DM"]
     rows = []
     for r in I.itertuples():
@@ -184,16 +186,19 @@ def render_key(T: dict) -> str:
                      f"{d.base_id}: {sg(d.rel_pct)}" if np.isfinite(d.rel_pct) else f"{d.base_id}: нет ряда", pv(d.p_one), pv(d.p_two), pv(d.p_holm) if np.isfinite(d.p_holm) else "—"])
     return ("# KLYUCH_CHISLA — ключевые числа листа С (из csv)\n\nРазница к точной HAR-J R14 = 100·(М17 XGBoost / М17 HAR-J − 1), отрицательная — XGBoost лучше. p — односторонний (XGBoost лучше) и двусторонний, Холм m = 6.\n\n"
             + table(["ряд", "id", "h", "D1", "М17 full", "М17 строгое", "М17 2019", "цель 2019", "откл. 2019", "откл. М17 от цели full", "разница к точной HAR-J", "p (одност.)", "p (двуст.)", "p Холм"], rows)
-            + "\n## Против какой HAR-J (окно full)\n\n" + protiv_block(T))
+            + "\n## Против какой HAR-J (окно full)\n\n" + protiv_block(T) + spec_md2.key_extra(T))  # дополнение 04.12 (круг 2)
 
 
 def render(T: dict) -> str:
     """Весь документ из словаря таблиц."""
     s = ("# SPEC_SRAVNENIE — исходная спецификация XGBoost диссертации против текущей (лист С, h1 / h5 / h22)\n\n"
          "Статус: разработка, после аудита выпуска R14; ничего не обучалось. Файл собран скриптом `models_v2/gl3v/xgbfix/spec_run.py --write` из csv этого каталога; `--check` сверяет и ничего не пишет. Окна и определения — `docs/plany/xgb/PRAVILA.md` п. 0.\n"
-         "Строки с датой прогноза позже 31.12.2025 в печатных рядах не читались (обрезка при чтении). М17 — по бумагам, D1 — по годам.\n\n## Расхождения и пробелы (первыми строками)\n\n" + first_lines(T) + "\n")
+         "Строки с датой прогноза позже 31.12.2025 в печатных рядах не читались (обрезка при чтении). М17 — по бумагам, D1 — по годам.\n"
+         f"Входы: {len(T['VHODY_SHA'])} файлов, sha256 каждого — раздел 10 и `VHODY_SHA.csv` (цели, манифесты FIX, STUPENI.csv, печатные ряды, params_h*.json, источники фактов); `spec_run --check` сверяет sha и называет изменившийся вход. "
+         "Дополнение 04.12 (круг 2), после счёта: разделы 5–10 (калибровка, особенности исходного ряда, окно «без 2022», отбор и окна, расхождение с целевым документом, входы).\n\n## Расхождения и пробелы (первыми строками)\n\n" + first_lines(T) + "\n")
     s += sec_origin(T) + "\n## 2. С2. По годам, итоги, 2019, бумаги\n\n" + "\n".join(sec_years(T, h) for h in HS) + "\n" + sec_2019(T)
     it = T["S2_ITOG"]
     s += "\n### 2.5 Итоги и цели full\n\n" + table(["ряд", "h", "строк full", "D1", "М17 full", "строк строгое", "М17 строгое", "цель full", "откл. М17", "откл. D1"],
                                               [[NAME[r.spec] + f" ({r.spec_id})", int(r.h), r.n_rows, f(r.D1), f(r.M17), r.n_rows_strict, f(r.M17_strict), f(r.target_full, 3), sg(r.dev_M17_pct), sg(r.dev_D1_pct)] for r in it.itertuples()])
-    return s + "\n" + sec_dm(T) + "\n" + sec_protiv(T) + "\n" + sec_para(T)
+    from . import spec_md2  # noqa: PLC0415 — дополнение 04.12 (круг 2): разделы 5–10; импорт здесь, чтобы не было цикла (spec_md2 берёт форматирование отсюда)
+    return s + "\n" + sec_dm(T) + "\n" + sec_protiv(T) + "\n" + sec_para(T) + spec_md2.render_extra(T)

@@ -35,6 +35,13 @@ def current(h: int) -> list:
     return S.version_frames(S.find_version(h, sid, kl), "full")
 
 
+def current_raw(h: int) -> list:
+    """Дополнение 04.12 (круг 2), после счёта: текущая версия БЕЗ калибровки («сырой» ряд, кадры по зёрнам): h5 — файлы ступени XL6 (dev + добавка) как есть; h1, h22 — версия манифеста с КЛ0."""
+    if h == 5:
+        return [pd.concat([S.read_frame(p) for p in grp], ignore_index=True) for grp in lest.files("XL6", "full")]
+    return S.version_frames({**S.find_version(h, SPECS[h][0], SPECS[h][1]), "kl": "KL0"}, "full")
+
+
 def current_i5() -> list:
     """`UPR8.XG5.I5` (КЛ1) — действующая простая h5 выпуска R14."""
     return S.version_frames(S.find_version(5, *I5), "full")

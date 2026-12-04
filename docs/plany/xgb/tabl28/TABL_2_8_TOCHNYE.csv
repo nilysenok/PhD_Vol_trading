@@ -1,0 +1,4 @@
+h,точная версия,role (манифест),КЛ,число входов,М17 dev,М17 full (с КЛ),источник
+1,T2S5.S1,exact,KL1,234,0.27917964944177903,0.3694518576779295,docs/otchety/gl3v/FIX/FIX_h1.json#T2S5.S1
+5,T2S2.D1,exact,KL1,8,0.3774208954440446,0.623946744459791,docs/otchety/gl3v/FIX/FIX_h5.json#T2S2.D1
+22,T2S4.Kc,exact,KL0,1,0.5348865326525375,1.0531987221020762,docs/otchety/gl3v/FIX/FIX_h22.json#T2S4.Kc

@@ -186,7 +186,7 @@ def prop_check_first_line(main_mod, tmp_path, monkeypatch, capsys) -> bool:
     f = tmp_path / "VERIFY_H5.md"
     f.write_text((S.ROOT / P.VERIFY_REL).read_text(encoding="utf-8") + "\nправка после сборки\n", encoding="utf-8")
     monkeypatch.setattr(P, "VERIFY_REL", str(f))
-    monkeypatch.setattr(C, "compute", lambda: {})
+    monkeypatch.setattr(C, "compute", lambda *a, **k: {})  # `compute(frozen)`: снимок с диска
     rc = main_mod.check()
     first = capsys.readouterr().out.splitlines()[0]
     return rc == 1 and "изменился после сборки пакета" in first and str(f) in first

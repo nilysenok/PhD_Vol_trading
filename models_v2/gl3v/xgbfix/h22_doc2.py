@@ -4,6 +4,7 @@ from __future__ import annotations
 from .h22_doc import boot_section, f, loto_section, md_table, pc, point_section, tail_section, verdict_section, years_section, yn
 from .h22_doc3 import sverka_section
 from .h22_doc4 import deviations_section, p8_section
+from .h22_doc5 import goal_section, p9_section, p10_section, summary_lines
 from .h22_tables import WIN_NAME
 
 
@@ -31,7 +32,7 @@ def build(T: dict) -> str:
     head = ["# Устойчивость цели 1,100 у XGBoost h22 `UPR8.XG22.L6` (лист H22, X-003)", "",
             "Статус: просмотр на full 2017–2025, потолок (одна версия, цель назначена до счёта; пороги PRAVILA.md §2 не менялись). Модель не переобучалась и не менялась. "
             "Файл собран скриптом `models_v2/gl3v/xgbfix/h22_run.py` из csv этого каталога; `--check` пересобирает и сверяет, ничего не пишет. sha входов и кода — `VHODY.csv`.", "",
-            f"**Итог: {vd}.**", "",
+            f"**Итог: {vd}.**", "", *summary_lines(T),
             f"Метрика — М17 (`common/m17.py`), прогноз — среднее потерь зёрен ({seeds}), КЛ0; окно основное — как в R14 (даты прогноза 2017–2025; {n['osn']} строк, из них {n['osn'] - n['strict']} с датой цели в 2026), строгое — дата цели ≤ 31.12.2025 ({n['strict']} строк).", ""]
-    parts = [verdict_section, point_section, loto_section, years_section, boot_section, tail_section, p7_section, sverka_section, p8_section, deviations_section]
+    parts = [verdict_section, point_section, loto_section, years_section, boot_section, tail_section, p7_section, sverka_section, p8_section, deviations_section, p9_section, p10_section, goal_section]
     return "\n".join(head + [line for fn in parts for line in fn(T)]) + "\n"

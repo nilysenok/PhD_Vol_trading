@@ -8,7 +8,7 @@ import math
 
 import pandas as pd
 
-from . import razl_core as C, razl_data as D, razl_files as F, razl_spec as S
+from . import razl_core as C, razl_data as D, razl_facts as FA, razl_files as F, razl_sha as SHA, razl_shag1 as SH1, razl_spec as S, razl_src as SRC
 
 KL = {"raw": "без КЛ", "kl1": "КЛ1", "kl4": "КЛ4 (записана у версии)"}
 REC_KL = {"T2FULLR2": "kl4"}  # узлы, у которых записанная калибровка версии — не КЛ1 (T2-FULL.r2: KL4 в манифесте); показывается отдельной графой
@@ -42,19 +42,21 @@ def load_losses(keys: list) -> tuple:
 
 
 def uzly_table(present: list) -> pd.DataFrame:
-    man, meta = D.manifest(), {k: D.meta(k) for k in ("K2", "I5", "XL6")}
+    from models_v2.gl3v.t2.spec import H0  # noqa: PLC0415
+    man, meta, facts = D.manifest(), {k: D.meta(k) for k in ("K2", "I5", "XL6")}, FA.spec_facts()
     rows = []
     for i in S.NODES:
-        s, k = S.SPEC[i], S.SPEC[i]["series"]
+        s = FA.fill(S.SPEC[i], facts)
+        k = s["series"]
         m, ok = meta.get(k, {}), i in present
         trees = s["trees"] or (D.trees_text(m) if m else (F.series_trees_text(k) + s.get("trees_tail", "") if ok and F.series_trees(k) else S.NF + " (ряда нет)"))
         inputs = s["inputs"] or (D.inputs_text(m) if m else S.NF)
         if i == 0:
-            gp = D.hp_text(D.print_hp()) + f"; n_estimators {D.print_hp()['n_estimators']}, early_stopping_rounds 50"
+            gp = D.hp_text(D.print_hp()) + f"; n_estimators {facts['p_trees']}, early_stopping_rounds {facts['p_es']}"
         elif i in (1, 2):
-            gp = "HP-H0: max_depth 6, learning_rate 0.04, subsample 0.7, colsample_bytree 0.6, min_child_weight 20, reg_alpha 0.1, reg_lambda 1, gamma 0; ES-потолок 1000 (C1_CARD §3.1, S2_CARD §0)"
+            gp = f"HP-H0: {D.hp_text(H0)}; ES-потолок {facts['cap1']} (C1_CARD §3.1, S2_CARD §0)"
         elif i == 3:
-            gp = D.hp_text(man["T2S2.D1"]["hp"]["params"]) + "; ES-потолок 1000"
+            gp = D.hp_text(man["T2S2.D1"]["hp"]["params"]) + f"; ES-потолок {facts['cap1']}"
         else:
             gp = D.hp_text(m["hp"]) + f"; ES-потолок {m['cap']}"
         rows.append({"узел": i, "версия": s["ver_id"], "что это": s["name"], "входов": s["inputs_n"], "входы": inputs, "глубина": s["depth"], "деревья": trees, "гиперпараметры": gp,
@@ -150,8 +152,9 @@ def recorded_list(man: dict, stup: dict) -> list:
     ss = "docs/plany/lestnicy/XG5/rezultat/STUPENI.csv"
     for v, sid in (("raw", "LAD.XG5.XL6.К0"), ("kl1", "LAD.XG5.XL6.К1")):
         out += [("XL6", v, "dev", "М17", stup[sid][0], 5e-5, ss), ("XL6", v, "full", "М17", stup[sid][1], 5e-5, ss)]
-    m = "docs/otchety/gl3v/M17/M17.md (строка 42, XGBoost печатный, full)"
-    return out + [("PRINT", "raw", "full", "М17", 0.9187, 5e-5, m), ("PRINT", "raw", "full", "D1", 0.9555, 5e-5, m)]
+    pr = SRC.m17_print_row()  # печатные числа читаются из M17.md (строка находится кодом), не вписаны
+    m = f"{SRC.M17_MD} (строка {pr['line']}, XGBoost печатный, full)"
+    return out + [("PRINT", "raw", "full", "М17", pr["m17"], 5e-5, m), ("PRINT", "raw", "full", "D1", pr["d1"], 5e-5, m)]
 
 
 def vospr_table(Wown: dict, ks: dict, man: dict, stup: dict) -> pd.DataFrame:
@@ -214,7 +217,8 @@ def build() -> dict:
     zt = zerna_table(Ws, ks, present)
     own_print = {w: C.m17_in(Wown[col("PRINT", "raw")], col("PRINT", "raw"), w, ks)[0] for w in ("full", "dev")}
     return {"UZLY": uzly_table(present), "M17": m17t, "VKLAD": vklad_table(m17t, present, zt), "VOSPR": vospr_table(Wown, ks, man, stup),
-            "CEL": cel_table(own, keys), "ZAPIS": zapis_table(man, stup, own_print, m17t), "ZERNA": zt, "SPRAV": sprav_table(Ws, ks), "present": present,
+            "CEL": cel_table(own, keys), "ZAPIS": zapis_table(man, stup, own_print, m17t), "ZERNA": zt, "SPRAV": sprav_table(Ws, ks), "SHAG1": SH1.table(m17t), "ZAGLYAD": SH1.zaglyad_table(),
+            "VHODY": SHA.table("razl"), "present": present,
             "n_common": {w: C.m17_in(W, col(keys[0], "raw"), w, ks)[1] for w in C.WINDOW_ORDER}}
 
 

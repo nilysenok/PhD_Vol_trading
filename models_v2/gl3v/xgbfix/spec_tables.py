@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from models_v2.gl3v.common.data import ROOT
-from . import spec_calc as C, spec_orig as O, spec_series as SS
+from . import spec_calc as C, spec_orig as O, spec_series as SS, spec_tables2 as T2
 
 DOC_T = ROOT / "docs/plany/Целевые_значения_глава3.md"
 HS = SS.HS
@@ -194,6 +194,8 @@ def build_all() -> dict:
     yr = t_year(D)
     yt = {h: yr[(yr["spec"] == "orig") & (yr["h"] == h)].reset_index(drop=True) for h in HS}
     dm = t_dm(D)
-    return {"S0_Y": t_y(D), "S1_GIPERPARAMETRY": O.hyper_cells(), "S1_PROISHOZHDENIE": O.origin_checks(D["print"], yt), "S1_RYAD": O.printed_info(D["print"]),
+    tgt, tsrc = targets_vs_harj()
+    base = {"S0_Y": t_y(D), "S1_GIPERPARAMETRY": O.hyper_cells(), "S1_PROISHOZHDENIE": O.origin_checks(D["print"], yt), "S1_RYAD": O.printed_info(D["print"]),
             "S1_D1_PECHAT": O.d1_vs_print(D["print"], D["t19"]), "S2_GODY": yr, "S2_ITOG": t_itog(D, tfull), "S2_2019": t_2019(D, tfull, t19), "S2_BUMAGI": t_bumagi(D),
-            "S3_DM": dm, "S4_PARA": t_para(D), "S5_PROTIV_HARJ": protiv_harj(dm, *targets_vs_harj())}
+            "S3_DM": dm, "S4_PARA": T2.holm_for_para(t_para(D)), "S5_PROTIV_HARJ": protiv_harj(dm, tgt, tsrc)}
+    return base | T2.build_extra(D, tgt, tsrc)  # дополнение 04.12 (круг 2): новые таблицы после существующих

@@ -13,7 +13,8 @@ from models_v2.gl3v.common.data import ROOT
 
 DIR = ROOT / "docs/plany/xgb/spec"
 MD, KEY, REP = DIR / "SPEC_SRAVNENIE.md", DIR / "KLYUCH_CHISLA.md", DIR / "OTCHET.md"
-NAMES = ("S0_Y", "S1_GIPERPARAMETRY", "S1_PROISHOZHDENIE", "S1_RYAD", "S1_D1_PECHAT", "S2_GODY", "S2_ITOG", "S2_2019", "S2_BUMAGI", "S3_DM", "S4_PARA", "S5_PROTIV_HARJ")
+NAMES = ("S0_Y", "S1_GIPERPARAMETRY", "S1_PROISHOZHDENIE", "S1_RYAD", "S1_D1_PECHAT", "S2_GODY", "S2_ITOG", "S2_2019", "S2_BUMAGI", "S3_DM", "S4_PARA", "S5_PROTIV_HARJ",
+         "S6_KAL_RYADY", "S6_KAL_PARA", "S6_KAL_PRAVILO", "S7_BEZ2022", "S_UTECHKI", "S_OTBOR", "S_CELI", "VHODY_SHA")  # с S6 — дополнение 04.12 (круг 2)
 G2_EXPECT = (("cur", 1, 0.3686), ("cur", 5, 0.6228), ("cur_i5", 5, 0.6230), ("cur", 22, 1.0550))  # PRAVILA разд. 3, гейт G2
 
 
@@ -53,11 +54,12 @@ def write() -> int:
 
 def check() -> int:
     """Пересборка из рядов и сверка csv, md (из csv на диске) и ключевой таблицы; ничего не пишет."""
-    from . import spec_md, spec_tables
+    from . import spec_facts, spec_md, spec_tables
     tb, bad = spec_tables.build_all(), []
     disk = read_tables()
+    bad += spec_facts.sha_diff(disk["VHODY_SHA"], tb["VHODY_SHA"])  # какой вход изменился — отдельным сообщением
     for n, df in tb.items():
-        e = same(pd.read_csv(io.StringIO(csv_text(df))), disk[n])
+        e = same(pd.read_csv(io.StringIO(csv_text(df))), disk[n]) if n != "VHODY_SHA" else None
         if e:
             bad.append(f"{n}.csv: {e}")
     for path, text in ((MD, spec_md.render(disk)), (KEY, spec_md.render_key(disk))):
@@ -127,8 +129,8 @@ def gate(g: str) -> int:
         J = DIR / "ZHURNAL_spec.md"
         line(J.exists() and bool(re.search(r"\d\d:\d\d:\d\d", J.read_text(encoding="utf-8"))), "журнал есть, время по date указано")
     else:
-        print(f"неизвестный гейт {g}")
-        return 2
+        from . import spec_gates2  # noqa: PLC0415 — гейты дополнения 04.12 (круг 2)
+        return spec_gates2.gate(g, T)
     return 1 if fails else 0
 
 
@@ -139,7 +141,7 @@ def main(argv: list) -> int:
         return check()
     if len(argv) == 2 and argv[0] == "--gate":
         return gate(argv[1])
-    print("использование: --write | --check | --gate G1|G2|G4|G6|G7|G9|G10|G11", file=sys.stderr)
+    print("использование: --write | --check | --gate G1|G2|G4|G6|G7|G9|G10|G11|G17|G18|G19|G20|G21|G22|G23", file=sys.stderr)
     return 2
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import razl_data as D
+from . import razl_data as D, tabl28_how as HOW
 
 ROOT = D.ROOT
 NF = "не найдено"
@@ -22,7 +22,7 @@ C1 = "docs/otchety/gl3v/T2/C1_CARD.md"
 G28 = "docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv"
 SRC_ORIG = "источник значения исходной спецификации"
 COLS = ["h", "параметр", "диапазон поиска в диссертации (docx 2.6)", "диапазон: источник", "исходная: значение", "исходная: источник", SRC_ORIG, "итоговая версия", "итоговая: значение", "итоговая: источник",
-        "исходная в диапазоне docx", "итоговая в диапазоне docx"]
+        "исходная в диапазоне docx", "итоговая в диапазоне docx", "как получено итоговое значение", "как получено: карточка (путь)"]  # две последние — дополнение 04.12 (круг 2)
 WF = "moex_volatility/results/final/code/walk_forward_full.py"  # прогон печатного ряда: открывает models/xgboost/params_h{h}.json в цикле по h
 WF_MARK = "models/xgboost/params_h{h}.json"
 BEST_COLS = ["упоминание best_params.json", "режим", "поиск"]
@@ -95,13 +95,16 @@ def rows_h(h: int) -> list:
     m, oj = D.meta(key), json.loads((ROOT / f"moex_volatility/models/xgboost/params_h{h}.json").read_text(encoding="utf-8"))
     opath, rng = f"moex_volatility/models/xgboost/params_h{h}.json", docx_ranges()
     hp, cfg, rows = m["hp"], m["cfg"], []
+    from models_v2.gl3v.t2.spec import H0  # noqa: PLC0415
 
     def add(par, rkey, ov, osrc, fv, fsrc, onum=None, fnum=None):
         r = rng.get(rkey)
         rs = r[0] if r else "—"
+        how, hsrc = HOW.how_of(h, par, m, oj, H0, jp)
         rows.append({"h": h, "параметр": par, "диапазон поиска в диссертации (docx 2.6)": rs, "диапазон: источник": f"{ISH}#строка {r[1]}" if r else "нет в таблице docx 2.6 (параметр не входит в сетку диссертации)",
                      "исходная: значение": ov, "исходная: источник": osrc, SRC_ORIG: orig_reader(h, osrc), "итоговая версия": vid, "итоговая: значение": fv,
-                     "итоговая: источник": fsrc, "исходная в диапазоне docx": in_range(onum, rs) if onum is not None else "—", "итоговая в диапазоне docx": in_range(fnum, rs) if fnum is not None else "—"})
+                     "итоговая: источник": fsrc, "исходная в диапазоне docx": in_range(onum, rs) if onum is not None else "—", "итоговая в диапазоне docx": in_range(fnum, rs) if fnum is not None else "—",
+                     COLS[12]: how, COLS[13]: hsrc})
 
     for p in ("max_depth", "learning_rate", "subsample", "colsample_bytree", "min_child_weight", "reg_alpha", "reg_lambda"):
         add(p, p, g(oj[p]), f"{opath}#{p}", g(hp[p]), f"{jp}#hp.{p}", oj[p], hp[p])
@@ -138,7 +141,8 @@ def rows_inputs(h: int) -> list:
              ("частота переоценки", "каждый год (расширяющееся окно; годы < Y−1; ES по году Y−1)", C1 + "#§1.1", f"раз в {cfg['refit']} {'год' if cfg['refit'] == 1 else 'года'}", f"{jp}#cfg.refit"),
              ("зёрна", "1 (random_state 42)", f"moex_volatility/models/xgboost/params_h{h}.json#random_state", f"{len(m['seeds'])} ({', '.join(map(str, m['seeds']))})", f"{jp}#seed; {m['files'][-1]}#seed")]
     return [{"h": h, "параметр": p, "диапазон поиска в диссертации (docx 2.6)": "—", "диапазон: источник": "нет в таблице docx 2.6 (не гиперпараметр сетки)", "исходная: значение": ov, "исходная: источник": osrc, SRC_ORIG: orig_reader(h, osrc),
-             "итоговая версия": FINAL[h][1], "итоговая: значение": fv, "итоговая: источник": fsrc, "исходная в диапазоне docx": "—", "итоговая в диапазоне docx": "—"} for p, ov, osrc, fv, fsrc in rows]
+             "итоговая версия": FINAL[h][1], "итоговая: значение": fv, "итоговая: источник": fsrc, "исходная в диапазоне docx": "—", "итоговая в диапазоне docx": "—",
+             COLS[12]: HOW.how_of(h, p, m, {}, {}, jp)[0], COLS[13]: HOW.how_of(h, p, m, {}, {}, jp)[1]} for p, ov, osrc, fv, fsrc in rows]
 
 
 SPEC1 = "docs/plany/xgb/spec/S1_GIPERPARAMETRY.csv"  # сверка листа С: params_h*.json против диапазонов docx 2.6 и пространства поиска кода
@@ -183,6 +187,9 @@ def missing_sources(T: pd.DataFrame) -> list:
             ps = source_paths(r[s])
             if not ps or not all(Path(ROOT / p).exists() for p in ps):
                 bad.append(f"строка {i}: {r['h']} {r['параметр']} — {v}: источник «{r[s]}» не найден")
+        hw = [p for p in source_paths(r[COLS[13]]) if "/" in p]  # путь карточки «как получено» (у «не задан» — «—»)
+        if r[COLS[12]] != HOW.NOSET and (not hw or not all(Path(ROOT / p).exists() for p in hw)):
+            bad.append(f"строка {i}: {r['h']} {r['параметр']} — «как получено»: карточка «{r[COLS[13]]}» не найдена")
         if r[SRC_ORIG] != "—" and not all(Path(ROOT / p).exists() for p in source_paths(r[SRC_ORIG])):
             bad.append(f"строка {i}: {r['h']} {r['параметр']} — {SRC_ORIG}: путь «{r[SRC_ORIG]}» не найден")
         if r["диапазон поиска в диссертации (docx 2.6)"] != "—" and not (Path(ROOT / source_paths(r["диапазон: источник"])[0]).exists() if source_paths(r["диапазон: источник"]) else False):

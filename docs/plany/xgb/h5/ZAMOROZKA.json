@@ -1015,9 +1015,36 @@
    "status": "есть"
   }
  ],
+ "files_by_window": {
+  "dev": [
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet"
+   ],
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet"
+   ],
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet"
+   ]
+  ],
+  "full": [
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet",
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.parquet"
+   ],
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet",
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.parquet"
+   ],
+   [
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet",
+    "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.parquet"
+   ]
+  ]
+ },
  "fix_spec_rows": [
   {
-   "decision": "версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: разница -0,039 % на full, p1 0,4000",
+   "decision": "версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: dev +0,060 % (p1 0,5605, p2 0,8790); full основное -0,039 % (p1 0,4000, p2 0,7999); 2019 +1,271 % (p1 0,9125, p2 0,1750); различие не подтверждено (p двуст. ≥ 0,05) в окнах: dev, full основное, full строгое, 2019, 2022–2025",
    "h": "5",
    "kl": "KL1",
    "model": "XGBoost",
@@ -1028,7 +1055,7 @@
    "team": "T2"
   },
   {
-   "decision": "Ж-348 п. 4, LESTNICA.md (В2): LAD.XG5.XL6.К1 (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок 200 деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev 0,3793, full 0,6228 (строгое 0,6232); потеря +0,110 % против базы T2S5.K2; бумаг 15 из 17, лет 4 из 5, кризис -2,996 %; карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md",
+   "decision": "Ж-348 п. 4, LESTNICA.md (В2): LAD.XG5.XL6.К1 (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок 200 деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev 0,3793, full 0,6228 (строгое 0,6232); потеря +0,110 % против базы T2S5.K2; бумаг 15 из 17, лет 4 из 5, кризис -2,996 %; В2 у XL6·К1 — вне порога: годы 2019 (+1,286 %); бумаги MOEX (+1,041 %), PHOR (+1,615 %); у I5·К1 — все годы и все бумаги в пределах порога; против I5·К1: dev +0,060 % (p1 0,5605, p2 0,8790); full основное -0,039 % (p1 0,4000, p2 0,7999); 2019 +1,271 % (p1 0,9125, p2 0,1750); карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md",
    "h": "5",
    "kl": "KL1",
    "model": "XGBoost",
@@ -1048,6 +1075,7 @@
  },
  "kl": "KL1",
  "model": "XGBoost",
+ "n_inputs": 4,
  "numbers": {
   "d1_dev": 0.37919987043312353,
   "d1_dev_raw": 0.4047240352259033,
@@ -1059,6 +1087,7 @@
   "m17_full_raw": 0.7430021102666471,
   "m17_full_strict": 0.6231621048151225
  },
+ "numbers_source": "пересчёт из рядов LAD.XG5.XL6.К1 (зёрна 42, 43, 44; dev + добавка 2022–2025; КЛ1 — `kal.calc` по закрытым парам; `lest_xg5.frames.final`)",
  "readiness": [
   {
    "evidence": "h5_reestr.csv; h5_sha.csv",
@@ -1131,68 +1160,22 @@
   "replaces": "UPR8.XG5.I5 (остаётся отдельной строкой, роль extra)",
   "simple_and_recommended": "LAD.XG5.XL6.К1"
  },
- "series": [
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet",
-   "sha256": "3738840f62d5a24e05b39631e6468d2566eca23d8d1cba37c67af8015dc459e4"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json",
-   "sha256": "eb7fe0103bb598b9a2ad5cf2b205082d5c8dc90f614912d8c4456cf54d3b9e70"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet",
-   "sha256": "4244fb1308bdb7a9cb939a9913810c515f671cccf23aa4cdd31bc4610a29dfff"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.json",
-   "sha256": "f50347081d504efaba6afc9ac051d9abd3b854f8dca1d94071b3b437547bb9dc"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet",
-   "sha256": "23f1e407922fa308d1706954007e05365ac685eb9803144310c9f2992d6dfce9"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.json",
-   "sha256": "258aa20dd3e09fb8f7adde7371d950280c36d8c41b1a895bfcb56bcf79ef64bb"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.parquet",
-   "sha256": "d9761e0fbacca1dfa6a4f4193c06c6e9dec814690e583206cf60b5a3337582cc"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.json",
-   "sha256": "f09772cc77006d49b431e3b912dd00086f92ffc89cf190accd092387990d8297"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.parquet",
-   "sha256": "a335b3371045553ff71e936b6a0b73001baa90f6af3166de0efe55045af73b11"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.json",
-   "sha256": "13638fbf1e07bec71f0feab2574179789411b1e2cae5047b8796de31cab0a645"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.parquet",
-   "sha256": "e0169b1712283f9733930e6c5089112d6d5145606e4873c161797af328d2b09c"
-  },
-  {
-   "kind": "series",
-   "path": "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.json",
-   "sha256": "2438e149c1fa54eb156b7c8f927d63c40654a01a3871dbe4fa9921886f3220a1"
-  }
- ],
+ "series": {
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.parquet": "d9761e0fbacca1dfa6a4f4193c06c6e9dec814690e583206cf60b5a3337582cc",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.parquet": "a335b3371045553ff71e936b6a0b73001baa90f6af3166de0efe55045af73b11",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.parquet": "e0169b1712283f9733930e6c5089112d6d5145606e4873c161797af328d2b09c",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet": "3738840f62d5a24e05b39631e6468d2566eca23d8d1cba37c67af8015dc459e4",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet": "4244fb1308bdb7a9cb939a9913810c515f671cccf23aa4cdd31bc4610a29dfff",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet": "23f1e407922fa308d1706954007e05365ac685eb9803144310c9f2992d6dfce9"
+ },
+ "series_meta": {
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.json": "f09772cc77006d49b431e3b912dd00086f92ffc89cf190accd092387990d8297",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.json": "13638fbf1e07bec71f0feab2574179789411b1e2cae5047b8796de31cab0a645",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.json": "2438e149c1fa54eb156b7c8f927d63c40654a01a3871dbe4fa9921886f3220a1",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json": "eb7fe0103bb598b9a2ad5cf2b205082d5c8dc90f614912d8c4456cf54d3b9e70",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.json": "f50347081d504efaba6afc9ac051d9abd3b854f8dca1d94071b3b437547bb9dc",
+  "data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.json": "258aa20dd3e09fb8f7adde7371d950280c36d8c41b1a895bfcb56bcf79ef64bb"
+ },
  "team": "T2",
  "verify_status_row": {
   "sha256": "4dae265f790ace7b643536af0689d27441b59369b81c4628e4752b5b8aa9213f",

@@ -87,5 +87,60 @@ CHECK: shasum -a 256 docs/plany/xgb/spec/* > до; python3 -W ignore -m models_v
 EXPECT: `сверено: 12 csv + 2 md`, rc 0; `--chek` rc 2; diff пуст
 EVIDENCE (04.12 12:04:21): «сверено: 12 csv + 2 md», rc 0; `--chek` — «использование: …», rc 2; sha_same (до = после). Повтор G1, G2, G4, G6, G7 после правок: все `ok`, rc 0 (G7: ячеек 39, проверок 16, пустых источников 0); G9 — «чисел с запятой в OTCHET.md: 93, не найдено в таблицах: []», rc 0.
 
-## Реестр
+## Круг 2 (дополнение 04.12, после счёта): гейты G17–G26. Записаны до расчёта новых таблиц; EVIDENCE — фактический вывод (04.12 12:41–12:51, все команды из корня копии, `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2`)
+
+## G17 — калибровка уравнена: исходная без КЛ / с КЛ1 / с КЛ по правилу (24) / текущая / текущая без КЛ на трёх h; числа совпали с независимым расчётом аналитика
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G17
+EXPECT: правило выбрало KL2 / KL4 / KL0 (h1 / h5 / h22); М17 исходной + КЛ по правилу 0,3678 / 0,8056 / 1,0798; + КЛ1 0,3666 / 0,7552 / 0,8753; разница текущей к исходной + правило +0,21 / -22,70 / -2,30 %; p двуст. 0,8533 / 0,1467 / 0,2177; пересчёт текущей из сырого ряда = ряд версии; rc 0
+EVIDENCE (04.12 12:41:54 и 12:49:42, rc 0): все 12 строк `ok` (правило KL2/KL4/KL0; М17 0.3678/0.8056/1.0798; КЛ1 0.3666/0.7552/0.8753; разница +0.21/-22.70/-2.30 %; p двуст. 0.8533/0.1467/0.2177; текущая без КЛ h1 0.4157); «макс. |Δ М17| 0.0e+00». Расхождений с `docs/plany/xgb/cikly/K2_spec.md` нет.
+
+## G18 — Холм m = 3 по горизонтам внутри вида сравнения и окна; в `S4_PARA` h5 p 0,0468 → p Холма 0,0936
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G18
+EXPECT: независимый пересчёт Холма (сортировка, (m − i)·p, накопленный максимум) совпал в `S4_PARA` и `S6_KAL_PARA` во всех группах; h5: 0,0468 → 0,0936; rc 0
+EVIDENCE (04.12 12:49:42, rc 0): «S4_PARA: … групп с расхождением 0»; «S6_KAL_PARA: … групп с расхождением 0»; «S4_PARA h5 full: p 0.0468 → Холм 0.0936». Тест: `test_holm_groups_known_answer_m3`, мутант m = число строк пойман (`test_holm_mutant_m_equals_row_count_caught`).
+
+## G19 — окна «без 2022» и «2022–2025» против точной HAR-J: числа аналитика
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G19
+EXPECT: текущая h5 -1,68 → +0,62 %; h22 +17,83 → +1,45 %; исходная h5 +45,04 → +21,81 %; p (текущая h5 без 2022) 0,805; окно без 2022 короче full; rc 0
+EVIDENCE (04.12 12:49:42, rc 0): все 5 строк `ok` (cur h5 -1.68/+0.62; cur h22 +17.83/+1.45; orig h5 +45.04/+21.81; p 0.8049; окно короче). Исходная без 2022 по h1 и h22 — в `S7_BEZ2022.csv` (+7,21 %, +2,84 %).
+
+## G20 — особенности исходного ряда и отбор: проверка по источнику, пути с номерами строк
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G20; текст источников — `S_UTECHKI.csv`, `S_OTBOR.csv`
+EXPECT: 6 фактов U1–U6 и 5 фактов O1–O5, проверено «да» у всех, шаблоны отсутствия (нет очистки) выполнены, нейтральный вывод в `SPEC_SRAVNENIE.md`; rc 0
+EVIDENCE (04.12 12:49:42, rc 0): «S_UTECHKI: фактов 6, проверено да у всех»; «S_OTBOR: фактов 5, проверено да у всех»; нейтральный вывод есть. U3 первый прогон давал «нет» (шаблон `\btp\b` ловил переменную `tp` в `walk_forward_full.py`) — шаблон заменён на `\btp\d+\b`, теперь «да». Номера строк в цитатах задания смещены на 1 от файла (например `00_prepare_data.py:51`); в таблицах — найденные по тексту.
+
+## G21 — расхождение с целевым документом: цели из файла с путём:строкой, расчёт рядом
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G21
+EXPECT: цели -18,7 / +25,7 / +22,2 % (`docs/plany/Целевые_значения_глава3.md:85`); расчёт текущей h5 -1,68 %, h22 +17,83 %; без 2022 +0,62 % и +1,45 %; rc 0
+EVIDENCE (04.12 12:49:42, rc 0): 3 строки `ok`. Вопрос владельцу — `OTCHET.md`, «Требует решения».
+
+## G22 — sha256 входов, `--check` называет изменившийся вход
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G22; python3 -m pytest -q tests/test_gl3v_xgbfix_spec_cal_doc.py -k "sha_diff or names_changed_input"
+EXPECT: 30 входов (цели, STUPENI, FIX_h*.json, печатные ряды, params, источники), расхождений 0; при подмене sha одного входа в копии каталога `--check` rc ≠ 0 и «вход изменился: <путь>», каталог не меняется
+EVIDENCE (04.12 12:49:42, rc 0): «файлов 30, расхождений 0 []»; тесты `test_sha_diff_names_changed_input`, `test_real_check_names_changed_input_and_writes_nothing` — passed.
+
+## G23 — слов-оценок о статистическом выводе нет там, где p Холма ≥ 0,05 (сканер по трём md)
+CHECK: python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --gate G23; тест `test_mutant_word_significant_at_holm_ge_005_caught`
+EXPECT: сканер ничего не находит в `SPEC_SRAVNENIE.md`, `KLYUCH_CHISLA.md`, `OTCHET.md`; строк с p Холма ≥ 0,05 в `S6_KAL_PARA` — 31; мутант (слово при p Холма ≥ 0,05) пойман; rc 0
+EVIDENCE (04.12 12:49:42, rc 0): 4 строки `ok`. Первый прогон 12:47 был FAIL: в тексте `OTCHET.md` сама фраза о проверке содержала слово — формулировка заменена.
+
+## G24 — тесты на синтетике с известным ответом и мутанты (явный список)
+CHECK: python3 -m pytest -q -p no:cacheprovider -W ignore tests/test_gl3v_xgbfix_spec_calc.py tests/test_gl3v_xgbfix_spec_mut.py tests/test_gl3v_xgbfix_spec_real.py tests/test_gl3v_xgbfix_spec_win.py tests/test_gl3v_xgbfix_spec_cal.py tests/test_gl3v_xgbfix_spec_cal_doc.py
+EXPECT: 0 failed; мутанты: КЛ применена к одному ряду пары при «одинаково», правило (24) заменено на КЛ1, Холм m = число строк, окно «без 2022» не исключает год, слово при p Холма ≥ 0,05 — пойманы
+EVIDENCE (04.12 12:49:42): «88 passed in 65.71s» (прежние 61 + 27 новых). Красные промежуточные прогоны — ошибки теста: мутант правила давал `return "KL1", rows, rows` (исправлен фрагмент); `test_every_csv_listed…` не знал `VHODY_SHA.csv` (имя по заданию, без префикса S) — условие обновлено; `test_real_md_have_no_word_significant` падал до правки OTCHET (G23). Предупреждения numpy «divide by zero / overflow in matmul» в `stat/core.py` — при нулевой разности рядов (идентичные ряды при одной КЛ) и в уже существовавшем `t_dm`; на результаты не влияют.
+
+## G25 — существующие числа не изменились: csv до/после построчно
+CHECK: python3 …/scratchpad/sheetC_cmp_before_after.py …/scratchpad/circ2_before docs/plany/xgb/spec
+EXPECT: «изменено 0» во всех прежних csv; новое: столбец `p_holm` в `S4_PARA`, семь новых csv
+EVIDENCE (04.12 12:49:42): сверено 3829 ячеек, изменено/удалено 0; новый столбец `p_holm` в S4_PARA; новые файлы S6_KAL_PARA, S6_KAL_PRAVILO, S6_KAL_RYADY, S7_BEZ2022, S_CELI, S_OTBOR, S_UTECHKI (и VHODY_SHA).
+
+## G26 — `--check` rc 0 и ничего не пишет; опечатка флага — rc 2; sha каталога до и после совпали; G9 (числа отчёта в таблицах)
+CHECK: shasum -a 256 docs/plany/xgb/spec/* до и после; python3 -W ignore -m models_v2.gl3v.xgbfix.spec_run --check; … --chek; --gate G9
+EXPECT: «сверено: 20 csv + 2 md», rc 0; `--chek` rc 2; sha_same; G9 `ok`
+EVIDENCE (04.12 12:49:42–12:51:26): «сверено: 20 csv + 2 md», rc 0; `--chek` rc 2; sha_same; G9 — «чисел с запятой в OTCHET.md: 111, не найдено в таблицах: []».
+
+## Реестр (круг 2)
+закрыто 10 из 10 (G17–G26); ABANDON: 0; pending: 0. Вопрос владельцу (класс A) — в `OTCHET.md`, поэтому документ называется «передача». Реестр круга 1 ниже — без изменений.
+
+## Реестр (круг 1)
 закрыто 16 из 16; ABANDON: 0; pending: 0. Оговорка 1: G4 в первом прогоне (11:16:18) был красным — не было ряда точной HAR-J h1; закрыт повторной сборкой (запись журнала о «копировании» файла исправлена: в копии символьная ссылка, G12). Оговорка 2: G10–G16 записаны после реализации.

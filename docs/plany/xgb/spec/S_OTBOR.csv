@@ -1,0 +1,6 @@
+id,fact,source,verified
+O1,"h5: ворота цели текущей версии (лестница XG5) — М17 full ≤ 0,97 × цель; ворота стоят один раз на full.","docs/plany/lestnicy/XG5/LESTNICA.md:19, 37",да
+O2,"h1, h22 (UPR8): выбор — только dev (t⁺ ≤ 31.12.2021); full и 2022–2025 — просмотр принятых.",docs/otchety/gl3v/UPR8/UPR8_CARD.md:3,да
+O3,"Правило проекта (Ж-341): простая версия — минимальная сложность, при которой цель на full проходит с буфером; full — только ворота цели.",docs/plany/chasti/XGB/CHAST.md:27; docs/plany/2026-12-03_plan_9_konfiguracij.md:37,да
+O4,Окна: dev (t⁺ ≤ 31.12.2021) входит в окно full (даты прогноза 2017–2025); 2022–2025 — часть full.,docs/plany/xgb/PRAVILA.md:11,да
+O5,Гиперпараметры исходной спецификации подбирались по 2018 году (см. U4).,moex_volatility/results/final/code/00_prepare_data.py:51; moex_volatility/results/final/code/train_xgboost.py:92,да

@@ -1,0 +1,37 @@
+вход,группа,путь,sha256
+манифест FIX_h1.json,манифесты,docs/otchety/gl3v/FIX/FIX_h1.json,1a1fba6a9d2fd342df21c65b0bec23f340961e68efdf5a5b54bef7084029ec2c
+манифест FIX_h5.json,манифесты,docs/otchety/gl3v/FIX/FIX_h5.json,ce66ec7291b674cf5f5f642c5200748e50d1ffd529ebfb88eee5020cbac4f5b5
+манифест FIX_h22.json,манифесты,docs/otchety/gl3v/FIX/FIX_h22.json,5b94b7d04946e74017bbdb1895feeb3fe1be41676ada338abe8e0abec05d56d6
+params_h1.json исходной,params,moex_volatility/models/xgboost/params_h1.json,85e3ad5333c619c5894927f971436251a8bceedb7a861379b6f0fbf5f50710f6
+params_h5.json исходной,params,moex_volatility/models/xgboost/params_h5.json,5148436402819a3efd6c6c2d05e205845c5b9687e4d7b89c41339c14dead346a
+params_h22.json исходной,params,moex_volatility/models/xgboost/params_h22.json,70e771c97d4fb50938f7aca433360ee9d2de6b2549f2b27b123cdb2a58a543ad
+ISHODNYE.csv,диапазоны docx 2.6,docs/otchety/gl3v/DISS/ISHODNYE.csv,234bfa91a828eae1b128ea91f30d71af802c701dac95f1fc5959bc4bac33ac50
+S1_GIPERPARAMETRY.csv,сверка листа С,docs/plany/xgb/spec/S1_GIPERPARAMETRY.csv,631fc06f9ec58934b1114eda43b0d8e31ed55ee725d67730db9341be5eaaabdb
+walk_forward_full.py,прогон печатного ряда,moex_volatility/results/final/code/walk_forward_full.py,a0a655fa3cc3ebe4907befe0f64987530d2fca2c022a0168747c0e33bcd0b5fa
+служебный json LEST.XG5.XL6_add_s42.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.json,f09772cc77006d49b431e3b912dd00086f92ffc89cf190accd092387990d8297
+служебный json LEST.XG5.XL6_add_s43.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.json,13638fbf1e07bec71f0feab2574179789411b1e2cae5047b8796de31cab0a645
+служебный json LEST.XG5.XL6_add_s44.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.json,2438e149c1fa54eb156b7c8f927d63c40654a01a3871dbe4fa9921886f3220a1
+служебный json LEST.XG5.XL6_dev_s42.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json,eb7fe0103bb598b9a2ad5cf2b205082d5c8dc90f614912d8c4456cf54d3b9e70
+служебный json LEST.XG5.XL6_dev_s43.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.json,f50347081d504efaba6afc9ac051d9abd3b854f8dca1d94071b3b437547bb9dc
+служебный json LEST.XG5.XL6_dev_s44.json,служебные json,data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.json,258aa20dd3e09fb8f7adde7371d950280c36d8c41b1a895bfcb56bcf79ef64bb
+служебный json UPR8.XG1.I120_add_s42.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s42.json,c6afaaa60ec68c10e56491c4b624009f72f185d54c2b4cb5edcfb3aa8704ed38
+служебный json UPR8.XG1.I120_add_s43.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s43.json,673f05bf087eee54b316ea287fe0d0db47a37bcacc1971106a7c3c180f91a0b9
+служебный json UPR8.XG1.I120_add_s44.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_add_s44.json,f3172fd2ee69b6ad7a3d89ba22b8117a828f4caeb6f40b0e1ff8e7e5c809a5e9
+служебный json UPR8.XG1.I120_dev_s42.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s42.json,ff942e88f815da689bd8198d1e0b595598260417b750b58da33812aa85796bd3
+служебный json UPR8.XG1.I120_dev_s43.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s43.json,8750b2b17fbcad8648d09ea7fd122987161c76701dbf8bed7ecb6622c5d81645
+служебный json UPR8.XG1.I120_dev_s44.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG1.I120_dev_s44.json,f3444da181c26ea7aebc0a2bb49f53c3ca13918e9a25f140eb853b9a4480d2d1
+служебный json UPR8.XG22.L6_add_s42.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s42.json,f9887f4b9c6c896ea332f49beb0ef921db1c77ab79672023acb47d0a76fb4c85
+служебный json UPR8.XG22.L6_add_s43.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s43.json,a1a75fd8df7e0a31d6406b8f3f9255fa170b0935f914827069acb60af3ed6d44
+служебный json UPR8.XG22.L6_add_s44.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_add_s44.json,b1f2cb0757757db6c9f2f211e3328c79c861bf54bd9d76b704d927e0a2cee791
+служебный json UPR8.XG22.L6_dev_s42.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s42.json,dcc61b382cc1329ebbf53f2a70ed2452f4c3403aa92ca70abc0624a39083d30d
+служебный json UPR8.XG22.L6_dev_s43.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s43.json,0b4e288087c3c0a8ba0ba016886efd077f2f60b19f241e96e14bee8fc46dafea
+служебный json UPR8.XG22.L6_dev_s44.json,служебные json,data/regen/gl3v/UPR8/UPR8.XG22.L6_dev_s44.json,6d198c73e513da6da408e88610cea92a3f2d439c4ae65b42f2e908fef90b31ee
+карточка C1_CARD.md,карточки,docs/otchety/gl3v/T2/C1_CARD.md,6a3310869e8fb0e518b78a5b0fe3761db421f37f5da7488857c8ee773653f7df
+карточка spec.py,карточки,models_v2/gl3v/t2/spec.py,877cc19053fdf96992971083698419852787be9137f2b67fad395aeaf5cb9018
+карточка S2_CARD.md,карточки,docs/otchety/gl3v/T2/S2/S2_CARD.md,4b3337ffeac5149130a612fbc691c2ba3e62604c98979b376008d410f7361afa
+карточка 2_8_gbm.csv,карточки,docs/otchety/gl3v/TAB/CH2/2_8_gbm.csv,2f777bcefe6cbbe8efb4a569ab234c194eeeda29e95d8ff77f2725a4f46af4ef
+карточка UPR8.md,карточки,docs/otchety/gl3v/UPR8/UPR8.md,0a9b8314042faad15377e6f0b117a2962e1d738e5e94dfcbec59d90f044a4e32
+карточка S5_CARD.md,карточки,docs/otchety/gl3v/T2/S5/S5_CARD.md,dbf3ec5cd6ce5c68cafdf9bb986384a78075e8098b90ac7288d199f67a8e2855
+карточка S5_DEV.md,карточки,docs/otchety/gl3v/T2/S5/S5_DEV.md,4d4bda7b8b0f89d75232e9a611168c6627af062460530fff220b235e55297ed5
+карточка LESTNICA.md,карточки,docs/plany/lestnicy/XG5/LESTNICA.md,be5930e46a194ef63b31da0a8a69d895a6170179dcc64f57e04a1a9bd8fd8a86
+карточка spec.py,карточки,models_v2/gl3v/lest_xg5/spec.py,f3dc5014f3bb135d5a851fd3ec1aefae8029427af8e1df73b8401ff54ac225e5

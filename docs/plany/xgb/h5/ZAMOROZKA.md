@@ -92,14 +92,15 @@
 
 - файл порядка строк: `data/regen/gl3v/T2/x0_order.parquet`, sha256 `ecd1abfc3c006a196fc405a5347badd50fc55ae00f5bf748d4ccff882379cfb6`; версия xgboost: `2.1.4`.
 - Побитная воспроизводимость рядов зависит от файла порядка строк (он задаёт порядок строк обучения и тем самым subsample XGBoost) и от версии xgboost; при замене любого из них ряды могут отличаться (проверка H5, разделы 2 и 7 `VERIFY_H5.md`); критерий сохранности — sha256 рядов (раздел 3 `ZAMOROZKA.md`).
+- Перечень и sha256 замыкания — **на момент сборки** (снимок `h5_snap.csv`). Правка основной линией инструментов выпуска `common/fix_h*.py` (они в замыкании через ленивый импорт) после сборки не краснит `--check`: она выводится строкой в `h5_main --gotovnost` и замечанием `--g4`; правка прочего кода замыкания — ошибка `--g4`.
 
 ## 5. Заготовки строк (в файлы выпуска не вносятся)
 
 **Наложение `FIX/FIX_R<N>_SPEC.csv`** (`h,team,model,role,series_id,kl,rec,source,decision`; формат `fix_h_s12.apply_overlay`):
 
 ```
-5,T2,XGBoost,"extra:прежняя простая и рекомендованная (вытеснена LAD.XG5.XL6.К1 по Ж-348 п. 4)",UPR8.XG5.I5,KL1,нет,patch,"версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: разница -0,039 % на full, p1 0,4000"
-5,T2,XGBoost,"simple",LAD.XG5.XL6.К1,KL1,да,new,"Ж-348 п. 4, LESTNICA.md (В2): LAD.XG5.XL6.К1 (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок 200 деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev 0,3793, full 0,6228 (строгое 0,6232); потеря +0,110 % против базы T2S5.K2; бумаг 15 из 17, лет 4 из 5, кризис -2,996 %; карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md"
+5,T2,XGBoost,"extra:прежняя простая и рекомендованная (вытеснена LAD.XG5.XL6.К1 по Ж-348 п. 4)",UPR8.XG5.I5,KL1,нет,patch,"версия остаётся в манифесте отдельной строкой; XL6·К1 против неё: dev +0,060 % (p1 0,5605, p2 0,8790); full основное -0,039 % (p1 0,4000, p2 0,7999); 2019 +1,271 % (p1 0,9125, p2 0,1750); различие не подтверждено (p двуст. ≥ 0,05) в окнах: dev, full основное, full строгое, 2019, 2022–2025"
+5,T2,XGBoost,"simple",LAD.XG5.XL6.К1,KL1,да,new,"Ж-348 п. 4, LESTNICA.md (В2): LAD.XG5.XL6.К1 (4 входа rv_d0, rv_w0, rv_m0, jump; аддитивные пни; потолок 200 деревьев с ранней остановкой; три зерна; переобучение раз в год; КЛ1): М17 dev 0,3793, full 0,6228 (строгое 0,6232); потеря +0,110 % против базы T2S5.K2; бумаг 15 из 17, лет 4 из 5, кризис -2,996 %; В2 у XL6·К1 — вне порога: годы 2019 (+1,286 %); бумаги MOEX (+1,041 %), PHOR (+1,615 %); у I5·К1 — все годы и все бумаги в пределах порога; против I5·К1: dev +0,060 % (p1 0,5605, p2 0,8790); full основное -0,039 % (p1 0,4000, p2 0,7999); 2019 +1,271 % (p1 0,9125, p2 0,1750); карточка docs/plany/xgb/h5/KARTOCHKA_XL6K1.md"
 ```
 
 **Числа версии** (`KAL/KAL_OSN.csv` или `FIX_READY.md`; поля `fix_h.NUMS`; `_raw` — КЛ0, то есть `LAD.XG5.XL6.К0`):
@@ -123,6 +124,8 @@ LAD.XG5.XL6.К1,воспроизведено с замечаниями,4dae265f7
 ```
 
 ## 6. Сухая проверка готовности (шаги §G `KARTA_VHODOV.md`)
+
+Таблица — **снимок на момент сборки пакета** (`h5_snap.csv`: sha256 прочитанных файлов выпуска и нужные строки, `h5_snap_reestr.csv`): `h5_main --check` живых файлов выпуска не читает и не краснеет от выпуска (класс № 178 / 215). **Текущее** состояние шагов по живым файлам и изменённые после сборки файлы выпуска и код (в том числе `common/fix_h_src.py`) показывает `h5_main --gotovnost` (только чтение).
 
 | № | Шаг | Статус | Основание |
 |---|---|---|---|
@@ -240,4 +243,71 @@ LAD.XG5.XL6.К1,воспроизведено с замечаниями,4dae265f7
 - заготовки раздела 5 вносятся в `FIX/FIX_R<N>_SPEC.csv`, `KAL/KAL_OSN.csv` или `FIX_READY.md` и `VERIFY_STATUS_ITOG.csv` целиком из этого файла (машинная копия — `ZAMOROZKA.json`); время строки `VERIFY_STATUS_ITOG.csv` — при записи (раздел 5);
 - решение о принятии ступени — владельца (X-001 п. 1; Ж-348 п. 4); независимая проверка H5 — отдельным агентом (PRAVILA п. 0.11, раздел 1);
 - обработчик версии в `common/fix_h_r4.NEW` — вне владения листа H5.
+
+## 10. Что нужно в коде выпуска для id `LAD.*`
+
+Перечень для дирижёра основной линии. Код выпуска (`models_v2/gl3v/common/fix_h*.py`) этим листом **не правится**; каждый пункт проверен по коду и читающей пробой при сборке (`h5_rel.probes`, без записи), результат записан в снимок `h5_snap.csv`; путь:строки — на момент сборки. `--check` код выпуска не вызывает; текущее состояние — `h5_main --gotovnost`.
+
+| № | Пункт | Где (путь:строки) | Что вернул код выпуска | Вывод | Что нужно | Чем проверить |
+|---|---|---|---|---|---|---|
+| 1 | решение (42): `accepted_42` для `LAD.*` | `models_v2/gl3v/common/fix_h_r4.py:36–60; вызов 133–148` | accepted_42('LAD.XG5.XL6.К1', h=5) = False; у `UPR8.XG5.I5` = True; `_validate` с этой версией: «рекомендованная простая LAD.XG5.XL6.К1 + KL1 h5: нет принятого решения (42) (NI_FIX / S_DEV)» | подтверждено | ветка для префикса `LAD.` с источником решения (Ж-348 п. 4, `lestnicy/XG5/rezultat/RESHENIE.csv`) | `fix_h_r4.accepted_42(DOCS, 5, 'LAD.XG5.XL6.К1', 'KL1')` → True |
+| 2 | вердикт проверки для `LAD.*` не читается | `models_v2/gl3v/common/fix_h_r4.py:100; 146` | 'LAD.XG5.XL6.К1' в списках `IDS` (S9+S12+S13+S14): False; `_validate` при подменённом (42): «препятствий нет» — статус остаётся «ждёт проверки (Р4-V)» | подтверждено | `verify(sid)` и `IDS` для версии; строка `VERIFY_STATUS_ITOG.csv` без этого не читается | `fix_h_r4.build_new` → `verify.required.status` ∈ {«воспроизведено», «с замечаниями»} |
+| 3 | наложения читаются только R12–R14; `RELEASE` | `models_v2/gl3v/common/fix_h_r4.py:154; 84` | имена файлов: FIX/FIX_R12_SPEC.csv FIX/FIX_R13_SPEC.csv FIX/FIX_R14_SPEC.csv; `RELEASE` = 14; проба: файл `FIX_R14_SPEC.csv` с заготовкой добавляет 1 строк, `FIX_R15_SPEC.csv` — 0 | подтверждено | модуль наложения следующего выпуска (образец `fix_h_s15`), подключение в `apply`, `RELEASE` | проба в `h5_main --gotovnost` не пишет; после правки `delta_r<N>` = 1 |
+| 4 | код обучения XL6 не входит в группу кода T2 | `models_v2/gl3v/common/fix_h_src.py:14; fix_h_src.py:167 (code_files)` | пакеты группы T2: t2 t2c3 t2h t2s2 t2s3 t2s4; в замыкании группы файлов `lest_xg5/`: 0; `t2s5/calc.py`: False (файлов группы 97) | подтверждено | `lest_xg5`, `t2s5` в `TEAMS['T2']` или `code_sha_closure` пакета в версию манифеста | `fix_h_src.code_files('T2', True)` содержит `lest_xg5/run.py` и `t2s5/calc.py` |
+| 5 | шаг про `KAL_OSN.csv` к версии `source = new` не относится | `models_v2/gl3v/common/fix_h_r4.py:93; fix_h.py:109` | числа новой версии берёт обработчик `NEW[(id, h)](h)` (`m17_*`, `d1_*` из его результата); `read_kal()` — только план прежних версий | подтверждено по коду (статически) | шаг 3 заменяется обработчиком `NEW` (шаг 6): числа версии = пересчёт из рядов | `fix_h_r4.build_new` не обращается к `KAL_OSN.csv` |
+| 6 | кириллическая «К» в id | `common/fix_h_ver.py:40, :101; common/reestr.py:87` | код символа U+041A; `_id_in` находит id в тексте: кириллица True, латиница False; `registry_status` по строке заготовки: кириллица True, латиница False (None = «ждёт проверки»); реестр сравнивает id побуквенно (`==`), латинская K — другая пара | подтверждено | в заготовках и реестре — только U+041A; проверка кода символа в `--g5` пакета | `h5_main --g5` и `h5_release.csv` (пробы) |
+
+## 11. Входы вне git и восстановление
+
+Файлы, от которых зависит побитная сверка пакета. «В git» и «копии» — снимок на момент сборки (`h5_copies.csv`); ссылка и sha256 (полностью — `h5_outside.csv`) — с диска этой копии. Ссылки ведут через `~/Desktop/Старое/PhD_Vol_trading` (это ссылка на основную копию `~/Developer/PhD_Vol_trading`).
+
+| Группа | Файл | В git | Ссылка | sha256 | Копии |
+|---|---|---|---|---|---|
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.parquet` | нет | нет | `3738840f62d5a24e…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s42.json` | нет | нет | `eb7fe0103bb598b9…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.parquet` | нет | нет | `4244fb1308bdb7a9…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s43.json` | нет | нет | `f50347081d504efa…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.parquet` | нет | нет | `23f1e407922fa308…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_dev_s44.json` | нет | нет | `258aa20dd3e09fb8…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.parquet` | нет | нет | `d9761e0fbacca1df…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s42.json` | нет | нет | `f09772cc77006d49…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.parquet` | нет | нет | `a335b3371045553f…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s43.json` | нет | нет | `13638fbf1e07bec7…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.parquet` | нет | нет | `e0169b1712283f97…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| XL6 | `data/regen/gl3v/LEST/XG5/LEST.XG5.XL6_add_s44.json` | нет | нет | `2438e149c1fa54eb…` | совпал: _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.parquet` | нет | нет | `32e04799c559b326…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s42.json` | нет | нет | `74d66d25b32f63ec…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.parquet` | нет | нет | `4ca05bfaaf54afec…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s43.json` | нет | нет | `cca4a5605b28accc…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.parquet` | нет | нет | `c7c64e16d86c2194…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_dev_s44.json` | нет | нет | `02b4916f2e778b23…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.parquet` | нет | нет | `0869772b1be10ca7…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s42.json` | нет | нет | `379b41e49a83e3d2…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.parquet` | нет | нет | `8bea04590bd0821d…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s43.json` | нет | нет | `0ae70fd025b2e82e…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.parquet` | нет | нет | `5b7bc22097572351…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| I5 | `data/regen/gl3v/UPR8/UPR8.XG5.I5_add_s44.json` | нет | нет | `d876487dc9e89c72…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_dev_s42.parquet` | нет | нет | `588614ce135bfd78…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_dev_s43.parquet` | нет | нет | `6153727635f01cbe…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_dev_s44.parquet` | нет | нет | `ebe5bc00a6d8e104…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_add_s42.parquet` | нет | нет | `9f6b247a97f5e588…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_add_s43.parquet` | нет | нет | `d0461935cc14593b…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| K2 | `data/regen/gl3v/T2/T2S5.K2_h5_add_s44.parquet` | нет | нет | `8593f243bf9d14d9…` | совпал: _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| D1 | `data/regen/gl3v/U/T2S2/D1_h5_s42.parquet` | нет | → `/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/gl3v/U/T2S2/D1_h5_s42.parquet` | `6827a4ac49770794…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| D1 | `data/regen/gl3v/U/T2S2/D1_h5_s43.parquet` | нет | → `/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/gl3v/U/T2S2/D1_h5_s43.parquet` | `172c7a5968dfb7ac…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| D1 | `data/regen/gl3v/U/T2S2/D1_h5_s44.parquet` | нет | → `/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/gl3v/U/T2S2/D1_h5_s44.parquet` | `f4629cc546ad827e…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| порядок строк | `data/regen/gl3v/T2/x0_order.parquet` | нет | → `/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/gl3v/T2/x0_order.parquet` | `ecd1abfc3c006a19…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| панель | `data/regen/features_pit_v3.parquet` | нет | → `/Users/nilysenok/Desktop/Старое/PhD_Vol_trading/data/regen/features_pit_v3.parquet` | `8c51bfa1eb6ee862…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_harj, _gl3v_lest; иной: — |
+| панель | `moex_volatility/data/features/features_all.parquet` | да | нет | `e8ce91413d0a808d…` | совпал: основная, _gl3v, _gl3v_143, _gl3v_diap, _gl3v_harj, _gl3v_kontr, _gl3v_lest, _gl3v_lgbm, _gl3v_trend; иной: — |
+
+Строки реестра `LAD.XG5.*` (`docs/otchety/gl3v/REESTR.csv`) по локальным веткам на момент сборки: `gl3-v-harj`: 28, `gl3-v-lestnicy`: 28, `gl3-v-xgb`: 28; в остальных ветках, в том числе `gl3-v` и `main`, их нет (проверка `git grep -c LAD.XG5`). Позиции в `h5_reestr.csv` — позиции в ветке этой копии; при переносе строк в основную линию они изменятся, `--check` позиции живого реестра не читает.
+
+**Восстановление рядов.** Единственная команда проекта — расчётчик лестницы:
+
+```
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 -W ignore -m models_v2.gl3v.lest_xg5.run --dev    # ряды dev XL6 (если файлов нет)
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 -W ignore -m models_v2.gl3v.lest_xg5.run --full   # добавка 2022–2025
+```
+
+**Предупреждение:** `--dev` и `--full` пишут в `docs/otchety/gl3v/REESTR.csv` (строки `res`, один раз на пару; повторная запись отказывает) и перезаписывают `docs/plany/lestnicy/XG5/rezultat/ROWS.json`; `--register` пишет строки `reg` (дубль пары отказывает). Запускать только в копии, где это допустимо. Без записи в реестр ряды переобучает независимый скрипт проверки `docs/plany/xgb/proverki/scripts_h5/b_retrain.py` (ряды — только в scratch, сверка с сохранёнными; нужны `x0_order.parquet`, `features_all.parquet`). Ряды I5, K2, D1 пакет не обучает: они лежат в `data/regen/gl3v/UPR8`, `data/regen/gl3v/T2`, `data/regen/gl3v/U/T2S2` (D1 — ссылки на основную копию).
 

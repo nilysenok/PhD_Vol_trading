@@ -86,7 +86,7 @@ def test_check_is_readonly_and_green_and_typo_refused():
 
 def test_every_csv_listed_and_md_built_from_csv():
     from models_v2.gl3v.xgbfix import spec_md
-    names = {p.stem for p in DIR.glob("S*.csv")}
+    names = {p.stem for p in DIR.glob("S*.csv")} | {p.stem for p in DIR.glob("VHODY_SHA.csv")}  # VHODY_SHA — дополнение 04.12 (круг 2), имя по заданию
     assert names == set(spec_run.NAMES)
     assert (DIR / "SPEC_SRAVNENIE.md").read_text(encoding="utf-8") == spec_md.render(T())
     assert Path(DIR / "KLYUCH_CHISLA.md").read_text(encoding="utf-8") == spec_md.render_key(T())

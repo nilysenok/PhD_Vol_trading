@@ -8,7 +8,8 @@ import pandas as pd
 from .h22_tables import WIN_NAME
 
 CSV = ("P1_TOCHKA", "P2_BEZ_BUMAGI", "P2_SVODKA", "P3_PO_GODAM", "P3_BEZ_GODA", "P4_BUTSTRAP", "P5_ZERNA", "P6_PO_BUMAGAM", "SVERKA", "VERDIKT", "VHODY",
-       "P7_VYHODNYE", "P8_SVODKA", "P8_TOP10", "P8_MESYACY", "P8_BEZ_DAT", "P8_BUTSTRAP_DATA", "P4_SVERKA_BOOT")
+       "P7_VYHODNYE", "P8_SVODKA", "P8_TOP10", "P8_MESYACY", "P8_BEZ_DAT", "P8_BUTSTRAP_DATA", "P4_SVERKA_BOOT",
+       "P8_CELI", "P9_TOCHKA", "P9_ZERNA", "P9_SREZY", "P9_SVODKA", "P9_BUTSTRAP", "P10_SVODKA", "P10_SREZY", "P10_BUTSTRAP", "P10_DM")
 
 
 def load(d: Path) -> dict:
@@ -25,6 +26,11 @@ def pc(x) -> str:
 
 def yn(x) -> str:
     return "да" if bool(x) else "нет"
+
+
+def sci(x) -> str:
+    """Малое расхождение: ровно ноль — «0», иначе экспоненциальная запись с запятой (`1,2e-16`)."""
+    return "0" if float(x) == 0 else f"{float(x):.1e}".replace(".", ",")
 
 
 def md_table(head: list, rows: list) -> list:
@@ -64,7 +70,7 @@ def point_section(T: dict) -> list:
 
 def loto_section(T: dict) -> list:
     s, t = T["P2_SVODKA"], T["P2_BEZ_BUMAGI"]
-    srows = [[r["version"], WIN_NAME[r["window"]], f(r["min"]), r["min_ticker"], f(r["max"]), r["max_ticker"], f"{r['n_ok']} из {r['n']}", f"{r['diff17']:.1e}"] for _, r in s.iterrows()]
+    srows = [[r["version"], WIN_NAME[r["window"]], f(r["min"]), r["min_ticker"], f(r["max"]), r["max_ticker"], f"{r['n_ok']} из {r['n']}", sci(r["diff17"])] for _, r in s.iterrows()]
     t = t[t["window"] == "osn"].sort_values("m_without", ascending=False)
     trows = [[r["ticker"], f(r["q"]), f(r["m_without"]), yn(r["ok"])] for _, r in t.iterrows()]
     return ["## 3. П2. Без каждой бумаги по очереди (среднее остальных 16)", "",

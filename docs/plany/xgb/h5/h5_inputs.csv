@@ -1,0 +1,55 @@
+series,anchor,seed,set_no,features,source
+XL6K1,2017,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2017,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2017,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2018,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2018,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2018,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2019,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2019,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2019,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2020,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2020,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2020,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2021,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2021,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2021,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2022,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2022,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2022,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2023,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2023,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2023,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2024,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2024,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2024,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2025,42,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2025,43,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+XL6K1,2025,44,1,rv_d0+rv_w0+rv_m0+jump,json: features (один перечень на все обучения)
+I5K1,2017,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2017,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2017,44,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2018,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2018,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2018,44,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2019,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2019,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2019,44,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2020,42,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2020,43,4,rv_d0+rv_w0+rv_m0+jump_lag5+jump_lag22,json: models[].cols → features_all
+I5K1,2020,44,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2021,42,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2021,43,4,rv_d0+rv_w0+rv_m0+jump_lag5+jump_lag22,json: models[].cols → features_all
+I5K1,2021,44,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2022,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2022,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2022,44,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2023,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2023,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2023,44,3,rv_d0+rv_w0+rv_m0+jump+jump_lag22,json: models[].cols → features_all
+I5K1,2024,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2024,43,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2024,44,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2025,42,1,rv_d0+rv_w0+rv_m0+jump+jump_lag1,json: models[].cols → features_all
+I5K1,2025,43,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all
+I5K1,2025,44,2,rv_d0+rv_w0+rv_m0+jump_lag1+jump_lag22,json: models[].cols → features_all

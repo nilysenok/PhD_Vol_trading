@@ -122,7 +122,8 @@ def test_zamorozka_json_matches_csv_and_manifest():
     z = json.loads((C.OUT / "ZAMOROZKA.json").read_text(encoding="utf-8"))
     T = M.read_tables()
     assert z["id"] == "LAD.XG5.XL6.К1" and z["id"].count("К") == 1 and ord(z["id"][-2]) == 0x41A  # «К» кириллическая (U+041A), не латинская
-    assert len(z["series"]) == 12 and all(len(r["sha256"]) == 64 for r in z["series"])
+    assert len(z["series"]) == 6 and all(p.endswith(".parquet") and len(s) == 64 for p, s in z["series"].items())  # только parquet; служебные json — отдельным ключом
+    assert len(z["series_meta"]) == 6 and all(p.endswith(".json") for p in z["series_meta"]) and z["n_inputs"] == 4 and "numbers_source" in z
     assert z["numbers"]["m17_dev"] == float(D.pick(T["h5_windows.csv"], series="XL6K1", window="dev")["m17"])
     assert z["code_sha_old_equals_manifest"] is True and z["code_sha_ext"] != z["code_sha_old"]
     new = [r for r in z["fix_spec_rows"] if r["source"] == "new"][0]
@@ -131,13 +132,19 @@ def test_zamorozka_json_matches_csv_and_manifest():
 
 @need
 def test_target_2019_next_to_fact_numbers_from_csv_and_no_evaluative_words():
-    """Цель теста 2019 и факт 2019 года (М17 года и пулом) — из csv, рядом, без оценочных слов; подмена цели или факта доходит до карточки."""
+    """Цель теста 2019 и факт 2019 года (М17 года и пулом) — из csv, рядом; строка «факт 2019 выше / ниже цели на X %» выводится кодом из чисел
+    (сверка по независимой формуле; мутант «знак перевёрнут» — `test_gl3v_xgbfix_h5_r2.py`); подмена цели или факта доходит до карточки."""
     T = M.read_tables()
     txt = "\n".join(D.s_target2019(T))
     y = lambda s, k: D.fm(D.pick(T["h5_years.csv"], series=s, window="full", year="2019")[k])  # noqa: E731
     assert D.fm(D.kv(T, "target_test2019"), 3) == "0,385" and "0,385" in txt
     assert y("XL6K1", "m17_year") in txt and y("XL6K1", "loss_pooled") in txt and "Метрика цели в источнике не названа" in txt
-    assert not re.search(r"достигн|не достигн|лучше|хуже|выполн|провал", txt)
+    assert not re.search(r"достигн|не достигн|лучше|хуже|выполн|провал", txt)  # без оценки «достигнута / провал»; направление отклонения — только строкой, выведенной из чисел
+    for s in ("XL6K1", "I5K1", "D1K1"):
+        for k in ("m17_year", "loss_pooled"):
+            v, tg = float(D.pick(T["h5_years.csv"], series=s, window="full", year="2019")[k]), float(D.kv(T, "target_test2019"))
+            d = 100.0 * (v / tg - 1.0)
+            assert f"факт 2019 {'выше' if d > 0 else 'ниже'} цели на {D.fm(abs(d), 1)} %" in txt, (s, k)
     T2 = copy.deepcopy(T)
     D.pick(T2["h5_summary.csv"], key="target_test2019")["value"] = "0.999"
     D.pick(T2["h5_years.csv"], series="XL6K1", window="full", year="2019")["m17_year"] = "0.7777"
