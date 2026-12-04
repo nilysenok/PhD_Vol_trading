@@ -4,3 +4,4 @@ features_pit_v3,data/regen/features_pit_v3.parquet,8c51bfa1eb6ee8624f7e9e0759c69
 config_234,moex_volatility/data/prepared/config.json,abc0b4d0c5e991cac4ba071092463f102c4a99319a3eee089eed2448a3350329,12489,список 234 признаков
 matrica_234,data/regen/gl3v/XGBTIK/matrica_234.parquet,2cc8acf8ee2159911b12652ad51f68ce0dcadb000f76ef05584860a2de9b954e,22740246,"снимок: 50447 строк, даты 2014-06-09..2025-12-30"
 SETKA,docs/plany/xgb/tik/SETKA.csv,5b5567027134fcb9caf5a92e0e7c67b34bcca8caf2efe2f32119ab1f3919be9e,569,"8 точек LHS, зерно 2811"
+SETKA_T5,docs/plany/xgb/tik/SETKA_T5.csv,d022a15feb17c7d47681b2931db5ccc59b80b80735349239f7ab33f82fdb1d15,2079,"34 точки: 32 LHS зерно 2812 + 2 явные (запись 04.12.2026 до счёта Т5–Т7)"

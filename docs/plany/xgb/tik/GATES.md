@@ -83,3 +83,30 @@ EVIDENCE: 12 passed (04.12); 56 passed во всех `test_gl3v_xgbtik_*.py`; `g
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q; python3 -m models_v2.gl3v.xgbtik.otchet_run --suhoj --stupeni T3a; ls docs/plany/xgb/tik/POPYTKI.csv docs/plany/xgb/tik/krug_1`
 EXPECT: все passed; `--suhoj` — 459 из 459, М17 dev совпал с OCENKA_dev.csv, «ошибок нет»; POPYTKI.csv и krug_1 отсутствуют (ls: нет такого файла)
 EVIDENCE: 90 passed (04.12); suhoj T3a: 9 строк «совпало», «сухая проверка: ошибок нет»; POPYTKI.csv и krug_1 не созданы. ЗАКРЫТ
+
+## Лист Т-ступени-2 (Т5а, Т6а/б/в, Т7, Т7-6, Т6-5а), 04.12.2026
+
+### G17. Сетка Т5: 34 точки (32 LHS, зерно 2812 + 2 явные), диапазоны, sha в VHODY_SHA.csv
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st2_setka.py -q`
+EXPECT: passed; мутанты (зерно, без явных точек, λ вне диапазона, 5 входов Т7) пойманы
+EVIDENCE: см. итог всех тестов в G20. sha SETKA_T5 `d022a15f…db1d15` записан в VHODY_SHA.csv. ЗАКРЫТ
+
+### G18. Общий выбор: минимум среднего по 17 бумагам (не медиана, не одна бумага), одна точка на (h, Y), кривые своего источника, будущее не видно
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st2_vybor.py -q`
+EXPECT: passed; мутанты пойманы (медиана, первая бумага, max, чужой год, выбор по бумаге, чужой источник, t⁺ в году Y, s²-вал финальной моделью)
+EVIDENCE: см. G20. ЗАКРЫТ
+
+### G19. Ключ кэша новых ступеней содержит sha st2-модулей, sha своей сетки и ключи ячеек источника; прежние шесть файлов не тронуты
+CHECK: `git status --short models_v2/gl3v/xgbtik/{cell,windows,consts,grid,store,run}.py`
+EXPECT: пусто (и тест `test_key_depends_on_grid_code_and_source` зелёный)
+EVIDENCE: пусто (04.12 16:07). ЗАКРЫТ
+
+### G20. Все тесты xgbtik зелёные
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_*.py -q`
+EXPECT: все passed
+EVIDENCE: 116 passed in 55 s (04.12). ЗАКРЫТ
+
+### G21. Ячейки новых ступеней: T7, T6a, T7_6 — 459 из 459, формат, dev; T5a, T6_5a идут
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st2_otchet --suhoj --stupeni T7,T6a,T7_6`; `tail data/regen/gl3v/XGBTIK/logs/st2.log`
+EXPECT: «ошибок нет»; в логе нет «ОШИБКА»
+EVIDENCE: «сухая проверка: ошибок нет» для T7, T6a, T7_6 (04.12 16:06); T5a, T6_5a — pending, идёт (PROGRESS_st2.txt)
