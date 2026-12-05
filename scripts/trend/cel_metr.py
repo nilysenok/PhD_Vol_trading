@@ -40,6 +40,7 @@ class Wide:
     Ct: np.ndarray
     E: np.ndarray | None
     M: np.ndarray
+    scale: float = 1.0       # круг 3: позиции умножены на scale = 17/N (веса 1/N); просадка бумаги — по единичной позиции (P/scale), остальные показатели — с весами
 
 
 def bar_series(b, s, comm=COMM):
@@ -130,6 +131,8 @@ def ticker_rows(w, rows, tickers):
         pos = w.P[m, j]
         gross = w.G[m, j] - w.Ct[m, j] + COMM * np.abs(np.diff(pos, prepend=0.0))     # net = gross − комиссия баров
         st = AI.ticker_stats(pos, gross)
+        if w.scale != 1.0:                                                             # круг 3: просадка единичной позиции (как при весах 1/17)
+            st["max_dd_pct"] = AI.ticker_stats(pos / w.scale, gross / w.scale)["max_dd_pct"]
         if w.E is not None:
             st["trades_yr"] = round(float(w.E[m, j][1:].sum()) / max(len(pos) / AI.BPY, 0.01), 1)
         out.append({"strategy": "X", "ticker": t, **st})

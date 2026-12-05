@@ -15,10 +15,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
-import cel_grid2 as G2  # noqa: E402
+import cel_dannye3 as D3  # noqa: E402
+import cel_grid3 as G3  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
-import cel_run2 as R2  # noqa: E402
+import cel_run3 as R3  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 
 PROPUSK = R.CEL / "propuska.csv"
@@ -50,9 +51,9 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G2.all_by_name()                                                  # точки кругов 1–2
+    g = G3.all_by_name3()                                                 # точки кругов 1–3
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–2 или {s4!r} не точка S4 кругов 1–2")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–3 или {s4!r} не точка S4 кругов 1–3")
     return g[s3], g[s4]
 
 
@@ -62,12 +63,13 @@ def needs_m10(*pts):
 
 def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
     """Показатели двух точек на воротах. Возвращает словарь {strat: показатели} и мера пары (доля). Точка G берёт параметры по бумагам из сохранённого файла выбора
-    (сделанного на разработке); отбор бумаг семейства E на воротах идёт по тем же правилам «только прошлое»."""
+    (сделанного на разработке); отбор бумаг семейства E на воротах идёт по тем же правилам «только прошлое». mk — рынок кругов 1–2, либо {"old": рынок, "dh": рынок на барах
+    из часовых} — тогда точки круга 3 считаются на втором, точки кругов 1–2 на первом (их числа не меняются)."""
     win = {"full": WIN}
     res = {}
     gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R2.wides2(mk, pt, gch)
+        wc, wn = R3.wides3(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
         res[pt.strat] = r
         if outdir is not None:
@@ -75,8 +77,20 @@ def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
     return res, max(res["S3"]["mera"], res["S4"]["mera"])
 
 
-def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.load_market, kr=None, now=None, gfile=SEL.GFILE):
-    """Открытие ворот для пары. Порядок: имена → пропуск → «не открывалась» → загрузка данных до 03.02.2026 (внутри gate) → счёт → запись."""
+def load_gate_market(p3, p4, loader, loader3):
+    """Рынок(ки) для открытия: кругов 1–2 (loader, с M10 при необходимости) и/или круга 3 (loader3 — дневные бары из часовых, ставка — фактическая ключевая на дату);
+    нужные — только те, что требуют точки пары. Вызывается внутри `D.gate()`."""
+    old = [p for p in (p3, p4) if not R3.uses_dh(p)]
+    mk = {}
+    if old:
+        mk["old"] = loader("vorota", m10=True) if needs_m10(*old) else loader("vorota")
+    if len(old) < 2:
+        mk["dh"] = loader3("vorota")
+    return mk["old"] if len(mk) == 1 and "old" in mk else mk
+
+
+def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.load_market, kr=None, now=None, gfile=SEL.GFILE, loader3=D3.load_market3):
+    """Открытие ворот для пары (точки кругов 1–3). Порядок: имена → пропуск → «не открывалась» → загрузка данных до 03.02.2026 (внутри gate) → счёт → запись."""
     p3, p4 = check_names(s3, s4)
     check_pass(s3, s4, propusk)
     check_not_opened(s3, s4, vorota)
@@ -86,7 +100,7 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
     num = len(read_rows(vorota)) + 1
     outdir = (Path(outroot) if outroot is not None else Path(vorota).parent / "vorota") / str(num)
     with D.gate():
-        mk = loader("vorota", m10=True) if needs_m10(p3, p4) else loader("vorota")
+        mk = load_gate_market(p3, p4, loader, loader3)
     res, mp = eval_pair(mk, kr, p3, p4, outdir, gfile)
     row = {"num": num, "time": (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), "s3": s3, "s4": s4,
            **{f"{s}_{k}": res[s][k] for s in ("S3", "S4") for k in PARTS}, "mera_pair": mp, "planka": M.planka(mp, res["S3"]["sharpe"], res["S4"]["sharpe"])}

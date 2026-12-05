@@ -1,6 +1,6 @@
-"""Т-004, Л19–Л20: движок изменённых правил S3/S4. Команды: `--run krug1` (300 точек круга 1 на разработке ≤ 30.12.2021), `--run krug2` (точки круга 2, семейства A–H),
-`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–2; в Л19–Л20 не запускалась), `--check` (пересборка CEL_KRUG1.md и CEL_KRUG2.md,
-сверка с реестром, якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
+"""Т-004, Л19–Л21: движок изменённых правил S3/S4. Команды: `--run krug1` (300 точек круга 1 на разработке ≤ 30.12.2021), `--run krug2` (точки круга 2, семейства A–H),
+`--run krug3` (107 точек круга 3, семейства I–L, на барах из часовых), `--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–3; в Л19–Л21 на данных
+не запускалась), `--check` (пересборка CEL_KRUG1–3.md, сверка с реестром, якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
 import argparse
@@ -12,12 +12,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_doc as DOC  # noqa: E402
+import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
+import cel_doc3 as DOC3  # noqa: E402
 import cel_grid as G  # noqa: E402
 import cel_grid2 as G2  # noqa: E402
+import cel_grid3 as G3  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run2 as R2  # noqa: E402
+import cel_run3 as R3  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
@@ -58,8 +62,13 @@ def cmd_doc():
     DOC.DOC.write_text(DOC.build(R2.split_reestr(df)[0]), encoding="utf-8")
     print("CEL_KRUG1.md пересобран")
     if DOC2.DANNYE2.exists():
-        DOC2.DOC2.write_text(DOC2.build(df), encoding="utf-8")
+        DOC2.DOC2.write_text(DOC2.build(R3.split3(df)[0]), encoding="utf-8")
         print("CEL_KRUG2.md пересобран")
+    if DOC3.DANNYE3.exists():
+        DOC3.DANNYE3.write_text(json.dumps(D3.consistency3(d, h), ensure_ascii=False, indent=1), encoding="utf-8")
+        save_series3(D3.build_market3(h, idx, "razrabotka", D.last_day("razrabotka"), rate), df)       # ряды названных и 10 лучших (существующие не пересчитываются)
+        DOC3.DOC3.write_text(DOC3.build(df), encoding="utf-8")
+        print("CEL_KRUG3.md пересобран")
 
 
 def cmd_run2():
@@ -89,11 +98,51 @@ def cmd_run2():
     print(f"посчитано {len(df2)} точек круга 2; допущено {int(df2['admitted'].sum())}; названо: {DOC2.named2(df)}")
 
 
+def cmd_run3():
+    """Круг 3: 107 точек на разработке (≤ 30.12.2021), оба исполнения; дозапись в реестр (строки 1–441 не меняются), ряды названных и 10 лучших, CEL_KRUG3.md."""
+    df0 = R.read_reestr() if R.REESTR.exists() else None
+    d12, d3 = R3.split3(df0) if df0 is not None else (None, None)
+    if d12 is None or len(d12) != 441:
+        raise SystemExit("--run krug3: нужен реестр кругов 1–2 (441 точка)")
+    if len(d3):
+        raise SystemExit(f"{R.REESTR}: круг 3 уже записан ({len(d3)} точек); реестр только дополняется")
+    h, idx, rate = D3.read_hourly("razrabotka"), D.read_imoex("razrabotka"), D.read_rate("razrabotka")
+    mk = D3.build_market3(h, idx, "razrabotka", D.last_day("razrabotka"), rate)
+    df3 = R3.run_krug3(mk, rate, df0)
+    R3.append_reestr3(df3)
+    d_old, _ = D.read_bars("razrabotka")
+    DOC3.DANNYE3.write_text(json.dumps(D3.consistency3(d_old, h), ensure_ascii=False, indent=1), encoding="utf-8")
+    df = R.read_reestr()
+    save_series3(mk, df)
+    DOC3.DOC3.write_text(DOC3.build(df), encoding="utf-8")
+    print(f"посчитано {len(df3)} точек круга 3; допущено {int(df3['admitted'].sum())}; названо: {DOC3.named3(df, DOC3.opened_pairs())}")
+
+
+def save_series3(mk, df):
+    """Ряды названных точек и 10 лучших на стратегию (кругов 1–3): круг 3 — на рынке из часовых; точки кругов 1–2 без сохранённого ряда — на рынке кругов 1–2."""
+    names = {n for pair in DOC3.named3(df, DOC3.opened_pairs()).values() for n in pair} | {n for s in ("S3", "S4") for n in DOC3.ranked(df, s).head(10)["name"]}
+    pts, old_mk = G3.all_by_name3(), None
+    for n in sorted(names):
+        if (R.CEL / n / "daily.parquet").exists():
+            continue
+        if isinstance(pts[n], G3.P3):
+            wc, wn = R3.wides3(mk, pts[n])
+        else:
+            if old_mk is None:
+                d, h = D.read_bars("razrabotka")
+                old_mk = D.build_market(d, h, D.read_imoex("razrabotka"), "razrabotka", D.last_day("razrabotka"), D.read_rate("razrabotka"),
+                                        D.read_m10("razrabotka") if any(getattr(pts[x], "tf", "") == "M10" for x in names) else None)
+            wc, wn = R2.wides2(old_mk, pts[n])
+        R.save_series(R.CEL / n / "daily.parquet", wc, wn)
+
+
 def cmd_run(what):
     if what == "krug2":
         return cmd_run2()
+    if what == "krug3":
+        return cmd_run3()
     if what != "krug1":
-        raise SystemExit("--run: krug1 или krug2")
+        raise SystemExit("--run: krug1, krug2 или krug3")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -180,6 +229,25 @@ def check_reestr2(d1, d2):
     return bad
 
 
+def check_reestr3(d12, d3):
+    """Круг 3: имена и порядок — как в сетке (107), номера подряд после круга 2, K по соседям, мера, допуск, семейство, база и веса."""
+    pts = G3.krug3()
+    if list(d3["name"]) != [p.name for p in pts] or list(d3["num"]) != list(range(len(d12) + 1, len(d12) + len(d3) + 1)):
+        return ["реестр круга 3: имена или номера не равны сетке круга 3"]
+    bad = []
+    mera = {**dict(zip(d12["name"], d12["mera"])), **dict(zip(d3["name"], d3["mera"]))}
+    k = {n: sum([mera[n]] + [mera[m] for m in G3.neighbours_names(n)]) / (1 + len(G3.neighbours_names(n))) for n in d3["name"]}
+    if max(abs(d3["K"] - d3["name"].map(k))) > 1e-9:
+        bad.append("реестр круга 3: K не совпадает с пересчётом по соседям")
+    if max(abs(d3["mera"] - d3[["lag_sharpe", "lag_ret", "lag_dd", "lag_wr"]].max(axis=1))) > 1e-9:
+        bad.append("реестр круга 3: мера не равна наибольшему из четырёх отставаний")
+    if list(d3["admitted"]) != [M.admitted(r.sharpe, r.sharpe_h1, r.sharpe_h2, r.sharpe_next) for r in d3.itertuples()]:
+        bad.append("реестр круга 3: допуск не совпадает с пересчётом")
+    if [list(d3[c]) for c in ("fam", "base", "wts")] != [[getattr(p, c) for p in pts] for c in ("fam", "base", "wts")]:
+        bad.append("реестр круга 3: семейство, база или веса не совпадают с сеткой")
+    return bad
+
+
 def check_g_file():
     """Файл выбора G: каждая бумага — точка «только длинные» круга 1 своей стратегии."""
     ch, pts = SEL.load_g(), G.by_name()
@@ -192,6 +260,7 @@ def cmd_check():
     if R.REESTR.exists():
         df = R.read_reestr()
         d1, d2 = R2.split_reestr(df)
+        df12, d3 = R3.split3(df)
         bad += check_reestr(d1)
         bad += check_saved(df, D.read_rate("razrabotka"))
         if DOC.DOC.exists() and DOC.DOC.read_text(encoding="utf-8") != DOC.build(d1):
@@ -202,8 +271,14 @@ def cmd_check():
             bad += check_reestr2(d1, d2) + check_g_file()
             if not DOC2.DOC2.exists():
                 bad.append("CEL_KRUG2.md нет")
-            elif not bad and DOC2.DOC2.read_text(encoding="utf-8") != DOC2.build(df):
+            elif not bad and DOC2.DOC2.read_text(encoding="utf-8") != DOC2.build(df12):
                 bad.append("CEL_KRUG2.md не совпадает с пересборкой из реестра")
+        if len(d3):
+            bad += check_reestr3(df12, d3)
+            if not DOC3.DOC3.exists():
+                bad.append("CEL_KRUG3.md нет")
+            elif not bad and DOC3.DOC3.read_text(encoding="utf-8") != DOC3.build(df):
+                bad.append("CEL_KRUG3.md не совпадает с пересборкой из реестра")
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
     for b in bad:

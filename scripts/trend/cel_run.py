@@ -141,7 +141,10 @@ def save_series(path, wc, wn, win=WIN["full"]):
             parts.append(pd.DataFrame({"date": wc.dates[m].astype("datetime64[ns]"), "ticker": t, "pos": wc.P[m, j], "g_close": wc.G[m, j],
                                        "g_next": wn.G[m, j], "cost": wc.C[m, j], "entries": wc.E[m, j]}))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    pd.concat(parts, ignore_index=True).to_parquet(path, index=False)
+    out = pd.concat(parts, ignore_index=True)
+    if wc.scale != 1.0:                                                       # круг 3, веса 1/N: масштаб позиции нужен для просадки единичной позиции
+        out["scale"] = wc.scale
+    out.to_parquet(path, index=False)
 
 
 def load_series(path):
@@ -157,5 +160,6 @@ def load_series(path):
             continue
         ci = np.searchsorted(dates, g["date"].values.astype("datetime64[D]"))
         P[ci, j], Gc[ci, j], Gn[ci, j], C[ci, j], E[ci, j], Mk[ci, j] = g["pos"], g["g_close"], g["g_next"], g["cost"], g["entries"], True
-    wc = M.Wide(dates=dates, P=P, G=Gc, C=C, Ct=C, E=E, M=Mk)
-    return wc, M.Wide(dates=dates, P=P, G=Gn, C=C, Ct=C, E=E, M=Mk)
+    sc = float(q["scale"].iloc[0]) if "scale" in q else 1.0
+    wc = M.Wide(dates=dates, P=P, G=Gc, C=C, Ct=C, E=E, M=Mk, scale=sc)
+    return wc, M.Wide(dates=dates, P=P, G=Gn, C=C, Ct=C, E=E, M=Mk, scale=sc)
