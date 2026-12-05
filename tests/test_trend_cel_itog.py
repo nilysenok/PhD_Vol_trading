@@ -6,7 +6,9 @@
 import shutil
 import sys
 from dataclasses import replace
+from math import e, sqrt
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -19,6 +21,7 @@ import cel_dannye as D  # noqa: E402
 import cel_itog as ITOG  # noqa: E402
 import cel_itog_calc as CALC  # noqa: E402
 import cel_itog_doc as DOC  # noqa: E402
+import cel_itog_doc3 as DOC3  # noqa: E402
 import cel_itog_doc5 as DOC5  # noqa: E402
 import cel_itog_lib as L  # noqa: E402
 import cel_metr as M  # noqa: E402
@@ -293,3 +296,80 @@ def test_section5_family_mask_splits_af_and_verdict_rule():
     rr = pd.DataFrame({"name": ["a+sw1", "b+cs1", "c+cs2", "d"], "fam": ["AF", "AF", "AF", "W"]}, index=["a+sw1", "b+cs1", "c+cs2", "d"])
     assert list(DOC5.family_mask(rr, ["AF:+cs"])) == [False, True, True, False] and list(DOC5.family_mask(rr, ["W", "AF:+sw"])) == [True, False, False, True]
     assert DOC5.verdict(0.7, 0.01) == "помогает" and DOC5.verdict(0.3, 0.1) == "не помогает" and DOC5.verdict(0.5, 0.1) == "смешанно" and DOC5.verdict(0.9, -0.1) == "смешанно"
+
+
+# ───────────── Л27: оговорки независимой проверки ─────────────
+def test_short_period_has_dash_instead_of_sharpe_and_annual_return_and_mutation_is_caught(monkeypatch):
+    days = pd.bdate_range("2022-01-03", "2025-12-31").append(pd.date_range("2026-01-08", "2026-02-03"))          # в январе–феврале 2026 — 27 сессий
+    g = np.random.default_rng(9).normal(0.001, 0.01, len(days)) * M.NT
+    w = flat_wide(days, g)
+    kr0 = pd.Series(0.0, index=pd.date_range("2019-01-01", "2026-03-01"))
+
+    def check():
+        out = L.period_rows(w, w, kr0)
+        last, k = out[-1], days >= "2026-01-01"
+        assert last["n"] == 27 == int(k.sum())
+        assert all(np.isnan(last[x]) for x in ("sharpe_c", "sharpe_n", "ret_c", "ret_n"))                      # годовых чисел за 27 сессий нет
+        assert abs(last["sum_c"] - 100 * (g / M.NT)[k].sum()) < 1e-9                                           # сумма за период — есть
+        assert not np.isnan(out[0]["sharpe_c"]) and not np.isnan(out[0]["ret_c"])                              # длинный период считается
+        text = DOC3.sec3d({"periods": {"S3": out, "S4": out}})
+        line = next(x for x in text if x.startswith("| янв–фев 2026"))
+        assert "| — | — | — (сумма " in line and f"(сумма {DOC3.f(last['sum_c'])} %)" in line
+        assert "—" not in next(x for x in text if x.startswith("| 2022 |"))
+    check()
+    monkeypatch.setattr(L, "MIN_N", 5)                                                                          # мутант: прежний порог — годовой Шарп за 27 сессий
+    assert caught(check)
+
+
+def dsr_by_hand(sr_ann, trials, t, skew, kurt, n):
+    """DSR по формуле Бейли — Лопес де Прадо без `chest_k2`: SR0 = √V·z(N) (год), шкала дня — деление на √252."""
+    nd, g = NormalDist(), 0.5772156649015329
+    sr0 = sqrt(float(np.var(trials, ddof=1))) * ((1 - g) * nd.inv_cdf(1 - 1 / n) + g * nd.inv_cdf(1 - 1 / (n * e)))
+    sr, s0 = sr_ann / sqrt(252), sr0 / sqrt(252)
+    return nd.cdf((sr - s0) * sqrt(t - 1) / sqrt(1 - skew * sr + (kurt - 1) / 4 * sr ** 2)), sr0
+
+
+def test_dsr_with_906_trials_known_answer_two_variance_variants_and_mutation_is_caught():
+    ps = synth_ps()
+    rng = np.random.default_rng(4)
+    gate, dev = list(rng.normal(0.0, 0.35, 17)), list(rng.normal(0.7, 0.45, 445))
+    sr, (sk, ku) = L.sharpe_of(ps["ex"], ps["tot"]), K2.moments(ps["ex"])
+
+    def check(fn):
+        for trials in (gate, dev):
+            d = fn(ps, trials, 906)
+            want, sr0 = dsr_by_hand(sr, trials, len(ps["ex"]), sk, ku, 906)
+            assert d["N"] == 906 and abs(d["dsr"] - want) < 1e-12 and abs(d["sr0"] - sr0) < 1e-12
+        assert fn(ps, dev, 906)["var"] > fn(ps, gate, 906)["var"] and fn(ps, dev, 906)["dsr"] < fn(ps, gate, 906)["dsr"] < L.dsr(ps, gate)["dsr"]
+    check(lambda p, t, n: L.dsr(p, t, n_trials=n))
+    assert caught(check, lambda p, t, n: L.dsr(p, t))                                                           # мутант: N = число проб в списке, а не 906
+
+
+def test_document_has_p16_remarks_and_906_rows_match_checker():
+    text = ITOG.DOC_PATH.read_text(encoding="utf-8")
+    cell = lambda s, v: float(next(x for x in text.splitlines() if x.startswith(f"| {s} | 906 ({v}) |")).split("|")[-2])  # noqa: E731
+    assert [round(cell(s, v), 3) for s, v in (("S3", "ворота"), ("S3", "разработка"), ("S4", "ворота"), ("S4", "разработка"))] == [0.020, 0.003, 0.175, 0.010]
+    for frag in ("0,61 (S3) и 0,64 (S4)", "107,8 %", "24.03.2022, 25.03.2022, 28.03.2022", "Шарп S4 -0,213", "S3 0,151", "S4 0,189", "**Дивиденды** не учтены", "наименьшая мера среди 17 открытий",
+                 "N = 906 — 889 различных точек разработки", "13.7 % (S3) и 45.5 % (S4)", "просадка ПОРТФЕЛЯ S4 -33.9 % глубже цели -28.0 %", "0.24 у S3 и 0.02 у S4",
+                 "ATR(40) считается по такой смеси", "включая выходные", "бары не перечитывались", "Сама же пара названа лучшей среди 17 открытых"):
+        assert frag in text, frag
+    assert sum(x.startswith("| янв–фев 2026 | 27 |") and "| — | — | — (сумма " in x for x in text.splitlines()) == 2
+
+
+def test_cmd_itog_rebuild_appends_nothing_and_reads_no_bars(tmp_path, monkeypatch):
+    j, doc = tmp_path / "ustoj.csv", tmp_path / "CEL_ITOG.md"
+    shutil.copy(ITOG.JOURNAL, j)
+    before, want = j.read_bytes(), ITOG.DOC_PATH.read_text(encoding="utf-8")
+
+    def forbidden(*a, **k):
+        raise AssertionError("пересборка итога не должна открывать бары ворот и считать пару заново")
+    monkeypatch.setattr(ITOG, "JOURNAL", j)
+    monkeypatch.setattr(ITOG, "DOC_PATH", doc)
+    for obj, name in ((D, "gate"), (ITOG.D3, "load_market3"), (ITOG, "calc_gate")):
+        monkeypatch.setattr(obj, name, forbidden)
+    with monkeypatch.context() as m:
+        m.setattr(ITOG, "CACHE", tmp_path / "net.json")                                                         # мутант: кэша нет — пошёл бы на бары
+        with pytest.raises(AssertionError):
+            ITOG.cmd_itog()
+    ITOG.cmd_itog()
+    assert j.read_bytes() == before and doc.read_text(encoding="utf-8") == want                                # журнал не дописан, документ тот же

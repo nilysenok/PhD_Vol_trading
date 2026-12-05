@@ -24,7 +24,7 @@ PERIODS = [("2022", "2022-01-01", "2022-12-31"), ("2023", "2023-01-01", "2023-12
            ("янв–фев 2026", "2026-01-01", "2026-02-03")]
 OUTLIER_WINDOW = ("2022-02-21", "2022-04-15")
 OUTLIER_DAY = "2022-02-24"
-MIN_N = 5                                       # меньше сессий в периоде — Шарп не считается (январь–февраль 2026: несколько недель, цифра шумовая)
+MIN_N = 30                                      # меньше сессий в периоде — Шарп и годовая доходность не считаются («—», как `cel_metr.sharpe`); январь–февраль 2026 — 27 сессий
 
 
 def port_series(w, rows, kr):
@@ -39,6 +39,21 @@ def port_series(w, rows, kr):
     rf = kra / 365.0
     tot = net + np.maximum(0.0, 1.0 - expo) * rf * cd - np.maximum(0.0, expo - 1.0) * (kra + 0.02) / 365.0
     return {"dates": dates, "net": net, "expo": expo, "rate": kra, "ex": tot - rf * cd, "tot": tot}
+
+
+def fact_rate(kind, last=None):
+    """Фактическая ключевая ставка (`macro` — `key_rate_cbr`, как в абсолютном фильтре; `vladelec` — ряд владельца) по календарным дням до `last` (по умолчанию — конец окна ворот): значение действует до следующего изменения.
+    Читает файл ставок, не бары."""
+    last = D.LAST["vorota"] if last is None else last
+    k = D.L.kr_series(kind)
+    k = k[k.index <= last]
+    return k.reindex(pd.date_range(k.index[0], last, freq="D"), method="ffill")
+
+
+def sharpe_at_rate(w, kr):
+    """Шарп портфеля на окне ворот при ряде ставки `kr` (тот же счёт, что у основного Шарпа, подменена только ставка)."""
+    ps = port_series(w, M.rows_of(w, *WIN), kr)
+    return sharpe_of(ps["ex"], ps["tot"])
 
 
 def sharpe_of(ex, tot, min_n=2):
@@ -67,7 +82,7 @@ def period_rows(wc, wn, kr, periods=PERIODS, win=WIN):
         row = {"period": name, "n": n, "rate": float(pc["rate"][m].mean() * 100) if n else float("nan"), "expo": float(pc["expo"][m].mean() * 100) if n else float("nan")}
         for tag, ps in (("c", pc), ("n", pn)):
             row[f"sharpe_{tag}"] = sharpe_of(ps["ex"][m], ps["tot"][m], MIN_N)
-            row[f"ret_{tag}"] = ret_of(ps["net"][m]) if n else float("nan")
+            row[f"ret_{tag}"] = ret_of(ps["net"][m]) if n >= MIN_N else float("nan")      # годовое выражение короткого периода — шум: печатается только сумма
             row[f"sum_{tag}"] = float(ps["net"][m].sum() * 100)
         out.append(row)
     return out
