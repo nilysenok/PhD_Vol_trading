@@ -1,0 +1,51 @@
+{
+  "id": "B10",
+  "opisanie": "B10 (1d_gluboko): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; изменения к общему: окно 20; порог 3,5; тренд 200 нет; выход к средней + время 5",
+  "semejstvo": "1d_gluboko",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_2",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.5,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.5,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

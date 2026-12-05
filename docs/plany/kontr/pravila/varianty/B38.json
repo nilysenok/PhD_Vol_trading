@@ -1,0 +1,69 @@
+{
+  "id": "B38",
+  "opisanie": "B38 (1d_odna): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; изменения к общему: окно 20, порог 2,0, тренд 200, только одна сильнейшая бумага в день (`n_sil = 1`), к средней",
+  "semejstvo": "1d_odna",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_2",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "n_sil": 1,
+      "sila": "z"
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "n_sil": 1,
+      "sila": "vyhod"
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

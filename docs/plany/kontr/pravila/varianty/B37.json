@@ -1,0 +1,61 @@
+{
+  "id": "B37",
+  "opisanie": "B37 (1d_gluboko_obe): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; изменения к общему: обе стороны; окно 20, порог 3,0, тренд `po_trendu` 200 (длинные выше, короткие ниже), к средней",
+  "semejstvo": "1d_gluboko_obe",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_2",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "B32",
+  "opisanie": "B32 (1h_gluboko): ТФ сигнала 1h, ТФ входа 1h, стороны — длинные; изменения к общему: окно 20, порог 3,0, тренд 200, к средней",
+  "semejstvo": "1h_gluboko",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "1h",
+    "tf_vhoda": "1h",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1h",
+    "tf_vhoda": "1h",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 3.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

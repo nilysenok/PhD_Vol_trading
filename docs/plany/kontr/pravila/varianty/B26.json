@@ -1,0 +1,73 @@
+{
+  "id": "B26",
+  "opisanie": "B26 (1d_obem): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; изменения к общему: B25 с порогом 2,5",
+  "semejstvo": "1d_obem",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_2",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.5,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "obem": {
+      "min_obem": {
+        "okno": 20,
+        "doli": 2.0
+      }
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.5,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "obem": {
+      "min_obem": {
+        "okno": 20,
+        "doli": 2.0
+      }
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

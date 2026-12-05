@@ -1,0 +1,101 @@
+{
+  "id": "B42",
+  "opisanie": "B42 (1d_otbor): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; изменения к общему: B40 + `pribylnost {3; 0.0}`",
+  "semejstvo": "1d_otbor",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_2",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "pribylnost": {
+        "okno_let": 3,
+        "min_summa": 0.0
+      }
+    },
+    "parametry": {
+      "rezhim": "svoi",
+      "setka": {
+        "vhod.okno": [
+          20,
+          50
+        ],
+        "vhod.porog": [
+          2.0,
+          2.5,
+          3.0,
+          3.5
+        ]
+      },
+      "kriterij": "sharpe",
+      "okno_let": 5
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "pribylnost": {
+        "okno_let": 3,
+        "min_summa": 0.0
+      }
+    },
+    "parametry": {
+      "rezhim": "svoi",
+      "setka": {
+        "vhod.okno": [
+          20,
+          50
+        ],
+        "vhod.porog": [
+          2.0,
+          2.5,
+          3.0,
+          3.5
+        ]
+      },
+      "kriterij": "sharpe",
+      "okno_let": 5
+    }
+  }
+}
