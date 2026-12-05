@@ -67,12 +67,12 @@ EVIDENCE: 14:43 `окно dev: записано 216 строк в docs/plany/xgb
 ### G13. Запуск круга 1 в фоне (T3a → T1 → T3b → T0), PROGRESS.txt обновляется, процессы живы
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS.txt; kill -0 $(cat data/regen/gl3v/XGBTIK/logs/krug1.pid)`
 EXPECT: готово растёт, процесс жив
-EVIDENCE: идёт, pid — см. ZHURNAL_tik.md; pending до конца прогона
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — прогон завершён (последняя строка `krug1.log` — `КОНЕЦ`); ранее: «идёт, pid — см. ZHURNAL_tik.md»
 
 ### G14. Круг 1 посчитан целиком (459 + 459 + 459 + 27 ячеек)
 CHECK: `tail -1 data/regen/gl3v/XGBTIK/logs/krug1.log` (строка `КОНЕЦ`) и `ls data/regen/gl3v/XGBTIK/cells/*/*.json | wc -l`
 EXPECT: `КОНЕЦ`, 1404 json, ошибок в логе нет
-EVIDENCE: pending — идёт, pid в ZHURNAL_tik.md
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — `tail -1 krug1.log`: `КОНЕЦ`; json в cells/T3a, T1, T3b, T0: 1404 (459 + 459 + 459 + 27); ранее: «идёт»
 
 ### G15. Тесты выбора и поправок ловят мутанты V1, V2, V3, V7, V9, V11
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_vybor.py -q; git status --short models_v2/gl3v/xgbtik`
@@ -109,7 +109,7 @@ EVIDENCE: 116 passed in 55 s (04.12). ЗАКРЫТ
 ### G21. Ячейки новых ступеней: T7, T6a, T7_6 — 459 из 459, формат, dev; T5a, T6_5a идут
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st2_otchet --suhoj --stupeni T7,T6a,T7_6`; `tail data/regen/gl3v/XGBTIK/logs/st2.log`
 EXPECT: «ошибок нет»; в логе нет «ОШИБКА»
-EVIDENCE: «сухая проверка: ошибок нет» для T7, T6a, T7_6 (04.12 16:06); T5a, T6_5a — pending, идёт (PROGRESS_st2.txt)
+EVIDENCE: «сухая проверка: ошибок нет» для T7, T6a, T7_6 (04.12 16:06); T5a, T6_5a — закрыто перепроверкой дирижёра 05.12 06:21: по 459 из 459 ячеек, `grep -c ОШИБКА logs/st2.log` = 0 (ранее: «идёт», PROGRESS_st2.txt)
 
 ## Лист Т-ступени-3 (04.12.2026 16:1x): закрыто 4 из 6; G22–G23 — идут
 
@@ -137,7 +137,7 @@ EVIDENCE: 56 файлов к 16:20; `window 2, n_train_final 501` против 6
 ### G22. T4a_2 → T4a_3 → T4a_4 → T6_4a_2/3/4 (2×1)
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st3.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st3.log`
 EXPECT: по 459 из 459; ошибок 0
-EVIDENCE: pending (идёт; pid `logs/st3.pid`)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T4a_2, T4a_3, T4a_4, T6_4a_2, T6_4a_3, T6_4a_4: по 459 из 459 ячеек; `grep -c ОШИБКА logs/st3.log` = 0 (ранее: «идёт; pid `logs/st3.pid`»)
 
 ### G23. Очередь: T6b,T6v → T4b_* → T6_4b_* → T4_* → T6_4_* после st2.pid и krug1.pid
 CHECK: `cat data/regen/gl3v/XGBTIK/logs/st3_queue.log`; `PROGRESS_st3_ochered.txt`
@@ -162,7 +162,7 @@ EVIDENCE: средние ln (≤ 2021): rv_d −8,217; rv_w −8,080; rv_m −7,
 ### G27. Прогон T9n_a → T9d_a → T9m_a → T6_9n_a → T6_9d_a → T6_9m_a (3×1)
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st4.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st4.log`
 EXPECT: по 459 из 459; ошибок 0
-EVIDENCE: pending (идёт; pid `logs/st4.pid`, на 17:13 — T9n_a 78+ ячеек, ошибок 0)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T9n_a, T9d_a, T9m_a, T6_9n_a, T6_9d_a, T6_9m_a: по 459 из 459 ячеек; `grep -c ОШИБКА logs/st4.log` = 0 (ранее: «идёт; pid `logs/st4.pid`, на 17:13 — T9n_a 78+ ячеек, ошибок 0»)
 
 ### G28. Т10_a: зерно 42 побитно воспроизводит ŷ T6_5a; усреднение, s², точка источника, 12 мутантов
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st5_seeds.py tests/test_gl3v_xgbtik_st5_real.py -q`
@@ -177,7 +177,7 @@ EVIDENCE: `T10_a: готово 459 из 459`, ошибок 0 (17:58). ЗАКРЫ
 ### G30. Очередь T5b → T6_5b → T10_b (5×1) после krug1.pid и st5.pid
 CHECK: `cat data/regen/gl3v/XGBTIK/logs/st5_queue.log`; `PROGRESS_st5_ochered.txt`
 EXPECT: «КОНЕЦ очереди»; по 459 из 459
-EVIDENCE: pending (ждёт; pid `logs/st5_queue.pid`)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T5b, T6_5b, T10_b: по 459 из 459 ячеек; `grep -c ОШИБКА logs/st5_queue.log` = 0 (ранее: «ждёт; pid `logs/st5_queue.pid`»)
 
 ### G31. Все `tests/test_gl3v_xgbtik_*.py` зелёные, файлы ключа кэша не тронуты
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`; `git status --short models_v2 tests`
@@ -209,7 +209,7 @@ EVIDENCE: (459, 459) ×6, ошибок сверки 0 (18:19). ЗАКРЫТ
 ### G36. Прогон T11_8 и T11_12 (3×1)
 CHECK: `tail -3 data/regen/gl3v/XGBTIK/logs/st6.log`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st6.log`; `ls data/regen/gl3v/XGBTIK/cells/T11_8 | grep -c json`
 EXPECT: «КОНЕЦ»; по 459 json; ошибок 0
-EVIDENCE: pending (идёт; pid `logs/st6.pid`)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T11_8, T11_12: по 459 из 459 ячеек; `grep -c ОШИБКА logs/st6.log` = 0 (ранее: «идёт; pid `logs/st6.pid`»)
 
 ### G37. Единые команды dev с пятью формами; фильтр не обрезает общий csv
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st6_ocenka --stupen T6_5a,T12_a`
@@ -241,7 +241,7 @@ EVIDENCE: см. ZHURNAL_tik.md, запись «Лист Т-ступени-7» (�
 ### G42. T13_5a и T12_13_a
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st7.txt`; `tail -3 data/regen/gl3v/XGBTIK/logs/st7.log`
 EXPECT: «КОНЕЦ»; по 459 json
-EVIDENCE: pending (идёт; pid `logs/st7.pid`)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T13_5a, T12_13_a: по 459 из 459 ячеек; `grep -c ОШИБКА logs/st7.log` = 0 (ранее: «идёт; pid `logs/st7.pid`»)
 
 ## Лист Т-отчёт-2 (правило X-012, форма отчёта X-011), 04.12.2026
 
@@ -275,7 +275,7 @@ EVIDENCE: `303 passed in 201 s` (20:22; в каталоге были и прав
 ### G48. Прогон круга 2: 16 ступеней, 459 из 459, ошибок 0, остатки Т2в 459 из 459
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st8.txt`; `grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st8.log`; `tail -2 data/regen/gl3v/XGBTIK/logs/st8.log | cut -c1-80`; `python3 -c "from models_v2.gl3v.xgbtik import st6_ostatki as O, st8_stages as S; S.register(); print([O.ready(s) for s in S.ORDER])"`
 EXPECT: «КОНЕЦ»; ошибок 0; (459, 459) ×16
-EVIDENCE: pending (идёт; pid `logs/st8.pid`; на 21:25 — T14u75, T6_14u75, T14u50, T6_14u50 по (459, 459), ошибок 0)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — 16 ступеней круга 2 (T14j, o2, o3, o4, u50, u75, p4, p122 и их T6_14*): по 459 из 459 ячеек; `grep -c ОШИБКА logs/st8.log` = 0; ранее: (идёт; pid `logs/st8.pid`; на 21:25 — T14u75, T6_14u75, T14u50, T6_14u50 по (459, 459), ошибок 0)
 
 ### G49. Единая команда dev с пятью формами видит ступени круга 2
 CHECK: `python3 -m models_v2.gl3v.xgbtik.st8_ocenka --stupen T6_14u75,T6_14u50,T6_13_a`
@@ -329,7 +329,7 @@ EVIDENCE: T13_0 — совпало; T15_0 exp 0,3097 / 0,4117 / 0,5613, Т2а 0,
 ### G64. Цепочки T15_5 → T12_15 и T15j_5 → T12_15j досчитаны (идут)
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st10.txt data/regen/gl3v/XGBTIK/PROGRESS_st10j.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st10.log data/regen/gl3v/XGBTIK/logs/st10j.log`
 EXPECT: по 459 из 459 у T15_5, T12_15, T15j_5, T12_15j; ошибок 0
-EVIDENCE: pending (запуск 22:27, pid в `logs/st10.pid`, `logs/st10j.pid`; к 22:38 — T15_5 64 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T15_5, T12_15, T15j_5, T12_15j: по 459 из 459 ячеек; `grep -c ОШИБКА` в `st10.log`, `st10j.log` = 0; ранее: (запуск 22:27, pid в `logs/st10.pid`, `logs/st10j.pid`; к 22:38 — T15_5 64 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
 
 ## Лист Т-тесты-13 (замечания независимой проверки T12_13_a · T2c35, `VERIFY_TIK_T13.md` п. 7)
 
@@ -368,7 +368,7 @@ EVIDENCE: T15_0 совпала; exp h1 / h5 / h22: T16q_0 0,3153 / 0,4255 / 0,59
 ### G71. Цепочки T16x_5 → T12_16x (x = q, s, r) досчитаны (идут)
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st11q.txt data/regen/gl3v/XGBTIK/PROGRESS_st11s.txt data/regen/gl3v/XGBTIK/PROGRESS_st11r.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st11q.log data/regen/gl3v/XGBTIK/logs/st11s.log data/regen/gl3v/XGBTIK/logs/st11r.log`
 EXPECT: по 459 из 459 у T16x_5 и T12_16x; ошибок 0
-EVIDENCE: pending (запуск 01:01, pid в `logs/st11q.pid`, `st11s.pid`, `st11r.pid`; к 01:19 — T16x_5 по ≈ 80 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T16q_5, T12_16q, T16s_5, T12_16s, T16r_5, T12_16r: по 459 из 459 ячеек; `grep -c ОШИБКА` в `st11q.log`, `st11s.log`, `st11r.log` = 0; ранее: (запуск 01:01, pid в `logs/st11q.pid`, `st11s.pid`, `st11r.pid`; к 01:19 — T16x_5 по ≈ 80 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
 
 ### G72. Проект таблицы гиперпараметров и описания модели (версия из `svodka/VYBOR.csv`, картина А); генератор и тесты
 CHECK: `OMP_NUM_THREADS=1 python3 -m models_v2.gl3v.xgbtik.tabl_run --check; OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_tabl_*.py -q; OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q; git status --short models_v2 tests | grep -v '^??'`
@@ -400,7 +400,7 @@ EVIDENCE: T16s_0 совпала; exp h1 / h5 / h22: T17l_0 0,3110 / 0,4134 / 0,5
 ### G77. Цепочки T17x_5 → T12_17x (x = l, p, o) досчитаны (идут)
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st12l.txt data/regen/gl3v/XGBTIK/PROGRESS_st12p.txt data/regen/gl3v/XGBTIK/PROGRESS_st12o.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st12l.log data/regen/gl3v/XGBTIK/logs/st12p.log data/regen/gl3v/XGBTIK/logs/st12o.log`
 EXPECT: по 459 из 459 у T17x_5 и T12_17x; ошибок 0
-EVIDENCE: pending (запуск 03:35, pid в `logs/st12l.pid`, `st12p.pid`, `st12o.pid`; к 03:45 — T17x_5 по 63 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 — T17l_5, T12_17l, T17p_5, T12_17p, T17o_5, T12_17o: по 459 из 459 ячеек; `grep -c ОШИБКА` в `st12l.log`, `st12p.log`, `st12o.log` = 0; ранее: (запуск 03:35, pid в `logs/st12l.pid`, `st12p.pid`, `st12o.pid`; к 03:45 — T17x_5 по 63 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
 
 ## Лист Т-отчёт-2 (05.12, отчётные материалы под T12_17o · T2p; ячейки и ключи кэша не менялись)
 
