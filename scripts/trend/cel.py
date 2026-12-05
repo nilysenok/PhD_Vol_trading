@@ -4,6 +4,7 @@
 `--wrt` (Л24: исправленная доля прибыльных дней — столбцы wr_t, lag_wr_t, mera_t, K_t во всех строках реестра), `--wrt-vorota` (то же для открытых пар, `cel/vorota_dop.csv`),
 `--run krug6` (111 точек круга 6, семейства AA–AC: параметры канала и полосы под отбором; `cel_cmd6.py`),
 `--run krug7` (70 точек круга 7, семейства AD–AG: ансамбли окон отбора и параметров, состояние рынка на новых основах; `cel_cmd7.py`),
+`--itog` (Л26: итог по лучшему открытию — `CEL_ITOG.md`, `cel/itog/gate_calc.json`, `cel/ustoj_prosmotry.csv`; `--check` его сверяет),
 `--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–7; в Л19–Л25 на данных не запускалась), `--check` (пересборка CEL_KRUG1–6.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
@@ -30,6 +31,7 @@ import cel_grid as G  # noqa: E402
 import cel_grid2 as G2  # noqa: E402
 import cel_grid3 as G3  # noqa: E402
 import cel_grid4 as G4  # noqa: E402
+import cel_itog as ITOG  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run2 as R2  # noqa: E402
@@ -412,6 +414,7 @@ def cmd_check():
             bad += C7.check_reestr7(df_full, d7) + C7.check_vol7(d7)
             if not bad:
                 bad += C7.check_doc7(df_full0)
+    bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
     for b in bad:
@@ -428,10 +431,13 @@ def main(argv=None):
     ap.add_argument("--wrt", action="store_true", help="Л24: столбцы wr_t, lag_wr_t, mera_t, K_t во всех строках реестра")
     ap.add_argument("--wrt-vorota", dest="wrt_vorota", action="store_true", help="Л24: wr_t и планка по исправленной мере для открытых пар (vorota_dop.csv)")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--itog", action="store_true", help="Л26: итог по лучшему открытию (счёт на барах ворот — только для его пары; CEL_ITOG.md, cel/ustoj_prosmotry.csv)")
     ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json, CEL_KRUG1.md и CEL_KRUG2.md из реестра")
     a = ap.parse_args(argv)
     if a.check:
         cmd_check()
+    elif a.itog:
+        ITOG.cmd_itog()
     elif a.wrt:
         C6.cmd_wrt()
     elif a.wrt_vorota:
