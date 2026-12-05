@@ -58,7 +58,7 @@ def fresh(eight, monkeypatch):  # noqa: F811
 def test_newest_wrapper_registry_knows_every_stage_of_battle_popytki(fresh):
     """Страж: ни одна ступень боевого POPYTKI.csv не неизвестна реестру новейшей обёртки (иначе открытие упадёт ПОСЛЕ записи попыток)."""
     name, register_all = newest_wrapper()
-    assert name == "st14_otchet"  # появилась новее — страж применяется к ней автоматически; имя здесь — подсказка при чтении отчёта
+    assert name == "st22_otchet"  # появилась новее — страж применяется к ней автоматически; имя здесь — подсказка при чтении отчёта
     register_all()
     stages = list(dict.fromkeys(r["stupen"] for r in rows(BATTLE)))
     assert {"T12_17o_d", "T12_17o_d5", "T12_18g12", "T12_18gp12"} <= set(stages)  # вход боевой: сверка st13 и круг 6 на месте

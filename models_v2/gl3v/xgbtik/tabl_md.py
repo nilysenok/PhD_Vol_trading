@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .consts import FIXED, RANGES
+from .tabl_cfg import VECHER
 from .tabl_fmt import md_table, num, span
 from .tabl_gp import PARAMS, corner
 
@@ -70,6 +71,7 @@ def sostav(c: dict) -> str:
         ["цель, потеря", f"{fx['target']}, прямой прогноз на каждый горизонт; потеря MSE (`{FIXED['objective']}`)"],
         ["начальное приближение бустинга", base_text(fx)],
         ["входы деревьев", text + (": " + ", ".join(f"`{x}`" for x in names) if names else "")],
+        ["срез времени признаков", VECHER],
         ["переобучение", f"ежегодное, расширяющееся окно (строки с датой цели раньше первого дня прогнозного года); якоря {y0}–{y1}"],
         ["зёрна", f"{len(fx['seeds'])} (random_state {seeds})"],
         ["обратное преобразование", f"форма `{c['forma']}`: {f['formula']}; {f['s2_text']}"],

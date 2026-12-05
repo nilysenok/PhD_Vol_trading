@@ -77,10 +77,9 @@ def test_layer_is_fit_on_own_form_series():
     assert np.array_equal(r["b"]["S1"][r["b"]["k1"] == 0], F["b"][r["b"]["k1"] == 0])
 
 
-def test_pick_and_stage_frame_columns():
+def test_pick_and_stage_frame_columns(forms11):  # forms11: register() и формы возвращаются как были (раньше S.register() здесь протекал в st2_setka / st3_t2p)
     P, K, F = world()
     res = C.apply_layers(K, F, P)
-    S.register()
     for stage, (pa, pb) in {"T19p": ("k1", None), "T19s": ("w2", None), "T19sp": ("w2", "k3")}.items():
         f, a, b = C.pick(res["a"], stage)
         assert np.array_equal(f, res["a"][{"T19p": "S1", "T19s": "S2", "T19sp": "S3"}[stage]]) and np.array_equal(a, res["a"][pa])

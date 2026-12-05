@@ -61,13 +61,11 @@ def test_key_needs_source_and_gains_and_changes_with_every_parameter(registered,
     for name, val in (("LAM", 0.5), ("WINDOW_MONTHS", 78)):  # параметры опоры входят в ключ (и в `base_spec`)
         monkeypatch.setattr(S, name, val)
         assert S.key(ctx, "T20l_5", "BBB", 5, 2018, cells) != k0, name
-        monkeypatch.undo()
-        monkeypatch.setattr(S14, "K_SEL", 3)
+        monkeypatch.undo()  # K_SEL = 3 ставит фикстура `registered` и сама возвращает; повторный monkeypatch.setattr(K_SEL) после undo() оставлял 3 в процессе (после teardown фикстуры) — утечка
         assert S.key(ctx, "T20l_5", "BBB", 5, 2018, cells) == k0
     monkeypatch.setattr(S, "FLOOR_PCT", 5.0)
     assert S.key(ctx, "T20ok_5", "BBB", 5, 2018, cells) != k["T20ok_5"] and S.key(ctx, "T20l_5", "BBB", 5, 2018, cells) == k0  # пол — только у Т20ок
     monkeypatch.undo()
-    monkeypatch.setattr(S14, "K_SEL", 3)
     for other in ({**ctx, "matrix": "m2"}, {**ctx, "code": "c2"}, {**ctx, "grid": "g2"}):
         assert S.key(other, "T20l_5", "BBB", 5, 2018, cells) != k0
     assert S.key(ctx, "T20l_5", "AAA", 5, 2018, cells) != k0 and S.key(ctx, "T20l_5", "BBB", 5, 2019, cells) is None

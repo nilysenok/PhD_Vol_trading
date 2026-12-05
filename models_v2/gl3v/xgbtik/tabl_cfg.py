@@ -19,6 +19,7 @@ PREC = 12  # значащих цифр числа в таблице (без по
 ROUND_C = 9  # знаков округления доли c в зонде форм
 ERR_TAIL = 2000  # символов хвоста stderr зонда в сообщении об ошибке
 KARTINA = "A"
+VECHER = "RV и объём дня t с 22.06.2020 включают вечернюю сессию"  # X-021 п. 1: строка «срез времени признаков» в блоке «Состав модели» (текст владельца, дата — не результат)
 COEF_YEARS = (2019, 2025)  # якоря, для которых в md выводится таблица коэффициентов опоры (csv — по всем якорям)
 NAMES = {"csv": "TABL_GIPERPARAMETRY_TIK", "md": "TABL_GIPERPARAMETRY_TIK", "koef": "KOEF_OPORY_TIK", "sravn": "TABL_SRAVNENIE_TIK",
          "otbor": "OTBOR_PRIZNAKOV_TIK"}
