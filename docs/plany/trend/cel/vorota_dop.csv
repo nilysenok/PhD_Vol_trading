@@ -1,2 +1,5 @@
 num,time,s3,s4,S3_dd_port,S4_dd_port
 5,2026-12-05 16:53:57,S3-H1-N100-MN2-L-f0+top4wNu,S4-H4-p40-m3-L-f0+prof252+time20,-17.38,
+8,2026-12-05 17:14:45,S3-H1-N50-MN-L-f0+lm63top3wNu,S4-H4-p40-m3-L-f0+lm63top2wNu,-24.04,-37.09
+9,2026-12-05 17:14:48,S3-H1-N50-MN-L-f0+dm3wNu,S4-H4-p40-m3-L-f0+dm3wNu,-16.46,-20.35
+10,2026-12-05 17:14:50,S3-H1-N50-MN-L-f0+lm63top3wNu,S4-H4-p40-m3-L-f0+lm63top3wNu,-24.04,-29.87
