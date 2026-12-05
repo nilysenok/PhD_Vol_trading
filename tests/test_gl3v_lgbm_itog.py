@@ -108,7 +108,8 @@ def test_cli_unknown_flag_refuses_without_write(monkeypatch, tmp_path, capsys):
 
 
 def test_check_writes_nothing_and_detects_difference(monkeypatch, tmp_path, capsys):
-    fake = {"ITOG_SUMMARY.csv": "id,max_date\nx,2025-12-30\n", "ITOG_SVERKA.csv": "status\nok\n", "ITOG_FILES.csv": "sha_check\n", "ITOG_SLOZHNOST.csv": "inputs_vs_SLOZHNOST_V2\n"}
+    fake = {"ITOG_SUMMARY.csv": "id,max_date\nx,2025-12-30\n", "ITOG_SVERKA.csv": "status\nok\n", "ITOG_FILES.csv": "sha_check\n", "ITOG_SLOZHNOST.csv": "inputs_vs_SLOZHNOST_V2\n",
+            "ITOG_USTOJ_SVERKA.csv": "status\nok\n"}
     monkeypatch.setattr(tables, "OUT", tmp_path)
     monkeypatch.setattr(tables, "build", lambda root: dict(fake))
     for n, t in fake.items():
@@ -122,7 +123,8 @@ def test_check_writes_nothing_and_detects_difference(monkeypatch, tmp_path, caps
 
 
 def test_write_refuses_on_red_reconciliation(monkeypatch, tmp_path):
-    fake = {"ITOG_SUMMARY.csv": "id,max_date\nx,2025-12-30\n", "ITOG_SVERKA.csv": "status\nFAIL\n", "ITOG_FILES.csv": "sha_check\n", "ITOG_SLOZHNOST.csv": "inputs_vs_SLOZHNOST_V2\n"}
+    fake = {"ITOG_SUMMARY.csv": "id,max_date\nx,2025-12-30\n", "ITOG_SVERKA.csv": "status\nFAIL\n", "ITOG_FILES.csv": "sha_check\n", "ITOG_SLOZHNOST.csv": "inputs_vs_SLOZHNOST_V2\n",
+            "ITOG_USTOJ_SVERKA.csv": "status\nok\n"}
     monkeypatch.setattr(tables, "OUT", tmp_path)
     monkeypatch.setattr(tables, "build", lambda root: dict(fake))
     assert cli.main(["--write"]) == 1

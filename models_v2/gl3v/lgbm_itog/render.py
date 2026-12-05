@@ -110,8 +110,9 @@ def slozh(t: dict) -> str:
     return table(["версия", "h", "П", "вх.", "Д", "Л", "О dev / full", "переоц.", "сверка вх."], [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]] for r in rd[1:]])
 
 
-def md(rs: list, sv: list, t: dict, fin: dict | None = None) -> str:
-    """ITOG.md; `fin` (итоговые версии, `final.compute`) — разделы 11–14 после сверки; без него — разделы 1–10, как раньше."""
+def md(rs: list, sv: list, t: dict, fin: dict | None = None, ust: dict | None = None) -> str:
+    """ITOG.md; `fin` (итоговые версии, `final.compute`) — разделы 11–14 после сверки; без него — разделы 1–10, как раньше.
+    `ust` (`ustoj.compute`, В21-ITOG) — примечание к таблице владельца и раздел 15; без него текст прежний."""
     bad = [r for r in sv if r[-1] != "ok"]
     n2019 = list(csv.reader(io.StringIO(t["ITOG_2019.csv"])))
     t19 = table(["id", "h", "определение", "вид (а) М17", "вид (б) пул", "строк", "бумаг", "цель"], n2019[1:])
@@ -129,4 +130,5 @@ def md(rs: list, sv: list, t: dict, fin: dict | None = None) -> str:
                         "цель теста 2019 — «итог» таблицы 3.5 (`Целевые_значения_глава3.md`); сложность — раздел 5. Номер открытия — порядковый номер открытия full за сессию. "
                         "Версии между собой по full не сравниваются: каждая — своё одно открытие.", final_table(rs, t),
                         f"## 10. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"]
-                       + ([final.sections(rs, t, fin) + "\n"] if fin is not None else []))
+                       + ([final.sections(rs, t, fin, ust["note11"] if ust else "") + "\n"] if fin is not None else [])
+                       + ([ust["md"] + "\n"] if ust and fin is not None else []))

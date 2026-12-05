@@ -9,7 +9,7 @@ import pandas as pd
 
 from ..common.m17_table import WINDOWS
 from ..t2019 import calc as t19calc
-from . import calc, itogovye as final, load, refs, render, session
+from . import calc, itogovye as final, load, refs, render, session, ustoj
 
 OUT = load.REPO / "docs/plany/lgbm/itog"
 VERSII = OUT / "VERSII.csv"
@@ -175,14 +175,16 @@ def build(root: Path) -> dict:
     t = {"ITOG_SUMMARY.csv": summary_rows(rs), "ITOG_YEARS.csv": years_rows(rs), "ITOG_2019.csv": rows_2019(rs, final.t19_rows(rs, fin)),
          "ITOG_SVERKA.csv": csv_text(["id", "h", "quantity", "computed", "reference", "source", "tol", "abs_delta", "status"], sv),
          "ITOG_FILES.csv": files_rows(rs), "ITOG_SLOZHNOST.csv": slozh_rows(rs), "ITOG_VLADELEC.csv": final.owner_csv(fin), "ITOG_FINAL.csv": final.final_csv(fin)}
-    t["ITOG.md"] = render.md(rs, sv, t, fin)
+    ust = ustoj.compute(rs)  # В21-ITOG: справочные BAG / BAGK1 (ряды ворот № 9 и № 10); прежние таблицы и разделы не затрагиваются
+    t["ITOG_USTOJ.csv"], t["ITOG_USTOJ_SVERKA.csv"] = ust["csv"], ust["sverka_csv"]
+    t["ITOG.md"] = render.md(rs, sv, t, fin, ust)
     return t
 
 
 def problems(t: dict) -> list:
     """Красные строки сверки, sha, сверки входов — пусто, если всё ок."""
     bad = []
-    for name in ("ITOG_SVERKA.csv", "ITOG_FILES.csv", "ITOG_SLOZHNOST.csv"):
+    for name in ("ITOG_SVERKA.csv", "ITOG_FILES.csv", "ITOG_SLOZHNOST.csv", "ITOG_USTOJ_SVERKA.csv"):
         for r in csv.DictReader(io.StringIO(t[name])):
             if "FAIL" in (r.get("status") or r.get("sha_check") or r.get("inputs_vs_SLOZHNOST_V2") or ""):
                 bad.append(f"{name}: {dict(r)}")

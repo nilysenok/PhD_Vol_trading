@@ -1,0 +1,11 @@
+file,bound,rows
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/moex_volatility/data/features/features_all.parquet,≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1a/BOTH.s42.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1a/BOTH.s43.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1a/BOTH.s44.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.es.s42.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.es.s43.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.es.s44.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.s42.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.s43.parquet,date ≤ 2021-12-31,-1
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1b/BOTHTR.s44.parquet,date ≤ 2021-12-31,-1

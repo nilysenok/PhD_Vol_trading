@@ -6,13 +6,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import render, run, spec
+from . import bag, render, run, spec
 from .spec import SravError
 
 
-def outputs(res: dict) -> dict:
-    return {spec.OUT_CSV: render.csv_text(res["rows"], render.CSV_COLS), spec.OUT_SVERKA: render.csv_text(res["sverka"], render.SV_COLS),
-            spec.OUT_MD: render.md_text(res)}
+def outputs(res: dict, bag_res: dict | None = None) -> dict:
+    """Файлы результата; `bag_res` (`bag.build`, В21-ITOG) добавляет раздел 7 к `SRAV_HARJ.md` и два файла `SRAV_BAG*.csv`."""
+    md = render.md_text(res) + ("\n" + bag.md_section(bag_res, res["rows"]) if bag_res else "")
+    out = {spec.OUT_CSV: render.csv_text(res["rows"], render.CSV_COLS), spec.OUT_SVERKA: render.csv_text(res["sverka"], render.SV_COLS), spec.OUT_MD: md}
+    if bag_res:
+        out |= {bag.OUT_CSV: render.csv_text(bag_res["rows"], render.CSV_COLS), bag.OUT_SVERKA: render.csv_text(bag_res["sverka"], render.SV_COLS)}
+    return out
 
 
 def live_commit(root: Path) -> str:
@@ -33,10 +37,12 @@ def main(argv: list | None = None) -> int:
     try:
         res = run.build(gl3v=Path(a.gl3v_root), harj_root=Path(a.harj_root))
         run.refuse_if_bad(res)
+        bag_res = bag.build(harj_root=Path(a.harj_root))
+        bag.refuse_if_bad(bag_res)
     except SravError as e:
         print(f"ОТКАЗ: {e}")
         return 1
-    out = outputs(res)
+    out = outputs(res, bag_res)
     rec = res["src"][1]["commit"]
     if live_commit(Path(a.harj_root)) not in ("", rec):
         print(f"ПРЕДУПРЕЖДЕНИЕ: HEAD ветки HAR-J {live_commit(Path(a.harj_root))} не равен записанному {rec} (sha рядов проверены)")

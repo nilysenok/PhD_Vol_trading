@@ -1,0 +1,3 @@
+id,h,rows_lgbm,rows_lgbm_pos,rows_harj,rows_harj_pos,rows_common,max_abs_drv,max_rel_drv,m17_lgbm_own,m17_lgbm_known,m17_harj_own,m17_harj_known,ok
+H22-60.BAG,22,39488,39488,39492,39488,39488,0,0,0.889434368,0.889434368,0.882000320,0.882000000,ok
+H22-60.BAGK1,22,39488,39488,39492,39488,39488,0,0,0.867028914,0.867028914,0.882000320,0.882000000,ok
