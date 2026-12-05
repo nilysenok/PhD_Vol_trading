@@ -401,3 +401,35 @@ EVIDENCE: T16s_0 совпала; exp h1 / h5 / h22: T17l_0 0,3110 / 0,4134 / 0,5
 CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st12l.txt data/regen/gl3v/XGBTIK/PROGRESS_st12p.txt data/regen/gl3v/XGBTIK/PROGRESS_st12o.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st12l.log data/regen/gl3v/XGBTIK/logs/st12p.log data/regen/gl3v/XGBTIK/logs/st12o.log`
 EXPECT: по 459 из 459 у T17x_5 и T12_17x; ошибок 0
 EVIDENCE: pending (запуск 03:35, pid в `logs/st12l.pid`, `st12p.pid`, `st12o.pid`; к 03:45 — T17x_5 по 63 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт
+
+## Лист Т-отчёт-2 (05.12, отчётные материалы под T12_17o · T2p; ячейки и ключи кэша не менялись)
+
+### G78. Проект таблицы гиперпараметров и «Состав модели» описывают T12_17o (опора: 1, ln d0, ln w0, ln m0, sn0, v0; 25 входов; все 27 пар внутри диапазонов)
+CHECK: `python3 -m models_v2.gl3v.xgbtik.tabl_run --write && python3 -m models_v2.gl3v.xgbtik.tabl_run --check`
+EXPECT: «совпадает (4 файлов): версия T12_17o · T2p»; в md — «все значения внутри диапазонов таблицы 2.6: да (27 из 27», регрессоры sn0 и v0, строка «начальное приближение бустинга — линейная HAR своей бумаги», таблица коэффициентов с sn0 и v0
+EVIDENCE: `записано 4 файлов: версия T12_17o · T2p`, затем `совпадает (4 файлов): версия T12_17o · T2p` (05.12); независимая сверка по json ячеек: h1 / якорь 2025, среднее (const, ln d0, ln w0, ln m0, sn0, v0) = −1,523 / 0,310 / 0,251 / 0,267 / 0,049 / 0,178 — как в таблице; точка 32 в 23 из 27 парах (h1 6 из 9, h5 9 из 9, h22 8 из 9), n_estimators = 500 в 27 из 27. ЗАКРЫТ
+
+### G79. Генератор таблицы знает ступени st12 (опору читает из `st12_stages.BASE`) — тесты, мутанты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_tabl_st12.py tests/test_gl3v_xgbtik_tabl_skaner.py -q`
+EXPECT: passed; мутанты (порядок регрессоров, метка v0 = sn0, вариант меты не сверен с реестром) пойманы; сканер tabl_*.py: чисел результатов в тексте нет
+EVIDENCE: `15 passed` (05.12). ЗАКРЫТ
+
+### G80. OTCHET_TIK.md по X-013: «Результат», «Ход по кругам», строка T0, первые 30 пар, оговорки
+CHECK: `OMP_NUM_THREADS=1 python3 -m models_v2.gl3v.xgbtik.st12_otchet --svodka && python3 -m models_v2.gl3v.xgbtik.st12_otchet --svodka --check`
+EXPECT: «сверка: 11 файлов совпали»; VYBOR.csv, VSE_PARY.csv, TIKERY.csv, PO_GODAM.csv и OBSHCHAYA.csv (кроме строк spravka_T0) — побайтно как до правки; krug_N/STUPENI.csv — без изменений
+EVIDENCE: `попыток добавлено 0, повторных просмотров 386; записано 11 файлов`, затем `сверка: 11 файлов совпали` (05.12); `cmp` до/после: четыре csv без изменений, OBSHCHAYA — только три строки spravka_T0 (теперь шесть чисел и мера: B = 6,26 %); OTCHET_TIK.md 555 → 230 строк. Побочный эффект штатной команды: PROSMOTRY.csv +386 строк. ЗАКРЫТ
+
+### G81. Тесты хода по кругам, строки T0, усечения списка пар, оговорок; фразы кругов — дословно из карточки
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_otchet3_krugi.py -q`
+EXPECT: passed; мутанты (лучшая пара круга по всем кругам; круги в порядке открытия; список пар не усечён) пойманы; фраза карточки подменена — ловится сверкой с карточкой
+EVIDENCE: `12 passed` (05.12; до правки строка T0 — «full и 2019 не открыты», тест `test_t0_row_six_numbers_and_measure` на ней падал). ЗАКРЫТ
+
+### G82. s² с ddof = 1 проверено в каждой из ступеней st10 / st11 / st12 (замечание проверяющего, мутант B6)
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_s2_ddof.py -q`
+EXPECT: passed; мутанты ddof = 0 и ddof = 2 в `cell._var`, ddof = 0 на месте вызова (нулевая, настроечная, итоговая ячейки, общая `_final`) пойманы именно расхождением s²
+EVIDENCE: `18 passed` (05.12). ЗАКРЫТ
+
+### G83. Все `tests/test_gl3v_xgbtik_*.py` зелёные; ключи кэша не тронуты
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q -p no:warnings | grep -E "passed|failed"; git status --short models_v2 tests | grep -v '^??'`
+EXPECT: `627 passed`; M только otchet_svodka.py, otchet_svodka_csv.py, otchet_svodka_md.py, tabl_baza.py
+EVIDENCE: `627 passed in 168.22s` (05.12); M — ровно эти четыре файла. ЗАКРЫТ

@@ -5,10 +5,11 @@
 """
 from __future__ import annotations
 
-from . import st10_har, st11_har
+from . import st10_har, st11_har, st12_har
 from .consts import OWN_NAMES
 from .st10_stages import ST10, cols_of as cols10
 from .st11_stages import ST11, cols_of as cols11
+from .st12_stages import BASE as BASE12, ST12, cols_of as cols12
 
 D0 = ("ln d0", "RV дня t")
 W0 = ("ln w0", f"среднее RV дней t−{st10_har.W_DAYS - 1}…t")
@@ -16,6 +17,10 @@ M0 = ("ln m0", f"среднее RV дней t−{st10_har.M_DAYS - 1}…t")
 EXT11 = {"q": ("ln q0", f"среднее RV дней t−{st11_har.Q_DAYS - 1}…t"),
          "s": ("sn0", "доля отрицательной полудисперсии дня t (rsv_neg / RV)"),
          "r": ("ln mk0", "ln RV индекса IMOEX дня t")}
+D1 = ("ln d1", "RV дня t−1")
+D2 = ("ln d2", "RV дня t−2")
+V0 = ("v0", f"ln volume дня t − ln среднего volume дней t−{st12_har.VOL_DAYS - 1}…t (volume ≤ 0, пропуск — 0)")
+LABEL12 = {"d0": D0, "w0": W0, "m0": M0, "sn0": EXT11["s"], "d1": D1, "d2": D2, "v0": V0}  # регрессоры ступеней круга 5 — по `st12_stages.BASE`
 H13 = (("ln rv_d", "признак rv_d"), ("ln rv_w", "признак rv_w"), ("ln rv_m", "признак rv_m"))
 J10 = ("j0", "jump / RV дня t")
 PREFIX13 = ("T13", "T6_13", "T12_13", "T14", "T6_14")  # ступени опоры по признакам rv_d, rv_w, rv_m
@@ -25,7 +30,11 @@ def regressors(stage: str, meta: dict):
     """[(метка, определение)] регрессоров опоры сверх константы; None — опоры нет."""
     if "har_final" not in meta:
         return None
-    if stage in ST11:
+    if stage in ST12:
+        if meta.get("var") != ST12[stage]["var"]:
+            raise ValueError(f"{stage}: в мете вариант {meta.get('var')!r}, в реестре {ST12[stage]['var']!r}")
+        out = [LABEL12[x] for x in BASE12[ST12[stage]["var"]]]
+    elif stage in ST11:
         out = [D0, W0, M0, EXT11[ST11[stage]["var"]]]
     elif stage in ST10:
         out = [D0, W0, M0] + ([J10] if ST10[stage]["jump"] else [])
@@ -43,12 +52,16 @@ def base_notes(meta: dict) -> list:
         out.append(f"коэффициенты оценены по последним {meta['W']} годам перед прогнозным")
     if meta.get("alpha"):
         out.append(f"base_margin = α·опора + (1 − α)·среднее ln RV обучающей части, α = {meta['alpha']:g}")
+    if meta.get("floor_final") is not None:
+        out.append(f"d0, w0, m0 и цель оценки опоры ограничены снизу {st12_har.FLOOR_PCT:g}-м процентилем RV обучающих строк модели (цель деревьев не меняется)")
     return out
 
 
 def tree_inputs(stage: str, n: int) -> tuple:
     """(перечень имён | None, описание): входы деревьев ступени; перечень сверяется с числом n из меты."""
-    if stage in ST11:
+    if stage in ST12:
+        names = cols12(list(OWN_NAMES))
+    elif stage in ST11:
         names = cols11(ST11[stage]["var"], list(OWN_NAMES))
     elif stage in ST10:
         names = cols10(list(OWN_NAMES))

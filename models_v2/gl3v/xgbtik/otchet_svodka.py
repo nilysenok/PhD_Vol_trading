@@ -5,13 +5,14 @@
   python3 -m models_v2.gl3v.xgbtik.otchet_run --svodka --check   # сверка с файлами без записи
 
 Ступени st2–st8 и восемь форм регистрируются по именам (`register_all`; команда-обёртка — `st9_otchet --svodka`); имя ступени из POPYTKI.csv, которого нет в реестре, — отказ до чтения прогнозов.
-Общая модель — числа из csv листа spec (`otchet_obshchaya`); Т0 — только dev (full не открыт). Метка времени в файлы не пишется (сверка `--check`).
+Общая модель — числа из csv листа spec (`otchet_obshchaya`); Т0 · exp — шесть чисел и мера, если пара есть в POPYTKI.csv (справка, в выбор не входит), иначе только dev.
+Отчёт — по правилу X-013 (то же одностороннее правило, что X-012; планки 5 / 3 / 2 %), с таблицей «ход по кругам» (`otchet_krugi`) и оговорками. Метка времени в файлы не пишется (сверка `--check`).
 """
 from __future__ import annotations
 
 import sys
 
-from . import consts, otchet_metrika as M, otchet_obshchaya as G0, otchet_popytki as P, otchet_svodka_csv as C, otchet_svodka_md as MD, otchet_tablicy as T
+from . import consts, otchet_krugi as K, otchet_metrika as M, otchet_obshchaya as G0, otchet_popytki as P, otchet_svodka_csv as C, otchet_svodka_md as MD, otchet_tablicy as T
 from .consts import HORIZONS
 
 NOTE = "сводка по правилу X-012 (--svodka), новых попыток нет"
@@ -69,7 +70,7 @@ def counts(ctx: P.Ctx, pop: list, extra: int) -> dict:
     krugi = []
     for k in sorted({int(r["krug"]) for r in pop}):
         rr = [r for r in pop if int(r["krug"]) == k]
-        krugi.append((k, int(rr[0]["popytka"]), int(rr[-1]["popytka"]), len(rr), list(dict.fromkeys(r["stupen"] for r in rr))))
+        krugi.append((k, K.spans([int(r["popytka"]) for r in rr]), len(rr), list(dict.fromkeys(r["stupen"] for r in rr))))
     return {"popytki": len(pop), "last": pop[-1]["popytka"], "prosm": len(P.read_table(ctx.prosmotry)) + extra, "krugi": krugi}
 
 
@@ -77,9 +78,9 @@ def build(ctx: P.Ctx, log=print, extra: int = 0) -> tuple:
     """(файлы {путь от docs/plany/xgb/tik: текст}, строки POPYTKI)."""
     pop, R = state(ctx, log)
     Tg, cs, G = M.load_targets(ctx.tseli), T.cands(R), G0.load(ctx)
-    pics, t0 = C.views(R, Tg, G, cs), t0_dev(ctx)
-    files = {"OTCHET_TIK.md": MD.report(pics, cs, Tg, G, counts(ctx, pop, extra), t0), "svodka/VYBOR.csv": C.vybor(pics),
-             "svodka/OBSHCHAYA.csv": C.obshchaya(pics, G, Tg, t0), "svodka/VSE_PARY.csv": C.vse_pary(R, Tg, cs),
+    pics, t0, t0p = C.views(R, Tg, G, cs), t0_dev(ctx), C.t0_pic(R, Tg, cs)
+    files = {"OTCHET_TIK.md": MD.report(pics, cs, Tg, G, counts(ctx, pop, extra), t0, t0p, K.rounds(pop, cs, Tg)), "svodka/VYBOR.csv": C.vybor(pics),
+             "svodka/OBSHCHAYA.csv": C.obshchaya(pics, G, Tg, t0, t0p), "svodka/VSE_PARY.csv": C.vse_pary(R, Tg, cs),
              "svodka/TIKERY.csv": C.tikery(pics, G), "svodka/PO_GODAM.csv": C.po_godam(pics)}
     krug = {(r["stupen"], r["forma"]): int(r["krug"]) for r in pop}
     for k in sorted(set(krug.values())):

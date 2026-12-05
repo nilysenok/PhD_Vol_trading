@@ -8,7 +8,9 @@ from .otchet_vybor import Cand
 
 TITLES = {"A": "картина А — одна пара (ступень, форма) на три горизонта", "B": "картина Б — своя пара на каждый горизонт",
           "obshchaya_osn": "общая модель по всем бумагам, основное окно (I120 · XL6·К1 · L6)",
-          "obshchaya_strog": "общая модель по всем бумагам, строгое окно (I120 · XL6·К1 · L6)"}
+          "obshchaya_strog": "общая модель по всем бумагам, строгое окно (I120 · XL6·К1 · L6)",
+          "spravka_T0": "справка: общая модель в базовой спецификации T0, форма exp (в выбор не входит)"}
+T0_KEY = ("T0", "exp")  # справочная строка: форма exp (карточка, раздел 1); остальные формы T0 — в полной таблице
 HEAD = ["kartina", "h", "stupen", "forma", "M17_dev", "M17_full", "M17_2019", "D1_full", "otkl_full_pct", "otkl_2019_pct", "vklad_full_pct",
         "vklad_2019_pct", "mera_gorizonta_pct", "planka_gorizonta", "chisla_huzhe_5pct", "B_kartiny_pct", "planka_kartiny",
         "M16_bez_IRAO_full", "M16_bez_IRAO_2019"]
@@ -60,6 +62,12 @@ def views(R: dict, T: dict, G: dict, cs: list) -> dict:
     return out
 
 
+def t0_pic(R: dict, T: dict, cs: list):
+    """Картина-справка T0 · exp по шести числам, если пара открыта (есть в POPYTKI.csv); иначе None (тогда у T0 только dev)."""
+    c = next((c for c in cs if c.key == T0_KEY), None)
+    return None if c is None else pic("spravka_T0", [_tik("spravka_T0", c, h, R, T) for h in HS])
+
+
 def hrow(p: dict, r: dict) -> list:
     return [r["kart"], r["h"], r["stupen"], r["forma"], num(r["dev"]), num(r["ff"]), num(r["f9"]), num(r["d1"]), pct(r["of"]), pct(r["o9"]),
             pc(r["vf"]), pc(r["v9"]), pc(r["b"]), r["planka"], r["huzhe"], pc(p["B"]) if p else "", p["planka"] if p else "",
@@ -71,14 +79,16 @@ def vybor(pics: dict) -> str:
     return to_csv(HEAD, [hrow(p, r) for k in ("A", "B") if k in pics for p in [pics[k]] for r in p["rows"]])
 
 
-def obshchaya(pics: dict, G: dict, T: dict, t0: dict | None) -> str:
-    """OBSHCHAYA.csv: общая модель (два окна) + справка: UPR8.XG5.I5 (h5) и Т0 (dev; full и 2019 не открыты)."""
+def obshchaya(pics: dict, G: dict, T: dict, t0: dict | None, t0p: dict | None = None) -> str:
+    """OBSHCHAYA.csv: общая модель (два окна) + справка: UPR8.XG5.I5 (h5) и Т0 · exp (шесть чисел и мера, если пара открыта `t0p`; иначе только dev `t0`)."""
     rows = [hrow(p, r) for k in ("obshchaya_osn", "obshchaya_strog") if k in pics for p in [pics[k]] for r in p["rows"]]
     for w in G0.WINS:
         f = G["i5"]["fact"][w]
         if ("full", 5) in f and ("test2019", 5) in f:
             rows.append(hrow(None, vrow(f"spravka_I5_{w}", 5, G0.I5, G0.WIN_NAMES[w], f[("full", 5)], f[("test2019", 5)], T, d1=G["i5"]["d1"][w].get(5))))
-    for h in HS if t0 else ():
+    if t0p is not None:
+        rows += [hrow(t0p, r) for r in t0p["rows"]]
+    for h in HS if t0 and t0p is None else ():
         rows.append(["spravka_T0", h, "T0", "exp (dev; full и 2019 не открыты)", num(t0.get(h))] + [""] * (len(HEAD) - 5))
     return to_csv(HEAD, rows)
 
