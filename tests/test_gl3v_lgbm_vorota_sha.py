@@ -14,7 +14,7 @@ import pytest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 VOROTA = REPO / "docs/plany/lgbm/VOROTA.csv"
 RESULT = REPO / "docs/plany/lgbm/vorota/{}/VOROTA_REZULTAT.csv"
-PKG = {"H22-2.S3": "lgbm_h22f", "H1-5.VOL": "lgbm_h1f", "H22-11.ENS": "lgbm_h22g", "H22-18.ENSK1": "lgbm_h22k"}
+PKG = {"H22-2.S3": "lgbm_h22f", "H1-5.VOL": "lgbm_h1f", "H22-11.ENS": "lgbm_h22g", "H22-18.ENSK1": "lgbm_h22k", "H5-7.SREZ": "lgbm_h5a"}
 
 
 def _last_rows() -> dict:
