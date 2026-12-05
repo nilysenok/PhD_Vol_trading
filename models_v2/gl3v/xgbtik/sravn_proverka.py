@@ -1,8 +1,8 @@
 """Самопроверка входов сравнения: ряды HAR-J воспроизводят числа их README / ITOG.md, XGBoost — числа VYBOR.csv, общая модель — S2_ITOG.csv / S2_2019.csv.
 
 HAR-J М17 считается функциями проекта (`common.evalq.align`, `common.m17`) в окне, описанном в README ряда: годы ДАТЫ ПРОГНОЗА 2017–2025, строки с целью в 2026 остаются,
-rv ≤ 0 исключаются `align`. Тест 2019 «по определению диссертации» (отдельный прогон, ряды `K11.Jl15.T2019_h*.parquet`) — файлов нет ни в ветке gl3-v-harj, ни в этой копии:
-эти три числа НЕ воспроизводятся (строка со статусом «не воспроизведено»); воспроизводится 2019 из общего ряда full (ITOG.md, разд. 4, столбец «строки общего ряда»).
+rv ≤ 0 исключаются `align`. Тест 2019 «по определению диссертации» (отдельный прогон): ряда по дням в ветке gl3-v-harj нет (рядов `K11.Jl15.T2019_h*.parquet` там нет);
+есть сводный csv `ITOG2/T2019.csv` (QLIKE по 17 бумагам) — три числа М17 воспроизводятся из него как среднее по 17 бумагам; 2019 из общего ряда full — отдельной строкой (ITOG.md, разд. 4).
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from .consts import ROOT
 
 HARJ_FULL = {1: 0.488425, 5: 0.725221, 22: 0.882000}  # README ряда, «Самопроверка»
 HARJ_2019_OBSHCHIJ = {1: 0.300424, 5: 0.406239, 22: 0.460999}  # ITOG2/ITOG.md, разд. 4, «М17_2019_строки_общего_ряда»
-HARJ_2019_OTDELNYJ = {1: 0.300500, 5: 0.406838, 22: 0.464379}  # отдельный прогон: файлов нет
+HARJ_2019_OTDELNYJ = {1: 0.300500, 5: 0.406838, 22: 0.464379}  # отдельный прогон: ITOG.md, разд. 4; воспроизводится из сводного csv
 S2_ITOG, S2_2019 = ROOT / "docs/plany/xgb/spec/S2_ITOG.csv", ROOT / "docs/plany/xgb/spec/S2_2019.csv"
 SPEC_ID = {1: "UPR8.XG1.I120", 5: "LAD.XG5.XL6.К1", 22: "UPR8.XG22.L6"}
 
@@ -47,12 +47,12 @@ def vybor_numbers(h: int) -> dict:
     return {k: float(r[k].replace(",", ".")) for k in ("M17_dev", "M17_full", "M17_2019")}
 
 
-def harj_rows(h: int, hj: pd.DataFrame) -> list:
+def harj_rows(h: int, hj: pd.DataFrame, t19: dict) -> list:
     out = [_row(f"HAR-J sha256 h{h}", float(D.sha_file(D.HARJ_DIR / f'HARJ_K11.Jl15_h{h}.parquet') == D.HARJ_SHA[h]), 1.0, 0.0, "README ряда")]
     out.append(_row(f"HAR-J М17 full h{h}", m17_project(hj, C.YEARS), HARJ_FULL[h], 5e-7, "окно README: годы даты 2017–2025, цели 2026 внутри"))
     out.append(_row(f"HAR-J М17 2019 (строки общего ряда) h{h}", m17_project(hj, (2019,)), HARJ_2019_OBSHCHIJ[h], 5e-7, "ITOG2/ITOG.md, разд. 4"))
-    out.append({"proverka": f"HAR-J тест 2019 отдельным прогоном h{h}", "poluchili": None, "ozhidali": HARJ_2019_OTDELNYJ[h], "dopusk": None,
-                "status": "не воспроизведено", "primechanie": "файлов отдельного прогона (K11.Jl15.T2019_h*.parquet) нет ни в gl3-v-harj, ни в копии"})
+    out.append(_row(f"HAR-J тест 2019 отдельным прогоном h{h}", sum(t19[h].values()) / len(t19[h]), HARJ_2019_OTDELNYJ[h], 5e-7,
+                    "воспроизведено из сводного csv (среднее по 17 бумагам); ряда по дням нет"))
     return out
 
 

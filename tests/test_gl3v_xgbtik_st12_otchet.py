@@ -28,7 +28,7 @@ def picks(mod) -> tuple:
 
 
 def test_new_reference_stages_in_list_note_and_out_of_selection():
-    assert set(OD.SPRAVKA) == OLD | set(NEW0)
+    assert set(OD.SPRAVKA) == OLD | set(NEW0) | {"T12_17o_d", "T12_17o_d5"}  # две последние — сверка X-017 (st13)
     assert [OD.note(s) for s in NEW0] == ["справка: опора без деревьев"] * 3
     assert [OD.note(s) for s in ("T17l_5", "T12_17l", "T17p_5", "T12_17p", "T17o_5", "T12_17o")] == [""] * 6
     assert picks(OD) == ("T12_17p", {1: "T12_17p", 5: "T12_17p", 22: "T12_17p"})  # справки точнее всех (мера 0) в выбор не вошли

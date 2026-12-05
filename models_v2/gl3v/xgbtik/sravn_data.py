@@ -21,6 +21,9 @@ POPYTKI = DOC / "POPYTKI.csv"
 HARJ_SHA = {1: "44f79a9669a7e6905780a5e31299e17a326eb08827eb8305324896b1599c153b",
             5: "0eeddbad2152550688a68ace3d9f1d83628d42ea6cf3f3fdff09062882e31388",
             22: "8584c5d62bf00c899e212d6ccd5550200165295470174ff25cd2fa19801945eb"}
+T2019_FILE = "ITOG2_T2019.csv"  # сводный csv отдельного прогона теста 2019 HAR-J (ветка gl3-v-harj, docs/plany/harj/ITOG2/T2019.csv); ряда по дням в ветке нет
+T2019_SHA = "31506439e73722f87b9bf073e8aabe0af84ee40196d38999c42fb28f73e7027f"
+T2019_COL = "QLIKE_2019_отдельный_прогон"
 KARTINA = "A"
 
 
@@ -83,6 +86,25 @@ def load_harj(h: int) -> pd.DataFrame:
     d["date"], d["tp"] = pd.to_datetime(d["date"]), pd.to_datetime(d["tp"])
     d["loss"] = _loss(d["rv"], d["f"])
     return d.reset_index(drop=True)
+
+
+def load_t2019(path=None) -> dict:
+    """Сводный csv теста 2019 HAR-J отдельным прогоном: {h: {тикер: QLIKE 2019}}; sha256 сверяется, 17 бумаг на горизонт, М17 строки csv = среднее 17 (иное — отказ)."""
+    p = path or HARJ_DIR / T2019_FILE
+    if not p.exists() or (path is None and sha_file(p) != T2019_SHA):
+        raise C.Refusal(f"{T2019_FILE}: нет файла или sha256 не совпал")
+    out, m17 = {}, {}
+    lines = [ln for ln in p.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]  # первая строка файла — «# статус: …»
+    for r in csv.DictReader(lines):
+        h = int(r["h"])
+        if r["бумага"] == "М17":  # кириллическая «М»
+            m17[h] = float(r[T2019_COL])
+        else:
+            out.setdefault(h, {})[r["бумага"]] = float(r[T2019_COL])
+    for h in (1, 5, 22):
+        if len(out.get(h, {})) != 17 or h not in m17 or abs(sum(out[h].values()) / 17 - m17[h]) > 1e-12:
+            raise C.Refusal(f"{T2019_FILE}: h{h}: не 17 бумаг или М17 строки не равно среднему")
+    return out
 
 
 def load_obshchaya(h: int, hj: pd.DataFrame) -> pd.DataFrame:

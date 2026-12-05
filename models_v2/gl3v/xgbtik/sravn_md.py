@@ -5,8 +5,10 @@ import math
 
 from . import sravn_core as C
 
-LABEL = {"dev": "dev (цель ≤ 31.12.2021)", "full": "full (строгое)", "2019": "2019 (год даты прогноза)", "full_bez2022": "full без 2022",
+LABEL = {"dev": "dev (цель ≤ 31.12.2021)", "full": "full (строгое)", "2019": "2019 (год даты прогноза; HAR-J — строки общего ряда full, не отдельный прогон)", "full_bez2022": "full без 2022",
          "full_bez_zamen": "full без замен фильтром HAR-J (repl)"}
+NOTE_2019 = "HAR-J: строки 2019 года общего ряда full; ряда отдельного прогона теста 2019 в ветке нет"
+NOTE_2019_CSV = NOTE_2019.replace("; ", ", ")  # в csv разделитель «;»
 MODEL_X, MODEL_O = "XGBoost по тикерам", "общая модель XGBoost"
 
 
@@ -36,12 +38,12 @@ def sravn_rows(res: dict, holm: dict, ver: dict) -> list:
             r = res[h]["windows"][w]
             ph = fp(holm[h]) if w == "full" else ""
             out.append([ver[h], h, w, r["n_rows"], r["n_dates"], f(r["m17_x"]), f(r["m17_h"]), f(r["razn"]), f(r["otnoshenie_pct"], 2), f(r["otnoshenie_pct"] - 100.0, 2),
-                        r["lag"], f(r["dm"], 3), fp(r["p_two"]), ph, f"{r['n_luchshe']} из {r['n_tickers']}", fp(r["p_two_proekt"])])
+                        r["lag"], f(r["dm"], 3), fp(r["p_two"]), ph, f"{r['n_luchshe']} из {r['n_tickers']}", fp(r["p_two_proekt"]), NOTE_2019_CSV if w == "2019" else ""])
     return out
 
 
 SRAVN_HEAD = ["versiya", "h", "okno", "strok", "dat", "M17_XGBoost", "M17_HARJ", "raznost", "otnoshenie_pct", "otkl_pct", "lag_NW", "DM", "p_dvuhstor",
-              "p_Holm_3gor_full", "bumag_XGBoost_luchshe", "p_dvuhstor_test_proekta"]
+              "p_Holm_3gor_full", "bumag_XGBoost_luchshe", "p_dvuhstor_test_proekta", "primechanie"]
 
 
 def po_bumagam(res: dict) -> str:

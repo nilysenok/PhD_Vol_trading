@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import sravn_core as C, sravn_data as D, sravn_md as T, sravn_proverka as P
+from . import sravn_core as C, sravn_data as D, sravn_md as T, sravn_proverka as P, sravn_t2019 as Q
 from .consts import DOC, HORIZONS
 
 OUT = DOC / "sravn_harj"
@@ -37,11 +37,11 @@ def build(log=print) -> tuple:
     res = {"xgb": {}, "obsh": {}}
     acc = {"xgb": {}, "obsh": {}}
     facts = {"xgb": {}, "obsh": {}}
-    checks = []
+    checks, t19 = [], D.load_t2019()
     for h in HORIZONS:
         hj, x = D.load_harj(h), D.load_xgb(h)
         xo = D.load_obshchaya(h, hj)
-        checks += P.harj_rows(h, hj) + P.xgb_rows(h, x, C.merge_pair(x, hj)) + P.obshchaya_rows(h, xo)
+        checks += P.harj_rows(h, hj, t19) + P.xgb_rows(h, x, C.merge_pair(x, hj)) + P.obshchaya_rows(h, xo)
         for key, ser in (("xgb", x), ("obsh", xo)):
             r = C.compare(ser, hj, h)
             res[key][h], acc[key][h], facts[key][h] = r, r["accounting"], r["facts"]
@@ -55,17 +55,20 @@ def build(log=print) -> tuple:
              "SRAVNENIE_OBSHCHAYA.csv": T.csv_text(T.SRAVN_HEAD, T.sravn_rows(res["obsh"], holm["obsh"], ver_o)),
              "PO_BUMAGAM.csv": T.po_bumagam(res["xgb"]), "PO_GODAM.csv": T.po_godam(res["xgb"]),
              "STROKI.csv": T.stroki(acc, facts), "PROVERKA_VHODOV.csv": T.check_csv(checks)}
-    files["SRAVNENIE.md"] = md(res, holm, ver, checks)
+    lv = Q.level_rows(res["xgb"], t19)
+    files["T2019_OTDELNYJ.csv"], files["T2019_OTDELNYJ_PO_BUMAGAM.csv"] = Q.levels_csv(lv), Q.tickers_csv(res["xgb"], t19)
+    files["SRAVNENIE.md"] = md(res, holm, ver, checks, Q.md_section(lv, res["xgb"], t19))
     return files, checks
 
 
-def md(res: dict, holm: dict, ver: dict, checks: list) -> str:
+def md(res: dict, holm: dict, ver: dict, checks: list, t19_md: str) -> str:
     head = HEAD_MD.format(versions="; ".join(f"h{h}: {ver[h]}" for h in HORIZONS))
     ck = T.md_table(["проверка", "получили", "ожидали", "статус"], [[c["proverka"], T.f(c["poluchili"]), T.f(c["ozhidali"]), c["status"]] for c in checks])
     parts = [head, T.md_block(res["xgb"], holm["xgb"], "XGBoost по тикерам против HAR-J K11.Jl15"),
              "Строки «без замен» — общие строки без тех, где прогноз HAR-J заменён фильтром (`repl`). Таблицы по бумагам и годам — `PO_BUMAGAM.csv`, `PO_GODAM.csv`; учёт строк — `STROKI.csv`.",
+             t19_md,
              T.md_block(res["obsh"], holm["obsh"], "Справочно: общая модель XGBoost (I120 на h1, XL6·К1 на h5, L6 на h22) против HAR-J K11.Jl15"),
-             "### Самопроверка входов\n\n" + ck + "\n\nТест 2019 HAR-J «по определению диссертации» (отдельный прогон) не воспроизведён: его рядов нет в файлах; 2019 здесь — строки общего ряда full (оценка другая)."]
+             "### Самопроверка входов\n\n" + ck + "\n\nТест 2019 HAR-J «по определению диссертации» (отдельный прогон): воспроизведён из сводного csv (среднее по 17 бумагам); ряда по дням нет. " + T.NOTE_2019 + "."]
     return "\n\n".join(parts) + "\n"
 
 

@@ -1,0 +1,217 @@
+razdel;stupen;forma;pokazatel;h;okno;znachenie
+M17;T12_17o;T2p;M17;1;full;0,391929
+M17;T12_17o;T2p;M17;1;2019;0,272433
+M17;T12_17o;T2p;M17_dev;1;dev;0,282892
+otkl;T12_17o;T2p;otkl_pct;1;full;0,494547
+otkl;T12_17o;T2p;otkl_pct;1;2019;0,901020
+IRAO;T12_17o;T2p;QLIKE;1;full;0,351320
+IRAO;T12_17o;T2p;QLIKE;1;2019;0,287765
+M16;T12_17o;T2p;M16_bez_IRAO;1;full;0,394467
+M16;T12_17o;T2p;M16_bez_IRAO;1;2019;0,271474
+M17;T12_17o;T2p;M17;5;full;0,724931
+M17;T12_17o;T2p;M17;5;2019;0,386986
+M17;T12_17o;T2p;M17_dev;5;dev;0,409832
+otkl;T12_17o;T2p;otkl_pct;5;full;-22,050476
+otkl;T12_17o;T2p;otkl_pct;5;2019;0,515813
+IRAO;T12_17o;T2p;QLIKE;5;full;0,916243
+IRAO;T12_17o;T2p;QLIKE;5;2019;0,401204
+M16;T12_17o;T2p;M16_bez_IRAO;5;full;0,712974
+M16;T12_17o;T2p;M16_bez_IRAO;5;2019;0,386097
+M17;T12_17o;T2p;M17;22;full;0,947551
+M17;T12_17o;T2p;M17;22;2019;0,453486
+M17;T12_17o;T2p;M17_dev;22;dev;0,605281
+otkl;T12_17o;T2p;otkl_pct;22;full;-13,859036
+otkl;T12_17o;T2p;otkl_pct;22;2019;-1,201390
+IRAO;T12_17o;T2p;QLIKE;22;full;1,187588
+IRAO;T12_17o;T2p;QLIKE;22;2019;0,605114
+M16;T12_17o;T2p;M16_bez_IRAO;22;full;0,932548
+M16;T12_17o;T2p;M16_bez_IRAO;22;2019;0,444009
+B;T12_17o;T2p;B_pct;0;6 chisel;0,901020
+B;T12_17o;T2p;chisla_huzhe_5pct;0;6 chisel;0,000000
+M17;T12_17o;exp;M17;1;full;0,418900
+M17;T12_17o;exp;M17;1;2019;0,275934
+M17;T12_17o;exp;M17_dev;1;dev;0,299095
+otkl;T12_17o;exp;otkl_pct;1;full;7,410378
+otkl;T12_17o;exp;otkl_pct;1;2019;2,197850
+IRAO;T12_17o;exp;QLIKE;1;full;0,374528
+IRAO;T12_17o;exp;QLIKE;1;2019;0,303367
+M16;T12_17o;exp;M16_bez_IRAO;1;full;0,421674
+M16;T12_17o;exp;M16_bez_IRAO;1;2019;0,274220
+M17;T12_17o;exp;M17;5;full;0,795410
+M17;T12_17o;exp;M17;5;2019;0,389910
+M17;T12_17o;exp;M17_dev;5;dev;0,440763
+otkl;T12_17o;exp;otkl_pct;5;full;-14,472077
+otkl;T12_17o;exp;otkl_pct;5;2019;1,275335
+IRAO;T12_17o;exp;QLIKE;5;full;1,017069
+IRAO;T12_17o;exp;QLIKE;5;2019;0,432730
+M16;T12_17o;exp;M16_bez_IRAO;5;full;0,781556
+M16;T12_17o;exp;M16_bez_IRAO;5;2019;0,387234
+M17;T12_17o;exp;M17;22;full;1,047851
+M17;T12_17o;exp;M17;22;2019;0,452344
+M17;T12_17o;exp;M17_dev;22;dev;0,653641
+otkl;T12_17o;exp;otkl_pct;22;full;-4,740858
+otkl;T12_17o;exp;otkl_pct;22;2019;-1,450019
+IRAO;T12_17o;exp;QLIKE;22;full;1,316793
+IRAO;T12_17o;exp;QLIKE;22;2019;0,668770
+M16;T12_17o;exp;M16_bez_IRAO;22;full;1,031042
+M16;T12_17o;exp;M16_bez_IRAO;22;2019;0,438818
+B;T12_17o;exp;B_pct;0;6 chisel;7,410378
+B;T12_17o;exp;chisla_huzhe_5pct;0;6 chisel;1,000000
+M17;T12_17o_d;T2p;M17;1;full;0,392148
+M17;T12_17o_d;T2p;M17;1;2019;0,272316
+M17;T12_17o_d;T2p;M17_dev;1;dev;0,282480
+otkl;T12_17o_d;T2p;otkl_pct;1;full;0,550836
+otkl;T12_17o_d;T2p;otkl_pct;1;2019;0,857686
+IRAO;T12_17o_d;T2p;QLIKE;1;full;0,351605
+IRAO;T12_17o_d;T2p;QLIKE;1;2019;0,285776
+M16;T12_17o_d;T2p;M16_bez_IRAO;1;full;0,394682
+M16;T12_17o_d;T2p;M16_bez_IRAO;1;2019;0,271474
+M17;T12_17o_d;T2p;M17;5;full;0,724948
+M17;T12_17o_d;T2p;M17;5;2019;0,387369
+M17;T12_17o_d;T2p;M17_dev;5;dev;0,409576
+otkl;T12_17o_d;T2p;otkl_pct;5;full;-22,048624
+otkl;T12_17o_d;T2p;otkl_pct;5;2019;0,615440
+IRAO;T12_17o_d;T2p;QLIKE;5;full;0,916536
+IRAO;T12_17o_d;T2p;QLIKE;5;2019;0,407725
+M16;T12_17o_d;T2p;M16_bez_IRAO;5;full;0,712974
+M16;T12_17o_d;T2p;M16_bez_IRAO;5;2019;0,386097
+M17;T12_17o_d;T2p;M17;22;full;0,948052
+M17;T12_17o_d;T2p;M17;22;2019;0,454401
+M17;T12_17o_d;T2p;M17_dev;22;dev;0,601522
+otkl;T12_17o_d;T2p;otkl_pct;22;full;-13,813423
+otkl;T12_17o_d;T2p;otkl_pct;22;2019;-1,001978
+IRAO;T12_17o_d;T2p;QLIKE;22;full;1,210398
+IRAO;T12_17o_d;T2p;QLIKE;22;2019;0,620675
+M16;T12_17o_d;T2p;M16_bez_IRAO;22;full;0,931656
+M16;T12_17o_d;T2p;M16_bez_IRAO;22;2019;0,444009
+B;T12_17o_d;T2p;B_pct;0;6 chisel;0,857686
+B;T12_17o_d;T2p;chisla_huzhe_5pct;0;6 chisel;0,000000
+M17;T12_17o_d;exp;M17;1;full;0,419166
+M17;T12_17o_d;exp;M17;1;2019;0,275713
+M17;T12_17o_d;exp;M17_dev;1;dev;0,298619
+otkl;T12_17o_d;exp;otkl_pct;1;full;7,478402
+otkl;T12_17o_d;exp;otkl_pct;1;2019;2,115746
+IRAO;T12_17o_d;exp;QLIKE;1;full;0,372089
+IRAO;T12_17o_d;exp;QLIKE;1;2019;0,299598
+M16;T12_17o_d;exp;M16_bez_IRAO;1;full;0,422108
+M16;T12_17o_d;exp;M16_bez_IRAO;1;2019;0,274220
+M17;T12_17o_d;exp;M17;5;full;0,794578
+M17;T12_17o_d;exp;M17;5;2019;0,390118
+M17;T12_17o_d;exp;M17_dev;5;dev;0,440394
+otkl;T12_17o_d;exp;otkl_pct;5;full;-14,561507
+otkl;T12_17o_d;exp;otkl_pct;5;2019;1,329453
+IRAO;T12_17o_d;exp;QLIKE;5;full;1,002930
+IRAO;T12_17o_d;exp;QLIKE;5;2019;0,436272
+M16;T12_17o_d;exp;M16_bez_IRAO;5;full;0,781556
+M16;T12_17o_d;exp;M16_bez_IRAO;5;2019;0,387234
+M17;T12_17o_d;exp;M17;22;full;1,048065
+M17;T12_17o_d;exp;M17;22;2019;0,452873
+M17;T12_17o_d;exp;M17_dev;22;dev;0,650001
+otkl;T12_17o_d;exp;otkl_pct;22;full;-4,721383
+otkl;T12_17o_d;exp;otkl_pct;22;2019;-1,334764
+IRAO;T12_17o_d;exp;QLIKE;22;full;1,332293
+IRAO;T12_17o_d;exp;QLIKE;22;2019;0,677764
+M16;T12_17o_d;exp;M16_bez_IRAO;22;full;1,030301
+M16;T12_17o_d;exp;M16_bez_IRAO;22;2019;0,438818
+B;T12_17o_d;exp;B_pct;0;6 chisel;7,478402
+B;T12_17o_d;exp;chisla_huzhe_5pct;0;6 chisel;1,000000
+M17;T12_17o_d5;T2p;M17;1;full;0,392166
+M17;T12_17o_d5;T2p;M17;1;2019;0,272585
+M17;T12_17o_d5;T2p;M17_dev;1;dev;0,282456
+otkl;T12_17o_d5;T2p;otkl_pct;1;full;0,555318
+otkl;T12_17o_d5;T2p;otkl_pct;1;2019;0,957522
+IRAO;T12_17o_d5;T2p;QLIKE;1;full;0,351902
+IRAO;T12_17o_d5;T2p;QLIKE;1;2019;0,290358
+M16;T12_17o_d5;T2p;M16_bez_IRAO;1;full;0,394682
+M16;T12_17o_d5;T2p;M16_bez_IRAO;1;2019;0,271474
+M17;T12_17o_d5;T2p;M17;5;full;0,724706
+M17;T12_17o_d5;T2p;M17;5;2019;0,387034
+M17;T12_17o_d5;T2p;M17_dev;5;dev;0,409538
+otkl;T12_17o_d5;T2p;otkl_pct;5;full;-22,074606
+otkl;T12_17o_d5;T2p;otkl_pct;5;2019;0,528247
+IRAO;T12_17o_d5;T2p;QLIKE;5;full;0,912428
+IRAO;T12_17o_d5;T2p;QLIKE;5;2019;0,402018
+M16;T12_17o_d5;T2p;M16_bez_IRAO;5;full;0,712974
+M16;T12_17o_d5;T2p;M16_bez_IRAO;5;2019;0,386097
+M17;T12_17o_d5;T2p;M17;22;full;0,950068
+M17;T12_17o_d5;T2p;M17;22;2019;0,454256
+M17;T12_17o_d5;T2p;M17_dev;22;dev;0,601461
+otkl;T12_17o_d5;T2p;otkl_pct;22;full;-13,630162
+otkl;T12_17o_d5;T2p;otkl_pct;22;2019;-1,033622
+IRAO;T12_17o_d5;T2p;QLIKE;22;full;1,244668
+IRAO;T12_17o_d5;T2p;QLIKE;22;2019;0,618205
+M16;T12_17o_d5;T2p;M16_bez_IRAO;22;full;0,931656
+M16;T12_17o_d5;T2p;M16_bez_IRAO;22;2019;0,444009
+B;T12_17o_d5;T2p;B_pct;0;6 chisel;0,957522
+B;T12_17o_d5;T2p;chisla_huzhe_5pct;0;6 chisel;0,000000
+M17;T12_17o_d5;exp;M17;1;full;0,419176
+M17;T12_17o_d5;exp;M17;1;2019;0,276008
+M17;T12_17o_d5;exp;M17_dev;1;dev;0,298575
+otkl;T12_17o_d5;exp;otkl_pct;1;full;7,481025
+otkl;T12_17o_d5;exp;otkl_pct;1;2019;2,225128
+IRAO;T12_17o_d5;exp;QLIKE;1;full;0,372263
+IRAO;T12_17o_d5;exp;QLIKE;1;2019;0,304619
+M16;T12_17o_d5;exp;M16_bez_IRAO;1;full;0,422108
+M16;T12_17o_d5;exp;M16_bez_IRAO;1;2019;0,274220
+M17;T12_17o_d5;exp;M17;5;full;0,794284
+M17;T12_17o_d5;exp;M17;5;2019;0,389686
+M17;T12_17o_d5;exp;M17_dev;5;dev;0,440334
+otkl;T12_17o_d5;exp;otkl_pct;5;full;-14,593141
+otkl;T12_17o_d5;exp;otkl_pct;5;2019;1,217093
+IRAO;T12_17o_d5;exp;QLIKE;5;full;0,997928
+IRAO;T12_17o_d5;exp;QLIKE;5;2019;0,428918
+M16;T12_17o_d5;exp;M16_bez_IRAO;5;full;0,781556
+M16;T12_17o_d5;exp;M16_bez_IRAO;5;2019;0,387234
+M17;T12_17o_d5;exp;M17;22;full;1,050355
+M17;T12_17o_d5;exp;M17;22;2019;0,452692
+M17;T12_17o_d5;exp;M17_dev;22;dev;0,649933
+otkl;T12_17o_d5;exp;otkl_pct;22;full;-4,513179
+otkl;T12_17o_d5;exp;otkl_pct;22;2019;-1,374366
+IRAO;T12_17o_d5;exp;QLIKE;22;full;1,371227
+IRAO;T12_17o_d5;exp;QLIKE;22;2019;0,674674
+M16;T12_17o_d5;exp;M16_bez_IRAO;22;full;1,030301
+M16;T12_17o_d5;exp;M16_bez_IRAO;22;2019;0,438818
+B;T12_17o_d5;exp;B_pct;0;6 chisel;7,481025
+B;T12_17o_d5;exp;chisla_huzhe_5pct;0;6 chisel;1,000000
+iskl;T12_17o_d;;par_isklucheno;1;;23,000000
+iskl;T12_17o_d;;par_isklucheno;5;;23,000000
+iskl;T12_17o_d;;par_isklucheno;22;;23,000000
+iskl;T12_17o_d;;yacheek_pereschitano_nastrojka;0;;27,000000
+iskl;T12_17o_d;;yacheek_pereschitano_itog;0;;59,000000
+iskl;T12_17o_d;;par_h_yakor_s_novoj_tochkoj_ili_n;0;iz 27;2,000000
+neizm16;T12_17o_d;;nastrojka_krivye_i_yhat_pobitno;0;iz 432;432,000000
+neizm16;T12_17o_d;;itog_yhat_pobitno;0;iz 432;400,000000
+koef;T12_17o_d;;IRAO_2019_h1_1_do;1;2019;-3,055902
+koef;T12_17o_d;;IRAO_2019_h1_1_posle;1;2019;-1,482687
+koef;T12_17o_d;;IRAO_2019_h1_ln d0_do;1;2019;0,299215
+koef;T12_17o_d;;IRAO_2019_h1_ln d0_posle;1;2019;0,262264
+koef;T12_17o_d;;IRAO_2019_h1_ln w0_do;1;2019;0,157965
+koef;T12_17o_d;;IRAO_2019_h1_ln w0_posle;1;2019;0,180677
+koef;T12_17o_d;;IRAO_2019_h1_ln m0_do;1;2019;0,168936
+koef;T12_17o_d;;IRAO_2019_h1_ln m0_posle;1;2019;0,388926
+koef;T12_17o_d;;IRAO_2019_h1_sn0_do;1;2019;0,122029
+koef;T12_17o_d;;IRAO_2019_h1_sn0_posle;1;2019;0,119282
+koef;T12_17o_d;;IRAO_2019_h1_v0_do;1;2019;0,171117
+koef;T12_17o_d;;IRAO_2019_h1_v0_posle;1;2019;0,093302
+koef;T12_17o_d;;max_izmenenie_koef_abs;0;27 yacheek;1,923232
+iskl;T12_17o_d5;;par_isklucheno;1;;24,000000
+iskl;T12_17o_d5;;par_isklucheno;5;;24,000000
+iskl;T12_17o_d5;;par_isklucheno;22;;24,000000
+iskl;T12_17o_d5;;yacheek_pereschitano_nastrojka;0;;27,000000
+iskl;T12_17o_d5;;yacheek_pereschitano_itog;0;;59,000000
+iskl;T12_17o_d5;;par_h_yakor_s_novoj_tochkoj_ili_n;0;iz 27;2,000000
+neizm16;T12_17o_d5;;nastrojka_krivye_i_yhat_pobitno;0;iz 432;432,000000
+neizm16;T12_17o_d5;;itog_yhat_pobitno;0;iz 432;400,000000
+koef;T12_17o_d5;;IRAO_2019_h1_1_do;1;2019;-3,055902
+koef;T12_17o_d5;;IRAO_2019_h1_1_posle;1;2019;-1,464222
+koef;T12_17o_d5;;IRAO_2019_h1_ln d0_do;1;2019;0,299215
+koef;T12_17o_d5;;IRAO_2019_h1_ln d0_posle;1;2019;0,261657
+koef;T12_17o_d5;;IRAO_2019_h1_ln w0_do;1;2019;0,157965
+koef;T12_17o_d5;;IRAO_2019_h1_ln w0_posle;1;2019;0,180933
+koef;T12_17o_d5;;IRAO_2019_h1_ln m0_do;1;2019;0,168936
+koef;T12_17o_d5;;IRAO_2019_h1_ln m0_posle;1;2019;0,392031
+koef;T12_17o_d5;;IRAO_2019_h1_sn0_do;1;2019;0,122029
+koef;T12_17o_d5;;IRAO_2019_h1_sn0_posle;1;2019;0,126306
+koef;T12_17o_d5;;IRAO_2019_h1_v0_do;1;2019;0,171117
+koef;T12_17o_d5;;IRAO_2019_h1_v0_posle;1;2019;0,094115
+koef;T12_17o_d5;;max_izmenenie_koef_abs;0;27 yacheek;1,894236
