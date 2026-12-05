@@ -86,7 +86,7 @@ def compare(frames: list, harj: pd.DataFrame, h: int) -> tuple[list, dict]:
     if mx_abs > spec.TOL_FACT or mx_rel > spec.TOL_FACT:
         raise SravError(f"факт RV расходится: max |Δ| {mx_abs:.3e}, относительно {mx_rel:.3e} > {spec.TOL_FACT:g}")
     L = pair_L(frames, harj, keys)
-    rows = [window_row(L, yrs, h) | {"window": w} for w, yrs in spec.WINDOWS.items()]
+    rows = [window_row(L, yrs, h) | {"window": w} for w, yrs in spec.ALL_WINDOWS.items()]
     sv = {"rows_lgbm": len(frames[0]), "rows_lgbm_pos": int((frames[0]["rv"] > 0).sum()), "rows_harj": len(harj),
           "rows_harj_pos": int((harj["rv"] > 0).sum()), "rows_common": len(keys), "max_abs_drv": mx_abs, "max_rel_drv": mx_rel}
     return rows, sv

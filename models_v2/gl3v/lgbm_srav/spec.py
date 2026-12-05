@@ -19,6 +19,13 @@ HARJ_ROOT = Path("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj")  # ря
 FORBIDDEN_FROM = pd.Timestamp("2026-03-02")  # отложенная выборка: строки с датой не раньше — не читаются
 FIRST_YEAR, LAST_YEAR = 2017, 2025
 WINDOWS = {"full": tuple(range(2017, 2026)), "2022–2025": (2022, 2023, 2024, 2025), "2019": (2019,)}
+# В14-ITOG: подпериод 2017–2021 и каждый год даты прогноза (2019 уже есть выше); прежние три окна и их строки не меняются
+YEAR_WINDOWS = {str(y): (y,) for y in range(2017, 2026) if y != 2019}
+ALL_WINDOWS = WINDOWS | {"2017–2021": tuple(range(2017, 2022))} | YEAR_WINDOWS
+YEARS = tuple(range(2017, 2026))
+FINAL_IDS = ("H1-5.OBA", "H5-7.SREZ", "H22-11.ENS.K", "H22-18.ENSK1.K")  # итоговые версии после ворот № 5–8 (VERSII_SRAV.csv — после прежних четырёх строк)
+SESSION_SRC = ("session", "session_seeds")  # session_seeds: прогноз по зёрнам в столбцах G_s42…G_s44 (H5-7.SREZ), потеря строки — среднее по зёрнам
+SEEDS, SEED_PREFIX = (42, 43, 44), "G_s"
 TOL_FACT = 1e-9  # допуск факта RV между рядами (относительный и абсолютный)
 TOL_KNOWN_LGBM, TOL_KNOWN_HARJ = 1e-8, 1e-6  # ITOG_SUMMARY даёт 9 знаков, README HAR-J — 6
 
@@ -37,8 +44,8 @@ def versions(p: Path = VERSII) -> list[dict]:
     rows = read_rows(p)
     for r in rows:
         r["h"] = int(r["h"])
-        if r["src"] not in ("session", "fix"):
-            raise SravError(f"{r['id']}: src {r['src']!r} не session и не fix")
+        if r["src"] not in (*SESSION_SRC, "fix"):
+            raise SravError(f"{r['id']}: src {r['src']!r} не session, не session_seeds и не fix")
     return rows
 
 

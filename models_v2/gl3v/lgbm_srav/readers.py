@@ -32,23 +32,34 @@ def clip(d: pd.DataFrame) -> pd.DataFrame:
     return d[(y >= spec.FIRST_YEAR) & (y <= spec.LAST_YEAR)].reset_index(drop=True)
 
 
-def read_checked(p: Path, sha: str | None, name: str) -> tuple[pd.DataFrame, str]:
-    """sha файла (если задан) — до чтения; затем чтение четырёх столбцов с предикатом по дате; страховка `guard`."""
+def read_checked(p: Path, sha: str | None, name: str, columns: list | None = None) -> tuple[pd.DataFrame, str]:
+    """sha файла (если задан) — до чтения; затем чтение столбцов (по умолчанию четыре) с предикатом по дате; страховка `guard`."""
     got = sha256(p)
     if sha is not None and got != sha:
         raise SravError(f"{name}: sha256 файла {got} не равен записанному {sha}; данные не читались")
-    d = pd.read_parquet(p, columns=COLS, filters=[("date", "<", spec.FORBIDDEN_FROM)])
+    d = pd.read_parquet(p, columns=columns or COLS, filters=[("date", "<", spec.FORBIDDEN_FROM)])
     return clip(guard(d, name)), got
+
+
+def _sha_of(row: dict) -> str:
+    sid = row["series_id"]
+    if not sid.startswith("sha256:") or len(sid) != 7 + 64:
+        raise SravError(f"{row['id']}: в series_id нет sha256: {sid!r}")
+    return sid[7:]
 
 
 def load_session(row: dict, base: Path = spec.REPO) -> tuple[list, list]:
     """Ряд версии сессии: sha из `series_id` (`sha256:<64 hex>`)."""
-    sid = row["series_id"]
-    if not sid.startswith("sha256:") or len(sid) != 7 + 64:
-        raise SravError(f"{row['id']}: в series_id нет sha256: {sid!r}")
     rel = row["path"]
-    d, got = read_checked(Path(base) / rel, sid[7:], row["id"])
+    d, got = read_checked(Path(base) / rel, _sha_of(row), row["id"])
     return [d], [(rel, got)]
+
+
+def load_session_seeds(row: dict, base: Path = spec.REPO) -> tuple[list, list]:
+    """Ряд версии сессии по зёрнам (H5-7.SREZ): кадр на зерно (date, ticker, rv, f = столбец `G_s<зерно>`); столбцы F_s*, w_s*, tp не читаются."""
+    rel = row["path"]
+    d, got = read_checked(Path(base) / rel, _sha_of(row), row["id"], ["date", "ticker", "rv"] + [f"{spec.SEED_PREFIX}{s}" for s in spec.SEEDS])
+    return [d[["date", "ticker", "rv"]].assign(f=d[f"{spec.SEED_PREFIX}{s}"].to_numpy(float)) for s in spec.SEEDS], [(rel, got)]
 
 
 def fix_entry(row: dict) -> dict:
@@ -78,7 +89,9 @@ def load_fix(row: dict, root: Path = spec.GL3V_ROOT) -> tuple[list, list]:
 
 
 def load_lgbm(row: dict, repo: Path = spec.REPO, gl3v: Path = spec.GL3V_ROOT) -> tuple[list, list]:
-    return load_session(row, repo) if row["src"] == "session" else load_fix(row, gl3v)
+    if row["src"] == "session":
+        return load_session(row, repo)
+    return load_session_seeds(row, repo) if row["src"] == "session_seeds" else load_fix(row, gl3v)
 
 
 def load_harj(h: int, root: Path = spec.HARJ_ROOT, src: dict | None = None) -> tuple[pd.DataFrame, str]:

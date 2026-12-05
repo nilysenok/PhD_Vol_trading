@@ -162,7 +162,7 @@ def write_inputs(tmp_path, f_lgbm):
 def test_build_recomputes_on_row_change(tmp_path):
     r1 = run.build(**write_inputs(tmp_path, 1.0))
     run.refuse_if_bad(r1)
-    assert len(r1["rows"]) == 3 and r1["sverka"][0]["rows_common"] == len(synth(11))
+    assert len(r1["rows"]) == len(spec.ALL_WINDOWS) == 12 and r1["sverka"][0]["rows_common"] == len(synth(11))  # счёт — по таблице окон (было 3; с В14-ITOG + 2017–2021 и 8 лет)
     sub = tmp_path / "b"
     sub.mkdir()
     r2 = run.build(**write_inputs(sub, 1.3))

@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 import io
 
-from . import calc, refs
+from . import calc, itogovye as final, refs
 
 HEAD = """# ITOG — действующие версии LightGBM: по годам, 2019, сложность (лист В1-ITOG)
 
@@ -75,7 +75,7 @@ def session_table(rs: list) -> str:
     by = {r["ver"]["id"]: r for r in rs}
     rows = []
     for r in rs:
-        if r["ver"]["src"] != "session":
+        if r["ver"]["src"] not in ("session", "session_seeds"):
             continue
         for x, tag in ((r, "версия"), (by[BASE_OF[r["h"]]], "база")):
             s, y19 = x["sum"], calc.year_pair(x["L"], 2019)
@@ -110,7 +110,8 @@ def slozh(t: dict) -> str:
     return table(["версия", "h", "П", "вх.", "Д", "Л", "О dev / full", "переоц.", "сверка вх."], [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]] for r in rd[1:]])
 
 
-def md(rs: list, sv: list, t: dict) -> str:
+def md(rs: list, sv: list, t: dict, fin: dict | None = None) -> str:
+    """ITOG.md; `fin` (итоговые версии, `final.compute`) — разделы 11–14 после сверки; без него — разделы 1–10, как раньше."""
     bad = [r for r in sv if r[-1] != "ok"]
     n2019 = list(csv.reader(io.StringIO(t["ITOG_2019.csv"])))
     t19 = table(["id", "h", "определение", "вид (а) М17", "вид (б) пул", "строк", "бумаг", "цель"], n2019[1:])
@@ -127,4 +128,5 @@ def md(rs: list, sv: list, t: dict) -> str:
                         "## 9. Итоговые версии сессии 04.12\n\nЦель — М17 full (QLIKE шкалы О, годы даты 2017–2025); «по годам (а)» — среднее девяти годовых М17; 2019 — строки 2019 года ряда full (определение А), "
                         "цель теста 2019 — «итог» таблицы 3.5 (`Целевые_значения_глава3.md`); сложность — раздел 5. Номер открытия — порядковый номер открытия full за сессию. "
                         "Версии между собой по full не сравниваются: каждая — своё одно открытие.", final_table(rs, t),
-                        f"## 10. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"])
+                        f"## 10. Сверка\n\nСтрок сверки: {len(sv)}; не ok: {len(bad)}. Подробно — `ITOG_SVERKA.csv`; файлы и sha — `ITOG_FILES.csv`.\n"]
+                       + ([final.sections(rs, t, fin) + "\n"] if fin is not None else []))

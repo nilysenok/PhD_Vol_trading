@@ -61,10 +61,20 @@ def where(fn) -> str:
     return f"{inspect.getsourcefile(fn).replace(str(spec.REPO) + '/', '')}:{inspect.getsourcelines(fn)[1]}"
 
 
-def holm_note(rows: list) -> str:
-    full = [r for r in rows if r["window"] == "full"]
+def holm_note(rows: list, ids: tuple | None = None) -> str:
+    """Поправка Холма на строки full: `ids` — подмножество (прежняя четвёрка, m = 4), None — все строки списка."""
+    full = [r for r in rows if r["window"] == "full" and (ids is None or r["id"] in ids)]
     ph = stats.holm(np.array([r["p1"] for r in full]), len(full))
     return ", ".join(f"{r['id']} {r['p1']:.4f} → {p:.4f}" for r, p in zip(full, ph))
+
+
+def year_matrix(rows: list, key: str) -> str:
+    """Матрица «версия × год даты прогноза» по ключу строки окна (`diff_pct` — разница, %; `p1` — p DM односторонний)."""
+    by = {(r["id"], r["window"]): r for r in rows}
+    ids = list(dict.fromkeys(r["id"] for r in rows))
+    head = "| h | версия LightGBM | " + " | ".join(str(y) for y in spec.YEARS) + " |\n|---|---|" + "---|" * len(spec.YEARS)
+    body = [f"| {by[(i, 'full')]['h']} | {i} | " + " | ".join(_cell(key, by[(i, str(y))][key]) for y in spec.YEARS) + " |" for i in ids]
+    return "\n".join([head] + body)
 
 
 def keys_note(sv: list) -> str:
@@ -89,14 +99,17 @@ def md_text(res: dict) -> str:
     rows, src = res["rows"], res["src"]
     c = src[1]
     files = "\n".join(f"| {n} | `{s}` |" for n, s in res["files"])
+    ids = list(dict.fromkeys(r["id"] for r in rows))
+    old = tuple(i for i in ids if i not in spec.FINAL_IDS)
+    n_other = sum(1 for r in rows if r["window"] != "full")
     return f"""# SRAV_HARJ — LightGBM против базовой HAR-J K11.Jl15 (лист В9-SRAV)
 
 Статус: разработка, вывод из готовых рядов; обучений нет; строки с датой ≥ 2026-03-02 не читались (предикат при чтении и отказ в коде). Сборка: `python3 -m models_v2.gl3v.lgbm_srav --write`, проверка — `--check`.
 Версии LightGBM — `docs/plany/lgbm/srav/VERSII_SRAV.csv`; HAR-J — `HARJ_SRC.csv` (ветка `{c['branch']}`, коммит `{c['commit']}`, ряды `docs/plany/harj/ITOG2/ryady/`, README той ветки).
-Версии и варианты не перебирались: четыре строки списка. Цифры на full — просмотр: версии между собой по ним не выбираются.
+Версии и варианты не перебирались: {len(ids)} строк списка — прежние {", ".join(old)} и итоговые версии после ворот № 5–8 {", ".join(spec.FINAL_IDS)} (В14-ITOG; прежние строки оставлены). Цифры на full — просмотр: версии между собой по ним не выбираются.
 
 ## Определения (одно на весь отчёт, Д7)
-- Окна — по году ДАТЫ прогноза: full 2017–2025 (9 лет), 2022–2025 (4 года), 2019 (1 год). «2019» здесь — строки 2019 года общего ряда full (определение А), а НЕ тест 2019 по определению диссертации (отдельный прогон — лист В9-T19; у HAR-J — `K11.Jl15.T2019_h*.parquet`).
+- Окна — по году ДАТЫ прогноза: full 2017–2025 (9 лет), 2022–2025 (4 года), 2019 (1 год); с В14-ITOG — подпериод 2017–2021 (5 лет) и каждый год 2017…2025 отдельно (DM на ряде дат года). «2019» здесь — строки 2019 года общего ряда full (определение А), а НЕ тест 2019 по определению диссертации (отдельный прогон — лист В9-T19; у HAR-J — `K11.Jl15.T2019_h*.parquet`).
 - QLIKE шкалы О (`common/evalq.py`: r − ln r − 1, r = rv/f); М17 — среднее по 17 бумагам QLIKE бумаги за окно (`common/m17.py`). Сравнение — только на пересечении ключей (date, ticker) со строками rv > 0 у всех рядов; у ряда h5 потери трёх зёрен усредняются.
 - Разница % = 100·(М17 LightGBM / М17 HAR-J − 1): **минус — LightGBM точнее**, плюс — HAR-J точнее.
 - DM: `{where(dmcore.dm_m17)}` → `{where(dmcore.dm_from_d)}` (ряд D_t по М17 `{where(dmcore.d_series)}`, лаг Ньюи–Уэста `{where(dmcore.lag_of)}`: h − 1 + ⌈4·(T/100)^(2/9)⌉, ядро Бартлетта `{where(dmcore.nw_lrv)}`, поправка HLN `{where(dmcore.hln_factor)}`, t Стьюдента T − 1). Это расчёт STAT/R11_ZNACH (`stat/final_stat.py` → `core.dm_m17`). Другое определение — `common/stats.py:dm` (используется `t3/post.py`, лаг max(h − 1, 1), нормальное распределение) — здесь не применялось.
@@ -118,7 +131,8 @@ def md_text(res: dict) -> str:
 
 {window_table(rows, 'full')}
 
-Поправка Холма на четыре строки full (справочно, m = 4; в семейства R11 эти сравнения не входят): p → p Холма — {holm_note(rows)}.
+Поправка Холма на прежние четыре строки full (справочно, m = {len(old)}; в семейства R11 эти сравнения не входят): p → p Холма — {holm_note(rows, old)}.
+Поправка Холма на все {len(ids)} строк full (справочно, m = {len(ids)}; итоговые версии заменяют прежние, но прежние строки остаются): {holm_note(rows)}.
 
 ## 2. 2022–2025
 
@@ -128,8 +142,23 @@ def md_text(res: dict) -> str:
 
 {window_table(rows, '2019')}
 
+## 4. 2017–2021 (подпериод разработки)
+
+{window_table(rows, '2017–2021')}
+
+## 5. По годам даты прогноза: разница, % (минус — LightGBM точнее)
+
+{year_matrix(rows, 'diff_pct')}
+
+## 6. По годам даты прогноза: p DM (односторонний, «LightGBM лучше HAR-J»)
+
+{year_matrix(rows, 'p1')}
+
+М17 обоих рядов, p двусторонний, лет и бумаг лучше по каждому году — `SRAV_HARJ.csv` (окна `2017`…`2025`). У года DM считается по рядам дат этого года (T — число дат года; в 2022 году строк за остановку торгов 28.02–23.03.2022 в панели нет).
+
 ## Оговорки
 - Одна пара на горизонт — не статистика: p DM — по одному ряду дат; при смене версии LightGBM строка пересчитывается, но не подбирается.
 - {sign_note(rows)}
-- p без поправки на число сравнений в окнах 2022–2025 и 2019 (двенадцать строк); поправка Холма дана только для full.
+- p без поправки на число сравнений во всех окнах, кроме full ({n_other} строк); поправка Холма дана только для full.
+- Итоговая версия h22 без сигнала (`H22-11.ENS.K`) на full не достигла цели 0,850 (см. `itog/ITOG.md`, раздел 11); сравнение с HAR-J — отдельный вопрос от цели.
 """

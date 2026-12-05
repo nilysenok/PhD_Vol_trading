@@ -14,7 +14,9 @@ import pytest
 REPO = pathlib.Path(__file__).resolve().parents[1]
 VOROTA = REPO / "docs/plany/lgbm/VOROTA.csv"
 RESULT = REPO / "docs/plany/lgbm/vorota/{}/VOROTA_REZULTAT.csv"
-PKG = {"H22-2.S3": "lgbm_h22f", "H1-5.VOL": "lgbm_h1f", "H22-11.ENS": "lgbm_h22g", "H22-18.ENSK1": "lgbm_h22k", "H5-7.SREZ": "lgbm_h5a"}
+PKG = {"H22-2.S3": "lgbm_h22f", "H1-5.VOL": "lgbm_h1f", "H22-11.ENS": "lgbm_h22g", "H22-18.ENSK1": "lgbm_h22k", "H5-7.SREZ": "lgbm_h5a",
+       "H22-11.ENS.K": "lgbm_h22m", "H22-18.ENSK1.K": "lgbm_h22m", "H1-5.OBA": "lgbm_h1g"}  # строки 5–8 ворот сессии (В14-ITOG): .K — пакет h22m, OBA — h1g
+PACKAGES = sorted(set(PKG.values()))
 
 
 def _last_rows() -> dict:
@@ -58,7 +60,9 @@ def problems() -> list:
 
 
 def test_opened_gates_found():
-    assert set(_opened()) == set(PKG), "охрана должна видеть все четыре открытых ворот"
+    """Число открытых ворот — по VOROTA.csv и результатам, а не слово в тексте: таблица пакетов обязана покрывать их все (и только их)."""
+    assert set(_opened()) == set(PKG), f"охрана должна видеть все {len(PKG)} открытых ворот таблицы пакетов: {sorted(set(_opened()) ^ set(PKG))}"
+    assert len(PKG) == 8 and len(PACKAGES) == 7
 
 
 def test_closure_sha_of_every_opened_gate_equals_recorded():
@@ -76,19 +80,70 @@ def _flip_byte(monkeypatch, suffix: str):
     monkeypatch.setattr(pathlib.Path, "read_bytes", read_bytes)
 
 
+# Байт в собственном `closure.py` пакета: какие ворота краснеют (замыкания вложены: h22f входит в h22g / h22k / h22m, h1f — в h1g и т. д.; измерено 05.12.2026).
+# Всегда краснеют ворота самого пакета (проверка ниже не зависит от этой таблицы); точный набор — структура замыканий, она заморожена вместе с воротами.
+OWN_HITS = {
+    "lgbm_h22f": {"H22-2.S3", "H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1", "H22-18.ENSK1.K"},
+    "lgbm_h1f": {"H1-5.VOL", "H1-5.OBA"},
+    "lgbm_h22g": {"H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1.K"},
+    "lgbm_h22k": {"H22-18.ENSK1"},
+    "lgbm_h22m": {"H22-11.ENS.K", "H22-18.ENSK1.K"},
+    "lgbm_h1g": {"H1-5.OBA"},
+    "lgbm_h5a": {"H5-7.SREZ"},
+}
+
+
+def _failed() -> set:
+    return {p.split(":")[0].split(" ")[0] for p in problems()}
+
+
+def test_every_package_of_the_table_has_a_mutant_row():
+    assert set(OWN_HITS) == set(PACKAGES)
+
+
+@pytest.mark.parametrize("pkg", PACKAGES)
+def test_mutant_byte_in_own_closure_file_of_every_gate_package_fails_guard(monkeypatch, pkg):
+    """Мутант на каждый пакет ворот: байт в `closure.py` пакета — красные ворота пакета (и вложенных); остальные не тронуты."""
+    assert problems() == []
+    _flip_byte(monkeypatch, f"models_v2/gl3v/{pkg}/closure.py")
+    failed = _failed()
+    own = {c for c, k in PKG.items() if k == pkg}
+    assert own <= failed, f"ворота {sorted(own - failed)} пакета {pkg} не заметили правки собственного файла"
+    assert failed == OWN_HITS[pkg]
+
+
 @pytest.mark.parametrize("suffix,hit", [
-    ("models_v2/gl3v/lgbm_itog/load.py", {"H1-5.VOL"}),            # причина дефекта: модуль lgbm_itog в замыкании h1
-    ("models_v2/gl3v/common/m17.py", set(PKG)),                      # общий модуль — во всех четырёх замыканиях
+    ("models_v2/gl3v/lgbm_itog/load.py", {"H1-5.VOL", "H1-5.OBA"}),    # причина дефекта: модуль lgbm_itog в замыканиях h1f и h1g (h1g входит в h1f)
+    ("models_v2/gl3v/lgbm_itog/calc.py", {"H1-5.VOL", "H1-5.OBA"}),
+    ("models_v2/gl3v/lgbm_itog/__init__.py", {"H1-5.VOL", "H1-5.OBA"}),
+    ("models_v2/gl3v/common/m17.py", set(PKG)),                      # общий модуль — во всех замыканиях таблицы
 ])
 def test_mutant_changed_closure_byte_fails_guard(monkeypatch, suffix, hit):
     assert problems() == []
     _flip_byte(monkeypatch, suffix)
-    failed = {p.split(":")[0].split(" ")[0] for p in problems()}
-    assert failed == hit
+    assert _failed() == hit
 
 
 def test_mutant_lgbm_itog_session_module_is_outside_h1f_closure(monkeypatch):
-    """Правка модулей таблиц вне замыкания (session, refs, render, tables) sha ворот не меняет."""
-    for name in ("session", "refs", "render", "tables", "__main__"):
-        _flip_byte(monkeypatch, f"models_v2/gl3v/lgbm_itog/{name}.py")
+    """Правка модулей таблиц вне замыкания (session, refs, render, tables и новые модули пакета, весь `lgbm_srav`) sha ворот не меняет."""
+    frozen = {"load.py", "calc.py", "__init__.py"}
+    own = sorted(f.name for f in (REPO / "models_v2/gl3v/lgbm_itog").glob("*.py") if f.name not in frozen)
+    assert {"session.py", "refs.py", "render.py", "tables.py", "__main__.py"} <= set(own)
+    for name in own:
+        _flip_byte(monkeypatch, f"models_v2/gl3v/lgbm_itog/{name}")
+    for f in (REPO / "models_v2/gl3v/lgbm_srav").glob("*.py"):
+        _flip_byte(monkeypatch, f"models_v2/gl3v/lgbm_srav/{f.name}")
     assert problems() == []
+
+
+FROZEN_SHA = {  # sha256 файлов пакета, входящих в замыкание h1f / h1g, в коммите ворот h1 9b63e9311 (`git show 9b63e9311:<путь> | shasum -a 256`)
+    "load.py": "3e521ca15e0d9162df7b03413150b2fe2320825bf9f10f3e7cee25b580b2e8ad",
+    "calc.py": "3477a92fd778474a27fcf765f730c52b4e762f72710ec10f19c49ced64960289",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+}
+
+
+def test_lgbm_itog_files_in_h1_closure_equal_gate_commit_bytes():
+    import hashlib
+    for name, sha in FROZEN_SHA.items():
+        assert hashlib.sha256((REPO / "models_v2/gl3v/lgbm_itog" / name).read_bytes()).hexdigest() == sha, name

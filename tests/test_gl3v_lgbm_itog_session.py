@@ -80,8 +80,8 @@ def test_sverka_session_known_answer_and_mutants(monkeypatch, what, kw, bad):
 
 
 def test_versii_session_rows_have_sha_and_real_file_matches():
-    rows = [v for v in tables.read_versions() if v["src"] == "session"]
-    assert [v["id"] for v in rows] == ["H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1"]
+    rows = [v for v in tables.read_versions() if v["src"] in tables.SESSION]
+    assert [v["id"] for v in rows] == ["H1-5.VOL", "H22-2.S3", "H22-11.ENS", "H22-18.ENSK1", "H1-5.OBA", "H5-7.SREZ", "H22-11.ENS.K", "H22-18.ENSK1.K"]   # В14-ITOG: + четыре итоговые
     for v in rows:
         sha = session.expected_sha(v["series_id"])
         p = load.REPO / v["path"]

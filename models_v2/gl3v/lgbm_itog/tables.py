@@ -9,7 +9,7 @@ import pandas as pd
 
 from ..common.m17_table import WINDOWS
 from ..t2019 import calc as t19calc
-from . import calc, load, refs, render, session
+from . import calc, itogovye as final, load, refs, render, session
 
 OUT = load.REPO / "docs/plany/lgbm/itog"
 VERSII = OUT / "VERSII.csv"
@@ -49,6 +49,8 @@ def one(ver: dict, root: Path) -> dict:
         frames, files = load.load_fix(entry, root)
     elif ver["src"] == "session":
         frames, files = session.load_session(ver["path"], session.expected_sha(ver["series_id"]))
+    elif ver["src"] == "session_seeds":  # ряд по зёрнам (H5-7.SREZ): потеря строки — среднее по зёрнам
+        frames, files = session.load_session_seeds(ver["path"], session.expected_sha(ver["series_id"]))
     else:
         frames, files = load.load_printed(ver["path"], root)
     L = load.build_L(frames)
@@ -74,8 +76,9 @@ def years_rows(rs: list) -> str:
     return csv_text(["id", "h", "year", "view_a_m17_of_year", "view_b_pool_of_year", "n_rows", "n_tickers", "n_dates"], rows)
 
 
-def rows_2019(rs: list) -> str:
-    """2019: (А) строки 2019 года ряда full — определение выпуска T2019; (Б) печатный ряд теста 2019 (обучение ≤ 2018); (В) цель."""
+def rows_2019(rs: list, extra: list = ()) -> str:
+    """2019: (А) строки 2019 года ряда full — определение выпуска T2019; (Б) печатный ряд теста 2019 (обучение ≤ 2018); (В) цель;
+    (Г) тест 2019 отдельным прогоном итоговых версий (`extra`, `final.t19_rows`; в конце файла)."""
     tg, rows = refs.targets2019(), []
     for r in rs:
         if r["ver"]["src"] == "printed":
@@ -86,6 +89,7 @@ def rows_2019(rs: list) -> str:
         p = t19calc.printed_row("LightGBM", h)
         rows.append([f"lightgbm_h{h}.parquet", h, "B: печатный ряд теста 2019 (test_2019)", f9(p["m17"]), f9(p["pool"]), p["n"], p["n_tickers"], f9(tg[h][1])])
         rows.append([f"таблица 3.5 / цель", h, "C: напечатано (табл. 3.5) и цель теста 2019", f9(tg[h][0]), f9(tg[h][1]), "", "", f9(tg[h][1])])
+    rows += list(extra)
     return csv_text(["id", "h", "definition", "view_a_m17", "view_b_pool", "n_rows", "n_tickers", "target_test2019"], rows)
 
 
@@ -94,16 +98,20 @@ def ok_row(vid, h, what, got, ref, src, tol) -> list:
     return [vid, h, what, f9(got), f9(ref), src, f"{tol:.1e}", f9(d), "ok" if d is not None and d <= tol else "FAIL"]
 
 
-BASE_OF = {1: "T3c5.F2f", 22: "T3c3.F3"}  # база версии сессии: ряд, с которым ворота сверяли свою «базу»
+BASE_OF = {1: "T3c5.F2f", 5: "UPR8.LG5.GF175", 22: "T3c3.F3"}  # база версии сессии: ряд, с которым ворота сверяли свою «базу»
 TOL_VOROTA = 1e-9
+SESSION = ("session", "session_seeds")  # источники рядов версий сессии (VERSII.csv, столбец src)
 
 
 def sverka_session(r: dict, rs: list) -> list:
-    """Версия сессии против `VOROTA_REZULTAT.csv` своего кандидата: М17 full и dev (1e-9), строки, даты, sha ряда; база — наша версия того же ряда."""
+    """Версия сессии против `VOROTA_REZULTAT.csv` своего кандидата: М17 full и dev (1e-9; у h5 dev — известный ответ пакета, 6e-7), строки, даты (если записаны),
+    sha ряда; база — наша версия того же ряда."""
     v, s, h = r["ver"], r["sum"], r["h"]
     ref, src = refs.vorota(v["id"]), f"vorota/{v['id']}/VOROTA_REZULTAT.csv"
-    out = [ok_row(v["id"], h, "М17 full", s["m17"], ref["m17_full"], src, TOL_VOROTA), ok_row(v["id"], h, "М17 dev", r["dev_m17"], ref["m17_dev"], src, TOL_VOROTA),
-           ok_row(v["id"], h, "строк full", float(len(r["L"])), float(ref["rows"]), src, 0.0), ok_row(v["id"], h, "дат full", float(r["L"]["date"].nunique()), float(ref["dates"]), src, 0.0)]
+    out = [ok_row(v["id"], h, "М17 full", s["m17"], ref["m17_full"], src, TOL_VOROTA), ok_row(v["id"], h, "М17 dev", r["dev_m17"], ref["m17_dev"], src, ref.get("dev_tol", TOL_VOROTA)),
+           ok_row(v["id"], h, "строк full", float(len(r["L"])), float(ref["rows"]), src, 0.0)]
+    if ref["dates"] is not None:
+        out.append(ok_row(v["id"], h, "дат full", float(r["L"]["date"].nunique()), float(ref["dates"]), src, 0.0))
     same = r["files"][0][1] == ref["series_sha256"]
     out.append([v["id"], h, "sha256 ряда = ворота", "", "", src, "", "", "ok" if same else "FAIL"])
     base = next(x for x in rs if x["ver"]["id"] == BASE_OF[h])
@@ -116,7 +124,7 @@ def sverka_rows(rs: list) -> list:
     out = []
     for r in rs:
         v, s, h = r["ver"], r["sum"], r["h"]
-        if v["src"] == "session":
+        if v["src"] in SESSION:
             out += sverka_session(r, rs)
         elif r["entry"] is not None:
             n = r["entry"]["numbers"]
@@ -162,11 +170,12 @@ def slozh_rows(rs: list) -> str:
 def build(root: Path) -> dict:
     """Все таблицы листа: {имя файла: текст}."""
     rs = [one(v, root) for v in read_versions()]
-    sv = sverka_rows(rs)
-    t = {"ITOG_SUMMARY.csv": summary_rows(rs), "ITOG_YEARS.csv": years_rows(rs), "ITOG_2019.csv": rows_2019(rs),
+    fin = final.compute(rs, root)  # итоговые версии: тест 2019 отдельным прогоном (T19K.csv, `lgbm_h5a`), таблица владельца
+    sv = sverka_rows(rs) + final.sverka_rows(rs, fin)
+    t = {"ITOG_SUMMARY.csv": summary_rows(rs), "ITOG_YEARS.csv": years_rows(rs), "ITOG_2019.csv": rows_2019(rs, final.t19_rows(rs, fin)),
          "ITOG_SVERKA.csv": csv_text(["id", "h", "quantity", "computed", "reference", "source", "tol", "abs_delta", "status"], sv),
-         "ITOG_FILES.csv": files_rows(rs), "ITOG_SLOZHNOST.csv": slozh_rows(rs)}
-    t["ITOG.md"] = render.md(rs, sv, t)
+         "ITOG_FILES.csv": files_rows(rs), "ITOG_SLOZHNOST.csv": slozh_rows(rs), "ITOG_VLADELEC.csv": final.owner_csv(fin), "ITOG_FINAL.csv": final.final_csv(fin)}
+    t["ITOG.md"] = render.md(rs, sv, t, fin)
     return t
 
 

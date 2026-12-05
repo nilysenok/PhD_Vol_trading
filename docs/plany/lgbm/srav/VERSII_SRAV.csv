@@ -3,3 +3,7 @@ H1-5.VOL,1,KL0,session,sha256:aa546a9997229c9443ba59eb362c589999dbde2905cb7cdd03
 UPR8.LG5.GF175,5,KL1,fix,UPR8.LG5.GF175,
 H22-11.ENS,22,KL0,session,sha256:87ab4c087aeeeae44e6569f44e69a9f65044e1fcfa41d1952d8f946cb88afdca,data/regen/gl3v_lgbm/h22g/H22-11.ENS.full.h22.parquet
 H22-18.ENSK1,22,KL0,session,sha256:e6f543e4e719651075edfb06843daf9bfb08d9ca1450f961fd547a6af4d7dab2,data/regen/gl3v_lgbm/h22k/H22-18.ENSK1.full.h22.parquet
+H1-5.OBA,1,KL0,session,sha256:200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet
+H5-7.SREZ,5,KL1,session_seeds,sha256:f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet
+H22-11.ENS.K,22,KL0,session,sha256:955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet
+H22-18.ENSK1.K,22,KL0,session,sha256:c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet
