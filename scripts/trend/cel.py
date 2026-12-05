@@ -1,6 +1,7 @@
 """Т-004, Л19–Л21: движок изменённых правил S3/S4. Команды: `--run krug1` (300 точек круга 1 на разработке ≤ 30.12.2021), `--run krug2` (точки круга 2, семейства A–H),
 `--run krug3` (107 точек круга 3, семейства I–L, на барах из часовых), `--run krug4` (102 точки круга 4, семейства M–Q: отбор бумаг, веса 1/N, столбец реестра `dd_port`),
-`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–4; в Л19–Л22 на данных не запускалась), `--check` (пересборка CEL_KRUG1–4.md, сверка с реестром,
+`--run krug5` (62 точки круга 5, семейства U–Y: край отбора, двойной моментум, смена стороны по состоянию рынка; `cel_cmd5.py`),
+`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–5; в Л19–Л23 на данных не запускалась), `--check` (пересборка CEL_KRUG1–5.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
+import cel_cmd5 as C5  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -28,6 +30,7 @@ import cel_run as R  # noqa: E402
 import cel_run2 as R2  # noqa: E402
 import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
+import cel_run5 as R5  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
@@ -65,7 +68,8 @@ def cmd_doc():
     d, h, idx, rate, _ = load_dev()
     write_dannye(d, h, idx, rate)
     df_all = R.read_reestr()
-    df, d4 = R4.split4(df_all)                                                 # документы кругов 1–3 — по строкам кругов 1–3 (круг 4 их не меняет)
+    df14, d5 = R5.split5(df_all)                                               # документы кругов 1–4 — по строкам кругов 1–4 (круг 5 их не меняет)
+    df, d4 = R4.split4(df14)                                                   # документы кругов 1–3 — по строкам кругов 1–3 (круг 4 их не меняет)
     DOC.DOC.write_text(DOC.build(R2.split_reestr(df)[0]), encoding="utf-8")
     print("CEL_KRUG1.md пересобран")
     if DOC2.DANNYE2.exists():
@@ -78,9 +82,11 @@ def cmd_doc():
         print("CEL_KRUG3.md пересобран")
     if len(d4):
         mk3 = D3.build_market3(h, idx, "razrabotka", D.last_day("razrabotka"), rate)
-        save_series4(mk3, df_all)
-        DOC4.DOC4.write_text(DOC4.build(df_all), encoding="utf-8")
+        save_series4(mk3, df14)
+        DOC4.DOC4.write_text(DOC4.build(df14), encoding="utf-8")
         print("CEL_KRUG4.md пересобран")
+    if msg := C5.doc5_if_run(df_all, d5):
+        print(msg)
 
 
 def cmd_run2():
@@ -202,8 +208,10 @@ def cmd_run(what):
         return cmd_run3()
     if what == "krug4":
         return cmd_run4()
+    if what == "krug5":
+        return C5.cmd_run5()
     if what != "krug1":
-        raise SystemExit("--run: krug1, krug2, krug3 или krug4")
+        raise SystemExit("--run: krug1, krug2, krug3, krug4 или krug5")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -344,7 +352,8 @@ def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
         df_all = R.read_reestr()
-        df, d4 = R4.split4(df_all)                                             # документы и проверки кругов 1–3 — по строкам кругов 1–3 (как до круга 4)
+        df14, d5 = R5.split5(df_all)                                           # документы и проверки кругов 1–4 — по строкам кругов 1–4 (как до круга 5)
+        df, d4 = R4.split4(df14)                                               # документы и проверки кругов 1–3 — по строкам кругов 1–3 (как до круга 4)
         d1, d2 = R2.split_reestr(df)
         df12, d3 = R3.split3(df)
         bad += check_reestr(d1)
@@ -369,8 +378,12 @@ def cmd_check():
             bad += check_reestr4(df, d4)
             if not DOC4.DOC4.exists():
                 bad.append("CEL_KRUG4.md нет")
-            elif not bad and DOC4.DOC4.read_text(encoding="utf-8") != DOC4.build(df_all):
+            elif not bad and DOC4.DOC4.read_text(encoding="utf-8") != DOC4.build(df14):
                 bad.append("CEL_KRUG4.md не совпадает с пересборкой из реестра")
+        if len(d5):
+            bad += C5.check_reestr5(df14, d5)
+            if not bad:
+                bad += C5.check_doc5(df_all)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
     for b in bad:

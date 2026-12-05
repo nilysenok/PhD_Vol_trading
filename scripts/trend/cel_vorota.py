@@ -2,7 +2,7 @@
 
 Условия: пара есть в `cel/propuska.csv` (строку вписывает дирижёр после независимой проверки); пары нет в `cel/vorota.csv` (один раз на пару).
 Счёт: 03.01.2022 … 03.02.2026 (история до 2022 — только прогрев индикаторов), оба исполнения, ставка — ряд диссертации (`kr_diss`).
-Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`. Любая пара точек кругов 1–4; для точек кругов 3–4 с весами 1/N
+Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`. Любая пара точек кругов 1–5 (Л23: круг 5 — `cel_run5.wides5`); для точек кругов 3–5 с весами 1/N
 справочно просадка портфеля `dd_port` — в `cel/vorota_dop.csv` (формат `vorota.csv` и его строки не меняются).
 """
 from __future__ import annotations
@@ -17,11 +17,12 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
-import cel_grid4 as G4  # noqa: E402
+import cel_grid5 as G5  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
+import cel_run5 as R5  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 
 PROPUSK = R.CEL / "propuska.csv"
@@ -41,8 +42,8 @@ def read_rows(path):
 
 
 # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
-# (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4.
-OPENED_BEFORE = {2: 0, 3: 2, 4: 4}
+# (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7}
 
 
 def opened_pairs(krug, path=VOROTA):
@@ -63,9 +64,9 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G4.all_by_name4()                                                 # точки кругов 1–4
+    g = G5.all_by_name5()                                                 # точки кругов 1–5
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–4 или {s4!r} не точка S4 кругов 1–4")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–5 или {s4!r} не точка S4 кругов 1–5")
     return g[s3], g[s4]
 
 
@@ -81,7 +82,7 @@ def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
     res = {}
     gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R4.wides4(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
+        wc, wn = R5.wides5(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
         if R4.is_nw(pt):                                                 # веса 1/N кругов 3–4: справочно просадка портфеля (в `vorota.csv` не идёт — `vorota_dop.csv`)
             r["dd_port"] = R4.port_dd(wc, WIN)
