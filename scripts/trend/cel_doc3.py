@@ -172,8 +172,8 @@ def data_text(c):
 
 
 def opened_pairs():
-    """Имена уже открывавшихся пар (`cel/vorota.csv`): только пары (s3, s4), чтобы пропустить их при выборе; значения открытий не читаются."""
-    return [(r["s3"], r["s4"]) for r in V.read_rows(V.VOROTA)]
+    """Имена пар, открытых до названия вариантов круга 3 (первые строки `cel/vorota.csv`), чтобы пропустить их при выборе; значения открытий не читаются."""
+    return V.opened_pairs(3)
 
 
 def build(df, root=R.CEL, opened=None):

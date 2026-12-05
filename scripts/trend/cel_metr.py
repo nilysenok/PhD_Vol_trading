@@ -139,6 +139,17 @@ def ticker_rows(w, rows, tickers):
     return pd.DataFrame(out)
 
 
+def dd_port(w, rows):
+    """Просадка ПОРТФЕЛЯ (справочно, круги 3–4 с весами 1/N): позиции Wide уже умножены на scale = 17/N, дневная доходность портфеля = среднее по 17 бумагам (G − C);
+    наибольшее падение накопленной суммы от прежнего максимума, % (знак минус) — та же формула, что у просадки бумаги (`a_itog_lib.ticker_stats`), но по ряду портфеля."""
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+    if not len(net):
+        return 0.0
+    cum = np.cumsum(net)
+    x = round(float(np.max(np.maximum.accumulate(cum) - cum)) * 100, 2)
+    return -x if x else 0.0
+
+
 def indicators(w, rows, kr, tickers):
     """Шесть показателей окна: sharpe, ret, expo, tpy, dd, wr (определения a_itog_lib; Шарп — `sharpe`)."""
     agg = AI.agg_indicators(ticker_rows(w, rows, tickers))["X"]

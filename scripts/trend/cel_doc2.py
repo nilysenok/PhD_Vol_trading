@@ -217,5 +217,5 @@ def build(df, root=R.CEL, opened=None):
     dannye = json.loads((root / "dannye_krug2.json").read_text(encoding="utf-8"))
     vy = (root / "vyvody_krug2.md").read_text(encoding="utf-8") if (root / "vyvody_krug2.md").exists() else ""
     if opened is None:
-        opened = [(r["s3"], r["s4"]) for r in V.read_rows(V.VOROTA)]
+        opened = V.opened_pairs(2)
     return render(df, dannye, vy, root, opened)

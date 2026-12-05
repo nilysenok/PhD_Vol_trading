@@ -2,7 +2,8 @@
 
 Условия: пара есть в `cel/propuska.csv` (строку вписывает дирижёр после независимой проверки); пары нет в `cel/vorota.csv` (один раз на пару).
 Счёт: 03.01.2022 … 03.02.2026 (история до 2022 — только прогрев индикаторов), оба исполнения, ставка — ряд диссертации (`kr_diss`).
-Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`.
+Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`. Любая пара точек кругов 1–4; для точек кругов 3–4 с весами 1/N
+справочно просадка портфеля `dd_port` — в `cel/vorota_dop.csv` (формат `vorota.csv` и его строки не меняются).
 """
 from __future__ import annotations
 
@@ -16,10 +17,11 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
-import cel_grid3 as G3  # noqa: E402
+import cel_grid4 as G4  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
+import cel_run4 as R4  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 
 PROPUSK = R.CEL / "propuska.csv"
@@ -38,6 +40,16 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
+# Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
+# (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4.
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4}
+
+
+def opened_pairs(krug, path=VOROTA):
+    """Имена пар (S3, S4), открытых до названия вариантов круга `krug`; значения открытий не читаются."""
+    return [(r["s3"], r["s4"]) for r in read_rows(path)[:OPENED_BEFORE[krug]]]
+
+
 def check_pass(s3, s4, path=PROPUSK):
     """Пропуск: строка пары с заполненными `data` и `proveril`. Нет файла или строки — отказ."""
     ok = [r for r in read_rows(path) if r.get("s3") == s3 and r.get("s4") == s4 and r.get("data", "").strip() and r.get("proveril", "").strip()]
@@ -51,9 +63,9 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G3.all_by_name3()                                                 # точки кругов 1–3
+    g = G4.all_by_name4()                                                 # точки кругов 1–4
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–3 или {s4!r} не точка S4 кругов 1–3")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–4 или {s4!r} не точка S4 кругов 1–4")
     return g[s3], g[s4]
 
 
@@ -69,8 +81,10 @@ def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
     res = {}
     gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R3.wides3(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
+        wc, wn = R4.wides4(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
+        if R4.is_nw(pt):                                                 # веса 1/N кругов 3–4: справочно просадка портфеля (в `vorota.csv` не идёт — `vorota_dop.csv`)
+            r["dd_port"] = R4.port_dd(wc, WIN)
         res[pt.strat] = r
         if outdir is not None:
             R.save_series(Path(outdir) / f"{pt.name}.parquet", wc, wn, WIN)
@@ -112,4 +126,24 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
         if new:
             w.writeheader()
         w.writerow(row)
-    return row
+    return {**row, **write_dop(vp.parent / DOP_NAME, row, res)}
+
+
+DOP_NAME = "vorota_dop.csv"
+DOP_COLS = ["num", "time", "s3", "s4", "S3_dd_port", "S4_dd_port"]
+
+
+def write_dop(path, row, res):
+    """Просадка портфеля (справочно) для точек с весами 1/N кругов 3–4 — отдельный файл рядом с `vorota.csv` (его формат и строки не меняются; только дописывание).
+    Нет таких точек в паре — файл не трогается. Возвращает {S3_dd_port, S4_dd_port} (пусто — нет)."""
+    dd = {f"{s}_dd_port": res[s]["dd_port"] for s in ("S3", "S4") if "dd_port" in res[s]}
+    if not dd:
+        return {}
+    path = Path(path)
+    new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=DOP_COLS)
+        if new:
+            w.writeheader()
+        w.writerow({"num": row["num"], "time": row["time"], "s3": row["s3"], "s4": row["s4"], **dd})
+    return dd
