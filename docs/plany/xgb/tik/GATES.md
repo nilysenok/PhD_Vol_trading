@@ -142,7 +142,7 @@ EVIDENCE: закрыт перепроверкой дирижёра 05.12 06:21 �
 ### G23. Очередь: T6b,T6v → T4b_* → T6_4b_* → T4_* → T6_4_* после st2.pid и krug1.pid
 CHECK: `cat data/regen/gl3v/XGBTIK/logs/st3_queue.log`; `PROGRESS_st3_ochered.txt`
 EXPECT: «КОНЕЦ очереди»; по 459 из 459
-EVIDENCE: pending (ждёт; pid `logs/st3_queue.pid`)
+EVIDENCE: закрыт перепроверкой дирижёра 05.12 08:40 — T6b, T6v, T4b_2, T4b_3, T4b_4, T6_4b_2/3/4, T4_2, T4_3, T4_4, T6_4_2/3/4: по 459 из 459 ячеек; `grep -c ОШИБКА` в `st3_queue.log` и `st3b.log` = 0. Очередь была остановлена дирижёром 04.12 22:01 на T4b_4 (415 из 459) и возобновлена 05.12 06:19 той же командой `st3_run` (pid `logs/st3b.pid`, `PROGRESS_st3b.txt`); готовые ячейки переиспользованы по ключу кэша (ранее: «ждёт; pid `logs/st3_queue.pid`»)
 
 ### G24. Т9 (опорный уровень): тождество base_margin, правило замены, экстраполяция, 8+ мутантов
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st4_marzha.py tests/test_gl3v_xgbtik_st4_mutanty.py -q`
