@@ -46,18 +46,24 @@ def _celi():
     return M.prochitat_celi()
 
 
-def postroit(tabl=T.TABL):
-    """Читает таблицы кругов и m_validaciya.csv, пишет m_vybor_po_validacii.csv; возвращает таблицу."""
-    tabl = Path(tabl)
-    vse = T2.vse_krugi(tabl)
-    val = T2.chitat_validaciyu(tabl)
+def sobrat(vse, val):
+    """Таблица выбора по 2018–2021 из таблиц кругов vse и таблицы валидации val (DataFrame; столбцы с суффиксом _2018_2021) —
+    ровно то, что пишется в m_vybor_po_validacii.csv (круглённая до 6 знаков, целые столбцы). Пустые входы — пустая таблица."""
     if not len(vse) or not len(val):
-        return pd.DataFrame(columns=KOLONKI)
+        return pd.DataFrame(columns=KOLONKI), pd.DataFrame(columns=KOLONKI)
     vse = vse.drop(columns=[c for c in T2.VALID_KOLONKI if c in vse.columns])
     d = vse.merge(val[["hash"] + T2.VALID_KOLONKI], on="hash", how="inner").drop_duplicates("hash", keep="last")
     f = stroki(d)
     g = f.round(6)
     g["krug"] = g["krug"].astype("Int64")  # целое (у строки пары пусто), а не «2.0»
     g["vhodov_vsego_2018_2021"] = g["vhodov_vsego_2018_2021"].astype("Int64")
-    g.to_csv(tabl / "m_vybor_po_validacii.csv", index=False)
+    return f, g
+
+
+def postroit(tabl=T.TABL):
+    """Читает таблицы кругов и m_validaciya.csv, пишет m_vybor_po_validacii.csv; возвращает таблицу."""
+    tabl = Path(tabl)
+    f, g = sobrat(T2.vse_krugi(tabl), T2.chitat_validaciyu(tabl))
+    if len(g):
+        g.to_csv(tabl / "m_vybor_po_validacii.csv", index=False)
     return f

@@ -22,6 +22,14 @@ ZHURNAL = """# Журнал
   1. Вариант без входа — пустой.
   2. Улучшение — снижение не меньше чем на 0,01.
 - следующая строка не цитируется
+
+## Д-011 · 05.12.2026 — итог круга 2
+- Своя ошибка не цитируется.
+- Толкования (класс B):
+  1. Последний бар периода — цена первого бара следующего года.
+  2. Порог голосования не меняется.
+  4. Других схем весов не ввожу.
+- Вопрос аналитика не цитируется.
 """
 ZAGOLOVOK = (["krug", "nomer", "strategiya", "gruppa", "otlichie", "hash", "chestnyj"] + C.POKAZ
              + ["otkl_" + p for p in C.POKAZ] + ["mera_strategii", "sharpe_vyshe_nulya", "bumag_bez_pozicij", "vhodov_vsego",
@@ -62,19 +70,36 @@ def zapisat_celi(diap):
     zapisat(Path(diap) / "celi_chestnyj.csv", ["strategiya", "pokazatel", "znachenie"], rows)
 
 
-def zapisat_reestr(diap, mera0="1.5", n1=2, n2=0):
-    """Реестр: строка круга 0 (честная, мера mera0), n1 строк круга 1 и n2 строк круга 2 на каждую стратегию."""
-    z = ["data_vremya", "hash", "opisanie", "mera", "planka", "chestnyj", "krug", "strategiya"]
-    rows = [{"data_vremya": "2026-12-04 10:00:00", "hash": "e1", "opisanie": "{}", "mera": mera0, "planka": "нет",
-             "chestnyj": "да", "krug": "0", "strategiya": ""}]
-    for krug, n in ((1, n1), (2, n2)):
-        rows += [{"data_vremya": "2026-12-05 10:00:00", "hash": f"x{krug}{i}{s}", "opisanie": "{}", "mera": "1.0",
-                  "planka": "нет", "chestnyj": "да", "krug": str(krug), "strategiya": s}
-                 for s in C.STRATEGII for i in range(n)]
-    zapisat(Path(diap) / "reestr_popytok.csv", z, rows)
+REESTR_ZAG = (["data_vremya", "hash", "opisanie", "mera", "planka", "chestnyj", "krug", "strategiya"]
+              + [f"{s}_{p}" for s in C.STRATEGII for p in C.POKAZ])
 
 
-def postroit(tmp_path, krug1=None, krug2=None, mera0="1.5", reestr=True, zhurnal=True):
+def perezapisat_reestr(diap, mera0="1.5", nechestnyh=0):
+    """Реестр из таблиц вариантов каталога: строка круга 0 (честная, мера mera0, показатели 9 — ни с чем не совпадают),
+    `nechestnyh` нечестных строк круга 0 и по строке на каждую строку таблиц `m_krug<N>_varianty.csv` (хэш, мера и показатели
+    своей стратегии — из таблицы, как в настоящем реестре)."""
+    def ryad(**kw):
+        return {"data_vremya": "2026-12-05 10:00:00", "opisanie": "{}", "planka": "нет", **kw}
+
+    devyat = {f"{s}_{p}": "9.0" for s in C.STRATEGII for p in C.POKAZ}
+    rows = [ryad(hash="e1", mera=mera0, chestnyj="да", krug="0", strategiya="", **devyat)]
+    rows += [ryad(hash=f"n{i}", mera="2.0", chestnyj="нет", krug="0", strategiya="", **{k: str(i + 20) for k in devyat})
+             for i in range(nechestnyh)]
+    for f in sorted((Path(diap) / "tables").glob("m_krug*_varianty.csv")):
+        for r in chitat(f):
+            rows.append(ryad(hash=r["hash"], mera=r["mera_strategii"], chestnyj=r["chestnyj"], krug=r["krug"],
+                             strategiya=r["strategiya"], **{f"{r['strategiya']}_{p}": r[p] for p in C.POKAZ}))
+    zapisat(Path(diap) / "reestr_popytok.csv", REESTR_ZAG, rows)
+
+
+def zapisat_krug(diap, krug, rows, shapka, reestr=True):
+    """Таблица вариантов круга и (по умолчанию) реестр, пересобранный из всех таблиц каталога."""
+    zapisat(Path(diap) / "tables" / f"m_krug{krug}_varianty.csv", shapka, rows)
+    if reestr:
+        perezapisat_reestr(diap)
+
+
+def postroit(tmp_path, krug1=None, krug2=None, mera0="1.5", reestr=True, zhurnal=True, nechestnyh=0):
     """Минимальный каталог `diap`: цели, круг 1 (и круг 2), реестр, журнал. По умолчанию в круге 1 по три варианта на стратегию:
     № 1 база, № 2 лучше базы, № 3 пустой (входов 0, все показатели 0)."""
     diap = Path(tmp_path) / "diap"
@@ -91,7 +116,7 @@ def postroit(tmp_path, krug1=None, krug2=None, mera0="1.5", reestr=True, zhurnal
     if krug2 is not None:
         zapisat(diap / "tables" / "m_krug2_varianty.csv", ZAGOLOVOK + ["pustoj", "sharpe_ew_2018_2021", "vhodov_vsego_2018_2021"], krug2)
     if reestr:
-        zapisat_reestr(diap, mera0, n1=len(krug1) // 2, n2=len(krug2 or []) // 2)
+        perezapisat_reestr(diap, mera0, nechestnyh)
     if zhurnal:
         (diap / "ZHURNAL.md").write_text(ZHURNAL, encoding="utf-8")
     return diap

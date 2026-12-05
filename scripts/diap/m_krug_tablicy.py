@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import l7_ocenka as O  # noqa: E402
@@ -66,6 +67,40 @@ def tablica_pary(krug, df, put=TABL / "m_pary.csv", vse=None):
     itog = pd.concat([starye, kruglye], ignore_index=True)
     itog.round(6).to_csv(put, index=False)
     return itog
+
+
+def luchshij_staroe(df):
+    """Правило ДО Д-010 (круг 1, M2): лучший вариант стратегии — наименьшая мера среди ВСЕХ строк, пустой вариант тоже может быть
+    лучшим; равенство — меньший номер. Нужно, чтобы строки «до Д-010» воспроизводились командой, а не жили в файле как есть."""
+    return {s: g.sort_values(["mera_strategii", "nomer"]).iloc[0] for s, g in df.groupby("strategiya")}
+
+
+def stroka_pary_staraya(krug, df):
+    lu = luchshij_staroe(df)
+    m = max(lu["S5"]["mera_strategii"], lu["S6"]["mera_strategii"])
+    return {"krug": krug, "nomer_S5": lu["S5"]["nomer"], "nomer_S6": lu["S6"]["nomer"],
+            "mera_S5": lu["S5"]["mera_strategii"], "mera_S6": lu["S6"]["mera_strategii"], "mera": m,
+            "planka": planka_pary(m, lu["S5"]["sharpe_ew"], lu["S6"]["sharpe_ew"]), "pravilo": PRAVILO_STAROE}
+
+
+def pary_iz_tablic(tablicy, vse):
+    """m_pary.csv с нуля из таблиц вариантов кругов {номер круга: DataFrame} и их объединения vse: две строки «до Д-010» (круг 1 и
+    «все» — тогда существовал один круг), затем строка по Д-010 на каждый круг и строка «все» по Д-010. Тот же порядок и
+    округление, что у tablica_pary."""
+    starye = [stroka_pary_staraya("1", tablicy[1]), stroka_pary_staraya("все", tablicy[1])]
+    novye = [{**stroka_pary(str(n), tablicy[n]), "pravilo": PRAVILO_NOVOE} for n in sorted(tablicy)]
+    novye.append({**stroka_pary("все", vse), "pravilo": PRAVILO_NOVOE})
+    return pd.DataFrame(starye + novye).round(6)
+
+
+def poziciya_na_poslednem_bare(kesh, itog):
+    """Число бумаг с ненулевой позицией на закрытии последнего бара периода печати (30.12.2025, O.P1_END): толкование 1 записи
+    Д-011 — доходность такой позиции в оценке считается по цене 05.01.2026. itog — {бумага: (номер первого бара, позиции)}."""
+    chislo, konec = 0, O.P1_END.to_datetime64().astype("datetime64[D]")
+    for t, (i0, pos) in itog.items():
+        i = int(np.searchsorted(kesh.daty(t), konec, side="right")) - 1  # последний бар не позже 30.12.2025
+        chislo += int(i >= i0 and pos[i - i0] != 0)
+    return chislo
 
 
 def tekst_konfiga(kesh, s, cfg):

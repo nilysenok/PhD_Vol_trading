@@ -1,23 +1,17 @@
-"""M5: параметры конфигурации словами (по легенде OTCHET_A.md) из строки `tables/m_luchshij_po_tikeram.csv`:
-«2022-01-01: sig(...) rm(...) ex(...) (+9 других) | 2023-01-01: ...». Значение, которого нет в словаре, не прячется:
-оно выводится как «параметр = значение»."""
-import re
+"""M5/M6b: параметры конфигурации словами (по легенде OTCHET_A.md) из строк `tables/m_luchshij_parametry.csv` (столбцы
+`sig.*`, `rm.*`, `ex.*`, место в ансамбле, дата переотбора). Значение, которого нет в словаре, не прячется: оно выводится как
+«параметр = значение»; тип выхода, которого нет в легенде, — отказ."""
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from l9_format import data_slovami  # noqa: E402
 from l9_parametry import _BIAS, _PER, _SL, _TP, _TYP  # noqa: E402  (словари легенды OTCHET_A.md)
 
-_ZAPIS = re.compile(r"^(\d{4}-\d\d-\d\d): sig\((.*?)\) rm\((.*?)\) ex\((.*?)\)(?: \(\+(\d+) других\))?$")
-
 
 class NeRazobrano(Exception):
     pass
-
-
-def _pary(s):
-    return dict(kv.split("=", 1) for kv in s.split(",")) if s else {}
 
 
 def _zap(x):
@@ -73,24 +67,46 @@ def _ispolnenie(d):
     return "; ".join(s + _ostalnoe(d, izv))
 
 
-def slovami(stroka, est_polnyj_sostav):
-    """Параметры первой конфигурации ансамбля по годам словами; одинаковые подряд идущие годы слиты. Остаток ансамбля —
-    ссылкой на tables/m_luchshij_parametry.csv (если файл есть) или пометкой «не выведен»."""
-    gruppy, ostalo = [], None
-    for chast in stroka.split(" | "):
-        m = _ZAPIS.match(chast)
-        if not m:
-            raise NeRazobrano(f"строка параметров не разобрана: «{chast[:80]}»")
-        god, sig, rm, ex, plus = m.groups()
-        tekst = f"{_signal(_pary(sig))}. Выход: {_vyhod(_pary(rm))}. Слой исполнения: {_ispolnenie(_pary(ex))}."
-        ostalo = plus if plus is not None else ostalo
+def _norma(v):
+    """«60.0» → «60», «0.30» → «0.3»; нечисловое — как есть."""
+    try:
+        d = Decimal(v)
+    except InvalidOperation:
+        return v
+    return format(d.normalize(), "f") if d.is_finite() else v
+
+
+def konfig_iz_stroki(r):
+    """Строка `tables/m_luchshij_parametry.csv` → {'sig', 'rm', 'ex'}: поля ступени без пустых ячеек. Пустое «безубыток по триггеру»
+    у выхода по ATR — это «нет триггера» (None)."""
+    d = {st: {k[len(st) + 1:]: _norma(v) for k, v in r.items() if k.startswith(st + ".") and v != ""} for st in ("sig", "rm", "ex")}
+    if d["rm"].get("_rm_type") == "atr":
+        d["rm"].setdefault("breakeven_trigger", "None")
+    return d
+
+
+def tekst_konfiguracii(d):
+    """Одна конфигурация словами по легенде OTCHET_A.md: сигнал, выход, слой исполнения."""
+    return f"{_signal(d['sig'])}. Выход: {_vyhod(d['rm'])}. Слой исполнения: {_ispolnenie(d['ex'])}."
+
+
+def parametry_po_datam(stroki):
+    """Строки одной бумаги одного варианта (все даты, все места ансамбля) → (текст, сколько ещё конфигураций в ансамбле).
+    Берётся конфигурация с места 1 на каждую дату переотбора; одинаковые подряд — «с даты по дату». Дата без конфигурации
+    (bez_pozicii = да) — «позиций нет»."""
+    po_date = {}
+    for r in stroki:
+        po_date.setdefault(r["data_pereotbora"], []).append(r)
+    gruppy, ostalo = [], set()
+    for data in sorted(po_date):
+        z = po_date[data]
+        pervye = [r for r in z if r["mesto_v_ansamble"] == "1"]
+        tekst = tekst_konfiguracii(konfig_iz_stroki(pervye[0])) if pervye else "ансамбль не набран, позиций нет."
+        ostalo.add(len([r for r in z if r["mesto_v_ansamble"] != ""]) - 1 if pervye else 0)
         if gruppy and gruppy[-1][2] == tekst:
-            gruppy[-1][1] = god
+            gruppy[-1][1] = data
         else:
-            gruppy.append([god, god, tekst])
+            gruppy.append([data, data, tekst])
     res = " ".join((f"С {data_slovami(a)}: " if a == b else f"С {data_slovami(a)} по {data_slovami(b)} (на каждом переотборе те же): ")
                    + t for a, b, t in gruppy)
-    if ostalo:
-        res += (f" Ещё {ostalo} конфигураций ансамбля — в `tables/m_luchshij_parametry.csv`." if est_polnyj_sostav
-                else f" Ещё {ostalo} конфигураций ансамбля: полный состав ещё не выведен.")
-    return res
+    return res, ostalo

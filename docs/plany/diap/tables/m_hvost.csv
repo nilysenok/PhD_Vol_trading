@@ -1,0 +1,5 @@
+rol,strategiya,krug,nomer,hash,data_nachala,data_konca,sessij,dohodnost_torgovaya_pct,vhodov,dnej_v_pozicii,bumag_torgovalo,pometka
+luchshij_po_mere,S5,2,209,cf20ae996b91c5f2,2026-01-05,2026-02-03,27,0.01534,1,1,1,только смотреть; в выборе не участвует
+luchshij_po_mere,S6,3,307,661879040c38136f,2026-01-05,2026-02-03,27,-0.005882,1,1,1,только смотреть; в выборе не участвует
+vybran_po_2018_2021,S5,3,318,7bcd057e9adac5e5,2026-01-05,2026-02-03,27,0.0,0,0,0,только смотреть; в выборе не участвует
+vybran_po_2018_2021,S6,3,315,a63ceb9610add50e,2026-01-05,2026-02-03,27,-0.118782,3,6,3,только смотреть; в выборе не участвует

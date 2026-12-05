@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd  # noqa: E402
 
 import l7_ocenka as O  # noqa: E402
+import m_klyuchi as KL  # noqa: E402
 import m_krug as K  # noqa: E402
 import m_krug_tablicy as T  # noqa: E402
 import m_otbor as M  # noqa: E402
@@ -23,29 +24,30 @@ def sharpe_vyshe_nulya(sharpe):
     return "да" if sharpe > 0 else "нет"
 
 
-def chitat_validaciyu(tabl=T.TABL):
-    """Таблица m_validaciya.csv (нет файла — пустая); при нескольких строках одного хэша берётся последняя."""
+def chitat_validaciyu(tabl=T.TABL, tablica=None):
+    """Таблица m_validaciya.csv (нет файла — пустая) или готовая tablica (DataFrame, пересборка в памяти); при нескольких строках
+    одного хэша берётся последняя (повторная строка — пересчёт при новом ключе входов)."""
     put = Path(tabl) / "m_validaciya.csv"
-    if not put.exists():
+    if tablica is None and not put.exists():
         return pd.DataFrame(columns=["hash"] + VALID_KOLONKI)
-    f = pd.read_csv(put).drop_duplicates("hash", keep="last")
+    f = (pd.read_csv(put) if tablica is None else tablica).drop_duplicates("hash", keep="last")
     return f.rename(columns={k: f"{k}{R.SUFFIKS}" for k in M.POKAZ + ["vhodov_vsego"]})  # в таблицах кругов — с суффиксом
 
 
-def vse_krugi(tabl=T.TABL):
-    """Таблицы вариантов всех кругов (m_krug<N>_varianty.csv) одной таблицей; столбец pustoj есть всегда."""
-    kuski = []
-    for p in sorted(Path(tabl).glob("m_krug*_varianty.csv")):
-        f = pd.read_csv(p)
+def vse_krugi(tabl=T.TABL, tablicy=None):
+    """Таблицы вариантов всех кругов (m_krug<N>_varianty.csv) одной таблицей; столбец pustoj есть всегда. tablicy — готовые
+    таблицы кругов (DataFrame, как после чтения файла; пересборка в памяти) вместо файлов tabl."""
+    kuski = list(tablicy) if tablicy is not None else [pd.read_csv(p) for p in sorted(Path(tabl).glob("m_krug*_varianty.csv"))]
+    for f in kuski:
         if "pustoj" not in f.columns:
             f["pustoj"] = ["да" if x == 0 else "нет" for x in f["vhodov_vsego"]]
-        kuski.append(f)
     return pd.concat(kuski, ignore_index=True) if kuski else pd.DataFrame()
 
 
-def _luchshaya_proshlyh(krug, tabl):
-    """{стратегия: наименьшая мера среди непустых вариантов кругов до krug} по таблицам кругов."""
-    vse = vse_krugi(tabl)
+def _luchshaya_proshlyh(krug, tabl, prezhnie=None):
+    """{стратегия: наименьшая мера среди непустых вариантов кругов до krug} по таблицам кругов (файлы или prezhnie — DataFrame
+    таблиц прежних кругов в памяти)."""
+    vse = vse_krugi(tabl) if prezhnie is None else prezhnie
     if not len(vse):
         return {}
     pr = T.nepustye(vse[vse["krug"] < krug])
@@ -58,10 +60,24 @@ def _stroka_reestra(po_hashu, h, krug):
     return ([r for r in rows if r["krug"] == str(krug)] or rows)[-1]
 
 
-def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL):
+def _sverit_klyuchi(spisok, po_hashu, krug, valid, klyuchi):
+    """Подстановка столбцов 2018–2021: для каждого варианта, чьи показатели берутся из таблицы валидации, ключи входов строки
+    реестра и строки валидации должны действовать при текущих входах (m_klyuchi.proverit_podstanovku)."""
+    tek, podtv = klyuchi
+    for n, s, _, h in spisok:
+        if h in valid.index:
+            kv = valid.loc[h, "klyuch_vhodov"] if "klyuch_vhodov" in valid.columns else ""
+            KL.proverit_podstanovku(h, _stroka_reestra(po_hashu, h, krug).get("klyuch_vhodov") or "",
+                                    "" if pd.isna(kv) else str(kv), tek, podtv, f"вариант {n} {s}")
+
+
+def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL, kesh=None, validaciya=None, prezhnie=None, klyuchi=None):
     """DataFrame m_krug<N>_varianty: по реестру и малым файлам итогов; строка на (номер, стратегия). Вариант, стоящий в реестре в
     другом круге, берётся из той строки (столбец poschitan_v_kruge). Справа — pustoj и показатели 2018–2021 (m_validaciya.csv);
-    для круга 2 и далее — ещё uluchshil_bazu_d010, luchshaya_proshlyh, uluchshil_luchshuyu, poschitan_v_kruge."""
+    для круга 2 и далее — ещё uluchshil_bazu_d010, luchshaya_proshlyh, uluchshil_luchshuyu, poschitan_v_kruge; последним —
+    poziciya_na_poslednem_bare (толкование 1 записи Д-011; считается из частей позиций при заданном kesh, иначе столбца нет).
+    validaciya / prezhnie — таблицы валидации и прежних кругов в памяти (иначе читаются файлы tabl); klyuchi = (текущие ключи,
+    подтверждения) — сверка ключей входов при подстановке столбцов 2018–2021 (нет — без сверки)."""
     po_hashu = {}
     for r in K.chitat_reestr(put_reestr):
         if r.get("strategiya"):
@@ -80,19 +96,25 @@ def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL):
     baza = _mera_bazy(df, po_hashu)
     df["uluchshil_bazu"] = ["да" if m < baza[s] else "нет" for s, m in zip(df["strategiya"], df["mera_strategii"])]
     df["pustoj"] = ["да" if x == 0 else "нет" for x in df["vhodov_vsego"]]
-    valid = chitat_validaciyu(tabl).set_index("hash")
+    valid = chitat_validaciyu(tabl, validaciya).set_index("hash")
+    if klyuchi is not None:
+        _sverit_klyuchi(spisok, po_hashu, krug, valid, klyuchi)
     for k in VALID_KOLONKI:
         df[k] = [valid[k].get(h) if h in valid.index else None for h in df["hash"]]
     if krug >= 2:
         df["uluchshil_bazu_d010"] = ["да" if (p == "нет" and m < baza[s]) else "нет"
                                      for s, m, p in zip(df["strategiya"], df["mera_strategii"], df["pustoj"])]
-        pr = _luchshaya_proshlyh(krug, tabl)
+        pr = _luchshaya_proshlyh(krug, tabl, prezhnie)
         df["luchshaya_proshlyh"] = [pr.get(s) for s in df["strategiya"]]
         df["uluchshil_luchshuyu"] = ["да" if (p == "нет" and s in pr and m <= pr[s] - SHAG_ULUCHSHENIYA + 1e-12) else "нет"
                                      for s, m, p in zip(df["strategiya"], df["mera_strategii"], df["pustoj"])]
         df = df[[c for c in df.columns if c != "poschitan_v_kruge"] + ["poschitan_v_kruge"]]
-    else:
+    krugi_zapisi = list(df["poschitan_v_kruge"])
+    if krug < 2:
         df = df.drop(columns="poschitan_v_kruge")
+    if kesh is not None:
+        df["poziciya_na_poslednem_bare"] = [T.poziciya_na_poslednem_bare(kesh, K.prochitat_chasti(
+            Path(pk).parent / f"krug{k}", h, kesh.tikery)[0]) for h, k in zip(df["hash"], krugi_zapisi)]
     return df
 
 
@@ -126,8 +148,8 @@ def _polya_parametrov(rows):
     return sluzh + [k for st in ("sig.", "rm.", "ex.") for k in sorted({x for r in rows for x in r if x.startswith(st)})]
 
 
-def luchshaya_para_vse(kesh, rf, papka, vse, tabl):
-    """Лучший непустой S5 и S6 за все круги: таблицы m_luchshij_po_tikeram.csv (параметры полностью) и m_luchshij_parametry.csv."""
+def stroki_luchshej_pary(kesh, rf, papka, vse):
+    """(строки по бумагам, строки параметров) лучшего непустого S5 и S6 за все круги по Д-010; параметры ансамбля полностью."""
     lu = T.luchshij_po_strategii(vse)
     po_tikeram, parametry = [], []
     for s in ("S5", "S6"):
@@ -135,21 +157,51 @@ def luchshaya_para_vse(kesh, rf, papka, vse, tabl):
         itog, karta = K.prochitat_chasti(Path(papka) / f"krug{int(r['krug'])}", r["hash"], kesh.tikery)
         po_tikeram += T.stroki_po_tikeram(kesh, rf, int(r["krug"]), s, int(r["nomer"]), itog, karta, polno=True)
         parametry += stroki_parametrov(kesh, s, int(r["krug"]), int(r["nomer"]), karta)
+    return po_tikeram, parametry
+
+
+def stroki_do_d010(kesh, rf, papka, vse):
+    """Строки m_luchshij_po_tikeram.csv «до Д-010»: лучшие варианты круга 1 по прежнему правилу (пустой вариант мог быть лучшим),
+    параметры не полностью (до 3 конфигураций, остальные — «+N других»). Воспроизводятся из частей позиций, а не хранятся как есть."""
+    df1 = vse[vse["krug"] == 1]
+    if not len(df1):
+        return pd.DataFrame()
+    lu, rows = T.luchshij_staroe(df1), []
+    for s in ("S5", "S6"):
+        r = lu[s]
+        itog, karta = K.prochitat_chasti(Path(papka) / "krug1", r["hash"], kesh.tikery)
+        rows += T.stroki_po_tikeram(kesh, rf, 1, s, int(r["nomer"]), itog, karta, polno=False)
+    return pd.DataFrame(rows).assign(pravilo=T.PRAVILO_STAROE)
+
+
+def tablicy_luchshej_pary(kesh, rf, papka, vse, staroe):
+    """(m_luchshij_po_tikeram, m_luchshij_parametry): строки staroe («до Д-010», DataFrame или пусто) и строки по Д-010 (лучшие
+    за все круги). Пересборка с нуля — staroe = stroki_do_d010(...); запись прогона круга — строки прежнего файла."""
+    po_tikeram, parametry = stroki_luchshej_pary(kesh, rf, papka, vse)
+    novyj = pd.DataFrame(po_tikeram).assign(pravilo=T.PRAVILO_NOVOE)
+    itog = pd.concat([staroe, novyj], ignore_index=True).round(6)
+    return itog, pd.DataFrame(parametry, columns=_polya_parametrov(parametry))
+
+
+def luchshaya_para_vse(kesh, rf, papka, vse, tabl):
+    """Лучший непустой S5 и S6 за все круги: таблицы m_luchshij_po_tikeram.csv (параметры полностью) и m_luchshij_parametry.csv.
+    Строки «до Д-010» (история круга 1) остаются из прежнего файла; что они воспроизводятся из частей позиций круга 1 —
+    проверяет m_proverka.py (пересборка stroki_do_d010 с нуля, побайтно)."""
     put = Path(tabl) / "m_luchshij_po_tikeram.csv"
     staryj = pd.read_csv(put) if put.exists() else pd.DataFrame()
     if len(staryj) and "pravilo" not in staryj.columns:
         staryj["pravilo"] = T.PRAVILO_STAROE
     staryj = staryj[staryj["pravilo"] == T.PRAVILO_STAROE] if len(staryj) else staryj
-    novyj = pd.DataFrame(po_tikeram).assign(pravilo=T.PRAVILO_NOVOE)
-    pd.concat([staryj, novyj], ignore_index=True).round(6).to_csv(put, index=False)
-    pd.DataFrame(parametry, columns=_polya_parametrov(parametry)).to_csv(Path(tabl) / "m_luchshij_parametry.csv", index=False)
+    po_tikeram, parametry = tablicy_luchshej_pary(kesh, rf, papka, vse, staryj)
+    po_tikeram.to_csv(put, index=False)
+    parametry.to_csv(Path(tabl) / "m_luchshij_parametry.csv", index=False)
 
 
-def tablicy_kruga(kesh, rf, celi, kart, krug, spisok, put_reestr, pk, tabl=T.TABL):
+def tablicy_kruga(kesh, rf, celi, kart, krug, spisok, put_reestr, pk, tabl=T.TABL, klyuchi=None):
     """Таблицы круга: варианты, пары (круг и лучшая за все круги), лучшая пара по бумагам и параметры; границы M1 не трогаются
-    (m_granicy_ryadom.csv пишется, только если файла ещё нет)."""
+    (m_granicy_ryadom.csv пишется, только если файла ещё нет). klyuchi = (текущие ключи, подтверждения) — сверка ключей входов."""
     tabl = Path(tabl)
-    df = tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl)
+    df = tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl, kesh=kesh, klyuchi=klyuchi)
     tabl.mkdir(parents=True, exist_ok=True)
     df.round(6).to_csv(tabl / f"m_krug{krug}_varianty.csv", index=False)
     vse = vse_krugi(tabl)

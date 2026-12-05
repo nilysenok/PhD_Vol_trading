@@ -10,14 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_otchet_chtenie as C  # noqa: E402
+import m_otchet_format as F  # noqa: E402
 
 SHAG_UL = Decimal("0.01")
 KRUGOV_BEZ_UL = 3
 MIN_VHODOV_VAL = 17  # Д-010, уточнение 5
 PORIGI = [(Decimal("0.05"), "П5"), (Decimal("0.10"), "П10"), (Decimal("0.20"), "П20"), (Decimal("0.50"), "П50")]
-PODPIS = {"нет": "не взята (Шарп обеих стратегий не выше нуля одновременно)", "П0": "П0 — Шарп обеих стратегий выше нуля",
-          "П50": "П50 — мера не больше 50 %", "П20": "П20 — мера не больше 20 %", "П10": "П10 — мера не больше 10 %",
-          "П5": "П5 — мера не больше 5 %"}
+PODPIS = {"нет": "планка не взята", "П0": "планка П0 — Шарп обеих стратегий выше нуля",
+          "П50": "планка П50 — мера не больше 50 %", "П20": "планка П20 — мера не больше 20 %",
+          "П10": "планка П10 — мера не больше 10 %", "П5": "планка П5 — мера не больше 5 %"}
 
 
 def planka_para(mera, oba_sharpe_vyshe):
@@ -27,6 +28,31 @@ def planka_para(mera, oba_sharpe_vyshe):
             if mera <= t:
                 return n
     return "П0" if oba_sharpe_vyshe else "нет"
+
+
+def tekst_planki(planka, v5, v6, vsego=False):
+    """Подпись планки; для «не взята» — причина числами Шарпа двух вариантов: «планка 0 не взята: Шарп S6 не выше нуля (S5 — 0,171)».
+    vsego=True: v5, v6 — варианты с наибольшим Шарпом из всех честных непустых (планка «любой парой»)."""
+    if planka != "нет":
+        return PODPIS[planka]
+    if not (v5 and v6):
+        return "не взята"
+    sh = {"S5": v5["pokaz"]["sharpe_ew"], "S6": v6["pokaz"]["sharpe_ew"]}
+    plohie = [s for s in C.STRATEGII if sh[s] <= 0]
+    if not plohie:
+        return "не взята (Шарп обеих стратегий выше нуля, но мера больше 50 %)"
+    gde = " ни у одного честного непустого варианта" if vsego else ""
+    nazv = " и ".join(plohie)
+    if len(plohie) == 2:
+        return (f"планка 0 не взята: Шарп {nazv} не выше нуля{gde} (наибольший: S5 {F.fmt(sh['S5'], 3)}, S6 {F.fmt(sh['S6'], 3)})")
+    drugoj = next(s for s in C.STRATEGII if s not in plohie)
+    return f"планка 0 не взята: Шарп {nazv} не выше нуля{gde} ({drugoj} — {F.fmt(sh[drugoj], 3)})"
+
+
+def luchshie_po_sharpu(vs):
+    """По каждой стратегии — честный непустой вариант с наибольшим Шарпом (равенство — меньший круг и номер)."""
+    return {s: min(godnye(vs, s), key=lambda v: (-v["pokaz"]["sharpe_ew"], v["krug"], v["nomer"]), default=None)
+            for s in C.STRATEGII}
 
 
 def godnye(vs, strat):

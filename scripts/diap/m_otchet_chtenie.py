@@ -10,6 +10,7 @@
 """
 import csv
 import json
+import re
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -102,9 +103,10 @@ def _validaciya(ctx):
 
 
 def _stroka_varianta(r, krug, cel, val):
-    v = {"krug": krug, "nomer": int(r["nomer"]), "strategiya": r["strategiya"], "gruppa": r.get("gruppa", ""),
+    v = {"krug": krug, "nomer": int(r["nomer"]), "strategiya": r["strategiya"], "gruppa": r.get("gruppa", ""), "hash": r.get("hash", ""),
          "otlichie": r.get("otlichie", ""), "chestnyj": _da(r.get("chestnyj", "да")),
          "mera": D(r["mera_strategii"]), "vhodov": int(Decimal(r["vhodov_vsego"]))}
+    v["bez_pozicij"] = int(Decimal(r["bumag_bez_pozicij"])) if r.get("bumag_bez_pozicij", "") != "" else None
     v["pokaz"] = {p: D(r[p]) for p in POKAZ}
     v["otkl"] = {p: D(r["otkl_" + p]) for p in POKAZ}
     v["pustoj"] = _da(r["pustoj"]) if "pustoj" in r and r["pustoj"] != "" else v["vhodov"] == 0
@@ -123,18 +125,58 @@ def _stroka_varianta(r, krug, cel, val):
     return v
 
 
+def nomera_krugov(ctx):
+    """Номера кругов: по файлам `m_krug<N>_varianty.csv` и по реестру вместе. Пропуск номера или круг только в одном из двух
+    источников — отказ (круг не должен теряться молча)."""
+    fajly = sorted(int(m[1]) for x in ctx.spisok_tablic("m_krug*_varianty.csv") if (m := re.fullmatch(r"m_krug(\d+)_varianty\.csv", x)))
+    rows = reestr(ctx)
+    v_reestre = None if rows is None else sorted({int(r["krug"]) for r in rows if r["krug"] not in ("0", "")})
+    if not fajly:
+        raise Otkaz(f"нет таблицы кругов {ctx.tabl / 'm_krug1_varianty.csv'}")
+    if v_reestre is not None and v_reestre != fajly:
+        raise Otkaz("круги в реестре попыток и в файлах `m_krug<N>_varianty.csv` не совпадают: в реестре "
+                    f"{v_reestre}, в файлах {fajly}")
+    if fajly != list(range(1, fajly[-1] + 1)):
+        raise Otkaz(f"пропущен номер круга: есть {fajly}")
+    return fajly
+
+
+def _sverit_s_reestrom(ctx, vs):
+    """Каждая строка таблицы вариантов найдена в реестре по (круг, стратегия, хэш) и равна ему по шести показателям и мере;
+    число строк круга в таблице равно числу строк реестра (подмена строки без пересчёта реестра — отказ)."""
+    rows = reestr(ctx)
+    if rows is None:
+        return
+    po = {}
+    for r in rows:
+        if r["krug"] not in ("0", ""):
+            po.setdefault((int(r["krug"]), r["strategiya"]), []).append(r)
+    for (k, s), z in po.items():
+        n = sum(1 for v in vs if v["krug"] == k and v["strategiya"] == s)
+        if n != len(z):
+            raise Otkaz(f"круг {k}, {s}: в реестре {len(z)} строк, в таблице вариантов {n}")
+    for v in vs:
+        s = v["strategiya"]
+        r = next((x for x in reversed(po.get((v["krug"], s), [])) if x["hash"] == v["hash"]), None)
+        if r is None:
+            raise Otkaz(f"круг {v['krug']}, № {v['nomer']}, {s}: хэша {v['hash']!r} нет в реестре попыток")
+        dop = Decimal("0.000001")
+        raznye = [p for p in POKAZ if D(r[f"{s}_{p}"]) is None or abs(D(r[f"{s}_{p}"]) - v["pokaz"][p]) > dop]
+        if raznye or D(r["mera"]) is None or abs(D(r["mera"]) - v["mera"]) > dop:
+            raise Otkaz(f"круг {v['krug']}, № {v['nomer']}, {s}: строка таблицы вариантов не равна строке реестра "
+                        f"(показатели {raznye or 'равны'}, мера таблицы {v['mera']}, реестра {r['mera']})")
+
+
 def varianty(ctx):
     """Все варианты всех кругов (список словарей), по порядку кругов, затем номеров и стратегий. Нет круга 1 — отказ."""
     if "varianty" in ctx._kesh:
         return ctx._kesh["varianty"]
     cel = celi(ctx)
     val = _validaciya(ctx)
-    res, krug = [], 1
-    while (rows := ctx.csv(f"m_krug{krug}_varianty.csv")) is not None:
-        res += [_stroka_varianta(r, krug, cel, val) for r in rows]
-        krug += 1
-    if not res:
-        raise Otkaz(f"нет таблицы кругов {ctx.tabl / 'm_krug1_varianty.csv'}")
+    res = []
+    for krug in nomera_krugov(ctx):
+        res += [_stroka_varianta(r, krug, cel, val) for r in ctx.csv(f"m_krug{krug}_varianty.csv")]
+    _sverit_s_reestrom(ctx, res)
     ctx._kesh["varianty"] = res
     return res
 
@@ -159,18 +201,35 @@ def reestr(ctx):
 
 def popytki(ctx):
     """Число попыток по реестру (правило Д-010, п. 3: по стратегиям; строка круга 0 содержит обе стратегии и
-    считается попыткой каждой). Нет реестра — None."""
+    считается попыткой каждой). Нет реестра — None.
+    «vsego» — все строки стратегии (с нечестными строками круга 0: потолки, окно с годом); «chestnyh» — честные попытки на
+    тестовом периоде; «razlichnyh» — из честных различные по результату (шесть показателей совпали до 6 знаков — одна)."""
     rows = reestr(ctx)
     if rows is None:
         return None
-    k0 = [r for r in rows if r["krug"] == "0"]
-    p = {s: len(k0) + sum(1 for r in rows if r["strategiya"] == s and r["krug"] != "0") for s in STRATEGII}
+    dop = Decimal("0.000001")
+    vsego, chestnyh, raznye = {}, {}, {}
+    for s in STRATEGII:
+        moi = [r for r in rows if r["krug"] == "0" or r["strategiya"] == s]
+        chest = [r for r in moi if _da(r["chestnyj"])]
+        vsego[s], chestnyh[s] = len(moi), len(chest)
+        raznye[s] = len({tuple(D(r[f"{s}_{p}"]).quantize(dop) for p in POKAZ) for r in chest})
     po_krugam = {}
     for r in rows:
         if r["krug"] != "0":
             po_krugam[int(r["krug"])] = po_krugam.get(int(r["krug"]), 0) + 1
-    return {"S5": p["S5"], "S6": p["S6"], "strok": len(rows), "krug0": len(k0), "po_krugam": po_krugam,
+    k0 = [r for r in rows if r["krug"] == "0"]
+    return {"vsego": vsego, "chestnyh": chestnyh, "razlichnyh": raznye, "strok": len(rows), "krug0": len(k0),
+            "krug0_chestnyh": sum(1 for r in k0 if _da(r["chestnyj"])), "po_krugam": po_krugam,
             "nechestnyh": sum(1 for r in rows if not _da(r["chestnyj"]))}
+
+
+def razvedka(ctx):
+    """Строки `razvedka_do_testa.csv` (разведка на годах до теста): последний круг каждой стратегии; нет файла — None."""
+    rows = ctx.csv("razvedka_do_testa.csv", v_tablicah=False)
+    if rows is None:
+        return None
+    return {s: max((r for r in rows if r["strategiya"] == s), key=lambda r: int(r["krug"]), default=None) for s in STRATEGII}
 
 
 def mera_kruga0(ctx):

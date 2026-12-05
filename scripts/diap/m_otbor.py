@@ -6,15 +6,13 @@ okno, pereotbor, ob_ekt, ansambl, kriterij, komissiya_otbora, min_sdelok, setka 
 позиция[t]·ln(C[t+1]/C[t]) известна до T, то есть дата бара t+1 < T: окно [a, b), b = индекс(T) − 1. Позиции периода
 после T берутся из рядов кэша (непрерывный ход) с бара T. Запуск: python3 scripts/diap/m_otbor.py --variant '{...}'
 [--kesh папка] [--stavka файл] [--v-reestr N]; по умолчанию кэш docs/plany/diap/vyhod/m.
+Реестр попыток (запись, хэш описания) — m_reestr.py; новые рычаги круга 3 — m_obshchij.py.
 """
 import argparse
-import csv
-import hashlib
 import json
 import multiprocessing as mp
 import sys
 from collections import OrderedDict
-from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,12 +24,14 @@ from scipy.stats import rankdata  # noqa: E402
 import l2_yadro as Y  # noqa: E402
 import l7_ocenka as O  # noqa: E402
 import m_blok as B  # noqa: E402
+import m_obshchij as OB  # noqa: E402
+import m_reestr as RE  # noqa: E402
 import m_yadro as YD  # noqa: E402
 from m_chtenie import Kesh, data_v_indeks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 F_CELI = ROOT / "docs/plany/diap/celi_chestnyj.csv"
-F_REESTR = ROOT / "docs/plany/diap/reestr_popytok.csv"
+F_REESTR = RE.F_REESTR
 F_STAVKA_KR = ROOT / "docs/issledovaniya/2026-10-30_kluchevaya_stavka_2025_2026.csv"
 F_STAVKA_VETKI = ROOT / "docs/plany/diap/stavka_klyuchevaya.csv"
 KESH_PO_UMOLCHANIYU =ROOT / "docs/plany/diap/vyhod/m"
@@ -41,15 +41,16 @@ UMOLCHANIE = dict(okno="rasshir", pereotbor="god", ob_ekt="po_bumage", ansambl=1
 # Поля круга 1, которых нет в UMOLCHANIE (их значение по умолчанию не входит в хэш описания — хэши круга 0 прежние):
 # strategiya ("S5"/"S6" — вариант для одной стратегии), ansambl_po_raznym_ryadam (True — K лучших с разными рядами на окне).
 # Поля круга 2 (карточка K2): vybor_ex / vybor_sig = "blok" (m_blok.py); sostav = "po_srednemu_setki_okna".
-POLYA_KRUGA1 = ("strategiya", "ansambl_po_raznym_ryadam", "vybor_ex", "vybor_sig")
+# Поля круга 3 (карточка K3): vybor_ex / vybor_sig = "blok_obshchij" (m_obshchij.py: одна точка на все бумаги);
+# min_dolya_let — допускаются конфигурации, у которых доля прибыльных лет окна не меньше этого числа.
+POLYA_KRUGA1 = ("strategiya", "ansambl_po_raznym_ryadam", "vybor_ex", "vybor_sig", "min_dolya_let")
 DOPUSTIMO = dict(okno=("rasshir", "poslednie_2_let", "poslednie_3_let", "poslednie_5_let", "fiks_do_2021"),
                  pereotbor=("god", "polgoda", "kvartal"), ob_ekt=("po_bumage", "obshchie"), ansambl=(1, 5, 10, 20, "vse"),
                  kriterij=("sharp", "dohodnost", "dohodnost_k_prosadke", "dolya_pribylnyh_let", "dolya_pribylnyh_bumag"),
                  komissiya_otbora=(0.0005, 0.0010, 0.0020, 0.0040), setka=("polnaya", "uzkaya"),
                  sostav=("vse", "tolko_pribylnye_na_okne", "po_srednemu_setki_okna"), vesa=("ravnye_17",))
 STRAT = (("S5", "S5_PivotPoints"), ("S6", "S6_VWAP"))
-POKAZ = ["sharpe_ew", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god", "prosadka_pct",
-         "dolya_pribylnyh_dnej_pct"]
+POKAZ = RE.POKAZ
 PLANKI = (("П5", 0.05), ("П10", 0.10), ("П20", 0.20), ("П50", 0.50))
 MIN_BAROV_OKNA = 30
 START_OTBORA, KONEC_OTBORA = pd.Timestamp("2022-01-01"), pd.Timestamp("2026-01-01")
@@ -74,16 +75,17 @@ def normirovat(v):
     if v.get("ansambl_po_raznym_ryadam") and v["ansambl"] == "vse":
         raise ValueError("ansambl_po_raznym_ryadam — только для числового ансамбля")
     for k in ("vybor_ex", "vybor_sig"):
-        if k in v and (v[k] != "blok" or v["ob_ekt"] != "po_bumage" or v["ansambl"] == "vse"):
-            raise ValueError(f"{k}: допустимо только 'blok' при ob_ekt=po_bumage и числовом ансамбле")
+        if k in v and (v[k] not in OB.VYBOR or v["ob_ekt"] != "po_bumage" or v["ansambl"] == "vse"):
+            raise ValueError(f"{k}: допустимо только {OB.VYBOR} при ob_ekt=po_bumage и числовом ансамбле")
+    if len({v[k] for k in ("vybor_ex", "vybor_sig") if k in v}) > 1:
+        raise ValueError("vybor_ex и vybor_sig: оба 'blok' или оба 'blok_obshchij', смешивать нельзя")
+    if "min_dolya_let" in v and not (isinstance(v["min_dolya_let"], (int, float)) and 0 < v["min_dolya_let"] <= 1):
+        raise ValueError(f"min_dolya_let={v['min_dolya_let']!r}: допустимо число в (0; 1]")
     v["chestnyj"] = not v["nechestnoe_okno"]  # окно, включающее период после T, — потолок, не результат
     return v
 
 
-def hash_opisaniya(v):
-    return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-
-
+hash_opisaniya = RE.hash_opisaniya
 # Режим дат: переотбор с `nachalo` по `konec` включительно, одни параметры (okno=fiks_do_2021) — по данным до `fiks`.
 REZHIM_TEST = dict(nachalo=START_OTBORA, konec=KONEC_OTBORA, fiks=FIKS_DATA)
 
@@ -140,6 +142,8 @@ def _ocenki_bumagi(kesh, S, s, t, a, b, v, maska):
     st_u = S.poluchit(kesh, s, t, a, b, v["komissiya_otbora"])
     sc_u, sec_u = YD.ocenki(st_u, b - a, v["kriterij"])
     valid = maska & (st_u[index, 4] >= v["min_sdelok"])
+    if v.get("min_dolya_let"):  # доля прибыльных лет окна (годы с ≥ 60 барами) не меньше порога
+        valid = valid & (st_u[index, 6] / np.maximum(st_u[index, 7], 1.0) >= v["min_dolya_let"])
     return sc_u[index], sec_u[index], valid, st_u[index]
 
 
@@ -186,13 +190,19 @@ def _top_raznye_obshchie(kesh, s, okna, score, sec, valid, k):
     return res
 
 
-def vybrat_po_bumage(kesh, S, s, t, a, b, v, maska):
+def vybrat_po_bumage(kesh, S, s, t, a, b, v, maska, tochki=None):
+    """K лучших конфигураций бумаги в окне [a, b). tochki — точки слоя исполнения / сигнальная точка, выбранные один раз на
+    все бумаги (m_obshchij.vybrat_tochki); нужны, если vybor_ex / vybor_sig = "blok_obshchij" (иначе — ошибка вызова)."""
     if v["ansambl"] == "vse":  # без отбора: голосуют все конфигурации сетки варианта
         return [int(c) for c in np.flatnonzero(maska)]
     if b - a < MIN_BAROV_OKNA:
         return []
     sc, sec, valid, _ = _ocenki_bumagi(kesh, S, s, t, a, b, v, maska)
-    if v.get("vybor_ex") or v.get("vybor_sig"):  # K лучших — только внутри лучшей точки блока (m_blok.py)
+    if OB.obshchij(v):  # одна точка на все 17 бумаг (m_obshchij.py); K лучших — по бумаге внутри неё
+        if tochki is None:
+            raise ValueError("blok_obshchij: точки не выбраны (m_obshchij.vybrat_tochki)")
+        valid = valid & OB.maska_tochek(kesh.razmer(s), tochki)
+    elif v.get("vybor_ex") or v.get("vybor_sig"):  # K лучших — только внутри лучшей точки блока (m_blok.py)
         valid = B.suzit_blok(valid, sc, kesh.razmer(s), v.get("vybor_ex"), v.get("vybor_sig"))
     if v.get("ansambl_po_raznym_ryadam"):
         pos, index = kesh.poz(s, t)
@@ -269,11 +279,13 @@ def _sostav_torguyut(kesh, S, s, okna_k, v, maska):
 
 def pozicii_strategii(kesh, s, v, S=None, tikery=None, karta=None, rezhim=None):
     """{бумага: (номер первого бара, позиции int8)} стратегии s по варианту v (нормализованному); rezhim — даты переотбора
-    (по умолчанию REZHIM_TEST). Состав по среднему сетки считается по всем бумагам кэша, торгуются бумаги из tikery."""
+    (по умолчанию REZHIM_TEST). Состав по среднему сетки и точки blok_obshchij считаются по всем бумагам кэша, торгуются
+    бумаги из tikery."""
     S = S or Statistiki()
     tikery = tikery or kesh.tikery
     po_srednemu = v["sostav"] == "po_srednemu_setki_okna"
-    vse = kesh.tikery if po_srednemu else tikery
+    obshchij = OB.obshchij(v)
+    vse = kesh.tikery if (po_srednemu or obshchij) else tikery
     Ts = daty_pereotbora(v, rezhim)
     maska = kesh.maska_setki(s, v["setka_uslovie"] if v["setka"] == "uzkaya" else None)
     iTs = {t: [data_v_indeks(kesh.daty(t), T) for T in Ts] for t in vse}
@@ -283,12 +295,13 @@ def pozicii_strategii(kesh, s, v, S=None, tikery=None, karta=None, rezhim=None):
     for k in range(len(Ts)):
         obsh = vybrat_obshchie(kesh, S, s, okna[k], v, maska) if v["ob_ekt"] == "obshchie" else None
         torguyut = _sostav_torguyut(kesh, S, s, okna[k], v, maska) if po_srednemu else None
+        tochki = OB.vybrat_tochki(kesh, S, s, okna[k], v, maska, MIN_BAROV_OKNA) if obshchij else None
         for t in tikery:
             a, b = okna[k][t]
             if torguyut is not None and t not in torguyut:
                 cfgs = []
             else:
-                cfgs = obsh if obsh is not None else vybrat_po_bumage(kesh, S, s, t, a, b, v, maska)
+                cfgs = obsh if obsh is not None else vybrat_po_bumage(kesh, S, s, t, a, b, v, maska, tochki)
             if cfgs and v["sostav"] == "tolko_pribylnye_na_okne" and not _pribylen(
                     kesh, s, t, cfgs, a, b, v["komissiya_otbora"]):
                 cfgs = []
@@ -375,8 +388,10 @@ def _rabotnik(a):
 
 
 def pozicii_parallel(kesh, s, v, processy=1):
-    """pozicii_strategii; при processy > 1, отборе по бумаге и кэше из папки — по бумагам в процессах (spawn)."""
-    if processy <= 1 or v["ob_ekt"] == "obshchie" or not kesh.papka:
+    """pozicii_strategii; при processy > 1, отборе по бумаге и кэше из папки — по бумагам в процессах (spawn). Общие параметры,
+    состав по среднему сетки и blok_obshchij считаются по всем бумагам сразу — в одном процессе."""
+    vse_bumagi = v["ob_ekt"] == "obshchie" or v["sostav"] == "po_srednemu_setki_okna" or OB.obshchij(v)
+    if processy <= 1 or vse_bumagi or not kesh.papka:
         return pozicii_strategii(kesh, s, v)
     with mp.get_context("spawn").Pool(processy) as p:
         return dict(p.map(_rabotnik, [(str(kesh.papka), s, t, v) for t in kesh.tikery]))
@@ -397,81 +412,23 @@ def vychislit(kesh, v, S=None, processy=1, imya="variant"):
     return {s: tablica_pozicij(kesh, pozicii_strategii(kesh, s, v, S), sn, imya) for s, sn in strategii_varianta(v)}
 
 
-KOLONKI_REESTRA = (["data_vremya", "hash", "opisanie"] + [f"{s}_{k}" for s in ("S5", "S6") for k in POKAZ]
-                   + [f"otkl_{s}_{k}" for s in ("S5", "S6") for k in POKAZ] + ["mera", "planka", "chestnyj", "krug"]
-                   + ["strategiya", "klyuch_vhodov"])  # столбцы кругов 1 и 2 — только справа от прежних
-DOBAVLENNYE = KOLONKI_REESTRA[-2:]
-
-
-def migrirovat_reestr(put):
-    """Реестр без столбцов strategiya / klyuch_vhodov: к заголовку и каждой строке справа добавляются недостающие (пустые
-    поля); прежние байты не меняются. Запись — через временный файл (не теряет реестр при сбое)."""
-    p = Path(put)
-    d = p.read_bytes()
-    chasti = d.split(b"\r\n")
-    est = chasti[0].decode("utf-8").split(",")
-    net = [k for k in DOBAVLENNYE if k not in est]
-    if not net:
-        return False
-    novye = [chasti[0] + b"".join(b"," + k.encode() for k in net)] + [r + b"," * len(net) for r in chasti[1:] if r]
-    tmp = p.with_suffix(".tmp")
-    tmp.write_bytes(b"\r\n".join(novye) + b"\r\n")
-    tmp.replace(p)
-    return True
-
-
-def _znacheniya_reestra(v, znach, otkl):
-    """Шесть показателей и шесть отклонений на каждую стратегию; стратегия вне варианта — пустые поля."""
-    sl = [v["strategiya"]] if v.get("strategiya") else ["S5", "S6"]
-    z, o = [], []
-    for s in ("S5", "S6"):
-        i = sl.index(s) if s in sl else None
-        z += [round(x, 6) for x in znach[s]] if i is not None else [""] * 6
-        o += [round(x, 6) for x in otkl[6 * i:6 * i + 6]] if i is not None else [""] * 6
-    return z + o
-
-
-class ZapisVRezhimeValidacii(Exception):
-    """В режиме «годы до теста» запись в реестр попыток запрещена: валидация — не попытка на тестовом периоде."""
-
-
-def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rezhim="test"):
-    """Дополнение реестра попыток; строка с тем же хэшем описания и тем же ключом входов уже есть — не дублирует (тот же вариант
-    при новом ключе входов — новая строка, старая остаётся). Возвращает (записано, число строк).
-    Вариант одной стратегии (strategiya): показатели и отклонения другой пусты, мера и планка — стратегии.
-    rezhim != "test" — отказ ZapisVRezhimeValidacii (до открытия файла)."""
-    if rezhim != "test":
-        raise ZapisVRezhimeValidacii(f"режим {rezhim!r}: запись в {Path(put).name} запрещена")
-    h = hash_opisaniya(v)
-    put = Path(put)
-    est = put.exists() and put.stat().st_size > 0
-    stroki = []
-    if est:
-        migrirovat_reestr(put)
-        with open(put, encoding="utf-8", newline="") as f:
-            stroki = list(csv.DictReader(f))
-    if any(r["hash"] == h and (r.get("klyuch_vhodov") or "") == klyuch for r in stroki):
-        return False, len(stroki)
-    with open(put, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if not est:
-            w.writerow(KOLONKI_REESTRA)
-        w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), h, json.dumps(v, sort_keys=True, ensure_ascii=False)]
-                   + _znacheniya_reestra(v, znach, otkl)
-                   + [round(m, 6), planka, "да" if v.get("chestnyj", True) else "нет", krug, v.get("strategiya", ""), klyuch])
-    return True, len(stroki) + 1
-
-
 def schitat(kesh, v, rf, celi, v_reestr=None, S=None, put_reestr=F_REESTR, imya="variant", processy=1):
     v = normirovat(v)
+    if v_reestr is not None:
+        RE.razreshit_zapis(RE.rezhim_kesha(kesh), put_reestr)  # режим «годы до теста» в реестр не пишет: отказ до расчёта
     fr = vychislit(kesh, v, S, processy, imya=imya)
     z = pokazateli(fr, rf)
     if v.get("strategiya"):
         otkl, m, planka = mera_strategii(z[v["strategiya"]], celi[v["strategiya"]])
     else:
         otkl, m, planka = mera(z, celi)
-    zap = zapisat_reestr(v, z, otkl, m, planka, v_reestr, put_reestr) if v_reestr is not None else None
+    zap = (RE.zapisat_reestr(v, z, otkl, m, planka, v_reestr, put_reestr, rezhim=RE.rezhim_kesha(kesh))
+           if v_reestr is not None else None)
     return {"pokazateli": z, "otkloneniya": otkl, "mera": m, "planka": planka, "reestr": zap, "tablicy": fr}
+
+
+KOLONKI_REESTRA, DOBAVLENNYE = RE.KOLONKI_REESTRA, RE.DOBAVLENNYE
+migrirovat_reestr, zapisat_reestr, ZapisVRezhimeValidacii = RE.migrirovat_reestr, RE.zapisat_reestr, RE.ZapisVRezhimeValidacii
 
 
 def main():

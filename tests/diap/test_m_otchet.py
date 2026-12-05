@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 import m_otchet as M  # noqa: E402
 from l9_format import Otkaz  # noqa: E402
-from test_m_otchet_pomoshch import ZAGOLOVOK, chitat, postroit, razdel, stroka, zapisat  # noqa: E402
+from test_m_otchet_pomoshch import ZAGOLOVOK, chitat, perezapisat_reestr, postroit, razdel, stroka, zapisat, zapisat_krug  # noqa: E402
 
 # Цели: S5 1,0; 2,0; 1,0; 1,0; −2,0; 50,0. S6 2,0; 4,0; 3,0; 2,0; −5,0; 60,0 (test_m_otchet_pomoshch.CELI).
 # S5 № 2 [0,2; 0,9; 0,9; 0,6; −2,5; 40]: отклонения 0,8; 0,55; 0,1; 0,4; 0,25; 0,2 — мера 80,0 %.
@@ -38,6 +38,7 @@ def pravit_krug1(diap, s, nomer, znach, **kw):
     i = next(k for k, r in enumerate(rows) if r["strategiya"] == s and r["nomer"] == str(nomer))
     rows[i] = stroka(1, nomer, s, znach, **kw)
     zapisat(f, SHAPKA, rows)
+    perezapisat_reestr(diap)  # честная правка: реестр пересобран из таблиц
 
 
 def krug2(*varianty):
@@ -62,7 +63,7 @@ def test_neobyazatelnye_tablicy_dayut_yavnuyu_stroku(tmp_path):
     t = sobrat(diap)
     for i in (7, 8, 9):
         assert "ещё не посчитано" in razdel(t, i), f"раздел {i}: нет явной строки"
-    assert "Выбран по 2018–2021 (без взгляда на тест):** ещё не посчитано" in glavnoe(diap)
+    assert "Выбран по 2018–2021 (годы подбора; тест не смотрели):** ещё не посчитано" in glavnoe(diap)
 
 
 def test_obyazatelnye_vhody_otkaz(tmp_path):
@@ -93,7 +94,8 @@ def test_glavnoe_chisla_iz_tablic_i_podmena_yachejki(tmp_path):
     g = glavnoe(diap)
     assert "мера пары 105,0 %" in g  # max(80,0 %; 105,0 %)
     assert "S5 — круг 1, № 02" in g and "S6 — круг 1, № 02" in g
-    assert "S5 — 4, S6 — 4; строк реестра 7" in g  # круг 0 — одна строка на обе стратегии, в круге 1 по 3 на стратегию
+    # круг 0 — одна честная строка на обе стратегии, в круге 1 по 3 на стратегию: честных попыток 1 + 3 = 4, все различны
+    assert "честных попыток на тестовом периоде 2022–2025: S5 — 4, S6 — 4" in g and "S5 — 4, S6 — 4. Всего строк реестра 7" in g
     pravit_krug1(diap, "S6", 2, [1.5, 4.0, 3.0, 2.0, -5.0, 60.0], vhodov=41)  # мера S6 № 2 падает до 25,0 %
     g2 = glavnoe(diap)
     assert "мера пары 80,0 %" in g2 and "мера пары 105,0 %" not in g2
@@ -167,7 +169,7 @@ def test_tri_kruga_bez_uluchsheniya_ostanavlivayut(tmp_path):
     for k in (3, 4):
         rows = [stroka(k, 300 * k + i, s, z, vhodov=50, pustoj="нет") for i, (s, z) in enumerate(
             (("S5", S5_KRUG2), ("S6", [-0.1, 4.0, 3.0, 2.0, -5.0, 60.0])))]
-        zapisat(diap / "tables" / f"m_krug{k}_varianty.csv", SHAPKA, rows)
+        zapisat_krug(diap, k, rows, SHAPKA)
         g = glavnoe(diap)
         if k == 3:
             assert "кругов подряд без улучшения — 2 из 3; круги продолжаются" in g
@@ -203,4 +205,5 @@ def test_check_lovit_izmenenie_tablicy_posle_zapisi(tmp_path):
 def test_net_dat_hvosta_2026(tmp_path):
     t = sobrat(postroit(tmp_path))
     assert not re.search(r"\b2026-\d\d-\d\d\b", t)
-    assert not re.search(r"\b\d\d\.0[12]\.2026\b", t)
+    # в тексте допустима только граница периода «03.02.2026» из слов владельца (заголовки раздела 9); других дат 2026 года нет
+    assert set(re.findall(r"\b\d\d\.0[12]\.2026\b", t)) <= {"03.02.2026"}

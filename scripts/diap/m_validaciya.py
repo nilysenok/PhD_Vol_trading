@@ -6,7 +6,6 @@ tables/m_validaciya.csv (krug, nomer, strategiya, hash, шесть показа�
 тестовом периоде. Части позиций — vyhod/m/validaciya/krug<N>/."""
 import csv
 import json
-import multiprocessing as mp
 import sys
 import time
 from pathlib import Path
@@ -20,7 +19,7 @@ import m_rezhim as R  # noqa: E402
 import m_vhody as V  # noqa: E402
 
 PUT_TABLICY = T.TABL / "m_validaciya.csv"
-KOLONKI = ["krug", "nomer", "strategiya", "hash"] + M.POKAZ + ["vhodov_vsego", "pustoj", "klyuch_vhodov"]
+KOLONKI = ["krug", "nomer", "strategiya", "hash"] + M.POKAZ + ["vhodov_vsego", "pustoj", "klyuch_vhodov", "rezhim"]
 
 
 def papka_validacii(papka, krug):
@@ -37,8 +36,23 @@ def chitat_tablicu(put=PUT_TABLICY):
         return list(csv.DictReader(f))
 
 
+def migrirovat_tablicu(put):
+    """Таблица без столбца rezhim (до M6a): справа добавляется rezhim = «validaciya» всем строкам; остальное без изменений."""
+    p = Path(put)
+    chasti = p.read_bytes().split(b"\r\n")
+    if b"rezhim" in chasti[0].split(b","):
+        return False
+    novye = [chasti[0] + b",rezhim"] + [r + b",validaciya" for r in chasti[1:] if r]
+    tmp = p.with_suffix(".tmp")
+    tmp.write_bytes(b"\r\n".join(novye) + b"\r\n")
+    tmp.replace(p)
+    return True
+
+
 def dopisat_stroki(stroki, put=PUT_TABLICY):
     est = Path(put).exists() and Path(put).stat().st_size > 0
+    if est:
+        migrirovat_tablicu(put)
     with open(put, "a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, KOLONKI)
         if not est:
@@ -72,7 +86,8 @@ def vybrat_k_schetu(spisok, stroki, pk, vh, pereschitat=False):
 
 def stroka_validacii(krug, n, s, h, z, kl):
     return {"krug": krug, "nomer": int(n), "strategiya": s, "hash": h, **{k: round(float(z[k]), 6) for k in M.POKAZ},
-            "vhodov_vsego": z["vhodov_vsego"], "pustoj": "да" if z["vhodov_vsego"] == 0 else "нет", "klyuch_vhodov": kl}
+            "vhodov_vsego": z["vhodov_vsego"], "pustoj": "да" if z["vhodov_vsego"] == 0 else "нет", "klyuch_vhodov": kl,
+            "rezhim": "validaciya"}
 
 
 def zapustit_validaciyu(kartochka, krug, processy, papka=M.KESH_PO_UMOLCHANIYU, nomera=None, strategii=("S5", "S6"),
@@ -80,7 +95,7 @@ def zapustit_validaciyu(kartochka, krug, processy, papka=M.KESH_PO_UMOLCHANIYU, 
     """kesh задан (тесты; уже обрезанный по 31.12.2021) или processy ≤ 0 — в этом процессе; иначе пул процессов (spawn)."""
     spisok = K.spisok_variantov(K.zagruzit_kartochku(kartochka), nomera, strategii)
     pk = papka_validacii(papka, krug)
-    vh = V.vhody(papka if kesh is None else None, stavka)
+    vh = V.vhody(papka if kesh is None else None, stavka, rezhim="validaciya")
     kl, stroki = V.klyuch(vh), chitat_tablicu(put)
     k_schetu = vybrat_k_schetu(spisok, stroki, pk, vh, pereschitat)
     print(f"валидация 2018–2021: вариантов {len(spisok)}, к счёту {len(k_schetu)}", flush=True)
@@ -88,14 +103,7 @@ def zapustit_validaciyu(kartochka, krug, processy, papka=M.KESH_PO_UMOLCHANIYU, 
     kesh = kesh or R.kesh_validacii(papka)
     R.proverit_kesh(kesh)
     zad = K.sostavit_zadachi(papka, pk, k_schetu, kesh.tikery, kl, "validaciya", pereschitat)
-    if processy <= 0 or not kesh.papka:
-        for z in zad:
-            K.vypolnit_zadachu(kesh, Path(z[1]), z[2], kesh.tikery if z[3] is None else [z[3]], z[4], 8 if z[3] else 90, kl,
-                               R.REZHIM_VALIDACIYA, pereschitat)
-    else:
-        with mp.get_context("spawn").Pool(processy) as p:
-            for s, t, n in p.imap_unordered(K._rabotnik, zad):
-                print(f"  {s} {t or 'общие'}: {n} вариантов, {time.time() - t0:.0f} с", flush=True)
+    K.vypolnit_zadachi(zad, kesh, processy, kl, pereschitat, t0)
     rf, novye = M.stavka_klyuchevaya(stavka), []
     for n, s, v, h in k_schetu:
         itog, _ = K.prochitat_chasti(pk, h, kesh.tikery)

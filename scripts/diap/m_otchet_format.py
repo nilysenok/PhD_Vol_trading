@@ -1,18 +1,21 @@
 """M5: форматирование отчёта по честному варианту: числа (через l9_format.fmt, запятая и «−»), проценты, таблицы Markdown."""
 import sys
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_otchet_chtenie as C  # noqa: E402
+from m_otchet_slova import perevod  # noqa: E402
 from l9_format import NET, fmt, md_table  # noqa: E402,F401
 
 ESHCHE = "ещё не посчитано"
 
 
 def pct(frac, nd=1):
-    """Доля (0,982) → «98,2 %»."""
-    return fmt(Decimal(str(frac)) * 100, nd, pct=True)
+    """Доля (0,982) → «98,2 %». Одно правило округления на весь отчёт: сначала до шести знаков таблицы (половина вверх),
+    затем до nd знаков процента (1,072500 → 107,3 %; 1,0724996 → тоже 107,3 %)."""
+    d = Decimal(str(frac)).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+    return fmt(d * 100, nd, pct=True)
 
 
 def pct0(frac):
@@ -57,7 +60,14 @@ def opisanie(v):
     """Чем отличается вариант: «группа рычагов: отличие» (у базы — только группа)."""
     if v["otlichie"] in ("", "—"):
         return v["gruppa"] or "—"
-    return f"{v['gruppa']}: {v['otlichie']}" if v["gruppa"] else v["otlichie"]
+    return perevod(f"{v['gruppa']}: {v['otlichie']}" if v["gruppa"] else v["otlichie"])
+
+
+def opisanie_slovami(v):
+    """Описание варианта для «Главного»: только отличие от базы, словами (без номеров других вариантов и имён полей)."""
+    if v["otlichie"] in ("", "—"):
+        return "база: " + (v["gruppa"] or "—")
+    return perevod(v["otlichie"])
 
 
 def stroka_varianta(v, est_val):

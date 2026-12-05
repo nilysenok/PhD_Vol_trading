@@ -21,8 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 
 import l7_ocenka as O  # noqa: E402
+import m_klyuchi as KL  # noqa: E402
 import m_krug_tablicy as T  # noqa: E402
+import m_obshchij as OB  # noqa: E402
 import m_otbor as M  # noqa: E402
+import m_reestr as RE  # noqa: E402
 import m_rezhim as R  # noqa: E402
 import m_vhody as V  # noqa: E402
 from m_chtenie import Kesh  # noqa: E402
@@ -133,9 +136,23 @@ def _rabotnik(z):
 
 
 def vse_bumagi(v):
-    """Вариант считается одной задачей по всем бумагам: общие параметры (одни на все бумаги) и состав по среднему сетки
-    (медиана по бумагам)."""
-    return v["ob_ekt"] == "obshchie" or v["sostav"] == "po_srednemu_setki_okna"
+    """Вариант считается одной задачей по всем бумагам: общие параметры (одни на все бумаги), состав по среднему сетки
+    (медиана по бумагам) и «общий уровень блока» (одна точка на все бумаги)."""
+    return v["ob_ekt"] == "obshchie" or v["sostav"] == "po_srednemu_setki_okna" or OB.obshchij(v)
+
+
+def vypolnit_zadachi(zad, kesh, processy, kl, pereschitat=False, t0=None):
+    """Задачи sostavit_zadachi (режим — в самой задаче, z[6]): в этом процессе при processy ≤ 0 или кэше из памяти, иначе пулом
+    процессов (spawn, кэш из папки). Один путь для обычного режима и режима валидации (m_validaciya.py)."""
+    t0 = t0 or time.time()
+    if processy <= 0 or not kesh.papka:
+        for z in zad:
+            vypolnit_zadachu(kesh, Path(z[1]), z[2], kesh.tikery if z[3] is None else [z[3]], z[4], 8 if z[3] else 90, kl,
+                             R.REZHIMY[z[6]], pereschitat)
+        return
+    with mp.get_context("spawn").Pool(processy) as p:
+        for s, t, n in p.imap_unordered(_rabotnik, zad):
+            print(f"  {s} {t or 'общие'}: {n} вариантов, {time.time() - t0:.0f} с", flush=True)
 
 
 def sostavit_zadachi(papka, pk, k_schetu, tikery=None, klyuch="", rezhim="test", pereschitat=False):
@@ -175,11 +192,13 @@ def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhod
     """Позиции частей → показатели периода печати → мера стратегии → строка реестра и малый файл итогов варианта (с ключом
     и входами, при которых он посчитан)."""
     s = v["strategiya"]
+    RE.razreshit_zapis(RE.rezhim_kesha(kesh), put_reestr)  # режим выводится из кэша; отказ до расчёта, а не после него
     itog, _ = prochitat_chasti(pk, h, kesh.tikery)
     row = O.ocenit(M.tablica_pozicij(kesh, itog, dict(M.STRAT)[s], "variant"), rf, s, O.P1_END)[2]
     z = [float(row[k]) for k in M.POKAZ]
     otkl, m, planka = M.mera_strategii(z, celi[s])
-    M.zapisat_reestr(v, {s: z}, otkl, m, planka, krug, put_reestr, klyuch)
+    # режим выводится из кэша (обрезан по 31.12.2021 — validaciya): запись в реестр отказывается и на уровне функции записи
+    RE.zapisat_reestr(v, {s: z}, otkl, m, planka, krug, put_reestr, klyuch, rezhim=RE.rezhim_kesha(kesh))
     _put_dop(pk, h).write_text(json.dumps({"bumag_bez_pozicij": int(row["bumag_bez_pozicij"]),
                                            "vhodov_vsego": int(row["sdelok_vhodov"]), "klyuch_vhodov": klyuch,
                                            "vhody": vhody or {}}), encoding="utf-8")
@@ -189,7 +208,7 @@ def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhod
 def vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat=False):
     """Варианты к счёту: нет строки реестра ни в одном круге (или явный --pereschitat при другом ключе). Строка с тем же ключом
     входов (или без ключа — до Д5) — вариант готов; строка с другим ключом — отказ OtkazVhodov с именами изменившихся входов."""
-    kl, po_hashu = V.klyuch(vh), {}
+    kl, po_hashu = V.klyuch(vh), {}  # vh — входы режима test (m_vhody.vhody(..., rezhim="test"))
     for r in reestr:
         if r.get("strategiya"):
             po_hashu.setdefault(r["hash"], []).append(r)
@@ -225,27 +244,23 @@ def zapustit_krug(kartochka, krug, processy, papka=M.KESH_PO_UMOLCHANIYU, nomera
     kart = zagruzit_kartochku(kartochka)
     spisok = spisok_variantov(kart, nomera, strategii)
     pk = papka_kruga(papka, krug)
-    vh = V.vhody(papka if kesh is None else None, stavka)
+    papka_vh = papka if kesh is None else None  # кэш из памяти (тесты) — в ключе «кэш в памяти»
+    vh = V.vhody(papka_vh, stavka, rezhim="test")
     reestr = chitat_reestr(put_reestr) if Path(put_reestr).exists() else []
     k_schetu = vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat)
     print(f"вариантов {len(spisok)}, к счёту {len(k_schetu)}", flush=True)
     t0, kl = time.time(), V.klyuch(vh)
     kesh = kesh or Kesh(papka)
     zad = sostavit_zadachi(papka, pk, k_schetu, kesh.tikery, kl, "test", pereschitat)
-    if processy <= 0 or not kesh.papka:
-        for z in zad:
-            vypolnit_zadachu(kesh, Path(z[1]), z[2], kesh.tikery if z[3] is None else [z[3]], z[4], 8 if z[3] else 90, kl,
-                             None, pereschitat)
-    else:
-        with mp.get_context("spawn").Pool(processy) as p:
-            for s, t, n in p.imap_unordered(_rabotnik, zad):
-                print(f"  {s} {t or 'общие'}: {n} вариантов, {time.time() - t0:.0f} с", flush=True)
+    vypolnit_zadachi(zad, kesh, processy, kl, pereschitat, t0)
     rf, celi = M.stavka_klyuchevaya(stavka), M.prochitat_celi()
     for n, s, v, h in k_schetu:
         m, pl = ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, kl, vh)
         print(f"  {n} {s}: мера {m:.4f} {pl}", flush=True)
     if not nomera and tuple(strategii) == ("S5", "S6"):
-        tablicy_kruga(kesh, rf, celi, kart, krug, spisok, put_reestr, pk, tabl)
+        tek = {"test": kl, "validaciya": V.klyuch(V.vhody(papka_vh, stavka, rezhim="validaciya"))}
+        tablicy_kruga(kesh, rf, celi, kart, krug, spisok, put_reestr, pk, tabl,
+                      klyuchi=(tek, KL.chitat_podtverzhdeniya(Path(papka) / "pereschet_klyuchej.csv")))
     print(f"готово за {time.time() - t0:.0f} с", flush=True)
 
 
