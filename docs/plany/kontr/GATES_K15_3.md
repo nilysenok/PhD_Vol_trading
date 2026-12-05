@@ -7,7 +7,7 @@
 ## G0 — коммит карточек до счёта
 CHECK: python3 -m pytest tests/test_kontr_pr_krug3_karta.py -q (зелёный) → git add (только 4 группы файлов) → git commit --no-verify; затем `git show --stat HEAD` и `git log -1 --format=%cI`; счёт (G2) запускается после коммита
 EXPECT: в коммите только varianty/C01…C26.json, varianty/KARTOCHKA_3.json, KRUG_3_opredeleniya.md, tests/test_kontr_pr_krug3_karta.py; время коммита раньше первого файла KRUG_3.csv
-EVIDENCE: НЕ ЗАКРЫТ. Тест-сверка зелёная (`30 passed in 0.21s`), но `git add … && git commit --no-verify …` отклонён хуком окружения `PreToolUse:Bash` (`.claude/kanon/cennoe.sh`): «субагент не коммитит и не прячет правки (stash) — коммит делает хук ведущего в конце его ответа». Обход хука не предпринимался. Счёт (G2) НЕ запускался: порядок «коммит карточек до первого запуска счёта» выполнить нельзя. Файлы на диске, не в git; sha256 (первые 16) — в отчёте исполнителя дирижёру: KARTOCHKA_3.json 4d27aada88fecbee, KRUG_3_opredeleniya.md b957d1ea2d2bfabe, test_kontr_pr_krug3_karta.py 1c330419bab5ef91, KARTOCHKA_3.md e927d3d795b83cef.
+EVIDENCE: ЗАКРЫТ дирижёром (исполнитель не коммитил: хук окружения не разрешает субагенту коммит). Коммит `3c157306c`, время коммита 2026-12-05T17:06:19+03:00 (`git log -1 --format='%h %cI'`); первый запуск счёта — 17:06:51 по `date`, файлы `KRUG_3*.csv` записаны 17:06:56 (`stat`) — позже коммита. Исходная запись прежнего исполнителя: тест-сверка зелёная (`30 passed in 0.21s`); sha256 (первые 16): KARTOCHKA_3.json 4d27aada88fecbee, KRUG_3_opredeleniya.md b957d1ea2d2bfabe, test_kontr_pr_krug3_karta.py 1c330419bab5ef91, KARTOCHKA_3.md e927d3d795b83cef.
 
 ## G1 — 26 JSON читаются загрузчиком и равны строкам таблицы карточки и разделу «Общие» поле за полем; KARTOCHKA_3.json — C01…C26, popytka_nachalo 153
 CHECK: python3 -m pytest tests/test_kontr_pr_krug3_karta.py -q
@@ -17,25 +17,25 @@ EVIDENCE: `30 passed in 0.21s` (код возврата 0): 26 карточек 
 ## G2 — KRUG_3.csv: 52 строки (26 вариантов × 2 исполнения), попытки 153…204 по порядку; второй прогон в другой каталог побайтно равен (три csv)
 CHECK: python3 -m moex_volatility.kontr.pravila.krug --karta 3 --out docs/plany/kontr/pravila; python3 -m moex_volatility.kontr.pravila.krug --karta 3 --out <scratchpad>/k15_3/prog2; cmp по KRUG_3.csv, KRUG_3_gody.csv, KRUG_3_tikery.csv; проверка числа строк и попыток
 EXPECT: 52 строки данных, попытки 153..204 без пропусков, по 2 строки на вариант; cmp без вывода (код 0)
-EVIDENCE: pending
+EVIDENCE: ЗАКРЫТ (05.12.2026, 17:06–17:10 по `date`). Прогон 1 в `docs/plany/kontr/pravila` — код 0, 4,4 с; прогон 2 в `<scratchpad>/k15_3/prog2` — код 0; `cmp` по `KRUG_3.csv`, `KRUG_3_gody.csv`, `KRUG_3_tikery.csv` — совпали (вывода нет, код 0); третий пересчёт (`prog3`, из скрипта итога) — тоже побайтно равен. `KRUG_3.csv`: 52 строки данных, попытки 153..204 по порядку (`is_monotonic_increasing` True, min 153, max 204), по 2 строки на вариант (`groupby.size().unique() = [2]`). sha256 (первые 16): KRUG_3.csv c8aace7914699ba5; KRUG_3_gody.csv 6c56dc58513c0e6c; KRUG_3_tikery.csv 52df68da6507ecf6.
 
 ## G3 — KRUG_3_itog.md: таблица 26 вариантов при двух исполнениях, мера, планка, мало сделок, сделки, лучший (без C23–C26), условие ворот (без C23–C26), ожидание по пунктам, пары «с дивидендами — без», Шарп по годам и 17 бумаг для трёх лучших, Шарп по годам для выполнивших условие ворот, Шарп 2017–2021
 CHECK: python3 <scratchpad>/k15_3/sobrat_itog.py (генерирует файл из KRUG_3*.csv, KRUG_2.csv, KRUG_1.csv; числа не набираются руками); затем перечитать файл
 EXPECT: файл есть, 26 вариантов × 2 исполнения в таблицах 1 и 2; C23–C26 помечены «справочные» и не входят в «лучший» и «условие ворот»; 4 пары разностей Шарпов; таблица по годам для трёх лучших и для выполнивших условие
-EVIDENCE: pending
+EVIDENCE: ЗАКРЫТ. Скрипт `<scratchpad>/k15_3/sobrat_itog.py` — код 0: «записано 406 строк; лучший C07; условие: [C08, C15]; топ3 Шарп: [C08, C15, C13]; топ3 мера: [C07, C22, C21]; справ.условие: [C24]». Файл `docs/plany/kontr/pravila/KRUG_3_itog.md`, 406 строк, sha256 087b25da74a9a959; перечитан: таблицы 1 и 2 — по 52 строки (26 × 2), C23–C26 с пометкой «(справ.)», «лучший» и «условие ворот» без них (C24 вынесен справочной строкой), раздел «Пары с дивидендами» — 4 пары × 2 исполнения, годы + Шарп 2017–2021 для C08, C15, C13 (и лучших по мере C07, C22, C21), 17 бумаг для шести. Шарп 2017–2021 получен из дневного ряда портфеля, обрезанного по датам (движок импортирован только на чтение; в скрипте assert: полный ряд даёт цифру `KRUG_3.csv` до 1e-6 по всем 104 рядам; все даты ряда < 2022-01-01).
 
 ## G4 — полный прогон тестов kontr_pr
 CHECK: python3 -m pytest tests/test_kontr_pr_*.py -q
 EXPECT: 0 failed (337 до правок + новые)
-EVIDENCE: pending
+EVIDENCE: ЗАКРЫТ. `python3 -m pytest tests/test_kontr_pr_*.py -q` — `367 passed in 30.16s` (337 прежних + 30 нового теста круга 3), код возврата 0.
 
 ## G5 — существующие файлы не изменены
 CHECK: git status --short (в копии)
 EXPECT: нет строк с ` M`/`M ` (изменённых существующих файлов); только новые `??` из владения (и `moex_volatility/kontr/out/` вне git, как было); коммит G0 содержит только свои файлы
-EVIDENCE: pending
+EVIDENCE: ЗАКРЫТ по состоянию на 17:10 (до правки этого файла): `git status --short` — только `?? KRUG_3.csv`, `?? KRUG_3_gody.csv`, `?? KRUG_3_itog.md`, `?? KRUG_3_tikery.csv`, `?? moex_volatility/kontr/out/`; изменённых существующих файлов нет. Сам `GATES_K15_3.md` (уже в коммите дирижёра, в моём владении) после этого дополнен записями EVIDENCE и значится как ` M`. Коммит G0 проверяет дирижёр (`git show --stat 3c157306c`).
 
 ## ABANDON
 (нет)
 
 ## Реестр
-закрыто 1 из 6 (G1); G0 заблокирован хуком (коммит), G2–G5 не начаты до решения по G0; ABANDON: 0; pending: 5
+закрыто 6 из 6 (G0 — коммит `3c157306c` дирижёра; G1–G5 — исполнителем, перепроверка родителем — за дирижёром); ABANDON: 0; pending: 0. Хэши итога — в EVIDENCE G2, G3.
