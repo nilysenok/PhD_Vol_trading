@@ -111,10 +111,10 @@ def test_p4_obshchie_parametry_otdelnymi_strokami_v_svodke_i_v_rychagah(tmp_path
         json.dumps({"varianty": {"02": {"pole": {"ob_ekt": "obshchie"}}, "01": {"pole": {}}}}), encoding="utf-8")
     (diap / "rychagi_vladelca.csv").write_text('rychag,krug,nomera\n"рычаг А",1,01 02\n"рычаг В",1,03\n', encoding="utf-8")
     t = M.sobrat(diap)
-    t4 = razdel(t, 4)
+    t4 = M.sobrat_prilozhenie(diap)  # строки по группам — в приложении, раздел П3
     # свои: № 01 (база: 130,0 % / 140,0 %) и пустой № 03; общие: № 02 (80,0 % / 105,0 %)
     assert "| 1: параметры у каждой бумаги — свои | 4 (2 + 2) | 130,0 % (№ 01) | 140,0 % (№ 01) | 140,0 % |" in t4
-    assert "| 1: общие параметры на 17 бумаг | 2 (1 + 1) | 80,0 % (№ 02) | 105,0 % (№ 02) | 105,0 % |" in t4
+    assert "| 1: одни параметры на 17 бумаг | 2 (1 + 1) | 80,0 % (№ 02) | 105,0 % (№ 02) | 105,0 % |" in t4
     t5 = razdel(t, 5)
     svoi, obshchie = t5.split("**Общие параметры — одни на все 17 бумаг**")
     assert "| лучший с параметрами по каждой бумаге (все круги) |" in svoi and "| лучший с общими параметрами на 17 бумаг (все круги) |" in obshchie

@@ -132,8 +132,10 @@ def test_chestnyj_sejchas_zapolnyaetsya_iz_tablicy(tmp_path):
 def test_uluchshenie_granica_odin_punkt(tmp_path, sharpe_s6, uluchshenie):
     """Круг 1: мера пары 1,05. Круг 2: −0,08 → 1,04 (снижение ровно 0,01 — улучшение); −0,0802 → 1,0401 (0,0099 — нет);
     −0,09 → 1,045 (0,005 — нет); −0,1 → 1,05 (0 — нет). Мутация «строго больше 0,01» или «≥ 0,02» ловится первой строкой."""
-    t4 = razdel(sobrat(postroit(tmp_path, krug2=pary_kruga2(sharpe_s6))), 4)
-    k2 = t4.split("**Круг 2.**")[1]
+    diap = postroit(tmp_path, krug2=pary_kruga2(sharpe_s6))
+    t4 = razdel(sobrat(diap), 4)
+    assert re.search(r"^\| 2 \| .*\| (да|нет) \(было 105,0 %\) \|$", t4, re.M).group(1) == ("да" if uluchshenie else "нет")
+    k2 = M.sobrat_prilozhenie(diap).split("### Круг 2")[1]  # фраза об улучшении круга — в приложении, раздел П3
     assert ("улучшение есть" in k2) is uluchshenie
     assert ("улучшения нет" in k2) is (not uluchshenie)
 

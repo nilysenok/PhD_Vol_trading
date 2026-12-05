@@ -23,14 +23,37 @@ def _mera_i_nomer(v):
     return f"{F.pct(v['mera'])} (№ {F.nomer(v)})" if v else "нет непустых"
 
 
+_ZAG_KRUGOV = ["круг", "попыток (S5 + S6)", "лучшая мера S5", "лучшая мера S6", "мера лучшей пары", "планка лучшей пары",
+               "планка, достигнутая любой парой (накопленно)", "улучшение на 0,01 и больше"]
+
+
+def tablica_grupp(ctx, krug):
+    """Строки сводки круга по группам: параметры у каждой бумаги — свои / одни на 17 бумаг (лучший вариант группы по стратегиям)."""
+    vs = [v for v in C.varianty(ctx) if v["krug"] == krug]
+    obsh = C.obshchie(ctx, krug)
+    st = [_stroka_gruppy(f"{krug}: {nazv}", [v for v in vs if (v["nomer"] in obsh) == est])
+          for nazv, est in (("параметры у каждой бумаги — свои", False), ("одни параметры на 17 бумаг", True))]
+    return F.tablica(_ZAG_KRUGOV, st)
+
+
+def luchshie_poslednego(ctx, krug, est_val, skolko=5):
+    """Пять лучших по мере (честных непустых) вариантов каждой стратегии круга `krug`: одна таблица, строка — вариант; нет — []."""
+    vk = [v for v in C.varianty(ctx) if v["krug"] == krug]
+    st = []
+    for s in C.STRATEGII:
+        for v in sorted(P.godnye(vk, s), key=lambda x: (x["mera"], x["nomer"]))[:skolko]:
+            st.append([s, str(krug), F.nomer(v), F.opisanie(v), F.pct(v["mera"]), F.da(v["sharpe_vyshe"])]
+                      + ([F.fmt(v["val_sharpe"], 3) if v["val_sharpe"] is not None else ESHCHE] if est_val else []))
+    zag = ["стратегия", "круг", "№", "чем отличается", "мера", "Шарп выше нуля"] + (["Шарп 2018–2021"] if est_val else [])
+    return F.tablica(zag, st) if st else []
+
+
 def tablica_krugov(ctx, itog):
-    """Сводка по кругам: попыток, лучшая мера каждой стратегии, мера пары, планки, улучшение."""
-    z = ["круг", "попыток (S5 + S6)", "лучшая мера S5", "лучшая мера S6", "мера лучшей пары", "планка лучшей пары",
-         "планка, достигнутая любой парой (накопленно)", "улучшение на 0,01 и больше"]
+    """Сводка по кругам: попыток, лучшая мера каждой стратегии, мера пары, планки, улучшение — одна строка на круг."""
+    z = _ZAG_KRUGOV
     st = []
     k0 = C.popytki(ctx)
     m0 = C.mera_kruga0(ctx)
-    vs = C.varianty(ctx)
     if k0 and m0 is not None:
         st.append(["0 (исходные расчёты)", f"{k0['krug0']} (в каждой обе стратегии)", "—", "—", F.pct(m0), "нет", "—", "—"])
     for r in itog:
@@ -42,10 +65,6 @@ def tablica_krugov(ctx, itog):
         st.append([str(r["krug"]), f"{n5 + n6} ({n5} + {n6})", "— (в круге нет вариантов)" if "S5" in zap else _mera_i_nomer(p["S5"] if p else None),
                    "— (в круге нет вариантов)" if "S6" in zap else _mera_i_nomer(p["S6"] if p else None),
                    F.pct(r["mera"]) if p else "—", r["planka"], r["dostignuta"], ul])
-        obsh = C.obshchie(ctx, r["krug"])
-        for nazv, gruppa in (("параметры у каждой бумаги — свои", [v for v in vs if v["krug"] == r["krug"] and v["nomer"] not in obsh]),
-                             ("общие параметры на 17 бумаг", [v for v in vs if v["krug"] == r["krug"] and v["nomer"] in obsh])):
-            st.append(_stroka_gruppy(f"{r['krug']}: {nazv}", gruppa))
     return F.tablica(z, st)
 
 
@@ -116,23 +135,23 @@ def sverka_m_pary(ctx, itog):
 
 
 def razdel4(ctx):
-    """Основной отчёт: сводка по кругам и по строке-итогу на круг; таблицы вариантов — в приложении (раздел П3)."""
+    """Основной отчёт: сводка по кругам (строка на круг) и пять лучших по мере вариантов каждой стратегии последнего круга;
+    полные таблицы всех кругов — в приложении (раздел П3): длина не растёт с числом кругов и вариантов."""
     itog = P.itog_krugov(ctx)
     est_val = any(v["val_sharpe"] is not None for v in C.varianty(ctx))
     t = ["## 4. Круги", "",
          "Круг — набор вариантов отбора параметров, объявленный карточкой до счёта. Вариант считается отдельно для S5 и S6; "
          "лучшая пара — лучший непустой вариант каждой стратегии (мера пары — по лучшим за все круги, уточнение Д-013). «Пустой» "
          "вариант (ни одного входа за 2022–2025) показан, но лучшим и «улучшением» не считается. Мера — наибольшее из шести "
-         "отклонений от цели. В сводке под строкой каждого круга отдельными строками — лучшие варианты с параметрами по каждой бумаге и с "
-         "общими параметрами на 17 бумаг (слова владельца: «общие параметры — отдельной строкой»). Таблицы всех вариантов — в "
-         "приложении, раздел П3.", ""]
+         "отклонений от цели. Сводка — строка на круг; под ней — пять лучших по мере вариантов каждой стратегии последнего круга. "
+         "Таблицы всех вариантов всех кругов, в том числе по группам «параметры у каждой бумаги — свои» и «одни параметры на 17 "
+         "бумаг» (слова владельца: «общие параметры — отдельной строкой»), — в приложении, раздел П3.", ""]
     t += tablica_krugov(ctx, itog)
+    if itog:
+        t += luchshie_poslednego(ctx, itog[-1]["krug"], est_val)
     t += [x for x in sverka_m_pary(ctx, itog) if "не совпадает" in x or "ещё не посчитано" in x]  # «совпало» — в приложении
-    for r in itog:
-        n5, n6, _ = popytok_kruga(ctx, r["krug"])
-        t += [f"**Круг {r['krug']}.** Попыток: {n5 + n6} ({n5} у S5, {n6} у S6). {_fraza_ulucheniya(r)}", ""]
-        if not est_val:
-            t += [f"Проверка на годах до теста (2018–2021): {ESHCHE}.", ""]
+    if not est_val:
+        t += [f"Проверка на годах до теста (2018–2021): {ESHCHE}.", ""]
     return t
 
 
@@ -143,7 +162,8 @@ def razdel4_pril(ctx):
     t = sverka_m_pary(ctx, itog)
     for r in itog:
         n5, n6, _ = popytok_kruga(ctx, r["krug"])
-        t += [f"### Круг {r['krug']}", "", f"Попыток: {n5 + n6} ({n5} у S5, {n6} у S6).", ""]
+        t += [f"### Круг {r['krug']}", "", f"Попыток: {n5 + n6} ({n5} у S5, {n6} у S6). {_fraza_ulucheniya(r)}", ""]
+        t += tablica_grupp(ctx, r["krug"])
         t += tablicy_kruga(ctx, r["krug"], est_val)
     return t
 
