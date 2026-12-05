@@ -41,9 +41,10 @@ def rows7(res: dict, goals: dict) -> list:
     for (st, f) in sorted(res, key=lambda k: (names.index(k[0]), ocenka.FORMS.index(k[1]))):
         for h in sorted(res[(st, f)]):
             m = res[(st, f)][h]
-            ok, why = R.dopusk(h, m["full"], m["t19"], goals)
-            out.append({"stupen": st, "forma": f, "h": h, "dev": m["dev"], "full": m["full"], "t19": m["t19"], "otn": R.otnoshenie_pct(h, m["full"]),
-                        "planka": R.planka(h, m["full"]), "dopusk": ok, "why": why, "spravka": S.is_ref(st)})
+            inside = h in R.HS  # h1 (сверка IRAO) — числа без правила круга 7
+            ok, why = R.dopusk(h, m["full"], m["t19"], goals) if inside else (False, "h1: вне правила круга 7")
+            out.append({"stupen": st, "forma": f, "h": h, "dev": m["dev"], "full": m["full"], "t19": m["t19"], "otn": R.otnoshenie_pct(h, m["full"]) if inside else float("nan"),
+                        "planka": R.planka(h, m["full"]) if inside else "", "dopusk": ok, "why": why, "spravka": S.is_ref(st)})
     return out
 
 
@@ -121,9 +122,9 @@ def build7(ctx: P.Ctx, krug: int, log=print) -> dict:
         raise Refusal(f"в {ctx.popytki.name} нет попыток круга ≤ {krug}")
     goals = M.load_targets(ctx.tseli)
     forms = {s: [f for f in M.FORMS if any(r["stupen"] == s and r["forma"] == f for r in cnt["pop"])] for s in cnt["stupeni"]}
-    bad = [(s, "T2v") for s in forms if "T2v" in forms[s] and not S.ostatki_ready(s, ctx.cells)]
+    bad = S.unready_pairs([(s, f) for s in forms for f in forms[s]], ctx.cells)
     if bad:
-        raise Refusal(f"остатки Т2в не готовы у {bad}; full не открыт")
+        raise Refusal(f"прогноз формы не готов у {bad} (слой — нет столбца f_<форма>; прочие — нет остатков Т2в); full не открыт")
     rows = rows7(evaluate7(cnt["stupeni"], ctx.cells, log, forms), goals)
     chosen = R.choose(rows)
     ps = {h: p_two(chosen[h], ctx.cells) if chosen[h] else (float("nan"), float("nan")) for h in R.HS}

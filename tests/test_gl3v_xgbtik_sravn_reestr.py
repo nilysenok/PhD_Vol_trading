@@ -50,7 +50,7 @@ def test_load_xgb_reads_the_version_of_vybor_in_a_fresh_process():
 
 
 def test_mutant_registration_of_round_5_only_is_caught(tmp_path):
-    pkg = HH.mutant(tmp_path, "sravn_data.py", "from . import st14_otchet\n    st14_otchet.st14_register_all()", "from . import st12_otchet\n    st12_otchet.st12_register_all()")
+    pkg = HH.mutant(tmp_path, "sravn_data.py", "from . import st22_otchet\n    st22_otchet.st22_register_all()", "from . import st12_otchet\n    st12_otchet.st12_register_all()")
     mod, cons = HH.mod(pkg, "sravn_data"), HH.mod(pkg, "consts")
     mod.register_all()
     stupen = D.version(1)[0]  # версия картины А — из настоящего VYBOR.csv (в копии пакета пути относительны каталога копии)

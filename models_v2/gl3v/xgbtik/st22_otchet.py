@@ -28,6 +28,15 @@ def st22_register_all() -> None:
     S.register_all()
 
 
+def precheck_recorded(ctx, krug: int, planned=()) -> None:
+    """Отказ ДО любой записи (POPYTKI.csv, PROSMOTRY.csv), если прогноз формы не готов у уже записанной пары круга ≤ N или у планируемой: тот же предикат, что у `RP.build7`.
+    Баг 05.12.2026 20:04: отказ `build7` наступал после записи 242 попыток."""
+    pairs = [(r["stupen"], r["forma"]) for r in P.counts(ctx, krug)["pop"]] + list(planned)
+    bad = S.unready_pairs(pairs, ctx.cells)
+    if bad:
+        raise otchet_run.Refusal(f"прогноз формы не готов у {bad} (слой — нет столбца f_<форма>; прочие — нет остатков Т2в); попытки и просмотры не записаны, full не открыт")
+
+
 def make_register(formy):
     """Замена `otchet_popytki.register`: формы каждой ступени — `--formy` или определённые у ступени; неопределённая форма — отказ до записи; новая пара — попытка, старая — повторный просмотр."""
     def register(ctx, stages, krug, da):
@@ -39,6 +48,7 @@ def make_register(formy):
                 raise otchet_run.Refusal(f"ступень {s}: формы {bad} не определены (слой без столбца или нет остатков Т2в); попытки не записаны, прогнозы не читались")
             plan[s] = tuple(formy) if formy else ok
             skipped += [] if formy else [f"{s}·{f}" for f in S.FORMS11 if f not in plan[s]]  # с --formy не названное не «пропущено», а не запрошено
+        precheck_recorded(ctx, krug, [(s, f) for s, forms in plan.items() for f in forms])
         if skipped:
             print("не открываются (форма не определена у ступени): " + ", ".join(skipped))
         seen = {(r["stupen"], r["forma"]) for r in P.read_table(ctx.popytki)}
@@ -71,6 +81,8 @@ def run_krug(argv: list, formy) -> int:
         for obj, name, val in ((otchet_run, "build", RP.build7), (P, "ready", S.ready7), (P, "register", make_register(formy))):
             st.enter_context(mock.patch.object(obj, name, val))
         harj_precheck()
+        if "--peresobrat" in argv and "--krug" in argv[:-1] and argv[argv.index("--krug") + 1].isdigit():  # `otchet_run.peresobrat` пишет PROSMOTRY.csv до `build`
+            precheck_recorded(P.Ctx(), int(argv[argv.index("--krug") + 1]))
         return otchet_run.main(argv)
 
 
@@ -95,6 +107,10 @@ def new_svodka(check: bool) -> int:
         print(f"пар круга ≥ {FIRST_KRUG} в POPYTKI.csv нет: файлы круга не строятся")
         return 0
     krug = max(int(r["krug"]) for r in pairs)
+    with S.restored(), mock.patch.object(P, "ready", S.ready7):
+        S.register_all()
+        harj_precheck()
+        precheck_recorded(ctx, krug)  # до записи просмотров
     if not check:
         P.append_rows(ctx.prosmotry, P.PROSMOTRY_HEAD, [{"data_vremya": f"{ctx.now():{P.FMT}}", "krug": r["krug"], "stupen": r["stupen"], "forma": r["forma"], "okna_otkryty": P.OPENED,
                                                          "reshenie_vladeltsa": NOTE, "primechanie": "повторный просмотр"} for r in pairs])

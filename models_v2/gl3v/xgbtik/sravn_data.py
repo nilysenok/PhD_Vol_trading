@@ -59,8 +59,8 @@ def _loss(rv, f) -> np.ndarray:
 def register_all() -> None:
     """Реестры ТЕКУЩЕГО процесса: ступени и формы всех кругов (st13 — сверка IRAO, st14 — круг 6 и одиннадцать форм), как в единой команде `st14_otchet`.
     Версия из VYBOR.csv не зашита: любая ступень и форма, записанные в POPYTKI.csv, читаются (раньше стояла регистрация круга 5 — круг 6 падал KeyError)."""
-    from . import st14_otchet
-    st14_otchet.st14_register_all()
+    from . import st22_otchet
+    st22_otchet.st22_register_all()
 
 
 def load_xgb(h: int, root=CELLS) -> pd.DataFrame:

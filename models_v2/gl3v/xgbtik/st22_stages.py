@@ -21,6 +21,7 @@ from .consts import ANCHORS, CELLS
 
 NEW_PACKAGES = ("st15_stages", "st16_stages", "st17_stages", "st18_stages", "st19_stages", "st20_stages", "st21_stages")  # одна таблица: новый пакет — одна строка
 HS = (5, 22)
+SVERKA = {"T12_18gp12_d": (1, 5, 22)}  # сверка IRAO новой версии (X-021 п. 2): три горизонта; справка, в выбор круга 7 не входит; строки h1 — вне правила круга 7
 FORMS11 = st14_forms.FORMS11
 
 
@@ -52,6 +53,8 @@ def layered(stage: str) -> bool:
 
 def hs_of(stage: str) -> tuple:
     """Горизонты, на которых у ступени есть ячейки: слои st16 — h22; ступени с `HS_BY_STAGE` или `ST17[..]["hs"]` — свои; остальные — h5 и h22 (h1 в круге 7 не считается)."""
+    if stage in SVERKA:
+        return SVERKA[stage]
     for m in loaded().values():
         if stage in getattr(m, "HS_BY_STAGE", {}):
             return tuple(m.HS_BY_STAGE[stage])
@@ -63,7 +66,7 @@ def hs_of(stage: str) -> tuple:
 def is_ref(stage: str) -> bool:
     """Справочная ступень (опора без деревьев, имя на «_0», и сверки st13) или общая модель по всем бумагам: в выбор круга 7 не входит."""
     from . import otchet_odnost
-    return stage.endswith("_0") or stage in otchet_odnost.SPRAVKA or consts.STAGES[stage][1]
+    return stage.endswith("_0") or stage in otchet_odnost.SPRAVKA or stage in SVERKA or consts.STAGES[stage][1]
 
 
 def ready7(stage: str, root: Path = CELLS) -> tuple:
@@ -91,6 +94,20 @@ def forms_of(stage: str, root: Path = CELLS) -> tuple:
         names = set(pq.read_schema(pq_).names) if pq_.exists() else set()
         return tuple(f for f in FORMS11 if f"f_{f}" in names)
     return FORMS11 if ostatki_ready(stage, root) else tuple(f for f in FORMS11 if f != "T2v")
+
+
+def unready_pairs(pairs, root: Path = CELLS) -> list:
+    """Пары (ступень, форма), у которых прогноз формы не готов: у слоя st16 — нет столбца `f_<форма>` в ячейках (T2v слоя — столбец, не остатки валидации);
+    у прочих — только T2v без полных остатков валидации. Файлы читаются не глубже схемы parquet и маркеров остатков; прогнозы не читаются."""
+    cache, bad = {}, []
+    for s, f in dict.fromkeys(pairs):
+        if layered(s):
+            ok = f in cache.setdefault(s, forms_of(s, root))
+        else:
+            ok = f != "T2v" or cache.setdefault(s, ostatki_ready(s, root))
+        if not ok:
+            bad.append((s, f))
+    return bad
 
 
 @contextmanager
