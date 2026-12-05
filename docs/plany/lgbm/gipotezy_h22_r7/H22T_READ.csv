@@ -1,0 +1,12 @@
+file,размер,sha256_после_фильтра,строк,sha256
+data/calendar/expirations.csv,11180.000000,,,
+data/calendar/torgovye_dni_moex.csv,28627.000000,,,
+data/regen/gl3v/T3/T3c11.M22.h22.s42.parquet,440245.000000,,21097.000000,
+data/regen/gl3v/T3/T3c11.M22.h22.s43.parquet,440245.000000,,21097.000000,
+data/regen/gl3v/T3/T3c11.M22.h22.s44.parquet,440245.000000,,21097.000000,
+data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet,440245.000000,9cf2b459c0eb1a7b,21097.000000,
+data/regen/gl3v/T3/T3c3.NOES.h22.s42.parquet,,,,02f828b5bd6eba1b
+data/regen/gl3v/T3/T3c3.NOES.h22.s43.parquet,,,,e2f7caa378e9c52b
+data/regen/gl3v/T3/T3c3.NOES.h22.s44.parquet,,,,6eb18d5a72a296b7
+kalendar_pit.csv,311475.000000,,1863.000000,
+moex_volatility/data/features/features_all.parquet,15147531.000000,69843e884ab36cc6,32426.000000,

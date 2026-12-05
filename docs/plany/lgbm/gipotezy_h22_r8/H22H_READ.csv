@@ -1,0 +1,14 @@
+file
+moex_volatility/data/features/features_all.parquet
+data/regen/gl3v/T3/T3c3.F3.h22.s0.parquet
+data/regen/gl3v/T3/T3c11.M22.h22.s42.parquet
+data/regen/gl3v/T3/T3c11.M22.h22.s43.parquet
+data/regen/gl3v/T3/T3c11.M22.h22.s44.parquet
+data/calendar/torgovye_dni_moex.csv
+data/calendar/expirations.csv
+kalendar_pit.csv
+data/regen/gl3v/T3/T3c3.NOES.h22.s42.parquet
+data/regen/gl3v/T3/T3c3.NOES.h22.s43.parquet
+data/regen/gl3v/T3/T3c3.NOES.h22.s44.parquet
+data/regen/features_pit_v3.parquet
+"PARY.csv (ветка gl3-v-harj, sha e8336ce71a63)"

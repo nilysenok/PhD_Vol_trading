@@ -1,0 +1,6 @@
+file,bound,rows
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/data/regen/features_pit_v3.parquet,date ≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/moex_volatility/data/features/features_all.parquet,date ≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/moex_volatility/data/features/features_all.parquet,≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/DEFEKT/PARY.csv,"PARY.csv, h = 5",69
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/h1a/FEATURES.parquet,date ≤ 2021-12-31,32426
