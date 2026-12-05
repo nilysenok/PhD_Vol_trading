@@ -1,0 +1,66 @@
+{
+  "id": "D08",
+  "opisanie": "D08 (1d_otn): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; правила карточки: окно 50, порог 2,5, время 10",
+  "semejstvo": "1d_otn",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_4",
+  "dividendy": false,
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 50,
+      "porog": 2.5,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 10
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 50,
+      "porog": 2.5,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 10
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}
