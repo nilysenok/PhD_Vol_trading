@@ -3,7 +3,8 @@
 `--run krug5` (62 точки круга 5, семейства U–Y: край отбора, двойной моментум, смена стороны по состоянию рынка; `cel_cmd5.py`),
 `--wrt` (Л24: исправленная доля прибыльных дней — столбцы wr_t, lag_wr_t, mera_t, K_t во всех строках реестра), `--wrt-vorota` (то же для открытых пар, `cel/vorota_dop.csv`),
 `--run krug6` (111 точек круга 6, семейства AA–AC: параметры канала и полосы под отбором; `cel_cmd6.py`),
-`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–6; в Л19–Л24 на данных не запускалась), `--check` (пересборка CEL_KRUG1–6.md, сверка с реестром,
+`--run krug7` (70 точек круга 7, семейства AD–AG: ансамбли окон отбора и параметров, состояние рынка на новых основах; `cel_cmd7.py`),
+`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–7; в Л19–Л25 на данных не запускалась), `--check` (пересборка CEL_KRUG1–6.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_cmd5 as C5  # noqa: E402
 import cel_cmd6 as C6  # noqa: E402
+import cel_cmd7 as C7  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -35,6 +37,7 @@ import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
 import cel_run5 as R5  # noqa: E402
 import cel_run6 as R6  # noqa: E402
+import cel_run7 as R7  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
@@ -71,7 +74,8 @@ def cmd_doc():
     """Перегенерировать dannye.json (данные разработки) и CEL_KRUG1.md (и CEL_KRUG2.md, если круг 2 посчитан) из реестра (после правки текста выводов)."""
     d, h, idx, rate, _ = load_dev()
     write_dannye(d, h, idx, rate)
-    df_full = R.read_reestr()
+    df_full0 = R.read_reestr()
+    df_full, d7 = R7.split7(df_full0)                                          # документы кругов 1–6 — по строкам кругов 1–6 (круг 7 их не меняет)
     df_all, d6 = R6.split6(df_full)                                            # документы кругов 1–5 — по строкам кругов 1–5 (круг 6 их не меняет)
     df14, d5 = R5.split5(df_all)                                               # документы кругов 1–4 — по строкам кругов 1–4 (круг 5 их не меняет)
     df, d4 = R4.split4(df14)                                                   # документы кругов 1–3 — по строкам кругов 1–3 (круг 4 их не меняет)
@@ -93,6 +97,8 @@ def cmd_doc():
     if msg := C5.doc5_if_run(df_all, d5):
         print(msg)
     if msg := C6.doc6_if_run(df_full, d6):
+        print(msg)
+    if msg := C7.doc7_if_run(df_full0, d7):
         print(msg)
 
 
@@ -219,8 +225,10 @@ def cmd_run(what):
         return C5.cmd_run5()
     if what == "krug6":
         return C6.cmd_run6()
+    if what == "krug7":
+        return C7.cmd_run7()
     if what != "krug1":
-        raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5 или krug6")
+        raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5, krug6 или krug7")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -360,14 +368,15 @@ def check_g_file():
 def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
-        df_full = R.read_reestr()
+        df_full0 = R.read_reestr()
+        df_full, d7 = R7.split7(df_full0)                                      # документы и проверки кругов 1–6 — по строкам кругов 1–6 (как до круга 7)
         df_all, d6 = R6.split6(df_full)                                        # документы и проверки кругов 1–5 — по строкам кругов 1–5 (как до круга 6)
         df14, d5 = R5.split5(df_all)                                           # документы и проверки кругов 1–4 — по строкам кругов 1–4 (как до круга 5)
         df, d4 = R4.split4(df14)                                               # документы и проверки кругов 1–3 — по строкам кругов 1–3 (как до круга 4)
         d1, d2 = R2.split_reestr(df)
         df12, d3 = R3.split3(df)
         bad += check_reestr(d1)
-        bad += check_saved(df_full, D.read_rate("razrabotka"))
+        bad += check_saved(df_full0, D.read_rate("razrabotka"))
         if DOC.DOC.exists() and DOC.DOC.read_text(encoding="utf-8") != DOC.build(d1):
             bad.append("CEL_KRUG1.md не совпадает с пересборкой из реестра")
         elif not DOC.DOC.exists():
@@ -394,11 +403,15 @@ def cmd_check():
             bad += C5.check_reestr5(df14, d5)
             if not bad:
                 bad += C5.check_doc5(df_all)
-        bad += C6.check_wrt(df_full) + C6.check_dop()
+        bad += C6.check_wrt(df_full0) + C6.check_dop()
         if len(d6):
             bad += C6.check_reestr6(df_all, d6)
             if not bad:
                 bad += C6.check_doc6(df_full)
+        if len(d7):
+            bad += C7.check_reestr7(df_full, d7) + C7.check_vol7(d7)
+            if not bad:
+                bad += C7.check_doc7(df_full0)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
     for b in bad:

@@ -12,3 +12,5 @@ data,s3,s4,proveril
 2026-12-05,S3-H1-N50-MN-L-f0+lm63top3wNu,S4-H4-p40-m3-L-f0+lm63top1wNu,П13
 2026-12-05,S3-H1-N50-MN-L-f0+sw200top3wNu,S4-H4-p40-m3-L-f0+sw200top2wNu,П13
 2026-12-05,S3-H1-N50-MN-L-f0+dm63a63top2wNu,S4-H4-p40-m3-L-f0+dm63a126top2wNu,П13
+2026-12-05,S3-H1-N50-MN-L-f0+lm126top2wNu,S4-H1-p200-m4-L-f0+lm63top2wNu,П14
+2026-12-05,S3-H1-N100-MN-L-f0+lm63top3wNu,S4-H1-p100-m6-L-f0+lm63top3wNu,П14
