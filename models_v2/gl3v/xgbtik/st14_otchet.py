@@ -6,7 +6,8 @@
   python3 -m models_v2.gl3v.xgbtik.st14_otchet --svodka [--check]
   python3 -m models_v2.gl3v.xgbtik.st14_otchet --otkryt --stupeni A,B [--formy T2c45,T2p,…] --krug N --da "<решение владельца с датой>"   (ТОЛЬКО по команде)
 
-Как `st11_otchet`, но ступени круга 6 и одиннадцать форм; `--formy` принимает любые из одиннадцати. Регистрация: ступени (`st14_stages.register`), затем `st14_forms.enable()` —
+Как `st11_otchet`, но ступени круга 6 и одиннадцать форм; `--formy` принимает любые из одиннадцати. Регистрация: ступени сверки st13 (`st13_stages.register`; без них пары
+T12_17o_d / T12_17o_d5 из POPYTKI.csv роняли отчёт `KeyError`, баг 05.12.2026), ступени круга 6 (`st14_stages.register`), затем `st14_forms.enable()` —
 последним (register сбрасывает список форм); сводка (`--svodka`) в этом процессе регистрирует то же (`otchet_svodka.register_all` подменён), иначе она потеряла бы пары T2c45 из
 POPYTKI.csv. Справки T18g_0, T18gp_0 — в `otchet_odnost.SPRAVKA` (в выбор картин не входят).
 """
@@ -14,10 +15,12 @@ from __future__ import annotations
 
 import sys
 
-from . import otchet_popytki as P, otchet_run, otchet_svodka, st6_otchet, st9_otchet, st14_forms, st14_stages
+from . import otchet_odnost, otchet_popytki as P, otchet_run, otchet_svodka, st6_otchet, st9_otchet, st13_otchet, st13_stages, st14_forms, st14_stages
 
 
 def st14_register_all() -> None:
+    """Имена ступеней сверки st13 (T12_17o_d, T12_17o_d5 — в POPYTKI.csv с круга 5), затем круга 6 (внутри — прежние), затем одиннадцать форм."""
+    st13_stages.register()
     st14_stages.register()
     st14_forms.enable()
 
@@ -46,6 +49,7 @@ def main(argv=None) -> int:
         print(f"ОТКАЗ: {e}")
         return 2
     otchet_svodka.register_all = st14_register_all
+    otchet_odnost.note = st13_otchet._note  # пометка «сверка…» у ступеней st13 — как в сводке, собранной st13_otchet (иначе --svodka --check разойдётся)
     st14_register_all()
     bad = st6_otchet.precheck(st9_otchet.precheck_argv(argv, formy))
     if bad:

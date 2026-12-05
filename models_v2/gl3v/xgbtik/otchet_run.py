@@ -31,7 +31,15 @@ class Refusal(Exception):
     """Открытие не выполнено; прогнозы не читались."""
 
 
+def unknown_stages(ctx: P.Ctx, krug: int) -> None:
+    """Отказ, если в POPYTKI.csv (круг ≤ N) есть ступень, которой нет в реестре процесса: обёртка не зарегистрировала её (баг 05.12.2026: KeyError ПОСЛЕ записи попыток)."""
+    bad = [s for s in P.counts(ctx, krug)["stupeni"] if s not in STAGES]
+    if bad:
+        raise Refusal(f"ступени {bad} из {ctx.popytki.name} не зарегистрированы в этой команде; попытки и просмотры не записаны, прогнозы не читались")
+
+
 def build(ctx: P.Ctx, krug: int, log=print) -> dict:
+    unknown_stages(ctx, krug)
     cnt = P.counts(ctx, krug)
     if not cnt["stupeni"]:
         raise Refusal(f"в {ctx.popytki.name} нет попыток круга ≤ {krug}")
@@ -49,6 +57,7 @@ def otkryt(ctx: P.Ctx, stages: list, krug: int, da: str, log=print) -> int:
         raise Refusal(f"неизвестная ступень в списке {stages}; допустимы {list(STAGES)}")
     if not DA_RE.search(da or ""):
         raise Refusal("нет строки решения владельца с датой (ДД.ММ.ГГГГ) в --da")
+    unknown_stages(ctx, krug)
     for s in stages:
         ok, need = P.ready(s, ctx.cells)
         if ok != need:
@@ -68,6 +77,7 @@ def peresobrat(ctx: P.Ctx, krug: int, log=print, da: str = "") -> int:
     """Пересборка круга по парам, УЖЕ записанным в POPYTKI.csv (круг ≤ N): новых попыток нет; каждая пара — «повторный просмотр» в PROSMOTRY.csv.
 
     Готовность ячеек проверяется до записи; формы пары — только из POPYTKI.csv (build)."""
+    unknown_stages(ctx, krug)
     cnt = P.counts(ctx, krug)
     if not cnt["stupeni"]:
         raise Refusal(f"в {ctx.popytki.name} нет попыток круга ≤ {krug}")
