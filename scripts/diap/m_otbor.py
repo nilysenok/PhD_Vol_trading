@@ -427,8 +427,8 @@ def schitat(kesh, v, rf, celi, v_reestr=None, S=None, put_reestr=F_REESTR, imya=
     return {"pokazateli": z, "otkloneniya": otkl, "mera": m, "planka": planka, "reestr": zap, "tablicy": fr}
 
 
-KOLONKI_REESTRA, DOBAVLENNYE = RE.KOLONKI_REESTRA, RE.DOBAVLENNYE
-migrirovat_reestr, zapisat_reestr, ZapisVRezhimeValidacii = RE.migrirovat_reestr, RE.zapisat_reestr, RE.ZapisVRezhimeValidacii
+KOLONKI_REESTRA = RE.KOLONKI_REESTRA
+zapisat_reestr, ZapisVRezhimeValidacii = RE.zapisat_reestr, RE.ZapisVRezhimeValidacii
 
 
 def main():

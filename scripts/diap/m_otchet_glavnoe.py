@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog_fakty as K  # noqa: E402
+import m_itog_vesa as VS  # noqa: E402
 import m_itog_znachit as Z  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
@@ -85,7 +86,7 @@ def glavnoe(ctx):
     itog = P.itog_krugov(ctx)
     p = P.para(vs)
     vyb = P.vybor_po_validacii(ctx)
-    k, sost = P.schet_do_ostanovki(itog)
+    k, sost, zam = P.schet(ctx, itog)
     pop = C.popytki(ctx)
     cel = C.celi(ctx)
     t = ["## 0. Главное", "", "1. " + K.pryamoj_otvet(ctx), f"   - Правило признака «формально». {K.PRAVILO_FORMALNO}",
@@ -98,9 +99,9 @@ def glavnoe(ctx):
           + _stroka_shapra(vs, pop) + ".",
           "   - Масштаб: у варианта без единой сделки мера ровно 100 %; обратное неверно: ровно 100 % может дать и торгующий вариант."]
     t += ["   - " + x for x in V.masshtab(vs, cel)]
-    t.append("8. **Веса:** " + K.stroka_vesa(ctx, p["S5"] if p else None))
+    t += ["8. **Веса:** " + K.stroka_vesa(ctx, p["S5"] if p else None), "   - " + VS.ogovorka(ctx)]
     t.append(f"9. **Счёт кругов до остановки:** кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL}; {sost}. "
-             "Улучшение — снижение лучшей меры пары не меньше чем на 1 п.п.")
+             "Улучшение — снижение лучшей меры пары не меньше чем на 1 п.п. (счёт — по `tables/m_pary.csv`, правило Д-010)." + (f" {zam}." if zam else ""))
     t.append("10. Числа этого отчёта — на тех же годах 2022–2025, по которым выбирался лучший вариант: подбор и счёт на одних данных, "
              "потолок, а не оценка вне выборки; честная половина — раздел 8.")
     return t + [""]
@@ -181,7 +182,8 @@ def razdel1(ctx):
                 _kolonka(vy["pokaz"], cel, s, vy["val_sharpe"]) if vy else _kolonka(None, cel, s)]
     st = [[C.NAZV[q]] + [k[i] for k in kol] for i, q in enumerate(C.POKAZ)]
     st += [["мера стратегии (наибольшее отклонение)"] + [k[6] for k in kol], ["Шарп выше нуля"] + [k[7] for k in kol],
-           ["Шарп 2018–2021 (годы подбора)"] + [k[8] for k in kol], _stroka_vesov(ctx, p, vyb)]
+           ["Шарп 2018–2021 (годы подбора)"] + [k[8] for k in kol], _stroka_vesov(ctx, p, vyb),
+           VS.stroka_tablicy(ctx, p, vyb) + ["—"] * 4]
     t += F.tablica(zag, st)
     return t + _primechanie_k_tablice(ctx, vs)
 
@@ -213,14 +215,14 @@ def ne_sdelano(ctx):
 def razdel11(ctx):
     t = ["## 11. Что не сделано; как пересобрать", ""]
     itog = P.itog_krugov(ctx)
-    k, sost = P.schet_do_ostanovki(itog)
+    k, sost, _ = P.schet(ctx, itog)
     net = ne_sdelano(ctx)
     t.append("Ещё не посчитано: " + ("; ".join(net) if net else "всё перечисленное в задании посчитано") + ".")
-    t.append(f"Круги: {sost}; кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL}.")
-    p = P.para(C.varianty(ctx))
-    t.append("Веса: " + K.stroka_vesa(ctx, p["S5"] if p else None) + " Других схем весов не вводилось (толкование 4, Д-011): пять показателей "
-             "из шести — средние по 17 бумагам и от весов не зависят.")
-    t += ["Подходы B, C, D не запускались (блок владельца Д-008).", "", "Как пересобрать:", "",
+    t.append(f"Круги: {sost}; кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL}. "
+             "Веса: оговорка к схеме весов, обратных волатильности, — раздел 0, п. 8. Других схем весов не вводилось (толкование 4, Д-011): "
+             "пять показателей из шести — средние по 17 бумагам и от весов не зависят. "
+             "Подходы B, C, D не запускались (блок владельца Д-008).")
+    t += ["", "Как пересобрать:", "",
           "- `python3 scripts/diap/m_otchet.py` — собрать три файла (итог, основной отчёт, приложение) из таблиц; движок отбора не "
           "запускается; если таблицы расходятся между собой — строка в stderr и код 1;",
           "- `python3 scripts/diap/m_otchet.py --check` — сверить все три файла с пересборкой (расхождение — код 1);",

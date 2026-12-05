@@ -96,9 +96,9 @@ def test_m_krug4_a2_ispravlennaya_pechat_ne_skhoditsya_cepochka_i_nomer_ne_ok(tm
     stroki = ish.splitlines(keepends=True)
     cols = stroki[3].rstrip("\r\n").split(",")
     for izmenenie in ("cepochka", "nomer", "nomer_stroki"):
-        i = {"cepochka": -1, "nomer": 3, "nomer_stroki": 0}[izmenenie]
+        i = {"cepochka": 6, "nomer": 3, "nomer_stroki": 0}[izmenenie]  # M9a: после cepochka добавлен столбец stolbcy (не последний — 6)
         c = list(cols)
-        c[i] = "f" * 64 if i == -1 else ("99" if i == 3 else "77")
+        c[i] = "f" * 64 if i == 6 else ("99" if i == 3 else "77")
         pp.write_bytes("".join(stroki[:3] + [",".join(c) + "\r\n"] + stroki[4:]).encode("utf-8"))
         plohie = PE.nesovpadeniya(K.chitat_reestr(k.reestr), PE.chitat(pp))
         assert any("цепочка" in p for p in plohie), (izmenenie, plohie)

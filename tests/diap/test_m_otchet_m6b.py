@@ -17,7 +17,7 @@ import m_otchet_razbor as R  # noqa: E402
 import m_otchet_slova as SL  # noqa: E402
 from l9_format import Otkaz  # noqa: E402
 from test_m_otchet_pomoshch import (ZAGOLOVOK, chitat, perezapisat_reestr, postroit, razdel, stroka, zapisat,  # noqa: E402
-                                    zapisat_krug)
+                                    zapisat_krug, zapisat_razvedku)
 
 SHAPKA = ZAGOLOVOK + ["pustoj"]
 SHAPKA2 = SHAPKA + ["sharpe_ew_2018_2021", "vhodov_vsego_2018_2021"]
@@ -108,8 +108,10 @@ def test_p4_obshchie_parametry_otdelnymi_strokami_v_svodke_i_v_rychagah(tmp_path
     diap = postroit(tmp_path)
     (diap / "kartochki").mkdir()
     (diap / "kartochki" / "K1_varianty.json").write_text(
-        json.dumps({"varianty": {"02": {"pole": {"ob_ekt": "obshchie"}}, "01": {"pole": {}}}}), encoding="utf-8")
-    (diap / "rychagi_vladelca.csv").write_text('rychag,krug,nomera\n"рычаг А",1,01 02\n"рычаг В",1,03\n', encoding="utf-8")
+        json.dumps({"varianty": {"02": {"pole": {"ob_ekt": "obshchie"}}, "01": {"pole": {}}, "03": {"pole": {"okno": "fiks_do_2021"}}}}),
+        encoding="utf-8")
+    (diap / "rychagi_vladelca.csv").write_text(  # M9b: правило отнесения (поле и значения), номеров в файле нет
+        'rychag,pole,znacheniya,krome\n"рычаг А",(пусто),,\n"рычаг А2",ob_ekt,obshchie,\n"рычаг В",okno,fiks_do_2021,\n', encoding="utf-8")
     t = M.sobrat(diap)
     t4 = M.sobrat_prilozhenie(diap)  # строки по группам — в приложении, раздел П3
     # свои: № 01 (база: 130,0 % / 140,0 %) и пустой № 03; общие: № 02 (80,0 % / 105,0 %)
@@ -118,8 +120,8 @@ def test_p4_obshchie_parametry_otdelnymi_strokami_v_svodke_i_v_rychagah(tmp_path
     t5 = razdel(t, 5)
     svoi, obshchie = t5.split("**Общие параметры — одни на все 17 бумаг**")
     assert "| лучший с параметрами по каждой бумаге (все круги) |" in svoi and "| лучший с общими параметрами на 17 бумаг (все круги) |" in obshchie
-    assert "| рычаг А | круг 1: 01 | это база |" in svoi and "| рычаг А | круг 1: 02 | 80,0 % (круг 1, № 02) |" in obshchie
-    assert "рычаг А | круг 1: 02" not in svoi and "рычаг В" in svoi and "рычаг В" not in obshchie
+    assert "| рычаг А | круг 1: 01 | это база |" in svoi and "| рычаг А2 | круг 1: 02 | 80,0 % (круг 1, № 02) |" in obshchie
+    assert "рычаг А2 | круг 1: 02" not in svoi and "| рычаг В | круг 1: 03 |" in svoi and "рычаг В" not in obshchie
 
 
 # ---------- п. 5: язык ----------
@@ -158,9 +160,14 @@ def test_p6_ogovorki_iz_dannyh_razvedka_i_ubytochnyj_s5(tmp_path):
     k2 = [stroka(2, 201, "S5", S5_CEL, vhodov=50, pustoj="нет", sharpe_ew_2018_2021="-0.107", vhodov_vsego_2018_2021="33"),
           stroka(2, 201, "S6", S6_CEL, vhodov=50, pustoj="нет", sharpe_ew_2018_2021="0.453", vhodov_vsego_2018_2021="36")]
     diap = postroit(tmp_path, krug2=k2)
-    (diap / "razvedka_do_testa.csv").write_text(
-        "krug,strategiya,sposobov_prosmotreno,luchshij_sharp,mediana_maksimuma_pri_nule,p,istochnik\n"
-        "2,S5,933,0.549,1.16,0.97,ист\n2,S6,933,0.479,1.20,0.98,ист\n1,S5,659,-0.19,,,ист\n", encoding="utf-8")
+    k2s = "Просмотрено 933 способа. Максимум 0,549 / 0,479, медиана 1,16 / 1,20, p = 0,97 / 0,98."
+    zapisat_razvedku(diap, [
+        {"krug": "2", "strategiya": "S5", "sposobov_prosmotreno": "933", "luchshij_sharp": "0.549", "mediana_maksimuma_pri_nule": "1.16",
+         "p": "0.97", "frag": k2s},
+        {"krug": "2", "strategiya": "S6", "sposobov_prosmotreno": "933", "luchshij_sharp": "0.479", "mediana_maksimuma_pri_nule": "1.20",
+         "p": "0.98", "frag": k2s},
+        {"krug": "1", "strategiya": "S5", "sposobov_prosmotreno": "659", "luchshij_sharp": "-0.19", "frag": "Из 659 методов лучший Шарп −0,19."}],
+        tekst=k2s + " Из 659 методов лучший Шарп −0,19.\n")
     t = M.sobrat(diap)
     t8 = razdel(t, 8)
     assert "S5: просмотрено 933 способов, лучший Шарп 0,549; медиана максимума при нулевом истинном Шарпе 1,16, p = 0,97" in t8

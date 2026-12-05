@@ -123,21 +123,24 @@ def test_m_pary_istoricheskaya_stroka_do_d010_ne_schitaetsya_rashozhdeniem(tmp_p
 
 
 def test_rychagi_i_uluchshenie_bazy(tmp_path):
-    diap = postroit(tmp_path)
+    diap = postroit(tmp_path)  # круг 1: № 01 база, № 02 лучше базы, № 03 пустой; M9b: номера выводятся из описаний в карточке
+    (diap / "kartochki").mkdir()
+    (diap / "kartochki" / "K1_varianty.json").write_text(json.dumps({"varianty": {
+        "01": {"pole": {}}, "02": {"pole": {"ansambl": 5}}, "03": {"pole": {"ansambl": 20}}, "04": {"pole": {"ansambl": 1}}}}), encoding="utf-8")
     (diap / "rychagi_vladelca.csv").write_text(
-        'rychag,krug,nomera\n"рычаг А",1,02 03\n"рычаг Б",2,299\n"все веса",все,все\n', encoding="utf-8")
+        'rychag,pole,znacheniya,krome\n"рычаг А",ansambl,5 20,\n"рычаг Б",okno,fiks_do_2021,\n"все веса",(все),,\n', encoding="utf-8")
     t5 = razdel(sobrat(diap), 5)
-    # S5: № 2 мера 80,0 % < база 130,0 % — улучшил; № 3 пустой — не улучшил; лучшая — № 2
-    assert "| рычаг А | круг 1: 02 03 | 80,0 % (круг 1, № 02) | да (1 из 2) |" in t5
-    assert "| рычаг Б | круг 2: 299 (ещё не посчитано: круг 2 — 299) | — | — | — | — |" in t5
-    assert "Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`: круг 1 № 01." in t5
+    # S5: № 2 мера 80,0 % < база 130,0 % — улучшил; № 3 пустой — не улучшил; лучшая — № 2; пара без рычага у обоих — № 01 (база)
+    assert "| рычаг А | круг 1: 02 03 | 80,0 % (круг 1, № 02) | да (1 из 2) | лучше 1, так же 0, хуже 0, пустых 1 |" in t5
+    assert "рычаг Б" not in t5  # вариантов с таким полем нет — строки нет, номеров «из головы» нет
+    assert "Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`" in t5 and "круг 1 № 01" in t5
     f = diap / "tables" / "m_krug1_varianty.csv"
     rows = chitat(f)
     i = next(k for k, r in enumerate(rows) if r["strategiya"] == "S5" and r["nomer"] == "2")
     rows[i] = stroka(1, 2, "S5", [-0.9, -0.2, 0.5, 0.5, -3.0, 36.0], vhodov=41)  # хуже базы: мера 190,0 % > 130,0 %
     zapisat_krug(diap, 1, rows, SHAPKA)
-    assert "| рычаг А | круг 1: 02 03 | 190,0 % (круг 1, № 02) | нет (0 из 2) |" in razdel(sobrat(diap), 5)
-    # рычаг «веса» — не «не опробован», а факт: мера при равных весах, Шарп S5 при весах, обратных волатильности (M8b)
+    assert "| рычаг А | круг 1: 02 03 | 190,0 % (круг 1, № 02) | нет (0 из 2) | лучше 0, так же 0, хуже 1, пустых 1 |" in razdel(sobrat(diap), 5)
+    # рычаг «веса» — не «не опробован», а факт: мера при равных весах; обратные веса рычагом не берутся (M9b)
     assert "Рычаг «все веса»: мера считается при равных весах по 17 бумагам" in t5 and "не опробован" not in t5
 
 

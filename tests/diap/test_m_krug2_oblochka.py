@@ -112,15 +112,14 @@ def test_m_krug2_mutaciya_gotovnost_tolko_po_hashu_lovitsya(tmp_path, monkeypatc
     assert narushenie_gotovnosti(tmp_path) is not None, "тест не поймал готовность варианта только по хэшу описания"
 
 
-def test_m_krug2_pereschet_yavnym_klyuchom_dobavlyaet_stroki_staraya_ostayotsya(tmp_path):
+def test_m_krug2_pereschet_yavnym_klyuchom_otkaz_vtoroj_stroki_ne_byvaet(tmp_path):
+    """M9a, замечание 2: `--pereschitat` при смене входов НЕ дописывает вторую строку с тем же хэшем (проверка «реестр» осталась бы
+    красной навсегда): отказ с понятным сообщением, реестр и печать байт в байт прежние. Прежнее поведение (2n строк) — удалено."""
     progon(tmp_path)
-    do = (tmp_path / "reestr.csv").read_bytes()
-    n = len(stroki_reestra(tmp_path))
-    progon(tmp_path, stavka=str(kopiya_stavki(tmp_path)), pereschitat=True)
-    posle = (tmp_path / "reestr.csv").read_bytes()
-    assert posle.startswith(do) and len(stroki_reestra(tmp_path)) == 2 * n  # старые строки на месте, новые — с новым ключом
-    kl = [r["klyuch_vhodov"] for r in stroki_reestra(tmp_path)]
-    assert len(set(kl)) == 2 and kl[:n] == [kl[0]] * n and kl[n:] == [kl[n]] * n
+    do, pechat = (tmp_path / "reestr.csv").read_bytes(), (tmp_path / "reestr_pechat.csv").read_bytes()
+    with pytest.raises(V.OtkazVhodov, match="--pereschitat отказан.*m_pereschet.py"):
+        progon(tmp_path, stavka=str(kopiya_stavki(tmp_path)), pereschitat=True)
+    assert (tmp_path / "reestr.csv").read_bytes() == do and (tmp_path / "reestr_pechat.csv").read_bytes() == pechat
 
 
 def test_m_krug2_stroka_bez_klyucha_ne_gotova_otkaz_bez_podtverzhdeniya(tmp_path):
@@ -235,34 +234,6 @@ def test_m_krug2_mutaciya_kluch_statistik_bez_komissii_lovitsya(tmp_path, monkey
     monkeypatch.setattr(M.Statistiki, "poluchit", poluchit)
     chasti, _ = _ravnye_li(k, tmp_path)
     assert not all(all(x) for x in chasti.values()), "тест не поймал ключ статистик без комиссии"
-
-
-def test_m_krug2_zapolnit_klyuch_e1_tolko_posle_sverki_i_tolko_varianty_01(tmp_path, monkeypatch):
-    """Строкам варианта 01 круга 1 без ключа — текущий ключ после сверки с E1; остальные строки и прежние байты не тронуты."""
-    import test_m_krug_oborot as OB
-    monkeypatch.setattr(K, "zagruzit_kartochku", lambda kartochka: OB.KART)
-    put, papka = tmp_path / "reestr.csv", tmp_path / "kesh"
-    OB._reestr_e1(put)
-    chuzhoj = ["x", "hhhh", "{}"] + [0.1] * 24 + [0, "нет", "да", 1, "S5"]
-    with open(put, encoding="utf-8", newline="") as f:
-        stroki0 = [r + [""] * (len(M.KOLONKI_REESTRA) - len(r)) for r in csv.reader(f)]  # у строк реестра есть пустое поле ключа
-    with open(put, "w", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerows(stroki0 + [chuzhoj + [""]])
-    papka.mkdir()
-    (papka / "manifest.json").write_text("{}")
-    for s in ("S5", "S6"):
-        K._put_dop(K.papka_kruga(papka, 1), M.hash_opisaniya(K.opisanie(OB.KART, "01", s))).write_text(
-            '{"bumag_bez_pozicij": 0, "vhodov_vsego": 3}')
-    do = put.read_bytes()
-    n, kl = K.zapolnit_klyuch_e1("K1", 1, put, papka)
-    stroki = K.chitat_reestr(put)
-    assert n == 2 and [r["klyuch_vhodov"] for r in stroki] == [kl, kl, ""]  # ключ — у двух строк варианта 01, у чужой — пусто
-    assert K.zapolnit_klyuch_e1("K1", 1, put, papka)[0] == 0  # повтор ничего не меняет
-    for staraya, novaya in zip(do.split(b"\r\n"), put.read_bytes().split(b"\r\n")):
-        assert novaya.startswith(staraya)  # прежние байты строк — префикс
-    OB._reestr_e1(put, 1e-6)  # сверка не прошла — ключ не записывается
-    with pytest.raises(SystemExit):
-        K.zapolnit_klyuch_e1("K1", 1, put, papka)
 
 
 def test_m_krug2_obolochka_reestr_format_klyuch_vhodov_sprava(tmp_path):

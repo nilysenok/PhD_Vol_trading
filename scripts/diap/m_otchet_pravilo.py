@@ -124,6 +124,51 @@ def schet_do_ostanovki(itog):
     return k, "круги продолжаются"
 
 
+def _bez_uluchsheniya_iz_mer(mery, prezh):
+    """Число последних кругов подряд без улучшения по мерам пары кругов (по порядку) и мере до круга 1: улучшение — снижение лучшей
+    меры пары не меньше SHAG_UL (Д-010); «лучшая за прошлые круги» обновляется при любом снижении."""
+    ul = []
+    for mera in mery:
+        ul.append(mera is not None and (prezh is None or prezh - mera >= SHAG_UL))
+        if mera is not None and (prezh is None or mera < prezh):
+            prezh = mera
+    k = 0
+    for u in reversed(ul):
+        if u:
+            break
+        k += 1
+    return k
+
+
+def schet_iz_m_pary(ctx, itog):
+    """Кругов подряд без улучшения — кодом из `tables/m_pary.csv` по правилу Д-010 (строки с правилом «Д-010», по кругу): снижение
+    лучшей меры пары не меньше 0,01 против лучшей за прошлые круги (для круга 1 — против честной строки круга 0). Нет таблицы или
+    строки какого-то круга — None."""
+    rows = ctx.csv("m_pary.csv")
+    if rows is None or not itog:
+        return None
+    mery = []
+    for r in itog:
+        z = [x for x in rows if x["krug"] == str(r["krug"]) and not x.get("pravilo", "").startswith("до")]
+        if not z:
+            return None
+        mery.append(C.D(z[-1]["mera"]))
+    return _bez_uluchsheniya_iz_mer(mery, C.mera_kruga0(ctx))
+
+
+def schet(ctx, itog):
+    """(кругов подряд без улучшения, состояние, замечание): счёт — по `m_pary.csv` (правило Д-010), если таблица есть, иначе по
+    таблицам вариантов; расхождение двух счётов — замечание со словом «не совпадает» (код возврата 1 у сборщика)."""
+    k_var, sost = schet_do_ostanovki(itog)
+    k_pary = schet_iz_m_pary(ctx, itog)
+    if k_pary is None:
+        return k_var, sost, None
+    if k_pary != k_var:
+        return k_pary, sost, (f"счёт кругов без улучшения по `tables/m_pary.csv` ({k_pary}) не совпадает с пересчётом по таблицам "
+                              f"вариантов ({k_var})")
+    return k_pary, sost, None
+
+
 def vybor_po_validacii(ctx):
     """По каждой стратегии: вариант с наибольшим Шарпом 2018–2021 среди имеющих там ≥ 17 входов (непустой, честный);
     равенство — меньший круг, затем номер. Нет данных проверки — None. Пара: {'S5', 'S6', 'mera', 'planka'}."""

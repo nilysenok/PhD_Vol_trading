@@ -1,15 +1,14 @@
 """M2/M3: круг честного отбора по карточке — прогон всех вариантов на стратегию, реестр попыток и таблицы круга.
 Запуск: python3 scripts/diap/m_krug.py --kartochka K1 --krug 1 [--processy 4] [--nomera 01,02] [--strategiya S5|S6]
   --period test (по умолчанию) | validaciya (годы до теста 2018–2021, m_validaciya.py; в реестр не пишет)
-  --stavka файл (ставка, по умолчанию stavka_klyuchevaya.csv), --pereschitat (явный пересчёт при смене входов)
-Вспомогательно: --uzkaya (число конфигураций узкой сетки), --sverka-e1 (вариант 01 против E1 из tables/m_etalony.csv),
---zapolnit-klyuch-e1 (после сверки: ключ входов в строки варианта 01 круга 1).
+  --stavka файл (ставка, по умолчанию stavka_klyuchevaya.csv), --pereschitat (отказ с пояснением: у варианта не бывает второй
+  строки реестра с тем же хэшем; при смене входов подтверждение — m_pereschet.py --krugi N --zapisat)
+Вспомогательно: --uzkaya (число конфигураций узкой сетки), --sverka-e1 (вариант 01 против E1 из tables/m_etalony.csv).
 Готовность варианта — хэш описания И ключ входов (m_vhody.py, Д5): смена ставки, целей, манифеста кэша или кода при уже
 посчитанном варианте — отказ с названием изменившегося входа. Вариант, уже стоящий в реестре в другом круге, не пересчитывается
 и второй попытки не даёт. Позиции частей (по бумаге) — vyhod/m/krug<N>/chast/<хэш>_<бумага>.npz.
 Статистики окон считаются один раз на (стратегия, бумага, окно, комиссия) и переиспользуются вариантами одной бумаги."""
 import argparse
-import csv
 import json
 import multiprocessing as mp
 import sys
@@ -71,26 +70,34 @@ def _put_chasti(pk, h, t):
 
 
 def zapisat_chast(pk, h, t, i0, pos, karta_bumagi, klyuch=""):
-    """Позиции бумаги варианта (с номером первого бара), карта выбора и ключ входов; запись через временный файл."""
+    """Позиции бумаги варианта (с номером первого бара), карта выбора и ключ входов; запись через временный файл.
+    klyuch=None — часть без поля ключа (так записаны 884 части круга 1 до правила Д5; восстановленная часть повторяет форму)."""
     tmp = _put_chasti(pk, h, t).with_suffix(".tmp.npz")
-    np.savez(tmp, i0=np.int64(i0), pos=np.asarray(pos, dtype=np.int8), karta=np.array(json.dumps(karta_bumagi)),
-             klyuch=np.array(klyuch))
+    pole = {} if klyuch is None else {"klyuch": np.array(klyuch)}
+    np.savez(tmp, i0=np.int64(i0), pos=np.asarray(pos, dtype=np.int8), karta=np.array(json.dumps(karta_bumagi)), **pole)
     tmp.replace(_put_chasti(pk, h, t))
+
+
+def chitat_chast(pk, h, t):
+    """Единственное место, где читается формат файла части: {i0, pos, karta [(стратегия, бумага, дата, конфигурации)], klyuch};
+    klyuch — None, если поля ключа в файле нет (часть до правила Д5), иначе строка. Нет файла — FileNotFoundError."""
+    z = np.load(_put_chasti(pk, h, t))
+    return {"i0": int(z["i0"]), "pos": z["pos"], "karta": [tuple(x) for x in json.loads(str(z["karta"]))],
+            "klyuch": str(z["klyuch"]) if "klyuch" in z.files else None}
 
 
 def klyuch_chasti(pk, h, t):
     """Ключ входов, при котором посчитана часть; "" — часть записана до правила Д5 (ключа нет)."""
-    z = np.load(_put_chasti(pk, h, t))
-    return str(z["klyuch"]) if "klyuch" in z.files else ""
+    return chitat_chast(pk, h, t)["klyuch"] or ""
 
 
 def prochitat_chasti(pk, h, tikery):
     """(итог {бумага: (i0, позиции)}, карта [(стратегия, бумага, дата, конфигурации)]) варианта; нет части — FileNotFoundError."""
     itog, karta = {}, []
     for t in tikery:
-        z = np.load(_put_chasti(pk, h, t))
-        itog[t] = (int(z["i0"]), z["pos"])
-        karta += [tuple(x) for x in json.loads(str(z["karta"]))]
+        c = chitat_chast(pk, h, t)
+        itog[t] = (c["i0"], c["pos"])
+        karta += c["karta"]
     return itog, karta
 
 
@@ -172,8 +179,8 @@ def sostavit_zadachi(papka, pk, k_schetu, tikery=None, klyuch="", rezhim="test",
 
 
 def chitat_reestr(put=M.F_REESTR):
-    with open(put, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+    """Строки реестра — одна функция чтения на весь код (m_reestr.chitat_reestr)."""
+    return RE.chitat_reestr(put)
 
 
 def _put_dop(pk, h):
@@ -206,10 +213,11 @@ def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhod
 
 
 def vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat=False):
-    """Варианты к счёту: нет строки реестра ни в одном круге (или явный --pereschitat, когда ни один ключ строк не действует).
-    Вариант готов, если ключ одной из его строк действует: равен текущему или подтверждён пересчётом (m_klyuchi — то же
-    определение, что у m_proverka.py и режима валидации). Нет действующего ключа (в том числе пустой) — отказ OtkazVhodov с
-    именами изменившихся входов. Недостающие файлы готового варианта восстанавливает m_vosstanov.py, строку не добавляя."""
+    """Варианты к счёту: нет строки реестра ни в одном круге. Вариант готов, если ключ одной из его строк действует: равен
+    текущему или подтверждён пересчётом (m_klyuchi — то же определение, что у m_proverka.py и режима валидации). Нет
+    действующего ключа (в том числе пустой) — отказ OtkazVhodov с именами изменившихся входов; с --pereschitat — отказ с
+    пояснением (M9a, замечание 2): вторая строка с тем же хэшем делает шаг «реестр» красным навсегда, а сверку пересчётом без
+    записи строки делает m_pereschet.py. Недостающие файлы готового варианта восстанавливает m_vosstanov.py, строку не добавляя."""
     kl, po_hashu = V.klyuch(vh), {}  # vh — входы режима test (m_vhody.vhody(..., rezhim="test"))
     tek, podtv = {"test": kl}, KL.chitat_podtverzhdeniya(KL.put_podtverzhdenij(pk))
     for r in reestr:
@@ -224,7 +232,9 @@ def vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat=False):
         elif KL.gotov_po_klyuchu("test", h, [r.get("klyuch_vhodov") or "" for r in rows], tek, podtv):
             continue
         elif pereschitat:
-            k_schetu.append(x)
+            raise V.OtkazVhodov(f"вариант {n} {s} ({h}, круг {rows[-1]['krug']}): --pereschitat отказан — вариант уже в реестре, а "
+                                "вторая строка с тем же хэшем описания делает проверку «реестр» красной навсегда; подтвердить строку "
+                                f"пересчётом без записи строки: m_pereschet.py --krugi {rows[-1]['krug']} --zapisat")
         else:
             r = ([r for r in rows if r.get("klyuch_vhodov")] or rows)[-1]
             dop = chitat_dop(pk, h, r["krug"]) or {}
@@ -302,28 +312,6 @@ def sverka_e1(kartochka, krug, put_reestr=M.F_REESTR, etalon=ETALON, dopusk=1e-9
     return maks
 
 
-def zapolnit_klyuch_e1(kartochka, krug, put_reestr=M.F_REESTR, papka=M.KESH_PO_UMOLCHANIYU, stavka=None):
-    """Строкам варианта 01 без ключа входов — текущий ключ, только после сверки с E1 (посчитаны на текущих входах, если
-    сверка даёт 0). Правит только пустой последний столбец и малые файлы итогов; прежние байты строк не меняются."""
-    sverka_e1(kartochka, krug, put_reestr)
-    M.migrirovat_reestr(put_reestr)  # справа добавляются пустые столбцы strategiya / klyuch_vhodov (если их ещё нет)
-    kart, vh = zagruzit_kartochku(kartochka), V.vhody(papka, stavka)
-    hashi = {M.hash_opisaniya(opisanie(kart, "01", s)) for s in ("S5", "S6")}
-    p, kl, n = Path(put_reestr), V.klyuch(vh), 0
-    stroki = p.read_bytes().split(b"\r\n")
-    for i, r in enumerate(stroki):
-        if r.endswith(b",") and any(f",{h},".encode() in r[:60] for h in hashi):
-            stroki[i], n = r + kl.encode(), n + 1
-    tmp = p.with_suffix(".tmp")
-    tmp.write_bytes(b"\r\n".join(stroki))
-    tmp.replace(p)
-    for h in hashi:
-        f = _put_dop(papka_kruga(papka, krug), h)
-        d = json.loads(f.read_text(encoding="utf-8"))
-        f.write_text(json.dumps({**d, "klyuch_vhodov": kl, "vhody": vh}), encoding="utf-8")
-    return n, kl
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--kartochka", default="K1")
@@ -337,7 +325,6 @@ def main():
     ap.add_argument("--pereschitat", action="store_true")
     ap.add_argument("--uzkaya", action="store_true")
     ap.add_argument("--sverka-e1", action="store_true")
-    ap.add_argument("--zapolnit-klyuch-e1", action="store_true")
     a = ap.parse_args()
     krug = a.krug or int(a.kartochka[1:])
     nomera, strategii = (a.nomera.split(",") if a.nomera else None), ((a.strategiya,) if a.strategiya else ("S5", "S6"))
@@ -347,8 +334,6 @@ def main():
                 print(f"{s} узкая сетка: {n} конфигураций")
         elif a.sverka_e1:
             print(f"E1: 12 показателей совпали, макс. разность {sverka_e1(a.kartochka, krug):.2e} ≤ 1e-9")
-        elif a.zapolnit_klyuch_e1:
-            print("ключ входов записан: строк %d, ключ %s" % zapolnit_klyuch_e1(a.kartochka, krug, papka=a.kesh, stavka=a.stavka))
         elif a.period == "validaciya":
             import m_validaciya as VD
             VD.zapustit_validaciyu(a.kartochka, krug, a.processy, a.kesh, nomera, strategii, stavka=a.stavka,

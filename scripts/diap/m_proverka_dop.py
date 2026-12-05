@@ -2,8 +2,11 @@
 реестра и печати (замечание 3), файл подтверждений ключей против реестра и частей (5), круг 0 (6), устойчивость M7 (7).
 Шаги ничего не пишут в проект (пересчёты — во временные каталоги и в памяти). Шаг упал — исключение Net с причиной."""
 import csv
+import random
 import subprocess
 import sys
+import tempfile
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -14,6 +17,7 @@ import m_krug_tablicy as T  # noqa: E402
 import m_otbor as M  # noqa: E402
 import m_pechat as PE  # noqa: E402
 import m_pereschet as P  # noqa: E402
+import m_rezhim as R  # noqa: E402
 import m_validaciya as VD  # noqa: E402
 from m_chtenie import Kesh  # noqa: E402
 
@@ -40,6 +44,10 @@ def sh_kartochki(k):
     kart = _nomera_failov(K.KARTOCHKI, "K*_varianty.json", "K", "_varianty.json")
     reestr = {r["krug"] for r in stroki}
     tabl = _nomera_failov(k.tabl, "m_krug*_varianty.csv", "m_krug", "_varianty.csv")
+    objavleny = {n for n in _nomera_failov(K.KARTOCHKI, "K*.md", "K", ".md") if n.isdigit()}  # круг объявлен карточкой K<N>.md
+    if objavleny - (kart & reestr & tabl):
+        raise Net(f"карточка круга {sorted(objavleny - (kart & reestr & tabl), key=int)} объявлена (K<N>.md), а круга нет целиком: "
+                  f"карточки-json {sorted(kart)}, реестр {sorted(reestr)}, таблицы {sorted(tabl)} (круг удалён или не посчитан)")
     if not (kart == reestr == tabl):
         raise Net(f"круги не совпадают: карточки {sorted(kart)}, реестр {sorted(reestr)}, таблицы {sorted(tabl)} "
                   "(круг без карточки или без строк реестра/таблицы)")
@@ -110,7 +118,52 @@ def sh_podtverzhdeniya(k):
                 raise Net(f"подтверждение {rezhim} круг {p['krug']} хэш {p['hash']}: хэш позиций частей не равен записанному")
         if not P.sovpalo(p) or p["tekushchij_klyuch"] != tek[rezhim]:
             raise Net(f"подтверждение {rezhim} хэш {p['hash']}: не совпало (разность {p['maks_raznost']}) или ключ не текущий")
-    return f"строк подтверждений {len(podtv)}: хэши показателей и позиций сходятся с реестром, таблицей валидации и частями"
+    chestno = ("; подтверждения пересчётом НЕ проверялись (быстрая проверка; выборочный пересчёт — в полной m_proverka.py)"
+               if getattr(k, "bystraya", False) else "")
+    return f"строк подтверждений {len(podtv)}: хэши показателей и позиций сходятся с реестром, таблицей валидации и частями{chestno}"
+
+
+CHISLO_VYBORKI = 3  # не меньше трёх строк подтверждений пересчитываются движком (M9a, замечание 3)
+
+
+def zerno_zapuska(k):
+    """Зерно выборки — дата запуска (ГГГГММДД); k.zerno (тесты) — заданное."""
+    return getattr(k, "zerno", None) or int(date.today().strftime("%Y%m%d"))
+
+
+def vybrat_podtverzhdeniya(podtv, zerno, chislo=CHISLO_VYBORKI):
+    """Случайные (зерно zerno) не меньше chislo строк подтверждений кругов ≥ 1 (позиции хранятся; круг 0 — отдельный шаг)."""
+    kandidaty = [p for p in podtv if str(p["krug"]) != "0"]
+    return random.Random(zerno).sample(kandidaty, min(chislo, len(kandidaty)))
+
+
+def sh_podtv_vyborochno(k):
+    """Подтверждения не принимаются на веру и в полной проверке (M9a, замечание 3): выбранные строки (зерно из даты запуска, оно же
+    пишется в вывод) пересчитываются движком текущего кода (m_pereschet.pereschitat_krug, только их варианты); расхождение с
+    записью (показатели > 1e-6, позиции, хэши показателей и позиций) — НЕ OK. Правка движка с подтверждениями, дописанными руками
+    с верно посчитанными хэшами, ловится, когда в выборку попал изменившийся вариант (выборка — не все строки)."""
+    podtv = KL.chitat_podtverzhdeniya(Path(k.kesh) / "pereschet_klyuchej.csv")
+    zerno = zerno_zapuska(k)
+    vybor = vybrat_podtverzhdeniya(podtv, zerno)
+    if len(vybor) < min(CHISLO_VYBORKI, len(podtv)):
+        raise Net(f"в выборку попало {len(vybor)} строк подтверждений (нужно не меньше {CHISLO_VYBORKI})")
+    po_gruppam = {}
+    for p in vybor:
+        po_gruppam.setdefault((p["rezhim"], int(p["krug"])), {})[p["hash"]] = p
+    plohie = []
+    with tempfile.TemporaryDirectory(prefix="m_vyborka_") as tmp:
+        for (rezhim, krug), hashi in sorted(po_gruppam.items()):
+            kesh = Kesh(k.kesh) if rezhim == "test" else R.kesh_validacii(k.kesh)
+            novye = P.pereschitat_krug(f"K{krug}", krug, rezhim, kesh, k.kesh, tmp, getattr(k, "processy", PROCESSY),
+                                       put_reestr=k.reestr, put_val=Path(k.tabl) / "m_validaciya.csv", hashi=set(hashi))
+            for n in novye:
+                z = hashi[n["hash"]]
+                if not P.sovpalo(n) or (n["hash_pokazatelej"], n["hash_pozicij"]) != (z["hash_pokazatelej"], z["hash_pozicij"]):
+                    plohie.append(f"{rezhim} круг {krug} № {n['nomer']} {n['hash']}: пересчёт не совпал (разность {n['maks_raznost']}, "
+                                  f"позиции {n['pozicii_sovpali']})")
+    if plohie:
+        raise Net("выборочный пересчёт подтверждений: " + "; ".join(plohie))
+    return f"зерно {zerno} (дата запуска): пересчитано движком {len(vybor)} из {len(podtv)} строк подтверждений, все совпали"
 
 
 def krug0(k):

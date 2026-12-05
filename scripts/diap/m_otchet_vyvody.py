@@ -16,13 +16,17 @@ def dopuscheno_po_proverke(vs, s):
             and v["val_vhodov"] is not None and v["val_vhodov"] >= P.MIN_VHODOV_VAL]
 
 
-def _razvedka_stroka(rz):
+def _razvedka_stroka(ctx, rz):
+    """Просмотрено способов (и различных по результату) и лучший Шарп 2018–2021: по последней строке стратегии, где он указан."""
     chasti = []
     for s in C.STRATEGII:
         r = rz.get(s)
         if not r:
             continue
-        x = f"{s}: просмотрено {F.fmt(r['sposobov_prosmotreno'], 0)} способов, лучший Шарп {F.fmt(r['luchshij_sharp'], 3)}"
+        sh = C.razvedka_luchshij_sharp(ctx, s)
+        x = (f"{s}: просмотрено {F.fmt(r['sposobov_prosmotreno'], 0)} способов"
+             + (f" ({F.fmt(r['razlichnyh'], 0)} различных по результату)" if r.get("razlichnyh") else "")
+             + (f", лучший Шарп {F.fmt(sh[0], 3)}" + (f" (круг {sh[1]})" if str(sh[1]) != str(r["krug"]) else "") if sh else ""))
         if r["mediana_maksimuma_pri_nule"] and r["p"]:
             x += (f"; медиана максимума при нулевом истинном Шарпе {F.fmt(r['mediana_maksimuma_pri_nule'], 2)}, "
                   f"p = {F.fmt(r['p'], 2)}")
@@ -44,7 +48,7 @@ def ogovorka_vybora(ctx, vs, vyb):
         return []
     rz = C.razvedka(ctx)
     n = {s: len(dopuscheno_po_proverke(vs, s)) for s in C.STRATEGII}
-    razv = _razvedka_stroka(rz) if rz else ""
+    razv = _razvedka_stroka(ctx, rz) if rz else ""
     t = ["Оговорки к «выбран по 2018–2021»:", "",
          f"- Шарп 2018–2021 выбранного — наибольший среди просмотренных на тех же годах вариантов кругов (допущено с не менее чем "
          f"{P.MIN_VHODOV_VAL} входами: S5 — {n['S5']}, S6 — {n['S6']}), то есть результат отбора по этим годам, а не независимая "

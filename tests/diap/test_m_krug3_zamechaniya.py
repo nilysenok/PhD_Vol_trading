@@ -152,13 +152,9 @@ def test_m_krug3_a4_zapis_v_reestr_v_rezhime_validacii_otkaz_na_urovne_funkcii_z
     assert len(K.chitat_reestr(put)) == 1
 
 
-def test_m_krug3_a4_tablica_validacii_stolbec_rezhim_migraciya_sprava(tmp_path):
-    put = tmp_path / "m_validaciya.csv"
-    put.write_bytes(b"krug,nomer,strategiya,hash,vhodov_vsego,pustoj,klyuch_vhodov\r\n1,1,S5,h1,5,\xd0\xbd\xd0\xb5\xd1\x82,k1\r\n")
-    assert VD.migrirovat_tablicu(put) and not VD.migrirovat_tablicu(put)
-    # M8a: справа добавлен и sharpe_obratnye_vol (пустой у прежних строк; заполняет пересборка из частей); rezhim — прежнее место
-    assert put.read_bytes() == b"krug,nomer,strategiya,hash,vhodov_vsego,pustoj,klyuch_vhodov,rezhim,sharpe_obratnye_vol\r\n1,1,S5,h1,5,\xd0\xbd\xd0\xb5\xd1\x82,k1,validaciya,\r\n"
-    assert VD.KOLONKI[-2:] == ["rezhim", "sharpe_obratnye_vol"]
+def test_m_krug3_a4_tablica_validacii_stolbec_rezhim_sprava(tmp_path):
+    # M9a: перенос прежних таблиц без столбца rezhim (VD.migrirovat_tablicu) удалён как мёртвый код — столбцы есть у всех строк
+    assert VD.KOLONKI[-2:] == ["rezhim", "sharpe_obratnye_vol"] and not hasattr(VD, "migrirovat_tablicu")
     assert VD.stroka_validacii(1, "01", "S5", "h", {**{k: 0.0 for k in M.POKAZ}, "vhodov_vsego": 1}, "k")["rezhim"] == "validaciya"
 
 
@@ -332,12 +328,13 @@ def test_m_krug3_a6_stolbec_sprava_prezhnie_znacheniya_te_zhe(tmp_path):
     spisok = K.spisok_variantov(kart)
     bez = T2.tablica_variantov(kart, 1, spisok, tmp_path / "reestr.csv", pk, tmp_path / "tabl")
     s = T2.tablica_variantov(kart, 1, spisok, tmp_path / "reestr.csv", pk, tmp_path / "tabl", kesh=k)
-    novye = ["poziciya_na_poslednem_bare", "sharpe_obratnye_vol", "sharpe_obratnye_vol_2018_2021"]  # M8a: два столбца справа
+    novye = ["poziciya_na_poslednem_bare", "sharpe_obratnye_vol", "sharpe_obratnye_vol_2018_2021",
+             "obr_vol_ves_bez_sdelok_pct", "povtor_rezultata"]  # M8a: два столбца справа; M9a: ещё два (раздел Б)
     assert list(s.columns) == list(bez.columns) + novye
     assert s[list(bez.columns)].equals(bez)  # прежние столбцы и значения те же
     assert s["poziciya_na_poslednem_bare"].between(0, 3).all()
     fajl = pd.read_csv(tmp_path / "tabl" / "m_krug1_varianty.csv")
-    assert list(fajl.columns)[-3:] == novye  # прогон круга пишет столбцы справа
+    assert list(fajl.columns)[-5:] == novye  # прогон круга пишет столбцы справа
 
 
 # --- А7. Строки «до Д-010» воспроизводятся командой ---------------------------------------------------------------------------------

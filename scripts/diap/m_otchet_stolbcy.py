@@ -27,13 +27,18 @@ STOLBCY = {
     "izm_sharpe_min": "Шарп, минимум (изменившие)", "izm_sharpe_max": "Шарп, максимум (изменившие)",
     "izm_dolya_sharpe_vyshe_nulya": "Доля с Шарпом выше 0 (изменившие)",
     "dolya_vyshe_nulya_5_zeren": "Доля повторов с Шарпом выше 0, среднее по 5 зёрнам",
+    # разведка соседей на 2018–2021 (`m_razvedka_sosedi.csv`, лист M9a)
+    "opisanie": "Описание", "sosed": "Сосед", "sharpe": "Шарп", "dohodnost": "Доходность, %", "ekspoziciya": "Экспозиция, %",
+    "sharpe_po_godam": "Шарп по годам 2018 / 2019 / 2020 / 2021", "sharpe_bez_luchshej_bumagi": "Шарп без лучшей бумаги",
+    "luchshaya_bumaga": "Лучшая бумага", "sharpe_ew_2018_2021": "Шарп 2018–2021", "dohodnost_pct_2018_2021": "Доходность 2018–2021, %",
+    "ekspoziciya_pct_2018_2021": "Экспозиция 2018–2021, %", "vhodov_vsego_2018_2021": "Входов 2018–2021",
 }
 SKRYTYE = {"hash", "zerno"}
 ZNACHENIYA = {
     "rol": {"luchshij_po_mere": "лучший по мере", "vybran_po_2018_2021": "выбран по 2018–2021"},
     "tip": {"baza": "сам вариант", "sdvig": "сдвиг на один шаг", "svodka": "свод", "bumaga": "без одной бумаги", "itog": "итог"},
     "stupen": {"sig": "сигнал", "rm": "выход", "ex": "слой исполнения"},
-    "metod": {"stacionarnyj": "стационарный (блоки)", "prostoj": "простой, по дням"},
+    "metod": {"stacionarnyj": "стационарный (блоками)", "prostoj": "по дням (простой)"},
     "napravlenie": {"+1": "+1 шаг сетки", "-1": "−1 шаг сетки"},
 }
 PARAMETRY = {

@@ -68,13 +68,27 @@ def pokazateli_i_sverka(kesh, rf, itog, s, rezhim, row):
     return znach, vhodov, bez, plohie
 
 
-def klyuch_chastej(pk, h, tikery, row):
-    """Ключ, с которым записываются восстановленные части: ключ уцелевших частей этого варианта (если он один), иначе ключ его
-    строки. Так восстановленная часть побайтно равна удалённой: файл части хранит ключ входов, при которых она посчитана
-    (после смены кода он отличается от текущего, пока строка не пересчитана заново), и больше ничего недетерминированного нет."""
+def forma_soseda(pk):
+    """Ключ любой другой части папки круга pk: None — у неё нет поля ключа (часть до правила Д5), строка — есть; нет частей — «»."""
     import m_krug as K
-    kl = {K.klyuch_chasti(pk, h, t) for t in tikery if (Path(pk) / "chast" / f"{h}_{t}.npz").exists()}
-    return kl.pop() if len(kl) == 1 else (row.get("klyuch_vhodov") or "")
+    for p in sorted((Path(pk) / "chast").glob("*.npz")):
+        if not p.name.endswith(".tmp.npz"):
+            h, t = p.stem.split("_", 1)
+            return K.chitat_chast(pk, h, t)["klyuch"]
+    return ""
+
+
+def klyuch_chastej(pk, h, tikery, row):
+    """Ключ, с которым записываются восстановленные части: ключ уцелевших частей этого варианта (если он один; None — у них нет
+    поля ключа), без уцелевших — форма соседних частей круга (нет поля — None), иначе ключ строки варианта. Так восстановленная
+    часть побайтно равна удалённой и у старых частей (круг 1: поля ключа нет — 884 части), и у новых: файл части хранит ключ
+    входов, при которых она посчитана (после смены кода он отличается от текущего, пока строка не пересчитана заново), и
+    больше ничего недетерминированного нет (M9a, замечание 1: прежде поле ключа появлялось у частей без него — 0 из 17)."""
+    import m_krug as K
+    kl = [K.chitat_chast(pk, h, t)["klyuch"] for t in tikery if (Path(pk) / "chast" / f"{h}_{t}.npz").exists()]
+    if len(set(kl)) == 1:
+        return kl[0]
+    return None if forma_soseda(pk) is None else (row.get("klyuch_vhodov") or "")
 
 
 def vosstanovit(kesh, papka, rf, x, row, pk, rezhim, kl, vh, processy=0):

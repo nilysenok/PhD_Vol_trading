@@ -126,31 +126,6 @@ def _staryj_reestr(put):
     return put.read_bytes()
 
 
-def test_m_krug_reestr_migraciya_ne_menyaet_stroki_kruga_0_i_ne_dubliruet(tmp_path):
-    put = tmp_path / "reestr.csv"
-    staroe = _staryj_reestr(put)
-    import m_pechat as PE  # M8a: у реестра с прежними строками есть печать (строится один раз); без неё запись отказана
-    with pytest.raises(PE.PechatNeSoshlas):
-        M.zapisat_reestr(M.normirovat({"strategiya": "S5", "ansambl": 5}), {"S5": [0.5] * 6}, [0.1] * 6, 0.1, "П10", 1, put)
-    assert put.read_bytes() == staroe  # отказ до записи: реестр без печати не дополняется
-    PE.postroit(put, sverka_head=False)
-    v = M.normirovat({"strategiya": "S5", "ansambl": 5})
-    z = list(CELI["S5"])
-    otkl, m, pl = M.mera_strategii(z, CELI["S5"])
-    assert M.zapisat_reestr(v, {"S5": z}, otkl, m, pl, 1, put) == (True, 3)
-    novoe = put.read_bytes()
-    star, nov = staroe.split(b"\r\n"), novoe.split(b"\r\n")
-    # M3: справа добавлены два столбца (strategiya — круг 1, klyuch_vhodov — правило Д5); смена ожидания: было «,strategiya» и «,»
-    assert nov[0] == star[0] + b",strategiya,klyuch_vhodov"
-    assert all(nov[i] == star[i] + b",," for i in (1, 2))  # прежние байты в прежних столбцах, справа пустые поля
-    assert M.zapisat_reestr(v, {"S5": z}, otkl, m, pl, 1, put) == (False, 3) and put.read_bytes() == novoe  # повтор — без дубля
-    f = pd.read_csv(put, dtype=str, keep_default_na=False)
-    r = f.iloc[2]
-    assert r["strategiya"] == "S5" and r["krug"] == "1" and r["S6_sharpe_ew"] == "" and r["otkl_S6_prosadka_pct"] == ""
-    assert float(r["S5_sharpe_ew"]) == 1.28 and float(r["mera"]) == m and r["planka"] == "П5"
-    assert list(f["strategiya"]) == ["", "", "S5"]
-
-
 def test_m_krug_reestr_odinakovye_pokazateli_raznye_strategii_dve_popytki(tmp_path):
     put = tmp_path / "reestr.csv"
     z = list(CELI["S5"])

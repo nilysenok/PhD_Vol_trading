@@ -2,7 +2,6 @@
 Варианты: лучшая пара за все круги (tables/m_pary.csv, строка «все» по правилу Д-010) и пара, выбранная по 2018–2021
 (tables/m_vybor_po_validacii.csv). Ничего не пересчитывается: позиции и карта выбора — из частей, записанных m_krug.py.
 Вид кэша (Vid) обрезает ряды по дате: таблицы 3–7 не видят баров после 30.12.2025."""
-import json
 import sys
 from pathlib import Path
 
@@ -77,15 +76,16 @@ def vse_varianty(tabl=TABL):
 def prochitat_chasti(papka, v, tikery):
     """(итог {бумага: (номер первого бара, позиции int8)}, карта {бумага: [(дата переотбора, [конфигурации])]}) варианта из
     частей vyhod/m/krug<N>/chast/<хэш>_<бумага>.npz (формат m_krug.zapisat_chast)."""
-    pk = Path(papka) / f"krug{v['krug']}" / "chast"
+    import m_krug as K  # формат файла части читает одна функция (K.chitat_chast)
+    pk = Path(papka) / f"krug{v['krug']}"
     itog, karta = {}, {}
     for t in tikery:
-        f = pk / f"{v['hash']}_{t}.npz"
-        if not f.exists():
-            raise OtkazVarianta(f"нет части {f}")
-        z = np.load(f)
-        itog[t] = (int(z["i0"]), z["pos"])
-        karta[t] = [(d, list(c)) for _, _, d, c in json.loads(str(z["karta"]))]
+        try:
+            c = K.chitat_chast(pk, v["hash"], t)
+        except FileNotFoundError:
+            raise OtkazVarianta(f"нет части {K._put_chasti(pk, v['hash'], t)}") from None
+        itog[t] = (c["i0"], c["pos"])
+        karta[t] = [(d, list(cf)) for _, _, d, cf in c["karta"]]
     return itog, karta
 
 
@@ -127,11 +127,11 @@ def sverit_dlinu(kesh, itog):
 
 def stroka_reestra(s, h, put=M.F_REESTR):
     """Последняя строка реестра попыток (словарь) для хэша описания h и стратегии s."""
-    d = pd.read_csv(put, dtype={"hash": str})
-    r = d[(d["hash"] == h) & (d["strategiya"] == s)]
-    if not len(r):
+    import m_reestr as RE  # одна функция чтения реестра
+    r = [x for x in RE.chitat_reestr(put) if x["hash"] == h and x.get("strategiya") == s]
+    if not r:
         raise OtkazVarianta(f"хэш {h} ({s}) не найден в реестре попыток")
-    return r.iloc[-1].to_dict()
+    return r[-1]
 
 
 PECHAT_KONEC = O.P1_END

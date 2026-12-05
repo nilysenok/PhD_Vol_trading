@@ -12,9 +12,12 @@ python3 scripts/diap/a_proverka.py --sverka-tablic   — только сверк
   5. a_proverka --sverka-tablic                 Шарп при равных весах и по схеме печати V0 в l7_svod = l6_spravochnye, l6_svod (1e-6)
   6. l9_otchet --check                          отчёт OTCHET_A.md = сборка из таблиц
   7. m_proverka --bez-pytest                    цепочка честного отбора (M6a): E1, реестр, таблицы с нуля, мера, ключи входов, даты
-                                                (без «отчёт --check» и pytest: отчёт сверяет свой лист, pytest — шаг 8;
-                                                 без долгих шагов круга 0, M1 и устойчивости M7 — их гонит полная m_proverka.py)
-  8. pytest tests/diap -k "not integr"          тесты без долгого интеграционного (L3, около 3 минут)
+                                                (без «отчёт --check» и pytest — шаги 8–9 и 10; без долгих шагов круга 0, M1,
+                                                 выборочного пересчёта подтверждений и устойчивости M7 — их гонит полная m_proverka.py;
+                                                 подтверждения ключей здесь пересчётом НЕ проверяются — так и пишется в выводе шага)
+  8. m_otchet --check                           отчёт ITOG_CHESTNYJ.md / OTCHET_CHESTNYJ.md = сборка из таблиц (секунды; M9a, замечание 3)
+  9. m_ustojch --check                          таблицы устойчивости M7 = пересчёт (секунды; M9a, замечание 3)
+  10. pytest tests/diap -k "not integr"         тесты без долгого интеграционного (L3, около 3 минут)
 Строка на шаг и итог «OK» / «НЕ OK». Код возврата 0 — все шаги OK, 1 — хоть один не OK (шаги идут все, чтобы увидеть полную картину).
 Не OK: код шага не 0; шаг не уложился в --limit («превышено время»); нет файла шага (скрипт или тесты) — не пропуск, а красное.
 """
@@ -43,6 +46,8 @@ def shagi():
             ("сверка таблиц l6 и l7", [py, f"{s}/a_proverka.py", "--sverka-tablic"]),
             ("l9 --check", [py, f"{s}/l9_otchet.py", "--check"]),
             ("m_proverka --bez-pytest", [py, f"{s}/m_proverka.py", "--bez-pytest", "--bez-otcheta", "--bez-dolgih"]),
+            ("m_otchet --check", [py, f"{s}/m_otchet.py", "--check"]),
+            ("m_ustojch --check", [py, f"{s}/m_ustojch.py", "--check"]),
             ("pytest tests/diap -k 'not integr'", [py, "-m", "pytest", "tests/diap", "-q", "-k", "not integr", "-p", "no:cacheprovider"])]
 
 

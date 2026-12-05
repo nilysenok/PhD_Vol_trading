@@ -1,0 +1,20 @@
+{
+  "kartochka": "K5",
+  "opisanie": "Описания 7 вариантов круга 5 по таблице карточки K5.md (номера 501–507; S6 — 4 попытки, S5 — 3). pole — поля, отличающиеся от базы B0 карточки K1 (m_otbor.UMOLCHANIE); «куст» = kriterij dohodnost_k_prosadke + ansambl_po_raznym_ryadam; strategii — стратегии, для которых вариант объявлен; gruppa = колонка «Шарп / экспозиция / входов на 2018–2021» таблицы карточки, otlichie = колонка «Вариант». Составлено по карточке, закоммиченной до счёта (856d3fe45); менять нельзя.",
+  "varianty": {
+    "501": {"gruppa": "0,650 / 0,51 % / 46", "otlichie": "куст, окно последние 3 года, переотбор раз в полгода", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_3_let", "pereotbor": "polgoda"}},
+    "502": {"gruppa": "0,156 / 0,23 % / 14", "otlichie": "куст, одни параметры на все 17, ансамбль 5", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ob_ekt": "obshchie", "ansambl": 5}},
+    "503": {"gruppa": "0,146 / 0,46 % / 33", "otlichie": "куст, «только прибыльные на окне», переотбор раз в квартал, ансамбль 20", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "tolko_pribylnye_na_okne", "pereotbor": "kvartal", "ansambl": 20}},
+    "504": {"gruppa": "0,144 / 0,69 % / 42", "otlichie": "куст, одни параметры на все 17, ансамбль 20", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ob_ekt": "obshchie", "ansambl": 20}},
+    "505": {"gruppa": "−0,014 / 0,29 % / 28", "otlichie": "куст, окно последние 3 года, комиссия отбора 0,10 %", "strategii": ["S5"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_3_let", "komissiya_otbora": 0.001}},
+    "506": {"gruppa": "−0,058 / 0,01 % / 2", "otlichie": "куст, одни параметры на все 17", "strategii": ["S5"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ob_ekt": "obshchie"}},
+    "507": {"gruppa": "−0,158 / 0,02 % / 3", "otlichie": "куст, одни параметры на все 17, ансамбль 5", "strategii": ["S5"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ob_ekt": "obshchie", "ansambl": 5}}
+  }
+}

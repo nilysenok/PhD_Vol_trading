@@ -72,7 +72,21 @@ def _raschet_do_planki(p, dost):
             f"задано показателем «{C.NAZV[imya]}»; нужно не больше {sled[1:]} %.")
 
 
+OSTANOVKA = "остановка по правилу владельца: три круга подряд без улучшения"
+
+
 def pryamoj_otvet(ctx):
+    """Прямой ответ (`_otvet`); после третьего круга подряд без улучшения (счёт — по `m_pary.csv`, Д-010) первая строка дополняется
+    словами «остановка по правилу владельца: три круга подряд без улучшения»."""
+    t = _otvet(ctx)
+    _, sost, _ = P.schet(ctx, P.itog_krugov(ctx))
+    if sost.startswith("остановка: три круга"):
+        t = t.rstrip()
+        return (t[:-1] if t.endswith(".") else t) + "; " + OSTANOVKA + "."
+    return t
+
+
+def _otvet(ctx):
     """Одна строка (абзац) — достигнута ли цель, какая планка взята, формально ли, расстояние до следующей планки."""
     vs = C.varianty(ctx)
     cel = C.celi(ctx)
@@ -129,7 +143,19 @@ def stroka_po_sushchestvu(ctx):
                      f"{F.fmt(r[s]['granichnyj']['pokaz']['sharpe_ew'], 3)}" if r[s]["granichnyj"] else f"{s} — Шарп выше нуля нет ни у одного"
                      for s in C.STRATEGII)
     return (f"среди честных вариантов с экспозицией не меньше половины цели ({por}) число вариантов с Шарпом выше нуля: {chisla}; лучшая "
-            f"мера среди них: {luch}. Граничный случай — вариант с наибольшей экспозицией среди имеющих Шарп выше нуля: {gran}.")
+            f"мера среди них: {luch}. Граничный случай — вариант с наибольшей экспозицией среди имеющих Шарп выше нуля: {gran}."
+            + sdvig_granicy(ctx))
+
+
+def sdvig_granicy(ctx):
+    """Факт разведки на 2018–2021 (строка `razvedka_do_testa.csv` с проверенным источником): единственный способ, сдвинувший границу
+    «экспозиция — Шарп» к цели, — ниже нуля. Нет строки — пусто."""
+    r = C.razvedka_fakt(ctx, "S6", "sdvig_granicy")
+    if not r:
+        return ""
+    sh = C.D(r["luchshij_sharp_pri_ekspozicii"])
+    return (f" Разведка на 2018–2021: единственный способ, сдвинувший границу к цели (S6, экспозиция {F.fmt(r['chislo_a'], 2)} % при "
+            f"пороге {F.fmt(r['porog_ekspozicii_pct'], 1)} %, Шарп {F.fmt(sh, 3)}), — {'ниже нуля' if sh < 0 else 'не ниже нуля'}.")
 
 
 def odin_fakt_mera_i_sharpe(ctx):

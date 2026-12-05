@@ -69,7 +69,7 @@ def razvedka_tekst(ctx):
         r = rz[s]
         if not r:
             continue
-        x = f"{s} — {F.fmt(r['sposobov_prosmotreno'], 0)} способов"
+        x = f"{s} — {F.fmt(r['sposobov_prosmotreno'], 0)} способов" + (f" ({F.fmt(r['razlichnyh'], 0)} различных по результату)" if r.get("razlichnyh") else "")
         if r.get("luchshij_sharp_pri_ekspozicii"):
             x += (f", при экспозиции не меньше {F.fmt(r['porog_ekspozicii_pct'], 1)} % (уровень цели на годах до теста) лучший Шарп "
                   f"{F.fmt(r['luchshij_sharp_pri_ekspozicii'], 3)}")

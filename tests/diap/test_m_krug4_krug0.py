@@ -209,7 +209,7 @@ def test_m_krug4_b_sharpe_obratnye_vol_s5_po_skheme_pechati_s6_pusto(tmp_path, k
     k = OBL.kesh_dve()
     OBL.progon(tmp_path, 1, kesh=k)
     t = pd.read_csv(tmp_path / "tabl" / "m_krug1_varianty.csv")
-    assert list(t.columns)[-3:] == ["poziciya_na_poslednem_bare", "sharpe_obratnye_vol", "sharpe_obratnye_vol_2018_2021"]
+    assert list(t.columns)[-5:-2] == ["poziciya_na_poslednem_bare", "sharpe_obratnye_vol", "sharpe_obratnye_vol_2018_2021"]  # + два столбца M9a
     assert t[t["strategiya"] == "S6"]["sharpe_obratnye_vol"].isna().all()
     s5, rf = t[t["strategiya"] == "S5"], M.stavka_klyuchevaya()
     assert s5["sharpe_obratnye_vol"].notna().all() and len(s5) == 4

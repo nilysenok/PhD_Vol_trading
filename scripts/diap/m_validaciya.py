@@ -38,27 +38,8 @@ def chitat_tablicu(put=PUT_TABLICY):
         return list(csv.DictReader(f))
 
 
-def migrirovat_tablicu(put):
-    """Таблица без столбца rezhim (до M6a) и sharpe_obratnye_vol (до M8a): справа добавляются rezhim = «validaciya» и пустой
-    sharpe_obratnye_vol всем строкам (заполняет пересборка m_perestroit.py из частей); остальное без изменений."""
-    p = Path(put)
-    chasti = p.read_bytes().split(b"\r\n")
-    est = chasti[0].split(b",")
-    dop = [(b"rezhim", b"validaciya"), (b"sharpe_obratnye_vol", b"")]
-    net = [(k, z) for k, z in dop if k not in est]
-    if not net:
-        return False
-    novye = [chasti[0] + b"".join(b"," + k for k, _ in net)] + [r + b"".join(b"," + z for _, z in net) for r in chasti[1:] if r]
-    tmp = p.with_suffix(".tmp")
-    tmp.write_bytes(b"\r\n".join(novye) + b"\r\n")
-    tmp.replace(p)
-    return True
-
-
 def dopisat_stroki(stroki, put=PUT_TABLICY):
     est = Path(put).exists() and Path(put).stat().st_size > 0
-    if est:
-        migrirovat_tablicu(put)
     with open(put, "a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, KOLONKI)
         if not est:
@@ -67,9 +48,9 @@ def dopisat_stroki(stroki, put=PUT_TABLICY):
 
 
 def vybrat_k_schetu(spisok, stroki, pk, vh, pereschitat=False):
-    """Варианты к счёту: нет строки с этим хэшем (или явный пересчёт, когда ни один ключ строк не действует). Вариант готов,
-    если ключ одной из его строк действует: равен текущему или подтверждён пересчётом (m_klyuchi — то же определение, что у
-    m_krug.py и m_proverka.py); иначе — отказ OtkazVhodov с именами изменившихся входов."""
+    """Варианты к счёту: нет строки с этим хэшем. Вариант готов, если ключ одной из его строк действует: равен текущему или
+    подтверждён пересчётом (m_klyuchi — то же определение, что у m_krug.py и m_proverka.py); иначе — отказ OtkazVhodov с именами
+    изменившихся входов; с явным --pereschitat — отказ с пояснением (вторая строка с тем же хэшем недопустима)."""
     kl, po_hashu = V.klyuch(vh), {}
     tek, podtv = {"validaciya": kl}, KL.chitat_podtverzhdeniya(KL.put_podtverzhdenij(pk))
     for r in stroki:
@@ -82,8 +63,9 @@ def vybrat_k_schetu(spisok, stroki, pk, vh, pereschitat=False):
             k_schetu.append(x)
         elif KL.gotov_po_klyuchu("validaciya", h, [r["klyuch_vhodov"] for r in rows], tek, podtv):
             continue
-        elif pereschitat:
-            k_schetu.append(x)
+        elif pereschitat:  # M9a, замечание 2: второй строки с тем же хэшем не бывает (шаг «ключи входов» остался бы красным)
+            raise V.OtkazVhodov(f"вариант {n} {s} ({h}): --pereschitat отказан — вариант уже в {Path(PUT_TABLICY).name}, вторая строка с тем "
+                                f"же хэшем недопустима; подтвердить ключ пересчётом: m_pereschet.py --krugi {rows[-1]['krug']} --zapisat")
         else:
             f = pk / "dop" / f"{h}.json"
             staroe = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"(входы прежнего расчёта не записаны)": ""}

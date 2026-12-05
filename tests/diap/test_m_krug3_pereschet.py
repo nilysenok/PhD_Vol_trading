@@ -56,12 +56,9 @@ def test_m_krug3_pereschet_sovpalo_klyuch_zapolnen_prezhnie_bajty_te_zhe(tmp_pat
     podtv = pereschitat(k, tmp_path, reestr)
     assert len(podtv) == 4 and all(P.sovpalo(p) and p["staryj_klyuch"] == "" for p in podtv)
     n, plohie = P.zapisat_rezultat(podtv, [], {"test": "-"}, reestr, tmp_path / "podtv.csv")
-    assert n == 4 and plohie == []
-    kl = V.klyuch(V.vhody(None, None, rezhim="test"))
-    assert set(klyuchi_reestra(reestr).values()) == {kl}
-    posle = reestr.read_bytes()
-    assert all(a == b[:len(a)] for a, b in zip(do.split(b"\r\n"), posle.split(b"\r\n")))  # прежние байты строк — префикс (дописан ключ)
-    assert posle.replace(kl.encode(), b"") == do  # единственное изменение — заполненный ключ
+    assert n == 0 and plohie == []  # M9a: заполнение пустых ключей удалено (мёртвый код) — реестр не правится вовсе
+    assert reestr.read_bytes() == do and not hasattr(P, "zapolnit_klyuchi")
+    assert len(KL.chitat_podtverzhdeniya(tmp_path / "podtv.csv")) == 4  # подтверждения записаны
 
 
 def test_m_krug3_pereschet_pokazateli_ne_sovpali_klyuch_ostaetsya_pustym(tmp_path):
@@ -80,9 +77,11 @@ def test_m_krug3_pereschet_pokazateli_ne_sovpali_klyuch_ostaetsya_pustym(tmp_pat
     plohie = [p for p in podtv if not P.sovpalo(p)]
     assert len(plohie) == 1 and plohie[0]["hash"] == pola[1] and 0.0099 < float(plohie[0]["maks_raznost"]) < 0.0101
     n, spisok = P.zapisat_rezultat(podtv, [], {"test": "-"}, reestr, tmp_path / "podtv.csv")
-    assert n == 3 and len(spisok) == 1
+    assert n == 0 and len(spisok) == 1  # M9a: реестр не правится; несовпавшая строка названа в списке
     kl = klyuchi_reestra(reestr)
-    assert kl[pola[1]] == "" and sum(1 for x in kl.values() if x) == 3
+    assert kl[pola[1]] == "" and sum(1 for x in kl.values() if x) == 0
+    zapisano = KL.chitat_podtverzhdeniya(tmp_path / "podtv.csv")
+    assert len(zapisano) == 4 and sum(1 for p in zapisano if not P.sovpalo(p)) == 1  # несовпавшая подтверждением не действует
 
 
 def test_m_krug3_pereschet_pozicii_chasti_ne_sovpali_klyuch_ne_zapolnyaetsya(tmp_path):

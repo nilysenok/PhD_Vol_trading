@@ -46,14 +46,23 @@ def _celi():
     return M.prochitat_celi()
 
 
+def soedinit(vse, val):
+    """Таблицы кругов vse + показатели 2018–2021 (столбцы с суффиксом) из таблицы валидации val — по хэшу описания."""
+    vse = vse.drop(columns=[c for c in T2.VALID_KOLONKI if c in vse.columns])
+    return vse.merge(val[["hash"] + T2.VALID_KOLONKI], on="hash", how="inner").drop_duplicates("hash", keep="last")
+
+
+def vybrannye(vse, val):
+    """{стратегия: строка} выбранных по 2018–2021 вариантов (те же, что в m_vybor_po_validacii.csv); нет данных — пустой словарь."""
+    return vybrat(soedinit(vse, val)) if len(vse) and len(val) else {}
+
+
 def sobrat(vse, val):
     """Таблица выбора по 2018–2021 из таблиц кругов vse и таблицы валидации val (DataFrame; столбцы с суффиксом _2018_2021) —
     ровно то, что пишется в m_vybor_po_validacii.csv (круглённая до 6 знаков, целые столбцы). Пустые входы — пустая таблица."""
     if not len(vse) or not len(val):
         return pd.DataFrame(columns=KOLONKI), pd.DataFrame(columns=KOLONKI)
-    vse = vse.drop(columns=[c for c in T2.VALID_KOLONKI if c in vse.columns])
-    d = vse.merge(val[["hash"] + T2.VALID_KOLONKI], on="hash", how="inner").drop_duplicates("hash", keep="last")
-    f = stroki(d)
+    f = stroki(soedinit(vse, val))
     g = f.round(6)
     g["krug"] = g["krug"].astype("Int64")  # целое (у строки пары пусто), а не «2.0»
     g["vhodov_vsego_2018_2021"] = g["vhodov_vsego_2018_2021"].astype("Int64")

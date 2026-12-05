@@ -1,7 +1,9 @@
 """M5: чтение таблиц для отчёта владельцу по честному варианту (`m_otchet.py`). Ничего не считает движком.
 
 Все входы — относительно каталога `diap` (по умолчанию docs/plany/diap): `celi_chestnyj.csv`, `reestr_popytok.csv`,
-`rychagi_vladelca.csv`, `ZHURNAL.md`, `kartochki/K<N>_varianty.json`, `tables/*.csv`.
+`rychagi_vladelca.csv` (рычаг + правило отнесения, без номеров и чисел; см. `m_otchet_rychagi.py`), `razvedka_do_testa.csv`
+(числа разведки со ссылкой на файл и дословный фрагмент; сборщик сверяет число с источником, `m_otchet_istochnik.py`), `ZHURNAL.md`,
+`kartochki/K<N>_varianty.json`, `tables/*.csv`.
 Обязательны только `celi_chestnyj.csv` и `tables/m_krug1_varianty.csv`; остальное необязательно: нет файла — раздел
 пишет явную строку «ещё не посчитано» (см. `Kontekst.csv`).
 Круги — все файлы `tables/m_krug<N>_varianty.csv` подряд с N = 1. Необязательные столбцы таблицы вариантов:
@@ -16,6 +18,7 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import m_otchet_istochnik as IST  # noqa: E402
 from l9_format import Otkaz  # noqa: E402
 
 DIAP = Path(__file__).resolve().parents[2] / "docs/plany/diap"
@@ -102,6 +105,24 @@ def _validaciya(ctx):
     return {(int(r["krug"]), int(r["nomer"]), r["strategiya"]): r for r in rows}
 
 
+def _nomer_povtora(x):
+    """Значение столбца `povtor_rezultata` (номер более раннего варианта, возможно «№ 202») → число; пусто — 0 (повтора нет)."""
+    m = re.search(r"\d+", str(x))
+    return int(m.group()) if m else 0
+
+
+def _povtory(vs):
+    """Варианты без столбца `povtor_rezultata`: повтор — более ранний вариант той же стратегии с теми же шестью показателями и
+    числом входов до 6-го знака (пустые варианты не помечаются). 0 — повтора нет."""
+    dop = Decimal("0.000001")
+    videli = {}
+    for v in sorted(vs, key=lambda x: (x["krug"], x["nomer"], x["strategiya"])):
+        kluch = (v["strategiya"], tuple(v["pokaz"][p].quantize(dop) for p in POKAZ), v["vhodov"])
+        if v["povtor"] is None:
+            v["povtor"] = 0 if v["pustoj"] else videli.get(kluch, 0)
+        videli.setdefault(kluch, v["nomer"])
+
+
 def _stroka_varianta(r, krug, cel, val):
     v = {"krug": krug, "nomer": int(r["nomer"]), "strategiya": r["strategiya"], "gruppa": r.get("gruppa", ""), "hash": r.get("hash", ""),
          "otlichie": r.get("otlichie", ""), "chestnyj": _da(r.get("chestnyj", "да")),
@@ -117,6 +138,8 @@ def _stroka_varianta(r, krug, cel, val):
     if abs(max(v["otkl"].values()) - v["mera"]) > Decimal("0.00001"):
         raise Otkaz(f"круг {krug}, № {v['nomer']}, {v['strategiya']}: мера не равна наибольшему из шести отклонений")
     v["sharpe_ov"] = D(r.get("sharpe_obratnye_vol", ""))  # Шарп S5 при весах, обратных волатильности (M8a); нет столбца — None
+    v["ves_bez_sdelok"] = D(r.get("obr_vol_ves_bez_sdelok_pct", ""))  # наибольшая по годам доля веса на бумагах без сделок, % (M9a); нет — None
+    v["povtor"] = _nomer_povtora(r["povtor_rezultata"]) if "povtor_rezultata" in r else None  # None — столбца нет (считается кодом)
     v["val_sharpe"] = D(r.get("sharpe_ew_2018_2021", ""))
     v["val_vhodov"] = D(r.get("vhodov_vsego_2018_2021", ""))
     z = val.get((krug, v["nomer"], v["strategiya"]))
@@ -178,6 +201,7 @@ def varianty(ctx):
     for krug in nomera_krugov(ctx):
         res += [_stroka_varianta(r, krug, cel, val) for r in ctx.csv(f"m_krug{krug}_varianty.csv")]
     _sverit_s_reestrom(ctx, res)
+    _povtory(res)
     ctx._kesh["varianty"] = res
     return res
 
@@ -225,12 +249,38 @@ def popytki(ctx):
             "nechestnyh": sum(1 for r in rows if not _da(r["chestnyj"]))}
 
 
-def razvedka(ctx):
-    """Строки `razvedka_do_testa.csv` (разведка на годах до теста): последний круг каждой стратегии; нет файла — None."""
+def razvedka_stroki(ctx):
+    """Все строки `razvedka_do_testa.csv`, проверенные по источникам (`m_otchet_istochnik`: фрагмент отчёта аналитика есть в файле,
+    число то же; иначе Otkaz). Нет файла — None."""
     rows = ctx.csv("razvedka_do_testa.csv", v_tablicah=False)
     if rows is None:
         return None
-    return {s: max((r for r in rows if r["strategiya"] == s), key=lambda r: int(r["krug"]), default=None) for s in STRATEGII}
+    if "razvedka_ok" not in ctx._kesh:
+        IST.proverit(rows, ctx.diap)
+        ctx._kesh["razvedka_ok"] = True
+    return rows
+
+
+def razvedka(ctx):
+    """Строки разведки на годах до теста (без строк-фактов): последний круг каждой стратегии; нет файла — None."""
+    rows = razvedka_stroki(ctx)
+    if rows is None:
+        return None
+    osn = [r for r in rows if not r.get("fakt")]
+    return {s: max((r for r in osn if r["strategiya"] == s), key=lambda r: int(r["krug"]), default=None) for s in STRATEGII}
+
+
+def razvedka_fakt(ctx, strategiya, fakt):
+    """Строка-факт разведки (`fakt` в таблице: sdvig_granicy, ves_perestanovka, ves_1_iz_636, ves_chestnyj_sejchas) или None."""
+    rows = razvedka_stroki(ctx) or []
+    return next((r for r in reversed(rows) if r["strategiya"] == strategiya and r.get("fakt") == fakt), None)
+
+
+def razvedka_luchshij_sharp(ctx, strategiya):
+    """(лучший Шарп на 2018–2021, круг строки) — по последней строке стратегии, где он указан; нет — None."""
+    osn = [r for r in razvedka_stroki(ctx) or [] if not r.get("fakt") and r["strategiya"] == strategiya and r.get("luchshij_sharp")]
+    r = max(osn, key=lambda x: int(x["krug"]), default=None)
+    return (D(r["luchshij_sharp"]), int(r["krug"])) if r else None
 
 
 def mera_kruga0(ctx):
@@ -240,19 +290,3 @@ def mera_kruga0(ctx):
     return min(m) if m else None
 
 
-def rychagi(ctx):
-    """[(рычаг, {круг: [номера]} или «все»)] в порядке файла rychagi_vladelca.csv; нет файла — None."""
-    rows = ctx.csv("rychagi_vladelca.csv", v_tablicah=False)
-    if rows is None:
-        return None
-    res = []
-    for r in rows:
-        nom = "все" if r["nomera"] == "все" else [int(x) for x in r["nomera"].split()]
-        krug = "все" if r["krug"] == "все" else int(r["krug"])
-        for imya, d in res:
-            if imya == r["rychag"]:
-                d[krug] = nom
-                break
-        else:
-            res.append((r["rychag"], {krug: nom}))
-    return res

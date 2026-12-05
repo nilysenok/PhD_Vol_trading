@@ -6,7 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog_fakty as K  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
+import m_itog_vesa as VS  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
+import m_otchet_rychagi as R  # noqa: E402
 from m_otchet_format import ESHCHE  # noqa: E402
 
 
@@ -204,45 +206,55 @@ def _stroka_luchshego(vs, gruppa, nazv):
     r5, u5 = _itog_rychaga(vs, {s: [v for v in gruppa if v["strategiya"] == s] for s in C.STRATEGII}, "S5")
     r6, u6 = _itog_rychaga(vs, {s: [v for v in gruppa if v["strategiya"] == s] for s in C.STRATEGII}, "S6")
     kak = "лучший с общими параметрами на 17 бумаг" if "Общие" in nazv else "лучший с параметрами по каждой бумаге"
-    return [kak + " (все круги)", f"{len(gruppa)} вариантов", r5, u5, r6, u6]
+    return [kak + " (все круги)", f"{len(gruppa)} вариантов", r5, u5, "—", r6, u6, "—"]
+
+
+def _stroka_rychaga(ctx, vs, op, r, obshchie_li):
+    """Строка таблицы для одного рычага и группы: (строка, использованные варианты) или None, если вариантов рычага в группе нет."""
+    opis, nayd, net = _chast_rychaga(ctx, vs, r["spisok"], obshchie_li)
+    if not opis:
+        return None
+    naydeno = [v for s in C.STRATEGII for v in nayd[s]]
+    isp = {(v["krug"], v["nomer"]) for v in naydeno}
+    if naydeno and all(v["krug"] == 1 and v["nomer"] == 1 for v in naydeno):
+        return [r["imya"], "; ".join(opis), "это база", "—", "—", "это база", "—", "—"], isp
+    yach = []
+    for s in C.STRATEGII:  # лучшая мера, «улучшил базу», сравнение с той же сборкой без рычага (описание без поля рычага)
+        yach += list(_itog_rychaga(vs, nayd, s)) + [R.tekst_sravneniya(R.sravnenie(r["pravilo"], nayd[s], vs, op))]
+    return [r["imya"], "; ".join(opis) + (f" (ещё не посчитано: {'; '.join(net)})" if net else "")] + yach, isp
+
+
+ZAG_RYCHAGOV = ["рычаг", "варианты", "S5: лучшая мера", "S5: улучшил базу", "S5: против той же сборки без рычага", "S6: лучшая мера",
+                "S6: улучшил базу", "S6: против той же сборки без рычага"]
 
 
 def razdel5(ctx):
     t = ["## 5. Рычаги владельца → варианты → результат", ""]
-    ry = C.rychagi(ctx)
+    ry = R.rychagi(ctx)
     if ry is None:
         return t + [f"Файл `docs/plany/diap/rychagi_vladelca.csv` не найден: {ESHCHE}.", ""]
-    vs = C.varianty(ctx)
-    t += ["Каждая строка — рычаг из блока владельца (последние строки — свои рычаги). «Улучшил базу» — вариант непустой и его "
-          "мера меньше меры базы (круг 1, № 01) той же стратегии; в скобках — сколько вариантов рычага улучшили базу из "
-          "посчитанных. Параметры у каждой бумаги свои и общие на 17 бумаг — отдельными таблицами (слова владельца: «общие "
-          "параметры — отдельной строкой»); в начале каждой — строка «лучший» по группе за все круги.", ""]
+    vs, op = C.varianty(ctx), R.opisaniya(ctx)
+    t += ["Каждая строка — рычаг из блока владельца (последние строки — свои рычаги); номера вариантов выводит код из полей их описаний "
+          "(`rychagi_vladelca.csv` — перечень рычагов и правило отнесения). «Улучшил базу» — вариант непустой и его мера меньше меры "
+          "базы (круг 1, № 01) той же стратегии; в скобках — сколько вариантов рычага улучшили базу из посчитанных. «Против той же "
+          "сборки без рычага» — вариант с рычагом против варианта, чьё описание равно описанию без поля рычага: лучше / так же / хуже "
+          "по мере (рычаг, добавленный к кусту, сравнивается с кустом, а не с базой). Параметры у каждой бумаги свои и общие на 17 "
+          "бумаг — отдельными таблицами (слова владельца: «общие параметры — отдельной строкой»); в начале каждой — строка «лучший» "
+          "по группе за все круги.", ""]
     ispolzovany = set()
     for obshchie_li, nazv in ((False, "Параметры у каждой бумаги — свои"), (True, "Общие параметры — одни на все 17 бумаг")):
         gruppa = [v for v in vs if (v["nomer"] in C.obshchie(ctx, v["krug"])) == obshchie_li]
         st = [_stroka_luchshego(vs, gruppa, nazv)]
-        for imya, spisok in ry:
-            if "все" in spisok:
-                continue
-            opis, nayd, net = _chast_rychaga(ctx, vs, spisok, obshchie_li)
-            if not opis:
-                continue
-            ispolzovany |= {(v["krug"], v["nomer"]) for s in C.STRATEGII for v in nayd[s]}
-            naydeno = [v for s in C.STRATEGII for v in nayd[s]]
-            if naydeno and all(v["krug"] == 1 and v["nomer"] == 1 for v in naydeno):
-                st.append([imya, "; ".join(opis), "это база", "—", "это база", "—"])
-                continue
-            r5, u5 = _itog_rychaga(vs, nayd, "S5")
-            r6, u6 = _itog_rychaga(vs, nayd, "S6")
-            st.append([imya, "; ".join(opis) + (f" (ещё не посчитано: {'; '.join(net)})" if net else ""), r5, u5, r6, u6])
-        t += [f"**{nazv}**", ""] + F.tablica(["рычаг", "варианты", "S5: лучшая мера", "S5: улучшил базу", "S6: лучшая мера",
-                                              "S6: улучшил базу"], st)
-    p = P.para(vs)
-    for imya, spisok in ry:
-        if "все" in spisok:
-            t += [f"Рычаг «{imya}»: " + K.stroka_vesa(ctx, p["S5"] if p else None) + " Другие схемы весов не вводились (раздел 11).", ""]
+        for r in (x for x in ry if "все" not in x["spisok"]):
+            z = _stroka_rychaga(ctx, vs, op, r, obshchie_li)
+            if z:
+                st.append(z[0])
+                ispolzovany |= z[1]
+        t += [f"**{nazv}**", ""] + F.tablica(ZAG_RYCHAGOV, st)
+    for r in (x for x in ry if "все" in x["spisok"]):
+        t += [f"Рычаг «{r['imya']}»: " + VS.stroka_rychaga(ctx), ""]
     ne_otneseny = sorted({(v["krug"], v["nomer"]) for v in vs} - ispolzovany)
     if ne_otneseny:
-        t += ["Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`: "
+        t += ["Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv` (в карточке круга нет описания варианта): "
               + ", ".join(f"круг {k} № {C.nomer_str(n)}" for k, n in ne_otneseny) + ".", ""]
     return t

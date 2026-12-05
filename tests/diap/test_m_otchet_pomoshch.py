@@ -122,6 +122,22 @@ def postroit(tmp_path, krug1=None, krug2=None, mera0="1.5", reestr=True, zhurnal
     return diap
 
 
+RAZVEDKA_ZAG = ["krug", "strategiya", "fakt", "sposobov_prosmotreno", "razlichnyh", "luchshij_sharp", "mediana_maksimuma_pri_nule", "p",
+                "porog_ekspozicii_pct", "luchshij_sharp_pri_ekspozicii", "chislo_a", "chislo_b", "istochnik", "istochnik_fajl",
+                "istochnik_stroka_tekst"]
+
+
+def zapisat_razvedku(diap, rows, fajl="krugi/ist.md", tekst=""):
+    """`razvedka_do_testa.csv` с источником: файл `fajl` (в каталоге diap) с текстом `tekst`; у каждой строки — фрагмент (`frag`) из него.
+    rows — словари со столбцами таблицы и ключом `frag` (дословный фрагмент `tekst`)."""
+    f = Path(diap) / fajl
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(tekst, encoding="utf-8")
+    zapisat(Path(diap) / "razvedka_do_testa.csv", RAZVEDKA_ZAG,
+            [{"istochnik": "ист", "istochnik_fajl": fajl, "istochnik_stroka_tekst": r["frag"], **{k: v for k, v in r.items() if k != "frag"}}
+             for r in rows])
+
+
 def razdel(tekst, nomer):
     """Текст раздела «## <nomer>. …» до следующего «## »."""
     nach = tekst.index(f"\n## {nomer}. ") + 1

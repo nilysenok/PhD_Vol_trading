@@ -15,28 +15,16 @@ POKAZ = ["sharpe_ew", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god",
 KOLONKI_REESTRA = (["data_vremya", "hash", "opisanie"] + [f"{s}_{k}" for s in ("S5", "S6") for k in POKAZ]
                    + [f"otkl_{s}_{k}" for s in ("S5", "S6") for k in POKAZ] + ["mera", "planka", "chestnyj", "krug"]
                    + ["strategiya", "klyuch_vhodov"])  # столбцы кругов 1 и 2 — только справа от прежних
-DOBAVLENNYE = KOLONKI_REESTRA[-2:]
 
 
 def hash_opisaniya(v):
     return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def migrirovat_reestr(put):
-    """Реестр без столбцов strategiya / klyuch_vhodov: к заголовку и каждой строке справа добавляются недостающие (пустые
-    поля); прежние байты не меняются. Запись — через временный файл (не теряет реестр при сбое)."""
-    p = Path(put)
-    d = p.read_bytes()
-    chasti = d.split(b"\r\n")
-    est = chasti[0].decode("utf-8").split(",")
-    net = [k for k in DOBAVLENNYE if k not in est]
-    if not net:
-        return False
-    novye = [chasti[0] + b"".join(b"," + k.encode() for k in net)] + [r + b"," * len(net) for r in chasti[1:] if r]
-    tmp = p.with_suffix(".tmp")
-    tmp.write_bytes(b"\r\n".join(novye) + b"\r\n")
-    tmp.replace(p)
-    return True
+def chitat_reestr(put=F_REESTR):
+    """Строки реестра (список словарей по заголовку файла) — единственная функция чтения реестра в коде движка и проверок."""
+    with open(put, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 def _znacheniya_reestra(v, znach, otkl):
@@ -55,6 +43,10 @@ def rezhim_kesha(kesh):
     return "test" if getattr(kesh, "konec", None) is None else "validaciya"
 
 
+class PovtorKhesha(Exception):
+    """Вариант уже стоит в реестре при другом ключе входов: вторая строка с тем же хэшем описания запрещена."""
+
+
 class ZapisVRezhimeValidacii(Exception):
     """В режиме «годы до теста» запись в реестр попыток запрещена: валидация — не попытка на тестовом периоде."""
 
@@ -67,8 +59,9 @@ def razreshit_zapis(rezhim, put=F_REESTR):
 
 
 def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rezhim="test", nomer=""):
-    """Дополнение реестра попыток; строка с тем же хэшем описания и тем же ключом входов уже есть — не дублирует (тот же вариант
-    при новом ключе входов — новая строка, старая остаётся). Возвращает (записано, число строк).
+    """Дополнение реестра попыток; строка с тем же хэшем описания уже есть — не дублирует (тот же ключ входов — (False, n); другой
+    ключ — отказ PovtorKhesha: вторая строка с тем же хэшем делает шаг «реестр» красным навсегда, M9a, замечание 2). Возвращает
+    (записано, число строк).
     Вариант одной стратегии (strategiya): показатели и отклонения другой пусты, мера и планка — стратегии.
     rezhim != "test" — отказ ZapisVRezhimeValidacii (до открытия файла). После строки дописывается печать реестра
     (m_pechat.py; nomer — номер варианта в карточке): расходящаяся печать — отказ до записи."""
@@ -76,18 +69,16 @@ def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rez
     h = hash_opisaniya(v)
     put = Path(put)
     est = put.exists() and put.stat().st_size > 0
-    stroki = []
-    if est:
-        with open(put, encoding="utf-8", newline="") as f:
-            stroki = list(csv.DictReader(f))
+    stroki = chitat_reestr(put) if est else []
     if any(r["hash"] == h and (r.get("klyuch_vhodov") or "") == klyuch for r in stroki):
         return False, len(stroki)
+    if any(r["hash"] == h for r in stroki):
+        raise PovtorKhesha(f"{put.name}: вариант {h} уже в реестре при другом ключе входов; второй строки с тем же хэшем не бывает "
+                           "(подтверждение ключа — m_pereschet.py --zapisat)")
     import m_pechat as PE  # печать прежних строк сверяется до записи новой: испорченный реестр дополнять нельзя
     plohie = PE.nesovpadeniya(stroki, PE.chitat(PE.put_pechati(put))) if stroki else []
     if plohie:
         raise PE.PechatNeSoshlas(f"{put.name}: реестр расходится с печатью, запись отказана: {'; '.join(plohie[:3])}")
-    if est:
-        migrirovat_reestr(put)
     with open(put, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if not est:

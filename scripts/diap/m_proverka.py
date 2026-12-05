@@ -12,7 +12,9 @@ python3 scripts/diap/m_proverka.py [--limit 900] [--tabl каталог табл
   4. таблицы пересобираются  круги, пары, валидация, выбор по валидации, лучшая пара — с нуля в памяти, побайтно (m_perestroit)
   5. мера и планка           отклонения, мера, планка строк таблиц и реестра — независимой функцией из показателей и целей
   6. ключи входов            ключ каждой строки реестра и валидации = текущему или подтверждён пересчётом (m_pereschet)
-     подтверждения           строки файла подтверждений ссылаются на строки реестра и частей (хэши показателей и позиций)
+     подтверждения           строки файла подтверждений ссылаются на строки реестра и частей (хэши показателей и позиций);
+                             в быстрой проверке пересчёт подтверждений не делается (так и пишется в выводе)
+     выборочный пересчёт     (долгий) не меньше 3 случайных строк подтверждений пересчитываются движком, зерно — дата запуска
   7. даты                    в таблицах кругов нет дат после 30.12.2025
   8. круг 0, M1 (долгие)     пять строк круга 0 и таблицы M1 пересчитаны (m_proverka_dop, m_proverka_m1)
   9. устойчивость M7         m_ustojch.py --check; варианты таблиц устойчивости — лучшая пара и пара по 2018–2021
@@ -22,6 +24,7 @@ python3 scripts/diap/m_proverka.py [--limit 900] [--tabl каталог табл
 Ключи: --bez-pytest, --bez-otcheta, --bez-dolgih (без шагов «долгий» и «устойчивость»: их гонит полная проверка)."""
 import argparse
 import csv
+import json
 import os
 import re
 import signal
@@ -87,7 +90,11 @@ def sh_reestr(k):
     plohie = PE.nesovpadeniya(tek, pechat)
     if plohie:
         raise Net(f"реестр расходится с печатью: {'; '.join(plohie[:3])}")
-    return f"строк {len(tek)}, хэши уникальны, реестр = печать (цепочка {pechat[-1]['cepochka'][:12]})"
+    chislo, plohie, prichina = PE.sverit_s_head(k.reestr, pechat)  # печать закреплена вне себя: HEAD — начало нынешней (M9a, п. 5а)
+    if plohie:
+        raise Net(f"печать расходится с коммитом HEAD (пересчитана после правки?): {'; '.join(plohie[:3])}")
+    s_head = f"печать на HEAD — начало нынешней ({chislo} строк)" if chislo is not None else f"не сверено с коммитом: {prichina}"
+    return f"строк {len(tek)}, хэши уникальны, реестр = печать (цепочка {pechat[-1]['cepochka'][:12]}); {s_head}"
 
 
 def sh_prezhnie_tablicy(k):
@@ -133,6 +140,31 @@ def sh_tablicy(k):
     return f"{len(tekst)} таблиц пересобраны с нуля и совпали побайтно"
 
 
+def chestnyj_po_opisaniyu(v):
+    """«Честный» из описания строки, а не из столбца: параметры не выбраны задним числом (потолки круга 0 заданы номерами
+    конфигураций, подобранными по периоду оценки) и окно отбора не включает оцениваемый год (nechestnoe_okno)."""
+    return not ("potolok" in v or "konfiguracii" in v or v.get("nechestnoe_okno"))
+
+
+def _mera_kruga0(r, celi):
+    """Строка круга 0 (пара S5 + S6 в одной строке, без strategiya): 12 отклонений, мера пары и планка — из показателей и целей."""
+    otkl = [abs(float(r[f"{s}_{x}"]) - c) / abs(c) for s in ("S5", "S6") for x, c in zip(POKAZ, celi[s])]
+    zapisano = [float(r[f"otkl_{s}_{x}"]) for s in ("S5", "S6") for x in POKAZ]
+    sharpe = min(float(r[f"S5_{POKAZ[0]}"]), float(r[f"S6_{POKAZ[0]}"]))
+    if any(abs(a - b) > 5e-6 for a, b in zip(zapisano, otkl)):
+        raise Net(f"реестр: круг 0, хэш {r['hash']}: отклонения не по показателям и целям")
+    if abs(float(r["mera"]) - max(otkl)) > 5e-6 or r["planka"] != planka_nezavisimo(max(otkl), sharpe):
+        raise Net(f"реестр: круг 0, хэш {r['hash']}: мера {r['mera']} / планка {r['planka']} не по показателям и целям "
+                  f"(независимо: {max(otkl):.6f} / {planka_nezavisimo(max(otkl), sharpe)})")
+
+
+def _chestnyj_stroki(r):
+    """Столбец «честный» строки реестра против описания (все круги, включая круг 0)."""
+    vyveden = "да" if chestnyj_po_opisaniyu(json.loads(r["opisanie"])) else "нет"
+    if r["chestnyj"] != vyveden:
+        raise Net(f"реестр: круг {r['krug']}, хэш {r['hash']}: «честный» = {r['chestnyj']}, по описанию строки — {vyveden}")
+
+
 def sh_mera(k):
     celi, n = celi_nezavisimo(), 0
     for fajl in sorted(Path(k.tabl).glob("m_krug*_varianty.csv")):
@@ -149,7 +181,10 @@ def sh_mera(k):
                     raise Net(f"{fajl.name}: круг {r['krug']} № {r['nomer']} {s}: sharpe_vyshe_nulya не по знаку Шарпа")
                 n += 1
     for r in K.chitat_reestr(k.reestr):
+        _chestnyj_stroki(r)
         if not r.get("strategiya"):
+            _mera_kruga0(r, celi)
+            n += 1
             continue
         s = r["strategiya"]
         otkl = [abs(float(r[f"{s}_{x}"]) - c) / abs(c) for x, c in zip(POKAZ, celi[s])]
@@ -157,7 +192,7 @@ def sh_mera(k):
         if abs(m - max(otkl)) > 5e-6 or r["planka"] != planka_nezavisimo(m, float(r[f"{s}_{POKAZ[0]}"])):
             raise Net(f"реестр: круг {r['krug']} хэш {r['hash']}: мера {r['mera']} / планка {r['planka']} не по показателям и целям")
         n += 1
-    return f"{n} строк: отклонения, мера, планка пересчитаны независимо"
+    return f"{n} строк (включая круг 0): отклонения, мера, планка пересчитаны независимо; «честный» выведен из описания строки"
 
 
 def sh_klyuchi(k):
@@ -217,7 +252,8 @@ def sh_pytest_integr(k):
 SHAGI = [("сверка E1", sh_e1), ("реестр: только дополнение", sh_reestr), ("таблицы кругов: прежние байты", sh_prezhnie_tablicy),
          ("карточки против реестра", D2.sh_kartochki), ("реестр из частей", sh_iz_chastej),
          ("таблицы пересобираются побайтно", sh_tablicy), ("мера и планка", sh_mera), ("ключи входов", sh_klyuchi),
-         ("подтверждения ключей", D2.sh_podtverzhdeniya), ("даты после 30.12.2025", sh_daty),
+         ("подтверждения ключей", D2.sh_podtverzhdeniya), ("подтверждения ключей: выборочный пересчёт (долгий)", D2.sh_podtv_vyborochno),
+         ("даты после 30.12.2025", sh_daty),
          ("круг 0: пять строк (долгий)", D2.sh_krug0), ("M1: таблицы (долгий)", M1.sh_m1_bystrye), ("M1: пересчёт (долгий)", M1.sh_m1_dolgie),
          ("устойчивость M7", D2.sh_ustojchivost), ("отчёт --check", sh_otchet), ("pytest -k test_m_ (быстрые)", sh_pytest),
          ("pytest integr (мутации)", sh_pytest_integr)]
@@ -268,7 +304,8 @@ def main():
     sys.dont_write_bytecode = True
     ubrat = ("pytest",) * a.bez_pytest + ("отчёт",) * a.bez_otcheta + ("долгий", "устойчивость") * a.bez_dolgih
     shagi = [x for x in SHAGI if (not a.shagi or any(p in x[0] for p in a.shagi.split(","))) and not any(u in x[0] for u in ubrat)]
-    raise SystemExit(zapustit(shagi, SimpleNamespace(tabl=a.tabl, reestr=a.reestr, kesh=a.kesh, processy=a.processy), a.limit))
+    raise SystemExit(zapustit(shagi, SimpleNamespace(tabl=a.tabl, reestr=a.reestr, kesh=a.kesh, processy=a.processy,
+                                                     bystraya=a.bez_dolgih), a.limit))
 
 
 if __name__ == "__main__":

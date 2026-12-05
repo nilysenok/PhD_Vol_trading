@@ -123,7 +123,32 @@ def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL, kesh=None
         df["sharpe_obratnye_vol"] = [OV.test(kesh, itog, rf, s) for itog, s in zip(chasti, df["strategiya"])]
         df["sharpe_obratnye_vol_2018_2021"] = [valid["sharpe_obratnye_vol"].get(h) if h in valid.index and
                                                "sharpe_obratnye_vol" in valid.columns else None for h in df["hash"]]
+        # M9a, раздел Б, п. 1 и 3: доля веса на бумаги без сделок до года (S5) и номер более раннего варианта с теми же позициями
+        df["obr_vol_ves_bez_sdelok_pct"] = [OV.ves_bez_sdelok(M.tablica_pozicij(kesh, itog, dict(M.STRAT)[s], "variant"), s)
+                                            for itog, s in zip(chasti, df["strategiya"])]
+        df["povtor_rezultata"] = pd.array(_povtory(kesh, df, chasti, put_reestr, Path(pk).parent), dtype="Int64")
     return df
+
+
+def _povtory(kesh, df, chasti, put_reestr, papka):
+    """Для каждой строки df — номер более раннего варианта той же стратегии (по порядку записи реестра: круг, номер) с побайтно теми
+    же позициями на периоде оценки; нет — None. Контроль круга 4: № 402 → 202, № 405 → 204, № 408 → 407."""
+    import m_pechat as PE
+    pech = [p for p in PE.chitat(PE.put_pechati(put_reestr)) if p["strategiya"] and p["nomer"]]
+    kesh_hash = {}
+
+    def hash_pech(p):  # хэш позиций варианта записи печати — по частям его круга, читается один раз
+        if (p["krug"], p["hash"]) not in kesh_hash:
+            itog, _ = K.prochitat_chasti(Path(papka) / f"krug{p['krug']}", p["hash"], kesh.tikery)
+            kesh_hash[(p["krug"], p["hash"])] = T.poz_hash_perioda(kesh, itog)
+        return kesh_hash[(p["krug"], p["hash"])]
+
+    itog = []
+    for (h, s), ch in zip(zip(df["hash"], df["strategiya"]), chasti):
+        svoj = T.poz_hash_perioda(kesh, ch)
+        sobstvennaya = next((i for i, p in enumerate(pech) if p["hash"] == h and p["strategiya"] == s), len(pech))
+        itog.append(next((int(p["nomer"]) for p in pech[:sobstvennaya] if p["strategiya"] == s and hash_pech(p) == svoj), None))
+    return itog
 
 
 def _mera_bazy(df, po_hashu):
@@ -151,20 +176,36 @@ def stroki_parametrov(kesh, s, krug, nomer, karta):
 
 
 def _polya_parametrov(rows):
-    """Порядок столбцов: служебные, затем поля sig.*, rm.*, ex.* (по алфавиту внутри ступени); пустое — для полей чужой ступени."""
+    """Порядок столбцов: служебные, затем поля sig.*, rm.*, ex.* (по алфавиту внутри ступени), последним — роль варианта (M9a);
+    пустое — для полей чужой ступени."""
     sluzh = ["strategiya", "krug", "nomer", "ticker", "data_pereotbora", "mesto_v_ansamble", "nomer_konfiguracii", "bez_pozicii"]
-    return sluzh + [k for st in ("sig.", "rm.", "ex.") for k in sorted({x for r in rows for x in r if x.startswith(st)})]
+    return sluzh + [k for st in ("sig.", "rm.", "ex.") for k in sorted({x for r in rows for x in r if x.startswith(st)})] + ["rol"]
 
 
-def stroki_luchshej_pary(kesh, rf, papka, vse):
-    """(строки по бумагам, строки параметров) лучшего непустого S5 и S6 за все круги по Д-010; параметры ансамбля полностью."""
-    lu = T.luchshij_po_strategii(vse)
-    po_tikeram, parametry = [], []
+ROL_LUCHSHIJ, ROL_VYBRAN = "luchshij_po_mere", "vybran_po_2018_2021"
+
+
+def varianty_s_rolyami(vse, val=None):
+    """[(стратегия, строка варианта, роль)]: лучший непустой по мере за все круги (luchshij_po_mere) и выбранный по 2018–2021
+    (vybran_po_2018_2021; val — таблица валидации, нет — выбранных нет). Один вариант в двух ролях — одна запись с обеими ролями
+    через «; » (строки варианта не задваиваются). Порядок: лучшие S5, S6, затем выбранные, не совпавшие с лучшими."""
+    import m_vybor as MV
+    lu, vyb, itog = T.luchshij_po_strategii(vse), (MV.vybrannye(vse, val) if val is not None and len(val) else {}), []
     for s in ("S5", "S6"):
         r = lu[s]
+        rol = ROL_LUCHSHIJ + (f"; {ROL_VYBRAN}" if s in vyb and vyb[s]["hash"] == r["hash"] else "")
+        itog.append((s, r, rol))
+    return itog + [(s, r, ROL_VYBRAN) for s, r in vyb.items() if r["hash"] != lu[s]["hash"]]
+
+
+def stroki_luchshej_pary(kesh, rf, papka, vse, val=None):
+    """(строки по бумагам, строки параметров) лучшего непустого S5 и S6 за все круги по Д-010 и выбранных по 2018–2021 (столбец
+    rol); параметры ансамбля полностью."""
+    po_tikeram, parametry = [], []
+    for s, r, rol in varianty_s_rolyami(vse, val):
         itog, karta = K.prochitat_chasti(Path(papka) / f"krug{int(r['krug'])}", r["hash"], kesh.tikery)
-        po_tikeram += T.stroki_po_tikeram(kesh, rf, int(r["krug"]), s, int(r["nomer"]), itog, karta, polno=True)
-        parametry += stroki_parametrov(kesh, s, int(r["krug"]), int(r["nomer"]), karta)
+        po_tikeram += [{**x, "rol": rol} for x in T.stroki_po_tikeram(kesh, rf, int(r["krug"]), s, int(r["nomer"]), itog, karta, polno=True)]
+        parametry += [{**x, "rol": rol} for x in stroki_parametrov(kesh, s, int(r["krug"]), int(r["nomer"]), karta)]
     return po_tikeram, parametry
 
 
@@ -182,10 +223,11 @@ def stroki_do_d010(kesh, rf, papka, vse):
     return pd.DataFrame(rows).assign(pravilo=T.PRAVILO_STAROE)
 
 
-def tablicy_luchshej_pary(kesh, rf, papka, vse, staroe):
+def tablicy_luchshej_pary(kesh, rf, papka, vse, staroe, val=None):
     """(m_luchshij_po_tikeram, m_luchshij_parametry): строки staroe («до Д-010», DataFrame или пусто) и строки по Д-010 (лучшие
-    за все круги). Пересборка с нуля — staroe = stroki_do_d010(...); запись прогона круга — строки прежнего файла."""
-    po_tikeram, parametry = stroki_luchshej_pary(kesh, rf, papka, vse)
+    за все круги и выбранные по 2018–2021 по таблице валидации val; роль — столбец rol справа). Пересборка с нуля — staroe =
+    stroki_do_d010(...); запись прогона круга — строки прежнего файла."""
+    po_tikeram, parametry = stroki_luchshej_pary(kesh, rf, papka, vse, val)
     novyj = pd.DataFrame(po_tikeram).assign(pravilo=T.PRAVILO_NOVOE)
     itog = pd.concat([staroe, novyj], ignore_index=True).round(6)
     return itog, pd.DataFrame(parametry, columns=_polya_parametrov(parametry))
@@ -200,7 +242,7 @@ def luchshaya_para_vse(kesh, rf, papka, vse, tabl):
     if len(staryj) and "pravilo" not in staryj.columns:
         staryj["pravilo"] = T.PRAVILO_STAROE
     staryj = staryj[staryj["pravilo"] == T.PRAVILO_STAROE] if len(staryj) else staryj
-    po_tikeram, parametry = tablicy_luchshej_pary(kesh, rf, papka, vse, staryj)
+    po_tikeram, parametry = tablicy_luchshej_pary(kesh, rf, papka, vse, staryj, chitat_validaciyu(tabl))
     po_tikeram.to_csv(put, index=False)
     parametry.to_csv(Path(tabl) / "m_luchshij_parametry.csv", index=False)
 

@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog_fakty as K  # noqa: E402
 import m_itog_ustojch as U  # noqa: E402
+import m_itog_vesa as VS  # noqa: E402
 import m_itog_znachit as Z  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
@@ -29,6 +30,7 @@ def _tablica(ctx, vs, p, vyb):
                 G._kolonka(ex["pokaz"], cel, s)[:8] if ex else ["нет"] * 8]
     st = [[C.NAZV[q]] + [k[i] for k in kol] for i, q in enumerate(C.POKAZ)]
     st += [["мера стратегии"] + [k[6] for k in kol], ["Шарп выше нуля"] + [k[7] for k in kol], _vesa_stroka(ctx, p, vyb, ps)]
+    st.append(VS.stroka_tablicy(ctx, p, vyb) + [VS.dolya_vesa(ps["S5"]["luchshij"])] + ["—"] * 5)
     return F.tablica(zag, st)
 
 
@@ -53,10 +55,9 @@ def _ustojchivost(ctx):
                  + (f"; лет с Шарпом выше нуля {g[0]} из {g[1]}" if g else ""))
         b.append(f"{s}: " + (f"без одной торговавшей бумаги выше нуля у {bb['vyshe']} из {bb['torgovavshih']}" if bb and bb["torgovavshih"] else f"без бумаги — {ESHCHE}")
                  + (f", сдвиг параметров — {sd['vyshe']} из {sd['izmenili']} изменивших" if sd else f", сдвиг — {ESHCHE}"))
-        st = (bs or {}).get("stacionarnyj")
         z = K.sdelki(ctx)
         r = (z or {}).get((s, v["krug"], v["nomer"]))
-        c.append(f"{s}: " + (f"бутстрап — выше нуля {F.pct(st[0])}, 5-й перцентиль {F.fmt(st[1], 3)}" if st else f"бутстрап — {ESHCHE}")
+        c.append(f"{s}: бутстрап — {U.tekst_butstrapa(bs)}"
                  + ("; " + (f"одна сделка дала {F.pct(r['dolya_dohoda_krupnejshej_sdelki'])} дохода, Шарп без неё {F.fmt(r['sharpe_bez_krupnejshej_sdelki'], 3)}"
                             if r and r["dolya_dohoda_krupnejshej_sdelki"] else f"доля крупнейшей сделки — {ESHCHE}")))
     return [f"- Исполнение на день позже (Шарп до → после): " + "; ".join(a) + ".",
@@ -69,18 +70,18 @@ def _pochemu(ctx):
     ps = K.po_sushchestvu(ctx)
     return ["- При экспозиции не меньше половины цели вариантов с Шарпом выше нуля: " + "; ".join(
                 f"{s} — {ps[s]['vyshe']} из {ps[s]['vsego']}" for s in C.STRATEGII) + ". Мера ниже 100 % и Шарп выше нуля — одни и те же варианты: "
-            + K.odin_fakt_mera_i_sharpe(ctx).split("проверено кодом): ")[-1],
+            + K.odin_fakt_mera_i_sharpe(ctx).split("проверено кодом): ")[-1] + K.sdvig_granicy(ctx),
             "- " + Z.vosproizvedenie(ctx)[0].upper() + Z.vosproizvedenie(ctx)[1:] + "; " + Z.srednee_po_setke(ctx),
-            "- " + Z.razvedka_tekst(ctx)[0].upper() + Z.razvedka_tekst(ctx)[1:] + "."]
+            "- " + Z.razvedka_tekst(ctx)[0].upper() + Z.razvedka_tekst(ctx)[1:] + ".", "- " + VS.ogovorka(ctx)]
 
 
 def _schet(ctx):
     itog = P.itog_krugov(ctx)
-    k, sost = P.schet_do_ostanovki(itog)
+    k, sost, zam = P.schet(ctx, itog)
     pop = C.popytki(ctx)
     pp = (f"честных попыток S5 — {pop['chestnyh']['S5']}, S6 — {pop['chestnyh']['S6']} (различных по результату "
           f"{pop['razlichnyh']['S5']} и {pop['razlichnyh']['S6']})") if pop else f"попытки — {ESHCHE}"
-    return f"Кругов: {len(itog)}; {pp}; кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL} ({sost})."
+    return f"Кругов: {len(itog)}; {pp}; кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL} ({sost})." + (f" {zam}." if zam else "")
 
 
 def itog(ctx):

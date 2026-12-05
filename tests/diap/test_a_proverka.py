@@ -34,7 +34,10 @@ def test_proverka_poryadok_shagov_l7_l6_sverka_l9_pytest():
     assert n[:4] == ["l7 --bez-rascheta --sverka", "l7 --bez-rascheta --check", "l7 --bez-rascheta --proverka-svoda", "l6 --check"]
     # M6a: было 7 шагов (… l9 --check, pytest) → стало 8: перед pytest добавлен «m_proverka --bez-pytest» (цепочка честного отбора)
     assert n[4] == "сверка таблиц l6 и l7" and n[5] == "l9 --check" and n[6] == "m_proverka --bez-pytest"
-    assert n[-1].startswith("pytest tests/diap") and len(n) == 8
+    # M9a, замечание 3: после m_proverka — m_otchet --check и m_ustojch --check (секунды): подмена числа в отчёте и в таблицах
+    # устойчивости ловится быстрой проверкой, а не только полной; шагов стало 10
+    assert n[7:9] == ["m_otchet --check", "m_ustojch --check"]
+    assert n[-1].startswith("pytest tests/diap") and len(n) == 10
     cmd = dict(AP.shagi())["pytest tests/diap -k 'not integr'"]
     assert "not integr" in cmd and "no:cacheprovider" in cmd  # без интеграционного теста L3 и без записи кэша
 
@@ -55,8 +58,8 @@ def test_proverka_vse_ok_kod_0_i_itog_OK(tmp_path, capsys):
     z = _Zapusk({})
     assert AP.zapustit(AP.shagi(), root=_koren(tmp_path), run=z) == 0
     out = capsys.readouterr().out.splitlines()
-    assert out[-1] == "OK" and sum(s.startswith("OK:") for s in out) == 8 and len(z.vyzvano) == 8  # было 7 → стало 8 (M6a)
-    assert z.timeouts == [AP.LIMIT_S] * 8  # у каждого шага есть лимит времени
+    assert out[-1] == "OK" and sum(s.startswith("OK:") for s in out) == 10 and len(z.vyzvano) == 10  # было 8 → стало 10 (M9a)
+    assert z.timeouts == [AP.LIMIT_S] * 10  # у каждого шага есть лимит времени
 
 
 def test_proverka_odin_shag_ne_ok_kod_1_shagi_ne_obryvayutsya(tmp_path, capsys):
@@ -64,7 +67,7 @@ def test_proverka_odin_shag_ne_ok_kod_1_shagi_ne_obryvayutsya(tmp_path, capsys):
     assert AP.zapustit(AP.shagi(), root=_koren(tmp_path), run=z) == 1
     out = capsys.readouterr().out
     assert "НЕ OK: l6 --check" in out and out.rstrip().splitlines()[-1] == "НЕ OK: l6 --check"
-    assert len(z.vyzvano) == 8 and "вывод шага" in out  # (было 7 → стало 8, M6a) после красного шага идут остальные; вывод красного показан
+    assert len(z.vyzvano) == 10 and "вывод шага" in out  # (было 8 → стало 10, M9a) после красного шага идут остальные; вывод красного показан
 
 
 def test_proverka_otkaz_l7_kod_2_tozhe_ne_ok(tmp_path, capsys):
@@ -78,7 +81,7 @@ def test_proverka_net_l9_otchet_ne_propusk_a_ne_ok(tmp_path, capsys):
     assert AP.zapustit(AP.shagi(), root=_koren(tmp_path, bez=("scripts/diap/l9_otchet.py",)), run=z) == 1
     out = capsys.readouterr().out
     assert "НЕ OK: l9 --check (нет файла scripts/diap/l9_otchet.py" in out and out.rstrip().splitlines()[-1] == "НЕ OK: l9 --check"
-    assert len(z.vyzvano) == 7  # шаг без файла не запускается, остальные идут (было 6 → стало 7: шагов 8, M6a)
+    assert len(z.vyzvano) == 9  # шаг без файла не запускается, остальные идут (шагов 10, M9a)
 
 
 @pytest.mark.parametrize("fajl", ["scripts/diap/l7_otbory.py", "scripts/diap/l6_a_tablicy.py", "scripts/diap/a_proverka.py"])

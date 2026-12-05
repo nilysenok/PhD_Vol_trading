@@ -55,8 +55,8 @@ MUTACII = [
     ("А2 показатели не сверяются", "А2", "m_pereschet.py", "r = max(r, abs(float(a) - float(b)) if a != \"\" else 0.0)",
      "r = max(r, 0.0)", False, P),
     # M8a: замечания 1–8 аналитика кода круга 3 (тесты — файлы test_m_krug4_*.py)
-    ("М8а-1 в файл части попадает время запуска", "1", "m_krug.py", "klyuch=np.array(klyuch))\n    tmp.replace",
-     "klyuch=np.array(klyuch), t=np.array(__import__('time').time()))\n    tmp.replace", False, Q1),
+    ("М8а-1 в файл части попадает время запуска", "1", "m_krug.py", "**pole)\n    tmp.replace",
+     "**pole, t=np.array(__import__('time').time()))\n    tmp.replace", False, Q1),  # M9a: поле ключа — в словаре pole
     ("М8а-1 повтор не читает подтверждения пересчётом", "1", "m_klyuchi.py", "return bool(klyuch) and (klyuch == tek[rezhim] or podtverzhden(podtv, rezhim, h, klyuch, tek[rezhim]))",
      "return bool(klyuch) and klyuch == tek[rezhim]", False, Q1),
     ("М8а-1 пустой ключ считается действующим", "1", "m_klyuchi.py", "return bool(klyuch) and (klyuch ==", "return (klyuch ==", False, Q1),

@@ -64,7 +64,8 @@ def sobrat_vse(papka=M.KESH_PO_UMOLCHANIYU, put_reestr=M.F_REESTR, tabl=T.TABL, 
         kuski.append(pd.read_csv(io.StringIO(tekst[f"m_krug{krug}_varianty.csv"])))
     vse = T2.vse_krugi(tablicy=[k.copy() for k in kuski])
     tekst["m_pary.csv"] = T.pary_iz_tablic({n: k for n, k in zip(krugi, kuski)}, vse).to_csv(index=False)
-    po_tikeram, parametry = T2.tablicy_luchshej_pary(kesh, rf, papka, vse, T2.stroki_do_d010(kesh, rf, papka, vse))
+    po_tikeram, parametry = T2.tablicy_luchshej_pary(kesh, rf, papka, vse, T2.stroki_do_d010(kesh, rf, papka, vse),
+                                                     T2.chitat_validaciyu(tablica=val))
     tekst["m_luchshij_po_tikeram.csv"], tekst["m_luchshij_parametry.csv"] = po_tikeram.to_csv(index=False), parametry.to_csv(index=False)
     tekst["m_vybor_po_validacii.csv"] = MV.sobrat(vse, T2.chitat_validaciyu(tablica=val))[1].to_csv(index=False)
     return tekst

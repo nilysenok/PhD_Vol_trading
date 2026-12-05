@@ -70,21 +70,6 @@ def hashi_stroki(rezhim, r, s, pk, h, tikery):
         return KL.hash_pokazatelej(znach), ""
 
 
-def zapolnit_klyuchi(put_reestr, po_hashu):
-    """Пустой последний столбец (ключ входов) строк реестра с хэшем из po_hashu {хэш: ключ} — ключ; прежние байты не меняются.
-    Возвращает число заполненных строк."""
-    p = Path(put_reestr)
-    stroki, n = p.read_bytes().split(b"\r\n"), 0
-    for i, r in enumerate(stroki):
-        pola = r.split(b",", 2)
-        if r.endswith(b",") and len(pola) == 3 and pola[1].decode() in po_hashu:
-            stroki[i], n = r + po_hashu[pola[1].decode()].encode(), n + 1
-    tmp = p.with_suffix(".tmp")
-    tmp.write_bytes(b"\r\n".join(stroki))
-    tmp.replace(p)
-    return n
-
-
 def _stroki_kruga(rezhim, krug, put_reestr, put_val):
     if rezhim == "test":
         return [r for r in K.chitat_reestr(put_reestr) if r.get("strategiya") and r["krug"] == str(krug)]
@@ -92,13 +77,14 @@ def _stroki_kruga(rezhim, krug, put_reestr, put_val):
 
 
 def pereschitat_krug(kartochka, krug, rezhim, kesh, papka, tmp, processy, put_reestr=M.F_REESTR, put_val=VD.PUT_TABLICY,
-                     stavka=None):
+                     stavka=None, hashi=None):
     """Варианты карточки, чьи строки лежат в реестре круга krug (test) или в m_validaciya.csv (validaciya), — текущим кодом в tmp.
+    hashi — только варианты с этими хэшами (выборочный пересчёт, m_proverka_dop.sh_podtv_vyborochno); нет — все.
     Возвращает строки подтверждений (в том числе несовпавшие: pozicii_sovpali «нет» или разность > 1e-6)."""
     po_hashu = {}
     for r in _stroki_kruga(rezhim, krug, put_reestr, put_val):
         po_hashu.setdefault(r["hash"], []).append(r)
-    spisok = [x for x in K.spisok_variantov(K.zagruzit_kartochku(kartochka)) if x[3] in po_hashu]
+    spisok = [x for x in K.spisok_variantov(K.zagruzit_kartochku(kartochka)) if x[3] in po_hashu and (hashi is None or x[3] in hashi)]
     test = rezhim == "test"
     pk_star, pk = (K.papka_kruga(papka, krug), K.papka_kruga(tmp, krug)) if test else \
         (VD.papka_validacii(papka, krug), VD.papka_validacii(tmp, krug))
@@ -177,9 +163,8 @@ def podtverzhdeniya_kruga0(kruga0, tek, put_reestr=M.F_REESTR):
 
 def zapisat_rezultat(podtv, kruga0, tek, put_reestr=M.F_REESTR, put_podtv=KL.PUT):
     """Подтверждения — в файл подтверждений (строки того же варианта, режима и ключей заменяются; строки с устаревшим текущим
-    ключом — не действуют ни при каких входах и удаляются; производный файл); ключ входов — в пустые поля реестра только у
-    совпавших (круг 0 — по показателям; у круга 0 с прежним ключом — строка подтверждения). Возвращает (число заполненных
-    строк реестра, несовпавшие строки)."""
+    ключом — не действуют ни при каких входах и удаляются; производный файл). Реестр не правится: пустых ключей в нём нет, а
+    прежнее заполнение пустых ключей удалено как мёртвый код (M9a, замечание 7). Возвращает (0, несовпавшие строки)."""
     plohie = [p for p in podtv if not sovpalo(p)] + [x for x in kruga0 if x[2] > KL.DOPUSK]
     podtv = podtv + [p for p in podtverzhdeniya_kruga0(kruga0, tek, put_reestr) if sovpalo(p)]
     aktualnye = set(tek.values())
@@ -187,9 +172,7 @@ def zapisat_rezultat(podtv, kruga0, tek, put_reestr=M.F_REESTR, put_podtv=KL.PUT
         (r["rezhim"], r["hash"], r["staryj_klyuch"], r["tekushchij_klyuch"]) == (p["rezhim"], p["hash"], p["staryj_klyuch"],
                                                                               p["tekushchij_klyuch"]) for p in podtv)]
     KL.zapisat_podtverzhdeniya(est + podtv, put_podtv)
-    po_hashu = {p["hash"]: p["tekushchij_klyuch"] for p in podtv if p["rezhim"] == "test" and p["staryj_klyuch"] == "" and sovpalo(p)}
-    po_hashu.update({h: tek["test"] for h, _, raznost in kruga0 if raznost <= KL.DOPUSK})
-    return zapolnit_klyuchi(put_reestr, po_hashu), plohie
+    return 0, plohie
 
 
 def main():
@@ -206,7 +189,7 @@ def main():
         print("  НЕ СОВПАЛО:", p)
     if a.zapisat:
         n, _ = zapisat_rezultat(podtv, kruga0, tek)
-        print(f"записано: подтверждения {len(podtv)}, ключ заполнен в строках реестра: {n}")
+        print(f"записано: подтверждения {len(podtv)}, реестр не менялся (строк с заполненным ключом: {n})")
 
 
 if __name__ == "__main__":

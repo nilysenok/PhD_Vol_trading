@@ -117,6 +117,18 @@ def _chislo_znak(a, b):
     return f"{F.fmt(a, 3)} → {F.fmt(b, 3)} ({'знак сохранился' if znak_sohranilsya(a, b) else 'знак изменился'})"
 
 
+PODPISI_BUTSTRAPA = (("prostoj", "по дням (простой)"), ("stacionarnyj", "стационарный (блоками)"))
+
+
+def tekst_butstrapa(bs):
+    """Оба вида бутстрапа с верными подписями: сначала «по дням (простой)» (его просил владелец), рядом «стационарный (блоками)»;
+    метода нет в таблице — «ещё не посчитано» у этого вида; таблицы нет — ESHCHE."""
+    if bs is None:
+        return ESHCHE
+    return "; ".join(f"{nazv}: " + (f"выше нуля {F.pct(bs[m][0])}, 5-й перцентиль {F.fmt(bs[m][1], 3)}" if m in bs else ESHCHE)
+                     for m, nazv in PODPISI_BUTSTRAPA)
+
+
 def stroki_svodki(ctx):
     """Строки таблицы «сводка по четырём вариантам»: вариант, на день позже, без бумаги, сдвиг параметров, бутстрап, по годам."""
     res = []
@@ -127,16 +139,14 @@ def stroki_svodki(ctx):
             if b["torgovavshih"] else "ни одна бумага не торговала")
         yach_s = ESHCHE if sd is None else (
             f"изменили результат {sd['izmenili']} из {sd['vsego']}; Шарп выше нуля у {sd['vyshe']}; медиана {_yach(sd['mediana'], lambda x: F.fmt(x, 3))}")
-        yach_bs = ESHCHE if bs is None else "; ".join(
-            f"{'стационарный' if m == 'stacionarnyj' else 'простой, по дням'}: выше нуля {F.pct(d)}, 5-й перцентиль {F.fmt(q, 3)}"
-            for m, (d, q) in sorted(bs.items(), key=lambda kv: kv[0] != "stacionarnyj"))
-        res.append([f"{s}, {nazv} ({F.metka(v)})", ESHCHE if i is None else _chislo_znak(*i), yach_b, yach_s, yach_bs,
+        res.append([f"{s}, {nazv} ({F.metka(v)})", ESHCHE if i is None else _chislo_znak(*i), yach_b, yach_s, tekst_butstrapa(bs),
                     ESHCHE if g is None else f"{g[0]} из {g[1]}"])
     return res
 
 
 ZAG_SVODKI = ["вариант", "исполнение на день позже: Шарп до → после", "без одной бумаги (только торговавшие)",
-              "сдвиг параметров на шаг (только изменившие результат)", "бутстрап по дням", "лет с Шарпом выше нуля (2022–2025)"]
+              "сдвиг параметров на шаг (только изменившие результат)", "бутстрап: по дням (простой) и стационарный (блоками)",
+              "лет с Шарпом выше нуля (2022–2025)"]
 
 
 def vyvody(ctx):

@@ -15,6 +15,7 @@ import m_itog_znachit as Z  # noqa: E402
 import m_otchet as M  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
+import m_otchet_rychagi as RY  # noqa: E402
 from test_m_otchet_pomoshch import ZHURNAL, chitat, postroit, razdel, stroka, zapisat  # noqa: E402
 
 S5_OK = [0.3, 2.0, 1.0, 1.0, -2.0, 50.0]  # мера 70,0 % (только Шарп далёк от цели)
@@ -230,8 +231,8 @@ def test_p4_ustojchivost_vyvody_iz_tablic_m7(tmp_path):
     assert bs["stacionarnyj"] == (Decimal("0.8"), Decimal("-0.19")) and U.gody(ctx, "luchshij_po_mere", v5) == (2, 4)
     t9 = razdel(M.sobrat(diap), 9)
     assert "0,300 → −0,200 (знак изменился)" in t9 and "торговало 2, без одной Шарп выше нуля у 1; от −0,100 до 0,100" in t9
-    assert "изменили результат 2 из 3; Шарп выше нуля у 1" in t9 and "стационарный: выше нуля 80,0 %, 5-й перцентиль −0,190" in t9
-    assert "простой, по дням: выше нуля 75,0 %" in t9 and "prostoj" not in t9 and "2 из 4" in t9
+    assert "изменили результат 2 из 3; Шарп выше нуля у 1" in t9 and "стационарный (блоками): выше нуля 80,0 %, 5-й перцентиль −0,190" in t9
+    assert "по дням (простой): выше нуля 75,0 %" in t9 and "prostoj" not in t9 and "2 из 4" in t9
 
 
 def test_p4_neторговавшие_бумаги_не_в_счёте_и_мутация_ловится(tmp_path, monkeypatch):
@@ -445,8 +446,8 @@ def test_real_dliny_i_yazyk():
 def test_real_rychagi_vse_nomera_krugov_otneseny_i_mera_soglasovana_s_razdelom_0():
     ctx = C.Kontekst()
     vs = C.varianty(ctx)
-    ry = C.rychagi(ctx)
-    otneseny = {(k, n) for imya, d in ry for k, nom in d.items() if nom != "все" for n in nom}
+    ry = RY.rychagi(ctx)  # номера выводит код из описаний вариантов (M9b), в файле их нет
+    otneseny = {(k, n) for r in ry for k, nom in r["spisok"].items() if nom != "все" for n in nom}
     assert {(v["krug"], v["nomer"]) for v in vs} <= otneseny, sorted({(v["krug"], v["nomer"]) for v in vs} - otneseny)
     p = P.para(vs)
     t5 = razdel(M.sobrat(), 5)
@@ -454,12 +455,12 @@ def test_real_rychagi_vse_nomera_krugov_otneseny_i_mera_soglasovana_s_razdelom_0
         assert re.search(rf"{re.escape(M.G.F.pct(p[s]['mera']))} \(круг {p[s]['krug']}, № {M.G.F.nomer(p[s])}\)", t5)
 
 
-def test_real_razvedka_kruga_3_i_vyvod_2_1():
+def test_real_razvedka_kruga_4_i_vyvod_2_1():
     ctx = C.Kontekst()
     rz = C.razvedka(ctx)
-    assert rz["S5"]["krug"] == "3" and rz["S6"]["krug"] == "3"
+    assert rz["S5"]["krug"] == "4" and rz["S6"]["krug"] == "4"  # M9b: строки круга 4 (989 и 908 различных способов)
     t = Z.razvedka_tekst(ctx)
-    assert "лучший Шарп −0,524" in t and "лучший Шарп −0,587" in t
+    assert "лучший Шарп −0,524" in t and "лучший Шарп −0,587" in t and "989 различных" in t and "908 различных" in t
     t21 = razdel(M.sobrat(), 2).split("### 2.2")[0]
     assert "окно включает год → Шарп 1,225 и 2,063; окно до года → −0,350 и −0,344 (и −0,301 / −0,866 на полной сетке)" in t21
     assert "в довод не идёт" in t21

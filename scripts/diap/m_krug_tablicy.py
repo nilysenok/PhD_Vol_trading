@@ -117,6 +117,18 @@ def poziciya_na_poslednem_bare(kesh, itog):
     return chislo
 
 
+def poz_hash_perioda(kesh, itog):
+    """Хэш позиций варианта на периоде оценки (по 30.12.2025 включительно): бумага, первый бар, позиции int8 — побайтно; хвост 2026
+    года в него не входит. Равные хэши — одни и те же позиции (столбец `povtor_rezultata`, M9a, раздел Б, п. 3)."""
+    import hashlib
+    konec, sha = O.P1_END.to_datetime64().astype("datetime64[D]"), hashlib.sha256()
+    for t in sorted(itog):
+        i0, pos = itog[t]
+        n = max(int(np.searchsorted(kesh.daty(t), konec, side="right")) - i0, 0)
+        sha.update(f"{t}|{i0}|".encode() + np.asarray(pos[:n], dtype=np.int8).tobytes())
+    return sha.hexdigest()[:16]
+
+
 def tekst_konfiga(kesh, s, cfg):
     d = kesh.opisat_konfig(s, cfg)
     return " ".join(f"{st}({','.join(f'{k}={v}' for k, v in d[st].items())})" for st in ("sig", "rm", "ex"))

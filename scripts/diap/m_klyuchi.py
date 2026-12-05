@@ -54,10 +54,11 @@ def hash_pokazatelej(znach):
 
 def hash_pozicij(pk, h, tikery):
     """Хэш позиций частей варианта (бумага, первый бар, позиции) по файлам на диске — без поля ключа и без байтов zip."""
+    import m_krug as K  # формат файла части читает одна функция (K.chitat_chast)
     sha = hashlib.sha256()
     for t in tikery:
-        z = np.load(Path(pk) / "chast" / f"{h}_{t}.npz")
-        sha.update(f"{t}|{int(z['i0'])}|".encode() + np.asarray(z["pos"], dtype=np.int8).tobytes())
+        c = K.chitat_chast(pk, h, t)
+        sha.update(f"{t}|{c['i0']}|".encode() + np.asarray(c["pos"], dtype=np.int8).tobytes())
     return sha.hexdigest()[:16]
 
 
