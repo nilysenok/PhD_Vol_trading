@@ -374,3 +374,30 @@ EVIDENCE: pending (запуск 01:01, pid в `logs/st11q.pid`, `st11s.pid`, `st
 CHECK: `OMP_NUM_THREADS=1 python3 -m models_v2.gl3v.xgbtik.tabl_run --check; OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_tabl_*.py -q; OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q; git status --short models_v2 tests | grep -v '^??'`
 EXPECT: `--check` — «совпадает (4 файлов)», код 0, ничего не пишет; tabl-тесты все passed (значения-образцы; мутанты: вне диапазона = «да» (всегда / открытый интервал), самое частое по бумагам, ничья → большее, версия не из VYBOR.csv (константа / картина Б), `--check` пишет, sd ddof = 0, коэффициенты не того якоря, n_estimators-граница, угол сетки; сканер: число и строка с числом в тексте генератора); все `tests/test_gl3v_xgbtik_*.py` passed; M-файлов в `models_v2`, `tests` нет (прежние `models_v2/gl3v/xgbtik/*.py` не тронуты)
 EVIDENCE: `--check` — «совпадает (4 файлов): версия T12_15 · T2p», код 0 (05.12 02:01); `53 passed in 17 s` (tabl_*; 11 мутантов пойманы AssertionError, сценарии проходят на настоящем пакете); `513 passed in 578 s` (все xgbtik, явным списком, 05.12 01:50–02:00 при 12 боевых процессах); `git status` — только `??` новых файлов. Независимый пересчёт таблицы по json (тест `tabl_real`) нашёл и исправил потерю точности вывода (`:g` → 33.6817 вместо 33.681722). Версия T12_15 · T2p: все 27 пар (h, якорь) внутри диапазонов таблицы 2.6 — да; угол «самая регуляризованная» — 23 из 27 пар (h1 6, h5 9, h22 8), n_estimators = 500 — 27 из 27; входов 25; число листьев не сохранено. ЗАКРЫТ
+
+## Лист Т-ступени-12 (круг 5, Т17: T17l, T17p, T17o), 05.12.2026
+
+### G73. Проверка сдвига объёма: `volume` дня t — того же дня, что `rv`
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st12_real.py -q -k "volume_shift or d1_equals"`
+EXPECT: passed: максимум корреляции ln volume_d с ln rv_{d+k} (k = −2…+2) на k = 0 (уровни и приращения), контроль на запаздывающем `rv_d` — на k = +1; d1(t) = rv_d(t) побитно
+EVIDENCE: `3 passed` (05.12 03:40); значения — первой строкой в `ZHURNAL_tik.md` (k = 0: 0,433 уровни / +0,545 приращения; соседи ≤ 0,284 / ≤ −0,053). ЗАКРЫТ
+
+### G74. Тесты нового кода: компоненты, опора l / p / o, пол, ячейки, мутанты, справки; все `tests/test_gl3v_xgbtik_*.py` зелёные
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q`
+EXPECT: все passed; мутанты st12 (d1 / d2 из t+1 и t, лишний лаг, чужая бумага; v0 из t+1; среднее объёма без дня t; окно 23; пол по всем строкам, сверху, не к строкам прогноза, не к цели опоры, в цель деревьев, в цель метрики; опора с валидационным / прогнозным годом; медиана; общий выбор по году Y / по чужому источнику; n_estimators; справки выпали) пойманы; «будущее не влияет» для T17l, T17p, T17o на реальной ячейке
+EVIDENCE: `587 passed in 334 s` (явным списком файлов, OMP_NUM_THREADS=1, 05.12 03:46–03:52 при 12 боевых процессах; st12: cell 29, mutanty 31, real 7, otchet 7). ЗАКРЫТ
+
+### G75. Прежние ключи кэша не тронуты
+CHECK: `git status --short models_v2 tests | grep -v '^??'`
+EXPECT: M — только `otchet_odnost.py` (строка `SPRAVKA`) и `tests/test_gl3v_xgbtik_st11_forms.py` (`==` → `>=`); ни одного из cell, windows, consts, grid, store, run, st2–st11 не изменено; тест `test_old_stage_keys_do_not_depend_on_new_modules`
+EVIDENCE: см. итоговый `git status` в отчёте листа (05.12); `otchet_odnost.py` в `CODE_FILES` ни store, ни st11_stages не входит. ЗАКРЫТ
+
+### G76. T17l_0, T17p_0, T17o_0 посчитаны (459 из 459), dev М17 против T16s_0
+CHECK: `python3 -m models_v2.gl3v.xgbtik.st12_ocenka --stupen T17l_0,T17p_0,T17o_0,T16s_0`
+EXPECT: T16s_0 exp = 0,3091 / 0,4120 / 0,5604, Т2а = 0,2838 / 0,3734 / 0,5012
+EVIDENCE: T16s_0 совпала; exp h1 / h5 / h22: T17l_0 0,3110 / 0,4134 / 0,5621; T17p_0 0,3068 / 0,4069 / 0,5583; T17o_0 0,2995 / 0,4127 / 0,5619; Т2а: 0,2843 / 0,3737 / 0,5019; 0,2833 / 0,3713 / 0,5009; 0,2766 / 0,3739 / 0,5023 (05.12 03:36). ЗАКРЫТ
+
+### G77. Цепочки T17x_5 → T12_17x (x = l, p, o) досчитаны (идут)
+CHECK: `cat data/regen/gl3v/XGBTIK/PROGRESS_st12l.txt data/regen/gl3v/XGBTIK/PROGRESS_st12p.txt data/regen/gl3v/XGBTIK/PROGRESS_st12o.txt; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st12l.log data/regen/gl3v/XGBTIK/logs/st12p.log data/regen/gl3v/XGBTIK/logs/st12o.log`
+EXPECT: по 459 из 459 у T17x_5 и T12_17x; ошибок 0
+EVIDENCE: pending (запуск 03:35, pid в `logs/st12l.pid`, `st12p.pid`, `st12o.pid`; к 03:45 — T17x_5 по 63 из 255 на 2017–2021, ошибок 0). ОТКРЫТ — идёт

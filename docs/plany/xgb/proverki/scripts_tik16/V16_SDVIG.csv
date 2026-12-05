@@ -1,0 +1,5 @@
+shift,corr_ln_d0_vs_ln_absMCFTR,corr_ln_rv_IMOEX_vs_ln_absMCFTR,spearman_sn0_vs_ret_MCFTR,n,spearman_sn0_vs_own_ret_mean17
+-2,0.339,0.364,-0.0049,997,0.0157
+-1,0.4347,0.4198,-0.0142,997,-0.0098
+0,0.4809,0.4222,-0.7444,997,-0.83
+1,0.3505,0.3287,-0.1826,997,0.0061

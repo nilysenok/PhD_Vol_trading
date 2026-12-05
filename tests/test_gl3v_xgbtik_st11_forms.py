@@ -191,7 +191,7 @@ def picks(mod) -> tuple:
 
 
 def test_new_reference_stages_in_list_note_and_out_of_selection():
-    assert {"T16q_0", "T16s_0", "T16r_0"} <= set(OD.SPRAVKA) and set(OD.SPRAVKA) == {"T13_0", "T15_0", "T15j_0", "T16q_0", "T16s_0", "T16r_0"}
+    assert {"T16q_0", "T16s_0", "T16r_0"} <= set(OD.SPRAVKA) and set(OD.SPRAVKA) >= {"T13_0", "T15_0", "T15j_0", "T16q_0", "T16s_0", "T16r_0"}  # круг 5 добавил T17l_0, T17p_0, T17o_0 (тест — test_gl3v_xgbtik_st12_otchet)
     assert [OD.note(s) for s in ("T16q_0", "T16s_0", "T16r_0")] == ["справка: опора без деревьев"] * 3
     assert [OD.note(s) for s in ("T16q_5", "T12_16q", "T16s_5", "T12_16s", "T16r_5", "T12_16r")] == [""] * 6
     assert picks(OD) == ("T12_16q", {1: "T12_16q", 5: "T12_16q", 22: "T12_16q"})  # справки точнее всех (мера 0) в выбор не вошли

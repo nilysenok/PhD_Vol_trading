@@ -1,0 +1,2 @@
+БАЗА (без мутации): (0, '580 passed, 7 skipped, 3135 warnings in 367.75s (0:06:07)', 369)
+B6_s2_ddof0	ПОЙМАН	197с	s² с ddof = 0 (Д7: 1)	FAILED tests/test_gl3v_xgbtik_st12_cell.py::test_floor_is_lower_only_large_values_unchanged_and_original_target_kept

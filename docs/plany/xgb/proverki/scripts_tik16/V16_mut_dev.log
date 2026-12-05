@@ -1,0 +1,13 @@
+БАЗА (без мутации): (0, '** On entry to DLASCL, parameter number  4 had an illegal value', 35)
+A1_w0_s_dnem_t_plus_1	ПОЙМАН	13с	w0 (T12_16s) — среднее дней t-3…t+1 (захват дня t+1)	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_components_use_only_past_and_current_day
+A2_sn0_iz_dnya_t_plus_1	ПОЙМАН	11с	sn0 = доля отрицательной полудисперсии ДНЯ t+1 (сдвиг готового ряда)	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_components_known_values_window_66_tickers_interleaved_and_guards
+A3_opora_po_vsem_godam	ПОЙМАН	13с	опора итога оценена на ВСЕХ строках бумаги (включая прогнозный и более поздние годы)	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_zero_cell_equals_oracle_base[q]
+A4_derevya_bez_base_margin_v_prognoze	ПОЙМАН	4с	деревья обучены с base_margin, прогноз года Y — без него (общая функция _final)	FAILED tests/test_gl3v_xgbtik_st10_cell.py::test_final_cell_matches_independent_oracle[False]
+A5_T2p_s2_na_2	ПОЙМАН	14с	форма T2p = exp(ŷ + s²/2) вместо s²/4	FAILED tests/test_gl3v_xgbtik_st11_forms.py::test_known_answer_and_old_forms_unchanged
+B1_w0_T12_15_s_dnem_t_plus_1	ПОЙМАН	2с	w0 (T12_15) с днём t+1	FAILED tests/test_gl3v_xgbtik_st10_cell.py::test_components_known_values_tickers_interleaved_and_early_rows
+B2_fallback_po_vsem_strokam	ПОЙМАН	14с	заглушка опоры (среднее ln RV) — по всем строкам, включая прогнозный год	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_final_cell_matches_independent_oracle[q]
+B3_W_DAYS_6	ПОЙМАН	3с	окно w0 — 6 дней вместо 5 (и у T12_15, и у T12_16s)	FAILED tests/test_gl3v_xgbtik_st10_cell.py::test_components_known_values_tickers_interleaved_and_early_rows
+B4_vybor_s_yakorem_Y_plus_1	ПОЙМАН	6с	общий выбор берёт кривую якоря Y+1 (общая load_per_year)	FAILED tests/test_gl3v_xgbtik_st10_cell.py::test_multi_stage_reads_all_past_anchors_of_its_own_source
+B5_vybor_mediana_bumag	ПОЙМАН	17с	общий выбор: медиана по бумагам вместо среднего	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_multi_stage_picks_mean_over_tickers_not_median
+B6_s2_ddof0	НЕ ПОЙМАН	38с	s² с ddof = 0 (Д7: 1)	** On entry to DLASCL, parameter number  4 had an illegal value
+B7_sn0_polozhitelnaya_dolya	ПОЙМАН	13с	sn0 — доля НЕотрицательной полудисперсии (перепутан знак)	FAILED tests/test_gl3v_xgbtik_st11_cell.py::test_components_known_values_window_66_tickers_interleaved_and_guards
