@@ -94,14 +94,14 @@ def _nachalo(p, per):
     return per.nachalo if goda is None else max(per.nachalo, pd.Timestamp(goda[0], 1, 1))
 
 
-def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None):
+def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False):
     kombo = variant.komplekty(p.parametry) if p.parametry.rezhim != "postoyannye" else [{}]
     pr = [variant.primenit(p, k) for k in kombo]
     nk = len(pr)
     vh = {t: ist.ryad(p.tf_vhoda, p.sessii, t) for t in bumagi}
     daty = {t: vh[t].t.astype("datetime64[ns]").astype("datetime64[D]") for t in bumagi}
     lru = _Lru(60 if nk > 1 else 40)
-    nab = lambda t, ci: lru.get((t, ci), lambda: signaly.gotovit(ist, t, sid, pr[ci]))
+    nab = lambda t, ci: lru.get((t, ci), lambda: signaly.gotovit(ist, t, sid, pr[ci], div))
     par = {e: avtomat.parametry(p, e, comm, zakr=False, yakor=yakor) for e in es}
     goda = _goda(p, per)
     pa_pb = {t: _granicy(daty[t], nach, per.konec) for t in bumagi}
@@ -123,7 +123,7 @@ def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nac
         if nk > 1 or p.otbor.pribylnost is not None:
             for ci in range(nk):
                 for t in bumagi:
-                    nb = nab(t, ci) if nk == 1 else signaly.gotovit(ist, t, sid, pr[ci])
+                    nb = nab(t, ci) if nk == 1 else signaly.gotovit(ist, t, sid, pr[ci], div)
                     for e in es:
                         x = avtomat.zapusk(nb, np.ones(vh[t].n, dtype=bool), 0, vh[t].n, par[e])
                         r = pokazateli.dnevnoj(vh[t].t, x[0], x[1], x[2], 0, vh[t].n)
@@ -168,7 +168,7 @@ def schitat_variant(ist, v, per, stavka_fn, es=(0, 1), bumagi=variant.BUMAGI, co
     res = {}
     nach = max(_nachalo(v.S1, per), _nachalo(v.S2, per))        # общий период показателей: оба ряда оцениваются на одних и тех же днях
     for sid in ("S1", "S2"):
-        res[sid] = _strategiya(ist, sid, getattr(v, sid), es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory)
+        res[sid] = _strategiya(ist, sid, getattr(v, sid), es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory, v.dividendy)
     out = {}
     for e in es:
         rs = {}

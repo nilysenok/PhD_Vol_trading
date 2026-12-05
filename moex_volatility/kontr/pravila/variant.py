@@ -19,6 +19,7 @@ TREND = ("net", "po_trendu", "bez_trenda")
 RYNOK = ("net", "vyshe", "nizhe")
 SREDNYAYA = ("z", "peresechenie", "doliya", "net")
 SILA = ("z", "vyhod")
+BAZA = ("cena", "otnositelno_indeksa")
 PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
 KRITERIJ = ("sharpe", "summa")
 MAX_SETKA = 200
@@ -37,6 +38,7 @@ class Vhod:
     okno: int = 20
     porog: float = 2.0
     razvorot: bool = False
+    baza: str = "cena"
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,7 @@ class Seriya:
 @dataclass(frozen=True)
 class Dop:
     rezhim_vol_max: Optional[float] = None
+    rezhim_vol_min: Optional[float] = None
     serija: Optional[Seriya] = None
 
 
@@ -157,6 +160,7 @@ class Variant:
     opisanie: str = ""
     semejstvo: str = ""
     ogovorka: str = ""
+    dividendy: bool = False
 
 
 DOPUSTIMO = {
@@ -167,6 +171,7 @@ DOPUSTIMO = {
     "vhod.okno": "целое 2..500 — окно средней и σ (баров tf_signala)",
     "vhod.porog": "число > 0, <= 6 — S1: порог |z|; S2: k полосы (средняя ± k·σ)",
     "vhod.razvorot": "true | false — вход только после бара входа, закрывшегося в сторону средней",
+    "vhod.baza": "cena | otnositelno_indeksa — z/полоса по цене бумаги либо по x = ln C бумаги − ln C индекса МосБиржи (K16)",
     "trend.rezhim": "net | po_trendu | bez_trenda",
     "trend.tf": "tf не младше tf_vhoda — таймфрейм фильтра тренда",
     "trend.okno": "целое 2..500 — окно длинной средней (баров trend.tf)",
@@ -183,6 +188,7 @@ DOPUSTIMO = {
     "rynok.tf": "tf не младше tf_vhoda",
     "rynok.okno": "целое 2..500",
     "dop.rezhim_vol_max": "число > 0 или null — ATR14/SMA50(ATR14) строго меньше",
+    "dop.rezhim_vol_min": "число > 0 или null — ATR14/SMA50(ATR14) строго больше значения (K16; зеркало rezhim_vol_max)",
     "dop.serija.n": "целое 2..20 (или весь блок null)",
     "dop.serija.k": "целое 1..n — для длинной входа >= k красных из n последних баров, для короткой >= k зелёных",
     "vyhod.srednyaya.tip": "z | peresechenie | doliya | net",
@@ -272,6 +278,7 @@ def proverit(p, imya="S"):
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
     _okno(p.vhod.okno, 2, 500, f"{imya}.vhod.okno")
     _v(0 < p.vhod.porog <= 6, f"{imya}.vhod.porog: {p.vhod.porog}")
+    _v(p.vhod.baza in BAZA, f"{imya}.vhod.baza: {p.vhod.baza!r}")
     t = p.trend
     _v(t.rezhim in TREND, f"{imya}.trend.rezhim: {t.rezhim!r}")
     _tf(t.tf, f"{imya}.trend.tf")
@@ -293,6 +300,8 @@ def proverit(p, imya="S"):
     _okno(r.okno, 2, 500, f"{imya}.rynok.okno")
     if p.dop.rezhim_vol_max is not None:
         _v(p.dop.rezhim_vol_max > 0, f"{imya}.dop.rezhim_vol_max")
+    if p.dop.rezhim_vol_min is not None:
+        _v(p.dop.rezhim_vol_min > 0, f"{imya}.dop.rezhim_vol_min")
     if p.dop.serija is not None:
         _okno(p.dop.serija.n, 2, 20, f"{imya}.dop.serija.n")
         _okno(p.dop.serija.k, 1, p.dop.serija.n, f"{imya}.dop.serija.k")
@@ -369,7 +378,7 @@ def komplekty(q):
 def iz_slovarya(d):
     if not isinstance(d, dict):
         raise VariantOshibka("карточка: ожидался объект")
-    lishnie = sorted(set(d) - {"id", "opisanie", "semejstvo", "ogovorka", "S1", "S2"})
+    lishnie = sorted(set(d) - {"id", "opisanie", "semejstvo", "ogovorka", "S1", "S2", "dividendy"})
     if lishnie:
         raise VariantOshibka(f"карточка: неизвестные ключи {lishnie}")
     for k in ("id", "S1", "S2"):
@@ -377,7 +386,8 @@ def iz_slovarya(d):
             raise VariantOshibka(f"карточка: нет ключа {k}")
     _v(isinstance(d["id"], str) and d["id"].replace("_", "").replace("-", "").isalnum(), "карточка: id — буквы, цифры, _ и -")
     v = Variant(id=d["id"], S1=_sobrat(Pravila, d["S1"], "S1"), S2=_sobrat(Pravila, d["S2"], "S2"),
-                opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")))
+                opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")),
+                dividendy=_znach(bool, d.get("dividendy", False), "карточка.dividendy"))
     proverit(v.S1, "S1")
     proverit(v.S2, "S2")
     return v
@@ -392,9 +402,22 @@ def v_slovar(v):
     return asdict(v)
 
 
+def _bez_novyh_umolchanij(d):
+    """K16: поля, добавленные после кругов 1–2, при значении по умолчанию не входят в хэш — хэши прежних вариантов не меняются."""
+    d = json.loads(json.dumps(d))
+    for sid in ("S1", "S2"):
+        if d[sid]["vhod"].get("baza") == "cena":
+            del d[sid]["vhod"]["baza"]
+        if d[sid]["dop"].get("rezhim_vol_min") is None:
+            d[sid]["dop"].pop("rezhim_vol_min", None)
+    if d.get("dividendy") is False:
+        del d["dividendy"]
+    return d
+
+
 def hesh(v):
-    """sha256 описания (канонический JSON) — для ключей кэша и записи в отчёты."""
-    return hashlib.sha256(json.dumps(v_slovar(v), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    """sha256 описания (канонический JSON) — для ключей кэша и записи в отчёты. Поля K16 со значением по умолчанию в хэш не входят."""
+    return hashlib.sha256(json.dumps(_bez_novyh_umolchanij(v_slovar(v)), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def puti(cls=Pravila, prefiks=""):

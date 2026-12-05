@@ -5,6 +5,7 @@
 Бар, где позиция открыта по закрытию, дохода не приносит; при e=1 доход идёт с открытия t+1.
 Комиссия `comm` на |Δпозиции| каждой сделки (вход, выход, частичный выход; выход и повторный вход на одном баре — обе).
 Выходы по закрытию бара t: сигнал «к средней» (vyh), доля пути z (dolya), время (maxh); принудительное закрытие в конце отрезка (zakr).
+Дивиденды (K16): необязательный массив `dv` — поправка дохода бара отсечки, начисляется позиции, удерживаемой с конца предыдущего бара (`dividendy.py`).
 `yakor=True` — только для якоря к коду диссертации: стоп/цель исполняются по закрытию бара, комиссия — по |Δ позиции конца бара|.
 Выход: pos[t] — позиция на конец бара, gross[t] — доход бара (сумма ln-движений по долям), kom[t] — комиссия бара; сделки (вход→полный выход):
 tr[k] = (бар входа, направление, gross сделки, комиссия сделки).
@@ -34,9 +35,17 @@ def _zapis(tr, k, tbar, tdir, tg, tk):
     return k + 1
 
 
+def prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, dv=None):
+    """Прогон по барам [a, b) с плоского состояния. Возвращает число сделок (в tr — первые min(k, len(tr)) строк).
+
+    dv (K16) — поправка дохода бара отсечки дивиденда: позиция, удерживаемая с конца предыдущего бара, получает pos·dv[t] к доходу бара t
+    (и к gross сделки); None — дивидендов нет, результат прежний побайтно."""
+    dv = np.zeros(len(C)) if dv is None else np.ascontiguousarray(dv, dtype=np.float64)
+    return _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, dv)
+
+
 @njit(cache=True)
-def prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr):
-    """Прогон по барам [a, b) с плоского состояния. Возвращает число сделок (в tr — первые min(k, len(tr)) строк)."""
+def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, dv):
     e = int(par[0])
     comm = par[1]
     sl_m = par[2]
@@ -77,6 +86,10 @@ def prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr):
         k = 0.0
         if cool > 0:
             cool -= 1
+        if dv[t] != 0.0 and p != 0.0:
+            x = p * dv[t]
+            g += x
+            tg += x
         if e == 1 and (pend_exit or pend_dir != 0):
             if p != 0.0:
                 x = p * np.log(O[t] / ref)
@@ -229,5 +242,5 @@ def zapusk(nab, dop, a, b, par):
     pos, gross, kom = np.zeros(n), np.zeros(n), np.zeros(n)
     tr = np.zeros((max(b - a, 0) + 2, 4))
     k = prognat(nab.o, nab.h, nab.l, nab.c, nab.atr, nab.sig, nab.vyh, nab.zz, np.ascontiguousarray(dop, dtype=np.bool_),
-                a, b, par, pos, gross, kom, tr)
+                a, b, par, pos, gross, kom, tr, nab.dv)
     return pos, gross, kom, tr[:k]

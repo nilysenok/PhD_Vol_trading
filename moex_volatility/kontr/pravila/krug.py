@@ -71,10 +71,20 @@ def zapisat(katalog, imya, krug, gody, tik, kolonki=None):
     pd.DataFrame(tik).to_csv(katalog / f"{imya}_tikery.csv", **kw)
 
 
-def istochnik(zagruzit_bary, zagruzit_indeks):
-    """Источник баров для кругов и ворот: данные те же, что отдаёт загрузчик, кроме баров IRAO раньше 2015-01-20 (K14, один вызов на оба сценария)."""
-    from . import dannye_tf
-    return signaly.Istochnik(lambda tf: dannye_tf.bez_irao_do_konsolidacii(zagruzit_bary(tf)), zagruzit_indeks)
+def istochnik(zagruzit_bary, zagruzit_indeks, konec_dividendov=None):
+    """Источник баров для кругов и ворот: данные те же, что отдаёт загрузчик, кроме баров IRAO раньше 2015-01-20 (K14, один вызов на оба сценария).
+
+    Дивиденды (K16, варианты с `dividendy = true`) читаются из `dividendy.csv` лениво, только выплаты с отсечкой не позже `konec_dividendov`
+    (умолчание — конец разработки 2021-12-30; ворота передают 2026-02-03)."""
+    from . import dannye_tf, dividendy
+    konec = konec_dividendov if konec_dividendov is not None else dannye_tf.RAZRABOTKA_KONEC
+    tablica = {}
+
+    def sobytiya(tiker):
+        if not tablica:
+            tablica.update(dividendy.zagruzit(konec))
+        return tablica.get(tiker, [])
+    return signaly.Istochnik(lambda tf: dannye_tf.bez_irao_do_konsolidacii(zagruzit_bary(tf)), zagruzit_indeks, sobytiya)
 
 
 def istochnik_razrabotki():

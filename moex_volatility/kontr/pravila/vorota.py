@@ -68,7 +68,9 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None):
     try:
         if stavka_fn is None:
             from .stavka_razrabotka import stavka as stavka_fn
-        ist = krug.istochnik(lambda tf: istochnik.zagruzit(tf, "vorota"), lambda tf: istochnik.zagruzit_indeks(tf, "vorota"))
+        from . import dannye_tf
+        ist = krug.istochnik(lambda tf: istochnik.zagruzit(tf, "vorota"), lambda tf: istochnik.zagruzit_indeks(tf, "vorota"),
+                             dannye_tf.VOROTA_KONEC)
         rez = ps.schitat_variant(ist, v, ps.VOROTA, stavka_fn, es=(0, 1))
     finally:
         if staroe is None:

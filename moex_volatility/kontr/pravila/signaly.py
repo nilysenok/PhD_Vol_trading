@@ -5,23 +5,31 @@
 vyh (выход «к средней» по закрытому бару), zz (z-оценка известного старшего бара), atr (ATR для стопов).
 """
 from dataclasses import dataclass
+from typing import Optional
 
 import numpy as np
 import pandas as pd
 
-from . import indikatory as ik
+from . import dividendy, indikatory as ik
 
 
 class Ryad:
     """Бары одного инструмента на одном ТФ как массивы + кэш производных величин."""
 
-    def __init__(self, df, tf=None):
+    def __init__(self, df, tf=None, sobytiya=None):
+        """sobytiya (K16) — [(последний день с дивидендом, дивиденд в ценах данных)]: цены open/high/low/close скорректированы назад на дивиденды
+        (`dividendy.korrektirovka`), `craw` — закрытие без поправки, `dv` — поправка дохода бара отсечки для автомата (None — выплат нет)."""
         self.tf = tf
         d = df.sort_values("datetime").reset_index(drop=True)
         self.t = ik.starty(d)
         self.o, self.h, self.l, self.c, self.v = (d[k].values.astype(np.float64) for k in ("open", "high", "low", "close", "volume"))
         self.n = len(d)
         self._k = {}
+        self.craw, self.dv = self.c, None
+        if sobytiya:
+            F, self.dv = dividendy.korrektirovka(self.t.astype("datetime64[ns]").astype("datetime64[D]"), self.c, sobytiya)
+            if F is not None:
+                self.o, self.h, self.l, self.c = self.o * F, self.h * F, self.l * F, self.c * F
 
     def kesh(self, key, fn):
         if key not in self._k:
@@ -29,7 +37,7 @@ class Ryad:
         return self._k[key]
 
     def sma(self, x, w):
-        return self.kesh(("sma", x, w), lambda: ik.sma(self.c if x == "c" else self.v if x == "v" else self.c * self.v, w))
+        return self.kesh(("sma", x, w), lambda: ik.sma(self.c if x == "c" else self.v if x == "v" else self.craw * self.v, w))
 
     def std(self, w):
         return self.kesh(("std", w), lambda: ik.std(self.c, w))
@@ -38,9 +46,15 @@ class Ryad:
 class Istochnik:
     """Бары по ТФ: zagruzit_bary(tf) → {ticker: DataFrame}, zagruzit_indeks(tf) → DataFrame. Фильтр сессий и кэш."""
 
-    def __init__(self, zagruzit_bary, zagruzit_indeks):
-        self._zb, self._zi = zagruzit_bary, zagruzit_indeks
+    def __init__(self, zagruzit_bary, zagruzit_indeks, dividendy=None):
+        """dividendy (K16) — словарь {тикер: [(последний день с дивидендом, дивиденд)]} или функция тикер → такой список; None — выплат нет."""
+        self._zb, self._zi, self._dv = zagruzit_bary, zagruzit_indeks, dividendy
         self._bary, self._ryady, self._indeksy = {}, {}, {}
+
+    def sobytiya(self, ticker):
+        if self._dv is None:
+            raise ValueError("вариант с dividendy=true, а источник создан без таблицы дивидендов")
+        return list(self._dv(ticker) if callable(self._dv) else self._dv.get(ticker, []))
 
     @staticmethod
     def _filtr(df, tf, sessii):
@@ -48,12 +62,13 @@ class Istochnik:
             df = df[df["sessiya"] == "osnovnaya"]
         return df
 
-    def ryad(self, tf, sessii, ticker):
-        k = (tf, sessii, ticker)
+    def ryad(self, tf, sessii, ticker, div=False):
+        """Ряд бумаги; div=True (K16) — цены скорректированы назад на дивиденды (отдельный ряд, исходный не меняется)."""
+        k = (tf, sessii, ticker) if not div else (tf, sessii, ticker, "div")
         if k not in self._ryady:
             if tf not in self._bary:
                 self._bary[tf] = self._zb(tf)
-            self._ryady[k] = Ryad(self._filtr(self._bary[tf][ticker], tf, sessii), tf)
+            self._ryady[k] = Ryad(self._filtr(self._bary[tf][ticker], tf, sessii), tf, self.sobytiya(ticker) if div else None)
         return self._ryady[k]
 
     def indeks(self, tf, sessii):
@@ -77,6 +92,7 @@ class Nabor:
     sila: np.ndarray
     vyh: np.ndarray
     zz: np.ndarray
+    dv: Optional[np.ndarray] = None       # K16: поправка дохода бара отсечки (None — дивидендов нет); см. dividendy.korrektirovka
 
 
 def _otobrazhenie(vh, drugoj):
@@ -88,30 +104,54 @@ def _otobrazhenie(vh, drugoj):
     return ik.izvestnyj(vh.t, drugoj.t)
 
 
-def _usloviya_signala(sg, sid, p):
-    """На старшем ряду: (длинный вход, короткий вход, z, σ-порог-сила, выход-z, выход-пересечение)."""
+def _x_otnositelno(ist, sg, p):
+    """K16, `vhod.baza = otnositelno_indeksa`: x = ln C бумаги − ln C индекса на барах `tf_signala`, совмещение по началу бара; нет бара индекса
+    (или нет цены) — NaN: окна с таким баром не дают ни средней, ни сигнала, ни выхода «к средней»."""
+    ind = ist.indeks(p.tf_signala, p.sessii)
+
+    def schet():
+        x = np.full(sg.n, np.nan)
+        if ind.n == 0:
+            return x
+        i = np.minimum(np.searchsorted(ind.t, sg.t), ind.n - 1)
+        ok = (ind.t[i] == sg.t) & (ind.c[i] > 0) & (sg.c > 0)
+        x[ok] = np.log(sg.c[ok]) - np.log(ind.c[i[ok]])
+        return x
+    return sg.kesh(("x_indeks",), schet)
+
+
+def _usloviya_signala(sg, sid, p, x=None):
+    """На старшем ряду: (длинный вход, короткий вход, z, σ-порог-сила, выход-z, выход-пересечение). x — ряд, по которому считаются z и
+    полоса (K16: отношение к индексу); None — цена закрытия бумаги."""
     w, por = p.vhod.okno, p.vhod.porog
-    m, s = sg.sma("c", w), sg.std(w)
-    z = (sg.c - m) / s
+    if x is None:
+        r, m, s = sg.c, sg.sma("c", w), sg.std(w)
+    else:
+        r, m, s = x, sg.kesh(("sma_x", w), lambda: ik.sma(x, w)), sg.kesh(("std_x", w), lambda: ik.std(x, w))
+    z = (r - m) / s
     valid = ~np.isnan(m)
     if sid == "S1":
         cl, cs = valid & (z < -por), valid & (z > por)
     else:
-        cl, cs = valid & (sg.c <= m - por * s), valid & (sg.c >= m + por * s)
-    pc, pm = np.r_[sg.c[0], sg.c[:-1]], np.r_[m[0], m[:-1]]
+        cl, cs = valid & (r <= m - por * s), valid & (r >= m + por * s)
+    pc, pm = np.r_[r[0], r[:-1]], np.r_[m[0], m[:-1]]
     per = np.zeros(sg.n, dtype=bool)
-    per[1:] = (((pc[1:] < pm[1:]) & (sg.c[1:] >= m[1:])) | ((pc[1:] > pm[1:]) & (sg.c[1:] <= m[1:])))
+    per[1:] = (((pc[1:] < pm[1:]) & (r[1:] >= m[1:])) | ((pc[1:] > pm[1:]) & (r[1:] <= m[1:])))
     return cl, cs, z, valid, per
 
 
 def _fil_dop(sg, p, cl, cs):
     d = p.dop
-    if d.rezhim_vol_max is not None:
+    if d.rezhim_vol_max is not None or d.rezhim_vol_min is not None:
         a14 = ik.atr(sg.h, sg.l, sg.c, 14)
         a50 = ik.sma(a14, 50)
         vr = a14 / np.where(np.isnan(a50) | (a50 < 1e-12), 1e-12, a50)
-        f = ~np.isnan(vr) & (vr < d.rezhim_vol_max)
-        cl, cs = cl & f, cs & f
+        if d.rezhim_vol_max is not None:
+            f = ~np.isnan(vr) & (vr < d.rezhim_vol_max)
+            cl, cs = cl & f, cs & f
+        if d.rezhim_vol_min is not None:          # K16: зеркало; нет SMA50 от ATR14 — вход закрыт (а не «отношение огромно»)
+            f = ~np.isnan(vr) & ~np.isnan(a50) & (vr > d.rezhim_vol_min)
+            cl, cs = cl & f, cs & f
     if d.serija is not None:
         n, k = d.serija.n, d.serija.k
         red = pd.Series((sg.c < sg.o).astype(float)).rolling(n).sum().values
@@ -137,13 +177,13 @@ def _fil_obem(sg, p, cl, cs):
     return cl, cs
 
 
-def _fil_trend(ist, vh, ticker, p):
+def _fil_trend(ist, vh, ticker, p, div=False):
     """(okL, okS) на барах входа по фильтру долгого тренда."""
     t = p.trend
     ok = np.ones(vh.n, dtype=bool)
     if t.rezhim == "net":
         return ok, ok
-    tr = vh if t.tf == p.tf_vhoda else ist.ryad(t.tf, p.sessii, ticker)
+    tr = vh if t.tf == p.tf_vhoda else ist.ryad(t.tf, p.sessii, ticker, div)
     idx, _ = _otobrazhenie(vh, tr)
     if t.rezhim == "po_trendu":
         m = tr.sma("c", t.okno)
@@ -170,12 +210,14 @@ def _fil_rynok(ist, vh, p):
     return ik.vzyat(usl & ~np.isnan(m), idx, False).astype(bool)
 
 
-def gotovit(ist, ticker, sid, p):
-    """Массивы автомата для одной бумаги и одного набора правил p (Pravila) стратегии sid ('S1' | 'S2')."""
-    vh = ist.ryad(p.tf_vhoda, p.sessii, ticker)
-    sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker)
+def gotovit(ist, ticker, sid, p, div=False):
+    """Массивы автомата для одной бумаги и одного набора правил p (Pravila) стратегии sid ('S1' | 'S2').
+    div=True (K16, `dividendy`): ряды бумаги — скорректированные назад на дивиденды; Nabor.dv — поправка дохода бара отсечки."""
+    vh = ist.ryad(p.tf_vhoda, p.sessii, ticker, div)
+    sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div)
     idx, zav = _otobrazhenie(vh, sg)
-    cl, cs, z, valid, per = _usloviya_signala(sg, sid, p)
+    x = _x_otnositelno(ist, sg, p) if p.vhod.baza == "otnositelno_indeksa" else None
+    cl, cs, z, valid, per = _usloviya_signala(sg, sid, p, x)
     cl, cs = _fil_dop(sg, p, cl, cs)
     cl, cs = _fil_obem(sg, p, cl, cs)
     st_l, st_s = ik.vzyat(cl, idx, False).astype(bool), ik.vzyat(cs, idx, False).astype(bool)
@@ -185,7 +227,7 @@ def gotovit(ist, ticker, sid, p):
         st_l = ik.sdvig(st_l, 1, False) & (vh.c > ik.sdvig(vh.c, 1, np.nan))
         st_s = ik.sdvig(st_s, 1, False) & (vh.c < ik.sdvig(vh.c, 1, np.nan))
         sila = ik.sdvig(sila, 1, 0.0)
-    ok_l, ok_s = _fil_trend(ist, vh, ticker, p)
+    ok_l, ok_s = _fil_trend(ist, vh, ticker, p, div)
     ok_m = _fil_rynok(ist, vh, p)
     lon = st_l & ok_l & ok_m
     sht = st_s & ok_s & ok_m & (p.napravleniya == "obe")
@@ -199,4 +241,4 @@ def gotovit(ist, ticker, sid, p):
         vyh = np.zeros(vh.n, dtype=bool)
     zz = ik.vzyat(z, idx, np.nan).astype(np.float64)
     a = vh.kesh(("atr", p.vyhod.atr_okno), lambda: ik.atr(vh.h, vh.l, vh.c, p.vyhod.atr_okno))
-    return Nabor(vh.t, vh.o, vh.h, vh.l, vh.c, a, sig, sila.astype(np.float64), vyh, zz)
+    return Nabor(vh.t, vh.o, vh.h, vh.l, vh.c, a, sig, sila.astype(np.float64), vyh, zz, vh.dv)

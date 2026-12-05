@@ -36,6 +36,12 @@ class _Pozicija:
             self.sd[2] += x
         self.ref = cena
 
+    def dividend(self, dv):
+        """K16: поправка дохода бара отсечки — позиции, удерживавшейся с конца прошлого бара (знак — у позиции: короткая платит)."""
+        x = self.p * dv
+        self.g += x
+        self.sd[2] += x
+
     def komissiya(self, razmer):
         x = abs(razmer) * self.comm
         self.k += x
@@ -110,7 +116,7 @@ class _Pozicija:
         return False
 
 
-def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par):
+def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, dv=None):
     """Те же аргументы, что у `avtomat.prognat`, без выходных массивов; возвращает (pos, gross, kom, сделки (k, 4))."""
     n = len(C)
     pos, gross, kom = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -123,6 +129,8 @@ def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par):
         s.g = s.k = 0.0
         if s.cool > 0:
             s.cool -= 1
+        if dv is not None and dv[t] != 0.0 and s.p != 0.0:
+            s.dividend(float(dv[t]))
         if s.e == 1:
             s.ispolnit_ozhidayushchee(float(O[t]))
         if s.p != 0.0:
