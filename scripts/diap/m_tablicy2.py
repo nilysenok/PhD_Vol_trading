@@ -12,6 +12,7 @@ import l7_ocenka as O  # noqa: E402
 import m_klyuchi as KL  # noqa: E402
 import m_krug as K  # noqa: E402
 import m_krug_tablicy as T  # noqa: E402
+import m_obratnye_vol as OV  # noqa: E402
 import m_otbor as M  # noqa: E402
 import m_rezhim as R  # noqa: E402
 
@@ -71,11 +72,13 @@ def _sverit_klyuchi(spisok, po_hashu, krug, valid, klyuchi):
                                     "" if pd.isna(kv) else str(kv), tek, podtv, f"вариант {n} {s}")
 
 
-def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL, kesh=None, validaciya=None, prezhnie=None, klyuchi=None):
+def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL, kesh=None, validaciya=None, prezhnie=None, klyuchi=None,
+                      rf=None):
     """DataFrame m_krug<N>_varianty: по реестру и малым файлам итогов; строка на (номер, стратегия). Вариант, стоящий в реестре в
     другом круге, берётся из той строки (столбец poschitan_v_kruge). Справа — pustoj и показатели 2018–2021 (m_validaciya.csv);
     для круга 2 и далее — ещё uluchshil_bazu_d010, luchshaya_proshlyh, uluchshil_luchshuyu, poschitan_v_kruge; последним —
-    poziciya_na_poslednem_bare (толкование 1 записи Д-011; считается из частей позиций при заданном kesh, иначе столбца нет).
+    poziciya_na_poslednem_bare (толкование 1 записи Д-011; считается из частей позиций при заданном kesh, иначе столбца нет),
+    затем sharpe_obratnye_vol и sharpe_obratnye_vol_2018_2021 (M8a, раздел Б; тоже только при заданном kesh; rf — ряд ставки).
     validaciya / prezhnie — таблицы валидации и прежних кругов в памяти (иначе читаются файлы tabl); klyuchi = (текущие ключи,
     подтверждения) — сверка ключей входов при подстановке столбцов 2018–2021 (нет — без сверки)."""
     po_hashu = {}
@@ -113,8 +116,13 @@ def tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl=T.TABL, kesh=None
     if krug < 2:
         df = df.drop(columns="poschitan_v_kruge")
     if kesh is not None:
-        df["poziciya_na_poslednem_bare"] = [T.poziciya_na_poslednem_bare(kesh, K.prochitat_chasti(
-            Path(pk).parent / f"krug{k}", h, kesh.tikery)[0]) for h, k in zip(df["hash"], krugi_zapisi)]
+        chasti = [K.prochitat_chasti(Path(pk).parent / f"krug{k}", h, kesh.tikery)[0] for h, k in zip(df["hash"], krugi_zapisi)]
+        df["poziciya_na_poslednem_bare"] = [T.poziciya_na_poslednem_bare(kesh, itog) for itog in chasti]
+        # M8a, раздел Б: Шарп схемы печати (S5 — веса, обратные волатильности; S6 — пусто) за 2022–2025 и за 2018–2021 (из валидации)
+        rf = M.stavka_klyuchevaya() if rf is None else rf
+        df["sharpe_obratnye_vol"] = [OV.test(kesh, itog, rf, s) for itog, s in zip(chasti, df["strategiya"])]
+        df["sharpe_obratnye_vol_2018_2021"] = [valid["sharpe_obratnye_vol"].get(h) if h in valid.index and
+                                               "sharpe_obratnye_vol" in valid.columns else None for h in df["hash"]]
     return df
 
 
@@ -201,12 +209,14 @@ def tablicy_kruga(kesh, rf, celi, kart, krug, spisok, put_reestr, pk, tabl=T.TAB
     """Таблицы круга: варианты, пары (круг и лучшая за все круги), лучшая пара по бумагам и параметры; границы M1 не трогаются
     (m_granicy_ryadom.csv пишется, только если файла ещё нет). klyuchi = (текущие ключи, подтверждения) — сверка ключей входов."""
     tabl = Path(tabl)
-    df = tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl, kesh=kesh, klyuchi=klyuchi)
+    df = tablica_variantov(kart, krug, spisok, put_reestr, pk, tabl, kesh=kesh, klyuchi=klyuchi, rf=rf)
     tabl.mkdir(parents=True, exist_ok=True)
     df.round(6).to_csv(tabl / f"m_krug{krug}_varianty.csv", index=False)
     vse = vse_krugi(tabl)
     pary = T.tablica_pary(krug, df, tabl / "m_pary.csv", vse=vse)
     luchshaya_para_vse(kesh, rf, pk.parent, vse, tabl)
+    import m_vybor  # выбор по 2018–2021 — по всем кругам, включая этот (M8a: после круга 4 строка не обновлялась без валидации)
+    m_vybor.postroit(tabl)
     if not (tabl / "m_granicy_ryadom.csv").exists():
         T.tablica_granic(celi).round(6).to_csv(tabl / "m_granicy_ryadom.csv", index=False)
     return df, pary

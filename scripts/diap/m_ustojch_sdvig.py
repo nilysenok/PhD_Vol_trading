@@ -20,6 +20,7 @@ import m_ustojch_varianty as V  # noqa: E402
 from m_chtenie import data_v_indeks  # noqa: E402
 
 STUPENI = ("sig", "rm", "ex")
+POROG_IZMENENIYA = 1e-9  # при тех же позициях показатели совпадают точно; любое реальное изменение позиций заметно больше
 
 
 def chislovoe(znachenija):
@@ -131,13 +132,33 @@ def stroki_sdvigov(kesh, vid, s, karta, rf, konec, goda, sdvigi=None):
     return rows
 
 
+def izmenil(stroka, baza):
+    """«да», если сдвиг изменил хотя бы один из шести показателей (M.POKAZ) против исходных `baza`; иначе «нет»."""
+    return "да" if any(abs(float(stroka[k]) - float(baza[k])) > POROG_IZMENENIYA for k in M.POKAZ) else "нет"
+
+
+def pometit_izmenivshih(rows, baza):
+    """Те же строки сдвигов со столбцом `izmenil` (да/нет) справа."""
+    return [{**x, "izmenil": izmenil(x, baza)} for x in rows]
+
+
+def _statistika(sh):
+    """Медиана, минимум, максимум, доля выше нуля (строго) по массиву Шарпов; пустой массив — NaN."""
+    if not len(sh):
+        return [np.nan] * 4
+    return [float(np.median(sh)), float(sh.min()), float(sh.max()), float((sh > 0).mean())]
+
+
 def svodka(rows):
-    """Строка сводки по сдвигам с долей заменённых > 0: медиана, минимум, максимум Шарпа, доля сдвигов с Шарпом выше нуля,
-    число сдвигов и число сдвигов без единой замены (в сводку не входят: позиции равны исходным)."""
+    """Строка сводки по сдвигам. Прежние столбцы — по сдвигам с долей заменённых > 0 (медиана, минимум, максимум Шарпа, доля с
+    Шарпом выше нуля, число сдвигов и число сдвигов без единой замены). Справа — честная сводка `izm_*` только по сдвигам,
+    изменившим хотя бы один показатель (`izmenil` = «да»), и числа изменивших и не изменивших: сдвиг без изменений равен
+    исходному и сводку не наполняет."""
     r = [x for x in rows if x["dolya_zamenennyh"] > 0]
-    sh = np.array([x["sharpe_ew"] for x in r])
-    return {"tip": "svodka", "chislo_sdvigov": len(r), "chislo_bez_zameny": len(rows) - len(r),
-            "sharpe_mediana": float(np.median(sh)) if len(sh) else np.nan,
-            "sharpe_min": float(sh.min()) if len(sh) else np.nan,
-            "sharpe_max": float(sh.max()) if len(sh) else np.nan,
-            "dolya_sharpe_vyshe_nulya": float((sh > 0).mean()) if len(sh) else np.nan}
+    med, mn, mx, dolya = _statistika(np.array([x["sharpe_ew"] for x in r]))
+    iz = [x for x in rows if x.get("izmenil") == "да"]
+    imed, imn, imx, idolya = _statistika(np.array([x["sharpe_ew"] for x in iz]))
+    return {"tip": "svodka", "chislo_sdvigov": len(r), "chislo_bez_zameny": len(rows) - len(r), "sharpe_mediana": med,
+            "sharpe_min": mn, "sharpe_max": mx, "dolya_sharpe_vyshe_nulya": dolya,
+            "chislo_izmenivshih": len(iz), "chislo_neizmenivshih": sum(x.get("izmenil") == "нет" for x in rows),
+            "izm_sharpe_mediana": imed, "izm_sharpe_min": imn, "izm_sharpe_max": imx, "izm_dolya_sharpe_vyshe_nulya": idolya}

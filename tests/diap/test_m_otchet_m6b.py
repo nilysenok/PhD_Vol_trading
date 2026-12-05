@@ -67,7 +67,9 @@ def test_p1_mera_s6_v_2_1_ravna_mere_v_tablice_1_i_razdele_6(tmp_path):
     m21, m1, m6 = mera_s6_v_trekh_mestah(t)
     assert m21 == m1 == "131,0 %"  # просадка S6: |−11,55 − (−5)| / 5 = 1,31; мера ПАРЫ в файле — 189,0 % (просадка S5)
     assert m6 == "1,5 %" and "| S6 | окно включает год (как в диссертации) | 2,000 | 1,5 % |" in t
-    assert "Сверка: мера каждой стратегии в этой таблице, в таблице 1 и в разделе 6 равна (проверок: 4)." in t
+    # сообщение «всё сошлось» — служебное: в приложении (M8b), в основном отчёте только расхождение
+    assert "Сверка: мера каждой стратегии в этой таблице, в таблице 1 и в разделе 6 равна (проверок: 4)." in M.sobrat_prilozhenie(diap)
+    assert "Сверка: мера" not in t
 
 
 def test_p1_mutaciya_mera_pary_vmesto_mery_strategii_lovitsya(tmp_path, monkeypatch):
@@ -163,7 +165,7 @@ def test_p6_ogovorki_iz_dannyh_razvedka_i_ubytochnyj_s5(tmp_path):
     t8 = razdel(t, 8)
     assert "S5: просмотрено 933 способов, лучший Шарп 0,549; медиана максимума при нулевом истинном Шарпе 1,16, p = 0,97" in t8
     assert "допущено с не менее чем 17 входами: S5 — 1, S6 — 1" in t8
-    assert "поэтому «выбран по 2018–2021» — оценка ближе к честной, но не чистая" in t8
+    assert "поэтому выбор по 2018–2021 — оценка ближе к честной, но не чистая" in t8
     assert "S5: выбранный вариант (круг 2, № 201) убыточен и на 2018–2021: Шарп −0,107 при 33 входах" in t8
     assert "S6: выбранный вариант" not in t8  # у S6 Шарп 2018–2021 выше нуля — этой оговорки нет
     assert "| Шарп 2018–2021 (годы подбора) | — | — | -" not in razdel(t, 1) and "−0,107" in razdel(t, 1)  # Шарп годов подбора рядом
@@ -252,14 +254,16 @@ def test_p8_hvataet_granica(oshibka, razbros, slovo):
 def test_p10_tolkovaniya_d011_v_pravile_i_vesa_v_nesdelannom(tmp_path):
     diap = postroit(tmp_path)
     t = M.sobrat(diap)
-    t3 = razdel(t, 3)
+    t3 = M.sobrat_prilozhenie(diap).split("## П2.")[0]  # дословные цитаты журнала — в приложении, раздел П1
     assert "> 1. Последний бар периода — цена первого бара следующего года." in t3 and "> 2. Порог голосования не меняется." in t3
     assert "> 4. Других схем весов не ввожу." in t3 and "Вопрос аналитика не цитируется" not in t3 and "Своя ошибка не цитируется" not in t3
+    assert "цитаты журнала — в приложении (раздел П1)" in razdel(t, 3)
     t11 = razdel(t, 11)
-    assert "Другие схемы весов не пробовались (толкование 4, Д-011)" in t11 and "от весов зависит только Шарп портфеля" in t11
+    assert "Других схем весов не вводилось (толкование 4, Д-011)" in t11 and "от весов не зависят" in t11
+    assert "не пробовались" not in t and "не опробован" not in t  # вес — факт: мера при равных весах, Шарп S5 при весах, обратных волатильности
     z = diap / "ZHURNAL.md"
     z.write_text(z.read_text(encoding="utf-8").replace("Порог голосования не меняется.", "Порог голосования МЕНЯЕТСЯ."), encoding="utf-8")
-    assert "Порог голосования МЕНЯЕТСЯ." in razdel(M.sobrat(diap), 3)
+    assert "Порог голосования МЕНЯЕТСЯ." in M.sobrat_prilozhenie(diap)
 
 
 # ---------- п. 11: сборщик ----------

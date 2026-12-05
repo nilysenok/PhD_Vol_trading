@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import m_itog_fakty as K  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
@@ -37,9 +38,10 @@ def tablica_krugov(ctx, itog):
         p = r["para"]
         ul = "нет непустой стратегии" if r["mera"] is None else (
             F.da(r["uluchshenie"]) + ("" if r["prezhnyaya"] is None else f" (было {F.pct(r['prezhnyaya'])})"))
-        st.append([str(r["krug"]), f"{n5 + n6} ({n5} + {n6})", _mera_i_nomer(p["S5"] if p else None),
-                   _mera_i_nomer(p["S6"] if p else None), F.pct(r["mera"]) if p else "—", r["planka"],
-                   r["dostignuta"], ul])
+        zap = r.get("zapolneno", [])  # стратегия без вариантов в круге: пара берёт лучший прошлых кругов (Д-013)
+        st.append([str(r["krug"]), f"{n5 + n6} ({n5} + {n6})", "— (в круге нет вариантов)" if "S5" in zap else _mera_i_nomer(p["S5"] if p else None),
+                   "— (в круге нет вариантов)" if "S6" in zap else _mera_i_nomer(p["S6"] if p else None),
+                   F.pct(r["mera"]) if p else "—", r["planka"], r["dostignuta"], ul])
         obsh = C.obshchie(ctx, r["krug"])
         for nazv, gruppa in (("параметры у каждой бумаги — свои", [v for v in vs if v["krug"] == r["krug"] and v["nomer"] not in obsh]),
                              ("общие параметры на 17 бумаг", [v for v in vs if v["krug"] == r["krug"] and v["nomer"] in obsh])):
@@ -114,20 +116,34 @@ def sverka_m_pary(ctx, itog):
 
 
 def razdel4(ctx):
+    """Основной отчёт: сводка по кругам и по строке-итогу на круг; таблицы вариантов — в приложении (раздел П3)."""
     itog = P.itog_krugov(ctx)
     est_val = any(v["val_sharpe"] is not None for v in C.varianty(ctx))
     t = ["## 4. Круги", "",
          "Круг — набор вариантов отбора параметров, объявленный карточкой до счёта. Вариант считается отдельно для S5 и S6; "
-         "лучшая пара — лучший непустой вариант каждой стратегии. «Пустой» вариант (ни одного входа за 2022–2025) показан, но "
-         "лучшим и «улучшением» не считается. Столбцы «откл.» — отклонение показателя от цели в процентах; мера — наибольшее из шести. "
-         "В сводке под строкой каждого круга отдельными строками — лучшие варианты с параметрами по каждой бумаге и с общими "
-         "параметрами на 17 бумаг (слова владельца: «общие параметры — отдельной строкой»).", ""]
-    t += tablica_krugov(ctx, itog) + sverka_m_pary(ctx, itog)
+         "лучшая пара — лучший непустой вариант каждой стратегии (мера пары — по лучшим за все круги, уточнение Д-013). «Пустой» "
+         "вариант (ни одного входа за 2022–2025) показан, но лучшим и «улучшением» не считается. Мера — наибольшее из шести "
+         "отклонений от цели. В сводке под строкой каждого круга отдельными строками — лучшие варианты с параметрами по каждой бумаге и с "
+         "общими параметрами на 17 бумаг (слова владельца: «общие параметры — отдельной строкой»). Таблицы всех вариантов — в "
+         "приложении, раздел П3.", ""]
+    t += tablica_krugov(ctx, itog)
+    t += [x for x in sverka_m_pary(ctx, itog) if "не совпадает" in x or "ещё не посчитано" in x]  # «совпало» — в приложении
     for r in itog:
         n5, n6, _ = popytok_kruga(ctx, r["krug"])
-        t += [f"### Круг {r['krug']}", "", f"Попыток: {n5 + n6} ({n5} у S5, {n6} у S6). {_fraza_ulucheniya(r)}", ""]
+        t += [f"**Круг {r['krug']}.** Попыток: {n5 + n6} ({n5} у S5, {n6} у S6). {_fraza_ulucheniya(r)}", ""]
         if not est_val:
             t += [f"Проверка на годах до теста (2018–2021): {ESHCHE}.", ""]
+    return t
+
+
+def razdel4_pril(ctx):
+    """Приложение: сверка пар с `m_pary.csv` и таблицы вариантов каждого круга (по стратегиям, затем общие параметры)."""
+    itog = P.itog_krugov(ctx)
+    est_val = any(v["val_sharpe"] is not None for v in C.varianty(ctx))
+    t = sverka_m_pary(ctx, itog)
+    for r in itog:
+        n5, n6, _ = popytok_kruga(ctx, r["krug"])
+        t += [f"### Круг {r['krug']}", "", f"Попыток: {n5 + n6} ({n5} у S5, {n6} у S6).", ""]
         t += tablicy_kruga(ctx, r["krug"], est_val)
     return t
 
@@ -201,10 +217,10 @@ def razdel5(ctx):
             st.append([imya, "; ".join(opis) + (f" (ещё не посчитано: {'; '.join(net)})" if net else ""), r5, u5, r6, u6])
         t += [f"**{nazv}**", ""] + F.tablica(["рычаг", "варианты", "S5: лучшая мера", "S5: улучшил базу", "S6: лучшая мера",
                                               "S6: улучшил базу"], st)
+    p = P.para(vs)
     for imya, spisok in ry:
         if "все" in spisok:
-            t += [f"Рычаг «{imya}»: не опробован — сравнения с весами, обратными волатильности, в кругах нет (все варианты "
-                  "считаются при равных весах по 17 бумагам); другие схемы весов не вводились (раздел 11).", ""]
+            t += [f"Рычаг «{imya}»: " + K.stroka_vesa(ctx, p["S5"] if p else None) + " Другие схемы весов не вводились (раздел 11).", ""]
     ne_otneseny = sorted({(v["krug"], v["nomer"]) for v in vs} - ispolzovany)
     if ne_otneseny:
         t += ["Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`: "

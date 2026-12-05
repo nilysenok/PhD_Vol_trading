@@ -12,7 +12,7 @@ import m_otchet_format as F  # noqa: E402
 import m_otchet_glavnoe as G  # noqa: E402
 import m_otchet_luchshie as L  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
-from l9_format import komissiya  # noqa: E402
+from l9_format import chisl, komissiya  # noqa: E402
 from m_otchet_format import ESHCHE  # noqa: E402
 
 EULER = 0.5772156649015329
@@ -56,16 +56,35 @@ def _sverka_2_1(ctx, r0, r1):
 
 
 def _chestnyj_sejchas_i_baza(ctx, r1):
-    """Почему «честный сейчас» (V1, ступенчатый отбор исходного кода) и база кругов (E1, полная сетка движка) — разные числа."""
+    """Почему «честный сейчас» (ступенчатый отбор исходного кода) и база кругов (полная сетка движка) — разные числа."""
     e1 = {s: _stroka_et(ctx, "E1", s) for s in C.STRATEGII}
     if not all(e1.values()):
         return []
     chasti = [f"{s}: Шарп {F.fmt(e1[s]['sharpe_ew'], 3)} против {F.fmt(r1[s]['sharpe_ew'], 3)}, экспозиция "
               f"{F.fmt(e1[s]['ekspoziciya_pct'], 2)} % против {F.fmt(r1[s]['ekspoziciya_pct'], 2)} %, сделок в год "
               f"{F.fmt(e1[s]['sdelok_vhodov_v_god'], 2)} против {F.fmt(r1[s]['sdelok_vhodov_v_god'], 2)}" for s in C.STRATEGII]
-    return ["База кругов (полная сетка, движок, E1) и «честный сейчас» (ступенчатый отбор исходного кода, V1) — два способа счёта "
+    return ["База кругов (полная сетка, движок) и «честный сейчас» (ступенчатый отбор исходного кода) — два способа счёта "
             "одного правила «окно строго до года»: числа разные, знак Шарпа один (нет выше нуля). Слева — база, справа — «честный "
             "сейчас»: " + "; ".join(chasti) + ".", ""]
+
+
+def _vyvod_2_1(ctx, r0, r1):
+    """Вывод 2.1 строится на числах: окно включает год → Шарп; окно до года → Шарп (и на полной сетке); первая планка в довод не идёт."""
+    znak = all(C.D(r0[s]["sharpe_ew"]) > 0 >= C.D(r1[s]["sharpe_ew"]) for s in C.STRATEGII)
+    e1 = {s: _stroka_et(ctx, "E1", s) for s in C.STRATEGII}
+    po = lambda r, s: F.fmt(r[s]["sharpe_ew"], 3)  # noqa: E731
+    chisla = (f"окно включает год → Шарп {po(r0, 'S5')} и {po(r0, 'S6')}; окно до года → {po(r1, 'S5')} и {po(r1, 'S6')}"
+              + (f" (и {po(e1, 'S5')} / {po(e1, 'S6')} на полной сетке)" if all(e1.values()) else ""))
+    p = P.para(C.varianty(ctx))
+    pl = P.planka_dostignutaya(C.varianty(ctx))
+    t = "**Вывод:** " + (f"довод строится на числах: {chisla}. " if znak else
+                         f"знак Шарпа при смене окна не меняется одинаково у обеих стратегий ({chisla}). ")
+    if p and pl != "нет":
+        t += (f"Первая планка у лучшей пары (S5 — {p['S5']['vhodov']} входов, S6 — {p['S6']['vhodov']} входов) в довод не идёт: "
+              "она взята при отборе по самим годам 2022–2025.")
+    else:
+        t += "Планка П0 ни одной парой честных вариантов не взята."
+    return t
 
 
 def p1_okno(ctx):
@@ -86,14 +105,19 @@ def p1_okno(ctx):
         st.append([s, "окно включает год (как в диссертации)", F.fmt(r0[s]["sharpe_ew"], 3), F.pct(_mera_iz_pokazatelej(ctx, s, r0[s]))])
         st.append([s, "окно строго до года (честный сейчас)", F.fmt(r1[s]["sharpe_ew"], 3), F.pct(_mera_iz_pokazatelej(ctx, s, r1[s]))])
     t += F.tablica(["стратегия", "окно отбора", "Шарп", "мера стратегии"], st)
-    znak = all(C.D(r0[s]["sharpe_ew"]) > 0 >= C.D(r1[s]["sharpe_ew"]) for s in C.STRATEGII)
-    pl = P.planka_dostignutaya(C.varianty(ctx))
-    t.append("**Вывод:** " + ("с окном, включающим год, Шарп обеих стратегий выше нуля, с окном строго до года — не выше нуля. Это два "
-                              "окна одного способа отбора; из них не следует, что цель достигается «только знанием года»: "
-                              if znak else "знак Шарпа при смене окна не меняется одинаково у обеих стратегий (см. таблицу); ")
-             + ("по таблицам кругов планка П0 ни одной парой честных вариантов не взята." if pl == "нет" else
-                f"по таблицам кругов достигнута планка {pl}."))
-    return t + [""] + _sverka_2_1(ctx, r0, r1) + _chestnyj_sejchas_i_baza(ctx, r1)
+    t.append(_vyvod_2_1(ctx, r0, r1))
+    problemy = [x for x in _sverka_2_1(ctx, r0, r1) if "РАСХОЖДЕНИЕ" in x]  # «всё сошлось» — в приложении
+    return t + [""] + problemy
+
+
+def sverka_2_1(ctx):
+    """Приложение: сверка меры стратегии в 2.1 с таблицей 1 и разделом 6; сравнение базы кругов и «честного сейчас» (дано в примечании к
+    таблице 1 в основном отчёте, здесь — по показателям); нет таблиц этапа — явная строка."""
+    r0 = {s: _stroka_et(ctx, "V0", s) for s in C.STRATEGII}
+    r1 = {s: _stroka_et(ctx, "V1", s) for s in C.STRATEGII}
+    if not (all(r0.values()) and all(r1.values())):
+        return [f"Сверка меры в 2.1: {ESHCHE} (нет `tables/m_etalony.csv`).", ""]
+    return _sverka_2_1(ctx, r0, r1) + _chestnyj_sejchas_i_baza(ctx, r1)
 
 
 def p2_nizhnyaya(ctx):
@@ -188,12 +212,19 @@ def p4_ustojchivost(ctx):
              "с лучшей конфигурацией прошлого окна, не сводилось)."), ""]
     if ctx.csv("m_sovpadenie_parametrov.csv") is not None:
         t += L._tablica_fajla(ctx, "m_sovpadenie_parametrov.csv")
+    return t + [f"Таблица по бумагам ({chisl(len(pb[1]), 'строка', 'строки', 'строк')}) — в приложении, раздел П2.", ""]
+
+
+def p4_po_bumagam(ctx):
+    """Приложение: Спирмен, место лучшей года и совпадение десяток по каждой бумаге (исходная комиссия отбора)."""
+    pb = _po_bumagam(ctx)
+    if pb is None:
+        return [_net(ctx, "m_ustojchivost_po_bumagam.csv"), ""]
     razl = len({x[-1] for x in pb[1]}) > 1
-    t += [f"По бумагам (исходная комиссия отбора {F.fmt(pb[0], 4)}; среднее по годам 2022–2025"
-          + ("" if razl else f", по {pb[1][0][-1]} годам у каждой бумаги") + "):", ""]
-    t += F.tablica(["стратегия", "бумага", "Спирмен", "место лучшей года в прошлом ранжировании", "совпадение десяток"]
-                   + (["лет в среднем"] if razl else []), pb[1] if razl else [x[:-1] for x in pb[1]])
-    return t
+    t = [f"По бумагам (исходная комиссия отбора {F.fmt(pb[0], 4)}; среднее по годам 2022–2025"
+         + ("" if razl else f", по {pb[1][0][-1]} годам у каждой бумаги") + "):", ""]
+    return t + F.tablica(["стратегия", "бумага", "Спирмен", "место лучшей года в прошлом ранжировании", "совпадение десяток"]
+                         + (["лет в среднем"] if razl else []), pb[1] if razl else [x[:-1] for x in pb[1]])
 
 
 def _mediana_po_godam(ctx, s, pole):
@@ -204,19 +235,28 @@ def _mediana_po_godam(ctx, s, pole):
     return res
 
 
-def p5_sdelki(ctx):
-    t = ["### 2.5. Число сделок и хватает ли их для отбора", ""]
-    vyv, kon, gran = ctx.csv("m_sdelki_vyvod.csv"), ctx.csv("m_sdelki_konfiguracij.csv"), ctx.csv("m_nizhnyaya_granica.csv")
-    if not (vyv and kon and gran):
-        return t + [_net(ctx, "m_sdelki_vyvod.csv, m_sdelki_konfiguracij.csv и m_nizhnyaya_granica.csv"), ""]
-    t.append("Вход — открытие позиции из нуля; числа — медианы по 17 бумагам; окно отбора — все данные до 1 января года.")
-    t.append("")
+def p5_po_godam(ctx):
+    """Приложение: по годам — дней окна, входов на окне и в самом году (медианы по 17 бумагам) для каждой стратегии."""
+    if not ctx.csv("m_sdelki_konfiguracij.csv"):
+        return [_net(ctx, "m_sdelki_konfiguracij.csv"), ""]
+    t = []
     for s in C.STRATEGII:
         dn, ok, gd, ds = (_mediana_po_godam(ctx, s, p) for p in
                           ("dnej_okna", "okno_mediana", "god_mediana", "desyatka_proshlogo_vhodov_mediana"))
         t += F.tablica([f"{s}: год", "дней окна", "входов на окне, медиана по конфигурациям", "входов в самом году, медиана",
                         "входов на окне у выбранной десятки, медиана"],
                        [[g, F.fmt(dn[g], 0), F.fmt(ok[g], 1), F.fmt(gd[g], 1), F.fmt(ds[g], 1)] for g in dn])
+    return t
+
+
+def p5_sdelki(ctx):
+    t = ["### 2.5. Число сделок и хватает ли их для отбора", ""]
+    vyv, kon, gran = ctx.csv("m_sdelki_vyvod.csv"), ctx.csv("m_sdelki_konfiguracij.csv"), ctx.csv("m_nizhnyaya_granica.csv")
+    if not (vyv and kon and gran):
+        return t + [_net(ctx, "m_sdelki_vyvod.csv, m_sdelki_konfiguracij.csv и m_nizhnyaya_granica.csv"), ""]
+    t.append("Вход — открытие позиции из нуля; числа — медианы по 17 бумагам; окно отбора — все данные до 1 января года. "
+             "Таблицы по годам — в приложении, раздел П2.")
+    t.append("")
     st, vyvody = [], []
     for s in C.STRATEGII:
         v = next(r for r in vyv if r["strategiya"] == s)

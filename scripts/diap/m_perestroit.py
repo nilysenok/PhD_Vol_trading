@@ -15,6 +15,7 @@ import pandas as pd  # noqa: E402
 
 import m_krug as K  # noqa: E402
 import m_krug_tablicy as T  # noqa: E402
+import m_obratnye_vol as OV  # noqa: E402
 import m_otbor as M  # noqa: E402
 import m_rezhim as R  # noqa: E402
 import m_tablicy2 as T2  # noqa: E402
@@ -40,7 +41,8 @@ def tablica_validacii(papka, rf, kesh_val, stroki_faila, krugi):
         pk = VD.papka_validacii(papka, krug)
         for n, s, v, h in K.spisok_variantov(K.zagruzit_kartochku(f"K{krug}")):
             itog, _ = K.prochitat_chasti(pk, h, kesh_val.tikery)
-            z = R.pokazateli_validacii(M.tablica_pozicij(kesh_val, itog, dict(M.STRAT)[s], "variant"), rf)
+            tabl = M.tablica_pozicij(kesh_val, itog, dict(M.STRAT)[s], "variant")
+            z = {**R.pokazateli_validacii(tabl, rf), "sharpe_obratnye_vol": OV.validaciya(tabl, rf, s)}
             staraya = po_klyuchu.get((str(krug), str(int(n)), s), {})
             w.writerow({**VD.stroka_validacii(krug, n, s, h, z, staraya.get("klyuch_vhodov", "")),
                         "rezhim": staraya.get("rezhim", "validaciya")})
@@ -57,7 +59,7 @@ def sobrat_vse(papka=M.KESH_PO_UMOLCHANIYU, put_reestr=M.F_REESTR, tabl=T.TABL, 
     for krug in krugi:
         kart = K.zagruzit_kartochku(f"K{krug}")
         df = T2.tablica_variantov(kart, krug, K.spisok_variantov(kart), put_reestr, Path(papka) / f"krug{krug}", tabl, kesh=kesh,
-                                  validaciya=val, prezhnie=T2.vse_krugi(tablicy=[k.copy() for k in kuski]))
+                                  validaciya=val, prezhnie=T2.vse_krugi(tablicy=[k.copy() for k in kuski]), rf=rf)
         tekst[f"m_krug{krug}_varianty.csv"] = df.round(6).to_csv(index=False)
         kuski.append(pd.read_csv(io.StringIO(tekst[f"m_krug{krug}_varianty.csv"])))
     vse = T2.vse_krugi(tablicy=[k.copy() for k in kuski])

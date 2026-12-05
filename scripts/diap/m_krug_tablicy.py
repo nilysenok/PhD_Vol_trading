@@ -34,7 +34,21 @@ def planka_pary(mera, sharpe_s5, sharpe_s6):
     return M.planka_po_mere(mera, sharpe_s5 > 0 and sharpe_s6 > 0)
 
 
-def stroka_pary(krug, df):
+def prezhnie_varianty(vse, krug):
+    """Варианты кругов до круга krug из таблицы vse (все круги вместе); нет таблицы или нет прошлых кругов — пустая."""
+    if vse is None or not len(vse):
+        return vse.iloc[0:0] if vse is not None else None
+    return vse[vse["krug"].astype(int) < int(krug)]
+
+
+def stroka_pary(krug, df, vse=None):
+    """Пара круга: лучший непустой S5 × лучший непустой S6 круга. Круг без вариантов одной из стратегий (круг 4 — только S6; Д-013:
+    мера пары — по лучшим за все круги) берёт лучший непустой вариант этой стратегии из прошлых кругов (vse — таблица всех кругов)."""
+    otsutstvuet = [s for s in ("S5", "S6") if not (df["strategiya"] == s).any()]
+    ostalnye = prezhnie_varianty(vse, krug) if otsutstvuet and krug != "все" else None
+    if ostalnye is not None and len(ostalnye):
+        dobavka = ostalnye[ostalnye["strategiya"].isin(otsutstvuet)].dropna(axis=1, how="all")
+        df = pd.concat([df.dropna(axis=1, how="all"), dobavka], ignore_index=True)
     lu = luchshij_po_strategii(df)
     m = max(lu["S5"]["mera_strategii"], lu["S6"]["mera_strategii"])
     return {"krug": krug, "nomer_S5": lu["S5"]["nomer"], "nomer_S6": lu["S6"]["nomer"],
@@ -57,7 +71,7 @@ def tablica_pary(krug, df, put=TABL / "m_pary.csv", vse=None):
         staryj = staryj[(staryj["pravilo"] == PRAVILO_STAROE) | ~staryj["krug"].isin(["все", str(krug)])]
     novoe = staryj[staryj["pravilo"] == PRAVILO_NOVOE] if len(staryj) else staryj
     starye = staryj[staryj["pravilo"] == PRAVILO_STAROE] if len(staryj) else staryj
-    kruglye = pd.concat([novoe, pd.DataFrame([{**stroka_pary(str(krug), df), "pravilo": PRAVILO_NOVOE}])], ignore_index=True)
+    kruglye = pd.concat([novoe, pd.DataFrame([{**stroka_pary(str(krug), df, vse), "pravilo": PRAVILO_NOVOE}])], ignore_index=True)
     kruglye = kruglye.sort_values("krug", key=lambda k: k.astype(int)).reset_index(drop=True)
     if vse is not None:
         luchshaya = {**stroka_pary("все", vse), "pravilo": PRAVILO_NOVOE}
@@ -88,7 +102,7 @@ def pary_iz_tablic(tablicy, vse):
     «все» — тогда существовал один круг), затем строка по Д-010 на каждый круг и строка «все» по Д-010. Тот же порядок и
     округление, что у tablica_pary."""
     starye = [stroka_pary_staraya("1", tablicy[1]), stroka_pary_staraya("все", tablicy[1])]
-    novye = [{**stroka_pary(str(n), tablicy[n]), "pravilo": PRAVILO_NOVOE} for n in sorted(tablicy)]
+    novye = [{**stroka_pary(str(n), tablicy[n], vse), "pravilo": PRAVILO_NOVOE} for n in sorted(tablicy)]
     novye.append({**stroka_pary("все", vse), "pravilo": PRAVILO_NOVOE})
     return pd.DataFrame(starye + novye).round(6)
 

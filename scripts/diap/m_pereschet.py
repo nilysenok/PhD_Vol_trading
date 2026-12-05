@@ -47,15 +47,27 @@ def chasti_sovpali(pk_staryj, pk_novyj, h, tikery):
     return all(a[t][0] == b[t][0] and np.array_equal(a[t][1], b[t][1]) for t in tikery)
 
 
-def stroka_podtverzhdeniya(rezhim, krug, n, s, h, staryj, tekushchij, raznost, sovpali):
+def stroka_podtverzhdeniya(rezhim, krug, n, s, h, staryj, tekushchij, raznost, sovpali, hash_pokaz="", hash_poz=""):
+    """hash_pokaz / hash_poz — хэши показателей строки и позиций частей НА МОМЕНТ пересчёта (M8a, замечание 5)."""
     return {"rezhim": rezhim, "krug": krug, "nomer": n, "strategiya": s, "hash": h, "staryj_klyuch": staryj,
-            "tekushchij_klyuch": tekushchij, "maks_raznost": f"{raznost:.3e}", "pozicii_sovpali": "да" if sovpali else "нет",
-            "data": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+            "tekushchij_klyuch": tekushchij, "maks_raznost": f"{raznost:.3e}",
+            "pozicii_sovpali": sovpali if isinstance(sovpali, str) else ("да" if sovpali else "нет"),
+            "data": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "hash_pokazatelej": hash_pokaz, "hash_pozicij": hash_poz}
 
 
 def sovpalo(stroka):
-    """Строка подтверждения: показатели в допуске и позиции совпали."""
-    return stroka["pozicii_sovpali"] == "да" and float(stroka["maks_raznost"]) <= KL.DOPUSK
+    """Строка подтверждения: показатели в допуске и позиции совпали (у круга 0 позиции не хранятся — только показатели)."""
+    return (stroka["pozicii_sovpali"] == "да" or (str(stroka["krug"]) == "0" and stroka["pozicii_sovpali"] == KL.NE_HRANYATSYA)) \
+        and float(stroka["maks_raznost"]) <= KL.DOPUSK
+
+
+def hashi_stroki(rezhim, r, s, pk, h, tikery):
+    """(хэш показателей строки r, хэш позиций частей варианта в папке pk) — для строки подтверждения; нет части — пустой хэш."""
+    znach = [r[f"{s}_{k}"] for k in M.POKAZ] if rezhim == "test" else [r[k] for k in M.POKAZ] + [r["vhodov_vsego"]]
+    try:
+        return KL.hash_pokazatelej(znach), KL.hash_pozicij(pk, h, tikery)
+    except FileNotFoundError:
+        return KL.hash_pokazatelej(znach), ""
 
 
 def zapolnit_klyuchi(put_reestr, po_hashu):
@@ -105,14 +117,16 @@ def pereschitat_krug(kartochka, krug, rezhim, kesh, papka, tmp, processy, put_re
             z = R.pokazateli_validacii(M.tablica_pozicij(kesh, it, dict(M.STRAT)[s], "variant"), rf)
             raznost = maks_raznost([r[k] for k in M.POKAZ], [z[k] for k in M.POKAZ])
             raznost = float("inf") if int(r["vhodov_vsego"]) != z["vhodov_vsego"] else raznost
+        hp, hz = hashi_stroki(rezhim, r, s, pk_star, h, kesh.tikery)
         itog.append(stroka_podtverzhdeniya(rezhim, krug, n, s, h, r.get("klyuch_vhodov") or "", kl, raznost,
-                                           chasti_sovpali(pk_star, pk, h, kesh.tikery)))
+                                           chasti_sovpali(pk_star, pk, h, kesh.tikery), hp, hz))
     return itog
 
 
-def pereschitat_krug0(kesh, rf, celi, kl, processy, put_reestr=M.F_REESTR):
+def pereschitat_krug0(kesh, rf, celi, kl, processy, put_reestr=M.F_REESTR, sohr=None):
     """Круг 0 (m_diagnostika.py): [(хэш, имя, разность 12 показателей)]. Эталоны E1/E2 — M.schitat по записанному описанию
-    (хэш описания должен совпасть), потолки — позиции по записанным конфигурациям (G.itog_pozicij) и M.pokazateli."""
+    (хэш описания должен совпасть), потолки — позиции по записанным конфигурациям (G.itog_pozicij) и M.pokazateli.
+    sohr (словарь) — сюда кладётся {хэш: {описание, показатели, таблицы позиций}} для сверки таблиц M1 (m_proverka)."""
     itog = []
     for r in (x for x in K.chitat_reestr(put_reestr) if x["krug"] == "0"):
         v = json.loads(r["opisanie"])
@@ -122,8 +136,10 @@ def pereschitat_krug0(kesh, rf, celi, kl, processy, put_reestr=M.F_REESTR):
                                        sn, "потолок") for s, sn in M.STRAT}
             z, imya, hv = M.pokazateli(fr, rf), f"потолок ({v['potolok']})", M.hash_opisaniya(v)
         else:
-            z, imya, hv = M.schitat(kesh, v, rf, celi, None, processy=processy)["pokazateli"], "эталон E1/E2", \
-                M.hash_opisaniya(M.normirovat(v))
+            res = M.schitat(kesh, v, rf, celi, None, processy=processy)
+            z, fr, imya, hv = res["pokazateli"], res["tablicy"], "эталон E1/E2", M.hash_opisaniya(M.normirovat(v))
+        if sohr is not None:
+            sohr[r["hash"]] = {"opisanie": v, "z": z, "tablicy": fr}
         nov = [x for s in ("S5", "S6") for x in z[s]]
         itog.append((r["hash"], imya, maks_raznost(star, nov) if hv == r["hash"] else float("inf")))
     return itog
@@ -145,23 +161,41 @@ def pereschitat_vse(krugi, processy, papka=M.KESH_PO_UMOLCHANIYU, stavka=None):
     return podtv, kruga0, tek
 
 
+def podtverzhdeniya_kruga0(kruga0, tek, put_reestr=M.F_REESTR):
+    """Строки подтверждений круга 0 (по показателям: позиции круга 0 не хранятся) для строк реестра с прежним непустым ключом,
+    отличным от текущего: без них ключ строки круга 0 после смены кода не действовал бы."""
+    po_hashu = {r["hash"]: r for r in K.chitat_reestr(put_reestr) if r["krug"] == "0"}
+    itog = []
+    for h, _, raznost in kruga0:
+        r = po_hashu[h]
+        staryj = r.get("klyuch_vhodov") or ""
+        if staryj and staryj != tek["test"]:
+            hp = KL.hash_pokazatelej([r[f"{s}_{k}"] for s in ("S5", "S6") for k in M.POKAZ])
+            itog.append(stroka_podtverzhdeniya("test", "0", "", "", h, staryj, tek["test"], raznost, KL.NE_HRANYATSYA, hp, ""))
+    return itog
+
+
 def zapisat_rezultat(podtv, kruga0, tek, put_reestr=M.F_REESTR, put_podtv=KL.PUT):
-    """Подтверждения — в файл подтверждений (строки того же варианта, режима и ключей заменяются); ключ входов — в пустые поля
-    реестра только у совпавших (круг 0 — по показателям). Возвращает (число заполненных строк реестра, несовпавшие строки)."""
-    est = [r for r in KL.chitat_podtverzhdeniya(put_podtv) if not any(
+    """Подтверждения — в файл подтверждений (строки того же варианта, режима и ключей заменяются; строки с устаревшим текущим
+    ключом — не действуют ни при каких входах и удаляются; производный файл); ключ входов — в пустые поля реестра только у
+    совпавших (круг 0 — по показателям; у круга 0 с прежним ключом — строка подтверждения). Возвращает (число заполненных
+    строк реестра, несовпавшие строки)."""
+    plohie = [p for p in podtv if not sovpalo(p)] + [x for x in kruga0 if x[2] > KL.DOPUSK]
+    podtv = podtv + [p for p in podtverzhdeniya_kruga0(kruga0, tek, put_reestr) if sovpalo(p)]
+    aktualnye = set(tek.values())
+    est = [r for r in KL.chitat_podtverzhdeniya(put_podtv) if r["tekushchij_klyuch"] in aktualnye and not any(
         (r["rezhim"], r["hash"], r["staryj_klyuch"], r["tekushchij_klyuch"]) == (p["rezhim"], p["hash"], p["staryj_klyuch"],
                                                                               p["tekushchij_klyuch"]) for p in podtv)]
     KL.zapisat_podtverzhdeniya(est + podtv, put_podtv)
     po_hashu = {p["hash"]: p["tekushchij_klyuch"] for p in podtv if p["rezhim"] == "test" and p["staryj_klyuch"] == "" and sovpalo(p)}
     po_hashu.update({h: tek["test"] for h, _, raznost in kruga0 if raznost <= KL.DOPUSK})
-    plohie = [p for p in podtv if not sovpalo(p)] + [x for x in kruga0 if x[2] > KL.DOPUSK]
     return zapolnit_klyuchi(put_reestr, po_hashu), plohie
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--processy", type=int, default=4)
-    ap.add_argument("--krugi", default="0,1,2")
+    ap.add_argument("--krugi", default="0,1,2,3")
     ap.add_argument("--zapisat", action="store_true", help="записать подтверждения и заполнить ключи совпавших строк реестра")
     ap.add_argument("--kesh", default=str(M.KESH_PO_UMOLCHANIYU))
     a = ap.parse_args()

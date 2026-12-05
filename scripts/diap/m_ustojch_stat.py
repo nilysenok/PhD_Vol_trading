@@ -18,6 +18,7 @@ import m_rezhim as R  # noqa: E402
 GODA_PECHAT = list(Y.OOS_YEARS)
 GODA_P2 = GODA_PECHAT + [A.HVOST_GOD]
 ZERNO, POVTOROV, SREDNYAYA_DLINA, KUSOK = 20261205, 10000, 10, 2500
+ZERNA_5 = tuple(ZERNO + i for i in range(5))  # зерно таблицы и четыре следующих: доля выше нуля не зависит от одного зерна
 PRIMETKA_HVOST = "только смотреть; в выборе не участвует"
 SQRT252 = np.sqrt(252.0)
 
@@ -75,15 +76,26 @@ def portfel_bez(d, rf, bumaga, goda):
     return A.portfel_ravnye(d[d["ticker"] != bumaga], rf, goda)
 
 
+def torgovali(d):
+    """{бумага: были ли ненулевые позиции в таблице}: удаление бумаги без позиций лишь меняет делитель портфеля."""
+    return {t: bool((g["position"] != 0).any()) for t, g in d.groupby("ticker")}
+
+
 def stroki_bez_bumagi(d, rf):
-    """Шарп портфеля без каждой бумаги по очереди + строка сводки (минимум, максимум, сколько выше нуля)."""
+    """Шарп портфеля без каждой бумаги по очереди + строка сводки. Прежние столбцы сводки (минимум, максимум, сколько выше нуля,
+    из скольких) — по всем бумагам; справа — `torgovala` (да/нет) у бумаг и в сводке отдельно по торговавшим: минимум, максимум,
+    сколько оставляют Шарп выше нуля, всего бумаг торговало."""
+    torg = torgovali(d)
     rows = []
     for t in sorted(d["ticker"].unique()):
         rows.append({"tip": "bumaga", "bez_bumagi": t, "bumag_v_portfele": d["ticker"].nunique() - 1,
-                     "sharpe_ew": Y.metrics(portfel_bez(d, rf, t, GODA_PECHAT))["sharpe"]})
+                     "sharpe_ew": Y.metrics(portfel_bez(d, rf, t, GODA_PECHAT))["sharpe"], "torgovala": "да" if torg[t] else "нет"})
     sh = np.array([r["sharpe_ew"] for r in rows])
+    st = np.array([r["sharpe_ew"] for r in rows if r["torgovala"] == "да"])
     rows.append({"tip": "svodka", "bez_bumagi": "", "bumag_v_portfele": "", "sharpe_ew": np.nan, "sharpe_min": sh.min(),
-                 "sharpe_max": sh.max(), "vyshe_nulya": int((sh > 0).sum()), "iz": len(sh)})
+                 "sharpe_max": sh.max(), "vyshe_nulya": int((sh > 0).sum()), "iz": len(sh),
+                 "torg_sharpe_min": st.min() if len(st) else np.nan, "torg_sharpe_max": st.max() if len(st) else np.nan,
+                 "torg_vyshe_nulya": int((st > 0).sum()), "bumag_torgovalo": len(st)})
     return rows
 
 
@@ -119,9 +131,15 @@ def butstrap(excess, total, metod, povtorov=POVTOROV, zerno=ZERNO, srednyaya=SRE
     return np.concatenate(sh)
 
 
+def dolya_5_zeren(ex, tot, metod, povtorov, sh0, srednyaya=SREDNYAYA_DLINA):
+    """Доля повторов с Шарпом выше нуля — среднее по пяти зёрнам ZERNA_5 (первое — зерно таблицы, его повторы `sh0` готовы)."""
+    d = [float((sh0 > 0).mean())] + [float((butstrap(ex, tot, metod, povtorov, z, srednyaya) > 0).mean()) for z in ZERNA_5[1:]]
+    return float(np.mean(d))
+
+
 def stroki_butstrap(d, rf, povtorov=POVTOROV):
     """Две строки (стационарный со средней длиной блока 10 и простой по дням): исходный Шарп, медиана, 5-й и 95-й процентили,
-    доля повторов с Шарпом выше нуля; зерно записано."""
+    доля повторов с Шарпом выше нуля; зерно записано; справа — доля выше нуля как среднее по пяти зёрнам (число не зависит от одного)."""
     ew = A.portfel_ravnye(d, rf, GODA_PECHAT)
     ex, tot = ew["excess"].values, ew["portfolio_total"].values
     rows = []
@@ -130,7 +148,8 @@ def stroki_butstrap(d, rf, povtorov=POVTOROV):
         rows.append({"metod": metod, "srednyaya_dlina_bloka": blok, "povtorov": povtorov, "zerno": ZERNO,
                      "dnej": len(tot), "sharpe_ishodnyj": Y.metrics(ew)["sharpe"], "sharpe_mediana": float(np.median(sh)),
                      "sharpe_p05": float(np.percentile(sh, 5)), "sharpe_p95": float(np.percentile(sh, 95)),
-                     "dolya_vyshe_nulya": float((sh > 0).mean())})
+                     "dolya_vyshe_nulya": float((sh > 0).mean()),
+                     "dolya_vyshe_nulya_5_zeren": dolya_5_zeren(ex, tot, metod, povtorov, sh)})
     return rows
 
 
@@ -151,7 +170,13 @@ def tekst_tablicy(df):
 
 CELYE = ("krug", "nomer", "dnej", "sessij", "vhodov_vsego", "vhodov", "vhodov_v_godu", "dnej_v_pozicii", "bumag_torgovalo",
          "bumag_v_portfele", "vyshe_nulya", "iz", "chislo_sdvigov", "chislo_bez_zameny", "povtorov", "zerno",
-         "srednyaya_dlina_bloka")
+         "srednyaya_dlina_bloka", "torg_vyshe_nulya", "chislo_izmenivshih", "chislo_neizmenivshih", "sdelok")
+# прежние столбцы таблиц (порядок до M8c): новые столбцы всегда справа от них, прежние не переименовываются и не двигаются
+STARYE = {"bez_bumagi": ["tip", "bez_bumagi", "bumag_v_portfele", "sharpe_ew", "sharpe_min", "sharpe_max", "vyshe_nulya", "iz"],
+          "sdvig": ["tip", "dolya_zamenennyh", "sharpe_ew", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god",
+                    "prosadka_pct", "dolya_pribylnyh_dnej_pct", "vhodov_vsego", "stupen", "parametr", "napravlenie",
+                    "chislo_sdvigov", "chislo_bez_zameny", "sharpe_mediana", "sharpe_min", "sharpe_max",
+                    "dolya_sharpe_vyshe_nulya"]}
 
 
 def kolonki(rows, pervye):

@@ -1,0 +1,28 @@
+{
+  "kartochka": "K4",
+  "opisanie": "Описания 11 вариантов S6 круга 4 по таблице карточки K4.md (номера 401–411; S6 11 попыток, S5 — нет: у S5 кандидатов с доводом нет). pole — поля, отличающиеся от базы B0 карточки K1 (m_otbor.UMOLCHANIE); «куст» = kriterij dohodnost_k_prosadke + ansambl_po_raznym_ryadam; «№ 307» = куст + okno fiks_do_2021 + sostav po_srednemu_setki_okna; strategii — стратегии, для которых вариант объявлен; gruppa = колонка «Откуда; Шарп / экспозиция / входов на 2018–2021», otlichie = колонка «Вариант» таблицы карточки. Составлено по карточке, закоммиченной до счёта (9b1a22244); поля взяты из krugi/ch3_rychagi.md (таблица способов и предложения для круга 4).",
+  "varianty": {
+    "401": {"gruppa": "B05: 0,525 / 0,37 % / 33", "otlichie": "куст, ансамбль 10, состав «только прибыльные на окне»", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "tolko_pribylnye_na_okne"}},
+    "402": {"gruppa": "сосед 401 (не считалось)", "otlichie": "то же, ансамбль 5", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "tolko_pribylnye_na_okne", "ansambl": 5}},
+    "403": {"gruppa": "сосед 401 (не считалось)", "otlichie": "то же, ансамбль 20", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "tolko_pribylnye_na_okne", "ansambl": 20}},
+    "404": {"gruppa": "сосед 401; рычаг владельца, у S6 с кустом не сочетался", "otlichie": "куст, ансамбль 10, «только прибыльные на окне», переотбор раз в полгода", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "tolko_pribylnye_na_okne", "pereotbor": "polgoda"}},
+    "405": {"gruppa": "A19: 0,190 / 0,27 % / 27", "otlichie": "куст, ансамбль 10, одни параметры на весь период, «только прибыльные на окне»", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "sostav": "tolko_pribylnye_na_okne"}},
+    "406": {"gruppa": "A02: 0,173 / 0,12 % / 14", "otlichie": "№ 307 с ансамблем 20", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "sostav": "po_srednemu_setki_okna", "ansambl": 20}},
+    "407": {"gruppa": "A22: 0,245 / 0,05 % / 8", "otlichie": "№ 307 с ансамблем 20 и комиссией отбора 0,10 %", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "sostav": "po_srednemu_setki_okna", "ansambl": 20, "komissiya_otbora": 0.001}},
+    "408": {"gruppa": "A20: 0,161 / 0,06 % / 6", "otlichie": "№ 307 с ансамблем 20 и комиссией отбора 0,05 %", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "sostav": "po_srednemu_setki_okna", "ansambl": 20, "komissiya_otbora": 0.0005}},
+    "409": {"gruppa": "сосед № 307 (считалось: ниже № 307)", "otlichie": "№ 307 с ансамблем 5", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "sostav": "po_srednemu_setki_okna", "ansambl": 5}},
+    "410": {"gruppa": "B11: 0,237 / 0,12 % / 13", "otlichie": "куст, ансамбль 20, одни параметры на весь период, комиссия отбора 0,05 %", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "fiks_do_2021", "ansambl": 20, "komissiya_otbora": 0.0005}},
+    "411": {"gruppa": "A15: 0,115 / 0,19 % / 20", "otlichie": "куст, ансамбль 10, состав по среднему сетки на окне, окно последние 5 лет", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "sostav": "po_srednemu_setki_okna", "okno": "poslednie_5_let"}}
+  }
+}

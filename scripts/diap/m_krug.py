@@ -188,9 +188,9 @@ def chitat_dop(pk, h, krug_zapisi=None):
     return None
 
 
-def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhody=None):
+def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhody=None, nomer=""):
     """Позиции частей → показатели периода печати → мера стратегии → строка реестра и малый файл итогов варианта (с ключом
-    и входами, при которых он посчитан)."""
+    и входами, при которых он посчитан); nomer — номер варианта в карточке (в печать реестра)."""
     s = v["strategiya"]
     RE.razreshit_zapis(RE.rezhim_kesha(kesh), put_reestr)  # режим выводится из кэша; отказ до расчёта, а не после него
     itog, _ = prochitat_chasti(pk, h, kesh.tikery)
@@ -198,7 +198,7 @@ def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhod
     z = [float(row[k]) for k in M.POKAZ]
     otkl, m, planka = M.mera_strategii(z, celi[s])
     # режим выводится из кэша (обрезан по 31.12.2021 — validaciya): запись в реестр отказывается и на уровне функции записи
-    RE.zapisat_reestr(v, {s: z}, otkl, m, planka, krug, put_reestr, klyuch, rezhim=RE.rezhim_kesha(kesh))
+    RE.zapisat_reestr(v, {s: z}, otkl, m, planka, krug, put_reestr, klyuch, rezhim=RE.rezhim_kesha(kesh), nomer=nomer)
     _put_dop(pk, h).write_text(json.dumps({"bumag_bez_pozicij": int(row["bumag_bez_pozicij"]),
                                            "vhodov_vsego": int(row["sdelok_vhodov"]), "klyuch_vhodov": klyuch,
                                            "vhody": vhody or {}}), encoding="utf-8")
@@ -206,9 +206,12 @@ def ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, klyuch="", vhod
 
 
 def vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat=False):
-    """Варианты к счёту: нет строки реестра ни в одном круге (или явный --pereschitat при другом ключе). Строка с тем же ключом
-    входов (или без ключа — до Д5) — вариант готов; строка с другим ключом — отказ OtkazVhodov с именами изменившихся входов."""
+    """Варианты к счёту: нет строки реестра ни в одном круге (или явный --pereschitat, когда ни один ключ строк не действует).
+    Вариант готов, если ключ одной из его строк действует: равен текущему или подтверждён пересчётом (m_klyuchi — то же
+    определение, что у m_proverka.py и режима валидации). Нет действующего ключа (в том числе пустой) — отказ OtkazVhodov с
+    именами изменившихся входов. Недостающие файлы готового варианта восстанавливает m_vosstanov.py, строку не добавляя."""
     kl, po_hashu = V.klyuch(vh), {}  # vh — входы режима test (m_vhody.vhody(..., rezhim="test"))
+    tek, podtv = {"test": kl}, KL.chitat_podtverzhdeniya(KL.put_podtverzhdenij(pk))
     for r in reestr:
         if r.get("strategiya"):
             po_hashu.setdefault(r["hash"], []).append(r)
@@ -216,16 +219,35 @@ def vybrat_k_schetu(spisok, reestr, pk, vh, pereschitat=False):
     for x in spisok:
         n, s, _, h = x
         rows = po_hashu.get(h, [])
-        kluchi = {r.get("klyuch_vhodov") or "" for r in rows}
-        if not rows or (kl not in kluchi and "" not in kluchi and pereschitat):
+        if not rows:
             k_schetu.append(x)
-        elif kl not in kluchi and "" not in kluchi:
-            r = [r for r in rows if r.get("klyuch_vhodov")][-1]
+        elif KL.gotov_po_klyuchu("test", h, [r.get("klyuch_vhodov") or "" for r in rows], tek, podtv):
+            continue
+        elif pereschitat:
+            k_schetu.append(x)
+        else:
+            r = ([r for r in rows if r.get("klyuch_vhodov")] or rows)[-1]
             dop = chitat_dop(pk, h, r["krug"]) or {}
             V.proverit(dop.get("vhody") or {"(входы прежнего расчёта не записаны)": ""}, vh, f"вариант {n} {s} ({h}, круг {r['krug']})")
-        elif chitat_dop(pk, h, rows[-1]["krug"]) is None:
-            k_schetu.append(x)
+            raise V.OtkazVhodov(f"вариант {n} {s} ({h}, круг {r['krug']}): ключ входов строки не действует (нет совпадения с "
+                                f"текущим {kl} и нет подтверждения пересчётом)")
     return k_schetu
+
+
+def vosstanovit_chasti(spisok, k_schetu, reestr, kesh, papka, rf, kl, vh, processy):
+    """Готовые варианты (не к счёту), у которых недостаёт частей или файла итогов, — пересчёт во временный каталог, сверка со
+    строкой реестра и копирование недостающего; строки реестра не добавляются (m_vosstanov.py). Возвращает число вариантов."""
+    import m_vosstanov as VO
+    k_schetu_h, po_hashu = {x[3] for x in k_schetu}, {}
+    for r in reestr:
+        if r.get("strategiya"):
+            po_hashu.setdefault(r["hash"], []).append(r)
+    spisok_gotovyh = [x for x in spisok if x[3] not in k_schetu_h]
+    nuzhny = VO.k_vosstanovleniyu(spisok_gotovyh, po_hashu, "test", papka, kesh.tikery)
+    for x, row, pk_v in nuzhny:
+        chastej = VO.vosstanovit(kesh, papka, rf, x, row, pk_v, "test", kl, vh, processy)
+        print(f"  {x[0]} {x[1]}: восстановлено частей {chastej}, строка реестра та же", flush=True)
+    return len(nuzhny)
 
 
 def tablica_variantov(*a, **k):
@@ -251,11 +273,12 @@ def zapustit_krug(kartochka, krug, processy, papka=M.KESH_PO_UMOLCHANIYU, nomera
     print(f"вариантов {len(spisok)}, к счёту {len(k_schetu)}", flush=True)
     t0, kl = time.time(), V.klyuch(vh)
     kesh = kesh or Kesh(papka)
+    rf, celi = M.stavka_klyuchevaya(stavka), M.prochitat_celi()
+    vosstanovit_chasti(spisok, k_schetu, reestr, kesh, papka, rf, kl, vh, processy)
     zad = sostavit_zadachi(papka, pk, k_schetu, kesh.tikery, kl, "test", pereschitat)
     vypolnit_zadachi(zad, kesh, processy, kl, pereschitat, t0)
-    rf, celi = M.stavka_klyuchevaya(stavka), M.prochitat_celi()
     for n, s, v, h in k_schetu:
-        m, pl = ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, kl, vh)
+        m, pl = ocenit_i_zapisat(kesh, rf, celi, krug, pk, v, h, put_reestr, kl, vh, nomer=n)
         print(f"  {n} {s}: мера {m:.4f} {pl}", flush=True)
     if not nomera and tuple(strategii) == ("S5", "S6"):
         tek = {"test": kl, "validaciya": V.klyuch(V.vhody(papka_vh, stavka, rezhim="validaciya"))}

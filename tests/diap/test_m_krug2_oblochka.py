@@ -123,13 +123,16 @@ def test_m_krug2_pereschet_yavnym_klyuchom_dobavlyaet_stroki_staraya_ostayotsya(
     assert len(set(kl)) == 2 and kl[:n] == [kl[0]] * n and kl[n:] == [kl[n]] * n
 
 
-def test_m_krug2_staraya_stroka_bez_klyucha_schitaetsya_gotovoj(tmp_path):
+def test_m_krug2_stroka_bez_klyucha_ne_gotova_otkaz_bez_podtverzhdeniya(tmp_path):
+    """M8a: одно определение «ключ действует» (m_klyuchi) — строка без ключа не готова и не молчит; повтор отказывает, реестр цел."""
     progon(tmp_path)
     r0 = (tmp_path / "reestr.csv").read_bytes().split(b"\r\n")
     r0 = [r if i == 0 else r.rsplit(b",", 1)[0] + b"," for i, r in enumerate(r0) if r or i == 0]  # ключ стёрт: строки до правила Д5
     (tmp_path / "reestr.csv").write_bytes(b"\r\n".join(r0) + b"\r\n")
-    progon(tmp_path)  # без отказа и без пересчёта
-    assert all(r["klyuch_vhodov"] == "" for r in stroki_reestra(tmp_path)) and len(stroki_reestra(tmp_path)) == 8
+    do = (tmp_path / "reestr.csv").read_bytes()
+    with pytest.raises(V.OtkazVhodov, match="не действует"):
+        progon(tmp_path)
+    assert (tmp_path / "reestr.csv").read_bytes() == do and len(stroki_reestra(tmp_path)) == 8
 
 
 # --- оболочка круга -----------------------------------------------------------------------------------------------------------

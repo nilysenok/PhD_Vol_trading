@@ -4,19 +4,24 @@ python3 scripts/diap/m_proverka.py [--limit 900] [--tabl каталог табл
 
 Шаги (строка на шаг: «OK» / «НЕ OK», причина, секунды; код возврата 1 при любом «НЕ OK»; шаги идут все; у каждого лимит времени):
   1. сверка E1               вариант 01 круга 1 = эталон E1 (12 показателей, 1e-9)
-  2. реестр                  только дополнение: хэши уникальны; строки HEAD побайтно прежние (кроме заполненного ключа входов)
+  2. реестр                  только дополнение: хэши уникальны; реестр = печать `reestr_pechat.csv` (изменённая, удалённая,
+                             переставленная, дописанная мимо записи строка — «НЕ OK»; без опоры на коммит, m_pechat.py)
      таблицы кругов          m_krug<N>_varianty.csv: прежние байты строк из HEAD — начало строк новой таблицы (новые столбцы справа)
+     карточки                карточки K<N>_varianty.json = реестр = печать = таблицы: круги, описания (хэши), номера (m_proverka_dop)
   3. реестр из частей        каждая строка кругов ≥ 1 воспроизводится из частей позиций (после округления до 6 знаков: разность 0)
   4. таблицы пересобираются  круги, пары, валидация, выбор по валидации, лучшая пара — с нуля в памяти, побайтно (m_perestroit)
   5. мера и планка           отклонения, мера, планка строк таблиц и реестра — независимой функцией из показателей и целей
   6. ключи входов            ключ каждой строки реестра и валидации = текущему или подтверждён пересчётом (m_pereschet)
+     подтверждения           строки файла подтверждений ссылаются на строки реестра и частей (хэши показателей и позиций)
   7. даты                    в таблицах кругов нет дат после 30.12.2025
-  8. отчёт                   m_otchet.py --check (если сборщик есть)
-  9. pytest                  tests/diap -k test_m_
-Шаг не уложился в лимит, нет файла шага или падает с исключением — «НЕ OK» с названной причиной, не пропуск."""
+  8. круг 0, M1 (долгие)     пять строк круга 0 и таблицы M1 пересчитаны (m_proverka_dop, m_proverka_m1)
+  9. устойчивость M7         m_ustojch.py --check; варианты таблиц устойчивости — лучшая пара и пара по 2018–2021
+ 10. отчёт                   m_otchet.py --check (если сборщик есть)
+ 11. pytest                  tests/diap -k "test_m_ and not integr" (быстрые) и -m integr (мутации в копии кода, отдельным шагом)
+Шаг не уложился в лимит, нет файла шага или падает с исключением — «НЕ OK» с названной причиной, не пропуск.
+Ключи: --bez-pytest, --bez-otcheta, --bez-dolgih (без шагов «долгий» и «устойчивость»: их гонит полная проверка)."""
 import argparse
 import csv
-import io
 import os
 import re
 import signal
@@ -32,18 +37,17 @@ import m_klyuchi as KL  # noqa: E402
 import m_krug as K  # noqa: E402
 import m_krug_tablicy as T  # noqa: E402
 import m_otbor as M  # noqa: E402
+import m_pechat as PE  # noqa: E402
 import m_perestroit as PS  # noqa: E402
+import m_proverka_dop as D2  # noqa: E402
+import m_proverka_m1 as M1  # noqa: E402
 import m_validaciya as VD  # noqa: E402
 
 ROOT = M.ROOT
 KONEC_PECHATI = "2025-12-30"
 LIMIT_S = 900
 POKAZ = M.POKAZ
-HEAD_REESTR = "docs/plany/diap/reestr_popytok.csv"
-
-
-class Net(Exception):
-    """Шаг не прошёл; текст — причина."""
+Net = D2.Net  # один класс «шаг не прошёл» на все модули шагов
 
 
 def celi_nezavisimo():
@@ -70,28 +74,20 @@ def sh_e1(k):
     return "12 показателей E1 совпали"
 
 
-def head_reestra():
-    r = subprocess.run(["git", "show", f"HEAD:{HEAD_REESTR}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-    if r.returncode:
-        raise Net(f"git show HEAD:{HEAD_REESTR} → код {r.returncode}: {r.stderr.strip()[:200]}")
-    return list(csv.DictReader(io.StringIO(r.stdout, newline="")))
-
-
 def sh_reestr(k):
+    """Реестр только дополняется — по печати реестра (m_pechat.py), а не по последнему коммиту: изменённая, удалённая,
+    переставленная строка и строка, дописанная мимо записи, расходятся с печатью. Ключ входов в печать не входит (m_pechat.py)."""
     tek = K.chitat_reestr(k.reestr)
     hashi = [r["hash"] for r in tek]
     if len(set(hashi)) != len(hashi):
         raise Net(f"повтор хэша описания: {sorted({h for h in hashi if hashi.count(h) > 1})[:3]}")
-    head = head_reestra()
-    if len(tek) < len(head):
-        raise Net(f"строк {len(tek)} меньше, чем в HEAD ({len(head)}): реестр только дополняется")
-    for i, h in enumerate(head):
-        for kol, znach in h.items():
-            if kol == "klyuch_vhodov" and znach == "":
-                continue  # единственная разрешённая правка прежней строки: заполнение пустого ключа входов
-            if tek[i].get(kol) != znach:
-                raise Net(f"строка {i + 2} (хэш {h['hash']}), столбец {kol}: было {znach!r}, стало {tek[i].get(kol)!r}")
-    return f"строк {len(tek)} (в HEAD {len(head)}), хэши уникальны, прежние столбцы побайтно те же"
+    pechat = PE.chitat(PE.put_pechati(k.reestr))
+    if not pechat:
+        raise Net(f"нет печати реестра {PE.put_pechati(k.reestr).name}: m_pechat.py --postroit")
+    plohie = PE.nesovpadeniya(tek, pechat)
+    if plohie:
+        raise Net(f"реестр расходится с печатью: {'; '.join(plohie[:3])}")
+    return f"строк {len(tek)}, хэши уникальны, реестр = печать (цепочка {pechat[-1]['cepochka'][:12]})"
 
 
 def sh_prezhnie_tablicy(k):
@@ -200,18 +196,31 @@ def sh_otchet(k):
     return "отчёт = пересборка"
 
 
-def sh_pytest(k):
-    r = subprocess.run([sys.executable, "-m", "pytest", "tests/diap", "-q", "-k", "test_m_", "-p", "no:cacheprovider"], cwd=ROOT,
+def _pytest(*argumenty):
+    r = subprocess.run([sys.executable, "-m", "pytest", "tests/diap", "-q", *argumenty, "-p", "no:cacheprovider"], cwd=ROOT,
                        capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     if r.returncode:
         raise Net(f"pytest → код {r.returncode}: {(r.stdout + r.stderr).strip()[-400:]}")
     return r.stdout.strip().splitlines()[-1]
 
 
+def sh_pytest(k):
+    """Быстрый прогон: тесты test_m_ без интеграционных (мутации в копии кода идут отдельным шагом)."""
+    return _pytest("-k", "test_m_ and not integr")
+
+
+def sh_pytest_integr(k):
+    """Интеграционные тесты (маркер integr): мутации в копии кода, 25 запусков pytest, около двух минут."""
+    return _pytest("-m", "integr")
+
+
 SHAGI = [("сверка E1", sh_e1), ("реестр: только дополнение", sh_reestr), ("таблицы кругов: прежние байты", sh_prezhnie_tablicy),
-         ("реестр из частей", sh_iz_chastej),
+         ("карточки против реестра", D2.sh_kartochki), ("реестр из частей", sh_iz_chastej),
          ("таблицы пересобираются побайтно", sh_tablicy), ("мера и планка", sh_mera), ("ключи входов", sh_klyuchi),
-         ("даты после 30.12.2025", sh_daty), ("отчёт --check", sh_otchet), ("pytest -k test_m_", sh_pytest)]
+         ("подтверждения ключей", D2.sh_podtverzhdeniya), ("даты после 30.12.2025", sh_daty),
+         ("круг 0: пять строк (долгий)", D2.sh_krug0), ("M1: таблицы (долгий)", M1.sh_m1_bystrye), ("M1: пересчёт (долгий)", M1.sh_m1_dolgie),
+         ("устойчивость M7", D2.sh_ustojchivost), ("отчёт --check", sh_otchet), ("pytest -k test_m_ (быстрые)", sh_pytest),
+         ("pytest integr (мутации)", sh_pytest_integr)]
 
 
 def _alarm(signum, frame):
@@ -253,11 +262,13 @@ def main():
     ap.add_argument("--shagi", default=None, help="только шаги, в названии которых есть одна из подстрок (через запятую)")
     ap.add_argument("--bez-pytest", action="store_true", help="без шага pytest (его гонит a_proverka.py отдельным шагом)")
     ap.add_argument("--bez-otcheta", action="store_true", help="без шага «отчёт --check» (отчёт собирает и сверяет свой лист)")
+    ap.add_argument("--bez-dolgih", action="store_true", help="без шагов «долгий» (круг 0, M1) и «устойчивость» (быстрая цепочка a_proverka.py)")
+    ap.add_argument("--processy", type=int, default=D2.PROCESSY, help="процессов пересчёта круга 0 и M1")
     a = ap.parse_args()
     sys.dont_write_bytecode = True
-    ubrat = ("pytest",) * a.bez_pytest + ("отчёт",) * a.bez_otcheta
+    ubrat = ("pytest",) * a.bez_pytest + ("отчёт",) * a.bez_otcheta + ("долгий", "устойчивость") * a.bez_dolgih
     shagi = [x for x in SHAGI if (not a.shagi or any(p in x[0] for p in a.shagi.split(","))) and not any(u in x[0] for u in ubrat)]
-    raise SystemExit(zapustit(shagi, SimpleNamespace(tabl=a.tabl, reestr=a.reestr, kesh=a.kesh), a.limit))
+    raise SystemExit(zapustit(shagi, SimpleNamespace(tabl=a.tabl, reestr=a.reestr, kesh=a.kesh, processy=a.processy), a.limit))
 
 
 if __name__ == "__main__":

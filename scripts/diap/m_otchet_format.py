@@ -1,4 +1,5 @@
 """M5: форматирование отчёта по честному варианту: числа (через l9_format.fmt, запятая и «−»), проценты, таблицы Markdown."""
+import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -16,6 +17,11 @@ def pct(frac, nd=1):
     затем до nd знаков процента (1,072500 → 107,3 %; 1,0724996 → тоже 107,3 %)."""
     d = Decimal(str(frac)).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
     return fmt(d * 100, nd, pct=True)
+
+
+def daty(tekst):
+    """Даты ГГГГ-ММ-ДД внутри текста таблицы → ДД.ММ.ГГГГ (одна запись дат на весь отчёт)."""
+    return re.sub(r"\b(\d{4})-(\d\d)-(\d\d)\b", r"\3.\2.\1", str(tekst))
 
 
 def pct0(frac):
@@ -59,7 +65,7 @@ def stroki_otklonenij(v):
 def opisanie(v):
     """Чем отличается вариант: «группа рычагов: отличие» (у базы — только группа)."""
     if v["otlichie"] in ("", "—"):
-        return v["gruppa"] or "—"
+        return perevod(v["gruppa"]) if v["gruppa"] else "—"
     return perevod(f"{v['gruppa']}: {v['otlichie']}" if v["gruppa"] else v["otlichie"])
 
 

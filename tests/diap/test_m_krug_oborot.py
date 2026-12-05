@@ -129,6 +129,11 @@ def _staryj_reestr(put):
 def test_m_krug_reestr_migraciya_ne_menyaet_stroki_kruga_0_i_ne_dubliruet(tmp_path):
     put = tmp_path / "reestr.csv"
     staroe = _staryj_reestr(put)
+    import m_pechat as PE  # M8a: у реестра с прежними строками есть печать (строится один раз); без неё запись отказана
+    with pytest.raises(PE.PechatNeSoshlas):
+        M.zapisat_reestr(M.normirovat({"strategiya": "S5", "ansambl": 5}), {"S5": [0.5] * 6}, [0.1] * 6, 0.1, "П10", 1, put)
+    assert put.read_bytes() == staroe  # отказ до записи: реестр без печати не дополняется
+    PE.postroit(put, sverka_head=False)
     v = M.normirovat({"strategiya": "S5", "ansambl": 5})
     z = list(CELI["S5"])
     otkl, m, pl = M.mera_strategii(z, CELI["S5"])

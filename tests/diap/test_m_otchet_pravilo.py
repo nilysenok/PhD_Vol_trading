@@ -89,7 +89,10 @@ def test_sverka_fajla_vybora(tmp_path, soderzhimoe, fragment):
     diap = postroit(tmp_path)
     _validaciya(diap, [_val(n, s, sh, v) for s in ("S5", "S6") for n, sh, v in ((1, "0.5", 16), (2, "0.3", 17))])
     (diap / "tables" / "m_vybor_po_validacii.csv").write_text(soderzhimoe, encoding="utf-8")
-    assert fragment in razdel(sobrat(diap), 8)
+    if fragment == "совпал с пересчётом":  # «всё сошлось» — служебная строка приложения; в основном отчёте её нет
+        assert fragment in M.sobrat_prilozhenie(diap) and fragment not in razdel(sobrat(diap), 8)
+    else:
+        assert fragment in razdel(sobrat(diap), 8)
 
 
 @pytest.mark.parametrize("nomer6,fragment", [(2, "совпадает с пересчётом"), (3, "не совпадает с пересчётом")])
@@ -99,7 +102,11 @@ def test_m_pary_sverka(tmp_path, nomer6, fragment):
     zapisat(diap / "tables" / "m_pary.csv", ["krug", "nomer_S5", "nomer_S6", "mera", "pravilo"],
             [{"krug": "1", "nomer_S5": "2", "nomer_S6": str(nomer6), "mera": "1.0", "pravilo": "Д-010"}])
     t4 = razdel(sobrat(diap), 4)
-    assert f"S5 № 02 × S6 № {nomer6:02d} — {fragment}" in t4 and "(правило «Д-010»)" in t4
+    if nomer6 == 3:  # расхождение — в основном отчёте (и код 1); «совпадает» — только в приложении
+        assert f"S5 № 02 × S6 № {nomer6:02d} — {fragment}" in t4
+    else:
+        assert fragment not in t4
+    assert f"S5 № 02 × S6 № {nomer6:02d} — {fragment}" in M.sobrat_prilozhenie(diap) and "(правило «Д-010»)" in M.sobrat_prilozhenie(diap)
 
 
 def test_m_pary_istoricheskaya_stroka_do_d010_ne_schitaetsya_rashozhdeniem(tmp_path):
@@ -109,7 +116,7 @@ def test_m_pary_istoricheskaya_stroka_do_d010_ne_schitaetsya_rashozhdeniem(tmp_p
             [{"krug": "1", "nomer_S5": "2", "nomer_S6": "3", "mera": "1.0", "pravilo": "до Д-010"},
              {"krug": "1", "nomer_S5": "2", "nomer_S6": "2", "mera": "1.05", "pravilo": "Д-010"},
              {"krug": "все", "nomer_S5": "2", "nomer_S6": "2", "mera": "1.05", "pravilo": "Д-010"}])
-    t4 = razdel(sobrat(diap), 4)
+    t4 = razdel(sobrat(diap), 4) + M.sobrat_prilozhenie(diap)
     assert "историческая строка" in t4 and "не совпадает" not in t4
     assert "Круг все, `m_pary.csv` (правило «Д-010»): S5 № 02 × S6 № 02 — совпадает с пересчётом" in t4
     assert M.main(["--diap", str(diap)]) == 0
@@ -130,7 +137,8 @@ def test_rychagi_i_uluchshenie_bazy(tmp_path):
     rows[i] = stroka(1, 2, "S5", [-0.9, -0.2, 0.5, 0.5, -3.0, 36.0], vhodov=41)  # хуже базы: мера 190,0 % > 130,0 %
     zapisat_krug(diap, 1, rows, SHAPKA)
     assert "| рычаг А | круг 1: 02 03 | 190,0 % (круг 1, № 02) | нет (0 из 2) |" in razdel(sobrat(diap), 5)
-    assert "Рычаг «все веса»: не опробован" in t5  # рычаг «веса» назван несделанным, а не пропущен
+    # рычаг «веса» — не «не опробован», а факт: мера при равных весах, Шарп S5 при весах, обратных волатильности (M8b)
+    assert "Рычаг «все веса»: мера считается при равных весах по 17 бумагам" in t5 and "не опробован" not in t5
 
 
 def test_net_fajla_rychagov(tmp_path):
@@ -140,27 +148,27 @@ def test_net_fajla_rychagov(tmp_path):
 
 def test_obshchie_parametry_otdelnoj_podtablicej(tmp_path):
     diap = postroit(tmp_path)
-    t4 = razdel(sobrat(diap), 4).split("### Круг 1")[1]
+    t4 = M.sobrat_prilozhenie(diap).split("### Круг 1")[1]  # таблицы вариантов кругов — в приложении
     assert "общие параметры" not in t4
     (diap / "kartochki").mkdir()
     (diap / "kartochki" / "K1_varianty.json").write_text(
         json.dumps({"varianty": {"02": {"pole": {"ob_ekt": "obshchie"}}, "01": {"pole": {}}}}), encoding="utf-8")
-    t4 = razdel(sobrat(diap), 4).split("### Круг 1")[1]
+    t4 = M.sobrat_prilozhenie(diap).split("### Круг 1")[1]
     chasti = re.split(r"\*\*S5: общие параметры", t4)
     assert len(chasti) == 2 and "| 02 |" in chasti[1].split("**S6")[0] and "| 02 |" not in chasti[0].split("**S5: свои")[-1]
 
 
 def test_tsitata_pravila_iz_zhurnala(tmp_path):
     diap = postroit(tmp_path)
-    t3 = razdel(sobrat(diap), 3)
+    t3 = M.sobrat_prilozhenie(diap).split("## П2.")[0]  # дословные цитаты — приложение, раздел П1
     assert "> 8. Лучший вариант круга — с наименьшей мерой среди честных." in t3
     assert "> 2. Улучшение — снижение не меньше чем на 0,01." in t3
     assert "не входит в цитату" not in t3 and "следующая строка не цитируется" not in t3
     z = diap / "ZHURNAL.md"
     z.write_text(z.read_text(encoding="utf-8").replace("с наименьшей мерой", "с НАИБОЛЬШЕЙ мерой"), encoding="utf-8")
-    assert "с НАИБОЛЬШЕЙ мерой" in razdel(sobrat(diap), 3)
+    assert "с НАИБОЛЬШЕЙ мерой" in M.sobrat_prilozhenie(diap)
     z.unlink()
-    assert "Журнала `docs/plany/diap/ZHURNAL.md` нет: ещё не посчитано" in razdel(sobrat(diap), 3)
+    assert "Журнала `docs/plany/diap/ZHURNAL.md` нет: ещё не посчитано" in M.sobrat_prilozhenie(diap)
 
 
 def test_popytki_po_reestru(tmp_path):
@@ -301,14 +309,19 @@ def test_luchshij_po_tikeram_chetyre_tablicy_i_yacheyka_parametrov_iz_fajla(tmp_
     zapisat(diap / "tables" / "m_luchshij_po_tikeram.csv", _TIK_ZAG, [_tik("1", "S5", "2")])
     zapisat(diap / "tables" / "m_luchshij_parametry.csv", _PAR_ZAG,
             [_par("2022-01-01", 1, krug="1", nomer="2"), _par("2022-01-01", 2, krug="1", nomer="2", min_hold="0")])
+    # основной отчёт: только лучшие по мере, без столбца параметров; выбранные по 2018–2021 и параметры — приложение, раздел П4
     t7 = razdel(sobrat(diap), 7)
+    assert "**S5, лучший по мере (круг 1, № 02)**" in t7 and "**S6, лучший по мере (круг 2, № 201)**" in t7 and "выбран по 2018–2021 (" not in t7
+    assert "| AFLT | 0,432 | 1,50 | 0,20 | 3 | 7 |\n" in t7 and "параметры первой" not in t7
+    p4 = M.sobrat_prilozhenie(diap).split("## П4.")[1].split("## П5.")[0]
     for zagolovok in ("S5, лучший по мере (круг 1, № 02)", "S6, лучший по мере (круг 2, № 201)",
                       "S5, выбран по 2018–2021 (круг 2, № 201)", "S6, выбран по 2018–2021 (круг 2, № 201)"):
-        assert f"**{zagolovok}**" in t7
-    s5 = t7.split("**S5, лучший по мере (круг 1, № 02)**")[1].split("**S6, лучший")[0]
+        assert f"**{zagolovok}**" in p4
+    s5 = p4.split("**S5, лучший по мере (круг 1, № 02)**")[1].split("**S6, лучший")[0]
     assert "| AFLT | 0,432 | 1,50 | 0,20 | 3 | 7 | С 1 января 2022:" in s5 and "минимальное удержание 5 дн." in s5
     assert "минимальное удержание 0 дн." not in s5 and "В ансамбле ещё конфигураций: 1" in s5
-    assert "нет строк варианта (круг 2, № 201)" in t7  # таблица по тикерам для выбранного по 2018–2021 ещё не посчитана
+    assert "нет строк варианта (круг 2, № 201)" in p4  # таблица по тикерам для выбранного по 2018–2021 ещё не посчитана
+    assert "для выбранных по 2018–2021 (круг 2, № 201, S5; круг 2, № 201, S6: нет строк" in razdel(sobrat(diap), 11)  # и в «не сделано»
 
 
 def test_pustoj_variant_ne_pokazyvaetsya_kak_luchshij_v_razdele_7(tmp_path):
@@ -331,13 +344,16 @@ def test_neizvestnye_tablicy_kruga9_vyvodyatsya_kak_est(tmp_path):
     zapisat(diap / "tables" / "m_hvost.csv", ["pokazatel", "znachenie"], [{"pokazatel": "x", "znachenie": "0.123456"}])
     zapisat(diap / "tables" / "m_ustojch_novaya.csv", ["a"], [{"a": "7.5"}])
     t9 = razdel(sobrat(diap), 9)
+    pril = M.sobrat_prilozhenie(diap)
     assert "0,123" in t9 and "### Хвост: 05.01–03.02.2026 (27 сессий): только смотреть, по нему ничего не выбиралось" in t9
     assert "ещё не посчитано" in t9.split("### Хвост")[0]  # второй период по-прежнему не посчитан
-    assert "### Устойчивость: другие таблицы" in t9 and "7,500" in t9  # неизвестная таблица устойчивости не теряется
-    for zagolovok in ("Второй период: 2022 — 03.02.2026", "Устойчивость: Шарп по годам 2022–2025", "Устойчивость: без каждой бумаги по очереди",
+    assert "### Устойчивость: другие таблицы" in pril and "7,500" in pril  # неизвестная таблица устойчивости не теряется (приложение)
+    for zagolovok in ("Второй период: 2022 — 03.02.2026", "Устойчивость: выводы по четырём вариантам"):
+        assert f"### {zagolovok}" in t9
+    for zagolovok in ("Устойчивость: Шарп по годам 2022–2025", "Устойчивость: без каждой бумаги по очереди",
                       "Устойчивость: сдвиг параметров на один шаг сетки", "Устойчивость: бутстрап по дням",
                       "Устойчивость: исполнение сигнала дня d по закрытию дня d+1"):
-        assert f"### {zagolovok}" in t9
+        assert f"### {zagolovok}" in pril
     assert "правил" not in t9.split("### Хвост")[0].lower()  # без ссылки на правило, которое отсрочку не предписывает
 
 

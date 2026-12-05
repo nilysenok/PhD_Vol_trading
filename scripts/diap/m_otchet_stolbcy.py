@@ -16,14 +16,25 @@ STOLBCY = {
     "mera_strategii": "Мера стратегии", "planka": "Планка", "dolya_zamenennyh": "Доля заменённых конфигураций",
     "chislo_sdvigov": "Сдвигов", "chislo_bez_zameny": "Сдвигов без замены", "dolya_sharpe_vyshe_nulya": "Доля сдвигов с Шарпом выше 0",
     "vyshe_nulya": "Выше нуля", "dolya_vyshe_nulya": "Доля повторов с Шарпом выше 0", "srednyaya_dlina_bloka": "Средняя длина блока, дней",
-    "povtorov": "Повторов",
+    "povtorov": "Повторов", "torgovala": "Торговала", "izmenil": "Изменил результат", "dohod_vsego_pct": "Доход всего, %",
+    "dolya_dohoda_krupnejshej_sdelki": "Доля дохода от крупнейшей сделки", "krupnejshaya_sdelka": "Крупнейшая сделка",
+    "sharpe_bez_krupnejshej_sdelki": "Шарп без крупнейшей сделки",
+    "sharpe_bez_dvuh_krupnejshih": "Шарп без двух крупнейших сделок", "dolya_pribylnyh_sdelok": "Доля прибыльных сделок",
+    "sdelok": "Сделок", "dohod_krupnejshej_pct": "Доход крупнейшей сделки, %",
+    "torg_sharpe_min": "Шарп, минимум (только торговавшие)", "torg_sharpe_max": "Шарп, максимум (только торговавшие)",
+    "torg_vyshe_nulya": "Выше нуля (только торговавшие)", "chislo_izmenivshih": "Сдвигов изменили результат",
+    "chislo_neizmenivshih": "Сдвигов не изменили результат", "izm_sharpe_mediana": "Шарп, медиана (изменившие)",
+    "izm_sharpe_min": "Шарп, минимум (изменившие)", "izm_sharpe_max": "Шарп, максимум (изменившие)",
+    "izm_dolya_sharpe_vyshe_nulya": "Доля с Шарпом выше 0 (изменившие)",
+    "dolya_vyshe_nulya_5_zeren": "Доля повторов с Шарпом выше 0, среднее по 5 зёрнам",
 }
 SKRYTYE = {"hash", "zerno"}
 ZNACHENIYA = {
     "rol": {"luchshij_po_mere": "лучший по мере", "vybran_po_2018_2021": "выбран по 2018–2021"},
     "tip": {"baza": "сам вариант", "sdvig": "сдвиг на один шаг", "svodka": "свод", "bumaga": "без одной бумаги", "itog": "итог"},
     "stupen": {"sig": "сигнал", "rm": "выход", "ex": "слой исполнения"},
-    "metod": {"stacionarnyj": "стационарный бутстрап"},
+    "metod": {"stacionarnyj": "стационарный (блоки)", "prostoj": "простой, по дням"},
+    "napravlenie": {"+1": "+1 шаг сетки", "-1": "−1 шаг сетки"},
 }
 PARAMETRY = {
     "sig.filter_set": "набор фильтров", "sig.pivot_period": "период уровней", "sig.pivot_type": "тип уровней",

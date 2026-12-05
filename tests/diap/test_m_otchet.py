@@ -63,7 +63,7 @@ def test_neobyazatelnye_tablicy_dayut_yavnuyu_stroku(tmp_path):
     t = sobrat(diap)
     for i in (7, 8, 9):
         assert "ещё не посчитано" in razdel(t, i), f"раздел {i}: нет явной строки"
-    assert "Выбран по 2018–2021 (годы подбора; тест не смотрели):** ещё не посчитано" in glavnoe(diap)
+    assert "Выбран по годам 2018–2021:** ещё не посчитано" in glavnoe(diap)
 
 
 def test_obyazatelnye_vhody_otkaz(tmp_path):
@@ -133,7 +133,7 @@ def test_uluchshenie_granica_odin_punkt(tmp_path, sharpe_s6, uluchshenie):
     """Круг 1: мера пары 1,05. Круг 2: −0,08 → 1,04 (снижение ровно 0,01 — улучшение); −0,0802 → 1,0401 (0,0099 — нет);
     −0,09 → 1,045 (0,005 — нет); −0,1 → 1,05 (0 — нет). Мутация «строго больше 0,01» или «≥ 0,02» ловится первой строкой."""
     t4 = razdel(sobrat(postroit(tmp_path, krug2=pary_kruga2(sharpe_s6))), 4)
-    k2 = t4.split("### Круг 2")[1]
+    k2 = t4.split("**Круг 2.**")[1]
     assert ("улучшение есть" in k2) is uluchshenie
     assert ("улучшения нет" in k2) is (not uluchshenie)
 
@@ -149,7 +149,8 @@ def test_pustoj_variant_ne_luchshij(tmp_path):
     diap = postroit(tmp_path)
     t = sobrat(diap)
     # пустой S6 № 3 имеет меру ровно 100,0 % — меньше 105,0 % у № 2, но лучшим не считается
-    assert "100,0 %" in razdel(t, 4) and "S6 — круг 1, № 02" in razdel(t, 0) and "S6 — круг 1, № 03" not in razdel(t, 0)
+    # таблицы вариантов кругов — в приложении (M8b)
+    assert "100,0 %" in M.sobrat_prilozhenie(diap) and "S6 — круг 1, № 02" in razdel(t, 0) and "S6 — круг 1, № 03" not in razdel(t, 0)
     pravit_krug1(diap, "S6", 3, [0, 0, 0, 0, 0, 0], vhodov=5)  # появились входы — вариант непустой, лучший
     g = glavnoe(diap)
     assert "S6 — круг 1, № 03" in g and "мера пары 100,0 %" in g

@@ -66,22 +66,28 @@ def razreshit_zapis(rezhim, put=F_REESTR):
         raise ZapisVRezhimeValidacii(f"режим {rezhim!r}: запись в {Path(put).name} запрещена")
 
 
-def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rezhim="test"):
+def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rezhim="test", nomer=""):
     """Дополнение реестра попыток; строка с тем же хэшем описания и тем же ключом входов уже есть — не дублирует (тот же вариант
     при новом ключе входов — новая строка, старая остаётся). Возвращает (записано, число строк).
     Вариант одной стратегии (strategiya): показатели и отклонения другой пусты, мера и планка — стратегии.
-    rezhim != "test" — отказ ZapisVRezhimeValidacii (до открытия файла)."""
+    rezhim != "test" — отказ ZapisVRezhimeValidacii (до открытия файла). После строки дописывается печать реестра
+    (m_pechat.py; nomer — номер варианта в карточке): расходящаяся печать — отказ до записи."""
     razreshit_zapis(rezhim, put)
     h = hash_opisaniya(v)
     put = Path(put)
     est = put.exists() and put.stat().st_size > 0
     stroki = []
     if est:
-        migrirovat_reestr(put)
         with open(put, encoding="utf-8", newline="") as f:
             stroki = list(csv.DictReader(f))
     if any(r["hash"] == h and (r.get("klyuch_vhodov") or "") == klyuch for r in stroki):
         return False, len(stroki)
+    import m_pechat as PE  # печать прежних строк сверяется до записи новой: испорченный реестр дополнять нельзя
+    plohie = PE.nesovpadeniya(stroki, PE.chitat(PE.put_pechati(put))) if stroki else []
+    if plohie:
+        raise PE.PechatNeSoshlas(f"{put.name}: реестр расходится с печатью, запись отказана: {'; '.join(plohie[:3])}")
+    if est:
+        migrirovat_reestr(put)
     with open(put, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if not est:
@@ -89,4 +95,5 @@ def zapisat_reestr(v, znach, otkl, m, planka, krug, put=F_REESTR, klyuch="", rez
         w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), h, json.dumps(v, sort_keys=True, ensure_ascii=False)]
                    + _znacheniya_reestra(v, znach, otkl)
                    + [round(m, 6), planka, "да" if v.get("chestnyj", True) else "нет", krug, v.get("strategiya", ""), klyuch])
+    PE.dopisat(put, str(nomer))
     return True, len(stroki) + 1

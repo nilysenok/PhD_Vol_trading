@@ -116,6 +116,7 @@ def _stroka_varianta(r, krug, cel, val):
             raise Otkaz(f"круг {krug}, № {v['nomer']}, {v['strategiya']}: отклонение «{p}» в таблице не равно расчёту по целям")
     if abs(max(v["otkl"].values()) - v["mera"]) > Decimal("0.00001"):
         raise Otkaz(f"круг {krug}, № {v['nomer']}, {v['strategiya']}: мера не равна наибольшему из шести отклонений")
+    v["sharpe_ov"] = D(r.get("sharpe_obratnye_vol", ""))  # Шарп S5 при весах, обратных волатильности (M8a); нет столбца — None
     v["val_sharpe"] = D(r.get("sharpe_ew_2018_2021", ""))
     v["val_vhodov"] = D(r.get("vhodov_vsego_2018_2021", ""))
     z = val.get((krug, v["nomer"], v["strategiya"]))

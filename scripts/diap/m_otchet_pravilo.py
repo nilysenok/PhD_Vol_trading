@@ -73,6 +73,17 @@ def para(vs):
     return {**b, "mera": mera, "planka": planka_para(mera, b["S5"]["sharpe_vyshe"] and b["S6"]["sharpe_vyshe"])}
 
 
+def para_kruga(vs, krug):
+    """(пара круга, стратегии, взятые из прошлых кругов). Круг без вариантов одной из стратегий (уточнение Д-013: мера пары — по лучшим
+    за все круги) берёт лучший честный непустой вариант этой стратегии из прошлых кругов; круг с вариантами, но без непустых, пары не даёт."""
+    vk = [v for v in vs if v["krug"] == krug]
+    zap = [s for s in C.STRATEGII if vk and not any(v["strategiya"] == s for v in vk)]
+    if not zap:
+        return para(vk), []
+    dop = [v for v in vs if v["krug"] < krug and v["strategiya"] in zap]
+    return para(vk + dop), zap
+
+
 def planka_dostignutaya(vs):
     """Высшая планка среди всех пар «вариант S5 × вариант S6» (стратегии независимы, толкование 1 карточки K1)."""
     g = {s: godnye(vs, s) for s in C.STRATEGII}
@@ -89,10 +100,10 @@ def itog_krugov(ctx):
     prezh = C.mera_kruga0(ctx)
     res = []
     for k in C.krugi(ctx):
-        p = para([v for v in vs if v["krug"] == k])
+        p, zapolneno = para_kruga(vs, k)
         mera = p["mera"] if p else None
         ul = mera is not None and (prezh is None or prezh - mera >= SHAG_UL)
-        res.append({"krug": k, "para": p, "mera": mera, "planka": p["planka"] if p else "нет", "prezhnyaya": prezh,
+        res.append({"krug": k, "para": p, "zapolneno": zapolneno, "mera": mera, "planka": p["planka"] if p else "нет", "prezhnyaya": prezh,
                     "uluchshenie": ul, "dostignuta": planka_dostignutaya([v for v in vs if v["krug"] <= k])})
         if mera is not None and (prezh is None or mera < prezh):
             prezh = mera
