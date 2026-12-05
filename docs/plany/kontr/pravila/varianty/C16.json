@@ -1,0 +1,60 @@
+{
+  "id": "C16",
+  "opisanie": "C16 (1d_otn_obe): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; правила карточки: C12, обе стороны",
+  "semejstvo": "1d_otn_obe",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_3",
+  "dividendy": false,
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "net"
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "net"
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

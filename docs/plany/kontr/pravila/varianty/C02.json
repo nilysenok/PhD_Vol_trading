@@ -1,0 +1,66 @@
+{
+  "id": "C02",
+  "opisanie": "C02 (1d_korotko): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; правила карточки: окно 5, порог 1,5, тренд 200, к средней + время 5",
+  "semejstvo": "1d_korotko",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_3",
+  "dividendy": false,
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 5,
+      "porog": 1.5,
+      "razvorot": false,
+      "baza": "cena"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 5,
+      "porog": 1.5,
+      "razvorot": false,
+      "baza": "cena"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}
