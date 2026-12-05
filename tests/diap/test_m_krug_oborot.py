@@ -111,12 +111,13 @@ def test_m_krug_tablica_pary_dopolnyaetsya_po_krugam(tmp_path):
     f = pd.read_csv(put, dtype={"krug": str})
     assert list(f["krug"]) == ["1", "2", "все"] and len(itog) == 3
     assert f.iloc[2]["mera"] == pytest.approx(0.03) and f.iloc[2]["nomer_S5"] == 2 and f.iloc[0]["mera"] == pytest.approx(0.3)
-    assert list(f.columns) == ["krug", "nomer_S5", "nomer_S6", "mera_S5", "mera_S6", "mera", "planka"]
+    # M3: справа добавлен столбец pravilo («Д-010»; строки до Д-010 хранят «до Д-010»); смена ожидания: было семь столбцов
+    assert list(f.columns) == ["krug", "nomer_S5", "nomer_S6", "mera_S5", "mera_S6", "mera", "planka", "pravilo"]
 
 
 # --- реестр попыток --------------------------------------------------------------------------------------------------------
 def _staryj_reestr(put):
-    kol = M.KOLONKI_REESTRA[:-1]
+    kol = M.KOLONKI_REESTRA[:-2]  # реестр до круга 1: без столбцов strategiya и klyuch_vhodov
     with open(put, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(kol)
@@ -134,8 +135,9 @@ def test_m_krug_reestr_migraciya_ne_menyaet_stroki_kruga_0_i_ne_dubliruet(tmp_pa
     assert M.zapisat_reestr(v, {"S5": z}, otkl, m, pl, 1, put) == (True, 3)
     novoe = put.read_bytes()
     star, nov = staroe.split(b"\r\n"), novoe.split(b"\r\n")
-    assert nov[0] == star[0] + b",strategiya"
-    assert all(nov[i] == star[i] + b"," for i in (1, 2))  # прежние байты в прежних столбцах, справа пустое поле
+    # M3: справа добавлены два столбца (strategiya — круг 1, klyuch_vhodov — правило Д5); смена ожидания: было «,strategiya» и «,»
+    assert nov[0] == star[0] + b",strategiya,klyuch_vhodov"
+    assert all(nov[i] == star[i] + b",," for i in (1, 2))  # прежние байты в прежних столбцах, справа пустые поля
     assert M.zapisat_reestr(v, {"S5": z}, otkl, m, pl, 1, put) == (False, 3) and put.read_bytes() == novoe  # повтор — без дубля
     f = pd.read_csv(put, dtype=str, keep_default_na=False)
     r = f.iloc[2]

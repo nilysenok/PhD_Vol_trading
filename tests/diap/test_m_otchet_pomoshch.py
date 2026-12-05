@@ -1,0 +1,104 @@
+"""M5: помощники тестов сборщика отчёта по честному варианту (тестов здесь нет): маленькие синтетические таблицы во временной папке."""
+import csv
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
+import m_otchet_chtenie as C  # noqa: E402
+
+CELI = {"S5": ["1.0", "2.0", "1.0", "1.0", "-2.0", "50.0"], "S6": ["2.0", "4.0", "3.0", "2.0", "-5.0", "60.0"]}
+ZHURNAL = """# Журнал
+## Д-008 · 04.12.2026 — блок
+### Правило меры — записано до счёта (04.12.2026 21:59)
+1. Период оценки — тест.
+8. Лучший вариант круга — с наименьшей мерой среди честных.
+
+Толкования (класс B):
+- не входит в цитату
+
+## Д-010 · 05.12.2026 — итог
+- Уточнения правила меры (класс B):
+  1. Вариант без входа — пустой.
+  2. Улучшение — снижение не меньше чем на 0,01.
+- следующая строка не цитируется
+"""
+ZAGOLOVOK = (["krug", "nomer", "strategiya", "gruppa", "otlichie", "hash", "chestnyj"] + C.POKAZ
+             + ["otkl_" + p for p in C.POKAZ] + ["mera_strategii", "sharpe_vyshe_nulya", "bumag_bez_pozicij", "vhodov_vsego",
+                                                   "uluchshil_bazu"])
+
+
+def zapisat(f, zagolovok, rows):
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with f.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=zagolovok, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def chitat(f):
+    with Path(f).open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def stroka(krug, nomer, s, znach, vhodov=10, gruppa="группа", otlichie="отличие", chestnyj="да", **dop):
+    """Строка таблицы вариантов; отклонения и мера считаются по целям CELI (так же, как в движке)."""
+    r = {"krug": krug, "nomer": nomer, "strategiya": s, "gruppa": gruppa, "otlichie": otlichie, "hash": f"h{krug}{nomer}{s}",
+         "chestnyj": chestnyj, "vhodov_vsego": vhodov, "bumag_bez_pozicij": 0, "uluchshil_bazu": "нет"}
+    otkl = []
+    for p, z, c in zip(C.POKAZ, znach, CELI[s]):
+        r[p] = str(z)
+        o = abs(Decimal(str(z)) - Decimal(c)) / abs(Decimal(c))
+        r["otkl_" + p] = format(o.quantize(Decimal("0.000001")), "f")
+        otkl.append(o)
+    r["mera_strategii"] = format(max(otkl).quantize(Decimal("0.000001")), "f")
+    r["sharpe_vyshe_nulya"] = "да" if Decimal(str(znach[0])) > 0 else "нет"
+    r.update(dop)
+    return r
+
+
+def zapisat_celi(diap):
+    rows = [{"strategiya": s, "pokazatel": p, "znachenie": z} for s in C.STRATEGII for p, z in zip(C.POKAZ, CELI[s])]
+    zapisat(Path(diap) / "celi_chestnyj.csv", ["strategiya", "pokazatel", "znachenie"], rows)
+
+
+def zapisat_reestr(diap, mera0="1.5", n1=2, n2=0):
+    """Реестр: строка круга 0 (честная, мера mera0), n1 строк круга 1 и n2 строк круга 2 на каждую стратегию."""
+    z = ["data_vremya", "hash", "opisanie", "mera", "planka", "chestnyj", "krug", "strategiya"]
+    rows = [{"data_vremya": "2026-12-04 10:00:00", "hash": "e1", "opisanie": "{}", "mera": mera0, "planka": "нет",
+             "chestnyj": "да", "krug": "0", "strategiya": ""}]
+    for krug, n in ((1, n1), (2, n2)):
+        rows += [{"data_vremya": "2026-12-05 10:00:00", "hash": f"x{krug}{i}{s}", "opisanie": "{}", "mera": "1.0",
+                  "planka": "нет", "chestnyj": "да", "krug": str(krug), "strategiya": s}
+                 for s in C.STRATEGII for i in range(n)]
+    zapisat(Path(diap) / "reestr_popytok.csv", z, rows)
+
+
+def postroit(tmp_path, krug1=None, krug2=None, mera0="1.5", reestr=True, zhurnal=True):
+    """Минимальный каталог `diap`: цели, круг 1 (и круг 2), реестр, журнал. По умолчанию в круге 1 по три варианта на стратегию:
+    № 1 база, № 2 лучше базы, № 3 пустой (входов 0, все показатели 0)."""
+    diap = Path(tmp_path) / "diap"
+    diap.mkdir(parents=True)
+    zapisat_celi(diap)
+    if krug1 is None:
+        krug1 = []
+        for s, (baza, luch) in {"S5": ([-0.3, -0.2, 0.5, 0.5, -3.0, 36.0], [0.2, 0.9, 0.9, 0.6, -2.5, 40.0]),
+                                "S6": ([-0.8, -0.8, 1.7, 1.3, -7.5, 46.0], [-0.1, -0.1, 0.8, 0.4, -2.5, 31.0])}.items():
+            krug1 += [stroka(1, 1, s, baza, vhodov=40, gruppa="база", otlichie="—"),
+                      stroka(1, 2, s, luch, vhodov=41),
+                      stroka(1, 3, s, [0, 0, 0, 0, 0, 0], vhodov=0)]
+    zapisat(diap / "tables" / "m_krug1_varianty.csv", ZAGOLOVOK + ["pustoj"], krug1)
+    if krug2 is not None:
+        zapisat(diap / "tables" / "m_krug2_varianty.csv", ZAGOLOVOK + ["pustoj", "sharpe_ew_2018_2021", "vhodov_vsego_2018_2021"], krug2)
+    if reestr:
+        zapisat_reestr(diap, mera0, n1=len(krug1) // 2, n2=len(krug2 or []) // 2)
+    if zhurnal:
+        (diap / "ZHURNAL.md").write_text(ZHURNAL, encoding="utf-8")
+    return diap
+
+
+def razdel(tekst, nomer):
+    """Текст раздела «## <nomer>. …» до следующего «## »."""
+    nach = tekst.index(f"\n## {nomer}. ") + 1
+    kon = tekst.find("\n## ", nach + 1)
+    return tekst[nach:kon if kon >= 0 else len(tekst)]

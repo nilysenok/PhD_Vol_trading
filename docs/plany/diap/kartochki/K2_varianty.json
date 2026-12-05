@@ -1,0 +1,24 @@
+{
+  "kartochka": "K2",
+  "opisanie": "Описания 18 вариантов круга 2 по таблице карточки K2.md (номера 201–218; 209 — только S5, итого S5 18 и S6 17 попыток). pole — поля, отличающиеся от базы B0 карточки K1 (m_otbor.UMOLCHANIE); strategii — стратегии, для которых вариант объявлен (нет ключа — обе); gruppa = колонка «Откуда», otlichie = колонка «Вариант» таблицы карточки.",
+  "varianty": {
+    "201": {"gruppa": "сочетание № 14 и № 26", "otlichie": "критерий «доходность к просадке» + ансамбль 10 по разным рядам", "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true}},
+    "202": {"gruppa": "сосед", "otlichie": "то же, ансамбль 5", "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ansambl": 5}},
+    "203": {"gruppa": "сосед", "otlichie": "то же, ансамбль 20", "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "ansambl": 20}},
+    "204": {"gruppa": "№ 05 × № 14 × № 26", "otlichie": "одни параметры на весь период (по данным до 2022) + «доходность к просадке» + разные ряды, ансамбль 10", "pole": {"okno": "fiks_do_2021", "kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true}},
+    "205": {"gruppa": "№ 05 × № 26", "otlichie": "одни параметры на весь период + разные ряды, ансамбль 10", "pole": {"okno": "fiks_do_2021", "ansambl_po_raznym_ryadam": true}},
+    "206": {"gruppa": "№ 05 × № 14", "otlichie": "одни параметры на весь период + «доходность к просадке»", "pole": {"okno": "fiks_do_2021", "kriterij": "dohodnost_k_prosadke"}},
+    "207": {"gruppa": "№ 05 × № 10", "otlichie": "одни параметры на весь период + ансамбль 1", "pole": {"okno": "fiks_do_2021", "ansambl": 1}},
+    "208": {"gruppa": "№ 05 × № 12", "otlichie": "одни параметры на весь период + ансамбль 20", "pole": {"okno": "fiks_do_2021", "ansambl": 20}},
+    "209": {"gruppa": "№ 07 × № 14 × № 26 (у S6 № 07 меру не улучшил)", "otlichie": "переотбор раз в квартал + «доходность к просадке» + разные ряды, ансамбль 10", "strategii": ["S5"], "pole": {"pereotbor": "kvartal", "kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true}},
+    "210": {"gruppa": "№ 08 × № 14", "otlichie": "общие параметры на 17 бумаг, средний ранг по «доходности к просадке»", "pole": {"ob_ekt": "obshchie", "kriterij": "dohodnost_k_prosadke"}},
+    "211": {"gruppa": "№ 08 × № 05", "otlichie": "общие параметры (средний ранг по Шарпу), одни на весь период", "pole": {"ob_ekt": "obshchie", "okno": "fiks_do_2021"}},
+    "212": {"gruppa": "№ 09 × № 05", "otlichie": "общие параметры по доле прибыльных бумаг, одни на весь период", "pole": {"ob_ekt": "obshchie", "kriterij": "dolya_pribylnyh_bumag", "okno": "fiks_do_2021"}},
+    "213": {"gruppa": "№ 09 × № 26", "otlichie": "общие параметры по доле прибыльных бумаг + разные ряды, ансамбль 10", "pole": {"ob_ekt": "obshchie", "kriterij": "dolya_pribylnyh_bumag", "ansambl_po_raznym_ryadam": true}},
+    "214": {"gruppa": "новый рычаг", "otlichie": "`vybor_ex = blok`, ансамбль 10", "pole": {"vybor_ex": "blok"}},
+    "215": {"gruppa": "новый рычаг", "otlichie": "`vybor_ex = blok` и `vybor_sig = blok`, ансамбль 10", "pole": {"vybor_ex": "blok", "vybor_sig": "blok"}},
+    "216": {"gruppa": "новый × 201", "otlichie": "`vybor_ex = blok` + «доходность к просадке» + разные ряды, ансамбль 10", "pole": {"vybor_ex": "blok", "kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true}},
+    "217": {"gruppa": "новый рычаг", "otlichie": "`sostav = po_srednemu_setki_okna`", "pole": {"sostav": "po_srednemu_setki_okna"}},
+    "218": {"gruppa": "новый × 201", "otlichie": "`sostav = po_srednemu_setki_okna` + «доходность к просадке» + разные ряды, ансамбль 10", "pole": {"sostav": "po_srednemu_setki_okna", "kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true}}
+  }
+}

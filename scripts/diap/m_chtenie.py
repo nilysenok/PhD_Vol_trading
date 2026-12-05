@@ -23,10 +23,14 @@ class Kesh:
     дата в днях от 1970, close, lr; razmery[стратегия] = (n_sig, n_rm, n_ex) — номер конфигурации (i_sig·n_rm + i_rm)·n_ex + i_ex.
     """
 
-    def __init__(self, papka=None, poz=None, ryady=None, razmery=None, warmup=WARMUP, opisanie=None):
+    def __init__(self, papka=None, poz=None, ryady=None, razmery=None, warmup=WARMUP, opisanie=None, konec=None):
         self.papka = Path(papka) if papka else None
         self._poz = dict(poz or {})
         self._ryady = dict(ryady or {})
+        self._obr = {}
+        # konec — режим «годы до теста»: ряды и позиции обрезаются по этой дате (включительно) при первом же обращении,
+        # до любых расчётов; доходность последнего бара (ей нужна цена следующего дня) обнуляется, как у конца ряда в m_kesh.py
+        self.konec = konec
         self.warmup = warmup
         self._opis = opisanie  # f(стратегия) -> (sig, rm, ex) списки словарей; None — m_kesh.setki
         if self.papka:
@@ -45,10 +49,28 @@ class Kesh:
             if len(d) and np.datetime64(int(d.max()), "D") > GRANITSA:
                 raise OtkazDat(f"{t}: цены после 03.02.2026")
 
+    @property
+    def konec(self):
+        return self._konec
+
+    @konec.setter
+    def konec(self, data):
+        """Дата обрезки (включительно) в днях; смена даты сбрасывает уже обрезанные ряды."""
+        self._konec = None if data is None else np.datetime64(data, "D")
+        self._obr = {}
+
     def ryad(self, t):
         if t not in self._ryady:
             self._ryady[t] = np.load(self.papka / f"ryad_{t}.npy")
         r = self._ryady[t]
+        if self.konec is not None:
+            if t not in self._obr:
+                n = int(np.searchsorted(r[0].astype(np.int64), int(self.konec.astype(np.int64)), side="right"))
+                c = np.array(r[:, :n])
+                if n:
+                    c[2, -1] = 0.0
+                self._obr[t] = c
+            r = self._obr[t]
         return r[0].astype(np.int64), r[1], r[2]
 
     def daty(self, t):
@@ -64,7 +86,10 @@ class Kesh:
         if (s, t) not in self._poz:
             self._poz[(s, t)] = (np.load(self.papka / f"pos_{s}_{t}.npy", mmap_mode="r"),
                                  np.load(self.papka / f"idx_{s}_{t}.npy"))
-        return self._poz[(s, t)]
+        pos, index = self._poz[(s, t)]
+        if self.konec is not None:
+            pos = pos[:, :len(self.ryad(t)[0])]
+        return pos, index
 
     def opisanie(self, s):
         if self._opis is not None:
@@ -93,8 +118,13 @@ class Kesh:
             st, pole = kl.split(".", 1)
             if st not in grids:
                 raise ValueError(f"ступень {st!r} неизвестна (sig, rm, ex)")
+            if not any(pole in g for g in grids[st]):
+                raise ValueError(f"поле {kl!r} не встречается в сетке {s}: условие узкой сетки названо с ошибкой")
             m[st] &= np.array([g.get(pole) in znach for g in grids[st]])
-        return (m["sig"][:, None, None] & m["rm"][None, :, None] & m["ex"][None, None, :]).reshape(-1)
+        itog = (m["sig"][:, None, None] & m["rm"][None, :, None] & m["ex"][None, None, :]).reshape(-1)
+        if not itog.any():
+            raise ValueError(f"условие {uslovie} даёт 0 конфигураций в сетке {s}")
+        return itog
 
     def opisat_konfig(self, s, cfg):
         sig, rm, ex = self.opisanie(s)

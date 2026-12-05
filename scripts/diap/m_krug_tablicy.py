@@ -17,13 +17,20 @@ GRANICY_STROKI = (("нижняя граница (среднее по сетке)
                   ("как в диссертации (окно включает год)", "dissertaciya"), ("цель", "cel"))
 
 
+def nepustye(df):
+    """Строки без пустых вариантов (Д-010, уточнение 1: вариант без единого входа лучшим не считается). Нет столбца pustoj
+    (таблица до Д-010) — все строки."""
+    return df[df["pustoj"] != "да"] if "pustoj" in df.columns else df
+
+
 def luchshij_po_strategii(df):
-    """{S5: строка, S6: строка} с наименьшей мерой стратегии (при равенстве — меньший номер)."""
-    return {s: g.sort_values(["mera_strategii", "nomer"]).iloc[0] for s, g in df.groupby("strategiya")}
+    """{S5: строка, S6: строка} с наименьшей мерой стратегии среди непустых вариантов (при равенстве — меньший номер).
+    Стратегия, у которой все варианты пустые, лучшего не имеет (KeyError при обращении)."""
+    return {s: g.sort_values(["mera_strategii", "nomer"]).iloc[0] for s, g in nepustye(df).groupby("strategiya")}
 
 
 def planka_pary(mera, sharpe_s5, sharpe_s6):
-    return next((p for p, lim in M.PLANKI if mera <= lim), "П0" if sharpe_s5 > 0 and sharpe_s6 > 0 else "нет")
+    return M.planka_po_mere(mera, sharpe_s5 > 0 and sharpe_s6 > 0)
 
 
 def stroka_pary(krug, df):
@@ -34,16 +41,29 @@ def stroka_pary(krug, df):
             "planka": planka_pary(m, lu["S5"]["sharpe_ew"], lu["S6"]["sharpe_ew"])}
 
 
-def tablica_pary(krug, df, put=TABL / "m_pary.csv"):
-    """Строка лучшей пары круга (заменяет прежнюю строку этого круга) и строка «все» — лучшая по мере за все круги."""
+PRAVILO_STAROE, PRAVILO_NOVOE = "до Д-010", "Д-010"
+
+
+def tablica_pary(krug, df, put=TABL / "m_pary.csv", vse=None):
+    """Строка лучшей пары круга (заменяет прежнюю строку этого круга по правилу Д-010) и строка «все» — лучшая пара за все
+    круги: лучший непустой S5 × лучший непустой S6 по таблице vse (нет — лучшая по мере из строк кругов). Строки, записанные до
+    Д-010 (пустой вариант мог быть лучшим), остаются с pravilo = «до Д-010»; новые — «Д-010»."""
     put = Path(put)
     staryj = pd.read_csv(put, dtype={"krug": str}) if put.exists() else pd.DataFrame()
+    if len(staryj) and "pravilo" not in staryj.columns:
+        staryj["pravilo"] = PRAVILO_STAROE
     if len(staryj):
-        staryj = staryj[(staryj["krug"] != "все") & (staryj["krug"] != str(krug))]
-    novyj = pd.concat([staryj, pd.DataFrame([stroka_pary(str(krug), df)])], ignore_index=True)
-    luchshaya = novyj.sort_values(["mera", "krug"]).iloc[0].to_dict()
-    luchshaya["krug"] = "все"
-    itog = pd.concat([novyj, pd.DataFrame([luchshaya])], ignore_index=True)
+        staryj = staryj[(staryj["pravilo"] == PRAVILO_STAROE) | ~staryj["krug"].isin(["все", str(krug)])]
+    novoe = staryj[staryj["pravilo"] == PRAVILO_NOVOE] if len(staryj) else staryj
+    starye = staryj[staryj["pravilo"] == PRAVILO_STAROE] if len(staryj) else staryj
+    kruglye = pd.concat([novoe, pd.DataFrame([{**stroka_pary(str(krug), df), "pravilo": PRAVILO_NOVOE}])], ignore_index=True)
+    kruglye = kruglye.sort_values("krug", key=lambda k: k.astype(int)).reset_index(drop=True)
+    if vse is not None:
+        luchshaya = {**stroka_pary("все", vse), "pravilo": PRAVILO_NOVOE}
+    else:
+        luchshaya = {**kruglye.sort_values(["mera", "krug"]).iloc[0].to_dict(), "krug": "все"}
+    kruglye = pd.concat([kruglye, pd.DataFrame([luchshaya])], ignore_index=True)
+    itog = pd.concat([starye, kruglye], ignore_index=True)
     itog.round(6).to_csv(put, index=False)
     return itog
 
@@ -53,20 +73,21 @@ def tekst_konfiga(kesh, s, cfg):
     return " ".join(f"{st}({','.join(f'{k}={v}' for k, v in d[st].items())})" for st in ("sig", "rm", "ex"))
 
 
-def tekst_parametrov(kesh, s, karta_bumagi):
-    """По периодам переотбора: до 3 конфигураций ансамбля полностью, иначе первая по рангу и число остальных."""
+def tekst_parametrov(kesh, s, karta_bumagi, polno=False):
+    """По периодам переотбора: до 3 конфигураций ансамбля полностью, иначе первая по рангу и число остальных; polno — все
+    конфигурации ансамбля полностью (без «+N других»)."""
     chasti = []
     for _, _, data, cfgs in karta_bumagi:
         if not cfgs:
             chasti.append(f"{data}: без позиции")
-        elif len(cfgs) <= 3:
+        elif len(cfgs) <= 3 or polno:
             chasti.append(f"{data}: " + " / ".join(tekst_konfiga(kesh, s, c) for c in cfgs))
         else:
             chasti.append(f"{data}: {tekst_konfiga(kesh, s, cfgs[0])} (+{len(cfgs) - 1} других)")
     return " | ".join(chasti)
 
 
-def stroki_po_tikeram(kesh, rf, krug, s, nomer, itog, karta):
+def stroki_po_tikeram(kesh, rf, krug, s, nomer, itog, karta, polno=False):
     """17 строк бумаг варианта: показатели периода печати (без ставки; комиссия 0,05 %) и параметры по периодам."""
     fr = M.tablica_pozicij(kesh, itog, dict(M.STRAT)[s], "variant")
     d, _, _, t = O.ocenit(fr, rf, s, O.P1_END)
@@ -80,7 +101,7 @@ def stroki_po_tikeram(kesh, rf, krug, s, nomer, itog, karta):
                      "dnej_v_pozicii": int((g["position"].abs() > 0).sum()),
                      # даты переотбора позже конца периода печати (01.01.2026 — хвост) в таблицу не выводятся
                      "parametry_po_periodam": tekst_parametrov(
-                         kesh, s, [x for x in karta if x[1] == tk and pd.Timestamp(x[2]) <= O.P1_END])})
+                         kesh, s, [x for x in karta if x[1] == tk and pd.Timestamp(x[2]) <= O.P1_END], polno)})
     return rows
 
 

@@ -1,0 +1,4 @@
+stroka,strategiya,krug,nomer,otlichie,hash,sharpe_ew_2018_2021,dohodnost_pct_2018_2021,ekspoziciya_pct_2018_2021,sdelok_vhodov_v_god_2018_2021,prosadka_pct_2018_2021,dolya_pribylnyh_dnej_pct_2018_2021,vhodov_vsego_2018_2021,sharpe_ew,dohodnost_pct,ekspoziciya_pct,sdelok_vhodov_v_god,prosadka_pct,dolya_pribylnyh_dnej_pct,mera_strategii,sharpe_vyshe_nulya,planka
+выбран по 2018–2021,S5,2,215,"`vybor_ex = blok` и `vybor_sig = blok`, ансамбль 10",e5c5594b49ef636f,-0.106651,-0.023961,0.407285,0.483854,-2.23759,43.167813,33,-0.07345,-0.043981,0.194272,0.279691,-1.179735,32.668067,1.057383,нет,нет
+выбран по 2018–2021,S6,2,201,критерий «доходность к просадке» + ансамбль 10 по разным рядам,aa2b8784579e88e4,0.453027,0.242013,0.395648,0.527841,-1.617591,46.080586,36,-0.068108,0.016714,0.554422,0.600898,-1.872839,40.955776,1.033062,нет,нет
+пара выбранных,S5×S6,,S5 №215 × S6 №201,,,,,,,,,,,,,,,,1.057383,,нет

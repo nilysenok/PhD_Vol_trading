@@ -1,0 +1,246 @@
+"""M5: правило меры и планок, выбор по 2018–2021, рычаги, параметры словами, поправка на число попыток, цитата правила
+в отчёте по честному варианту. Синтетика во временной папке; известные ответы — руками в комментариях."""
+import json
+import re
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
+import m_otchet as M  # noqa: E402
+import m_otchet_param as PM  # noqa: E402
+import m_otchet_pravilo as P  # noqa: E402
+from test_m_otchet_pomoshch import ZAGOLOVOK, chitat, postroit, razdel, stroka, zapisat  # noqa: E402
+
+SHAPKA = ZAGOLOVOK + ["pustoj"]
+
+
+def sobrat(diap):
+    return M.sobrat(diap)
+
+
+@pytest.mark.parametrize("mera,oba,ozhidanie", [
+    ("0.05", False, "П5"), ("0.0500001", True, "П10"), ("0.10", False, "П10"), ("0.1000001", False, "П20"),
+    ("0.20", True, "П20"), ("0.2000001", True, "П50"), ("0.50", False, "П50"), ("0.5000001", True, "П0"),
+    ("0.5000001", False, "нет"), ("3", True, "П0"), (None, True, "П0"), (None, False, "нет")])
+def test_planka_granicy_vklyuchayut_porog(mera, oba, ozhidanie):
+    """Планка — «не больше» порога: ровно 5 % — уже П5. Мутация «<» вместо «<=» даёт П10 на первой строке."""
+    assert P.planka_para(None if mera is None else Decimal(mera), oba) == ozhidanie
+
+
+def test_luchshij_ravenstvo_menshij_nomer_i_pustoj_isklyuchen():
+    vs = [{"strategiya": "S5", "chestnyj": True, "pustoj": False, "mera": Decimal("0.5"), "nomer": 7},
+          {"strategiya": "S5", "chestnyj": True, "pustoj": False, "mera": Decimal("0.5"), "nomer": 3},
+          {"strategiya": "S5", "chestnyj": True, "pustoj": True, "mera": Decimal("0.1"), "nomer": 1},
+          {"strategiya": "S5", "chestnyj": False, "pustoj": False, "mera": Decimal("0.2"), "nomer": 2}]
+    assert P.luchshij(P.godnye(vs, "S5"))["nomer"] == 3
+
+
+def _validaciya(diap, rows):
+    zapisat(diap / "tables" / "m_validaciya.csv", ["krug", "nomer", "strategiya", "sharpe_ew", "vhodov_vsego"], rows)
+
+
+def _val(n, s, sharpe, vhodov, krug=1):
+    return {"krug": krug, "nomer": n, "strategiya": s, "sharpe_ew": sharpe, "vhodov_vsego": vhodov}
+
+
+def test_vybor_po_validacii_porog_17_vhodov_vklyuchitelen(tmp_path):
+    """Шарп 2018–2021: № 1 — 0,5, но 16 входов (не берётся); № 2 — 0,3 и ровно 17 (берётся); № 3 — 0,1 и 20."""
+    diap = postroit(tmp_path)
+    _validaciya(diap, [_val(n, s, sh, v) for s in ("S5", "S6") for n, sh, v in ((1, "0.5", 16), (2, "0.3", 17), (3, "0.1", 20))])
+    g = razdel(sobrat(diap), 0)
+    assert "S5 — круг 1, № 02 (Шарп 2018–2021 0,300" in g and "S6 — круг 1, № 02 (Шарп 2018–2021 0,300" in g
+    _validaciya(diap, [_val(n, s, sh, v) for s in ("S5", "S6") for n, sh, v in ((1, "0.5", 17), (2, "0.3", 17), (3, "0.1", 20))])
+    g = razdel(sobrat(diap), 0)
+    assert "S5 — круг 1, № 01 (Шарп 2018–2021 0,500" in g
+    t8 = razdel(sobrat(diap), 8)
+    assert "Пара из выбранных по 2018–2021" in t8 and "ещё не посчитано" not in t8.split("Пара")[0]
+
+
+def test_vybor_po_validacii_iz_stolbcov_kruga2_i_ostalnye_nichego_ne_vybirayut(tmp_path):
+    k2 = [stroka(2, 201, s, [0.2, 2.0, 1.0, 1.0, -2.0, 50.0], vhodov=50, pustoj="нет", sharpe_ew_2018_2021="0.9", vhodov_vsego_2018_2021="30")
+          for s in ("S5", "S6")]
+    g = razdel(sobrat(postroit(tmp_path, krug2=k2)), 0)
+    assert "S5 — круг 2, № 201 (Шарп 2018–2021 0,900" in g
+    # у круга 1 нет данных проверки, а у круга 2 входов 5 < 17: вариант не выбран, текст объясняет
+    k2 = [stroka(2, 201, s, [0.2, 2.0, 1.0, 1.0, -2.0, 50.0], vhodov=50, pustoj="нет", sharpe_ew_2018_2021="0.9", vhodov_vsego_2018_2021="5")
+          for s in ("S5", "S6")]
+    t8 = razdel(sobrat(postroit(tmp_path / "b", krug2=k2)), 8)
+    assert "нет ни одного варианта с 17 и более входами" in t8
+
+
+def test_chislo_vhodov_2018_2021_iz_m_validaciya_esli_net_v_stolbcah(tmp_path):
+    k2 = [stroka(2, 201, s, [0.2, 2.0, 1.0, 1.0, -2.0, 50.0], vhodov=50, pustoj="нет", sharpe_ew_2018_2021="0.9", vhodov_vsego_2018_2021="")
+          for s in ("S5", "S6")]
+    diap = postroit(tmp_path, krug2=k2)
+    _validaciya(diap, [_val(201, s, "0.9", 30, krug=2) for s in ("S5", "S6")])
+    assert "S5 — круг 2, № 201 (Шарп 2018–2021 0,900" in razdel(sobrat(diap), 0)
+
+
+@pytest.mark.parametrize("soderzhimoe,fragment", [
+    ("strategiya,krug,nomer\nS5,1,2\nS6,1,2\n", "совпал с пересчётом"),
+    ("strategiya,krug,nomer\nS5,1,1\nS6,1,2\n", "РАСХОЖДЕНИЕ"),
+    ("strategiya,variant\nS5,2\n", "сверка выбора не выполнена")])
+def test_sverka_fajla_vybora(tmp_path, soderzhimoe, fragment):
+    diap = postroit(tmp_path)
+    _validaciya(diap, [_val(n, s, sh, v) for s in ("S5", "S6") for n, sh, v in ((1, "0.5", 16), (2, "0.3", 17))])
+    (diap / "tables" / "m_vybor_po_validacii.csv").write_text(soderzhimoe, encoding="utf-8")
+    assert fragment in razdel(sobrat(diap), 8)
+
+
+@pytest.mark.parametrize("nomer6,fragment", [(2, "совпадает с пересчётом"), (3, "не совпадает с пересчётом")])
+def test_m_pary_sverka(tmp_path, nomer6, fragment):
+    """Прежняя пара круга 1 (пустой S6 № 3 как лучший) не совпадает с пересчётом по правилу Д-010."""
+    diap = postroit(tmp_path)
+    zapisat(diap / "tables" / "m_pary.csv", ["krug", "nomer_S5", "nomer_S6", "mera", "pravilo"],
+            [{"krug": "1", "nomer_S5": "2", "nomer_S6": str(nomer6), "mera": "1.0", "pravilo": "до Д-010"}])
+    t4 = razdel(sobrat(diap), 4)
+    assert f"S5 № 02 × S6 № {nomer6:02d} — {fragment}" in t4 and "(правило «до Д-010»)" in t4
+
+
+def test_rychagi_i_uluchshenie_bazy(tmp_path):
+    diap = postroit(tmp_path)
+    (diap / "rychagi_vladelca.csv").write_text(
+        'rychag,krug,nomera\n"рычаг А",1,02 03\n"рычаг Б",2,299\n"все веса",все,все\n', encoding="utf-8")
+    t5 = razdel(sobrat(diap), 5)
+    # S5: № 2 мера 80,0 % < база 130,0 % — улучшил; № 3 пустой — не улучшил; лучшая — № 2
+    assert "| рычаг А | круг 1: 02 03 | 80,0 % (круг 1, № 02) | да (1 из 2) |" in t5
+    assert "| рычаг Б | круг 2: 299 (ещё не посчитано: круг 2 — 299) | — | — | — | — |" in t5
+    assert "Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`: круг 1 № 01." in t5
+    f = diap / "tables" / "m_krug1_varianty.csv"
+    rows = chitat(f)
+    i = next(k for k, r in enumerate(rows) if r["strategiya"] == "S5" and r["nomer"] == "2")
+    rows[i] = stroka(1, 2, "S5", [-0.9, -0.2, 0.5, 0.5, -3.0, 36.0], vhodov=41)  # хуже базы: мера 190,0 % > 130,0 %
+    zapisat(f, SHAPKA, rows)
+    assert "| рычаг А | круг 1: 02 03 | 190,0 % (круг 1, № 02) | нет (0 из 2) |" in razdel(sobrat(diap), 5)
+
+
+def test_net_fajla_rychagov(tmp_path):
+    t5 = razdel(sobrat(postroit(tmp_path)), 5)
+    assert "rychagi_vladelca.csv` не найден: ещё не посчитано" in t5
+
+
+def test_obshchie_parametry_otdelnoj_podtablicej(tmp_path):
+    diap = postroit(tmp_path)
+    t4 = razdel(sobrat(diap), 4).split("### Круг 1")[1]
+    assert "общие параметры" not in t4
+    (diap / "kartochki").mkdir()
+    (diap / "kartochki" / "K1_varianty.json").write_text(
+        json.dumps({"varianty": {"02": {"pole": {"ob_ekt": "obshchie"}}, "01": {"pole": {}}}}), encoding="utf-8")
+    t4 = razdel(sobrat(diap), 4).split("### Круг 1")[1]
+    chasti = re.split(r"\*\*S5: общие параметры", t4)
+    assert len(chasti) == 2 and "| 02 |" in chasti[1].split("**S6")[0] and "| 02 |" not in chasti[0].split("**S5: свои")[-1]
+
+
+def test_tsitata_pravila_iz_zhurnala(tmp_path):
+    diap = postroit(tmp_path)
+    t3 = razdel(sobrat(diap), 3)
+    assert "> 8. Лучший вариант круга — с наименьшей мерой среди честных." in t3
+    assert "> 2. Улучшение — снижение не меньше чем на 0,01." in t3
+    assert "не входит в цитату" not in t3 and "следующая строка не цитируется" not in t3
+    z = diap / "ZHURNAL.md"
+    z.write_text(z.read_text(encoding="utf-8").replace("с наименьшей мерой", "с НАИБОЛЬШЕЙ мерой"), encoding="utf-8")
+    assert "с НАИБОЛЬШЕЙ мерой" in razdel(sobrat(diap), 3)
+    z.unlink()
+    assert "Журнала `docs/plany/diap/ZHURNAL.md` нет: ещё не посчитано" in razdel(sobrat(diap), 3)
+
+
+def test_popytki_po_reestru(tmp_path):
+    diap = postroit(tmp_path)
+    t10 = razdel(sobrat(diap), 10)
+    assert "S5 — 4, S6 — 4" in t10 and "Строк в реестре всего: 7" in t10 and "«нечестных» (окно с годом, потолки): 0" in t10
+
+
+def _l6_po_godam(diap, s5_2026=True):
+    zag = ["strategiya", "god", "dnej"]
+    rows = [{"strategiya": "S5", "god": str(g), "dnej": "252"} for g in range(2022, 2026)]
+    rows += [{"strategiya": "S6", "god": "2022", "dnej": "252"}]
+    if s5_2026:
+        rows += [{"strategiya": "S5", "god": "2026", "dnej": "27"}]  # хвост в длину периода не входит
+    zapisat(diap / "tables" / "l6_po_godam.csv", zag, rows)
+
+
+def _yacheyki10(t10):
+    return [[c.strip() for c in x.strip("|").split("|")] for x in t10.splitlines() if x.startswith("| S")]
+
+
+def test_popravka_na_chislo_popytok_izvestnye_otvety(tmp_path):
+    """T = 4 года, σ = 1/√4 = 0,5; N = 4: z(0,75) = 0,67449, z(1 − 1/(4e)) = 1,32872, γ = 0,5772 →
+    E[max] = 0,5·(0,4228·0,67449 + 0,5772·1,32872) = 0,526. S5: лучший Шарп 0,2 → 1 − Φ(0,4)^4 = 0,8155; S6: −0,1 → 0,9687."""
+    diap = postroit(tmp_path)
+    _l6_po_godam(diap)
+    s5, s6 = _yacheyki10(razdel(sobrat(diap), 10))
+    assert s5[1] == "4" and s5[2].startswith("0,200") and s5[3] == "0,500" and s5[4] == "0,526" and s5[6] == "81,5 %"
+    assert s6[2].startswith("−0,100") and s6[6] == "96,9 %"  # пустой № 3 с Шарпом 0 лучшим Шарпом не считается
+    assert "4,00 года" in razdel(sobrat(diap), 10)
+
+
+def test_popravka_ne_zavisit_ot_hvosta_i_trebuet_tablicu(tmp_path):
+    diap = postroit(tmp_path)
+    assert "ещё не посчитано" in razdel(sobrat(diap), 10).split("Попыток по стратегиям")[1]
+    _l6_po_godam(diap, s5_2026=False)
+    a = razdel(sobrat(diap), 10)
+    _l6_po_godam(diap, s5_2026=True)
+    assert razdel(sobrat(diap), 10) == a
+
+
+def test_ozhidaemyj_maksimum_rastet_s_chislom_popytok_i_p_dlya_nulya():
+    import m_otchet_razbor as R
+    s1, e1 = R._beta_max(2, 4.0)
+    s2, e2 = R._beta_max(50, 4.0)
+    assert s1 == pytest.approx(0.5) and e2 > e1 > 0
+    assert R._verojatnost(0.0, 0.5, 1) == pytest.approx(0.5)  # Φ(0) = 0,5 при одной попытке
+    assert R._verojatnost(5.0, 0.5, 50) < 1e-6
+
+
+_STROKA = ("2022-01-01: sig(filter_set=3,pivot_period=monthly,pivot_type=classic) rm(breakeven_trigger=None,cooldown_bars=5,max_hold=5,"
+           "sl_mult=0.75,time_decay=False,tp_mult=0.3,_rm_type=atr) ex(consec_entry=2,cooldown_bars=0,min_hold=5,min_strength=0.3) (+9 других)")
+
+
+def test_parametry_slovami_i_ostatok_ansamblya():
+    s = PM.slovami(_STROKA, False)
+    for x in ("С 1 января 2022:", "уровни месячные классические, фильтры — набор 3", "цель 0,3 ATR, стоп 0,75 ATR",
+              "не дольше 5 дн.", "минимальная сила сигнала 0,3", "Ещё 9 конфигураций ансамбля: полный состав ещё не выведен."):
+        assert x in s
+    assert "tables/m_luchshij_parametry.csv" in PM.slovami(_STROKA, True)
+
+
+def test_parametry_neizvestnoe_znachenie_ne_pryachetsya_i_gody_slivayutsya():
+    s = PM.slovami(_STROKA.replace("classic", "mystery").replace("max_hold=5", "max_hold=5,zz=1"), False)
+    assert "pivot_type = mystery" in s and "параметр zz = 1" in s
+    dva = " | ".join([_STROKA, _STROKA.replace("2022-01-01", "2023-01-01")])
+    assert "С 1 января 2022 по 1 января 2023 (на каждом переотборе те же)" in PM.slovami(dva, False)
+    with pytest.raises(PM.NeRazobrano):
+        PM.slovami("мусор", False)
+
+
+def test_luchshij_po_tikeram_i_polnyj_sostav(tmp_path):
+    diap = postroit(tmp_path)
+    zag = ["krug", "strategiya", "nomer", "ticker", "sharpe_torgovyj", "dohodnost_pct", "ekspoziciya_pct", "vhodov_za_period",
+           "dnej_v_pozicii", "parametry_po_periodam"]
+    rows = [{"krug": "1", "strategiya": "S5", "nomer": "1", "ticker": "AFLT", "sharpe_torgovyj": "0.4321", "dohodnost_pct": "1.5",
+             "ekspoziciya_pct": "0.2", "vhodov_za_period": "3", "dnej_v_pozicii": "7", "parametry_po_periodam": _STROKA}]
+    zapisat(diap / "tables" / "m_luchshij_po_tikeram.csv", zag, rows)
+    t7 = razdel(sobrat(diap), 7)
+    assert "| AFLT | 0,432 | 1,50 | 0,20 | 3 | 7 |" in t7 and "полный состав ещё не выведен" in t7
+    assert "лучший по мере вариант стратегии сейчас — круг 1, № 02" in t7  # таблица построена для № 1, а не для лучшего
+    zapisat(diap / "tables" / "m_luchshij_parametry.csv", ["strategiya"], [{"strategiya": "S5"}])
+    assert "полный состав ещё не выведен" not in razdel(sobrat(diap), 7)
+
+
+def test_neizvestnye_tablicy_kruga9_vyvodyatsya_kak_est(tmp_path):
+    diap = postroit(tmp_path)
+    zapisat(diap / "tables" / "m_hvost.csv", ["pokazatel", "znachenie"], [{"pokazatel": "x", "znachenie": "0.123456"}])
+    t9 = razdel(sobrat(diap), 9)
+    assert "0,123" in t9 and "### Хвост" in t9
+    assert "Сейчас — ещё не посчитано" in t9.split("### Хвост")[0]  # второй период по-прежнему не посчитан
+
+
+def test_real_tablicy_sobirayutsya():
+    """Дымовая проверка на настоящих таблицах (только чтение): 12 разделов, нет дат после 2025 в тексте таблиц вариантов."""
+    t = M.sobrat()
+    assert re.findall(r"^## (\d+)\. ", t, re.M) == [str(i) for i in range(12)]
+    assert not re.search(r"\b2026-\d\d-\d\d\b", t)
