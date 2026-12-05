@@ -217,7 +217,9 @@ def test_add_columns_keeps_old_text_and_refuses_repeat(tmp_path):
 
 
 def test_real_registry_new_columns_are_consistent():
-    df = R.read_reestr()
+    full = R.read_reestr()                                                                            # реестр только дописывается: проверяем круги 1–6 (номера 1–823), позднее — не наше
+    assert len(full) >= 823 and sorted(full["num"][full["num"] <= 823]) == list(range(1, 824))
+    df = full[full["num"] <= 823]
     assert len(df) == 823 and list(df["num"]) == list(range(1, 824)) and int((df["krug"] == 6).sum()) == 111
     assert max(abs(df["mera_t"] - df[["lag_sharpe", "lag_ret", "lag_dd", "lag_wr_t"]].max(axis=1))) < 1e-9
     assert max(abs(df["K_t"] - df["name"].map(W.k_t_all(df)))) < 1e-9
