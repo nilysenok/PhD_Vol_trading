@@ -92,6 +92,22 @@ def agregirovat(df, tf):
     return out[KOLONKI]
 
 
+def den_osnovnoj(df):
+    """K17, `den = osnovnaya`: дневные бары из 10-минуток ОСНОВНОЙ сессии (K12, `sessiya == "osnovnaya"`, [09:50, 19:00)).
+
+    open — открытие первого бара основной сессии дня, high/low — по всем её барам, close — закрытие последнего, volume — сумма; метка — полночь даты.
+    День без баров основной сессии бара не имеет. Утренние и вечерние 10-минутки в дневной бар не входят. Столбцы — `KOLONKI`, `sessiya = "den"`.
+    Одно правило для бумаги и для индекса."""
+    d = df.sort_values("datetime")
+    ses = d["sessiya"].values if "sessiya" in d.columns else sessiya(d["datetime"])
+    d = d[ses == "osnovnaya"]
+    g = d.groupby(d["datetime"].dt.normalize())
+    out = g.agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"),
+                volume=("volume", "sum")).rename_axis("datetime").reset_index()
+    out["sessiya"] = "den"
+    return out[KOLONKI]
+
+
 # --- замок ворот ---------------------------------------------------------------------------------
 
 def _put(tf, chast, katalog, indeks):

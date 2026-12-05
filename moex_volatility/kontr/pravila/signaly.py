@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dividendy, indikatory as ik
+from . import dannye_tf, dividendy, indikatory as ik
 
 
 class Ryad:
@@ -62,21 +62,40 @@ class Istochnik:
             df = df[df["sessiya"] == "osnovnaya"]
         return df
 
-    def ryad(self, tf, sessii, ticker, div=False):
-        """Ряд бумаги; div=True (K16) — цены скорректированы назад на дивиденды (отдельный ряд, исходный не меняется)."""
-        k = (tf, sessii, ticker) if not div else (tf, sessii, ticker, "div")
+    def _bary_tf(self, tf):
+        if tf not in self._bary:
+            self._bary[tf] = self._zb(tf)
+        return self._bary[tf]
+
+    def _indeks_tf(self, tf):
+        if ("df", tf) not in self._indeksy:
+            self._indeksy[("df", tf)] = self._zi(tf)
+        return self._indeksy[("df", tf)]
+
+    def den_bumagi(self, ticker):
+        """K17: дневные бары бумаги из 10-минуток основной сессии (`dannye_tf.den_osnovnoj`)."""
+        return dannye_tf.den_osnovnoj(self._bary_tf("10m")[ticker])
+
+    def den_indeksa(self):
+        """K17: дневные бары индекса из 10-минуток основной сессии — тем же правилом, что у бумаги."""
+        return dannye_tf.den_osnovnoj(self._indeks_tf("10m"))
+
+    def ryad(self, tf, sessii, ticker, div=False, den="fajl"):
+        """Ряд бумаги; div=True (K16) — цены скорректированы назад на дивиденды (отдельный ряд, исходный не меняется).
+        den="osnovnaya" (K17) при tf="1d" — дневной бар из 10-минуток основной сессии вместо дневного файла (на другие ТФ не действует)."""
+        osn = den == "osnovnaya" and tf == "1d"
+        k = (tf, sessii, ticker) + (("div",) if div else ()) + (("osn",) if osn else ())
         if k not in self._ryady:
-            if tf not in self._bary:
-                self._bary[tf] = self._zb(tf)
-            self._ryady[k] = Ryad(self._filtr(self._bary[tf][ticker], tf, sessii), tf, self.sobytiya(ticker) if div else None)
+            df = self.den_bumagi(ticker) if osn else self._filtr(self._bary_tf(tf)[ticker], tf, sessii)
+            self._ryady[k] = Ryad(df, tf, self.sobytiya(ticker) if div else None)
         return self._ryady[k]
 
-    def indeks(self, tf, sessii):
-        k = (tf, sessii)
+    def indeks(self, tf, sessii, den="fajl"):
+        osn = den == "osnovnaya" and tf == "1d"
+        k = (tf, sessii) + (("osn",) if osn else ())
         if k not in self._indeksy:
-            if ("df", tf) not in self._indeksy:
-                self._indeksy[("df", tf)] = self._zi(tf)
-            self._indeksy[k] = Ryad(self._filtr(self._indeksy[("df", tf)], tf, sessii), tf)
+            df = self.den_indeksa() if osn else self._filtr(self._indeks_tf(tf), tf, sessii)
+            self._indeksy[k] = Ryad(df, tf)
         return self._indeksy[k]
 
 
@@ -104,10 +123,10 @@ def _otobrazhenie(vh, drugoj):
     return ik.izvestnyj(vh.t, drugoj.t)
 
 
-def _x_otnositelno(ist, sg, p):
+def _x_otnositelno(ist, sg, p, den="fajl"):
     """K16, `vhod.baza = otnositelno_indeksa`: x = ln C бумаги − ln C индекса на барах `tf_signala`, совмещение по началу бара; нет бара индекса
     (или нет цены) — NaN: окна с таким баром не дают ни средней, ни сигнала, ни выхода «к средней»."""
-    ind = ist.indeks(p.tf_signala, p.sessii)
+    ind = ist.indeks(p.tf_signala, p.sessii, den)
 
     def schet():
         x = np.full(sg.n, np.nan)
@@ -177,13 +196,13 @@ def _fil_obem(sg, p, cl, cs):
     return cl, cs
 
 
-def _fil_trend(ist, vh, ticker, p, div=False):
+def _fil_trend(ist, vh, ticker, p, div=False, den="fajl"):
     """(okL, okS) на барах входа по фильтру долгого тренда."""
     t = p.trend
     ok = np.ones(vh.n, dtype=bool)
     if t.rezhim == "net":
         return ok, ok
-    tr = vh if t.tf == p.tf_vhoda else ist.ryad(t.tf, p.sessii, ticker, div)
+    tr = vh if t.tf == p.tf_vhoda else ist.ryad(t.tf, p.sessii, ticker, div, den)
     idx, _ = _otobrazhenie(vh, tr)
     if t.rezhim == "po_trendu":
         m = tr.sma("c", t.okno)
@@ -199,24 +218,25 @@ def _fil_trend(ist, vh, ticker, p, div=False):
     return ok, ok
 
 
-def _fil_rynok(ist, vh, p):
+def _fil_rynok(ist, vh, p, den="fajl"):
     r = p.rynok
     if r.rezhim == "net":
         return np.ones(vh.n, dtype=bool)
-    ind = ist.indeks(r.tf, p.sessii)
+    ind = ist.indeks(r.tf, p.sessii, den)
     idx, _ = _otobrazhenie(vh, ind)
     m = ind.sma("c", r.okno)
     usl = (ind.c > m) if r.rezhim == "vyshe" else (ind.c < m)
     return ik.vzyat(usl & ~np.isnan(m), idx, False).astype(bool)
 
 
-def gotovit(ist, ticker, sid, p, div=False):
+def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
     """Массивы автомата для одной бумаги и одного набора правил p (Pravila) стратегии sid ('S1' | 'S2').
-    div=True (K16, `dividendy`): ряды бумаги — скорректированные назад на дивиденды; Nabor.dv — поправка дохода бара отсечки."""
-    vh = ist.ryad(p.tf_vhoda, p.sessii, ticker, div)
-    sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div)
+    div=True (K16, `dividendy`): ряды бумаги — скорректированные назад на дивиденды; Nabor.dv — поправка дохода бара отсечки.
+    den="osnovnaya" (K17): все дневные ряды (бумага, индекс) — из 10-минуток основной сессии."""
+    vh = ist.ryad(p.tf_vhoda, p.sessii, ticker, div, den)
+    sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div, den)
     idx, zav = _otobrazhenie(vh, sg)
-    x = _x_otnositelno(ist, sg, p) if p.vhod.baza == "otnositelno_indeksa" else None
+    x = _x_otnositelno(ist, sg, p, den) if p.vhod.baza == "otnositelno_indeksa" else None
     cl, cs, z, valid, per = _usloviya_signala(sg, sid, p, x)
     cl, cs = _fil_dop(sg, p, cl, cs)
     cl, cs = _fil_obem(sg, p, cl, cs)
@@ -227,8 +247,8 @@ def gotovit(ist, ticker, sid, p, div=False):
         st_l = ik.sdvig(st_l, 1, False) & (vh.c > ik.sdvig(vh.c, 1, np.nan))
         st_s = ik.sdvig(st_s, 1, False) & (vh.c < ik.sdvig(vh.c, 1, np.nan))
         sila = ik.sdvig(sila, 1, 0.0)
-    ok_l, ok_s = _fil_trend(ist, vh, ticker, p, div)
-    ok_m = _fil_rynok(ist, vh, p)
+    ok_l, ok_s = _fil_trend(ist, vh, ticker, p, div, den)
+    ok_m = _fil_rynok(ist, vh, p, den)
     lon = st_l & ok_l & ok_m
     sht = st_s & ok_s & ok_m & (p.napravleniya == "obe")
     sig = np.where(lon, 1, np.where(sht, -1, 0)).astype(np.int8)

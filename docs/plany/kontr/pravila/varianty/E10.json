@@ -1,0 +1,67 @@
+{
+  "id": "E10",
+  "opisanie": "E10 (1d_otn_sinhr): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya` (дневной бар бумаги и индекса по основной сессии); исходный вариант D12: окно 100, порог 2,0, время 10",
+  "semejstvo": "1d_otn_sinhr",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_5",
+  "dividendy": false,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 100,
+      "porog": 2.0,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 10
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 100,
+      "porog": 2.0,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 10
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

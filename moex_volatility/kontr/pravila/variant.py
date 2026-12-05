@@ -20,6 +20,7 @@ RYNOK = ("net", "vyshe", "nizhe")
 SREDNYAYA = ("z", "peresechenie", "doliya", "net")
 SILA = ("z", "vyhod")
 BAZA = ("cena", "otnositelno_indeksa")
+DEN = ("fajl", "osnovnaya")
 PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
 KRITERIJ = ("sharpe", "summa")
 MAX_SETKA = 200
@@ -161,6 +162,7 @@ class Variant:
     semejstvo: str = ""
     ogovorka: str = ""
     dividendy: bool = False
+    den: str = "fajl"          # K17: "fajl" — дневной бар файла диссертации; "osnovnaya" — из 10-минуток основной сессии (бумага и индекс)
 
 
 DOPUSTIMO = {
@@ -378,7 +380,7 @@ def komplekty(q):
 def iz_slovarya(d):
     if not isinstance(d, dict):
         raise VariantOshibka("карточка: ожидался объект")
-    lishnie = sorted(set(d) - {"id", "opisanie", "semejstvo", "ogovorka", "S1", "S2", "dividendy"})
+    lishnie = sorted(set(d) - {"id", "opisanie", "semejstvo", "ogovorka", "S1", "S2", "dividendy", "den"})
     if lishnie:
         raise VariantOshibka(f"карточка: неизвестные ключи {lishnie}")
     for k in ("id", "S1", "S2"):
@@ -387,7 +389,8 @@ def iz_slovarya(d):
     _v(isinstance(d["id"], str) and d["id"].replace("_", "").replace("-", "").isalnum(), "карточка: id — буквы, цифры, _ и -")
     v = Variant(id=d["id"], S1=_sobrat(Pravila, d["S1"], "S1"), S2=_sobrat(Pravila, d["S2"], "S2"),
                 opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")),
-                dividendy=_znach(bool, d.get("dividendy", False), "карточка.dividendy"))
+                dividendy=_znach(bool, d.get("dividendy", False), "карточка.dividendy"), den=_znach(str, d.get("den", "fajl"), "карточка.den"))
+    _v(v.den in DEN, f"карточка.den: {v.den!r} не из {DEN}")
     proverit(v.S1, "S1")
     proverit(v.S2, "S2")
     return v
@@ -403,7 +406,7 @@ def v_slovar(v):
 
 
 def _bez_novyh_umolchanij(d):
-    """K16: поля, добавленные после кругов 1–2, при значении по умолчанию не входят в хэш — хэши прежних вариантов не меняются."""
+    """K16, K17: поля, добавленные после кругов 1–2, при значении по умолчанию не входят в хэш — хэши прежних вариантов не меняются."""
     d = json.loads(json.dumps(d))
     for sid in ("S1", "S2"):
         if d[sid]["vhod"].get("baza") == "cena":
@@ -412,6 +415,8 @@ def _bez_novyh_umolchanij(d):
             d[sid]["dop"].pop("rezhim_vol_min", None)
     if d.get("dividendy") is False:
         del d["dividendy"]
+    if d.get("den") == "fajl":                      # K17
+        del d["den"]
     return d
 
 
