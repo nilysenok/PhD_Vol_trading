@@ -118,6 +118,98 @@ def test_read_dev_never_returns_rows_after_cut(tmp_path) -> None:
     assert got["date"].max() == D("2021-12-31") and len(got) == 2
 
 
+def _syn_raw():
+    """Синтетическое сырьё: календарь 2020 (рабочие дни), Yahoo-ряд brent (метка = день закрытия США), месячный cpi_ru (метки — начала месяцев), пустая rv_moex."""
+    from types import SimpleNamespace
+    cal = pd.bdate_range("2020-01-01", "2020-04-30")
+    y = pd.DataFrame({"date": cal, "close": np.arange(1.0, len(cal) + 1)})
+    m = pd.DataFrame({"date": pd.to_datetime(["2020-01-01", "2020-02-03", "2020-03-02"]), "value": [1.0, 2.0, 3.0]})
+    return SimpleNamespace(cal=pd.DatetimeIndex(cal), yraw={"brent": y}, mraw={"cpi_ru": m}, rvm=pd.DataFrame({"date": cal}))
+
+
+def _leaks(mode: str, d: pd.Timestamp, key: str, table) -> bool:
+    """Значение на d из полного сырья ≠ значению из сырья, доступного на d (усечение `raw.cut_raw`): признак заглядывает."""
+    full, cut = _syn_raw(), raw.cut_raw(_syn_raw(), d)
+    a = table(full, mode).set_index("date").loc[d, key]
+    b = table(cut, mode).set_index("date").loc[d, key]
+    return not bool(audit.same([a], [b])[0])
+
+
+def test_truncation_on_synthetic_clean_rule_and_leaking_mutant_no_one_day_shift() -> None:
+    """Усечение входов по d на синтетике: правило (метка < d для Yahoo; конец месяца + 30 дней для месячной макро) не зависит от недоступного; мутант «без сдвига на 1 день» (fresh) — заглядывает."""
+    dates = [D("2020-02-03"), D("2020-02-14"), D("2020-03-02"), D("2020-04-01"), D("2020-04-20")]
+    for d in dates:
+        assert not _leaks("rule", d, "brent", raw.yahoo_table)
+        assert not _leaks("rule", d, "cpi_ru", raw.macro_table)
+    assert all(_leaks("fresh", d, "brent", raw.yahoo_table) for d in dates)  # мутант: значение дня d использовано в d
+    assert _leaks("fresh", D("2020-02-03"), "cpi_ru", raw.macro_table)  # мутант: метка начала месяца как дата публикации
+    chg = sum(_leaks("fresh", d, "brent", raw.yahoo_table) for d in dates)
+    assert audit.verdict(1.0, chg, "данные")[0] == "заглядывает" and audit.verdict(1.0, 0, "данные")[0] == "чист"
+
+
+def test_rule_value_is_previous_session_close() -> None:
+    t = raw.yahoo_table(_syn_raw(), "rule").set_index("date")["brent"]
+    cal = _syn_raw().cal
+    assert np.isnan(t.iloc[0]) and (t.iloc[1:].to_numpy() == np.arange(1.0, len(cal))).all()  # на d — закрытие предыдущей сессии, не d
+
+
+def _pr_syn() -> pd.DataFrame:
+    d = pd.bdate_range("2014-01-02", "2021-12-31")
+    return pd.DataFrame({"date": d, "ticker": "A", "tp": d + pd.offsets.BDay(5)}).query("tp <= '2021-12-31'").reset_index(drop=True)
+
+
+def test_h5_window_is_gf175_window_and_not_esy1() -> None:
+    """Окно S0 h5 — окно GF175 (esy 2: t⁺ ≤ 31.12.(A−3)); `spec_for(5)` (esy 1) дало бы окно длиннее на год."""
+    from models_v2.gl3v.lgbm_s0 import fit5
+    from models_v2.gl3v.t3 import eng
+    pr = _pr_syn()
+    w = fit5.window(pr, 2021)
+    assert pr.loc[w, "tp"].max() <= D("2018-12-31") and pr.loc[w, "tp"].max() > D("2018-12-01")
+    assert (w == eng.make_split(pr, 2021, fit5.T5.gf_spec())[0]).all()
+    assert pr.loc[eng.make_split(pr, 2021, fit.spec_for(5))[0], "tp"].max() > D("2019-12-01")  # мутант схемы esy 1 — другое окно
+
+
+def test_h5_test_rows_cover_anchor_and_next_year() -> None:
+    from models_v2.gl3v.lgbm_s0 import fit5
+    pr = _pr_syn()
+    assert set(pr.loc[fit5.test_rows(pr, 2019), "date"].dt.year) == {2019, 2020}
+    assert set(pr.loc[fit5.test_rows(pr, 2017), "date"].dt.year) == {2017, 2018}
+    assert set(pr.loc[fit5.test_rows(pr, 2021), "date"].dt.year) == {2021}  # 2022 вне dev
+
+
+def test_h5_key_changes_with_variant_seed_anchor_and_code() -> None:
+    from models_v2.gl3v.lgbm_s0 import fit5
+    a = fit5.key_of("S0-1", 42, 2019, ["rv"], "d", "c")
+    assert a == fit5.key_of("S0-1", 42, 2019, ["rv"], "d", "c")
+    assert all(a != k for k in (fit5.key_of("S0-2", 42, 2019, ["rv"], "d", "c"), fit5.key_of("S0-1", 43, 2019, ["rv"], "d", "c"), fit5.key_of("S0-1", 42, 2021, ["rv"], "d", "c"),
+                                fit5.key_of("S0-1", 42, 2019, ["rv"], "d", "c2"), fit5.key_of("S0-1", 42, 2019, ["rv", "close"], "d", "c")))
+
+
+def test_pdel_m17_year_known_answer_and_orientation() -> None:
+    from models_v2.gl3v.lgbm_s0 import pdel
+    D2 = pd.DataFrame({"date": pd.to_datetime(["2019-05-06", "2020-05-06"] * 2), "ticker": ["A", "A", "B", "B"], "rv": [1.0, 1.0, 2.0, 2.0]})
+    assert pdel.m17_year(D2, D2["rv"].to_numpy()) == pytest.approx(0.0, abs=1e-12)
+    f = D2["rv"].to_numpy() * 2.0  # прогноз вдвое выше факта: r = 0,5 → r − ln r − 1
+    assert pdel.m17_year(D2, f, 2019) == pytest.approx(0.5 + np.log(2.0) - 1.0)
+    assert pdel.m17_year(D2, D2["rv"].to_numpy() / 2.0, 2019) == pytest.approx(2.0 - np.log(2.0) - 1.0)  # перепутанная ориентация даёт другое число
+
+
+def test_half_ensemble_requires_identical_keys_and_is_geometric_mean() -> None:
+    from models_v2.gl3v.lgbm_h5c import rows as HR
+    b = pd.DataFrame({"date": pd.to_datetime(["2019-01-02", "2019-01-03"]), "ticker": "A", "rv": 1.0, "tp": pd.NaT, "f": [1.0, 4.0]})
+    c = b.assign(f=[4.0, 1.0])
+    assert HR.ens_raw([b], [c])[0]["f"].tolist() == [2.0, 2.0]
+    with pytest.raises(ValueError):
+        HR.ens_raw([b], [c.iloc[::-1].reset_index(drop=True)])
+
+
+def test_cli_h5_modes() -> None:
+    assert CLI.parse(["--data-root", "x", "--known-h5"])[0] == "--known-h5"
+    assert CLI.parse(["--data-root", "x", "--noexcl"])[0] == "--noexcl"
+    assert CLI.parse(["--data-root", "x", "--score", "5"])[1]["score"] == 5
+    assert CLI.parse(["--data-root", "x", "--fit", "S0-1", "--h", "5"])[1]["h"] == 5
+
+
 def test_cli_refuses_gate_full_and_unknown() -> None:
     for a in (["--gate", "--audit"], ["--full", "--data-root", "x", "--audit"], ["--data-root", "x", "--audit", "--zzz"], ["--audit"]):
         assert CLI.parse(a)[0] is None

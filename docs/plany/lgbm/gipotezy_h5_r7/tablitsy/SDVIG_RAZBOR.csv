@@ -1,0 +1,13 @@
+признак,Д1 по корреляции пройдена,усечение: значение на d не меняется (40 дат),"corr k=+1 приращения, цель А",из них внешняя часть,из них реализованная часть,в расчёт
+lnrvi,True,True,,,,True
+prem5,False,True,0.233595,-0.035693,0.311472,False
+prem22,True,True,0.070655,-0.035693,0.252253,True
+drvi5,True,True,,,,True
+drvi22,True,True,,,,True
+imx_r1,True,True,,,,True
+imx_r5,True,True,,,,True
+imx_r22,True,True,,,,True
+usd5,True,True,,,,True
+vix1,True,True,,,,True
+ovx1,True,True,,,,True
+brent5,True,True,,,,True

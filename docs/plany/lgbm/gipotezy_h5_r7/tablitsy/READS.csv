@@ -1,0 +1,11 @@
+file,bound,rows
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/data/regen/features_pit_v3.parquet,date ≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/moex_volatility/data/features/features_all.parquet,date ≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v/moex_volatility/data/features/features_all.parquet,≤ 2021-12-31,32426
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/DEFEKT/PARY.csv,"PARY.csv, h = 5",69
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/cbr_usd_rub_official.csv,date ≤ 2021-12-31 (предикат при чтении),1973
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/fred_DCOILBRENTEU.csv,date ≤ 2021-12-31 (предикат при чтении),2077
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/fred_OVXCLS.csv,date ≤ 2021-12-31 (предикат при чтении),2058
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/fred_VIXCLS.csv,date ≤ 2021-12-31 (предикат при чтении),2056
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/iss_IMOEX_history.csv,date ≤ 2021-12-31 (предикат при чтении),2056
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_lgbm/data/regen/gl3v_lgbm/vneshnie/iss_RVI_history.csv,date ≤ 2021-12-31 (предикат при чтении),2047

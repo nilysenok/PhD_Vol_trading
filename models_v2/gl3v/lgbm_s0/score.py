@@ -96,10 +96,32 @@ def build(root) -> dict:
             if v == "S0-0":
                 r["итог"] = "с утечкой, не кандидат"
             rows, verds = rows + [r], verds + vr
-        r, vr = H.judge(e, S, f"{v}.memx", f"{v} членом (F3x, MONx, {v}) против ENS.Kx", v + "x", None, None, "ENS.Kx")
+        ctl = [f"{CTL[v]}.solo"] if v in CTL else None  # критерий карточек S0-*: «сам по себе» — R2 к F3 с исключением (под теми же слоями)
+        r, vr = H.judge(e, S, f"{v}.solo", f"{v} сама против F3x сама (критерий карточки)", v + "f", ctl, None, "F3x.solo")
+        if v == "S0-0":
+            r["итог"] = "с утечкой, не кандидат"
         rows, verds = rows + [r], verds + vr
+        for kind, an in (("solo", "F3x.solo"), ("memx", None)):  # таблица Кx (DOPOLNENIE разд. 1): база ENS.Kx, контроль S0-2 той же строки
+            ctl = [f"{CTL[v]}.{kind}"] if v in CTL else None
+            lab = f"{v} сама против ENS.Kx" if kind == "solo" else f"{v} членом (F3x, MONx, {v}) против ENS.Kx"
+            r, vr = H.judge(e, S, f"{v}.{kind}", lab, v + "x", ctl, an, "ENS.Kx")
+            if v == "S0-0":
+                r["итог"] = "с утечкой, не кандидат"
+            rows, verds = rows + [r], verds + vr
     leak = {f"{k}": WV.met(D, S, "S0-1.solo", "S0-0.solo", seeds=False)["gain_pct"] if k == "solo" else WV.met(D, S, "S0-1.member", "S0-0.member", seeds=False)["gain_pct"] for k in ("solo", "member")}
-    return {"rows": pd.DataFrame(rows), "verdict": pd.DataFrame(verds), "leak_gain_pct": leak, "S": S, "e": e, "series": ser}
+    return {"rows": pd.DataFrame(rows), "verdict": pd.DataFrame(verds), "leak_gain_pct": leak, "S": S, "e": e, "series": ser, "raw": raw_table(D, ser, xx, n_s, root)}
+
+
+def raw_table(D: pd.DataFrame, ser: dict, xx: dict, n_s: dict, root) -> pd.DataFrame:
+    """Сырые ряды dev (до слоёв): М17 за dev и по годам — геометрическое среднее зёрен и каждое зерно; для сравнения F3 / MON (сохранённые), F3x / MONx. Это справка о «сыром» уровне (печатный ряд — в S0_PDELENIE)."""
+    from models_v2.gl3v.lgbm_s0 import pdel
+    cols = {"F3 (сохранённый, 3 зерна)": D["f3"].to_numpy(float), "MON (сохранённый, 3 зерна)": D["mon"].to_numpy(float), "F3x (с исключением)": xx["F3x"][0], "MONx (с исключением)": xx["MONx"][0]}
+    for v in VARS:
+        frames, _ = fit.load(root, v, 22, "P")
+        cols[f"{v} (3 зерна)"] = ser[v]
+        cols.update({f"{v} зерно {s}": E.align(D, frames[s]) for s in SEEDS})
+    rows = [{"ряд": k, "M17 dev": pdel.m17_year(D, f), **{str(y): pdel.m17_year(D, f, y) for y in fit.YEARS}} for k, f in cols.items()]
+    return pd.DataFrame(rows)
 
 
 def main(mode: str, o: dict, repo) -> int:
@@ -112,13 +134,25 @@ def main(mode: str, o: dict, repo) -> int:
     if mode == "--status":
         for v in VARS:
             for h in (22, 5):
-                n = len(list(Path(fit.OUT).glob(f"{v}.h{h}.P.*.json")))
+                n = len(list(Path(fit.OUT).glob(f"{v}.h{h}.{'P' if h == 22 else 'G'}.*.json")))
                 print(f"{v} h{h}: готово шагов (json) {n}")
         return 0
+    if mode == "--known-h5" or o["score"] == 5:
+        from models_v2.gl3v.lgbm_s0 import score5
+        return score5.main(mode, o, repo)
+    if o["score"] != 22:
+        print("отказ: счёт h1 в этом листе не реализован (справочно, необязателен)")
+        return 2
+    from models_v2.gl3v.lgbm_s0 import pdel
     R = build(root)
     DOC.mkdir(parents=True, exist_ok=True)
     R["rows"].to_csv(DOC / "S0_DEV_H22.csv", index=False, float_format="%.6f")
     R["verdict"].to_csv(DOC / "S0_USLOVIYA_H22.csv", index=False)
+    pt = pdel.table(root, R["e"].D)
+    pt.to_csv(DOC / "S0_PDELENIE.csv", index=False, float_format="%.6f")
+    R["raw"].to_csv(DOC / "S0_SYROJ_H22.csv", index=False, float_format="%.6f")
+    print(R["raw"].to_string())
     print(R["rows"].to_string())
     print("утечка: S0-0 против S0-1, эффект %:", R["leak_gain_pct"])
+    print(pt.to_string())
     return 0

@@ -1,8 +1,9 @@
 """CLI листа В15-S0. Из корня копии:
 
 python3 -W ignore -m models_v2.gl3v.lgbm_s0 --data-root R MODE
-MODE: --audit | --fit ВАРИАНТ --h H [--seed S] [--scheme P|D] [--budget МИН] | --status | --known | --score H
---audit — аудит 211 внешних признаков, запись `docs/plany/lgbm/s0/AUDIT_*.csv`; --fit — обучение недостающих шагов (rc 3 — повторить); --known — известные ответы;
+MODE: --audit | --fit ВАРИАНТ --h H [--seed S] [--scheme P|D|E1] [--budget МИН] | --status | --known | --known-h5 | --score 22|5 [--scheme E1] | --noexcl
+--audit — аудит 211 внешних признаков, запись `docs/plany/lgbm/s0/AUDIT_*.csv`; --fit — обучение недостающих шагов (rc 3 — повторить; h5: схема P = окно GF175 `fit5`, E1 = окно карточек `fit5e`);
+--known — известные ответы h22 (ENS.K, печатный S0); --known-h5 — GF175, H5-7.SREZ и печатный S0 h5 (побитно); --noexcl — справочный прогон S0-0 h22 seed 42 без исключения пар IRAO;
 `--gate`, `--full` и неизвестное — отказ (rc 2) без чтения и записи. Только dev (t⁺ ≤ 31.12.2021).
 """
 from __future__ import annotations
@@ -10,7 +11,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-MODES = ("--audit", "--status", "--known")
+MODES = ("--audit", "--status", "--known", "--known-h5", "--noexcl")
 VARIANTS = ("S0-0", "S0-1", "S0-2", "S0-3")
 
 
@@ -33,7 +34,7 @@ def parse(a: list) -> tuple:
             o["h"], i = int(nxt), i + 1
         elif x == "--seed" and nxt in ("42", "43", "44"):
             o["seed"], i = int(nxt), i + 1
-        elif x == "--scheme" and nxt in ("P", "D"):
+        elif x == "--scheme" and nxt in ("P", "D", "E1"):
             o["scheme"], i = nxt, i + 1
         elif x == "--data-root" and nxt:
             o["root"], i = nxt, i + 1
@@ -59,9 +60,18 @@ def main(a: list) -> int:
             print(f"{k}: {v}")
         return 0
     from models_v2.gl3v.lgbm_s0 import fit
+    if mode == "--noexcl":
+        from models_v2.gl3v.lgbm_s0 import fit5
+        done, total, sec = fit5.run_noexcl(o["root"], 60.0 * o["budget"])
+        print(f"S0-0 h22 P без исключения seed 42: шагов {done}/{total}, {sec:.0f} с")
+        return 0 if done == total else 3
     if mode == "--fit":
         seeds = fit.SEEDS if o["seed"] is None else (o["seed"],)
-        done, total, sec = fit.run(o["root"], o["variant"], o["h"], seeds, 60.0 * o["budget"], o["scheme"])
+        if o["h"] == 5:
+            from models_v2.gl3v.lgbm_s0 import fit5, fit5e
+            done, total, sec = (fit5e if o["scheme"] == "E1" else fit5).run(o["root"], o["variant"], seeds, 60.0 * o["budget"])
+        else:
+            done, total, sec = fit.run(o["root"], o["variant"], o["h"], seeds, 60.0 * o["budget"], o["scheme"])
         print(f"{o['variant']} h{o['h']}: шагов {done}/{total}, {sec:.0f} с" + ("" if done == total else "; повторить команду"))
         return 0 if done == total else 3
     from models_v2.gl3v.lgbm_s0 import score
