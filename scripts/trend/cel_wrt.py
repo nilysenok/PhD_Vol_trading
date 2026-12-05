@@ -1,0 +1,96 @@
+"""Т-004, Л24: исправленная доля прибыльных дней («Уточнения 4» карточки) и производные столбцы реестра: wr_t, lag_wr_t, mera_t, K_t.
+
+Дефект (замечание П12): у бумаги, ни разу не бывшей в позиции в окне оценки, доля прибыльных дней считалась нулём и входила в среднее по бумагам (при отборе бумаг это занижало показатель).
+Исправление: wr_t — среднее по бумагам, у которых в окне были дни в позиции (|позиция| > 0); бумага с днями в позиции, но без прибыльных дней, входит нулём. Без отбора (все бумаги торгуют) wr_t = wr.
+Остальное — как раньше: lag_wr_t = max(0; (цель − wr_t)/цель); mera_t — наибольшее из lag_sharpe, lag_ret, lag_dd, lag_wr_t; K_t — среднее mera_t по точке и её соседям (те же соседи, что у K).
+Прежние столбцы и строки реестра не меняются: новые столбцы дописываются в конец (`add_columns`, текстовая правка).
+"""
+from __future__ import annotations
+
+import csv
+import io
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_dannye as D  # noqa: E402
+import cel_metr as M  # noqa: E402
+
+WRT_COLS = ["wr_t", "lag_wr_t", "mera_t", "K_t"]
+
+
+def in_position(w, rows, j):
+    """У бумаги j (Wide) в окне rows были дни в позиции."""
+    m = rows & w.M[:, j]
+    return bool((np.abs(w.P[m, j]) > 0).any())
+
+
+def wr_pair(w, rows, tickers=D.TICKERS):
+    """(wr, wr_t) окна: wr — прежнее среднее по всем бумагам с ≥ 30 днями окна (как `a_itog_lib.agg_indicators`); wr_t — только по бумагам, у которых были дни в позиции.
+    Нет ни одной бумаги в позиции — wr_t = 0 (пустая лента: хуже всего, не NaN)."""
+    tr = M.ticker_rows(w, rows, tickers)
+    allw = [float(r.win_rate) for r in tr.itertuples()]
+    got = [float(r.win_rate) for r in tr.itertuples() if in_position(w, rows, tickers.index(r.ticker))]
+    return (float(np.mean(allw)) if allw else float("nan")), (float(np.mean(got)) if got else 0.0)
+
+
+def wr_t(w, rows, tickers=D.TICKERS):
+    return wr_pair(w, rows, tickers)[1]
+
+
+def lag_wr_t(strat, x):
+    t = M.TARGETS[strat]["wr"]
+    return max(0.0, (t - x) / t)
+
+
+def mera_t(lag_sharpe, lag_ret, lag_dd, lag_wr):
+    """Мера стратегии с исправленной долей прибыльных дней — наибольшее из четырёх отставаний."""
+    return max(lag_sharpe, lag_ret, lag_dd, lag_wr)
+
+
+def columns_of(strat, wr, lag_sharpe, lag_ret, lag_dd):
+    """{wr_t, lag_wr_t, mera_t} по значению wr_t и прежним отставаниям (K_t — по соседям, отдельно)."""
+    lw = lag_wr_t(strat, wr)
+    return {"wr_t": wr, "lag_wr_t": lw, "mera_t": mera_t(lag_sharpe, lag_ret, lag_dd, lw)}
+
+
+def k_t(mera_by_name, neighbours_by_name):
+    """K_t = среднее mera_t по точке и её соседям (меньше — лучше); соседи — те же, что у K."""
+    return M.k_values(mera_by_name, neighbours_by_name)
+
+
+def neighbours_of(name, krug):
+    """Имена соседей точки для K — по сетке её круга (как при счёте K этого круга)."""
+    import cel_grid as G
+    import cel_grid2 as G2
+    import cel_grid3 as G3
+    import cel_grid4 as G4
+    import cel_grid5 as G5
+    import cel_grid6 as G6
+    if krug == 1:
+        return [x.name for x in G.neighbours(G.by_name()[name])]
+    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6}[krug].neighbours_names(name)
+
+
+def k_t_all(df):
+    """{имя: K_t} по строкам реестра df (столбцы name, krug, mera_t): соседи — по сетке круга строки."""
+    mera = dict(zip(df["name"], df["mera_t"]))
+    krug = df["krug"].fillna(1).astype(int) if "krug" in df else None
+    return k_t(mera, {n: neighbours_of(n, int(k)) for n, k in zip(df["name"], krug)})
+
+
+def add_columns(path, cols):
+    """Добавить в конец реестра столбцы cols = {столбец: {имя точки: значение}}: заголовок и каждая строка получают `,значение`; текст прежних столбцов не меняется.
+    Повтор (столбец уже есть) или нет значения для имени — отказ."""
+    raw = Path(path).read_bytes()
+    lines = raw.split(b"\n")
+    head = lines[0].decode("utf-8").split(",")
+    if not raw.endswith(b"\n") or set(cols) & set(head):
+        raise SystemExit("реестр: столбцы уже есть либо нет перевода строки в конце файла")
+    out = [lines[0] + b"," + ",".join(cols).encode()]
+    for ln in lines[1:-1]:
+        name = next(csv.reader(io.StringIO(ln.decode("utf-8"))))[1]
+        out.append(ln + b"," + ",".join(f"{v[name]:.10g}" for v in cols.values()).encode())
+    Path(path).write_bytes(b"\n".join(out) + b"\n")

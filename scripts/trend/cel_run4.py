@@ -26,7 +26,8 @@ COLS4 = R2.COLS2 + ["dd_port"]
 
 
 def base_key(pt):
-    return (pt.strat, pt.tf, pt.a, pt.b, pt.filt)
+    kind = getattr(pt, "kind", "eng")
+    return (pt.strat, pt.tf, pt.a, pt.b, pt.filt) + (() if kind == "eng" else (kind,))        # Л24: F (mtf) на H1 не делит состояние с обычной точкой H1 тех же N, b
 
 
 def states(mk, pt, cache=None):

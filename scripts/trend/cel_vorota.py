@@ -17,13 +17,14 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
-import cel_grid5 as G5  # noqa: E402
+import cel_grid6 as G6  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
 import cel_run5 as R5  # noqa: E402
 import cel_sel as SEL  # noqa: E402
+import cel_wrt as W  # noqa: E402
 
 PROPUSK = R.CEL / "propuska.csv"
 VOROTA = R.CEL / "vorota.csv"
@@ -43,7 +44,7 @@ def read_rows(path):
 
 # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
 # (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
-OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7}
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10}                          # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`)
 
 
 def opened_pairs(krug, path=VOROTA):
@@ -64,7 +65,7 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G5.all_by_name5()                                                 # точки кругов 1–5
+    g = G6.all_by_name6()                                                 # точки кругов 1–6
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
         raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–5 или {s4!r} не точка S4 кругов 1–5")
     return g[s3], g[s4]
@@ -127,11 +128,67 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
         if new:
             w.writeheader()
         w.writerow(row)
-    return {**row, **write_dop(vp.parent / DOP_NAME, row, res)}
+    dd = write_dop(vp.parent / DOP_NAME, row, res)
+    if R4.is_nw(p3) or R4.is_nw(p4):                                     # Л24: у пар с отбором бумаг (веса 1/N) рядом — исправленная доля прибыльных дней и планка (иначе wr_t = wr, файл не создаётся)
+        backfill_dop(vp, vp.parent / DOP_NAME, outdir.parent)
+    return {**row, **dd}
 
 
 DOP_NAME = "vorota_dop.csv"
 DOP_COLS = ["num", "time", "s3", "s4", "S3_dd_port", "S4_dd_port"]
+DOP_WRT = ["S3_wr_t", "S4_wr_t", "S3_lag_wr_t", "S4_lag_wr_t", "S3_mera_t", "S4_mera_t", "mera_pair_t", "planka_t"]
+
+
+def read_dop(path):
+    """(заголовок, строки) файла `vorota_dop.csv`; нет файла — (DOP_COLS + DOP_WRT, [])."""
+    p = Path(path)
+    if not p.exists():
+        return DOP_COLS + DOP_WRT, []
+    with open(p, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        return list(rd.fieldnames), list(rd)
+
+
+def wrt_of_opening(row, series_dir):
+    """Исправленные числа открытия (строка `vorota.csv`) по СОХРАНЁННЫМ рядам позиций открытой пары `vorota/<№>/<имя>.parquet` (бары ворот не читаются): wr_t, lag_wr_t, mera_t каждой стратегии,
+    мера пары и планка по исправленной мере (Шарп — из строки открытия). Прежний wr обязан воспроизвестись по ряду (иначе отказ)."""
+    out = {}
+    for s in ("S3", "S4"):
+        wc, _ = R.load_series(Path(series_dir) / f"{row[s.lower()]}.parquet")
+        wr_old, wrt = W.wr_pair(wc, M.rows_of(wc, *WIN))
+        if abs(wr_old - float(row[f"{s}_wr"])) > 1e-6:
+            raise SystemExit(f"vorota_dop: {row[s.lower()]} не воспроизводит wr открытия {row['num']} ({wr_old} != {row[f'{s}_wr']})")
+        lw = W.lag_wr_t(s, wrt)
+        out.update({f"{s}_wr_t": wrt, f"{s}_lag_wr_t": lw, f"{s}_mera_t": W.mera_t(float(row[f"{s}_lag_sharpe"]), float(row[f"{s}_lag_ret"]), float(row[f"{s}_lag_dd"]), lw)})
+    out["mera_pair_t"] = max(out["S3_mera_t"], out["S4_mera_t"])
+    out["planka_t"] = M.planka(out["mera_pair_t"], float(row["S3_sharpe"]), float(row["S4_sharpe"]))
+    return out
+
+
+def backfill_dop(vorota=VOROTA, dop=None, series_root=None):
+    """Дописать в `vorota_dop.csv` столбцы wr_t… всем открытиям, у которых их ещё нет (нет строки — строка создаётся: num, time, s3, s4 из `vorota.csv`). Файл читается заново прямо перед записью,
+    строки, добавленные открытиями, сохраняются; `vorota.csv` не меняется. Возвращает число дополненных открытий."""
+    vorota = Path(vorota)
+    dop = Path(dop) if dop is not None else vorota.parent / DOP_NAME
+    root = Path(series_root) if series_root is not None else vorota.parent / "vorota"
+    done = {d["num"] for d in read_dop(dop)[1] if d.get("mera_pair_t")}
+    new = {r["num"]: wrt_of_opening(r, root / r["num"]) for r in read_rows(vorota) if r["num"] not in done}
+    head, rows = read_dop(dop)                                            # перечитано перед записью
+    head = head + [c for c in DOP_COLS + DOP_WRT if c not in head]
+    by = {d["num"]: d for d in rows}
+    for r in read_rows(vorota):
+        if r["num"] in new:
+            d = by.get(r["num"])
+            if d is None:
+                d = by[r["num"]] = {"num": r["num"], "time": r["time"], "s3": r["s3"], "s4": r["s4"]}
+                rows.append(d)
+            d.update(new[r["num"]])
+    rows.sort(key=lambda d: int(d["num"]))
+    with open(dop, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=head, restval="")
+        w.writeheader()
+        w.writerows(rows)
+    return len(new)
 
 
 def write_dop(path, row, res):
@@ -141,9 +198,9 @@ def write_dop(path, row, res):
     if not dd:
         return {}
     path = Path(path)
-    new = not path.exists()
+    new, head = not path.exists(), read_dop(path)[0]                      # заголовок файла (после Л24 — с wr_t…); новый файл — DOP_COLS + DOP_WRT
     with open(path, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=DOP_COLS)
+        w = csv.DictWriter(f, fieldnames=head, restval="")
         if new:
             w.writeheader()
         w.writerow({"num": row["num"], "time": row["time"], "s3": row["s3"], "s4": row["s4"], **dd})
