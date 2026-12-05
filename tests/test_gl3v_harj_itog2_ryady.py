@@ -19,7 +19,7 @@ def tab(name: str) -> pd.DataFrame:
 
 def test_ryady_file_set_is_exact():
     got = sorted(p.name for p in S.RYADY.iterdir())
-    want = sorted(["README.md"] + [X.name(h, e) for h in H for e in ("parquet", "csv")])
+    want = sorted(["README.md"] + [f(h, e) for f in (X.name, X.name_t) for h in H for e in ("parquet", "csv")])  # 13 файлов: full и отдельный прогон теста 2019
     assert got == want
 
 

@@ -6,7 +6,7 @@ import json
 
 import pandas as pd
 
-from . import i2_dannye as Dn, i2_filtr as F, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+from . import i2_dannye as Dn, i2_filtr as F, i2_metr as M, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
 
 
 def csv(df: pd.DataFrame) -> str:
@@ -48,12 +48,15 @@ def out() -> int:
     for n, t in b["files"].items():
         (S.DOCS / n).write_text(t, encoding="utf-8")
     Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
-    if not (S.RYADY / "README.md").exists():  # выданные потребителям ряды и README с их sha не перезаписываются; расхождение с пересборкой ловит `check`
-        shas = X.write(Zf)
-        (S.RYADY / "README.md").write_text(X.readme(Zf, shas, b["c"].lam, b["c"].param), encoding="utf-8")
+    Zt = {h: b["Z"][("test", h)] for h in S.HORIZONS}
+    if not (S.RYADY / "README.md").exists():  # выданные потребителям ряды full не перезаписываются; расхождение с пересборкой ловит `check`
+        X.write(Zf)
+    X.write_t(Zt)  # ряды отдельного прогона теста 2019 — дополнение к выданным full; README переписывается (sha всех файлов с диска)
+    shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
+    (S.RYADY / "README.md").write_text(X.readme(Zf, Zt, shas, b["c"].lam, b["c"].param), encoding="utf-8")
     S.OUT.mkdir(parents=True, exist_ok=True)
     for h in S.HORIZONS:
-        b["Z"][("test", h)].to_parquet(S.test_out(h), index=False)
+        Zt[h].to_parquet(S.test_out(h), index=False)
     return 0
 
 
@@ -68,7 +71,8 @@ def check(builder=build) -> int:
     shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
     rd = S.RYADY / "README.md"
     Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
-    if not rd.exists() or rd.read_text(encoding="utf-8") != X.readme(Zf, shas, b["c"].lam, b["c"].param):
+    Zt = {h: b["Z"][("test", h)] for h in S.HORIZONS}
+    if not rd.exists() or rd.read_text(encoding="utf-8") != X.readme(Zf, Zt, shas, b["c"].lam, b["c"].param):
         bad.append("README.md не равен пересборке (или sha файлов изменился)")
     bad += _series_bad(b)
     print("\n".join(bad) or "check: ок")
@@ -95,6 +99,29 @@ def _series_bad(b: dict) -> list:
         t = S.test_out(h)
         if not t.exists() or not _same(pd.read_parquet(t), b["Z"][("test", h)]):
             bad.append(f"{t.name}: ряд теста 2019 не равен пересборке")
+        bad += _test_files_bad(h, b["Z"][("test", h)])
+    return bad
+
+
+def _test_files_bad(h: int, Zt: pd.DataFrame) -> list:
+    """Файлы `ryady/HARJ_*_T2019_h{h}.*`: равны пересборке (1e-15) и сохранённому ряду `POD/K11` (1e-12), csv = parquet, М17 строк test2019 и val2018 равны движку."""
+    bad, src = [], X.frame_t(Zt)
+    ref = X.frame_t(Dn.stored("test", h))
+    for ext in ("parquet", "csv"):
+        p = S.RYADY / X.name_t(h, ext)
+        if not p.exists():
+            bad.append(f"нет файла {p.name}")
+            continue
+        d = X.read_csv(p) if ext == "csv" else pd.read_parquet(p)
+        try:
+            for r in (src, ref):
+                pd.testing.assert_frame_equal(d[X.COLS_T].reset_index(drop=True), r[X.COLS_T], check_exact=False, rtol=1e-15 if r is src else S.TOL, atol=0, check_dtype=ext == "parquet")
+        except AssertionError as e:
+            bad.append(f"{p.name}: {str(e).splitlines()[0]}")
+            continue
+        for y, rol in X.ROL.items():
+            if abs(M.m17(d[d["rol"] == rol], years=[y]) - M.m17(Zt, years=[y])) > 1e-12:
+                bad.append(f"{p.name}: М17 строк {rol} расходится с движком")
     return bad
 
 

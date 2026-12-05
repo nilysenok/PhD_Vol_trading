@@ -22,6 +22,40 @@ def frame(fr: pd.DataFrame) -> pd.DataFrame:
     return d.sort_values(["ticker", "date"], kind="stable").reset_index(drop=True)
 
 
+COLS_T = COLS + ["rol"]
+ROL = {S.VAL_YEAR: "val2018", S.TEST_YEAR: "test2019"}
+
+
+def name_t(h: int, ext: str) -> str:
+    return f"HARJ_{S.SEL_ID}_T2019_h{h}.{ext}"
+
+
+def is_t(fname: str) -> bool:
+    return "_T2019_" in fname
+
+
+def frame_t(fr: pd.DataFrame) -> pd.DataFrame:
+    """Ряд отдельного прогона: столбцы full + `rol` (год даты прогноза: 2018 — val2018, 2019 — test2019, как в `M.m17(years=[...])`); `step` = 2019 — единственный якорь (обучение t ≤ 31.12.2017, цель ≤ 31.12.2017)."""
+    d = frame(fr.assign(step=S.TEST_YEAR))
+    d["step"] = d["step"].astype("int64")
+    d["rol"] = d["date"].dt.year.map(ROL)
+    assert d["rol"].notna().all(), "в ряду отдельного прогона есть даты не 2018 и не 2019"
+    return d[COLS_T]
+
+
+def write_t(Zt: dict, folder=None) -> dict:
+    """Пишет шесть файлов отдельного прогона (parquet и csv); возвращает {имя файла: sha256}."""
+    folder = folder or S.RYADY
+    folder.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for h in S.HORIZONS:
+        d = frame_t(Zt[h])
+        d.to_parquet(folder / name_t(h, "parquet"), index=False)
+        d.to_csv(folder / name_t(h, "csv"), index=False, date_format="%Y-%m-%d")
+        out |= {n: sha(folder / n) for n in (name_t(h, "parquet"), name_t(h, "csv"))}
+    return out
+
+
 def write(Zf: dict, folder=None) -> dict:
     """Пишет parquet и csv (csv — полная точность, даты ГГГГ-ММ-ДД); возвращает {имя файла: sha256}."""
     folder = folder or S.RYADY
@@ -54,13 +88,43 @@ def tp_2026(d: pd.DataFrame) -> int:
     return int((d["tp"].dt.year >= 2026).sum())
 
 
-def readme(Zf: dict, shas: dict, lam: float, ncoef: int) -> str:
+def section_t(Zt: dict, shas: dict) -> str:
+    """Раздел README про ряды отдельного прогона теста 2019 (числа — из рядов, sha — из файлов)."""
+    fr = {h: frame_t(Zt[h]) for h in S.HORIZONS}
+    cnt = ", ".join(f"h{h} {len(fr[h])} (val2018 {int((fr[h]['rol'] == 'val2018').sum())}, test2019 {int((fr[h]['rol'] == 'test2019').sum())})" for h in S.HORIZONS)
+    q = {r: "; ".join(f"h{h} = {M.m17(fr[h][fr[h]['rol'] == r], years=[y]):.6f}" for h in S.HORIZONS) for y, r in ROL.items()}
+    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if is_t(f))
+    return f"""## Отдельный прогон теста 2019 (ряды для сравнения с бустингами)
+
+Файлы `HARJ_{S.SEL_ID}_T2019_h{{1,5,22}}.parquet` и `.csv` (одни и те же данные) — прогнозы той же версии `{S.SEL_ID}`, но **отдельной оценкой**: модель по каждому тикеру учится один раз на парах с датой 2014–2017 и датой цели ≤ 31.12.2017 (окно 5,5 года от 31.12.2017 назад, без дефектных пар, ≥ 250 пар на бумагу), фильтр тот же; прогнозы 2018 года — валидация, 2019 — тест. Это НЕ строки 2018–2019 рядов full: там модель каждого года переоценивается скользящим окном (модель 2019 учится и на парах с целью в 2018), здесь оценка одна и ни одна пара с целью позже 2017 в обучение не входит. Данные 2020 и позже в файлах нет; отложенная выборка 2026 не открывалась.
+
+Столбцы, типы и порядок — как у рядов full (`ticker, date, tp, f, rv, step, repl`) плюс `rol` (строка): `val2018` — год даты прогноза 2018, `test2019` — 2019 (год по дате прогноза, как в таблицах итога; у строк января 2019 цель может быть в 2019, у конца 2019 — в начале 2020). `step` = 2019 у всех строк — единственный якорь оценки (в терминах full — модель года 2019, учится на t ≤ 31.12.2017; у строк 2018 года это тоже она, не «год даты»). Строк: {cnt}. Строки `rv` ≤ 0 в метрике исключаются функциями проекта, как у full.
+
+Как получить числа теста 2019 (таблицы 3.1, 3.3, 3.5 — М17 по строкам `test2019`) и валидации 2018:
+
+```python
+import pandas as pd
+from models_v2.gl3v.harj_itog.it_metr import m17_of
+d = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_{S.SEL_ID}_T2019_h22.parquet")
+print(m17_of(d[d["rol"] == "test2019"], "full", years=[2019]), m17_of(d[d["rol"] == "val2018"], "full", years=[2018]))  # h22: {M.m17(fr[22][fr[22]['rol'] == 'test2019'], years=[S.TEST_YEAR]):.6f} {M.m17(fr[22][fr[22]['rol'] == 'val2018'], years=[S.VAL_YEAR]):.6f}
+```
+
+Ожидаемые М17: тест 2019 — {q['test2019']}; валидация 2018 — {q['val2018']}.
+
+| файл | sha256 |
+|---|---|
+{sh}
+
+"""
+
+
+def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int) -> str:
     fr = {h: frame(Zf[h]) for h in S.HORIZONS}
     q = "; ".join(f"h{h} = {M.m17(fr[h]):.6f}" for h in S.HORIZONS)
     n = ", ".join(f"h{h} {len(fr[h])}" for h in S.HORIZONS)
     k = ", ".join(f"h{h} {tp_2026(fr[h])}" for h in S.HORIZONS)
     rp = ", ".join(f"h{h} {int(fr[h]['repl'].sum())}" for h in S.HORIZONS)
-    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()))
+    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if not is_t(f))
     return f"""# Ряды прогнозов HAR-J `{S.SEL_ID}` (full, 2017–2025)
 
 Спецификация: HAR-J, оценка по каждому тикеру отдельно (17 регрессий на горизонт и год, {ncoef} параметров на тикер), степень формы λ = {lam:g} (RV^λ на цели и на всех регрессорах; F = ŷ^(1/λ) после фильтра), скачки J_t и лаги 1 и 5, пересекающиеся окна компонент RV (день, 5 и 22 дня, кончаются днём t), скользящее окно оценки 5,5 года, переоценка раз в год (правило `diss`), фильтр карточки круга 3 (`docs/plany/harj/FILTR/PRAVILO_FILTRA.md`). Статус: разработка; отложенная выборка 2026 не открывалась.
@@ -91,11 +155,11 @@ def readme(Zf: dict, shas: dict, lam: float, ncoef: int) -> str:
 
 Окно full проекта — по году ДАТЫ ПРОГНОЗА (2017–2025), поэтому в ряды входят последние дни декабря 2025 года, цель которых закрыта в январе 2026: их `tp` в 2026 (строк: {k}); `rv` в них — уже наблюдённая цель. Для расчёта без этих строк — отбор `tp <= '2025-12-31'`; в метрике проекта они остаются.
 
-## Отдельный прогон теста 2019
+## Тест 2019 и ряды full
 
-В этой папке — только full. Тест 2019 по определению диссертации (обучение 2014–2017, валидация 2018, тест 2019) — отдельные ряды `data/regen/gl3v/HARJ/ITOG2/{S.SEL_ID}.T2019_h{{1,5,22}}.parquet` (столбцы движка; строки 2018 — валидация, 2019 — тест); строки 2019 из full — справочно, это другая оценка.
+Файлы `HARJ_{S.SEL_ID}_h*` выше — только full. Тест 2019 по определению диссертации (обучение 2014–2017, валидация 2018, тест 2019) — отдельный прогон: раздел ниже и файлы `HARJ_{S.SEL_ID}_T2019_h*`; полные столбцы движка — `data/regen/gl3v/HARJ/ITOG2/{S.SEL_ID}.T2019_h{{1,5,22}}.parquet`. Строки 2019 из full — справочно, это другая оценка.
 
-## Самопроверка
+{section_t(Zt, shas)}## Самопроверка
 
 М17 full (среднее по 17 бумагам среднего QLIKE бумаги за 2017–2025; QLIKE = r − ln r − 1, r = rv/f): {q}. Читать ряд и сверять:
 

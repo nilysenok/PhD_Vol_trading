@@ -1,6 +1,6 @@
-# GATES — пакет базовой HAR-J K11.Jl15 (`harj_itog2`), обновлён 04.12.2026, 22:08 по `date` (строки сравнения устойчивости, статус версии)
+# GATES — пакет базовой HAR-J K11.Jl15 (`harj_itog2`), обновлён 05.12.2026 (ряды теста 2019 отдельным прогоном в `ryady/`; G17, G18)
 
-Команды — из корня `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj`, `OMP_NUM_THREADS=2`. Закрыто 16 из 16.
+Команды — из корня `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj`, `OMP_NUM_THREADS=2`. Закрыто 18 из 18. G13 относился к состоянию до 05.12: README с тех пор дополнен разделом про ряды теста 2019 (по заданию владельца), шесть рядов full — прежние (G17).
 
 ## G1 — пересчёт движком равен рядам `POD/K11` и числам `STUPENI.csv` до 1e-12
 CHECK: `python3 -m models_v2.gl3v.harj_itog2.i2_komanda --check` (внутри — `i2_dannye.control`); `docs/plany/harj/ITOG2/KONTROL.json`
@@ -81,3 +81,13 @@ EVIDENCE: сводная таблица — строка 200 (раздел 6 —
 CHECK: `python3 -c "import json;k=json.load(open('docs/plany/harj/ITOG2/KONTROL.json'));print(k['ok'],sorted(k['сравнение']),all(v['ok'] for v in k['сравнение'].values()))"`
 EXPECT: True; шесть версий; True
 EVIDENCE: True ['EXACT', 'K10.Jlag-625', 'K3.S1', 'K5.k1-N-W6', 'K5.k1-W6', 'K9.B60-W55'] True
+
+## G17 — шесть рядов full не изменились (sha256 до и после `--out`)
+CHECK: `cd docs/plany/harj/ITOG2/ryady && shasum -a 256 HARJ_K11.Jl15_h* | diff - <(grep -v T2019 /tmp/sha_full_before.txt) && echo FULL_SAME`
+EXPECT: FULL_SAME
+EVIDENCE: FULL_SAME (h1 csv 27d17573…, parquet 44f79a96…; h5 csv 9dfded6b…, parquet 0eeddbad…; h22 csv 964c04b1…, parquet 8584c5d6…)
+
+## G18 — ряды теста 2019 отдельным прогоном: 13 файлов в `ryady/`, М17 строк test2019 / val2018, csv = parquet, sha в README, `--check`
+CHECK: `python3 -m pytest -q -p no:cacheprovider tests/test_gl3v_harj_itog2_*.py; python3 -m models_v2.gl3v.harj_itog2.i2_komanda --check`
+EXPECT: все тесты пройдены (в том числе 7 новых в `test_gl3v_harj_itog2_ryady_t2019.py`); `check: ок`
+EVIDENCE: 46 passed in 43.20s; `check: ок`, код 0. М17 test2019 0.300500 / 0.406838 / 0.464379, val2018 0.346769 / 0.418673 / 0.425501; строк по 8602 на горизонт
