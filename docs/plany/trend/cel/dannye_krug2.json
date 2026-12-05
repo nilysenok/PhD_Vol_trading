@@ -1,0 +1,236 @@
+{
+ "m10": {
+  "hourly_bars": 291751,
+  "hourly_without_m10": 697,
+  "share_close_same_of_covered": 0.9934582586049324,
+  "m10_bars": 1681743,
+  "by_year": {
+   "2014": {
+    "hourly": 21831,
+    "without_m10": 256,
+    "share_same": 0.978864426419467
+   },
+   "2015": {
+    "hourly": 38134,
+    "without_m10": 260,
+    "share_same": 0.9835243174737287
+   },
+   "2016": {
+    "hourly": 38549,
+    "without_m10": 119,
+    "share_same": 0.9878740567265157
+   },
+   "2017": {
+    "hourly": 38554,
+    "without_m10": 39,
+    "share_same": 0.9943398675840581
+   },
+   "2018": {
+    "hourly": 38862,
+    "without_m10": 6,
+    "share_same": 0.9967829936174594
+   },
+   "2019": {
+    "hourly": 38556,
+    "without_m10": 0,
+    "share_same": 0.9996109554933085
+   },
+   "2020": {
+    "hourly": 38250,
+    "without_m10": 17,
+    "share_same": 1.0
+   },
+   "2021": {
+    "hourly": 39015,
+    "without_m10": 0,
+    "share_same": 1.0
+   }
+  },
+  "by_ticker": {
+   "AFLT": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "ALRS": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "HYDR": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "IRAO": {
+    "hourly": 17018,
+    "without_m10": 4
+   },
+   "LKOH": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "LSRG": {
+    "hourly": 17137,
+    "without_m10": 440
+   },
+   "MGNT": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "MOEX": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "MTLR": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "MTSS": {
+    "hourly": 17099,
+    "without_m10": 4
+   },
+   "NVTK": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "OGKB": {
+    "hourly": 17177,
+    "without_m10": 34
+   },
+   "PHOR": {
+    "hourly": 17161,
+    "without_m10": 167
+   },
+   "RTKM": {
+    "hourly": 17179,
+    "without_m10": 4
+   },
+   "SBER": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "TATN": {
+    "hourly": 17180,
+    "without_m10": 4
+   },
+   "VTBR": {
+    "hourly": 17180,
+    "without_m10": 4
+   }
+  },
+  "m10_first": "2014-06-09 10:00:00",
+  "m10_last": "2021-12-30 18:40:00"
+ },
+ "g": {
+  "S3": {
+   "выбор_2015_2018": {
+    "AFLT": "S3-D-N80-MN-L-f0",
+    "ALRS": "S3-H1-N100-MN-L-mkt",
+    "HYDR": "S3-H4-N40-MN-L-mkt",
+    "IRAO": "S3-D-N55-MN-L-f0",
+    "LKOH": "S3-D-N20-MN-L-f0",
+    "LSRG": "S3-D-N55-MN-L-f0",
+    "MGNT": "S3-H1-N100-MN-L-own",
+    "MOEX": "S3-H1-N400-MN-L-f0",
+    "MTLR": "S3-H1-N200-MN2-L-mkt",
+    "MTSS": "S3-H1-N400-MN2-L-mkt",
+    "NVTK": "S3-D-N40-MN-L-f0",
+    "OGKB": "S3-H1-N200-MN2-L-own",
+    "PHOR": "S3-D-N120-MN-L-f0",
+    "RTKM": "S3-H1-N200-MN2-L-f0",
+    "SBER": "S3-D-N80-MN-L-f0",
+    "TATN": "S3-H4-N120-MN-L-f0",
+    "VTBR": "S3-D-N120-MN2-L-own"
+   },
+   "составная_2019_2021": {
+    "sharpe": 0.324,
+    "ret": 5.552941176470589,
+    "expo": 51.20588235294118,
+    "tpy": 2.5294117647058822,
+    "dd": -27.923529411764708,
+    "wr": 49.42941176470588,
+    "sharpe_next": 0.342,
+    "ret_next": 5.693529411764707,
+    "sharpe_h1": NaN,
+    "sharpe_h2": NaN,
+    "lag_sharpe": 0.4774193548387097,
+    "lag_ret": 0.661406025824964,
+    "lag_wr": 0.042065663474692226,
+    "lag_dd": 0.0,
+    "mera": 0.661406025824964
+   },
+   "общая_точка_2015_2018": "S3-D-N55-MN-L-f0",
+   "общая_2019_2021": {
+    "sharpe": -0.077,
+    "ret": 2.735294117647059,
+    "expo": 59.97647058823529,
+    "tpy": 1.1588235294117646,
+    "dd": -37.349411764705884,
+    "wr": 49.04705882352942,
+    "sharpe_next": -0.078,
+    "ret_next": 2.7294117647058824,
+    "sharpe_h1": NaN,
+    "sharpe_h2": NaN,
+    "lag_sharpe": 1.1241935483870966,
+    "lag_ret": 0.8332137733142038,
+    "lag_wr": 0.04947560419516633,
+    "lag_dd": 0.07018371818641507,
+    "mera": 1.1241935483870966
+   }
+  },
+  "S4": {
+   "выбор_2015_2018": {
+    "AFLT": "S4-H1-p50-m4-L-own",
+    "ALRS": "S4-H4-p20-m6-L-mkt",
+    "HYDR": "S4-H4-p40-m6-L-own",
+    "IRAO": "S4-H1-p50-m10-L-f0",
+    "LKOH": "S4-D-p10-m5-L-own",
+    "LSRG": "S4-D-p20-m2-L-f0",
+    "MGNT": "S4-H1-p50-m4-L-f0",
+    "MOEX": "S4-D-p10-m5-L-f0",
+    "MTLR": "S4-H1-p100-m8-L-own",
+    "MTSS": "S4-D-p20-m2-L-f0",
+    "NVTK": "S4-D-p10-m4-L-mkt",
+    "OGKB": "S4-H1-p50-m10-L-own",
+    "PHOR": "S4-H4-p40-m3-L-f0",
+    "RTKM": "S4-H4-p40-m5-L-mkt",
+    "SBER": "S4-H4-p20-m5-L-f0",
+    "TATN": "S4-D-p20-m4-L-own",
+    "VTBR": "S4-D-p10-m4-L-own"
+   },
+   "составная_2019_2021": {
+    "sharpe": 0.521,
+    "ret": 6.442941176470588,
+    "expo": 46.45882352941177,
+    "tpy": 5.411764705882353,
+    "dd": -26.044117647058822,
+    "wr": 49.8235294117647,
+    "sharpe_next": 0.541,
+    "ret_next": 6.591764705882353,
+    "sharpe_h1": NaN,
+    "sharpe_h2": NaN,
+    "lag_sharpe": 0.43369565217391304,
+    "lag_ret": 0.5646661367249604,
+    "lag_wr": 0.04552625647960344,
+    "lag_dd": 0.0,
+    "mera": 0.5646661367249604
+   },
+   "общая_точка_2015_2018": "S4-H1-p50-m6-L-f0",
+   "общая_2019_2021": {
+    "sharpe": 0.685,
+    "ret": 9.14705882352941,
+    "expo": 50.829411764705874,
+    "tpy": 9.894117647058824,
+    "dd": -28.251764705882355,
+    "wr": 49.83529411764705,
+    "sharpe_next": 0.721,
+    "ret_next": 9.483529411764707,
+    "sharpe_h1": NaN,
+    "sharpe_h2": NaN,
+    "lag_sharpe": 0.2554347826086956,
+    "lag_ret": 0.38195548489666153,
+    "lag_wr": 0.045300878972278746,
+    "lag_dd": 0.008991596638655532,
+    "mera": 0.38195548489666153
+   }
+  }
+ }
+}

@@ -118,10 +118,10 @@ def to_h4(h):
     return out.sort_values(["ticker", "datetime"]).reset_index(drop=True)
 
 
-def day_flags(dates, close):
-    """Флаг по дням: +1 закрытие выше SMA 200 (включая этот день), −1 ниже, 0 — SMA не определена (или равенство)."""
+def day_flags(dates, close, sma_days=SMA_DAYS):
+    """Флаг по дням: +1 закрытие выше SMA (200 дней, круг 2 — 50/100) включая этот день, −1 ниже, 0 — SMA не определена (или равенство)."""
     c = pd.Series(np.asarray(close, float))
-    sma = c.rolling(SMA_DAYS).mean().values
+    sma = c.rolling(sma_days).mean().values
     f = np.sign(np.asarray(close, float) - sma)
     return np.where(np.isnan(sma), 0, f).astype(np.int8)
 
@@ -149,6 +149,7 @@ class Bars:
     cal: np.ndarray
     fown: np.ndarray
     fmkt: np.ndarray
+    v: np.ndarray | None = None          # объём бара (круг 2: подтверждение объёмом)
 
 
 @dataclass
@@ -158,6 +159,7 @@ class Market:
     bars: dict
     cal: dict
     rate: pd.Series | None = None
+    ref: dict | None = None              # опорные дневные ряды для фильтров с другой длиной SMA: {"own": {бумага: (даты, закрытия)}, "idx": (даты, закрытия)}
 
 
 def _bars_of(g, tcol, dflag_dates, dflag, mflag_dates, mflag, daily_tf):
@@ -166,37 +168,80 @@ def _bars_of(g, tcol, dflag_dates, dflag, mflag_dates, mflag, daily_tf):
     strict = not daily_tf
     return Bars(o=g["open"].values.astype(float), h=g["high"].values.astype(float), l=g["low"].values.astype(float), c=g["close"].values.astype(float),
                 day=day, didx=didx.astype(np.int64), days=days, cal=np.zeros(0, np.int64),
-                fown=asof_flag(dflag_dates, dflag, day, strict), fmkt=asof_flag(mflag_dates, mflag, day, strict))
+                fown=asof_flag(dflag_dates, dflag, day, strict), fmkt=asof_flag(mflag_dates, mflag, day, strict),
+                v=g["volume"].values.astype(float) if "volume" in g else None)
 
 
-def build_market(d, h, idx_close, mode="razrabotka", last=None, rate=None):
-    """Рынок из таблиц (чистая функция; настоящий загрузчик — `load_market`, тесты подают синтетику)."""
+def build_market(d, h, idx_close, mode="razrabotka", last=None, rate=None, m10=None):
+    """Рынок из таблиц (чистая функция; настоящий загрузчик — `load_market`, тесты подают синтетику). m10 — 10-минутные бары (ticker, datetime, open…)
+    круга 2: появляется таймфрейм M10 (в `D.TFS` он не входит: круг 1 его не считает)."""
     last = last if last is not None else LAST[mode]
     d, h = d.sort_values(["ticker", "date"]).reset_index(drop=True), h.sort_values(["ticker", "datetime"]).reset_index(drop=True)
     mdates = idx_close.index.values.astype("datetime64[D]")
     mflag = day_flags(mdates, idx_close.values)
     h4 = to_h4(h)
     src = {"D": (d, "date"), "H4": (h4, "datetime"), "H1": (h, "datetime")}
-    bars = {tf: {} for tf in TFS}
+    if m10 is not None:
+        src["M10"] = (m10.sort_values(["ticker", "datetime"]).reset_index(drop=True), "datetime")
+    tfs = tuple(src)
+    bars = {tf: {} for tf in tfs}
+    own = {}
     for t in sorted(d["ticker"].unique()):
         dd = d[d["ticker"] == t]
         ddates = dd["date"].values.astype("datetime64[D]")
+        own[t] = (ddates, dd["close"].values.astype(float))
         dflag = day_flags(ddates, dd["close"].values)
-        for tf in TFS:
+        for tf in tfs:
             df, tcol = src[tf]
             g = df[df["ticker"] == t]
             if len(g):
                 bars[tf][t] = _bars_of(g, tcol, ddates, dflag, mdates, mflag, tf == "D")
-    cal = {tf: np.unique(np.concatenate([b.days for b in bars[tf].values()])) for tf in TFS}
-    for tf in TFS:
+    cal = {tf: np.unique(np.concatenate([b.days for b in bars[tf].values()])) for tf in tfs}
+    for tf in tfs:
         for b in bars[tf].values():
             b.cal = np.searchsorted(cal[tf], b.days)
-    return Market(mode=mode, last=last, bars=bars, cal=cal, rate=rate)
+    return Market(mode=mode, last=last, bars=bars, cal=cal, rate=rate, ref={"own": own, "idx": (mdates, idx_close.values.astype(float))})
 
 
-def load_market(mode="razrabotka", daily=DAILY, hourly=HOURLY, imoex=IMOEX, rate=RATE_MACRO):
+def flag_sma(mk, tf, ticker, kind, sma_days):
+    """Флаги бара для фильтра `kind` ('own' — бумага, 'mkt' — IMOEX) с SMA другой длины (круг 2, семейство D); правило «последний завершённый день» то же."""
+    dates, close = mk.ref["own"][ticker] if kind == "own" else mk.ref["idx"]
+    return asof_flag(dates, day_flags(dates, close, sma_days), mk.bars[tf][ticker].day, tf != "D")
+
+
+M10_DIR = ROOT / "moex_discovery/data/final_v6/candles_10m/stocks"
+
+
+def read_m10(mode, tickers=None, base=M10_DIR):
+    """10-минутные бары бумаг (столбец `timestamp`), обрез при чтении `timestamp < день после последнего дня режима`; режим торгов — как у часовых рядов:
+    бары с часом 10…18 (без утреннего аукциона 9:50 и вечерней сессии; сверка с часовыми — `m10_consistency`). Столбцы: ticker, datetime, open…volume."""
+    last = last_day(mode)
+    out = []
+    for t in (tickers or TICKERS):
+        x = pd.read_parquet(Path(base) / f"{t}.parquet", filters=_cut_filter("timestamp", last))
+        _guard(x["timestamp"], last, f"10-минутные бары {t}")
+        x = x[x["timestamp"].dt.hour.between(10, 18)].rename(columns={"timestamp": "datetime"})
+        out.append(x.assign(ticker=t))
+    return pd.concat(out, ignore_index=True)
+
+
+def m10_consistency(m10, h):
+    """Часовой бар против агрегата 10-минутных баров того же часа: покрытие и доля совпадений закрытий (по годам и по бумагам)."""
+    a = m10.assign(hb=m10["datetime"].dt.floor("h")).groupby(["ticker", "hb"]).agg(c=("close", "last"), n=("close", "size")).reset_index()
+    j = h[["ticker", "datetime", "close"]].merge(a, left_on=["ticker", "datetime"], right_on=["ticker", "hb"], how="left")
+    ok = j["c"].notna()
+    same = (j["close"] - j["c"]).abs() <= 1e-6
+    yr = j["datetime"].dt.year
+    return {"hourly_bars": len(j), "hourly_without_m10": int((~ok).sum()), "share_close_same_of_covered": float(same[ok].mean()), "m10_bars": len(m10),
+            "by_year": {int(y): {"hourly": int((yr == y).sum()), "without_m10": int(((~ok) & (yr == y)).sum()), "share_same": float(same[ok & (yr == y)].mean())}
+                        for y in sorted(yr.unique())},
+            "by_ticker": {t: {"hourly": int((j["ticker"] == t).sum()), "without_m10": int(((~ok) & (j["ticker"] == t)).sum())} for t in sorted(j["ticker"].unique())},
+            "m10_first": str(m10["datetime"].min()), "m10_last": str(m10["datetime"].max())}
+
+
+def load_market(mode="razrabotka", daily=DAILY, hourly=HOURLY, imoex=IMOEX, rate=RATE_MACRO, m10=False):
     d, h = read_bars(mode, daily, hourly)
-    return build_market(d, h, read_imoex(mode, imoex), mode, last_day(mode), read_rate(mode, rate))
+    return build_market(d, h, read_imoex(mode, imoex), mode, last_day(mode), read_rate(mode, rate), read_m10(mode) if m10 else None)
 
 
 def consistency(d, h):

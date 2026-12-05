@@ -1,5 +1,6 @@
-"""Т-004, Л19: движок изменённых правил S3/S4. Команды: `--run krug1` (счёт 300 точек на разработке ≤ 30.12.2021), `--vorota <S3> <S4>` (открытие ворот
-по пропуску дирижёра; в Л19 не запускалась), `--check` (пересборка CEL_KRUG1.md, сверка с реестром, якорь на позициях диссертации)."""
+"""Т-004, Л19–Л20: движок изменённых правил S3/S4. Команды: `--run krug1` (300 точек круга 1 на разработке ≤ 30.12.2021), `--run krug2` (точки круга 2, семейства A–H),
+`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–2; в Л19–Л20 не запускалась), `--check` (пересборка CEL_KRUG1.md и CEL_KRUG2.md,
+сверка с реестром, якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
 import argparse
@@ -11,9 +12,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_doc as DOC  # noqa: E402
+import cel_doc2 as DOC2  # noqa: E402
 import cel_grid as G  # noqa: E402
+import cel_grid2 as G2  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
+import cel_run2 as R2  # noqa: E402
+import cel_sel as SEL  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
 # Известные ложные предупреждения Accelerate (matmul на macOS): только это сообщение, остальное не глушится.
@@ -46,16 +51,49 @@ def write_dannye(d, h, idx, rate):
 
 
 def cmd_doc():
-    """Перегенерировать dannye.json (данные разработки) и CEL_KRUG1.md из реестра (после правки текста выводов или отчёта о данных)."""
+    """Перегенерировать dannye.json (данные разработки) и CEL_KRUG1.md (и CEL_KRUG2.md, если круг 2 посчитан) из реестра (после правки текста выводов)."""
     d, h, idx, rate, _ = load_dev()
     write_dannye(d, h, idx, rate)
-    DOC.DOC.write_text(DOC.build(R.read_reestr()), encoding="utf-8")
+    df = R.read_reestr()
+    DOC.DOC.write_text(DOC.build(R2.split_reestr(df)[0]), encoding="utf-8")
     print("CEL_KRUG1.md пересобран")
+    if DOC2.DANNYE2.exists():
+        DOC2.DOC2.write_text(DOC2.build(df), encoding="utf-8")
+        print("CEL_KRUG2.md пересобран")
+
+
+def cmd_run2():
+    """Круг 2: 141 точка на разработке (≤ 30.12.2021), оба исполнения; дозапись в реестр, выбор G, ряды лучших точек, CEL_KRUG2.md."""
+    df0 = R.read_reestr() if R.REESTR.exists() else None
+    if df0 is None or len(R2.split_reestr(df0)[0]) != 300:
+        raise SystemExit("--run krug2: нужен реестр круга 1 (300 точек)")
+    d1, d2 = R2.split_reestr(df0)
+    if len(d2):
+        raise SystemExit(f"{R.REESTR}: круг 2 уже записан ({len(d2)} точек); реестр только дополняется")
+    d, h = D.read_bars("razrabotka")
+    idx, rate, m10 = D.read_imoex("razrabotka"), D.read_rate("razrabotka"), D.read_m10("razrabotka")
+    mk = D.build_market(d, h, idx, "razrabotka", D.last_day("razrabotka"), rate, m10)
+    gchoice, ginfo = R2.g_choice(mk, rate)
+    SEL.save_g(SEL.GFILE, gchoice, {"окно": "2015-01-05 … 2021-12-30 (разработка)", "справка": ginfo})
+    df2 = R2.run_krug2(mk, rate, d1, gchoice)
+    R2.append_reestr2(df2)
+    df = R.read_reestr()
+    DOC2.DANNYE2.write_text(json.dumps({"m10": D.m10_consistency(m10, h), "g": ginfo}, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    pts = G2.all_by_name()
+    names = {n for pair in DOC2.named2(df).values() for n in pair} | {n for s in ("S3", "S4") for n in DOC2.best2(df, s).head(10)["name"]}
+    for n in sorted(names):
+        if not (R.CEL / n / "daily.parquet").exists():
+            wc, wn = R2.wides2(mk, pts[n], gchoice)
+            R.save_series(R.CEL / n / "daily.parquet", wc, wn)
+    DOC2.DOC2.write_text(DOC2.build(df), encoding="utf-8")
+    print(f"посчитано {len(df2)} точек круга 2; допущено {int(df2['admitted'].sum())}; названо: {DOC2.named2(df)}")
 
 
 def cmd_run(what):
+    if what == "krug2":
+        return cmd_run2()
     if what != "krug1":
-        raise SystemExit("--run: пока только krug1")
+        raise SystemExit("--run: krug1 или krug2")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -122,16 +160,50 @@ def check_saved(df, kr):
     return bad
 
 
+def check_reestr2(d1, d2):
+    """Круг 2: имена и порядок — как в сетке (141), номера подряд после круга 1, K по соседям (базы — круг 1), мера, допуск, веса."""
+    bad = []
+    if list(d2["name"]) != [p.name for p in G2.krug2()] or list(d2["num"]) != list(range(len(d1) + 1, len(d1) + len(d2) + 1)):
+        bad.append("реестр круга 2: имена или номера не равны сетке круга 2")
+        return bad
+    mera = {**dict(zip(d1["name"], d1["mera"])), **dict(zip(d2["name"], d2["mera"]))}
+    k = {n: sum([mera[n]] + [mera[m] for m in G2.neighbours_names(n)]) / (1 + len(G2.neighbours_names(n))) for n in d2["name"]}
+    if max(abs(d2["K"] - d2["name"].map(k))) > 1e-9:
+        bad.append("реестр круга 2: K не совпадает с пересчётом по соседям")
+    if max(abs(d2["mera"] - d2[["lag_sharpe", "lag_ret", "lag_dd", "lag_wr"]].max(axis=1))) > 1e-9:
+        bad.append("реестр круга 2: мера не равна наибольшему из четырёх отставаний")
+    if list(d2["admitted"]) != [M.admitted(r.sharpe, r.sharpe_h1, r.sharpe_h2, r.sharpe_next) for r in d2.itertuples()]:
+        bad.append("реестр круга 2: допуск не совпадает с пересчётом")
+    pts = {p.name: p for p in G2.krug2()}
+    if list(d2["wts"]) != [pts[n].wts for n in d2["name"]] or list(d2["fam"]) != [pts[n].fam for n in d2["name"]]:
+        bad.append("реестр круга 2: семейство или веса не совпадают с сеткой")
+    return bad
+
+
+def check_g_file():
+    """Файл выбора G: каждая бумага — точка «только длинные» круга 1 своей стратегии."""
+    ch, pts = SEL.load_g(), G.by_name()
+    return [f"g_vybor.json: {s} {t}: {n}" for s in ("S3", "S4") for t, n in ch[s].items() if n not in pts or pts[n].shorts or pts[n].strat != s] + \
+           [f"g_vybor.json: {s}: бумаг {len(ch[s])}, а не 17" for s in ("S3", "S4") if len(ch[s]) != M.NT]
+
+
 def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
         df = R.read_reestr()
-        bad += check_reestr(df)
+        d1, d2 = R2.split_reestr(df)
+        bad += check_reestr(d1)
         bad += check_saved(df, D.read_rate("razrabotka"))
-        if DOC.DOC.exists() and DOC.DOC.read_text(encoding="utf-8") != DOC.build(df):
+        if DOC.DOC.exists() and DOC.DOC.read_text(encoding="utf-8") != DOC.build(d1):
             bad.append("CEL_KRUG1.md не совпадает с пересборкой из реестра")
         elif not DOC.DOC.exists():
             bad.append("CEL_KRUG1.md нет")
+        if len(d2):
+            bad += check_reestr2(d1, d2) + check_g_file()
+            if not DOC2.DOC2.exists():
+                bad.append("CEL_KRUG2.md нет")
+            elif not bad and DOC2.DOC2.read_text(encoding="utf-8") != DOC2.build(df):
+                bad.append("CEL_KRUG2.md не совпадает с пересборкой из реестра")
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
     for b in bad:
@@ -146,7 +218,7 @@ def main(argv=None):
     ap.add_argument("--run", metavar="KRUG")
     ap.add_argument("--vorota", nargs=2, metavar=("S3", "S4"))
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json и CEL_KRUG1.md из реестра")
+    ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json, CEL_KRUG1.md и CEL_KRUG2.md из реестра")
     a = ap.parse_args(argv)
     if a.check:
         cmd_check()

@@ -15,9 +15,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
-import cel_grid as G  # noqa: E402
+import cel_grid2 as G2  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
+import cel_run2 as R2  # noqa: E402
+import cel_sel as SEL  # noqa: E402
 
 PROPUSK = R.CEL / "propuska.csv"
 VOROTA = R.CEL / "vorota.csv"
@@ -48,18 +50,24 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G.by_name()
+    g = G2.all_by_name()                                                  # точки кругов 1–2
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 круга 1 или {s4!r} не точка S4 круга 1")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–2 или {s4!r} не точка S4 кругов 1–2")
     return g[s3], g[s4]
 
 
-def eval_pair(mk, kr, p3, p4, outdir=None):
-    """Показатели двух точек на воротах. Возвращает словарь {strat: показатели} и мера пары (доля)."""
+def needs_m10(*pts):
+    return any(getattr(p, "tf", "") == "M10" for p in pts)
+
+
+def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
+    """Показатели двух точек на воротах. Возвращает словарь {strat: показатели} и мера пары (доля). Точка G берёт параметры по бумагам из сохранённого файла выбора
+    (сделанного на разработке); отбор бумаг семейства E на воротах идёт по тем же правилам «только прошлое»."""
     win = {"full": WIN}
     res = {}
+    gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R.wides(mk, pt)
+        wc, wn = R2.wides2(mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
         res[pt.strat] = r
         if outdir is not None:
@@ -67,7 +75,7 @@ def eval_pair(mk, kr, p3, p4, outdir=None):
     return res, max(res["S3"]["mera"], res["S4"]["mera"])
 
 
-def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.load_market, kr=None, now=None):
+def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.load_market, kr=None, now=None, gfile=SEL.GFILE):
     """Открытие ворот для пары. Порядок: имена → пропуск → «не открывалась» → загрузка данных до 03.02.2026 (внутри gate) → счёт → запись."""
     p3, p4 = check_names(s3, s4)
     check_pass(s3, s4, propusk)
@@ -78,8 +86,8 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
     num = len(read_rows(vorota)) + 1
     outdir = (Path(outroot) if outroot is not None else Path(vorota).parent / "vorota") / str(num)
     with D.gate():
-        mk = loader("vorota")
-    res, mp = eval_pair(mk, kr, p3, p4, outdir)
+        mk = loader("vorota", m10=True) if needs_m10(p3, p4) else loader("vorota")
+    res, mp = eval_pair(mk, kr, p3, p4, outdir, gfile)
     row = {"num": num, "time": (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), "s3": s3, "s4": s4,
            **{f"{s}_{k}": res[s][k] for s in ("S3", "S4") for k in PARTS}, "mera_pair": mp, "planka": M.planka(mp, res["S3"]["sharpe"], res["S4"]["sharpe"])}
     vp = Path(vorota)

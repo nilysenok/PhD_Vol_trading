@@ -43,7 +43,8 @@ class Wide:
 
 
 def bar_series(b, s, comm=COMM):
-    """Баровые позиции s (состояние на закрытии) → дневные массивы по дням бумаги: pos, g_close, g_next, cost, entries."""
+    """Баровые позиции s (состояние на закрытии; круг 2 — вещественные: 0,5 при частичном выходе, k = 17/N при весах 1/N) → дневные массивы по дням бумаги:
+    pos, g_close, g_next, cost, entries. Комиссия — за |Δ позиции| на уровне баров, в том числе за частичный выход."""
     n = len(b.c)
     p = np.zeros(n)
     p[1:] = s[:-1]
@@ -57,7 +58,7 @@ def bar_series(b, s, comm=COMM):
     g_next = pp * gap + p * np.log(b.c / b.o)
     dp = np.abs(p - np.r_[0.0, p[:-1]])
     ent = np.zeros(n)
-    ent[1:] = ((np.abs(p[1:]) > 0) & (np.abs(p[:-1]) == 0)).astype(float)
+    ent[1:] = ((np.abs(p[1:]) > 0) & (np.abs(p[:-1]) == 0)) * np.abs(p[1:])     # вход из нуля; вес входа = |позиция| (круг 1: 1; круг 2: 1 либо k = 17/N)
     nd = len(b.days)
     cnt = np.bincount(b.didx, minlength=nd)
     f = lambda x: np.bincount(b.didx, weights=x, minlength=nd)  # noqa: E731
