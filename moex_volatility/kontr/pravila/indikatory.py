@@ -103,6 +103,21 @@ def izvestnyj(start_vh, start_sg):
     return idx.astype(np.int64), posl
 
 
+def izvestnyj_den(start_vh, start_sg):
+    """K14, исправление T2: (idx, zav) для дневного старшего ряда и бара входа младше дня.
+
+    Дневной бар файла диссертации включает вечернюю сессию, поэтому он считается известным только с первого бара входа следующего
+    торгового дня, при любых сессиях: idx[i] — последний дневной бар, начавшийся строго раньше даты бара входа i (-1 — таких нет).
+    zav[i] — True на первом баре входа, где этот дневной бар стал виден (событие «бар закрыт» видно ровно один раз).
+    """
+    sutki = 86_400_000_000_000
+    nachalo_dnya = (np.asarray(start_vh, dtype=np.int64) // sutki) * sutki
+    idx = np.searchsorted(start_sg, nachalo_dnya, side="left") - 1
+    zav = np.ones(len(idx), dtype=bool)
+    zav[1:] = idx[1:] != idx[:-1]
+    return np.where(idx < 0, PUSTO, idx).astype(np.int64), zav
+
+
 def vzyat(x, idx, fill):
     """x[idx] с заполнением fill там, где idx == PUSTO (x — массив старшего ТФ)."""
     x = np.asarray(x)

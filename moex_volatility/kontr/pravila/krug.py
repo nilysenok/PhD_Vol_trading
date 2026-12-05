@@ -71,9 +71,15 @@ def zapisat(katalog, imya, krug, gody, tik, kolonki=None):
     pd.DataFrame(tik).to_csv(katalog / f"{imya}_tikery.csv", **kw)
 
 
+def istochnik(zagruzit_bary, zagruzit_indeks):
+    """Источник баров для кругов и ворот: данные те же, что отдаёт загрузчик, кроме баров IRAO раньше 2015-01-20 (K14, один вызов на оба сценария)."""
+    from . import dannye_tf
+    return signaly.Istochnik(lambda tf: dannye_tf.bez_irao_do_konsolidacii(zagruzit_bary(tf)), zagruzit_indeks)
+
+
 def istochnik_razrabotki():
     from . import dannye_tf
-    return signaly.Istochnik(lambda tf: dannye_tf.zagruzit(tf, "razrabotka"), lambda tf: dannye_tf.zagruzit_indeks(tf, "razrabotka"))
+    return istochnik(lambda tf: dannye_tf.zagruzit(tf, "razrabotka"), lambda tf: dannye_tf.zagruzit_indeks(tf, "razrabotka"))
 
 
 def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=print):

@@ -1,0 +1,49 @@
+{
+  "id": "A13",
+  "opisanie": "A13 (4h_baza): ТФ сигнала 4h, ТФ входа 4h, стороны — обе; изменения к общему: нет",
+  "semejstvo": "4h_baza",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "4h",
+    "tf_vhoda": "4h",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "4h",
+    "tf_vhoda": "4h",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

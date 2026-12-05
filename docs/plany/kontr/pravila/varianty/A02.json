@@ -1,0 +1,49 @@
+{
+  "id": "A02",
+  "opisanie": "A02 (1d_dlin): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; изменения к общему: —",
+  "semejstvo": "1d_dlin",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_1",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "A34",
+  "opisanie": "A34 (1d_vhod_1h): ТФ сигнала 1d, ТФ входа 1h, стороны — обе; изменения к общему: подтверждение разворотом на часовом баре, без фильтра тренда",
+  "semejstvo": "1d_vhod_1h",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1h",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": true
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1h",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": true
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

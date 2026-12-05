@@ -167,6 +167,19 @@ def zagruzit_indeks(tf, chast="razrabotka", katalog=None, reestr=None):
     return df.drop(columns="ticker").reset_index(drop=True)
 
 
+IRAO_NACHALO = pd.Timestamp("2015-01-20")      # консолидация акций 100:1 (DANNYE.md, п. 7); цены раньше — без поправки
+
+
+def bez_irao_do_konsolidacii(bary):
+    """K14: {тикер: DataFrame} без баров IRAO раньше 2015-01-20 (цены до консолидации без поправки). Остальные бумаги — те же объекты.
+
+    Единственное место: источник кругов и ворот строится через `krug.istochnik`, который вызывает эту функцию."""
+    if "IRAO" not in bary:
+        return bary
+    d = bary["IRAO"]
+    return {**bary, "IRAO": d[d["datetime"] >= IRAO_NACHALO].reset_index(drop=True)}
+
+
 def sha_koda(katalog=None):
     """Хэш кода правил: имена и содержимое всех *.py каталога pravila."""
     h = hashlib.sha256()

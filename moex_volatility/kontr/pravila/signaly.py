@@ -15,7 +15,8 @@ from . import indikatory as ik
 class Ryad:
     """Бары одного инструмента на одном ТФ как массивы + кэш производных величин."""
 
-    def __init__(self, df):
+    def __init__(self, df, tf=None):
+        self.tf = tf
         d = df.sort_values("datetime").reset_index(drop=True)
         self.t = ik.starty(d)
         self.o, self.h, self.l, self.c, self.v = (d[k].values.astype(np.float64) for k in ("open", "high", "low", "close", "volume"))
@@ -52,7 +53,7 @@ class Istochnik:
         if k not in self._ryady:
             if tf not in self._bary:
                 self._bary[tf] = self._zb(tf)
-            self._ryady[k] = Ryad(self._filtr(self._bary[tf][ticker], tf, sessii))
+            self._ryady[k] = Ryad(self._filtr(self._bary[tf][ticker], tf, sessii), tf)
         return self._ryady[k]
 
     def indeks(self, tf, sessii):
@@ -60,7 +61,7 @@ class Istochnik:
         if k not in self._indeksy:
             if ("df", tf) not in self._indeksy:
                 self._indeksy[("df", tf)] = self._zi(tf)
-            self._indeksy[k] = Ryad(self._filtr(self._indeksy[("df", tf)], tf, sessii))
+            self._indeksy[k] = Ryad(self._filtr(self._indeksy[("df", tf)], tf, sessii), tf)
         return self._indeksy[k]
 
 
@@ -79,9 +80,11 @@ class Nabor:
 
 
 def _otobrazhenie(vh, drugoj):
-    """(idx, zav) для старшего ряда; для того же ряда — тождество."""
+    """(idx, zav) для старшего ряда; для того же ряда — тождество. Дневной ряд при входе младше дня — с первого бара следующего дня (K14, T2)."""
     if drugoj is vh:
         return np.arange(vh.n, dtype=np.int64), np.ones(vh.n, dtype=bool)
+    if drugoj.tf == "1d" and vh.tf != "1d":
+        return ik.izvestnyj_den(vh.t, drugoj.t)
     return ik.izvestnyj(vh.t, drugoj.t)
 
 

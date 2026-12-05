@@ -1,0 +1,61 @@
+{
+  "id": "A33",
+  "opisanie": "A33 (1h_vhod_10m): ТФ сигнала 1h, ТФ входа 10m, стороны — длинные; изменения к общему: тренд `po_trendu` 1d 200 + подтверждение разворотом на 10-минутном баре",
+  "semejstvo": "1h_vhod_10m",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "1h",
+    "tf_vhoda": "10m",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": true
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1h",
+    "tf_vhoda": "10m",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": true
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

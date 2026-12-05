@@ -1,0 +1,49 @@
+{
+  "id": "A27",
+  "opisanie": "A27 (10m_baza): ТФ сигнала 10m, ТФ входа 10m, стороны — обе; изменения к общему: нет",
+  "semejstvo": "10m_baza",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "10m",
+    "tf_vhoda": "10m",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "10m",
+    "tf_vhoda": "10m",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

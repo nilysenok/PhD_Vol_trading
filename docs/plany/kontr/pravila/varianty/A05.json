@@ -1,0 +1,61 @@
+{
+  "id": "A05",
+  "opisanie": "A05 (1d_bez_trenda): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; изменения к общему: тренд `bez_trenda` ADX14 < 25",
+  "semejstvo": "1d_bez_trenda",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_1",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "bez_trenda",
+      "tf": "1d",
+      "adx_okno": 14,
+      "adx_porog": 25.0
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "bez_trenda",
+      "tf": "1d",
+      "adx_okno": 14,
+      "adx_porog": 25.0
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

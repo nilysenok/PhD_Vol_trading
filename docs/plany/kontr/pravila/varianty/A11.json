@@ -1,0 +1,69 @@
+{
+  "id": "A11",
+  "opisanie": "A11 (1d_obem): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; изменения к общему: фильтр объёма: min (20; 0,5), max (5; 1,0)",
+  "semejstvo": "1d_obem",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_1",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "obem": {
+      "min_obem": {
+        "okno": 20,
+        "doli": 0.5
+      },
+      "max_obem": {
+        "okno": 5,
+        "doli": 1.0
+      }
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "obem": {
+      "min_obem": {
+        "okno": 20,
+        "doli": 0.5
+      },
+      "max_obem": {
+        "okno": 5,
+        "doli": 1.0
+      }
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}

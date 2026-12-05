@@ -214,17 +214,19 @@ def chasovye(close_dnya):
 
 
 def test_tf_signala_starshij_vidno_posle_zakrytiya():
-    """Сигнал на дневных барах, вход на часовых: на часовых барах дня сигнала (день 25) он виден только с закрытия 4-го часового бара."""
+    """Сигнал на дневных барах, вход на часовых (правило K14, T2 — дневной бар включает вечернюю сессию): сигнал дня 25 виден барам входа
+    только с первого часового бара дня 26 и живёт весь день 26 (до первого бара дня 27, когда известен дневной бар 26)."""
     h1, d1 = chasovye(BAZA)
     p = variant.iz_slovarya({"id": "t", "S1": {"tf_signala": "1d", "tf_vhoda": "1h", "vhod": {"okno": 20, "porog": 2.0}, "vyhod": VYH}, "S2": {"vyhod": VYH}}).S1
     n = signaly.gotovit(ist({"1h": h1, "1d": d1}), T, "S1", p)
     ix = np.arange(len(h1))
     den = (h1["datetime"].dt.normalize() == d1["datetime"][25]).values
-    assert list(ix[n.sig != 0]) == list(ix[den][3:]) + list(ix[(h1["datetime"].dt.normalize() == d1["datetime"][26]).values][:3])
-    # состояние живёт до закрытия следующего дневного бара: на 4-м часовом баре дня 26 дневной бар 26 уже закрыт (z вернулся) → сигнала нет
-    assert n.sig[ix[(h1["datetime"].dt.normalize() == d1["datetime"][26]).values][3]] == 0
-    # ни на одном часовом баре до последнего бара дня 25 сигнала нет (старший бар не закрыт)
-    assert not n.sig[ix[den][:3]].any()
+    sled = (h1["datetime"].dt.normalize() == d1["datetime"][26]).values
+    assert list(ix[n.sig != 0]) == list(ix[sled])
+    # ни на одном часовом баре дня 25, включая последний, сигнала нет (дневной бар дня 25 ещё не известен)
+    assert not n.sig[ix[den]].any()
+    # на первом баре дня 27 известен дневной бар 26 (z вернулся) → сигнала нет
+    assert n.sig[ix[(h1["datetime"].dt.normalize() == d1["datetime"][27]).values][0]] == 0
 
 
 def test_sessii_osnovnaya_otbrasyvaet_utro_i_vecher():

@@ -1,0 +1,69 @@
+{
+  "id": "A19",
+  "opisanie": "A19 (4h_trend): ТФ сигнала 4h, ТФ входа 4h, стороны — длинные; изменения к общему: A14 + 3 сильнейших",
+  "semejstvo": "4h_trend",
+  "ogovorka": "",
+  "S1": {
+    "tf_signala": "4h",
+    "tf_vhoda": "4h",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "n_sil": 3,
+      "sila": "z"
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  },
+  "S2": {
+    "tf_signala": "4h",
+    "tf_vhoda": "4h",
+    "sessii": "osnovnaya",
+    "napravleniya": "dlinnye",
+    "vhod": {
+      "okno": 20,
+      "porog": 2.0,
+      "razvorot": false
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0
+    },
+    "otbor": {
+      "n_sil": 3,
+      "sila": "vyhod"
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    }
+  }
+}
