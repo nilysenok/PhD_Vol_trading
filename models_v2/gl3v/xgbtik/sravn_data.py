@@ -1,0 +1,94 @@
+"""Чтение входов сравнения (только чтение): прогнозы XGBoost по тикерам (версия из VYBOR.csv, картина А), ряды HAR-J `K11.Jl15`, ряды общей модели.
+
+XGBoost — как собирает ряд формы сводка: `otchet_metrika.read_rows` (ячейки ступени, строки с целью ≤ 31.12.2025) и `ocenka.form_frames` (форма из VYBOR.csv).
+Пара (ступень, форма) обязана быть открыта на full и 2019 в POPYTKI.csv; иначе отказ (новых пар не открываем). HAR-J — файлы `data/regen/gl3v/XGBTIK/harj/`
+(копии из ветки gl3-v-harj, `git show`), sha256 сверяется с README ряда. Общая модель — `xgbfix.spec_series.current` (среднее потерь зёрен, как в спецификации).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+
+import numpy as np
+import pandas as pd
+
+from . import sravn_core as C
+from .consts import CELLS, DOC, DIR
+
+HARJ_DIR = DIR / "harj"
+VYBOR = DOC / "svodka/VYBOR.csv"
+POPYTKI = DOC / "POPYTKI.csv"
+HARJ_SHA = {1: "44f79a9669a7e6905780a5e31299e17a326eb08827eb8305324896b1599c153b",
+            5: "0eeddbad2152550688a68ace3d9f1d83628d42ea6cf3f3fdff09062882e31388",
+            22: "8584c5d62bf00c899e212d6ccd5550200165295470174ff25cd2fa19801945eb"}
+KARTINA = "A"
+
+
+def _table(path, delim=";") -> list:
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter=delim))
+
+
+def version(h: int) -> tuple:
+    """(ступень, форма) картины А для горизонта h — строка VYBOR.csv."""
+    got = [r for r in _table(VYBOR) if r["kartina"] == KARTINA and int(r["h"]) == h]
+    if len(got) != 1:
+        raise C.Refusal(f"VYBOR.csv: картина {KARTINA}, h{h}: строк {len(got)}")
+    return got[0]["stupen"], got[0]["forma"]
+
+
+def check_opened(stupen: str, forma: str) -> None:
+    """Пара открыта на full и 2019 (POPYTKI.csv); иначе — отказ."""
+    ok = [r for r in _table(POPYTKI) if r["stupen"] == stupen and r["forma"] == forma and "full" in r["okna_otkryty"] and "2019" in r["okna_otkryty"]]
+    if not ok:
+        raise C.Refusal(f"пара {stupen} · {forma} не открыта на full и 2019 в POPYTKI.csv: не читается")
+
+
+def _loss(rv, f) -> np.ndarray:
+    """QLIKE строки; rv ≤ 0 или f ≤ 0 — nan (строки вне окон)."""
+    rv, f = np.asarray(rv, dtype=float), np.asarray(f, dtype=float)
+    ok = (rv > 0) & (f > 0)
+    out = np.full(len(rv), np.nan)
+    out[ok] = C.qlike(rv[ok], f[ok])
+    return out
+
+
+def load_xgb(h: int, root=CELLS) -> pd.DataFrame:
+    """Ряд XGBoost по тикерам версии картины А: ticker, date, tp, rv, f, loss."""
+    from . import ocenka, otchet_metrika as M, st12_otchet
+    stupen, forma = version(h)
+    check_opened(stupen, forma)
+    st12_otchet.st12_register_all()
+    rows = M.read_rows(stupen, h, root)
+    if rows is None:
+        raise C.Refusal(f"{stupen} h{h}: ячейки не готовы")
+    fr = ocenka.form_frames(rows)[forma]
+    out = fr[["ticker", "date", "rv", "f"]].copy()
+    out["date"] = pd.to_datetime(out["date"])
+    out["tp"] = pd.to_datetime(rows["tdate"]).to_numpy()
+    out["loss"] = _loss(out["rv"], out["f"])
+    return out.reset_index(drop=True)
+
+
+def sha_file(path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_harj(h: int) -> pd.DataFrame:
+    """Ряд HAR-J K11.Jl15: ticker, date, tp, f, rv, step, repl, loss; sha256 файла сверяется (иное — отказ)."""
+    p = HARJ_DIR / f"HARJ_K11.Jl15_h{h}.parquet"
+    if sha_file(p) != HARJ_SHA[h]:
+        raise C.Refusal(f"{p.name}: sha256 не совпал с README ряда")
+    d = pd.read_parquet(p)
+    d["date"], d["tp"] = pd.to_datetime(d["date"]), pd.to_datetime(d["tp"])
+    d["loss"] = _loss(d["rv"], d["f"])
+    return d.reset_index(drop=True)
+
+
+def load_obshchaya(h: int, hj: pd.DataFrame) -> pd.DataFrame:
+    """Общая модель (I120 / XL6·К1 / L6): среднее потерь зёрен по строкам; tp берётся из ряда HAR-J по ключу (бумага, дата прогноза)."""
+    from models_v2.gl3v.xgbfix import spec_calc, spec_series
+    L = spec_calc.own_L(spec_series.current(h)).rename(columns={"a": "loss"})
+    L["date"] = pd.to_datetime(L["date"])
+    out = L[["ticker", "date", "rv", "loss"]].merge(hj[["ticker", "date", "tp"]], on=["ticker", "date"], how="left")
+    return out.reset_index(drop=True)

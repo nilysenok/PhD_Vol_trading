@@ -433,3 +433,8 @@ EVIDENCE: `18 passed` (05.12). ЗАКРЫТ
 CHECK: `OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q -p no:warnings | grep -E "passed|failed"; git status --short models_v2 tests | grep -v '^??'`
 EXPECT: `627 passed`; M только otchet_svodka.py, otchet_svodka_csv.py, otchet_svodka_md.py, tabl_baza.py
 EVIDENCE: `627 passed in 168.22s` (05.12); M — ровно эти четыре файла. ЗАКРЫТ
+
+### G84. Сравнение XGBoost по тикерам (картина А) с HAR-J `K11.Jl15` на трёх горизонтах: входы воспроизведены, окна строгие, DM с HAC, Холм, таблицы по бумагам и годам, общая модель справочно
+CHECK: `OMP_NUM_THREADS=1 python3 -W ignore -m models_v2.gl3v.xgbtik.sravn_run --check; OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_sravn_core.py tests/test_gl3v_xgbtik_sravn_mutanty.py tests/test_gl3v_xgbtik_sravn_run.py -q -p no:warnings`
+EXPECT: самопроверка: sha256 HAR-J, М17 full HAR-J (0,488425 / 0,725221 / 0,882000), 2019 общего ряда (0,300424 / 0,406239 / 0,460999), XGBoost против VYBOR.csv, общая модель против S2 — «совпало»; тест 2019 отдельным прогоном — «не воспроизведено» (рядов нет); «сверка: файлы совпали»; `39 passed`, 13 мутантов пойманы
+EVIDENCE: `сверка: файлы совпали` (код 0, `--check` ничего не пишет); 36 строк самопроверки: 33 «совпало», 3 «не воспроизведено» (отдельный тест 2019 на трёх h); `39 passed in 1.67s`; все `tests/test_gl3v_xgbtik_*.py` — `666 passed in 165.56s` (05.12). ЗАКРЫТ, кроме отдельного теста 2019 HAR-J: ABANDON: G84-T2019 рядов `K11.Jl15.T2019_h*.parquet` нет в ветке `gl3-v-harj` и в копии (2019 берётся из общего ряда full)
