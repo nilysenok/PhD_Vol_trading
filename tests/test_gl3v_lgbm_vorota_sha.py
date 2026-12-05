@@ -15,7 +15,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 VOROTA = REPO / "docs/plany/lgbm/VOROTA.csv"
 RESULT = REPO / "docs/plany/lgbm/vorota/{}/VOROTA_REZULTAT.csv"
 PKG = {"H22-2.S3": "lgbm_h22f", "H1-5.VOL": "lgbm_h1f", "H22-11.ENS": "lgbm_h22g", "H22-18.ENSK1": "lgbm_h22k", "H5-7.SREZ": "lgbm_h5a",
-       "H22-11.ENS.K": "lgbm_h22m", "H22-18.ENSK1.K": "lgbm_h22m", "H1-5.OBA": "lgbm_h1g"}  # строки 5–8 ворот сессии (В14-ITOG): .K — пакет h22m, OBA — h1g
+       "H22-11.ENS.K": "lgbm_h22m", "H22-18.ENSK1.K": "lgbm_h22m", "H1-5.OBA": "lgbm_h1g",  # строки 5–8 ворот сессии (В14-ITOG): .K — пакет h22m, OBA — h1g
+       "H22-60.BAG": "lgbm_h22bagf", "H22-60.BAGK1": "lgbm_h22bagf"}  # строки 9–10 (В18-BAGF): устойчивая версия h22 и она же с сигналом K1 — пакет h22bagf
 PACKAGES = sorted(set(PKG.values()))
 
 
@@ -62,7 +63,7 @@ def problems() -> list:
 def test_opened_gates_found():
     """Число открытых ворот — по VOROTA.csv и результатам, а не слово в тексте: таблица пакетов обязана покрывать их все (и только их)."""
     assert set(_opened()) == set(PKG), f"охрана должна видеть все {len(PKG)} открытых ворот таблицы пакетов: {sorted(set(_opened()) ^ set(PKG))}"
-    assert len(PKG) == 8 and len(PACKAGES) == 7
+    assert len(PKG) == 10 and len(PACKAGES) == 8
 
 
 def test_closure_sha_of_every_opened_gate_equals_recorded():
@@ -82,14 +83,16 @@ def _flip_byte(monkeypatch, suffix: str):
 
 # Байт в собственном `closure.py` пакета: какие ворота краснеют (замыкания вложены: h22f входит в h22g / h22k / h22m, h1f — в h1g и т. д.; измерено 05.12.2026).
 # Всегда краснеют ворота самого пакета (проверка ниже не зависит от этой таблицы); точный набор — структура замыканий, она заморожена вместе с воротами.
+BAGF = {"H22-60.BAG", "H22-60.BAGK1"}  # пакет ворот В18-BAGF: его замыкание содержит `closure.py` пакетов h22f и h22g (измерено `lgbm_h22bagf.closure.files()` 05.12.2026), но не h22k / h22m / h1f / h1g / h5a
 OWN_HITS = {
-    "lgbm_h22f": {"H22-2.S3", "H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1", "H22-18.ENSK1.K"},
+    "lgbm_h22f": {"H22-2.S3", "H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1", "H22-18.ENSK1.K"} | BAGF,
     "lgbm_h1f": {"H1-5.VOL", "H1-5.OBA"},
-    "lgbm_h22g": {"H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1.K"},
+    "lgbm_h22g": {"H22-11.ENS", "H22-11.ENS.K", "H22-18.ENSK1.K"} | BAGF,
     "lgbm_h22k": {"H22-18.ENSK1"},
     "lgbm_h22m": {"H22-11.ENS.K", "H22-18.ENSK1.K"},
     "lgbm_h1g": {"H1-5.OBA"},
     "lgbm_h5a": {"H5-7.SREZ"},
+    "lgbm_h22bagf": BAGF,
 }
 
 
