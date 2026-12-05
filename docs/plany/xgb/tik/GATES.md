@@ -463,3 +463,28 @@ EVIDENCE: st13 `34 passed`; весь список `710 passed in 286.04s` (05.12
 CHECK: `grep -c "T12_17o_d" docs/plany/xgb/tik/POPYTKI.csv; shasum -a 256 docs/plany/xgb/tik/svodka/VYBOR.csv`
 EXPECT: 4 строки попыток (457–460); `svodka/VYBOR.csv` — sha256 5b48afe4…f47667, как до открытия
 EVIDENCE: попытки 457–460 (T12_17o_d·exp/T2p, T12_17o_d5·exp/T2p), `st13_otchet --otkryt … --krug 5`; sha256 `svodka/VYBOR.csv` до и после `st13_otchet --svodka` — `5b48afe405a94dd548395d1d8801302fb2b3afcfdea68f57469bb14b94f47667` (побайтно; изменились только `VSE_PARY.csv` (+4 строки) и `OTCHET_TIK.md`). ЗАКРЫТ
+
+### G-T18-1. Лист Т-ступени-14 (круг 6, запись «до счёта круга 6 (Т18)»): прежние модули не менялись; новые — `st14_*`; одна строка в `otchet_odnost.SPRAVKA`
+CHECK: `git status --short models_v2 tests | grep -v "^??"; git diff --stat -- models_v2 tests | tail -1`
+EXPECT: изменены только `models_v2/gl3v/xgbtik/otchet_odnost.py` и `tests/test_gl3v_xgbtik_st12_otchet.py` (ожидаемый состав SPRAVKA); прочее — новые файлы `st14_*`
+EVIDENCE: ` M models_v2/gl3v/xgbtik/otchet_odnost.py`, ` M tests/test_gl3v_xgbtik_st12_otchet.py`; `2 files changed, 2 insertions(+), 2 deletions(-)` (05.12). ЗАКРЫТ
+
+### G-T18-2. Тесты st14 и все `tests/test_gl3v_xgbtik_*.py` зелёные; мутанты пойманы
+CHECK: `OMP_NUM_THREADS=1 python3 -m pytest tests/test_gl3v_xgbtik_st14_*.py -q -p no:warnings; OMP_NUM_THREADS=1 python3 -m pytest $(ls tests/test_gl3v_xgbtik_*.py) -q -p no:warnings | grep -E "passed|failed"`
+EXPECT: st14 — passed; мутанты пойманы: границы по всем строкам вместо обучающих (итог и настройка), границы применены и к обучению, только верхняя / только нижняя граница, границы настройки для итоговой (и наоборот), строки прогноза / валидации не ограничены, опора с прогнозным / валидационным годом, отбор по моделям якоря Y вместо Y−1, все собственные признаки вместо отобранных, пол не применён вместе с границами, общий выбор по чужому источнику, c формы Т2с45 перепутано (0,54), s²-вал вместо s²-обуч, c к s, `--formy` без новой формы, сводка на десяти формах, справки выпали из SPRAVKA; при отсутствии строк вне границ T18g побитно равна T17o; «будущее не влияет» для T18gp12 на реальной ячейке; весь список — без failed
+EVIDENCE: st14 `58 passed` (cell 14, mutanty 20, otchet 17, real 7); весь список `768 passed in 465.07s` (05.12, во время счёта цепочек). ЗАКРЫТ
+
+### G-T18-3. Справки T18g_0, T18gp_0 пересчитаны на всех 459 ячейках; dev справок рядом с T17o_0
+CHECK: `OMP_NUM_THREADS=1 python3 -W ignore -m models_v2.gl3v.xgbtik.st14_ocenka --stupen T18g_0,T18gp_0,T17o_0,T17p_0 | grep -E "exp |T2p |T2a |T2c45 " | grep M17`
+EXPECT: T17o_0 воспроизведена (exp 0,2995 / 0,4127 / 0,5619; T2a 0,2766 / 0,3739 / 0,5023); T18g_0 на dev почти равна T17o_0 (границы задевают на 2017–2021 единицы строк); файл `OCENKA_dev_11form_T18g_0+T18gp_0+T17o_0+T17p_0.csv`
+EVIDENCE: dev М17 (h1 / h5 / h22), exp: T18g_0 0,2995 / 0,4127 / 0,5619; T18gp_0 0,2976 / 0,4070 / 0,5597; T17o_0 0,2995 / 0,4127 / 0,5619 (как в записи листа 12); T2a: 0,2766 / 0,3739 / 0,5023; 0,2763 / 0,3715 / 0,5020; 0,2766 / 0,3739 / 0,5023; T2p: 0,2813 / 0,3815 / 0,5157; 0,2803 / 0,3776 / 0,5145; 0,2814 / 0,3815 / 0,5157; T2c45: 0,2765 / 0,3738 / 0,5026; 0,2761 / 0,3710 / 0,5022; 0,2766 / 0,3738 / 0,5027 (05.12). ЗАКРЫТ
+
+### G-T18-4. Число строк прогноза, задетых границами v0 (строки, не метрика): по годам 2017–2025
+CHECK: `python3 -W ignore -m models_v2.gl3v.xgbtik.st14_zadeto --stupen T18g_0 --write`
+EXPECT: таблица по годам (сумма 17 бумаг × h1, h5, h22) из меты готовых ячеек T18g_0; ожидание карточки — почти все задетые строки в 2025
+EVIDENCE: задето / строк прогноза (три горизонта вместе): 2017 51/12852; 2018 89/12954; 2019 5/12852; 2020 6/12750; 2021 12/13005; 2022 12/11916; 2023 30/12954; 2024 69/13044; 2025 1282/15673 (h1 441, h5 439, h22 402); из 1393 задетых строк 2022–2025 в 2025 — 1282; файл `data/regen/gl3v/XGBTIK/ZADETO_T18g_0.csv` (и `_T18gp_0`: числа те же); строки валидации (год Y−1, границы настройки) — в той же таблице (05.12). ЗАКРЫТ
+
+### G-T18-5. Четыре цепочки в фоне (3 процесса × 1 поток): T18g, T18gp, T18g12, T18gp12 — ячейки T18x_5 и T12_18x, 459 из 459 у каждой ступени, ошибок 0
+CHECK: `ls data/regen/gl3v/XGBTIK/cells/T18g_5 | grep -c json; grep -c ОШИБКА data/regen/gl3v/XGBTIK/logs/st14*.log; tail -n 1 data/regen/gl3v/XGBTIK/logs/st14*.log`
+EXPECT: по 459 json у T18g_5, T12_18g, T18gp_5, T12_18gp, T18g12_5, T12_18g12, T18gp12_5, T12_18gp12; `ОШИБКА` — 0; в логах `КОНЕЦ`
+EVIDENCE: pending (запущено 05.12 13:03; pid главных процессов в `logs/st14{g,gp,g12,gp12}.pid`: 9451 / 9452 / 9453 / 9454; ошибок на 13:17 — 0; на 13:17 готово по 84–105 из 255 ячеек первой ступени T18x_5, оценка до конца ≈ 2–2,5 ч)
