@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import avtomat, otbor_bumag, pokazateli, signaly, variant
+from . import ansambl, avtomat, otbor_bumag, pokazateli, signaly, variant
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -42,6 +42,7 @@ class RezStr:
     sdelki_tik: dict
     bumagi: tuple
     ryady: dict = field(default_factory=dict)
+    n_chlenov: int = 1          # K18: число членов ансамбля (1 — без ансамбля); «сделок всего» = число сделок всех членов / n_chlenov
 
 
 @dataclass
@@ -94,7 +95,8 @@ def _nachalo(p, per):
     return per.nachalo if goda is None else max(per.nachalo, pd.Timestamp(goda[0], 1, 1))
 
 
-def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False, den="fajl"):
+def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, div=False, den="fajl"):
+    """Позиция, доход, комиссия по барам и сделки одного набора правил (член ансамбля либо обычный вариант): (pos, gro, kom, sdel), каждый — {e: {тикер}}."""
     kombo = variant.komplekty(p.parametry) if p.parametry.rezhim != "postoyannye" else [{}]
     pr = [variant.primenit(p, k) for k in kombo]
     nk = len(pr)
@@ -146,6 +148,19 @@ def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nac
                     x = avtomat.zapusk(nb[t], d, a, b, pz)
                     pos[e][t][a:b], gro[e][t][a:b], kom[e][t][a:b] = x[0][a:b], x[1][a:b], x[2][a:b]
                     sdel[e][t].append(x[3])
+    return pos, gro, kom, sdel
+
+
+def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False, den="fajl"):
+    """{e: (дневные ряды по бумагам, сделки по бумагам)}. K18: при `p.ansambl` ряды баров — среднее по членам (`ansambl.py`), дальше код тот же."""
+    chleny = variant.chleny(p)
+    summa = None
+    for c in chleny:
+        x = _baru(ist, sid, c, es, per, bumagi, comm, yakor, razgon, nach, vybory, div, den)
+        summa = x if summa is None else ansambl.slozhit(summa, x)
+    pos, gro, kom, sdel = summa if len(chleny) == 1 else ansambl.usrednit(summa, len(chleny))
+    vh = {t: ist.ryad(p.tf_vhoda, p.sessii, t, False, den) for t in bumagi}
+    pa_pb = {t: _granicy(vh[t].t.astype("datetime64[ns]").astype("datetime64[D]"), nach, per.konec) for t in bumagi}
     out = {}
     for e in es:
         ry = {}
@@ -175,7 +190,8 @@ def schitat_variant(ist, v, per, stavka_fn, es=(0, 1), bumagi=variant.BUMAGI, co
         for sid in ("S1", "S2"):
             ry, sd = res[sid][e]
             port, met = pokazateli.portfel_ryadov(ry, bumagi, stavka_fn)
-            rs[sid] = RezStr(port, met, pokazateli.shest(port, met), np.vstack(list(sd.values())), sd, bumagi, ry)
+            rs[sid] = RezStr(port, met, pokazateli.shest(port, met), np.vstack(list(sd.values())), sd, bumagi, ry,
+                             len(variant.chleny(getattr(v, sid))))
         u = rs["S1"].port.index.union(rs["S2"].port.index)
         korr = metriki.korrelyaciya(rs["S1"].port["trading_ret"].reindex(u, fill_value=0.0).values,
                                     rs["S2"].port["trading_ret"].reindex(u, fill_value=0.0).values)

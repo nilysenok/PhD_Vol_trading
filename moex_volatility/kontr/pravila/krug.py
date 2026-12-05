@@ -39,8 +39,9 @@ def tablicy(v, rez, popytka_nachalo=1, nomer=0):
     krug, gody, tik = [], [], []
     for e in sorted(rez):
         r = rez[e]
-        ot, m, pl, malo = mera.ocenka(r.S1.shest, r.S2.shest, len(r.S1.sdelki), len(r.S2.sdelki))
-        s1, s2 = pokazateli.sdelki_itogi(r.S1.sdelki), pokazateli.sdelki_itogi(r.S2.sdelki)
+        n1, n2 = r.S1.n_chlenov, r.S2.n_chlenov           # K18: у ансамбля «сделок всего» — сумма сделок членов / N
+        ot, m, pl, malo = mera.ocenka(r.S1.shest, r.S2.shest, pokazateli.chislo_sdelok(r.S1.sdelki, n1), pokazateli.chislo_sdelok(r.S2.sdelki, n2))
+        s1, s2 = pokazateli.sdelki_itogi(r.S1.sdelki, n1), pokazateli.sdelki_itogi(r.S2.sdelki, n2)
         row = {"variant": v.id, "ispolnenie": ps.ISPOLNENIYA[e], "period_pokazatelej": r.period}
         for sid, rs in (("S1", r.S1), ("S2", r.S2)):
             row.update({f"{sid}_{x}": rs.shest[x] for x in KL6})
@@ -57,7 +58,7 @@ def tablicy(v, rez, popytka_nachalo=1, nomer=0):
                 tik.append({"variant": v.id, "ispolnenie": ps.ISPOLNENIYA[e], "strategiya": sid, "tiker": t,
                             "dohodnost_pct": mt["dohodnost_pct"], "ekspoziciya_pct": mt["ekspoziciya_pct"], "sdelok_v_god": mt["sdelok_v_god"],
                             "prosadka_pct": mt["prosadka_pct"], "pribylnyh_pct": mt["pribylnyh_pct"], "sharpe_torg": mt["sharpe_torg"],
-                            "sdelok_vsego": int(len(rs.sdelki_tik[t]))})
+                            "sdelok_vsego": pokazateli.chislo_sdelok(rs.sdelki_tik[t], rs.n_chlenov)})
     return krug, gody, tik
 
 

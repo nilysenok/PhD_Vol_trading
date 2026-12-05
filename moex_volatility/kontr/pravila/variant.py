@@ -151,6 +151,7 @@ class Pravila:
     vyhod: Vyhod = field(default_factory=Vyhod)
     otbor: Otbor = field(default_factory=Otbor)
     parametry: Parametry = field(default_factory=Parametry)
+    ansambl: Optional[dict] = None          # K18: null | {«путь числового поля»: [значения]} — усреднение по декартову произведению (до 50 членов)
 
 
 @dataclass(frozen=True)
@@ -211,7 +212,10 @@ DOPUSTIMO = {
     "parametry.setka": "объект «путь поля: список чисел»; пуст при postoyannye; не более 200 комбинаций",
     "parametry.kriterij": "sharpe | summa — критерий выбора комбинации на окне",
     "parametry.okno_let": "целое 1..10 — окно выбора параметров, лет",
+    "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
+               "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
+MAX_ANSAMBL = 50
 
 
 def _znach(tip, v, put):
@@ -342,7 +346,31 @@ def proverit(p, imya="S"):
         _v(n <= MAX_SETKA, f"{imya}.parametry.setka: {n} комбинаций > {MAX_SETKA}")
         for kombinaciya in komplekty(q):
             proverit(replace(primenit(p, kombinaciya), parametry=Parametry()), imya)
+    if p.ansambl is not None:
+        a = p.ansambl
+        _v(a, f"{imya}.ansambl: пустой объект (для «без ансамбля» — null)")
+        n = 1
+        for put, vals in a.items():
+            _v(isinstance(vals, list) and vals, f"{imya}.ansambl[{put}]: непустой список")
+            _v(all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in vals), f"{imya}.ansambl[{put}]: числа")
+            n *= len(vals)
+        _v(n <= MAX_ANSAMBL, f"{imya}.ansambl: {n} членов > {MAX_ANSAMBL}")
+        _v(q.rezhim == "postoyannye", f"{imya}.ansambl несовместим с parametry.rezhim={q.rezhim}")
+        _v(o.n_sil is None, f"{imya}.ansambl несовместим с otbor.n_sil")
+        _v(o.pribylnost is None, f"{imya}.ansambl несовместим с otbor.pribylnost")
+        for chlen in chleny(p):
+            proverit(chlen, imya)
     return p
+
+
+def chleny(p):
+    """K18: наборы правил членов ансамбля (без поля ansambl) в детерминированном порядке (ключи по алфавиту, значения как в карточке).
+    Набор без ансамбля — один член, он сам."""
+    if p.ansambl is None:
+        return [p]
+    bez = replace(p, ansambl=None)
+    klyuchi = sorted(p.ansambl)
+    return [primenit(bez, dict(zip(klyuchi, c))) for c in itertools.product(*(p.ansambl[k] for k in klyuchi))]
 
 
 def primenit(p, znacheniya):
@@ -413,6 +441,8 @@ def _bez_novyh_umolchanij(d):
             del d[sid]["vhod"]["baza"]
         if d[sid]["dop"].get("rezhim_vol_min") is None:
             d[sid]["dop"].pop("rezhim_vol_min", None)
+        if d[sid].get("ansambl") is None:           # K18
+            d[sid].pop("ansambl", None)
     if d.get("dividendy") is False:
         del d["dividendy"]
     if d.get("den") == "fajl":                      # K17

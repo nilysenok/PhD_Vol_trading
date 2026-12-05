@@ -1,0 +1,99 @@
+{
+  "id": "F05",
+  "opisanie": "F05 (1d_otn_ans_obe): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; `den = osnovnaya` (дневной бар бумаги и индекса по основной сессии); ансамбль (`ansambl`, усреднение позиций и net членов): F03, обе стороны (длинные выше 200-дневной средней цены, короткие ниже)",
+  "semejstvo": "1d_otn_ans_obe",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_6",
+  "dividendy": false,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 1.5,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "z",
+        "z": 0.5
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    },
+    "ansambl": {
+      "vhod.okno": [
+        20,
+        50,
+        100
+      ],
+      "vhod.porog": [
+        1.5,
+        2.0,
+        2.5
+      ],
+      "vyhod.max_bar": [
+        5,
+        10
+      ]
+    }
+  },
+  "S2": {
+    "tf_signala": "1d",
+    "tf_vhoda": "1d",
+    "sessii": "osnovnaya",
+    "napravleniya": "obe",
+    "vhod": {
+      "okno": 20,
+      "porog": 1.5,
+      "razvorot": false,
+      "baza": "otnositelno_indeksa"
+    },
+    "trend": {
+      "rezhim": "po_trendu",
+      "tf": "1d",
+      "okno": 200,
+      "naklon": false
+    },
+    "vyhod": {
+      "srednyaya": {
+        "tip": "peresechenie"
+      },
+      "atr_okno": 14,
+      "pauza": 0,
+      "max_bar": 5
+    },
+    "parametry": {
+      "rezhim": "postoyannye"
+    },
+    "ansambl": {
+      "vhod.okno": [
+        20,
+        50,
+        100
+      ],
+      "vhod.porog": [
+        1.5,
+        2.0,
+        2.5
+      ],
+      "vyhod.max_bar": [
+        5,
+        10
+      ]
+    }
+  }
+}

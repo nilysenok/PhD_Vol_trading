@@ -63,9 +63,14 @@ def po_godam(port):
     return out
 
 
-def sdelki_itogi(sdelki):
-    """(число сделок, средняя сделка до комиссии %, после комиссии %) по массиву сделок (k, 4)."""
+def chislo_sdelok(sdelki, n_chlenov=1):
+    """Число сделок: у обычного варианта целое; у ансамбля (K18) — сделки всех членов / число членов, без округления."""
+    return int(len(sdelki)) if n_chlenov == 1 else len(sdelki) / n_chlenov
+
+
+def sdelki_itogi(sdelki, n_chlenov=1):
+    """(число сделок, средняя сделка до комиссии %, после комиссии %) по массиву сделок (k, 4); у ансамбля — массив сделок всех членов."""
     if len(sdelki) == 0:
         return 0, 0.0, 0.0
     do = float(np.mean(sdelki[:, 2])) * 100
-    return int(len(sdelki)), do, float(np.mean(sdelki[:, 2] - sdelki[:, 3])) * 100
+    return chislo_sdelok(sdelki, n_chlenov), do, float(np.mean(sdelki[:, 2] - sdelki[:, 3])) * 100
