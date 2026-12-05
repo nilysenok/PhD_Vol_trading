@@ -4,6 +4,7 @@ from __future__ import annotations
 import statistics
 
 from .consts import EPS, FIXED, NS
+from . import tabl_otbor
 from .tabl_baza import base_notes, regressors, tree_inputs
 from .tabl_cells import all_meta
 
@@ -30,9 +31,13 @@ def facts(stage: str, cells: dict, horizons, years) -> dict:
     if saved:
         raise NotImplementedError(f"в мете ячеек есть {saved}: добавить число деревьев и листьев из бустеров в таблицу")
     nf = sorted({m["n_features"] for m in metas})
-    names, text = tree_inputs(stage, nf[0]) if len(nf) == 1 else (None, f"{nf[0]}–{nf[-1]} входов (по якорям разное)")
+    otbor = tabl_otbor.collect(stage, cells, horizons, years) if tabl_otbor.applies(stage) else None
+    if otbor is not None:
+        names, text = None, otbor["text"]
+    else:
+        names, text = tree_inputs(stage, nf[0]) if len(nf) == 1 else (None, f"{nf[0]}–{nf[-1]} входов (по якорям разное)")
     by_h = {h: [m for (hh, _), row in cells.items() if hh == h for m in row.values()] for h in horizons}
     seeds = metas[0].get("seeds") or [FIXED["seed"]]
     return {"n_models": {h: len(v) for h, v in by_h.items()}, "trees": {h: statistics.fmean(m["n_estimators"] for m in v) for h, v in by_h.items()},
-            "inputs": (names, text), "regs": regressors(stage, metas[0]), "notes": base_notes(metas[0]), "seeds": seeds,
+            "inputs": (names, text), "regs": regressors(stage, metas[0]), "notes": base_notes(metas[0]), "seeds": seeds, "otbor": otbor,
             "years": (years[0], years[-1]), "target": f"ln(RV_{{t+h}} + {EPS:.0e})"}

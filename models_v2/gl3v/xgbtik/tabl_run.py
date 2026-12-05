@@ -12,7 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import store, tabl_cells, tabl_csv, tabl_forma, tabl_gp, tabl_koef, tabl_md, tabl_model, tabl_sravn, tabl_vybor
+from . import store, tabl_cells, tabl_csv, tabl_forma, tabl_gp, tabl_koef, tabl_md, tabl_model, tabl_otbor, tabl_sravn, tabl_vybor
 from .consts import ANCHORS, CELLS, HORIZONS, ROOT
 from .tabl_cfg import COEF_YEARS, GENERAL, GRIDS, OUT, VYBOR, path_of, suffix
 from .tabl_md import RUN
@@ -58,15 +58,20 @@ def build(stupen: str, forma: str, explicit: bool, out: Path = OUT, **kw) -> dic
     c = collect(stupen, forma, explicit, **kw)
     sfx = suffix(stupen, forma, explicit)
     c["koef_name"] = path_of("koef", "csv", sfx, out).name
+    otbor = c["fx"]["otbor"]
+    sel_md = [f"## {tabl_otbor.SECTION}\n\n" + tabl_otbor.md(otbor, path_of("otbor", "csv", sfx, out).name)] if otbor else []
     md = "\n\n".join([
-        head(c), "## Таблица гиперпараметров\n\n" + tabl_md.table(c), tabl_md.notes(c), "## Состав модели\n\n" + tabl_md.sostav(c),
+        head(c), "## Таблица гиперпараметров\n\n" + tabl_md.table(c), tabl_md.notes(c), "## Состав модели\n\n" + tabl_md.sostav(c)] + sel_md + [
         "## Коэффициенты опоры по бумагам\n\n" + tabl_md.koef(c), "## Сравнение с общей моделью по сложности\n\nЗначения общей модели — из `"
         + rel(kw.get("general", GENERAL)) + "` как есть, не пересчитаны.\n\n" + tabl_md.sravn(c),
         f"Пересборка: `{RUN} --write`; другая версия: `{RUN} --write --stupen <ступень> --forma <форма>`."]) + "\n"
-    return {path_of("md", "md", sfx, out): md,
-            path_of("csv", "csv", sfx, out): tabl_csv.main_csv(c["gp"], c["fx"], c["how"], c["horizons"]),
-            path_of("koef", "csv", sfx, out): tabl_csv.koef_csv(c["koef_rows"]),
-            path_of("sravn", "csv", sfx, out): tabl_csv.sravn_csv(c["sravn_rows"])}
+    files = {path_of("md", "md", sfx, out): md,
+             path_of("csv", "csv", sfx, out): tabl_csv.main_csv(c["gp"], c["fx"], c["how"], c["horizons"]),
+             path_of("koef", "csv", sfx, out): tabl_csv.koef_csv(c["koef_rows"]),
+             path_of("sravn", "csv", sfx, out): tabl_csv.sravn_csv(c["sravn_rows"])}
+    if otbor:
+        files[path_of("otbor", "csv", sfx, out)] = tabl_csv.dump(tabl_otbor.HEAD_CSV, tabl_otbor.csv_rows(otbor))
+    return files
 
 
 def write(files: dict) -> None:

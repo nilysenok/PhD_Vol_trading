@@ -79,9 +79,11 @@ def build(ctx: P.Ctx, log=print, extra: int = 0) -> tuple:
     pop, R = state(ctx, log)
     Tg, cs, G = M.load_targets(ctx.tseli), T.cands(R), G0.load(ctx)
     pics, t0, t0p = C.views(R, Tg, G, cs), t0_dev(ctx), C.t0_pic(R, Tg, cs)
-    files = {"OTCHET_TIK.md": MD.report(pics, cs, Tg, G, counts(ctx, pop, extra), t0, t0p, K.rounds(pop, cs, Tg)), "svodka/VYBOR.csv": C.vybor(pics),
+    rounds = K.rounds(pop, cs, Tg)
+    files = {"OTCHET_TIK.md": MD.report(pics, cs, Tg, G, counts(ctx, pop, extra), t0, t0p, rounds), "svodka/VYBOR.csv": C.vybor(pics),
              "svodka/OBSHCHAYA.csv": C.obshchaya(pics, G, Tg, t0, t0p), "svodka/VSE_PARY.csv": C.vse_pary(R, Tg, cs),
-             "svodka/TIKERY.csv": C.tikery(pics, G), "svodka/PO_GODAM.csv": C.po_godam(pics)}
+             "svodka/TIKERY.csv": C.tikery(pics, G), "svodka/PO_GODAM.csv": C.po_godam(pics),
+             "svodka/KRUGI.csv": T.to_csv(K.CSV_HEAD, K.table_rows(rounds, Tg))}  # полная таблица «ход по кругам» (в отчёте — узкая)
     krug = {(r["stupen"], r["forma"]): int(r["krug"]) for r in pop}
     for k in sorted(set(krug.values())):
         if (ctx.krug_dir(k) / "STUPENI.csv").exists():  # графы X-012 — в уже существующие STUPENI.csv кругов (круг k = пары с кругом ≤ k)

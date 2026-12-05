@@ -56,12 +56,19 @@ def _loss(rv, f) -> np.ndarray:
     return out
 
 
+def register_all() -> None:
+    """Реестры ТЕКУЩЕГО процесса: ступени и формы всех кругов (st13 — сверка IRAO, st14 — круг 6 и одиннадцать форм), как в единой команде `st14_otchet`.
+    Версия из VYBOR.csv не зашита: любая ступень и форма, записанные в POPYTKI.csv, читаются (раньше стояла регистрация круга 5 — круг 6 падал KeyError)."""
+    from . import st14_otchet
+    st14_otchet.st14_register_all()
+
+
 def load_xgb(h: int, root=CELLS) -> pd.DataFrame:
     """Ряд XGBoost по тикерам версии картины А: ticker, date, tp, rv, f, loss."""
-    from . import ocenka, otchet_metrika as M, st12_otchet
+    from . import ocenka, otchet_metrika as M
     stupen, forma = version(h)
     check_opened(stupen, forma)
-    st12_otchet.st12_register_all()
+    register_all()
     rows = M.read_rows(stupen, h, root)
     if rows is None:
         raise C.Refusal(f"{stupen} h{h}: ячейки не готовы")

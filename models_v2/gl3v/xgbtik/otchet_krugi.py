@@ -23,9 +23,12 @@ PHRASES = {
     3: ("Т15. Опора на компонентах дня t (состав опоры)", "Т15й. То же со скачком дня t"),
     4: ("Т16к (длинная компонента)", "Т16с (полудисперсия)", "Т16р (рыночная волатильность в опоре)"),
     5: ("Т17л (короткие лаги)", "Т17п (пол для малых RV)", "Т17о (объём)"),
+    6: ("Т18г (границы объёма)", "Т18гп (границы объёма + пол для малых RV)", "Т18г12 (границы объёма + отбор признаков деревьев)", "Т18гп12"),
 }
 HEAD = ["круг", "что проверялось (фразы карточки)", "попытки", "лучшая пара круга"] + [f"h{h} {w}" for h in HS for w in ("full", "2019")] \
     + ["B пары", "планка", "накопленная B (все круги ≤ этого)"]
+CSV_HEAD = ["krug", "chto_proveryalos", "popytki", "luchshaya_para"] + [f"h{h}_{w}_otkl_pct" for h in HS for w in ("full", "2019")] + ["B_pary_pct", "planka", "nakopl_B_pct"]
+NARROW = ["круг", "лучшая пара", "B"]  # узкая таблица отчёта (строка не шире 60 знаков, X-019); подробности — `svodka/KRUGI.csv`
 
 
 def phrase(k: int) -> str:
@@ -64,3 +67,17 @@ def table_rows(rs: list, T: dict) -> list:
                     + ["" if r["B"] is None else f"{pc(r['B'])} %", "" if r["B"] is None else O.planka(r["B"]),
                        "" if r["cum_B"] is None else f"{pc(r['cum_B'])} % ({r['cum'].key[0]} · {r['cum'].key[1]})"])
     return rows
+
+
+def narrow_rows(rs: list) -> list:
+    """Строки узкой таблицы «круг | лучшая пара | B» (то же, что столбцы 0, 3, 10 полной таблицы `table_rows`)."""
+    return [[r["k"], "нет кандидатов" if r["best"] is None else f"{r['best'].key[0]} · {r['best'].key[1]}", "" if r["B"] is None else f"{pc(r['B'])} %"] for r in rs]
+
+
+def detail_lines(rs: list) -> list:
+    """По кругу — одна строка списка: что проверялось (фразы карточки), попытки, пары, накопленная B."""
+    out = []
+    for r in rs:
+        cum = "" if r["cum_B"] is None else f"; накопленная B {pc(r['cum_B'])} % ({r['cum'].key[0]} · {r['cum'].key[1]})"
+        out.append(f"- Круг {r['k']}: {r['phrase']}. Попытки {r['attempts']}; пар: {r['pairs']}{cum}.")
+    return out

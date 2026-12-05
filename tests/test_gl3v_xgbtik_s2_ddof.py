@@ -1,4 +1,4 @@
-"""xgbtik st10 / st11 / st12: s² (дисперсия остатков ln RV, основа поправки форм Т2) считается с ddof = 1 — в каждой из трёх ступеней, а не только тестом другой ступени.
+"""xgbtik st10 / st11 / st12 / st14: s² (дисперсия остатков ln RV, основа поправки форм Т2) считается с ddof = 1 — в каждой из трёх ступеней, а не только тестом другой ступени.
 
 Замечание проверяющего (`proverki/VERIFY_TIK_T16.md`, мутант B6): ddof = 0 в `cell._var` не ловился тестами st10 / st11 — только `st12_cell::test_floor_is_lower_only…`.
 Независимый ответ: остатки считаются из прогноза `oracle` своей ступени (xgboost напрямую, МНК опоры, циклы numpy), дисперсия — `np.var(..., ddof=1)` по строкам с rv > 0;
@@ -18,11 +18,12 @@ import test_gl3v_xgbtik_helpers as H
 import test_gl3v_xgbtik_st10_helpers as T10
 import test_gl3v_xgbtik_st11_helpers as T11
 import test_gl3v_xgbtik_st12_helpers as T12
+import test_gl3v_xgbtik_st14_helpers as T14
 
 from models_v2.gl3v.xgbtik import consts
 
 EPS = consts.EPS
-FAMILIES = ("st10", "st11", "st12")
+FAMILIES = ("st10", "st11", "st12", "st14")  # st14 — ступени круга 6 (замечание VERIFY_TIK_T18, мутант M10)
 N_FIN = 4  # деревьев в итоговой ячейке (как в тестах ступеней)
 
 
@@ -34,6 +35,9 @@ def adapters(fam: str) -> dict:
     if fam == "st11":
         return {"panel": lambda: T11.spanel("s"), "cols": T11.COLS, "stages": T11.STAGE["s"], "jan": T11.jan,
                 "orc": lambda df, g, p, n: (lambda r: (r[0], r[1], r[5]))(T11.oracle(df, "BBB", 5, g, T11.TREE["s"], p, n, "s"))}
+    if fam == "st14":  # круг 6: опора с границами v0 и полом (gp), панель со спайками объёма; прогноз и опора строк — oracle14 (опора строк валидации — с границами)
+        return {"panel": T14.spike_panel, "cols": T12.COLS, "stages": T14.STAGE["gp"], "jan": T12.jan,
+                "orc": lambda df, g, p, n: (lambda r: (r[0], r[1], r[5]))(T14.oracle14(df, "BBB", 5, g, T14.TREE, p, n, "gp"))}
     return {"panel": lambda: T12.spanel("o"), "cols": T12.COLS, "stages": T12.STAGE["o"], "jan": T12.jan,
             "orc": lambda df, g, p, n: (lambda r: (r[0], r[1], r[5]))(T12.oracle(df, "BBB", 5, g, T12.TREE, p, n, "o"))}
 

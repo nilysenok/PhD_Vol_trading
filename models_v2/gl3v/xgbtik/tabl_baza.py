@@ -10,6 +10,7 @@ from .consts import OWN_NAMES
 from .st10_stages import ST10, cols_of as cols10
 from .st11_stages import ST11, cols_of as cols11
 from .st12_stages import BASE as BASE12, ST12, cols_of as cols12
+from .st14_stages import BASE as BASE14, ST14, TREE_EXTRA
 
 D0 = ("ln d0", "RV дня t")
 W0 = ("ln w0", f"среднее RV дней t−{st10_har.W_DAYS - 1}…t")
@@ -30,7 +31,11 @@ def regressors(stage: str, meta: dict):
     """[(метка, определение)] регрессоров опоры сверх константы; None — опоры нет."""
     if "har_final" not in meta:
         return None
-    if stage in ST12:
+    if stage in ST14:  # круг 6: опора Т17о (состав BASE14), с границами v0 и (у gp) полом
+        if meta.get("var") != ST14[stage]["var"]:
+            raise ValueError(f"{stage}: в мете вариант {meta.get('var')!r}, в реестре {ST14[stage]['var']!r}")
+        out = [LABEL12[x] for x in BASE14]
+    elif stage in ST12:
         if meta.get("var") != ST12[stage]["var"]:
             raise ValueError(f"{stage}: в мете вариант {meta.get('var')!r}, в реестре {ST12[stage]['var']!r}")
         out = [LABEL12[x] for x in BASE12[ST12[stage]["var"]]]
@@ -54,12 +59,17 @@ def base_notes(meta: dict) -> list:
         out.append(f"base_margin = α·опора + (1 − α)·среднее ln RV обучающей части, α = {meta['alpha']:g}")
     if meta.get("floor_final") is not None:
         out.append(f"d0, w0, m0 и цель оценки опоры ограничены снизу {st12_har.FLOOR_PCT:g}-м процентилем RV обучающих строк модели (цель деревьев не меняется)")
+    if meta.get("v0_bounds_final") is not None:
+        out.append("v0 строк валидации и прогноза ограничен [min, max] значений v0 обучающих строк модели (своя бумага, свой якорь; у модели настройки и итоговой границы свои); "
+                   "МНК опоры и обучение деревьев границами не затрагиваются")
     return out
 
 
 def tree_inputs(stage: str, n: int) -> tuple:
-    """(перечень имён | None, описание): входы деревьев ступени; перечень сверяется с числом n из меты."""
-    if stage in ST12:
+    """(перечень имён | None, описание): входы деревьев ступени; перечень сверяется с числом n из меты. Ступени с отбором признаков (g12 / gp12) — `tabl_otbor`."""
+    if stage in ST14:
+        names = list(OWN_NAMES) + list(TREE_EXTRA)
+    elif stage in ST12:
         names = cols12(list(OWN_NAMES))
     elif stage in ST11:
         names = cols11(ST11[stage]["var"], list(OWN_NAMES))

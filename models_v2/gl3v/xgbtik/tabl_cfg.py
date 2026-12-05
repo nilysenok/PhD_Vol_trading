@@ -20,7 +20,8 @@ ROUND_C = 9  # знаков округления доли c в зонде фор
 ERR_TAIL = 2000  # символов хвоста stderr зонда в сообщении об ошибке
 KARTINA = "A"
 COEF_YEARS = (2019, 2025)  # якоря, для которых в md выводится таблица коэффициентов опоры (csv — по всем якорям)
-NAMES = {"csv": "TABL_GIPERPARAMETRY_TIK", "md": "TABL_GIPERPARAMETRY_TIK", "koef": "KOEF_OPORY_TIK", "sravn": "TABL_SRAVNENIE_TIK"}
+NAMES = {"csv": "TABL_GIPERPARAMETRY_TIK", "md": "TABL_GIPERPARAMETRY_TIK", "koef": "KOEF_OPORY_TIK", "sravn": "TABL_SRAVNENIE_TIK",
+         "otbor": "OTBOR_PRIZNAKOV_TIK"}
 
 
 def suffix(stupen: str, forma: str, explicit: bool) -> str:

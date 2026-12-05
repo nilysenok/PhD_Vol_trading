@@ -1,0 +1,28 @@
+h,Y,n_cols,mine_eq_saved_gains,T12_18gp12_ok,T18gp12_5_ok,T12_18g12_ok,T18g12_5_ok,rel_gap_12_13,list
+1,2017,25,1,1,1,1,1,,rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22
+1,2018,14,1,1,1,1,1,0.07700694212510711,rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2019,14,1,1,1,1,1,0.001333341772284407,rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2020,14,1,1,1,1,1,0.01953439534894147,rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2021,14,1,1,1,1,1,0.08099140083566089,rv rv_midday rv_evening volume close bv rv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2022,14,1,1,1,1,1,0.04623182699888845,rv rsv_pos rv_midday rv_evening bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2023,14,1,1,1,1,1,0.0953594708599007,rv rsv_pos rv_midday rv_evening bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2024,14,1,1,1,1,1,0.048069859677346144,rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+1,2025,14,1,1,1,1,1,0.04096862802408853,rv rsv_pos rsv_neg rv_evening volume bv rv_annualized rv_d rv_w rv_2w rv_m rv_q
+5,2017,25,1,1,1,1,1,,rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22
+5,2018,14,1,1,1,1,1,0.04156974430657761,rv rsv_pos rsv_neg rv_midday rv_evening close bv rv_d rv_w rv_2w rv_m rv_q
+5,2019,14,1,1,1,1,1,0.05124350087056748,rv rsv_neg rv_midday rv_evening volume close bv rv_d rv_w rv_2w rv_m rv_q
+5,2020,14,1,1,1,1,1,0.005671448421400684,rv rsv_pos rv_midday rv_evening volume close bv rv_d rv_w rv_2w rv_m rv_q
+5,2021,14,1,1,1,1,1,0.10540652256489494,rv rv_midday rv_evening volume close bv bv_annualized rv_d rv_w rv_2w rv_m rv_q
+5,2022,14,1,1,1,1,1,0.09017656157557899,rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+5,2023,14,1,1,1,1,1,0.1577980286914111,rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+5,2024,14,1,1,1,1,1,0.05445768320157098,rv rsv_neg rv_midday volume close bv bv_annualized rv_d rv_w rv_2w rv_m rv_q
+5,2025,14,1,1,1,1,1,0.06321872365515525,rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q
+22,2017,25,1,1,1,1,1,,rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22
+22,2018,14,1,1,1,1,1,0.06142637175387858,rv_morning rv_midday volume close rkurt rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22
+22,2019,14,1,1,1,1,1,0.011069575422903844,rsv_pos rv_morning rv_midday volume close rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22
+22,2020,14,1,1,1,1,1,0.0367183854778131,rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22
+22,2021,14,1,1,1,1,1,0.13056058631063655,rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22
+22,2022,14,1,1,1,1,1,0.023813516953907966,rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22
+22,2023,14,1,1,1,1,1,0.0450263815492683,rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22
+22,2024,14,1,1,1,1,1,0.0006101258927505811,rv_midday rv_evening volume close rkurt rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22
+22,2025,14,1,1,1,1,1,0.016016227774005926,rsv_neg rv_midday rv_evening volume close bv rkurt rv_d rv_w rv_2w rv_m rv_q

@@ -5,6 +5,8 @@ T0 не попадает в строку справки; усечение спи
 """
 from __future__ import annotations
 
+import csv
+
 import pytest
 import test_gl3v_xgbtik_helpers as H
 import test_gl3v_xgbtik_otchet2_svodka as S2
@@ -56,13 +58,17 @@ def sect(md: str, num: int) -> str:
 
 
 def scenario_rounds(P, R, S, root, cells_dir):
-    """T1 — круг 1, T3a — круг 3, T3b — круг 2 (остаток записан позже, как в реальном POPYTKI.csv). Возвращает таблицу «ход по кругам» (строки md)."""
+    """T1 — круг 1, T3a — круг 3, T3b — круг 2 (остаток записан позже, как в реальном POPYTKI.csv). Возвращает полную таблицу «ход по кругам» — строки `svodka/KRUGI.csv`
+    (с блока X-019 в отчёте узкая таблица «круг | лучшая пара | B», полная — в csv; столбцы те же, что были в md); узкая таблица сверяется с csv здесь же."""
     ctx, T = S2.make(P, root, cells_dir)
     for s, k in (("T1", 1), ("T3a", 3), ("T3b", 2)):
         R.otkryt(ctx, [s], k, DA, log=Q)
     S.run(ctx, log=Q)
     sec = sect((ctx.doc / "OTCHET_TIK.md").read_text(encoding="utf-8"), 2)
-    rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in sec.splitlines() if ln.startswith("| ") and not ln.startswith("| круг")]
+    narrow = [[c.strip() for c in ln.strip("|").split("|")] for ln in sec.splitlines() if ln.startswith("| ") and not ln.startswith("| круг")]
+    with open(ctx.doc / "svodka/KRUGI.csv", newline="", encoding="utf-8") as f:
+        rows = [r for i, r in enumerate(csv.reader(f, delimiter=";")) if i]
+    assert [[r[0], r[3], r[10]] for r in rows] == narrow  # узкая таблица отчёта = столбцы круг, лучшая пара, B полной таблицы
     return ctx, T, rows
 
 
