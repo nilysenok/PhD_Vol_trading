@@ -99,7 +99,7 @@ def detect_grid(cells: dict, grids: dict = GRIDS):
 
 
 def _matches(m: dict, pts: list) -> bool:
-    p = m["point"]
+    p = m.get("setka_point", m["point"])  # ступени с одной точкой сетки (T20v): `point` — номер в сетке из одной точки, `setka_point` — номер в файле сетки
     return (0 <= p < len(pts) and m["n_estimators"] in NS
             and all(same(pts[p][n], m["params"][n]) for n in GRID_PARAMS))
 

@@ -12,6 +12,12 @@ from .st2_stages import SETKA_T5
 
 OUT = DOC / "tabl"
 VYBOR = DOC / "svodka" / "VYBOR.csv"
+VYBOR_K7 = DOC / "krug_7" / "VYBOR.csv"  # версии h5 и h22 после круга 7 (h1 — картина А из VYBOR)
+STUPENI_K7 = DOC / "krug_7" / "STUPENI.csv"  # dev и full пар (ступень, форма): для строки о справке без деревьев в описании
+OPIS = DOC / "gl3" / "OPISANIE_2_2_3.md"
+BLOCK = "X-021"  # блок владельца, по которому выбраны версии круга 7 и записана фраза о вечерней сессии
+H1 = 1  # горизонт, для которого версия берётся из картины А (svodka/VYBOR.csv)
+SPRAVKA = "T18gp_0"  # справка: опора без деревьев (st15_stages.ZERO)
 GENERAL = ROOT / "docs/plany/xgb/tabl28/TABL_2_8_PROEKT.csv"
 GRIDS = {"K8": SETKA, "K34": SETKA_T5}  # файлы сеток ступеней (как `st2_stages.GRID_FILE`)
 TOL_REL, TOL_ABS = 1e-9, 1e-12  # допуск сравнения чисел параметров (значения читаются из csv/json с шестью знаками, равенство точное)

@@ -42,8 +42,7 @@ def _s2(path, h: int, key: str) -> float:
 
 
 def vybor_numbers(h: int) -> dict:
-    with open(D.VYBOR, newline="", encoding="utf-8") as f:
-        r = [r for r in csv.DictReader(f, delimiter=";") if r["kartina"] == D.KARTINA and int(r["h"]) == h][0]
+    r = D.version_row(h)
     return {k: float(r[k].replace(",", ".")) for k in ("M17_dev", "M17_full", "M17_2019")}
 
 

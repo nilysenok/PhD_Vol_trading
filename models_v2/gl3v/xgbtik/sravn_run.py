@@ -3,7 +3,7 @@
   python3 -m models_v2.gl3v.xgbtik.sravn_run --write     (самопроверка входов, расчёт, запись в docs/plany/xgb/tik/sravn_harj/)
   python3 -m models_v2.gl3v.xgbtik.sravn_run --check     (то же без записи: сверка с файлами; расхождение — код 1)
 
-Версия XGBoost — из svodka/VYBOR.csv, картина А (пара должна быть открыта на full и 2019 в POPYTKI.csv); справочно — общая модель (I120 / XL6·К1 / L6).
+Версия XGBoost — h1 из svodka/VYBOR.csv (картина А), h5 и h22 из krug_7/VYBOR.csv (пара должна быть открыта на full и 2019 в POPYTKI.csv); справочно — общая модель (I120 / XL6·К1 / L6).
 Расчёт — `sravn_core`, чтение — `sravn_data`, самопроверка — `sravn_proverka`, тексты — `sravn_md`. Прогнозы с датой цели после 31.12.2025 в метрики не входят.
 """
 from __future__ import annotations

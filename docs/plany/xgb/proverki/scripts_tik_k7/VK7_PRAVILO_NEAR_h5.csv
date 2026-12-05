@@ -1,0 +1,4 @@
+stupen,forma,h,M17_dev,M17_full,M17_2019,otnoshenie_full_k_HARJ_pct,raznica_pct,planka,dopusk,prichina_otkaza,spravka,ref_my,dop_my,exact_2019,dop_exact
+T12_18gp12,T2c30,5,0.4036,0.7205,0.3741,99.27,-0.73,нет,нет,2019 0.3741 > 0.3741,,False,True,0.374111384550772,True
+T12_20g,T2p,5,0.3813,0.6894,0.3742,94.98,-5.02,4 %,нет,2019 0.3742 > 0.3741,,False,False,0.3741637700208852,False
+T12_20ok,T2c30,5,0.4037,0.7187,0.3741,99.03,-0.97,нет,нет,2019 0.3741 > 0.3741,,False,True,0.374111384550772,True

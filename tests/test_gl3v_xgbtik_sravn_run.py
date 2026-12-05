@@ -56,6 +56,9 @@ def test_version_from_vybor(tmp_path, monkeypatch):
     p = tmp_path / "VYBOR.csv"
     p.write_text("kartina;h;stupen;forma\nA;1;S1;F1\nA;5;S2;F2\nB;5;S3;F3\n", encoding="utf-8")
     monkeypatch.setattr(D, "VYBOR", p)
+    k7 = tmp_path / "VYBOR7.csv"  # круг 7 (Л10): h5 и h22 — из krug_7/VYBOR.csv; h1 — картина А
+    k7.write_text("h;status;stupen;forma\n5;vybrana;S2;F2\n", encoding="utf-8")
+    monkeypatch.setattr(D, "VYBOR7", k7)
     assert D.version(1) == ("S1", "F1") and D.version(5) == ("S2", "F2")
     with pytest.raises(C.Refusal):
         D.version(22)

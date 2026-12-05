@@ -9,6 +9,7 @@ from __future__ import annotations
 from .consts import OWN_NAMES
 from .st6_stages import GAIN_SRC
 from .st14_stages import FIRST, K_SEL, ST14, TREE_EXTRA
+from .tabl_baza import base_of
 from .tabl_fmt import md_table
 
 HEAD_CSV = ("h", "якорь", "признак", "отобран (1 — да)")
@@ -17,6 +18,7 @@ SECTION = "Какие признаки деревьев отобраны по я
 
 def applies(stage: str) -> bool:
     """Ступень с отбором признаков деревьев (g12 / gp12)."""
+    stage = base_of(stage)
     return stage in ST14 and ST14[stage]["sel"]
 
 

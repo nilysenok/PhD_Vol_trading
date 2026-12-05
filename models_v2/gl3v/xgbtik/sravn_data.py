@@ -1,4 +1,4 @@
-"""Чтение входов сравнения (только чтение): прогнозы XGBoost по тикерам (версия из VYBOR.csv, картина А), ряды HAR-J `K11.Jl15`, ряды общей модели.
+"""Чтение входов сравнения (только чтение): прогнозы XGBoost по тикерам (версия: h1 — svodka/VYBOR.csv, картина А; h5 и h22 — krug_7/VYBOR.csv), ряды HAR-J `K11.Jl15`, ряды общей модели.
 
 XGBoost — как собирает ряд формы сводка: `otchet_metrika.read_rows` (ячейки ступени, строки с целью ≤ 31.12.2025) и `ocenka.form_frames` (форма из VYBOR.csv).
 Пара (ступень, форма) обязана быть открыта на full и 2019 в POPYTKI.csv; иначе отказ (новых пар не открываем). HAR-J — файлы `data/regen/gl3v/XGBTIK/harj/`
@@ -17,6 +17,8 @@ from .consts import CELLS, DOC, DIR
 
 HARJ_DIR = DIR / "harj"
 VYBOR = DOC / "svodka/VYBOR.csv"
+VYBOR7 = DOC / "krug_7/VYBOR.csv"  # h5 и h22 (итог круга 7); h1 остаётся картиной А из VYBOR
+KRUG7_H = (5, 22)
 POPYTKI = DOC / "POPYTKI.csv"
 HARJ_SHA = {1: "44f79a9669a7e6905780a5e31299e17a326eb08827eb8305324896b1599c153b",
             5: "0eeddbad2152550688a68ace3d9f1d83628d42ea6cf3f3fdff09062882e31388",
@@ -32,12 +34,23 @@ def _table(path, delim=";") -> list:
         return list(csv.DictReader(f, delimiter=delim))
 
 
-def version(h: int) -> tuple:
-    """(ступень, форма) картины А для горизонта h — строка VYBOR.csv."""
-    got = [r for r in _table(VYBOR) if r["kartina"] == KARTINA and int(r["h"]) == h]
+def version_row(h: int) -> dict:
+    """Строка выбранной версии горизонта: h1 — `svodka/VYBOR.csv`, картина А; h5 и h22 — `krug_7/VYBOR.csv` (status = vybrana). Иное число строк — отказ."""
+    if h in KRUG7_H:
+        got = [r for r in _table(VYBOR7) if int(r["h"]) == h and r["status"] == "vybrana"]
+        src = "krug_7/VYBOR.csv"
+    else:
+        got = [r for r in _table(VYBOR) if r["kartina"] == KARTINA and int(r["h"]) == h]
+        src = f"svodka/VYBOR.csv, картина {KARTINA}"
     if len(got) != 1:
-        raise C.Refusal(f"VYBOR.csv: картина {KARTINA}, h{h}: строк {len(got)}")
-    return got[0]["stupen"], got[0]["forma"]
+        raise C.Refusal(f"{src}, h{h}: строк {len(got)}")
+    return got[0]
+
+
+def version(h: int) -> tuple:
+    """(ступень, форма) версии горизонта h (источник — `version_row`)."""
+    r = version_row(h)
+    return r["stupen"], r["forma"]
 
 
 def check_opened(stupen: str, forma: str) -> None:

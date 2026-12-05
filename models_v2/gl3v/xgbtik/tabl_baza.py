@@ -11,6 +11,7 @@ from .st10_stages import ST10, cols_of as cols10
 from .st11_stages import ST11, cols_of as cols11
 from .st12_stages import BASE as BASE12, ST12, cols_of as cols12
 from .st14_stages import BASE as BASE14, ST14, TREE_EXTRA
+from .st20_stages import BASE_STAGE as BASE20, ST20
 
 D0 = ("ln d0", "RV дня t")
 W0 = ("ln w0", f"среднее RV дней t−{st10_har.W_DAYS - 1}…t")
@@ -27,10 +28,16 @@ J10 = ("j0", "jump / RV дня t")
 PREFIX13 = ("T13", "T6_13", "T12_13", "T14", "T6_14")  # ступени опоры по признакам rv_d, rv_w, rv_m
 
 
+def base_of(stage: str) -> str:
+    """Ступень, по реестру которой описываются опора и входы деревьев: у ступеней листа Л6 круга 7 (T20v) — их основа `st20_stages.BASE_STAGE`, у прочих — она сама."""
+    return BASE20 if stage in ST20 else stage
+
+
 def regressors(stage: str, meta: dict):
     """[(метка, определение)] регрессоров опоры сверх константы; None — опоры нет."""
     if "har_final" not in meta:
         return None
+    stage = base_of(stage)
     if stage in ST14:  # круг 6: опора Т17о (состав BASE14), с границами v0 и (у gp) полом
         if meta.get("var") != ST14[stage]["var"]:
             raise ValueError(f"{stage}: в мете вариант {meta.get('var')!r}, в реестре {ST14[stage]['var']!r}")
@@ -67,6 +74,7 @@ def base_notes(meta: dict) -> list:
 
 def tree_inputs(stage: str, n: int) -> tuple:
     """(перечень имён | None, описание): входы деревьев ступени; перечень сверяется с числом n из меты. Ступени с отбором признаков (g12 / gp12) — `tabl_otbor`."""
+    stage = base_of(stage)
     if stage in ST14:
         names = list(OWN_NAMES) + list(TREE_EXTRA)
     elif stage in ST12:

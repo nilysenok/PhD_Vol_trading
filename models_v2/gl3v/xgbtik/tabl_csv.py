@@ -23,14 +23,15 @@ def yes(ok: bool) -> str:
     return "да" if ok else "нет"
 
 
-def grid_rows(gp: dict, how: str, horizons) -> list:
+def grid_rows(gp: dict, how, horizons) -> list:
+    """how — одна строка на все горизонты или {h: строка} (версии по горизонтам разные)."""
     out = []
     for name in PARAMS:
         lo, hi = RANGES[name]
         for h in horizons:
             s = gp["params"][name][h]
             out.append((name, span(lo, hi), f"h{h}", unit_name(gp), num(s["min"]), num(s["max"]), num(s["mode"]), s["mode_n"], s["n"], s["edge"],
-                        s["inside"], yes(s["inside"] == s["n"]), how))
+                        s["inside"], yes(s["inside"] == s["n"]), how[h] if isinstance(how, dict) else how))
     return out
 
 

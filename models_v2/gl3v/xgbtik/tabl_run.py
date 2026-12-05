@@ -1,8 +1,9 @@
 """Проект таблицы гиперпараметров и описание модели для версии «XGBoost по каждому тикеру».
 
-  python3 -m models_v2.gl3v.xgbtik.tabl_run --write            # версия из svodka/VYBOR.csv (картина А), файлы в docs/plany/xgb/tik/tabl/
+  python3 -m models_v2.gl3v.xgbtik.tabl_run --write            # версии по горизонтам (круг 7, `tabl_k7`): h1 — картина А из svodka/VYBOR.csv, h5 и h22 — krug_7/VYBOR.csv;
+                                                               # файлы в docs/plany/xgb/tik/tabl/ и описание модели docs/plany/xgb/tik/gl3/OPISANIE_2_2_3.md
   python3 -m models_v2.gl3v.xgbtik.tabl_run --check            # пересобирает в памяти и сверяет с файлами; ничего не пишет; код 1 при расхождении
-  python3 -m models_v2.gl3v.xgbtik.tabl_run --write --stupen T12_15 --forma T2p   # другая версия: файлы с суффиксом __<ступень>_<форма>
+  python3 -m models_v2.gl3v.xgbtik.tabl_run --write --stupen T12_15 --forma T2p   # одна версия на все горизонты: файлы с суффиксом __<ступень>_<форма>
 
 Читает только мету ячеек (json), сетки, VYBOR.csv и TABL_2_8_PROEKT.csv; прогнозы и метрики full / 2019 не читаются. Текст диссертации не правится.
 """
@@ -46,7 +47,7 @@ def collect(stupen: str, forma: str, explicit: bool, *, root=CELLS, vybor=VYBOR,
         ins.insert(0, (gp["grid"]["file"], store.sha_file(gp["grid"]["file"])))
     if not explicit:
         ins.insert(0, (vybor, store.sha_file(vybor)))
-    return {"stupen": stupen, "forma": forma, "explicit": explicit, "horizons": tuple(horizons), "gp": gp, "fx": fx, "form": tabl_forma.describe(forma, forms),
+    return {"stupen": stupen, "forma": forma, "explicit": explicit, "horizons": tuple(horizons), "gp": gp, "fx": fx, "cells": cells, "form": tabl_forma.describe(forma, forms),
             "how": tabl_model.how(gp, cells), "unit": "якорь" if gp["common"] else "ячейка (бумага × якорь)", "unit_gen": "якорей" if gp["common"] else "ячеек",
             "n_tick": len(next(iter(cells.values()))), "n_anchor": len(anchors), "coef_years": [y for y in coef_years if y in anchors],
             "koef_rows": tabl_koef.rows(fx["regs"], cells, horizons, anchors) if fx["regs"] else [], "inputs": ins, "digest": tabl_cells.keys_digest(cells),
@@ -93,14 +94,19 @@ def main(argv=None) -> int:
     ap.add_argument("--stupen")
     ap.add_argument("--forma")
     a = ap.parse_args(argv)
-    stupen, forma, explicit = tabl_vybor.resolve(a.stupen, a.forma)
-    files = build(stupen, forma, explicit)
+    if a.stupen is None and a.forma is None:  # без явной версии: версии по горизонтам из двух файлов VYBOR (h1 — картина А, h5 и h22 — выбранные пары круга 7)
+        from . import tabl_k7
+        versions = tabl_k7.versions_from_files()
+        files, label = tabl_k7.build(versions), "версии " + ", ".join(f"h{h}: {s} · {f}" for h, (s, f) in versions.items())
+    else:
+        stupen, forma, explicit = tabl_vybor.resolve(a.stupen, a.forma)
+        files, label = build(stupen, forma, explicit), f"версия {stupen} · {forma}"
     if a.write:
         write(files)
-        print(f"записано {len(files)} файлов: версия {stupen} · {forma}")
+        print(f"записано {len(files)} файлов: {label}")
         return 0
     bad = diff(files)
-    print(("расхождение: " + ", ".join(bad)) if bad else f"совпадает ({len(files)} файлов): версия {stupen} · {forma}")
+    print(("расхождение: " + ", ".join(bad)) if bad else f"совпадает ({len(files)} файлов): {label}")
     return 1 if bad else 0
 
 
