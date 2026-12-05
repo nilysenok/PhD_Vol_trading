@@ -1,0 +1,421 @@
+"""K13: описание варианта (пара правил S1 + S2). Неизменяемые структуры, чтение из JSON карточки, проверка допустимых значений.
+
+Карточка — `docs/plany/kontr/pravila/varianty/<id>.json`: {"id", "opisanie", "semejstvo", "ogovorka", "S1": {...}, "S2": {...}}.
+Точные определения каждого поля — `docs/plany/kontr/pravila/DVIZHOK.md`; допустимые значения — `DOPUSTIMO` ниже (`opisanie_poley()`).
+Неизвестный ключ, неверный тип или значение вне допуска — `VariantOshibka` (молчаливых умолчаний для лишних ключей нет).
+"""
+import hashlib
+import itertools
+import json
+from dataclasses import dataclass, field, fields, is_dataclass, replace
+from pathlib import Path
+from typing import Optional, Union, get_args, get_origin, get_type_hints
+
+TF = ("10m", "1h", "4h", "1d")
+TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440}
+SESSII = ("osnovnaya", "vse")
+NAPRAVLENIYA = ("obe", "dlinnye")
+TREND = ("net", "po_trendu", "bez_trenda")
+RYNOK = ("net", "vyshe", "nizhe")
+SREDNYAYA = ("z", "peresechenie", "doliya", "net")
+SILA = ("z", "vyhod")
+PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
+KRITERIJ = ("sharpe", "summa")
+MAX_SETKA = 200
+
+
+BUMAGI = ("AFLT", "ALRS", "HYDR", "IRAO", "LKOH", "LSRG", "MGNT", "MOEX", "MTLR", "MTSS", "NVTK", "OGKB", "PHOR", "RTKM", "SBER",
+          "TATN", "VTBR")      # 17 бумаг диссертации, порядок как в strategies_walkforward.TICKERS; при равной силе сигнала раньше — выше
+
+
+class VariantOshibka(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Vhod:
+    okno: int = 20
+    porog: float = 2.0
+    razvorot: bool = False
+
+
+@dataclass(frozen=True)
+class Trend:
+    rezhim: str = "net"
+    tf: str = "1d"
+    okno: int = 50
+    naklon: bool = False
+    adx_okno: int = 14
+    adx_porog: float = 25.0
+
+
+@dataclass(frozen=True)
+class Doli:
+    okno: int
+    doli: float
+
+
+@dataclass(frozen=True)
+class Oborot:
+    okno: int
+    min_rub: float
+
+
+@dataclass(frozen=True)
+class Obem:
+    min_obem: Optional[Doli] = None
+    max_obem: Optional[Doli] = None
+    oborot: Optional[Oborot] = None
+
+
+@dataclass(frozen=True)
+class Rynok:
+    rezhim: str = "net"
+    tf: str = "1d"
+    okno: int = 50
+
+
+@dataclass(frozen=True)
+class Seriya:
+    n: int
+    k: int
+
+
+@dataclass(frozen=True)
+class Dop:
+    rezhim_vol_max: Optional[float] = None
+    serija: Optional[Seriya] = None
+
+
+@dataclass(frozen=True)
+class Srednyaya:
+    tip: str = "z"
+    z: float = 0.5
+    doliya: float = 1.0
+
+
+@dataclass(frozen=True)
+class Chast:
+    doliya: float
+    uroven_atr: float
+
+
+@dataclass(frozen=True)
+class Vyhod:
+    srednyaya: Srednyaya = field(default_factory=Srednyaya)
+    max_bar: Optional[int] = None
+    stop_atr: Optional[float] = None
+    cel_atr: Optional[float] = None
+    atr_okno: int = 14
+    pauza: int = 0
+    chastichnyj: Optional[Chast] = None
+
+
+@dataclass(frozen=True)
+class Pribylnost:
+    okno_let: int = 2
+    min_summa: float = 0.0
+
+
+@dataclass(frozen=True)
+class Otbor:
+    n_sil: Optional[int] = None
+    sila: str = "z"
+    pribylnost: Optional[Pribylnost] = None
+
+
+@dataclass(frozen=True)
+class Parametry:
+    rezhim: str = "postoyannye"
+    setka: dict = field(default_factory=dict)
+    kriterij: str = "sharpe"
+    okno_let: int = 2
+
+
+@dataclass(frozen=True)
+class Pravila:
+    """Правила одной стратегии (S1: z-оценка, S2: полоса Боллинджера)."""
+    tf_signala: str = "1d"
+    tf_vhoda: str = "1d"
+    sessii: str = "osnovnaya"
+    napravleniya: str = "obe"
+    vhod: Vhod = field(default_factory=Vhod)
+    trend: Trend = field(default_factory=Trend)
+    obem: Obem = field(default_factory=Obem)
+    rynok: Rynok = field(default_factory=Rynok)
+    dop: Dop = field(default_factory=Dop)
+    vyhod: Vyhod = field(default_factory=Vyhod)
+    otbor: Otbor = field(default_factory=Otbor)
+    parametry: Parametry = field(default_factory=Parametry)
+
+
+@dataclass(frozen=True)
+class Variant:
+    id: str
+    S1: Pravila
+    S2: Pravila
+    opisanie: str = ""
+    semejstvo: str = ""
+    ogovorka: str = ""
+
+
+DOPUSTIMO = {
+    "tf_signala": "10m | 1h | 4h | 1d — таймфрейм, на котором считаются z/полоса и фильтры сигнала",
+    "tf_vhoda": "10m | 1h | 4h | 1d, не старше tf_signala — таймфрейм входа/выхода/стопов",
+    "sessii": "osnovnaya | vse — бары только основной сессии либо все (для 1d не действует)",
+    "napravleniya": "obe | dlinnye",
+    "vhod.okno": "целое 2..500 — окно средней и σ (баров tf_signala)",
+    "vhod.porog": "число > 0, <= 6 — S1: порог |z|; S2: k полосы (средняя ± k·σ)",
+    "vhod.razvorot": "true | false — вход только после бара входа, закрывшегося в сторону средней",
+    "trend.rezhim": "net | po_trendu | bez_trenda",
+    "trend.tf": "tf не младше tf_vhoda — таймфрейм фильтра тренда",
+    "trend.okno": "целое 2..500 — окно длинной средней (баров trend.tf)",
+    "trend.naklon": "true | false — требовать наклон длинной средней в ту же сторону",
+    "trend.adx_okno": "целое 2..100",
+    "trend.adx_porog": "число 0..100 — «нет тренда», если ADX < порога",
+    "obem.min_obem.okno": "целое 2..500 (или весь блок null)",
+    "obem.min_obem.doli": "число 0..10 — объём бара >= доли · SMA объёма",
+    "obem.max_obem.okno": "целое 2..500 (или весь блок null)",
+    "obem.max_obem.doli": "число 0..10 — объём бара < доли · SMA объёма (истощение)",
+    "obem.oborot.okno": "целое 2..500 (или весь блок null)",
+    "obem.oborot.min_rub": "число > 0 — средний оборот бара (close·volume) за окно не ниже, руб.",
+    "rynok.rezhim": "net | vyshe | nizhe — индекс выше / ниже своей средней",
+    "rynok.tf": "tf не младше tf_vhoda",
+    "rynok.okno": "целое 2..500",
+    "dop.rezhim_vol_max": "число > 0 или null — ATR14/SMA50(ATR14) строго меньше",
+    "dop.serija.n": "целое 2..20 (или весь блок null)",
+    "dop.serija.k": "целое 1..n — для длинной входа >= k красных из n последних баров, для короткой >= k зелёных",
+    "vyhod.srednyaya.tip": "z | peresechenie | doliya | net",
+    "vyhod.srednyaya.z": "число > 0 — для tip=z: выход при |z| < z",
+    "vyhod.srednyaya.doliya": "число (0,1] — для tip=doliya: выход, когда пройдена эта доля отклонения z до средней",
+    "vyhod.max_bar": "целое >= 1 или null — выход по времени (баров tf_vhoda)",
+    "vyhod.stop_atr": "число > 0 или null — стоп в долях ATR",
+    "vyhod.cel_atr": "число > 0 или null — цель в долях ATR",
+    "vyhod.atr_okno": "целое 2..100 — окно ATR (баров tf_vhoda)",
+    "vyhod.pauza": "целое >= 0 — баров паузы после стопа",
+    "vyhod.chastichnyj.doliya": "число (0,1) или весь блок null — доля позиции, закрываемая на первом уровне",
+    "vyhod.chastichnyj.uroven_atr": "число > 0, меньше cel_atr — первый уровень в долях ATR",
+    "otbor.n_sil": "целое 1..16 или null — торгуют только N бумаг с самым сильным сигналом",
+    "otbor.sila": "z | vyhod — |z| либо глубина выхода за порог/полосу в σ",
+    "otbor.pribylnost.okno_let": "целое 1..10 (или весь блок null) — окно отбора по прошлому, лет",
+    "otbor.pribylnost.min_summa": "число — сумма net на окне строго больше",
+    "parametry.rezhim": "postoyannye | odni_na_vse | svoi",
+    "parametry.setka": "объект «путь поля: список чисел»; пуст при postoyannye; не более 200 комбинаций",
+    "parametry.kriterij": "sharpe | summa — критерий выбора комбинации на окне",
+    "parametry.okno_let": "целое 1..10 — окно выбора параметров, лет",
+}
+
+
+def _znach(tip, v, put):
+    if get_origin(tip) is Union:
+        arg = [a for a in get_args(tip) if a is not type(None)][0]
+        return None if v is None else _znach(arg, v, put)
+    if is_dataclass(tip):
+        return _sobrat(tip, v, put)
+    if tip is dict:
+        if not isinstance(v, dict):
+            raise VariantOshibka(f"{put}: ожидался объект")
+        return dict(v)
+    if tip is bool:
+        if not isinstance(v, bool):
+            raise VariantOshibka(f"{put}: ожидалось true/false, получено {v!r}")
+        return v
+    if tip is int:
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise VariantOshibka(f"{put}: ожидалось целое, получено {v!r}")
+        return v
+    if tip is float:
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise VariantOshibka(f"{put}: ожидалось число, получено {v!r}")
+        return float(v)
+    if tip is str:
+        if not isinstance(v, str):
+            raise VariantOshibka(f"{put}: ожидалась строка, получено {v!r}")
+        return v
+    raise VariantOshibka(f"{put}: тип {tip}")
+
+
+def _sobrat(cls, d, put):
+    if not isinstance(d, dict):
+        raise VariantOshibka(f"{put}: ожидался объект")
+    imena = {f.name for f in fields(cls)}
+    lishnie = sorted(set(d) - imena)
+    if lishnie:
+        raise VariantOshibka(f"{put}: неизвестные ключи {lishnie}")
+    hints = get_type_hints(cls)
+    kw = {k: _znach(hints[k], v, f"{put}.{k}") for k, v in d.items()}
+    try:
+        return cls(**kw)
+    except TypeError as e:
+        raise VariantOshibka(f"{put}: {e}") from None
+
+
+def _v(usl, msg):
+    if not usl:
+        raise VariantOshibka(msg)
+
+
+def _tf(x, put):
+    _v(x in TF, f"{put}: {x!r} не из {TF}")
+
+
+def _okno(x, lo, hi, put):
+    _v(lo <= x <= hi, f"{put}: {x} вне {lo}..{hi}")
+
+
+def proverit(p, imya="S"):
+    """Проверка допустимых значений одного набора правил."""
+    _tf(p.tf_signala, f"{imya}.tf_signala")
+    _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
+    _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
+    _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
+    _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
+    _okno(p.vhod.okno, 2, 500, f"{imya}.vhod.okno")
+    _v(0 < p.vhod.porog <= 6, f"{imya}.vhod.porog: {p.vhod.porog}")
+    t = p.trend
+    _v(t.rezhim in TREND, f"{imya}.trend.rezhim: {t.rezhim!r}")
+    _tf(t.tf, f"{imya}.trend.tf")
+    _v(TF_MIN[t.tf] >= TF_MIN[p.tf_vhoda], f"{imya}.trend.tf младше tf_vhoda")
+    _okno(t.okno, 2, 500, f"{imya}.trend.okno")
+    _okno(t.adx_okno, 2, 100, f"{imya}.trend.adx_okno")
+    _v(0 <= t.adx_porog <= 100, f"{imya}.trend.adx_porog")
+    for nm, b in (("min_obem", p.obem.min_obem), ("max_obem", p.obem.max_obem)):
+        if b is not None:
+            _okno(b.okno, 2, 500, f"{imya}.obem.{nm}.okno")
+            _v(0 <= b.doli <= 10, f"{imya}.obem.{nm}.doli")
+    if p.obem.oborot is not None:
+        _okno(p.obem.oborot.okno, 2, 500, f"{imya}.obem.oborot.okno")
+        _v(p.obem.oborot.min_rub > 0, f"{imya}.obem.oborot.min_rub")
+    r = p.rynok
+    _v(r.rezhim in RYNOK, f"{imya}.rynok.rezhim: {r.rezhim!r}")
+    _tf(r.tf, f"{imya}.rynok.tf")
+    _v(TF_MIN[r.tf] >= TF_MIN[p.tf_vhoda], f"{imya}.rynok.tf младше tf_vhoda")
+    _okno(r.okno, 2, 500, f"{imya}.rynok.okno")
+    if p.dop.rezhim_vol_max is not None:
+        _v(p.dop.rezhim_vol_max > 0, f"{imya}.dop.rezhim_vol_max")
+    if p.dop.serija is not None:
+        _okno(p.dop.serija.n, 2, 20, f"{imya}.dop.serija.n")
+        _okno(p.dop.serija.k, 1, p.dop.serija.n, f"{imya}.dop.serija.k")
+    y = p.vyhod
+    _v(y.srednyaya.tip in SREDNYAYA, f"{imya}.vyhod.srednyaya.tip: {y.srednyaya.tip!r}")
+    _v(y.srednyaya.z > 0, f"{imya}.vyhod.srednyaya.z")
+    _v(0 < y.srednyaya.doliya <= 1, f"{imya}.vyhod.srednyaya.doliya")
+    _v(y.max_bar is None or y.max_bar >= 1, f"{imya}.vyhod.max_bar")
+    _v(y.stop_atr is None or y.stop_atr > 0, f"{imya}.vyhod.stop_atr")
+    _v(y.cel_atr is None or y.cel_atr > 0, f"{imya}.vyhod.cel_atr")
+    _okno(y.atr_okno, 2, 100, f"{imya}.vyhod.atr_okno")
+    _v(y.pauza >= 0, f"{imya}.vyhod.pauza")
+    _v(y.srednyaya.tip != "net" or y.max_bar or y.stop_atr or y.cel_atr, f"{imya}.vyhod: нет ни одного выхода")
+    if y.chastichnyj is not None:
+        _v(0 < y.chastichnyj.doliya < 1, f"{imya}.vyhod.chastichnyj.doliya")
+        _v(y.chastichnyj.uroven_atr > 0, f"{imya}.vyhod.chastichnyj.uroven_atr")
+        _v(y.cel_atr is None or y.chastichnyj.uroven_atr < y.cel_atr, f"{imya}: первый уровень не ниже цели")
+    o = p.otbor
+    _v(o.n_sil is None or 1 <= o.n_sil <= 16, f"{imya}.otbor.n_sil")
+    _v(o.sila in SILA, f"{imya}.otbor.sila: {o.sila!r}")
+    if o.pribylnost is not None:
+        _okno(o.pribylnost.okno_let, 1, 10, f"{imya}.otbor.pribylnost.okno_let")
+    q = p.parametry
+    _v(q.rezhim in PARAMETRY, f"{imya}.parametry.rezhim: {q.rezhim!r}")
+    _v(q.kriterij in KRITERIJ, f"{imya}.parametry.kriterij: {q.kriterij!r}")
+    _okno(q.okno_let, 1, 10, f"{imya}.parametry.okno_let")
+    if q.rezhim == "postoyannye":
+        _v(not q.setka, f"{imya}.parametry.setka должна быть пуста при postoyannye")
+    else:
+        _v(q.setka, f"{imya}.parametry.setka пуста при rezhim={q.rezhim}")
+        n = 1
+        for put, vals in q.setka.items():
+            _v(isinstance(vals, list) and vals, f"{imya}.parametry.setka[{put}]: непустой список")
+            _v(all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in vals), f"{imya}.parametry.setka[{put}]: числа")
+            n *= len(vals)
+        _v(n <= MAX_SETKA, f"{imya}.parametry.setka: {n} комбинаций > {MAX_SETKA}")
+        for kombinaciya in komplekty(q):
+            proverit(replace(primenit(p, kombinaciya), parametry=Parametry()), imya)
+    return p
+
+
+def primenit(p, znacheniya):
+    """Новый набор правил с подставленными значениями {«a.b.c»: число}. Тип значения приводится к типу поля."""
+    for put, v in znacheniya.items():
+        p = _zamena(p, put.split("."), v, put)
+    return p
+
+
+def _zamena(obj, chasti, v, put):
+    imya = chasti[0]
+    tek = getattr(obj, imya, None) if hasattr(obj, imya) else None
+    if not hasattr(obj, imya):
+        raise VariantOshibka(f"setka: нет поля {put}")
+    if len(chasti) == 1:
+        tip = get_type_hints(type(obj))[imya]
+        if get_origin(tip) is Union:
+            tip = [a for a in get_args(tip) if a is not type(None)][0]
+        if tip not in (int, float):
+            raise VariantOshibka(f"setka: поле {put} не числовое")
+        if tip is int and not float(v).is_integer():
+            raise VariantOshibka(f"setka: поле {put} целое, получено {v!r}")
+        return replace(obj, **{imya: int(v) if tip is int else float(v)})
+    if tek is None:
+        raise VariantOshibka(f"setka: блок {put.rsplit('.', 1)[0]} равен null")
+    return replace(obj, **{imya: _zamena(tek, chasti[1:], v, put)})
+
+
+def komplekty(q):
+    """Все комбинации сетки в детерминированном порядке (ключи по алфавиту, значения как в карточке): список словарей."""
+    klyuchi = sorted(q.setka)
+    return [dict(zip(klyuchi, c)) for c in itertools.product(*(q.setka[k] for k in klyuchi))]
+
+
+def iz_slovarya(d):
+    if not isinstance(d, dict):
+        raise VariantOshibka("карточка: ожидался объект")
+    lishnie = sorted(set(d) - {"id", "opisanie", "semejstvo", "ogovorka", "S1", "S2"})
+    if lishnie:
+        raise VariantOshibka(f"карточка: неизвестные ключи {lishnie}")
+    for k in ("id", "S1", "S2"):
+        if k not in d:
+            raise VariantOshibka(f"карточка: нет ключа {k}")
+    _v(isinstance(d["id"], str) and d["id"].replace("_", "").replace("-", "").isalnum(), "карточка: id — буквы, цифры, _ и -")
+    v = Variant(id=d["id"], S1=_sobrat(Pravila, d["S1"], "S1"), S2=_sobrat(Pravila, d["S2"], "S2"),
+                opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")))
+    proverit(v.S1, "S1")
+    proverit(v.S2, "S2")
+    return v
+
+
+def zagruzit(path):
+    return iz_slovarya(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def v_slovar(v):
+    from dataclasses import asdict
+    return asdict(v)
+
+
+def hesh(v):
+    """sha256 описания (канонический JSON) — для ключей кэша и записи в отчёты."""
+    return hashlib.sha256(json.dumps(v_slovar(v), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def puti(cls=Pravila, prefiks=""):
+    """Все листовые пути полей набора правил (для описания и проверки полноты документа)."""
+    out = []
+    hints = get_type_hints(cls)
+    for f in fields(cls):
+        tip = hints[f.name]
+        if get_origin(tip) is Union:
+            tip = [a for a in get_args(tip) if a is not type(None)][0]
+        put = prefiks + f.name
+        if is_dataclass(tip):
+            out += puti(tip, put + ".")
+        else:
+            out.append(put)
+    return out
+
+
+def opisanie_poley():
+    """[(путь, допустимые значения)] по всем полям набора правил; нехватка описания — ошибка."""
+    net = [p for p in puti() if p not in DOPUSTIMO]
+    if net:
+        raise VariantOshibka(f"нет описания полей: {net}")
+    return [(p, DOPUSTIMO[p]) for p in puti()]
