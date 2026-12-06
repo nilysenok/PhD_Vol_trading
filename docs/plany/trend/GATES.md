@@ -218,3 +218,25 @@ G41 (Т-006). Таблицы открытий — в двух периодах �
 CHECK: `python3 scripts/trend/cel.py --check && python3 -c "import pandas as pd; k=pd.read_csv('docs/plany/trend/cel/vorota_k.csv'); v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); print(sorted(k.period.unique()), k.groupby('period').num.nunique().eq(len(v)).all())"`
 EXPECT: `OK`; три периода; `True`
 EVIDENCE: 06.12 19:55 — `OK`; `['2022_2025', '2022_2026', '2026'] True` (47 открытий × 3 периода); итог в двух периодах — `CEL_ITOG2.md`; календарная шкала проверена П18 (п. 5, 6) и П20 (п. 1)
+
+## Т-007 (06.12.2026): основной вариант с зачислением дивиденда; круг 11 (S4)
+
+G42 (карточка). Порядок Т-007 и сетка круга 11 записаны и закоммичены до счёта.
+CHECK: `git log --format='%h %ci' -- docs/plany/trend/CEL_KARTOCHKA.md | head -3` против времени строк круга 11 в `cel/reestr.csv` и открытий в `cel/vorota.csv`
+EXPECT: коммит сетки раньше счёта и открытий круга 11
+EVIDENCE: pending
+
+G43 (Л34). Движок правил круга 11 без заглядывания; реестр только дополнен; тесты зелёные; код диссертации не менялся.
+CHECK: `python3 scripts/trend/cel.py --check | tail -1; python3 -m pytest tests/test_trend_*.py -q | tail -1; git status --short moex_volatility fastbt | wc -l`
+EXPECT: `OK`; 0 failed; 0
+EVIDENCE: pending
+
+G44 (П21, ворота). Каждое открытие круга 11 — после независимой проверки и пропуска, один раз на пару.
+CHECK: `python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`; вердикт П21 — в журнале
+EXPECT: `True 0`; «можно открывать» по каждой открытой паре
+EVIDENCE: pending
+
+G45 (отчёт Т-007). Для лучшей пары `dv`: два периода и строка января–февраля 2026; Шарп по годам; без 2023 года; без дивидендов и с `exd` рядом; три числа Т-005; таблицы не шире 60 знаков.
+CHECK: `python3 scripts/trend/cel.py --itog3 | awk '/^```/{f=!f;next} f{ if (length($0)>m) m=length($0)} END{print (m>0 && m<=60) ? "OK" : m}'`; числа повторены независимо (П22)
+EXPECT: `OK`; П22 — «числа воспроизведены»
+EVIDENCE: pending
