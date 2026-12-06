@@ -11,7 +11,10 @@ import numpy as np
 import pandas as pd
 
 PAPKA = Path(__file__).parent / "gruppy"            # `<имя>.csv`, столбцы ticker,gruppa
-BAZY = ("ostatok_beta", "otnositelno_gruppy", "dohodnost", "dohodnost_otn")
+BAZY = ("ostatok_beta", "otnositelno_gruppy", "dohodnost", "dohodnost_otn", "ostatok_beta_gruppy", "ostatok_dva")   # K23: две последние
+S_BETA = ("ostatok_beta", "ostatok_beta_gruppy", "ostatok_dva")                 # базы с `vhod.beta_okno`
+S_GRUPPOJ = ("otnositelno_gruppy", "ostatok_beta_gruppy", "ostatok_dva")        # базы с `vhod.gruppy`
+BEZ_PAR = ("ostatok_beta_gruppy", "ostatok_dva")                                # группировка из пар недопустима
 BEZ_SREDNEJ = ("dohodnost", "dohodnost_otn")        # выход «к средней» для этих баз не определён
 _IMYA = re.compile(r"[A-Za-z0-9_]+")
 _KESH = {}
@@ -88,17 +91,55 @@ def _ostatok(ist, sg, p, den):
     return sg.kesh(("x_beta", p.vhod.beta_okno, p.tf_signala, p.sessii), schet)
 
 
-def _gruppa(ist, sg, ticker, p, den, div):
+def parnaya(imya):
+    """K23: группировка из пар (в каждой группе ровно две бумаги, как `pary`) — корзина «остальных» из одной бумаги, бета к ней не определяется как к корзине."""
+    gr = list(gruppirovka(imya).values())
+    return bool(gr) and all(gr.count(x) == 2 for x in gr)
+
+
+def _korzina(ist, sg, ticker, p, den, div):
+    """g_t — среднее r_t остальных бумаг группы (`vhod.gruppy`), у которых бар t есть; нет таких — NaN. Бар t соседа — не позже t; сама бумага не входит.
+    Ключ кэша — группировка, ТФ и сессии (соседи берутся с теми же div и den, что и ряд `sg`)."""
     def schet():
-        r = dohodnosti(sg.c)
         rs = [na_setke(sg, q, dohodnosti(q.c)) for q in (ist.ryad(p.tf_signala, p.sessii, t, div, den) for t in sosedi(p.vhod.gruppy, ticker))]
         if not rs:
             return np.full(sg.n, np.nan)
         m = np.vstack(rs)
         k = (~np.isnan(m)).sum(axis=0)
-        sr = np.where(k > 0, np.nansum(m, axis=0) / np.maximum(k, 1), np.nan)
-        return nakopit(r - sr)
-    return sg.kesh(("x_gruppy", p.vhod.gruppy, p.tf_signala, p.sessii), schet)
+        return np.where(k > 0, np.nansum(m, axis=0) / np.maximum(k, 1), np.nan)
+    return sg.kesh(("g_gruppy", p.vhod.gruppy, p.tf_signala, p.sessii), schet)
+
+
+def _gruppa(ist, sg, ticker, p, den, div):
+    return sg.kesh(("x_gruppy", p.vhod.gruppy, p.tf_signala, p.sessii),
+                   lambda: nakopit(dohodnosti(sg.c) - _korzina(ist, sg, ticker, p, den, div)))
+
+
+def beta2(y, a, b, w):
+    """K23: (β_a, β_b) — МНК (со свободным членом) y на пару (a, b) по w барам, оканчивающимся баром t−1; все w троек должны быть определены.
+    Нормальные уравнения через скользящие ковариации; матрица ковариаций (a, b) не обращается (det ≤ 1e-10·var a·var b, нулевая дисперсия) — оба NaN."""
+    sy, sa, sb = pd.Series(y), pd.Series(a), pd.Series(b)
+    va, vb, cab = sa.rolling(w).var(), sb.rolling(w).var(), sa.rolling(w).cov(sb)
+    cay, cby = sa.rolling(w).cov(sy), sb.rolling(w).cov(sy)
+    det = va * vb - cab ** 2
+    ok = (va > 0) & (vb > 0) & (det > 1e-10 * va * vb)
+    ba, bb = ((cay * vb - cby * cab) / det).where(ok), ((cby * va - cay * cab) / det).where(ok)
+    return tuple(np.r_[np.nan, v.values[:-1]] for v in (ba, bb))
+
+
+def _ostatok_gruppy(ist, sg, ticker, p, den, div):
+    def schet():
+        r, g = dohodnosti(sg.c), _korzina(ist, sg, ticker, p, den, div)
+        return nakopit(r - beta(r, g, p.vhod.beta_okno) * g)
+    return sg.kesh(("x_beta_gruppy", p.vhod.gruppy, p.vhod.beta_okno, p.tf_signala, p.sessii), schet)
+
+
+def _ostatok_dva(ist, sg, ticker, p, den, div):
+    def schet():
+        r, ri, g = dohodnosti(sg.c), _dohodnost_indeksa(ist, sg, p, den), _korzina(ist, sg, ticker, p, den, div)
+        bi, bg = beta2(r, ri, g, p.vhod.beta_okno)
+        return nakopit(r - bi * ri - bg * g)
+    return sg.kesh(("x_dva", p.vhod.gruppy, p.vhod.beta_okno, p.tf_signala, p.sessii), schet)
 
 
 def x_baza(ist, sg, ticker, p, den="fajl", div=False):
@@ -106,6 +147,10 @@ def x_baza(ist, sg, ticker, p, den="fajl", div=False):
     b = p.vhod.baza
     if b == "ostatok_beta":
         return _ostatok(ist, sg, p, den)
+    if b == "ostatok_beta_gruppy":
+        return _ostatok_gruppy(ist, sg, ticker, p, den, div)
+    if b == "ostatok_dva":
+        return _ostatok_dva(ist, sg, ticker, p, den, div)
     if b == "otnositelno_gruppy":
         return _gruppa(ist, sg, ticker, p, den, div)
     if b == "dohodnost":
