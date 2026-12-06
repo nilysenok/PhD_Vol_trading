@@ -11,15 +11,17 @@ from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_grid10 as G10  # noqa: E402
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_run as R  # noqa: E402
+import cel_run10 as R10  # noqa: E402
 import cel_run8 as R8  # noqa: E402
 import cel_run9 as R9  # noqa: E402
 
 NAME = "vorota_bd.csv"
 HEAD = KAL.HEAD + ["S3_base", "S4_base"]
-FAMS = ("CA", "CB", "CC")          # семейства круга 9 с дивидендами (CD — внутридневные правила без дивидендов)
+FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE")          # семейства кругов 9–10 с дивидендами (CD — внутридневные правила без дивидендов)
 
 
 def div_base(pt):
@@ -34,13 +36,13 @@ def no_div_market(mk):
 
 def base_wides(bundle, pt):
     """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
-    return R9.wides9(bundle, G9.all_by_name9()[pt.base])
+    return R10.wides10(bundle, G10.all_by_name10()[pt.base])
 
 
 def credit_wides(bundle, pt, wc, wn):
     """Пара Wide зачислений дивидендов точки: доходность `wc`, `wn` точки минус доходность её состояния на рынке без дивидендов (состояния — из кэша точки, сигнал дивидендами не меняется)."""
     kind = R9.kind_of(pt)
-    w0c, w0n = R8.wides8(no_div_market(bundle.market(kind)), G9.all_by_name9()[pt.src], None, bundle.cache(kind))
+    w0c, w0n = R8.wides8(no_div_market(bundle.market(kind)), G10.all_by_name10()[pt.src], None, bundle.cache(kind))
     return replace(wc, G=wc.G - w0c.G), replace(wn, G=wn.G - w0n.G)
 
 
@@ -57,7 +59,7 @@ def save_extra(bundle, pt, wc, wn, outdir, win):
 
 def bd_names(row):
     """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
-    pts = G9.all_by_name9()
+    pts = G10.all_by_name10()
     base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
     return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
 

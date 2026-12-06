@@ -2,7 +2,7 @@
 
 Условия: пара есть в `cel/propuska.csv` (строку вписывает дирижёр после независимой проверки); пары нет в `cel/vorota.csv` (один раз на пару).
 Счёт: 03.01.2022 … 03.02.2026 (история до 2022 — только прогрев индикаторов), оба исполнения, ставка — ряд диссертации (`kr_diss`).
-Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`. Любая пара точек кругов 1–7 (Л23: круг 5 — `cel_run5.wides5`; Л25: круг 7 — `cel_run7.wides7`); для точек кругов 3–7 с весами 1/N
+Результат — строка в `cel/vorota.csv` (только дописывание) и позиции в `cel/vorota/<№>/<имя>.parquet`. Любая пара точек кругов 1–7 (Л23: круг 5 — `cel_run5.wides5`; Л25: круг 7 — `cel_run7.wides7`; круги 9–10 — `cel_run10.wides10`); для точек кругов 3–7 с весами 1/N
 справочно просадка портфеля `dd_port` — в `cel/vorota_dop.csv` (формат `vorota.csv` и его строки не меняются).
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ import cel_bd as BD  # noqa: E402
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_grid8 as G8  # noqa: E402
+import cel_grid10 as G10  # noqa: E402
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_metr as M  # noqa: E402
@@ -26,6 +27,7 @@ import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
 import cel_run8 as R8  # noqa: E402
+import cel_run10 as R10  # noqa: E402
 import cel_run9 as R9  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_wrt as W  # noqa: E402
@@ -48,7 +50,7 @@ def read_rows(path):
 
 # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
 # (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
-OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24}        # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24, 10: 29}     # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
 #                                                                          круг 7 — после открытий 1–13 (плюс две пары круга 6, названные в коде круга 7: `cel_doc7.OPEN6`);
 #                                                                          круг 8 — после открытий 1–17 (плюс пара круга 7, названная в коде круга 8: `cel_doc8.OPEN7`)
 
@@ -71,9 +73,9 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G9.all_by_name9()                                                 # точки кругов 1–9
+    g = G10.all_by_name10()                                               # точки кругов 1–10
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–9 или {s4!r} не точка S4 кругов 1–9")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–10 или {s4!r} не точка S4 кругов 1–10")
     return g[s3], g[s4]
 
 
@@ -101,7 +103,7 @@ def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE, bundle=None):
     res = {}
     gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R9.wides9(bundle, pt, None) if isinstance(pt, G9.P9) else R8.wides8(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
+        wc, wn = R10.wides10(bundle, pt, None) if isinstance(pt, G9.P9) else R8.wides8(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
         if dop_point(pt):                                                # веса 1/N кругов 3–8 и точки круга 8: справочно просадка портфеля (в `vorota.csv` не идёт — `vorota_dop.csv`)
             r["dd_port"] = R4.port_dd(wc, WIN)

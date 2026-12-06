@@ -156,7 +156,7 @@ def cmd_svod_k(path=SV.SVOD, krug=None, nomera=None):
     if (krug is None) != (nomera is None):
         raise SystemExit("--krug и --nomera задаются вместе (`--svod --krug N --nomera a-b`)")
     only = parse_nomera(nomera) if nomera else None
-    reestr, rows = R.read_reestr(last_krug=9), V.read_rows(V.VOROTA)
+    reestr, rows = R.read_reestr(last_krug=10), V.read_rows(V.VOROTA)
     if only is not None and not only <= {int(r["num"]) for r in rows}:
         raise SystemExit(f"--nomera {nomera}: нет таких открытий (есть 1–{len(rows)})")
     text, nums, _ = build_svod_k(reestr, rows, V.read_dop(R.CEL / V.DOP_NAME)[1], K.read_csv_rows(R.CEL / K.NAME), lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss(), only,

@@ -8,7 +8,8 @@
 `--run krug8` (Л28, Т-005: 188 узлов решёток семейств BA…BF, новые точки на разработке; `cel_cmd8.py`), `--svod` (Л28: сводка трёх чисел Т-005 по `reestr.csv`, `vorota.csv`, `vorota_dop.csv` и сохранённым
 рядам открытий — `CEL_SVOD.md`; бары ворот не читает; `cel_svod.py`; Л29: вид таблицы — два периода рядом, мера по `mera_pair_k`, `--svod --krug N --nomera a-b` — короткий режим; `cel_svodk.py`),
 `--kal` (Л29, Т-006: столбцы ret_k, tpy_k, mera_k, K_k реестра — календарная шкала «в год»; `cel_kal.py`), `--kal-vorota` (Л29: `cel/vorota_k.csv` из сохранённых рядов открытий),
-`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–8; в Л19–Л28 на данных не запускалась), `--check` (пересборка CEL_KRUG1–8.md, сверка с реестром,
+`--run krug9`, `--run krug10` (Л30, Л32: дивидендные правила `dv`, `exd` на основах кругов 4–8; `cel_cmd9.py`, `cel_cmd10.py`),
+`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–10; в Л19–Л32 на данных не запускалась), `--check` (пересборка CEL_KRUG1–8.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ import cel_cmd6 as C6  # noqa: E402
 import cel_cmd7 as C7  # noqa: E402
 import cel_cmd8 as C8  # noqa: E402
 import cel_cmd9 as C9  # noqa: E402
+import cel_cmd10 as C10  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -115,6 +117,8 @@ def cmd_doc():
     if msg := C8.doc8_if_run(df_all8, R8.split8(df_all8)[1]):
         print(msg)
     if msg := C9.doc9_all():
+        print(msg)
+    if msg := C10.doc10_all():
         print(msg)
 
 
@@ -231,24 +235,12 @@ def save_series4(mk, df):
 
 
 def cmd_run(what):
-    if what == "krug2":
-        return cmd_run2()
-    if what == "krug3":
-        return cmd_run3()
-    if what == "krug4":
-        return cmd_run4()
-    if what == "krug5":
-        return C5.cmd_run5()
-    if what == "krug6":
-        return C6.cmd_run6()
-    if what == "krug7":
-        return C7.cmd_run7()
-    if what == "krug8":
-        return C8.cmd_run8()
-    if what == "krug9":
-        return C9.cmd_run9()
+    runs = {"krug2": cmd_run2, "krug3": cmd_run3, "krug4": cmd_run4, "krug5": C5.cmd_run5, "krug6": C6.cmd_run6, "krug7": C7.cmd_run7, "krug8": C8.cmd_run8, "krug9": C9.cmd_run9,
+            "krug10": C10.cmd_run10}                                           # Л32: круг 10 — `cel_cmd10.py`
+    if what in runs:
+        return runs[what]()
     if what != "krug1":
-        raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5, krug6, krug7 или krug8")
+        raise SystemExit("--run: krug1 … krug10")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -389,7 +381,7 @@ def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
         df_full0 = R.read_reestr()                                             # круги 1–7 (круг 8 документы кругов 1–7 не меняет)
-        df_all8 = R.read_reestr(last_krug=9)                                   # все строки (круг 9 — Л30); документ круга 8 — по строкам кругов 1–8
+        df_all8 = R.read_reestr(last_krug=10)                                  # все строки (круг 9 — Л30, круг 10 — Л32); документ круга 8 — по строкам кругов 1–8
         d8 = R8.split8(df_all8)[1]
         df_full, d7 = R7.split7(df_full0)                                      # документы и проверки кругов 1–6 — по строкам кругов 1–6 (как до круга 7)
         df_all, d6 = R6.split6(df_full)                                        # документы и проверки кругов 1–5 — по строкам кругов 1–5 (как до круга 6)
@@ -438,9 +430,9 @@ def cmd_check():
             bad += C8.check_reestr8(df_full0, d8)
             if not bad:
                 bad += C8.check_doc8(R.read_reestr(last_krug=8))
-        bad += C9.check9()                                                     # круг 9 (Л30): реестр, документ
+        bad += C9.check9() + C10.check10()                                     # круг 9 (Л30), круг 10 (Л32): реестр, документ
     if R.REESTR.exists():
-        bad += KALCHK.check_kal(R.read_reestr(last_krug=9))                # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
+        bad += KALCHK.check_kal(R.read_reestr(last_krug=10))             # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
