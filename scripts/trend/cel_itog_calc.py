@@ -85,6 +85,7 @@ def append_journal(path, rows):
 
 
 L33_TAG = "Л33:"            # метка в столбце `param` строк итога 2 (Л33, `cel_itog2_gate`): журнал общий, итог Т-004 (`CEL_ITOG.md`, `--check`, тесты Л26) эти строки не видит
+L35_TAG = "Л35:"            # метка просмотров итога 3 (Л35, `cel_itog3`): журнал Т-004 их тоже не видит
 
 
 def read_journal_all(path):
@@ -98,7 +99,7 @@ def read_journal_all(path):
 
 def read_journal(path):
     """Строки журнала просмотров итога Т-004 (без строк Л33, метка `L33_TAG` в `param`)."""
-    return [r for r in read_journal_all(path) if not r["param"].startswith(L33_TAG)]
+    return [r for r in read_journal_all(path) if not r["param"].startswith((L33_TAG, L35_TAG))]
 
 
 def run_shifts(mk, kr, pts, journal, now=None, cache=None):

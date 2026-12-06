@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
@@ -159,9 +160,14 @@ def fenced_lines(text):
     return out
 
 
+def read_reestr_all():
+    """Строки реестра ВСЕХ кругов (Л35: номер последнего круга берётся из файла, не константой); попытки = эти строки + 80 (Т-003)."""
+    return R.read_reestr(last_krug=int(pd.read_csv(R.REESTR, usecols=["krug"])["krug"].max()))
+
+
 def cmd_svod(path=SVOD):
     import chest_lib as CL
-    reestr = R.read_reestr(last_krug=10)
+    reestr = read_reestr_all()
     rows, dop = V.read_rows(V.VOROTA), V.read_dop(R.CEL / V.DOP_NAME)[1]
     text, nums, table = build_svod(reestr, rows, dop, lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss())
     too_long = [x for x in fenced_lines(text) if len(x) > WIDTH]

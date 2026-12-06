@@ -345,7 +345,8 @@ def test_check_catches_journal_and_document_tampering(tmp_path, monkeypatch):
     monkeypatch.setattr(I2, "DOC_PATH", doc)
     assert I2.check_itog2() == []
     lines = j.read_text(encoding="utf-8").splitlines()
-    j.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")                                   # последний просмотр удалён из журнала
+    i33 = max(i for i, ln in enumerate(lines) if "Л33:" in ln)                                     # последняя строка Л33 (строки Л35 дописаны после неё)
+    j.write_text("\n".join(lines[:i33] + lines[i33 + 1:]) + "\n", encoding="utf-8")                # просмотр Л33 удалён из журнала
     assert any("журнал просмотров" in b for b in I2.check_itog2())
     j.write_text("\n".join(lines) + "\n", encoding="utf-8")
     doc.write_text(doc.read_text(encoding="utf-8").replace("40,8", "40,9", 1), encoding="utf-8")

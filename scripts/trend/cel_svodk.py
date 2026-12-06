@@ -14,6 +14,7 @@ import cel_kal as K  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_svod as SV  # noqa: E402
+import cel_svod3 as S3  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
 WIDTH = SV.WIDTH
@@ -117,11 +118,12 @@ def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None, bdrows=()
     dsr = dsr_best(num, rows, loader, kr, attempts)
     cnt, bad = SV.sign_rows(reestr, rows)
     sg = [f"{k}: совпал знак у {a} из {b} ({100 * a / b:.1f} %)" for k, (a, b) in cnt.items()]
-    nums = {"best": num, "dsr": dsr, "sign": cnt, "attempts": attempts, "open": len(rows), "changed": changed}
+    t007, num_dv = t007_block(rows, kmap, loader, kr, attempts)
+    nums = {"best": num, "best_dv": num_dv, "dsr": dsr, "sign": cnt, "attempts": attempts, "open": len(rows), "changed": changed}
     plan = f"Планка по `planka_k` (календарная шкала, основной период) против прежней `planka_t`: меняется у {len(changed)} из {len(rows)} открытий" + (": " + "; ".join(changed) + "." if changed else ".")
     if only is not None:                                                      # короткий режим: открытия круга и три числа
         short = [f"# Открытия {sorted(only)[0]}–{sorted(only)[-1]} (короткий режим `--svod --krug --nomera`; обозначения — CEL_SVOD.md) и три числа Т-005", "", "```", *table, "```", "", target_line(kmap), "", plan, "",
-                 "Число 1: " + att_lines[-3] + " " + att_lines[-2], "", f"Число 2: DSR лучшей по `mera_pair_k` пары (открытие {num})", "```", *dsr_lines(dsr), "```", "", "Число 3:", "```", *sg, "```", ""]
+                 "Число 1: " + att_lines[-3] + " " + att_lines[-2], "", f"Число 2: DSR лучшей по `mera_pair_k` пары (открытие {num})", "```", *dsr_lines(dsr), "```", "", "Число 3:", "```", *sg, "```", "", *t007]
         return "\n".join(short), nums, table
     scope = "все открытия"
     out = ["# CEL_SVOD — сводка открытий ворот на календарной шкале и три числа Т-005 (генерируется `scripts/trend/cel.py --svod`, не править руками)", "",
@@ -139,8 +141,24 @@ def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None, bdrows=()
            "(прежняя формула Шарпа); N — число проб в поправке (открытия; попытки + открытия).", "",
            "## Число 3. Доля совпадения знака избыточного Шарпа разработки и ворот", "", "```", *sg, "```", "",
            "Точки считаются по разным именам (первое открытие точки); знак нуля — ноль; «пары» — открытия, где совпал знак у обеих стратегий. Знак разработки — столбец `sharpe` реестра.",
-           "Не совпал знак у: " + (", ".join(bad) if bad else "— (совпали все)") + ".", ""]
+           "Не совпал знак у: " + (", ".join(bad) if bad else "— (совпали все)") + ".", "", *t007]
     return "\n".join(out), nums, table
+
+
+def t007_block(rows, kmap, loader, kr, attempts):
+    """Л35, Т-007: строка по основному правилу — лучшая пара `dv` (обе точки `+dv`) по `mera_pair_k` основного периода: мера, планка, DSR S3 и S4 при N = открытия и N = попытки + открытия; таблица всех
+    открытий с пометкой «справочно» у пар без двух `dv`. Возвращает (строки текста, номер пары или None)."""
+    if not any(S3.is_dv_pair(r) for r in rows):
+        return ["## Основное правило Т-007", "", "Открытых пар, в которых обе точки `+dv`, нет — планка по основному правилу не называется.", ""], None
+    num = S3.best_dv_num(rows, kmap)
+    a, row = kmap[str(num)][K.MAIN], next(r for r in rows if int(r["num"]) == num)
+    dsr = dsr_best(num, rows, loader, kr, attempts)
+    n_dv = sum(S3.is_dv_pair(r) for r in rows)
+    return ["## Основное правило Т-007: лучшая пара `dv`", "",
+            f"Пары, в которых обе точки оканчиваются на `+dv`: {n_dv} из {len(rows)} открытий. Лучшая — открытие {num} (`{row['s3']}`, `{row['s4']}`): мера пары {SV.pc(a['mera_pair_k'])} %, "
+            f"планка {int(float(a['planka_k']))} (основной период, `mera_pair_k`, `planka_k`). Пары с `exd`, `dvs`, `runA`, `runB` и без дивидендов показаны, но планки по основному правилу не дают («справочно»; метка «-» — точка без дивидендов); "
+            "число при лучшей паре — потолок (выбор по воротам).", "", "```", *S3.ref_lines(rows, kmap), "```", "",
+            f"DSR лучшей пары `dv` (открытие {num}); формула и разброс — как в числе 2:", "", "```", *dsr_lines(dsr), "```", ""], num
 
 
 def parse_nomera(s):
@@ -156,7 +174,7 @@ def cmd_svod_k(path=SV.SVOD, krug=None, nomera=None):
     if (krug is None) != (nomera is None):
         raise SystemExit("--krug и --nomera задаются вместе (`--svod --krug N --nomera a-b`)")
     only = parse_nomera(nomera) if nomera else None
-    reestr, rows = R.read_reestr(last_krug=10), V.read_rows(V.VOROTA)
+    reestr, rows = SV.read_reestr_all(), V.read_rows(V.VOROTA)
     if only is not None and not only <= {int(r["num"]) for r in rows}:
         raise SystemExit(f"--nomera {nomera}: нет таких открытий (есть 1–{len(rows)})")
     text, nums, _ = build_svod_k(reestr, rows, V.read_dop(R.CEL / V.DOP_NAME)[1], K.read_csv_rows(R.CEL / K.NAME), lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss(), only,

@@ -41,6 +41,7 @@ import cel_grid3 as G3  # noqa: E402
 import cel_grid4 as G4  # noqa: E402
 import cel_itog as ITOG  # noqa: E402
 import cel_itog2 as ITOG2  # noqa: E402
+import cel_itog3 as ITOG3  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_kalchk as KALCHK  # noqa: E402
 import cel_metr as M  # noqa: E402
@@ -457,6 +458,7 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--itog", action="store_true", help="Л26: итог по лучшему открытию (счёт на барах ворот — только для его пары; CEL_ITOG.md, cel/ustoj_prosmotry.csv)")
     ap.add_argument("--itog2", action="store_true", help="Л33: итог кругов 8–10 (счёт на барах ворот — только пара открытия 29 и её сдвиги; CEL_ITOG2.md, cel/ustoj_prosmotry.csv)")
+    ITOG3.add_args(ap)                                                           # Л35: --itog3 [--nomer N]
     ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json, CEL_KRUG1.md и CEL_KRUG2.md из реестра")
     ap.add_argument("--svod", action="store_true", help="Л28/Л29: открытия в двух периодах и три числа Т-005 (CEL_SVOD.md); читает только сохранённые файлы, бары ворот не читает")
     ap.add_argument("--krug", metavar="N", help="с --svod: короткий режим — только открытия круга N (номера — --nomera), файл не пишется")
@@ -476,6 +478,8 @@ def main(argv=None):
         ITOG.cmd_itog()
     elif a.itog2:
         ITOG2.cmd_itog2()
+    elif a.itog3:
+        ITOG3.cmd_itog3(a.nomer)
     elif a.wrt:
         C6.cmd_wrt()
     elif a.wrt_vorota:
