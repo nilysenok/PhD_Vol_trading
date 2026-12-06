@@ -127,8 +127,12 @@ def append_reestr(df, path=REESTR):
     df[COLS].to_csv(path, mode="a" if path.exists() else "w", header=not path.exists(), index=False, float_format="%.10g")
 
 
-def read_reestr(path=REESTR):
-    return pd.read_csv(path, float_precision="round_trip")
+def read_reestr(path=REESTR, last_krug=7):
+    """Реестр точек. По умолчанию — круги 1–7 (на этом срезе заморожены документы кругов 1–7, итог CEL_ITOG.md и их тесты: строки круга 8 их не меняют); `last_krug=None` — все строки."""
+    df = pd.read_csv(path, float_precision="round_trip")
+    if last_krug is not None and "krug" in df:
+        df = df[df["krug"].fillna(1) <= last_krug].reset_index(drop=True)
+    return df
 
 
 def save_series(path, wc, wn, win=WIN["full"]):

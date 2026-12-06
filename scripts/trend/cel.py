@@ -5,7 +5,9 @@
 `--run krug6` (111 точек круга 6, семейства AA–AC: параметры канала и полосы под отбором; `cel_cmd6.py`),
 `--run krug7` (70 точек круга 7, семейства AD–AG: ансамбли окон отбора и параметров, состояние рынка на новых основах; `cel_cmd7.py`),
 `--itog` (Л26: итог по лучшему открытию — `CEL_ITOG.md`, `cel/itog/gate_calc.json`, `cel/ustoj_prosmotry.csv`; `--check` его сверяет),
-`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–7; в Л19–Л25 на данных не запускалась), `--check` (пересборка CEL_KRUG1–6.md, сверка с реестром,
+`--run krug8` (Л28, Т-005: 188 узлов решёток семейств BA…BF, новые точки на разработке; `cel_cmd8.py`), `--svod` (Л28: сводка трёх чисел Т-005 по `reestr.csv`, `vorota.csv`, `vorota_dop.csv` и сохранённым
+рядам открытий — `CEL_SVOD.md`; бары ворот не читает; `cel_svod.py`),
+`--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–8; в Л19–Л28 на данных не запускалась), `--check` (пересборка CEL_KRUG1–8.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ import cel_dannye as D  # noqa: E402
 import cel_cmd5 as C5  # noqa: E402
 import cel_cmd6 as C6  # noqa: E402
 import cel_cmd7 as C7  # noqa: E402
+import cel_cmd8 as C8  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -40,7 +43,9 @@ import cel_run4 as R4  # noqa: E402
 import cel_run5 as R5  # noqa: E402
 import cel_run6 as R6  # noqa: E402
 import cel_run7 as R7  # noqa: E402
+import cel_run8 as R8  # noqa: E402
 import cel_sel as SEL  # noqa: E402
+import cel_svod as SVOD  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
 # Известные ложные предупреждения Accelerate (matmul на macOS): только это сообщение, остальное не глушится.
@@ -101,6 +106,9 @@ def cmd_doc():
     if msg := C6.doc6_if_run(df_full, d6):
         print(msg)
     if msg := C7.doc7_if_run(df_full0, d7):
+        print(msg)
+    df_all8 = R.read_reestr(last_krug=None)                                    # круг 8: документ — по всем строкам (кругов 1–7 круг 8 не меняет: `read_reestr()` по умолчанию — круги 1–7)
+    if msg := C8.doc8_if_run(df_all8, R8.split8(df_all8)[1]):
         print(msg)
 
 
@@ -229,8 +237,10 @@ def cmd_run(what):
         return C6.cmd_run6()
     if what == "krug7":
         return C7.cmd_run7()
+    if what == "krug8":
+        return C8.cmd_run8()
     if what != "krug1":
-        raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5, krug6 или krug7")
+        raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5, krug6, krug7 или krug8")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -370,7 +380,9 @@ def check_g_file():
 def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
-        df_full0 = R.read_reestr()
+        df_full0 = R.read_reestr()                                             # круги 1–7 (круг 8 документы кругов 1–7 не меняет)
+        df_all8 = R.read_reestr(last_krug=None)
+        d8 = R8.split8(df_all8)[1]
         df_full, d7 = R7.split7(df_full0)                                      # документы и проверки кругов 1–6 — по строкам кругов 1–6 (как до круга 7)
         df_all, d6 = R6.split6(df_full)                                        # документы и проверки кругов 1–5 — по строкам кругов 1–5 (как до круга 6)
         df14, d5 = R5.split5(df_all)                                           # документы и проверки кругов 1–4 — по строкам кругов 1–4 (как до круга 5)
@@ -378,7 +390,7 @@ def cmd_check():
         d1, d2 = R2.split_reestr(df)
         df12, d3 = R3.split3(df)
         bad += check_reestr(d1)
-        bad += check_saved(df_full0, D.read_rate("razrabotka"))
+        bad += check_saved(df_all8, D.read_rate("razrabotka"))                 # ряды названных точек кругов 1–8 воспроизводят строки реестра
         if DOC.DOC.exists() and DOC.DOC.read_text(encoding="utf-8") != DOC.build(d1):
             bad.append("CEL_KRUG1.md не совпадает с пересборкой из реестра")
         elif not DOC.DOC.exists():
@@ -405,7 +417,7 @@ def cmd_check():
             bad += C5.check_reestr5(df14, d5)
             if not bad:
                 bad += C5.check_doc5(df_all)
-        bad += C6.check_wrt(df_full0) + C6.check_dop()
+        bad += C6.check_wrt(df_all8) + C6.check_dop()                          # сохранённые ряды (в том числе названных точек круга 8) — исправленная доля прибыльных дней
         if len(d6):
             bad += C6.check_reestr6(df_all, d6)
             if not bad:
@@ -414,6 +426,10 @@ def cmd_check():
             bad += C7.check_reestr7(df_full, d7) + C7.check_vol7(d7)
             if not bad:
                 bad += C7.check_doc7(df_full0)
+        if len(d8):
+            bad += C8.check_reestr8(df_full0, d8)
+            if not bad:
+                bad += C8.check_doc8(df_all8)
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
@@ -433,9 +449,12 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--itog", action="store_true", help="Л26: итог по лучшему открытию (счёт на барах ворот — только для его пары; CEL_ITOG.md, cel/ustoj_prosmotry.csv)")
     ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json, CEL_KRUG1.md и CEL_KRUG2.md из реестра")
+    ap.add_argument("--svod", action="store_true", help="Л28: сводка трёх чисел Т-005 (CEL_SVOD.md); читает только сохранённые файлы, бары ворот не читает")
     a = ap.parse_args(argv)
     if a.check:
         cmd_check()
+    elif a.svod:
+        SVOD.cmd_svod()
     elif a.itog:
         ITOG.cmd_itog()
     elif a.wrt:

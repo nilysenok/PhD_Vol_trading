@@ -70,9 +70,10 @@ def neighbours_of(name, krug):
     import cel_grid5 as G5
     import cel_grid6 as G6
     import cel_grid7 as G7
+    import cel_grid8 as G8
     if krug == 1:
         return [x.name for x in G.neighbours(G.by_name()[name])]
-    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7}[krug].neighbours_names(name)
+    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7, 8: G8}[krug].neighbours_names(name)
 
 
 def k_t_all(df):
