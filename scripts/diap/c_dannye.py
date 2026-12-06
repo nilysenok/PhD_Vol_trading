@@ -1,0 +1,352 @@
+"""Ц1: данные этапа «Ц» — константы, ворота, чтение баров с фильтром по дате до загрузки, IMOEX, ставка, сборка `rynok`, кэш, `sha_koda`.
+
+Контракт: `docs/plany/diap/C_KONTRAKT.md` (2.1, 2.4 стыки 1–6, 6). Режим `razrabotka` читает бары с датой ≤ 30.12.2021; период проверки
+читается только внутри `vorota()` (по строке замка, записанной до чтения); даты после 03.02.2026 не читаются никогда.
+"""
+from __future__ import annotations
+
+import contextlib
+import csv
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c_urovni as U  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+GRANICA_RAZRABOTKI = pd.Timestamp("2021-12-30")
+KONEC = pd.Timestamp("2026-02-03")
+N_BUMAG = 17
+BUMAGI = ["AFLT", "ALRS", "HYDR", "IRAO", "LKOH", "LSRG", "MGNT", "MOEX", "MTLR", "MTSS", "NVTK", "OGKB", "PHOR", "RTKM", "SBER", "TATN", "VTBR"]
+PREZHNIE_POPYTKI = {"S5": 62, "S6": 74}
+OKNA = {"R": (pd.Timestamp("2015-01-01"), pd.Timestamp("2021-12-31")), "R1": (pd.Timestamp("2015-01-01"), pd.Timestamp("2018-12-31")),
+        "R2": (pd.Timestamp("2019-01-01"), pd.Timestamp("2021-12-31")), "V": (pd.Timestamp("2022-01-01"), pd.Timestamp("2026-02-03")),
+        "V25": (pd.Timestamp("2022-01-01"), pd.Timestamp("2025-12-31")), "V26": (pd.Timestamp("2026-01-01"), pd.Timestamp("2026-02-03"))}
+CHAS_OT, CHAS_DO = 10, 18  # «день»: бары с часом начала 10…18 включительно (аукцион 09:50, утро и вечер отбрасываются)
+OHLCV = ["open", "high", "low", "close", "volume"]
+BAZA = ["ticker", "vremya"] + OHLCV
+REZHIMY, TF = ("razrabotka", "proverka"), ("H1", "M10")
+STAVKA_CSV_S = pd.Timestamp("2017-12-18")  # с этой даты — основной ряд `stavka_klyuchevaya.csv`, раньше — `key_rate_cbr.parquet`
+KONEC_MSP = pd.Timestamp("2025-12-30")  # ряд диссертации (rf_daily печати) — до этой даты, дальше основной
+F_ZAMOK = ROOT / "docs/plany/diap/cel/vorota_zamok.csv"
+F_VOROTA = ROOT / "docs/plany/diap/cel/vorota.csv"
+PUTI = {"H1": ROOT / "moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+        "M10": ROOT / "moex_discovery/data/final_v6/candles_10m/stocks",
+        "imoex": ROOT / "moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
+        "stavka": ROOT / "docs/plany/diap/stavka_klyuchevaya.csv",
+        "stavka_cbr": ROOT / "moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+        "msp": ROOT / "moex_volatility/results/final/strategies/msp/msp_positions.parquet",
+        "kesh": ROOT / "docs/plany/diap/vyhod/c/kesh"}
+FAJLY_SCHETA = ["c_dannye", "c_urovni", "c_pokazateli", "c_variant", "c_signaly", "c_ispolnenie", "c_otbor", "c_dvizhok"]
+_SOST = {"otkryto": 0}  # число открытых ворот; `zagruzit("proverka")` идёт только при > 0
+
+
+class Otkaz(ValueError):
+    """Вход не принят: дата позже границы, ставка не покрывает период, файла нет."""
+
+
+class OtkazVorot(PermissionError):
+    """Ворота периода проверки закрыты: нет строки замка, результат уже записан или вызов вне `vorota()`."""
+
+
+def _est_stroka(put, strategiya, hash_):
+    """Есть ли в csv `put` строка с этими `strategiya` и `hash` (файла нет — нет)."""
+    p = Path(put)
+    if not p.exists():
+        return False
+    with open(p, encoding="utf-8", newline="") as f:
+        return any(r.get("strategiya") == strategiya and r.get("hash") == hash_ for r in csv.DictReader(f))
+
+
+@contextlib.contextmanager
+def vorota(strategiya, hash_, put_zamka=F_ZAMOK, put_vorot=F_VOROTA):
+    """Ворота периода проверки (стык 1): внутри `with` разрешён `zagruzit("proverka")`. Строка замка (strategiya, hash_) обязана быть
+    в `vorota_zamok.csv` (её пишет Ц3 до чтения данных); результат этой пары в `vorota.csv` — повторное открытие, отказ."""
+    if not _est_stroka(put_zamka, strategiya, hash_):
+        raise OtkazVorot("ворота: нет строки замка для (%s, %s) — сначала замок, потом данные" % (strategiya, hash_))
+    if _est_stroka(put_vorot, strategiya, hash_):
+        raise OtkazVorot("ворота: (%s, %s) уже открывалась, результат записан — повторное открытие отказано" % (strategiya, hash_))
+    _SOST["otkryto"] += 1
+    try:
+        yield
+    finally:
+        _SOST["otkryto"] -= 1
+
+
+def konec_rezhima(rezhim):
+    """Последний день режима: 30.12.2021 (`razrabotka`) либо 03.02.2026 (`proverka`)."""
+    if rezhim not in REZHIMY:
+        raise Otkaz("режим %r не из %s" % (rezhim, REZHIMY))
+    return GRANICA_RAZRABOTKI if rezhim == "razrabotka" else KONEC
+
+
+def _daty(x):
+    """Даты таблицы, ряда или индекса: столбец времени/даты у DataFrame (иначе индекс), значения у ряда времени (иначе индекс)."""
+    if isinstance(x, pd.DataFrame):
+        for c in ("vremya", "datetime", "timestamp", "den", "date"):
+            if c in x.columns:
+                return pd.DatetimeIndex(x[c])
+        return pd.DatetimeIndex(x.index)
+    if isinstance(x, pd.Series) and pd.api.types.is_datetime64_any_dtype(x):
+        return pd.DatetimeIndex(x)
+    return pd.DatetimeIndex(x.index if isinstance(x, pd.Series) else x)
+
+
+def _proverit(x, konec):
+    d = _daty(x)
+    if len(d) and d.max().normalize() > min(pd.Timestamp(konec), KONEC):
+        raise Otkaz("даты после %s (макс. %s) — вход отказан; после 03.02.2026 не читается никогда"
+                    % (min(pd.Timestamp(konec), KONEC).date(), d.max().date()))
+    return x
+
+
+def proverit_daty(tablica_ili_indeks, rezhim):
+    """Стык 4: вход без изменений; дата > `konec` режима или > 03.02.2026 — `Otkaz`."""
+    return _proverit(tablica_ili_indeks, konec_rezhima(rezhim))
+
+
+def _proverit_rezhim(rezhim, tf):
+    konec_rezhima(rezhim)
+    if tf not in TF:
+        raise Otkaz("таймфрейм %r не из %s" % (tf, TF))
+
+
+def _sha_fajla(put):
+    h = hashlib.sha256()
+    with open(put, "rb") as f:
+        for kusok in iter(lambda: f.read(1 << 20), b""):
+            h.update(kusok)
+    return h.hexdigest()
+
+
+def sha_koda():
+    """Стык 6: sha256 от хэшей восьми файлов счёта (`c_*.py` листов Ц1 и Ц2, по имени); файла нет — `Otkaz`."""
+    papka, chasti = Path(__file__).resolve().parent, []
+    for im in sorted(FAJLY_SCHETA):
+        f = papka / (im + ".py")
+        if not f.exists():
+            raise Otkaz("sha_koda: нет файла счёта %s" % f.name)
+        chasti.append("%s:%s" % (im, _sha_fajla(f)))
+    return hashlib.sha256("\n".join(chasti).encode("utf-8")).hexdigest()
+
+
+def _chasy(x):
+    """Оставить бары с часом начала 10…18 (поле `vremya`)."""
+    h = x["vremya"].dt.hour
+    return x[(h >= CHAS_OT) & (h <= CHAS_DO)]
+
+
+def _granica(konec):
+    return pd.Timestamp(konec).normalize() + pd.Timedelta(days=1)
+
+
+def chitat_bary(tf, konec, puti, bumagi):
+    """Длинная таблица (ticker, vremya, open…volume) часов 10…18 по `bumagi` с датой ≤ `konec`. Фильтр даты — в чтении parquet:
+    строки позже границы в память не попадают."""
+    gr = _granica(konec)
+    if tf == "H1":
+        t = pq.read_table(puti["H1"], columns=["ticker", "datetime"] + OHLCV, filters=[("datetime", "<", gr), ("ticker", "in", list(bumagi))])
+        x = _chasy(t.to_pandas().rename(columns={"datetime": "vremya"}))
+    else:
+        chasti = []
+        for tk in bumagi:
+            f = Path(puti["M10"]) / ("%s.parquet" % tk)
+            if not f.exists():
+                raise Otkaz("нет файла 10-минутных баров %s" % f)
+            y = pq.read_table(f, filters=[("timestamp", "<", gr)]).to_pandas().rename(columns={"timestamp": "vremya"})
+            y.insert(0, "ticker", tk)
+            chasti.append(_chasy(y[BAZA]))
+        x = pd.concat(chasti, ignore_index=True)
+    for tk in bumagi:
+        if not (x["ticker"] == tk).any():
+            raise Otkaz("нет баров бумаги %s до %s" % (tk, pd.Timestamp(konec).date()))
+    return x[BAZA]
+
+
+def chitat_imoex(put, konec):
+    """Дневное закрытие IMOEX — закрытие последней свечи дня с часом начала 10…18; Series по `den`. Строки позже `konec` не читаются."""
+    gr = _granica(konec)
+    tip = pq.ParquetFile(put).schema_arrow.field("begin").type
+    flt = [("begin", "<", gr.strftime("%Y-%m-%d") if pa.types.is_string(tip) else gr)]
+    x = pq.read_table(put, columns=["begin", "close"], filters=flt).to_pandas()
+    x["vremya"] = pd.to_datetime(x["begin"])
+    x = _chasy(x).sort_values("vremya", kind="mergesort")
+    s = x.groupby(x["vremya"].dt.normalize())["close"].last().astype("float64")
+    s.index.name = "den"
+    return s
+
+
+def _shagi_csv(put, konec):
+    """Шаги основного ряда `stavka_klyuchevaya.csv` (доля годовых) по датам вступления; строки позже `konec` отбрасываются при разборе."""
+    with open(put, encoding="utf-8", newline="") as f:
+        strok = [r for r in f if r.strip() and not r.lstrip().startswith("#")]
+    dat, znach = [], []
+    for r in csv.DictReader(strok):
+        d = pd.Timestamp(r["data_vstupleniya"])
+        if d <= konec:
+            dat.append(d)
+            znach.append(float(r["stavka_pct"]) / 100.0)
+    return pd.Series(znach, index=pd.DatetimeIndex(dat), dtype="float64").sort_index()
+
+
+def _shagi_cbr(put, konec):
+    """Шаги дневного ряда `key_rate_cbr.parquet` до 18.12.2017 (дата первого дня нового значения), доля годовых."""
+    pred = min(pd.Timestamp(konec), STAVKA_CSV_S - pd.Timedelta(days=1))
+    f = pq.read_table(put, columns=["date", "value"], filters=[("date", "<=", pred)]).to_pandas().sort_values("date")
+    v = f["value"].astype("float64") / 100.0
+    return pd.Series(v.to_numpy(), index=pd.DatetimeIndex(f["date"]))[v.ne(v.shift(1)).to_numpy()]
+
+
+def _v_kalendar(ryad, nachalo, konec):
+    """Ряд значений по датам → каждый календарный день от `nachalo` до `konec`: вперёд тянется, назад не заполняется (нет покрытия — `Otkaz`)."""
+    idx = pd.date_range(pd.Timestamp(nachalo).normalize(), pd.Timestamp(konec).normalize(), freq="D")
+    s = ryad.astype("float64").sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    s = s[s.index <= idx[-1]]
+    out = s.reindex(s.index.union(idx)).ffill().reindex(idx)
+    if out.isna().any():
+        raise Otkaz("ставка: ряд не покрывает день %s (ряд начинается %s) — заполнение назад не делается"
+                    % (out.index[out.isna()][0].date(), s.index.min().date() if len(s) else "—"))
+    out.name = "stavka"
+    return out
+
+
+def stavka(rezhim, ryad="osnovnoj", puti=None):
+    """Стык 5: ключевая ставка, доля годовых, на каждый календарный день до `konec` режима. `osnovnoj` — до 18.12.2017 шаги
+    `key_rate_cbr.parquet`, дальше `stavka_klyuchevaya.csv`; `dissertacii` (только `proverka`) — rf_daily·365 из `msp_positions.parquet`
+    до 30.12.2025, дальше основной ряд. Шаги позже `konec` режима не читаются."""
+    p = dict(PUTI)
+    p.update(puti or {})
+    konec = konec_rezhima(rezhim)
+    shagi = pd.concat([_shagi_cbr(p["stavka_cbr"], konec), _shagi_csv(p["stavka"], konec)]).sort_index()
+    osn = _v_kalendar(shagi, shagi.index[0], konec)
+    if ryad == "osnovnoj":
+        return osn
+    if ryad != "dissertacii" or rezhim != "proverka":
+        raise Otkaz("ряд %r в режиме %r не определён (диссертации — только proverka)" % (ryad, rezhim))
+    m = pq.read_table(p["msp"], columns=["date", "rf_daily", "variant"],
+                      filters=[("variant", "=", "S5_A_inst"), ("date", "<=", KONEC_MSP)]).to_pandas()
+    pech = (m.groupby("date")["rf_daily"].first() * 365.0).sort_index()
+    return _v_kalendar(pd.concat([pech, osn[osn.index > pech.index.max()]]), pech.index[0], konec)
+
+
+def _hashi_vhodov(tf, p, bumagi):
+    """sha256 входных файлов: бары (часовой файл либо файлы бумаг), IMOEX, основной ряд ставки, дневной ряд ЦБ."""
+    if tf == "H1":
+        h = {"H1": _sha_fajla(p["H1"])}
+    else:
+        h = {"M10_" + tk: _sha_fajla(Path(p["M10"]) / ("%s.parquet" % tk)) for tk in bumagi}
+    for k in ("imoex", "stavka", "stavka_cbr"):
+        h[k] = _sha_fajla(p[k])
+    h["bumagi"] = ",".join(bumagi)
+    return h
+
+
+def _klyuch(hashi, rezhim, tf, konec):
+    kod = {"c_dannye": _sha_fajla(Path(__file__)), "c_urovni": _sha_fajla(Path(U.__file__))}
+    s = json.dumps({"hashi": hashi, "kod": kod, "rezhim": rezhim, "tf": tf, "konec": str(pd.Timestamp(konec).date())}, sort_keys=True)
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def _sobrat(rezhim, tf, konec, bary, st, kl):
+    """Словарь `rynok` (2.1) из готовых баров по бумагам и ряда ставки."""
+    bumagi = sorted(bary)
+    setka = pd.DatetimeIndex(np.unique(np.concatenate([bary[t]["vremya"].to_numpy() for t in bumagi])))
+    dni = pd.DatetimeIndex(np.unique(np.concatenate([bary[t]["den"].to_numpy() for t in bumagi])))
+    return {"v": 1, "rezhim": rezhim, "tf": tf, "konec": pd.Timestamp(konec), "bumagi": bumagi, "bary": bary, "setka": setka, "dni": dni,
+            "stavka": st, "klyuch": kl}
+
+
+def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None):
+    """Стык 3: `rynok` из длинной таблицы баров (ticker, vremya, open…volume), закрытий IMOEX по дням и ряда ставки. Чистая функция: без
+    чтения файлов; `hashi` — хэши входных файлов для ключа (нет — хэш содержимого входов). Дата > `konec` — `Otkaz`."""
+    _proverit_rezhim(rezhim, tf)
+    konec = pd.Timestamp(konec).normalize()
+    if konec > min(KONEC, konec_rezhima(rezhim)):
+        raise Otkaz("konec %s позже границы режима %s (%s)" % (konec.date(), rezhim, min(KONEC, konec_rezhima(rezhim)).date()))
+    _proverit(bary, konec)
+    _proverit(imoex_dni, konec)
+    b = _chasy(bary[BAZA]).sort_values(["ticker", "vremya"], kind="mergesort").reset_index(drop=True)
+    if b.empty or b.duplicated(["ticker", "vremya"]).any():
+        raise Otkaz("бары: пусто после фильтра часов 10…18 либо повтор (ticker, vremya)")
+    b[OHLCV] = b[OHLCV].astype("float64")
+    b["den"] = b["vremya"].dt.normalize()
+    setka = pd.DatetimeIndex(np.unique(b["vremya"].to_numpy()))
+    dni = pd.DatetimeIndex(np.unique(b["den"].to_numpy()))
+    im = imoex_dni.astype("float64").copy()
+    im.index = pd.DatetimeIndex(im.index).normalize()
+    bary_d = {}
+    for tk, x in b.groupby("ticker", sort=True):
+        x = x.drop(columns="ticker").reset_index(drop=True)[["vremya", "den"] + OHLCV]
+        x["i_setki"] = setka.searchsorted(x["vremya"].to_numpy()).astype("int64")
+        x["i_dnya"] = dni.searchsorted(x["den"].to_numpy()).astype("int64")
+        bary_d[tk] = pd.concat([x, U.urovni_bumagi(x, im)], axis=1)
+    if hashi is None:
+        hashi = {"bary": hashlib.sha256(pd.util.hash_pandas_object(b, index=False).to_numpy().tobytes()).hexdigest(),
+                 "imoex": hashlib.sha256(pd.util.hash_pandas_object(im).to_numpy().tobytes()).hexdigest(),
+                 "stavka": hashlib.sha256(pd.util.hash_pandas_object(stavka).to_numpy().tobytes()).hexdigest()}
+    return _sobrat(rezhim, tf, konec, bary_d, _v_kalendar(stavka, dni[0], konec), _klyuch(hashi, rezhim, tf, konec))
+
+
+def _v_kesh(papka, r):
+    """Кэш: parquet на бумагу, ряд ставки; `meta.json` пишется последним — без него кэш не читается. Файл пишется во временное имя
+    процесса и подменяется целиком (два процесса одной загрузки друг другу не мешают)."""
+    papka.mkdir(parents=True, exist_ok=True)
+
+    def zapis(df, imya):
+        vrem = papka / ("%s.tmp%d" % (imya, os.getpid()))
+        df.to_parquet(vrem)
+        os.replace(vrem, papka / imya)
+
+    for tk, x in r["bary"].items():
+        zapis(x, "%s.parquet" % tk)
+    zapis(r["stavka"].to_frame("stavka"), "stavka.parquet")
+    meta = {"v": 1, "rezhim": r["rezhim"], "tf": r["tf"], "konec": str(r["konec"].date()), "bumagi": r["bumagi"], "klyuch": r["klyuch"]}
+    vrem = papka / ("meta.json.tmp%d" % os.getpid())
+    vrem.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    os.replace(vrem, papka / "meta.json")
+
+
+def _iz_kesha(papka, kl):
+    """`rynok` из кэша либо None (нет мета-файла или ключ другой — промах)."""
+    mp = papka / "meta.json"
+    if not mp.exists():
+        return None
+    meta = json.loads(mp.read_text(encoding="utf-8"))
+    if meta.get("v") != 1 or meta.get("klyuch") != kl:
+        return None
+    bary = {tk: pd.read_parquet(papka / ("%s.parquet" % tk)) for tk in meta["bumagi"]}
+    st = pd.read_parquet(papka / "stavka.parquet")["stavka"]
+    return _sobrat(meta["rezhim"], meta["tf"], pd.Timestamp(meta["konec"]), bary, st, kl)
+
+
+def zagruzit(rezhim="razrabotka", tf="H1", kesh=True, puti=None, bumagi=None):
+    """Стык 2: `rynok` с настоящих файлов. `proverka` — только внутри `vorota()` (иначе `OtkazVorot`), без кэша. Чтение — с фильтром даты
+    до загрузки строк. `puti` — подмена путей (тесты); `bumagi` — подмена списка бумаг (тесты; по умолчанию 17)."""
+    _proverit_rezhim(rezhim, tf)
+    if rezhim == "proverka" and not _SOST["otkryto"]:
+        raise OtkazVorot("период проверки открывается только внутри vorota(strategiya, hash) по строке замка")
+    p = dict(PUTI)
+    p.update(puti or {})
+    konec, bumagi = konec_rezhima(rezhim), sorted(bumagi) if bumagi else list(BUMAGI)
+    hashi = _hashi_vhodov(tf, p, bumagi)
+    kl = _klyuch(hashi, rezhim, tf, konec)
+    papka = Path(p["kesh"]) / ("rynok_%s_%s" % (tf, kl[:16]))
+    kesh = bool(kesh) and rezhim == "razrabotka"  # кэш в режиме проверки не пишется и не читается
+    if kesh:
+        r = _iz_kesha(papka, kl)
+        if r is not None:
+            return r
+    st = stavka(rezhim, "osnovnoj", puti=p)
+    r = sobrat_rynok(chitat_bary(tf, konec, p, bumagi), chitat_imoex(p["imoex"], konec), st, tf, rezhim, konec, hashi=hashi)
+    if kesh:
+        _v_kesh(papka, r)
+    return r

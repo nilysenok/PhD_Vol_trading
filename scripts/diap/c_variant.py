@@ -1,0 +1,203 @@
+"""Ц2а: описание варианта (контракт C_KONTRAKT.md, раздел 2.2): умолчания, проверка, канонический хэш.
+
+normalizovat(opisanie) -> dict канонического вида; hash_opisaniya(opisanie) -> 16 знаков sha256.
+Неизвестное или чужое поле и значение вне списка — OtkazVarianta. Нормализация идемпотентна.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+
+UROVNI = ("S2", "S1", "P", "R1", "R2")
+VOLNYE = ("S5", "S6")
+OBSHCHIE = {
+    "v": 1, "tf": "H1", "rezhim": "otskok", "storony": "obe", "perenos": False,
+    "okno_vhoda": ["10:00", "17:00"], "vremya_vyhoda": "18:00", "vyhod_uroven": True,
+    "maks_barov": None, "stop_atr": None, "cel_atr": None, "filtr_obem": None,
+    "filtr_rynok": None, "filtr_trend": None, "rynok_sma": 200, "trend_sma": 200,
+    "top_n": None, "ves": "1/17", "dopusk_bumagi": None, "vybor": None,
+    "derzhat_dnej": None, "filtr_shirina": None, "razmer": 1.0,  # раздел 8 контракта (Ц4)
+}
+TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True}
+TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
+# поля, которые нельзя менять заменой кандидата `vybor`
+NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor"}
+VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
+_VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
+
+
+class OtkazVarianta(ValueError):
+    """Описание варианта не по контракту."""
+
+
+def _chislo(x, imya):
+    if isinstance(x, bool) or not hasattr(x, "__float__") or isinstance(x, (str, bytes)):
+        raise OtkazVarianta(f"{imya}: нужно число, получено {x!r}")
+    y = float(x)
+    if not math.isfinite(y):
+        raise OtkazVarianta(f"{imya}: число не конечное")
+    return y
+
+
+def _celoe(x, imya, nizhe, vyshe=None):
+    y = _chislo(x, imya)
+    if y != int(y) or y < nizhe or (vyshe is not None and y > vyshe):
+        raise OtkazVarianta(f"{imya}: целое в [{nizhe}, {vyshe}], получено {x!r}")
+    return int(y)
+
+
+def _polozh(x, imya):
+    y = _chislo(x, imya)
+    if y <= 0:
+        raise OtkazVarianta(f"{imya}: нужно число > 0, получено {x!r}")
+    return y
+
+
+def _iz_spiska(x, imya, dopustimye):
+    if isinstance(x, bool) or x not in dopustimye:
+        raise OtkazVarianta(f"{imya}: {x!r} вне списка {list(dopustimye)}")
+    return x
+
+
+def _bool(x, imya):
+    if not isinstance(x, bool):
+        raise OtkazVarianta(f"{imya}: нужно true/false, получено {x!r}")
+    return x
+
+
+def minuty(tekst, imya="время"):
+    """'ЧЧ:ММ' -> минуты от полуночи."""
+    m = _VREMYA.match(tekst) if isinstance(tekst, str) else None
+    if m is None:
+        raise OtkazVarianta(f"{imya}: нужно 'ЧЧ:ММ', получено {tekst!r}")
+    return int(m.group(1)) * 60 + int(m.group(2))
+
+
+def _okno_vhoda(x):
+    if not isinstance(x, (list, tuple)) or len(x) != 2:
+        raise OtkazVarianta(f"okno_vhoda: нужна пара 'ЧЧ:ММ', получено {x!r}")
+    if minuty(x[0], "okno_vhoda") >= minuty(x[1], "okno_vhoda"):
+        raise OtkazVarianta(f"okno_vhoda: начало должно быть раньше конца: {x!r}")
+    return [x[0], x[1]]
+
+
+def _urovni(x):
+    if not isinstance(x, (list, tuple)) or not x or len(set(x)) != len(x) or any(
+            (not isinstance(u, str)) or u not in UROVNI for u in x):
+        raise OtkazVarianta(f"urovni: непустое подмножество {list(UROVNI)} без повторов, получено {x!r}")
+    return [u for u in UROVNI if u in x]
+
+
+def _dopusk(x):
+    if x is None:
+        return None
+    if not isinstance(x, dict) or set(x) != {"okno_dnej", "porog"}:
+        raise OtkazVarianta(f"dopusk_bumagi: словарь okno_dnej, porog; получено {x!r}")
+    return {"okno_dnej": _celoe(x["okno_dnej"], "dopusk_bumagi.okno_dnej", 20),
+            "porog": _chislo(x["porog"], "dopusk_bumagi.porog")}
+
+
+def _razmer(x, imya):
+    y = _chislo(x, imya)
+    if not 0 < y <= 1:
+        raise OtkazVarianta(f"{imya}: число в (0, 1], получено {x!r}")
+    return y
+
+
+def _pole(imya, x):
+    """Нормализация одного значения поля (база, без `vybor`)."""
+    razbor = {
+        "v": lambda: _celoe(x, imya, 1, 1),
+        "tf": lambda: _iz_spiska(x, imya, ("H1", "M10")),
+        "rezhim": lambda: _iz_spiska(x, imya, ("otskok", "proboj")),
+        "storony": lambda: _iz_spiska(x, imya, ("obe", "long")),
+        "perenos": lambda: _bool(x, imya), "vyhod_uroven": lambda: _bool(x, imya),
+        "podtverzhdenie": lambda: _bool(x, imya),
+        "okno_vhoda": lambda: _okno_vhoda(x),
+        "vremya_vyhoda": lambda: (minuty(x, imya), x)[1],
+        "maks_barov": lambda: None if x is None else _celoe(x, imya, 1),
+        "stop_atr": lambda: None if x is None else _polozh(x, imya),
+        "cel_atr": lambda: None if x is None else _polozh(x, imya),
+        "filtr_obem": lambda: None if x is None else _polozh(x, imya),
+        "filtr_rynok": lambda: _iz_spiska(x, imya, (None, "po_storone", "vyshe")),
+        "filtr_trend": lambda: _iz_spiska(x, imya, (None, "po_trendu", "protiv")),
+        "rynok_sma": lambda: _iz_spiska(_celoe(x, imya, 1), imya, (50, 100, 200)),
+        "trend_sma": lambda: _iz_spiska(_celoe(x, imya, 1), imya, (50, 100, 200)),
+        "top_n": lambda: None if x is None else _celoe(x, imya, 1, 17),
+        "derzhat_dnej": lambda: None if x is None else _celoe(x, imya, 1, 20),
+        "filtr_shirina": lambda: None if x is None else _celoe(x, imya, 2, 17),
+        "razmer": lambda: _razmer(x, imya),
+        "ves": lambda: _iz_spiska(x, imya, ("1/17", "1/N")),
+        "dopusk_bumagi": lambda: _dopusk(x), "urovni": lambda: _urovni(x),
+        "vwap": lambda: _iz_spiska(x, imya, ("den", "ned", "mes")),
+        "otkl_atr": lambda: _polozh(x, imya),
+    }
+    return razbor[imya]()
+
+
+def _baza(opisanie):
+    """Всё, кроме `vybor`: умолчания подставлены, поля проверены."""
+    if not isinstance(opisanie, dict):
+        raise OtkazVarianta(f"описание: нужен словарь, получено {type(opisanie).__name__}")
+    strategiya = opisanie.get("strategiya")
+    if strategiya not in VOLNYE or not isinstance(strategiya, str):
+        raise OtkazVarianta(f"strategiya: нужно одно из {list(VOLNYE)}, получено {strategiya!r}")
+    umolchaniya = dict(OBSHCHIE, **(TOLKO_S5 if strategiya == "S5" else TOLKO_S6))
+    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"}
+    if lishnie:
+        raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
+    kanon = {"strategiya": strategiya}
+    for imya, umolchanie in umolchaniya.items():
+        if imya == "vybor":
+            continue
+        kanon[imya] = _pole(imya, opisanie.get(imya, umolchanie))
+    if kanon["ves"] == "1/N" and kanon["top_n"] is None:
+        raise OtkazVarianta("ves '1/N' возможен только при заданном top_n")
+    if kanon["derzhat_dnej"] is not None and not kanon["perenos"]:
+        raise OtkazVarianta("derzhat_dnej возможен только при perenos=true")
+    return kanon
+
+
+def _vybor(vybor, baza):
+    if vybor is None:
+        return None
+    if not isinstance(vybor, dict) or set(vybor) != VYBOR_KLYUCHI:
+        raise OtkazVarianta(f"vybor: ключи {sorted(VYBOR_KLYUCHI)}, получено {vybor!r}")
+    kand = vybor["kandidaty"]
+    if not isinstance(kand, (list, tuple)) or not 2 <= len(kand) <= 20:
+        raise OtkazVarianta("vybor.kandidaty: список из 2…20 словарей-замен")
+    kanon_kand = []
+    for zamena in kand:
+        if not isinstance(zamena, dict):
+            raise OtkazVarianta(f"vybor.kandidaty: замена — словарь, получено {zamena!r}")
+        zapret = set(zamena) & NELZYA_V_ZAMENE
+        if zapret:
+            raise OtkazVarianta(f"vybor.kandidaty: поля {sorted(zapret)} менять нельзя")
+        svodnyj = _baza(dict(baza, **zamena))  # замена нормализуется вместе с базой
+        kanon_kand.append({k: svodnyj[k] for k in zamena})
+    return {"kandidaty": kanon_kand,
+            "po": _iz_spiska(vybor["po"], "vybor.po", ("bumaga", "vse")),
+            "okno_dnej": _celoe(vybor["okno_dnej"], "vybor.okno_dnej", 60),
+            "shag": _iz_spiska(vybor["shag"], "vybor.shag", ("mesyac", "god")),
+            "kriterij": _iz_spiska(vybor["kriterij"], "vybor.kriterij", ("sharp", "summa"))}
+
+
+def normalizovat(opisanie):
+    """Канонический вид (контракт 2.2): умолчания подставлены, числа приведены к float/int."""
+    kanon = _baza(opisanie)
+    kanon["vybor"] = _vybor(opisanie.get("vybor"), kanon)
+    return kanon
+
+
+def hash_opisaniya(opisanie):
+    """sha256 канона (sort_keys, ensure_ascii=False, компактные разделители), первые 16 знаков."""
+    tekst = json.dumps(normalizovat(opisanie), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(tekst.encode()).hexdigest()[:16]
+
+
+if __name__ == "__main__":
+    a = normalizovat({"strategiya": "S5"})
+    assert normalizovat(a) == a and hash_opisaniya({"strategiya": "S6"}) != hash_opisaniya({"strategiya": "S5"})
+    print("c_variant: самопроверка пройдена", hash_opisaniya({"strategiya": "S5"}))

@@ -1,0 +1,198 @@
+"""Ц3, Т3.8: таблица владельца — каждая строка ≤ 60 знаков, десятичная запятая и проценты, «—» без открытий, число попыток = разные хэши + 62 / 74,
+«k из m», DSR по контракту (раздел 4), правило `luchshij`; запись `cel/otchet.md`."""
+import math
+import statistics
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c as C  # noqa: E402
+import c_otchet as OT  # noqa: E402
+import c_pokazateli as REAL_POK  # noqa: E402
+import c_reestr as RE  # noqa: E402
+import test_c_progon as P  # noqa: E402
+
+L_R = ((P.OKNA["R"][1] - P.OKNA["R"][0]).days + 1) / 365.25
+L_V = ((P.OKNA["V"][1] - P.OKNA["V"][0]).days + 1) / 365.25
+CELI_OK = dict(sharpe_ew=None, dohodnost_pct=None, prosadka_pct=None, dolya_pribylnyh_dnej_pct=None)
+
+
+def pok(sharpe, doh, pros, dolya, ekspoz=1.0, sdel=1.0, n=1800, vhodov=20):
+    return {"sharpe_ew": sharpe, "sharpe_ew_252": sharpe, "dohodnost_pct": doh, "prosadka_pct": pros, "dolya_pribylnyh_dnej_pct": dolya,
+            "ekspoziciya_pct": ekspoz, "sdelok_vhodov_v_god": sdel, "n_dnej": n, "vhodov": vhodov}
+
+
+def reestr_stroka(nomer, s, h, p, skos=0.0, kurt=3.0):
+    r = {"nomer": str(nomer), "strategiya": s, "hash": h, "R_skos": str(skos), "R_kurtosis": str(kurt), "kartochka": "C7"}
+    r.update({f"R_{k}": str(v) for k, v in p.items()})
+    r["R_mera"] = str(REAL_POK.mera(s, p))
+    return r
+
+
+def vorota_stroka(nomer, nom_otk, s, h, pv, pv25=None, pv26=None, skos=0.0, kurt=3.0):
+    v = {"nomer": str(nomer), "nomer_otkrytiya": str(nom_otk), "strategiya": s, "hash": h, "V_skos": str(skos), "V_kurtosis": str(kurt)}
+    for w, p in (("V", pv), ("V25", pv25 or pv), ("V26", pv26 or pok(0.1, 0.2, -0.3, 50.0, n=20))):
+        v.update({f"{w}_{k}": str(x) for k, x in p.items()})
+    return v
+
+
+S5R, S6R = pok(0.64, 1.8, -1.9, 57.8), pok(2.06, 3.145, -4.7, 61.4)           # отставания: Шарп 50 %; доходность 15 %
+S5V, S6V = pok(0.32, 1.8, -1.9, 57.8, n=1000), pok(1.03, 3.7, -4.7, 61.4, n=1000)  # Шарп: 75 % и 50 %
+
+
+def dannye_otchet():
+    return P.Dannye()
+
+
+def tablica(reestr, vorota, **kw):
+    return OT.tablica(reestr, vorota, dannye=dannye_otchet(), pokaz=P.Pokaz(), **kw)
+
+
+def stroka_tablicy(metka, *yach):
+    return metka.ljust(16) + "".join(y.rjust(11) for y in yach)
+
+
+@pytest.fixture
+def dve_otkrytyh():
+    reestr = [reestr_stroka(1, "S5", "a" * 16, pok(0.2, 1.0, -3.0, 50.0)), reestr_stroka(2, "S5", "b" * 16, S5R),
+              reestr_stroka(3, "S6", "c" * 16, S6R), reestr_stroka(4, "S5", "b" * 16, S5R)]      # строка 4 — повтор хэша строки 2
+    vorota = [vorota_stroka(2, 1, "S5", "b" * 16, S5V), vorota_stroka(3, 2, "S6", "c" * 16, S6V)]
+    return reestr, vorota
+
+
+# ---------- известный ответ ----------
+
+def test_tablica_izvestnyj_otvet(dve_otkrytyh):
+    t = tablica(*dve_otkrytyh).split("\n")
+    assert stroka_tablicy("показатель", "S5 разр.", "S5 пров.", "S6 разр.", "S6 пров.") in t
+    assert stroka_tablicy("Шарп", "0,64", "0,32", "2,06", "1,03") in t
+    assert stroka_tablicy("Доходность, %", "1,80", "1,80", "3,15", "3,70") in t           # 3,145 → 3,15 (округление «от чётного» не нужно: 3.145 = 3.1449…)
+    assert stroka_tablicy("Просадка, %", "-1,90", "-1,90", "-4,70", "-4,70") in t
+    assert stroka_tablicy("Отст. Шарп, %", "50,0", "75,0", "0,0", "50,0") in t
+    assert stroka_tablicy("Отст. дох., %", "0,0", "0,0", "15,0", "0,0") in t
+    assert stroka_tablicy("Мера, %", "50,0", "75,0", "15,0", "50,0") in t
+    assert stroka_tablicy("№ варианта", "№2", "№2", "№3", "№3") in t                      # у обеих стратегий — открытый вариант
+    assert "Мера пары, %: разр. 50,0; пров. 75,0" in t
+    assert "Планка: разр. 1; пров. 0" in t
+    assert "Попыток S5: 2 + 62 прежних = 64" in t and "Попыток S6: 1 + 74 прежних = 75" in t   # разные хэши: строка-повтор не считается
+    assert "Открытий: S5 1, S6 1" in t
+    assert "Знак разр.=пров. S5: 1 из 1" in t and "Знак разр.=пров. S6: 1 из 1" in t
+
+
+def test_dsr_po_kontraktu(dve_otkrytyh):
+    reestr, vorota = dve_otkrytyh
+    sd = [r["sharpe"] / math.sqrt(1800 / L_R) for r in ({"sharpe": 0.2}, {"sharpe": 0.64})]
+    ozh_razr = REAL_POK.dsr(0.64 / math.sqrt(1800 / L_R), 1800, 0.0, 3.0, 2 + 62, statistics.variance(sd))
+    ozh_prov = REAL_POK.dsr(0.32 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0)           # одно открытие: SR0 = 0
+    assert 0.0 < ozh_razr < 1.0 and 0.0 < ozh_prov < 1.0
+    t = tablica(reestr, vorota).split("\n")
+    assert f"DSR разр.: S5 {OT._s(ozh_razr)}; S6 —" in t                                      # у S6 одна строка Ц: дисперсия не определена
+    s6 = REAL_POK.dsr(1.03 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0)
+    assert f"DSR пров.: S5 {OT._s(ozh_prov)}; S6 {OT._s(s6)}" in t
+
+
+def test_chislo_popytok_rastet_s_hashami_a_ne_strokami(dve_otkrytyh):
+    reestr, vorota = dve_otkrytyh
+    t1 = tablica(reestr + [reestr_stroka(5, "S5", "b" * 16, S5R)], vorota)
+    assert "Попыток S5: 2 + 62 прежних = 64" in t1
+    t2 = tablica(reestr + [reestr_stroka(5, "S5", "d" * 16, S5R)], vorota)
+    assert "Попыток S5: 3 + 62 прежних = 65" in t2
+
+
+def test_bez_otkrytij_pochertki_i_luchshij_po_razrabotke():
+    reestr = [reestr_stroka(1, "S5", "a" * 16, pok(0.2, 1.0, -3.0, 50.0)), reestr_stroka(2, "S5", "b" * 16, S5R), reestr_stroka(3, "S6", "c" * 16, S6R)]
+    t = tablica(reestr, []).split("\n")
+    assert stroka_tablicy("Шарп", "0,64", "—", "2,06", "—") in t                    # S5: лучший по мере — № 2 (мера 50 %)
+    assert stroka_tablicy("Мера, %", "50,0", "—", "15,0", "—") in t
+    assert stroka_tablicy("№ варианта", "№2", "—", "№3", "—") in t
+    assert "Открытий: S5 0, S6 0" in t and "Знак разр.=пров. S5: —" in t and "DSR пров.: S5 —; S6 —" in t
+    assert "Мера пары, %: разр. 50,0; пров. —" in t and "Планка: разр. 1; пров. —" in t
+    assert t[-3:] == ["Январь–февраль 2026 (только смотреть)", "S5: —", "S6: —"] or "S5: —" in t
+
+
+def test_pustoj_reestr_ne_padaet():
+    t = tablica([], [])
+    assert "Попыток S5: 0 + 62 прежних = 62" in t and "Попыток S6: 0 + 74 прежних = 74" in t
+    assert all(len(s) <= 60 for s in t.split("\n"))
+
+
+def test_luchshij_pravilo_karty_menyaet_vybor():
+    a, b = pok(0.9, 1.8, -1.9, 57.8), pok(0.64, 1.8, -1.9, 57.8)
+    reestr = [reestr_stroka(1, "S5", "a" * 16, a), reestr_stroka(2, "S5", "b" * 16, b)]
+    vorota = [vorota_stroka(1, 1, "S5", "a" * 16, S5V), vorota_stroka(2, 2, "S5", "b" * 16, S5V)]
+    po_umolchaniyu = tablica(reestr, vorota)
+    assert stroka_tablicy("№ варианта", "№1", "№1", "—", "—") in po_umolchaniyu.split("\n")      # меньшая мера — у № 1 (Шарп 0,9)
+    po_pravilu = tablica(reestr, vorota, pravilo={"po": "R_mera", "napravlenie": "max"})
+    assert stroka_tablicy("№ варианта", "№2", "№2", "—", "—") in po_pravilu.split("\n")
+
+
+def test_znak_sovpal_i_nesovpal():
+    reestr = [reestr_stroka(1, "S5", "a" * 16, pok(0.5, 1.0, -3.0, 50.0)), reestr_stroka(2, "S5", "b" * 16, pok(0.4, 1.0, -3.0, 50.0)),
+              reestr_stroka(3, "S5", "c" * 16, pok(0.3, 1.0, -3.0, 50.0))]
+    vorota = [vorota_stroka(1, 1, "S5", "a" * 16, pok(0.2, 1, -3, 50.0, n=1000)), vorota_stroka(2, 2, "S5", "b" * 16, pok(-0.2, 1, -3, 50.0, n=1000)),
+              vorota_stroka(3, 3, "S5", "c" * 16, pok(0.0, 1, -3, 50.0, n=1000))]              # плюс-плюс, плюс-минус, плюс-ноль
+    assert "Знак разр.=пров. S5: 1 из 3" in tablica(reestr, vorota)
+    assert "Открытий: S5 3, S6 0" in tablica(reestr, vorota)
+
+
+def test_yanvar_malo_dnej():
+    reestr = [reestr_stroka(1, "S5", "a" * 16, S5R)]
+    t = tablica(reestr, [vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv26=pok(0.5, 0.4, -0.2, 50.0, n=20))])
+    assert "S5: Шарп 0,50; дох. 0,40 %; мало дней" in t
+    t = tablica(reestr, [vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv26=pok(0.5, 0.4, -0.2, 50.0, n=30))])
+    assert "S5: Шарп 0,50; дох. 0,40 %" in t.split("\n")
+
+
+def test_vtoraya_tablica_v25():
+    reestr = [reestr_stroka(1, "S5", "a" * 16, S5R)]
+    vor = vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv25=pok(0.5, 1.0, -2.0, 55.0, n=900))
+    t = tablica(reestr, [vor]).split("\n")
+    i = t.index("Проверка 2022–2025 (рядом)")
+    assert stroka_tablicy("Шарп", "0,64", "0,50", "—", "—") in t[i:] and stroka_tablicy("Шарп", "0,64", "0,32", "—", "—") in t[:i]
+
+
+# ---------- ширина, формат ----------
+
+def test_shirina_kazhdoj_stroki_ne_bolshe_60(dve_otkrytyh):
+    krajnie = pok(-12.3456, -123.456, -99.99, 100.0, ekspoz=100.0, sdel=1234.5678)
+    reestr = [reestr_stroka(1, "S5", "a" * 16, krajnie), reestr_stroka(2, "S6", "b" * 16, krajnie)]
+    for r, v in ((*dve_otkrytyh,), (reestr, [vorota_stroka(1, 1, "S5", "a" * 16, krajnie), vorota_stroka(2, 2, "S6", "b" * 16, krajnie)]),
+                 (reestr, []), ([], [])):
+        stroki = tablica(r, v).split("\n")
+        assert max(len(s) for s in stroki) <= 60
+        assert any(len(s) == 60 for s in stroki) or r == [] or not v
+
+
+def test_shirina_61_znak_otkaz():
+    assert OT._strok("x" * 60) == "x" * 60
+    with pytest.raises(ValueError, match="61"):
+        OT._strok("x" * 61)
+    with pytest.raises(ValueError):                                   # слишком длинное число ломает ширину столбца, а не молча сдвигает таблицу
+        OT._tablica_strok("Шарп", ["12345678901234", "1", "1", "1"])
+
+
+def test_shirina_stolbcov_16_i_11():
+    assert (OT.SHIRINA, OT.W0, OT.WC) == (60, 16, 11) and OT.W0 + 4 * OT.WC <= OT.SHIRINA
+    t = tablica(*[[reestr_stroka(1, "S5", "a" * 16, S5R)], []]).split("\n")
+    assert len(t[1]) == 60 and t[1].startswith("показатель")
+
+
+def test_zapyataya_i_otsutstvie_tochki_v_chislah(dve_otkrytyh):
+    t = tablica(*dve_otkrytyh)
+    cifry = [s[16:] for s in t.split("\n") if len(s) == 60 and not s.startswith("показатель")]   # ячейки строк таблицы (после метки в 16 знаков)
+    assert len(cifry) >= 12 and all("." not in s for s in cifry)
+    assert OT._s(-0.001) == "0,00" and OT._s(1.005, 1) == "1,0" and OT._s(float("nan")) == "—" and OT._s(None) == "—"
+
+
+# ---------- c.py --otchet ----------
+
+def test_komanda_otchet_pishet_fajl_do_60(tmp_path, dve_otkrytyh, capsys):
+    P.zapolnit(tmp_path)                                              # настоящая структура реестра и печати на подменах
+    kod = C.main(["--otchet"], papka=tmp_path, dannye=P.Dannye(), pokaz=P.Pokaz())
+    out = capsys.readouterr().out
+    f = (tmp_path / "otchet.md").read_text(encoding="utf-8")
+    assert kod == 0 and "Шарп" in out and "Попыток S5: 2 + 62 прежних = 64" in out
+    assert max(len(s) for s in f.split("\n")) <= 60 and f.startswith("# Таблица владельца") and "```" in f
