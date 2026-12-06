@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import nedelya, proverka_k21, rang as rg, razryv_div as rd
+from . import nedelya, nochnoj as nj, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -163,6 +163,8 @@ class Pravila:
     ansambl: Optional[dict] = None          # K18: null | {«путь числового поля»: [значения]} — усреднение по декартову произведению (до 50 членов)
     rang: Optional[rg.Rang] = None          # K25: null | раз в неделю N худших из 17 (`rang.py`); в хэш при null не входит
     razryv_div: Optional[rd.Razryv] = None  # K27: null | закрытие дивидендного разрыва (`razryv_div.py`); в хэш при null не входит
+    nochnoj: Optional[nj.Nochnoj] = None    # K28: null | ночной возврат, 10-минутные бары (`nochnoj.py`); в хэш при null не входит
+    razryv_otkr: Optional[ro.RazryvOtkr] = None  # K28: null | разрыв на открытии (`razryv_otkr.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -227,7 +229,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 
@@ -293,7 +295,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -334,7 +336,7 @@ def proverit(p, imya="S"):
     _v(y.cel_atr is None or y.cel_atr > 0, f"{imya}.vyhod.cel_atr")
     _okno(y.atr_okno, 2, 100, f"{imya}.vyhod.atr_okno")
     _v(y.pauza >= 0, f"{imya}.vyhod.pauza")
-    _v(p.rang is not None or p.razryv_div is not None or y.srednyaya.tip != "net" or y.max_bar or y.stop_atr or y.cel_atr, f"{imya}.vyhod: нет ни одного выхода")      # K25: при rang выход — отбор
+    _v(any(getattr(p, b) is not None for b in vnu.BLOKI) or y.srednyaya.tip != "net" or y.max_bar or y.stop_atr or y.cel_atr, f"{imya}.vyhod: нет ни одного выхода")      # K25: при rang выход — отбор
     if y.chastichnyj is not None:
         _v(0 < y.chastichnyj.doliya < 1, f"{imya}.vyhod.chastichnyj.doliya")
         _v(y.chastichnyj.uroven_atr > 0, f"{imya}.vyhod.chastichnyj.uroven_atr")
@@ -433,8 +435,7 @@ def iz_slovarya(d):
                 opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")),
                 dividendy=_znach(bool, d.get("dividendy", False), "карточка.dividendy"), den=_znach(str, d.get("den", "fajl"), "карточка.den"))
     _v(v.den in DEN, f"карточка.den: {v.den!r} не из {DEN}")
-    proverit(v.S1, "S1")
-    proverit(v.S2, "S2")
+    proverit(v.S1, "S1"), proverit(v.S2, "S2"), vnu.proverit_den(v, _v)
     return v
 
 
@@ -444,7 +445,7 @@ def zagruzit(path):
 
 def v_slovar(v):
     d = asdict(v)       # K25: `rang = null` в описание не входит (описание и хэш варианта без `rang` — как до K25)
-    return {**d, **{s: {k: x for k, x in d[s].items() if k not in ("rang", "razryv_div") or x is not None} for s in ("S1", "S2")}}
+    return {**d, **{s: {k: x for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}}
 
 
 def _bez_novyh_umolchanij(d):
