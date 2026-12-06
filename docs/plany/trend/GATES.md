@@ -206,6 +206,15 @@ EXPECT: «можно открывать» по каждой открытой п�
 EVIDENCE: pending
 
 G40 (три числа Т-005). Сводка: попытки и открытия нарастающим итогом, DSR лучшего варианта, доля совпадения знака; таблица не шире 60 знаков.
-CHECK: `python3 scripts/trend/cel.py --svod | awk '{ if (length($0) > m) m = length($0) } END { print (m <= 60) ? "OK" : m }'`
+CHECK: `python3 scripts/trend/cel.py --svod 2>/dev/null | python3 -c "import sys; t=0; m=0
+for x in sys.stdin.read().split('\n'):
+    if x.startswith('\`\`\`'): t=1-t
+    elif t: m=max(m,len(x))
+print('OK' if 0<m<=60 else m)"` (уточнён 06.12 16:25: меряются строки таблиц, не поясняющий текст — ↺ в журнале)
 EXPECT: `OK`; rc 0
+EVIDENCE: pending
+
+G41 (Т-006). Таблицы открытий — в двух периодах рядом (2022 — 03.02.2026 и 2022–2025), январь–февраль 2026 отдельной строкой; шкала «в год» — по календарным годам.
+CHECK: `python3 scripts/trend/cel.py --check && python3 -c "import pandas as pd; k=pd.read_csv('docs/plany/trend/cel/vorota_k.csv'); v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); print(sorted(k.period.unique()), k.groupby('period').num.nunique().eq(len(v)).all())"`
+EXPECT: `OK`; три периода; `True`
 EVIDENCE: pending
