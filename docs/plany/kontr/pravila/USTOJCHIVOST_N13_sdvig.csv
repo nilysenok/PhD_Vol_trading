@@ -1,0 +1,19 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+"окно входа, недель (vhod.okno)",20,1,zakrytie_t,0.507802,0.507802,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+"окно входа, недель (vhod.okno)",20,1,otkrytie_t1,0.636151,0.636151,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+"окно входа, недель (vhod.okno)",10,0,zakrytie_t,0.0269373,0.0269373,132,132,0.00571978,0,0,0,s_dividendami,kalendarnaya
+"окно входа, недель (vhod.okno)",10,0,otkrytie_t1,0.00571978,0.00571978,132,132,0.00571978,0,0,0,s_dividendami,kalendarnaya
+"окно входа, недель (vhod.okno)",40,0,zakrytie_t,0.365609,0.365609,112,112,0.365609,0,0,0,s_dividendami,kalendarnaya
+"окно входа, недель (vhod.okno)",40,0,otkrytie_t1,0.45611,0.45611,112,112,0.365609,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,zakrytie_t,0.507802,0.507802,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,otkrytie_t1,0.636151,0.636151,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,zakrytie_t,0.341098,0.341098,308,308,0.341098,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,otkrytie_t1,0.439895,0.439895,308,308,0.341098,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,zakrytie_t,0.153343,0.153343,51,51,0.153343,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,otkrytie_t1,0.202721,0.202721,51,51,0.153343,0,0,0,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",10,1,zakrytie_t,0.507802,0.507802,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",10,1,otkrytie_t1,0.636151,0.636151,144,144,0.507802,0,1,1,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",5,0,zakrytie_t,0.319298,0.319298,204,204,0.319298,0,0,0,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",5,0,otkrytie_t1,0.441021,0.441021,204,204,0.319298,0,0,0,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",20,0,zakrytie_t,0.376701,0.376701,113,113,0.376701,0,0,0,s_dividendami,kalendarnaya
+"время, дней (vyhod.max_bar)",20,0,otkrytie_t1,0.445525,0.445525,113,113,0.376701,0,0,0,s_dividendami,kalendarnaya

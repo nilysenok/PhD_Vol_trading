@@ -1,0 +1,24 @@
+{
+  "id": "P01",
+  "opisanie": "P01 (rang_rynok_div): раз в неделю N худших из 17 (N = 2, 1 неделя), ТФ 1d, стороны — длинные; `den = osnovnaya`; порог — нет, фильтр рынка: индекс выше 200-дневной средней, тренд — нет, выход — следующий отбор",
+  "semejstvo": "rang_rynok_div",
+  "ogovorka": "ранговый вариант: см. оговорку KARTOCHKA_14",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "rang": {"period": "nedelya", "okno": 1, "n": 2, "sila": "z", "sila_okno": 60, "porog": null},
+    "trend": {"rezhim": "net"},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "rang": {"period": "nedelya", "okno": 1, "n": 2, "sila": "polosa", "sila_okno": 20, "porog": null},
+    "trend": {"rezhim": "net"},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
