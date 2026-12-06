@@ -79,7 +79,10 @@ def po_godam(port, kal=None):
 
 
 def chislo_sdelok(sdelki, n_chlenov=1):
-    """Число сделок: у обычного варианта целое; у ансамбля (K18) — сделки всех членов / число членов, без округления."""
+    """Число сделок: у обычного варианта целое; у ансамбля (K18) — сделки всех членов / число членов, без округления.
+    K29: у сборки массив сделок имеет пятый столбец — вес члена; число сделок = Σ ves · число сделок члена, без округления."""
+    if getattr(sdelki, "ndim", 0) == 2 and sdelki.shape[1] == 5:
+        return float(sdelki[:, 4].sum())
     return int(len(sdelki)) if n_chlenov == 1 else len(sdelki) / n_chlenov
 
 

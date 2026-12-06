@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import ansambl, avtomat, nochnoj, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, signaly, variant
+from . import ansambl, avtomat, nochnoj, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -48,6 +48,7 @@ class RezStr:
     ryady: dict = field(default_factory=dict)
     n_chlenov: int = 1          # K18: число членов ансамбля (1 — без ансамбля); «сделок всего» = число сделок всех членов / n_chlenov
     dni_vhoda: dict = field(default_factory=dict)       # K20: {тикер: день входа каждой сделки (datetime64[D])} — по нему сделка относится к срезу
+    chleny: dict = field(default_factory=dict)          # K29: у сборки {метка члена: портфель члена}; у обычного варианта пусто
 
 
 @dataclass
@@ -166,14 +167,19 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
     return pos, gro, kom, sdel
 
 
-def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False, den="fajl"):
-    """{e: (дневные ряды по бумагам, сделки по бумагам)}. K18: при `p.ansambl` ряды баров — среднее по членам (`ansambl.py`), дальше код тот же."""
+def barnye_ryady(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, div=False, den="fajl"):
+    """(pos, gro, kom, sdel) набора правил по барам. K18: при `p.ansambl` — среднее по членам (`ansambl.py`). K29: выделено из `_strategiya` без изменений."""
     chleny = variant.chleny(p)
     summa = None
     for c in chleny:
         x = _baru(ist, sid, c, es, per, bumagi, comm, yakor, razgon, nach, vybory, div, den)
         summa = x if summa is None else ansambl.slozhit(summa, x)
-    pos, gro, kom, sdel = summa if len(chleny) == 1 else ansambl.usrednit(summa, len(chleny))
+    return summa if len(chleny) == 1 else ansambl.usrednit(summa, len(chleny))
+
+
+def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False, den="fajl"):
+    """{e: (дневные ряды по бумагам, сделки по бумагам)}. K18: при `p.ansambl` ряды баров — среднее по членам (`ansambl.py`), дальше код тот же."""
+    pos, gro, kom, sdel = barnye_ryady(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory, div, den)
     vh = {t: ist.ryad(p.tf_vhoda, p.sessii, t, False, den) for t in bumagi}
     pa_pb = {t: _granicy(vh[t].t.astype("datetime64[ns]").astype("datetime64[D]"), nach, per.konec) for t in bumagi}
     out = {}
@@ -204,6 +210,9 @@ def schitat_variant(ist, v, per, stavka_fn, es=(0, 1), bumagi=variant.BUMAGI, co
     shkala: "252" (умолчание, деление на 252 — числа прежние) или "kalendarnaya" (K20: G = календарные дни периода / 365,25)."""
     if shkala not in SHKALY:
         raise ValueError(f"shkala = {shkala!r}; допустимо {SHKALY}")
+    if isinstance(v, sborka_zagruzka.Sborka):      # K29: сумма стратегий других вариантов (`sborka_schet.py`)
+        from . import sborka_schet
+        return sborka_schet.schitat(ist, v, per, stavka_fn, es, tuple(bumagi), comm, yakor, razmetka, razgon, shkala)
     bumagi = tuple(bumagi)
     res = {}
     nach = max(_nachalo(v.S1, per), _nachalo(v.S2, per))        # общий период показателей: оба ряда оцениваются на одних и тех же днях

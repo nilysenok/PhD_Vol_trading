@@ -147,7 +147,7 @@ def test_osobye_stroki_po_tekstu_karty():
 def test_heshi_10_razlichny_i_otlichny_ot_prezhnih():
     h = {g: variant.hesh(variant.zagruzit(VAR / f"{g}.json")) for g in IDS}
     assert len(set(h.values())) == 10, sorted(h.items())
-    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI)]
+    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))]
     chuzhie = {variant.hesh(variant.zagruzit(p)) for p in prezhnie}
     assert len(prezhnie) >= 334 and len(chuzhie) >= 334
     assert not (set(h.values()) & chuzhie)
@@ -159,7 +159,7 @@ def blok(v):
 
 
 def test_net_povtorov_prezhnih_pravil_celikom():
-    prezhnie = {p.stem: blok(variant.zagruzit(p)) for p in VAR.glob("*.json") if not p.stem.startswith(SVOI)}
+    prezhnie = {p.stem: blok(variant.zagruzit(p)) for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))}
     assert len(prezhnie) >= 334
     for hid in IDS:
         b = blok(variant.zagruzit(VAR / f"{hid}.json"))
@@ -175,7 +175,7 @@ def test_net_povtorov_prezhnih_pravil_celikom():
 def test_s1_sovpadenie_s_prezhnimi_nazvano_v_kartochke():
     """S1 у U01, U02, U03, U05 = S1 у T03 (названо в карточке); S1 у U08 = S1 у T06 (длинные, 2,0, закрытие дня; в карточке не названо —
     записано в Р216 и в отчёте); других совпадений одного S1 с прежними вариантами нет."""
-    prezhnie = {p.stem: blok(variant.zagruzit(p))[2] for p in VAR.glob("*.json") if not p.stem.startswith(SVOI)}
+    prezhnie = {p.stem: blok(variant.zagruzit(p))[2] for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))}
     sov = {h: sorted(k for k, p in prezhnie.items() if p == blok(variant.zagruzit(VAR / f"{h}.json"))[2]) for h in IDS}
     assert {h: s for h, s in sov.items() if s} == {"U01": ["T03"], "U02": ["T03"], "U03": ["T03"], "U05": ["T03"], "U08": ["T06"]}
     assert "повторяет S1 варианта T03" in tekst()

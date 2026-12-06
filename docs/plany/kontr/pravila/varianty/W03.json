@@ -1,0 +1,23 @@
+{
+  "id": "W03",
+  "opisanie": "W03 (sborka_5_razryv): как W01 плюс в S1 стратегия S1 варианта T03 (разрыв на открытии, порог 2,0) с весом 1; S2 — как у W01 (пять членов, T03 не входит); своя идея — KARTOCHKA_19.md",
+  "semejstvo": "sborka_5_razryv",
+  "ogovorka": "семейство разрыва на открытии разработку не прошло (S2 отрицателен), S1 T03 сама по себе выше порога (0,85 / 0,61); проверяющий круга 17 показал, что результат держится на условной цене открытия и трёх днях; T03 не открыт на 2022–2026",
+  "sborka": {
+    "S1": [
+      {"variant": "E02", "strategiya": "S1", "ves": 1.0},
+      {"variant": "I23", "strategiya": "S1", "ves": 1.0},
+      {"variant": "J20", "strategiya": "S1", "ves": 1.0},
+      {"variant": "M12", "strategiya": "S1", "ves": 1.0},
+      {"variant": "N13", "strategiya": "S1", "ves": 1.0},
+      {"variant": "T03", "strategiya": "S1", "ves": 1.0}
+    ],
+    "S2": [
+      {"variant": "E02", "strategiya": "S2", "ves": 1.0},
+      {"variant": "I23", "strategiya": "S2", "ves": 1.0},
+      {"variant": "J20", "strategiya": "S2", "ves": 1.0},
+      {"variant": "M12", "strategiya": "S2", "ves": 1.0},
+      {"variant": "N13", "strategiya": "S2", "ves": 1.0}
+    ]
+  }
+}

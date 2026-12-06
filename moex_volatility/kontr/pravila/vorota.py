@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from . import krug, para, pokazateli, pokazateli_schet as ps, signaly, srezy, variant
+from . import krug, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, srezy, variant
 
 
 class Otkaz(PermissionError):
@@ -93,6 +93,12 @@ def _zapisat_otkrytie(out, vid, para_rez, sverka):
     for imya in (srezy.OSNOVNOJ, srezy.DO_2025):
         mom += para.momenty(vid, {e: srezy.srez(x, imya) for e, x in rez.items()}, para.IMYA[True], imya)
         mom += para.momenty(vid, {e: srezy.srez(x, imya) for e, x in rez_b.items()}, para.IMYA[False], imya)
+    if isinstance(vo, sborka_zagruzka.Sborka):       # K29: срезы `osnovnoj` и `2022_2025`, оба определения
+        sb = []
+        for imya in (srezy.OSNOVNOJ, srezy.DO_2025):
+            for opr, r in ((para.IMYA[True], rez), (para.IMYA[False], rez_b)):
+                sb += sborka_tablica.stroki(vid, r, opr, imya, srezy.GRANICY[imya])
+        sborka_tablica.zapisat(out, f"VOROTA_{vid}_sborka", sb, vorota=True)
     para.zapisat_tablicu(out, f"VOROTA_{vid}_momenty", mom, para.KOLONKI_MOMENTOV_V)
     para.zapisat_tablicu(out, f"VOROTA_{vid}_div_sverka", sverka, para.KOLONKI_SVERKI)
 
@@ -107,14 +113,14 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, s
     kart = Path(varianty_dir or krug.VARIANTY) / f"{variant_id}.json"
     if not kart.exists():
         raise Otkaz(f"нет карточки варианта {kart}")
-    v = variant.zagruzit(kart)
+    v = sborka_zagruzka.zagruzit(kart)         # K29: карточка варианта либо сборки
     if v.id != variant_id:
         raise Otkaz(f"id в карточке {v.id!r} не равен {variant_id!r}")
     from . import dannye_tf
 
     def zamok():
         proverit_zamok(istochnik.verify_put(variant_id), {"sha_koda": istochnik.sha_koda(), "sha_dannyh": istochnik.sha_dannyh(),
-                                                          "sha_varianta_json": dannye_tf.hash_fajla(kart)})
+                                                          "sha_varianta_json": sborka_zagruzka.hesh_json(kart)})      # K29: у сборки — и файлы членов
     # отказывает без проверки / карточки в git / при повторе / при расхождении хэшей замка; пишет реестр ДО выдачи
     token = istochnik.vydat_token(variant_id, zamok=zamok)
     env = istochnik.TOKEN_ENV

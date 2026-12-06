@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import mera, para, pokazateli, pokazateli_schet as ps, signaly, variant
+from . import mera, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, variant
 
 KOREN = Path(__file__).resolve().parents[3]
 VARIANTY = KOREN / "docs" / "plany" / "kontr" / "pravila" / "varianty"
@@ -56,7 +56,7 @@ def tablicy(v, rez, popytka_nachalo=1, nomer=0):
         row.update({"mera": m, "planka": pl, "malo_sdelok": int(malo), "korrelyaciya": r.korr, "sdelok_vsego_S1": s1[0],
                     "sdelok_vsego_S2": s2[0], "sr_sdelka_do_pct_S1": s1[1], "sr_sdelka_posle_pct_S1": s1[2],
                     "sr_sdelka_do_pct_S2": s2[1], "sr_sdelka_posle_pct_S2": s2[2],
-                    "popytka": popytka_nachalo + 2 * nomer + e, "hesh_varianta": variant.hesh(v)[:16]})
+                    "popytka": popytka_nachalo + 2 * nomer + e, "hesh_varianta": sborka_zagruzka.hesh(v)[:16]})
         krug.append(row)
         for sid, rs in (("S1", r.S1), ("S2", r.S2)):
             for g, sh in sorted(r.gody[sid].items()):
@@ -120,17 +120,21 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
     ist = ist or istochnik_razrabotki()
     krug, gody, tik, itog = [], [], [], []
     bez = ([], [], [])                                   # K19: справочное определение (только при ключе `opredelenie`)
-    mom, pol, pol_bez = [], [], []
+    mom, pol, pol_bez, sb = [], [], [], []              # sb — K29: таблица сборок
     for i, vid in enumerate(kart["varianty"]):
-        v = variant.zagruzit(varianty_dir / f"{vid}.json")
+        v = sborka_zagruzka.zagruzit(varianty_dir / f"{vid}.json")       # K29: карточка варианта либо сборки (ключ `sborka`)
         if v.id != vid:
             raise ValueError(f"{vid}.json: id внутри карточки {v.id!r}")
         t0 = time.time()
         pn = int(kart.get("popytka_nachalo", 1))
         if opr is None:
             rez = ps.schitat_variant(ist, v, ps.RAZRABOTKA, stavka_fn, es=(0, 1), **kw)
+            if isinstance(v, sborka_zagruzka.Sborka):
+                sb += sborka_tablica.stroki(vid, rez, para.IMYA[v.dividendy])
         else:
             (v, rez), (vb, rez_b) = para.schitat_paru(ist, v, ps.RAZRABOTKA, stavka_fn, **kw)
+            if isinstance(v, sborka_zagruzka.Sborka):                  # K29: файл `KRUG_N_sborka.csv` (у круга без сборок не создаётся)
+                sb += sborka_tablica.stroki(vid, rez, para.IMYA[True]) + sborka_tablica.stroki(vid, rez_b, para.IMYA[False])
             for lst, x in zip(bez, tablicy(vb, rez_b, pn, i)):
                 lst += x
             mom += para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False])
@@ -148,6 +152,8 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
         para.zapisat_tablicu(out, f"KRUG_{karta}_momenty", mom, para.KOLONKI_MOMENTOV_K if shk else para.KOLONKI_MOMENTOV)
         para.zapisat_tablicu(out, f"KRUG_{karta}_poloviny", pol, para.KOLONKI_POLOVIN, "%.6f")
         para.zapisat_tablicu(out, f"KRUG_{karta}_bezdiv_poloviny", pol_bez, para.KOLONKI_POLOVIN, "%.6f")
+    if sb:
+        sborka_tablica.zapisat(out, f"KRUG_{karta}_sborka", sb)
     return itog
 
 

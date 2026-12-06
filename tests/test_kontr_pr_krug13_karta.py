@@ -143,7 +143,7 @@ def test_osobye_stroki_po_tekstu_karty():
 def test_heshi_16_razlichny_i_otlichny_ot_prezhnih():
     h = {g: variant.hesh(variant.zagruzit(VAR / f"{g}.json")) for g in IDS}
     assert len(set(h.values())) == 16, sorted(h.items())
-    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI)]
+    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))]
     chuzhie = {variant.hesh(variant.zagruzit(p)) for p in prezhnie}
     assert len(prezhnie) >= 278 and len(chuzhie) >= 278
     assert not (set(h.values()) & chuzhie)
@@ -155,7 +155,7 @@ def blok(v):
 
 
 def test_net_povtorov_prezhnih_pravil():
-    prezhnie = {p.stem: blok(variant.zagruzit(p)) for p in VAR.glob("*.json") if not p.stem.startswith(SVOI)}
+    prezhnie = {p.stem: blok(variant.zagruzit(p)) for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))}
     assert len(prezhnie) >= 278
     for hid in IDS:
         b = blok(variant.zagruzit(VAR / f"{hid}.json"))

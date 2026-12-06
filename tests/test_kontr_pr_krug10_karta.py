@@ -228,7 +228,7 @@ def test_ansambli_chleny_i_bazovye_znacheniya():
 def test_heshi_24_razlichny_i_otlichny_ot_prezhnih():
     h = {g: variant.hesh(variant.zagruzit(VAR / f"{g}.json")) for g in IDS}
     assert len(set(h.values())) == 24, sorted(h.items())
-    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(("J", "KARTOCHKA"))]
+    prezhnie = [p for p in VAR.glob("*.json") if not p.stem.startswith(("J", "KARTOCHKA")) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))]
     chuzhie = {variant.hesh(variant.zagruzit(p)) for p in prezhnie}
     assert len(prezhnie) >= 200 and len(chuzhie) >= 200
     assert not (set(h.values()) & chuzhie)
