@@ -232,8 +232,12 @@ def test_irao_vorota_idut_cherez_tot_zhe_istochnik(sreda, monkeypatch):  # noqa:
 
     def shpion(bary):
         vidyeno.append(bary)
-        return orig(bary)
+        rez = orig(bary)
+        assert pd.Timestamp(bary["IRAO"]["datetime"].min()) < pd.Timestamp("2015-01-20")     # вход содержал бары до консолидации
+        assert pd.Timestamp(rez["IRAO"]["datetime"].min()) >= pd.Timestamp("2015-01-20")     # ворота получили IRAO уже без них
+        return rez
     monkeypatch.setattr(dannye_tf, "bez_irao_do_konsolidacii", shpion)
     os.environ.pop(dannye_tf.TOKEN_ENV, None)
-    vorota.zapusk("vv1", sreda["out"], istochnik=sreda["ist"], varianty_dir=sreda["var"], stavka_fn=S.stavka_const)
+    vorota.zapusk("vv1", sreda["out"], istochnik=sreda["ist"], varianty_dir=sreda["var"], stavka_fn=S.stavka_const,
+                   sobytiya_tablica=sreda["sob"])                                    # K19: синтетическая таблица выплат вместо dividendy.csv
     assert vidyeno, "ворота не вызвали подготовку данных IRAO"

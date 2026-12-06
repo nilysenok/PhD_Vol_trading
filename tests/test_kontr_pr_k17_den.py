@@ -12,7 +12,8 @@ import pandas as pd
 import pytest
 
 import kontr_pr_sint as S
-from moex_volatility.kontr.pravila import dannye_tf, krug, pokazateli_schet as ps, signaly, variant, vorota
+from moex_volatility.kontr.pravila import dannye_tf, krug, pokazateli_schet as ps, signaly, srezy, variant, vorota
+from test_kontr_pr_vorota import DANNYE, KOD, napisat_verify, sobytiya_sint
 
 T = "X"
 TIKERY = ("AFLT", "SBER", "LKOH")
@@ -328,31 +329,42 @@ def sreda_vorot(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=doc, check=True)
     (doc / "KARTOCHKA_9.md").write_text(f"Карточка круга 9\nВарианты: {VID}\n", encoding="utf-8")
     subprocess.run(["git", "add", "KARTOCHKA_9.md"], cwd=doc, check=True)
-    (doc / f"VERIFY_{VID}.md").write_text("Проверка\nВЕРДИКТ: подтверждено\n", encoding="utf-8")
     kart = {"id": VID, "S1": SESSIYA, "S2": SESSIYA, "den": "osnovnaya"}
     (var / f"{VID}.json").write_text(json.dumps(kart), encoding="utf-8")
+    napisat_verify(doc, VID, var / f"{VID}.json")
     reestr = tmp_path / "VOROTA_REESTR.csv"
-    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod="kod-test", dannye_="dannye-test")
-    return dict(var=var, ist=ist, out=tmp_path / "out", b10=b10, ind=ind)
+    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod=KOD, dannye_=DANNYE)
+    sob = sobytiya_sint(start="2025-09-01", n=100, s="2025-09-15", dlina=70, shag=20)             # K19: синтетические выплаты вместо dividendy.csv
+    return dict(var=var, ist=ist, out=tmp_path / "out", b10=b10, ind=ind, sob=sob)
 
 
 def test_vorota_schitayut_variant_s_den_osnovnaya_tem_zhe_kodom(sreda_vorot):
     s = sreda_vorot
     os.environ.pop(dannye_tf.TOKEN_ENV, None)
-    rez = vorota.zapusk(VID, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const)
+    rez = vorota.zapusk(VID, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const, sobytiya_tablica=s["sob"])
     assert set(rez) == {0, 1} and os.environ.get(dannye_tf.TOKEN_ENV) is None
-    t = pd.read_csv(s["out"] / f"VOROTA_{VID}.csv", dtype={"hesh_varianta": str})
-    assert list(t["ispolnenie"]) == ["zakrytie_t", "otkrytie_t1"] and (t["period_pokazatelej"] == "03.01.2022-03.02.2026").all()
     v = variant.zagruzit(s["var"] / f"{VID}.json")
-    assert v.den == "osnovnaya" and (t["hesh_varianta"] == variant.hesh(v)[:16]).all()
+    assert v.den == "osnovnaya"
     b10 = {tk: dannye_tf.agregirovat(df, "10m") for tk, df in s["b10"].items()}
-    pryamo = ps.schitat_variant(krug.istochnik(lambda tf: b10, lambda tf: s["ind"]), v, ps.VOROTA, S.stavka_const, es=(0, 1))
-    a, _, _ = krug.tablicy(v, pryamo)
-    assert len(a) == 2
-    for i, row in enumerate(a):
-        for k in ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "S1_dohodnost_pct", "S2_prosadka_pct", "korrelyaciya", "sdelok_vsego_S1"):
-            assert np.isclose(t.loc[i, k], row[k], rtol=1e-8, equal_nan=True), (i, k)
-    assert t["sdelok_vsego_S1"].sum() + t["sdelok_vsego_S2"].sum() > 0                                 # вариант торговал: сравнение не пустое
+    ist = krug.istochnik(lambda tf: b10, lambda tf: s["ind"], dannye_tf.VOROTA_KONEC, s["sob"])
+    torgovali = 0
+    for suf, div in (("", True), ("_bezdiv", False)):                              # K19: основное определение — с дивидендами, справочное — без
+        t = pd.read_csv(s["out"] / f"VOROTA_{VID}{suf}.csv", dtype={"hesh_varianta": str})
+        assert list(t["srez"]) == ["osnovnoj"] * 2 + ["2022_2025"] * 2 + ["2026_01_02"] * 2
+        assert list(t["ispolnenie"]) == ["zakrytie_t", "otkrytie_t1"] * 3
+        assert (t[t["srez"] == "osnovnoj"]["period_pokazatelej"] == "03.01.2022-03.02.2026").all()
+        vd = replace(v, dividendy=div)
+        assert (t["hesh_varianta"] == variant.hesh(vd)[:16]).all()                  # хэш — определения (с дивидендами / без), как в KRUG
+        pryamo = ps.schitat_variant(ist, vd, ps.VOROTA, S.stavka_const, es=(0, 1), shkala="kalendarnaya")
+        a, _, _ = srezy.tablicy(vd, pryamo)
+        assert len(a) == 6
+        for i, row in enumerate(a):
+            assert t.loc[i, "srez"] == row["srez"]
+            for k in ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "S1_dohodnost_pct", "S2_prosadka_pct", "korrelyaciya", "sdelok_vsego_S1"):
+                pusto = row[k] is None or (isinstance(row[k], float) and np.isnan(row[k]))        # K20: в срезе 2026_01_02 часть показателей пуста
+                assert (pd.isna(t.loc[i, k]) if pusto else np.isclose(t.loc[i, k], row[k], rtol=1e-8, equal_nan=True)), (suf, i, k)
+        torgovali += t["sdelok_vsego_S1"].sum() + t["sdelok_vsego_S2"].sum()
+    assert torgovali > 0                                                                               # вариант торговал: сравнение не пустое
 
 
 # --- сверка на разработке: 3 бумаги и индекс ---------------------------------------------------------------------------------------

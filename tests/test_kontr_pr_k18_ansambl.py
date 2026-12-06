@@ -16,7 +16,8 @@ import pytest
 
 import kontr_pr_sint as S
 from moex_volatility.kontr import metriki
-from moex_volatility.kontr.pravila import ansambl, avtomat, dannye_tf, krug, pokazateli, pokazateli_schet as ps, signaly, variant, vorota
+from moex_volatility.kontr.pravila import ansambl, avtomat, dannye_tf, krug, pokazateli, pokazateli_schet as ps, signaly, srezy, variant, vorota
+from test_kontr_pr_vorota import DANNYE, KOD, napisat_verify, sobytiya_sint
 
 BUM3 = ("AFLT", "SBER", "LKOH")
 PER = ps.Period(pd.Timestamp("2014-06-02"), pd.Timestamp("2018-12-31"), None, 0)        # 1d-мир S.bary_1d целиком (бары с первого дня)
@@ -361,30 +362,43 @@ def sreda_vorot(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=doc, check=True)
     (doc / "KARTOCHKA_9.md").write_text(f"Карточка круга 9\nВарианты: {VID}\n", encoding="utf-8")
     subprocess.run(["git", "add", "KARTOCHKA_9.md"], cwd=doc, check=True)
-    (doc / f"VERIFY_{VID}.md").write_text("Проверка\nВЕРДИКТ: подтверждено\n", encoding="utf-8")
     s = {"vhod": {"okno": 10, "porog": 1.0}, "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "max_bar": 5},
          "ansambl": {"vhod.okno": [6, 10, 14], "vhod.porog": [0.8, 1.2]}}
     (var / f"{VID}.json").write_text(json.dumps({"id": VID, "S1": s, "S2": s, "den": "osnovnaya"}), encoding="utf-8")
+    napisat_verify(doc, VID, var / f"{VID}.json")
     reestr = tmp_path / "VOROTA_REESTR.csv"
-    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod="kod-test", dannye_="dannye-test")
-    return dict(var=var, ist=ist, out=tmp_path / "out", b10=b10, ind=ind)
+    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod=KOD, dannye_=DANNYE)
+    sob = sobytiya_sint(start="2025-09-01", n=100, s="2025-09-15", dlina=70, shag=20)             # K19: синтетические выплаты вместо dividendy.csv
+    return dict(var=var, ist=ist, out=tmp_path / "out", b10=b10, ind=ind, sob=sob)
 
 
 def test_vorota_schitayut_variant_s_ansamblem_tem_zhe_kodom(sreda_vorot):
     s = sreda_vorot
     os.environ.pop(dannye_tf.TOKEN_ENV, None)
-    rez = vorota.zapusk(VID, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const)
+    rez = vorota.zapusk(VID, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const, sobytiya_tablica=s["sob"])
     assert set(rez) == {0, 1} and os.environ.get(dannye_tf.TOKEN_ENV) is None
-    t = pd.read_csv(s["out"] / f"VOROTA_{VID}.csv", dtype={"hesh_varianta": str})
     v = variant.zagruzit(s["var"] / f"{VID}.json")
-    assert len(variant.chleny(v.S1)) == 6 and (t["hesh_varianta"] == variant.hesh(v)[:16]).all()
+    assert len(variant.chleny(v.S1)) == 6
     b10 = {tk: dannye_tf.agregirovat(df, "10m") for tk, df in s["b10"].items()}
-    pryamo = ps.schitat_variant(krug.istochnik(lambda tf: b10, lambda tf: s["ind"]), v, ps.VOROTA, S.stavka_const, es=(0, 1))
-    a, _, _ = krug.tablicy(v, pryamo)
-    for i, row in enumerate(a):
-        for k in ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "S1_dohodnost_pct", "S2_prosadka_pct", "korrelyaciya", "sdelok_vsego_S1",
-                  "sdelok_vsego_S2", "sr_sdelka_posle_pct_S1"):
-            assert np.isclose(t.loc[i, k], row[k], rtol=1e-8, equal_nan=True), (i, k)
-        assert np.isclose(t.loc[i, "sdelok_vsego_S1"], len(pryamo[i].S1.sdelki) / 6)
-    assert t["sdelok_vsego_S1"].sum() + t["sdelok_vsego_S2"].sum() > 0
-    assert any(x != int(x) for x in t["sdelok_vsego_S1"].tolist() + t["sdelok_vsego_S2"].tolist())             # сумма / N не округляется
+    ist = krug.istochnik(lambda tf: b10, lambda tf: s["ind"], dannye_tf.VOROTA_KONEC, s["sob"])
+    drobnye = torgovali = 0
+    for suf, div in (("", True), ("_bezdiv", False)):                              # K19: основное определение — с дивидендами, справочное — без
+        t = pd.read_csv(s["out"] / f"VOROTA_{VID}{suf}.csv", dtype={"hesh_varianta": str})
+        vd = replace(v, dividendy=div)
+        assert list(t["srez"]) == ["osnovnoj"] * 2 + ["2022_2025"] * 2 + ["2026_01_02"] * 2 and (t["hesh_varianta"] == variant.hesh(vd)[:16]).all()
+        pryamo = ps.schitat_variant(ist, vd, ps.VOROTA, S.stavka_const, es=(0, 1), shkala="kalendarnaya")
+        a, _, _ = srezy.tablicy(vd, pryamo)
+        assert len(a) == 6
+        for i, row in enumerate(a):
+            assert t.loc[i, "srez"] == row["srez"]
+            for k in ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "S1_dohodnost_pct", "S2_prosadka_pct", "korrelyaciya", "sdelok_vsego_S1",
+                      "sdelok_vsego_S2", "sr_sdelka_posle_pct_S1"):
+                pusto = row[k] is None or (isinstance(row[k], float) and np.isnan(row[k]))            # K20: в срезе 2026_01_02 часть показателей пуста
+                assert (pd.isna(t.loc[i, k]) if pusto else np.isclose(t.loc[i, k], row[k], rtol=1e-8, equal_nan=True)), (suf, i, k)
+            if i < 2:                                                              # срез osnovnoj: сумма по членам / N
+                assert np.isclose(t.loc[i, "sdelok_vsego_S1"], len(pryamo[i].S1.sdelki) / 6)
+        xs = t["sdelok_vsego_S1"].dropna().tolist() + t["sdelok_vsego_S2"].dropna().tolist()
+        torgovali += sum(xs)
+        drobnye += any(x != int(x) for x in xs)
+    assert torgovali > 0
+    assert drobnye                                                                 # сумма / N не округляется

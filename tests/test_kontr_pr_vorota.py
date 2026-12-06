@@ -14,6 +14,20 @@ from moex_volatility.kontr.pravila import dannye_tf, vorota
 BAZA = {"vhod": {"okno": 20, "porog": 1.5}, "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "max_bar": 10, "stop_atr": 1.5, "cel_atr": 3.0}}
 VID = "vv1"
 POLYA_REESTRA = ["variant", "vremya", "sha_koda", "sha_dannyh"]
+KOD, DANNYE = "ab" * 32, "cd" * 32                                          # K19: хэши кода и данных в окружении теста (hex, как в настоящем замке)
+
+
+def sobytiya_sint(start="2015-01-05", n=3000, s="2022-01-10", dlina=800, shag=25, summa=3.0):
+    """K19: синтетическая таблица выплат {тикер: [(последний день с дивидендом, сумма)]} вместо `dividendy.csv`; цены S ≈ 100–116, сумма ≈ 3 %."""
+    daty = pd.bdate_range(start, periods=n)
+    i0 = int(np.searchsorted(daty, pd.Timestamp(s)))
+    return {t: [(np.datetime64(daty[i], "D"), summa) for i in range(i0, i0 + dlina, shag)] for t in S.BUMAGI}
+
+
+def napisat_verify(doc, vid, kart, kod=KOD, dannye=DANNYE, verdikt="ВЕРДИКТ: подтверждено"):
+    """K19: `VERIFY_<id>.md` с тремя строками хэшей, равными текущим (код и данные — как в источнике теста, карточка — хэш её файла)."""
+    (doc / f"VERIFY_{vid}.md").write_text(
+        f"Проверка\nsha_koda: {kod}\nsha_dannyh: {dannye}\nsha_varianta_json: {dannye_tf.hash_fajla(kart)}\n{verdikt}\n", encoding="utf-8")
 
 
 def _parquet(katalog):
@@ -38,15 +52,15 @@ def sreda(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=doc, check=True)
     (doc / "KARTOCHKA_9.md").write_text(f"Карточка круга 9\nВарианты: {VID}\n", encoding="utf-8")
     subprocess.run(["git", "add", "KARTOCHKA_9.md"], cwd=doc, check=True)
-    (doc / f"VERIFY_{VID}.md").write_text("Проверка\nВЕРДИКТ: подтверждено\n", encoding="utf-8")
     (var / f"{VID}.json").write_text(json.dumps({"id": VID, "S1": BAZA, "S2": BAZA}), encoding="utf-8")
+    napisat_verify(doc, VID, var / f"{VID}.json")
     reestr = tmp_path / "VOROTA_REESTR.csv"
-    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod="kod-test", dannye_="dannye-test")
-    return dict(doc=doc, kat=kat, var=var, reestr=reestr, ist=ist, out=tmp_path / "out")
+    ist = vorota.realnyj_istochnik(katalog=kat, reestr=reestr, doc=doc, kod=KOD, dannye_=DANNYE)
+    return dict(doc=doc, kat=kat, var=var, reestr=reestr, ist=ist, out=tmp_path / "out", sob=sobytiya_sint())
 
 
 def _zapusk(s, vid=VID, **kw):
-    return vorota.zapusk(vid, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const, **kw)
+    return vorota.zapusk(vid, s["out"], istochnik=s["ist"], varianty_dir=s["var"], stavka_fn=S.stavka_const, sobytiya_tablica=s["sob"], **kw)
 
 
 def _strok_reestra(s):
@@ -94,14 +108,18 @@ def test_uspeshnoe_otkrytie_pishet_reestr_i_tablicy_i_ne_ostavlyaet_token(sreda)
     rez = _zapusk(sreda)
     assert os.environ.get(dannye_tf.TOKEN_ENV) is None                      # токен снят после прогона
     rs = pd.read_csv(sreda["reestr"])
-    assert list(rs.columns) == POLYA_REESTRA and list(rs["variant"]) == [VID] and rs["sha_koda"][0] == "kod-test"
-    t = pd.read_csv(sreda["out"] / f"VOROTA_{VID}.csv")
-    assert list(t["ispolnenie"]) == ["zakrytie_t", "otkrytie_t1"] and (t["period_pokazatelej"] == "03.01.2022-03.02.2026").all()
+    assert list(rs.columns) == POLYA_REESTRA and list(rs["variant"]) == [VID] and rs["sha_koda"][0] == KOD and rs["sha_dannyh"][0] == DANNYE
+    t = pd.read_csv(sreda["out"] / f"VOROTA_{VID}.csv")                     # K20: строка = срез × исполнение (три среза)
+    assert list(t["srez"]) == ["osnovnoj"] * 2 + ["2022_2025"] * 2 + ["2026_01_02"] * 2
+    assert list(t["ispolnenie"]) == ["zakrytie_t", "otkrytie_t1"] * 3
+    assert (t[t["srez"] == "osnovnoj"]["period_pokazatelej"] == "03.01.2022-03.02.2026").all()
     g = pd.read_csv(sreda["out"] / f"VOROTA_{VID}_gody.csv")
     assert set(g["god"]) == {2022, 2023, 2024, 2025, 2026}                  # 2026 — январь–3 февраля
-    assert len(pd.read_csv(sreda["out"] / f"VOROTA_{VID}_tikery.csv")) == 2 * 2 * 17
+    tk = pd.read_csv(sreda["out"] / f"VOROTA_{VID}_tikery.csv")
+    assert len(tk) == 2 * 2 * 17 * 2 and set(tk["srez"]) == {"osnovnoj", "2022_2025"}      # K20: по бумагам — два среза
     ty = pd.read_csv(sreda["out"] / f"VOROTA_{VID}_tikery_gody.csv")
     assert set(ty["god"]) == {2022, 2023, 2024, 2025, 2026} and len(ty) == 2 * 2 * 17 * 5
+    assert {p.name for p in sreda["out"].iterdir()} >= {f"VOROTA_{VID}{x}.csv" for x in ("", "_bezdiv", "_momenty", "_div_sverka")}   # K19: оба определения
     assert set(rez) == {0, 1} and rez[0].S1.port.index.min() >= pd.Timestamp("2022-01-03") and rez[0].S1.port.index.max() <= pd.Timestamp("2026-02-03")
 
 
