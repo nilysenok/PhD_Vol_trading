@@ -19,8 +19,9 @@ def tab(name: str) -> pd.DataFrame:
 
 def test_ryady_file_set_is_exact():
     got = sorted(p.name for p in S.RYADY.iterdir())
-    want = sorted(["README.md"] + [f(h, e) for f in (X.name, X.name_t) for h in H for e in ("parquet", "csv")])  # 13 файлов: full и отдельный прогон теста 2019
-    assert got == want
+    want = sorted(["README.md"] + [f(h, e) for f in (X.name, X.name_t) for h in H for e in ("parquet", "csv")]  # 13 файлов: full и отдельный прогон теста 2019
+                  + [f"HARJ_K11.Jl15_POTERI_{k}_h{h}.{e}" for k in ("full", "T2019") for h in H for e in ("parquet", "csv")])  # + 12 файлов дневных потерь = 25
+    assert len(want) == 25 and got == want
 
 
 def test_columns_and_dtypes_like_sample():

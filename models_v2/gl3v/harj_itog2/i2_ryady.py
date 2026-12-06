@@ -30,8 +30,13 @@ def name_t(h: int, ext: str) -> str:
     return f"HARJ_{S.SEL_ID}_T2019_h{h}.{ext}"
 
 
+def is_p(fname: str) -> bool:
+    """Файл дневных потерь (`HARJ_*_POTERI_*`, `i2_poteri`) — не ряд прогнозов."""
+    return "_POTERI_" in fname
+
+
 def is_t(fname: str) -> bool:
-    return "_T2019_" in fname
+    return "_T2019_" in fname and not is_p(fname)
 
 
 def frame_t(fr: pd.DataFrame) -> pd.DataFrame:
@@ -118,13 +123,22 @@ print(m17_of(d[d["rol"] == "test2019"], "full", years=[2019]), m17_of(d[d["rol"]
 """
 
 
-def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int) -> str:
+def h1_repl_text(d: pd.DataFrame) -> str:
+    """Замены на h1 по годам даты прогноза: число в 2022 году и вне него (2024, 2025 — отдельно); числа — из ряда."""
+    y, z = d["date"].dt.year, d["repl"]
+    tot, y22 = int(z.sum()), int(z[y == 2022].sum())
+    rest = ", ".join(f"{k} — {int(z[y == k].sum())}" for k in (2024, 2025))
+    return f"Замен на h1 всего {tot}: в 2022 году {y22}, вне него {tot - y22} (из них {rest}); замены 2022 года (прогноз выше максимума) число full на h1 поднимают, замены 2024–2025 годов (ŷ ниже минимума или ≤ 0) — опускают."
+
+
+def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int, extra: str = "") -> str:
+    """README рядов; `extra` — раздел про файлы дневных потерь (`i2_poteri_tekst`), вставляется перед самопроверкой."""
     fr = {h: frame(Zf[h]) for h in S.HORIZONS}
     q = "; ".join(f"h{h} = {M.m17(fr[h]):.6f}" for h in S.HORIZONS)
     n = ", ".join(f"h{h} {len(fr[h])}" for h in S.HORIZONS)
     k = ", ".join(f"h{h} {tp_2026(fr[h])}" for h in S.HORIZONS)
     rp = ", ".join(f"h{h} {int(fr[h]['repl'].sum())}" for h in S.HORIZONS)
-    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if not is_t(f))
+    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if not is_t(f) and not is_p(f))
     return f"""# Ряды прогнозов HAR-J `{S.SEL_ID}` (full, 2017–2025)
 
 Спецификация: HAR-J, оценка по каждому тикеру отдельно (17 регрессий на горизонт и год, {ncoef} параметров на тикер), степень формы λ = {lam:g} (RV^λ на цели и на всех регрессорах; F = ŷ^(1/λ) после фильтра), скачки J_t и лаги 1 и 5, пересекающиеся окна компонент RV (день, 5 и 22 дня, кончаются днём t), скользящее окно оценки 5,5 года, переоценка раз в год (правило `diss`), фильтр карточки круга 3 (`docs/plany/harj/FILTR/PRAVILO_FILTRA.md`). Статус: разработка; отложенная выборка 2026 не открывалась.
@@ -149,7 +163,7 @@ def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int) -> str:
 
 ## Фильтр
 
-Прогноз ŷ в шкале формы вне [min, max] цели обучения бумаги и якоря (или не конечный) заменяется средним этой цели; F = (среднее)^(1/λ). Замен на full: {rp} (столбец `repl`). Без фильтра результат другой — `ITOG.md`, раздел 5; фильтр — часть версии, ряды выложены с ним. Число full на h1 задают замены 2022 года.
+Прогноз ŷ в шкале формы вне [min, max] цели обучения бумаги и якоря (или не конечный) заменяется средним этой цели; F = (среднее)^(1/λ). Замен на full: {rp} (столбец `repl`). Без фильтра результат другой — `ITOG.md`, раздел 5; фильтр — часть версии, ряды выложены с ним. {h1_repl_text(fr[1])}
 
 ## Строки с датой цели в 2026 году
 
@@ -159,7 +173,7 @@ def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int) -> str:
 
 Файлы `HARJ_{S.SEL_ID}_h*` выше — только full. Тест 2019 по определению диссертации (обучение 2014–2017, валидация 2018, тест 2019) — отдельный прогон: раздел ниже и файлы `HARJ_{S.SEL_ID}_T2019_h*`; полные столбцы движка — `data/regen/gl3v/HARJ/ITOG2/{S.SEL_ID}.T2019_h{{1,5,22}}.parquet`. Строки 2019 из full — справочно, это другая оценка.
 
-{section_t(Zt, shas)}## Самопроверка
+{section_t(Zt, shas)}{extra}## Самопроверка
 
 М17 full (среднее по 17 бумагам среднего QLIKE бумаги за 2017–2025; QLIKE = r − ln r − 1, r = rv/f): {q}. Читать ряд и сверять:
 

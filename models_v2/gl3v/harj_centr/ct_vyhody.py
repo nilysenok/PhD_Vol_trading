@@ -1,0 +1,120 @@
+"""HARJ-CENTR: выходы круга в `docs/plany/harj/CENTR/K<N>/`: `STUPENI.csv`, `VYBOR.md`, `REZULTAT.md`, `GATES.md` (+ `DEV.csv`, `DEV.sha256`, `KONTROL.json`, `OHRANA.json` шагами). Все тексты строятся из `STUPENI.csv` кругов, реестра и файлов круга,
+а не из памяти счёта, поэтому `--check` строит их заново и сверяет. Таблицы `.md` — не шире 60 знаков."""
+from __future__ import annotations
+
+import io
+import json
+
+import pandas as pd
+
+from . import ct_metr as M, ct_reestr as RE, ct_sosedi as N, ct_spec as S, ct_vybor as V
+
+H = S.HORIZONS
+TEXTS = ("VYBOR.md", "REZULTAT.md", "STUPENI.csv")
+WIDTH, TOP = 60, 40
+
+
+def f(x: float, nd: int = 2) -> str:
+    return f"{x:.{nd}f}".replace(".", ",")
+
+
+def stupen_row(c: S.Kl, num: dict) -> dict:
+    dv, dvb = M.deviations(num["full"], num["test"]), M.deviations(num["full_b"], num["test"])
+    d, d_b = max(abs(v) for v in dv.values()), max(abs(v) for v in dvb.values())
+    row = {"id": c.id, "forma": c.forma, "lagi": "-".join(map(str, c.lagi)), "okno_mes": c.okno_mes, "k_up": c.k_up, "parametrov_na_bumagu": c.param}
+    row.update({f"full_h{h}": round(num["full"][h], 6) for h in H} | {f"test2019_h{h}": round(num["test"][h], 6) for h in H})
+    row.update({f"otkl_full_h{h}_%": dv[("F", h)] for h in H} | {f"otkl_test2019_h{h}_%": dv[("T", h)] for h in H})
+    row.update({"D_%": d} | {f"full_B_h{h}": round(num["full_b"][h], 6) for h in H} | {"D_B_%": d_b, "planka": M.planka_text(M.planka(d, d_b))})
+    for h in H:
+        row.update({f"zameny_full_h{h}": num["zam"][h], f"zameny_sverhu_full_h{h}": num["zam_up"][h], f"zameny_test2019_h{h}": num["zam_t"][h], f"zameny_sverhu_test2019_h{h}": num["zam_up_t"][h]})
+    row["bez_novoj_informacii_testa"] = bool(all(v == 0 for v in num["new_info"].values()))
+    row.update({f"sha_full_h{h}": num["sha_full"][h] for h in H} | {f"sha_test2019_h{h}": num["sha_test"][h] for h in H})
+    return row
+
+
+def stupeni_text(rows: list) -> str:
+    return pd.DataFrame(rows).to_csv(index=False)
+
+
+def rule_text(n: int) -> str:
+    """Раздел «Правило выбора» карточки круга (если в карточке круга его нет — карточки круга 12: правило действует на все круги центрирования)."""
+    for k in (n, 12):
+        p = S.docs(k) / "KARTOCHKA.md"
+        if p.exists() and "## Правило выбора" in p.read_text(encoding="utf-8"):
+            part = p.read_text(encoding="utf-8").split("## Правило выбора", 1)[1].split("\n## ", 1)[0]
+            return "\n".join(("> " + ln if ln.strip() else ">") for ln in part.strip().splitlines())
+    S.die("в карточках кругов нет раздела «Правило выбора»")
+
+
+def table(head: list, rows: list) -> list:
+    L = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
+    assert all(len(x) <= WIDTH for x in L), "таблица шире 60 знаков"
+    return L
+
+
+def vybor_md(n: int, df: pd.DataFrame, comp: dict, n_cells: int, bad: list) -> str:
+    sel = V.select(df, comp)
+    L = [f"# Выбор круга {n} (правило карточки, применено буквально)", "", "Правило («Правило выбора» карточки; действует на все круги центрирования):", "", rule_text(n), "", "## Применение", "",
+         f"1. Допустимых клеток {len(df[df['krug'] == n]) if len(df) else 0} из {n_cells} в круге {n}; всего в кругах 12–{n}: {len(df)}." + (f" Не допущены: {', '.join(bad)}." if bad else ""),
+         f"2. Планка 0 (D ≤ 2 % и D_Б ≤ 2 %): {sel['planka0']} клеток; без неё кандидатом не становится."]
+    if sel["kand"] is None:
+        return "\n".join(L + ["3. Кандидата нет: ни одна допустимая клетка не взяла планку 0. K11.Jl15 остаётся базовой.", ""]) + "\n"
+    k = sel["kand"]
+    L += [f"3. Наименьшая D среди кругов 12–{n}: {f(sel['dmin'], 3)} %. Группа (D меньше наименьшей меньше чем на 0,10 п.п.): {len(sel['group'])}.", ""]
+    shares = [(g, N.summary(N.rows_of(N.key_of_row(g), comp))) for g in sel["group"][:TOP]]
+    L += table(["id", "D, %", "±2", "±3", "лагов"], [[g["id"], f(g["D_%"]), f(100 * s["dolya2"], 0), f(100 * s["dolya3"], 0), str(len(N.key_of_row(g)[1]))] for g, s in shares])
+    sm = N.summary(N.rows_of(N.key_of_row(k), comp))
+    L += ["", f"4. Кандидат: **{k['id']}** — D = {f(k['D_%'], 3)} %, D_Б = {f(k['D_B_%'], 3)} %, планка {k['planka']}; K11.Jl15 остаётся базовой до решения владельца."]
+    L += [f"5. Соседей {sm['vsego']}, посчитано {sm['poschitano']}; в ±2 %: {sm['v2']} ({f(100 * sm['dolya2'], 1)} %); в ±3 %: {sm['v3']} ({f(100 * sm['dolya3'], 1)} %).",
+          f"6. Остановка (планка 2 и все соседи посчитаны): {'да' if V.stop(sel, comp) else 'нет'}" + ("" if not sm["ne_poschitano"] else "; не посчитаны: " + ", ".join(f"{r['os']} {N.spec_of(r['key'])}" for r in sm["ne_poschitano"])) + ".", "",
+          "## Вторая картина (справочно, кандидатом не считается)", ""]
+    L += table(["h", "клетка с наименьшей D_h", "D_h, %"], [[str(h), r["id"], f(d)] for h, (r, d) in V.second_picture(df).items()])
+    return "\n".join(L) + "\n"
+
+
+def rezultat_md(n: int, df: pd.DataFrame, comp: dict, schet: dict) -> str:
+    sel, cur = V.select(df, comp), df[df["krug"] == n].sort_values("D_%", kind="stable")
+    pl = cur["planka"].astype(str)
+    first = (f"Кандидат: {sel['kand']['id']}, D = {f(sel['kand']['D_%'], 2)} %, D_Б = {f(sel['kand']['D_B_%'], 2)} %, планка {sel['kand']['planka']}" if sel["kand"] else "Кандидата нет: ни одна клетка не взяла планку 0")
+    first += f"; в круге {n}: клеток {len(cur)}, планка 0 — {int((pl != 'нет').sum())}, планка 1 — {int(pl.isin(['1', '2']).sum())}, планка 2 — {int((pl == '2').sum())}; K11.Jl15 остаётся базовой."
+    top = cur.head(TOP)
+    L = [first, "", f"# Круг {n}: шесть чисел, отклонения от целей, мера близости", "", "Цели: full 0,480; 0,740; 0,900 · тест 2019 (отдельный прогон) 0,297; 0,413; 0,456. Чтение А (каноническое): среднее по 17 бумагам, год даты прогноза 2017–2025. D — наибольшее по модулю из шести отклонений; D_Б — то же с тремя full в чтении Б. Не больше 40 лучших клеток по D; полная таблица — `STUPENI.csv`.", "",
+         "## По D", ""]
+    L += table(["#", "id", "D, %", "D_Б, %", "пл."], [[str(i + 1), r["id"], f(r["D_%"]), f(r["D_B_%"]), str(r["planka"])] for i, r in enumerate(top.to_dict("records"))])
+    for name, cols in (("full", [f"otkl_full_h{h}_%" for h in H]), ("тест 2019", [f"otkl_test2019_h{h}_%" for h in H])):
+        L += ["", f"## Отклонения {name}, %", ""] + table(["id"] + [f"{'F' if name == 'full' else 'T'}{h}" for h in H], [[r["id"]] + [f(r[c]) for c in cols] for r in top.to_dict("records")])
+    kr = schet["krugi"].get(str(n), {})
+    L += ["", "## Счётчики", "", f"- просмотров full в круге: {kr.get('full_v_kruge')}; нарастающим итогом: {kr.get('full_nakopl')} (начало {schet['nachalo']['full']})",
+          f"- актов теста 2019 в круге: {kr.get('t2019_v_kruge')}; нарастающим итогом: {kr.get('t2019_nakopl')} (начало {schet['nachalo']['t2019']}); уникальных пар: {kr.get('t2019_unikalnyh_par_nakopl')}",
+          f"- из актов теста без новой информации: в круге {kr.get('t2019_bez_novoj_informacii_v_kruge')}, нарастающим итогом {kr.get('t2019_bez_novoj_informacii_nakopl')}", "", "Подробности: `STUPENI.csv`, `VYBOR.md`, `GATES.md`."]
+    return "\n".join(L) + "\n"
+
+
+def gates_md(n: int, cells, schet: dict) -> str:
+    d = S.docs(n)
+    ctl = json.loads((d / "KONTROL.json").read_text(encoding="utf-8"))
+    oh = json.loads((d / "OHRANA.json").read_text(encoding="utf-8"))
+    kr = schet["krugi"].get(str(n), {})
+    g = [("G1", "карточка круга закоммичена до регистрации; sha записана", f"python3 -m models_v2.gl3v.harj_centr --krug {n} --check", "ok", f"KARTA.json: sha карточки {S.card_sha(n)[:16]}; клеток {len(cells)}"),
+         ("G2", "все пары (id, h) и (id.T2019, h) зарегистрированы до счёта", "ct_reg.check (входит в --check)", "нарушений 0", f"пар карточки {len(S.pairs(cells))}; регистраций в реестре {kr.get('pary_zaregistrirovano')}"),
+         ("G3", "движок воспроизводит ряды K11.Jl15 побитно (dev, full, тест 2019)", "KONTROL.json (входит в --check)", "ok у всех", f"побитно {sum(ctl.values())} из {len(ctl)}"),
+         ("G4", "full и тест 2019 — только после DEV.csv + sha256", "DEV.sha256 = sha256(DEV.csv)", "совпадает", f"sha {(d / 'DEV.sha256').read_text().strip()[:16]}"),
+         ("G5", "тексты и числа воспроизводятся из таблиц и пересчёта", f"--krug {n} --check", "ok", "STUPENI.csv, VYBOR.md, REZULTAT.md равны пересборке"),
+         ("G6", "счётчики круга = реестр; итог = начало + сумма кругов", "SCHET.json = вывод из REESTR.csv", "равны", f"full {kr.get('full_v_kruge')}/{kr.get('full_nakopl')}; тест 2019 {kr.get('t2019_v_kruge')}/{kr.get('t2019_nakopl')}"),
+         ("G7", "охрана: запрещённых путей не открыто, дат позже 03.02.2026 нет", "OHRANA.json (входит в --check)", "0 запрещённых", f"открыто файлов {oh['n_opened']}, запрещённых {oh['n_forbidden']}")]
+    L = [f"# GATES круга {n} (центрирование)", ""]
+    for i, t, ch, ex, ev in g:
+        L += [f"## {i} — {t}", f"CHECK: `{ch}`", f"EXPECT: {ex}", f"EVIDENCE: {ev}", ""]
+    return "\n".join(L)
+
+
+def build(n: int, cells, rows: list, bad: list, schet: dict) -> dict:
+    """Все тексты круга по строкам `STUPENI` (список словарей) круга и таблицам прежних кругов; `schet` — счётчики из реестра."""
+    cur = pd.read_csv(io.StringIO(stupeni_text(rows)), dtype={"lagi": str})
+    df = N.load_circles(n, replace={n: cur})
+    comp = N.computed(df)
+    return {"STUPENI.csv": stupeni_text(rows), "VYBOR.md": vybor_md(n, df, comp, len(cells), bad), "REZULTAT.md": rezultat_md(n, df, comp, schet)}
+
+
+def schet_now() -> dict:
+    return json.loads(RE.schet_text())

@@ -67,6 +67,30 @@ def zameny_table(Z: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["окно", "h", "бумага", "год", "замен", *CATS[1:]])
 
 
+def _doli_row(window: str, h: int, period: str, d: pd.DataFrame, with_f: float, without: float) -> dict:
+    """Строка таблицы долей: доля замен = замены / ВСЕ строки ряда за период (включая строки rv ≤ 0); М17 — с фильтром и без замен (вариант «А»)."""
+    n, z = int(len(d)), int(d["repl"].sum())
+    return {"окно": window, "h": h, "период": period, "прогнозов": n, "замен": z, "доля_замен_%": 100.0 * z / n if n else float("nan"), "строк_rv_не_больше_0": int((d["rv"] <= 0).sum()),
+            "М17_с_фильтром": with_f, "М17_без_замен_А": without}
+
+
+def doli_table(Z: dict, lam: float) -> pd.DataFrame:
+    """Доли замен по горизонтам и годам даты прогноза 2017–2025 (окно full), по всему окну и для теста 2019 (отдельный прогон, строки прогнозов 2019 года): число прогнозов, замен, доля, М17 («с», «А»)."""
+    rows = []
+    for h in S.HORIZONS:
+        d = Z[("full", h)]
+        vs = {k: M.year_rows(v, h)["по_бумагам_М17_года"] for k, v in variants(d, lam).items() if k in ("с", "А")}
+        yr = pd.to_datetime(d["date"]).dt.year
+        for i, y in enumerate(S.YEARS):
+            rows.append(_doli_row("full", h, str(y), d[yr == y], vs["с"].iloc[i], vs["А"].iloc[i]))
+        m = m17s(d, lam, "full")
+        rows.append(_doli_row("full", h, f"{S.YEARS[0]}–{S.YEARS[-1]}", d, m["с"], m["А"]))
+        t = Z[("test", h)]
+        m = m17s(t, lam, "тест 2019")
+        rows.append(_doli_row("тест 2019", h, str(S.TEST_YEAR), window_rows(t, "тест 2019"), m["с"], m["А"]))
+    return pd.DataFrame(rows)
+
+
 def goda_table(Z: dict, lam: float) -> pd.DataFrame:
     """По годам full 2017–2025: замен и М17 года (по бумагам) пяти вариантов; пул строк года (таблица 3.2) — «с» и «А»."""
     rows = []

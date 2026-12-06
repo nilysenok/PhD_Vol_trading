@@ -6,7 +6,7 @@ import json
 
 import pandas as pd
 
-from . import i2_dannye as Dn, i2_filtr as F, i2_metr as M, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+from . import i2_chtenie as C, i2_dannye as Dn, i2_filtr as F, i2_metr as M, i2_poteri as PT, i2_poteri_tekst as PX, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
 
 
 def csv(df: pd.DataFrame) -> str:
@@ -19,7 +19,7 @@ def tables(Z: dict, lam: float, V: dict) -> dict:
     Fp, Tp = U.point(*U.frames(Z, S.FILTERS[0]))
     ex = [U.exclusions(*U.frames(Z, flt), flt) for flt in S.FILTERS]
     return {"USTOJCH_SRAVNENIE.csv": R.table(V, Z), **{"SVOD.csv": T.svod(Fp, Tp), "TIKERY.csv": T.tikery(Zf, Zd), "GODA.csv": T.goda(Zf), "T2019.csv": T.t2019(Zt, Zf), "FILTR_M17.csv": F.m17_table(Z, lam),
-            "FILTR_ZAMENY.csv": F.zameny_table(Z), "FILTR_GODA.csv": F.goda_table(Z, lam), "USTOJCH_GOD.csv": pd.concat([e[0] for e in ex], ignore_index=True),
+            "FILTR_ZAMENY.csv": F.zameny_table(Z), "FILTR_GODA.csv": F.goda_table(Z, lam), "FILTR_DOLI.csv": F.doli_table(Z, lam), "CHTENIE.csv": C.table(Z), "USTOJCH_GOD.csv": pd.concat([e[0] for e in ex], ignore_index=True),
             "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}}
 
 
@@ -52,8 +52,8 @@ def out() -> int:
     if not (S.RYADY / "README.md").exists():  # выданные потребителям ряды full не перезаписываются; расхождение с пересборкой ловит `check`
         X.write(Zf)
     X.write_t(Zt)  # ряды отдельного прогона теста 2019 — дополнение к выданным full; README переписывается (sha всех файлов с диска)
-    shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
-    (S.RYADY / "README.md").write_text(X.readme(Zf, Zt, shas, b["c"].lam, b["c"].param), encoding="utf-8")
+    PT.write(Zf, Zt)  # дневные потери QLIKE (блок 8, п. 5): двенадцать файлов рядом с рядами
+    (S.RYADY / "README.md").write_text(_readme(b), encoding="utf-8")
     S.OUT.mkdir(parents=True, exist_ok=True)
     for h in S.HORIZONS:
         Zt[h].to_parquet(S.test_out(h), index=False)
@@ -68,15 +68,25 @@ def check(builder=build) -> int:
     for n, t in b["files"].items():
         if not (S.DOCS / n).exists() or (S.DOCS / n).read_text(encoding="utf-8") != t:
             bad.append(f"файл {n} не равен пересборке")
-    shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
     rd = S.RYADY / "README.md"
-    Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
-    Zt = {h: b["Z"][("test", h)] for h in S.HORIZONS}
-    if not rd.exists() or rd.read_text(encoding="utf-8") != X.readme(Zf, Zt, shas, b["c"].lam, b["c"].param):
+    if not rd.exists() or rd.read_text(encoding="utf-8") != _readme(b):
         bad.append("README.md не равен пересборке (или sha файлов изменился)")
     bad += _series_bad(b)
+    bad += PT.bad_files(*_zft(b))
     print("\n".join(bad) or "check: ок")
     return 1 if bad else 0
+
+
+def _zft(b: dict) -> tuple:
+    """(ряды full, ряды теста 2019) по горизонтам из сборки."""
+    return {h: b["Z"][("full", h)] for h in S.HORIZONS}, {h: b["Z"][("test", h)] for h in S.HORIZONS}
+
+
+def _readme(b: dict) -> str:
+    """README рядов: sha256 — по файлам на диске (ряды, ряды теста 2019, файлы потерь), раздел про файлы потерь — из рядов движка."""
+    Zf, Zt = _zft(b)
+    shas = {f.name: X.sha(f) for f in sorted(S.RYADY.glob("HARJ_*")) if f.suffix in (".parquet", ".csv")}
+    return X.readme(Zf, Zt, shas, b["c"].lam, b["c"].param, PX.section(Zf, Zt, shas))
 
 
 def _series_bad(b: dict) -> list:

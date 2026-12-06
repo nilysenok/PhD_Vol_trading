@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from . import i2_spec as S, i2_tekst as T, i2_tekst3 as T3, i2_ustojch as U
+from . import i2_spec as S, i2_tekst as T, i2_tekst3 as T3, i2_tekst4 as T4, i2_ustojch as U
 
 md, H = T.md, S.HORIZONS
 PRAVILO = S.ROOT / "docs/plany/harj/FILTR/PRAVILO_FILTRA.md"
@@ -21,7 +21,7 @@ def sec5(tabs: dict) -> str:
             "(ŷ ≤ 0 → пол 1e-10 движка, потеря огромна; не конечный — замена; число не читается как результат модели); «О» — обрезка до границы: ŷ вне [min, max] цели обучения → ближайшая граница, ŷ ≤ 0 → min, не конечный → среднее; "
             "«П» — предыдущий прогноз: замена → последний не заменённый прогноз той же бумаги (нет такого — значение фильтра). «О» и «П» в образце не считались — добавлены по заданию, определения записаны в `i2_filtr.py`.\n\n"
             f"М17 по вариантам и число замен по причинам (`FILTR_M17.csv`):\n\n{md(m)}\n\nЗамены на full по годам даты прогноза (бумаги — `FILTR_ZAMENY.csv`):\n\n{md(by_year)}\n\n"
-            f"Больше всего замен на full по бумагам (первые пять на горизонт):\n\n{md(by_t)}\n\nПо годам full (М17 года — по бумагам; пул года — `FILTR_GODA.csv`):\n\n{md(gy)}\n")
+            f"Больше всего замен на full по бумагам (первые пять на горизонт):\n\n{md(by_t)}\n\nПо годам full (М17 года — по бумагам; пул года — `FILTR_GODA.csv`):\n\n{md(gy)}\n\n{T4.sec5_doli(tabs)}")
 
 
 def counts_table(tabs: dict) -> pd.DataFrame:
@@ -65,6 +65,8 @@ def sec7(tabs: dict) -> str:
 
 def sec8() -> str:
     return ("Ряды full 2017–2025 (по году даты прогноза), три горизонта: **`docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_h{1,5,22}.parquet` и `.csv`**; схема, sha256, самопроверка М17 — `ryady/README.md`. "
+            "**Дневные потери QLIKE** (строка — бумага × дата прогноза; те же строки и порядок, что у рядов): **`HARJ_K11.Jl15_POTERI_full_h{1,5,22}`** и **`HARJ_K11.Jl15_POTERI_T2019_h{1,5,22}`** (`.parquet` и `.csv`) — столбцы ряда плюс `loss`, `god`, `v_m17` (строка входит в каноническое М17, чтение А), `tp_le_2025` (чтение Б), у теста 2019 ещё `rol`; "
+            "схема, пример чтения, как получить М17 в двух чтениях и ряд d_t для теста Дибольда — Мариано, sha256 — `ryady/README.md`; чтения — раздел «Чтение чисел». "
             "Состав столбцов тот же, что у `docs/plany/harj/ITOG/ryady/` (ticker, date, tp, f, rv, step, repl) — файл заменяется без правки кода; признак замены фильтром — `repl`. "
             "**Ряды теста 2019 отдельным прогоном** (обучение 2014–2017, цель ≤ 31.12.2017; прогнозы 2018 — валидация, 2019 — тест) — **`docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h{1,5,22}.parquet` и `.csv`**: столбцы full плюс `rol` (`val2018` / `test2019`), `step` = 2019; пример чтения и sha256 — `ryady/README.md`. "
             "Полные столбцы движка — `data/regen/gl3v/HARJ/ITOG2/K11.Jl15.T2019_h{1,5,22}.parquet`. Первичные ряды круга — `data/regen/gl3v/HARJ/POD/K11/`.\n\n"
@@ -98,6 +100,6 @@ def itog(tabs: dict, kontrol: dict, c) -> str:
     ctl = max((v["max_отн_расхождение"] for v in kontrol["ряды"].values()), default=float("nan"))
     return (f"{T.head(tabs)}\n# Базовая HAR-J {S.SEL_ID} (решение владельца 04.12.2026)\n\nСтатус: разработка; отложенная выборка не открывалась; значения с датами 2026 не печатаются. Цели full 0.480 / 0.740 / 0.900, тест 2019 0.297 / 0.413 / 0.456; коридор ±5 %. "
             f"Контроль: пересчёт движком `harj_pod` равен рядам `POD/K11` и числам `POD/K11/STUPENI.csv` до {S.TOL:g} (наибольшее относительное расхождение рядов {ctl:.1e}; `KONTROL.json`: {'ок' if kontrol['ok'] else 'НЕ ок'}).\n\n"
-            f"## 1. Спецификация\n\n{T.sec1(tabs, c)}\n## 2. Таблица 17 тикеров × 3 горизонта (QLIKE dev и full)\n\n{T.sec2(tabs)}\n## 3. QLIKE по годам 2017–2025\n\n{T.sec3(tabs)}\n"
+            f"## Чтение чисел\n\n{T4.sec_chtenie(tabs)}\n## 1. Спецификация\n\n{T.sec1(tabs, c)}\n## 2. Таблица 17 тикеров × 3 горизонта (QLIKE dev и full)\n\n{T.sec2(tabs)}\n## 3. QLIKE по годам 2017–2025\n\n{T.sec3(tabs)}\n"
             f"## 4. Тест 2019 по определению диссертации (отдельный прогон)\n\n{T.sec4(tabs)}\n## 5. Фильтр больших прогнозов: с фильтром и без\n\n{sec5(tabs)}\n## 6. Устойчивость (с фильтром и без фильтра)\n\n{sec6(tabs)}\n"
             f"## 7. Сравнение: базовая K11.Jl15, K5.k1-N-W6, K5.k1-W6, формула 2.6, точная версия\n\n{sec7(tabs)}\n## 8. Ряды для чатов гибрида и стратегий\n\n{sec8()}\n## 9. Что не проверено и оговорки\n\n{sec9(tabs)}")

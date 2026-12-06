@@ -1,0 +1,15 @@
+{
+ "nachalo": {
+  "full": 330,
+  "t2019": 207,
+  "pary_t2019_unikalnyh": 204,
+  "pod_schet_sha256": "0e6b66dcbe2ee88982d65feeef8f82aab2982f731dfd8ab11e53ec94107e2905"
+ },
+ "krugi": {},
+ "itogo": {
+  "full": 330,
+  "t2019": 207,
+  "t2019_bez_novoj_informacii": 0,
+  "t2019_unikalnyh_par": 204
+ }
+}
