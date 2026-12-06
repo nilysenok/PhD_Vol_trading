@@ -1,0 +1,26 @@
+{
+  "id": "N16",
+  "opisanie": "N16 (1w_cena_nsil_div): ТФ сигнала 1w, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; база `cena`: окно 20 недель, порог 1,5, время 10 дней, тренд — нет; фильтр рынка `rynok`: `vyshe`, 1d, 200; отбор 3 сильнейших (`otbor.n_sil = 3`)",
+  "semejstvo": "1w_cena_nsil_div",
+  "ogovorka": "недельный вариант: см. оговорку KARTOCHKA_13",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1w", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "otbor": {"n_sil": 3, "sila": "z"},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1w", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "otbor": {"n_sil": 3, "sila": "vyhod"},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

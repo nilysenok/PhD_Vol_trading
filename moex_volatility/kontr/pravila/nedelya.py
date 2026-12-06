@@ -30,20 +30,26 @@ def proverit(p, imya, v):
     v(p.otbor.pribylnost is None, f"{imya}.otbor.pribylnost: при tf_signala = 1w не определён (K24)")
 
 
+def dni_L(dni_indeksa):
+    """({номер недели: L(W) — последний день недели в календаре индекса}, номер последней недели ряда индекса или None). Последняя неделя не закрыта (K24);
+    общий код `dni_izvestnosti` и блока `rang` (K25)."""
+    L = {}
+    for d, w in zip(dni_indeksa.tolist(), nedelya_dnya(dni_indeksa).tolist()):
+        L[w] = d                                    # по возрастанию дней: последний день недели перезаписывает
+    return L, (max(L) if L else None)
+
+
 def dni_izvestnosti(dni_bumagi, dni_indeksa):
     """[(начало, конец_исключая, позиция_известности, номер_недели)] по неделям, у которых есть дневные бары бумаги, день L(W) в календаре
     индекса и бар бумаги с датой >= L(W). dni_* — дни от эпохи, по возрастанию. Неделя без дней индекса (нет календаря) бара не имеет; последняя неделя
     ряда индекса не закрыта (ряд может обрываться посреди недели — как 30.12.2021 и 03.02.2026 — и частичная неделя в сигнал не входит);
     неделя, у которой бумага ещё не дошла до L(W) (нет бара с датой >= L(W)), в сигнал не входит."""
-    pw, iw = nedelya_dnya(dni_bumagi), nedelya_dnya(dni_indeksa)
-    L = {}
-    for d, w in zip(dni_indeksa.tolist(), iw.tolist()):
-        L[w] = d                                    # по возрастанию дней: последний день недели перезаписывает
+    pw = nedelya_dnya(dni_bumagi)
+    L, poslednyaya = dni_L(dni_indeksa)             # последняя неделя ряда индекса: календарь за ней в данных не виден (ряд может обрываться посреди недели) — не закрыта
     out = []
     n = len(dni_bumagi)
     nach = np.flatnonzero(np.r_[True, pw[1:] != pw[:-1]]) if n else np.array([], dtype=np.int64)
     kon = np.r_[nach[1:], n] if n else nach
-    poslednyaya = max(L) if L else None             # последняя неделя ряда индекса: календарь за ней в данных не виден (ряд может обрываться посреди недели) — не закрыта
     for a, b in zip(nach.tolist(), kon.tolist()):
         w = int(pw[a])
         if w not in L or w == poslednyaya:

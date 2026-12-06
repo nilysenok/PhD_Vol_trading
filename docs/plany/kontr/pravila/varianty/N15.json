@@ -1,0 +1,22 @@
+{
+  "id": "N15",
+  "opisanie": "N15 (1w_cena_obe_div): ТФ сигнала 1w, ТФ входа 1d, стороны — обе (`napravleniya = obe`); `den = osnovnaya`; база `cena`: окно 20 недель, порог 2,0, время 10 дней, тренд — нет, рынок — нет",
+  "semejstvo": "1w_cena_obe_div",
+  "ogovorka": "недельный вариант: см. оговорку KARTOCHKA_13",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1w", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "obe",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1w", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "obe",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
