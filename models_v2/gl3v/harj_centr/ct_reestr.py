@@ -87,6 +87,39 @@ def record(n: int, cid: str, h: int, scope: str, value: float, series_sha: str =
     return bool(_append([row], check))
 
 
+KIND_PEREKOD, SCOPE_PEREKOD = "perekod", "sovpalo_pobitno"
+
+
+def perekod_codes(n: int, rows=None) -> set:
+    """`code_sha`, принятые для круга n перерегистрацией (`--krug N --perekod`): строки `perekod` с признаком «совпало побитно»."""
+    return {r["code_sha"] for r in (read() if rows is None else rows) if r["kind"] == KIND_PEREKOD and r["krug"] == str(n) and r["scope"] == SCOPE_PEREKOD}
+
+
+def code_accepted(n: int, rows=None, probe: bool = False) -> bool:
+    """Текущий `code_sha` принят для круга n перерегистрацией; `probe` — идёт сама перерегистрация (текущий код проверяется как кандидат, записи ещё нет)."""
+    return probe or S.code_sha() in perekod_codes(n, rows)
+
+
+def accept_code(reg: list, n: int, rows=None, probe: bool = False) -> list:
+    """Строки регистрации круга, у которых `code_sha` равен текущему, если текущий код принят перерегистрацией; иначе — как записано при регистрации (чужой code_sha остаётся чужим)."""
+    cur = S.code_sha() if code_accepted(n, rows, probe) else None
+    return [dict(r, code_sha=cur) if cur else r for r in reg]
+
+
+def last_code(n: int, rows=None) -> str:
+    """Последний принятый `code_sha` круга: последняя перерегистрация, иначе записанный при регистрации."""
+    rows = read() if rows is None else rows
+    rs = [r for r in rows if r["krug"] == str(n) and (r["kind"] == "reg" or (r["kind"] == KIND_PEREKOD and r["scope"] == SCOPE_PEREKOD))]
+    return rs[-1]["code_sha"] if rs else ""
+
+
+def record_perekod(n: int, old: str, card_sha: str, kletok: int, ryadov: int, proof: str) -> bool:
+    """Запись перерегистрации (только после полного побитного совпадения): `code_sha` — новый, `params_sha` — старый, `card_sha`, `value` — число клеток, `new_info` — число рядов, `series_sha` — sha256 всех sha рядов.
+    Числа и счётчики не затрагивает (строка не `reg` и не `res`). Этот код уже принят — не пишет, возвращает False."""
+    row = {"kind": KIND_PEREKOD, "id": f"K{n}", "krug": str(n), "scope": SCOPE_PEREKOD, "code_sha": S.code_sha(), "params_sha": old, "card_sha": card_sha, "value": str(kletok), "series_sha": proof, "new_info": str(ryadov), "time": now()}
+    return bool(_append([row], lambda have: False if S.code_sha() in perekod_codes(n, have) else None))
+
+
 def seen_test(rows=None) -> set:
     """{(h, sha ряда)} теста 2019 по записанным результатам (для признака «без новой информации»)."""
     return {(r["h"], r["series_sha"]) for r in (read() if rows is None else rows) if r["kind"] == "res" and r["scope"] == "test2019" and r["series_sha"]}

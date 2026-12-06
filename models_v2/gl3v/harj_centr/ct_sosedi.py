@@ -1,5 +1,5 @@
 """HARJ-CENTR: соседи клетки (определение записано до счёта, `CENTR/K12/KARTOCHKA.md`, п. 6): клетки, отличающиеся ровно одной осью на один шаг — степень ± 0,0125; окно ± 3 месяца; `k_up` — соседнее значение ряда
-0,8; 0,9; 1,0; 1,05; 1,1; 1,25; 1,5; добавление или удаление одного лага из {1, 2, 3, 5, 10, 22} (J_t остаётся всегда: после удаления набор может быть пустым). У K11.Jl15 — 12 соседей.
+0,8; 0,9; 1,0; 1,05; 1,1; 1,25; 1,5; добавление одного лага из {1, 2, 3, 5, 10, 22} (`LAGS_SOSEDI`) или удаление одного своего лага, любого (J_t остаётся всегда: после удаления набор может быть пустым). У K11.Jl15 — 12 соседей.
 Таблица — по уже посчитанным клеткам кругов ≥ 12 (`STUPENI.csv` каждого круга) и базовой (`POD/K11/STUPENI.csv`): шесть отклонений (чтение А), флаги «все шесть в ±2 %» и «в ±3 %», доли по посчитанным."""
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import pandas as pd
 from . import ct_metr as M, ct_spec as S
 
 STEP_F, STEP_W = 0.0125, 3
+LAGS_SOSEDI = (1, 2, 3, 5, 10, 22)  # пул добавляемого лага; допустимые лаги клетки — `ct_spec.LAGS` (1…22); удалять можно любой свой лаг (в том числе вне пула)
 DEV_COLS = [f"otkl_{k}_h{h}_%" for k in ("full", "test2019") for h in S.HORIZONS]  # F1 F5 F22 T1 T5 T22
 LABELS = ("F1", "F5", "F22", "T1", "T5", "T22")
 
@@ -31,7 +32,7 @@ def neighbors(key: tuple) -> list:
     i = next((j for j, x in enumerate(S.KUP_ROW) if abs(x - k) < 1e-9), None)
     if i is not None:
         out += [(f"k{sign}", (f, lagi, w, S.KUP_ROW[j])) for sign, j in (("−", i - 1), ("+", i + 1)) if 0 <= j < len(S.KUP_ROW)]
-    out += [(f"+л{x}", (f, tuple(sorted(lagi + (x,))), w, k)) for x in S.LAGS if x not in lagi]
+    out += [(f"+л{x}", (f, tuple(sorted(lagi + (x,))), w, k)) for x in LAGS_SOSEDI if x not in lagi]
     out += [(f"−л{x}", (f, tuple(y for y in lagi if y != x), w, k)) for x in lagi]
     return out
 

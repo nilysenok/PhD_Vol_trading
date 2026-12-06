@@ -1,5 +1,5 @@
 """HARJ-CENTR: клетка центрирования вокруг K11.Jl15 (блок 8 владельца, `docs/plany/harj/ZHURNAL.md`; карточка круга — `docs/plany/harj/CENTR/K<N>/KARTOCHKA.md`, пишет дирижёр ДО счёта). Четыре оси владельца:
-степень формы `forma` (0 < λ ≤ 1), лаги скачка `lagi` (из {1, 2, 3, 5, 10, 22}; J_t есть всегда), окно оценки `okno_mes` (месяцы, целое), множитель `k_up` к верхней границе фильтра (в шкале формы; 1 — базовая).
+степень формы `forma` (0 < λ ≤ 1), лаги скачка `lagi` (любые целые 1…22; J_t есть всегда), окно оценки `okno_mes` (месяцы, целое), множитель `k_up` к верхней границе фильтра (в шкале формы; 1 — базовая).
 Остальное — как у K11.Jl15: МНК по бумаге, пересекающиеся окна компонент, переоценка раз в год, порог 250 пар. Движок `harj_pod` и `harj_k3` только импортируются (не правятся): пять их файлов входят в `code_sha`."""
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ TEAM = "HARJ-CENTR"
 HORIZONS, TICKERS, N_MIN, EPS = P.HORIZONS, P.TICKERS, P.N_MIN, P.EPS
 FULL_GOAL, TEST_GOAL = P.FULL_GOAL, P.TEST_GOAL
 LIMIT = K.LIMIT  # 03.02.2026: позже — отложенная выборка
-LAGS = (1, 2, 3, 5, 10, 22)
+LAGS = tuple(range(1, 23))  # допустимые лаги скачка клетки: любые целые 1…22 (пул соседей — отдельная константа `ct_sosedi.LAGS_SOSEDI`)
 KUP_ROW = (0.8, 0.9, 1.0, 1.05, 1.1, 1.25, 1.5)  # ряд соседних значений k_up
 BASE_KEY = (0.625, (1, 5), 66, 1.0)  # K11.Jl15
 BASE_ID = "K11.Jl15"
@@ -98,8 +98,8 @@ def make_id(n: int, forma: float, lagi: tuple, okno: int, k_up: float) -> str:
 def check_cell(c: Kl) -> Kl:
     if not 0 < c.forma <= 1:
         die(f"{c.id}: forma {c.forma} вне (0, 1]")
-    if list(c.lagi) != sorted(set(c.lagi)) or any(k not in LAGS for k in c.lagi):
-        die(f"{c.id}: lagi {c.lagi}: допустимы неповторяющиеся лаги из {LAGS}")
+    if list(c.lagi) != sorted(set(c.lagi)) or any(type(k) is not int or k not in LAGS for k in c.lagi):
+        die(f"{c.id}: lagi {c.lagi}: допустимы неповторяющиеся целые лаги {LAGS[0]}…{LAGS[-1]} по возрастанию")
     if not isinstance(c.okno_mes, int) or c.okno_mes < 1:
         die(f"{c.id}: okno_mes {c.okno_mes!r}: целое число месяцев ≥ 1")
     if not c.k_up > 0 or c.k_up == float("inf"):

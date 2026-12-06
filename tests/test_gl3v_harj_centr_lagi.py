@@ -108,7 +108,7 @@ def test_mutant_defect_window_always_22_is_caught():
     assert killed_assert(check_win_rows, CD, lambda lagi: m.Kl("K99.T", 0.5, lagi, 66, 1.0), p)
 
 
-@pytest.mark.parametrize("bad", [(1, 1), (2, 1), (4,), (23,)])
+@pytest.mark.parametrize("bad", [(1, 1), (2, 1), (23,), (0,), (-1,)])
 def test_lag_set_validated(bad):
     with pytest.raises(SystemExit):
         S.check_cell(S.Kl("K99.T", 0.5, bad, 66, 1.0))

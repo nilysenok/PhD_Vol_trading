@@ -43,7 +43,7 @@ def test_real_k12_has_244_cells():
 def test_subsets_count_and_validation():
     assert len(ST.subsets((1, 2, 3, 5, 10, 22), 3)) == 42 and ST.subsets((1, 2), 0) == [()]
     base = {"imya": "S", "forma": [0.5], "okno_mes": [66], "k_up": [1.0]}
-    for bad in ({**base, "lagi_iz": [1, 4], "lagi_max": 1}, {**base, "lagi": [[1]], "lagi_iz": [1], "lagi_max": 1}, {**base, "lagi": [[1]], "лишнее": 1}, {**base, "lagi": [[1]], "forma": [1.5]}, {**base, "lagi": [[1]], "k_up": [0]},
+    for bad in ({**base, "lagi_iz": [1, 23], "lagi_max": 1}, {**base, "lagi": [[1]], "lagi_iz": [1], "lagi_max": 1}, {**base, "lagi": [[1]], "лишнее": 1}, {**base, "lagi": [[1]], "forma": [1.5]}, {**base, "lagi": [[1]], "k_up": [0]},
                 {**base, "lagi": [[1]], "okno_mes": [0]}, {**base, "lagi": [[1]], "forma": [0.62501]}, {"imya": "S", "forma": [0.5], "lagi": [[1]]}):
         must_raise(SystemExit, ST.expand, {"krug": 12, "ploskosti": [bad]})
 

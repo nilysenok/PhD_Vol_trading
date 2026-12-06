@@ -3,6 +3,7 @@
   --krug N --reg        регистрация пар ДО счёта (карточка закоммичена; код не менялся после записи code_sha)
   --krug N --all        контроль K11.Jl15 → dev → full и тест 2019 (через реестр и счётчик) → выходы круга; повтор не увеличивает счётчик
   --krug N --check      пересборка и сверка выходов, реестра, счётчиков, code_sha (ничего не пишет; код 1 при расхождении)
+  --krug N --perekod    перерегистрация кода после правки счётного модуля: пересчёт всех клеток круга новым кодом, побитная сверка рядов и чисел; запись в реестр только при полном совпадении (счётчики не растут)
   --sosedi ID           таблица соседей клетки по посчитанным клеткам кругов ≥ 12 и базовой
   --period-b ID [ID…]   период 2017 — 03.02.2026 для названных посчитанных клеток
 Режима «посчитать и показать без записи в реестр» нет. Неизвестный флаг — отказ без записи. Потоки задаёт вызывающий (OMP_NUM_THREADS=2)."""
@@ -10,7 +11,7 @@ from __future__ import annotations
 
 import sys
 
-USAGE = "использование: python3 -m models_v2.gl3v.harj_centr (--krug N (--kletki | --reg | --all | --check) | --sosedi ID | --period-b ID [ID…])"
+USAGE = "использование: python3 -m models_v2.gl3v.harj_centr (--krug N (--kletki | --reg | --all | --check | --perekod) | --sosedi ID | --period-b ID [ID…])"
 
 
 def run(argv: list) -> int:
@@ -29,6 +30,8 @@ def run(argv: list) -> int:
         print("\n".join(R.cmd_reg(n)))
     elif cmd == "--all":
         print("\n".join(K.cmd_all(n, S.read_cells(n))), flush=True)
+    elif cmd == "--perekod":
+        print("\n".join(SV.perekod(n)))
     else:
         bad = SV.check(n)
         print("\n".join(bad) if bad else f"HARJ CENTR K{n}: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok")
@@ -37,7 +40,7 @@ def run(argv: list) -> int:
 
 
 def main(argv: list) -> int:
-    ok = (len(argv) == 3 and argv[0] == "--krug" and argv[1].isdigit() and argv[2] in ("--kletki", "--reg", "--all", "--check")) or (len(argv) == 2 and argv[0] == "--sosedi") or (len(argv) >= 2 and argv[0] == "--period-b")
+    ok = (len(argv) == 3 and argv[0] == "--krug" and argv[1].isdigit() and argv[2] in ("--kletki", "--reg", "--all", "--check", "--perekod")) or (len(argv) == 2 and argv[0] == "--sosedi") or (len(argv) >= 2 and argv[0] == "--period-b")
     if not ok:
         print(USAGE, file=sys.stderr)
         return 2

@@ -2,6 +2,7 @@
 (против `STUPENI.csv` и реестра), хранимые ряды, счётчики (`SCHET.json` = вывод из реестра; итог = начало + сумма кругов), тексты круга, охрана (открытые пути, даты рядов). Возвращает список расхождений (пусто — ok)."""
 from __future__ import annotations
 
+import hashlib
 import json
 
 import numpy as np
@@ -54,20 +55,56 @@ def series_files(n: int, cells, rows: list) -> list:
     return bad
 
 
-def check(n: int) -> list:
+def check(n: int, probe: bool = False) -> list:
+    """Список расхождений круга n. `probe` — только для `perekod`: текущий `code_sha` проверяется как кандидат на принятие (в остальном проверка та же)."""
     OH.start()
     with OH.patches():
-        bad = _check(n)
+        bad = _check(n, probe)
     OH.stop()
     rep = OH.report()
     return bad + [f"запрещённый путь открыт: {p}" for p in rep["forbidden"]]
 
 
-def _check(n: int) -> list:
+def code_known(n: int) -> bool:
+    """Текущий `code_sha` уже записан при регистрации круга или принят перерегистрацией."""
+    rows = RE.read()
+    return S.code_sha() in {r["code_sha"] for r in rows if r["kind"] == "reg" and r["krug"] == str(n)} | RE.perekod_codes(n, rows)
+
+
+def proof_sha(n: int) -> tuple:
+    """(число рядов, sha256 всех sha рядов круга из `STUPENI.csv`): шесть рядов на клетку (full × 3, тест 2019 × 3)."""
+    st = pd.read_csv(S.docs(n) / "STUPENI.csv", dtype=str)
+    cols = [c for c in st.columns if c.startswith("sha_")]
+    hh = hashlib.sha256()
+    for _, r in st.iterrows():
+        for c in cols:
+            hh.update(f"{r['id']}:{c}:{r[c]}\n".encode())
+    return len(st) * len(cols), hh.hexdigest()
+
+
+def perekod(n: int) -> list:
+    """`--krug N --perekod`: код изменён после регистрации — пересчёт ВСЕХ клеток круга новым кодом и побитная сверка с записанным (sha256 каждого ряда и все числа `STUPENI.csv`, `DEV.csv`, контроль, ряды на диске, тексты — та же сверка, что `--check`,
+    но с текущим `code_sha` как кандидатом). Полное совпадение — одна строка `perekod` в реестре (старый и новый `code_sha`, клеток, рядов); счётчики не растут (повтор тех же пар). Любое расхождение — отказ без записи."""
+    cells, code = S.read_cells(n), S.code_sha()
+    if code_known(n):
+        return [f"HARJ CENTR K{n}: code_sha {code[:16]} уже записан при регистрации или принят перерегистрацией — перерегистрация не нужна, записи нет"]
+    old = RE.last_code(n)
+    bad = check(n, probe=True)
+    if bad:
+        S.die(f"перерегистрация круга {n} отказана, расхождений {len(bad)}: {bad[:5]}")
+    if S.code_sha() != code:
+        S.die("код изменился во время перерегистрации — записи нет")
+    ryadov, proof = proof_sha(n)
+    if not RE.record_perekod(n, old, S.card_sha(n), len(cells), ryadov, proof):
+        return [f"HARJ CENTR K{n}: перерегистрация этого code_sha уже записана"]
+    return [f"HARJ CENTR K{n}: перерегистрация кода: совпало побитно — клеток {len(cells)}, рядов {ryadov} (sha256 каждого ряда и все числа STUPENI.csv и DEV.csv); code_sha {old[:16]} → {code[:16]}; запись в реестр; счётчики не изменены"]
+
+
+def _check(n: int, probe: bool = False) -> list:
     cells = S.read_cells(n)
-    bad = card(n) + R.check(n, cells)
+    bad = card(n) + R.check(n, cells, probe)
     try:
-        R.need_registered(n, cells)
+        R.need_registered(n, cells, probe)
         SH.dev_gate(n)
     except SystemExit as e:
         return bad + [str(e)]
