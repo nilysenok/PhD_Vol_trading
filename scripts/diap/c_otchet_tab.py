@@ -41,7 +41,7 @@ def posledniye(reestr, pary):
     return {k: ((posl.get((k[0], p[0]["hash"])) or p[0]) if p[0] else None, p[1]) for k, p in pary.items()}
 
 
-def povtory(pary, pary_r, reestr, pokaz):
+def povtory(pary, pary_r, reestr, pokaz, bd=None):
     """Под таблицей разработки: «Повтор новым кодом: стр. N» и прежние числа открытой строки («S5 кр.8 прежним кодом: Шарп …; мера …»)
     для столбцов, где последняя строка пары — другая строка и другого кода, чем строка открытия."""
     po_nomeru = {r["nomer"]: r for r in reestr}
@@ -49,6 +49,8 @@ def povtory(pary, pary_r, reestr, pokaz):
     for k, z in zip(OT.KOL, OT.ZAG):
         v, posl = pary[k][1], pary_r[k][0]
         old = po_nomeru.get(v["nomer"]) if v else None
+        if v is not None and bd is not None and not OT.bez_dividendov(v, bd):
+            continue  # открыто кодом с дивидендами: «прежнего кода» у него нет
         if old is None or posl is None or old["nomer"] == posl["nomer"] or old.get("sha_koda") == posl.get("sha_koda"):
             continue
         p = OT._pok(old, "R")
@@ -69,31 +71,32 @@ def sha8(p):
     return p["hash"].split("@")[1] if "@" in p["hash"] else (p.get("sha_koda") or "")[:8]
 
 
-def s_div(para, sha, po_peresch):
-    """(показатели V с дивидендами | None, строка peresch | None): открыт текущим кодом — его открытие; прежним — пересчёт (если есть)."""
+def s_div(para, bd, po_peresch):
+    """(показатели V с дивидендами | None, строка peresch | None): открытие с дивидендами (`bez_dividendov` ложно; `bd` — множество
+    `sha_koda` открытий 1–16) — его числа; без дивидендов — пересчёт (если есть)."""
     v = para[1]
     if v is None:
         return None, None
-    if v.get("sha_koda") == sha:
+    if not OT.bez_dividendov(v, bd):
         return OT._pok(v, "V"), None
     p = po_peresch.get((v["strategiya"], v["hash"]))
     return (OT._pok(p, "V"), p) if p else (None, None)
 
 
-def est_peresch(pary, t, po_peresch, sha):
+def est_peresch(pary, t, po_peresch, bd):
     """Есть ли у пары `t` вариант, открытый прежним кодом и пересчитанный (тогда нужна таблица «как открыто / с дивидендами»)."""
-    return any(s_div(pary[(s, t)], sha, po_peresch)[1] is not None for s in S2)
+    return any(s_div(pary[(s, t)], bd, po_peresch)[1] is not None for s in S2)
 
 
-def tablica_div(pary, t, po_peresch, sha, pokaz):
-    """Таблица «как открыто / с дивидендами» пары `t`: окно V из `vorota.csv` и с дивидендами; под ней — «пересчёт кодом <sha8>» для
-    пересчётов не текущим кодом (число печатается; проверка заново не читалась)."""
+def tablica_div(pary, t, po_peresch, bd, pokaz):
+    """Таблица «как открыто / с дивидендами» пары `t`: окно V из `vorota.csv` и с дивидендами; под ней — «пересчёт кодом <sha8>»
+    всегда, когда в таблице есть числа из `peresch.csv` (код движка пересчёта; проверка заново не читалась)."""
     kol = [(s, i) for s in S2 for i in (0, 1)]
     seti, kody = {}, set()
     for s, i in kol:
-        pok, p = (OT._pok(pary[(s, t)][1], "V"), None) if i == 0 else s_div(pary[(s, t)], sha, po_peresch)
+        pok, p = (OT._pok(pary[(s, t)][1], "V"), None) if i == 0 else s_div(pary[(s, t)], bd, po_peresch)
         seti[(s, i)] = pok
-        if p is not None and sha8(p) != sha[:8]:
+        if p is not None:
             kody.add(sha8(p))
     st = [OT._tablica_strok("показатель", ["S5 откр.", "S5 с див.", "S6 откр.", "S6 с див."])]
     for nazv, k in OT.POKAZ6:
@@ -103,12 +106,12 @@ def tablica_div(pary, t, po_peresch, sha, pokaz):
     return st + [OT._strok(f"пересчёт кодом {x}") for x in sorted(kody)]
 
 
-def para_div(pary, po_peresch, sha, pokaz):
+def para_div(pary, po_peresch, bd, pokaz):
     """Строки «Мера пары отбора с дивидендами», то же для кр.8 и планка: у каждого варианта — число с дивидендами (открытый новым кодом —
     его открытие, прежним — пересчёт); нет числа у одного из двух — «—»."""
     itog = {}
     for t in ("kr8", "otb"):
-        a, b = (s_div(pary[(s, t)], sha, po_peresch)[0] for s in S2)
+        a, b = (s_div(pary[(s, t)], bd, po_peresch)[0] for s in S2)
         ok = a and b and not math.isnan(a["sharpe_ew"]) and not math.isnan(b["sharpe_ew"])
         itog[t] = (pokaz.mera_pary(a, b), pokaz.planka(a, b)) if ok else (None, None)
     return [OT._strok(f"Мера пары кр.8 с дивидендами, %: {OT._m(itog['kr8'][0])}"),

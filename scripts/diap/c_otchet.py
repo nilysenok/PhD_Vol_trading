@@ -224,9 +224,22 @@ def _pary_stroki(para):
     return [_strok(f"Мера пары, %: кр.8 {_m(mk)}; отб. {_m(mo)}"), _strok(f"Планка: кр.8 {_p(pk)}; отб. {_p(po)}")]
 
 
-def _bez_div(pary, sha):
-    """Числа проверки, открытые прежним кодом (`sha_koda` строки vorota ≠ текущему), помечаются «без див.» (раздел 6 ДОП3)."""
-    kol = [z for k, z in zip(KOL, ZAG) if pary[k][1] and pary[k][1].get("sha_koda") != sha]
+POSLEDNEE_BEZ_DIV = 16  # дивиденды введены в круге 10 (Д-021): открытия 1–16 — без дивидендов, первое с ними — 17-е
+
+
+def sha_bez_div(vorota):
+    """Множество `sha_koda` открытий 1–`POSLEDNEE_BEZ_DIV` в `vorota` (не текущий `sha_koda`: правка отчёта его меняет)."""
+    return {v.get("sha_koda") for v in vorota if _nomer_otk(v) <= POSLEDNEE_BEZ_DIV}
+
+
+def bez_dividendov(stroka_otkrytiya, bd):
+    """Открытие сделано без дивидендов тогда и только тогда, когда его `sha_koda` — из множества `bd` (`sha_bez_div`)."""
+    return stroka_otkrytiya.get("sha_koda") in bd
+
+
+def _bez_div(pary, bd):
+    """Числа проверки, открытые кодом без дивидендов (`bez_dividendov`), помечаются «без див.» (раздел 6 ДОП3)."""
+    kol = [z for k, z in zip(KOL, ZAG) if pary[k][1] and bez_dividendov(pary[k][1], bd)]
     return [_strok("Открыто прежним кодом (без див.):"), _strok("  " + ", ".join(kol))] if kol else []
 
 
@@ -252,15 +265,16 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
     pary = _pary(reestr, vorota)
     pary_r = TB.posledniye(reestr, pary)
     po_peresch = TB.peresch_posl(peresch)
+    bd = sha_bez_div(vorota)
     ot = TB.legenda() + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
     stV, paraV = _tablica_okna(pary, "V", pokaz)
-    ot += stV + [TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, sha) + TB.para_div(pary, po_peresch, sha, pokaz)
+    ot += stV + [TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, bd) + TB.para_div(pary, po_peresch, bd, pokaz)
     ot += _svodka(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry, ustoj,
                   {"prosmotry_proverki": prosmotry_proverki, "peresch": peresch, "ustoj_stroki": ustoj_stroki})
-    ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary_r, "R", pokaz)[0] + TB.povtory(pary, pary_r, reestr, pokaz)
-    ot += ["", _strok("Круг 8: как открыто / с дивидендами")] + TB.tablica_div(pary, "kr8", po_peresch, sha, pokaz)
-    if TB.est_peresch(pary, "otb", po_peresch, sha):
-        ot += ["", _strok("Отбор: как открыто / с дивидендами")] + TB.tablica_div(pary, "otb", po_peresch, sha, pokaz)
+    ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary_r, "R", pokaz)[0] + TB.povtory(pary, pary_r, reestr, pokaz, bd)
+    ot += ["", _strok("Круг 8: как открыто / с дивидендами")] + TB.tablica_div(pary, "kr8", po_peresch, bd, pokaz)
+    if TB.est_peresch(pary, "otb", po_peresch, bd):
+        ot += ["", _strok("Отбор: как открыто / с дивидендами")] + TB.tablica_div(pary, "otb", po_peresch, bd, pokaz)
     st25, para25 = _tablica_okna(pary, "V25", pokaz)
     ot += ["", _strok("Проверка 2022–2025 (рядом)")] + st25 + _pary_stroki(para25)
     ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki)

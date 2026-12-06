@@ -42,11 +42,12 @@ def vor(nomer, nom_otk, s, h, pv, sha="sha-1", **kw):
 
 
 def dve_pary():
-    """Круг 8: S5 № 2 (открытие 1), S6 № 3 (открытие 2), код прежний; отбор: S5 № 4 (открытие 9), S6 № 5 (открытие 10), код текущий."""
+    """Круг 8: S5 № 2 (открытие 1), S6 № 3 (открытие 2), код прежний; отбор: S5 № 4 (открытие 17), S6 № 5 (открытие 18), код текущий
+    (дивиденды введены в круге 10: открытия 1–16 — без них, с 17-го — с ними; sha_koda открытий 17, 18 не входит в множество кр.8)."""
     reestr = [rst(1, "S5", "a" * 16, pok(0.2, 1.0, -3.0, 50.0), STARYJ), rst(2, "S5", "b" * 16, TO.S5R, STARYJ), rst(3, "S6", "c" * 16, TO.S6R, STARYJ),
               rst(4, "S5", "d" * 16, pok(0.5, 1.5, -2.0, 55.0)), rst(5, "S6", "e" * 16, pok(1.5, 3.0, -4.0, 60.0))]
     vorota = [vor(2, 1, "S5", "b" * 16, TO.S5V, STARYJ), vor(3, 2, "S6", "c" * 16, TO.S6V, STARYJ),
-              vor(4, 9, "S5", "d" * 16, pok(0.4, 1.6, -2.0, 55.0, n=1000)), vor(5, 10, "S6", "e" * 16, pok(1.2, 3.0, -4.0, 60.0, n=1000))]
+              vor(4, 17, "S5", "d" * 16, pok(0.4, 1.6, -2.0, 55.0, n=1000)), vor(5, 18, "S6", "e" * 16, pok(1.2, 3.0, -4.0, 60.0, n=1000))]
     return reestr, vorota
 
 
@@ -74,7 +75,7 @@ def test_kolonki_kr8_i_otbor_izvestnyj_otvet():
 def test_otbor_beret_posledniuyu_stroku_pary_a_ne_stroku_otkrytiya():
     """Пара отбора — по `R_mera` последней строки реестра пары: у d пересчёт лучше e (при строке открытия — хуже)."""
     reestr = [rst(4, "S5", "d" * 16, pok(0.1, 1.0, -3.0, 50.0)), rst(5, "S5", "e" * 16, TO.S5R), rst(6, "S5", "d" * 16, pok(0.9, 1.8, -1.9, 57.8))]
-    vorota = [vor(4, 9, "S5", "d" * 16, TO.S5V), vor(5, 10, "S5", "e" * 16, TO.S5V)]
+    vorota = [vor(4, 17, "S5", "d" * 16, TO.S5V), vor(5, 18, "S5", "e" * 16, TO.S5V)]
     t = tab(reestr, vorota)
     razr = t[t.index("Разработка 2015–2021"):]
     yacheyka = lambda stroki, metka: next(x for x in stroki if x.startswith(metka))[16 + 22:16 + 33].strip()   # noqa: E731 — 3-я колонка (S5 отб.)
@@ -102,16 +103,16 @@ def test_net_otkrytij_otbora_kolonki_otb_procherk():
 
 def test_otkaz_bez_perescheta_perechen_nepereschitannyh():
     reestr, vorota = dve_pary()
-    reestr[3]["sha_koda"] = STARYJ                                                      # открытие 9 — последняя строка пары прежним кодом
-    with pytest.raises(OT.OtkazOtcheta, match="S5 №9") as e:
+    reestr[3]["sha_koda"] = STARYJ                                                      # открытие 17 — последняя строка пары прежним кодом
+    with pytest.raises(OT.OtkazOtcheta, match="S5 №17") as e:
         TO.tablica(reestr, vorota)
-    assert "S6 №10" not in str(e.value)
+    assert "S6 №18" not in str(e.value)
     reestr[4]["sha_koda"] = STARYJ
-    with pytest.raises(OT.OtkazOtcheta, match="S5 №9, S6 №10"):
+    with pytest.raises(OT.OtkazOtcheta, match="S5 №17, S6 №18"):
         TO.tablica(reestr, vorota)
     reestr[3]["sha_koda"] = reestr[4]["sha_koda"] = "sha-1"
     TO.tablica(reestr, vorota)                                                          # все пересчитаны — отчёт строится
-    assert OT.nepereschitannye(reestr, [dict(vorota[2], hash="z" * 16)], "sha-1") == ["S5 №9"]   # пары нет в реестре — тоже не пересчитана
+    assert OT.nepereschitannye(reestr, [dict(vorota[2], hash="z" * 16)], "sha-1") == ["S5 №17"]   # пары нет в реестре — тоже не пересчитана
 
 
 def test_komanda_otchet_otkaz_kod_2_i_fajl_ne_pishetsya(tmp_path, capsys):
@@ -373,7 +374,7 @@ def test_tablica_v_nahodit_peresch_s_hashem_do_sobaki_i_mutaciya_lovitsya(monkey
     per.append(peresch_stroka(10, 1, "S5", "b" * 16, "4f8d628f", pok(0.10, 1.0, -2.0, 50.0, n=1000)))   # последняя строка варианта
     assert yach("Шарп", "0,32", "0,10", "1,03", "—") in tab(reestr, vorota, peresch=per)
     per.pop()
-    assert "пересчёт кодом sha-1" not in tab(reestr, vorota, peresch=[peresch_stroka(9, 1, "S5", "b" * 16, "sha-1", pok(0.25, 1.0, -2.0, 50.0))])
+    assert "пересчёт кодом sha-1" in tab(reestr, vorota, peresch=[peresch_stroka(9, 1, "S5", "b" * 16, "sha-1", pok(0.25, 1.0, -2.0, 50.0))])
     monkeypatch.setattr(TB, "peresch_posl", lambda p: {(x["strategiya"], x["hash"]): x for x in (p or [])})   # мутант: поиск по хэшу целиком
     with pytest.raises(AssertionError):
         prover()
@@ -384,7 +385,7 @@ def otbor_prezhnim_kodom():
     reestr, vorota = dve_pary()
     reestr.append(rst(6, "S5", "d" * 16, pok(0.45, 1.5, -2.0, 55.0)))
     vorota[2]["sha_koda"] = STARYJ
-    return reestr, vorota, [peresch_stroka(11, 9, "S5", "d" * 16, "abcd1234", pok(0.35, 1.6, -2.0, 55.0, n=1000))]
+    return reestr, vorota, [peresch_stroka(11, 17, "S5", "d" * 16, "abcd1234", pok(0.35, 1.6, -2.0, 55.0, n=1000))]
 
 
 def test_tablica_otbora_i_mera_pary_otbora_s_dividendami_izvestnyj_otvet(monkeypatch):
@@ -406,7 +407,7 @@ def test_tablica_otbora_i_mera_pary_otbora_s_dividendami_izvestnyj_otvet(monkeyp
 
 def test_nomera_otkrytij_stroka_reestra_i_povtor_novym_kodom():
     reestr, vorota = dve_pary()
-    assert "Открытие №: 1, 2, 9, 10" in tab(reestr, vorota)                                 # отдельной строкой; «№» только у строки реестра
+    assert "Открытие №: 1, 2, 17, 18" in tab(reestr, vorota)                               # отдельной строкой; «№» только у строки реестра
     assert not any("№9" in x or "№10" in x for x in tab(reestr, vorota)[:50] if x.startswith("После"))
     reestr.append(rst(6, "S5", "b" * 16, pok(0.80, 1.8, -1.9, 57.8)))                       # повтор варианта кр.8 (строка 2) новым кодом
     t = tab(reestr, vorota)
@@ -429,3 +430,34 @@ def test_legenda_5_8_strok_i_podpisi_dsr_i_zadnim_chislom_po_vsem_otkrytiyam():
     vorota = [vor(i, i, "S5", chr(96 + i) * 16, pok(0.1 * i, 1.8, -1.9, 57.8, n=1000)) for i in range(1, 13)]
     t = tab(reestr, vorota)
     assert "  S5 №12 мера V" in "\n".join(t) and "  среди всех 12 открытий (S5 12, S6 0)" in t       # лучший — открытие 12, не только открытия 1–8
+
+
+# ---------- Ц12г: «без дивидендов» — по множеству sha_koda открытий 1–16, не по текущему sha_koda ----------
+
+def otkrytie_17_chuzhim_kodom():
+    """Пара отбора: S5 — открытие 17 кодом `4f8d628f…` (не текущий sha-1 и не из открытий 1–16); S6 — открытие 13 прежним кодом + пересчёт."""
+    reestr, vorota = dve_pary()
+    vorota[2]["sha_koda"] = "4f8d628f" + "0" * 56
+    vorota[3].update(nomer_otkrytiya="13", sha_koda=STARYJ)
+    per = [peresch_stroka(11, 13, "S6", "e" * 16, "abcd1234", pok(2.0, 3.0, -4.0, 60.0, n=1000))]
+    return reestr, vorota, per
+
+
+def test_otkrytie_17_chuzhogo_sha_s_dividendami_i_mutaciya_tekushchij_sha_lovitsya(monkeypatch):
+    reestr, vorota, per = otkrytie_17_chuzhim_kodom()
+    bd = OT.sha_bez_div(vorota)
+    assert OT.bez_dividendov(vorota[2], bd) is False and OT.bez_dividendov(vorota[0], bd) is True
+
+    def prover():
+        t = tab(reestr, vorota, peresch=per)
+        i = t.index("Отбор: как открыто / с дивидендами")
+        assert yach("Шарп", "0,40", "0,40", "1,20", "2,00") in t[i:]                        # S5 с див. = число открытия; S6 — пересчёт
+        assert "пересчёт кодом abcd1234" in t[i:]
+        assert not any("S5 отб. прежним кодом" in x for x in t)
+        assert "  S5 кр.8, S6 кр.8, S6 отб." in t                                           # S5 отб. в «без див.» не назван
+        a, b = OT._pok(vorota[2], "V"), OT._pok(per[0], "V")
+        assert f"Мера пары отбора с дивидендами, %: {OT._m(P.Pokaz.mera_pary(a, b))}" in t
+    prover()
+    monkeypatch.setattr(OT, "bez_dividendov", lambda v, bd: v.get("sha_koda") != "sha-1")   # мутант: сравнение с текущим sha_koda
+    with pytest.raises(AssertionError):
+        prover()
