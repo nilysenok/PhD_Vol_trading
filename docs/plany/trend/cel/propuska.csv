@@ -28,3 +28,21 @@ data,s3,s4,proveril
 2026-12-06,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv,П18 П18б
 2026-12-06,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dvs,S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs,П18 П18б
 2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top3wNu+exd,П18 П18б
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top1wNu+dv,S4-H4-p40-m3-L-f0+lm63top1wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+dm63a63top2wNu+dv,S4-H4-p40-m3-L-f0+lm63top2wNu+dv,П19
+2026-12-06,S3-H1-N100-MN-L-f0+cfyx2+lm63top3wNu+dv,S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top1wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top1wNu+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-Dh-p10-m4-J252+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-Dh-p10-m4-J252+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top3wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top2wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H4-p40-m3-L-f0+lm63top2wNu+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv,П19
+2026-12-06,S3-H1-N50-MN-L-f0+lm63top3wNu+exd,S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd,П19
