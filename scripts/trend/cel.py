@@ -29,6 +29,7 @@ import cel_cmd7 as C7  # noqa: E402
 import cel_cmd8 as C8  # noqa: E402
 import cel_cmd9 as C9  # noqa: E402
 import cel_cmd10 as C10  # noqa: E402
+import cel_cmd11 as C11  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -120,6 +121,8 @@ def cmd_doc():
     if msg := C9.doc9_all():
         print(msg)
     if msg := C10.doc10_all():
+        print(msg)
+    if msg := C11.doc11_all():
         print(msg)
 
 
@@ -237,11 +240,11 @@ def save_series4(mk, df):
 
 def cmd_run(what):
     runs = {"krug2": cmd_run2, "krug3": cmd_run3, "krug4": cmd_run4, "krug5": C5.cmd_run5, "krug6": C6.cmd_run6, "krug7": C7.cmd_run7, "krug8": C8.cmd_run8, "krug9": C9.cmd_run9,
-            "krug10": C10.cmd_run10}                                           # Л32: круг 10 — `cel_cmd10.py`
+            "krug10": C10.cmd_run10, "krug11": C11.cmd_run11}                  # Л32: круг 10 — `cel_cmd10.py`; Л34: круг 11 — `cel_cmd11.py`
     if what in runs:
         return runs[what]()
     if what != "krug1":
-        raise SystemExit("--run: krug1 … krug10")
+        raise SystemExit("--run: krug1 … krug11")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -382,7 +385,7 @@ def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
         df_full0 = R.read_reestr()                                             # круги 1–7 (круг 8 документы кругов 1–7 не меняет)
-        df_all8 = R.read_reestr(last_krug=10)                                  # все строки (круг 9 — Л30, круг 10 — Л32); документ круга 8 — по строкам кругов 1–8
+        df_all8 = R.read_reestr(last_krug=11)                                # все строки (круг 9 — Л30, круг 10 — Л32); документ круга 8 — по строкам кругов 1–8
         d8 = R8.split8(df_all8)[1]
         df_full, d7 = R7.split7(df_full0)                                      # документы и проверки кругов 1–6 — по строкам кругов 1–6 (как до круга 7)
         df_all, d6 = R6.split6(df_full)                                        # документы и проверки кругов 1–5 — по строкам кругов 1–5 (как до круга 6)
@@ -431,9 +434,9 @@ def cmd_check():
             bad += C8.check_reestr8(df_full0, d8)
             if not bad:
                 bad += C8.check_doc8(R.read_reestr(last_krug=8))
-        bad += C9.check9() + C10.check10()                                     # круг 9 (Л30), круг 10 (Л32): реестр, документ
+        bad += C9.check9() + C10.check10() + C11.check11()                                  # круг 9 (Л30), круг 10 (Л32): реестр, документ
     if R.REESTR.exists():
-        bad += KALCHK.check_kal(R.read_reestr(last_krug=10))             # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
+        bad += KALCHK.check_kal(R.read_reestr(last_krug=11))             # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     bad += ITOG2.check_itog2()                                                 # Л33: итог кругов 8–10 (CEL_ITOG2.md, itog2/gate_calc.json, строки Л33 журнала просмотров)
     rows = V.read_rows(V.VOROTA)
