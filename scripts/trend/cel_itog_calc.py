@@ -84,12 +84,21 @@ def append_journal(path, rows):
         w.writerows(rows)
 
 
-def read_journal(path):
+L33_TAG = "Л33:"            # метка в столбце `param` строк итога 2 (Л33, `cel_itog2_gate`): журнал общий, итог Т-004 (`CEL_ITOG.md`, `--check`, тесты Л26) эти строки не видит
+
+
+def read_journal_all(path):
+    """Все строки журнала просмотров устойчивости (Т-004 и Л33)."""
     p = Path(path)
     if not p.exists():
         return []
     with open(p, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def read_journal(path):
+    """Строки журнала просмотров итога Т-004 (без строк Л33, метка `L33_TAG` в `param`)."""
+    return [r for r in read_journal_all(path) if not r["param"].startswith(L33_TAG)]
 
 
 def run_shifts(mk, kr, pts, journal, now=None, cache=None):
