@@ -42,7 +42,7 @@
 | 7 | Открытие проверки | `python3 scripts/diap/c.py --vorota <№ строки реестра>` (по одному) | замок → git-коммит замка → чтение → `vorota.csv`, папка, `vorota_pechat.csv` → коммит результата |
 | 8 | Таблица владельца | `python3 scripts/diap/c.py --otchet` | `cel/otchet.md` (строки ≤ 60 знаков) |
 | 9 | Пакет лучшего варианта | `python3 scripts/diap/luchshij_c.py --luchshij`; устойчивость — `--ustoj <№>` (по разрешению) | `cel/luchshij*.md/csv`, `ustoj_prosmotry.csv` |
-| 10 | Сверка | `python3 scripts/diap/c.py --check` (код 0/1: печать, git, пересчёт реестра, сверка открытий, ворота); открытия, сделанные до Ц7а, — один раз `c.py --pechat-vorot` | код 0 |
+| 10 | Сверка | `python3 scripts/diap/c.py --check` (код 0/1: печать, git, пересчёт реестра, сверка открытий, ворота); открытия, сделанные до Ц7а, — один раз `c.py --pechat-vorot`; стресс-допуск — `python3 scripts/diap/c_stress.py C9 --check`; пакет лучшего варианта — `python3 scripts/diap/luchshij_c.py --luchshij --check`; тесты — `python3 -m pytest tests/diap -q -k test_c_` | код 0 у каждой |
 
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
