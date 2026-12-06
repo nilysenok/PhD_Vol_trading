@@ -1,0 +1,22 @@
+{
+  "id": "Q08",
+  "opisanie": "Q08 (div_razryv): закрытие дивидендного разрыва, ТФ 1d, стороны — длинные; `den = osnovnaya`; min_dolya 0,02, сдвиг 1, min_razryv 0,5; S1 — выход по уровню (cel 1,0), S2 — по средней (окно 20); время 20 дней; тренд — нет, рынок — нет",
+  "semejstvo": "div_razryv",
+  "ogovorka": "вариант закрытия дивидендного разрыва: см. оговорку KARTOCHKA_15",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "razryv_div": {"min_dolya": 0.02, "sdvig": 1, "min_razryv": 0.5, "vyhod": "uroven", "cel": 1.0, "okno": 20},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0, "max_bar": 20},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "razryv_div": {"min_dolya": 0.02, "sdvig": 1, "min_razryv": 0.5, "vyhod": "srednyaya", "cel": 1.0, "okno": 20},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0, "max_bar": 20},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
