@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_bd as BD  # noqa: E402
 import cel_itog_lib as L  # noqa: E402
 import cel_kal as K  # noqa: E402
 import cel_metr as M  # noqa: E402
@@ -38,8 +39,16 @@ def cell(r, s, key, f):
     return "-" if x == "" else format(float(x) * (100 if key in PCT else 1), f)
 
 
-def open_block(num, ks, old_mp, old_pl):
-    """Строки блока открытия (≤ 60 знаков): мера пары и планка основного периода (рядом прежние), блоки S3 и S4 в двух периодах рядом, строка января–февраля 2026 (за период, не в год)."""
+def bd_lines(bd):
+    """Л31а: у пары с дивидендами под блоком — «без дивидендов»: Шарп и доходность в год основного периода (03.01.2022 … 03.02.2026) основ обеих стратегий (`vorota_bd.csv`); две строки ≤ 60 знаков."""
+    r = bd[K.MAIN]
+    cells = [f"{s} {cell(r, s, 'sharpe', '.3f')}/{cell(r, s, 'ret_k', '.2f')}" for s in K.STRATS]
+    return ["без дивидендов: Шарп / доходность %/г", "  " + "  ".join(cells)]
+
+
+def open_block(num, ks, old_mp, old_pl, bd=None):
+    """Строки блока открытия (≤ 60 знаков): мера пары и планка основного периода (рядом прежние), блоки S3 и S4 в двух периодах рядом, строка января–февраля 2026 (за период, не в год);
+    у пары с дивидендами (bd — {период: строка `vorota_bd.csv`}) — ещё строки «без дивидендов»."""
     a, b, j = ks["2022_2026"], ks["2022_2025"], ks["2026"]
     lines = [f"№{num}  мера пары {SV.pc(a['mera_pair_k'])} % (было {SV.pc(old_mp)})  планка {int(float(a['planka_k']))} (было {old_pl})",
              f"{'':<10}{'S3 22-26':>9}{'S3 22-25':>9}  {'S4 22-26':>9}{'S4 22-25':>9}"]
@@ -49,7 +58,7 @@ def open_block(num, ks, old_mp, old_pl):
     lines.append(f"2026: {j['n_ses']} сессий, за период (не в год), без Шарпа:")
     for s in K.STRATS:
         lines += [f"{s} дох {cell(j, s, 'ret_per', '.2f')}% сд {cell(j, s, 'ntr', '.1f')} эксп {cell(j, s, 'expo', '.1f')}%", f"   просад {cell(j, s, 'dd', '.1f')}% дней+ {cell(j, s, 'wr_t', '.1f')}%"]
-    return lines
+    return lines + (bd_lines(bd) if bd else [])
 
 
 def best_num_k(kmap):
@@ -88,9 +97,12 @@ def target_line(kmap):
             f"на календарной шкале были бы {t3 * f:.2f} / {t4 * f:.2f} % (справочно; цели не пересчитаны, мера считается по напечатанным).")
 
 
-def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None):
+def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None, bdrows=()):
     """(текст, числа, строки таблицы) — чистая функция от файлов. only — множество номеров открытий для таблицы (короткий режим), None — все."""
     dops, kmap = SV.dop_by_num(dop_rows), by_num(krows)
+    bdmap = {}
+    for x in bdrows:
+        bdmap.setdefault(x["num"], {})[x["period"]] = x
     shown = [r for r in rows if only is None or int(r["num"]) in only]
     table, changed = [], []
     for r in rows:
@@ -99,7 +111,7 @@ def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None):
         if new_pl != old_pl:
             changed.append(f"№{r['num']}: {old_pl} → {new_pl}")
         if r in shown:
-            table += ([""] if table else []) + open_block(r["num"], kmap[r["num"]], old_mp, old_pl)
+            table += ([""] if table else []) + open_block(r["num"], kmap[r["num"]], old_mp, old_pl, bdmap.get(r["num"]))
     att_lines, attempts = SV.attempts_table(reestr, len(rows))
     num = best_num_k(kmap)
     dsr = dsr_best(num, rows, loader, kr, attempts)
@@ -118,7 +130,7 @@ def build_svod_k(reestr, rows, dop_rows, krows, loader, kr, only=None):
            "## Открытия ворот: два периода рядом (по паре блоки S3 и S4)", "",
            "22-26 — основной период, 03.01.2022 … 03.02.2026 (мера, планка и выбор — по нему); 22-25 — 03.01.2022 … 30.12.2025 («как в печати»). Доходность и сделки «в год» — на календарной шкале "
            "(4 + 34/365 и 4 года), «Шарп кал.» — справочно (Шарп × √(сессий / лет / 252)); просадка — по правилу (среднее по бумагам). Строка 2026 — 01.01 … 03.02.2026, по ней ничего не выбирается. "
-           f"Показаны: {scope}.", "", "```", *table, "```", "", target_line(kmap), "", plan, "",
+           f"Показаны: {scope}." + (" Под блоком пары с дивидендами — «без дивидендов»: Шарп и доходность в год той же точки без дивидендов (`cel/vorota_bd.csv`)." if bdmap else ""), "", "```", *table, "```", "", target_line(kmap), "", plan, "",
            "Имена открытых точек:", "", "```", *SV.names_lines(shown), "```", "",
            "## Число 1. Попытки и открытия нарастающим итогом", "", "```", *att_lines, "```", "",
            "Попытки — строки реестра разработки (все точки, включая 4 повтора `+r7`) плюс 80 вариантов Т-003; открытия — строки `cel/vorota.csv`.", "",
@@ -147,7 +159,8 @@ def cmd_svod_k(path=SV.SVOD, krug=None, nomera=None):
     reestr, rows = R.read_reestr(last_krug=9), V.read_rows(V.VOROTA)
     if only is not None and not only <= {int(r["num"]) for r in rows}:
         raise SystemExit(f"--nomera {nomera}: нет таких открытий (есть 1–{len(rows)})")
-    text, nums, _ = build_svod_k(reestr, rows, V.read_dop(R.CEL / V.DOP_NAME)[1], K.read_csv_rows(R.CEL / K.NAME), lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss(), only)
+    text, nums, _ = build_svod_k(reestr, rows, V.read_dop(R.CEL / V.DOP_NAME)[1], K.read_csv_rows(R.CEL / K.NAME), lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss(), only,
+                              BD.read_bd(R.CEL / BD.NAME))
     too_long = [x for x in SV.fenced_lines(text) if len(x) > WIDTH]
     if too_long:
         raise SystemExit(f"--svod: строки таблицы шире {WIDTH} знаков: {too_long[:2]}")

@@ -1,0 +1,113 @@
+"""Т-005, Л31а (П18, п. 1): «та же точка без дивидендов» рядом с точками круга 9, у которых есть дивиденды (CA `+dv`, CB `+dvs`, CC `+exd`, `+runA`, `+runB`). Карточка (круг 9): показатели точек с дивидендами
+считаются с дивидендами, рядом в таблицах — та же точка без дивидендов; повторно читать ворота ради неё нельзя, поэтому всё считается и сохраняется при открытии, в том же проходе по барам.
+Что сохраняется в `cel/vorota/<№>/` (`save_extra`, из `cel_vorota.eval_pair`): `<точка>.zach.parquet` — ряд зачислений дивидендов по дням (доходность точки с дивидендами минус доходность её же состояния без
+дивидендов, оба исполнения; позиции и комиссии — те же), `<основа>.parquet` — ряд точки-основы (столбец `base` реестра) на сырых ценах без зачислений (те же правила). Показатели основы в трёх периодах Т-006 —
+`cel/vorota_bd.csv` (только дописывание; столбцы `vorota_k.csv` плюс `S3_base`, `S4_base`): у стратегии без дивидендов в паре «основа» — сама точка. Всё из сохранённых рядов, бары ворот не читаются."""
+from __future__ import annotations
+
+import csv
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_grid9 as G9  # noqa: E402
+import cel_kal as KAL  # noqa: E402
+import cel_run as R  # noqa: E402
+import cel_run8 as R8  # noqa: E402
+import cel_run9 as R9  # noqa: E402
+
+NAME = "vorota_bd.csv"
+HEAD = KAL.HEAD + ["S3_base", "S4_base"]
+FAMS = ("CA", "CB", "CC")          # семейства круга 9 с дивидендами (CD — внутридневные правила без дивидендов)
+
+
+def div_base(pt):
+    """Имя точки-основы без дивидендов у точки с дивидендами (круг 9, CA, CB, CC), у остальных точек — None."""
+    return pt.base if isinstance(pt, G9.P9) and pt.fam in FAMS else None
+
+
+def no_div_market(mk):
+    """Тот же рынок без поля дивидендов: цены, скорректированный ряд сигнала, маски отсечки — прежние, доходность — без зачислений."""
+    return replace(mk, bars={tf: {t: replace(b, div=None) for t, b in per.items()} for tf, per in mk.bars.items()})
+
+
+def base_wides(bundle, pt):
+    """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
+    return R9.wides9(bundle, G9.all_by_name9()[pt.base])
+
+
+def credit_wides(bundle, pt, wc, wn):
+    """Пара Wide зачислений дивидендов точки: доходность `wc`, `wn` точки минус доходность её состояния на рынке без дивидендов (состояния — из кэша точки, сигнал дивидендами не меняется)."""
+    kind = R9.kind_of(pt)
+    w0c, w0n = R8.wides8(no_div_market(bundle.market(kind)), G9.all_by_name9()[pt.src], None, bundle.cache(kind))
+    return replace(wc, G=wc.G - w0c.G), replace(wn, G=wn.G - w0n.G)
+
+
+def save_extra(bundle, pt, wc, wn, outdir, win):
+    """При открытии: у точки с дивидендами — ряд зачислений и ряд основы в `outdir`; у остальных ничего (поведение прежнее)."""
+    base = div_base(pt)
+    if base is None:
+        return
+    zc, zn = credit_wides(bundle, pt, wc, wn)
+    R.save_series(Path(outdir) / f"{pt.name}.zach.parquet", zc, zn, win)
+    bc, bn = base_wides(bundle, pt)
+    R.save_series(Path(outdir) / f"{base}.parquet", bc, bn, win)
+
+
+def bd_names(row):
+    """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
+    pts = G9.all_by_name9()
+    base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
+    return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
+
+
+def opening_rows(row, series_dir, kr):
+    """Три строки `vorota_bd.csv` открытия (формат `vorota_k.csv` + имена основ) по сохранённым рядам основ."""
+    names = bd_names(row)
+    out = KAL.opening_rows({**row, "s3": names["S3"], "s4": names["S4"]}, series_dir, kr)
+    return [{**x, "s3": row["s3"], "s4": row["s4"], "S3_base": names["S3"], "S4_base": names["S4"]} for x in out]
+
+
+def wanted(vorota_rows, root, kr):
+    """Строки файла по открытиям `vorota.csv`, у которых в паре есть точка с дивидендами (в порядке открытий и периодов)."""
+    return [{k: KAL.fmt(v) for k, v in x.items()} for r in vorota_rows if bd_names(r) for x in opening_rows(r, Path(root) / r["num"], kr)]
+
+
+def read_bd(path):
+    return KAL.read_csv_rows(path)
+
+
+def backfill_bd(vorota, bdfile=None, series_root=None, kr=None):
+    """Дописать в `vorota_bd.csv` три строки каждому открытию с дивидендной точкой, которого там ещё нет (прежние строки не меняются; файл создаётся при первом таком открытии). Возвращает число открытий."""
+    vorota = Path(vorota)
+    bdfile = Path(bdfile) if bdfile is not None else vorota.parent / NAME
+    root = Path(series_root) if series_root is not None else vorota.parent / "vorota"
+    if kr is None:
+        import chest_lib as CL
+        kr = CL.kr_diss()
+    done = {r["num"] for r in read_bd(bdfile)}
+    rows = [r for r in KAL.read_csv_rows(vorota) if r["num"] not in done]
+    new = wanted(rows, root, kr)
+    if new:
+        fresh = not bdfile.exists()
+        with open(bdfile, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=HEAD, restval="")
+            if fresh:
+                w.writeheader()
+            w.writerows(new)
+    return len({x["num"] for x in new})
+
+
+def check_bd(vorota, bdfile, kr):
+    """`--check`: строки `vorota_bd.csv` равны пересчёту по сохранённым рядам основ; у каждого открытия с дивидендной точкой — три строки в порядке периодов; открытий без дивидендных точек в файле нет."""
+    import cel_kalchk as KC
+    root = Path(vorota).parent / "vorota"
+    try:
+        want = wanted(KAL.read_csv_rows(vorota), root, kr)
+    except (FileNotFoundError, OSError) as e:
+        return [f"vorota_bd.csv: нет сохранённого ряда основы ({e})"]
+    got = read_bd(bdfile)
+    if [(r["num"], r["period"]) for r in got] != [(r["num"], r["period"]) for r in want]:
+        return [f"vorota_bd.csv: строки {len(got)} не равны ожидаемым {len(want)} (три на открытие с дивидендной точкой)"]
+    return [f"vorota_bd.csv: открытие {g['num']} {g['period']} {c}: {g[c]} != {x[c]}" for g, x in zip(got, want) for c in HEAD if not KC.close(g[c], x[c])]

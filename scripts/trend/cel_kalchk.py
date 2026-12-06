@@ -92,4 +92,5 @@ def check_kal(df, vorota=None, kfile=None, kr=None):
     if kr is None:
         import chest_lib as CL
         kr = CL.kr_diss()
-    return check_reestr_k(df) + check_vorota_k(vorota, kfile, V.read_dop(Path(vorota).parent / V.DOP_NAME)[1], kr)
+    import cel_bd as BD
+    return check_reestr_k(df) + check_vorota_k(vorota, kfile, V.read_dop(Path(vorota).parent / V.DOP_NAME)[1], kr) + BD.check_bd(vorota, Path(vorota).parent / BD.NAME, kr)    # Л31а: и «без дивидендов»

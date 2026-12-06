@@ -24,6 +24,10 @@ SVOD = D.ROOT / "docs" / "issledovaniya" / "div_sverka_svod.csv"
 T1_FROM = np.datetime64("2023-07-31")                      # реестры с этой даты — расчёты T+1
 RUN_B_AFTER = 20                                           # runB: сессий после дня отсечки
 COLS = ["ticker", "record", "dps", "announce", "godna", "godna_korr"]
+# Единицы дивиденда: у VTBR цены ряда приведены поставщиком к единицам после обратного сплита 5000:1 (`data/corporate_actions.csv`, строка VTBR, 2024-07-15, `provider_adjusted`: «цены 2022 г. ~100 руб. уже
+# ретроспективно скорректированы»), а размер дивиденда в своде — в прежних единицах: у выплат с датой реестра раньше даты события он умножается на коэффициент (иначе доходность выплаты 0,0003 % вместо 1,3–6 %).
+UNIT_FIX = {"VTBR": (np.datetime64("2024-07-15"), 5000.0)}
+PLAUS = (0.0005, 0.40)                                     # допустимое отношение дивиденд / закрытие накануне дня отсечки: 0,05 % … 40 %
 
 
 def cut_date(mode):
@@ -39,8 +43,28 @@ def read_svod(mode, path=None):
             rec = pd.Timestamp(r["record_date"])
             if rec > last:
                 continue
-            rows.append((r["ticker"], rec, float(r["dps_rub"]), pd.Timestamp(r["announce_pit"]) if r["announce_pit"] else pd.NaT, int(r["godna"]), int(r["godna_korr"])))
+            rows.append((r["ticker"], rec, float(r["dps_rub"]) * unit_mult(r["ticker"], rec), pd.Timestamp(r["announce_pit"]) if r["announce_pit"] else pd.NaT, int(r["godna"]), int(r["godna_korr"])))
     return pd.DataFrame(rows, columns=COLS)
+
+
+def unit_mult(ticker, record):
+    """Множитель единиц дивиденда (`UNIT_FIX`): у бумаги с обратным сплитом — коэффициент для выплат с датой реестра раньше даты события, иначе 1."""
+    fix = UNIT_FIX.get(ticker)
+    return fix[1] if fix is not None and np.datetime64(record, "D") < fix[0] else 1.0
+
+
+def check_events(mk, ev):
+    """Проверка правдоподобия при загрузке: дивиденд / закрытие накануне дня отсечки в пределах `PLAUS` (0,05 % … 40 %), иначе явная ошибка с именем бумаги и датой реестра (не подавляется).
+    Выплаты, чей день отсечки вне ряда бумаги, не проверяются (в доходность они не входят)."""
+    for t, e in ev.items():
+        db = mk.bars["D"].get(t)
+        if db is None:
+            continue
+        g, ok = gap_index(db.days, e["cum"].values)
+        for gi, dps, rec in zip(g[ok], e["dps"].values[ok], e["record"][ok]):
+            r = dps / db.c[gi - 1]
+            if not PLAUS[0] <= r <= PLAUS[1]:
+                raise ValueError(f"{t}: дивиденд {dps:g} при закрытии накануне {db.c[gi - 1]:g} — {100 * r:.4g} % вне {100 * PLAUS[0]:g} … {100 * PLAUS[1]:g} % (реестр {rec.date()}); проверить единицы свода")
 
 
 def last_cum(record, cal):
@@ -140,13 +164,14 @@ def event_masks(mk, ev, kind):
     """Рынок с масками отсечки как события (поверх `with_dividends` с корректировкой): exd — состояние на последнем баре последнего дня с дивидендом и на всех барах, кроме последнего, дня отсечки равно 0
     (закрытие по последнему бару в обоих исполнениях; вновь вход — не раньше закрытия дня отсечки); runA — торгуется только от первой сессии после даты объявления до закрытия последнего дня с дивидендом
     (выход по закрытию); runB — от первой сессии после объявления до 20 сессий после дня отсечки включительно (выход по закрытию; дивиденд зачисляется). Для runA, runB — события с `godna` = 1; бумага без события
-    не торгует."""
+    не торгует. Л31а: у runA закрытие последнего дня с дивидендом каждой выплаты — вне позиции и при перекрытии окон (объявление следующей выплаты раньше этого дня), иначе дивиденд зачислялся."""
     bars = {tf: {} for tf in mk.bars}
     for tf, per in mk.bars.items():
         for t, b in per.items():
             days = mk.bars["D"][t].days if t in mk.bars["D"] else b.days
             e = ev.get(t)
             cm, xc, last = (np.ones(len(b.c)) if kind == "exd" else np.zeros(len(b.c))), np.zeros(len(b.c)), last_of_day(b)
+            cut = np.zeros(len(b.c), dtype=bool)                                    # runA: закрытие последнего дня с дивидендом каждой выплаты — вне позиции, даже если его захватило окно соседней выплаты
             if e is not None:
                 g, ok = gap_index(days, e["cum"].values)
                 for gi, ann, godna in zip(g[ok], e["announce"].values[ok], e["godna"].values[ok]):
@@ -162,5 +187,7 @@ def event_masks(mk, ev, kind):
                     win = (b.day > ann.astype("datetime64[D]")) & (b.day <= end)
                     cm[win & ~(last & (b.day == end))] = 1.0
                     xc[last & (b.day == end) & (cm == 0)] = 1.0
+                    cut |= last & (b.day == end) & (kind == "runA")
+            cm[cut], xc[cut] = 0.0, 1.0
             bars[tf][t] = replace(b, cm=cm, xc=xc * (cm == 0))
     return replace(mk, bars=bars)

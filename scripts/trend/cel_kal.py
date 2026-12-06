@@ -6,7 +6,9 @@
 Реестр (`--kal`): столбцы ret_k, tpy_k, mera_k, K_k дописываются во все строки (прежние не меняются); `ret` и `tpy` реестра — среднее по бумагам значений «сумма / (число дней бумаги / 252)»,
 поэтому пересчёт — множитель (среднее по бумагам число дней / 252) / 7; у IRAO в разработке на 10 дней меньше, множитель — не точный, отклонение от пересчёта по рядам проверяется (`--check`).
 Открытия (`--kal-vorota`): `cel/vorota_k.csv` — по открытию три строки period ∈ {2022_2026, 2022_2025, 2026}; всё — из СОХРАНЁННЫХ рядов `cel/vorota/<№>/` (бары ворот не читаются).
-Строка 2026 (27 сессий): Шарп, отставания, мера, планка и показатели «в год» пусты; доходность за период (не в год) и число сделок — столбцы ret_per и ntr."""
+Строка 2026 (27 сессий): Шарп, отставания, мера, планка и показатели «в год» пусты; доходность за период (не в год) и число сделок — столбцы ret_per и ntr.
+Л31а: вход в первый день окна считается, если окно начинается не с первого дня ряда бумаги (2026); у окон с начала ряда первый день не считается (как в основном показателе, `E[1:]`).
+`--kal-vorota` пересобирает файл целиком из сохранённых рядов (`rebuild_k`) и печатает изменившиеся ячейки прежних строк."""
 from __future__ import annotations
 
 import calendar
@@ -72,7 +74,8 @@ def stats_kal(w, rows, years, min_n=30):
         st = AI.ticker_stats(pos, gross)
         if w.scale != 1.0:                                                       # веса 1/N: просадка единичной позиции (как `cel_metr.ticker_rows`)
             st["max_dd_pct"] = AI.ticker_stats(pos / w.scale, gross / w.scale)["max_dd_pct"]
-        per.append({"ret": float((gross - dp * M.COMM).sum()) * 100, "ntr": float(w.E[m, j][1:].sum()), "expo": st["exposure"], "dd": st["max_dd_pct"], "wr": st["win_rate"],
+        lo = 1 if int(np.flatnonzero(m)[0]) == int(np.argmax(w.M[:, j])) else 0   # Л31а: первый день ряда бумаги не считается входом (как в основном показателе, `E[1:]`); у окна внутри ряда (2026) вход первого дня окна — вход
+        per.append({"ret": float((gross - dp * M.COMM).sum()) * 100, "ntr": float(w.E[m, j][lo:].sum()), "expo": st["exposure"], "dd": st["max_dd_pct"], "wr": st["win_rate"],
                     "inpos": bool((np.abs(pos) > 0).any())})
     if not per:
         return None
@@ -155,8 +158,32 @@ def backfill_k(vorota, kfile=None, series_root=None, kr=None):
     return len(new)
 
 
+def rebuild_k(vorota, kfile=None, series_root=None, kr=None):
+    """Пересобрать `vorota_k.csv` целиком из сохранённых рядов (файл производный от них; Л31а — после правки счёта сделок). Строки открытий, которых в файле ещё нет, дописываются. Возвращает
+    список изменившихся ячеек [(№, период, столбец, было, стало)] у прежних строк; значения сравниваются как текст файла."""
+    vorota = Path(vorota)
+    kfile = Path(kfile) if kfile is not None else vorota.parent / NAME
+    root = Path(series_root) if series_root is not None else vorota.parent / "vorota"
+    if kr is None:
+        import chest_lib as CL
+        kr = CL.kr_diss()
+    old = {(r["num"], r["period"]): r for r in read_csv_rows(kfile)}
+    new = [{k: fmt(v) for k, v in x.items()} for r in read_csv_rows(vorota) for x in opening_rows(r, root / r["num"], kr)]
+    changed = [(x["num"], x["period"], c, old[(x["num"], x["period"])].get(c, ""), x[c]) for x in new if (x["num"], x["period"]) in old for c in HEAD
+               if old[(x["num"], x["period"])].get(c, "") != x[c]]
+    with open(kfile, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=HEAD, restval="")
+        w.writeheader()
+        w.writerows(new)
+    return changed
+
+
 def cmd_kal_vorota():
-    print("vorota_k.csv: открытий дописано", backfill_k(R.CEL / "vorota.csv", R.CEL / NAME))
+    """`--kal-vorota`: пересборка `vorota_k.csv` из сохранённых рядов; печатает изменившиеся ячейки прежних строк."""
+    changed = rebuild_k(R.CEL / "vorota.csv", R.CEL / NAME)
+    print(f"vorota_k.csv пересобран из сохранённых рядов; изменено ячеек прежних строк: {len(changed)}")
+    for num, period, col, was, now in changed:
+        print(f"  открытие {num} {period} {col}: {was} -> {now}")
 
 
 # ───────────── реестр разработки ─────────────
