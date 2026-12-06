@@ -68,10 +68,14 @@ def test_csv_equals_parquet():
 
 def test_readme_sha_equal_files():
     txt = (S.RYADY / "README.md").read_text(encoding="utf-8")
+    lines = txt.splitlines()
+    # определение (журнал, 16:35): sha256 — списком «файл — sha256» в блоке кода; каждый файл назван ровно один раз
     for h in H:
         for e in ("parquet", "csv"):
             p = S.RYADY / X.name_t(h, e)
-            assert f"| `{p.name}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |" in txt
+            rows = [ln for ln in lines if ln.startswith(f"{p.name} — ")]
+            assert len(rows) == 1, f"{p.name} назван в README {len(rows)} раз(а), нужно ровно один"
+            assert rows[0] == f"{p.name} — {hashlib.sha256(p.read_bytes()).hexdigest()}"
     assert "val2018" in txt and "test2019" in txt and "8602" in txt
 
 

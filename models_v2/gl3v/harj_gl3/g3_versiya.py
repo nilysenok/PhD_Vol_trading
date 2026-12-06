@@ -49,6 +49,13 @@ def text(vid: str, tabs: dict, shas: dict) -> str:
             f"## Строка таблиц 3.1, 3.3, 3.5 — тест 2019 (отдельный прогон)\n\n{W.row135(tabs['T3_1_3_3_3_5'])}\n\n## Таблица 3.6\n\n{W.row36(tabs['T3_6'])}\n\n## Таблица 3.8\n\n{W.row38(tabs['T3_8'])}\n\n## Входы (sha256)\n\n{ins}\n")
 
 
+def check(vid: str, folder: Path, dest: Path) -> int:
+    """Пересборка в памяти и побайтная сверка с файлами `dest` (таблицы и `GLAVA3.md`); ничего не пишет; код 1 при расхождении. Прочие файлы `dest` (пакет итога) не смотрит."""
+    bad = [n for n, t in assemble(vid, folder)["files"].items() if not (dest / n).is_file() or (dest / n).read_bytes() != t.encode("utf-8")]
+    print("check: ок" if not bad else "check: расхождения с пересборкой: " + ", ".join(bad))
+    return 1 if bad else 0
+
+
 def out(vid: str, folder: Path, dest: Path) -> int:
     b = assemble(vid, folder)
     dest.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 """HARJ-OKNO, показатели на синтетике с известным ответом: у всех 17 бумаг одинаковые строки, потеря QLIKE строки = r − ln r − 1 задана через r = rv/f (r = e → e − 2; r = 1 → 0; r = 2 → 1 − ln 2; r = ½ → ln 2 − ½).
-Год — по дате прогноза (строка с датой 30.12.2025 и целью в январе 2026 — год 2025); период А не содержит 2026, период Б содержит; строка rv ≤ 0 не входит ни в потери, ни в долю замен.
-Мутанты: M10а год по дате цели, M10б 2026 входит в период А; M11 строки rv ≤ 0 в знаменателе доли замен; тест 2019 принимает только отдельный прогон; правила сверки с ожиданиями на границе."""
+Год — по дате прогноза (строка с датой 30.12.2025 и целью в январе 2026 — год 2025); период А не содержит 2026, период Б содержит; строка rv ≤ 0 не входит в потери, но входит в долю замен (замены / все строки ряда); среднее по годам — девять лет 2017–2025, 2026 отдельной строкой.
+Мутанты: M10а год по дате цели, M10б 2026 входит в период А; M11 доля замен по строкам rv > 0 (прежнее определение); тест 2019 принимает только отдельный прогон; правила сверки с ожиданиями на границе."""
 from __future__ import annotations
 
 import math
@@ -42,7 +42,8 @@ def build(extra_zero_rv: bool = True) -> dict:
 A_POOL = (2 * LOSS["e"] + 0.0 + LOSS["two"]) / 6
 B_POOL = (2 * LOSS["e"] + 0.0 + LOSS["two"] + 2 * LOSS["half"]) / 8
 A_MEAN_YEARS = (LOSS["e"] + 0.0 + LOSS["two"]) / 3
-B_MEAN_YEARS = (LOSS["e"] + 0.0 + LOSS["two"] + LOSS["half"]) / 4
+B_MEAN_YEARS = A_MEAN_YEARS  # определение (журнал, 16:35): среднее по годам — только годы 2017–2025 (здесь годы с данными: 2017, 2018, 2025); 2026 в него не входит
+B_MEAN_WITH_2026 = (LOSS["e"] + 0.0 + LOSS["two"] + LOSS["half"]) / 4  # прежнее определение (2026 — десятый год): теперь неверно
 
 
 def check_periods(R=None) -> None:
@@ -50,15 +51,26 @@ def check_periods(R=None) -> None:
     a, b, g = MK.row_period(R, 1, "A"), MK.row_period(R, 1, "B"), MK.row_2026(R, 1)
     assert abs(a["m17"] - A_POOL) < 1e-12 and abs(b["m17"] - B_POOL) < 1e-12, (a["m17"], A_POOL, b["m17"], B_POOL)
     assert abs(a["m17_sred_godovykh"] - A_MEAN_YEARS) < 1e-12 and a["n_let"] == 3, a
-    assert abs(b["m17_sred_godovykh"] - B_MEAN_YEARS) < 1e-12 and b["n_let"] == 4, b
-    assert abs(g["m17"] - LOSS["half"]) < 1e-12 and g["n_strok"] == 34 and g["n_bumag"] == 17, g
-    assert (a["n_strok"], b["n_strok"], a["n_zamen"], b["n_zamen"]) == (17 * 6, 17 * 8, 17, 17), (a, b)  # в А нет строк 2026; строка rv = 0 не считается
+    assert abs(b["m17_sred_godovykh"] - B_MEAN_YEARS) < 1e-12 and b["n_let"] == 3, b  # 2026 не входит: лет с данными 3, не 4
+    assert abs(b["m17_sred_godovykh"] - B_MEAN_WITH_2026) > 1e-2, "в среднее по годам попал неполный 2026 год"
+    assert abs(g["m17"] - LOSS["half"]) < 1e-12 and g["n_bumag"] == 17, g  # 2026 — отдельная строка со своим числом
+    assert (g["n_strok"], g["n_zamen"]) == (17 * 3, 17), g  # строки якоря 2026: две с потерей half и одна rv = 0 — все в знаменателе
+    assert (a["n_strok"], b["n_strok"], a["n_zamen"], b["n_zamen"]) == (17 * 6, 17 * 9, 17, 34), (a, b)  # в А нет строк 2026; в Б — все 9 строк бумаги, включая rv = 0
     y = MK.year_m17(MK.losses(MK.frames(R, 1, "B")), S.YEARS_B)
-    assert abs(y[2025] - LOSS["two"]) < 1e-12 and abs(y[2026] - LOSS["half"]) < 1e-12 and abs(y[2017] - LOSS["e"] + 2 * 0) < 1e-12 + 0, y
+    assert abs(y[2025] - LOSS["two"]) < 1e-12 and abs(y[2026] - LOSS["half"]) < 1e-12 and abs(y[2017] - LOSS["e"]) < 1e-12, y
 
 
 def test_periods_years_and_2026_row_known_answer():
     check_periods()
+
+
+def test_mean_of_years_excludes_incomplete_2026():
+    """Меняем только строки 2026 года: среднее по годам периода Б (девять лет 2017–2025) не двигается, строка 2026 — двигается."""
+    R = build()
+    R2 = {"full": R["full"], "y2026": {1: R["y2026"][1].assign(f=R["y2026"][1]["f"] * 3.0)}}
+    b, b2 = MK.row_period(R, 1, "B"), MK.row_period(R2, 1, "B")
+    assert b["m17_sred_godovykh"] == b2["m17_sred_godovykh"] and b["n_let"] == b2["n_let"] == 3
+    assert MK.row_2026(R, 1)["m17"] != MK.row_2026(R2, 1)["m17"]
 
 
 def test_m10a_year_by_target_date_is_caught():
@@ -79,19 +91,25 @@ def test_period_a_does_not_change_when_2026_rows_change():
     assert MK.row_period(R, 1, "A")["m17"] == MK.row_period(R2, 1, "A")["m17"] and MK.row_period(R, 1, "B")["m17"] != MK.row_period(R2, 1, "B")["m17"]
 
 
-def test_replacement_share_excludes_rv_nonpositive_rows():
+def test_replacement_share_is_over_all_rows_including_rv_nonpositive():
+    """Определение (журнал, 16:35): доля замен = замены / ВСЕ строки ряда за период, включая строки rv ≤ 0 (в знаменателе и числителе)."""
     R = build()
     r = MK.repl_stat(pd.concat([R["full"][1], R["y2026"][1]], ignore_index=True))
-    assert (r["n_zamen"], r["n_strok"]) == (17, 17 * 8) and abs(r["dolya_zamen_pct"] - 100.0 * 17 / (17 * 8)) < 1e-12, r  # замены: первая строка 2017 у 17 бумаг; строка rv = 0 (с заменой) не считается
+    # по бумаге: 6 строк full + 3 строки 2026 (в т. ч. одна rv = 0 с заменой) = 9; замены: первая строка 2017 и строка rv = 0 = 2
+    assert (r["n_zamen"], r["n_strok"]) == (34, 17 * 9) and abs(r["dolya_zamen_pct"] - 100.0 * 34 / 153) < 1e-12, r
+    n_rv0 = int((pd.concat([R["full"][1], R["y2026"][1]])["rv"] <= 0).sum())
+    assert n_rv0 == 17 and r["n_strok"] - n_rv0 == 17 * 8, "знаменатель обязан включать 17 строк rv = 0 (153, не 136)"
+    a = MK.repl_stat(R["full"][1])
+    assert (a["n_zamen"], a["n_strok"]) == (17, 17 * 6) and abs(a["dolya_zamen_pct"] - 100.0 * 17 / 102) < 1e-12, a
 
-    def mutant(fr):  # M11: знаменатель — все строки, включая rv ≤ 0
+    def mutant(fr):  # M11 (прежнее определение): доля по строкам rv > 0
         d = fr[fr["rv"] > 0]
-        return {"n_zamen": int(d["repl"].sum()), "n_strok": int(len(fr)), "dolya_zamen_pct": 100.0 * int(d["repl"].sum()) / len(fr)}
+        return {"n_zamen": int(d["repl"].sum()), "n_strok": int(len(d)), "dolya_zamen_pct": 100.0 * int(d["repl"].sum()) / len(d)}
 
     full_b = pd.concat([R["full"][1], R["y2026"][1]], ignore_index=True)
     assert mutant(full_b)["dolya_zamen_pct"] != r["dolya_zamen_pct"]
     with mock.patch.object(MK, "repl_stat", mutant):
-        assert killed(lambda: _assert_share(full_b, r)), "мутант «rv ≤ 0 в знаменателе» не пойман"
+        assert killed(lambda: _assert_share(full_b, r)), "мутант «доля по строкам rv > 0» не пойман"
 
 
 def _assert_share(fr: pd.DataFrame, want: dict) -> None:

@@ -5,13 +5,15 @@
   --krug N --check      пересборка и сверка выходов, реестра, счётчиков, code_sha (ничего не пишет; код 1 при расхождении)
   --krug N --perekod    перерегистрация кода после правки счётного модуля: пересчёт всех клеток круга новым кодом, побитная сверка рядов и чисел; запись в реестр только при полном совпадении (счётчики не растут)
   --sosedi ID           таблица соседей клетки по посчитанным клеткам кругов ≥ 12 и базовой
+  --sosedi ID --out ПРЕФИКС  то же в `ПРЕФИКС.md` (таблицы ≤ 60 знаков, имена номерами) и `ПРЕФИКС.csv`
+  --ryady ID --out КАТАЛОГ  ряды посчитанной клетки для пакетов по версии: копии full и теста 2019 (sha сверена с STUPENI.csv) и прогнозы 2026 (`k6_ryady`)
   --period-b ID [ID…]   период 2017 — 03.02.2026 для названных посчитанных клеток
 Режима «посчитать и показать без записи в реестр» нет. Неизвестный флаг — отказ без записи. Потоки задаёт вызывающий (OMP_NUM_THREADS=2)."""
 from __future__ import annotations
 
 import sys
 
-USAGE = "использование: python3 -m models_v2.gl3v.harj_centr (--krug N (--kletki | --reg | --all | --check | --perekod) | --sosedi ID | --period-b ID [ID…])"
+USAGE = "использование: python3 -m models_v2.gl3v.harj_centr (--krug N (--kletki | --reg | --all | --check | --perekod) | --sosedi ID [--out ПРЕФИКС] | --ryady ID --out КАТАЛОГ | --period-b ID [ID…])"
 
 
 def run(argv: list) -> int:
@@ -19,6 +21,18 @@ def run(argv: list) -> int:
 
     if len(argv) == 2 and argv[0] == "--sosedi":
         print(N.cmd_sosedi(argv[1]), end="")
+        return 0
+    if len(argv) == 4 and argv[0] == "--sosedi":
+        from . import k6_sosedi_md as SM  # noqa: PLC0415
+
+        print("\n".join(SM.cmd_out(argv[1], argv[3])))
+        return 0
+    if len(argv) == 4 and argv[0] == "--ryady":
+        from pathlib import Path  # noqa: PLC0415
+
+        from . import k6_ryady as RY  # noqa: PLC0415
+
+        print("\n".join(RY.collect(argv[1], Path(argv[3]))))
         return 0
     if len(argv) >= 2 and argv[0] == "--period-b":
         print("\n".join(PB.cmd_period_b(argv[1:])))
@@ -40,7 +54,7 @@ def run(argv: list) -> int:
 
 
 def main(argv: list) -> int:
-    ok = (len(argv) == 3 and argv[0] == "--krug" and argv[1].isdigit() and argv[2] in ("--kletki", "--reg", "--all", "--check", "--perekod")) or (len(argv) == 2 and argv[0] == "--sosedi") or (len(argv) >= 2 and argv[0] == "--period-b")
+    ok = (len(argv) == 3 and argv[0] == "--krug" and argv[1].isdigit() and argv[2] in ("--kletki", "--reg", "--all", "--check", "--perekod")) or (len(argv) == 2 and argv[0] == "--sosedi") or (len(argv) == 4 and argv[0] == "--sosedi" and argv[2] == "--out") or (len(argv) == 4 and argv[0] == "--ryady" and argv[2] == "--out") or (len(argv) >= 2 and argv[0] == "--period-b")
     if not ok:
         print(USAGE, file=sys.stderr)
         return 2

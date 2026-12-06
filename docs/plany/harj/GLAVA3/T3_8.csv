@@ -1,6 +1,6 @@
 # статус: разработка, после аудита; отложенная выборка (даты с 02.03.2026) не открывалась; данные до 03.02.2026
-# git: ea2f85d80
-# код harj_gl3 (sha256 g3_*.py): 4fde4691c72913fa0714f2de11e536177a1493892513f9aa489ceb6ffb44c5b1
+# git: cb7949582
+# код harj_gl3 (sha256 g3_*.py): b790aa70c722cd8782e3fd48c93a0bdfbc3de13316e70a71b7f5afd113c6bf24
 # входы (sha256): ryady/HARJ_K11.Jl15_h1.parquet=44f79a9669a7e6905780a5e31299e17a326eb08827eb8305324896b1599c153b; ryady/HARJ_K11.Jl15_h5.parquet=0eeddbad2152550688a68ace3d9f1d83628d42ea6cf3f3fdff09062882e31388; ryady/HARJ_K11.Jl15_h22.parquet=8584c5d62bf00c899e212d6ccd5550200165295470174ff25cd2fa19801945eb; T2019/K11.Jl15.T2019_h1.parquet=2c3a772bb0450fe8224a5e9164ee66deb29a3254635144ffe9e5d57432476afd; T2019/K11.Jl15.T2019_h5.parquet=b227fdc2fee1e7b74901591890aa869c8ec72e98afcb86ff79d1f29fcd05abfa; T2019/K11.Jl15.T2019_h22.parquet=fe91164b5e2d5067e673129b22ba17d496c801ffaafafbf574930de8913ef4a1; ITOG2/GODA.csv=7ce444d1840063212c221541be648c2178337a954108c2b674305532c5ec952c; TAB/TAB3_SNAPSHOT.json=816186cf661c129f8864b6ff1b867f8e500f70512b174158996e9a7a1b497787; TAB/TAB_ITOG_3.2.csv=33665b7f44cdac07fdb9fd6c2afb931a7a81abc7588e863cd9cec2c7b6c68805; moex_volatility/data/features/features_all.parquet=e8ce91413d0a808dcd1465dca69aa678906d2b946d334bb107b6c742aa8f8262
 таблица,строка,показатель,единицы,h1,h5,h22
 3.8,HAR-J,QLIKE (М17 full),б/р,0.4892038791108327,0.7273147895743859,0.884316367093974

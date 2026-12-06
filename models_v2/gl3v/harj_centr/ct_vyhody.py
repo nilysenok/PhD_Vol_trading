@@ -46,9 +46,25 @@ def rule_text(n: int) -> str:
     S.die("в карточках кругов нет раздела «Правило выбора»")
 
 
-def table(head: list, rows: list) -> list:
-    L = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
-    assert all(len(x) <= WIDTH for x in L), "таблица шире 60 знаков"
+def _lines(head: list, rows: list) -> list:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
+
+
+def table(head: list, rows: list, ic: int | None = None) -> list:
+    """Строки таблицы. Столбец `ic` — имя клетки: если хотя бы одна строка шире 60 знаков, в таблице вместо имени номер строки (столбец «№»; если первый столбец уже «#» — имени нет вовсе),
+    а под таблицей — список «номер — имя клетки». Когда всё помещается, вывод прежний."""
+    L = _lines(head, rows)
+    if ic is not None and any(len(x) > WIDTH for x in L):
+        nums = [str(i + 1) for i in range(len(rows))]
+        if ic == 1 and head[0] == "#":
+            h2, r2 = [x for j, x in enumerate(head) if j != ic], [[x for j, x in enumerate(r) if j != ic] for r in rows]
+        else:
+            h2, r2 = ["№" if j == ic else x for j, x in enumerate(head)], [[nums[i] if j == ic else x for j, x in enumerate(r)] for i, r in enumerate(rows)]
+        L = _lines(h2, r2) + [""] + [f"{n} — {r[ic]}" for n, r in zip(nums, rows)]
+        tab = L[: len(rows) + 2]
+    else:
+        tab = L
+    assert all(len(x) <= WIDTH for x in tab), "таблица шире 60 знаков"
     return L
 
 
@@ -62,13 +78,13 @@ def vybor_md(n: int, df: pd.DataFrame, comp: dict, n_cells: int, bad: list) -> s
     k = sel["kand"]
     L += [f"3. Наименьшая D среди кругов 12–{n}: {f(sel['dmin'], 3)} %. Группа (D меньше наименьшей меньше чем на 0,10 п.п.): {len(sel['group'])}.", ""]
     shares = [(g, N.summary(N.rows_of(N.key_of_row(g), comp))) for g in sel["group"][:TOP]]
-    L += table(["id", "D, %", "±2", "±3", "лагов"], [[g["id"], f(g["D_%"]), f(100 * s["dolya2"], 0), f(100 * s["dolya3"], 0), str(len(N.key_of_row(g)[1]))] for g, s in shares])
+    L += table(["id", "D, %", "±2", "±3", "лагов"], [[g["id"], f(g["D_%"]), f(100 * s["dolya2"], 0), f(100 * s["dolya3"], 0), str(len(N.key_of_row(g)[1]))] for g, s in shares], 0)
     sm = N.summary(N.rows_of(N.key_of_row(k), comp))
     L += ["", f"4. Кандидат: **{k['id']}** — D = {f(k['D_%'], 3)} %, D_Б = {f(k['D_B_%'], 3)} %, планка {k['planka']}; K11.Jl15 остаётся базовой до решения владельца."]
     L += [f"5. Соседей {sm['vsego']}, посчитано {sm['poschitano']}; в ±2 %: {sm['v2']} ({f(100 * sm['dolya2'], 1)} %); в ±3 %: {sm['v3']} ({f(100 * sm['dolya3'], 1)} %).",
           f"6. Остановка (планка 2 и все соседи посчитаны): {'да' if V.stop(sel, comp) else 'нет'}" + ("" if not sm["ne_poschitano"] else "; не посчитаны: " + ", ".join(f"{r['os']} {N.spec_of(r['key'])}" for r in sm["ne_poschitano"])) + ".", "",
           "## Вторая картина (справочно, кандидатом не считается)", ""]
-    L += table(["h", "клетка с наименьшей D_h", "D_h, %"], [[str(h), r["id"], f(d)] for h, (r, d) in V.second_picture(df).items()])
+    L += table(["h", "клетка с наименьшей D_h", "D_h, %"], [[str(h), r["id"], f(d)] for h, (r, d) in V.second_picture(df).items()], 1)
     return "\n".join(L) + "\n"
 
 
@@ -80,9 +96,9 @@ def rezultat_md(n: int, df: pd.DataFrame, comp: dict, schet: dict) -> str:
     top = cur.head(TOP)
     L = [first, "", f"# Круг {n}: шесть чисел, отклонения от целей, мера близости", "", "Цели: full 0,480; 0,740; 0,900 · тест 2019 (отдельный прогон) 0,297; 0,413; 0,456. Чтение А (каноническое): среднее по 17 бумагам, год даты прогноза 2017–2025. D — наибольшее по модулю из шести отклонений; D_Б — то же с тремя full в чтении Б. Не больше 40 лучших клеток по D; полная таблица — `STUPENI.csv`.", "",
          "## По D", ""]
-    L += table(["#", "id", "D, %", "D_Б, %", "пл."], [[str(i + 1), r["id"], f(r["D_%"]), f(r["D_B_%"]), str(r["planka"])] for i, r in enumerate(top.to_dict("records"))])
+    L += table(["#", "id", "D, %", "D_Б, %", "пл."], [[str(i + 1), r["id"], f(r["D_%"]), f(r["D_B_%"]), str(r["planka"])] for i, r in enumerate(top.to_dict("records"))], 1)
     for name, cols in (("full", [f"otkl_full_h{h}_%" for h in H]), ("тест 2019", [f"otkl_test2019_h{h}_%" for h in H])):
-        L += ["", f"## Отклонения {name}, %", ""] + table(["id"] + [f"{'F' if name == 'full' else 'T'}{h}" for h in H], [[r["id"]] + [f(r[c]) for c in cols] for r in top.to_dict("records")])
+        L += ["", f"## Отклонения {name}, %", ""] + table(["id"] + [f"{'F' if name == 'full' else 'T'}{h}" for h in H], [[r["id"]] + [f(r[c]) for c in cols] for r in top.to_dict("records")], 0)
     kr = schet["krugi"].get(str(n), {})
     L += ["", "## Счётчики", "", f"- просмотров full в круге: {kr.get('full_v_kruge')}; нарастающим итогом: {kr.get('full_nakopl')} (начало {schet['nachalo']['full']})",
           f"- актов теста 2019 в круге: {kr.get('t2019_v_kruge')}; нарастающим итогом: {kr.get('t2019_nakopl')} (начало {schet['nachalo']['t2019']}); уникальных пар: {kr.get('t2019_unikalnyh_par_nakopl')}",

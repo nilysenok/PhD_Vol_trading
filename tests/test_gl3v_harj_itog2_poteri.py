@@ -189,6 +189,7 @@ def test_no_dates_after_03_02_2026(kind, h):
 
 def test_sha256_equal_readme():
     readme = RYADY / "README.md"
+    # определение (журнал, 16:35): sha256 — списком «файл — sha256» в блоке кода; каждый файл назван ровно один раз
     lines = readme.read_text(encoding="utf-8").splitlines()
     for kind in KINDS:
         for h in H:
@@ -197,8 +198,9 @@ def test_sha256_equal_readme():
                 p = RYADY / n
                 assert p.exists(), f"файла нет: {n}"
                 sha = hashlib.sha256(p.read_bytes()).hexdigest()
-                rows = [ln for ln in lines if f"`{n}`" in ln and sha in ln]
-                assert rows, f"в README нет строки с `{n}` и sha256 {sha}"
+                rows = [ln for ln in lines if ln.startswith(f"{n} — ")]
+                assert len(rows) == 1, f"в README файл {n} назван {len(rows)} раз(а), нужно ровно один"
+                assert rows[0] == f"{n} — {sha}", f"sha256 {n} в README не равен sha256 файла {sha}"
 
 
 # ---- известный ответ формулы и положительный контроль эталона ----

@@ -44,10 +44,14 @@ def test_series_equal_pod_k11_to_1e12():
 
 def test_readme_sha_equal_files_and_names_present():
     txt = (S.RYADY / "README.md").read_text(encoding="utf-8")
+    lines = txt.splitlines()
+    # определение (журнал, 16:35): sha256 — списком «файл — sha256» в блоке кода; каждый файл назван ровно один раз
     for h in H:
         for e in ("parquet", "csv"):
             p = S.RYADY / X.name(h, e)
-            assert f"| `{p.name}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |" in txt
+            rows = [ln for ln in lines if ln.startswith(f"{p.name} — ")]
+            assert len(rows) == 1, f"{p.name} назван в README {len(rows)} раз(а), нужно ровно один"
+            assert rows[0] == f"{p.name} — {hashlib.sha256(p.read_bytes()).hexdigest()}"
     assert "`repl`" in txt and "признак замены" in txt and "HARJ_K11.Jl15_h22.parquet" in txt
 
 
