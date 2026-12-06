@@ -172,3 +172,40 @@ G33 (П9–П16). Независимая проверка каждого кру�
 CHECK: ручной — задания `zadaniya/P9…P16*.md`; сводка — `ZHURNAL.md`
 EXPECT: «можно открывать / верно» по каждому пункту либо замечания, внесённые в карточку и итог
 EVIDENCE: П9–П15 — см. журнал; П16 (итог, 18:46–18:55) — все числа итога воспроизведены своим кодом, расхождений нет; семь замечаний об оговорках внесены листом Л27 (19:04)
+
+## Т-005 (06.12.2026): продолжение кругов, ворота — выборка для отбора (круги 8–10)
+
+G34 (карточка). Новый порядок ворот и сетка каждого круга записаны и закоммичены до счёта.
+CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/CEL_KARTOCHKA.md | head -5` против времени первой строки круга в `docs/plany/trend/cel/reestr.csv` и строк `cel/vorota.csv`
+EXPECT: коммит сетки раньше счёта круга — для кругов 8, 9, 10
+EVIDENCE: pending
+
+G35 (Л28–Л30). Движок новых правил: без заглядывания; разработка не читает бары позже 30.12.2021.
+CHECK: `python3 scripts/trend/cel.py --check`
+EXPECT: `OK`; rc 0
+EVIDENCE: pending
+
+G36 (Л28–Л30). Реестр только дополняется.
+CHECK: `git diff 6b872b4db -- docs/plany/trend/cel/reestr.csv | grep -c '^-[^-]'`
+EXPECT: 0
+EVIDENCE: pending
+
+G37 (ворота). Каждое открытие — после независимой проверки и пропуска, один раз на пару.
+CHECK: `python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`
+EXPECT: `True 0`
+EVIDENCE: pending
+
+G38 (все листы Т-005). Тесты и неизменность кода диссертации.
+CHECK: `python3 -m pytest tests/test_trend_*.py -q; git status --short moex_volatility | wc -l`
+EXPECT: зелёный; 0
+EVIDENCE: pending
+
+G39 (П17–П19). Независимая проверка кандидатов каждого круга до открытия.
+CHECK: ручной — задания `zadaniya/P17…P19*.md`; сводка — `ZHURNAL.md`
+EXPECT: «можно открывать» по каждой открытой паре либо замечания, внесённые в карточку
+EVIDENCE: pending
+
+G40 (три числа Т-005). Сводка: попытки и открытия нарастающим итогом, DSR лучшего варианта, доля совпадения знака; таблица не шире 60 знаков.
+CHECK: `python3 scripts/trend/cel.py --svod | awk '{ if (length($0) > m) m = length($0) } END { print (m <= 60) ? "OK" : m }'`
+EXPECT: `OK`; rc 0
+EVIDENCE: pending
