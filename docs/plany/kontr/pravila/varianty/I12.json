@@ -1,0 +1,24 @@
+{
+  "id": "I12",
+  "opisanie": "I12 (1d_rezhim_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно отрасли (otrasli): окно 100, порог 2,0, время 10, тренд 200; режим реализованной волатильности: `dop.rezhim_vol_min = 1.0` (напряжённо)",
+  "semejstvo": "1d_rezhim_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_9",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "dop": {"rezhim_vol_min": 1.0},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "dop": {"rezhim_vol_min": 1.0},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

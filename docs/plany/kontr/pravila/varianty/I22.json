@@ -1,0 +1,24 @@
+{
+  "id": "I22",
+  "opisanie": "I22 (1d_obem_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно отрасли (otrasli): окно 100, порог 2,0, время 10, тренд 200; объём на баре сигнала меньше среднего за 20 баров («тихое отставание», `obem.max_obem`, доля 1,0)",
+  "semejstvo": "1d_obem_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_9",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "obem": {"max_obem": {"okno": 20, "doli": 1.0}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "obem": {"max_obem": {"okno": 20, "doli": 1.0}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

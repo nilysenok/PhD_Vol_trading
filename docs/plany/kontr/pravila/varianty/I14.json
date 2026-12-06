@@ -1,0 +1,24 @@
+{
+  "id": "I14",
+  "opisanie": "I14 (1d_otrasl_ans_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно отрасли (otrasli); ансамбль (`ansambl`): окно {50, 100} × порог {2,0; 2,5} × время {5, 10} — 8 членов; тренд 200",
+  "semejstvo": "1d_otrasl_ans_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_9",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "ansambl": {"vhod.okno": [50, 100], "vhod.porog": [2.0, 2.5], "vyhod.max_bar": [5, 10]}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "otrasli"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "ansambl": {"vhod.okno": [50, 100], "vhod.porog": [2.0, 2.5], "vyhod.max_bar": [5, 10]}
+  }
+}
