@@ -18,8 +18,8 @@ COLS_T = COLS + ["rol"]
 KINDS = ("full", "T2019")
 
 
-def name(kind: str, h: int, ext: str) -> str:
-    return f"HARJ_{S.SEL_ID}_POTERI_{kind}_h{h}.{ext}"
+def name(kind: str, h: int, ext: str, vid: str = None) -> str:
+    return f"HARJ_{vid or S.SEL_ID}_POTERI_{kind}_h{h}.{ext}"
 
 
 def cols(kind: str) -> list:
@@ -69,17 +69,17 @@ def rows_of(kind: str, fr: pd.DataFrame) -> pd.DataFrame:
     return X.frame_t(fr) if kind == "T2019" else X.frame(fr)
 
 
-def write(Zf: dict, Zt: dict, folder=None) -> dict:
-    """Пишет двенадцать файлов (parquet и csv; csv — полная точность, даты ГГГГ-ММ-ДД); возвращает {имя: sha256}."""
+def write(Zf: dict, Zt: dict, folder=None, vid: str = None) -> dict:
+    """Пишет двенадцать файлов (parquet и csv; csv — полная точность, даты ГГГГ-ММ-ДД); возвращает {имя: sha256}; `vid` — версия (по умолчанию базовая)."""
     folder = folder or S.RYADY
     folder.mkdir(parents=True, exist_ok=True)
     out = {}
     for kind, Z in (("full", Zf), ("T2019", Zt)):
         for h in S.HORIZONS:
             d = frame(rows_of(kind, Z[h]), kind)
-            d.to_parquet(folder / name(kind, h, "parquet"), index=False)
-            d.to_csv(folder / name(kind, h, "csv"), index=False, date_format="%Y-%m-%d")
-            out |= {n: X.sha(folder / n) for n in (name(kind, h, "parquet"), name(kind, h, "csv"))}
+            d.to_parquet(folder / name(kind, h, "parquet", vid), index=False)
+            d.to_csv(folder / name(kind, h, "csv", vid), index=False, date_format="%Y-%m-%d")
+            out |= {n: X.sha(folder / n) for n in (name(kind, h, "parquet", vid), name(kind, h, "csv", vid))}
     return out
 
 

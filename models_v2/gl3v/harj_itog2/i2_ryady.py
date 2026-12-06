@@ -12,8 +12,8 @@ from . import i2_metr as M, i2_spec as S
 COLS = ["ticker", "date", "tp", "f", "rv", "step", "repl"]
 
 
-def name(h: int, ext: str) -> str:
-    return f"HARJ_{S.SEL_ID}_h{h}.{ext}"
+def name(h: int, ext: str, vid: str = None) -> str:
+    return f"HARJ_{vid or S.SEL_ID}_h{h}.{ext}"
 
 
 def frame(fr: pd.DataFrame) -> pd.DataFrame:
@@ -26,8 +26,8 @@ COLS_T = COLS + ["rol"]
 ROL = {S.VAL_YEAR: "val2018", S.TEST_YEAR: "test2019"}
 
 
-def name_t(h: int, ext: str) -> str:
-    return f"HARJ_{S.SEL_ID}_T2019_h{h}.{ext}"
+def name_t(h: int, ext: str, vid: str = None) -> str:
+    return f"HARJ_{vid or S.SEL_ID}_T2019_h{h}.{ext}"
 
 
 def is_p(fname: str) -> bool:
@@ -48,29 +48,29 @@ def frame_t(fr: pd.DataFrame) -> pd.DataFrame:
     return d[COLS_T]
 
 
-def write_t(Zt: dict, folder=None) -> dict:
-    """Пишет шесть файлов отдельного прогона (parquet и csv); возвращает {имя файла: sha256}."""
+def write_t(Zt: dict, folder=None, vid: str = None) -> dict:
+    """Пишет шесть файлов отдельного прогона (parquet и csv); возвращает {имя файла: sha256}; `vid` — версия (по умолчанию базовая)."""
     folder = folder or S.RYADY
     folder.mkdir(parents=True, exist_ok=True)
     out = {}
     for h in S.HORIZONS:
         d = frame_t(Zt[h])
-        d.to_parquet(folder / name_t(h, "parquet"), index=False)
-        d.to_csv(folder / name_t(h, "csv"), index=False, date_format="%Y-%m-%d")
-        out |= {n: sha(folder / n) for n in (name_t(h, "parquet"), name_t(h, "csv"))}
+        d.to_parquet(folder / name_t(h, "parquet", vid), index=False)
+        d.to_csv(folder / name_t(h, "csv", vid), index=False, date_format="%Y-%m-%d")
+        out |= {n: sha(folder / n) for n in (name_t(h, "parquet", vid), name_t(h, "csv", vid))}
     return out
 
 
-def write(Zf: dict, folder=None) -> dict:
-    """Пишет parquet и csv (csv — полная точность, даты ГГГГ-ММ-ДД); возвращает {имя файла: sha256}."""
+def write(Zf: dict, folder=None, vid: str = None) -> dict:
+    """Пишет parquet и csv (csv — полная точность, даты ГГГГ-ММ-ДД); возвращает {имя файла: sha256}; `vid` — версия (по умолчанию базовая)."""
     folder = folder or S.RYADY
     folder.mkdir(parents=True, exist_ok=True)
     out = {}
     for h in S.HORIZONS:
         d = frame(Zf[h])
-        d.to_parquet(folder / name(h, "parquet"), index=False)
-        d.to_csv(folder / name(h, "csv"), index=False, date_format="%Y-%m-%d")
-        out |= {n: sha(folder / n) for n in (name(h, "parquet"), name(h, "csv"))}
+        d.to_parquet(folder / name(h, "parquet", vid), index=False)
+        d.to_csv(folder / name(h, "csv", vid), index=False, date_format="%Y-%m-%d")
+        out |= {n: sha(folder / n) for n in (name(h, "parquet", vid), name(h, "csv", vid))}
     return out
 
 
@@ -88,6 +88,11 @@ def csv_m17(h: int):
     return M.m17(read_csv(p)) if p.exists() else None
 
 
+def sha_list(shas: dict, pick) -> str:
+    """Список «файл — sha256» в блоке кода (не таблица: строка длиннее 60 знаков допустима) для файлов, отобранных `pick`."""
+    return "```\n" + "\n".join(f"{f} — {v}" for f, v in sorted(shas.items()) if pick(f)) + "\n```"
+
+
 def tp_2026(d: pd.DataFrame) -> int:
     """Строк с датой цели в 2026 году (даты прогноза ≤ 2025; цель закрыта в январе 2026)."""
     return int((d["tp"].dt.year >= 2026).sum())
@@ -98,10 +103,10 @@ def section_t(Zt: dict, shas: dict) -> str:
     fr = {h: frame_t(Zt[h]) for h in S.HORIZONS}
     cnt = ", ".join(f"h{h} {len(fr[h])} (val2018 {int((fr[h]['rol'] == 'val2018').sum())}, test2019 {int((fr[h]['rol'] == 'test2019').sum())})" for h in S.HORIZONS)
     q = {r: "; ".join(f"h{h} = {M.m17(fr[h][fr[h]['rol'] == r], years=[y]):.6f}" for h in S.HORIZONS) for y, r in ROL.items()}
-    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if is_t(f))
+    sh = sha_list(shas, is_t)
     return f"""## Отдельный прогон теста 2019 (ряды для сравнения с бустингами)
 
-Файлы `HARJ_{S.SEL_ID}_T2019_h{{1,5,22}}.parquet` и `.csv` (одни и те же данные) — прогнозы той же версии `{S.SEL_ID}`, но **отдельной оценкой**: модель по каждому тикеру учится один раз на парах с датой 2014–2017 и датой цели ≤ 31.12.2017 (окно 5,5 года от 31.12.2017 назад, без дефектных пар, ≥ 250 пар на бумагу), фильтр тот же; прогнозы 2018 года — валидация, 2019 — тест. Это НЕ строки 2018–2019 рядов full: там модель каждого года переоценивается скользящим окном (модель 2019 учится и на парах с целью в 2018), здесь оценка одна и ни одна пара с целью позже 2017 в обучение не входит. Данные 2020 и позже в файлах нет; отложенная выборка 2026 не открывалась.
+Файлы `HARJ_{S.SEL_ID}_T2019_h{{1,5,22}}.parquet` и `.csv` (одни и те же данные) — прогнозы той же версии `{S.SEL_ID}`, но **отдельной оценкой**: модель по каждому тикеру учится один раз на парах с датой 2014–2017 и датой цели ≤ 31.12.2017 (окно 5,5 года от 31.12.2017 назад, без дефектных пар, ≥ 250 пар на бумагу), фильтр тот же; прогнозы 2018 года — валидация, 2019 — тест. Это НЕ строки 2018–2019 рядов full: там модель каждого года переоценивается скользящим окном (модель 2019 учится и на парах с целью в 2018), здесь оценка одна и ни одна пара с целью позже 2017 в обучение не входит (на h пар на бумагу меньше, чем у модели 2019 ряда full, — отсюда разность двух оценок). Даты прогнозов в файлах — 2018–2019, даты целей доходят до начала 2020 года (последние дни 2019 года); отложенная выборка (с 02.03.2026) не открывалась.
 
 Столбцы, типы и порядок — как у рядов full (`ticker, date, tp, f, rv, step, repl`) плюс `rol` (строка): `val2018` — год даты прогноза 2018, `test2019` — 2019 (год по дате прогноза, как в таблицах итога; у строк января 2019 цель может быть в 2019, у конца 2019 — в начале 2020). `step` = 2019 у всех строк — единственный якорь оценки (в терминах full — модель года 2019, учится на t ≤ 31.12.2017; у строк 2018 года это тоже она, не «год даты»). Строк: {cnt}. Строки `rv` ≤ 0 в метрике исключаются функциями проекта, как у full.
 
@@ -116,8 +121,8 @@ print(m17_of(d[d["rol"] == "test2019"], "full", years=[2019]), m17_of(d[d["rol"]
 
 Ожидаемые М17: тест 2019 — {q['test2019']}; валидация 2018 — {q['val2018']}.
 
-| файл | sha256 |
-|---|---|
+Контрольные суммы sha256 (файл — сумма):
+
 {sh}
 
 """
@@ -138,7 +143,7 @@ def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int, extra: str = 
     n = ", ".join(f"h{h} {len(fr[h])}" for h in S.HORIZONS)
     k = ", ".join(f"h{h} {tp_2026(fr[h])}" for h in S.HORIZONS)
     rp = ", ".join(f"h{h} {int(fr[h]['repl'].sum())}" for h in S.HORIZONS)
-    sh = "\n".join(f"| `{f}` | `{v}` |" for f, v in sorted(shas.items()) if not is_t(f) and not is_p(f))
+    sh = sha_list(shas, lambda f: not is_t(f) and not is_p(f))
     return f"""# Ряды прогнозов HAR-J `{S.SEL_ID}` (full, 2017–2025)
 
 Спецификация: HAR-J, оценка по каждому тикеру отдельно (17 регрессий на горизонт и год, {ncoef} параметров на тикер), степень формы λ = {lam:g} (RV^λ на цели и на всех регрессорах; F = ŷ^(1/λ) после фильтра), скачки J_t и лаги 1 и 5, пересекающиеся окна компонент RV (день, 5 и 22 дня, кончаются днём t), скользящее окно оценки 5,5 года, переоценка раз в год (правило `diss`), фильтр карточки круга 3 (`docs/plany/harj/FILTR/PRAVILO_FILTRA.md`). Статус: разработка; отложенная выборка 2026 не открывалась.
@@ -147,15 +152,15 @@ def readme(Zf: dict, Zt: dict, shas: dict, lam: float, ncoef: int, extra: str = 
 
 `HARJ_{S.SEL_ID}_h{{1,5,22}}.parquet` и `.csv` (одни и те же данные; csv — полная точность `repr`, даты `ГГГГ-ММ-ДД`). Строк: {n}. **Замена файла образца без правки кода:** набор и порядок столбцов, типы и имена столбцов такие же, как у `docs/plany/harj/ITOG/ryady/HARJ_K5.k1-N-W6_h{{1,5,22}}.*`; меняется только имя версии в имени файла.
 
-| столбец | смысл |
-|---|---|
-| `ticker` | бумага (17 тикеров MOEX) |
-| `date` | дата прогноза t (информация до закрытия дня t включительно) |
-| `tp` | дата цели t⁺ — день t+h (h-й торговый день после t) |
-| `f` | прогноз RV дня t+h в тех же единицах, что `rv` (дневная RV как в панели проекта, не σ и не годовая); после фильтра |
-| `rv` | факт RV дня t+h; строки `rv` ≤ 0 в метрике исключаются функциями проекта |
-| `step` | якорь оценки: год, на котором оценена модель (= год даты прогноза) |
-| `repl` | **признак замены фильтром:** `True` — прогноз заменён на среднее цели обучения бумаги и якоря (границы — min и max цели обучения в шкале формы; ŷ ≤ 0 и не конечный ŷ тоже замена) |
+Столбцы (имя — смысл):
+
+- `ticker` — бумага (17 тикеров MOEX);
+- `date` — дата прогноза t (информация до закрытия дня t включительно);
+- `tp` — дата цели t⁺ — день t+h (h-й торговый день после t);
+- `f` — прогноз RV дня t+h в тех же единицах, что `rv` (дневная RV как в панели проекта, не σ и не годовая); после фильтра;
+- `rv` — факт RV дня t+h; строки `rv` ≤ 0 в метрике исключаются функциями проекта;
+- `step` — год прогнозов: модель этого года оценена по данным до конца Y−2 (год даты прогноза = `step`);
+- `repl` — **признак замены фильтром:** `True` — прогноз заменён на среднее цели обучения бумаги и якоря (границы — min и max цели обучения в шкале формы; ŷ ≤ 0 и не конечный ŷ тоже замена).
 
 ## Правило обучения
 
@@ -186,7 +191,7 @@ print(metr.m17_of(d[["date", "ticker", "rv", "f", "tp"]], "full"))  # {M.m17(fr[
 
 ## sha256
 
-| файл | sha256 |
-|---|---|
+Контрольные суммы (файл — сумма):
+
 {sh}
 """

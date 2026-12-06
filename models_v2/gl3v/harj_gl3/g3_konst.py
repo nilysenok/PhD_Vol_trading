@@ -19,7 +19,7 @@ LAST_2025 = pd.Timestamp("2025-12-31")
 ANCHOR_2026 = "2026-01-01"
 TRAIN_MAX_DATE_2026 = pd.Timestamp("2024-12-31")  # обучение якоря 2026: дата пары не позже
 TRAIN_MAX_TP_2026 = pd.Timestamp("2025-12-31")  # цель обучающей пары закрыта до 01.01.2026
-CODE_FILES = ("g3_konst", "g3_ohrana", "g3_metriki", "g3_god2026", "g3_obshie", "g3_vklad", "g3_tablicy", "g3_vyhod", "g3_tekst", "g3_komanda")
+CODE_FILES = ("g3_konst", "g3_ohrana", "g3_metriki", "g3_god2026", "g3_obshie", "g3_vklad", "g3_tablicy", "g3_vyhod", "g3_tekst", "g3_vidy", "g3_versiya", "g3_komanda")
 
 RYADY = S2.RYADY
 T2019_DIR = S2.OUT

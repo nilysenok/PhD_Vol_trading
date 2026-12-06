@@ -37,7 +37,7 @@ def assemble(panel: pd.DataFrame = None) -> dict:
     Z26, chk = G.forecasts_2026(p, c)
     Zf, Zt = load_series()
     CK = OB.common_keys()
-    tabs = {"T3_2": T.t32(Zf, Z26, OB.prev_version()), "T3_1_3_3_3_5": T.t135(Zt, Zf), "T3_6": T.t36(Zf), "T3_8": T.t38(Zf, CK)}
+    tabs = {"T3_2": T.t32(Zf, Z26, OB.prev_version()), "T3_1_3_3_3_5": T.t135(Zt, Zf), "T3_6": T.t36(Zf, Z26), "T3_8": T.t38(Zf, CK, Z26)}
     ctl = {"контрольные_числа": T.control_numbers(Zf, Zt), "GODA": T.check_goda(tabs["T3_2"]), "якорь_2025_макс_отн": G.control_2025(p, c), "якорь_2026": chk,
            "общие_ключи": {h: len(ix) for h, ix in CK.items()}, "общие_ключи_sha": OB.keys_sha(CK), "панель_последняя_дата": str(p["date"].max().date()), "панель_строк": int(len(p))}
     head = header(O.input_shas())

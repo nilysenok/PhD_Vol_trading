@@ -35,11 +35,20 @@ def dm_stat(d: np.ndarray, h: int, lag: int) -> dict:
         lrv = C.nw_lrv(d, lag)
     if not np.isfinite(mean):
         raise ValueError("DM: ряд d не конечен")
+    acf1 = acf_lag1(d)
     if not lrv > 0.0:
-        return {"T": T, "lag": lag, "mean_d": mean, "dm": NAN, "dm_hln": NAN, "p2": NAN}
+        return {"T": T, "lag": lag, "mean_d": mean, "dm": NAN, "dm_hln": NAN, "p2": NAN, "acf1": acf1}
     dm = mean / math.sqrt(lrv / T)
     hln = dm * C.hln_factor(T, h)
-    return {"T": T, "lag": lag, "mean_d": mean, "dm": dm, "dm_hln": hln, "p2": float(2.0 * sps.t.sf(abs(hln), T - 1))}
+    return {"T": T, "lag": lag, "mean_d": mean, "dm": dm, "dm_hln": hln, "p2": float(2.0 * sps.t.sf(abs(hln), T - 1)), "acf1": acf1}
+
+
+def acf_lag1(d: np.ndarray) -> float:
+    """Автокорреляция ряда d_t на лаге 1 (Пирсон по парам (d_t, d_{t+1})); NaN, если ряд постоянен или короче трёх."""
+    d = np.asarray(d, dtype=float)
+    if len(d) < 3 or np.ptp(d) == 0.0 or np.ptp(d[1:]) == 0.0 or np.ptp(d[:-1]) == 0.0:
+        return NAN
+    return float(np.corrcoef(d[1:], d[:-1])[0, 1])
 
 
 def d_card(L: pd.DataFrame) -> np.ndarray:
@@ -59,7 +68,7 @@ def project(L: pd.DataFrame, h: int) -> dict:
     with np.errstate(**QUIET):
         r = C.dm_from_d(D, h)
     p2 = NAN if r["degenerate"] else float(2.0 * sps.t.sf(abs(r["dm_hln"]), r["T"] - 1))
-    return {"T": r["T"], "lag": r["lag"], "mean_d": r["mean_d"], "dm": r["dm"], "dm_hln": r["dm_hln"], "p2": p2, "p1_proekt": r["p1"]}
+    return {"T": r["T"], "lag": r["lag"], "mean_d": r["mean_d"], "dm": r["dm"], "dm_hln": r["dm_hln"], "p2": p2, "p1_proekt": r["p1"], "acf1": acf_lag1(D)}
 
 
 def verdict(r: dict) -> str:
@@ -87,7 +96,9 @@ def dm_table(R: dict) -> pd.DataFrame:
             for p in MK.PERIODS:
                 L = pair_L(MK.frames(R[wid], h, p), MK.frames(R[S.BASE], h, p))
                 cnt = tickers_count(L, h)
-                for name, fn in (("карточка", card), ("проект", project)):
-                    r = fn(L, h)
+                pr, cd = project(L, h), card(L, h)
+                x = dm_stat(d_card(L), h, pr["lag"])  # ряд карточки с лагом проекта: показывает, как значимость зависит от выбора лага
+                cd |= {"dm_hln_lag_proekta": x["dm_hln"], "p2_lag_proekta": x["p2"]}
+                for name, r in (("карточка", cd), ("проект", pr)):
                     rows.append({"okno": wid, "h": h, "period": p, "variant": name, **r, "p1_proekt": r.get("p1_proekt", NAN), "znachimo": verdict(r), **cnt})
     return pd.DataFrame(rows)

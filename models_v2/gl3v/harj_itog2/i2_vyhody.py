@@ -6,25 +6,36 @@ import json
 
 import pandas as pd
 
-from . import i2_chtenie as C, i2_dannye as Dn, i2_filtr as F, i2_metr as M, i2_poteri as PT, i2_poteri_tekst as PX, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+from . import i2_chtenie as C, i2_dannye as Dn, i2_filtr as F, i2_g26 as G26, i2_metr as M, i2_period as P, i2_period2 as P2, i2_poteri as PT, i2_poteri_tekst as PX, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
 
 
 def csv(df: pd.DataFrame) -> str:
     return S.STATUS + "\n" + df.to_csv(index=False)
 
 
-def tables(Z: dict, lam: float, V: dict) -> dict:
-    """Таблицы итога; `V` — ряды строк сравнения (`i2_sravn_dann.load_all`)."""
+def period_tables(Z: dict, Z26: dict, V: dict = None, V26: dict = None) -> dict:
+    """Таблицы двух периодов рядом (`PERIOD_*.csv`; `i2_period`, `i2_period2`): шесть чисел, D и планки, по бумагам, по годам и янв–фев 2026, фильтр и доли замен, устойчивость; сравнение версий — если заданы `V`, `V26`."""
+    Zf, Zt = ({h: Z[(k, h)] for h in S.HORIZONS} for k in ("full", "test"))
+    Zd = {h: Z[("dev", h)] for h in S.HORIZONS} if ("dev", S.HORIZONS[0]) in Z else None
+    out = {"PERIOD_CHISLA.csv": P.chisla_table(Zf, Zt, Z26), "PERIOD_D.csv": P.d_table(Zf, Zt, Z26), "PERIOD_BUMAGI.csv": P.tickers_table(Zf, Z26, Zd), "PERIOD_GODA.csv": P.years_table(Zf, Z26),
+           "PERIOD_FILTR.csv": P.filter_table(Zf, Z26), "PERIOD_USTOJCH.csv": P2.ustojch_table(Zf, Zt, Z26)}
+    if V is not None:
+        out["PERIOD_SRAVNENIE.csv"] = P2.sravnenie_table(V, Z, Z26, V26 or {})
+    return out
+
+
+def tables(Z: dict, lam: float, V: dict, Z26: dict, V26: dict) -> dict:
+    """Таблицы итога; `V` — ряды строк сравнения (`i2_sravn_dann.load_all`); `Z26`, `V26` — якорь 2026 базовой и версий-клеток."""
     Zf, Zd, Zt = ({h: Z[(k, h)] for h in S.HORIZONS} for k in ("full", "dev", "test"))
     Fp, Tp = U.point(*U.frames(Z, S.FILTERS[0]))
     ex = [U.exclusions(*U.frames(Z, flt), flt) for flt in S.FILTERS]
     return {"USTOJCH_SRAVNENIE.csv": R.table(V, Z), **{"SVOD.csv": T.svod(Fp, Tp), "TIKERY.csv": T.tikery(Zf, Zd), "GODA.csv": T.goda(Zf), "T2019.csv": T.t2019(Zt, Zf), "FILTR_M17.csv": F.m17_table(Z, lam),
             "FILTR_ZAMENY.csv": F.zameny_table(Z), "FILTR_GODA.csv": F.goda_table(Z, lam), "FILTR_DOLI.csv": F.doli_table(Z, lam), "CHTENIE.csv": C.table(Z), "USTOJCH_GOD.csv": pd.concat([e[0] for e in ex], ignore_index=True),
-            "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}}
+            "USTOJCH_BUMAGA.csv": pd.concat([e[1] for e in ex], ignore_index=True), "USTOJCH_BOOT.csv": U.boot_table(Z)}, **period_tables(Z, Z26, V, V26)}
 
 
-def build(panels=None) -> dict:
-    """{'files': {имя: текст}, 'Z': кадры рядов, 'kontrol': контроль, 'c': клетка}; `panels` — (full, dev) панели (тесты подменяют)."""
+def build(panels=None, ext_panel=None) -> dict:
+    """{'files': {имя: текст}, 'Z': кадры рядов, 'kontrol': контроль, 'c': клетка}; `panels` — (full, dev) панели (тесты подменяют); `ext_panel` — основная панель до 03.02.2026 (якорь 2026; по умолчанию читается с охраной дат)."""
     c = S.cell()
     pf, pdv = panels or Dn.panels()
     Z = Dn.recompute(c, pf, pdv)
@@ -32,11 +43,18 @@ def build(panels=None) -> dict:
     V = Sd.load_all(pf)
     kontrol["сравнение"] = {k: v["ctl"] for k, v in V.items()}
     kontrol["ok"] = bool(kontrol["ok"] and all(v["ctl"]["ok"] for v in V.values()))
-    tabs = tables(Z, c.lam, V)
+    if ext_panel is None:
+        from models_v2.gl3v.harj_gl3 import g3_ohrana as O  # noqa: PLC0415 — `harj_gl3` сам импортирует `harj_itog2`
+
+        ext_panel = O.read_panel()
+    Z26 = G26.engine(c, ext_panel)
+    kontrol["якорь_2026"] = G26.control(Z26, S.ROOT / "data/regen/gl3v/HARJ/GLAVA3")
+    kontrol["ok"] = bool(kontrol["ok"] and all(v["ok"] for v in kontrol["якорь_2026"].values()))
+    tabs = tables(Z, c.lam, V, Z26, P2.versions_2026(V, ext_panel))
     files = {n: csv(df) for n, df in tabs.items()}
     files["KONTROL.json"] = json.dumps(kontrol, ensure_ascii=False, indent=1, default=str)
-    files["ITOG.md"] = TX.itog(tabs, kontrol, c)
-    return {"files": files, "Z": Z, "kontrol": kontrol, "c": c}
+    files["ITOG.md"] = TX.itog(tabs, kontrol, c, Z)
+    return {"files": files, "Z": Z, "Z26": Z26, "kontrol": kontrol, "c": c}
 
 
 def out() -> int:

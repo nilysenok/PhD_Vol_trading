@@ -11,7 +11,7 @@
  "якорь_2026_прогонов": 21,
  "порог_пар": 100,
  "pod_schet_sha256_на_момент_счёта": "0e6b66dcbe2ee88982d65feeef8f82aab2982f731dfd8ab11e53ec94107e2905",
- "код_sha256": "1a27efa9cc042224891966d6c2ef852feb5dca837d816d13416b85e246a806da",
+ "код_sha256": "d45dc609e3cad3d3fbd964d438ed444fa73309ee1f14132cec948bcde557637a",
  "ряды_sha256": {
   "OK.RAS.T2019_h1.info.json": "ad97314944796f96f8ada28663286745fbda8a7b67d4653a220be0d6fb1156c5",
   "OK.RAS.T2019_h1.parquet": "abcd1afaf936779068fed1c59cc322783dd2dc0036bd50ecc277bb21169550c5",

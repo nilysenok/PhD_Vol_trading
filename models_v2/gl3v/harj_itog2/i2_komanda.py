@@ -1,13 +1,30 @@
 """HARJ-ITOG2: командная строка. `--out` — сборка (таблицы, `ITOG.md`, `KONTROL.json`, ряды); `--check` — пересборка и сверка без записи (код возврата 1 при расхождении). Неизвестный флаг — отказ без записи.
+`--versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА` — те же таблицы двух периодов для другой версии по её рядам (`i2_versiya`); без параметров — базовая, выходы прежние.
 Регистрация не нужна: пары K11.Jl15 и K11.Jl15.T2019 зарегистрированы кругом 11. Потоки задаёт вызывающий (OMP_NUM_THREADS=2)."""
 from __future__ import annotations
 
 import sys
+from pathlib import Path
+
+USAGE = "usage: python3 -m models_v2.gl3v.harj_itog2.i2_komanda --out | --check | --versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА"
+
+
+def parse_versiya(argv: list):
+    """(ID, каталог рядов, каталог выхода) из `--versiya ID --ryady DIR --out DIR` (порядок любой); иначе None."""
+    if len(argv) != 6 or sorted(argv[0::2]) != ["--out", "--ryady", "--versiya"]:
+        return None
+    a = dict(zip(argv[0::2], argv[1::2]))
+    return a["--versiya"], Path(a["--ryady"]), Path(a["--out"])
 
 
 def main(argv: list) -> int:
+    v = parse_versiya(argv)
+    if v is not None:
+        from . import i2_versiya as VR  # noqa: PLC0415
+
+        return VR.out(*v)
     if len(argv) != 1 or argv[0] not in ("--out", "--check"):
-        print("usage: python3 -m models_v2.gl3v.harj_itog2.i2_komanda --out | --check", file=sys.stderr)
+        print(USAGE, file=sys.stderr)
         return 2
     from . import i2_vyhody as V  # noqa: PLC0415
 

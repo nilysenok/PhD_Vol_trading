@@ -62,15 +62,15 @@ def pairs_stat(fr: pd.DataFrame) -> dict:
 
 
 def repl_stat(fr: pd.DataFrame) -> dict:
-    """Замены фильтром среди строк с rv > 0 (те же строки, что у потерь)."""
-    d = fr[fr["rv"] > 0]
-    return {"n_zamen": int(d["repl"].sum()), "n_strok": int(len(d)), "dolya_zamen_pct": 100.0 * float(d["repl"].mean())}
+    """Замены фильтром среди ВСЕХ строк ряда, включая rv ≤ 0 (единое определение с `harj_itog2` и `harj_gl3`: доля = замены / все строки ряда); число дат прогноза."""
+    return {"n_zamen": int(fr["repl"].sum()), "n_strok": int(len(fr)), "dolya_zamen_pct": 100.0 * float(fr["repl"].mean()) if len(fr) else float("nan"), "n_dat": int(pd.to_datetime(fr["date"]).nunique())}
 
 
 def row_period(r: dict, h: int, period: str) -> dict:
+    """Строка периода; «среднее по годам» — среднее девяти годовых М17 2017–2025 в обоих периодах (неполный 2026 год в него не входит и идёт отдельной строкой)."""
     fr = frames(r, h, period)
     L, ys = losses(fr), years_of(period)
-    yr = year_m17(L, ys)
+    yr = year_m17(L, ys).reindex(list(S.YEARS))
     return {"m17": m17_pool(L, ys), "m17_sred_godovykh": float(yr.mean()), "n_let": int(yr.notna().sum()), "m17_bez_zamen": m17_pool(losses(fr, True), ys), **repl_stat(fr), **pairs_stat(fr)}
 
 
@@ -142,7 +142,6 @@ def pary_zameny_table(R: dict) -> pd.DataFrame:
         for h in S.HORIZONS:
             for scope, fr in (("full", R[wid]["full"][h]), ("y2026", R[wid]["y2026"][h]), ("test2019", R[wid]["test"][h])):
                 d = fr.assign(god=pd.to_datetime(fr["date"]).dt.year)
-                d = d[d["rv"] > 0]
                 g = d.groupby(["god", "ticker"]).agg(n_par=("n_train", "first"), n_strok=("repl", "size"), n_zamen=("repl", "sum")).reset_index()
                 g.insert(0, "scope", scope)
                 g.insert(0, "h", h)
