@@ -146,7 +146,7 @@ def _usloviya_signala(sg, sid, p, x=None):
     if x is None:
         r, m, s = sg.c, sg.sma("c", w), sg.std(w)
     else:
-        r, m, s = x, sg.kesh(("sma_x", w), lambda: ik.sma(x, w)), sg.kesh(("std_x", w), lambda: ik.std(x, w))
+        r, m, s = x, ik.sma(x, w), ik.std(x, w)      # K22: средняя и σ x не кэшируются на общем ряде (x зависит от базы; ключ по окну давал чужие статистики)
     z = (r - m) / s
     valid = ~np.isnan(m)
     if sid == "S1":
