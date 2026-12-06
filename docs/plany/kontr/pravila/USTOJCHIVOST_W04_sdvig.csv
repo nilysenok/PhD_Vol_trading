@@ -1,0 +1,9 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+убрать члена E02,убран,0,zakrytie_t,0.693038,0.703865,92,92,0.609639,0,1,1,s_dividendami,kalendarnaya
+убрать члена E02,убран,0,otkrytie_t1,0.609639,0.627266,92,92,0.609639,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,zakrytie_t,0.779376,0.705995,174,173,0.705995,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,otkrytie_t1,0.770565,0.710089,174,173,0.705995,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,zakrytie_t,0.83252,0.837165,264,264,0.784609,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,otkrytie_t1,0.784609,0.791805,264,264,0.784609,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,zakrytie_t,0.8794,0.829846,266,265,0.799984,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,otkrytie_t1,0.834573,0.799984,266,265,0.799984,0,1,1,s_dividendami,kalendarnaya

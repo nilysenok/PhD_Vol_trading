@@ -1,0 +1,13 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+убрать семейство «индекс» (17 вар.),убрано,0,zakrytie_t,0.928117,0.942843,716.364,715.773,0.928117,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «индекс» (17 вар.),убрано,0,otkrytie_t1,0.975733,0.991327,716.591,716,0.928117,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «отрасль» (22 вар.),убрано,0,zakrytie_t,0.840375,0.833337,568.588,568.176,0.833337,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «отрасль» (22 вар.),убрано,0,otkrytie_t1,0.898159,0.89098,568.588,568.176,0.833337,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «бета» (2 вар.),убрано,0,zakrytie_t,0.962496,0.964574,770.952,769.949,0.962496,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «бета» (2 вар.),убрано,0,otkrytie_t1,1.01721,1.03,771.179,770.176,0.962496,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «корзина» (1 вар.),убрано,0,zakrytie_t,0.910271,0.909927,817.952,816.949,0.909927,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «корзина» (1 вар.),убрано,0,otkrytie_t1,0.962476,0.964968,818.179,817.176,0.909927,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «недельные бары» (1 вар.),убрано,0,zakrytie_t,0.975487,0.980833,765.952,764.949,0.892124,0,1,1,s_dividendami,kalendarnaya
+убрать семейство «недельные бары» (1 вар.),убрано,0,otkrytie_t1,0.892124,0.902264,766.179,765.176,0.892124,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,zakrytie_t,0.966965,0.967966,909.952,908.949,0.966965,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,otkrytie_t1,1.00087,1.00598,910.179,909.176,0.966965,0,1,1,s_dividendami,kalendarnaya

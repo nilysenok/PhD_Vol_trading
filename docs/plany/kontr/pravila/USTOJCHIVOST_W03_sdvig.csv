@@ -1,0 +1,21 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+убрать члена E02,убран,0,zakrytie_t,1.17334,1.00553,534,439,1.00553,0,1,1,s_dividendami,kalendarnaya
+убрать члена E02,убран,0,otkrytie_t1,1.16911,1.06934,534,439,1.00553,0,1,1,s_dividendami,kalendarnaya
+убрать члена I23,убран,0,zakrytie_t,1.04394,0.858953,638,542,0.858953,0,1,1,s_dividendami,kalendarnaya
+убрать члена I23,убран,0,otkrytie_t1,1.04484,0.926988,638,542,0.858953,0,1,1,s_dividendami,kalendarnaya
+убрать члена J20,убран,0,zakrytie_t,1.2058,1.00075,575,479,1.00075,0,1,1,s_dividendami,kalendarnaya
+убрать члена J20,убран,0,otkrytie_t1,1.21126,1.08665,575,479,1.00075,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,zakrytie_t,1.14522,0.961498,616,520,0.961498,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,otkrytie_t1,1.15675,1.03864,616,520,0.961498,0,1,1,s_dividendami,kalendarnaya
+убрать члена N13,убран,0,zakrytie_t,1.27775,1.04998,564,468,1.00308,0,1,1,s_dividendami,kalendarnaya
+убрать члена N13,убран,0,otkrytie_t1,1.14824,1.00308,564,468,1.00308,0,1,1,s_dividendami,kalendarnaya
+убрать члена T03,убран,0,zakrytie_t,1.04643,1.01978,613,612,1.01978,0,1,1,s_dividendami,kalendarnaya
+убрать члена T03,убран,0,otkrytie_t1,1.09824,1.07884,613,612,1.01978,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,zakrytie_t,1.16595,1.02447,706,611,1.02447,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,otkrytie_t1,1.16373,1.07578,706,611,1.02447,0,1,1,s_dividendami,kalendarnaya
+заменить представителя I23 на I04,I04,0,zakrytie_t,1.21158,1.0476,877,781,1.0476,0,1,1,s_dividendami,kalendarnaya
+заменить представителя I23 на I04,I04,0,otkrytie_t1,1.20908,1.11165,877,781,1.0476,0,1,1,s_dividendami,kalendarnaya
+заменить представителя J20 на H02,H02,0,zakrytie_t,1.14456,0.971118,720,624,0.971118,0,1,1,s_dividendami,kalendarnaya
+заменить представителя J20 на H02,H02,0,otkrytie_t1,1.13821,1.02181,720,624,0.971118,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,zakrytie_t,1.19564,1.01978,708,612,1.01978,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,otkrytie_t1,1.18944,1.07884,708,612,1.01978,0,1,1,s_dividendami,kalendarnaya

@@ -1,0 +1,19 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+убрать члена E02,убран,0,zakrytie_t,0.994786,1.00553,439,439,0.994786,0,1,1,s_dividendami,kalendarnaya
+убрать члена E02,убран,0,otkrytie_t1,1.06155,1.06934,439,439,0.994786,0,1,1,s_dividendami,kalendarnaya
+убрать члена I23,убран,0,zakrytie_t,0.887433,0.858953,543,542,0.858953,0,1,1,s_dividendami,kalendarnaya
+убрать члена I23,убран,0,otkrytie_t1,0.948339,0.926988,543,542,0.858953,0,1,1,s_dividendami,kalendarnaya
+убрать члена J20,убран,0,zakrytie_t,1.03216,1.00075,480,479,1.00075,0,1,1,s_dividendami,kalendarnaya
+убрать члена J20,убран,0,otkrytie_t1,1.10543,1.08665,480,479,1.00075,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,zakrytie_t,0.990752,0.961498,521,520,0.961498,0,1,1,s_dividendami,kalendarnaya
+убрать члена M12,убран,0,otkrytie_t1,1.06223,1.03864,521,520,0.961498,0,1,1,s_dividendami,kalendarnaya
+убрать члена N13,убран,0,zakrytie_t,1.07722,1.04998,469,468,1.00308,0,1,1,s_dividendami,kalendarnaya
+убрать члена N13,убран,0,otkrytie_t1,1.02521,1.00308,469,468,1.00308,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,zakrytie_t,1.01755,1.02447,611,611,1.01755,0,1,1,s_dividendami,kalendarnaya
+заменить представителя E02 на G19,G19,0,otkrytie_t1,1.07114,1.07578,611,611,1.01755,0,1,1,s_dividendami,kalendarnaya
+заменить представителя I23 на I04,I04,0,zakrytie_t,1.06725,1.0476,782,781,1.0476,0,1,1,s_dividendami,kalendarnaya
+заменить представителя I23 на I04,I04,0,otkrytie_t1,1.12074,1.11165,782,781,1.0476,0,1,1,s_dividendami,kalendarnaya
+заменить представителя J20 на H02,H02,0,zakrytie_t,0.998202,0.971118,625,624,0.971118,0,1,1,s_dividendami,kalendarnaya
+заменить представителя J20 на H02,H02,0,otkrytie_t1,1.04603,1.02181,625,624,0.971118,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,zakrytie_t,1.04643,1.01978,613,612,1.01978,0,1,1,s_dividendami,kalendarnaya
+основа (состав карточки),карточка,1,otkrytie_t1,1.09824,1.07884,613,612,1.01978,0,1,1,s_dividendami,kalendarnaya
