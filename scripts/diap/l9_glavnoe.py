@@ -1,5 +1,7 @@
 """L9: раздел «Главное» (в начале отчёта). Каждое число и каждый вывод — из таблиц и их флагов, руками ничего не вписано."""
-from l9_format import (KOLICHESTVO, ZNAKOV, chisl, data_slovami, fmt, fmt_kak_est, gody_perioda, komissiya, period_iz_svoda,
+import re
+
+from l9_format import (KOLICHESTVO, ZNAKOV, chisl, data_slovami, fmt, fmt_kak_est, gody_perioda, komissiya, ochistit, period_iz_svoda,
                        stroka, znakov_v_pechati)
 from l9_razdely_a import NAZV, dopusk, imya_pokazatelya, kak_schitaetsya
 from l9_stavka import punkt_stavka
@@ -27,6 +29,16 @@ def opr(dannye, pokazatel, osnova, delitel, usrednenie):
 
 def vne_dopuska(dannye, period="P1"):
     return [r for r in dannye["l6_svod"] if r["period"] == period and r["v_predelah_5pct"] != "да"]
+
+
+def _itog_resheniya(r):
+    """Конец пункта о «сделок в год»: решение владельца из строки l6_svod («расчётное принято владельцем 04.12.2026; …» →
+    «Решение владельца 04.12.2026: расчётное принято; …») или, если решения нет, «Предложение — раздел 3.»."""
+    tekst = r.get("resheno_vladelcem", "")
+    m = re.search(r"\d\d\.\d\d\.\d{4}", tekst)
+    if not m:
+        return "Предложение — раздел 3."
+    return ochistit(f"Решение владельца {m[0]}: {tekst.replace(' владельцем ' + m[0], '')} (раздел 3).")  # даты в отчёте — словами
 
 
 def _popadayut(dannye, r):
@@ -66,7 +78,7 @@ def _o_sdelkah(dannye, r):
         if r["sovpadaet_pri_okruglenii"] == "да":
             t += (f" Напечатанное {fmt_kak_est(r['napechatano'])} получается из того же расчёта ({fmt(r['vosproizvedeno'], 3)}) "
                   f"округлением до {ZNAKOV[znakov_v_pechati(r['napechatano'])]}.")
-        return t + " Попасть в допуск можно только подбором определения под ответ; этого не делали. Предложение — раздел 3."
+        return t + " Попасть в допуск можно только подбором определения под ответ; этого не делали. " + _itog_resheniya(r)
     spisok = "; ".join(f"«{kak_schitaetsya(x)}» — {fmt(x[st], 2)}" for x in vnutri)
     return (t + f"в допуск попадают {len(vnutri)}: {spisok}. Какое из них считать верным — решение владельца; генератор печати "
             "считал по определению из таблицы П1 (столбец «Так считал генератор печати»). Предложение — раздел 3.")

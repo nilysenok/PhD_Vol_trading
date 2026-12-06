@@ -73,12 +73,14 @@ def _tablicy_po_tikeram(ctx, rol_i_kak, s_parametrami):
 
 
 def razdel7(ctx):
-    """Основной отчёт: лучший по мере по 17 тикерам (без столбца параметров); выбранные по 2018–2021 и параметры — в приложении."""
+    """Основной отчёт: только пояснение и какие варианты показаны; таблицы по 17 тикерам (лучший по мере, выбранный по 2018–2021, с
+    параметрами) — в приложении, раздел П4 (пределы длины основного отчёта, п. 14 листа M10b)."""
     t = ["## 7. Лучший вариант по 17 тикерам", ""]
-    t += ["Лучший по мере (выбран по самому тестовому периоду, подгонка); пустые варианты (ни одного входа) лучшими не показываются (Д-010). "
-          "Торговый Шарп бумаги — без вычета ставки; доходность — в процентах годовых. Параметры по датам переотбора и таблицы для "
-          "выбранных по 2018–2021 — в приложении, раздел П4.", ""]
-    return t + _tablicy_po_tikeram(ctx, [("лучший по мере", P.para(C.varianty(ctx)))], False)
+    pa = P.para(C.varianty(ctx))
+    kto = ", ".join(f"{s} — {F.metka(v)}" if v else f"{s} — нет честного непустого варианта" for s, v in ((s, pa[s] if pa else None) for s in C.STRATEGII))
+    return t + [f"Лучший по мере: {kto} (выбран по самому тестовому периоду, подгонка); пустые варианты (ни одного входа) лучшими не "
+                "показываются (Д-010). Таблицы по 17 тикерам (торговый Шарп бумаги — без вычета ставки; доходность — в процентах годовых; "
+                "параметры по датам переотбора) для лучшего по мере и для выбранного по 2018–2021 — в приложении, раздел П4.", ""]
 
 
 def razdel7_pril(ctx):
@@ -151,7 +153,8 @@ def _tablica_fajla(ctx, imya):
 
 
 DOLI_V_PROCENTAH = {"mera_strategii", "dolya_zamenennyh", "dolya_sharpe_vyshe_nulya", "dolya_vyshe_nulya", "dolya_dohoda_krupnejshej_sdelki",
-                    "izm_dolya_sharpe_vyshe_nulya", "dolya_vyshe_nulya_5_zeren", "dolya_pribylnyh_sdelok"}
+                    "izm_dolya_sharpe_vyshe_nulya", "dolya_vyshe_nulya_5_zeren", "dolya_pribylnyh_sdelok", "dolya_sovpadenij",
+                    "dolya_pri_sluchajnom_vybore"}
 
 
 def _yacheyka(imya, x):
@@ -197,18 +200,25 @@ def razdel9(ctx):
          "Шарпом выше нуля. Полные таблицы без обрезки — в приложении, раздел П5.", ""]
     t += F.tablica(U.ZAG_SVODKI, U.stroki_svodki(ctx))
     t += ["- " + x for x in U.vyvody(ctx)] + [""]
-    for imya, fajl in PODRAZDELY_9:
-        t += _podrazdel(ctx, imya, fajl)
-        if fajl == "m_hvost.csv" and ctx.csv(fajl):
-            t += ["«Доходность торговая» в хвосте — за весь отрезок из 27 сессий (не годовая); Шарп за 27 дней как годовой показатель "
-                  "не выводится.", ""]
-    return t
+    return t + ["### Второй период и хвост", "", _stroka_perioda2(ctx), ""]
+
+
+def _stroka_perioda2(ctx):
+    """Одна строка вместо двух таблиц: Шарп четырёх вариантов на втором периоде 2022 — 03.02.2026; таблицы — в приложении П5."""
+    p2 = ctx.csv("m_period2.csv")
+    kuda = ("Таблицы второго периода и хвоста 05.01–03.02.2026 (27 сессий; только смотреть, по нему ничего не выбиралось) — в "
+            "приложении, раздел П5.")
+    if not p2:
+        return f"Второй период — {ESHCHE} (таблицы `tables/m_period2.csv` нет). " + kuda
+    sh = "; ".join(f"{ST.znachenie('rol', r['rol'])} {r['strategiya']} (круг {r['krug']}, № {r['nomer']}): Шарп {F.fmt(r['sharpe_ew'], 3)}"
+                   for r in p2 if r["period"].startswith("период 2"))
+    return f"Шарп на втором периоде 2022 — 03.02.2026: {sh}. " + kuda
 
 
 def razdel9_pril(ctx):
     """Приложение: полные таблицы устойчивости без обрезки; неизвестные листу файлы `m_ustojch_*.csv` — отдельным подразделом."""
     t = []
-    for imya, fajl in TABLICY_USTOJCH:
+    for imya, fajl in PODRAZDELY_9 + TABLICY_USTOJCH:
         t += _podrazdel(ctx, imya, fajl)
     izvestnye = {f for _, f in TABLICY_USTOJCH}
     drugie = [f for f in ctx.spisok_tablic("m_ustojch_*.csv") if f not in izvestnye]

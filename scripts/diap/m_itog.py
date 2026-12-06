@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog_fakty as K  # noqa: E402
+import m_itog_podhod as PH  # noqa: E402
 import m_itog_ustojch as U  # noqa: E402
 import m_itog_vesa as VS  # noqa: E402
 import m_itog_znachit as Z  # noqa: E402
@@ -71,33 +72,24 @@ def _pochemu(ctx):
     return ["- При экспозиции не меньше половины цели вариантов с Шарпом выше нуля: " + "; ".join(
                 f"{s} — {ps[s]['vyshe']} из {ps[s]['vsego']}" for s in C.STRATEGII) + ". Мера ниже 100 % и Шарп выше нуля — одни и те же варианты: "
             + K.odin_fakt_mera_i_sharpe(ctx).split("проверено кодом): ")[-1] + K.sdvig_granicy(ctx),
-            "- " + Z.vosproizvedenie(ctx)[0].upper() + Z.vosproizvedenie(ctx)[1:] + "; " + Z.srednee_po_setke(ctx),
             "- " + Z.razvedka_tekst(ctx)[0].upper() + Z.razvedka_tekst(ctx)[1:] + ".", "- " + VS.ogovorka(ctx)]
 
 
-def _schet(ctx):
-    itog = P.itog_krugov(ctx)
-    k, sost, zam = P.schet(ctx, itog)
-    pop = C.popytki(ctx)
-    pp = (f"честных попыток S5 — {pop['chestnyh']['S5']}, S6 — {pop['chestnyh']['S6']} (различных по результату "
-          f"{pop['razlichnyh']['S5']} и {pop['razlichnyh']['S6']})") if pop else f"попытки — {ESHCHE}"
-    return f"Кругов: {len(itog)}; {pp}; кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL} ({sost})." + (f" {zam}." if zam else "")
-
-
 def itog(ctx):
-    """Текст итога на страницу."""
+    """Текст итога на страницу: первая строка (остановка либо «круги продолжаются»), короткие предложения, слова, таблица, подход A."""
     vs = C.varianty(ctx)
     p, vyb = P.para(vs), P.vybor_po_validacii(ctx)
-    t = ["# Итог: честный отбор параметров S5 и S6", "", K.pryamoj_otvet(ctx), "",
-         "Период оценки 2022–2025; подбор варианта по близости к цели на этих же годах — подгонка, числа — потолок, а не оценка вне выборки.",
-         "", "## Таблица владельца", ""]
+    t = ["# Итог: честный отбор параметров S5 и S6", "", K.zagolovok_otveta(ctx), "", K.pryamoj_otvet(ctx), ""]
+    t += ["- " + x for x in PH.SLOVA] + ["", "## Таблица владельца", ""]
     t += _tablica(ctx, vs, p, vyb)
-    t += ["## Почему (факты)", ""] + _pochemu(ctx) + ["", "## Что с устойчивостью лучшей пары", ""] + _ustojchivost(ctx)
-    t += ["", "## Сколько сделано", "", _schet(ctx), "", "## Что не сделано", ""]
+    t += ["## Что следует для подхода A (факты; в текст диссертации ничего не вносится)", "", PH.DVA_SMYSLA, ""]
+    t += ["- " + x for x in PH.vyvod_a(ctx)]
+    t += ["", "## Почему (факты)", ""] + _pochemu(ctx) + ["", "## Что с устойчивостью лучшей пары", ""] + _ustojchivost(ctx)
+    t += [PH.ustojchivost_s_godami_podbora(ctx), "", "## Сколько сделано", "", PH.skolko_sdelano(ctx), "", "## Что не сделано", ""]
     net = G.ne_sdelano(ctx)
     t += ["- " + ("; ".join(net) if net else "всё перечисленное в задании посчитано") + ".",
           "- Что идёт в текст диссертации, отчёт не решает: " + (Z.tsitata_resheniya(ctx) and f"решение владельца «{Z.tsitata_resheniya(ctx)}»" or ESHCHE) + ".",
           "", "## Где смотреть и как проверить", "",
-          "- Основной отчёт — `docs/plany/diap/OTCHET_CHESTNYJ.md`; большие таблицы — `OTCHET_CHESTNYJ_prilozhenie.md`.",
-          "- Пересобрать: `python3 scripts/diap/m_otchet.py`; сверить три файла с таблицами: `python3 scripts/diap/m_otchet.py --check` (ответ `OK`)."]
+          "Основной отчёт — `docs/plany/diap/OTCHET_CHESTNYJ.md`; большие таблицы — `OTCHET_CHESTNYJ_prilozhenie.md`. Пересобрать: "
+          "`python3 scripts/diap/m_otchet.py`; сверить три файла с таблицами: `python3 scripts/diap/m_otchet.py --check` (ответ `OK`)."]
     return t + [""]

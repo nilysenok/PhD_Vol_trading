@@ -11,6 +11,7 @@ import m_itog_znachit as Z  # noqa: E402
 import m_otchet_krugi as K  # noqa: E402
 import m_otchet_luchshie as L  # noqa: E402
 import m_otchet_razbor as R  # noqa: E402
+import m_otchet_sovpadenie as SV  # noqa: E402
 from m_otchet_format import ESHCHE  # noqa: E402
 
 _VHODY = ["celi_chestnyj.csv", "reestr_popytok.csv", "rychagi_vladelca.csv", "razvedka_do_testa.csv"]
@@ -62,12 +63,33 @@ def tsitaty(ctx):
             _tsitata_punkta(lines, "Д-011", "- Толкования"))
 
 
+PUNKTY_D012_D015 = [  # (запись, начало пункта, о чём; на что ссылается основной отчёт)
+    ("Д-012", "- Дополнение к отчётности", "«по существу»: лучшая мера среди вариантов с экспозицией не меньше половины цели"),
+    ("Д-012", "- Счёт остановки", "счёт кругов без улучшения"),
+    ("Д-013", "- Свои ошибки", "первая планка «формально» (ошибка 3 — планка держится на одной сделке)"),
+    ("Д-013", "- Уточнение (класс B)", "круг может объявлять варианты только для одной стратегии"),
+    ("Д-014", "- Толкование (класс B)", "правило карточки K4 для круга 5; соседи № 501 — не попытки"),
+    ("Д-014", "- ≡ Шарп S5 при весах", "оговорка к весам, обратным волатильности"),
+    ("Д-015", "- ≡ Повторы результата", "повторы результата"),
+    ("Д-015", "- ≡ Доля веса года", "доля веса года на бумагах без сделок"),
+]
+
+
+def tsitaty_d012_d015(ctx):
+    """[(запись, о чём, строки пункта или None)] — пункты записей Д-012…Д-015, на которые ссылается основной отчёт; нет журнала — None."""
+    lines = ctx.zhurnal()
+    if lines is None:
+        return None
+    return [(z, o, _tsitata_punkta(lines, z, n)) for z, n, o in PUNKTY_D012_D015]
+
+
 def hesh_zhurnala(ctx):
     """Хэш только цитируемого текста журнала (и слов владельца о тексте диссертации, если они есть): нет журнала — None."""
     t = tsitaty(ctx)
     if t is None:
         return None
     chasti = ["\n".join(x) if x else "" for x in t] + [Z.tsitata_resheniya(ctx) or ""]
+    chasti += ["\n".join(x) if x else "" for _, _, x in tsitaty_d012_d015(ctx)]
     return sha256_teksta("\n--\n".join(chasti))
 
 
@@ -81,7 +103,11 @@ def razdel1_pril(ctx):
     t += ["**Д-008. Правило меры — записано до счёта:**", ""] + (_blok(a) if a else ["Раздел «Правило меры» в журнале не найден.", ""])
     t += ["**Д-010. Уточнения правила (до счёта круга 2):**", ""] + (_blok(b) if b else ["Раздел «Уточнения правила меры» в журнале не найден.", ""])
     t += ["**Д-011. Толкования (до счёта круга 3): последний бар периода, порог голосования ансамбля, веса, второй период и хвост:**", ""]
-    return t + (_blok(c) if c else ["Раздел «Толкования» записи Д-011 в журнале не найден.", ""])
+    t += (_blok(c) if c else ["Раздел «Толкования» записи Д-011 в журнале не найден.", ""])
+    t += ["**Д-012…Д-015. Пункты записей, на которые ссылается основной отчёт (дословно; остальное содержание записей — в журнале):**", ""]
+    for zapis, o, x in tsitaty_d012_d015(ctx):
+        t += [f"*{zapis} — {o}:*", ""] + (_blok(x) if x else [f"Пункт записи {zapis} в журнале не найден.", ""])
+    return t
 
 
 def razdel2_pril(ctx):
@@ -89,7 +115,8 @@ def razdel2_pril(ctx):
     t = ["## П2. Разбор: таблицы по бумагам и по годам; сверки", "", "### Сверка меры стратегии в 2.1", ""] + R.sverka_2_1(ctx)
     t += ["### Лучшие параметры года и лучшие на прошлых годах — по бумагам", ""] + R.p4_po_bumagam(ctx)
     t += ["### Число сделок по годам", ""] + R.p5_po_godam(ctx)
-    return t
+    t += ["### Совпадение значений параметров лучшей конфигурации года с лучшей прошлого окна (п. 1.4): сводка и полная таблица", ""]
+    return t + SV.tablica_v_prilozhenii(ctx)
 
 
 def razdel6_pril(ctx):
@@ -98,7 +125,7 @@ def razdel6_pril(ctx):
     fajly = [ctx.diap / x for x in _VHODY] + sorted(ctx.tabl.glob("*.csv"))
     t += [f"- `{f.relative_to(ctx.diap)}` — {sha256_teksta(f.read_bytes())[:12]}" for f in fajly if f.is_file()]
     h = hesh_zhurnala(ctx)
-    t += [f"- `ZHURNAL.md` (только цитируемые разделы записей Д-008, Д-010, Д-011) — {h[:12]}" if h else "- `ZHURNAL.md` — нет файла"]
+    t += [f"- `ZHURNAL.md` (только цитируемые разделы записей Д-008, Д-010…Д-015) — {h[:12]}" if h else "- `ZHURNAL.md` — нет файла"]
     return t + [""]
 
 

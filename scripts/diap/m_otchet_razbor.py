@@ -1,6 +1,5 @@
 """M5: раздел 2 («Разбор провала», пять подпунктов), раздел 6 («Границы рядом») и раздел 10 («Число попыток и поправка»).
 Каждый вывод — сравнение чисел из таблиц, посчитанное кодом."""
-import math
 import statistics
 import sys
 from decimal import Decimal
@@ -11,12 +10,16 @@ import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
 import m_otchet_glavnoe as G  # noqa: E402
 import m_otchet_luchshie as L  # noqa: E402
+import m_otchet_popravka as PK  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
+import m_otchet_sdelki as SD  # noqa: E402
+import m_otchet_sovpadenie as SV  # noqa: E402
 from l9_format import chisl, komissiya  # noqa: E402
 from m_otchet_format import ESHCHE  # noqa: E402
 
-EULER = 0.5772156649015329
-DNEJ_V_GODU = 252
+PORIG_CELI = Decimal("0.05")  # цель достигнута: мера не больше 5 % (планка П5)
+DNEJ_V_GODU = PK.DNEJ_V_GODU
+_beta_max, _verojatnost = PK.ozhidaemyj_maksimum, PK.verojatnost  # прежние имена (тесты); расчёт — в m_otchet_popravka.py
 
 
 def _net(ctx, imya):
@@ -77,8 +80,14 @@ def _vyvod_2_1(ctx, r0, r1):
               + (f" (и {po(e1, 'S5')} / {po(e1, 'S6')} на полной сетке)" if all(e1.values()) else ""))
     p = P.para(C.varianty(ctx))
     pl = P.planka_dostignutaya(C.varianty(ctx))
-    t = "**Вывод:** " + (f"довод строится на числах: {chisla}. " if znak else
-                         f"знак Шарпа при смене окна не меняется одинаково у обеих стратегий ({chisla}). ")
+    m0 = {s: _mera_iz_pokazatelej(ctx, s, r0[s]) for s in C.STRATEGII}
+    m1 = {s: _mera_iz_pokazatelej(ctx, s, r1[s]) for s in C.STRATEGII}
+    v_celi = all(m0[s] <= PORIG_CELI for s in C.STRATEGII)
+    t = "**Вывод:** " + (
+        f"цель воспроизводится только при окне, включающем оцениваемый год (мера {F.pct(m0['S5'])} у S5 и {F.pct(m0['S6'])} у S6"
+        f"{', то есть в пределах ±5 % от цели' if v_celi else ''}); при окне строго до года Шарп не выше нуля у обеих стратегий "
+        f"(мера {F.pct(m1['S5'])} и {F.pct(m1['S6'])}). Числа: {chisla}. Отличие между строками одно — окно: годовой отбор видит оцениваемый год. "
+        if znak else f"знак Шарпа при смене окна не меняется одинаково у обеих стратегий ({chisla}). ")
     if p and pl != "нет":
         t += (f"Первая планка у лучшей пары (S5 — {p['S5']['vhodov']} входов, S6 — {p['S6']['vhodov']} входов) в довод не идёт: "
               "она взята при отборе по самим годам 2022–2025.")
@@ -140,7 +149,7 @@ def p2_nizhnyaya(ctx):
 
 
 def p3_potolki(ctx):
-    t = ["### 2.3. Верхняя граница: потолки задним числом (в результат не идёт)", ""]
+    t = ["### 2.3. Верхняя граница задним числом (в результат не идёт)", ""]
     rows = ctx.csv("m_potolki.csv")
     if rows is None:
         return t + [_net(ctx, "m_potolki.csv"), ""]
@@ -149,14 +158,14 @@ def p3_potolki(ctx):
     st, nizhe = [], []
     for im in imena:
         r = {s: next(x for x in rows if x["stroka"] == im and x["strategiya"] == s) for s in C.STRATEGII}
-        st.append([im] + [F.fmt(r[s]["sharpe_ew"], 3) for s in C.STRATEGII] + [F.pct(r["S5"]["mera"])])
+        st.append([F.verhnyaya(im)] + [F.fmt(r[s]["sharpe_ew"], 3) for s in C.STRATEGII] + [F.pct(r["S5"]["mera"])])
         nizhe.append(all(C.D(r[s]["sharpe_ew"]) < cel[(s, "sharpe_ew")] for s in C.STRATEGII))
     st.append(["цель"] + [F.fmt(cel[(s, "sharpe_ew")], 2) for s in C.STRATEGII] + ["—"])
-    t += F.tablica(["потолок (выбор задним числом по 2022–2025)", "Шарп S5", "Шарп S6", "мера пары"], st)
-    t += ["Потолок — лучшие параметры, выбранные по самим годам 2022–2025; это граница возможного, в результат он не идёт.",
-          f"**Вывод:** ниже цели по Шарпу у обеих стратегий одновременно {sum(nizhe)} из {len(nizhe)} потолков"
-          + (f" ({'; '.join(i for i, n in zip(imena, nizhe) if n)}): даже при знании будущего такой выбор не достигает цели." if any(nizhe)
-             else ": каждый потолок достигает цели по Шарпу.")]
+    t += F.tablica(["верхняя граница (выбор задним числом по 2022–2025)", "Шарп S5", "Шарп S6", "мера пары"], st)
+    t += ["Верхняя граница — лучшие параметры, выбранные по самим годам 2022–2025; это граница возможного, в результат она не идёт.",
+          f"**Вывод:** ниже цели по Шарпу у обеих стратегий одновременно {sum(nizhe)} из {len(nizhe)} верхних границ"
+          + (f" ({'; '.join(F.verhnyaya(i) for i, n in zip(imena, nizhe) if n)}): даже при знании будущего такой выбор не достигает цели."
+             if any(nizhe) else ": каждая верхняя граница достигает цели по Шарпу.")]
     return t + [""]
 
 
@@ -206,12 +215,8 @@ def p4_ustojchivost(ctx):
               f"{r['strategiya']}: связь рангов (Спирмен) {F.fmt(r['spirmen'], 3)}, лучшая конфигурация года стояла по прошлому окну на "
               f"{F.fmt(C.D(r['mesto_luchshej_goda_v_proshlom']) * 100, 0)} % сетки (0 % — первое место, 50 % — середина), конфигурация, "
               f"выбранная по прошлому, — на {F.fmt(C.D(r['mesto_vybrannoj_po_proshlomu_v_godu']) * 100, 0)} % сетки года"
-              for r in ish) + "; по значениям параметров — "
-          + ("см. таблицу ниже." if ctx.csv("m_sovpadenie_parametrov.csv") is not None else
-             "не посчитано (таблицы `tables/m_sovpadenie_parametrov.csv` нет: сколько параметров лучшей конфигурации года совпало "
-             "с лучшей конфигурацией прошлого окна, не сводилось)."), ""]
-    if ctx.csv("m_sovpadenie_parametrov.csv") is not None:
-        t += L._tablica_fajla(ctx, "m_sovpadenie_parametrov.csv")
+              for r in ish) + "; " + SV.fraza(ctx), ""]
+    t += SV.tablica_v_osnovnom(ctx)
     return t + [f"Таблица по бумагам ({chisl(len(pb[1]), 'строка', 'строки', 'строк')}) — в приложении, раздел П2.", ""]
 
 
@@ -249,69 +254,9 @@ def p5_po_godam(ctx):
     return t
 
 
-def p5_sdelki(ctx):
-    t = ["### 2.5. Число сделок и хватает ли их для отбора", ""]
-    vyv, kon, gran = ctx.csv("m_sdelki_vyvod.csv"), ctx.csv("m_sdelki_konfiguracij.csv"), ctx.csv("m_nizhnyaya_granica.csv")
-    if not (vyv and kon and gran):
-        return t + [_net(ctx, "m_sdelki_vyvod.csv, m_sdelki_konfiguracij.csv и m_nizhnyaya_granica.csv"), ""]
-    t.append("Вход — открытие позиции из нуля; числа — медианы по 17 бумагам; окно отбора — все данные до 1 января года. "
-             "Таблицы по годам — в приложении, раздел П2.")
-    t.append("")
-    st, vyvody = [], []
-    for s in C.STRATEGII:
-        v = next(r for r in vyv if r["strategiya"] == s)
-        q = next(r for r in gran if r["strategiya"] == s and r["pokazatel"] == "sharpe_ew")
-        iqr = C.D(q["q75"]) - C.D(q["q25"])
-        se = C.D(v["se_sharpe_goda_iid"])
-        st.append([s, F.pct(v["dolya_konf_menshe_5"]), F.pct(v["dolya_konf_menshe_20"]),
-                   F.fmt(v["vhodov_desyatki_proshlogo_mediana"], 1), F.fmt(v["se_sharpe_na_sdelku"], 2), F.fmt(se, 3),
-                   F.fmt(iqr, 3), F.fmt(se / iqr, 2)])
-        vyvody.append(f"{s}: **{hvataet(se, iqr)}** — ошибка оценки Шарпа на окне {F.fmt(se, 3)} "
-                      f"{'меньше' if se < iqr else 'не меньше'} межквартильного разброса Шарпа между конфигурациями {F.fmt(iqr, 3)}")
-    t += F.tablica(["стратегия", "доля конфигураций с менее чем 5 входами на окне", "…с менее чем 20", "входов у десятки, медиана",
-                    "ошибка Шарпа на сделку", "ошибка оценки Шарпа на окне (независимые дни)",
-                    "разброс Шарпа между конфигурациями (q75 − q25)", "ошибка / разброс"], st)
-    t += ["**Правило вывода (записано здесь, слово выводит код):** сделок на окне «не хватает», если ошибка оценки Шарпа "
-          "конфигурации на окне не меньше межквартильного разброса Шарпа между конфигурациями (q75 − q25); иначе — «хватает».", ""]
-    return t + [_vsego_sdelok_s5(ctx), "", "**Вывод (сравнение посчитано по таблицам):** " + "; ".join(vyvody) + ".", "", _svyaz_s_2_4(ctx), ""]
-
-
-def hvataet(oshibka, razbros):
-    """«не хватает», если ошибка оценки не меньше межквартильного разброса; иначе «хватает»."""
-    return "не хватает" if oshibka >= razbros else "хватает"
-
-
-def _vsego_sdelok_s5(ctx):
-    """Пункт 1.5 блока: общее число сделок (входов из нуля) S5 за 2022–2025 — напечатанный вариант, «честный сейчас», база кругов."""
-    svod = {r["variant"]: r for r in ctx.csv("l7_svod.csv") or [] if r["strategiya"] == "S5" and r["period"] == "P1"}
-    baza = next((v for v in C.varianty(ctx) if v["krug"] == 1 and v["nomer"] == 1 and v["strategiya"] == "S5"), None)
-    chasti = []
-    if "V0" in svod:
-        chasti.append(f"напечатанный вариант (окно включает год) — {F.fmt(svod['V0']['sdelok_vhodov'], 0)}")
-    if "V1" in svod:
-        chasti.append(f"«честный сейчас» (ступенчатый отбор исходного кода) — {F.fmt(svod['V1']['sdelok_vhodov'], 0)}")
-    if baza:
-        chasti.append(f"база кругов (круг 1, № 01, движок) — {baza['vhodov']}")
-    return ("**Всего входов S5 за 2022–2025 (17 бумаг вместе):** " + "; ".join(chasti) + "." if chasti
-            else f"Общее число сделок S5 за период: {ESHCHE}.")
-
-
-def _svyaz_s_2_4(ctx):
-    """Связь вывода «хватает» с 2.4: хватает ли сделок, чтобы различать конфигурации, и предсказывает ли отбор год — разное."""
-    sv = [r for r in ctx.csv("m_ustojchivost_svodka.csv") or []]
-    if not sv:
-        return ""
-    kom = max(C.D(r["komissiya"]) for r in sv)
-    ish = [r for r in sv if C.D(r["komissiya"]) == kom]
-    return ("«Хватает» по этому правилу значит лишь, что различия между конфигурациями на окне крупнее шума их оценки. Предсказывает "
-            "ли отбор по окну сам год, показывает 2.4: при комиссии отбора " + F.fmt(kom, 4) + " Спирмен "
-            + ", ".join(f"{r['strategiya']} {F.fmt(r['spirmen'], 3)}" for r in ish) + ", совпадение десяток лучших по прошлому и по "
-            "году " + ", ".join(f"{r['strategiya']} {F.fmt(r['sovpadenie_desyatok'], 1)} из 10" for r in ish) + ".")
-
-
 def razdel2(ctx):
     t = ["## 2. Разбор провала честного варианта", ""]
-    for f in (p1_okno, p2_nizhnyaya, p3_potolki, p4_ustojchivost, p5_sdelki):
+    for f in (p1_okno, p2_nizhnyaya, p3_potolki, p4_ustojchivost, SD.p5_sdelki):
         t += f(ctx)
     return t
 
@@ -343,28 +288,9 @@ def razdel6(ctx):
         st.append(["цель"] + [F.pok(q, cel[(s, q)]) for q in C.POKAZ] + [F.pct(0)])
         if rows:
             st += [_stroka_granicy(x) for k, x in r.items() if k.startswith("как в диссертации")]
-            st += [[x["stroka"] + " (в результат не идёт)"] + _stroka_granicy(x)[1:] for k, x in r.items() if k.startswith("потолок")]
+            st += [[F.verhnyaya(x["stroka"]) + " (в результат не идёт)"] + _stroka_granicy(x)[1:] for k, x in r.items() if k.startswith("потолок")]
         t += [f"**{s}**", ""] + F.tablica(["строка"] + F.zagolovok_pokazatelej() + ["мера"], st)
     return t
-
-
-def _beta_max(n, t_let):
-    """Ожидаемый максимум n независимых оценок годового Шарпа при истинном нуле и сигма = 1/√T лет."""
-    nd = statistics.NormalDist()
-    sig = math.sqrt(1.0 / t_let)
-    return sig, sig * ((1 - EULER) * nd.inv_cdf(1 - 1 / n) + EULER * nd.inv_cdf(1 - 1 / (n * math.e)))
-
-
-def _verojatnost(nabl, sig, n):
-    return 1 - statistics.NormalDist().cdf(nabl / sig) ** n
-
-
-def _t_let(ctx):
-    rows = ctx.csv("l6_po_godam.csv")
-    if not rows:
-        return None
-    dn = sum(int(r["dnej"]) for r in rows if r["strategiya"] == "S5" and r["god"] <= "2025")
-    return dn / DNEJ_V_GODU if dn else None
 
 
 def razdel10(ctx):
@@ -381,7 +307,7 @@ def razdel10(ctx):
         v = sum(1 for x in C.varianty(ctx) if x["krug"] == k)
         if v != n:
             t += [f"Расхождение: в реестре у круга {k} строк {n}, в таблице вариантов {v}.", ""]
-    T = _t_let(ctx)
+    T = PK.t_let(ctx)
     if not T:
         return t + [f"Таблицы `l6_po_godam.csv` нет, длина периода оценки неизвестна: поправка — {ESHCHE}.", ""]
     t += ["Лучший по Шарпу вариант из всех попыток выглядит хорошо отчасти случайно. Оценка: если истинный Шарп равен нулю, "
@@ -391,19 +317,13 @@ def razdel10(ctx):
           "ниже наблюдаемого хотя бы у одной из N попыток — 1 − Φ(наблюдаемый / σ)^N. **Варианты зависимы (общая сетка, общие "
           "бумаги), поэтому это оценка сверху по числу попыток, а не точная вероятность.**", ""]
     st = []
-    for s in C.STRATEGII:
-        godnye = P.godnye(C.varianty(ctx), s)
-        n, n_raz = pop["chestnyh"][s], pop["razlichnyh"][s]
-        if not godnye:
-            st.append([s, str(n), "нет честных непустых вариантов", "—", "—", "—", "—", "—"])
+    for r in PK.stroki(ctx):
+        if r["luch"] is None:
+            st.append([r["s"], str(r["n"]), "нет честных непустых вариантов", "—", "—", "—", "—", "—"])
             continue
-        luch = max(godnye, key=lambda v: (v["pokaz"]["sharpe_ew"], -v["krug"], -v["nomer"]))
-        sig, em = _beta_max(n, T)
-        nabl = float(luch["pokaz"]["sharpe_ew"])
-        pr, pr_raz = _verojatnost(nabl, sig, n), _verojatnost(nabl, sig, n_raz)
-        st.append([s, f"{n} (различных {n_raz})", f"{F.fmt(nabl, 3)} ({F.metka(luch)})", F.fmt(sig, 3), F.fmt(em, 3),
-                   "выше ожидания при нуле" if nabl > em else "не выше ожидания при нуле",
-                   "больше 99,9 %" if pr > 0.999 else F.pct(pr), "больше 99,9 %" if pr_raz > 0.999 else F.pct(pr_raz)])
+        st.append([r["s"], f"{r['n']} (различных {r['n_raz']})", f"{F.fmt(r['nabl'], 3)} ({F.metka(r['luch'])})", F.fmt(r["sig"], 3),
+                   F.fmt(r["em"], 3), "выше ожидания при нуле" if r["vyshe"] else "не выше ожидания при нуле",
+                   "больше 99,9 %" if r["pr"] > 0.999 else F.pct(r["pr"]), "больше 99,9 %" if r["pr_raz"] > 0.999 else F.pct(r["pr_raz"])])
     t += F.tablica(["стратегия", "честных попыток N", "лучший Шарп среди честных непустых вариантов", "σ при SR = 0", "E[max] при SR = 0",
                     "сравнение", "вероятность такого максимума при нулевом SR (N честных попыток)",
                     "то же при N различных по результату"], st)

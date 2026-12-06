@@ -1,8 +1,9 @@
 """L9: ставка — пункт «Ставка» раздела «Главное» и раздел 9. Все числа — из таблиц l6_stavka_osnovnaya, l6_stavka, l6_stavka_rashozhdeniya,
 l6_spravochnye. Основной ряд (Д-008) — ключевая ставка по датам вступления в силу; ряд диссертации — справочный."""
+import csv
 import re
 
-from l9_format import (chisl, data_slovami, fmt, fmt_stavka, gody_perioda, md_table, ochistit, stavki, stroka)
+from l9_format import (ROOT, chisl, data_slovami, fmt, fmt_stavka, gody_perioda, md_table, ochistit, stavki, stroka)
 
 SKHEMY = (("S5, равные веса", "S5", "ravnye_vesa_W1_EW"), ("S5, схема печати", "S5", "pechat_W2_InvVol"),
           ("S6, равные веса (= схема печати)", "S6", "ravnye_vesa_W1_EW"))
@@ -11,6 +12,7 @@ DATY = ("торговая дата", "торговые даты", "торгов�
 POLYA_OSN = ("bazovyj_sharpe_stavka", "sharpe_stavka", "delta")  # строки KLYUCH: ряд диссертации (база), основной ряд, их разность
 POLYA_DIS = ("bazovyj_sharpe_ryad_dissertacii", "sharpe_stavka_ryad_dissertacii", "delta_ryad_dissertacii")  # то же при ряде диссертации
 OSNOVNOJ_FAJL = "docs/plany/diap/stavka_klyuchevaya.csv"
+PODTVERZHDENIYA = ROOT / "docs/plany/diap/issledovaniya/2026-12-04_klyuchevaya_stavka_fevral_2022.csv"
 
 
 def _kod(t):
@@ -27,6 +29,26 @@ def ist_osnovnogo(t):
     """Источник шага основного ряда словами: «первоисточник cbr.ru, решение 11 февраля 2022: ссылка»; файлы — в обратных кавычках."""
     m = re.match(r"первоисточник cbr\.ru, решение (\d{4}-\d{2}-\d{2}): (\S+)$", t)
     return f"первоисточник cbr.ru, решение {data_slovami(m[1])}: {m[2]}" if m else _kod(t)
+
+
+def _podtverzhdeniya():
+    """Шаги, проверенные по первоисточнику (`PODTVERZHDENIYA`): {дата вступления: (ставка, дата решения, ссылка)}; нет файла — пусто."""
+    if not PODTVERZHDENIYA.is_file():
+        return {}
+    with PODTVERZHDENIYA.open(encoding="utf-8") as f:
+        return {r["data_vstupleniya"]: (float(r["stavka_pct"]), r["data_resheniya"], r["source_url"].split(" ; ")[0]) for r in csv.DictReader(f)}
+
+
+def ist_shaga(r):
+    """Подпись шага основного ряда: источник из таблицы; если шаг из ряда владельца совпал с первоисточником (cbr.ru) по дате вступления
+    и ставке — «подтверждено по первоисточнику (cbr.ru), решение …: ссылка». Расхождение не молчит: «ряд владельца и первоисточник не совпали»."""
+    t = ist_osnovnogo(r["istochnik"])
+    p = _podtverzhdeniya().get(r["data_vstupleniya"])
+    if p is None or r["istochnik"].startswith("первоисточник"):
+        return t
+    if abs(p[0] - float(r["stavka_pct"])) > 1e-9:
+        return f"{t}; ряд владельца и первоисточник не совпали ({fmt_stavka(p[0])})"
+    return f"{t}; подтверждено по первоисточнику (cbr.ru), решение {data_slovami(p[1])}: {p[2]}"
 
 
 def pervoistochnik(dannye):
@@ -91,7 +113,7 @@ def stavka(dannye):
            f"{data_slovami(hv['data_nachala'])} ({chisl(hv['chislo_dat'], *DATY)}).", "",
            "### Таблица 8а. Основной ряд: шаги ключевой ставки, действующие на периоде расчёта", ""]
     out += md_table(["Вступление в силу", "Ставка, % годовых", "Источник шага"],
-                    [[data_slovami(r["data_vstupleniya"]), fmt_stavka(r["stavka_pct"]), ist_osnovnogo(r["istochnik"])]
+                    [[data_slovami(r["data_vstupleniya"]), fmt_stavka(r["stavka_pct"]), ist_shaga(r)]
                      for r in dannye["l6_stavka_osnovnaya"]])
     out += ["", "### Отрезки ряда диссертации", ""]
     out += md_table(["С", "По", "Ставка, % годовых", "Торговых дат", "Источник", "Основной ряд (по датам вступления в силу)",

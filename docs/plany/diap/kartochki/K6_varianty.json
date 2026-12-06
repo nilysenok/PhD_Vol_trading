@@ -1,0 +1,30 @@
+{
+  "kartochka": "K6",
+  "opisanie": "Описания 6 вариантов круга 6 по таблице карточки K6.md (номера 601–606; S6 — 5 попыток, S5 — 1). pole — поля, отличающиеся от базы B0 карточки K1 (m_otbor.UMOLCHANIE); «куст» = kriterij dohodnost_k_prosadke + ansambl_po_raznym_ryadam; strategii — стратегии, для которых вариант объявлен; gruppa = колонка «Шарп / экспозиция / входов на 2018–2021» таблицы карточки, otlichie = колонка «Вариант». uzkaya_S5 / uzkaya_S6 — условие узкой сетки на поля конфигурации, дословно из K1_varianty.json. Составлено по карточке, закоммиченной до счёта (3e5b1abd3); менять нельзя.",
+  "uzkaya_S5": {
+    "sig.pivot_type": ["classic"], "sig.pivot_period": ["weekly", "monthly"], "sig.filter_set": [2],
+    "rm._rm_type": ["pivot"], "rm.sl_target": ["next_level"], "rm.tp_target": ["P"], "rm.buffer": [0, 0.1],
+    "rm.max_hold": [5, 8, 10], "rm.breakeven": [false], "rm.cooldown_bars": [0],
+    "ex.consec_entry": [1], "ex.min_hold": [0], "ex.cooldown_bars": [0], "ex.min_strength": [0.0]
+  },
+  "uzkaya_S6": {
+    "sig.vwap_window": [10, 20], "sig.dev_mult": [1.5, 2.0], "sig.filter_set": [1], "sig.dir_bias": ["OFF"],
+    "rm._rm_type": ["vwap"], "rm.sl_dev": [2.5, 3.0], "rm.max_hold": [5, 8, 10], "rm.breakeven": [false],
+    "rm.cooldown_bars": [0],
+    "ex.consec_entry": [1], "ex.min_hold": [0], "ex.cooldown_bars": [0], "ex.min_strength": [0.0]
+  },
+  "varianty": {
+    "601": {"gruppa": "0,567 / 0,52 % / 46", "otlichie": "№ 501 с ансамблем 20", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_3_let", "pereotbor": "polgoda", "ansambl": 20}},
+    "602": {"gruppa": "0,262 / 0,43 % / 45", "otlichie": "№ 501 с комиссией отбора 0,10 %", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_3_let", "pereotbor": "polgoda", "komissiya_otbora": 0.001}},
+    "603": {"gruppa": "0,366 / 0,83 % / 58", "otlichie": "куст, окно последние 2 года, переотбор раз в полгода", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_2_let", "pereotbor": "polgoda"}},
+    "604": {"gruppa": "0,133 / 0,49 % / 46", "otlichie": "куст, окно последние 3 года, переотбор раз в квартал", "strategii": ["S6"],
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "okno": "poslednie_3_let", "pereotbor": "kvartal"}},
+    "605": {"gruppa": "−0,787 / 0,80 % / 27", "otlichie": "узкая сетка, куст, только прибыльные на окне", "strategii": ["S5"], "uzkaya": true,
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "setka": "uzkaya", "sostav": "tolko_pribylnye_na_okne"}},
+    "606": {"gruppa": "−0,280 / 4,03 % / 133", "otlichie": "узкая сетка, куст, только прибыльные на окне", "strategii": ["S6"], "uzkaya": true,
+            "pole": {"kriterij": "dohodnost_k_prosadke", "ansambl_po_raznym_ryadam": true, "setka": "uzkaya", "sostav": "tolko_pribylnye_na_okne"}}
+  }
+}

@@ -37,14 +37,19 @@ def vosproizvedenie(ctx):
             + _po_strategiyam(lambda s: f"{s} — Шарп {F.fmt(g[s]['sharpe_ew'], 3)}, мера {F.pct(g[s]['mera_strategii'])}"))
 
 
+def chestnyj_sejchas(ctx):
+    """«Честный сейчас» (окно строго до года) по стратегиям: Шарп и мера стратегии (`m_pustye_yachejki.csv`)."""
+    pust = {r["strategiya"]: r for r in ctx.csv("m_pustye_yachejki.csv") or []}
+    cel = C.celi(ctx)
+    return _po_strategiyam(lambda s: f"{s} — " + (f"Шарп {F.fmt(pust[s]['sharpe_ew'], 3)}, мера {F.pct(max(C.otklonenie(C.D(pust[s][q]), cel[(s, q)]) for q in C.POKAZ))}" if s in pust else ESHCHE))
+
+
 def tolko_proshloe(ctx):
     """Числа при отборе только по прошлому: «честный сейчас», лучший по мере, выбранный по 2018–2021, «по существу»."""
     vs = C.varianty(ctx)
     p, vyb, ps = P.para(vs), P.vybor_po_validacii(ctx), K.po_sushchestvu(ctx)
-    pust = {r["strategiya"]: r for r in ctx.csv("m_pustye_yachejki.csv") or []}
-    cel = C.celi(ctx)
-    ch = _po_strategiyam(lambda s: f"{s} — " + (f"Шарп {F.fmt(pust[s]['sharpe_ew'], 3)}, мера {F.pct(max(C.otklonenie(C.D(pust[s][q]), cel[(s, q)]) for q in C.POKAZ))}" if s in pust else ESHCHE))
-    lu = _po_strategiyam(lambda s: f"{s} — {F.pct(p[s]['mera'])}" if p else f"{s} — {ESHCHE}")
+    ch = chestnyj_sejchas(ctx)
+    lu =_po_strategiyam(lambda s: f"{s} — {F.pct(p[s]['mera'])}" if p else f"{s} — {ESHCHE}")
     vy = _po_strategiyam(lambda s: f"{s} — {F.pct(vyb[s]['mera'])}" if vyb and vyb[s] else f"{s} — {ESHCHE}")
     ex = _po_strategiyam(lambda s: f"{s} — {F.pct(ps[s]['luchshij']['mera'])}" if ps[s]["luchshij"] else f"{s} — вариантов нет")
     return ("при отборе только по прошлому: «честный сейчас» (окно строго до года) — " + ch + "; лучший по мере — " + lu

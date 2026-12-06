@@ -7,7 +7,11 @@ rychag,pole,znacheniya,krome
 "одни параметры на 17 бумаг, лучший средний ранг по Шарпу",ob_ekt,obshchie,kriterij=dolya_pribylnyh_bumag
 "ансамбль 1, 5, 20 вместо 10 (10 — база)",ansambl,1 5 20,setka
 узкая сетка,setka,uzkaya,
-"критерии отбора: доходность, доходность к просадке, доля прибыльных лет, доля прибыльных бумаг",kriterij,*,
+"критерий отбора: Шарп (критерий базы)",(пусто),,
+"критерий отбора: доходность",kriterij,dohodnost,
+"критерий отбора: доходность к просадке",kriterij,dohodnost_k_prosadke,
+"критерий отбора: доля прибыльных лет",kriterij,dolya_pribylnyh_let,
+"критерий отбора: доля прибыльных бумаг",kriterij,dolya_pribylnyh_bumag,
 порог числа сделок на окне отбора,min_sdelok,*,
 "комиссия отбора 0,05–0,40 % (0,40 % — база)",komissiya_otbora,*,
 только прибыльные бумаги (состав),sostav,tolko_pribylnye_na_okne,

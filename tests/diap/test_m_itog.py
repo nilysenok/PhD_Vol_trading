@@ -42,25 +42,33 @@ def itog(diap):
 
 
 def pervaya_stroka(t):
-    """Первая содержательная строка после заголовка."""
+    """Первая содержательная строка после заголовка: слова об остановке либо «Цель … не достигнута. Круги продолжаются.»."""
     return [x for x in t.splitlines()[1:] if x.strip()][0]
 
 
-# ---------- п. 1: прямой ответ первой строкой, «формально» ----------
+def vtoraya_stroka(t):
+    """Вторая содержательная строка после заголовка: какая планка взята, формально ли (прямой ответ короткими предложениями)."""
+    return [x for x in t.splitlines()[1:] if x.strip()][1]
+
+
+# ---------- п. 1: прямой ответ первыми строками, «формально» ----------
 def proverit_otvet_p0(diap):
-    """Первая строка итога и пункт 1 «Главного» — один и тот же прямой ответ: цель не достигнута, взята П0."""
+    """Первая строка итога = пункт 1 «Главного» (остановка либо «круги продолжаются»), вторая = его первый подпункт: взята П0."""
     t, i = M.sobrat(diap), itog(diap)
-    g1 = [x for x in razdel(t, 0).splitlines() if x.startswith("1. ")][0][3:]
-    assert pervaya_stroka(i) == g1 == K.pryamoj_otvet(C.Kontekst(diap))
-    assert g1.startswith("**Цель (±5 % по всем шести показателям обеих стратегий) не достигнута.** Взята планка П0")
-    return g1
+    ctx = C.Kontekst(diap)
+    g = [x for x in razdel(t, 0).splitlines() if x.startswith("1. ") or x.startswith("   - ")][:2]
+    assert pervaya_stroka(i) == g[0][3:] == K.zagolovok_otveta(ctx)
+    assert vtoraya_stroka(i) == g[1][5:] == K.pryamoj_otvet(ctx)
+    assert pervaya_stroka(i).startswith("**Цель (±5 % по всем шести показателям обеих стратегий) не достигнута.** Круги продолжаются.")
+    assert vtoraya_stroka(i).startswith("Взята планка П0")
+    return vtoraya_stroka(i)
 
 
 def test_p1_pryamoj_otvet_pervoj_strokoj_i_menyaetsya_s_tablicej(tmp_path):
     proverit_otvet_p0(para_p0(tmp_path / "a"))
-    # подмена планки в таблице: Шарп S6 стал ниже нуля — планка П0 не взята, и первая строка это говорит
+    # подмена планки в таблице: Шарп S6 стал ниже нуля — планка П0 не взята, и ответ это говорит
     diap = postroit(tmp_path / "b", krug2=[v2(201, "S5", S5_OK), v2(201, "S6", [-0.3, 4.0, 3.0, 2.0, -5.0, 60.0])])
-    g = pervaya_stroka(itog(diap))
+    g = vtoraya_stroka(itog(diap))
     assert "Ни одна планка не взята" in g and "Взята планка П0" not in g
 
 
@@ -69,12 +77,13 @@ def test_p1_mutaciya_otvet_ne_iz_dannyh_lovitsya(tmp_path, monkeypatch):
     diap = postroit(tmp_path, krug2=[v2(201, "S5", S5_OK), v2(201, "S6", [-0.3, 4.0, 3.0, 2.0, -5.0, 60.0])])
     monkeypatch.setattr(P, "planka_dostignutaya", lambda vs: "П0")
     with pytest.raises(AssertionError):
-        assert "Взята планка П0" not in pervaya_stroka(itog(diap))
+        assert "Взята планка П0" not in vtoraya_stroka(itog(diap))
 
 
 def test_p1_otvet_dostignuta_cel_p5(tmp_path):
     diap = postroit(tmp_path, krug2=[v2(201, "S5", [0.96, 2.0, 1.0, 1.0, -2.0, 50.0]), v2(201, "S6", [1.92, 4.0, 3.0, 2.0, -5.0, 60.0])])
-    assert pervaya_stroka(itog(diap)).startswith("**Цель достигнута:**")
+    assert pervaya_stroka(itog(diap)).startswith("**Цель достигнута.**")
+    assert vtoraya_stroka(itog(diap)).startswith("Планка П5")
 
 
 def test_p1_do_vtoroj_planki_otklonenie_i_pokazatel(tmp_path):
@@ -285,8 +294,9 @@ def test_p4_edinicy_v_tablicah_m7_procenty_i_dva_znaka(tmp_path):
     tab(diap, "m_period2.csv", ["rol", "strategiya", "krug", "nomer", "period", "sharpe_ew", "dolya_pribylnyh_dnej_pct", "mera_strategii"],
         [{**{k: KEY[k] for k in ("rol", "strategiya", "krug", "nomer")}, "period": "печать", "sharpe_ew": "0.171", "dolya_pribylnyh_dnej_pct": "34.313725",
           "mera_strategii": "0.890627"}])
-    t9 = razdel(M.sobrat(diap), 9)
+    t9 = M.sobrat_prilozhenie(diap)  # таблица второго периода — в приложении (раздел П5), в основном отчёте — одна строка
     assert "89,1 %" in t9 and "34,31 |" in t9 and "0,891" not in t9 and "34,314" not in t9
+    assert "Шарп на втором периоде" in razdel(M.sobrat(diap), 9)
 
 
 # ---------- п. 7: веса ----------
@@ -439,7 +449,7 @@ def test_real_dliny_i_yazyk():
     t, i = M.sobrat(), M.sobrat_itog()
     assert len(i.splitlines()) <= 60 and len(t.splitlines()) <= 350
     assert not METKI.findall(t) and not METKI.findall(i), (METKI.findall(t), METKI.findall(i))
-    assert pervaya_stroka(i).startswith("**Цель")
+    assert pervaya_stroka(i).startswith("**Цель") or pervaya_stroka(i) == K.OSTANOVKA  # круги продолжаются либо остановка (по m_pary.csv)
     assert "Рычаги владельца" in t and "не отнесённые ни к одному рычагу" not in t
 
 
@@ -451,8 +461,9 @@ def test_real_rychagi_vse_nomera_krugov_otneseny_i_mera_soglasovana_s_razdelom_0
     assert {(v["krug"], v["nomer"]) for v in vs} <= otneseny, sorted({(v["krug"], v["nomer"]) for v in vs} - otneseny)
     p = P.para(vs)
     t5 = razdel(M.sobrat(), 5)
-    for s in C.STRATEGII:  # лучшая мера по рычагу «критерии отбора» (куст входит) совпадает с лучшей мерой пары из раздела 0
-        assert re.search(rf"{re.escape(M.G.F.pct(p[s]['mera']))} \(круг {p[s]['krug']}, № {M.G.F.nomer(p[s])}\)", t5)
+    for s in C.STRATEGII:  # лучший в сочетаниях по рычагу «доходность к просадке» (куст входит) = лучшая мера пары из раздела 0
+        assert re.search(rf"лучший № {M.G.F.nomer(p[s])} \(круг {p[s]['krug']}\): {re.escape(M.G.F.pct(p[s]['mera']))}", t5) or \
+            re.search(rf"№ {M.G.F.nomer(p[s])}: {re.escape(M.G.F.pct(p[s]['mera']))}", t5)
 
 
 def test_real_razvedka_kruga_4_i_vyvod_2_1():

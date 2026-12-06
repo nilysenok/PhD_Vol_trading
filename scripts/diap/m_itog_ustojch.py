@@ -73,10 +73,13 @@ def bez_bumagi(ctx, rol, v):
     torg = _torgovavshie(ctx, rol, v, z)
     if torg is None:
         return None
-    sh = [C.D(r["sharpe_ew"]) for r in z if r["bez_bumagi"] in torg]
+    zt = [r for r in z if r["bez_bumagi"] in torg]
+    sh = [C.D(r["sharpe_ew"]) for r in zt]
     if not sh:
-        return {"torgovavshih": 0, "vyshe": 0, "min": None, "max": None, "bez_vhodov": len(z)}
-    return {"torgovavshih": len(sh), "vyshe": sum(1 for x in sh if x > 0), "min": min(sh), "max": max(sh), "bez_vhodov": len(z) - len(sh)}
+        return {"torgovavshih": 0, "vyshe": 0, "min": None, "max": None, "bez_vhodov": len(z), "min_bumaga": None}
+    nizhnyaya = min(zt, key=lambda r: (C.D(r["sharpe_ew"]), r["bez_bumagi"]))["bez_bumagi"]  # бумага, без которой Шарп наименьший
+    return {"torgovavshih": len(sh), "vyshe": sum(1 for x in sh if x > 0), "min": min(sh), "max": max(sh), "bez_vhodov": len(z) - len(sh),
+            "min_bumaga": nizhnyaya}
 
 
 def _izmenil(r, baza):

@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 import m_otchet as M  # noqa: E402
 from l9_format import Otkaz  # noqa: E402
+from m_itog_fakty import OSTANOVKA  # noqa: E402
 from test_m_otchet_pomoshch import ZAGOLOVOK, chitat, perezapisat_reestr, postroit, razdel, stroka, zapisat, zapisat_krug  # noqa: E402
 
 # Цели: S5 1,0; 2,0; 1,0; 1,0; −2,0; 50,0. S6 2,0; 4,0; 3,0; 2,0; −5,0; 60,0 (test_m_otchet_pomoshch.CELI).
@@ -51,18 +52,20 @@ def pary_kruga2(sharpe_s6):
     return krug2((201, "S5", S5_KRUG2), (201, "S6", [sharpe_s6, 4.0, 3.0, 2.0, -5.0, 60.0]))
 
 
-def test_vse_dvenadcat_razdelov_i_net_pustyh(tmp_path):
+def test_vse_chetyrnadcat_razdelov_i_net_pustyh(tmp_path):
     t = sobrat(postroit(tmp_path))
-    assert re.findall(r"^## (\d+)\. ", t, re.M) == [str(i) for i in range(12)]
-    for i in range(12):
+    assert re.findall(r"^## (\d+)\. ", t, re.M) == [str(i) for i in range(14)]  # 12 — три вопроса владельца, 13 — правила прежние
+    for i in range(14):
         assert [x for x in razdel(t, i).splitlines()[1:] if x.strip()], f"раздел {i} пуст"
 
 
 def test_neobyazatelnye_tablicy_dayut_yavnuyu_stroku(tmp_path):
     diap = postroit(tmp_path)
     t = sobrat(diap)
-    for i in (7, 8, 9):
+    for i in (8, 9):
         assert "ещё не посчитано" in razdel(t, i), f"раздел {i}: нет явной строки"
+    pril = M.sobrat_prilozhenie(diap)  # таблицы раздела 7 (по 17 тикерам) — в приложении, раздел П4: там и явная строка
+    assert "ещё не посчитано" in pril.split("## П4.")[1].split("## П5.")[0]
     assert "Выбран по годам 2018–2021:** ещё не посчитано" in glavnoe(diap)
 
 
@@ -175,8 +178,8 @@ def test_tri_kruga_bez_uluchsheniya_ostanavlivayut(tmp_path):
         zapisat_krug(diap, k, rows, SHAPKA)
         g = glavnoe(diap)
         if k == 3:
-            assert "кругов подряд без улучшения — 2 из 3; круги продолжаются" in g
-    assert "кругов подряд без улучшения — 3 из 3; остановка: три круга подряд без улучшения" in g
+            assert "кругов подряд без улучшения — 2 из 3" in g and "Круги продолжаются." in g and OSTANOVKA not in g
+    assert "кругов подряд без улучшения — 3 из 3 (остановка: три круга подряд без улучшения)" in g and OSTANOVKA in g
 
 
 def test_check_lovit_ruchnuyu_pravku(tmp_path, capsys):
@@ -209,4 +212,5 @@ def test_net_dat_hvosta_2026(tmp_path):
     t = sobrat(postroit(tmp_path))
     assert not re.search(r"\b2026-\d\d-\d\d\b", t)
     # в тексте допустима только граница периода «03.02.2026» из слов владельца (заголовки раздела 9); других дат 2026 года нет
-    assert set(re.findall(r"\b\d\d\.0[12]\.2026\b", t)) <= {"03.02.2026"}
+    # и начало хвоста «05.01.2026» в блоке «Правила прежние» (раздел 13); других дат 2026 года нет
+    assert set(re.findall(r"\b\d\d\.0[12]\.2026\b", t)) <= {"03.02.2026", "05.01.2026"}

@@ -130,8 +130,9 @@ def test_rychagi_i_uluchshenie_bazy(tmp_path):
     (diap / "rychagi_vladelca.csv").write_text(
         'rychag,pole,znacheniya,krome\n"рычаг А",ansambl,5 20,\n"рычаг Б",okno,fiks_do_2021,\n"все веса",(все),,\n', encoding="utf-8")
     t5 = razdel(sobrat(diap), 5)
-    # S5: № 2 мера 80,0 % < база 130,0 % — улучшил; № 3 пустой — не улучшил; лучшая — № 2; пара без рычага у обоих — № 01 (база)
-    assert "| рычаг А | круг 1: 02 03 | 80,0 % (круг 1, № 02) | да (1 из 2) | лучше 1, так же 0, хуже 0, пустых 1 |" in t5
+    # S5: № 2 мера 80,0 % < база 130,0 % — в одиночку лучше базы; № 3 пустой; против той же сборки без рычага (база № 01) — лучше 1, пустых 1
+    assert "| рычаг А | круг 1: 02 03 | № 02: 80,0 %, Шарп" in t5
+    assert "; лучше базы (130,0 %) | — | лучше 1, так же 0, хуже 0, пустых 1 |" in t5  # в сочетаниях вариантов нет — «—»
     assert "рычаг Б" not in t5  # вариантов с таким полем нет — строки нет, номеров «из головы» нет
     assert "Варианты, не отнесённые ни к одному рычагу файла `rychagi_vladelca.csv`" in t5 and "круг 1 № 01" in t5
     f = diap / "tables" / "m_krug1_varianty.csv"
@@ -139,7 +140,8 @@ def test_rychagi_i_uluchshenie_bazy(tmp_path):
     i = next(k for k, r in enumerate(rows) if r["strategiya"] == "S5" and r["nomer"] == "2")
     rows[i] = stroka(1, 2, "S5", [-0.9, -0.2, 0.5, 0.5, -3.0, 36.0], vhodov=41)  # хуже базы: мера 190,0 % > 130,0 %
     zapisat_krug(diap, 1, rows, SHAPKA)
-    assert "| рычаг А | круг 1: 02 03 | 190,0 % (круг 1, № 02) | нет (0 из 2) | лучше 0, так же 0, хуже 1, пустых 1 |" in razdel(sobrat(diap), 5)
+    t5 = razdel(sobrat(diap), 5)
+    assert "| рычаг А | круг 1: 02 03 | № 02: 190,0 %, Шарп" in t5 and "; хуже базы (130,0 %) | — | лучше 0, так же 0, хуже 1, пустых 1 |" in t5
     # рычаг «веса» — не «не опробован», а факт: мера при равных весах; обратные веса рычагом не берутся (M9b)
     assert "Рычаг «все веса»: мера считается при равных весах по 17 бумагам" in t5 and "не опробован" not in t5
 
@@ -312,10 +314,9 @@ def test_luchshij_po_tikeram_chetyre_tablicy_i_yacheyka_parametrov_iz_fajla(tmp_
     zapisat(diap / "tables" / "m_luchshij_po_tikeram.csv", _TIK_ZAG, [_tik("1", "S5", "2")])
     zapisat(diap / "tables" / "m_luchshij_parametry.csv", _PAR_ZAG,
             [_par("2022-01-01", 1, krug="1", nomer="2"), _par("2022-01-01", 2, krug="1", nomer="2", min_hold="0")])
-    # основной отчёт: только лучшие по мере, без столбца параметров; выбранные по 2018–2021 и параметры — приложение, раздел П4
+    # основной отчёт: только какие варианты лучшие (без таблиц по тикерам — они по пределу длины в приложении, раздел П4)
     t7 = razdel(sobrat(diap), 7)
-    assert "**S5, лучший по мере (круг 1, № 02)**" in t7 and "**S6, лучший по мере (круг 2, № 201)**" in t7 and "выбран по 2018–2021 (" not in t7
-    assert "| AFLT | 0,432 | 1,50 | 0,20 | 3 | 7 |\n" in t7 and "параметры первой" not in t7
+    assert "S5 — круг 1, № 02" in t7 and "S6 — круг 2, № 201" in t7 and "| AFLT |" not in t7 and "раздел П4" in t7
     p4 = M.sobrat_prilozhenie(diap).split("## П4.")[1].split("## П5.")[0]
     for zagolovok in ("S5, лучший по мере (круг 1, № 02)", "S6, лучший по мере (круг 2, № 201)",
                       "S5, выбран по 2018–2021 (круг 2, № 201)", "S6, выбран по 2018–2021 (круг 2, № 201)"):
@@ -332,7 +333,9 @@ def test_pustoj_variant_ne_pokazyvaetsya_kak_luchshij_v_razdele_7(tmp_path):
     diap = postroit(tmp_path)
     zapisat(diap / "tables" / "m_luchshij_po_tikeram.csv", _TIK_ZAG, [_tik("1", "S6", "3", sharpe="0")])
     t7 = razdel(sobrat(diap), 7)
-    assert "**S6, лучший по мере (круг 1, № 03)**" not in t7 and "**S6, лучший по мере (круг 1, № 02)**" in t7
+    assert "S6 — круг 1, № 03" not in t7 and "S6 — круг 1, № 02" in t7
+    p4 = M.sobrat_prilozhenie(diap).split("## П4.")[1].split("## П5.")[0]
+    assert "**S6, лучший по мере (круг 1, № 03)**" not in p4 and "**S6, лучший по мере (круг 1, № 02)**" in p4
 
 
 def test_razdel_7_ne_bolshe_treti_otcheta(tmp_path):
@@ -340,6 +343,7 @@ def test_razdel_7_ne_bolshe_treti_otcheta(tmp_path):
     zapisat(diap / "tables" / "m_luchshij_po_tikeram.csv", _TIK_ZAG, [_tik("1", s, "2", tk) for s in ("S5", "S6") for tk in "ABCDEF"])
     t = sobrat(diap)
     assert len(razdel(t, 7).splitlines()) * 3 <= len(t.splitlines())
+    assert "| A |" not in razdel(t, 7) and "| A |" in M.sobrat_prilozhenie(diap)  # таблицы по тикерам — в приложении
 
 
 def test_neizvestnye_tablicy_kruga9_vyvodyatsya_kak_est(tmp_path):
@@ -348,21 +352,20 @@ def test_neizvestnye_tablicy_kruga9_vyvodyatsya_kak_est(tmp_path):
     zapisat(diap / "tables" / "m_ustojch_novaya.csv", ["a"], [{"a": "7.5"}])
     t9 = razdel(sobrat(diap), 9)
     pril = M.sobrat_prilozhenie(diap)
-    assert "0,123" in t9 and "### Хвост: 05.01–03.02.2026 (27 сессий): только смотреть, по нему ничего не выбиралось" in t9
-    assert "ещё не посчитано" in t9.split("### Хвост")[0]  # второй период по-прежнему не посчитан
+    assert "0,123" in pril and "### Хвост: 05.01–03.02.2026 (27 сессий): только смотреть, по нему ничего не выбиралось" in pril  # таблицы — в приложении
+    assert "### Второй период и хвост" in t9 and "Второй период — ещё не посчитано" in t9  # в основном — одна строка, второй период не посчитан
     assert "### Устойчивость: другие таблицы" in pril and "7,500" in pril  # неизвестная таблица устойчивости не теряется (приложение)
-    for zagolovok in ("Второй период: 2022 — 03.02.2026", "Устойчивость: выводы по четырём вариантам"):
-        assert f"### {zagolovok}" in t9
-    for zagolovok in ("Устойчивость: Шарп по годам 2022–2025", "Устойчивость: без каждой бумаги по очереди",
+    assert "### Устойчивость: выводы по четырём вариантам" in t9
+    for zagolovok in ("Второй период: 2022 — 03.02.2026", "Устойчивость: Шарп по годам 2022–2025", "Устойчивость: без каждой бумаги по очереди",
                       "Устойчивость: сдвиг параметров на один шаг сетки", "Устойчивость: бутстрап по дням",
                       "Устойчивость: исполнение сигнала дня d по закрытию дня d+1"):
         assert f"### {zagolovok}" in pril
-    assert "правил" not in t9.split("### Хвост")[0].lower()  # без ссылки на правило, которое отсрочку не предписывает
+    assert "правил" not in t9.split("### Второй период и хвост")[0].lower()  # без ссылки на правило, которое отсрочку не предписывает
 
 
 def test_real_tablicy_sobirayutsya():
     """Дымовая проверка на настоящих таблицах (только чтение): 12 разделов; дат после 03.02.2026 нет; в текст попадают только
     даты второго периода и хвоста до 03.02.2026."""
     t = M.sobrat()
-    assert re.findall(r"^## (\d+)\. ", t, re.M) == [str(i) for i in range(12)]
+    assert re.findall(r"^## (\d+)\. ", t, re.M) == [str(i) for i in range(14)]
     assert all(d <= "2026-02-03" for d in re.findall(r"\b2026-\d\d-\d\d\b", t))

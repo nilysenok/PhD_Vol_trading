@@ -3,6 +3,7 @@
 ответы посчитаны руками; настоящие таблицы — только чтение."""
 import csv
 import json
+import re
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -127,8 +128,10 @@ def stroka_rychaga(t5, imya):
 def test_p2_rychag_sravnivaetsya_s_toj_zhe_sborkoj_bez_rychaga_a_ne_s_bazoj(tmp_path):
     t5 = razdel(M.sobrat(diap_pary(tmp_path)), 5)
     s = stroka_rychaga(t5, "только прибыльные")
-    # S6: № 03 лучше базы (125,0 % < 140,0 %: «улучшил базу» да), но хуже № 02 (105,0 %): против пары — «хуже 1»; S5: пары нет
-    assert "| 125,0 % (круг 1, № 03) | да (1 из 1) | лучше 0, так же 0, хуже 1 |" in s and s.count("нет пар") == 1
+    # S6: № 03 (круг 1, в одиночку) лучше базы (125,0 % < 140,0 %), но хуже № 02 (105,0 %): против той же сборки без рычага — «хуже 1»;
+    # S5: варианта № 03 нет (в одиночку не считался), пары нет; в сочетаниях (круги 2 и далее) вариантов нет — «—»
+    assert "| № 03: 125,0 %, Шарп −0,500; лучше базы (140,0 %) | — | лучше 0, так же 0, хуже 1 |" in s and s.count("нет пар") == 1
+    assert s.count("в одиночку не считался") == 1 and "улучшил" not in t5  # слово «улучшил» рычагу не приписывается
     # рычаг «критерии»: № 02 против базы (описание без поля критерия = пустое = № 01): лучше у обеих стратегий; № 03 — пары без критерия нет
     k = stroka_rychaga(t5, "критерии")
     assert k.count("лучше 1, так же 0, хуже 0") == 2
@@ -224,8 +227,11 @@ def test_p3_mutaciya_podpis_butstrapa_pereputana_lovitsya(tmp_path, monkeypatch)
 
 
 def test_p3_real_podpisi_i_chisla_butstrapa():
-    i = M.sobrat_itog()
-    assert "по дням (простой): выше нуля 77,8 %, 5-й перцентиль −0,197; стационарный (блоками): выше нуля 79,6 %, 5-й перцентиль −0,192" in i
+    i = M.sobrat_itog()  # числа — из таблицы бутстрапа любого варианта: проверяются порядок и подписи, не номер варианта
+    chislo = r"[−\d,]+"
+    shablon = (rf"по дням \(простой\): выше нуля [\d,]+ %, 5-й перцентиль {chislo}; "
+               rf"стационарный \(блоками\): выше нуля [\d,]+ %, 5-й перцентиль {chislo}")
+    assert len(re.findall(shablon, i)) >= 2  # по одной строке на стратегию
 
 
 # ---------- п. 4: знак ----------
@@ -261,9 +267,27 @@ def test_p4_znak_v_otchete_i_mutaciya_znak_teryaetsya_lovitsya(tmp_path, monkeyp
     assert "−0,001" not in tekst()
 
 
-def test_p4_real_znak_u_401():
+@pytest.mark.parametrize("x", ["-0.001175", "-0.0004", "-0.004", "-0.0049", "-0.00001", "-0.4999"])
+def test_p4_znak_sohranyaetsya_u_lyubogo_chisla_okruglyaemogo_do_nulya(x):
+    """Свойство, не привязанное к номеру варианта: отрицательное число, округляемое до нуля, остаётся отрицательным в каждом показателе."""
+    for p in C.POKAZ:
+        s = F.pok(p, x)
+        assert s.startswith("−") and s.replace("−", "").replace(",", "").strip("0") != "", (p, x, s)
+
+
+def test_p4_real_znak_ne_teryaetsya_ni_v_odnoj_yachejke_tablic_variantov():
+    """Инвариант на настоящих таблицах: у каждого варианта и показателя знак числа таблицы равен знаку числа в отчёте; «−0,00» и
+    «0,00» у отрицательного числа не встречаются (какой вариант лучший или выбранный — не важно)."""
+    fajly = sorted((REAL / "tables").glob("m_krug*_varianty.csv"))
+    assert fajly
+    for f in fajly:
+        for r in csv.DictReader(f.open(encoding="utf-8")):
+            for p in C.POKAZ:
+                x = Decimal(r[p])
+                s = F.pok(p, r[p])
+                assert (x < 0) == s.startswith("−") or x.quantize(Decimal("0.000001")) == 0, (f.name, r["nomer"], p, r[p], s)
     i = M.sobrat_itog()
-    assert "| доходность, % годовых | 1,80 | −0,35 | 0,20 | −0,02 | 0,06 | 3,70 | −0,20 | 0,08 | −0,001 | −0,14 |" in i
+    assert "| −0,00 |" not in i and "−0,00 " not in i
 
 
 # ---------- п. 5: данные, введённые руками ----------
@@ -312,7 +336,8 @@ def test_p5_real_razvedka_proveryaetsya_podmena_1030_na_2030_otkaz():
 
 def test_p5_real_stroki_kruga_4_i_fakty_o_vesah():
     ctx = C.Kontekst()
-    s5, s6 = C.razvedka(ctx)["S5"], C.razvedka(ctx)["S6"]
+    # строки круга 4 — по номеру круга, а не «последние»: появление строк следующих кругов тест не ломает
+    s5, s6 = (next(r for r in C.razvedka_stroki(ctx) if r["krug"] == "4" and r["strategiya"] == s and not r.get("fakt")) for s in C.STRATEGII)
     assert (s5["krug"], s5["sposobov_prosmotreno"], s5["razlichnyh"]) == ("4", "1069", "989")
     assert (s6["krug"], s6["sposobov_prosmotreno"], s6["razlichnyh"]) == ("4", "1076", "908")
     assert (s5["luchshij_sharp_pri_ekspozicii"], s6["luchshij_sharp_pri_ekspozicii"]) == ("-0.524", "-0.587")  # границы без изменений
@@ -365,15 +390,17 @@ def test_p7_schet_ostanovki_po_m_pary_tri_kruga_bez_uluchsheniya_pervaya_stroka(
     ctx = C.Kontekst(diap)
     k, sost, zam = P.schet(ctx, P.itog_krugov(ctx))
     assert (k, sost, zam) == (3, "остановка: три круга подряд без улучшения", None)
-    assert K.pryamoj_otvet(ctx).endswith("; остановка по правилу владельца: три круга подряд без улучшения.")
-    i = M.sobrat_itog(diap)
-    assert "остановка по правилу владельца: три круга подряд без улучшения." in i.split("\n")[2] and "кругов подряд без улучшения — 3 из 3" in i
+    assert K.zagolovok_otveta(ctx) == K.OSTANOVKA == "Остановка по правилу владельца: три круга подряд без улучшения меры. Цель не достигнута."
+    i, t = M.sobrat_itog(diap), M.sobrat(diap)
+    assert i.split("\n")[2] == K.OSTANOVKA and "кругов подряд без улучшения — 3 из 3" in i  # первая строка итога — слова владельца дословно
+    assert razdel(t, 0).split("\n")[2] == "1. " + K.OSTANOVKA and "Сколько сделано" in razdel(t, 0)  # и первая строка основного отчёта
 
 
 def test_p7_dva_kruga_bez_uluchsheniya_i_uluchshenie_v_posledenem_kruge_ne_ostanovka(tmp_path):
     diap = diap_krugi(tmp_path / "a", [-0.09, -0.08])
     ctx = C.Kontekst(diap)
-    assert P.schet(ctx, P.itog_krugov(ctx))[:2] == (2, "круги продолжаются") and "остановка по правилу" not in K.pryamoj_otvet(ctx)
+    assert P.schet(ctx, P.itog_krugov(ctx))[:2] == (2, "круги продолжаются") and K.zagolovok_otveta(ctx) != K.OSTANOVKA
+    assert K.zagolovok_otveta(ctx).endswith("Круги продолжаются.")
     diap = diap_krugi(tmp_path / "b", [-0.09, -0.08, 0.05])  # мера S6 1,025 (−0,015 к 1,04): улучшение, счёт обнуляется
     ctx = C.Kontekst(diap)
     assert P.schet(ctx, P.itog_krugov(ctx))[:2] == (0, "круги продолжаются")
@@ -381,10 +408,10 @@ def test_p7_dva_kruga_bez_uluchsheniya_i_uluchshenie_v_posledenem_kruge_ne_ostan
 
 def test_p7_mutaciya_uluchsheniem_sluzhit_snizhenie_menshe_0_01_lovitsya(tmp_path, monkeypatch):
     diap = diap_krugi(tmp_path, [-0.09, -0.08, -0.07])
-    assert "остановка по правилу владельца" in K.pryamoj_otvet(C.Kontekst(diap))
+    assert K.zagolovok_otveta(C.Kontekst(diap)) == K.OSTANOVKA
     monkeypatch.setattr(P, "SHAG_UL", Decimal("0.001"))  # подложенная ошибка: снижение на 0,005 считается улучшением
     ctx = C.Kontekst(diap)
-    assert P.schet(ctx, P.itog_krugov(ctx))[0] == 0 and "остановка по правилу" not in K.pryamoj_otvet(ctx)
+    assert P.schet(ctx, P.itog_krugov(ctx))[0] == 0 and K.zagolovok_otveta(ctx) != K.OSTANOVKA
 
 
 def test_p7_schet_iz_m_pary_raskhozhdenie_s_tablicami_variantov_kod_1(tmp_path, capsys):

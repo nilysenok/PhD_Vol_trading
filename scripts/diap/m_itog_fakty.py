@@ -72,44 +72,42 @@ def _raschet_do_planki(p, dost):
             f"задано показателем «{C.NAZV[imya]}»; нужно не больше {sled[1:]} %.")
 
 
-OSTANOVKA = "остановка по правилу владельца: три круга подряд без улучшения"
+OSTANOVKA = "Остановка по правилу владельца: три круга подряд без улучшения меры. Цель не достигнута."
+
+
+def zagolovok_otveta(ctx):
+    """Первая строка итога и основного отчёта. Счёт кругов без улучшения — по `m_pary.csv` (Д-010): три из трёх — слова владельца
+    об остановке дословно; цель достигнута — «Цель достигнута.»; иначе «Цель … не достигнута. Круги продолжаются.»"""
+    _, sost, _ = P.schet(ctx, P.itog_krugov(ctx))
+    if P.planka_dostignutaya(C.varianty(ctx)) == "П5":
+        return "**Цель достигнута.** Наибольшее отклонение лучшей пары не больше 5 %."
+    if sost.startswith("остановка: три круга"):
+        return OSTANOVKA
+    return "**Цель (±5 % по всем шести показателям обеих стратегий) не достигнута.** Круги продолжаются."
 
 
 def pryamoj_otvet(ctx):
-    """Прямой ответ (`_otvet`); после третьего круга подряд без улучшения (счёт — по `m_pary.csv`, Д-010) первая строка дополняется
-    словами «остановка по правилу владельца: три круга подряд без улучшения»."""
-    t = _otvet(ctx)
-    _, sost, _ = P.schet(ctx, P.itog_krugov(ctx))
-    if sost.startswith("остановка: три круга"):
-        t = t.rstrip()
-        return (t[:-1] if t.endswith(".") else t) + "; " + OSTANOVKA + "."
-    return t
-
-
-def _otvet(ctx):
-    """Одна строка (абзац) — достигнута ли цель, какая планка взята, формально ли, расстояние до следующей планки."""
+    """Вторая строка: какая планка взята, формально ли, расстояние до следующей планки — короткими предложениями."""
     vs = C.varianty(ctx)
     cel = C.celi(ctx)
     p = P.para(vs)
     dost = P.planka_dostignutaya(vs)
     if dost == "П5":
-        return ("**Цель достигнута:** наибольшее отклонение лучшей пары не больше 5 % (планка П5 — все шесть показателей обеих "
-                f"стратегий в пределах ±5 % от цели): {F.pct(p['mera'])}, S5 — {F.metka(p['S5'])}, S6 — {F.metka(p['S6'])}.")
-    nach = "**Цель (±5 % по всем шести показателям обеих стратегий) не достигнута.** "
+        return (f"Планка П5 — все шесть показателей обеих стратегий в пределах ±5 % от цели: мера пары {F.pct(p['mera'])}, "
+                f"S5 — {F.metka(p['S5'])}, S6 — {F.metka(p['S6'])}.")
     if dost == "нет":
         lsh = P.luchshie_po_sharpu(vs)
-        return nach + "Ни одна планка не взята: " + P.tekst_planki("нет", lsh["S5"], lsh["S6"], vsego=True) + "."
+        return "Ни одна планка не взята: " + P.tekst_planki("нет", lsh["S5"], lsh["S6"], vsego=True) + "."
     nos = _nositeli(vs, p, dost)
     prich = [(v, prichiny_formalnosti(ctx, v, cel)) for v in nos]
-    formal = [f"{v['strategiya']}, {F.metka(v)}: " + "; ".join(r) for v, r in prich if r]
+    formal = [f"{v['strategiya']}, {F.metka(v)}: " + "; ".join(r) + "." for v, r in prich if r]
     if formal:
-        kak = "и формально — " + " | ".join(formal)
+        t = f"Взята планка {dost} ({PORIG.get(dost, '—')}) и формально. " + " ".join(formal)
     elif sdelki(ctx) is None:
-        kak = ("признаков формальности по входам и экспозиции нет; признак «одна сделка дала больше половины дохода» — "
-               f"{ESHCHE} (нет `tables/m_ustojch_sdelki.csv`)")
+        t = (f"Взята планка {dost} ({PORIG.get(dost, '—')}); признаков формальности по входам и экспозиции нет, признак «одна сделка дала "
+             f"больше половины дохода» — {ESHCHE} (нет `tables/m_ustojch_sdelki.csv`).")
     else:
-        kak = "признаков формальности нет"
-    t = nach + f"Взята планка {dost} ({PORIG.get(dost, '—')}) {kak}."
+        t = f"Взята планка {dost} ({PORIG.get(dost, '—')}); признаков формальности нет."
     dal = _raschet_do_planki(p, dost)
     return t + (" " + dal if dal else "")
 

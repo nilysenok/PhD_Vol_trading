@@ -32,6 +32,19 @@ STOLBCY = {
     "sharpe_po_godam": "Шарп по годам 2018 / 2019 / 2020 / 2021", "sharpe_bez_luchshej_bumagi": "Шарп без лучшей бумаги",
     "luchshaya_bumaga": "Лучшая бумага", "sharpe_ew_2018_2021": "Шарп 2018–2021", "dohodnost_pct_2018_2021": "Доходность 2018–2021, %",
     "ekspoziciya_pct_2018_2021": "Экспозиция 2018–2021, %", "vhodov_vsego_2018_2021": "Входов 2018–2021",
+    "variant": "Вариант (метка разведки)", "par_parametr_u_obeih": "Пар, где параметр есть у обеих конфигураций",
+    "dolya_sovpadenij_sredi_nih": "Доля совпадений среди таких пар", "dolya_pri_sluchajnom_sredi_nih": "Доля при случайном выборе среди совпавших значений",
+    "mediana_rasstoyaniya_shagov": "Медиана расстояния, шагов сетки", "rasstoyanie_shagov": "Расстояние, шагов сетки",
+    "nomer_konfig_goda": "Номер лучшей конфигурации года", "nomer_konfig_proshlogo": "Номер конфигурации, выбранной по прошлому",
+    "par": "Пар (год × бумага)", "sovpalo": "Совпало", "ticker": "Бумага", "uporyadochen": "Значения упорядочены",
+    "vse_parametry_sovpali": "Совпали все параметры", "znachenie_goda": "Значение у лучшей конфигурации года",
+    "znachenie_proshlogo": "Значение у выбранной по прошлому", "znachenij_v_setke": "Значений в сетке",
+    "sharp_luchshej_goda": "Шарп лучшей конфигурации года", "sharp_vybrannoj_v_proshlom": "Шарп конфигурации, выбранной по прошлому",
+    "sharpe_po_godam_2018_2021": "Шарп по годам 2018–2021 (через «/»)",
+    "sharpe_bez_luchshej_bumagi_2018_2021": "Шарп 2018–2021 без лучшей бумаги",
+    # совпадение значений параметров лучшей конфигурации года с лучшей прошлого окна (`m_sovpadenie_parametrov*.csv`, лист M10a)
+    "komissiya": "Комиссия отбора", "dolya_sovpadenij": "Доля совпадений", "mediana_rasstoyaniya_v_shagah": "Медиана расстояния, шагов сетки",
+    "dolya_pri_sluchajnom_vybore": "Доля совпадений при случайном выборе",
 }
 SKRYTYE = {"hash", "zerno"}
 ZNACHENIYA = {

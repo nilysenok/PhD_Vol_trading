@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog as I  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_glavnoe as G  # noqa: E402
+import m_otchet_pravila as PV  # noqa: E402
 import m_otchet_krugi as K  # noqa: E402
 import m_otchet_luchshie as L  # noqa: E402
 import m_otchet_param as PM  # noqa: E402
@@ -37,12 +38,13 @@ def _tekst(stroki):
 def _osnovnoj(ctx):
     t = ["# Честный отбор параметров S5 (Pivot Points) и S6 (VWAP): отчёт по кругам", "",
          "Статус: разработка, период оценки 2022–2025 (после аудита). Параметры каждой бумаги выбираются только по данным до даты "
-         "отбора; подбор варианта по близости к цели на тех же годах — подгонка, число — потолок, а не оценка вне выборки "
-         "(честная половина — раздел 8). Данные 2026 года в выборе не участвуют. Показатели — в процентах, Шарп — безразмерный. "
+         "отбора; подбор варианта по близости к цели на тех же годах — подгонка: число получено подбором на тех же годах, а не вне "
+         "выборки (честная половина — раздел 8). Слово «потолок» в отчёте не используется: «верхняя граница задним числом» — лучшие "
+         "параметры, выбранные по самим 2022–2025 (раздел 2.3). Данные 2026 года в выборе не участвуют. Показатели — в процентах, Шарп — безразмерный. "
          "Итог на страницу — `ITOG_CHESTNYJ.md`; большие таблицы и хэши входов — `OTCHET_CHESTNYJ_prilozhenie.md`.", "",
          "Термины (один раз):", ""] + [f"- {x}" for x in SL.TERMINY] + [""]
     for f in (G.glavnoe, G.razdel1, R.razdel2, G.razdel3, K.razdel4, K.razdel5, R.razdel6, L.razdel7, L.razdel8, L.razdel9,
-              R.razdel10, G.razdel11):
+              R.razdel10, G.razdel11, PV.razdel12, PV.razdel13):
         t += f(ctx)
     return _tekst(t)
 
@@ -78,6 +80,12 @@ def problemy(tekst):
     return [x for x in tekst.splitlines() if not x.startswith(">") and any(m in x for m in MARKERY)]
 
 
+def _vokrug_metki(x, polosa=150):
+    """Кусок длинной строки вокруг первой метки расхождения (начало строки может быть длинным: метка не должна оказаться за обрезкой)."""
+    i = min(x.find(m) for m in MARKERY if m in x)
+    return x[max(0, i - polosa): i + 2 * polosa]
+
+
 def _sverit(fajl, tekst):
     """Код 0 — файл равен пересборке; 1 — расхождение (строка в stderr)."""
     if not fajl.is_file():
@@ -109,10 +117,11 @@ def main(argv=None):
         print(f"ОТКАЗ: {e}", file=sys.stderr)
         return 2
     for imya in SL.PREDUPREZHDENIYA:
-        print(f"ПРЕДУПРЕЖДЕНИЕ: в описании варианта осталось внутреннее имя {imya}: добавьте перевод в m_otchet_slova.py", file=sys.stderr)
+        print(f"ПРЕДУПРЕЖДЕНИЕ: в отчёте осталось внутреннее имя {imya} (поле варианта или столбец таблицы): оно показано как есть; "
+              "перевод словами — в m_otchet_slova.py (поля) или m_otchet_stolbcy.py (столбцы)", file=sys.stderr)
     bad = [x for t in teksty.values() for x in problemy(t)]
     for x in bad:
-        print(f"РАСХОЖДЕНИЕ в таблицах (код 1): {x[:300]}", file=sys.stderr)
+        print(f"РАСХОЖДЕНИЕ в таблицах (код 1): {_vokrug_metki(x)}", file=sys.stderr)
     if not a.check:
         for k, t in teksty.items():
             puti[k].write_text(t, encoding="utf-8")

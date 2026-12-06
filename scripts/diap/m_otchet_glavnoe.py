@@ -5,11 +5,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m_itog_fakty as K  # noqa: E402
+import m_itog_podhod as PH  # noqa: E402
 import m_itog_vesa as VS  # noqa: E402
 import m_itog_znachit as Z  # noqa: E402
 import m_otchet_chtenie as C  # noqa: E402
 import m_otchet_format as F  # noqa: E402
 import m_otchet_pravilo as P  # noqa: E402
+import m_otchet_sdelki as SD  # noqa: E402
 import m_otchet_vyvody as V  # noqa: E402
 from l9_format import chisl  # noqa: E402
 from m_otchet_format import ESHCHE  # noqa: E402
@@ -89,21 +91,24 @@ def glavnoe(ctx):
     k, sost, zam = P.schet(ctx, itog)
     pop = C.popytki(ctx)
     cel = C.celi(ctx)
-    t = ["## 0. Главное", "", "1. " + K.pryamoj_otvet(ctx), f"   - Правило признака «формально». {K.PRAVILO_FORMALNO}",
+    t = ["## 0. Главное", "", "1. " + K.zagolovok_otveta(ctx), "   - " + K.pryamoj_otvet(ctx),
+         f"   - Правило признака «формально». {K.PRAVILO_FORMALNO}",
          f"   - Лучшая по мере пара: {P.tekst_planki(p['planka'], p['S5'], p['S6']) if p else 'не определена'}; всего посчитано "
          f"{chisl(len(itog), 'круг', 'круга', 'кругов')}.",
-         "2. **По существу:** " + K.stroka_po_sushchestvu(ctx), "3. **Что это значит (факты из таблиц):**"]
-    t += ["   - " + x for x in Z.chto_znachit(ctx)]
+         "2. **По существу** (только варианты с экспозицией не меньше половины цели: отказ от торговли не читается как приближение к "
+         "цели): " + K.stroka_po_sushchestvu(ctx),
+         "3. **Что следует для подхода A (факты из таблиц; решений за владельца нет):**", "   - " + PH.DVA_SMYSLA]
+    t += ["   - " + x for x in PH.vyvod_a(ctx)] + ["   - " + y for y in Z.chto_znachit(ctx)[-1:]]
     t += [f"4. **Лучшая мера пары:** {_stroka_pary(p, vs)}.", _punkt_vybora(ctx, vyb), "6. **Число попыток:** " + stroka_popytok(pop) + ".",
           "7. **Мера ниже 100 % и Шарп выше нуля — один факт:** " + K.odin_fakt_mera_i_sharpe(ctx) + " Знаменатели — честные непустые варианты: "
           + _stroka_shapra(vs, pop) + ".",
           "   - Масштаб: у варианта без единой сделки мера ровно 100 %; обратное неверно: ровно 100 % может дать и торгующий вариант."]
     t += ["   - " + x for x in V.masshtab(vs, cel)]
     t += ["8. **Веса:** " + K.stroka_vesa(ctx, p["S5"] if p else None), "   - " + VS.ogovorka(ctx)]
-    t.append(f"9. **Счёт кругов до остановки:** кругов подряд без улучшения — {k} из {P.KRUGOV_BEZ_UL}; {sost}. "
-             "Улучшение — снижение лучшей меры пары не меньше чем на 1 п.п. (счёт — по `tables/m_pary.csv`, правило Д-010)." + (f" {zam}." if zam else ""))
-    t.append("10. Числа этого отчёта — на тех же годах 2022–2025, по которым выбирался лучший вариант: подбор и счёт на одних данных, "
-             "потолок, а не оценка вне выборки; честная половина — раздел 8.")
+    t.append("9. **Сколько сделано:** " + PH.skolko_sdelano(ctx) + " Улучшение — снижение лучшей меры пары не меньше чем на 1 п.п. "
+             "(счёт — по `tables/m_pary.csv`, правило Д-010).")
+    t.append("10. Числа этого отчёта получены подбором на тех же годах 2022–2025, по которым выбирался лучший вариант (не вне выборки); "
+             "честная половина — раздел 8.")
     return t + [""]
 
 
@@ -192,7 +197,7 @@ def razdel3(ctx):
     """Правило меры и планок кратко: пороги и остановка берутся из констант сборщика; дословные цитаты журнала — в приложении."""
     por = ", ".join(f"{n} — не больше {int(t * 100)} %" for t, n in reversed(P.PORIGI))
     return ["## 3. Правило меры и планки", "",
-            "Правило записано до счёта (Д-008, 04.12.2026), уточнено до кругов 2 и 3 (Д-010, Д-011) и дополнено Д-012, Д-013; дословные "
+            "Правило записано до счёта (Д-008, 04.12.2026), уточнено до кругов 2 и 3 (Д-010, Д-011) и дополнено Д-012…Д-015; дословные "
             "цитаты журнала — в приложении (раздел П1). Коротко: мера варианта — наибольшее из двенадцати отклонений |значение − цель| / "
             f"|цель| по шести показателям S5 и S6; планки по порядку: П0 — Шарп обеих стратегий выше нуля; {por}. Остановка: П5 либо "
             f"{chisl(P.KRUGOV_BEZ_UL, 'круг', 'круга', 'кругов')} подряд без улучшения лучшей меры пары (улучшение — снижение не меньше "
@@ -203,6 +208,9 @@ def ne_sdelano(ctx):
     """Что не посчитано (необязательные таблицы и таблицы устойчивости, которых нет)."""
     net = [f"{o} (`tables/{f}`)" for f, o in _NEOBYAZ if ctx.csv(f) is None]
     net += [f"устойчивость лучшего варианта (`tables/{f}`)" for f in _USTOJCH if ctx.csv(f) is None]
+    net += SD.ne_poschitano(ctx)
+    if ctx.csv("m_sovpadenie_parametrov.csv") is not None and ctx.csv("m_sovpadenie_parametrov_svodka.csv") is None:
+        net.append("сводка совпадения значений параметров (`tables/m_sovpadenie_parametrov_svodka.csv`)")
     rows, vyb = ctx.csv("m_luchshij_po_tikeram.csv"), P.vybor_po_validacii(ctx)
     if rows is not None and vyb:
         bez = [F.metka(vyb[s]) + f", {s}" for s in C.STRATEGII if vyb[s] and not any(

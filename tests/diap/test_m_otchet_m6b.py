@@ -119,8 +119,8 @@ def test_p4_obshchie_parametry_otdelnymi_strokami_v_svodke_i_v_rychagah(tmp_path
     assert "| 1: одни параметры на 17 бумаг | 2 (1 + 1) | 80,0 % (№ 02) | 105,0 % (№ 02) | 105,0 % |" in t4
     t5 = razdel(t, 5)
     svoi, obshchie = t5.split("**Общие параметры — одни на все 17 бумаг**")
-    assert "| лучший с параметрами по каждой бумаге (все круги) |" in svoi and "| лучший с общими параметрами на 17 бумаг (все круги) |" in obshchie
-    assert "| рычаг А | круг 1: 01 | это база |" in svoi and "| рычаг А2 | круг 1: 02 | 80,0 % (круг 1, № 02) |" in obshchie
+    assert "| лучший с параметрами по каждой бумаге |" in svoi and "| лучший с общими параметрами на 17 бумаг |" in obshchie
+    assert "| рычаг А | круг 1: 01 | это база |" in svoi and "| рычаг А2 | круг 1: 02 | № 02: 80,0 %, Шарп" in obshchie  # в одиночку: мера варианта круга 1
     assert "рычаг А2 | круг 1: 02" not in svoi and "| рычаг В | круг 1: 03 |" in svoi and "рычаг В" not in obshchie
 
 
@@ -232,29 +232,22 @@ def test_p8_punkt_1_4_pryamoj_otvet_po_rangam_i_znacheniyam(tmp_path):
     _tablicy_ustojchivosti(diap)
     t = razdel(M.sobrat(diap), 2)
     assert "Прямой ответ на пункт 1.4 блока" in t and "S5: связь рангов (Спирмен) 0,341" in t
-    assert "по значениям параметров — не посчитано (таблицы `tables/m_sovpadenie_parametrov.csv` нет" in t
+    assert "по значениям параметров — ещё не посчитано (таблиц `tables/m_sovpadenie_parametrov.csv` и `tables/m_sovpadenie_parametrov_svodka.csv` пока нет" in t
     assert "место выбранной по прошлому в ранжировании года" in t and "Шарп лучшей конфигурации года (задним числом)" in t
     assert "лет в среднем" not in t  # везде 4 — столбец не показывается
     tab(diap, "m_sovpadenie_parametrov.csv", ["strategiya", "sovpalo"], [{"strategiya": "S5", "sovpalo": "3.5"}])
-    t = razdel(M.sobrat(diap), 2)
-    assert "по значениям параметров — см. таблицу ниже." in t and "3,500" in t
+    t = razdel(M.sobrat(diap), 2)  # есть только полная таблица: в основном отчёте — отсылка, сама таблица — в приложении
+    assert "сводной таблицы `tables/m_sovpadenie_parametrov_svodka.csv` ещё нет" in t and "3,500" not in t
+    assert "3,500" in M.sobrat_prilozhenie(diap)
 
 
-def test_p8_punkt_1_5_vsego_sdelok_i_pravilo_hvataet(tmp_path):
+def test_p8_punkt_1_5_vsego_sdelok_v_otchete(tmp_path):
+    """Общее число входов S5 за период — из `l7_svod.csv` и базы кругов (ответ «хватает/мало» — в test_m_otchet_m10b.py, правило другое)."""
     diap = postroit(tmp_path)
-    _tablicy_ustojchivosti(diap, se=0.35)  # разброс q75 − q25 = 1,0 > 0,35: хватает
+    _tablicy_ustojchivosti(diap)
     t = razdel(M.sobrat(diap), 2)
     assert "напечатанный вариант (окно включает год) — 53" in t and "«честный сейчас» (ступенчатый отбор исходного кода) — 52" in t
     assert "база кругов (круг 1, № 01, движок) — 40" in t
-    assert "S5: **хватает** — ошибка оценки Шарпа на окне 0,350 меньше межквартильного разброса" in t
-    assert "не меньше межквартильного разброса Шарпа между конфигурациями (q75 − q25); иначе — «хватает»" in t  # правило записано
-    _tablicy_ustojchivosti(diap, se=1.0)  # ошибка равна разбросу — «не хватает» (граница включительна)
-    assert "S5: **не хватает** — ошибка оценки Шарпа на окне 1,000 не меньше" in razdel(M.sobrat(diap), 2)
-
-
-@pytest.mark.parametrize("oshibka,razbros,slovo", [("0.5", "0.5", "не хватает"), ("0.4999", "0.5", "хватает"), ("0.5001", "0.5", "не хватает")])
-def test_p8_hvataet_granica(oshibka, razbros, slovo):
-    assert R.hvataet(Decimal(oshibka), Decimal(razbros)) == slovo  # мутация «>» вместо «>=» даёт «хватает» на первой строке
 
 
 # ---------- п. 10: толкования Д-011 и веса ----------
