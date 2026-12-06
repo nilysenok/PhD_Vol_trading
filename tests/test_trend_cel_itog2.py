@@ -171,6 +171,43 @@ def test_calendar_scale_is_years_not_sessions_over_252_and_mutation_is_caught():
                                            for j in range(M.NT)]))) < 1e-9 and n / 252 != 4 + 34 / 365
 
 
+# ───────────── сделок на бумагу в год (по единичной позиции) ─────────────
+def synth_entries():
+    """Веса 1/3 (scale = 17/3): три бумаги из 17 по 4 входа в 2022–2025 (вход весит scale) и ещё один вход бумаги 0 в январе 2026; всего 12 входов в 2022–2025 и 13 в основном периоде."""
+    w = synth_wide(7, scale=17 / 3)
+    w.E[:] = 0.0
+    for j in (0, 1, 2):
+        w.E[[10, 300, 600, 900], j] = w.scale
+    w.E[int(np.searchsorted(w.dates, np.datetime64("2026-01-15"))), 0] = w.scale
+    return w
+
+
+def check_entries_per_ticker_year(fn):
+    w = synth_entries()
+    assert abs(fn(w, C2.MAIN) - 13 / 17 / (4 + 34 / 365)) < 1e-9                        # 13 входов / 17 бумаг / календарные годы; ни 3 бумаги, ни вес позиции в счёт не входят
+    assert abs(fn(w, C2.P25) - 12 / 17 / 4.0) < 1e-9                                    # вход января 2026 в 2022–2025 не попадает
+
+
+def entries_div_3(wc, key):
+    """Мутант: делит на число бумаг в позиции (3), а не на 17."""
+    return sum(r["ntr"] for r in C2.ticker_rows(wc, key)) / 3 / next(p for p in K.PERIODS if p[0] == key)[3]
+
+
+def entries_weighted(wc, key):
+    """Мутант: входы с весом позиции (не делятся на scale) — показатель карточки."""
+    _, start, end, years = next(p for p in K.PERIODS if p[0] == key)
+    return float(wc.E[M.rows_of(wc, start, end)].sum()) / M.NT / years
+
+
+def test_entries_per_ticker_year_counts_unit_entries_over_17_tickers_and_mutations_are_caught():
+    check_entries_per_ticker_year(C2.entries_per_ticker_year)
+    assert caught(check_entries_per_ticker_year, entries_div_3)                           # мутант: деление на 3 вместо 17
+    assert caught(check_entries_per_ticker_year, entries_weighted)                        # мутант: вес позиции в счётчике
+    w = synth_entries()
+    card = K.strat_values(w, KR, "S3", C2.MAIN)[0]["tpy_k"]
+    assert abs(card - w.scale * C2.entries_per_ticker_year(w)) < 0.06                      # показатель карточки = «на бумагу» × вес позиции 17/3 (с точностью округления до 0,1)
+
+
 # ───────────── «без бумаги», сдвиги, журнал ─────────────
 def check_without_ticker(fn, mk):
     pt, j = src_pt("S3"), D.TICKERS.index("AFLT")
@@ -278,6 +315,26 @@ def test_itog2_document_matches_files_and_does_not_open_gate(monkeypatch):
     assert text.splitlines()[2].startswith("Периоды:") and "## 0. Оговорки" in text and "**Цель не достигнута; взята планка 1.**" in text and "## 3. Чего не хватает до цели" in text
     jr = [r for r in CALC.read_journal_all(I2.JOURNAL) if r["param"].startswith("Л33:")]
     assert len(jr) == 53 and len(CALC.read_journal(I2.JOURNAL)) == 15                                # итог Т-004 по-прежнему видит свои 15 строк
+
+
+def cells(line):
+    return [x.strip() for x in line.strip().strip("|").split("|")]
+
+
+def test_itog2_document_entries_per_ticker_year_equals_table_2v_totals_and_notes_are_present():
+    lines = I2.DOC_PATH.read_text(encoding="utf-8").splitlines()
+    num = lambda s: float(s.replace(",", ".").split()[0])  # noqa: E731
+    epy = cells(next(x for x in lines if x.startswith("| сделок на бумагу в год")))
+    tot = [cells(x) for x in lines if x.startswith("| итого |")]                              # 2в: основной период, затем 2022–2025
+    years = (4 + 34 / 365, 4.0)
+    assert len(tot) == 2 and epy[0].startswith("сделок на бумагу в год (по единичной позиции")
+    for i, (s, col) in enumerate(((0, 3), (0, 6))):                                            # S3, S4: сделок в «итого»
+        for p in (0, 1):
+            assert abs(num(epy[1 + 2 * i + p]) - num(tot[p][col]) / 17 / years[p]) < 0.051
+    text = "\n".join(lines)
+    assert "сделок/год с весом позиции (показатель карточки)" in text and "ниже напечатанных" in text and "(4,0)" in text
+    assert "Бумага, вошедшая в отбор, берёт позицию сразу" in text and "4 + 4 + 1" in text and "со второго бара первой сессии месяца" in text and "не поднимается" in text
+    assert "6. **Прибавка от выхода перед отсечкой в основном арифметическая.**" in text and "двойной моментум `dm63a63top3`" in text
 
 
 def test_check_catches_journal_and_document_tampering(tmp_path, monkeypatch):

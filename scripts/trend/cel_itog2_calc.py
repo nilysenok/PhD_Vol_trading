@@ -65,6 +65,13 @@ def ticker_rows(wc, key, share=None):
     return out
 
 
+def entries_per_ticker_year(wc, key=MAIN):
+    """Сделок (входов) на бумагу в год по единичной позиции: Σ входов 17 бумаг (вес входа делится на scale = 17/N, `ticker_rows`) / 17 / календарные годы периода. Показатель карточки `tpy_k` — тот же счёт,
+    но с весом позиции (вход весит scale), поэтому у весов 1/N он в scale раз больше."""
+    years = next(p for p in K.PERIODS if p[0] == key)[3]
+    return sum(r["ntr"] for r in ticker_rows(wc, key)) / M.NT / years
+
+
 def boot_inputs(w, kr, key=MAIN):
     """Всё, что нужно бутстрапу пары от одной стратегии: портфельные ряды окна и ряды бумаг (единичная позиция: делятся на scale)."""
     _, start, end, years = next(p for p in K.PERIODS if p[0] == key)

@@ -120,7 +120,9 @@ def make_ctx(inp, gc, kr):
             "comm2": {s: C2.compact(L.scaled(saved[s][0], 2), L.scaled(saved[s][1], 2), kr, s) for s in C2.STRATS},
             "boot": C2.bootstrap_pair(ws["S3"], ws["S4"], kr), "nowin": C2.subset_pair(ws["S3"], ws["S4"], kr), "dsr": C2.dsr_table(ws, rows, attempts, kr),
             "corr": {s: corr_of(inp, kr, s) for s in C2.STRATS}, "yr": {s: C2.year_rows(*saved[s], kr) for s in C2.STRATS},
-            "tick": {s: {key: C2.ticker_rows(ws[s], key, gc["shares"][key][s]) for key in (C2.MAIN, C2.P25)} for s in C2.STRATS}, "dv": dv_values(inp, gc)}
+            "tick": {s: {key: C2.ticker_rows(ws[s], key, gc["shares"][key][s]) for key in (C2.MAIN, C2.P25)} for s in C2.STRATS}, "dv": dv_values(inp, gc),
+            "epy": {s: {key: C2.entries_per_ticker_year(ws[s], key) for key in (C2.MAIN, C2.P25)} for s in C2.STRATS},
+            "epy_base": {s: {key: C2.entries_per_ticker_year(inp["base"][s][0], key) for key in (C2.MAIN, C2.P25)} for s in C2.STRATS}}
 
 
 def build(ctx):
