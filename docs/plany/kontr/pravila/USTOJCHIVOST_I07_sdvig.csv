@@ -1,0 +1,31 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+окно входа (vhod.okno),50,1,zakrytie_t,0.75197,0.698373,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),50,1,otkrytie_t1,0.561911,0.556323,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),20,0,zakrytie_t,0.610579,0.56477,355,352,0.23806,0,0,0,s_dividendami,kalendarnaya
+окно входа (vhod.okno),20,0,otkrytie_t1,0.246095,0.23806,355,352,0.23806,0,0,0,s_dividendami,kalendarnaya
+окно входа (vhod.okno),100,0,zakrytie_t,0.920688,0.973641,230,230,0.907995,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),100,0,otkrytie_t1,0.907995,0.977015,230,230,0.907995,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,zakrytie_t,0.75197,0.698373,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,otkrytie_t1,0.561911,0.556323,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,zakrytie_t,0.423258,0.386839,591,590,0.34857,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,otkrytie_t1,0.34857,0.356864,591,590,0.34857,0,0,0,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,zakrytie_t,0.690938,0.64678,109,109,0.50191,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,otkrytie_t1,0.512489,0.50191,109,109,0.50191,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",5,1,zakrytie_t,0.75197,0.698373,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",5,1,otkrytie_t1,0.561911,0.556323,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",3,0,zakrytie_t,0.848029,0.821848,342,342,0.599435,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",3,0,otkrytie_t1,0.618234,0.599435,342,342,0.599435,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",10,0,zakrytie_t,0.748358,0.808734,192,192,0.579797,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",10,0,otkrytie_t1,0.579797,0.654389,192,192,0.579797,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),200,1,zakrytie_t,0.75197,0.698373,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),200,1,otkrytie_t1,0.561911,0.556323,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),150,0,zakrytie_t,0.826886,0.779777,235,235,0.661253,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),150,0,otkrytie_t1,0.667968,0.661253,235,235,0.661253,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),250,0,zakrytie_t,0.651543,0.583281,267,267,0.431332,0,0,0,s_dividendami,kalendarnaya
+окно тренда (trend.okno),250,0,otkrytie_t1,0.455503,0.431332,267,267,0.431332,0,0,0,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),200,1,zakrytie_t,0.75197,0.698373,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),200,1,otkrytie_t1,0.561911,0.556323,262,262,0.556323,0,1,1,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),100,0,zakrytie_t,0.839562,0.787636,247,247,0.686303,0,1,1,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),100,0,otkrytie_t1,0.693125,0.686303,247,247,0.686303,0,1,1,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),300,0,zakrytie_t,0.596741,0.538648,256,256,0.388554,0,0,0,s_dividendami,kalendarnaya
+окно средней индекса (rynok.okno),300,0,otkrytie_t1,0.407605,0.388554,256,256,0.388554,0,0,0,s_dividendami,kalendarnaya

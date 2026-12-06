@@ -1,0 +1,97 @@
+ispolnenie,strategiya,tip,bez_bumagi,sharpe,dolya_net_pct,opredelenie,shkala
+zakrytie_t,S1,бумага,(все 17),0.912138,,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,AFLT,0.830907,9.13026,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,ALRS,0.872346,7.72468,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,HYDR,0.820994,11.5118,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,IRAO,0.847825,8.72413,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,LKOH,0.856574,8.78009,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,LSRG,0.831349,9.38936,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,MGNT,1.05295,-6.35752,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,MOEX,0.824738,11.6987,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,MTLR,1.07479,-4.07155,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,MTSS,0.929258,0.812671,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,NVTK,0.804784,14.8923,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,OGKB,0.816358,12.4027,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,PHOR,0.841921,9.30806,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,RTKM,1.05211,-6.19793,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,SBER,0.911819,3.84638,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,TATN,0.815065,13.1393,s_dividendami,kalendarnaya
+zakrytie_t,S1,бумага,VTBR,1.02975,-4.73347,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: нефть и газ,0.625727,36.8118,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: финансы,0.947053,10.8116,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: электроэнергетика,0.641064,32.6386,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: сырьё,0.963693,12.9612,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: связь,1.07292,-5.38526,s_dividendami,kalendarnaya
+zakrytie_t,S1,отрасль,отрасль: внутренний спрос,0.888083,12.1621,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,(все 17),0.861758,,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,AFLT,0.780474,9.25175,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,ALRS,0.821285,7.89537,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,HYDR,0.746969,13.6915,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,IRAO,0.845211,5.37743,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,LKOH,0.798696,9.45787,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,LSRG,0.781059,9.80646,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,MGNT,1.00481,-6.89005,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,MOEX,0.785486,11.1334,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,MTLR,1.01086,-3.57268,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,MTSS,0.87465,1.07207,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,NVTK,0.771021,13.7667,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,OGKB,0.765215,12.9891,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,PHOR,0.785254,9.98314,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,RTKM,1.00336,-6.38581,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,SBER,0.852472,4.39706,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,TATN,0.793966,11.2109,s_dividendami,kalendarnaya
+zakrytie_t,S2,бумага,VTBR,0.957746,-3.18427,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: нефть и газ,0.619286,34.4355,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: финансы,0.874663,12.3462,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: электроэнергетика,0.615546,32.0581,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: сырьё,0.890512,14.3058,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: связь,1.01968,-5.31373,s_dividendami,kalendarnaya
+zakrytie_t,S2,отрасль,отрасль: внутренний спрос,0.84044,12.1682,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,(все 17),0.652245,,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,AFLT,0.559205,12.0886,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,ALRS,0.605224,9.36014,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,HYDR,0.57475,12.2674,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,IRAO,0.658587,3.8398,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,LKOH,0.586949,11.2315,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,LSRG,0.585829,9.83851,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,MGNT,0.779275,-7.90144,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,MOEX,0.574933,12.7129,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,MTLR,0.812798,-7.28944,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,MTSS,0.673144,0.170316,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,NVTK,0.550773,16.7,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,OGKB,0.571175,13.002,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,PHOR,0.587956,10.4089,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,RTKM,0.792841,-8.77332,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,SBER,0.630432,6.26467,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,TATN,0.588405,11.8129,s_dividendami,kalendarnaya
+otkrytie_t1,S1,бумага,VTBR,0.754897,-5.7333,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: нефть и газ,0.39928,39.7444,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: финансы,0.65818,13.2442,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: электроэнергетика,0.487094,29.1091,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: сырьё,0.699005,12.4796,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: связь,0.817674,-8.603,s_dividendami,kalendarnaya
+otkrytie_t1,S1,отрасль,отрасль: внутренний спрос,0.615561,14.0257,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,(все 17),0.657123,,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,AFLT,0.565866,11.634,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,ALRS,0.612747,9.00435,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,HYDR,0.545454,15.4894,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,IRAO,0.689123,1.48476,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,LKOH,0.588073,11.4296,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,LSRG,0.588591,10.1476,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,MGNT,0.788932,-8.11232,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,MOEX,0.580383,12.501,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,MTLR,0.807239,-6.18131,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,MTSS,0.680161,-0.019585,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,NVTK,0.571272,14.8787,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,OGKB,0.581863,12.5562,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,PHOR,0.58409,11.1248,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,RTKM,0.804422,-9.05082,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,SBER,0.621788,7.33192,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,TATN,0.616902,9.62463,s_dividendami,kalendarnaya
+otkrytie_t1,S2,бумага,VTBR,0.743553,-3.84286,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: нефть и газ,0.443946,35.9329,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: финансы,0.630496,15.99,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: электроэнергетика,0.4888,29.5303,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: сырьё,0.68569,13.9479,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: связь,0.831615,-9.0704,s_dividendami,kalendarnaya
+otkrytie_t1,S2,отрасль,отрасль: внутренний спрос,0.625299,13.6693,s_dividendami,kalendarnaya

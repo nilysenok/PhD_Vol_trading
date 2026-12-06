@@ -1,0 +1,12 @@
+ispolnenie,strategiya,sharpe,se,p2_5,p97_5,dolya_gt0_5,dolya_gt1_0,dolya_gt0,opredelenie,shkala
+zakrytie_t,S1,0.793174,0.352151,0.115224,1.49076,0.793,0.279,0.9904,s_dividendami,kalendarnaya
+zakrytie_t,S2,0.783108,0.352037,0.0997038,1.48359,0.7844,0.2672,0.989,s_dividendami,kalendarnaya
+zakrytie_t,S1 и S2 оба,,,,,0.7752,0.2546,0.9886,s_dividendami,kalendarnaya
+otkrytie_t1,S1,0.778,0.356182,0.0866567,1.49274,0.7772,0.2682,0.988,s_dividendami,kalendarnaya
+otkrytie_t1,S2,0.776806,0.360096,0.0773643,1.49927,0.7746,0.265,0.9868,s_dividendami,kalendarnaya
+otkrytie_t1,S1 и S2 оба,,,,,0.7584,0.2446,0.9858,s_dividendami,kalendarnaya
+оба исполнения,все четыре Шарпа,,,,,0.7484,0.2324,0.9852,s_dividendami,kalendarnaya
+zakrytie_t,S1: вклад 5 лучших сделок,,67,56.2045,112.967,0.497531,,,s_dividendami,kalendarnaya
+zakrytie_t,S2: вклад 5 лучших сделок,,67,58.1403,113.33,0.513016,,,s_dividendami,kalendarnaya
+otkrytie_t1,S1: вклад 5 лучших сделок,,67,56.024,111.462,0.502629,,,s_dividendami,kalendarnaya
+otkrytie_t1,S2: вклад 5 лучших сделок,,67,59.384,112.835,0.526292,,,s_dividendami,kalendarnaya
