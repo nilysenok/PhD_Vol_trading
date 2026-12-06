@@ -6,7 +6,8 @@
 `--run krug7` (70 точек круга 7, семейства AD–AG: ансамбли окон отбора и параметров, состояние рынка на новых основах; `cel_cmd7.py`),
 `--itog` (Л26: итог по лучшему открытию — `CEL_ITOG.md`, `cel/itog/gate_calc.json`, `cel/ustoj_prosmotry.csv`; `--check` его сверяет),
 `--run krug8` (Л28, Т-005: 188 узлов решёток семейств BA…BF, новые точки на разработке; `cel_cmd8.py`), `--svod` (Л28: сводка трёх чисел Т-005 по `reestr.csv`, `vorota.csv`, `vorota_dop.csv` и сохранённым
-рядам открытий — `CEL_SVOD.md`; бары ворот не читает; `cel_svod.py`),
+рядам открытий — `CEL_SVOD.md`; бары ворот не читает; `cel_svod.py`; Л29: вид таблицы — два периода рядом, мера по `mera_pair_k`, `--svod --krug N --nomera a-b` — короткий режим; `cel_svodk.py`),
+`--kal` (Л29, Т-006: столбцы ret_k, tpy_k, mera_k, K_k реестра — календарная шкала «в год»; `cel_kal.py`), `--kal-vorota` (Л29: `cel/vorota_k.csv` из сохранённых рядов открытий),
 `--vorota <S3> <S4>` (открытие ворот по пропуску дирижёра, любая пара точек кругов 1–8; в Л19–Л28 на данных не запускалась), `--check` (пересборка CEL_KRUG1–8.md, сверка с реестром,
 якорь на позициях диссертации), `--doc` (пересборка документов из реестра)."""
 from __future__ import annotations
@@ -35,6 +36,8 @@ import cel_grid2 as G2  # noqa: E402
 import cel_grid3 as G3  # noqa: E402
 import cel_grid4 as G4  # noqa: E402
 import cel_itog as ITOG  # noqa: E402
+import cel_kal as KAL  # noqa: E402
+import cel_kalchk as KALCHK  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run2 as R2  # noqa: E402
@@ -45,7 +48,7 @@ import cel_run6 as R6  # noqa: E402
 import cel_run7 as R7  # noqa: E402
 import cel_run8 as R8  # noqa: E402
 import cel_sel as SEL  # noqa: E402
-import cel_svod as SVOD  # noqa: E402
+import cel_svodk as SVODK  # noqa: E402
 import cel_vorota as V  # noqa: E402
 
 # Известные ложные предупреждения Accelerate (matmul на macOS): только это сообщение, остальное не глушится.
@@ -430,6 +433,8 @@ def cmd_check():
             bad += C8.check_reestr8(df_full0, d8)
             if not bad:
                 bad += C8.check_doc8(df_all8)
+    if R.REESTR.exists():
+        bad += KALCHK.check_kal(R.read_reestr(last_krug=None))                  # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
@@ -449,12 +454,20 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--itog", action="store_true", help="Л26: итог по лучшему открытию (счёт на барах ворот — только для его пары; CEL_ITOG.md, cel/ustoj_prosmotry.csv)")
     ap.add_argument("--doc", action="store_true", help="пересобрать dannye.json, CEL_KRUG1.md и CEL_KRUG2.md из реестра")
-    ap.add_argument("--svod", action="store_true", help="Л28: сводка трёх чисел Т-005 (CEL_SVOD.md); читает только сохранённые файлы, бары ворот не читает")
+    ap.add_argument("--svod", action="store_true", help="Л28/Л29: открытия в двух периодах и три числа Т-005 (CEL_SVOD.md); читает только сохранённые файлы, бары ворот не читает")
+    ap.add_argument("--krug", metavar="N", help="с --svod: короткий режим — только открытия круга N (номера — --nomera), файл не пишется")
+    ap.add_argument("--nomera", metavar="a-b", help="с --svod --krug: номера открытий круга")
+    ap.add_argument("--kal", action="store_true", help="Л29: столбцы ret_k, tpy_k, mera_k, K_k реестра (календарная шкала «в год»)")
+    ap.add_argument("--kal-vorota", dest="kal_vorota", action="store_true", help="Л29: cel/vorota_k.csv — открытия в трёх периодах (из сохранённых рядов)")
     a = ap.parse_args(argv)
     if a.check:
         cmd_check()
     elif a.svod:
-        SVOD.cmd_svod()
+        SVODK.cmd_svod_k(krug=a.krug, nomera=a.nomera)
+    elif a.kal:
+        KAL.cmd_kal()
+    elif a.kal_vorota:
+        KAL.cmd_kal_vorota()
     elif a.itog:
         ITOG.cmd_itog()
     elif a.wrt:

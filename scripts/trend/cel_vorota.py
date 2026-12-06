@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_grid8 as G8  # noqa: E402
+import cel_kal as KAL  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
@@ -138,6 +139,7 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
     dd = write_dop(vp.parent / DOP_NAME, row, res)
     if dop_point(p3) or dop_point(p4):                                   # Л24: у пар с отбором бумаг (веса 1/N) и у точек круга 8 рядом — исправленная доля прибыльных дней и планка (иначе wr_t = wr, файл не создаётся)
         backfill_dop(vp, vp.parent / DOP_NAME, outdir.parent)
+    KAL.backfill_k(vp, vp.parent / KAL.NAME, outdir.parent, kr)          # Л29 (Т-006): три строки пары в `vorota_k.csv` (из только что сохранённых рядов; бары не читаются)
     return {**row, **dd}
 
 

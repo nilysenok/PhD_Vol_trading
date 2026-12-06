@@ -213,7 +213,9 @@ def test_grid8_counts_names_and_neighbours_stay_inside_family_and_strategy():
 
 def test_reestr_first_893_rows_unchanged_and_circle8_rows_appended():
     raw = (R.REESTR).read_bytes().split(b"\n")
-    assert hashlib.sha256(b"\n".join(raw[:894]) + b"\n").hexdigest() == SHA_FIRST_894_LINES        # заголовок + строки 1–893 равны коммиту 6b872b4db
+    assert raw[0].endswith(b",ret_k,tpy_k,mera_k,K_k")                                              # Т-006 дописал справа четыре столбца
+    old = [ln.rsplit(b",", 4)[0] for ln in raw[:894]]                                               # прежние поля: без последних четырёх
+    assert hashlib.sha256(b"\n".join(old) + b"\n").hexdigest() == SHA_FIRST_894_LINES               # заголовок + строки 1–893 равны коммиту 6b872b4db
     df = R.read_reestr(last_krug=None)
     d8 = df[df["krug"] == 8]
     assert len(R.read_reestr()) == 893 and len(df) == 1050 and list(d8["num"]) == list(range(894, 1051))
