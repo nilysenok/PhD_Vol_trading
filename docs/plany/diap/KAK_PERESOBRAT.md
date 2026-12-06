@@ -44,6 +44,8 @@
 | 9 | Пакет лучшего варианта | `python3 scripts/diap/luchshij_c.py --luchshij`; устойчивость — `--ustoj <№>` (по разрешению) | `cel/luchshij*.md/csv`, `ustoj_prosmotry.csv` |
 | 10 | Сверка | `python3 scripts/diap/c.py --check` (код 0/1: печать, git, пересчёт реестра, сверка открытий, ворота); открытия, сделанные до Ц7а, — один раз `c.py --pechat-vorot`; стресс-допуск — `python3 scripts/diap/c_stress.py C9 --check`; пакет лучшего варианта — `python3 scripts/diap/luchshij_c.py --luchshij --check`; тесты — `python3 -m pytest tests/diap -q -k test_c_` | код 0 у каждой |
 
+Круг 10 (`C_KONTRAKT_DOP3.md`): стресс-допуск — `python3 scripts/diap/c_stress.py C10 [--check]` (условия — ключ `stress` карточки); сверка дивидендов на ценах разработки — `python3 scripts/diap/c_dividendy.py --sverka --check`; пересчёт открытого варианта на проверке текущим кодом (просмотр, по строке дирижёра в `cel/propuska_peresch.csv`) — `python3 scripts/diap/luchshij_c_peresch.py <№ строки реестра>`. После правки любого `c_*.py`: `c.py --run C10`, `--run C10d`, `--run C10p` (повторы, не попытки), `c_stress.py C10`, затем `--otchet`, `luchshij_c.py --luchshij` и все `--check`.
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 

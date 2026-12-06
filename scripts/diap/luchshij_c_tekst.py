@@ -327,3 +327,17 @@ def _f(s):
         return float(s)
     except (TypeError, ValueError):
         return float("nan")
+
+
+def perenos(stroki, shirina=100):
+    """Прозу вне блоков ``` длиннее `shirina` знаков переносит по словам (отступ «- » сохраняется); блоки не трогает."""
+    vyh, v_bloke = [], False
+    for ln in stroki:
+        if ln.startswith("```"):
+            v_bloke = not v_bloke
+        if v_bloke or len(ln) <= shirina or ln.startswith("```"):
+            vyh.append(ln)
+            continue
+        otstup = " " * 2 if ln.startswith("- ") else ""
+        vyh += textwrap.wrap(ln, width=shirina, subsequent_indent=otstup, break_long_words=False, break_on_hyphens=False)
+    return vyh

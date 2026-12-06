@@ -128,9 +128,11 @@ def _peresch(peresch, lo):
 def _stroki_peresch(c):
     """Пометки кода: числа проверки открытия прежним кодом — «без див.», рядом пересчёт-просмотр «с див.»."""
     s, lo, vo, pe = c["s"], c["lo"], c["vo"], c["pere"]
-    staryj = vo.get("sha_koda") != lo.get("sha_koda")
-    t = [f"Числа проверки V — открытие № {vo['nomer_otkrytiya']} (строка vorota {vo['nomer']}), код {str(vo.get('sha_koda'))[:8]}"
-         + (" БЕЗ дивидендов; разработка R — текущим кодом (с дивидендами, вход перед отсечкой запрещён)." if staryj else ", с дивидендами."), ""]
+    staryj = OT.bez_dividendov(vo, c["bd"])  # одно правило с отчётом: sha_koda открытия — из множества открытий 1–16
+    razr = f"разработка — строка реестра {lo['nomer']} (повтор текущим кодом)"
+    kod = f"открытие № {vo['nomer_otkrytiya']} (строка реестра {vo['nomer']}), код {str(vo.get('sha_koda'))[:8]}"
+    t = [f"Числа проверки V — {kod}, БЕЗ дивидендов; {razr}, с дивидендами, вход перед отсечкой запрещён." if staryj
+         else f"Числа проверки V — {kod}, с дивидендами (вход перед отсечкой запрещён); {razr}.", ""]
     if staryj:
         if pe is None:
             return t + ["Пересчёта-просмотра с дивидендами в `cel/peresch.csv` нет.", ""]
@@ -148,7 +150,7 @@ def _blok_md(c, dsr):
     mery = {w: PK.mera(s, pok[w]) for w in pok}
     vk, sp, bz = c["vk"], c["sp"], sorted(c["bez"], key=lambda t: t[1])
     dr, nR, dv, nV = dsr
-    t = [f"## {s}: вариант № {lo['nomer']} (хэш {lo['hash']}, открытие {vo['nomer_otkrytiya']}, {op['tf']})", "", "### 1. Правила словами (заготовка для 2.3)", ""]
+    t = [f"## {s}: вариант хэш {lo['hash']}, открытие № {vo['nomer_otkrytiya']} (строка реестра {vo['nomer']}, {op['tf']})", "", "### 1. Правила словами (заготовка для 2.3)", ""]
     t += _stroki_peresch(c) + TX.pravila_slovami(op) + ["", "### 2. Таблица 17 бумаг", "", "Проверка V, 03.01.2022–03.02.2026 (доходность и сделки — в год, сумма — за период):", "```"]
     t += TX.tablica_bumag(c["pbV"], c["srV"]) + ["```", "Разработка R, 2015–2021:", "```"] + TX.tablica_bumag(c["pbR"], c["srR"]) + ["```", ""]
     t += c["sverki"] + ["", "### 3. Шарп по годам", "", "Срез общего ряда портфеля по календарному году, шкала √(n/L). Дох. — Σ ряда за срез; *янв–фев 2026: "
@@ -195,7 +197,7 @@ def _para(chisla):
     t = ["## Пара S5 × S6", "", "Пара отбора — наименьшая `R_mera` среди открытий с № 9 (карточка C10 п. 7; V и V25 в выборе не участвуют).", "```"]
     t.append(TX.stroka("Мера пары, %: " + "; ".join(f"{w} {TX.z(100 * PK.mera_pary(pok[w]['S5'], pok[w]['S6']), 1)}" for w in pok)))
     t.append(TX.stroka("Планка: " + "; ".join(f"{w} {PK.planka(pok[w]['S5'], pok[w]['S6'])}" for w in pok)))
-    t.append(TX.stroka(f"S5 № {c5['lo']['nomer']}, S6 № {c6['lo']['nomer']}"))
+    t += [TX.stroka(f"{s} открытие № {c['vo']['nomer_otkrytiya']}, строка реестра {c['vo']['nomer']}") for s, c in (("S5", c5), ("S6", c6))]
     return t + ["```", ""]
 
 
@@ -218,6 +220,7 @@ def sobrat(papka=CEL, dannye=None, dvizhok=None, variant=None, puti=None, stavka
             raise ErrorSborki(f"{s}: открытых вариантов нет — лучший вариант не определён")
         chisla[s] = _chisla_strategii(s, lo, vo, papka, dannye, dvizhok, variant, stavka, puti)
         chisla[s]["pere"] = _peresch(peresch, lo)
+        chisla[s]["bd"] = OT.sha_bez_div(vorota)
         c = chisla[s]
         fajly.update(_tablicy_csv(s, c["pbR"], c["srR"], c["pbV"], c["srV"], c["gR"], c["gV"], c["itR"], c["itV"], c["bez"], c["boot"], c["vk"], c["sp"]))
     md = ["# Лучший вариант: пакет для раздела 2.3 (этап «Ц»)", "", "Сгенерировано `scripts/diap/luchshij_c.py --luchshij` из сохранённых открытий `cel/vorota/<№>/` и разработки "
@@ -230,7 +233,7 @@ def sobrat(papka=CEL, dannye=None, dvizhok=None, variant=None, puti=None, stavka
     md += ["## Сдвиг параметров на шаг", "", SHAPKA_USTOJ, "", "Шаги: " + "; ".join(f"{k} — {str(v).replace('.', ',')}" for k, v in US.SHAGI.items()), ""]
     for s in ("S5", "S6"):
         md += _blok_sosedej(chisla[s], ustoj_stroki)
-    fajly["luchshij.md"] = "\n".join(md) + "\n"
+    fajly["luchshij.md"] = "\n".join(TX.perenos(md)) + "\n"
     return fajly, [x for s in ("S5", "S6") for x in chisla[s]["sverki"]]
 
 

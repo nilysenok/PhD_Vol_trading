@@ -43,9 +43,10 @@ def test_para_otbora_staryj_kod_razrabotka_tekushchim_kodom_i_pometka(tmp_path):
     nomer_star, nomer_tek = _staraya_para(tmp_path)
     fajly, sverki = T.sobrat(tmp_path, dv)                       # до правки: «РАСХОЖДЕНИЕ» (сверка со строкой прежнего кода)
     assert len(sverki) == 4 and all(x.endswith("— ок") for x in sverki)
-    md = fajly["luchshij.md"]
-    assert f"## S6: вариант № {nomer_tek}" in md                 # разработка — строка текущего кода
-    assert f"строка vorota {nomer_star}), код old БЕЗ дивидендов" in md
+    md = " ".join(fajly["luchshij.md"].split())   # проза переносится по словам
+    assert f"вариант хэш " in md and f"открытие № 9 (строка реестра {nomer_star}, " in md   # номер строки, под которой открыт
+    assert f"разработка — строка реестра {nomer_tek} (повтор текущим кодом)" in md
+    assert f"(строка реестра {nomer_star}), код old, БЕЗ дивидендов" in md and "строка vorota" not in md
     assert "Пересчёта-просмотра с дивидендами в `cel/peresch.csv` нет." in md
     assert f"### S6: соседи базы № {nomer_star}" in md           # просмотры устойчивости записаны под строкой открытия
 
@@ -72,3 +73,52 @@ def test_peresch_prosmotr_s_div_popadaet_v_paket(tmp_path):
         w.writerow(pe)
     md = T.sobrat(tmp_path, dv)[0]["luchshij.md"]
     assert f"`cel/peresch.csv`, строка {nomer_tek}" in md and "Шарп 1,03" in md
+
+
+def _otkrytie17(papka):
+    """S6: открытие № 17 кодом «n17» (не текущим и не из множества открытий 1–16); строка реестра открытия — не последняя строка варианта."""
+    nomer_star, nomer_tek = _staraya_para(papka)
+    put = VO.put_vorot(papka)
+    stroki = RE.chitat_csv(put)
+    put.unlink()
+    for z in stroki:
+        if z["strategiya"] == "S6":
+            z.update({"nomer_otkrytiya": 17, "sha_koda": "n17"})
+        VO._dopisat_csv(put, VO.KOLONKI, z)
+    (Path(papka) / "vorota" / "9").rename(Path(papka) / "vorota" / "17")
+    return nomer_star, nomer_tek
+
+
+def test_otkrytie_17_s_dividendami_i_nomera_otkrytoj_stroki(tmp_path):
+    dv = T.postroit(tmp_path)
+    nomer_star, nomer_tek = _otkrytie17(tmp_path)
+    md = " ".join(T.sobrat(tmp_path, dv)[0]["luchshij.md"].split())
+    s6 = md.split("## S6: вариант")[1].split("## Сдвиг параметров")[0]
+    assert f"открытие № 17 (строка реестра {nomer_star}), код n17, с дивидендами (вход перед отсечкой запрещён)" in s6
+    assert "БЕЗ дивидендов" not in s6 and "Пересчёта-просмотра" not in s6
+    assert f"S6 открытие № 17, строка реестра {nomer_star}" in md
+    assert f"разработка — строка реестра {nomer_tek} (повтор текущим кодом)" in md
+
+
+def test_mutaciya_sravnenie_s_tekushchim_sha_koda_lovitsya(tmp_path, monkeypatch):
+    dv = T.postroit(tmp_path)
+    _otkrytie17(tmp_path)
+    import c_otchet as OT
+    tek = [r for r in RE.chitat(tmp_path) if r["strategiya"] == "S6"][-1]["sha_koda"]
+    monkeypatch.setattr(OT, "bez_dividendov", lambda v, bd: v.get("sha_koda") != tek)   # подложено: прежний признак
+    md = " ".join(T.sobrat(tmp_path, dv)[0]["luchshij.md"].split())
+    assert "код n17, БЕЗ дивидендов" in md            # мутант даёт ложную подпись; тест выше на ней падает
+
+
+def test_shirina_zapisannogo_fajla(tmp_path):
+    dv = T.postroit(tmp_path)
+    _otkrytie17(tmp_path)
+    LC.vypolnit(tmp_path, dannye=T.FDannye(), dvizhok=dv, stavka=T.STAV)
+    v_bloke = False
+    for ln in (tmp_path / "luchshij.md").read_text(encoding="utf-8").split("\n"):
+        if ln.startswith("```"):
+            v_bloke = not v_bloke
+        elif v_bloke:
+            assert len(ln) <= 60, ln
+        else:
+            assert len(ln) <= 100, ln
