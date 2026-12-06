@@ -102,7 +102,9 @@ class Dannye:
 
     def sdvigi(self, vid):
         """(k, n): сколько сдвигов параметра сохраняют (б) из скольких; None — файла нет."""
-        df = self.v.csv(f"USTOJCHIVOST_{vid}_sdvig")
+        df = self.v.csv(f"USTOJCHIVOST_{vid}_div_sdvig")                 # K21 (V15): с дивидендами, если есть; старый файл — без дивидендов
+        if df is None:
+            df = self.v.csv(f"USTOJCHIVOST_{vid}_sdvig")
         if df is None:
             return None, None
         sd = df[df["bazovoe"] == 0].groupby(["parametr", "znachenie"])["b_vypolneno"].min()

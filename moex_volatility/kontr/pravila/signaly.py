@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dannye_tf, dividendy, indikatory as ik
+from . import dannye_tf, dividendy, indikatory as ik, novye_bazy
 
 
 class Ryad:
@@ -176,6 +176,10 @@ def _fil_dop(sg, p, cl, cs):
         red = pd.Series((sg.c < sg.o).astype(float)).rolling(n).sum().values
         grn = pd.Series((sg.c > sg.o).astype(float)).rolling(n).sum().values
         cl, cs = cl & ~np.isnan(red) & (red >= k), cs & ~np.isnan(grn) & (grn >= k)
+    if d.cena_z is not None:                  # K21: z цены самой бумаги (с бара t), длинная при z < −porog, короткая при z > porog; нет SMA — вход закрыт
+        w = d.cena_z.okno
+        zc = (sg.c - sg.sma("c", w)) / sg.std(w)
+        cl, cs = cl & (zc < -d.cena_z.porog), cs & (zc > d.cena_z.porog)
     return cl, cs
 
 
@@ -236,7 +240,11 @@ def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
     vh = ist.ryad(p.tf_vhoda, p.sessii, ticker, div, den)
     sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div, den)
     idx, zav = _otobrazhenie(vh, sg)
-    x = _x_otnositelno(ist, sg, p, den) if p.vhod.baza == "otnositelno_indeksa" else None
+    x = None
+    if p.vhod.baza == "otnositelno_indeksa":
+        x = _x_otnositelno(ist, sg, p, den)
+    elif p.vhod.baza != "cena":
+        x = novye_bazy.x_baza(ist, sg, ticker, p, den, div)        # K21
     cl, cs, z, valid, per = _usloviya_signala(sg, sid, p, x)
     cl, cs = _fil_dop(sg, p, cl, cs)
     cl, cs = _fil_obem(sg, p, cl, cs)

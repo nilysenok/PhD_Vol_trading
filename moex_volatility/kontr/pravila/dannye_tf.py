@@ -197,10 +197,11 @@ def bez_irao_do_konsolidacii(bary):
 
 
 def sha_koda(katalog=None):
-    """Хэш кода правил: имена и содержимое всех *.py каталога pravila."""
+    """Хэш кода правил: имена и содержимое всех *.py каталога pravila (K21: и файлов группировок `gruppy/*.csv` — они задают результат)."""
     h = hashlib.sha256()
-    for p in sorted(Path(katalog or Path(__file__).parent).glob("*.py")):
-        h.update(p.name.encode() + b"\0" + p.read_bytes() + b"\0")
+    kat = Path(katalog or Path(__file__).parent)
+    for p in sorted(kat.glob("*.py")) + sorted((kat / "gruppy").glob("*.csv")):
+        h.update(p.relative_to(kat).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
     return h.hexdigest()
 
 

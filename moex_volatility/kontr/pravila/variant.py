@@ -11,6 +11,8 @@ from dataclasses import dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
+from . import proverka_k21
+
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440}
 SESSII = ("osnovnaya", "vse")
@@ -19,7 +21,7 @@ TREND = ("net", "po_trendu", "bez_trenda")
 RYNOK = ("net", "vyshe", "nizhe")
 SREDNYAYA = ("z", "peresechenie", "doliya", "net")
 SILA = ("z", "vyhod")
-BAZA = ("cena", "otnositelno_indeksa")
+BAZA = ("cena", "otnositelno_indeksa", "ostatok_beta", "otnositelno_gruppy", "dohodnost", "dohodnost_otn")
 DEN = ("fajl", "osnovnaya")
 PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
 KRITERIJ = ("sharpe", "summa")
@@ -40,6 +42,8 @@ class Vhod:
     porog: float = 2.0
     razvorot: bool = False
     baza: str = "cena"
+    beta_okno: int = proverka_k21.BETA_OKNO     # K21
+    gruppy: str = ""                            # K21
 
 
 @dataclass(frozen=True)
@@ -85,10 +89,17 @@ class Seriya:
 
 
 @dataclass(frozen=True)
+class CenaZ:
+    okno: int
+    porog: float
+
+
+@dataclass(frozen=True)
 class Dop:
     rezhim_vol_max: Optional[float] = None
     rezhim_vol_min: Optional[float] = None
     serija: Optional[Seriya] = None
+    cena_z: Optional[CenaZ] = None              # K21
 
 
 @dataclass(frozen=True)
@@ -174,7 +185,8 @@ DOPUSTIMO = {
     "vhod.okno": "целое 2..500 — окно средней и σ (баров tf_signala)",
     "vhod.porog": "число > 0, <= 6 — S1: порог |z|; S2: k полосы (средняя ± k·σ)",
     "vhod.razvorot": "true | false — вход только после бара входа, закрывшегося в сторону средней",
-    "vhod.baza": "cena | otnositelno_indeksa — z/полоса по цене бумаги либо по x = ln C бумаги − ln C индекса МосБиржи (K16)",
+    "vhod.baza": "cena | otnositelno_indeksa — z/полоса по цене бумаги либо по x = ln C бумаги − ln C индекса МосБиржи (K16); K21: ostatok_beta | "
+                 "otnositelno_gruppy | dohodnost | dohodnost_otn (поля — `KARTOCHKA_8.md`, «Определения новых полей»)",
     "trend.rezhim": "net | po_trendu | bez_trenda",
     "trend.tf": "tf не младше tf_vhoda — таймфрейм фильтра тренда",
     "trend.okno": "целое 2..500 — окно длинной средней (баров trend.tf)",
@@ -215,6 +227,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
+DOPUSTIMO.update(proverka_k21.DOPUSTIMO)
 MAX_ANSAMBL = 50
 
 
@@ -285,6 +298,7 @@ def proverit(p, imya="S"):
     _okno(p.vhod.okno, 2, 500, f"{imya}.vhod.okno")
     _v(0 < p.vhod.porog <= 6, f"{imya}.vhod.porog: {p.vhod.porog}")
     _v(p.vhod.baza in BAZA, f"{imya}.vhod.baza: {p.vhod.baza!r}")
+    proverka_k21.proverit(p, imya, _v)
     t = p.trend
     _v(t.rezhim in TREND, f"{imya}.trend.rezhim: {t.rezhim!r}")
     _tf(t.tf, f"{imya}.trend.tf")
@@ -441,6 +455,12 @@ def _bez_novyh_umolchanij(d):
             del d[sid]["vhod"]["baza"]
         if d[sid]["dop"].get("rezhim_vol_min") is None:
             d[sid]["dop"].pop("rezhim_vol_min", None)
+        if d[sid]["dop"].get("cena_z") is None:                 # K21
+            d[sid]["dop"].pop("cena_z", None)
+        if d[sid]["vhod"].get("beta_okno") == proverka_k21.BETA_OKNO:
+            del d[sid]["vhod"]["beta_okno"]
+        if not d[sid]["vhod"].get("gruppy"):
+            d[sid]["vhod"].pop("gruppy", None)
         if d[sid].get("ansambl") is None:           # K18
             d[sid].pop("ansambl", None)
     if d.get("dividendy") is False:
