@@ -1,0 +1,22 @@
+{
+  "id": "R01",
+  "opisanie": "R01 (noch_otkr): ночной возврат на 10-минутных барах, ТФ 10m, сессия основная, стороны — длинные; `den = osnovnaya`; окно 20, порог S1 (z) 1,0, порог S2 (k полосы) 1,5; выход по открытию следующего дня; тренд — нет; рынок — нет",
+  "semejstvo": "noch_otkr",
+  "ogovorka": "вариант ночного возврата: см. оговорку KARTOCHKA_16",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "nochnoj": {"sila": "z", "okno": 20, "porog": 1.0, "vyhod": "otkrytie", "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "nochnoj": {"sila": "polosa", "okno": 20, "porog": 1.5, "vyhod": "otkrytie", "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

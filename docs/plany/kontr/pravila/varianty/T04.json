@@ -1,0 +1,22 @@
+{
+  "id": "T04",
+  "opisanie": "T04 (razr_otkr_obe): разрыв на открытии, ТФ 10m, стороны — обе; `den = osnovnaya`; okno 20; порог S1 (z) 3,0, S2 (k) 3,0; выход по закрытию дня; тренд — нет, рынок — нет",
+  "semejstvo": "razr_otkr_obe",
+  "ogovorka": "вариант разрыва на открытии: см. оговорку KARTOCHKA_17",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 3.0, "cel": null, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa", "okno": 20, "porog": 3.0, "cel": null, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
