@@ -346,13 +346,36 @@ def test_svod_dsr_uses_open_count_and_attempts_plus_open(monkeypatch):
         assert out[i][2]["dsr"] > out[i + 1][2]["dsr"] and out[i][2]["sr0"] < out[i + 1][2]["sr0"]          # больше проб — выше планка, ниже DSR
 
 
-def test_cmd_svod_on_saved_rows_known_best_pair_and_width(tmp_path):
-    path = tmp_path / "CEL_SVOD.md"
+N_OPEN_KNOWN = 17                  # известный ответ сводки снят при 17 открытиях и реестре кругов 1–8 (1050 строк); `vorota*.csv` и реестр только дополняются
+
+
+def svod_on_first(monkeypatch, path, n_open, last_krug):
+    """`SV.cmd_svod` на срезе: первые n_open строк `vorota.csv` и `vorota_dop.csv`, реестр кругов ≤ last_krug (файлы не копируются, подменяются только читалки)."""
+    read_rows, read_dop, read_reestr = V.read_rows, V.read_dop, R.read_reestr
+    monkeypatch.setattr(V, "read_rows", lambda p: read_rows(p)[:n_open])
+    monkeypatch.setattr(V, "read_dop", lambda p: (lambda head, rows: (head, rows[:n_open]))(*read_dop(p)))
+    monkeypatch.setattr(R, "read_reestr", lambda *a, **k: read_reestr(last_krug=last_krug))
     nums = SV.cmd_svod(path)
-    text = path.read_text(encoding="utf-8")
-    assert nums["best"] == 13 and nums["open"] == 17 and "мера пары 80.0 %" in text and "открытие 13" in text
+    return nums, path.read_text(encoding="utf-8")
+
+
+def check_known_17(nums, text):
+    assert nums["best"] == 13 and nums["open"] == N_OPEN_KNOWN and "мера пары 80.0 %" in text and "открытие 13" in text
     assert max(len(x) for x in SV.fenced_lines(text)) <= SV.WIDTH
     assert [d["N"] for _, _, d in nums["dsr"]] == [17, 1147, 17, 1147] and nums["attempts"] == 1130 and nums["sign"]["вместе"][1] == 31
+
+
+def test_cmd_svod_on_saved_rows_known_best_pair_and_width(tmp_path, monkeypatch):
+    with monkeypatch.context() as m:                                                                           # известный ответ — на первых 17 открытиях
+        nums, text = svod_on_first(m, tmp_path / "CEL_SVOD_17.md", N_OPEN_KNOWN, 8)
+    check_known_17(nums, text)
+    with monkeypatch.context() as m:                                                                           # мутант: 18 открытий вместо 17 — проверка падает
+        nums18, text18 = svod_on_first(m, tmp_path / "CEL_SVOD_18.md", N_OPEN_KNOWN + 1, 8)
+    assert nums18["open"] == 18 and caught(check_known_17, nums18, text18)
+    path = tmp_path / "CEL_SVOD.md"                                                                            # полный файл: число открытий = числу строк, ширина таблиц
+    nums_all = SV.cmd_svod(path)
+    assert nums_all["open"] == len(V.read_rows(V.VOROTA)) >= N_OPEN_KNOWN
+    assert max(len(x) for x in SV.fenced_lines(path.read_text(encoding="utf-8"))) <= SV.WIDTH
 
 
 def test_svod_reads_no_gate_bars_and_does_not_call_gate():
