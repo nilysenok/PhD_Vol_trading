@@ -45,8 +45,10 @@ PUTI = {"H1": ROOT / "moex_volatility/results/final/strategies/data/ohlcv_hourly
         "stavka_cbr": ROOT / "moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
         "msp": ROOT / "moex_volatility/results/final/strategies/msp/msp_positions.parquet",
         "kesh": ROOT / "docs/plany/diap/vyhod/c/kesh"}
-FAJLY_SCHETA = ["c_dannye", "c_urovni", "c_pokazateli", "c_variant", "c_signaly", "c_ispolnenie", "c_otbor", "c_dvizhok"]
-_SOST = {"otkryto": 0}  # число открытых ворот; `zagruzit("proverka")` идёт только при > 0
+# файлы счёта: обязательные 13 (`c.py` и `c_*.py` листов Ц1–Ц3); любой другой `c_*.py` рядом тоже входит в `sha_koda`
+FAJLY_SCHETA = ["c", "c_dannye", "c_dvizhok", "c_ispolnenie", "c_otbor", "c_otchet", "c_pokazateli", "c_progon", "c_reestr", "c_signaly",
+                "c_urovni", "c_variant", "c_vorota"]
+_SOST = {"vorota": []}  # записи открытых ворот: {strategiya, hash, zamok}; чтение проверки сверяет их со строкой замка в файле
 
 
 class Otkaz(ValueError):
@@ -74,11 +76,42 @@ def vorota(strategiya, hash_, put_zamka=F_ZAMOK, put_vorot=F_VOROTA):
         raise OtkazVorot("ворота: нет строки замка для (%s, %s) — сначала замок, потом данные" % (strategiya, hash_))
     if _est_stroka(put_vorot, strategiya, hash_):
         raise OtkazVorot("ворота: (%s, %s) уже открывалась, результат записан — повторное открытие отказано" % (strategiya, hash_))
-    _SOST["otkryto"] += 1
+    zapis = {"strategiya": strategiya, "hash": hash_, "zamok": Path(put_zamka)}
+    _SOST["vorota"].append(zapis)
     try:
         yield
     finally:
-        _SOST["otkryto"] -= 1
+        _SOST["vorota"].remove(zapis)
+
+
+def _tot_zhe_fajl(a, b):
+    return Path(a).resolve() == Path(b).resolve()
+
+
+def _nastoyashchie(puti, klyuchi):
+    """Идёт ли чтение хотя бы одного из файлов `klyuchi` по настоящему пути проекта (в `puti` подмены нет)."""
+    p = puti or {}
+    return any(k not in p or _tot_zhe_fajl(p[k], PUTI[k]) for k in klyuchi)
+
+
+def _vorota_otkryty(nastoyashchie):
+    """Есть ли открытые ворота, чья строка замка стоит в файле замка сейчас (запись в памяти не верится: `_SOST` можно подделать).
+    Настоящие данные проекта читаются только при замке `F_ZAMOK` — чужой файл замка след в проекте не оставляет."""
+    for z in _SOST["vorota"]:
+        if _est_stroka(z["zamok"], z["strategiya"], z["hash"]) and (not nastoyashchie or _tot_zhe_fajl(z["zamok"], F_ZAMOK)):
+            return True
+    raise OtkazVorot("ворота закрыты: нет открытых ворот со строкой замка%s — период проверки читается только внутри vorota()"
+                     % (" в настоящем cel/vorota_zamok.csv" if nastoyashchie else ""))
+
+
+def _granica_chteniya(konec, nastoyashchie):
+    """Граница чтения: после 03.02.2026 — `Otkaz` всегда; позже 30.12.2021 — только внутри открытых ворот. Возвращает `konec` (нормализованный)."""
+    k = pd.Timestamp(konec).normalize()
+    if k > KONEC:
+        raise Otkaz("чтение до %s: после 03.02.2026 не читается никогда" % k.date())
+    if k > GRANICA_RAZRABOTKI:
+        _vorota_otkryty(nastoyashchie)
+    return k
 
 
 def konec_rezhima(rezhim):
@@ -128,20 +161,22 @@ def _sha_fajla(put):
 
 
 def sha_koda():
-    """Стык 6: sha256 от хэшей восьми файлов счёта (`c_*.py` листов Ц1 и Ц2, по имени); файла нет — `Otkaz`."""
+    """Стык 6: sha256 от хэшей файлов счёта по имени: обязательные `FAJLY_SCHETA` (13: `c.py` и `c_*.py` листов Ц1–Ц3) и любой другой
+    `c_*.py` рядом; обязательного файла нет — `Otkaz`."""
     papka, chasti = Path(__file__).resolve().parent, []
-    for im in sorted(FAJLY_SCHETA):
-        f = papka / (im + ".py")
-        if not f.exists():
-            raise Otkaz("sha_koda: нет файла счёта %s" % f.name)
-        chasti.append("%s:%s" % (im, _sha_fajla(f)))
+    for im in FAJLY_SCHETA:
+        if not (papka / (im + ".py")).exists():
+            raise Otkaz("sha_koda: нет файла счёта %s.py" % im)
+    for im in sorted(set(FAJLY_SCHETA) | {f.stem for f in papka.glob("c_*.py")}):
+        chasti.append("%s:%s" % (im, _sha_fajla(papka / (im + ".py"))))
     return hashlib.sha256("\n".join(chasti).encode("utf-8")).hexdigest()
 
 
 def _chasy(x):
-    """Оставить бары с часом начала 10…18 (поле `vremya`)."""
-    h = x["vremya"].dt.hour
-    return x[(h >= CHAS_OT) & (h <= CHAS_DO)]
+    """Оставить бары рабочих дней с часом начала 10…18 (поле `vremya`): суббота и воскресенье отбрасываются (Д-018, п. 6) — тонкая
+    сессия выходного дня давала бы уровни понедельника в разы уже обычных."""
+    t = x["vremya"].dt
+    return x[(t.hour >= CHAS_OT) & (t.hour <= CHAS_DO) & (t.dayofweek < 5)]
 
 
 def _granica(konec):
@@ -149,9 +184,9 @@ def _granica(konec):
 
 
 def chitat_bary(tf, konec, puti, bumagi):
-    """Длинная таблица (ticker, vremya, open…volume) часов 10…18 по `bumagi` с датой ≤ `konec`. Фильтр даты — в чтении parquet:
-    строки позже границы в память не попадают."""
-    gr = _granica(konec)
+    """Длинная таблица (ticker, vremya, open…volume) часов 10…18 рабочих дней по `bumagi` с датой ≤ `konec`. Фильтр даты — в чтении
+    parquet: строки позже границы в память не попадают. `konec` позже 03.02.2026 — `Otkaz`; позже 30.12.2021 — только внутри ворот."""
+    gr = _granica(_granica_chteniya(konec, _nastoyashchie(puti, [tf])))
     if tf == "H1":
         t = pq.read_table(puti["H1"], columns=["ticker", "datetime"] + OHLCV, filters=[("datetime", "<", gr), ("ticker", "in", list(bumagi))])
         x = _chasy(t.to_pandas().rename(columns={"datetime": "vremya"}))
@@ -172,8 +207,9 @@ def chitat_bary(tf, konec, puti, bumagi):
 
 
 def chitat_imoex(put, konec):
-    """Дневное закрытие IMOEX — закрытие последней свечи дня с часом начала 10…18; Series по `den`. Строки позже `konec` не читаются."""
-    gr = _granica(konec)
+    """Дневное закрытие IMOEX — закрытие последней свечи рабочего дня с часом начала 10…18; Series по `den`. Строки позже `konec` не
+    читаются; `konec` позже 03.02.2026 — `Otkaz`, позже 30.12.2021 — только внутри ворот."""
+    gr = _granica(_granica_chteniya(konec, _nastoyashchie({"imoex": put}, ["imoex"])))
     tip = pq.ParquetFile(put).schema_arrow.field("begin").type
     flt = [("begin", "<", gr.strftime("%Y-%m-%d") if pa.types.is_string(tip) else gr)]
     x = pq.read_table(put, columns=["begin", "close"], filters=flt).to_pandas()
@@ -226,6 +262,8 @@ def stavka(rezhim, ryad="osnovnoj", puti=None):
     p = dict(PUTI)
     p.update(puti or {})
     konec = konec_rezhima(rezhim)
+    if ryad == "dissertacii" and rezhim == "proverka" and _nastoyashchie(p, ["msp"]):
+        _vorota_otkryty(True)  # настоящий ряд печати 2022–2025 — только при открытых настоящих воротах
     shagi = pd.concat([_shagi_cbr(p["stavka_cbr"], konec), _shagi_csv(p["stavka"], konec)]).sort_index()
     osn = _v_kalendar(shagi, shagi.index[0], konec)
     if ryad == "osnovnoj":
@@ -274,6 +312,8 @@ def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None):
         raise Otkaz("konec %s позже границы режима %s (%s)" % (konec.date(), rezhim, min(KONEC, konec_rezhima(rezhim)).date()))
     _proverit(bary, konec)
     _proverit(imoex_dni, konec)
+    if rezhim == "proverka":
+        _vorota_otkryty(False)  # сборка рынка проверки — только внутри открытых ворот
     b = _chasy(bary[BAZA]).sort_values(["ticker", "vremya"], kind="mergesort").reset_index(drop=True)
     if b.empty or b.duplicated(["ticker", "vremya"]).any():
         raise Otkaz("бары: пусто после фильтра часов 10…18 либо повтор (ticker, vremya)")
@@ -332,10 +372,10 @@ def zagruzit(rezhim="razrabotka", tf="H1", kesh=True, puti=None, bumagi=None):
     """Стык 2: `rynok` с настоящих файлов. `proverka` — только внутри `vorota()` (иначе `OtkazVorot`), без кэша. Чтение — с фильтром даты
     до загрузки строк. `puti` — подмена путей (тесты); `bumagi` — подмена списка бумаг (тесты; по умолчанию 17)."""
     _proverit_rezhim(rezhim, tf)
-    if rezhim == "proverka" and not _SOST["otkryto"]:
-        raise OtkazVorot("период проверки открывается только внутри vorota(strategiya, hash) по строке замка")
     p = dict(PUTI)
     p.update(puti or {})
+    if rezhim == "proverka":  # до любого чтения файлов, в том числе их хэшей
+        _vorota_otkryty(_nastoyashchie(p, [tf, "imoex"]))
     konec, bumagi = konec_rezhima(rezhim), sorted(bumagi) if bumagi else list(BUMAGI)
     hashi = _hashi_vhodov(tf, p, bumagi)
     kl = _klyuch(hashi, rezhim, tf, konec)

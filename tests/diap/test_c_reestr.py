@@ -192,3 +192,76 @@ def test_check_krasnyj_ot_pravki_s_peresborkoj_pechati(tmp_path):
     RE.dopisat(ch, tmp_path)
     kod, vyv = C.check(tmp_path, papka_kart=tmp_path / "net", **P.mody())
     assert kod == 1 and "печать реестра: цела" in vyv[0] and "РАСХОЖДЕНИЯ" in vyv[1] and "R_dohodnost_pct" in vyv[1]
+
+
+# ---------- Ц5а: печать против последнего коммита, пересчёт при смене кода ----------
+
+def _v_proekte(monkeypatch, tmp_path):
+    """Каталог cel внутри «проекта» (ROOT подменён): путь печати относительно ROOT — `cel/reestr_pechat.csv`."""
+    monkeypatch.setattr(RE, "ROOT", tmp_path)
+    return tmp_path / "cel"
+
+
+def test_pechat_protiv_git_srezan_hvost_pravka_perestanovka(tmp_path, monkeypatch):
+    cel = _v_proekte(monkeypatch, tmp_path)
+    _tri(cel)
+    nov = RE.put_pechati(cel).read_text(encoding="utf-8")
+    head = nov.splitlines()
+    zapros = []
+
+    def git(imya):
+        zapros.append(imya)
+        return "\n".join(head) + "\n"
+    assert RE.sverit_s_git(cel, git)[0] == [] and zapros == ["cel/reestr_pechat.csv"]
+    RE.dopisat(_stroka("d" * 16), cel)                                              # новые строки в конце — норма
+    ok, soob = RE.sverit_s_git(cel, git)
+    assert ok == [] and "новых: 1" in soob
+    RE.put_pechati(cel).write_text("\n".join(head[:-1]) + "\n", encoding="utf-8")   # срезан хвост (последняя строка печати)
+    assert any("короче" in p for p in RE.sverit_s_git(cel, git)[0])
+    izm = head[:1] + [head[1][:-3] + "000"] + head[2:]                              # изменена строка в середине
+    RE.put_pechati(cel).write_text("\n".join(izm) + "\n", encoding="utf-8")
+    assert any("строка 1" in p for p in RE.sverit_s_git(cel, git)[0])
+    RE.put_pechati(cel).write_text("\n".join([head[0], head[2], head[1]] + head[3:]) + "\n", encoding="utf-8")   # переставлены строки
+    assert RE.sverit_s_git(cel, git)[0] != []
+
+
+def test_pechat_protiv_git_net_faila_v_head_ne_oshibka(tmp_path, monkeypatch):
+    cel = _v_proekte(monkeypatch, tmp_path)
+    _tri(cel)
+    ok, soob = RE.sverit_s_git(cel, lambda imya: None)
+    assert ok == [] and "печати нет" in soob
+    ok, soob = RE.sverit_s_git(tmp_path.parent / "chuzhoj", lambda imya: "x")       # каталог вне проекта
+    assert ok == [] and "вне проекта" in soob
+
+
+def test_check_krasnyj_esli_hvost_pechati_srezan_otnositelno_git(tmp_path, monkeypatch):
+    """`--check` красный, когда реестр и печать целы (хвост срезан у обоих файлов и пересчитан), а в последнем коммите строк больше."""
+    cel = _v_proekte(monkeypatch, tmp_path)
+    P.zapolnit(cel)
+    head = RE.put_pechati(cel).read_text(encoding="utf-8")
+    for f in (RE.put_reestra(cel), RE.put_pechati(cel)):
+        f.write_text("".join(f.read_text(encoding="utf-8").splitlines(keepends=True)[:-1]), encoding="utf-8")
+    kod, vyv = C.check(cel, papka_kart=tmp_path / "net", git_show=lambda imya: head, **P.mody())
+    assert kod == 1 and "печать реестра: цела" in vyv[0] and any("НЕ СОВПАДАЕТ" in s and "короче" in s for s in vyv)
+    kod, vyv = C.check(cel, papka_kart=tmp_path / "net", git_show=lambda imya: None, **P.mody())
+    assert kod == 0 and any("печати нет" in s for s in vyv)
+
+
+def test_check_krasnyj_esli_ni_odna_stroka_ne_peresschitana(tmp_path):
+    """Код поменялся (другой sha_koda), реестр непуст — пересчитана 0 строк: код 1; пустой реестр — 0; смешанный (есть строки с текущим sha) — 0."""
+    P.zapolnit(tmp_path)
+    kod, vyv = C.check(tmp_path, papka_kart=tmp_path / "net", **P.mody("sha-2"))
+    assert kod == 1 and "сверено 0, только печать (прежний sha_koda) 3" in vyv[1] and any("НЕ ПЕРЕСЧИТАН" in s for s in vyv)
+    kod, vyv = C.check(tmp_path / "pusto", papka_kart=tmp_path / "net", **P.mody())
+    assert kod == 0 and "сверено 0, только печать (прежний sha_koda) 0" in vyv[1] and not any("НЕ ПЕРЕСЧИТАН" in s for s in vyv)
+    P.zapolnit(tmp_path, m=P.mody("sha-2"))                                         # пересчёт под новым кодом: строки-повторы
+    kod, vyv = C.check(tmp_path, papka_kart=tmp_path / "net", **P.mody("sha-2"))
+    assert kod == 0 and "сверено 3, только печать (прежний sha_koda) 3" in vyv[1]
+
+
+def test_chitat_prosmotry_po_imeni_fajla(tmp_path):
+    (tmp_path / "prosmotry_c8_S5.csv").write_text("a,b\n1,2\n3,4\n", encoding="utf-8")
+    (tmp_path / "prosmotry_c9_S6.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+    (tmp_path / "prosmotry_obshchie.csv").write_text("a\n1\n2\n3\n", encoding="utf-8")
+    (tmp_path / "reestr.csv").write_text("a\n1\n", encoding="utf-8")                # не просмотры
+    assert RE.chitat_prosmotry(tmp_path) == {"S5": 2, "S6": 1, "prochie": 3} and RE.chitat_prosmotry(tmp_path / "net") == {"S5": 0, "S6": 0, "prochie": 0}

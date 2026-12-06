@@ -1,6 +1,8 @@
 """Ц2б: `poschitat` — единственная точка входа движка этапа «Ц» для Ц3 (C_KONTRAKT.md: 2.3, стык 17, раздел 3 п. 6, 9, 10).
 
 Порядок сборки: `vybor` → `dopusk_bumagi` (бумажный ряд — после `vybor`, без `top_n`) → `top_n`.
+`vtoroe` (Ц5б, `_s_vtoroe`): два обычных прогона (база без `vtoroe`, `razmer`=1; второе правило с умолчаниями) и итог
+`razmer · max(ves_pervogo · poz1, poz2)` по уже сдвинутым позициям; плечо Σ|poz|/17 ≤ 1 проверяется по итогу (`_plecho`).
 Модули Ц2а (`c_variant`, `c_signaly`, `c_ispolnenie`) берутся через `importlib` в момент вызова (см. `_mod`):
 стык описан в `docs/plany/diap/zadaniya/C1_C2_C3_dvizhok.md`.
 
@@ -35,6 +37,7 @@ def _op(op: dict, zamena: dict | None = None, top: bool = False) -> dict:
     d = dict(op)
     d["vybor"] = None
     d["dopusk_bumagi"] = None
+    d.pop("vtoroe", None)
     if not top:
         d["top_n"] = None
         d["ves"] = "1/17"
@@ -200,6 +203,35 @@ def _vynuzhdennye(sdelki: pd.DataFrame, vremya_vyhoda: str | None = None) -> int
     return int(vynuzhden.sum())
 
 
+def _plecho(rynok: dict, poz: dict) -> None:
+    """Σ|poz|/17 ≤ 1 в каждый момент сетки (как в ядре); сумма меняется только на барах, поэтому — накопленные разности."""
+    isp = _mod("c_ispolnenie")
+    izmenenie = np.zeros(len(rynok["setka"]))
+    for t in rynok["bumagi"]:
+        izmenenie += np.bincount(rynok["bary"][t]["i_setki"].to_numpy(), weights=np.diff(np.abs(poz[t]), prepend=0.0),
+                                 minlength=len(izmenenie))
+    if len(izmenenie) and np.cumsum(izmenenie).max() > isp.N_BUMAG * (1.0 + 1e-9):
+        raise isp.OshibkaYadra(f"плечо: Σ|poz|/{isp.N_BUMAG} > 1 в сочетании vtoroe")
+
+
+def _s_vtoroe(rynok: dict, op: dict):
+    """`vtoroe` (отчёт c8_analiz_S6.md, раздел 4): poz = razmer · max(ves_pervogo · poz1, poz2) по уже сдвинутым позициям
+    двух обычных прогонов ядра. Сделки — отрезки ненулевой итоговой позиции; причина — выхода правила, обнулившегося последним
+    (при равенстве — базы)."""
+    var, isp = _mod("c_variant"), _mod("c_ispolnenie")
+    vt = op["vtoroe"]
+    op1 = var.normalizovat(dict(op, vtoroe=None, razmer=1.0))
+    op2 = var.normalizovat({"strategiya": op["strategiya"], "tf": op["tf"], **vt["opisanie"]})
+    (poz1, sd1), (poz2, sd2) = (_Raschet(rynok, o).schitat() for o in (op1, op2))
+    poz = {t: op["razmer"] * np.maximum(vt["ves_pervogo"] * poz1[t], poz2[t]) for t in rynok["bumagi"]}
+    _plecho(rynok, poz)
+    kod = {}
+    for t in rynok["bumagi"]:
+        k1, k2 = (isp.kody_iz_sdelok(rynok["bary"][t], s[s["ticker"] == t]) for s in (sd1, sd2))
+        kod[t] = np.where(k1 != 0, k1, k2)
+    return poz, isp.sdelki_iz_pozicij(rynok["bary"], poz, kod)
+
+
 def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     """Счёт одного варианта на `rynok` (раздел 2.1) → `rezultat` раздела 2.3. `rynok["tf"] ≠ opisanie["tf"]` — `OtkazVarianta`."""
     t0 = time.perf_counter()
@@ -207,7 +239,7 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     op = var.normalizovat(opisanie)
     if rynok["tf"] != op["tf"]:
         raise var.OtkazVarianta(f"tf рынка {rynok['tf']!r} ≠ tf описания {op['tf']!r}")
-    poz, sdelki = _Raschet(rynok, op).schitat()
+    poz, sdelki = _s_vtoroe(rynok, op) if "vtoroe" in op else _Raschet(rynok, op).schitat()
     isp = _mod("c_ispolnenie")
     chasti = []
     for t in rynok["bumagi"]:

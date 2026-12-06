@@ -162,6 +162,12 @@ def test_skvoznoj_run_propusk_vorota_otchet_check(mir, monkeypatch, capsys):
     v = RE.chitat_csv(VO.put_vorot(cel))
     assert [x["sverka_R"] for x in v] == ["1", "1"]                                   # R открытия = R реестра: нет заглядывания вперёд
     assert int(v[0]["V_n_dnej"]) == int(((_dni() >= TS("2022-01-01")) & (_dni() <= KONEC_SINT)).sum())
+    # Ц5а, К1: ряд ставки диссертации взят из подмены (`msp` синтетики: 13 %), а не из настоящего ряда печати 2022–2025
+    import c_pokazateli as PK  # noqa: E402
+    dni_otk = pd.read_parquet(cel / "vorota" / "1" / "dni.parquet")
+    ryad = D.stavka("proverka", "dissertacii", puti=mir["puti"])
+    assert ryad.loc[TS("2023-05-03")] == pytest.approx(0.13) and float(v[0]["V_sharpe_ew_ryad_dissertacii"]) == pytest.approx(
+        PK.pokazateli(dni_otk, ryad, D.OKNA["V"], D.BUMAGI)["sharpe_ew"], abs=1e-6)
     assert C.main(["--vorota", "1"], papka=cel, puti=mir["puti"]) == 2                # повтор отказан
     capsys.readouterr()
     assert C.main(["--otchet"], papka=cel, **kw) == 0

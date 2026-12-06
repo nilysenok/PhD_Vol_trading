@@ -1,0 +1,882 @@
+{
+ "v": 1,
+ "kartochka": "C8",
+ "krug": 8,
+ "dopusk": [
+  [
+   "R1_sharpe_ew",
+   ">",
+   0.5
+  ],
+  [
+   "R2_sharpe_ew",
+   ">",
+   0.5
+  ],
+  [
+   "R_sharpe_ew",
+   ">",
+   1.0
+  ],
+  [
+   "R_vhodov",
+   ">=",
+   200
+  ]
+ ],
+ "varianty": [
+  {
+   "nomer": 201,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true
+   }
+  },
+  {
+   "nomer": 202,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true
+   }
+  },
+  {
+   "nomer": 203,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "15:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true
+   }
+  },
+  {
+   "nomer": 204,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 50
+   }
+  },
+  {
+   "nomer": 205,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 100
+   }
+  },
+  {
+   "nomer": 206,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 50
+   }
+  },
+  {
+   "nomer": 207,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "15:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 50
+   }
+  },
+  {
+   "nomer": 208,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "stop_atr": 1.0
+   }
+  },
+  {
+   "nomer": 209,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_rynok": "vyshe",
+    "rynok_sma": 200
+   }
+  },
+  {
+   "nomer": 210,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true
+   }
+  },
+  {
+   "nomer": 211,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true
+   }
+  },
+  {
+   "nomer": 212,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 50
+   }
+  },
+  {
+   "nomer": 213,
+   "opisanie": {
+    "strategiya": "S5",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "13:00",
+    "vyhod_uroven": false,
+    "urovni": [
+     "R2"
+    ],
+    "podtverzhdenie": true,
+    "filtr_trend": "po_trendu",
+    "trend_sma": 50
+   }
+  },
+  {
+   "nomer": 301,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 302,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.5,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 303,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 3.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 304,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 5,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 305,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 4,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 306,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "16:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 307,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:20",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 308,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 309,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "H1",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 310,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 311,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.5,
+    "filtr_obem": 3.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 312,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.5,
+    "filtr_obem": 2.0,
+    "top_n": 5,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 313,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:00",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 314,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.5,
+    "filtr_obem": 2.0,
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "11:00",
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 315,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 316,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 317,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_rynok": "vyshe"
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 318,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.25,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 319,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 0.75,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 320,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 3.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 321,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.5,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 322,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 3.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 323,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 5,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 1.0
+    }
+   }
+  },
+  {
+   "nomer": 324,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 0.5
+    }
+   }
+  },
+  {
+   "nomer": 325,
+   "opisanie": {
+    "strategiya": "S6",
+    "tf": "M10",
+    "rezhim": "proboj",
+    "storony": "long",
+    "vwap": "den",
+    "otkl_atr": 0.4,
+    "filtr_obem": 2.0,
+    "top_n": 3,
+    "okno_vhoda": [
+     "11:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "derzhat_dnej": 1,
+    "vremya_vyhoda": "10:10",
+    "vyhod_uroven": false,
+    "vtoroe": {
+     "opisanie": {
+      "rezhim": "otskok",
+      "storony": "long",
+      "otkl_atr": 1.0,
+      "filtr_obem": 2.0
+     },
+     "ves_pervogo": 0.7
+    }
+   }
+  }
+ ]
+}

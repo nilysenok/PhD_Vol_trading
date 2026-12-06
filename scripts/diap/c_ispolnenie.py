@@ -337,17 +337,26 @@ def pozicii(rynok, op, sobytiya_po_bumagam, zapret=None, granicy=None):
                            m["dvb"], m["zap"], m["gran"], float(N_BUMAG))
     if err:
         raise OshibkaYadra(f"плечо: Σ|poz|/{N_BUMAG} > 1 на моменте сетки {err - 1}")
-    poz_d, kuski = {}, []
-    for i, tk in enumerate(tickers):
-        a, z = off[i], off[i + 1]
-        poz_d[tk] = poz[a:z].copy()
-        kus = _sdelki_bumagi(tk, rynok["bary"][tk], poz[a:z], kod[a:z])
-        if kus is not None:
-            kuski.append(kus)
-    sdelki = pd.concat(kuski, ignore_index=True) if kuski else pd.DataFrame(
+    poz_d = {tk: poz[off[i]:off[i + 1]].copy() for i, tk in enumerate(tickers)}
+    kod_d = {tk: kod[off[i]:off[i + 1]] for i, tk in enumerate(tickers)}
+    return poz_d, sdelki_iz_pozicij(rynok["bary"], poz_d, kod_d)
+
+
+def sdelki_iz_pozicij(bary, poz_d, kod_d):
+    """Журнал сделок (раздел 2.3) по позициям `poz_d` и кодам причин выхода `kod_d` (индекс `PRICHINY` на баре решения)."""
+    kuski = [k for k in (_sdelki_bumagi(tk, bary[tk], poz_d[tk], kod_d[tk]) for tk in sorted(poz_d)) if k is not None]
+    return pd.concat(kuski, ignore_index=True) if kuski else pd.DataFrame(
         {k: [] for k in ("ticker", "vhod", "vyhod", "storona", "ves", "cena_vhoda", "cena_vyhoda", "barov",
                          "rezultat", "prichina")})
-    return poz_d, sdelki
+
+
+def kody_iz_sdelok(b, sdelki_bumagi):
+    """Обратное к `sdelki_iz_pozicij`: коды причин выхода по барам решения (бар перед исполнением выхода) одной бумаги."""
+    kod = np.zeros(len(b), np.int8)
+    zakr = sdelki_bumagi[sdelki_bumagi["vyhod"].notna()]
+    ind = b["vremya"].searchsorted(pd.to_datetime(zakr["vyhod"]))
+    kod[ind - 1] = [int(np.flatnonzero(PRICHINY == p)[0]) for p in zakr["prichina"]]
+    return kod
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 KOREN = Path(__file__).resolve().parents[2]
 sys.path.insert(0, os.environ.get("C_SKRIPTY", str(KOREN / "scripts/diap")))
@@ -96,6 +97,20 @@ def test_s5_dva_urovnya_na_odnom_bare():
     # один уровень в режиме пробоя без подтверждения при pc == X: обе стороны сразу -> события нет
     d3 = kadry([100, 100], low=[99, 99], high=[101, 101], P=100.0)
     assert S.sobytiya(d3, s5(rezhim="proboj", podtverzhdenie=False))["napr"][1] == 0
+
+
+@pytest.mark.parametrize("urovni,x,ozhid", [
+    (["S1", "P"], {"S1": 99.0, "P": 101.0}, 1), (["S1", "P"], {"S1": 101.0, "P": 99.0}, 1),   # не по близости цены: по порядку
+    (["R1", "R2"], {"R1": 99.0, "R2": 101.0}, 3), (["S2", "R2"], {"S2": 101.0, "R2": 99.0}, 0)])
+@pytest.mark.parametrize("storona", [1, -1])
+def test_s5_ravnaya_sila_dvuh_urovnej_beretsya_pervyj_po_poryadku_S2_S1_P_R1_R2(urovni, x, ozhid, storona):
+    """Правило: при равной `sila` двух уровней одной стороны берётся уровень с меньшим номером в порядке S2, S1, P, R1, R2."""
+    if storona == 1:   # pc 102 выше обоих уровней, low достаёт до обоих, close 100 в середине: |100 − 99| = |100 − 101|
+        d = kadry([102, 100], low=[101, 98.5], **x)
+    else:              # pc 98 ниже обоих, high достаёт до обоих
+        d = kadry([98, 100], high=[99, 101.5], **x)
+    r = S.sobytiya(d, s5(urovni=urovni, rezhim="otskok", podtverzhdenie=False))
+    assert r["napr"][1] == storona and r["i_urovnya"][1] == ozhid and np.isclose(r["sila"][1], 0.5)
 
 
 def test_s5_nan_i_pervyj_bar():

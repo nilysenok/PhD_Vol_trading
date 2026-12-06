@@ -135,6 +135,9 @@ def _zapisat_papku(papka, nomer_otk, rez, op, nachalo):
 
 def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None, now=None):
     """Открыть проверку для строки реестра `nomer`; возвращает словарь строки `vorota.csv` (значения как записаны)."""
+    if dannye is None and puti is None and Path(papka).resolve() != Path(CEL).resolve():
+        raise OtkazOtkrytiya("чужой каталог cel при настоящих путях данных: замок и результат писались бы мимо проекта "
+                             "(подмена каталога допустима только вместе с подменой путей данных)")
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
     papka = Path(papka)
     sha = dannye.sha_koda()
@@ -146,7 +149,7 @@ def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None
         rez = dvizhok.poschitat(rynok, op, s_poziciyami=True)
         okna = dannye.OKNA
         pok = _pokaz_okon(rez, rynok, {w: okna[w] for w in ("R", *OKNA_V)}, pokaz)  # шаг 7
-        diss = pokaz.pokazateli(rez["dni"], dannye.stavka("proverka", "dissertacii"), okna["V"], rynok["bumagi"])["sharpe_ew"]
+        diss = pokaz.pokazateli(rez["dni"], dannye.stavka("proverka", "dissertacii", puti=puti), okna["V"], rynok["bumagi"])["sharpe_ew"]
     nomer_otk = len(RE.chitat_csv(put_vorot(papka))) + 1
     z = _stroka(nomer_otk, (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), r, sha, pok, pokaz, diss,
                 rynok["klyuch"], _sverka_R(pok["R"], r))

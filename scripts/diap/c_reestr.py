@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+import subprocess
 from datetime import datetime
 from numbers import Integral, Real
 from pathlib import Path
@@ -123,6 +124,47 @@ def proverit_pechat(papka=CEL):
             plohie.append(f"строка {i}: цепочка печати не сходится")
         pred = p.get("cepochka", "")
     return plohie
+
+
+def _git_show(otnositelnyj):
+    """Текст файла из последнего коммита (`git show HEAD:путь`); нет файла в HEAD, нет git или репозитория — None."""
+    try:
+        r = subprocess.run(["git", "-C", str(ROOT), "show", "HEAD:" + otnositelnyj], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def sverit_s_git(papka=CEL, git_show=_git_show):
+    """(расхождения, сообщение): прежние строки `reestr_pechat.csv` из последнего коммита обязаны быть началом текущих — срезанный хвост,
+    правка и перестановка выдают себя (цепочка печати сама по себе пересчитывается целиком и этого не видит). Нет файла в HEAD, нет
+    git или каталог вне проекта — сообщение, не ошибка. `git_show(относительный путь)` — подмена для тестов."""
+    put = put_pechati(papka)
+    try:
+        otn = Path(put).resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return [], "печать вне проекта: сверка с git пропущена"
+    staroe = git_show(otn)
+    if staroe is None:
+        return [], "в последнем коммите печати нет: сверка с git пропущена"
+    st = staroe.splitlines()
+    nov = Path(put).read_text(encoding="utf-8").splitlines() if Path(put).exists() else []
+    if len(nov) < len(st):
+        return [f"печать короче, чем в последнем коммите: {len(nov)} строк против {len(st)} (срезан хвост)"], ""
+    for i, (a, b) in enumerate(zip(st, nov)):
+        if a != b:
+            return [f"строка {i} печати расходится с последним коммитом (изменена или переставлена)"], ""
+    return [], f"прежние {len(st)} строк печати из последнего коммита — начало текущих (новых: {len(nov) - len(st)})"
+
+
+def chitat_prosmotry(papka=CEL):
+    """Просмотры разработки вне реестра: число строк (без заголовка) всех `prosmotry_*.csv` — {"S5", "S6", "prochie"}; стратегия — по
+    окончанию имени файла (`…_S5.csv`)."""
+    itog = {"S5": 0, "S6": 0, "prochie": 0}
+    for f in sorted(Path(papka).glob("prosmotry_*.csv")):
+        k = next((s for s in ("S5", "S6") if f.stem.endswith("_" + s)), "prochie")
+        itog[k] += len(chitat_csv(f))
+    return itog
 
 
 def popytki(stroki, strategiya):

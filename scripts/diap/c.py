@@ -3,8 +3,10 @@
   python3 scripts/diap/c.py --run C7 [--tolko 1,2] [--processov 3]   прогон карточки на разработке → реестр и печать
   python3 scripts/diap/c.py --vorota <номер строки реестра>             открытие проверки (по пропуску дирижёра)
   python3 scripts/diap/c.py --otchet                                    таблица владельца → `cel/otchet.md`
-  python3 scripts/diap/c.py --check                                     печать, пересчёт реестра, согласованность ворот; код 0/1
-Режим `proverka` вызывается только внутри `--vorota`; `--run`, `--otchet`, `--check` его не касаются никогда."""
+  python3 scripts/diap/c.py --check                                     печать, git, пересчёт реестра, ворота; код 0/1
+  python3 scripts/diap/c.py --dvojniki <карточка> <новая>               размер двойника по точной мере → `kartochki/<новая>_varianty.json`
+  python3 scripts/diap/c.py --kandidaty <карточка>[,<ещё>] [--maks 4]   отбор кандидатов к открытию (ничего не пишет)
+Режим `proverka` вызывается только внутри `--vorota`; остальные команды его не касаются никогда."""
 from __future__ import annotations
 
 import argparse
@@ -18,28 +20,37 @@ import c_reestr as RE  # noqa: E402
 import c_vorota as VO  # noqa: E402
 
 
-def pravilo_otcheta(reestr, papka_kart=PR.KARTOCHKI):
-    """Правило `luchshij` карточки последней строки реестра; карточки нет или в ней нет правила — None (по умолчанию)."""
-    if not reestr:
-        return None
-    try:
-        return PR.chitat_kartochku(reestr[-1]["kartochka"], papka_kart).get("luchshij")
-    except (OSError, ValueError):
-        return None
+def predupredit_luchshij(reestr, papka_kart=PR.KARTOCHKI, vyvod=None):
+    """Карточки реестра с полем `luchshij`: поле игнорируется (правило лучшей пары — константа `PR.PRAVILO_LUCHSHEGO`); по предупреждению
+    на карточку в `vyvod` (по умолчанию stderr). Возвращает имена таких карточек."""
+    vyvod = vyvod or (lambda t: print(t, file=sys.stderr))
+    imena = []
+    for im in sorted({r["kartochka"] for r in reestr}):
+        try:
+            kart = PR.chitat_kartochku(im, papka_kart)
+        except (OSError, ValueError):
+            continue
+        if kart.get("luchshij") is not None:
+            imena.append(im)
+            vyvod(f"предупреждение: поле luchshij карточки {im} игнорируется — правило лучшей пары константа "
+                  f"({PR.PRAVILO_LUCHSHEGO['po']} {PR.PRAVILO_LUCHSHEGO['napravlenie']})")
+    return imena
 
 
 def otchet(papka=RE.CEL, papka_kart=PR.KARTOCHKI, **podmeny):
     """Таблица владельца из реестра и `vorota.csv`; записана в `<papka>/otchet.md`, возвращает текст."""
     reestr = RE.chitat(papka)
-    t = OT.tablica(reestr, RE.chitat_csv(VO.put_vorot(papka)), pravilo_otcheta(reestr, papka_kart),
-                   dannye=podmeny.get("dannye"), pokaz=podmeny.get("pokaz"))
+    predupredit_luchshij(reestr, papka_kart)
+    t = OT.tablica(reestr, RE.chitat_csv(VO.put_vorot(papka)), dannye=podmeny.get("dannye"), pokaz=podmeny.get("pokaz"),
+                   prosmotry=RE.chitat_prosmotry(papka))
     Path(papka).mkdir(parents=True, exist_ok=True)
     (Path(papka) / "otchet.md").write_text("# Таблица владельца (Ц)\n\n```\n" + t + "```\n", encoding="utf-8")
     return t
 
 
-def check(papka=RE.CEL, papka_kart=PR.KARTOCHKI, **podmeny):
-    """(код 0/1, строки вывода): печать цела; строки реестра пересчитаны без записи (прежний sha_koda — только печать); ворота согласованы."""
+def check(papka=RE.CEL, papka_kart=PR.KARTOCHKI, git_show=RE._git_show, **podmeny):
+    """(код 0/1, строки вывода): печать цела; прежние строки печати — начало текущих по последнему коммиту; строки текущего `sha_koda`
+    пересчитаны без записи (прежний — только печать; ни одной пересчитанной при непустом реестре — код 1); ворота согласованы."""
     vyv = []
     plohie = RE.proverit_pechat(papka)
     vyv.append("печать реестра: " + ("цела" if not plohie else "НЕ ЦЕЛА: " + "; ".join(plohie[:5])))
@@ -48,22 +59,35 @@ def check(papka=RE.CEL, papka_kart=PR.KARTOCHKI, **podmeny):
         plohie += p2
         vyv.append(f"реестр: пересчитано и сверено {svereno}, только печать (прежний sha_koda) {tolko}" +
                    ("" if not p2 else "; РАСХОЖДЕНИЯ: " + "; ".join(p2[:5])))
+        if svereno == 0 and (svereno + tolko) > 0:
+            plohie.append("ни одна строка не пересчитана")
+            vyv.append("РЕЕСТР НЕ ПЕРЕСЧИТАН: ни одной строки с текущим sha_koda — код менялся, пересчитайте `--run` и повторите `--check`")
+    pg, soob = RE.sverit_s_git(papka, git_show)
+    plohie += pg
+    vyv.append("печать и последний коммит: " + (soob if not pg else "НЕ СОВПАДАЕТ: " + "; ".join(pg[:5])))
     p3 = VO.sverit_vorota(papka)
     plohie += p3
     vyv.append("ворота: " + ("согласованы" if not p3 else "НЕ СОГЛАСОВАНЫ: " + "; ".join(p3[:5])))
     return (1 if plohie else 0), vyv
 
 
-def main(argv=None, papka=RE.CEL, **podmeny):
-    ap = argparse.ArgumentParser(prog="c.py", description="Этап «Ц»: прогон, реестр, ворота, отчёт")
+def _argumenty(argv):
+    ap = argparse.ArgumentParser(prog="c.py", description="Этап «Ц»: прогон, реестр, ворота, отчёт, двойники, кандидаты")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--run", metavar="КАРТОЧКА", help="прогон карточки (C7) на разработке")
     g.add_argument("--vorota", type=int, metavar="НОМЕР", help="открытие проверки для строки реестра")
     g.add_argument("--otchet", action="store_true", help="таблица владельца")
     g.add_argument("--check", action="store_true", help="проверка реестра, печати и ворот")
+    g.add_argument("--dvojniki", nargs=2, metavar=("КАРТОЧКА", "НОВАЯ"), help="двойники допущенных вариантов карточки (размер по мере)")
+    g.add_argument("--kandidaty", metavar="КАРТОЧКИ", help="кандидаты к открытию из карточек двойников (через запятую)")
     ap.add_argument("--tolko", help="номера вариантов карточки через запятую")
     ap.add_argument("--processov", type=int, default=PR.MAKS_PROCESSOV, help="процессов счёта (не больше 3)")
-    a = ap.parse_args(argv)
+    ap.add_argument("--maks", type=int, default=4, help="кандидатов на стратегию (по умолчанию 4)")
+    return ap.parse_args(argv)
+
+
+def main(argv=None, papka=RE.CEL, **podmeny):
+    a = _argumenty(argv)
     pk = podmeny.pop("papka_kart", PR.KARTOCHKI)
     try:
         if a.run:
@@ -76,6 +100,12 @@ def main(argv=None, papka=RE.CEL, **podmeny):
                   f"Шарп V {z['V_sharpe_ew']}, мера V {z['V_mera']}, сверка R {z['sverka_R']}")
         elif a.otchet:
             print(otchet(papka, pk, **podmeny), end="")
+        elif a.dvojniki or a.kandidaty:
+            import c_dvojniki as DJ
+            if a.dvojniki:
+                print(DJ.dvojniki(a.dvojniki[0], a.dvojniki[1], papka=papka, papka_kart=pk, **podmeny)["tekst"], end="")
+            else:
+                print(DJ.kandidaty(a.kandidaty.split(","), maks=a.maks, papka=papka, papka_kart=pk, **podmeny)["tekst"], end="")
         else:
             kod, vyv = check(papka, pk, **podmeny)
             print("\n".join(vyv))

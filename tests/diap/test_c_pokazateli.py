@@ -96,6 +96,16 @@ def test_t19_po_bumagam_ruchnoj_primer():
     assert t.loc["A", "summa_net"] == pytest.approx(0.03)
 
 
+def test_t19_pribylnyj_den_pri_nulevom_rezultate_ne_pribylnyj():
+    """Ц5а (мутация M7 ревизора): день в позиции (eksp > 0) с net = 0 прибыльным не считается; день вне позиции (eksp = 0) — тоже не в счёт."""
+    d = _stroki("D", DNI5, [0.0, 0.01, 0.0, -0.01, 0.0], [1.0, 1.0, 1.0, 1.0, 0.0], [1, 0, 0, 0, 0])
+    # в позиции 4 дня: прибыльный один (0,01); нулевой результат и убыток — нет; пятый день вне позиции в знаменатель не входит
+    assert P.po_bumagam(d, OKNO5, ["D"]).loc["D", "dolya_pribylnyh_dnej_pct"] == pytest.approx(25.0)
+    assert P.pokazateli(d, _stavka(), OKNO5, ["D"])["dolya_pribylnyh_dnej_pct"] == pytest.approx(25.0)
+    z = _stroki("Z", DNI5, [0.0] * 5, [1.0] * 5, [1, 0, 0, 0, 0])                      # в позиции весь период и ни рубля результата
+    assert P.po_bumagam(z, OKNO5, ["Z"]).loc["Z", "dolya_pribylnyh_dnej_pct"] == 0.0
+
+
 def test_t19_prosadka_pik_s_pervogo_dnya_okna():
     """Просадка как в печати: пик — с первого дня окна, не с нуля: убыток первого дня просадкой не считается."""
     d = _stroki("D", DNI5, [-0.03, 0.01, 0.0, -0.01, 0.02], [1, 1, 0, 1, 1], [1, 0, 0, 1, 0])

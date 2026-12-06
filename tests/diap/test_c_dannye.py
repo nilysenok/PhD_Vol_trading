@@ -154,13 +154,13 @@ def test_t12_posle_030226_ne_chitaetsya(tmp_path, tf):
     zam, vor = _zamok(tmp_path / "z.csv", [("S5", "aaa")]), _zamok(tmp_path / "v.csv")
     with C.vorota("S5", "aaa", put_zamka=zam, put_vorot=vor):
         r = _zagr(puti, "proverka", tf, kesh=False)
+        im = C.chitat_imoex(puti["imoex"], C.KONEC)  # Ц5а: чтение до 03.02.2026 — только внутри ворот (раньше стояло после with)
     for tk in TK:
         v = r["bary"][tk]["vremya"]
         assert v.max().normalize() == pd.Timestamp("2026-02-03") and v.max().hour == 18
         assert (v.dt.normalize() == pd.Timestamp("2026-02-04")).sum() == 0
     assert r["setka"].max() <= pd.Timestamp("2026-02-03 23:59") and r["dni"].max() == pd.Timestamp("2026-02-03")
     assert r["stavka"].index.max() == pd.Timestamp("2026-02-03")
-    im = C.chitat_imoex(puti["imoex"], C.KONEC)
     assert im.index.max() == pd.Timestamp("2026-02-03")
     assert im.loc[pd.Timestamp("2026-02-03")] == 3000.0 + DNI_ALL.index(pd.Timestamp("2026-02-03"))  # закрытие свечи 18:40, не 19:00 и 23:40
 

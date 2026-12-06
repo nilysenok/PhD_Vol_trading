@@ -65,24 +65,34 @@ def _den(pok, L):
 
 
 def _unikalnye(stroki):
-    """Строки реестра с первым вхождением каждой пары (стратегия, хэш)."""
-    videli, itog = set(), []
+    """По строке на каждую пару (стратегия, хэш): последнее вхождение (самый свежий пересчёт, строки-повторы после смены кода), порядок
+    — по первому появлению пары."""
+    po_pare = {}
     for r in stroki:
-        k = (r["strategiya"], r["hash"])
-        if k not in videli:
-            videli.add(k)
-            itog.append(r)
-    return itog
+        po_pare[(r["strategiya"], r["hash"])] = r
+    return list(po_pare.values())
 
 
-def vybor(reestr, vorota, s, pravilo):
-    """(строка реестра лучшего варианта s, строка vorota или None): лучший открытый; нет открытых — лучший по разработке."""
+def vybor(reestr, vorota, s):
+    """(строка реестра лучшего варианта s, строка vorota или None): лучший открытый; нет открытых — лучший ДОПУЩЕННЫЙ по разработке
+    (двойники наследуют допуск). Правило лучшего — константа `PR.PRAVILO_LUCHSHEGO`: наименьшая `R_mera`, при равенстве — больший
+    `R_sharpe_ew`, меньший номер; поле `luchshij` карточек не читается."""
     po_nomeru = {r["nomer"]: r for r in reestr}
     otkr = {v["nomer"]: v for v in vorota if v["strategiya"] == s and v["nomer"] in po_nomeru}
-    lo = PR.luchshij([po_nomeru[n] for n in otkr], pravilo)
+    lo = PR.luchshij([po_nomeru[n] for n in otkr])
     if lo is not None:
         return lo, otkr[lo["nomer"]]
-    return PR.luchshij([r for r in _unikalnye(reestr) if r["strategiya"] == s], pravilo), None
+    return PR.luchshij([r for r in _unikalnye(reestr) if r["strategiya"] == s and r.get("dopushchen") == "1"]), None
+
+
+def luchshij_po_proverke(vorota, s):
+    """Строка vorota с наименьшей `V_mera` среди открытий s (равенство — больший `V_sharpe_ew`, меньший номер); нет — None. Выбор
+    ЗАДНИМ ЧИСЛОМ — по самой проверке, в отбор не идёт."""
+    vozm = [v for v in vorota if v["strategiya"] == s and not math.isnan(RE.chislo(v.get("V_mera")))]
+    if not vozm:
+        return None
+    return min(vozm, key=lambda v: (RE.chislo(v["V_mera"]), -RE.chislo(v.get("V_sharpe_ew")) if not math.isnan(RE.chislo(v.get("V_sharpe_ew")))
+                                    else math.inf, int(v["nomer"])))
 
 
 def _dsr_razr(reestr, s, r, dannye, pokaz):
@@ -138,14 +148,15 @@ def _yachejka_nomer(r):
     return f"№{r['nomer']}" if r else TIRE
 
 
-def tablica(reestr, vorota, pravilo=None, dannye=None, pokaz=None):
-    """Текст таблицы владельца (стык 24). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `pravilo` — `luchshij`
-    карточки (None — по умолчанию). Любая строка длиннее 60 знаков — ValueError."""
+def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None):
+    """Текст таблицы владельца (стык 24). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `prosmotry` — число
+    просмотров вне реестра `c_reestr.chitat_prosmotry` (None — «—»). Правило лучшего — константа (`vybor`). Любая строка длиннее
+    60 знаков — ValueError."""
     if dannye is None:
         import c_dannye as dannye
     if pokaz is None:
         import c_pokazateli as pokaz
-    vyb = {s: vybor(reestr, vorota, s, pravilo) for s in ("S5", "S6")}
+    vyb = {s: vybor(reestr, vorota, s) for s in ("S5", "S6")}
     ot = [_strok("Таблица владельца (проценты, годовая шкала — календарная)")]
     rez = {}
     for okno_nazv, okno in (("пров.", "V"), ("пр.25", "V25")):
@@ -157,7 +168,7 @@ def tablica(reestr, vorota, pravilo=None, dannye=None, pokaz=None):
                                                       for s in ("S5", "S6") for t in ("razr", "prov")]))
         rez[okno] = (st, {t: _para(seti, t, pokaz) for t in ("razr", "prov")})
     ot += rez["V"][0]
-    ot += _svodka(reestr, vorota, vyb, rez["V"][1], dannye, pokaz)
+    ot += _svodka(reestr, vorota, vyb, rez["V"][1], dannye, pokaz, prosmotry)
     ot += ["", _strok("Проверка 2022–2025 (рядом)")] + rez["V25"][0] + [_strok(f"Мера пары, %: пров. {_m(rez['V25'][1]['prov'][0])}"),
                                                                        _strok(f"Планка: пров. {_p(rez['V25'][1]['prov'][1])}")]
     ot += ["", _strok("Январь–февраль 2026 (только смотреть)")] + _yanvar(vyb)
@@ -168,16 +179,37 @@ def _p(x):
     return TIRE if x is None else str(x)
 
 
-def _svodka(reestr, vorota, vyb, para, dannye, pokaz):
-    """Строки под таблицей: мера пары, планка, число попыток и открытий, DSR, доля совпавших знаков."""
+def _zadnim_chislom(vorota):
+    """Две строки: лучшая по проверке (задним числом, мера V) по стратегиям; в отбор не идёт."""
+    yach = []
+    for s in ("S5", "S6"):
+        v = luchshij_po_proverke(vorota, s)
+        yach.append(f"{s} {TIRE}" if v is None else f"{s} №{v['nomer']} мера V {_s(100 * RE.chislo(v['V_mera']), 1)}")
+    return [_strok("Лучшая по проверке (выбрана задним числом):"), _strok("  " + "; ".join(yach))]
+
+
+def _prosmotry(prosmotry, pop, dannye):
+    """Строки: просмотры вне реестра и попытки всего (разные хэши Ц + прежние + просмотры); нет данных о просмотрах — «—»."""
+    if prosmotry is None:
+        return [_strok(f"Просмотров вне реестра: {TIRE}")]
+    vsego = sum(prosmotry.values())
+    vse = {s: pop[s] + dannye.PREZHNIE_POPYTKI[s] + prosmotry.get(s, 0) for s in ("S5", "S6")}
+    return [_strok(f"Просмотров вне реестра: S5 {prosmotry.get('S5', 0)}, S6 {prosmotry.get('S6', 0)} (всего {vsego})"),
+            _strok(f"Попыток всего с просмотрами: S5 {vse['S5']}, S6 {vse['S6']}")]
+
+
+def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None):
+    """Строки под таблицей: мера пары, планка, число попыток и открытий, просмотры, лучшая по проверке задним числом, DSR, знаки."""
     (mr, pr), (mp, pp) = para["razr"], para["prov"]
     st = [_strok(f"Мера пары, %: разр. {_m(mr)}; пров. {_m(mp)}"), _strok(f"Планка: разр. {_p(pr)}; пров. {_p(pp)}")]
     pop = {s: RE.popytki(reestr, s) for s in ("S5", "S6")}
     for s in ("S5", "S6"):
         pre = dannye.PREZHNIE_POPYTKI[s]
         st.append(_strok(f"Попыток {s}: {pop[s]} + {pre} прежних = {pop[s] + pre}"))
+    st += _prosmotry(prosmotry, pop, dannye)
     otk = {s: len({v["hash"] for v in vorota if v["strategiya"] == s}) for s in ("S5", "S6")}
     st.append(_strok(f"Открытий: S5 {otk['S5']}, S6 {otk['S6']}"))
+    st += _zadnim_chislom(vorota)
     dr = {s: _dsr_razr(reestr, s, vyb[s][0], dannye, pokaz) for s in ("S5", "S6")}
     dp = {s: _dsr_prov(reestr, vorota, s, vyb[s][1], dannye, pokaz) for s in ("S5", "S6")}
     st.append(_strok(f"DSR разр.: S5 {_s(dr['S5'])}; S6 {_s(dr['S6'])}"))

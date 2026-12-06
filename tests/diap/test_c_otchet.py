@@ -1,5 +1,6 @@
 """Ц3, Т3.8: таблица владельца — каждая строка ≤ 60 знаков, десятичная запятая и проценты, «—» без открытий, число попыток = разные хэши + 62 / 74,
 «k из m», DSR по контракту (раздел 4), правило `luchshij`; запись `cel/otchet.md`."""
+import json
 import math
 import statistics
 import sys
@@ -12,8 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c as C  # noqa: E402
 import c_otchet as OT  # noqa: E402
 import c_pokazateli as REAL_POK  # noqa: E402
+import c_progon as PR  # noqa: E402
 import c_reestr as RE  # noqa: E402
 import test_c_progon as P  # noqa: E402
+
+PR_PRAVILO = PR.PRAVILO_LUCHSHEGO
 
 L_R = ((P.OKNA["R"][1] - P.OKNA["R"][0]).days + 1) / 365.25
 L_V = ((P.OKNA["V"][1] - P.OKNA["V"][0]).days + 1) / 365.25
@@ -25,15 +29,17 @@ def pok(sharpe, doh, pros, dolya, ekspoz=1.0, sdel=1.0, n=1800, vhodov=20):
             "ekspoziciya_pct": ekspoz, "sdelok_vhodov_v_god": sdel, "n_dnej": n, "vhodov": vhodov}
 
 
-def reestr_stroka(nomer, s, h, p, skos=0.0, kurt=3.0):
-    r = {"nomer": str(nomer), "strategiya": s, "hash": h, "R_skos": str(skos), "R_kurtosis": str(kurt), "kartochka": "C7"}
+def reestr_stroka(nomer, s, h, p, skos=0.0, kurt=3.0, dopushchen="1"):
+    r = {"nomer": str(nomer), "strategiya": s, "hash": h, "R_skos": str(skos), "R_kurtosis": str(kurt), "kartochka": "C7",
+         "dopushchen": dopushchen}   # Ц5а: «разр.» без открытий берётся только из допущенных — по умолчанию строка допущена
     r.update({f"R_{k}": str(v) for k, v in p.items()})
     r["R_mera"] = str(REAL_POK.mera(s, p))
     return r
 
 
 def vorota_stroka(nomer, nom_otk, s, h, pv, pv25=None, pv26=None, skos=0.0, kurt=3.0):
-    v = {"nomer": str(nomer), "nomer_otkrytiya": str(nom_otk), "strategiya": s, "hash": h, "V_skos": str(skos), "V_kurtosis": str(kurt)}
+    v = {"nomer": str(nomer), "nomer_otkrytiya": str(nom_otk), "strategiya": s, "hash": h, "V_skos": str(skos), "V_kurtosis": str(kurt),
+         "V_mera": str(REAL_POK.mera(s, pv))}
     for w, p in (("V", pv), ("V25", pv25 or pv), ("V26", pv26 or pok(0.1, 0.2, -0.3, 50.0, n=20))):
         v.update({f"{w}_{k}": str(x) for k, x in p.items()})
     return v
@@ -119,14 +125,46 @@ def test_pustoj_reestr_ne_padaet():
     assert all(len(s) <= 60 for s in t.split("\n"))
 
 
-def test_luchshij_pravilo_karty_menyaet_vybor():
+def test_luchshij_pravilo_konstanta_pole_karty_ignoriruetsya(tmp_path):
+    """Ц5а (Д-018, п. 4; ревизор Ч4): правило лучшей пары — константа; карточка с `luchshij: max` выбор не меняет, а `c.py --otchet`
+    предупреждает об игнорировании поля. (Раньше тест «правило карточки меняет выбор» — заменён по решению Д-018.)"""
     a, b = pok(0.9, 1.8, -1.9, 57.8), pok(0.64, 1.8, -1.9, 57.8)
     reestr = [reestr_stroka(1, "S5", "a" * 16, a), reestr_stroka(2, "S5", "b" * 16, b)]
     vorota = [vorota_stroka(1, 1, "S5", "a" * 16, S5V), vorota_stroka(2, 2, "S5", "b" * 16, S5V)]
-    po_umolchaniyu = tablica(reestr, vorota)
-    assert stroka_tablicy("№ варианта", "№1", "№1", "—", "—") in po_umolchaniyu.split("\n")      # меньшая мера — у № 1 (Шарп 0,9)
-    po_pravilu = tablica(reestr, vorota, pravilo={"po": "R_mera", "napravlenie": "max"})
-    assert stroka_tablicy("№ варианта", "№2", "№2", "—", "—") in po_pravilu.split("\n")
+    assert stroka_tablicy("№ варианта", "№1", "№1", "—", "—") in tablica(reestr, vorota).split("\n")      # меньшая мера — у № 1 (Шарп 0,9)
+    assert OT.vybor(reestr, vorota, "S5")[0]["nomer"] == "1" and PR_PRAVILO == {"po": "R_mera", "napravlenie": "min"}
+    kd = tmp_path / "kart"
+    kd.mkdir()
+    kd.joinpath("C7_varianty.json").write_text(json.dumps(P.kartochka(luchshij={"po": "R_mera", "napravlenie": "max"})), encoding="utf-8")
+    soob = []
+    assert C.predupredit_luchshij(reestr, kd, soob.append) == ["C7"] and "C7" in soob[0] and "игнорируется" in soob[0]
+    kd.joinpath("C7_varianty.json").write_text(json.dumps(P.kartochka()), encoding="utf-8")
+    assert C.predupredit_luchshij(reestr, kd, soob.append) == []
+
+
+def test_razr_bez_otkrytij_tolko_dopushchennye_i_poslednij_peresschet():
+    """Ц5а: без открытий «разр.» — лучший ДОПУЩЕННЫЙ (недопущенный с меньшей мерой не берётся); строка-повтор после смены кода — свежая."""
+    horosh_ne_dopushchen = reestr_stroka(1, "S5", "a" * 16, pok(0.9, 1.8, -1.9, 57.8), dopushchen="0")     # мера 29,7 % — лучшая, но не допущена
+    dopushchen = reestr_stroka(2, "S5", "b" * 16, S5R)                                                      # мера 50 %
+    t = tablica([horosh_ne_dopushchen, dopushchen], []).split("\n")
+    assert stroka_tablicy("№ варианта", "№2", "—", "—", "—") in t and stroka_tablicy("Шарп", "0,64", "—", "—", "—") in t
+    assert stroka_tablicy("№ варианта", "—", "—", "—", "—") in tablica([horosh_ne_dopushchen], []).split("\n")   # допущенных нет — тире
+    novaya = reestr_stroka(3, "S5", "b" * 16, pok(0.80, 1.8, -1.9, 57.8))                                   # тот же хэш, пересчёт новым кодом
+    t2 = tablica([horosh_ne_dopushchen, dopushchen, novaya], []).split("\n")
+    assert stroka_tablicy("Шарп", "0,80", "—", "—", "—") in t2 and stroka_tablicy("№ варианта", "№3", "—", "—", "—") in t2
+
+
+def test_novye_stroki_zadnim_chislom_i_prosmotry():
+    """Ц5а (Д-018, п. 4, 7): лучшая по проверке (мера V) — задним числом, № и мера; просмотры вне реестра и попыток всего; ширина ≤ 60."""
+    reestr = [reestr_stroka(1, "S5", "a" * 16, S5R), reestr_stroka(2, "S5", "b" * 16, pok(0.7, 1.8, -1.9, 57.8)), reestr_stroka(3, "S6", "c" * 16, S6R)]
+    vorota = [vorota_stroka(1, 1, "S5", "a" * 16, S5V), vorota_stroka(2, 2, "S5", "b" * 16, pok(0.9, 1.8, -1.9, 57.8, n=1000))]
+    t = tablica(reestr, vorota, prosmotry={"S5": 145, "S6": 261, "prochie": 0}).split("\n")
+    assert "Лучшая по проверке (выбрана задним числом):" in t and "  S5 №2 мера V 29,7; S6 —" in t   # мера V № 2: (1,28 − 0,9)/1,28; № 1: 75 %
+    assert "Просмотров вне реестра: S5 145, S6 261 (всего 406)" in t
+    assert "Попыток всего с просмотрами: S5 209, S6 336" in t                                        # 2 + 62 + 145; 1 + 74 + 261
+    assert "Просмотров вне реестра: —" in tablica(reestr, vorota).split("\n")
+    assert max(len(s) for s in t) <= 60
+    assert OT.luchshij_po_proverke(vorota, "S6") is None
 
 
 def test_znak_sovpal_i_nesovpal():

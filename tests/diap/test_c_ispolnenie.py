@@ -463,3 +463,38 @@ def test_zapret_i_granicy():
     assert not p["A"][:3].any() and p["A"][3] == 1       # запрещён вход по событию бара 0, вход по бару 2 — исполнен на баре 3
     p2, sd2 = E.pozicii(r, op6(), {"A": ev(5, {0: (1, 1.0)})}, granicy={"A": np.array([0, 0, 1, 0, 0], bool)})
     assert list(p2["A"]) == [0, 1, 1, 0, 0] and sd2.iloc[0]["prichina"] == "period"
+
+
+# ---------- Ц5б: пробелы тестов ядра (замечания ревизора К2: M4, M17) ----------
+
+def _dva_dnya_atr(o, c, atr, op, storona=1):
+    """Два дня по три бара, ATR по барам; решение на баре 0 → вход по открытию бара 1."""
+    vr = chasy("2021-03-01", 10, 12) + chasy("2021-03-02", 10, 12)
+    _, poz, sd = schet({"A": kadry(vr, o, c, atr=atr)}, op, {"A": {0: (storona, 1.0)}})
+    return list(poz["A"]), sd.iloc[0]["prichina"]
+
+
+@pytest.mark.parametrize("pole", ["stop_atr", "cel_atr"])
+@pytest.mark.parametrize("storona", [1, -1])
+@pytest.mark.parametrize("atr_dnya_2", [10.0, 0.5])
+def test_stop_i_cel_po_atr_dnya_vhoda_a_ne_tekushchego_dnya(pole, storona, atr_dnya_2):
+    """Вход по 100 при ATR дня входа 2: уровень выхода на расстоянии 2 (98/102). ATR второго дня (10 или 0,5) его не меняет:
+    закрытие первого бара второго дня на расстоянии 2,5 — выход при любом ATR; на 1,5 — выхода нет при любом ATR."""
+    atr, vniz = [2.0] * 3 + [atr_dnya_2] * 3, (pole == "stop_atr") == (storona > 0)
+    for rasst, ozhid_poz, ozhid_pr in ((2.5, [0, storona, storona, storona, 0, 0], pole[:-4]),
+                                       (1.5, [0, storona, storona, storona, storona, storona], "otkryta")):
+        z = 100.0 + (-rasst if vniz else rasst)
+        p, pr = _dva_dnya_atr([100, 100, 100, 100, z, z], [100, 100, 100, z, z, z], atr, op6(**{pole: 1.0}), storona)
+        assert p == ozhid_poz and pr == ozhid_pr, (rasst, p, pr)
+
+
+@pytest.mark.parametrize("storona,pole,zakrytie", [(1, "stop_atr", 98.0), (-1, "stop_atr", 102.0),
+                                                   (1, "cel_atr", 102.0), (-1, "cel_atr", 98.0)])
+def test_zakrytie_rovno_na_urovne_stopa_ili_celi_vyhod_srabotal(storona, pole, zakrytie):
+    """Закрытие ровно на цене входа ∓ 1·ATR (100 ∓ 2): условие нестрогое (≤ / ≥) — решение о выходе принято."""
+    o = [100, 100, 100, zakrytie, zakrytie]
+    _, poz, sd = odin(o, [100, 100, zakrytie, zakrytie, zakrytie], {0: (storona, 1.0)}, op6(**{pole: 1.0}))
+    assert list(poz) == [0, storona, storona, 0, 0] and sd.iloc[0]["prichina"] == pole[:-4]
+    vnutri = zakrytie + (0.01 if (storona > 0) == (pole == "stop_atr") else -0.01)       # на тик внутрь — выхода нет
+    _, poz2, sd2 = odin(o, [100, 100, vnutri, vnutri, vnutri], {0: (storona, 1.0)}, op6(**{pole: 1.0}))
+    assert list(poz2) == [0, storona, storona, storona, storona] and sd2.iloc[0]["prichina"] == "otkryta"

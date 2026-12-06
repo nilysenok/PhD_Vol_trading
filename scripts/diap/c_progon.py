@@ -71,10 +71,13 @@ def dopushchen(stroka, pravilo):
     return True
 
 
+PRAVILO_LUCHSHEGO = {"po": "R_mera", "napravlenie": "min"}  # правило лучшей пары — константа (Д-018, п. 4); поле `luchshij` карточек игнорируется
+
+
 def luchshij(stroki, pravilo=None):
     """Лучшая строка реестра: по `pravilo["po"]` (min/max), при равенстве — больший `R_sharpe_ew`, затем меньший номер.
-    Без правила — наименьшая `R_mera`. Строки без числа в столбце отбора пропускаются; нет строк — None."""
-    po, napr = (pravilo or {}).get("po", "R_mera"), (pravilo or {}).get("napravlenie", "min")
+    Без правила — по `PRAVILO_LUCHSHEGO` (наименьшая `R_mera`). Строки без числа в столбце отбора пропускаются; нет строк — None."""
+    po, napr = (pravilo or {}).get("po", PRAVILO_LUCHSHEGO["po"]), (pravilo or {}).get("napravlenie", PRAVILO_LUCHSHEGO["napravlenie"])
     znak = 1.0 if napr == "min" else -1.0
     vozm = [(znak * RE.chislo(r.get(po)), r) for r in stroki if not math.isnan(RE.chislo(r.get(po)))]
 

@@ -74,6 +74,14 @@ def test_net_stroki_reestra(tmp_path):
     zamok_ne_pisan_i_dannye_ne_chitany(tmp_path, m)
 
 
+def test_chuzhoj_katalog_cel_pri_nastoyashchih_putyah_otkaz(tmp_path):
+    """Ц5а, путь обхода 6: `otkryt` с чужим каталогом cel и настоящими модулями и путями данных — отказ до замка и до чтения."""
+    with pytest.raises(SystemExit) as e:
+        VO.otkryt(1, papka=tmp_path)
+    assert e.value.code == 2 and "чужой каталог cel" in str(e.value)
+    assert not VO.put_zamka(tmp_path).exists() and not VO.put_vorot(tmp_path).exists()
+
+
 # ---------- Т3.4: хэш и sha_koda ----------
 
 def test_hash_opisaniya_ne_ravnen_zapisannomu(tmp_path):

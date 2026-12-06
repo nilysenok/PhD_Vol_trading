@@ -19,12 +19,16 @@ OBSHCHIE = {
     "filtr_rynok": None, "filtr_trend": None, "rynok_sma": 200, "trend_sma": 200,
     "top_n": None, "ves": "1/17", "dopusk_bumagi": None, "vybor": None,
     "derzhat_dnej": None, "filtr_shirina": None, "razmer": 1.0,  # раздел 8 контракта (Ц4)
+    "vtoroe": None,  # Ц5б: второе правило внутри варианта; None в канон не пишется (хэши прежних вариантов не меняются)
 }
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
-NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor"}
+NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe"}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
+# поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
+NELZYA_VO_VTOROM = ("strategiya", "tf", "top_n", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe")
+VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
 
@@ -150,7 +154,7 @@ def _baza(opisanie):
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
     for imya, umolchanie in umolchaniya.items():
-        if imya == "vybor":
+        if imya in ("vybor", "vtoroe"):
             continue
         kanon[imya] = _pole(imya, opisanie.get(imya, umolchanie))
     if kanon["ves"] == "1/N" and kanon["top_n"] is None:
@@ -184,10 +188,35 @@ def _vybor(vybor, baza):
             "kriterij": _iz_spiska(vybor["kriterij"], "vybor.kriterij", ("sharp", "summa"))}
 
 
+def _vtoroe(vtoroe, baza, vybor):
+    """`vtoroe` (раздел 4 отчёта c8_analiz_S6.md): `{"opisanie": {...}, "ves_pervogo": (0, 1]}`. Второе правило берёт
+    умолчания контракта (поля базы не наследует); в канон идёт без полей из NELZYA_VO_VTOROM (там только умолчания)."""
+    if vtoroe is None:
+        return None
+    if not isinstance(vtoroe, dict) or "opisanie" not in vtoroe or set(vtoroe) - VTOROE_KLYUCHI:
+        raise OtkazVarianta(f"vtoroe: ключи opisanie (обязателен), ves_pervogo; получено {vtoroe!r}")
+    vo = vtoroe["opisanie"]
+    if not isinstance(vo, dict):
+        raise OtkazVarianta(f"vtoroe.opisanie: нужен словарь, получено {type(vo).__name__}")
+    zapret = sorted(set(vo) & set(NELZYA_VO_VTOROM))
+    if zapret:
+        raise OtkazVarianta(f"vtoroe.opisanie: поля {zapret} задавать нельзя")
+    if baza["dopusk_bumagi"] is not None or vybor is not None:
+        raise OtkazVarianta("vtoroe: у базы dopusk_bumagi и vybor запрещены")
+    vtoraya = _baza({"strategiya": baza["strategiya"], "tf": baza["tf"], **vo})
+    if baza["storony"] != "long" or vtoraya["storony"] != "long":
+        raise OtkazVarianta("vtoroe: storony должно быть 'long' у базы и у второго правила")
+    return {"opisanie": {k: v for k, v in vtoraya.items() if k not in NELZYA_VO_VTOROM},
+            "ves_pervogo": _razmer(vtoroe.get("ves_pervogo", 1.0), "vtoroe.ves_pervogo")}
+
+
 def normalizovat(opisanie):
     """Канонический вид (контракт 2.2): умолчания подставлены, числа приведены к float/int."""
     kanon = _baza(opisanie)
     kanon["vybor"] = _vybor(opisanie.get("vybor"), kanon)
+    vtoroe = _vtoroe(opisanie.get("vtoroe"), kanon, kanon["vybor"])
+    if vtoroe is not None:  # None в канон не пишется: хэши вариантов без `vtoroe` те же, что до Ц5б
+        kanon["vtoroe"] = vtoroe
     return kanon
 
 
