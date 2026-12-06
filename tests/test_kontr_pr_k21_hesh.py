@@ -30,13 +30,39 @@ def hesh_do_k21(v):
     return hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def varianty_kartochek(nomera):
+    """Идентификаторы вариантов из `varianty/KARTOCHKA_<n>.json` (без повторов, порядок сохранён)."""
+    ids = []
+    for n in nomera:
+        ids += json.loads((Path(krug.VARIANTY) / f"KARTOCHKA_{n}.json").read_text(encoding="utf-8"))["varianty"]
+    return list(dict.fromkeys(ids))
+
+
+def novye_polya_zadany(v):
+    """Хоть один из новых полей K21 не по умолчанию (`beta_okno` ≠ 250, `gruppy` непусто, `cena_z` задан) — хотя бы в одном сигнале."""
+    return any(h.vhod.beta_okno != 250 or h.vhod.gruppy or h.dop.cena_z is not None for h in (v.S1, v.S2))
+
+
 def test_hesh_vseh_prezhnih_kartochek_ne_izmenilsya():
-    fajly = sorted(Path(krug.VARIANTY).glob("*.json"))
-    fajly = [f for f in fajly if not f.name.startswith("KARTOCHKA_")]
-    assert len(fajly) >= 160                                                       # карточки кругов 1–7 (на 06.12.2026 их 168)
-    for f in fajly:
-        v = variant.zagruzit(f)
-        assert variant.hesh(v) == hesh_do_k21(v), f.name
+    ids = varianty_kartochek(range(1, 8))                                          # карточки кругов 1–7: A–G (172 записи в списках, 168 разных)
+    assert len(ids) == 168 and {i[0] for i in ids} == set("ABCDEFG")
+    for i in ids:
+        v = variant.zagruzit(Path(krug.VARIANTY) / f"{i}.json")
+        assert variant.hesh(v) == hesh_do_k21(v), i
+
+
+def test_kartochki_kruga_8_novye_polya_vhodyat_v_hesh():
+    ids = varianty_kartochek([8])
+    assert len(ids) == 28
+    zadany = []
+    for i in ids:
+        v = variant.zagruzit(Path(krug.VARIANTY) / f"{i}.json")
+        if novye_polya_zadany(v):
+            zadany.append(i)
+            assert variant.hesh(v) != hesh_do_k21(v), i                            # новое поле не по умолчанию обязано менять хэш
+        else:
+            assert variant.hesh(v) == hesh_do_k21(v), i                            # только умолчания — хэш как до K21
+    assert len(zadany) >= 14                                                       # H07–H16 (gruppy) и H17–H20 (cena_z)
 
 
 def slovar(**vhod):
