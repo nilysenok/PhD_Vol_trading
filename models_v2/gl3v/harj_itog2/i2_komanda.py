@@ -1,7 +1,7 @@
 """HARJ-ITOG2: командная строка. `--out` — сборка (таблицы, `ITOG.md`, `KONTROL.json`, ряды); `--check` — пересборка и сверка без записи (код возврата 1 при расхождении). Неизвестный флаг — отказ без записи.
-`--versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА` — те же таблицы двух периодов для другой версии по её рядам (`i2_versiya`); без параметров — базовая, выходы прежние.
+`--versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА` — те же таблицы двух периодов для другой версии по её рядам (`i2_versiya`); без параметров — базовая K14.W62 (`i2_b11`, решение владельца 06.12.2026, блок 11): готовые ряды `data/regen/gl3v/HARJ/CENTR/KANDIDAT`, пакет — `docs/plany/harj/ITOG2/`.
 `--versiya ID --ryady КАТАЛОГ --check КАТАЛОГ_ВЫХОДА` — пересборка и побайтная сверка с выходом версии без записи (код 1 при расхождении).
-Регистрация не нужна: пары K11.Jl15 и K11.Jl15.T2019 зарегистрированы кругом 11. Потоки задаёт вызывающий (OMP_NUM_THREADS=2)."""
+Регистрация не нужна: клетка K14 посчитана и записана кругом 14 (`CENTR/REESTR.csv`), новых клеток сборка не считает. Потоки задаёт вызывающий (OMP_NUM_THREADS=2)."""
 from __future__ import annotations
 
 import sys
@@ -40,9 +40,9 @@ def main(argv: list) -> int:
     if len(argv) != 1 or argv[0] not in ("--out", "--check"):
         print(USAGE, file=sys.stderr)
         return 2
-    from . import i2_vyhody as V  # noqa: PLC0415
+    from . import i2_b11 as B  # noqa: PLC0415 — базовая с 06.12.2026: K14.W62 (прежняя базовая K11.Jl15 — `--versiya K11.Jl15 …`)
 
-    return V.out() if argv[0] == "--out" else V.check()
+    return B.out() if argv[0] == "--out" else B.check()
 
 
 if __name__ == "__main__":

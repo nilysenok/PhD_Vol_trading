@@ -42,12 +42,15 @@ def one(L: pd.DataFrame, h: int, variant: str) -> dict:
     return {"дат": int(r["T"]), "лаг": int(r["lag"]), "разность_М17": diff, "DM_HLN": r["dm_hln"], "p": r["p2"]}
 
 
-def table(vers: dict) -> pd.DataFrame:
-    """`vers` — {(вид, h): кадр потерь версии (`i2_poteri.frame`)}; базовая читается из `ITOG2/ryady/`. Строки: окно × h × вариант."""
+def table(vers: dict, ref: str = None) -> pd.DataFrame:
+    """`vers` — {(вид, h): кадр потерь версии (`i2_poteri.frame`)}; сравниваемая версия `ref` (по умолчанию базовая K14.W62; для пакета самой базовой — K11.Jl15) читается из `ITOG2/ryady/`. Строки: окно × h × вариант."""
+    from . import i2_vers_info as VI  # noqa: PLC0415
+
+    ref = ref or VI.BASE
     rows = []
     for kind, label in KINDS:
         for h in S.HORIZONS:
-            L = common_rows(vers[(kind, h)], PT.read(kind, h, "parquet"))
+            L = common_rows(vers[(kind, h)], PT.read(kind, h, "parquet", vid=ref))
             yb = years_better(L) if kind == "full" else (None, None)
             for v in VARIANTS:
                 rows.append({"окно": label, "h": h, "вариант": v, **one(L, h, v), "версия_лучше_в_годах": yb[0], "лет": yb[1], "общих_строк": int(len(L))})

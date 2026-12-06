@@ -18,9 +18,9 @@ EXTRA_CSV = ("PERIOD_FILTR_GODA.csv", "USTOJCH_DO2025.csv", "DM_S_BAZOVOJ.csv")
 
 def status(vid: str) -> str:
     """Первая строка csv: статус и версия (для копии базовой — шапка базовой побайтно)."""
-    if vid == S.SEL_ID:
-        return S.STATUS
-    return (f"# статус: разработка; версия {vid} ({VI.role(vid)}, не базовая: базовая HAR-J — K11.Jl15 до решения владельца); full — 2017–2025 по дате прогноза, период до 03.02.2026 — с рядами 2026 (якорь 2026); "
+    if vid == VI.BASE:
+        return f"# статус: разработка; {VI.BASE_STATUS}; версия {vid}; full — 2017–2025 по дате прогноза, период до 03.02.2026 — с рядами 2026 (якорь 2026); отложенная выборка (с 02.03.2026) не открывалась; тест 2019 — отдельный прогон"
+    return (f"# статус: разработка; версия {vid} ({VI.role(vid)}; строка сравнения, не базовая: базовая HAR-J — {VI.BASE}; {VI.BASE_DECISION}); full — 2017–2025 по дате прогноза, период до 03.02.2026 — с рядами 2026 (якорь 2026); "
             "отложенная выборка (с 02.03.2026) не открывалась; тест 2019 — отдельный прогон")
 
 
@@ -36,6 +36,11 @@ def load(vid: str, folder: Path) -> tuple:
     return Z, G26.stored(folder, vid)
 
 
+def dm_ref(vid: str) -> str:
+    """С кем сравнивается версия тестом Дибольда — Мариано: базовая K14.W62 — с K11.Jl15, остальные — с базовой."""
+    return VI.OLD_BASE if vid == VI.BASE else VI.BASE
+
+
 def losses(Zf: dict, Zt: dict) -> dict:
     """{(вид, h): кадр дневных потерь версии} — те же кадры, что пишутся в файлы потерь (`i2_poteri.frame`)."""
     return {(k, h): PT.frame(PT.rows_of(k, Z[h]), k) for k, Z in (("full", Zf), ("T2019", Zt)) for h in S.HORIZONS}
@@ -49,7 +54,7 @@ def build(vid: str, folder: Path) -> dict:
     tabs["GODA.csv"] = T.goda(Zf)
     tabs["PERIOD_FILTR_GODA.csv"] = VT.filter_years(Zf, Z26)
     tabs["USTOJCH_DO2025.csv"] = VT.ustojch_2025(Zf, Zt)
-    tabs["DM_S_BAZOVOJ.csv"] = DM.table(losses(Zf, Zt))
+    tabs["DM_S_BAZOVOJ.csv"] = DM.table(losses(Zf, Zt), ref=dm_ref(vid))
     csv = lambda df: status(vid) + "\n" + df.to_csv(index=False)  # noqa: E731
     files = {n: csv(df) for n, df in tabs.items() if n.startswith("PERIOD_") or n in EXTRA_CSV}
     files["ITOG.md"] = VN.nachalo(vid, tabs, tabs["DM_S_BAZOVOJ.csv"]) + text(vid, tabs, Z)
@@ -69,7 +74,7 @@ def text(vid: str, tabs: dict, Z: dict) -> str:
             f"По годам (янв–фев 2026 — только прогнозы 2026 года):\n\n{T5.filter_years_view(tabs)}\n\n"
             f"## Устойчивость, период до 2025 (без года, без бумаги)\n\n{T5.ustojch_view(tabs, 'USTOJCH_DO2025.csv')}\n\n"
             f"## Устойчивость, период до 03.02.2026 (без года, без бумаги)\n\n{T5.ustojch_view(tabs)}\n\n"
-            f"## Отличие от базовой: тест Дибольда — Мариано\n\n{dm_text(tabs['DM_S_BAZOVOJ.csv'])}\n\n## Файлы\n\n{files_text(vid)}\n")
+            f"## Отличие от базовой: тест Дибольда — Мариано\n\n{dm_text(tabs['DM_S_BAZOVOJ.csv'], dm_ref(vid))}\n\n## Файлы\n\n{files_text(vid)}\n")
 
 
 def dm_view(dm: pd.DataFrame) -> str:
@@ -80,13 +85,14 @@ def dm_view(dm: pd.DataFrame) -> str:
     v = pd.DataFrame({"окно": win, "h": dm["h"], "вариант": dm["вариант"], "DM": ["—" if pd.isna(x) else f"{x:+.2f}" for x in dm["DM_HLN"]], "p": ["—" if pd.isna(x) else f"{x:.4f}" for x in dm["p"]], "лаг": dm["лаг"]})
     one = dm[dm["вариант"] == "проект"]
     d = pd.DataFrame({"окно": win[one.index], "h": one["h"], "разн. М17": [f"{x:+.6f}" for x in one["разность_М17"]], "дат": one["дат"], "общих строк": one["общих_строк"]})
-    return f"{MD.md(v, 4, key=3)}\n\nРазность М17 (базовая − версия; сумма ряда D_t), число дат и общих строк (одинаковы в двух вариантах):\n\n{MD.md(d, 4, key=2)}"
+    return f"{MD.md(v, 4, key=3)}\n\nРазность М17 (сравниваемая − версия, сумма ряда D_t), число дат и общих строк (одинаковы в двух вариантах):\n\n{MD.md(d, 4, key=2)}"
 
 
-def dm_text(dm: pd.DataFrame) -> str:
-    return ("Тест по дневным потерям (`DM_S_BAZOVOJ.csv`): ряд d_t = потеря базовой K11.Jl15 − потеря версии на общих строках чтения А (full — даты прогноза 2017–2025, rv > 0; тест 2019 — строки теста); статистика с поправкой Харви — Лейборна — Ньюболда, p двусторонний по t(T − 1); "
+def dm_text(dm: pd.DataFrame, ref: str = None) -> str:
+    ref = ref or VI.BASE
+    return (f"Тест по дневным потерям (`DM_S_BAZOVOJ.csv`): ряд d_t = потеря версии `{ref}` (в таблице — «базовая») − потеря версии на общих строках чтения А (full — даты прогноза 2017–2025, rv > 0; тест 2019 — строки теста); статистика с поправкой Харви — Лейборна — Ньюболда, p двусторонний по t(T − 1); "
             "«+» — версия лучше. Вариант «проект» — `stat/core.py` (D_t = Σ_i d / (17·n_i), лаг h − 1 + ⌈4·(T/100)^{2/9}⌉); вариант «карточка» — как в `OKNO/OKNO.md`, раздел 6 (d_t — среднее по бумагам даты, лаг h − 1). "
-            "«Разн. М17» — М17 базовой минус М17 версии (сумма ряда D_t). Без поправки на множественность (шесть сравнений на окно).\n\n" + dm_view(dm))
+            "«Разн. М17» — М17 сравниваемой версии минус М17 версии (сумма ряда D_t). Без поправки на множественность (шесть сравнений на окно).\n\n" + dm_view(dm))
 
 
 def files_text(vid: str) -> str:
@@ -95,10 +101,10 @@ def files_text(vid: str) -> str:
             f"- Пересборка и сверка: `python3 -m models_v2.gl3v.harj_itog2.i2_komanda --versiya {vid} --ryady <каталог рядов> --out | --check <каталог выхода>`.")
 
 
-def write_all(vid: str, folder: Path, dest: Path, shown: str = None) -> int:
+def write_all(vid: str, folder: Path, dest: Path, shown: str = None, built: dict = None) -> int:
     """Пишет таблицы и `ITOG.md` в `dest`, ряды (full, тест 2019, потери) и `README.md` с sha256 — в `dest/ryady/`, ряды 2026 и их `README.md` — в `dest/ryady_2026/`, `VERSIYA.json` — вход и sha; возвращает число файлов таблиц.
     `shown` — путь каталога `ryady/` в примерах README (по умолчанию `dest/ryady`; `check` подставляет путь проверяемого выхода)."""
-    b = build(vid, folder)
+    b = built or build(vid, folder)  # `built` — готовая сборка `build()` (пакет базовой строит её один раз)
     dest.mkdir(parents=True, exist_ok=True)
     for n, t in b["files"].items():
         (dest / n).write_text(t, encoding="utf-8")

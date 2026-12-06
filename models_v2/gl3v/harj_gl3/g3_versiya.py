@@ -29,27 +29,28 @@ def load(vid: str, folder: Path) -> tuple:
     return Zf, Zt, Z26, shas
 
 
-def assemble(vid: str, folder: Path) -> dict:
+def assemble(vid: str, folder: Path, text_fn=None) -> dict:
     """{'files': {имя: текст}}: таблицы csv (шапка — статус, версия, sha256 входов) и `GLAVA3.md`; даты позже 03.02.2026 в рядах 2026 — отказ (`i2_period.PeriodError`)."""
     Zf, Zt, Z26, shas = load(vid, folder)
     CK = OB.common_keys()
     tabs = {"T3_2": T.t32(Zf, Z26, OB.prev_version()), "T3_1_3_3_3_5": T.t135(Zt, Zf), "T3_6": T.t36(Zf, Z26), "T3_8": T.t38(Zf, CK, Z26)}
     head = f"{status(vid)}\n# версия: {vid}\n# входы (sha256): " + "; ".join(f"{n}={v}" for n, v in shas.items()) + "\n"
     files = {f"{n}.csv": head + df.to_csv(index=False) for n, df in tabs.items()}
-    files["GLAVA3.md"] = text(vid, tabs, shas)
+    files["GLAVA3.md"] = (text_fn or text)(vid, tabs, shas)  # `text_fn` — полный текст пакета базовой (`g3_baza`)
     return {"files": files}
 
 
-LABEL = {"кандидат": "Кандидат, не базовая", "вторая клетка": "Вторая клетка, не кандидат по правилу и не базовая", "версия": "Версия, не базовая"}
+LABEL = {"прежняя базовая": "Строка сравнения, прежняя базовая (до 06.12.2026)", "вторая клетка": "Строка сравнения — вторая клетка", "версия": "Строка сравнения, не базовая"}
 DEFINITIONS = ("Определения столбцов («пул», «оригинал диссертации», «предыдущая версия», «вклад года», «цель проекта», «среднее 9 лет») и формат таблиц — `docs/plany/harj/GLAVA3/GLAVA3.md`, разделы 1–2; "
                "эти таблицы собраны теми же функциями по рядам версии.")
 
 
 def status(vid: str) -> str:
     """Шапка csv и строка статуса: для копии базовой — статус базовой (`g3_konst.STATUS`); иначе версия названа не базовой, статус «разработка»."""
-    if vid == K.SEL_ID:
-        return K.STATUS
-    return (f"# статус: разработка; версия {vid} ({VI.role(vid)}, не базовая: базовая HAR-J — K11.Jl15 до решения владельца); независимая проверка кругов 14–15 и кандидата — docs/plany/harj/CENTR/PROVERKA_K14_K15.md; "
+    if vid == VI.BASE:
+        return (f"# статус: разработка; {VI.BASE_STATUS}; версия {vid}; независимая проверка кругов 14–15 — docs/plany/harj/CENTR/PROVERKA_K14_K15.md; "
+                "отложенная выборка (даты с 02.03.2026) не открывалась; данные до 03.02.2026")
+    return (f"# статус: разработка; версия {vid} ({VI.role(vid)}; строка сравнения, не базовая: базовая HAR-J — {VI.BASE}; {VI.BASE_DECISION}); независимая проверка кругов 14–15 и K14.W62 — docs/plany/harj/CENTR/PROVERKA_K14_K15.md; "
             "отложенная выборка (даты с 02.03.2026) не открывалась; данные до 03.02.2026")
 
 
@@ -57,8 +58,8 @@ def first_line(vid: str) -> str:
     """Первая строка `GLAVA3.md`: роль версии и «не базовая» (копия базовой — прежняя строка)."""
     role = VI.role(vid)
     if role == "базовая":
-        return f"**Таблицы главы 3 по версии `{vid}`.**"
-    return f"**{LABEL[role]}: таблицы главы 3 по версии `{vid}`; базовая HAR-J — K11.Jl15 до решения владельца. Это не таблицы диссертации.**"
+        return f"**Таблицы главы 3 по базовой версии `{vid}` (HAR-J): {VI.BASE_STATUS}.**"
+    return f"**{LABEL[role]}: таблицы главы 3 по версии `{vid}`; базовая HAR-J — {VI.BASE} ({VI.BASE_DECISION}). Это не таблицы диссертации.**"
 
 
 def text(vid: str, tabs: dict, shas: dict) -> str:

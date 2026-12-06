@@ -1,5 +1,5 @@
 """HARJ-GLAVA3: команда. `python3 -m models_v2.gl3v.harj_gl3.g3_komanda --out` — пересборка и запись (`docs/plany/harj/GLAVA3/`, `data/regen/gl3v/HARJ/GLAVA3/`);
-`--check` — пересборка и сверка с файлами БЕЗ записи, код 1 при расхождении. `--versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА` — те же таблицы по рядам другой версии (`g3_versiya`); без параметров — базовая, выходы прежние.
+`--check` — пересборка и сверка с файлами БЕЗ записи, код 1 при расхождении. `--versiya ID --ryady КАТАЛОГ --out КАТАЛОГ_ВЫХОДА` — те же таблицы по рядам другой версии (`g3_versiya`); без параметров — базовая K14.W62 (`g3_baza`, решение владельца 06.12.2026, блок 11): готовые ряды `data/regen/gl3v/HARJ/CENTR/KANDIDAT`, пакет — `docs/plany/harj/GLAVA3/`.
 Любой другой аргумент — отказ без записи."""
 from __future__ import annotations
 
@@ -38,10 +38,10 @@ def main(argv: list) -> int:
         from . import g3_versiya as VR  # noqa: PLC0415
 
         return VR.check(*v)
-    if argv == ["--out"]:
-        return V.out()
-    if argv == ["--check"]:
-        return V.check()
+    if argv in (["--out"], ["--check"]):
+        from . import g3_baza as BZ  # noqa: PLC0415 — базовая с 06.12.2026: K14.W62
+
+        return BZ.out() if argv == ["--out"] else BZ.check()
     print(USAGE)
     return 2
 

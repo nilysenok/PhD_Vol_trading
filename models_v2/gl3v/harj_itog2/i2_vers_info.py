@@ -15,15 +15,20 @@ CENTR = S.ROOT / "docs/plany/harj/CENTR"
 BASE_CELL = "K12.L6250.J1-5.W66.U100"  # K11.Jl15 в нумерации кругов центрирования (`CENTR/K12/KARTOCHKA.md`)
 SELECTION_ROUNDS = (12, 13, 14)  # круги отбора: карточки `CENTR/K12…K14/KARTOCHKA.md`, раздел «Правило»
 NEIGHBOUR_ROUNDS = (15, 16)  # круги «соседи, без выбора»: карточки `CENTR/K15/`, `K16/KARTOCHKA.md`, раздел «Правило»
-CANDIDATE = "K14.L6250.J5-6-8-10-12.W62.U125"
+BASE = "K14.L6250.J5-6-8-10-12.W62.U125"  # базовая с 06.12.2026 22:31 (решение владельца, блок 11); короткое имя в текстах — K14.W62
+CANDIDATE = BASE  # прежнее имя константы (до решения владельца версия называлась кандидатом)
+OLD_BASE = S.SEL_ID  # K11.Jl15 — прежняя базовая (до 06.12.2026), строка сравнения
 SECOND = "K15.L6250.J1-5-6-8-10-12.W62.U125"
-ROLES = {CANDIDATE: ("кандидат", "SOSEDI_KANDIDAT"), SECOND: ("вторая клетка", "SOSEDI_KANDIDAT2")}
+BASE_SHORT = "K14.W62"
+ROLES = {BASE: ("базовая", "SOSEDI_KANDIDAT"), SECOND: ("вторая клетка", "SOSEDI_KANDIDAT2"), OLD_BASE: ("прежняя базовая", "SOSEDI_BAZOVAYA")}
 BASELINE_NEIGHBOURS = "SOSEDI_BAZOVAYA"
+BASE_DECISION = "решение владельца 06.12.2026, блок 11"
+BASE_STATUS = f"базовая ({BASE_DECISION})"
 
 
 def role(vid: str):
-    """'кандидат' | 'вторая клетка' | 'версия' (не базовая, роль не названа) | 'базовая'."""
-    return "базовая" if vid == S.SEL_ID else ROLES.get(vid, ("версия", None))[0]
+    """'базовая' (K14, с 06.12.2026) | 'прежняя базовая' (K11.Jl15, строка сравнения) | 'вторая клетка' | 'версия' (роль не названа)."""
+    return ROLES.get(vid, ("версия", None))[0]
 
 
 def round_of(vid: str):
@@ -64,7 +69,7 @@ def neighbours(name: str):
 
 
 def neighbours_of(vid: str):
-    name = BASELINE_NEIGHBOURS if vid == S.SEL_ID else ROLES.get(vid, (None, None))[1]
+    name = ROLES.get(vid, (None, None))[1]
     return neighbours(name) if name else None
 
 

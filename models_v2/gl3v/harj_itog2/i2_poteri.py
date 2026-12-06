@@ -83,8 +83,8 @@ def write(Zf: dict, Zt: dict, folder=None, vid: str = None) -> dict:
     return out
 
 
-def read(kind: str, h: int, ext: str, folder=None) -> pd.DataFrame:
-    p = (folder or S.RYADY) / name(kind, h, ext)
+def read(kind: str, h: int, ext: str, folder=None, vid: str = None) -> pd.DataFrame:
+    p = (folder or S.RYADY) / name(kind, h, ext, vid)
     return X.read_csv(p) if ext == "csv" else pd.read_parquet(p)
 
 

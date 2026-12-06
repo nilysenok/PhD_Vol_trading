@@ -32,14 +32,15 @@ def first_line(vid: str, tabs: dict) -> str:
     """Первая строка пакета: кто эта версия, D — потолок; сведения об отборе — из `CENTR/`, если файлы есть."""
     role, d = VI.role(vid), tabs["PERIOD_D.csv"].set_index("чтение_период")
     c, nb = VI.counters(), VI.neighbours_of(vid)
-    base = "базовая HAR-J — K11.Jl15 до решения владельца"
-    if role == "кандидат":
-        tail = f" отбор шёл по этим же шести числам ({c['cells_selection']} клеток кругов 12–14, просмотров full нарастающим итогом {c['full_14']} после круга 14)." if c else ""
-        return f"Кандидат, не базовая: {base}; D кандидата ({VI.pc(d.loc[A, 'D_%'])} %) — потолок:{tail}"
+    base = f"базовая HAR-J — `{VI.BASE}` ({VI.BASE_DECISION})"
+    if role == "прежняя базовая":
+        tail = f" клетка выбрана по этим же шести числам (круг 11; соседи {VI.share(nb)})." if nb else " клетка выбрана по этим же шести числам (круг 11)."
+        return f"Строка сравнения, прежняя базовая (до 06.12.2026): `{vid}`; {base}; D прежней базовой ({VI.pc(d.loc[A, 'D_%'])} %) — потолок:{tail}"
     if role == "вторая клетка":
-        return (f"Вторая клетка {'без планки' if str(d.loc[A, 'планка']) == 'нет' else 'с планкой ' + str(d.loc[A, 'планка'])} — не кандидат по правилу и не базовая: {base}; найдена кругом 15 (соседи кандидата, без выбора); "
-                f"соседи {VI.share(nb)}; D второй клетки ({VI.pc(d.loc[A, 'D_%'])} %) — потолок: клетка найдена по тем же шести числам.")
-    return f"Версия `{vid}` — не базовая: {base}."
+        extra = f" (кругов {c['rounds']}, просмотров full {c['full']})" if c else ""
+        return (f"Строка сравнения — вторая клетка {'без планки' if str(d.loc[A, 'планка']) == 'нет' else 'с планкой ' + str(d.loc[A, 'планка'])}; {base}; найдена кругом 15 (соседи K14.W62, без выбора); "
+                f"соседи {VI.share(nb)}; D второй клетки ({VI.pc(d.loc[A, 'D_%'])} %) — потолок: клетка найдена по тем же шести числам{extra}.")
+    return f"Версия `{vid}` — строка сравнения, не базовая: {base}."
 
 
 def d_item(vid: str, tabs: dict) -> str:
@@ -83,14 +84,12 @@ def dm_item(dm: pd.DataFrame) -> str:
 
 
 def selection_item(vid: str) -> str:
-    c, s = VI.counters(), VI.stupeni(VI.SECOND)
-    if VI.role(vid) == "кандидат":
-        x = (f"Среди {c['cells_selection']} клеток кругов отбора 12–14 клеток с D ≤ 1,5 % — {c['le_1_5']}; " if c.get("le_1_5") is not None else "") + "кандидат по правилу — наименьшая D (карточки кругов 12 и 14). "
-        if s:
-            x += (f"Сосед «плюс лаг 1» (вторая клетка, `docs/plany/harj/KANDIDAT2/`) имеет почти ту же D ({VI.pc(s['D_%'], 4)} %) при меньших отклонениях full ({' / '.join(sg(s[f'otkl_full_h{h}_%']) for h in H)} %).")
-        return x
+    c = VI.counters()
+    if VI.role(vid) == "прежняя базовая":
+        return "Прежняя базовая выбрана 04.12.2026 (круг 11, карточка круга 11); с 06.12.2026 базовая — K14.W62 (решение владельца, блок 11), эта версия остаётся строкой сравнения."
     if VI.role(vid) == "вторая клетка":
-        return (f"Круг 15 не отбор (карточки кругов 15 и 16, раздел «Правило»): кандидат по правилу остаётся `{VI.CANDIDATE}`; эта клетка — справочная. Какая клетка идёт дальше — решает владелец.")
+        return (f"Круг 15 не отбор (карточки кругов 15 и 16, раздел «Правило»): эта клетка — справочная; базовая с 06.12.2026 — `{VI.BASE}` (решение владельца, блок 11); "
+                f"клеток кругов отбора 12–14 — {c.get('cells_selection', '—')}." if c else "Круг 15 не отбор; эта клетка — справочная, базовая с 06.12.2026 — K14.W62.")
     return ""
 
 
@@ -98,12 +97,12 @@ def nachalo(vid: str, tabs: dict, dm: pd.DataFrame) -> str:
     """Первая строка и абзац «Оговорки» (пункты нумерованы); для копии базовой — пусто."""
     if VI.role(vid) == "базовая":
         return ""
-    nb, bnb = VI.neighbours_of(vid), VI.neighbours_of(S.SEL_ID)
+    nb, bnb = VI.neighbours_of(vid), VI.neighbours_of(VI.BASE)
     items = [f"Шесть чисел версии — не оценка вне выборки: клетка найдена по близости к тем же целям, включая тест 2019; честной половины у этого числа нет, D — потолок.", d_item(vid, tabs)]
     if nb:
         items.append(f"Соседи (шесть чисел в пределах): {VI.share(nb)}" + (f"; у базовой — {VI.share(bnb)}" if bnb else "") + f" (`{CENTR_REL}/SOSEDI_*.md`).")
     items += [filter_item(tabs), jan_item(tabs), dm_item(dm)] + [x for x in [selection_item(vid)] if x]
-    items += [f"Независимая проверка кругов 14–15 и кандидата — `{CENTR_REL}/PROVERKA_K14_K15.md`; сводка центрирования — `{CENTR_REL}/ITOG_CENTR.md`; период до 03.02.2026 — `{CENTR_REL}/PERIOD_B.md`.",
+    items += [f"Независимая проверка кругов 14–15 и K14.W62 —`{CENTR_REL}/PROVERKA_K14_K15.md`; сводка центрирования — `{CENTR_REL}/ITOG_CENTR.md`; период до 03.02.2026 — `{CENTR_REL}/PERIOD_B.md`.",
               "Отложенная выборка (с 02.03.2026) не открывалась; ряды января–февраля 2026 лежат в `ryady_2026/`."]
     text = "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1))
     return f"{first_line(vid, tabs)}\n\n**Оговорки.**\n\n{text}\n\n"
