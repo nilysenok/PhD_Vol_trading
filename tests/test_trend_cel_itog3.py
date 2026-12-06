@@ -3,7 +3,7 @@
 (пара `exd` с меньшей мерой не выбирается); попытки сводки — все строки реестра всех кругов, не по константе.
 Мутации (`caught`: проверка обязана упасть на мутанте и проходить на настоящем коде): 2023 год не выброшен; число лет не уменьшено; лучшей выбрана пара `exd`; ширина таблицы больше 60; попытки по кругам 1–10.
 Тест в сеть и к барам ворот не ходит (читаются реестр и СОХРАНЁННЫЕ ряды открытий из репозитория; журнал и документ — во временной папке)."""
-import shutil
+import csv
 import sys
 from pathlib import Path
 
@@ -14,6 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "trend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_bd as BD  # noqa: E402
 import cel_itog3 as I3  # noqa: E402
 import cel_itog3_calc as C3  # noqa: E402
 import cel_itog3_doc as DOC  # noqa: E402
@@ -23,6 +24,7 @@ import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_svod as SV  # noqa: E402
 import cel_svod3 as S3  # noqa: E402
+import cel_vorota as V  # noqa: E402
 from test_trend_cel import caught  # noqa: E402
 
 KR = pd.Series(0.08, index=pd.date_range("2020-01-01", "2026-03-01"))
@@ -139,10 +141,45 @@ def test_svod_reads_all_rounds_of_reestr():
 
 
 # ───────────── документ и команда ─────────────
+FROZEN = 47        # срез открытий, на котором закреплены известные ответы (лучшая пара dv — открытие 27); число строк файлов, дополняемых дальше, константой не ставится
+
+
+def cut(src, dst, upto=FROZEN):
+    """Копия csv с открытиями 1–`upto` (столбец num)."""
+    with open(src, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        head, rows = rd.fieldnames, [r for r in rd if int(r["num"]) <= upto]
+    with open(dst, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=head)
+        w.writeheader()
+        w.writerows(rows)
+
+
+@pytest.fixture
+def frozen(tmp_path, monkeypatch):
+    """Срез файлов ворот по открытиям 1–47 во временной папке (в `cel_vorota.VOROTA`; ряды открытий — из репозитория, они дополняются, но прежние не меняются)."""
+    d = tmp_path / "srez"
+    d.mkdir()
+    for name in ("vorota.csv", K.NAME, BD.NAME):
+        cut(R.CEL / name, d / name)
+    monkeypatch.setattr(V, "VOROTA", d / "vorota.csv")
+    return d
+
+
+def best_dv_independent():
+    """Лучшая пара `dv` по текущим файлам, посчитанная без кода сводки: наименьшая `mera_pair_k` основного периода среди открытий с `+dv` в обеих точках (равенство — раньше)."""
+    with open(R.CEL / "vorota.csv", newline="", encoding="utf-8") as f:
+        dv = {r["num"] for r in csv.DictReader(f) if r["s3"].endswith("+dv") and r["s4"].endswith("+dv")}
+    with open(R.CEL / K.NAME, newline="", encoding="utf-8") as f:
+        vals = [(round(float(r["mera_pair_k"]), 9), int(r["num"])) for r in csv.DictReader(f) if r["period"] == K.MAIN and r["num"] in dv]
+    return min(vals)[1]
+
+
 def run_cmd(tmp_path, nomer=None):
     j = tmp_path / "ustoj.csv"
-    if not j.exists():
-        shutil.copy(R.CEL / "ustoj_prosmotry.csv", j)
+    if not j.exists():     # копия журнала без строк Л35 (их допишет команда: счёт строк — от этой копии, не от состояния файла в репозитории)
+        lines = (R.CEL / "ustoj_prosmotry.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+        j.write_text("".join(x for i, x in enumerate(lines) if i == 0 or "Л35:" not in x), encoding="utf-8")
     out = tmp_path / "CEL_ITOG3.md"
     ctx = I3.cmd_itog3(nomer, out, j, "2026-12-06 00:00:00")
     return ctx, out.read_text(encoding="utf-8"), j
@@ -152,11 +189,17 @@ def check_width(text):
     assert I3.wide_lines(text) == []
 
 
-def test_itog3_doc_known_content_and_width(tmp_path):
-    ctx, text, j = run_cmd(tmp_path)
-    assert ctx["num"] == 27 and "обе точки `+dv`" in text and "## 3. Без сессий 2023 года" in text and "Двойник `exd` не открыт" in text
+def test_itog3_doc_known_content_and_width(tmp_path, frozen):
+    ctx, text, j = run_cmd(tmp_path)                                                                 # срез открытий 1–47: лучшая пара dv — открытие 27
+    assert ctx["num"] == 27 and len(ctx["rows"]) == FROZEN and "обе точки `+dv`" in text and "## 3. Без сессий 2023 года" in text and "Двойник `exd` не открыт" in text
     check_width(text)
     assert ctx["wo_c"][K.MAIN]["S3"]["removed"] == 254 and ctx["wo_c"][K.MAIN]["S3"]["years"] == pytest.approx(3 + 34 / 365)
+
+
+def test_itog3_doc_in_repo_is_fresh_build_of_current_files(tmp_path):
+    ctx, text, j = run_cmd(tmp_path)                                                                 # текущее состояние файлов, без констант
+    assert ctx["num"] == best_dv_independent() and len(ctx["rows"]) == len(pd.read_csv(R.CEL / "vorota.csv"))
+    check_width(text)
     assert text == (ROOT / "docs" / "plany" / "trend" / "CEL_ITOG3.md").read_text(encoding="utf-8")   # документ в репозитории — свежая сборка
 
 
@@ -168,16 +211,22 @@ def test_mutation_table_wider_than_60(tmp_path, monkeypatch):
     assert caught(check_width, text.replace("S3 22-26", "S3 22-26" + " " * 40))                    # проверка ширины ловит широкую строку
 
 
-def test_journal_rows_written_once(tmp_path):
-    _, _, j = run_cmd(tmp_path)
+def test_journal_rows_written_once(tmp_path, frozen):
+    _, _, j = run_cmd(tmp_path)                                                                      # копия журнала без строк Л35: команда дописывает ровно две
+    base = len([r for r in CALC.read_journal_all(j) if not r["param"].startswith("Л35:")])
     run_cmd(tmp_path)                                                                                # повторный запуск строк не добавляет
-    old = len(pd.read_csv(R.CEL / "ustoj_prosmotry.csv"))
     rows = [r for r in CALC.read_journal_all(j) if r["param"].startswith("Л35:")]
-    assert len(CALC.read_journal_all(j)) <= old + 2 and {r["strat"] for r in rows} == {"S3", "S4"} and len(rows) == 2
-    assert all(r not in CALC.read_journal(j) for r in rows) and len(CALC.read_journal(j)) == 15     # итог Т-004 строки Л35 не видит
+    assert len(CALC.read_journal_all(j)) == base + 2 and {r["strat"] for r in rows} == {"S3", "S4"} and len(rows) == 2
+    assert all(r not in CALC.read_journal(j) for r in rows) and len(CALC.read_journal(j)) == 15   # итог Т-004 строки Л35 не видит
 
 
-def test_nomer_selects_pair_and_rejects_unknown():
+def test_nomer_selects_pair_and_rejects_unknown(frozen):
     assert I3.inputs(29)["num"] == 29 and I3.inputs()["num"] == 27
+    with pytest.raises(SystemExit):
+        I3.inputs(48)                                                                                # на срезе 1–47 открытия 48 нет
+
+
+def test_nomer_current_files_best_dv_is_independent_minimum():
+    assert I3.inputs()["num"] == best_dv_independent() and I3.inputs(29)["num"] == 29
     with pytest.raises(SystemExit):
         I3.inputs(999)

@@ -34,6 +34,15 @@ DOC_PATH = D.ROOT / "docs" / "plany" / "trend" / "CEL_ITOG2.md"
 JOURNAL = G2.JOURNAL
 
 
+N_OPEN_ITOG2 = 47       # итог Т-005 (`CEL_ITOG2.md`, Л33) — документ о открытиях 1–47 (круги 1–10); открытия 48+ (круг 11, Т-007) в итог не входят, их сводка — `CEL_SVOD.md`, итог — `CEL_ITOG3.md`
+LAST_KRUG_ITOG2 = 10    # реестр точек для итога Т-005 — круги 1–10: точек круга 11 в нём нет (двойники `exd` и `dv` круга 11 открываются только в воротах)
+
+
+def upto(d):
+    """Срез словаря по номеру открытия (ключи — строки номеров): только открытия 1–`N_OPEN_ITOG2`."""
+    return {k: v for k, v in d.items() if int(k) <= N_OPEN_ITOG2}
+
+
 def by_num(krows):
     out = {}
     for r in krows:
@@ -45,10 +54,10 @@ def inputs(vorota=None, root=None):
     """Файлы: открытия, три периода (`vorota_k.csv`), основы без дивидендов (`vorota_bd.csv`), реестр, лучшая пара (по основному периоду) и сохранённые ряды её точек и их основ."""
     vp = Path(V.VOROTA if vorota is None else vorota)
     root = Path(R.CEL / "vorota" if root is None else root)
-    rows, kmap = V.read_rows(vp), SVODK.by_num(K.read_csv_rows(vp.parent / K.NAME))
+    rows, kmap = V.read_rows(vp)[:N_OPEN_ITOG2], upto(SVODK.by_num(K.read_csv_rows(vp.parent / K.NAME)))
     num = C2.best_num(kmap)
     row = rows[num - 1]
-    return {"rows": rows, "kmap": kmap, "bdmap": by_num(BD.read_bd(vp.parent / BD.NAME)), "reestr": R.read_reestr(last_krug=10), "num": num, "row": row, "root": root,
+    return {"rows": rows, "kmap": kmap, "bdmap": upto(by_num(BD.read_bd(vp.parent / BD.NAME))), "reestr": R.read_reestr(last_krug=LAST_KRUG_ITOG2), "num": num, "row": row, "root": root,
             "saved": L.load_pair(num, row, root), "base": {s: R.load_series(root / str(num) / f"{row[s.lower()].removesuffix('+exd')}.parquet") for s in C2.STRATS}}
 
 

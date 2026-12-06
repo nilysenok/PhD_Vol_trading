@@ -104,6 +104,15 @@ def dsr_rows(rows, dops, loader, kr, attempts):
     return num, out
 
 
+def has_dev(dev, name):
+    """Есть ли у точки Шарп разработки. Двойник `exd` круга 11 открывается только в воротах и в реестр не входит (`cel_grid11.twin_name`), разработка его не считала — знака разработки нет, в совпадение он не входит. Любая иная точка без строки реестра — ошибка данных (KeyError), не пропуск."""
+    if name in dev:
+        return True
+    if name.endswith("+exd"):
+        return False
+    raise KeyError(name)
+
+
 def sign_rows(reestr, rows):
     """Знак избыточного Шарпа разработки (реестр) и ворот (первое открытие точки): по разным точкам S3, S4, вместе и по парам. Возвращает (строки, число совпавших и всех, несовпавшие)."""
     dev = dict(zip(reestr["name"], reestr["sharpe"]))
@@ -113,8 +122,10 @@ def sign_rows(reestr, rows):
             n = r[s.lower()]
             if n not in seen:
                 seen[n] = float(r[f"{s}_sharpe"])
-                per[s].append((n, sign(dev[n]) == sign(seen[n])))
-    both = [sign(dev[r["s3"]]) == sign(float(r["S3_sharpe"])) and sign(dev[r["s4"]]) == sign(float(r["S4_sharpe"])) for r in rows]
+                if has_dev(dev, n):
+                    per[s].append((n, sign(dev[n]) == sign(seen[n])))
+    both = [sign(dev[r["s3"]]) == sign(float(r["S3_sharpe"])) and sign(dev[r["s4"]]) == sign(float(r["S4_sharpe"]))
+            for r in rows if has_dev(dev, r["s3"]) and has_dev(dev, r["s4"])]
     cnt = {s: (sum(ok for _, ok in per[s]), len(per[s])) for s in STRATS}
     cnt["вместе"] = (cnt["S3"][0] + cnt["S4"][0], cnt["S3"][1] + cnt["S4"][1])
     cnt["пары (обе)"] = (sum(both), len(both))

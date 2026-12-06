@@ -1,0 +1,14 @@
+# Л36 — сводка падает после открытий 48–54 (точки круга 11): разбор причины и починка (kodir)
+
+Сначала прочитать `docs/plany/trend/zadaniya/_obshchee.md`, `scripts/trend/cel_svod*.py`, `cel_itog3*.py`, `cel.py` (ветки `--check`, `--svod`, `--itog3`), красные тесты.
+
+Симптом (06.12 22:29, после открытий 48–54 — пары с точками S4 круга 11): `python3 scripts/trend/cel.py --check` падает: `cel_svod.py`, `sign_rows`, `per[s].append((n, sign(dev[n]) == sign(seen[n])))` → `KeyError: 'S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv'`; `pytest tests/test_trend_*.py` — 10 failed (в их числе `test_trend_cel_kal.py::test_svod_table_width_short_mode_and_no_gate_bars`, `test_trend_cel8.py::test_cmd_svod_on_saved_rows_known_best_pair_and_width`). До открытий (22:24) было `OK` и 561 passed.
+
+Порядок (расследование отдельно от починки): 1) назвать причину — откуда `sign_rows` берёт словарь `dev` (Шарп разработки по имени точки) и почему в нём нет точек круга 11 (гипотезы перечислить: где-то остался `last_krug=10`; имена точек круга 11 в реестре и в `vorota.csv` различаются; иное); 2) воспроизвести тестом на синтетике в новом файле `tests/test_trend_cel_svod11.py` (сводка с открытием точки последнего круга реестра не падает и считает её в совпадение знака; мутация — реестр читается до круга 10 — тест падает); 3) починить по причине, без try/except и без пропуска точек; номер последнего круга константой не ставить; 4) убедиться, что все 10 красных тестов красны по этой же причине (если есть иная — назвать отдельно и не чинить молча; существующие тесты не менять).
+
+После починки: перегенерировать `docs/plany/trend/CEL_SVOD.md` (`--svod`) и `docs/plany/trend/CEL_ITOG3.md` (`--itog3`; дозапись строк «Л35:» в `cel/ustoj_prosmotry.csv` для новой лучшей пары — как устроено Л35, один раз). Бары, индекс и дивиденды не читать; ворота не открывать; `cel/vorota*.csv`, `cel/vorota/**`, `cel/propuska.csv`, `cel/reestr.csv` не менять.
+
+Владение: `scripts/trend/cel_svod*.py`, `scripts/trend/cel_itog3*.py`, `tests/test_trend_cel_svod11.py`, `docs/plany/trend/CEL_SVOD.md`, `docs/plany/trend/CEL_ITOG3.md`, `docs/plany/trend/cel/ustoj_prosmotry.csv` (только дозапись строк «Л35:» командой `--itog3`). Остальное — только чтение.
+Гейты: `python3 scripts/trend/cel.py --check` → `OK`; `python3 -m pytest tests/test_trend_*.py -q` → 0 failed; `git status --short moex_volatility fastbt | wc -l` → 0.
+Запреты: запись только Write/Edit; не коммитить. Если хук Stop блокирует остановку из-за красного теста вне твоего списка — не обходить: полный отчёт всё равно дать в последнем сообщении.
+Отчёт — до 250 слов, целиком в последнем сообщении: причина (и отброшенные гипотезы); что изменено; три числа сводки после 54 открытий (попытки и открытия; DSR лучшей пары `dv` S3 / S4 при двух N; совпадение знака — точки и пары); какая пара выбрана `--itog3` и её мера в двух периодах, Шарп по годам, без 2023 года, без дивидендов, двойник `exd`; выводы гейт-команд.
