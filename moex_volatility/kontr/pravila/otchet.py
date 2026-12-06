@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import dsr, otchet_tablica as T
+from . import dsr, otchet_semejstva as sem, otchet_tablica as T
 
 ZAKRYTIE, SLED = "zakrytie_t", "otkrytie_t1"
 OSNOVNOJ, DO_2025, JAN_FEV_2026 = "osnovnoj", "2022_2025", "2026_01_02"         # срезы ворот (`srezy.py`)
@@ -249,7 +249,7 @@ def chasti_chisel(d, zn):
     k = [sum(x[4][i] for x in ok) for i in (0, 1)] + [sum(all(x[4]) for x in ok)]
     s += ["", "3. Совпадение знака Шарпа: разработка и 2022–2026", f"S1: {k[0]} из {len(ok)}; S2: {k[1]} из {len(ok)}; оба: {k[2]} из {len(ok)}",
           "Кандидаты берутся с Шарпом > 0,5 на разработке, поэтому это доля открытых с положительным Шарпом на 2022–2026."]
-    return s
+    return s + sem.tablica(d, zn)
 
 
 def otchet(d, n):

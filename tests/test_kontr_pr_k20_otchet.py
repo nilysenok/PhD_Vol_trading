@@ -56,6 +56,7 @@ def kat(tmp_path):
     pisat(k, "VOROTA_X1_momenty", momenty_vorot("X1", (0.1, 0.2), (0.15, 0.25)))
     pisat(k, "VOROTA_Y1_momenty", momenty_vorot("Y1", (0.5, 0.6), (0.7, 0.8)))
     pisat(k, "USTOJCHIVOST_X1_sdvig", sdvigi())
+    pisat(k, "SEMEJSTVA_OTCHETA", [{"variant": v, "semejstvo_otcheta": s} for v, s in (("C08", "S"), ("C09", "S"), ("X1", "X"), ("X2", "X"), ("Y1", "Y"))])
     return k
 
 

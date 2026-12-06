@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dannye_tf, dividendy, indikatory as ik, novye_bazy
+from . import dannye_tf, dividendy, indikatory as ik, nedelya, novye_bazy
 
 
 class Ryad:
@@ -233,13 +233,30 @@ def _fil_rynok(ist, vh, p, den="fajl"):
     return ik.vzyat(usl & ~np.isnan(m), idx, False).astype(bool)
 
 
+def _nedelya(ist, vh, p, den):
+    """K24: (недельный ряд, idx, zav) для дневного ряда бумаги `vh`. Ряд зависит от дневного ряда бумаги (ключ `vh`: ТФ, сессии, тикер, `div`, `den`) и от
+    календаря индекса того же `den`; ключ кэша на `vh` — `("ned", den)`, поэтому ряд не делят варианты с разными `den` и дивидендами."""
+    def schet():
+        df, cr, kp = nedelya.postroit(vh, ist.indeks("1d", p.sessii, den))
+        r = Ryad(df, "1w")
+        r.craw = cr
+        return r, kp
+    r, kp = vh.kesh(("ned", den), schet)
+    return (r, *nedelya.otobrazhenie(vh.n, kp))
+
+
 def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
     """Массивы автомата для одной бумаги и одного набора правил p (Pravila) стратегии sid ('S1' | 'S2').
     div=True (K16, `dividendy`): ряды бумаги — скорректированные назад на дивиденды; Nabor.dv — поправка дохода бара отсечки.
-    den="osnovnaya" (K17): все дневные ряды (бумага, индекс) — из 10-минуток основной сессии."""
+    den="osnovnaya" (K17): все дневные ряды (бумага, индекс) — из 10-минуток основной сессии.
+    tf_signala="1w" (K24): сигнал по недельным барам, решение — только в день известности недельного бара (`nedelya.py`)."""
     vh = ist.ryad(p.tf_vhoda, p.sessii, ticker, div, den)
-    sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div, den)
-    idx, zav = _otobrazhenie(vh, sg)
+    ned = p.tf_signala == "1w"
+    if ned:
+        sg, idx, zav = _nedelya(ist, vh, p, den)
+    else:
+        sg = vh if p.tf_signala == p.tf_vhoda else ist.ryad(p.tf_signala, p.sessii, ticker, div, den)
+        idx, zav = _otobrazhenie(vh, sg)
     x = None
     if p.vhod.baza == "otnositelno_indeksa":
         x = _x_otnositelno(ist, sg, p, den)
@@ -251,6 +268,8 @@ def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
     st_l, st_s = ik.vzyat(cl, idx, False).astype(bool), ik.vzyat(cs, idx, False).astype(bool)
     sila_j = np.abs(z) - (p.vhod.porog if p.otbor.sila == "vyhod" else 0.0)
     sila = ik.vzyat(np.where(np.isnan(sila_j), 0.0, sila_j), idx, 0.0)
+    if ned:         # K24: решение о входе — один раз, в день известности недельного бара; сигнал недели на следующие дни не переносится
+        st_l, st_s, sila = st_l & zav, st_s & zav, np.where(zav, sila, 0.0)
     if p.vhod.razvorot:
         st_l = ik.sdvig(st_l, 1, False) & (vh.c > ik.sdvig(vh.c, 1, np.nan))
         st_s = ik.sdvig(st_s, 1, False) & (vh.c < ik.sdvig(vh.c, 1, np.nan))

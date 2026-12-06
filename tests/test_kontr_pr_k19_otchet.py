@@ -73,6 +73,7 @@ def kat(tmp_path):
     pisat(k, "VOROTA_X1_bezdiv", [row("X1", i, 0.5, -0.2, period="03.01.2022-03.02.2026") for i in ("zakrytie_t", "otkrytie_t1")])
     pisat(k, "VOROTA_X1_momenty", momenty("X1", (0.6, -0.1), t=1010, g3=-0.2, g4=4.0) + momenty("X1", (0.5, -0.2), "bez_dividendov", t=1010))
     pisat(k, "USTOJCHIVOST_X1_sdvig", sdvigi())
+    pisat(k, "SEMEJSTVA_OTCHETA", [{"variant": v, "semejstvo_otcheta": s} for v, s in (("C08", "S"), ("C09", "S"), ("X1", "X"), ("X2", "X"), ("X3", "X"), ("X4", "X"))])
     return k
 
 

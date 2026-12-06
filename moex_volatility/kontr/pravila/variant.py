@@ -11,10 +11,10 @@ from dataclasses import dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import proverka_k21
+from . import nedelya, proverka_k21
 
 TF = ("10m", "1h", "4h", "1d")
-TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440}
+TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
 SESSII = ("osnovnaya", "vse")
 NAPRAVLENIYA = ("obe", "dlinnye")
 TREND = ("net", "po_trendu", "bez_trenda")
@@ -178,7 +178,7 @@ class Variant:
 
 
 DOPUSTIMO = {
-    "tf_signala": "10m | 1h | 4h | 1d — таймфрейм, на котором считаются z/полоса и фильтры сигнала",
+    "tf_signala": "10m | 1h | 4h | 1d | 1w (K24, только при tf_vhoda = 1d) — таймфрейм, на котором считаются z/полоса и фильтры сигнала",
     "tf_vhoda": "10m | 1h | 4h | 1d, не старше tf_signala — таймфрейм входа/выхода/стопов",
     "sessii": "osnovnaya | vse — бары только основной сессии либо все (для 1d не действует)",
     "napravleniya": "obe | dlinnye",
@@ -290,8 +290,9 @@ def _okno(x, lo, hi, put):
 
 def proverit(p, imya="S"):
     """Проверка допустимых значений одного набора правил."""
-    _tf(p.tf_signala, f"{imya}.tf_signala")
+    _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
+    nedelya.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
