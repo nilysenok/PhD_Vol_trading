@@ -26,12 +26,15 @@ def sharpe(x, ddof=1, bpy=BPY):
     return float(np.mean(x) * np.sqrt(bpy) / s) if s > 1e-12 else 0.0
 
 
-def metriki_bumagi(pos, net):
-    """Показатели одной бумаги (проценты) по позиции и чистой доходности."""
+def metriki_bumagi(pos, net, let=None):
+    """Показатели одной бумаги (проценты) по позиции и чистой доходности.
+
+    `let` (K20) — длина периода в годах G по календарным дням (`pokazateli.let_perioda`): год = G вместо n/252, Шарп = mean·√(n/G)/std.
+    Без `let` (умолчание) — прежняя шкала 252, числа прежние."""
     pos = np.asarray(pos, dtype=float)
     net = np.asarray(net, dtype=float)
     n = len(net)
-    god = max(n / BPY, 0.01)
+    god = max(n / BPY, 0.01) if let is None else let
     vhody = int(np.sum((np.abs(pos[1:]) > 0) & (np.abs(pos[:-1]) == 0)))
     cum = np.cumsum(net)
     dd = float(np.max(np.maximum.accumulate(cum) - cum)) * 100 if n else 0.0
@@ -42,7 +45,7 @@ def metriki_bumagi(pos, net):
         "sdelok_v_god": vhody / god,
         "prosadka_pct": dd,
         "pribylnyh_pct": float(np.mean(aktivnye > 0)) * 100 if len(aktivnye) else 0.0,
-        "sharpe_torg": sharpe(net),
+        "sharpe_torg": sharpe(net) if let is None else sharpe(net, bpy=n / let),
         "n": n,
     }
 
@@ -64,12 +67,13 @@ def portfel(net_wide, abspos_wide, rf_cd, kr_ann):
                          "ekspoziciya": eksp}, index=net_wide.index)
 
 
-def pokazateli_portfelya(port):
-    """Шарп избыточный (excess / std total), Шарп торговый, экспозиция портфеля, %."""
+def pokazateli_portfelya(port, let=None):
+    """Шарп избыточный (excess / std total), Шарп торговый, экспозиция портфеля, %. `let` — как у `metriki_bumagi` (K20): множитель √(T/G)."""
+    bpy = BPY if let is None else len(port) / let
     return {
-        "sharpe_izbytochnyj": float(np.mean(port["excess_ret"]) * np.sqrt(BPY)
+        "sharpe_izbytochnyj": float(np.mean(port["excess_ret"]) * np.sqrt(bpy)
                                     / np.std(port["total_ret"], ddof=1)),
-        "sharpe_torgovyj": sharpe(port["trading_ret"]),
+        "sharpe_torgovyj": sharpe(port["trading_ret"], bpy=bpy),
         "ekspoziciya_portfelya_pct": float(np.mean(port["ekspoziciya"])) * 100,
     }
 

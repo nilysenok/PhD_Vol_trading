@@ -27,10 +27,14 @@ class Period:
     konec: pd.Timestamp
     nachalo_okna: Optional[pd.Timestamp] = None     # нижняя граница окон отбора (разработка: её начало; ворота: нет)
     min_let: int = 2
+    kal_nachalo: Optional[pd.Timestamp] = None      # K20: календарные границы для шкалы «в год» (умолчание — nachalo / konec)
+    kal_konec: Optional[pd.Timestamp] = None
 
 
-RAZRABOTKA = Period(pd.Timestamp("2015-03-27"), pd.Timestamp("2021-12-30"), pd.Timestamp("2015-03-27"), 2)
-VOROTA = Period(pd.Timestamp("2022-01-03"), pd.Timestamp("2026-02-03"), None, 0)
+RAZRABOTKA = Period(pd.Timestamp("2015-03-27"), pd.Timestamp("2021-12-30"), pd.Timestamp("2015-03-27"), 2, pd.Timestamp("2015-03-27"),
+                    pd.Timestamp("2021-12-31"))
+VOROTA = Period(pd.Timestamp("2022-01-03"), pd.Timestamp("2026-02-03"), None, 0, pd.Timestamp("2022-01-01"), pd.Timestamp("2026-02-03"))
+SHKALY = ("252", "kalendarnaya")
 
 
 @dataclass
@@ -43,6 +47,7 @@ class RezStr:
     bumagi: tuple
     ryady: dict = field(default_factory=dict)
     n_chlenov: int = 1          # K18: число членов ансамбля (1 — без ансамбля); «сделок всего» = число сделок всех членов / n_chlenov
+    dni_vhoda: dict = field(default_factory=dict)       # K20: {тикер: день входа каждой сделки (datetime64[D])} — по нему сделка относится к срезу
 
 
 @dataclass
@@ -53,6 +58,9 @@ class Rezultat:
     S2: RezStr
     korr: float
     gody: dict = field(default_factory=dict)
+    shkala: str = "252"             # K20: "252" (деление на 252, прежнее) или "kalendarnaya" (G по календарным дням)
+    kal: Optional[tuple] = None     # K20: (первый, последний календарный день периода показателей) при шкале kalendarnaya
+    let: Optional[float] = None     # K20: G этого периода
 
 
 class _Lru:
@@ -168,7 +176,8 @@ def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nac
             a, b = pa_pb[t]
             ry[t] = pokazateli.dnevnoj(vh[t].t, pos[e][t], gro[e][t], kom[e][t], a, b, razmetka)
         sd = {t: (np.vstack(sdel[e][t]) if sdel[e][t] else np.zeros((0, 4))) for t in bumagi}
-        out[e] = (ry, sd)
+        dv = {t: np.asarray(vh[t].t).astype("datetime64[ns]").astype("datetime64[D]")[sd[t][:, 0].astype(int)] for t in bumagi}
+        out[e] = (ry, sd, dv)
     return out
 
 
@@ -176,25 +185,36 @@ def _opisat(nach, konec):
     return f"{nach:%d.%m.%Y}-{konec:%d.%m.%Y}"
 
 
+def kalendar(nach, per):
+    """K20: календарные границы периода показателей — начало периода (его календарная дата, а не первая сессия) либо 1 января года отбора."""
+    a = per.kal_nachalo if per.kal_nachalo is not None and nach == per.nachalo else nach
+    return a, per.kal_konec if per.kal_konec is not None else per.konec
+
+
 def schitat_variant(ist, v, per, stavka_fn, es=(0, 1), bumagi=variant.BUMAGI, comm=KOMISSIYA, yakor=False, razmetka="realizaciya",
-                    razgon=0, vybory=None):
-    """{e: Rezultat}. v — variant.Variant; per — Period; stavka_fn(daty) → (rf_cd, kr_ann); vybory — словарь для записи выбора по годам."""
+                    razgon=0, vybory=None, shkala="252"):
+    """{e: Rezultat}. v — variant.Variant; per — Period; stavka_fn(daty) → (rf_cd, kr_ann); vybory — словарь для записи выбора по годам.
+    shkala: "252" (умолчание, деление на 252 — числа прежние) или "kalendarnaya" (K20: G = календарные дни периода / 365,25)."""
+    if shkala not in SHKALY:
+        raise ValueError(f"shkala = {shkala!r}; допустимо {SHKALY}")
     bumagi = tuple(bumagi)
     res = {}
     nach = max(_nachalo(v.S1, per), _nachalo(v.S2, per))        # общий период показателей: оба ряда оцениваются на одних и тех же днях
+    kal = kalendar(nach, per) if shkala == "kalendarnaya" else None
+    let = None if kal is None else pokazateli.let_perioda(*kal)
     for sid in ("S1", "S2"):
         res[sid] = _strategiya(ist, sid, getattr(v, sid), es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory, v.dividendy, v.den)
     out = {}
     for e in es:
         rs = {}
         for sid in ("S1", "S2"):
-            ry, sd = res[sid][e]
-            port, met = pokazateli.portfel_ryadov(ry, bumagi, stavka_fn)
-            rs[sid] = RezStr(port, met, pokazateli.shest(port, met), np.vstack(list(sd.values())), sd, bumagi, ry,
-                             len(variant.chleny(getattr(v, sid))))
+            ry, sd, dv = res[sid][e]
+            port, met = pokazateli.portfel_ryadov(ry, bumagi, stavka_fn, let)
+            rs[sid] = RezStr(port, met, pokazateli.shest(port, met, let), np.vstack(list(sd.values())), sd, bumagi, ry,
+                             len(variant.chleny(getattr(v, sid))), dv)
         u = rs["S1"].port.index.union(rs["S2"].port.index)
         korr = metriki.korrelyaciya(rs["S1"].port["trading_ret"].reindex(u, fill_value=0.0).values,
                                     rs["S2"].port["trading_ret"].reindex(u, fill_value=0.0).values)
         out[e] = Rezultat(e, _opisat(nach, per.konec), rs["S1"], rs["S2"], korr,
-                          {s: pokazateli.po_godam(rs[s].port) for s in ("S1", "S2")})
+                          {s: pokazateli.po_godam(rs[s].port, kal) for s in ("S1", "S2")}, shkala, kal, let)
     return out

@@ -9,6 +9,9 @@ KARTOCHKA в git, без `VERIFY_<id>.md` со строкой «ВЕРДИКТ: 
 
 K19: (1) замок — до выдачи токена сверяются `sha_koda`, `sha_dannyh`, `sha_varianta_json` из `VERIFY_<id>.md` с текущими; (2) за один прогон — оба
 определения (основное с дивидендами; справочное `VOROTA_<id>_bezdiv*`), `VOROTA_<id>_momenty.csv`, `VOROTA_<id>_div_sverka.csv` (сводка без цен).
+
+K20: шкала «в год» — календарная; за открытие три среза одного расчёта (`srezy.py`: `osnovnoj`, `2022_2025`, `2026_01_02`); `VOROTA_<id>*.csv` — строка =
+срез × исполнение (столбец `srez`), `_tikery` — по срезам `osnovnoj` и `2022_2025`, `_momenty` — для них же (столбцы `let`, `srez`).
 """
 import argparse
 import os
@@ -20,7 +23,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from . import krug, para, pokazateli_schet as ps, signaly, variant
+from . import krug, para, pokazateli, pokazateli_schet as ps, signaly, srezy, variant
 
 
 class Otkaz(PermissionError):
@@ -42,8 +45,10 @@ def realnyj_istochnik(**kw):
 
 
 def _tikery_gody(v, rez):
+    """Доходность и просадка бумаги по календарным годам; доходность — в год по шкале K20 (G года: полный год — 1, 2026 — по 03.02)."""
     out = []
     for e in sorted(rez):
+        kal = rez[e].kal
         for sid, rs in (("S1", rez[e].S1), ("S2", rez[e].S2)):
             for t in rs.bumagi:
                 r = rs.ryady[t]
@@ -51,8 +56,9 @@ def _tikery_gody(v, rez):
                 for g in sorted(set(god)):
                     net = r["net"][god == g]
                     cum = np.cumsum(net)
+                    let = pokazateli.let_perioda(max(pd.Timestamp(int(g), 1, 1), kal[0]), min(pd.Timestamp(int(g), 12, 31), kal[1]))
                     out.append({"variant": v.id, "ispolnenie": ps.ISPOLNENIYA[e], "strategiya": sid, "tiker": t, "god": int(g),
-                                "dohodnost_pct": float(net.sum()) * 100, "prosadka_pct": float(np.max(np.maximum.accumulate(cum) - cum)) * 100})
+                                "dohodnost_pct": float(net.sum()) * 100 / let, "prosadka_pct": float(np.max(np.maximum.accumulate(cum) - cum)) * 100})
     return out
 
 
@@ -79,12 +85,15 @@ def _zapisat_otkrytie(out, vid, para_rez, sverka):
     """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`."""
     (vo, rez), (vb, rez_b) = para_rez
     for suf, v, r in (("", vo, rez), ("_bezdiv", vb, rez_b)):
-        a, b, c = krug.tablicy(v, r)
-        krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, krug.kolonki_kruga())
+        a, b, c = srezy.tablicy(v, r)                                            # K20: срез × исполнение (три среза одного расчёта)
+        krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, srezy.kolonki_vorot())
         pd.DataFrame(_tikery_gody(v, r)).to_csv(Path(out) / f"VOROTA_{vid}{suf}_tikery_gody.csv", index=False, float_format="%.10g",
                                                 lineterminator="\n")
-    para.zapisat_tablicu(out, f"VOROTA_{vid}_momenty", para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False]),
-                         para.KOLONKI_MOMENTOV)
+    mom = []
+    for imya in (srezy.OSNOVNOJ, srezy.DO_2025):
+        mom += para.momenty(vid, {e: srezy.srez(x, imya) for e, x in rez.items()}, para.IMYA[True], imya)
+        mom += para.momenty(vid, {e: srezy.srez(x, imya) for e, x in rez_b.items()}, para.IMYA[False], imya)
+    para.zapisat_tablicu(out, f"VOROTA_{vid}_momenty", mom, para.KOLONKI_MOMENTOV_V)
     para.zapisat_tablicu(out, f"VOROTA_{vid}_div_sverka", sverka, para.KOLONKI_SVERKI)
 
 
@@ -116,7 +125,7 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, s
             from .stavka_razrabotka import stavka as stavka_fn
         ist = krug.istochnik(lambda tf: istochnik.zagruzit(tf, "vorota"), lambda tf: istochnik.zagruzit_indeks(tf, "vorota"),
                              dannye_tf.VOROTA_KONEC, sobytiya_tablica)
-        para_rez = para.schitat_paru(ist, v, ps.VOROTA, stavka_fn)
+        para_rez = para.schitat_paru(ist, v, ps.VOROTA, stavka_fn, shkala="kalendarnaya")      # K20: ворота — всегда календарная шкала
         sverka = para.div_sverka(ist, v.den, variant.BUMAGI, dannye_tf.VOROTA_START, dannye_tf.VOROTA_KONEC)
     finally:
         if staroe is None:

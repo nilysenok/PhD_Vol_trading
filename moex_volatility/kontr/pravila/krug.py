@@ -9,6 +9,9 @@
 K19: необязательный ключ `KARTOCHKA_N.json` `"opredelenie": "s_dividendami"` — для каждого варианта два определения (основное с `dividendy := true`
 пишется в `KRUG_N*.csv`, справочное с `false` — в `KRUG_N_bezdiv*.csv`), плюс `KRUG_N_poloviny.csv`, `KRUG_N_bezdiv_poloviny.csv`, `KRUG_N_momenty.csv`
 (`para.py`). Без ключа — прежние три файла побайтно.
+
+K20: необязательный ключ `"shkala": "kalendarnaya"` — все файлы круга в календарной шкале «в год» (G = календарные дни периода / 365,25;
+`_momenty` — со столбцом `let`, `sharpe_dnevnoj` = mean(excess)/std(total)); ключа нет — шкала 252, файлы прежние побайтно; иное значение — ошибка до счёта.
 """
 import argparse
 import json
@@ -110,6 +113,10 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
     opr = kart.get("opredelenie")
     if opr not in (None, para.OPREDELENIE):
         raise ValueError(f"KARTOCHKA_{karta}.json: opredelenie = {opr!r}; допустимо только {para.OPREDELENIE!r} или отсутствие ключа")
+    shk = kart.get("shkala")                                                     # K20: ключа нет — шкала 252; иное значение — ошибка до счёта
+    if "shkala" in kart and shk != "kalendarnaya":
+        raise ValueError(f"KARTOCHKA_{karta}.json: shkala = {shk!r}; допустимо только 'kalendarnaya' или отсутствие ключа")
+    kw = {"shkala": shk} if shk else {}                                          # шкалу передаём только при ключе (прежние вызовы не меняются)
     ist = ist or istochnik_razrabotki()
     krug, gody, tik, itog = [], [], [], []
     bez = ([], [], [])                                   # K19: справочное определение (только при ключе `opredelenie`)
@@ -121,9 +128,9 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
         t0 = time.time()
         pn = int(kart.get("popytka_nachalo", 1))
         if opr is None:
-            rez = ps.schitat_variant(ist, v, ps.RAZRABOTKA, stavka_fn, es=(0, 1))
+            rez = ps.schitat_variant(ist, v, ps.RAZRABOTKA, stavka_fn, es=(0, 1), **kw)
         else:
-            (v, rez), (vb, rez_b) = para.schitat_paru(ist, v, ps.RAZRABOTKA, stavka_fn)
+            (v, rez), (vb, rez_b) = para.schitat_paru(ist, v, ps.RAZRABOTKA, stavka_fn, **kw)
             for lst, x in zip(bez, tablicy(vb, rez_b, pn, i)):
                 lst += x
             mom += para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False])
@@ -138,7 +145,7 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
     zapisat(out, f"KRUG_{karta}", krug, gody, tik)
     if opr is not None:
         zapisat(out, f"KRUG_{karta}_bezdiv", *bez)
-        para.zapisat_tablicu(out, f"KRUG_{karta}_momenty", mom, para.KOLONKI_MOMENTOV)
+        para.zapisat_tablicu(out, f"KRUG_{karta}_momenty", mom, para.KOLONKI_MOMENTOV_K if shk else para.KOLONKI_MOMENTOV)
         para.zapisat_tablicu(out, f"KRUG_{karta}_poloviny", pol, para.KOLONKI_POLOVIN, "%.6f")
         para.zapisat_tablicu(out, f"KRUG_{karta}_bezdiv_poloviny", pol_bez, para.KOLONKI_POLOVIN, "%.6f")
     return itog

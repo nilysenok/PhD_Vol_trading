@@ -69,20 +69,23 @@ def test_otkrytie_pishet_oba_opredeleniya_momenty_i_sverku(sreda):
     v = variant.zagruzit(sreda["var"] / f"{VID}.json")
     ist = signaly.Istochnik(lambda tf: S.bary_1d(3000, 5, start="2015-01-05"), lambda tf: S.indeks_1d(3000, start="2015-01-05"), sobytiya())
     for suf, div in (("", True), ("_bezdiv", False)):
-        pryamo = ps.schitat_variant(ist, dataclasses.replace(v, dividendy=div), ps.VOROTA, S.stavka_const, es=(0, 1))
+        pryamo = ps.schitat_variant(ist, dataclasses.replace(v, dividendy=div), ps.VOROTA, S.stavka_const, es=(0, 1), shkala="kalendarnaya")   # K20
         t = pd.read_csv(out / f"VOROTA_{VID}{suf}.csv")
+        t = t[t["srez"] == "osnovnoj"]
         for e, isp in ((0, "zakrytie_t"), (1, "otkrytie_t1")):
             r = t[t["ispolnenie"] == isp].iloc[0]
             assert r["S1_sharpe_izbytochnyj"] == pytest.approx(pryamo[e].S1.shest["sharpe_izbytochnyj"], rel=1e-8)
             assert r["S2_sharpe_izbytochnyj"] == pytest.approx(pryamo[e].S2.shest["sharpe_izbytochnyj"], rel=1e-8)
         assert len(pd.read_csv(out / f"VOROTA_{VID}{suf}_tikery_gody.csv")) == 2 * 2 * 17 * 5
     osn, bez = pd.read_csv(out / f"VOROTA_{VID}.csv"), pd.read_csv(out / f"VOROTA_{VID}_bezdiv.csv")
+    osn, bez = osn[osn["srez"] == "osnovnoj"], bez[bez["srez"] == "osnovnoj"]
     assert (osn["S1_sharpe_izbytochnyj"] != bez["S1_sharpe_izbytochnyj"]).all()      # дивиденды в воротах действительно меняют результат
     assert set(rez) == {0, 1} and rez[0].S1.shest["sharpe_izbytochnyj"] == pytest.approx(osn.iloc[0]["S1_sharpe_izbytochnyj"], rel=1e-8)
     m = pd.read_csv(out / f"VOROTA_{VID}_momenty.csv")
-    assert list(m.columns) == para.KOLONKI_MOMENTOV and len(m) == 2 * 2 * 2 and set(m["opredelenie"]) == {"s_dividendami", "bez_dividendov"}
+    assert list(m.columns) == para.KOLONKI_MOMENTOV_V and len(m) == 2 * 2 * 2 * 2 and set(m["opredelenie"]) == {"s_dividendami", "bez_dividendov"}
+    assert set(m["srez"]) == {"osnovnoj", "2022_2025"}                              # K20: моменты — для двух срезов (январь–февраль 2026 — нет)
     x = rez[0].S1.port["excess_ret"].values
-    s = m[(m["ispolnenie"] == "zakrytie_t") & (m["strategiya"] == "S1") & (m["opredelenie"] == "s_dividendami")].iloc[0]
+    s = m[(m["ispolnenie"] == "zakrytie_t") & (m["strategiya"] == "S1") & (m["opredelenie"] == "s_dividendami") & (m["srez"] == "osnovnoj")].iloc[0]
     assert s["dnej"] == len(x) and s["std"] == pytest.approx(x.std(ddof=1), rel=1e-9) and s["srednee"] == pytest.approx(x.mean(), rel=1e-9)
 
 

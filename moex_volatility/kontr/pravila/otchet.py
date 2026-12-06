@@ -16,6 +16,7 @@ import pandas as pd
 from . import dsr, otchet_tablica as T
 
 ZAKRYTIE, SLED = "zakrytie_t", "otkrytie_t1"
+OSNOVNOJ, DO_2025, JAN_FEV_2026 = "osnovnoj", "2022_2025", "2026_01_02"         # срезы ворот (`srezy.py`)
 VOROTA_DNEJ = len(pd.bdate_range("2022-01-03", "2026-02-03"))       # T для нормального приближения (C08): рабочие дни ворот
 RAZR_DNEJ = len(pd.bdate_range("2015-03-27", "2021-12-30"))
 OGOVORKA = ("период 2022–03.02.2026 — выборка отбора; лучший из K открытых завышен отбором; "
@@ -23,7 +24,8 @@ OGOVORKA = ("период 2022–03.02.2026 — выборка отбора; л�
 K14 = "258 попыток К-014 на 2022–2025 (без дивидендов; в счётчик выше не входят)"
 KOLONKI_SVODA = ["variant", "vremya", "krug_razrabotki", "opredelenie_razrabotki", "opredelenie_vorot", "S1_sharpe_razr", "S2_sharpe_razr",
                  "S1_sharpe_vorota", "S2_sharpe_vorota", "mera_razr", "planka_razr", "mera_vorota", "planka_vorota", "znak_S1_sovpal",
-                 "znak_S2_sovpal", "znak_oba_sovpali", "primechanie"]
+                 "znak_S2_sovpal", "znak_oba_sovpali", "primechanie", "shkala_razr", "shkala_vorota", "S1_sharpe_2022_2025", "S2_sharpe_2022_2025",
+                 "mera_2022_2025", "planka_2022_2025"]
 
 
 class Vhod:
@@ -67,13 +69,33 @@ class Dannye:
                 return n, stroka(self.v.csv(f"KRUG_{n}{suf}") if suf else self.krugi[n], vid, isp)
         return None, None
 
-    def vorota(self, vid, isp=ZAKRYTIE, suf=""):
-        return stroka(self.v.csv(f"VOROTA_{vid}{suf}"), vid, isp)
+    def vorota(self, vid, isp=ZAKRYTIE, suf="", srez=OSNOVNOJ):
+        """Строка ворот открытого варианта для среза `srez` (K20); файл до К-022 (C08) без столбца `srez` — только основной период (остальные — None)."""
+        df = self.v.csv(f"VOROTA_{vid}{suf}")
+        if df is not None and "srez" in df.columns:
+            df = df[df["srez"] == srez]
+        elif srez != OSNOVNOJ:
+            return None
+        return stroka(df, vid, isp)
 
-    def momenty(self, vid, strategiya, vorota, krug=None):
-        """Строка `_momenty` основного определения, исполнение «закрытие t»; None — файла или строки нет (до K19)."""
+    def shkala_vorot(self, vid):
+        """«kalendarnaya» (файл со срезами, K20) или «252» (открыто до К-022)."""
+        df = self.v.csv(f"VOROTA_{vid}")
+        return "kalendarnaya" if df is not None and "srez" in df.columns else "252"
+
+    def shkala_kruga(self, n):
+        """«kalendarnaya», если у круга есть `_momenty` со столбцом `let` (ключ карточки `shkala`, K20); иначе «252»."""
+        df = self.v.csv(f"KRUG_{n}_momenty")
+        return "kalendarnaya" if df is not None and "let" in df.columns else "252"
+
+    def momenty(self, vid, strategiya, vorota, krug=None, srez=OSNOVNOJ):
+        """Строка `_momenty` основного определения, исполнение «закрытие t»; None — файла или строки нет (до K19; для среза — до К-022)."""
         df = self.v.csv(f"VOROTA_{vid}_momenty") if vorota else self.v.csv(f"KRUG_{krug}_momenty") if krug else None
         if df is None:
+            return None
+        if vorota and "srez" in df.columns:
+            df = df[df["srez"] == srez]
+        elif vorota and srez != OSNOVNOJ:
             return None
         x = df[(df["variant"] == vid) & (df["ispolnenie"] == ZAKRYTIE) & (df["strategiya"] == strategiya) & (df["opredelenie"] == "s_dividendami")]
         return x.iloc[0] if len(x) else None
@@ -94,9 +116,17 @@ def proshel_razrabotku(df, vid):
 
 
 def sharpy_popytok(d):
-    """Дневные Шарпы S1 и S2 каждой попытки на разработке (основное определение; строки всех `KRUG_*.csv`)."""
-    x = pd.concat([d.krugi[n] for n in d.nomera])
-    return np.r_[x["S1_sharpe_izbytochnyj"].values, x["S2_sharpe_izbytochnyj"].values] / math.sqrt(dsr.GODOVAYA_SHKALA)
+    """Дневные Шарпы S1 и S2 каждой попытки на разработке (основное определение; строки всех `KRUG_*.csv`) для V.
+    Круги шкалы 252 — годовой / √252; круги в календарной шкале (K20) — `sharpe_dnevnoj` из `_momenty` (mean/std, шкалы не содержит)."""
+    out = []
+    for n in d.nomera:
+        if d.shkala_kruga(n) == "kalendarnaya":
+            m = d.v.csv(f"KRUG_{n}_momenty")
+            out.append(m[m["opredelenie"] == "s_dividendami"]["sharpe_dnevnoj"].values)
+        else:
+            x = d.krugi[n]
+            out.append(np.r_[x["S1_sharpe_izbytochnyj"].values, x["S2_sharpe_izbytochnyj"].values] / math.sqrt(dsr.GODOVAYA_SHKALA))
+    return np.concatenate(out)
 
 
 def chislo_popytok(d):
@@ -123,15 +153,20 @@ def luchshij(d, vorota):
     return luch or (None, None)
 
 
-def dsr_luchshego(d, vorota, popytki, otkrytiya, V):
-    """Строки таблицы DSR для S1, S2: [(S, SR дн., T, γ₃, γ₄, DSR при N = попыток, DSR при N = открытий, «норма»)]; None — нет открытых."""
+def dsr_luchshego(d, vorota, popytki, otkrytiya, V, srez=OSNOVNOJ):
+    """Строки таблицы DSR для S1, S2: [(S, SR дн., T, γ₃, γ₄, DSR при N = попыток, DSR при N = открытий, «норма»)]; None — нет открытых.
+    Лучший выбирается всегда по основному периоду (`luchshij`); `srez` = 2022_2025 — те же формулы для него на 2022–2025 (рядом; нет среза — пустой список)."""
     vid, st = luchshij(d, vorota)
     if vid is None:
         return None, []
+    if vorota and srez != OSNOVNOJ:
+        st = d.vorota(vid, srez=srez)
+        if st is None:
+            return vid, []
     krug = None if vorota else d.razrabotka(vid)[0]
     out = []
     for s in ("S1", "S2"):
-        sr, t, g3, g4, norma = moment_ili_norma(d.momenty(vid, s, vorota, krug), st[f"{s}_sharpe_izbytochnyj"], VOROTA_DNEJ if vorota else RAZR_DNEJ)
+        sr, t, g3, g4, norma = moment_ili_norma(d.momenty(vid, s, vorota, krug, srez), st[f"{s}_sharpe_izbytochnyj"], VOROTA_DNEJ if vorota else RAZR_DNEJ)
         out.append((s, sr, t, g3, g4, dsr.dsr(sr, t, g3, g4, V, popytki), dsr.dsr(sr, t, g3, g4, V, otkrytiya), norma))
     return vid, out
 
@@ -166,13 +201,23 @@ def svod(d, zn):
         if razr is None or vor is None:
             pr.append("нет строки разработки или ворот")
         g = lambda st, k: float("nan") if st is None else st[k]
+        p25 = d.vorota(vid, srez=DO_2025)
+        if p25 is None:
+            pr.append("2022–2025: нет среза (открыт до К-022)")
+        if krug is not None and d.shkala_kruga(krug) == "252":
+            pr.append("шкала 252 (разработка)")
+        if d.shkala_vorot(vid) == "252":
+            pr.append("шкала 252 (ворота)")
         out.append({"variant": vid, "vremya": r["vremya"], "krug_razrabotki": krug, "opredelenie_razrabotki": "bez_dividendov" if bez_razr else "s_dividendami",
                     "opredelenie_vorot": "bez_dividendov" if bez_vor else "s_dividendami",
                     "S1_sharpe_razr": g(razr, "S1_sharpe_izbytochnyj"), "S2_sharpe_razr": g(razr, "S2_sharpe_izbytochnyj"),
                     "S1_sharpe_vorota": g(vor, "S1_sharpe_izbytochnyj"), "S2_sharpe_vorota": g(vor, "S2_sharpe_izbytochnyj"),
                     "mera_razr": g(razr, "mera"), "planka_razr": g(razr, "planka"), "mera_vorota": g(vor, "mera"), "planka_vorota": g(vor, "planka"),
                     "znak_S1_sovpal": "" if s is None else int(s[0]), "znak_S2_sovpal": "" if s is None else int(s[1]),
-                    "znak_oba_sovpali": "" if s is None else int(all(s)), "primechanie": "; ".join(pr)})
+                    "znak_oba_sovpali": "" if s is None else int(all(s)), "primechanie": "; ".join(pr),
+                    "shkala_razr": "" if krug is None else d.shkala_kruga(krug), "shkala_vorota": d.shkala_vorot(vid),
+                    "S1_sharpe_2022_2025": g(p25, "S1_sharpe_izbytochnyj"), "S2_sharpe_2022_2025": g(p25, "S2_sharpe_izbytochnyj"),
+                    "mera_2022_2025": g(p25, "mera"), "planka_2022_2025": g(p25, "planka")})
     return out
 
 
@@ -188,9 +233,10 @@ def chasti_chisel(d, zn):
     s += [f"открытий: {otkr} (нарастающим итогом)"] + [f"  №{i + 1} {r['variant']} {str(r['vremya'])[:19]}" for i, r in d.reestr.iterrows()]
     s += ["```", K14, "", "2. DSR (Бейли — Лопес де Прадо; дневные единицы)",
           f"N = попыток {popytki}; N = открытий {otkr}; V дневных Шарпов = {V:.3e}"]
-    for nazv, vorota in (("лучшего открытого на 2022–2026", True), ("лучшего открытого на разработке", False)):
-        vid, rows = dsr_luchshego(d, vorota, popytki, otkr, V)
-        s.append(f"DSR {nazv}: " + ("открытых вариантов нет" if vid is None else f"{vid}"))
+    for nazv, vorota, srez in (("лучшего открытого на 2022–2026", True, OSNOVNOJ), ("того же лучшего на 2022–2025 (рядом)", True, DO_2025),
+                               ("лучшего открытого на разработке", False, OSNOVNOJ)):
+        vid, rows = dsr_luchshego(d, vorota, popytki, otkr, V, srez)
+        s.append(f"DSR {nazv}: " + ("открытых вариантов нет" if vid is None else f"{vid}" + ("" if rows else ": нет среза (открыт до К-022)")))
         if rows:
             s += ["```", "      SR дн.    T   γ3   γ4  N=поп.  N=отк."]
             s += [f"{r[0]:<3}{r[1]:>8.4f}{r[2]:>5}{r[3]:>5.1f}{r[4]:>5.1f}{r[5]:>8.3f}{r[6]:>8.3f}" + ("*" if r[7] else "") for r in rows]
@@ -208,19 +254,26 @@ def otchet(d, n):
     """Текст `OTCHET_N.md`."""
     krug = d.krugi[n]
     vse = list(dict.fromkeys(krug["variant"]))
-    s = [f"# Отчёт круга {n}", "", "Источник: csv результатов (`PRAVILA_2.md`, дополнение 06.12.2026 15:40). Определение — с дивидендами; рядом без.",
+    s = [f"# Отчёт круга {n}", "", "Источник: csv результатов (`PRAVILA_2.md`, дополнения 06.12.2026 15:40 и 16:00). Определение — с дивидендами; рядом без.",
+         "Периоды: основной 2022–03.02.2026 и 2022–2025 рядом; январь–февраль 2026 — отдельной строкой, «не для выбора» (меры и планки у неё нет).",
+         "Шкала «в год» — по календарным годам (G = календарные дни / 365,25); строки с пометкой «шкала 252» — деление на 252 (история, не пересчитаны).",
          "Попытки круга: " + str(len(krug)) + "; прежние круги без дивидендов не пересчитывались.", "", "## Варианты", ""]
     otkr_kruga = [v for v in vse if v in d.otkryty]
     polnye = [v for v in vse if proshel_razrabotku(krug, v) or v in otkr_kruga]
     for vid in polnye:
-        razr, vor = stroka(krug, vid, ZAKRYTIE), d.vorota(vid)
+        razr = stroka(krug, vid, ZAKRYTIE)
+        vor = (d.vorota(vid), d.vorota(vid, srez=DO_2025))                        # K20: основной период и 2022–2025 рядом
+        r2 = lambda isp, suf="": (d.vorota(vid, isp, suf), d.vorota(vid, isp, suf, DO_2025))
         bz = d.v.csv(f"KRUG_{n}_bezdiv")
         pol = d.v.csv(f"KRUG_{n}_poloviny")
         pol = None if pol is None else pol[(pol["variant"] == vid) & (pol["ispolnenie"] == ZAKRYTIE)]
-        ryadom = (stroka(bz, vid, ZAKRYTIE), d.vorota(vid, suf="_bezdiv"), stroka(krug, vid, SLED), d.vorota(vid, SLED))
+        ryadom = (stroka(bz, vid, ZAKRYTIE), r2(ZAKRYTIE, "_bezdiv"), stroka(krug, vid, SLED), r2(SLED))
         zag = "открыт" if vid in otkr_kruga else "не открыт; разработка"
+        shk = [x for x, sh in (("разр.", d.shkala_kruga(n)), ("ворота", d.shkala_vorot(vid) if vid in otkr_kruga else None)) if sh == "252"]
+        zag += f"; шкала 252: {', '.join(shk)}" if shk else ""
         k, m = d.sdvigi(vid)
-        s += T.blokom(T.blok_varianta(vid, zag, razr, vor, ryadom, T.blok_poloviny(pol), T.stroka_d(k, m))) + [""]
+        s += T.blokom(T.blok_varianta(vid, zag, razr, vor, ryadom, T.blok_poloviny(pol), T.stroka_d(k, m), d.vorota(vid, srez=JAN_FEV_2026),
+                                      vid in otkr_kruga and vor[1] is None)) + [""]
     ostalnye = [v for v in vse if v not in polnye]
     if ostalnye:
         s += ["Остальные варианты круга: Шарп S1/S2 при закрытии t и при следующем баре, мера, планка.", ""]

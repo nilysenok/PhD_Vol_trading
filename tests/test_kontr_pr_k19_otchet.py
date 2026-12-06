@@ -102,10 +102,11 @@ def test_blok_varianta_otkrytyj_i_neotkrytyj_pokazyvayut_vyborki(kat, tmp_path):
     tekst, _ = zapustit(kat, tmp_path / "o")
     blok_x1 = tekst[tekst.index("X1  открыт"):]
     blok_x1 = blok_x1[:blok_x1.index("```", 3)]
-    assert re.search(r"Шарп\s+1\.20\s+0\.60\s+1\.10\s+-0\.10", blok_x1)                  # S1 разр, S1 вор, S2 разр, S2 вор
+    # K20: строка — разработка, основной период, 2022–2025 (у файла ворот без срезов, как у фикстуры, 2022–2025 нет — «—»); S1 и S2 — отдельными таблицами
+    assert re.search(r"Шарп\s+1\.20\s+0\.60\s+—", blok_x1) and re.search(r"Шарп\s+1\.10\s+-0\.10\s+—", blok_x1)
     blok_x2 = tekst[tekst.index("X2  не открыт"):]
     blok_x2 = blok_x2[:blok_x2.index("```", 3)]
-    assert re.search(r"Шарп\s+0\.90\s+—\s+0\.80\s+—", blok_x2) and "(д) сдвиги: не считалось" in blok_x2
+    assert re.search(r"Шарп\s+0\.90\s+—\s+—", blok_x2) and re.search(r"Шарп\s+0\.80\s+—\s+—", blok_x2) and "(д) сдвиги: не считалось" in blok_x2
     assert "X4" not in blok_x1 and "X4" in tekst[tekst.index("Остальные"):]                # X4 не прошёл (б): одной строкой
 
 

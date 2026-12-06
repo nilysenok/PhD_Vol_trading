@@ -1,0 +1,24 @@
+{
+  "id": "G10",
+  "opisanie": "G10 (1d_otn_div_nsil): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; отбор 5 сильнейших: окно 50, порог 1,5, время 10, тренд 200",
+  "semejstvo": "1d_otn_div_nsil",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_7",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 1.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "otbor": {"n_sil": 5, "sila": "z"},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 1.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "otbor": {"n_sil": 5, "sila": "vyhod"},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

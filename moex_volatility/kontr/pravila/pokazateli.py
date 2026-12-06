@@ -32,8 +32,8 @@ def dnevnoj(t_ns, pos, gross, kom, a, b, razmetka="realizaciya"):
     return {"dni": dni, "net": s_net, "q": q, "poz": s_pos}
 
 
-def portfel_ryadov(ryady, bumagi, stavka_fn):
-    """ryady: {тикер: dnevnoj(...)}. Возвращает (портфель DataFrame metriki.portfel, список metriki_bumagi по бумагам)."""
+def portfel_ryadov(ryady, bumagi, stavka_fn, let=None):
+    """ryady: {тикер: dnevnoj(...)}. Возвращает (портфель DataFrame metriki.portfel, список metriki_bumagi по бумагам). `let` — G периода (K20)."""
     seriya = {t: pd.Series(ryady[t]["net"], index=pd.DatetimeIndex(ryady[t]["dni"])) for t in bumagi}
     abspos = {t: pd.Series(np.abs(ryady[t]["poz"]), index=pd.DatetimeIndex(ryady[t]["dni"])) for t in bumagi}
     daty = pd.DatetimeIndex(sorted(set().union(*[s.index for s in seriya.values()])))
@@ -41,25 +41,40 @@ def portfel_ryadov(ryady, bumagi, stavka_fn):
     pw = pd.DataFrame({t: abspos[t].reindex(daty) for t in bumagi})
     rf, kr = stavka_fn(daty)
     port = metriki.portfel(nw, pw, np.asarray(rf, float), np.asarray(kr, float))
-    met = [metriki.metriki_bumagi(ryady[t]["q"], ryady[t]["net"]) for t in bumagi]
+    met = [metriki.metriki_bumagi(ryady[t]["q"], ryady[t]["net"], let) for t in bumagi]
     return port, met
 
 
-def shest(port, met):
-    """Шесть показателей: Шарп портфеля избыточный; остальные пять — средние по бумагам."""
-    v = {"sharpe_izbytochnyj": metriki.pokazateli_portfelya(port)["sharpe_izbytochnyj"]}
+def shest(port, met, let=None):
+    """Шесть показателей: Шарп портфеля избыточный; остальные пять — средние по бумагам. `let` — G периода (K20); без него шкала 252."""
+    v = {"sharpe_izbytochnyj": metriki.pokazateli_portfelya(port, let)["sharpe_izbytochnyj"]}
     for k in KLYUCHI[1:]:
         v[k] = float(np.mean([m[k] for m in met]))
     return v
 
 
-def po_godam(port):
-    """Избыточный Шарп портфеля по календарным годам: {год: значение} (годы с менее чем 2 днями пропускаются)."""
+DNEJ_V_GODU = 365.25
+
+
+def let_perioda(a, b):
+    """G (K20, `PRAVILA_2.md`, дополнение 16:00, п. 2): календарные дни [a, b] включительно / 365,25; полный календарный год (1 января — 31 декабря) — 1."""
+    a, b = pd.Timestamp(a), pd.Timestamp(b)
+    if b < a:
+        raise ValueError(f"период {a:%Y-%m-%d}..{b:%Y-%m-%d}: конец раньше начала")
+    if (a.month, a.day, b.month, b.day) == (1, 1, 12, 31) and a.year == b.year:
+        return 1.0
+    return ((b - a).days + 1) / DNEJ_V_GODU
+
+
+def po_godam(port, kal=None):
+    """Избыточный Шарп портфеля по календарным годам: {год: значение} (годы с менее чем 2 днями пропускаются).
+    `kal` = (первый, последний календарный день периода) — шкала K20: G года = `let_perioda` года, обрезанного по `kal` (2015 — с 27.03, 2026 — по 03.02)."""
     out = {}
     for g in sorted(set(port.index.year)):
         s = port[port.index.year == g]
         if len(s) >= 2 and np.std(s["total_ret"], ddof=1) > 0:
-            out[int(g)] = metriki.pokazateli_portfelya(s)["sharpe_izbytochnyj"]
+            let = None if kal is None else let_perioda(max(pd.Timestamp(g, 1, 1), kal[0]), min(pd.Timestamp(g, 12, 31), kal[1]))
+            out[int(g)] = metriki.pokazateli_portfelya(s, let)["sharpe_izbytochnyj"]
     return out
 
 

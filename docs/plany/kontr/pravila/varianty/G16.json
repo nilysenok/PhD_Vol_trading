@@ -1,0 +1,22 @@
+{
+  "id": "G16",
+  "opisanie": "G16 (4h_otn_div): ТФ сигнала 4h, ТФ входа 4h, стороны — длинные; `den = osnovnaya`; относительно индекса: окно 100, порог 2,5, время 30 баров, тренд — дневная средняя 200",
+  "semejstvo": "4h_otn_div",
+  "ogovorka": "",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "4h", "tf_vhoda": "4h", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 30},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "4h", "tf_vhoda": "4h", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 30},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
