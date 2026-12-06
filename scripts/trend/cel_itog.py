@@ -27,9 +27,14 @@ def best_num(dop_rows):
     return int(min(dop_rows, key=lambda r: (round(float(r["mera_pair_t"]), 9), int(r["num"])))["num"])
 
 
-def inputs():
-    """(строки открытий, строки vorota_dop, номер лучшего, строка лучшего, сохранённые ряды лучшего)."""
-    rows, dop = V.read_rows(V.VOROTA), V.read_dop(R.CEL / V.DOP_NAME)[1]
+N_OPEN_ITOG = 17        # итог Т-004 (`CEL_ITOG.md`, Л26) — по первым 17 открытиям (словари `ROLES`, `KRUG` в `cel_itog_doc` — на них); открытия 18+ (Т-005) в итог не входят, их сводка — `CEL_SVOD.md`
+
+
+def inputs(vorota=None):
+    """(строки открытий 1–17, строки vorota_dop открытий 1–17, номер лучшего, строка лучшего, сохранённые ряды лучшего); `vorota` — путь к `vorota.csv` (по умолчанию `V.VOROTA`; `vorota_dop.csv` — рядом)."""
+    vorota = Path(V.VOROTA if vorota is None else vorota)
+    rows = V.read_rows(vorota)[:N_OPEN_ITOG]
+    dop = [d for d in V.read_dop(vorota.parent / V.DOP_NAME)[1] if int(d["num"]) <= N_OPEN_ITOG]
     num = best_num(dop)
     row = rows[num - 1]
     return rows, dop, num, row, L.load_pair(num, row, R.CEL / "vorota")

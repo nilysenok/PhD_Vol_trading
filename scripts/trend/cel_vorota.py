@@ -18,12 +18,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_grid8 as G8  # noqa: E402
+import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_metr as M  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run3 as R3  # noqa: E402
 import cel_run4 as R4  # noqa: E402
 import cel_run8 as R8  # noqa: E402
+import cel_run9 as R9  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_wrt as W  # noqa: E402
 
@@ -45,7 +47,7 @@ def read_rows(path):
 
 # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
 # (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
-OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17}          # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24}        # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
 #                                                                          круг 7 — после открытий 1–13 (плюс две пары круга 6, названные в коде круга 7: `cel_doc7.OPEN6`);
 #                                                                          круг 8 — после открытий 1–17 (плюс пара круга 7, названная в коде круга 8: `cel_doc8.OPEN7`)
 
@@ -68,9 +70,9 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G8.all_by_name8()                                                 # точки кругов 1–8
+    g = G9.all_by_name9()                                                 # точки кругов 1–9
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
-        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–7 или {s4!r} не точка S4 кругов 1–7")
+        raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–9 или {s4!r} не точка S4 кругов 1–9")
     return g[s3], g[s4]
 
 
@@ -83,15 +85,22 @@ def needs_m10(*pts):
     return any(getattr(p, "tf", "") == "M10" for p in pts)
 
 
-def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE):
+def make_bundle(mk, *pts):
+    """Рынки круга 9 (дивиденды режима ворот читаются здесь — вызывать только внутри `D.gate()`); None — в паре нет точек круга 9."""
+    if not any(isinstance(p, G9.P9) for p in pts):
+        return None
+    return R9.Bundle(mk["dh"] if isinstance(mk, dict) else mk, "vorota")
+
+
+def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE, bundle=None):
     """Показатели двух точек на воротах. Возвращает словарь {strat: показатели} и мера пары (доля). Точка G берёт параметры по бумагам из сохранённого файла выбора
     (сделанного на разработке); отбор бумаг семейства E на воротах идёт по тем же правилам «только прошлое». mk — рынок кругов 1–2, либо {"old": рынок, "dh": рынок на барах
-    из часовых} — тогда точки круга 3 считаются на втором, точки кругов 1–2 на первом (их числа не меняются)."""
+    из часовых} — тогда точки круга 3 считаются на втором, точки кругов 1–2 на первом (их числа не меняются). bundle — рынки круга 9 с дивидендами ворот (`make_bundle`)."""
     win = {"full": WIN}
     res = {}
     gch = SEL.load_g(gfile) if any(getattr(p, "kind", "") == "g" for p in (p3, p4)) else None
     for pt in (p3, p4):
-        wc, wn = R8.wides8(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
+        wc, wn = R9.wides9(bundle, pt, None) if isinstance(pt, G9.P9) else R8.wides8(mk[("dh" if R3.uses_dh(pt) else "old")] if isinstance(mk, dict) else mk, pt, gch)
         r = R.eval_wides(wc, wn, kr, pt.strat, win={"full": WIN})
         if dop_point(pt):                                                # веса 1/N кругов 3–8 и точки круга 8: справочно просадка портфеля (в `vorota.csv` не идёт — `vorota_dop.csv`)
             r["dd_port"] = R4.port_dd(wc, WIN)
@@ -125,7 +134,8 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
     outdir = (Path(outroot) if outroot is not None else Path(vorota).parent / "vorota") / str(num)
     with D.gate():
         mk = load_gate_market(p3, p4, loader, loader3)
-    res, mp = eval_pair(mk, kr, p3, p4, outdir, gfile)
+        bundle = make_bundle(mk, p3, p4)
+    res, mp = eval_pair(mk, kr, p3, p4, outdir, gfile, bundle)
     row = {"num": num, "time": (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), "s3": s3, "s4": s4,
            **{f"{s}_{k}": res[s][k] for s in ("S3", "S4") for k in PARTS}, "mera_pair": mp, "planka": M.planka(mp, res["S3"]["sharpe"], res["S4"]["sharpe"])}
     vp = Path(vorota)

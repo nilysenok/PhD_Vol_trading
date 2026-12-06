@@ -127,10 +127,15 @@ def append_reestr(df, path=REESTR):
     df[COLS].to_csv(path, mode="a" if path.exists() else "w", header=not path.exists(), index=False, float_format="%.10g")
 
 
+LAST_KRUG_FROZEN = 8     # `last_krug=None` — круги 1–8: на этом срезе заморожены документы и тесты кругов 1–8 (Л30: строки круга 9 их не меняют); круг 9 — `last_krug=9`
+
+
 def read_reestr(path=REESTR, last_krug=7):
-    """Реестр точек. По умолчанию — круги 1–7 (на этом срезе заморожены документы кругов 1–7, итог CEL_ITOG.md и их тесты: строки круга 8 их не меняют); `last_krug=None` — все строки."""
+    """Реестр точек. По умолчанию — круги 1–7 (на этом срезе заморожены документы кругов 1–7, итог CEL_ITOG.md и их тесты: строки кругов 8–9 их не меняют); `last_krug=None` — круги 1–8
+    (`LAST_KRUG_FROZEN`; до Л30 — все строки, а их было 1050 — столько и проверяют тесты кругов 1–8); все строки, включая круг 9, — `last_krug=9`."""
     df = pd.read_csv(path, float_precision="round_trip")
-    if last_krug is not None and "krug" in df:
+    last_krug = LAST_KRUG_FROZEN if last_krug is None else last_krug
+    if "krug" in df:
         df = df[df["krug"].fillna(1) <= last_krug].reset_index(drop=True)
     return df
 

@@ -161,7 +161,7 @@ def fenced_lines(text):
 
 def cmd_svod(path=SVOD):
     import chest_lib as CL
-    reestr = R.read_reestr(last_krug=None)
+    reestr = R.read_reestr(last_krug=9)
     rows, dop = V.read_rows(V.VOROTA), V.read_dop(R.CEL / V.DOP_NAME)[1]
     text, nums, table = build_svod(reestr, rows, dop, lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss())
     too_long = [x for x in fenced_lines(text) if len(x) > WIDTH]

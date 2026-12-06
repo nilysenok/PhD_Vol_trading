@@ -150,6 +150,12 @@ class Bars:
     fown: np.ndarray
     fmkt: np.ndarray
     v: np.ndarray | None = None          # объём бара (круг 2: подтверждение объёмом)
+    # круг 9 (`cel_div`, `cel_intra`); None — прежнее поведение побайтно:
+    rc: np.ndarray | None = None         # реальное закрытие (о, h, l, c — скорректированные для сигнала); доходность считается по rc, ro
+    ro: np.ndarray | None = None         # реальное открытие
+    div: np.ndarray | None = None        # дивиденд после налога, руб. на акцию, на первом баре дня отсечки
+    xc: np.ndarray | None = None         # бар, по закрытию которого позиция закрывается в обоих исполнениях (`next` тоже: ночь и гэп отсечки — без позиции)
+    cm: np.ndarray | None = None         # маска состояния (0/1): правило отсечки как события (exd, runA, runB)
 
 
 @dataclass

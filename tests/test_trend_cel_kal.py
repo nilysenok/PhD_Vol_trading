@@ -210,15 +210,31 @@ def test_registry_kal_columns_equal_recompute_and_old_columns_untouched():
 
 
 def test_registry_old_columns_bytewise_unchanged_after_adding_kal_columns():
-    """Без четырёх новых столбцов строки 0–893 реестра равны коммиту 6b872b4db (хэш — как в `test_trend_cel8`); у всех 1050 строк прежний текст — префикс строки (коммит 9cc03e269 сверен при сдаче)."""
-    import hashlib
+    """Без четырёх новых столбцов строки 0–893 реестра равны коммиту 6b872b4db (хэш — как в `test_trend_cel8`); у первых 1050 строк данных прежний текст — префикс строки (коммит 9cc03e269 сверен при сдаче); дозаписанные строки — с тем же числом полей."""
     raw = R.REESTR.read_bytes().split(b"\n")
-    cut = [ln.rsplit(b",", 4)[0] for ln in raw[:-1]]
-    assert len(cut) == 1051 and raw[-1] == b""
-    assert hashlib.sha256(b"\n".join(cut[:894]) + b"\n").hexdigest() == "673dc48a48bf27cf485136bec33150550ca6affc6f0a9cadff9a7d33161d3720"
+    assert raw[-1] == b"" and len(raw) - 1 >= 1051
+    check_registry_old_columns(raw[:-1])
+
+
+def check_registry_old_columns(lines):
+    """Строки реестра (заголовок + данные): первые 1051 — прежняя сверка; все — по 39 полей."""
     import csv
+    import hashlib
     import io
-    assert {len(next(csv.reader(io.StringIO(ln.decode())))) for ln in raw[:-1]} == {39} and {len(next(csv.reader(io.StringIO(ln.decode())))) for ln in cut} == {35}    # 35 прежних + 4 новых
+    assert len(lines) >= 1051
+    cut = [ln.rsplit(b",", 4)[0] for ln in lines[:1051]]
+    assert hashlib.sha256(b"\n".join(cut[:894]) + b"\n").hexdigest() == "673dc48a48bf27cf485136bec33150550ca6affc6f0a9cadff9a7d33161d3720"
+    assert {len(next(csv.reader(io.StringIO(ln.decode())))) for ln in lines} == {39} and {len(next(csv.reader(io.StringIO(ln.decode())))) for ln in cut} == {35}    # 35 прежних + 4 новых
+
+
+def test_registry_old_columns_guard_catches_changed_old_field_and_short_added_row():
+    lines = R.REESTR.read_bytes().split(b"\n")[:-1]
+    assert not caught(check_registry_old_columns, lines)
+    old = list(lines)
+    old[500] = old[500].replace(b",", b";", 1)                                                             # мутант: изменено прежнее поле в строке 1–1050
+    assert caught(check_registry_old_columns, old)
+    assert caught(check_registry_old_columns, lines + [lines[-1].rsplit(b",", 1)[0]])                     # мутант: дозаписанная строка с другим числом полей
+    assert caught(check_registry_old_columns, lines[:1050])                                               # мутант: меньше 1051 строки
 
 
 # ───────────── файлы открытий и сверка ─────────────
@@ -244,11 +260,53 @@ def KR_DISS():
     return CL.kr_diss()
 
 
-def test_vorota_k_file_17_openings_x_3_periods_equals_recompute_and_old_files(tmp_path):
+def check_openings_three_periods(rows, n_openings):
+    """Строк ровно 3 на открытие; у каждого открытия подряд три периода в порядке `2022_2026`, `2022_2025`, `2026`."""
+    names = [p[0] for p in K.PERIODS]
+    assert names == ["2022_2026", "2022_2025", "2026"] and len(rows) == 3 * n_openings
+    assert len({r["num"] for r in rows}) == n_openings
+    for i in range(n_openings):
+        assert [r["period"] for r in rows[3 * i:3 * i + 3]] == names and len({r["num"] for r in rows[3 * i:3 * i + 3]}) == 1
+
+
+def test_vorota_k_file_all_openings_x_3_periods_equals_recompute_and_old_files(tmp_path):
     rows = K.read_csv_rows(R.CEL / K.NAME)
-    assert len(rows) == 51 and [r["period"] for r in rows[:3]] == ["2022_2026", "2022_2025", "2026"] and len({r["num"] for r in rows}) == 17
+    n_open = len(K.read_csv_rows(R.CEL / "vorota.csv"))
+    assert n_open >= 17
+    check_openings_three_periods(rows, n_open)                                                             # число строк = 3 × число строк `vorota.csv`
     (tmp_path / "ok").mkdir()
-    assert check_real(tmp_path / "ok") == []                                                               # Шарп, экспозиция, просадка, wr_t, dd_port равны `vorota.csv` / `vorota_dop.csv`
+    assert check_real(tmp_path / "ok") == []                                                               # Шарп, экспозиция, просадка, wr_t, dd_port равны `vorota.csv` / `vorota_dop.csv` — по ВСЕМ открытиям
+
+
+def check_first_17_unchanged(current_text, old_text):
+    """Прежние 51 строка (открытия 1–17) и заголовок равны коммиту 60b71d35a."""
+    old, cur = old_text.splitlines(), current_text.splitlines()
+    assert len(old) == 52 and cur[:52] == old
+
+
+def old_vorota_k():
+    import subprocess
+    got = subprocess.run(["git", "show", "60b71d35a:docs/plany/trend/cel/vorota_k.csv"], cwd=R.D.ROOT, capture_output=True)
+    if got.returncode:
+        pytest.skip("коммит 60b71d35a недоступен")
+    return got.stdout.decode("utf-8")
+
+
+def test_vorota_k_first_17_openings_unchanged_since_commit_60b71d35a():
+    check_first_17_unchanged((R.CEL / K.NAME).read_text(encoding="utf-8"), old_vorota_k())
+
+
+def test_vorota_k_guards_catch_changed_old_row_and_two_period_opening():
+    old = old_vorota_k()
+    lines = old.splitlines()
+    assert not caught(check_first_17_unchanged, old + "99,x\n", old)                                       # дозапись после 51 строки допустима
+    assert caught(check_first_17_unchanged, "\n".join(lines[:5] + [lines[5].replace(",", ";", 1)] + lines[6:]), old)   # мутант: изменена прежняя строка
+    assert caught(check_first_17_unchanged, "\n".join(lines[:-1]), old)                                    # мутант: нет последней прежней строки
+    rows = K.read_csv_rows(R.CEL / K.NAME)
+    n = len({r["num"] for r in rows})
+    assert not caught(check_openings_three_periods, rows, n)
+    assert caught(check_openings_three_periods, rows[:5] + rows[6:], n)                                    # мутант: у открытия два периода вместо трёх
+    assert caught(check_openings_three_periods, rows[:3] + rows[3:6][::-1] + rows[6:], n)                  # мутант: периоды в другом порядке
 
 
 def test_vorota_k_check_catches_changed_value_and_swapped_periods(tmp_path):

@@ -188,7 +188,7 @@ def kal_values(df, m):
 
 def cmd_kal():
     """`--kal`: столбцы ret_k, tpy_k, mera_k, K_k — во все строки реестра (прежние столбцы и значения не меняются)."""
-    df = R.read_reestr(last_krug=None)
+    df = R.read_reestr(last_krug=9)
     if "ret_k" in df:
         raise SystemExit(f"{R.REESTR}: столбец ret_k уже есть")
     days = dev_days()

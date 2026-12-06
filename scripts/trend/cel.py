@@ -26,6 +26,7 @@ import cel_cmd5 as C5  # noqa: E402
 import cel_cmd6 as C6  # noqa: E402
 import cel_cmd7 as C7  # noqa: E402
 import cel_cmd8 as C8  # noqa: E402
+import cel_cmd9 as C9  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -110,8 +111,10 @@ def cmd_doc():
         print(msg)
     if msg := C7.doc7_if_run(df_full0, d7):
         print(msg)
-    df_all8 = R.read_reestr(last_krug=None)                                    # круг 8: документ — по всем строкам (кругов 1–7 круг 8 не меняет: `read_reestr()` по умолчанию — круги 1–7)
+    df_all8 = R.read_reestr(last_krug=8)                                       # круг 8: документ — по строкам кругов 1–8 (кругов 1–7 круг 8 не меняет: `read_reestr()` по умолчанию — круги 1–7)
     if msg := C8.doc8_if_run(df_all8, R8.split8(df_all8)[1]):
+        print(msg)
+    if msg := C9.doc9_all():
         print(msg)
 
 
@@ -242,6 +245,8 @@ def cmd_run(what):
         return C7.cmd_run7()
     if what == "krug8":
         return C8.cmd_run8()
+    if what == "krug9":
+        return C9.cmd_run9()
     if what != "krug1":
         raise SystemExit("--run: krug1, krug2, krug3, krug4, krug5, krug6, krug7 или krug8")
     if R.REESTR.exists():
@@ -384,7 +389,7 @@ def cmd_check():
     bad = check_anchor()
     if R.REESTR.exists():
         df_full0 = R.read_reestr()                                             # круги 1–7 (круг 8 документы кругов 1–7 не меняет)
-        df_all8 = R.read_reestr(last_krug=None)
+        df_all8 = R.read_reestr(last_krug=9)                                   # все строки (круг 9 — Л30); документ круга 8 — по строкам кругов 1–8
         d8 = R8.split8(df_all8)[1]
         df_full, d7 = R7.split7(df_full0)                                      # документы и проверки кругов 1–6 — по строкам кругов 1–6 (как до круга 7)
         df_all, d6 = R6.split6(df_full)                                        # документы и проверки кругов 1–5 — по строкам кругов 1–5 (как до круга 6)
@@ -432,9 +437,10 @@ def cmd_check():
         if len(d8):
             bad += C8.check_reestr8(df_full0, d8)
             if not bad:
-                bad += C8.check_doc8(df_all8)
+                bad += C8.check_doc8(R.read_reestr(last_krug=8))
+        bad += C9.check9()                                                     # круг 9 (Л30): реестр, документ
     if R.REESTR.exists():
-        bad += KALCHK.check_kal(R.read_reestr(last_krug=None))                  # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
+        bad += KALCHK.check_kal(R.read_reestr(last_krug=9))                # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)
     rows = V.read_rows(V.VOROTA)
     print(f"ворота: открытий {len(rows)}")
