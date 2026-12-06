@@ -35,12 +35,22 @@
    "t2019_bez_novoj_informacii_v_kruge": 2250,
    "t2019_bez_novoj_informacii_nakopl": 2895,
    "t2019_unikalnyh_par_nakopl": 4449
+  },
+  "15": {
+   "pary_zaregistrirovano": 66,
+   "full_v_kruge": 33,
+   "full_nakopl": 4608,
+   "t2019_v_kruge": 33,
+   "t2019_nakopl": 4485,
+   "t2019_bez_novoj_informacii_v_kruge": 9,
+   "t2019_bez_novoj_informacii_nakopl": 2904,
+   "t2019_unikalnyh_par_nakopl": 4482
   }
  },
  "itogo": {
-  "full": 4575,
-  "t2019": 4452,
-  "t2019_bez_novoj_informacii": 2895,
-  "t2019_unikalnyh_par": 4449
+  "full": 4608,
+  "t2019": 4485,
+  "t2019_bez_novoj_informacii": 2904,
+  "t2019_unikalnyh_par": 4482
  }
 }
