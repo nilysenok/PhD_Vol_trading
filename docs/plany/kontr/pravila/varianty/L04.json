@@ -1,0 +1,22 @@
+{
+  "id": "L04",
+  "opisanie": "L04 (1d_beta_otrasl_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; остаток по бете к отрасли (ostatok_beta_gruppy, otrasli, beta_okno 250): окно 100, порог 2,0, время 5, тренд 200",
+  "semejstvo": "1d_beta_otrasl_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_11",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "ostatok_beta_gruppy", "gruppy": "otrasli", "beta_okno": 250},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "ostatok_beta_gruppy", "gruppy": "otrasli", "beta_okno": 250},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "L11",
+  "opisanie": "L11 (1d_korzina_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно равновзвешенной корзины остальных бумаг (otnositelno_gruppy, vse): окно 50, порог 2,0, время 10, тренд 200; фильтр рынка: индекс выше своей 200-дневной средней (`rynok`: `vyshe`, 1d, 200)",
+  "semejstvo": "1d_korzina_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_11",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "vse"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "vse"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 10},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
