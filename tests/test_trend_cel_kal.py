@@ -278,10 +278,41 @@ def test_vorota_k_file_all_openings_x_3_periods_equals_recompute_and_old_files(t
     assert check_real(tmp_path / "ok") == []                                                               # Шарп, экспозиция, просадка, wr_t, dd_port равны `vorota.csv` / `vorota_dop.csv` — по ВСЕМ открытиям
 
 
+# «стало» из `div_vtbr_popravka.md`, раздел 4 (исправлен счёт входов в первый день окна 2026), открытия 1–17
+NTR_2026_FIXED = {
+    (1, "S4_ntr"): 0.941176470588, (2, "S4_ntr"): 0.941176470588, (5, "S3_ntr"): 1.75, (8, "S3_ntr"): 2.0,
+    (10, "S3_ntr"): 2.0, (11, "S3_ntr"): 2.0, (12, "S3_ntr"): 2.33333333333, (13, "S3_ntr"): 1.5,
+    (14, "S3_ntr"): 2.0, (15, "S3_ntr"): 1.66666666667, (16, "S3_ntr"): 1.5,
+}
+
+
 def check_first_17_unchanged(current_text, old_text):
-    """Прежние 51 строка (открытия 1–17) и заголовок равны коммиту 60b71d35a."""
+    """Открытия 1–17 (51 строка) и заголовок равны коммиту 60b71d35a побайтно как текст, кроме 11 ячеек `ntr`
+    строк периода 2026 (см. `NTR_2026_FIXED`): они равны «стало» с допуском 1e-9."""
     old, cur = old_text.splitlines(), current_text.splitlines()
-    assert len(old) == 52 and cur[:52] == old
+    assert len(old) == 52 and len(cur) >= 52 and cur[0] == old[0]
+    head = old[0].split(",")
+    checked = set()
+    for lo, lc in zip(old[1:52], cur[1:52]):
+        ro, rc = lo.split(","), lc.split(",")
+        assert len(ro) == len(rc) == len(head)
+        for name, a, b in zip(head, ro, rc):
+            key = (int(ro[0]), name)
+            if ro[head.index("period")] == "2026" and key in NTR_2026_FIXED:
+                assert abs(float(b) - NTR_2026_FIXED[key]) <= 1e-9, (key, b)
+                checked.add(key)
+            else:
+                assert a == b, (key, ro[head.index("period")], a, b)
+    assert checked == set(NTR_2026_FIXED)
+
+
+def set_cell(text, line, name, value):
+    """Копия текста файла с заменой ячейки `name` в строке `line` (с 0; 0 — заголовок)."""
+    lines = text.splitlines()
+    cells = lines[line].split(",")
+    cells[lines[0].split(",").index(name)] = value
+    lines[line] = ",".join(cells)
+    return "\n".join(lines) + "\n"
 
 
 def old_vorota_k():
@@ -298,10 +329,22 @@ def test_vorota_k_first_17_openings_unchanged_since_commit_60b71d35a():
 
 def test_vorota_k_guards_catch_changed_old_row_and_two_period_opening():
     old = old_vorota_k()
-    lines = old.splitlines()
-    assert not caught(check_first_17_unchanged, old + "99,x\n", old)                                       # дозапись после 51 строки допустима
+    cur = (R.CEL / K.NAME).read_text(encoding="utf-8")
+    lines = cur.splitlines()
+    assert not caught(check_first_17_unchanged, cur, old)
+    assert not caught(check_first_17_unchanged, cur + "99,x\n", old)                                       # дозапись после 51 строки допустима
     assert caught(check_first_17_unchanged, "\n".join(lines[:5] + [lines[5].replace(",", ";", 1)] + lines[6:]), old)   # мутант: изменена прежняя строка
-    assert caught(check_first_17_unchanged, "\n".join(lines[:-1]), old)                                    # мутант: нет последней прежней строки
+    assert caught(check_first_17_unchanged, "\n".join(lines[:51]), old)                                   # мутант: нет последней прежней строки
+    assert caught(check_first_17_unchanged, old, old)                                                      # мутант: «было» вместо «стало» везде
+    assert caught(check_first_17_unchanged, set_cell(cur, 15, "S3_ntr", "1.5"), old)                       # мутант: «было» вместо «стало» в одной ячейке (открытие 5)
+    assert caught(check_first_17_unchanged, set_cell(cur, 15, "S3_ntr", "1.7500001"), old)                 # мутант: «стало» вне допуска 1e-9
+    assert not caught(check_first_17_unchanged, set_cell(cur, 15, "S3_ntr", "1.7500000000001"), old)       # внутри допуска — не ошибка
+    assert caught(check_first_17_unchanged, set_cell(cur, 13, "S3_ntr", "9"), old)                         # мутант: ntr в строке 2022_2026
+    assert caught(check_first_17_unchanged, set_cell(cur, 14, "S3_ntr", "9"), old)                         # мутант: ntr в строке 2022_2025
+    assert caught(check_first_17_unchanged, set_cell(cur, 15, "S4_ntr", "9"), old)                         # мутант: другой ntr строки 2026 того же открытия
+    assert caught(check_first_17_unchanged, set_cell(cur, 9, "S3_ntr", "9"), old)                          # мутант: ntr 2026 открытия, не вошедшего в таблицу
+    assert caught(check_first_17_unchanged, set_cell(cur, 15, "S3_sharpe", "9"), old)                      # мутант: любая иная ячейка строки 2026
+    assert caught(check_first_17_unchanged, set_cell(cur, 1, "S3_sharpe", "9"), old)                       # мутант: иная ячейка другой строки
     rows = K.read_csv_rows(R.CEL / K.NAME)
     n = len({r["num"] for r in rows})
     assert not caught(check_openings_three_periods, rows, n)
