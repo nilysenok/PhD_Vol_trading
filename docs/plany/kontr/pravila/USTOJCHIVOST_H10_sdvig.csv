@@ -1,0 +1,23 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
+окно входа (vhod.okno),100,1,zakrytie_t,0.899234,1.0225,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),100,1,otkrytie_t1,0.906597,1.02296,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),50,0,zakrytie_t,0.757475,0.781243,208,208,0.55257,0,1,1,s_dividendami,kalendarnaya
+окно входа (vhod.okno),50,0,otkrytie_t1,0.55257,0.637802,208,208,0.55257,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,zakrytie_t,0.899234,1.0225,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2,1,otkrytie_t1,0.906597,1.02296,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,zakrytie_t,0.795869,0.859066,327,327,0.690005,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),1.5,0,otkrytie_t1,0.690005,0.749573,327,327,0.690005,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,zakrytie_t,1.16512,1.19567,70,70,1.1216,0,1,1,s_dividendami,kalendarnaya
+порог (vhod.porog),2.5,0,otkrytie_t1,1.1216,1.15121,70,70,1.1216,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",10,1,zakrytie_t,0.899234,1.0225,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",10,1,otkrytie_t1,0.906597,1.02296,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",5,0,zakrytie_t,1.07917,1.12973,239,239,1.06213,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",5,0,otkrytie_t1,1.06213,1.12805,239,239,1.06213,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",20,0,zakrytie_t,0.886368,0.89195,124,122,0.87358,0,1,1,s_dividendami,kalendarnaya
+"время, баров (vyhod.max_bar)",20,0,otkrytie_t1,0.87358,0.902852,124,122,0.87358,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),200,1,zakrytie_t,0.899234,1.0225,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),200,1,otkrytie_t1,0.906597,1.02296,165,165,0.899234,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),150,0,zakrytie_t,0.819631,0.926236,144,144,0.819631,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),150,0,otkrytie_t1,0.823605,0.931515,144,144,0.819631,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),250,0,zakrytie_t,0.79649,0.904599,167,167,0.79649,0,1,1,s_dividendami,kalendarnaya
+окно тренда (trend.okno),250,0,otkrytie_t1,0.813985,0.911141,167,167,0.79649,0,1,1,s_dividendami,kalendarnaya
