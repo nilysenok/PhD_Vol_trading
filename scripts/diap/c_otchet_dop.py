@@ -1,13 +1,14 @@
 """Ц7а: дополнительные строки таблицы владельца (Д-019, правила круга 9, п. 3; ревизор Ц9к: Ч1, Ч4, Д2). Каждая строка ≤ 60 знаков.
 
-По лучшей паре (лучший ОТКРЫТЫЙ вариант стратегии): Шарп проверки при ряде диссертации; без 24.02–31.03.2022; без лучшего дня (дни
-исключены из ряда портфеля, шкала — по оставшимся дням и исходной длине окна L); по разбросу стратегии (справочно: то же среднее избытка,
-std — по результату стратегии без начисленной ставки); «Шарп проверки > 0 при PSR ≥ 0,95: k из m» и медиана отношения Шарпа проверки к
-Шарпу разработки — по всем открытиям стратегии; «Просмотров проверки: N»; пометка открытий после просмотра проверки (номер >
-`POSLE_PROSMOTRA`); блок «Круг 8 (до просмотра проверки)» — лучшая пара среди открытий 1–`POSLE_PROSMOTRA`. Дни открытий — сохранённые
+Таблица «Устойчивость проверки» для четырёх столбцов (кр.8 и отбор, Ц12в): Шарп при ряде диссертации; без 24.02–31.03.2022; без лучшего
+дня (дни исключены из ряда портфеля, шкала — по оставшимся дням и исходной длине окна L); по разбросу стратегии (справочно: то же среднее
+избытка, std — по результату стратегии без начисленной ставки); без лучшего 1 % сделок. «Шарп проверки > 0 при PSR ≥ 0,95: k из m» и
+медиана отношения Шарпа проверки к Шарпу разработки — по всем открытиям стратегии; «Просмотров проверки» (разборы, пересчёты с
+дивидендами, соседи устойчивости); пометка открытий после просмотра проверки (номер > `POSLE_PROSMOTRA`). Дни открытий — сохранённые
 `vorota/<№>/dni.parquet` и основной ряд ставки: данных проверки модуль не читает."""
 from __future__ import annotations
 
+import json
 import math
 import statistics
 import sys
@@ -74,16 +75,6 @@ def _chislo(v, kolonka):
     return RE.chislo(v.get(kolonka)) if v else math.nan
 
 
-def _chuvstv_pary(vyb, chitat_dni, dannye):
-    """{S5|S6: chuvstvitelnost | None} для лучшего открытого варианта; нет открытия, дней или ряда ставки — None."""
-    itog = {}
-    for s in S2:
-        v = vyb[s][1]
-        dani = chitat_dni(v["nomer_otkrytiya"]) if v and chitat_dni else None
-        itog[s] = chuvstvitelnost(dani[0], dani[1], dannye.OKNA["V"], sorted(dani[0]["ticker"].unique())) if dani else None
-    return itog
-
-
 def _psr_i_otnoshenie(reestr, vorota, s, dannye, pokaz):
     """(k, m, медиана V/R): k из m открытий стратегии с Шарпом V > 0 и PSR против нуля ≥ 0,95 (формула `dsr` при N = 1); медиана отношения
     Шарпа V к Шарпу R по открытиям с Шарпом R > 0 (иначе NaN)."""
@@ -101,8 +92,9 @@ def _psr_i_otnoshenie(reestr, vorota, s, dannye, pokaz):
 
 
 def _pozdnie(vorota):
-    """Строки с пометкой «после просмотра проверки»: открытия с номером больше `POSLE_PROSMOTRA`, строки ≤ 60 знаков."""
-    nomera = [f"№{v['nomer_otkrytiya']} {v['strategiya']}" for v in vorota if int(v.get("nomer_otkrytiya") or 0) > POSLE_PROSMOTRA]
+    """Строки с пометкой «после просмотра проверки»: открытия с номером больше `POSLE_PROSMOTRA` (номер открытия — словом, не «№»),
+    строки ≤ 60 знаков."""
+    nomera = [f"открытие {v['nomer_otkrytiya']} {v['strategiya']}" for v in vorota if int(v.get("nomer_otkrytiya") or 0) > POSLE_PROSMOTRA]
     if not nomera:
         return []
     st, tek = [OT._strok(f"После просмотра проверки (открытие > {POSLE_PROSMOTRA}):")], "  "
@@ -114,35 +106,27 @@ def _pozdnie(vorota):
     return st + [tek.rstrip(", ")]
 
 
-def _krug8(reestr, vorota, dannye, pokaz):
-    """Блок «Круг 8 (до просмотра проверки)»: лучшая пара среди открытий 1–`POSLE_PROSMOTRA` (правило — константа `vybor`)."""
-    v8 = [v for v in vorota if int(v.get("nomer_otkrytiya") or 0) <= POSLE_PROSMOTRA]
-    vyb = {s: OT.vybor(reestr, v8, s) for s in S2}
-    pv = {s: OT._pok(vyb[s][1], "V") for s in S2}
-    nom = [f"{s} {OT._yachejka_nomer(vyb[s][0] if vyb[s][1] else None)}" for s in S2]
-    mera = pokaz.mera_pary(pv["S5"], pv["S6"]) if pv["S5"] and pv["S6"] else None
-    plank = pokaz.planka(pv["S5"], pv["S6"]) if pv["S5"] and pv["S6"] else None
-    return [OT._strok(f"Круг 8 (до просмотра проверки; открытия 1–{POSLE_PROSMOTRA}):"), OT._strok("  Варианты: " + "; ".join(nom)),
-            _dve("  Шарп пров.", pv["S5"]["sharpe_ew"] if pv["S5"] else math.nan, pv["S6"]["sharpe_ew"] if pv["S6"] else math.nan),
-            OT._strok(f"  Мера пары, %: пров. {OT._m(mera)}; планка {OT._p(plank)}")]
+def _prosmotry_proverki(razborov, peresch, ustoj_stroki):
+    """«Просмотров проверки»: записей разборов (`prosmotry_proverki.csv`), пересчётов с дивидендами (`peresch.csv`), соседей устойчивости
+    (`ustoj_prosmotry.csv`); нет данных — «—»."""
+    n = lambda x: TIRE if x is None else str(x)  # noqa: E731
+    return [OT._strok("Просмотров проверки:"), OT._strok(f"  записей разборов: {n(razborov)}"),
+            OT._strok(f"  пересчётов с дивидендами: {n(None if peresch is None else len(peresch))}"),
+            OT._strok(f"  соседей (устойчивость): {n(None if ustoj_stroki is None else len(ustoj_stroki))}")]
 
 
-def stroki(reestr, vorota, vyb, dannye, pokaz, chitat_dni=None, prosmotry_proverki=None):
-    """Строки таблицы владельца (Ц7а) под знаками разр. = пров.; `vyb` — результат `c_otchet.vybor` по S5, S6."""
-    ch = _chuvstv_pary(vyb, chitat_dni, dannye)
-    po = lambda k: [ch[s][k] if ch[s] else math.nan for s in S2]  # noqa: E731
-    st = [_dve("Шарп пров. при ряде диссертации", *[_chislo(vyb[s][1], "V_sharpe_ew_ryad_dissertacii") for s in S2]),
-          _dve("Шарп пров. без 24.02–31.03.2022", *po("bez_perioda")), _dve("Шарп пров. без лучшего дня", *po("bez_dnya")),
-          _dve("Шарп пров. по разбросу стратегии", *po("po_razbrosu")), OT._strok("  (по разбросу — справочно, в меру не входит)")]
+def stroki(reestr, vorota, dannye, pokaz, prosmotry_proverki=None, peresch=None, ustoj_stroki=None):
+    """Строки таблицы владельца (Ц7а) под знаками разр. = пров.: PSR (k из m) и медиана по открытиям стратегии, просмотры проверки,
+    пометка «после просмотра». Строки по лучшей паре — таблица `stroki_c10` (четыре столбца)."""
     kmr = {s: _psr_i_otnoshenie(reestr, vorota, s, dannye, pokaz) for s in S2}
-    st.append(OT._strok("Шарп пров. > 0 при PSR ≥ 0,95: " + "; ".join(f"{s} {kmr[s][0]} из {kmr[s][1]}" for s in S2)))
-    st.append(_dve("Медиана Шарп пров. / Шарп разр.", kmr["S5"][2], kmr["S6"][2]))
-    st.append(OT._strok(f"Просмотров проверки: {OT.TIRE if prosmotry_proverki is None else prosmotry_proverki}"))
-    return st + _pozdnie(vorota) + _krug8(reestr, vorota, dannye, pokaz)
+    st = [OT._strok("Шарп пров. > 0 при PSR ≥ 0,95: " + "; ".join(f"{s} {kmr[s][0]} из {kmr[s][1]}" for s in S2)),
+          _dve("Медиана Шарп пров. / Шарп разр.", kmr["S5"][2], kmr["S6"][2])]
+    return st + _prosmotry_proverki(prosmotry_proverki, peresch, ustoj_stroki) + _pozdnie(vorota)
 
 
 # ---------- круг 10 (ДОП3 раздел 6): новые строки для обеих пар (кр.8 и отбор) ----------
 
+TIRE = OT.TIRE
 PARAMETRY_VYHODA = ("vremya_vyhoda", "vyhod_okno")  # сдвиг выхода на бар: `parametr` строк `ustoj_prosmotry.csv` (с префиксом `vtoroe.` или без)
 
 
@@ -154,11 +138,13 @@ def chitat_sdelki_papki(papka):
     return chitat
 
 
-def sdvig_vyhoda(ustoj_stroki, s, hash_bazy):
+def sdvig_vyhoda(ustoj_stroki, s, hash_bazy, pravilo=None):
     """(мин, макс) Шарпа V строк устойчивости базы `hash_bazy` со сдвигом времени выхода (`vremya_vyhoda`, `vtoroe.vremya_vyhoda`,
-    `vyhod_okno`); строк нет (или нет числа) — None."""
-    sh = [RE.chislo(u.get("V_sharpe_ew")) for u in (ustoj_stroki or []) if u.get("strategiya") == s and u.get("hash_bazy") == hash_bazy
-          and (u.get("parametr") or "").split(".")[-1] in PARAMETRY_VYHODA]
+    `vyhod_okno`); `pravilo` — 'nochnoe' (без `vtoroe.`), 'vtoroe' (только `vtoroe.`), None — все; строк нет (или нет числа) — None."""
+    def podhodit(u):
+        p = u.get("parametr") or ""
+        return p.split(".")[-1] in PARAMETRY_VYHODA and (pravilo is None or p.startswith("vtoroe.") == (pravilo == "vtoroe"))
+    sh = [RE.chislo(u.get("V_sharpe_ew")) for u in (ustoj_stroki or []) if u.get("strategiya") == s and u.get("hash_bazy") == hash_bazy and podhodit(u)]
     sh = [x for x in sh if not math.isnan(x)]
     return (min(sh), max(sh)) if sh else None
 
@@ -180,26 +166,70 @@ def _srez_2026(dni_stavka, dannye):
     return PK.srez_goda(PK.ryad_portfelya(dni, stavka, dannye.OKNA["V"], sorted(dni["ticker"].unique())), *dannye.OKNA["V26"])
 
 
-def stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki):
-    """Строки для колонок `OT.KOL`: Шарп V без лучшего 1 % сделок и число снятых; Шарп без 24.02–31.03.2022; срез января–февраля 2026;
-    сдвиг выхода ± бар (мин … макс); упрощение про дивиденд. Нет дней/сделок/строк — «—» (сдвиг — «не запускалось»)."""
-    kol, okno, nan = OT.KOL, dannye.OKNA["V"], math.nan
-    v = {k: pary[k][1] for k in kol}
-    dni = {k: chitat_dni(v[k]["nomer_otkrytiya"]) if chitat_dni and v[k] else None for k in kol}
+def _ustojchivost(pary, dni, chitat_sdelki, okno):
+    """Таблица «Устойчивость проверки» для `OT.KOL`: ряд диссертации, без 24.02–31.03.2022, без лучшего дня, по разбросу, без 1 % сделок."""
+    kol, v, row = OT.KOL, {k: pary[k][1] for k in OT.KOL}, OT._tablica_strok
     b1 = {k: _bez_1pct(dni[k], chitat_sdelki(v[k]["nomer_otkrytiya"]) if chitat_sdelki and v[k] else None, okno) for k in kol}
-    per = {k: chuvstvitelnost(dni[k][0], dni[k][1], okno, sorted(dni[k][0]["ticker"].unique()))["bez_perioda"] if dni[k] else nan for k in kol}
+    ch = {k: chuvstvitelnost(dni[k][0], dni[k][1], okno, sorted(dni[k][0]["ticker"].unique())) if dni[k] else {} for k in kol}
+    po = lambda nazv, kluch: row(nazv, [OT._s(ch[k].get(kluch, math.nan)) for k in kol])  # noqa: E731
+    return [OT._strok("Устойчивость проверки (окно V, Шарп)"), row("показатель", OT.ZAG),
+            row("Ряд диссертации", [OT._s(_chislo(v[k], "V_sharpe_ew_ryad_dissertacii")) for k in kol]),
+            po("Без 24.02–31.03", "bez_perioda"), po("Без лучшего дня", "bez_dnya"), po("По разбросу", "po_razbrosu"),
+            row("Шарп без 1% сд.", [OT._s(b1[k][0]) for k in kol]), row("Снято сделок", [OT.TIRE if b1[k][1] is None else str(b1[k][1]) for k in kol]),
+            OT._strok("  по разбросу — справочно, в меру не входит")]
+
+
+def _yanvar(dni, dannye):
+    """Таблица «Январь–февраль 2026 (срез ряда, 05.01–03.02)» для `OT.KOL`; пометка «мало дней» под ней."""
+    kol, row = OT.KOL, OT._tablica_strok
     jf = {k: _srez_2026(dni[k], dannye) for k in kol}
-    row = lambda nazv, znach: OT._tablica_strok(nazv, znach)  # noqa: E731
-    st = [OT._strok("Устойчивость проверки (окно V, Шарп)"), row("показатель", OT.ZAG), row("Шарп без 1% сд.", [OT._s(b1[k][0]) for k in kol]),
-          row("Снято сделок", [OT.TIRE if b1[k][1] is None else str(b1[k][1]) for k in kol]),
-          row("Без 24.02–31.03", [OT._s(per[k]) for k in kol]), "", OT._strok("Январь–февраль 2026 (срез ряда, 05.01–03.02)"),
-          row("показатель", OT.ZAG), row("Шарп", [OT._s(jf[k]["sharpe_ew"]) if jf[k] else OT.TIRE for k in kol]),
+    st = [OT._strok("Январь–февраль 2026 (срез ряда, 05.01–03.02)"), row("показатель", OT.ZAG),
+          row("Шарп", [OT._s(jf[k]["sharpe_ew"]) if jf[k] else OT.TIRE for k in kol]),
           row("Дох. за срез, %", [OT._s(jf[k]["dohodnost_pct"]) if jf[k] else OT.TIRE for k in kol]),
           row("Дней", [str(jf[k]["n_dnej"]) if jf[k] else OT.TIRE for k in kol])]
     malo = [z for k, z in zip(kol, OT.ZAG) if jf[k] and jf[k]["n_dnej"] < OT.MALO_DNEJ]
-    st += [OT._strok(f"  мало дней (< {OT.MALO_DNEJ}): " + ", ".join(malo))] if malo else []
-    st += ["", OT._strok("Сдвиг выхода ± бар: мин … макс (Шарп V)")]
-    for k, z in zip(kol, OT.ZAG):
-        sd = sdvig_vyhoda(ustoj_stroki, k[0], v[k]["hash"]) if v[k] else None
-        st.append(OT._strok(f"  {z}: " + (f"{OT._s(sd[0])} … {OT._s(sd[1])}" if sd else "не запускалось")))
-    return st + ["", OT._strok("Упрощение: дивиденд зачтён в день отсечки, после налога 13 %")]
+    return st + ([OT._strok(f"  мало дней (< {OT.MALO_DNEJ}): " + ", ".join(malo))] if malo else [])
+
+
+def _diapazon(sd):
+    return "не запускалось" if sd is None else f"{OT._s(sd[0])} … {OT._s(sd[1])}"
+
+
+def _est_vtoroe(r, ustoj_stroki, s, h):
+    """У варианта есть второе правило: в описании строки реестра `vtoroe` или среди соседей базы есть параметр `vtoroe.…`."""
+    try:
+        op = json.loads((r or {}).get("opisanie") or "{}")
+    except ValueError:
+        op = {}
+    return bool(op.get("vtoroe")) or any(u.get("strategiya") == s and u.get("hash_bazy") == h and (u.get("parametr") or "").startswith("vtoroe.")
+                                         for u in (ustoj_stroki or []))
+
+
+def _sdvig(pary, ustoj_stroki):
+    """Сдвиг выхода ± бар (мин … макс Шарпа V) рядом с базой (Шарп варианта). У варианта со вторым правилом — две строки: выход ночного
+    правила и выход второго правила. Нет строк у кр.8 — причина словами (соседи считались только для пар отбора; прежний код)."""
+    st = [OT._strok("Сдвиг выхода ± бар: мин … макс (Шарп V)")]
+    for k, z in zip(OT.KOL, OT.ZAG):
+        r, v = pary[k]
+        if not v:
+            st.append(OT._strok(f"  {z}: не запускалось"))
+            continue
+        s, h, baza = k[0], v["hash"], OT._s(_chislo(v, "V_sharpe_ew"))
+        if k[1] == "kr8" and not any(u.get("strategiya") == s and u.get("hash_bazy") == h for u in (ustoj_stroki or [])):
+            st += [OT._strok(f"  {z} (база {baza}): не считалось —"), OT._strok("    соседи считались только для пар отбора; прежний код")]
+        elif _est_vtoroe(r, ustoj_stroki, s, h):
+            st += [OT._strok(f"  {z} (база {baza}):"), OT._strok("    выход ночного правила: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h, "nochnoe"))),
+                   OT._strok("    выход второго правила: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h, "vtoroe")))]
+        else:
+            st.append(OT._strok(f"  {z} (база {baza}): " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h))))
+    return st
+
+
+def stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki):
+    """Строки для колонок `OT.KOL`: таблица устойчивости (ряд диссертации, без 24.02–31.03.2022, без лучшего дня, по разбросу, без лучшего
+    1 % сделок и число снятых); срез января–февраля 2026; сдвиг выхода ± бар; упрощение про дивиденд. Нет дней/сделок/строк — «—»
+    (сдвиг — «не запускалось»)."""
+    kol, okno = OT.KOL, dannye.OKNA["V"]
+    dni = {k: chitat_dni(pary[k][1]["nomer_otkrytiya"]) if chitat_dni and pary[k][1] else None for k in kol}
+    return (_ustojchivost(pary, dni, chitat_sdelki, okno) + [""] + _yanvar(dni, dannye) + [""] + _sdvig(pary, ustoj_stroki)
+            + ["", OT._strok("Упрощение: дивиденд зачтён в день отсечки, после налога 13 %")])

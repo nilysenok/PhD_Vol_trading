@@ -56,11 +56,12 @@ def test_dsr_razr_n_s_prosmotrami_tolko_svoej_strategii():
     reestr, vorota = pary()
     bez = lines(TO.tablica(reestr, vorota))
     s = lines(TO.tablica(reestr, vorota, prosmotry={"S5": 145, "S6": 261, "prochie": 999}))
-    assert "N DSR разр.: S5 64; S6 75" in bez and "N DSR разр.: S5 209; S6 336" in s
-    assert f"DSR разр.: S5 {OT._s(dsr_razr(0.8, 64))}; S6 —" in bez and f"DSR разр.: S5 {OT._s(dsr_razr(0.8, 209))}; S6 —" in s
+    k = TO.kletki                                                                                       # было «N DSR разр.: S5 64; S6 75» и «DSR разр.: S5 …; S6 —»
+    assert k(bez, "N разр.=попыток")[:2] == ["64", "75"] and k(s, "N разр.=попыток")[:2] == ["209", "336"]
+    assert k(bez, "DSR разр.")[:2] == [OT._s(dsr_razr(0.8, 64)), "—"] and k(s, "DSR разр.")[:2] == [OT._s(dsr_razr(0.8, 209)), "—"]
     assert OT._s(dsr_razr(0.8, 64)) != OT._s(dsr_razr(0.8, 209))
     s2 = lines(TO.tablica(reestr, vorota, prosmotry={"S5": 0, "S6": 500, "prochie": 0}))
-    assert "N DSR разр.: S5 64; S6 575" in s2 and f"DSR разр.: S5 {OT._s(dsr_razr(0.8, 64))}; S6 —" in s2     # просмотры S6 на S5 не влияют
+    assert k(s2, "N разр.=попыток")[:2] == ["64", "575"] and k(s2, "DSR разр.")[:2] == [OT._s(dsr_razr(0.8, 64)), "—"]   # просмотры S6 на S5 не влияют
 
 
 def dsr_prov(N, sharpe_a=0.5, sharpe_b=0.2):
@@ -78,11 +79,12 @@ def test_dsr_prov_n_otkrytiya_plyus_ustoj_i_vtoraya_stroka_pri_n_vseh_popytok():
     reestr, vorota = dve_otkrytyh_s5()
     t0 = lines(TO.tablica(reestr, vorota, prosmotry={"S5": 145, "S6": 261, "prochie": 0}))
     s6 = OT._s(REAL_POK.dsr(1.03 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0))
-    assert "N DSR пров.: S5 2; S6 1" in t0 and f"DSR пров.: S5 {OT._s(dsr_prov(2))}; S6 {s6}" in t0     # S6: одно открытие, N = 1 → DSR определён
+    k = TO.kletki                                                                                       # было «N DSR пров.: S5 2; S6 1», «DSR пров.: S5 …; S6 …»
+    assert k(t0, "N откр.+соседи")[:2] == ["2", "1"] and k(t0, "DSR пров. N откр")[:2] == [OT._s(dsr_prov(2)), s6]   # S6: одно открытие, N = 1 → DSR определён
     t = lines(TO.tablica(reestr, vorota, prosmotry={"S5": 145, "S6": 261, "prochie": 0}, ustoj={"S5": 10, "S6": 0}))
-    assert "N DSR пров.: S5 12; S6 1" in t and f"DSR пров.: S5 {OT._s(dsr_prov(12))}; S6" in "\n".join(t)
-    assert "N всех попыток: S5 211; S6 337" in t                                                         # 2 + 62 + 145 + 2 открытия; 1 + 74 + 261 + 1
-    assert f"DSR пров. при N всех попыток: S5 {OT._s(dsr_prov(211))}; S6 —" in t
+    assert k(t, "N откр.+соседи")[:2] == ["12", "1"] and k(t, "DSR пров. N откр")[0] == OT._s(dsr_prov(12))
+    assert k(t, "N попыт.+откр.")[:2] == ["211", "337"]                                                  # 2 + 62 + 145 + 2 открытия; 1 + 74 + 261 + 1
+    assert k(t, "DSR пров. N всех")[:2] == [OT._s(dsr_prov(211)), "—"]                                  # было «DSR пров. при N всех попыток: S5 …; S6 —»
     assert OT._s(dsr_prov(2)) != OT._s(dsr_prov(211))
 
 
@@ -90,8 +92,8 @@ def test_dsr_prov_odno_otkrytie_pri_bolshom_n_ne_opredelen():
     """Дисперсия по одному открытию не определена: при N > 1 DSR — «—», а не PSR с нулевым порогом."""
     reestr, vorota = pary()
     t = lines(TO.tablica(reestr, vorota, ustoj={"S5": 10, "S6": 0}))
-    assert "N DSR пров.: S5 11; S6 1" in t and "DSR пров.: S5 —; S6 " + OT._s(
-        REAL_POK.dsr(1.03 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0)) in t
+    assert TO.kletki(t, "N откр.+соседи")[:2] == ["11", "1"] and TO.kletki(t, "DSR пров. N откр")[:2] == [
+        "—", OT._s(REAL_POK.dsr(1.03 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0))]
 
 
 # ---------- строки по лучшей паре: известные ответы ----------
@@ -148,11 +150,12 @@ def test_stroki_tablicy_chuvstvitelnosti_i_ryad_dissertacii():
     t = lines(TO.tablica(reestr, vorota, chitat_dni=lambda n: (d, nol)))
     perioda = (dni >= TS("2022-02-24")) & (dni <= TS("2022-03-31"))
     a, b = OT._s(sharpe_po_maske(r, ~perioda)), OT._s(sharpe_po_maske(r, dni != TS("2022-05-10")))
-    assert f"Шарп пров. при ряде диссертации: S5 0,32; S6 —" in t                                     # у S6 столбца нет — тире
-    assert f"Шарп пров. без 24.02–31.03.2022: S5 {a}; S6 {a}" in t and f"Шарп пров. без лучшего дня: S5 {b}; S6 {b}" in t
-    assert any(s.startswith("Шарп пров. по разбросу стратегии: S5 ") for s in t)
+    k = TO.kletki                                                  # было строками «Шарп пров. …: S5 …; S6 …» (только пара кр.8); стало — таблица в четыре столбца
+    assert k(t, "Ряд диссертации")[:2] == ["0,32", "—"]                                                 # у S6 столбца нет — тире; у отбора открытий нет
+    assert k(t, "Без 24.02–31.03") == [a, a, "—", "—"] and k(t, "Без лучшего дня") == [b, b, "—", "—"]
+    assert k(t, "По разбросу")[0] != "—" and "  по разбросу — справочно, в меру не входит" in t
     bez = lines(TO.tablica(reestr, vorota))                                                              # дней нет — тире, не падает
-    assert "Шарп пров. без 24.02–31.03.2022: S5 —; S6 —" in bez and "Шарп пров. без лучшего дня: S5 —; S6 —" in bez
+    assert k(bez, "Без 24.02–31.03") == ["—"] * 4 and k(bez, "Без лучшего дня") == ["—"] * 4
 
 
 # ---------- PSR, медиана, просмотры, пометка, круг 8 ----------
@@ -173,9 +176,15 @@ def test_prosmotry_proverki_i_pometka_posle_prosmotra():
     reestr = tekushchij([TO.reestr_stroka(i, "S5", chr(96 + i) * 16, TO.S5R) for i in range(1, 12)])
     vorota = [TO.vorota_stroka(i, i, "S5", chr(96 + i) * 16, TO.S5V) for i in range(1, 11)]
     t = lines(TO.tablica(reestr, vorota, prosmotry_proverki=6))
-    assert "Просмотров проверки: 6" in t and "Просмотров проверки: —" in lines(TO.tablica(reestr, vorota))
+    i = t.index("Просмотров проверки:")                                                                  # было «Просмотров проверки: 6»; стало — три счётчика
+    assert t[i + 1] == "  записей разборов: 6" and t[i + 2] == "  пересчётов с дивидендами: —" and t[i + 3] == "  соседей (устойчивость): —"
+    bez = lines(TO.tablica(reestr, vorota))
+    assert bez[bez.index("Просмотров проверки:") + 1] == "  записей разборов: —"
+    t3 = lines(TO.tablica(reestr, vorota, prosmotry_proverki=6, peresch=[{"strategiya": "S5", "hash": "z" * 16 + "@x"}] * 4,
+                                  ustoj_stroki=[{}] * 44))
+    assert "  пересчётов с дивидендами: 4" in t3 and "  соседей (устойчивость): 44" in t3
     i = t.index("После просмотра проверки (открытие > 8):")
-    assert t[i + 1].strip() == "№9 S5, №10 S5" and "№8 S5" not in "\n".join(t[i:i + 3])                 # 8 — ещё до просмотра, 9 и 10 — после
+    assert t[i + 1].strip() == "открытие 9 S5, открытие 10 S5" and "открытие 8 S5" not in "\n".join(t[i:i + 3])   # 8 — ещё до просмотра, 9 и 10 — после; было «№9 S5, №10 S5»
     assert not [s for s in lines(TO.tablica(reestr, vorota[:8])) if s.startswith("После просмотра")]
 
 
@@ -188,12 +197,10 @@ def test_blok_krug_8_otdelno_ot_vseh_otkrytij():
     t = lines(TO.tablica(reestr, vorota))
     # было: «все открытия» — S5 №2 (открыт 9-м) и S6 №3 в одной колонке «пров.»; стало: №2 (открытие 9) — в колонке отбора, №1 и №3 — в кр.8
     assert TO.stroka_tablicy("№ варианта", "№1", "№3", "№2", "—") in t
-    i = t.index("Круг 8 (до просмотра проверки; открытия 1–8):")
-    assert t[i + 1] == "  Варианты: S5 №1; S6 №3" and t[i + 2] == "  Шарп пров.: S5 0,33; S6 0,71"
-    assert t[i + 3].startswith("  Мера пары, %: пров. ") and t[i + 3].endswith("; планка 0")
-    pusto = lines(TO.tablica(reestr, []))
-    j = pusto.index("Круг 8 (до просмотра проверки; открытия 1–8):")
-    assert pusto[j + 1] == "  Варианты: S5 —; S6 —" and pusto[j + 2] == "  Шарп пров.: S5 —; S6 —" and pusto[j + 3] == "  Мера пары, %: пров. —; планка —"
+    # было: блок «Круг 8 (до просмотра проверки …)» из четырёх строк, повторявший главные столбцы; убран (Ц12в, п. 9) — те же числа в столбцах кр.8
+    assert not any(s.startswith("Круг 8 (до просмотра") or s.startswith("  Варианты:") for s in t)
+    assert TO.kletki(t, "Шарп")[:2] == ["0,33", "0,71"] and "Мера пары, %: кр.8 " + OT._m(REAL_POK.mera_pary(OT._pok(vorota[0], "V"), OT._pok(vorota[1], "V"))) + "; отб. —" in t
+    assert "Открытие №: 1, 2, 9, —" in t                                                                # номера открытий — отдельной строкой, без «№» у чисел
 
 
 def test_dolya_znakov_po_V_a_ne_po_V25():
@@ -212,9 +219,9 @@ def test_vse_novye_stroki_est_i_shirina_ne_bolshe_60():
     nol =pd.Series(0.0, index=pd.date_range("2022-01-01", "2026-02-03"))
     t = TO.tablica(reestr, vorota + [TO.vorota_stroka(1, 9, "S5", "a" * 16, TO.pok(-12.34, 1.8, -1.9, 57.8, n=1000))], prosmotry={"S5": 145, "S6": 261, "prochie": 3},
                    ustoj={"S5": 10, "S6": 20}, prosmotry_proverki=6, chitat_dni=lambda n: (d, nol))
-    metki = ["Шарп пров. при ряде диссертации", "Шарп пров. без 24.02–31.03.2022", "Шарп пров. без лучшего дня", "Шарп пров. по разбросу стратегии",
-             "Шарп пров. > 0 при PSR ≥ 0,95", "Медиана Шарп пров. / Шарп разр.", "Просмотров проверки: 6", "После просмотра проверки", "Круг 8 (до просмотра проверки",
-             "N DSR разр.", "N DSR пров.", "DSR пров. при N всех попыток", "N всех попыток", "Знак разр.=пров. S5"]
+    metki = ["Ряд диссертации", "Без 24.02–31.03", "Без лучшего дня", "По разбросу",          # было «Шарп пров. …» строками пары кр.8; стало — строки таблицы
+             "Шарп пров. > 0 при PSR ≥ 0,95", "Медиана Шарп пров. / Шарп разр.", "Просмотров проверки:", "  записей разборов: 6", "После просмотра проверки",
+             "N разр.=попыток", "N откр.+соседи", "DSR пров. N всех", "N попыт.+откр.", "Знак разр.=пров. S5", "Открытие №:"]
     assert all(any(s.startswith(m) for s in lines(t)) for m in metki), [m for m in metki if not any(s.startswith(m) for s in lines(t))]
     assert max(len(s) for s in lines(t)) <= 60
 
@@ -229,8 +236,10 @@ def test_komanda_otchet_chitaet_prosmotry_ustoj_i_dni_otkrytij(tmp_path, capsys)
     (tmp_path / "ustoj_prosmotry.csv").write_text("v,strategiya,hash\n1,S5,x\n1,S5,y\n1,S6,z\n", encoding="utf-8")
     assert C.main(["--otchet"], papka=tmp_path, dannye=P.Dannye(), pokaz=P.Pokaz()) == 0
     t = lines(capsys.readouterr().out)
-    assert "N DSR разр.: S5 67; S6 75" in t and "N DSR пров.: S5 3; S6 1" in t and "Просмотров проверки: 2" in t        # 2 + 62 + 3; 1 открытие + 2 просмотра
+    k = TO.kletki                                                                                       # было «N DSR разр.: S5 67; S6 75», «N DSR пров.: S5 3; S6 1», «Просмотров проверки: 2»
+    assert k(t, "N разр.=попыток")[:2] == ["67", "75"] and k(t, "N откр.+соседи")[:2] == ["3", "1"] and "  записей разборов: 2" in t   # 2 + 62 + 3; 1 открытие + 2 просмотра
+    assert "  соседей (устойчивость): 3" in t
     dni = pd.read_parquet(tmp_path / "vorota" / "1" / "dni.parquet")
     ozh = DOP.chuvstvitelnost(dni, P.Dannye().stavka("proverka"), P.OKNA["V"], ["A", "B"])
-    assert f"Шарп пров. без лучшего дня: S5 {OT._s(ozh['bez_dnya'])}; S6 —" in t and ozh["bez_dnya"] == ozh["bez_dnya"]
+    assert k(t, "Без лучшего дня")[:2] == [OT._s(ozh["bez_dnya"]), "—"] and ozh["bez_dnya"] == ozh["bez_dnya"]
     assert max(len(s) for s in (tmp_path / "otchet.md").read_text(encoding="utf-8").split("\n")) <= 60

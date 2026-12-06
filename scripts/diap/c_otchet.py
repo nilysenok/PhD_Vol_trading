@@ -196,21 +196,6 @@ def _pary(reestr, vorota):
     return {**{(s, "kr8"): vybor(reestr, v8, s) for s in ("S5", "S6")}, **{(s, "otb"): vybor_otbora(reestr, vorota, s) for s in ("S5", "S6")}}
 
 
-def _tablica_v(pary, peresch, pokaz):
-    """Таблица В «Круг 8: как открыто / с дивидендами»: окно V пары кр.8 из `vorota.csv` и из `peresch.csv` (последняя строка той же пары)."""
-    po_pare = {(p["strategiya"], p["hash"]): p for p in (peresch or [])}
-    kol = [(s, t) for s in ("S5", "S6") for t in (0, 1)]
-    seti = {}
-    for s, t in kol:
-        v = pary[(s, "kr8")][1]
-        seti[(s, t)] = _pok(v if t == 0 else (po_pare.get((s, v["hash"])) if v else None), "V")
-    st = [_tablica_strok("показатель", ["S5 откр.", "S5 с див.", "S6 откр.", "S6 с див."])]
-    for nazv, k in POKAZ6:
-        st.append(_tablica_strok(nazv, [_s(seti[c][k]) if seti[c] else TIRE for c in kol]))
-    mera = [_s(100 * pokaz.mera(c[0], seti[c]), 1) if seti[c] and not math.isnan(seti[c]["sharpe_ew"]) else TIRE for c in kol]
-    return st + [_tablica_strok("Мера, %", mera)]
-
-
 def _m(x):
     return TIRE if x is None else _s(100 * x, 1)
 
@@ -219,12 +204,18 @@ def _yachejka_nomer(r):
     return f"№{r['nomer']}" if r else TIRE
 
 
+def _stroka_reestra(para, okno):
+    """Строка, чей номер печатается в «№ варианта»: окна проверки — строка реестра, под которой вариант ОТКРЫТ (`nomer` строки vorota);
+    окно R — она же, а без открытия — строка пары. Знак «№» — только у строки реестра (номер открытия печатается словом)."""
+    return para[1] if para[1] else (para[0] if okno == "R" else None)
+
+
 def _tablica_okna(pary, okno, pokaz):
-    """(строки таблицы окна 'R' | 'V' | 'V25' для четырёх колонок, {пара: (мера, планка)}); после заголовка — строка № вариантов."""
+    """(строки таблицы окна 'R' | 'V' | 'V25' для четырёх колонок, {пара: (мера, планка)}); после заголовка — строка № вариантов.
+    Для 'R' `pary[k][0]` — строка, чьи числа показаны (последняя строка пары: у открытого прежним кодом — его повтор новым)."""
     seti = {k: _pok(pary[k][0] if okno == "R" else pary[k][1], okno) for k in KOL}
     st, _ = _blok(seti, pokaz)
-    nomera = [pary[k][0] if (okno == "R" or pary[k][1]) else None for k in KOL]
-    st.insert(1, _tablica_strok("№ варианта", [_yachejka_nomer(r) for r in nomera]))
+    st.insert(1, _tablica_strok("№ варианта", [_yachejka_nomer(_stroka_reestra(pary[k], okno)) for k in KOL]))
     return st, {t: _para(seti, t, pokaz) for t in ("kr8", "otb")}
 
 
@@ -256,18 +247,22 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
     if plohie:
         raise OtkazOtcheta("отчёт невозможен: последняя строка реестра открытия отбора не с текущим sha_koda (пересчёт `--run` не сделан): "
                            + ", ".join(plohie))
+    import c_otchet_dop as DOP  # поздний импорт: модули используют форматтеры этого
+    import c_otchet_tab as TB
     pary = _pary(reestr, vorota)
-    vyb = {s: pary[(s, "kr8")] for s in ("S5", "S6")}
-    ot = [_strok("Таблица владельца: проверка 2022 – 03.02.2026")]
+    pary_r = TB.posledniye(reestr, pary)
+    po_peresch = TB.peresch_posl(peresch)
+    ot = TB.legenda() + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
     stV, paraV = _tablica_okna(pary, "V", pokaz)
-    ot += stV + _pary_stroki(paraV) + _bez_div(pary, sha)
-    ot += _svodka(reestr, vorota, vyb, paraV, dannye, pokaz, prosmotry, ustoj,
-                  {"chitat_dni": chitat_dni, "prosmotry_proverki": prosmotry_proverki}, pary)
-    ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary, "R", pokaz)[0]
-    ot += ["", _strok("Круг 8: как открыто / с дивидендами")] + _tablica_v(pary, peresch, pokaz)
+    ot += stV + [TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, sha) + TB.para_div(pary, po_peresch, sha, pokaz)
+    ot += _svodka(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry, ustoj,
+                  {"prosmotry_proverki": prosmotry_proverki, "peresch": peresch, "ustoj_stroki": ustoj_stroki})
+    ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary_r, "R", pokaz)[0] + TB.povtory(pary, pary_r, reestr, pokaz)
+    ot += ["", _strok("Круг 8: как открыто / с дивидендами")] + TB.tablica_div(pary, "kr8", po_peresch, sha, pokaz)
+    if TB.est_peresch(pary, "otb", po_peresch, sha):
+        ot += ["", _strok("Отбор: как открыто / с дивидендами")] + TB.tablica_div(pary, "otb", po_peresch, sha, pokaz)
     st25, para25 = _tablica_okna(pary, "V25", pokaz)
     ot += ["", _strok("Проверка 2022–2025 (рядом)")] + st25 + _pary_stroki(para25)
-    import c_otchet_dop as DOP  # поздний импорт: модуль использует форматтеры этого
     ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki)
     return "\n".join(ot) + "\n"
 
@@ -277,56 +272,25 @@ def _p(x):
 
 
 def _zadnim_chislom(vorota):
-    """Две строки: лучшая по проверке (задним числом, мера V) по стратегиям; в отбор не идёт."""
+    """Три строки: лучшая по проверке (задним числом, мера V) по стратегиям — среди ВСЕХ открытий; в отбор не идёт."""
     yach = []
     for s in ("S5", "S6"):
         v = luchshij_po_proverke(vorota, s)
         yach.append(f"{s} {TIRE}" if v is None else f"{s} №{v['nomer']} мера V {_s(100 * RE.chislo(v['V_mera']), 1)}")
-    return [_strok("Лучшая по проверке (выбрана задним числом):"), _strok("  " + "; ".join(yach))]
+    chisla = {s: sum(1 for v in vorota if v["strategiya"] == s) for s in ("S5", "S6")}
+    return [_strok("Лучшая по проверке (выбрана задним числом):"), _strok("  " + "; ".join(yach)),
+            _strok(f"  среди всех {len(vorota)} открытий (S5 {chisla['S5']}, S6 {chisla['S6']})")]
 
 
-def _prosmotry(prosmotry, pop, dannye):
-    """Строки: просмотры вне реестра и попытки всего (разные хэши Ц + прежние + просмотры); нет данных о просмотрах — «—»."""
-    if prosmotry is None:
-        return [_strok(f"Просмотров вне реестра: {TIRE}")]
-    vsego = sum(prosmotry.values())
-    vse = {s: pop[s] + dannye.PREZHNIE_POPYTKI[s] + prosmotry.get(s, 0) for s in ("S5", "S6")}
-    return [_strok(f"Просмотров вне реестра: S5 {prosmotry.get('S5', 0)}, S6 {prosmotry.get('S6', 0)} (всего {vsego})"),
-            _strok(f"Попыток всего с просмотрами: S5 {vse['S5']}, S6 {vse['S6']}")]
-
-
-def _dsr_stroki(reestr, vorota, vyb, dannye, pokaz, prosmotry, ustoj):
-    """Строки DSR (Ц7а): разработка при N = попытки + прежние + просмотры; проверка при N = открытия + просмотры устойчивости; рядом —
-    проверка при N всех попыток (N разработки + открытия). N печатается отдельной строкой рядом с каждым DSR."""
-    S = ("S5", "S6")
-    nr, npv = {s: chislo_razr(reestr, s, dannye, prosmotry) for s in S}, {s: chislo_prov(reestr, vorota, s, ustoj) for s in S}
-    nv = {s: nr[s] + len(otkrytye_s(reestr, vorota, s)) for s in S}
-    dr = {s: _dsr_razr(reestr, s, vyb[s][0], dannye, pokaz, prosmotry) for s in S}
-    dp = {s: _dsr_prov(reestr, vorota, s, vyb[s][1], dannye, pokaz, npv[s]) for s in S}
-    dv = {s: _dsr_prov(reestr, vorota, s, vyb[s][1], dannye, pokaz, nv[s]) for s in S}
-    return [_strok(f"DSR разр.: S5 {_s(dr['S5'])}; S6 {_s(dr['S6'])}"), _strok(f"N DSR разр.: S5 {nr['S5']}; S6 {nr['S6']}"),
-            _strok(f"DSR пров.: S5 {_s(dp['S5'])}; S6 {_s(dp['S6'])}"), _strok(f"N DSR пров.: S5 {npv['S5']}; S6 {npv['S6']}"),
-            _strok(f"DSR пров. при N всех попыток: S5 {_s(dv['S5'])}; S6 {_s(dv['S6'])}"),
-            _strok(f"N всех попыток: S5 {nv['S5']}; S6 {nv['S6']}")]
-
-
-def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None, ustoj=None, dop=None, pary=None):
-    """Строки под таблицей: число попыток и открытий, просмотры, лучшая по проверке задним числом, DSR (пара кр.8, рядом — отбора), знаки;
-    `dop` — словарь `prosmotry_proverki`, `chitat_dni` для строк `c_otchet_dop` (Ц7а); `vyb` — пара кр.8 по стратегиям."""
-    st = []
-    pop = {s: RE.popytki(reestr, s) for s in ("S5", "S6")}
-    for s in ("S5", "S6"):
-        pre = dannye.PREZHNIE_POPYTKI[s]
-        st.append(_strok(f"Попыток {s}: {pop[s]} + {pre} прежних = {pop[s] + pre}"))
-    st += _prosmotry(prosmotry, pop, dannye)
+def _svodka(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry=None, ustoj=None, dop=None):
+    """Строки под таблицей: попытки (одна формула) и открытия, просмотры вне реестра, лучшая по проверке задним числом, таблица DSR для
+    четырёх столбцов, знаки; `dop` — `prosmotry_proverki`, `peresch`, `ustoj_stroki` для строк `c_otchet_dop`."""
+    import c_otchet_tab as TB
+    st = TB.popytki_stroki(reestr, prosmotry, dannye)
     otk = {s: len({v["hash"] for v in vorota if v["strategiya"] == s}) for s in ("S5", "S6")}
     st.append(_strok(f"Открытий: S5 {otk['S5']}, S6 {otk['S6']}"))
     st += _zadnim_chislom(vorota)
-    st += _dsr_stroki(reestr, vorota, vyb, dannye, pokaz, prosmotry, ustoj)
-    if pary is not None:  # пара отбора: DSR проверки при N всех попыток (разработка + открытия)
-        dO = {s: _dsr_prov(reestr, vorota, s, pary[(s, "otb")][1], dannye, pokaz,
-                           chislo_razr(reestr, s, dannye, prosmotry) + len(otkrytye_s(reestr, vorota, s))) for s in ("S5", "S6")}
-        st.append(_strok(f"DSR пров. отб. при N всех: S5 {_s(dO['S5'])}; S6 {_s(dO['S6'])}"))
+    st += TB.dsr_tablica(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry, ustoj)
     po_nomeru = {r["nomer"]: r for r in reestr}
     for s in ("S5", "S6"):
         znaki = [(RE.chislo(po_nomeru[v["nomer"]]["R_sharpe_ew"]), RE.chislo(v["V_sharpe_ew"])) for v in _unikalnye(
@@ -335,5 +299,5 @@ def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None, ustoj=None
         st.append(_strok(f"Знак разр.=пров. {s}: {k} из {m}" if m else f"Знак разр.=пров. {s}: {TIRE}"))
     if dop is not None:
         import c_otchet_dop as DOP  # поздний импорт: модуль использует форматтеры этого
-        st += DOP.stroki(reestr, vorota, vyb, dannye, pokaz, **dop)
+        st += DOP.stroki(reestr, vorota, dannye, pokaz, **dop)
     return st

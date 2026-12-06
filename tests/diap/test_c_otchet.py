@@ -63,6 +63,12 @@ def stroka_tablicy(metka, *yach):
     return metka.ljust(16) + "".join(y.rjust(11) for y in yach)
 
 
+def kletki(t, metka):
+    """Четыре ячейки (кр.8 S5, кр.8 S6, отб. S5, отб. S6) первой строки таблицы с этой меткой."""
+    s = next(x for x in t if x.startswith(metka.ljust(16)))
+    return [s[16 + 11 * i:16 + 11 * (i + 1)].strip() for i in range(4)]
+
+
 @pytest.fixture
 def dve_otkrytyh():
     reestr = [reestr_stroka(1, "S5", "a" * 16, pok(0.2, 1.0, -3.0, 50.0)), reestr_stroka(2, "S5", "b" * 16, S5R),
@@ -104,7 +110,7 @@ def test_tablica_izvestnyj_otvet(dve_otkrytyh):
     assert "Планка: кр.8 0; отб. —" in a
     mp, planka = OT._tablica_okna(OT._pary(*dve_otkrytyh), "R", REAL_POK)[1]["kr8"]    # прежнее «разр. 50,0 / планка 1» — на уровне функции
     assert OT._m(mp) == "50,0" and planka == 1
-    assert "Попыток S5: 2 + 62 прежних = 64" in t and "Попыток S6: 1 + 74 прежних = 75" in t   # разные хэши: строка-повтор не считается
+    assert "  S5: этап «Ц» 2; до этапа «Ц» 62 = 64" in t and "  S6: этап «Ц» 1; до этапа «Ц» 74 = 75" in t   # было «Попыток S5: 2 + 62 прежних = 64»
     assert "Открытий: S5 1, S6 1" in t
     assert "Знак разр.=пров. S5: 1 из 1" in t and "Знак разр.=пров. S6: 1 из 1" in t
 
@@ -116,17 +122,17 @@ def test_dsr_po_kontraktu(dve_otkrytyh):
     ozh_prov = REAL_POK.dsr(0.32 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0)           # одно открытие: SR0 = 0
     assert 0.0 < ozh_razr < 1.0 and 0.0 < ozh_prov < 1.0
     t = tablica(reestr, vorota).split("\n")
-    assert f"DSR разр.: S5 {OT._s(ozh_razr)}; S6 —" in t                                      # у S6 одна строка Ц: дисперсия не определена
+    assert kletki(t, "DSR разр.")[:2] == [OT._s(ozh_razr), "—"]                                # у S6 одна строка Ц: дисперсия не определена (было «DSR разр.: S5 …; S6 —»)
     s6 = REAL_POK.dsr(1.03 / math.sqrt(1000 / L_V), 1000, 0.0, 3.0, 1, 0.0)
-    assert f"DSR пров.: S5 {OT._s(ozh_prov)}; S6 {OT._s(s6)}" in t
+    assert kletki(t, "DSR пров. N откр")[:2] == [OT._s(ozh_prov), OT._s(s6)]                    # было «DSR пров.: S5 …; S6 …»
 
 
 def test_chislo_popytok_rastet_s_hashami_a_ne_strokami(dve_otkrytyh):
     reestr, vorota = dve_otkrytyh
     t1 = tablica(reestr + [reestr_stroka(5, "S5", "b" * 16, S5R)], vorota)
-    assert "Попыток S5: 2 + 62 прежних = 64" in t1
+    assert "  S5: этап «Ц» 2; до этапа «Ц» 62 = 64" in t1                                     # было «Попыток S5: 2 + 62 прежних = 64»
     t2 = tablica(reestr + [reestr_stroka(5, "S5", "d" * 16, S5R)], vorota)
-    assert "Попыток S5: 3 + 62 прежних = 65" in t2
+    assert "  S5: этап «Ц» 3; до этапа «Ц» 62 = 65" in t2
 
 
 def test_bez_otkrytij_pochertki_i_luchshij_po_razrabotke():
@@ -137,14 +143,14 @@ def test_bez_otkrytij_pochertki_i_luchshij_po_razrabotke():
     assert stroka_tablicy("Мера, %", "50,0", "15,0", "—", "—") in b
     assert stroka_tablicy("№ варианта", "№2", "№3", "—", "—") in b
     assert stroka_tablicy("Шарп", "—", "—", "—", "—") in a and stroka_tablicy("№ варианта", "—", "—", "—", "—") in a
-    assert "Открытий: S5 0, S6 0" in t and "Знак разр.=пров. S5: —" in t and "DSR пров.: S5 —; S6 —" in t
+    assert "Открытий: S5 0, S6 0" in t and "Знак разр.=пров. S5: —" in t and kletki(t, "DSR пров. N откр") == ["—"] * 4   # было «DSR пров.: S5 —; S6 —»
     assert "Мера пары, %: кр.8 —; отб. —" in t and "Планка: кр.8 —; отб. —" in t   # «пров.» — тире, как было
     assert stroka_tablicy("Шарп", "—", "—", "—", "—") in jf and stroka_tablicy("Дней", "—", "—", "—", "—") in jf   # было «S5: —», «S6: —»
 
 
 def test_pustoj_reestr_ne_padaet():
     t = tablica([], [])
-    assert "Попыток S5: 0 + 62 прежних = 62" in t and "Попыток S6: 0 + 74 прежних = 74" in t
+    assert "  S5: этап «Ц» 0; до этапа «Ц» 62 = 62" in t and "  S6: этап «Ц» 0; до этапа «Ц» 74 = 74" in t   # было «Попыток S5: 0 + 62 прежних = 62»
     assert all(len(s) <= 60 for s in t.split("\n"))
 
 
@@ -185,7 +191,7 @@ def test_novye_stroki_zadnim_chislom_i_prosmotry():
     t = tablica(reestr, vorota, prosmotry={"S5": 145, "S6": 261, "prochie": 0}).split("\n")
     assert "Лучшая по проверке (выбрана задним числом):" in t and "  S5 №2 мера V 29,7; S6 —" in t   # мера V № 2: (1,28 − 0,9)/1,28; № 1: 75 %
     assert "Просмотров вне реестра: S5 145, S6 261 (всего 406)" in t
-    assert "Попыток всего с просмотрами: S5 209, S6 336" in t                                        # 2 + 62 + 145; 1 + 74 + 261
+    assert "  S5: этап «Ц» 2; до этапа «Ц» 62; просмотры 145 = 209" in t and "  S6: этап «Ц» 1; до этапа «Ц» 74; просмотры 261 = 336" in t   # 2 + 62 + 145; 1 + 74 + 261
     assert "Просмотров вне реестра: —" in tablica(reestr, vorota).split("\n")
     assert max(len(s) for s in t) <= 60
     assert OT.luchshij_po_proverke(vorota, "S6") is None
@@ -256,7 +262,8 @@ def test_shirina_61_znak_otkaz():
 def test_shirina_stolbcov_16_i_11():
     assert (OT.SHIRINA, OT.W0, OT.WC) == (60, 16, 11) and OT.W0 + 4 * OT.WC <= OT.SHIRINA
     t = tablica(*[[reestr_stroka(1, "S5", "a" * 16, S5R)], []]).split("\n")
-    assert len(t[1]) == 60 and t[1].startswith("показатель")
+    zag = next(s for s in t if s.startswith("показатель"))                 # было t[1]: теперь выше — шапка-легенда
+    assert len(zag) == 60 and t.index(zag) == 8 + 2                        # 8 строк легенды, пустая, заголовок таблицы
 
 
 def test_zapyataya_i_otsutstvie_tochki_v_chislah(dve_otkrytyh):
@@ -273,5 +280,5 @@ def test_komanda_otchet_pishet_fajl_do_60(tmp_path, dve_otkrytyh, capsys):
     kod = C.main(["--otchet"], papka=tmp_path, dannye=P.Dannye(), pokaz=P.Pokaz())
     out = capsys.readouterr().out
     f = (tmp_path / "otchet.md").read_text(encoding="utf-8")
-    assert kod == 0 and "Шарп" in out and "Попыток S5: 2 + 62 прежних = 64" in out
+    assert kod == 0 and "Шарп" in out and "  S5: этап «Ц» 2; до этапа «Ц» 62; просмотры 0 = 64" in out
     assert max(len(s) for s in f.split("\n")) <= 60 and f.startswith("# Таблица владельца") and "```" in f

@@ -63,14 +63,14 @@ v,gruppa,imya,pokazatel,znachenie
 1,butstrap_blochnyj,-,p50,1.116717
 1,butstrap_blochnyj,-,p95,2.295577
 1,vklad_sdelok,-,sdelok,746
-1,vklad_sdelok,-,k1,8
+1,vklad_sdelok,-,k1,7
 1,vklad_sdelok,-,k5,38
 1,vklad_sdelok,-,summa_rezultatov,3.785794
 1,vklad_sdelok,-,summa_net,3.785794
-1,vklad_sdelok,-,dolya_1,0.511460
+1,vklad_sdelok,-,dolya_1,0.467477
 1,vklad_sdelok,-,dolya_5,0.954325
 1,vklad_sdelok,-,sharpe_bez_luchshej,1.018324
-1,vklad_sdelok,-,sharpe_bez_1,0.727821
+1,vklad_sdelok,-,sharpe_bez_1,0.799669
 1,spravochno,-,sharpe_osnovnoj,0.977237
 1,spravochno,-,sharpe_diss,0.974993
 1,spravochno,-,sharpe_bez_stavki,1.081263

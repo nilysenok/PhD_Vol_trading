@@ -118,6 +118,28 @@ def _chisla_strategii(s, lo, vo, papka, dannye, dvizhok, variant, stavka, puti):
     return rez
 
 
+def _peresch(peresch, lo):
+    """Строка пересчёта-просмотра `peresch.csv` варианта (хэш@sha_koda[:8] строки реестра) или None."""
+    kl = f"{lo['hash']}@{lo['sha_koda'][:8]}"
+    nashli = [r for r in peresch if r["strategiya"] == lo["strategiya"] and r["hash"] == kl]
+    return nashli[-1] if nashli else None
+
+
+def _stroki_peresch(c):
+    """Пометки кода: числа проверки открытия прежним кодом — «без див.», рядом пересчёт-просмотр «с див.»."""
+    s, lo, vo, pe = c["s"], c["lo"], c["vo"], c["pere"]
+    staryj = vo.get("sha_koda") != lo.get("sha_koda")
+    t = [f"Числа проверки V — открытие № {vo['nomer_otkrytiya']} (строка vorota {vo['nomer']}), код {str(vo.get('sha_koda'))[:8]}"
+         + (" БЕЗ дивидендов; разработка R — текущим кодом (с дивидендами, вход перед отсечкой запрещён)." if staryj else ", с дивидендами."), ""]
+    if staryj:
+        if pe is None:
+            return t + ["Пересчёта-просмотра с дивидендами в `cel/peresch.csv` нет.", ""]
+        p = _pok(pe, "V")
+        t += [f"Тот же вариант с дивидендами (просмотр, не открытие; `cel/peresch.csv`, строка {pe['nomer']}):", "```",
+              TX.stroka(f"Шарп {TX.z(p['sharpe_ew'])}; мера, %: {TX.z(100 * PK.mera(s, p), 1)}"), "```", ""]
+    return t
+
+
 def _blok_md(c, dsr):
     """Строки раздела md одной стратегии."""
     s, lo, vo, op = c["s"], c["lo"], c["vo"], c["op"]
@@ -127,7 +149,7 @@ def _blok_md(c, dsr):
     vk, sp, bz = c["vk"], c["sp"], sorted(c["bez"], key=lambda t: t[1])
     dr, nR, dv, nV = dsr
     t = [f"## {s}: вариант № {lo['nomer']} (хэш {lo['hash']}, открытие {vo['nomer_otkrytiya']}, {op['tf']})", "", "### 1. Правила словами (заготовка для 2.3)", ""]
-    t += TX.pravila_slovami(op) + ["", "### 2. Таблица 17 бумаг", "", "Проверка V, 03.01.2022–03.02.2026 (доходность и сделки — в год, сумма — за период):", "```"]
+    t += _stroki_peresch(c) + TX.pravila_slovami(op) + ["", "### 2. Таблица 17 бумаг", "", "Проверка V, 03.01.2022–03.02.2026 (доходность и сделки — в год, сумма — за период):", "```"]
     t += TX.tablica_bumag(c["pbV"], c["srV"]) + ["```", "Разработка R, 2015–2021:", "```"] + TX.tablica_bumag(c["pbR"], c["srR"]) + ["```", ""]
     t += c["sverki"] + ["", "### 3. Шарп по годам", "", "Срез общего ряда портфеля по календарному году, шкала √(n/L). Дох. — Σ ряда за срез; *янв–фев 2026: "
                         "мало дней, только смотреть, не год.", "```"] + TX.tablica_godov(c["gR"], c["gV"], c["itR"], c["itV"]) + ["```"]
@@ -157,10 +179,11 @@ def _tekst_vklada(vk, sp):
 def _blok_sosedej(c, ustoj_stroki):
     """Раздел «Сдвиг параметров на шаг» одной стратегии (строки `ustoj_prosmotry.csv` базы)."""
     s, lo = c["s"], c["lo"]
-    st = [r for r in ustoj_stroki if r["nomer"] == lo["nomer"]]
-    t = [f"### {s}: соседи базы № {lo['nomer']}", ""]
+    nb = c["vo"]["nomer"]  # строка реестра, под которой вариант открыт: просмотры устойчивости записаны под ней
+    st = [r for r in ustoj_stroki if r["nomer"] == nb]
+    t = [f"### {s}: соседи базы № {nb}", ""]
     if not st:
-        return t + ["Не запускалось (нужны разрешение дирижёра в `cel/propuska_ustoj.csv` и команда `--ustoj " + lo["nomer"] + "`).", ""]
+        return t + ["Не запускалось (нужны разрешение дирижёра в `cel/propuska_ustoj.csv` и команда `--ustoj " + nb + "`).", ""]
     n, d0, dz = US.svodka_sosedej(st, RE.chislo(c["vo"]["V_sharpe_ew"]))
     return t + ["```"] + TX.tablica_sosedej(st, c["vo"]) + ["```", f"Соседей {n}; с Шарпом V > 0 — {TX.z(100 * d0, 1)} %; с тем же знаком, что у базы — "
                                                         f"{TX.z(100 * dz, 1)} %.", ""]
@@ -169,7 +192,7 @@ def _blok_sosedej(c, ustoj_stroki):
 def _para(chisla):
     c5, c6 = chisla["S5"], chisla["S6"]
     pok = {w: {s: _pok(chisla[s]["lo"], "R") if w == "R" else _pok(chisla[s]["vo"], w) for s in chisla} for w in ("R", "V", "V25")}
-    t = ["## Пара S5 × S6", "", "Лучшая пара — наименьшая `R_mera` среди открытых (константа, выбор по разработке; V и V25 в выборе не участвуют).", "```"]
+    t = ["## Пара S5 × S6", "", "Пара отбора — наименьшая `R_mera` среди открытий с № 9 (карточка C10 п. 7; V и V25 в выборе не участвуют).", "```"]
     t.append(TX.stroka("Мера пары, %: " + "; ".join(f"{w} {TX.z(100 * PK.mera_pary(pok[w]['S5'], pok[w]['S6']), 1)}" for w in pok)))
     t.append(TX.stroka("Планка: " + "; ".join(f"{w} {PK.planka(pok[w]['S5'], pok[w]['S6'])}" for w in pok)))
     t.append(TX.stroka(f"S5 № {c5['lo']['nomer']}, S6 № {c6['lo']['nomer']}"))
@@ -184,12 +207,17 @@ def sobrat(papka=CEL, dannye=None, dvizhok=None, variant=None, puti=None, stavka
     reestr, vorota = RE.chitat(papka), RE.chitat_csv(VO.put_vorot(papka))
     ustoj_stroki = RE.chitat_csv(US.put_prosmotrov(papka))
     stavka = dannye.stavka("proverka", puti=puti) if stavka is None else stavka
+    pere_put = Path(papka) / "peresch.csv"
+    peresch = RE.chitat_csv(pere_put) if pere_put.exists() else []
     chisla, fajly = {}, {}
     for s in ("S5", "S6"):
-        lo, vo = OT.vybor(reestr, vorota, s)
+        lo, vo = OT.vybor_otbora(reestr, vorota, s)  # пара отбора (карточка C10 п. 7): lo — последняя строка реестра (текущий код), vo — открытие
+        if vo is None:
+            lo, vo = OT.vybor(reestr, vorota, s)
         if vo is None:
             raise ErrorSborki(f"{s}: открытых вариантов нет — лучший вариант не определён")
         chisla[s] = _chisla_strategii(s, lo, vo, papka, dannye, dvizhok, variant, stavka, puti)
+        chisla[s]["pere"] = _peresch(peresch, lo)
         c = chisla[s]
         fajly.update(_tablicy_csv(s, c["pbR"], c["srR"], c["pbV"], c["srV"], c["gR"], c["gV"], c["itR"], c["itV"], c["bez"], c["boot"], c["vk"], c["sp"]))
     md = ["# Лучший вариант: пакет для раздела 2.3 (этап «Ц»)", "", "Сгенерировано `scripts/diap/luchshij_c.py --luchshij` из сохранённых открытий `cel/vorota/<№>/` и разработки "

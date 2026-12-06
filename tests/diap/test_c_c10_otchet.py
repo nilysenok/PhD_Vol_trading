@@ -78,8 +78,8 @@ def test_otbor_beret_posledniuyu_stroku_pary_a_ne_stroku_otkrytiya():
     t = tab(reestr, vorota)
     razr = t[t.index("Разработка 2015–2021"):]
     yacheyka = lambda stroki, metka: next(x for x in stroki if x.startswith(metka))[16 + 22:16 + 33].strip()   # noqa: E731 — 3-я колонка (S5 отб.)
-    assert yacheyka(razr, "№ варианта") == "№6" and yacheyka(razr, "Шарп") == "0,90"
-    assert yacheyka(t, "№ варианта") == "№6"
+    assert yacheyka(razr, "№ варианта") == "№4" and yacheyka(razr, "Шарп") == "0,90"   # числа — последней строки пары (6); номер — строка, под которой открыто (4)
+    assert yacheyka(t, "№ варианта") == "№4"                                              # было «№6»: в таблицах проверки — строка открытия (Ц12в, п. 2)
 
 
 def test_mutaciya_otbor_po_stroke_otkrytiya_lovitsya(monkeypatch):
@@ -190,8 +190,11 @@ def test_sdvig_vyhoda_min_max_po_strokam_ustojchivosti_bazy():
            {"strategiya": "S5", "hash_bazy": h, "parametr": "vremya_vyhoda", "V_sharpe_ew": ""},   # нет числа
            {"strategiya": "S5", "hash_bazy": "z" * 16, "parametr": "vremya_vyhoda", "V_sharpe_ew": "7"}]   # чужая база
     t = tab(reestr, vorota, ustoj_stroki=ust)
-    assert "Сдвиг выхода ± бар: мин … макс (Шарп V)" in t and "  S5 кр.8: -0,10 … 0,50" in t
-    assert "  S6 кр.8: не запускалось" in t and "  S5 отб.: не запускалось" in t
+    i = t.index("Сдвиг выхода ± бар: мин … макс (Шарп V)")                              # было «  S5 кр.8: -0,10 … 0,50» одним склеенным диапазоном
+    assert t[i + 1:i + 4] == ["  S5 кр.8 (база 0,32):", "    выход ночного правила: 0,30 … 0,50", "    выход второго правила: -0,10 … -0,10"]
+    assert t[i + 4:i + 6] == ["  S6 кр.8 (база 1,03): не считалось —", "    соседи считались только для пар отбора; прежний код"]
+    assert "  S5 отб. (база 0,40): не запускалось" in t                                      # у отбора база есть (открытие 9), строк соседей нет
+    assert DOP.sdvig_vyhoda(ust, "S5", h, "nochnoe") == (0.3, 0.5) and DOP.sdvig_vyhoda(ust, "S5", h, "vtoroe") == (-0.1, -0.1)
     assert DOP.sdvig_vyhoda(None, "S5", h) is None and DOP.sdvig_vyhoda(ust, "S6", h) is None
 
 
@@ -345,3 +348,84 @@ def test_sosedi_stop_pct_predel_nochi_i_urovni_r3():
     assert any(s["opisanie"]["urovni"] == ["R3"] for s in s5)                            # у R2 теперь есть сосед R3
     s5 = LU.sosedi(VA.normalizovat(dict(B5, urovni=["R3"])))
     assert [s["opisanie"]["urovni"] for s in s5 if s["parametr"] == "urovni"] == [["R2"]]   # у R3 — только R2, вверх соседа нет, без падения
+
+
+# ---------- Ц12в: правка таблицы владельца по разбору Ц12а ----------
+
+import c_otchet_tab as TB  # noqa: E402
+
+
+def peresch_stroka(nomer, nom_otk, s, h, sha8, pv):
+    """Строка `cel/peresch.csv` настоящего формата: хэш — `<хэш>@<sha8>` (разбор Ц12а, дефект 1)."""
+    return dict(vor(nomer, nom_otk, s, h + "@" + sha8, pv), nomer_otkrytiya_bazy=str(nom_otk))
+
+
+def test_tablica_v_nahodit_peresch_s_hashem_do_sobaki_i_mutaciya_lovitsya(monkeypatch):
+    reestr, vorota = dve_pary()
+    per = [peresch_stroka(9, 1, "S5", "b" * 16, "4f8d628f", pok(0.25, 1.0, -2.0, 50.0, n=1000))]
+    i = "Круг 8: как открыто / с дивидендами"
+
+    def prover():
+        t = tab(reestr, vorota, peresch=per)
+        assert yach("Шарп", "0,32", "0,25", "1,03", "—") in t[t.index(i):]                  # хэш в файле с «@», в vorota — чистый
+        assert "пересчёт кодом 4f8d628f" in t                                              # код пересчёта не текущий (sha-1): число печатается с пометкой
+    prover()
+    per.append(peresch_stroka(10, 1, "S5", "b" * 16, "4f8d628f", pok(0.10, 1.0, -2.0, 50.0, n=1000)))   # последняя строка варианта
+    assert yach("Шарп", "0,32", "0,10", "1,03", "—") in tab(reestr, vorota, peresch=per)
+    per.pop()
+    assert "пересчёт кодом sha-1" not in tab(reestr, vorota, peresch=[peresch_stroka(9, 1, "S5", "b" * 16, "sha-1", pok(0.25, 1.0, -2.0, 50.0))])
+    monkeypatch.setattr(TB, "peresch_posl", lambda p: {(x["strategiya"], x["hash"]): x for x in (p or [])})   # мутант: поиск по хэшу целиком
+    with pytest.raises(AssertionError):
+        prover()
+
+
+def otbor_prezhnim_kodom():
+    """Пара отбора: S5 открыт прежним кодом (открытие 9) и пересчитан с дивидендами (строка реестра 6 — повтор новым кодом), S6 — текущим."""
+    reestr, vorota = dve_pary()
+    reestr.append(rst(6, "S5", "d" * 16, pok(0.45, 1.5, -2.0, 55.0)))
+    vorota[2]["sha_koda"] = STARYJ
+    return reestr, vorota, [peresch_stroka(11, 9, "S5", "d" * 16, "abcd1234", pok(0.35, 1.6, -2.0, 55.0, n=1000))]
+
+
+def test_tablica_otbora_i_mera_pary_otbora_s_dividendami_izvestnyj_otvet(monkeypatch):
+    reestr, vorota, per = otbor_prezhnim_kodom()
+    i = "Отбор: как открыто / с дивидендами"
+    t = tab(reestr, vorota, peresch=per)
+    assert yach("Шарп", "0,40", "0,35", "1,20", "1,20") in t[t.index(i):]                  # S6 открыт текущим кодом: «с див.» — его открытие
+    assert "пересчёт кодом abcd1234" in t[t.index(i):]
+    a, b = OT._pok(per[0], "V"), OT._pok(vorota[3], "V")
+    assert f"Мера пары отбора с дивидендами, %: {OT._m(P.Pokaz.mera_pary(a, b))}" in t
+    assert f"Планка с дивидендами: кр.8 —; отб. {P.Pokaz.planka(a, b)}" in t               # кр.8 без пересчёта — тире
+    assert OT._m(P.Pokaz.mera_pary(a, b)) != OT._m(P.Pokaz.mera_pary(OT._pok(vorota[2], "V"), b))   # число с дивидендами отличается от открытого
+    bez = tab(reestr, vorota)
+    assert i not in bez and "Мера пары отбора с дивидендами, %: —" in bez                   # нет пересчёта — таблицы нет, мера пары неизвестна, не открытая
+    monkeypatch.setattr(TB, "s_div", lambda para, sha, po: (OT._pok(para[1], "V"), None))     # мутант: числа открытия вместо пересчёта
+    with pytest.raises(AssertionError):
+        assert f"Мера пары отбора с дивидендами, %: {OT._m(P.Pokaz.mera_pary(a, b))}" in tab(reestr, vorota, peresch=per)
+
+
+def test_nomera_otkrytij_stroka_reestra_i_povtor_novym_kodom():
+    reestr, vorota = dve_pary()
+    assert "Открытие №: 1, 2, 9, 10" in tab(reestr, vorota)                                 # отдельной строкой; «№» только у строки реестра
+    assert not any("№9" in x or "№10" in x for x in tab(reestr, vorota)[:50] if x.startswith("После"))
+    reestr.append(rst(6, "S5", "b" * 16, pok(0.80, 1.8, -1.9, 57.8)))                       # повтор варианта кр.8 (строка 2) новым кодом
+    t = tab(reestr, vorota)
+    r = t[t.index("Разработка 2015–2021"):]
+    assert yach("№ варианта", "№2", "№3", "№4", "№5") in r and yach("Шарп", "0,80", "2,06", "0,50", "1,50") in r   # числа нового кода, номер — открытия
+    assert "Повтор новым кодом: стр. реестра" in r and "  S5 кр.8 6" in r
+    assert "S5 кр.8 прежним кодом: Шарп 0,64; мера 50,0" in r                               # прежние числа круга 8 — строкой ниже
+    assert not any(x.startswith("S5 отб. прежним") for x in r)                               # отбор открыт текущим кодом: повтора нет
+
+
+def test_legenda_5_8_strok_i_podpisi_dsr_i_zadnim_chislom_po_vsem_otkrytiyam():
+    t = tab(*dve_pary())
+    assert 5 <= len(TB.legenda()) <= 8 and t[:len(TB.legenda())] == TB.legenda()
+    shapka = "\n".join(t[:8])
+    for chast in ("кр.8 — итог вне выборки (открытия 1–8)", "отб. — отбор после просмотра проверки (открытия с 9)", "Отст. — отставание от цели, %",
+                  "Мера — наибольшее отставание", "6 — все не хуже цели", "DSR — вероятность", "PSR — то же", "срез дневного ряда проверки, 05.01–03.02"):
+        assert chast in shapka, chast
+    assert "DSR при N попыток (разр. — разработка, пров. — проверка)" in t and not any(x.startswith("Круг 8 (до просмотра") for x in t)
+    reestr = [rst(i, "S5", chr(96 + i) * 16, pok(0.2 + 0.01 * i, 1.0, -3.0, 50.0)) for i in range(1, 13)]
+    vorota = [vor(i, i, "S5", chr(96 + i) * 16, pok(0.1 * i, 1.8, -1.9, 57.8, n=1000)) for i in range(1, 13)]
+    t = tab(reestr, vorota)
+    assert "  S5 №12 мера V" in "\n".join(t) and "  среди всех 12 открытий (S5 12, S6 0)" in t       # лучший — открытие 12, не только открытия 1–8

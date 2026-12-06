@@ -172,7 +172,7 @@ def test_skvoznoj_run_propusk_vorota_otchet_check(mir, monkeypatch, capsys):
     capsys.readouterr()
     assert C.main(["--otchet"], papka=cel, **kw) == 0
     t = capsys.readouterr().out
-    assert max(len(s) for s in t.split("\n")) <= 60 and "Открытий: S5 1, S6 1" in t and "Попыток S5: 2 + 62 прежних = 64" in t
+    assert max(len(s) for s in t.split("\n")) <= 60 and "Открытий: S5 1, S6 1" in t and "  S5: этап «Ц» 2; до этапа «Ц» 62; просмотры 0 = 64" in t
     assert (cel / "otchet.md").exists()
     assert C.main(["--check"], papka=cel, **kw) == 0
     out = capsys.readouterr().out
