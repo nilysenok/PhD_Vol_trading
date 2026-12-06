@@ -1,0 +1,410 @@
+{
+ "v": 1,
+ "kartochka": "C7d",
+ "krug": 7,
+ "dopusk": [
+  [
+   "R_vhodov",
+   ">=",
+   200
+  ]
+ ],
+ "varianty": [
+  {
+   "nomer": 1013,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.11,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1015,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": "po_trendu",
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.16,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1016,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": "vyshe",
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.14,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1028,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": 2.0,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.15,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "M10",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "10:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1037,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.11,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": 1.0,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1038,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.11,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": 2.0,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1039,
+   "opisanie": {
+    "cel_atr": 2.0,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.11,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1040,
+   "opisanie": {
+    "cel_atr": 3.0,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.12,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": 1.0,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": null,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1041,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.14,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": 3,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1042,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.12,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": 5,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/17",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  },
+  {
+   "nomer": 1043,
+   "opisanie": {
+    "cel_atr": null,
+    "derzhat_dnej": 1,
+    "dopusk_bumagi": null,
+    "filtr_obem": null,
+    "filtr_rynok": null,
+    "filtr_shirina": null,
+    "filtr_trend": null,
+    "maks_barov": null,
+    "okno_vhoda": [
+     "10:00",
+     "17:00"
+    ],
+    "perenos": true,
+    "podtverzhdenie": true,
+    "razmer": 0.03,
+    "rezhim": "proboj",
+    "rynok_sma": 200,
+    "stop_atr": null,
+    "storony": "long",
+    "strategiya": "S5",
+    "tf": "H1",
+    "top_n": 5,
+    "trend_sma": 200,
+    "urovni": [
+     "R2"
+    ],
+    "v": 1,
+    "ves": "1/N",
+    "vremya_vyhoda": "18:00",
+    "vybor": null,
+    "vyhod_uroven": false
+   }
+  }
+ ]
+}
