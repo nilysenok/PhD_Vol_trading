@@ -18,16 +18,16 @@
 
 ```python
 import pandas as pd
-d = pd.read_parquet("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_POTERI_full_h22.parquet")
+d = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_POTERI_full_h22.parquet")
 A = d[d["v_m17"]].groupby("ticker")["loss"].mean().mean()                      # чтение А: 0.901400
 B = d[d["v_m17"] & d["tp_le_2025"]].groupby("ticker")["loss"].mean().mean()   # чтение Б: 0.904356
-t = pd.read_parquet("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_POTERI_T2019_h22.parquet")
+t = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_POTERI_T2019_h22.parquet")
 T = t[t["v_m17"]].groupby("ticker")["loss"].mean().mean()                      # тест 2019: 0.462513
 ```
 
 Ряд d_t для теста Дибольда — Мариано собирается по двум файлам потерь так же, как у базовой (общие строки окна М17, вес строки 1 / (17 · n бумаги)); готовая таблица теста против K11.Jl15 — `../DM_S_K11.csv`, `../ITOG.md`, раздел «Сравнение с K11.Jl15 и другими версиями».
 
-Контроль М17 по ряду прогнозов `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet` (функции проекта): 0.901400.
+Контроль М17 по ряду прогнозов `docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet` (функции проекта): 0.901400.
 
 ## Строка сравнения: K11.Jl15 (прежняя базовая, до 06.12.2026)
 
@@ -35,9 +35,26 @@ T = t[t["v_m17"]].groupby("ticker")["loss"].mean().mean()                      #
 
 ```python
 import pandas as pd
-d = pd.read_parquet("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_POTERI_full_h22.parquet")
+d = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_POTERI_full_h22.parquet")
 A = d[d["v_m17"]].groupby("ticker")["loss"].mean().mean()  # чтение А: 0.882000
 ```
+
+## Ряд d_t для теста Дибольда — Мариано: K14.W62 против K11.Jl15
+
+Ряд d_t собирается по двум файлам потерь в одной схеме: `a` — версия (базовая K14.L6250.J5-6-8-10-12.W62.U125), `b` — база сравнения (K11.Jl15); общие строки окна М17 (`v_m17` у обоих), вес строки 1 / (17 · n бумаги), сумма по бумагам даты. Сумма ряда равна М17(b) − М17(a) на общих строках: так ряд строит `stat/core.py` (`d_series`); лаг и поправку задаёт выбранный вариант теста, готовые статистики — `../DM_S_K11.csv`, `../ITOG.md`. Пример исполняется целиком из корня репозитория (h22, full):
+
+```python
+import pandas as pd
+a = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_POTERI_full_h22.parquet")
+b = pd.read_parquet("docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_POTERI_full_h22.parquet")
+m = a.merge(b, on=["ticker", "date"], suffixes=("_a", "_b"))
+m = m[m["v_m17_a"] & m["v_m17_b"]]
+n = m.groupby("ticker")["loss_a"].transform("size")
+d_t = ((m["loss_b"] - m["loss_a"]) / (17 * n)).groupby(m["date"]).sum().sort_index()
+print(len(d_t), d_t.sum())  # 2325 -0.019400
+```
+
+Сумма ряда -0.019400 — «разность_М17» строки «full 2017–2025, проект, h22» в `../DM_S_K11.csv`; «+» — версия лучше базы сравнения.
 
 ## sha256
 

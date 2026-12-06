@@ -89,8 +89,7 @@ def test_mutant_2026_row_counted_is_caught(monkeypatch):
 def test_view_and_csv_of_pack_do_not_count_no_2026(built):
     for vid, d in built.items():
         u = pd.read_csv(d / "PERIOD_USTOJCH.csv", comment="#")
-        if vid != OLD:  # у K11.Jl15 строки «без фильтра» 2026 нет — отступление автора, см. xfail-тест ниже
-            assert (u["исключено"].astype(str) == "2026").sum() == 2  # строка есть в таблице (с фильтром и без), но в счёт не входит
+        assert (u["исключено"].astype(str) == "2026").sum() == 2  # строка есть в таблице (с фильтром и без), но в счёт не входит (как в 027964b2c, для всех версий)
         assert ((u["исключено"].astype(str) == "2026") & (u["фильтр"] == S.FILTERS[0])).sum() == 1
         c = VT.counts(u)
         assert set(c[c["исключения"] == "год"]["всего"]) == {9} and set(c[c["исключения"] == "бумага"]["всего"]) == {17}
@@ -98,7 +97,6 @@ def test_view_and_csv_of_pack_do_not_count_no_2026(built):
 
 
 @needs
-@pytest.mark.xfail(strict=True, reason="ОТСТУПЛЕНИЕ АВТОРА: пакет K11.Jl15 (SRAVN_K11) собран по сохранённому ряду 2026 без столбца f_nof — строки «без фильтра» 2026 в PERIOD_USTOJCH и М17_без_замен_А за 2026 нет (до блока 11 в ITOG2 были)")
 def test_comparison_pack_k11_keeps_both_2026_rows_and_no_replacement_numbers(built):
     u = pd.read_csv(built[OLD] / "PERIOD_USTOJCH.csv", comment="#")
     assert (u["исключено"].astype(str) == "2026").sum() == 2
@@ -113,7 +111,7 @@ def test_series_2026_have_no_dates_after_limit_and_check_catches_tamper(built, t
             for z in (pd.read_parquet(d / "ryady_2026" / R26.name(vid, h, "parquet")), pd.read_csv(d / "ryady_2026" / R26.name(vid, h, "csv"), parse_dates=["date", "tp"])):
                 assert (z["date"].dt.year == 2026).all() and z["date"].max() <= P.LAST and z["tp"].max() <= P.LAST, (vid, h)
         if vid == OLD:
-            continue  # проверка `check` на лишний байт — тот же код для всех версий; прежний тест её гонял на двух версиях (базовая и вторая клетка), время набора ограничено
+            continue  # перебор «лишний байт» для K11.Jl15 — тот же код, вынесен ради времени (хук 60 с) в `test_gl3v_harj_paket_k11_bajt_2026.py`, не убран
         # README содержит путь каталога выхода (`shown`), поэтому сверка идёт на месте сборки, а не на копии
         assert VR.check(vid, CASES[vid], d) == 0
         for rel in (f"ryady_2026/{R26.name(vid, 1, 'csv')}", "ryady_2026/README.md", "DM_S_BAZOVOJ.csv", "PERIOD_FILTR_GODA.csv", "USTOJCH_DO2025.csv"):

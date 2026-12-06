@@ -67,12 +67,12 @@ def run_example(src: str) -> dict:
 
 
 def example_blocks(path) -> list:
-    return [b for b in re.findall(r"```python\n(.*?)```", path.read_text(encoding="utf-8"), flags=re.S) if "v_m17" in b]
+    return [b for b in re.findall(r"```python\n(.*?)```", path.read_text(encoding="utf-8"), flags=re.S) if "v_m17" in b and "merge" not in b]
 
 
 @pytest.mark.parametrize("path,n", [(README, 2), (TEXTS["SRAVN_K11/README.md"], 1)], ids=["ITOG2", "SRAVN_K11"])
 def test_readme_example_runs_and_numbers_in_comments_equal_run(monkeypatch, path, n):
-    """Прежний тест исполнял пример d_t из README; примера d_t в README теперь нет (см. ниже), исполняются примеры чтения файлов потерь: числа в комментариях равны запуску, мутант без определения `d` — NameError."""
+    """Примеры чтения файлов потерь из README исполняются: числа в комментариях равны запуску, мутант без определения `d` — NameError (пример d_t — в тесте ниже)."""
     monkeypatch.chdir(S.ROOT)
     blocks = example_blocks(path)
     assert len(blocks) == n
@@ -84,6 +84,29 @@ def test_readme_example_runs_and_numbers_in_comments_equal_run(monkeypatch, path
         assert broken != b
         with pytest.raises(NameError):
             run_example(broken)  # мутант: пример без определения `d` — NameError, как в исходной ошибке
+
+
+def test_readme_example_d_series_runs_and_sum_equals_m17_difference(monkeypatch):
+    """Прежний тест (027964b2c) исполнял пример d_t из README и сверял сумму с М17; теперь пример (К8): K14.W62 (`a`) против K11.Jl15 (`b`): сумма = М17(b) − М17(a) = «разность_М17» в `DM_S_K11.csv`;
+    числа в комментарии равны запуску; мутанты: без определения `a` или `b` — NameError, перепутанный знак — сумма не равна записи."""
+    monkeypatch.chdir(S.ROOT)
+    blocks = [b for b in re.findall(r"```python\n(.*?)```", README.read_text(encoding="utf-8"), flags=re.S) if "d_t" in b and "merge" in b]
+    assert len(blocks) == 1
+    ns = run_example(blocks[0])
+    a, b = ns["a"], ns["b"]
+    m17 = lambda x: x[x["v_m17"]].groupby("ticker")["loss"].mean().mean()  # noqa: E731
+    dm = pd.read_csv(S.DOCS / "DM_S_K11.csv", comment="#")
+    rec = dm[(dm["окно"] == "full 2017–2025") & (dm["вариант"] == "проект") & (dm["h"] == 22)]["разность_М17"].iloc[0]
+    assert ns["d_t"].sum() == pytest.approx(m17(b) - m17(a), rel=1e-9) == pytest.approx(rec, rel=1e-9)
+    said = re.search(r"print\(len\(d_t\), d_t.sum\(\)\)\s+# (\d+) (-?[0-9.]+)", blocks[0]).groups()
+    assert int(said[0]) == len(ns["d_t"]) and float(said[1]) == pytest.approx(ns["d_t"].sum(), abs=5e-7)  # числа в комментарии равны запуску
+    for name in ("a", "b"):
+        broken = re.sub(rf"^{name} = pd\.read_parquet\(.*\)\n", "", blocks[0], count=1, flags=re.M)
+        assert broken != blocks[0]
+        with pytest.raises(NameError):
+            run_example(broken)  # мутант: пример без определения `a` / `b` — NameError, как в исходной ошибке
+    flipped = run_example(blocks[0].replace('(m["loss_b"] - m["loss_a"])', '(m["loss_a"] - m["loss_b"])'))["d_t"].sum()
+    assert flipped == pytest.approx(-ns["d_t"].sum()) and not np.isclose(flipped, rec)  # мутант: перепутан знак
 
 
 def d_series(a: pd.DataFrame, b: pd.DataFrame) -> pd.Series:

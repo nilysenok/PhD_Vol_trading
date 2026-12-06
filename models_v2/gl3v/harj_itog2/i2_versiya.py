@@ -110,13 +110,13 @@ def write_all(vid: str, folder: Path, dest: Path, shown: str = None, built: dict
         (dest / n).write_text(t, encoding="utf-8")
     Zf = {h: b["Z"][("full", h)] for h in S.HORIZONS}
     Zt = {h: b["Z"][("test", h)] for h in S.HORIZONS}
-    shown = shown or str(dest / "ryady")
+    shown = shown or S.shown(dest / "ryady")
     shas = X.write(Zf, dest / "ryady", vid) | X.write_t(Zt, dest / "ryady", vid) | PT.write(Zf, Zt, dest / "ryady", vid)
     (dest / "ryady" / "README.md").write_text(VX.readme(vid, Zf, Zt, shas, b["tabs"], shown, Zf), encoding="utf-8")
     shown26 = str(Path(shown).parent / R26.DIR)
     shas26 = R26.write(b["Z26"], dest / R26.DIR, vid)
     (dest / R26.DIR / "README.md").write_text(R26.readme(vid, b["Z26"], shas26, shown26), encoding="utf-8")
-    (dest / "VERSIYA.json").write_text(json.dumps({"версия": vid, "каталог_рядов": str(folder), "sha256": shas, "sha256_ryady_2026": shas26}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (dest / "VERSIYA.json").write_text(json.dumps({"версия": vid, "каталог_рядов": S.shown(folder), "sha256": shas, "sha256_ryady_2026": shas26}, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(b["files"])
 
 
@@ -129,7 +129,7 @@ def out(vid: str, folder: Path, dest: Path) -> int:
 def check(vid: str, folder: Path, dest: Path) -> int:
     """Пересборка во временный каталог и сверка с `dest` побайтно (таблицы, `ITOG.md`, `VERSIYA.json`, ряды, потери, ряды 2026, оба `README.md`); ничего в `dest` не пишет. Файлы `dest` не из этой сборки (пакет главы 3) не смотрит."""
     with tempfile.TemporaryDirectory() as tmp:
-        write_all(vid, folder, Path(tmp), shown=str(dest / "ryady"))
+        write_all(vid, folder, Path(tmp), shown=S.shown(dest / "ryady"))
         bad = []
         for f in sorted(Path(tmp).rglob("*")):
             rel = f.relative_to(tmp)

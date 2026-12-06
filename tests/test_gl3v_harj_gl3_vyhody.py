@@ -154,14 +154,23 @@ def test_check_catches_changed_and_missing_file(vid, tmp_path, monkeypatch, caps
 
 
 @VIDS
-def test_header_has_no_volatile_line_and_inputs_line_is_compared(vid, tmp_path, monkeypatch, capsys):
-    """Прежний тест: строка git не сравнивается, строка входов — сравнивается. Теперь шапка пакета не содержит строки git и sha кода вовсе (коммит не может дать расхождения), строка входов — в сверке."""
+def test_git_line_not_compared_but_inputs_line_is(vid, tmp_path, monkeypatch, capsys):
+    """Строка git не сравнивается, sha кода и строка входов — сравниваются (базовая: шапка `GLAVA3/` несёт `# git:` и sha кода, возвращено К8). Пакет строки сравнения `SRAVN_K11/` строк git не несёт: проверяется строка входов."""
     shutil.copytree(PACK[vid]["docs"], tmp_path / "G")
     f = tmp_path / "G" / "T3_6.csv"
     txt = f.read_text(encoding="utf-8")
-    assert not [ln for ln in txt.splitlines() if ln.startswith("# git")] and any(ln.startswith("# входы (sha256): ") for ln in txt.splitlines())
-    if vid == NEW:
+    lines = txt.splitlines()
+    assert any(ln.startswith("# входы (sha256): ") for ln in lines)
+    if vid == NEW:  # прежний тест (027964b2c): строка git не сравнивается; sha кода — в шапке и участвует в сверке
         monkeypatch.setattr(K, "DOCS", tmp_path / "G")
+        assert any(ln.startswith("# git: ") for ln in lines) and f"# код harj_gl3 (sha256 g3_*.py): {O.code_sha()}" in lines
+        f.write_text("\n".join(ln.replace("# git:", "# git: x") if ln.startswith("# git:") else ln for ln in lines) + "\n", encoding="utf-8")
+        assert GB.check() == 0  # другой git sha (коммит) — не расхождение
+        f.write_text("\n".join(ln.replace("# код harj_gl3 (sha256 g3_*.py): ", "# код harj_gl3 (sha256 g3_*.py): 0") if ln.startswith("# код harj_gl3") else ln for ln in lines) + "\n", encoding="utf-8")
+        assert GB.check() == 1 and "T3_6.csv" in capsys.readouterr().out  # другой sha кода — расхождение
+        f.write_text(txt, encoding="utf-8")
+    else:
+        assert not [ln for ln in lines if ln.startswith("# git")]  # пакет строки сравнения шапки git не несёт
     check = (lambda: GB.check()) if vid == NEW else (lambda: GV.check(OLD, PACK[OLD]["rows"], tmp_path / "G"))
     assert check() == 0
     f.write_text("\n".join(ln.replace("# входы (sha256): ", "# входы (sha256): 0") if ln.startswith("# входы") else ln for ln in txt.splitlines()) + "\n", encoding="utf-8")
@@ -197,3 +206,11 @@ def test_assemble_controls(vid, built):
     files = built["files"] if vid == NEW else GV.assemble(OLD, PACK[OLD]["rows"])["files"]
     assert set(files) == {"T3_2.csv", "T3_1_3_3_3_5.csv", "T3_6.csv", "T3_8.csv", "GLAVA3.md"}
     assert all((PACK[vid]["docs"] / n).read_bytes() == txt.encode("utf-8") for n, txt in files.items())
+    if vid == NEW:  # пакет базовой отдаёт контроли сборки (`ctl`), как прежний `V.assemble` (027964b2c): строки git и sha кода — в шапке
+        c = built["ctl"]
+        assert c["панель_последняя_дата"] == "2026-02-03" and c["GODA"]["макс_расхождение"] < 1e-12 and max(c["якорь_2025_макс_отн"].values()) < 1e-12
+        assert all(v["max_date"] <= "2024-12-31" and v["max_tp"] <= "2025-12-31" for v in c["якорь_2026"].values())
+        assert max(v["max_отн"] for v in c["якорь_2026_против_ряда"].values()) < 1e-12
+        assert {h: v["строк"] for h, v in c["якорь_2026_против_ряда"].items()} == {1: 442, 5: 374, 22: 85}
+        assert all(abs(v["расчёт"] - v["CENTR"]) <= 5e-7 for v in c["контрольные_числа"].values())
+        assert O.code_sha() in built["files"]["T3_2.csv"]

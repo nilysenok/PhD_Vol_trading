@@ -1,6 +1,6 @@
 {
  "версия": "K14.L6250.J5-6-8-10-12.W62.U125",
- "каталог_рядов": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/data/regen/gl3v/HARJ/CENTR/KANDIDAT",
+ "каталог_рядов": "data/regen/gl3v/HARJ/CENTR/KANDIDAT",
  "sha256": {
   "HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet": "e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2",
   "HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.csv": "7be247232bf490f2820b4a9001bf379076b491eaa1a7987384404975b70af0c7",

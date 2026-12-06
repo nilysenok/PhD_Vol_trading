@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from models_v2.gl3v.harj_pod import pd_metr as PM, pd_spec as P
@@ -11,6 +12,18 @@ ROOT = P.ROOT
 PKG = Path(__file__).parent
 DOCS = ROOT / "docs/plany/harj/ITOG2"
 RYADY = DOCS / "ryady"
+
+
+def shown(path) -> str:
+    """Путь для текстов и `VERSIYA.json` пакета: от корня репозитория, если каталог внутри него (абсолютный и относительный — от корня или от текущего каталога — дают одну строку), иначе абсолютный."""
+    q = Path(os.path.abspath(path))
+    for r in (ROOT, ROOT.resolve()):
+        try:
+            return q.relative_to(r).as_posix()
+        except ValueError:
+            continue
+    return q.as_posix()
+
 OUT = ROOT / "data/regen/gl3v/HARJ/ITOG2"
 ITOG_DOCS = ROOT / "docs/plany/harj/ITOG"  # образец: числа базовой, формулы 2.6 и точных версий берутся оттуда, не пересчитываются
 KRUG = 11

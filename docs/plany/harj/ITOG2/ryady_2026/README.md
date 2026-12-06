@@ -15,7 +15,7 @@
 ```python
 import pandas as pd
 from models_v2.gl3v.harj_itog2.i2_metr import m17
-d = pd.read_parquet("/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady_2026/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_Y2026_h22.parquet")
+d = pd.read_parquet("docs/plany/harj/ITOG2/ryady_2026/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_Y2026_h22.parquet")
 print(m17(d, years=[2026]))  # 0.738240
 ```
 

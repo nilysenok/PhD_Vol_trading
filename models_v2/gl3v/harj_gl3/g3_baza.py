@@ -1,11 +1,13 @@
 """HARJ-GLAVA3, блок 11 владельца (06.12.2026): пакет главы 3 по базовой `K14.L6250.J5-6-8-10-12.W62.U125` (K14.W62) — `docs/plany/harj/GLAVA3/`. Сборка по готовым рядам (`data/regen/gl3v/HARJ/CENTR/KANDIDAT`) теми же функциями, что у пакетов версий (`g3_versiya`):
-таблица 3.2 в двух периодах с долями замен, строка таблиц 3.1, 3.3, 3.5 (тест 2019), 3.6, 3.8 на общих ключах; полный текст `GLAVA3.md` — формат таблиц и определения, пояснения столбцов, входы (sha256). Движок не запускается, новых клеток нет.
+таблица 3.2 в двух периодах с долями замен, строка таблиц 3.1, 3.3, 3.5 (тест 2019), 3.6, 3.8 на общих ключах; полный текст `GLAVA3.md` — формат таблиц и определения, пояснения столбцов, входы (sha256). Новых клеток нет; движок центрирования пересчитывает только якоря 2025 и 2026 для контролей сборки (`g3_kontrol`, блок «ctl»).
 `--out` пишет, `--check` пересобирает и сверяет побайтно, ничего не пишет (`g3_komanda`)."""
 from __future__ import annotations
 
+import pandas as pd
+
 from models_v2.gl3v.harj_itog2 import i2_b11 as B, i2_vers_info as VI
 
-from . import g3_konst as K, g3_tekst as TX, g3_versiya as VR, g3_vidy as W
+from . import g3_konst as K, g3_kontrol as KT, g3_ohrana as O, g3_tekst as TX, g3_versiya as VR, g3_vidy as W, g3_vyhod as V
 
 BASE = VI.BASE
 DATA = B.DATA[BASE]
@@ -17,26 +19,56 @@ EXPLAIN = (f"Два усреднения: «до 2025 (М17)» — средне�
            "Строка 2026: прогнозы с датой прогноза в 2026 году и датой цели ≤ 03.02.2026, якорь 2026 учится на парах с датой ≤ 31.12.2024 и целью ≤ 31.12.2025 (окно 62 месяца, фильтр по этому обучению); цели проекта на 2026 нет, в средние 2017–2025 строка не входит.")
 
 
-def glava_text(vid: str, tabs: dict, shas: dict) -> str:
-    """Полный `GLAVA3.md` базовой: первая строка, статус, периоды, формат и определения, таблицы 3.2, 3.1/3.3/3.5, 3.6, 3.8, входы."""
+def kontrol_text(ctl: dict) -> str:
+    """Раздел «Контроли сборки»: строка `git:` (в сверке не участвует) и числа контролей `ctl` (`g3_kontrol`) — только из сборки."""
+    a25, y, t = ctl["якорь_2025_макс_отн"], ctl["якорь_2026_против_ряда"], ctl["якорь_2026"]
+    k = ctl["контрольные_числа"]
+    full = " / ".join(f"{k[f'full_h{h}']['расчёт']:.6f}" for h in K.HORIZONS)
+    test = " / ".join(f"{k[f'test2019_h{h}']['расчёт']:.6f}" for h in K.HORIZONS)
+    return (f"git: {V.git_sha()}\n\nПанель — основная, последняя дата {ctl['панель_последняя_дата']}, строк {ctl['панель_строк']}; код отказывает при любой дате позже 03.02.2026 (`g3_ohrana.assert_limit`). "
+            f"Якорь 2025 на расширенной панели (до 03.02.2026), пересчитанный движком, равен рядам full базовой (`step` = 2025): ключи, rv, замены равны, наибольшее относительное расхождение f {max(a25.values()):.1e}. "
+            f"Якорь 2026 пересчитан движком: ключи, rv, замены равны выложенному ряду 2026 (строк {' / '.join(str(y[h]['строк']) for h in K.HORIZONS)}), f — до {max(v['max_отн'] for v in y.values()):.1e}. "
+            f"Обучение якоря 2026: наибольшая дата пары {max(v['max_date'] for v in t.values())} (не позже 31.12.2024), наибольшая дата цели {max(v['max_tp'] for v in t.values())} (не позже 31.12.2025), "
+            f"наименьшее число пар на бумагу {min(v['n_min'] for v in t.values())}. М17 full {full}, тест 2019 {test} равны записи `CENTR/K14/STUPENI.csv` (запись — шесть знаков, допуск 5.1e-7). "
+            f"Годовые числа таблицы 3.2 равны `ITOG2/GODA.csv`: {ctl['GODA']['ячеек']} ячеек, наибольшее расхождение {ctl['GODA']['макс_расхождение']:.1e}. "
+            f"Общие ключи семи моделей: {' / '.join(str(ctl['общие_ключи'][h]) for h in K.HORIZONS)} строк (sha256 первых 12 знаков: {'; '.join(f'h{h} {v[:12]}' for h, v in ctl['общие_ключи_sha'].items())}).")
+
+
+def glava_text(vid: str, tabs: dict, shas: dict, ctl: dict) -> str:
+    """Полный `GLAVA3.md` базовой: первая строка, статус, периоды, формат и определения, таблицы 3.2, 3.1/3.3/3.5, 3.6, 3.8, входы, контроли сборки."""
     t32, t135 = tabs["T3_2"], tabs["T3_1_3_3_3_5"]
     ins = "\n".join(f"- `{n}`: `{v}`" for n, v in shas.items())
     st = VR.status(vid).lstrip("# ")
-    return (f"{VR.first_line(vid)}\n\n{st[0].upper() + st[1:]}\n\nСборка по готовым рядам базовой (движок не запускается; клетка посчитана кругом 14, `docs/plany/harj/CENTR/K14/`); отложенная выборка (даты с 02.03.2026) не открывалась.\n\n{TX.PERIODS}\n\n"
+    return (f"{VR.first_line(vid)}\n\n{st[0].upper() + st[1:]}\n\nСборка по готовым рядам базовой (клетка посчитана кругом 14, `docs/plany/harj/CENTR/K14/`; движок пересчитывает только якоря 2025 и 2026 для контролей, раздел 7); отложенная выборка (даты с 02.03.2026) не открывалась.\n\n{TX.PERIODS}\n\n"
             f"## 1. Формат таблиц и определения (где найдено)\n\n{TX.formats()}\n\n## 2. Таблица 3.2 — QLIKE HAR-J по годам (год — по дате прогноза)\n\n{EXPLAIN}\n\n{W.note2019(t32, t135)}\n\n{W.block32(t32)}\n"
             f"## 3. Строка HAR-J таблиц 3.1, 3.3, 3.5 — тест 2019 (отдельный прогон)\n\nОбучение — пары с датой 01.01.2014–31.12.2017 и целью ≤ 31.12.2017, одна оценка на 2018 (валидация) и 2019 (тест); ряды `{DATA}/{vid}.T2019_h*.parquet`. "
             f"Все три таблицы содержат одну метрику — QLIKE М17; валидации 2018 в формате таблиц нет — дана справочно. Тест 2019 от периода не зависит.\n\n{W.row135(t135)}\n\n"
             f"## 4. Строка HAR-J таблицы 3.6 — скользящая валидация, QLIKE\n\nВ двух периодах: итог «до 2025» и период до 03.02.2026, рядом среднее по годам (девять лет).\n\n{W.row36(tabs['T3_6'])}\n\n"
             f"## 5. Строка HAR-J таблицы 3.8 — QLIKE, RMSE, MAE\n\nЕдиницы: RV проекта × 10⁴, пул строк, даты прогноза 2017–2025; основные строки — на общих ключах семи моделей (`TAB3_SNAPSHOT.json`), собственные ключи HAR-J — справочно; "
-            f"для периода до 03.02.2026 общих ключей на 2026 нет — последние строки на собственных ключах.\n\n{W.row38(tabs['T3_8'])}\n\n## 6. Входы (sha256)\n\n{ins}\n")
+            f"для периода до 03.02.2026 общих ключей на 2026 нет — последние строки на собственных ключах.\n\n{W.row38(tabs['T3_8'])}\n\n## 6. Входы (sha256)\n\n{ins}\n\n## 7. Контроли сборки\n\n{kontrol_text(ctl)}\n")
 
 
-def assemble() -> dict:
-    return VR.assemble(BASE, DATA, glava_text)
+def header_extra() -> str:
+    """Строки шапки csv: коммит (в сверке не участвует: коммит меняет sha) и sha256 кода `g3_*.py` (участвует: правка кода — расхождение)."""
+    return f"# git: {V.git_sha()}\n# код harj_gl3 (sha256 g3_*.py): {O.code_sha()}\n"
 
 
-def out() -> int:
-    b = assemble()
+def assemble(panel: pd.DataFrame = None) -> dict:
+    """{'files': {имя: текст}, 'ctl': контроли}: таблицы по готовым рядам базовой, шапка со строками `# git:` и sha кода, контроли `g3_kontrol` (якорь 2025 против рядов, пересчёт якоря 2026 движком, обучение ≤ 31.12.2024 / цель ≤ 31.12.2025) — обязательны (иначе исключение)."""
+    p = O.read_panel() if panel is None else panel
+    box = {}
+
+    def text_fn(vid: str, tabs: dict, shas: dict) -> str:
+        Zf, Zt, Z26, _ = VR.load(vid, DATA)
+        box["ctl"] = KT.kontrol(p, Zf, Zt, Z26, tabs)
+        return glava_text(vid, tabs, shas, box["ctl"])
+
+    b = VR.assemble(BASE, DATA, text_fn, header_extra())
+    return {**b, "ctl": box["ctl"]}
+
+
+def out(panel: pd.DataFrame = None) -> int:
+    b = assemble(panel)
     K.DOCS.mkdir(parents=True, exist_ok=True)
     for n, t in b["files"].items():
         (K.DOCS / n).write_text(t, encoding="utf-8")
@@ -44,8 +76,8 @@ def out() -> int:
     return 0
 
 
-def check() -> int:
-    """Пересборка в памяти и побайтная сверка с `GLAVA3/` (таблицы и `GLAVA3.md`); ничего не пишет; код 1 при расхождении."""
-    bad = [n for n, t in assemble()["files"].items() if not (K.DOCS / n).is_file() or (K.DOCS / n).read_bytes() != t.encode("utf-8")]
+def check(panel: pd.DataFrame = None) -> int:
+    """Пересборка в памяти и сверка с `GLAVA3/` (таблицы и `GLAVA3.md`) без записи; строки `git:` в сверке не участвуют, sha кода и входов — участвуют; код 1 при расхождении."""
+    bad = [n for n, t in assemble(panel)["files"].items() if not (K.DOCS / n).is_file() or V.strip((K.DOCS / n).read_text(encoding="utf-8")) != V.strip(t)]
     print("check: ок" if not bad else "check: расхождения с пересборкой: " + ", ".join(bad))
     return 1 if bad else 0

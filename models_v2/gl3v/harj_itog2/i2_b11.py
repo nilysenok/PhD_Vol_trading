@@ -69,7 +69,7 @@ def stage(dest: Path, built: dict = None) -> dict:
     """Собирает пакет в каталог `dest`: возвращает сборку. Все файлы — как будут лежать в `ITOG2/` (кроме 24 файлов K11.Jl15 и `OTCHET_BLOK8.md`)."""
     x = built or build()
     b, tabs = x["b"], x["tabs"]
-    VR.write_all(BASE, DATA[BASE], dest, shown=str(S.DOCS / "ryady"), built=b)
+    VR.write_all(BASE, DATA[BASE], dest, shown=S.shown(S.DOCS / "ryady"), built=b)
     (dest / "DM_S_BAZOVOJ.csv").unlink()
     for n, df in {**x["extra"], "DM_S_K11.csv": b["tabs"]["DM_S_BAZOVOJ.csv"]}.items():
         (dest / n).write_text(VR.status(BASE) + "\n" + df.to_csv(index=False), encoding="utf-8")

@@ -51,7 +51,7 @@ def test_check_ok_and_catches_each_kind_of_tamper(pack, tmp_path):
     vid, built = pack
     assert VR.check(vid, ROWS[vid], built) == 0 and GV.check(vid, ROWS[vid], built) == 0
     if vid == OLD:
-        return  # перебор мутантов — тот же код `check` для всех версий; прежний тест гонял его на одной версии (теперь базовой), время набора ограничено
+        return  # перебор «лишний байт» для K11.Jl15 — тот же код, вынесен ради времени (хук 60 с) в `test_gl3v_harj_paket_k11_bajt_pakety.py`, не убран
     for rel, mod in (("PERIOD_CHISLA.csv", VR), ("ITOG.md", VR), ("ryady/README.md", VR), (f"ryady/HARJ_{vid}_h1.csv", VR), (f"ryady/HARJ_{vid}_POTERI_full_h5.parquet", VR), ("VERSIYA.json", VR), ("T3_2.csv", GV), ("GLAVA3.md", GV)):
         d = tmp_path / rel.replace("/", "_")
         shutil.copytree(built, d)

@@ -159,9 +159,13 @@ def test_rule_candidate_and_second_cell():
 
 
 def check_mean9_reproduces_base(m) -> None:
+    """Решение владельца (блок 11): среднее девяти годовых — для базовой K14… по её рядам и её csv (`ITOG2/`), отдельно для K11.Jl15 по её рядам и csv `SRAVN_K11/`."""
     for h in (1, 5, 22):
-        fr = pd.read_parquet(VS.ITOG2 / f"ryady/HARJ_K11.Jl15_h{h}.parquet")
+        fr = pd.read_parquet(VS.ITOG2 / f"ryady/HARJ_{VS.NEW_BASE}_h{h}.parquet")
         assert abs(m.mean9(fr) - VS.base()["G"][h]) < 1e-9, h
+        fr = pd.read_parquet(VS.ITOG2 / f"ryady/HARJ_K11.Jl15_h{h}.parquet")
+        assert abs(m.mean9(fr) - VS.prev_base()["G"][h]) < 1e-9, h
+        assert abs(m.mean9(fr) - float(pd.read_csv(VS.SRAVN_K11 / "PERIOD_CHISLA.csv", comment="#").query(f"h == {h} and число == 'full'")["среднее_по_годам_9"].iloc[0])) < 1e-9, h
 
 
 def test_mean_of_nine_years_equals_base_csv():

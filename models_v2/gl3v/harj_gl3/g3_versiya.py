@@ -29,12 +29,13 @@ def load(vid: str, folder: Path) -> tuple:
     return Zf, Zt, Z26, shas
 
 
-def assemble(vid: str, folder: Path, text_fn=None) -> dict:
-    """{'files': {имя: текст}}: таблицы csv (шапка — статус, версия, sha256 входов) и `GLAVA3.md`; даты позже 03.02.2026 в рядах 2026 — отказ (`i2_period.PeriodError`)."""
+def assemble(vid: str, folder: Path, text_fn=None, head_extra: str = "") -> dict:
+    """{'files': {имя: текст}}: таблицы csv (шапка — статус, `head_extra`, версия, sha256 входов) и `GLAVA3.md`; даты позже 03.02.2026 в рядах 2026 — отказ (`i2_period.PeriodError`).
+    `head_extra` — строки шапки между статусом и версией (пакет базовой: коммит и sha256 кода, `g3_baza`)."""
     Zf, Zt, Z26, shas = load(vid, folder)
     CK = OB.common_keys()
     tabs = {"T3_2": T.t32(Zf, Z26, OB.prev_version()), "T3_1_3_3_3_5": T.t135(Zt, Zf), "T3_6": T.t36(Zf, Z26), "T3_8": T.t38(Zf, CK, Z26)}
-    head = f"{status(vid)}\n# версия: {vid}\n# входы (sha256): " + "; ".join(f"{n}={v}" for n, v in shas.items()) + "\n"
+    head = f"{status(vid)}\n{head_extra}# версия: {vid}\n# входы (sha256): " + "; ".join(f"{n}={v}" for n, v in shas.items()) + "\n"
     files = {f"{n}.csv": head + df.to_csv(index=False) for n, df in tabs.items()}
     files["GLAVA3.md"] = (text_fn or text)(vid, tabs, shas)  # `text_fn` — полный текст пакета базовой (`g3_baza`)
     return {"files": files}
