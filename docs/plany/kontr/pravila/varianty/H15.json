@@ -1,0 +1,22 @@
+{
+  "id": "H15",
+  "opisanie": "H15 (1d_pary_div): ТФ сигнала 1d, ТФ входа 1d, стороны — обе; `den = osnovnaya`; пары одной отрасли (pary): окно 100, порог 2,0, время 20, без тренда",
+  "semejstvo": "1d_pary_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_8",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "obe",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "pary"},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 20},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "obe",
+    "vhod": {"okno": 100, "porog": 2.0, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "pary"},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 20},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

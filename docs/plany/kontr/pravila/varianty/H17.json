@@ -1,0 +1,24 @@
+{
+  "id": "H17",
+  "opisanie": "H17 (1d_otn_cena_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно индекса и ценовой сигнал cena_z (окно 20, порог 1,0): окно 50, порог 2,0, время 5, тренд 200",
+  "semejstvo": "1d_otn_cena_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_8",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "dop": {"cena_z": {"okno": 20, "porog": 1.0}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "dop": {"cena_z": {"okno": 20, "porog": 1.0}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
