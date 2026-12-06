@@ -1,0 +1,26 @@
+{
+  "id": "J13",
+  "opisanie": "J13 (1d_rynok_ans_div): ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; относительно индекса; ансамбль (`ansambl`): окно {20, 50, 100} × порог {1,5; 2,0; 2,5}, время 5 — 9 членов; тренд 200; фильтр рынка `rynok`: `vyshe`, 1d, 200",
+  "semejstvo": "1d_rynok_ans_div",
+  "ogovorka": "дневной вариант: см. оговорку KARTOCHKA_10",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "ansambl": {"vhod.okno": [20, 50, 100], "vhod.porog": [1.5, 2.0, 2.5]}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "ansambl": {"vhod.okno": [20, 50, 100], "vhod.porog": [1.5, 2.0, 2.5]}
+  }
+}
