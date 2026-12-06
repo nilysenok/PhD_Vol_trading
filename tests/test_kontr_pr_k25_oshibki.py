@@ -74,6 +74,7 @@ def hesh_do_k25(v):
     d = json.loads(json.dumps(asdict(v)))
     for sid in ("S1", "S2"):
         del d[sid]["rang"]
+        d[sid].pop("razryv_div", None)          # K27: поле добавлено после K25; значение null в хэш не входит
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
         for k in ("rezhim_vol_min", "cena_z"):

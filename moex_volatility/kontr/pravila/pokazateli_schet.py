@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import ansambl, avtomat, otbor_bumag, pokazateli, rang_schet, signaly, variant
+from . import ansambl, avtomat, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, signaly, variant
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -117,6 +117,8 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
     pa_pb = {t: _granicy(daty[t], nach, per.konec) for t in bumagi}
     if p.rang is not None:          # K25: раз в неделю N худших; позиции и комиссия — `rang_schet.py`
         return rang_schet.baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb)
+    if p.razryv_div is not None:    # K27: закрытие дивидендного разрыва; события, позиции и комиссия — `razryv_div_schet.py`
+        return razryv_div_schet.baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb)
     pos = {e: {t: np.zeros(vh[t].n) for t in bumagi} for e in es}
     gro = {e: {t: np.zeros(vh[t].n) for t in bumagi} for e in es}
     kom = {e: {t: np.zeros(vh[t].n) for t in bumagi} for e in es}

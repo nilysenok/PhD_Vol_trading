@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import nedelya, proverka_k21, rang as rg
+from . import nedelya, proverka_k21, rang as rg, razryv_div as rd
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -26,8 +26,6 @@ DEN = ("fajl", "osnovnaya")
 PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
 KRITERIJ = ("sharpe", "summa")
 MAX_SETKA = 200
-
-
 BUMAGI = ("AFLT", "ALRS", "HYDR", "IRAO", "LKOH", "LSRG", "MGNT", "MOEX", "MTLR", "MTSS", "NVTK", "OGKB", "PHOR", "RTKM", "SBER",
           "TATN", "VTBR")      # 17 бумаг диссертации, порядок как в strategies_walkforward.TICKERS; при равной силе сигнала раньше — выше
 
@@ -164,6 +162,7 @@ class Pravila:
     parametry: Parametry = field(default_factory=Parametry)
     ansambl: Optional[dict] = None          # K18: null | {«путь числового поля»: [значения]} — усреднение по декартову произведению (до 50 членов)
     rang: Optional[rg.Rang] = None          # K25: null | раз в неделю N худших из 17 (`rang.py`); в хэш при null не входит
+    razryv_div: Optional[rd.Razryv] = None  # K27: null | закрытие дивидендного разрыва (`razryv_div.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -228,7 +227,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 
@@ -294,7 +293,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -335,7 +334,7 @@ def proverit(p, imya="S"):
     _v(y.cel_atr is None or y.cel_atr > 0, f"{imya}.vyhod.cel_atr")
     _okno(y.atr_okno, 2, 100, f"{imya}.vyhod.atr_okno")
     _v(y.pauza >= 0, f"{imya}.vyhod.pauza")
-    _v(p.rang is not None or y.srednyaya.tip != "net" or y.max_bar or y.stop_atr or y.cel_atr, f"{imya}.vyhod: нет ни одного выхода")      # K25: при rang выход — отбор
+    _v(p.rang is not None or p.razryv_div is not None or y.srednyaya.tip != "net" or y.max_bar or y.stop_atr or y.cel_atr, f"{imya}.vyhod: нет ни одного выхода")      # K25: при rang выход — отбор
     if y.chastichnyj is not None:
         _v(0 < y.chastichnyj.doliya < 1, f"{imya}.vyhod.chastichnyj.doliya")
         _v(y.chastichnyj.uroven_atr > 0, f"{imya}.vyhod.chastichnyj.uroven_atr")
@@ -445,7 +444,7 @@ def zagruzit(path):
 
 def v_slovar(v):
     d = asdict(v)       # K25: `rang = null` в описание не входит (описание и хэш варианта без `rang` — как до K25)
-    return {**d, **{s: {k: x for k, x in d[s].items() if k != "rang" or x is not None} for s in ("S1", "S2")}}
+    return {**d, **{s: {k: x for k, x in d[s].items() if k not in ("rang", "razryv_div") or x is not None} for s in ("S1", "S2")}}
 
 
 def _bez_novyh_umolchanij(d):
