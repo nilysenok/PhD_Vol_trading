@@ -25,6 +25,7 @@ EPS_STD = 1e-12  # std ≤ 1e-12 — Шарп 0 (как в печати)
 EPS_MERA = 1e-12  # допуск сравнения меры с планкой (рубеж 0,20 не должен ломаться от ошибки арифметики с плавающей точкой)
 G_EULER = 0.5772156649
 GODOV_DNEJ = 365.25
+K_DIV_DLINNAYA, K_DIV_KOROTKAYA = 0.87, 1.0  # дивиденд после налога 13 % у длинной; короткая платит полный (ДОП3, раздел 1; то же в `c_ispolnenie`)
 PLANKI_MERY = [(3, 0.20), (4, 0.10), (5, 0.05)]
 
 
@@ -206,9 +207,24 @@ def dolya_sovpavshih_znakov(pary):
     return int(k), len(pary)
 
 
+def srez_goda(ryad, a, b):
+    """Круг 10, раздел 5 (один способ): срез ряда портфеля ПОЛНОГО окна (`ryad_portfelya`) по датам [a, b] → {n_dnej, sharpe_ew, dohodnost_pct}.
+    Шкала √(n/L), L = (b − a + 1)/365,25; доходность — Σ r·100 за срез (не в год); `cal` первой даты среза — из полного ряда (дни с прошлой даты).
+    Пустой срез — NaN (не ноль)."""
+    a, b = pd.Timestamp(a), pd.Timestamp(b)
+    s = ryad[(ryad.index >= a) & (ryad.index <= b)]
+    n = len(s)
+    if n == 0:
+        return {"n_dnej": 0, "sharpe_ew": float("nan"), "dohodnost_pct": float("nan")}
+    L = ((b - a).days + 1) / GODOV_DNEJ
+    return {"n_dnej": int(n), "sharpe_ew": _sharpe(s["excess"].to_numpy(), s["total"].to_numpy(), sqrt(n / L)),
+            "dohodnost_pct": float(s["r"].sum()) * 100.0}
+
+
 def nochnoj_razryv(rynok, pozicii):
     """Ночная часть по бумаго-дням: DataFrame `ticker`, `den`, `n` — по первому бару каждого дня бумаги (кроме первого бара ряда)
-    n[t] = poz[t−1]·ln(open[t]/close[t−1]), t−1 — последний бар предыдущего дня этой бумаги; у остальных баров n = 0 (в таблицу не идут)."""
+    n[t] = poz[t−1]·(ln(open[t]/close[t−1]) + k·div[t]), t−1 — последний бар предыдущего дня этой бумаги; k = 0,87 при poz[t−1] > 0, 1,0 при
+    poz[t−1] < 0 (раздел 1 ДОП3; нет столбца `div` — дивиденда нет); у остальных баров n = 0 (в таблицу не идут)."""
     kuski = []
     for tk in rynok["bumagi"]:
         b = rynok["bary"][tk]
@@ -218,7 +234,9 @@ def nochnoj_razryv(rynok, pozicii):
         den = b["den"].to_numpy()
         t = np.flatnonzero(np.concatenate([[False], den[1:] != den[:-1]]))  # первые бары дней, кроме самого первого бара ряда
         op, cl = b["open"].to_numpy(dtype="float64"), b["close"].to_numpy(dtype="float64")
-        kuski.append(pd.DataFrame({"ticker": tk, "den": den[t], "n": poz[t - 1] * np.log(op[t] / cl[t - 1])}))
+        div = b["div"].to_numpy(dtype="float64") if "div" in b.columns else np.zeros(len(b))
+        k = np.where(poz[t - 1] > 0, K_DIV_DLINNAYA, K_DIV_KOROTKAYA)
+        kuski.append(pd.DataFrame({"ticker": tk, "den": den[t], "n": poz[t - 1] * (np.log(op[t] / cl[t - 1]) + k * div[t])}))
     return pd.concat(kuski, ignore_index=True)
 
 

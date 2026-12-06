@@ -27,6 +27,13 @@ POKAZ6 = (("Шарп", "sharpe_ew"), ("Доходность, %", "dohodnost_pct"
 OTST = (("Отст. Шарп, %", "sharpe_ew"), ("Отст. дох., %", "dohodnost_pct"), ("Отст. просад, %", "prosadka_pct"),
         ("Отст. приб.дн, %", "dolya_pribylnyh_dnej_pct"))
 MALO_DNEJ = 30
+POSLE_PROSMOTRA = 8  # открытия с № > 8 — отбор (круг 9 и далее); 1–8 — круг 8, итог вне выборки (Д-021, п. 3)
+KOL = (("S5", "kr8"), ("S6", "kr8"), ("S5", "otb"), ("S6", "otb"))
+ZAG = ("S5 кр.8", "S6 кр.8", "S5 отб.", "S6 отб.")
+
+
+class OtkazOtcheta(Exception):
+    """Отчёт невозможен: последние строки реестра открытий отбора не пересчитаны текущим кодом (`c.py --otchet` → код 2)."""
 
 
 def _s(x, znakov=2):
@@ -139,12 +146,13 @@ def _dsr_prov(reestr, vorota, s, v, dannye, pokaz, n_popytok=None):
     return pokaz.dsr(_den(p, L), p["n_dnej"], RE.chislo(v.get("V_skos")), RE.chislo(v.get("V_kurtosis")), n, disp)
 
 
-def _blok(seti, okno_nazv, pokaz):
-    """Строки таблицы для набора {(s, 'razr'|'prov'): pok}; порядок столбцов S5 разр., S5 пров., S6 разр., S6 пров."""
-    kol = [(s, t) for s in ("S5", "S6") for t in ("razr", "prov")]
-    otst = {k: pokaz.otstavaniya(k[0], seti[k]) if seti[k] and not math.isnan(seti[k]["sharpe_ew"]) else None for k in kol}
-    mera = {k: pokaz.mera(k[0], seti[k]) if seti[k] and not math.isnan(seti[k]["sharpe_ew"]) else None for k in kol}
-    st = [_tablica_strok("показатель", ["S5 разр.", f"S5 {okno_nazv}", "S6 разр.", f"S6 {okno_nazv}"])]
+def _blok(seti, pokaz):
+    """Строки таблицы для набора {(s, 'kr8'|'otb'): pok}; столбцы `KOL` (ДОП3 раздел 6): S5 кр.8, S6 кр.8, S5 отб., S6 отб."""
+    kol = KOL
+    ok = {k: bool(seti[k]) and not math.isnan(seti[k]["sharpe_ew"]) for k in kol}
+    otst = {k: pokaz.otstavaniya(k[0], seti[k]) if ok[k] else None for k in kol}
+    mera = {k: pokaz.mera(k[0], seti[k]) if ok[k] else None for k in kol}
+    st = [_tablica_strok("показатель", ZAG)]
     for nazv, k in POKAZ6:
         st.append(_tablica_strok(nazv, [_s(seti[c][k]) if seti[c] else TIRE for c in kol]))
     for nazv, k in OTST:
@@ -154,11 +162,53 @@ def _blok(seti, okno_nazv, pokaz):
 
 
 def _para(seti, t, pokaz):
-    """(мера пары, планка) окна t ('razr'|'prov'); нет одной из стратегий — (None, None)."""
+    """(мера пары, планка) пары t ('kr8'|'otb'); нет одной из стратегий — (None, None)."""
     a, b = seti[("S5", t)], seti[("S6", t)]
     if not a or not b or math.isnan(a["sharpe_ew"]) or math.isnan(b["sharpe_ew"]):
         return None, None
     return pokaz.mera_pary(a, b), pokaz.planka(a, b)
+
+
+def _nomer_otk(v):
+    return int(v.get("nomer_otkrytiya") or 0)
+
+
+def vybor_otbora(reestr, vorota, s):
+    """(последняя строка реестра пары, строка vorota) — лучшая по правилу среди открытий с № > `POSLE_PROSMOTRA` (отбор, раздел 6 ДОП3);
+    `R_mera` — из ПОСЛЕДНЕЙ строки реестра пары (стратегия, хэш). Нет таких открытий — (None, None)."""
+    posl = {(r["strategiya"], r["hash"]): r for r in reestr}
+    otkr = {v["hash"]: v for v in vorota if v["strategiya"] == s and _nomer_otk(v) > POSLE_PROSMOTRA and (s, v["hash"]) in posl}
+    lo = PR.luchshij([posl[(s, h)] for h in otkr])
+    return (lo, otkr[lo["hash"]]) if lo is not None else (None, None)
+
+
+def nepereschitannye(reestr, vorota, sha):
+    """Открытия отбора (№ > `POSLE_PROSMOTRA`), у которых последняя строка реестра пары не с текущим `sha_koda` (нет строки — тоже)."""
+    posl = {(r["strategiya"], r["hash"]): r for r in reestr}
+    return [f"{v['strategiya']} №{v['nomer_otkrytiya']}" for v in vorota
+            if _nomer_otk(v) > POSLE_PROSMOTRA and posl.get((v["strategiya"], v["hash"]), {}).get("sha_koda") != sha]
+
+
+def _pary(reestr, vorota):
+    """{(s, 'kr8'|'otb'): (строка реестра, строка vorota)}: кр.8 — лучший среди открытий 1–8 по строкам, под которыми открыто (нет открытий —
+    лучший допущенный по разработке, vorota None); отбор — `vybor_otbora`."""
+    v8 = [v for v in vorota if _nomer_otk(v) <= POSLE_PROSMOTRA]
+    return {**{(s, "kr8"): vybor(reestr, v8, s) for s in ("S5", "S6")}, **{(s, "otb"): vybor_otbora(reestr, vorota, s) for s in ("S5", "S6")}}
+
+
+def _tablica_v(pary, peresch, pokaz):
+    """Таблица В «Круг 8: как открыто / с дивидендами»: окно V пары кр.8 из `vorota.csv` и из `peresch.csv` (последняя строка той же пары)."""
+    po_pare = {(p["strategiya"], p["hash"]): p for p in (peresch or [])}
+    kol = [(s, t) for s in ("S5", "S6") for t in (0, 1)]
+    seti = {}
+    for s, t in kol:
+        v = pary[(s, "kr8")][1]
+        seti[(s, t)] = _pok(v if t == 0 else (po_pare.get((s, v["hash"])) if v else None), "V")
+    st = [_tablica_strok("показатель", ["S5 откр.", "S5 с див.", "S6 откр.", "S6 с див."])]
+    for nazv, k in POKAZ6:
+        st.append(_tablica_strok(nazv, [_s(seti[c][k]) if seti[c] else TIRE for c in kol]))
+    mera = [_s(100 * pokaz.mera(c[0], seti[c]), 1) if seti[c] and not math.isnan(seti[c]["sharpe_ew"]) else TIRE for c in kol]
+    return st + [_tablica_strok("Мера, %", mera)]
 
 
 def _m(x):
@@ -169,33 +219,56 @@ def _yachejka_nomer(r):
     return f"№{r['nomer']}" if r else TIRE
 
 
-def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None, prosmotry_proverki=None, chitat_dni=None):
-    """Текст таблицы владельца (стык 24). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `prosmotry` — число
-    просмотров вне реестра `c_reestr.chitat_prosmotry` (None — «—»; в N DSR разработки идут только просмотры своей стратегии); `ustoj` —
-    {S5, S6}: строки `ustoj_prosmotry.csv` (в N DSR проверки); `prosmotry_proverki` — число строк `prosmotry_proverki.csv`; `chitat_dni(№
-    открытия)` → (дни, ряд ставки) | None — для строк без дней и без периода (`c_otchet_dop`). Правило лучшего — константа (`vybor`).
-    Любая строка длиннее 60 знаков — ValueError."""
+def _tablica_okna(pary, okno, pokaz):
+    """(строки таблицы окна 'R' | 'V' | 'V25' для четырёх колонок, {пара: (мера, планка)}); после заголовка — строка № вариантов."""
+    seti = {k: _pok(pary[k][0] if okno == "R" else pary[k][1], okno) for k in KOL}
+    st, _ = _blok(seti, pokaz)
+    nomera = [pary[k][0] if (okno == "R" or pary[k][1]) else None for k in KOL]
+    st.insert(1, _tablica_strok("№ варианта", [_yachejka_nomer(r) for r in nomera]))
+    return st, {t: _para(seti, t, pokaz) for t in ("kr8", "otb")}
+
+
+def _pary_stroki(para):
+    (mk, pk), (mo, po) = para["kr8"], para["otb"]
+    return [_strok(f"Мера пары, %: кр.8 {_m(mk)}; отб. {_m(mo)}"), _strok(f"Планка: кр.8 {_p(pk)}; отб. {_p(po)}")]
+
+
+def _bez_div(pary, sha):
+    """Числа проверки, открытые прежним кодом (`sha_koda` строки vorota ≠ текущему), помечаются «без див.» (раздел 6 ДОП3)."""
+    kol = [z for k, z in zip(KOL, ZAG) if pary[k][1] and pary[k][1].get("sha_koda") != sha]
+    return [_strok("Открыто прежним кодом (без див.):"), _strok("  " + ", ".join(kol))] if kol else []
+
+
+def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None, prosmotry_proverki=None, chitat_dni=None,
+            peresch=None, ustoj_stroki=None, chitat_sdelki=None):
+    """Текст таблицы владельца (ДОП3 раздел 6). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `prosmotry` — число
+    просмотров вне реестра (None — «—»); `ustoj` — {S5, S6}: число строк `ustoj_prosmotry.csv` (N DSR проверки), `ustoj_stroki` — сами
+    строки (сдвиг выхода); `prosmotry_proverki` — число строк `prosmotry_proverki.csv`; `chitat_dni(№ открытия)` → (дни, ряд ставки) | None,
+    `chitat_sdelki(№)` → таблица сделок | None; `peresch` — строки `peresch.csv` (таблица В). Колонки: пара круга 8 (открытия 1–8) и пара
+    отбора (открытия ≥ 9, последние строки реестра); открытия отбора с непересчитанной строкой — `OtkazOtcheta`. Строка > 60 знаков —
+    ValueError."""
     if dannye is None:
         import c_dannye as dannye
     if pokaz is None:
         import c_pokazateli as pokaz
-    vyb = {s: vybor(reestr, vorota, s) for s in ("S5", "S6")}
-    ot = [_strok("Таблица владельца (проценты, годовая шкала — календарная)")]
-    rez = {}
-    for okno_nazv, okno in (("пров.", "V"), ("пр.25", "V25")):
-        seti = {(s, "razr"): _pok(vyb[s][0], "R") for s in ("S5", "S6")}
-        seti.update({(s, "prov"): _pok(vyb[s][1], okno) for s in ("S5", "S6")})
-        st, _ = _blok(seti, okno_nazv, pokaz)
-        if okno == "V":
-            st.insert(1, _tablica_strok("№ варианта", [_yachejka_nomer(vyb[s][0] if t == "razr" or vyb[s][1] else None)
-                                                      for s in ("S5", "S6") for t in ("razr", "prov")]))
-        rez[okno] = (st, {t: _para(seti, t, pokaz) for t in ("razr", "prov")})
-    ot += rez["V"][0]
-    ot += _svodka(reestr, vorota, vyb, rez["V"][1], dannye, pokaz, prosmotry, ustoj,
-                  {"chitat_dni": chitat_dni, "prosmotry_proverki": prosmotry_proverki})
-    ot += ["", _strok("Проверка 2022–2025 (рядом)")] + rez["V25"][0] + [_strok(f"Мера пары, %: пров. {_m(rez['V25'][1]['prov'][0])}"),
-                                                                       _strok(f"Планка: пров. {_p(rez['V25'][1]['prov'][1])}")]
-    ot += ["", _strok("Январь–февраль 2026 (только смотреть)")] + _yanvar(vyb)
+    sha = dannye.sha_koda()
+    plohie = nepereschitannye(reestr, vorota, sha)
+    if plohie:
+        raise OtkazOtcheta("отчёт невозможен: последняя строка реестра открытия отбора не с текущим sha_koda (пересчёт `--run` не сделан): "
+                           + ", ".join(plohie))
+    pary = _pary(reestr, vorota)
+    vyb = {s: pary[(s, "kr8")] for s in ("S5", "S6")}
+    ot = [_strok("Таблица владельца: проверка 2022 – 03.02.2026")]
+    stV, paraV = _tablica_okna(pary, "V", pokaz)
+    ot += stV + _pary_stroki(paraV) + _bez_div(pary, sha)
+    ot += _svodka(reestr, vorota, vyb, paraV, dannye, pokaz, prosmotry, ustoj,
+                  {"chitat_dni": chitat_dni, "prosmotry_proverki": prosmotry_proverki}, pary)
+    ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary, "R", pokaz)[0]
+    ot += ["", _strok("Круг 8: как открыто / с дивидендами")] + _tablica_v(pary, peresch, pokaz)
+    st25, para25 = _tablica_okna(pary, "V25", pokaz)
+    ot += ["", _strok("Проверка 2022–2025 (рядом)")] + st25 + _pary_stroki(para25)
+    import c_otchet_dop as DOP  # поздний импорт: модуль использует форматтеры этого
+    ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki)
     return "\n".join(ot) + "\n"
 
 
@@ -237,11 +310,10 @@ def _dsr_stroki(reestr, vorota, vyb, dannye, pokaz, prosmotry, ustoj):
             _strok(f"N всех попыток: S5 {nv['S5']}; S6 {nv['S6']}")]
 
 
-def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None, ustoj=None, dop=None):
-    """Строки под таблицей: мера пары, планка, число попыток и открытий, просмотры, лучшая по проверке задним числом, DSR, знаки; `dop` —
-    словарь `prosmotry_proverki`, `chitat_dni` для строк `c_otchet_dop` (Ц7а)."""
-    (mr, pr), (mp, pp) = para["razr"], para["prov"]
-    st = [_strok(f"Мера пары, %: разр. {_m(mr)}; пров. {_m(mp)}"), _strok(f"Планка: разр. {_p(pr)}; пров. {_p(pp)}")]
+def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None, ustoj=None, dop=None, pary=None):
+    """Строки под таблицей: число попыток и открытий, просмотры, лучшая по проверке задним числом, DSR (пара кр.8, рядом — отбора), знаки;
+    `dop` — словарь `prosmotry_proverki`, `chitat_dni` для строк `c_otchet_dop` (Ц7а); `vyb` — пара кр.8 по стратегиям."""
+    st = []
     pop = {s: RE.popytki(reestr, s) for s in ("S5", "S6")}
     for s in ("S5", "S6"):
         pre = dannye.PREZHNIE_POPYTKI[s]
@@ -251,26 +323,17 @@ def _svodka(reestr, vorota, vyb, para, dannye, pokaz, prosmotry=None, ustoj=None
     st.append(_strok(f"Открытий: S5 {otk['S5']}, S6 {otk['S6']}"))
     st += _zadnim_chislom(vorota)
     st += _dsr_stroki(reestr, vorota, vyb, dannye, pokaz, prosmotry, ustoj)
+    if pary is not None:  # пара отбора: DSR проверки при N всех попыток (разработка + открытия)
+        dO = {s: _dsr_prov(reestr, vorota, s, pary[(s, "otb")][1], dannye, pokaz,
+                           chislo_razr(reestr, s, dannye, prosmotry) + len(otkrytye_s(reestr, vorota, s))) for s in ("S5", "S6")}
+        st.append(_strok(f"DSR пров. отб. при N всех: S5 {_s(dO['S5'])}; S6 {_s(dO['S6'])}"))
     po_nomeru = {r["nomer"]: r for r in reestr}
     for s in ("S5", "S6"):
-        pary = [(RE.chislo(po_nomeru[v["nomer"]]["R_sharpe_ew"]), RE.chislo(v["V_sharpe_ew"])) for v in _unikalnye(
+        znaki = [(RE.chislo(po_nomeru[v["nomer"]]["R_sharpe_ew"]), RE.chislo(v["V_sharpe_ew"])) for v in _unikalnye(
             [x for x in vorota if x["strategiya"] == s and x["nomer"] in po_nomeru])]
-        k, m = pokaz.dolya_sovpavshih_znakov(pary)
+        k, m = pokaz.dolya_sovpavshih_znakov(znaki)
         st.append(_strok(f"Знак разр.=пров. {s}: {k} из {m}" if m else f"Знак разр.=пров. {s}: {TIRE}"))
     if dop is not None:
         import c_otchet_dop as DOP  # поздний импорт: модуль использует форматтеры этого
         st += DOP.stroki(reestr, vorota, vyb, dannye, pokaz, **dop)
-    return st
-
-
-def _yanvar(vyb):
-    st = []
-    for s in ("S5", "S6"):
-        v = vyb[s][1]
-        p = _pok(v, "V26")
-        if p is None:
-            st.append(_strok(f"{s}: {TIRE}"))
-            continue
-        malo = "; мало дней" if not p["n_dnej"] >= MALO_DNEJ else ""
-        st.append(_strok(f"{s}: Шарп {_s(p['sharpe_ew'])}; дох. {_s(p['dohodnost_pct'])} %{malo}"))
     return st

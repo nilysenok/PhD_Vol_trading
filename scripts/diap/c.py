@@ -49,7 +49,8 @@ def otchet(papka=RE.CEL, papka_kart=PR.KARTOCHKI, **podmeny):
     t = OT.tablica(reestr, RE.chitat_csv(VO.put_vorot(papka)), dannye=podmeny.get("dannye"), pokaz=podmeny.get("pokaz"),
                    prosmotry=RE.chitat_prosmotry(papka), ustoj={s: sum(1 for u in ustoj if u.get("strategiya") == s) for s in ("S5", "S6")},
                    prosmotry_proverki=len(RE.chitat_csv(Path(papka) / "prosmotry_proverki.csv")),
-                   chitat_dni=DOP.chitat_dni_papki(papka, podmeny.get("dannye"), podmeny.get("puti")))
+                   chitat_dni=DOP.chitat_dni_papki(papka, podmeny.get("dannye"), podmeny.get("puti")),
+                   peresch=RE.chitat_csv(SV.put_peresch(papka)), ustoj_stroki=ustoj, chitat_sdelki=DOP.chitat_sdelki_papki(papka))
     Path(papka).mkdir(parents=True, exist_ok=True)
     (Path(papka) / "otchet.md").write_text("# Таблица владельца (Ц)\n\n```\n" + t + "```\n", encoding="utf-8")
     return t
@@ -140,7 +141,7 @@ def main(argv=None, papka=RE.CEL, **podmeny):
             kod, vyv = check(papka, pk, **podmeny)
             print("\n".join(vyv))
             return kod
-    except VO.OtkazOtkrytiya as e:
+    except (VO.OtkazOtkrytiya, OT.OtkazOtcheta) as e:
         print(str(e), file=sys.stderr)
         return 2
     except (SV.PechatUzheEst, DJ.DopuskOtkaz) as e:

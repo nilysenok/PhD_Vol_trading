@@ -8,8 +8,11 @@ import textwrap
 import c_variant as VA  # только имена полей и OtkazVarianta; код счёта не меняется
 
 SHIRINA = 60
-POLYA = frozenset(VA.OBSHCHIE) | {"strategiya", "urovni", "podtverzhdenie", "vwap", "otkl_atr"}  # все поля описания варианта (нормализованного)
-POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM)
+NOVYE = frozenset(VA.NOVYE_POLYA)  # поля круга 10 (ДОП3 разделы 2–3): фразы проверяет `test_c_c10_otchet`
+POLYA = (frozenset(VA.OBSHCHIE) - NOVYE) | {"strategiya", "urovni", "podtverzhdenie", "vwap", "otkl_atr"}  # поля до круга 10 (их обходит прежний тест)
+POLYA_VSE = POLYA | NOVYE  # все поля описания варианта (нормализованного)
+POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
+POLYA_VTOROGO_VSE = POLYA_VSE - set(VA.NELZYA_VO_VTOROM)
 
 
 class OtkazTeksta(ValueError):
@@ -18,17 +21,23 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA
+    lishnie = set(op) - POLYA_VSE
     vt = op.get("vtoroe")
     if vt:
-        lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO}
+        lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE}
         lishnie |= {"vtoroe." + k for k in set(vt) - {"opisanie", "ves_pervogo"}}
     if lishnie:
         raise OtkazTeksta(f"для полей описания нет фразы в тексте правил: {sorted(lishnie)}")
 TIRE = "—"
 BAR = {"H1": ("часовых барах", 60), "M10": ("10-минутных барах", 10)}
 VWAP_YAKOR = {"den": "от начала дня", "ned": "от начала недели (с понедельника)", "mes": "от начала календарного месяца"}
-UROVNI = {"S2": "S2", "S1": "S1", "P": "опорного уровня P", "R1": "R1", "R2": "R2"}
+UROVNI = {"S3": "S3", "S2": "S2", "S1": "S1", "P": "опорного уровня P", "R1": "R1", "R2": "R2", "R3": "R3"}
+PERIOD = {"den": "предыдущего торгового дня", "ned": "предыдущей торговой недели (ISO)", "mes": "предыдущего календарного месяца"}
+VID = {"klass": "P = (H+L+C)/3, R1 = 2P−L, S1 = 2P−H, R2 = P+(H−L), S2 = P−(H−L)",
+       "fibo": "P = (H+L+C)/3, R1, R2, R3 = P + 0,382·(H−L), P + 0,618·(H−L), P + 1,000·(H−L); S1, S2, S3 — зеркально вниз от P",
+       "kamarilya": "P = C, R1, R2, R3 = C + 1,1·(H−L)/12, C + 1,1·(H−L)/6, C + 1,1·(H−L)/4; S1, S2, S3 — зеркально вниз от C",
+       "vudi": "P = (H+L+2C)/4, остальные уровни — по формулам классических (R1 = 2P−L, S1 = 2P−H, R2 = P+(H−L), S2 = P−(H−L), "
+               "R3 = H+2(P−L), S3 = L−2(H−P))"}
 
 
 def z(x, znakov=2):
@@ -53,6 +62,20 @@ def stroka(t):
 
 def _abzac(t, otstup="- "):
     return textwrap.wrap(t, width=100, initial_indent=otstup, subsequent_indent=" " * len(otstup))
+
+
+def _urovni_tekst(op):
+    """Фраза об уровнях S5: вид (`urovni_vid`) и период H, L, C (`urovni_period`); прежний вариант — прежняя фраза."""
+    vid, per = op.get("urovni_vid", "klass"), op.get("urovni_period", "den")
+    f = VID[vid] + (", R3 = H+2(P−L), S3 = L−2(H−P)" if vid == "klass" and {"S3", "R3"} & set(op["urovni"]) else "")
+    nazv = "Уровни дня" if (vid, per) == ("klass", "den") else f"Уровни ({'классические' if vid == 'klass' else vid})"
+    return f"{nazv} считаются по максимуму H, минимуму L и закрытию C {PERIOD[per]}: {f}."
+
+
+def _lestnica(op):
+    """Лестница уровней для выхода «возврат к уровню»: семь столбцов, если вид не классический или есть S3/R3, иначе прежние пять."""
+    sem = op.get("urovni_vid", "klass") != "klass" or bool({"S3", "R3"} & set(op["urovni"]))
+    return "S3→S2→S1→P→R1→R2→R3" if sem else "S2→S1→P→R1→R2"
 
 
 def _sobytie_s5(op):
@@ -84,6 +107,10 @@ def _spisok_filtrov(op):
     s = []
     if op.get("filtr_obem"):
         s.append(f"объём бара не меньше {_n(op['filtr_obem'])} × средний объём бара за 20 прошлых торговых дней")
+    if op.get("filtr_obem_vremya"):
+        f = op["filtr_obem_vremya"]
+        s.append(f"объём бара не меньше {_n(f['k'])} × средний объём баров бумаги с тем же временем начала за {f['dnej']} её предыдущих дней "
+                 f"(дней с таким баром меньше {f['dnej']} — входа нет)")
     if op.get("filtr_rynok"):
         n = op["rynok_sma"]
         s.append(f"индекс IMOEX (закрытие прошлого дня) {'выше' if op['filtr_rynok'] == 'vyshe' else 'по стороне сделки относительно'} SMA({n})"
@@ -101,6 +128,23 @@ def _filtry(op):
     return _abzac("Фильтры входа: " + "; ".join(s) + ".") if s else _abzac("Фильтров входа нет.")
 
 
+def _vyhod_okno(okno, bar, strategiya=None):
+    """Фраза о выходе по средней цене окна [a; b): равные доли по открытию каждого бара окна (раздел 2 ДОП3)."""
+    a, b = okno
+    n = (int(b[:2]) * 60 + int(b[3:]) - int(a[:2]) * 60 - int(a[3:])) // bar
+    return (f"Выход по средней цене окна [{a}; {b}): позиция уходит равными долями по открытию каждого из {n} баров окна, цена выхода — среднее "
+            f"этих открытий; нет бара окна — его доля уходит по открытию следующего имеющегося бара; комиссия — на каждом баре хвоста; стоп, цель, "
+            f"возврат к уровню и встречное событие в хвосте не проверяются.")
+
+
+def _sila(op):
+    """Чем мерится сила события (для «не больше N бумаг» и предела ночных бумаг)."""
+    if op.get("sila_po") == "obem":
+        return ("объём бара, делённый на средний объём (баров того же времени дня, если задан фильтр по объёму того же времени, иначе за 20 "
+                "прошлых торговых дней)")
+    return "|закрытие − X| / ATR" if op["strategiya"] == "S5" else "|закрытие − VWAP| / ATR"
+
+
 def _vyhody(op):
     s = []
     if op["perenos"]:
@@ -109,13 +153,17 @@ def _vyhody(op):
                  f"на {k}-й торговый день бумаги после дня {'события' if op.get('vhod_s') else 'входа'}." if k else "Позиция переносится через ночь, по времени не закрывается.")
     else:
         s.append(f"Ночью позиции нет: с открытия первого бара, начавшегося не раньше {op['vremya_vyhoda']}, позиция равна нулю; входов позже нет.")
+    if op.get("vyhod_okno"):
+        s.append(_vyhod_okno(op["vyhod_okno"], BAR[op["tf"]][1], op["strategiya"]))
     if op["vyhod_uroven"]:
-        s.append("Выход «возврат к уровню»: " + {("S5", "otskok"): "закрытие достигло соседнего уровня дня в сторону сделки (S2→S1→P→R1→R2)",
+        s.append("Выход «возврат к уровню»: " + {("S5", "otskok"): f"закрытие достигло соседнего уровня дня в сторону сделки ({_lestnica(op) if 'urovni' in op else ''})",
                                                ("S5", "proboj"): "закрытие вернулось за пробитый уровень",
                                                ("S6", "otskok"): "закрытие дошло до VWAP",
                                                ("S6", "proboj"): "закрытие вернулось за VWAP"}[(op["strategiya"], op["rezhim"])] + ".")
     for pole, tx in (("stop_atr", "стоп: закрытие хуже цены входа на {} ATR дня входа"), ("cel_atr", "цель: закрытие лучше цены входа на {} ATR"),
-                     ("maks_barov", "выход по времени: после {} баров в позиции")):
+                     ("maks_barov", "выход по времени: после {} баров в позиции"),
+                     ("stop_pct", "стоп по бумаге на итоговой позиции: закрытие хуже цены входа (открытие первого бара отрезка позиции) на {} %; "
+                                  "после него позиции нет до конца отрезка, повторного входа нет")):
         if op.get(pole):
             t = tx.format(_n(op[pole]))
             s.append(t[0].upper() + t[1:] + ".")
@@ -124,10 +172,17 @@ def _vyhody(op):
 
 
 def _razmer(op):
-    s = [f"Размер: доля капитала на бумагу — {_n(op['razmer'])}/17" + (f" × 17/{op['top_n']}" if op["ves"] == "1/N" else "")
+    s = [f"Размер: доля капитала на бумагу — {_n(op['razmer'])}/17" + (f" × 17/{op.get('top_n') or op.get('predel_nochi')}" if op["ves"] == "1/N" else "")
          + " (портфель — равные веса, делитель 17, плеча нет)."]
     if op.get("top_n"):
         s.append(f"Одновременно открыто не больше {op['top_n']} бумаг; при нехватке мест — события с наибольшей силой, при равенстве — по алфавиту.")
+    if op.get("top_n") or op.get("predel_nochi") or op.get("sila_po") == "obem":
+        s.append(f"Сила события: {_sila(op)}." if op.get("sila_po") == "obem" or op.get("predel_nochi") else "")
+    if op.get("predel_nochi"):
+        s.append(f"В ночных правилах (с переносом через ночь; база и второе правило вместе) одновременно не больше {op['predel_nochi']} бумаг: "
+                 f"из отрезков, начинающихся в один момент, принимаются сильнейшие (при равенстве — по алфавиту), непринятый отрезок не "
+                 f"открывается; правила без переноса предел не трогает.")
+    s = [x for x in s if x]
     if op.get("dopusk_bumagi"):
         d = op["dopusk_bumagi"]
         s.append(f"Допуск бумаги: сумма её результатов за {d['okno_dnej']} прошлых дней больше {_n(d['porog'])}.")
@@ -151,8 +206,8 @@ def _ispolnenie(op):
                   "на баре сигнала не исполняется, разрыв закрытие→открытие достаётся прежней позиции.")
 
 
-def _vtoroe_vyhod(v2):
-    """Выходы второго правила: перенос и срок, возврат к VWAP/уровню, стоп, цель, число баров."""
+def _vtoroe_vyhod(v2, bar=60):
+    """Выходы второго правила: перенос и срок, возврат к VWAP/уровню, стоп, цель, число баров, выход по окну."""
     if v2["perenos"]:
         k = v2.get("derzhat_dnej")
         s = [", с переносом через ночь" + (f" (закрытие на {k}-й торговый день после дня входа, по открытию первого бара не раньше {v2['vremya_vyhoda']})"
@@ -164,6 +219,8 @@ def _vtoroe_vyhod(v2):
     for pole, tx in (("stop_atr", "стоп {} ATR"), ("cel_atr", "цель {} ATR"), ("maks_barov", "выход по времени после {} баров")):
         if v2.get(pole):
             s.append(", " + tx.format(_n(v2[pole])))
+    if v2.get("vyhod_okno"):
+        s.append(", " + _vyhod_okno(v2["vyhod_okno"], bar).rstrip(".").replace("Выход по", "выход по", 1))
     return "".join(s)
 
 
@@ -178,10 +235,13 @@ def _vtoroe(op):
                   f"окно входа {v2['okno_vhoda'][0]}–{v2['okno_vhoda'][1]}"
                   + (f", VWAP {VWAP_YAKOR[v2['vwap']]}" if "vwap" in v2 else "")
                   + (f", уровни {', '.join(v2['urovni'])}" if "urovni" in v2 else "")
+                  + (f" (вид {v2['urovni_vid']})" if v2.get("urovni_vid") else "")
+                  + (f" (период H, L, C: {PERIOD[v2['urovni_period']]})" if v2.get("urovni_period") else "")
+                  + (f", не больше {v2['top_n']} бумаг (события одного момента — по силе, между моментами — кто раньше)" if v2.get("top_n") else "")
                   + (", с подтверждением закрытием бара" if v2.get("podtverzhdenie") else "")
                   + (f", порог {_n(v2['otkl_atr'])}·ATR" if "otkl_atr" in v2 else "")
                   + (f", фильтры: {'; '.join(fl)}" if fl else "")
-                  + _vtoroe_vyhod(v2)
+                  + _vtoroe_vyhod(v2, BAR[op["tf"]][1])
                   + f"); итоговая позиция = размер · max({_n(vt['ves_pervogo'])} · позиция первого правила, позиция второго).")
 
 
@@ -191,8 +251,7 @@ def pravila_slovami(op):
     proverit_polya(op)
     bar, _ = BAR[op["tf"]]
     s = _abzac(f"{op['strategiya']}: сигналы и сделки на {bar}; «день» — бары с началом 10:00–18:59, торги выходных исключены. "
-               + ("Уровни дня считаются по максимуму H, минимуму L и закрытию C предыдущего торгового дня: P = (H+L+C)/3, R1 = 2P−L, S1 = 2P−H, "
-                  "R2 = P+(H−L), S2 = P−(H−L)." if op["strategiya"] == "S5" else ""))
+               + (_urovni_tekst(op) if op["strategiya"] == "S5" else ""))
     s += _sobytie_s5(op) if op["strategiya"] == "S5" else _sobytie_s6(op)
     s += _abzac(f"Входы — только на барах с началом в [{op['okno_vhoda'][0]}; {op['okno_vhoda'][1]}).")
     s += _filtry(op)

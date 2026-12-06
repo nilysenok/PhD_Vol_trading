@@ -25,13 +25,14 @@ import c_reestr as RE  # noqa: E402
 import c_vorota_sverka as SV  # noqa: E402
 
 CEL = RE.CEL
-OKNA_V = ("V", "V25", "V26")
+OKNA_V = ("V", "V25")  # окна полного счёта; V26 — срез ряда окна V (`pokaz_vorot`, ДОП3 раздел 5, уточнение дирижёра: столбцы V26_* заполняются)
 KOLONKI_ZAMKA = ["v", "vremya", "nomer", "strategiya", "hash"]
 OTST = ("sharpe_ew", "dohodnost_pct", "prosadka_pct", "dolya_pribylnyh_dnej_pct")
 KOLONKI = (["v", "nomer_otkrytiya", "vremya", "nomer", "strategiya", "hash", "sha_koda", "klyuch_vhodov", "sverka_R"]
-           + [f"{w}_{k}" for w in OKNA_V for k in RE.POKAZ9] + [f"V_otst_{k}" for k in OTST]
+           + [f"{w}_{k}" for w in (*OKNA_V, "V26") for k in RE.POKAZ9] + [f"V_otst_{k}" for k in OTST]
            + ["V_mera", "V25_mera", "V_sharpe_ew_ryad_dissertacii", "V_skos", "V_kurtosis"])
 CELYE = {"v", "nomer_otkrytiya", "nomer", "sverka_R"} | {c for c in KOLONKI if c.endswith("_n_dnej") or c.endswith("_vhodov")}
+KOLONKI_PERESCH = [*KOLONKI, "nomer_otkrytiya_bazy"]  # `cel/peresch.csv` (ДОП3 раздел 7): столбцы `vorota.csv` плюс номер открытия базы
 
 
 class OtkazOtkrytiya(SystemExit):
@@ -107,6 +108,13 @@ def _pokaz_okon(rez, rynok, okna, pokaz, stavka=None):
     return {w: pokaz.pokazateli(rez["dni"], rynok["stavka"] if stavka is None else stavka, okna[w], rynok["bumagi"]) for w in okna}
 
 
+def pokaz_vorot(rez, rynok, okna, pokaz):
+    """Показатели R, V, V25 (полный счёт окна) и V26 — срез ряда окна V (ДОП3 раздел 5; один способ)."""
+    pok = _pokaz_okon(rez, rynok, {w: okna[w] for w in ("R", *OKNA_V)}, pokaz)
+    pok["V26"] = SV.pokazateli_v26(rez["dni"], rynok["stavka"], okna, rynok["bumagi"], pokaz)
+    return pok
+
+
 def _sverka_R(pok_r, r):
     return int(all(RE.ravny(r[f"R_{k}"], RE.fmt(f"R_{k}", pok_r.get(k))) for k in RE.POKAZ9))
 
@@ -115,7 +123,7 @@ def _stroka(nomer_otk, vremya, r, sha, pok, pokaz, rez_diss, rynok_klyuch, sverk
     s = r["strategiya"]
     z = {"v": 1, "nomer_otkrytiya": nomer_otk, "vremya": vremya, "nomer": int(r["nomer"]), "strategiya": s, "hash": r["hash"],
          "sha_koda": sha, "klyuch_vhodov": RE.klyuch_vhodov(rynok_klyuch, sha), "sverka_R": sverka}
-    for w in OKNA_V:
+    for w in (*OKNA_V, "V26"):
         z.update({f"{w}_{k}": pok[w].get(k) for k in RE.POKAZ9})
     otst = pokaz.otstavaniya(s, pok["V"])
     z.update({f"V_otst_{k}": otst[k] for k in OTST})
@@ -179,7 +187,7 @@ def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None
         rynok = dannye.zagruzit("proverka", op["tf"], kesh=False, puti=puti)
         rez = dvizhok.poschitat(rynok, op, s_poziciyami=True)
         okna = dannye.OKNA
-        pok = _pokaz_okon(rez, rynok, {w: okna[w] for w in ("R", *OKNA_V)}, pokaz)  # шаг 7
+        pok = pokaz_vorot(rez, rynok, okna, pokaz)  # шаг 7
         diss = pokaz.pokazateli(rez["dni"], dannye.stavka("proverka", "dissertacii", puti=puti), okna["V"], rynok["bumagi"])["sharpe_ew"]
     nomer_otk = len(RE.chitat_csv(put_vorot(papka))) + 1
     z = _stroka(nomer_otk, (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), r, sha, pok, pokaz, diss,
@@ -231,6 +239,6 @@ def sverit_vorota(papka=CEL):
     for para in sorted(set(ustoj) - set(parz)):
         plohie.append(f"ustoj_prosmotry.csv: сосед {para[0]} {para[1]} без строки замка (замок пишется до чтения данных)")
     for s, h, n in zamok:
-        if (s, h) not in otkr and (s, h) not in set(ustoj):
+        if "@" not in h and (s, h) not in otkr and (s, h) not in set(ustoj):  # замки с «@» — пересчёт-просмотр, закрывает `peresch.csv`
             plohie.append(f"замок без результата: строка {n} ({s} {h}) — открытие упало после замка, решает дирижёр")
-    return plohie
+    return plohie + SV.zamki_peresch(papka)[0]

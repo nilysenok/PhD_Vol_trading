@@ -6,6 +6,8 @@ import statistics
 import sys
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
@@ -71,18 +73,37 @@ def dve_otkrytyh():
 
 # ---------- известный ответ ----------
 
+ZAG_KOL = ("S5 кр.8", "S6 кр.8", "S5 отб.", "S6 отб.")
+
+
+def bloki(t):
+    """Раскладка ДОП3 раздел 6: (таблица А «проверка» = всё до «Разработка 2015–2021», таблица Б «разработка» — до пустой строки,
+    таблица «Проверка 2022–2025», блок января–февраля 2026). Колонки: пара круга 8 (открытия 1–8) и пара отбора (открытия с № 9)."""
+    i = t.index("Разработка 2015–2021")
+    b = t[i:t.index("", i)]
+    j = t.index("Проверка 2022–2025 (рядом)")
+    k = t.index("Январь–февраль 2026 (срез ряда, 05.01–03.02)")
+    return t[:i], b, t[j:t.index("", j)], t[k:t.index("", k)]
+
+
 def test_tablica_izvestnyj_otvet(dve_otkrytyh):
+    """Было: одна таблица «S5 разр., S5 пров., S6 разр., S6 пров.». Стало: А (V) и Б (R), в каждой колонки кр.8 / отбор; прежние числа — в Б (разр.)
+    и А (пров.) под колонками «кр.8» (открытия № 1 и 2 — круг 8); отбора нет — тире."""
     t = tablica(*dve_otkrytyh).split("\n")
-    assert stroka_tablicy("показатель", "S5 разр.", "S5 пров.", "S6 разр.", "S6 пров.") in t
-    assert stroka_tablicy("Шарп", "0,64", "0,32", "2,06", "1,03") in t
-    assert stroka_tablicy("Доходность, %", "1,80", "1,80", "3,15", "3,70") in t           # 3,145 → 3,15 (округление «от чётного» не нужно: 3.145 = 3.1449…)
-    assert stroka_tablicy("Просадка, %", "-1,90", "-1,90", "-4,70", "-4,70") in t
-    assert stroka_tablicy("Отст. Шарп, %", "50,0", "75,0", "0,0", "50,0") in t
-    assert stroka_tablicy("Отст. дох., %", "0,0", "0,0", "15,0", "0,0") in t
-    assert stroka_tablicy("Мера, %", "50,0", "75,0", "15,0", "50,0") in t
-    assert stroka_tablicy("№ варианта", "№2", "№2", "№3", "№3") in t                      # у обеих стратегий — открытый вариант
-    assert "Мера пары, %: разр. 50,0; пров. 75,0" in t
-    assert "Планка: разр. 1; пров. 0" in t
+    a, b, _, _ = bloki(t)
+    assert stroka_tablicy("показатель", *ZAG_KOL) in a and stroka_tablicy("показатель", *ZAG_KOL) in b
+    assert stroka_tablicy("Шарп", "0,64", "2,06", "—", "—") in b and stroka_tablicy("Шарп", "0,32", "1,03", "—", "—") in a
+    assert stroka_tablicy("Доходность, %", "1,80", "3,15", "—", "—") in b            # 3,145 → 3,15 (округление «от чётного» не нужно: 3.145 = 3.1449…)
+    assert stroka_tablicy("Доходность, %", "1,80", "3,70", "—", "—") in a
+    assert stroka_tablicy("Просадка, %", "-1,90", "-4,70", "—", "—") in a and stroka_tablicy("Просадка, %", "-1,90", "-4,70", "—", "—") in b
+    assert stroka_tablicy("Отст. Шарп, %", "50,0", "0,0", "—", "—") in b and stroka_tablicy("Отст. Шарп, %", "75,0", "50,0", "—", "—") in a
+    assert stroka_tablicy("Отст. дох., %", "0,0", "15,0", "—", "—") in b and stroka_tablicy("Отст. дох., %", "0,0", "0,0", "—", "—") in a
+    assert stroka_tablicy("Мера, %", "50,0", "15,0", "—", "—") in b and stroka_tablicy("Мера, %", "75,0", "50,0", "—", "—") in a
+    assert stroka_tablicy("№ варианта", "№2", "№3", "—", "—") in a and stroka_tablicy("№ варианта", "№2", "№3", "—", "—") in b   # открытые варианты
+    assert "Мера пары, %: кр.8 75,0; отб. —" in a                                     # мера пары разработки в новой раскладке не печатается (см. ответ)
+    assert "Планка: кр.8 0; отб. —" in a
+    mp, planka = OT._tablica_okna(OT._pary(*dve_otkrytyh), "R", REAL_POK)[1]["kr8"]    # прежнее «разр. 50,0 / планка 1» — на уровне функции
+    assert OT._m(mp) == "50,0" and planka == 1
     assert "Попыток S5: 2 + 62 прежних = 64" in t and "Попыток S6: 1 + 74 прежних = 75" in t   # разные хэши: строка-повтор не считается
     assert "Открытий: S5 1, S6 1" in t
     assert "Знак разр.=пров. S5: 1 из 1" in t and "Знак разр.=пров. S6: 1 из 1" in t
@@ -111,12 +132,14 @@ def test_chislo_popytok_rastet_s_hashami_a_ne_strokami(dve_otkrytyh):
 def test_bez_otkrytij_pochertki_i_luchshij_po_razrabotke():
     reestr = [reestr_stroka(1, "S5", "a" * 16, pok(0.2, 1.0, -3.0, 50.0)), reestr_stroka(2, "S5", "b" * 16, S5R), reestr_stroka(3, "S6", "c" * 16, S6R)]
     t = tablica(reestr, []).split("\n")
-    assert stroka_tablicy("Шарп", "0,64", "—", "2,06", "—") in t                    # S5: лучший по мере — № 2 (мера 50 %)
-    assert stroka_tablicy("Мера, %", "50,0", "—", "15,0", "—") in t
-    assert stroka_tablicy("№ варианта", "№2", "—", "№3", "—") in t
+    a, b, _, jf = bloki(t)       # «разр.» без открытий — Б под кр.8; «пров.» — тире во всех колонках А
+    assert stroka_tablicy("Шарп", "0,64", "2,06", "—", "—") in b                    # S5: лучший по мере — № 2 (мера 50 %)
+    assert stroka_tablicy("Мера, %", "50,0", "15,0", "—", "—") in b
+    assert stroka_tablicy("№ варианта", "№2", "№3", "—", "—") in b
+    assert stroka_tablicy("Шарп", "—", "—", "—", "—") in a and stroka_tablicy("№ варианта", "—", "—", "—", "—") in a
     assert "Открытий: S5 0, S6 0" in t and "Знак разр.=пров. S5: —" in t and "DSR пров.: S5 —; S6 —" in t
-    assert "Мера пары, %: разр. 50,0; пров. —" in t and "Планка: разр. 1; пров. —" in t
-    assert t[-3:] == ["Январь–февраль 2026 (только смотреть)", "S5: —", "S6: —"] or "S5: —" in t
+    assert "Мера пары, %: кр.8 —; отб. —" in t and "Планка: кр.8 —; отб. —" in t   # «пров.» — тире, как было
+    assert stroka_tablicy("Шарп", "—", "—", "—", "—") in jf and stroka_tablicy("Дней", "—", "—", "—", "—") in jf   # было «S5: —», «S6: —»
 
 
 def test_pustoj_reestr_ne_padaet():
@@ -131,7 +154,8 @@ def test_luchshij_pravilo_konstanta_pole_karty_ignoriruetsya(tmp_path):
     a, b = pok(0.9, 1.8, -1.9, 57.8), pok(0.64, 1.8, -1.9, 57.8)
     reestr = [reestr_stroka(1, "S5", "a" * 16, a), reestr_stroka(2, "S5", "b" * 16, b)]
     vorota = [vorota_stroka(1, 1, "S5", "a" * 16, S5V), vorota_stroka(2, 2, "S5", "b" * 16, S5V)]
-    assert stroka_tablicy("№ варианта", "№1", "№1", "—", "—") in tablica(reestr, vorota).split("\n")      # меньшая мера — у № 1 (Шарп 0,9)
+    a, b, _, _ = bloki(tablica(reestr, vorota).split("\n"))
+    assert stroka_tablicy("№ варианта", "№1", "—", "—", "—") in a and stroka_tablicy("№ варианта", "№1", "—", "—", "—") in b   # меньшая мера — у № 1 (Шарп 0,9)
     assert OT.vybor(reestr, vorota, "S5")[0]["nomer"] == "1" and PR_PRAVILO == {"po": "R_mera", "napravlenie": "min"}
     kd = tmp_path / "kart"
     kd.mkdir()
@@ -176,20 +200,37 @@ def test_znak_sovpal_i_nesovpal():
     assert "Открытий: S5 3, S6 0" in tablica(reestr, vorota)
 
 
+def dni_yanvar(kalendarnyh):
+    """Три бумаги, календарные дни 01.12.2025 … 03.02.2026 без `kalendarnyh` последних дат."""
+    den = pd.date_range("2025-12-01", "2026-02-03")
+    den = den.delete(list(range(len(den) - 1, len(den) - 1 - kalendarnyh, -1)) if kalendarnyh else [])
+    d = pd.DataFrame([(t, x) for t in ("A", "B", "C") for x in den], columns=["ticker", "den"])
+    d["net"] = np.tile(np.linspace(-0.01, 0.012, len(den)), 3)
+    d["eksp"], d["vhody"], d["oborot"], d["komissiya"] = 0.5, 0, 0.0, 0.0
+    return d
+
+
 def test_yanvar_malo_dnej():
+    """Было: строка «S5: Шарп …; мало дней» при n = 20 и без пометки при n = 30 (границы 29/30 те же). Стало: пометка «мало дней (< 30): S5 кр.8»
+    под таблицей Января–февраля 2026; срез строится из дней открытия (`chitat_dni`), а не из столбцов `V26_*`."""
     reestr = [reestr_stroka(1, "S5", "a" * 16, S5R)]
-    t = tablica(reestr, [vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv26=pok(0.5, 0.4, -0.2, 50.0, n=20))])
-    assert "S5: Шарп 0,50; дох. 0,40 %; мало дней" in t
-    t = tablica(reestr, [vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv26=pok(0.5, 0.4, -0.2, 50.0, n=30))])
-    assert "S5: Шарп 0,50; дох. 0,40 %" in t.split("\n")
+    vorota = [vorota_stroka(1, 1, "S5", "a" * 16, S5V)]
+    kr = pd.Series(0.16, index=pd.date_range("2021-11-01", "2026-03-01"))
+    for lishnih, malo in ((14, True), (5, True), (4, False)):    # окно V26 тестового `OKNA`: 01.01–03.02 = 34 календарных даты → 20, 29 и 30 дней
+        d = dni_yanvar(lishnih)
+        t = tablica(reestr, vorota, chitat_dni=lambda n: (d, kr)).split("\n")
+        _, _, _, jf = bloki(t)
+        assert stroka_tablicy("Дней", str(34 - lishnih), "—", "—", "—") in jf
+        assert ("  мало дней (< 30): S5 кр.8" in t) == malo
 
 
 def test_vtoraya_tablica_v25():
     reestr = [reestr_stroka(1, "S5", "a" * 16, S5R)]
     vor = vorota_stroka(1, 1, "S5", "a" * 16, S5V, pv25=pok(0.5, 1.0, -2.0, 55.0, n=900))
     t = tablica(reestr, [vor]).split("\n")
-    i = t.index("Проверка 2022–2025 (рядом)")
-    assert stroka_tablicy("Шарп", "0,64", "0,50", "—", "—") in t[i:] and stroka_tablicy("Шарп", "0,64", "0,32", "—", "—") in t[:i]
+    a, b, v25, _ = bloki(t)       # было: «разр.» 0,64 рядом с V25 0,50 и V 0,32; стало: Б (R) / А (V) / отдельная таблица V25, колонка кр.8
+    assert stroka_tablicy("Шарп", "0,50", "—", "—", "—") in v25 and stroka_tablicy("Шарп", "0,32", "—", "—", "—") in a
+    assert stroka_tablicy("Шарп", "0,64", "—", "—", "—") in b and stroka_tablicy("Шарп", "0,50", "—", "—", "—") not in a
 
 
 # ---------- ширина, формат ----------

@@ -17,11 +17,13 @@ from numba import njit
 from c_variant import UROVNI, minuty, normalizovat
 
 KOMISSIYA = 0.0005
+NALOG_K = 0.87  # дивиденд длинной — после налога 13 %; короткая платит полный
 N_BUMAG = 17
 PRICHINY = np.array(["", "vremya", "stop", "cel", "uroven", "maks_barov", "protiv", "period"])
 REZHIM_KOD = {("S5", "otskok"): 0, ("S5", "proboj"): 1, ("S6", "otskok"): 2, ("S6", "proboj"): 3}
-CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN, OTL, ODN = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9  # столбцы состояния бумаги `st` (EDN — номер дня входа
-# у бумаги; OTL — вход отложен до `vhod_s`, ODN — номер дня события отложенного входа)
+CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN, OTL, ODN, LATE = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10  # столбцы состояния бумаги `st` (EDN — номер дня
+# входа у бумаги; OTL — вход отложен до `vhod_s`, ODN — номер дня события отложенного входа; LATE — момент выхода `derzhat_dnej` уже прошёл
+# к бару входа: решение о выходе по времени — на закрытии бара входа, ДОП3 раздел 9)
 BOL = 1 << 60
 
 
@@ -32,9 +34,9 @@ class OshibkaYadra(RuntimeError):
 @njit(cache=True)
 def _uroven(mode, idx, side, iur, cl, lev):
     """Выход «возврат к уровню» (раздел 3, п. 7); NaN — выхода нет."""
-    if mode == 0:  # S5 отскок: соседний по имени уровень сегодняшнего дня в сторону сделки
+    if mode == 0:  # S5 отскок: соседний по имени уровень лестницы S3…R3 (столбцы 0…6) в сторону сделки; NaN — соседа нет
         j = iur + side
-        if j < 0 or j > 4:
+        if j < 0 or j > 6:
             return False
         x = lev[idx, j]
         return cl >= x if side > 0 else cl <= x
@@ -48,14 +50,14 @@ def _uroven(mode, idx, side, iur, cl, lev):
 
 
 @njit(cache=True)
-def _prichina(par, idx, side, ent, eatr, nb, iur, edn, c, lev, chas, dva, dvb, napr_syr, gran):
+def _prichina(par, idx, side, ent, eatr, nb, iur, edn, late, c, lev, chas, dva, dvb, napr_syr, gran):
     """Первая сработавшая причина выхода на закрытии бара idx (порядок раздела 3, п. 6); 0 — нет.
     `derzhat_dnej` (par[8], раздел 8 контракта): решение на баре, после которого исполняется выход в день входа + k
     (`dva` — бар перед первым баром ≥ vremya_vyhoda этого дня, `dvb` — последний бар дня без такого бара); причина — vremya."""
     cl = c[idx]
     if par[2] == 0.0 and chas[idx]:
         return 1
-    if par[8] > 0.0 and (dva[idx] == edn + par[8] or dvb[idx] == edn + par[8]):
+    if par[8] > 0.0 and (late != 0.0 or dva[idx] == edn + par[8] or dvb[idx] == edn + par[8]):
         return 1
     if side > 0:
         if cl <= ent - par[4] * eatr:
@@ -103,11 +105,12 @@ def _zanyato(k, st, off, ptr, isetki, aktiv):
 
 
 @njit(cache=True)
-def _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, vs, poz):
+def _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, par, poz):
     """Исполнение по открытию баров момента t: poz = план с прошлого бара. Возвращает Σ|позиций|.
     `vhod_s` (vs > 0, раздел 8а контракта): отложенный вход (OTL) ждёт — poz = 0, место занято планом — на барах дня события
     с началом раньше vs; исполняется по открытию первого бара с началом ≥ vs либо первого бара следующего дня бумаги."""
     summa = 0.0
+    vs = par[9]
     for k in range(st.shape[0]):
         i = off[k] + ptr[k]
         aktiv[k] = i < off[k + 1] and isetki[i] == t
@@ -119,6 +122,8 @@ def _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, vs, poz):
                 st[k, NB] = 0.0
                 st[k, EDN] = st[k, ODN] if st[k, OTL] != 0.0 else dn[i]  # derzhat_dnej — от дня события
                 st[k, OTL] = 0.0
+                cel_den = st[k, EDN] + par[8]  # день выхода; бар решения (перед первым баром ≥ vremya_vyhoda) уже позади бара входа?
+                st[k, LATE] = 1.0 if par[8] > 0.0 and (dn[i] > cel_den or (dn[i] == cel_den and mn[i] >= par[10])) else 0.0
             st[k, CUR] = st[k, PLAN]
         summa += abs(st[k, CUR])
     return summa
@@ -134,7 +139,7 @@ def _vyhody(st, off, ptr, aktiv, par, c, lev, chas, dva, dvb, napr_syr, gran, ko
         i = off[k] + ptr[k]
         st[k, NB] += 1.0
         side = 1 if st[k, CUR] > 0 else -1
-        r = _prichina(par, i, side, st[k, ENT], st[k, EATR], st[k, NB], int(st[k, IUR]), st[k, EDN],
+        r = _prichina(par, i, side, st[k, ENT], st[k, EATR], st[k, NB], int(st[k, IUR]), st[k, EDN], st[k, LATE],
                       c, lev, chas, dva, dvb, napr_syr, gran)
         if r > 0 and i + 1 < off[k + 1]:
             st[k, PLAN] = 0.0
@@ -178,13 +183,13 @@ def _yadro(par, T, off, isetki, o, c, atr, lev, napr, napr_syr, sila, iurov, cha
     K = len(off) - 1
     poz = np.zeros(len(o))
     kod = np.zeros(len(o), np.int8)
-    st = np.zeros((K, 10))
+    st = np.zeros((K, 11))
     ptr = np.zeros(K, np.int64)
     aktiv = np.zeros(K, np.bool_)
     kand = np.zeros(K, np.int64)
     ksila = np.zeros(K)
     for t in range(T):
-        summa = _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, par[9], poz)
+        summa = _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, par, poz)
         if summa > n_bum * (1.0 + 1e-9):
             return poz, kod, t + 1
         _vyhody(st, off, ptr, aktiv, par, c, lev, chas, dva, dvb, napr_syr, gran, kod)
@@ -195,13 +200,21 @@ def _yadro(par, T, off, isetki, o, c, atr, lev, napr, napr_syr, sila, iurov, cha
     return poz, kod, 0
 
 
-def _net_bar(open_, close, poz, kom):
-    """Раздел 3, п. 3: g[t] = poz[t-1]·ln(open[t]/close[t-1]) + poz[t]·ln(close[t]/open[t]); kom[t] = kom·|Δpoz|."""
+def _div(b):
+    """Дивиденд на баре отсечки (доля цены, c_dividendy); у баров без столбца `div` — нет."""
+    return b["div"].to_numpy(np.float64) if "div" in b else None
+
+
+def _net_bar(open_, close, poz, kom, div=None):
+    """Раздел 3, п. 3: g[t] = poz[t-1]·ln(open[t]/close[t-1]) + poz[t]·ln(close[t]/open[t]) + poz[t-1]·k·div[t]; kom[t] = kom·|Δpoz|.
+    Дивиденд (DOP3, раздел 1): k = 0,87 у длинной, 1,0 у короткой; линейно, получатель — позиция на закрытии бара перед отсечкой."""
     prev = np.concatenate([[0.0], poz[:-1]])
     pclose = np.concatenate([[np.nan], close[:-1]])
     with np.errstate(invalid="ignore", divide="ignore"):
         gap = np.where(prev != 0.0, prev * np.log(open_ / pclose), 0.0)
         telo = np.where(poz != 0.0, poz * np.log(close / open_), 0.0)
+    if div is not None:
+        gap = gap + prev * np.where(prev > 0.0, NALOG_K, 1.0) * div
     return gap + telo, np.abs(poz - prev), prev
 
 
@@ -212,7 +225,7 @@ def v_dni(bary, poz, komissiya=KOMISSIYA):
     if len(poz) == 0:
         return pd.DataFrame({k: [] for k in kolonki})
     den = bary["den"].to_numpy()
-    g, dp, prev = _net_bar(bary["open"].to_numpy(np.float64), bary["close"].to_numpy(np.float64), poz, 0.0)
+    g, dp, prev = _net_bar(bary["open"].to_numpy(np.float64), bary["close"].to_numpy(np.float64), poz, 0.0, _div(bary))
     nach = np.flatnonzero(np.concatenate([[True], den[1:] != den[:-1]]))
     chisl = np.diff(np.concatenate([nach, [len(poz)]]))
     apoz = np.abs(poz)
@@ -239,7 +252,7 @@ def _sdelki_bumagi(tk, b, poz, kod):
     ends = np.flatnonzero(~nz & np.concatenate([[False], nz[:-1]]))
     konec[:len(ends)] = ends
     zakryta = konec < n
-    g, dp, _ = _net_bar(b["open"].to_numpy(np.float64), b["close"].to_numpy(np.float64), poz, KOMISSIYA)
+    g, dp, _ = _net_bar(b["open"].to_numpy(np.float64), b["close"].to_numpy(np.float64), poz, KOMISSIYA, _div(b))
     cs = np.concatenate([[0.0], np.cumsum(g - KOMISSIYA * dp)])
     poslednij = np.minimum(konec, n - 1)
     vr, op_ = b["vremya"].to_numpy(), b["open"].to_numpy(np.float64)
@@ -275,7 +288,8 @@ def _parametry(op):
     return np.array([REZHIM_KOD[(op["strategiya"], op["rezhim"])], float(op["vyhod_uroven"]), float(op["perenos"]),
                      0 if op["maks_barov"] is None else op["maks_barov"], stop, cel, top, razmer,
                      0 if op["derzhat_dnej"] is None else op["derzhat_dnej"],
-                     float(minuty(op["vhod_s"])) if op.get("vhod_s") else 0.0], dtype=np.float64)  # 0 — без отложенного входа
+                     float(minuty(op["vhod_s"])) if op.get("vhod_s") else 0.0,  # 0 — без отложенного входа
+                     float(minuty(op["vremya_vyhoda"]))], dtype=np.float64)
 
 
 def _dni_bumagi(b, vyhod_min):
@@ -295,15 +309,50 @@ def _dni_bumagi(b, vyhod_min):
 
 
 def _urovni_bumagi(b, op):
+    """S5: лестница из 7 столбцов S3, S2, S1, P, R1, R2, R3. Прежние варианты (klass, день, без S3/R3) — S2…R2 из `rynok` побитно,
+    S3 и R3 = NaN; иное — `c_urovni_dop.matrica_urovnej` (стык Ц11г, ленивый импорт)."""
     if op["strategiya"] == "S5":
-        return np.column_stack([b[u].to_numpy(np.float64) for u in UROVNI])
+        if op.get("urovni_vid", "klass") == "klass" and op.get("urovni_period", "den") == "den" \
+                and not {"S3", "R3"} & set(op.get("urovni") or ()):
+            nan = np.full(len(b), np.nan)
+            return np.column_stack([nan] + [b[u].to_numpy(np.float64) for u in UROVNI] + [nan])
+        import c_urovni_dop
+        return c_urovni_dop.matrica_urovnej(b, op)
     return b["vwap_" + op["vwap"]].to_numpy(np.float64).reshape(-1, 1)
+
+
+def _stolbec_lestnicy(iur):
+    """`i_urovnya` (0…4 — S2…R2, 5 — S3, 6 — R3) -> столбец лестницы: +1 для 0…4, 0 для S3, 6 для R3; −1 (нет) остаётся."""
+    iur = np.asarray(iur, np.int64)
+    return np.where(iur < 0, iur, np.where(iur <= 4, iur + 1, np.where(iur == 5, 0, 6)))
+
+
+def _zapret_dividenda(b, vhod_s):
+    """Бары решения, чьё исполнение входа (`e(i)`) попадает в день запрета `zapret_div` (DOP3, раздел 1). e(i) = i+1; при `vhod_s`, если
+    бар i+1 того же дня начинается раньше vhod_s, — первый бар дня с началом ≥ vhod_s, иначе первый бар следующего дня бумаги."""
+    n = len(b)
+    if "zapret_div" not in b or n == 0:
+        return np.zeros(n, bool)
+    zd = np.append(b["zapret_div"].to_numpy(bool), False)
+    e = np.minimum(np.arange(n) + 1, n)
+    if vhod_s > 0:
+        vr, den = b["vremya"], b["den"].to_numpy()
+        mn = (vr.dt.hour * 60 + vr.dt.minute).to_numpy()
+        nach = np.flatnonzero(np.concatenate([[True], den[1:] != den[:-1]]))
+        dn = np.cumsum(np.isin(np.arange(n), nach)) - 1
+        konec = np.append(nach[1:], n)
+        pervyj = np.minimum.reduceat(np.where(mn >= vhod_s, np.arange(n), n), nach)  # n — такого бара в дне нет
+        tsel = np.where(pervyj < n, pervyj, konec)[dn]  # первый бар следующего дня = конец этого
+        otlozh = np.append((den[1:] == den[:-1]) & (mn[1:] < vhod_s), False)
+        e = np.where(otlozh, tsel, e)
+    return zd[e]
 
 
 def _sobrat(rynok, op, sob, zapret, granicy, tickers):
     """Плоские массивы по бумагам (по алфавиту) для ядра."""
     dlina = 60 if op["tf"] == "H1" else 10
     vyhod_min = minuty(op["vremya_vyhoda"])
+    vhod_s = minuty(op["vhod_s"]) if op.get("vhod_s") else 0
     chasti = {k: [] for k in ("isetki", "o", "c", "atr", "lev", "napr", "napr_syr", "sila", "iur", "chas", "dn", "dva", "dvb",
                               "mn", "zap", "gran")}
     off = [0]
@@ -321,9 +370,9 @@ def _sobrat(rynok, op, sob, zapret, granicy, tickers):
                      ("lev", _urovni_bumagi(b, op)), ("napr", napr),
                      ("napr_syr", np.asarray(s.get("napr_syroj", napr) if s is not None else napr, np.int8)),
                      ("sila", np.zeros(n) if s is None else np.asarray(s["sila"], np.float64)),
-                     ("iur", np.full(n, -1, np.int64) if s is None else np.asarray(s["i_urovnya"], np.int64)),
+                     ("iur", np.full(n, -1, np.int64) if s is None else _stolbec_lestnicy(s["i_urovnya"])),
                      ("chas", (minuta + dlina >= vyhod_min) | posledniy_v_dne),
-                     ("zap", np.asarray(zapret.get(tk, np.zeros(n, bool)), bool)),
+                     ("zap", np.asarray(zapret.get(tk, np.zeros(n, bool)), bool) | _zapret_dividenda(b, vhod_s)),
                      ("gran", np.asarray(granicy.get(tk, np.zeros(n, bool)), bool))):
             if len(v) != n:
                 raise ValueError(f"{tk}: длина массива {k} не равна числу баров")

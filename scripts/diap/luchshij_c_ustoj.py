@@ -25,15 +25,17 @@ import c_vorota as VO  # noqa: E402
 CEL = RE.CEL
 SHAGI = {  # шаг одного сдвига; «значение ± шаг» (одно значение вниз и одно вверх), если не сказано иное
     "otkl_atr": 0.1, "filtr_obem": 0.5, "stop_atr": 0.5, "cel_atr": 0.5, "top_n": 1, "maks_barov": 1, "derzhat_dnej": 1, "filtr_shirina": 1,
+    "stop_pct": 0.5, "predel_nochi": 1, "vyhod_okno": "целиком ± один бар вместе с vremya_vyhoda (ДОП3 раздел 6)",
     "ves_pervogo": 0.1, "vhod_s": "± 30 минут (если поле задано; Ц7а)",
     "vremya_vyhoda": "один бар таймфрейма (при выходе по времени)", "okno_vhoda": "один бар таймфрейма, отдельно начало и конец окна",
     "trend_sma / rynok_sma": "соседняя длина из 50, 100, 200 (если фильтр включён)", "urovni": "соседний уровень в порядке S2, S1, P, R1, R2",
     "razmer": "не сдвигается",
 }
-CHISLOVYE = ("otkl_atr", "filtr_obem", "stop_atr", "cel_atr", "top_n", "maks_barov", "derzhat_dnej", "filtr_shirina")
+CHISLOVYE = ("otkl_atr", "filtr_obem", "stop_atr", "cel_atr", "top_n", "maks_barov", "derzhat_dnej", "filtr_shirina", "stop_pct", "predel_nochi")
+CELYE_POLYA = ("top_n", "maks_barov", "derzhat_dnej", "filtr_shirina", "predel_nochi")
 SHAG_VHOD_S = 30  # минут: сдвиг поля `vhod_s` (отложенный вход) вниз и вверх
 SMA = (50, 100, 200)
-URAVNI = ("S2", "S1", "P", "R1", "R2")
+URAVNI = ("S3", "S2", "S1", "P", "R1", "R2", "R3")  # ДОП3 раздел 2: семь уровней (прежние пять — подпоследовательность)
 POKAZ6 = ("sharpe_ew", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god", "prosadka_pct", "dolya_pribylnyh_dnej_pct")
 KOLONKI = (["v", "vremya", "nomer", "strategiya", "hash", "hash_bazy", "parametr", "kuda"] + [f"R_{k}" for k in POKAZ6] + [f"V_{k}" for k in POKAZ6]
            + ["R_n_dnej", "V_n_dnej", "R_mera", "V_mera", "oshibka"])
@@ -68,8 +70,13 @@ def _sdvigi_pravila(d, bar):
             continue
         shag = SHAGI[p]
         for novoe in (x - shag, x + shag):
-            novoe = int(round(novoe)) if p in ("top_n", "maks_barov", "derzhat_dnej", "filtr_shirina") else round(novoe, 6)
+            novoe = int(round(novoe)) if p in CELYE_POLYA else round(novoe, 6)
             out.append((p, f"{_n(x)}→{_n(novoe)}", {p: novoe}))
+    okno = d.get("vyhod_okno")
+    for dm in (-bar, bar) if okno else ():  # окно целиком вместе с временем выхода (= его началу): «ЧЧ:ММ» у обоих концов
+        a, b = _vremya_sdvig(okno[0], dm), _vremya_sdvig(okno[1], dm)
+        if a and b:
+            out.append(("vyhod_okno", f"{okno[0]}–{okno[1]}→{a}–{b}", {"vyhod_okno": [a, b], "vremya_vyhoda": a}))
     if d.get("vremya_vyhoda") and (not d.get("perenos") or d.get("derzhat_dnej")):
         for dm in (-bar, bar):
             t = _vremya_sdvig(d["vremya_vyhoda"], dm)
@@ -95,7 +102,8 @@ def _sdvigi_pravila(d, bar):
             i = URAVNI.index(u)
             for j in (i - 1, i + 1):
                 if 0 <= j < len(URAVNI) and URAVNI[j] not in d["urovni"]:
-                    out.append(("urovni", f"{u}→{URAVNI[j]}", {"urovni": [URAVNI[j] if x == u else x for x in d["urovni"]]}))
+                    nov = sorted((URAVNI[j] if x == u else x for x in d["urovni"]), key=URAVNI.index)  # канонический порядок семи уровней
+                    out.append(("urovni", f"{u}→{URAVNI[j]}", {"urovni": nov}))
     return out
 
 

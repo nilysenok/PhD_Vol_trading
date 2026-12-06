@@ -89,6 +89,7 @@ def dvojniki(istochnik, novaya, papka=PR.CEL, papka_kart=PR.KARTOCHKI, dannye=No
     if not zadachi:
         raise ValueError(f"в реестре нет допущенных строк карточки {istochnik} с размером 1 и текущим sha_koda: сначала `--run {istochnik}`")
     rynki, varianty, stroki = {}, [], []
+    kontrol = {v["nomer"] for v in kart["varianty"] if v.get("kontrol") is True}      # Ц11л: контроль переносится на двойника
     for n, r, op in zadachi:
         rynok = PR._rynok(op["tf"], rynki, dannye, puti)
         dni = dvizhok.poschitat(rynok, op)["dni"]
@@ -96,7 +97,7 @@ def dvojniki(istochnik, novaya, papka=PR.CEL, papka_kart=PR.KARTOCHKI, dannye=No
         if itog is None:
             stroki.append((n, r["hash"], RE.chislo(r["R_mera"]), None, None))
             continue
-        varianty.append({"nomer": SDVIG_NOMERA + n, "opisanie": {**op, "razmer": itog[0]}})
+        varianty.append({"nomer": SDVIG_NOMERA + n, **({"kontrol": True} if n in kontrol else {}), "opisanie": {**op, "razmer": itog[0]}})
         stroki.append((n, r["hash"], RE.chislo(r["R_mera"]), itog[0], itog[1]))
     karta = {"v": 1, "kartochka": novaya, "krug": kart["krug"], "dopusk": DOPUSK_DVOJNIKA, "varianty": varianty}
     PR.proverit_kartochku(karta)
@@ -195,6 +196,12 @@ def _hashi_kartochek(kartochki, papka_kart, variant):
             for v in PR.chitat_kartochku(im, papka_kart)["varianty"]}
 
 
+def _hashi_kontrolya(kartochki, papka_kart, variant):
+    """Хэши вариантов с `"kontrol": true` в карточках двойников (ключ вне `opisanie`, в хэш не входит)."""
+    return {variant.hash_opisaniya(variant.normalizovat(v["opisanie"])) for im in kartochki
+            for v in PR.chitat_kartochku(im, papka_kart)["varianty"] if v.get("kontrol") is True}
+
+
 def _pul(reestr, sha, s, kartochki, hashi, dopusk, variant):
     """(строки пула стратегии s, число отсеянных допуском D9). `hashi` — хэши карточек (строки текущего `sha_koda` с этими хэшами, по строке
     на хэш — последняя); None — прежнее правило по полю `kartochka` строки. `dopusk` — из `chitat_dopusk` либо None."""
@@ -208,12 +215,14 @@ def _pul(reestr, sha, s, kartochki, hashi, dopusk, variant):
     return horoshie, len(kand) - len(horoshie)
 
 
-def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otseyano=None):
+def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otseyano=None, kontrol=None):
     t = [f"Кандидаты к открытию: карточки {', '.join(kartochki)} (разработка, окно R; корреляция дневных рядов портфеля < "
          f"{_z(POROG_KORR, 1)}; не больше {maks} на стратегию)"]
     if dopusk:
         t.append(f"Допуск D9 по оригиналу: файл {dopusk}; вне допуска: S5 {otseyano['S5']}, S6 {otseyano['S6']}")
     for s in ("S5", "S6"):
+        for r in (kontrol or {}).get(s, []):
+            t.append(f"{s}: контроль, не кандидат: № реестра {r['nomer']}, № карт. {r['nomer_v_kartochke']}, hash {r['hash']}")
         t.append(f"{s}: открытых вариантов {chislo_otkrytyh[s]}; кандидатов в карточках {len(po_s[s])}")
         t.append(f"{'№ реестра':>9} {'№ карт.':>7} {'hash':<16} {'R_мера, %':>10} {'Шарп R':>7} {'макс. корр.':>11}  взят")
         for z in po_s[s]:
@@ -235,9 +244,12 @@ def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None,
     dop = None if dopusk is None else chitat_dopusk(dopusk)
     reestr, sha = RE.chitat(papka), dannye.sha_koda()
     vorota = RE.chitat_csv(Path(papka) / "vorota.csv")
-    kesh, mod, po_s, otkr, otseyano = {}, (dannye, dvizhok, pokaz, {}), {}, {}, {}
+    kesh, mod, po_s, otkr, otseyano, kontr = {}, (dannye, dvizhok, pokaz, {}), {}, {}, {}, {}
+    hk = set() if papka_kart is None else _hashi_kontrolya(kartochki, papka_kart, variant)
     for s in ("S5", "S6"):
         kand, otseyano[s] = _pul(reestr, sha, s, kartochki, hashi, dop, variant)
+        kontr[s] = [r for r in kand if r["hash"] in hk]
+        kand = [r for r in kand if r["hash"] not in hk]
         otkr[s] = _otkrytye(reestr, vorota, s)
         po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti)
-    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano), "stroki": po_s}
+    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano, kontr), "stroki": po_s, "kontrol": kontr}

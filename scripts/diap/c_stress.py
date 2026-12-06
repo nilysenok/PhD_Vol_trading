@@ -31,8 +31,11 @@ OBNULYAEMYE = ("net", "eksp", "vhody", "oborot", "komissiya")
 KOLONKI_S6 = (["ss_stavka_x2", "ss_bez_bumagi", "ss_2017_2021", "ss_bez_1pct", "ss_R2", "SS"] + [f"sh_{g}" for g in GODY]
               + ["sh_god_min", "ubrana_bumaga", "ubrano_sdelok"])
 KOLONKI_S5 = ["dolya_nochi", "t_R1", "t_R2", "sharpe_R1", "sharpe_R2", "para_bez_polya", "sharpe_pary_R1", "sharpe_pary_R2"]
-KOLONKI = (["v", "hash_originala", "nomer", "nomer_v_kartochke", "strategiya"] + KOLONKI_S6 + KOLONKI_S5 + ["dopushchen_d9", "prichina"])
-CELYE = {"v", "nomer", "nomer_v_kartochke", "ubrano_sdelok", "para_bez_polya", "dopushchen_d9"}
+KOLONKI_STRESS = ["sharpe_R", "dolya_bez_1pct", "sdelok_R"]  # круг 10, ДОП3 раздел 4 (ss_bez_1pct и ubrano_sdelok — уже в KOLONKI_S6)
+STRESS_KOLONKI = ("sharpe_R", "ss_bez_1pct", "dolya_bez_1pct", "ubrano_sdelok", "sdelok_R", "SS", "sh_god_min")  # столбцы, допустимые в `stress`
+KOLONKI = (["v", "hash_originala", "nomer", "nomer_v_kartochke", "strategiya"] + KOLONKI_S6 + KOLONKI_S5 + KOLONKI_STRESS
+           + ["dopushchen_d9", "prichina"])
+CELYE = {"v", "nomer", "nomer_v_kartochke", "ubrano_sdelok", "para_bez_polya", "dopushchen_d9", "sdelok_R"}
 
 
 class OtkazStress(ValueError):
@@ -67,12 +70,17 @@ def bez_bumagi(dni, tiker):
     return d
 
 
+def sdelki_v_okne(sdelki, okno):
+    """Сделки с входом в окно (включительно по последнему дню): их число — N для «без лучшего 1 %»."""
+    a, b = pd.Timestamp(okno[0]), pd.Timestamp(okno[1])
+    vh = pd.to_datetime(sdelki["vhod"])
+    return sdelki[(vh >= a) & (vh < b + pd.Timedelta(days=1))]
+
+
 def bez_luchshih_sdelok(dni, sdelki, okno, dolya=DOLYA_SDELOK):
     """(таблица дней без лучших сделок, сколько снято): из сделок с входом в окно — k = max(1, round(dolya·N)) с наибольшим `rezultat`;
     результат сделки вычитается из `net` дня её выхода у её бумаги (открытая сделка — последний день бумаги). `round` — как в Python."""
-    a, b = pd.Timestamp(okno[0]), pd.Timestamp(okno[1])
-    vh = pd.to_datetime(sdelki["vhod"])
-    s = sdelki[(vh >= a) & (vh < b + pd.Timedelta(days=1))]
+    s = sdelki_v_okne(sdelki, okno)
     if len(s) == 0:
         return dni.copy(), 0
     k = min(len(s), max(1, round(dolya * len(s))))
@@ -91,15 +99,9 @@ def bez_luchshih_sdelok(dni, sdelki, okno, dolya=DOLYA_SDELOK):
 
 
 def sharpe_po_godam(dni, stavka, okno, bumagi, pokaz, gody=GODY):
-    """Шарп каждого календарного года: срез ряда портфеля окна R, шкала года (√(n/L), L = дней года / 365,25)."""
+    """Шарп каждого календарного года: срез ряда портфеля окна R, шкала года — `c_pokazateli.srez_goda` (одно определение)."""
     rp = pokaz.ryad_portfelya(dni, stavka, okno, bumagi)
-    itog = {}
-    for g in gody:
-        a, b = pd.Timestamp(g, 1, 1), pd.Timestamp(g, 12, 31)
-        s = rp[(rp.index >= a) & (rp.index <= b)]
-        L = ((b - a).days + 1) / pokaz.GODOV_DNEJ
-        itog[g] = float(pokaz._sharpe(s["excess"].to_numpy(), s["total"].to_numpy(), math.sqrt(len(s) / L))) if len(s) else float("nan")
-    return itog
+    return {g: float(pokaz.srez_goda(rp, pd.Timestamp(g, 1, 1), pd.Timestamp(g, 12, 31))["sharpe_ew"]) for g in gody}
 
 
 def stress_s6(dni, sdelki, stavka, bumagi, okna, pokaz, gody=GODY):
@@ -138,9 +140,58 @@ def dopusk_s5(v, para=None):
     """Допуск Д9 для S5 → (0/1, причина): доля ≥ 0,40; t ≥ 3 в R1 и R2; при `para` = (Шарп пары R1, R2) — Шарп варианта строго выше в обеих."""
     p = (_pochemu(v["dolya_nochi"] >= POROG_DOLYA, f"доля ночи {v['dolya_nochi']:.3f} < {POROG_DOLYA}") +
          _pochemu(v["t_R1"] >= POROG_T, f"t ночи R1 {v['t_R1']:.2f} < {POROG_T}") + _pochemu(v["t_R2"] >= POROG_T, f"t ночи R2 {v['t_R2']:.2f} < {POROG_T}"))
-    if para is not None:
-        p += _pochemu(v["sharpe_R1"] > para[0], f"Шарп R1 {v['sharpe_R1']:.3f} не выше пары {para[0]:.3f}")
-        p += _pochemu(v["sharpe_R2"] > para[1], f"Шарп R2 {v['sharpe_R2']:.3f} не выше пары {para[1]:.3f}")
+    p += _para_prichiny(v, para)
+    return int(not p), "; ".join(p)
+
+
+def _para_prichiny(v, para):
+    """Правило фильтра `para_bez_polya`: Шарп варианта строго выше Шарпа пары в R1 и в R2 (`para` None — правила нет); список причин отказа."""
+    if para is None:
+        return []
+    return (_pochemu(v["sharpe_R1"] > para[0], f"Шарп R1 {v['sharpe_R1']:.3f} не выше пары {para[0]:.3f}")
+            + _pochemu(v["sharpe_R2"] > para[1], f"Шарп R2 {v['sharpe_R2']:.3f} не выше пары {para[1]:.3f}"))
+
+
+def _proverit_usloviya(usl):
+    for u in usl:
+        if len(u) != 3 or u[0] not in STRESS_KOLONKI or u[1] not in PR.OPERACII or isinstance(u[2], bool) or not isinstance(u[2], (int, float)):
+            raise OtkazStress(f"отказ: условие stress {u!r} — нужно [столбец из {list(STRESS_KOLONKI)}, > | >= | < | <=, число]")
+    return [list(u) for u in usl]
+
+
+def proverit_stress(usl):
+    """Условия карточки `stress`: список троек `[столбец, операция, число]` (общие для обеих стратегий) или словарь `{"S5": [...], "S6": [...]}`
+    (условия по стратегиям; стратегия без ключа — прежнее правило Д9). Числа — дирижёра, в коде порога нет: неизвестный столбец, операция, не
+    число или неизвестная стратегия — `OtkazStress` (код 2). Возврат — тот же вид (список или словарь) в нормальной форме."""
+    if isinstance(usl, dict):
+        if not set(usl) <= {"S5", "S6"}:
+            raise OtkazStress(f"отказ: stress по стратегиям — ключи только S5, S6, получено {sorted(usl)}")
+        return {s: _proverit_usloviya(u) for s, u in usl.items()}
+    return _proverit_usloviya(usl)
+
+
+def usloviya_strategii(stress, s):
+    """Условия `stress` для стратегии `s` (None — для неё условий нет, действует правило Д9)."""
+    return stress.get(s) if isinstance(stress, dict) else stress
+
+
+def stress_obshchee(rez, stavka, bumagi, okna, pokaz):
+    """Для обеих стратегий: `sharpe_R`, `ss_bez_1pct` (Шарп R без лучшего 1 % сделок), `dolya_bez_1pct` = ss_bez_1pct / sharpe_R (при
+    sharpe_R ≤ 0 — NaN), `ubrano_sdelok`, `sdelok_R` (сделки с входом в R)."""
+    R = okna["R"]
+    dni1, k = bez_luchshih_sdelok(rez["dni"], rez["sdelki"], R)
+    sh, bez = _sharpe(pokaz, rez["dni"], stavka, R, bumagi), _sharpe(pokaz, dni1, stavka, R, bumagi)
+    return {"sharpe_R": sh, "ss_bez_1pct": bez, "dolya_bez_1pct": bez / sh if sh > 0 else float("nan"), "ubrano_sdelok": k,
+            "sdelok_R": len(sdelki_v_okne(rez["sdelki"], R))}
+
+
+def dopusk_stress(z, usl):
+    """Допуск по карточке (`stress`) → (0/1, причина): все условия верны; NaN — не верно."""
+    p = []
+    for kol, op, porog in usl:
+        x = RE.chislo(z.get(kol))
+        if math.isnan(x) or not PR.OPERACII[op](x, float(porog)):
+            p.append(f"{kol} {_z(x, 3)} не {op} {porog}")
     return int(not p), "; ".join(p)
 
 
@@ -163,7 +214,8 @@ def varianty_v_reestre(kart, reestr, sha, variant):
     return vse
 
 
-def _stroka(e, po_nomeru, rynok, dvizhok, pokaz, okna):
+def _stroka(e, po_nomeru, rynok, dvizhok, pokaz, okna, stress=None):
+    """Строка файла допуска; `stress` — условия карточки (список) или None (правило Д9 круга 9, как было)."""
     op, r = e["op"], e["stroka"]
     s5 = op["strategiya"] == "S5"
     rez = dvizhok.poschitat(rynok, op, s_poziciyami=s5)
@@ -181,6 +233,14 @@ def _stroka(e, po_nomeru, rynok, dvizhok, pokaz, okna):
     else:
         z.update(stress_s6(rez["dni"], rez["sdelki"], rynok["stavka"], list(rynok["bumagi"]), okna, pokaz))
         z["dopushchen_d9"], z["prichina"] = dopusk_s6(z)
+    usl = usloviya_strategii(stress, op["strategiya"])
+    if usl is not None:
+        z.update(stress_obshchee(rez, rynok["stavka"], list(rynok["bumagi"]), okna, pokaz))
+        z["dopushchen_d9"], z["prichina"] = dopusk_stress(z, usl)
+        if s5 and para is not None:  # `para_bez_polya` действует и при `stress`: Шарп строго выше пары в R1 и в R2
+            plus = _para_prichiny(z, para)
+            z["dopushchen_d9"] = int(z["dopushchen_d9"] == 1 and not plus)
+            z["prichina"] = "; ".join(x for x in (z["prichina"], *plus) if x)
     return z
 
 
@@ -194,11 +254,13 @@ def vyschitat(karta, papka=PR.CEL, papka_kart=PR.KARTOCHKI, sha=None, dannye=Non
     sha = sha or dannye.sha_koda()
     vse = varianty_v_reestre(kart, RE.chitat(papka), sha, variant)
     po_nomeru = {e["nomer_v_kartochke"]: e for e in vse}
-    nuzhnye = [e for e in vse if e["stroka"] is not None and float(e["op"].get("razmer", 1.0)) == 1.0 and PR.dopushchen(e["stroka"], DOPUSK_D018)]
+    stress = proverit_stress(kart["stress"]) if kart.get("stress") is not None else None
+    pul = kart.get("dopusk", []) if stress is not None else DOPUSK_D018  # карточка со `stress` — пул по её `dopusk`, иначе Д-018 п. 1
+    nuzhnye = [e for e in vse if e["stroka"] is not None and float(e["op"].get("razmer", 1.0)) == 1.0 and PR.dopushchen(e["stroka"], pul)]
     if not nuzhnye:
         raise OtkazStress(f"отказ: в реестре нет строк карточки {karta} с sha_koda {sha[:8]}, размером 1 и допуском Д-018 п. 1")
     rynki, okna = {}, okna_stress(dannye.OKNA)
-    return [_stroka(e, po_nomeru, PR._rynok(e["op"]["tf"], rynki, dannye, puti), dvizhok, pokaz, okna) for e in nuzhnye]
+    return [_stroka(e, po_nomeru, PR._rynok(e["op"]["tf"], rynki, dannye, puti), dvizhok, pokaz, okna, stress) for e in nuzhnye]
 
 
 def put_dopuska(karta, papka=PR.CEL):

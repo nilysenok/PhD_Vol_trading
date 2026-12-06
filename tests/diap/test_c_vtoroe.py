@@ -221,7 +221,7 @@ OB = {"rezhim": "otskok", "storony": "long"}
     dict(variant(), vtoroe=5), dict(variant(), vtoroe={}), dict(variant(), vtoroe={"ves_pervogo": 1.0}),
     dict(variant(), vtoroe={"opisanie": OB, "lishnee": 1}), dict(variant(), vtoroe={"opisanie": [1]}),
     *[dict(variant(), vtoroe={"opisanie": {**OB, p: v}}) for p, v in (
-        ("strategiya", "S6"), ("tf", "H1"), ("top_n", 2), ("ves", "1/17"), ("dopusk_bumagi", None), ("vybor", None),
+        ("strategiya", "S6"), ("tf", "H1"), ("ves", "1/17"), ("dopusk_bumagi", None), ("vybor", None),
         ("razmer", 1.0), ("vtoroe", None))],
     dict(variant(), vtoroe={"opisanie": {"rezhim": "otskok"}}),                          # storony по умолчанию «obe»
     dict(variant(), vtoroe={"opisanie": {"rezhim": "otskok", "storony": "obe"}}),

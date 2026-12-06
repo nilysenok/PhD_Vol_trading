@@ -37,6 +37,13 @@ def lines(t):
     return t.split("\n")
 
 
+def tekushchij(reestr, sha="sha-1"):
+    """Строки реестра пересчитаны текущим кодом (`P.Dannye().sha_koda()`): без этого отчёт с открытием отбора (№ > 8) отказывает (ДОП3 раздел 6)."""
+    for r in reestr:
+        r["sha_koda"] = sha
+    return reestr
+
+
 # ---------- N в DSR ----------
 
 def dsr_razr(sharpe, N, sharpe_drugoj=0.2):
@@ -163,7 +170,7 @@ def test_psr_k_iz_m_i_mediana_otnosheniya():
 
 def test_prosmotry_proverki_i_pometka_posle_prosmotra():
     assert DOP.POSLE_PROSMOTRA == 8
-    reestr = [TO.reestr_stroka(i, "S5", chr(96 + i) * 16, TO.S5R) for i in range(1, 12)]
+    reestr = tekushchij([TO.reestr_stroka(i, "S5", chr(96 + i) * 16, TO.S5R) for i in range(1, 12)])
     vorota = [TO.vorota_stroka(i, i, "S5", chr(96 + i) * 16, TO.S5V) for i in range(1, 11)]
     t = lines(TO.tablica(reestr, vorota, prosmotry_proverki=6))
     assert "Просмотров проверки: 6" in t and "Просмотров проверки: —" in lines(TO.tablica(reestr, vorota))
@@ -174,12 +181,13 @@ def test_prosmotry_proverki_i_pometka_posle_prosmotra():
 
 def test_blok_krug_8_otdelno_ot_vseh_otkrytij():
     """Открытие № 9 лучшего по разработке варианта: таблица «все открытия» берёт его, блок «Круг 8» — лучший среди открытий 1–8."""
-    reestr = [TO.reestr_stroka(1, "S5", "a" * 16, TO.pok(0.5, 1.8, -1.9, 57.8)), TO.reestr_stroka(2, "S5", "b" * 16, TO.pok(0.9, 1.8, -1.9, 57.8)),
-              TO.reestr_stroka(3, "S6", "c" * 16, TO.S6R)]
+    reestr = tekushchij([TO.reestr_stroka(1, "S5", "a" * 16, TO.pok(0.5, 1.8, -1.9, 57.8)), TO.reestr_stroka(2, "S5", "b" * 16, TO.pok(0.9, 1.8, -1.9, 57.8)),
+                         TO.reestr_stroka(3, "S6", "c" * 16, TO.S6R)])
     vorota = [TO.vorota_stroka(1, 1, "S5", "a" * 16, TO.pok(0.33, 1.8, -1.9, 57.8, n=1000)), TO.vorota_stroka(3, 2, "S6", "c" * 16, TO.pok(0.71, 3.7, -4.7, 61.4, n=1000)),
               TO.vorota_stroka(2, 9, "S5", "b" * 16, TO.pok(0.9, 1.8, -1.9, 57.8, n=1000))]
     t = lines(TO.tablica(reestr, vorota))
-    assert TO.stroka_tablicy("№ варианта", "№2", "№2", "№3", "№3") in t                                 # все открытия: S5 — лучший по разработке (№ 2, открыт 9-м)
+    # было: «все открытия» — S5 №2 (открыт 9-м) и S6 №3 в одной колонке «пров.»; стало: №2 (открытие 9) — в колонке отбора, №1 и №3 — в кр.8
+    assert TO.stroka_tablicy("№ варианта", "№1", "№3", "№2", "—") in t
     i = t.index("Круг 8 (до просмотра проверки; открытия 1–8):")
     assert t[i + 1] == "  Варианты: S5 №1; S6 №3" and t[i + 2] == "  Шарп пров.: S5 0,33; S6 0,71"
     assert t[i + 3].startswith("  Мера пары, %: пров. ") and t[i + 3].endswith("; планка 0")
@@ -199,8 +207,9 @@ def test_dolya_znakov_po_V_a_ne_po_V25():
 
 def test_vse_novye_stroki_est_i_shirina_ne_bolshe_60():
     reestr, vorota = dve_otkrytyh_s5()
+    tekushchij(reestr)
     d, _, _ = dni_sint()
-    nol = pd.Series(0.0, index=pd.date_range("2022-01-01", "2026-02-03"))
+    nol =pd.Series(0.0, index=pd.date_range("2022-01-01", "2026-02-03"))
     t = TO.tablica(reestr, vorota + [TO.vorota_stroka(1, 9, "S5", "a" * 16, TO.pok(-12.34, 1.8, -1.9, 57.8, n=1000))], prosmotry={"S5": 145, "S6": 261, "prochie": 3},
                    ustoj={"S5": 10, "S6": 20}, prosmotry_proverki=6, chitat_dni=lambda n: (d, nol))
     metki = ["Шарп пров. при ряде диссертации", "Шарп пров. без 24.02–31.03.2022", "Шарп пров. без лучшего дня", "Шарп пров. по разбросу стратегии",

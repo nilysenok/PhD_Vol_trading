@@ -15,6 +15,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c_pokazateli as PK  # noqa: E402
 import c_reestr as RE  # noqa: E402
+import c_stress as ST  # noqa: E402
 
 SEED = 20261206           # зерно бутстрапа (записывается в md)
 POVTOROV = 2000
@@ -67,11 +68,9 @@ def sharpe_po_godam(dni, stavka, okno, bumagi, gody):
     out = []
     for g in gody:
         a, b = max(pd.Timestamp(g, 1, 1), pd.Timestamp(okno[0])), min(pd.Timestamp(g, 12, 31), pd.Timestamp(okno[1]))
-        s = rp[(rp.index >= a) & (rp.index <= b)]
-        L = ((b - a).days + 1) / PK.GODOV_DNEJ
-        sh = PK._sharpe(s["excess"].to_numpy(), s["total"].to_numpy(), math.sqrt(len(s) / L)) if len(s) else math.nan
+        s = PK.srez_goda(rp, a, b)  # одно определение среза (ДОП3 раздел 5): здесь формулы нет
         vh = int(dni[(dni["den"] >= a) & (dni["den"] <= b)]["vhody"].sum())
-        out.append({"god": g, "a": a, "b": b, "n_dnej": len(s), "sharpe_ew": sh, "dohodnost_pct": float(s["r"].sum()) * 100.0, "vhodov": vh})
+        out.append({"god": g, "a": a, "b": b, **s, "vhodov": vh})
     return out
 
 
@@ -138,7 +137,7 @@ def vklad_sdelok(sdelki, dni, stavka, okno, bumagi):
     """Вклад лучших сделок: доли 1 % и 5 % лучших в сумме результатов; Шарп без лучшей сделки и без лучших 1 %; сверка Σ результатов с Σ net."""
     rez = sdelki["rezultat"].to_numpy(dtype=float)
     n, summa = len(rez), float(rez.sum())
-    k1, k5 = max(1, math.ceil(0.01 * n)), max(1, math.ceil(0.05 * n))
+    k1, k5 = ST.bez_luchshih_sdelok(dni, sdelki, okno)[1], max(1, math.ceil(0.05 * n))  # k1 — одно определение «лучшего 1 %» (c_stress)
     por = np.argsort(-rez, kind="stable")
     dolya = lambda k: float(rez[por[:k]].sum() / summa) if summa > 0 else math.nan  # noqa: E731
     return {"sdelok": n, "k1": k1, "k5": k5, "summa_rezultatov": summa, "summa_net": float(dni["net"].sum()),

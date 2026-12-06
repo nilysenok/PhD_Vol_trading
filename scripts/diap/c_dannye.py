@@ -38,11 +38,13 @@ STAVKA_CSV_S = pd.Timestamp("2017-12-18")  # с этой даты — основ
 KONEC_MSP = pd.Timestamp("2025-12-30")  # ряд диссертации (rf_daily печати) — до этой даты, дальше основной
 F_ZAMOK = ROOT / "docs/plany/diap/cel/vorota_zamok.csv"
 F_VOROTA = ROOT / "docs/plany/diap/cel/vorota.csv"
+F_PERESCH = ROOT / "docs/plany/diap/cel/peresch.csv"  # результаты пересчёта открытого варианта (просмотр): замок `<хэш>@<sha8>` закрыт строкой отсюда
 F_USTOJ = ROOT / "docs/plany/diap/cel/ustoj_prosmotry.csv"  # результаты соседей (`--ustoj`): строка с тем же хэшем закрывает замок соседа
 PUTI ={"H1": ROOT / "moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
         "M10": ROOT / "moex_discovery/data/final_v6/candles_10m/stocks",
         "imoex": ROOT / "moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
         "stavka": ROOT / "docs/plany/diap/stavka_klyuchevaya.csv",
+        "dividendy": ROOT / "docs/plany/diap/dividendy_kontr.csv",
         "stavka_cbr": ROOT / "moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
         "msp": ROOT / "moex_volatility/results/final/strategies/msp/msp_positions.parquet",
         "kesh": ROOT / "docs/plany/diap/vyhod/c/kesh"}
@@ -70,8 +72,9 @@ def _est_stroka(put, strategiya, hash_):
 
 
 def _rezultat_v_nastoyashchih(strategiya, hash_):
-    """Записан ли результат пары в НАСТОЯЩИХ `vorota.csv` или `ustoj_prosmotry.csv` проекта (Ц7а, К1: подмена пути результата не в счёт)."""
-    return _est_stroka(F_VOROTA, strategiya, hash_) or _est_stroka(F_USTOJ, strategiya, hash_)
+    """Записан ли результат пары в НАСТОЯЩИХ `vorota.csv`, `ustoj_prosmotry.csv` или `peresch.csv` проекта (Ц7а, К1: подмена пути результата не
+    в счёт; `peresch.csv` — замок пересчёта-просмотра `<хэш>@<sha8>`, ДОП3 раздел 7)."""
+    return any(_est_stroka(f, strategiya, hash_) for f in (F_VOROTA, F_USTOJ, F_PERESCH))
 
 
 @contextlib.contextmanager
@@ -101,6 +104,12 @@ def _nastoyashchie(puti, klyuchi):
     """Идёт ли чтение хотя бы одного из файлов `klyuchi` по настоящему пути проекта (в `puti` подмены нет)."""
     p = puti or {}
     return any(k not in p or _tot_zhe_fajl(p[k], PUTI[k]) for k in klyuchi)
+
+
+def _dividendy_pusty(p, tf, puti):
+    """Таблица дивидендов пуста только у синтетики тестов: подменены и бары `tf`, и IMOEX, а путь таблицы не задан. Любое чтение настоящего
+    файла баров или IMOEX, а также явный путь таблицы — таблица читается (обхода для настоящих данных нет)."""
+    return not _nastoyashchie(p, [tf, "imoex"]) and "dividendy" not in (puti or {})
 
 
 def _vorota_otkryty(nastoyashchie):
@@ -303,7 +312,8 @@ def _hashi_vhodov(tf, p, bumagi):
 
 
 def _klyuch(hashi, rezhim, tf, konec):
-    kod = {"c_dannye": _sha_fajla(Path(__file__)), "c_urovni": _sha_fajla(Path(U.__file__))}
+    import c_dividendy as DV
+    kod = {"c_dannye": _sha_fajla(Path(__file__)), "c_urovni": _sha_fajla(Path(U.__file__)), "c_dividendy": _sha_fajla(Path(DV.__file__))}
     s = json.dumps({"hashi": hashi, "kod": kod, "rezhim": rezhim, "tf": tf, "konec": str(pd.Timestamp(konec).date())}, sort_keys=True)
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -313,13 +323,23 @@ def _sobrat(rezhim, tf, konec, bary, st, kl):
     bumagi = sorted(bary)
     setka = pd.DatetimeIndex(np.unique(np.concatenate([bary[t]["vremya"].to_numpy() for t in bumagi])))
     dni = pd.DatetimeIndex(np.unique(np.concatenate([bary[t]["den"].to_numpy() for t in bumagi])))
-    return {"v": 1, "rezhim": rezhim, "tf": tf, "konec": pd.Timestamp(konec), "bumagi": bumagi, "bary": bary, "setka": setka, "dni": dni,
+    return {"v": 2, "rezhim": rezhim, "tf": tf, "konec": pd.Timestamp(konec), "bumagi": bumagi, "bary": bary, "setka": setka, "dni": dni,
             "stavka": st, "klyuch": kl}
 
 
-def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None):
+def _pustye_dividendy():
+    return pd.DataFrame({"ticker": pd.Series([], dtype=str), "last_cum": pd.to_datetime([]), "dps": pd.Series([], dtype="float64")})
+
+
+def _sha_tablicy(t):
+    return hashlib.sha256(pd.util.hash_pandas_object(t, index=False).to_numpy().tobytes()).hexdigest()
+
+
+def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None, dividendy=None):
     """Стык 3: `rynok` из длинной таблицы баров (ticker, vremya, open…volume), закрытий IMOEX по дням и ряда ставки. Чистая функция: без
-    чтения файлов; `hashi` — хэши входных файлов для ключа (нет — хэш содержимого входов). Дата > `konec` — `Otkaz`."""
+    чтения файлов; `hashi` — хэши входных файлов для ключа (нет — хэш содержимого входов). Дата > `konec` — `Otkaz`.
+    `dividendy` — таблица `c_dividendy.zagruzit` (нет — пустая: `div` = 0, `zapret_div` = False); входит в ключ."""
+    import c_dividendy as DV
     _proverit_rezhim(rezhim, tf)
     konec = pd.Timestamp(konec).normalize()
     if konec > min(KONEC, konec_rezhima(rezhim)):
@@ -337,16 +357,21 @@ def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None):
     dni = pd.DatetimeIndex(np.unique(b["den"].to_numpy()))
     im = imoex_dni.astype("float64").copy()
     im.index = pd.DatetimeIndex(im.index).normalize()
+    if dividendy is None:
+        dividendy = _pustye_dividendy()
     bary_d = {}
     for tk, x in b.groupby("ticker", sort=True):
         x = x.drop(columns="ticker").reset_index(drop=True)[["vremya", "den"] + OHLCV]
         x["i_setki"] = setka.searchsorted(x["vremya"].to_numpy()).astype("int64")
         x["i_dnya"] = dni.searchsorted(x["den"].to_numpy()).astype("int64")
-        bary_d[tk] = pd.concat([x, U.urovni_bumagi(x, im)], axis=1)
+        bary_d[tk] = DV.dobavit_stolbcy(pd.concat([x, U.urovni_bumagi(x, im)], axis=1), dividendy[dividendy["ticker"] == tk])
     if hashi is None:
         hashi = {"bary": hashlib.sha256(pd.util.hash_pandas_object(b, index=False).to_numpy().tobytes()).hexdigest(),
                  "imoex": hashlib.sha256(pd.util.hash_pandas_object(im).to_numpy().tobytes()).hexdigest(),
                  "stavka": hashlib.sha256(pd.util.hash_pandas_object(stavka).to_numpy().tobytes()).hexdigest()}
+    hashi = dict(hashi)
+    if "dividendy" not in hashi:
+        hashi["dividendy"] = _sha_tablicy(dividendy)
     return _sobrat(rezhim, tf, konec, bary_d, _v_kalendar(stavka, dni[0], konec), _klyuch(hashi, rezhim, tf, konec))
 
 
@@ -363,7 +388,7 @@ def _v_kesh(papka, r):
     for tk, x in r["bary"].items():
         zapis(x, "%s.parquet" % tk)
     zapis(r["stavka"].to_frame("stavka"), "stavka.parquet")
-    meta = {"v": 1, "rezhim": r["rezhim"], "tf": r["tf"], "konec": str(r["konec"].date()), "bumagi": r["bumagi"], "klyuch": r["klyuch"]}
+    meta = {"v": 2, "rezhim": r["rezhim"], "tf": r["tf"], "konec": str(r["konec"].date()), "bumagi": r["bumagi"], "klyuch": r["klyuch"]}
     vrem = papka / ("meta.json.tmp%d" % os.getpid())
     vrem.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     os.replace(vrem, papka / "meta.json")
@@ -375,7 +400,7 @@ def _iz_kesha(papka, kl):
     if not mp.exists():
         return None
     meta = json.loads(mp.read_text(encoding="utf-8"))
-    if meta.get("v") != 1 or meta.get("klyuch") != kl:
+    if meta.get("v") != 2 or meta.get("klyuch") != kl:
         return None
     bary = {tk: pd.read_parquet(papka / ("%s.parquet" % tk)) for tk in meta["bumagi"]}
     st = pd.read_parquet(papka / "stavka.parquet")["stavka"]
@@ -392,6 +417,8 @@ def zagruzit(rezhim="razrabotka", tf="H1", kesh=True, puti=None, bumagi=None):
         _vorota_otkryty(_nastoyashchie(p, [tf, "imoex"]))
     konec, bumagi = konec_rezhima(rezhim), sorted(bumagi) if bumagi else list(BUMAGI)
     hashi = _hashi_vhodov(tf, p, bumagi)
+    pusto = _dividendy_pusty(p, tf, puti)
+    hashi["dividendy"] = _sha_tablicy(_pustye_dividendy()) if pusto else _sha_fajla(p["dividendy"])  # на настоящих данных — всегда файл
     kl = _klyuch(hashi, rezhim, tf, konec)
     papka = Path(p["kesh"]) / ("rynok_%s_%s" % (tf, kl[:16]))
     kesh = bool(kesh) and rezhim == "razrabotka"  # кэш в режиме проверки не пишется и не читается
@@ -399,8 +426,10 @@ def zagruzit(rezhim="razrabotka", tf="H1", kesh=True, puti=None, bumagi=None):
         r = _iz_kesha(papka, kl)
         if r is not None:
             return r
+    import c_dividendy as DV
     st = stavka(rezhim, "osnovnoj", puti=p)
-    r = sobrat_rynok(chitat_bary(tf, konec, p, bumagi), chitat_imoex(p["imoex"], konec), st, tf, rezhim, konec, hashi=hashi)
+    dv = None if pusto else DV.zagruzit(konec, p["dividendy"], sha=p.get("dividendy_sha"))
+    r = sobrat_rynok(chitat_bary(tf, konec, p, bumagi), chitat_imoex(p["imoex"], konec), st, tf, rezhim, konec, hashi=hashi, dividendy=dv)
     if kesh:
         _v_kesh(papka, r)
     return r

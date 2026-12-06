@@ -19,8 +19,9 @@ import c_reestr as RE  # noqa: E402
 
 CEL = RE.CEL
 KOLONKI_PECHATI = ["nomer_otkrytiya", "fajl", "sha256"]
-FAJLY_GIT = ("vorota.csv", "vorota_zamok.csv", "propuska.csv", "vorota_pechat.csv")
-OKNA_V = ("V", "V25", "V26")
+FAJLY_GIT = ("vorota.csv", "vorota_zamok.csv", "propuska.csv", "vorota_pechat.csv", "peresch.csv", "propuska_peresch.csv", "peresch_pechat.csv")
+PREZHNIE_OTKRYTIYA = 16  # открытия № 1–16 открыты прежним кодом (круги 7–9): только им разрешён прежний способ V26
+OKNA_V = ("V", "V25")  # окна полного счёта; V26 — срез ряда окна V (`pokazateli_v26`, ДОП3 раздел 5)
 TOCHNOST = 1e-6
 
 
@@ -104,6 +105,23 @@ def sverit_pechat(papka=CEL):
     return plohie
 
 
+def put_peresch(papka=CEL):
+    return Path(papka) / "peresch.csv"
+
+
+def zamki_peresch(papka=CEL):
+    """Замки с «@» (`<хэш>@<sha8>`, пересчёт открытого варианта — просмотр, ДОП3 раздел 7): закрыты строкой `peresch.csv` с той же стратегией и
+    тем же `hash`; строка `peresch.csv` без замка — тоже расхождение. Возвращает (список расхождений, множество закрытых пар замка)."""
+    plohie, zamok = [], [(z["strategiya"], z["hash"], z.get("nomer", "")) for z in RE.chitat_csv(Path(papka) / "vorota_zamok.csv") if "@" in z["hash"]]
+    est = {(r["strategiya"], r["hash"]) for r in RE.chitat_csv(put_peresch(papka))}
+    for s, h, n in zamok:
+        if (s, h) not in est:
+            plohie.append(f"замок {h}: строки {s} в peresch.csv нет — пересчёт упал после замка, решает дирижёр (строка реестра {n})")
+    zam = {(s, h) for s, h, _ in zamok}
+    plohie += [f"peresch.csv: {s} {h} без строки замка (замок пишется до чтения данных)" for s, h in sorted(est - zam)]
+    return plohie, {p for p in zam if p in est}
+
+
 def _nachalo_iz_git(put, git_show):
     """(расхождения, сообщение): строки файла из последнего коммита — начало текущих; файла в HEAD нет или он вне проекта — сообщение."""
     try:
@@ -134,8 +152,36 @@ def sverit_s_git(papka=CEL, git_show=RE._git_show):
     return plohie, soob
 
 
-def _sravnit_okno(v, w, pok, plohie, i):
+def pokazateli_v26(dni, stavka, okna, bumagi, pokaz):
+    """V26 — срез ряда портфеля полного окна V (`c_pokazateli.srez_goda`, ДОП3 раздел 5): `n_dnej`, `sharpe_ew`, `dohodnost_pct` (Σ r за
+    срез, не в год) и `sharpe_ew_252` (по тому же срезу; `cal` первой даты — из полного ряда); `prosadka`, доля прибыльных дней, экспозиция,
+    входы — по тем же дням среза из `dni` окна V (`pokaz.pokazateli` на окне V26)."""
+    import c_pokazateli as RP
+    a, b = pd.Timestamp(okna["V26"][0]), pd.Timestamp(okna["V26"][1])
+    ryad = RP.ryad_portfelya(dni, stavka, okna["V"], bumagi)
+    srez = ryad[(ryad.index >= a) & (ryad.index <= b)]
+    pok = dict(pokaz.pokazateli(dni, stavka, okna["V26"], bumagi))
+    pok.update(RP.srez_goda(ryad, a, b))
+    pok["sharpe_ew_252"] = RP._sharpe(srez["excess"].to_numpy(), srez["total"].to_numpy(), 252.0 ** 0.5) if len(srez) else float("nan")
+    return pok
+
+
+def _staryj_v26(dni, stavka, okna, bumagi, pokaz):
+    """Строки, записанные до круга 10: V26 по ряду, построенному заново с 05.01.2026 (у первой даты `cal` = 1)."""
+    return pokaz.pokazateli(dni, stavka, okna["V26"], bumagi)
+
+
+def _prezhnee(v, sha):
+    """Прежний способ V26 — только строка открытия № 1–16 с `sha_koda`, не равным текущему; строка текущего `sha_koda` — только срез ряда."""
+    n = str(v["nomer_otkrytiya"])
+    return n.isdigit() and int(n) <= PREZHNIE_OTKRYTIYA and v.get("sha_koda") != sha
+
+
+def _sravnit_okno(v, w, pok, plohie, i, staryj=None):
+    """`staryj` — показатели прежнего способа (окно V26, только строки `_prezhnee`): столбец, равный им, не расхождение."""
     for k in RE.POKAZ9:
+        if staryj is not None and RE.ravny(v.get(f"{w}_{k}"), RE.fmt(f"{w}_{k}", staryj.get(k)), TOCHNOST):
+            continue
         if not RE.ravny(v.get(f"{w}_{k}"), RE.fmt(f"{w}_{k}", pok.get(k)), TOCHNOST):
             plohie.append(f"{i}: {w}_{k} в vorota.csv {v.get(f'{w}_{k}')!r}, пересчёт из dni.parquet {RE.fmt(f'{w}_{k}', pok.get(k))!r}")
 
@@ -144,7 +190,8 @@ def sverit_peresch(papka=CEL, stavka=None, pokaz=None, dannye=None, puti=None):
     """Показатели V, V25, V26, меры V и V25, `V_skos`, `V_kurtosis` каждого открытия пересчитаны из `vorota/<№>/dni.parquet` и основного ряда
     ставки (`stavka` — подмена; иначе `dannye.stavka("proverka", "osnovnoj", puti)` — файлы ставки, не бары) и сверены со строкой
     `vorota.csv` до 1e-6. Ряд диссертации не пересчитывается (нужны ворота)."""
-    plohie, vorota = [], RE.chitat_csv(Path(papka) / "vorota.csv")
+    import luchshij_c_peresch as PE  # PE импортирует этот модуль: отложенный импорт
+    plohie, vorota = PE.sverit_pechat_peresch(papka), RE.chitat_csv(Path(papka) / "vorota.csv")
     if not vorota:
         return plohie
     if dannye is None:
@@ -152,14 +199,18 @@ def sverit_peresch(papka=CEL, stavka=None, pokaz=None, dannye=None, puti=None):
     if pokaz is None:
         import c_pokazateli as pokaz
     stavka = dannye.stavka("proverka", "osnovnoj", puti=puti) if stavka is None else stavka
+    sha = dannye.sha_koda()
     for v in vorota:
         put, i = Path(papka) / "vorota" / v["nomer_otkrytiya"] / "dni.parquet", f"открытие {v['nomer_otkrytiya']}"
         if not put.exists():
             continue  # об этом сообщает `sverit_vorota`
         dni = pd.read_parquet(put)
-        pok = {w: pokaz.pokazateli(dni, stavka, dannye.OKNA[w], sorted(dni["ticker"].unique())) for w in OKNA_V}
+        bumagi = sorted(dni["ticker"].unique())
+        pok = {w: pokaz.pokazateli(dni, stavka, dannye.OKNA[w], bumagi) for w in OKNA_V}
         for w in OKNA_V:
             _sravnit_okno(v, w, pok[w], plohie, i)
+        _sravnit_okno(v, "V26", pokazateli_v26(dni, stavka, dannye.OKNA, bumagi, pokaz), plohie, i,
+                      _staryj_v26(dni, stavka, dannye.OKNA, bumagi, pokaz) if _prezhnee(v, sha) else None)
         dop = {"V_mera": pokaz.mera(v["strategiya"], pok["V"]), "V25_mera": pokaz.mera(v["strategiya"], pok["V25"]),
                "V_skos": pok["V"].get("skos"), "V_kurtosis": pok["V"].get("kurtosis")}
         for k, x in dop.items():

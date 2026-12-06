@@ -105,7 +105,7 @@ NEPRAVILNYE = [
     {"strategiya": "S5", "dopusk_bumagi": {"okno_dnej": 19, "porog": 0}},
     {"strategiya": "S5", "dopusk_bumagi": {"okno_dnej": 20}},
     {"strategiya": "S5", "urovni": []},
-    {"strategiya": "S5", "urovni": ["R3"]},
+    {"strategiya": "S5", "urovni": ["R4"]},
     {"strategiya": "S5", "urovni": ["P", "P"]},
     {"strategiya": "S5", "podtverzhdenie": "da"},
     {"strategiya": "S6", "vwap": "god"},

@@ -1,8 +1,9 @@
 """Ц2б: `poschitat` — единственная точка входа движка этапа «Ц» для Ц3 (C_KONTRAKT.md: 2.3, стык 17, раздел 3 п. 6, 9, 10).
 
 Порядок сборки: `vybor` → `dopusk_bumagi` (бумажный ряд — после `vybor`, без `top_n`) → `top_n`.
-`vtoroe` (Ц5б, `_s_vtoroe`): два обычных прогона (база без `vtoroe`, `razmer`=1; второе правило с умолчаниями) и итог
-`razmer · max(ves_pervogo · poz1, poz2)` по уже сдвинутым позициям; плечо Σ|poz|/17 ≤ 1 проверяется по итогу (`_plecho`).
+`vtoroe` (Ц5б) и поля «после ядра» (Ц11в, ДОП3 раздел 2) — модуль `c_posle`: два обычных прогона (база без `vtoroe`, `razmer`=1;
+второе правило с умолчаниями) и итог `razmer · max(ves_pervogo · poz1, poz2)` по уже сдвинутым позициям; плечо Σ|poz|/17 ≤ 1
+проверяется по итогу (`_plecho`).
 Модули Ц2а (`c_variant`, `c_signaly`, `c_ispolnenie`) берутся через `importlib` в момент вызова (см. `_mod`):
 стык описан в `docs/plany/diap/zadaniya/C1_C2_C3_dvizhok.md`.
 
@@ -43,6 +44,8 @@ def _op(op: dict, zamena: dict | None = None, top: bool = False) -> dict:
         d["ves"] = "1/17"
     if zamena:
         d.update(zamena)
+    if d.get("top_n") is None:
+        d["ves"] = "1/17"  # «1/N» без top_n бывает только при predel_nochi: размер масштабирует `c_posle`, ядро считает размер 1
     return _mod("c_variant").normalizovat(d)
 
 
@@ -55,6 +58,10 @@ class _Raschet:
         self.nomer = {t: self.bary[t]["i_dnya"].to_numpy() for t in self.bumagi}
         self.vybor = op["vybor"]
         self._sob, self._prob, self._vyb = {}, [], None
+
+    def sobytiya_baza(self) -> dict:
+        """События правила (без `vybor`) по бумагам: для силы отрезков `predel_nochi` (`c_posle`)."""
+        return self._sob[None]
 
     # --- общие куски ---
     def _sobytiya(self, k, op_k: dict) -> dict:
@@ -211,25 +218,7 @@ def _plecho(rynok: dict, poz: dict) -> None:
         izmenenie += np.bincount(rynok["bary"][t]["i_setki"].to_numpy(), weights=np.diff(np.abs(poz[t]), prepend=0.0),
                                  minlength=len(izmenenie))
     if len(izmenenie) and np.cumsum(izmenenie).max() > isp.N_BUMAG * (1.0 + 1e-9):
-        raise isp.OshibkaYadra(f"плечо: Σ|poz|/{isp.N_BUMAG} > 1 в сочетании vtoroe")
-
-
-def _s_vtoroe(rynok: dict, op: dict):
-    """`vtoroe` (отчёт c8_analiz_S6.md, раздел 4): poz = razmer · max(ves_pervogo · poz1, poz2) по уже сдвинутым позициям
-    двух обычных прогонов ядра. Сделки — отрезки ненулевой итоговой позиции; причина — выхода правила, обнулившегося последним
-    (при равенстве — базы)."""
-    var, isp = _mod("c_variant"), _mod("c_ispolnenie")
-    vt = op["vtoroe"]
-    op1 = var.normalizovat(dict(op, vtoroe=None, razmer=1.0))
-    op2 = var.normalizovat({"strategiya": op["strategiya"], "tf": op["tf"], **vt["opisanie"]})
-    (poz1, sd1), (poz2, sd2) = (_Raschet(rynok, o).schitat() for o in (op1, op2))
-    poz = {t: op["razmer"] * np.maximum(vt["ves_pervogo"] * poz1[t], poz2[t]) for t in rynok["bumagi"]}
-    _plecho(rynok, poz)
-    kod = {}
-    for t in rynok["bumagi"]:
-        k1, k2 = (isp.kody_iz_sdelok(rynok["bary"][t], s[s["ticker"] == t]) for s in (sd1, sd2))
-        kod[t] = np.where(k1 != 0, k1, k2)
-    return poz, isp.sdelki_iz_pozicij(rynok["bary"], poz, kod)
+        raise isp.OshibkaYadra(f"плечо: Σ|poz|/{isp.N_BUMAG} > 1 в сочетании vtoroe или после ядра")
 
 
 def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
@@ -239,7 +228,8 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     op = var.normalizovat(opisanie)
     if rynok["tf"] != op["tf"]:
         raise var.OtkazVarianta(f"tf рынка {rynok['tf']!r} ≠ tf описания {op['tf']!r}")
-    poz, sdelki = _s_vtoroe(rynok, op) if "vtoroe" in op else _Raschet(rynok, op).schitat()
+    posle = _mod("c_posle")  # `vtoroe` и поля «после ядра» (ДОП3, раздел 2): порядок шагов — в `c_posle`
+    poz, sdelki = posle.schitat(rynok, op) if posle.nuzhen(op) else _Raschet(rynok, op).schitat()
     isp = _mod("c_ispolnenie")
     chasti = []
     for t in rynok["bumagi"]:

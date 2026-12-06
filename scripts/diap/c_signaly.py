@@ -11,7 +11,20 @@ from __future__ import annotations
 
 import numpy as np
 
-from c_variant import UROVNI, minuty, normalizovat
+from c_urovni_dop import NAZVANIYA, maska_obema_vremya, matrica_urovnej, sila_obem
+from c_variant import minuty, normalizovat
+
+IUR = {"S2": 0, "S1": 1, "P": 2, "R1": 3, "R2": 4, "S3": 5, "R3": 6}  # i_urovnya (стык 18, DOP3 раздел 3)
+
+
+def _urovni_s5(bary, op):
+    """[(i_urovnya, X)] выбранных уровней по порядку i_urovnya. Прежние варианты — столбцы rynok как были; иные — c_urovni_dop."""
+    nazv = sorted(op["urovni"], key=IUR.__getitem__)
+    staroe = op.get("urovni_vid", "klass") == "klass" and op.get("urovni_period", "den") == "den" and not {"S3", "R3"} & set(nazv)
+    if staroe:
+        return [(IUR[u], _massiv(bary, u)) for u in nazv]
+    m = matrica_urovnej(bary, op)
+    return [(IUR[u], m[:, NAZVANIYA.index(u)]) for u in nazv]
 
 
 def _massiv(bary, imya):
@@ -52,10 +65,7 @@ def _sobytiya_s5(bary, op):
     sl, nl = np.full(n, -1.0), np.full(n, -1, dtype=np.int64)
     ss, ns = np.full(n, -1.0), np.full(n, -1, dtype=np.int64)
     with np.errstate(invalid="ignore", divide="ignore"):
-        for j, imya in enumerate(UROVNI):
-            if imya not in op["urovni"]:
-                continue
-            X = _massiv(bary, imya)
+        for j, X in _urovni_s5(bary, op):
             dl, ko = _usloviya_s5(op, pc, X, lo, hi, c)
             sila = np.abs(c - X) / a
             sl, nl = _luchshij_po_storone(sl, nl, dl, sila, j)
@@ -94,6 +104,8 @@ def _razreshen_vhod(bary, op, napr):
     if op["filtr_obem"] is not None:
         with np.errstate(invalid="ignore"):
             ok &= _massiv(bary, "volume") >= op["filtr_obem"] * _massiv(bary, "obem_sr")
+    if op.get("filtr_obem_vremya") is not None:  # объём того же времени дня (DOP3 раздел 3); сочетается с filtr_obem
+        ok &= maska_obema_vremya(bary, op["filtr_obem_vremya"])
     for pole, flag_imya, nomer in (("filtr_rynok", "tr_rynok_", "rynok_sma"), ("filtr_trend", "tr_bum_", "trend_sma")):
         if op[pole] is None:
             continue
@@ -108,9 +120,13 @@ def _razreshen_vhod(bary, op, napr):
 
 
 def sobytiya(bary, op):
-    """События одной бумаги по описанию варианта op (раздел 3, п. 5; стык 18)."""
+    """События одной бумаги по описанию варианта op (раздел 3, п. 5; стык 18).
+    `sila_po` ("otkl" | "obem") читается из op (умолчание "otkl"; сигнатура стыка 18 не меняется). Поле верхнего уровня: op второго
+    правила `vtoroe` должен получить его от вызывающего (c_dvizhok / c_posle, лист Ц11в), в `vtoroe.opisanie` его нет."""
     op = normalizovat(op)
     napr, sila, iur = (_sobytiya_s5 if op["strategiya"] == "S5" else _sobytiya_s6)(bary, op)
+    if op.get("sila_po", "otkl") == "obem":
+        sila = sila_obem(bary, op)
     if op["storony"] == "long":
         napr = np.where(napr == 1, 1, 0)  # короткие события не существуют вовсе
     razresheno = _razreshen_vhod(bary, op, napr)

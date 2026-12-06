@@ -21,15 +21,22 @@ OBSHCHIE = {
     "derzhat_dnej": None, "filtr_shirina": None, "razmer": 1.0,  # раздел 8 контракта (Ц4)
     "vtoroe": None,  # Ц5б: второе правило внутри варианта; None в канон не пишется (хэши прежних вариантов не меняются)
     "vhod_s": None,  # Ц7б: «ЧЧ:ММ» — отложенный вход (раздел 3.1 c9_razbor_S6.md); None в канон не пишется (хэши прежних не меняются)
+    "vyhod_okno": None, "stop_pct": None, "predel_nochi": None, "sila_po": "otkl", "filtr_obem_vremya": None,  # Ц11в: ДОП3, раздел 2
 }
-NE_V_KANON_PO_UMOLCHANIYU = ("vybor", "vtoroe", "vhod_s")  # None в канон не пишется (vybor — разбирается отдельно)
-TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True}
+NOVYE_POLYA = ("vyhod_okno", "stop_pct", "predel_nochi", "sila_po", "filtr_obem_vremya", "urovni_vid", "urovni_period")
+# None и умолчание в канон не пишутся (vybor — разбирается отдельно; хэши прежних описаний не меняются)
+NE_V_KANON_PO_UMOLCHANIYU = ("vybor", "vtoroe", "vhod_s") + NOVYE_POLYA
+UROVNI7 = ("S3", "S2", "S1", "P", "R1", "R2", "R3")  # ДОП3, раздел 2; UROVNI (5 столбцов `rynok`) не менять — его читает ядро
+UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
+TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
-NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s"}
+NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s",
+                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po"}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
-NELZYA_VO_VTOROM = ("strategiya", "tf", "top_n", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s")
+NELZYA_VO_VTOROM = ("strategiya", "tf", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s",
+                    "stop_pct", "predel_nochi", "sila_po")  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -91,9 +98,40 @@ def _okno_vhoda(x):
 
 def _urovni(x):
     if not isinstance(x, (list, tuple)) or not x or len(set(x)) != len(x) or any(
-            (not isinstance(u, str)) or u not in UROVNI for u in x):
-        raise OtkazVarianta(f"urovni: непустое подмножество {list(UROVNI)} без повторов, получено {x!r}")
-    return [u for u in UROVNI if u in x]
+            (not isinstance(u, str)) or u not in UROVNI7 for u in x):
+        raise OtkazVarianta(f"urovni: непустое подмножество {list(UROVNI7)} без повторов, получено {x!r}")
+    return [u for u in UROVNI7 if u in x]
+
+
+def _polozh_do(x, imya, verh):
+    y = _polozh(x, imya)
+    if y > verh:
+        raise OtkazVarianta(f"{imya}: число в (0, {verh:g}], получено {x!r}")
+    return y
+
+
+def _obem_vremya(x):
+    if x is None:
+        return None
+    if not isinstance(x, dict) or set(x) != {"k", "dnej"}:
+        raise OtkazVarianta(f"filtr_obem_vremya: словарь k, dnej; получено {x!r}")
+    return {"k": _polozh(x["k"], "filtr_obem_vremya.k"), "dnej": _celoe(x["dnej"], "filtr_obem_vremya.dnej", 5, 60)}
+
+
+def _vyhod_okno(x, opisanie, kanon):
+    """ДОП3, раздел 2: выход по средней цене окна [a, b); условия на `perenos`, `derzhat_dnej`, явное `vremya_vyhoda` = a."""
+    if not isinstance(x, (list, tuple)) or len(x) != 2:
+        raise OtkazVarianta(f"vyhod_okno: нужна пара 'ЧЧ:ММ', получено {x!r}")
+    a, b, bar = minuty(x[0], "vyhod_okno"), minuty(x[1], "vyhod_okno"), 60 if kanon["tf"] == "H1" else 10
+    if not kanon["perenos"] or kanon["derzhat_dnej"] is None:
+        raise OtkazVarianta("vyhod_okno возможно только при perenos=true и заданном derzhat_dnej")
+    if opisanie.get("vremya_vyhoda") is None or minuty(opisanie["vremya_vyhoda"]) != a:
+        raise OtkazVarianta("vyhod_okno: vremya_vyhoda должно быть задано явно и равно началу окна")
+    if a % bar or b % bar or b <= a or (b - a) // bar not in range(2, 7):
+        raise OtkazVarianta(f"vyhod_okno: границы кратны бару ({bar} мин), баров в окне 2…6, получено {x!r}")
+    if minuty(kanon["okno_vhoda"][0]) + bar < b:
+        raise OtkazVarianta("vyhod_okno: okno_vhoda[0] + бар должно быть не раньше конца окна")
+    return [x[0], x[1]]
 
 
 def _dopusk(x):
@@ -137,6 +175,11 @@ def _pole(imya, x):
         "razmer": lambda: _razmer(x, imya),
         "ves": lambda: _iz_spiska(x, imya, ("1/17", "1/N")),
         "dopusk_bumagi": lambda: _dopusk(x), "urovni": lambda: _urovni(x),
+        "stop_pct": lambda: _polozh_do(x, imya, 50.0), "predel_nochi": lambda: _celoe(x, imya, 1, 17),
+        "sila_po": lambda: _iz_spiska(x, imya, ("otkl", "obem")),
+        "urovni_vid": lambda: _iz_spiska(x, imya, ("klass", "fibo", "kamarilya", "vudi")),
+        "urovni_period": lambda: _iz_spiska(x, imya, ("den", "ned", "mes")),
+        "filtr_obem_vremya": lambda: _obem_vremya(x),
         "vwap": lambda: _iz_spiska(x, imya, ("den", "ned", "mes")),
         "otkl_atr": lambda: _polozh(x, imya),
     }
@@ -159,8 +202,8 @@ def _baza(opisanie):
         if imya in NE_V_KANON_PO_UMOLCHANIYU:
             continue
         kanon[imya] = _pole(imya, opisanie.get(imya, umolchanie))
-    if kanon["ves"] == "1/N" and kanon["top_n"] is None:
-        raise OtkazVarianta("ves '1/N' возможен только при заданном top_n")
+    if kanon["ves"] == "1/N" and kanon["top_n"] is None and opisanie.get("predel_nochi") is None:
+        raise OtkazVarianta("ves '1/N' возможен только при заданном top_n или predel_nochi")
     if kanon["derzhat_dnej"] is not None and not kanon["perenos"]:
         raise OtkazVarianta("derzhat_dnej возможен только при perenos=true")
     if opisanie.get("vhod_s") is not None:
@@ -168,6 +211,11 @@ def _baza(opisanie):
         if not kanon["perenos"] or kanon["derzhat_dnej"] is None:
             raise OtkazVarianta("vhod_s возможен только при perenos=true и заданном derzhat_dnej")
         kanon["vhod_s"] = opisanie["vhod_s"]
+    for imya in NOVYE_POLYA:  # Ц11в: None и умолчание в канон не пишутся
+        x = opisanie.get(imya)
+        if x is None or (imya in UMOLCHANIE_NOVYH and x == UMOLCHANIE_NOVYH[imya]):
+            continue
+        kanon[imya] = _vyhod_okno(x, opisanie, kanon) if imya == "vyhod_okno" else _pole(imya, x)
     return kanon
 
 
@@ -213,7 +261,7 @@ def _vtoroe(vtoroe, baza, vybor):
     vtoraya = _baza({"strategiya": baza["strategiya"], "tf": baza["tf"], **vo})
     if baza["storony"] != "long" or vtoraya["storony"] != "long":
         raise OtkazVarianta("vtoroe: storony должно быть 'long' у базы и у второго правила")
-    return {"opisanie": {k: v for k, v in vtoraya.items() if k not in NELZYA_VO_VTOROM},
+    return {"opisanie": {k: v for k, v in vtoraya.items() if k not in NELZYA_VO_VTOROM and not (k == "top_n" and v is None)},
             "ves_pervogo": _razmer(vtoroe.get("ves_pervogo", 1.0), "vtoroe.ves_pervogo")}
 
 
@@ -224,6 +272,10 @@ def normalizovat(opisanie):
     vtoroe = _vtoroe(opisanie.get("vtoroe"), kanon, kanon["vybor"])
     if vtoroe is not None:  # None в канон не пишется: хэши вариантов без `vtoroe` те же, что до Ц5б
         kanon["vtoroe"] = vtoroe
+    if "predel_nochi" in kanon:  # ДОП3, раздел 2: нужно ночное правило; выбор по кандидатам с предельным числом бумаг не определён
+        nochnye = kanon["perenos"] or (vtoroe is not None and vtoroe["opisanie"]["perenos"])
+        if not nochnye or kanon["vybor"] is not None:
+            raise OtkazVarianta("predel_nochi: нужно хотя бы одно правило с perenos=true; с vybor не допускается")
     return kanon
 
 

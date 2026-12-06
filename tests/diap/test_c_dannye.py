@@ -250,9 +250,9 @@ def test_sobrat_rynok_struktura_i_setka():
     b = b[~((b["ticker"] == "BBB") & (b["vremya"] == pd.Timestamp("2021-12-21 12:00")))]  # у BBB нет одного бара
     st = pd.Series(0.07, index=pd.date_range("2021-12-01", "2022-03-01"))
     r = C.sobrat_rynok(b, _imoex_ryad(DNI_R[:5]), st, "H1", "razrabotka", C.GRANICA_RAZRABOTKI)
-    assert r["v"] == 1 and r["tf"] == "H1" and r["bumagi"] == TK and len(r["klyuch"]) == 64
+    assert r["v"] == 2 and r["tf"] == "H1" and r["bumagi"] == TK and len(r["klyuch"]) == 64
     assert len(r["setka"]) == 45 and len(r["dni"]) == 5 and len(r["bary"]["BBB"]) == 44
-    cols = ["vremya", "den", "open", "high", "low", "close", "volume", "i_setki", "i_dnya"] + U.STOLBCY
+    cols = ["vremya", "den", "open", "high", "low", "close", "volume", "i_setki", "i_dnya"] + U.STOLBCY + ["div", "zapret_div"]
     for tk in TK:
         x = r["bary"][tk]
         assert list(x.columns) == cols and x.index.equals(pd.RangeIndex(len(x)))
