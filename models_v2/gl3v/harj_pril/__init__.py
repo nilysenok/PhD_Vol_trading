@@ -1,0 +1,1 @@
+"""HARJ-PRIL: материалы приложения к главе 3 по новой базовой K14.L6250.J5-6-8-10-12.W62.U125 (блок 11 владельца, п. 6) — восемь файлов `docs/plany/harj/PRILOZHENIE/` и README. Команды — `python3 -m models_v2.gl3v.harj_pril`."""

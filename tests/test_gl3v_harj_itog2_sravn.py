@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from models_v2.gl3v.harj_h1.kit import load_mutant
-from models_v2.gl3v.harj_itog2 import i2_spec as S, i2_sravn as R, i2_tekst3 as T3, i2_ustojch as U
+from models_v2.gl3v.harj_itog2 import i2_b11 as B, i2_spec as S, i2_sravn as R, i2_tekst3 as T3, i2_ustojch as U, i2_vers_info as VI
 
 SRAVN = "models_v2.gl3v.harj_itog2.i2_sravn"
 DAYS = pd.bdate_range("2017-01-02", "2025-12-30")[::5]
@@ -184,18 +184,25 @@ FILES = S.DOCS / "USTOJCH_SRAVNENIE.csv"
 @pytest.mark.skipif(not FILES.exists(), reason="итог ещё не собран (`--out`)")
 def test_built_table_base_rows_equal_base_tables_and_svod():
     t = pd.read_csv(FILES, comment="#")
-    g, b, bt = (pd.read_csv(S.DOCS / n, comment="#") for n in ("USTOJCH_GOD.csv", "USTOJCH_BUMAGA.csv", "USTOJCH_BOOT.csv"))
-    sv = pd.read_csv(S.DOCS / "SVOD.csv", comment="#").set_index("id")
-    for flt in S.FILTERS:
-        r = t[(t["id"] == S.SEL_ID) & (t["фильтр"] == flt)].iloc[0]  # базовая: те же числа, что в USTOJCH_*.csv (тот же метод)
-        for pre, d in (("год", g), ("бумага", b)):
-            c = U.le_counts(d[d["фильтр"] == flt]["D_%"])
-            assert [int(r[f"{pre}_D_не_выше_{x}%"]) for x in (2, 3, 5)] == [c[f"D_не_выше_{x}%"] for x in (2, 3, 5)]
-        s = bt[(bt["фильтр"] == flt) & bt["величина"].str.startswith("D")].iloc[0]
-        assert [r[f"буст_доля_D_не_выше_{x}%"] for x in (2, 3, 5)] == pytest.approx([s[f"доля_D_не_выше_{x}%"] for x in (2, 3, 5)], abs=1e-15)
-    for vid in (S.SEL_ID, "K5.k1-N-W6", "K5.k1-W6", "K3.S1"):  # пересчитанная точка = числам раздела 7
+    dvk = S.ROOT / "docs/plany/harj/SRAVN_K11/DVIZHOK_K11"
+    sv = pd.read_csv(dvk / "SVOD.csv", comment="#").set_index("id")  # числа K11.Jl15 и формулы 2.6 — в пакете строки сравнения
+    for vid, folder in ((B.BASE, S.DOCS), (B.OLD, dvk)):  # базовая K14.W62 — таблицы `ITOG2/`; строка K11.Jl15 — её таблицы `DVIZHOK_K11/` (тот же метод, те же числа)
+        g, b, bt = (pd.read_csv(folder / n, comment="#") for n in ("USTOJCH_GOD.csv", "USTOJCH_BUMAGA.csv", "USTOJCH_BOOT.csv"))
+        for flt in S.FILTERS:
+            r = t[(t["id"] == vid) & (t["фильтр"] == flt)].iloc[0]
+            for pre, d in (("год", g), ("бумага", b)):
+                c = U.le_counts(d[d["фильтр"] == flt]["D_%"])
+                assert [int(r[f"{pre}_D_не_выше_{x}%"]) for x in (2, 3, 5)] == [c[f"D_не_выше_{x}%"] for x in (2, 3, 5)]
+            s = bt[(bt["фильтр"] == flt) & bt["величина"].str.startswith("D")].iloc[0]
+            assert [r[f"буст_доля_D_не_выше_{x}%"] for x in (2, 3, 5)] == pytest.approx([s[f"доля_D_не_выше_{x}%"] for x in (2, 3, 5)], abs=1e-15)
+    base_d = pd.read_csv(S.DOCS / "PERIOD_D.csv", comment="#").set_index("чтение_период").loc["чтение А, до 2025", "D_%"]
+    assert t[(t["id"] == B.BASE) & (t["фильтр"] == "с фильтром")].iloc[0]["D_%"] == pytest.approx(base_d, rel=1e-12)  # базовая: D = PERIOD_D.csv
+    for vid in (B.OLD, "K3.S1"):  # пересчитанная точка = числам раздела 7 пакета K11.Jl15
         r = t[t["id"] == vid].iloc[0]
         assert r["D_%"] == pytest.approx(sv.loc[vid, "D_%"], rel=1e-9)
+    r2 = t[(t["id"] == B.SECOND) & (t["фильтр"] == "с фильтром")].iloc[0]  # вторая клетка: D = записи круга 15 (шесть знаков чисел)
+    assert r2["D_%"] == pytest.approx(float(VI.stupeni(B.SECOND)["D_%"]), abs=3e-4)
     e = t[t["id"].str.startswith("по горизонтам")].iloc[0]
     assert e["D_справочно_со_строками_2019_общего_ряда_%"] == pytest.approx(sv[sv.index.str.startswith("по горизонтам")].iloc[0]["D_%"], rel=1e-9) and "три числа full" in e["D_основа"]
-    assert set(t["роль"]) == {"базовая", "сравнение", "справочно"} and len(t) == 12  # базовая ×2, K5.k1-N-W6 ×2, K9 ×2, K10 ×2, точные ×1, K5.k1-W6 ×2, K3.S1 ×1
+    # блок 11: базовая ×2, K11.Jl15 ×2, вторая клетка ×2, формула 2.6 ×1, точные ×1 (строки K5.k1-N-W6, K5.k1-W6, K9, K10 в таблицу блока 11 не входят)
+    assert set(t["роль"]) == {"базовая", "строка сравнения"} and len(t) == 8 and list(t["id"][:2]) == [B.BASE] * 2 and t["роль"].iloc[0] == "базовая" and (t["роль"].iloc[2:] == "строка сравнения").all()

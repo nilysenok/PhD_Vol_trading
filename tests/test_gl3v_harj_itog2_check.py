@@ -1,16 +1,22 @@
 """HARJ-ITOG2: `--check` ничего не пишет и проходит на собранном итоге; расхождение в файле ловится (код возврата 1); неизвестный флаг — отказ без записи."""
 from __future__ import annotations
 
+import shutil
+from pathlib import Path
+
 import pytest
 
-from models_v2.gl3v.harj_itog2 import i2_komanda as K, i2_spec as S, i2_vyhody as V
+from models_v2.gl3v.harj_itog2 import i2_b11 as B, i2_komanda as K, i2_spec as S, i2_versiya as VR, i2_vyhody as V
 
 pytestmark = pytest.mark.skipif(not (S.DOCS / "ITOG.md").exists(), reason="итог ещё не собран (`--out`)")
 
 
+def snapshot_dir(root: Path) -> dict:
+    return {str(p): (p.stat().st_mtime_ns, p.stat().st_size) for p in sorted(root.rglob("*")) if p.is_file()} if root.exists() else {}
+
+
 def snapshot() -> dict:
-    roots = (S.DOCS, S.OUT)
-    return {str(p): (p.stat().st_mtime_ns, p.stat().st_size) for r in roots for p in sorted(r.rglob("*")) if p.is_file()}
+    return snapshot_dir(S.DOCS) | snapshot_dir(S.OUT)
 
 
 @pytest.fixture(scope="module")
@@ -18,11 +24,34 @@ def built():
     return V.build()
 
 
-def test_check_passes_and_writes_nothing(built, capsys):
+ROWS_REL = Path("data/regen/gl3v/HARJ/SRAVN_K11")  # как в `VERSIYA.json` пакета
+SRAVN_REL = "docs/plany/harj/SRAVN_K11"  # путь выхода — относительный от корня: README рядов называет каталог выхода как задан (так собран пакет)
+
+
+def test_check_passes_and_writes_nothing_base(capsys):
+    """Блок 11: `--check` базовой K14.W62 (`i2_b11.check`, пересборка по готовым рядам) — код 0, «check: ок», ничего не пишет (раньше проверялась сборка K11.Jl15 против `ITOG2/`)."""
     before = snapshot()
-    assert V.check(lambda: built) == 0
+    assert B.check() == 0
     assert "check: ок" in capsys.readouterr().out
     assert snapshot() == before
+
+
+def test_check_passes_and_writes_nothing_k11_comparison_package(capsys, monkeypatch):
+    """K11.Jl15 — строка сравнения: её пакет `SRAVN_K11/` сверяется той же командой `--versiya … --check` (код 0, ничего не пишет)."""
+    monkeypatch.chdir(S.ROOT)
+    before = snapshot() | {k: v for k, v in snapshot_dir(S.ROOT / SRAVN_REL).items()}
+    assert VR.check(B.OLD, ROWS_REL, Path(SRAVN_REL)) == 0
+    assert "check: ок" in capsys.readouterr().out
+    assert snapshot() | snapshot_dir(S.ROOT / SRAVN_REL) == before
+
+
+def test_check_base_catches_changed_file_and_k11_package_tamper(tmp_path, capsys, monkeypatch):
+    """Мутант (расхождение ловится): один лишний байт в таблице пакета K11.Jl15 — `check` даёт код 1 (копия пакета, оригинал не трогается)."""
+    monkeypatch.chdir(tmp_path)
+    shutil.copytree(S.ROOT / SRAVN_REL, tmp_path / "pk")
+    p = tmp_path / "pk" / "PERIOD_CHISLA.csv"
+    p.write_bytes(p.read_bytes() + b" ")
+    assert VR.check(B.OLD, B.DATA[B.OLD], Path("pk")) == 1 and "PERIOD_CHISLA.csv" in capsys.readouterr().out
 
 
 def test_check_catches_changed_table_and_failed_control(built, capsys):
