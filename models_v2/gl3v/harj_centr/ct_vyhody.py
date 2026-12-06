@@ -7,15 +7,12 @@ import json
 
 import pandas as pd
 
-from . import ct_metr as M, ct_reestr as RE, ct_sosedi as N, ct_spec as S, ct_vybor as V
+from . import ct_metr as M, ct_reestr as RE, ct_sosedi as N, ct_spec as S, ct_vybor as V, k7_legenda as LG
 
 H = S.HORIZONS
 TEXTS = ("VYBOR.md", "REZULTAT.md", "STUPENI.csv")
 WIDTH, TOP = 60, 40
-
-
-def f(x: float, nd: int = 2) -> str:
-    return f"{x:.{nd}f}".replace(".", ",")
+f = LG.f
 
 
 def stupen_row(c: S.Kl, num: dict) -> dict:
@@ -69,33 +66,41 @@ def table(head: list, rows: list, ic: int | None = None) -> list:
 
 
 def vybor_md(n: int, df: pd.DataFrame, comp: dict, n_cells: int, bad: list) -> str:
-    sel = V.select(df, comp)
-    L = [f"# Выбор круга {n} (правило карточки, применено буквально)", "", "Правило («Правило выбора» карточки; действует на все круги центрирования):", "", rule_text(n), "", "## Применение", "",
-         f"1. Допустимых клеток {len(df[df['krug'] == n]) if len(df) else 0} из {n_cells} в круге {n}; всего в кругах 12–{n}: {len(df)}." + (f" Не допущены: {', '.join(bad)}." if bad else ""),
-         f"2. Планка 0 (D ≤ 2 % и D_Б ≤ 2 %): {sel['planka0']} клеток; без неё кандидатом не становится."]
+    sel, bez = V.for_circle(n, df, comp), n in V.BEZ_VYBORA
+    ot, sc = (df[df["krug"].isin(V.OTBOR)] if bez else df), LG.scope(n)
+    L = ([LG.first_bez(n, sel), ""] if bez else []) + [f"# Выбор круга {n}" + (" — соседи, не отбор (выбор не применяется)" if bez else " (правило карточки, применено буквально)"), "",
+         "Правило («Правило выбора» карточки; действует на все круги центрирования):", "", rule_text(n), ""] + ([LG.rule_note(n), ""] if bez else []) + ["## Применение", "",
+         f"1. Допустимых клеток {len(df[df['krug'] == n]) if len(df) else 0} из {n_cells} в круге {n}; " + (f"в кругах отбора {V.OTBOR[0]}–{V.OTBOR[-1]}: {len(ot)}; " if bez else "") + f"всего в кругах 12–{n}: {len(df)}." + (f" Не допущены: {', '.join(bad)}." if bad else ""),
+         f"2. Планка 0 (D ≤ 2 % и D_Б ≤ 2 %) среди {sc}: {sel['planka0']} клеток; без неё кандидатом не становится."]
     if sel["kand"] is None:
         return "\n".join(L + ["3. Кандидата нет: ни одна допустимая клетка не взяла планку 0. K11.Jl15 остаётся базовой.", ""]) + "\n"
     k = sel["kand"]
-    L += [f"3. Наименьшая D среди кругов 12–{n}: {f(sel['dmin'], 3)} %. Группа (D меньше наименьшей меньше чем на 0,10 п.п.): {len(sel['group'])}.", ""]
-    shares = [(g, N.summary(N.rows_of(N.key_of_row(g), comp))) for g in sel["group"][:TOP]]
-    L += table(["id", "D, %", "±2", "±3", "лагов"], [[g["id"], f(g["D_%"]), f(100 * s["dolya2"], 0), f(100 * s["dolya3"], 0), str(len(N.key_of_row(g)[1]))] for g, s in shares], 0)
+    L += [f"3. Наименьшая D среди {sc}: {f(sel['dmin'], 3)} %. Группа (D больше наименьшей менее чем на 0,10 п.п., включая наименьшую): {len(sel['group'])}.", "",
+          "Столбцы «±2, %» и «±3, %» — доля посчитанных соседей, %, у которых все шесть чисел в ±2 % и в ±3 %; «посчитано» — k из n соседей клетки.", ""]
+    shares = [(r, N.summary(N.rows_of(N.key_of_row(r), comp))) for r in sel["group"][:TOP]]
+    L += table(["id", "D, %", "±2, %", "±3, %", "лагов", "посчитано"], [[r["id"], f(r["D_%"]), f(100 * s["dolya2"], 0), f(100 * s["dolya3"], 0), str(len(N.key_of_row(r)[1])), f"{s['poschitano']} из {s['vsego']}"] for r, s in shares], 0)
+    t = LG.tie_note(sel, comp)
     sm = N.summary(N.rows_of(N.key_of_row(k), comp))
-    L += ["", f"4. Кандидат: **{k['id']}** — D = {f(k['D_%'], 3)} %, D_Б = {f(k['D_B_%'], 3)} %, планка {k['planka']}; K11.Jl15 остаётся базовой до решения владельца."]
+    L += ([""] + t if t else []) + ["", f"4. Кандидат{' по правилу' if bez else ''}: **{k['id']}**{LG.base_note(k)} — D = {LG.fd(k['D_%'], 3)} %, D_Б = {LG.fd(k['D_B_%'], 3)} %, планка {k['planka']}; K11.Jl15 остаётся базовой до решения владельца."]
     L += [f"5. Соседей {sm['vsego']}, посчитано {sm['poschitano']}; в ±2 %: {sm['v2']} ({f(100 * sm['dolya2'], 1)} %); в ±3 %: {sm['v3']} ({f(100 * sm['dolya3'], 1)} %).",
-          f"6. Остановка (планка 2 и все соседи посчитаны): {'да' if V.stop(sel, comp) else 'нет'}" + ("" if not sm["ne_poschitano"] else "; не посчитаны: " + ", ".join(f"{r['os']} {N.spec_of(r['key'])}" for r in sm["ne_poschitano"])) + ".", "",
-          "## Вторая картина (справочно, кандидатом не считается)", ""]
-    L += table(["h", "клетка с наименьшей D_h", "D_h, %"], [[str(h), r["id"], f(d)] for h, (r, d) in V.second_picture(df).items()], 1)
+          f"6. Остановка (планка 2 и все соседи посчитаны): {'да' if V.stop(sel, comp) else 'нет'}" + ("" if not sm["ne_poschitano"] else "; не посчитаны: " + ", ".join(f"{r['os']} {N.spec_of(r['key'])}" for r in sm["ne_poschitano"])) + "."]
+    ref = LG.reference(n, df, comp, sel) if bez else None
+    L += ([f"7. {ref}"] if ref else []) + ["", "## Вторая картина (справочно, кандидатом не считается)" + (f"; по клеткам {sc}" if bez else ""), ""]
+    L += table(["h", "клетка с наименьшей D_h", "D_h, %"], [[str(h), r["id"], f(d)] for h, (r, d) in V.second_picture(ot).items()], 1)
     return "\n".join(L) + "\n"
 
 
 def rezultat_md(n: int, df: pd.DataFrame, comp: dict, schet: dict) -> str:
-    sel, cur = V.select(df, comp), df[df["krug"] == n].sort_values("D_%", kind="stable")
-    pl = cur["planka"].astype(str)
-    first = (f"Кандидат: {sel['kand']['id']}, D = {f(sel['kand']['D_%'], 2)} %, D_Б = {f(sel['kand']['D_B_%'], 2)} %, планка {sel['kand']['planka']}" if sel["kand"] else "Кандидата нет: ни одна клетка не взяла планку 0")
-    first += f"; в круге {n}: клеток {len(cur)}, планка 0 — {int((pl != 'нет').sum())}, планка 1 — {int(pl.isin(['1', '2']).sum())}, планка 2 — {int((pl == '2').sum())}; K11.Jl15 остаётся базовой."
+    sel, cur, bez = V.for_circle(n, df, comp), df[df["krug"] == n].sort_values("D_%", kind="stable"), n in V.BEZ_VYBORA
+    pl, k = cur["planka"].astype(str), sel["kand"]
+    stats = f"в круге {n}: клеток {len(cur)}, планка 0 — {int((pl != 'нет').sum())}, планка 1 — {int(pl.isin(['1', '2']).sum())}, планка 2 — {int((pl == '2').sum())}; K11.Jl15 остаётся базовой."
+    dd = f"{k['id']}{LG.base_note(k)}, D = {LG.fd(k['D_%'])} %, D_Б = {LG.fd(k['D_B_%'])} %, планка {k['planka']}" if k else ""
     top = cur.head(TOP)
-    L = [first, "", f"# Круг {n}: шесть чисел, отклонения от целей, мера близости", "", "Цели: full 0,480; 0,740; 0,900 · тест 2019 (отдельный прогон) 0,297; 0,413; 0,456. Чтение А (каноническое): среднее по 17 бумагам, год даты прогноза 2017–2025. D — наибольшее по модулю из шести отклонений; D_Б — то же с тремя full в чтении Б. Не больше 40 лучших клеток по D; полная таблица — `STUPENI.csv`.", "",
-         "## По D", ""]
+    line = f"Кандидат{' по правилу' if bez else ''}: {dd}; {stats}" if k else f"Кандидата нет: ни одна клетка не взяла планку 0; {stats}"
+    ref = LG.reference(n, df, comp, sel) if bez else None
+    head = [LG.first_bez(n, sel), "", line] + (["", ref] if ref else []) if bez else [line]
+    L = head +["", f"# Круг {n}" + (" — соседи, не отбор" if bez else "") + ": шесть чисел, отклонения от целей, мера близости", "", "Цели: full 0,480; 0,740; 0,900 · тест 2019 (отдельный прогон) 0,297; 0,413; 0,456. Чтение А (каноническое): среднее по 17 бумагам, год даты прогноза 2017–2025. D — наибольшее по модулю из шести отклонений; D_Б — то же с тремя full в чтении Б. Не больше 40 лучших клеток по D; полная таблица — `STUPENI.csv`.", ""]
+    L += LG.legend(k["id"] if k else (cur.iloc[0]["id"] if len(cur) else None)) + ["## По D", ""]
     L += table(["#", "id", "D, %", "D_Б, %", "пл."], [[str(i + 1), r["id"], f(r["D_%"]), f(r["D_B_%"]), str(r["planka"])] for i, r in enumerate(top.to_dict("records"))], 1)
     for name, cols in (("full", [f"otkl_full_h{h}_%" for h in H]), ("тест 2019", [f"otkl_test2019_h{h}_%" for h in H])):
         L += ["", f"## Отклонения {name}, %", ""] + table(["id"] + [f"{'F' if name == 'full' else 'T'}{h}" for h in H], [[r["id"]] + [f(r[c]) for c in cols] for r in top.to_dict("records")], 0)
@@ -126,10 +131,35 @@ def gates_md(n: int, cells, schet: dict) -> str:
 
 def build(n: int, cells, rows: list, bad: list, schet: dict) -> dict:
     """Все тексты круга по строкам `STUPENI` (список словарей) круга и таблицам прежних кругов; `schet` — счётчики из реестра."""
-    cur = pd.read_csv(io.StringIO(stupeni_text(rows)), dtype={"lagi": str})
+    return texts_of(n, stupeni_text(rows), len(cells), bad, schet)
+
+
+def texts_of(n: int, stupeni: str, n_cells: int, bad: list, schet: dict) -> dict:
+    """Тексты круга n по тексту его `STUPENI.csv`; сам `STUPENI.csv` возвращается без изменений (побитно)."""
+    cur = pd.read_csv(io.StringIO(stupeni), dtype={"lagi": str})
     df = N.load_circles(n, replace={n: cur})
     comp = N.computed(df)
-    return {"STUPENI.csv": stupeni_text(rows), "VYBOR.md": vybor_md(n, df, comp, len(cells), bad), "REZULTAT.md": rezultat_md(n, df, comp, schet)}
+    return {"STUPENI.csv": stupeni, "VYBOR.md": vybor_md(n, df, comp, n_cells, bad), "REZULTAT.md": rezultat_md(n, df, comp, schet)}
+
+
+def teksty(n: int, cells) -> dict:
+    """Пересборка текстов круга без пересчёта: `STUPENI.csv` читается с диска как есть (не переписывается). Недопущенных клеток нет, если строк в `STUPENI.csv` столько же, сколько клеток; иначе — отказ."""
+    text = (S.docs(n) / "STUPENI.csv").read_text(encoding="utf-8")
+    if len(pd.read_csv(io.StringIO(text))) != len(cells):
+        S.die(f"круг {n}: строк в STUPENI.csv не равно числу клеток — есть недопущенные, тексты пересобирает только --all/--check")
+    return texts_of(n, text, len(cells), [], schet_now())
+
+
+def write_teksty(n: int) -> list:
+    """`--krug N --teksty`: переписывает `VYBOR.md`, `REZULTAT.md`, `GATES.md` круга из `STUPENI.csv` на диске; ряды, реестр, `SCHET.json`, `STUPENI.csv` не затрагиваются; считать нечего (счётные модули не вызываются)."""
+    cells, d = S.read_cells(n), S.docs(n)
+    if not (d / "REZULTAT.md").exists():
+        S.die(f"круг {n}: выходов ещё нет — сначала --all (--teksty только пересобирает посчитанный круг)")
+    b = teksty(n, cells)
+    for name in ("VYBOR.md", "REZULTAT.md"):
+        (d / name).write_text(b[name], encoding="utf-8")
+    (d / "GATES.md").write_text(gates_md(n, cells, schet_now()), encoding="utf-8")
+    return [f"HARJ CENTR K{n}: тексты пересобраны без пересчёта (STUPENI.csv не тронут): " + b["REZULTAT.md"].splitlines()[0]]
 
 
 def schet_now() -> dict:

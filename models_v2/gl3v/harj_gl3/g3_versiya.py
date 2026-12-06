@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from models_v2.gl3v.harj_itog2 import i2_g26 as G26
+from models_v2.gl3v.harj_itog2 import i2_g26 as G26, i2_vers_info as VI
 
 from . import g3_konst as K, g3_obshie as OB, g3_ohrana as O, g3_tablicy as T, g3_vidy as W
 
@@ -34,18 +34,40 @@ def assemble(vid: str, folder: Path) -> dict:
     Zf, Zt, Z26, shas = load(vid, folder)
     CK = OB.common_keys()
     tabs = {"T3_2": T.t32(Zf, Z26, OB.prev_version()), "T3_1_3_3_3_5": T.t135(Zt, Zf), "T3_6": T.t36(Zf, Z26), "T3_8": T.t38(Zf, CK, Z26)}
-    head = f"{K.STATUS}\n# версия: {vid}\n# входы (sha256): " + "; ".join(f"{n}={v}" for n, v in shas.items()) + "\n"
+    head = f"{status(vid)}\n# версия: {vid}\n# входы (sha256): " + "; ".join(f"{n}={v}" for n, v in shas.items()) + "\n"
     files = {f"{n}.csv": head + df.to_csv(index=False) for n, df in tabs.items()}
     files["GLAVA3.md"] = text(vid, tabs, shas)
     return {"files": files}
 
 
+LABEL = {"кандидат": "Кандидат, не базовая", "вторая клетка": "Вторая клетка, не кандидат по правилу и не базовая", "версия": "Версия, не базовая"}
+DEFINITIONS = ("Определения столбцов («пул», «оригинал диссертации», «предыдущая версия», «вклад года», «цель проекта», «среднее 9 лет») и формат таблиц — `docs/plany/harj/GLAVA3/GLAVA3.md`, разделы 1–2; "
+               "эти таблицы собраны теми же функциями по рядам версии.")
+
+
+def status(vid: str) -> str:
+    """Шапка csv и строка статуса: для копии базовой — статус базовой (`g3_konst.STATUS`); иначе версия названа не базовой, статус «разработка»."""
+    if vid == K.SEL_ID:
+        return K.STATUS
+    return (f"# статус: разработка; версия {vid} ({VI.role(vid)}, не базовая: базовая HAR-J — K11.Jl15 до решения владельца); независимая проверка кругов 14–15 и кандидата — docs/plany/harj/CENTR/PROVERKA_K14_K15.md; "
+            "отложенная выборка (даты с 02.03.2026) не открывалась; данные до 03.02.2026")
+
+
+def first_line(vid: str) -> str:
+    """Первая строка `GLAVA3.md`: роль версии и «не базовая» (копия базовой — прежняя строка)."""
+    role = VI.role(vid)
+    if role == "базовая":
+        return f"**Таблицы главы 3 по версии `{vid}`.**"
+    return f"**{LABEL[role]}: таблицы главы 3 по версии `{vid}`; базовая HAR-J — K11.Jl15 до решения владельца. Это не таблицы диссертации.**"
+
+
 def text(vid: str, tabs: dict, shas: dict) -> str:
-    """Короткий `GLAVA3.md` версии: те же виды таблиц (≤ 60 знаков), что у базовой."""
+    """Короткий `GLAVA3.md` версии: те же виды таблиц (≤ 60 знаков), что у базовой; первая строка называет роль версии, статус — разработка, ссылка на определения столбцов."""
     from . import g3_tekst as TX  # noqa: PLC0415
 
     ins = "\n".join(f"- `{n}`: `{v}`" for n, v in shas.items())
-    return (f"**Таблицы главы 3 по версии `{vid}`.**\n\n{K.STATUS.lstrip('# ').capitalize()}\n\n{TX.PERIODS}\n\n## Таблица 3.2 по годам, два периода\n\n{W.block32(tabs['T3_2'])}\n"
+    st = status(vid).lstrip("# ")
+    return (f"{first_line(vid)}\n\n{st[0].upper() + st[1:]}\n\n{DEFINITIONS}\n\n{TX.PERIODS}\n\n## Таблица 3.2 по годам, два периода\n\n{W.block32(tabs['T3_2'])}\n"
             f"## Строка таблиц 3.1, 3.3, 3.5 — тест 2019 (отдельный прогон)\n\n{W.row135(tabs['T3_1_3_3_3_5'])}\n\n## Таблица 3.6\n\n{W.row36(tabs['T3_6'])}\n\n## Таблица 3.8\n\n{W.row38(tabs['T3_8'])}\n\n## Входы (sha256)\n\n{ins}\n")
 
 

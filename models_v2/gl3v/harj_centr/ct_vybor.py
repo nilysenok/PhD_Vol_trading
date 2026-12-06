@@ -8,6 +8,8 @@ import pandas as pd
 from . import ct_sosedi as N, ct_spec as S
 
 EQ_PP = 0.10  # группа равенства: D − наименьшая D < 0,10 п.п.
+OTBOR = (12, 13, 14)  # круги отбора: карточка круга 12, п. 5 («иначе — после круга 14»)
+BEZ_VYBORA = (15, 16)  # круги «соседи, без выбора»: `K15/KARTOCHKA.md` и `K16/KARTOCHKA.md`, раздел «Правило» — выбор не применяется, кандидат остаётся клеткой кругов отбора; клетки этих кругов кандидатом не становятся
 
 
 def n_changed(key: tuple) -> int:
@@ -29,9 +31,24 @@ def select(df: pd.DataFrame, comp: dict) -> dict:
         return {"kand": None, "group": [], "dmin": None, "planka0": 0}
     dmin = float(cand["D_%"].min())
     group = [r for r in cand.to_dict("records") if r["D_%"] - dmin < EQ_PP - 1e-12]
-    order = sorted(range(len(group)), key=lambda i: (tie_key(group[i], comp), i))
+    order = sorted(range(len(group)), key=lambda i: (tie_key(group[i], comp)[:4], round(group[i]["D_%"], 6), N.key_of_row(group[i])[2], i))  # полное равенство: D до шести знаков, затем меньшее окно (уточнение карточки круга 14)
     group = [group[i] for i in order]
     return {"kand": group[0], "group": group, "dmin": dmin, "planka0": len(cand)}
+
+
+def tied_with_first(sel: dict, comp: dict) -> list:
+    """Клетки группы, полностью равные выбранной по п. 4 (доля соседей в ±2 и ±3 %, число лагов, число осей, D до шести знаков); выбранная — первой. Пусто, если равных нет."""
+    g = sel["group"]
+    if len(g) < 2:
+        return []
+    f = lambda r: tie_key(r, comp)[:4] + (round(r["D_%"], 6),)  # noqa: E731
+    same = [r for r in g if f(r) == f(g[0])]
+    return same if len(same) > 1 else []
+
+
+def for_circle(n: int, df: pd.DataFrame, comp: dict) -> dict:
+    """Выбор для текстов круга n: у кругов отбора 12–14 — по клеткам кругов ≤ n; у кругов без выбора (`BEZ_VYBORA`) — по клеткам кругов отбора, клетки кругов 15–16 кандидатом не становятся."""
+    return select(df[df["krug"].isin(OTBOR)] if n in BEZ_VYBORA else df, comp)
 
 
 def stop(sel: dict, comp: dict) -> bool:

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from . import i2_md as MD, i2_period as P, i2_spec as S, i2_ustojch as U
+from . import i2_itog8 as I8, i2_md as MD, i2_period as P, i2_spec as S, i2_vers_tab as VT
 
 H = S.HORIZONS
 PERIODS_NOTE = ("«До 2025» — даты прогноза 2017–2025 (на них заданы цели); «до 03.02.2026» — те же строки плюс прогнозы 2026 года с датой цели не позже 03.02.2026 (конец основной панели; отложенная выборка с 02.03.2026 не открывалась). "
@@ -57,8 +57,8 @@ def itog_bloka8(tabs: dict) -> str:
             "Чтение А, период до 2025 (на нём заданы цели):\n\n" + MD.md(status_table(tabs, "до_2025", "откл_до_2025_%")) + "\n\n"
             "Чтение А, период 2017 — 03.02.2026 (тест 2019 от периода не зависит):\n\n" + MD.md(status_table(tabs, "до_03.02.2026", "откл_до_03.02.2026_%")) + "\n\n"
             f"D и планки: до 2025 — {d.loc['чтение А, до 2025', 'D_%']:.6f} % ({ps('чтение А, до 2025')}); до 03.02.2026 — {d.loc['чтение А, до 03.02.2026', 'D_%']:.6f} % ({ps('чтение А, до 03.02.2026')}); "
-            f"чтение Б (до 31.12.2025, оба периода) — {d.loc['чтение Б (оба периода)', 'D_%']:.6f} % ({ps('чтение Б (оба периода)')}). **В периоде до 03.02.2026 планка 0 не держится** (full h5 и h22 — вне ±2 %). "
-            "Кандидат, число кругов и просмотров нарастающим итогом и результат независимого проверяющего в этом файле не приводятся: круги отбора идут отдельно (`docs/plany/harj/CENTR/`); для кандидата те же файлы собираются командой с параметром версии (раздел 8).\n")
+            f"чтение Б (до 31.12.2025, оба периода) — {d.loc['чтение Б (оба периода)', 'D_%']:.6f} % ({ps('чтение Б (оба периода)')}). **В периоде до 03.02.2026 планка 0 не держится** (full h5 и h22 — вне ±2 %).\n\n"
+            + I8.block(tabs, status_table))
 
 
 def chisla_views(tabs: dict) -> str:
@@ -82,11 +82,13 @@ def per_ticker(tabs: dict) -> str:
     for h in H:
         d = t[t["h"] == h].drop(columns="h")
         d = d.rename(columns={"бумага": f"h{h}", "до_2025": "до 2025", "среднее_по_годам_9": "по годам", "до_03.02.2026": "до 03.02.26", "янв–фев_2026": "янв–фев 26"})
-        out.append(MD.md(d[[f"h{h}", "dev", "до 2025", "по годам", "до 03.02.26", "янв–фев 26"]], 4))
+        cols = [f"h{h}", "dev", "до 2025", "по годам", "до 03.02.26", "янв–фев 26"]
+        out.append(MD.md(d[[c for c in cols if c != "dev" or d["dev"].notna().any()]], 4))  # у версии без ряда dev столбца нет (пустой столбец не печатается)
     return "\n\n".join(out)
 
 
-def goda_view(tabs: dict) -> str:
+def goda_view(tabs: dict, with_repl: bool = True) -> str:
+    """По годам и итогам: М17, пул, цель, дат, строк и (`with_repl`) замены и их доля; пакет версии печатает замены в разделе про фильтр (`filter_years_view`)."""
     g, ref, out = tabs["PERIOD_GODA.csv"], tabs["GODA.csv"], []
     for h in H:
         d = g[g["h"] == h].drop(columns="h")
@@ -95,7 +97,16 @@ def goda_view(tabs: dict) -> str:
         goal = {**{k: v for k, v in goal.items() if k.isdigit()}, "до 2025 (М17)": goal["итог"], "среднее по годам (9)": goal["среднее девяти годовых"]}
         d = d.assign(цель=[f"{goal[s]:.3f}" if s in goal else "—" for s in d["строка"]])
         d = d.rename(columns={"строка": f"h{h}", "пул_строк": "пул", "доля_замен_%": "замен, %"})
-        out.append(f"h = {h}:\n\n" + MD.md(d[[f"h{h}", "М17", "пул", "цель", "дат", "строк", "замен", "замен, %"]], 4))
+        out.append(f"h = {h}:\n\n" + MD.md(d[[f"h{h}", "М17", "пул", "цель", "дат", "строк"] + (["замен", "замен, %"] if with_repl else [])], 4))
+    return "\n\n".join(out)
+
+
+def filter_years_view(tabs: dict) -> str:
+    """Доли замен и М17 без замен по годам (`PERIOD_FILTR_GODA.csv`): по горизонту — год, строк, замен, доля, М17 с фильтром и без замен (вариант А)."""
+    g, out = tabs["PERIOD_FILTR_GODA.csv"], []
+    for h in H:
+        d = g[g["h"] == h].drop(columns="h").rename(columns={"год": f"h{h}", "доля_замен_%": "замен, %", "М17_с_фильтром": "М17 с", "М17_без_замен_А": "М17 без"})
+        out.append(f"h = {h}:\n\n" + MD.md(d, 4))
     return "\n\n".join(out)
 
 
@@ -104,11 +115,14 @@ def filter_view(tabs: dict) -> str:
     return MD.md(d, 4, key=2)
 
 
-def ustojch_view(tabs: dict) -> str:
-    u = tabs["PERIOD_USTOJCH.csv"]
-    cnt = pd.DataFrame([{"фильтр": f, "исключения": k, **U.le_counts(g["D_%"])} for (f, k), g in u.groupby(["фильтр", "вид"], sort=False)])
-    out = [MD.md(cnt.rename(columns={"D_не_выше_2%": "D≤2", "D_не_выше_3%": "D≤3", "D_не_выше_5%": "D≤5"}), 4, key=2)]
-    for kind, title in (("год", "Без каждого года (последняя строка — «без 2026», равно периоду до 2025)"), ("бумага", "Без каждой бумаги")):
+def ustojch_view(tabs: dict, key: str = "PERIOD_USTOJCH.csv") -> str:
+    """Устойчивость по таблице `key` (период до 03.02.2026 — `PERIOD_USTOJCH.csv`, до 2025 — `USTOJCH_DO2025.csv`): счёт «D ≤ 2 / 3 / 5 %», затем по строкам. Строка «без 2026» (сам период до 2025) исключением года не считается: в счёт не входит."""
+    u = tabs[key]
+    cnt = VT.counts(u).rename(columns={"D_не_выше_2%": "D≤2", "D_не_выше_3%": "D≤3", "D_не_выше_5%": "D≤5"})
+    out = [MD.md(cnt, 4, key=2)]
+    y26 = (u["вид"] == "год") & (u["исключено"].astype(str) == VT.NO_2026)
+    year_title = "Без каждого года" + (" (строка «2026» — период без неполного 2026 года, равна периоду до 2025, в счёт не входит)" if y26.any() else "")
+    for kind, title in (("год", year_title), ("бумага", "Без каждой бумаги")):
         d = u[u["вид"] == kind].rename(columns={"D_%": "D, %", "исключено": "без"})
         out.append(f"{title}:\n\n" + MD.md(d[["фильтр", "без", "F1", "F5", "F22", "D, %"]], 4, key=2))
     return "\n\n".join(out)

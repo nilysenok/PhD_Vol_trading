@@ -6,7 +6,10 @@ import json
 
 import pandas as pd
 
-from . import i2_chtenie as C, i2_dannye as Dn, i2_filtr as F, i2_g26 as G26, i2_metr as M, i2_period as P, i2_period2 as P2, i2_poteri as PT, i2_poteri_tekst as PX, i2_ryady as X, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+from . import i2_chtenie as C, i2_dannye as Dn, i2_filtr as F, i2_g26 as G26, i2_metr as M, i2_period as P, i2_period2 as P2, i2_poteri as PT, i2_poteri_tekst as PX, i2_ryady as X, i2_ryady26 as R26, i2_spec as S, i2_sravn as R, i2_sravn_dann as Sd, i2_tabl as T, i2_tekst2 as TX, i2_ustojch as U
+
+
+SHOWN26 = "docs/plany/harj/ITOG2/ryady_2026"  # путь каталога рядов 2026 в примере README
 
 
 def csv(df: pd.DataFrame) -> str:
@@ -71,6 +74,8 @@ def out() -> int:
         X.write(Zf)
     X.write_t(Zt)  # ряды отдельного прогона теста 2019 — дополнение к выданным full; README переписывается (sha всех файлов с диска)
     PT.write(Zf, Zt)  # дневные потери QLIKE (блок 8, п. 5): двенадцать файлов рядом с рядами
+    shas26 = R26.write(b["Z26"], S.DOCS / R26.DIR, S.SEL_ID)  # ряды января–февраля 2026 в git: отдельный каталог (в `ryady/` тесты фиксируют 24 файла)
+    (S.DOCS / R26.DIR / "README.md").write_text(R26.readme(S.SEL_ID, b["Z26"], shas26, SHOWN26), encoding="utf-8")
     (S.RYADY / "README.md").write_text(_readme(b), encoding="utf-8")
     S.OUT.mkdir(parents=True, exist_ok=True)
     for h in S.HORIZONS:
@@ -91,6 +96,7 @@ def check(builder=build) -> int:
         bad.append("README.md не равен пересборке (или sha файлов изменился)")
     bad += _series_bad(b)
     bad += PT.bad_files(*_zft(b))
+    bad += R26.bad(S.SEL_ID, b["Z26"], S.DOCS / R26.DIR, SHOWN26)
     print("\n".join(bad) or "check: ок")
     return 1 if bad else 0
 
