@@ -5,11 +5,32 @@
   "pary_t2019_unikalnyh": 204,
   "pod_schet_sha256": "0e6b66dcbe2ee88982d65feeef8f82aab2982f731dfd8ab11e53ec94107e2905"
  },
- "krugi": {},
+ "krugi": {
+  "12": {
+   "pary_zaregistrirovano": 1464,
+   "full_v_kruge": 732,
+   "full_nakopl": 1062,
+   "t2019_v_kruge": 732,
+   "t2019_nakopl": 939,
+   "t2019_bez_novoj_informacii_v_kruge": 105,
+   "t2019_bez_novoj_informacii_nakopl": 105,
+   "t2019_unikalnyh_par_nakopl": 936
+  },
+  "13": {
+   "pary_zaregistrirovano": 1668,
+   "full_v_kruge": 834,
+   "full_nakopl": 1896,
+   "t2019_v_kruge": 834,
+   "t2019_nakopl": 1773,
+   "t2019_bez_novoj_informacii_v_kruge": 540,
+   "t2019_bez_novoj_informacii_nakopl": 645,
+   "t2019_unikalnyh_par_nakopl": 1770
+  }
+ },
  "itogo": {
-  "full": 330,
-  "t2019": 207,
-  "t2019_bez_novoj_informacii": 0,
-  "t2019_unikalnyh_par": 204
+  "full": 1896,
+  "t2019": 1773,
+  "t2019_bez_novoj_informacii": 645,
+  "t2019_unikalnyh_par": 1770
  }
 }
