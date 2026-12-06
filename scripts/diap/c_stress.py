@@ -1,0 +1,272 @@
+"""Ц7б: стресс-допуск круга 9 (Д-019, правила круга 9, п. 2). Только разработка (режим `razrabotka`), размер 1, окно R.
+
+  python3 scripts/diap/c_stress.py <карточка> [--check] [--bez-zapisi] [--sha <sha_koda>]
+
+Строки реестра с текущим `sha_koda` (или `--sha`), чьи хэши названы в `kartochki/<карточка>_varianty.json`, размер 1 и допуск Д-018 п. 1
+(Шарп R1 > 0,5; R2 > 0,5; R > 1,0; входов ≥ 200) пересчитываются движком. Результат — `cel/dopusk_<карточка>.csv` (производный, перезаписывается).
+S6: пять Шарпов на R — ставка ×2; без бумаги с наибольшей суммой результата (ряд обнулён, делитель прежний); 2017–2021; без 1 %
+лучших сделок с входом в R (результат снят в день выхода); R2; SS = наименьший; плюс Шарп каждого года 2015–2021 (срез ряда R, шкала года).
+Допуск Д9: SS > 1,0 и наименьший годовой Шарп > 0. S5: доля ночного разрыва в сумме результата ≥ 0,40; t ночного разрыва ≥ 3 в R1 и в R2;
+вариант с ключом карточки `para_bez_polya` — только если его Шарп строго выше Шарпа пары и в R1, и в R2 (пары нет в реестре — отказ).
+`--check` пересчитывает и сверяет с файлом до 1e-6 (код 0/1), ничего не пишет; `--bez-zapisi` — только таблица в консоль."""
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c_progon as PR  # noqa: E402
+import c_reestr as RE  # noqa: E402
+
+GODY = tuple(range(2015, 2022))
+DOPUSK_D018 = [["R1_sharpe_ew", ">", 0.5], ["R2_sharpe_ew", ">", 0.5], ["R_sharpe_ew", ">", 1.0], ["R_vhodov", ">=", 200]]
+POROG_SS, POROG_DOLYA, POROG_T = 1.0, 0.40, 3.0
+DOLYA_SDELOK = 0.01
+OBNULYAEMYE = ("net", "eksp", "vhody", "oborot", "komissiya")
+KOLONKI_S6 = (["ss_stavka_x2", "ss_bez_bumagi", "ss_2017_2021", "ss_bez_1pct", "ss_R2", "SS"] + [f"sh_{g}" for g in GODY]
+              + ["sh_god_min", "ubrana_bumaga", "ubrano_sdelok"])
+KOLONKI_S5 = ["dolya_nochi", "t_R1", "t_R2", "sharpe_R1", "sharpe_R2", "para_bez_polya", "sharpe_pary_R1", "sharpe_pary_R2"]
+KOLONKI = (["v", "hash_originala", "nomer", "nomer_v_kartochke", "strategiya"] + KOLONKI_S6 + KOLONKI_S5 + ["dopushchen_d9", "prichina"])
+CELYE = {"v", "nomer", "nomer_v_kartochke", "ubrano_sdelok", "para_bez_polya", "dopushchen_d9"}
+
+
+class OtkazStress(ValueError):
+    """Команда отказана: нет строк, нет пары фильтра, нет карточки."""
+
+
+def okna_stress(okna):
+    """Окна `c_dannye.OKNA` (R, R1, R2) и окно 2017–2021: с 01.01.2017 до конца R."""
+    return {"R": okna["R"], "R1": okna["R1"], "R2": okna["R2"], "2017_2021": (pd.Timestamp("2017-01-01"), pd.Timestamp(okna["R"][1]))}
+
+
+def _ili_nan(znacheniya):
+    z = list(znacheniya)
+    return float("nan") if any(math.isnan(x) for x in z) else float(min(z))
+
+
+def _sharpe(pokaz, dni, stavka, okno, bumagi):
+    return float(pokaz.pokazateli(dni, stavka, okno, bumagi)["sharpe_ew"])
+
+
+def luchshaya_bumaga(dni, okno, bumagi, pokaz):
+    """Бумага с наибольшей суммой результата (`summa_net`) на окне; равенство — первая по алфавиту."""
+    return str(pokaz.po_bumagam(dni, okno, bumagi)["summa_net"].idxmax())
+
+
+def bez_bumagi(dni, tiker):
+    """Копия таблицы дней: ряд бумаги обнулён (net, eksp, vhody, oborot, komissiya); строки остаются, делитель портфеля прежний."""
+    d = dni.copy()
+    m = (d["ticker"] == tiker).to_numpy()
+    for k in OBNULYAEMYE:
+        d.loc[m, k] = 0.0
+    return d
+
+
+def bez_luchshih_sdelok(dni, sdelki, okno, dolya=DOLYA_SDELOK):
+    """(таблица дней без лучших сделок, сколько снято): из сделок с входом в окно — k = max(1, round(dolya·N)) с наибольшим `rezultat`;
+    результат сделки вычитается из `net` дня её выхода у её бумаги (открытая сделка — последний день бумаги). `round` — как в Python."""
+    a, b = pd.Timestamp(okno[0]), pd.Timestamp(okno[1])
+    vh = pd.to_datetime(sdelki["vhod"])
+    s = sdelki[(vh >= a) & (vh < b + pd.Timedelta(days=1))]
+    if len(s) == 0:
+        return dni.copy(), 0
+    k = min(len(s), max(1, round(dolya * len(s))))
+    luch = s.sort_values(["rezultat", "vhod", "ticker"], ascending=[False, True, True], kind="stable").head(k)
+    posl = dni.groupby("ticker")["den"].max()
+    den = pd.to_datetime(luch["vyhod"]).dt.normalize()
+    den = den.where(den.notna(), luch["ticker"].map(posl))
+    snyat = pd.Series(luch["rezultat"].to_numpy(dtype="float64"), index=pd.MultiIndex.from_arrays([luch["ticker"].to_numpy(), den.to_numpy()]))
+    snyat = snyat.groupby(level=[0, 1]).sum()
+    d = dni.copy()
+    klyuch = pd.MultiIndex.from_arrays([d["ticker"].to_numpy(), d["den"].to_numpy()])
+    if not snyat.index.isin(klyuch).all():
+        raise OtkazStress("сделка выходит в день, которого нет в таблице дней бумаги")
+    d["net"] = d["net"].to_numpy(dtype="float64") - snyat.reindex(klyuch).fillna(0.0).to_numpy()
+    return d, int(k)
+
+
+def sharpe_po_godam(dni, stavka, okno, bumagi, pokaz, gody=GODY):
+    """Шарп каждого календарного года: срез ряда портфеля окна R, шкала года (√(n/L), L = дней года / 365,25)."""
+    rp = pokaz.ryad_portfelya(dni, stavka, okno, bumagi)
+    itog = {}
+    for g in gody:
+        a, b = pd.Timestamp(g, 1, 1), pd.Timestamp(g, 12, 31)
+        s = rp[(rp.index >= a) & (rp.index <= b)]
+        L = ((b - a).days + 1) / pokaz.GODOV_DNEJ
+        itog[g] = float(pokaz._sharpe(s["excess"].to_numpy(), s["total"].to_numpy(), math.sqrt(len(s) / L))) if len(s) else float("nan")
+    return itog
+
+
+def stress_s6(dni, sdelki, stavka, bumagi, okna, pokaz, gody=GODY):
+    """Величины S6: пять Шарпов, SS, годовые Шарпы, их наименьший, убранная бумага и число снятых сделок."""
+    R = okna["R"]
+    ub = luchshaya_bumaga(dni, R, bumagi, pokaz)
+    dni1, k = bez_luchshih_sdelok(dni, sdelki, R)
+    v = {"ss_stavka_x2": _sharpe(pokaz, dni, stavka * 2.0, R, bumagi), "ss_bez_bumagi": _sharpe(pokaz, bez_bumagi(dni, ub), stavka, R, bumagi),
+         "ss_2017_2021": _sharpe(pokaz, dni, stavka, okna["2017_2021"], bumagi), "ss_bez_1pct": _sharpe(pokaz, dni1, stavka, R, bumagi),
+         "ss_R2": _sharpe(pokaz, dni, stavka, okna["R2"], bumagi)}
+    v["SS"] = _ili_nan(v.values())
+    god = sharpe_po_godam(dni, stavka, R, bumagi, pokaz, gody)
+    v.update({f"sh_{g}": x for g, x in god.items()})
+    v.update({"sh_god_min": _ili_nan(god.values()), "ubrana_bumaga": ub, "ubrano_sdelok": k})
+    return v
+
+
+def stress_s5(rynok, rez, okna, pokaz):
+    """Величины S5: доля ночного разрыва в сумме результата на R и t ночного разрыва в R1 и R2 (`c_pokazateli.nochnaya_dolya`)."""
+    n = pokaz.nochnaya_dolya(rynok, rez, okna)
+    return {"dolya_nochi": n["dolya"], "t_R1": n["t_R1"], "t_R2": n["t_R2"]}
+
+
+def _pochemu(uslovie, tekst):
+    return [] if uslovie else [tekst]
+
+
+def dopusk_s6(v):
+    """Допуск Д9 для S6 → (0/1, причина): SS > 1,0 и наименьший годовой Шарп > 0 (NaN — не допущен)."""
+    p = (_pochemu(v["SS"] > POROG_SS, f"SS {v['SS']:.3f} не > {POROG_SS}") +
+         _pochemu(v["sh_god_min"] > 0.0, f"наименьший годовой Шарп {v['sh_god_min']:.3f} не > 0"))
+    return int(not p), "; ".join(p)
+
+
+def dopusk_s5(v, para=None):
+    """Допуск Д9 для S5 → (0/1, причина): доля ≥ 0,40; t ≥ 3 в R1 и R2; при `para` = (Шарп пары R1, R2) — Шарп варианта строго выше в обеих."""
+    p = (_pochemu(v["dolya_nochi"] >= POROG_DOLYA, f"доля ночи {v['dolya_nochi']:.3f} < {POROG_DOLYA}") +
+         _pochemu(v["t_R1"] >= POROG_T, f"t ночи R1 {v['t_R1']:.2f} < {POROG_T}") + _pochemu(v["t_R2"] >= POROG_T, f"t ночи R2 {v['t_R2']:.2f} < {POROG_T}"))
+    if para is not None:
+        p += _pochemu(v["sharpe_R1"] > para[0], f"Шарп R1 {v['sharpe_R1']:.3f} не выше пары {para[0]:.3f}")
+        p += _pochemu(v["sharpe_R2"] > para[1], f"Шарп R2 {v['sharpe_R2']:.3f} не выше пары {para[1]:.3f}")
+    return int(not p), "; ".join(p)
+
+
+def varianty_v_reestre(kart, reestr, sha, variant):
+    """Варианты карточки, чьи хэши есть в реестре с `sha` (строка может быть записана под другой карточкой — пул по хэшам, не по полю
+    `kartochka`): [{nomer_v_kartochke, hash, op, stroka, para}]. Ключ `para_bez_polya` без строки пары в реестре — `OtkazStress`."""
+    po_hash = {}
+    for r in reestr:
+        if r["sha_koda"] == sha:
+            po_hash.setdefault(r["hash"], r)
+    vse = []
+    for v in kart["varianty"]:
+        op = variant.normalizovat(v["opisanie"])
+        h = variant.hash_opisaniya(op)
+        vse.append({"nomer_v_kartochke": v["nomer"], "hash": h, "op": op, "stroka": po_hash.get(h), "para": v.get("para_bez_polya")})
+    po_nomeru = {e["nomer_v_kartochke"]: e for e in vse}
+    for e in vse:
+        if e["para"] is not None and (e["para"] not in po_nomeru or po_nomeru[e["para"]]["stroka"] is None):
+            raise OtkazStress(f"отказ: пары {e['para']} (para_bez_polya варианта {e['nomer_v_kartochke']}) нет в реестре с sha_koda {sha[:8]}")
+    return vse
+
+
+def _stroka(e, po_nomeru, rynok, dvizhok, pokaz, okna):
+    op, r = e["op"], e["stroka"]
+    s5 = op["strategiya"] == "S5"
+    rez = dvizhok.poschitat(rynok, op, s_poziciyami=s5)
+    z = {k: "" for k in KOLONKI}
+    z.update({"v": 1, "hash_originala": e["hash"], "nomer": int(r["nomer"]), "nomer_v_kartochke": e["nomer_v_kartochke"], "strategiya": op["strategiya"]})
+    if s5:
+        z.update(stress_s5(rynok, rez, okna, pokaz))
+        z.update({"sharpe_R1": RE.chislo(r["R1_sharpe_ew"]), "sharpe_R2": RE.chislo(r["R2_sharpe_ew"])})
+        para = None
+        if e["para"] is not None:
+            pr = po_nomeru[e["para"]]["stroka"]
+            para = (RE.chislo(pr["R1_sharpe_ew"]), RE.chislo(pr["R2_sharpe_ew"]))
+            z.update({"para_bez_polya": e["para"], "sharpe_pary_R1": para[0], "sharpe_pary_R2": para[1]})
+        z["dopushchen_d9"], z["prichina"] = dopusk_s5(z, para)
+    else:
+        z.update(stress_s6(rez["dni"], rez["sdelki"], rynok["stavka"], list(rynok["bumagi"]), okna, pokaz))
+        z["dopushchen_d9"], z["prichina"] = dopusk_s6(z)
+    return z
+
+
+def vyschitat(karta, papka=PR.CEL, papka_kart=PR.KARTOCHKI, sha=None, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None):
+    """Строки таблицы допуска Д9 по карточке (список словарей по `KOLONKI`). Режим данных — только `razrabotka`."""
+    dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
+    try:
+        kart = PR.chitat_kartochku(karta, papka_kart)
+    except OSError as e:
+        raise OtkazStress(f"отказ: карточки {karta} нет: {e}")
+    sha = sha or dannye.sha_koda()
+    vse = varianty_v_reestre(kart, RE.chitat(papka), sha, variant)
+    po_nomeru = {e["nomer_v_kartochke"]: e for e in vse}
+    nuzhnye = [e for e in vse if e["stroka"] is not None and float(e["op"].get("razmer", 1.0)) == 1.0 and PR.dopushchen(e["stroka"], DOPUSK_D018)]
+    if not nuzhnye:
+        raise OtkazStress(f"отказ: в реестре нет строк карточки {karta} с sha_koda {sha[:8]}, размером 1 и допуском Д-018 п. 1")
+    rynki, okna = {}, okna_stress(dannye.OKNA)
+    return [_stroka(e, po_nomeru, PR._rynok(e["op"]["tf"], rynki, dannye, puti), dvizhok, pokaz, okna) for e in nuzhnye]
+
+
+def put_dopuska(karta, papka=PR.CEL):
+    return Path(papka) / f"dopusk_{karta}.csv"
+
+
+def _v_csv(stroka):
+    return {k: RE.fmt(k, stroka.get(k), CELYE) for k in KOLONKI}
+
+
+def zapisat(stroki, put):
+    """Перезаписать файл допуска (производный): заголовок `KOLONKI`, числа — шесть знаков, NaN — пусто."""
+    Path(put).parent.mkdir(parents=True, exist_ok=True)
+    with open(put, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, KOLONKI, lineterminator="\n")
+        w.writeheader()
+        w.writerows(_v_csv(s) for s in stroki)
+
+
+def sverit(stroki, put):
+    """Расхождения пересчёта с файлом (пусто — совпало до 1e-6): нет файла, другой набор хэшей, другое поле."""
+    if not Path(put).exists():
+        return [f"файла {Path(put).name} нет"]
+    est = {r["hash_originala"]: r for r in RE.chitat_csv(put)}
+    nov = {s["hash_originala"]: _v_csv(s) for s in stroki}
+    plohie = [f"набор хэшей: в файле {sorted(est)}, пересчёт {sorted(nov)}"] if set(est) != set(nov) else []
+    for h in sorted(set(est) & set(nov)):
+        plohie += [f"{h} {k}: в файле {est[h].get(k)!r}, пересчёт {nov[h][k]!r}" for k in KOLONKI if not RE.ravny(est[h].get(k), nov[h][k])]
+    return plohie
+
+
+def _z(x, znakov=2):
+    return "—" if x is None or x == "" or (isinstance(x, float) and math.isnan(x)) else f"{float(x):.{znakov}f}".replace(".", ",")
+
+
+def tablica(stroki):
+    """Краткая таблица для консоли."""
+    t = [f"{'№':>5} {'S':<3} {'SS / доля ночи':>15} {'год мин / t R1':>15} {'t R2':>6} {'Д9':>3}  причина"]
+    for s in stroki:
+        s6 = s["strategiya"] == "S6"
+        t.append(f"{s['nomer']:>5} {s['strategiya']:<3} {_z(s['SS'] if s6 else s['dolya_nochi']):>15} "
+                 f"{_z(s['sh_god_min'] if s6 else s['t_R1']):>15} {'' if s6 else _z(s['t_R2']):>6} {s['dopushchen_d9']:>3}  {s['prichina']}")
+    return "\n".join(t) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Стресс-допуск Д9 круга 9 (только разработка)")
+    ap.add_argument("kartochka")
+    ap.add_argument("--check", action="store_true", help="пересчитать и сверить с файлом (код 0/1), ничего не писать")
+    ap.add_argument("--bez-zapisi", action="store_true", help="только таблица в консоль")
+    ap.add_argument("--sha", help="sha_koda строк реестра (по умолчанию — текущий)")
+    a = ap.parse_args(argv)
+    try:
+        stroki = vyschitat(a.kartochka, sha=a.sha)
+    except OtkazStress as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(tablica(stroki), end="")
+    put = put_dopuska(a.kartochka)
+    if a.check:
+        plohie = sverit(stroki, put)
+        print("\n".join(plohie) if plohie else f"{put.name}: пересчёт совпал с файлом ({len(stroki)} строк)")
+        return 1 if plohie else 0
+    if not a.bez_zapisi:
+        zapisat(stroki, put)
+        print(f"записано: {put}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

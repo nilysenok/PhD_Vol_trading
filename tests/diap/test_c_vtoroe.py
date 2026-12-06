@@ -132,6 +132,32 @@ def test_vtoroe_ne_nasleduet_top_n_i_ves_bazy():
         np.testing.assert_array_equal(poz.loc[poz["ticker"] == tk, "poz"], [0, 0, 0, 1, 1, 1, 1, 1, 0])
 
 
+def test_k3_vtoroe_ne_nasleduet_okno_vhoda_bazy_beret_umolchanie_kontrakta():
+    """К3 (c9_analiz_chestnost_kod.md): у базы окно входа [11:00, 12:00) — событие второго правила в 12:00 в него не попадает, но у второго
+    правила окно по умолчанию [10:00, 17:00). Унаследуй оно окно базы — позиция 2 пропала бы и итог был бы POZ1."""
+    res = schet(variant(0.5, okno_vhoda=["11:00", "12:00"]))
+    np.testing.assert_allclose(res["pozicii"]["poz"].to_numpy(), np.maximum(0.5 * POZ1, POZ2), atol=1e-15)
+    sama_baza = schet(dict(variant(0.5, okno_vhoda=["11:00", "12:00"]), vtoroe=None))["pozicii"]["poz"].to_numpy()
+    np.testing.assert_array_equal(sama_baza, POZ1)                                     # база с этим окном входит (событие в 11:00)
+    assert V.normalizovat(variant(0.5, okno_vhoda=["11:00", "12:00"]))["vtoroe"]["opisanie"]["okno_vhoda"] == ["10:00", "17:00"]
+
+
+def test_k3_vtoroe_ne_nasleduet_filtr_obema_bazy():
+    """У базы filtr_obem=2,0 (объём 1000 < 2·obem_sr = 2000) — база не входит вовсе; у второго правила фильтра нет, его позиция — POZ2.
+    Унаследуй оно фильтр объёма — позиций не было бы совсем."""
+    res = schet(variant(1.0, filtr_obem=2.0))
+    np.testing.assert_array_equal(res["pozicii"]["poz"].to_numpy(), POZ2)
+    assert V.normalizovat(variant(1.0, filtr_obem=2.0))["vtoroe"]["opisanie"]["filtr_obem"] is None
+
+
+def test_k3_vtoroe_beret_svoi_polya_a_ne_umolchaniya_bazy():
+    """Контроль К3: свои поля второго правила (окно, фильтр объёма) действуют, умолчания контракта — только для не названных."""
+    res = schet(variant(1.0, vtoroe={"filtr_obem": 2.0}))
+    np.testing.assert_array_equal(res["pozicii"]["poz"].to_numpy(), POZ1)              # второе правило с фильтром 2,0 молчит — итог = база
+    res = schet(variant(1.0, vtoroe={"okno_vhoda": ["10:00", "12:00"]}))
+    np.testing.assert_array_equal(res["pozicii"]["poz"].to_numpy(), POZ1)              # событие 12:00 вне его окна [10:00, 12:00)
+
+
 def test_bez_vtoroe_prezhnij_put():
     op = dict(variant(), vtoroe=None)
     assert "vtoroe" not in V.normalizovat(op)

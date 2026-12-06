@@ -204,3 +204,42 @@ def dolya_sovpavshih_znakov(pary):
     """Стык 15: (k, m) — k пар, где знак Шарпа на R и на V один и тот же (ноль и NaN — не совпал), m — всего пар."""
     k = sum(1 for a, b in pary if not (np.isnan(a) or np.isnan(b)) and np.sign(a) == np.sign(b) and np.sign(a) != 0)
     return int(k), len(pary)
+
+
+def nochnoj_razryv(rynok, pozicii):
+    """Ночная часть по бумаго-дням: DataFrame `ticker`, `den`, `n` — по первому бару каждого дня бумаги (кроме первого бара ряда)
+    n[t] = poz[t−1]·ln(open[t]/close[t−1]), t−1 — последний бар предыдущего дня этой бумаги; у остальных баров n = 0 (в таблицу не идут)."""
+    kuski = []
+    for tk in rynok["bumagi"]:
+        b = rynok["bary"][tk]
+        poz = pozicii.loc[pozicii["ticker"] == tk, "poz"].to_numpy(dtype="float64")
+        if len(poz) != len(b):
+            raise Otkaz("ночной разрыв %s: позиций %d, баров %d" % (tk, len(poz), len(b)))
+        den = b["den"].to_numpy()
+        t = np.flatnonzero(np.concatenate([[False], den[1:] != den[:-1]]))  # первые бары дней, кроме самого первого бара ряда
+        op, cl = b["open"].to_numpy(dtype="float64"), b["close"].to_numpy(dtype="float64")
+        kuski.append(pd.DataFrame({"ticker": tk, "den": den[t], "n": poz[t - 1] * np.log(op[t] / cl[t - 1])}))
+    return pd.concat(kuski, ignore_index=True)
+
+
+def t_nochi(n_po_dnyam, okno):
+    """t-статистика по бумаго-дням окна с n ≠ 0: mean/std(ddof=1)·√число; меньше двух значений или std = 0 — NaN."""
+    a, b = pd.Timestamp(okno[0]), pd.Timestamp(okno[1])
+    x = n_po_dnyam.loc[(n_po_dnyam["den"] >= a) & (n_po_dnyam["den"] <= b) & (n_po_dnyam["n"] != 0.0), "n"].to_numpy(dtype="float64")
+    if len(x) < 2 or float(np.std(x, ddof=1)) <= 0.0:
+        return float("nan")
+    return float(np.mean(x) / np.std(x, ddof=1) * sqrt(len(x)))
+
+
+def nochnaya_dolya(rynok, rez, okna):
+    """Доля ночного разрыва (круг 9, правило S5): `rez` — результат `poschitat(..., s_poziciyami=True)`, `okna` — {"R", "R1", "R2"}.
+    {"dolya": Σ n в окне R / Σ net дней того же окна (17 бумаг, тот же размер); "t_R1", "t_R2": `t_nochi` в половинах}."""
+    if rez.get("pozicii") is None:
+        raise Otkaz("ночной разрыв: нужны позиции (poschitat(..., s_poziciyami=True))")
+    n_dni = nochnoj_razryv(rynok, rez["pozicii"])
+    a, b = pd.Timestamp(okna["R"][0]), pd.Timestamp(okna["R"][1])
+    dni, bumagi = rez["dni"], list(rynok["bumagi"])
+    v_okne = (n_dni["den"] >= a) & (n_dni["den"] <= b)
+    summa_net = float(dni.loc[(dni["den"] >= a) & (dni["den"] <= b) & dni["ticker"].isin(bumagi), "net"].sum())
+    dolya = float(n_dni.loc[v_okne, "n"].sum() / summa_net) if summa_net != 0.0 else float("nan")
+    return {"dolya": dolya, "t_R1": t_nochi(n_dni, okna["R1"]), "t_R2": t_nochi(n_dni, okna["R2"])}

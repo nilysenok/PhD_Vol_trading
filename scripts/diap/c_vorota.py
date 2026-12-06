@@ -4,12 +4,15 @@
 (2) в `propuska.csv` есть строка с этими номером, стратегией, хэшем и непустыми `data`, `proveril`; (3) `sha_koda` пропуска = текущий =
 записанный в реестре; (4) пары нет ни в замке, ни в `vorota.csv`; (5) строка замка дописана; (6) только теперь `zagruzit("proverka")`
 внутри `dannye.vorota(...)`; (7) показатели R (сверка со строкой реестра), V, V25, V26, Шарп V при ряде диссертации; (8) папка
-`vorota/<№>/` и строка `vorota.csv`. Отказ — `SystemExit(2)` с текстом «отказ: …». Режим `proverka` вызывается только здесь.
+`vorota/<№>/`, строка `vorota.csv`, печать файлов (`vorota_pechat.csv`). Отказ — `SystemExit(2)` с текстом «отказ: …». Режим `proverka`
+вызывается только здесь. Ц7а: после (5) строка замка КОММИТИТСЯ (`lock: opening <№> <стратегия> <хэш>`; неудача — отказ до чтения), после
+(8) — второй коммит результата; сверка открытий с git, пересчётом и печатью — `c_vorota_sverka.py` (`c.py --check`).
 Отступление от контракта 2.5: в `vorota.csv` после последнего столбца добавлены `V_skos`, `V_kurtosis` (для DSR)."""
 from __future__ import annotations
 
 import csv
 import json
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -19,6 +22,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c_progon as PR  # noqa: E402
 import c_reestr as RE  # noqa: E402
+import c_vorota_sverka as SV  # noqa: E402
 
 CEL = RE.CEL
 OKNA_V = ("V", "V25", "V26")
@@ -133,17 +137,44 @@ def _zapisat_papku(papka, nomer_otk, rez, op, nachalo):
     (d / "opisanie.json").write_text(RE.kanon_json(op), encoding="utf-8")
 
 
-def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None, now=None):
-    """Открыть проверку для строки реестра `nomer`; возвращает словарь строки `vorota.csv` (значения как записаны)."""
+def _kommit_git(fajly, soobshchenie):
+    """(успех, текст): `git add` и коммит только этих файлов (`git commit --no-verify -q -m … -- <файлы>`: чужое в индексе не попадает)."""
+    koren = RE.ROOT.resolve()
+    try:
+        otn = [Path(f).resolve().relative_to(koren).as_posix() for f in fajly]
+    except ValueError:
+        return False, "файл вне проекта"
+    for kom in (["add", "--", *otn], ["commit", "--no-verify", "-q", "-m", soobshchenie, "--", *otn]):
+        try:
+            r = subprocess.run(["git", "-C", str(koren), *kom], capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.SubprocessError) as e:
+            return False, f"git не запущен: {e}"
+        if r.returncode != 0:
+            return False, f"git {kom[0]}: {(r.stderr or r.stdout).strip()[:200]}"
+    return True, ""
+
+
+def kommit_po_umolchaniyu(papka):
+    """Коммит замка и результата: настоящий `cel/` проекта — `git`; подменённый каталог (тесты) следа в git не оставляет."""
+    return _kommit_git if Path(papka).resolve() == Path(CEL).resolve() else (lambda fajly, soobshchenie: (True, ""))
+
+
+def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None, now=None, kommit=None):
+    """Открыть проверку для строки реестра `nomer`; возвращает словарь строки `vorota.csv` (значения как записаны). `kommit(файлы, текст)` →
+    (успех, текст) — подмена коммита (по умолчанию `git`): замок коммитится ДО чтения данных (неудача — отказ), результат — после записи."""
     if dannye is None and puti is None and Path(papka).resolve() != Path(CEL).resolve():
         raise OtkazOtkrytiya("чужой каталог cel при настоящих путях данных: замок и результат писались бы мимо проекта "
                              "(подмена каталога допустима только вместе с подменой путей данных)")
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
     papka = Path(papka)
+    kommit = kommit or kommit_po_umolchaniyu(papka)
     sha = dannye.sha_koda()
     r = _proverit_dopusk(nomer, papka, sha, variant)  # шаги 1–4: данные не читаются, замок не пишется
     op = json.loads(r["opisanie"])
     _zapisat_zamok(papka, r, now)  # шаг 5
+    ok, tekst = kommit([put_zamka(papka)], f"lock: opening {nomer} {r['strategiya']} {r['hash']}")
+    if not ok:
+        raise OtkazOtkrytiya(f"замок записан, но не закоммичен ({tekst}); данные проверки не читались, решает дирижёр")
     with dannye.vorota(r["strategiya"], r["hash"], put_zamka=put_zamka(papka), put_vorot=put_vorot(papka)):  # шаг 6
         rynok = dannye.zagruzit("proverka", op["tf"], kesh=False, puti=puti)
         rez = dvizhok.poschitat(rynok, op, s_poziciyami=True)
@@ -155,7 +186,16 @@ def otkryt(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None
                 rynok["klyuch"], _sverka_R(pok["R"], r))
     _zapisat_papku(papka, nomer_otk, rez, op, pd.Timestamp(okna["V"][0]))  # шаг 8
     _dopisat_csv(put_vorot(papka), KOLONKI, z)
+    SV.zapisat_pechat(papka, nomer_otk)  # sha256 файлов папки (К2)
+    ok, tekst = kommit(put_vorota_fajly(papka, nomer_otk), f"opening {nomer} result: {r['strategiya']} {r['hash']}")
+    if not ok:  # результат уже записан и пересчитывается `--check`; не коммитится — предупреждение, не отказ
+        print(f"предупреждение: результат открытия {nomer_otk} записан, но не закоммичен ({tekst})", file=sys.stderr)
     return {k: _fmt(k, z.get(k)) for k in KOLONKI}
+
+
+def put_vorota_fajly(papka, nomer_otk):
+    """Файлы результата открытия для коммита: `vorota.csv`, папка `vorota/<№>/`, `vorota_pechat.csv`."""
+    return [put_vorot(papka), Path(papka) / "vorota" / str(nomer_otk), SV.put_pechati(papka)]
 
 
 def sverit_vorota(papka=CEL):
@@ -187,7 +227,10 @@ def sverit_vorota(papka=CEL):
         if not (Path(papka) / "vorota" / v["nomer_otkrytiya"] / "dni.parquet").exists():
             plohie.append(f"{i}: нет папки vorota/{v['nomer_otkrytiya']}/ с днями")
     otkr = {(v["strategiya"], v["hash"]) for v in vorota}
+    ustoj = [(u["strategiya"], u["hash"]) for u in RE.chitat_csv(Path(papka) / "ustoj_prosmotry.csv")]  # замок соседей `--ustoj` (Ц7а)
+    for para in sorted(set(ustoj) - set(parz)):
+        plohie.append(f"ustoj_prosmotry.csv: сосед {para[0]} {para[1]} без строки замка (замок пишется до чтения данных)")
     for s, h, n in zamok:
-        if (s, h) not in otkr:
+        if (s, h) not in otkr and (s, h) not in set(ustoj):
             plohie.append(f"замок без результата: строка {n} ({s} {h}) — открытие упало после замка, решает дирижёр")
     return plohie

@@ -284,3 +284,116 @@ def test_skvoznoj_dvojniki_mera_po_ryadu_ravna_mere_dvizhka(mir):
         n = v["nomer"] - 1000
         z = next(x for x in res["tekst"].splitlines() if x.split()[:1] == [str(n)])
         assert f"{100 * ms:.1f}".replace(".", ",") in z                                              # в таблице — мера движка при s
+
+
+# ---------------------------------------------------------------- Ц7а: К4 (пул по хэшам карточки), D2, --dopusk
+
+def _stroka_h(razmer, mera, kart, s="S5", sha="sha-1", **op_dop):
+    """Строка реестра с настоящим хэшем описания (как у строк, записанных `--run`)."""
+    import c_variant as VA
+    r = _stroka(razmer, mera, kart=kart, s=s, sha=sha)
+    op = {"strategiya": s, "tf": "H1", "razmer": razmer, **op_dop}
+    r["opisanie"] = json.dumps(op)
+    r["hash"] = VA.hash_opisaniya(VA.normalizovat(op))
+    return r
+
+
+def _karta(kd, imya, stroki):
+    """`<imya>_varianty.json` с вариантами — описаниями данных строк."""
+    kd.mkdir(exist_ok=True)
+    k = {"v": 1, "kartochka": imya, "krug": 8, "dopusk": DJ.DOPUSK_DVOJNIKA,
+         "varianty": [{"nomer": 1000 + i, "opisanie": json.loads(r["opisanie"])} for i, r in enumerate(stroki, 1)]}
+    (kd / f"{imya}_varianty.json").write_text(json.dumps(k), encoding="utf-8")
+
+
+def _hashi(res, s="S5"):
+    return sorted(z["hash"] for z in res["stroki"][s])
+
+
+def test_kandidaty_pul_po_hasham_kartochki_a_ne_po_polyu_kartochka(tmp_path):
+    """Двойник записан в реестре под другой карточкой (хэш уже был) — он в пуле; строка с `kartochka` = карточке, но хэшем вне карточки, и строка
+    прежнего `sha_koda` — нет (ревизор Ц9к, К4)."""
+    _ryady()
+    kd, cel = tmp_path / "kart", tmp_path / "cel"
+    a, b, c, d = _stroka_h(0.11, 0.30, "C7r"), _stroka_h(0.12, 0.31, "C7d"), _stroka_h(0.14, 0.32, "C8d"), _stroka_h(0.16, 0.33, "C7d", sha="sha-0")
+    _karta(kd, "C7d", [a, d])
+    _karta(kd, "C8d", [c])
+    for r in (a, b, c, d):
+        RE.dopisat(r, cel)
+    res = DJ.kandidaty(["C7d", "C8d"], papka=cel, papka_kart=kd, **mody())
+    assert _hashi(res) == sorted([a["hash"], c["hash"]]) and b["hash"] not in _hashi(res)
+    res2 = DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, **mody())                                # одна карточка — только её хэши
+    assert _hashi(res2) == [a["hash"]]
+
+
+def test_kandidaty_pul_odna_stroka_na_hash(tmp_path):
+    """Хэш записан дважды (прогон C7r и C7d): в пуле одна строка — последняя; хэш не считается дважды и не блокирует сам себя корреляцией 1."""
+    _ryady()
+    kd, cel = tmp_path / "kart", tmp_path / "cel"
+    a1, a2 = _stroka_h(0.11, 0.30, "C7r"), _stroka_h(0.11, 0.30, "C7d")
+    _karta(kd, "C7d", [a2])
+    RE.dopisat(a1, cel)
+    RE.dopisat(a2, cel)
+    res = DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, **mody())
+    assert len(res["stroki"]["S5"]) == 1 and res["stroki"]["S5"][0]["nomer"] == 2 and res["stroki"]["S5"][0]["vzyat"]
+
+
+def test_kandidaty_chuzhaya_strategiya_otkrytyh_ne_blokiruet(tmp_path):
+    """D2 (ревизор Ц9к): открытый вариант S6, почти равный по ряду кандидату S5, корреляцию S5 не портит; открытый S5 — портит."""
+    _ryady()
+    RE.dopisat(_stroka(0.11, 0.9, s="S6", kart="C7", nomer_k=1), tmp_path)                           # строка № 1 — открытый S6 (ряд x)
+    (tmp_path / "vorota.csv").write_text("v,nomer_otkrytiya,nomer,strategiya,hash\n1,1,1,S6,x\n", encoding="utf-8")
+    res = _kand(tmp_path, [_stroka(0.15, 0.20)])                                                     # S5, ряд ≈ x
+    z = res["stroki"]["S5"][0]
+    assert z["vzyat"] and z["korr"] is None and "S5: открытых вариантов 0" in res["tekst"] and "S6: открытых вариантов 1" in res["tekst"]
+    RE.dopisat(_stroka(0.11, 0.9, s="S5", kart="C7", nomer_k=2), tmp_path)                           # теперь открыт и S5 со своим рядом x
+    (tmp_path / "vorota.csv").write_text("v,nomer_otkrytiya,nomer,strategiya,hash\n1,1,1,S6,x\n2,2,3,S5,y\n", encoding="utf-8")
+    Dvizhok.schetchik = []
+    z2 = DJ.kandidaty(["C7d"], papka=tmp_path, **mody())["stroki"]["S5"][0]
+    assert not z2["vzyat"] and z2["korr"] > 0.99
+
+
+def _dopusk_csv(put, stroki, kolonki="hash_originala,strategiya,dopushchen_d9"):
+    put.write_text(kolonki + "\n" + "".join(",".join(map(str, s)) + "\n" for s in stroki), encoding="utf-8")
+    return put
+
+
+def _original(**op_dop):
+    import c_variant as VA
+    return VA.hash_opisaniya(VA.normalizovat({"strategiya": "S5", "tf": "H1", **op_dop}))
+
+
+def _tri_dvojnika(tmp_path):
+    _ryady()
+    kd, cel = tmp_path / "kart", tmp_path / "cel"
+    t = [_stroka_h(0.11, 0.30, "C7d", top_n=1), _stroka_h(0.12, 0.31, "C7d", top_n=2), _stroka_h(0.14, 0.32, "C7d", top_n=3)]
+    _karta(kd, "C7d", t)
+    for r in t:
+        RE.dopisat(r, cel)
+    return kd, cel, t
+
+
+def test_kandidaty_dopusk_po_originalu_dvojnika(tmp_path):
+    """Двойник в пуле, только если хэш его оригинала (описание без `razmer`) есть в файле с `dopushchen_d9 = 1`: 1 — берётся, 0 и нет в файле — нет."""
+    kd, cel, t = _tri_dvojnika(tmp_path)
+    f = _dopusk_csv(tmp_path / "d9.csv", [(_original(top_n=1), "S5", 1), (_original(top_n=2), "S5", 0), (_original(top_n=9), "S5", 1)])
+    assert _hashi(DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, **mody())) == sorted(r["hash"] for r in t)       # без опции — все три
+    res = DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, dopusk=f, **mody())
+    assert _hashi(res) == [t[0]["hash"]] and "Допуск D9 по оригиналу" in res["tekst"] and "вне допуска: S5 2, S6 0" in res["tekst"]
+    f1 = _dopusk_csv(tmp_path / "d9_s6.csv", [(_original(top_n=1), "S6", 1)])                                      # допуск другой стратегии не в счёт
+    assert _hashi(DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, dopusk=f1, **mody())) == []
+
+
+def test_kandidaty_dopusk_zadan_a_fajla_net_otkaz(tmp_path, capsys):
+    kd, cel, _ = _tri_dvojnika(tmp_path)
+    net = tmp_path / "net_takogo.csv"
+    with pytest.raises(DJ.DopuskOtkaz, match="не найден"):
+        DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, dopusk=net, **mody())
+    plohoj = _dopusk_csv(tmp_path / "plohoj.csv", [(1, 2)], kolonki="a,b")
+    with pytest.raises(DJ.DopuskOtkaz, match="нет столбцов"):
+        DJ.kandidaty(["C7d"], papka=cel, papka_kart=kd, dopusk=plohoj, **mody())
+    assert C.main(["--kandidaty", "C7d", "--dopusk", str(net)], papka=cel, papka_kart=kd, **mody()) == 2
+    assert "отказ:" in capsys.readouterr().err
+    horoshij = _dopusk_csv(tmp_path / "d9.csv", [(_original(top_n=2), "S5", 1)])
+    assert C.main(["--kandidaty", "C7d", "--dopusk", str(horoshij)], papka=cel, papka_kart=kd, **mody()) == 0
+    assert "Допуск D9 по оригиналу" in capsys.readouterr().out

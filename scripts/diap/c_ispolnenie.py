@@ -20,7 +20,8 @@ KOMISSIYA = 0.0005
 N_BUMAG = 17
 PRICHINY = np.array(["", "vremya", "stop", "cel", "uroven", "maks_barov", "protiv", "period"])
 REZHIM_KOD = {("S5", "otskok"): 0, ("S5", "proboj"): 1, ("S6", "otskok"): 2, ("S6", "proboj"): 3}
-CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN = 0, 1, 2, 3, 4, 5, 6, 7  # столбцы состояния бумаги `st` (EDN — номер дня входа у бумаги)
+CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN, OTL, ODN = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9  # столбцы состояния бумаги `st` (EDN — номер дня входа
+# у бумаги; OTL — вход отложен до `vhod_s`, ODN — номер дня события отложенного входа)
 BOL = 1 << 60
 
 
@@ -102,19 +103,22 @@ def _zanyato(k, st, off, ptr, isetki, aktiv):
 
 
 @njit(cache=True)
-def _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, poz):
-    """Исполнение по открытию баров момента t: poz = план с прошлого бара. Возвращает Σ|позиций|."""
+def _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, vs, poz):
+    """Исполнение по открытию баров момента t: poz = план с прошлого бара. Возвращает Σ|позиций|.
+    `vhod_s` (vs > 0, раздел 8а контракта): отложенный вход (OTL) ждёт — poz = 0, место занято планом — на барах дня события
+    с началом раньше vs; исполняется по открытию первого бара с началом ≥ vs либо первого бара следующего дня бумаги."""
     summa = 0.0
     for k in range(st.shape[0]):
         i = off[k] + ptr[k]
         aktiv[k] = i < off[k + 1] and isetki[i] == t
-        if aktiv[k]:
+        if aktiv[k] and not (st[k, OTL] != 0.0 and dn[i] == st[k, ODN] and mn[i] < vs):
             poz[i] = st[k, PLAN]
             if st[k, PLAN] != 0.0 and st[k, CUR] == 0.0:
                 st[k, ENT] = o[i]
                 st[k, EATR] = atr[i]
                 st[k, NB] = 0.0
-                st[k, EDN] = dn[i]
+                st[k, EDN] = st[k, ODN] if st[k, OTL] != 0.0 else dn[i]  # derzhat_dnej — от дня события
+                st[k, OTL] = 0.0
             st[k, CUR] = st[k, PLAN]
         summa += abs(st[k, CUR])
     return summa
@@ -139,8 +143,9 @@ def _vyhody(st, off, ptr, aktiv, par, c, lev, chas, dva, dvb, napr_syr, gran, ko
 
 
 @njit(cache=True)
-def _vhody(st, off, ptr, isetki, aktiv, par, napr, sila, iurov, chas, zapret, kand, ksila):
-    """Решения на закрытии: входы свободных бумаг по убыванию sila (равенство — по номеру = алфавиту), top_n."""
+def _vhody(st, off, ptr, isetki, aktiv, par, napr, sila, iurov, chas, zapret, kand, ksila, dn, mn):
+    """Решения на закрытии: входы свободных бумаг по убыванию sila (равенство — по номеру = алфавиту), top_n.
+    `vhod_s` (par[9] > 0): бар t+1 того же дня начинается раньше vhod_s — вход отложен (OTL), место занято с бара t."""
     nk = 0
     for k in range(st.shape[0]):
         if not aktiv[k] or st[k, CUR] != 0.0 or st[k, PLAN] != 0.0 or st[k, VYS] != 0.0:
@@ -163,25 +168,27 @@ def _vhody(st, off, ptr, isetki, aktiv, par, napr, sila, iurov, chas, zapret, ka
             continue
         st[k, PLAN] = par[7] * napr[i]
         st[k, IUR] = iurov[i]
+        st[k, OTL] = 1.0 if par[9] > 0.0 and dn[i + 1] == dn[i] and mn[i + 1] < par[9] else 0.0
+        st[k, ODN] = dn[i]
 
 
 @njit(cache=True)
-def _yadro(par, T, off, isetki, o, c, atr, lev, napr, napr_syr, sila, iurov, chas, dn, dva, dvb, zapret, gran, n_bum):
+def _yadro(par, T, off, isetki, o, c, atr, lev, napr, napr_syr, sila, iurov, chas, dn, dva, dvb, mn, zapret, gran, n_bum):
     """Проход по сетке времени. Возврат: poz, kod причины выхода на баре решения, код ошибки (0 — нет, иначе t+1)."""
     K = len(off) - 1
     poz = np.zeros(len(o))
     kod = np.zeros(len(o), np.int8)
-    st = np.zeros((K, 8))
+    st = np.zeros((K, 10))
     ptr = np.zeros(K, np.int64)
     aktiv = np.zeros(K, np.bool_)
     kand = np.zeros(K, np.int64)
     ksila = np.zeros(K)
     for t in range(T):
-        summa = _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, poz)
+        summa = _ispolnit(t, st, off, ptr, isetki, aktiv, o, atr, dn, mn, par[9], poz)
         if summa > n_bum * (1.0 + 1e-9):
             return poz, kod, t + 1
         _vyhody(st, off, ptr, aktiv, par, c, lev, chas, dva, dvb, napr_syr, gran, kod)
-        _vhody(st, off, ptr, isetki, aktiv, par, napr, sila, iurov, chas, zapret, kand, ksila)
+        _vhody(st, off, ptr, isetki, aktiv, par, napr, sila, iurov, chas, zapret, kand, ksila, dn, mn)
         for k in range(K):
             if aktiv[k]:
                 ptr[k] += 1
@@ -267,7 +274,8 @@ def _parametry(op):
     razmer = op["razmer"] * (1.0 if op["ves"] == "1/17" else N_BUMAG / op["top_n"])  # раздел 8: razmer — после ves
     return np.array([REZHIM_KOD[(op["strategiya"], op["rezhim"])], float(op["vyhod_uroven"]), float(op["perenos"]),
                      0 if op["maks_barov"] is None else op["maks_barov"], stop, cel, top, razmer,
-                     0 if op["derzhat_dnej"] is None else op["derzhat_dnej"]], dtype=np.float64)
+                     0 if op["derzhat_dnej"] is None else op["derzhat_dnej"],
+                     float(minuty(op["vhod_s"])) if op.get("vhod_s") else 0.0], dtype=np.float64)  # 0 — без отложенного входа
 
 
 def _dni_bumagi(b, vyhod_min):
@@ -297,7 +305,7 @@ def _sobrat(rynok, op, sob, zapret, granicy, tickers):
     dlina = 60 if op["tf"] == "H1" else 10
     vyhod_min = minuty(op["vremya_vyhoda"])
     chasti = {k: [] for k in ("isetki", "o", "c", "atr", "lev", "napr", "napr_syr", "sila", "iur", "chas", "dn", "dva", "dvb",
-                              "zap", "gran")}
+                              "mn", "zap", "gran")}
     off = [0]
     for tk in tickers:
         b, s = rynok["bary"][tk], sob.get(tk)
@@ -308,7 +316,7 @@ def _sobrat(rynok, op, sob, zapret, granicy, tickers):
         posledniy_v_dne = np.concatenate([den[1:] != den[:-1], [True]])  # п. 8: нет бара после vremya_vyhoda
         napr = np.zeros(n, np.int8) if s is None else np.asarray(s["napr"], np.int8)
         dn, dva, dvb = _dni_bumagi(b, vyhod_min)
-        for k, v in (("dn", dn), ("dva", dva), ("dvb", dvb),("isetki", b["i_setki"].to_numpy(np.int64)), ("o", b["open"].to_numpy(np.float64)),
+        for k, v in (("dn", dn), ("dva", dva), ("dvb", dvb), ("mn", minuta.astype(np.int64)), ("isetki", b["i_setki"].to_numpy(np.int64)), ("o", b["open"].to_numpy(np.float64)),
                      ("c", b["close"].to_numpy(np.float64)), ("atr", b["atr"].to_numpy(np.float64)),
                      ("lev", _urovni_bumagi(b, op)), ("napr", napr),
                      ("napr_syr", np.asarray(s.get("napr_syroj", napr) if s is not None else napr, np.int8)),
@@ -334,7 +342,7 @@ def pozicii(rynok, op, sobytiya_po_bumagam, zapret=None, granicy=None):
     off, m = _sobrat(rynok, op, sobytiya_po_bumagam, zapret or {}, granicy or {}, tickers)
     poz, kod, err = _yadro(_parametry(op), len(rynok["setka"]), off, m["isetki"], m["o"], m["c"],
                            m["atr"], m["lev"], m["napr"], m["napr_syr"], m["sila"], m["iur"], m["chas"], m["dn"], m["dva"],
-                           m["dvb"], m["zap"], m["gran"], float(N_BUMAG))
+                           m["dvb"], m["mn"], m["zap"], m["gran"], float(N_BUMAG))
     if err:
         raise OshibkaYadra(f"плечо: Σ|poz|/{N_BUMAG} > 1 на моменте сетки {err - 1}")
     poz_d = {tk: poz[off[i]:off[i + 1]].copy() for i, tk in enumerate(tickers)}

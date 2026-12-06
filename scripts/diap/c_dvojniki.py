@@ -4,11 +4,13 @@
 размера 1, умноженный на s ∈ {0,01 … 1,00}, даёт точную меру на R (`net`, `eksp`, `oborot`, `komissiya` × s, `vhody` не меняются —
 сверено с движком при `razmer = s`); берётся s с наименьшей мерой, при равенстве (до 1e-12) — больший s. Результат — карточка
 `kartochki/<новая>_varianty.json` (номер = 1000 + номер в карточке-источнике; допуск двойника — `R_vhodov >= 200`: двойник наследует
-допуск оригинала). `kandidaty(карточки)` — по каждой стратегии строки карточек (текущий `sha_koda`) по возрастанию `R_mera`; очередная
+допуск оригинала). `kandidaty(карточки)` — по каждой стратегии строки с хэшами из `<карточка>_varianty.json` (текущий `sha_koda`; Ц7а, К4;
+необязательный `dopusk` — csv допуска D9 по оригиналу двойника) по возрастанию `R_mera`; очередная
 берётся, если корреляция её дневного ряда портфеля на R с каждой уже взятой и с каждым уже открытым вариантом той же стратегии
 меньше 0,9; не больше `maks` на стратегию. Ничего не пишет. Модули соседей — подмены `dannye, dvizhok, pokaz, variant` (как в Ц3)."""
 from __future__ import annotations
 
+import csv
 import json
 import math
 import sys
@@ -162,9 +164,55 @@ def _otkrytye(reestr, vorota, s):
     return itog
 
 
-def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh):
+class DopuskOtkaz(ValueError):
+    """Файл допуска `--dopusk` задан, но его нет или в нём нет нужных столбцов."""
+
+
+KOLONKI_DOPUSKA = ("hash_originala", "strategiya", "dopushchen_d9")
+
+
+def chitat_dopusk(put):
+    """{(strategiya, hash_originala)} строк файла допуска с `dopushchen_d9 = 1`. Файла нет, столбцов нет — `DopuskOtkaz`."""
+    if not Path(put).exists():
+        raise DopuskOtkaz(f"файл допуска {put} не найден (его пишет c_stress.py): опция --dopusk задана, пул не строится")
+    with open(put, encoding="utf-8", newline="") as f:
+        chit = csv.DictReader(f)
+        if not set(KOLONKI_DOPUSKA) <= set(chit.fieldnames or []):
+            raise DopuskOtkaz(f"в файле допуска {put} нет столбцов {', '.join(KOLONKI_DOPUSKA)}")
+        return {(r["strategiya"], r["hash_originala"]) for r in chit if (r["dopushchen_d9"] or "").strip() == "1"}
+
+
+def _hash_originala(r, variant):
+    """Хэш оригинала двойника: описание строки без поля `razmer` (оригинал — размер 1 по умолчанию)."""
+    op = json.loads(r["opisanie"])
+    op.pop("razmer", None)
+    return variant.hash_opisaniya(variant.normalizovat(op))
+
+
+def _hashi_kartochek(kartochki, papka_kart, variant):
+    """Хэши описаний вариантов карточек двойников (как у строк реестра: хэш канонического описания)."""
+    return {variant.hash_opisaniya(variant.normalizovat(v["opisanie"])) for im in kartochki
+            for v in PR.chitat_kartochku(im, papka_kart)["varianty"]}
+
+
+def _pul(reestr, sha, s, kartochki, hashi, dopusk, variant):
+    """(строки пула стратегии s, число отсеянных допуском D9). `hashi` — хэши карточек (строки текущего `sha_koda` с этими хэшами, по строке
+    на хэш — последняя); None — прежнее правило по полю `kartochka` строки. `dopusk` — из `chitat_dopusk` либо None."""
+    kand = [r for r in reestr if r["sha_koda"] == sha and r["strategiya"] == s
+            and (r["kartochka"] in kartochki if hashi is None else r["hash"] in hashi)]
+    if hashi is not None:
+        kand = list({r["hash"]: r for r in kand}.values())
+    if dopusk is None:
+        return kand, 0
+    horoshie = [r for r in kand if (s, _hash_originala(r, variant)) in dopusk]
+    return horoshie, len(kand) - len(horoshie)
+
+
+def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otseyano=None):
     t = [f"Кандидаты к открытию: карточки {', '.join(kartochki)} (разработка, окно R; корреляция дневных рядов портфеля < "
          f"{_z(POROG_KORR, 1)}; не больше {maks} на стратегию)"]
+    if dopusk:
+        t.append(f"Допуск D9 по оригиналу: файл {dopusk}; вне допуска: S5 {otseyano['S5']}, S6 {otseyano['S6']}")
     for s in ("S5", "S6"):
         t.append(f"{s}: открытых вариантов {chislo_otkrytyh[s]}; кандидатов в карточках {len(po_s[s])}")
         t.append(f"{'№ реестра':>9} {'№ карт.':>7} {'hash':<16} {'R_мера, %':>10} {'Шарп R':>7} {'макс. корр.':>11}  взят")
@@ -174,15 +222,22 @@ def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh):
     return "\n".join(t) + "\n"
 
 
-def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=PR.KARTOCHKI, dannye=None, dvizhok=None, pokaz=None,
-              variant=None, puti=None):
-    """Отбор кандидатов к открытию (ничего не пишет). `kartochki` — имена карточек двойников. Возвращает {"tekst", "stroki": {S5: […], S6: […]}}."""
+def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None, dannye=None, dvizhok=None, pokaz=None,
+              variant=None, puti=None, dopusk=None):
+    """Отбор кандидатов к открытию (ничего не пишет). `kartochki` — имена карточек двойников. Возвращает {"tekst", "stroki": {S5: […], S6: […]}}.
+    Пул (Ц7а, К4) — строки текущего `sha_koda` с хэшами из `<карточка>_varianty.json` (а не по полю `kartochka` строки). `papka_kart` None и
+    подменённый `cel` (тесты без карточек) — прежнее правило по полю `kartochka`; настоящий `cel` — `PR.KARTOCHKI`. `dopusk` — csv допуска D9:
+    двойник в пуле, только если его оригинал (описание без `razmer`) там с `dopushchen_d9 = 1`; файла нет — `DopuskOtkaz`."""
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
+    if papka_kart is None and Path(papka).resolve() == Path(PR.CEL).resolve():
+        papka_kart = PR.KARTOCHKI
+    hashi = None if papka_kart is None else _hashi_kartochek(kartochki, papka_kart, variant)
+    dop = None if dopusk is None else chitat_dopusk(dopusk)
     reestr, sha = RE.chitat(papka), dannye.sha_koda()
     vorota = RE.chitat_csv(Path(papka) / "vorota.csv")
-    kesh, mod, po_s, otkr = {}, (dannye, dvizhok, pokaz, {}), {}, {}
+    kesh, mod, po_s, otkr, otseyano = {}, (dannye, dvizhok, pokaz, {}), {}, {}, {}
     for s in ("S5", "S6"):
-        kand = [r for r in reestr if r["kartochka"] in kartochki and r["sha_koda"] == sha and r["strategiya"] == s]
+        kand, otseyano[s] = _pul(reestr, sha, s, kartochki, hashi, dop, variant)
         otkr[s] = _otkrytye(reestr, vorota, s)
         po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti)
-    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}), "stroki": po_s}
+    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano), "stroki": po_s}

@@ -27,6 +27,23 @@
 | 8 | Отчёт владельцу (три файла) | `python3 scripts/diap/m_otchet.py` | секунды | `ITOG_CHESTNYJ.md`, `OTCHET_CHESTNYJ.md`, приложение | `python3 scripts/diap/m_otchet.py --check` → код 0 | запуском в M9a |
 | 9 | Проверки | быстрая: `python3 scripts/diap/a_proverka.py` (≈ 2–4 мин); полная: `python3 scripts/diap/m_proverka.py` (≈ 15 мин, с пересчётом круга 0, M1, выборочным пересчётом подтверждений и мутациями) | | `OK` (все шаги) | последняя строка вывода — `OK` | запуском в M9a |
 
+## Этап «Ц» (S5 Pivot Points, S6 VWAP; круги 7+): команды и порядок
+
+Контракт — `C_KONTRAKT.md` (+ `C_KONTRAKT_DOP2.md`), правила — `ZHURNAL.md` (Д-017, Д-018, Д-019). Все команды — из корня копии, данные 2022+ читает **только** `--vorota` (по пропуску дирижёра) и `luchshij_c.py --ustoj` (по строке `propuska_ustoj.csv`). После любой правки файла `c*.py` меняется `sha_koda`: перед открытиями — `--run` по всем карточкам заново и новый пропуск.
+
+| № | Шаг | Команда | Результат |
+|---|---|---|---|
+| 1 | Карточка (до счёта) | вручную: `kartochki/C<N>_varianty.json` + `kartochki/C<N>.md`, коммит ДО счёта | сетка и допуск объявлены |
+| 2 | Прогон на разработке | `python3 scripts/diap/c.py --run C<N> [--processov 3]` | строки `cel/reestr.csv` и печати (только ≤ 30.12.2021) |
+| 3 | Двойники (размер по мере) | `python3 scripts/diap/c.py --dvojniki C<N> C<N>d` | `kartochki/C<N>d_varianty.json` |
+| 4 | Стресс-допуск круга 9 | `python3 scripts/diap/c_stress.py …` (лист Ц7б, `C_KONTRAKT_DOP2.md`) | файл `hash_originala,strategiya,dopushchen_d9` |
+| 5 | Кандидаты к открытию | `python3 scripts/diap/c.py --kandidaty C<N>d[,…] [--dopusk <csv>] [--maks 4]` | список (ничего не пишет); пул — по хэшам карточек |
+| 6 | Пропуска | независимая проверка; дирижёр вносит строки в `cel/propuska.csv` (`v, data, nomer, strategiya, hash, sha_koda, proveril`) | пропуск с текущим `sha_koda` |
+| 7 | Открытие проверки | `python3 scripts/diap/c.py --vorota <№ строки реестра>` (по одному) | замок → git-коммит замка → чтение → `vorota.csv`, папка, `vorota_pechat.csv` → коммит результата |
+| 8 | Таблица владельца | `python3 scripts/diap/c.py --otchet` | `cel/otchet.md` (строки ≤ 60 знаков) |
+| 9 | Пакет лучшего варианта | `python3 scripts/diap/luchshij_c.py --luchshij`; устойчивость — `--ustoj <№>` (по разрешению) | `cel/luchshij*.md/csv`, `ustoj_prosmotry.csv` |
+| 10 | Сверка | `python3 scripts/diap/c.py --check` (код 0/1: печать, git, пересчёт реестра, сверка открытий, ворота); открытия, сделанные до Ц7а, — один раз `c.py --pechat-vorot` | код 0 |
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 

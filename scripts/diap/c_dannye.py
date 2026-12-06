@@ -38,7 +38,8 @@ STAVKA_CSV_S = pd.Timestamp("2017-12-18")  # с этой даты — основ
 KONEC_MSP = pd.Timestamp("2025-12-30")  # ряд диссертации (rf_daily печати) — до этой даты, дальше основной
 F_ZAMOK = ROOT / "docs/plany/diap/cel/vorota_zamok.csv"
 F_VOROTA = ROOT / "docs/plany/diap/cel/vorota.csv"
-PUTI = {"H1": ROOT / "moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+F_USTOJ = ROOT / "docs/plany/diap/cel/ustoj_prosmotry.csv"  # результаты соседей (`--ustoj`): строка с тем же хэшем закрывает замок соседа
+PUTI ={"H1": ROOT / "moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
         "M10": ROOT / "moex_discovery/data/final_v6/candles_10m/stocks",
         "imoex": ROOT / "moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
         "stavka": ROOT / "docs/plany/diap/stavka_klyuchevaya.csv",
@@ -68,15 +69,23 @@ def _est_stroka(put, strategiya, hash_):
         return any(r.get("strategiya") == strategiya and r.get("hash") == hash_ for r in csv.DictReader(f))
 
 
+def _rezultat_v_nastoyashchih(strategiya, hash_):
+    """Записан ли результат пары в НАСТОЯЩИХ `vorota.csv` или `ustoj_prosmotry.csv` проекта (Ц7а, К1: подмена пути результата не в счёт)."""
+    return _est_stroka(F_VOROTA, strategiya, hash_) or _est_stroka(F_USTOJ, strategiya, hash_)
+
+
 @contextlib.contextmanager
-def vorota(strategiya, hash_, put_zamka=F_ZAMOK, put_vorot=F_VOROTA):
+def vorota(strategiya, hash_, put_zamka=None, put_vorot=None):
     """Ворота периода проверки (стык 1): внутри `with` разрешён `zagruzit("proverka")`. Строка замка (strategiya, hash_) обязана быть
-    в `vorota_zamok.csv` (её пишет Ц3 до чтения данных); результат этой пары в `vorota.csv` — повторное открытие, отказ."""
+    в `vorota_zamok.csv` (её пишет Ц3 до чтения данных); результат этой пары в `vorota.csv` — повторное открытие, отказ. Пути по умолчанию —
+    настоящие `F_ZAMOK`, `F_VOROTA`. При НАСТОЯЩЕМ замке результат ищется ещё и в настоящих `vorota.csv`, `ustoj_prosmotry.csv`:
+    подмена `put_vorot` при настоящем замке уже открытую пару не открывает (К1, путь 6); свой замок следа в проекте не оставляет."""
+    put_zamka, put_vorot = F_ZAMOK if put_zamka is None else put_zamka, F_VOROTA if put_vorot is None else put_vorot
     if not _est_stroka(put_zamka, strategiya, hash_):
         raise OtkazVorot("ворота: нет строки замка для (%s, %s) — сначала замок, потом данные" % (strategiya, hash_))
-    if _est_stroka(put_vorot, strategiya, hash_):
+    if _est_stroka(put_vorot, strategiya, hash_) or (_tot_zhe_fajl(put_zamka, F_ZAMOK) and _rezultat_v_nastoyashchih(strategiya, hash_)):
         raise OtkazVorot("ворота: (%s, %s) уже открывалась, результат записан — повторное открытие отказано" % (strategiya, hash_))
-    zapis = {"strategiya": strategiya, "hash": hash_, "zamok": Path(put_zamka)}
+    zapis = {"strategiya": strategiya, "hash": hash_, "zamok": Path(put_zamka), "vorota": Path(put_vorot)}
     _SOST["vorota"].append(zapis)
     try:
         yield
@@ -98,8 +107,13 @@ def _vorota_otkryty(nastoyashchie):
     """Есть ли открытые ворота, чья строка замка стоит в файле замка сейчас (запись в памяти не верится: `_SOST` можно подделать).
     Настоящие данные проекта читаются только при замке `F_ZAMOK` — чужой файл замка след в проекте не оставляет."""
     for z in _SOST["vorota"]:
-        if _est_stroka(z["zamok"], z["strategiya"], z["hash"]) and (not nastoyashchie or _tot_zhe_fajl(z["zamok"], F_ZAMOK)):
-            return True
+        if not _est_stroka(z["zamok"], z["strategiya"], z["hash"]) or (nastoyashchie and not _tot_zhe_fajl(z["zamok"], F_ZAMOK)):
+            continue
+        # запись в памяти не разрешает чтение пары, у которой результат уже записан (К1, путь 7): ни в своём, ни в настоящих файлах
+        if _est_stroka(z.get("vorota", F_VOROTA), z["strategiya"], z["hash"]) or (
+                _tot_zhe_fajl(z["zamok"], F_ZAMOK) and _rezultat_v_nastoyashchih(z["strategiya"], z["hash"])):
+            continue
+        return True
     raise OtkazVorot("ворота закрыты: нет открытых ворот со строкой замка%s — период проверки читается только внутри vorota()"
                      % (" в настоящем cel/vorota_zamok.csv" if nastoyashchie else ""))
 

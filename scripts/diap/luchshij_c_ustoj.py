@@ -5,7 +5,8 @@
 непустыми `data`, `razreshil`; (2) для `nomer` ещё нет строк в `cel/ustoj_prosmotry.csv`; (3) база открыта (`vorota.csv`), её `sha_koda` равен
 текущему; (4) соседи построены (шаги — `SHAGI`), ни одного нет в замке; (5) строки замка всех соседей дописаны ДО чтения; (6) внутри
 `dannye.vorota(...)` на каждого соседа — один раз `zagruzit("proverka")`, счёт каждого на R и на V; (7) строки дописаны в `ustoj_prosmotry.csv`.
-Замок — общий `vorota_zamok.csv` (движок пускает настоящие данные проверки только под ним). `vorota.csv`, реестр, печать не пишутся."""
+Замок — общий `vorota_zamok.csv` (движок пускает настоящие данные проверки только под ним); Ц7а: строка замка соседа закрыта строкой
+`ustoj_prosmotry.csv` с тем же хэшем (`c.py --check` не краснеет), замки коммитятся до чтения. `vorota.csv`, реестр, печать не пишутся."""
 from __future__ import annotations
 
 import contextlib
@@ -24,12 +25,13 @@ import c_vorota as VO  # noqa: E402
 CEL = RE.CEL
 SHAGI = {  # шаг одного сдвига; «значение ± шаг» (одно значение вниз и одно вверх), если не сказано иное
     "otkl_atr": 0.1, "filtr_obem": 0.5, "stop_atr": 0.5, "cel_atr": 0.5, "top_n": 1, "maks_barov": 1, "derzhat_dnej": 1, "filtr_shirina": 1,
-    "ves_pervogo": 0.1,
+    "ves_pervogo": 0.1, "vhod_s": "± 30 минут (если поле задано; Ц7а)",
     "vremya_vyhoda": "один бар таймфрейма (при выходе по времени)", "okno_vhoda": "один бар таймфрейма, отдельно начало и конец окна",
     "trend_sma / rynok_sma": "соседняя длина из 50, 100, 200 (если фильтр включён)", "urovni": "соседний уровень в порядке S2, S1, P, R1, R2",
     "razmer": "не сдвигается",
 }
 CHISLOVYE = ("otkl_atr", "filtr_obem", "stop_atr", "cel_atr", "top_n", "maks_barov", "derzhat_dnej", "filtr_shirina")
+SHAG_VHOD_S = 30  # минут: сдвиг поля `vhod_s` (отложенный вход) вниз и вверх
 SMA = (50, 100, 200)
 URAVNI = ("S2", "S1", "P", "R1", "R2")
 POKAZ6 = ("sharpe_ew", "dohodnost_pct", "ekspoziciya_pct", "sdelok_vhodov_v_god", "prosadka_pct", "dolya_pribylnyh_dnej_pct")
@@ -73,6 +75,10 @@ def _sdvigi_pravila(d, bar):
             t = _vremya_sdvig(d["vremya_vyhoda"], dm)
             if t:
                 out.append(("vremya_vyhoda", f"{d['vremya_vyhoda']}→{t}", {"vremya_vyhoda": t}))
+    for dm in (-SHAG_VHOD_S, SHAG_VHOD_S):
+        t = _vremya_sdvig(d["vhod_s"], dm) if d.get("vhod_s") else None
+        if t:
+            out.append(("vhod_s", f"{d['vhod_s']}→{t}", {"vhod_s": t}))
     a, b = d["okno_vhoda"]
     for dm in (-bar, bar):
         ta, tb = _vremya_sdvig(a, dm), _vremya_sdvig(b, dm)
@@ -171,16 +177,21 @@ def _schet_sosedej(rynok, ss, op, dvizhok, pokaz, okna):
     return out
 
 
-def ustoj(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None, now=None):
-    """Просмотры устойчивости для открытой строки реестра `nomer`; возвращает записанные строки (словари `KOLONKI`). Отказ — `SystemExit(2)`."""
+def ustoj(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None, puti=None, now=None, kommit=None):
+    """Просмотры устойчивости для открытой строки реестра `nomer`; возвращает записанные строки (словари `KOLONKI`). Отказ — `SystemExit(2)`.
+    Ц7а: замки соседей коммитятся ДО чтения (`kommit(файлы, текст)` → (успех, текст); по умолчанию git; неудача — отказ до чтения)."""
     if dannye is None and puti is None and Path(papka).resolve() != Path(CEL).resolve():
         raise VO.OtkazOtkrytiya("чужой каталог cel при настоящих путях данных (подмена каталога — только вместе с подменой путей данных)")
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
     papka = Path(papka)
+    kommit = kommit or VO.kommit_po_umolchaniyu(papka)
     baza, op, ss = _proverit(nomer, papka, dannye.sha_koda(), variant)
     t0 = (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
     for s in ss:  # шаг 5: замки всех соседей — до чтения данных
         VO._dopisat_csv(VO.put_zamka(papka), VO.KOLONKI_ZAMKA, {"v": 1, "vremya": t0, "nomer": nomer, "strategiya": op["strategiya"], "hash": s["hash"]})
+    ok, tekst = kommit([VO.put_zamka(papka)], f"lock: ustoj {nomer} {op['strategiya']} {baza['hash']} ({len(ss)} соседей)")
+    if not ok:
+        raise VO.OtkazOtkrytiya(f"замки соседей записаны, но не закоммичены ({tekst}); данные проверки не читались, решает дирижёр")
     with contextlib.ExitStack() as st:  # шаг 6
         for s in ss:
             st.enter_context(dannye.vorota(op["strategiya"], s["hash"], put_zamka=VO.put_zamka(papka), put_vorot=put_prosmotrov(papka)))
@@ -189,6 +200,9 @@ def ustoj(nomer, papka=CEL, dannye=None, dvizhok=None, pokaz=None, variant=None,
     stroki = [_stroka(t0, nomer, op, baza["hash"], s, *schet[s["hash"]]) for s in ss]
     for z in stroki:  # шаг 7
         _dopisat(papka, z)
+    ok, tekst = kommit([put_prosmotrov(papka)], f"ustoj {nomer} result: {op['strategiya']} {baza['hash']}")
+    if not ok:  # результат записан и сверяется `--check`: не закоммичен — предупреждение, не отказ
+        print(f"предупреждение: просмотры устойчивости записаны, но не закоммичены ({tekst})", file=sys.stderr)
     return stroki
 
 

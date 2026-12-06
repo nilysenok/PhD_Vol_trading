@@ -20,14 +20,16 @@ OBSHCHIE = {
     "top_n": None, "ves": "1/17", "dopusk_bumagi": None, "vybor": None,
     "derzhat_dnej": None, "filtr_shirina": None, "razmer": 1.0,  # раздел 8 контракта (Ц4)
     "vtoroe": None,  # Ц5б: второе правило внутри варианта; None в канон не пишется (хэши прежних вариантов не меняются)
+    "vhod_s": None,  # Ц7б: «ЧЧ:ММ» — отложенный вход (раздел 3.1 c9_razbor_S6.md); None в канон не пишется (хэши прежних не меняются)
 }
+NE_V_KANON_PO_UMOLCHANIYU = ("vybor", "vtoroe", "vhod_s")  # None в канон не пишется (vybor — разбирается отдельно)
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
-NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe"}
+NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s"}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
-NELZYA_VO_VTOROM = ("strategiya", "tf", "top_n", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe")
+NELZYA_VO_VTOROM = ("strategiya", "tf", "top_n", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s")
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -154,13 +156,18 @@ def _baza(opisanie):
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
     for imya, umolchanie in umolchaniya.items():
-        if imya in ("vybor", "vtoroe"):
+        if imya in NE_V_KANON_PO_UMOLCHANIYU:
             continue
         kanon[imya] = _pole(imya, opisanie.get(imya, umolchanie))
     if kanon["ves"] == "1/N" and kanon["top_n"] is None:
         raise OtkazVarianta("ves '1/N' возможен только при заданном top_n")
     if kanon["derzhat_dnej"] is not None and not kanon["perenos"]:
         raise OtkazVarianta("derzhat_dnej возможен только при perenos=true")
+    if opisanie.get("vhod_s") is not None:
+        minuty(opisanie["vhod_s"], "vhod_s")
+        if not kanon["perenos"] or kanon["derzhat_dnej"] is None:
+            raise OtkazVarianta("vhod_s возможен только при perenos=true и заданном derzhat_dnej")
+        kanon["vhod_s"] = opisanie["vhod_s"]
     return kanon
 
 

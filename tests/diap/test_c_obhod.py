@@ -168,3 +168,82 @@ def test_sha_koda_pokryvaet_vse_fajly_scheta(tmp_path, monkeypatch):
     (tmp_path / "c_vorota.py").unlink()
     with pytest.raises(C.Otkaz):
         C.sha_koda()
+
+
+# ---------------------------------------------------------------- Ц7а, К1: пути обхода 6 и 7 после первого открытия
+
+def _otkrytaya_para():
+    """Пара из НАСТОЯЩЕГО `cel/vorota.csv` (замок и результат записаны — пара уже открыта; файлы читаются, данных проверки здесь нет)."""
+    import csv
+    with open(C.F_VOROTA, encoding="utf-8", newline="") as f:
+        stroki = list(csv.DictReader(f))
+    assert stroki, "в настоящем vorota.csv нет открытий — тест путей 6 и 7 нечем проверять"
+    return stroki[0]["strategiya"], stroki[0]["hash"]
+
+
+def _nastoyashchie_v_tmp(tmp_path, monkeypatch, zamok, vorota=(), ustoj=()):
+    """Подмена НАСТОЯЩИХ файлов проекта (`F_ZAMOK`, `F_VOROTA`, `F_USTOJ`) на tmp: пути по умолчанию у `vorota()` — они."""
+    zam, vor = T._zamok(tmp_path / "zamok.csv", zamok), T._zamok(tmp_path / "vorota.csv", vorota)
+    ust = T._zamok(tmp_path / "ustoj.csv", ustoj)
+    for imya, put in (("F_ZAMOK", zam), ("F_VOROTA", vor), ("F_USTOJ", ust)):
+        monkeypatch.setattr(C, imya, put)
+    return zam, vor, ust
+
+
+def test_obhod_6_podmena_put_vorot_pri_nastoyashchem_zamke(tmp_path, monkeypatch):
+    """Путь 6 (ревизор Ц9к, К1): `vorota(пара, put_vorot=<несуществующий или пустой файл>)` при настоящем замке с уже открытой парой — отказ;
+    чтение не начато, записи об открытых воротах не осталось."""
+    s, h = _otkrytaya_para()
+    _zapret_chteniya(monkeypatch)
+    pusto = T._zamok(tmp_path / "pusto.csv")
+    for put in (tmp_path / "net_takogo.csv", pusto):
+        with pytest.raises(C.OtkazVorot, match="уже открывалась"):
+            with C.vorota(s, h, put_vorot=put):
+                raise AssertionError("ворота открылись при уже записанном результате")
+        assert C._SOST["vorota"] == []
+    with pytest.raises(C.OtkazVorot):
+        C.zagruzit("proverka", "H1", kesh=False)
+
+
+def test_obhod_6_rezultat_v_ustoj_prosmotrah_tozhe_zakryvaet_paru(tmp_path, monkeypatch):
+    """Сосед с результатом в `ustoj_prosmotry.csv` — открыт; пара с замком и без результата — открывается (ход `--vorota`)."""
+    _nastoyashchie_v_tmp(tmp_path, monkeypatch, zamok=[("S5", "a1"), ("S5", "b2"), ("S6", "c3")], vorota=[("S6", "c3")], ustoj=[("S5", "b2")])
+    for s, h in (("S6", "c3"), ("S5", "b2")):
+        with pytest.raises(C.OtkazVorot, match="уже открывалась"):
+            with C.vorota(s, h):
+                raise AssertionError("ворота открылись")
+    with C.vorota("S5", "a1", put_vorot=tmp_path / "svoj_rezultat.csv"):
+        assert C._vorota_otkryty(True) is True
+
+
+def test_obhod_7_sost_s_nastoyashchim_zamkom_i_otkrytoj_paroj(tmp_path, monkeypatch):
+    """Путь 7: в `_SOST["vorota"]` вручную добавлена запись уже открытой пары с настоящим `F_ZAMOK` — чтение отказано, файлы не читались."""
+    s, h = _otkrytaya_para()
+    monkeypatch.setitem(C._SOST, "vorota", [{"strategiya": s, "hash": h, "zamok": C.F_ZAMOK}])
+    _zapret_chteniya(monkeypatch)
+    with pytest.raises(C.OtkazVorot):
+        C._vorota_otkryty(True)
+    with pytest.raises(C.OtkazVorot):
+        C.zagruzit("proverka", "H1", kesh=False)
+    with pytest.raises(C.OtkazVorot):
+        C.stavka("proverka", "dissertacii")
+
+
+def test_obhod_7_rezultat_poyavilsya_vnutri_vorot(tmp_path, monkeypatch):
+    """Ворота открыты законно (замок есть, результата нет), затем результат записан (в настоящий `vorota.csv`, `ustoj_prosmotry.csv` или в
+    `put_vorot` этих ворот) — дальнейшее чтение отказано; запись в памяти результата не отменяет."""
+    zam, vor, ust = _nastoyashchie_v_tmp(tmp_path, monkeypatch, zamok=[("S5", "a1"), ("S5", "b2"), ("S5", "c3")])
+    svoj = T._zamok(tmp_path / "svoj.csv")
+    with C.vorota("S5", "a1"):
+        assert C._vorota_otkryty(True) is True
+        vor.write_text(vor.read_text(encoding="utf-8") + "1,t,1,S5,a1\n", encoding="utf-8")
+        with pytest.raises(C.OtkazVorot):
+            C._vorota_otkryty(True)
+    with C.vorota("S5", "b2"):
+        ust.write_text(ust.read_text(encoding="utf-8") + "1,t,1,S5,b2\n", encoding="utf-8")
+        with pytest.raises(C.OtkazVorot):
+            C._vorota_otkryty(True)
+    with C.vorota("S5", "c3", put_vorot=svoj):
+        svoj.write_text(svoj.read_text(encoding="utf-8") + "1,t,1,S5,c3\n", encoding="utf-8")
+        with pytest.raises(C.OtkazVorot):
+            C._vorota_otkryty(True)
