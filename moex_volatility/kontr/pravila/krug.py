@@ -5,6 +5,10 @@
 Файлы детерминированы (порядок — как в карточке, числа `%.10g`, без времени): повторный запуск даёт побайтно тот же файл.
 Попытка = вариант × исполнение; № попытки = popytka_nachalo + 2·(индекс варианта) + (0 — закрытие t, 1 — открытие t+1).
 Сценарий ворот использует те же `tablicy`, `zapisat` (vorota.py).
+
+K19: необязательный ключ `KARTOCHKA_N.json` `"opredelenie": "s_dividendami"` — для каждого варианта два определения (основное с `dividendy := true`
+пишется в `KRUG_N*.csv`, справочное с `false` — в `KRUG_N_bezdiv*.csv`), плюс `KRUG_N_poloviny.csv`, `KRUG_N_bezdiv_poloviny.csv`, `KRUG_N_momenty.csv`
+(`para.py`). Без ключа — прежние три файла побайтно.
 """
 import argparse
 import json
@@ -15,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import mera, pokazateli, pokazateli_schet as ps, signaly, variant
+from . import mera, para, pokazateli, pokazateli_schet as ps, signaly, variant
 
 KOREN = Path(__file__).resolve().parents[3]
 VARIANTY = KOREN / "docs" / "plany" / "kontr" / "pravila" / "varianty"
@@ -72,17 +76,19 @@ def zapisat(katalog, imya, krug, gody, tik, kolonki=None):
     pd.DataFrame(tik).to_csv(katalog / f"{imya}_tikery.csv", **kw)
 
 
-def istochnik(zagruzit_bary, zagruzit_indeks, konec_dividendov=None):
+def istochnik(zagruzit_bary, zagruzit_indeks, konec_dividendov=None, sobytiya_tablica=None):
     """Источник баров для кругов и ворот: данные те же, что отдаёт загрузчик, кроме баров IRAO раньше 2015-01-20 (K14, один вызов на оба сценария).
 
     Дивиденды (K16, варианты с `dividendy = true`) читаются из `dividendy.csv` лениво, только выплаты с отсечкой не позже `konec_dividendov`
-    (умолчание — конец разработки 2021-12-30; ворота передают 2026-02-03)."""
+    (умолчание — конец разработки 2021-12-30; ворота передают 2026-02-03). `sobytiya_tablica` (K19, для тестов на синтетике) — готовый словарь
+    {тикер: [(последний день с дивидендом, дивиденд)]} вместо файла."""
     from . import dannye_tf, dividendy
     konec = konec_dividendov if konec_dividendov is not None else dannye_tf.RAZRABOTKA_KONEC
-    tablica = {}
+    tablica = {} if sobytiya_tablica is None else dict(sobytiya_tablica)
+    gotovo = sobytiya_tablica is not None
 
     def sobytiya(tiker):
-        if not tablica:
+        if not tablica and not gotovo:
             tablica.update(dividendy.zagruzit(konec))
         return tablica.get(tiker, [])
     return signaly.Istochnik(lambda tf: dannye_tf.bez_irao_do_konsolidacii(zagruzit_bary(tf)), zagruzit_indeks, sobytiya)
@@ -101,21 +107,40 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
         raise ValueError(f"KARTOCHKA_{karta}.json: нужны karta={karta} и непустой список varianty")
     if stavka_fn is None:
         from .stavka_razrabotka import stavka as stavka_fn
+    opr = kart.get("opredelenie")
+    if opr not in (None, para.OPREDELENIE):
+        raise ValueError(f"KARTOCHKA_{karta}.json: opredelenie = {opr!r}; допустимо только {para.OPREDELENIE!r} или отсутствие ключа")
     ist = ist or istochnik_razrabotki()
     krug, gody, tik, itog = [], [], [], []
+    bez = ([], [], [])                                   # K19: справочное определение (только при ключе `opredelenie`)
+    mom, pol, pol_bez = [], [], []
     for i, vid in enumerate(kart["varianty"]):
         v = variant.zagruzit(varianty_dir / f"{vid}.json")
         if v.id != vid:
             raise ValueError(f"{vid}.json: id внутри карточки {v.id!r}")
         t0 = time.time()
-        rez = ps.schitat_variant(ist, v, ps.RAZRABOTKA, stavka_fn, es=(0, 1))
-        a, b, c = tablicy(v, rez, int(kart.get("popytka_nachalo", 1)), i)
+        pn = int(kart.get("popytka_nachalo", 1))
+        if opr is None:
+            rez = ps.schitat_variant(ist, v, ps.RAZRABOTKA, stavka_fn, es=(0, 1))
+        else:
+            (v, rez), (vb, rez_b) = para.schitat_paru(ist, v, ps.RAZRABOTKA, stavka_fn)
+            for lst, x in zip(bez, tablicy(vb, rez_b, pn, i)):
+                lst += x
+            mom += para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False])
+            pol += para.poloviny(vid, rez)
+            pol_bez += para.poloviny(vid, rez_b)
+        a, b, c = tablicy(v, rez, pn, i)
         krug += a
         gody += b
         tik += c
         itog.append((v, rez))
         log(f"{vid}: {time.time() - t0:.1f} с")
     zapisat(out, f"KRUG_{karta}", krug, gody, tik)
+    if opr is not None:
+        zapisat(out, f"KRUG_{karta}_bezdiv", *bez)
+        para.zapisat_tablicu(out, f"KRUG_{karta}_momenty", mom, para.KOLONKI_MOMENTOV)
+        para.zapisat_tablicu(out, f"KRUG_{karta}_poloviny", pol, para.KOLONKI_POLOVIN, "%.6f")
+        para.zapisat_tablicu(out, f"KRUG_{karta}_bezdiv_poloviny", pol_bez, para.KOLONKI_POLOVIN, "%.6f")
     return itog
 
 

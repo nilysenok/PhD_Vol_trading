@@ -6,6 +6,9 @@ KARTOCHKA в git, без `VERIFY_<id>.md` со строкой «ВЕРДИКТ: 
 прошлому, 2026 — по данным до конца 2025: окно отбора года Y кончается 31 декабря Y−1); (5) `VOROTA_<id>.csv` (оба исполнения, те же столбцы,
 что KRUG), `VOROTA_<id>_gody.csv` (Шарп по годам 2022, 2023, 2024, 2025, 01–02.2026), `VOROTA_<id>_tikery.csv` (17 бумаг) и
 `VOROTA_<id>_tikery_gody.csv` (доходность и просадка бумаги по годам). Без токена не работает.
+
+K19: (1) замок — до выдачи токена сверяются `sha_koda`, `sha_dannyh`, `sha_varianta_json` из `VERIFY_<id>.md` с текущими; (2) за один прогон — оба
+определения (основное с дивидендами; справочное `VOROTA_<id>_bezdiv*`), `VOROTA_<id>_momenty.csv`, `VOROTA_<id>_div_sverka.csv` (сводка без цен).
 """
 import argparse
 import os
@@ -17,7 +20,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from . import krug, pokazateli_schet as ps, signaly, variant
+from . import krug, para, pokazateli_schet as ps, signaly, variant
 
 
 class Otkaz(PermissionError):
@@ -29,7 +32,10 @@ def realnyj_istochnik(**kw):
     from . import dannye_tf as d
     pick = lambda *k: {x: kw[x] for x in k if x in kw}
     return SimpleNamespace(
-        vydat_token=lambda vid: d.vydat_token(vid, **pick("reestr", "doc", "kod", "dannye_")),
+        vydat_token=lambda vid, zamok=None: d.vydat_token(vid, zamok=zamok, **pick("reestr", "doc", "kod", "dannye_")),
+        verify_put=lambda vid: Path(kw.get("doc") or d.DOC_PRAVILA) / f"VERIFY_{vid}.md",     # K19: замок хэшей
+        sha_koda=lambda: kw.get("kod") or d.sha_koda(),
+        sha_dannyh=lambda: kw.get("dannye_") or d.sha_dannyh(),
         zagruzit=lambda tf, chast: d.zagruzit(tf, chast, **pick("katalog", "reestr")),
         zagruzit_indeks=lambda tf, chast: d.zagruzit_indeks(tf, chast, **pick("katalog", "reestr")),
         TOKEN_ENV=d.TOKEN_ENV)
@@ -50,8 +56,42 @@ def _tikery_gody(v, rez):
     return out
 
 
-def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None):
-    """Открыть ворота варианту (один раз). Возвращает {e: Rezultat}; при отказе — исключение `Otkaz`/PermissionError до чтения данных."""
+ZAMOK_STROKA = re.compile(r"^[\s>*\-`]*(sha_koda|sha_dannyh|sha_varianta_json):\s*`?([0-9A-Fa-f]+)`?\s*$")
+
+
+def proverit_zamok(verify, tekushchie):
+    """K19: хэши, записанные в `VERIFY_<id>.md` (строки `sha_koda: <hex>`, `sha_dannyh: <hex>`, `sha_varianta_json: <hex>`), равны текущим
+    `tekushchie` ({имя: hex}); нет строки или хэш другой — `Otkaz`. Вызывается до записи реестра и до чтения данных."""
+    verify = Path(verify)
+    zapisano = {k: [] for k in tekushchie}
+    for ln in verify.read_text(encoding="utf-8").splitlines() if verify.exists() else []:
+        m = ZAMOK_STROKA.match(ln)
+        if m and m.group(1) in zapisano:
+            zapisano[m.group(1)].append(m.group(2).lower())
+    for imya, tek in tekushchie.items():
+        if not zapisano[imya]:
+            raise Otkaz(f"замок: в {verify.name} нет строки «{imya}: <hex>»")
+        if any(z != str(tek).lower() for z in zapisano[imya]):
+            raise Otkaz(f"замок: {imya} в {verify.name} не равен текущему (код, данные или карточка изменились после проверки)")
+
+
+def _zapisat_otkrytie(out, vid, para_rez, sverka):
+    """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`."""
+    (vo, rez), (vb, rez_b) = para_rez
+    for suf, v, r in (("", vo, rez), ("_bezdiv", vb, rez_b)):
+        a, b, c = krug.tablicy(v, r)
+        krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, krug.kolonki_kruga())
+        pd.DataFrame(_tikery_gody(v, r)).to_csv(Path(out) / f"VOROTA_{vid}{suf}_tikery_gody.csv", index=False, float_format="%.10g",
+                                                lineterminator="\n")
+    para.zapisat_tablicu(out, f"VOROTA_{vid}_momenty", para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False]),
+                         para.KOLONKI_MOMENTOV)
+    para.zapisat_tablicu(out, f"VOROTA_{vid}_div_sverka", sverka, para.KOLONKI_SVERKI)
+
+
+def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, sobytiya_tablica=None):
+    """Открыть ворота варианту (один раз): оба исполнения и оба определения (с дивидендами — основное, без — рядом) за один прогон.
+    Возвращает {e: Rezultat} основного определения; при отказе — исключение `Otkaz`/PermissionError до чтения данных.
+    `sobytiya_tablica` — только для тестов на синтетике (готовая таблица дивидендов вместо файла)."""
     if not re.fullmatch(r"[A-Za-z0-9_.\-]+", variant_id or ""):
         raise Otkaz(f"имя варианта {variant_id!r} недопустимо")
     istochnik = istochnik or realnyj_istochnik()
@@ -61,27 +101,30 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None):
     v = variant.zagruzit(kart)
     if v.id != variant_id:
         raise Otkaz(f"id в карточке {v.id!r} не равен {variant_id!r}")
-    token = istochnik.vydat_token(variant_id)           # отказывает без проверки / карточки в git / при повторе; пишет реестр ДО выдачи
+    from . import dannye_tf
+
+    def zamok():
+        proverit_zamok(istochnik.verify_put(variant_id), {"sha_koda": istochnik.sha_koda(), "sha_dannyh": istochnik.sha_dannyh(),
+                                                          "sha_varianta_json": dannye_tf.hash_fajla(kart)})
+    # отказывает без проверки / карточки в git / при повторе / при расхождении хэшей замка; пишет реестр ДО выдачи
+    token = istochnik.vydat_token(variant_id, zamok=zamok)
     env = istochnik.TOKEN_ENV
     staroe = os.environ.get(env)
     os.environ[env] = token
     try:
         if stavka_fn is None:
             from .stavka_razrabotka import stavka as stavka_fn
-        from . import dannye_tf
         ist = krug.istochnik(lambda tf: istochnik.zagruzit(tf, "vorota"), lambda tf: istochnik.zagruzit_indeks(tf, "vorota"),
-                             dannye_tf.VOROTA_KONEC)
-        rez = ps.schitat_variant(ist, v, ps.VOROTA, stavka_fn, es=(0, 1))
+                             dannye_tf.VOROTA_KONEC, sobytiya_tablica)
+        para_rez = para.schitat_paru(ist, v, ps.VOROTA, stavka_fn)
+        sverka = para.div_sverka(ist, v.den, variant.BUMAGI, dannye_tf.VOROTA_START, dannye_tf.VOROTA_KONEC)
     finally:
         if staroe is None:
             os.environ.pop(env, None)
         else:
             os.environ[env] = staroe
-    a, b, c = krug.tablicy(v, rez)
-    krug.zapisat(out, f"VOROTA_{variant_id}", a, b, c, krug.kolonki_kruga())
-    pd.DataFrame(_tikery_gody(v, rez)).to_csv(Path(out) / f"VOROTA_{variant_id}_tikery_gody.csv", index=False, float_format="%.10g",
-                                              lineterminator="\n")
-    return rez
+    _zapisat_otkrytie(out, variant_id, para_rez, sverka)
+    return para_rez[0][1]
 
 
 def main(argv=None):

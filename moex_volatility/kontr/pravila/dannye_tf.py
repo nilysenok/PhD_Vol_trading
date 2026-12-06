@@ -227,9 +227,11 @@ def _verdikt_podtverzhden(path):
     return any(ln.strip().strip("*_`. ") == VERDIKT for ln in Path(path).read_text(encoding="utf-8").splitlines())
 
 
-def vydat_token(variant_id, reestr=None, doc=None, kod=None, dannye_=None):
+def vydat_token(variant_id, reestr=None, doc=None, kod=None, dannye_=None, zamok=None):
     """Выдать токен ворот варианту. Строка реестра пишется ДО выдачи; повторная выдача и выдача без карточки
-    в git или без `VERIFY_<variant>.md` со строкой «ВЕРДИКТ: подтверждено» — отказ (PermissionError)."""
+    в git или без `VERIFY_<variant>.md` со строкой «ВЕРДИКТ: подтверждено» — отказ (PermissionError).
+    K19: `zamok` — функция без аргументов (сценарий ворот передаёт сверку хэшей кода, данных и карточки с `VERIFY_<id>.md`); вызывается после
+    остальных отказов и ДО записи реестра, её отказ (исключение) реестр не меняет."""
     if not re.fullmatch(r"[A-Za-z0-9_.\-]+", variant_id or ""):
         raise ValueError(f"имя варианта {variant_id!r}: только буквы, цифры, _ . -")
     reestr = Path(reestr or REESTR)
@@ -240,6 +242,8 @@ def vydat_token(variant_id, reestr=None, doc=None, kod=None, dannye_=None):
         raise PermissionError(f"нет KARTOCHKA_*.md с вариантом {variant_id} в git ls-files")
     if not _verdikt_podtverzhden(doc / f"VERIFY_{variant_id}.md"):
         raise PermissionError(f"нет VERIFY_{variant_id}.md со строкой «{VERDIKT}»")
+    if zamok is not None:
+        zamok()
     stroka = [variant_id, time.strftime("%Y-%m-%dT%H:%M:%S%z"), kod or sha_koda(), dannye_ or sha_dannyh()]
     novyj = not reestr.exists()
     reestr.parent.mkdir(parents=True, exist_ok=True)
