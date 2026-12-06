@@ -69,12 +69,27 @@ def test_bez_rang_nuzhen_vyhod_kak_prezhde():
         variant.iz_slovarya({"id": "n", "S1": d, "S2": d})            # tip net без max_bar, стопов и rang — «нет ни одного выхода»
 
 
+KLYUCHI_DO_K25 = frozenset({"tf_signala", "tf_vhoda", "sessii", "napravleniya", "vhod", "trend", "obem", "rynok",
+                            "dop", "vyhod", "otbor", "parametry", "ansambl"})      # поля Pravila на коммите 691ffa985 (до K25)
+
+
+def novye_bloki(d_sid):
+    """Ключи правил стратегии, которых не было до K25 (rang, razryv_div, ...)."""
+    return [k for k in d_sid if k not in KLYUCHI_DO_K25]
+
+
+def est_novyj_blok(d_sid):
+    """Задан ли хотя бы один блок, появившийся с K25 и позже: для такой карточки эталона «до K25» нет."""
+    return any(d_sid[k] is not None for k in novye_bloki(d_sid))
+
+
 def hesh_do_k25(v):
-    """Хэш по правилам до K25: описание без ключа `rang`, прежняя очистка умолчаний K16–K21."""
+    """Хэш по правилам до K25: описание без блоков, появившихся с K25 (все null), прежняя очистка умолчаний K16–K21."""
     d = json.loads(json.dumps(asdict(v)))
     for sid in ("S1", "S2"):
-        del d[sid]["rang"]
-        d[sid].pop("razryv_div", None)          # K27: поле добавлено после K25; значение null в хэш не входит
+        assert not est_novyj_blok(d[sid]), "эталон «до K25» не определён для карточки с заданным новым блоком"
+        for k in novye_bloki(d[sid]):
+            del d[sid][k]
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
         for k in ("rezhim_vol_min", "cena_z"):
@@ -98,9 +113,12 @@ def test_hesh_kartochek_bez_rang_raven_prezhnemu():
     proverino = 0
     for f in fajly:
         d = json.loads(f.read_text(encoding="utf-8"))
-        if "S1" not in d or "rang" in d["S1"] or "rang" in d["S2"]:
+        if "S1" not in d:
             continue
         v = variant.zagruzit(f)
+        a = json.loads(json.dumps(asdict(v)))
+        if est_novyj_blok(a["S1"]) or est_novyj_blok(a["S2"]):          # эталон «до K25» только для карточек без новых блоков
+            continue
         assert variant.hesh(v) == hesh_do_k25(v), f.name
         proverino += 1
     assert proverino >= 280
