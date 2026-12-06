@@ -355,3 +355,93 @@ def test_luchshij_pravilo_konstanta_nomer_s_naimenshej_R_mera(tmp_path):
     lo, vo = OT.vybor(RE.chitat(tmp_path), RE.chitat_csv(VO.put_vorot(tmp_path)), "S6")
     assert lo["nomer"] == "2" and vo["nomer_otkrytiya"] == "2"
     assert json.loads(lo["opisanie"])["strategiya"] == "S6"
+
+
+# ---------- Ц8т: правила словами называют отложенный вход и каждое непустое поле ----------
+
+_V2_S6 = {"rezhim": "proboj", "storony": "long", "perenos": True, "derzhat_dnej": 1, "vremya_vyhoda": "10:20", "okno_vhoda": ["10:00", "16:00"],
+          "vyhod_uroven": True, "maks_barov": 3, "stop_atr": 1.0, "cel_atr": 2.0, "filtr_obem": 1.5, "filtr_rynok": "vyshe", "rynok_sma": 50,
+          "filtr_trend": "protiv", "trend_sma": 200, "filtr_shirina": 2, "vwap": "mes", "otkl_atr": 1.2}
+_BAZA_S6 = {"strategiya": "S6", "tf": "M10", "rezhim": "proboj", "storony": "long", "perenos": True, "derzhat_dnej": 2, "vhod_s": "18:00",
+            "vremya_vyhoda": "10:10", "okno_vhoda": ["11:00", "17:00"], "vyhod_uroven": True, "maks_barov": 5, "stop_atr": 1.5, "cel_atr": 2.5,
+            "filtr_obem": 2.0, "filtr_rynok": "po_storone", "rynok_sma": 100, "filtr_trend": "po_trendu", "trend_sma": 50, "top_n": 3, "ves": "1/N",
+            "filtr_shirina": 3, "razmer": 0.5, "vwap": "ned", "otkl_atr": 0.4, "vtoroe": {"opisanie": _V2_S6, "ves_pervogo": 0.5}}
+_V2_S5 = dict({k: v for k, v in _V2_S6.items() if k not in ("vwap", "otkl_atr")}, urovni=["R1", "R2"], podtverzhdenie=True)
+_BAZA_S5 = dict(_BAZA_S6, strategiya="S5", urovni=["S2", "P"], podtverzhdenie=True, vtoroe={"opisanie": _V2_S5, "ves_pervogo": 0.5})
+for _k in ("vwap", "otkl_atr"):
+    _BAZA_S5.pop(_k)
+_BAZA_S5_VYBOR = {"strategiya": "S5", "tf": "H1", "dopusk_bumagi": {"okno_dnej": 60, "porog": 0.0},
+                  "vybor": {"kandidaty": [{"stop_atr": 1.0}, {"stop_atr": 2.0}], "po": "bumaga", "okno_dnej": 120, "shag": "mesyac", "kriterij": "sharp"}}
+_INOE = {"tf": ["H1", "M10"], "rezhim": ["otskok", "proboj"], "storony": ["obe", "long"], "ves": ["1/17", "1/N"], "filtr_rynok": ["vyshe", "po_storone"],
+         "filtr_trend": ["protiv", "po_trendu"], "vwap": ["den", "mes"], "vremya_vyhoda": ["09:35"], "vhod_s": ["17:30"],
+         "okno_vhoda": [["12:00", "13:00"]], "urovni": [["P"]], "dopusk_bumagi": [{"okno_dnej": 99, "porog": 7.0}], "vtoroe": [None]}
+_SMA_FILTR = {"rynok_sma": "filtr_rynok", "trend_sma": "filtr_trend"}
+POLYA_BEZ_PROVERKI = {"v", "strategiya"}  # версия формата и имя стратегии: имя — первое слово текста, версия не правило
+
+
+def _inoe(imya, x):
+    """Другое допустимое для текста значение поля (не равное текущему)."""
+    if imya == "vybor":
+        return dict(x, okno_dnej=x["okno_dnej"] + 1)
+    if imya in _INOE:
+        return next(y for y in _INOE[imya] if y != x)
+    return (not x) if isinstance(x, bool) else x + 1
+
+
+def _polya_s_izmeneniem(op):
+    """[(поле, текст при изменённом поле)] — внешние поля и поля второго правила (метка `vtoroe.<поле>`)."""
+    def nepusto(d, k):  # SMA-длина без включённого фильтра — не правило (текст называет её вместе с фильтром)
+        return k not in POLYA_BEZ_PROVERKI and d[k] not in (None, False) and d.get(_SMA_FILTR.get(k, k), 1) is not None
+    out = [(k, dict(op, **{k: _inoe(k, v)})) for k, v in op.items() if nepusto(op, k)]
+    vt = op.get("vtoroe")
+    for k, v in (vt["opisanie"].items() if vt else ()):
+        if nepusto(vt["opisanie"], k):
+            out.append(("vtoroe." + k, dict(op, vtoroe=dict(vt, opisanie=dict(vt["opisanie"], **{k: _inoe(k, v)})))))
+    if vt:
+        out.append(("vtoroe.ves_pervogo", dict(op, vtoroe=dict(vt, ves_pervogo=vt["ves_pervogo"] + 1))))
+    return out
+
+
+def proverit_kazhdoe_pole():
+    pokryto = set()
+    for baza in (_BAZA_S6, _BAZA_S5, _BAZA_S5_VYBOR):
+        op = VA.normalizovat(baza)
+        isxodnyj = "\n".join(TX.pravila_slovami(op))
+        for imya, op2 in _polya_s_izmeneniem(op):
+            assert "\n".join(TX.pravila_slovami(op2)) != isxodnyj, f"поле {imya} не названо в тексте правил"
+            pokryto.add(imya)
+    assert {i for i in pokryto if "." not in i} | POLYA_BEZ_PROVERKI >= TX.POLYA, sorted(TX.POLYA - pokryto)           # все поля описания пройдены
+    assert {i[7:] for i in pokryto if i.startswith("vtoroe.")} >= TX.POLYA_VTOROGO - {"v"},"не все поля второго правила"
+
+
+def test_kazhdoe_nepustoe_pole_opisaniya_daet_frazu():
+    proverit_kazhdoe_pole()
+
+
+def proverit_vhod_s():
+    op = VA.normalizovat(_BAZA_S6)
+    t = "\n".join(TX.pravila_slovami(op))
+    assert "отложенный вход" in t and "vhod_s = 18:00" in t and "не раньше 18:00" in t and "по закрытию бара сигнала" in t
+    assert "место «не больше 3 бумаг» занято с бара сигнала" in t and "дня события" in t
+    bez = "\n".join(TX.pravila_slovami(VA.normalizovat({k: v for k, v in _BAZA_S6.items() if k != "vhod_s"})))
+    assert "отложенный вход" not in bez and "следующего бара" in bez and "дня входа" in bez   # без поля — прежнее исполнение
+
+
+def test_vhod_s_nazyvaet_vremya_i_otlozhennyj_vhod():
+    proverit_vhod_s()
+
+
+def test_neizvestnoe_pole_otkaz_a_ne_molchanie():
+    op = VA.normalizovat(_BAZA_S6)
+    with pytest.raises(TX.OtkazTeksta):
+        TX.pravila_slovami(dict(op, novoe_pole=1))
+    with pytest.raises(TX.OtkazTeksta):
+        TX.pravila_slovami(dict(op, vtoroe=dict(op["vtoroe"], opisanie=dict(op["vtoroe"]["opisanie"], novoe_pole=1))))
+
+
+def test_mutaciya_vhod_s_ne_upominaetsya_lovitsya(monkeypatch):
+    monkeypatch.setattr(TX, "_ispolnenie", lambda op: TX._abzac("Исполнение: решение — по закрытию бара, сделка — по цене открытия следующего бара."))
+    with pytest.raises(AssertionError):
+        proverit_vhod_s()
+    with pytest.raises(AssertionError):
+        proverit_kazhdoe_pole()                                         # перебор полей тоже видит: изменение vhod_s не меняет текст
