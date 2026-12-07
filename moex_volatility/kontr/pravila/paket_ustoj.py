@@ -354,10 +354,13 @@ def popravka_stavki(D):
     otk, pop, chteniya = len(ps.otkrytye(kat, do)), ps.chislo_popytok(kat, do), ps.prosmotry(kat, D.vid)
     n3, V = ps.n_popravki(otk, chteniya), ps.dispersiya_iz_otcheta(kat, pop, do)
     ns = (pop, otk, n3)
+    para = ps.chislo_para(kat, D.vid)
+    razlozh = (f"N = открытия + устойчивость + пара = {otk} + {chteniya - para} + {para} = {n3} " if para
+               else f"N = открытий + просмотры устойчивости = {otk} + {chteniya} = {n3} ")
     mo = D.csv(D.imya_vor(suffiks="_momenty"))
     md = ["", "### 7б. Основной ряд ставки: DSR и PSR при N с просмотрами устойчивости", "",
-          f"Состояние: круги 1–{do}. N = попыток {pop}; N = открытий {otk}; N = открытий + просмотры устойчивости = {otk} + {chteniya} = {n3} "
-          "(`PROSMOTRY.csv`: без каждой бумаги, сдвиги, бутстрап" + (", корреляция пары" if ps.chislo_para(kat, D.vid) else "") + " на 2022–03.02.2026; строки `pereschet_stavki` в N не входят — "
+          f"Состояние: круги 1–{do}. N = попыток {pop}; N = открытий {otk}; {razlozh}"
+          "(`PROSMOTRY.csv`: без каждой бумаги, сдвиги, бутстрап" + (", корреляция пары" if para else "") + " на 2022–03.02.2026; строки `pereschet_stavki` в N не входят — "
           f"те же варианты, другая ставка; правило — К-034, толкование п. 4). V дневных Шарпов — из `OTCHET_{do}.md` (общая для всех N). "
           + ("" if D.posle else "Прежнее N = 44 и N = 728 — блок 7а. ")
           + f"{D.isp_nazv.capitalize()}, с дивидендами; DSR — доля 0…1; PSR — против нуля.", "",

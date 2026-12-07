@@ -94,31 +94,55 @@ def test_mutant_prezhnij_iz_osnovnogo(D, monkeypatch):
 
 # ---------- N поправки ----------
 def test_n_popravki_otkrytiya_plyus_prosmotry():
-    assert ps.n_popravki(47, 28) == 75
-    assert len(ps.otkrytye(PRAVILA)) == 47 and ps.chislo_popytok(PRAVILA) == 800
-    assert ps.prosmotry(PRAVILA, "I06") == 28            # 17 без бумаг + 10 сдвигов + 1 бутстрап; 44 строки `pereschet_stavki` не входят
+    otk, chten = len(ps.otkrytye(PRAVILA)), ps.prosmotry(PRAVILA, "I06")
+    assert ps.n_popravki(otk, chten) == otk + chten == 76
+    assert otk == 47 and ps.chislo_popytok(PRAVILA) == 800
+    assert chten == 29 and ps.USTOJ_VIDY == ("bez_bumagi", "sdvig", "butstrap", "para")
+
+
+def test_razlozhenie_n_i06():
+    """K40d: 28 строк устойчивости (17 без бумаги + 10 сдвигов + 1 бутстрап) и ровно 1 `para`; 44+ строки `pereschet_stavki` не входят."""
+    t = pd.read_csv(PRAVILA / "PROSMOTRY.csv")
+    t = t[t.variant == "I06"]
+    assert t.vid.isin(["bez_bumagi", "sdvig", "butstrap"]).sum() == 28
+    assert (t.vid == "para").sum() == 1 and ps.chislo_para(PRAVILA, "I06") == 1
+    assert ps.prosmotry(PRAVILA, "I06") == 28 + 1
+
+
+def chteniya_iz_faylov():
+    """Просмотры I06 по `PROSMOTRY.csv` с видами `USTOJ_VIDY` (перечень записан здесь отдельно — не из кода пакета)."""
+    t = pd.read_csv(PRAVILA / "PROSMOTRY.csv")
+    return int(((t.variant == "I06") & t.vid.isin(["bez_bumagi", "sdvig", "butstrap", "para"])).sum())
 
 
 def proverit_n(paket_dir):
     p = pd.read_csv(paket_dir / "PAKET_I06_7b_popravka.csv")
-    assert set(p.n_popravki) == {75} and set(p.n_otkrytij) == {47} and set(p.n_prosmotrov) == {28} and set(p.n_popytok) == {800}
+    otk, chten = len(ps.otkrytye(PRAVILA)), chteniya_iz_faylov()
+    assert set(p.n_otkrytij) == {otk} and set(p.n_prosmotrov) == {chten} and set(p.n_popravki) == {otk + chten} and set(p.n_popytok) == {800}
 
 
-def test_n_v_pakete_75(paket_i06):
+def test_n_v_pakete_ravno_istochnikam(paket_i06):
     proverit_n(paket_i06)
     p = pd.read_csv(paket_i06 / "PAKET_I06_7b_popravka.csv")
     assert (p.dsr_n_popytok <= p.dsr_n_popravki).all() and (p.dsr_n_popravki <= p.dsr_n_otkrytij).all()    # DSR убывает с ростом N
     r = p[(p.srez == "osnovnoj") & (p.ryad == "osnovnoj") & (p.strategiya == "S1")].iloc[0]
     sr = 0.02438025212 * r.sharpe_tablicy / 0.397673497            # дневной Шарп × (основной / прежний годовой)
     assert r.sr_dnevnoj == pytest.approx(sr, rel=1e-9)
-    assert r.dsr_n_popravki == pytest.approx(dsr.dsr(sr, 1089, 3.057490431, 78.56692619, 1.700e-3, 75), rel=1e-3)   # V — как в OTCHET_22.md (округление 4 знака)
+    assert r.dsr_n_popravki == pytest.approx(dsr.dsr(sr, 1089, 3.057490431, 78.56692619, 1.700e-3, 47 + chteniya_iz_faylov()), rel=1e-3)   # V — как в OTCHET_22.md (округление 4 знака)
 
 
 def test_mutant_bez_prosmotrov(tmp_path, monkeypatch):
     monkeypatch.setattr(ps, "prosmotry", lambda kat, vid: 0)
     paket.postroit(PRAVILA, tmp_path, "I06")
     with pytest.raises(AssertionError):
-        proverit_n(tmp_path)                             # N = 47, а не 75
+        proverit_n(tmp_path)                             # N = 47, а не 76
+
+
+def test_mutant_para_ne_v_n(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "USTOJ_VIDY", ("bez_bumagi", "sdvig", "butstrap"))
+    paket.postroit(PRAVILA, tmp_path, "I06")
+    with pytest.raises(AssertionError):
+        proverit_n(tmp_path)                             # N = 75: строка `para` обязана входить в N
 
 
 def test_mutant_pereschet_stavki_v_prosmotrah(tmp_path, monkeypatch):

@@ -33,7 +33,7 @@ EVIDENCE: pending
 G5. Пара из разных вариантов: мера, планка, корреляция дневных рядов S1 и S2 — на разработке, 2022–03.02.2026, 2022–2025.
 CHECK: файл лучшей пары `docs/plany/kontr/pravila/PARA_LUCHSHAYA.md`
 EXPECT: файл есть; таблицы ≤ 60 знаков.
-EVIDENCE: pending
+EVIDENCE: 08.12.2026 00:06 — файл есть (S1 AD06 + S2 I06; три выборки; мера 81,2 %, планка 0; корреляция −0,051 / −0,058 / −0,058); наибольшая ширина строки в блоках таблиц — 48 знаков; проверка `VERIFY_K40.md`, `VERIFY_K40c.md` — «подтверждено». Закрыт. Не закрыт только G8 (цель).
 
 G6. Каждый круг с 22-го: карточка и JSON до счёта (коммиты), ≥ 3 новых семейства, независимая проверка, файл передачи обновлён.
 CHECK: `git log --format=%h --diff-filter=A -- docs/plany/kontr/pravila/KARTOCHKA_N.md docs/plany/kontr/pravila/KRUG_N.csv`; `ls docs/plany/kontr/pravila/VERIFY_KRUG_N.md docs/plany/kontr/PEREDACHA.md`

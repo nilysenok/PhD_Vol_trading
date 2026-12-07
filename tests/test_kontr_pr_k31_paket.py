@@ -286,7 +286,7 @@ def schetchiki_iz_faylov(kat, do_kruga=22):
     pr = pd.read_csv(kat / "PROSMOTRY.csv")
     return (2 * sum(len(ids) for n, ids in karty.items() if n <= do_kruga),
             sum(1 for v in reestr if krug[v] <= do_kruga),
-            int(((pr.variant == "I06") & pr.vid.isin(["bez_bumagi", "sdvig", "butstrap"])).sum()))
+            int(((pr.variant == "I06") & pr.vid.isin(["bez_bumagi", "sdvig", "butstrap", "para"])).sum()))   # K40d: `para` — чтение открытого периода, входит в N
 
 
 def test_schetchiki_paketa_ravny_faylam(paket_i06):
@@ -312,11 +312,11 @@ def test_chisla_paketa_idut_za_faylami_a_ne_konstanta(tmp_path):
     pd.concat([reestr, reestr.iloc[[0]].assign(variant=novyj)]).to_csv(kat / "VOROTA_REESTR.csv", index=False)
     pd.concat([pr, pr[pr.vid == "sdvig"].iloc[[0]].assign(variant="I06")]).to_csv(kat / "PROSMOTRY.csv", index=False)
     pop, otk, chten = schetchiki_iz_faylov(kat)
-    assert (otk, chten) == (48, 29)
+    assert (otk, chten) == (48, schetchiki_iz_faylov(PRAVILA)[2] + 1)   # +1 открытие и +1 просмотр к состоянию файлов (29 до K40d, 30 с `para`)
     (tmp_path / "out").mkdir()
     paket.postroit(kat, tmp_path / "out", "I06")
     r = pd.read_csv(tmp_path / "out" / "PAKET_I06_7b_popravka.csv").iloc[0]
-    assert (r.n_popytok, r.n_otkrytij, r.n_prosmotrov, r.n_popravki) == (pop, 48, 29, 77)
+    assert (r.n_popytok, r.n_otkrytij, r.n_prosmotrov, r.n_popravki) == (pop, 48, chten, 48 + chten)
 
 
 def test_povtor_pobajtno(paket_i06, tmp_path):
