@@ -240,3 +240,30 @@ G45 (отчёт Т-007). Для лучшей пары `dv`: два период�
 CHECK: `python3 scripts/trend/cel.py --itog3 | awk '/^```/{f=!f;next} f{ if (length($0)>m) m=length($0)} END{print (m>0 && m<=60) ? "OK" : m}'`; числа повторены независимо (П22)
 EXPECT: `OK`; П22 — «числа воспроизведены»
 EVIDENCE: 06.12 22:47 — команда с `awk` на этой машине меряет байты (83); равносильная на python (длина строк внутри блоков ``` в знаках) — `OK` (↺ в журнале). П22: числа открытий 48, 54 и `CEL_ITOG3.md` воспроизведены, наибольшее расхождение — 0,001 п.п. доходности (округление); три числа совпали
+
+## Т-008 (07.12.2026): круг 12 — экспозиция S4 без плеча
+
+G46 (карточка). Сетка круга 12 записана и закоммичена до счёта; уточнения — до открытий.
+CHECK: `git log --format='%h %ci' -- docs/plany/trend/CEL_KARTOCHKA.md | head -3` против времени строк круга 12 в `cel/reestr.csv` и открытий в `cel/vorota.csv`
+EXPECT: коммит сетки раньше счёта; коммит уточнений и пропусков раньше открытий
+EVIDENCE: pending
+
+G47 (Л38). Правила круга 12 без заглядывания и без плеча; реестр только дополнен; тесты зелёные; код диссертации не менялся.
+CHECK: `python3 scripts/trend/cel.py --check | tail -1; python3 -m pytest tests/test_trend_*.py -q | tail -1; git status --short moex_volatility fastbt | wc -l`
+EXPECT: `OK`; 0 failed; 0
+EVIDENCE: pending
+
+G48 (П23, ворота). Каждое открытие круга 12 — после независимой проверки и пропуска, один раз на пару; проверка `--check` зелёная после каждого открытия.
+CHECK: `python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`; вердикт П23 — в журнале
+EXPECT: `True 0`; «можно открывать» по каждой открытой паре
+EVIDENCE: pending
+
+G49 (отчёт Т-008). Для лучшей пары `dv`: два периода и строка января–февраля 2026; Шарп, доходность и экспозиция по годам; без 2023 года; без дивидендов и с `exd`; тот же вариант на разработке; три числа; таблицы не шире 60 знаков.
+CHECK: `python3 scripts/trend/cel.py --itog3 | python3 -c "import sys; f=False; m=0
+for l in sys.stdin:
+    l=l.rstrip('\n')
+    if l.startswith('\`\`\`'): f=not f; continue
+    if f: m=max(m,len(l))
+print('OK' if 0<m<=60 else m)"`; числа повторены независимо (П24)
+EXPECT: `OK`; П24 — «числа воспроизведены»
+EVIDENCE: pending
