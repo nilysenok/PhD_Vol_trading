@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_grid11 as G11  # noqa: E402
 import cel_grid12 as G12  # noqa: E402
 import cel_grid13 as G13  # noqa: E402
-import cel_grid14 as G14  # noqa: E402
+import cel_grid15 as G15  # noqa: E402
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_run as R  # noqa: E402
@@ -26,7 +26,7 @@ import cel_run9 as R9  # noqa: E402
 
 NAME = "vorota_bd.csv"
 HEAD = KAL.HEAD + ["S3_base", "S4_base"]
-FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG")          # семейства кругов 9–14 с дивидендами (CD — внутридневные правила без дивидендов)
+FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG", "JA", "JB", "JC", "JD", "JE")          # семейства кругов 9–15 с дивидендами (CD — внутридневные правила без дивидендов)
 
 
 def div_base(pt):
@@ -41,7 +41,7 @@ def no_div_market(mk):
 
 def base_wides(bundle, pt):
     """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
-    return R13.wides13(bundle, G14.all_by_name14()[pt.base])
+    return R13.wides13(bundle, G15.all_by_name15()[pt.base])
 
 
 def credit_wides(bundle, pt, wc, wn):
@@ -72,7 +72,7 @@ def save_extra(bundle, pt, wc, wn, outdir, win):
 
 def bd_names(row):
     """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
-    pts = G14.all_by_name14()
+    pts = G15.all_by_name15()
     base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
     return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
 
