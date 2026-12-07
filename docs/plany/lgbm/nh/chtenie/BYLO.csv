@@ -1,0 +1,54 @@
+version,h,role,window,reading,m17,n,source,sha256
+H1-5.OBA,1,итоговая h1,full,A,0.360249872,39488,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet,200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274
+H1-5.OBA,1,итоговая h1,full,B,0.360378735,39471,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet,200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274
+H1-5.OBA,1,итоговая h1,dev,A,0.267708621,21471,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet,200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274
+H1-5.OBA,1,итоговая h1,dev,B,0.267818827,21454,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet,200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274
+H1-5.OBA,1,итоговая h1,t2019_iz_full,A,0.264849454,4284,data/regen/gl3v_lgbm/h1g/H1-5.OBA.full.s0.parquet,200a2904f6bddca30dfc9db054b05e02855711699bc02f749a5701dc7828a274
+H5-7.SREZ,5,итоговая h5,full,A,0.620228551,39488,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet,f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1
+H5-7.SREZ,5,итоговая h5,full,B,0.620633005,39403,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet,f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1
+H5-7.SREZ,5,итоговая h5,dev,A,0.361102418,21471,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet,f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1
+H5-7.SREZ,5,итоговая h5,dev,B,0.361472455,21386,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet,f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1
+H5-7.SREZ,5,итоговая h5,t2019_iz_full,A,0.386220458,4284,data/regen/gl3v_lgbm/h5a/H5-7.SREZ.full.h5.parquet,f24daa612fb4f9f5e03755be4b0e6fc03c3bc7c7965ad928773ac341cabb1ff1
+H22-11.ENS.K,22,h22 без сигнала,full,A,0.863762233,39488,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet,955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8
+H22-11.ENS.K,22,h22 без сигнала,full,B,0.867335556,39114,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet,955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8
+H22-11.ENS.K,22,h22 без сигнала,dev,A,0.449413484,21471,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet,955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8
+H22-11.ENS.K,22,h22 без сигнала,dev,B,0.434423732,21097,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet,955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8
+H22-11.ENS.K,22,h22 без сигнала,t2019_iz_full,A,0.413113839,4284,data/regen/gl3v_lgbm/h22m/H22-11.ENS.K.full.h22.parquet,955ed8916194700d1f71c341dccd1bbc0536671515bfcd1d53df6d0604572fc8
+H22-18.ENSK1.K,22,h22 с сигналом,full,A,0.839555859,39488,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet,c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d
+H22-18.ENSK1.K,22,h22 с сигналом,full,B,0.843160844,39114,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet,c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d
+H22-18.ENSK1.K,22,h22 с сигналом,dev,A,0.432330522,21471,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet,c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d
+H22-18.ENSK1.K,22,h22 с сигналом,dev,B,0.417081950,21097,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet,c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d
+H22-18.ENSK1.K,22,h22 с сигналом,t2019_iz_full,A,0.393814887,4284,data/regen/gl3v_lgbm/h22m/H22-18.ENSK1.K.full.h22.parquet,c3fcdffe8083582a5253038b50e8c2920b3cd301305b290d24d2651f4e572c2d
+H22-60.BAG,22,справочно,full,A,0.889434368,39488,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAG.full.h22.parquet,38e9095a268ec9a3122a7d30a4d46acb3bd6b9c1728f09998e3da2131654dbdd
+H22-60.BAG,22,справочно,full,B,0.891269023,39114,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAG.full.h22.parquet,38e9095a268ec9a3122a7d30a4d46acb3bd6b9c1728f09998e3da2131654dbdd
+H22-60.BAG,22,справочно,dev,A,0.474214600,21471,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAG.full.h22.parquet,38e9095a268ec9a3122a7d30a4d46acb3bd6b9c1728f09998e3da2131654dbdd
+H22-60.BAG,22,справочно,dev,B,0.459741609,21097,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAG.full.h22.parquet,38e9095a268ec9a3122a7d30a4d46acb3bd6b9c1728f09998e3da2131654dbdd
+H22-60.BAG,22,справочно,t2019_iz_full,A,0.413233522,4284,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAG.full.h22.parquet,38e9095a268ec9a3122a7d30a4d46acb3bd6b9c1728f09998e3da2131654dbdd
+H22-60.BAGK1,22,справочно,full,A,0.867028914,39488,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAGK1.full.h22.parquet,c5428b81ae58fe308465ec7fd7cd549b627964c99309c122180ed3caf8ba5e4f
+H22-60.BAGK1,22,справочно,full,B,0.868876621,39114,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAGK1.full.h22.parquet,c5428b81ae58fe308465ec7fd7cd549b627964c99309c122180ed3caf8ba5e4f
+H22-60.BAGK1,22,справочно,dev,A,0.457378580,21471,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAGK1.full.h22.parquet,c5428b81ae58fe308465ec7fd7cd549b627964c99309c122180ed3caf8ba5e4f
+H22-60.BAGK1,22,справочно,dev,B,0.442653021,21097,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAGK1.full.h22.parquet,c5428b81ae58fe308465ec7fd7cd549b627964c99309c122180ed3caf8ba5e4f
+H22-60.BAGK1,22,справочно,t2019_iz_full,A,0.394356624,4284,data/regen/gl3v_lgbm/h22bag/vorota/H22-60.BAGK1.full.h22.parquet,c5428b81ae58fe308465ec7fd7cd549b627964c99309c122180ed3caf8ba5e4f
+H1-5.OBA,1,записано,t2019_otd,A,0.264849454,4284,ITOG_2019.csv / T19.csv,
+H1-5.OBA,1,записано,t2019_otd_b,A,0.265737361,4284,ITOG_2019.csv / T19.csv,
+H5-7.SREZ,5,записано,t2019_otd,A,0.386888701,4284,ITOG_2019.csv / T19.csv,
+H22-11.ENS.K,22,записано,t2019_otd,A,0.411599769,4284,ITOG_2019.csv / T19.csv,
+H22-18.ENSK1.K,22,записано,t2019_otd,A,0.392764427,4284,ITOG_2019.csv / T19.csv,
+HAR-J K14.W62,1,новая HAR-J,full,A,0.482459056,39488,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet,e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2
+HAR-J K14.W62,1,новая HAR-J,full,B,0.482582607,39471,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet,e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2
+HAR-J K14.W62,1,новая HAR-J,dev,A,0.292718692,21471,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet,e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2
+HAR-J K14.W62,1,новая HAR-J,dev,B,0.292789265,21454,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet,e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2
+HAR-J K14.W62,1,новая HAR-J,t2019_iz_full,A,0.298422496,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h1.parquet,e7d87a9e1ea6c1a48f05763b93d120c39970ef0e8e059142dd2ee6377926afe2
+HAR-J K14.W62,1,новая HAR-J,t2019_otd,A,0.298536189,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet,b8b659c39e48bd96dc3c033eeeb9c6e0c84ccdc9a6ed527c6de80e292a5b5ffc
+HAR-J K14.W62,5,новая HAR-J,full,A,0.729579113,39488,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet,4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e
+HAR-J K14.W62,5,новая HAR-J,full,B,0.730142785,39403,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet,4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e
+HAR-J K14.W62,5,новая HAR-J,dev,A,0.382828639,21471,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet,4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e
+HAR-J K14.W62,5,новая HAR-J,dev,B,0.383400920,21386,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet,4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e
+HAR-J K14.W62,5,новая HAR-J,t2019_iz_full,A,0.406608451,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h5.parquet,4918b33c57e222cfc2a4d09d4ce5a90bd39f818f6e043d7c35f60f050426a91e
+HAR-J K14.W62,5,новая HAR-J,t2019_otd,A,0.407205708,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet,ecc0afd418a9aaf5afd48e831b30275785bd85ec90b6e6aa39d51c1c1523b948
+HAR-J K14.W62,22,новая HAR-J,full,A,0.901400205,39488,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet,99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73
+HAR-J K14.W62,22,новая HAR-J,full,B,0.904356380,39114,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet,99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73
+HAR-J K14.W62,22,новая HAR-J,dev,A,0.529145670,21471,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet,99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73
+HAR-J K14.W62,22,новая HAR-J,dev,B,0.521648301,21097,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet,99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73
+HAR-J K14.W62,22,новая HAR-J,t2019_iz_full,A,0.459092758,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_h22.parquet,99d8bdf53b5104101989d41777a8f401c4160d53354dbfa4abc4329f01aa3b73
+HAR-J K14.W62,22,новая HAR-J,t2019_otd,A,0.462512617,4284,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet,299d60a4f33ab67273ada9da2f724c0970459b2a9a8ab19d8ab958ca7d296041
