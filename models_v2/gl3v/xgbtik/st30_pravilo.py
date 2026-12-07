@@ -14,6 +14,8 @@ RULES = {
     9: {"g_konstr": "v100", "h1_konstr": ("12", "v100"), "h1_tie_to_g": True, "prefer": None, "tie": 0.001},
     # круг 10 (карточка п. 4): ОДНА опора o* на три горизонта (`fixed_opora`; её имя задаёт файл `OPORY_K10_dev.csv`, `st` и справки не выбираются); h1 — лучшая по dev из `12` и `v100`, ничья 0,1 % — `v100`
     10: {"g_konstr": "v100", "h1_konstr": ("12", "v100"), "h1_tie_to_g": True, "prefer": None, "tie": 0.001, "fixed_opora": True},
+    # круг 11 (карточка п. 4): опора из шести по среднему отношению dev к K14, доля и форма свои на горизонт — `st36_pravilo.choose_k11`
+    11: {"tie": 0.001, "k11": True},
 }
 TAKEN, NOT_TAKEN = "допущена", "цель не взята"
 
@@ -134,6 +136,9 @@ def choose(rows: list, krug: int, goals: dict, dev_ref: dict, opora=None) -> dic
             raise ValueError(f"круг {krug}: опора o* не названа")
         cand = only_opora(cand, opora)
     cand = mark(cand, goals)
+    if rule.get("k11"):
+        from . import st36_pravilo  # лениво: st36_pravilo импортирует этот модуль
+        return st36_pravilo.choose_k11(cand, goals, dev_ref)
     g, g_rows = choose_g(cand, rule, dev_ref)
     h1, h1_ok = choose_h1(cand, rule, g, g_rows)
     out = {1: {"row": h1, "status": TAKEN if h1_ok else NOT_TAKEN}}

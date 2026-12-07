@@ -169,6 +169,13 @@ def default_st32() -> Package:
     return _ladder("st32", S, F, S.ST32, next(iter(S.ST32)), tuple(S.O.OPORY), g0=False)
 
 
+def default_st35() -> Package:
+    """Пакет круга 11 (`st35_*`, лист К11-Л2): ступени `T28o_0`, `T28ov{u}`, `T28ob{u}` (и деревья-источники); восемь опор (`st35_opora.NAMES`), формы — прежние одиннадцать (`st35_forms`).
+    Готова ячейка с ТЕКУЩИМ ключом (у производных — ещё ключ ячейки источника: нет источника — не готова) и остатками."""
+    from . import st35_forms as F, st35_stages as S
+    return _ladder("st35", S, F, S.ST35, next(iter(S.ST35)), tuple(S.O.NAMES), g0=False)
+
+
 def load_all(krug: int | None = None) -> None:
     """Подключает пакеты, которых ещё нет в реестре: круг 8 (st27) и, если модуль есть, круг 9: `st29_stages.API30` (если задан), иначе `default_st29`; для круга ≥ 10 — ещё `st32` (`API30` или
     `default_st32`)."""
@@ -185,6 +192,9 @@ def load_all(krug: int | None = None) -> None:
     if krug is not None and krug >= 10 and "st32" not in PACKAGES and importlib.util.find_spec(name) is not None:
         api = getattr(importlib.import_module(name), "API30", None)
         register_package(Package("st32", **{k: v for k, v in api.items() if k != "name"}) if api is not None else default_st32())
+    name = f"{__package__}.st35_stages"
+    if krug is not None and krug >= 11 and "st35" not in PACKAGES and importlib.util.find_spec(name) is not None:
+        register_package(default_st35())
 
 
 def finite_frames(pkg: Package, stage: str, rows: pd.DataFrame, forms) -> list:

@@ -16,6 +16,7 @@ import re
 import sys
 
 from . import otchet_metrika as M, otchet_popytki as P, st14_forms, st22_stages, st30_kandidaty as K, st30_metrika as MT, st30_pravilo as R, st30_reestr as RE, st30_report as O
+from . import st36_kandidaty as K36
 from .st30_kandidaty import Refusal
 
 DA_RE = re.compile(r"\d{2}\.\d{2}\.\d{4}")
@@ -36,6 +37,8 @@ def load_circle(ctx: P.Ctx, krug: int) -> tuple:
     stages = {s: v for p in RE.PACKAGES.values() for s, v in p.stages.items()}
     K.validate(cands, krug, stages)
     K.check_fixed_opora(cands, K.opora_of_circle(d, krug))
+    if R.RULES[krug].get("k11"):
+        K36.check_vybor(cands)
     goals = K.read_goals(d / f"CELI_K{krug}.csv")
     K.check_goals(goals, M.load_targets(ctx.tseli))
     return cands, goals
@@ -191,6 +194,8 @@ def kandidaty(ctx: P.Ctx, krug: int, only_check: bool, log=print) -> int:
         rows = K.candidates_k8()
     elif krug == 9:
         rows = K.candidates_k9()
+    elif krug == 11:
+        rows = K36.candidates_k11()
     else:
         rows = K.candidates_k10(K.opora_of_circle(ctx.krug_dir(krug), krug))
     path, text = ctx.krug_dir(krug) / "KANDIDATY.csv", K.csv_text(rows)
@@ -207,7 +212,7 @@ def kandidaty(ctx: P.Ctx, krug: int, only_check: bool, log=print) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
-    flags = ("suho", "otkryt", "peresobrat", "check") + tuple(f"kandidaty-k{n}{s}" for n in (8, 9, 10) for s in ("", "-check"))
+    flags = ("suho", "otkryt", "peresobrat", "check") + tuple(f"kandidaty-k{n}{s}" for n in (8, 9, 10, 11) for s in ("", "-check"))
     for k in flags:
         g.add_argument(f"--{k}", action="store_true")
     ap.add_argument("--krug", type=int)
@@ -215,7 +220,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     ctx = P.Ctx()
     try:
-        for n in (8, 9, 10):
+        for n in (8, 9, 10, 11):
             if getattr(a, f"kandidaty_k{n}") or getattr(a, f"kandidaty_k{n}_check"):
                 return kandidaty(ctx, n, getattr(a, f"kandidaty_k{n}_check"))
         if a.krug is None:

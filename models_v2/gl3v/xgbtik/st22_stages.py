@@ -20,7 +20,7 @@ from . import consts, st6_ostatki, st13_stages, st14_forms, st14_stages, store
 from .consts import ANCHORS, CELLS
 
 NEW_PACKAGES = ("st15_stages", "st16_stages", "st17_stages", "st18_stages", "st19_stages", "st20_stages", "st21_stages")  # одна таблица: новый пакет — одна строка
-EXTRA_PACKAGES = ("st27_stages", "st29_stages", "st32_stages")  # пакеты кругов 8–10 (реестры ST27 / ST29 / ST32 со своими «hs»); вне `loaded()`: страж st22 ждёт у модулей `loaded()` реестры ST15–ST21
+EXTRA_PACKAGES = ("st27_stages", "st29_stages", "st32_stages", "st35_stages")  # пакеты кругов 8–11 (реестры ST27 / ST29 / ST32 со своими «hs»); вне `loaded()`: страж st22 ждёт у модулей `loaded()` реестры ST15–ST21
 HS = (5, 22)
 SVERKA = {"T12_18gp12_d": (1, 5, 22)}  # сверка IRAO новой версии (X-021 п. 2): три горизонта; справка, в выбор круга 7 не входит; строки h1 — вне правила круга 7
 FORMS11 = st14_forms.FORMS11
@@ -45,8 +45,13 @@ def register_all() -> list:
     st13_stages.register()
     st14_stages.register()
     mods = loaded()
+    m32 = loaded_extra().get("st32_stages")
+    st32 = dict(m32.ST32) if m32 is not None else None  # `st35_stages.register()` кладёт ступени круга 11 и в ST32 — реестр круга 10 остаётся прежним (страж `st32_kljuch`)
     for m in (*mods.values(), *loaded_extra().values()):
         m.register()
+    if m32 is not None:
+        m32.ST32.clear()
+        m32.ST32.update(st32)
     st14_forms.enable()
     return list(mods)
 
@@ -130,12 +135,17 @@ def restored():
     forms, fns = [m.FORMS for m in mods], (ocenka.read_stage, ocenka.form_frames)
     m29 = loaded_extra().get("st29_stages")  # `st32_stages.register()` кладёт ступени круга 10 в его реестр ST29
     st29 = dict(m29.ST29) if m29 is not None else None
+    m32 = loaded_extra().get("st32_stages")  # `st35_stages.register()` кладёт ступени круга 11 (кроме производных) и в его реестр ST32
+    st32 = dict(m32.ST32) if m32 is not None else None
     try:
         yield
     finally:
         if m29 is not None:
             m29.ST29.clear()
             m29.ST29.update(st29)
+        if m32 is not None:
+            m32.ST32.clear()
+            m32.ST32.update(st32)
         for d, s in zip(dicts, snaps):
             d.clear()
             d.update(s)

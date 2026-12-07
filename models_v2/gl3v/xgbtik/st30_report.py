@@ -16,7 +16,9 @@ WIDTH = 60
 LABEL = {"vybor": "выбор", "u25": "опора+0,25 попр.", "0": "опора без дер.", "12": "деревья бумаги", "v100": "общие деревья"}
 OLD_FINAL = ("П1", "П2", "П3", "П4")  # версия X-025 (h1, h5, h22) и T19u25 · T2a (h22) в файле старой опоры
 NOTES = {8: "На h22 ступеней T25ku25 и T25kpu25 нет: ячейки IRAO и MTSS якоря 2017 не построены (`krug_8/ZHURNAL_L3.md`); T12_25x12 на h22 тоже нет.",
-         9: "Справка «опора k / g / m без дер.» — в форме exp (у ступеней без деревьев формы G0 нет; числа G0 и exp совпадают). «Деревья бумаги» и «опора+0,25 попр.» — той же группы (опора·связь), что и выбор."}
+         9: "Справка «опора k / g / m без дер.» — в форме exp (у ступеней без деревьев формы G0 нет; числа G0 и exp совпадают). «Деревья бумаги» и «опора+0,25 попр.» — той же группы (опора·связь), что и выбор.",
+         10: "Строки «опора … без дер.» — в лучшей по dev форме своей ступени (форма — в разделе (е)); исправление пересборкой 07.12.2026: прежде для всех опор стояла форма выбора. Прочие строки — в форме выбора.",
+         11: "Строки «опора … без дер.» и пары на `st` — в лучшей по dev паре (доля, форма) своей ступени-вида (форма — по dev, не по full)."}
 STUPENI_HEAD = ["stupen", "forma", "h", "rol", "gruppa", "konstr", "M17_dev", "M17_full_A", "M17_full_B", "M17_2019", "n_A", "n_B", "dopusk", "prichina_otkaza"]
 VYBOR_HEAD = ["h", "status", "stupen", "forma", "gruppa", "M17_dev", "dev_k_K14", "M17_full_A", "M17_full_B", "M17_2019"]
 
@@ -69,24 +71,40 @@ def old_support(path: Path) -> tuple:
     return b, v, legend
 
 
-def wide_rows(rows: list, h: int, form: str, chosen_group: str) -> list:
-    """Строки «рядом» кругов ≥ 9: справка «опора без деревьев» КАЖДОЙ опоры (форма выбора; у G0 — `exp`: числа те же, формы G0 у ступеней без деревьев нет) и пары группы `st` (старая опора честно) в форме выбора."""
+def near_mode(krug: int) -> tuple:
+    """(wide, best_form) раздела «рядом»: справки всех опор — с круга 9; справка «опора без деревьев» в лучшей по dev форме своей ступени — с круга 10 (в круге 10 до исправления стояла форма выбора)."""
+    return krug >= 9, krug >= 10
+
+
+def best_dev_rows(rows: list) -> dict:
+    """{ступень: строка с наименьшим dev} среди строк `rows` (ничья — по имени формы); строки одного горизонта."""
+    out: dict = {}
+    for r in sorted(rows, key=lambda x: (x["dev"], x["forma"])):
+        out.setdefault(r["stupen"], r)
+    return out
+
+
+def wide_rows(rows: list, h: int, form: str, chosen_group: str, best_form: bool = False) -> list:
+    """Строки «рядом» кругов ≥ 9: справка «опора без деревьев» КАЖДОЙ опоры и пары группы `st` (старая опора честно) в форме выбора. Справка — в форме выбора (у G0 — `exp`: числа те же, формы G0 у
+    ступеней без деревьев нет); при `best_form` (круги ≥ 10) — в лучшей по dev форме своей ступени (форма — в разделе (е))."""
     out = []
+    best = best_dev_rows([r for r in rows if r["h"] == h and r["rol"] == "spravka"]) if best_form else {}
     for r in sorted(rows, key=lambda x: (x["gruppa"], x["konstr"])):
         if r["h"] != h or r["rol"] == "vybor":
             continue
         if r["rol"] == "spravka":
             label, f = f"опора {r['gruppa']} без дер.", "exp" if form == "G0" else form
+            ok = best[r["stupen"]] is r if best_form else r["forma"] == f
         elif r["gruppa"] == "st" and r["gruppa"] != chosen_group:
-            label, f = f"st: {LABEL.get(r['konstr'], r['konstr'])}", form
+            label, ok = f"st: {LABEL.get(r['konstr'], r['konstr'])}", r["forma"] == form
         else:
             continue
-        if r["forma"] == f:
+        if ok:
             out.append([str(h), label, fmt(R.full_of(r)), fmt(r["t19"]), fmt(r["dev"])])
     return out
 
 
-def near_rows(rows: list, chosen: dict, harj: dict, goals: dict, stage_hs: dict, wide: bool = False) -> list:
+def near_rows(rows: list, chosen: dict, harj: dict, goals: dict, stage_hs: dict, wide: bool = False, best_form: bool = False) -> list:
     """Строки (г): на каждом h — выбор, затем «рядом» и справки той же группы в форме выбора (ступень пакета определена на h, а ячеек нет — «нет ячеек»; на h её нет по построению — строки нет;
     конструкция выбора не повторяется), затем HAR-J K14 и его отдельный прогон 2019. `stage_hs` — {ступень: горизонты пакета}. `wide` (круги ≥ 9): справки всех опор и группа `st` — `wide_rows`."""
     out, kinds = [], sorted({r["konstr"] for r in rows if r["rol"] != "vybor" and not (wide and r["rol"] == "spravka")})
@@ -103,11 +121,19 @@ def near_rows(rows: list, chosen: dict, harj: dict, goals: dict, stage_hs: dict,
                 continue
             out.append([str(h), LABEL.get(k, k), fmt(R.full_of(m[0])), fmt(m[0]["t19"]), fmt(m[0]["dev"])] if m else [str(h), LABEL.get(k, k), "нет ячеек", "", ""])
         if wide:
-            out += wide_rows(rows, h, s["forma"], s["gruppa"])
+            out += wide_rows(rows, h, s["forma"], s["gruppa"], best_form)
         k14 = harj[h]
         out.append([str(h), "HAR-J K14", fmt(k14["full_a"]), fmt(k14["t19"]), fmt(k14["dev"])])
         out.append([str(h), "K14, 2019 отдельно", "", fmt(goals[("harj_2019_otdelno", h)]), ""])
     return out
+
+
+def near_k(krug: int, rows: list, chosen: dict, harj: dict, goals: dict, stage_hs: dict) -> list:
+    """Строки раздела (г) круга: круг 11 — `st36_report.near_rows`, прежние — `near_rows` в режиме `near_mode`."""
+    if krug >= 11:
+        from . import st36_report
+        return st36_report.near_rows(rows, chosen, harj, goals)
+    return near_rows(rows, chosen, harj, goals, stage_hs, *near_mode(krug))
 
 
 def umolch_text(text: str) -> str:
@@ -148,10 +174,13 @@ def build(krug: int, rows: list, chosen: dict, harj: dict, goals: dict, cnt: dic
         "## (а) Новая опора, чтение А: цель / факт / отклонение\n\n" + "\n".join(who) + "\n\n" + table(["h", "окно", "цель", "факт", "откл,%", "статус"], a_rows),
         "## (б) Старая опора, чтение А (без пересчёта)\n\n```\n" + "\n".join(legend) + "\n```\n\n" + table(["пара", "окно", "цель", "факт", "откл,%", "статус"], b_rows),
         "## (в) Чтение Б рядом (для тех же пар)\n\n" + table(["пара", "full А", "full Б", "2019"], v_new + v_old),
-        "## (г) Рядом\n\n" + NOTES.get(krug, "") + "\n\n" + table(["h", "строка", "full А", "2019", "dev"], near_rows(rows, chosen, harj, goals, stage_hs, wide=krug >= 9)),
+        "## (г) Рядом\n\n" + NOTES.get(krug, "") + "\n\n" + table(["h", "строка", "full А", "2019", "dev"], near_k(krug, rows, chosen, harj, goals, stage_hs)),
         f"## (д) Попытки\n\nПопыток нарастающим итогом: {d['popytki']}; повторных просмотров: {d['povtory']}; запусков открытия: {d['zapuski']}.",
         "## (е) dev кандидатов (лучшая форма ступени)\n\n" + table(["ступень", "h", "форма", "dev"], e_rows)]
+    if krug >= 11:  # круг 11: (ж) по шести опорам, умолчания — (з); раздел «рядом» (г) — круга 11 (`st36_report`)
+        from . import st36_report
+        parts.append(st36_report.six_section(rows, chosen, goals, dev_k14))
     if umolch is not None:
-        parts.append("## (ж) Умолчания, принятые без владельца\n\n" + umolch_text(umolch))
+        parts.append(f"## ({'з' if krug >= 11 else 'ж'}) Умолчания, принятые без владельца\n\n" + umolch_text(umolch))
     text = "\n\n".join(parts) + "\n"
     return {f"STUPENI_K{krug}.csv": stup, f"VYBOR_K{krug}.csv": vyb, f"OTCHET_KRUG_{krug}.md": text}
