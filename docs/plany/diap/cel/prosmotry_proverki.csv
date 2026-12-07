@@ -14,3 +14,4 @@ v,vremya,kto,chto_chital,zachem,poshlo_v_pravila
 1,2026-12-07 22:00,analitik (C20o ponyatnost),vorota.csv (otkrytiya 30-38); otchet.md; luchshij.md,ocenka krugov 12-14: sverka chisel zhurnala s vorota.csv (krugi/c14_ocenka_ponyatnost.md),net
 1,2026-12-07 22:00,analitik (C20o kod),vorota/36: opisanie; pozicii; dni; sdelki; vorota.csv (36-38); ustoj_prosmotry.csv (sosedi 1050); luchshij.md; otchet.md,ocenka krugov 12-14: sosedi kodom protiv fajla; kratnost pozicij (krugi/c14_ocenka_kod.md),net
 1,2026-12-07 22:35,dirizher,vorota/33 i vorota/36: dni,sverka utverzhdeniya analitika: korrelyaciya dnevnogo rezultata otkrytij 33 i 36 na proverke 0.83,net
+1,2026-12-07 23:20,analitiki (C22: chisla; otbor; ponyatnost; kod),vorota/1-38: dni; vorota/33; 36: sdelki; pozicii; opisanie; vorota.csv; ustoj_prosmotry.csv; otchet.md; luchshij.md; luchshij_S5_gody.csv,itogovaya ocenka krugov 12-14 (tolko ball),net
