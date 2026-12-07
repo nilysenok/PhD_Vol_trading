@@ -14,7 +14,9 @@ from .shirota import BUMAGI
 
 SUTKI = 86400 * 10 ** 9      # как `vnutridnevnye.SUTKI` (модуль подключается в `vnutridnevnye`, поэтому свой)
 STORONY = ("verh", "niz")
-MNOZHITEL = {"VTBR": 5000.0}       # цена в данных ×5000 (DANNYE.md, раздел 6): оборот в рублях = закрытие × объём / 5000
+MNOZHITEL = {"VTBR": 5000.0}       # цена в данных ×5000 (DANNYE.md, раздел 6): оборот в рублях = закрытие × объём / 5000 — пока объём в старых акциях
+KONSOLIDACIYA_VTBR = "2024-07-15"  # начало торгов консолидированными акциями ВТБ 5000:1: с этой даты объём в новых акциях, делитель не нужен. Требует подтверждения фактом (первичный источник; сеть не использовалась)
+KONSOLIDACIYA_NS = np.datetime64(KONSOLIDACIYA_VTBR, "ns").astype(np.int64)
 
 
 @dataclass(frozen=True)
@@ -47,8 +49,10 @@ def proverit(p, imya, v):
 
 def _mediany(ryad, okno, k):
     """Медиана оборота (закрытие без поправки × объём / k) по `okno` барам перед каждым баром ряда; строка n — перед несуществующим следующим баром (для дня позже конца ряда).
+    k — делитель для баров до консолидации (`KONSOLIDACIYA_VTBR`), на барах с даты консолидации делителя нет (объём в новых акциях).
     NaN — нет окна или объём не определён."""
-    x = np.r_[ryad.craw * ryad.v / k, np.nan]
+    kb = np.where(ryad.t < KONSOLIDACIYA_NS, k, 1.0) if k != 1.0 else 1.0
+    x = np.r_[ryad.craw * ryad.v / kb, np.nan]
     w = np.full((len(x), okno), np.nan)
     if len(x) > okno:
         w[okno:] = sliding_window_view(x, okno)[:len(x) - okno]            # строка j — x[j−okno:j]
