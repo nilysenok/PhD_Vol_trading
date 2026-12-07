@@ -86,12 +86,35 @@ def test_znacheniya_razryv_otkr_vne_dopuska(blok):
         karta("razryv_otkr", blok=blok)
 
 
-def test_sila_s1_tolko_z_s2_tolko_polosa():
+SILY_RO_S2 = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh")     # допустимые у S2 блока razryv_otkr после K42
+SILY_ESCHE = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", "x")
+
+
+def _zagruzit(imya, sila_s1, sila_s2):
+    return variant.iz_slovarya({"id": "n", "S1": K.pravila_d(imya, BL[imya](sila_s1)), "S2": K.pravila_d(imya, BL[imya](sila_s2)), "den": "osnovnaya"})
+
+
+def test_dopustimye_sily_po_strategiyam():
+    """Контракт после K42: nochnoj — S1 только z, S2 только polosa; razryv_otkr — S1 только z, S2 любая из SILY_RO_S2. Остальное и неизвестное — ошибка."""
     for imya in BL:
-        with pytest.raises(variant.VariantOshibka):
-            variant.iz_slovarya({"id": "n", "S1": K.pravila_d(imya, BL[imya]("polosa")), "S2": K.pravila_d(imya, BL[imya]("polosa")), "den": "osnovnaya"})
-        with pytest.raises(variant.VariantOshibka):
-            variant.iz_slovarya({"id": "n", "S1": K.pravila_d(imya, BL[imya]("z")), "S2": K.pravila_d(imya, BL[imya]("z")), "den": "osnovnaya"})
+        for sila in SILY_ESCHE:                                  # S1: допустима только z (S2 при этом допустима)
+            if sila == "z":
+                assert _zagruzit(imya, sila, "polosa") is not None
+            else:
+                with pytest.raises(variant.VariantOshibka):
+                    _zagruzit(imya, sila, "polosa")
+        dop_s2 = ("polosa",) if imya == "nochnoj" else SILY_RO_S2
+        for sila in SILY_ESCHE:                                  # S2: допустимы только перечисленные
+            if sila in dop_s2:
+                assert _zagruzit(imya, "z", sila) is not None
+            else:
+                with pytest.raises(variant.VariantOshibka):
+                    _zagruzit(imya, "z", sila)
+        with pytest.raises(variant.VariantOshibka):              # прежняя проверка: polosa у обеих и z у обеих при запрете
+            _zagruzit(imya, "polosa", "polosa")
+    assert _zagruzit("razryv_otkr", "z", "z").S2.razryv_otkr.sila == "z"
+    with pytest.raises(variant.VariantOshibka):
+        _zagruzit("nochnoj", "z", "z")
 
 
 def test_hesh_vklyuchaet_blok_a_null_ne_vhodit():

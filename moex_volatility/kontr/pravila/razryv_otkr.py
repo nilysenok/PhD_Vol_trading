@@ -9,12 +9,12 @@ from typing import Optional
 
 import numpy as np
 
-from . import polosa_10m as p10, razryv_indeks as ri, vnutridnevnye as vn
+from . import podtverzhdenie as pt, polosa_10m as p10, polosa_doh as pd_, razryv_indeks as ri, vnutridnevnye as vn
 from .shirota import BUMAGI
 
-SILY = ("z", "polosa", "polosa_razryva", "polosa_10m")
-SILA_SID = {"S1": ("z",), "S2": ("polosa", "polosa_razryva", "polosa_10m")}      # K30: у S2 добавлено `polosa_razryva`; K41: `polosa_10m`
-BEZ_POLOSY = ("polosa", "polosa_10m")                                # силы, при которых `maks`, `otnositelno_indeksa`, `otn_10` не определены
+SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh")
+SILA_SID = {"S1": ("z",), "S2": ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh")}      # K30: у S2 добавлено `polosa_razryva`; K41: `polosa_10m`; K42: `polosa_doh` и `z` (круг 28: тот же вход, другой выход)
+BEZ_POLOSY = ("polosa", "polosa_10m", "polosa_doh")                  # силы, при которых `maks`, `otnositelno_indeksa`, `otn_10` не определены
 
 
 @dataclass(frozen=True)
@@ -30,12 +30,16 @@ class RazryvOtkr:
     otnositelno_indeksa: Optional[bool] = None  # K37: null | true — разрыв за вычетом разрыва индекса (в хэш при null не входит)
     otn_10: Optional[bool] = None           # K38: null | true — разрыв относительно индекса на баре 10:00 (в хэш при null не входит)
     vnutri: Optional[float] = None          # K41: null | число ≥ 0 (только при sila = polosa) — вчерашнее закрытие внутри полосы шириной vnutri (в хэш при null не входит)
+    podtverzhdenie: Optional[bool] = None   # K42: null | true — вход после подтверждения баром, следующим за баром сигнала (в хэш при null не входит)
 
 
 DOPUSTIMO = {
-    "razryv_otkr.sila": "z (только S1): z = ln(O / C(D−1)) / σ, длинная при z < −porog, короткая при z > porog | polosa (только S2): O ≤ SMA − porog·σ_C (длинная), O ≥ SMA + porog·σ_C (короткая), по okno закрытиям дней ≤ D−1 | polosa_razryva (только S2, K30): G = ln(O / C(D−1)), длинная при G(D) ≤ M − porog·S, короткая при G(D) ≥ M + porog·S, M и S (ddof = 1) по okno последним определённым G раньше D | "
-                          "polosa_10m (только S2, K41): SMA и σ (ddof = 1) по okno закрытиям 10-минутных баров основной сессии до дня D; O строго ниже SMA − porog·σ — длинная, выше SMA + porog·σ — короткая",
+    "razryv_otkr.sila": "z (S1; с K42 и S2 — тот же вход, другой выход): z =ln(O / C(D−1)) / σ, длинная при z < −porog, короткая при z > porog | polosa (только S2): O ≤ SMA − porog·σ_C (длинная), O ≥ SMA + porog·σ_C (короткая), по okno закрытиям дней ≤ D−1 | polosa_razryva (только S2, K30): G = ln(O / C(D−1)), длинная при G(D) ≤ M − porog·S, короткая при G(D) ≥ M + porog·S, M и S (ddof = 1) по okno последним определённым G раньше D | "
+                          "polosa_10m (только S2, K41): SMA и σ (ddof = 1) по okno закрытиям 10-минутных баров основной сессии до дня D; O строго ниже SMA − porog·σ — длинная, выше SMA + porog·σ — короткая | "
+                          "polosa_doh (только S2, K42): r(d) = C(d) / C(d−1) − 1, m и σ (ddof = 1) по okno значениям r(D−okno)…r(D−1), g = O / C(D−1) − 1; g < m − porog·σ — длинная, g > m + porog·σ — короткая (строго)",
     "razryv_otkr.okno": "целое 5..250 — окно σ или SMA и σ_C, дней (при sila = polosa_10m — число 10-минутных баров)",
+    "razryv_otkr.podtverzhdenie": "null или true (K42; несовместимо с otn_10, stop) — бар подтверждения — следующий за первым баром дня: закрытие в сторону возврата (покупка — выше его открытия) и цель cel в барах сигнала и подтверждения не достигнута; "
+                                  "вход — по закрытию бара подтверждения (закрытие t) либо по открытию следующего бара; цель — с бара после бара входа (закрытие t) либо с бара входа; maks_signalov считает сигналы до подтверждения",
     "razryv_otkr.vnutri": "null или число ≥ 0 (K41; только при sila = polosa) — сигнал polosa дополнительно требует |C(D−1) − SMA| ≤ vnutri·σ_C (та же полоса, граница включена)",
     "razryv_otkr.porog": "число > 0 — S1: порог z; S2: k полосы",
     "razryv_otkr.cel": "null или число (0, 1] — доля разрыва, при закрытии которой выход по уровню U = O + cel·(C(D−1) − O)",
@@ -56,7 +60,7 @@ def proverit(p, imya, v):
         return
     d = f"{imya}.razryv_otkr"
     vn.oshibki(p, d, v, "razryv_otkr")
-    v(r.sila in SILY and (imya not in SILA_SID or r.sila in SILA_SID[imya]), f"{d}.sila: {r.sila!r} (у S1 только z, у S2 только polosa или polosa_razryva)")
+    v(r.sila in SILY and (imya not in SILA_SID or r.sila in SILA_SID[imya]), f"{d}.sila: {r.sila!r} (у S1 только z, у S2 z, polosa, polosa_razryva, polosa_10m или polosa_doh)")
     v(5 <= r.okno <= 250, f"{d}.okno: {r.okno} вне 5..250")
     v(math.isfinite(r.porog) and r.porog > 0, f"{d}.porog: {r.porog!r}")
     v(r.cel is None or (math.isfinite(r.cel) and 0 < r.cel <= 1), f"{d}.cel: {r.cel!r} вне (0, 1]")
@@ -71,6 +75,8 @@ def proverit(p, imya, v):
     v(r.otn_10 is None or (r.sila not in BEZ_POLOSY and r.otnositelno_indeksa is None and r.maks is None and r.stop is None),
       f"{d}.otn_10: при sila = polosa, otnositelno_indeksa, maks, stop не определено")
     v(r.vnutri is None or (math.isfinite(r.vnutri) and r.vnutri >= 0 and r.sila == "polosa"), f"{d}.vnutri: {r.vnutri!r} (число ≥ 0, только при sila = polosa)")     # K41
+    v(r.podtverzhdenie is None or r.podtverzhdenie is True, f"{d}.podtverzhdenie: {r.podtverzhdenie!r} (true либо null)")        # K42
+    v(r.podtverzhdenie is None or (r.otn_10 is None and r.stop is None), f"{d}.podtverzhdenie: при otn_10, stop не определено")
 
 
 def polosa_razryva(g, okno):
@@ -126,6 +132,8 @@ def signal(vh, d, r, ind=None):
         return dl & sog, kr & sog
     if r.sila == "polosa_10m":                                       # K41: полоса по закрытиям 10-минутных баров до дня D
         return p10.storony(O, *p10.polosa(vh, d, r.okno), r.porog)
+    if r.sila == "polosa_doh":                                       # K42: полоса по дневным доходностям дней до D; g = O / C(D−1) − 1
+        return pd_.storony(O / np.r_[np.nan, d.cl[:-1]] - 1.0, *pd_.polosa(d.cl, r.okno), r.porog)
     sma, sd = vn.polosa(d.cl, r.okno)
     dl, kr = O <= sma - r.porog * sd, O >= sma + r.porog * sd
     if r.vnutri is not None:                                         # K41: вчерашнее закрытие внутри той же полосы шириной vnutri (граница включена)
@@ -167,19 +175,25 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         if f < razgon or not dop[0 if s > 0 else 1][f] or (r.otn_10 and e == 1 and f + 1 > l):
             continue
         ie = f if e == 0 else f + 1
-        x = l if r.vyhod_vremya is None else vn.bar_vremeni(d, k, vn.vremya(r.vyhod_vremya))
-        x = max(f if x is None else x, ie)
-        ix, px = x, vh.c[x]
+        pe, sdvig_U = None, (1 if r.otn_10 else 0)
         cp = d.cl[k - 1]
         U = W = None
         if r.cel is not None:
             U = vh.o[f] * math.exp(-r.cel * g10[k]) if r.otn_10 else vh.o[f] + r.cel * (cp - vh.o[f])
+        if r.podtverzhdenie:                                         # K42: вход после бара подтверждения (`podtverzhdenie.py`); нет подтверждения — сделки нет
+            pod = pt.vhod(vh, f, l, s, U, e)
+            if pod is None:
+                continue
+            ie, pe, sdvig_U = pod
+        x = l if r.vyhod_vremya is None else vn.bar_vremeni(d, k, vn.vremya(r.vyhod_vremya))
+        x = max(f if x is None else x, ie)
+        ix, px = x, vh.c[x]
         if r.stop is not None:                                       # K36: W = O·(1 − s·stop·|g|), g = O / C(D−1) − 1
             W = vh.o[f] * (1.0 - s * r.stop * abs(vh.o[f] / cp - 1.0))
-        hit = urovni(vh, ie, x, s, U, W, 1 if r.otn_10 else 0)
+        hit = urovni(vh, ie, x, s, U, W, sdvig_U)
         if hit is not None:
             ix, px = hit
-        out.append((ie, vh.o[ie], ix, px, s))
+        out.append((ie, vh.o[ie] if pe is None else pe, ix, px, s))
     return out
 
 
