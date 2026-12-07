@@ -7,10 +7,10 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from . import st7_har, st10_har, st12_har, tabl_gp, tabl_k7_md
+from . import st7_har, st10_har, st12_har, st24_md, tabl_gp, tabl_k7_md
 from .consts import EPS, FIXED, NS, OWN_NAMES, RANGES
 from .st14_stages import K_SEL
-from .tabl_cfg import BLOCK, H1, SPRAVKA, VECHER
+from .tabl_cfg import BLOCK, H1, OPIS, SPRAVKA, VECHER
 from .tabl_fmt import num
 from .tabl_gp import PARAMS
 from .tabl_refs import FORM_REF, Refs
@@ -183,6 +183,45 @@ def direct(m: dict, stupeni, R: Refs) -> str:
     return "\n\n".join(out)
 
 
+def opora_rows(m: dict):
+    """Строки таблицы «опора / итог / HAR-J» (`st24_opora`, csv рядом с описанием); нет файла — None, но для боевого пути описания файл обязателен. Версия итога не совпала с m — ошибка."""
+    if not m.get("opis"):
+        return None
+    p = Path(m["opis"]).with_name(st24_md.CSV_NAME)
+    if not p.exists():
+        if Path(m["opis"]).resolve() == Path(OPIS).resolve():
+            raise ValueError(f"{p.name}: нет файла; сначала `st24_opora --write`")
+        return None
+    rows = st24_md.parse_csv(p.read_text(encoding="utf-8"))
+    for h, part in m["parts"].items():
+        r = st24_md.pick(rows, "versiya", h)
+        if r is None or (r["stupen"], r["forma"]) != (part["stupen"], part["forma"]):
+            raise ValueError(f"{p.name}: версия h{h} не совпала с версией описания; пересобрать `st24_opora --write`")
+    return rows
+
+
+def opora_line(rows: list, h: int, stupeni) -> str:
+    """Строка по горизонту: опора без деревьев против итоговой версии на full и 2019 (числа таблицы); если опора на full лучше — причина по строке справки в STUPENI."""
+    o, v = st24_md.pick(rows, "opora", h), st24_md.pick(rows, "versiya", h)
+    of, vf, o9, v9 = (st24_md.f4(x) for x in (o["full"], v["full"], o["t19"], v["t19"]))  # опора и версия: full и 2019
+    s = f"- На h{h} опора без деревьев на full {verdict_word(vf, of)} итоговой версии ({of} против {vf}), на {st24_md.T19} {verdict_word(v9, o9)} ({o9} против {v9})"
+    if h == H1 or f4(of) >= f4(vf):
+        return s + "."
+    r = stupeni_row(stupeni, SPRAVKA, o["forma"], h)
+    why = [("эта пара — справка, в выбор версий справки не входят" if r["spravka"] == "да" else ""),
+           (f"условие отбора не выполнено: {r['prichina_otkaza']}" if r["prichina_otkaza"] else "по условиям отбора отказа нет")]
+    return s + "; " + "; ".join(x for x in why if x) + f" (строка справки в {Path(stupeni).name})."
+
+
+def opora_section(rows: list, stupeni) -> str:
+    """Две фразы о вкладе опоры и деревьев, строки по горизонтам и таблица из построителя `st24_md` (без названий ступеней — они в приложении Б)."""
+    head = ("На h5 и h22 основную точность даёт HAR-опора, деревья вносят поправку. Рядом — опора без деревьев, итоговая версия и базовая HAR-J по трём горизонтам, "
+            f"на full и на {st24_md.T19} (меньше — лучше).")
+    if st24_md.pick(rows, "sravn", max(st24_md.HS)):
+        head += f" Строка сравнения — прежняя версия h22 по правилу блока {BLOCK} (деревья с усадкой к опоре)."
+    return "\n\n".join(["### Опора и деревья: что даёт каждая часть", head, "\n".join(opora_line(rows, h, stupeni) for h in st24_md.HS), st24_md.tables_block(rows)])
+
+
 def ranges(m: dict) -> str:
     n_in, n_all, bad = m["gp"]["pairs"]
     word = "все внутри диапазонов" if not bad else "вне диапазонов: " + ", ".join(f"h{h} {y}" for h, y in bad)
@@ -206,7 +245,10 @@ def caveats(m: dict) -> str:
 
 def text(m: dict, stupeni, refs: Refs | None = None) -> str:
     R = refs or Refs()
-    body = [head(m), general(m, R), by_horizon(m, R), direct(m, stupeni, R), ranges(m), caveats(m)]
+    op = opora_rows(m)
+    direct_md = direct(m, stupeni, R) + (("\n\n" + opora_section(op, stupeni)) if op else "")
+    body = [head(m), general(m, R), by_horizon(m, R), direct_md, ranges(m), caveats(m)]
     vers = "\n".join(f"- h{h}: ступень `{p['stupen']}`, форма `{p['forma']}`, {tabl_k7_md.KIND[p['kind']]}" for h, p in m["parts"].items())
+    vers += "".join(f"\n- {st24_md.LABEL[r['kind']]} h{r['h']}: ступень `{r['stupen']}`, форма `{r['forma']}`" for r in (op or []) if r["kind"] in ("opora", "sravn"))
     body += ["## Приложение А. Ссылки на код: файл:строка\n\n" + R.appendix(), "## Приложение Б. Версии по горизонтам\n\n" + vers]
     return "\n\n".join(body) + "\n"

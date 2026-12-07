@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from . import ocenka, otchet_metrika as M, otchet_popytki as P, sravn_core as C, sravn_data as D, sravn_md as SM, st22_pravilo as R, st22_stages as S
+from . import ocenka, otchet_metrika as M, otchet_popytki as P, sravn_core as C, sravn_data as D, sravn_md as SM, st22_pravilo as R, st22_reshenie as RZ, st22_stages as S
 from .consts import STAGES
 from .otchet_tablicy import num, to_csv
 
@@ -53,14 +53,19 @@ def stupeni_csv(rows: list) -> str:
                           "да" if r["dopusk"] else "нет", r["why"], "да" if r["spravka"] else ""] for r in rows])
 
 
-def vybor_csv(rows: list, chosen: dict) -> str:
+def vybor_csv(rows: list, chosen: dict, decision: dict | None = None, rule: dict | None = None) -> str:
+    """`decision` (файл решения владельца) — выбранная пара горизонта из него, пара правила — второй строкой `po_pravilu`, плюс столбец `osnovanie`; без решения — прежний вид."""
+    def base_of(h):
+        hr = [r for r in rows if r["h"] == h]
+        return [h, len(hr), sum(r["dopusk"] and not r["spravka"] for r in hr)]
+    head = ["h", "otkryto_par", "dopushcheno_ne_spravok", "status", "stupen", "forma", "M17_dev", "M17_full", "M17_2019", "otnoshenie_full_k_HARJ_pct", "planka"]
+    if decision:
+        return to_csv(head + [RZ.OSNOVANIE_HEAD], RZ.vybor_rows(base_of, chosen, rule or {}, decision))
     out = []
     for h in R.HS:
-        c, hr = chosen[h], [r for r in rows if r["h"] == h]
-        n_ok = sum(r["dopusk"] and not r["spravka"] for r in hr)
-        base = [h, len(hr), n_ok]
-        out.append(base + (["vybrana", c["stupen"], c["forma"], num(c["dev"]), num(c["full"]), num(c["t19"]), num(c["otn"], 2), c["planka"]] if c else ["net_dopushchennyh", "", "", "", "", "", "", ""]))
-    return to_csv(["h", "otkryto_par", "dopushcheno_ne_spravok", "status", "stupen", "forma", "M17_dev", "M17_full", "M17_2019", "otnoshenie_full_k_HARJ_pct", "planka"], out)
+        c = chosen[h]
+        out.append(base_of(h) + (["vybrana", c["stupen"], c["forma"], num(c["dev"]), num(c["full"]), num(c["t19"]), num(c["otn"], 2), c["planka"]] if c else ["net_dopushchennyh", "", "", "", "", "", "", ""]))
+    return to_csv(head, out)
 
 
 def series_x(stage: str, form: str, h: int, root):
@@ -87,11 +92,14 @@ def prev_h1(pop: list, root, goals: dict) -> dict | None:
     return {"full": m["full"], "t19": m["t19"]}
 
 
-def md_text(krug: int, rows: list, chosen: dict, ps: dict, h1: dict | None, goals: dict, cnt: dict) -> str:
+def md_text(krug: int, rows: list, chosen: dict, ps: dict, h1: dict | None, goals: dict, cnt: dict, extra: dict | None = None) -> str:
+    """`extra` — решение владельца (`st22_reshenie`): rule {h: строка правила | None}, ps_rule {h: (p, …)}, phrase, bez (таблица «без 2022 года»); без него текст прежний побайтно."""
+    extra = extra or {}
     t1 = ["| h | XGBoost | HAR-J | разница, % | p |", "|---|---|---|---|---|"]
     for h in R.HS:
         c = chosen[h]
         t1.append(f"| {h} | {num(c['full'])} | {num(R.HARJ[h])} | {num(c['otn'] - 100.0, 2)} | {SM.fp(ps[h][0])} |" if c else f"| {h} | нет допущенных пар | | | |")
+    t1 += [f"| {h} по правилу | {num(r['full'])} | {num(R.HARJ[h])} | {num(r['otn'] - 100.0, 2)} | {SM.fp(extra['ps_rule'][h][0])} |" for h, r in extra.get("rule", {}).items() if r]
     t6 = ["| h | версия | full | цель | 2019 | цель |", "|---|---|---|---|---|---|",
           f"| 1 | {PREV_H1[0]} · {PREV_H1[1]} (прежняя, не пересчитывалась) | " + (f"{num(h1['full'])} | {num(goals[('full', 1)])} | {num(h1['t19'])} | {num(goals[('test2019', 1)])} |" if h1 else "нет в POPYTKI.csv | | | |")]
     t6 += [f"| {h} | {c['stupen']} · {c['forma']} | {num(c['full'])} | {num(goals[('full', h)])} | {num(c['t19'])} | {num(goals[('test2019', h)])} |" if c else f"| {h} | нет допущенных пар | | | | |" for h in R.HS for c in [chosen[h]]]
@@ -107,9 +115,9 @@ def md_text(krug: int, rows: list, chosen: dict, ps: dict, h1: dict | None, goal
     return "\n\n".join([
         f"# Круг {krug} XGBoost по тикерам (h5, h22): отчёт\n\nСтатус: разработка и тест 2019–2025 по правилу круга 7 (запись X-021); числа full и 2019 — потолок: выбор по dev среди допущенных, "
         f"но открыто пар {len({(r['stupen'], r['forma']) for r in rows})}; поправка на число попыток не применена. Мера — М17 full (строгое окно) / HAR-J K11.Jl15.",
-        "\n".join(t1), ver, "Шесть чисел против целей (h1 — прежняя версия):\n\n" + "\n".join(t6),
+        "\n".join(t1), ver] + ([extra["phrase"]] if extra else []) + ["Шесть чисел против целей (h1 — прежняя версия):\n\n" + "\n".join(t6),
         f"Попыток (пар, открытых на full и 2019): {cnt['popytki']}; повторных просмотров: {cnt['povtory']}; запусков открытия: {cnt['zapuski']}.",
-        f"Остановка круга (п. 4 блока: выбранные пары обоих горизонтов берут планку 3 %): {'да' if stop else 'нет'}.",
+        f"Остановка круга (п. 4 блока: выбранные пары обоих горизонтов берут планку 3 %): {'да' if stop else 'нет'}."] + ([extra["bez"]] if extra else []) + [
         "\n".join(top)]) + "\n"
 
 
@@ -127,6 +135,20 @@ def build7(ctx: P.Ctx, krug: int, log=print) -> dict:
         raise Refusal(f"прогноз формы не готов у {bad} (слой — нет столбца f_<форма>; прочие — нет остатков Т2в); full не открыт")
     rows = rows7(evaluate7(cnt["stupeni"], ctx.cells, log, forms), goals)
     chosen = R.choose(rows)
+    decision = RZ.read(ctx.krug_dir(krug) / RZ.FILE)  # решение владельца: отказ до записи, если пара не годится
+    rule = {}
+    if decision:
+        chosen, rule = RZ.apply(decision, rows, chosen, cnt["pop"])
     ps = {h: p_two(chosen[h], ctx.cells) if chosen[h] else (float("nan"), float("nan")) for h in R.HS}
-    return {"STUPENI.csv": stupeni_csv(rows), "VYBOR.csv": vybor_csv(rows, chosen),
-            f"OTCHET_KRUG_{krug}.md": md_text(krug, rows, chosen, ps, prev_h1(cnt["pop"], ctx.cells, goals), goals, cnt)}
+    extra = decision_extra(decision, rule, chosen, cnt, ctx) if decision else None
+    return {"STUPENI.csv": stupeni_csv(rows), "VYBOR.csv": vybor_csv(rows, chosen, decision, rule),
+            f"OTCHET_KRUG_{krug}.md": md_text(krug, rows, chosen, ps, prev_h1(cnt["pop"], ctx.cells, goals), goals, cnt, extra)}
+
+
+def decision_extra(decision: dict, rule: dict, chosen: dict, cnt: dict, ctx: P.Ctx) -> dict:
+    """Добавки отчёта при решении владельца: p пары «по правилу», фраза об основании, таблица «без 2022 года» (h1 — прежняя версия, если пара открыта; h5, h22 — выбранные)."""
+    h1_open = RZ.opened(cnt["pop"], *PREV_H1)
+    final = {1: PREV_H1 if h1_open else None, **{h: (chosen[h]["stupen"], chosen[h]["forma"]) if chosen[h] else None for h in R.HS}}
+    wins = RZ.compare_final(final, lambda st, f, h: series_x(st, f, h, ctx.cells), load_harj)
+    ps_rule = {h: p_two(r, ctx.cells) for h, r in rule.items() if r}
+    return {"rule": rule, "ps_rule": ps_rule, "phrase": RZ.phrase(decision, rule), "bez": RZ.bez2022_md(wins, final)}

@@ -16,7 +16,7 @@ import sys
 from contextlib import ExitStack
 from unittest import mock
 
-from . import otchet_odnost, otchet_popytki as P, otchet_run, otchet_svodka, sravn_core as C, st9_otchet, st13_otchet, st14_otchet, st22_read, st22_report as RP, st22_stages as S
+from . import otchet_odnost, otchet_popytki as P, otchet_run, otchet_svodka, sravn_core as C, st9_otchet, st13_otchet, st14_otchet, st22_read, st22_report as RP, st22_reshenie as RZ, st22_stages as S
 from .st22_pravilo import HS
 
 FIRST_KRUG = 7
@@ -31,6 +31,7 @@ def st22_register_all() -> None:
 def precheck_recorded(ctx, krug: int, planned=()) -> None:
     """Отказ ДО любой записи (POPYTKI.csv, PROSMOTRY.csv), если прогноз формы не готов у уже записанной пары круга ≤ N или у планируемой: тот же предикат, что у `RP.build7`.
     Баг 05.12.2026 20:04: отказ `build7` наступал после записи 242 попыток."""
+    RZ.precheck(ctx.krug_dir(krug) / RZ.FILE, P.counts(ctx, krug)["pop"])  # решение владельца (X-025): файл и открытость пары
     pairs = [(r["stupen"], r["forma"]) for r in P.counts(ctx, krug)["pop"]] + list(planned)
     bad = S.unready_pairs(pairs, ctx.cells)
     if bad:
@@ -71,7 +72,7 @@ def make_register(formy):
 
 def harj_precheck() -> None:
     """Ряды HAR-J читаются (sha256 сверен) ДО записи попыток: иначе отказ после записи."""
-    for h in HS:
+    for h in (1, *HS):  # h1 — для таблицы «без 2022 года» (решение владельца X-025)
         RP.load_harj(h)
 
 
@@ -82,7 +83,10 @@ def run_krug(argv: list, formy) -> int:
             st.enter_context(mock.patch.object(obj, name, val))
         harj_precheck()
         if "--peresobrat" in argv and "--krug" in argv[:-1] and argv[argv.index("--krug") + 1].isdigit():  # `otchet_run.peresobrat` пишет PROSMOTRY.csv до `build`
-            precheck_recorded(P.Ctx(), int(argv[argv.index("--krug") + 1]))
+            ctx, krug = P.Ctx(), int(argv[argv.index("--krug") + 1])
+            precheck_recorded(ctx, krug)
+            if (ctx.krug_dir(krug) / RZ.FILE).exists():  # решение владельца (X-025): пробная сборка без записи — отказ наступает до строк в PROSMOTRY.csv
+                RP.build7(ctx, krug, log=lambda *_: None)
         return otchet_run.main(argv)
 
 
