@@ -1,0 +1,142 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+..........FFF........................................................... [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+.......................................................................F [ 92%]
+....................................................F................... [ 96%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+__________________ test_real_versions_are_those_of_the_round ___________________
+
+    @needs
+    def test_real_versions_are_those_of_the_round():
+>       assert [D.version(h) for h in (1, 5, 22)] == [("T12_18gp12", "T2c30"), ("T12_20v100", "T2c30"), ("T19u25", "T2a")]
+E       AssertionError: assert [('T12_18gp12...v100', 'T2a')] == [('T12_18gp12...9u25', 'T2a')]
+E         
+E         At index 2 diff: ('T12_20v100', 'T2a') != ('T19u25', 'T2a')
+E         Use -v to get more diff
+
+tests/test_gl3v_xgbtik_sravn_k7_version.py:59: AssertionError
+___________________ test_chapter_3_files_match_a_fresh_build ___________________
+
+    @needs
+    def test_chapter_3_files_match_a_fresh_build():
+        r = fresh(["--check"])
+>       assert r.returncode == 0 and "файлы совпали" in r.stdout, (r.stdout + r.stderr)[-1500:]
+E       AssertionError: h1 full: строк 39475, М17 0.380792
+E         h1 test2019: строк 4284, М17 0.269832
+E         h5 full: строк 39407, М17 0.672618
+E         h5 test2019: строк 4284, М17 0.372550
+E         h22 full: строк 39118, М17 0.776292
+E         h22 test2019: строк 4284, М17 0.430512
+E         сверка: расходятся ['xgb_tik_h22_full.parquet', 'xgb_tik_h22_test2019.parquet', 'PO_GODAM.csv', 'TIKERY.csv', 'PO_GODAM.md', 'TIKERY.md', 'RYADY.md']
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/Library/Developer/CommandLineTools/usr/bin/python3', '-W', 'ignore', '-m', 'models_v2.gl3v.xg...', 'xgb_tik_h22_test2019.parquet', 'PO_GODAM.csv', 'TIKERY.csv', 'PO_GODAM.md', 'TIKERY.md', 'RYADY.md']\n", stderr='').returncode
+
+tests/test_gl3v_xgbtik_sravn_k7_version.py:65: AssertionError
+_____________________ test_sravnenie_matches_otchet_krug_7 _____________________
+
+    @needs
+    def test_sravnenie_matches_otchet_krug_7():
+        r = fresh(["--check-otchet"])
+>       assert r.returncode == 0 and r.stdout.count("совпало") == 2, (r.stdout + r.stderr)[-1500:]
+E       AssertionError: совпало h5: XGBoost 0,672618 / 0,6726, HAR-J 0,725761 / 0,7258, разница % -7,32 / -7,33, p 0,05766 / 0,05766  (SRAVNENIE.csv / OTCHET_KRUG_7.md)
+E         РАСХОЖДЕНИЕ h22: XGBoost 0,779526 / 0,7763, HAR-J 0,884785 / 0,8848, разница % -11,90 / -12,26, p 0,1522 / 0,1888  (SRAVNENIE.csv / OTCHET_KRUG_7.md)
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/Library/Developer/CommandLineTools/usr/bin/python3', '-W', 'ignore', '-m', 'models_v2.gl3v.xg...AR-J 0,884785 / 0,8848, разница % -11,90 / -12,26, p 0,1522 / 0,1888  (SRAVNENIE.csv / OTCHET_KRUG_7.md)\n', stderr='').returncode
+
+tests/test_gl3v_xgbtik_sravn_k7_version.py:71: AssertionError
+______________ test_shrink_cells_equal_source_cells_independently ______________
+
+real = ({1: ('T12_18gp12', 'T2c30'), 5: ('T12_20v100', 'T2c30'), 22: ('T12_20v100', 'T2a')}, {'KOEF_OPORY_TIK.csv': 'h,якорь,..."все параметры, все пары (h, якорь)",—,все,"пара (h, якорь)",—,—,—,—,27,—,27,да,проверка кодом по каждой паре\n', ...})
+
+    def test_shrink_cells_equal_source_cells_independently(real):
+        v, _ = real
+        stage = v[22][0]
+        for y in YEARS:
+            for t in H.TICKERS:
+                u, s = meta(stage, t, 22, y), meta(facts_stage(stage), t, 22, y)
+>               assert (u["params"], u["n_estimators"], u["point"], u["source_key"]) == (s["params"], s["n_estimators"], s["point"], s["key"]), (t, y)
+E               KeyError: 'source_key'
+
+tests/test_gl3v_xgbtik_tabl_k7_real.py:96: KeyError
+_____________ test_check_writes_nothing_and_files_are_in_tabl_dir ______________
+
+    def test_check_writes_nothing_and_files_are_in_tabl_dir():
+        before = {p.name: (p.stat().st_mtime_ns, p.stat().st_size) for p in tabl_cfg.OUT.glob("*")} if tabl_cfg.OUT.exists() else {}
+>       rc = tabl_run.main(["--check"])
+
+tests/test_gl3v_xgbtik_tabl_real.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models_v2/gl3v/xgbtik/tabl_run.py:100: in main
+    files, label = tabl_k7.build(versions), "версии " + ", ".join(f"h{h}: {s} · {f}" for h, (s, f) in versions.items())
+models_v2/gl3v/xgbtik/tabl_k7.py:120: in build
+    opis: tabl_opis.text(m, stupeni, refs)}
+models_v2/gl3v/xgbtik/tabl_opis.py:248: in text
+    op = opora_rows(m)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m = {'coef_years': [2019, 2025], 'digest': '7457cf76e1a831424f0851696b21ccb03578a3826eb101f552b3413ac3bd477c', 'forms': {1...alized', ...], (1, 2020): ['rv', 'rsv_pos', 'rv_evening', 'volume', 'bv', 'rv_annualized', ...], ...}, ...}, ...}, ...}
+
+    def opora_rows(m: dict):
+        """Строки таблицы «опора / итог / HAR-J» (`st24_opora`, csv рядом с описанием); нет файла — None, но для боевого пути описания файл обязателен. Версия итога не совпала с m — ошибка."""
+        if not m.get("opis"):
+            return None
+        p = Path(m["opis"]).with_name(st24_md.CSV_NAME)
+        if not p.exists():
+            if Path(m["opis"]).resolve() == Path(OPIS).resolve():
+                raise ValueError(f"{p.name}: нет файла; сначала `st24_opora --write`")
+            return None
+        rows = st24_md.parse_csv(p.read_text(encoding="utf-8"))
+        for h, part in m["parts"].items():
+            r = st24_md.pick(rows, "versiya", h)
+            if r is None or (r["stupen"], r["forma"]) != (part["stupen"], part["forma"]):
+>               raise ValueError(f"{p.name}: версия h{h} не совпала с версией описания; пересобрать `st24_opora --write`")
+E               ValueError: OPORA_VERSIYA_HARJ.csv: версия h22 не совпала с версией описания; пересобрать `st24_opora --write`
+
+models_v2/gl3v/xgbtik/tabl_opis.py:199: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_gl3v_xgbtik_sravn_k7_version.py::test_real_versions_are_those_of_the_round
+FAILED tests/test_gl3v_xgbtik_sravn_k7_version.py::test_chapter_3_files_match_a_fresh_build
+FAILED tests/test_gl3v_xgbtik_sravn_k7_version.py::test_sravnenie_matches_otchet_krug_7
+FAILED tests/test_gl3v_xgbtik_tabl_k7_real.py::test_shrink_cells_equal_source_cells_independently
+FAILED tests/test_gl3v_xgbtik_tabl_real.py::test_check_writes_nothing_and_files_are_in_tabl_dir
+5 failed, 1781 passed in 490.66s (0:08:10)
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  5 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
+** On entry to DLASCL, parameter number  5 had an illegal value
+** On entry to DLASCL, parameter number  4 had an illegal value
