@@ -1,6 +1,8 @@
 """HARJ-PRIL, `P_a_okna.md`: таблица по окнам новой базовой (замечание Пересецкого; справочный счёт `OKNO2/`, не отбор). Числа — `OKNO2/OKNO2_M17.csv`, `OKNO2_T2019.csv`, `OKNO2_DM.csv`, `OKNO2_RAS.csv`."""
 from __future__ import annotations
 
+from models_v2.gl3v.harj_okno2.o2_sverka import ras_phrase
+
 from . import pr_fmt as F, pr_src as R
 
 FILE = "P_a_okna.md"
@@ -32,10 +34,14 @@ def concl_m17(m, col: str, ref: str, what: str) -> str:
 
 
 def m17_tables(d: F.Doc) -> None:
-    m = R.csv("OKNO2/OKNO2_M17.csv")
+    m, dm = R.csv("OKNO2/OKNO2_M17.csv"), R.csv("OKNO2/OKNO2_DM.csv")
     for per, name in (("A", "2017–2025"), ("B", "2017 — 03.02.2026")):
         s = m[m["period"] == per]
-        d.table(f"QLIKE (М17) по окнам и отклонение от базовой, %, период {name}", HEAD, cells(s, "m17", "otkl_ot_bazy_pct"), concl_m17(s, "m17", "otkl_ot_bazy_pct", f"Период {name}"))
+        c = concl_m17(s, "m17", "otkl_ot_bazy_pct", f"Период {name}")
+        if per == "A":  # вывод о коротких окнах + о расширяющемся — одной фразой (правило формы: ровно одна фраза вывода)
+            ph = ras_phrase(m[m["period"] == per], dm[dm["period"] == per])
+            c = c.rstrip(".") + "; " + ph[0].lower() + ph[1:]
+        d.table(f"QLIKE (М17) по окнам и отклонение от базовой, %, период {name}", HEAD, cells(s, "m17", "otkl_ot_bazy_pct"), c)
     t = R.csv("OKNO2/OKNO2_T2019.csv")
     d.table("QLIKE (М17) по окнам и отклонение от базовой, %, тест 2019", HEAD, cells(t, "m17_test2019", "otkl_ot_bazy_pct"), concl_m17(t, "m17_test2019", "otkl_ot_bazy_pct", "Тест 2019"))
     s = m[m["period"] == "2026"]

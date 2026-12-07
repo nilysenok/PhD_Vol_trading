@@ -93,11 +93,20 @@ def test_m4_holm_mutants_are_caught():
     assert killed(check_holm, mult.holm), "Бонферрони вместо Холма не пойман"
 
 
+def check_based_scope(based) -> None:
+    """`based()` подменяет базовое и список окон старого пакета на окна OKNO2 внутри блока и снимает подмену на выходе."""
+    from models_v2.gl3v.harj_okno import ok_spec as OS
+    before = (OS.BASE, OS.IDS)
+    with based():
+        assert (OS.BASE, OS.IDS) == (S.BASE, S.IDS), "внутри блока окна OKNO2 не подставлены"
+    assert (OS.BASE, OS.IDS) == before, "подмена не снята после блока"
+
+
 def test_holm_group_is_six_windows_inside_h_period_variant():
     t = DM.dm_table(R())
     for _, g in t.groupby(DM.GROUP):
         assert len(g) == 6
         assert np.allclose(g["p2_holm"].to_numpy(), DM.holm(g["p2"].to_numpy()))
-    assert MT.based  # подмена списка окон снята после сборки
+    check_based_scope(MT.based)  # подмена списка окон действует внутри и снята после сборки
     from models_v2.gl3v.harj_okno import ok_spec as OS
     assert OS.BASE == "OK.W55" and "OK.RAS" in OS.IDS

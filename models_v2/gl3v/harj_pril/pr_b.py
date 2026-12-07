@@ -20,7 +20,7 @@ def concl(b, h: int) -> str:
 
 
 def build() -> str:
-    d = F.Doc("б", "Приложение (б): QLIKE по 17 бумагам", [R.STATUS, "Источник: `docs/plany/harj/ITOG2/PERIOD_BUMAGI.csv` (таблица 3.1 пакета новой базовой). QLIKE бумаги — среднее по строкам периода; «М17» — среднее по 17 бумагам; «разн.» — период до 03.02.2026 к периоду 2017–2025, %.", R.BUILD])
+    d = F.Doc("б", "Приложение (б): QLIKE по 17 бумагам", [R.STATUS, "Источник: `docs/plany/harj/ITOG2/PERIOD_BUMAGI.csv` (таблица «QLIKE по 17 бумагам» пакета новой базовой, раздел 2 `ITOG2/ITOG.md`). QLIKE бумаги — среднее по строкам периода; «М17» — среднее по 17 бумагам; «разн.» — период до 03.02.2026 к периоду 2017–2025, %.", R.BUILD])
     b = R.csv("ITOG2/PERIOD_BUMAGI.csv")
     for h in R.H:
         d.table(f"QLIKE по бумагам, горизонт h{h}, два периода", HEAD, rows_h(b, h), concl(b, h))

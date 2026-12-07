@@ -14,7 +14,7 @@ IGNORE = ("# git:", "git:")  # строки с git sha в сверке не уч
 
 def git_sha() -> str:
     try:
-        return subprocess.run(["git", "rev-parse", "--short=9", "HEAD"], cwd=K.ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", "log", "-1", "--format=%h", "--abbrev=9", "--", "models_v2/gl3v"], cwd=K.ROOT, capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "нет"
 

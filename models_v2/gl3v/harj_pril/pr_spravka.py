@@ -65,8 +65,8 @@ def pairs(p: pd.DataFrame, c: S.Kl) -> dict:
     return out
 
 
-def compute() -> dict:
-    """Весь справочный счёт: с исключением (контроль: равно движку и `ITOG2/PERIOD_CHISLA.csv`) и без него."""
+def compute() -> tuple:
+    """Весь справочный счёт БЕЗ записи на диск: (результат, ряды «без исключения»). С исключением — контроль: равно движку и `ITOG2/PERIOD_CHISLA.csv`."""
     p, c = SH.load_panel("full"), cell()
     ctl, free = series(p, c, True), series(p, c, False)
     eng_ok = all(SH.same_frame(ctl[("full", h)], CD.forecast(p, c, h, "full")[0]) and SH.same_frame(ctl[("t2019", h)], CD.run_test(p, c, h)[0]) for h in H)
@@ -74,25 +74,37 @@ def compute() -> dict:
     src = R.csv("ITOG2/PERIOD_CHISLA.csv")
     ref = {"full": {str(h): float(src[(src["число"] == "full") & (src["h"] == h)]["до_2025"].iloc[0]) for h in H}, "t2019": {str(h): float(src[(src["число"] == "тест 2019") & (src["h"] == h)]["до_2025"].iloc[0]) for h in H}}
     diff = max(abs(w[k][h] - ref[k][h]) for k in w for h in w[k])
-    R.OUT.mkdir(parents=True, exist_ok=True)
-    for (kind, h), fr in free.items():
-        fr.to_parquet(R.OUT / f"{R.BASE}.{kind}_h{h}.bez_isklyucheniya.parquet", index=False)
-    return {"версия": R.BASE, "что": "справочный счёт: шесть чисел K14 без исключения дефектных пар IRAO из обучения; не круг отбора, реестр и счётчики отбора не менялись",
+    res = {"версия": R.BASE, "что": "справочный счёт: шесть чисел K14 без исключения дефектных пар IRAO из обучения; не круг отбора, реестр и счётчики отбора не менялись",
             "с_исключением": w, "без_исключения": wo, "пары": pairs(p, c), "sha256_рядов_без_исключения": {f"{k}_h{h}": CD.series_sha(fr) for (k, h), fr in free.items()},
             "контроль": {"с_исключением_равно_движку_побитно": bool(eng_ok), "с_исключением_против_ITOG2_наибольшее_отличие": diff},
             "просмотров": {"full": len(H), "t2019": len(H), "в_реестр_отбора": 0}, "счётчики_отбора": R.jsn("CENTR/SCHET.json")["itogo"]}
+    return res, free
+
+
+def series_file(kind: str, h: int):
+    return R.OUT / f"{R.BASE}.{kind}_h{h}.bez_isklyucheniya.parquet"
 
 
 def write() -> dict:
-    r = compute()
+    """Команда сборки справки: единственное место, где пишутся `SCHET_SPRAVKA.json` и ряды «без исключения»."""
+    r, free = compute()
     if not r["контроль"]["с_исключением_равно_движку_побитно"] or r["контроль"]["с_исключением_против_ITOG2_наибольшее_отличие"] > 1e-12:
         raise RuntimeError(f"контроль не прошёл: {r['контроль']}")
+    R.OUT.mkdir(parents=True, exist_ok=True)
+    for (kind, h), fr in free.items():
+        fr.to_parquet(series_file(kind, h), index=False)
     FILE.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return r
 
 
 def check() -> list:
-    """Пересчёт и сверка с записанным `SCHET_SPRAVKA.json`: числа и sha рядов должны совпасть."""
-    old, new = json.loads(FILE.read_text(encoding="utf-8")), compute()
-    bad = [k for k in ("с_исключением", "без_исключения", "пары", "sha256_рядов_без_исключения") if json.dumps(old[k], sort_keys=True) != json.dumps(new[k], sort_keys=True)]
-    return [f"расхождение: {k}" for k in bad]
+    """Пересчёт в памяти и сверка с записанными `SCHET_SPRAVKA.json` и рядами `*.bez_isklyucheniya.parquet`; ничего не пишет: числа и sha рядов должны совпасть, файл ряда — равен пересчитанному кадру."""
+    old, (new, free) = json.loads(FILE.read_text(encoding="utf-8")), compute()
+    bad = [f"расхождение: {k}" for k in ("с_исключением", "без_исключения", "пары", "sha256_рядов_без_исключения") if json.dumps(old[k], sort_keys=True) != json.dumps(new[k], sort_keys=True)]
+    for (kind, h), fr in free.items():
+        f = series_file(kind, h)
+        if not f.exists():
+            bad.append(f"нет файла ряда: {f.name}")
+        elif CD.series_sha(pd.read_parquet(f)) != CD.series_sha(fr):
+            bad.append(f"файл ряда не равен пересчёту: {f.name}")
+    return bad

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 
-import pandas as pd
 import pytest
 
 from models_v2.gl3v.harj_centr import ct_spec as S, k7_itog as IT, k7_period_md as PMD, k7_versii as VS
@@ -69,5 +68,10 @@ def test_mutant_new_base_read_from_k11_package_is_caught():
     assert killed_assert(check, m)
 
 
-def test_rule_still_names_k14_and_pandas_import_is_used():
-    assert VS.rule_candidate() == VS.NEW_BASE and isinstance(pd.__version__, str)
+def check_base_name(vs, base_id: str) -> None:
+    """Правило кругов 12–14, константа версии, id первой версии сводки и база приложения называют одну клетку."""
+    assert vs.rule_candidate() == vs.NEW_BASE == base_id == dict(vs.versions())["баз."]["id"]
+
+
+def test_rule_still_names_k14_base_name_agrees_with_appendix():
+    check_base_name(VS, R.BASE)

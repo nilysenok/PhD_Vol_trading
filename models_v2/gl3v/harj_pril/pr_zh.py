@@ -89,9 +89,11 @@ def build() -> str:
             f"Кругов {n0 + len(KRUGI)} ({n0} прежних и пять центрирования): просмотров full {last['full_nakopl']} (было {f0}), актов теста 2019 — {last['t2019_nakopl']}, из них без новой информации по хэшам рядов — {last['t2019_bez_novoj_informacii_nakopl']}.")
     st = stamps()
     ok = sum(1 for v in st.values() if v["commit"] <= v["reg"] < v["first"])
-    gap = min(((v["reg"] - v["commit"]).total_seconds(), n) for n, v in st.items())
+    gaps = {n: (v["reg"] - v["commit"]).total_seconds() for n, v in st.items()}
+    gmin = min(gaps.values())
+    at_min = [n for n, g in gaps.items() if g == gmin]  # зазор называется у всех кругов, где он наименьший
     d.table("Запись до счёта, 06.12.2026: время коммита карточки, регистрации и счёта («верно» — коммит не позже регистрации, регистрация раньше первого счёта)", ["круг", "коммит", "регистр.", "1-й счёт", "последний", "верно"], time_rows(st),
-            f"Порядок «карточка → регистрация → счёт» соблюдён в {ok} из {len(KRUGI)} кругов; наименьший зазор между коммитом карточки и регистрацией — {int(gap[0])} с (круг {gap[1]}).")
+            f"Порядок «карточка → регистрация → счёт» соблюдён в {ok} из {len(KRUGI)} кругов; наименьший зазор между коммитом карточки и регистрацией — {int(gmin)} с ({'круг' if len(at_min) == 1 else 'круги'} {', '.join(str(n) for n in at_min)}).")
     hr = hash_rows()
     codes = {}
     for n, _, c, _ in hr:

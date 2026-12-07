@@ -50,7 +50,7 @@ def ustojch_view(tabs: dict) -> str:
 
 
 def r14_names() -> dict:
-    """{h: ячейка «точная версия» таблицы HAR-J выпуска R14 (`OTCHET_R14.md`)}: имя версии, М17 full, слой калибровки."""
+    """{h: ячейка столбца «Лучшая версия» таблицы HAR-J выпуска R14 (`OTCHET_R14.md`)}: имя версии, М17 full, слой калибровки."""
     out = {}
     for ln in R14.read_text(encoding="utf-8").splitlines():
         c = [x.strip() for x in ln.split("|")]
@@ -65,7 +65,7 @@ def exact_names() -> str:
         return f"Имя точной версии в выпуске R14 не найдено в `{R14.relative_to(S.ROOT)}`."
     pk = " / ".join(f"`{IS.EXACT_ID[h]}`" for h in H)
     rr = "; ".join(f"h{h} — {r[h]}" for h in H)
-    return (f"**Точная версия.** Имя в пакете (`harj_itog.it_spec.EXACT_ID`, по горизонтам): {pk}. В выпуске R14 (`{R14.relative_to(S.ROOT)}`, таблица HAR-J, столбец «точная версия») те же ряды названы без «+КЛ1»: {rr}; "
+    return (f"**Точная версия.** Имя в пакете (`harj_itog.it_spec.EXACT_ID`, по горизонтам): {pk}. В выпуске R14 (`{R14.relative_to(S.ROOT)}`, раздел «(а)», таблица HAR-J, столбец «Лучшая версия») те же ряды названы без «+КЛ1»: {rr}; "
             "слой калибровки КЛ1 в R14 стоит в скобках (KL1 / KL0), а не в имени. М17 full в пакете (`it_spec.EXACT_M17`): " + " / ".join(f"{IS.EXACT_M17[h]:.4f}" for h in H) + ".")
 
 

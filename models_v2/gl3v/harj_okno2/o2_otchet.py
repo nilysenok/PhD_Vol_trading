@@ -64,7 +64,7 @@ def build(T: dict, ctrl: dict) -> str:
     """T — таблицы {'m17','goda','tikery','t2019','dm','pary','ras'}; ctrl — {'baza': число побитных контролей O2.W62 = K14 из 6}."""
     M, G, TT, DM, PZ, TK, RS = (T[k] for k in ("m17", "goda", "t2019", "dm", "pary", "tikery", "ras"))
     ver = sverka(M, DM, TT, RS)
-    k9, m9, phrase = short_verdict(M, TT)
+    k9, m9, phrase = short_verdict(M, TT, DM)
     L = [head_line(M, ver), "", "Справочная таблица чувствительности новой базовой K14.L6250.J5-6-8-10-12.W62.U125 к окну оценки по карточке `KARTOCHKA.md` (записана до счёта). Это не отбор: базовая остаётся K14.W62 при любом результате; счётчики отбора не растут.",
          "Таблицы — не шире 60 знаков; числа — QLIKE (М17), проценты — к базовой O2.W62; `*` — базовая.", "", STATUS_LINE, "",
          "## 1. Что считалось", "",

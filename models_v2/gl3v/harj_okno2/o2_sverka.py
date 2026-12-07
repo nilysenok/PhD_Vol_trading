@@ -70,9 +70,21 @@ def sverka(M, DM, T, RS) -> list:
     return [(i, "сбылось" if ok else "нет", bad, det) for i, (ok, bad, det) in enumerate((e1(M, DM), e2(T), e3(M, DM), e4(RS), e5(M)), 1)]
 
 
-def short_verdict(M, T) -> tuple:
-    """(k из 9 клеток периода до 2025, где окна 1; 1,5; 2 года точнее базового; m из 9 в тесте 2019, фраза-вывод)."""
+def ras_phrase(M, DM) -> str:
+    """Одна фраза: расширяющееся окно к базовой (М17 до 2025), значимость по p Холма в двух вариантах теста, версия не менялась. Числа — из таблиц `M`, `DM`."""
+    g = [-_m(M, S.RAS, h, "otkl_ot_bazy_pct") for h in HS]
+    better = lambda var: [h for h in HS if _dm(DM, S.RAS, h, var)["znachimo_holm"] == "лучше"]  # noqa: E731
+    names = lambda hs: "на " + " и ".join(f"h{h}" for h in hs) if hs else "ни на одном горизонте"  # noqa: E731
+    if not g or min(g) <= 0:
+        return ""
+    return (f"Расширяющееся окно точнее базовой за 2017–2025 на {fmt(min(g), 1, False)}–{fmt(max(g), 1, False)} % (h1 / h5 / h22: {' / '.join(fmt(x, 1, False) for x in g)} %), но значимо после поправки Холма только в варианте теста «карточка» ({names(better('карточка'))}), "
+            f"в варианте «проект» — {names(better('проект'))}; версия по таблице не менялась.")
+
+
+def short_verdict(M, T, DM=None) -> tuple:
+    """(k из 9 клеток периода до 2025, где окна 1; 1,5; 2 года точнее базового; m из 9 в тесте 2019, фраза-вывод; с `DM` — плюс фраза о расширяющемся окне)."""
     k = sum(_m(M, w, h, "otkl_ot_bazy_pct") < 0 for w in SHORT for h in HS)
     m = sum(float(T[(T["okno"] == w) & (T["h"] == h)]["otkl_ot_bazy_pct"].iloc[0]) < 0 for w in SHORT for h in HS)
     word = "нет" if k == 0 else ("да" if k == 9 else "только в части клеток")
-    return k, m, (f"Точнее ли короткие окна (1; 1,5; 2 года), чем 62 месяца: {word} — точнее в {k} из 9 клеток «окно × горизонт» за 2017–2025 и в {m} из 9 клеток теста 2019.")
+    base = f"Точнее ли короткие окна (1; 1,5; 2 года), чем 62 месяца: {word} — точнее в {k} из 9 клеток «окно × горизонт» за 2017–2025 и в {m} из 9 клеток теста 2019."
+    return k, m, (base + " " + ras_phrase(M, DM) if DM is not None else base)
