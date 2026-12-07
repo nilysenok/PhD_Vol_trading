@@ -48,6 +48,8 @@
 
 Круг 11 (`C_KONTRAKT_DOP4.md`): карточка `C11` — `c.py --run C11`, `c_stress.py C11 [--check]`, `c.py --dvojniki C11 C11d`, `c.py --run C11d`, `c.py --kandidaty C11d --dopusk docs/plany/diap/cel/dopusk_C11.csv --maks 4` (у S6 с выходом окном правило корреляции не действует — ключ карточки `bez_korr`). Соседи по выходу для пары круга 8 (просмотр, по строке дирижёра в `cel/propuska_ustoj.csv`) — `python3 scripts/diap/luchshij_c.py --ustoj <№ строки реестра пары с текущим sha_koda>` (сейчас 606 и 610); соседи пары отбора — `--ustoj <№ строки открытия>` (S5 — 645; по строке `propuska_ustoj.csv`). Сверка прежних файлов допуска — `c_stress.py C10 --check --sha <полный sha_koda строк C10>` (сверяются общие столбцы). После правки любого `c_*.py`: `--run C10`, `C10d`, `C10p`, `C11`, `C11d` (повторы), `c_stress.py C11`, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
 
+Круг 12 (`C_KONTRAKT_DOP5.md`): карточка `C12` — `c.py --run C12`, `c_stress.py C12 [--check]`, `c.py --dvojniki C12 C12d`, `c.py --run C12d`, `c.py --kandidaty C12d --dopusk docs/plany/diap/cel/dopusk_C12.csv --maks 4` (правило корреляции действует для обеих стратегий). Раздел «Умолчания, принятые без владельца» таблицы владельца берётся из `cel/umolchaniya.md`. После правки любого `c_*.py`: `--run C10`, `C10d`, `C10p`, `C11`, `C11d`, `C12`, `C12d` (повторы), `c_stress.py C11`, `c_stress.py C12`, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 
