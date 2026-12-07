@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from c_propuski import maska_indeksa
 from c_urovni_dop import NAZVANIYA, maska_obema_vremya, matrica_urovnej, sila_obem
 from c_variant import minuty, normalizovat
 
@@ -106,6 +107,8 @@ def _razreshen_vhod(bary, op, napr):
             ok &= _massiv(bary, "volume") >= op["filtr_obem"] * _massiv(bary, "obem_sr")
     if op.get("filtr_obem_vremya") is not None:  # объём того же времени дня (DOP3 раздел 3); сочетается с filtr_obem
         ok &= maska_obema_vremya(bary, op["filtr_obem_vremya"])
+    if op.get("propusk_indeks") is not None:  # Ц13в, ДОП4 раздел 12: внутридневное изменение IMOEX на баре сигнала; сочетается с filtr_rynok
+        ok &= maska_indeksa(bary, **op["propusk_indeks"])
     for pole, flag_imya, nomer in (("filtr_rynok", "tr_rynok_", "rynok_sma"), ("filtr_trend", "tr_bum_", "trend_sma")):
         if op[pole] is None:
             continue

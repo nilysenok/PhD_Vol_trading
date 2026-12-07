@@ -277,7 +277,7 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
         ot += ["", _strok("Отбор: как открыто / с дивидендами")] + TB.tablica_div(pary, "otb", po_peresch, bd, pokaz)
     st25, para25 = _tablica_okna(pary, "V25", pokaz)
     ot += ["", _strok("Проверка 2022–2025 (рядом)")] + st25 + _pary_stroki(para25)
-    ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki)
+    ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki, peresch=peresch, bd=bd)  # база сдвига кр.8 — peresch.csv
     return "\n".join(ot) + "\n"
 
 

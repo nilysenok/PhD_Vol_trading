@@ -313,7 +313,9 @@ def _hashi_vhodov(tf, p, bumagi):
 
 def _klyuch(hashi, rezhim, tf, konec):
     import c_dividendy as DV
-    kod = {"c_dannye": _sha_fajla(Path(__file__)), "c_urovni": _sha_fajla(Path(U.__file__)), "c_dividendy": _sha_fajla(Path(DV.__file__))}
+    import c_indeks as IX
+    kod = {"c_dannye": _sha_fajla(Path(__file__)), "c_urovni": _sha_fajla(Path(U.__file__)), "c_dividendy": _sha_fajla(Path(DV.__file__)),
+           "c_indeks": _sha_fajla(Path(IX.__file__))}
     s = json.dumps({"hashi": hashi, "kod": kod, "rezhim": rezhim, "tf": tf, "konec": str(pd.Timestamp(konec).date())}, sort_keys=True)
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -335,17 +337,21 @@ def _sha_tablicy(t):
     return hashlib.sha256(pd.util.hash_pandas_object(t, index=False).to_numpy().tobytes()).hexdigest()
 
 
-def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None, dividendy=None):
+def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None, dividendy=None, indeks=None):
     """Стык 3: `rynok` из длинной таблицы баров (ticker, vremya, open…volume), закрытий IMOEX по дням и ряда ставки. Чистая функция: без
     чтения файлов; `hashi` — хэши входных файлов для ключа (нет — хэш содержимого входов). Дата > `konec` — `Otkaz`.
-    `dividendy` — таблица `c_dividendy.zagruzit` (нет — пустая: `div` = 0, `zapret_div` = False); входит в ключ."""
+    `dividendy` — таблица `c_dividendy.zagruzit` (нет — пустая: `div` = 0, `zapret_div` = False); входит в ключ.
+    `indeks` — `c_indeks.chitat` (10-минутные закрытия IMOEX): задан — в `bary` последним столбцом `ind_izm`; нет — столбца нет (Ц13б)."""
     import c_dividendy as DV
+    import c_indeks as IX
     _proverit_rezhim(rezhim, tf)
     konec = pd.Timestamp(konec).normalize()
     if konec > min(KONEC, konec_rezhima(rezhim)):
         raise Otkaz("konec %s позже границы режима %s (%s)" % (konec.date(), rezhim, min(KONEC, konec_rezhima(rezhim)).date()))
     _proverit(bary, konec)
     _proverit(imoex_dni, konec)
+    if indeks is not None:
+        _proverit(indeks, konec)
     if rezhim == "proverka":
         _vorota_otkryty(False)  # сборка рынка проверки — только внутри открытых ворот
     b = _chasy(bary[BAZA]).sort_values(["ticker", "vremya"], kind="mergesort").reset_index(drop=True)
@@ -364,11 +370,16 @@ def sobrat_rynok(bary, imoex_dni, stavka, tf, rezhim, konec, hashi=None, dividen
         x = x.drop(columns="ticker").reset_index(drop=True)[["vremya", "den"] + OHLCV]
         x["i_setki"] = setka.searchsorted(x["vremya"].to_numpy()).astype("int64")
         x["i_dnya"] = dni.searchsorted(x["den"].to_numpy()).astype("int64")
-        bary_d[tk] = DV.dobavit_stolbcy(pd.concat([x, U.urovni_bumagi(x, im)], axis=1), dividendy[dividendy["ticker"] == tk])
+        f = DV.dobavit_stolbcy(pd.concat([x, U.urovni_bumagi(x, im)], axis=1), dividendy[dividendy["ticker"] == tk])
+        if indeks is not None:
+            f["ind_izm"] = IX.stolbec(f["vremya"], f["den"], indeks, im)
+        bary_d[tk] = f
     if hashi is None:
         hashi = {"bary": hashlib.sha256(pd.util.hash_pandas_object(b, index=False).to_numpy().tobytes()).hexdigest(),
                  "imoex": hashlib.sha256(pd.util.hash_pandas_object(im).to_numpy().tobytes()).hexdigest(),
                  "stavka": hashlib.sha256(pd.util.hash_pandas_object(stavka).to_numpy().tobytes()).hexdigest()}
+        if indeks is not None:
+            hashi["indeks"] = hashlib.sha256(pd.util.hash_pandas_object(indeks).to_numpy().tobytes()).hexdigest()
     hashi = dict(hashi)
     if "dividendy" not in hashi:
         hashi["dividendy"] = _sha_tablicy(dividendy)
@@ -427,9 +438,11 @@ def zagruzit(rezhim="razrabotka", tf="H1", kesh=True, puti=None, bumagi=None):
         if r is not None:
             return r
     import c_dividendy as DV
+    import c_indeks as IX
     st = stavka(rezhim, "osnovnoj", puti=p)
     dv = None if pusto else DV.zagruzit(konec, p["dividendy"], sha=p.get("dividendy_sha"))
-    r = sobrat_rynok(chitat_bary(tf, konec, p, bumagi), chitat_imoex(p["imoex"], konec), st, tf, rezhim, konec, hashi=hashi, dividendy=dv)
+    r = sobrat_rynok(chitat_bary(tf, konec, p, bumagi), chitat_imoex(p["imoex"], konec), st, tf, rezhim, konec, hashi=hashi, dividendy=dv,
+                     indeks=IX.chitat(p["imoex"], konec))
     if kesh:
         _v_kesh(papka, r)
     return r

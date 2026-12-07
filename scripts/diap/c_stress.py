@@ -8,7 +8,9 @@ S6: пять Шарпов на R — ставка ×2; без бумаги с н
 лучших сделок с входом в R (результат снят в день выхода); R2; SS = наименьший; плюс Шарп каждого года 2015–2021 (срез ряда R, шкала года).
 Допуск Д9: SS > 1,0 и наименьший годовой Шарп > 0. S5: доля ночного разрыва в сумме результата ≥ 0,40; t ночного разрыва ≥ 3 в R1 и в R2;
 вариант с ключом карточки `para_bez_polya` — только если его Шарп строго выше Шарпа пары и в R1, и в R2 (пары нет в реестре — отказ).
-`--check` пересчитывает и сверяет с файлом до 1e-6 (код 0/1), ничего не пишет; `--bez-zapisi` — только таблица в консоль."""
+`--check` пересчитывает и сверяет с файлом до 1e-6 (код 0/1), ничего не пишет; `--bez-zapisi` — только таблица в консоль.
+Круг 11 (ДОП4 раздел 6): при `stress` — ещё `ss_bez_5pct`, `dolya_bez_5pct`, `ubrano_sdelok_5pct` (лучшие 5 % сделок, k = max(1, round(0,05·N))), в конце
+`KOLONKI_STRESS`; `--check` файла прежнего кода (без этих столбцов) сверяет общие столбцы и печатает, каких столбцов в файле нет."""
 from __future__ import annotations
 
 import argparse
@@ -27,15 +29,18 @@ GODY = tuple(range(2015, 2022))
 DOPUSK_D018 = [["R1_sharpe_ew", ">", 0.5], ["R2_sharpe_ew", ">", 0.5], ["R_sharpe_ew", ">", 1.0], ["R_vhodov", ">=", 200]]
 POROG_SS, POROG_DOLYA, POROG_T = 1.0, 0.40, 3.0
 DOLYA_SDELOK = 0.01
+DOLYA_SDELOK_5 = 0.05  # круг 11, ДОП4 раздел 6
 OBNULYAEMYE = ("net", "eksp", "vhody", "oborot", "komissiya")
 KOLONKI_S6 = (["ss_stavka_x2", "ss_bez_bumagi", "ss_2017_2021", "ss_bez_1pct", "ss_R2", "SS"] + [f"sh_{g}" for g in GODY]
               + ["sh_god_min", "ubrana_bumaga", "ubrano_sdelok"])
 KOLONKI_S5 = ["dolya_nochi", "t_R1", "t_R2", "sharpe_R1", "sharpe_R2", "para_bez_polya", "sharpe_pary_R1", "sharpe_pary_R2"]
-KOLONKI_STRESS = ["sharpe_R", "dolya_bez_1pct", "sdelok_R"]  # круг 10, ДОП3 раздел 4 (ss_bez_1pct и ubrano_sdelok — уже в KOLONKI_S6)
-STRESS_KOLONKI = ("sharpe_R", "ss_bez_1pct", "dolya_bez_1pct", "ubrano_sdelok", "sdelok_R", "SS", "sh_god_min")  # столбцы, допустимые в `stress`
+KOLONKI_STRESS = ["sharpe_R", "dolya_bez_1pct", "sdelok_R", "ss_bez_5pct", "dolya_bez_5pct", "ubrano_sdelok_5pct"]  # круг 10, ДОП3 раздел 4
+# (ss_bez_1pct и ubrano_sdelok — уже в KOLONKI_S6); три последних — круг 11, ДОП4 раздел 6: в конец, прежние файлы их не содержат (`sverit` — по общим)
+STRESS_KOLONKI = ("sharpe_R", "ss_bez_1pct", "dolya_bez_1pct", "ubrano_sdelok", "sdelok_R", "SS", "sh_god_min",
+                  "ss_bez_5pct", "dolya_bez_5pct", "ubrano_sdelok_5pct")  # столбцы, допустимые в `stress`
 KOLONKI = (["v", "hash_originala", "nomer", "nomer_v_kartochke", "strategiya"] + KOLONKI_S6 + KOLONKI_S5 + KOLONKI_STRESS
            + ["dopushchen_d9", "prichina"])
-CELYE = {"v", "nomer", "nomer_v_kartochke", "ubrano_sdelok", "para_bez_polya", "dopushchen_d9", "sdelok_R"}
+CELYE = {"v", "nomer", "nomer_v_kartochke", "ubrano_sdelok", "para_bez_polya", "dopushchen_d9", "sdelok_R", "ubrano_sdelok_5pct"}
 
 
 class OtkazStress(ValueError):
@@ -177,12 +182,15 @@ def usloviya_strategii(stress, s):
 
 def stress_obshchee(rez, stavka, bumagi, okna, pokaz):
     """Для обеих стратегий: `sharpe_R`, `ss_bez_1pct` (Шарп R без лучшего 1 % сделок), `dolya_bez_1pct` = ss_bez_1pct / sharpe_R (при
-    sharpe_R ≤ 0 — NaN), `ubrano_sdelok`, `sdelok_R` (сделки с входом в R)."""
+    sharpe_R ≤ 0 — NaN), `ubrano_sdelok`, `sdelok_R` (сделки с входом в R); круг 11 — то же для лучших 5 %: `ss_bez_5pct`, `dolya_bez_5pct`,
+    `ubrano_sdelok_5pct` (k = max(1, round(0,05·N)): N = 140 → 7, N = 50 → 2)."""
     R = okna["R"]
     dni1, k = bez_luchshih_sdelok(rez["dni"], rez["sdelki"], R)
-    sh, bez = _sharpe(pokaz, rez["dni"], stavka, R, bumagi), _sharpe(pokaz, dni1, stavka, R, bumagi)
+    dni5, k5 = bez_luchshih_sdelok(rez["dni"], rez["sdelki"], R, DOLYA_SDELOK_5)
+    sh, bez, bez5 = (_sharpe(pokaz, d, stavka, R, bumagi) for d in (rez["dni"], dni1, dni5))
     return {"sharpe_R": sh, "ss_bez_1pct": bez, "dolya_bez_1pct": bez / sh if sh > 0 else float("nan"), "ubrano_sdelok": k,
-            "sdelok_R": len(sdelki_v_okne(rez["sdelki"], R))}
+            "sdelok_R": len(sdelki_v_okne(rez["sdelki"], R)), "ss_bez_5pct": bez5,
+            "dolya_bez_5pct": bez5 / sh if sh > 0 else float("nan"), "ubrano_sdelok_5pct": k5}
 
 
 def dopusk_stress(z, usl):
@@ -280,15 +288,34 @@ def zapisat(stroki, put):
         w.writerows(_v_csv(s) for s in stroki)
 
 
+def kolonki_faila(put):
+    """Столбцы заголовка файла допуска (файла нет — пусто)."""
+    if not Path(put).exists():
+        return []
+    with open(put, encoding="utf-8", newline="") as f:
+        return next(csv.reader(f), [])
+
+
+def ne_sverennye(put):
+    """Столбцы `KOLONKI`, которых нет в заголовке файла (файл прежнего кода: столбцы добавлены в конец — `sverit` их не сверяет)."""
+    est = kolonki_faila(put)
+    return [k for k in KOLONKI if k not in est] if est else []
+
+
 def sverit(stroki, put):
-    """Расхождения пересчёта с файлом (пусто — совпало до 1e-6): нет файла, другой набор хэшей, другое поле."""
+    """Расхождения пересчёта с файлом (пусто — совпало до 1e-6): нет файла, другой набор хэшей, другое поле. Сверка — по столбцам, которые есть
+    и в файле, и в `KOLONKI`: файл прежнего кода без новых столбцов (`dopusk_C9.csv`, `dopusk_C10.csv`) сверяется, а не пересобирается; чего
+    в файле нет — `ne_sverennye` (печатает `main`); столбец файла, которого нет в `KOLONKI`, — расхождение."""
     if not Path(put).exists():
         return [f"файла {Path(put).name} нет"]
+    kol_f = kolonki_faila(put)
     est = {r["hash_originala"]: r for r in RE.chitat_csv(put)}
     nov = {s["hash_originala"]: _v_csv(s) for s in stroki}
     plohie = [f"набор хэшей: в файле {sorted(est)}, пересчёт {sorted(nov)}"] if set(est) != set(nov) else []
+    plohie += [f"столбец файла {k} неизвестен коду" for k in kol_f if k not in KOLONKI]
+    obshchie = [k for k in KOLONKI if k in kol_f]
     for h in sorted(set(est) & set(nov)):
-        plohie += [f"{h} {k}: в файле {est[h].get(k)!r}, пересчёт {nov[h][k]!r}" for k in KOLONKI if not RE.ravny(est[h].get(k), nov[h][k])]
+        plohie += [f"{h} {k}: в файле {est[h].get(k)!r}, пересчёт {nov[h][k]!r}" for k in obshchie if not RE.ravny(est[h].get(k), nov[h][k])]
     return plohie
 
 
@@ -321,8 +348,10 @@ def main(argv=None):
     print(tablica(stroki), end="")
     put = put_dopuska(a.kartochka)
     if a.check:
-        plohie = sverit(stroki, put)
+        plohie, ne = sverit(stroki, put), ne_sverennye(put)
         print("\n".join(plohie) if plohie else f"{put.name}: пересчёт совпал с файлом ({len(stroki)} строк)")
+        if ne:  # файл прежнего кода: сверка не молчит о том, чего не сверяла
+            print(f"не сверялось (столбцов нет в файле): {', '.join(ne)}")
         return 1 if plohie else 0
     if not a.bez_zapisi:
         zapisat(stroki, put)

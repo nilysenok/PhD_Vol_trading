@@ -7,7 +7,9 @@
 допуск оригинала). `kandidaty(карточки)` — по каждой стратегии строки с хэшами из `<карточка>_varianty.json` (текущий `sha_koda`; Ц7а, К4;
 необязательный `dopusk` — csv допуска D9 по оригиналу двойника) по возрастанию `R_mera`; очередная
 берётся, если корреляция её дневного ряда портфеля на R с каждой уже взятой и с каждым уже открытым вариантом той же стратегии
-меньше 0,9; не больше `maks` на стратегию. Ничего не пишет. Модули соседей — подмены `dannye, dvizhok, pokaz, variant` (как в Ц3)."""
+меньше 0,9; не больше `maks` на стратегию. Круг 11 (ДОП4 раздел 7): в карточке с ключом `"bez_korr": "S6_vyhod_okno"` оконный вариант S6
+(`vyhod_okno` на верхнем уровне) берётся без сравнения с взятыми и открытыми (корреляция — справочно), остальные — по прежнему правилу, включая
+оконные в списках; иное значение ключа — `DopuskOtkaz`; `dvojniki` переносит ключ источника на карточку двойников. Ничего не пишет. Модули соседей — подмены `dannye, dvizhok, pokaz, variant` (как в Ц3)."""
 from __future__ import annotations
 
 import csv
@@ -30,6 +32,8 @@ MAKS_NA_STRATEGIYU = 4
 SDVIG_NOMERA = 1000
 DOPUSK_DVOJNIKA = [["R_vhodov", ">=", 200]]
 MASHTABIRUEMYE = ("net", "eksp", "oborot", "komissiya")
+BEZ_KORR = "S6_vyhod_okno"  # круг 11, ДОП4 раздел 7: ключ карточки `bez_korr` (единственное значение)
+OKONNYJ_KORR_PRICHINA = "выход окном, правило корр. не действует"
 
 
 def _z(x, znakov):
@@ -84,6 +88,7 @@ def dvojniki(istochnik, novaya, papka=PR.CEL, papka_kart=PR.KARTOCHKI, dannye=No
     if put.exists():
         raise ValueError(f"карточка {put.name} уже есть — не перезаписывается")
     kart = PR.chitat_kartochku(istochnik, papka_kart)
+    bez_korr = proverit_bez_korr(kart)
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
     zadachi = _istochniki(RE.chitat(papka), istochnik, dannye.sha_koda())
     if not zadachi:
@@ -100,6 +105,8 @@ def dvojniki(istochnik, novaya, papka=PR.CEL, papka_kart=PR.KARTOCHKI, dannye=No
         varianty.append({"nomer": SDVIG_NOMERA + n, **({"kontrol": True} if n in kontrol else {}), "opisanie": {**op, "razmer": itog[0]}})
         stroki.append((n, r["hash"], RE.chislo(r["R_mera"]), itog[0], itog[1]))
     karta = {"v": 1, "kartochka": novaya, "krug": kart["krug"], "dopusk": DOPUSK_DVOJNIKA, "varianty": varianty}
+    if bez_korr:  # ключ источника переносится на карточку двойников (как `kontrol`)
+        karta["bez_korr"] = bez_korr
     PR.proverit_kartochku(karta)
     put.write_text(json.dumps(karta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return {"tekst": _tekst_dvojnikov(istochnik, novaya, stroki), "kartochka": karta, "put": put}
@@ -134,19 +141,21 @@ def _ryad(r, kesh, mod, puti):
     return kesh[r["nomer"]]
 
 
-def _otbor_strategii(kandidaty, otkrytye, maks, kesh, mod, puti):
-    """Строки таблицы по одной стратегии: список словарей (взят / нет, наибольшая корреляция)."""
+def _otbor_strategii(kandidaty, otkrytye, maks, kesh, mod, puti, okonnye=frozenset()):
+    """Строки таблицы по одной стратегии: список словарей (взят / нет, наибольшая корреляция). Кандидат из `okonnye` (хэши, круг 11, ДОП4 раздел 7)
+    берётся без сравнения с взятыми и открытыми: корреляция печатается справочно (`okno` = True); предел `maks` и порядок — прежние, взятый
+    оконный остаётся в списке взятых — остальных кандидатов с ним сравнивают как раньше."""
     vzyatye, itog = [], []
     for r in _poryadok(kandidaty):
         z = {"nomer": int(r["nomer"]), "nomer_v_kartochke": int(r["nomer_v_kartochke"]), "hash": r["hash"], "R_mera": RE.chislo(r["R_mera"]),
-             "R_sharpe_ew": RE.chislo(r.get("R_sharpe_ew")), "korr": None, "vzyat": False, "prichina": ""}
+             "R_sharpe_ew": RE.chislo(r.get("R_sharpe_ew")), "korr": None, "vzyat": False, "prichina": "", "okno": r["hash"] in okonnye}
         if len(vzyatye) >= maks:
             z["prichina"] = "лимит"
         else:
             ryad = _ryad(r, kesh, mod, puti)
             kk = [korrelyaciya(ryad, _ryad(x, kesh, mod, puti)) for x in vzyatye + otkrytye]
             z["korr"] = max(kk) if kk else None
-            z["vzyat"] = z["korr"] is None or z["korr"] < POROG_KORR
+            z["vzyat"] = z["okno"] or z["korr"] is None or z["korr"] < POROG_KORR
             z["prichina"] = "" if z["vzyat"] else f"корреляция ≥ {_z(POROG_KORR, 1)}"
             if z["vzyat"]:
                 vzyatye.append(r)
@@ -167,6 +176,33 @@ def _otkrytye(reestr, vorota, s):
 
 class DopuskOtkaz(ValueError):
     """Файл допуска `--dopusk` задан, но его нет или в нём нет нужных столбцов."""
+
+
+def proverit_bez_korr(karta):
+    """Ключ карточки `bez_korr` (рядом с `dopusk`; в хэш не входит): нет ключа — None; `BEZ_KORR` — оно же; иное значение (в том числе null,
+    число, список) — `DopuskOtkaz` (код 2 у `c.py`)."""
+    if "bez_korr" not in karta:
+        return None
+    if not isinstance(karta["bez_korr"], str) or karta["bez_korr"] != BEZ_KORR:
+        raise DopuskOtkaz(f"карточка {karta.get('kartochka')}: bez_korr = {karta['bez_korr']!r}, допустимо только {BEZ_KORR!r}")
+    return karta["bez_korr"]
+
+
+def okonnyj(op):
+    """Оконный вариант (ДОП4 раздел 7): стратегия S6 и `vyhod_okno` задан на верхнем уровне канона `op` (только во втором правиле — не считается)."""
+    return op.get("strategiya") == "S6" and bool(op.get("vyhod_okno"))
+
+
+def _hashi_okonnyh(kartochki, papka_kart, variant):
+    """Хэши оконных вариантов S6 в карточках с ключом `bez_korr`; чужое значение ключа — `DopuskOtkaz`; карточка без ключа ничего не даёт."""
+    itog = set()
+    for im in kartochki:
+        k = PR.chitat_kartochku(im, papka_kart)
+        if proverit_bez_korr(k) is None:
+            continue
+        ops = (variant.normalizovat(v["opisanie"]) for v in k["varianty"])
+        itog |= {variant.hash_opisaniya(op) for op in ops if okonnyj(op)}
+    return itog
 
 
 KOLONKI_DOPUSKA = ("hash_originala", "strategiya", "dopushchen_d9")
@@ -227,7 +263,8 @@ def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otsey
         t.append(f"{'№ реестра':>9} {'№ карт.':>7} {'hash':<16} {'R_мера, %':>10} {'Шарп R':>7} {'макс. корр.':>11}  взят")
         for z in po_s[s]:
             t.append(f"{z['nomer']:>9} {z['nomer_v_kartochke']:>7} {z['hash']:<16} {_z(100 * z['R_mera'], 1):>10} "
-                     f"{_z(z['R_sharpe_ew'], 2):>7} {_z(z['korr'], 3):>11}  " + ("взят" if z["vzyat"] else f"нет ({z['prichina']})"))
+                     f"{_z(z['R_sharpe_ew'], 2):>7} {_z(z['korr'], 3):>11}  "
+                     + ((f"взят: {OKONNYJ_KORR_PRICHINA}" if z.get("okno") else "взят") if z["vzyat"] else f"нет ({z['prichina']})"))
     return "\n".join(t) + "\n"
 
 
@@ -241,6 +278,7 @@ def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None,
     if papka_kart is None and Path(papka).resolve() == Path(PR.CEL).resolve():
         papka_kart = PR.KARTOCHKI
     hashi = None if papka_kart is None else _hashi_kartochek(kartochki, papka_kart, variant)
+    okonnye = set() if papka_kart is None else _hashi_okonnyh(kartochki, papka_kart, variant)  # без карточек ключа нет — правило прежнее
     dop = None if dopusk is None else chitat_dopusk(dopusk)
     reestr, sha = RE.chitat(papka), dannye.sha_koda()
     vorota = RE.chitat_csv(Path(papka) / "vorota.csv")
@@ -251,5 +289,5 @@ def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None,
         kontr[s] = [r for r in kand if r["hash"] in hk]
         kand = [r for r in kand if r["hash"] not in hk]
         otkr[s] = _otkrytye(reestr, vorota, s)
-        po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti)
+        po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti, okonnye)
     return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano, kontr), "stroki": po_s, "kontrol": kontr}

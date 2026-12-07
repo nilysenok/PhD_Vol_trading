@@ -1,7 +1,8 @@
 """Ц11в: всё, что считается после ядра (C_KONTRAKT_DOP3.md, раздел 2): `vyhod_okno`, `predel_nochi`, `vtoroe`, `stop_pct`.
 
 Порядок: (1) хвост `vyhod_okno` у каждого правила; (2) `predel_nochi`; (3) сочетание `vtoroe` (razmer · max(ves_pervogo · poz1, poz2));
-(4) `stop_pct`; (5) плечо Σ|poz|/17 ≤ 1 по итогу; (6) сделки из итоговой позиции. Шаги только уменьшают позицию либо растягивают выход.
+(4) `stop_pct`; (5) предел убытка дня `predel_ubytka_dnya_pct` (`c_predel_dnya`, ДОП4 раздел 4); (6) плечо Σ|poz|/17 ≤ 1 по итогу;
+(7) сделки из итоговой позиции. Шаги только уменьшают позицию либо растягивают выход.
 Позиция `poz[t]` — позиция с открытия бара t (уже после сдвига на бар); `kod[t]` — код причины выхода на баре РЕШЕНИЯ (индекс PRICHINY),
 выход исполняется на баре t+1. Модули соседей берутся через `importlib` (как в `c_dvizhok`).
 """
@@ -12,7 +13,7 @@ import importlib
 
 import numpy as np
 
-POLYA = ("vyhod_okno", "stop_pct", "predel_nochi")
+POLYA = ("vyhod_okno", "stop_pct", "predel_nochi", "predel_ubytka_dnya_pct")  # последнее — Ц13г, ДОП4 раздел 4
 VREMYA, STOP = 1, 2  # индексы c_ispolnenie.PRICHINY
 BOL = 1 << 60
 
@@ -111,7 +112,7 @@ def predel(rynok, pravila, n):
 
 def _jadro_op(op, **zamena):
     """Описание для ядра: без `stop_pct`, `predel_nochi`, `vtoroe`; «1/N» без `top_n` — размер 1 (масштаб — после предела)."""
-    d = dict(op, stop_pct=None, predel_nochi=None, vtoroe=None, **zamena)
+    d = dict({k: v for k, v in op.items() if k != "predel_ubytka_dnya_pct"}, stop_pct=None, predel_nochi=None, vtoroe=None, **zamena)
     if d.get("top_n") is None:
         d["ves"] = "1/17"
     return _mod("c_variant").normalizovat(d)
@@ -160,5 +161,7 @@ def schitat(rynok: dict, op: dict):
     if op.get("stop_pct") is not None:  # шаг 4
         for t in bumagi:
             poz[t], kod[t] = stop(rynok["bary"][t], poz[t], kod[t], op["stop_pct"])
-    D._plecho(rynok, poz)  # шаг 5
-    return poz, isp.sdelki_iz_pozicij(rynok["bary"], poz, kod)  # шаг 6
+    if op.get("predel_ubytka_dnya_pct") is not None:  # шаг 5 (Ц13г): по всем позициям варианта, порог — % капитала при razmer = 1
+        poz, kod = _mod("c_predel_dnya").primenit(rynok, poz, kod, op["predel_ubytka_dnya_pct"], op["razmer"])
+    D._plecho(rynok, poz)  # шаг 6
+    return poz, isp.sdelki_iz_pozicij(rynok["bary"], poz, kod)  # шаг 7

@@ -170,7 +170,7 @@ def _tekst_vklada(vk, sp):
     t = ["Вклад сделок (результат сделки снят в день её выхода — приближение: точное снятие требует цен баров):"]
     t += [f"- сделок {vk['sdelok']}; 1 % лучших ({vk['k1']}) дают {TX.z(100 * vk['dolya_1'], 1)} % суммы, 5 % лучших ({vk['k5']}) — {TX.z(100 * vk['dolya_5'], 1)} %"
           + ("" if not math.isnan(vk["dolya_1"]) else " (сумма результатов ≤ 0, долю не считаем)"),
-          f"- Шарп без лучшей сделки {TX.z(vk['sharpe_bez_luchshej'])}; без лучших 1 % {TX.z(vk['sharpe_bez_1'])}",
+          f"- Шарп без лучшей сделки {TX.z(vk['sharpe_bez_luchshej'])}; без лучших 1 % {TX.z(vk['sharpe_bez_1'])}; без лучших 5 % {TX.z(vk['sharpe_bez_5'])}",
           f"- сверка: Σ результатов сделок {TX.z(100 * vk['summa_rezultatov'], 4)} % против Σ net {TX.z(100 * vk['summa_net'], 4)} % "
           "(в списке только сделки с входом с 03.01.2022: ночной перенос из 2021 года — в net, не в сделках)", "",
           f"Справочно: Шарп основного ряда ставки {TX.z(sp['sharpe_osnovnoj'])}; при ряде ставки диссертации {TX.z(sp['sharpe_diss'])}; "
@@ -189,6 +189,29 @@ def _blok_sosedej(c, ustoj_stroki):
     n, d0, dz = US.svodka_sosedej(st, RE.chislo(c["vo"]["V_sharpe_ew"]))
     return t + ["```"] + TX.tablica_sosedej(st, c["vo"]) + ["```", f"Соседей {n}; с Шарпом V > 0 — {TX.z(100 * d0, 1)} %; с тем же знаком, что у базы — "
                                                         f"{TX.z(100 * dz, 1)} %.", ""]
+
+
+def _blok_kr8(s, para, ustoj_stroki, peresch):
+    """Раздел «Круг 8: соседи по выходу» одной стратегии (ДОП4 раздел 9): строки `ustoj_prosmotry.csv` с `hash_bazy` пары круга 8 (`para` —
+    (строка реестра, строка vorota) из `c_otchet._pary`); база — строка `peresch.csv` пары (с дивидендами, код `<sha8>` пересчёта)."""
+    lo, vo = para
+    t = [f"### {s}: пара круга 8, соседи по выходу", ""]
+    if lo is None or vo is None:
+        return t + ["Открытия круга 8 нет — соседи не считались.", ""]
+    st = [r for r in ustoj_stroki if r["strategiya"] == s and r.get("hash_bazy") == lo["hash"]]
+    pe = [r for r in peresch if r["strategiya"] == s and r["hash"].startswith(lo["hash"] + "@")]
+    t.append(f"Пара: открытие № {vo['nomer_otkrytiya']} (строка реестра {vo['nomer']}, код открытия {str(vo.get('sha_koda'))[:8]}); соседи — только сдвиг "
+             "времени выхода на один бар, считаются кодом с дивидендами (просмотры, не открытия).")
+    if not pe:
+        return t + ["Базы (пересчёта-просмотра пары в `cel/peresch.csv`) нет — соседи не считались.", ""]
+    p, sha8 = _pok(pe[-1], "V"), pe[-1]["hash"].split("@", 1)[1]
+    t += [f"База — пересчёт-просмотр `cel/peresch.csv` (строка {pe[-1]['nomer']}, код {sha8}), с дивидендами:", "```",
+          TX.stroka(f"Шарп V {TX.z(p['sharpe_ew'])}; мера V, %: {TX.z(100 * PK.mera(s, p), 1)}"), "```"]
+    if not st:
+        return t + ["Не запускалось (нужны разрешение дирижёра в `cel/propuska_ustoj.csv` и команда `--ustoj <№ строки реестра пары с текущим кодом>`).", ""]
+    n, d0, dz = US.svodka_sosedej(st, p["sharpe_ew"])
+    return t + ["```"] + TX.tablica_sosedej(st, pe[-1]) + ["```", f"Соседей {n}; с Шарпом V > 0 — {TX.z(100 * d0, 1)} %; с тем же знаком, что у базы — "
+                                                         f"{TX.z(100 * dz, 1)} %.", ""]
 
 
 def _para(chisla):
@@ -233,6 +256,10 @@ def sobrat(papka=CEL, dannye=None, dvizhok=None, variant=None, puti=None, stavka
     md += ["## Сдвиг параметров на шаг", "", SHAPKA_USTOJ, "", "Шаги: " + "; ".join(f"{k} — {str(v).replace('.', ',')}" for k, v in US.SHAGI.items()), ""]
     for s in ("S5", "S6"):
         md += _blok_sosedej(chisla[s], ustoj_stroki)
+    pary8 = OT._pary(reestr, vorota)
+    md += ["## Круг 8: соседи по выходу", ""]
+    for s in ("S5", "S6"):
+        md += _blok_kr8(s, pary8[(s, "kr8")], ustoj_stroki, peresch)
     fajly["luchshij.md"] = "\n".join(TX.perenos(md)) + "\n"
     return fajly, [x for s in ("S5", "S6") for x in chisla[s]["sverki"]]
 

@@ -19,6 +19,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c_otchet as OT  # noqa: E402
+import c_otchet_tab as TB  # noqa: E402
 import c_pokazateli as PK  # noqa: E402
 import c_reestr as RE  # noqa: E402
 import c_stress as ST  # noqa: E402
@@ -149,12 +150,13 @@ def sdvig_vyhoda(ustoj_stroki, s, hash_bazy, pravilo=None):
     return (min(sh), max(sh)) if sh else None
 
 
-def _bez_1pct(dni_stavka, sdelki, okno):
-    """(Шарп окна без лучшего 1 % сделок — `c_stress.bez_luchshih_sdelok`, снято сделок); нет дней или сделок — (NaN, None)."""
+def _bez_1pct(dni_stavka, sdelki, okno, dolya=ST.DOLYA_SDELOK):
+    """(Шарп окна без лучшей доли сделок — `c_stress.bez_luchshih_sdelok`, 1 % по умолчанию, круг 11: `ST.DOLYA_SDELOK_5` — 5 %; снято
+    сделок); нет дней или сделок — (NaN, None)."""
     if dni_stavka is None or sdelki is None:
         return math.nan, None
     dni, stavka = dni_stavka
-    d1, k = ST.bez_luchshih_sdelok(dni, sdelki, okno)
+    d1, k = ST.bez_luchshih_sdelok(dni, sdelki, okno, dolya)
     return PK.pokazateli(d1, stavka, okno, sorted(dni["ticker"].unique()))["sharpe_ew"], k
 
 
@@ -167,15 +169,19 @@ def _srez_2026(dni_stavka, dannye):
 
 
 def _ustojchivost(pary, dni, chitat_sdelki, okno):
-    """Таблица «Устойчивость проверки» для `OT.KOL`: ряд диссертации, без 24.02–31.03.2022, без лучшего дня, по разбросу, без 1 % сделок."""
+    """Таблица «Устойчивость проверки» для `OT.KOL`: ряд диссертации, без 24.02–31.03.2022, без лучшего дня, по разбросу, без 1 % и без 5 %
+    сделок (сохранённые `dni.parquet` и `sdelki.csv` открытия; у кр.8 — числа открытия, без дивидендов, как строка 1 %)."""
     kol, v, row = OT.KOL, {k: pary[k][1] for k in OT.KOL}, OT._tablica_strok
-    b1 = {k: _bez_1pct(dni[k], chitat_sdelki(v[k]["nomer_otkrytiya"]) if chitat_sdelki and v[k] else None, okno) for k in kol}
+    sdelki = {k: chitat_sdelki(v[k]["nomer_otkrytiya"]) if chitat_sdelki and v[k] else None for k in kol}
+    b1 = {k: _bez_1pct(dni[k], sdelki[k], okno) for k in kol}
+    b5 = {k: _bez_1pct(dni[k], sdelki[k], okno, ST.DOLYA_SDELOK_5) for k in kol}
     ch = {k: chuvstvitelnost(dni[k][0], dni[k][1], okno, sorted(dni[k][0]["ticker"].unique())) if dni[k] else {} for k in kol}
     po = lambda nazv, kluch: row(nazv, [OT._s(ch[k].get(kluch, math.nan)) for k in kol])  # noqa: E731
     return [OT._strok("Устойчивость проверки (окно V, Шарп)"), row("показатель", OT.ZAG),
             row("Ряд диссертации", [OT._s(_chislo(v[k], "V_sharpe_ew_ryad_dissertacii")) for k in kol]),
             po("Без 24.02–31.03", "bez_perioda"), po("Без лучшего дня", "bez_dnya"), po("По разбросу", "po_razbrosu"),
             row("Шарп без 1% сд.", [OT._s(b1[k][0]) for k in kol]), row("Снято сделок", [OT.TIRE if b1[k][1] is None else str(b1[k][1]) for k in kol]),
+            row("Шарп без 5% сд.", [OT._s(b5[k][0]) for k in kol]), row("Снято сд. (5%)", [OT.TIRE if b5[k][1] is None else str(b5[k][1]) for k in kol]),
             OT._strok("  по разбросу — справочно, в меру не входит")]
 
 
@@ -205,10 +211,21 @@ def _est_vtoroe(r, ustoj_stroki, s, h):
                                          for u in (ustoj_stroki or []))
 
 
-def _sdvig(pary, ustoj_stroki):
+def _baza_s_div(k, v, po_peresch, bd):
+    """База сдвига у столбца кр.8, открытого без дивидендов (`OT.bez_dividendov`), при наличии строки `peresch.csv` пары: Шарп V этой строки
+    (текстом) — соседи кр.8 считаются с дивидендами (ДОП4 раздел 8). Иначе (отбор, открыто с дивидендами, строки пересчёта нет) — None."""
+    if k[1] != "kr8" or not v or bd is None or not OT.bez_dividendov(v, bd):
+        return None
+    p = po_peresch.get((v["strategiya"], v["hash"]))
+    return None if p is None else OT._s(_chislo(p, "V_sharpe_ew"))
+
+
+def _sdvig(pary, ustoj_stroki, peresch=None, bd=None):
     """Сдвиг выхода ± бар (мин … макс Шарпа V) рядом с базой (Шарп варианта). У варианта со вторым правилом — две строки: выход ночного
-    правила и выход второго правила. Нет строк у кр.8 — причина словами (соседи считались только для пар отбора; прежний код)."""
-    st = [OT._strok("Сдвиг выхода ± бар: мин … макс (Шарп V)")]
+    правила и выход второго правила. Нет строк у кр.8 — причина словами (соседи считались только для пар отбора; прежний код). Круг 11
+    (ДОП4 раздел 9): у кр.8, открытого без дивидендов, при наличии строк соседей и строки `peresch.csv` база — Шарп V пересчёта, подпись
+    «база с див.», под блоком — пояснение «кр.8: база и соседи — с дивидендами (просмотр)»."""
+    st, s_div, po_peresch = [OT._strok("Сдвиг выхода ± бар: мин … макс (Шарп V)")], False, TB.peresch_posl(peresch)
     for k, z in zip(OT.KOL, OT.ZAG):
         r, v = pary[k]
         if not v:
@@ -217,19 +234,24 @@ def _sdvig(pary, ustoj_stroki):
         s, h, baza = k[0], v["hash"], OT._s(_chislo(v, "V_sharpe_ew"))
         if k[1] == "kr8" and not any(u.get("strategiya") == s and u.get("hash_bazy") == h for u in (ustoj_stroki or [])):
             st += [OT._strok(f"  {z} (база {baza}): не считалось —"), OT._strok("    соседи считались только для пар отбора; прежний код")]
-        elif _est_vtoroe(r, ustoj_stroki, s, h):
-            st += [OT._strok(f"  {z} (база {baza}):"), OT._strok("    выход ночного правила: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h, "nochnoe"))),
+            continue
+        bd_ = _baza_s_div(k, v, po_peresch, bd)
+        nazv = f"{z} (база {baza})" if bd_ is None else f"{z} (база с див. {bd_})"
+        s_div = s_div or bd_ is not None
+        if _est_vtoroe(r, ustoj_stroki, s, h):
+            st += [OT._strok(f"  {nazv}:"), OT._strok("    выход ночного правила: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h, "nochnoe"))),
                    OT._strok("    выход второго правила: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h, "vtoroe")))]
         else:
-            st.append(OT._strok(f"  {z} (база {baza}): " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h))))
-    return st
+            st.append(OT._strok(f"  {nazv}: " + _diapazon(sdvig_vyhoda(ustoj_stroki, s, h))))
+    return st + ([OT._strok("  кр.8: база и соседи — с дивидендами (просмотр)")] if s_div else [])
 
 
-def stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki):
+def stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki, peresch=None, bd=None):
     """Строки для колонок `OT.KOL`: таблица устойчивости (ряд диссертации, без 24.02–31.03.2022, без лучшего дня, по разбросу, без лучшего
-    1 % сделок и число снятых); срез января–февраля 2026; сдвиг выхода ± бар; упрощение про дивиденд. Нет дней/сделок/строк — «—»
-    (сдвиг — «не запускалось»)."""
+    1 % и 5 % сделок и число снятых); срез января–февраля 2026; сдвиг выхода ± бар; упрощение про дивиденд. Нет дней/сделок/строк — «—»
+    (сдвиг — «не запускалось»). `peresch` — строки `peresch.csv`, `bd` — `OT.sha_bez_div(vorota)`: база сдвига кр.8 — по пересчёту с дивидендами
+    (`_sdvig`); без них — как прежде."""
     kol, okno = OT.KOL, dannye.OKNA["V"]
     dni = {k: chitat_dni(pary[k][1]["nomer_otkrytiya"]) if chitat_dni and pary[k][1] else None for k in kol}
-    return (_ustojchivost(pary, dni, chitat_sdelki, okno) + [""] + _yanvar(dni, dannye) + [""] + _sdvig(pary, ustoj_stroki)
+    return (_ustojchivost(pary, dni, chitat_sdelki, okno) + [""] + _yanvar(dni, dannye) + [""] + _sdvig(pary, ustoj_stroki, peresch, bd)
             + ["", OT._strok("Упрощение: дивиденд зачтён в день отсечки, после налога 13 %")])

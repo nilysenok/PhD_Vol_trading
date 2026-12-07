@@ -27,16 +27,18 @@ NOVYE_POLYA = ("vyhod_okno", "stop_pct", "predel_nochi", "sila_po", "filtr_obem_
 # None и умолчание в канон не пишутся (vybor — разбирается отдельно; хэши прежних описаний не меняются)
 NE_V_KANON_PO_UMOLCHANIYU = ("vybor", "vtoroe", "vhod_s") + NOVYE_POLYA
 UROVNI7 = ("S3", "S2", "S1", "P", "R1", "R2", "R3")  # ДОП3, раздел 2; UROVNI (5 столбцов `rynok`) не менять — его читает ядро
+# Ц13в, ДОП4 разделы 1 и 12: не в OBSHCHIE и не в NOVYE_POLYA (их перечисляют прежние тесты); None в канон не пишется
+POLYA_C11 = ("propusk_indeks", "propusk_pered_pereryvom", "predel_ubytka_dnya_pct")
 UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
 NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s",
-                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po"}
+                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po", *POLYA_C11}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
 NELZYA_VO_VTOROM = ("strategiya", "tf", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s",
-                    "stop_pct", "predel_nochi", "sila_po")  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
+                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct")  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -118,6 +120,21 @@ def _obem_vremya(x):
     return {"k": _polozh(x["k"], "filtr_obem_vremya.k"), "dnej": _celoe(x["dnej"], "filtr_obem_vremya.dnej", 5, 60)}
 
 
+def _propusk_indeks(x):
+    """ДОП4, раздел 12, п. 1: {"porog_pct": m} и/или {"rost_pct": M}, числа в [−20, 20]; при обоих m < M."""
+    if not isinstance(x, dict) or not x or set(x) - {"porog_pct", "rost_pct"}:
+        raise OtkazVarianta(f"propusk_indeks: словарь с ключами porog_pct и/или rost_pct, получено {x!r}")
+    y = {}
+    for k in ("porog_pct", "rost_pct"):
+        if k in x:
+            y[k] = _chislo(x[k], f"propusk_indeks.{k}")
+            if not -20.0 <= y[k] <= 20.0:
+                raise OtkazVarianta(f"propusk_indeks.{k}: число в [-20, 20], получено {x[k]!r}")
+    if len(y) == 2 and not y["porog_pct"] < y["rost_pct"]:
+        raise OtkazVarianta(f"propusk_indeks: porog_pct должен быть меньше rost_pct, получено {x!r}")
+    return y
+
+
 def _vyhod_okno(x, opisanie, kanon):
     """ДОП3, раздел 2: выход по средней цене окна [a, b); условия на `perenos`, `derzhat_dnej`, явное `vremya_vyhoda` = a."""
     if not isinstance(x, (list, tuple)) or len(x) != 2:
@@ -180,6 +197,9 @@ def _pole(imya, x):
         "urovni_vid": lambda: _iz_spiska(x, imya, ("klass", "fibo", "kamarilya", "vudi")),
         "urovni_period": lambda: _iz_spiska(x, imya, ("den", "ned", "mes")),
         "filtr_obem_vremya": lambda: _obem_vremya(x),
+        "propusk_indeks": lambda: _propusk_indeks(x),
+        "propusk_pered_pereryvom": lambda: _celoe(x, imya, 2, 4),  # целое g ∈ {2, 3, 4}; true/false — отказ (`_chislo` не берёт bool)
+        "predel_ubytka_dnya_pct": lambda: _polozh_do(x, imya, 20.0),
         "vwap": lambda: _iz_spiska(x, imya, ("den", "ned", "mes")),
         "otkl_atr": lambda: _polozh(x, imya),
     }
@@ -194,7 +214,7 @@ def _baza(opisanie):
     if strategiya not in VOLNYE or not isinstance(strategiya, str):
         raise OtkazVarianta(f"strategiya: нужно одно из {list(VOLNYE)}, получено {strategiya!r}")
     umolchaniya = dict(OBSHCHIE, **(TOLKO_S5 if strategiya == "S5" else TOLKO_S6))
-    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"}
+    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11)
     if lishnie:
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
@@ -211,6 +231,9 @@ def _baza(opisanie):
         if not kanon["perenos"] or kanon["derzhat_dnej"] is None:
             raise OtkazVarianta("vhod_s возможен только при perenos=true и заданном derzhat_dnej")
         kanon["vhod_s"] = opisanie["vhod_s"]
+    for imya in POLYA_C11:  # Ц13в: None в канон не пишется; значение вне допустимого — отказ (false и true для g тоже)
+        if opisanie.get(imya) is not None:
+            kanon[imya] = _pole(imya, opisanie[imya])
     for imya in NOVYE_POLYA:  # Ц11в: None и умолчание в канон не пишутся
         x = opisanie.get(imya)
         if x is None or (imya in UMOLCHANIE_NOVYH and x == UMOLCHANIE_NOVYH[imya]):

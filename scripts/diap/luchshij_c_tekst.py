@@ -10,9 +10,11 @@ import c_variant as VA  # только имена полей и OtkazVarianta; �
 SHIRINA = 60
 NOVYE = frozenset(VA.NOVYE_POLYA)  # поля круга 10 (ДОП3 разделы 2–3): фразы проверяет `test_c_c10_otchet`
 POLYA = (frozenset(VA.OBSHCHIE) - NOVYE) | {"strategiya", "urovni", "podtverzhdenie", "vwap", "otkl_atr"}  # поля до круга 10 (их обходит прежний тест)
-POLYA_VSE = POLYA | NOVYE  # все поля описания варианта (нормализованного)
+POLYA_C11 = frozenset(VA.POLYA_C11)  # поля круга 11 (ДОП4 разделы 1 и 12): фразы — `_propusk_indeks`, `_propusk_pered_pereryvom`, `_predel_dnya`
+POLYA_VSE = POLYA | NOVYE  # поля описания варианта до круга 11 (нормализованного); поля круга 11 — `POLYA_C11` (их обходят тесты листа Ц13е)
 POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
 POLYA_VTOROGO_VSE = POLYA_VSE - set(VA.NELZYA_VO_VTOROM)
+POLYA_VTOROGO_C11 = POLYA_C11 - set(VA.NELZYA_VO_VTOROM)  # `predel_ubytka_dnya_pct` во втором правиле нельзя
 
 
 class OtkazTeksta(ValueError):
@@ -21,10 +23,10 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA_VSE
+    lishnie = set(op) - POLYA_VSE - POLYA_C11
     vt = op.get("vtoroe")
     if vt:
-        lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE}
+        lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE - POLYA_VTOROGO_C11}
         lishnie |= {"vtoroe." + k for k in set(vt) - {"opisanie", "ves_pervogo"}}
     if lishnie:
         raise OtkazTeksta(f"для полей описания нет фразы в тексте правил: {sorted(lishnie)}")
@@ -103,8 +105,44 @@ def _sobytie_s6(op):
                   f"({dl}): на предыдущем баре в зоне не было. {kor}")
 
 
+PERERYV = {2: "любой перерыв: хотя бы один календарный день без торгов",
+           3: "перерыв не короче выходных",
+           4: "перерыв длиннее обычных выходных: праздники и длинные выходные"}
+
+
+def _propusk_indeks(p):
+    """Фраза о пропуске входа по изменению IMOEX внутри дня (`propusk_indeks`: `porog_pct` — снизу, `rost_pct` — сверху; ДОП4 разделы 2 и 12)."""
+    usl = []
+    if "porog_pct" in p:
+        usl.append(f"строго больше {_n(p['porog_pct']).replace('-', '−')} %")
+    if "rost_pct" in p:
+        usl.append(f"строго меньше {_n(p['rost_pct']).replace('-', '−')} %")
+    return (f"изменение индекса IMOEX с закрытия прошлого дня до последнего бара индекса, закрытого строго до бара сигнала (в начале дня, пока "
+            f"бара индекса нет, — ноль), {' и '.join(usl)}; равенство границе или нет данных об индексе — вход пропускается, событие не "
+            f"переносится, место среди «не больше N бумаг» не занимает, выходы не меняются")
+
+
+def _propusk_pered_pereryvom(g):
+    """Фраза о пропуске входа в день перед перерывом торгов (`propusk_pered_pereryvom` = g ∈ {2, 3, 4}; ДОП4 разделы 3 и 12)."""
+    return (f"вход не исполняется в день перед перерывом торгов — после него следующий день общего календаря (объединение дней 17 бумаг) наступает "
+            f"не раньше чем через {g} календарных дня после него ({PERERYV[g]}); последний день окна считается днём перед перерывом; событие "
+            f"снимается, не переносится, позиция, открытая раньше, держится по своим правилам")
+
+
+def _predel_dnya(x):
+    """Фраза о пределе убытка на день (`predel_ubytka_dnya_pct`; ДОП4 раздел 4)."""
+    return (f"Предел убытка на день: если суммарный результат всех позиций с начала дня (в % капитала при размере 1; ночной разрыв, комиссия и "
+            f"дивиденд — в результате дня) на закрытии бара достигает −{_n(x)} % или хуже, позиции всех бумаг закрываются по открытию следующих "
+            f"баров, новых входов до конца дня нет, а отрезки позиций, шедшие через конец этого дня, не продолжаются до конца отрезка; правило "
+            f"применяется после остальных выходов (хвост окна, ночной предел, второе правило, стоп по бумаге).")
+
+
 def _spisok_filtrov(op):
     s = []
+    if op.get("propusk_indeks"):
+        s.append(_propusk_indeks(op["propusk_indeks"]))
+    if op.get("propusk_pered_pereryvom"):
+        s.append(_propusk_pered_pereryvom(op["propusk_pered_pereryvom"]))
     if op.get("filtr_obem"):
         s.append(f"объём бара не меньше {_n(op['filtr_obem'])} × средний объём бара за 20 прошлых торговых дней")
     if op.get("filtr_obem_vremya"):
@@ -167,6 +205,8 @@ def _vyhody(op):
         if op.get(pole):
             t = tx.format(_n(op[pole]))
             s.append(t[0].upper() + t[1:] + ".")
+    if op.get("predel_ubytka_dnya_pct"):
+        s.append(_predel_dnya(op["predel_ubytka_dnya_pct"]))
     s.append("Встречное событие закрывает позицию, не переворачивает; бумага, вышедшая на баре, на нём же не входит.")
     return [x for t in s for x in _abzac(t)]
 

@@ -14,12 +14,13 @@ import numpy as np
 import pandas as pd
 from numba import njit
 
+import c_propuski as PR
 from c_variant import UROVNI, minuty, normalizovat
 
 KOMISSIYA = 0.0005
 NALOG_K = 0.87  # дивиденд длинной — после налога 13 %; короткая платит полный
 N_BUMAG = 17
-PRICHINY = np.array(["", "vremya", "stop", "cel", "uroven", "maks_barov", "protiv", "period"])
+PRICHINY = np.array(["", "vremya", "stop", "cel", "uroven", "maks_barov", "protiv", "period", "predel_dnya"])  # Ц13в: девятая, код 8 (ДОП4 раздел 4; ставит c_predel_dnya)
 REZHIM_KOD = {("S5", "otskok"): 0, ("S5", "proboj"): 1, ("S6", "otskok"): 2, ("S6", "proboj"): 3}
 CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN, OTL, ODN, LATE = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10  # столбцы состояния бумаги `st` (EDN — номер дня
 # входа у бумаги; OTL — вход отложен до `vhod_s`, ODN — номер дня события отложенного входа; LATE — момент выхода `derzhat_dnej` уже прошёл
@@ -327,15 +328,12 @@ def _stolbec_lestnicy(iur):
     return np.where(iur < 0, iur, np.where(iur <= 4, iur + 1, np.where(iur == 5, 0, 6)))
 
 
-def _zapret_dividenda(b, vhod_s):
-    """Бары решения, чьё исполнение входа (`e(i)`) попадает в день запрета `zapret_div` (DOP3, раздел 1). e(i) = i+1; при `vhod_s`, если
-    бар i+1 того же дня начинается раньше vhod_s, — первый бар дня с началом ≥ vhod_s, иначе первый бар следующего дня бумаги."""
+def _bar_ispolneniya(b, vhod_s):
+    """Бар исполнения входа `e(i)` для бара решения i (n — бара нет). e(i) = i+1; при `vhod_s`, если бар i+1 того же дня начинается
+    раньше vhod_s, — первый бар дня с началом ≥ vhod_s, иначе первый бар следующего дня бумаги. Общий для запретов дивиденда и пропуска перерыва."""
     n = len(b)
-    if "zapret_div" not in b or n == 0:
-        return np.zeros(n, bool)
-    zd = np.append(b["zapret_div"].to_numpy(bool), False)
     e = np.minimum(np.arange(n) + 1, n)
-    if vhod_s > 0:
+    if vhod_s > 0 and n > 0:
         vr, den = b["vremya"], b["den"].to_numpy()
         mn = (vr.dt.hour * 60 + vr.dt.minute).to_numpy()
         nach = np.flatnonzero(np.concatenate([[True], den[1:] != den[:-1]]))
@@ -345,7 +343,21 @@ def _zapret_dividenda(b, vhod_s):
         tsel = np.where(pervyj < n, pervyj, konec)[dn]  # первый бар следующего дня = конец этого
         otlozh = np.append((den[1:] == den[:-1]) & (mn[1:] < vhod_s), False)
         e = np.where(otlozh, tsel, e)
-    return zd[e]
+    return e
+
+
+def _zapret_dividenda(b, vhod_s):
+    """Бары решения, чьё исполнение входа (`e(i)`) попадает в день запрета `zapret_div` (DOP3, раздел 1)."""
+    if "zapret_div" not in b or len(b) == 0:
+        return np.zeros(len(b), bool)
+    return np.append(b["zapret_div"].to_numpy(bool), False)[_bar_ispolneniya(b, vhod_s)]
+
+
+def _zapret_pereryva(b, vhod_s, pered):
+    """Бары решения, чьё исполнение входа лежит в дне перед перерывом торгов (ДОП4, раздел 3); `pered` — по дням K или None."""
+    if pered is None or len(b) == 0:
+        return np.zeros(len(b), bool)
+    return PR.zapret_pered_pereryvom(b, pered, _bar_ispolneniya(b, vhod_s))
 
 
 def _sobrat(rynok, op, sob, zapret, granicy, tickers):
@@ -353,7 +365,9 @@ def _sobrat(rynok, op, sob, zapret, granicy, tickers):
     dlina = 60 if op["tf"] == "H1" else 10
     vyhod_min = minuty(op["vremya_vyhoda"])
     vhod_s = minuty(op["vhod_s"]) if op.get("vhod_s") else 0
-    chasti = {k: [] for k in ("isetki", "o", "c", "atr", "lev", "napr", "napr_syr", "sila", "iur", "chas", "dn", "dva", "dvb",
+    g = op.get("propusk_pered_pereryvom")  # ДОП4, раздел 12, п. 2: расписание — общий календарь K = rynok["dni"], не дни бумаги
+    pered = None if g is None else PR.pered_pereryvom(rynok["dni"], g)
+    chasti ={k: [] for k in ("isetki", "o", "c", "atr", "lev", "napr", "napr_syr", "sila", "iur", "chas", "dn", "dva", "dvb",
                               "mn", "zap", "gran")}
     off = [0]
     for tk in tickers:
@@ -372,7 +386,8 @@ def _sobrat(rynok, op, sob, zapret, granicy, tickers):
                      ("sila", np.zeros(n) if s is None else np.asarray(s["sila"], np.float64)),
                      ("iur", np.full(n, -1, np.int64) if s is None else _stolbec_lestnicy(s["i_urovnya"])),
                      ("chas", (minuta + dlina >= vyhod_min) | posledniy_v_dne),
-                     ("zap", np.asarray(zapret.get(tk, np.zeros(n, bool)), bool) | _zapret_dividenda(b, vhod_s)),
+                     ("zap", np.asarray(zapret.get(tk, np.zeros(n, bool)), bool) | _zapret_dividenda(b, vhod_s)
+                      | _zapret_pereryva(b, vhod_s, pered)),
                      ("gran", np.asarray(granicy.get(tk, np.zeros(n, bool)), bool))):
             if len(v) != n:
                 raise ValueError(f"{tk}: длина массива {k} не равна числу баров")

@@ -134,16 +134,18 @@ def _bez_sdelok(dni, sdelki, ix, stavka, okno, bumagi):
 
 
 def vklad_sdelok(sdelki, dni, stavka, okno, bumagi):
-    """Вклад лучших сделок: доли 1 % и 5 % лучших в сумме результатов; Шарп без лучшей сделки и без лучших 1 %; сверка Σ результатов с Σ net."""
+    """Вклад лучших сделок: доли 1 % и 5 % лучших в сумме результатов; Шарп без лучшей сделки, без лучших 1 % и без лучших 5 %; сверка Σ результатов
+    с Σ net. `k1` и `k5` — одно определение «лучших» (`c_stress.bez_luchshih_sdelok`, ДОП4 раздел 6: k = max(1, round(доля·N)))."""
     rez = sdelki["rezultat"].to_numpy(dtype=float)
     n, summa = len(rez), float(rez.sum())
-    k1, k5 = ST.bez_luchshih_sdelok(dni, sdelki, okno)[1], max(1, math.ceil(0.05 * n))  # k1 — одно определение «лучшего 1 %» (c_stress)
+    k1, (d5, k5) = ST.bez_luchshih_sdelok(dni, sdelki, okno)[1], ST.bez_luchshih_sdelok(dni, sdelki, okno, dolya=0.05)
     por = np.argsort(-rez, kind="stable")
     dolya = lambda k: float(rez[por[:k]].sum() / summa) if summa > 0 else math.nan  # noqa: E731
     return {"sdelok": n, "k1": k1, "k5": k5, "summa_rezultatov": summa, "summa_net": float(dni["net"].sum()),
             "dolya_1": dolya(k1), "dolya_5": dolya(k5),
             "sharpe_bez_luchshej": _bez_sdelok(dni, sdelki, por[:1], stavka, okno, bumagi),
-            "sharpe_bez_1": _bez_sdelok(dni, sdelki, por[:k1], stavka, okno, bumagi)}
+            "sharpe_bez_1": _bez_sdelok(dni, sdelki, por[:k1], stavka, okno, bumagi),
+            "sharpe_bez_5": PK.pokazateli(d5, stavka, okno, bumagi)["sharpe_ew"]}  # тот же ряд, что в строке «Шарп без 5% сд.» отчёта (c_stress)
 
 
 def spravochno(dni, stavka, okno, bumagi, sharpe_diss):
