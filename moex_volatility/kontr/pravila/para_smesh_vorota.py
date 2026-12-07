@@ -3,8 +3,8 @@
 
 Порядок как у `vorota_ustoj` (K33): (1) оба варианта числятся в `VOROTA_REESTR.csv`, `sha_dannyh` = записанному при открытии (иначе `Otkaz`, ничего не пишется и не читается);
 (2) в `PROSMOTRY.csv` (только дополняется) — по строке на вариант пары: `vid = para`, `chto = S1_<s1>+S2_<s2>`, ДО чтения данных; повтор строк не добавляет и даёт те же
-побайтно файлы; (3) токен — из строки реестра первого варианта (новый не выдаётся); (4) счёт общими функциями движка: ряд `total_ret` портфеля S1 варианта 1 и S2 варианта 2
-при двух исполнениях (по карточкам и обе на следующем баре), корреляция Пирсона по общим датам — на 2022–03.02.2026 и на 2022–2025.
+побайтно файлы; (3) токен — из строки реестра первого варианта (новый не выдаётся); (4) счёт общими функциями движка: ряд `trading_ret` (торговый, как `KRUG_*.csv`/`VOROTA_*.csv`; K40c, Д1) портфеля S1 варианта 1 и S2 варианта 2
+при двух исполнениях (по карточкам и обе на следующем баре), корреляция Пирсона — на 2022–03.02.2026 и на 2022–2025; рядом справочно по полному ряду `total_ret` (со ставкой).
 Выход: `PARA_<s1>_<s2>_korr_2226.csv` (его читает `para_smesh`)."""
 import argparse
 import dataclasses
@@ -26,16 +26,18 @@ def chto(s1, s2):
 
 
 def korrelyacii(rez1, rez2, isp):
-    """[{rezhim, srez, korrelyaciya, dnej}] по двум `{e: Rezultat}`: S1 варианта 1 и S2 варианта 2; срезы — весь период и до конца 2025 года."""
+    """[{rezhim, srez, korrelyaciya, korrelyaciya_polnyj, dnej}] по двум `{e: Rezultat}`: S1 варианта 1 и S2 варианта 2; срезы — весь период и до конца 2025 года.
+    K40c (Д1): `korrelyaciya` — по торговому ряду `trading_ret` (как `KRUG_*.csv`, `VOROTA_*.csv`); `korrelyaciya_polnyj` — по `total_ret` (со ставкой), справочно."""
     nomer = {v: k for k, v in ps.ISPOLNENIYA.items()}
     out = []
     for rezhim in pm.REZHIMY:
-        x = rez1[nomer[isp[rezhim][0]]].S1.port["total_ret"]
-        y = rez2[nomer[isp[rezhim][1]]].S2.port["total_ret"]
+        p1 = rez1[nomer[isp[rezhim][0]]].S1.port
+        p2 = rez2[nomer[isp[rezhim][1]]].S2.port
         for srez, kon in (("osnovnoj", None), ("2022_2025", KONEC_2025)):
-            a, b = (x, y) if kon is None else (x[x.index <= kon], y[y.index <= kon])
-            out.append({"rezhim": rezhim, "srez": srez, "isp_S1": isp[rezhim][0], "isp_S2": isp[rezhim][1], "korrelyaciya": pm.korrelyaciya(a, b),
-                        "dnej": int(len(pd.concat([a, b], axis=1, join="inner").dropna()))})
+            a, b = (p1, p2) if kon is None else (p1[p1.index <= kon], p2[p2.index <= kon])
+            kor, dnej = pm.korr_ryadov(a, b, pm.RYAD)
+            out.append({"rezhim": rezhim, "srez": srez, "isp_S1": isp[rezhim][0], "isp_S2": isp[rezhim][1], "korrelyaciya": kor,
+                        "korrelyaciya_polnyj": pm.korr_ryadov(a, b, pm.RYAD_POLNYJ)[0], "dnej": dnej})
     return out
 
 

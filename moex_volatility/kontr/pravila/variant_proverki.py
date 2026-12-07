@@ -3,12 +3,12 @@
 `proverit_dop` — допуски `dop.*` (прежние `rezhim_vol_*`, `serija` без изменений; новые `ibs`, `shirota`); `ochistit` — убирает из описания варианта (и хэша) новые поля со значением `null`,
 чтобы хэши прежних вариантов не менялись: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop`.
 """
-from . import ibs, limit, shirota, sobytie, ves
+from . import ibs, limit, maks_pozicij, shirota, sobytie, ves
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10")
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri")     # K41: + vnutri
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
-DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO}      # K37, K39: описания новых полей `vhod_limit.*`, `dop.sobytie.*`, `ves.*` (подмешиваются в `variant.DOPUSTIMO`)
+DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 
 
 def proverit_dop(p, imya, v):
@@ -24,6 +24,7 @@ def proverit_dop(p, imya, v):
     sobytie.proverit(p, imya, v)       # K37
     limit.proverit(p, imya, v)         # K37: `vhod_limit` — поле набора правил, допуски проверяются здесь же
     ves.proverit(p, imya, v)           # K39: `ves` — поле набора правил
+    maks_pozicij.proverit(p, imya, v)  # K41: `maks_pozicij` — поле набора правил
 
 
 def ochistit(d):
@@ -34,8 +35,9 @@ def ochistit(d):
             del d[s]["vhod_limit"]
         if d[s]["otbor"].get("oborot", 0) is None:                    # K38
             del d[s]["otbor"]["oborot"]
-        if d[s].get("ves", 0) is None:                                # K39
-            del d[s]["ves"]
+        for k in ("ves", "maks_pozicij"):                             # K39, K41
+            if d[s].get(k, 0) is None:
+                del d[s][k]
         for k in NULEVYE_IMPULS if d[s].get("impuls") else ():        # K39
             if d[s]["impuls"].get(k, 0) is None:
                 del d[s]["impuls"][k]

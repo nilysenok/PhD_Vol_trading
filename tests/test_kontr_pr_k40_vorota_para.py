@@ -78,7 +78,7 @@ def test_korrelyaciya_po_opredeleniyu_i_srez_2022_2025(tmp_path):
     k, log = kuhnya(tmp_path), []
     kor = zapustit(k, log)
     ra, rb = rez_sint(seed1=ord("A") + 1, seed2=ord("A") + 7, start="2025-11-03", T=70), rez_sint(seed1=ord("B") + 1, seed2=ord("B") + 7, start="2025-11-03", T=70)
-    x, y = ra[1].S1.port["total_ret"], rb[0].S2.port["total_ret"]                      # по карточкам: A внутридневной (след. бар), B дневной (закрытие t)
+    x, y = ra[1].S1.port["trading_ret"], rb[0].S2.port["trading_ret"]                    # по карточкам: A внутридневной (след. бар), B дневной (закрытие t)
     po = [r for r in kor if r["rezhim"] == "po_karte"]
     assert [(r["srez"], r["isp_S1"], r["isp_S2"]) for r in po] == [("osnovnoj", SLED, ZAKR), ("2022_2025", SLED, ZAKR)]
     assert po[0]["korrelyaciya"] == pytest.approx(np.corrcoef(x, y)[0, 1]) and po[0]["dnej"] == 70

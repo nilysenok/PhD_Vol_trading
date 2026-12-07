@@ -48,6 +48,31 @@ def sdvigi(D):
     return len(k), int((k > 0).sum()), int((k > por).sum()), baza, rows
 
 
+def sdvigi_sled(D):
+    """K40c (Д2): внутридневной вариант — Шарп и сделки S1 и S2 по каждому сдвигу на следующем баре (из `PAKET_<id>_ustoj_2226_sdvig.csv`); счёт без слова «выполнено»:
+    по сдвигам, меняющим S1, — сколько сохраняют знак и (б) (Шарп > 0,5, сделок ≥ 50); сдвиги порога S2 S1 не меняют (проверяется: S1 равен базе). (строки, фраза, csv-строки)."""
+    t = D.csv(_imya(D.vid, "sdvig"))
+    t = t[t["ispolnenie"] == SLED].set_index("sdvig")
+    baza = t.loc["baza"]
+    st, rows, menyaet = [f"{'сдвиг':<14}{'S1':>7}{'сд.S1':>7}{'S2':>7}{'сд.S2':>7}"], [], {}
+    for imya, r in t.iterrows():
+        s2 = imya != "baza" and "porog@S2" in str(r["parametr"])
+        if s2 and not (abs(r["sharpe_izbytochnyj_S1"] - baza["sharpe_izbytochnyj_S1"]) < 1e-9 and r["sdelok_S1"] == baza["sdelok_S1"]):
+            raise ValueError(f"{imya}: сдвиг порога S2 изменил S1 — расчёт нельзя считать независимым")
+        menyaet[imya] = not s2
+        st.append(f"{imya + ('*' if imya == 'baza' else ''):<14}{ch(r['sharpe_izbytochnyj_S1'], 2, 7)}{int(r['sdelok_S1']):>7}{ch(r['sharpe_izbytochnyj_S2'], 2, 7)}{int(r['sdelok_S2']):>7}")
+        rows.append({"chast": "sdvig_sled", "ispolnenie": SLED, "sdvig": imya, "sharpe_S1": r["sharpe_izbytochnyj_S1"], "sdelok_S1": r["sdelok_S1"],
+                     "sharpe_S2": r["sharpe_izbytochnyj_S2"], "sdelok_S2": r["sdelok_S2"], "menyaet_S1": int(menyaet[imya])})
+    z = t.drop(index="baza")
+    dv =lambda x: (int((x["sharpe_izbytochnyj_S1"] > 0).sum()), int(((x["sharpe_izbytochnyj_S1"] > 0.5) & (x["sdelok_S1"] >= 50)).sum()))
+    z1, z2 = z[[menyaet[i] for i in z.index]], z[[not menyaet[i] for i in z.index]]
+    a = dv(z1)
+    c = (int((z["sharpe_izbytochnyj_S2"] > 0).sum()), int(((z["sharpe_izbytochnyj_S2"] > 0.5) & (z["sdelok_S2"] >= 50)).sum()))
+    fraza = (f"Следующий бар, `*` — база. По сдвигам, меняющим S1 ({len(z1)}): знак Шарпа S1 сохраняют {a[0]} из {len(z1)}, условие (б) (Шарп > 0,5, сделок ≥ 50) — {a[1]} из {len(z1)}. "
+             f"Сдвиги порога S2 ({len(z2)}) S1 не меняют. S2 (справочно), все {len(z)} сдвигов: знак сохраняют {c[0]} из {len(z)}, (б) — {c[1]} из {len(z)}.")
+    return st, fraza, rows
+
+
 def butstrap(D):
     """Интервал 95 % и доля повторов с Шарпом > 0: S1, S2 при обоих исполнениях (строки «оба» — в csv `…_ustoj_2226_butstrap.csv`)."""
     t = D.csv(_imya(D.vid, "butstrap"))
@@ -68,14 +93,18 @@ def svodka(D):
                  "`PROSMOTRY.csv`); после запуска пакет пересобирается и раздел заполняется.", ""],
                 pd.DataFrame([{"chast": "ne_poschitano", "ispolnenie": "", "strategiya": ""}]))
     st1, r1 = bez_bumagi(D)
-    n, znak, vyshe, baza, r2 = sdvigi(D)
-    porog = porog_sdviga(D, baza)
+    if D.isp == SLED:                                                        # K40c (Д2): внутридневной вариант — S1 и S2 отдельно на следующем баре
+        st2, fraza2, r2 = sdvigi_sled(D)
+        sdvig_md = [*v_kod(st2), "", fraza2, ""]
+    else:
+        n, znak, vyshe, baza, r2 = sdvigi(D)
+        sdvig_md = [f"Сдвиги на один шаг: {n}. Знак сохраняют (наименьший из четырёх Шарпов > 0) {znak} из {n}; выше {porog_sdviga(D, baza):.2f} (база: {baza:.4f}) — {vyshe} из {n}. "
+                    "Сдвиг считается по наименьшему из четырёх Шарпов: S1 и S2 при закрытии t и следующем баре.", ""]
     st3, r3 = butstrap(D)
     md = ["Точный счёт на 2022–03.02.2026 сделан (лист K33, основной ряд ставки): без каждой бумаги, сдвиг параметров, блочный бутстрап. Чтения записаны в "
           "`PROSMOTRY.csv` как просмотры и включены в N поправки (раздел 7). Здесь — сводка; полный счёт (все бумаги, все сдвиги, оба определения) — "
           f"`{_imya(D.vid, 'bez_bumagi').replace('_bez_bumagi', '')}.md` и три csv рядом. Определение: с дивидендами; Шарп избыточный годовой, календарная шкала.", "",
           "Без каждой бумаги (портфель из 16): база — Шарп из всех 17; min, max — наименьший и наибольший среди 17 вариантов «без бумаги»:", *v_kod(st1), "",
-          f"Сдвиги на один шаг: {n}. Знак сохраняют (наименьший из четырёх Шарпов > 0) {znak} из {n}; выше {porog:.2f} (база: {baza:.4f}) — {vyshe} из {n}. "
-          "Сдвиг считается по наименьшему из четырёх Шарпов: S1 и S2 при закрытии t и следующем баре.", "",
+          *sdvig_md,
           "Блочный бутстрап дневного ряда портфеля (интервал 95 %; > 0 — доля повторов с Шарпом выше нуля):", *v_kod(st3), ""]
     return md, pd.DataFrame(r1 + r2 + r3)

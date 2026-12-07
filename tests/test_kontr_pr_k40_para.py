@@ -110,7 +110,7 @@ def test_razrabotka_korrelyaciya_i_mera_iz_ryadov():
     rez = rez_sint()
     row = pm.razrabotka(rez, rez, (ZAKR, SLED))
     r1, r2 = rez[0].S1, rez[1].S2
-    assert row["korrelyaciya"] == pytest.approx(np.corrcoef(r1.port["total_ret"], r2.port["total_ret"])[0, 1])
+    assert row["korrelyaciya"] == pytest.approx(np.corrcoef(r1.port["trading_ret"], r2.port["trading_ret"])[0, 1])      # K40c (Д1): торговый ряд
     assert row["S1_sharpe_izbytochnyj"] == r1.shest["sharpe_izbytochnyj"] and row["S2_sharpe_izbytochnyj"] == r2.shest["sharpe_izbytochnyj"]
     assert row["sdelok_S1"] == 60
 
@@ -139,7 +139,7 @@ def test_postroit_shirina_povtor_i_ne_poschitano(tmp_path):
     pm.postroit(kat, out, "A", "B", razr_zaglushka)
     assert f1 == {p.name: p.read_bytes() for p in out.iterdir()} and set(f1) == {"PARA_A_B.md", "PARA_A_B.csv"}
     b = bloki(f1["PARA_A_B.md"].decode())
-    assert len(b) > 60 and all(len(s) <= 60 for s in b) and sum("не посчитано" in s for s in b) == 4        # 2 режима × 2 открытых периода
+    assert len(b) > 60 and all(len(s) <= 60 for s in b) and sum("не посчитано" in s for s in b) == 8        # 2 режима × 2 открытых периода × 2 строки (торговый и полный ряд)
     t = pd.read_csv(out / "PARA_A_B.csv")
     assert len(t) == 6 and t[(t.period == "osnovnoj") & (t.rezhim == "po_karte")]["isp_S1"].iloc[0] == SLED
 
@@ -148,9 +148,10 @@ def test_korrelyaciya_otkrytogo_iz_fajla(tmp_path):
     (tmp_path / "in").mkdir()
     kat, out = kat_ab(tmp_path / "in"), tmp_path / "out"
     assert np.isnan(pm.korr_otkrytogo(kat, "A", "B", "po_karte", "osnovnoj"))
-    pd.DataFrame([{"s1": "A", "s2": "B", "rezhim": r, "srez": s, "isp_S1": SLED, "isp_S2": ZAKR, "korrelyaciya": 0.25, "dnej": 9} for r in pm.REZHIMY
+    pd.DataFrame([{"s1": "A", "s2": "B", "rezhim": r, "srez": s, "isp_S1": SLED, "isp_S2": ZAKR, "korrelyaciya": 0.25, "korrelyaciya_polnyj": 0.5, "dnej": 9} for r in pm.REZHIMY
                   for s in ("osnovnoj", "2022_2025")]).to_csv(kat / "PARA_A_B_korr_2226.csv", index=False)
     assert pm.korr_otkrytogo(kat, "A", "B", "oba_sled", "2022_2025") == 0.25
     pm.postroit(kat, out, "A", "B", razr_zaglushka)
     b = bloki((out / "PARA_A_B.md").read_text(encoding="utf-8"))
-    assert sum("не посчитано" in s for s in b) == 0 and sum("0.250" in s for s in b) == 4
+    assert sum("не посчитано" in s for s in b) == 0 and sum("0.250" in s for s in b) == 4 and sum("0.500" in s for s in b) == 4
+    assert pm.korr_otkrytogo(kat, "A", "B", "po_karte", "osnovnoj", "korrelyaciya_polnyj") == 0.5

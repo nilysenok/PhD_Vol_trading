@@ -101,4 +101,7 @@ def test_paket_ac01_sdvigi_po_s1():
     with tempfile.TemporaryDirectory() as d:
         paket.postroit(PRAVILA, Path(d), "AC01")
         md = (Path(d) / "PAKET_AC01.md").read_text(encoding="utf-8")
-        assert f"сохраняют S1: {int(s['b_S1'].sum())} из 8 по (б)" in md and "Шарп S1 и S2 > 0,5 при обоих" not in md
+        s1 = s[~s["parametr"].str.contains("porog@S2", regex=False)]                  # K40c (Д2): счёт S1 — только по сдвигам, меняющим S1
+        assert "Шарп S1 и S2 > 0,5 при обоих" not in md and "(д)" not in md.split("### 5б.")[1].split("### 5в.")[0]
+        assert (f"По сдвигам, меняющим S1 (6): условие (б) сохраняют {int(s1['b_S1'].sum())} из 6, "
+                f"(б) и (е) — {int((s1['b_S1'] * s1['e_S1']).sum())} из 6") in md and "Сдвиги порога S2 (2) S1 не меняют" in md

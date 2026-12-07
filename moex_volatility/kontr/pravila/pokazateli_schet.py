@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import ansambl, avtomat, impuls, lozhnyj_proboj, nochnoj, oborot, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant, ves
+from . import ansambl, avtomat, impuls, lozhnyj_proboj, maks_pozicij as mp, nochnoj, oborot, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant, ves
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -127,6 +127,7 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
     gro = {e: {t: np.zeros(vh[t].n) for t in bumagi} for e in es}
     kom = {e: {t: np.zeros(vh[t].n) for t in bumagi} for e in es}
     sdel = {e: {t: [] for t in bumagi} for e in es}
+    sil = {e: {t: [] for t in bumagi} for e in es}          # K41: сила сигнала каждой сделки (для `maks_pozicij`)
     if goda is None:
         nabory = {t: nab(t, 0) for t in bumagi}
         dop = otbor_bumag.maska_n_sil([nabory[t].t for t in bumagi], [nabory[t].sig for t in bumagi], [nabory[t].sila for t in bumagi],
@@ -136,7 +137,11 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
             for e in es:
                 x = avtomat.zapusk(nabory[t], d, razgon, vh[t].n, par[e])
                 pos[e][t], gro[e][t], kom[e][t] = x[0], x[1], x[2]
-                sdel[e][t].append(x[3][(x[3][:, 0] >= pa_pb[t][0]) & (x[3][:, 0] < pa_pb[t][1])] if len(x[3]) else x[3])
+                if p.maks_pozicij is not None:      # K41: сделки полностью (отбор — ниже, `maks_pozicij.primenit`), фильтр по периоду — после отбора
+                    sdel[e][t].append(x[3])
+                    sil[e][t].append(mp.sily(nabory[t], x[3], e))
+                else:
+                    sdel[e][t].append(x[3][(x[3][:, 0] >= pa_pb[t][0]) & (x[3][:, 0] < pa_pb[t][1])] if len(x[3]) else x[3])
     else:
         fr = {e: {} for e in es}
         if nk > 1 or p.otbor.pribylnost is not None:
@@ -166,6 +171,13 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
                     x = avtomat.zapusk(nb[t], d, a, b, pz)
                     pos[e][t][a:b], gro[e][t][a:b], kom[e][t][a:b] = x[0][a:b], x[1][a:b], x[2][a:b]
                     sdel[e][t].append(x[3])
+                    sil[e][t].append(mp.sily(nb[t], x[3], e))
+    if p.maks_pozicij is not None:      # K41: второй проход по готовым сделкам всех бумаг (позиции, доход, комиссия и список сделок отклонённых убираются)
+        res = [mp.primenit(p.maks_pozicij, e, bumagi, pos[e], gro[e], kom[e], {t: np.vstack(sdel[e][t]) if sdel[e][t] else np.zeros((0, 4)) for t in bumagi},
+                           {t: np.concatenate(sil[e][t]) if sil[e][t] else np.zeros(0) for t in bumagi},
+                           {t: daty[t].astype(np.int64) for t in bumagi}, pa_pb) for e in es]
+        pos, gro, kom = ({e: r[i] for e, r in zip(es, res)} for i in range(3))
+        sdel = {e: {t: [r[3][t]] for t in bumagi} for e, r in zip(es, res)}
     return pos, gro, kom, sdel
 
 

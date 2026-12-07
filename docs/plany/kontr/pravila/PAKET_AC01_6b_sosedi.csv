@@ -1,2 +1,4 @@
 variant,otlichiya,S1_razr,S2_razr,S1_vorota,S2_vorota,opredelenie_razr
 AC01,(сам вариант),1.10771531,0.1220763643,0.9207959924,0.8056541715,s_dividendami
+AD05,ves.mnozhitel None→3.4,1.308089331,0.1291107765,1.28922683,1.051795697,s_dividendami
+AD06,ves.mnozhitel None→2.0,1.262371224,0.1279046078,1.170732378,0.9737246026,s_dividendami

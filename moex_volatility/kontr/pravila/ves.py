@@ -18,17 +18,17 @@ class Ves:
 
 
 DOPUSTIMO = {
-    "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`; mnozhitel · maks_signalov ≤ 17) — дневной результат и экспозиция бумаги "
+    "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
                      "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей",
 }
 
 
 def maks_signalov(p):
-    """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); None — блока или поля нет."""
+    """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); у дневного варианта (без блоков, K41) — его `maks_pozicij`; None — поля нет."""
     for b in (p.razryv_otkr, p.impuls):
         if b is not None:
             return b.maks_signalov
-    return None
+    return p.maks_pozicij
 
 
 def proverit(p, imya, v):
@@ -38,9 +38,9 @@ def proverit(p, imya, v):
         return
     d, m = f"{imya}.ves", maks_signalov(p)
     v(math.isfinite(r.mnozhitel) and r.mnozhitel > 1, f"{d}.mnozhitel: {r.mnozhitel!r} (нужно число > 1)")
-    v(m is not None, f"{d}: нужен razryv_otkr.maks_signalov или impuls.maks_signalov")
+    v(m is not None, f"{d}: нужен razryv_otkr.maks_signalov, impuls.maks_signalov или maks_pozicij (дневной вариант)")
     v(m is None or r.mnozhitel * m <= RUKAVOV * (1 + 1e-12),
-      f"{d}.mnozhitel: {r.mnozhitel!r} · maks_signalov {m} = {r.mnozhitel * (m or 0):g} >{RUKAVOV} (сумма позиций больше 100 % капитала)")
+      f"{d}.mnozhitel: {r.mnozhitel!r} · maks_signalov / maks_pozicij {m} ={r.mnozhitel * (m or 0):g} >{RUKAVOV} (сумма позиций больше 100 % капитала)")
 
 
 def umnozhit(x, p):

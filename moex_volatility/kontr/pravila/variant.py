@@ -172,6 +172,7 @@ class Pravila:
     lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
     vhod_limit: Optional[lm.VhodLimit] = None  # K37: null | лимитный вход дневного автомата (`limit.py`); в хэш при null не входит
     ves: Optional[vs.Ves] = None            # K39: null | размер сделки в mnozhitel раз больше рукава 1/17 (`ves.py`); в хэш при null не входит
+    maks_pozicij: Optional[int] = None      # K41: null | не больше стольких открытых сделок стратегии (дневные варианты, `maks_pozicij.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -446,8 +447,7 @@ def zagruzit(path):
 
 
 def v_slovar(v):
-    d = asdict(v)       # K25: `rang = null` в описание не входит (описание и хэш варианта без `rang` — как до K25)
-    # K35, K36: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop` = null тоже не входят в описание (`variant_proverki.ochistit`)
+    d = asdict(v)       # K25: `rang = null` в описание не входит; K35–K41: новые поля = null тоже не входят (`variant_proverki.ochistit`)
     return vp.ochistit({**d, **{s: {k: x for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}})
 
 
