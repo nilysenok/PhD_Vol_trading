@@ -87,9 +87,22 @@ def test_table_statistics_recounted_independently(real):
             assert int(r["внутри диапазона (единиц)"]) == sum(lo <= x <= hi for x in xs) and int(r["всего единиц"]) == len(xs)
 
 
+def rule_stage_h22() -> str:
+    """Ступень строки сравнения h22 (status po_pravilu в krug_7/VYBOR.csv): после решения X-025 версия h22 — `T12_20v100`, а усадка `T19u25` — эта строка."""
+    with open(tabl_cfg.VYBOR_K7, newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f, delimiter=";") if int(r["h"]) == 22 and r["status"] == "po_pravilu"]
+    assert len(rows) == 1
+    return rows[0]["stupen"]
+
+
 def test_shrink_cells_equal_source_cells_independently(real):
     v, _ = real
-    stage = v[22][0]
+    stage = rule_stage_h22()  # прежнее свойство — у усадки (строка сравнения); версия h22 теперь общие деревья — ниже её проверка
+    assert stage.startswith("T19u") and v[22][0] == "T12_20v100"
+    for y in YEARS:
+        for t in H.TICKERS:
+            m = meta(v[22][0], t, 22, y)
+            assert m["omega"] == 1.0 and m["n_pool_tickers"] == len(H.TICKERS) and "source_key" not in m, (t, y)  # версия h22: общие деревья (как h5), не усадка
     for y in YEARS:
         for t in H.TICKERS:
             u, s = meta(stage, t, 22, y), meta(facts_stage(stage), t, 22, y)

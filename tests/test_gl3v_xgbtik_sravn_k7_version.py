@@ -56,7 +56,10 @@ needs = pytest.mark.skipif(not (D.VYBOR7.exists() and consts.CELLS.exists() and 
 
 @needs
 def test_real_versions_are_those_of_the_round():
-    assert [D.version(h) for h in (1, 5, 22)] == [("T12_18gp12", "T2c30"), ("T12_20v100", "T2c30"), ("T19u25", "T2a")]
+    # X-025, 06.12.2026: h22 — решение владельца (`T12_20v100 · T2a`); прежнее имя `T19u25` осталось строкой сравнения со статусом po_pravilu (правило X-021)
+    assert [D.version(h) for h in (1, 5, 22)] == [("T12_18gp12", "T2c30"), ("T12_20v100", "T2c30"), ("T12_20v100", "T2a")]
+    rule = [r for r in D._table(D.VYBOR7) if int(r["h"]) == 22 and r["status"] == "po_pravilu"]
+    assert [(r["stupen"], r["forma"]) for r in rule] == [("T19u25", "T2a")]
 
 
 @needs

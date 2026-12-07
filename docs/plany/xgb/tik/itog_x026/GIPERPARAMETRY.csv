@@ -1,0 +1,30 @@
+# GIPERPARAMETRY.csv: гиперпараметры итоговой модели по (h, якорь) из меты ячеек; vhody — входы деревьев через пробел
+# Версия по горизонтам (из `krug_11/VYBOR_K11.csv`): h1 `T28lxc62gv100 · T2v`; h5 `T28lxc62gv25 · T2a`; h22 `T28lxc62gv25 · T2a`
+h;yakor;stupen;forma;tochka_setki;dolya_popravki;max_depth;learning_rate;subsample;colsample_bytree;min_child_weight;reg_alpha;reg_lambda;n_estimators;vnutri_diapazona;znachenij_na_granice;bumag;bumag_bez_derevev;vhody
+1;2017;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+1;2018;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2019;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2020;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2021;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rv_midday rv_evening volume close bv rv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2022;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_midday rv_evening bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2023;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_midday rv_evening bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2024;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_evening volume bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+1;2025;T28lxc62gv100;T2v;32;1.0;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rsv_neg rv_evening volume bv rv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2017;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+5;2018;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rsv_neg rv_midday rv_evening close bv rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2019;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_neg rv_midday rv_evening volume close bv rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2020;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rv_midday rv_evening volume close bv rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2021;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rv_midday rv_evening volume close bv bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2022;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2023;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2024;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_neg rv_midday volume close bv bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+5;2025;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_neg rv_midday close bv rv_annualized bv_annualized rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
+22;2017;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv rsv_pos rsv_neg rv_morning rv_midday rv_evening volume close bv jump rskew rkurt rv_annualized bv_annualized jump_annualized rv_d rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2018;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv_morning rv_midday volume close rkurt rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2019;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_pos rv_morning rv_midday volume close rv_w rv_2w rv_m rv_q jump_lag1 jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2020;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2021;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2022;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2023;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_pos rv_midday rv_evening volume close rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2024;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rv_midday rv_evening volume close rkurt rv_d rv_w rv_2w rv_m rv_q jump_lag5 jump_lag22 w0 m0 j0 j5 j6 j8 j10 j12
+22;2025;T28lxc62gv25;T2a;32;0.25;3;0.01;0.7;0.5;50.0;1.0;5.0;500;da;8;17;0;rsv_neg rv_midday rv_evening volume close bv rkurt rv_d rv_w rv_2w rv_m rv_q w0 m0 j0 j5 j6 j8 j10 j12
