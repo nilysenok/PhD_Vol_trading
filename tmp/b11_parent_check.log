@@ -1,0 +1,46 @@
+start 13:44:02
+== pytest centr
+186 passed in 118.75s (0:01:58)
+== pytest itog2
+115 passed, 13 warnings in 127.98s (0:02:07)
+== pytest gl3
+42 passed, 13 warnings in 62.49s (0:01:02)
+== pytest paket+kandidat
+47 passed, 13 warnings in 251.40s (0:04:11)
+== pytest pril okno okno2 pod k3
+176 passed, 49 warnings in 52.83s
+== i2 base
+check: ок
+== g3 base
+check: ок
+== i2 K11
+check: ок
+== g3 K11
+check: ок
+== i2 2nd
+check: ок
+== g3 2nd
+check: ок
+== okno
+HARJ OKNO: ряды, таблицы, OKNO.md, SCHET_OKNO.json, контроль K11.Jl15 совпадают с пересборкой: ok
+== okno2
+HARJ OKNO2: ряды, таблицы, OKNO2.md, SCHET_OKNO.json, контроль K14 совпадают с пересборкой: ok
+== pril
+ok; 9 файлов (8 + README), пересборка совпала побайтно
+== pod K11
+HARJ POD K11: карточка, регистрация, контроль, числа, ряды, выбор и тексты совпадают с пересборкой: ok
+== centr K15
+HARJ CENTR K15: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok
+== centr K16
+HARJ CENTR K16: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok
+== centr K12
+HARJ CENTR K12: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok
+== centr K13
+HARJ CENTR K13: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok
+== centr K14
+HARJ CENTR K14: карточка, регистрация, код, контроль, числа, ряды, счётчики и тексты совпадают с пересборкой: ok
+== engine diff
+rc=0
+0e6b66dcbe2ee889
+{'full': 4650, 't2019': 4527, 't2019_bez_novoj_informacii': 2916, 't2019_unikalnyh_par': 4524}
+end 14:23:19
