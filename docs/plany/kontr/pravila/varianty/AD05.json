@@ -1,0 +1,24 @@
+{
+  "id": "AD05",
+  "opisanie": "AD05 (razryv_otkr_ves): одиночный разрыв на открытии, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 z okno 20, порог 2,0; S2 polosa_razryva okno 60, порог 4,0; cel 0,5, иначе закрытие дня; maks_signalov 5; ves.mnozhitel 3,4",
+  "semejstvo": "razryv_otkr_ves",
+  "ogovorka": "вариант одиночного разрыва с весом: см. оговорку KARTOCHKA_26",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null},
+    "ves": {"mnozhitel": 3.4},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_razryva", "okno": 60, "porog": 4.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null},
+    "ves": {"mnozhitel": 3.4},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

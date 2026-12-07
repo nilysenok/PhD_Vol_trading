@@ -1,0 +1,22 @@
+{
+  "id": "AD12",
+  "opisanie": "AD12 (impuls_odin): одиночный импульс первого часа, ТФ 10m, стороны — обе; `den = osnovnaya`; vremya 10:20; S1 z окно 60, порог 3,0; S2 polosa окно 120, порог 3,0; cel 0,5, иначе закрытие дня; maks_signalov 3; тренд — нет, рынок — нет",
+  "semejstvo": "impuls_odin",
+  "ogovorka": "вариант одиночного импульса первого часа: см. оговорку KARTOCHKA_26",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "impuls": {"sila": "z", "vremya": "10:20", "okno": 60, "porog": 3.0, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 3},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "impuls": {"sila": "polosa", "vremya": "10:20", "okno": 120, "porog": 3.0, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 3},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

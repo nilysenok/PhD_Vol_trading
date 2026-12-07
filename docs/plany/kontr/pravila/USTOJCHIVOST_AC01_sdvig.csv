@@ -1,25 +1,25 @@
-parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala
-число сигналов в день (maks_sig),5,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-число сигналов в день (maks_sig),5,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-число сигналов в день (maks_sig),3,0,zakrytie_t,1.048076575,0.04761495731,74,160,-0.2942999749,0,0,0,s_dividendami,kalendarnaya
-число сигналов в день (maks_sig),3,0,otkrytie_t1,0.7034238621,-0.2942999749,74,160,-0.2942999749,0,0,0,s_dividendami,kalendarnaya
-число сигналов в день (maks_sig),7,0,zakrytie_t,1.10771531,0.277064146,79,215,-0.1853517169,0,0,0,s_dividendami,kalendarnaya
-число сигналов в день (maks_sig),7,0,otkrytie_t1,0.7906237045,-0.1853517169,79,215,-0.1853517169,0,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),2,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),2,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),1.5,0,zakrytie_t,0.1023683185,0.1220763643,158,182,-0.3305253594,0,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),1.5,0,otkrytie_t1,-0.3305253594,-0.2527078858,158,182,-0.3305253594,0,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),2.5,0,zakrytie_t,1.034430113,0.1220763643,37,182,-0.2527078858,1,0,0,s_dividendami,kalendarnaya
-порог S1 (porog@S1),2.5,0,otkrytie_t1,0.7933718123,-0.2527078858,37,182,-0.2527078858,1,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),4,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),4,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),3,0,zakrytie_t,1.10771531,0.3106891824,79,404,-0.3965426803,0,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),3,0,otkrytie_t1,0.7906237045,-0.3965426803,79,404,-0.3965426803,0,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),5,0,zakrytie_t,1.10771531,0.07368299792,79,105,-0.1627764999,0,0,0,s_dividendami,kalendarnaya
-порог S2 (porog@S2),5,0,otkrytie_t1,0.7906237045,-0.1627764999,79,105,-0.1627764999,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.5,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.5,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.25,0,zakrytie_t,0.8944997958,0.2986661046,79,182,-0.1267107578,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.25,0,otkrytie_t1,0.4336546364,-0.1267107578,79,182,-0.1267107578,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.75,0,zakrytie_t,0.8112712699,0.1535026722,79,182,-0.1876666137,0,0,0,s_dividendami,kalendarnaya
-цель (cel),0.75,0,otkrytie_t1,0.4923768567,-0.1876666137,79,182,-0.1876666137,0,0,0,s_dividendami,kalendarnaya
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala,b_S1,bez3_S1,e_S1,b_S2,bez3_S2,e_S2
+число сигналов в день (maks_sig),5,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,-0.01604837013,0
+число сигналов в день (maks_sig),5,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3792459086,0
+число сигналов в день (maks_sig),3,0,zakrytie_t,1.048076575,0.04761495731,74,160,-0.2942999749,0,1,0,s_dividendami,kalendarnaya,1,0.857739198,1,0,-0.09297450861,0
+число сигналов в день (maks_sig),3,0,otkrytie_t1,0.7034238621,-0.2942999749,74,160,-0.2942999749,0,1,0,s_dividendami,kalendarnaya,1,0.4904588248,0,0,-0.4219365923,0
+число сигналов в день (maks_sig),7,0,zakrytie_t,1.10771531,0.277064146,79,215,-0.1853517169,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,0.06181750126,0
+число сигналов в день (maks_sig),7,0,otkrytie_t1,0.7906237045,-0.1853517169,79,215,-0.1853517169,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3487025041,0
+порог S1 (porog@S1),2,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,-0.01604837013,0
+порог S1 (porog@S1),2,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3792459086,0
+порог S1 (porog@S1),1.5,0,zakrytie_t,0.1023683185,0.1220763643,158,182,-0.3305253594,0,0,0,s_dividendami,kalendarnaya,0,-0.06550747453,0,0,-0.01604837013,0
+порог S1 (porog@S1),1.5,0,otkrytie_t1,-0.3305253594,-0.2527078858,158,182,-0.3305253594,0,0,0,s_dividendami,kalendarnaya,0,-0.4818824107,0,0,-0.3792459086,0
+порог S1 (porog@S1),2.5,0,zakrytie_t,1.034430113,0.1220763643,37,182,-0.2527078858,1,0,0,s_dividendami,kalendarnaya,0,0.8297917215,1,0,-0.01604837013,0
+порог S1 (porog@S1),2.5,0,otkrytie_t1,0.7933718123,-0.2527078858,37,182,-0.2527078858,1,0,0,s_dividendami,kalendarnaya,0,0.5603340978,1,0,-0.3792459086,0
+порог S2 (porog@S2),4,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,-0.01604837013,0
+порог S2 (porog@S2),4,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3792459086,0
+порог S2 (porog@S2),3,0,zakrytie_t,1.10771531,0.3106891824,79,404,-0.3965426803,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,0.1452175578,0
+порог S2 (porog@S2),3,0,otkrytie_t1,0.7906237045,-0.3965426803,79,404,-0.3965426803,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.5771186096,0
+порог S2 (porog@S2),5,0,zakrytie_t,1.10771531,0.07368299792,79,105,-0.1627764999,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,-0.1663856277,0
+порог S2 (porog@S2),5,0,otkrytie_t1,0.7906237045,-0.1627764999,79,105,-0.1627764999,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3134677591,0
+цель (cel),0.5,1,zakrytie_t,1.10771531,0.1220763643,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.9239137609,1,0,-0.01604837013,0
+цель (cel),0.5,1,otkrytie_t1,0.7906237045,-0.2527078858,79,182,-0.2527078858,0,1,0,s_dividendami,kalendarnaya,1,0.5602927925,1,0,-0.3792459086,0
+цель (cel),0.25,0,zakrytie_t,0.8944997958,0.2986661046,79,182,-0.1267107578,0,0,0,s_dividendami,kalendarnaya,1,0.6549219496,1,0,0.1674772792,0
+цель (cel),0.25,0,otkrytie_t1,0.4336546364,-0.1267107578,79,182,-0.1267107578,0,0,0,s_dividendami,kalendarnaya,0,0.2204957869,0,0,-0.252411205,0
+цель (cel),0.75,0,zakrytie_t,0.8112712699,0.1535026722,79,182,-0.1876666137,0,0,0,s_dividendami,kalendarnaya,1,0.544411995,1,0,-0.005685237803,0
+цель (cel),0.75,0,otkrytie_t1,0.4923768567,-0.1876666137,79,182,-0.1876666137,0,0,0,s_dividendami,kalendarnaya,0,0.1725806466,0,0,-0.3573989128,0

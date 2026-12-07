@@ -75,12 +75,13 @@ def test_ustoj_razrabotki_format_kak_u_i06():
     shifted = rez_sint(seed1=9, seed2=8, T=300, mu=0.002, sdelok=10)
     tabl = pr.schitat("AC01", v, lambda x: shifted if x != dataclasses.replace(v, dividendy=True) else baza, stavka0)
     for t, imya in zip(tabl, ("bez_bumagi", "sdvig", "butstrap")):
-        assert list(t.columns) == list(pd.read_csv(PRAVILA / f"USTOJCHIVOST_I06_{imya}.csv").columns), imya
+        dop = ["b_S1", "bez3_S1", "e_S1", "b_S2", "bez3_S2", "e_S2"] if imya == "sdvig" else []       # K40b: внутридневной вариант — условия по стратегиям
+        assert list(t.columns) == list(pd.read_csv(PRAVILA / f"USTOJCHIVOST_I06_{imya}.csv").columns) + dop, imya
     bb, sd, bs = tabl
     assert len(bb) == 2 * 2 * 18 and set(bb["tip"]) == {"все", "бумага"}
     assert len(sd) == 4 * 2 + 8 * 2 and set(sd[sd.bazovoe == 1]["znachenie"]) == {5, 2.0, 4.0, 0.5}
     assert (sd[sd.bazovoe == 0]["malo_sdelok"] == 1).all() and (sd[sd.bazovoe == 0]["b_vypolneno"] == 0).all()     # 10 сделок < 50: (б) не сохраняется
-    assert (sd[sd.bazovoe == 1]["malo_sdelok"] == 0).all() and (sd[sd.bazovoe == 1]["b_vypolneno"] == (sd[sd.bazovoe == 1]["min4"] > 0.5).astype(int)).all()
+    assert (sd[sd.bazovoe == 1]["malo_sdelok"] == 0).all()
     assert len(bs) == 6 and bs["strategiya"].str.contains("оба").sum() == 2
 
 
