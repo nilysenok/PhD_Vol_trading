@@ -127,6 +127,19 @@ def test_nochnoj_dividend_vhodit_v_rezultat_dnya_i_porog_rovno_srabatyvaet():
     assert list(poz2["A"]) == [-1] * 6
 
 
+def test_ubytok_chut_menshe_poroga_na_1e_9_kapitala_ne_srabatyvaet_rovno_porog_srabatyvaet():
+    """S_D = −X + 1e-9 (X = 1 % капитала): допуск EPS = 1e-12 это не ловит; ровно −X — срабатывает (раздел 4 контракта)."""
+    def prognat(div_a):
+        div = np.zeros(6)
+        div[4] = div_a                                                  # короткая платит 1,0·div_a; S_D = −div_a/17, тело и разрыв 0
+        r = rynok(A=(ploskaya(), ploskaya(), H, {"div": div}))
+        return PD.primenit(r, {"A": pz(*[-1] * 6)}, {"A": kd(*[0] * 6)}, 1.0, 1.0)
+    poz, kod = prognat(0.17 - 17e-9)                                    # S_D = −0,01 + 1e-9: по модулю чуть меньше порога
+    assert list(poz["A"]) == [-1] * 6 and not kod["A"].any()
+    poz, kod = prognat(0.17)                                            # ровно −0,01
+    assert list(poz["A"]) == [-1, -1, -1, -1, -1, 0] and kod["A"][4] == PD.PREDEL_DNYA
+
+
 def test_bumaga_bez_bara_v_den_srabatyvaniya_zakryvaetsya_po_otkrytiyu_svoego_sleduyushchego_bara():
     vr3 = ["2021-03-01 10:00", "2021-03-01 11:00", "2021-03-01 12:00", "2021-03-02 10:00", "2021-03-02 11:00", "2021-03-03 10:00"]
     oa, ca = ploskaya(), ploskaya()

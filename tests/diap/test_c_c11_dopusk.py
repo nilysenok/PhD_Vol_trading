@@ -4,6 +4,7 @@
 Мутации — monkeypatch внутри теста: мутант обязан ронять проверку (`pytest.raises(AssertionError)`); подложенные в исходник — в GATES_C13d.md."""
 import csv
 import json
+import os
 import sys
 from math import ceil
 from pathlib import Path
@@ -12,7 +13,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
+sys.path.insert(0, os.environ.get("C_DIAP_SKRIPTY") or str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c as C  # noqa: E402
 import c_dvojniki as DJ  # noqa: E402
@@ -64,6 +65,18 @@ def test_mutaciya_ceil_u_5_procentov_lovitsya(monkeypatch):
     monkeypatch.setattr(ST, "bez_luchshih_sdelok", s_ceil)
     with pytest.raises(AssertionError):
         proverit_k5()
+
+
+@pytest.mark.parametrize("n, k", [(70, 4), (30, 2), (90, 4)])
+def test_bez_luchshih_sdelok_dolya_005_okruglenie_kak_v_python(n, k):
+    """ДОП4 раздел 6: `round` — как в Python (до чётного). N = 70: 3,5 → 4 (int дал бы 3); N = 30: 1,5 → 2 (int дал бы 1);
+    N = 90: 4,5 → 4 (ceil дал бы 5). Ожидания — из контракта, не из кода."""
+    d, s = CS.dni_sdelki(n)
+    d5, ubrano = ST.bez_luchshih_sdelok(d, s, CS.OKNO_2022["R"], dolya=0.05)
+    assert ubrano == k
+    ozh, k_ozh = _ozhidaemyj_bez(d, s, 0.05)
+    assert k_ozh == k
+    assert d5["net"].to_numpy() == pytest.approx(ozh["net"].to_numpy(), abs=1e-12)    # снято ровно k лучших, не больше и не меньше
 
 
 def test_stress_obshchee_5pct_izvestnyj_otvet_i_nan_pri_sharpe_ne_polozhitelnom():
