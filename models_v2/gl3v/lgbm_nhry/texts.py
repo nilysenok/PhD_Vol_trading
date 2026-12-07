@@ -39,13 +39,17 @@ def _block26() -> list:
 
 
 def readme(made: dict, res: list, lines: list) -> str:
+    from models_v2.gl3v.lgbm_nhry import bazovye
     h1 = {v: json.loads((spec.OUT / f"H1T19_{v}.json").read_text(encoding="utf-8")) for v in spec.H1T19}
     t = ["# Ряды прогнозов и дневные потери итоговых версий LightGBM на новой опоре (для гибрида)", "",
          "Статус: разработка; отложенная выборка (с 02.03.2026) не открывалась; строки позже 03.02.2026 не читались. Строки 05.01–03.02.2026 (лист В34-RYADY2) —",
          f"в `ryady_2026/` (`{spec.PREFIX}_Y2026_h{{1,5,22,22k1}}`), раздел «Строки 2026 года» ниже; в файлах full их нет.", "",
          f"Файлы лежат в `{DATA}/` (parquet и csv, имена без расширения ниже); здесь — README, записка и суммы (`SHA256SUMS.txt`, формат `shasum -a 256 -c`).",
-         "Всего 58 файлов данных: 40 основной части (full и тест 2019) + 18 строк 2026 года в `ryady_2026/`.", "",
+         f"Всего {len(lines)} файлов данных: 40 основной части (full и тест 2019) + 18 строк 2026 года в `ryady_2026/` + 6 файлов h5 теста 2019 с дообучением на 2018 годе (`T2019_h5A`; В36-PAKET).",
+         "Прежние 58 файлов не менялись (суммы те же, новые дописаны в конец `SHA256SUMS.txt`). Указатель базовых версий — `BAZOVYE.csv` / `BAZOVYE.md` в каталоге документов.", ""]
+    t += bazovye.section(bazovye.rows()) + [
          "## Файлы", "",
+         f"- `{spec.PREFIX}_T2019_h5A`, `{spec.PREFIX}_POTERI_T2019_h5A`, `{spec.PREFIX}_ZERNA_T2019_h5A` — h5 теста 2019 с дообучением на 2018 годе (`H5-T3.P.A`): только строки 2019 года (`rol` = `test2019`), схема как у `T2019_h5`.",
          f"- `{spec.PREFIX}_<ключ>` — ряд: `ticker, date, tp, f, rv, step, versiya` (тест 2019 — плюс `rol`: `val2018` / `test2019`).",
          f"- `{spec.PREFIX}_POTERI_<ключ>` — ряд плюс `loss` (QLIKE = r − ln r − 1, r = rv / f; пусто при rv ≤ 0), `god` (год даты прогноза),",
          "  `v_m17` (строка входит в М17, чтение А), `tp_le_2025` (дата цели ≤ 31.12.2025, чтение Б); у теста 2019 — плюс `v_val18` (валидация 2018, цель ≤ 31.12.2018).",
@@ -94,3 +98,5 @@ def write(made: dict, res: list, ks: list, lines: list) -> None:
     pd.DataFrame([{k: v for k, v in x.items() if k != "diff"} for x in ks]).to_csv(spec.DOCS / "KLYUCHI_HARJ.csv", index=False)
     pd.concat([x["diff"] for x in ks], ignore_index=True)[["ticker", "date", "side", "key"]].to_csv(spec.DOCS / "KLYUCHI_HARJ_SPISOK.csv", index=False)
     (spec.DOCS / "ZAPISKA_GIBRIDU.md").write_text(zapiska.text(made, res, ks, lines), encoding="utf-8")
+    from models_v2.gl3v.lgbm_nhry import bazovye
+    bazovye.write()

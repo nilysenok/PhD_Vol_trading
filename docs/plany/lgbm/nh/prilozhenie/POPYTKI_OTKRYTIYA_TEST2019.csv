@@ -1,0 +1,9 @@
+n,time,version,h,m17,source
+1,2026-12-07 16:34:14,выбор по валидации 2018 P19,5,0.4189382,data/regen/gl3v_lgbm/nh/t19/OPENINGS.jsonl
+2,2026-12-07 16:34:15,"действующие параметры, исправленное окно P14",5,0.386251682,data/regen/gl3v_lgbm/nh/t19/OPENINGS.jsonl
+3,2026-12-07 18:55:42,H5-NH5.P.t19,5,0.37777573,data/regen/gl3v_lgbm/nh/h5/OPENINGS_NH5.jsonl
+4,2026-12-07 18:55:54,H22-NH.P.t19,22,,data/regen/gl3v_lgbm/nh/h22/GATE_STARTED.H22-NH.P.t19.lock (записи числа нет)
+5,2026-12-07 19:12:32,H1-N.OBA.PO.T19,1,0.267570013,data/regen/gl3v_lgbm/nh/h1/OPENINGS.jsonl
+6,2026-12-07 19:17:59,H1-N.OBA.P.T19,1,0.266390716,data/regen/gl3v_lgbm/nh/h1/OPENINGS.jsonl
+7,2026-12-07 20:22:39,H5-T3.P.A.t19,5,0.377300316,data/regen/gl3v_lgbm/nh/t19r/OPENINGS_T3.jsonl
+8,2026-12-07 20:31:43,H5-T2.N+O.t19,5,0.371057232,data/regen/gl3v_lgbm/nh/t19e/OPENINGS_T19E.jsonl

@@ -96,6 +96,9 @@ def write_sums(out: Path = spec.OUT, docs: Path = spec.DOCS) -> list:
     from models_v2.gl3v.lgbm_nhry import y2026
     if all((out / n).exists() for n in y2026.data_files()):  # строки 2026 года (В34-RYADY2) дописываются после прежних 40
         lines += y2026.sums_lines()
+    from models_v2.gl3v.lgbm_nhry import t19a
+    if all((out / n).exists() for n in t19a.data_files()):  # затем 6 файлов h5 теста 2019 с дообучением (В36-PAKET)
+        lines += t19a.sums_lines()
     (docs / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return lines
 

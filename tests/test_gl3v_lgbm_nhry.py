@@ -7,8 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from models_v2.gl3v.lgbm_nhry import build, h1t19, losses, spec, sverka, y2026
+from models_v2.gl3v.lgbm_nhry import bazovye, build, h1t19, losses, spec, sverka, t19a, y2026
 
+HAVET = all((spec.OUT / n).exists() for n in t19a.data_files()) and (spec.DOCS / "BAZOVYE.csv").exists()
+realt = pytest.mark.skipif(not HAVET, reason="h5 т2019 с дообучением и указатель не собраны (--t19a, --docs)")
 HAVE26 = all((spec.OUT / n).exists() for n in y2026.data_files())
 real26 = pytest.mark.skipif(not HAVE26, reason="ряды 2026 года не собраны (python3 -m models_v2.gl3v.lgbm_nhry.y2026 --build)")
 HAVE = all((spec.OUT / f"{n}.parquet").exists() for k in build.KEYS for n in build.file_names(k).values()) and (spec.DOCS / "SHA256SUMS.txt").exists()
@@ -122,7 +124,7 @@ def test_sha256sums_match_files():
     lines = (spec.DOCS / "SHA256SUMS.txt").read_text(encoding="utf-8").strip().splitlines()
     n0 = len(build.data_files())
     assert n0 == 2 * sum(len(build.file_names(k)) for k in build.KEYS) == 40
-    assert len(lines) == n0 + (len(y2026.data_files()) if HAVE26 else 0)  # прежние 40 строк, затем 18 строк 2026 года
+    assert len(lines) == n0 + (len(y2026.data_files()) if HAVE26 else 0) + (len(t19a.data_files()) if HAVET else 0)  # 40, затем 18 строк 2026 года, затем 6 строк h5 т2019 с дообучением
     assert [ln.split("  ", 1)[1] for ln in lines[:n0]] == build.data_files()
     for ln in lines:
         digest, name = ln.split("  ", 1)
@@ -131,7 +133,7 @@ def test_sha256sums_match_files():
 
 @real
 def test_docs_tables_not_wider_than_60():
-    for name in ("README.md", "ZAPISKA_GIBRIDU.md", "KLYUCHI_HARJ.md"):
+    for name in ("README.md", "ZAPISKA_GIBRIDU.md", "KLYUCHI_HARJ.md", "BAZOVYE.md"):
         for ln in (spec.DOCS / name).read_text(encoding="utf-8").splitlines():
             if ln.startswith("|"):
                 assert len(ln) <= 60, (name, ln)
@@ -222,3 +224,79 @@ def test_y2026_keys_equal_harj_y2026_and_no_overwrite():
         assert all(k["only_lgbm"] == k["only_harj"] == k["tp_diff"] == 0 for k in y2026.keys_harj26(made))
     with pytest.raises(FileExistsError):  # прежние файлы не перезаписываются
         y2026.write_all()
+
+
+# ---- В36-PAKET: указатель базовых версий, h5 теста 2019 с дообучением ----
+
+SUMS58_SHA = "07b22d74d9eab72afc93bcbca71354677fe82889a6fdeec113a8edf6a3e842a9"  # sha256 первых 58 строк SHA256SUMS.txt до В36 (замер 22:37 07.12.2026)
+
+
+def _rows_fake(**kw) -> list:
+    """Строки указателя без чтения файлов (для мутантов): те же роли и версии, М17 = записанные."""
+    out = []
+    for key, (role, name, goal, note) in bazovye.ROWS.items():
+        out.append({"rol": kw.get("roles", {}).get(key, role), "nazvanie": name, "klyuch": key, "versiya": kw.get("vers", {}).get(key, bazovye.VERS[key]),
+                    "fajl_ryada": "README.md", "fajl_poteri": "README.md", "cel": goal, "m17_A": bazovye.RECORDED[key], "m17_B": bazovye.RECORDED[key], "ogovorka": note})
+    return out
+
+
+def test_bazovye_validate_accepts_decision_and_mutant_h22_without_signal_is_caught():
+    bazovye.validate(_rows_fake())
+    swap = {"full_h22": bazovye.BASE, "full_h22k1": bazovye.COMP}  # мутант: базовой названа версия без сигнала
+    with pytest.raises(ValueError):
+        bazovye.validate(_rows_fake(roles=swap))
+    with pytest.raises(ValueError):  # мутант: базовая h5 т2019 — вариант с дообучением
+        bazovye.validate(_rows_fake(roles={"T2019_h5": bazovye.COMP, "T2019_h5A": bazovye.BASE}))
+    assert [k for k, v in bazovye.ROWS.items() if v[0] == bazovye.BASE] == ["full_h1", "full_h5", "full_h22k1", "T2019_h1", "T2019_h5", "T2019_h22k1"]
+
+
+def test_t19a_accept_stops_on_wrong_m17():
+    p = losses.poteri(losses.series(pd.DataFrame([{"ticker": f"T{i:02d}", "date": pd.Timestamp("2019-01-03"), "tp": pd.Timestamp("2019-01-10"), "rv": 2.0, "f": 1.0} for i in range(17)]),
+                                    "V", rol=True))
+    with pytest.raises(RuntimeError, match="СТОП"):
+        t19a.accept(p)
+
+
+@realt
+def test_bazovye_files_exist_m17_equals_loss_files_and_recorded():
+    rs = bazovye.rows()
+    bazovye.validate(rs)
+    csv = pd.read_csv(spec.DOCS / "BAZOVYE.csv", dtype=str)
+    assert list(csv["klyuch"]) == list(bazovye.ROWS) and list(csv["rol"]) == [v[0] for v in bazovye.ROWS.values()]
+    base = csv[csv["rol"] == bazovye.BASE]
+    assert "full_h22k1" in set(base["klyuch"]) and "full_h22" not in set(base["klyuch"]) and len(base) == 6
+    for r, c in zip(rs, csv.itertuples()):
+        p = pd.read_parquet(spec.REPO / r["fajl_poteri"])
+        assert round(losses.m17(p, "A"), 6) == float(c.m17_A) == round(bazovye.RECORDED[r["klyuch"]], 6), r["klyuch"]
+        assert round(losses.m17(p, "B"), 6) == float(c.m17_B), r["klyuch"]
+        assert (spec.REPO / c.fajl_ryada).exists()
+    assert float(csv.set_index("klyuch").loc["T2019_h5A", "m17_A"]) == 0.3773 or round(float(csv.set_index("klyuch").loc["T2019_h5A", "m17_A"]), 4) == 0.3773
+
+
+@realt
+def test_t19a_files_2019_only_seed_loss_and_json_number():
+    m = t19a.load_made()
+    assert len(m["ser"]) == 4284 and len(m["seeds"]) == 3 * 4284 and set(m["seeds"]["seed"]) == set(spec.SEEDS)
+    assert (m["ser"]["date"].dt.year == 2019).all() and (m["ser"]["rol"] == "test2019").all() and m["ser"]["versiya"].eq(t19a.VERSIYA).all()
+    assert m["ser"]["date"].max() <= spec.LIMIT and m["ser"]["tp"].max() <= spec.LIMIT
+    assert abs(losses.m17(m["pot"]) - t19a.json_m17()) < 1e-9 and round(losses.m17(m["pot"]), 6) == 0.377300
+    mutant = m["pot"].assign(loss=losses.qlike_col(m["ser"]["rv"], m["ser"]["f"]))  # потеря по геометрическому среднему зёрен — другое число
+    assert abs(losses.m17(mutant) - losses.m17(m["pot"])) > 1e-6
+
+
+@realt
+def test_old_58_sums_unchanged_and_new_appended_after():
+    raw = (spec.DOCS / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
+    assert hashlib.sha256(("\n".join(raw[:58]) + "\n").encode()).hexdigest() == SUMS58_SHA
+    assert [ln.split("  ", 1)[1] for ln in raw[58:]] == t19a.data_files() and len(raw) == 64
+    assert "BAZOVYE" not in "".join(raw)  # указатель — документ, не файл данных
+
+
+@realt
+def test_readme_and_zapiska_open_with_base_versions_and_say_fifth_opening():
+    for name in ("README.md", "ZAPISKA_GIBRIDU.md"):
+        txt = (spec.DOCS / name).read_text(encoding="utf-8")
+        heads = [ln for ln in txt.splitlines() if ln.startswith("## ") or ln.startswith("**Версии")]
+        assert heads[0] == "## Базовые версии", name
+        assert "пятое открытие теста 2019" in txt and "правило выбора записано после просмотра годовых чисел 2019 года" in txt, name
+        assert "0,3711" in txt and "0,3773" in txt and "0,8894" in txt and "0,851982" in txt, name

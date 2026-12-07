@@ -1,0 +1,27 @@
+candidate,kind,time,file,aborted
+H22-2.S3,full,2026-12-04 12:28:56,data/regen/gl3v_lgbm/h22f/GATE_STARTED.lock,False
+H1-5.VOL,full,2026-12-04 12:29:02,data/regen/gl3v_lgbm/h1f/H1-5.VOL.GATE_LOCK,False
+H22-11.ENS,full,2026-12-04 13:49:18,data/regen/gl3v_lgbm/h22g/GATE_STARTED.H22-11.ENS.lock,False
+H22-18.ENSK1,full,2026-12-04 15:37:25,data/regen/gl3v_lgbm/h22k/GATE_STARTED.H22-18.ENSK1.lock,False
+H22-11.ENS.K,full,2026-12-05 01:47:24,data/regen/gl3v_lgbm/h22m/GATE_STARTED.H22-11.ENS.K.lock,False
+H22-18.ENSK1.K,full,2026-12-05 01:47:34,data/regen/gl3v_lgbm/h22m/GATE_STARTED.H22-18.ENSK1.K.lock,False
+H1-5.OBA,full,2026-12-05 02:43:10,data/regen/gl3v_lgbm/h1g/H1-5.OBA.GATE_LOCK,False
+H5-7.SREZ,full,2026-12-05 03:35:21,data/regen/gl3v_lgbm/h5a/GATE_STARTED.H5-7.SREZ.lock,False
+H22-60.BAG,full,2026-12-05 14:50:43,data/regen/gl3v_lgbm/h22bag/vorota/GATE_STARTED.H22-60.BAG.lock,False
+H22-60.BAGK1,full,2026-12-05 16:10:57,data/regen/gl3v_lgbm/h22bag/vorota/GATE_STARTED.H22-60.BAGK1.lock,False
+H1-N.OBA.P,full,2026-12-07 18:35:52,data/regen/gl3v_lgbm/nh/h1/H1-N.OBA.P.GATE_LOCK,False
+H5-NHS.DS.full,full,2026-12-07 18:55:26,data/regen/gl3v_lgbm/nh/sloj/GATE_STARTED.H5-NHS.DS.full.lock,False
+H22-NHS.DS.full,full,2026-12-07 18:55:27,data/regen/gl3v_lgbm/nh/sloj/GATE_STARTED.H22-NHS.DS.full.lock,False
+H5-NH5.P.t19,тест 2019,2026-12-07 18:55:37,data/regen/gl3v_lgbm/nh/h5/GATE_STARTED.P.t19.lock,False
+H22-NH.P.t19,тест 2019,2026-12-07 18:55:54,data/regen/gl3v_lgbm/nh/h22/GATE_STARTED.H22-NH.P.t19.lock,False
+H1-N.OBA.PO.T19,тест 2019,2026-12-07 19:00:04,data/regen/gl3v_lgbm/nh/h1/arhiv_sboj_1900/H1-N.OBA.PO.T19.GATE_LOCK,True
+H1-N.OBA.P.T19,тест 2019,2026-12-07 19:00:22,data/regen/gl3v_lgbm/nh/h1/arhiv_sboj_1900/H1-N.OBA.P.T19.GATE_LOCK,True
+H1-N.OBA.PO.T19,тест 2019,2026-12-07 19:09:19,data/regen/gl3v_lgbm/nh/h1/H1-N.OBA.PO.T19.GATE_LOCK,False
+H1-N.OBA.P.T19,тест 2019,2026-12-07 19:12:34,data/regen/gl3v_lgbm/nh/h1/H1-N.OBA.P.T19.GATE_LOCK,False
+H5-T3.P.A.t19,тест 2019,2026-12-07 20:22:37,data/regen/gl3v_lgbm/nh/t19r/GATE_STARTED.H5-T3.P.A.t19.lock,False
+H5-T2.N+O.t19,тест 2019,2026-12-07 20:31:42,data/regen/gl3v_lgbm/nh/t19e/GATE_STARTED.H5-T2.N+O.t19.lock,False
+P26-h22,строки 2026,2026-12-07 20:47:59,data/regen/gl3v_lgbm/nh/p26/P26_STARTED.h22.lock,False
+P26-h5,строки 2026,2026-12-07 20:48:18,data/regen/gl3v_lgbm/nh/p26/P26_STARTED.h5.lock,False
+P26-h1,строки 2026,2026-12-07 21:03:50,data/regen/gl3v_lgbm/nh/p26/P26_STARTED.h1.lock,False
+S0-1.CLEAN.h22,full,2026-12-07 21:32:52,data/regen/gl3v_lgbm/nh/tik/s0full/arhiv_obryv_2142/S0.GATE_LOCK,True
+S0-1.CLEAN.h22,full,2026-12-07 21:42:51,data/regen/gl3v_lgbm/nh/tik/s0full/S0.GATE_LOCK,False
