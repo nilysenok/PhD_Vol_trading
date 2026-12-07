@@ -1,0 +1,10 @@
+known: F3 s42: max |Δ ln F| = 0.0, побитно: True
+known: MON s42: max |Δ ln F| = 0.0, побитно: True
+known: F3 s43: max |Δ ln F| = 0.0, побитно: True
+known: MON s43: max |Δ ln F| = 0.0, побитно: True
+known: F3 s44: max |Δ ln F| = 0.0, побитно: True
+known: MON s44: max |Δ ln F| = 0.0, побитно: True
+known: H22-11.ENS.K: max |Δ ln F| = 0.0, побитно: True
+known: H22-18.ENSK1.K: max |Δ ln F| = 0.0, побитно: True
+known: худший 0.0; допуск 1e-12
+known: DONE
