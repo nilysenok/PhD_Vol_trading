@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import copy
+import re
 import sys
 from pathlib import Path
 
@@ -35,6 +36,43 @@ def _gruppy(spiski: list) -> dict:
         for p, kuda, nov in spisok:
             gr.setdefault(p, {}).setdefault(i, []).append((kuda, nov))
     return gr
+
+
+VREMYA = re.compile(r"\d\d:\d\d")
+
+
+def _chislo(t):
+    try:
+        return float(t.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _dvizhenie(a, b):
+    """Сдвиг одного участника «a→b» одним числом (минуты для времени, разность для числа) или None, если подпись иного вида."""
+    ta, tb = VREMYA.findall(a), VREMYA.findall(b)
+    if ta and len(ta) == len(tb):
+        d = {int(y[:2]) * 60 + int(y[3:]) - int(x[:2]) * 60 - int(x[3:]) for x, y in zip(ta, tb)}
+        return ("min", d.pop()) if len(d) == 1 else None
+    ca, cb = _chislo(a), _chislo(b)
+    return None if ca is None or cb is None else ("chislo", round(cb - ca, 6))
+
+
+def _podpis_soseda(kudy: list) -> str:
+    """Подпись «было→стало» соседа портфеля по подписям всех участников с параметром: исходные одинаковы — как у первого; разные — сдвиг
+    словами «все → …» (с «→» ради `opisat_soseda`; он сам ставит пробелы вокруг стрелки, свои не нужны); сдвиг не общий, но новое значение общее — оно; иначе — подписи через «; »."""
+    pary = [k.split("→", 1) for k in kudy]
+    if len({a for a, _ in pary}) == 1:
+        return kudy[0]
+    dv = {_dvizhenie(a, b) for a, b in pary}
+    if len(dv) == 1 and None not in dv:
+        rod, d = dv.pop()
+        if rod == "min":
+            return f"все→{abs(d)} мин {'раньше' if d < 0 else 'позже'}"
+        return f"все→{'−' if d < 0 else '+'}{abs(d):g}".replace(".", ",")
+    if len({b for _, b in pary}) == 1:
+        return f"все→{pary[0][1]}"
+    return "; ".join(dict.fromkeys(kudy))
 
 
 def _sosed(op, uch, baza, sdvigi_bazy, po_uch, j, variant):
@@ -68,7 +106,7 @@ def sosedi(op, variant, sdvigi):
             h = variant.hash_opisaniya(copy.deepcopy(kan)) if kan is not None else None
             if h is not None and h != hash_bazy and h not in vidyeno:
                 vidyeno.add(h)
-                itog.append({"parametr": PRISTAVKA + p, "kuda": po_uch[min(po_uch)][j][0], "opisanie": kan, "hash": h})
+                itog.append({"parametr": PRISTAVKA + p, "kuda": _podpis_soseda([po_uch[i][j][0] for i in sorted(po_uch)]), "opisanie": kan, "hash": h})
     return itog
 
 

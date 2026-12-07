@@ -41,9 +41,10 @@ def predupredit_luchshij(reestr, papka_kart=PR.KARTOCHKI, vyvod=None):
     return imena
 
 
-def _umolchaniya(papka):
-    """Текст `<papka>/umolchaniya.md` (UTF-8; его ведёт дирижёр) или None, если файла нет — отчёт напечатает строку об этом."""
-    put = Path(papka) / "umolchaniya.md"
+def _umolchaniya(papka, imya="umolchaniya.md"):
+    """Текст `<papka>/<imya>` (UTF-8; его ведёт дирижёр): `umolchaniya.md` — по умолчанию, `poyasneniya.md` — Ц21а; None, если файла нет
+    (для умолчаний отчёт напечатает строку об этом, для пояснений — раздела нет)."""
+    put = Path(papka) / imya
     return put.read_text(encoding="utf-8") if put.is_file() else None
 
 
@@ -57,7 +58,7 @@ def otchet(papka=RE.CEL, papka_kart=PR.KARTOCHKI, **podmeny):
                    prosmotry_proverki=len(RE.chitat_csv(Path(papka) / "prosmotry_proverki.csv")),
                    chitat_dni=DOP.chitat_dni_papki(papka, podmeny.get("dannye"), podmeny.get("puti")),
                    peresch=RE.chitat_csv(SV.put_peresch(papka)), ustoj_stroki=ustoj, chitat_sdelki=DOP.chitat_sdelki_papki(papka),
-                   umolchaniya=_umolchaniya(papka))
+                   umolchaniya=_umolchaniya(papka), poyasneniya=_umolchaniya(papka, "poyasneniya.md"))
     Path(papka).mkdir(parents=True, exist_ok=True)
     (Path(papka) / "otchet.md").write_text("# Таблица владельца (Ц)\n\n```\n" + t + "```\n", encoding="utf-8")
     return t

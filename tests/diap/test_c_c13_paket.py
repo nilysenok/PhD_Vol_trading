@@ -38,7 +38,7 @@ def test_sosedi_1304_po_otkl_atr_vse_devyat_sdvinuty_na_shag():
 def test_sosedi_1304_kuda_i_prefiks_podpis_do_60_znakov():
     ss = US.sosedi(OP)
     assert ss and all(s["parametr"].startswith("portfel.") for s in ss)
-    assert [s["kuda"] for s in po_parametru(ss, "otkl_atr")] == ["0,4→0,3", "0,4→0,5"]  # первый по канону участник: otkl_atr = 0,4
+    assert [s["kuda"] for s in po_parametru(ss, "otkl_atr")] == ["все→−0,1", "все→+0,1"]  # у участников otkl_atr 0,4 / 0,5 / 0,6 (разные) — подпись общего сдвига, а не только первого (Ц21а)
     for s in ss:
         t = TX.opisat_soseda(s["parametr"], s["kuda"])
         if len(t) > 60:  # приставка к длинной подписи второго правила: прежний отказ по ширине (ДОП6 раздел 6)

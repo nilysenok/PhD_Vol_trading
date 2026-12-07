@@ -276,8 +276,18 @@ def stroki_umolchanij(tekst):
     return [_strok(ZAG_UMOLCHANIJ)] + [x for s in stroki for x in _perenos(s)]
 
 
+ZAG_POYASNENIJ = "Пояснения"
+
+
+def stroki_poyasnenij(tekst):
+    """Раздел «Пояснения» (Ц21а): строки с `#` и пустые пропускаются, остальные — `_perenos`, как в разделе умолчаний. `tekst` None или без
+    строк — пустой список (раздел не печатается вовсе, без заглушки)."""
+    stroki = [s for s in (tekst or "").splitlines() if s.strip() and not s.lstrip().startswith("#")]
+    return [_strok(ZAG_POYASNENIJ)] + [x for s in stroki for x in _perenos(s)] if stroki else []
+
+
 def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None, prosmotry_proverki=None, chitat_dni=None,
-            peresch=None, ustoj_stroki=None, chitat_sdelki=None, umolchaniya=None):
+            peresch=None, ustoj_stroki=None, chitat_sdelki=None, umolchaniya=None, poyasneniya=None):
     """Текст таблицы владельца (ДОП3 раздел 6). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `prosmotry` — число
     просмотров вне реестра (None — «—»); `ustoj` — {S5, S6}: число строк `ustoj_prosmotry.csv` (N DSR проверки), `ustoj_stroki` — сами
     строки (сдвиг выхода); `prosmotry_proverki` — число строк `prosmotry_proverki.csv`; `chitat_dni(№ открытия)` → (дни, ряд ставки) | None,
@@ -299,7 +309,8 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
     pary_r = TB.posledniye(reestr, pary)
     po_peresch = TB.peresch_posl(peresch)
     bd = sha_bez_div(vorota)
-    ot = TB.legenda() + TB.legenda_c11() + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
+    pyas = stroki_poyasnenij(poyasneniya)  # Ц21а: после легенды, до таблицы владельца
+    ot = TB.legenda() + TB.legenda_c11() + ([""] + pyas if pyas else []) + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
     stV, paraV = _tablica_okna(pary, "V", pokaz)
     ot += stV + [TB.razmer_stroka(pary), TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, bd) + TB.para_div(pary, po_peresch, bd, pokaz)
     ot += _svodka(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry, ustoj,
