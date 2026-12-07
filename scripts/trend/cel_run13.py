@@ -23,13 +23,15 @@ import cel_sel13 as S13  # noqa: E402
 import cel_sel14 as S14  # noqa: E402
 import cel_grid15 as G15  # noqa: E402
 import cel_sel15 as S15  # noqa: E402
+import cel_grid16 as G16  # noqa: E402
+import cel_sel16 as S16  # noqa: E402
 
 VOL13 = R.CEL / "vol_krug13.json"
 
 
 def wides_on(mk, pt, cache):
     """Пара Wide (close, next) точки P13 на рынке mk (кэш состояний базы — cache)."""
-    pos = (S15.positions15 if isinstance(pt, G15.P15) else S14.positions14 if isinstance(pt, G14.P14) else S13.positions13)(mk, pt, cache)       # Л43: круг 15 — `cel_sel15`; Л42: круг 14 (S4) — `cel_sel14`
+    pos = (S16.positions16 if isinstance(pt, G16.P16) else S15.positions15 if isinstance(pt, G15.P15) else S14.positions14 if isinstance(pt, G14.P14) else S13.positions13)(mk, pt, cache)       # Л44: круг 16 — `cel_sel16`; Л43: круг 15 — `cel_sel15`; Л42: круг 14 (S4) — `cel_sel14`
     ser = {t: M.bar_series(mk.bars[pt.tf][t], s) for t, s in pos.items()}
     wc, wn = M.to_wide(mk, pt.tf, ser, "close"), M.to_wide(mk, pt.tf, ser, "next")
     wc.scale = wn.scale = S13.scale_of(pt)

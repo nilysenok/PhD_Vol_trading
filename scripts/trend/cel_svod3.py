@@ -23,11 +23,14 @@ def is_dv_pair(row):
 
 
 def best_dv_num(rows, kmap, period=K.MAIN):
-    """Номер пары `dv` с наименьшей `mera_pair_k` периода `period` среди открытий; равенство — раньше. Нет пар `dv` — ValueError."""
-    vals = [(round(float(kmap[r["num"]][period]["mera_pair_k"]), 9), int(r["num"])) for r in rows if is_dv_pair(r)]
+    """Номер пары `dv` с наименьшей `mera_pair_k` периода `period` среди открытий; при равной мере — с меньшей суммой мер двух стратегий (`S3_mera_k` + `S4_mera_k`), затем раньше. Нет пар `dv` — ValueError."""
+    def key(r):
+        k = kmap[r["num"]][period]
+        return (round(float(k["mera_pair_k"]), 9), round(float(k.get("S3_mera_k") or 0) + float(k.get("S4_mera_k") or 0), 9), int(r["num"]))
+    vals = [key(r) for r in rows if is_dv_pair(r)]
     if not vals:
         raise ValueError("нет открытых пар, в которых обе точки оканчиваются на +dv")
-    return min(vals)[1]
+    return min(vals)[2]
 
 
 def ref_lines(rows, kmap):

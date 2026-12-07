@@ -168,12 +168,12 @@ def frozen(tmp_path, monkeypatch):
 
 
 def best_dv_independent():
-    """Лучшая пара `dv` по текущим файлам, посчитанная без кода сводки: наименьшая `mera_pair_k` основного периода среди открытий с `+dv` в обеих точках (равенство — раньше)."""
+    """Лучшая пара `dv` по текущим файлам, посчитанная без кода сводки: наименьшая `mera_pair_k` основного периода среди открытий с `+dv` в обеих точках (равенство — меньшая сумма мер двух стратегий `S3_mera_k` + `S4_mera_k`, затем раньше; Л44)."""
     with open(R.CEL / "vorota.csv", newline="", encoding="utf-8") as f:
         dv = {r["num"] for r in csv.DictReader(f) if r["s3"].endswith("+dv") and r["s4"].endswith("+dv")}
     with open(R.CEL / K.NAME, newline="", encoding="utf-8") as f:
-        vals = [(round(float(r["mera_pair_k"]), 9), int(r["num"])) for r in csv.DictReader(f) if r["period"] == K.MAIN and r["num"] in dv]
-    return min(vals)[1]
+        vals = [(round(float(r["mera_pair_k"]), 9), round(float(r["S3_mera_k"]) + float(r["S4_mera_k"]), 9), int(r["num"])) for r in csv.DictReader(f) if r["period"] == K.MAIN and r["num"] in dv]
+    return min(vals)[2]
 
 
 def run_cmd(tmp_path, nomer=None):
