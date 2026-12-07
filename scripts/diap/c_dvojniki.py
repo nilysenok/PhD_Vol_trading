@@ -122,11 +122,13 @@ def korrelyaciya(a, b):
     return float(np.corrcoef(x[:, 0], x[:, 1])[0, 1])
 
 
-def _poryadok(stroki):
-    """По возрастанию `R_mera`; равенство — больший `R_sharpe_ew`, затем меньший номер; строки без меры не берутся."""
+def _poryadok(stroki, god_min=None):
+    """По возрастанию `R_mera`; равенство — больший `R_sharpe_ew`, затем меньший номер; строки без меры не берутся. `god_min` ({номер строки
+    реестра: sh_god_min оригинала}, круг 13, ДОП6 раздел 3): сначала по убыванию `sh_god_min`, равенство — прежний порядок."""
     def klyuch(r):
         sh = RE.chislo(r.get("R_sharpe_ew"))
-        return (RE.chislo(r["R_mera"]), -sh if not math.isnan(sh) else math.inf, int(r["nomer"]))
+        k = (RE.chislo(r["R_mera"]), -sh if not math.isnan(sh) else math.inf, int(r["nomer"]))
+        return k if god_min is None else (-god_min[r["nomer"]],) + k
     return sorted((r for r in stroki if not math.isnan(RE.chislo(r.get("R_mera")))), key=klyuch)
 
 
@@ -141,14 +143,15 @@ def _ryad(r, kesh, mod, puti):
     return kesh[r["nomer"]]
 
 
-def _otbor_strategii(kandidaty, otkrytye, maks, kesh, mod, puti, okonnye=frozenset()):
+def _otbor_strategii(kandidaty, otkrytye, maks, kesh, mod, puti, okonnye=frozenset(), god_min=None):
     """Строки таблицы по одной стратегии: список словарей (взят / нет, наибольшая корреляция). Кандидат из `okonnye` (хэши, круг 11, ДОП4 раздел 7)
     берётся без сравнения с взятыми и открытыми: корреляция печатается справочно (`okno` = True); предел `maks` и порядок — прежние, взятый
     оконный остаётся в списке взятых — остальных кандидатов с ним сравнивают как раньше."""
     vzyatye, itog = [], []
-    for r in _poryadok(kandidaty):
+    for r in _poryadok(kandidaty, god_min):
         z = {"nomer": int(r["nomer"]), "nomer_v_kartochke": int(r["nomer_v_kartochke"]), "hash": r["hash"], "R_mera": RE.chislo(r["R_mera"]),
-             "R_sharpe_ew": RE.chislo(r.get("R_sharpe_ew")), "korr": None, "vzyat": False, "prichina": "", "okno": r["hash"] in okonnye}
+             "R_sharpe_ew": RE.chislo(r.get("R_sharpe_ew")), "korr": None, "vzyat": False, "prichina": "", "okno": r["hash"] in okonnye,
+             **({} if god_min is None else {"god_min": god_min[r["nomer"]]})}
         if len(vzyatye) >= maks:
             z["prichina"] = "лимит"
         else:
@@ -219,6 +222,29 @@ def chitat_dopusk(put):
         return {(r["strategiya"], r["hash_originala"]) for r in chit if (r["dopushchen_d9"] or "").strip() == "1"}
 
 
+def chitat_god_min(put):
+    """{(strategiya, hash_originala): строка `sh_god_min`} строк файла допуска с `dopushchen_d9 = 1` (круг 13, `--poryadok god_min`). Файла нет,
+    столбцов допуска или `sh_god_min` нет — `DopuskOtkaz`; значение не проверяется (пустое у кандидата пула — отказ в `_god_min_pula`)."""
+    chitat_dopusk(put)
+    with open(put, encoding="utf-8", newline="") as f:
+        chit = csv.DictReader(f)
+        if "sh_god_min" not in (chit.fieldnames or []):
+            raise DopuskOtkaz(f"в файле допуска {put} нет столбца sh_god_min: --poryadok god_min невозможен")
+        return {(r["strategiya"], r["hash_originala"]): r["sh_god_min"] for r in chit if (r["dopushchen_d9"] or "").strip() == "1"}
+
+
+def _god_min_pula(kand, s, znacheniya, variant):
+    """{номер строки реестра: sh_god_min оригинала} для кандидатов пула; пусто, не число, не конечное — `DopuskOtkaz` (в конец молча не ставится)."""
+    itog = {}
+    for r in kand:
+        tekst = znacheniya[(s, _hash_originala(r, variant))]
+        x = RE.chislo(tekst)
+        if not (tekst or "").strip() or not math.isfinite(x):
+            raise DopuskOtkaz(f"sh_god_min оригинала строки реестра {r['nomer']} ({s}) пуст или не число: {tekst!r}; в конец молча не ставится")
+        itog[r["nomer"]] = x
+    return itog
+
+
 def _hash_originala(r, variant):
     """Хэш оригинала двойника: описание строки без поля `razmer` (оригинал — размер 1 по умолчанию)."""
     op = json.loads(r["opisanie"])
@@ -251,35 +277,45 @@ def _pul(reestr, sha, s, kartochki, hashi, dopusk, variant):
     return horoshie, len(kand) - len(horoshie)
 
 
-def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otseyano=None, kontrol=None):
+def _tekst_kandidatov(kartochki, maks, po_s, chislo_otkrytyh, dopusk=None, otseyano=None, kontrol=None, poryadok=None):
     t = [f"Кандидаты к открытию: карточки {', '.join(kartochki)} (разработка, окно R; корреляция дневных рядов портфеля < "
          f"{_z(POROG_KORR, 1)}; не больше {maks} на стратегию)"]
+    if poryadok:
+        t.append(f"Порядок: по убыванию наименьшего годового Шарпа разработки оригинала (sh_god_min, файл {dopusk}); равенство — по мере")
+    gm = f"{'год мин':>7} " if poryadok else ""
     if dopusk:
         t.append(f"Допуск D9 по оригиналу: файл {dopusk}; вне допуска: S5 {otseyano['S5']}, S6 {otseyano['S6']}")
     for s in ("S5", "S6"):
         for r in (kontrol or {}).get(s, []):
             t.append(f"{s}: контроль, не кандидат: № реестра {r['nomer']}, № карт. {r['nomer_v_kartochke']}, hash {r['hash']}")
         t.append(f"{s}: открытых вариантов {chislo_otkrytyh[s]}; кандидатов в карточках {len(po_s[s])}")
-        t.append(f"{'№ реестра':>9} {'№ карт.':>7} {'hash':<16} {'R_мера, %':>10} {'Шарп R':>7} {'макс. корр.':>11}  взят")
+        t.append(f"{'№ реестра':>9} {'№ карт.':>7} {'hash':<16} {'R_мера, %':>10} {'Шарп R':>7} {gm}{'макс. корр.':>11}  взят")
         for z in po_s[s]:
             t.append(f"{z['nomer']:>9} {z['nomer_v_kartochke']:>7} {z['hash']:<16} {_z(100 * z['R_mera'], 1):>10} "
-                     f"{_z(z['R_sharpe_ew'], 2):>7} {_z(z['korr'], 3):>11}  "
+                     f"{_z(z['R_sharpe_ew'], 2):>7} " + (f"{_z(z['god_min'], 3):>7} " if poryadok else "") + f"{_z(z['korr'], 3):>11}  "
                      + ((f"взят: {OKONNYJ_KORR_PRICHINA}" if z.get("okno") else "взят") if z["vzyat"] else f"нет ({z['prichina']})"))
     return "\n".join(t) + "\n"
 
 
 def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None, dannye=None, dvizhok=None, pokaz=None,
-              variant=None, puti=None, dopusk=None):
+              variant=None, puti=None, dopusk=None, poryadok=None):
     """Отбор кандидатов к открытию (ничего не пишет). `kartochki` — имена карточек двойников. Возвращает {"tekst", "stroki": {S5: […], S6: […]}}.
     Пул (Ц7а, К4) — строки текущего `sha_koda` с хэшами из `<карточка>_varianty.json` (а не по полю `kartochka` строки). `papka_kart` None и
     подменённый `cel` (тесты без карточек) — прежнее правило по полю `kartochka`; настоящий `cel` — `PR.KARTOCHKI`. `dopusk` — csv допуска D9:
-    двойник в пуле, только если его оригинал (описание без `razmer`) там с `dopushchen_d9 = 1`; файла нет — `DopuskOtkaz`."""
+    двойник в пуле, только если его оригинал (описание без `razmer`) там с `dopushchen_d9 = 1`; файла нет — `DopuskOtkaz`.
+    `poryadok` = "god_min" (круг 13, ДОП6 раздел 3): кандидаты по убыванию `sh_god_min` оригинала из файла допуска, равенство — прежний порядок
+    по мере; без `dopusk`, без столбца или с пустым/не числом у кандидата пула — `DopuskOtkaz`; строки результата несут `god_min`."""
+    if poryadok not in (None, "god_min"):
+        raise DopuskOtkaz(f"--poryadok: допустимо только god_min, получено {poryadok!r}")
+    if poryadok and dopusk is None:
+        raise DopuskOtkaz("--poryadok god_min требует --dopusk (sh_god_min оригинала берётся из файла допуска)")
     dannye, dvizhok, pokaz, variant = PR._moduli(dannye, dvizhok, pokaz, variant)
     if papka_kart is None and Path(papka).resolve() == Path(PR.CEL).resolve():
         papka_kart = PR.KARTOCHKI
     hashi = None if papka_kart is None else _hashi_kartochek(kartochki, papka_kart, variant)
     okonnye = set() if papka_kart is None else _hashi_okonnyh(kartochki, papka_kart, variant)  # без карточек ключа нет — правило прежнее
-    dop = None if dopusk is None else chitat_dopusk(dopusk)
+    gm = chitat_god_min(dopusk) if poryadok else None
+    dop = None if dopusk is None else (set(gm) if poryadok else chitat_dopusk(dopusk))
     reestr, sha = RE.chitat(papka), dannye.sha_koda()
     vorota = RE.chitat_csv(Path(papka) / "vorota.csv")
     kesh, mod, po_s, otkr, otseyano, kontr = {}, (dannye, dvizhok, pokaz, {}), {}, {}, {}, {}
@@ -289,5 +325,6 @@ def kandidaty(kartochki, maks=MAKS_NA_STRATEGIYU, papka=PR.CEL, papka_kart=None,
         kontr[s] = [r for r in kand if r["hash"] in hk]
         kand = [r for r in kand if r["hash"] not in hk]
         otkr[s] = _otkrytye(reestr, vorota, s)
-        po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti, okonnye)
-    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano, kontr), "stroki": po_s, "kontrol": kontr}
+        po_s[s] = _otbor_strategii(kand, otkr[s], maks, kesh, mod, puti, okonnye, _god_min_pula(kand, s, gm, variant) if poryadok else None)
+    return {"tekst": _tekst_kandidatov(kartochki, maks, po_s, {s: len(otkr[s]) for s in otkr}, dopusk, otseyano, kontr, poryadok),
+            "stroki": po_s, "kontrol": kontr}

@@ -5,7 +5,7 @@
   python3 scripts/diap/c.py --otchet                                    таблица владельца → `cel/otchet.md`
   python3 scripts/diap/c.py --check                                     печать, git, пересчёт реестра, сверка открытий (git, пересчёт, печать), ворота; код 0/1
   python3 scripts/diap/c.py --dvojniki <карточка> <новая>               размер двойника по точной мере → `kartochki/<новая>_varianty.json`
-  python3 scripts/diap/c.py --kandidaty <карточка>[,<ещё>] [--maks 4] [--dopusk <csv>]   отбор кандидатов к открытию (ничего не пишет)
+  python3 scripts/diap/c.py --kandidaty <карточка>[,<ещё>] [--maks 4] [--dopusk <csv>] [--poryadok god_min]   отбор кандидатов к открытию (ничего не пишет)
   python3 scripts/diap/c.py --pechat-vorot                              sha256 файлов уже сделанных открытий → `cel/vorota_pechat.csv` (один раз)
 Режим `proverka` вызывается только внутри `--vorota`; остальные команды его не касаются никогда."""
 from __future__ import annotations
@@ -117,6 +117,7 @@ def _argumenty(argv):
     g.add_argument("--kandidaty", metavar="КАРТОЧКИ", help="кандидаты к открытию из карточек двойников (через запятую)")
     g.add_argument("--pechat-vorot", action="store_true", help="печать (sha256) файлов уже сделанных открытий → `cel/vorota_pechat.csv`")
     ap.add_argument("--dopusk", metavar="CSV", help="для --kandidaty: файл `hash_originala,strategiya,dopushchen_d9` (его пишет c_stress.py)")
+    ap.add_argument("--poryadok", choices=["god_min"], help="для --kandidaty: порядок по убыванию sh_god_min оригинала (нужен --dopusk); без него — по мере")
     ap.add_argument("--tolko", help="номера вариантов карточки через запятую")
     ap.add_argument("--processov", type=int, default=PR.MAKS_PROCESSOV, help="процессов счёта (не больше 3)")
     ap.add_argument("--maks", type=int, default=4, help="кандидатов на стратегию (по умолчанию 4)")
@@ -143,7 +144,7 @@ def main(argv=None, papka=RE.CEL, **podmeny):
             if a.dvojniki:
                 print(DJ.dvojniki(a.dvojniki[0], a.dvojniki[1], papka=papka, papka_kart=pk, **podmeny)["tekst"], end="")
             else:
-                print(DJ.kandidaty(a.kandidaty.split(","), maks=a.maks, papka=papka, papka_kart=pk, dopusk=a.dopusk, **podmeny)["tekst"], end="")
+                print(DJ.kandidaty(a.kandidaty.split(","), maks=a.maks, papka=papka, papka_kart=pk, dopusk=a.dopusk, poryadok=a.poryadok, **podmeny)["tekst"], end="")
         else:
             kod, vyv = check(papka, pk, **podmeny)
             print("\n".join(vyv))

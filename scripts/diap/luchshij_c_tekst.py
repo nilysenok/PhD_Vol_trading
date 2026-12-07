@@ -13,6 +13,7 @@ POLYA = (frozenset(VA.OBSHCHIE) - NOVYE) | {"strategiya", "urovni", "podtverzhde
 POLYA_C11 = frozenset(VA.POLYA_C11)  # поля круга 11 (ДОП4 разделы 1 и 12): фразы — `_propusk_indeks`, `_propusk_pered_pereryvom`, `_predel_dnya`
 POLYA_VSE = POLYA | NOVYE  # поля описания варианта до круга 11 (нормализованного); поля круга 11 — `POLYA_C11` (их обходят тесты листа Ц13е)
 POLYA_C12 = frozenset(VA.POLYA_C12)  # поля круга 12 (ДОП5 раздел 1): фразы — `_otbor_bumag`, `_ves_atr`, `_sobytie_s6`, `_chast_vyhod`; во втором правиле их нет
+POLYA_C13 = frozenset(VA.POLYA_C13)  # поле круга 13 (ДОП6 раздел 1): абзац — `luchshij_c_portfel.slovami`; во втором правиле портфеля нет
 POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
 POLYA_VTOROGO_VSE = POLYA_VSE - set(VA.NELZYA_VO_VTOROM)
 POLYA_VTOROGO_C11 = POLYA_C11 - set(VA.NELZYA_VO_VTOROM)  # `predel_ubytka_dnya_pct` во втором правиле нельзя
@@ -24,7 +25,7 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12
+    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13
     vt = op.get("vtoroe")
     if vt:
         lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE - POLYA_VTOROGO_C11}
@@ -339,6 +340,9 @@ def pravila_slovami(op):
     s += _filtry(op)
     s += _ispolnenie(op)
     s += _vyhody(op) + _razmer(op) + _vtoroe(op)
+    if op.get("portfel") is not None:
+        import luchshij_c_portfel as PF  # ленивый импорт: модуль портфеля берёт `NAZVANIYA` отсюда
+        s += PF.slovami(op)
     return s + _abzac("Комиссия 0,05 % за сторону на каждое изменение позиции.")
 
 
@@ -406,16 +410,19 @@ NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosed
     "otbor_bumag.okno_mes": "окно отбора бумаг, мес.", "otbor_bumag.top_k": "отбор: сколько бумаг", "otbor_bumag.shag": "шаг пересчёта отбора",
     "ves_atr.dnej": "окно ATR для веса, дней", "chast_vyhod.cel_atr": "цель частичного выхода, ATR", "chast_vyhod.dolya": "доля частичного выхода"}
 VTOROE = "vtoroe."
+PORTFEL = "portfel."
 
 
 def opisat_soseda(parametr, kuda):
     """Строка «Название: было → стало» по имени параметра и подписи «было→стало»; второе правило — «(второе правило)». Неизвестное имя или
     подпись без «→» — `OtkazTeksta` (имя латиницей и обрезка в пакет не попадают)."""
-    vtoroe = parametr.startswith(VTOROE)
-    imya = NAZVANIYA.get(parametr[len(VTOROE):] if vtoroe else parametr)
+    portfel = parametr.startswith(PORTFEL)  # приставка «portfel.» — сдвиг всего портфеля (ДОП6 раздел 6)
+    imya_p = parametr[len(PORTFEL):] if portfel else parametr
+    vtoroe = imya_p.startswith(VTOROE)
+    imya = NAZVANIYA.get(imya_p[len(VTOROE):] if vtoroe else imya_p)
     if imya is None or "→" not in str(kuda):
         raise OtkazTeksta(f"у соседа {parametr!r} ({kuda!r}) нет русского названия или подписи «было→стало»")
-    nazv = imya[0].upper() + imya[1:] + (" (второе правило)" if vtoroe else "")
+    nazv = imya[0].upper() + imya[1:] + (" (второе правило)" if vtoroe else "") + (" (портфель)" if portfel else "")
     return f"{nazv}: {str(kuda).replace('→', ' → ')}"
 
 

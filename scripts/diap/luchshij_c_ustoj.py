@@ -28,6 +28,7 @@ import c_progon as PR  # noqa: E402
 import c_reestr as RE  # noqa: E402
 import c_vorota as VO  # noqa: E402
 import c_vorota_sverka as SV  # noqa: E402
+import luchshij_c_portfel as PF  # noqa: E402
 
 CEL = RE.CEL
 SHAGI = {  # шаг одного сдвига; «значение ± шаг» (одно значение вниз и одно вверх), если не сказано иное
@@ -157,13 +158,8 @@ def _sdvigi_pravila(d, bar):
     return out + _sdvigi_c11(d) + _sdvigi_c12(d)
 
 
-def sosedi(op, variant=None):
-    """Допустимые соседи базы `op` (канонический словарь): [{parametr, kuda, opisanie, hash}] без повторов и без самой базы; сдвиг, дающий
-    недопустимое описание (`normalizovat` отказал), отбрасывается. `razmer` не сдвигается."""
-    if variant is None:
-        import c_variant as variant
-    bar = {"H1": 60, "M10": 10}[op["tf"]]
-    hash_bazy, vidyeno, itog = variant.hash_opisaniya(op), set(), []
+def sdvigi_opisaniya(op, bar):
+    """[(parametr, подпись «было→стало», полное описание)] для одного описания без `portfel`: правила базы, `vtoroe.` и `vtoroe.ves_pervogo`."""
     kandidaty = [(p, k, {**op, **izm}) for p, k, izm in _sdvigi_pravila(op, bar)]
     vt = op.get("vtoroe")
     if vt:
@@ -171,6 +167,20 @@ def sosedi(op, variant=None):
             kandidaty.append(("vtoroe." + p, k, dict(op, vtoroe={**vt, "opisanie": {**vt["opisanie"], **izm}})))
         for novoe in (round(vt["ves_pervogo"] - 0.1, 6), round(vt["ves_pervogo"] + 0.1, 6)):
             kandidaty.append(("vtoroe.ves_pervogo", f"{_n(vt['ves_pervogo'])}→{_n(novoe)}", dict(op, vtoroe={**vt, "ves_pervogo": novoe})))
+    return kandidaty
+
+
+def sosedi(op, variant=None):
+    """Допустимые соседи базы `op` (канонический словарь): [{parametr, kuda, opisanie, hash}] без повторов и без самой базы; сдвиг, дающий
+    недопустимое описание (`normalizovat` отказал), отбрасывается. `razmer` не сдвигается. Портфель (`portfel`) — сдвиг всего портфеля
+    (`luchshij_c_portfel.sosedi`, ДОП6 раздел 6)."""
+    if variant is None:
+        import c_variant as variant
+    if op.get("portfel") is not None:
+        return PF.sosedi(op, variant, sdvigi_opisaniya)
+    bar = {"H1": 60, "M10": 10}[op["tf"]]
+    hash_bazy, vidyeno, itog = variant.hash_opisaniya(op), set(), []
+    kandidaty = sdvigi_opisaniya(op, bar)
     for p, k, nov in kandidaty:
         try:
             h = variant.hash_opisaniya(copy.deepcopy(nov))

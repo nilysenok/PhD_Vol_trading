@@ -31,7 +31,9 @@ UROVNI7 = ("S3", "S2", "S1", "P", "R1", "R2", "R3")  # ДОП3, раздел 2; 
 POLYA_C11 = ("propusk_indeks", "propusk_pered_pereryvom", "predel_ubytka_dnya_pct")
 # Ц17б, ДОП5 раздел 1: не в OBSHCHIE, NOVYE_POLYA, POLYA_C11 (их перечисляют прежние тесты); None в канон не пишется
 POLYA_C12 = ("otbor_bumag", "ves_atr", "tf_sobytij", "chast_vyhod")
-OTBOR_SHAGI = ("mesyac", "kvartal", "polgoda")
+# Ц18б, ДОП6 раздел 1: не в OBSHCHIE, NOVYE_POLYA, POLYA_C11, POLYA_C12; None в канон не пишется; проверка — c_portfel
+POLYA_C13 = ("portfel",)
+OTBOR_SHAGI =("mesyac", "kvartal", "polgoda")
 UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
@@ -352,8 +354,22 @@ def _vtoroe(vtoroe, baza, vybor):
             "ves_pervogo": _razmer(vtoroe.get("ves_pervogo", 1.0), "vtoroe.ves_pervogo")}
 
 
+def _portfel(opisanie):
+    """Ц18б, ДОП6 раздел 1: база и `razmer` — обычным путём, поле — канон `c_portfel` (импорт ленивый: модуль зовёт этот)."""
+    import c_portfel
+    sam = {k: v for k, v in opisanie.items() if k != "portfel"}
+    kanon = normalizovat(sam)
+    kanon_bazy = normalizovat({k: v for k, v in sam.items() if k != "razmer"})
+    kanon["portfel"] = c_portfel.kanon(opisanie, kanon_bazy, normalizovat)
+    return kanon
+
+
 def normalizovat(opisanie):
     """Канонический вид (контракт 2.2): умолчания подставлены, числа приведены к float/int."""
+    if isinstance(opisanie, dict) and "portfel" in opisanie:  # Ц18б: None в канон не пишется; заданное — раздел 1 ДОП6
+        if opisanie["portfel"] is not None:
+            return _portfel(opisanie)
+        opisanie = {k: v for k, v in opisanie.items() if k != "portfel"}
     kanon = _baza(opisanie)
     kanon["vybor"] = _vybor(opisanie.get("vybor"), kanon)
     vtoroe = _vtoroe(opisanie.get("vtoroe"), kanon, kanon["vybor"])

@@ -151,17 +151,18 @@ def _blok_md(c, dsr):
           f"{bz[0][0]} {TX.z(bz[0][1])}, максимум — {bz[-1][0]} {TX.z(bz[-1][1])}:", "```"] + TX.tablica_bez_bumag(c["bez"]) + ["```", ""]
     t += [f"Бутстрап дневного ряда портфеля: {TB.POVTOROV} повторов, зерно {TB.SEED}; блоки — стационарные, средняя длина {TB.SREDNYAYA_DLINA_BLOKA} дней:", "```"]
     t += TX.tablica_butstrapa(c["boot"]) + ["```", ""]
-    t += _tekst_vklada(vk, sp)
+    t += _tekst_vklada(vk, sp, op)
     return t
 
 
-def _tekst_vklada(vk, sp):
+def _tekst_vklada(vk, sp, op=None):
     t = ["Вклад сделок (результат сделки снят в день её выхода — приближение: точное снятие требует цен баров):"]
     t += [f"- сделок {vk['sdelok']}; 1 % лучших ({vk['k1']}) дают {TX.z(100 * vk['dolya_1'], 1)} % суммы, 5 % лучших ({vk['k5']}) — {TX.z(100 * vk['dolya_5'], 1)} %"
           + ("" if not math.isnan(vk["dolya_1"]) else " (сумма результатов ≤ 0, долю не считаем)"),
           f"- Шарп без лучшей сделки {TX.z(vk['sharpe_bez_luchshej'])}; без лучших 1 % {TX.z(vk['sharpe_bez_1'])}; без лучших 5 % {TX.z(vk['sharpe_bez_5'])}",
           f"- сверка: Σ результатов сделок {TX.z(100 * vk['summa_rezultatov'], 4)} % против Σ net {TX.z(100 * vk['summa_net'], 4)} % "
-          "(в списке только сделки с входом с 03.01.2022: ночной перенос из 2021 года — в net, не в сделках)", "",
+          + ("(разность — комиссия, снятая взаимозачётом) " if (op or {}).get("portfel") is not None else "")
+          + "(в списке только сделки с входом с 03.01.2022: ночной перенос из 2021 года — в net, не в сделках)", "",
           f"Справочно: Шарп основного ряда ставки {TX.z(sp['sharpe_osnovnoj'])}; при ряде ставки диссертации {TX.z(sp['sharpe_diss'])}; "
           f"без вычета ставки (среднее и std по r) {TX.z(sp['sharpe_bez_stavki'])}.", ""]
     return t

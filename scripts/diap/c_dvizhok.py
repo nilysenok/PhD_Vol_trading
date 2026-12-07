@@ -234,6 +234,14 @@ def _otbor_bumag(rynok: dict, op: dict):
     return ~maska, tablica
 
 
+def _odin(rynok: dict, op: dict):
+    """Один путь без портфеля: отбор бумаг → `c_posle` либо `_Raschet` → `(poz, sdelki, таблица отбора | None)`."""
+    posle = _mod("c_posle")  # `vtoroe` и поля «после ядра» (ДОП3, раздел 2): порядок шагов — в `c_posle`
+    zapret, tablica = _otbor_bumag(rynok, op) if op.get("otbor_bumag") is not None else (None, None)  # Ц17е, ДОП5 раздел 2
+    poz, sdelki = posle.schitat(rynok, op, zapret) if posle.nuzhen(op) else _Raschet(rynok, op, zapret).schitat()
+    return poz, sdelki, tablica
+
+
 def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     """Счёт одного варианта на `rynok` (раздел 2.1) → `rezultat` раздела 2.3. `rynok["tf"] ≠ opisanie["tf"]` — `OtkazVarianta`."""
     t0 = time.perf_counter()
@@ -241,9 +249,13 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     op = var.normalizovat(opisanie)
     if rynok["tf"] != op["tf"]:
         raise var.OtkazVarianta(f"tf рынка {rynok['tf']!r} ≠ tf описания {op['tf']!r}")
-    posle = _mod("c_posle")  # `vtoroe` и поля «после ядра» (ДОП3, раздел 2): порядок шагов — в `c_posle`
-    zapret, tablica = _otbor_bumag(rynok, op) if op.get("otbor_bumag") is not None else (None, None)  # Ц17е, ДОП5 раздел 2
-    poz, sdelki = posle.schitat(rynok, op, zapret) if posle.nuzhen(op) else _Raschet(rynok, op, zapret).schitat()
+    dop = {}
+    if op.get("portfel") is not None:  # Ц18д: портфель описаний (ДОП6, раздел 2); плечо — по сумме
+        poz, sdelki, dop = _mod("c_portfel").schitat(rynok, op, _odin)
+        _plecho(rynok, poz)
+        tablica = None
+    else:
+        poz, sdelki, tablica = _odin(rynok, op)
     isp = _mod("c_ispolnenie")
     chasti = []
     for t in rynok["bumagi"]:
@@ -259,8 +271,9 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     if s_poziciyami:
         pozicii = pd.concat([pd.DataFrame({"ticker": t, "vremya": rynok["bary"][t]["vremya"].to_numpy(), "poz": poz[t]})
                              for t in rynok["bumagi"]], ignore_index=True)
-    sluzhebnoe = {"vynuzhdennyh_perenosov": _vynuzhdennye(sdelki, op["vremya_vyhoda"] if op["derzhat_dnej"] else None),
-                  "sekund": time.perf_counter() - t0}
+    if "vynuzhdennyh_perenosov" not in dop:  # у портфеля — сумма по участникам (каждый по своему `vremya_vyhoda`)
+        dop["vynuzhdennyh_perenosov"] = _vynuzhdennye(sdelki, op["vremya_vyhoda"] if op["derzhat_dnej"] else None)
+    sluzhebnoe = {"vynuzhdennyh_perenosov": dop.pop("vynuzhdennyh_perenosov"), "sekund": time.perf_counter() - t0, **dop}
     if tablica is not None:
         sluzhebnoe["otbor_bumag"] = tablica  # для проверяющего; в файлы открытия не пишется
     return {
