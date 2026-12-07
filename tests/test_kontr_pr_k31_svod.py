@@ -80,6 +80,45 @@ def test_mutant_malo_sdelok_ne_uchityvaetsya(tmp_path, monkeypatch):
         proverit(tmp_path)
 
 
+def _pozdnij_krug(tmp_path):
+    """Круг 3 с вариантом c1 (вне круга ≤ 2) и его открытием — «более поздний круг в каталоге»."""
+    s = {"tf_signala": "1d", "vhod": {"okno": 50}}
+    (tmp_path / "varianty" / "c1.json").write_text(json.dumps({"id": "c1", "semejstvo": "x_a", "S1": s, "S2": s}), encoding="utf-8")
+    _krug([("c1", "zakrytie_t", 0.9, 0.8, 0), ("c1", "otkrytie_t1", 0.7, 0.6, 0)]).to_csv(tmp_path / "KRUG_3.csv", index=False)
+    so = pd.read_csv(tmp_path / "SVOD_OTKRYTIJ.csv")
+    so.loc[len(so)] = ["c1", 3, 1, 0.9, 0.9]
+    so.to_csv(tmp_path / "SVOD_OTKRYTIJ.csv", index=False)
+
+
+def test_pozdnij_krug_ne_menyaet_svod_za_N(tmp_path):
+    sintetika(tmp_path)
+    do = tmp_path / "do"
+    do.mkdir()
+    sv.postroit(tmp_path, do, 2)
+    _pozdnij_krug(tmp_path)
+    posle = tmp_path / "posle"
+    posle.mkdir()
+    sv.postroit(tmp_path, posle, 2)
+    for f in ("SEMEJSTVA_VSEH_2.csv", "SVOD_SEMEJSTV_2.csv", "SVOD_SEMEJSTV_2.md"):
+        assert (do / f).read_bytes() == (posle / f).read_bytes(), f
+    assert "круги 1–2" in (posle / "SVOD_SEMEJSTV_2.md").read_text(encoding="utf-8")
+    vse = pd.read_csv(posle / "SVOD_SEMEJSTV_2.csv").set_index("semejstvo").loc["vse"]
+    assert (vse.variantov, vse.otkryto) == (3, 2)
+    # свод за 3 круга — другой (мутант «круги не обрезаются» тем самым ловится)
+    sv.postroit(tmp_path, posle, 3)
+    assert pd.read_csv(posle / "SVOD_SEMEJSTV_3.csv").set_index("semejstvo").loc["vse", "variantov"] == 4
+    assert not (posle / "SVOD_SEMEJSTV.md").exists()          # имена без суффикса — только при N = 19
+
+
+def test_mutant_krugi_ne_obrezayutsya(tmp_path, monkeypatch):
+    sintetika(tmp_path)
+    _pozdnij_krug(tmp_path)
+    ishod = sv.zagruzit_krugi
+    monkeypatch.setattr(sv, "zagruzit_krugi", lambda kat, do=19: ishod(kat, 10**6))
+    sv.postroit(tmp_path, tmp_path, 2)
+    assert pd.read_csv(tmp_path / "SVOD_SEMEJSTV_2.csv").set_index("semejstvo").loc["vse", "variantov"] == 4    # тест выше на это падает
+
+
 def test_neizvestnaya_baza_oshibka_a_ne_molchanie():
     with pytest.raises(ValueError, match="неизвестная база"):
         sv.semejstvo({"id": "z", "S1": {"tf_signala": "1d", "vhod": {"baza": "novaya"}}, "S2": {}})
@@ -149,6 +188,12 @@ def test_spornye_otneseniya_sovpadayut_s_tablicej(nastoyashchie):
     assert "## Спорные отнесения неоткрытых вариантов" in t
     for _, ids, sem in sv.SPORNYE:
         assert all(vse.loc[i, "semejstvo_otcheta"] == sem and i not in otkr for i in ids), ids
+
+
+def test_komanda_za_19_kruzhkov_sovpadaet_s_faylami_v_kataloge(tmp_path):
+    sv.main(["--do-kruga", "19", "--vhod", str(PRAVILA), "--out", str(tmp_path)])
+    for f in ("SEMEJSTVA_VSEH.csv", "SVOD_SEMEJSTV.csv", "SVOD_SEMEJSTV.md"):
+        assert (tmp_path / f).read_bytes() == (PRAVILA / f).read_bytes(), f
 
 
 def test_povtor_pobajtno(nastoyashchie, tmp_path):

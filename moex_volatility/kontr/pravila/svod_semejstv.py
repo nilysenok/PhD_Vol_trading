@@ -2,7 +2,9 @@
 (`KRUG_N.csv`, `varianty/<id>.json`, `SVOD_OTKRYTIJ.csv`), цен не касается, ничего не считает заново; повторный запуск даёт те же файлы побайтно.
 
 Выходы: `SEMEJSTVA_VSEH.csv` (variant, krug, semejstvo_karty, semejstvo_otcheta), `SVOD_SEMEJSTV.csv`, `SVOD_SEMEJSTV.md`.
-Запуск: `python3 -m moex_volatility.kontr.pravila.svod_semejstv --out docs/plany/kontr/pravila`.
+Запуск: `python3 -m moex_volatility.kontr.pravila.svod_semejstv --do-kruga 19 --out docs/plany/kontr/pravila`.
+Свод за круги 1–N берёт только `KRUG_k.csv` с k ≤ N и открытия вариантов кругов ≤ N; более поздние круги в каталоге его не меняют.
+При N = 19 имена выходов прежние, при другом N — с суффиксом `_N`.
 """
 import argparse
 import json
@@ -12,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 SHIRINA = 60
+DO_KRUGA = 19
 NAZVANIYA = {"cena": "собственная цена", "indeks": "отставание от индекса", "beta_indeks": "бета к индексу", "otrasl": "отрасль",
              "korzina": "корзина 16 бумаг", "nedelya": "недельные бары", "rang": "ранг", "razryv_div": "дивидендный разрыв",
              "nochnoj": "ночной возврат", "razryv_otkr": "разрыв на открытии", "sborka": "сборка"}
@@ -55,12 +58,12 @@ def semejstvo(j):
     raise ValueError(f"{j.get('id')}: неизвестная база входа {baza!r}: правило укрупнения не задано")
 
 
-def zagruzit_krugi(kat):
-    """{номер: таблица} по файлам `KRUG_<N>.csv` (без суффиксов `_gody`, `_bezdiv` и т. п.), по возрастанию номера."""
+def zagruzit_krugi(kat, do_kruga=DO_KRUGA):
+    """{номер: таблица} по файлам `KRUG_<N>.csv` (без суффиксов `_gody`, `_bezdiv` и т. п.), N ≤ do_kruga, по возрастанию номера."""
     out = {}
     for p in Path(kat).glob("KRUG_*.csv"):
         m = re.fullmatch(r"KRUG_(\d+)\.csv", p.name)
-        if m:
+        if m and int(m[1]) <= do_kruga:
             out[int(m[1])] = pd.read_csv(p)
     return dict(sorted(out.items()))
 
@@ -80,10 +83,10 @@ def varianty_kruga(tablica):
     return out
 
 
-def tablica_variantov(kat):
+def tablica_variantov(kat, do_kruga=DO_KRUGA):
     """Одна строка на (вариант, круг): semejstvo_karty (поле `semejstvo` JSON), semejstvo_otcheta, попыток, min4, malo, vypolnil."""
     stroki = []
-    for n, t in zagruzit_krugi(kat).items():
+    for n, t in zagruzit_krugi(kat, do_kruga).items():
         for v, popytok, min4, malo, ok in varianty_kruga(t):
             j = json.loads((Path(kat) / "varianty" / f"{v}.json").read_text(encoding="utf-8"))
             stroki.append({"variant": v, "krug": n, "semejstvo_karty": j["semejstvo"], "semejstvo_otcheta": semejstvo(j),
@@ -96,11 +99,12 @@ def _luchshij(x, klyuch):
     return x.sort_values([klyuch, "krug", "variant"], ascending=[False, True, True]).iloc[0] if len(x) else None
 
 
-def otkrytye(kat, tv):
+def otkrytye(kat, tv, do_kruga=DO_KRUGA):
     """Открытые варианты со своим семейством (по кругу разработки из `SVOD_OTKRYTIJ.csv`) и наименьшим из S1 / S2 на воротах."""
     so = pd.read_csv(Path(kat) / "SVOD_OTKRYTIJ.csv")
     kl = {(r.variant, r.krug): r.semejstvo_otcheta for r in tv.itertuples()}
     so = so.rename(columns={"krug_razrabotki": "krug"})
+    so = so[so["krug"] <= do_kruga].reset_index(drop=True)
     for r in so.itertuples():
         if (r.variant, r.krug) not in kl:
             raise ValueError(f"открытый вариант {r.variant} (круг {r.krug}) не найден среди вариантов кругов")
@@ -156,11 +160,11 @@ def oglovorka_defekt(sv):
             for r in sv.itertuples() if pd.notna(r.defekt_id)]
 
 
-def tekst_md(sv):
+def tekst_md(sv, n=DO_KRUGA):
     a, b = tablica_md(sv)
     return "\n".join([
-        "# Свод по семействам за 19 кругов (К-032 п. 3)", "",
-        "Источники: `KRUG_1.csv` … `KRUG_19.csv`, `varianty/<id>.json`, `SVOD_OTKRYTIJ.csv`. Построено `svod_semejstv.py`; ничего не пересчитывалось.", "",
+        f"# Свод по семействам за {n} кругов{'' if n == DO_KRUGA else f' (круги 1–{n})'} (К-032 п. 3)", "",
+        f"Источники: `KRUG_1.csv` … `KRUG_{n}.csv`, `varianty/<id>.json`, `SVOD_OTKRYTIJ.csv`. Построено `svod_semejstv.py`; ничего не пересчитывалось.", "",
         "Часть 1. Сколько и что прошло", "```", *a, "```", "",
         "Часть 2. Лучшее на разработке и на 2022 — 03.02.2026", "```", *b, "```", "",
         "## Определения столбцов",
@@ -170,8 +174,8 @@ def tekst_md(sv):
         "- **разраб.**, **мин.4** — вариант с наибольшим из «наименьших из четырёх Шарпов» (S1, S2 × два исполнения) среди ВСЕХ вариантов семейства, не только выполнивших (а), но без вариантов с признанным изъяном (C15, D06, D07, D22: `PRAVILA_2.md`, строка 94); `*` — вариант «мало сделок»; `†` — в семействе был вариант с изъяном и бо́льшим значением (оговорка ниже).",
         "- **ворота**, S1, S2 — открытый вариант семейства с наибольшим min(S1, S2) на 2022 — 03.02.2026 (закрытие t, определение ворот).", "",
         "## Оговорки",
-        "- Круги 1–6 считались без дивидендов, круги 7–19 — с дивидендами (основной файл `KRUG_N.csv`, двойник `_bezdiv` рядом, в свод не входит); шкала «в год» у ранних кругов — 252, у поздних — календарная: числа разных кругов сопоставимы только по знаку и порядку.",
-        "- Условие (а)+(б) приложено ко всем кругам одинаково, по определению круга (без дивидендов у 1–6, с дивидендами у 7–19), как записано в файлах кругов.",
+        f"- Круги 1–6 считались без дивидендов, круги 7–{n} — с дивидендами (основной файл `KRUG_N.csv`, двойник `_bezdiv` рядом, в свод не входит); шкала «в год» у ранних кругов — 252, у поздних — календарная: числа разных кругов сопоставимы только по знаку и порядку.",
+        f"- Условие (а)+(б) приложено ко всем кругам одинаково, по определению круга (без дивидендов у 1–6, с дивидендами у 7–{n}), как записано в файлах кругов.",
         "- Лучший открытый — отобран по 44 открытиям: лучший из K открытых завышен отбором. Отложенная выборка 02.03–10.11.2026 не открывалась.",
         "- Семейство — укрупнённое по полям JSON (правило ниже); для 44 открытых совпадает с `SEMEJSTVA_OTCHETA.csv` (тест).",
         *oglovorka_defekt(sv), "",
@@ -187,24 +191,26 @@ def tekst_md(sv):
         "`dohodnost_otn` (падение относительно индекса), `ostatok_beta_gruppy`, `ostatok_dva`, `otnositelno_gruppy` с `gruppy = pary` (пары — как отрасль).", ""])
 
 
-def postroit(vhod, out):
-    """Читает `vhod`, пишет три файла в `out`; возвращает таблицу свода."""
-    tv = tablica_variantov(vhod)
-    so = otkrytye(vhod, tv)
+def postroit(vhod, out, do_kruga=DO_KRUGA):
+    """Читает `vhod` (круги ≤ do_kruga), пишет три файла в `out` (при do_kruga ≠ 19 — с суффиксом `_N`); возвращает таблицу свода."""
+    tv = tablica_variantov(vhod, do_kruga)
+    so = otkrytye(vhod, tv, do_kruga)
     sv = svod(tv, so)
     out = Path(out)
-    tv[["variant", "krug", "semejstvo_karty", "semejstvo_otcheta"]].to_csv(out / "SEMEJSTVA_VSEH.csv", index=False)
-    sv.to_csv(out / "SVOD_SEMEJSTV.csv", index=False)
-    (out / "SVOD_SEMEJSTV.md").write_text(tekst_md(sv), encoding="utf-8")
+    sfx = "" if do_kruga == DO_KRUGA else f"_{do_kruga}"
+    tv[["variant", "krug", "semejstvo_karty", "semejstvo_otcheta"]].to_csv(out / f"SEMEJSTVA_VSEH{sfx}.csv", index=False)
+    sv.to_csv(out / f"SVOD_SEMEJSTV{sfx}.csv", index=False)
+    (out / f"SVOD_SEMEJSTV{sfx}.md").write_text(tekst_md(sv, do_kruga), encoding="utf-8")
     return sv
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default="docs/plany/kontr/pravila")
+    ap.add_argument("--do-kruga", type=int, default=DO_KRUGA, help="свод за круги 1–N (по умолчанию 19)")
     ap.add_argument("--vhod", default=None, help="каталог входов (по умолчанию — --out)")
     a = ap.parse_args(argv)
-    postroit(a.vhod or a.out, a.out)
+    postroit(a.vhod or a.out, a.out, a.do_kruga)
 
 
 if __name__ == "__main__":

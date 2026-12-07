@@ -94,8 +94,16 @@ def sverit(hid, j, rows):
     return bad
 
 
+def pozdnie_varianty():
+    """Варианты кругов после 20-го — по спискам KARTOCHKA_N.json с N > 20 (новый круг тест не роняет)."""
+    return {h for f in VAR.glob("KARTOCHKA_*.json") if int(f.stem.split("_")[1]) > 20
+            for h in json.loads(f.read_text(encoding="utf-8"))["varianty"]}
+
+
 def prezhnie_json():
-    return [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))]
+    pozdnie = pozdnie_varianty()
+    return [p for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and p.stem not in pozdnie
+            and "sborka" not in json.loads(p.read_text(encoding="utf-8"))]
 
 
 def test_tablica_12_strok_i_semejstva():
