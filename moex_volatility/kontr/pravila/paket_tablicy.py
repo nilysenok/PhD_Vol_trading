@@ -1,6 +1,7 @@
 """K31 (К-032 п. 2): пакет по открытому варианту — доступ к готовым csv и разделы 1–4 (показатели, четыре сочетания, годы и 2026, бумаги).
 Ничего не считается заново и цены не читаются: числа берутся из строк `KRUG_N*.csv`, `VOROTA_<id>*.csv`. Каждый раздел — (строки markdown, {имя csv: таблица}).
 Строка внутри блока кода не шире 60 знаков (`blokom` из `otchet_tablica`: длиннее — ошибка)."""
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +15,13 @@ PERIODY = (("razrabotka", "разраб.", "разработка 27.03.2015–30
 SOCHETANIYA = ((False, ZAKR, "див. закр."), (False, SLED, "див. след."), (True, ZAKR, "без див. закр."), (True, SLED, "без див. след."))
 
 
+def vnutridnevnoj(kat, vid):
+    """K40: внутридневной вариант (бары сигнала не дневные и не недельные) — основное исполнение «следующий бар»; дневной и сборка — «закрытие t» (как карточка)."""
+    p = Path(kat) / "varianty" / f"{vid}.json"
+    j = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return j.get("S1", {}).get("tf_signala", "1d") not in ("1d", "1w")
+
+
 class Dannye:
     """Готовые csv каталога `pravila/` по одному открытому варианту (круг разработки — из `SVOD_OTKRYTIJ.csv`)."""
 
@@ -25,6 +33,13 @@ class Dannye:
             raise ValueError(f"вариант {vid} не открыт: нет строки в SVOD_OTKRYTIJ.csv")
         self.otkr = r.iloc[0]
         self.krug = int(self.otkr["krug_razrabotki"])
+        self.isp = SLED if vnutridnevnoj(self.kat, vid) else ZAKR
+        self.isp_nazv = "следующий бар" if self.isp == SLED else "закрытие t"
+
+    @property
+    def posle(self):
+        """K40: открыт после смены ряда ставки — основные столбцы файлов ворот уже на основном ряде (по `VOROTA_STAVKA.csv`; читается при первом обращении)."""
+        return ps.posle_smeny(self.ryady, self.vid)
 
     def csv(self, imya):
         if imya not in self._k:
@@ -59,14 +74,22 @@ class Dannye:
         if len(x) != 1:
             raise ValueError(f"{imya}.csv: для {period} / {ispolnenie} найдено строк {len(x)}, нужна одна")
         r = x.iloc[0].copy()
-        if period in ps.PODMENA and ryad is not None:
+        if period in ps.PODMENA and ryad is not None and self.posle:      # K40: основной ряд — основные столбцы, прежний — столбцы `…_prezhnyaya_stavka`
+            for k in ps.KLYUCHI if ryad == "prezhnij" else ():
+                r[k] = r[k + ps.SUFFIKS]
+        elif period in ps.PODMENA and ryad is not None:
             s = self.ryady.stroka(self.vid, ps.opredelenie(bezdiv), ispolnenie, period)
             for k in ps.KLYUCHI:
                 r[k] = s[k + (ps.SUFFIKS if ryad == "prezhnij" else "")]
         return r
 
     def sharpe_goda(self, god, ispolnenie, strategiya, bezdiv=False, ryad="osnovnoj"):
-        """Шарп года ворот 2022–2025 на выбранном ряде ставки (`VOROTA_STAVKA.csv`)."""
+        """Шарп года ворот 2022–2025 на выбранном ряде ставки (`VOROTA_STAVKA.csv`). Открытые после смены ряда: годы только на основном ряде (`VOROTA_<id>_gody.csv`)."""
+        if self.posle:
+            if ryad == "prezhnij":
+                raise ValueError(f"{self.vid}: Шарп года на прежнем ряде ставки не считался (открыт после смены ряда)")
+            g = self.csv(self.imya_vor(bezdiv, "_gody"))
+            return float(g[(g["variant"] == self.vid) & (g["ispolnenie"] == ispolnenie) & (g["strategiya"] == strategiya) & (g["god"] == god)]["sharpe_izbytochnyj"].iloc[0])
         s = self.ryady.stroka(self.vid, ps.opredelenie(bezdiv), ispolnenie, god)
         return float(s[f"{strategiya}_sharpe_izbytochnyj" + (ps.SUFFIKS if ryad == "prezhnij" else "")])
 
@@ -90,10 +113,10 @@ def v_kod(stroki):
 def razdel1(D):
     """Шесть показателей S1 и S2 на трёх периодах, мера, планка и цели К-017 (закрытие t, с дивидендами)."""
     md = ["## 1. Шесть показателей S1 и S2, мера и планка", "",
-          shapka("разработка 27.03.2015–30.12.2021 / осн. 2022–03.02.2026 / 22-25 = 2022–2025", "с дивидендами", "закрытие t",
+          shapka("разработка 27.03.2015–30.12.2021 / осн. 2022–03.02.2026 / 22-25 = 2022–2025", "с дивидендами", D.isp_nazv,
                  f"`{D.imya_razr()}.csv`, `{D.imya_vor()}.csv`"), ""]
-    sr = [D.stroka(p, ZAKR) for p, _, _ in PERIODY]
-    pr = [D.stroka(p, ZAKR, ryad="prezhnij") for p, _, _ in PERIODY[1:]]
+    sr = [D.stroka(p, D.isp) for p, _, _ in PERIODY]
+    pr = [D.stroka(p, D.isp, ryad="prezhnij") for p, _, _ in PERIODY[1:]]
     rows = []
     for s in ("S1", "S2"):
         st = [f"{s:<19}{'цель':>7}{'разраб.':>8}{'осн.':>8}{'22-25':>8}"]
@@ -112,8 +135,10 @@ def razdel1(D):
     sp = [f"{'':<20}{'осн.':>8}{'прежн.':>8}{'22-25':>8}{'прежн.':>8}"]
     for nazv, f, d in (("Шарп S1", "S1_sharpe_izbytochnyj", 3), ("Шарп S2", "S2_sharpe_izbytochnyj", 3), ("мера, %", "mera", 1), ("планка", "planka", 0)):
         sp.append(f"{nazv:<20}" + "".join(ch(r[f], d, 8) for r in (sr[1], pr[0], sr[2], pr[1])))
+    istochnik_prezh = (f"столбцы `…_prezhnyaya_stavka` файла `{D.imya_vor()}.csv`; вариант открыт после смены ряда, его основные столбцы — основной ряд"
+                       if D.posle else "`VOROTA_STAVKA.csv`; прежние значения совпадают с `VOROTA_I06.csv`")
     md += v_kod(st) + ["", "Шарп, мера и планка на двух рядах ставки: «осн.» и «22-25» — основной ряд (ключевая ставка по датам вступления), «прежн.» — прежний ряд "
-                       "(`VOROTA_STAVKA.csv`; прежние значения совпадают с `VOROTA_I06.csv`). Доходность, просадка, доля прибыльных дней, экспозиция и сделки "
+                       f"({istochnik_prezh}). Доходность, просадка, доля прибыльных дней, экспозиция и сделки "
                        "от ставки не зависят (мера в этой таблице определяется доходностью и не изменилась) и на двух рядах равны; в csv прежние числа — столбцы `…_prezh`. "
                        "На разработке ряд ставки один и тот же (побитно), столбца «прежн.» там нет.", ""] + v_kod(sp) + ["",
         "Цели К-017 — `mera.CELI` (К-032: Шарп 2,00 / 1,98; доходность 4,3 / 4,4 %; просадка 6,0 / 4,8 % — модуль, как в файлах; прибыльных дней 57,1 / 58,8 %); у экспозиции и сделок в год цели в мере нет.",
@@ -170,7 +195,8 @@ def razdel3(D):
           "рядом блок «прежний ряд» (`VOROTA_STAVKA.csv`); 2015–2021 ряд ставки один, прежнего столбца нет. Годовой Шарп года — по дням года.", ""]
     rows = []
     for bezdiv in (False, True):
-        g, gp = _gody(D, bezdiv), _gody(D, bezdiv, "prezhnij")
+        g = _gody(D, bezdiv)
+        gp = None if D.posle else _gody(D, bezdiv, "prezhnij")          # K40: у открытых после смены ряда годов на прежнем ряде нет
         st = [f"{'без дивидендов' if bezdiv else 'с дивидендами':<14}{'зак.S1':>9}{'зак.S2':>9}{'след.S1':>9}{'след.S2':>9}"]
         sp = [f"{'прежний ряд':<14}{'зак.S1':>9}{'зак.S2':>9}{'след.S1':>9}{'след.S2':>9}"]
         for god in sorted({k[0] for k in g}):
@@ -178,15 +204,15 @@ def razdel3(D):
                 continue
             v = [g[(god, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
             st.append(f"{str(god) + (' разр.' if god <= 2021 else ' вор.'):<14}" + "".join(ch(x, 3, 9) for x in v))
-            if god >= 2022:
+            if god >= 2022 and gp is not None:
                 sp.append(f"{str(god) + ' вор.':<14}" + "".join(ch(gp[(god, i, s)], 3, 9) for i in (ZAKR, SLED) for s in ("S1", "S2")))
         v = [g[(2026, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
         st.append(f"{'янв–фев 2026*':<14}" + "".join(ch(x, 3, 9) for x in v))
         for (god, isp, s), x in sorted(g.items()):
             rows.append({"dividendy": "bez" if bezdiv else "s", "god": god, "ispolnenie": isp, "strategiya": s, "sharpe": x,
-                         "sharpe_prezh": gp[(god, isp, s)] if god >= 2022 else None,
+                         "sharpe_prezh": gp[(god, isp, s)] if god >= 2022 and gp is not None else None,
                          "otsenka": "2026: по нему ничего не выбирается" if god == 2026 else ("разработка" if god <= 2021 else "ворота")})
-        md += v_kod(st) + [""] + v_kod(sp) + [""]
+        md += v_kod(st) + [""] + (v_kod(sp) + [""] if gp is not None else [])
     md += ["`*` **Январь–февраль 2026 (01.01.2026–03.02.2026, 27 торговых дней) — отдельной строкой; по нему ничего не выбирается** (меры и планки у этого отрезка нет).", ""]
     md2, rows2 = _yanvar_fevral(D)
     return md + md2, {"PAKET_I06_3_gody": pd.DataFrame(rows), "PAKET_I06_3_2026": pd.DataFrame(rows2)}
@@ -229,17 +255,18 @@ def _tablica_bumag(t, s, isp):
 
 
 def razdel4(D):
-    """Таблица 17 бумаг: S1 и S2 на 2022–03.02.2026 и на разработке (закрытие t, с дивидендами; csv — оба исполнения)."""
+    """Таблица 17 бумаг: S1 и S2 на 2022–03.02.2026 и на разработке (основное исполнение варианта, с дивидендами; csv — оба исполнения)."""
+    drugoe = "закрытие t" if D.isp == SLED else "следующий бар"
     md = ["## 4. Таблица 17 бумаг", "",
-          "Определение: с дивидендами. Исполнение в тексте: закрытие t (следующий бар — в csv). Числа бумаги — как в файле: доходность и просадка бумаги на её собственный "
+          f"Определение: с дивидендами. Исполнение в тексте: {D.isp_nazv} ({drugoe} — в csv). Числа бумаги — как в файле: доходность и просадка бумаги на её собственный "
           "капитал (среднее доходностей по 17 равно доходности портфеля — проверка в разделе 6). Сделок — всего за период; Приб. — доля прибыльных дней, %.", ""]
     csvs = []
     for p, korotko, polno in (PERIODY[1], PERIODY[0]):
         t = D.tikery(p)
         src = D.imya_vor(suffiks="_tikery") if p != "razrabotka" else D.imya_razr(suffiks="_tikery")
-        md += [shapka(polno, "с дивидендами", "закрытие t", f"`{src}.csv`"), ""]
+        md += [shapka(polno, "с дивидендами", D.isp_nazv, f"`{src}.csv`"), ""]
         for s in ("S1", "S2"):
-            md += v_kod(_tablica_bumag(t, s, ZAKR)) + [""]
+            md += v_kod(_tablica_bumag(t, s, D.isp)) + [""]
         c = t.copy()
         c.insert(0, "period", p)
         csvs.append(c.drop(columns=[x for x in ("variant", "srez") if x in c.columns]))

@@ -56,9 +56,17 @@ def spisok_sdvigov(csv_razrabotki):
     return out
 
 
+PUTI = {"maks_sig": "razryv_otkr.maks_signalov", "porog": "razryv_otkr.porog", "cel": "razryv_otkr.cel"}   # K40: короткие имена сдвигов разрыва на открытии
+
+
 def primenit_sdvig(v, put, znachenie):
-    """Вариант с одним сдвинутым параметром в обеих стратегиях (S1 и S2)."""
-    return dataclasses.replace(v, **{s: variant.primenit(getattr(v, s), {put: znachenie}) for s in SID})
+    """Вариант с одним сдвинутым параметром: в обеих стратегиях (S1 и S2) либо только в названной суффиксом `@S1` / `@S2` (K40: у AC01 пороги
+    S1 и S2 сдвигаются каждый свой). Короткое имя из `PUTI` — путь поля `razryv_otkr`; иначе `put` — путь поля как есть."""
+    imya, _, sid = put.partition("@")
+    if sid and sid not in SID:
+        raise ValueError(f"сдвиг {put!r}: после @ — S1 или S2")
+    znach = int(znachenie) if imya == "maks_sig" and float(znachenie).is_integer() else znachenie
+    return dataclasses.replace(v, **{s: variant.primenit(getattr(v, s), {PUTI.get(imya, imya): znach}) if sid in ("", s) else getattr(v, s) for s in SID})
 
 
 def _stroka_ispolneniya(vid, imya, put, znach, baz, e, r):

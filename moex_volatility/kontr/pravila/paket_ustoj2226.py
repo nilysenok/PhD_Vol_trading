@@ -1,6 +1,8 @@
 """K32b (К-034): сводка точной устойчивости на 2022–03.02.2026 для пакета — из готовых `PAKET_I06_ustoj_2226_{bez_bumagi,sdvig,butstrap}.csv` (лист K33).
 Без каждой бумаги — наименьший и наибольший Шарп и какие бумаги; сдвиги — сколько сохраняют знак и сколько выше 0,34; бутстрап — интервал 95 % и доля > 0.
 Полный файл — `PAKET_I06_ustoj_2226.md`. Ничего не считается заново."""
+import math
+
 import pandas as pd
 
 from .paket_tablicy import SLED, ZAKR, ch, v_kod
@@ -31,13 +33,19 @@ def bez_bumagi(D):
     return st, rows
 
 
+def porog_sdviga(D, baza):
+    """Порог «выше базы»: у I06 — 0,34 (наименьший из четырёх Шарпов базы 0,3446 округлён вниз); у других вариантов — та же база, округлённая вниз до сотых (K40)."""
+    return POROG_SDVIGA if D.vid == "I06" else math.floor(baza * 100) / 100
+
+
 def sdvigi(D):
-    """По каждому сдвигу — наименьший из четырёх Шарпов (`min4`, оба исполнения, S1 и S2): сохраняет знак (> 0), выше порога 0,34. (строки, csv-строки, n, знак, выше)."""
+    """По каждому сдвигу — наименьший из четырёх Шарпов (`min4`, оба исполнения, S1 и S2): сохраняет знак (> 0), выше порога (I06 — 0,34). (строки, csv-строки, n, знак, выше)."""
     t = D.csv(_imya(D.vid, "sdvig"))
     k = t[t["bazovoe"] == 0].groupby("sdvig", sort=False)["min4"].min()
     baza = float(t[t["bazovoe"] == 1]["min4"].min())
-    rows = [{"chast": "sdvig", "sdvig": a, "min4": float(m), "znak_sohranen": int(m > 0), "vyshe_0_34": int(m > POROG_SDVIGA), "baza_min4": baza} for a, m in k.items()]
-    return len(k), int((k > 0).sum()), int((k > POROG_SDVIGA).sum()), baza, rows
+    por = porog_sdviga(D, baza)
+    rows = [{"chast": "sdvig", "sdvig": a, "min4": float(m), "znak_sohranen": int(m > 0), "vyshe_0_34": int(m > por), "baza_min4": baza} for a, m in k.items()]
+    return len(k), int((k > 0).sum()), int((k > por).sum()), baza, rows
 
 
 def butstrap(D):
@@ -55,14 +63,19 @@ def butstrap(D):
 
 def svodka(D):
     """(строки markdown, csv `PAKET_I06_6_ustoj_2226`): три сводки со ссылкой на полный файл."""
+    if not all((D.kat / f"{_imya(D.vid, k)}.csv").exists() for k in ("bez_bumagi", "sdvig", "butstrap")):
+        return ([f"Точный счёт на 2022–03.02.2026 не выполнен: нет `{_imya(D.vid, 'bez_bumagi')}.csv` / `_sdvig.csv` / `_butstrap.csv`. Его делает сценарий устойчивости ворот (лист K33; чтения — в "
+                 "`PROSMOTRY.csv`); после запуска пакет пересобирается и раздел заполняется.", ""],
+                pd.DataFrame([{"chast": "ne_poschitano", "ispolnenie": "", "strategiya": ""}]))
     st1, r1 = bez_bumagi(D)
     n, znak, vyshe, baza, r2 = sdvigi(D)
+    porog = porog_sdviga(D, baza)
     st3, r3 = butstrap(D)
     md = ["Точный счёт на 2022–03.02.2026 сделан (лист K33, основной ряд ставки): без каждой бумаги, сдвиг параметров, блочный бутстрап. Чтения записаны в "
           "`PROSMOTRY.csv` как просмотры и включены в N поправки (раздел 7). Здесь — сводка; полный счёт (все бумаги, все сдвиги, оба определения) — "
           f"`{_imya(D.vid, 'bez_bumagi').replace('_bez_bumagi', '')}.md` и три csv рядом. Определение: с дивидендами; Шарп избыточный годовой, календарная шкала.", "",
           "Без каждой бумаги (портфель из 16): база — Шарп из всех 17; min, max — наименьший и наибольший среди 17 вариантов «без бумаги»:", *v_kod(st1), "",
-          f"Сдвиги на один шаг: {n}. Знак сохраняют (наименьший из четырёх Шарпов > 0) {znak} из {n}; выше {POROG_SDVIGA:.2f} (база: {baza:.4f}) — {vyshe} из {n}. "
+          f"Сдвиги на один шаг: {n}. Знак сохраняют (наименьший из четырёх Шарпов > 0) {znak} из {n}; выше {porog:.2f} (база: {baza:.4f}) — {vyshe} из {n}. "
           "Сдвиг считается по наименьшему из четырёх Шарпов: S1 и S2 при закрытии t и следующем баре.", "",
           "Блочный бутстрап дневного ряда портфеля (интервал 95 %; > 0 — доля повторов с Шарпом выше нуля):", *v_kod(st3), ""]
     return md, pd.DataFrame(r1 + r2 + r3)

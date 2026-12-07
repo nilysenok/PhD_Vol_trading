@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import ansambl, avtomat, impuls, lozhnyj_proboj, nochnoj, oborot, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant
+from . import ansambl, avtomat, impuls, lozhnyj_proboj, nochnoj, oborot, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant, ves
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -176,7 +176,7 @@ def barnye_ryady(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory
     for c in chleny:
         x = _baru(ist, sid, c, es, per, bumagi, comm, yakor, razgon, nach, vybory, div, den)
         summa = x if summa is None else ansambl.slozhit(summa, x)
-    return summa if len(chleny) == 1 else ansambl.usrednit(summa, len(chleny))
+    return ves.umnozhit(summa if len(chleny) == 1 else ansambl.usrednit(summa, len(chleny)), p)      # K39: `ves` (null — без изменений)
 
 
 def _strategiya(ist, sid, p, es, per, bumagi, comm, yakor, razmetka, razgon, nach, vybory=None, div=False, den="fajl"):

@@ -12,7 +12,7 @@ PERIODY = {"osnovnoj": "osn", "2022_2025": "2022_2025", "2026_01_02": "2026_yanv
 PODMENA = {"osnovnoj", "2022_2025"}      # срезы, у которых есть мера и планка; остальным ставка не нужна (январь–февраль 2026: сделок нет)
 KLYUCHI = ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "mera", "planka")
 SUFFIKS = "_prezhnyaya_stavka"
-USTOJ_VIDY = ("bez_bumagi", "sdvig", "butstrap")           # `vid` строк `PROSMOTRY.csv`, которые не пересчёт ставки, а чтения устойчивости
+USTOJ_VIDY = ("bez_bumagi", "sdvig", "butstrap", "para")   # `vid` строк `PROSMOTRY.csv`, которые не пересчёт ставки, а чтения открытого периода (K40: `para` — корреляция рядов пары)
 DO_KRUGA_DSR = 22                                          # состояние поправки: круги 1–22 (`OTCHET_22.md`: V дневных Шарпов)
 DOPUSK = 1e-9
 
@@ -100,6 +100,12 @@ def prosmotry(kat, vid):
     """Чтения устойчивости варианта на открытом периоде (`PROSMOTRY.csv`: bez_bumagi, sdvig, butstrap); `pereschet_stavki` — те же варианты, другая ставка, не в счёт."""
     t = pd.read_csv(Path(kat) / "PROSMOTRY.csv")
     return int(((t["variant"] == vid) & t["vid"].isin(USTOJ_VIDY)).sum())
+
+
+def chislo_para(kat, vid):
+    """K40: сколько строк `vid = para` у варианта в `PROSMOTRY.csv` (чтения корреляции пары; входят в `prosmotry`)."""
+    t = pd.read_csv(Path(kat) / "PROSMOTRY.csv")
+    return int(((t["variant"] == vid) & (t["vid"] == "para")).sum())
 
 
 def n_popravki(otkrytij, chteniya):

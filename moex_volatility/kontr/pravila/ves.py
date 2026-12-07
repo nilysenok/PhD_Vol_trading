@@ -1,0 +1,55 @@
+"""K39: поле `ves` набора правил — размер сделки бумаги в `mnozhitel` раз больше обычного рукава 1/17.
+
+Контракт — `KARTOCHKA_26.md`, «Определение новых полей»; принятые прочтения — `DVIZHOK.md`, «Дополнение K39».
+Умножаются бары бумаги до расчёта показателей: позиция (экспозиция), доход и комиссия; столбцы «доход» и «комиссия» массива сделок — тоже
+(средняя сделка в таблицах — в единицах умноженного результата). Дальше всё считают общие функции (`pokazateli`, срезы, «без лучших дней», ворота).
+"""
+import math
+from dataclasses import dataclass
+
+import numpy as np
+
+RUKAVOV = 17            # число бумаг: в любой день сумма позиций не больше 100 % капитала
+
+
+@dataclass(frozen=True)
+class Ves:
+    mnozhitel: float
+
+
+DOPUSTIMO = {
+    "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`; mnozhitel · maks_signalov ≤ 17) — дневной результат и экспозиция бумаги "
+                     "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей",
+}
+
+
+def maks_signalov(p):
+    """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); None — блока или поля нет."""
+    for b in (p.razryv_otkr, p.impuls):
+        if b is not None:
+            return b.maks_signalov
+    return None
+
+
+def proverit(p, imya, v):
+    """Ошибки загрузки `ves` (контракт 26). v(условие, сообщение) бросает VariantOshibka. p.ves = null — ничего не проверяется."""
+    r = p.ves
+    if r is None:
+        return
+    d, m = f"{imya}.ves", maks_signalov(p)
+    v(math.isfinite(r.mnozhitel) and r.mnozhitel > 1, f"{d}.mnozhitel: {r.mnozhitel!r} (нужно число > 1)")
+    v(m is not None, f"{d}: нужен razryv_otkr.maks_signalov или impuls.maks_signalov")
+    v(m is None or r.mnozhitel * m <= RUKAVOV * (1 + 1e-12),
+      f"{d}.mnozhitel: {r.mnozhitel!r} · maks_signalov {m} = {r.mnozhitel * (m or 0):g} >{RUKAVOV} (сумма позиций больше 100 % капитала)")
+
+
+def umnozhit(x, p):
+    """(pos, gro, kom, sdel) блока набора правил p — каждый {e: {тикер: …}} (sdel — списки массивов сделок (k, 4)) — с множителем `ves`; p.ves = null — те же объекты."""
+    if p.ves is None:
+        return x
+    m = p.ves.mnozhitel
+    pos, gro, kom, sdel = x
+    def sd(a):
+        return a * np.array([1.0, 1.0, m, m]) if len(a) else a
+    return (*({e: {t: m * a for t, a in d.items()} for e, d in y.items()} for y in (pos, gro, kom)),
+            {e: {t: [sd(a) for a in s] for t, s in d.items()} for e, d in sdel.items()})

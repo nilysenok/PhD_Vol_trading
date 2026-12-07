@@ -1,0 +1,7 @@
+ispolnenie,strategiya,sharpe,se,p2_5,p97_5,dolya_gt0_5,dolya_gt1_0,dolya_gt0,opredelenie,shkala
+zakrytie_t,S1,1.10771531,0.2752748012,0.5443640935,1.620178329,0.9812,0.658,0.9996,s_dividendami,kalendarnaya
+zakrytie_t,S2,0.1220763643,0.4614813344,-0.6295358686,1.18206924,0.2234,0.0514,0.6194,s_dividendami,kalendarnaya
+zakrytie_t,S1 и S2 оба,,,,,0.223,0.0468,0.6192,s_dividendami,kalendarnaya
+otkrytie_t1,S1,0.7906237045,0.3086412907,0.1894432751,1.385623432,0.8322,0.2566,0.994,s_dividendami,kalendarnaya
+otkrytie_t1,S2,-0.2527078858,0.4037168561,-0.9069609034,0.6680068366,0.0582,0.004,0.284,s_dividendami,kalendarnaya
+otkrytie_t1,S1 и S2 оба,,,,,0.0576,0.0028,0.2836,s_dividendami,kalendarnaya

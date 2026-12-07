@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -23,7 +23,7 @@ BAZA = ("cena", "otnositelno_indeksa", *proverka_k21.novye_bazy.BAZY)       # K2
 DEN = ("fajl", "osnovnaya")
 PARAMETRY = ("postoyannye", "odni_na_vse", "svoi")
 KRITERIJ = ("sharpe", "summa")
-MAX_SETKA = 200
+MAX_SETKA, MAX_ANSAMBL = 200, 50
 BUMAGI = ("AFLT", "ALRS", "HYDR", "IRAO", "LKOH", "LSRG", "MGNT", "MOEX", "MTLR", "MTSS", "NVTK", "OGKB", "PHOR", "RTKM", "SBER",
           "TATN", "VTBR")      # 17 бумаг диссертации, порядок как в strategies_walkforward.TICKERS; при равной силе сигнала раньше — выше
 
@@ -171,6 +171,7 @@ class Pravila:
     impuls: Optional[ip.Impuls] = None      # K35: null | импульс первых часов (`impuls.py`); в хэш при null не входит
     lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
     vhod_limit: Optional[lm.VhodLimit] = None  # K37: null | лимитный вход дневного автомата (`limit.py`); в хэш при null не входит
+    ves: Optional[vs.Ves] = None            # K39: null | размер сделки в mnozhitel раз больше рукава 1/17 (`ves.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -236,7 +237,6 @@ DOPUSTIMO = {
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
 DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **vp.DOPUSTIMO})
-MAX_ANSAMBL = 50
 
 
 def _znach(tip, v, put):

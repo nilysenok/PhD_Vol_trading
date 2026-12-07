@@ -1,0 +1,13 @@
+pokazatel,znachenie,istochnik
+nomer_otkrytiya,49,OTCHET_25.md
+popytok,872,OTCHET_25.md
+otkrytij,50,OTCHET_25.md
+znak_oba_sovpali,1,SVOD_OTKRYTIJ.csv
+DSR DSR лучшего открытого на 202 S1 N=popytok,0.004,OTCHET_25.md
+DSR DSR лучшего открытого на 202 S1 N=otkrytij,0.101,OTCHET_25.md
+DSR DSR лучшего открытого на 202 S2 N=popytok,0.001,OTCHET_25.md
+DSR DSR лучшего открытого на 202 S2 N=otkrytij,0.044,OTCHET_25.md
+DSR DSR того же лучшего на 2022– S1 N=popytok,0.003,OTCHET_25.md
+DSR DSR того же лучшего на 2022– S1 N=otkrytij,0.084,OTCHET_25.md
+DSR DSR того же лучшего на 2022– S2 N=popytok,0.001,OTCHET_25.md
+DSR DSR того же лучшего на 2022– S2 N=otkrytij,0.045,OTCHET_25.md

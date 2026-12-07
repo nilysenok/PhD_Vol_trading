@@ -76,14 +76,24 @@ def _schetchik(istochnik, stavka_fn, sobytiya_tablica):
     return (lambda v: ps.schitat_variant(ist, v, ps.VOROTA, stavka_fn, shkala="kalendarnaya")), stavka_fn
 
 
+def svyazi(p):
+    """Связи бумаг в одной стратегии, из-за которых «без бумаги» по готовым рядам ≠ пересчёту без неё: [(имя, принято?)]. K40, принято: связь через `maks_signalov` (счёт
+    сигналов по 17 бумагам отдельным проходом) читается так: из результата убирается бумага X, фильтр дня не пересчитывается — портфель из 16 при том же счёте по 17."""
+    out = [("parametry", p.parametry.rezhim != "postoyannye"), ("rang", p.rang is not None), ("otbor.n_sil", p.otbor.n_sil is not None),
+           ("otbor.pribylnost", p.otbor.pribylnost is not None), ("otbor.oborot", getattr(p.otbor, "oborot", None) is not None)]
+    out += [(f"{b}.maks_signalov", False) for b in ("razryv_otkr", "impuls") if getattr(getattr(p, b, None), "maks_signalov", None) is not None]
+    return out
+
+
 def proverit_variant(v):
-    """«Без бумаги» пересчитывается по готовым рядам бумаг — верно, если бумаги не связаны между собой (фиксированные параметры, без недельного ранга)."""
+    """«Без бумаги» пересчитывается по готовым рядам бумаг — верно, если бумаги не связаны между собой (фиксированные параметры, без недельного ранга и отбора по рангу);
+    K40: связь через `maks_signalov` принята (`svyazi`)."""
     if isinstance(v, sborka_zagruzka.Sborka):
         raise Otkaz("сборка: устойчивость по рядам бумаг не определена")
     for s in sc.SID:
-        p = getattr(v, s)
-        if p.parametry.rezhim != "postoyannye" or p.rang is not None:
-            raise Otkaz(f"{s}: параметры не постоянные или есть ранг бумаг — «без бумаги» по готовым рядам не равно пересчёту")
+        for imya, plohaya in svyazi(getattr(v, s)):
+            if plohaya:
+                raise Otkaz(f"{s}: {imya} — параметры не постоянные либо бумаги связаны рангом или отбором: «без бумаги» по готовым рядам не равно пересчёту")
 
 
 def zapusk(vid, out, istochnik=None, varianty_dir=None, doc=None, reestr=None, prosmotry=None, schitat=None, stavka_fn=None, sobytiya_tablica=None):

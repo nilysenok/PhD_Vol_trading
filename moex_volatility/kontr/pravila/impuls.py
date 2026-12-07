@@ -24,9 +24,11 @@ class Impuls:
     porog: float = 2.0
     cel: Optional[float] = None
     vyhod_vremya: Optional[str] = None
+    maks_signalov: Optional[int] = None     # K39: null | не больше стольких бумаг из 17 с сигналом в день (в хэш при null не входит)
 
 
 DOPUSTIMO = {
+    "impuls.maks_signalov": "null или целое ≥ 1 (K39) — в день, когда число бумаг из 17 с сигналом блока `impuls` этой же стратегии (любой стороны) больше значения, сделок нет ни по одной бумаге",
     "impuls.sila": "z (только S1): длинная при I ≤ −porog·S, короткая при I ≥ +porog·S | polosa (только S2): длинная при I ≤ M − porog·S, короткая при I ≥ M + porog·S; "
                    "I = ln(P / O), M и S (ddof = 1) по okno прошлым импульсам d < D (дни без бара vremya пропускаются)",
     "impuls.vremya": "строка ЧЧ:ММ — начало 10-минутного бара основной сессии ([09:50, 19:00), кратно 10 минутам): последний бар окна импульса, P — его закрытие",
@@ -50,6 +52,7 @@ def proverit(p, imya, v):
     v(math.isfinite(r.porog) and r.porog > 0, f"{d}.porog: {r.porog!r}")
     v(r.cel is None or (math.isfinite(r.cel) and 0 < r.cel <= 1), f"{d}.cel: {r.cel!r} вне (0, 1]")
     v(r.vyhod_vremya is None or vn.vremya(r.vyhod_vremya) is not None, f"{d}.vyhod_vremya: {r.vyhod_vremya!r}")
+    v(r.maks_signalov is None or (isinstance(r.maks_signalov, int) and r.maks_signalov >= 1), f"{d}.maks_signalov: {r.maks_signalov!r} (нужно целое ≥ 1)")      # K39
 
 
 def bary_vremeni(d, vv):
@@ -84,11 +87,30 @@ def vyhod_dnya(vh, d, k, ie, s, U, vyhod_vremya):
     return x, vh.c[x]
 
 
-def sdelki(vh, d, dop, p, e, razgon):
-    """Сделки одной бумаги: вход (e = 0: по закрытию бара B; e = 1: по открытию следующего бара, в день без следующего бара — нет сделки), выход в тот же день."""
+def chislo_signalov(ist, p, div, den):
+    """K39: {календарный день (целые сутки): число бумаг из 17 (имеющихся у источника) с сигналом блока `impuls` этой же стратегии} — любой стороны (короткая — если `napravleniya` её допускает),
+    без фильтров `trend`, `rynok` и разгона; день короче `MIN_BAROV` баров сигнала не даёт (`signal`). Общий счёт отдельным проходом: результат не зависит от порядка бумаг."""
+    est, out = set(ist.tikery(p.tf_vhoda, den)), {}
+    for t in (b for b in ro.BUMAGI if b in est):
+        vh = ist.ryad(p.tf_vhoda, p.sessii, t, div, den)
+        d = vn.Dni(vh)
+        dl, kr, _ = signal(vh, d, p.impuls)
+        for x in vh.t[d.nach[dl | (kr & (p.napravleniya != "dlinnye"))]] // vn.SUTKI:
+            out[int(x)] = out.get(int(x), 0) + 1
+    return out
+
+
+def sdelki(vh, d, dop, p, e, razgon, chislo=None):
+    """Сделки одной бумаги: вход (e = 0: по закрытию бара B; e = 1: по открытию следующего бара, в день без следующего бара — нет сделки), выход в тот же день.
+    chislo — результат `chislo_signalov` (`maks_signalov`, K39): сигналов дня больше m — сделок нет ни по одной бумаге."""
     r = p.impuls
     dl, kr, b = signal(vh, d, r)
     kr = kr & (p.napravleniya != "dlinnye")
+    if r.maks_signalov is not None:
+        if chislo is None:
+            raise ValueError("impuls.maks_signalov требует число сигналов дня (chislo_signalov)")
+        ok = np.array([chislo.get(int(x), 0) <= r.maks_signalov for x in vh.t[d.nach] // vn.SUTKI], dtype=bool)
+        dl, kr = dl & ok, kr & ok
     out = []
     for k in np.flatnonzero(dl | kr):
         bb, s = int(b[k]), (1 if dl[k] else -1)
@@ -103,4 +125,5 @@ def sdelki(vh, d, dop, p, e, razgon):
 
 def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):
     """(pos, gro, kom, sdel) блока для `pokazateli_schet._baru`."""
-    return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz))
+    chislo = chislo_signalov(ist, p, div, den) if p.impuls.maks_signalov is not None else None         # K39
+    return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, chislo))
