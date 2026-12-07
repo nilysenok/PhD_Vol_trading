@@ -6,3 +6,6 @@ v,vremya,kto,chto_chital,zachem,poshlo_v_pravila
 1,2026-12-06 18:35,kodir C6,vorota/1 i vorota/5: dni; pozicii; sdelki,paket luchshego varianta (17 bumag; gody; butstrap),net
 1,2026-12-06 18:57,dirizher,vorota/1-8: dni (masshtab k razmeru 1),spravka: pokazateli proverki pri razmere 1,net
 1,2026-12-07 14:24,analitik (C14a),vorota/17-29: dni; sdelki; opisanie; vorota.csv; reestr.csv; dopusk_C11.csv; otchet.md,razbor otkrytij 20-29 po sohranennym fajlam (krugi/c11_razbor_proverki.md),net
+1,2026-12-07 14:40,analitik (C14o chisla),vorota/1-29: dni; sdelki; vorota.csv; peresch.csv; ustoj_prosmotry.csv; otchet.md,ocenka kruga 11: sverka chisel otcheta svoim kodom po sohranennym ryadam (krugi/c11_ocenka_chisla.md),net
+1,2026-12-07 14:40,analitik (C14o otbor),vorota/17-29: dni; sdelki; vorota.csv; otchet.md,ocenka kruga 11: DSR; bez 5 % sdelok; bez 24.02.2022; korrelyacii ryadov proverki (krugi/c11_ocenka_otbor.md),net
+1,2026-12-07 14:40,analitik (C14o ponyatnost),vorota.csv; otchet.md; luchshij.md,ocenka kruga 11: sverka chisel D-024 s vorota.csv (krugi/c11_ocenka_ponyatnost.md),net
