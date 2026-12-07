@@ -16,7 +16,8 @@ SUTKI = 86400 * 10 ** 9
 MINUTA = 60 * 10 ** 9
 MIN_BAROV = 10                              # день короче — сигнала нет
 NACHALO, KONEC = 9 * 60 + 50, 19 * 60       # основная сессия: начало бара в [09:50, 19:00)
-BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr")
+BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj")      # K35: + impuls, lozhnyj_proboj
+VNUTRIDNEVNYE = BLOKI[2:]                   # блоки на 10-минутных барах (`den = osnovnaya` обязателен)
 
 
 def vremya(s):
@@ -42,14 +43,14 @@ def oshibki(p, d, v, svoj, dlinnye=False):
     v(p.otbor.n_sil is None and p.otbor.pribylnost is None and p.otbor.sila == "z", f"{d}: otbor.* не определён")
     v(p.ansambl is None, f"{d}: ansambl не определён")
     v(p.parametry.rezhim == "postoyannye", f"{d}: parametry.rezhim только postoyannye")
-    v(all(getattr(p, b) is None for b in BLOKI if b != svoj), f"{d}: блоки rang, razryv_div, nochnoj, razryv_otkr взаимно исключают друг друга")
+    v(all(getattr(p, b) is None for b in BLOKI if b != svoj), f"{d}: блоки {', '.join(BLOKI)} взаимно исключают друг друга")
     v(p.dop == type(p.dop)() and p.obem == type(p.obem)(), f"{d}: dop.* и obem.* не определены")
 
 
 def proverit_den(variant, v):
     """`den = osnovnaya` обязателен при любом из двух блоков (поле `den` — у карточки, не у набора правил)."""
-    est = any(getattr(s, b) is not None for s in (variant.S1, variant.S2) for b in ("nochnoj", "razryv_otkr"))
-    v(not est or variant.den == "osnovnaya", "nochnoj / razryv_otkr: den только osnovnaya")
+    est = any(getattr(s, b) is not None for s in (variant.S1, variant.S2) for b in VNUTRIDNEVNYE)
+    v(not est or variant.den == "osnovnaya", f"{' / '.join(VNUTRIDNEVNYE)}: den только osnovnaya")
 
 
 class Dni:

@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from . import bez_luchshih, krug, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, srezy, variant
+from . import bez_luchshih, krug, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, srezy, stavka_klyuchevaya, variant
 
 
 class Otkaz(PermissionError):
@@ -81,8 +81,9 @@ def proverit_zamok(verify, tekushchie):
             raise Otkaz(f"замок: {imya} в {verify.name} не равен текущему (код, данные или карточка изменились после проверки)")
 
 
-def _zapisat_otkrytie(out, vid, para_rez, sverka, bez_n=None):
-    """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`; K30: при `bez_n` — `_bez_luchshih`."""
+def _zapisat_otkrytie(out, vid, para_rez, sverka, bez_n=None, para_prezh=None):
+    """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`; K30: при `bez_n` — `_bez_luchshih`.
+    K32a: при `para_prezh` (та же пара на прежнем ряде ставки) в `VOROTA_<id>*.csv` — столбцы `…_prezhnyaya_stavka` (Шарп S1, S2, мера, планка)."""
     (vo, rez), (vb, rez_b) = para_rez
     if bez_n:                                        # K30: срез × определение × исполнение × стратегия; у каждого среза свои лучшие дни
         bl = []
@@ -90,9 +91,14 @@ def _zapisat_otkrytie(out, vid, para_rez, sverka, bez_n=None):
             for opr, r in ((para.IMYA[True], rez), (para.IMYA[False], rez_b)):
                 bl += bez_luchshih.stroki(vid, {e: srezy.srez(x, imya) for e, x in r.items()}, opr, bez_n, imya)
         bez_luchshih.zapisat(out, f"VOROTA_{vid}_bez_luchshih", bl, vorota=True)
-    for suf, v, r in (("", vo, rez), ("_bezdiv", vb, rez_b)):
+    kol = srezy.kolonki_vorot()
+    if para_prezh:
+        kol = kol + [k + stavka_klyuchevaya.SUFFIKS for k in stavka_klyuchevaya.KOLONKI_PREZHNEJ]
+    for i, (suf, v, r) in enumerate((("", vo, rez), ("_bezdiv", vb, rez_b))):
         a, b, c = srezy.tablicy(v, r)                                            # K20: срез × исполнение (три среза одного расчёта)
-        krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, srezy.kolonki_vorot())
+        if para_prezh:
+            stavka_klyuchevaya.dobavit_prezhnyuyu(a, srezy.tablicy(*para_prezh[i])[0])
+        krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, kol)
         pd.DataFrame(_tikery_gody(v, r)).to_csv(Path(out) / f"VOROTA_{vid}{suf}_tikery_gody.csv", index=False, float_format="%.10g",
                                                 lineterminator="\n")
     mom = []
@@ -109,7 +115,7 @@ def _zapisat_otkrytie(out, vid, para_rez, sverka, bez_n=None):
     para.zapisat_tablicu(out, f"VOROTA_{vid}_div_sverka", sverka, para.KOLONKI_SVERKI)
 
 
-def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, sobytiya_tablica=None, bez_luchshih_dnej=None):
+def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, sobytiya_tablica=None, bez_luchshih_dnej=None, stavka_prezh=None):
     """Открыть ворота варианту (один раз): оба исполнения и оба определения (с дивидендами — основное, без — рядом) за один прогон.
     Возвращает {e: Rezultat} основного определения; при отказе — исключение `Otkaz`/PermissionError до чтения данных.
     `sobytiya_tablica` — только для тестов на синтетике (готовая таблица дивидендов вместо файла).
@@ -136,18 +142,22 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, s
     staroe = os.environ.get(env)
     os.environ[env] = token
     try:
-        if stavka_fn is None:
-            from .stavka_razrabotka import stavka as stavka_fn
+        if stavka_fn is None:          # K32a: основной ряд — ключевая по датам вступления; прежний ряд — отдельными столбцами
+            from .stavka_razrabotka import stavka as stavka_fn, stavka_prezhnyaya as stavka_prezh
         ist = krug.istochnik(lambda tf: istochnik.zagruzit(tf, "vorota"), lambda tf: istochnik.zagruzit_indeks(tf, "vorota"),
                              dannye_tf.VOROTA_KONEC, sobytiya_tablica)
         para_rez = para.schitat_paru(ist, v, ps.VOROTA, stavka_fn, shkala="kalendarnaya")      # K20: ворота — всегда календарная шкала
+        para_prezh = None
+        if stavka_prezh is not None:
+            (pv1, pr1), (pv2, pr2) = para.schitat_paru(ist, v, ps.VOROTA, stavka_prezh, shkala="kalendarnaya")
+            para_prezh = ((pv1, pr1), (pv2, pr2))
         sverka = para.div_sverka(ist, v.den, variant.BUMAGI, dannye_tf.VOROTA_START, dannye_tf.VOROTA_KONEC)
     finally:
         if staroe is None:
             os.environ.pop(env, None)
         else:
             os.environ[env] = staroe
-    _zapisat_otkrytie(out, variant_id, para_rez, sverka, bez_luchshih_dnej)
+    _zapisat_otkrytie(out, variant_id, para_rez, sverka, bez_luchshih_dnej, para_prezh)
     return para_rez[0][1]
 
 

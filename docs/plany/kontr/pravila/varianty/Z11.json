@@ -1,0 +1,22 @@
+{
+  "id": "Z11",
+  "opisanie": "Z11 (lozhnyj_proboj): ложный пробой уровня, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 ekstremum окно 1; S2 polosa окно 20, порог 2,0; do_vremeni 16:50; cel 1,0, иначе закрытие дня; тренд — нет, рынок — нет",
+  "semejstvo": "lozhnyj_proboj",
+  "ogovorka": "вариант ложного пробоя уровня: см. оговорку KARTOCHKA_22",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "lozhnyj_proboj": {"uroven": "ekstremum", "okno": 1, "porog": null, "do_vremeni": "16:50", "cel": 1.0, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "lozhnyj_proboj": {"uroven": "polosa", "okno": 20, "porog": 2.0, "do_vremeni": "16:50", "cel": 1.0, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

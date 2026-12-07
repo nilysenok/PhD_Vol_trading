@@ -4,14 +4,12 @@
 Точные определения каждого поля — `docs/plany/kontr/pravila/DVIZHOK.md`; допустимые значения — `DOPUSTIMO` ниже (`opisanie_poley()`).
 Неизвестный ключ, неверный тип или значение вне допуска — `VariantOshibka` (молчаливых умолчаний для лишних ключей нет).
 """
-import hashlib
-import itertools
-import json
+import hashlib, itertools, json
 from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import nedelya, nochnoj as nj, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, vnutridnevnye as vnu
+from . import impuls as ip, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -98,6 +96,7 @@ class Dop:
     rezhim_vol_min: Optional[float] = None
     serija: Optional[Seriya] = None
     cena_z: Optional[CenaZ] = None              # K21
+    obem_z: Optional[oz.ObemZ] = None           # K35: в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -165,6 +164,8 @@ class Pravila:
     razryv_div: Optional[rd.Razryv] = None  # K27: null | закрытие дивидендного разрыва (`razryv_div.py`); в хэш при null не входит
     nochnoj: Optional[nj.Nochnoj] = None    # K28: null | ночной возврат, 10-минутные бары (`nochnoj.py`); в хэш при null не входит
     razryv_otkr: Optional[ro.RazryvOtkr] = None  # K28: null | разрыв на открытии (`razryv_otkr.py`); в хэш при null не входит
+    impuls: Optional[ip.Impuls] = None      # K35: null | импульс первых часов (`impuls.py`); в хэш при null не входит
+    lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -229,7 +230,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 
@@ -295,7 +296,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -445,7 +446,8 @@ def zagruzit(path):
 
 def v_slovar(v):
     d = asdict(v)       # K25: `rang = null` в описание не входит (описание и хэш варианта без `rang` — как до K25)
-    return {**d, **{s: {k: x for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}}
+    sdop = lambda x: {a: b for a, b in x.items() if a != "obem_z" or b is not None}        # K35: `dop.obem_z = null` тоже не входит в описание
+    return {**d, **{s: {k: (sdop(x) if k == "dop" else x) for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}}
 
 
 def _bez_novyh_umolchanij(d):
@@ -456,16 +458,14 @@ def _bez_novyh_umolchanij(d):
             del d[sid]["vhod"]["baza"]
         if d[sid]["dop"].get("rezhim_vol_min") is None:
             d[sid]["dop"].pop("rezhim_vol_min", None)
-        if d[sid]["dop"].get("cena_z") is None:                 # K21
-            d[sid]["dop"].pop("cena_z", None)
+        if d[sid]["dop"].get("cena_z") is None: d[sid]["dop"].pop("cena_z", None)                 # K21
         if d[sid]["vhod"].get("beta_okno") == proverka_k21.BETA_OKNO:
             del d[sid]["vhod"]["beta_okno"]
         if not d[sid]["vhod"].get("gruppy"):
             d[sid]["vhod"].pop("gruppy", None)
         if d[sid].get("ansambl") is None:           # K18
             d[sid].pop("ansambl", None)
-    if d.get("dividendy") is False:
-        del d["dividendy"]
+    if d.get("dividendy") is False: del d["dividendy"]
     if d.get("den") == "fajl":                      # K17
         del d["den"]
     return d

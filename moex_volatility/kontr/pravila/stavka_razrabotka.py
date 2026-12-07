@@ -38,8 +38,19 @@ def potolok():
     return rf[ok], kr[ok]
 
 
-def stavka(daty):
-    """(rf_cd, kr_ann) — две Series с индексом `daty` (возрастающие уникальные даты 2014-06-01 … 2026-02-03)."""
+def stavka(daty, ryad="osnovnoj"):
+    """(rf_cd, kr_ann). K32a: по умолчанию основной ряд — ключевая ставка по датам вступления (`stavka_klyuchevaya`);
+    `ryad="prezhnij"` — прежний ряд (потолок К-004 с 2022, значения побитно прежние)."""
+    if ryad == "osnovnoj":
+        from . import stavka_klyuchevaya
+        return stavka_klyuchevaya.stavka(daty)
+    if ryad != "prezhnij":
+        raise ValueError(f"ryad = {ryad!r}; допустимо 'osnovnoj', 'prezhnij'")
+    return stavka_prezhnyaya(daty)
+
+
+def stavka_prezhnyaya(daty):
+    """(rf_cd, kr_ann) прежнего ряда — две Series с индексом `daty` (возрастающие уникальные даты 2014-06-01 … 2026-02-03)."""
     idx = pd.DatetimeIndex(daty)
     if len(idx) and (not idx.is_monotonic_increasing or idx.has_duplicates):
         raise ValueError("daty: нужны возрастающие уникальные даты")

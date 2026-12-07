@@ -92,7 +92,7 @@ def hesh_do_k25(v):
             del d[sid][k]
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
-        for k in ("rezhim_vol_min", "cena_z"):
+        for k in ("rezhim_vol_min", "cena_z", "obem_z"):
             if d[sid]["dop"].get(k) is None:
                 d[sid]["dop"].pop(k, None)
         if d[sid]["vhod"].get("beta_okno") == variant.proverka_k21.BETA_OKNO:

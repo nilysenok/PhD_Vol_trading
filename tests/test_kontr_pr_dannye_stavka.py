@@ -15,7 +15,7 @@ def proverit_ravenstvo_2022(stavka_fn):
 
 
 def test_na_2022_plus_pobitno_ravna_prezhnej():
-    proverit_ravenstvo_2022(S.stavka)
+    proverit_ravenstvo_2022(lambda d: S.stavka(d, ryad="prezhnij"))
 
 
 def test_myutant_ravenstvo_2022_lovitsya(monkeypatch):
@@ -23,7 +23,7 @@ def test_myutant_ravenstvo_2022_lovitsya(monkeypatch):
     nastoyashchaya = S.potolok
     monkeypatch.setattr(S, "potolok", lambda: (nastoyashchaya()[0] * (1 + 1e-9), nastoyashchaya()[1]))
     with pytest.raises(AssertionError):
-        proverit_ravenstvo_2022(S.stavka)
+        proverit_ravenstvo_2022(lambda d: S.stavka(d, ryad="prezhnij"))
 
 
 def test_ravenstvo_ne_zavisit_ot_dat_do_2022():
@@ -31,7 +31,7 @@ def test_ravenstvo_ne_zavisit_ot_dat_do_2022():
     rf0, kr0 = sverka.stavka_iz_csv()
     daty = pd.DatetimeIndex(sorted(set(pd.bdate_range("2015-03-27", "2021-12-30")) | set(rf0.index)
                                    | set(pd.bdate_range("2025-12-31", "2026-02-03"))))
-    rf, kr = S.stavka(daty)
+    rf, kr = S.stavka(daty, ryad="prezhnij")
     m = daty.isin(rf0.index)
     assert np.array_equal(rf[m].values, rf0.values) and np.array_equal(kr[m].values, kr0.values)
     assert not rf.isna().any() and not kr.isna().any()

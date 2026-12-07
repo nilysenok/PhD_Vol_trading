@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dannye_tf, dividendy, indikatory as ik, nedelya, novye_bazy
+from . import dannye_tf, dividendy, indikatory as ik, nedelya, novye_bazy, obem_z
 
 
 class Ryad:
@@ -180,6 +180,9 @@ def _fil_dop(sg, p, cl, cs):
         w = d.cena_z.okno
         zc = (sg.c - sg.sma("c", w)) / sg.std(w)
         cl, cs = cl & (zc < -d.cena_z.porog), cs & (zc > d.cena_z.porog)
+    if d.obem_z is not None:                  # K35: z ln объёма бара по `okno` прошлым барам (`obem_z.py`); нет окна, объём 0 или σ = 0 — вход закрыт
+        ok = obem_z.uslovie(sg.v, d.obem_z)
+        cl, cs = cl & ok, cs & ok
     return cl, cs
 
 
