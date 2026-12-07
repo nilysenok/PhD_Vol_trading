@@ -102,7 +102,7 @@ def add_k9(df9):
 
 def add_kal9(df9, df_prev):
     """Столбцы ret_k, tpy_k, mera_k, K_k новых строк — по тем же формулам, что `--kal` (`cel_kal.kal_values`), от значений, какими они лягут в файл (10 значащих цифр)."""
-    back = pd.read_csv(io.StringIO(df9[R6.COLS6].to_csv(index=False, float_format="%.10g")), float_precision="round_trip")
+    back = pd.read_csv(io.StringIO(df9[R6.COLS6].to_csv(index=False, float_format="%.10g")), float_precision="round_trip", keep_default_na=False, na_values=R.NA_TOKENS)     # Л48: «NA» — семейство круга 19
     allr = pd.concat([df_prev[R6.COLS6], back], ignore_index=True)
     vals = KAL.kal_values(allr, KAL.dev_factor())
     out = back.copy()

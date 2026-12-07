@@ -130,10 +130,13 @@ def append_reestr(df, path=REESTR):
 LAST_KRUG_FROZEN = 8     # `last_krug=None` — круги 1–8: на этом срезе заморожены документы и тесты кругов 1–8 (Л30: строки круга 9 их не меняют); круг 9 — `last_krug=9`
 
 
+NA_TOKENS = ["", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan", "1.#IND", "1.#QNAN", "<NA>", "N/A", "NULL", "NaN", "None", "n/a", "nan", "null"]    # пропуски pandas по умолчанию без «NA»
+
+
 def read_reestr(path=REESTR, last_krug=7):
     """Реестр точек. По умолчанию — круги 1–7 (на этом срезе заморожены документы кругов 1–7, итог CEL_ITOG.md и их тесты: строки кругов 8–9 их не меняют); `last_krug=None` — круги 1–8
     (`LAST_KRUG_FROZEN`; до Л30 — все строки, а их было 1050 — столько и проверяют тесты кругов 1–8); все строки, включая круг 9, — `last_krug=9`."""
-    df = pd.read_csv(path, float_precision="round_trip")
+    df = pd.read_csv(path, float_precision="round_trip", keep_default_na=False, na_values=NA_TOKENS)       # Л48: «NA» — семейство круга 19, а не пропуск
     last_krug = LAST_KRUG_FROZEN if last_krug is None else last_krug
     if "krug" in df:
         df = df[df["krug"].fillna(1) <= last_krug].reset_index(drop=True)
