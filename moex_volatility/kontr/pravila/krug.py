@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import mera, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, variant
+from . import bez_luchshih, mera, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, variant
 
 KOREN = Path(__file__).resolve().parents[3]
 VARIANTY = KOREN / "docs" / "plany" / "kontr" / "pravila" / "varianty"
@@ -117,8 +117,9 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
     if "shkala" in kart and shk != "kalendarnaya":
         raise ValueError(f"KARTOCHKA_{karta}.json: shkala = {shk!r}; допустимо только 'kalendarnaya' или отсутствие ключа")
     kw = {"shkala": shk} if shk else {}                                          # шкалу передаём только при ключе (прежние вызовы не меняются)
+    n_bez = bez_luchshih.chislo(kart)                                            # K30: ключа нет — файла `_bez_luchshih` нет; неверное значение — ошибка до счёта
     ist = ist or istochnik_razrabotki()
-    krug, gody, tik, itog = [], [], [], []
+    krug, gody, tik, itog, bl = [], [], [], [], []
     bez = ([], [], [])                                   # K19: справочное определение (только при ключе `opredelenie`)
     mom, pol, pol_bez, sb = [], [], [], []              # sb — K29: таблица сборок
     for i, vid in enumerate(kart["varianty"]):
@@ -140,6 +141,10 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
             mom += para.momenty(vid, rez, para.IMYA[True]) + para.momenty(vid, rez_b, para.IMYA[False])
             pol += para.poloviny(vid, rez)
             pol_bez += para.poloviny(vid, rez_b)
+        if n_bez:                                                                # K30: таблица «без лучших дней» (основное определение, затем справочное)
+            bl += bez_luchshih.stroki(vid, rez, para.IMYA[v.dividendy], n_bez)
+            if opr is not None:
+                bl += bez_luchshih.stroki(vid, rez_b, para.IMYA[False], n_bez)
         a, b, c = tablicy(v, rez, pn, i)
         krug += a
         gody += b
@@ -154,6 +159,8 @@ def schitat_kartochku(karta, varianty_dir, out, ist=None, stavka_fn=None, log=pr
         para.zapisat_tablicu(out, f"KRUG_{karta}_bezdiv_poloviny", pol_bez, para.KOLONKI_POLOVIN, "%.6f")
     if sb:
         sborka_tablica.zapisat(out, f"KRUG_{karta}_sborka", sb)
+    if n_bez:
+        bez_luchshih.zapisat(out, f"KRUG_{karta}_bez_luchshih", bl)
     return itog
 
 

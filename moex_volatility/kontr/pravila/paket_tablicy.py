@@ -1,0 +1,201 @@
+"""K31 (К-032 п. 2): пакет по открытому варианту — доступ к готовым csv и разделы 1–4 (показатели, четыре сочетания, годы и 2026, бумаги).
+Ничего не считается заново и цены не читаются: числа берутся из строк `KRUG_N*.csv`, `VOROTA_<id>*.csv`. Каждый раздел — (строки markdown, {имя csv: таблица}).
+Строка внутри блока кода не шире 60 знаков (`blokom` из `otchet_tablica`: длиннее — ошибка)."""
+from pathlib import Path
+
+import pandas as pd
+
+from .mera import CELI
+from .otchet_tablica import POKAZATELI, blokom, chislo as ch
+
+ZAKR, SLED = "zakrytie_t", "otkrytie_t1"
+PERIODY = (("razrabotka", "разраб.", "разработка 27.03.2015–30.12.2021"), ("osnovnoj", "осн.", "2022–03.02.2026"), ("2022_2025", "22-25", "2022–2025"))
+SOCHETANIYA = ((False, ZAKR, "див. закр."), (False, SLED, "див. след."), (True, ZAKR, "без див. закр."), (True, SLED, "без див. след."))
+
+
+class Dannye:
+    """Готовые csv каталога `pravila/` по одному открытому варианту (круг разработки — из `SVOD_OTKRYTIJ.csv`)."""
+
+    def __init__(self, kat, vid):
+        self.kat, self.vid, self._k = Path(kat), vid, {}
+        so = self.csv("SVOD_OTKRYTIJ")
+        r = so[so["variant"] == vid]
+        if r.empty:
+            raise ValueError(f"вариант {vid} не открыт: нет строки в SVOD_OTKRYTIJ.csv")
+        self.otkr = r.iloc[0]
+        self.krug = int(self.otkr["krug_razrabotki"])
+
+    def csv(self, imya):
+        if imya not in self._k:
+            p = self.kat / f"{imya}.csv"
+            if not p.exists():
+                raise FileNotFoundError(f"нет {p.name} в {self.kat}")
+            self._k[imya] = pd.read_csv(p)
+        return self._k[imya]
+
+    def imya_razr(self, bezdiv=False, suffiks=""):
+        return f"KRUG_{self.krug}{'_bezdiv' if bezdiv else ''}{suffiks}"
+
+    def imya_vor(self, bezdiv=False, suffiks=""):
+        return f"VOROTA_{self.vid}{'_bezdiv' if bezdiv else ''}{suffiks}"
+
+    def stroka(self, period, ispolnenie, bezdiv=False):
+        """Строка периода «разработка / осн. / 22-25» (одна и только одна, иначе ошибка)."""
+        if period == "razrabotka":
+            t, imya = self.csv(self.imya_razr(bezdiv)), self.imya_razr(bezdiv)
+            x = t[(t["variant"] == self.vid) & (t["ispolnenie"] == ispolnenie)]
+        else:
+            t, imya = self.csv(self.imya_vor(bezdiv)), self.imya_vor(bezdiv)
+            x = t[(t["ispolnenie"] == ispolnenie) & (t["srez"] == period)]
+        if len(x) != 1:
+            raise ValueError(f"{imya}.csv: для {period} / {ispolnenie} найдено строк {len(x)}, нужна одна")
+        return x.iloc[0]
+
+    def tikery(self, period, bezdiv=False):
+        """Таблица бумаг: разработка — `KRUG_N_tikery`, осн. — `VOROTA_<id>_tikery`."""
+        if period == "razrabotka":
+            t = self.csv(self.imya_razr(bezdiv, "_tikery"))
+            return t[t["variant"] == self.vid]
+        t = self.csv(self.imya_vor(bezdiv, "_tikery"))
+        return t[t["srez"] == period]
+
+
+def shapka(period, opredelenie, ispolnenie, istochnik):
+    return f"*Период: {period}. Определение: {opredelenie}. Исполнение: {ispolnenie}. Источник: {istochnik}.*"
+
+
+def v_kod(stroki):
+    return blokom(stroki)
+
+
+def razdel1(D):
+    """Шесть показателей S1 и S2 на трёх периодах, мера, планка и цели К-017 (закрытие t, с дивидендами)."""
+    md = ["## 1. Шесть показателей S1 и S2, мера и планка", "",
+          shapka("разработка 27.03.2015–30.12.2021 / осн. 2022–03.02.2026 / 22-25 = 2022–2025", "с дивидендами", "закрытие t",
+                 f"`{D.imya_razr()}.csv`, `{D.imya_vor()}.csv`"), ""]
+    sr = [D.stroka(p, ZAKR) for p, _, _ in PERIODY]
+    rows = []
+    for s in ("S1", "S2"):
+        st = [f"{s:<19}{'цель':>7}{'разраб.':>8}{'осн.':>8}{'22-25':>8}"]
+        for k, nazv, d in POKAZATELI:
+            cel = CELI[s].get(k)
+            v = [r.get(f"{s}_{k}") for r in sr]
+            st.append(f"{nazv:<19}{ch(cel, d, 7)}" + "".join(ch(x, d, 8) for x in v))
+            rows.append({"strategiya": s, "pokazatel": k, "cel": cel, "razrabotka": v[0], "osnovnoj": v[1], "p2022_2025": v[2]})
+        md += v_kod(st) + [""]
+    st = [f"{'выборка':<26}{'разраб.':>8}{'осн.':>8}{'22-25':>8}", f"{'мера, %':<26}" + "".join(ch(r["mera"], 1, 8) for r in sr),
+          f"{'планка':<26}" + "".join(str(int(r["planka"])).rjust(8) for r in sr)]
+    for k in ("mera", "planka"):
+        rows.append({"strategiya": "S1+S2", "pokazatel": k, "cel": None, "razrabotka": sr[0][k], "osnovnoj": sr[1][k], "p2022_2025": sr[2][k]})
+    md += v_kod(st) + ["",
+        "Цели К-017 — `mera.CELI` (К-032: Шарп 2,00 / 1,98; доходность 4,3 / 4,4 %; просадка 6,0 / 4,8 % — модуль, как в файлах; прибыльных дней 57,1 / 58,8 %); у экспозиции и сделок в год цели в мере нет.",
+        "Мера — наибольшее из восьми отставаний от цели (Шарп, доходность, просадка, доля прибыльных; S1 и S2), %. Планка: 0 — нет; 1 — Шарп обеих > 0,5; 2 — Шарп обеих > 1,0; 3–6 — по мере ≤ 20 / 10 / 5 % / все не хуже цели.", ""]
+    return md, {"PAKET_I06_1_pokazateli": pd.DataFrame(rows)}
+
+
+def razdel2(D):
+    """Четыре сочетания (дивиденды × исполнение): Шарп, доходность, просадка S1 и S2 на трёх периодах."""
+    md = ["## 2. Четыре сочетания: дивиденды и исполнение", "",
+          "Определения: с дивидендами и без (двойник `_bezdiv`); исполнение: закрытие t (зак.) и открытие следующего бара (след.). "
+          f"Источники: `{D.imya_razr()}.csv`, `{D.imya_razr(True)}.csv`, `{D.imya_vor()}.csv`, `{D.imya_vor(True)}.csv`.", ""]
+    rows = []
+    for p, korotko, polno in PERIODY:
+        st = [f"{korotko:<14}{'S1':>21}{'S2':>21}", f"{'сочетание':<14}" + f"{'Шарп':>7}{'Дох,%':>7}{'Прос,%':>7}" * 2]
+        for bezdiv, isp, nazv in SOCHETANIYA:
+            r = D.stroka(p, isp, bezdiv)
+            line = f"{nazv:<14}"
+            for s in ("S1", "S2"):
+                v = [r[f"{s}_{k}"] for k in ("sharpe_izbytochnyj", "dohodnost_pct", "prosadka_pct")]
+                line += "".join(ch(x, 2, 7) for x in v)
+                rows.append({"period": p, "dividendy": "bez" if bezdiv else "s", "ispolnenie": isp, "strategiya": s,
+                             "sharpe": v[0], "dohodnost_pct": v[1], "prosadka_pct": v[2]})
+            st.append(line)
+        md += [f"Период {polno}:"] + v_kod(st) + [""]
+    return md, {"PAKET_I06_2_sochetaniya": pd.DataFrame(rows)}
+
+
+def _gody(D, bezdiv):
+    """Шарп по годам: разработка — `KRUG_N_gody`, 2022–2026 — `VOROTA_<id>_gody`; {(год, ispolnenie, strategiya): Шарп}."""
+    razr, vor = D.csv(D.imya_razr(bezdiv, "_gody")), D.csv(D.imya_vor(bezdiv, "_gody"))
+    razr = razr[razr["variant"] == D.vid]
+    t = pd.concat([razr, vor[vor["variant"] == D.vid]])
+    return {(int(r.god), r.ispolnenie, r.strategiya): r.sharpe_izbytochnyj for r in t.itertuples()}
+
+
+def razdel3(D):
+    """Шарп по годам (2015–2021 разработка, 2022–2025) и январь–февраль 2026 отдельной строкой «по нему ничего не выбирается»."""
+    md = ["## 3. Шарп по годам", "",
+          "Определения: с дивидендами и без. Исполнение: закрытие t (зак.) и следующий бар (след.). "
+          f"Источники: `{D.imya_razr(suffiks='_gody')}.csv`, `{D.imya_vor(suffiks='_gody')}.csv` (и `_bezdiv`). Годовой Шарп года — по дням года.", ""]
+    rows = []
+    for bezdiv in (False, True):
+        g = _gody(D, bezdiv)
+        st = [f"{'без дивидендов' if bezdiv else 'с дивидендами':<14}{'зак.S1':>9}{'зак.S2':>9}{'след.S1':>9}{'след.S2':>9}"]
+        for god in sorted({k[0] for k in g}):
+            if god == 2026:
+                continue
+            v = [g[(god, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
+            st.append(f"{str(god) + (' разр.' if god <= 2021 else ' вор.'):<14}" + "".join(ch(x, 2, 9) for x in v))
+        v = [g[(2026, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
+        st.append(f"{'янв–фев 2026*':<14}" + "".join(ch(x, 2, 9) for x in v))
+        for (god, isp, s), x in sorted(g.items()):
+            rows.append({"dividendy": "bez" if bezdiv else "s", "god": god, "ispolnenie": isp, "strategiya": s, "sharpe": x,
+                         "otsenka": "2026: по нему ничего не выбирается" if god == 2026 else ("разработка" if god <= 2021 else "ворота")})
+        md += v_kod(st) + [""]
+    md += ["`*` **Январь–февраль 2026 (01.01.2026–03.02.2026, 27 торговых дней) — отдельной строкой; по нему ничего не выбирается** (меры и планки у этого отрезка нет).", ""]
+    md2, rows2 = _yanvar_fevral(D)
+    return md + md2, {"PAKET_I06_3_gody": pd.DataFrame(rows), "PAKET_I06_3_2026": pd.DataFrame(rows2)}
+
+
+def _yanvar_fevral(D):
+    """Что файлы ворот знают о январе–феврале 2026: Шарп, доходность и сделки за отрезок (`VOROTA_<id>.csv`), доходность по бумагам (`_tikery_gody`)."""
+    tg = D.csv(D.imya_vor(suffiks="_tikery_gody"))
+    tg = tg[tg["god"] == 2026]
+    rows, st = [], [f"{'янв–фев 2026':<28}{'S1':>10}{'S2':>10}"]
+    nazvaniya = {ZAKR: "зак.", SLED: "след."}
+    for isp in (ZAKR, SLED):
+        r = D.stroka("2026_01_02", isp)
+        sh = D.csv(D.imya_vor(suffiks="_gody"))
+        for nazv, f, d in (("Шарп года 2026", None, 2), ("доходность за отр., %", "otrezok_dohodnost_pct_{}", 2), ("сделок за отрезок", "otrezok_sdelok_{}", 0)):
+            if f is None:
+                v = [float(sh[(sh["ispolnenie"] == isp) & (sh["strategiya"] == s) & (sh["god"] == 2026)]["sharpe_izbytochnyj"].iloc[0]) for s in ("S1", "S2")]
+            else:
+                v = [r[f.format(s)] for s in ("S1", "S2")]
+            st.append(f"{(nazvaniya[isp] + ' ' + nazv):<28}" + "".join(ch(x, d, 10) for x in v))
+            rows.append({"ispolnenie": isp, "pokazatel": nazv, "S1": v[0], "S2": v[1]})
+        nz = [int((tg[(tg["ispolnenie"] == isp) & (tg["strategiya"] == s)]["dohodnost_pct"] != 0).sum()) for s in ("S1", "S2")]
+        n = int(len(tg[(tg["ispolnenie"] == isp) & (tg["strategiya"] == "S1")]))
+        st.append(f"{(nazvaniya[isp] + ' бумаг с доходн. не 0'):<28}" + "".join(f"{k}/{n}".rjust(10) for k in nz))
+        rows.append({"ispolnenie": isp, "pokazatel": "bumag_s_dohodnostyu_ne_0", "S1": nz[0], "S2": nz[1]})
+    dn = int(D.stroka("2026_01_02", ZAKR)["otrezok_dnej"])
+    st.append(f"{'дней в отрезке':<28}{dn:>10}")
+    rows.append({"ispolnenie": "", "pokazatel": "dnej", "S1": dn, "S2": dn})
+    return ["*Источники: `" + D.imya_vor() + ".csv` (строка `2026_01_02`), `" + D.imya_vor(suffiks="_gody") + ".csv`, `" + D.imya_vor(suffiks="_tikery_gody")
+            + ".csv`. Определение: с дивидендами. Шарпа за отрезок в `VOROTA` нет: берётся Шарп года 2026 из `_gody`; доходность и сделки — за отрезок; "
+            "доходность по бумагам за 2026 — `_tikery_gody`.*", ""] + v_kod(st) + [""], rows
+
+
+def _tablica_bumag(t, s, isp):
+    x = t[(t["strategiya"] == s) & (t["ispolnenie"] == isp)].sort_values("tiker")
+    st = [f"{s:<6}{'Дох,%':>8}{'Прос,%':>8}{'Сделок':>8}{'Эксп,%':>8}{'Приб,%':>8}"]
+    for r in x.itertuples():
+        st.append(f"{r.tiker:<6}{ch(r.dohodnost_pct, 2, 8)}{ch(r.prosadka_pct, 2, 8)}{int(r.sdelok_vsego):>8}{ch(r.ekspoziciya_pct, 2, 8)}{ch(r.pribylnyh_pct, 1, 8)}")
+    return st
+
+
+def razdel4(D):
+    """Таблица 17 бумаг: S1 и S2 на 2022–03.02.2026 и на разработке (закрытие t, с дивидендами; csv — оба исполнения)."""
+    md = ["## 4. Таблица 17 бумаг", "",
+          "Определение: с дивидендами. Исполнение в тексте: закрытие t (следующий бар — в csv). Числа бумаги — как в файле: доходность и просадка бумаги на её собственный "
+          "капитал (среднее доходностей по 17 равно доходности портфеля — проверка в разделе 6). Сделок — всего за период; Приб. — доля прибыльных дней, %.", ""]
+    csvs = []
+    for p, korotko, polno in (PERIODY[1], PERIODY[0]):
+        t = D.tikery(p)
+        src = D.imya_vor(suffiks="_tikery") if p != "razrabotka" else D.imya_razr(suffiks="_tikery")
+        md += [shapka(polno, "с дивидендами", "закрытие t", f"`{src}.csv`"), ""]
+        for s in ("S1", "S2"):
+            md += v_kod(_tablica_bumag(t, s, ZAKR)) + [""]
+        c = t.copy()
+        c.insert(0, "period", p)
+        csvs.append(c.drop(columns=[x for x in ("variant", "srez") if x in c.columns]))
+    return md, {"PAKET_I06_4_bumagi": pd.concat(csvs, ignore_index=True)}

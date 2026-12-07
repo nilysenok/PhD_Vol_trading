@@ -1,0 +1,260 @@
+"""K31 (К-032 п. 2): разделы 5–7 пакета — устойчивость на разработке, устойчивость на 2022–03.02.2026 по файлам ворот, счётчики и поправка.
+Только чтение готовых csv, JSON и `OTCHET_19.md`; повторный счёт на 2022–2026 вне сценария ворот не делается."""
+import json
+import math
+import re
+import textwrap
+from statistics import NormalDist
+
+import pandas as pd
+
+from .paket_tablicy import SLED, ZAKR, ch, shapka, v_kod
+
+Z95 = NormalDist().inv_cdf(0.975)
+BUMAG = 17                      # бумаг в портфеле, равные веса 1/17 (`DANNYE.md`)
+OTVET_NE_DELALI = ("Точный счёт без каждой бумаги, сдвиг параметров и бутстрап на 2022–03.02.2026 не делались: "
+                   "открытый период читает только сценарий ворот.")
+
+
+def razdel5(D):
+    """На разработке: без каждой бумаги, сдвиг параметров, бутстрап (файлы `USTOJCHIVOST_<id>_*`)."""
+    md = ["## 5. Устойчивость на разработке 27.03.2015–30.12.2021", "",
+          "### 5а. Без каждой бумаги", "", shapka("разработка", "с дивидендами", "закрытие t", f"`USTOJCHIVOST_{D.vid}_bez_bumagi.csv`")
+          + " `<` — наименьший Шарп среди 17, `>` — наибольший. Отрасли и следующий бар — в csv.", ""]
+    bb = D.csv(f"USTOJCHIVOST_{D.vid}_bez_bumagi")
+    z = bb[bb["ispolnenie"] == ZAKR]
+    chast = {s: z[z["strategiya"] == s].set_index("bez_bumagi") for s in ("S1", "S2")}
+    bumagi = [b for b in chast["S1"].index if chast["S1"].loc[b, "tip"] == "бумага"]
+    lo = {s: chast[s].loc[bumagi, "sharpe"].idxmin() for s in chast}
+    hi = {s: chast[s].loc[bumagi, "sharpe"].idxmax() for s in chast}
+    st = [f"{'без бумаги':<12}{'S1 Шарп':>9}{'дох,%':>7}{'S2 Шарп':>9}{'дох,%':>7}"]
+    for b in ["(все 17)", *bumagi]:
+        yach = []
+        for s in ("S1", "S2"):
+            m = "<" if b == lo[s] else (">" if b == hi[s] else " ")
+            yach.append(f"{ch(chast[s].loc[b, 'sharpe'], 2, 8)}{m}{ch(chast[s].loc[b, 'dohodnost_pct'], 2, 7)}")
+        st.append(f"{b:<12}" + "".join(yach))
+    md += v_kod(st) + ["", f"Наименьший Шарп без бумаги: S1 — {lo['S1']} ({chast['S1'].loc[lo['S1'], 'sharpe']:.2f}), S2 — {lo['S2']} ({chast['S2'].loc[lo['S2'], 'sharpe']:.2f}); "
+                       f"наибольший: S1 — {hi['S1']} ({chast['S1'].loc[hi['S1'], 'sharpe']:.2f}), S2 — {hi['S2']} ({chast['S2'].loc[hi['S2'], 'sharpe']:.2f}).", ""]
+    md5b, csv5b = _sdvig(D)
+    md5c, csv5c = _butstrap(D)
+    return md + md5b + md5c, {"PAKET_I06_5a_bez_bumagi": bb, "PAKET_I06_5b_sdvig": csv5b, "PAKET_I06_5c_butstrap": csv5c}
+
+
+def _metka(parametr, znachenie):
+    m = re.search(r"\(([^)]*)\)", parametr)
+    return f"{m.group(1) if m else parametr}={float(znachenie):g}"
+
+
+def _sdvig(D):
+    sd = D.csv(f"USTOJCHIVOST_{D.vid}_sdvig")
+    md = ["### 5б. Сдвиг параметров", "", shapka("разработка", "с дивидендами", "закрытие t и следующий бар (зак. / след.)", f"`USTOJCHIVOST_{D.vid}_sdvig.csv`")
+          + " `*` — базовое значение; (б) — выполнено ли условие (б) (Шарп S1 и S2 > 0,5 при обоих исполнениях; мин4 — наименьший из четырёх Шарпов этого значения).", ""]
+    st = [f"{'параметр=значение':<19}{'исп.':>6}{'S1':>7}{'S2':>7}{'сдел.':>6}{'мин4':>7}{'(б)':>6}"]
+    for r in sd.itertuples():
+        nazv = _metka(r.parametr, r.znachenie) + ("*" if r.bazovoe == 1 else "")
+        st.append(f"{nazv:<19}{'зак.' if r.ispolnenie == ZAKR else 'след.':>6}{ch(r.sharpe_S1, 2, 7)}{ch(r.sharpe_S2, 2, 7)}{int(r.sdelok_S1):>6}"
+                  f"{ch(r.min4, 2, 7)}{'да' if r.b_vypolneno == 1 else 'нет':>6}")
+    k = sd[sd["bazovoe"] == 0].groupby(["parametr", "znachenie"])["b_vypolneno"].min()
+    n = len(k)
+    md += v_kod(st)
+    md += ["", f"Сдвигов на один шаг: {n}; условие (б) сохраняют {int(k.sum())} из {n}; (д) «не менее половины» — "
+           + ("выполнено" if 2 * int(k.sum()) >= n else "не выполнено") + ". Сдвиг считается сохранившим (б), если (б) выполнено при обоих исполнениях.", ""]
+    return md, sd
+
+
+def _butstrap(D):
+    bs = D.csv(f"USTOJCHIVOST_{D.vid}_butstrap")
+    md = ["### 5в. Бутстрап", "", shapka("разработка", "с дивидендами", "закрытие t и следующий бар", f"`USTOJCHIVOST_{D.vid}_butstrap.csv`")
+          + " Блочный бутстрап дневного ряда портфеля (блок 21, 5000 повторов — по `VERIFY_I06.md`, строка о бутстрапе; в самом csv параметров нет).", ""]
+    st = [f"{'':<9}{'Шарп':>7}{'SE':>7}{'2,5%':>7}{'97,5%':>7}{'>0':>7}{'>0,5':>7}"]
+    for r in bs[bs["strategiya"].isin(["S1", "S2"]) & bs["sharpe"].notna()].itertuples():
+        st.append(f"{(('зак. ' if r.ispolnenie == ZAKR else 'след. ') + r.strategiya):<9}{ch(r.sharpe, 2, 7)}{ch(r.se, 2, 7)}{ch(r.p2_5, 2, 7)}{ch(r.p97_5, 2, 7)}"
+                  f"{r.dolya_gt0 * 100:6.1f}%{r.dolya_gt0_5 * 100:6.1f}%")
+    for r in bs[bs["sharpe"].isna() & bs["strategiya"].str.contains("оба|все четыре")].itertuples():
+        nazv = "все 4" if "все четыре" in r.strategiya else ("зак. оба" if r.ispolnenie == ZAKR else "след. оба")
+        st.append(f"{nazv:<9}{'':>28}{r.dolya_gt0 * 100:6.1f}%{r.dolya_gt0_5 * 100:6.1f}%")
+    md += v_kod(st) + ["", "Доли — доля повторов, где Шарп выше порога (для строк «оба» и «все 4» — все названные Шарпы сразу). Строки «вклад 5 лучших сделок» — в csv.", ""]
+    return md, bs
+
+
+def ravenstvo(port, sred):
+    """Фраза о проверке «доходность портфеля = среднее по бумагам» (допуск 1e-6 п. п.); при расхождении — разность и пометка «не точная»."""
+    if abs(port - sred) <= 1e-6:
+        return f"равна среднему по {BUMAG} бумагам"
+    return f"НЕ равна среднему по {BUMAG} (разность {port - sred:.6g} п. п.): оценка «без бумаги» не точная"
+
+
+def vklad_bumag(D):
+    """(строки таблицы, csv, разность портфеля и среднего по 17) для раздела 6а по файлам ворот `_tikery` и `VOROTA_<id>`."""
+    t = D.tikery("osnovnoj")
+    rows, razn = [], {}
+    for isp in (ZAKR, SLED):
+        v = D.stroka("osnovnoj", isp)
+        for s in ("S1", "S2"):
+            x = t[(t["ispolnenie"] == isp) & (t["strategiya"] == s)].sort_values("tiker")
+            n = BUMAG
+            if len(x) != n:
+                raise ValueError(f"{D.imya_vor(suffiks='_tikery')}.csv: {isp} {s}: бумаг {len(x)}, нужно {n}")
+            r, summa = x["dohodnost_pct"], float(x["dohodnost_pct"].sum())
+            razn[(isp, s)] = (float(v[f"{s}_dohodnost_pct"]), summa / n)
+            top = set(x.loc[r.nlargest(3).index, "tiker"])
+            for tk, d in zip(x["tiker"], r):
+                rows.append({"ispolnenie": isp, "strategiya": s, "tiker": tk, "dohodnost_pct": float(d), "bez_bumagi_pct": (summa - float(d)) / n,
+                             "v_trojke_luchshih": int(tk in top)})
+    return pd.DataFrame(rows), razn
+
+
+def razdel6(D):
+    """На 2022–03.02.2026 по файлам ворот: вклад бумаг, открытые соседи, интервал Шарпа по моментам ряда."""
+    md = ["## 6. Устойчивость на 2022–03.02.2026 (по файлам ворот)", "", OTVET_NE_DELALI, "",
+          "### 6а. Вклад каждой бумаги", "", shapka("2022–03.02.2026", "с дивидендами", "закрытие t", f"`{D.imya_vor(suffiks='_tikery')}.csv`, `{D.imya_vor()}.csv`")
+          + " Без бумаги = (сумма доходностей по 17 − доходность бумаги) / 17 при равных весах 1/17; только доходность (Шарп без бумаги по этим файлам не считается).", ""]
+    vk, razn = vklad_bumag(D)
+    z = vk[vk["ispolnenie"] == ZAKR]
+    s1, s2 = (z[z["strategiya"] == s].set_index("tiker") for s in ("S1", "S2"))
+    st = [f"{'бумага':<8}{'S1 дох':>9}{'S1 без':>9}{'S2 дох':>9}{'S2 без':>9}"]
+    for tk in s1.index:
+        mark = "*" if s1.loc[tk, "v_trojke_luchshih"] else " "
+        st.append(f"{tk + mark:<8}" + "".join(ch(a.loc[tk, c], 2, 9) for a in (s1, s2) for c in ("dohodnost_pct", "bez_bumagi_pct")))
+    md += v_kod(st) + ["`*` — одна из трёх лучших бумаг по доходности для S1 (для S2 — в csv).", ""]
+    for isp in (ZAKR, SLED):
+        for s in ("S1", "S2"):
+            port, sred = razn[(isp, s)]
+            x = vk[(vk["ispolnenie"] == isp) & (vk["strategiya"] == s)]
+            top, summa = x[x["v_trojke_luchshih"] == 1], x["dohodnost_pct"].sum()
+            dolya = f"{top['dohodnost_pct'].sum() / summa * 100:.1f} %" if summa > 0 else "не определена (сумма ≤ 0)"
+            ok = ravenstvo(port, sred)
+            md.append(f"- {'закрытие t' if isp == ZAKR else 'след. бар'} {s}: доходность портфеля {port:.6f} % {ok} ({sred:.6f}); три лучшие ({', '.join(top['tiker'])}) дают {dolya} суммы.")
+    md += [""]
+    m2, c2 = sosedi(D)
+    m3, c3 = momenty_interval(D)
+    return md + m2 + m3, {"PAKET_I06_6a_vklad_bumag": vk, "PAKET_I06_6b_sosedi": c2, "PAKET_I06_6c_momenty": c3}
+
+
+def _plosk(j):
+    """{путь поля: (значение S1, значение S2)} по листьям JSON плюс верхние поля dividendy и den."""
+    def flat(d, p=""):
+        o = {}
+        for a, b in d.items():
+            o.update(flat(b, p + a + ".") if isinstance(b, dict) else {p + a: b})
+        return o
+    f1, f2 = flat(j["S1"]), flat(j["S2"])
+    o = {a: (f1.get(a), f2.get(a)) for a in sorted(set(f1) | set(f2))}
+    o.update({a: (j.get(a), j.get(a)) for a in ("dividendy", "den")})
+    return o
+
+
+def otlichiya(j0, j1):
+    """Параметры (пути полей), которыми JSON отличаются: [(путь, значение у первого, значение у второго)]; различие в S1 или S2 — один параметр."""
+    a, b = _plosk(j0), _plosk(j1)
+    def v(t):
+        return t[0] if t[0] == t[1] else f"S1:{t[0]}|S2:{t[1]}"
+    return [(k, v(a.get(k, (None, None))), v(b.get(k, (None, None)))) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+
+
+def sosedi(D):
+    """Открытые варианты, отличающиеся от открытого одним–двумя параметрами (`otlichiya`), и их Шарпы."""
+    so = D.csv("SVOD_OTKRYTIJ")
+    j0 = json.loads((D.kat / "varianty" / f"{D.vid}.json").read_text(encoding="utf-8"))
+    sp = []
+    for r in so.to_dict("records"):
+        j = json.loads((D.kat / "varianty" / f"{r['variant']}.json").read_text(encoding="utf-8"))
+        if r["variant"] == D.vid or "S1" not in j:
+            continue
+        d = otlichiya(j0, j)
+        if 1 <= len(d) <= 2:
+            sp.append((r, d))
+    md = ["### 6б. Открытые соседи (сдвиг параметров на открытом периоде)", "",
+          "Правило отбора соседей: открытый вариант из `SVOD_OTKRYTIJ.csv`, у которого JSON `varianty/<id>.json` (листья S1 и S2 плюс поля `dividendy`, `den`) отличается "
+          "от варианта не больше чем в двух параметрах; параметр — путь поля, различие в S1 или S2 считается одним; `id`, `opisanie`, `semejstvo`, `ogovorka` не сравниваются. "
+          "Шарп — избыточный, годовой, календарная шкала; разработка — основное определение круга разработки; 2022–03.02.2026 — закрытие t, определение ворот. "
+          f"Источник: `SVOD_OTKRYTIJ.csv`. Соседей: {len(sp)}.", ""]
+    st = [f"{'id':<6}{'разр.S1':>9}{'разр.S2':>9}{'вор.S1':>9}{'вор.S2':>9}"]
+    rows = []
+    for r, d in [(D.otkr.to_dict(), []), *sp]:
+        st.append(f"{r['variant'] + ('*' if r['variant'] == D.vid else ''):<6}"
+                  + "".join(ch(r[c], 2, 9) for c in ("S1_sharpe_razr", "S2_sharpe_razr", "S1_sharpe_vorota", "S2_sharpe_vorota")))
+        txt = "; ".join(f"{k} {a}→{b}" for k, a, b in d) or "(сам вариант)"
+        st += textwrap.wrap(txt, 58, initial_indent="  ", subsequent_indent="    ")
+        rows.append({"variant": r["variant"], "otlichiya": txt, "S1_razr": r["S1_sharpe_razr"], "S2_razr": r["S2_sharpe_razr"],
+                     "S1_vorota": r["S1_sharpe_vorota"], "S2_vorota": r["S2_sharpe_vorota"], "opredelenie_razr": r["opredelenie_razrabotki"]})
+    return md + v_kod(st) + ["", "`*` — сам вариант. Все соседи открыты и показаны без отбора по результату.", ""], pd.DataFrame(rows)
+
+
+def se_sharpe(sr, n, g3, g4):
+    """Стандартная ошибка дневного Шарпа по моментам ряда (Мертенс): sqrt((1 + SR²/2 − γ₃·SR + (γ₄ − 3)/4·SR²) / n), γ₄ — полный куртозис (у нормального 3);
+    то же, что (1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n в `dsr.psr`."""
+    return math.sqrt((1 + sr ** 2 / 2 - g3 * sr + (g4 - 3) / 4 * sr ** 2) / n)
+
+
+def interval_godovoj(sr_tab, sr_d, n, g3, g4):
+    """(k, SE годовой, нижняя, верхняя 95 %, P(Шарп > 0)): k = годовой Шарп таблицы / дневной Шарп."""
+    k = sr_tab / sr_d
+    se = se_sharpe(sr_d, n, g3, g4) * k
+    return k, se, sr_tab - Z95 * se, sr_tab + Z95 * se, NormalDist().cdf(sr_tab / se)
+
+
+def momenty_interval(D):
+    """Интервал Шарпа по моментам `VOROTA_<id>_momenty.csv` (формула, не бутстрап); шкала — отношение годового Шарпа таблицы к дневному."""
+    mo = D.csv(D.imya_vor(suffiks="_momenty"))
+    md = ["### 6в. Интервал Шарпа по моментам ряда", "",
+          shapka("2022–03.02.2026", "с дивидендами и без", "закрытие t и следующий бар", f"`{D.imya_vor(suffiks='_momenty')}.csv`, Шарп таблицы — `{D.imya_vor()}.csv`, `{D.imya_vor(True)}.csv`"), "",
+          "**Формула, не бутстрап.** SE дневного Шарпа = √((1 + SR²/2 − γ₃·SR + (γ₄ − 3)/4·SR²) / n) — это же (1 − γ₃·SR + (γ₄ − 1)/4·SR²)/n как в `dsr.psr`; "
+          "γ₄ — полный куртозис: столбец файла называется `ekscess`, но это m4/m2² (`dsr.momenty_ryada`: «не избыточный», у нормального 3), поэтому берётся как есть. "
+          "Годовая шкала k = Шарп таблицы / `sharpe_dnevnoj` (ряд моментов — избыточный ряд портфеля, как у Шарпа таблицы; отдельного «торгового» Шарпа портфеля в файлах нет). "
+          "95 % = Шарп ± 1,96·SE·k; P(Шарп > 0) = Φ(Шарп / SE). Дни считаются независимыми — при автокорреляции интервал шире.", ""]
+    rows = []
+    for r in mo.itertuples():
+        tab = D.stroka(r.srez, r.ispolnenie, bezdiv=r.opredelenie == "bez_dividendov")[f"{r.strategiya}_sharpe_izbytochnyj"]
+        k, se, lo, hi, p = interval_godovoj(float(tab), r.sharpe_dnevnoj, int(r.dnej), r.asimmetriya, r.ekscess)
+        rows.append({"srez": r.srez, "opredelenie": r.opredelenie, "ispolnenie": r.ispolnenie, "strategiya": r.strategiya, "dnej": int(r.dnej),
+                     "sharpe_tablicy": float(tab), "sharpe_dnevnoj": r.sharpe_dnevnoj, "k_shkala": k, "k_proverka_sqrt_dnej_let": math.sqrt(r.dnej / r.let),
+                     "asimmetriya": r.asimmetriya, "kurtozis_polnyj": r.ekscess, "se_god": se, "nizhn_2_5": lo, "verhn_97_5": hi, "p_sharpe_gt_0": p})
+    c = pd.DataFrame(rows)
+    st = [f"{'':<13}{'Шарп':>6}{'SE':>6}{'2,5%':>7}{'97,5%':>7}{'P(>0)':>8}"]
+    for r in c[c["srez"] == "osnovnoj"].itertuples():
+        nazv = ("без " if r.opredelenie == "bez_dividendov" else "див ") + ("зак " if r.ispolnenie == ZAKR else "след ") + r.strategiya
+        st.append(f"{nazv:<13}{ch(r.sharpe_tablicy, 2, 6)}{ch(r.se_god, 2, 6)}{ch(r.nizhn_2_5, 2, 7)}{ch(r.verhn_97_5, 2, 7)}{r.p_sharpe_gt_0 * 100:7.1f}%")
+    rasha = (c["k_shkala"] / c["k_proverka_sqrt_dnej_let"] - 1).abs().max()
+    md += v_kod(st) + ["", f"Шкала k: от {c['k_shkala'].min():.3f} до {c['k_shkala'].max():.3f}; расхождение с √(дней / лет) не больше {rasha:.1e} (с дивидендами и без, оба исполнения, оба периода) — "
+                       "избыточный и «торговый» Шарпы здесь не различаются. Строки 2022–2025 — в csv.", ""]
+    return md, c
+
+
+def _iz_otcheta(kat, vid):
+    """Из `OTCHET_19.md`: (число попыток, число открытий, номер и время открытия варианта, {заголовок: строки блока DSR})."""
+    t = (kat / "OTCHET_19.md").read_text(encoding="utf-8")
+    m = re.search(r"N = попыток (\d+); N = открытий (\d+)", t)
+    o = re.search(rf"№(\d+) {vid} (\S+)", t)
+    if not m or not o:
+        raise ValueError("в OTCHET_19.md нет строки «N = попыток …; N = открытий …» или номера открытия варианта")
+    dsr, lines = {}, t.splitlines()
+    for i, s in enumerate(lines):
+        if s.startswith("DSR лучшего") or s.startswith("DSR того же"):
+            dsr[s] = lines[i + 2:i + 5]
+    return int(m[1]), int(m[2]), o[1], o[2], dsr
+
+
+def razdel7(D):
+    """Счётчики и поправка: номер открытия, попытки 728, открытий 44, DSR из `OTCHET_19.md`, знак."""
+    pop, otk, nomer, vremya, dsr = _iz_otcheta(D.kat, D.vid)
+    o = D.otkr
+    md = ["## 7. Счётчики и поправка", "",
+          f"Источник: `OTCHET_19.md` (разделы «Три числа», 1–2) и `SVOD_OTKRYTIJ.csv`. Состояние на 07.12.2026.", "",
+          f"- Номер открытия {D.vid}: №{nomer} из {otk} ({vremya}); круг разработки {D.krug}.",
+          f"- Попыток на разработке (вариант × исполнение): {pop}; открытий: {otk}. Это N в поправке (`dsr.py`: N = попыток и N = открытий).",
+          f"- Знак совпал: S1 {int(o['znak_S1_sovpal'])}, S2 {int(o['znak_S2_sovpal'])}, оба {int(o['znak_oba_sovpali'])} (1 — да).", ""]
+    rows = [{"pokazatel": "nomer_otkrytiya", "znachenie": nomer, "istochnik": "OTCHET_19.md"}, {"pokazatel": "popytok", "znachenie": pop, "istochnik": "OTCHET_19.md"},
+            {"pokazatel": "otkrytij", "znachenie": otk, "istochnik": "OTCHET_19.md"},
+            {"pokazatel": "znak_oba_sovpali", "znachenie": int(o["znak_oba_sovpali"]), "istochnik": "SVOD_OTKRYTIJ.csv"}]
+    for zag, blok in dsr.items():
+        if f": {D.vid}" not in zag:
+            md.append(f"- Блок «{zag}» относится к другому варианту, не {D.vid}; не берётся.")
+            continue
+        md += [f"{zag} (DSR — доля, 0…1; N = попыток / N = открытий)", *v_kod(blok), ""]
+        for s in blok[1:]:
+            a = s.split()
+            rows += [{"pokazatel": f"DSR {zag[:28]} {a[0]} N=popytok", "znachenie": a[-2], "istochnik": "OTCHET_19.md"},
+                     {"pokazatel": f"DSR {zag[:28]} {a[0]} N=otkrytij", "znachenie": a[-1], "istochnik": "OTCHET_19.md"}]
+    return md, {"PAKET_I06_7_schetchiki": pd.DataFrame(rows)}

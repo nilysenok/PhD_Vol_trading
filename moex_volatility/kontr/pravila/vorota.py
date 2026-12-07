@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from . import krug, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, srezy, variant
+from . import bez_luchshih, krug, para, pokazateli, pokazateli_schet as ps, sborka_tablica, sborka_zagruzka, signaly, srezy, variant
 
 
 class Otkaz(PermissionError):
@@ -81,9 +81,15 @@ def proverit_zamok(verify, tekushchie):
             raise Otkaz(f"замок: {imya} в {verify.name} не равен текущему (код, данные или карточка изменились после проверки)")
 
 
-def _zapisat_otkrytie(out, vid, para_rez, sverka):
-    """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`."""
+def _zapisat_otkrytie(out, vid, para_rez, sverka, bez_n=None):
+    """Файлы открытия: основное определение (формат прежний), справочное `_bezdiv`, `_momenty`, `_div_sverka`; K30: при `bez_n` — `_bez_luchshih`."""
     (vo, rez), (vb, rez_b) = para_rez
+    if bez_n:                                        # K30: срез × определение × исполнение × стратегия; у каждого среза свои лучшие дни
+        bl = []
+        for imya in srezy.SREZY:
+            for opr, r in ((para.IMYA[True], rez), (para.IMYA[False], rez_b)):
+                bl += bez_luchshih.stroki(vid, {e: srezy.srez(x, imya) for e, x in r.items()}, opr, bez_n, imya)
+        bez_luchshih.zapisat(out, f"VOROTA_{vid}_bez_luchshih", bl, vorota=True)
     for suf, v, r in (("", vo, rez), ("_bezdiv", vb, rez_b)):
         a, b, c = srezy.tablicy(v, r)                                            # K20: срез × исполнение (три среза одного расчёта)
         krug.zapisat(out, f"VOROTA_{vid}{suf}", a, b, c, srezy.kolonki_vorot())
@@ -103,10 +109,13 @@ def _zapisat_otkrytie(out, vid, para_rez, sverka):
     para.zapisat_tablicu(out, f"VOROTA_{vid}_div_sverka", sverka, para.KOLONKI_SVERKI)
 
 
-def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, sobytiya_tablica=None):
+def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, sobytiya_tablica=None, bez_luchshih_dnej=None):
     """Открыть ворота варианту (один раз): оба исполнения и оба определения (с дивидендами — основное, без — рядом) за один прогон.
     Возвращает {e: Rezultat} основного определения; при отказе — исключение `Otkaz`/PermissionError до чтения данных.
-    `sobytiya_tablica` — только для тестов на синтетике (готовая таблица дивидендов вместо файла)."""
+    `sobytiya_tablica` — только для тестов на синтетике (готовая таблица дивидендов вместо файла).
+    K30: `bez_luchshih_dnej` = N (целое ≥ 1; по умолчанию None — файла нет) — ещё `VOROTA_<id>_bez_luchshih.csv`; проверяется до выдачи токена."""
+    if bez_luchshih_dnej is not None:
+        bez_luchshih.chislo({"bez_luchshih_dnej": bez_luchshih_dnej})
     if not re.fullmatch(r"[A-Za-z0-9_.\-]+", variant_id or ""):
         raise Otkaz(f"имя варианта {variant_id!r} недопустимо")
     istochnik = istochnik or realnyj_istochnik()
@@ -138,7 +147,7 @@ def zapusk(variant_id, out, istochnik=None, varianty_dir=None, stavka_fn=None, s
             os.environ.pop(env, None)
         else:
             os.environ[env] = staroe
-    _zapisat_otkrytie(out, variant_id, para_rez, sverka)
+    _zapisat_otkrytie(out, variant_id, para_rez, sverka, bez_luchshih_dnej)
     return para_rez[0][1]
 
 
@@ -147,9 +156,10 @@ def main(argv=None):
     ap.add_argument("--variant", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--varianty", default=None)
+    ap.add_argument("--bez-luchshih", type=int, default=None, help="K30: N лучших дней — дополнительно VOROTA_<id>_bez_luchshih.csv (по умолчанию файла нет)")
     a = ap.parse_args(argv)
     try:
-        zapusk(a.variant, a.out, varianty_dir=a.varianty)
+        zapusk(a.variant, a.out, varianty_dir=a.varianty, bez_luchshih_dnej=a.bez_luchshih)
     except PermissionError as e:
         print(f"ОТКАЗ: {e}", file=sys.stderr)
         return 2

@@ -1,0 +1,133 @@
+"""K31: свод по семействам — известный ответ на придуманном каталоге, мутанты, настоящие файлы (728 / 44 / 9, совпадение с SEMEJSTVA_OTCHETA)."""
+import hashlib
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from moex_volatility.kontr.pravila import svod_semejstv as sv
+
+PRAVILA = Path(__file__).resolve().parents[1] / "docs" / "plany" / "kontr" / "pravila"
+
+
+def _krug(stroki):
+    """stroki: (вариант, исполнение, S1, S2, мало_сделок)."""
+    return pd.DataFrame(stroki, columns=["variant", "ispolnenie", "S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "malo_sdelok"])
+
+
+def sintetika(tmp_path):
+    (tmp_path / "varianty").mkdir()
+    for vid, baza, sem in (("a1", None, "x_a"), ("a2", "cena", "x_a"), ("b1", "otnositelno_indeksa", "x_b")):
+        vhod = {"okno": 50} if baza is None else {"okno": 50, "baza": baza}
+        s = {"tf_signala": "1d", "vhod": vhod}
+        (tmp_path / "varianty" / f"{vid}.json").write_text(json.dumps({"id": vid, "semejstvo": sem, "S1": s, "S2": s}), encoding="utf-8")
+    # круг 1 (без дивидендов): a1 — min4 0,6, прошёл; a2 — S1 огромный, S2 мал: min4 0,1
+    _krug([("a1", "zakrytie_t", 0.9, 0.8, 0), ("a1", "otkrytie_t1", 0.7, 0.6, 0),
+           ("a2", "zakrytie_t", 3.0, 0.1, 0), ("a2", "otkrytie_t1", 2.9, 0.2, 0)]).to_csv(tmp_path / "KRUG_1.csv", index=False)
+    # круг 2 (есть _bezdiv): b1 — min4 0,55, но «мало сделок» у одной строки
+    _krug([("b1", "zakrytie_t", 0.9, 0.8, 1), ("b1", "otkrytie_t1", 0.55, 0.6, 0)]).to_csv(tmp_path / "KRUG_2.csv", index=False)
+    (tmp_path / "KRUG_2_bezdiv.csv").write_text("variant\n", encoding="utf-8")
+    pd.DataFrame([("a1", 1, 1, 0.2, 0.3), ("b1", 2, 0, -0.4, 0.5)],
+                 columns=["variant", "krug_razrabotki", "znak_oba_sovpali", "S1_sharpe_vorota", "S2_sharpe_vorota"]).to_csv(
+        tmp_path / "SVOD_OTKRYTIJ.csv", index=False)
+
+
+def proverit(tmp_path):
+    out = sv.postroit(tmp_path, tmp_path).set_index("semejstvo")
+    a, b, vse = out.loc["cena"], out.loc["indeks"], out.loc["vse"]
+    assert (a.variantov, a.popytok, a.vypolnili, a.otkryto, a.znak_sovpal) == (2, 4, 1, 1, 1)
+    assert (b.variantov, b.popytok, b.vypolnili, b.otkryto, b.znak_sovpal) == (1, 2, 0, 1, 0)
+    assert (a.razr_id, round(a.razr_min4, 6)) == ("a1", 0.6)          # не a2 с S1 = 3,0
+    assert (a.vorota_id, a.vorota_S1, a.vorota_S2) == ("a1", 0.2, 0.3)
+    assert (b.vorota_id, b.vorota_S1, b.vorota_S2) == ("b1", -0.4, 0.5)
+    assert (vse.variantov, vse.popytok, vse.vypolnili, vse.otkryto, vse.znak_sovpal) == (3, 6, 1, 2, 1)
+    assert (vse.razr_id, vse.vorota_id) == ("a1", "a1")            # b1 на воротах: min = −0,4
+
+
+def test_izvestnyj_otvet_sinteticheskogo_kataloga(tmp_path):
+    sintetika(tmp_path)
+    proverit(tmp_path)
+    vse = pd.read_csv(tmp_path / "SEMEJSTVA_VSEH.csv")
+    assert list(vse.columns) == ["variant", "krug", "semejstvo_karty", "semejstvo_otcheta"] and len(vse) == 3
+    assert vse.set_index("variant").loc["a1", "semejstvo_otcheta"] == "cena"          # нет базы → собственная цена
+
+
+def test_mutant_luchshij_po_S1_vmesto_min(tmp_path, monkeypatch):
+    sintetika(tmp_path)
+    ishod = sv.varianty_kruga
+
+    def mutant(t):
+        return [(v, n, float(t[t.variant == v]["S1_sharpe_izbytochnyj"].max()), m, ok) for v, n, _, m, ok in ishod(t)]
+    monkeypatch.setattr(sv, "varianty_kruga", mutant)
+    with pytest.raises(AssertionError):
+        proverit(tmp_path)
+
+
+def test_mutant_popytki_ravny_chislu_variantov(tmp_path, monkeypatch):
+    sintetika(tmp_path)
+    ishod = sv.varianty_kruga
+    monkeypatch.setattr(sv, "varianty_kruga", lambda t: [(v, 1, mn, m, ok) for v, _, mn, m, ok in ishod(t)])
+    with pytest.raises(AssertionError):
+        proverit(tmp_path)
+
+
+def test_mutant_malo_sdelok_ne_uchityvaetsya(tmp_path, monkeypatch):
+    sintetika(tmp_path)
+    ishod = sv.varianty_kruga
+    monkeypatch.setattr(sv, "varianty_kruga", lambda t: [(v, n, mn, m, mn > 0.5) for v, n, mn, m, _ in ishod(t)])
+    with pytest.raises(AssertionError):
+        proverit(tmp_path)
+
+
+def test_neizvestnaya_baza_oshibka_a_ne_molchanie():
+    with pytest.raises(ValueError, match="неизвестная база"):
+        sv.semejstvo({"id": "z", "S1": {"tf_signala": "1d", "vhod": {"baza": "novaya"}}, "S2": {}})
+
+
+@pytest.fixture(scope="module")
+def nastoyashchie(tmp_path_factory):
+    out = tmp_path_factory.mktemp("svod")
+    sv.postroit(PRAVILA, out)
+    return out
+
+
+def test_summy_728_44_9(nastoyashchie):
+    vse = pd.read_csv(nastoyashchie / "SVOD_SEMEJSTV.csv").set_index("semejstvo").loc["vse"]
+    assert (vse.popytok, vse.otkryto, vse.znak_sovpal, vse.variantov) == (728, 44, 9, 364)
+    summa = pd.read_csv(nastoyashchie / "SVOD_SEMEJSTV.csv")
+    summa = summa[summa.semejstvo != "vse"]
+    assert (summa.popytok.sum(), summa.otkryto.sum(), summa.znak_sovpal.sum(), summa.variantov.sum()) == (728, 44, 9, 364)
+
+
+def test_spisok_variantov_sovpadaet_s_kartochkami():
+    for n, t in sv.zagruzit_krugi(PRAVILA).items():
+        spisok = json.loads((PRAVILA / "varianty" / f"KARTOCHKA_{n}.json").read_text(encoding="utf-8"))["varianty"]
+        assert list(dict.fromkeys(t["variant"])) == spisok, n
+    assert sorted(sv.zagruzit_krugi(PRAVILA)) == list(range(1, 20))
+
+
+def test_semejstva_sovpadayut_s_otcheta_po_44_otkrytym(nastoyashchie):
+    vse = pd.read_csv(nastoyashchie / "SEMEJSTVA_VSEH.csv")
+    ozhid = pd.read_csv(PRAVILA / "SEMEJSTVA_OTCHETA.csv")
+    assert len(ozhid) == 44
+    otkr = pd.read_csv(PRAVILA / "SVOD_OTKRYTIJ.csv")
+    mine = {(r.variant, r.krug): r.semejstvo_otcheta for r in vse.itertuples()}
+    for r in otkr.itertuples():
+        assert mine[(r.variant, r.krug_razrabotki)] == dict(zip(ozhid.variant, ozhid.semejstvo_otcheta))[r.variant], r.variant
+    assert len(vse) == 364 and set(vse.semejstvo_otcheta) <= set(sv.NAZVANIYA)
+
+
+def test_shirina_tablic_svoda(nastoyashchie):
+    vnutri = False
+    for s in (nastoyashchie / "SVOD_SEMEJSTV.md").read_text(encoding="utf-8").splitlines():
+        if s.startswith("```"):
+            vnutri = not vnutri
+        elif vnutri:
+            assert len(s) <= 60, s
+
+
+def test_povtor_pobajtno(nastoyashchie, tmp_path):
+    sv.postroit(PRAVILA, tmp_path)
+    for f in ("SEMEJSTVA_VSEH.csv", "SVOD_SEMEJSTV.csv", "SVOD_SEMEJSTV.md"):
+        assert hashlib.sha256((tmp_path / f).read_bytes()).digest() == hashlib.sha256((nastoyashchie / f).read_bytes()).digest()
