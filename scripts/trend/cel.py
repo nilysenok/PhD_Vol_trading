@@ -31,6 +31,7 @@ import cel_cmd9 as C9  # noqa: E402
 import cel_cmd10 as C10  # noqa: E402
 import cel_cmd11 as C11  # noqa: E402
 import cel_cmd12 as C12  # noqa: E402
+import cel_cmd13 as C13  # noqa: E402
 import cel_doc as DOC  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_doc2 as DOC2  # noqa: E402
@@ -120,7 +121,7 @@ def cmd_doc():
     df_all8 = R.read_reestr(last_krug=8)                                       # круг 8: документ — по строкам кругов 1–8 (кругов 1–7 круг 8 не меняет: `read_reestr()` по умолчанию — круги 1–7)
     if msg := C8.doc8_if_run(df_all8, R8.split8(df_all8)[1]):
         print(msg)
-    for msg in C12.doc_late():                                                  # круги 9–12 (Л38: `cel_cmd12.doc_late`)
+    for msg in C13.doc_late():                                                  # круги 9–13 (Л41: `cel_cmd13.doc_late`)
         print(msg)
 
 
@@ -238,11 +239,11 @@ def save_series4(mk, df):
 
 def cmd_run(what):
     runs = {"krug2": cmd_run2, "krug3": cmd_run3, "krug4": cmd_run4, "krug5": C5.cmd_run5, "krug6": C6.cmd_run6, "krug7": C7.cmd_run7, "krug8": C8.cmd_run8, "krug9": C9.cmd_run9,
-            "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12}    # Л32: круг 10 — `cel_cmd10.py`; Л34: круг 11 — `cel_cmd11.py`; Л38: круг 12 — `cel_cmd12.py`
+            "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12, "krug13": C13.cmd_run13}    # Л41: круг 13 — `cel_cmd13.py`; Л32: круг 10 — `cel_cmd10.py`; Л34: круг 11 — `cel_cmd11.py`; Л38: круг 12 — `cel_cmd12.py`
     if what in runs:
         return runs[what]()
     if what != "krug1":
-        raise SystemExit("--run: krug1 … krug12")
+        raise SystemExit("--run: krug1 … krug13")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()
@@ -432,7 +433,7 @@ def cmd_check():
             bad += C8.check_reestr8(df_full0, d8)
             if not bad:
                 bad += C8.check_doc8(R.read_reestr(last_krug=8))
-        bad += C12.check_late()                                                             # круги 9–12 (Л30, Л32, Л34, Л38): реестр, документ
+        bad += C13.check_late()                                                             # круги 9–13 (Л30, Л32, Л34, Л38, Л41): реестр, документ
     if R.REESTR.exists():
         bad += KALCHK.check_kal(R.read_reestr_all())          # Л29 (Т-006): столбцы `*_k` реестра и `vorota_k.csv` — против пересчёта по сохранённым рядам
     bad += ITOG.check_itog() if ITOG.DOC_PATH.exists() or ITOG.CACHE.exists() else []                      # Л26: итог (CEL_ITOG.md, gate_calc.json, журнал просмотров)

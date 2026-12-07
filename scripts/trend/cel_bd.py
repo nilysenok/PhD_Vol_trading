@@ -13,17 +13,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_grid11 as G11  # noqa: E402
 import cel_grid12 as G12  # noqa: E402
+import cel_grid13 as G13  # noqa: E402
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_run as R  # noqa: E402
 import cel_run11 as R11  # noqa: E402
 import cel_run12 as R12  # noqa: E402
+import cel_run13 as R13  # noqa: E402
 import cel_run8 as R8  # noqa: E402
 import cel_run9 as R9  # noqa: E402
 
 NAME = "vorota_bd.csv"
 HEAD = KAL.HEAD + ["S3_base", "S4_base"]
-FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE")          # семейства кругов 9–12 с дивидендами (CD — внутридневные правила без дивидендов)
+FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE")          # семейства кругов 9–13 с дивидендами (CD — внутридневные правила без дивидендов)
 
 
 def div_base(pt):
@@ -38,14 +40,16 @@ def no_div_market(mk):
 
 def base_wides(bundle, pt):
     """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
-    return R12.wides12(bundle, G12.all_by_name12()[pt.base])
+    return R13.wides13(bundle, G13.all_by_name13()[pt.base])
 
 
 def credit_wides(bundle, pt, wc, wn):
     """Пара Wide зачислений дивидендов точки: доходность `wc`, `wn` точки минус доходность её состояния на рынке без дивидендов (состояния — из кэша точки, сигнал дивидендами не меняется)."""
     kind = R9.kind_of(pt)
     mk0 = no_div_market(bundle.market(kind))
-    if isinstance(pt, G12.P12):                                                     # Л38: правило круга 12 — на рынке без зачислений, те же состояния
+    if isinstance(pt, G13.P13):                                                     # Л41: правило круга 13 — на рынке без зачислений, те же состояния
+        w0c, w0n = R13.wides_on(mk0, pt, bundle.cache(kind))
+    elif isinstance(pt, G12.P12):                                                   # Л38: правило круга 12 — на рынке без зачислений, те же состояния
         w0c, w0n = R12.wides_on(mk0, pt, bundle.cache(kind))
     elif isinstance(pt, G11.P11):                                                   # Л34: правило круга 11 — на рынке без зачислений, те же состояния
         w0c, w0n = R11.wides_on(mk0, pt, bundle.cache(kind))
@@ -67,7 +71,7 @@ def save_extra(bundle, pt, wc, wn, outdir, win):
 
 def bd_names(row):
     """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
-    pts = G12.all_by_name12()
+    pts = G13.all_by_name13()
     base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
     return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
 
