@@ -50,6 +50,8 @@
 
 Круг 12 (`C_KONTRAKT_DOP5.md`): карточка `C12` — `c.py --run C12`, `c_stress.py C12 [--check]`, `c.py --dvojniki C12 C12d`, `c.py --run C12d`, `c.py --kandidaty C12d --dopusk docs/plany/diap/cel/dopusk_C12.csv --maks 4` (правило корреляции действует для обеих стратегий). Раздел «Умолчания, принятые без владельца» таблицы владельца берётся из `cel/umolchaniya.md`. После правки любого `c_*.py`: `--run C10`, `C10d`, `C10p`, `C11`, `C11d`, `C12`, `C12d` (повторы), `c_stress.py C11`, `c_stress.py C12`, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
 
+Круг 13 (`C_KONTRAKT_DOP6.md`): карточка `C13` — `c.py --run C13`, `c_stress.py C13 [--check]`, `c.py --dvojniki C13 C13d`, `c.py --run C13d`, `c.py --kandidaty C13d --dopusk docs/plany/diap/cel/dopusk_C13.csv --maks 2 --poryadok god_min` (порядок — по худшему году разработки). После правки любого `c_*.py`: `--run` всех карточек C10…C13d (повторы), **`c_stress.py C11`, `C12`, `C13` (пересборка файлов допуска — иначе их `--check` не сойдётся)**, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 
