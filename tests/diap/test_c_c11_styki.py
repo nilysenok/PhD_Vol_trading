@@ -233,7 +233,8 @@ def test_kartochka_C11_22_varianta_hashi_razlichny_812_raven_603_drugih_v_reestr
     stroki = list(csv.DictReader((RAZBOR / "cel/reestr.csv").open(encoding="utf-8")))
     s496 = next(s for s in stroki if s["nomer"] == "496")
     assert s496["nomer_v_kartochke"] == "603" and h[812] == s496["hash"]
-    assert [n for n, x in h.items() if n != 812 and x in {s["hash"] for s in stroki}] == []
+    # варианты C11 новые: их хэшей нет в строках ДРУГИХ карточек (строки самой C11 появляются после прогона)
+    assert [n for n, x in h.items() if n != 812 and x in {s["hash"] for s in stroki if s["kartochka"] != "C11"}] == []
     assert all(V.normalizovat(V.normalizovat(v["opisanie"])) == V.normalizovat(v["opisanie"]) for v in vs)
 
 
