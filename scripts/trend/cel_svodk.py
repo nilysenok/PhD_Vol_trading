@@ -63,8 +63,8 @@ def open_block(num, ks, old_mp, old_pl, bd=None):
 
 
 def best_num_k(kmap):
-    """Номер открытия с наименьшей `mera_pair_k` основного периода; равенство — раньше."""
-    return min((round(float(d[K.MAIN]["mera_pair_k"]), 9), int(n)) for n, d in kmap.items())[1]
+    """Номер открытия с наименьшей `mera_pair_k` основного периода; при равной мере — меньшая сумма мер двух стратегий (то же правило, что у `--itog3`: `cel_svod3.pair_key`), затем раньше."""
+    return min(S3.pair_key(n, d[K.MAIN]) for n, d in kmap.items())[2]
 
 
 def dsr_best(num, rows, loader, kr, attempts):

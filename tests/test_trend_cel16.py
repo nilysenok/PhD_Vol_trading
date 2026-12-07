@@ -603,6 +603,48 @@ def test_best_dv_pair_among_first_80_openings_is_pair_79_not_77():
 
 
 # ───────────── сводка, итоги и `--check` на копии файлов с дописанным открытием ─────────────
+TPY_ROUND_BOUND = 0.1          # предел ошибки округления сверки `tpy_k`: до 0,05 на бумагу в `vorota.csv` и столько же в `vorota_k.csv` (в сумме на среднее по бумагам ≤ 0,1)
+
+
+def trial_is_within_tolerance(tmp_path_factory, kr, s3, s4):
+    """Пробное открытие пары (s3, s4) на свежей копии: True — сверка `vorota_k.csv` с `vorota.csv` (`cel_kalchk.check_vs_old`) в допуске `TPY_TOL_V`; False — расходится только `tpy_k`
+    и не больше `TPY_ROUND_BOUND` (синтетика: у 17 бумаг число входов принимает несколько одинаковых значений, ошибки округления не усредняются; у настоящих рядов наблюдено ≤ 0,019, допуск подобран под них);
+    любое другое расхождение — AssertionError (дефект кода сверки не прячется выбором точки)."""
+    import cel_kalchk as KALCHK
+    t = tmp_path_factory.mktemp("cel_trial")
+    copy_dir(CEL_DIR, t)
+    mp = pytest.MonkeyPatch()
+    try:
+        seen, kw = open_kw(t, mp, s3, s4, kr)
+        kw.update(propusk=t / "propuska.csv", vorota=t / "vorota.csv", outroot=t / "vorota", loader3=gate_market17)
+        V.open_pair(s3, s4, **kw)
+    finally:
+        mp.undo()
+    rows, krows = K.read_csv_rows(t / "vorota.csv"), K.read_csv_rows(t / K.NAME)
+    i, dop = len(rows) - 1, {d["num"]: d for d in V.read_dop(t / V.DOP_NAME)[1]}
+    args = (krows[3 * i], rows[i], dop.get(rows[i]["num"]), t / "vorota" / rows[i]["num"])
+    if not KALCHK.check_vs_old(*args):
+        return True
+    mp = pytest.MonkeyPatch()
+    try:
+        mp.setattr(KALCHK, "TPY_TOL_V", TPY_ROUND_BOUND)
+        assert KALCHK.check_vs_old(*args) == [], f"{s4}: расхождение vorota_k не сводится к округлению tpy_k"
+    finally:
+        mp.undo()
+    return False
+
+
+def free_s4_points(tmp_path_factory, kr, s4_free, s3=S3F, need=2):
+    """Первые `need` точек S4 из `s4_free` (порядок реестра), у которых синтетическая пара с `s3` проходит сверку `vorota_k.csv` (какие точки открыты в настоящих файлах, на выбор не влияет — берётся следующая)."""
+    out = []
+    for n in s4_free:
+        if trial_is_within_tolerance(tmp_path_factory, kr, s3, n):
+            out.append(n)
+            if len(out) == need:
+                return out
+    raise AssertionError(f"в списке из {len(s4_free)} точек S4 нет {need} с рабочей сверкой: фикстуре нужна новая точка")
+
+
 @pytest.fixture(scope="module")
 def copy_with_opening(tmp_path_factory):
     """Копия csv открытий и их рядов; в неё дописаны синтетические открытия: S4 круга 16 с S3f (две пары) и двойник `exd` второй пары. Точки выбираются так, чтобы их не было в `vorota.csv` копии
@@ -619,6 +661,7 @@ def copy_with_opening(tmp_path_factory):
     twin = G11.twin_name
     s4_free = [n for n in d16["name"] if n.startswith("S4-") and (S3F, n) not in opened and (twin(S3F), twin(n)) not in opened]
     assert len(s4_free) >= 2, "в круге 16 не осталось точек S4 с dv, не открытых в копии: фикстуре нужна новая точка"
+    s4_free = free_s4_points(tmp_path_factory, kr, s4_free)                                           # Л46: точки, чья синтетическая пара проходит допуск сверки `tpy_k`
     mp = pytest.MonkeyPatch()
     rows = []
     try:

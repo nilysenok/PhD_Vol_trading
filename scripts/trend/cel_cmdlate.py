@@ -1,0 +1,22 @@
+"""Т-009, Л45: сводка команд кругов 9–17 для `cel.py` (вынесена из `cel.py`, чтобы файл не превышал 500 строк; поведение прежнее): таблица `--run krugN` и сводные вызовы `check_late` (проверки реестра и документов
+кругов 9–17 для `--check`) и `doc_late` (пересборка документов кругов 9–17 для `--doc`). Каждый следующий круг — одна строка здесь."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cel_cmd9 as C9  # noqa: E402
+import cel_cmd10 as C10  # noqa: E402
+import cel_cmd11 as C11  # noqa: E402
+import cel_cmd12 as C12  # noqa: E402
+import cel_cmd13 as C13  # noqa: E402
+import cel_cmd14 as C14  # noqa: E402
+import cel_cmd15 as C15  # noqa: E402
+import cel_cmd16 as C16  # noqa: E402
+import cel_cmd17 as C17  # noqa: E402
+
+RUNS = {"krug9": C9.cmd_run9, "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12, "krug13": C13.cmd_run13, "krug14": C14.cmd_run14, "krug15": C15.cmd_run15, "krug16": C16.cmd_run16,
+        "krug17": C17.cmd_run17}
+check_late = C17.check_late
+doc_late = C17.doc_late

@@ -22,12 +22,14 @@ def is_dv_pair(row):
     return tag(row["s3"]) == "dv" and tag(row["s4"]) == "dv"
 
 
+def pair_key(num, k):
+    """Ключ выбора лучшей пары (общий для `--itog3` и `--svod`): мера пары `mera_pair_k`, при равенстве — меньшая сумма мер двух стратегий (`S3_mera_k` + `S4_mera_k`), затем меньший номер открытия; k — строка периода."""
+    return (round(float(k["mera_pair_k"]), 9), round(float(k.get("S3_mera_k") or 0) + float(k.get("S4_mera_k") or 0), 9), int(num))
+
+
 def best_dv_num(rows, kmap, period=K.MAIN):
     """Номер пары `dv` с наименьшей `mera_pair_k` периода `period` среди открытий; при равной мере — с меньшей суммой мер двух стратегий (`S3_mera_k` + `S4_mera_k`), затем раньше. Нет пар `dv` — ValueError."""
-    def key(r):
-        k = kmap[r["num"]][period]
-        return (round(float(k["mera_pair_k"]), 9), round(float(k.get("S3_mera_k") or 0) + float(k.get("S4_mera_k") or 0), 9), int(r["num"]))
-    vals = [key(r) for r in rows if is_dv_pair(r)]
+    vals = [pair_key(r["num"], kmap[r["num"]][period]) for r in rows if is_dv_pair(r)]
     if not vals:
         raise ValueError("нет открытых пар, в которых обе точки оканчиваются на +dv")
     return min(vals)[2]

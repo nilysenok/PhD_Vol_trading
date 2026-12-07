@@ -32,6 +32,7 @@ import cel_sel12 as S12  # noqa: E402
 import cel_sel13 as S13  # noqa: E402
 import cel_sel14 as S14  # noqa: E402
 import cel_sel15 as S15  # noqa: E402
+import cel_sel17 as S17  # noqa: E402
 import cel_strat as S  # noqa: E402
 
 njit = S.njit
@@ -226,6 +227,8 @@ def mh_state(b, s, h):
 
 def rule_state(b, s, pt):
     """Правило состояния точки P16 (`eo` | `mhH`) поверх сигнала s; прочие точки — без изменений."""
+    if opt(pt, "tp", 0.0):                                                                                       # Л45: `tpG` круга 17 (`cel_sel17`)
+        return S17.tp_state(b.c, s, pt.tp)
     if pt.eo:
         return eo_state(b, s)
     return mh_state(b, s, pt.mh) if pt.mh else np.asarray(s, float)
@@ -264,7 +267,7 @@ def positions_s4(mk, pt, cache=None):
         sig[:, j], mul[:, j] = S12.on_grid(grid, keys[t], bs[t][0], False), S12.on_grid(grid, keys[t], bs[t][1], 1.0)
     order, mi, ok, _ = month_ranks16(mk, pt, grid)
     held = S12._alloc(sig & ok[mi], mi, order, n, n, False)
-    p = S12.hold_weight(held.sum(axis=1), "Nu", n)[:, None] * held * mul
+    p = S12.hold_weight(held.sum(axis=1), pt.wm, n)[:, None] * held * mul                                      # Л45: веса точки (`Nu` — прежние, `S50` — круг 17)
     S12.check_leverage(p)
     return {t: p[np.searchsorted(grid, keys[t]), D.TICKERS.index(t)] for t in tk}
 
