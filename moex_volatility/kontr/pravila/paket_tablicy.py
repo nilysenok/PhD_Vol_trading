@@ -22,6 +22,28 @@ def vnutridnevnoj(kat, vid):
     return j.get("S1", {}).get("tf_signala", "1d") not in ("1d", "1w")
 
 
+def predmet(kat, vid):
+    """K43: предмет пакета — «S1» или «S2». Внутридневной вариант, у которого S1 (и `den`) совпадает с S1 более РАННЕГО открытого варианта (`SVOD_OTKRYTIJ.csv`, поле `vremya`),
+    ничего нового в S1 не приносит: предмет — S2 (так у варианта с S2-двойником: S1 тождественна S1 открытого ранее). Остальные — S1. Признак по содержимому JSON, не по имени."""
+    kat = Path(kat)
+    p0 = kat / "varianty" / f"{vid}.json"
+    j = json.loads(p0.read_text(encoding="utf-8")) if p0.exists() else {}
+    if j.get("S1", {}).get("tf_signala", "1d") in ("1d", "1w") or not (kat / "SVOD_OTKRYTIJ.csv").exists():
+        return "S1"
+    so = pd.read_csv(kat / "SVOD_OTKRYTIJ.csv")
+    if "vremya" not in so.columns:
+        return "S1"
+    vremya = so.loc[so["variant"] == vid, "vremya"]
+    if vremya.empty:
+        raise ValueError(f"вариант {vid} не открыт: нет строки в SVOD_OTKRYTIJ.csv")
+    for r in so[so["vremya"] < vremya.iloc[0]].itertuples():
+        p = kat / "varianty" / f"{r.variant}.json"
+        k = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if k.get("S1") == j["S1"] and k.get("den") == j.get("den"):
+            return "S2"
+    return "S1"
+
+
 class Dannye:
     """Готовые csv каталога `pravila/` по одному открытому варианту (круг разработки — из `SVOD_OTKRYTIJ.csv`)."""
 
@@ -35,6 +57,14 @@ class Dannye:
         self.krug = int(self.otkr["krug_razrabotki"])
         self.isp = SLED if vnutridnevnoj(self.kat, vid) else ZAKR
         self.isp_nazv = "следующий бар" if self.isp == SLED else "закрытие t"
+        self._predmet = None
+
+    @property
+    def predmet(self):
+        """K43: «S1» или «S2» (`predmet`); считается при первом обращении."""
+        if self._predmet is None:
+            self._predmet = predmet(self.kat, self.vid)
+        return self._predmet
 
     @property
     def posle(self):

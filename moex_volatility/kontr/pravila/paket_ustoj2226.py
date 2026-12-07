@@ -73,6 +73,26 @@ def sdvigi_sled(D):
     return st, fraza, rows
 
 
+def sdvigi_sled_s2(D):
+    """K43: предмет пакета — S2: все сдвиги меняют только S2 (проверяется: S1 равен базе при каждом сдвиге); Шарп и сделки S1 и S2 на следующем баре, итог по S2: знак и (б)
+    (Шарп > 0,5, сделок ≥ 50) — «k из n». Условие (е) на открытом периоде не считается (файл сдвигов её не содержит). (строки, фраза, csv-строки)."""
+    t = D.csv(_imya(D.vid, "sdvig"))
+    t = t[t["ispolnenie"] == SLED].set_index("sdvig")
+    baza = t.loc["baza"]
+    st, rows = [f"{'сдвиг':<14}{'S1':>7}{'сд.S1':>7}{'S2':>7}{'сд.S2':>7}"], []
+    for imya, r in t.iterrows():
+        if imya != "baza" and not (abs(r["sharpe_izbytochnyj_S1"] - baza["sharpe_izbytochnyj_S1"]) < 1e-9 and r["sdelok_S1"] == baza["sdelok_S1"]):
+            raise ValueError(f"{imya}: сдвиг S2 изменил S1 — расчёт нельзя считать независимым")
+        st.append(f"{imya + ('*' if imya == 'baza' else ''):<14}{ch(r['sharpe_izbytochnyj_S1'], 2, 7)}{int(r['sdelok_S1']):>7}{ch(r['sharpe_izbytochnyj_S2'], 2, 7)}{int(r['sdelok_S2']):>7}")
+        rows.append({"chast": "sdvig_sled", "ispolnenie": SLED, "sdvig": imya, "sharpe_S1": r["sharpe_izbytochnyj_S1"], "sdelok_S1": r["sdelok_S1"],
+                     "sharpe_S2": r["sharpe_izbytochnyj_S2"], "sdelok_S2": r["sdelok_S2"], "menyaet_S1": 0})
+    z = t.drop(index="baza")
+    n, a = len(z), (int((z["sharpe_izbytochnyj_S2"] > 0).sum()), int(((z["sharpe_izbytochnyj_S2"] > 0.5) & (z["sdelok_S2"] >= 50)).sum()))
+    fraza = (f"Следующий бар, `*` — база. Предмет — S2; все {n} сдвигов меняют только S2 (S1 равна базе). Знак Шарпа S2 сохраняют {a[0]} из {n}, "
+             f"условие (б) (Шарп > 0,5, сделок ≥ 50) — {a[1]} из {n}.")
+    return st, fraza, rows
+
+
 def butstrap(D):
     """Интервал 95 % и доля повторов с Шарпом > 0: S1, S2 при обоих исполнениях (строки «оба» — в csv `…_ustoj_2226_butstrap.csv`)."""
     t = D.csv(_imya(D.vid, "butstrap"))
@@ -94,7 +114,7 @@ def svodka(D):
                 pd.DataFrame([{"chast": "ne_poschitano", "ispolnenie": "", "strategiya": ""}]))
     st1, r1 = bez_bumagi(D)
     if D.isp == SLED:                                                        # K40c (Д2): внутридневной вариант — S1 и S2 отдельно на следующем баре
-        st2, fraza2, r2 = sdvigi_sled(D)
+        st2, fraza2, r2 = sdvigi_sled_s2(D) if D.predmet == "S2" else sdvigi_sled(D)
         sdvig_md = [*v_kod(st2), "", fraza2, ""]
     else:
         n, znak, vyshe, baza, r2 = sdvigi(D)

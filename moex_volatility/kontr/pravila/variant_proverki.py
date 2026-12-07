@@ -6,7 +6,7 @@
 from . import ibs, limit, maks_pozicij, shirota, sobytie, ves
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie")     # K41: + vnutri; K42: + podtverzhdenie
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma")     # K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 

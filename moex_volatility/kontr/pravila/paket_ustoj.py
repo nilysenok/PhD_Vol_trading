@@ -68,8 +68,28 @@ def _sdvig_po_strategiyam(D, sd):
     return md, sd
 
 
+def _sdvig_s2(D, sd):
+    """K43: предмет — S2 (S1 тождественна S1 открытого ранее варианта и сдвигами не меняется): условия (а), (б), (е) по S2 на следующем баре; итог «сохраняют k из n»."""
+    md = ["### 5б. Сдвиг параметров (предмет — S2)", "", shapka("разработка", "с дивидендами", "следующий бар", f"`USTOJCHIVOST_{D.vid}_sdvig.csv`")
+          + " `*` — базовое значение; Шарп и сделки — на следующем баре; (б) — Шарп S2 > 0,5 и сделок ≥ 50 (сделок ≥ 50 — условие (а)); (е) — Шарп S2 без трёх лучших дней > 0,5. "
+          "Все сдвиги меняют только S2; S1 дана справочно (не меняется). Закрытие t — в csv.", ""]
+    z = sd[sd["ispolnenie"] == SLED]
+    st = [f"{'параметр=значение':<19}{'S1':>5}{'S2':>6}{'сд':>4}{'б':>4}{'е':>4}"]
+    for r in z.itertuples():
+        nazv = _metka(r.parametr, r.znachenie) + ("*" if r.bazovoe == 1 else "")
+        st.append(f"{nazv:<19}{ch(r.sharpe_S1, 2, 5)}{ch(r.sharpe_S2, 2, 6)}{int(r.sdelok_S2):>4}{'да' if r.b_S2 else 'нет':>4}{'да' if r.e_S2 else 'нет':>4}")
+    z0 = z[z["bazovoe"] == 0]
+    n, b, be = len(z0), int(z0["b_S2"].sum()), int((z0["b_S2"] * z0["e_S2"]).sum())
+    s1 = int(((z0["sharpe_S1"] - z[z["bazovoe"] == 1]["sharpe_S1"].iloc[0]).abs() > 1e-9).sum())
+    md += v_kod(st) + ["", f"Сдвигов на один шаг (S2): {n}. Условие (б) сохраняют {b} из {n}; (б) и (е) вместе — {be} из {n}. "
+                       f"Сдвигов, изменивших S1: {s1} из {n} (должно быть 0).", ""]
+    return md, sd
+
+
 def _sdvig(D):
     sd = D.csv(f"USTOJCHIVOST_{D.vid}_sdvig")
+    if D.isp == SLED and D.predmet == "S2":
+        return _sdvig_s2(D, sd)
     if D.isp == SLED:
         return _sdvig_po_strategiyam(D, sd)
     md = ["### 5б. Сдвиг параметров", "", shapka("разработка", "с дивидендами", "закрытие t и следующий бар (зак. / след.)", f"`USTOJCHIVOST_{D.vid}_sdvig.csv`")

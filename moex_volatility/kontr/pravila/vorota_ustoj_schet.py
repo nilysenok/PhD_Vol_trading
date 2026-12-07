@@ -56,7 +56,8 @@ def spisok_sdvigov(csv_razrabotki):
     return out
 
 
-PUTI = {"maks_sig": "razryv_otkr.maks_signalov", "porog": "razryv_otkr.porog", "cel": "razryv_otkr.cel"}   # K40: короткие имена сдвигов разрыва на открытии
+PUTI = {"maks_sig": "razryv_otkr.maks_signalov", "porog": "razryv_otkr.porog", "cel": "razryv_otkr.cel", "okno": "razryv_otkr.okno"}   # K40, K43: короткие имена сдвигов разрыва на открытии
+CELYE = ("maks_sig", "okno")                                                                                   # целочисленные поля: значение сдвига приводится к int
 
 
 def primenit_sdvig(v, put, znachenie):
@@ -65,7 +66,7 @@ def primenit_sdvig(v, put, znachenie):
     imya, _, sid = put.partition("@")
     if sid and sid not in SID:
         raise ValueError(f"сдвиг {put!r}: после @ — S1 или S2")
-    znach = int(znachenie) if imya == "maks_sig" and float(znachenie).is_integer() else znachenie
+    znach = int(znachenie) if imya in CELYE and float(znachenie).is_integer() else znachenie
     return dataclasses.replace(v, **{s: variant.primenit(getattr(v, s), {PUTI.get(imya, imya): znach}) if sid in ("", s) else getattr(v, s) for s in SID})
 
 

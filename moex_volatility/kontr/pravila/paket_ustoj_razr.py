@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import bez_luchshih as bl, pokazateli_schet as ps, sborka_zagruzka, vorota_ustoj_schet as sc
+from .paket_tablicy import predmet
 
 OPR, SHKALA = "s_dividendami", "kalendarnaya"
 KW = dict(index=False, lineterminator="\n", float_format="%.10g")
@@ -17,13 +18,21 @@ MALO, PORO_B = 50, 0.5
 SDVIGI_RAZRYV = (("maks_sig", "число сигналов в день", (3, 7)), ("porog@S1", "порог S1", (1.5, 2.5)), ("porog@S2", "порог S2", (3.0, 5.0)), ("cel", "цель", (0.25, 0.75)))
 
 
-def spisok_razryva():
-    """[(имя «путь=значение», путь, значение)] — как `vorota_ustoj_schet.spisok_sdvigov`, в порядке карточки 25."""
-    return [(f"{put}={z:g}", put, float(z)) for put, _, zz in SDVIGI_RAZRYV for z in zz]
+# K43: предмет пакета — S2 (S1 тождественна S1 открытого ранее варианта): восемь сдвигов S2, S1 не меняется
+SDVIGI_S2 = (("porog@S2", "порог S2", (1.5, 2.5)), ("okno@S2", "окно S2", (10, 60)), ("cel@S2", "цель S2", (0.25, 0.75)), ("maks_sig@S2", "число сигналов в день S2", (3, 7)))
+
+
+def tablica_sdvigov(predmet="S1"):
+    return SDVIGI_S2 if predmet == "S2" else SDVIGI_RAZRYV
+
+
+def spisok_razryva(predmet="S1"):
+    """[(имя «путь=значение», путь, значение)] — как `vorota_ustoj_schet.spisok_sdvigov`: S1 — в порядке карточки 25, S2 — восемь сдвигов S2 (`SDVIGI_S2`)."""
+    return [(f"{put}={z:g}", put, float(z)) for put, _, zz in tablica_sdvigov(predmet) for z in zz]
 
 
 def _podpis(put):
-    return next(p for k, p, _ in SDVIGI_RAZRYV if k == put)
+    return next(p for k, p, _ in SDVIGI_RAZRYV + SDVIGI_S2 if k == put)
 
 
 def tablica_bez_bumagi(bb):
@@ -32,8 +41,11 @@ def tablica_bez_bumagi(bb):
                           "sharpe": r["sharpe_izbytochnyj"], "dohodnost_pct": r["dohodnost_pct"], "opredelenie": OPR, "shkala": SHKALA} for r in bb])
 
 
-def bazovye(v):
+def bazovye(v, predmet="S1"):
     """{короткое имя: значение у варианта} для строк «базовое» каждого параметра (как в `USTOJCHIVOST_I06_sdvig.csv`: у каждого параметра свои строки `bazovoe = 1`)."""
+    if predmet == "S2":
+        r = v.S2.razryv_otkr
+        return {"porog@S2": r.porog, "okno@S2": r.okno, "cel@S2": r.cel, "maks_sig@S2": r.maks_signalov}
     return {"maks_sig": v.S1.razryv_otkr.maks_signalov, "porog@S1": v.S1.razryv_otkr.porog, "porog@S2": v.S2.razryv_otkr.porog, "cel": v.S1.razryv_otkr.cel}
 
 
@@ -65,19 +77,19 @@ def _stroka(r, put, znach, baz, bez=None):
     return row
 
 
-def tablica_sdvig(sd, baza_znach, bez=None):
+def tablica_sdvig(sd, baza_znach, bez=None, predmet="S1"):
     """Строки `sc.sdvigi` → формат `USTOJCHIVOST_<id>_sdvig.csv`: по параметру — его строки «базовое» (две, по исполнениям), затем сдвиги.
     Дневной вариант (`bez` нет): (б) — Шарп S1 и S2 > 0,5 при обоих исполнениях (`min4`) и сделок ≥ 50 у обеих. Внутридневной (`bez` — {имя сдвига: `bez_luchshih3`}):
     условия каждой стратегии отдельно на следующем баре (столбцы `b_S1`, `b_S2`, `bez3_*`, `e_*`), `b_vypolneno` у строки следующего бара — (б) S1."""
     base = [r for r in sd if r["bazovoe"] == 1]
     out = []
-    for put, _, _ in SDVIGI_RAZRYV:
+    for put, _, _ in tablica_sdvigov(predmet):
         zz = (lambda r: None) if bez is None else (lambda r: bez[r["sdvig"]])
         out += [_stroka(r, put, baza_znach[put], 1, zz(r)) for r in base]
         out += [_stroka(r, put, r["znachenie"], 0, zz(r)) for r in sd if r["bazovoe"] == 0 and r["parametr"] == put]
     t = pd.DataFrame(out)
-    if bez is not None:       # итог кандидата (только S1) — одинаков в обеих строках значения: (а)(б) S1 на следующем баре
-        sled = t[t["ispolnenie"] == ps.ISPOLNENIYA[1]].set_index(["parametr", "znachenie", "bazovoe"])["b_S1"]
+    if bez is not None:       # итог кандидата (предмет пакета: S1, у S2-двойника — S2) — одинаков в обеих строках значения: (а)(б) на следующем баре
+        sled = t[t["ispolnenie"] == ps.ISPOLNENIYA[1]].set_index(["parametr", "znachenie", "bazovoe"])[f"b_{predmet}"]
         t["b_vypolneno"] = [int(sled.loc[(a, b, c)]) for a, b, c in zip(t["parametr"], t["znachenie"], t["bazovoe"])]
     return t
 
@@ -88,12 +100,12 @@ def tablica_butstrap(bs):
     return t.assign(opredelenie=OPR, shkala=SHKALA)
 
 
-def schitat(vid, v, schitat_fn, stavka_fn, spisok=None):
-    """(bez_bumagi, sdvig, butstrap) — три таблицы в формате `USTOJCHIVOST_*`. `schitat_fn(v) -> {e: Rezultat}`."""
+def schitat(vid, v, schitat_fn, stavka_fn, spisok=None, predmet="S1"):
+    """(bez_bumagi, sdvig, butstrap) — три таблицы в формате `USTOJCHIVOST_*`. `schitat_fn(v) -> {e: Rezultat}`; `predmet` — S1 или S2 (K43: восемь сдвигов S2)."""
     v = dataclasses.replace(v, dividendy=True)
     baza = schitat_fn(v)
     bb = sc.bez_bumagi(vid, OPR, baza, stavka_fn)
-    spisok = spisok or spisok_razryva()
+    spisok = spisok or spisok_razryva(predmet)
     bez = {"baza": bez_luchshih3(baza)}
 
     def fn(x):                # сдвиги считаются по порядку списка: (е) снимается с того же результата
@@ -101,7 +113,7 @@ def schitat(vid, v, schitat_fn, stavka_fn, spisok=None):
         bez[spisok[len(bez) - 1][0]] = bez_luchshih3(r)
         return r
     sd = sc.sdvigi(vid, fn, v, spisok, baza)
-    return (tablica_bez_bumagi(bb), tablica_sdvig(sd, bazovye(v), bez if vnutridnevnoj(v) else None),
+    return (tablica_bez_bumagi(bb), tablica_sdvig(sd, bazovye(v, predmet), bez if vnutridnevnoj(v) else None, predmet),
             tablica_butstrap(sc.butstrap(vid, OPR, baza)))
 
 
@@ -122,7 +134,8 @@ def main(argv=None):
     from .stavka_razrabotka import stavka
     v = sborka_zagruzka.zagruzit(Path(a.varianty or krug.VARIANTY) / f"{a.variant}.json")
     ist = krug.istochnik_razrabotki()
-    zapisat(a.out, a.variant, schitat(a.variant, v, lambda x: ps.schitat_variant(ist, x, ps.RAZRABOTKA, stavka, shkala=SHKALA), stavka))
+    pr = predmet(Path(a.varianty or krug.VARIANTY).parent, a.variant)
+    zapisat(a.out, a.variant, schitat(a.variant, v, lambda x: ps.schitat_variant(ist, x, ps.RAZRABOTKA, stavka, shkala=SHKALA), stavka, predmet=pr))
 
 
 if __name__ == "__main__":
