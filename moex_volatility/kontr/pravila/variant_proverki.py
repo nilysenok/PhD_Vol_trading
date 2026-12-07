@@ -3,10 +3,11 @@
 `proverit_dop` — допуски `dop.*` (прежние `rezhim_vol_*`, `serija` без изменений; новые `ibs`, `shirota`); `ochistit` — убирает из описания варианта (и хэша) новые поля со значением `null`,
 чтобы хэши прежних вариантов не менялись: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop`.
 """
-from . import ibs, shirota
+from . import ibs, limit, shirota, sobytie
 
-NULEVYE_DOP = ("obem_z", "ibs", "shirota")
-NULEVYE_RAZRYV = ("maks", "stop")
+NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa")
+DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO}      # K37: описания новых полей `vhod_limit.*`, `dop.sobytie.*` (подмешиваются в `variant.DOPUSTIMO`)
 
 
 def proverit_dop(p, imya, v):
@@ -19,12 +20,16 @@ def proverit_dop(p, imya, v):
         v(1 <= d.serija.k <= d.serija.n, f"{imya}.dop.serija.k: {d.serija.k} вне 1..{d.serija.n}")
     ibs.proverit(p, imya, v)
     shirota.proverit(p, imya, v)
+    sobytie.proverit(p, imya, v)       # K37
+    limit.proverit(p, imya, v)         # K37: `vhod_limit` — поле набора правил, допуски проверяются здесь же
 
 
 def ochistit(d):
     """Описание варианта без новых полей со значением `null` (на месте и возвращает d)."""
     for s in ("S1", "S2"):
         dop, blok = d[s]["dop"], d[s].get("razryv_otkr")
+        if d[s].get("vhod_limit", 0) is None:                         # K37
+            del d[s]["vhod_limit"]
         for k in NULEVYE_DOP:
             if dop.get(k, 0) is None:
                 del dop[k]

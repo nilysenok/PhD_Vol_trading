@@ -161,6 +161,8 @@ def test_svod_19_i_22(svody):
 
 def test_mutant_otkrytiya_45_47_teryayutsya(tmp_path, monkeypatch):
     monkeypatch.setattr(sv, "_novye_otkrytiya", lambda *a: pd.DataFrame())
+    ishod = sv._na_osnovnom_ryade
+    monkeypatch.setattr(sv, "_na_osnovnom_ryade", lambda kat, so: ishod(kat, so[so["variant"].isin(ps.Ryady(kat).t["variant"])].reset_index(drop=True)))   # мутант: только 44 из VOROTA_STAVKA.csv
     sv.postroit(PRAVILA, tmp_path, 22)
     v22 = pd.read_csv(tmp_path / "SVOD_SEMEJSTV_22.csv").set_index("semejstvo")
     with pytest.raises(AssertionError):

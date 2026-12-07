@@ -1,0 +1,24 @@
+{
+  "id": "AB08",
+  "opisanie": "AB08 (limit): цена, окно 20, порог 2,0; vhod_limit x 1,0, dnej 1; ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; выход S1 z 0,5, S2 peresechenie, max_bar 5, pauza 0; тренд — нет, рынок — нет",
+  "semejstvo": "limit",
+  "ogovorka": "дневной вариант лимитного входа: см. оговорку KARTOCHKA_24",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "vhod_limit": {"x": 1.0, "dnej": 1},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "vhod_limit": {"x": 1.0, "dnej": 1},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

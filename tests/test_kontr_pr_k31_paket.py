@@ -275,8 +275,48 @@ def test_schetchiki_728_44(paket_i06):
     out, _, _ = paket_i06
     c = pd.read_csv(out / "PAKET_I06_7_schetchiki.csv").set_index("pokazatel")
     assert (c.loc["popytok", "znachenie"], c.loc["otkrytij", "znachenie"], c.loc["nomer_otkrytiya", "znachenie"]) == (728, 44, 18)
-    assert c.loc["znak_oba_sovpali", "znachenie"] == 1
-    assert len(pd.read_csv(PRAVILA / "VOROTA_REESTR.csv")) == 47          # 44 + открытия № 45–47 (X11, Y07, Y10); блок 7а пакета — состояние OTCHET_19 (44)
+    assert c.loc["znak_oba_sovpali", "znachenie"] == 1                    # блок 7а пакета — состояние OTCHET_19: 728 и 44 — неизменные числа
+
+
+def schetchiki_iz_faylov(kat, do_kruga=22):
+    """(попыток, открытий, просмотров I06) тем же расчётом, что в 7б, но независимо от кода пакета: списки карточек ≤ do_kruga, реестр, PROSMOTRY."""
+    karty = {int(f.stem.split("_")[1]): json.loads(f.read_text(encoding="utf-8"))["varianty"] for f in (kat / "varianty").glob("KARTOCHKA_*.json")}
+    krug = {v: n for n, ids in sorted(karty.items(), reverse=True) for v in ids}
+    reestr = pd.read_csv(kat / "VOROTA_REESTR.csv")["variant"].drop_duplicates()
+    pr = pd.read_csv(kat / "PROSMOTRY.csv")
+    return (2 * sum(len(ids) for n, ids in karty.items() if n <= do_kruga),
+            sum(1 for v in reestr if krug[v] <= do_kruga),
+            int(((pr.variant == "I06") & pr.vid.isin(["bez_bumagi", "sdvig", "butstrap"])).sum()))
+
+
+def test_schetchiki_paketa_ravny_faylam(paket_i06):
+    out, _, _ = paket_i06
+    pop, otk, chten = schetchiki_iz_faylov(PRAVILA)
+    r = pd.read_csv(out / "PAKET_I06_7b_popravka.csv").iloc[0]
+    assert (r.n_popytok, r.n_otkrytij, r.n_prosmotrov, r.n_popravki) == (pop, otk, chten, otk + chten)
+    reestr = pd.read_csv(PRAVILA / "VOROTA_REESTR.csv")
+    assert len(reestr) == reestr.variant.nunique() >= 47               # открытия только добавляются; после № 47 (X11, Y07, Y10) их может быть больше
+    assert otk == 47                                                   # состояние круга 22 неизменно, сколько бы открытий ни было позже
+
+
+def test_chisla_paketa_idut_za_faylami_a_ne_konstanta(tmp_path):
+    """Подменённые реестр и просмотры (+1 открытие круга ≤ 22, +1 просмотр I06): N пакета обязан вырасти — константа 47 это не пройдёт."""
+    kat = tmp_path / "kat"
+    kat.mkdir()
+    for f in PRAVILA.iterdir():
+        if f.name not in ("VOROTA_REESTR.csv", "PROSMOTRY.csv"):
+            (kat / f.name).symlink_to(f)
+    reestr, pr = pd.read_csv(PRAVILA / "VOROTA_REESTR.csv"), pd.read_csv(PRAVILA / "PROSMOTRY.csv")
+    ids = json.loads((PRAVILA / "varianty" / "KARTOCHKA_1.json").read_text(encoding="utf-8"))["varianty"]
+    novyj = next(v for v in ids if v not in set(reestr.variant))
+    pd.concat([reestr, reestr.iloc[[0]].assign(variant=novyj)]).to_csv(kat / "VOROTA_REESTR.csv", index=False)
+    pd.concat([pr, pr[pr.vid == "sdvig"].iloc[[0]].assign(variant="I06")]).to_csv(kat / "PROSMOTRY.csv", index=False)
+    pop, otk, chten = schetchiki_iz_faylov(kat)
+    assert (otk, chten) == (48, 29)
+    (tmp_path / "out").mkdir()
+    paket.postroit(kat, tmp_path / "out", "I06")
+    r = pd.read_csv(tmp_path / "out" / "PAKET_I06_7b_popravka.csv").iloc[0]
+    assert (r.n_popytok, r.n_otkrytij, r.n_prosmotrov, r.n_popravki) == (pop, 48, 29, 77)
 
 
 def test_povtor_pobajtno(paket_i06, tmp_path):

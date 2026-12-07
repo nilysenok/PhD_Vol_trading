@@ -157,16 +157,21 @@ def _na_osnovnom_ryade(kat, so):
     for i, r in so.iterrows():
         bez = r.get("opredelenie_vorot", "s_dividendami") == "bez_dividendov"
         m1, m2, p1, p2 = ps.sharpe_vorota(ryady, r["variant"], bez)
-        if pd.notna(r["S1_sharpe_vorota"]) and (abs(r["S1_sharpe_vorota"] - p1) > ps.DOPUSK or abs(r["S2_sharpe_vorota"] - p2) > ps.DOPUSK):
-            raise ValueError(f"{r['variant']}: прежние ворота SVOD_OTKRYTIJ.csv ({r['S1_sharpe_vorota']}, {r['S2_sharpe_vorota']}) ≠ прежний ряд VOROTA_STAVKA ({p1}, {p2})")
+        posle = ps.posle_smeny(ryady, r["variant"])               # открыт после смены ряда: в SVOD_OTKRYTIJ.csv уже основной ряд
+        e1, e2 = (m1, m2) if posle else (p1, p2)
+        if pd.notna(r["S1_sharpe_vorota"]) and (abs(r["S1_sharpe_vorota"] - e1) > ps.DOPUSK or abs(r["S2_sharpe_vorota"] - e2) > ps.DOPUSK):
+            raise ValueError(f"{r['variant']}: ворота SVOD_OTKRYTIJ.csv ({r['S1_sharpe_vorota']}, {r['S2_sharpe_vorota']}) ≠ "
+                             + (f"основной ряд VOROTA_{r['variant']}.csv ({m1}, {m2})" if posle else f"прежний ряд VOROTA_STAVKA ({p1}, {p2})"))
         so.loc[i, ["S1_sharpe_vorota", "S2_sharpe_vorota", "S1_sharpe_vorota_prezh", "S2_sharpe_vorota_prezh"]] = [m1, m2, p1, p2]
     zp = [all(_znak(r[f"{c}_sharpe_razr"], r[f"{c}_sharpe_vorota_prezh"]) for c in ("S1", "S2")) for _, r in so.iterrows()]
+    zo = [all(_znak(r[f"{c}_sharpe_razr"], r[f"{c}_sharpe_vorota"]) for c in ("S1", "S2")) for _, r in so.iterrows()]
     if "znak_oba_sovpali" in so and so["znak_oba_sovpali"].notna().any():
-        for v, a, b in zip(so["variant"], so["znak_oba_sovpali"], zp):
-            if pd.notna(a) and a != "" and int(a) != int(b):
-                raise ValueError(f"{v}: знак по SVOD_OTKRYTIJ.csv ({a}) ≠ знак по прежнему ряду файла ставки ({int(b)})")
+        for v, a, b, o in zip(so["variant"], so["znak_oba_sovpali"], zp, zo):
+            posle = ps.posle_smeny(ryady, v)                      # у открытых после смены знак в SVOD_OTKRYTIJ.csv — по основному ряду
+            if pd.notna(a) and a != "" and int(a) != int(o if posle else b):
+                raise ValueError(f"{v}: знак по SVOD_OTKRYTIJ.csv ({a}) ≠ знак по {'основному' if posle else 'прежнему'} ряду файла ставки ({int(o if posle else b)})")
     so["znak_oba_prezh"] = [int(x) for x in zp]
-    so["znak_oba_sovpali"] = [int(all(_znak(r[f"{c}_sharpe_razr"], r[f"{c}_sharpe_vorota"]) for c in ("S1", "S2"))) for _, r in so.iterrows()]
+    so["znak_oba_sovpali"] = [int(x) for x in zo]
     so["min_vorota"] = so[["S1_sharpe_vorota", "S2_sharpe_vorota"]].min(axis=1)
     so["min_vorota_prezh"] = so[["S1_sharpe_vorota_prezh", "S2_sharpe_vorota_prezh"]].min(axis=1)
     return so

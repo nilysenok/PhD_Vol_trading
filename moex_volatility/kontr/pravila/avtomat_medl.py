@@ -10,8 +10,10 @@ import numpy as np
 
 class _Pozicija:
     def __init__(self, par):
-        (self.e, self.comm, self.sl, self.tp, self.maxh, self.pauza, self.dolya, self.q, self.lvl, zakr, yakor) = par
+        (self.e, self.comm, self.sl, self.tp, self.maxh, self.pauza, self.dolya, self.q, self.lvl, zakr, yakor) = par[:11]
         self.e, self.maxh, self.pauza = int(self.e), int(self.maxh), int(self.pauza)
+        self.lx, self.ln = (float(par[11]), int(par[12])) if len(par) > 12 else (0.0, 0)      # K37: лимитный вход — x и число баров заявки
+        self.zayavka = None    # K37: стоящая заявка [направление, цена, осталось баров, ATR, z] либо None
         self.zakr, self.yakor = zakr > 0.5, yakor > 0.5
         self.p = 0.0           # размер со знаком на конец прошлого бара
         self.napr = 0.0
@@ -74,6 +76,26 @@ class _Pozicija:
             self.otkryt(self.zhdet_vhod, o, self.zhdet_atr, self.zhdet_z, self.bar)
         self.zhdet_vyhod, self.zhdet_vhod = False, 0
 
+    def postavit(self, napr, c, atr, z):
+        """K37: заявка по цене C_t − напр·x·ATR_t на ln следующих баров."""
+        self.zayavka = [int(napr), c - int(napr) * self.lx * atr, self.ln, atr, z]
+
+    def ispolnit_zayavku(self, o, h, l, c):
+        """K37: заявка, стоявшая на баре: исполнена (L ≤ Z; короткая — H ≥ Z) по min(Z, O) (короткая — max) — позиция открыта, доход до закрытия бара; выход на этом баре не проверяется.
+        Не исполнена — бар списан, на последнем баре заявка снимается. Возвращает True, если исполнена."""
+        napr, z, ostalos, atr, zz = self.zayavka
+        if (l <= z) if napr > 0 else (h >= z):
+            tsena = min(z, o) if napr > 0 else max(z, o)
+            self.zayavka = None
+            self.ref = tsena
+            self.otkryt(napr, tsena, atr, zz, self.bar)
+            self.dvizhenie(c)
+            return True
+        self.zayavka[2] = ostalos - 1
+        if self.zayavka[2] == 0:
+            self.zayavka = None
+        return False
+
     def vnutribar(self, o, h, l, c):
         self.held += 1
         long_ = self.napr > 0
@@ -121,7 +143,7 @@ def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, dv=None):
     n = len(C)
     pos, gross, kom = np.zeros(n), np.zeros(n), np.zeros(n)
     s = _Pozicija(par)
-    ispolzuet_atr = s.sl > 0 or s.tp > 0 or s.lvl > 0
+    ispolzuet_atr = s.sl > 0 or s.tp > 0 or s.lvl > 0 or s.lx > 0
     for t in range(a, b):
         s.bar = t
         s.ref = float(C[t - 1]) if t > 0 else float(O[t])
@@ -133,9 +155,11 @@ def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, dv=None):
             s.dividend(float(dv[t]))
         if s.e == 1:
             s.ispolnit_ozhidayushchee(float(O[t]))
-        if s.p != 0.0:
+        stoyala = s.zayavka is not None
+        ispolnena = s.ispolnit_zayavku(float(O[t]), float(H[t]), float(L[t]), float(C[t])) if stoyala else False
+        if s.p != 0.0 and not ispolnena:
             s.vnutribar(float(O[t]), float(H[t]), float(L[t]), float(C[t]))
-        hochet = s.hochet_vyjti(bool(vyh[t]), float(zz[t]))
+        hochet = False if ispolnena else s.hochet_vyjti(bool(vyh[t]), float(zz[t]))
         atr_ok = (not ispolzuet_atr) or (A[t] == A[t] and A[t] > 0)
         atr = float(A[t]) if A[t] == A[t] else 0.0
         mozhno_vojti = s.cool == 0 and bool(dop[t]) and sig[t] != 0 and atr_ok
@@ -146,11 +170,19 @@ def prognat_medlenno(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, dv=None):
             if hochet and s.p != 0.0:
                 s.zakryt()
             if s.p == 0.0 and mozhno_vojti:
-                s.otkryt(int(sig[t]), float(C[t]), atr, float(zz[t]), t)
+                if s.lx > 0:
+                    if not stoyala:
+                        s.postavit(int(sig[t]), float(C[t]), atr, float(zz[t]))
+                else:
+                    s.otkryt(int(sig[t]), float(C[t]), atr, float(zz[t]), t)
         else:
             s.zhdet_vyhod = bool(hochet)
             if (s.p == 0.0 or hochet) and mozhno_vojti:
-                s.zhdet_vhod, s.zhdet_atr, s.zhdet_z = int(sig[t]), atr, float(zz[t])
+                if s.lx > 0:
+                    if not stoyala:
+                        s.postavit(int(sig[t]), float(C[t]), atr, float(zz[t]))
+                else:
+                    s.zhdet_vhod, s.zhdet_atr, s.zhdet_z = int(sig[t]), atr, float(zz[t])
         pos[t] = s.p
         gross[t] = s.g
         kom[t] = abs(s.p - pst) * s.comm if s.yakor else s.k

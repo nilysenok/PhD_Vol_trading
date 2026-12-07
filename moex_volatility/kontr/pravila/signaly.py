@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dannye_tf, dividendy, ibs, indikatory as ik, nedelya, novye_bazy, obem_z, shirota
+from . import dannye_tf, dividendy, ibs, indikatory as ik, nedelya, novye_bazy, obem_z, shirota, sobytie
 
 
 class Ryad:
@@ -201,6 +201,14 @@ def _fil_shirota(ist, sg, p, cl, cs, div=False, den="fajl"):
     return cl & sl, cs & ss
 
 
+def _fil_sobytie(ist, sg, tiker, p, cl, cs):
+    """K37: `dop.sobytie` — вход закрыт в окне дивидендной отсечки бумаги (`sobytie.py`); даты — из таблицы дивидендов источника. Нужен `ist` и тикер, поэтому отдельно от `_fil_dop`."""
+    if p.dop.sobytie is None:
+        return cl, cs
+    sl, ss = sobytie.uslovie(ist, sg, tiker, p.dop.sobytie)
+    return cl & sl, cs & ss
+
+
 def _fil_obem(sg, p, cl, cs):
     o = p.obem
     if o.min_obem is not None:
@@ -283,6 +291,7 @@ def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
     cl, cs, z, valid, per = _usloviya_signala(sg, sid, p, x)
     cl, cs = _fil_dop(sg, p, cl, cs)
     cl, cs = _fil_shirota(ist, sg, p, cl, cs, div, den)
+    cl, cs = _fil_sobytie(ist, sg, ticker, p, cl, cs)
     cl, cs = _fil_obem(sg, p, cl, cs)
     st_l, st_s = ik.vzyat(cl, idx, False).astype(bool), ik.vzyat(cs, idx, False).astype(bool)
     sila_j = np.abs(z) - (p.vhod.porog if p.otbor.sila == "vyhod" else 0.0)

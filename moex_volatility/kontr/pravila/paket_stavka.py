@@ -43,6 +43,12 @@ def opredelenie(bezdiv):
     return "bez_dividendov" if bezdiv else "s_dividendami"
 
 
+def posle_smeny(ryady, vid):
+    """Вариант открыт после смены ряда ставки — по содержимому: его нет в `VOROTA_STAVKA.csv`, и числа его `VOROTA_<id>.csv` (основные столбцы) уже на основном ряде.
+    Открытые до смены (44) — в `VOROTA_STAVKA.csv`; основные столбцы их `VOROTA_<id>.csv` (и `SVOD_OTKRYTIJ.csv`) — прежний ряд."""
+    return not ryady.est(vid)
+
+
 def sharpe_vorota(ryady, vid, bezdiv=False):
     """(S1, S2, S1 прежн., S2 прежн.) на 2022–03.02.2026, закрытие t. Вариант из 44 — из `VOROTA_STAVKA.csv`; открытие № 45+ — из его `VOROTA_<id>.csv`."""
     if ryady.est(vid):

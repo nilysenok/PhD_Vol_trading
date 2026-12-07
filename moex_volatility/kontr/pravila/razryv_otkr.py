@@ -9,7 +9,8 @@ from typing import Optional
 
 import numpy as np
 
-from . import vnutridnevnye as vn
+from . import razryv_indeks as ri, vnutridnevnye as vn
+from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva")
 SILA_SID = {"S1": ("z",), "S2": ("polosa", "polosa_razryva")}      # K30: у S2 добавлено `polosa_razryva`
@@ -24,6 +25,8 @@ class RazryvOtkr:
     vyhod_vremya: Optional[str] = None
     maks: Optional[float] = None            # K36: null | верхняя граница силы сигнала (в хэш при null не входит)
     stop: Optional[float] = None            # K36: null | уровень остановки в долях разрыва (в хэш при null не входит)
+    maks_signalov: Optional[int] = None     # K37: null | не больше стольких бумаг из 17 с сигналом в день (в хэш при null не входит)
+    otnositelno_indeksa: Optional[bool] = None  # K37: null | true — разрыв за вычетом разрыва индекса (в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -34,6 +37,8 @@ DOPUSTIMO = {
     "razryv_otkr.vyhod_vremya": "null (выход по закрытию последнего бара дня) или строка ЧЧ:ММ — начало 10-минутного бара основной сессии, по закрытию которого выход",
     "razryv_otkr.maks": "null или число > porog (K36; только при sila = z либо polosa_razryva) — входа нет, если |z| > maks (z) либо разрыв G вне M ± maks·S (polosa_razryva); граница включена",
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
+    "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
+    "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
 }
 
 
@@ -52,6 +57,9 @@ def proverit(p, imya, v):
     v(r.maks is None or (math.isfinite(r.maks) and r.maks > r.porog), f"{d}.maks: {r.maks!r} (нужно число больше porog = {r.porog!r})")         # K36
     v(r.maks is None or r.sila != "polosa", f"{d}.maks: при sila = polosa не определён")
     v(r.stop is None or (math.isfinite(r.stop) and r.stop > 0), f"{d}.stop: {r.stop!r}")
+    v(r.maks_signalov is None or r.maks_signalov >= 1, f"{d}.maks_signalov: {r.maks_signalov!r} (нужно целое ≥ 1)")      # K37
+    v(r.otnositelno_indeksa is None or r.otnositelno_indeksa is True, f"{d}.otnositelno_indeksa: {r.otnositelno_indeksa!r} (true либо null)")
+    v(r.otnositelno_indeksa is None or r.sila != "polosa", f"{d}.otnositelno_indeksa: при sila = polosa не определено")
 
 
 def polosa_razryva(g, okno):
@@ -68,31 +76,57 @@ def storony(g, m, s, porog):
     return g <= m - porog * s, g >= m + porog * s
 
 
-def signal(vh, d, r):
-    """(длинная, короткая) по дням: оценка по открытию O первого бара дня и дням ≤ D−1."""
+def signal(vh, d, r, ind=None):
+    """(длинная, короткая) по дням: оценка по открытию O первого бара дня и дням ≤ D−1. ind (K37) — ряд индекса 10-минутных баров: нужен при `otnositelno_indeksa`."""
     O = vh.o[d.nach]
+    g = np.log(O / np.r_[np.nan, d.cl[:-1]])
+    sog, rd = True, None
+    if r.otnositelno_indeksa:                                        # K37: g^отн = g − g^инд; знак g противоположен g^отн — сигнала нет
+        if ind is None:
+            raise ValueError("razryv_otkr.otnositelno_indeksa требует ряд индекса")
+        gi, rd = ri.otnositelnye(vh, d, ind)
+        sog = ~(g * (g - gi) < 0)
+        g = g - gi
     if r.sila == "polosa_razryva":                                   # K30: полоса по ряду самих разрывов
-        g = np.log(O / np.r_[np.nan, d.cl[:-1]])
         m, s = polosa_razryva(g, r.okno)
         dl, kr = storony(g, m, s, r.porog)
         if r.maks is not None:                                       # K36: разрыв внутри M ± maks·S (границы включены)
             dl, kr = dl & (g >= m - r.maks * s), kr & (g <= m + r.maks * s)
-        return dl, kr
+        return dl & sog, kr & sog
     if r.sila == "z":
-        z = np.log(O / np.r_[np.nan, d.cl[:-1]]) / vn.sigma_dnej(d.cl, r.okno)
+        z = g / (vn.sigma_dnej(d.cl, r.okno) if rd is None else ri.sigma_ryada(rd, r.okno))
         dl, kr = z < -r.porog, z > r.porog
         if r.maks is not None:                                       # K36: |z| ≤ maks (граница включена)
             dl, kr = dl & (z >= -r.maks), kr & (z <= r.maks)
-        return dl, kr
+        return dl & sog, kr & sog
     sma, sd = vn.polosa(d.cl, r.okno)
     return O <= sma - r.porog * sd, O >= sma + r.porog * sd
 
 
-def sdelki(vh, d, dop, p, e, razgon):
-    """Сделки одной бумаги: вход (e = 0: по открытию первого бара; e = 1: по открытию второго), выход в тот же день — по уровню (раньше), по времени или по закрытию дня."""
+def chislo_signalov(ist, p, div, den, ind):
+    """K37: {календарный день (целые сутки): число бумаг из 17 (имеющихся у источника) с сигналом этой же стратегии} — любой стороны, с `maks`, без самого `maks_signalov`, без фильтров
+    `trend`, `rynok` и разгона; день короче `MIN_BAROV` баров сигнала не даёт, направления — как у набора правил. Общий счёт: результат не зависит от порядка бумаг."""
+    r, est, out = p.razryv_otkr, set(ist.tikery(p.tf_vhoda, den)), {}
+    for t in (b for b in BUMAGI if b in est):
+        vh = ist.ryad(p.tf_vhoda, p.sessii, t, div, den)
+        d = vn.Dni(vh)
+        dl, kr = signal(vh, d, r, ind)
+        for x in vh.t[d.nach[(dl | (kr & (p.napravleniya != "dlinnye"))) & (d.baru >= vn.MIN_BAROV)]] // vn.SUTKI:
+            out[int(x)] = out.get(int(x), 0) + 1
+    return out
+
+
+def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
+    """Сделки одной бумаги: вход (e = 0: по открытию первого бара; e = 1: по открытию второго), выход в тот же день — по уровню (раньше), по времени или по закрытию дня.
+    ind — ряд индекса (`otnositelno_indeksa`), chislo — результат `chislo_signalov` (`maks_signalov`)."""
     r = p.razryv_otkr
-    dl, kr = signal(vh, d, r)
+    dl, kr = signal(vh, d, r, ind)
     kr = kr & (p.napravleniya != "dlinnye")
+    if r.maks_signalov is not None:                                  # K37: сигналов дня больше m — сделок нет ни по одной бумаге
+        if chislo is None:
+            raise ValueError("razryv_otkr.maks_signalov требует число сигналов дня (chislo_signalov)")
+        ok = np.array([chislo.get(int(x), 0) <= r.maks_signalov for x in vh.t[d.nach] // vn.SUTKI], dtype=bool)
+        dl, kr = dl & ok, kr & ok
     out = []
     for k in np.flatnonzero((dl | kr) & (d.baru >= vn.MIN_BAROV)):
         f, l, s = int(d.nach[k]), int(d.kon[k]), (1 if dl[k] else -1)
@@ -131,4 +165,7 @@ def urovni(vh, ie, x, s, U, W):
 
 def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):
     """(pos, gro, kom, sdel) блока для `pokazateli_schet._baru`."""
-    return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz))
+    r = p.razryv_otkr
+    ind = ist.indeks(p.tf_vhoda, p.sessii, den) if r.otnositelno_indeksa else None         # K37
+    chislo = chislo_signalov(ist, p, div, den, ind) if r.maks_signalov is not None else None
+    return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo))

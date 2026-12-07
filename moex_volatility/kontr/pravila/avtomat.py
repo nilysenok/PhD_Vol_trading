@@ -22,7 +22,8 @@ def parametry(p, e, comm, zakr=False, yakor=False):
     ch = y.chastichnyj
     return np.array([e, comm, y.stop_atr or 0.0, y.cel_atr or 0.0, y.max_bar or 0, y.pauza,
                      y.srednyaya.doliya if y.srednyaya.tip == "doliya" else 0.0,
-                     ch.doliya if ch else 0.0, ch.uroven_atr if ch else 0.0, 1.0 if zakr else 0.0, 1.0 if yakor else 0.0])
+                     ch.doliya if ch else 0.0, ch.uroven_atr if ch else 0.0, 1.0 if zakr else 0.0, 1.0 if yakor else 0.0,
+                     *([] if p.vhod_limit is None else [p.vhod_limit.x, float(p.vhod_limit.dnej)])])      # K37: при `vhod_limit` ещё x и dnej (индексы 11, 12); иначе вектор прежний, из 11 чисел
 
 
 @njit(cache=True)
@@ -57,7 +58,15 @@ def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, d
     lvl = par[8]
     zakr = par[9] > 0.5
     yakor = par[10] > 0.5
-    use_atr = sl_m > 0 or tp_m > 0 or lvl > 0
+    lim_x = par[11] if par.shape[0] > 12 else 0.0            # K37: лимитный вход — x (в долях ATR) и число баров действия заявки
+    lim_n = int(par[12]) if par.shape[0] > 12 else 0
+    limit = lim_x > 0.0
+    ld = 0                                                   # направление стоящей заявки (0 — заявки нет), её цена, оставшиеся бары, ATR и z бара сигнала
+    lz = 0.0
+    lleft = 0
+    l_ae = 0.0
+    l_z0 = 0.0
+    use_atr = sl_m > 0 or tp_m > 0 or lvl > 0 or limit
     p = 0.0
     dirn = 0.0
     ep = 0.0
@@ -122,7 +131,41 @@ def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, d
                 l1 = ep + dirn * lvl * ae
             pend_exit = False
             pend_dir = 0
-        if p != 0.0:
+        stoyala = ld != 0                                    # K37: заявка стояла на этом баре (новая заявка — не раньше следующего)
+        fill = False
+        if stoyala:
+            if ld > 0:
+                kosn = L[t] <= lz
+            else:
+                kosn = H[t] >= lz
+            if kosn:                                         # исполнена по цене заявки, при открытии за ней — по открытию; выход на этом баре не проверяется
+                pr = min(lz, O[t]) if ld > 0 else max(lz, O[t])
+                p = float(ld)
+                dirn = p
+                k += comm
+                tg = 0.0
+                tk = comm
+                tbar = t
+                tdir = p
+                intr = True
+                ep = pr
+                ae = l_ae
+                z0 = l_z0
+                held = 0
+                half = False
+                slv = ep - dirn * sl_m * ae
+                tpv = ep + dirn * tp_m * ae
+                l1 = ep + dirn * lvl * ae
+                x = p * np.log(C[t] / pr)
+                g += x
+                tg += x
+                fill = True
+                ld = 0
+            else:
+                lleft -= 1
+                if lleft == 0:
+                    ld = 0
+        if p != 0.0 and not fill:
             held += 1
             if dirn > 0:
                 hit_sl = sl_m > 0 and L[t] <= slv
@@ -175,7 +218,7 @@ def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, d
                 tg += x
         last = zakr and t == b - 1
         want = False
-        if p != 0.0:
+        if p != 0.0 and not fill:
             if vyh[t]:
                 want = True
             elif maxh > 0 and held >= maxh:
@@ -204,7 +247,14 @@ def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, d
                     ntr = _zapis(tr, ntr, tbar, tdir, tg, tk)
                     intr = False
                     p = 0.0
-                if p == 0.0 and cool == 0 and dop[t] and sig[t] != 0 and ok_atr:
+                if limit:                                    # K37: вместо входа по рынку — заявка Z = C_t − dir·x·ATR_t на lim_n следующих баров
+                    if p == 0.0 and cool == 0 and dop[t] and sig[t] != 0 and ok_atr and not stoyala:
+                        ld = int(sig[t])
+                        lz = C[t] - ld * lim_x * A[t]
+                        lleft = lim_n
+                        l_ae = A[t]
+                        l_z0 = zz[t]
+                elif p == 0.0 and cool == 0 and dop[t] and sig[t] != 0 and ok_atr:
                     p = float(sig[t])
                     dirn = p
                     k += comm
@@ -225,9 +275,17 @@ def _prognat(O, H, L, C, A, sig, vyh, zz, dop, a, b, par, pos, gross, kom, tr, d
                 if want:
                     pend_exit = True
                 if (p == 0.0 or want) and cool == 0 and dop[t] and sig[t] != 0 and ok_atr:
-                    pend_dir = int(sig[t])
-                    pend_ae = A[t] if A[t] == A[t] else 0.0
-                    pend_z0 = zz[t]
+                    if limit:                                # K37: заявка со следующего бара (выход, если он ждёт, исполнится по открытию раньше)
+                        if not stoyala:
+                            ld = int(sig[t])
+                            lz = C[t] - ld * lim_x * A[t]
+                            lleft = lim_n
+                            l_ae = A[t]
+                            l_z0 = zz[t]
+                    else:
+                        pend_dir = int(sig[t])
+                        pend_ae = A[t] if A[t] == A[t] else 0.0
+                        pend_z0 = zz[t]
         pos[t] = p
         gross[t] = g
         kom[t] = abs(p - pst) * comm if yakor else k

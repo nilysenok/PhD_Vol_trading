@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, variant_proverki as vp, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -99,6 +99,7 @@ class Dop:
     obem_z: Optional[oz.ObemZ] = None           # K35: в хэш при null не входит
     ibs: Optional[ib.Ibs] = None                # K36: в хэш при null не входит
     shirota: Optional[sh.Shirota] = None        # K36: в хэш при null не входит
+    sobytie: Optional[sb.Sobytie] = None        # K37: в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -168,6 +169,7 @@ class Pravila:
     razryv_otkr: Optional[ro.RazryvOtkr] = None  # K28: null | разрыв на открытии (`razryv_otkr.py`); в хэш при null не входит
     impuls: Optional[ip.Impuls] = None      # K35: null | импульс первых часов (`impuls.py`); в хэш при null не входит
     lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
+    vhod_limit: Optional[lm.VhodLimit] = None  # K37: null | лимитный вход дневного автомата (`limit.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -232,7 +234,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ib.DOPUSTIMO, **sh.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ib.DOPUSTIMO, **sh.DOPUSTIMO, **vp.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 

@@ -1,0 +1,26 @@
+{
+  "id": "AB09",
+  "opisanie": "AB09 (sobytie): на базе I06 (относительно индекса: окно 50, порог 2,0, время 5, тренд 200; рынок — индекс выше 200-дневной средней) плюс dop.sobytie do 3, posle 3; ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`",
+  "semejstvo": "sobytie",
+  "ogovorka": "дневной вариант событийного фильтра: см. оговорку KARTOCHKA_24",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"sobytie": {"do": 3, "posle": 3}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"sobytie": {"do": 3, "posle": 3}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
