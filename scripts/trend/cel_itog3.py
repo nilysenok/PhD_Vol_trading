@@ -12,6 +12,7 @@ import cel_bd as BD  # noqa: E402
 import cel_dannye as D  # noqa: E402
 import cel_itog2_calc as C2  # noqa: E402
 import cel_itog3_calc as C3  # noqa: E402
+import cel_itog3_dev as DV  # noqa: E402
 import cel_itog3_doc as DOC  # noqa: E402
 import cel_itog_calc as CALC  # noqa: E402
 import cel_itog_lib as L  # noqa: E402
@@ -91,7 +92,8 @@ def make_ctx(inp, reestr, kr):
     keys = (K.MAIN, "2022_2025")
     loader = lambda r: L.load_pair(r["num"], r, inp["root"])  # noqa: E731
     return {**inp, "attempts": attempts, "att_lines": att_lines, "kr": kr, "cnt": SV.sign_rows(reestr, rows)[0], "twin": twin_num(rows, inp["row"]),
-            "dsr": SVODK.dsr_best(num, rows, loader, kr, attempts), "epy": {s: {k: C2.entries_per_ticker_year(wc[s], k) for k in keys} for s in K.STRATS},
+            "dsr": SVODK.dsr_best(num, rows, loader, kr, attempts), "dsr_ref": DV.dsr_distinct(num, rows, loader, kr, attempts), "dev": DV.dev_pair(reestr, inp["row"], D.read_rate("razrabotka")),
+            "expo_y": {s: DV.expo_by_period(wc[s], L.PERIODS) for s in K.STRATS}, "epy": {s: {k: C2.entries_per_ticker_year(wc[s], k) for k in keys} for s in K.STRATS},
             "years": {s: L.period_rows(wc[s], wn[s], kr) for s in K.STRATS}, "wo_c": {k: C3.without_pair(wc, kr, k) for k in keys}, "wo_n": C3.without_pair(wn, kr, K.MAIN)}
 
 

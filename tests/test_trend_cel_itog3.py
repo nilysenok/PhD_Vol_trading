@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "trend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_bd as BD  # noqa: E402
 import cel_itog3 as I3  # noqa: E402
+import cel_itog3_dev as DV  # noqa: E402
 import cel_itog3_calc as C3  # noqa: E402
 import cel_itog3_doc as DOC  # noqa: E402
 import cel_itog_calc as CALC  # noqa: E402
@@ -230,3 +231,93 @@ def test_nomer_current_files_best_dv_is_independent_minimum():
     assert I3.inputs()["num"] == best_dv_independent() and I3.inputs(29)["num"] == 29
     with pytest.raises(SystemExit):
         I3.inputs(999)
+
+
+# ───────────── Л39: экспозиция по годам, разработка той же точки, DSR по разным точкам ─────────────
+YEARS = [(str(y), f"{y}-01-01", f"{y}-12-31") for y in range(2022, 2026)]
+
+
+def check_expo_years(fn):
+    """Известный ответ: позиция только в 2023 году — экспозиция 2023 = 100 %, остальных лет 0."""
+    got = fn(all_2023(), YEARS)
+    assert got == [0.0, 100.0, 0.0, 0.0], got
+
+
+def test_expo_by_year_known_answer():
+    check_expo_years(DV.expo_by_period)
+    half = wide(lambda d: np.zeros(len(d)), lambda d: ((d.year == 2024) & (d.month <= 6)).astype(float))
+    e = DV.expo_by_period(half, YEARS)
+    assert e[0] == 0.0 and 45 < e[2] < 55 and e[3] == 0.0                                       # полгода в позиции — около половины сессий года
+
+
+def test_mutation_expo_over_whole_period():
+    mutant = lambda w, periods: DV.expo_by_period(w, [("всё", "2022-01-01", "2025-12-31")]) * len(periods)  # noqa: E731
+    assert caught(check_expo_years, mutant)
+
+
+def reestr_two():
+    cols = ["name", "sharpe", "ret_k", "expo", "tpy_k", "dd", "wr_t", "mera_k"]
+    return pd.DataFrame([["X+dv", 1.5, 20.0, 40.0, 8.0, -10.0, 50.0, 0.3], ["X", 0.5, 5.0, 10.0, 2.0, -30.0, 40.0, 0.9]], columns=cols)
+
+
+def check_dev_row(fn):
+    """Известный ответ: показатели разработки точки `X+dv` — из её строки (не из строки основы `X` без дивидендов); двойник `+exd` без строки — строка `+dv` с пометкой; чужой — None."""
+    r, nm, note = fn(reestr_two(), "X+dv")
+    assert nm == "X+dv" and r["sharpe"] == 1.5 and note == ""
+    r, nm, note = fn(reestr_two(), "X+exd")
+    assert nm == "X+dv" and r["sharpe"] == 1.5 and "+dv" in note
+    assert fn(reestr_two(), "Y+dv")[0] is None
+
+
+def test_dev_row_is_the_point_own_row():
+    check_dev_row(DV.find_point)
+    assert DV.row_values(reestr_two().iloc[0], "S3")["mera_k"] == pytest.approx(0.3)
+
+
+def test_mutation_dev_row_of_base_without_dividends():
+    mutant = lambda re, name: DV.find_point(re, name[: -len("+dv")] if name.endswith("+dv") else name)  # noqa: E731
+    assert caught(check_dev_row, mutant)
+
+
+def test_ratio_known_answers():
+    assert DV.ratio(0.5, 1.0) == 0.5 and DV.ratio(0.5, 0.0) is None and DV.ratio(0.5, -1.0) is None and DV.ratio(None, 1.0) is None
+
+
+def test_dev_series_absent_gives_note_not_recompute(tmp_path):
+    """Нет рядов разработки точки — `years` None (в документе «ряды разработки не сохранены»), строка реестра при этом печатается."""
+    d = DV.dev_point(reestr_two(), "X+dv", "S3", KR, root=tmp_path)
+    assert d["years"] is None and d["vals"]["sharpe"] == 1.5
+    assert DV.dev_point(reestr_two(), "Z", "S3", KR, root=tmp_path)["vals"] is None
+
+
+def test_distinct_trials_counts_repeated_point_once():
+    rows = [{"s3": "a", "S3_sharpe": "1.0"}, {"s3": "a", "S3_sharpe": "1.0"}, {"s3": "b", "S3_sharpe": "3.0"}]
+    assert DV.distinct_trials(rows, "S3") == [1.0, 3.0]                                         # повтор закреплённой точки — один раз
+
+
+def test_itog3_current_sections_dev_and_expo_and_dsr_ref(tmp_path):
+    ctx, text, _ = run_cmd(tmp_path)
+    check_width(text)
+    assert "## 6. Тот же вариант на разработке (2015–2021)" in text and "Справочно (замечание П22)" in text and "эксп %" in text
+    rows = ctx["rows"]
+    allsh = [float(r["S3_sharpe"]) for r in rows]
+    assert ctx["dsr"][0][2]["var"] == pytest.approx(float(np.var(allsh, ddof=1)))                # прежний счёт — по строкам открытий, не менялся
+    assert ctx["dsr_ref"][0][2]["var"] == pytest.approx(float(np.var(DV.distinct_trials(rows, "S3"), ddof=1)))
+    assert len(DV.distinct_trials(rows, "S3")) < len(rows)
+    reestr = pd.read_csv(R.REESTR).set_index("name")
+    for s in K.STRATS:                                                                           # показатели разработки — из строки реестра ЭТОЙ точки
+        name = ctx["row"][s.lower()]
+        assert ctx["dev"][s]["vals"]["sharpe"] == float(reestr.loc[name, "sharpe"]) and ctx["dev"][s]["vals"]["expo"] == float(reestr.loc[name, "expo"])
+    y = ctx["expo_y"]["S4"]
+    assert len(y) == 5 and all(x is not None for x in y) and ctx["dev"]["S4"]["years"] is not None and len(ctx["dev"]["S4"]["expo"]) == 7
+
+
+def test_itog3_twin_exd_without_registry_row_does_not_fail(tmp_path):
+    rows = pd.read_csv(R.CEL / "vorota.csv")
+    ex = rows[rows["s4"].str.endswith("+exd")]
+    if ex.empty:
+        pytest.skip("двойников exd нет")
+    num = int(ex.iloc[-1]["num"])
+    ctx, text, _ = run_cmd(tmp_path, num)
+    check_width(text)
+    assert "## 6. Тот же вариант на разработке" in text and ctx["num"] == num
