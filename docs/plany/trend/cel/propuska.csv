@@ -73,3 +73,7 @@ data,s3,s4,proveril
 2026-12-07,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv,П27
 2026-12-07,S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv,П27
 2026-12-07,S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd,S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd,П27
+2026-12-07,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv,П29
+2026-12-07,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv,S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv,П29
+2026-12-07,S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv,П29
+2026-12-07,S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv,S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv,П29
