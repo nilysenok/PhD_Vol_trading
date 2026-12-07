@@ -73,7 +73,44 @@ KLYUCHI_DO_K25 = frozenset({"tf_signala", "tf_vhoda", "sessii", "napravleniya", 
                             "dop", "vyhod", "otbor", "parametry", "ansambl"})      # поля Pravila на коммите 691ffa985 (до K25)
 
 
-DOP_V_HESHE_DO_K25 = frozenset({"rezhim_vol_max", "serija"})   # ключи dop, входившие в хэш и при null на коммите 691ffa985; остальные (K16+) — только при не-null
+KLYUCHI_BLOKOV_DO_K25 = {     # ключи вложенных блоков, входившие в хэш и при null на коммите 691ffa985; остальные (K16+) — только при не-null
+    "vhod": frozenset({"okno", "porog", "razvorot", "baza", "beta_okno", "gruppy"}),
+    "trend": frozenset({"rezhim", "tf", "okno", "naklon", "adx_okno", "adx_porog"}),
+    "obem": frozenset({"min_obem", "max_obem", "oborot"}),
+    "rynok": frozenset({"rezhim", "tf", "okno"}),
+    "dop": frozenset({"rezhim_vol_max", "serija"}),
+    "vyhod": frozenset({"srednyaya", "max_bar", "stop_atr", "cel_atr", "atr_okno", "pauza", "chastichnyj"}),
+    "otbor": frozenset({"n_sil", "sila", "pribylnost"}),
+    "parametry": frozenset({"rezhim", "setka", "kriterij", "okno_let"}),
+}
+
+
+PODBLOKI_DO_K25 = {      # ключи вложенных в блоки словарей на коммите 691ffa985
+    "vyhod.srednyaya": frozenset({"tip", "z", "doliya"}), "vyhod.chastichnyj": frozenset({"doliya", "uroven_atr"}),
+    "otbor.pribylnost": frozenset({"okno_let", "min_summa"}), "obem.min_obem": frozenset({"okno", "doli"}),
+    "obem.max_obem": frozenset({"okno", "doli"}), "obem.oborot": frozenset({"okno", "min_rub"}),
+    "dop.serija": frozenset({"n", "k"}), "dop.cena_z": frozenset({"okno", "porog"}),
+}
+
+
+def ubrat_novye_null(d_sid):
+    """Из любого блока (и вложенного словаря) убирает ключи вне состава до K25 со значением null; не-null остаётся."""
+    izvestnye = {**KLYUCHI_BLOKOV_DO_K25, **PODBLOKI_DO_K25}
+
+    def obhod(x, put):
+        if not isinstance(x, dict):
+            return
+        izv = izvestnye.get(put)
+        if izv is not None:
+            for k in [k for k in x if k not in izv and x[k] is None]:
+                del x[k]
+        for k, val in x.items():
+            obhod(val, f"{put}.{k}")
+
+    for blok in KLYUCHI_BLOKOV_DO_K25:
+        obhod(d_sid[blok], blok)
+
+
 
 def novye_bloki(d_sid):
     """Ключи правил стратегии, которых не было до K25 (rang, razryv_div, ...)."""
@@ -94,9 +131,7 @@ def hesh_do_k25(v):
             del d[sid][k]
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
-        for k in [k for k in d[sid]["dop"] if k not in DOP_V_HESHE_DO_K25]:     # ключ, которого не было до K25: null (умолчание) не входит в хэш, не-null входит
-            if d[sid]["dop"][k] is None:
-                del d[sid]["dop"][k]
+        ubrat_novye_null(d[sid])        # ключ, которого не было до K25: null (умолчание) не входит в хэш, не-null входит
         if d[sid]["vhod"].get("beta_okno") == variant.proverka_k21.BETA_OKNO:
             del d[sid]["vhod"]["beta_okno"]
         if not d[sid]["vhod"].get("gruppy"):

@@ -1,4 +1,4 @@
-"""K36: проверка и хэш полей блока `dop` варианта — вынесено из `variant.py` (файл кода ≤ 500 строк).
+"""K36 (K38: + `otbor.oborot`, `razryv_otkr.otn_10`): проверка и хэш полей блока `dop` варианта — вынесено из `variant.py` (файл кода ≤ 500 строк).
 
 `proverit_dop` — допуски `dop.*` (прежние `rezhim_vol_*`, `serija` без изменений; новые `ibs`, `shirota`); `ochistit` — убирает из описания варианта (и хэша) новые поля со значением `null`,
 чтобы хэши прежних вариантов не менялись: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop`.
@@ -6,7 +6,7 @@
 from . import ibs, limit, shirota, sobytie
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa")
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10")
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO}      # K37: описания новых полей `vhod_limit.*`, `dop.sobytie.*` (подмешиваются в `variant.DOPUSTIMO`)
 
 
@@ -30,6 +30,8 @@ def ochistit(d):
         dop, blok = d[s]["dop"], d[s].get("razryv_otkr")
         if d[s].get("vhod_limit", 0) is None:                         # K37
             del d[s]["vhod_limit"]
+        if d[s]["otbor"].get("oborot", 0) is None:                    # K38
+            del d[s]["otbor"]["oborot"]
         for k in NULEVYE_DOP:
             if dop.get(k, 0) is None:
                 del dop[k]

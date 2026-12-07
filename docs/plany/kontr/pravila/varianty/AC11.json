@@ -1,0 +1,24 @@
+{
+  "id": "AC11",
+  "opisanie": "AC11 (otbor_oborot): X11 (разрыв на открытии, ТФ 10m, обе стороны; S1 z okno 20, порог 2,0; S2 polosa_razryva okno 60, порог 2,0; cel 0,5, иначе закрытие дня) плюс отбор по обороту okno 250, n 8, storona verh; `den = osnovnaya`",
+  "semejstvo": "otbor_oborot",
+  "ogovorka": "вариант отбора бумаг по обороту: см. оговорку KARTOCHKA_25",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 2.0, "cel": 0.5, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "otbor": {"oborot": {"okno": 250, "n": 8, "storona": "verh"}},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_razryva", "okno": 60, "porog": 2.0, "cel": 0.5, "vyhod_vremya": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "otbor": {"oborot": {"okno": 250, "n": 8, "storona": "verh"}},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

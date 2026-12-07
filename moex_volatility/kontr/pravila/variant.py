@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -137,6 +137,7 @@ class Otbor:
     n_sil: Optional[int] = None
     sila: str = "z"
     pribylnost: Optional[Pribylnost] = None
+    oborot: Optional[ob.Oborot] = None          # K38: null | отбор по рангу оборота (`oborot.py`); в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -234,7 +235,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ib.DOPUSTIMO, **sh.DOPUSTIMO, **vp.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **vp.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 
@@ -300,7 +301,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v), ob.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -466,8 +467,7 @@ def _bez_novyh_umolchanij(d):
         if d[sid].get("ansambl") is None:           # K18
             d[sid].pop("ansambl", None)
     if d.get("dividendy") is False: del d["dividendy"]
-    if d.get("den") == "fajl":                      # K17
-        del d["den"]
+    if d.get("den") == "fajl": del d["den"]         # K17
     return d
 
 

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .. import metriki
-from . import ansambl, avtomat, impuls, lozhnyj_proboj, nochnoj, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant
+from . import ansambl, avtomat, impuls, lozhnyj_proboj, nochnoj, oborot, otbor_bumag, pokazateli, rang_schet, razryv_div_schet, razryv_otkr, sborka_zagruzka, signaly, variant
 
 ISPOLNENIYA = {0: "zakrytie_t", 1: "otkrytie_t1"}
 KOMISSIYA = metriki.KOMISSIYA
@@ -131,6 +131,7 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
         nabory = {t: nab(t, 0) for t in bumagi}
         dop = otbor_bumag.maska_n_sil([nabory[t].t for t in bumagi], [nabory[t].sig for t in bumagi], [nabory[t].sila for t in bumagi],
                                       [(razgon, vh[t].n) for t in bumagi], p.otbor.n_sil)
+        dop = oborot.k_maske(ist, p, bumagi, [vh[t].t for t in bumagi], dop, den)          # K38: `otbor.oborot` (null — без изменений)
         for t, d in zip(bumagi, dop):
             for e in es:
                 x = avtomat.zapusk(nabory[t], d, razgon, vh[t].n, par[e])
@@ -157,6 +158,7 @@ def _baru(ist, sid, p, es, per, bumagi, comm, yakor, razgon, nach, vybory=None, 
                 nb = {t: nab(t, kb[t]) for t in torg}
                 dop = otbor_bumag.maska_n_sil([nb[t].t for t in torg], [nb[t].sig for t in torg], [nb[t].sila for t in torg],
                                               [rng[t] for t in torg], p.otbor.n_sil)
+                dop = oborot.k_maske(ist, p, torg, [nb[t].t for t in torg], dop, den)
                 for t, d in zip(torg, dop):
                     a, b = rng[t]
                     if b <= a:

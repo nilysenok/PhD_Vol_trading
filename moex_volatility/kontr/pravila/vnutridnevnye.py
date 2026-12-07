@@ -10,7 +10,7 @@ import re
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-from . import signaly
+from . import oborot, signaly
 
 SUTKI = 86400 * 10 ** 9
 MINUTA = 60 * 10 ** 9
@@ -104,6 +104,8 @@ def dopusk(ist, vh, tiker, p, div, den):
     """(длинная, короткая) по барам: `trend` и `rynok` теми же функциями дневного сигнала; дневной ряд виден барам дня D по дню D−1 (K14)."""
     ok_l, ok_s = signaly._fil_trend(ist, vh, tiker, p, div, den)
     rn = signaly._fil_rynok(ist, vh, p, den)
+    if p.otbor.oborot is not None:                                   # K38: `otbor.oborot` — допуск по рангу оборота (только razryv_otkr, `oborot.proverit`)
+        rn = rn & oborot.maska(ist, p, tiker, vh.t, den)
     return ok_l & rn, ok_s & rn
 
 

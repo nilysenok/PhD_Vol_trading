@@ -27,6 +27,7 @@ class RazryvOtkr:
     stop: Optional[float] = None            # K36: null | уровень остановки в долях разрыва (в хэш при null не входит)
     maks_signalov: Optional[int] = None     # K37: null | не больше стольких бумаг из 17 с сигналом в день (в хэш при null не входит)
     otnositelno_indeksa: Optional[bool] = None  # K37: null | true — разрыв за вычетом разрыва индекса (в хэш при null не входит)
+    otn_10: Optional[bool] = None           # K38: null | true — разрыв относительно индекса на баре 10:00 (в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -39,6 +40,8 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
+    "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
+                          "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
 
 
@@ -60,6 +63,9 @@ def proverit(p, imya, v):
     v(r.maks_signalov is None or r.maks_signalov >= 1, f"{d}.maks_signalov: {r.maks_signalov!r} (нужно целое ≥ 1)")      # K37
     v(r.otnositelno_indeksa is None or r.otnositelno_indeksa is True, f"{d}.otnositelno_indeksa: {r.otnositelno_indeksa!r} (true либо null)")
     v(r.otnositelno_indeksa is None or r.sila != "polosa", f"{d}.otnositelno_indeksa: при sila = polosa не определено")
+    v(r.otn_10 is None or r.otn_10 is True, f"{d}.otn_10: {r.otn_10!r} (true либо null)")                                   # K38
+    v(r.otn_10 is None or (r.sila != "polosa" and r.otnositelno_indeksa is None and r.maks is None and r.stop is None),
+      f"{d}.otn_10: при sila = polosa, otnositelno_indeksa, maks, stop не определено")
 
 
 def polosa_razryva(g, okno):
@@ -76,8 +82,22 @@ def storony(g, m, s, porog):
     return g <= m - porog * s, g >= m + porog * s
 
 
+def signal_10(vh, d, r, ind):
+    """K38: (длинная, короткая) при `otn_10`: оценка g^отн на баре 10:00 (открытия бумаги и индекса) по прошлым дням; NaN — сигнала нет. Знак стороны — как у разрыва: ниже — длинная."""
+    if ind is None:
+        raise ValueError("razryv_otkr.otn_10 требует ряд индекса")
+    _, g, rd = ri.razryv_10(vh, d, ind)
+    if r.sila == "polosa_razryva":
+        m, s = polosa_razryva(g, okno=r.okno)                        # (именованный аргумент: мутанты K30 ищут строку вызова в `signal` по тексту)
+        return storony(g, m, s, r.porog)
+    z = g / ri.sigma_ryada(x=rd, okno=r.okno)                       # (именованные аргументы: прежние мутанты K37 ищут строку вызова в `signal` по тексту)
+    return z < -r.porog, z > r.porog
+
+
 def signal(vh, d, r, ind=None):
-    """(длинная, короткая) по дням: оценка по открытию O первого бара дня и дням ≤ D−1. ind (K37) — ряд индекса 10-минутных баров: нужен при `otnositelno_indeksa`."""
+    """(длинная, короткая) по дням: оценка по открытию O первого бара дня и дням ≤ D−1. ind (K37) — ряд индекса 10-минутных баров: нужен при `otnositelno_indeksa` и `otn_10` (K38, бар 10:00)."""
+    if r.otn_10:
+        return signal_10(vh, d, r, ind)
     O = vh.o[d.nach]
     g = np.log(O / np.r_[np.nan, d.cl[:-1]])
     sog, rd = True, None
@@ -128,9 +148,12 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         ok = np.array([chislo.get(int(x), 0) <= r.maks_signalov for x in vh.t[d.nach] // vn.SUTKI], dtype=bool)
         dl, kr = dl & ok, kr & ok
     out = []
+    b10, g10 = (ri.razryv_10(vh, d, ind)[:2]) if r.otn_10 else (None, None)
     for k in np.flatnonzero((dl | kr) & (d.baru >= vn.MIN_BAROV)):
         f, l, s = int(d.nach[k]), int(d.kon[k]), (1 if dl[k] else -1)
-        if f < razgon or not dop[0 if s > 0 else 1][f]:
+        if r.otn_10:                                                 # K38: решение на баре 10:00 (P — его открытие), вход — он сам либо следующий бар того же дня
+            f = int(b10[k])
+        if f < razgon or not dop[0 if s > 0 else 1][f] or (r.otn_10 and e == 1 and f + 1 > l):
             continue
         ie = f if e == 0 else f + 1
         x = l if r.vyhod_vremya is None else vn.bar_vremeni(d, k, vn.vremya(r.vyhod_vremya))
@@ -139,26 +162,26 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         cp = d.cl[k - 1]
         U = W = None
         if r.cel is not None:
-            U = vh.o[f] + r.cel * (cp - vh.o[f])
+            U = vh.o[f] * math.exp(-r.cel * g10[k]) if r.otn_10 else vh.o[f] + r.cel * (cp - vh.o[f])
         if r.stop is not None:                                       # K36: W = O·(1 − s·stop·|g|), g = O / C(D−1) − 1
             W = vh.o[f] * (1.0 - s * r.stop * abs(vh.o[f] / cp - 1.0))
-        hit = urovni(vh, ie, x, s, U, W)
+        hit = urovni(vh, ie, x, s, U, W, 1 if r.otn_10 else 0)
         if hit is not None:
             ix, px = hit
         out.append((ie, vh.o[ie], ix, px, s))
     return out
 
 
-def urovni(vh, ie, x, s, U, W):
-    """(бар, цена) первого срабатывания в барах ie…x: остановка W — с бара ie+1 и раньше цели U (бар открылся за W — по открытию, иначе по W); цель U — с бара ie
-    (бар открылся не хуже U — по открытию, иначе по U); None — ни один не сработал. U, W = None — уровня нет."""
+def urovni(vh, ie, x, s, U, W, sdvig_U=0):
+    """(бар, цена) первого срабатывания в барах ie…x: остановка W — с бара ie+1 и раньше цели U (бар открылся за W — по открытию, иначе по W); цель U — с бара ie + sdvig_U
+    (K38: у `otn_10` sdvig_U = 1 — с бара после бара входа; бар открылся не хуже U — по открытию, иначе по U); None — ни один не сработал. U, W = None — уровня нет."""
     for b in range(ie, x + 1):
         if W is not None and b > ie:
             if s * (vh.o[b] - W) <= 0:
                 return b, vh.o[b]
             if vh.l[b] <= W if s > 0 else vh.h[b] >= W:
                 return b, W
-        if U is not None and (vh.h[b] >= U if s > 0 else vh.l[b] <= U):
+        if U is not None and b >= ie + sdvig_U and (vh.h[b] >= U if s > 0 else vh.l[b] <= U):
             return b, (vh.o[b] if s * (vh.o[b] - U) >= 0 else U)
     return None
 
@@ -166,6 +189,6 @@ def urovni(vh, ie, x, s, U, W):
 def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):
     """(pos, gro, kom, sdel) блока для `pokazateli_schet._baru`."""
     r = p.razryv_otkr
-    ind = ist.indeks(p.tf_vhoda, p.sessii, den) if r.otnositelno_indeksa else None         # K37
+    ind = ist.indeks(p.tf_vhoda, p.sessii, den) if r.otnositelno_indeksa or r.otn_10 else None         # K37, K38
     chislo = chislo_signalov(ist, p, div, den, ind) if r.maks_signalov is not None else None
     return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo))
