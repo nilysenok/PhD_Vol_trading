@@ -229,7 +229,7 @@ def test_osobye_stroki():
 def test_spisok_kartochki_kruga_2():
     k = json.loads((VAR / "KARTOCHKA_2.json").read_text(encoding="utf-8"))
     assert k == {"karta": 2, "varianty": IDS, "popytka_nachalo": 69}
-    assert sorted(p.stem for p in VAR.glob("B*.json")) == IDS
+    assert sorted(p.stem for p in VAR.glob("B[0-9][0-9].json")) == IDS
 
 
 def test_myutanty_kartochki_pojmany():

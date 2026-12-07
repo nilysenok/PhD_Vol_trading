@@ -166,7 +166,7 @@ def test_kartochka_ravna_stroke_tablicy_i_gruzitsya(vid):
 def test_spisok_kartochki_kruga_1():
     k = json.loads((VAR / "KARTOCHKA_1.json").read_text(encoding="utf-8"))
     assert k == {"karta": 1, "varianty": [f"A{i:02d}" for i in range(1, 35)], "popytka_nachalo": 1}
-    assert sorted(p.stem for p in VAR.glob("A*.json")) == k["varianty"]
+    assert sorted(p.stem for p in VAR.glob("A[0-9][0-9].json")) == k["varianty"]
 
 
 def test_myutanty_kartochki_pojmany():

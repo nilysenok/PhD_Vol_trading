@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from moex_volatility.kontr.pravila import svod_semejstv as sv
+from moex_volatility.kontr.pravila import paket_stavka as ps, svod_semejstv as sv
 
 PRAVILA = Path(__file__).resolve().parents[1] / "docs" / "plany" / "kontr" / "pravila"
 
@@ -28,9 +28,19 @@ def sintetika(tmp_path):
     # круг 2 (есть _bezdiv): b1 — min4 0,55, но «мало сделок» у одной строки
     _krug([("b1", "zakrytie_t", 0.9, 0.8, 1), ("b1", "otkrytie_t1", 0.55, 0.6, 0)]).to_csv(tmp_path / "KRUG_2.csv", index=False)
     (tmp_path / "KRUG_2_bezdiv.csv").write_text("variant\n", encoding="utf-8")
-    pd.DataFrame([("a1", 1, 1, 0.2, 0.3), ("b1", 2, 0, -0.4, 0.5)],
-                 columns=["variant", "krug_razrabotki", "znak_oba_sovpali", "S1_sharpe_vorota", "S2_sharpe_vorota"]).to_csv(
+    # SVOD_OTKRYTIJ.csv — прежний ряд ставки; VOROTA_STAVKA.csv — основной (K32b) и прежний ряд
+    pd.DataFrame([("a1", 1, 1, 0.2, 0.3, 0.9, 0.8), ("b1", 2, 0, -0.4, 0.5, 0.9, 0.8)],
+                 columns=["variant", "krug_razrabotki", "znak_oba_sovpali", "S1_sharpe_vorota", "S2_sharpe_vorota", "S1_sharpe_razr", "S2_sharpe_razr"]).to_csv(
         tmp_path / "SVOD_OTKRYTIJ.csv", index=False)
+    stavka(tmp_path, [("a1", 0.25, 0.35, 0.2, 0.3), ("b1", -0.35, 0.55, -0.4, 0.5)])
+
+
+def stavka(kat, stroki):
+    """VOROTA_STAVKA.csv: (вариант, S1 осн., S2 осн., S1 прежн., S2 прежн.), период osn, закрытие t, с дивидендами."""
+    pd.DataFrame([(v, "s_dividendami", "zakrytie_t", "osn", a, b, 1.0, 0, c, d, 1.0, 0) for v, a, b, c, d in stroki],
+                 columns=["variant", "opredelenie", "ispolnenie", "period", "S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "mera", "planka",
+                          "S1_sharpe_izbytochnyj_prezhnyaya_stavka", "S2_sharpe_izbytochnyj_prezhnyaya_stavka", "mera_prezhnyaya_stavka",
+                          "planka_prezhnyaya_stavka"]).to_csv(kat / "VOROTA_STAVKA.csv", index=False)
 
 
 def proverit(tmp_path):
@@ -39,8 +49,10 @@ def proverit(tmp_path):
     assert (a.variantov, a.popytok, a.vypolnili, a.otkryto, a.znak_sovpal) == (2, 4, 1, 1, 1)
     assert (b.variantov, b.popytok, b.vypolnili, b.otkryto, b.znak_sovpal) == (1, 2, 0, 1, 0)
     assert (a.razr_id, round(a.razr_min4, 6)) == ("a1", 0.6)          # не a2 с S1 = 3,0
-    assert (a.vorota_id, a.vorota_S1, a.vorota_S2) == ("a1", 0.2, 0.3)
-    assert (b.vorota_id, b.vorota_S1, b.vorota_S2) == ("b1", -0.4, 0.5)
+    assert (a.vorota_id, a.vorota_S1, a.vorota_S2) == ("a1", 0.25, 0.35)               # основной ряд ставки
+    assert (b.vorota_id, b.vorota_S1, b.vorota_S2) == ("b1", -0.35, 0.55)
+    assert (a.vorota_prezh_id, a.vorota_prezh_S1, a.vorota_prezh_S2) == ("a1", 0.2, 0.3)   # прежний ряд — отдельные столбцы
+    assert (b.vorota_prezh_id, b.vorota_prezh_S1, b.vorota_prezh_S2) == ("b1", -0.4, 0.5)
     assert (vse.variantov, vse.popytok, vse.vypolnili, vse.otkryto, vse.znak_sovpal) == (3, 6, 1, 2, 1)
     assert (vse.razr_id, vse.vorota_id) == ("a1", "a1")            # b1 на воротах: min = −0,4
 
@@ -86,8 +98,11 @@ def _pozdnij_krug(tmp_path):
     (tmp_path / "varianty" / "c1.json").write_text(json.dumps({"id": "c1", "semejstvo": "x_a", "S1": s, "S2": s}), encoding="utf-8")
     _krug([("c1", "zakrytie_t", 0.9, 0.8, 0), ("c1", "otkrytie_t1", 0.7, 0.6, 0)]).to_csv(tmp_path / "KRUG_3.csv", index=False)
     so = pd.read_csv(tmp_path / "SVOD_OTKRYTIJ.csv")
-    so.loc[len(so)] = ["c1", 3, 1, 0.9, 0.9]
+    so.loc[len(so)] = ["c1", 3, 1, 0.9, 0.9, 0.9, 0.8]
     so.to_csv(tmp_path / "SVOD_OTKRYTIJ.csv", index=False)
+    st = pd.read_csv(tmp_path / "VOROTA_STAVKA.csv")
+    st.loc[len(st)] = ["c1", "s_dividendami", "zakrytie_t", "osn", 0.9, 0.9, 1.0, 0, 0.9, 0.9, 1.0, 0]
+    st.to_csv(tmp_path / "VOROTA_STAVKA.csv", index=False)
 
 
 def test_pozdnij_krug_ne_menyaet_svod_za_N(tmp_path):
@@ -131,6 +146,13 @@ def nastoyashchie(tmp_path_factory):
     return out
 
 
+@pytest.fixture(scope="module")
+def nastoyashchie22(tmp_path_factory):
+    out = tmp_path_factory.mktemp("svod22")
+    sv.postroit(PRAVILA, out, 22)
+    return out
+
+
 def test_summy_728_44_9(nastoyashchie):
     vse = pd.read_csv(nastoyashchie / "SVOD_SEMEJSTV.csv").set_index("semejstvo").loc["vse"]
     assert (vse.popytok, vse.otkryto, vse.znak_sovpal, vse.variantov) == (728, 44, 9, 364)
@@ -146,15 +168,21 @@ def test_spisok_variantov_sovpadaet_s_kartochkami():
     assert sorted(sv.zagruzit_krugi(PRAVILA)) == list(range(1, 20))
 
 
-def test_semejstva_sovpadayut_s_otcheta_po_44_otkrytym(nastoyashchie):
-    vse = pd.read_csv(nastoyashchie / "SEMEJSTVA_VSEH.csv")
-    ozhid = pd.read_csv(PRAVILA / "SEMEJSTVA_OTCHETA.csv")
-    assert len(ozhid) == 44
-    otkr = pd.read_csv(PRAVILA / "SVOD_OTKRYTIJ.csv")
+@pytest.mark.parametrize("n, otkryto, variantov", [(19, 44, 364), (22, 47, 400)])
+def test_semejstva_sovpadayut_s_otcheta_po_otkrytym_do_kruga_N(nastoyashchie, nastoyashchie22, n, otkryto, variantov):
+    """Свод «до круга N»: в сравнение идут открытые варианты кругов ≤ N (`SEMEJSTVA_OTCHETA.csv` пополняется открытиями следующих кругов)."""
+    vse = pd.read_csv((nastoyashchie if n == 19 else nastoyashchie22) / ("SEMEJSTVA_VSEH.csv" if n == 19 else f"SEMEJSTVA_VSEH_{n}.csv"))
+    ozhid = dict(pd.read_csv(PRAVILA / "SEMEJSTVA_OTCHETA.csv").pipe(lambda t: zip(t.variant, t.semejstvo_otcheta)))
+    krug_vseh = {}
+    for k, ids in ps.karty(PRAVILA, 10 ** 6).items():
+        for v in ids:
+            krug_vseh.setdefault(v, k)
+    nuzhnye = [v for v in ps.otkrytye(PRAVILA, 10 ** 6) if krug_vseh[v] <= n]
+    assert len(nuzhnye) == otkryto and set(nuzhnye) <= set(ozhid)               # все открытые круги ≤ N есть в файле ожидаемых
     mine = {(r.variant, r.krug): r.semejstvo_otcheta for r in vse.itertuples()}
-    for r in otkr.itertuples():
-        assert mine[(r.variant, r.krug_razrabotki)] == dict(zip(ozhid.variant, ozhid.semejstvo_otcheta))[r.variant], r.variant
-    assert len(vse) == 364 and set(vse.semejstvo_otcheta) <= set(sv.NAZVANIYA)
+    for v in nuzhnye:
+        assert mine[(v, krug_vseh[v])] == ozhid[v], v
+    assert len(vse) == variantov and set(vse.semejstvo_otcheta) <= set(sv.NAZVANIYA)
 
 
 def test_shirina_tablic_svoda(nastoyashchie):

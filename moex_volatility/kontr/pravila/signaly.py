@@ -10,7 +10,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from . import dannye_tf, dividendy, indikatory as ik, nedelya, novye_bazy, obem_z
+from . import dannye_tf, dividendy, ibs, indikatory as ik, nedelya, novye_bazy, obem_z, shirota
 
 
 class Ryad:
@@ -79,6 +79,10 @@ class Istochnik:
     def den_indeksa(self):
         """K17: дневные бары индекса из 10-минуток основной сессии — тем же правилом, что у бумаги."""
         return dannye_tf.den_osnovnoj(self._indeks_tf("10m"))
+
+    def tikery(self, tf, den="fajl"):
+        """K36: тикеры источника (для `dop.shirota`): при `den = osnovnaya` и tf = 1d — как у `den_bumagi` (из 10-минуток)."""
+        return list(self._bary_tf("10m" if den == "osnovnaya" and tf == "1d" else tf))
 
     def ryad(self, tf, sessii, ticker, div=False, den="fajl"):
         """Ряд бумаги; div=True (K16) — цены скорректированы назад на дивиденды (отдельный ряд, исходный не меняется).
@@ -183,7 +187,18 @@ def _fil_dop(sg, p, cl, cs):
     if d.obem_z is not None:                  # K35: z ln объёма бара по `okno` прошлым барам (`obem_z.py`); нет окна, объём 0 или σ = 0 — вход закрыт
         ok = obem_z.uslovie(sg.v, d.obem_z)
         cl, cs = cl & ok, cs & ok
+    if d.ibs is not None:                     # K36: положение закрытия в диапазоне бара t (`ibs.py`); H = L — вход закрыт
+        il, ic = ibs.uslovie(sg, d.ibs)
+        cl, cs = cl & il, cs & ic
     return cl, cs
+
+
+def _fil_shirota(ist, sg, p, cl, cs, div=False, den="fajl"):
+    """K36: `dop.shirota` — доля из 17 бумаг с крайним z цены на том же баре (`shirota.py`); бары чужих бумаг — только с началом t. Нужен источник `ist` всех бумаг, поэтому отдельно от `_fil_dop`."""
+    if p.dop.shirota is None:
+        return cl, cs
+    sl, ss = shirota.uslovie(ist, sg, p, p.dop.shirota, div, den)
+    return cl & sl, cs & ss
 
 
 def _fil_obem(sg, p, cl, cs):
@@ -267,6 +282,7 @@ def gotovit(ist, ticker, sid, p, div=False, den="fajl"):
         x = novye_bazy.x_baza(ist, sg, ticker, p, den, div)        # K21
     cl, cs, z, valid, per = _usloviya_signala(sg, sid, p, x)
     cl, cs = _fil_dop(sg, p, cl, cs)
+    cl, cs = _fil_shirota(ist, sg, p, cl, cs, div, den)
     cl, cs = _fil_obem(sg, p, cl, cs)
     st_l, st_s = ik.vzyat(cl, idx, False).astype(bool), ik.vzyat(cs, idx, False).astype(bool)
     sila_j = np.abs(z) - (p.vhod.porog if p.otbor.sila == "vyhod" else 0.0)

@@ -136,6 +136,10 @@ def test_sem_razdelov(paket_i06):
 def test_chisla_razdela_1_ravny_ishodnym_csv(paket_i06):
     out, tekst, _ = paket_i06
     c = pd.read_csv(out / "PAKET_I06_1_pokazateli.csv")
+    # K32b: Шарп, мера, планка на воротах — основной ряд ставки (VOROTA_STAVKA.csv), «прежн.» — прежний (= VOROTA_I06.csv); остальные числа от ставки не зависят
+    stavka = {"osnovnoj": ("osn", "osnovnoj_prezh"), "p2022_2025": ("2022_2025", "p2022_2025_prezh")}
+    st = pd.read_csv(PRAVILA / "VOROTA_STAVKA.csv")
+    st = st[(st.variant == "I06") & (st.opredelenie == "s_dividendami") & (st.ispolnenie == ZAKR)].set_index("period")
     istoch = {"razrabotka": istochnik("KRUG_9", variant="I06", ispolnenie=ZAKR),
               "osnovnoj": istochnik("VOROTA_I06", srez="osnovnoj", ispolnenie=ZAKR),
               "p2022_2025": istochnik("VOROTA_I06", srez="2022_2025", ispolnenie=ZAKR)}
@@ -143,13 +147,18 @@ def test_chisla_razdela_1_ravny_ishodnym_csv(paket_i06):
     for r in c.itertuples():
         for per, src in istoch.items():
             kolonka = r.pokazatel if r.strategiya == "S1+S2" else f"{r.strategiya}_{r.pokazatel}"
-            assert getattr(r, per) == src[kolonka], (r.strategiya, r.pokazatel, per)
+            if per in stavka and kolonka in ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj", "mera", "planka"):
+                assert getattr(r, per) == st.loc[stavka[per][0], kolonka], (r.strategiya, r.pokazatel, per)             # основной ряд
+                assert getattr(r, stavka[per][1]) == src[kolonka], (r.strategiya, r.pokazatel, per, "прежн.")          # прежний = старый файл
+            else:
+                assert getattr(r, per) == src[kolonka], (r.strategiya, r.pokazatel, per)
             proveno += 1
     assert proveno == 3 * (2 * 6 + 2)
     s1 = tekst[tekst.index("\nS1  "):].splitlines()
     shapr = next(s for s in s1 if s.startswith("Шарп"))
     for per, src in istoch.items():
-        assert f"{src['S1_sharpe_izbytochnyj']:.2f}" in shapr
+        okrugl = st.loc[stavka[per][0], "S1_sharpe_izbytochnyj"] if per in stavka else src["S1_sharpe_izbytochnyj"]
+        assert f"{okrugl:.2f}" in shapr
 
 
 def test_chisla_razdela_2_ravny_ishodnym_csv(paket_i06):
@@ -160,7 +169,13 @@ def test_chisla_razdela_2_ravny_ishodnym_csv(paket_i06):
         bez = "_bezdiv" if r.dividendy == "bez" else ""
         src = (istochnik(f"KRUG_9{bez}", variant="I06", ispolnenie=r.ispolnenie) if r.period == "razrabotka"
                else istochnik(f"VOROTA_I06{bez}", srez=r.period, ispolnenie=r.ispolnenie))
-        assert (r.sharpe, r.dohodnost_pct, r.prosadka_pct) == tuple(src[f"{r.strategiya}_{k}"] for k in ("sharpe_izbytochnyj", "dohodnost_pct", "prosadka_pct"))
+        assert (r.dohodnost_pct, r.prosadka_pct) == tuple(src[f"{r.strategiya}_{k}"] for k in ("dohodnost_pct", "prosadka_pct"))
+        if r.period == "razrabotka":                       # ряд ставки на разработке один, столбца «прежн.» нет
+            assert r.sharpe == src[f"{r.strategiya}_sharpe_izbytochnyj"] and pd.isna(r.sharpe_prezh)
+        else:                                              # воротa: Шарп — основной ряд (VOROTA_STAVKA.csv), «прежн.» — прежний файл ворот
+            osn = istochnik("VOROTA_STAVKA", variant="I06", opredelenie="bez_dividendov" if bez else "s_dividendami", ispolnenie=r.ispolnenie,
+                            period="osn" if r.period == "osnovnoj" else "2022_2025")
+            assert r.sharpe == osn[f"{r.strategiya}_sharpe_izbytochnyj"] and r.sharpe_prezh == src[f"{r.strategiya}_sharpe_izbytochnyj"]
 
 
 def test_yanvar_fevral_2026_otdelnoj_strokoj(paket_i06):
@@ -243,7 +258,7 @@ def test_6v_dva_sharpa_nazvany_i_ne_smeshany(paket_i06):
     mo = istochnik("VOROTA_I06_momenty", srez="osnovnoj", opredelenie="s_dividendami", ispolnenie="zakrytie_t", strategiya="S1")
     assert r.sharpe_ryada == pytest.approx(mo["srednee"] / mo["std"] * r.k_shkala)
     assert r.sharpe_ryada != pytest.approx(r.sharpe_tablicy, abs=0.05)                  # 0,50 против 0,40: это разные величины
-    assert round(r.p_sharpe_gt_0 * 100, 1) == 79.7 and round(r.p_ryada_gt_0 * 100, 1) == 85.4
+    assert round(r.p_sharpe_gt_0 * 100, 1) == 79.8 and round(r.p_ryada_gt_0 * 100, 1) == 85.4      # (1) — центр на основном ряде (было 79,7), (2) — моменты прежнего ряда
     assert "(1) Шарп таблицы" in tekst and "(2) Шарп самого избыточного ряда" in tekst
     assert "избыточный и «торговый» Шарпы здесь не различаются" not in tekst
     assert "(γ₄ − 3)" not in tekst and "√((1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n)" in tekst
@@ -261,14 +276,14 @@ def test_schetchiki_728_44(paket_i06):
     c = pd.read_csv(out / "PAKET_I06_7_schetchiki.csv").set_index("pokazatel")
     assert (c.loc["popytok", "znachenie"], c.loc["otkrytij", "znachenie"], c.loc["nomer_otkrytiya", "znachenie"]) == (728, 44, 18)
     assert c.loc["znak_oba_sovpali", "znachenie"] == 1
-    assert len(pd.read_csv(PRAVILA / "VOROTA_REESTR.csv")) == 44
+    assert len(pd.read_csv(PRAVILA / "VOROTA_REESTR.csv")) == 47          # 44 + открытия № 45–47 (X11, Y07, Y10); блок 7а пакета — состояние OTCHET_19 (44)
 
 
 def test_povtor_pobajtno(paket_i06, tmp_path):
     out, _, csvs = paket_i06
     paket.postroit(PRAVILA, tmp_path, "I06")
     imena = ["PAKET_I06.md"] + [f"{k}.csv" for k in csvs]
-    assert len(imena) == 1 + 12
+    assert len(imena) == 1 + 14
     for f in imena:
         assert hashlib.sha256((tmp_path / f).read_bytes()).digest() == hashlib.sha256((out / f).read_bytes()).digest(), f
 

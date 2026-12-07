@@ -215,7 +215,7 @@ def test_heshi_26_razlichny_i_otlichny_ot_e_g_h():
 def test_spisok_i_klyuchi_kartochki_kruga_9():
     k = json.loads((VAR / "KARTOCHKA_9.json").read_text(encoding="utf-8"))
     assert k == {"karta": 9, "varianty": IDS, "popytka_nachalo": 401, "opredelenie": "s_dividendami", "shkala": "kalendarnaya"}
-    assert len(k["varianty"]) == 26 and sorted(p.stem for p in VAR.glob("I*.json")) == IDS
+    assert len(k["varianty"]) == 26 and sorted(p.stem for p in VAR.glob("I[0-9][0-9].json")) == IDS
 
 
 def test_tolkovaniya_zapisany():

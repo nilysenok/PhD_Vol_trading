@@ -1,0 +1,26 @@
+{
+  "id": "AA12",
+  "opisanie": "AA12 (shirota): на базе I06 (относительно индекса: окно 50, порог 2,0, время 5, тренд 200; рынок — индекс выше 200-дневной средней) плюс dop.shirota окно 20, порог 2,0, dolya_min 0,3, dolya_max — нет; ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`",
+  "semejstvo": "shirota",
+  "ogovorka": "дневной вариант широты рынка: см. оговорку KARTOCHKA_23",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"shirota": {"okno": 20, "porog": 2.0, "dolya_min": 0.3, "dolya_max": null}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"shirota": {"okno": 20, "porog": 2.0, "dolya_min": 0.3, "dolya_max": null}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

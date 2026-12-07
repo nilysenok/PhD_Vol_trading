@@ -191,7 +191,7 @@ def test_s1_sovpadenie_s_prezhnimi_nazvano_v_kartochke():
 def test_spisok_i_klyuchi_kartochki_kruga_18():
     k = json.loads((VAR / "KARTOCHKA_18.json").read_text(encoding="utf-8"))
     assert k == {"karta": 18, "varianty": IDS, "popytka_nachalo": 701, "opredelenie": "s_dividendami", "shkala": "kalendarnaya"}
-    assert len(k["varianty"]) == 10 and sorted(p.stem for p in VAR.glob("U*.json")) == IDS
+    assert len(k["varianty"]) == 10 and sorted(p.stem for p in VAR.glob("U[0-9][0-9].json")) == IDS
 
 
 def test_tolkovaniya_zapisany():

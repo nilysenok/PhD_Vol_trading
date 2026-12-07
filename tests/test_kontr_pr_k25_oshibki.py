@@ -73,6 +73,8 @@ KLYUCHI_DO_K25 = frozenset({"tf_signala", "tf_vhoda", "sessii", "napravleniya", 
                             "dop", "vyhod", "otbor", "parametry", "ansambl"})      # поля Pravila на коммите 691ffa985 (до K25)
 
 
+DOP_V_HESHE_DO_K25 = frozenset({"rezhim_vol_max", "serija"})   # ключи dop, входившие в хэш и при null на коммите 691ffa985; остальные (K16+) — только при не-null
+
 def novye_bloki(d_sid):
     """Ключи правил стратегии, которых не было до K25 (rang, razryv_div, ...)."""
     return [k for k in d_sid if k not in KLYUCHI_DO_K25]
@@ -92,9 +94,9 @@ def hesh_do_k25(v):
             del d[sid][k]
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
-        for k in ("rezhim_vol_min", "cena_z", "obem_z"):
-            if d[sid]["dop"].get(k) is None:
-                d[sid]["dop"].pop(k, None)
+        for k in [k for k in d[sid]["dop"] if k not in DOP_V_HESHE_DO_K25]:     # ключ, которого не было до K25: null (умолчание) не входит в хэш, не-null входит
+            if d[sid]["dop"][k] is None:
+                del d[sid]["dop"][k]
         if d[sid]["vhod"].get("beta_okno") == variant.proverka_k21.BETA_OKNO:
             del d[sid]["vhod"]["beta_okno"]
         if not d[sid]["vhod"].get("gruppy"):

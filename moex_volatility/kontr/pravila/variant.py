@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import impuls as ip, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, variant_proverki as vp, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -97,6 +97,8 @@ class Dop:
     serija: Optional[Seriya] = None
     cena_z: Optional[CenaZ] = None              # K21
     obem_z: Optional[oz.ObemZ] = None           # K35: в хэш при null не входит
+    ibs: Optional[ib.Ibs] = None                # K36: в хэш при null не входит
+    shirota: Optional[sh.Shirota] = None        # K36: в хэш при null не входит
 
 
 @dataclass(frozen=True)
@@ -230,7 +232,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ib.DOPUSTIMO, **sh.DOPUSTIMO})
 MAX_ANSAMBL = 50
 
 
@@ -323,11 +325,7 @@ def proverit(p, imya="S"):
     _tf(r.tf, f"{imya}.rynok.tf")
     _v(TF_MIN[r.tf] >= TF_MIN[p.tf_vhoda], f"{imya}.rynok.tf младше tf_vhoda")
     _okno(r.okno, 2, 500, f"{imya}.rynok.okno")
-    _v(p.dop.rezhim_vol_max is None or p.dop.rezhim_vol_max > 0, f"{imya}.dop.rezhim_vol_max")
-    _v(p.dop.rezhim_vol_min is None or p.dop.rezhim_vol_min > 0, f"{imya}.dop.rezhim_vol_min")
-    if p.dop.serija is not None:
-        _okno(p.dop.serija.n, 2, 20, f"{imya}.dop.serija.n")
-        _okno(p.dop.serija.k, 1, p.dop.serija.n, f"{imya}.dop.serija.k")
+    vp.proverit_dop(p, imya, _v)        # K36: допуски dop.* (rezhim_vol_*, serija, ibs, shirota) — в `variant_proverki.py`
     y = p.vyhod
     _v(y.srednyaya.tip in SREDNYAYA, f"{imya}.vyhod.srednyaya.tip: {y.srednyaya.tip!r}")
     _v(y.srednyaya.z > 0, f"{imya}.vyhod.srednyaya.z")
@@ -446,8 +444,8 @@ def zagruzit(path):
 
 def v_slovar(v):
     d = asdict(v)       # K25: `rang = null` в описание не входит (описание и хэш варианта без `rang` — как до K25)
-    sdop = lambda x: {a: b for a, b in x.items() if a != "obem_z" or b is not None}        # K35: `dop.obem_z = null` тоже не входит в описание
-    return {**d, **{s: {k: (sdop(x) if k == "dop" else x) for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}}
+    # K35, K36: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop` = null тоже не входят в описание (`variant_proverki.ochistit`)
+    return vp.ochistit({**d, **{s: {k: x for k, x in d[s].items() if k not in vnu.BLOKI or x is not None} for s in ("S1", "S2")}})
 
 
 def _bez_novyh_umolchanij(d):

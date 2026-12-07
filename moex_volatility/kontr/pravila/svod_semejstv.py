@@ -8,21 +8,27 @@
 """
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 
 import pandas as pd
 
+from . import paket_stavka as ps
+
 SHIRINA = 60
 DO_KRUGA = 19
 NAZVANIYA = {"cena": "собственная цена", "indeks": "отставание от индекса", "beta_indeks": "бета к индексу", "otrasl": "отрасль",
              "korzina": "корзина 16 бумаг", "nedelya": "недельные бары", "rang": "ранг", "razryv_div": "дивидендный разрыв",
-             "nochnoj": "ночной возврат", "razryv_otkr": "разрыв на открытии", "sborka": "сборка"}
-BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr")
+             "nochnoj": "ночной возврат", "razryv_otkr": "разрыв на открытии", "impuls": "импульс первого часа", "obem": "объёмная кульминация",
+             "lozhnyj_proboj": "ложный пробой уровня", "ibs": "положение закрытия", "shirota": "широта рынка", "sborka": "сборка"}
+BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj")
+DOP_SEMEJSTVA = (("obem_z", "obem"), ("ibs", "ibs"), ("shirota", "shirota"))   # поле `dop.<ключ>` в S1 или S2 → семейство (карточки 22 и 23)
 SHARPY = ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj")
 DEFEKTNYE = ("C15", "D06", "D07", "D22")   # `PRAVILA_2.md`, строка 94: изъян K17 — вечернее закрытие бумаги с дневным закрытием индекса; не открываются
 PORYADOK_STOLBCOV = ["semejstvo", "nazvanie", "variantov", "popytok", "vypolnili", "otkryto", "znak_sovpal", "razr_id", "razr_krug",
-                     "razr_min4", "razr_malo", "vorota_id", "vorota_S1", "vorota_S2", "defekt_id", "defekt_krug", "defekt_min4"]
+                     "razr_min4", "razr_malo", "vorota_id", "vorota_S1", "vorota_S2", "defekt_id", "defekt_krug", "defekt_min4",
+                     "znak_sovpal_prezh", "vorota_prezh_id", "vorota_prezh_S1", "vorota_prezh_S2"]
 # Спорные отнесения неоткрытых вариантов (в 44 открытых точного соответствия нет): (признак, id, семейство). Проверяется тестом по SEMEJSTVA_VSEH.csv.
 SPORNYE = (("`dohodnost` (падение собственной цены)", ("H21", "H22", "H23", "H24", "H25", "H28"), "cena"),
            ("`dohodnost_otn` (падение относительно индекса)", ("H26", "H27", "I25", "I26"), "indeks"),
@@ -34,13 +40,16 @@ SPORNYE = (("`dohodnost` (падение собственной цены)", ("H2
 
 
 def semejstvo(j):
-    """Укрупнённое семейство варианта по полям JSON, в порядке: sborka; блок rang / razryv_div / nochnoj / razryv_otkr; tf_signala = 1w;
-    иначе по `vhod.baza` (нет базы — собственная цена; ансамбль — по базе: его члены — сетка параметров той же базы)."""
+    """Укрупнённое семейство варианта по полям JSON, в порядке: sborka; блок rang / razryv_div / nochnoj / razryv_otkr / impuls / lozhnyj_proboj;
+    поле `dop.obem_z` / `dop.ibs` / `dop.shirota`; tf_signala = 1w; иначе по `vhod.baza` (нет базы — собственная цена; ансамбль — по базе: его члены — сетка параметров той же базы)."""
     if "sborka" in j:
         return "sborka"
     for blok in BLOKI:
         if any(blok in j.get(s, {}) for s in ("S1", "S2")):
             return blok
+    for pole, sem in DOP_SEMEJSTVA:
+        if any(pole in j.get(s, {}).get("dop", {}) for s in ("S1", "S2")):
+            return sem
     if j["S1"].get("tf_signala") == "1w":
         return "nedelya"
     vhod = j["S1"].get("vhod", {})
@@ -105,11 +114,61 @@ def otkrytye(kat, tv, do_kruga=DO_KRUGA):
     kl = {(r.variant, r.krug): r.semejstvo_otcheta for r in tv.itertuples()}
     so = so.rename(columns={"krug_razrabotki": "krug"})
     so = so[so["krug"] <= do_kruga].reset_index(drop=True)
+    novye = _novye_otkrytiya(kat, tv, so, do_kruga)
+    so = so if novye.empty else pd.concat([so, novye], ignore_index=True)
     for r in so.itertuples():
         if (r.variant, r.krug) not in kl:
             raise ValueError(f"открытый вариант {r.variant} (круг {r.krug}) не найден среди вариантов кругов")
     so["semejstvo_otcheta"] = [kl[(r.variant, r.krug)] for r in so.itertuples()]
+    return _na_osnovnom_ryade(kat, so)
+
+
+def _novye_otkrytiya(kat, tv, so, do_kruga):
+    """Открытия без строки в `SVOD_OTKRYTIJ.csv` (№ 45+): по `VOROTA_REESTR.csv` и кругу из `tv`; разработка — строка закрытия t из `KRUG_<круг>.csv`.
+    Нет `VOROTA_REESTR.csv` — таких открытий нет (каталог до K32a)."""
+    p = Path(kat) / "VOROTA_REESTR.csv"
+    if not p.exists():
+        return pd.DataFrame()
+    rows = []
+    for r in pd.read_csv(p).drop_duplicates("variant").itertuples():
+        k = tv[(tv["variant"] == r.variant) & (tv["krug"] <= do_kruga)]
+        if r.variant in set(so["variant"]) or k.empty:
+            continue
+        n = int(k["krug"].min())
+        kr = pd.read_csv(Path(kat) / f"KRUG_{n}.csv")
+        z = kr[(kr["variant"] == r.variant) & (kr["ispolnenie"] == "zakrytie_t")]
+        if len(z) != 1:
+            raise ValueError(f"KRUG_{n}.csv: для {r.variant} / zakrytie_t найдено строк {len(z)}, нужна одна")
+        rows.append({"variant": r.variant, "vremya": r.vremya, "krug": n, "S1_sharpe_razr": float(z.iloc[0]["S1_sharpe_izbytochnyj"]),
+                     "S2_sharpe_razr": float(z.iloc[0]["S2_sharpe_izbytochnyj"])})
+    return pd.DataFrame(rows)
+
+
+def _znak(razr, vor):
+    return int(math.copysign(1, razr) == math.copysign(1, vor))
+
+
+def _na_osnovnom_ryade(kat, so):
+    """Шарпы на воротах — на основном ряде ставки (`VOROTA_STAVKA.csv`, у открытий № 45+ — `VOROTA_<id>.csv`); прежний ряд — столбцы `…_prezh`.
+    «Знак совпал» пересчитан по основному ряду; прежние числа `SVOD_OTKRYTIJ.csv` обязаны совпасть с прежним рядом файла ставки (иначе ошибка)."""
+    ryady = ps.Ryady(kat)
+    for c in ("S1", "S2"):
+        so[f"{c}_sharpe_vorota_prezh"] = float("nan")
+    for i, r in so.iterrows():
+        bez = r.get("opredelenie_vorot", "s_dividendami") == "bez_dividendov"
+        m1, m2, p1, p2 = ps.sharpe_vorota(ryady, r["variant"], bez)
+        if pd.notna(r["S1_sharpe_vorota"]) and (abs(r["S1_sharpe_vorota"] - p1) > ps.DOPUSK or abs(r["S2_sharpe_vorota"] - p2) > ps.DOPUSK):
+            raise ValueError(f"{r['variant']}: прежние ворота SVOD_OTKRYTIJ.csv ({r['S1_sharpe_vorota']}, {r['S2_sharpe_vorota']}) ≠ прежний ряд VOROTA_STAVKA ({p1}, {p2})")
+        so.loc[i, ["S1_sharpe_vorota", "S2_sharpe_vorota", "S1_sharpe_vorota_prezh", "S2_sharpe_vorota_prezh"]] = [m1, m2, p1, p2]
+    zp = [all(_znak(r[f"{c}_sharpe_razr"], r[f"{c}_sharpe_vorota_prezh"]) for c in ("S1", "S2")) for _, r in so.iterrows()]
+    if "znak_oba_sovpali" in so and so["znak_oba_sovpali"].notna().any():
+        for v, a, b in zip(so["variant"], so["znak_oba_sovpali"], zp):
+            if pd.notna(a) and a != "" and int(a) != int(b):
+                raise ValueError(f"{v}: знак по SVOD_OTKRYTIJ.csv ({a}) ≠ знак по прежнему ряду файла ставки ({int(b)})")
+    so["znak_oba_prezh"] = [int(x) for x in zp]
+    so["znak_oba_sovpali"] = [int(all(_znak(r[f"{c}_sharpe_razr"], r[f"{c}_sharpe_vorota"]) for c in ("S1", "S2"))) for _, r in so.iterrows()]
     so["min_vorota"] = so[["S1_sharpe_vorota", "S2_sharpe_vorota"]].min(axis=1)
+    so["min_vorota_prezh"] = so[["S1_sharpe_vorota_prezh", "S2_sharpe_vorota_prezh"]].min(axis=1)
     return so
 
 
@@ -122,6 +181,7 @@ def svod(tv, so):
         if len(x) == 0:
             continue
         r, w = _luchshij(x[~x["variant"].isin(DEFEKTNYE)], "min4"), _luchshij(o.assign(min4=o["min_vorota"]), "min4")
+        wp = _luchshij(o.assign(min4=o["min_vorota_prezh"]), "min4")           # лучший на прежнем ряде ставки — как был в прежнем своде
         d = _luchshij(x, "min4")
         d = d if d["variant"] in DEFEKTNYE else None
         stroki.append({"semejstvo": kl or "vse", "nazvanie": NAZVANIYA.get(kl, "всего"), "variantov": len(x), "popytok": int(x["popytok"].sum()),
@@ -130,7 +190,9 @@ def svod(tv, so):
                        "vorota_id": None if w is None else w["variant"], "vorota_S1": None if w is None else float(w["S1_sharpe_vorota"]),
                        "vorota_S2": None if w is None else float(w["S2_sharpe_vorota"]),
                        "defekt_id": None if d is None else d["variant"], "defekt_krug": None if d is None else int(d["krug"]),
-                       "defekt_min4": None if d is None else float(d["min4"])})
+                       "defekt_min4": None if d is None else float(d["min4"]), "znak_sovpal_prezh": int(o["znak_oba_prezh"].sum()),
+                       "vorota_prezh_id": None if wp is None else wp["variant"], "vorota_prezh_S1": None if wp is None else float(wp["S1_sharpe_vorota_prezh"]),
+                       "vorota_prezh_S2": None if wp is None else float(wp["S2_sharpe_vorota_prezh"])})
     return pd.DataFrame(stroki, columns=PORYADOK_STOLBCOV)
 
 
@@ -139,17 +201,25 @@ def _chislo(x, d=2, w=7):
 
 
 def tablica_md(sv):
-    """Две части одной таблицы с одним первым столбцом; строка ≤ 60 знаков (иначе ошибка)."""
+    """Три части одной таблицы с одним первым столбцом (третья — ворота на прежнем ряде ставки); строка ≤ 60 знаков (иначе ошибка)."""
     a = [f"{'семейство':<22}{'вар.':>6}{'попыт.':>7}{'выполн.':>8}{'откр.':>6}{'знак':>6}"]
     b = [f"{'семейство':<22}{'разраб.':>8}{'мин.4':>7}{'ворота':>8}{'S1':>7}{'S2':>7}"]
+    c = [f"{'семейство':<22}{'прежн.':>8}{'S1':>7}{'S2':>7}{'знак':>6}"]
     for r in sv.itertuples():
         a.append(f"{r.nazvanie:<22}{r.variantov:>6}{r.popytok:>7}{r.vypolnili:>8}{r.otkryto:>6}{r.znak_sovpal:>6}")
         rid = (r.razr_id + ("*" if r.razr_malo else "") + ("†" if pd.notna(r.defekt_id) else "")).rjust(8)
         b.append(f"{r.nazvanie:<22}{rid}{_chislo(r.razr_min4, 2, 7)}{(r.vorota_id or '—'):>8}{_chislo(r.vorota_S1)}{_chislo(r.vorota_S2)}")
-    for s in a + b:
+        c.append(f"{r.nazvanie:<22}{(r.vorota_prezh_id or '—'):>8}{_chislo(r.vorota_prezh_S1)}{_chislo(r.vorota_prezh_S2)}{r.znak_sovpal_prezh:>6}")
+    for s in a + b + c:
         if len(s) > SHIRINA:
             raise ValueError(f"строка свода {len(s)} знаков > {SHIRINA}: {s!r}")
-    return a, b
+    return a, b, c
+
+
+def izmeneniya_znaka(so):
+    """Строки о том, у кого знак «оба совпали» при смене ряда ставки изменился (пусто — нигде не изменился)."""
+    x = so[so["znak_oba_sovpali"] != so["znak_oba_prezh"]]
+    return [f"{r.variant}: основной ряд {int(r.znak_oba_sovpali)}, прежний {int(r.znak_oba_prezh)}" for r in x.itertuples()]
 
 
 def oglovorka_defekt(sv):
@@ -160,24 +230,34 @@ def oglovorka_defekt(sv):
             for r in sv.itertuples() if pd.notna(r.defekt_id)]
 
 
-def tekst_md(sv, n=DO_KRUGA):
-    a, b = tablica_md(sv)
+def tekst_md(sv, n=DO_KRUGA, izm=()):
+    a, b, c = tablica_md(sv)
+    vse = sv[sv["semejstvo"] == "vse"].iloc[0]
+    k = int(vse["otkryto"])
     return "\n".join([
         f"# Свод по семействам за {n} кругов{'' if n == DO_KRUGA else f' (круги 1–{n})'} (К-032 п. 3)", "",
         f"Источники: `KRUG_1.csv` … `KRUG_{n}.csv`, `varianty/<id>.json`, `SVOD_OTKRYTIJ.csv`. Построено `svod_semejstv.py`; ничего не пересчитывалось.", "",
         "Часть 1. Сколько и что прошло", "```", *a, "```", "",
-        "Часть 2. Лучшее на разработке и на 2022 — 03.02.2026", "```", *b, "```", "",
+        "Часть 2. Лучшее на разработке и на 2022 — 03.02.2026 (основной ряд ставки)", "```", *b, "```", "",
+        "Часть 3. Ворота на прежнем ряде ставки (прежние числа)", "```", *c, "```", "",
+        "## Ставка (К-034)",
+        "- Основной ряд ставки — ключевая по датам вступления: части 1–2 (столбцы «знак», «ворота», S1, S2). Часть 3 — прежний ряд, прежние числа: лучший на прежнем ряде, "
+        "его Шарпы и знак. Источники: `VOROTA_STAVKA.csv` (44 первых открытия; оба ряда), `VOROTA_<id>.csv` (открытия № 45+, столбцы `…_prezhnyaya_stavka`). "
+        "На разработке ряд ставки тот же (побитно), столбцов «прежн.» там нет.",
+        f"- Знак совпал (оба, из {k}): основной ряд {int(vse['znak_sovpal'])}, прежний {int(vse['znak_sovpal_prezh'])}; "
+        + ("знак изменился у: " + "; ".join(izm) + "." if izm else "знак не изменился ни у одного открытия."), "",
         "## Определения столбцов",
         "- **вар.** — вариантов в кругах (вариант, повторённый в двух кругах, считается дважды: E02, E03, E06, E11 — круги 5 и 7); **попыт.** — строки `KRUG_N.csv`: вариант × исполнение.",
         "- **выполн.** — вариант не «мало сделок» и Шарп S1 и S2 > 0,5 при обоих исполнениях (закрытие t и следующий бар): (а)+(б) на разработке 27.03.2015–30.12.2021.",
         "- **откр.** — открытых ворот (по одному на вариант); **знак** — у открытых знак Шарпа S1 и S2 на 2022 — 03.02.2026 совпал со знаком на разработке (`znak_oba_sovpali`).",
         "- **разраб.**, **мин.4** — вариант с наибольшим из «наименьших из четырёх Шарпов» (S1, S2 × два исполнения) среди ВСЕХ вариантов семейства, не только выполнивших (а), но без вариантов с признанным изъяном (C15, D06, D07, D22: `PRAVILA_2.md`, строка 94); `*` — вариант «мало сделок»; `†` — в семействе был вариант с изъяном и бо́льшим значением (оговорка ниже).",
-        "- **ворота**, S1, S2 — открытый вариант семейства с наибольшим min(S1, S2) на 2022 — 03.02.2026 (закрытие t, определение ворот).", "",
+        "- **ворота**, S1, S2 — открытый вариант семейства с наибольшим min(S1, S2) на 2022 — 03.02.2026 (закрытие t, определение ворот, основной ряд ставки); "
+        "в части 3 — то же на прежнем ряде (**прежн.**, S1, S2, **знак**).", "",
         "## Оговорки",
         f"- Круги 1–6 считались без дивидендов, круги 7–{n} — с дивидендами (основной файл `KRUG_N.csv`, двойник `_bezdiv` рядом, в свод не входит); шкала «в год» у ранних кругов — 252, у поздних — календарная: числа разных кругов сопоставимы только по знаку и порядку.",
         f"- Условие (а)+(б) приложено ко всем кругам одинаково, по определению круга (без дивидендов у 1–6, с дивидендами у 7–{n}), как записано в файлах кругов.",
-        "- Лучший открытый — отобран по 44 открытиям: лучший из K открытых завышен отбором. Отложенная выборка 02.03–10.11.2026 не открывалась.",
-        "- Семейство — укрупнённое по полям JSON (правило ниже); для 44 открытых совпадает с `SEMEJSTVA_OTCHETA.csv` (тест).",
+        f"- Лучший открытый — отобран по {k} открытиям: лучший из K открытых завышен отбором. Отложенная выборка 02.03–10.11.2026 не открывалась.",
+        f"- Семейство — укрупнённое по полям JSON (правило ниже); для {k} открытых совпадает с `SEMEJSTVA_OTCHETA.csv` (тест).",
         *oglovorka_defekt(sv), "",
         "## Спорные отнесения неоткрытых вариантов",
         "Для этих значений полей среди 44 открытых точного соответствия нет, отнесены по смыслу; на счёт открытых не влияет, на «вар.», «попыт.», «выполн.» и «разраб.» — влияет:",
@@ -185,6 +265,8 @@ def tekst_md(sv, n=DO_KRUGA):
         "- Ансамблевые F01–F08, J13 идут по базе (их члены — сетка параметров одной базы); внутридневные A13–A33 (10m, 1h, 4h; база `cena`) — в «собственную цену» без разделения по таймфрейму.", "",
         "## Правило укрупнения (по полям JSON, в таком порядке)",
         "1. ключ `sborka` → сборка; 2. блок `rang` / `razryv_div` / `nochnoj` / `razryv_otkr` в S1 или S2 → ранг / дивидендный разрыв / ночной возврат / разрыв на открытии;",
+        "2а. блок `impuls` / `lozhnyj_proboj` → импульс первого часа / ложный пробой уровня; поле `dop.obem_z` / `dop.ibs` / `dop.shirota` в S1 или S2 → объёмная кульминация / "
+        "положение закрытия / широта рынка (карточки 22 и 23; эти варианты в «собственную цену» не попадают);",
         "3. `tf_signala = 1w` → недельные бары; 4. иначе по `vhod.baza`: нет базы, `cena`, `dohodnost` → собственная цена; `otnositelno_indeksa`, `dohodnost_otn` → отставание от индекса;",
         "`ostatok_beta`, `ostatok_beta_gruppy` → бета к индексу; `ostatok_dva` (остаток после индекса и отрасли) → отрасль; `otnositelno_gruppy` → корзина 16 бумаг при `gruppy = vse`, иначе отрасль.",
         "Ансамбль («члены» — сетка параметров одной базы) идёт по своей базе. Значения базы, которых нет среди открытых, отнесены по смыслу: `dohodnost` (падение собственной цены),",
@@ -200,7 +282,7 @@ def postroit(vhod, out, do_kruga=DO_KRUGA):
     sfx = "" if do_kruga == DO_KRUGA else f"_{do_kruga}"
     tv[["variant", "krug", "semejstvo_karty", "semejstvo_otcheta"]].to_csv(out / f"SEMEJSTVA_VSEH{sfx}.csv", index=False)
     sv.to_csv(out / f"SVOD_SEMEJSTV{sfx}.csv", index=False)
-    (out / f"SVOD_SEMEJSTV{sfx}.md").write_text(tekst_md(sv, do_kruga), encoding="utf-8")
+    (out / f"SVOD_SEMEJSTV{sfx}.md").write_text(tekst_md(sv, do_kruga, izmeneniya_znaka(so)), encoding="utf-8")
     return sv
 
 

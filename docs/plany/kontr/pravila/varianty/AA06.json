@@ -1,0 +1,24 @@
+{
+  "id": "AA06",
+  "opisanie": "AA06 (ibs): положение закрытия в диапазоне дня, ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; цена: окно 20, порог 1,5; dop.ibs порог 0,2; max_bar 5; тренд — нет, рынок — нет",
+  "semejstvo": "ibs",
+  "ogovorka": "дневной вариант положения закрытия в диапазоне дня: см. оговорку KARTOCHKA_23",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "dop": {"ibs": {"porog": 0.2}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 1.5, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "dop": {"ibs": {"porog": 0.2}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

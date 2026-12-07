@@ -168,7 +168,7 @@ def test_net_povtorov_prezhnih_pravil():
 def test_spisok_i_klyuchi_kartochki_kruga_12():
     k = json.loads((VAR / "KARTOCHKA_12.json").read_text(encoding="utf-8"))
     assert k == {"karta": 12, "varianty": IDS, "popytka_nachalo": 541, "opredelenie": "s_dividendami", "shkala": "kalendarnaya"}
-    assert len(k["varianty"]) == 12 and sorted(p.stem for p in VAR.glob("M*.json")) == IDS
+    assert len(k["varianty"]) == 12 and sorted(p.stem for p in VAR.glob("M[0-9][0-9].json")) == IDS
 
 
 def test_tolkovaniya_zapisany():

@@ -22,6 +22,8 @@ class RazryvOtkr:
     porog: float = 1.5
     cel: Optional[float] = None
     vyhod_vremya: Optional[str] = None
+    maks: Optional[float] = None            # K36: null | верхняя граница силы сигнала (в хэш при null не входит)
+    stop: Optional[float] = None            # K36: null | уровень остановки в долях разрыва (в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -30,6 +32,8 @@ DOPUSTIMO = {
     "razryv_otkr.porog": "число > 0 — S1: порог z; S2: k полосы",
     "razryv_otkr.cel": "null или число (0, 1] — доля разрыва, при закрытии которой выход по уровню U = O + cel·(C(D−1) − O)",
     "razryv_otkr.vyhod_vremya": "null (выход по закрытию последнего бара дня) или строка ЧЧ:ММ — начало 10-минутного бара основной сессии, по закрытию которого выход",
+    "razryv_otkr.maks": "null или число > porog (K36; только при sila = z либо polosa_razryva) — входа нет, если |z| > maks (z) либо разрыв G вне M ± maks·S (polosa_razryva); граница включена",
+    "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
 }
 
 
@@ -45,6 +49,9 @@ def proverit(p, imya, v):
     v(math.isfinite(r.porog) and r.porog > 0, f"{d}.porog: {r.porog!r}")
     v(r.cel is None or (math.isfinite(r.cel) and 0 < r.cel <= 1), f"{d}.cel: {r.cel!r} вне (0, 1]")
     v(r.vyhod_vremya is None or vn.vremya(r.vyhod_vremya) is not None, f"{d}.vyhod_vremya: {r.vyhod_vremya!r}")
+    v(r.maks is None or (math.isfinite(r.maks) and r.maks > r.porog), f"{d}.maks: {r.maks!r} (нужно число больше porog = {r.porog!r})")         # K36
+    v(r.maks is None or r.sila != "polosa", f"{d}.maks: при sila = polosa не определён")
+    v(r.stop is None or (math.isfinite(r.stop) and r.stop > 0), f"{d}.stop: {r.stop!r}")
 
 
 def polosa_razryva(g, okno):
@@ -66,10 +73,17 @@ def signal(vh, d, r):
     O = vh.o[d.nach]
     if r.sila == "polosa_razryva":                                   # K30: полоса по ряду самих разрывов
         g = np.log(O / np.r_[np.nan, d.cl[:-1]])
-        return storony(g, *polosa_razryva(g, r.okno), r.porog)
+        m, s = polosa_razryva(g, r.okno)
+        dl, kr = storony(g, m, s, r.porog)
+        if r.maks is not None:                                       # K36: разрыв внутри M ± maks·S (границы включены)
+            dl, kr = dl & (g >= m - r.maks * s), kr & (g <= m + r.maks * s)
+        return dl, kr
     if r.sila == "z":
         z = np.log(O / np.r_[np.nan, d.cl[:-1]]) / vn.sigma_dnej(d.cl, r.okno)
-        return z < -r.porog, z > r.porog
+        dl, kr = z < -r.porog, z > r.porog
+        if r.maks is not None:                                       # K36: |z| ≤ maks (граница включена)
+            dl, kr = dl & (z >= -r.maks), kr & (z <= r.maks)
+        return dl, kr
     sma, sd = vn.polosa(d.cl, r.okno)
     return O <= sma - r.porog * sd, O >= sma + r.porog * sd
 
@@ -88,15 +102,31 @@ def sdelki(vh, d, dop, p, e, razgon):
         x = l if r.vyhod_vremya is None else vn.bar_vremeni(d, k, vn.vremya(r.vyhod_vremya))
         x = max(f if x is None else x, ie)
         ix, px = x, vh.c[x]
+        cp = d.cl[k - 1]
+        U = W = None
         if r.cel is not None:
-            cp = d.cl[k - 1]
             U = vh.o[f] + r.cel * (cp - vh.o[f])
-            for b in range(ie, x + 1):
-                if vh.h[b] >= U if s > 0 else vh.l[b] <= U:
-                    ix, px = b, (vh.o[b] if s * (vh.o[b] - U) >= 0 else U)
-                    break
+        if r.stop is not None:                                       # K36: W = O·(1 − s·stop·|g|), g = O / C(D−1) − 1
+            W = vh.o[f] * (1.0 - s * r.stop * abs(vh.o[f] / cp - 1.0))
+        hit = urovni(vh, ie, x, s, U, W)
+        if hit is not None:
+            ix, px = hit
         out.append((ie, vh.o[ie], ix, px, s))
     return out
+
+
+def urovni(vh, ie, x, s, U, W):
+    """(бар, цена) первого срабатывания в барах ie…x: остановка W — с бара ie+1 и раньше цели U (бар открылся за W — по открытию, иначе по W); цель U — с бара ie
+    (бар открылся не хуже U — по открытию, иначе по U); None — ни один не сработал. U, W = None — уровня нет."""
+    for b in range(ie, x + 1):
+        if W is not None and b > ie:
+            if s * (vh.o[b] - W) <= 0:
+                return b, vh.o[b]
+            if vh.l[b] <= W if s > 0 else vh.h[b] >= W:
+                return b, W
+        if U is not None and (vh.h[b] >= U if s > 0 else vh.l[b] <= U):
+            return b, (vh.o[b] if s * (vh.o[b] - U) >= 0 else U)
+    return None
 
 
 def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):

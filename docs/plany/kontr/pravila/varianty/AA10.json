@@ -1,0 +1,24 @@
+{
+  "id": "AA10",
+  "opisanie": "AA10 (shirota): широта рынка, ТФ сигнала 1d, ТФ входа 1d, стороны — длинные; `den = osnovnaya`; цена: окно 20, порог 2,0; dop.shirota окно 20, порог 2,0, dolya_min 0,5, dolya_max — нет; max_bar 5; тренд — нет, рынок — нет",
+  "semejstvo": "shirota",
+  "ogovorka": "дневной вариант широты рынка: см. оговорку KARTOCHKA_23",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "dop": {"shirota": {"okno": 20, "porog": 2.0, "dolya_min": 0.5, "dolya_max": null}},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 20, "porog": 2.0, "razvorot": false, "baza": "cena"},
+    "trend": {"rezhim": "net"},
+    "dop": {"shirota": {"okno": 20, "porog": 2.0, "dolya_min": 0.5, "dolya_max": null}},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import paket_stavka as ps
 from .mera import CELI
 from .otchet_tablica import POKAZATELI, blokom, chislo as ch
 
@@ -17,7 +18,7 @@ class Dannye:
     """Готовые csv каталога `pravila/` по одному открытому варианту (круг разработки — из `SVOD_OTKRYTIJ.csv`)."""
 
     def __init__(self, kat, vid):
-        self.kat, self.vid, self._k = Path(kat), vid, {}
+        self.kat, self.vid, self._k, self._ryady = Path(kat), vid, {}, None
         so = self.csv("SVOD_OTKRYTIJ")
         r = so[so["variant"] == vid]
         if r.empty:
@@ -39,8 +40,16 @@ class Dannye:
     def imya_vor(self, bezdiv=False, suffiks=""):
         return f"VOROTA_{self.vid}{'_bezdiv' if bezdiv else ''}{suffiks}"
 
-    def stroka(self, period, ispolnenie, bezdiv=False):
-        """Строка периода «разработка / осн. / 22-25» (одна и только одна, иначе ошибка)."""
+    @property
+    def ryady(self):
+        if self._ryady is None:
+            self._ryady = ps.Ryady(self.kat)
+        return self._ryady
+
+    def stroka(self, period, ispolnenie, bezdiv=False, ryad="osnovnoj"):
+        """Строка периода «разработка / осн. / 22-25» (одна и только одна, иначе ошибка). На воротах Шарп, мера и планка — на основном ряде ставки
+        (`VOROTA_STAVKA.csv`) либо при `ryad="prezhnij"` на прежнем; остальные числа от ставки не зависят и берутся из `VOROTA_<id>.csv`
+        (`ryad=None` — строка файла как есть, для чисел вне ставки). На разработке ряд один."""
         if period == "razrabotka":
             t, imya = self.csv(self.imya_razr(bezdiv)), self.imya_razr(bezdiv)
             x = t[(t["variant"] == self.vid) & (t["ispolnenie"] == ispolnenie)]
@@ -49,7 +58,17 @@ class Dannye:
             x = t[(t["ispolnenie"] == ispolnenie) & (t["srez"] == period)]
         if len(x) != 1:
             raise ValueError(f"{imya}.csv: для {period} / {ispolnenie} найдено строк {len(x)}, нужна одна")
-        return x.iloc[0]
+        r = x.iloc[0].copy()
+        if period in ps.PODMENA and ryad is not None:
+            s = self.ryady.stroka(self.vid, ps.opredelenie(bezdiv), ispolnenie, period)
+            for k in ps.KLYUCHI:
+                r[k] = s[k + (ps.SUFFIKS if ryad == "prezhnij" else "")]
+        return r
+
+    def sharpe_goda(self, god, ispolnenie, strategiya, bezdiv=False, ryad="osnovnoj"):
+        """Шарп года ворот 2022–2025 на выбранном ряде ставки (`VOROTA_STAVKA.csv`)."""
+        s = self.ryady.stroka(self.vid, ps.opredelenie(bezdiv), ispolnenie, god)
+        return float(s[f"{strategiya}_sharpe_izbytochnyj" + (ps.SUFFIKS if ryad == "prezhnij" else "")])
 
     def tikery(self, period, bezdiv=False):
         """Таблица бумаг: разработка — `KRUG_N_tikery`, осн. — `VOROTA_<id>_tikery`."""
@@ -74,6 +93,7 @@ def razdel1(D):
           shapka("разработка 27.03.2015–30.12.2021 / осн. 2022–03.02.2026 / 22-25 = 2022–2025", "с дивидендами", "закрытие t",
                  f"`{D.imya_razr()}.csv`, `{D.imya_vor()}.csv`"), ""]
     sr = [D.stroka(p, ZAKR) for p, _, _ in PERIODY]
+    pr = [D.stroka(p, ZAKR, ryad="prezhnij") for p, _, _ in PERIODY[1:]]
     rows = []
     for s in ("S1", "S2"):
         st = [f"{s:<19}{'цель':>7}{'разраб.':>8}{'осн.':>8}{'22-25':>8}"]
@@ -81,13 +101,21 @@ def razdel1(D):
             cel = CELI[s].get(k)
             v = [r.get(f"{s}_{k}") for r in sr]
             st.append(f"{nazv:<19}{ch(cel, d, 7)}" + "".join(ch(x, d, 8) for x in v))
-            rows.append({"strategiya": s, "pokazatel": k, "cel": cel, "razrabotka": v[0], "osnovnoj": v[1], "p2022_2025": v[2]})
+            rows.append({"strategiya": s, "pokazatel": k, "cel": cel, "razrabotka": v[0], "osnovnoj": v[1], "p2022_2025": v[2],
+                         "osnovnoj_prezh": pr[0].get(f"{s}_{k}"), "p2022_2025_prezh": pr[1].get(f"{s}_{k}")})
         md += v_kod(st) + [""]
     st = [f"{'выборка':<26}{'разраб.':>8}{'осн.':>8}{'22-25':>8}", f"{'мера, %':<26}" + "".join(ch(r["mera"], 1, 8) for r in sr),
           f"{'планка':<26}" + "".join(str(int(r["planka"])).rjust(8) for r in sr)]
     for k in ("mera", "planka"):
-        rows.append({"strategiya": "S1+S2", "pokazatel": k, "cel": None, "razrabotka": sr[0][k], "osnovnoj": sr[1][k], "p2022_2025": sr[2][k]})
-    md += v_kod(st) + ["",
+        rows.append({"strategiya": "S1+S2", "pokazatel": k, "cel": None, "razrabotka": sr[0][k], "osnovnoj": sr[1][k], "p2022_2025": sr[2][k],
+                     "osnovnoj_prezh": pr[0][k], "p2022_2025_prezh": pr[1][k]})
+    sp = [f"{'':<20}{'осн.':>8}{'прежн.':>8}{'22-25':>8}{'прежн.':>8}"]
+    for nazv, f, d in (("Шарп S1", "S1_sharpe_izbytochnyj", 3), ("Шарп S2", "S2_sharpe_izbytochnyj", 3), ("мера, %", "mera", 1), ("планка", "planka", 0)):
+        sp.append(f"{nazv:<20}" + "".join(ch(r[f], d, 8) for r in (sr[1], pr[0], sr[2], pr[1])))
+    md += v_kod(st) + ["", "Шарп, мера и планка на двух рядах ставки: «осн.» и «22-25» — основной ряд (ключевая ставка по датам вступления), «прежн.» — прежний ряд "
+                       "(`VOROTA_STAVKA.csv`; прежние значения совпадают с `VOROTA_I06.csv`). Доходность, просадка, доля прибыльных дней, экспозиция и сделки "
+                       "от ставки не зависят (мера в этой таблице определяется доходностью и не изменилась) и на двух рядах равны; в csv прежние числа — столбцы `…_prezh`. "
+                       "На разработке ряд ставки один и тот же (побитно), столбца «прежн.» там нет.", ""] + v_kod(sp) + ["",
         "Цели К-017 — `mera.CELI` (К-032: Шарп 2,00 / 1,98; доходность 4,3 / 4,4 %; просадка 6,0 / 4,8 % — модуль, как в файлах; прибыльных дней 57,1 / 58,8 %); у экспозиции и сделок в год цели в мере нет.",
         "Мера — наибольшее из восьми отставаний от цели (Шарп, доходность, просадка, доля прибыльных; S1 и S2), %. Планка: 0 — нет; 1 — Шарп обеих > 0,5; 2 — Шарп обеих > 1,0; 3–6 — по мере ≤ 20 / 10 / 5 % / все не хуже цели.", ""]
     return md, {"PAKET_I06_1_pokazateli": pd.DataFrame(rows)}
@@ -104,44 +132,61 @@ def razdel2(D):
         for bezdiv, isp, nazv in SOCHETANIYA:
             r = D.stroka(p, isp, bezdiv)
             line = f"{nazv:<14}"
+            rp = D.stroka(p, isp, bezdiv, "prezhnij") if p != "razrabotka" else None
             for s in ("S1", "S2"):
                 v = [r[f"{s}_{k}"] for k in ("sharpe_izbytochnyj", "dohodnost_pct", "prosadka_pct")]
                 line += "".join(ch(x, 2, 7) for x in v)
                 rows.append({"period": p, "dividendy": "bez" if bezdiv else "s", "ispolnenie": isp, "strategiya": s,
-                             "sharpe": v[0], "dohodnost_pct": v[1], "prosadka_pct": v[2]})
+                             "sharpe": v[0], "dohodnost_pct": v[1], "prosadka_pct": v[2],
+                             "sharpe_prezh": None if rp is None else rp[f"{s}_sharpe_izbytochnyj"]})
             st.append(line)
         md += [f"Период {polno}:"] + v_kod(st) + [""]
-    return md, {"PAKET_I06_2_sochetaniya": pd.DataFrame(rows)}
+    df = pd.DataFrame(rows)
+    sp = [f"{'Шарп, прежний ряд':<18}{'осн.S1':>7}{'осн.S2':>7}{'22-25 S1':>9}{'22-25 S2':>9}"]
+    for bezdiv, isp, nazv in SOCHETANIYA:
+        v = [df[(df["period"] == p) & (df["dividendy"] == ("bez" if bezdiv else "s")) & (df["ispolnenie"] == isp) & (df["strategiya"] == s)]["sharpe_prezh"].iloc[0]
+             for p in ("osnovnoj", "2022_2025") for s in ("S1", "S2")]
+        sp.append(f"{nazv:<18}" + "".join(ch(x, 3, w) for x, w in zip(v, (7, 7, 9, 9))))
+    md += ["Шарп выше — на основном ряде ставки; на прежнем ряде (`VOROTA_STAVKA.csv`; доходность и просадка от ряда не зависят; на разработке ряд один, "
+           "столбец `sharpe_prezh` пуст):"] + v_kod(sp) + [""]
+    return md, {"PAKET_I06_2_sochetaniya": df}
 
 
-def _gody(D, bezdiv):
-    """Шарп по годам: разработка — `KRUG_N_gody`, 2022–2026 — `VOROTA_<id>_gody`; {(год, ispolnenie, strategiya): Шарп}."""
+def _gody(D, bezdiv, ryad="osnovnoj"):
+    """Шарп по годам: разработка — `KRUG_N_gody`, 2022–2026 — `VOROTA_<id>_gody`; годы 2022–2025 — на выбранном ряде ставки (`VOROTA_STAVKA.csv`;
+    2026 — отрезок без сделок, 0 на обоих рядах). {(год, ispolnenie, strategiya): Шарп}."""
     razr, vor = D.csv(D.imya_razr(bezdiv, "_gody")), D.csv(D.imya_vor(bezdiv, "_gody"))
     razr = razr[razr["variant"] == D.vid]
     t = pd.concat([razr, vor[vor["variant"] == D.vid]])
-    return {(int(r.god), r.ispolnenie, r.strategiya): r.sharpe_izbytochnyj for r in t.itertuples()}
+    return {(int(r.god), r.ispolnenie, r.strategiya):
+            D.sharpe_goda(int(r.god), r.ispolnenie, r.strategiya, bezdiv, ryad) if 2022 <= int(r.god) <= 2025 else r.sharpe_izbytochnyj for r in t.itertuples()}
 
 
 def razdel3(D):
     """Шарп по годам (2015–2021 разработка, 2022–2025) и январь–февраль 2026 отдельной строкой «по нему ничего не выбирается»."""
     md = ["## 3. Шарп по годам", "",
           "Определения: с дивидендами и без. Исполнение: закрытие t (зак.) и следующий бар (след.). "
-          f"Источники: `{D.imya_razr(suffiks='_gody')}.csv`, `{D.imya_vor(suffiks='_gody')}.csv` (и `_bezdiv`). Годовой Шарп года — по дням года.", ""]
+          f"Источники: `{D.imya_razr(suffiks='_gody')}.csv`, `{D.imya_vor(suffiks='_gody')}.csv` (и `_bezdiv`); Шарп 2022–2025 — на основном ряде ставки, "
+          "рядом блок «прежний ряд» (`VOROTA_STAVKA.csv`); 2015–2021 ряд ставки один, прежнего столбца нет. Годовой Шарп года — по дням года.", ""]
     rows = []
     for bezdiv in (False, True):
-        g = _gody(D, bezdiv)
+        g, gp = _gody(D, bezdiv), _gody(D, bezdiv, "prezhnij")
         st = [f"{'без дивидендов' if bezdiv else 'с дивидендами':<14}{'зак.S1':>9}{'зак.S2':>9}{'след.S1':>9}{'след.S2':>9}"]
+        sp = [f"{'прежний ряд':<14}{'зак.S1':>9}{'зак.S2':>9}{'след.S1':>9}{'след.S2':>9}"]
         for god in sorted({k[0] for k in g}):
             if god == 2026:
                 continue
             v = [g[(god, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
-            st.append(f"{str(god) + (' разр.' if god <= 2021 else ' вор.'):<14}" + "".join(ch(x, 2, 9) for x in v))
+            st.append(f"{str(god) + (' разр.' if god <= 2021 else ' вор.'):<14}" + "".join(ch(x, 3, 9) for x in v))
+            if god >= 2022:
+                sp.append(f"{str(god) + ' вор.':<14}" + "".join(ch(gp[(god, i, s)], 3, 9) for i in (ZAKR, SLED) for s in ("S1", "S2")))
         v = [g[(2026, i, s)] for i in (ZAKR, SLED) for s in ("S1", "S2")]
-        st.append(f"{'янв–фев 2026*':<14}" + "".join(ch(x, 2, 9) for x in v))
+        st.append(f"{'янв–фев 2026*':<14}" + "".join(ch(x, 3, 9) for x in v))
         for (god, isp, s), x in sorted(g.items()):
             rows.append({"dividendy": "bez" if bezdiv else "s", "god": god, "ispolnenie": isp, "strategiya": s, "sharpe": x,
+                         "sharpe_prezh": gp[(god, isp, s)] if god >= 2022 else None,
                          "otsenka": "2026: по нему ничего не выбирается" if god == 2026 else ("разработка" if god <= 2021 else "ворота")})
-        md += v_kod(st) + [""]
+        md += v_kod(st) + [""] + v_kod(sp) + [""]
     md += ["`*` **Январь–февраль 2026 (01.01.2026–03.02.2026, 27 торговых дней) — отдельной строкой; по нему ничего не выбирается** (меры и планки у этого отрезка нет).", ""]
     md2, rows2 = _yanvar_fevral(D)
     return md + md2, {"PAKET_I06_3_gody": pd.DataFrame(rows), "PAKET_I06_3_2026": pd.DataFrame(rows2)}

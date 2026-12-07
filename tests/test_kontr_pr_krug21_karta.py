@@ -198,7 +198,7 @@ def test_spisok_i_klyuchi_kartochki_kruga_21():
     k = json.loads((VAR / "KARTOCHKA_21.json").read_text(encoding="utf-8"))
     assert k == {"karta": 21, "varianty": IDS, "popytka_nachalo": 753, "opredelenie": "s_dividendami", "shkala": "kalendarnaya",
                  "bez_luchshih_dnej": 3}
-    assert len(k["varianty"]) == 12 and sorted(p.stem for p in VAR.glob("Y*.json")) == IDS
+    assert len(k["varianty"]) == 12 and sorted(p.stem for p in VAR.glob("Y[0-9][0-9].json")) == IDS
 
 
 def test_tolkovaniya_zapisany():

@@ -8,12 +8,11 @@ from statistics import NormalDist
 
 import pandas as pd
 
+from . import dsr, paket_stavka as ps, paket_ustoj2226 as u26
 from .paket_tablicy import SLED, ZAKR, ch, shapka, v_kod
 
 Z95 = NormalDist().inv_cdf(0.975)
 BUMAG = 17                      # бумаг в портфеле, равные веса 1/17 (`DANNYE.md`)
-OTVET_NE_DELALI = ("Точный счёт без каждой бумаги, сдвиг параметров и бутстрап на 2022–03.02.2026 не делались: "
-                   "открытый период читает только сценарий ворот.")
 
 
 def razdel5(D):
@@ -90,7 +89,7 @@ def vklad_bumag(D):
     t = D.tikery("osnovnoj")
     rows, razn = [], {}
     for isp in (ZAKR, SLED):
-        v = D.stroka("osnovnoj", isp)
+        v = D.stroka("osnovnoj", isp, ryad=None)             # доходность от ставки не зависит
         for s in ("S1", "S2"):
             x = t[(t["ispolnenie"] == isp) & (t["strategiya"] == s)].sort_values("tiker")
             n = BUMAG
@@ -107,7 +106,9 @@ def vklad_bumag(D):
 
 def razdel6(D):
     """На 2022–03.02.2026 по файлам ворот: вклад бумаг, открытые соседи, интервал Шарпа по моментам ряда."""
-    md = ["## 6. Устойчивость на 2022–03.02.2026 (по файлам ворот)", "", OTVET_NE_DELALI, "",
+    md0, c0 = u26.svodka(D)
+    md = ["## 6. Устойчивость на 2022–03.02.2026", "", "### 6. Точный счёт (K33)", "", *md0,
+          "Ниже — прежние замены по файлам ворот (вклад бумаг по доходности, открытые соседи, интервал по моментам); они остаются как дополнение к точному счёту.", "",
           "### 6а. Вклад каждой бумаги", "", shapka("2022–03.02.2026", "с дивидендами", "закрытие t", f"`{D.imya_vor(suffiks='_tikery')}.csv`, `{D.imya_vor()}.csv`")
           + " Без бумаги = (сумма доходностей по 17 − доходность бумаги) / 17 при равных весах 1/17; только доходность (Шарп без бумаги по этим файлам не считается).", ""]
     vk, razn = vklad_bumag(D)
@@ -129,7 +130,7 @@ def razdel6(D):
     md += [""]
     m2, c2 = sosedi(D)
     m3, c3 = momenty_interval(D)
-    return md + m2 + m3, {"PAKET_I06_6a_vklad_bumag": vk, "PAKET_I06_6b_sosedi": c2, "PAKET_I06_6c_momenty": c3}
+    return md + m2 + m3, {"PAKET_I06_6_ustoj_2226": c0, "PAKET_I06_6a_vklad_bumag": vk, "PAKET_I06_6b_sosedi": c2, "PAKET_I06_6c_momenty": c3}
 
 
 def _plosk(j):
@@ -237,15 +238,21 @@ def momenty_interval(D):
           "Шарп таблицы = mean(избыточного ряда) · √(N/G) / std(полного ряда, до вычета ставки) (так записано в заголовке модуля счёта кругов, строка 14: `sharpe_dnevnoj` = mean(excess)/std(total));"
           "знаменатель шире, чем `std` избыточного ряда (колеблется ставка × календарные дни), поэтому `sharpe_dnevnoj` ≠ `srednee / std`. "
           "Это два разных Шарпа, показаны раздельно, каждый со своим названием: **(1) Шарп таблицы** — интервал и P(Шарп > 0) гибридные: центр — Шарп таблицы, "
-          "SE — по моментам избыточного ряда (смешение двух знаменателей); **(2) Шарп избыточного ряда** = `srednee / std` · k (k — та же шкала) — "
-          "интервал и P(Шарп > 0) для него по тем же моментам, без смешения. Один за другой не выдаётся.", ""]
+          "SE — по моментам избыточного ряда (смешение двух знаменателей); **(2) Шарп самого избыточного ряда** = `srednee / std` · k (k — та же шкала) — "
+          "интервал и P(Шарп > 0) для него по тем же моментам, без смешения. Один за другой не выдаётся.", "",
+          "**Какой ряд ставки.** Центр интервала (1) — Шарп таблицы на основном ряде ставки. Файл моментов `_momenty` посчитан на прежнем ряде, а моментов основного ряда нет "
+          "(открытый период заново не читался): шкала k, SE и весь блок (2) — по моментам **прежнего ряда**; блок (2) оставлен прежним с этой пометкой. Шарп таблицы на прежнем ряде — столбец `sharpe_tablicy_prezh` csv.", ""]
     rows = []
     for r in mo.itertuples():
-        tab = D.stroka(r.srez, r.ispolnenie, bezdiv=r.opredelenie == "bez_dividendov")[f"{r.strategiya}_sharpe_izbytochnyj"]
-        k, se, lo, hi, p = interval_godovoj(float(tab), r.sharpe_dnevnoj, int(r.dnej), r.asimmetriya, r.ekscess)
+        bez = r.opredelenie == "bez_dividendov"
+        tab = D.stroka(r.srez, r.ispolnenie, bezdiv=bez)[f"{r.strategiya}_sharpe_izbytochnyj"]
+        tab_p = D.stroka(r.srez, r.ispolnenie, bezdiv=bez, ryad="prezhnij")[f"{r.strategiya}_sharpe_izbytochnyj"]
+        k, se, _, _, _ = interval_godovoj(float(tab_p), r.sharpe_dnevnoj, int(r.dnej), r.asimmetriya, r.ekscess)     # шкала и SE — по моментам прежнего ряда
+        lo, hi, p = float(tab) - Z95 * se, float(tab) + Z95 * se, NormalDist().cdf(float(tab) / se)               # центр — Шарп таблицы на основном ряде
         sr2, se2, lo2, hi2, p2 = interval_ryada(k, r.srednee, r.std, int(r.dnej), r.asimmetriya, r.ekscess)
         rows.append({"srez": r.srez, "opredelenie": r.opredelenie, "ispolnenie": r.ispolnenie, "strategiya": r.strategiya, "dnej": int(r.dnej),
-                     "sharpe_tablicy": float(tab), "sharpe_dnevnoj": r.sharpe_dnevnoj, "k_shkala": k, "k_proverka_sqrt_dnej_let": math.sqrt(r.dnej / r.let),
+                     "sharpe_tablicy": float(tab), "sharpe_tablicy_prezh": float(tab_p), "sharpe_dnevnoj": r.sharpe_dnevnoj, "k_shkala": k,
+                     "k_proverka_sqrt_dnej_let": math.sqrt(r.dnej / r.let),
                      "asimmetriya": r.asimmetriya, "kurtozis_polnyj": r.ekscess, "se_god": se, "nizhn_2_5": lo, "verhn_97_5": hi, "p_sharpe_gt_0": p,
                      "sharpe_ryada": sr2, "se_ryada_god": se2, "nizhn_ryada_2_5": lo2, "verhn_ryada_97_5": hi2, "p_ryada_gt_0": p2})
     c = pd.DataFrame(rows)
@@ -282,11 +289,15 @@ def razdel7(D):
     """Счётчики и поправка: номер открытия, попытки 728, открытий 44, DSR из `OTCHET_19.md`, знак."""
     pop, otk, nomer, vremya, dsr = _iz_otcheta(D.kat, D.vid)
     o = D.otkr
+    s1, s2, _, _ = ps.sharpe_vorota(D.ryady, D.vid)
+    znak = [int(math.copysign(1, o[f"{s}_sharpe_razr"]) == math.copysign(1, x)) for s, x in (("S1", s1), ("S2", s2))]
     md = ["## 7. Счётчики и поправка", "",
-          f"Источник: `OTCHET_19.md` (разделы «Три числа», 1–2) и `SVOD_OTKRYTIJ.csv`. Состояние на 07.12.2026.", "",
+          "### 7а. Прежнее состояние (круги 1–19, 44 открытия, прежний ряд ставки)", "",
+          f"Источник: `OTCHET_19.md` (разделы «Три числа», 1–2) и `SVOD_OTKRYTIJ.csv`; эти числа не пересчитывались — остаются отдельным блоком рядом с основным рядом (7б).", "",
           f"- Номер открытия {D.vid}: №{nomer} из {otk} ({vremya}); круг разработки {D.krug}.",
           f"- Попыток на разработке (вариант × исполнение): {pop}; открытий: {otk}. Это N в поправке (`dsr.py`: N = попыток и N = открытий).",
-          f"- Знак совпал: S1 {int(o['znak_S1_sovpal'])}, S2 {int(o['znak_S2_sovpal'])}, оба {int(o['znak_oba_sovpali'])} (1 — да).", ""]
+          f"- Знак совпал (прежний ряд): S1 {int(o['znak_S1_sovpal'])}, S2 {int(o['znak_S2_sovpal'])}, оба {int(o['znak_oba_sovpali'])} (1 — да); "
+          f"на основном ряде: S1 {znak[0]}, S2 {znak[1]}, оба {int(all(znak))}.", ""]
     rows = [{"pokazatel": "nomer_otkrytiya", "znachenie": nomer, "istochnik": "OTCHET_19.md"}, {"pokazatel": "popytok", "znachenie": pop, "istochnik": "OTCHET_19.md"},
             {"pokazatel": "otkrytij", "znachenie": otk, "istochnik": "OTCHET_19.md"},
             {"pokazatel": "znak_oba_sovpali", "znachenie": int(o["znak_oba_sovpali"]), "istochnik": "SVOD_OTKRYTIJ.csv"}]
@@ -294,9 +305,44 @@ def razdel7(D):
         if f": {D.vid}" not in zag:
             md.append(f"- Блок «{zag}» относится к другому варианту, не {D.vid}; не берётся.")
             continue
-        md += [f"{zag} (DSR — доля, 0…1; N = попыток / N = открытий)", *v_kod(blok), ""]
+        md += [f"{zag} (DSR — доля, 0…1; N = попыток / N = открытий; прежний ряд ставки)", *v_kod(blok), ""]
         for s in blok[1:]:
             a = s.split()
             rows += [{"pokazatel": f"DSR {zag[:28]} {a[0]} N=popytok", "znachenie": a[-2], "istochnik": "OTCHET_19.md"},
                      {"pokazatel": f"DSR {zag[:28]} {a[0]} N=otkrytij", "znachenie": a[-1], "istochnik": "OTCHET_19.md"}]
-    return md, {"PAKET_I06_7_schetchiki": pd.DataFrame(rows)}
+    m7, c7 = popravka_stavki(D)
+    return md + m7, {"PAKET_I06_7_schetchiki": pd.DataFrame(rows), "PAKET_I06_7b_popravka": c7}
+
+
+def popravka_stavki(D):
+    """7б: DSR и PSR лучшего открытого на основном ряде ставки (прежний — рядом) при N = попыток, открытий и открытий + просмотры устойчивости.
+    Числа N — из файлов: открытия `VOROTA_REESTR.csv` + `KARTOCHKA_N.json`, попытки — те же списки, просмотры — `PROSMOTRY.csv`."""
+    kat = D.kat
+    otk, pop, chteniya = len(ps.otkrytye(kat)), ps.chislo_popytok(kat), ps.prosmotry(kat, D.vid)
+    n3, V = ps.n_popravki(otk, chteniya), ps.dispersiya_iz_otcheta(kat, ps.chislo_popytok(kat))
+    ns = (pop, otk, n3)
+    mo = D.csv(D.imya_vor(suffiks="_momenty"))
+    md = ["", "### 7б. Основной ряд ставки: DSR и PSR при N с просмотрами устойчивости", "",
+          f"Состояние: круги 1–{ps.DO_KRUGA_DSR}. N = попыток {pop}; N = открытий {otk}; N = открытий + просмотры устойчивости = {otk} + {chteniya} = {n3} "
+          "(`PROSMOTRY.csv`: без каждой бумаги, сдвиги, бутстрап на 2022–03.02.2026; строки `pereschet_stavki` в N не входят — те же варианты, другая ставка; "
+          "правило — К-034, толкование п. 4). V дневных Шарпов — из `OTCHET_22.md` (общая для всех N). Прежнее N = 44 и N = 728 — блок 7а. "
+          "Закрытие t, с дивидендами; DSR — доля 0…1; PSR — против нуля.", "",
+          "Дневной Шарп основного ряда = дневной Шарп из `VOROTA_I06_momenty.csv` × (Шарп таблицы на основном ряде / на прежнем); γ₃, γ₄ и число дней — из файла "
+          "моментов (прежний ряд; моментов основного ряда нет, открытый период заново не читался).", ""]
+    rows = []
+    for srez, nazv in (("osnovnoj", "2022–03.02.2026"), ("2022_2025", "2022–2025")):
+        st = [f"{nazv:<18}{'SR дн.':>8}{'PSR':>7}{'N=' + str(pop):>8}{'N=' + str(otk):>7}{'N=' + str(n3):>7}"]
+        for ryad, rn in (("osnovnoj", "осн."), ("prezhnij", "прежн.")):
+            for s in ("S1", "S2"):
+                m = mo[(mo["srez"] == srez) & (mo["ispolnenie"] == ZAKR) & (mo["strategiya"] == s) & (mo["opredelenie"] == "s_dividendami")].iloc[0]
+                tab = float(D.stroka(srez, ZAKR, ryad=ryad)[f"{s}_sharpe_izbytochnyj"])
+                tab_p = float(D.stroka(srez, ZAKR, ryad="prezhnij")[f"{s}_sharpe_izbytochnyj"])
+                sr, t = m["sharpe_dnevnoj"] * tab / tab_p, int(m["dnej"])
+                psr = dsr.psr(sr, t, m["asimmetriya"], m["ekscess"], 0.0)
+                d = [dsr.dsr(sr, t, m["asimmetriya"], m["ekscess"], V, n) for n in ns]
+                st.append(f"{rn + ' ' + s:<18}{sr:>8.4f}{psr:>7.3f}" + "".join(f"{x:>{w}.4f}" for x, w in zip(d, (8, 7, 7))))
+                rows.append({"srez": srez, "ryad": ryad, "strategiya": s, "sharpe_tablicy": tab, "sr_dnevnoj": sr, "dnej": t, "psr": psr, "V": V,
+                             "n_popytok": pop, "n_otkrytij": otk, "n_prosmotrov": chteniya, "n_popravki": n3,
+                             "dsr_n_popytok": d[0], "dsr_n_otkrytij": d[1], "dsr_n_popravki": d[2]})
+        md += v_kod(st) + [""]
+    return md, pd.DataFrame(rows)
