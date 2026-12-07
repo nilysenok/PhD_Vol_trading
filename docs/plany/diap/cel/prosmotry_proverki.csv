@@ -9,3 +9,8 @@ v,vremya,kto,chto_chital,zachem,poshlo_v_pravila
 1,2026-12-07 14:40,analitik (C14o chisla),vorota/1-29: dni; sdelki; vorota.csv; peresch.csv; ustoj_prosmotry.csv; otchet.md,ocenka kruga 11: sverka chisel otcheta svoim kodom po sohranennym ryadam (krugi/c11_ocenka_chisla.md),net
 1,2026-12-07 14:40,analitik (C14o otbor),vorota/17-29: dni; sdelki; vorota.csv; otchet.md,ocenka kruga 11: DSR; bez 5 % sdelok; bez 24.02.2022; korrelyacii ryadov proverki (krugi/c11_ocenka_otbor.md),net
 1,2026-12-07 14:40,analitik (C14o ponyatnost),vorota.csv; otchet.md; luchshij.md,ocenka kruga 11: sverka chisel D-024 s vorota.csv (krugi/c11_ocenka_ponyatnost.md),net
+1,2026-12-07 22:00,analitik (C20o chisla),vorota/1; 5; 13; 30-38: dni; sdelki; opisanie; vorota.csv; ustoj_prosmotry.csv; peresch.csv; otchet.md; luchshij.md; luchshij_S5_gody.csv,ocenka krugov 12-14: sverka chisel svoim kodom (krugi/c14_ocenka_chisla.md),net
+1,2026-12-07 22:00,analitik (C20o otbor),vorota/13; 31; 33; 36: dni; vorota.csv; ustoj_prosmotry.csv (stroki 1050); otchet.md; luchshij.md,ocenka krugov 12-14: pravilo pary; N; DSR; sosedi; korrelyaciya 33-36 (krugi/c14_ocenka_otbor.md),net
+1,2026-12-07 22:00,analitik (C20o ponyatnost),vorota.csv (otkrytiya 30-38); otchet.md; luchshij.md,ocenka krugov 12-14: sverka chisel zhurnala s vorota.csv (krugi/c14_ocenka_ponyatnost.md),net
+1,2026-12-07 22:00,analitik (C20o kod),vorota/36: opisanie; pozicii; dni; sdelki; vorota.csv (36-38); ustoj_prosmotry.csv (sosedi 1050); luchshij.md; otchet.md,ocenka krugov 12-14: sosedi kodom protiv fajla; kratnost pozicij (krugi/c14_ocenka_kod.md),net
+1,2026-12-07 22:35,dirizher,vorota/33 i vorota/36: dni,sverka utverzhdeniya analitika: korrelyaciya dnevnogo rezultata otkrytij 33 i 36 na proverke 0.83,net
