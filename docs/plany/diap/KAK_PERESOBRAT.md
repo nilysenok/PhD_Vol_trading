@@ -52,6 +52,8 @@
 
 Круг 13 (`C_KONTRAKT_DOP6.md`): карточка `C13` — `c.py --run C13`, `c_stress.py C13 [--check]`, `c.py --dvojniki C13 C13d`, `c.py --run C13d`, `c.py --kandidaty C13d --dopusk docs/plany/diap/cel/dopusk_C13.csv --maks 2 --poryadok god_min` (порядок — по худшему году разработки). После правки любого `c_*.py`: `--run` всех карточек C10…C13d (повторы), **`c_stress.py C11`, `C12`, `C13` (пересборка файлов допуска — иначе их `--check` не сойдётся)**, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
 
+Круг 14 (кода движка не меняли): карточка `C14` — `c.py --run C14`, `c_stress.py C14 [--check]`, `c.py --dvojniki C14 C14d`, `c.py --run C14d`, `c.py --kandidaty C14d --dopusk docs/plany/diap/cel/dopusk_C14.csv --maks 2 --poryadok god_min`. Соседи пары отбора S5 (портфель) — `python3 scripts/diap/luchshij_c.py --ustoj 1050` (по строке `cel/propuska_ustoj.csv`; просмотр проверки).
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 
