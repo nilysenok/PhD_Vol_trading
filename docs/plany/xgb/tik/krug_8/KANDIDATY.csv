@@ -1,0 +1,17 @@
+h;stupen;rol;gruppa;konstr
+1;T12_25k12;vybor;k;12
+1;T25k_0;spravka;k;0
+1;T12_25kp12;vybor;kp;12
+1;T25kp_0;spravka;kp;0
+5;T12_25kv100;vybor;k;v100
+5;T25ku25;ryadom;k;u25
+5;T12_25k12;ryadom;k;12
+5;T25k_0;spravka;k;0
+5;T12_25kpv100;vybor;kp;v100
+5;T25kpu25;ryadom;kp;u25
+5;T12_25kp12;ryadom;kp;12
+5;T25kp_0;spravka;kp;0
+22;T12_25kv100;vybor;k;v100
+22;T25k_0;spravka;k;0
+22;T12_25kpv100;vybor;kp;v100
+22;T25kp_0;spravka;kp;0

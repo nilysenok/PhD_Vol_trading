@@ -1,0 +1,15 @@
+id,h,value,source
+full,1,0.390,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:69)
+full,5,0.930,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:69)
+full,22,1.100,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:69)
+test2019,1,0.270,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:212)
+test2019,5,0.385,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:212)
+test2019,22,0.459,docs/plany/xgb/itog/TSELI.csv (docs/plany/Целевые_значения_глава3.md:212)
+full_plus,5,0.700,krug_8/KARTOCHKA_K8.md п. 1 и 5.2 (цель владельца X-025)
+full_plus,22,0.855,krug_8/KARTOCHKA_K8.md п. 1 и 5.2 (цель владельца X-025)
+harj_k14_full,1,0.4825,справка: HAR-J K14.W62 М17 full в чтении А (KARTOCHKA_K8.md п. 1; ZHURNAL_L2.md)
+harj_k14_full,5,0.7296,справка: HAR-J K14.W62 М17 full в чтении А
+harj_k14_full,22,0.9014,справка: HAR-J K14.W62 М17 full в чтении А
+harj_2019_otdelno,1,0.2985,справка: отдельный прогон HAR-J на 2019 (KRUG_9.md, лист К9-Л3)
+harj_2019_otdelno,5,0.4072,справка: отдельный прогон HAR-J на 2019
+harj_2019_otdelno,22,0.4625,справка: отдельный прогон HAR-J на 2019
