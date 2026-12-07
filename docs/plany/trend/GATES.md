@@ -267,3 +267,35 @@ for l in sys.stdin:
 print('OK' if 0<m<=60 else m)"`; числа повторены независимо (П24)
 EXPECT: `OK`; П24 — «числа воспроизведены»
 EVIDENCE: 07.12 13:44 — `OK` (ширина таблиц `CEL_ITOG3.md` в знаках ≤ 60); П24: числа открытия 55 и отчёта воспроизведены, наибольшее расхождение 0,0; три числа совпали. Не пересчитаны из баров П24: ряд без дивидендов и S3 (S3 проверена в открытии 27, П18)
+
+## Т-009 — работа до цели, круги 13–15 (первая тройка; гейты следующих троек дописываются ниже)
+
+G50 (порядок). Сетка каждого круга 13–15 закоммичена до счёта; уточнения и пропуска — до открытий.
+CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/CEL_KARTOCHKA.md docs/plany/trend/cel/propuska.csv | head -12`; времена открытий — `cel/vorota.csv`
+EXPECT: коммит сетки раньше счёта; коммит пропусков раньше открытий — по каждому из трёх кругов
+EVIDENCE: pending
+
+G51 (счёт). Правила кругов 13–15 без заглядывания и без плеча; реестр только дополнен; тесты зелёные; код диссертации не менялся.
+CHECK: `python3 scripts/trend/cel.py --check 2>&1 | tail -1; python3 -m pytest tests/test_trend_*.py -q | tail -1; git status --short moex_volatility fastbt | wc -l`
+EXPECT: `OK`; 0 failed; 0
+EVIDENCE: pending
+
+G52 (ворота). Каждое открытие — после независимой проверки и пропуска, один раз на пару; `--check` зелёная после каждого открытия.
+CHECK: `python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`; вердикты проверяющих — в журнале
+EXPECT: `True 0`; «можно открывать» по каждой открытой паре
+EVIDENCE: pending
+
+G53 (отчёт Т-009 после круга 15). Для лучшей пары `dv`: два периода; Шарп, доходность и экспозиция по годам; без 2023 года; тот же вариант на разработке; три числа; умолчания, принятые без владельца; таблицы не шире 60 знаков; числа повторены независимо.
+CHECK: `python3 scripts/trend/cel.py --itog3 | python3 -c "import sys; f=False; m=0
+for l in sys.stdin:
+    l=l.rstrip('\n')
+    if l.startswith('\`\`\`'): f=not f; continue
+    if f: m=max(m,len(l))
+print('OK' if 0<m<=60 else m)"`; вердикт проверяющего
+EXPECT: `OK`; «числа воспроизведены»
+EVIDENCE: pending
+
+G54 (передача). Файл `docs/plany/trend/PEREDACHA.md` обновлён после каждого круга 13–15.
+CHECK: `git log --format='%h %ci' -- docs/plany/trend/PEREDACHA.md | head -4`
+EXPECT: не меньше трёх коммитов, по одному после каждого круга
+EVIDENCE: pending
