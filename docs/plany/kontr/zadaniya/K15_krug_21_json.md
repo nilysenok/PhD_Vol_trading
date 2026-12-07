@@ -1,0 +1,10 @@
+# Задание K15-21a — варианты круга 21 в JSON, толкования, тест-сверка (БЕЗ счёта) — 07.12.2026 13:20
+
+Форма, запреты, гейты и отчёт — **как в `docs/plany/kontr/zadaniya/K15_krug_20_json.md`** (прочитать целиком вместе с формами, на которые оно ссылается), с заменами:
+- Карточка: `docs/plany/kontr/pravila/KARTOCHKA_21.md` (записана до счёта — не менять). Образцы — `varianty/X11.json`, `X07.json`, `KRUG_20_opredeleniya.md`, `tests/test_kontr_pr_krug20_karta.py`.
+- Владение (только новые файлы): `docs/plany/kontr/pravila/varianty/Y01.json` … `Y12.json`, `varianty/KARTOCHKA_21.json`, `docs/plany/kontr/pravila/KRUG_21_opredeleniya.md`, `tests/test_kontr_pr_krug21_karta.py`, `docs/plany/kontr/GATES_K15_21a.md`.
+- `KARTOCHKA_21.json`: `{"karta": 21, "varianty": ["Y01", …, "Y12"], "popytka_nachalo": 753, "opredelenie": "s_dividendami", "shkala": "kalendarnaya", "bez_luchshih_dnej": 3}`.
+- Толкования — со следующего свободного номера Р. Обязательно: стороны — обе у всех; S1 — `sila = z`, `okno` 20, порог из столбца; S2 — `sila = polosa_razryva`, окно и порог из столбцов; `cel` из столбца одинаков у S1 и S2 («нет» — `null`); Y10 — `vyhod_vremya = "11:50"` вместе с `cel` 0,5.
+- Тест: как в круге 20; «более поздние» варианты определять по спискам `KARTOCHKA_N.json` с N > 21 (как сделано в `tests/test_kontr_pr_krug18_karta.py`, функция `pozdnie_varianty`), чтобы следующий круг тест не ронял. Если после добавления Y-файлов упал тест прежнего круга (например, круга 20 — у него список исключений по префиксам) — не править, назвать файл и строку.
+- **Счёт не запускать. Код движка (`moex_volatility/`) не править.** Параллельно работает проверяющий круга 20 (только читает и запускает).
+- Гейты — `GATES_K15_21a.md`: G1 12 JSON = карточка (тест); G2 список, 753, три ключа; G3 толкования; G4 мутанты; G5 нет повторов прежних вариантов целиком; G6 только новые файлы, счёт не запускался, `git status --short moex_volatility/kontr/pravila` пуст; G7 все тесты `test_kontr_pr_*` зелёные (сейчас 2314).
