@@ -33,13 +33,26 @@ def h1(root, frames: dict) -> dict:
     return {"М17 S0-1 h1 сырой": metrics.m17(L, "c"), "М17 H1-5.OBA": metrics.m17(L, "b"), "эффект, %": metrics.gain(L, "b", "c")}
 
 
+def anchors(root, h: int, seeds=(42, 43, 44), out=s0.OUT) -> dict:
+    """{зерно: кадр} h1 по якорным шагам 2017 / 2019 / 2021 (тест — Y и Y+1, без наложений, как у действующих h5, h1). Шаги 2018 и 2020 в оценку не входят (их тест перекрывает якорные)."""
+    import pandas as pd
+    from models_v2.gl3v.lgbm_s0 import fit as F
+    names, dsha, res = F.columns(root, s0.VARIANT)[1], F.data_sha(root), {}
+    for s in seeds:
+        parts = [pd.read_parquet(s0.path_of(h, s, Y, s0.key_of(h, s, Y, False, names, dsha), "parquet", out)) for Y in F.ANCHORS]
+        res[s] = pd.concat(parts, ignore_index=True).sort_values(["date", "ticker"]).reset_index(drop=True)
+        if res[s].duplicated(["date", "ticker"]).any():
+            raise SystemExit("отказ: якорные шаги дают дубли ключей")
+    return res
+
+
 def known(root) -> tuple:
     """Известный ответ: обёртка с исключением IRAO воспроизводит сохранённый ряд S0-1 h22 (seed 42, шаг 2017): (max |Δ ln F|, побитно)."""
     import numpy as np
     from models_v2.gl3v.lgbm_s0 import fit as F
     mat = F.build_matrix(root, s0.VARIANT, 22)
     mine = s0.step(mat, 22, 2017, 42, True, 1)["test"]
-    saved = F.load(root, s0.VARIANT, 22, seeds=(42,), years=(2017,))[42]
+    saved = F.load(root, s0.VARIANT, 22, seeds=(42,), years=(2017,))[0][42]
     m = mine.merge(saved, on=["date", "ticker"], suffixes=("", "_s"), validate="one_to_one")
     d = float(np.abs(np.log(m["f"]) - np.log(m["f_s"])).max())
     return d, len(m) == len(saved) and d == 0.0

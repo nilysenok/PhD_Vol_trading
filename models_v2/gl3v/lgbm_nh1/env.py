@@ -61,6 +61,11 @@ class EnvT19:
     def __init__(self, ext: Path = spec.EXT):
         self.ext, self.reads = Path(ext), []
 
+    def spec(self) -> dict:
+        """Спецификация шагов — та же, по которой `h1.prepare` строит матрицу (`pipe.spec_full`)."""
+        from models_v2.gl3v.lgbm_h1f import pipe
+        return pipe.spec_full()
+
     def inputs(self, c):
         from models_v2.gl3v.lgbm_t19 import h1
         return h1.prepare(c, self.ext, self.reads)  # (inp, X2)

@@ -209,6 +209,32 @@ def test_full_reader_at_dev_limit_equals_dev_matrix():
     assert (a[0][["date", "ticker", "tp"]].to_numpy() == b[0][["date", "ticker", "tp"]].to_numpy()).all()
 
 
+def test_s0score_known_reads_saved_series_from_load_tuple(monkeypatch):
+    """`F.load` отдаёт ({зерно: кадр}, мета); `known` обязана взять кадр, а не индексировать кортеж (падало: IndexError)."""
+    from models_v2.gl3v.lgbm_nhtik import s0, s0score
+    from models_v2.gl3v.lgbm_s0 import fit as F
+    df = pd.DataFrame({"date": pd.bdate_range("2017-01-02", periods=3), "ticker": "AAA", "f": [0.01, 0.02, 0.03]})
+    monkeypatch.setattr(F, "build_matrix", lambda *a, **k: None)
+    monkeypatch.setattr(F, "load", lambda *a, **k: ({42: df.copy()}, [{}]))
+    monkeypatch.setattr(s0, "step", lambda *a, **k: {"test": df.copy()})
+    d, bit = s0score.known("R")
+    assert d == 0.0 and bit is True
+
+
+def test_s0_h1_anchor_steps_have_no_duplicate_keys(tmp_path, monkeypatch):
+    """h1: шаги 2018/2020 перекрывают тест якорных (Y, Y+1); оценка берёт только 2017/2019/2021 (падало: дубли ключей в s0.load)."""
+    from models_v2.gl3v.lgbm_nhtik import s0, s0score
+    from models_v2.gl3v.lgbm_s0 import fit as F
+    monkeypatch.setattr(F, "columns", lambda *a, **k: (None, ["x"]))
+    monkeypatch.setattr(F, "data_sha", lambda *a, **k: "d")
+    for Y in F.YEARS:
+        yrs = [y for y in (Y, Y + 1) if y <= 2021]
+        d = pd.DataFrame({"date": [pd.Timestamp(f"{y}-03-01") for y in yrs], "ticker": "AAA", "rv": 1.0, "f": float(Y)})
+        d.to_parquet(s0.path_of(1, 42, Y, s0.key_of(1, 42, Y, False, ["x"], "d"), "parquet", tmp_path))
+    r = s0score.anchors("R", 1, seeds=(42,), out=tmp_path)[42]
+    assert not r.duplicated(["date", "ticker"]).any() and sorted(set(r["f"])) == [2017.0, 2019.0, 2021.0] and len(r) == 5
+
+
 def test_full_lock_survives_failure_after_lock(tmp_path):
     p = s0full.Paths(tmp_path / "V.csv", tmp_path / "out", tmp_path / "doc")
     _vorota(p.vorota, s0full.code_sha())

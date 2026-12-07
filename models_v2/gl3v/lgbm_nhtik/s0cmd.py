@@ -41,7 +41,7 @@ def score(o: dict) -> int:
         for r in s0score.h22(o["root"], {"S0-1 с исключением": F.load(o["root"], "S0-1", 22)[0], "S0-1 без исключения": s0.load(o["root"], 22)}):
             print(r)
     if _ready(o["root"], 1):
-        print(s0score.h1(o["root"], s0.load(o["root"], 1)))
+        print(s0score.h1(o["root"], s0score.anchors(o["root"], 1)))
     return 0
 
 

@@ -261,6 +261,40 @@ def test_t19_training_pairs_end_2017(W):
     assert replace(spec.BASE).name == "H1-5.OBA"
 
 
+def test_t19_real_env_class_runs_whole_path(tmp_path, monkeypatch, G):
+    """В28-H1T19: путь `_t19` на объекте НАСТОЯЩЕГО `EnvT19` (подделаны только чтение файлов и размер HP); до правки — AttributeError: нет `spec`."""
+    from models_v2.gl3v.lgbm_h1f import pipe as h1f_pipe
+    from models_v2.gl3v.lgbm_nh1 import env as E
+    from models_v2.gl3v.lgbm_t19 import h1
+    W = G["W"]
+    monkeypatch.setattr(cut, "N_TEST", int((W["inp_full"][0]["date"].dt.year == 2019).sum()))
+    kw = setup(tmp_path, monkeypatch, G, t19=True)
+    monkeypatch.setattr(h1, "prepare", lambda c, ext, log=None: (W["inp_full"], W["X_full"]))
+    monkeypatch.setattr(h1f_pipe, "spec_full", lambda: SP)
+    monkeypatch.setattr(support, "read_t19", lambda general, t19, until: make_sup(W["inp_full"][0]))
+    env = E.EnvT19(tmp_path)
+    assert type(env) is E.EnvT19
+    r = gate.t19("P", env, threads=3, **kw)
+    assert r["n_test"] == cut.N_TEST and np.isfinite(r["m17_test"]) and np.isfinite(r["m17_val2018"])
+    assert (kw["out"] / "OPENINGS.jsonl").read_text().count("\n") == 1
+
+
+def test_env_contract_every_env_call_in_gate_exists_on_real_classes():
+    """Каждый `env.<имя>` в `_full` / `_t19` есть у настоящего класса окружения (ловит ошибку сигнатуры, невидимую на подделке с лишними методами)."""
+    import ast
+    import inspect
+
+    from models_v2.gl3v.lgbm_nh1 import env as E
+    tree = ast.parse(inspect.getsource(gate))
+    for fn, cls in (("_full", E.Env), ("_t19", E.EnvT19)):
+        node = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == fn)
+        used = {a.attr for a in ast.walk(node) if isinstance(a, ast.Attribute) and isinstance(a.value, ast.Name) and a.value.id == "env"}
+        assert used, fn
+        inst = cls("dev") if cls is E.Env else cls()
+        missing = sorted(u for u in used if not hasattr(inst, u))
+        assert not missing, f"{fn}: у {cls.__name__} нет {missing}"
+
+
 def test_cli_unknown_flag_and_vid_refused():
     from models_v2.gl3v.lgbm_nh1 import __main__ as M
     with pytest.raises(SystemExit) as e:
