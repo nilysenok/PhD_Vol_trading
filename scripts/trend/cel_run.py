@@ -140,6 +140,11 @@ def read_reestr(path=REESTR, last_krug=7):
     return df
 
 
+def read_reestr_all(path=REESTR):
+    """Реестр всех кругов: номер последнего круга берётся из файла (константой не ставится)."""
+    return read_reestr(path, last_krug=int(pd.read_csv(path, usecols=["krug"])["krug"].max()))
+
+
 def save_series(path, wc, wn, win=WIN["full"]):
     """Дневной ряд точки (окно win, только дни бумаги): date, ticker, pos, g_close, g_next, cost, entries — parquet."""
     r = M.rows_of(wc, *win)
