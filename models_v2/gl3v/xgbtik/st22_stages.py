@@ -20,6 +20,7 @@ from . import consts, st6_ostatki, st13_stages, st14_forms, st14_stages, store
 from .consts import ANCHORS, CELLS
 
 NEW_PACKAGES = ("st15_stages", "st16_stages", "st17_stages", "st18_stages", "st19_stages", "st20_stages", "st21_stages")  # одна таблица: новый пакет — одна строка
+EXTRA_PACKAGES = ("st27_stages", "st29_stages", "st32_stages")  # пакеты кругов 8–10 (реестры ST27 / ST29 / ST32 со своими «hs»); вне `loaded()`: страж st22 ждёт у модулей `loaded()` реестры ST15–ST21
 HS = (5, 22)
 SVERKA = {"T12_18gp12_d": (1, 5, 22)}  # сверка IRAO новой версии (X-021 п. 2): три горизонта; справка, в выбор круга 7 не входит; строки h1 — вне правила круга 7
 FORMS11 = st14_forms.FORMS11
@@ -34,12 +35,17 @@ def loaded() -> dict:
     return out
 
 
+def loaded_extra() -> dict:
+    """{имя модуля: модуль} существующих пакетов кругов 8–10 (`EXTRA_PACKAGES`); отсутствующие (st32 до листа К10-Л2) пропускаются."""
+    return {n: importlib.import_module(f"{__package__}.{n}") for n in EXTRA_PACKAGES if importlib.util.find_spec(f"{__package__}.{n}") is not None}
+
+
 def register_all() -> list:
-    """Ступени сверки st13, круга 6 (внутри — прежние), всех существующих новых пакетов; затем одиннадцать форм (ПОСЛЕДНИМ: register сбрасывает список). Возвращает имена подключённых пакетов."""
+    """Ступени сверки st13, круга 6 (внутри — прежние), всех существующих новых пакетов и пакетов кругов 8–10; затем одиннадцать форм (ПОСЛЕДНИМ: register сбрасывает список). Возвращает имена подключённых пакетов st15–st21."""
     st13_stages.register()
     st14_stages.register()
     mods = loaded()
-    for m in mods.values():
+    for m in (*mods.values(), *loaded_extra().values()):
         m.register()
     st14_forms.enable()
     return list(mods)
@@ -60,6 +66,10 @@ def hs_of(stage: str) -> tuple:
             return tuple(m.HS_BY_STAGE[stage])
         if stage in getattr(m, "ST17", {}):
             return tuple(m.ST17[stage]["hs"])
+    for m in loaded_extra().values():
+        for reg in (getattr(m, n, {}) for n in ("ST27", "ST29", "ST32")):
+            if stage in reg:
+                return tuple(reg[stage]["hs"])
     return (22,) if layered(stage) else HS
 
 
@@ -118,9 +128,14 @@ def restored():
     snaps = [dict(d) for d in dicts]
     mods = (ocenka, otchet_metrika, otchet_popytki, otchet_tablicy)
     forms, fns = [m.FORMS for m in mods], (ocenka.read_stage, ocenka.form_frames)
+    m29 = loaded_extra().get("st29_stages")  # `st32_stages.register()` кладёт ступени круга 10 в его реестр ST29
+    st29 = dict(m29.ST29) if m29 is not None else None
     try:
         yield
     finally:
+        if m29 is not None:
+            m29.ST29.clear()
+            m29.ST29.update(st29)
         for d, s in zip(dicts, snaps):
             d.clear()
             d.update(s)

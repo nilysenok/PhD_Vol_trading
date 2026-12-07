@@ -7,6 +7,7 @@ CELI_K<N>.csv (разделитель «,», точка в числах, как 
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 from . import st30_pravilo as R
@@ -81,6 +82,66 @@ def candidates_k8() -> list:
             if h == 5:
                 out += [(h, f"T25{x}u25", "ryadom", x, "u25"), (h, f"T12_25{x}12", "ryadom", x, "12")]
             out.append((h, f"T25{x}_0", "spravka", x, "0"))
+    return [dict(zip(HEAD, [str(v) for v in r])) for r in out]
+
+
+def candidates_k9() -> list:
+    """Кандидаты круга 9 (карточка п. 4–5): выбор — `T12_26szv100` (h1, h5, h22) и `T12_26sz12` (h1; на h5 и h22 — «рядом»: там одна конструкция v100) для s ∈ {k, g}, z ∈ {q, c}; группа — «s·z»;
+    рядом — `T26szu25` (h5, h22); справка — `T26k_0`, `T26g_0`, `T26m_0` (группа — опора). Пара (ступень, форма) — попытка, роль на число попыток не влияет."""
+    out = []
+    for h in H_ALL:
+        for s in ("k", "g"):
+            for z in ("q", "c"):
+                g = f"{s}·{z}"
+                out.append((h, f"T12_26{s}{z}v100", "vybor", g, "v100"))
+                out.append((h, f"T12_26{s}{z}12", "vybor" if h == 1 else "ryadom", g, "12"))
+                if h != 1:
+                    out.append((h, f"T26{s}{z}u25", "ryadom", g, "u25"))
+        out += [(h, f"T26{s}_0", "spravka", s, "0") for s in ("k", "g", "m")]
+    return [dict(zip(HEAD, [str(v) for v in r])) for r in out]
+
+
+OPORY_K10 = tuple(f"l{a}{b}{c}" for a in "0sp" for b in ("62", "e") for c in "kg") + ("st",)  # 12 опор карточки круга 10 и справка `st`
+OPORA_WITH_TREES = re.compile(r"l[0sp]62[kg]")  # в выбор входят шесть с окном 62
+CHOICE = re.compile(r"для деревьев выбрана\s*[:;,]\s*\"?([^\s\",;]+)\"?")
+
+
+def read_opora_choice(path: Path) -> str:
+    """Опора o* из `krug_10/OPORY_K10_dev.csv` — строка «для деревьев выбрана: <имя>»; имя — одна из шести с окном 62 (`st` в выбор не входит); нет файла, строки или имя иное — Refusal."""
+    if not path.exists():
+        raise Refusal(f"нет файла {path}: опора для деревьев круга 10 не названа")
+    m = CHOICE.search(path.read_text(encoding="utf-8"))
+    if m is None or not OPORA_WITH_TREES.fullmatch(m.group(1)):
+        raise Refusal(f"{path.name}: нет строки «для деревьев выбрана: <имя>» с одной из шести опор окна 62 (l[0sp]62[kg])")
+    return m.group(1)
+
+
+def opora_of_circle(krug_dir: Path, krug: int):
+    """Опора o* круга с правилом `fixed_opora` (круг 10) из его `OPORY_K10_dev.csv`; у прочих кругов — None."""
+    return read_opora_choice(krug_dir / "OPORY_K10_dev.csv") if R.RULES.get(krug, {}).get("fixed_opora") else None
+
+
+def check_fixed_opora(rows: list, opora) -> None:
+    """Круг с одной опорой: в роли `vybor` — только пары опоры o* (иначе Refusal до записи: `st` и другие опоры в выбор не входят)."""
+    bad = [f"h{r['h']} {r['stupen']}" for r in rows if opora and r["rol"] == "vybor" and r["gruppa"] != opora]
+    if bad:
+        raise Refusal(f"в выборе пары не опоры {opora}: {', '.join(bad[:4])}")
+
+
+def candidates_k10(opora: str, oporas: tuple = OPORY_K10) -> list:
+    """Кандидаты круга 10 (карточка п. 3–4): на o* — `T12_27o*v100` (выбор, h1, h5, h22), `T12_27o*12` (выбор на h1; на h5, h22 — рядом), `T27o*u25` (рядом, h5, h22); на `st` — те же три ступени «рядом»
+    (в выбор не входит); справка `T27o_0` — для каждой опоры. Группа — имя опоры. Имена ступеней — по карточке: `T27<опора>_0`, `T12_27<опора>12`, `T12_27<опора>v100`, `T27<опора>u25`."""
+    if not OPORA_WITH_TREES.fullmatch(opora):
+        raise Refusal(f"опора {opora} не из шести с окном 62")
+    out = []
+    for h in H_ALL:
+        for o in (opora, "st"):
+            star = o == opora
+            out.append((h, f"T12_27{o}v100", "vybor" if star else "ryadom", o, "v100"))
+            out.append((h, f"T12_27{o}12", "vybor" if star and h == 1 else "ryadom", o, "12"))
+            if h != 1:
+                out.append((h, f"T27{o}u25", "ryadom", o, "u25"))
+        out += [(h, f"T27{o}_0", "spravka", o, "0") for o in oporas]
     return [dict(zip(HEAD, [str(v) for v in r])) for r in out]
 
 

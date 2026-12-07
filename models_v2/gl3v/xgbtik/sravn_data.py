@@ -74,6 +74,8 @@ def register_all() -> None:
     Версия из VYBOR.csv не зашита: любая ступень и форма, записанные в POPYTKI.csv, читаются (раньше стояла регистрация круга 5 — круг 6 падал KeyError)."""
     from . import st22_otchet
     st22_otchet.st22_register_all()
+    from . import st33_g0
+    st33_g0.enable()  # форма G0 круга 9 (пары q в POPYTKI.csv); st22_stages.register_all её не включает: страж st22 ждёт ровно одиннадцать форм
 
 
 def load_xgb(h: int, root=CELLS) -> pd.DataFrame:

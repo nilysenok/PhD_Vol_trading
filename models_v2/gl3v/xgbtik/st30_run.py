@@ -21,9 +21,9 @@ from .st30_kandidaty import Refusal
 DA_RE = re.compile(r"\d{2}\.\d{2}\.\d{4}")
 
 
-def register_all_packages() -> None:
+def register_all_packages(krug: int | None = None) -> None:
     """Пакеты — в реестр; регистрация ступеней процесса; формы — ПОСЛЕДНИМИ (любая `register` сбрасывает список форм)."""
-    RE.load_all()
+    RE.load_all(krug)
     for p in RE.PACKAGES.values():
         p.register()
     st14_forms.enable()
@@ -35,6 +35,7 @@ def load_circle(ctx: P.Ctx, krug: int) -> tuple:
     cands = K.read_candidates(d / "KANDIDATY.csv")
     stages = {s: v for p in RE.PACKAGES.values() for s, v in p.stages.items()}
     K.validate(cands, krug, stages)
+    K.check_fixed_opora(cands, K.opora_of_circle(d, krug))
     goals = K.read_goals(d / f"CELI_K{krug}.csv")
     K.check_goals(goals, M.load_targets(ctx.tseli))
     return cands, goals
@@ -58,9 +59,9 @@ def dry_files(ctx: P.Ctx, krug: int, cands: list, goals: dict, dev: list, harj: 
 def build(ctx: P.Ctx, krug: int, rows: list, goals: dict, harj: dict, cnt: dict) -> dict:
     dev_k14 = {h: harj[h]["dev"] for h in harj}
     rows = R.mark(rows, goals)
-    chosen = R.choose(rows, krug, goals, dev_k14)
+    chosen = R.choose(rows, krug, goals, dev_k14, opora=K.opora_of_circle(ctx.krug_dir(krug), krug))
     stage_hs = {s: RE.hs_of(s) for s in {r["stupen"] for r in rows}}
-    return O.build(krug, rows, chosen, harj, goals, cnt, ctx.doc / "krug_8" / "STARAYA_OPORA_DVA_CHTENIYA.csv", dev_k14, stage_hs)
+    return O.build(krug, rows, chosen, harj, goals, cnt, ctx.doc / "krug_8" / "STARAYA_OPORA_DVA_CHTENIYA.csv", dev_k14, stage_hs, umolch=O.umolch_of(ctx.krug_dir(krug) / "UMOLCHANIYA.md"))
 
 
 def preflight(ctx: P.Ctx, krug: int, with_full: bool) -> dict:
@@ -184,22 +185,43 @@ def kandidaty_k8(ctx: P.Ctx, only_check: bool, log=print) -> int:
     return 0
 
 
+def kandidaty(ctx: P.Ctx, krug: int, only_check: bool, log=print) -> int:
+    """Файл кандидатов круга 8, 9 или 10 (`krug_N/KANDIDATY.csv`): запись или сверка. У круга 10 опора o* — из `OPORY_K10_dev.csv` (нет файла — Refusal)."""
+    if krug == 8:
+        rows = K.candidates_k8()
+    elif krug == 9:
+        rows = K.candidates_k9()
+    else:
+        rows = K.candidates_k10(K.opora_of_circle(ctx.krug_dir(krug), krug))
+    path, text = ctx.krug_dir(krug) / "KANDIDATY.csv", K.csv_text(rows)
+    if only_check:
+        ok = path.exists() and path.read_text(encoding="utf-8") == text
+        log(f"KANDIDATY.csv {'совпал' if ok else 'РАСХОДИТСЯ'}; строк {len(rows)}")
+        return 0 if ok else 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    log(f"записано {len(rows)} строк в {path}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
-    for k in ("suho", "otkryt", "peresobrat", "check", "kandidaty-k8", "kandidaty-k8-check"):
+    flags = ("suho", "otkryt", "peresobrat", "check") + tuple(f"kandidaty-k{n}{s}" for n in (8, 9, 10) for s in ("", "-check"))
+    for k in flags:
         g.add_argument(f"--{k}", action="store_true")
     ap.add_argument("--krug", type=int)
     ap.add_argument("--da", default="")
     a = ap.parse_args(argv)
     ctx = P.Ctx()
     try:
-        if a.kandidaty_k8 or a.kandidaty_k8_check:
-            return kandidaty_k8(ctx, a.kandidaty_k8_check)
+        for n in (8, 9, 10):
+            if getattr(a, f"kandidaty_k{n}") or getattr(a, f"kandidaty_k{n}_check"):
+                return kandidaty(ctx, n, getattr(a, f"kandidaty_k{n}_check"))
         if a.krug is None:
             raise Refusal("нужен --krug N")
         with st22_stages.restored():
-            register_all_packages()
+            register_all_packages(a.krug)
             if a.suho:
                 return suho(ctx, a.krug)
             return otkryt(ctx, a.krug, a.da) if a.otkryt else peresobrat(ctx, a.krug) if a.peresobrat else check(ctx, a.krug)

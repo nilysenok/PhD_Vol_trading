@@ -1,0 +1,3 @@
+попыток добавлено 105 (№ 859–963), повторных просмотров 0
+записано 3 файлов в /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/docs/plany/xgb/tik/krug_9
+python3 -W ignore -m models_v2.gl3v.xgbtik.st30_run --otkryt --krug 9 --da   60,89s user 16,95s system 69% cpu 1:52,35 total

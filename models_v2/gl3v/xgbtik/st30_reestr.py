@@ -127,8 +127,51 @@ def default_st27() -> Package:
     return Package("st27", {s: {"hs": tuple(v["hs"])} for s, v in S.ST27.items()}, ready, lambda stage, h: tuple(st14_forms.FORMS11), register=register)
 
 
-def load_all() -> None:
-    """Подключает пакеты, которых ещё нет в реестре: круг 8 (st27) и, если модуль есть, круг 9 (`st29_stages.API30`)."""
+def _ladder(name: str, S, F, stages: dict, probe: str, names: tuple, g0: bool) -> Package:
+    """Пакет ступеней на рядах опор: S — модуль реестра (`key`, `make_ctx`, `register`), F — модуль форм, `stages` — {ступень: {"hs": …}}, `probe` — ступень-метка регистрации, `names` — опоры
+    контекста ключей, `g0` — включать форму G0. Круг 9: ступени `st29_*` (опоры k, g, m; связи q и c). Готова ячейка с ТЕКУЩИМ ключом (код, ряд опоры, связь) и остатками (`st29_run.is_done`); у ячеек `no_train` ключ тот же.
+    Формы — `st29_forms.stage_forms` (q: G0; c и `T26s_0`: одиннадцать прежних), кадры — `st29_forms.form_frames`; строки — штатное чтение ячеек (цели конца декабря 2025 — из панели)."""
+    from . import consts, st14_forms, st29_run, st33_g0
+    from .consts import ANCHORS as A
+    from models_v2.gl3v.common import data
+    box: dict = {}
+
+    def register() -> None:
+        S.register()
+        st14_forms.enable()  # register сбрасывает список форм
+        if g0:
+            st33_g0.enable()
+
+    def ctx() -> dict:
+        if "ctx" not in box:
+            if probe not in consts.STAGES:
+                register()
+            box["ctx"] = S.make_ctx(data.feature_cols(), names)
+        return box["ctx"]
+
+    def ready(stage: str, h: int) -> tuple:
+        c = ctx()
+        ok = sum(bool(st29_run.is_done(stage, t, h, y, S.key(c, stage, t, h, y))) for t in data.TICKERS for y in A)
+        return ok, len(data.TICKERS) * len(A)
+
+    return Package(name, {s: {"hs": tuple(v["hs"])} for s, v in stages.items()}, ready, lambda stage, h: F.stage_forms(stage), frames=F.form_frames, register=register)
+
+
+def default_st29() -> Package:
+    """Пакет круга 9 (`st29_*`); ступени круга 10, которые `st32_stages.register()` кладёт в тот же реестр `ST29`, в него не входят."""
+    from . import st29_forms as F, st29_stages as S
+    return _ladder("st29", S, F, {s: v for s, v in S.ST29.items() if s.startswith(("T26", "T12_26"))}, "T12_26kqv100", tuple(S.O.OPORY), g0=True)
+
+
+def default_st32() -> Package:
+    """Пакет круга 10 (`st32_*`, лист К10-Л2): 13 опор (`st32_opora.OPORY`), формы — прежние одиннадцать (`st32_forms`, API листа)."""
+    from . import st32_forms as F, st32_stages as S
+    return _ladder("st32", S, F, S.ST32, next(iter(S.ST32)), tuple(S.O.OPORY), g0=False)
+
+
+def load_all(krug: int | None = None) -> None:
+    """Подключает пакеты, которых ещё нет в реестре: круг 8 (st27) и, если модуль есть, круг 9: `st29_stages.API30` (если задан), иначе `default_st29`; для круга ≥ 10 — ещё `st32` (`API30` или
+    `default_st32`)."""
     if "st27" not in PACKAGES:
         register_package(default_st27())
     name = f"{__package__}.st29_stages"
@@ -136,6 +179,12 @@ def load_all() -> None:
         api = getattr(importlib.import_module(name), "API30", None)
         if api is not None:
             register_package(Package("st29", **{k: v for k, v in api.items() if k != "name"}))
+        else:
+            register_package(default_st29())
+    name = f"{__package__}.st32_stages"
+    if krug is not None and krug >= 10 and "st32" not in PACKAGES and importlib.util.find_spec(name) is not None:
+        api = getattr(importlib.import_module(name), "API30", None)
+        register_package(Package("st32", **{k: v for k, v in api.items() if k != "name"}) if api is not None else default_st32())
 
 
 def finite_frames(pkg: Package, stage: str, rows: pd.DataFrame, forms) -> list:

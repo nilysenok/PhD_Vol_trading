@@ -12,6 +12,8 @@ HS_G = (5, 22)  # горизонты одной конструкции
 RULES = {
     8: {"g_konstr": "v100", "h1_konstr": ("12",), "h1_tie_to_g": False, "prefer": "k", "tie": 0.001},
     9: {"g_konstr": "v100", "h1_konstr": ("12", "v100"), "h1_tie_to_g": True, "prefer": None, "tie": 0.001},
+    # круг 10 (карточка п. 4): ОДНА опора o* на три горизонта (`fixed_opora`; её имя задаёт файл `OPORY_K10_dev.csv`, `st` и справки не выбираются); h1 — лучшая по dev из `12` и `v100`, ничья 0,1 % — `v100`
+    10: {"g_konstr": "v100", "h1_konstr": ("12", "v100"), "h1_tie_to_g": True, "prefer": None, "tie": 0.001, "fixed_opora": True},
 }
 TAKEN, NOT_TAKEN = "допущена", "цель не взята"
 
@@ -116,12 +118,22 @@ def choose_h1(rows: list, rule: dict, g, g_rows: dict) -> tuple:
     return top, True
 
 
-def choose(rows: list, krug: int, goals: dict, dev_ref: dict) -> dict:
+def only_opora(rows: list, opora: str) -> list:
+    """Круг 10: в выбор идут только пары опоры o* на всех трёх горизонтах (`st`, другие опоры и справки — «рядом»). Вызывается через модуль: тест подменяет мутантом."""
+    return [r for r in rows if r["gruppa"] == opora]
+
+
+def choose(rows: list, krug: int, goals: dict, dev_ref: dict, opora=None) -> dict:
     """{h: {"row": строка | None, "status": «допущена» | «цель не взята», "gruppa": …}} по строкам пар ролей `vybor` (прочие роли в выбор не входят).
 
-    `dev_ref` — {h: М17 dev самой HAR-J K14}. Круг без правила — KeyError до всякой записи."""
+    `dev_ref` — {h: М17 dev самой HAR-J K14}; `opora` — имя опоры o* (обязательно у круга с `fixed_opora`, иначе ValueError до записи; прочим кругам не нужна). Круг без правила — KeyError до всякой записи."""
     rule = RULES[krug]
-    cand = mark([r for r in rows if r["rol"] == "vybor"], goals)
+    cand = [r for r in rows if r["rol"] == "vybor"]
+    if rule.get("fixed_opora"):
+        if not opora:
+            raise ValueError(f"круг {krug}: опора o* не названа")
+        cand = only_opora(cand, opora)
+    cand = mark(cand, goals)
     g, g_rows = choose_g(cand, rule, dev_ref)
     h1, h1_ok = choose_h1(cand, rule, g, g_rows)
     out = {1: {"row": h1, "status": TAKEN if h1_ok else NOT_TAKEN}}
