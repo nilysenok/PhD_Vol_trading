@@ -449,16 +449,22 @@ def copy_with_opening(tmp_path_factory):
             shutil.copy(p, tmp / p.name)
     import chest_lib as CL
     kr = CL.kr_diss()
-    s4 = "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv"                                                 # неполный вход, равные веса: оборот на синтетике невысок (допуск сверки сделок в год абсолютный)
-    assert s4 in set(d12["name"])
+    opened = {(r["s3"], r["s4"]) for r in V.read_rows(tmp / "vorota.csv")}
+    cand = [n for n in d12["name"] if n.endswith("+dv") and "+mf" in n and "+zr" not in n and "+zs" not in n and n.endswith("wNu+dv")]          # равные веса, мягкий фильтр: оборот на синтетике невысок (допуск сверки сделок в год абсолютный)
+    cand.sort(key=lambda n: "e50+" not in n)                                                         # сначала неполный вход (mfLe50), потом остальные — по порядку реестра
+    free = [n for n in cand if (S3_FIX, n) not in opened and (S3_TWIN, n[:-2] + "exd") not in opened]
+    assert free, "в круге 12 не осталось точки с dv и двойником exd, не открытых в копии: фикстуре нужна новая точка"
+    s4 = free[0]                                                                               # не зависит от того, какие пары открыты сейчас: берётся первая неоткрытая
     mp = pytest.MonkeyPatch()
     rows = []
-    for rule, s3 in (("dv", S3_FIX), ("exd", S3_TWIN)):
-        s4n = s4[:-2] + rule
-        seen, kw = open_kw(tmp, mp, s3, s4n, kr)
-        kw.update(propusk=tmp / "propuska.csv", vorota=tmp / "vorota.csv", outroot=tmp / "vorota", loader3=gate_market17)
-        rows.append(V.open_pair(s3, s4n, **kw))
-    mp.undo()
+    try:
+        for rule, s3 in (("dv", S3_FIX), ("exd", S3_TWIN)):
+            s4n = s4[:-2] + rule
+            seen, kw = open_kw(tmp, mp, s3, s4n, kr)
+            kw.update(propusk=tmp / "propuska.csv", vorota=tmp / "vorota.csv", outroot=tmp / "vorota", loader3=gate_market17)
+            rows.append(V.open_pair(s3, s4n, **kw))
+    finally:
+        mp.undo()                                                                                    # иначе при падении DIV.SVOD остаётся подменённым и ломает соседние файлы тестов
     return tmp, rows, kr
 
 
