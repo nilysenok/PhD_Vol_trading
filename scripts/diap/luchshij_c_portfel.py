@@ -84,14 +84,41 @@ def _znachenie(x) -> str:
     return str(x)
 
 
+UMOLCHANIYA = {"otbor_bumag.min_mes": 6, "otbor_bumag.porog": 0.0, "otbor_bumag.okno_mes": None}  # умолчания внутри словаря — в текст не выносятся
+SHAG_OTBORA = {"mesyac": "месяц", "kvartal": "квартал", "polgoda": "полгода"}
+
+
+def _slovar_slovami(pole, d) -> str:
+    """Словарное поле участника при выключенном у базы: «по прошлому результату» (отбор) и названные ключи не по умолчанию; неназванный — отказ."""
+    chasti = ["по прошлому результату"] if pole == "otbor_bumag" else []
+    for k in sorted(d):
+        if f"{pole}.{k}" in UMOLCHANIYA and d[k] == UMOLCHANIYA[f"{pole}.{k}"]:
+            continue
+        nazv = TX.NAZVANIYA.get(f"{pole}.{k}")
+        if nazv is None:
+            raise TX.OtkazTeksta(f"у отличия участника портфеля {pole + '.' + k!r} нет русского названия")
+        chasti.append(f"{nazv} {SHAG_OTBORA.get(d[k], _znachenie(d[k])) if k == 'shag' else _znachenie(d[k])}")
+    return ", ".join(chasti)
+
+
 def _chasti(pole, novoe, staroe) -> list:
-    """[(имя из `NAZVANIYA`, значение)] для одной заменённой пары «поле → значение»; словарь — по ключам, `okno_vhoda` — начало и конец."""
+    """[(имя из `NAZVANIYA`, значение словами)] для одной заменённой пары «поле → значение»; словарь при выключенном у базы — одной фразой,
+    при словаре у базы — по ключам; `okno_vhoda` — начало и конец."""
     if pole == "okno_vhoda" and isinstance(novoe, list) and isinstance(staroe, list):
-        return [(f"okno_vhoda[{i}]", novoe[i]) for i in (0, 1) if novoe[i] != staroe[i]]
+        return [(f"okno_vhoda[{i}]", _znachenie(novoe[i])) for i in (0, 1) if novoe[i] != staroe[i]]
+    if pole == "vtoroe" and isinstance(novoe, dict) and isinstance(staroe, dict):  # второе правило: его поля и вес — с пометкой
+        no, so = novoe.get("opisanie") or {}, staroe.get("opisanie") or {}
+        r = [("vtoroe." + k, _znachenie(no.get(k))) for k in sorted(set(no) | set(so)) if no.get(k) != so.get(k)]
+        return r + ([("ves_pervogo", _znachenie(novoe.get("ves_pervogo")))] if novoe.get("ves_pervogo") != staroe.get("ves_pervogo") else [])
+    if isinstance(novoe, dict) and pole == "otbor_bumag" and not isinstance(staroe, dict):
+        return [(pole, _slovar_slovami(pole, novoe))]
     if isinstance(novoe, dict):
         staroe = staroe if isinstance(staroe, dict) else {}
-        return [(f"{pole}.{k}", novoe.get(k)) for k in sorted(set(novoe) | set(staroe)) if novoe.get(k) != staroe.get(k)]
-    return [(pole, novoe)]
+        return [(f"{pole}.{k}", _znachenie(novoe.get(k))) for k in sorted(set(novoe) | set(staroe))
+                if novoe.get(k) != staroe.get(k) and not (f"{pole}.{k}" in UMOLCHANIYA and novoe.get(k) == UMOLCHANIYA[f"{pole}.{k}"])]
+    if novoe is None and isinstance(staroe, dict):
+        return [(pole, "без отбора" if pole == "otbor_bumag" else "выключено")]
+    return [(pole, _znachenie(novoe))]
 
 
 def _otlichiya(zamena: dict, baza: dict) -> str:
@@ -100,10 +127,12 @@ def _otlichiya(zamena: dict, baza: dict) -> str:
     chasti = []
     for pole in sorted(zamena):
         for imya, x in _chasti(pole, zamena[pole], baza.get(pole)):
-            nazv = TX.NAZVANIYA.get(imya)
+            vt = imya.startswith(TX.VTOROE)
+            nazv = TX.NAZVANIYA.get(imya[len(TX.VTOROE):] if vt else imya)
             if nazv is None:
                 raise TX.OtkazTeksta(f"у отличия участника портфеля {imya!r} нет русского названия")
-            chasti.append(f"{nazv}: {_znachenie(x)}")
+            nazv += " (второе правило)" if vt else ""
+            chasti.append(f"{nazv}: {x}")
     return "; ".join(chasti)
 
 

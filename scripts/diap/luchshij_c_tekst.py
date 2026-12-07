@@ -408,9 +408,12 @@ NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosed
     "urovni": "уровень", "propusk_indeks.porog_pct": "порог падения индекса, %", "propusk_indeks.rost_pct": "порог роста индекса, %",
     "propusk_pered_pereryvom": "пропуск перед перерывом, дней", "ves_pervogo": "вес первого правила",
     "otbor_bumag.okno_mes": "окно отбора бумаг, мес.", "otbor_bumag.top_k": "отбор: сколько бумаг", "otbor_bumag.shag": "шаг пересчёта отбора",
-    "ves_atr.dnej": "окно ATR для веса, дней", "chast_vyhod.cel_atr": "цель частичного выхода, ATR", "chast_vyhod.dolya": "доля частичного выхода"}
+    "tf_sobytij": "таймфрейм событий", "filtr_rynok": "фильтр по индексу",
+    "otbor_bumag": "отбор бумаг", "propusk_indeks": "пропуск по индексу", "ves_atr.dnej": "окно ATR для веса, дней", "chast_vyhod.cel_atr": "цель частичного выхода, ATR", "chast_vyhod.dolya": "доля частичного выхода"}
 VTOROE = "vtoroe."
 PORTFEL = "portfel."
+SOKRASHCHENIYA = {"Порог отклонения от VWAP, ATR": "Откл. от VWAP, ATR", "Окно сигнала, начало": "Окно, начало",
+                  "Окно сигнала, конец": "Окно, конец"}  # только для строк длиннее 60 знаков (портфель с вторым правилом)
 
 
 def opisat_soseda(parametr, kuda):
@@ -422,8 +425,11 @@ def opisat_soseda(parametr, kuda):
     imya = NAZVANIYA.get(imya_p[len(VTOROE):] if vtoroe else imya_p)
     if imya is None or "→" not in str(kuda):
         raise OtkazTeksta(f"у соседа {parametr!r} ({kuda!r}) нет русского названия или подписи «было→стало»")
-    nazv = imya[0].upper() + imya[1:] + (" (второе правило)" if vtoroe else "") + (" (портфель)" if portfel else "")
-    return f"{nazv}: {str(kuda).replace('→', ' → ')}"
+    nazv = imya[0].upper() + imya[1:]
+    hvost = (" (второе правило)" if vtoroe else "") + (" (портфель)" if portfel else "") + f": {str(kuda).replace('→', ' → ')}"
+    if len(nazv + hvost) > SHIRINA:  # длинное название — короче, смысл тот же (Ц19п); не помогло — строка отказом в `stroka`
+        nazv = SOKRASHCHENIYA.get(nazv, nazv)
+    return nazv + hvost
 
 
 def tablica_sosedej(stroki, baza):
