@@ -192,7 +192,7 @@ def test_tablica_sosedej_shirina_i_md_pri_zapisannyh_prosmotrah(tmp_path):
     m = gotov(tmp_path)
     US.ustoj(1, papka=tmp_path, **m)
     st = TX.tablica_sosedej(RE.chitat_csv(US.put_prosmotrov(tmp_path)), None)
-    assert len(st) == 14 and max(len(x) for x in st) <= 60
+    assert len(st) == 2 + 2 * 13 and max(len(x) for x in st) <= 60       # Ц15б: две строки заголовка и две строки на соседа (было 14 — одна)
 
 
 # ---------- мутации ----------

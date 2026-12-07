@@ -296,16 +296,20 @@ def kolonki_faila(put):
         return next(csv.reader(f), [])
 
 
+MOZHNO_NE_SVERYAT = ("ss_bez_5pct", "dolya_bez_5pct", "ubrano_sdelok_5pct")  # круг 11: прежние файлы (`dopusk_C10.csv`) их не содержат
+
+
 def ne_sverennye(put):
-    """Столбцы `KOLONKI`, которых нет в заголовке файла (файл прежнего кода: столбцы добавлены в конец — `sverit` их не сверяет)."""
+    """Столбцы из `MOZHNO_NE_SVERYAT`, которых нет в заголовке файла (файл прежнего кода: добавлены в конец — `sverit` их не сверяет).
+    Отсутствие любого другого столбца `KOLONKI` — расхождение `sverit`, а не пропуск."""
     est = kolonki_faila(put)
-    return [k for k in KOLONKI if k not in est] if est else []
+    return [k for k in KOLONKI if k in MOZHNO_NE_SVERYAT and k not in est] if est else []
 
 
 def sverit(stroki, put):
     """Расхождения пересчёта с файлом (пусто — совпало до 1e-6): нет файла, другой набор хэшей, другое поле. Сверка — по столбцам, которые есть
-    и в файле, и в `KOLONKI`: файл прежнего кода без новых столбцов (`dopusk_C9.csv`, `dopusk_C10.csv`) сверяется, а не пересобирается; чего
-    в файле нет — `ne_sverennye` (печатает `main`); столбец файла, которого нет в `KOLONKI`, — расхождение."""
+    и в файле, и в `KOLONKI`: файл прежнего кода без трёх столбцов 5 % (`dopusk_C10.csv`) сверяется, а не пересобирается; чего в файле нет —
+    `ne_sverennye` (печатает `main`). Нет любого иного столбца `KOLONKI` (первым — `dopushchen_d9`, `prichina`) или есть лишний — расхождение."""
     if not Path(put).exists():
         return [f"файла {Path(put).name} нет"]
     kol_f = kolonki_faila(put)
@@ -313,6 +317,7 @@ def sverit(stroki, put):
     nov = {s["hash_originala"]: _v_csv(s) for s in stroki}
     plohie = [f"набор хэшей: в файле {sorted(est)}, пересчёт {sorted(nov)}"] if set(est) != set(nov) else []
     plohie += [f"столбец файла {k} неизвестен коду" for k in kol_f if k not in KOLONKI]
+    plohie += [f"в файле нет столбца {k}" for k in KOLONKI if k not in kol_f and k not in MOZHNO_NE_SVERYAT]
     obshchie = [k for k in KOLONKI if k in kol_f]
     for h in sorted(set(est) & set(nov)):
         plohie += [f"{h} {k}: в файле {est[h].get(k)!r}, пересчёт {nov[h][k]!r}" for k in obshchie if not RE.ravny(est[h].get(k), nov[h][k])]

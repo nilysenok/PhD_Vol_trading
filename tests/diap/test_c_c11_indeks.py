@@ -2,6 +2,7 @@
 проверки тест не читает, в сеть не ходит."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -9,7 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "diap"))
+# Ц15в: каталог кода — из C_DIAP_SKRIPTY (мутации в копии каталога загружаются), иначе рабочая копия; как в test_c_c11_predel.py
+sys.path.insert(0, os.environ.get("C_DIAP_SKRIPTY") or str(Path(__file__).resolve().parents[2] / "scripts" / "diap"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c_dannye as C  # noqa: E402
 import c_indeks as IX  # noqa: E402

@@ -11,7 +11,6 @@ import argparse
 import csv
 import io
 import math
-import statistics
 import sys
 from pathlib import Path
 
@@ -58,21 +57,11 @@ def _sverit(imya, sred, pokaz_dni, stroka_csv, okno, sverki):
 
 
 def _dsr(reestr, vorota, ustoj_stroki, s, lo, vo, dannye, prosm):
-    """(DSR на разработке, N_R, DSR на проверке, N_V): N разработки = разные хэши Ц + прежние + просмотры `prosmotry_*.csv` (`prosm`); проверки —
-    открытия стратегии + просмотры устойчивости. Дисперсия — дневных Шарпов строк (разработка: строки Ц; проверка: открытые и соседи)."""
-    LR, LV = OT._L(dannye.OKNA["R"]), OT._L(dannye.OKNA["V"])
-    sd = [OT._den(OT._pok(x, "R"), LR) for x in OT._unikalnye(reestr) if x["strategiya"] == s]
-    nR = len(sd) + dannye.PREZHNIE_POPYTKI[s] + prosm.get(s, 0)
-    dr = PK.dsr(OT._den(OT._pok(lo, "R"), LR), _pok(lo, "R")["n_dnej"], RE.chislo(lo.get("R_skos")), RE.chislo(lo.get("R_kurtosis")), nR,
-                statistics.variance(sd)) if len(sd) > 1 and not any(math.isnan(x) for x in sd) else math.nan
-    po_nomeru = {r["nomer"]: r for r in reestr}
-    otkr = OT._unikalnye([v for v in vorota if v["strategiya"] == s and v["nomer"] in po_nomeru])
-    sv = [OT._den(OT._pok(x, "V"), LV) for x in otkr]
-    ust = [r for r in ustoj_stroki if r["strategiya"] == s]
-    sv += [x for x in (OT._den({"sharpe_ew": RE.chislo(r["V_sharpe_ew"]), "n_dnej": RE.chislo(r["V_n_dnej"])}, LV) for r in ust) if not math.isnan(x)]
-    nV = len(otkr) + len(ust)
-    disp = statistics.variance(sv) if len(sv) > 1 else 0.0
-    dv = PK.dsr(OT._den(OT._pok(vo, "V"), LV), _pok(vo, "V")["n_dnej"], RE.chislo(vo.get("V_skos")), RE.chislo(vo.get("V_kurtosis")), nV, disp)
+    """(DSR на разработке, N_R, DSR на проверке, N_V) — одно определение DSR с отчётом (Д7): `c_otchet.dsr_okna`. N разработки = хэши + прежние
+    + просмотры `prosmotry_*.csv`; N проверки = открытия стратегии + просмотры устойчивости (строки `ustoj_prosmotry.csv`); разброс Шарпов — по
+    строкам реестра (разработка) и по открытиям (проверка), соседи в разброс не входят."""
+    dr, nR = OT.dsr_okna("R", reestr, [], s, lo, dannye, PK, prosm.get(s, 0))
+    dv, nV = OT.dsr_okna("V", reestr, vorota, s, vo, dannye, PK, sum(1 for r in ustoj_stroki if r["strategiya"] == s))
     return dr, nR, dv, nV
 
 
@@ -297,7 +286,7 @@ def main(argv=None, papka=CEL, **podmeny):
     except VO.OtkazOtkrytiya as e:
         print(str(e), file=sys.stderr)
         return 2
-    except ErrorSborki as e:
+    except (ErrorSborki, TX.OtkazTeksta) as e:
         print(f"ОШИБКА СБОРКИ: {e}", file=sys.stderr)
         return 1
     print("\n".join(vyv))

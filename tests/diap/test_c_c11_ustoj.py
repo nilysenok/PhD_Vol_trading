@@ -2,13 +2,14 @@
 «Шарп без лучших 5 %» пакета, фразы текста правил. Синтетика с известным ответом; настоящих данных и сети тест не касается.
 Мутации — monkeypatch внутри теста: мутант обязан ронять проверку (`pytest.raises(AssertionError)`); «замок после чтения» — подложена в код вручную
 (список «мутация → тест» — в `GATES_C13e.md`)."""
+import os
 import sys
 from math import ceil
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/diap"))
+sys.path.insert(0, os.environ.get("C_DIAP_SKRIPTY") or str(Path(__file__).resolve().parents[2] / "scripts/diap"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c_pokazateli as PK  # noqa: E402
 import c_reestr as RE  # noqa: E402
@@ -289,7 +290,7 @@ def test_blok_kr8_po_hash_bazy_i_baza_peresch():
            _ust(s="S6", kuda="10:10→10:00", v=7.0)]                               # чужая пара той же стратегии и чужая стратегия
     t = _blok(ust)
     tx = "\n".join(t)
-    assert "Соседей 2;" in tx and "13:00→12:00" in tx and "13:00→14:00" in tx and "13:00→11:00" not in tx and "10:10→10:00" not in tx
+    assert "Соседей 2;" in tx and "13:00 → 12:00" in tx and "13:00 → 14:00" in tx and "13:00 → 11:00" not in tx and "10:10 → 10:00" not in tx
     assert "код sha-old" in tx and "Шарп V 0,80" in tx and "с Шарпом V > 0 — 50,0 %" in tx and "с тем же знаком, что у базы — 50,0 %" in tx
     plokhie = []
     v_bloke = False
@@ -316,7 +317,7 @@ def test_sobrat_blok_kr8_v_pakete_po_hash_bazy_pary(tmp_path):
                                "V_sharpe_ew": 0.4, "V_mera": 0.1, "R_sharpe_ew": 1.0})
     md = T.sobrat(tmp_path, dv)[0]["luchshij.md"]
     kr8 = " ".join(md.split("## Круг 8: соседи по выходу")[1].split())
-    assert "### S5: пара круга 8, соседи по выходу" in kr8 and "13:00→12:00" in kr8 and "13:00→14:00" in kr8 and "13:00→11:00" not in kr8
+    assert "### S5: пара круга 8, соседи по выходу" in kr8 and "13:00 → 12:00" in kr8 and "13:00 → 14:00" in kr8 and "13:00 → 11:00" not in kr8
     assert "Соседей 2;" in kr8 and "Шарп V 1,03" in kr8 and "код sha" in kr8
     assert "### S6: пара круга 8, соседи по выходу" in kr8 and "Базы (пересчёта-просмотра пары в `cel/peresch.csv`) нет" in kr8   # у S6 пересчёта нет
 

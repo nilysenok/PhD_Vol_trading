@@ -263,7 +263,7 @@ def test_shirina_stolbcov_16_i_11():
     assert (OT.SHIRINA, OT.W0, OT.WC) == (60, 16, 11) and OT.W0 + 4 * OT.WC <= OT.SHIRINA
     t = tablica(*[[reestr_stroka(1, "S5", "a" * 16, S5R)], []]).split("\n")
     zag = next(s for s in t if s.startswith("показатель"))                 # было t[1]: теперь выше — шапка-легенда
-    assert len(zag) == 60 and t.index(zag) == 8 + 2                        # 8 строк легенды, пустая, заголовок таблицы
+    assert len(zag) == 60 and t.index(zag) == 8 + 4 + 2                    # было 8 + 2; стало (Ц15а п. 4): 8 строк легенды, 4 строки добавки, пустая, заголовок
 
 
 def test_zapyataya_i_otsutstvie_tochki_v_chislah(dve_otkrytyh):

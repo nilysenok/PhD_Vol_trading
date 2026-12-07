@@ -4,6 +4,7 @@
 Каждая строка ≤ 60 знаков (`c_otchet._strok`)."""
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -27,6 +28,27 @@ LEGENDA = ("кр.8 — итог вне выборки (открытия 1–8)",
 def legenda():
     """Шапка-легенда (8 строк): что значат кр.8, отб., Отст., Мера, планка, DSR, PSR и срез января–февраля 2026."""
     return [OT._strok(x) for x in LEGENDA]
+
+
+LEGENDA_C11 = ("Просадка — средняя из просадок 17 бумаг",
+               "Шарп зависит от размера позиции: свободные деньги",
+               "  получают ставку; размер выбран по мере на разработке",
+               "Без 5 % сд.: убраны 5 % сделок с лучшим результатом")
+
+
+def legenda_c11():
+    """Добавка к шапке (Ц15а п. 4): что такое просадка, откуда зависимость Шарпа от размера позиции, что значит «без 5 % сд.»."""
+    return [OT._strok(x) for x in LEGENDA_C11]
+
+
+def razmer_stroka(pary):
+    """«Размер позиции: …» под главной таблицей: `razmer` описания (JSON в `opisanie` строки реестра) для четырёх столбцов `OT.KOL`;
+    столбец без открытия, строка без описания или описание без `razmer` (у настоящих строк реестра он есть всегда) — «—»."""
+    def razmer(k):
+        r, v = pary[k]
+        op = json.loads(r["opisanie"]) if v is not None and r is not None and r.get("opisanie") else {}
+        return OT._s(op["razmer"]) if op.get("razmer") is not None else TIRE
+    return OT._strok("Размер позиции: " + "; ".join(razmer(k) for k in OT.KOL))
 
 
 def otkrytie_stroka(pary):
@@ -124,7 +146,7 @@ def para_div(pary, po_peresch, bd, pokaz):
 def popytki_stroki(reestr, prosmotry, dannye):
     """Просмотры вне реестра и ОДНА формула попыток: варианты этапа «Ц» в реестре (разные хэши) + до этапа «Ц» + просмотры разработки."""
     st = [OT._strok(f"Просмотров вне реестра: {TIRE}")] if prosmotry is None else [OT._strok(
-        f"Просмотров вне реестра: S5 {prosmotry.get('S5', 0)}, S6 {prosmotry.get('S6', 0)} (всего {sum(prosmotry.values())})")]
+        f"Просмотров вне реестра: S5 {prosmotry.get('S5', 0)}, S6 {prosmotry.get('S6', 0)} (всего {prosmotry.get('S5', 0) + prosmotry.get('S6', 0)})")]
     st.append(OT._strok("Попыток (варианты этапа «Ц» в реестре, без повторов):"))
     for s in S2:
         a, b, c = RE.popytki(reestr, s), dannye.PREZHNIE_POPYTKI[s], (prosmotry or {}).get(s, 0)

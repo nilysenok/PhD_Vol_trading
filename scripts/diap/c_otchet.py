@@ -110,17 +110,6 @@ def chislo_razr(reestr, s, dannye, prosmotry=None):
     return RE.popytki(reestr, s) + dannye.PREZHNIE_POPYTKI[s] + (prosmotry or {}).get(s, 0)
 
 
-def _dsr_razr(reestr, s, r, dannye, pokaz, prosmotry=None):
-    if r is None:
-        return math.nan
-    sd = [_den(_pok(x, "R"), _L(dannye.OKNA["R"])) for x in _unikalnye(reestr) if x["strategiya"] == s]
-    if len(sd) < 2 or any(math.isnan(x) for x in sd):
-        return math.nan
-    p = _pok(r, "R")
-    return pokaz.dsr(_den(p, _L(dannye.OKNA["R"])), p["n_dnej"], RE.chislo(r.get("R_skos")), RE.chislo(r.get("R_kurtosis")),
-                     chislo_razr(reestr, s, dannye, prosmotry), statistics.variance(sd))
-
-
 def otkrytye_s(reestr, vorota, s):
     """Открытые варианты стратегии (строки vorota; по паре одна, последняя; только с номером в реестре)."""
     po_nomeru = {r["nomer"]: r for r in reestr}
@@ -132,18 +121,34 @@ def chislo_prov(reestr, vorota, s, ustoj=None):
     return len(otkrytye_s(reestr, vorota, s)) + (ustoj or {}).get(s, 0)
 
 
+def dsr_okna(okno, reestr, vorota, s, stroka, dannye, pokaz, dop=0, n=None):
+    """Единственное определение DSR (Ц15а п. 5; им пользуются отчёт и пакет лучшего варианта) → (DSR, N).
+    `okno` 'R': `stroka` — строка реестра; N = хэши + прежние попытки + `dop` (просмотры разработки стратегии); разброс — дневные Шарпы
+    всех строк реестра стратегии (одна на хэш); меньше двух строк или NaN — DSR NaN.
+    `okno` 'V': `stroka` — строка vorota; N = открытия стратегии + `dop` (просмотры устойчивости); разброс — дневные Шарпы ОТКРЫТИЙ (не
+    соседей); одно открытие: при N = 1 разброс 0, иначе DSR NaN. `n` — явный N (таблица при N всех попыток). `stroka` None — NaN."""
+    if okno == "R":
+        sd = [_den(_pok(x, "R"), _L(dannye.OKNA["R"])) for x in _unikalnye(reestr) if x["strategiya"] == s]
+        N = chislo_razr(reestr, s, dannye, {s: dop}) if n is None else n
+        disp = statistics.variance(sd) if len(sd) > 1 and not any(math.isnan(x) for x in sd) else math.nan
+    else:
+        sd = [_den(_pok(x, "V"), _L(dannye.OKNA["V"])) for x in otkrytye_s(reestr, vorota, s)]
+        N = chislo_prov(reestr, vorota, s, {s: dop}) if n is None else n
+        disp = statistics.variance(sd) if len(sd) > 1 and not any(math.isnan(x) for x in sd) else (0.0 if N == 1 else math.nan)
+    if stroka is None or math.isnan(disp):
+        return math.nan, N
+    p = _pok(stroka, okno)
+    return pokaz.dsr(_den(p, _L(dannye.OKNA[okno])), p["n_dnej"], RE.chislo(stroka.get(f"{okno}_skos")), RE.chislo(stroka.get(f"{okno}_kurtosis")),
+                     N, disp), N
+
+
+def _dsr_razr(reestr, s, r, dannye, pokaz, prosmotry=None):
+    return dsr_okna("R", reestr, [], s, r, dannye, pokaz, (prosmotry or {}).get(s, 0))[0]
+
+
 def _dsr_prov(reestr, vorota, s, v, dannye, pokaz, n_popytok=None):
-    """DSR проверки; `n_popytok` None — N = число открытий стратегии (прежнее правило). Дисперсия — дневные Шарпы открытий; при N > 1 и
-    одном открытии дисперсия не определена — NaN."""
-    if v is None:
-        return math.nan
-    L = _L(dannye.OKNA["V"])
-    otkr = otkrytye_s(reestr, vorota, s)
-    sd = [_den(_pok(x, "V"), L) for x in otkr]
-    n = len(otkr) if n_popytok is None else n_popytok
-    disp = statistics.variance(sd) if len(sd) > 1 and not any(math.isnan(x) for x in sd) else (0.0 if n == 1 else math.nan)
-    p = _pok(v, "V")
-    return pokaz.dsr(_den(p, L), p["n_dnej"], RE.chislo(v.get("V_skos")), RE.chislo(v.get("V_kurtosis")), n, disp)
+    """DSR проверки в таблице; `n_popytok` None — N = число открытий стратегии (прежнее правило)."""
+    return dsr_okna("V", reestr, vorota, s, v, dannye, pokaz, n=n_popytok)[0]
 
 
 def _blok(seti, pokaz):
@@ -266,9 +271,9 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
     pary_r = TB.posledniye(reestr, pary)
     po_peresch = TB.peresch_posl(peresch)
     bd = sha_bez_div(vorota)
-    ot = TB.legenda() + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
+    ot = TB.legenda() + TB.legenda_c11() + ["", _strok("Таблица владельца: проверка 2022 – 03.02.2026")]
     stV, paraV = _tablica_okna(pary, "V", pokaz)
-    ot += stV + [TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, bd) + TB.para_div(pary, po_peresch, bd, pokaz)
+    ot += stV + [TB.razmer_stroka(pary), TB.otkrytie_stroka(pary)] + _pary_stroki(paraV) + _bez_div(pary, bd) + TB.para_div(pary, po_peresch, bd, pokaz)
     ot += _svodka(reestr, vorota, pary, pary_r, dannye, pokaz, prosmotry, ustoj,
                   {"prosmotry_proverki": prosmotry_proverki, "peresch": peresch, "ustoj_stroki": ustoj_stroki})
     ot += ["", _strok("Разработка 2015–2021")] + _tablica_okna(pary_r, "R", pokaz)[0] + TB.povtory(pary, pary_r, reestr, pokaz, bd)

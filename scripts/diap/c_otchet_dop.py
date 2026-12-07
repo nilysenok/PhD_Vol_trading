@@ -92,19 +92,27 @@ def _psr_i_otnoshenie(reestr, vorota, s, dannye, pokaz):
     return k, len(otkr), (statistics.median(otn) if otn else math.nan)
 
 
-def _pozdnie(vorota):
-    """Строки с пометкой «после просмотра проверки»: открытия с номером больше `POSLE_PROSMOTRA` (номер открытия — словом, не «№»),
-    строки ≤ 60 знаков."""
-    nomera = [f"открытие {v['nomer_otkrytiya']} {v['strategiya']}" for v in vorota if int(v.get("nomer_otkrytiya") or 0) > POSLE_PROSMOTRA]
-    if not nomera:
+ZAG_POZDNIE = "откр. стр. ст.  Шарп р→п    дох.,%  прос.,%  мера,%"
+
+
+def stroka_pozdnego(v, r):
+    """Строка таблицы открытий после просмотра: номер открытия, строка реестра `v['nomer']`, стратегия, Шарп разработки (строка реестра `r`)
+    → проверки, доходность, просадка и мера проверки, % (из строки vorota `v`); колонки — под `ZAG_POZDNIE`."""
+    shr = OT._s(RE.chislo(r.get("R_sharpe_ew"))) if r else TIRE
+    shp = f"{shr}→{OT._s(RE.chislo(v.get('V_sharpe_ew')))}"
+    return OT._strok(f"{v['nomer_otkrytiya']:>5} {v['nomer']:>4} {v['strategiya']:<3}  {shp:<12}{OT._s(RE.chislo(v.get('V_dohodnost_pct')), 1):>6}  "
+                     f"{OT._s(RE.chislo(v.get('V_prosadka_pct')), 1):>7}  {OT._s(100 * RE.chislo(v.get('V_mera')), 1):>6}")
+
+
+def _pozdnie(reestr, vorota):
+    """Таблица открытий после просмотра проверки (номер > `POSLE_PROSMOTRA`, Ц15а п. 3): строка на открытие, по номеру открытия; под ней —
+    «все — отбор, не проверка вне выборки»; строки ≤ 60 знаков."""
+    otkr = sorted((v for v in vorota if int(v.get("nomer_otkrytiya") or 0) > POSLE_PROSMOTRA), key=lambda v: int(v["nomer_otkrytiya"]))
+    if not otkr:
         return []
-    st, tek = [OT._strok(f"После просмотра проверки (открытие > {POSLE_PROSMOTRA}):")], "  "
-    for x in nomera:
-        if len(tek) + len(x) + 2 > OT.SHIRINA:
-            st.append(tek.rstrip(", "))
-            tek = "  "
-        tek += x + ", "
-    return st + [tek.rstrip(", ")]
+    po_nomeru = {r["nomer"]: r for r in reestr}
+    return ([OT._strok(f"После просмотра проверки (открытие > {POSLE_PROSMOTRA}):"), OT._strok(ZAG_POZDNIE)]
+            + [stroka_pozdnego(v, po_nomeru.get(v["nomer"])) for v in otkr] + [OT._strok("все — отбор, не проверка вне выборки")])
 
 
 def _prosmotry_proverki(razborov, peresch, ustoj_stroki):
@@ -122,7 +130,7 @@ def stroki(reestr, vorota, dannye, pokaz, prosmotry_proverki=None, peresch=None,
     kmr = {s: _psr_i_otnoshenie(reestr, vorota, s, dannye, pokaz) for s in S2}
     st = [OT._strok("Шарп пров. > 0 при PSR ≥ 0,95: " + "; ".join(f"{s} {kmr[s][0]} из {kmr[s][1]}" for s in S2)),
           _dve("Медиана Шарп пров. / Шарп разр.", kmr["S5"][2], kmr["S6"][2])]
-    return st + _prosmotry_proverki(prosmotry_proverki, peresch, ustoj_stroki) + _pozdnie(vorota)
+    return st + _prosmotry_proverki(prosmotry_proverki, peresch, ustoj_stroki) + _pozdnie(reestr, vorota)
 
 
 # ---------- круг 10 (ДОП3 раздел 6): новые строки для обеих пар (кр.8 и отбор) ----------

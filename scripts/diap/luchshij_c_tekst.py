@@ -353,12 +353,35 @@ def tablica_itoga(pok, ots, mery):
     return st
 
 
+NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosedi`) → русское название; неизвестное имя — отказ сборки, не обрезка
+    "otkl_atr": "порог отклонения от VWAP, ATR", "filtr_obem": "порог объёма, ×", "stop_atr": "стоп, ATR", "cel_atr": "цель, ATR",
+    "top_n": "не больше бумаг", "maks_barov": "выход по времени, баров", "derzhat_dnej": "держать дней", "filtr_shirina": "ширина сигнала, бумаг",
+    "stop_pct": "стоп по бумаге, %", "predel_nochi": "предел ночных бумаг", "predel_ubytka_dnya_pct": "предел убытка дня, %",
+    "vyhod_okno": "окно выхода", "vremya_vyhoda": "время выхода", "vhod_s": "отложенный вход, не раньше",
+    "okno_vhoda[0]": "окно сигнала, начало", "okno_vhoda[1]": "окно сигнала, конец", "trend_sma": "длина SMA тренда", "rynok_sma": "длина SMA индекса",
+    "urovni": "уровень", "propusk_indeks.porog_pct": "порог падения индекса, %", "propusk_indeks.rost_pct": "порог роста индекса, %",
+    "propusk_pered_pereryvom": "пропуск перед перерывом, дней", "ves_pervogo": "вес первого правила"}
+VTOROE = "vtoroe."
+
+
+def opisat_soseda(parametr, kuda):
+    """Строка «Название: было → стало» по имени параметра и подписи «было→стало»; второе правило — «(второе правило)». Неизвестное имя или
+    подпись без «→» — `OtkazTeksta` (имя латиницей и обрезка в пакет не попадают)."""
+    vtoroe = parametr.startswith(VTOROE)
+    imya = NAZVANIYA.get(parametr[len(VTOROE):] if vtoroe else parametr)
+    if imya is None or "→" not in str(kuda):
+        raise OtkazTeksta(f"у соседа {parametr!r} ({kuda!r}) нет русского названия или подписи «было→стало»")
+    nazv = imya[0].upper() + imya[1:] + (" (второе правило)" if vtoroe else "")
+    return f"{nazv}: {str(kuda).replace('→', ' → ')}"
+
+
 def tablica_sosedej(stroki, baza):
-    """Соседи (строки `ustoj_prosmotry.csv` одной базы): подпись, Шарп R, Шарп V, мера V; итог — доля Шарпа V > 0 и с тем же знаком, что у базы."""
-    st = [stroka("Сосед (параметр → куда)".ljust(28) + "Шарп R".rjust(10) + "Шарп V".rjust(11) + "Мера V,%".rjust(11))]
+    """Соседи (строки `ustoj_prosmotry.csv` одной базы): на соседа две строки — «название: было → стало» и под ней Шарп R, Шарп V, мера V (%);
+    каждая строка ≤ 60 знаков, длиннее — `ValueError`. Итог (доля Шарпа V > 0 и с тем же знаком, что у базы) — вне таблицы."""
+    st = [stroka("Сосед: параметр, было → стало"), stroka("  R — Шарп разработки; V — Шарп проверки; мера V, %")]
     for r in stroki:
-        st.append(stroka(f"{r['parametr']} {r['kuda']}"[:28].ljust(28) + z(_f(r["R_sharpe_ew"])).rjust(10) + z(_f(r["V_sharpe_ew"])).rjust(11)
-                         + z(100 * _f(r["V_mera"]), 1).rjust(11)))
+        st.append(stroka(opisat_soseda(r["parametr"], r["kuda"])))
+        st.append(stroka(f"  R {z(_f(r['R_sharpe_ew']))}; V {z(_f(r['V_sharpe_ew']))}; мера V, % {z(100 * _f(r['V_mera']), 1)}"))
     return st
 
 

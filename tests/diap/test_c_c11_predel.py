@@ -117,6 +117,32 @@ def test_nochnoj_razryv_vhodit_v_rezultat_dnya():
     assert list(poz["A"]) == [0, 0, 1, 1, 1, 0] and list(kod["A"]) == [0, 0, 0, 0, PD.PREDEL_DNYA, 0]   # ln 0,8/17 = −1,31 %
 
 
+def test_razryv_pri_zakrytii_nochnoj_pozicii_na_otkrytii_vhodit_v_rezultat_dnya_vhody_togo_zhe_dnya_snyaty():
+    """Ц15в, раздел 4 ДОП4: «позиция, перешедшая через ночь, входит разрывом от закрытия своего последнего бара прошлого дня» — и тогда,
+    когда она закрывается по открытию первого бара D (poz[t] = 0 на этом баре). A: ночная позиция (бары 2–3), D2 открывается на 90 при
+    закрытии D1 100: ln 0,9/17 = −0,62 % ≤ −0,5 % → τ* = 4 (первый бар D2). B входит на баре 5 (после τ*) — вход снят."""
+    o, c = ploskaya(), ploskaya()
+    o[4:], c[4:] = 90.0, 90.0                                           # тело и комиссия двух баров D2 нулевые, только разрыв −10 % на баре 4
+    r = rynok(A=(o, c), B=(ploskaya(), ploskaya()))
+    poz, kod = PD.primenit(r, {"A": pz(0, 0, 1, 1, 0, 0), "B": pz(0, 0, 0, 0, 0, 1)},
+                           {"A": kd(*[0] * 6), "B": kd(*[0] * 6)}, 0.5, 1.0)
+    assert list(poz["A"]) == [0, 0, 1, 1, 0, 0] and not kod["A"].any()   # A уже закрыта: нечего снимать, продолжения нет
+    assert list(poz["B"]) == [0] * 6 and not kod["B"].any()              # без разрыва A сумма дня 0 и вход B остался бы
+    poz2, _ = PD.primenit(r, {"A": pz(0, 0, 1, 1, 0, 0), "B": pz(0, 0, 0, 0, 0, 1)}, {"A": kd(*[0] * 6), "B": kd(*[0] * 6)}, 0.7, 1.0)
+    assert list(poz2["B"]) == [0, 0, 0, 0, 0, 1]                        # порог 0,7 % выше разрыва 0,62 %: не срабатывает
+
+
+def test_otrezok_nachinayushchijsya_na_sleduyushchij_den_ne_snimaetsya():
+    """Ц15в, раздел 4 ДОП4: «отрезки, начинающиеся в следующие дни, не трогаются». Предел срабатывает на D1 (A падает на баре 1,
+    τ* = 1); у B вход по открытию бара 4 (первый бар D2), на D1 у B позиции нет: p[3] = 0, p[4] = 1 — отрезок целиком в D2."""
+    r = rynok(A=lenta_padeniya(1), B=(ploskaya(), ploskaya()))
+    poz, kod = PD.primenit(r, {"A": pz(*[1] * 6), "B": pz(0, 0, 0, 0, 1, 1)},
+                           {"A": kd(0, 0, 0, 0, 0, 1), "B": kd(0, 0, 0, 0, 0, 1)}, 1.0, 1.0)
+    assert list(poz["A"]) == [1, 1, 0, 0, 0, 0] and kod["A"][1] == PD.PREDEL_DNYA   # предел на D1 сработал
+    assert list(poz["B"]) == [0, 0, 0, 0, 1, 1]                         # отрезок со следующего дня остался
+    assert list(kod["B"]) == [0, 0, 0, 0, 0, 1]                         # и его код конца не снят
+
+
 def test_nochnoj_dividend_vhodit_v_rezultat_dnya_i_porog_rovno_srabatyvaet():
     div = np.zeros(6)
     div[4] = 0.17                                                       # короткая платит 1,0·0,17; −0,17/17 = −0,01 ровно, тело и разрыв 0
