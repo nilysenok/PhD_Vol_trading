@@ -9,6 +9,8 @@ primenit_shirinu(rynok, sob, porog) — `filtr_shirina` (раздел 8 конт
 """
 from __future__ import annotations
 
+import importlib
+
 import numpy as np
 
 from c_propuski import maska_indeksa
@@ -102,7 +104,9 @@ def _razreshen_vhod(bary, op, napr):
     minuta = (vr.dt.hour * 60 + vr.dt.minute).to_numpy()
     a, b = (minuty(t) for t in op["okno_vhoda"])
     ok = (minuta >= a) & (minuta < b)
-    if op["filtr_obem"] is not None:
+    if op["filtr_obem"] is not None and op.get("tf_sobytij") == "M30":  # Ц17е, ДОП5 раздел 4: объём блока из трёх баров
+        ok &= importlib.import_module("c_blok").maska_obema_bloka(bary, op["filtr_obem"])
+    elif op["filtr_obem"] is not None:
         with np.errstate(invalid="ignore"):
             ok &= _massiv(bary, "volume") >= op["filtr_obem"] * _massiv(bary, "obem_sr")
     if op.get("filtr_obem_vremya") is not None:  # объём того же времени дня (DOP3 раздел 3); сочетается с filtr_obem
@@ -127,7 +131,10 @@ def sobytiya(bary, op):
     `sila_po` ("otkl" | "obem") читается из op (умолчание "otkl"; сигнатура стыка 18 не меняется). Поле верхнего уровня: op второго
     правила `vtoroe` должен получить его от вызывающего (c_dvizhok / c_posle, лист Ц11в), в `vtoroe.opisanie` его нет."""
     op = normalizovat(op)
-    napr, sila, iur = (_sobytiya_s5 if op["strategiya"] == "S5" else _sobytiya_s6)(bary, op)
+    if op.get("tf_sobytij") == "M30":  # Ц17е, ДОП5 раздел 4: событие базы — по закрытию 30-минутного блока (только S6, только база)
+        napr, sila, iur = importlib.import_module("c_blok").sobytiya_m30(bary, op)
+    else:
+        napr, sila, iur = (_sobytiya_s5 if op["strategiya"] == "S5" else _sobytiya_s6)(bary, op)
     if op.get("sila_po", "otkl") == "obem":
         sila = sila_obem(bary, op)
     if op["storony"] == "long":

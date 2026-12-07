@@ -1,7 +1,8 @@
 """Ц11в: всё, что считается после ядра (C_KONTRAKT_DOP3.md, раздел 2): `vyhod_okno`, `predel_nochi`, `vtoroe`, `stop_pct`.
 
 Порядок: (1) хвост `vyhod_okno` у каждого правила; (2) `predel_nochi`; (3) сочетание `vtoroe` (razmer · max(ves_pervogo · poz1, poz2));
-(4) `stop_pct`; (5) предел убытка дня `predel_ubytka_dnya_pct` (`c_predel_dnya`, ДОП4 раздел 4); (6) плечо Σ|poz|/17 ≤ 1 по итогу;
+(3а) `chast_vyhod` (`c_chast`); (4) `stop_pct`; (4а) `ves_atr` (`c_ves_atr`); (5) предел убытка дня `predel_ubytka_dnya_pct`
+(`c_predel_dnya`, ДОП4 раздел 4); (6) плечо Σ|poz|/17 ≤ 1 по итогу;
 (7) сделки из итоговой позиции. Шаги только уменьшают позицию либо растягивают выход.
 Позиция `poz[t]` — позиция с открытия бара t (уже после сдвига на бар); `kod[t]` — код причины выхода на баре РЕШЕНИЯ (индекс PRICHINY),
 выход исполняется на баре t+1. Модули соседей берутся через `importlib` (как в `c_dvizhok`).
@@ -14,6 +15,7 @@ import importlib
 import numpy as np
 
 POLYA = ("vyhod_okno", "stop_pct", "predel_nochi", "predel_ubytka_dnya_pct")  # последнее — Ц13г, ДОП4 раздел 4
+POLYA_C12 = ("ves_atr", "chast_vyhod")  # Ц17е, ДОП5 разделы 3 и 5: шаги 4а и 3а
 VREMYA, STOP = 1, 2  # индексы c_ispolnenie.PRICHINY
 BOL = 1 << 60
 
@@ -24,7 +26,7 @@ def _mod(imya: str):
 
 def nuzhen(op: dict) -> bool:
     """Нужен ли счёт после ядра: есть `vtoroe` или непустое поле раздела 2 (None в канон не пишется)."""
-    return "vtoroe" in op or any(op.get(p) is not None for p in POLYA)
+    return "vtoroe" in op or any(op.get(p) is not None for p in POLYA + POLYA_C12)
 
 
 def otrezki(poz):
@@ -111,38 +113,42 @@ def predel(rynok, pravila, n):
 
 
 def _jadro_op(op, **zamena):
-    """Описание для ядра: без `stop_pct`, `predel_nochi`, `vtoroe`; «1/N» без `top_n` — размер 1 (масштаб — после предела)."""
-    d = dict({k: v for k, v in op.items() if k != "predel_ubytka_dnya_pct"}, stop_pct=None, predel_nochi=None, vtoroe=None, **zamena)
+    """Описание для ядра: без `stop_pct`, `predel_nochi`, `vtoroe`, полей круга 12 (`otbor_bumag` — запретом; `ves_atr`, `chast_vyhod` —
+    шагами после ядра); «1/N» без `top_n` — размер 1 (масштаб — после предела)."""
+    snyaty = ("predel_ubytka_dnya_pct", "otbor_bumag", *POLYA_C12)
+    d = dict({k: v for k, v in op.items() if k not in snyaty}, stop_pct=None, predel_nochi=None, vtoroe=None, **zamena)
     if d.get("top_n") is None:
         d["ves"] = "1/17"
     return _mod("c_variant").normalizovat(d)
 
 
-def _pravilo(rynok, op_k, s_sobytiyami):
-    """Обычный прогон ядра одного правила: позиции, коды причин выхода по барам решения, события (для силы)."""
+def _pravilo(rynok, op_k, s_sobytiyami, zapret=None):
+    """Обычный прогон ядра одного правила: позиции, коды причин выхода по барам решения, события (для силы).
+    `zapret` — запрет входа `otbor_bumag` (день K × бумага): одна и та же маска у обоих правил."""
     D, isp = _mod("c_dvizhok"), _mod("c_ispolnenie")
-    raschet = D._Raschet(rynok, op_k)
+    raschet = D._Raschet(rynok, op_k, zapret)
     poz, sd = raschet.schitat()
     kod = {t: isp.kody_iz_sdelok(rynok["bary"][t], sd[sd["ticker"] == t]) for t in rynok["bumagi"]}
     return {"op": op_k, "poz": poz, "kod": kod, "sob": raschet.sobytiya_baza() if s_sobytiyami else None}
 
 
-def _pravila(rynok, op):
+def _pravila(rynok, op, zapret=None):
     var, predel_n = _mod("c_variant"), op.get("predel_nochi") is not None
     vt = op.get("vtoroe")
     op1 = _jadro_op(op, razmer=1.0) if vt else _jadro_op(op)
-    pravila = [_pravilo(rynok, op1, predel_n)]
+    pravila = [_pravilo(rynok, op1, predel_n, zapret)]
     if vt:  # второе правило: умолчания контракта; `sila_po` общий (ДОП3, раздел 2)
         op2 = var.normalizovat({"strategiya": op["strategiya"], "tf": op["tf"], **vt["opisanie"],
                                 "sila_po": op.get("sila_po", "otkl")})
-        pravila.append(_pravilo(rynok, op2, predel_n))
+        pravila.append(_pravilo(rynok, op2, predel_n, zapret))
     return pravila
 
 
-def schitat(rynok: dict, op: dict):
-    """Счёт варианта с `vtoroe` и/или полями после ядра → (poz по бумагам, журнал сделок). `op` — канон `normalizovat`."""
+def schitat(rynok: dict, op: dict, zapret=None):
+    """Счёт варианта с `vtoroe` и/или полями после ядра → (poz по бумагам, журнал сделок). `op` — канон `normalizovat`.
+    `zapret` — запрет входа `otbor_bumag` (день K × бумага, True — снят): идёт в ядро обоих правил (ДОП5 раздел 2)."""
     D, isp = _mod("c_dvizhok"), _mod("c_ispolnenie")
-    pravila, bumagi = _pravila(rynok, op), rynok["bumagi"]
+    pravila, bumagi = _pravila(rynok, op, zapret), rynok["bumagi"]
     for pr in pravila:  # шаг 1
         if pr["op"].get("vyhod_okno"):
             for t in bumagi:
@@ -158,9 +164,13 @@ def schitat(rynok: dict, op: dict):
             continue
         poz[t] = op["razmer"] * f * np.maximum(op["vtoroe"]["ves_pervogo"] * p1, pravila[1]["poz"][t])
         kod[t] = np.where(k1 != 0, k1, pravila[1]["kod"][t])
+    if op.get("chast_vyhod") is not None:  # шаг 3а (Ц17д/е, ДОП5 раздел 5): до стопа; коды причин не меняются
+        poz = _mod("c_chast").primenit(rynok, poz, op["chast_vyhod"])
     if op.get("stop_pct") is not None:  # шаг 4
         for t in bumagi:
             poz[t], kod[t] = stop(rynok["bary"][t], poz[t], kod[t], op["stop_pct"])
+    if op.get("ves_atr") is not None:  # шаг 4а (ДОП5 раздел 3): вес отрезка и нормировка плеча; до предела дня
+        poz = _mod("c_ves_atr").primenit(rynok, poz, op["ves_atr"], op["razmer"])
     if op.get("predel_ubytka_dnya_pct") is not None:  # шаг 5 (Ц13г): по всем позициям варианта, порог — % капитала при razmer = 1
         poz, kod = _mod("c_predel_dnya").primenit(rynok, poz, kod, op["predel_ubytka_dnya_pct"], op["razmer"])
     D._plecho(rynok, poz)  # шаг 6

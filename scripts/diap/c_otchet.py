@@ -248,8 +248,36 @@ def _bez_div(pary, bd):
     return [_strok("Открыто прежним кодом (без див.):"), _strok("  " + ", ".join(kol))] if kol else []
 
 
+NET_UMOLCHANIJ = "Умолчания: файла umolchaniya.md нет"
+ZAG_UMOLCHANIJ = "Умолчания, принятые без владельца"
+
+
+def _perenos(tekst):
+    """Строка → строки ≤ `SHIRINA` знаков, перенос по словам; продолжение — отступ в два пробела; слово длиннее `SHIRINA − 2` — `OtkazOtcheta`."""
+    out, tek = [], ""
+    for slovo in tekst.split():
+        if len(slovo) > SHIRINA - 2:
+            raise OtkazOtcheta(f"отчёт невозможен: слово в umolchaniya.md длиннее {SHIRINA - 2} знаков ({len(slovo)}): {slovo[:20]}…")
+        probnaya = f"{tek} {slovo}" if tek else slovo
+        if len(probnaya) <= SHIRINA:
+            tek = probnaya
+        else:
+            out.append(tek)
+            tek = "  " + slovo
+    return out + ([tek] if tek else [])
+
+
+def stroki_umolchanij(tekst):
+    """Раздел «Умолчания, принятые без владельца» (ДОП5 раздел 7): строки с `#` и пустые пропускаются, остальные — `_perenos`. `tekst` None
+    или без строк — одна строка «Умолчания: файла umolchaniya.md нет» (раздел не пропадает молча)."""
+    stroki = [s for s in (tekst or "").splitlines() if s.strip() and not s.lstrip().startswith("#")]
+    if not stroki:
+        return [_strok(NET_UMOLCHANIJ)]
+    return [_strok(ZAG_UMOLCHANIJ)] + [x for s in stroki for x in _perenos(s)]
+
+
 def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None, prosmotry_proverki=None, chitat_dni=None,
-            peresch=None, ustoj_stroki=None, chitat_sdelki=None):
+            peresch=None, ustoj_stroki=None, chitat_sdelki=None, umolchaniya=None):
     """Текст таблицы владельца (ДОП3 раздел 6). `reestr`, `vorota` — списки словарей `c_reestr.chitat`, `chitat_csv`; `prosmotry` — число
     просмотров вне реестра (None — «—»); `ustoj` — {S5, S6}: число строк `ustoj_prosmotry.csv` (N DSR проверки), `ustoj_stroki` — сами
     строки (сдвиг выхода); `prosmotry_proverki` — число строк `prosmotry_proverki.csv`; `chitat_dni(№ открытия)` → (дни, ряд ставки) | None,
@@ -283,6 +311,7 @@ def tablica(reestr, vorota, dannye=None, pokaz=None, prosmotry=None, ustoj=None,
     st25, para25 = _tablica_okna(pary, "V25", pokaz)
     ot += ["", _strok("Проверка 2022–2025 (рядом)")] + st25 + _pary_stroki(para25)
     ot += [""] + DOP.stroki_c10(pary, dannye, chitat_dni, chitat_sdelki, ustoj_stroki, peresch=peresch, bd=bd)  # база сдвига кр.8 — peresch.csv
+    ot += [""] + stroki_umolchanij(umolchaniya)
     return "\n".join(ot) + "\n"
 
 

@@ -39,6 +39,8 @@ def _op(op: dict, zamena: dict | None = None, top: bool = False) -> dict:
     d["vybor"] = None
     d["dopusk_bumagi"] = None
     d.pop("vtoroe", None)
+    for pole in ("otbor_bumag", "ves_atr", "chast_vyhod"):  # Ц17е: поля круга 12 считает не ядро (ДОП5 разделы 2, 3, 5)
+        d.pop(pole, None)
     if not top:
         d["top_n"] = None
         d["ves"] = "1/17"
@@ -50,8 +52,9 @@ def _op(op: dict, zamena: dict | None = None, top: bool = False) -> dict:
 
 
 class _Raschet:
-    def __init__(self, rynok: dict, op: dict):
-        self.r, self.op = rynok, op
+    def __init__(self, rynok: dict, op: dict, zapret_dop=None):
+        """`zapret_dop` — таблица «день K × бумага» (True — вход снят; ДОП5 раздел 2, `otbor_bumag`): по дню бара сигнала."""
+        self.r, self.op, self.zapret_dop = rynok, op, zapret_dop
         self.bumagi = list(rynok["bumagi"])
         self.bary = rynok["bary"]
         self.dni = pd.DatetimeIndex(rynok["dni"])
@@ -180,12 +183,12 @@ class _Raschet:
     def schitat(self):
         """vybor → dopusk_bumagi (бумажный ряд после vybor, без top_n) → top_n."""
         run = self._s_vyborom if self.vybor else self._bez_vybora
-        dop, ban = self.op["dopusk_bumagi"], None
+        dop, ban = self.op["dopusk_bumagi"], self.zapret_dop  # `otbor_bumag` с `dopusk_bumagi` — отказ в `c_variant`
         if dop is not None:
             poz_b, _ = run(None, False)
             maska = O.maska_dopuska(self._net(poz_b), self.dni, dop["okno_dnej"], dop["porog"])
             ban = ~maska
-        if dop is not None or self.op["top_n"] is not None:
+        if ban is not None or self.op["top_n"] is not None:
             return run(ban, True)
         return run(None, False)
 
@@ -221,6 +224,16 @@ def _plecho(rynok: dict, poz: dict) -> None:
         raise isp.OshibkaYadra(f"плечо: Σ|poz|/{isp.N_BUMAG} > 1 в сочетании vtoroe или после ядра")
 
 
+def _otbor_bumag(rynok: dict, op: dict):
+    """ДОП5 раздел 2: бумажный прогон B(op) тем же путём (в памяти, без кэша; на `rynok` целиком) → допуск периодов.
+    Возврат: (запрет — «день K × бумага», True = вход снят; таблица `period_s, ticker, summa, dopushchena`)."""
+    ob, posle = _mod("c_otbor_bumag"), _mod("c_posle")
+    opb = _mod("c_variant").normalizovat(ob.bumazhnoe(op))
+    poz, _ = posle.schitat(rynok, opb) if posle.nuzhen(opb) else _Raschet(rynok, opb).schitat()
+    maska, tablica = ob.dopusk(_Raschet(rynok, opb)._net(poz), rynok["dni"], op["otbor_bumag"])
+    return ~maska, tablica
+
+
 def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     """Счёт одного варианта на `rynok` (раздел 2.1) → `rezultat` раздела 2.3. `rynok["tf"] ≠ opisanie["tf"]` — `OtkazVarianta`."""
     t0 = time.perf_counter()
@@ -229,7 +242,8 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     if rynok["tf"] != op["tf"]:
         raise var.OtkazVarianta(f"tf рынка {rynok['tf']!r} ≠ tf описания {op['tf']!r}")
     posle = _mod("c_posle")  # `vtoroe` и поля «после ядра» (ДОП3, раздел 2): порядок шагов — в `c_posle`
-    poz, sdelki = posle.schitat(rynok, op) if posle.nuzhen(op) else _Raschet(rynok, op).schitat()
+    zapret, tablica = _otbor_bumag(rynok, op) if op.get("otbor_bumag") is not None else (None, None)  # Ц17е, ДОП5 раздел 2
+    poz, sdelki = posle.schitat(rynok, op, zapret) if posle.nuzhen(op) else _Raschet(rynok, op, zapret).schitat()
     isp = _mod("c_ispolnenie")
     chasti = []
     for t in rynok["bumagi"]:
@@ -245,9 +259,11 @@ def poschitat(rynok: dict, opisanie: dict, s_poziciyami: bool = False) -> dict:
     if s_poziciyami:
         pozicii = pd.concat([pd.DataFrame({"ticker": t, "vremya": rynok["bary"][t]["vremya"].to_numpy(), "poz": poz[t]})
                              for t in rynok["bumagi"]], ignore_index=True)
+    sluzhebnoe = {"vynuzhdennyh_perenosov": _vynuzhdennye(sdelki, op["vremya_vyhoda"] if op["derzhat_dnej"] else None),
+                  "sekund": time.perf_counter() - t0}
+    if tablica is not None:
+        sluzhebnoe["otbor_bumag"] = tablica  # для проверяющего; в файлы открытия не пишется
     return {
         "hash": var.hash_opisaniya(opisanie), "strategiya": op["strategiya"], "klyuch_rynka": rynok["klyuch"],
-        "sluzhebnoe": {"vynuzhdennyh_perenosov": _vynuzhdennye(sdelki, op["vremya_vyhoda"] if op["derzhat_dnej"] else None),
-                       "sekund": time.perf_counter() - t0},
-        "dni": dni, "sdelki": sdelki, "pozicii": pozicii,
+        "sluzhebnoe": sluzhebnoe, "dni": dni, "sdelki": sdelki, "pozicii": pozicii,
     }

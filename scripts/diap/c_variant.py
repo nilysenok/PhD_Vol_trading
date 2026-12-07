@@ -29,16 +29,19 @@ NE_V_KANON_PO_UMOLCHANIYU = ("vybor", "vtoroe", "vhod_s") + NOVYE_POLYA
 UROVNI7 = ("S3", "S2", "S1", "P", "R1", "R2", "R3")  # ДОП3, раздел 2; UROVNI (5 столбцов `rynok`) не менять — его читает ядро
 # Ц13в, ДОП4 разделы 1 и 12: не в OBSHCHIE и не в NOVYE_POLYA (их перечисляют прежние тесты); None в канон не пишется
 POLYA_C11 = ("propusk_indeks", "propusk_pered_pereryvom", "predel_ubytka_dnya_pct")
+# Ц17б, ДОП5 раздел 1: не в OBSHCHIE, NOVYE_POLYA, POLYA_C11 (их перечисляют прежние тесты); None в канон не пишется
+POLYA_C12 = ("otbor_bumag", "ves_atr", "tf_sobytij", "chast_vyhod")
+OTBOR_SHAGI = ("mesyac", "kvartal", "polgoda")
 UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
 NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s",
-                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po", *POLYA_C11}
+                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po", *POLYA_C11, *POLYA_C12}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
 NELZYA_VO_VTOROM = ("strategiya", "tf", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s",
-                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct")  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
+                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct", *POLYA_C12)  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -167,6 +170,66 @@ def _razmer(x, imya):
     return y
 
 
+def _slovar(x, imya, obyazat, mozhno):
+    if not isinstance(x, dict) or set(x) - set(obyazat) - set(mozhno) or set(obyazat) - set(x):
+        raise OtkazVarianta(f"{imya}: словарь с ключами {sorted(obyazat)} (и {sorted(mozhno)}), получено {x!r}")
+
+
+def _otbor_bumag(x):
+    """ДОП5 раздел 1: shag, okno_mes (обязательны), min_mes (6), ровно одно из porog (0.0) | top_k; в канон — все ключи."""
+    _slovar(x, "otbor_bumag", ("shag", "okno_mes"), ("min_mes", "porog", "top_k"))
+    if "porog" in x and "top_k" in x:
+        raise OtkazVarianta("otbor_bumag: porog и top_k вместе нельзя")
+    y = {"shag": _iz_spiska(x["shag"], "otbor_bumag.shag", OTBOR_SHAGI),
+         "okno_mes": None if x["okno_mes"] is None else _celoe(x["okno_mes"], "otbor_bumag.okno_mes", 1, 120),
+         "min_mes": _celoe(x.get("min_mes", 6), "otbor_bumag.min_mes", 1, 60)}
+    if y["okno_mes"] is not None and y["okno_mes"] < y["min_mes"]:
+        raise OtkazVarianta(f"otbor_bumag: okno_mes {y['okno_mes']} меньше min_mes {y['min_mes']}")
+    if "top_k" in x:
+        y["top_k"] = _celoe(x["top_k"], "otbor_bumag.top_k", 1, 16)
+    else:
+        y["porog"] = _chislo(x.get("porog", 0.0), "otbor_bumag.porog")
+    return y
+
+
+def _ves_atr(x):
+    _slovar(x, "ves_atr", ("dnej",), ("predel",))
+    predel = x.get("predel")
+    if predel is not None and _chislo(predel, "ves_atr.predel") < 1:
+        raise OtkazVarianta(f"ves_atr.predel: null или число ≥ 1, получено {predel!r}")
+    return {"dnej": _celoe(x["dnej"], "ves_atr.dnej", 5, 60), "predel": None if predel is None else float(predel)}
+
+
+def _chast_vyhod(x):
+    _slovar(x, "chast_vyhod", ("cel_atr", "dolya"), ())
+    dolya = _chislo(x["dolya"], "chast_vyhod.dolya")
+    if not 0 < dolya < 1:
+        raise OtkazVarianta(f"chast_vyhod.dolya: число в (0, 1), получено {x['dolya']!r}")
+    return {"cel_atr": _polozh(x["cel_atr"], "chast_vyhod.cel_atr"), "dolya": dolya}
+
+
+def _polya_c12(opisanie, kanon):
+    """Поля круга 12 (ДОП5 раздел 1): заданное (не None) проверяется и пишется целиком; связи между полями — отказ."""
+    s6 = kanon["strategiya"] == "S6"
+    if opisanie.get("otbor_bumag") is not None:
+        if kanon["dopusk_bumagi"] is not None or opisanie.get("vybor") is not None:
+            raise OtkazVarianta("otbor_bumag: вместе с dopusk_bumagi или vybor нельзя")
+        kanon["otbor_bumag"] = _otbor_bumag(opisanie["otbor_bumag"])
+    if opisanie.get("ves_atr") is not None:
+        if kanon["ves"] == "1/N":
+            raise OtkazVarianta("ves_atr: вместе с ves '1/N' нельзя")
+        kanon["ves_atr"] = _ves_atr(opisanie["ves_atr"])
+    if opisanie.get("tf_sobytij") is not None:
+        if not s6 or kanon["tf"] != "M10" or kanon.get("sila_po") == "obem" or opisanie.get("sila_po") == "obem" or \
+                opisanie.get("filtr_obem_vremya") is not None:
+            raise OtkazVarianta("tf_sobytij: только S6 с tf 'M10', без filtr_obem_vremya и sila_po 'obem'")
+        kanon["tf_sobytij"] = _iz_spiska(opisanie["tf_sobytij"], "tf_sobytij", ("M30",))
+    if opisanie.get("chast_vyhod") is not None:
+        if not s6:
+            raise OtkazVarianta("chast_vyhod: только S6 (у S5 — vtoroe)")
+        kanon["chast_vyhod"] = _chast_vyhod(opisanie["chast_vyhod"])
+
+
 def _pole(imya, x):
     """Нормализация одного значения поля (база, без `vybor`)."""
     razbor = {
@@ -214,7 +277,7 @@ def _baza(opisanie):
     if strategiya not in VOLNYE or not isinstance(strategiya, str):
         raise OtkazVarianta(f"strategiya: нужно одно из {list(VOLNYE)}, получено {strategiya!r}")
     umolchaniya = dict(OBSHCHIE, **(TOLKO_S5 if strategiya == "S5" else TOLKO_S6))
-    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11)
+    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11) - set(POLYA_C12)
     if lishnie:
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
@@ -239,6 +302,7 @@ def _baza(opisanie):
         if x is None or (imya in UMOLCHANIE_NOVYH and x == UMOLCHANIE_NOVYH[imya]):
             continue
         kanon[imya] = _vyhod_okno(x, opisanie, kanon) if imya == "vyhod_okno" else _pole(imya, x)
+    _polya_c12(opisanie, kanon)  # Ц17б: ДОП5 раздел 1
     return kanon
 
 

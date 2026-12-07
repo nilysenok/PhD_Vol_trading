@@ -180,7 +180,14 @@ def usloviya_strategii(stress, s):
     return stress.get(s) if isinstance(stress, dict) else stress
 
 
-def stress_obshchee(rez, stavka, bumagi, okna, pokaz):
+def stress_s5_gody(dni, stavka, okno, bumagi, pokaz, gody=GODY):
+    """Круг 12 (ДОП5 раздел 6): у S5 с условиями `stress` — `sh_2015…sh_2021` и `sh_god_min` той же `sharpe_po_godam` (срез ряда R, шкала года);
+    `SS` у S5 остаётся пустым."""
+    god = sharpe_po_godam(dni, stavka, okno, bumagi, pokaz, gody)
+    return {**{f"sh_{g}": x for g, x in god.items()}, "sh_god_min": _ili_nan(god.values())}
+
+
+def stress_obshchee(rez, stavka, bumagi, okna, pokaz, s5=False):
     """Для обеих стратегий: `sharpe_R`, `ss_bez_1pct` (Шарп R без лучшего 1 % сделок), `dolya_bez_1pct` = ss_bez_1pct / sharpe_R (при
     sharpe_R ≤ 0 — NaN), `ubrano_sdelok`, `sdelok_R` (сделки с входом в R); круг 11 — то же для лучших 5 %: `ss_bez_5pct`, `dolya_bez_5pct`,
     `ubrano_sdelok_5pct` (k = max(1, round(0,05·N)): N = 140 → 7, N = 50 → 2)."""
@@ -188,9 +195,12 @@ def stress_obshchee(rez, stavka, bumagi, okna, pokaz):
     dni1, k = bez_luchshih_sdelok(rez["dni"], rez["sdelki"], R)
     dni5, k5 = bez_luchshih_sdelok(rez["dni"], rez["sdelki"], R, DOLYA_SDELOK_5)
     sh, bez, bez5 = (_sharpe(pokaz, d, stavka, R, bumagi) for d in (rez["dni"], dni1, dni5))
-    return {"sharpe_R": sh, "ss_bez_1pct": bez, "dolya_bez_1pct": bez / sh if sh > 0 else float("nan"), "ubrano_sdelok": k,
-            "sdelok_R": len(sdelki_v_okne(rez["sdelki"], R)), "ss_bez_5pct": bez5,
-            "dolya_bez_5pct": bez5 / sh if sh > 0 else float("nan"), "ubrano_sdelok_5pct": k5}
+    v = {"sharpe_R": sh, "ss_bez_1pct": bez, "dolya_bez_1pct": bez / sh if sh > 0 else float("nan"), "ubrano_sdelok": k,
+         "sdelok_R": len(sdelki_v_okne(rez["sdelki"], R)), "ss_bez_5pct": bez5,
+         "dolya_bez_5pct": bez5 / sh if sh > 0 else float("nan"), "ubrano_sdelok_5pct": k5}
+    if s5:  # у S5 годовые Шарпы не считались (столбцы были пусты); при `stress` — считаются (круг 12)
+        v.update(stress_s5_gody(rez["dni"], stavka, R, bumagi, pokaz))
+    return v
 
 
 def dopusk_stress(z, usl):
@@ -243,7 +253,7 @@ def _stroka(e, po_nomeru, rynok, dvizhok, pokaz, okna, stress=None):
         z["dopushchen_d9"], z["prichina"] = dopusk_s6(z)
     usl = usloviya_strategii(stress, op["strategiya"])
     if usl is not None:
-        z.update(stress_obshchee(rez, rynok["stavka"], list(rynok["bumagi"]), okna, pokaz))
+        z.update(stress_obshchee(rez, rynok["stavka"], list(rynok["bumagi"]), okna, pokaz, s5=s5))
         z["dopushchen_d9"], z["prichina"] = dopusk_stress(z, usl)
         if s5 and para is not None:  # `para_bez_polya` действует и при `stress`: Шарп строго выше пары в R1 и в R2
             plus = _para_prichiny(z, para)

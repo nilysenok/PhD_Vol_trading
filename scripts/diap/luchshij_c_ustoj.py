@@ -40,7 +40,12 @@ SHAGI = {  # шаг одного сдвига; «значение ± шаг» (�
     # ДОП4 раздел 8 и раздел 12 (поля круга 11)
     "predel_ubytka_dnya_pct": 0.25, "propusk_indeks.porog_pct": 0.5, "propusk_indeks.rost_pct": 0.25,
     "propusk_pered_pereryvom": "g ± 1 в пределах 2…4",
+    # ДОП5 раздел 7 (поля круга 12); `tf_sobytij` и `otbor_bumag.porog` не сдвигаются, `otbor_bumag.okno_mes = null` — тоже
+    "otbor_bumag.okno_mes": 12, "otbor_bumag.top_k": 1, "otbor_bumag.shag": "месяц ↔ квартал ↔ полгода (соседний)",
+    "ves_atr.dnej": 5, "chast_vyhod.cel_atr": 0.1, "chast_vyhod.dolya": 0.17,
 }
+SOSEDNIJ_SHAG = {"mesyac": ("kvartal",), "kvartal": ("mesyac", "polgoda"), "polgoda": ("kvartal",)}
+SHAG_RU = {"mesyac": "месяц", "kvartal": "квартал", "polgoda": "полгода"}
 CHISLOVYE = ("otkl_atr", "filtr_obem", "stop_atr", "cel_atr", "top_n", "maks_barov", "derzhat_dnej", "filtr_shirina", "stop_pct", "predel_nochi",
              "predel_ubytka_dnya_pct")
 CELYE_POLYA = ("top_n", "maks_barov", "derzhat_dnej", "filtr_shirina", "predel_nochi")
@@ -88,6 +93,24 @@ def _sdvigi_c11(d):
     return out
 
 
+def _sdvigi_c12(d):
+    """Шаги полей круга 12 (ДОП5 раздел 7): окно отбора ± 12 мес. (`null` не сдвигается), `top_k` ± 1, шаг отбора — на соседний, `dnej` ± 5,
+    `cel_atr` ± 0,1, `dolya` ± 0,17; выход за пределы поля отбросит `sosedi` (отказ `normalizovat`)."""
+    out, ob, ve, ch = [], d.get("otbor_bumag"), d.get("ves_atr"), d.get("chast_vyhod")
+    if ob:
+        for k, shag in (("okno_mes", SHAGI["otbor_bumag.okno_mes"]), ("top_k", SHAGI["otbor_bumag.top_k"])):
+            if ob.get(k) is not None:
+                out += [(f"otbor_bumag.{k}", f"{_n(ob[k])}→{_n(n)}", {"otbor_bumag": {**ob, k: n}}) for n in (ob[k] - shag, ob[k] + shag)]
+        out += [("otbor_bumag.shag", f"{SHAG_RU[ob['shag']]}→{SHAG_RU[n]}", {"otbor_bumag": {**ob, "shag": n}}) for n in SOSEDNIJ_SHAG[ob["shag"]]]
+    if ve:
+        out += [("ves_atr.dnej", f"{ve['dnej']}→{n}", {"ves_atr": {**ve, "dnej": n}}) for n in (ve["dnej"] - 5, ve["dnej"] + 5)]
+    for k in ("cel_atr", "dolya"):
+        if ch:
+            out += [(f"chast_vyhod.{k}", f"{_n(ch[k])}→{_n(n)}", {"chast_vyhod": {**ch, k: n}})
+                    for n in (round(ch[k] - SHAGI[f"chast_vyhod.{k}"], 6), round(ch[k] + SHAGI[f"chast_vyhod.{k}"], 6))]
+    return out
+
+
 def _sdvigi_pravila(d, bar):
     """[(поле, подпись «было→стало», {поле: новое значение})] для одного словаря правила (база или `vtoroe.opisanie`)."""
     out = []
@@ -131,7 +154,7 @@ def _sdvigi_pravila(d, bar):
                 if 0 <= j < len(URAVNI) and URAVNI[j] not in d["urovni"]:
                     nov = sorted((URAVNI[j] if x == u else x for x in d["urovni"]), key=URAVNI.index)  # канонический порядок семи уровней
                     out.append(("urovni", f"{u}→{URAVNI[j]}", {"urovni": nov}))
-    return out + _sdvigi_c11(d)
+    return out + _sdvigi_c11(d) + _sdvigi_c12(d)
 
 
 def sosedi(op, variant=None):
