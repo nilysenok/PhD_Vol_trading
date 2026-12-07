@@ -17,8 +17,17 @@ NAZVANIYA = {"cena": "собственная цена", "indeks": "отстав�
              "nochnoj": "ночной возврат", "razryv_otkr": "разрыв на открытии", "sborka": "сборка"}
 BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr")
 SHARPY = ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj")
+DEFEKTNYE = ("C15", "D06", "D07", "D22")   # `PRAVILA_2.md`, строка 94: изъян K17 — вечернее закрытие бумаги с дневным закрытием индекса; не открываются
 PORYADOK_STOLBCOV = ["semejstvo", "nazvanie", "variantov", "popytok", "vypolnili", "otkryto", "znak_sovpal", "razr_id", "razr_krug",
-                     "razr_min4", "razr_malo", "vorota_id", "vorota_S1", "vorota_S2"]
+                     "razr_min4", "razr_malo", "vorota_id", "vorota_S1", "vorota_S2", "defekt_id", "defekt_krug", "defekt_min4"]
+# Спорные отнесения неоткрытых вариантов (в 44 открытых точного соответствия нет): (признак, id, семейство). Проверяется тестом по SEMEJSTVA_VSEH.csv.
+SPORNYE = (("`dohodnost` (падение собственной цены)", ("H21", "H22", "H23", "H24", "H25", "H28"), "cena"),
+           ("`dohodnost_otn` (падение относительно индекса)", ("H26", "H27", "I25", "I26"), "indeks"),
+           ("`ostatok_beta_gruppy`, группы `otrasli` (могли бы идти в «отрасль»)", ("L01", "L02", "L03", "L04", "L05", "L06", "L20", "M01", "M02", "M03", "M04"), "beta_indeks"),
+           ("`ostatok_beta_gruppy`, группа `vse` (могли бы идти в «корзину 16 бумаг»)", ("L12", "L13", "L14"), "beta_indeks"),
+           ("`ostatok_dva` (остаток после индекса и отрасли)", ("L15", "L16", "L17", "L18", "M05", "M06"), "otrasl"),
+           ("`otnositelno_gruppy`, группы `pary`", ("H13", "H14", "H15", "H16"), "otrasl"),
+           ("внутридневные 1h и 4h относительно индекса (без разделения по таймфрейму)", ("C19", "C20", "G15", "G16", "G17", "G18"), "indeks"))
 
 
 def semejstvo(j):
@@ -108,12 +117,16 @@ def svod(tv, so):
         o = so if kl is None else so[so["semejstvo_otcheta"] == kl]
         if len(x) == 0:
             continue
-        r, w = _luchshij(x, "min4"), _luchshij(o.assign(min4=o["min_vorota"]), "min4")
+        r, w = _luchshij(x[~x["variant"].isin(DEFEKTNYE)], "min4"), _luchshij(o.assign(min4=o["min_vorota"]), "min4")
+        d = _luchshij(x, "min4")
+        d = d if d["variant"] in DEFEKTNYE else None
         stroki.append({"semejstvo": kl or "vse", "nazvanie": NAZVANIYA.get(kl, "всего"), "variantov": len(x), "popytok": int(x["popytok"].sum()),
                        "vypolnili": int(x["vypolnil"].sum()), "otkryto": len(o), "znak_sovpal": int(o["znak_oba_sovpali"].sum()),
                        "razr_id": r["variant"], "razr_krug": int(r["krug"]), "razr_min4": float(r["min4"]), "razr_malo": int(r["malo"]),
                        "vorota_id": None if w is None else w["variant"], "vorota_S1": None if w is None else float(w["S1_sharpe_vorota"]),
-                       "vorota_S2": None if w is None else float(w["S2_sharpe_vorota"])})
+                       "vorota_S2": None if w is None else float(w["S2_sharpe_vorota"]),
+                       "defekt_id": None if d is None else d["variant"], "defekt_krug": None if d is None else int(d["krug"]),
+                       "defekt_min4": None if d is None else float(d["min4"])})
     return pd.DataFrame(stroki, columns=PORYADOK_STOLBCOV)
 
 
@@ -127,12 +140,20 @@ def tablica_md(sv):
     b = [f"{'семейство':<22}{'разраб.':>8}{'мин.4':>7}{'ворота':>8}{'S1':>7}{'S2':>7}"]
     for r in sv.itertuples():
         a.append(f"{r.nazvanie:<22}{r.variantov:>6}{r.popytok:>7}{r.vypolnili:>8}{r.otkryto:>6}{r.znak_sovpal:>6}")
-        rid = (r.razr_id + ("*" if r.razr_malo else "")).rjust(8)
+        rid = (r.razr_id + ("*" if r.razr_malo else "") + ("†" if pd.notna(r.defekt_id) else "")).rjust(8)
         b.append(f"{r.nazvanie:<22}{rid}{_chislo(r.razr_min4, 2, 7)}{(r.vorota_id or '—'):>8}{_chislo(r.vorota_S1)}{_chislo(r.vorota_S2)}")
     for s in a + b:
         if len(s) > SHIRINA:
             raise ValueError(f"строка свода {len(s)} знаков > {SHIRINA}: {s!r}")
     return a, b
+
+
+def oglovorka_defekt(sv):
+    """Строки оговорки: лучший по семейству вариант с признанным изъяном (его значение в таблицу не идёт); пусто, если таких нет."""
+    return [f"- {r.nazvanie}: лучший на разработке по всему семейству — {r.defekt_id} (круг {int(r.defekt_krug)}, мин.4 {r.defekt_min4:.2f}) — вариант с признанным изъяном "
+            f"(`PRAVILA_2.md`, строка 94: смешивает вечернее закрытие бумаги с дневным закрытием индекса; ранние круги без дивидендов, шкала 252); в таблицу идёт {r.razr_id} (круг {int(r.razr_krug)}), "
+            f"{r.defekt_id} не открывался, его значение с последующими кругами не сопоставимо."
+            for r in sv.itertuples() if pd.notna(r.defekt_id)]
 
 
 def tekst_md(sv):
@@ -146,13 +167,18 @@ def tekst_md(sv):
         "- **вар.** — вариантов в кругах (вариант, повторённый в двух кругах, считается дважды: E02, E03, E06, E11 — круги 5 и 7); **попыт.** — строки `KRUG_N.csv`: вариант × исполнение.",
         "- **выполн.** — вариант не «мало сделок» и Шарп S1 и S2 > 0,5 при обоих исполнениях (закрытие t и следующий бар): (а)+(б) на разработке 27.03.2015–30.12.2021.",
         "- **откр.** — открытых ворот (по одному на вариант); **знак** — у открытых знак Шарпа S1 и S2 на 2022 — 03.02.2026 совпал со знаком на разработке (`znak_oba_sovpali`).",
-        "- **разраб.**, **мин.4** — вариант с наибольшим из «наименьших из четырёх Шарпов» (S1, S2 × два исполнения) среди ВСЕХ вариантов семейства, не только выполнивших (а); `*` — вариант «мало сделок».",
+        "- **разраб.**, **мин.4** — вариант с наибольшим из «наименьших из четырёх Шарпов» (S1, S2 × два исполнения) среди ВСЕХ вариантов семейства, не только выполнивших (а), но без вариантов с признанным изъяном (C15, D06, D07, D22: `PRAVILA_2.md`, строка 94); `*` — вариант «мало сделок»; `†` — в семействе был вариант с изъяном и бо́льшим значением (оговорка ниже).",
         "- **ворота**, S1, S2 — открытый вариант семейства с наибольшим min(S1, S2) на 2022 — 03.02.2026 (закрытие t, определение ворот).", "",
         "## Оговорки",
         "- Круги 1–6 считались без дивидендов, круги 7–19 — с дивидендами (основной файл `KRUG_N.csv`, двойник `_bezdiv` рядом, в свод не входит); шкала «в год» у ранних кругов — 252, у поздних — календарная: числа разных кругов сопоставимы только по знаку и порядку.",
         "- Условие (а)+(б) приложено ко всем кругам одинаково, по определению круга (без дивидендов у 1–6, с дивидендами у 7–19), как записано в файлах кругов.",
         "- Лучший открытый — отобран по 44 открытиям: лучший из K открытых завышен отбором. Отложенная выборка 02.03–10.11.2026 не открывалась.",
-        "- Семейство — укрупнённое по полям JSON (правило ниже); для 44 открытых совпадает с `SEMEJSTVA_OTCHETA.csv` (тест).", "",
+        "- Семейство — укрупнённое по полям JSON (правило ниже); для 44 открытых совпадает с `SEMEJSTVA_OTCHETA.csv` (тест).",
+        *oglovorka_defekt(sv), "",
+        "## Спорные отнесения неоткрытых вариантов",
+        "Для этих значений полей среди 44 открытых точного соответствия нет, отнесены по смыслу; на счёт открытых не влияет, на «вар.», «попыт.», «выполн.» и «разраб.» — влияет:",
+        *[f"- {p}: {', '.join(ids)} ({len(ids)}) → {NAZVANIYA[sem]}." for p, ids, sem in SPORNYE],
+        "- Ансамблевые F01–F08, J13 идут по базе (их члены — сетка параметров одной базы); внутридневные A13–A33 (10m, 1h, 4h; база `cena`) — в «собственную цену» без разделения по таймфрейму.", "",
         "## Правило укрупнения (по полям JSON, в таком порядке)",
         "1. ключ `sborka` → сборка; 2. блок `rang` / `razryv_div` / `nochnoj` / `razryv_otkr` в S1 или S2 → ранг / дивидендный разрыв / ночной возврат / разрыв на открытии;",
         "3. `tf_signala = 1w` → недельные бары; 4. иначе по `vhod.baza`: нет базы, `cena`, `dohodnost` → собственная цена; `otnositelno_indeksa`, `dohodnost_otn` → отставание от индекса;",

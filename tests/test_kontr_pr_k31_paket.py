@@ -207,9 +207,53 @@ def test_momenty_shkala_i_interval(paket_i06):
 def test_sosedi_otkrytye_ne_bolee_dvuh_parametrov(paket_i06):
     out, _, _ = paket_i06
     s = pd.read_csv(out / "PAKET_I06_6b_sosedi.csv")
-    assert list(s.variant) == ["I06", "G20", "I07", "I09", "J07", "J08", "J22"]
+    assert list(s.variant) == ["I06", "E02", "E03", "E06", "G20", "I07", "I09", "J07", "J08", "J22"]     # E03 — I06 без фильтра рынка
     otkr = set(pd.read_csv(PRAVILA / "SVOD_OTKRYTIJ.csv").variant)
     assert set(s.variant) <= otkr and set(s.opredelenie_razr) == {"s_dividendami"}
+    assert "чем отличается" in paket_i06[1] or "«чем отличается»" in paket_i06[1]
+    assert s.set_index("variant").loc["E03", "otlichiya"].startswith("rynok ")
+
+
+def test_blok_filtra_odno_otlichie():
+    def j(rynok, okno=200, max_bar=5):
+        s = {"vhod": {"okno": 50}, "vyhod": {"max_bar": max_bar}}
+        if rynok:
+            s["rynok"] = {"rezhim": "vyshe", "tf": "1d", "okno": okno}
+        return {"S1": s, "S2": dict(s), "dividendy": True, "den": "osnovnaya"}
+    assert len(pu.otlichiya(j(True), j(False))) == 1                                   # блока нет: три листа, одно отличие
+    assert len(pu.otlichiya(j(True), j(False, max_bar=10))) == 2
+    assert len(pu.otlichiya(j(True), j(True, okno=100))) == 1
+    assert pu.otlichiya({**j(True), "dividendy": False}, j(True)) == []                # флаг dividendy не параметр
+    assert len(pu.otlichiya(j(True), j(True, okno=100, max_bar=10))) == 2
+
+
+def test_5b_chisla_sdelok_oboih(paket_i06):
+    out, tekst, _ = paket_i06
+    sd = pd.read_csv(PRAVILA / "USTOJCHIVOST_I06_sdvig.csv")
+    r = sd[(sd.parametr.str.contains("max_bar")) & (sd.znachenie == 10) & (sd.ispolnenie == "zakrytie_t")].iloc[0]
+    assert r.sdelok_S1 != r.sdelok_S2                                                  # такие строки есть: поэтому нужны оба числа
+    assert "сд.S1 сд.S2" in tekst
+    assert f"{int(r.sdelok_S1):>6}{int(r.sdelok_S2):>6}" in tekst
+
+
+def test_6v_dva_sharpa_nazvany_i_ne_smeshany(paket_i06):
+    out, tekst, _ = paket_i06
+    m = pd.read_csv(out / "PAKET_I06_6c_momenty.csv")
+    r = m[(m.srez == "osnovnoj") & (m.opredelenie == "s_dividendami") & (m.ispolnenie == "zakrytie_t") & (m.strategiya == "S1")].iloc[0]
+    mo = istochnik("VOROTA_I06_momenty", srez="osnovnoj", opredelenie="s_dividendami", ispolnenie="zakrytie_t", strategiya="S1")
+    assert r.sharpe_ryada == pytest.approx(mo["srednee"] / mo["std"] * r.k_shkala)
+    assert r.sharpe_ryada != pytest.approx(r.sharpe_tablicy, abs=0.05)                  # 0,50 против 0,40: это разные величины
+    assert round(r.p_sharpe_gt_0 * 100, 1) == 79.7 and round(r.p_ryada_gt_0 * 100, 1) == 85.4
+    assert "(1) Шарп таблицы" in tekst and "(2) Шарп самого избыточного ряда" in tekst
+    assert "избыточный и «торговый» Шарпы здесь не различаются" not in tekst
+    assert "(γ₄ − 3)" not in tekst and "√((1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n)" in tekst
+
+
+def test_interval_ryada_izvestnyj_otvet():
+    sr, se, lo, hi, p = pu.interval_ryada(16.0, 0.0004, 0.0008, 1089, 0.0, 3.0)         # дневной SR = 0,5, годовой 0,5 · 16 = 8
+    assert sr - 1.959964 * se == pytest.approx(lo, abs=1e-5)
+    assert sr == pytest.approx(8.0) and se == pytest.approx(16 * math.sqrt((1 + 0.125) / 1089))
+    assert p == pytest.approx(0.5 * (1 + math.erf(8.0 / se / math.sqrt(2))))
 
 
 def test_schetchiki_728_44(paket_i06):

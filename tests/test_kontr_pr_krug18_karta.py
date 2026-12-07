@@ -172,10 +172,17 @@ def test_net_povtorov_prezhnih_pravil_celikom():
     assert [k for k, p in prezhnie.items() if p == q14] == ["Q14"]
 
 
+def pozdnie_varianty():
+    """Варианты кругов после 18-го — по спискам KARTOCHKA_N.json с N > 18 (новый круг тест не роняет)."""
+    return {h for f in VAR.glob("KARTOCHKA_*.json") if int(f.stem.split("_")[1]) > 18
+            for h in json.loads(f.read_text(encoding="utf-8"))["varianty"]}
+
+
 def test_s1_sovpadenie_s_prezhnimi_nazvano_v_kartochke():
     """S1 у U01, U02, U03, U05 = S1 у T03 (названо в карточке); S1 у U08 = S1 у T06 (длинные, 2,0, закрытие дня; в карточке не названо —
     записано в Р216 и в отчёте); других совпадений одного S1 с прежними вариантами нет."""
-    prezhnie = {p.stem: blok(variant.zagruzit(p))[2] for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and "sborka" not in json.loads(p.read_text(encoding="utf-8"))}
+    pozdnie = pozdnie_varianty()
+    prezhnie = {p.stem: blok(variant.zagruzit(p))[2] for p in VAR.glob("*.json") if not p.stem.startswith(SVOI) and p.stem not in pozdnie and "sborka" not in json.loads(p.read_text(encoding="utf-8"))}
     sov = {h: sorted(k for k, p in prezhnie.items() if p == blok(variant.zagruzit(VAR / f"{h}.json"))[2]) for h in IDS}
     assert {h: s for h, s in sov.items() if s} == {"U01": ["T03"], "U02": ["T03"], "U03": ["T03"], "U05": ["T03"], "U08": ["T06"]}
     assert "повторяет S1 варианта T03" in tekst()

@@ -127,6 +127,30 @@ def test_shirina_tablic_svoda(nastoyashchie):
             assert len(s) <= 60, s
 
 
+def test_D06_ne_luchshij_v_tablice_a_v_ogovorke(nastoyashchie):
+    s = pd.read_csv(nastoyashchie / "SVOD_SEMEJSTV.csv").set_index("semejstvo")
+    assert s.loc["indeks", "razr_id"] == "E02" and s.loc["indeks", "defekt_id"] == "D06"
+    assert s.loc["indeks", "defekt_min4"] > s.loc["indeks", "razr_min4"]
+    assert not set(s.razr_id) & set(sv.DEFEKTNYE)                  # дефектные в таблицу лучших не попадают ни в одном семействе
+    t = (nastoyashchie / "SVOD_SEMEJSTV.md").read_text(encoding="utf-8")
+    assert "E02†" in t and "D06 (круг 4, мин.4 0.87)" in t and "PRAVILA_2.md" in t
+
+
+def test_mutant_defektnye_ne_isklyucheny(monkeypatch, nastoyashchie, tmp_path):
+    monkeypatch.setattr(sv, "DEFEKTNYE", ())
+    sv.postroit(PRAVILA, tmp_path)
+    assert pd.read_csv(tmp_path / "SVOD_SEMEJSTV.csv").set_index("semejstvo").loc["indeks", "razr_id"] == "D06"    # тест выше на это падает
+
+
+def test_spornye_otneseniya_sovpadayut_s_tablicej(nastoyashchie):
+    vse = pd.read_csv(nastoyashchie / "SEMEJSTVA_VSEH.csv").drop_duplicates("variant").set_index("variant")
+    otkr = set(pd.read_csv(PRAVILA / "SVOD_OTKRYTIJ.csv").variant)
+    t = (nastoyashchie / "SVOD_SEMEJSTV.md").read_text(encoding="utf-8")
+    assert "## Спорные отнесения неоткрытых вариантов" in t
+    for _, ids, sem in sv.SPORNYE:
+        assert all(vse.loc[i, "semejstvo_otcheta"] == sem and i not in otkr for i in ids), ids
+
+
 def test_povtor_pobajtno(nastoyashchie, tmp_path):
     sv.postroit(PRAVILA, tmp_path)
     for f in ("SEMEJSTVA_VSEH.csv", "SVOD_SEMEJSTV.csv", "SVOD_SEMEJSTV.md"):

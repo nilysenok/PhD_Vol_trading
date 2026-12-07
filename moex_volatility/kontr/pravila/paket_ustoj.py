@@ -49,12 +49,12 @@ def _metka(parametr, znachenie):
 def _sdvig(D):
     sd = D.csv(f"USTOJCHIVOST_{D.vid}_sdvig")
     md = ["### 5б. Сдвиг параметров", "", shapka("разработка", "с дивидендами", "закрытие t и следующий бар (зак. / след.)", f"`USTOJCHIVOST_{D.vid}_sdvig.csv`")
-          + " `*` — базовое значение; (б) — выполнено ли условие (б) (Шарп S1 и S2 > 0,5 при обоих исполнениях; мин4 — наименьший из четырёх Шарпов этого значения).", ""]
-    st = [f"{'параметр=значение':<19}{'исп.':>6}{'S1':>7}{'S2':>7}{'сдел.':>6}{'мин4':>7}{'(б)':>6}"]
+          + " `*` — базовое значение; (б) — выполнено ли условие (б) (Шарп S1 и S2 > 0,5 при обоих исполнениях; мин4 — наименьший из четырёх Шарпов этого значения; сд.S1, сд.S2 — число сделок S1 и S2: у значений `vyhod.max_bar` и `trend.okno` они различаются).", ""]
+    st = [f"{'параметр=значение':<19}{'исп.':>6}{'S1':>6}{'S2':>6}{'сд.S1':>6}{'сд.S2':>6}{'мин4':>6}{'(б)':>4}"]
     for r in sd.itertuples():
         nazv = _metka(r.parametr, r.znachenie) + ("*" if r.bazovoe == 1 else "")
-        st.append(f"{nazv:<19}{'зак.' if r.ispolnenie == ZAKR else 'след.':>6}{ch(r.sharpe_S1, 2, 7)}{ch(r.sharpe_S2, 2, 7)}{int(r.sdelok_S1):>6}"
-                  f"{ch(r.min4, 2, 7)}{'да' if r.b_vypolneno == 1 else 'нет':>6}")
+        st.append(f"{nazv:<19}{'зак.' if r.ispolnenie == ZAKR else 'след.':>6}{ch(r.sharpe_S1, 2, 6)}{ch(r.sharpe_S2, 2, 6)}{int(r.sdelok_S1):>6}"
+                  f"{int(r.sdelok_S2):>6}{ch(r.min4, 2, 6)}{'да' if r.b_vypolneno == 1 else 'нет':>4}")
     k = sd[sd["bazovoe"] == 0].groupby(["parametr", "znachenie"])["b_vypolneno"].min()
     n = len(k)
     md += v_kod(st)
@@ -141,16 +141,34 @@ def _plosk(j):
         return o
     f1, f2 = flat(j["S1"]), flat(j["S2"])
     o = {a: (f1.get(a), f2.get(a)) for a in sorted(set(f1) | set(f2))}
-    o.update({a: (j.get(a), j.get(a)) for a in ("dividendy", "den")})
+    o.update({"den": (j.get("den"), j.get("den"))})
     return o
 
 
+BLOKI_FILTRA = ("rynok", "trend")   # блок фильтра целиком — одно отличие
+
+
 def otlichiya(j0, j1):
-    """Параметры (пути полей), которыми JSON отличаются: [(путь, значение у первого, значение у второго)]; различие в S1 или S2 — один параметр."""
+    """Отличия двух JSON: [(параметр или блок, значение у первого, значение у второго)]. Параметр — путь листа (различие в S1 или S2 — одно);
+    блок фильтра `rynok`, `trend` — одно отличие, как бы много листьев в нём ни различалось (нет блока — «нет»). `dividendy` не сравнивается."""
     a, b = _plosk(j0), _plosk(j1)
     def v(t):
         return t[0] if t[0] == t[1] else f"S1:{t[0]}|S2:{t[1]}"
-    return [(k, v(a.get(k, (None, None))), v(b.get(k, (None, None)))) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    out, bloki = [], {}
+    for k in sorted(set(a) | set(b)):
+        if a.get(k) == b.get(k):
+            continue
+        blok = k.split(".")[0]
+        if blok in BLOKI_FILTRA:
+            x, y = bloki.setdefault(blok, ([], []))
+            x.append(f"{k[len(blok) + 1:]}={v(a.get(k, (None, None)))}" if k in a else None)
+            y.append(f"{k[len(blok) + 1:]}={v(b.get(k, (None, None)))}" if k in b else None)
+        else:
+            out.append((k, v(a.get(k, (None, None))), v(b.get(k, (None, None)))))
+    for blok, (x, y) in bloki.items():
+        x, y = [s for s in x if s], [s for s in y if s]
+        out.append((blok, ",".join(x) or "нет", ",".join(y) or "нет"))
+    return sorted(out)
 
 
 def sosedi(D):
@@ -166,8 +184,11 @@ def sosedi(D):
         if 1 <= len(d) <= 2:
             sp.append((r, d))
     md = ["### 6б. Открытые соседи (сдвиг параметров на открытом периоде)", "",
-          "Правило отбора соседей: открытый вариант из `SVOD_OTKRYTIJ.csv`, у которого JSON `varianty/<id>.json` (листья S1 и S2 плюс поля `dividendy`, `den`) отличается "
-          "от варианта не больше чем в двух параметрах; параметр — путь поля, различие в S1 или S2 считается одним; `id`, `opisanie`, `semejstvo`, `ogovorka` не сравниваются. "
+          "Правило отбора соседей: открытый вариант из `SVOD_OTKRYTIJ.csv`, JSON которого (`varianty/<id>.json`) отличается от варианта не более чем двумя "
+          "отличиями: отличие — либо один параметр (путь листа, например `vyhod.max_bar`; различие в S1 или в S2 — одно), либо один блок фильтра "
+          "(`rynok` или `trend`) целиком — сколько бы листьев в блоке ни различалось и даже если блока нет совсем (так I06 без фильтра рынка — одно отличие). "
+          "Не сравниваются `id`, `opisanie`, `semejstvo`, `ogovorka` и флаг `dividendy`: он задаёт определение круга, а не параметр стратегии: у E02, E03, E06 он `false` в JSON, но они открыты по перепроверке на текущем коде "
+          "в основном определении (с дивидендами; столбец `opredelenie_razr` в csv — у всех соседей `s_dividendami`; сосед с другим определением был бы отмечен «без див.»). Под id — «чем отличается» (параметр или блок, значение у соседа). "
           "Шарп — избыточный, годовой, календарная шкала; разработка — основное определение круга разработки; 2022–03.02.2026 — закрытие t, определение ворот. "
           f"Источник: `SVOD_OTKRYTIJ.csv`. Соседей: {len(sp)}.", ""]
     st = [f"{'id':<6}{'разр.S1':>9}{'разр.S2':>9}{'вор.S1':>9}{'вор.S2':>9}"]
@@ -176,6 +197,8 @@ def sosedi(D):
         st.append(f"{r['variant'] + ('*' if r['variant'] == D.vid else ''):<6}"
                   + "".join(ch(r[c], 2, 9) for c in ("S1_sharpe_razr", "S2_sharpe_razr", "S1_sharpe_vorota", "S2_sharpe_vorota")))
         txt = "; ".join(f"{k} {a}→{b}" for k, a, b in d) or "(сам вариант)"
+        if r["opredelenie_razrabotki"] != "s_dividendami":
+            txt += " (без див.)"
         st += textwrap.wrap(txt, 58, initial_indent="  ", subsequent_indent="    ")
         rows.append({"variant": r["variant"], "otlichiya": txt, "S1_razr": r["S1_sharpe_razr"], "S2_razr": r["S2_sharpe_razr"],
                      "S1_vorota": r["S1_sharpe_vorota"], "S2_vorota": r["S2_sharpe_vorota"], "opredelenie_razr": r["opredelenie_razrabotki"]})
@@ -183,9 +206,9 @@ def sosedi(D):
 
 
 def se_sharpe(sr, n, g3, g4):
-    """Стандартная ошибка дневного Шарпа по моментам ряда (Мертенс): sqrt((1 + SR²/2 − γ₃·SR + (γ₄ − 3)/4·SR²) / n), γ₄ — полный куртозис (у нормального 3);
-    то же, что (1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n в `dsr.psr`."""
-    return math.sqrt((1 + sr ** 2 / 2 - g3 * sr + (g4 - 3) / 4 * sr ** 2) / n)
+    """Стандартная ошибка дневного Шарпа по моментам ряда (Мертенс): SE = √((1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n), γ₄ — полный куртозис (у нормального 3);
+    под корнем та же величина, что в `dsr.psr`."""
+    return math.sqrt((1 - g3 * sr + (g4 - 1) / 4 * sr ** 2) / n)
 
 
 def interval_godovoj(sr_tab, sr_d, n, g3, g4):
@@ -195,30 +218,49 @@ def interval_godovoj(sr_tab, sr_d, n, g3, g4):
     return k, se, sr_tab - Z95 * se, sr_tab + Z95 * se, NormalDist().cdf(sr_tab / se)
 
 
+def interval_ryada(k, srednee, std, n, g3, g4):
+    """Шарп самого избыточного ряда из файла моментов (среднее / std этого же ряда) на шкале k и (SE, нижняя, верхняя 95 %, P(Шарп > 0)) для него."""
+    sr_d = srednee / std
+    _, se, lo, hi, p = interval_godovoj(sr_d * k, sr_d, n, g3, g4)
+    return sr_d * k, se, lo, hi, p
+
+
 def momenty_interval(D):
     """Интервал Шарпа по моментам `VOROTA_<id>_momenty.csv` (формула, не бутстрап); шкала — отношение годового Шарпа таблицы к дневному."""
     mo = D.csv(D.imya_vor(suffiks="_momenty"))
     md = ["### 6в. Интервал Шарпа по моментам ряда", "",
           shapka("2022–03.02.2026", "с дивидендами и без", "закрытие t и следующий бар", f"`{D.imya_vor(suffiks='_momenty')}.csv`, Шарп таблицы — `{D.imya_vor()}.csv`, `{D.imya_vor(True)}.csv`"), "",
-          "**Формула, не бутстрап.** SE дневного Шарпа = √((1 + SR²/2 − γ₃·SR + (γ₄ − 3)/4·SR²) / n) — это же (1 − γ₃·SR + (γ₄ − 1)/4·SR²)/n как в `dsr.psr`; "
+          "**Формула, не бутстрап.** SE дневного Шарпа = √((1 − γ₃·SR + (γ₄ − 1)/4·SR²) / n) — одна запись, она же в расчёте и в `dsr.psr`; "
           "γ₄ — полный куртозис: столбец файла называется `ekscess`, но это m4/m2² (`dsr.momenty_ryada`: «не избыточный», у нормального 3), поэтому берётся как есть. "
-          "Годовая шкала k = Шарп таблицы / `sharpe_dnevnoj` (ряд моментов — избыточный ряд портфеля, как у Шарпа таблицы; отдельного «торгового» Шарпа портфеля в файлах нет). "
-          "95 % = Шарп ± 1,96·SE·k; P(Шарп > 0) = Φ(Шарп / SE). Дни считаются независимыми — при автокорреляции интервал шире.", ""]
+          "95 % = Шарп ± 1,96·SE·k; P(Шарп > 0) = Φ(Шарп / SE); k — годовая шкала. Дни считаются независимыми — при автокорреляции интервал шире.", "",
+          "**Что за ряд в файле моментов и два разных Шарпа.** Столбцы `srednee`, `std`, `asimmetriya`, `ekscess` — моменты избыточного ряда портфеля (доходность минус ставка за день). "
+          "Шарп таблицы = mean(избыточного ряда) · √(N/G) / std(полного ряда, до вычета ставки) (так записано в заголовке модуля счёта кругов, строка 14: `sharpe_dnevnoj` = mean(excess)/std(total));"
+          "знаменатель шире, чем `std` избыточного ряда (колеблется ставка × календарные дни), поэтому `sharpe_dnevnoj` ≠ `srednee / std`. "
+          "Это два разных Шарпа, показаны раздельно, каждый со своим названием: **(1) Шарп таблицы** — интервал и P(Шарп > 0) гибридные: центр — Шарп таблицы, "
+          "SE — по моментам избыточного ряда (смешение двух знаменателей); **(2) Шарп избыточного ряда** = `srednee / std` · k (k — та же шкала) — "
+          "интервал и P(Шарп > 0) для него по тем же моментам, без смешения. Один за другой не выдаётся.", ""]
     rows = []
     for r in mo.itertuples():
         tab = D.stroka(r.srez, r.ispolnenie, bezdiv=r.opredelenie == "bez_dividendov")[f"{r.strategiya}_sharpe_izbytochnyj"]
         k, se, lo, hi, p = interval_godovoj(float(tab), r.sharpe_dnevnoj, int(r.dnej), r.asimmetriya, r.ekscess)
+        sr2, se2, lo2, hi2, p2 = interval_ryada(k, r.srednee, r.std, int(r.dnej), r.asimmetriya, r.ekscess)
         rows.append({"srez": r.srez, "opredelenie": r.opredelenie, "ispolnenie": r.ispolnenie, "strategiya": r.strategiya, "dnej": int(r.dnej),
                      "sharpe_tablicy": float(tab), "sharpe_dnevnoj": r.sharpe_dnevnoj, "k_shkala": k, "k_proverka_sqrt_dnej_let": math.sqrt(r.dnej / r.let),
-                     "asimmetriya": r.asimmetriya, "kurtozis_polnyj": r.ekscess, "se_god": se, "nizhn_2_5": lo, "verhn_97_5": hi, "p_sharpe_gt_0": p})
+                     "asimmetriya": r.asimmetriya, "kurtozis_polnyj": r.ekscess, "se_god": se, "nizhn_2_5": lo, "verhn_97_5": hi, "p_sharpe_gt_0": p,
+                     "sharpe_ryada": sr2, "se_ryada_god": se2, "nizhn_ryada_2_5": lo2, "verhn_ryada_97_5": hi2, "p_ryada_gt_0": p2})
     c = pd.DataFrame(rows)
-    st = [f"{'':<13}{'Шарп':>6}{'SE':>6}{'2,5%':>7}{'97,5%':>7}{'P(>0)':>8}"]
-    for r in c[c["srez"] == "osnovnoj"].itertuples():
-        nazv = ("без " if r.opredelenie == "bez_dividendov" else "див ") + ("зак " if r.ispolnenie == ZAKR else "след ") + r.strategiya
-        st.append(f"{nazv:<13}{ch(r.sharpe_tablicy, 2, 6)}{ch(r.se_god, 2, 6)}{ch(r.nizhn_2_5, 2, 7)}{ch(r.verhn_97_5, 2, 7)}{r.p_sharpe_gt_0 * 100:7.1f}%")
+    o = c[c["srez"] == "osnovnoj"]
+    def metka(r):
+        return ("без " if r.opredelenie == "bez_dividendov" else "див ") + ("зак " if r.ispolnenie == ZAKR else "след ") + r.strategiya
+    st1 = [f"{'(1) Шарп табл.':<14}{'Шарп':>6}{'SE':>6}{'2,5%':>7}{'97,5%':>7}{'P(>0)':>8}"]
+    st2 = [f"{'(2) избыт. ряд':<14}{'Шарп':>6}{'SE':>6}{'2,5%':>7}{'97,5%':>7}{'P(>0)':>8}"]
+    for r in o.itertuples():
+        st1.append(f"{metka(r):<14}{ch(r.sharpe_tablicy, 2, 6)}{ch(r.se_god, 2, 6)}{ch(r.nizhn_2_5, 2, 7)}{ch(r.verhn_97_5, 2, 7)}{r.p_sharpe_gt_0 * 100:7.1f}%")
+        st2.append(f"{metka(r):<14}{ch(r.sharpe_ryada, 2, 6)}{ch(r.se_ryada_god, 2, 6)}{ch(r.nizhn_ryada_2_5, 2, 7)}{ch(r.verhn_ryada_97_5, 2, 7)}{r.p_ryada_gt_0 * 100:7.1f}%")
     rasha = (c["k_shkala"] / c["k_proverka_sqrt_dnej_let"] - 1).abs().max()
-    md += v_kod(st) + ["", f"Шкала k: от {c['k_shkala'].min():.3f} до {c['k_shkala'].max():.3f}; расхождение с √(дней / лет) не больше {rasha:.1e} (с дивидендами и без, оба исполнения, оба периода) — "
-                       "избыточный и «торговый» Шарпы здесь не различаются. Строки 2022–2025 — в csv.", ""]
+    md += ["(1) Шарп таблицы (гибрид: центр — таблица, SE — по моментам):", *v_kod(st1), "", "(2) Шарп самого избыточного ряда (`srednee / std` · k):", *v_kod(st2), "",
+           f"Шкала k: от {c['k_shkala'].min():.3f} до {c['k_shkala'].max():.3f}; расхождение с √(дней / лет) не больше {rasha:.1e} — это про шкалу k (год к дню), "
+           "а не про сходство Шарпов: числитель у обоих один, знаменатели разные. Строки 2022–2025 — в csv.", ""]
     return md, c
 
 
