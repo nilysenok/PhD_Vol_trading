@@ -1,0 +1,28 @@
+{
+  "id": "AE12",
+  "opisanie": "AE12 (i06_ves): I06 без изменений (1d_rynok_div, относительно индекса: окно 50, порог 2,0, время 5, тренд 200, рынок выше 200); `den = osnovnaya`; maks_pozicij 3; ves.mnozhitel 5,0 у обеих стратегий",
+  "semejstvo": "i06_ves",
+  "ogovorka": "вариант I06 с пределом позиций и весом: см. оговорку KARTOCHKA_27",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "maks_pozicij": 3,
+    "ves": {"mnozhitel": 5.0}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.0, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"},
+    "maks_pozicij": 3,
+    "ves": {"mnozhitel": 5.0}
+  }
+}
