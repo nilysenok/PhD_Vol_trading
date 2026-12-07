@@ -46,6 +46,8 @@
 
 Круг 10 (`C_KONTRAKT_DOP3.md`): стресс-допуск — `python3 scripts/diap/c_stress.py C10 [--check]` (условия — ключ `stress` карточки); сверка дивидендов на ценах разработки — `python3 scripts/diap/c_dividendy.py --sverka --check`; пересчёт открытого варианта на проверке текущим кодом (просмотр, по строке дирижёра в `cel/propuska_peresch.csv`) — `python3 scripts/diap/luchshij_c_peresch.py <№ строки реестра>`. После правки любого `c_*.py`: `c.py --run C10`, `--run C10d`, `--run C10p` (повторы, не попытки), `c_stress.py C10`, затем `--otchet`, `luchshij_c.py --luchshij` и все `--check`.
 
+Круг 11 (`C_KONTRAKT_DOP4.md`): карточка `C11` — `c.py --run C11`, `c_stress.py C11 [--check]`, `c.py --dvojniki C11 C11d`, `c.py --run C11d`, `c.py --kandidaty C11d --dopusk docs/plany/diap/cel/dopusk_C11.csv --maks 4` (у S6 с выходом окном правило корреляции не действует — ключ карточки `bez_korr`). Соседи по выходу для пары круга 8 (просмотр, по строке дирижёра в `cel/propuska_ustoj.csv`) — `python3 scripts/diap/luchshij_c.py --ustoj <№ строки реестра пары с текущим sha_koda>` (сейчас 606 и 610). Сверка прежних файлов допуска — `c_stress.py C10 --check --sha <полный sha_koda строк C10>` (сверяются общие столбцы). После правки любого `c_*.py`: `--run C10`, `C10d`, `C10p`, `C11`, `C11d` (повторы), `c_stress.py C11`, `--otchet`, `luchshij_c.py --luchshij`, все `--check`.
+
 ## Проверка кэша (шаг 2)
 Кэш лежит в git (`vyhod/m`). Манифест хранит SHA-256 всех рядов, входных цен и кода сборки; проверка без пересчёта:
 
