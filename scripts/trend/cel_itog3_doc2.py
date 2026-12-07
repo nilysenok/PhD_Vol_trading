@@ -76,6 +76,22 @@ def sec_dev(ctx, gate):
     return out
 
 
+def dsr_both(dsr, ref):
+    """Основная таблица DSR (замечание П26): оба счёта дисперсии Шарпов проб рядом — `о` по строкам открытий (повтор точки считается каждый раз), `т` по разным точкам; N — открытия и попытки + открытия.
+    Шарп пары, T, g3, g4 от счёта дисперсии не зависят — отдельной строкой на стратегию. Строки ≤ 60 знаков."""
+    out, seen = [], set()
+    for (s, n, d), (s2, n2, r) in zip(dsr, ref):
+        assert (s, n) == (s2, n2)
+        if d and s not in seen:
+            seen.add(s)
+            out.append(f"{s}: Шарп {d['sharpe']:.3f} T {d['T']} g3 {d['skew']:.2f} g4 {d['kurt']:.2f}")
+    out.append("стр      N  дисп.о SR0.о  DSR.о  дисп.т SR0.т  DSR.т")
+    for (s, n, d), (_, _, r) in zip(dsr, ref):
+        cell = lambda x: f"{x['var']:.4f} {x['sr0']:.3f} {x['dsr']:.4f}" if x else "не определён"  # noqa: E731
+        out.append(f"{s:>3} {n:>6}  {cell(d)}  {cell(r)}")
+    return out
+
+
 def dsr_ref(ctx):
     """Справочная строка DSR: дисперсия Шарпов проб по РАЗНЫМ точкам (закреплённая S3 — один раз); прежний счёт по строкам открытий не меняется (замечание П22)."""
     rows = ctx["rows"]
