@@ -10,7 +10,7 @@ from typing import Optional
 
 import numpy as np
 
-from . import ves_na_den as vnd, ves_po_sigme as vsg, ves_po_sile as vps, ves_posle as vpo, ves_storon as vst
+from . import ves_na_den as vnd, ves_po_sigme as vsg, ves_po_sile as vps, ves_posle as vpo, ves_storon as vst, ves_tormoz as vtz
 
 RUKAVOV = 17            # число бумаг: в любой день сумма позиций не больше 100 % капитала
 
@@ -23,12 +23,13 @@ class Ves:
     na_den: Optional[vnd.NaDen] = None           # K56: null | {byudzhet, predel} — бюджет дня: вес сделки = min(predel, byudzhet / n) (`ves_na_den.py`; в хэш при null не входит)
     posle: Optional[vpo.Posle] = None            # K56: null | {ishod, dnej, koef} — вес после исхода прошлых торговых дней (`ves_posle.py`; в хэш при null не входит)
     po_sigme: Optional[vsg.PoSigme] = None       # K57: null | {okno, znak, predel} — множитель размера по σ бумаги относительно медианы по составу (`ves_po_sigme.py`; в хэш при null не входит)
+    tormoz: Optional[vtz.Tormoz] = None          # K59: null | {prosadka, koef} — вес сделок дня × koef при просадке ряда стратегии на закрытие D−1 не меньше prosadka (`ves_tormoz.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
     "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; K50: либо `razryv_otkr.maks_signalov_storony` n — тогда mnozhitel · 2n ≤ 17; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
                      "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей; K49: при ves.po_sile ключ можно опустить (1) — размер только по силе сигнала",
-    **vps.DOPUSTIMO, **vst.DOPUSTIMO, **vnd.DOPUSTIMO, **vpo.DOPUSTIMO, **vsg.DOPUSTIMO,      # K56: + na_den, posle; K57: + po_sigme
+    **vps.DOPUSTIMO, **vst.DOPUSTIMO, **vnd.DOPUSTIMO, **vpo.DOPUSTIMO, **vsg.DOPUSTIMO, **vtz.DOPUSTIMO,      # K56: + na_den, posle; K57: + po_sigme; K59: + tormoz
 }
 
 
@@ -48,7 +49,11 @@ def proverit(p, imya, v):
     if r is None:
         return
     d, m = f"{imya}.ves", maks_signalov(p)
-    if r.po_sigme is not None:                                     # K57: множитель по σ бумаги — свои проверки (`ves_po_sigme.py`); вместе с `posle` — ещё и проверки `posle` ниже
+    if r.tormoz is not None:                                       # K59: тормоз по просадке — свои проверки (`ves_tormoz.py`); вместе с `posle`, `po_sigme` — ещё и их проверки ниже
+        vtz.proverit(p, imya, v, m, RUKAVOV)
+        if r.po_sigme is None and r.posle is None:
+            return
+    if r.po_sigme is not None:                                    # K57: множитель по σ бумаги — свои проверки (`ves_po_sigme.py`); вместе с `posle` — ещё и проверки `posle` ниже
         vsg.proverit(p, imya, v, m, RUKAVOV)
         if r.posle is None:
             return

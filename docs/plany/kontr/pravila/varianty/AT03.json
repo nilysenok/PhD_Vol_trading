@@ -1,0 +1,24 @@
+{
+  "id": "AT03",
+  "opisanie": "AT03 (razryv_tormoz): одиночный разрыв на открытии, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 z okno 20 или polosa_doh okno 20; S2 polosa_doh okno 20; cel 0,5, иначе закрытие дня; maks_signalov 5; porog_storon длинные 2,5, короткие 2,0; zapret_korotkih; zapas_do_celi 0,3 %; ves.mnozhitel S1 2,6, S2 2,2; ves.posle ubytok 2 дня koef 0,5; ves.tormoz prosadka 1,0 koef 0,5",
+  "semejstvo": "razryv_tormoz",
+  "ogovorka": "вариант тормоза по просадке: см. оговорку KARTOCHKA_42",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "ili": {"sila": "polosa_doh", "okno": 20, "porog": 2.0}, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "zapas_do_celi": 0.3},
+    "ves": {"mnozhitel": 2.6, "posle": {"ishod": "ubytok", "dnej": 2, "koef": 0.5}, "tormoz": {"prosadka": 1.0, "koef": 0.5}},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_doh", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "zapas_do_celi": 0.3},
+    "ves": {"mnozhitel": 2.2, "posle": {"ishod": "ubytok", "dnej": 2, "koef": 0.5}, "tormoz": {"prosadka": 1.0, "koef": 0.5}},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

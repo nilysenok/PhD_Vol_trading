@@ -46,6 +46,7 @@ def proverit_ves(p, imya, v):
     if r is None:
         return
     v(r.po_sile is None and r.storony is None, f"{d}: при блоках polosa_chas, polosa_den po_sile, storony не определены")
+    v(r.tormoz is None, f"{d}: при блоках polosa_chas, polosa_den tormoz не определён (K59: только при razryv_otkr)")
     v(math.isfinite(r.mnozhitel) and r.mnozhitel > 1, f"{d}.mnozhitel: {r.mnozhitel!r} (нужно число > 1)")
     m = ves.maks_signalov(p)                      # K54b: один путь с `ves.py`
     v(m is not None, f"{d}: нужен maks_signalov блока")

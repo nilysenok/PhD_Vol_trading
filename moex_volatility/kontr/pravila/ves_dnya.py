@@ -1,16 +1,16 @@
-"""K56: общий счёт блока `razryv_otkr` при весе по дню — `ves.na_den` и `ves.posle` (вес сделки зависит от других сделок стратегии, поэтому счёт идёт в три прохода).
+"""K56: общий счёт блока `razryv_otkr` при весе по дню — `ves.na_den`, `ves.posle` (K59: и `ves.tormoz`, `ves_tormoz.py`) (вес сделки зависит от других сделок стратегии, поэтому счёт идёт в три прохода).
 
 1. Сделки всех бумаг по исполнению e — как у `vnutridnevnye.baru` (после всех отборов блока, включая `zapas_do_celi`).
 2. Вес по дню: `na_den` — по числу сделок дня n (все бумаги); `posle` — по исходам прошлых торговых дней (результат каждой сделки на единицу веса — тем же `vnutridnevnye.raschet`).
    Вес — шестой элемент сделки; уже стоявший там размер (если есть) умножается на него. День — календарные сутки времени первого бара входа.
 3. Позиции, доход, комиссия и сделки — `vnutridnevnye.raschet` по сделкам с весом (тот же код, что у `ves.po_sile`, `ves.storony`); срез сделок по периоду — как у `vnutridnevnye.baru`.
 """
-from . import ves_na_den as vnd, ves_posle as vpo, vnutridnevnye as vn
+from . import ves_na_den as vnd, ves_posle as vpo, ves_tormoz as vtz, vnutridnevnye as vn
 
 
 def nuzhen(p):
-    """True — у набора правил есть `ves.na_den` или `ves.posle` (счёт в три прохода)."""
-    return p.ves is not None and (p.ves.na_den is not None or p.ves.posle is not None)
+    """True — у набора правил есть `ves.na_den`, `ves.posle` или `ves.tormoz` (K59; счёт в три прохода)."""
+    return p.ves is not None and (p.ves.na_den is not None or p.ves.posle is not None or p.ves.tormoz is not None)
 
 
 def den_sdelki(vh, s):
@@ -39,11 +39,19 @@ def ishody_po_dnyam(ryady, sdelki, comm):
     return out
 
 
-def vesa(p, ryady, sdelki, comm):
-    """{день: вес сделки} по правилам `ves.na_den` либо `ves.posle`."""
+def vesa(p, ryady, sdelki, comm, pa_pb=None):
+    """{день: вес сделки} по правилам `ves.na_den`, `ves.posle` и `ves.tormoz` (K59: тормоз умножает базовый вес дня `na_den` / `posle`, без них база — 1; ему нужны границы периода pa_pb)."""
     if p.ves.na_den is not None:
-        return vnd.vesa(p.ves.na_den, chislo_po_dnyam(ryady, sdelki))
-    return vpo.vesa(p.ves.posle, ishody_po_dnyam(ryady, sdelki, comm))
+        baza = vnd.vesa(p.ves.na_den, chislo_po_dnyam(ryady, sdelki))
+    else:
+        baza = {} if p.ves.posle is None else vpo.vesa(p.ves.posle, ishody_po_dnyam(ryady, sdelki, comm))
+    if p.ves.tormoz is None:
+        return baza
+    po_dnyam = {}
+    for t, sd in sdelki.items():
+        for s in sd:
+            po_dnyam.setdefault(den_sdelki(ryady[t], s), []).append((t, s))
+    return vtz.vesa(p.ves.tormoz, p.ves.mnozhitel, ryady, po_dnyam, comm, baza, pa_pb)
 
 
 def baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, schet):
@@ -57,7 +65,7 @@ def baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, schet):
             sd[e][t] = schet(vh, d, dop, e, razgon)
     pos, gro, kom, sdel = ({e: {} for e in es} for _ in range(4))
     for e in es:
-        ves = vesa(p, ryady, sd[e], comm)
+        ves = vesa(p, ryady, sd[e], comm, pa_pb)
         for t in bumagi:
             vh, (a, b) = ryady[t], pa_pb[t]
             x = vn.raschet(vh, [(*s[:5], (s[5] if len(s) > 5 else 1.0) * ves[den_sdelki(vh, s)], *s[6:]) for s in sd[e][t]], comm)

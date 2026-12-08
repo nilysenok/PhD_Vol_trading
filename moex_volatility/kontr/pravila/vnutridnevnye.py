@@ -130,6 +130,9 @@ def dopusk(ist, vh, tiker, p, div, den):
     if r is not None and (r.porog_sigma is not None or r.cel_sigma is not None):            # K58: класс σ бумаги (тикер известен только здесь) — в кэш ряда для `porog_sigma.signal` и `cel_sigma.dlya_dnya`
         from . import klass_sigma
         klass_sigma.zapomnit(ist, vh, tiker, p, div, den)
+    if r is not None and r.otrasl_odin is not None:                                         # K59: z соседей бумаги по группе (тикер известен только здесь) — в кэш ряда для `otrasl_odin.maska`
+        from . import otrasl_odin
+        otrasl_odin.zapomnit(ist, vh, tiker, p, div, den)
     return ok_l & rn, ok_s & rn
 
 
