@@ -18,8 +18,9 @@ import cel_cmd17 as C17  # noqa: E402
 import cel_cmd18 as C18  # noqa: E402
 import cel_cmd19 as C19  # noqa: E402
 import cel_cmd20 as C20  # noqa: E402
+import cel_cmd21 as C21  # noqa: E402
 
 RUNS = {"krug9": C9.cmd_run9, "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12, "krug13": C13.cmd_run13, "krug14": C14.cmd_run14, "krug15": C15.cmd_run15, "krug16": C16.cmd_run16,
-        "krug17": C17.cmd_run17, "krug18": C18.cmd_run18, "krug19": C19.cmd_run19, "krug20": C20.cmd_run20}
-check_late = C20.check_late
-doc_late = C20.doc_late
+        "krug17": C17.cmd_run17, "krug18": C18.cmd_run18, "krug19": C19.cmd_run19, "krug20": C20.cmd_run20, "krug21": C21.cmd_run21}
+check_late = C21.check_late
+doc_late = C21.doc_late

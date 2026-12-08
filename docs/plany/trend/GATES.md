@@ -327,14 +327,31 @@ EVIDENCE: 08.12 01:33 — ширина таблиц `OK`; три числа и �
 G58 (порядок). Сетка каждого круга 19–21 закоммичена до счёта; уточнения (текст в карточке) и пропуска — до открытий.
 CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/CEL_KARTOCHKA.md docs/plany/trend/cel/propuska.csv | head -12`; времена открытий — `cel/vorota.csv`
 EXPECT: коммит сетки раньше счёта; коммит уточнений и пропусков раньше открытий — по каждому из трёх кругов
-EVIDENCE: pending
+EVIDENCE: 08.12 05:15 — круг 19: сетка `5d67f1ef9` 01:36:04 (счёт Л48 после), «Уточнения 16» и пропуска `598579fa7` 02:44:15 (открытия 93–96 с 02:44:18; запись уточнений проверена `grep -c` → 1 до коммита); круг 20: сетка `24bdd0463` 03:05:51, открытий нет; круг 21: сетка `0e6356c7c` 04:10:13, открытий нет
 
 G59 (счёт и ворота). Правила без заглядывания и без плеча; реестр только дополнен; тесты зелёные; код диссертации не менялся; каждое открытие — после независимой проверки и пропуска и пересчитано независимо.
 CHECK: `python3 scripts/trend/cel.py --check 2>&1 | tail -1; python3 -m pytest tests/test_trend_*.py -q | tail -1; git status --short moex_volatility fastbt | wc -l; python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`
 EXPECT: `OK`; 0 failed; 0; `True 0`
-EVIDENCE: pending
+EVIDENCE: 08.12 05:15 — `OK` (открытий 96); `922 passed, 4 skipped` (прогон после всех правок круга 21; прогоны дирижёра после кругов 19 и 20 — 843 и 882 passed); 0; `True 0` (96 открытий, 96 пропусков). Кандидаты круга 19 проверены П37, открытия 93–96 пересчитаны П38 на штатном рынке (расхождение 0); выводы «кандидатов нет» кругов 20 и 21 подтверждены П39, П40 (состояния основ в них из баров не пересчитывались — проверены П38). Тревога «реестр не воспроизводится» разобрана Л49: путь проверяющего, не код. Красный тест после дозаписи круга 20 (привязка к хвосту реестра) исправлен Л51 без ослабления
 
 G60 (отчёт после круга 21 и передача). Отчёт владельцу по форме Т-009; `PEREDACHA.md` обновлён в коммите итога каждого круга.
 CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/PEREDACHA.md | head -4`
 EXPECT: три коммита передачи — после кругов 19, 20, 21
+EVIDENCE: 08.12 05:15 — `24bdd0463` 03:05 (после круга 19), `0e6356c7c` 04:10 (после круга 20), коммит итога круга 21 (этот; время — по `git log`). Отчёт владельцу за круги 19–21 дан в чате 08.12 около 05:25
+
+## Т-009 — круги 22–24 (четвёртая тройка)
+
+G61 (порядок). Сетка каждого круга 22–24 закоммичена до счёта; уточнения (текст в карточке) и пропуска — до открытий.
+CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/CEL_KARTOCHKA.md docs/plany/trend/cel/propuska.csv | head -12`; времена открытий — `cel/vorota.csv`
+EXPECT: коммит сетки раньше счёта; коммит уточнений и пропусков раньше открытий — по каждому из трёх кругов
+EVIDENCE: pending
+
+G62 (счёт и ворота). Правила без заглядывания и без плеча; реестр только дополнен; тесты зелёные; код диссертации не менялся; каждое открытие — после независимой проверки и пропуска и пересчитано независимо.
+CHECK: `python3 scripts/trend/cel.py --check 2>&1 | tail -1; python3 -m pytest tests/test_trend_*.py -q | tail -1; git status --short moex_volatility fastbt | wc -l; python3 -c "import pandas as pd; v=pd.read_csv('docs/plany/trend/cel/vorota.csv'); p=pd.read_csv('docs/plany/trend/cel/propuska.csv'); print(len(v)==len(p), v[['s3','s4']].duplicated().sum())"`
+EXPECT: `OK`; 0 failed; 0; `True 0`
+EVIDENCE: pending
+
+G63 (отчёт после круга 24 и передача). Отчёт владельцу по форме Т-009; `PEREDACHA.md` обновлён в коммите итога каждого круга.
+CHECK: `git log --format='%h %ci %s' -- docs/plany/trend/PEREDACHA.md | head -4`
+EXPECT: три коммита передачи — после кругов 22, 23, 24
 EVIDENCE: pending
