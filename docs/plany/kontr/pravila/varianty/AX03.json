@@ -1,0 +1,16 @@
+{
+  "id": "AX03",
+  "opisanie": "AX03 (sborka_j22_vesa): сумма рядов по стратегиям: AR01 (вес 0,91, исполнение — следующий бар `otkrytie_t1`) и J22 (вес 0,55, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_46.md до счёта",
+  "semejstvo": "sborka_j22_vesa",
+  "ogovorka": "J22 уже открыт на 2022–03.02.2026 (0,34 / 0,43), сборка на этом периоде не слепая; веса выбраны по результатам открытий № 87–92 (прямой подбор по выборке отбора): см. оговорки KARTOCHKA_46",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 0.91, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.55, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 0.91, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.55, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
