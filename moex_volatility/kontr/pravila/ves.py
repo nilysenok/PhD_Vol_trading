@@ -6,20 +6,25 @@
 """
 import math
 from dataclasses import dataclass
+from typing import Optional
 
 import numpy as np
+
+from . import ves_po_sile as vps
 
 RUKAVOV = 17            # число бумаг: в любой день сумма позиций не больше 100 % капитала
 
 
 @dataclass(frozen=True)
 class Ves:
-    mnozhitel: float
+    mnozhitel: float = 1.0                       # K49: по умолчанию 1 (допустимо только вместе с po_sile)
+    po_sile: Optional[vps.PoSile] = None         # K49: null | {maks | stupen} — размер по силе сигнала (`ves_po_sile.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
     "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
-                     "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей",
+                     "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей; K49: при ves.po_sile ключ можно опустить (1) — размер только по силе сигнала",
+    **vps.DOPUSTIMO,
 }
 
 
@@ -37,6 +42,8 @@ def proverit(p, imya, v):
     if r is None:
         return
     d, m = f"{imya}.ves", maks_signalov(p)
+    if r.po_sile is not None:                                      # K49: размер по силе сигнала — свои проверки (`ves_po_sile.py`)
+        return vps.proverit(p, imya, v, m, RUKAVOV)
     v(math.isfinite(r.mnozhitel) and r.mnozhitel > 1, f"{d}.mnozhitel: {r.mnozhitel!r} (нужно число > 1)")
     v(m is not None, f"{d}: нужен razryv_otkr.maks_signalov, impuls.maks_signalov или maks_pozicij (дневной вариант)")
     v(m is None or r.mnozhitel * m <= RUKAVOV * (1 + 1e-12),

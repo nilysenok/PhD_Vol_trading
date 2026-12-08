@@ -120,20 +120,21 @@ def raschet(vh, sdelki, comm):
     n = vh.n
     pos, gro, kom, tr = np.zeros(n), np.zeros(n), np.zeros(n), []
     dv = np.zeros(n) if vh.dv is None else vh.dv
-    for ie, pe, ix, px, s in sdelki:
+    for ie, pe, ix, px, s, *vv in sdelki:
+        w = vv[0] if vv else 1.0                                     # K49: размер сделки `ves.po_sile` (шестой элемент); без него — 1
         kon = n - 1 if ix is None else ix
         g = 0.0
         for b in range(ie, kon + 1):
             nach = pe if b == ie else vh.c[b - 1]
             konec = px if b == ix else vh.c[b]
             x = s * np.log(konec / nach) + (s * dv[b] if b > ie else 0.0)
-            gro[b] += x
-            g += x
-        pos[ie:(n if ix is None else ix)] = s
-        kom[ie] += comm
+            gro[b] += w * x
+            g += w * x
+        pos[ie:(n if ix is None else ix)] = w * s
+        kom[ie] += w * comm
         if ix is not None:
-            kom[ix] += comm
-        tr.append((ie, float(s), g, comm * (1 if ix is None else 2)))
+            kom[ix] += w * comm
+        tr.append((ie, float(s), g, w * comm * (1 if ix is None else 2)))
     return pos, gro, kom, np.array(tr, dtype=np.float64).reshape(-1, 4)
 
 

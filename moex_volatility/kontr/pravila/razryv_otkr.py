@@ -11,6 +11,7 @@ import numpy as np
 
 from . import ili as il, kalendar as kl, limit_razryva as lr, obem_otkr as oo, podtverzhdenie as pt, polosa_10m as p10, polosa_doh as pd_, razryv_indeks as ri, vchera as vc, vchera_sila as vs, vnutridnevnye as vn
 from . import diapazon as dg, storony as st, zapret_korotkih as zk       # K48
+from . import uderzhanie as uz, ves_po_sile as vps, vtoroj_den as vd     # K49
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon")      # K48: + diapazon (только S1)
@@ -42,6 +43,8 @@ class RazryvOtkr:
     zapret_korotkih: Optional[bool] = None  # K48: null | true — в дни запрета коротких продаж короткая сделка не открывается (`zapret_korotkih.py`; в хэш при null не входит)
     porog_storon: Optional[st.PorogStoron] = None    # K48: null | {dlinnye, korotkie} — порог по стороне сделки (`storony.py`; в хэш при null не входит)
     filtr_dlinnyh: Optional[st.FiltrDlinnyh] = None  # K48: null | {vid, okno} — фильтр покупок по тренду рынка или бумаги (`storony.py`; в хэш при null не входит)
+    uderzhanie_dnej: Optional[int] = None   # K49: null | 1 | 2 — удержание через ночь при недостигнутой цели (`uderzhanie.py`; в хэш при null не входит)
+    vtoroj_den: Optional[str] = None        # K49: null | dobavit | tolko — вход второго дня (`vtoroj_den.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -59,7 +62,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO,       # K44, K46, K47, K48
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO,       # K44, K46, K47, K48, K49
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -92,6 +95,7 @@ def proverit(p, imya, v):
     v(r.podtverzhdenie is None or (r.otn_10 is None and r.stop is None), f"{d}.podtverzhdenie: при otn_10, stop не определено")
     oo.proverit(r, d, v), vc.proverit(r, d, v), il.proverit(r, d, v), vs.proverit(r, d, v), lr.proverit(r, d, v), kl.proverit(r, d, v)      # K44, K46, K47
     st.proverit(r, d, v), dg.proverit(r, d, v)      # K48
+    uz.proverit(r, d, v), vd.proverit(r, d, v)      # K49
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -207,9 +211,11 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         dl, kr = dl & otb, kr & otb
     if r.zapret_korotkih:                                            # K48: в дни запрета коротких продаж короткая сделка не открывается (после счёта maks_signalov)
         kr = kr & zk.maska(vh, d)
-    out = []
+    out, kand, zanyato = [], [], -1                                  # K49: kand — сделки блока для второго дня; zanyato — последний день открытой (удержанной) позиции
     b10, g10 = (ri.razryv_10(vh, d, ind)[:2]) if r.otn_10 else (None, None)
     for k in np.flatnonzero((dl | kr) & (d.baru >= vn.MIN_BAROV)):
+        if k <= zanyato:                                             # K49: пока позиция бумаги открыта, новые сигналы не исполняются
+            continue
         f, l, s = int(d.nach[k]), int(d.kon[k]), (1 if dl[k] else -1)
         if r.otn_10:                                                 # K38: решение на баре 10:00 (P — его открытие), вход — он сам либо следующий бар того же дня
             f = int(b10[k])
@@ -250,10 +256,17 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         if r.stop is not None:                                       # K36: W = O·(1 − s·stop·|g|), g = O / C(D−1) − 1
             W = vh.o[f] * (1.0 - s * r.stop * abs(vh.o[f] / cp - 1.0))
         hit = urovni(vh, ie, x, s, U, W, sdvig_U)
+        if hit is None and r.uderzhanie_dnej is not None:            # K49: цель не достигнута — позиция держится до D+n (`uderzhanie.py`)
+            *hit, zanyato = uz.derzhat(vh, d, k, s, U, r.uderzhanie_dnej, urovni)
         if hit is not None:
             ix, px = hit
         out.append((ie, vh.o[ie] if pe is None else pe, ix, px, s))
-    return out
+        if r.vtoroj_den is not None:
+            kand.append((int(k), ie, s, U))
+    if r.vtoroj_den is not None:                                     # K49: вход второго дня (`vtoroj_den.py`); tolko — сделки блока в ряд не входят
+        vt = vd.vtorye(vh, d, dop, e, razgon, r, kand, out, urovni)
+        out = vt if r.vtoroj_den == "tolko" else out + vt
+    return vps.s_vesom(vh, d, p, out)                                # K49: размер по силе сигнала (`ves.po_sile`; null — тот же список)
 
 
 def urovni(vh, ie, x, s, U, W, sdvig_U=0):

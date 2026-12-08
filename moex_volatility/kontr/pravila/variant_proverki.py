@@ -6,7 +6,7 @@
 from . import ibs, kalendar, limit, maks_pozicij, shirota, sobytie, ves
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh")     # K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den")     # K49: + uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 
@@ -44,6 +44,8 @@ def ochistit(d):
         for k in ("ves", "maks_pozicij"):                             # K39, K41
             if d[s].get(k, 0) is None:
                 del d[s][k]
+        if d[s].get("ves") and d[s]["ves"].get("po_sile", 0) is None:  # K49
+            del d[s]["ves"]["po_sile"]
         for k in NULEVYE_IMPULS if d[s].get("impuls") else ():        # K39
             if d[s]["impuls"].get(k, 0) is None:
                 del d[s]["impuls"][k]
