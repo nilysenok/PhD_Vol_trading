@@ -378,8 +378,9 @@ def test_svod_table_width_short_mode_and_no_gate_bars(tmp_path):
     assert not short.exists()                                                                               # короткий режим файл не пишет
     with pytest.raises(SystemExit):
         SK.cmd_svod_k(short, krug=8)                                                                        # --krug без --nomera
+    absent = max(int(r["num"]) for r in K.read_csv_rows(R.CEL / "vorota.csv")) + 1                          # номера, которого заведомо нет: последний + 1
     with pytest.raises(SystemExit):
-        SK.cmd_svod_k(short, krug=8, nomera="17-99")
+        SK.cmd_svod_k(short, krug=8, nomera=f"17-{absent}")
     assert SK.parse_nomera("14-17") == {14, 15, 16, 17} and SK.parse_nomera("9") == {9}
     for mod in (K, KC, SK):
         src = Path(mod.__file__).read_text(encoding="utf-8").split('"""', 2)[2]
