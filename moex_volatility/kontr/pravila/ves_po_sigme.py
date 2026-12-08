@@ -54,12 +54,17 @@ def proverit(p, imya, v, m, rukavov):
 
 def tablica(ist, p, div, den):
     """(сутки по возрастанию, σ бумаг (дни × бумаги; NaN — нет бара или σ не определена)) по бумагам из 17, имеющимся у источника; σ — `vnutridnevnye.sigma_dnej`, окно `po_sigme.okno`."""
+    return tablica_okna(ist, p, div, den, p.ves.po_sigme.okno)
+
+
+def tablica_okna(ist, p, div, den, okno):
+    """K58: та же таблица σ при заданном окне — её же берёт `klass_sigma` (окно 20, как у `sila = z`): один код расчёта σ состава."""
     imeyutsya = set(ist.tikery(p.tf_vhoda, den))
     ryady = [ist.ryad(p.tf_vhoda, p.sessii, t, div, den) for t in BUMAGI if t in imeyutsya]
     dn = []
     for vh in ryady:
         d = vn.Dni(vh)
-        dn.append((vh.t[d.nach] // vn.SUTKI, vn.sigma_dnej(d.cl, p.ves.po_sigme.okno)) if d.n else (np.zeros(0, dtype=np.int64), np.zeros(0)))
+        dn.append((vh.t[d.nach] // vn.SUTKI, vn.sigma_dnej(d.cl, okno)) if d.n else (np.zeros(0, dtype=np.int64), np.zeros(0)))
     sutki = np.unique(np.concatenate([x[0] for x in dn])) if dn else np.zeros(0, dtype=np.int64)
     z = np.full((len(sutki), len(dn)), np.nan)
     for i, (dni, s) in enumerate(dn):

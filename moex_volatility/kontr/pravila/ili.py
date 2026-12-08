@@ -10,15 +10,18 @@ from typing import Optional
 
 import numpy as np
 
-from . import obshchee_k53 as ob53, storony as st
+from . import kvantil as kq, obshchee_k53 as ob53, storony as st
 
 SILY = ("z", "polosa_doh")
+SILY_ILI = SILY + ("kvantil",)      # K58: `kvantil` — только как условие `ili` (основное `sila` его не знает)
 DOPUSTIMO = {
     "razryv_otkr.ili.porog_storon.dlinnye": "число > 0 (K53; только при razryv_otkr.porog_storon; блок — оба ключа обязательны) — порог покупки условия ili; без блока — порог покупки блока porog_storon (общие пороги)",
     "razryv_otkr.ili.porog_storon.korotkie": "число > 0 (K53) — порог продажи условия ili",
-    "razryv_otkr.ili.sila": "z | polosa_doh (K46) — оценка второго условия входа (те же определения, что у `razryv_otkr.sila`); основное `sila` тоже только z либо polosa_doh",
-    "razryv_otkr.ili.okno": "целое 5..250 (K46) — окно второго условия, дней",
-    "razryv_otkr.ili.porog": "число > 0 (K46) — порог (z) либо k полосы (polosa_doh) второго условия",
+    "razryv_otkr.ili.sila": "z | polosa_doh (K46) | kvantil (K58: только с ili.porog_storon — доли q сторон; ключ порога porog не используется) — оценка второго условия входа (те же определения, что у `razryv_otkr.sila`); основное `sila` тоже только z либо polosa_doh. "
+                            "kvantil: разрыв g = O / C(D−1) − 1 бумаги; история — |g| за okno предыдущих торговых дней бумаги (день D не входит; меньше okno значений — условие не выполнено); доля p — доля значений истории строго меньших |g(D)|; "
+                            "сторона выполнена при p ≥ q стороны (длинная — g < 0, q = ili.porog_storon.dlinnye; короткая — g > 0, q = korotkie); q — число в (0, 1)",
+    "razryv_otkr.ili.okno": "целое 5..250 (K46) — окно второго условия, дней; при sila = kvantil (K58) — целое 5..1000",
+    "razryv_otkr.ili.porog": "число > 0 (K46) — порог (z) либо k полосы (polosa_doh) второго условия; при sila = kvantil (K58) не используется (пороги — ili.porog_storon)",
 }
 
 
@@ -35,11 +38,16 @@ def proverit(r, d, v):
     i = r.ili
     if i is None:
         return
-    v(i.sila in SILY and r.sila in SILY + ob53.NOVYE_SILY, f"{d}.ili: sila второго условия только z или polosa_doh, основного — z, polosa_doh, atr, z_mad, polosa_mad (основное {r.sila!r}, ili {i.sila!r})")      # K53: основное + atr, z_mad, polosa_mad
+    v(i.sila in SILY_ILI and r.sila in SILY + ob53.NOVYE_SILY, f"{d}.ili: sila второго условия только z, polosa_doh или kvantil, основного — z, polosa_doh, atr, z_mad, polosa_mad (основное {r.sila!r}, ili {i.sila!r})")      # K53: основное + atr, z_mad, polosa_mad; K58: + kvantil
     if i.porog_storon is not None:
         v(r.porog_storon is not None, f"{d}.ili.porog_storon: нужен razryv_otkr.porog_storon")
         v(all(math.isfinite(x) and x > 0 for x in (i.porog_storon.dlinnye, i.porog_storon.korotkie)), f"{d}.ili.porog_storon: {i.porog_storon!r} (оба порога — числа > 0)")
-    v(5 <= i.okno <= 250, f"{d}.ili.okno: {i.okno} вне 5..250")
+    if i.sila == "kvantil":                                         # K58: доли q сторон — в (0, 1); окно до 1000 дней
+        v(i.porog_storon is not None, f"{d}.ili: sila = kvantil требует ili.porog_storon (доли q сторон)")
+        v(i.porog_storon is None or all(x < 1 for x in (i.porog_storon.dlinnye, i.porog_storon.korotkie)), f"{d}.ili.porog_storon: при kvantil доли q в (0, 1), получено {i.porog_storon!r}")
+        v(not isinstance(i.okno, bool) and 5 <= i.okno <= kq.OKNO_MAX, f"{d}.ili.okno: {i.okno} вне 5..{kq.OKNO_MAX} (kvantil)")
+    else:
+        v(5 <= i.okno <= 250, f"{d}.ili.okno: {i.okno} вне 5..250")
     v(math.isfinite(i.porog) and i.porog > 0, f"{d}.ili.porog: {i.porog!r}")
     v(r.podtverzhdenie is None and r.stop is None and r.otn_10 is None and r.obem_otkr is None,
       f"{d}.ili: при podtverzhdenie, stop, otn_10, obem_otkr не определено")
@@ -52,5 +60,5 @@ def signal(signal_odno, vh, d, r, ind):
     b = signal_odno(vh, d, replace(r, sila=r.ili.sila, okno=r.ili.okno, porog=r.ili.porog, ili=None), ind)
     est = a[0] | a[1] | b[0] | b[1]
     with np.errstate(invalid="ignore"):
-        g = vh.o[d.nach] / np.r_[np.nan, d.cl[:-1]] - 1.0
+        g = kq.razryv(vh, d)                                         # K58: разрыв блока — один код с условием `kvantil`
         return est & (g < 0), est & (g > 0)

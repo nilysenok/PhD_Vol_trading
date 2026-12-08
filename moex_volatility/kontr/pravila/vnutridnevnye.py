@@ -127,6 +127,9 @@ def dopusk(ist, vh, tiker, p, div, den):
             rn = rn & rynok_bar1.maska(ist, vh, tiker, p, div, den)
         if r.pered is not None:
             rn = rn & pered.maska_bar(vh, r.pered)
+    if r is not None and (r.porog_sigma is not None or r.cel_sigma is not None):            # K58: класс σ бумаги (тикер известен только здесь) — в кэш ряда для `porog_sigma.signal` и `cel_sigma.dlya_dnya`
+        from . import klass_sigma
+        klass_sigma.zapomnit(ist, vh, tiker, p, div, den)
     return ok_l & rn, ok_s & rn
 
 
