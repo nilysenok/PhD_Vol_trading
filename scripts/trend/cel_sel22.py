@@ -43,6 +43,9 @@ def skip_banned(s, flag):
 def states22(mk, pt, cache=None):
     """{бумага: (сигнал bool по барам, множитель по барам)} точки P22: состояния основы (`cel_sel19.states19`, `e5` — у точки с запретом по ставке остаётся основы), заходы на баре с запретом пропущены, затем множитель
     неполного входа основы (`mf100e50`) по состоянию после запрета; без запрета — как основа."""
+    if getattr(pt, "xm", 0) or getattr(pt, "xc", 0):                                          # Л60: точки круга 28 с `xmK` / `xc` — состояния `cel_sel28.states28`
+        import cel_sel28
+        return cel_sel28.states28(mk, pt, cache)
     if not pt.ban:
         return S19.states19(mk, pt, cache)
     out = {}
