@@ -56,16 +56,26 @@ def spisok_sdvigov(csv_razrabotki):
     return out
 
 
-PUTI = {"maks_sig": "razryv_otkr.maks_signalov", "porog": "razryv_otkr.porog", "cel": "razryv_otkr.cel", "okno": "razryv_otkr.okno"}   # K40, K43: короткие имена сдвигов разрыва на открытии
+PUTI = {"maks_sig": "razryv_otkr.maks_signalov", "porog": "razryv_otkr.porog", "cel": "razryv_otkr.cel", "okno": "razryv_otkr.okno",   # K40, K43: короткие имена сдвигов разрыва на открытии
+        "porog_dl": "razryv_otkr.porog_storon.dlinnye", "porog_kor": "razryv_otkr.porog_storon.korotkie", "ves": "ves.mnozhitel"}   # K40e: пороги по сторонам (только своя сторона) и вес
 CELYE = ("maks_sig", "okno")                                                                                   # целочисленные поля: значение сдвига приводится к int
+BEZ_ILI = "bez_ili"                                                                                            # K40e: не число, а снятие блока `razryv_otkr.ili` (там, где он есть)
+
+
+def _bez_ili(p):
+    r = getattr(p, "razryv_otkr", None)
+    return p if r is None or r.ili is None else dataclasses.replace(p, razryv_otkr=dataclasses.replace(r, ili=None))
 
 
 def primenit_sdvig(v, put, znachenie):
     """Вариант с одним сдвинутым параметром: в обеих стратегиях (S1 и S2) либо только в названной суффиксом `@S1` / `@S2` (K40: у AC01 пороги
-    S1 и S2 сдвигаются каждый свой). Короткое имя из `PUTI` — путь поля `razryv_otkr`; иначе `put` — путь поля как есть."""
+    S1 и S2 сдвигаются каждый свой). Короткое имя из `PUTI` — путь поля `razryv_otkr`; иначе `put` — путь поля как есть.
+    K40e: `porog_dl` / `porog_kor` меняют одну сторону порога (`porog_storon`), `ves` — множитель веса, `bez_ili` — снимает блок `ili` (значение игнорируется)."""
     imya, _, sid = put.partition("@")
     if sid and sid not in SID:
         raise ValueError(f"сдвиг {put!r}: после @ — S1 или S2")
+    if imya == BEZ_ILI:
+        return dataclasses.replace(v, **{s: _bez_ili(getattr(v, s)) if sid in ("", s) else getattr(v, s) for s in SID})
     znach = int(znachenie) if imya in CELYE and float(znachenie).is_integer() else znachenie
     return dataclasses.replace(v, **{s: variant.primenit(getattr(v, s), {PUTI.get(imya, imya): znach}) if sid in ("", s) else getattr(v, s) for s in SID})
 

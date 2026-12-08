@@ -108,6 +108,13 @@ def dopusk(ist, vh, tiker, p, div, den):
         rn = rn & oborot.maska(ist, p, tiker, vh.t, den)
     if p.razryv_otkr is not None and p.razryv_otkr.filtr_dlinnyh is not None:       # K48: `filtr_dlinnyh` — только покупки (`storony.filtr`)
         ok_l = ok_l & storony.filtr(ist, vh, p, den)
+    r = p.razryv_otkr
+    if r is not None and (r.oborot_rang is not None or r.mediana_maks is not None):          # K51: отбор бумаг по рангу оборота и фильтр общего разрыва рынка (допуск баров, после maks_signalov)
+        from . import mediana_razryva, oborot_rang                                          # локально: модули импортируют этот
+        if r.oborot_rang is not None:
+            rn = rn & oborot_rang.maska(ist, vh, tiker, p, div, den)
+        if r.mediana_maks is not None:
+            rn = rn & mediana_razryva.maska(ist, vh, p, div, den)
     return ok_l & rn, ok_s & rn
 
 

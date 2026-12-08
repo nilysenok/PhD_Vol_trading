@@ -1,0 +1,10 @@
+variant,otlichiya,S1_razr,S2_razr,S1_vorota,S2_vorota,opredelenie_razr
+AL01,(сам вариант),1.476742816,1.338084229,1.769646005,1.646402516,s_dividendami
+AJ03,razryv_otkr.zapret_korotkih True→None; ves.mnozhitel S1:2.5|S2:2.1→None,1.241507495,1.13483187,1.248107312,1.214700841,s_dividendami
+AK01,ves.mnozhitel S1:2.5|S2:2.1→S1:2.0|S2:1.6,1.443734059,1.284740932,1.68329937,1.527237896,s_dividendami
+AK02,ves.mnozhitel S1:2.5|S2:2.1→S1:2.2|S2:1.8,1.45926913,1.310444082,1.722572005,1.582371361,s_dividendami
+AK04,ves.mnozhitel S1:2.5|S2:2.1→None; ves.po_sile.maks None→2.0,1.365004379,1.280911818,1.420214653,1.414206988,s_dividendami
+AK07,razryv_otkr.uderzhanie_dnej None→2; ves.mnozhitel S1:2.5|S2:2.1→None,1.408543884,1.307809546,1.112200323,1.155881407,s_dividendami
+AK08,razryv_otkr.vtoroj_den None→dobavit; ves.mnozhitel S1:2.5|S2:2.1→None,1.285182994,1.1819266,1.348134162,1.37633376,s_dividendami
+AL02,razryv_otkr.vtoroj_den None→dobavit; ves.mnozhitel S1:2.5|S2:2.1→S1:1.7|S2:1.55,1.45487336,1.324277625,1.645176884,1.633484184,s_dividendami
+AL03,razryv_otkr.vtoroj_den None→dobavit; ves.mnozhitel S1:2.5|S2:2.1→S1:2.2|S2:1.8,1.502977434,1.357767616,1.74902236,1.704000763,s_dividendami

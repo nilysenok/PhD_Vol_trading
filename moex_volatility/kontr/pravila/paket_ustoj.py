@@ -36,8 +36,12 @@ def razdel5(D):
     md += v_kod(st) + ["", f"Наименьший Шарп без бумаги: S1 — {lo['S1']} ({chast['S1'].loc[lo['S1'], 'sharpe']:.2f}), S2 — {lo['S2']} ({chast['S2'].loc[lo['S2'], 'sharpe']:.2f}); "
                        f"наибольший: S1 — {hi['S1']} ({chast['S1'].loc[hi['S1'], 'sharpe']:.2f}), S2 — {hi['S2']} ({chast['S2'].loc[hi['S2'], 'sharpe']:.2f}).", ""]
     md5b, csv5b = _sdvig(D)
+    md5d, csv5d = _sdvig_dop(D)
     md5c, csv5c = _butstrap(D)
-    return md + md5b + md5c, {"PAKET_I06_5a_bez_bumagi": bb, "PAKET_I06_5b_sdvig": csv5b, "PAKET_I06_5c_butstrap": csv5c}
+    csvs = {"PAKET_I06_5a_bez_bumagi": bb, "PAKET_I06_5b_sdvig": csv5b, "PAKET_I06_5c_butstrap": csv5c}
+    if csv5d is not None:
+        csvs["PAKET_I06_5d_dop"] = csv5d
+    return md + md5b + md5d + md5c, csvs
 
 
 def _metka(parametr, znachenie):
@@ -51,21 +55,40 @@ def _sdvig_po_strategiyam(D, sd):
           + " `*` — базовое значение; Шарп и сделки — стратегии на следующем баре; (б) — Шарп > 0,5 и сделок ≥ 50; (е) — Шарп без трёх лучших дней > 0,5. "
           "Условия — для каждой стратегии отдельно; кандидат — S1. Закрытие t — в csv.", ""]
     z = sd[sd["ispolnenie"] == SLED]
+    z0 = z[z["bazovoe"] == 0]
+    n = len(z0)
+    k = {s: (int(z0[f"b_{s}"].sum()), int((z0[f"b_{s}"] * z0[f"e_{s}"]).sum())) for s in ("S1", "S2")}
+    md += v_kod(_stroki_strategij(z))
+    z1 = z0[~z0["parametr"].str.contains("porog@S2", regex=False)]      # K40c (Д2): сдвиги порога S2 S1 не меняют (S1 равен базе) — в счёт S1 не входят
+    n1 = len(z1)
+    k1 = (int(z1["b_S1"].sum()), int((z1["b_S1"] * z1["e_S1"]).sum()))
+    s2 = f"Сдвиги порога S2 ({n - n1}) S1 не меняют. " if n > n1 else "Сдвиги меняют обе стратегии. "          # K40e: у правил с порогом по стороне порога S2 отдельно нет
+    md += ["", f"Сдвигов на один шаг: {n}. По сдвигам, меняющим S1 ({n1}): условие (б) сохраняют {k1[0]} из {n1}, (б) и (е) — {k1[1]} из {n1}. "
+           f"{s2}S2 (справочно), все {n} сдвигов: (б) — {k['S2'][0]} из {n}, (б) и (е) — {k['S2'][1]} из {n}.", ""]
+    return md, sd
+
+
+def _stroki_strategij(z):
+    """Строки таблицы сдвигов (внутридневной, по стратегиям): параметр=значение, у каждой стратегии Шарп, сделки, (б), (е); `*` — базовое значение."""
     st = [f"{'параметр=значение':<17}{'S1':>5}{'сд':>4}{'б':>4}{'е':>4}  {'S2':>5}{'сд':>4}{'б':>4}{'е':>4}"]
     for r in z.itertuples():
         nazv = _metka(r.parametr, r.znachenie) + ("*" if r.bazovoe == 1 else "")
         st.append(f"{nazv:<17}" + "  ".join(f"{ch(getattr(r, f'sharpe_{s}'), 2, 5)}{int(getattr(r, f'sdelok_{s}')):>4}{'да' if getattr(r, f'b_{s}') else 'нет':>4}"
                                             f"{'да' if getattr(r, f'e_{s}') else 'нет':>4}" for s in ("S1", "S2")))
-    z0 = z[z["bazovoe"] == 0]
-    n = len(z0)
-    k = {s: (int(z0[f"b_{s}"].sum()), int((z0[f"b_{s}"] * z0[f"e_{s}"]).sum())) for s in ("S1", "S2")}
-    md += v_kod(st)
-    z1 = z0[~z0["parametr"].str.contains("porog@S2", regex=False)]      # K40c (Д2): сдвиги порога S2 S1 не меняют (S1 равен базе) — в счёт S1 не входят
-    n1 = len(z1)
-    k1 = (int(z1["b_S1"].sum()), int((z1["b_S1"] * z1["e_S1"]).sum()))
-    md += ["", f"Сдвигов на один шаг: {n}. По сдвигам, меняющим S1 ({n1}): условие (б) сохраняют {k1[0]} из {n1}, (б) и (е) — {k1[1]} из {n1}. "
-           f"Сдвиги порога S2 ({n - n1}) S1 не меняют. S2 (справочно), все {n} сдвигов: (б) — {k['S2'][0]} из {n}, (б) и (е) — {k['S2'][1]} из {n}.", ""]
-    return md, sd
+    return st
+
+
+def _sdvig_dop(D):
+    """K40e: дополнительные шаги разработки (вес, без `ili`) — файл `USTOJCHIVOST_<id>_dop.csv`, если он есть (правила с порогом по стороне); в ворота не идут."""
+    if not (D.kat / f"USTOJCHIVOST_{D.vid}_dop.csv").exists():
+        return [], None
+    dp = D.csv(f"USTOJCHIVOST_{D.vid}_dop")
+    z = dp[dp["ispolnenie"] == SLED]
+    md = ["### 5б'. Дополнительные шаги разработки (вес, без ili)", "", shapka("разработка", "с дивидендами", "следующий бар", f"`USTOJCHIVOST_{D.vid}_dop.csv`")
+          + " Только на разработке, в точную устойчивость на 2022–03.02.2026 не входят. `ves` — обеим стратегиям одно значение (базовое показано по S1; у S2 своё); "
+          "`bez_ili=1` — S1 без блока `ili` (S2 его не имеет и не меняется). Условия (б), (е) — как в 5б.", ""]
+    md += v_kod(_stroki_strategij(z))
+    return md + [""], dp
 
 
 def _sdvig_s2(D, sd):

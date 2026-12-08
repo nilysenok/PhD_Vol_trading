@@ -1,0 +1,13 @@
+parametr,znachenie,bazovoe,ispolnenie,sharpe_S1,sharpe_S2,sdelok_S1,sdelok_S2,min4,malo_sdelok,b_vypolneno,b_bez_ucheta_malo,opredelenie,shkala,b_S1,bez3_S1,e_S1,b_S2,bez3_S2,e_S2
+вес обеим (ves),2.5,1,zakrytie_t,1.476742816,1.338084229,68,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.452056307,1,1,1.259909049,1
+вес обеим (ves),2.5,1,otkrytie_t1,1.301415182,1.095213111,68,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.1193245,1,1,0.8736946628,1
+вес обеим (ves),1.0,0,zakrytie_t,1.241507495,1.13483187,68,63,0.8260720295,0,1,1,s_dividendami,kalendarnaya,1,1.087267814,1,1,0.9558599247,1
+вес обеим (ves),1.0,0,otkrytie_t1,0.9684481861,0.8260720295,68,63,0.8260720295,0,1,1,s_dividendami,kalendarnaya,1,0.7640548241,1,1,0.6050428012,1
+вес обеим (ves),2.2,0,zakrytie_t,1.45926913,1.345235093,68,63,1.106305101,0,1,1,s_dividendami,kalendarnaya,1,1.420976421,1,1,1.272423342,1
+вес обеим (ves),2.2,0,otkrytie_t1,1.272988898,1.106305101,68,63,1.106305101,0,1,1,s_dividendami,kalendarnaya,1,1.084839397,1,1,0.8865132134,1
+вес обеим (ves),3.4,0,zakrytie_t,1.506401693,1.391667695,68,63,1.18080806,0,1,1,s_dividendami,kalendarnaya,1,1.506054037,1,1,1.356772571,1
+вес обеим (ves),3.4,0,otkrytie_t1,1.350681389,1.18080806,68,63,1.18080806,0,1,1,s_dividendami,kalendarnaya,1,1.181684909,1,1,0.9777911105,1
+без ili у S1 (bez_ili),0.0,1,zakrytie_t,1.476742816,1.338084229,68,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.452056307,1,1,1.259909049,1
+без ili у S1 (bez_ili),0.0,1,otkrytie_t1,1.301415182,1.095213111,68,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.1193245,1,1,0.8736946628,1
+без ili у S1 (bez_ili),1.0,0,zakrytie_t,1.404231485,1.338084229,53,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.383113295,1,1,1.259909049,1
+без ili у S1 (bez_ili),1.0,0,otkrytie_t1,1.254454462,1.095213111,53,63,1.095213111,0,1,1,s_dividendami,kalendarnaya,1,1.066248419,1,1,0.8736946628,1
