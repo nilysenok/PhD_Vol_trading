@@ -33,7 +33,7 @@ def ishody_po_dnyam(ryady, sdelki, comm):
     out = {}
     for t, sd in sdelki.items():
         for s in sd:
-            x = vn.raschet(ryady[t], [s[:5]], comm)[3][0]
+            x = vn.raschet(ryady[t], [s[:6]], comm)[3][0]      # K57: шестой элемент — множитель `ves.po_sigme` входит в исход дня (без него — `s[:5]`, вес 1)
             k = den_sdelki(ryady[t], s)
             out[k] = out.get(k, 0.0) + (float(x[2]) - float(x[3]))
     return out

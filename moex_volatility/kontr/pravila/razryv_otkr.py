@@ -18,6 +18,7 @@ from . import dolya_oborota as dob, obshchee_k53 as ob53, sila_atr as sa, sila_m
 from . import porog_likvid as pl                                         # K54
 from . import pered as pr, rynok_bar1 as rb1, zapas_do_celi as zdc       # K55
 from . import cel2 as c2, ves_dnya as vd2                                # K56
+from . import otbor_po_itogu as oi, pauza_bumagi as pb, ves_po_sigme as vsg      # K57
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon", *ob53.NOVYE_SILY)      # K48: + diapazon (только S1); K53: + atr, z_mad, polosa_mad
@@ -64,6 +65,8 @@ class RazryvOtkr:
     pered: Optional[pr.Pered] = None        # K55: null | {vid, dnej, znak, porog} — движение бумаги перед разрывом (`pered.py`; в хэш при null не входит)
     zapas_do_celi: Optional[float] = None   # K55: null | x, % — запас до цели от цены входа не меньше x (`zapas_do_celi.py`; в хэш при null не входит)
     cel2: Optional[c2.Cel2] = None          # K56: null | {dolya, cel} — выход в два приёма: доля на цели cel, остаток на дальней цели либо на закрытии дня (`cel2.py`; в хэш при null не входит)
+    otbor_po_itogu: Optional[oi.OtborPoItogu] = None  # K57: null | {min_sdelok} — бумага пропускается, пока теневой итог правила по ней не положителен (`otbor_po_itogu.py`; в хэш при null не входит)
+    pauza_bumagi: Optional[int] = None      # K57: null | k — после состоявшейся сделки бумага k торговых дней не торгуется (`pauza_bumagi.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -81,7 +84,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO, **oi.DOPUSTIMO, **pb.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56, K57
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -121,6 +124,7 @@ def proverit(p, imya, v):
     pl.proverit(p, r, d, v)      # K54
     rb1.proverit(p, r, d, v), pr.proverit(p, r, d, v), zdc.proverit(p, r, d, v)      # K55
     c2.proverit(p, r, d, v)      # K56
+    oi.proverit(p, r, d, v), pb.proverit(p, r, d, v)      # K57
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -220,10 +224,12 @@ def chislo_signalov(ist, p, div, den, ind):
     return out
 
 
-def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
+def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None, comm=None, tab=None):
     """Сделки одной бумаги: вход (e = 0: по открытию первого бара; e = 1: по открытию второго), выход в тот же день — по уровню (раньше), по времени или по закрытию дня.
-    ind — ряд индекса (`otnositelno_indeksa`), chislo — результат `chislo_signalov` (`maks_signalov`)."""
+    ind — ряд индекса (`otnositelno_indeksa`), chislo — результат `chislo_signalov` (`maks_signalov`); K57: comm — комиссия (`otbor_po_itogu`), tab — таблица σ бумаг (`ves.po_sigme`)."""
     r = p.razryv_otkr
+    tn = oi.teni(sdelki, vh, d, dop, p, e, razgon, ind, chislo, comm) if r.otbor_po_itogu is not None else None      # K57: теневые сделки — тот же счёт без поля
+    byli = []                                                        # K57: дни состоявшихся сделок бумаги (`pauza_bumagi`)
     dl, kr = napravleniya(p, *signal(vh, d, r, ind))
     if r.maks_signalov is not None:                                  # K37: сигналов дня больше m — сделок нет ни по одной бумаге
         if chislo is None:
@@ -294,6 +300,12 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         if r.zapas_do_celi is not None and not zdc.otkryvat(r.zapas_do_celi, vh.o[ie] if pe is None else pe, U, s):      # K55: запас до цели от фактической цены входа; нет — сделки и комиссии нет
             continue
         ix, px = x, vh.c[x]
+        if r.pauza_bumagi is not None:                               # K57: после состоявшейся сделки бумага k торговых дней не торгуется (`pauza_bumagi.py`); после `zapas_do_celi`
+            if not pb.razresheno(k, byli, r.pauza_bumagi):
+                continue
+            byli.append(k)
+        if tn is not None and not oi.mozhno(tn, k, r.otbor_po_itogu.min_sdelok):      # K57: отбор по теневому итогу бумаги в днях раньше D — последним
+            continue
         if r.stop is not None:                                      # K36: W = O·(1 − s·stop·|g|), g = O / C(D−1) − 1
             W = vh.o[f] * (1.0 - s * r.stop * abs(vh.o[f] / cp - 1.0))
         hit = urovni(vh, ie, x, s, U, W, sdvig_U) if r.cel_posle is None else cpo.urovni(urovni, vh, d, k, ie, x, s, U, W, sdvig_U, r.cel_posle, vh.o[f], cp)      # K51: смена уровня цели с бара `vremya`
@@ -312,7 +324,7 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
     if r.vtoroj_den is not None:                                     # K49: вход второго дня (`vtoroj_den.py`); tolko — сделки блока в ряд не входят
         vt = vd.vtorye(vh, d, dop, e, razgon, r, kand, out, urovni)
         out = vt if r.vtoroj_den == "tolko" else out + vt
-    return dob.s_vesom(vh, d, p, vst.s_vesom(p, vps.s_vesom(vh, d, p, out)))      # K49, K51, K53: размер по силе сигнала (`ves.po_sile`), по стороне (`ves.storony`) и долей оборота (`dolya_oborota`); null — тот же список
+    return vsg.s_vesom(vh, d, p, tab, dob.s_vesom(vh, d, p, vst.s_vesom(p, vps.s_vesom(vh, d, p, out))))      # K49, K51, K53, K57: размер по силе сигнала (`ves.po_sile`), по стороне (`ves.storony`), долей оборота (`dolya_oborota`) и σ бумаги (`ves.po_sigme`); null — тот же список
 
 
 def urovni(vh, ie, x, s, U, W, sdvig_U=0):
@@ -336,5 +348,6 @@ def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):
     chislo = chislo_signalov(ist, p, div, den, ind) if r.maks_signalov is not None else None
     if r.maks_signalov_storony is not None:                          # K50: счёт по сторонам
         chislo = os_.chislo(signal, napravleniya, ist, p, div, den, ind)
-    schet = lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo)
+    tab = vsg.tablica(ist, p, div, den) if p.ves is not None and p.ves.po_sigme is not None else None      # K57: σ всех бумаг состава по дням (`ves.po_sigme`)
+    schet = lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo, comm, tab)
     return (vd2.baru if vd2.nuzhen(p) else vn.baru)(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, schet)      # K56: вес по дню (`ves.na_den`, `ves.posle`) — счёт в три прохода (`ves_dnya.py`)

@@ -10,7 +10,7 @@ from typing import Optional
 
 import numpy as np
 
-from . import ves_na_den as vnd, ves_po_sile as vps, ves_posle as vpo, ves_storon as vst
+from . import ves_na_den as vnd, ves_po_sigme as vsg, ves_po_sile as vps, ves_posle as vpo, ves_storon as vst
 
 RUKAVOV = 17            # число бумаг: в любой день сумма позиций не больше 100 % капитала
 
@@ -22,12 +22,13 @@ class Ves:
     storony: Optional[vst.Storony] = None        # K51: null | {dlinnye, korotkie} — размер по стороне сделки (`ves_storon.py`; в хэш при null не входит)
     na_den: Optional[vnd.NaDen] = None           # K56: null | {byudzhet, predel} — бюджет дня: вес сделки = min(predel, byudzhet / n) (`ves_na_den.py`; в хэш при null не входит)
     posle: Optional[vpo.Posle] = None            # K56: null | {ishod, dnej, koef} — вес после исхода прошлых торговых дней (`ves_posle.py`; в хэш при null не входит)
+    po_sigme: Optional[vsg.PoSigme] = None       # K57: null | {okno, znak, predel} — множитель размера по σ бумаги относительно медианы по составу (`ves_po_sigme.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
     "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; K50: либо `razryv_otkr.maks_signalov_storony` n — тогда mnozhitel · 2n ≤ 17; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
                      "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей; K49: при ves.po_sile ключ можно опустить (1) — размер только по силе сигнала",
-    **vps.DOPUSTIMO, **vst.DOPUSTIMO, **vnd.DOPUSTIMO, **vpo.DOPUSTIMO,      # K56: + na_den, posle
+    **vps.DOPUSTIMO, **vst.DOPUSTIMO, **vnd.DOPUSTIMO, **vpo.DOPUSTIMO, **vsg.DOPUSTIMO,      # K56: + na_den, posle; K57: + po_sigme
 }
 
 
@@ -47,6 +48,10 @@ def proverit(p, imya, v):
     if r is None:
         return
     d, m = f"{imya}.ves", maks_signalov(p)
+    if r.po_sigme is not None:                                     # K57: множитель по σ бумаги — свои проверки (`ves_po_sigme.py`); вместе с `posle` — ещё и проверки `posle` ниже
+        vsg.proverit(p, imya, v, m, RUKAVOV)
+        if r.posle is None:
+            return
     if r.na_den is not None:                                       # K56: бюджет дня — свои проверки (`ves_na_den.py`)
         return vnd.proverit(p, imya, v)
     if r.posle is not None:                                        # K56: вес после исхода — свои проверки (`ves_posle.py`)

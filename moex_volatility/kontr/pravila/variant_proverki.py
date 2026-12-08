@@ -8,7 +8,7 @@ from . import ibs, kalendar, limit, maks_pozicij, obshchee_k54 as ok54, shirota,
 s_faylom = ok54.s_faylom        # K54: хэш файла фактов запрета коротких для блоков `polosa_chas`, `polosa_den` (`variant.hesh`)
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den", "maks_signalov_storony", "cel_storon", "povtor", "cel_posle", "oborot_rang", "mediana_maks", "dolya_oborota", "za_diapazon", "porog_likvid", "rynok_bar1", "pered", "zapas_do_celi", "cel2")     # K56: + cel2; K55: + rynok_bar1, pered, zapas_do_celi; K54: + porog_likvid; K53: + dolya_oborota, za_diapazon; K51: + cel_posle, oborot_rang, mediana_maks; K50: + maks_signalov_storony, cel_storon, povtor; K49: +uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den", "maks_signalov_storony", "cel_storon", "povtor", "cel_posle", "oborot_rang", "mediana_maks", "dolya_oborota", "za_diapazon", "porog_likvid", "rynok_bar1", "pered", "zapas_do_celi", "cel2", "otbor_po_itogu", "pauza_bumagi")     # K57: + otbor_po_itogu, pauza_bumagi; K56: + cel2; K55: + rynok_bar1, pered, zapas_do_celi; K54: + porog_likvid; K53: + dolya_oborota, za_diapazon; K51: + cel_posle, oborot_rang, mediana_maks; K50: + maks_signalov_storony, cel_storon, povtor; K49: +uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 
@@ -46,7 +46,7 @@ def ochistit(d):
         for k in ("ves", "maks_pozicij"):                             # K39, K41
             if d[s].get(k, 0) is None:
                 del d[s][k]
-        for k in ("po_sile", "storony", "na_den", "posle") if d[s].get("ves") else ():   # K49, K51, K56
+        for k in ("po_sile", "storony", "na_den", "posle", "po_sigme") if d[s].get("ves") else ():   # K49, K51, K56, K57
             if d[s]["ves"].get(k, 0) is None:
                 del d[s]["ves"][k]
         for k in NULEVYE_IMPULS if d[s].get("impuls") else ():        # K39
