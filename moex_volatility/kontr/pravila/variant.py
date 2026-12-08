@@ -14,7 +14,7 @@ from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedely
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
 SESSII = ("osnovnaya", "vse")
-NAPRAVLENIYA = ("obe", "dlinnye")
+NAPRAVLENIYA = ("obe", "dlinnye", "korotkie")      # K47: korotkie — только при блоке razryv_otkr (`variant_proverki.proverit_dop`)
 TREND = ("net", "po_trendu", "bez_trenda")
 RYNOK = ("net", "vyshe", "nizhe")
 SREDNYAYA = ("z", "peresechenie", "doliya", "net")
@@ -192,7 +192,7 @@ DOPUSTIMO = {
     "tf_signala": "10m | 1h | 4h | 1d | 1w (K24, только при tf_vhoda = 1d) — таймфрейм, на котором считаются z/полоса и фильтры сигнала",
     "tf_vhoda": "10m | 1h | 4h | 1d, не старше tf_signala — таймфрейм входа/выхода/стопов",
     "sessii": "osnovnaya | vse — бары только основной сессии либо все (для 1d не действует)",
-    "napravleniya": "obe | dlinnye",
+    "napravleniya": "obe | dlinnye | korotkie (K47: только при блоке razryv_otkr — убирает длинные)",
     "vhod.okno": "целое 2..500 — окно средней и σ (баров tf_signala)",
     "vhod.porog": "число > 0, <= 6 — S1: порог |z|; S2: k полосы (средняя ± k·σ)",
     "vhod.razvorot": "true | false — вход только после бара входа, закрывшегося в сторону средней",
@@ -439,7 +439,7 @@ def iz_slovarya(d):
                 opisanie=str(d.get("opisanie", "")), semejstvo=str(d.get("semejstvo", "")), ogovorka=str(d.get("ogovorka", "")),
                 dividendy=_znach(bool, d.get("dividendy", False), "карточка.dividendy"), den=_znach(str, d.get("den", "fajl"), "карточка.den"))
     _v(v.den in DEN, f"карточка.den: {v.den!r} не из {DEN}")
-    proverit(v.S1, "S1"), proverit(v.S2, "S2"), vnu.proverit_den(v, _v)
+    proverit(v.S1, "S1"), proverit(v.S2, "S2"), vnu.proverit_den(v, _v), vp.proverit_variant(v, _v)
     return v
 
 

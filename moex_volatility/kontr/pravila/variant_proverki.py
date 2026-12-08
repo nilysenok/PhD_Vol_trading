@@ -3,10 +3,10 @@
 `proverit_dop` — допуски `dop.*` (прежние `rezhim_vol_*`, `serija` без изменений; новые `ibs`, `shirota`); `ochistit` — убирает из описания варианта (и хэша) новые поля со значением `null`,
 чтобы хэши прежних вариантов не менялись: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop`.
 """
-from . import ibs, limit, maks_pozicij, shirota, sobytie, ves
+from . import ibs, kalendar, limit, maks_pozicij, shirota, sobytie, ves
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili")     # K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki")     # K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 
@@ -25,6 +25,12 @@ def proverit_dop(p, imya, v):
     limit.proverit(p, imya, v)         # K37: `vhod_limit` — поле набора правил, допуски проверяются здесь же
     ves.proverit(p, imya, v)           # K39: `ves` — поле набора правил
     maks_pozicij.proverit(p, imya, v)  # K41: `maks_pozicij` — поле набора правил
+    v(p.napravleniya != "korotkie" or p.razryv_otkr is not None, f"{imya}.napravleniya: korotkie только при блоке razryv_otkr")      # K47
+
+
+def proverit_variant(variant, v):
+    """K47: проверки на уровне карточки (`bez_otsechki` требует `dividendy = true`)."""
+    kalendar.proverit_dividendy(variant, v)
 
 
 def ochistit(d):
