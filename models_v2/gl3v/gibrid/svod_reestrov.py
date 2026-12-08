@@ -1,0 +1,108 @@
+"""Свод реестров попыток и открытий (Z06, лист Г): дописывает в общие `docs/plany/gibrid/POPYTKI.csv` и `OTKRYTIYA.csv` строки листов круга 2 и круга 3.
+
+`python3 -m models_v2.gl3v.gibrid.svod_reestrov` — листы по порядку pul (К02), kalibr (К03), sved (К04), g3 (К05), e (К06); лист берётся, если есть его `OTCHET.md`,
+`POPYTKI_<лист>.csv` и `OTKRYTIYA_<лист>.csv`; иначе остаётся на следующий запуск. Только добавление: существующие строки не меняются (запись в конец файла), лист,
+чья карточка уже есть в `POPYTKI.csv`, не дублируется (его строки сверяются с листом, расхождение — в выводе). Нумерация сквозная; нарастающий счёт открытий
+(пара «правило × срез» — full и T2019; число — пара × горизонт) пересчитывается от последней строки общего файла: локальные счёты листов не переносятся.
+`--check` ничего не пишет: rc 0, если все готовые листы уже в общих файлах и совпали.
+"""
+from __future__ import annotations
+
+import sys
+
+import numpy as np
+import pandas as pd
+
+from . import puti
+
+REG = puti.REPO / "docs/plany/gibrid"
+LISTY = (("pul", "krug_2/pul", "K02"), ("kalibr", "krug_2/kalibr", "K03"), ("sved", "krug_2/sved", "K04"), ("g3", "krug_3/g3", "K05"), ("e", "krug_3/e", "K06"))
+POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
+OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
+SRAVN = ["krug", "pravilo", "gorizont", "period"]
+
+
+def fajly_lista(reg, imya: str, rel: str):
+    d = reg / rel
+    return d / "OTCHET.md", d / f"POPYTKI_{imya}.csv", d / f"OTKRYTIYA_{imya}.csv"
+
+
+def novye_otkrytiya(sheet_otk: pd.DataFrame, pop_do: pd.DataFrame, otk_do: pd.DataFrame) -> pd.DataFrame:
+    """Строки открытий листа со сквозной нумерацией и счётом, продолженным от последней строки общего файла (`otk_do`); пары «правило × срез» — как в `pop_do` и в строках листа."""
+    k = pop_do[pop_do["period"].isin(["full", "T2019"])]
+    seen = set(zip(k["pravilo"], k["period"]))
+    last = otk_do.iloc[-1] if len(otk_do) else dict(nakop_pary_full=0, nakop_pary_T2019=0, nakop_chisla_full=0, nakop_chisla_T2019=0, nomer=0)
+    n = {"full": int(last["nakop_pary_full"]), "T2019": int(last["nakop_pary_T2019"])}
+    ch = {"full": int(last["nakop_chisla_full"]), "T2019": int(last["nakop_chisla_T2019"])}
+    start, rows = int(last["nomer"]) if len(otk_do) else 0, []
+    for r in sheet_otk.itertuples():
+        if r.period not in n:
+            raise ValueError(f"срез {r.period!r} в открытиях: допустимы full и T2019")
+        if (r.pravilo, r.period) not in seen:
+            seen.add((r.pravilo, r.period))
+            n[r.period] += 1
+        ch[r.period] += 1
+        rows.append(dict(nomer=start + len(rows) + 1, krug=r.krug, pravilo=r.pravilo, vid=r.vid, period=r.period, gorizont=r.gorizont, nakop_pary_full=n["full"],
+                         nakop_pary_T2019=n["T2019"], nakop_chisla_full=ch["full"], nakop_chisla_T2019=ch["T2019"]))
+    return pd.DataFrame(rows, columns=OTK_COLS)
+
+
+def sovpadaet(sheet: pd.DataFrame, pop: pd.DataFrame, kart: str) -> bool:
+    """Строки листа уже в общем реестре: тот же порядок, ключи и m17 (до 1e-12)."""
+    mine = pop[pop["kartochka"] == kart].reset_index(drop=True)
+    if len(mine) != len(sheet) or not (mine[SRAVN].astype(str).to_numpy() == sheet[SRAVN].astype(str).to_numpy()).all():
+        return False
+    return bool(np.allclose(mine["m17"].to_numpy(float), sheet["m17"].to_numpy(float), rtol=1e-12, atol=1e-12, equal_nan=True))
+
+
+def dopisat(path, df: pd.DataFrame) -> None:
+    """Строки в конец файла (существующие байты не трогаются)."""
+    txt = path.read_bytes()
+    if txt and not txt.endswith(b"\n"):
+        with open(path, "ab") as f:
+            f.write(b"\n")
+    df.to_csv(path, mode="a", header=False, index=False)
+
+
+def svod(reg=REG, listy=LISTY, zapis: bool = True) -> dict:
+    """Дописывает готовые листы; возвращает состояние каждого: «добавлен», «уже есть», «РАСХОДИТСЯ», «нет файлов»."""
+    pop, otk = pd.read_csv(reg / "POPYTKI.csv"), pd.read_csv(reg / "OTKRYTIYA.csv")
+    if list(pop.columns) != POP_COLS or list(otk.columns) != OTK_COLS:
+        raise ValueError("столбцы общих реестров не совпали со схемой")
+    sost = {}
+    for imya, rel, kart in listy:
+        otchet, fp, fo = fajly_lista(reg, imya, rel)
+        if not (otchet.exists() and fp.exists() and fo.exists()):
+            sost[imya] = "нет файлов"
+            continue
+        sp, so = pd.read_csv(fp), pd.read_csv(fo)
+        if set(sp["kartochka"]) != {kart}:
+            raise ValueError(f"лист {imya}: карточка в файле {sorted(set(sp['kartochka']))}, ожидалась {kart}")
+        if (pop["kartochka"] == kart).any():
+            sost[imya] = "уже есть" if sovpadaet(sp, pop, kart) else "РАСХОДИТСЯ"
+            continue
+        new_p = sp.assign(nomer=np.arange(int(pop["nomer"].max()) + 1, int(pop["nomer"].max()) + 1 + len(sp)))[POP_COLS]
+        new_o = novye_otkrytiya(so, pop, otk)
+        if zapis:
+            dopisat(reg / "POPYTKI.csv", new_p)
+            dopisat(reg / "OTKRYTIYA.csv", new_o)
+        pop, otk = pd.concat([pop, new_p], ignore_index=True), pd.concat([otk, new_o], ignore_index=True)
+        sost[imya] = "добавлен"
+    return sost
+
+
+def main(argv: list) -> int:
+    if argv[1:] not in ([], ["--check"]):
+        print(__doc__)
+        return 2
+    check = argv[1:] == ["--check"]
+    sost = svod(zapis=not check)
+    for k, v in sost.items():
+        print(f"{k}: {v}")
+    pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")
+    print(f"POPYTKI.csv: {len(pop)} строк; OTKRYTIYA.csv: {len(otk)} строк; счёт: {otk.iloc[-1][OTK_COLS[6:]].astype(int).to_dict()}")
+    return 1 if "РАСХОДИТСЯ" in sost.values() or (check and "добавлен" in sost.values()) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
