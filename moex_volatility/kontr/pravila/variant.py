@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, shok as sk, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, shok as sk, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu, zapret_korotkih as zk
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -473,7 +473,7 @@ def _bez_novyh_umolchanij(d):
 
 def hesh(v):
     """sha256 описания (канонический JSON) — для ключей кэша и записи в отчёты. Поля K16 со значением по умолчанию в хэш не входят."""
-    return hashlib.sha256(json.dumps(_bez_novyh_umolchanij(v_slovar(v)), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    return hashlib.sha256(json.dumps(zk.s_faylom(v, _bez_novyh_umolchanij(v_slovar(v))), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()      # K48: + хэш файла фактов при zapret_korotkih
 
 
 def puti(cls=Pravila, prefiks=""):

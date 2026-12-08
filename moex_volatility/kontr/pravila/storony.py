@@ -1,0 +1,74 @@
+"""K48: поля `razryv_otkr.porog_storon` (порог по стороне сделки) и `razryv_otkr.filtr_dlinnyh` (фильтр покупок по тренду рынка или бумаги); допуски `zapret_korotkih`.
+
+Контракт — `KARTOCHKA_32.md`, «Определение новых полей»; принятые прочтения — `DVIZHOK.md`, «Дополнение K48».
+`porog_storon`: покупка (разрыв вниз) — порог `dlinnye`, продажа (разрыв вверх) — `korotkie`; заменяет `porog` основного условия и условия `ili`.
+`filtr_dlinnyh`: покупка — только если закрытие D−1 выше средней закрытий D−`okno` … D−1: `rynok` — индекс (тот же ряд, что у `rynok` дневных вариантов), `trend` — сама бумага. Продажи не фильтруются.
+Модуль не импортирует `vnutridnevnye` на верхнем уровне (его подключает `vnutridnevnye.dopusk`).
+"""
+import math
+from dataclasses import dataclass, replace
+from types import SimpleNamespace
+
+import numpy as np
+
+from . import signaly
+
+VIDY = ("rynok", "trend")
+SILY = ("z", "polosa_doh")
+DOPUSTIMO = {
+    "razryv_otkr.porog_storon.dlinnye": "число > 0 (K48; только при sila = z либо polosa_doh; несовместимо с maks, podtverzhdenie, stop, otn_10, obem_otkr, vchera, vchera_sigma, limit) — порог покупки (разрыв вниз); "
+                                        "заменяет porog основного условия и условия ili; maks_signalov считает сигналы по порогам сторон",
+    "razryv_otkr.porog_storon.korotkie": "число > 0 (K48; условия те же) — порог продажи (разрыв вверх)",
+    "razryv_otkr.filtr_dlinnyh.vid": "rynok | trend (K48; только при sila = z либо polosa_doh; несовместимо с podtverzhdenie, stop, otn_10, obem_otkr, vchera, vchera_sigma, limit) — покупка разрешена, только если закрытие D−1 "
+                                     "выше средней закрытий D−okno … D−1: rynok — индекс (ряд поля rynok дневных вариантов), trend — сама бумага (скорректированные цены); продажи без фильтра; отбор после maks_signalov",
+    "razryv_otkr.filtr_dlinnyh.okno": "целое 5..250 (K48) — окно средней фильтра, дней",
+}
+
+
+@dataclass(frozen=True)
+class PorogStoron:
+    dlinnye: float          # без умолчаний: пропущенный ключ — ошибка загрузки
+    korotkie: float
+
+
+@dataclass(frozen=True)
+class FiltrDlinnyh:
+    vid: str
+    okno: int
+
+
+def proverit(r, d, v):
+    """Ошибки загрузки `zapret_korotkih`, `porog_storon`, `filtr_dlinnyh` блока r (d — путь для сообщений); v(условие, сообщение) бросает VariantOshibka. Все null — ничего не проверяется."""
+    v(r.zapret_korotkih is None or r.zapret_korotkih is True, f"{d}.zapret_korotkih: {r.zapret_korotkih!r} (true либо null)")
+    ps, fd = r.porog_storon, r.filtr_dlinnyh
+    if ps is not None:
+        v(all(math.isfinite(x) and x > 0 for x in (ps.dlinnye, ps.korotkie)), f"{d}.porog_storon: {ps!r} (оба порога — числа > 0)")
+        v(r.maks is None, f"{d}.porog_storon: при maks не определено")
+    if fd is not None:
+        v(fd.vid in VIDY, f"{d}.filtr_dlinnyh.vid: {fd.vid!r} (rynok либо trend)")
+        v(5 <= fd.okno <= 250, f"{d}.filtr_dlinnyh.okno: {fd.okno} вне 5..250")
+    if r.zapret_korotkih is None and ps is None and fd is None:
+        return
+    v(r.sila in SILY, f"{d}: при zapret_korotkih, porog_storon, filtr_dlinnyh sila только z или polosa_doh")
+    v(r.podtverzhdenie is None and r.stop is None and r.otn_10 is None and r.obem_otkr is None and r.vchera is None and r.vchera_sigma is None and r.limit is None,
+      f"{d}: zapret_korotkih, porog_storon, filtr_dlinnyh при podtverzhdenie, stop, otn_10, obem_otkr, vchera, vchera_sigma, limit не определены")
+
+
+def signal(signal_odno, vh, d, r, ind):
+    """(длинная, короткая) по дням: длинная — по порогу `dlinnye`, короткая — по порогу `korotkie` (и основное условие, и `ili`). signal_odno(vh, d, r, ind) — `razryv_otkr.signal`."""
+    def s(porog):
+        i = None if r.ili is None else replace(r.ili, porog=porog)
+        return signal_odno(vh, d, replace(r, porog=porog, porog_storon=None, ili=i), ind)
+    return s(r.porog_storon.dlinnye)[0], s(r.porog_storon.korotkie)[1]
+
+
+def filtr(ist, vh, p, den):
+    """По барам ряда `vh`: покупка разрешена (день D виден по D−1; день D в среднюю не входит)."""
+    f = p.razryv_otkr.filtr_dlinnyh
+    if f.vid == "rynok":                                                  # тот же ряд и то же правило, что у `rynok` дневных вариантов (`signaly._fil_rynok`)
+        return signaly._fil_rynok(ist, vh, SimpleNamespace(rynok=SimpleNamespace(rezhim="vyshe", tf="1d", okno=f.okno), sessii=p.sessii), den)
+    from . import vnutridnevnye as vn
+    d = vn.Dni(vh)
+    with np.errstate(invalid="ignore"):
+        ok = np.r_[np.nan, d.cl[:-1]] > vn.okna(d.cl, f.okno).mean(axis=1)      # C(D−1) > среднее C(D−okno) … C(D−1); нет окна — NaN — False
+    return np.repeat(ok, d.baru)

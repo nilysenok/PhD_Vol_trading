@@ -10,7 +10,7 @@ import re
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-from . import oborot, signaly
+from . import oborot, signaly, storony
 
 SUTKI = 86400 * 10 ** 9
 MINUTA = 60 * 10 ** 9
@@ -106,6 +106,8 @@ def dopusk(ist, vh, tiker, p, div, den):
     rn = signaly._fil_rynok(ist, vh, p, den)
     if p.otbor.oborot is not None:                                   # K38: `otbor.oborot` — допуск по рангу оборота (только razryv_otkr, `oborot.proverit`)
         rn = rn & oborot.maska(ist, p, tiker, vh.t, den)
+    if p.razryv_otkr is not None and p.razryv_otkr.filtr_dlinnyh is not None:       # K48: `filtr_dlinnyh` — только покупки (`storony.filtr`)
+        ok_l = ok_l & storony.filtr(ist, vh, p, den)
     return ok_l & rn, ok_s & rn
 
 

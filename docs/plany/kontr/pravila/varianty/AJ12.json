@@ -1,0 +1,22 @@
+{
+  "id": "AJ12",
+  "opisanie": "AJ12 (proboj_otkr): одиночный разрыв на открытии, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 diapazon okno 10, порог 1,5; S2 polosa_doh okno 20, порог 2,0; cel 0,5, иначе закрытие дня; maks_signalov 5",
+  "semejstvo": "proboj_otkr",
+  "ogovorka": "вариант пробоя диапазона на открытии: см. оговорку KARTOCHKA_32",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "diapazon", "okno": 10, "porog": 1.5, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_doh", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
