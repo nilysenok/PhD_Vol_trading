@@ -47,7 +47,7 @@ def test_every_appendix_line_points_to_a_line_with_the_fragment():
 
 
 def test_each_paragraph_of_sections_2_to_4_has_a_reference():
-    s = H.section(H.text(), "## 2. HAR-опора", "## 5. Результаты")
+    s = H.section(H.text(), "## 2. Опора: логарифмическая HAR по панели 17 бумаг", "## 5. Результаты")
     ps = H.paragraphs(s)
     assert len(ps) > 15
     for p in ps:

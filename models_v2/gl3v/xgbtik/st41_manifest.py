@@ -7,13 +7,14 @@
 (не на момент открытия круга 11: хэшей ячеек тогда никто не записал). Версия берётся из `krug_11/VYBOR_K11.csv` — в код не вписана.
 
 Состав (пути — от `data/regen/gl3v/XGBTIK/`): ячейки и остатки ступеней версии, их опоры без деревьев (`T28<опора>_0`) и всех источников по полю `source` в мете ячеек (цепочка общих деревьев);
-ряды опоры `opora_k14/opora_<опора>_h{1,5,22}.{parquet,sha256}`; `gains/` (входы деревьев: отбор признаков); `matrica_234.parquet`; `ryady_x026/` (ряды для гибрида); `period2/` целиком.
+ряды опоры `opora_k14/opora_<опора>_h{1,5,22}.{parquet,sha256}`; `gains/` (входы деревьев: отбор признаков); `matrica_234.parquet`; `ryady_x026/` и `ryady_x032/` (ряды для гибрида); `period2/` целиком.
 """
 from __future__ import annotations
 
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -78,7 +79,7 @@ def collect(base: Path = DIR, vybor: Path = VYBOR) -> list:
         found += _tree(base, f"cells/{st}") + _tree(base, f"ostatki/{st}")
     for o in opory:
         found += [base / "opora_k14" / f"opora_{o}_h{h}.{ext}" for h in HORIZONS for ext in ("parquet", "sha256")]
-    for sub in ("gains", "ryady_x026", "period2"):
+    for sub in ("gains", "ryady_x026", "period2") + (("ryady_x032",) if (base / "ryady_x032").is_dir() else ()):  # ряды блока X-032: есть каталог — входят (пропажа файла видна в сверке с манифестом)
         found += _tree(base, sub)
     miss = [str(p.relative_to(base)) for p in found if not p.is_file()]
     if miss:
@@ -126,12 +127,35 @@ def diff(want: list, now: list) -> list:
     return out
 
 
+PARTS = (("`cells/` пять ступеней", "cells/"), ("`ostatki/` пять ступеней", "ostatki/"), ("`opora_k14/opora_lxc62g_h*`", "opora_k14/"), ("`gains/`", "gains/"), ("`matrica_234.parquet`", "matrica_234.parquet"),
+         ("`ryady_x026/` (гибрид)", "ryady_x026/"), ("`ryady_x032/` (версия и опора без деревьев, X-032)", "ryady_x032/"), ("`period2/` (второй период)", "period2/"))
+
+
+def render_md(text: str, rows: list) -> str:
+    """Описание с числом файлов и таблицей состава из строк манифеста (руками числа не пишутся); файл вне `PARTS` — ManifestError."""
+    table = [(name, [r for r in rows if r[0].startswith(pre)]) for name, pre in PARTS]
+    if sum(len(x) for _, x in table) != len(rows):
+        raise ManifestError("в манифесте есть файлы вне перечня частей описания (`PARTS`)")
+    lines = ["| часть | файлов | байт |", "|---|---|---|"] + [f"| {n} | {len(x)} | {sum(r[1] for r in x)} |" for n, x in table]
+    text = re.sub(r"(`, )\d+( файлов\.)", rf"\g<1>{len(rows)}\g<2>", text, count=1)
+    return re.sub(r"\| часть \| файлов \| байт \|\n(?:\|.*\n)+", "\n".join(lines) + "\n", text, count=1)
+
+
+def md_problems(path: Path = OUT) -> list:
+    """Описание рядом с csv (то же имя, `.md`) устарело — число файлов или состав не по манифесту; нет описания — пусто."""
+    md = path.with_suffix(".md")
+    if not md.exists():
+        return []
+    t = md.read_text(encoding="utf-8")
+    return [] if render_md(t, read_csv(path)) == t else [f"{md.name}: число файлов или состав не по манифесту ({len(read_csv(path))} файлов) — пересоберите `--write`"]
+
+
 def check(base: Path = DIR, vybor: Path = VYBOR, path: Path = OUT) -> list:
     try:
         now = build(base, vybor)
     except ManifestError as e:
         return [f"состав не собрать: {e}"]
-    return diff(read_csv(path), now)
+    return diff(read_csv(path), now) + md_problems(path)
 
 
 def main(argv: list) -> int:
@@ -141,6 +165,8 @@ def main(argv: list) -> int:
     if argv == ["--write"]:
         rows = build()
         write_csv(rows)
+        if OUT.with_suffix(".md").exists():
+            OUT.with_suffix(".md").write_text(render_md(OUT.with_suffix(".md").read_text(encoding="utf-8"), rows), encoding="utf-8")
         print(f"записано {len(rows)} файлов, {sum(r[1] for r in rows)} байт: {OUT}")
         return 0
     bad = check()

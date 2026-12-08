@@ -14,10 +14,12 @@ from models_v2.gl3v.common import data
 
 from .consts import ANCHORS, CELLS, DOC, GRID_PARAMS, HORIZONS, RANGES
 from .st2_stages import SETKA_T5
+from .st40_exact import fix
 
 PARAMS = GRID_PARAMS + ("n_estimators",)
 FILES = {"vybor": "krug_11/VYBOR_K11.csv", "celi": "krug_11/CELI_K11.csv", "popytki": "POPYTKI.csv", "sravn": "itog_x026/SRAVNENIE_K14.csv", "vklad": "itog_x026/VKLAD.csv",
-         "godam": "itog_x026/PO_GODAM.csv", "tikery": "itog_x026/TIKERY.csv", "period": "itog_x026/PERIOD2.csv"}
+         "godam": "itog_x026/PO_GODAM.csv", "tikery": "itog_x026/TIKERY.csv", "period": "itog_x026/PERIOD2.csv",
+         "tri": "zakrytie/TRI_STROKI.csv", "stroki": "zakrytie/STROKI_SRAVNENIYA.csv", "vyhod": "zakrytie/VYHODNYE.csv"}
 
 
 @dataclass(frozen=True)
@@ -149,7 +151,7 @@ def hyper(src: Src, ver: dict) -> list:
 
 
 def csv_rows(src: Src, key: str, delim: str = ";") -> list:
-    return rows(src.path(key), delim)
+    return fix(key, rows(src.path(key), delim), src.path(key))
 
 
 def source_shas(src: Src) -> dict:
