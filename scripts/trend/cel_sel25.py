@@ -26,7 +26,10 @@ import cel_sel24 as S24  # noqa: E402
 
 
 def scores25(mk, pt, f):
-    """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24."""
+    """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "cm", "") or getattr(pt, "cr", 0):
+        import cel_sel26                                                                                      # Л58: отложенный импорт (cel_sel26 импортирует модули круга 24)
+        return cel_sel26.scores26(mk, pt, f)
     if pt.ch:
         return S20.mean_places(S24.hh_scores(mk, f, pt.ch), SEL4.mom_scores(mk, f, 63))
     return S24.scores24(mk, pt, f)
