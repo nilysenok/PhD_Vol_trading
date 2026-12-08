@@ -168,7 +168,7 @@ def raschet(vh, sdelki, comm):
             kom[ix] += w * comm
         kk = w * comm * (1 if ix is None else 2)
         if prod:
-            tr[-1] = (ie, float(s), tr[-1][2] + g, tr[-1][3] + kk)
+            tr[-1] = (tr[-1][0], float(s), tr[-1][2] + g, tr[-1][3] + kk)      # K61: бар входа — сделки (у `cel2` тот же; у добора часть входит позже)
         else:
             tr.append((ie, float(s), g, kk))
     return pos, gro, kom, np.array(tr, dtype=np.float64).reshape(-1, 4)

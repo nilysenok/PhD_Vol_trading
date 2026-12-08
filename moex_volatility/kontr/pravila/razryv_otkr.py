@@ -22,6 +22,7 @@ from . import otbor_po_itogu as oi, pauza_bumagi as pb, ves_po_sigme as vsg     
 from . import cel_sigma as cs, klass_sigma as ks, kvantil as kq, porog_sigma as ps_      # K58
 from . import otrasl_odin as oro, vchera_obem as vo                      # K59
 from . import bez_bumag as bb, filtr_korotkih as fk, sklonnost as sk     # K60
+from . import dobor as db, tolpa as tl                                   # K61
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon", *ob53.NOVYE_SILY)      # K48: + diapazon (только S1); K53: + atr, z_mad, polosa_mad
@@ -77,6 +78,8 @@ class RazryvOtkr:
     sklonnost: Optional[sk.Sklonnost] = None  # K60: null | {okno, maks} — отбор по корреляции разрыва и движения дня бумаги за прошлые дни (`sklonnost.py`; в хэш при null не входит)
     bez_bumag: Optional[tuple] = None       # K60: null | список тикеров — по названным бумагам сделок нет, сигналы входят в счёт maks_signalov (`bez_bumag.py`; в хэш при null не входит)
     filtr_korotkih: Optional[fk.FiltrKorotkih] = None  # K60: null | {vid, okno, znak} — фильтр коротких по тренду рынка или бумаги (`filtr_korotkih.py`; в хэш при null не входит)
+    dobor: Optional[db.Dobor] = None        # K61: null | {shag, dolya} — добор в ту же сделку при расширении разрыва (`dobor.py`; в хэш при null не входит)
+    tolpa: Optional[tl.Tolpa] = None        # K61: null | {brat} — в людные дни сделки по brat сигналам с наибольшим |z| (`tolpa.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -94,7 +97,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO, **oi.DOPUSTIMO, **pb.DOPUSTIMO, **ps_.DOPUSTIMO, **cs.DOPUSTIMO, **oro.DOPUSTIMO, **vo.DOPUSTIMO, **sk.DOPUSTIMO, **bb.DOPUSTIMO, **fk.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56, K57, K58, K59, K60
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO, **oi.DOPUSTIMO, **pb.DOPUSTIMO, **ps_.DOPUSTIMO, **cs.DOPUSTIMO, **oro.DOPUSTIMO, **vo.DOPUSTIMO, **sk.DOPUSTIMO, **bb.DOPUSTIMO, **fk.DOPUSTIMO, **db.DOPUSTIMO, **tl.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56, K57, K58, K59, K60, K61
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -138,6 +141,7 @@ def proverit(p, imya, v):
     ps_.proverit(p, r, d, v), cs.proverit(p, r, d, v)     # K58
     oro.proverit(p, r, d, v), vo.proverit(p, r, d, v)     # K59
     sk.proverit(p, r, d, v), bb.proverit(p, r, d, v), fk.proverit(p, r, d, v)     # K60
+    db.proverit(p, r, d, v), tl.proverit(p, r, d, v)     # K61
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -227,7 +231,7 @@ def napravleniya(p, dl, kr):
 def chislo_signalov(ist, p, div, den, ind):
     """K37: {календарный день (целые сутки): число бумаг из 17 (имеющихся у источника) с сигналом этой же стратегии} — любой стороны, с `maks`, без самого `maks_signalov`, без фильтров
     `trend`, `rynok` и разгона; день короче `MIN_BAROV` баров сигнала не даёт, направления — как у набора правил. Общий счёт: результат не зависит от порядка бумаг."""
-    r, est, out = p.razryv_otkr, set(ist.tikery(p.tf_vhoda, den)), {}
+    r, est, out, sv = p.razryv_otkr, set(ist.tikery(p.tf_vhoda, den)), {}, {}
     for t in (b for b in BUMAGI if b in est):
         vh = ist.ryad(p.tf_vhoda, p.sessii, t, div, den)
         d = vn.Dni(vh)
@@ -235,8 +239,12 @@ def chislo_signalov(ist, p, div, den, ind):
         ks.zapomnit(ist, vh, t, p, div, den)                         # K58: класс σ бумаги (`porog_sigma`, `cel_sigma`; null — ничего)
         dl, kr = signal(vh, d, r, ind)
         dl = napravleniya(p, dl, kr)[0]                              # K47: `korotkie` убирает длинные из счёта (короткие — условием ниже, как прежде)
-        for x in vh.t[d.nach[(dl | (kr & (p.napravleniya != "dlinnye"))) & (d.baru >= vn.MIN_BAROV)]] // vn.SUTKI:
+        m = (dl | (kr & (p.napravleniya != "dlinnye"))) & (d.baru >= vn.MIN_BAROV)
+        for x in vh.t[d.nach[m]] // vn.SUTKI:
             out[int(x)] = out.get(int(x), 0) + 1
+        sv[t] = (vh, d, m)
+    if r.tolpa is not None:                                          # K61: выбор сильнейших сигналов людных дней (`tolpa.py`) — после счёта всех бумаг
+        tl.zapomnit(sv, out, r, p.napravleniya)
     return out
 
 
@@ -251,6 +259,8 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None, comm=None, tab=None)
         if chislo is None:
             raise ValueError("razryv_otkr.maks_signalov требует число сигналов дня (chislo_signalov)")
         ok = np.array([chislo.get(int(x), 0) <= r.maks_signalov for x in vh.t[d.nach] // vn.SUTKI], dtype=bool)
+        if r.tolpa is not None:                                      # K61: в людные дни — только выбранные по |z| (остальные отборы — ниже, после выбора)
+            ok = ok | tl.maska(vh, r, p.napravleniya)
         dl, kr = dl & ok, kr & ok
     if r.maks_signalov_storony is not None:                          # K50: сигналов той же стороны больше n — сделок этой стороны нет ни по одной бумаге (`odin_storony.py`)
         if chislo is None:
@@ -331,12 +341,15 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None, comm=None, tab=None)
         hit = urovni(vh, ie, x, s, U, W, sdvig_U) if r.cel_posle is None else cpo.urovni(urovni, vh, d, k, ie, x, s, U, W, sdvig_U, r.cel_posle, vh.o[f], cp)      # K51: смена уровня цели с бара `vremya`
         if hit is None and r.uderzhanie_dnej is not None:            # K49: цель не достигнута — позиция держится до D+n (`uderzhanie.py`)
             *hit, zanyato = uz.derzhat(vh, d, k, s, U, r.uderzhanie_dnej, urovni)
+        dbr = None if r.dobor is None else db.dobrat(vh, d, k, ie, x, vh.o[ie] if pe is None else pe, abs(vh.o[f] - cp), s, hit, r.dobor)      # K61: добор — (бар, цена) либо None
         if r.cel2 is not None:                                       # K56: выход в два приёма (`cel2.py`); сделка одна, записей две (вторая — продолжение)
             out.extend(c2.razbit(vh, ie, vh.o[ie] if pe is None else pe, x, s, hit, c2.uroven2(vh.o[f], cp, r.cel2), r.cel2.dolya, urovni))
             continue
         if hit is not None:
             ix, px = hit
         out.append((ie, vh.o[ie] if pe is None else pe, ix, px, s))
+        if dbr is not None:                                          # K61: добавленная часть — продолжение сделки (седьмой элемент True, как у `cel2`)
+            out.append((dbr[0], dbr[1], ix, px, s, r.dobor.dolya, True))
         if r.povtor is not None:                                     # K50: повторный вход — только после выхода по цели (`povtor.py`)
             out.extend(pv.povtory(vh, f, l, s, U, hit, e, r.povtor, urovni))
         if r.vtoroj_den is not None:

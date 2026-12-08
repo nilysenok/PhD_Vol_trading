@@ -8,6 +8,8 @@
 - сделки — все сделки всех членов, пятый столбец — ves (число сделок = Σ ves · число сделок члена, `pokazateli.chislo_sdelok`).
 Дальше прежний код: портфель 1/17, шесть показателей, Шарп по годам, корреляция S1/S2.
 """
+import dataclasses
+
 import numpy as np
 import pandas as pd
 
@@ -49,7 +51,12 @@ def slozhit_bumagu(chleny):
 
 
 def _bary_chlena(ist, c, sid, es, per, bumagi, comm, yakor, razgon, nach, div):
-    """{e: ({тикер: дневные ряды члена}, {тикер: сделки (k, 4)}, {тикер: день входа})} одного члена."""
+    """{e: ({тикер: дневные ряды члена}, {тикер: сделки (k, 4)}, {тикер: день входа})} одного члена.
+    K61b: у члена с `ispolnenie` все исполнения сборки `e` берут его собственное (счёт один, ряды общие для обоих столбцов)."""
+    if c.ispolnenie is not None:
+        e0 = {v: k for k, v in ps.ISPOLNENIYA.items()}[c.ispolnenie]
+        x = _bary_chlena(ist, dataclasses.replace(c, ispolnenie=None), sid, (e0,), per, bumagi, comm, yakor, razgon, nach, div)
+        return {e: x[e0] for e in es}
     p, den = getattr(c.variant, c.strategiya), c.variant.den
     pos, gro, kom, sdel = ps.barnye_ryady(ist, c.strategiya, p, es, per, bumagi, comm, yakor, razgon, nach, None, div, den)
     vh = {t: ist.ryad(p.tf_vhoda, p.sessii, t, False, den) for t in bumagi}

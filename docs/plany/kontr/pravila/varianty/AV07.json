@@ -1,0 +1,16 @@
+{
+  "id": "AV07",
+  "opisanie": "AV07 (sborka_razryv_i06): сумма рядов по стратегиям: AR01 (вес 1, исполнение — следующий бар `otkrytie_t1`) и I06 (вес 0,25, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_44.md до счёта",
+  "semejstvo": "sborka_razryv_i06",
+  "ogovorka": "I06 уже открыт на 2022–03.02.2026 (0,40 / 0,41), сборка на этом периоде не слепая; на разработке I06 — 0,55; вариант сборки с правилом I06: см. оговорку KARTOCHKA_44",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S1", "ves": 0.25, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S2", "ves": 0.25, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

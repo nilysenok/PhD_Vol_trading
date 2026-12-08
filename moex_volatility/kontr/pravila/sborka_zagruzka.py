@@ -14,6 +14,7 @@ from . import variant
 from .variant import VariantOshibka
 
 STRATEGII = ("S1", "S2")
+ISPOLNENIYA = ("zakrytie_t", "otkrytie_t1")
 KLYUCHI = {"id", "opisanie", "semejstvo", "ogovorka", "sborka", "dividendy"}
 
 
@@ -22,6 +23,7 @@ class Chlen:
     variant: variant.Variant
     strategiya: str
     ves: float
+    ispolnenie: str = None      # K61b: None — исполнение сборки `e`; "zakrytie_t" | "otkrytie_t1" — исполнение члена по его карточке (в хэш входит, только если задано)
 
     def metka(self):
         return f"{self.variant.id}:{self.strategiya}"
@@ -47,7 +49,10 @@ def _v(usl, msg):
 def _chlen(e, katalog, imya, i):
     put = f"sborka.{imya}[{i}]"
     _v(isinstance(e, dict), f"{put}: ожидался объект")
-    _v(set(e) == {"variant", "strategiya", "ves"}, f"{put}: нужны ровно ключи variant, strategiya, ves (получено {sorted(e)})")
+    _v({"variant", "strategiya", "ves"} <= set(e) <= {"variant", "strategiya", "ves", "ispolnenie"},
+       f"{put}: нужны ровно ключи variant, strategiya, ves (и необязательный ispolnenie) (получено {sorted(e)})")
+    isp = e.get("ispolnenie")
+    _v(isp is None or (isinstance(isp, str) and isp in ISPOLNENIYA), f"{put}.ispolnenie: {isp!r} не из {ISPOLNENIYA} и не null")
     _v(e["strategiya"] in STRATEGII, f"{put}.strategiya: {e['strategiya']!r} не из {STRATEGII}")
     _v(isinstance(e["ves"], (int, float)) and not isinstance(e["ves"], bool) and 0 < e["ves"] < float("inf"), f"{put}.ves: {e['ves']!r} — нужно число > 0")
     _v(isinstance(e["variant"], str) and e["variant"], f"{put}.variant: ожидалась строка")
@@ -56,7 +61,7 @@ def _chlen(e, katalog, imya, i):
     _v("sborka" not in json.loads(fajl.read_text(encoding="utf-8")), f"{put}: член {e['variant']} — сама сборка")
     v = variant.zagruzit(fajl)
     _v(v.id == e["variant"], f"{put}: id внутри {fajl.name} — {v.id!r}")
-    return Chlen(v, e["strategiya"], float(e["ves"]))
+    return Chlen(v, e["strategiya"], float(e["ves"]), isp)
 
 
 def iz_slovarya(d, katalog):
@@ -89,7 +94,8 @@ def zagruzit(path):
 
 
 def _chleny_spiskom(sb):
-    return {imya: [{"variant": c.variant.id, "strategiya": c.strategiya, "ves": c.ves, "hesh": variant.hesh(c.variant)} for c in getattr(sb, imya)]
+    return {imya: [{"variant": c.variant.id, "strategiya": c.strategiya, "ves": c.ves, "hesh": variant.hesh(c.variant),
+                    **({"ispolnenie": c.ispolnenie} if c.ispolnenie is not None else {})} for c in getattr(sb, imya)]
             for imya in STRATEGII}
 
 
