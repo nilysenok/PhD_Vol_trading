@@ -22,6 +22,12 @@ def _csv(path):
         return list(csv.DictReader(f))
 
 
+def _sdelok(txt):
+    """Число сделок: у сборки — с дробью (сумма вес × сделки члена, `114.25`); целое остаётся целым и печатается как раньше."""
+    x = float(txt)
+    return int(x) if x == int(x) else x
+
+
 def stroki(krug, dnevnye=(), papka=PRAVILA):
     """Список словарей по (вариант, стратегия) в порядке файла круга."""
     osn = _csv(Path(papka) / f"KRUG_{krug}.csv")
@@ -35,7 +41,7 @@ def stroki(krug, dnevnye=(), papka=PRAVILA):
             zr, nr = po[(v, "zakrytie_t")], po[(v, "otkrytie_t1")]
             z, n = float(zr[f"{s}_sharpe_izbytochnyj"]), float(nr[f"{s}_sharpe_izbytochnyj"])
             z_bez, n_bez = bez[(v, "zakrytie_t", s)], bez[(v, "otkrytie_t1", s)]
-            sd = int(nr[f"sdelok_vsego_{s}"])
+            sd = _sdelok(nr[f"sdelok_vsego_{s}"])
             a = sd >= MIN_SDELOK
             b = n > PORog and (z > PORog if v in dnevnye else True)
             e = n_bez > PORog
@@ -52,7 +58,7 @@ def vyvod(krug, dnevnye=(), papka=PRAVILA):
     rows = stroki(krug, dnevnye, papka)
     for r in rows:
         out.append(" ".join(("1" if r[k] else "0") if isinstance(r[k], bool)
-                            else f"{r[k]:.4f}" if isinstance(r[k], float) else str(r[k]) for k in kol))
+                            else str(r[k]) if k == "sd" else f"{r[k]:.4f}" if isinstance(r[k], float) else str(r[k]) for k in kol))
     out.append("kandidaty: " + ", ".join(f"{r['v']}/{r['s']}" for r in rows if r["KAND"]))
     return "\n".join(out)
 

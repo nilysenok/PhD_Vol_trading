@@ -1,0 +1,20 @@
+{
+  "id": "AW05",
+  "opisanie": "AW05 (sborka_razryv_tri): сумма рядов по стратегиям: AR01 (вес 1, исполнение — следующий бар `otkrytie_t1`) и I06, I09, J22 (вес каждого 0,35 / 3, в сумме 0,35, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_45.md до счёта",
+  "semejstvo": "sborka_razryv_tri",
+  "ogovorka": "I06, I09 и J22 уже открыты на 2022–03.02.2026 (0,40 / 0,41; 0,39 / 0,40; 0,34 / 0,43), сборка на этом периоде не слепая; вариант сборки со средним трёх членов: см. оговорку KARTOCHKA_45",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S1", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"},
+      {"variant": "I09", "strategiya": "S1", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S2", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"},
+      {"variant": "I09", "strategiya": "S2", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.11666666666666665, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

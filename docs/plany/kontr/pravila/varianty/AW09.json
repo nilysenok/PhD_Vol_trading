@@ -1,0 +1,17 @@
+{
+  "id": "AW09",
+  "opisanie": "AW09 (sborka_razryv_shok): сумма рядов по стратегиям: S1 — AR01 (вес 1, `otkrytie_t1`), I06 (вес 0,25, `zakrytie_t`) и AH04 (вес 0,3, `otkrytie_t1`, внутридневной выброс бара); S2 — как у AV07: AR01 (вес 1) и I06 (вес 0,25); состав и веса зафиксированы в KARTOCHKA_45.md до счёта",
+  "semejstvo": "sborka_razryv_shok",
+  "ogovorka": "AH04 / S1 уже открыт на 2022–03.02.2026 (0,38; на следующем баре 0,34), слабеет по годам (2024 −0,40; 2025 −1,31), просадка 9,4 %; сборка на этом периоде не слепая; вариант сборки с третьим рядом у S1: см. оговорку KARTOCHKA_45",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S1", "ves": 0.25, "ispolnenie": "zakrytie_t"},
+      {"variant": "AH04", "strategiya": "S1", "ves": 0.3, "ispolnenie": "otkrytie_t1"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "I06", "strategiya": "S2", "ves": 0.25, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

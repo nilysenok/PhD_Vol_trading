@@ -1,0 +1,16 @@
+{
+  "id": "AW01",
+  "opisanie": "AW01 (sborka_razryv_indeks): сумма рядов по стратегиям: AR01 (вес 1, исполнение — следующий бар `otkrytie_t1`) и J22 (вес 0,25, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_45.md до счёта",
+  "semejstvo": "sborka_razryv_indeks",
+  "ogovorka": "J22 уже открыт на 2022–03.02.2026 (0,34 / 0,43), сборка на этом периоде не слепая; на разработке J22 — 0,61 / 0,72; вариант сборки с другим членом семейства индекса: см. оговорку KARTOCHKA_45",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.25, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.25, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
