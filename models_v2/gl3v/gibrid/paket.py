@@ -4,7 +4,8 @@
 `python3 -m models_v2.gl3v.gibrid.paket --ryady data/regen/gl3v_gibrid/krug_6 --imya G6p [--ryady2026 <каталог>] [--opredelenie <файл>] [--check]`
 Вход — каталог рядов цепочки `<имя>_{full,T2019}_h{1,5,22}.parquet` (ticker, date, tp, f, rv, loss); `--ryady2026` — каталог с `<имя>_Y2026_h*.parquet` (строки 05.01–03.02.2026): без него столбцы
 второго периода пусты («ждёт круга 7»). Пишет `docs/plany/gibrid/paket/<имя>/*.csv|md` и `data/regen/gl3v_gibrid/paket/<имя>/` (ряды σ, `SDVIG_<имя>.csv`, `SHA256SUMS.txt`).
-Вклад компонент и слоёв и веса во времени — пересчёт цепочки: код цепочки задан для Г6п (`paket_vklad`); для другой цепочки эти две таблицы не строятся (в них одна строка-пометка).
+Вклад компонент и слоёв и веса во времени — пересчёт цепочки: код цепочки задан для Г6п и Г7п (`paket_vklad.CEPOCHKI`, Г7п — `paket_g7p`); для другой цепочки эти две таблицы не строятся (в них одна строка-пометка).
+Г7п: цепочка пересчитывается и на ленте full + 2026 с пулом 2026 года — число «2017 – 03.02.2026» берётся с неё (`UREZ_<имя>_h*.parquet`); склейка полного пула 2017–2025 со строками 2026 — отдельный срез с подписью.
 `--check` пересчитывает всё и сверяет с записанным (ничего не пишет), сверяет М17 гибрида с таблицей круга, М17 компонент — с записками, пересчёт цепочки — с рядами; rc 0 — всё совпало.
 """
 from __future__ import annotations
@@ -20,7 +21,8 @@ from . import krug1 as K1, paket_dannye as PD, paket_prilozhenie as PR, paket_si
 from .krug1 import GOR
 
 TOL = 1e-9
-CHISLA_4 = {"G6p": {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 0.7381, ("T2019", 1): 0.2256, ("T2019", 5): 0.3413, ("T2019", 22): 0.3954}}
+CHISLA_4 = {"G6p": (4, {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 0.7381, ("T2019", 1): 0.2256, ("T2019", 5): 0.3413, ("T2019", 22): 0.3954}),
+            "G7p": (5, {("full", 1): 0.29184, ("full", 5): 0.56321, ("full", 22): 0.73666, ("T2019", 1): 0.22534, ("T2019", 5): 0.34099, ("T2019", 22): 0.39538})}  # (знаков, числа задания)
 JDET = PT.JDET
 
 
@@ -28,9 +30,9 @@ def papki(imya: str) -> tuple:
     return puti.REPO / "docs/plany/gibrid/paket" / imya, puti.REPO / "data/regen/gl3v_gibrid/paket" / imya
 
 
-def schitat_cepochku() -> tuple:
-    """(baza {(per, h): результат}, komp [результаты]) — пересчёт Г6п и вычеркивания; три процесса."""
-    z = PVK.zadachi()
+def schitat_cepochku(imya: str = "G6p") -> tuple:
+    """(baza {(per, h): результат}, komp [результаты]) — пересчёт цепочки и вычеркивания; три процесса."""
+    z = PVK.zadachi(imya)
     with ProcessPoolExecutor(max_workers=3) as ex:
         res = list(ex.map(_zadacha, z, chunksize=1))
     baza = {(r["per"], r["h"]): r for z_, r in zip(z, res) if z_[0] == "baza"}
@@ -44,13 +46,15 @@ def _zadacha(z: tuple) -> dict:
 def tablicy_vesa(baza: dict) -> pd.DataFrame:
     parts = []
     for (per, h), b in sorted(baza.items()):
-        for razdel, k in (("ves_pravila", "vesa"), ("mnozhitel_vyhodnoj", "mnozh"), ("effekt_ves_god", "eff")):
-            parts.append(b[k].assign(razdel=razdel, period=per, h=h))
+        mn = b["mnozh"]
+        dk = mn["imya"].str.startswith("ДК")  # коэффициент c слагаемого g² — отдельный раздел
+        for razdel, x in (("ves_pravila", b["vesa"]), ("mnozhitel_vyhodnoj", mn[~dk]), ("koefficient_c_dk", mn[dk]), ("effekt_ves_god", b["eff"])):
+            parts.append(x.assign(razdel=razdel, period=per, h=h))
     return pd.concat(parts, ignore_index=True)[["razdel", "period", "h", "klyuch", "imya", "komponenta", "znachenie", "n"]]
 
 
 def pustye_vklad(imya: str) -> tuple:
-    p = pd.DataFrame([dict(period="", h=0, pometka=f"код цепочки {imya} для пересчёта вклада не задан (`paket_vklad` — только G6p)")])
+    p = pd.DataFrame([dict(period="", h=0, pometka=f"код цепочки {imya} для пересчёта вклада не задан (`paket_vklad.CEPOCHKI`)")])
     return p, p
 
 
@@ -69,15 +73,39 @@ def m17_pula(panel_dir) -> dict:
     """М17 full каждого ряда пула из панели (для таблицы пула приложения): {(столбец, h): М17}."""
     out = {}
     for h in GOR:
-        P = pd.read_parquet(PD.Path(panel_dir) / f"PANEL_R_full_h{h}.parquet")
+        P = pd.read_parquet(PD.fajl_paneli(panel_dir, "full", h))
         P = P[P["v_m17"]]
         for c in PR.PP.sostav(h):
             out[(c, h)] = K1.m17_per(P, K1.ZERNA if (c == "f_lgbm" and h == 5) else c, "full")
     return out
 
 
-def sverki(imya: str, T: dict, baza: dict | None, kat) -> list:
-    """Расхождения: [(описание, значение, допуск)] — М17 гибрида против таблицы круга и против четырёх знаков; М17 компонент против записок; пересчёт цепочки против рядов; p против ZNACH круга."""
+def sverka_period(P: pd.DataFrame, ref: pd.DataFrame) -> list:
+    """Таблица PERIOD_2026 пакета против `krug_7/PERIOD_2026.csv` (ключ h, pul, srez, ryad; гибрид = G7p; ряды G6p в пакете не считаются): М17 и число строк, до 1e-9; строки круга, которых в пакете нет, — расхождение."""
+    out, p = [], P.set_index(["h", "pul", "srez", "ryad"])
+    for r in ref[ref["ryad"].isin(["G7p", "harj", "lgbm", "xgb"])].itertuples():
+        k = (r.h, r.pul, r.srez, "gibrid" if r.ryad == "G7p" else r.ryad)
+        x = p.loc[k] if k in p.index else None
+        out += [(f"PERIOD_2026 {k}: М17 против круга 7", float("inf") if x is None else abs(float(x["m17"]) - r.m17), TOL),
+                (f"PERIOD_2026 {k}: строк против круга 7", float("inf") if x is None else abs(float(x["n_strok"]) - r.n_strok), 0.5)]
+    return out
+
+
+def sverka_urez(urez: dict, kat2026, imya: str) -> list:
+    """Ряд на урезанном пуле для строк 2026 года против ряда `<имя>_Y2026_h*` круга (отн. |Δf|, те же строки)."""
+    out = []
+    for h, u in urez.items():
+        if kat2026 is None:
+            continue
+        R = pd.read_parquet(PD.fajl_ryada(kat2026, imya, "Y2026", h))
+        m = R.merge(u, on=["ticker", "date"], suffixes=("", "_u"))
+        out.append((f"ряд на урезанном пуле против {imya}_Y2026 h{h} (строк {len(m)} из {len(R)})", float(np.abs(m["f"] / m["f_u"] - 1).max()) if len(m) == len(R) else float("inf"), TOL))
+    return out
+
+
+def sverki(imya: str, T: dict, baza: dict | None, kat, kat2026=None, urez: dict | None = None) -> list:
+    """Расхождения: [(описание, значение, допуск)] — М17 гибрида против таблицы круга и против записанных знаков; М17 компонент против записок; пересчёт цепочки против рядов; p против ZNACH круга;
+    второй период против `PERIOD_2026.csv` круга."""
     out, sp = [], PR.SPRAVKI.get(imya)
     g, b = T["PO_GODAM"], T["PO_BUMAGAM"]
     for per, h in [(p, h) for p in ("full", "T2019") for h in GOR]:
@@ -89,16 +117,21 @@ def sverki(imya: str, T: dict, baza: dict | None, kat) -> list:
             e = float(r[(r["pravilo"] == sp["pravilo"]) & (r["h"] == h) & (r["period"] == per)]["m17"].iloc[0])
             out.append((f"М17 гибрида против {sp['rez'].parent.name}/REZ.csv {per} h{h}", abs(a - e), TOL))
         if imya in CHISLA_4:
-            out.append((f"М17 гибрида {per} h{h} против записанного {CHISLA_4[imya][(per, h)]}", abs(round(a, 4) - CHISLA_4[imya][(per, h)]), 1e-12))
+            zn, chisla = CHISLA_4[imya]
+            out.append((f"М17 гибрида {per} h{h} против записанного {chisla[(per, h)]}", abs(round(a, zn) - chisla[(per, h)]), 1e-12))
     s = pd.read_csv(PR.REG / "sverka/SVERKA_M17_OBSHCHIE.csv")
     for r in s[s["period"].isin(["full", "T2019"])].itertuples():
         for k in ("harj", "lgbm", "xgb"):
             a = float(g[(g["period"] == r.period) & (g["h"] == r.h) & (g["god"] == "итого")][f"m17_{k}"].iloc[0])
             out.append((f"М17 {k} {r.period} h{r.h} против записки", abs(a - getattr(r, k)), 5e-7))
     for (per, h), bz in (baza or {}).items():
-        R = pd.read_parquet(PD.fajl_ryada(kat, imya, per, h))
+        if per == "Y2026" and kat2026 is None:
+            continue
+        R = pd.read_parquet(PD.fajl_ryada(kat2026 if per == "Y2026" else kat, imya, per, h))
         m = bz["keys"].assign(f=bz["f"]).merge(R, on=["ticker", "date"], suffixes=("", "_r"))
         out.append((f"пересчёт цепочки против ряда {per} h{h} (отн. |Δf|, строк {len(m)} из {len(R)})", float(np.abs(m["f"] / m["f_r"] - 1).max()) if len(m) >= len(R) else float("inf"), TOL))
+    if sp and sp.get("period2026") and urez:
+        out += sverka_period(T["PERIOD_2026"], pd.read_csv(sp["period2026"])) + sverka_urez(urez, kat2026, imya)
     return out + sverka_znach(sp, T["POPARNO"]) + nezavisimo(imya, kat, T["PO_GODAM"])
 
 
@@ -118,13 +151,13 @@ def nezavisimo(imya: str, kat, g: pd.DataFrame) -> list:
 
 
 def sverka_znach(sp, P: pd.DataFrame) -> list:
-    """p гибрида против HAR-J в POPARNO против `ZNACH.csv` круга (pravilo = G6p): p2, p1, p2_hln, относительно 1e-6."""
+    """p гибрида против HAR-J в POPARNO против `ZNACH.csv` круга (pravilo = `sp['znach']`): p2, p1, p2_hln, относительно 1e-6; период второго периода в ZNACH круга нет."""
     if not sp:
         return []
     z = pd.read_csv(sp["rez"].parent / "ZNACH.csv")
     out = []
-    for r in P[P["protiv"] == "HAR-J"].itertuples():
-        e = z[(z["pravilo"] == "G6p") & (z["period"] == r.period) & (z["h"] == r.h)]
+    for r in P[(P["protiv"] == "HAR-J") & P["p2"].notna() & P["period"].isin(["full", "full_bez2022", "T2019"])].itertuples():
+        e = z[(z["pravilo"] == sp["znach"]) & (z["period"] == r.period) & (z["h"] == r.h)]
         for k in ("p2", "p1", "p2_hln"):
             out.append((f"{k} против ZNACH круга {r.period} h{r.h}", abs(getattr(r, k) / float(e[k].iloc[0]) - 1), 1e-6))
     return out
@@ -133,27 +166,29 @@ def sverka_znach(sp, P: pd.DataFrame) -> list:
 def sobrat(a) -> tuple:
     """Всё содержимое пакета: ({имя csv: кадр}, {имя parquet: кадр}, {имя md: текст}, baza, sverki)."""
     imya = a.imya
-    D = PD.vse_sreza(a.ryady, imya, a.ryady2026, a.panel)
+    baza, komp = schitat_cepochku(imya) if imya in PVK.CEPOCHKI else (None, None)  # цепочка пересчитывается из панелей (в том числе лента урезанного пула 2026 года)
+    urez = PVK.urez_ryady(baza) if baza and any(p == "Y2026" for p, _ in baza) else None
+    D = PD.vse_sreza(a.ryady, imya, a.ryady2026, a.panel, urez)
     T = {"PO_GODAM": PT.po_godam(D), "PO_BUMAGAM": PT.po_bumagam(D), "POPARNO": PT.poparno(D)}
     T |= {"TABL_3_5": PT.tabl_3_5(D), "TABL_3_6": PT.tabl_3_6(D), "TABL_3_7": PT.tabl_3_7(T["POPARNO"]), "TABL_3_8": PT.tabl_3_8(D)}
-    baza = None
-    if imya in PR.SPRAVKI:
-        baza, komp = schitat_cepochku()
+    if urez:
+        T["PERIOD_2026"] = PT.period_2026(D)
+    if baza:
         T |= {"VKLAD_KOMPONENT": PVK.vklad_tablica(baza, komp), "VESA_VO_VREMENI": tablicy_vesa(baza)}
     else:
         T |= dict(zip(("VKLAD_KOMPONENT", "VESA_VO_VREMENI"), pustye_vklad(imya)))
     S, sd = ryady_sigma(D, imya)
     csv_d = {f"{k}.csv": v for k, v in T.items()}
-    par = {f"SIGMA_{imya}_h{h}.parquet": S[h] for h in GOR}
-    txt = {"PRILOZHENIE.md": PR.tekst(imya, a.ryady, a.ryady2026, m17_pula(a.panel), a.opredelenie)}
-    return csv_d, par, txt, sd, baza, sverki(imya, T, baza, a.ryady)
+    par = {f"SIGMA_{imya}_h{h}.parquet": S[h] for h in GOR} | {f"UREZ_{imya}_h{h}.parquet": u for h, u in (urez or {}).items()}
+    txt = {"PRILOZHENIE.md": PR.tekst(imya, a.ryady, a.ryady2026, m17_pula(a.panel), a.opredelenie, a.panel)}
+    return csv_d, par, txt, sd, baza, sverki(imya, T, baza, a.ryady, a.ryady2026, urez)
 
 
 def _ravny(a: pd.DataFrame, b: pd.DataFrame) -> bool:
     if list(a.columns) != list(b.columns) or len(a) != len(b):
         return False
     for c in a.columns:
-        if a[c].dtype.kind == "f" or b[c].dtype.kind == "f":
+        if a[c].dtype.kind in "fiu" and b[c].dtype.kind in "fiu" and "f" in (a[c].dtype.kind + b[c].dtype.kind):  # столбец, пустой в одной из сторон («» ↔ NaN), сравнивается как текст
             if not np.allclose(a[c].to_numpy(float), b[c].to_numpy(float), rtol=TOL, atol=TOL, equal_nan=True):
                 return False
         elif not (a[c].fillna("").astype(str).to_numpy() == b[c].fillna("").astype(str).to_numpy()).all():
@@ -196,9 +231,10 @@ def main(argv: list) -> int:
     p.add_argument("--imya", required=True)
     p.add_argument("--ryady2026", default=None)
     p.add_argument("--opredelenie", default=None)
-    p.add_argument("--panel", default=str(PD.PANEL_R))
+    p.add_argument("--panel", default=None, help="каталог панелей (по умолчанию — панель круга цепочки: panel_r_ для Г6п, panel_r7 для Г7п)")
     p.add_argument("--check", action="store_true")
     a = p.parse_args(argv[1:])
+    a.panel = a.panel or str(PR.SPRAVKI.get(a.imya, {}).get("panel", PD.PANEL_R))
     csv_d, par, txt, sd, baza, sv = sobrat(a)
     ok = zapis_ili_sverka(a, csv_d, par, txt, sd)
     bad = [x for x in sv if not x[1] <= x[2]]

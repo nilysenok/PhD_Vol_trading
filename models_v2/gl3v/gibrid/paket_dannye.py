@@ -37,6 +37,15 @@ def fajl_ryada(kat, imya: str, per: str, h: int) -> Path:
     return Path(kat) / f"{imya}_{per}_h{h}.parquet"
 
 
+def fajl_paneli(panel_dir, per: str, h: int) -> Path:
+    """Файл панели периода: `PANEL_R_<per>_h<h>` (круги 1–6) или `PANEL_R7_<per>_h<h>` (круг 7, есть XGBoost 2026 года)."""
+    for p in ("PANEL_R", "PANEL_R7"):
+        f = Path(panel_dir) / f"{p}_{per}_h{h}.parquet"
+        if f.exists():
+            return f
+    raise FileNotFoundError(f"{panel_dir}: нет панели {per} h{h}")
+
+
 def modeli(h: int) -> dict:
     """Имя модели → столбец (или список столбцов: зёрна LightGBM h5, потеря — среднее по зёрнам, как в записке): три закрытые, затем лучшие ряды пула и справочные."""
     m = {"Гибрид": "f_gib", "HAR-J": "f_harj", "XGBoost": "f_xgb", "LightGBM": ZERNA if h == 5 else "f_lgbm"}
@@ -70,7 +79,7 @@ def _ryad(kat, imya, per, h) -> pd.DataFrame | None:
 
 def zagruzit(h: int, per: str, kat, imya: str, panel_dir=PANEL_R) -> pd.DataFrame:
     """Срез `per` горизонта h: ключи, rv, ряды компонент и пула и `f_gib` (NaN, если ряда цепочки нет)."""
-    pan = pd.read_parquet(Path(panel_dir) / f"PANEL_R_{per}_h{h}.parquet")
+    pan = pd.read_parquet(fajl_paneli(panel_dir, per, h))
     pan = pan[pan["v_m17"]]
     if per == "T2019":
         pan = pan[pan["date"].dt.year == 2019]
@@ -89,17 +98,30 @@ def zagruzit(h: int, per: str, kat, imya: str, panel_dir=PANEL_R) -> pd.DataFram
     return P.assign(f_gib=R["f"].to_numpy())
 
 
-def vse_sreza(kat, imya: str, kat2026=None, panel_dir=PANEL_R) -> dict:
-    """{(период, h): кадр}: 'full', 'T2019', 'Y2026' (ряд цепочки на 2026 год — из `kat2026`) и 'full2026' = full + Y2026 (второй период, по 03.02.2026)."""
+def prisvoit_urez(P: pd.DataFrame, U: pd.DataFrame) -> pd.DataFrame:
+    """Строки `P` с прогнозом цепочки на урезанном пуле 2026 года (`U`: ticker, date, tp, f, rv, loss) по ключу (ticker, date); ключи, tp и rv обязаны совпасть."""
+    m = P.drop(columns="f_gib").merge(U[["ticker", "date", "tp", "f", "rv"]], on=["ticker", "date"], how="left", suffixes=("", "_u"), validate="one_to_one")
+    if len(m) != len(P) or m["f"].isna().any() or (m["tp"] != m["tp_u"]).any() or not np.allclose(m["rv"], m["rv_u"], rtol=1e-9, atol=0):
+        raise ValueError("ряд на урезанном пуле 2026 года не совпал со строками панели (ключи, tp или rv)")
+    return m.drop(columns=["tp_u", "rv_u"]).rename(columns={"f": "f_gib"})
+
+
+def vse_sreza(kat, imya: str, kat2026=None, panel_dir=PANEL_R, urez=None) -> dict:
+    """{(период, h): кадр}: 'full', 'T2019', 'Y2026' (ряд цепочки на 2026 год — из `kat2026`) и 'full2026' = full + Y2026 (второй период, по 03.02.2026).
+    `urez` {h: ряд на урезанном пуле 2026 года, 2017 – 03.02.2026}: тогда 'full2026' — число периода на урезанном пуле для всей ленты, а склейка полного пула 2017–2025 со строками 2026 —
+    отдельный срез 'full2026s' (подписывается как склейка, за число периода не выдаётся); без `urez` 'full2026' — склейка (как для цепочек без кода пересчёта)."""
     D = {}
     for h in GOR:
         D[("full", h)] = zagruzit(h, "full", kat, imya, panel_dir)
         D[("T2019", h)] = zagruzit(h, "T2019", kat, imya, panel_dir)
         D[("Y2026", h)] = zagruzit(h, "Y2026", kat2026, imya, panel_dir)
-        D[("full2026", h)] = pd.concat([D[("full", h)], D[("Y2026", h)]], ignore_index=True).sort_values(["ticker", "date"]).reset_index(drop=True)
+        sk = pd.concat([D[("full", h)], D[("Y2026", h)]], ignore_index=True).sort_values(["ticker", "date"]).reset_index(drop=True)
+        D[("full2026", h)] = sk if urez is None else prisvoit_urez(sk, urez[h])
+        if urez is not None:
+            D[("full2026s", h)] = sk
     return D
 
 
 def okno_perioda(per: str) -> tuple:
     """Годы даты прогноза периода (год — по дате прогноза, не цели)."""
-    return {"full": (2017, 2025), "full_bez2022": (2017, 2025), "T2019": (2019, 2019), "full2026": (2017, 2026)}[per]
+    return {"full": (2017, 2025), "full_bez2022": (2017, 2025), "T2019": (2019, 2019), "full2026": (2017, 2026), "full2026s": (2017, 2026)}[per]

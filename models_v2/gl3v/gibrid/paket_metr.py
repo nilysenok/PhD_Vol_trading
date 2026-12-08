@@ -77,8 +77,8 @@ def poparno(P: pd.DataFrame, h: int, per: str, protiv: dict) -> list:
     Q = P[P["date"].dt.year != 2022] if per == "full_bez2022" else P
     rows = []
     for imya, col in protiv.items():
-        if not PD.est(Q, col):
-            rows.append(dict(period=per, h=h, protiv=imya, pometka="ряда нет на всех строках"))
+        if not PD.est(Q, col) or not PD.est(Q, "f_gib"):
+            rows.append(dict(period=per, h=h, protiv=imya, pometka="ряда нет на всех строках" if PD.est(Q, "f_gib") else "ждёт круга 7"))
             continue
         d = d_gibrid(Q, col, god)
         mg, mo = metr.m17(Q, "f_gib", god), metr.m17(Q, col, god)

@@ -79,3 +79,11 @@ def mnozhiteli_mesyacy(date, kod, m, m_ob) -> pd.DataFrame:
     g = d.groupby(["klyuch", "kod"]).agg(m_bumagi=("m", "mean"), m_obshchij=("m_ob", "mean"), n=("m", "size")).reset_index()
     g["imya"] = g["kod"].map(NAZVANIYA_YACHEEK)
     return g.melt(id_vars=["klyuch", "imya", "n"], value_vars=["m_bumagi", "m_obshchij"], var_name="komponenta", value_name="znachenie")[["klyuch", "imya", "komponenta", "znachenie", "n"]]
+
+
+def mnozhiteli_v4_mesyacy(date, kod, kolonki: dict) -> pd.DataFrame:
+    """Те же месяцы × ячейки для цепочки с В4: среднее по строкам ячейки каждого ряда из `kolonki` (имя → значения строки: множитель В4, множитель В2, априор); только строки в ячейках (`kod` > 0)."""
+    d = pd.DataFrame(dict(klyuch=pd.DatetimeIndex(date).strftime("%Y-%m"), kod=np.asarray(kod)) | {k: np.asarray(v, float) for k, v in kolonki.items()})
+    g = d[d["kod"] > 0].groupby(["klyuch", "kod"]).agg(n=("kod", "size"), **{k: (k, "mean") for k in kolonki}).reset_index()
+    g["imya"] = g["kod"].map(NAZVANIYA_YACHEEK)
+    return g.melt(id_vars=["klyuch", "imya", "n"], value_vars=list(kolonki), var_name="komponenta", value_name="znachenie")[["klyuch", "imya", "komponenta", "znachenie", "n"]]

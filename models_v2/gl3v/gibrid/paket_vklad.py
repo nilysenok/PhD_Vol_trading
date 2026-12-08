@@ -12,7 +12,7 @@ from contextlib import contextmanager
 import numpy as np
 import pandas as pd
 
-from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
+from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7p as P7, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
 from .smes import KOMP
 
 EPS_VKLAD = 1e-4
@@ -48,8 +48,10 @@ def cepochka_g6p(df: pd.DataFrame, cols) -> tuple:
 
 
 def m17s(df: pd.DataFrame, f, per: str) -> dict:
-    """М17 прогноза f по срезам периода: full → full и full без 2022, T2019 → T2019."""
+    """М17 прогноза f по срезам периода: full → full и full без 2022, T2019 → T2019, Y2026 (лента full + 2026, пул 2026 года) → 2017 – 03.02.2026 и 05.01–03.02.2026."""
     P = df[["ticker", "date", "tp", "rv"]].assign(f_x=np.asarray(f, float))
+    if per == "Y2026":
+        return {"full2026": metr.m17(P, "f_x", (2017, 2026)), "2026_yan_fev": metr.m17(P, "f_x", (2026, 2026))}
     return {s: K1.m17_per(P, "f_x", s) for s in (("full", "full_bez2022") if per == "full" else ("T2019",))}
 
 
@@ -67,45 +69,70 @@ def varianty_sloev(df: pd.DataFrame, cols, f_g6p, r: dict, c: dict) -> dict:
     return out
 
 
+def _sloi_g6p(df, cols, f, r, c, ek) -> dict:
+    return varianty_sloev(df, cols, f, r, c)
+
+
+def _mnozh_g6p(df, c, r, ek) -> pd.DataFrame:
+    return PV.mnozhiteli_mesyacy(df["date"], ek["v_kod"], ek["v_m"], ek["v_m_ob"])
+
+
+# цепочка → (ленты, данные, пересчёт цепочки, слои без одного, множители выходных); код слоёв Г7п — `paket_g7p`
+CEPOCHKI = {"G6p": dict(periody=("full", "T2019"), dannye=dannye, cepochka=cepochka_g6p, sloi=_sloi_g6p, mnozh=_mnozh_g6p),
+            "G7p": dict(periody=P7.PERIODY, dannye=P7.dannye, cepochka=P7.cepochka, sloi=lambda df, cols, f, r, c, ek: P7.varianty_sloev(df, cols, r, c, ek),
+                        mnozh=lambda df, c, r, ek: P7.mnozhiteli(df, c, r, ek))}
+NACHALO = {"full": "", "T2019": "2019", "Y2026": "2026"}  # история 2017–2018 теста 2019 и 2017–2025 ленты 2026 года — тот же прогон, что full: в таблицы веса идут с этого месяца
+
+
 def zadacha_baza(zad: tuple) -> dict:
-    """('baza', per, h): цепочка Г6п, слои по одному, веса правил по месяцам, эффективные веса и множители выходных (для VESA_VO_VREMENI)."""
-    _, per, h = zad
-    df, cols = dannye(h, per)
-    f, r, c, ek = cepochka_g6p(df, cols)
+    """('baza', цепочка, per, h): цепочка, слои по одному, веса правил по месяцам, эффективные веса и множители выходных (для VESA_VO_VREMENI)."""
+    _, imya, per, h = zad
+    ch = CEPOCHKI[imya]
+    df, cols = ch["dannye"](h, per)
+    f, r, c, ek = ch["cepochka"](df, cols)
     pul = PP.Pul(G5.dd_df(df, cols), cols)
     vm = PV.vesa_mesyacy(pul, r["vesa_pravil"], r["vesa_p3"], r["vesa_p2s"])
-    mm = PV.mnozhiteli_mesyacy(df["date"], ek["v_kod"], ek["v_m"], ek["v_m_ob"])
     ef = PV.effektivnye(pul, r["vesa_pravil"], r["vesa_p3"], r["vesa_p2s"], r["Eplus"])
     ef = ef.assign(klyuch=ef["god"].astype(str), imya="Э+").drop(columns="god")
-    sl = varianty_sloev(df, cols, f, r, c)
-    keep = (lambda x: x[x["klyuch"] >= "2019"]) if per == "T2019" else (lambda x: x)  # история 2017–2018 теста 2019 — тот же прогон, что full
-    return dict(per=per, h=h, keys=df[["ticker", "date"]], f=f, cols=list(cols), m17=m17s(df, f, per), sloi={k: m17s(df, v, per) for k, v in sl.items()},
-                vesa=keep(vm), mnozh=keep(mm), eff=keep(ef))
+    sl = ch["sloi"](df, cols, f, r, c, ek)
+    keep = lambda x: x[x["klyuch"] >= NACHALO[per]]  # noqa: E731
+    return dict(per=per, h=h, keys=df[["ticker", "date", "tp", "rv"]], f=f, cols=list(cols), m17=m17s(df, f, per), sloi={k: m17s(df, v, per) for k, v in sl.items()},
+                vesa=keep(vm), mnozh=keep(ch["mnozh"](df, c, r, ek)), eff=keep(ef))
 
 
 def zadacha_komp(zad: tuple) -> dict:
-    """('komp', per, h, имя): цепочка без одного ряда пула (имя — столбец) или без группы (имя — ключ GRUPPY)."""
-    _, per, h, imya = zad
-    df, cols = dannye(h, per)
+    """('komp', цепочка, per, h, имя): цепочка без одного ряда пула (имя — столбец) или без группы (имя — ключ GRUPPY)."""
+    _, ch, per, h, imya = zad
+    df, cols = CEPOCHKI[ch]["dannye"](h, per)
     cols2 = GRUPPY[imya](cols) if imya in GRUPPY else [c for c in cols if c != imya]
     with bez_bazy(imya):
-        f = cepochka_g6p(df, cols2)[0]
+        f = CEPOCHKI[ch]["cepochka"](df, cols2)[0]
     return dict(per=per, h=h, imya=imya, m17=m17s(df, f, per))
 
 
-def zadachi() -> list:
-    """Все задачи пакета: по (период, h) база и вычеркивание каждого ряда пула и каждой группы; тяжёлые (h22) — первыми."""
+def zadachi(imya: str = "G6p") -> list:
+    """Все задачи пакета цепочки: по (период, h) база и вычеркивание каждого ряда пула и каждой группы; тяжёлые (h22) — первыми."""
     z = []
     for h in (22, 5, 1):
-        for per in ("full", "T2019"):
-            df, cols = dannye(h, per)
+        for per in CEPOCHKI[imya]["periody"]:
+            df, cols = CEPOCHKI[imya]["dannye"](h, per)
             gr = [g for g in GRUPPY if len(GRUPPY[g](cols)) < len(cols)]
-            z += [("baza", per, h)] + [("komp", per, h, c) for c in [*cols, *gr]]
+            z += [("baza", imya, per, h)] + [("komp", imya, per, h, c) for c in [*cols, *gr]]
     return z
 
 
+def urez_ryady(baza: dict) -> dict:
+    """{h: ряд цепочки на ленте урезанного пула 2026 года (2017 – 03.02.2026)}: ticker, date, tp, f, rv, loss — из задач ('baza', ·, 'Y2026', h)."""
+    out = {}
+    for (per, h), b in baza.items():
+        if per == "Y2026":
+            d = b["keys"].assign(f=np.asarray(b["f"], float))
+            out[h] = d.assign(loss=metr.qlike(d["f"], d["rv"]))[["ticker", "date", "tp", "f", "rv", "loss"]].sort_values(["ticker", "date"]).reset_index(drop=True)
+    return out
+
+
 def vklad_tablica(baza: dict, komp: list) -> pd.DataFrame:
-    """VKLAD_KOMPONENT: строки (вид, имя, срез, h): М17 без элемента, М17 Г6п, приращение (минус — элемент мешает), знак по порогу `EPS_VKLAD`."""
+    """VKLAD_KOMPONENT: строки (вид, имя, срез, h): М17 без элемента, М17 цепочки, приращение (минус — элемент мешает), знак по порогу `EPS_VKLAD`."""
     rows = []
     for (per, h), b in baza.items():
         res = [("gruppa" if x["imya"] in GRUPPY else "komponenta", x["imya"], x["m17"]) for x in komp if (x["per"], x["h"]) == (per, h)]
@@ -113,6 +140,6 @@ def vklad_tablica(baza: dict, komp: list) -> pd.DataFrame:
         for vid, imya, m in res:
             for srez, mb in m.items():
                 pr = mb - b["m17"][srez]
-                rows.append(dict(period=srez, h=h, vid=vid, imya=imya, m17_bez=mb, m17_g6p=b["m17"][srez], prirashchenie=pr, prirashchenie_pct=100 * pr / b["m17"][srez],
+                rows.append(dict(period=srez, h=h, vid=vid, imya=imya, m17_bez=mb, m17_cepochki=b["m17"][srez], prirashchenie=pr, prirashchenie_pct=100 * pr / b["m17"][srez],
                                  vyvod="нужен" if pr > EPS_VKLAD else ("мешает" if pr < -EPS_VKLAD else "не влияет")))
     return pd.DataFrame(rows)
