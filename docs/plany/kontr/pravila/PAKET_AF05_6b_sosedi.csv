@@ -1,2 +1,4 @@
 variant,otlichiya,S1_razr,S2_razr,S1_vorota,S2_vorota,opredelenie_razr
 AF05,(сам вариант),1.10771531,1.118535536,0.9207959924,1.157356802,s_dividendami
+AG11,ves.mnozhitel None→S1:2.0|S2:1.6,1.262371224,1.283101687,1.170732378,1.392283087,s_dividendami
+AG12,ves.mnozhitel None→2.0,1.262371224,1.333732038,1.170732378,1.483049852,s_dividendami

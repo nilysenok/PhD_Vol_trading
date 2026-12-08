@@ -87,9 +87,22 @@ def otkrytyj(kat, s1, s2, srez, isp):
     return ocenka_pary(zn(r1, "S1"), int(r1["sdelok_vsego_S1"]), zn(r2, "S2"), int(r2["sdelok_vsego_S2"]))
 
 
-def korr_otkrytogo(kat, s1, s2, rezhim, srez, kolonka="korrelyaciya"):
+def korr_odnogo(kat, vid, srez, isp):
+    """K45: пара из одного варианта (`--s1 X --s2 X`) — корреляция из столбца `korrelyaciya` выпущенного `VOROTA_<vid>.csv` (торговый ряд, по исполнению пары); исполнения S1 и S2
+    разные, файла, столбца или одной строки нет — NaN. Полного ряда (со ставкой) в файле ворот нет."""
+    p = Path(kat) / f"VOROTA_{vid}.csv"
+    if isp[0] != isp[1] or not p.exists():
+        return float("nan")
+    t = pd.read_csv(p)
+    x = t[(t["variant"] == vid) & (t["ispolnenie"] == isp[0]) & (t["srez"] == srez)] if "korrelyaciya" in t else t.iloc[0:0]
+    return float(x["korrelyaciya"].iloc[0]) if len(x) == 1 else float("nan")
+
+
+def korr_otkrytogo(kat, s1, s2, rezhim, srez, kolonka="korrelyaciya", isp=None):
     """Корреляция дневных рядов на открытом периоде из `PARA_<s1>_<s2>_korr_2226.csv` (его пишет `para_smesh_vorota`); `kolonka` — `korrelyaciya` (торговый ряд)
-    или `korrelyaciya_polnyj` (полный ряд со ставкой). Файла, столбца или строки нет — NaN."""
+    или `korrelyaciya_polnyj` (полный ряд со ставкой). Файла, столбца или строки нет — NaN. K45: пара из одного варианта и известное исполнение `isp` — из `VOROTA_<s1>.csv` (`korr_odnogo`)."""
+    if s1 == s2 and isp is not None:
+        return korr_odnogo(kat, s1, srez, isp) if kolonka == "korrelyaciya" else float("nan")
     p = Path(kat) / f"PARA_{s1}_{s2}_korr_2226.csv"
     if not p.exists():
         return float("nan")
@@ -105,10 +118,21 @@ def sobrat(kat, s1, s2, isp, razr):
         out[(RAZR, rezhim)] = razr(isp[rezhim])
         for srez in ("osnovnoj", "2022_2025"):
             row = otkrytyj(kat, s1, s2, srez, isp[rezhim])
-            row["korrelyaciya"] = korr_otkrytogo(kat, s1, s2, rezhim, srez)
-            row["korrelyaciya_polnyj"] = korr_otkrytogo(kat, s1, s2, rezhim, srez, "korrelyaciya_polnyj")
+            row["korrelyaciya"] = korr_otkrytogo(kat, s1, s2, rezhim, srez, isp=isp[rezhim])
+            row["korrelyaciya_polnyj"] = korr_otkrytogo(kat, s1, s2, rezhim, srez, "korrelyaciya_polnyj", isp[rezhim])
             out[(srez, rezhim)] = row
     return out
+
+
+NET_V_VOROTAH = "нет в файле ворот"
+
+
+def _kor(row, k, s1, s2):
+    """Строка корреляции: число, «не посчитано» или (K45, полный ряд пары из одного варианта) «нет в файле ворот»."""
+    z = row.get(k, float("nan"))
+    if z == z:
+        return f"{z:.3f}"
+    return NET_V_VOROTAH if s1 == s2 and k == "korrelyaciya_polnyj" else NE_POSCHITANO
 
 
 def _tablica(row, s1, s2, isp):
@@ -120,7 +144,7 @@ def _tablica(row, s1, s2, isp):
     st.append("отставание от цели, %:")
     for k, nazv, dec in pt.POKAZATELI[:4]:
         st.append(f"{'  ' + nazv:<20}{ch(row[f'otst_S1_{k}'], 1, 10)}{ch(row[f'otst_S2_{k}'], 1, 10)}")
-    kor = lambda k: NE_POSCHITANO if row.get(k, float("nan")) != row.get(k, float("nan")) else f"{row[k]:.3f}"
+    kor = lambda k: _kor(row, k, s1, s2)
     st += [f"{'мера пары, %':<20}{row['mera']:>10.1f}", f"{'планка':<20}{int(row['planka']):>10}", f"{'корреляция S1–S2':<20}{kor('korrelyaciya'):>20}",
            f"{'по полному ряду (со ставкой)':<30}{kor('korrelyaciya_polnyj'):>20}"]
     return st
@@ -181,7 +205,7 @@ def razrabotka_real(kat, s1, s2):
 def _shest_tablica(row, s1, s2, isp):
     """Шесть показателей обеих стратегий, мера, планка, корреляция (строки не шире 60)."""
     nz = {ZAKR: "зак.", SLED: "след."}
-    kor = lambda k: NE_POSCHITANO if row.get(k, float("nan")) != row.get(k, float("nan")) else f"{row[k]:.3f}"
+    kor = lambda k: _kor(row, k, s1, s2)
     st = [f"{'':<22}{'S1 ' + s1:>10}{'S2 ' + s2:>10}", f"{'исполнение':<22}{nz[isp[0]]:>10}{nz[isp[1]]:>10}"]
     st += [f"{nazv:<22}{ch(row[f'S1_{k}'], dec, 10)}{ch(row[f'S2_{k}'], dec, 10)}" for k, nazv, dec in pt.POKAZATELI]
     st += [f"{'сделок всего':<22}{row['sdelok_S1']:>10.0f}{row['sdelok_S2']:>10.0f}", f"{'мера пары, %':<22}{row['mera']:>10.1f}", f"{'планка':<22}{int(row['planka']):>10}",
@@ -189,13 +213,15 @@ def _shest_tablica(row, s1, s2, isp):
     return st
 
 
-SOSEDI = (("AC01", "AF05"), ("AD05", "AF05"), ("AD06", "I06"), ("AC01", "AC01"), ("AD06", "AD06"), ("AF05", "AF05"), ("I06", "I06"))   # K43: рядом с лучшей парой
+SOSEDI = (("AG12", "AG12"), ("AD06", "AF05"), ("AC01", "AF05"), ("AD06", "I06"), ("AC01", "AC01"), ("AD06", "AD06"), ("AF05", "AF05"), ("I06", "I06"))   # K45: рядом с лучшей парой
 
 
-def _otvechaet(so, vid):
-    """K43: пара из одного варианта отвечает правилу К-034, если S2 варианта прошёл разработку: Шарп S2 на разработке (`SVOD_OTKRYTIJ.csv`) > 0,5. (отвечает?, Шарп S2)."""
-    z = float(so.loc[so["variant"] == vid, "S2_sharpe_razr"].iloc[0])
-    return z > 0.5, z
+def _otvechaet(kat, vid, isp):
+    """K43/K45: пара из одного варианта отвечает правилу К-034, если ОБЕ стратегии варианта выполняют условия разработки: Шарп > 0,5 и сделок ≥ 50 — по строке варианта
+    `KRUG_N.csv` при исполнении пары (`Dannye.stroka`). (отвечает?, Шарп S2)."""
+    r = pt.Dannye(kat, vid).stroka(RAZR, isp)
+    ok = all(float(r[f"{s}_sharpe_izbytochnyj"]) > 0.5 and int(r[f"sdelok_vsego_{s}"]) >= 50 for s in ("S1", "S2"))
+    return ok, float(r["S2_sharpe_izbytochnyj"])
 
 
 def luchshaya(kat, out, s1, s2, sosedi=SOSEDI):
@@ -222,17 +248,17 @@ def luchshaya(kat, out, s1, s2, sosedi=SOSEDI):
         isp = ispolneniya(kat, a, b)["po_karte"]
         r = otkrytyj(kat, a, b, "osnovnoj", isp)
         zad = max(((s, k) for s in ("S1", "S2") for k in KEY), key=lambda sk: r[f"otst_{sk[0]}_{sk[1]}"])[0]
-        kor = korr_otkrytogo(kat, a, b, "po_karte", "osnovnoj")
+        kor = korr_otkrytogo(kat, a, b, "po_karte", "osnovnoj", isp=isp)
         st.append(f"{a + '/' + b:<14}{'/'.join({ZAKR: 'зак', SLED: 'сл'}[x] for x in isp):>8}{r['mera']:>10.1f}{int(r['planka']):>8}{zad:>8}"
                   f"{'—' if kor != kor else format(kor, '.3f'):>8}")
         if a == b:
-            odin.append((a, *_otvechaet(so, a)))
+            odin.append((a, *_otvechaet(kat, a, isp[0])))
     net = [f"{a} ({z:.2f})" for a, ok, z in odin if not ok]
     da = [f"{a} ({z:.2f})" for a, ok, z in odin if ok]
     md += ["Рядом — пары на 2022–03.02.2026 (исполнение по карточкам; зак = закрытие t, сл = следующий бар; «задаёт» — стратегия с наибольшим из восьми отставаний, т. е. с мерой пары; "
            "«корр.» — корреляция дневных рядов открытого периода, «—» — не посчитана):",
            *blokom(st), "",
-           "Пары из одного варианта — ворота варианта как есть. Правилу К-034 не отвечает пара, где одна из стратегий не прошла разработку (Шарп S2 на разработке ≤ 0,5 — в скобках): "
+           "Пары из одного варианта — ворота варианта как есть. Правилу К-034 не отвечает пара, где одна из стратегий не прошла условия разработки (Шарп > 0,5 и сделок ≥ 50 по `KRUG_N.csv` при исполнении пары; в скобках Шарп S2): "
            f"{', '.join(net) or 'таких нет'}. Отвечают: {', '.join(da) or 'таких нет'}.", "",
            f"Планка на разработке — выборка отбора {s1 if s1 == s2 else s1 + ' и ' + s2} (Шарп S1 {t.loc[RAZR, 'S1_sharpe_izbytochnyj']:.2f}, S2 "
            f"{t.loc[RAZR, 'S2_sharpe_izbytochnyj']:.2f} при пороге 0,5): не независимая проверка.", ""]
