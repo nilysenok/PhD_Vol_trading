@@ -6,7 +6,7 @@
 from . import ibs, kalendar, limit, maks_pozicij, shirota, sobytie, ves
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den")     # K49: + uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den", "maks_signalov_storony", "cel_storon", "povtor")     # K50: + maks_signalov_storony, cel_storon, povtor; K49: +uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 

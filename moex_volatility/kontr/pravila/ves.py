@@ -22,17 +22,19 @@ class Ves:
 
 
 DOPUSTIMO = {
-    "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
+    "ves.mnozhitel": "число > 1 (K39; только при `razryv_otkr.maks_signalov` или `impuls.maks_signalov`, K41: либо `maks_pozicij` дневного варианта; K50: либо `razryv_otkr.maks_signalov_storony` n — тогда mnozhitel · 2n ≤ 17; mnozhitel · maks_signalov (maks_pozicij) ≤ 17) — дневной результат и экспозиция бумаги "
                      "(позиция, доход, комиссия, столбцы дохода и комиссии сделок) умножаются на mnozhitel до расчёта показателей; K49: при ves.po_sile ключ можно опустить (1) — размер только по силе сигнала",
     **vps.DOPUSTIMO,
 }
 
 
 def maks_signalov(p):
-    """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); у дневного варианта (без блоков, K41) — его `maks_pozicij`; None — поля нет."""
+    """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); у дневного варианта (без блоков, K41) — его `maks_pozicij`; None — поля нет.
+    K50: у `razryv_otkr.maks_signalov_storony` n — 2n (в день могут идти n покупок и n продаж): условие загрузки `mnozhitel · 2n ≤ 17`."""
     for b in (p.razryv_otkr, p.impuls):
         if b is not None:
-            return b.maks_signalov
+            n = getattr(b, "maks_signalov_storony", None)
+            return b.maks_signalov if n is None else 2 * n
     return p.maks_pozicij
 
 
