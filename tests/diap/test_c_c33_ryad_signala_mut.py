@@ -37,6 +37,12 @@ MUTANTY = {  # имя: (замена в c_ryad_signala, тесты, один и�
     "M6_bumaga_bez_bara_nolem": (("m = np.nanmean(rm[:, ostalnye], axis=1)", "m = np.mean(np.nan_to_num(rm[:, ostalnye], nan=0.0), axis=1)"),
                                  {"propusk_bara"}),
     "M10_sobytie_bez_usloviya_pc": (("sobytie = (pc <= X) & (X < x)", "sobytie = X < x"), {"sobytie"}),
+    # Ц43в: четыре ошибки из вердикта П23, не меняющие число кандидата К2
+    "P23_1_pervoe_izmenenie_nulem": (("np.concatenate([[np.nan], np.diff(np.log(c))])", "np.concatenate([[0.0], np.diff(np.log(c))])"),
+                                     {"pervoe_izmenenie"}),
+    "P23_2a_nestrogij_proboj_X_le_x": (("sobytie = (pc <= X) & (X < x)", "sobytie = (pc <= X) & (X <= x)"), {"sobytie"}),
+    "P23_2b_nestrogoe_predydushchee": (("sobytie = (pc <= X) & (X < x)", "sobytie = (pc < X) & (X < x)"), {"sobytie"}),
+    "P23_4_sila_edinica": (("sila = np.where(sobytie, x - X, -1.0)", "sila = np.where(sobytie, 1.0, -1.0)"), {"sobytie"}),
     "M11_klyuch_kesha_bez_zakrytij": (('h.update(np.ascontiguousarray(b["close"].to_numpy(np.float64)).tobytes())', "pass"), {"kesh"}),
 }
 

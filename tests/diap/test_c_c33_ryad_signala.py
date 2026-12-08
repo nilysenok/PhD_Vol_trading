@@ -158,6 +158,21 @@ def prov_propusk_bara(RSm):
     np.testing.assert_allclose(x["C"], c + np.array([0, 0, L, L]) - np.array([0, L / 2, L / 2, 1.5 * L]), atol=1e-12)
 
 
+def prov_pervoe_izmenenie(RSm):
+    # Ц43в (П23, ошибка 1): у первого бара бумаги изменения нет — бумага в среднее этого момента НЕ входит (не «ноль»).
+    # A стартует позже: бары на моментах 1, 2 (100, 110); B: 50, 50, 55 (моменты 0..2); C: 10, 11, 11.
+    # Изменения ln: A: [м1 —, м2 L]; B: [—, 0, L]; C: [—, L, 0]. Индекс B (A, C): м1 — A первая (не входит), C: L → L (с нулём A было бы L/2);
+    # м2: (L + 0)/2 = L/2 → накоплено 0, L, 1,5L; x_B = b + [0, 0, L] − [0, L, 1,5L] = b + [0, −L, −L/2].
+    # Индекс C (A, B): м1 — только B: 0 (A не входит); м2: (L + L)/2 = L → 0, 0, L; ln close C = c + [0, L, L]; x_C = c + [0, L, L] − [0, 0, L] = c + [0, L, 0].
+    # Индекс A (B, C): м1: (0 + L)/2 = L/2; м2: (L + 0)/2 = L/2 → 0, L/2, L; x_A (м1, м2) = a + [−L/2, 0] (ln 110 = a + L).
+    r = mini({"A": [100, 110], "B": [50, 50, 55], "C": [10, 11, 11]}, momenty={"A": [1, 2]})
+    a, b, c = math.log(100), math.log(50), math.log(10)
+    x = RSm.ryady(r, 0)
+    np.testing.assert_allclose(x["B"], b + np.array([0, -L, -L / 2]), atol=1e-12)
+    np.testing.assert_allclose(x["C"], c + np.array([0, L, 0]), atol=1e-12)
+    np.testing.assert_allclose(x["A"], a + np.array([-L / 2, 0]), atol=1e-12)
+
+
 def prov_noch(RSm):
     # Моменты: день 1 — 10:00, 10:10; день 2 — 10:00. A: 100, 100, 110; B и C — 50 и 10 без движения. Изменение A через ночь (100 → 110, L)
     # входит в индекс B и C в момент первого бара дня 2: индекс B = (L + 0)/2 = L/2 → x_B = b − [0, 0, L/2]. Индекс A — нули: x_A = ln close A.
@@ -249,7 +264,7 @@ def prov_kesh(RSm):
 
 
 PROVERKI = {"izvestnyj_ryad": prov_izvestnyj_ryad, "sdvig": prov_sdvig, "bumaga_ne_v_svoem_indekse": prov_bumaga_ne_v_svoem_indekse,
-            "propusk_bara": prov_propusk_bara, "noch": prov_noch, "urovni_proshlogo_dnya": prov_urovni_proshlogo_dnya, "sobytie": prov_sobytie,
+            "propusk_bara": prov_propusk_bara, "pervoe_izmenenie": prov_pervoe_izmenenie, "noch": prov_noch, "urovni_proshlogo_dnya": prov_urovni_proshlogo_dnya, "sobytie": prov_sobytie,
             "cena_i_ryad_rashodyatsya": prov_cena_i_ryad_rashodyatsya, "zaglyadyvanie": prov_zaglyadyvanie, "kesh": prov_kesh}
 
 
