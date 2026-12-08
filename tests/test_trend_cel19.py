@@ -282,7 +282,7 @@ def test_reestr_first_2067_rows_are_those_of_commit_5d67f1ef9_and_circle19_is_ap
     assert list(d19["name"]) == [p.name for p in G19.krug19()] and list(d19["num"]) == list(range(len(d_prev) + 1, len(d_prev) + len(d19) + 1))
     assert d19[["ret_k", "tpy_k", "mera_k", "K_k", "dd_port", "wr_t"]].notna().all().all() and (d19["krug"] == 19).all()
     assert set(d19["fam"]) == set(G19.FAMILY_RU19) | {f + "0" for f in G19.FAMILY_RU19}                    # «NA» прочитано как семейство, а не как пропуск pandas
-    assert d19["fam"].notna().all() and not pd.read_csv(R.REESTR)["fam"].tail(38).notna().all()          # без `NA_TOKENS` семейство NA терялось
+    assert d19["fam"].notna().all() and not (raw19 := pd.read_csv(R.REESTR).query("krug == 19")["fam"]).notna().all() and len(raw19) == len(d19)          # строки круга 19 — по столбцу `krug`, не хвостом файла; без `NA_TOKENS` семейство NA терялось
 
 
 def test_check19_is_green_and_every_mutant_in_registry_is_caught():
