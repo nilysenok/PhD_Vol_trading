@@ -17,6 +17,7 @@ from . import cel_posle as cpo, mediana_razryva as mr, oborot_rang as orn, ves_s
 from . import dolya_oborota as dob, obshchee_k53 as ob53, sila_atr as sa, sila_mad as sm, za_diapazon as zd      # K53
 from . import porog_likvid as pl                                         # K54
 from . import pered as pr, rynok_bar1 as rb1, zapas_do_celi as zdc       # K55
+from . import cel2 as c2, ves_dnya as vd2                                # K56
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon", *ob53.NOVYE_SILY)      # K48: + diapazon (только S1); K53: + atr, z_mad, polosa_mad
@@ -62,6 +63,7 @@ class RazryvOtkr:
     rynok_bar1: Optional[str] = None        # K55: null | protiv | po | otn_protiv — первый бар остального рынка (`rynok_bar1.py`; в хэш при null не входит)
     pered: Optional[pr.Pered] = None        # K55: null | {vid, dnej, znak, porog} — движение бумаги перед разрывом (`pered.py`; в хэш при null не входит)
     zapas_do_celi: Optional[float] = None   # K55: null | x, % — запас до цели от цены входа не меньше x (`zapas_do_celi.py`; в хэш при null не входит)
+    cel2: Optional[c2.Cel2] = None          # K56: null | {dolya, cel} — выход в два приёма: доля на цели cel, остаток на дальней цели либо на закрытии дня (`cel2.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -79,7 +81,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -118,6 +120,7 @@ def proverit(p, imya, v):
     sa.proverit(p, r, d, v), sm.proverit(p, r, d, v), dob.proverit(p, r, d, v), zd.proverit(p, r, d, v)      # K53
     pl.proverit(p, r, d, v)      # K54
     rb1.proverit(p, r, d, v), pr.proverit(p, r, d, v), zdc.proverit(p, r, d, v)      # K55
+    c2.proverit(p, r, d, v)      # K56
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -296,6 +299,9 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         hit = urovni(vh, ie, x, s, U, W, sdvig_U) if r.cel_posle is None else cpo.urovni(urovni, vh, d, k, ie, x, s, U, W, sdvig_U, r.cel_posle, vh.o[f], cp)      # K51: смена уровня цели с бара `vremya`
         if hit is None and r.uderzhanie_dnej is not None:            # K49: цель не достигнута — позиция держится до D+n (`uderzhanie.py`)
             *hit, zanyato = uz.derzhat(vh, d, k, s, U, r.uderzhanie_dnej, urovni)
+        if r.cel2 is not None:                                       # K56: выход в два приёма (`cel2.py`); сделка одна, записей две (вторая — продолжение)
+            out.extend(c2.razbit(vh, ie, vh.o[ie] if pe is None else pe, x, s, hit, c2.uroven2(vh.o[f], cp, r.cel2), r.cel2.dolya, urovni))
+            continue
         if hit is not None:
             ix, px = hit
         out.append((ie, vh.o[ie] if pe is None else pe, ix, px, s))
@@ -330,4 +336,5 @@ def baru(ist, sid, p, es, bumagi, comm, razgon, div, den, pa_pb):
     chislo = chislo_signalov(ist, p, div, den, ind) if r.maks_signalov is not None else None
     if r.maks_signalov_storony is not None:                          # K50: счёт по сторонам
         chislo = os_.chislo(signal, napravleniya, ist, p, div, den, ind)
-    return vn.baru(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo))
+    schet = lambda vh, d, dop, e, rz: sdelki(vh, d, dop, p, e, rz, ind, chislo)
+    return (vd2.baru if vd2.nuzhen(p) else vn.baru)(ist, p, es, bumagi, comm, razgon, div, den, pa_pb, schet)      # K56: вес по дню (`ves.na_den`, `ves.posle`) — счёт в три прохода (`ves_dnya.py`)

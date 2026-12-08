@@ -141,6 +141,7 @@ def raschet(vh, sdelki, comm):
     dv = np.zeros(n) if vh.dv is None else vh.dv
     for ie, pe, ix, px, s, *vv in sdelki:
         w = vv[0] if vv else 1.0                                     # K49: размер сделки `ves.po_sile` (шестой элемент); без него — 1
+        prod = len(vv) > 1 and vv[1]                                 # K56: седьмой элемент True — вторая часть сделки `cel2` (тот же вход; строка сделки — прежняя, доход и комиссия складываются)
         kon = n - 1 if ix is None else ix
         g = 0.0
         for b in range(ie, kon + 1):
@@ -149,11 +150,18 @@ def raschet(vh, sdelki, comm):
             x = s * np.log(konec / nach) + (s * dv[b] if b > ie else 0.0)
             gro[b] += w * x
             g += w * x
-        pos[ie:(n if ix is None else ix)] = w * s
+        if prod:
+            pos[ie:(n if ix is None else ix)] += w * s
+        else:
+            pos[ie:(n if ix is None else ix)] = w * s
         kom[ie] += w * comm
         if ix is not None:
             kom[ix] += w * comm
-        tr.append((ie, float(s), g, w * comm * (1 if ix is None else 2)))
+        kk = w * comm * (1 if ix is None else 2)
+        if prod:
+            tr[-1] = (ie, float(s), tr[-1][2] + g, tr[-1][3] + kk)
+        else:
+            tr.append((ie, float(s), g, kk))
     return pos, gro, kom, np.array(tr, dtype=np.float64).reshape(-1, 4)
 
 
