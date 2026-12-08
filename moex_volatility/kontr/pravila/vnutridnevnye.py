@@ -121,6 +121,12 @@ def dopusk(ist, vh, tiker, p, div, den):
     if r is not None and r.porog_likvid is not None:                                        # K54: ранг оборота бумаги (тикер известен только здесь) — в кэш ряда для `porog_likvid.signal`
         from . import porog_likvid
         porog_likvid.zapomnit(ist, vh, tiker, p, div, den)
+    if r is not None and (r.rynok_bar1 is not None or r.pered is not None):                 # K55: отбор по первому бару рынка и по движению перед разрывом (допуск баров, после maks_signalov)
+        from . import pered, rynok_bar1                                                     # локально: модули импортируют этот
+        if r.rynok_bar1 is not None:
+            rn = rn & rynok_bar1.maska(ist, vh, tiker, p, div, den)
+        if r.pered is not None:
+            rn = rn & pered.maska_bar(vh, r.pered)
     return ok_l & rn, ok_s & rn
 
 
