@@ -65,13 +65,10 @@ def test_povtor_pobajtno(tmp_path):
     assert _sobrat(tmp_path, "a") == _sobrat(tmp_path, "b")
 
 
-RYADOM = ["AG11/AG11", "AG12/AG12", "AD06/AF05", "AC01/AF05", "AD06/I06", "AC01/AC01", "AD06/AD06", "AF05/AF05", "I06/I06"]
-
-
-def test_nastoyashchaya_luchshaya_pomecheny_pary_i_podpis():
-    """K45: выпущенный `PARA_LUCHSHAYA.md` — по содержимому: пара из заголовка = параметры пересборки (`PARA_<s1>_<s2>.csv`), пометки «отвечает» выводятся из `KRUG_N.csv`,
-    таблица «рядом» — девять пар, корреляция пары из одного варианта — из `VOROTA_<id>.csv`. Только выпущенные файлы, открытый период не читается."""
-    md = (PRAVILA / "PARA_LUCHSHAYA.md").read_text(encoding="utf-8")
+def proverit_luchshuyu(md):
+    """K45/K45b: `PARA_LUCHSHAYA.md` — по содержимому: пара из заголовка = параметры пересборки (`PARA_<s1>_<s2>.csv`), пометки «отвечает» выводятся из `KRUG_N.csv`,
+    таблица «рядом» = лучшая пара + константа `para_smesh.SOSEDI` без неё, в её порядке, только с файлами ворот; корреляция пары из одного варианта — из `VOROTA_<id>.csv`.
+    Только выпущенные файлы, открытый период не читается."""
     m = re.match(r"# Лучшая пара по правилу К-034: S1 (\S+) \+ S2 (\S+)\n", md)
     assert m, "заголовок"
     s1, s2 = m.groups()
@@ -79,7 +76,8 @@ def test_nastoyashchaya_luchshaya_pomecheny_pary_i_podpis():
     assert set(t.s1) == {s1} and set(t.s2) == {s2} and (PRAVILA / f"VOROTA_{s1}.csv").exists()          # параметры пересборки = пара из заголовка
     assert f"выборка отбора {s1 if s1 == s2 else s1 + ' и ' + s2} (Шарп S1" in md and "выборка отбора I06" not in md
     stroki = [s for s in bloki(md) if "/" in s.split()[0] and s.split()[0] != "S1/S2"]
-    assert [s.split()[0] for s in stroki][0] == f"{s1}/{s2}" and [s.split()[0] for s in stroki] == RYADOM
+    ryadom = [f"{s1}/{s2}"] + [f"{a}/{b}" for a, b in pm.SOSEDI if (a, b) != (s1, s2) and all((PRAVILA / f"VOROTA_{x}.csv").exists() for x in (a, b))]
+    assert [s.split()[0] for s in stroki][0] == f"{s1}/{s2}" and [s.split()[0] for s in stroki] == ryadom
     odin = [a for a, b in (s.split("/") for s in (x.split()[0] for x in stroki)) if a == b]
     ok = {a: pm._otvechaet(PRAVILA, a, pm.ispolneniya(PRAVILA, a, a)["po_karte"][0]) for a in odin}
     net = ", ".join(f"{a} ({z:.2f})" for a, (o, z) in ok.items() if not o) or "таких нет"
@@ -89,3 +87,7 @@ def test_nastoyashchaya_luchshaya_pomecheny_pary_i_podpis():
     k = [x for x in stroki if x.startswith("AG11/AG11")][0].split()
     assert k[-1] == "0.901" and "не посчитано" in md and "нет в файле ворот" in md   # корреляция из ворот; разработка посчитана, полный ряд — нет в файле
     assert all(len(s) <= 60 for s in bloki(md))
+
+
+def test_nastoyashchaya_luchshaya_pomecheny_pary_i_podpis():
+    proverit_luchshuyu((PRAVILA / "PARA_LUCHSHAYA.md").read_text(encoding="utf-8"))
