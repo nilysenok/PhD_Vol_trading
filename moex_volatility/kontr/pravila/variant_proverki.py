@@ -3,10 +3,12 @@
 `proverit_dop` — допуски `dop.*` (прежние `rezhim_vol_*`, `serija` без изменений; новые `ibs`, `shirota`); `ochistit` — убирает из описания варианта (и хэша) новые поля со значением `null`,
 чтобы хэши прежних вариантов не менялись: `dop.obem_z`, `dop.ibs`, `dop.shirota`, `razryv_otkr.maks`, `razryv_otkr.stop`.
 """
-from . import ibs, kalendar, limit, maks_pozicij, shirota, sobytie, ves
+from . import ibs, kalendar, limit, maks_pozicij, obshchee_k54 as ok54, shirota, sobytie, ves
+
+s_faylom = ok54.s_faylom        # K54: хэш файла фактов запрета коротких для блоков `polosa_chas`, `polosa_den` (`variant.hesh`)
 
 NULEVYE_DOP = ("obem_z", "ibs", "shirota", "sobytie")
-NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den", "maks_signalov_storony", "cel_storon", "povtor", "cel_posle", "oborot_rang", "mediana_maks", "dolya_oborota", "za_diapazon")     # K53: + dolya_oborota, za_diapazon; K51: + cel_posle, oborot_rang, mediana_maks; K50: + maks_signalov_storony, cel_storon, povtor; K49: +uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
+NULEVYE_RAZRYV = ("maks", "stop", "maks_signalov", "otnositelno_indeksa", "otn_10", "vnutri", "podtverzhdenie", "obem_otkr", "vchera", "vchera_sigma", "ili", "limit", "pereryv", "bez_otsechki", "zapret_korotkih", "porog_storon", "filtr_dlinnyh", "uderzhanie_dnej", "vtoroj_den", "maks_signalov_storony", "cel_storon", "povtor", "cel_posle", "oborot_rang", "mediana_maks", "dolya_oborota", "za_diapazon", "porog_likvid")     # K54: + porog_likvid; K53: + dolya_oborota, za_diapazon; K51: + cel_posle, oborot_rang, mediana_maks; K50: + maks_signalov_storony, cel_storon, povtor; K49: +uderzhanie_dnej, vtoroj_den; K41: + vnutri; K42: + podtverzhdenie; K44: + obem_otkr, vchera, vchera_sigma; K46: + ili; K47: + limit, pereryv, bez_otsechki; K48: + zapret_korotkih, porog_storon, filtr_dlinnyh
 NULEVYE_IMPULS = ("maks_signalov",)                           # K39
 DOPUSTIMO = {**limit.DOPUSTIMO, **sobytie.DOPUSTIMO, **ves.DOPUSTIMO, **maks_pozicij.DOPUSTIMO}      # K37, K39, K41: описания новых полей (подмешиваются в `variant.DOPUSTIMO`)
 
@@ -23,7 +25,7 @@ def proverit_dop(p, imya, v):
     shirota.proverit(p, imya, v)
     sobytie.proverit(p, imya, v)       # K37
     limit.proverit(p, imya, v)         # K37: `vhod_limit` — поле набора правил, допуски проверяются здесь же
-    ves.proverit(p, imya, v)           # K39: `ves` — поле набора правил
+    (ok54.proverit_ves if ok54.blok(p) is not None else ves.proverit)(p, imya, v)           # K39: `ves` — поле набора правил; K54: у блоков `polosa_chas`, `polosa_den` — своя проверка (`ves.py` блоков не знает)
     maks_pozicij.proverit(p, imya, v)  # K41: `maks_pozicij` — поле набора правил
     v(p.napravleniya != "korotkie" or p.razryv_otkr is not None, f"{imya}.napravleniya: korotkie только при блоке razryv_otkr")      # K47
 

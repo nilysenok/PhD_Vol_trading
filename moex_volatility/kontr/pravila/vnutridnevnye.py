@@ -16,7 +16,7 @@ SUTKI = 86400 * 10 ** 9
 MINUTA = 60 * 10 ** 9
 MIN_BAROV = 10                              # день короче — сигнала нет
 NACHALO, KONEC = 9 * 60 + 50, 19 * 60       # основная сессия: начало бара в [09:50, 19:00)
-BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj", "shok")      # K35: + impuls, lozhnyj_proboj; K46: + shok
+BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj", "shok", "polosa_chas", "polosa_den")      # K35: + impuls, lozhnyj_proboj; K46: + shok; K54: + polosa_chas, polosa_den
 VNUTRIDNEVNYE = BLOKI[2:]                   # блоки на 10-минутных барах (`den = osnovnaya` обязателен)
 
 
@@ -118,6 +118,9 @@ def dopusk(ist, vh, tiker, p, div, den):
     if r is not None and r.dolya_oborota is not None:                                       # K53: оборот первого бара известен только здесь (тикер) — в кэш ряда для `dolya_oborota.s_vesom`
         from . import dolya_oborota
         dolya_oborota.zapomnit(vh, tiker)
+    if r is not None and r.porog_likvid is not None:                                        # K54: ранг оборота бумаги (тикер известен только здесь) — в кэш ряда для `porog_likvid.signal`
+        from . import porog_likvid
+        porog_likvid.zapomnit(ist, vh, tiker, p, div, den)
     return ok_l & rn, ok_s & rn
 
 

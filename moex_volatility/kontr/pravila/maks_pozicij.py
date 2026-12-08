@@ -23,7 +23,7 @@ def proverit(p, imya, v):
         return
     d = f"{imya}.maks_pozicij"
     v(not isinstance(m, bool) and m >= 1, f"{d}: {m!r} (нужно целое ≥ 1)")
-    bloki = [b for b in ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj") if getattr(p, b) is not None]
+    bloki = [b for b in ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj", "polosa_chas", "polosa_den") if getattr(p, b) is not None]
     v(not bloki, f"{d}: только для дневных вариантов, не определено с блоками {', '.join(bloki)}")
     v(p.ansambl is None and p.vhod_limit is None, f"{d}: не определено вместе с ansambl и vhod_limit")
     v(p.tf_vhoda == "1d", f"{d}: только tf_vhoda = 1d")

@@ -1,0 +1,22 @@
+{
+  "id": "AO04",
+  "opisanie": "AO04 (polosa_chas): одиночный выход за часовую полосу, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 z, S2 polosa; okno 40 часовых баров; порог 2,5 обе стороны; cel 0,5; s 10:00, po 16:00; maks_signalov 2; zapret_korotkih",
+  "semejstvo": "polosa_chas",
+  "ogovorka": "вариант одиночного выхода за часовую полосу: см. оговорку KARTOCHKA_37",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "polosa_chas": {"sila": "z", "okno": 40, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.5}, "cel": 0.5, "s": "10:00", "po": "16:00", "maks_signalov": 2, "zapret_korotkih": true},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "polosa_chas": {"sila": "polosa", "okno": 40, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.5}, "cel": 0.5, "s": "10:00", "po": "16:00", "maks_signalov": 2, "zapret_korotkih": true},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

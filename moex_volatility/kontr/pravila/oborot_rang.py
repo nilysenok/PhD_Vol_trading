@@ -59,11 +59,15 @@ def mera_bumagi(dni, oborot_, okno, sutki):
 
 
 def tablica(ist, p, div, den):
-    """(сутки всех бумаг по возрастанию, bool (число суток, 17): допуск бумаги по рангу). Один расчёт на источник: кэш на ряде первой имеющейся бумаги."""
+    """(сутки всех бумаг по возрастанию, bool (число суток, 17): допуск бумаги по рангу) для `razryv_otkr.oborot_rang`; расчёт — `tablica_po`."""
+    return tablica_po(ist, p, div, den, p.razryv_otkr.oborot_rang)
+
+
+def tablica_po(ist, p, div, den, o):
+    """То же по заданному правилу ранга o (`OborotRang`); K54: этим же кодом ранг считает `porog_likvid`. Один расчёт на источник: кэш на ряде первой имеющейся бумаги."""
     imeyutsya = set(ist.tikery(p.tf_vhoda, den))
     est = [t for t in BUMAGI if t in imeyutsya]
     ryady = {t: ist.ryad(p.tf_vhoda, p.sessii, t, div, den) for t in est}
-    o = p.razryv_otkr.oborot_rang
 
     def schet():
         dn = {t: oborot_dnej(r, t) for t, r in ryady.items()}

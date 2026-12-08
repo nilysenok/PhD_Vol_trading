@@ -81,7 +81,7 @@ def svyazi(p):
     сигналов по 17 бумагам отдельным проходом) читается так: из результата убирается бумага X, фильтр дня не пересчитывается — портфель из 16 при том же счёте по 17."""
     out = [("parametry", p.parametry.rezhim != "postoyannye"), ("rang", p.rang is not None), ("otbor.n_sil", p.otbor.n_sil is not None),
            ("otbor.pribylnost", p.otbor.pribylnost is not None), ("otbor.oborot", getattr(p.otbor, "oborot", None) is not None)]
-    out += [(f"{b}.maks_signalov", False) for b in ("razryv_otkr", "impuls") if getattr(getattr(p, b, None), "maks_signalov", None) is not None]
+    out += [(f"{b}.maks_signalov", False) for b in ("razryv_otkr", "impuls", "polosa_chas", "polosa_den") if getattr(getattr(p, b, None), "maks_signalov", None) is not None]
     return out
 
 

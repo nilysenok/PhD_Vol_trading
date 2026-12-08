@@ -1,5 +1,4 @@
 """K13: описание варианта (пара правил S1 + S2). Неизменяемые структуры, чтение из JSON карточки, проверка допустимых значений.
-
 Карточка — `docs/plany/kontr/pravila/varianty/<id>.json`: {"id", "opisanie", "semejstvo", "ogovorka", "S1": {...}, "S2": {...}}.
 Точные определения каждого поля — `docs/plany/kontr/pravila/DVIZHOK.md`; допустимые значения — `DOPUSTIMO` ниже (`opisanie_poley()`).
 Неизвестный ключ, неверный тип или значение вне допуска — `VariantOshibka` (молчаливых умолчаний для лишних ключей нет).
@@ -9,7 +8,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, shok as sk, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu, zapret_korotkih as zk
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, polosa_chas as pc, polosa_den as pdn, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, shok as sk, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu, zapret_korotkih as zk
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -28,8 +27,7 @@ BUMAGI = ("AFLT", "ALRS", "HYDR", "IRAO", "LKOH", "LSRG", "MGNT", "MOEX", "MTLR"
           "TATN", "VTBR")      # 17 бумаг диссертации, порядок как в strategies_walkforward.TICKERS; при равной силе сигнала раньше — выше
 
 
-class VariantOshibka(ValueError):
-    pass
+class VariantOshibka(ValueError): pass
 
 
 @dataclass(frozen=True)
@@ -171,6 +169,8 @@ class Pravila:
     impuls: Optional[ip.Impuls] = None      # K35: null | импульс первых часов (`impuls.py`); в хэш при null не входит
     lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
     shok: Optional[sk.Shok] = None          # K46: null | выброс 10-минутного бара (`shok.py`); в хэш при null не входит
+    polosa_chas: Optional[pc.PolosaChas] = None  # K54: null | одиночный выход за часовую полосу (`polosa_chas.py`); в хэш при null не входит
+    polosa_den: Optional[pdn.PolosaDen] = None   # K54: null | одиночный выход за дневную полосу (`polosa_den.py`); в хэш при null не входит
     vhod_limit: Optional[lm.VhodLimit] = None  # K37: null | лимитный вход дневного автомата (`limit.py`); в хэш при null не входит
     ves: Optional[vs.Ves] = None            # K39: null | размер сделки в mnozhitel раз больше рукава 1/17 (`ves.py`); в хэш при null не входит
     maks_pozicij: Optional[int] = None      # K41: null | не больше стольких открытых сделок стратегии (дневные варианты, `maks_pozicij.py`); в хэш при null не входит
@@ -238,7 +238,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **sk.DOPUSTIMO, **vp.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **sk.DOPUSTIMO, **pc.DOPUSTIMO, **pdn.DOPUSTIMO, **vp.DOPUSTIMO})
 
 
 def _znach(tip, v, put):
@@ -303,7 +303,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v), ob.proverit(p, imya, _v), sk.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v), ob.proverit(p, imya, _v), sk.proverit(p, imya, _v), pc.proverit(p, imya, _v), pdn.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -473,7 +473,7 @@ def _bez_novyh_umolchanij(d):
 
 def hesh(v):
     """sha256 описания (канонический JSON) — для ключей кэша и записи в отчёты. Поля K16 со значением по умолчанию в хэш не входят."""
-    return hashlib.sha256(json.dumps(zk.s_faylom(v, _bez_novyh_umolchanij(v_slovar(v))), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()      # K48: + хэш файла фактов при zapret_korotkih
+    return hashlib.sha256(json.dumps(vp.s_faylom(v, zk.s_faylom(v, _bez_novyh_umolchanij(v_slovar(v)))), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()      # K48: + хэш файла фактов при zapret_korotkih
 
 
 def puti(cls=Pravila, prefiks=""):

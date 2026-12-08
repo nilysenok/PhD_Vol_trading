@@ -32,7 +32,7 @@ DOPUSTIMO = {
 def maks_signalov(p):
     """`maks_signalov` блока набора правил (`razryv_otkr` либо `impuls`); у дневного варианта (без блоков, K41) — его `maks_pozicij`; None — поля нет.
     K50: у `razryv_otkr.maks_signalov_storony` n — 2n (в день могут идти n покупок и n продаж): условие загрузки `mnozhitel · 2n ≤ 17`."""
-    for b in (p.razryv_otkr, p.impuls):
+    for b in (p.razryv_otkr, p.impuls, p.polosa_chas, p.polosa_den):          # K54b: + блоки `polosa_chas`, `polosa_den` (поля `maks_signalov_storony` у них нет)
         if b is not None:
             n = getattr(b, "maks_signalov_storony", None)
             return b.maks_signalov if n is None else 2 * n

@@ -1,0 +1,22 @@
+{
+  "id": "AO09",
+  "opisanie": "AO09 (polosa_den): одиночный выход за дневную полосу, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 z (cel 0,5), S2 polosa (cel null); okno 20; пороги покупки 2,5, продажи 2,0; dnej 5; maks_signalov 2; zapret_korotkih",
+  "semejstvo": "polosa_den",
+  "ogovorka": "вариант одиночного выхода за дневную полосу: см. оговорку KARTOCHKA_37",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "polosa_den": {"sila": "z", "okno": 20, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "dnej": 5, "cel": 0.5, "maks_signalov": 2, "zapret_korotkih": true},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "polosa_den": {"sila": "polosa", "okno": 20, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "dnej": 5, "cel": null, "maks_signalov": 2, "zapret_korotkih": true},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

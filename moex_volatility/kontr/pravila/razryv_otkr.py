@@ -15,6 +15,7 @@ from . import uderzhanie as uz, ves_po_sile as vps, vtoroj_den as vd     # K49
 from . import odin_storony as os_, povtor as pv                          # K50
 from . import cel_posle as cpo, mediana_razryva as mr, oborot_rang as orn, ves_storon as vst      # K51
 from . import dolya_oborota as dob, obshchee_k53 as ob53, sila_atr as sa, sila_mad as sm, za_diapazon as zd      # K53
+from . import porog_likvid as pl                                         # K54
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon", *ob53.NOVYE_SILY)      # K48: + diapazon (только S1); K53: + atr, z_mad, polosa_mad
@@ -56,6 +57,7 @@ class RazryvOtkr:
     mediana_maks: Optional[float] = None    # K51: null | k — сделки дня только при |медиана g / σ по 17 бумагам| ≤ k (`mediana_razryva.py`; в хэш при null не входит)
     dolya_oborota: Optional[dob.DolyaOborota] = None  # K53: null | {kapital_mln, dolya} — размер сделки ограничен долей оборота первого бара (`dolya_oborota.py`; в хэш при null не входит)
     za_diapazon: Optional[str] = None       # K53: null | obe | dlinnye — открытие за вчерашним диапазоном (`za_diapazon.py`; в хэш при null не входит)
+    porog_likvid: Optional[pl.PorogLikvid] = None  # K54: null | {okno, luchshie, dlinnye, korotkie} — пороги сторон для наиболее ликвидных бумаг (`porog_likvid.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -73,7 +75,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -110,6 +112,7 @@ def proverit(p, imya, v):
     os_.proverit(r, d, v, p), pv.proverit(r, d, v)  # K50
     cpo.proverit(p, r, d, v), orn.proverit(p, r, d, v), mr.proverit(p, r, d, v)      # K51
     sa.proverit(p, r, d, v), sm.proverit(p, r, d, v), dob.proverit(p, r, d, v), zd.proverit(p, r, d, v)      # K53
+    pl.proverit(p, r, d, v)      # K54
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -201,6 +204,7 @@ def chislo_signalov(ist, p, div, den, ind):
     for t in (b for b in BUMAGI if b in est):
         vh = ist.ryad(p.tf_vhoda, p.sessii, t, div, den)
         d = vn.Dni(vh)
+        pl.zapomnit(ist, vh, t, p, div, den)                         # K54: ранг оборота бумаги (`porog_likvid`; null — ничего)
         dl, kr = signal(vh, d, r, ind)
         dl = napravleniya(p, dl, kr)[0]                              # K47: `korotkie` убирает длинные из счёта (короткие — условием ниже, как прежде)
         for x in vh.t[d.nach[(dl | (kr & (p.napravleniya != "dlinnye"))) & (d.baru >= vn.MIN_BAROV)]] // vn.SUTKI:

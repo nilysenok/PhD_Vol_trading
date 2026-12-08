@@ -21,8 +21,9 @@ DO_KRUGA = 19
 NAZVANIYA = {"cena": "собственная цена", "indeks": "отставание от индекса", "beta_indeks": "бета к индексу", "otrasl": "отрасль",
              "korzina": "корзина 16 бумаг", "nedelya": "недельные бары", "rang": "ранг", "razryv_div": "дивидендный разрыв",
              "nochnoj": "ночной возврат", "razryv_otkr": "разрыв на открытии", "impuls": "импульс первого часа", "obem": "объёмная кульминация",
-             "lozhnyj_proboj": "ложный пробой уровня", "ibs": "положение закрытия", "shirota": "широта рынка", "sborka": "сборка"}
-BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj")
+             "lozhnyj_proboj": "ложный пробой уровня", "polosa_chas": "одиночный выход за часовую полосу",
+             "polosa_den": "одиночный выход за дневную полосу", "ibs": "положение закрытия", "shirota": "широта рынка", "sborka": "сборка"}
+BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj", "polosa_chas", "polosa_den")      # K54b: + блоки круга 37
 DOP_SEMEJSTVA = (("obem_z", "obem"), ("ibs", "ibs"), ("shirota", "shirota"))   # поле `dop.<ключ>` в S1 или S2 → семейство (карточки 22 и 23)
 SHARPY = ("S1_sharpe_izbytochnyj", "S2_sharpe_izbytochnyj")
 DEFEKTNYE = ("C15", "D06", "D07", "D22")   # `PRAVILA_2.md`, строка 94: изъян K17 — вечернее закрытие бумаги с дневным закрытием индекса; не открываются

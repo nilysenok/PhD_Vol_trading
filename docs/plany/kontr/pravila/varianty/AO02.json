@@ -1,0 +1,22 @@
+{
+  "id": "AO02",
+  "opisanie": "AO02 (razryv_porog_likvid): одиночный разрыв на открытии, ТФ 10m, стороны — обе; `den = osnovnaya`; база AJ03 + zapret_korotkih (maks_signalov 5, porog_storon 2,5 / 2,0); porog_likvid: окно 60, 8 наиболее ликвидных, покупки 2,0, продажи 1,5",
+  "semejstvo": "razryv_porog_likvid",
+  "ogovorka": "вариант порогов разрыва по ликвидности: см. оговорку KARTOCHKA_37",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "ili": {"sila": "polosa_doh", "okno": 20, "porog": 2.0}, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "porog_likvid": {"okno": 60, "luchshie": 8, "dlinnye": 2.0, "korotkie": 1.5}},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_doh", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "porog_likvid": {"okno": 60, "luchshie": 8, "dlinnye": 2.0, "korotkie": 1.5}},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

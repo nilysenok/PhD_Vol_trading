@@ -56,6 +56,9 @@ def proverit(r, d, v):
 
 def signal(signal_odno, vh, d, r, ind):
     """(длинная, короткая) по дням: длинная — по порогу `dlinnye`, короткая — по порогу `korotkie` (и основное условие, и `ili`). signal_odno(vh, d, r, ind) — `razryv_otkr.signal`."""
+    if r.porog_likvid is not None:                                           # K54: пороги по рангу оборота (`porog_likvid.py`)
+        from . import porog_likvid
+        return porog_likvid.signal(signal_odno, vh, d, r, ind)
     if r.ili is not None and r.ili.porog_storon is not None:                 # K53: у `ili` свои пороги сторон
         return signal_svoi_ili(signal_odno, vh, d, r, ind)
     def s(porog):
