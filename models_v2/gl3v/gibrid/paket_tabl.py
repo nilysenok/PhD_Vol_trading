@@ -59,33 +59,62 @@ def po_godam(D: dict) -> pd.DataFrame:
 
 
 def po_bumagam(D: dict) -> pd.DataFrame:
-    """Средний QLIKE по 17 бумагам: гибрид, три компоненты и лучшие ряды пула; кто первый по бумаге; строки `m17` (среднее по бумагам) и числа бумаг, где ряд первый."""
+    """Средний QLIKE по 17 бумагам: гибрид, три компоненты и лучшие ряды пула; кто первый по бумаге: `pervyj_4` — среди гибрида и трёх закрытых, `pervyj_vse` — среди гибрида и всех рядов пула
+    горизонта (`PD.ryady_vse`; состав — `sostav_vse`, числа первых мест — `chisla_vse`); строки `m17` (среднее по бумагам) и числа бумаг, где ряд первый. Срез `y2026` — только строки 05.01–03.02.2026
+    (с числом строк; одна пара месяцев — не статистика)."""
     rows = []
-    for per in periody(D, False):
+    for per in (*periody(D, False), "y2026"):
         for h in PD.GOR:
-            P, god = D[(per, h)], PD.okno_perioda(per)
+            P, god = (D[("full2026", h)], (2026, 2026)) if per == "y2026" else (D[(per, h)], PD.okno_perioda(per))
+            P = P[P["date"].dt.year == 2026] if per == "y2026" else P
+            if P.empty:  # срез 2026 года без строк (цепочка без второго периода)
+                continue
+            n_tick = P[metr.okno(P, god)].groupby("ticker").size()
+            pm = f"{int(n_tick.sum())} строк (05.01–03.02.2026); одна пара месяцев — не статистика" if per == "y2026" else pometka(P, per)
+            pod = "только строки 05.01–03.02.2026 на пуле 2026" if per == "y2026" else podpis(D, per)
             mod = {m: c for m, c in PD.modeli(h).items() if m in KR}
             q = {m: PM.po_bumagam(P, c, god) for m, c in mod.items() if PD.est(P, c)}
+            qv = {m: PM.po_bumagam(P, c, god) for m, c in ({"Гибрид": "f_gib"} | PD.ryady_vse(P, h)).items()} if PD.est(P, "f_gib") else dict(q)
             tick = sorted(P["ticker"].unique())
             cm = {m: v for m, v in q.items() if m in ZAKR}
             for t in tick:
-                r = dict(period=per, h=h, vid="bumaga", bumaga=t, pometka=pometka(P, per)) | {f"qlike_{KR[m]}": q[m][t] if m in q else np.nan for m in KR}
-                r |= dict(pervyj_4=min(cm, key=lambda m: cm[m][t]), pervyj_vse=min(q, key=lambda m: q[m][t]))
+                r = dict(period=per, h=h, vid="bumaga", bumaga=t, pometka=pm, podpis=pod, n_strok=int(n_tick.get(t, 0))) | {f"qlike_{KR[m]}": q[m][t] if m in q else np.nan for m in KR}
+                r |= dict(pervyj_4=min(cm, key=lambda m: cm[m][t]), pervyj_vse=min(qv, key=lambda m: qv[m][t]))
                 rows.append(r)
             sub = pd.DataFrame([x for x in rows if x["period"] == per and x["h"] == h and x["vid"] == "bumaga"])
-            rows.append(dict(period=per, h=h, vid="m17", bumaga="среднее по бумагам", pometka=pometka(P, per)) | {f"qlike_{KR[m]}": float(q[m].mean()) if m in q else np.nan for m in KR})
+            rows.append(dict(period=per, h=h, vid="m17", bumaga="среднее по бумагам", pometka=pm, podpis=pod, n_strok=int(n_tick.sum())) | {f"qlike_{KR[m]}": float(q[m].mean()) if m in q else np.nan for m in KR})
             for nm, kol in (("chislo_pervyj_4", "pervyj_4"), ("chislo_pervyj_vse", "pervyj_vse")):
-                rows.append(dict(period=per, h=h, vid=nm, bumaga="число бумаг, где ряд первый", pometka=pometka(P, per)) | {f"qlike_{KR[m]}": int((sub[kol] == m).sum()) if m in q else np.nan for m in KR})
+                r = dict(period=per, h=h, vid=nm, bumaga="число бумаг, где ряд первый", pometka=pm, podpis=pod) | {f"qlike_{KR[m]}": int((sub[kol] == m).sum()) if m in q else np.nan for m in KR}
+                if nm == "chislo_pervyj_vse":
+                    chisla = sub["pervyj_vse"].value_counts()
+                    r |= dict(n_ryadov_vse=len(qv), sostav_vse=", ".join(qv), chisla_vse="; ".join(f"{m} {n}" for m, n in chisla.items()))
+                rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def m17_po_ryadam(D: dict) -> pd.DataFrame:
+    """М17 каждого ряда пула горизонта (`PD.ryady_vse`) и гибрида на срезах full, без 2022, т2019, по 03.02.2026; `gibrid_ustupaet` — М17 ряда ниже М17 гибрида (ряд лучше). Ряды — по возрастанию М17."""
+    rows = []
+    for per, src in (("full", "full"), ("full_bez2022", "full"), ("T2019", "T2019"), ("full2026", "full2026")):
+        for h in PD.GOR:
+            P, god = D[(src, h)], PD.okno_perioda(per)
+            Q = P[P["date"].dt.year != 2022] if per == "full_bez2022" else P
+            if not PD.est(Q, "f_gib"):
+                continue
+            mg = metr.m17(Q, "f_gib", god)
+            x = [dict(period=per, h=h, ryad=m, stolbcy="+".join(PD.stolbcy(c)), m17_ryad=metr.m17(Q, c, god), m17_gibrid=mg) for m, c in PD.ryady_vse(Q, h).items()]
+            rows += [r | dict(raznost=r["m17_ryad"] - mg, gibrid_ustupaet=bool(r["m17_ryad"] < mg)) for r in sorted(x, key=lambda r: r["m17_ryad"])]
     return pd.DataFrame(rows)
 
 
 def poparno(D: dict) -> pd.DataFrame:
-    """Попарные DM гибрида с тремя закрытыми и с лучшими рядами пула: full, full без 2022, тест 2019; три горизонта; Холм внутри горизонта."""
+    """Попарные DM гибрида с тремя закрытыми, с лучшими рядами пула и с LSTM и HAR-J (точная) (они в 3.5 и 3.6): full, full без 2022, тест 2019, по 03.02.2026; три горизонта; Холм внутри горизонта
+    (`p*_holm` — по всем парам горизонта: восемь рядов; `p*_holm3` — по трём закрытым)."""
     rows = []
     for per, src in (("full", "full"), ("full_bez2022", "full"), ("T2019", "T2019"), ("full2026", "full2026")):
         for h in PD.GOR:
             mod = PD.modeli(h)
-            protiv = {m: mod[m] for m in ("HAR-J", "XGBoost", "LightGBM", *[n for n, _ in PD.PUL_LUCHSHIE])}
+            protiv = {m: mod[m] for m in ("HAR-J", "XGBoost", "LightGBM", *[n for n, _ in PD.PUL_LUCHSHIE], *[n for n, _ in PD.DOP_MODELI])}
             rows += PM.poparno(D[(src, h)], h, per, protiv)
     df = pd.DataFrame(rows)
     return PM.holm_vnutri(df)
@@ -127,12 +156,15 @@ def tabl_3_6(D: dict) -> pd.DataFrame:
 
 
 def tabl_3_7(P: pd.DataFrame) -> pd.DataFrame:
-    """Образец `t37`: попарные DM гибрида (из POPARNO): Δ М17 (ряд − гибрид; плюс — гибрид лучше), DM (HLN), p односторонний («гибрид лучше»), p двусторонний, Холм."""
-    c = ["period", "protiv", "h", "raznost", "dm_hln", "p1", "p2", "p1_holm3", "p2_holm3", "p1_holm", "T"]
-    d = P[c].copy()
+    """Образец `t37`: попарные DM гибрида (из POPARNO): Δ М17 (ряд − гибрид; плюс — гибрид лучше); статистика и p одного теста — в соседних столбцах: обычный DM с Ньюи — Уэстом (нормальное;
+    основной по У-08) — DM, p односторонний («гибрид лучше»), p двусторонний; затем те же p с поправкой HLN (t, T − 1) — DM (HLN) и его p; Холм по каждому из двух тестов."""
+    h3, hv = "Холм (3 компоненты)", "Холм (все пары горизонта)"
+    ren = {"protiv": "гибрид против", "raznost": "Δ М17 (ряд − гибрид)", "dm": "DM (обычный)", "p1": "p одност. (обычный)", "p2": "p двуст. (обычный)", "dm_hln": "DM (HLN)", "p1_hln": "p одност. (HLN)", "p2_hln": "p двуст. (HLN)",
+           "p1_holm3": f"p одност. (обычный) {h3}", "p2_holm3": f"p двуст. (обычный) {h3}", "p1_holm": f"p одност. (обычный) {hv}", "p2_holm": f"p двуст. (обычный) {hv}",
+           "p1_hln_holm3": f"p одност. (HLN) {h3}", "p2_hln_holm3": f"p двуст. (HLN) {h3}", "p1_hln_holm": f"p одност. (HLN) {hv}", "p2_hln_holm": f"p двуст. (HLN) {hv}"}
+    d = P[["period", *ren, "T", "pometka"]].copy()
     d["period"] = d["period"].map(IMYA_PERIODA)
-    return d.rename(columns={"protiv": "гибрид против", "raznost": "Δ М17 (ряд − гибрид)", "dm_hln": "DM (HLN)", "p1": "p одност.", "p2": "p двуст.",
-                             "p1_holm3": "p одност. Холм (3 компоненты)", "p2_holm3": "p двуст. Холм (3 компоненты)", "p1_holm": "p одност. Холм (все пары горизонта)"})
+    return d.rename(columns=ren)
 
 
 def tabl_3_8(D: dict) -> pd.DataFrame:
@@ -150,7 +182,14 @@ def tabl_3_8(D: dict) -> pd.DataFrame:
 
 SREZY_PERIODA = (("2017_2025", (2017, 2025)), ("2017_2026", (2017, 2026)), ("2026_yan_fev", (2026, 2026)))
 RYADY_PERIODA = {"gibrid": "f_gib", "harj": "f_harj", "lgbm": "f_lgbm", "xgb": "f_xgb"}  # LightGBM h5 — прогноз `f_lgbm`, как в `krug_7/PERIOD_2026.csv`
-PUL_PODPIS = {"polnyj": "полный пул, 2017–2025", "urezannyj": "пул 2026 года на всей ленте (число периода)", "sklejka": "склейка: полный пул 2017–2025 + строки 2026 — не число периода"}
+def podpis_sreza(pul: str, srez: str, n: int) -> str:
+    """Подпись среза `PERIOD_2026` своим именем: число периода — только «2017 – 03.02.2026» на пуле 2026; остальные срезы подписаны тем, что они есть."""
+    if pul == "sklejka":
+        return "склейка: полный пул 2017–2025 + строки 2026 — не число периода"
+    if pul == "polnyj":
+        return "полный пул, тест 2019" if srez == "t2019" else "полный пул, 2017–2025"
+    return {"2017_2025": "2017–2025 на пуле 2026 года (урезанный пул; для сравнения с полным пулом)", "2017_2026": "2017 – 03.02.2026 на пуле 2026 года на всей ленте — число периода",
+            "2026_yan_fev": f"только 05.01–03.02.2026 на пуле 2026 года ({n} строк; одна пара месяцев — не статистика)"}[srez]
 
 
 def period_2026(D: dict) -> pd.DataFrame:
@@ -165,5 +204,5 @@ def period_2026(D: dict) -> pd.DataFrame:
                 Q = D[(per, h)]
                 Q = Q[(Q["date"].dt.year >= god[0]) & (Q["date"].dt.year <= god[1])]
                 for ryad, col in RYADY_PERIODA.items():
-                    rows.append(dict(h=h, pul=pul, srez=srez, ryad=ryad, m17=metr.m17(Q, col, god) if PD.est(Q, col) else np.nan, n_strok=len(Q), podpis=PUL_PODPIS[pul]))
+                    rows.append(dict(h=h, pul=pul, srez=srez, ryad=ryad, m17=metr.m17(Q, col, god) if PD.est(Q, col) else np.nan, n_strok=len(Q), podpis=podpis_sreza(pul, srez, len(Q))))
     return pd.DataFrame(rows)

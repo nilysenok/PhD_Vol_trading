@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import krug1 as K1, krug3_g3 as K3, metr
+from . import krug1 as K1, krug3_g3 as K3, metr, pravila_p as PP
 
 GRANICA = pd.Timestamp("2026-02-27")
 GOR = (1, 5, 22)
@@ -52,6 +52,9 @@ def modeli(h: int) -> dict:
     return m | dict(PUL_LUCHSHIE) | dict(DOP_MODELI)
 
 
+IMENA_RYADOV = {"f_harj": "HAR-J", "f_xgb": "XGBoost", "f_lgbm": "LightGBM", "f_xgb_opora": "опора XGBoost", "f_harc": "HAR-C", "f_gru": "GRU", "f_lstm": "LSTM", "f_harj_toch": "HAR-J (точная)"}
+
+
 def stolbcy(col) -> list:
     return [col] if isinstance(col, str) else list(col)
 
@@ -60,6 +63,17 @@ def est(P: pd.DataFrame, col) -> bool:
     """Ряд есть на всех строках среза: столбцы существуют и без пропусков (частичное покрытие М17 молча не считаем)."""
     c = stolbcy(col)
     return all(x in P.columns for x in c) and bool(P[c].notna().all().all()) and len(P) > 0
+
+
+def ryady_vse(P: pd.DataFrame, h: int) -> dict:
+    """Все ряды пула горизонта h (`pravila_p.sostav`), плюс LSTM и HAR-J (точная) — как в 3.5 и 3.6 — с прогнозом на всех строках среза: {имя → столбцы}. Имя — из `IMENA_RYADOV`,
+    иначе имя столбца (`f_h5_lgbm`); LightGBM h5 — зёрна (число записки). Гибрид не входит. Это ряды панели горизонта, из которых цепочка строится; диагностические столбцы панели (`_exp`, `_dev`, зёрна) — нет."""
+    out = {}
+    for c in dict.fromkeys([*PP.sostav(h), *(x for _, x in DOP_MODELI)]):
+        col = ZERNA if (c == "f_lgbm" and h == 5) else c
+        if est(P, col):
+            out[IMENA_RYADOV.get(c, c)] = col
+    return out
 
 
 def _ryad(kat, imya, per, h) -> pd.DataFrame | None:
@@ -83,7 +97,7 @@ def zagruzit(h: int, per: str, kat, imya: str, panel_dir=PANEL_R) -> pd.DataFram
     pan = pan[pan["v_m17"]]
     if per == "T2019":
         pan = pan[pan["date"].dt.year == 2019]
-    cols = [c for c in KOLONKI if c in pan.columns] + (ZERNA if h == 5 else [])
+    cols = [c for c in dict.fromkeys([*KOLONKI, *PP.sostav(h)]) if c in pan.columns] + (ZERNA if h == 5 else [])
     P = pan[["ticker", "date", "tp", "rv", *cols]].sort_values(["ticker", "date"]).reset_index(drop=True)
     if P["date"].max() > GRANICA or P["tp"].max() > GRANICA:
         raise ValueError(f"{per} h{h}: в панели даты позже 27.02.2026")

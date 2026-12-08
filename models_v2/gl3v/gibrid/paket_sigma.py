@@ -2,7 +2,7 @@
 
 `SIGMA_<имя>_h{h}.parquet`: ticker, date (дата прогноза: σ известна на закрытии date), tp (дата цели), f (прогноз RV), sigma = √f. Единицы σ — √RV (без годового масштаба), как у f.
 Проверка сдвига: корреляция ln σ(d) с ln RV_{d+k} дневной (k = −2…+1 торговых дней, ряд дневной RV — rv ряда h1 на дату цели) пулом по бумагам и по приращениям (ln σ − ln σ предыдущей даты
-против того же для ln RV_{d+k}); максимум должен быть на k = 0 — последнем известном дне — с допуском ε = 0,01 для плоских профилей (`testy.md` п. 4); для оконных рядов (h > 1) годится проверка по приращениям.
+против того же для ln RV_{d+k}); сдвиг k — по общему календарю дат всех бумаг (у бумаги без строки в день пара выпадает; при сдвиге по строкам бумаги h5 даёт разрыв 0,0093, а не 0,0084 — Z17); максимум должен быть на k = 0 — последнем известном дне — с допуском ε = 0,01 для плоских профилей (`testy.md` п. 4); для оконных рядов (h > 1) годится проверка по приращениям.
 """
 from __future__ import annotations
 
@@ -56,4 +56,13 @@ def proverka_sdvig(S: pd.DataFrame, R1: pd.DataFrame, h: int, imya: str) -> dict
     out = dict(ryad=f"{imya}_h{h}", h=h, n_tikerov=len(tick), n_strok=len(S))
     out |= {f"corr_k{k:+d}": lvl[k] for k in SDVIGI} | dict(argmax_uroven=_argmax(lvl), uroven_ok=bool(ok_l))
     out |= {f"rho_prir_k{k:+d}": inc[k] for k in SDVIGI} | dict(argmax_prirascheniya=_argmax(inc), prir_ok=bool(ok_i))
-    return out | dict(ok=bool(ok_l or (h > 1 and ok_i)), reshenie="по уровню" if ok_l else ("по приращениям" if h > 1 and ok_i else "нет"), eps=EPS)
+    return out | dict(ok=bool(ok_l or (h > 1 and ok_i)), reshenie=reshenie(_argmax(lvl), ok_l, ok_i, h), eps=EPS)
+
+
+def reshenie(argmax_uroven: int, ok_l: bool, ok_i: bool, h: int) -> str:
+    """Как пройдена проверка: «по уровню» — максимум по уровню на k = 0; «по допуску» — максимум не на k = 0, но k = 0 в пределах ε от него; для h > 1 к допуску добавляется «и по приращениям»,
+    если по приращениям максимум на k = 0 в пределах ε; «по приращениям» — по уровню не прошло; иначе «нет»."""
+    pri = h > 1 and ok_i
+    if ok_l:
+        return "по уровню" if argmax_uroven == 0 else "по допуску" + (" и по приращениям" if pri else "")
+    return "по приращениям" if pri else "нет"

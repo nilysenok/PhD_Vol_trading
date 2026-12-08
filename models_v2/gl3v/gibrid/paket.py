@@ -169,7 +169,7 @@ def sobrat(a) -> tuple:
     baza, komp = schitat_cepochku(imya) if imya in PVK.CEPOCHKI else (None, None)  # цепочка пересчитывается из панелей (в том числе лента урезанного пула 2026 года)
     urez = PVK.urez_ryady(baza) if baza and any(p == "Y2026" for p, _ in baza) else None
     D = PD.vse_sreza(a.ryady, imya, a.ryady2026, a.panel, urez)
-    T = {"PO_GODAM": PT.po_godam(D), "PO_BUMAGAM": PT.po_bumagam(D), "POPARNO": PT.poparno(D)}
+    T = {"PO_GODAM": PT.po_godam(D), "PO_BUMAGAM": PT.po_bumagam(D), "M17_PO_RYADAM": PT.m17_po_ryadam(D), "POPARNO": PT.poparno(D)}
     T |= {"TABL_3_5": PT.tabl_3_5(D), "TABL_3_6": PT.tabl_3_6(D), "TABL_3_7": PT.tabl_3_7(T["POPARNO"]), "TABL_3_8": PT.tabl_3_8(D)}
     if urez:
         T["PERIOD_2026"] = PT.period_2026(D)

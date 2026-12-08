@@ -1,0 +1,4 @@
+h,n_ryadov,ryady,ryady_s,cepochka
+1,8,harj lgbm xgb harj_ras harj_toch harj_k11 gru lstm,—,G7p
+5,11,harj lgbm xgb harj_ras harj_k11 gru lstm harc h1_harj h1_lgbm h1_xgb,h1_harj h1_lgbm h1_xgb,G7p
+22,14,harj lgbm xgb harj_ras harj_k11 gru lstm lgbm_bs h1_harj h1_lgbm h1_xgb h5_harj h5_lgbm h5_xgb,h1_harj h1_lgbm h1_xgb h5_harj h5_lgbm h5_xgb,G7p
