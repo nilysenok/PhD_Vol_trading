@@ -21,6 +21,7 @@ from . import cel2 as c2, ves_dnya as vd2                                # K56
 from . import otbor_po_itogu as oi, pauza_bumagi as pb, ves_po_sigme as vsg      # K57
 from . import cel_sigma as cs, klass_sigma as ks, kvantil as kq, porog_sigma as ps_      # K58
 from . import otrasl_odin as oro, vchera_obem as vo                      # K59
+from . import bez_bumag as bb, filtr_korotkih as fk, sklonnost as sk     # K60
 from .shirota import BUMAGI
 
 SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY, "diapazon", *ob53.NOVYE_SILY)      # K48: + diapazon (только S1); K53: + atr, z_mad, polosa_mad
@@ -73,6 +74,9 @@ class RazryvOtkr:
     cel_sigma: Optional[cs.CelSigma] = None  # K58: null | {klass, cel} — доля разрыва для цели бумаг класса σ (`cel_sigma.py`; в хэш при null не входит)
     otrasl_odin: Optional[oro.OtraslOdin] = None  # K59: null | {gruppy, porog, rezhim} — отбор по соседям бумаги в отрасли (`otrasl_odin.py`; в хэш при null не входит)
     vchera_obem: Optional[vo.VcheraObem] = None  # K59: null | {okno, maks | min} — отбор по вчерашнему дневному объёму бумаги (`vchera_obem.py`; в хэш при null не входит)
+    sklonnost: Optional[sk.Sklonnost] = None  # K60: null | {okno, maks} — отбор по корреляции разрыва и движения дня бумаги за прошлые дни (`sklonnost.py`; в хэш при null не входит)
+    bez_bumag: Optional[tuple] = None       # K60: null | список тикеров — по названным бумагам сделок нет, сигналы входят в счёт maks_signalov (`bez_bumag.py`; в хэш при null не входит)
+    filtr_korotkih: Optional[fk.FiltrKorotkih] = None  # K60: null | {vid, okno, znak} — фильтр коротких по тренду рынка или бумаги (`filtr_korotkih.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -90,7 +94,7 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO, **oi.DOPUSTIMO, **pb.DOPUSTIMO, **ps_.DOPUSTIMO, **cs.DOPUSTIMO, **oro.DOPUSTIMO, **vo.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56, K57, K58, K59
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO, **lr.DOPUSTIMO, **kl.DOPUSTIMO, **zk.DOPUSTIMO, **st.DOPUSTIMO, **uz.DOPUSTIMO, **vd.DOPUSTIMO, **os_.DOPUSTIMO, **pv.DOPUSTIMO, **cpo.DOPUSTIMO, **orn.DOPUSTIMO, **mr.DOPUSTIMO, **dob.DOPUSTIMO, **zd.DOPUSTIMO, **pl.DOPUSTIMO, **rb1.DOPUSTIMO, **pr.DOPUSTIMO, **zdc.DOPUSTIMO, **c2.DOPUSTIMO, **oi.DOPUSTIMO, **pb.DOPUSTIMO, **ps_.DOPUSTIMO, **cs.DOPUSTIMO, **oro.DOPUSTIMO, **vo.DOPUSTIMO, **sk.DOPUSTIMO, **bb.DOPUSTIMO, **fk.DOPUSTIMO,       # K44, K46, K47, K48, K49, K50, K51, K53, K54, K55, K56, K57, K58, K59, K60
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
@@ -133,6 +137,7 @@ def proverit(p, imya, v):
     oi.proverit(p, r, d, v), pb.proverit(p, r, d, v)      # K57
     ps_.proverit(p, r, d, v), cs.proverit(p, r, d, v)     # K58
     oro.proverit(p, r, d, v), vo.proverit(p, r, d, v)     # K59
+    sk.proverit(p, r, d, v), bb.proverit(p, r, d, v), fk.proverit(p, r, d, v)     # K60
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 

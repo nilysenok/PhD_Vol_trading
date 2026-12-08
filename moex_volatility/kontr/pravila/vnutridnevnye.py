@@ -133,6 +133,9 @@ def dopusk(ist, vh, tiker, p, div, den):
     if r is not None and r.otrasl_odin is not None:                                         # K59: z соседей бумаги по группе (тикер известен только здесь) — в кэш ряда для `otrasl_odin.maska`
         from . import otrasl_odin
         otrasl_odin.zapomnit(ist, vh, tiker, p, div, den)
+    if r is not None and (r.sklonnost is not None or r.bez_bumag is not None or r.filtr_korotkih is not None):       # K60: `sklonnost`, `bez_bumag`, `filtr_korotkih` (допуск баров, после maks_signalov)
+        from . import dopusk_k60
+        return dopusk_k60.primenit(ist, vh, tiker, p, den, ok_l & rn, ok_s & rn)
     return ok_l & rn, ok_s & rn
 
 

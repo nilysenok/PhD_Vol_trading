@@ -78,13 +78,19 @@ def signal_svoi_ili(signal_odno, vh, d, r, ind):
     return s(ps.dlinnye, ip.dlinnye)[0], s(ps.korotkie, ip.korotkie)[1]
 
 
-def filtr(ist, vh, p, den):
-    """По барам ряда `vh`: покупка разрешена (день D виден по D−1; день D в среднюю не входит)."""
-    f = p.razryv_otkr.filtr_dlinnyh
+def filtr(ist, vh, p, den, f=None, nizhe=False):
+    """По барам ряда `vh`: покупка разрешена (день D виден по D−1; день D в среднюю не входит).
+    K60: f — другое поле (`filtr_korotkih`: тот же код, `vid` и `okno`); nizhe = True — условие «ниже средней» вместо «выше» (строго; равенство — не проходит; нет окна — False)."""
+    f = p.razryv_otkr.filtr_dlinnyh if f is None else f
     if f.vid == "rynok":                                                  # тот же ряд и то же правило, что у `rynok` дневных вариантов (`signaly._fil_rynok`)
-        return signaly._fil_rynok(ist, vh, SimpleNamespace(rynok=SimpleNamespace(rezhim="vyshe", tf="1d", okno=f.okno), sessii=p.sessii), den)
+        ns = SimpleNamespace(rynok=SimpleNamespace(rezhim="vyshe", tf="1d", okno=f.okno), sessii=p.sessii)
+        if nizhe:
+            ns.rynok.rezhim = "nizhe"
+        return signaly._fil_rynok(ist, vh, ns, den)
     from . import vnutridnevnye as vn
     d = vn.Dni(vh)
+    if nizhe:
+        d.cl = -d.cl                                                      # K60: «C(D−1) < средней» — то же строгое сравнение по закрытиям с обратным знаком
     with np.errstate(invalid="ignore"):
         ok = np.r_[np.nan, d.cl[:-1]] > vn.okna(d.cl, f.okno).mean(axis=1)      # C(D−1) > среднее C(D−okno) … C(D−1); нет окна — NaN — False
     return np.repeat(ok, d.baru)

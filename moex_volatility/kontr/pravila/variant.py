@@ -247,10 +247,10 @@ def _znach(tip, v, put):
         return None if v is None else _znach(arg, v, put)
     if is_dataclass(tip):
         return _sobrat(tip, v, put)
-    if tip is dict:
-        if not isinstance(v, dict):
-            raise VariantOshibka(f"{put}: ожидался объект")
-        return dict(v)
+    if tip in (dict, tuple):                    # K60: `tuple` — список JSON (`razryv_otkr.bez_bumag`; хэшируемый набор правил; элементы проверяет поле)
+        if not isinstance(v, dict if tip is dict else list):
+            raise VariantOshibka(f"{put}: ожидался {'объект' if tip is dict else 'список'}")
+        return tip(v)
     if tip is bool:
         if not isinstance(v, bool):
             raise VariantOshibka(f"{put}: ожидалось true/false, получено {v!r}")
