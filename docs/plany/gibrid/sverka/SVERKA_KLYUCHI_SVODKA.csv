@@ -1,0 +1,10 @@
+period,h,vsego,nabory,tp_ne_harj_lgbm,rv_max_otn_harj_lgbm,rv_ne_harj_lgbm,tp_ne_harj_xgb,rv_max_otn_harj_xgb,rv_ne_harj_xgb,tp_ne_lgbm_xgb,rv_max_otn_lgbm_xgb,rv_ne_lgbm_xgb,vse_komponenty_perioda
+full,1,39492,harj+lgbm+xgb: 39492,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,39492
+full,5,39492,harj+lgbm+xgb: 39492,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,39492
+full,22,39492,harj+lgbm+xgb: 39488; harj+xgb: 4,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,39488
+T2019,1,8602,harj+lgbm: 4318; harj+lgbm+xgb: 4284,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,4284
+T2019,5,8602,harj+lgbm+xgb: 4284; harj+lgbm: 4233; harj: 85,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,4284
+T2019,22,8602,harj: 4318; harj+lgbm+xgb: 4284,0,0.000000000,0,0,0.000000000,0,0,0.000000000,0,4284
+Y2026,1,442,harj+lgbm: 442,0,0.000000000,0,0,,0,0,,0,442
+Y2026,5,374,harj+lgbm: 374,0,0.000000000,0,0,,0,0,,0,374
+Y2026,22,85,harj+lgbm: 85,0,0.000000000,0,0,,0,0,,0,85
