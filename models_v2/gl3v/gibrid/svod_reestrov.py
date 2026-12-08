@@ -1,6 +1,6 @@
 """Свод реестров попыток и открытий (Z06, лист Г): дописывает в общие `docs/plany/gibrid/POPYTKI.csv` и `OTKRYTIYA.csv` строки листов круга 2 и круга 3.
 
-`python3 -m models_v2.gl3v.gibrid.svod_reestrov` — листы по порядку pul (К02), kalibr (К03), sved (К04), g3 (К05), e (К06); лист берётся, если есть его `OTCHET.md`,
+`python3 -m models_v2.gl3v.gibrid.svod_reestrov` — листы по порядку pul (К02), kalibr (К03), sved (К04), g3 (К05), e (К06), k4 (К07); лист берётся, если есть его `OTCHET.md`,
 `POPYTKI_<лист>.csv` и `OTKRYTIYA_<лист>.csv`; иначе остаётся на следующий запуск. Только добавление: существующие строки не меняются (запись в конец файла), лист,
 чья карточка уже есть в `POPYTKI.csv`, не дублируется (его строки сверяются с листом, расхождение — в выводе). Нумерация сквозная; нарастающий счёт открытий
 (пара «правило × срез» — full и T2019; число — пара × горизонт) пересчитывается от последней строки общего файла: локальные счёты листов не переносятся.
@@ -16,7 +16,7 @@ import pandas as pd
 from . import puti
 
 REG = puti.REPO / "docs/plany/gibrid"
-LISTY = (("pul", "krug_2/pul", "K02"), ("kalibr", "krug_2/kalibr", "K03"), ("sved", "krug_2/sved", "K04"), ("g3", "krug_3/g3", "K05"), ("e", "krug_3/e", "K06"))
+LISTY = (("pul", "krug_2/pul", "K02"), ("kalibr", "krug_2/kalibr", "K03"), ("sved", "krug_2/sved", "K04"), ("g3", "krug_3/g3", "K05"), ("e", "krug_3/e", "K06"), ("k4", "krug_4", "K07"))
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
