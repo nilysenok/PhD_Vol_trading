@@ -33,6 +33,8 @@ POLYA_C11 = ("propusk_indeks", "propusk_pered_pereryvom", "predel_ubytka_dnya_pc
 POLYA_C12 = ("otbor_bumag", "ves_atr", "tf_sobytij", "chast_vyhod")
 # Ц18б, ДОП6 раздел 1: не в OBSHCHIE, NOVYE_POLYA, POLYA_C11, POLYA_C12; None в канон не пишется; проверка — c_portfel
 POLYA_C13 = ("portfel",)
+# Ц32а, ДОП7: выход по первому растущему бару; не в прежних перечнях; None в канон не пишется
+POLYA_C23 = ("vyhod_rost",)
 OTBOR_SHAGI =("mesyac", "kvartal", "polgoda")
 UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
@@ -43,7 +45,7 @@ NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bu
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
 NELZYA_VO_VTOROM = ("strategiya", "tf", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s",
-                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct", *POLYA_C12)  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
+                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct", *POLYA_C12, *POLYA_C23)  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -210,6 +212,19 @@ def _chast_vyhod(x):
     return {"cel_atr": _polozh(x["cel_atr"], "chast_vyhod.cel_atr"), "dolya": dolya}
 
 
+def _vyhod_rost(x, opisanie, kanon):
+    """ДОП7: {"s", "do"} — 'ЧЧ:ММ' на сетке баров tf, s < do; только S5 с переносом через ночь; без vyhod_okno, dopusk_bumagi, vybor."""
+    _slovar(x, "vyhod_rost", ("s", "do"), ())
+    s, do, bar = minuty(x["s"], "vyhod_rost.s"), minuty(x["do"], "vyhod_rost.do"), 60 if kanon["tf"] == "H1" else 10
+    if s % bar or do % bar or s >= do:
+        raise OtkazVarianta(f"vyhod_rost: s < do, оба кратны бару ({bar} мин), получено {x!r}")
+    if kanon["strategiya"] != "S5" or not kanon["perenos"] or kanon["derzhat_dnej"] is None:
+        raise OtkazVarianta("vyhod_rost: только S5 при perenos=true и заданном derzhat_dnej")
+    if opisanie.get("vyhod_okno") is not None or kanon["dopusk_bumagi"] is not None or opisanie.get("vybor") is not None:
+        raise OtkazVarianta("vyhod_rost: вместе с vyhod_okno, dopusk_bumagi или vybor нельзя")
+    return {"s": x["s"], "do": x["do"]}
+
+
 def _polya_c12(opisanie, kanon):
     """Поля круга 12 (ДОП5 раздел 1): заданное (не None) проверяется и пишется целиком; связи между полями — отказ."""
     s6 = kanon["strategiya"] == "S6"
@@ -279,7 +294,7 @@ def _baza(opisanie):
     if strategiya not in VOLNYE or not isinstance(strategiya, str):
         raise OtkazVarianta(f"strategiya: нужно одно из {list(VOLNYE)}, получено {strategiya!r}")
     umolchaniya = dict(OBSHCHIE, **(TOLKO_S5 if strategiya == "S5" else TOLKO_S6))
-    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11) - set(POLYA_C12)
+    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11) - set(POLYA_C12) - set(POLYA_C23)
     if lishnie:
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
@@ -305,6 +320,8 @@ def _baza(opisanie):
             continue
         kanon[imya] = _vyhod_okno(x, opisanie, kanon) if imya == "vyhod_okno" else _pole(imya, x)
     _polya_c12(opisanie, kanon)  # Ц17б: ДОП5 раздел 1
+    if opisanie.get("vyhod_rost") is not None:  # Ц32а: ДОП7
+        kanon["vyhod_rost"] = _vyhod_rost(opisanie["vyhod_rost"], opisanie, kanon)
     return kanon
 
 

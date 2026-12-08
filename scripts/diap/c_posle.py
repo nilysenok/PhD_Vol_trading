@@ -16,6 +16,7 @@ import numpy as np
 
 POLYA = ("vyhod_okno", "stop_pct", "predel_nochi", "predel_ubytka_dnya_pct")  # последнее — Ц13г, ДОП4 раздел 4
 POLYA_C12 = ("ves_atr", "chast_vyhod")  # Ц17е, ДОП5 разделы 3 и 5: шаги 4а и 3а
+POLYA_C23 = ("vyhod_rost",)  # Ц32а, ДОП7: шаг 1б (после хвоста `vyhod_okno`, до `predel_nochi`), только базовое правило
 VREMYA, STOP = 1, 2  # индексы c_ispolnenie.PRICHINY
 BOL = 1 << 60
 
@@ -26,7 +27,7 @@ def _mod(imya: str):
 
 def nuzhen(op: dict) -> bool:
     """Нужен ли счёт после ядра: есть `vtoroe` или непустое поле раздела 2 (None в канон не пишется)."""
-    return "vtoroe" in op or any(op.get(p) is not None for p in POLYA + POLYA_C12)
+    return "vtoroe" in op or any(op.get(p) is not None for p in POLYA + POLYA_C12 + POLYA_C23)
 
 
 def otrezki(poz):
@@ -115,7 +116,7 @@ def predel(rynok, pravila, n):
 def _jadro_op(op, **zamena):
     """Описание для ядра: без `stop_pct`, `predel_nochi`, `vtoroe`, полей круга 12 (`otbor_bumag` — запретом; `ves_atr`, `chast_vyhod` —
     шагами после ядра); «1/N» без `top_n` — размер 1 (масштаб — после предела)."""
-    snyaty = ("predel_ubytka_dnya_pct", "otbor_bumag", *POLYA_C12)
+    snyaty = ("predel_ubytka_dnya_pct", "otbor_bumag", *POLYA_C12, *POLYA_C23)
     d = dict({k: v for k, v in op.items() if k not in snyaty}, stop_pct=None, predel_nochi=None, vtoroe=None, **zamena)
     if d.get("top_n") is None:
         d["ves"] = "1/17"
@@ -153,6 +154,10 @@ def schitat(rynok: dict, op: dict, zapret=None):
         if pr["op"].get("vyhod_okno"):
             for t in bumagi:
                 pr["poz"][t], pr["kod"][t] = hvost(rynok["bary"][t], pr["poz"][t], pr["kod"][t], pr["op"]["vyhod_okno"], op["tf"])
+    if op.get("vyhod_rost") is not None:  # шаг 1б (Ц32а, ДОП7): базовое правило; второму поле запрещено
+        vr = _mod("c_vyhod_rost")
+        for t in bumagi:
+            pravila[0]["poz"][t], pravila[0]["kod"][t] = vr.primenit(rynok["bary"][t], pravila[0]["poz"][t], pravila[0]["kod"][t], op["vyhod_rost"])
     if op.get("predel_nochi") is not None:  # шаг 2
         predel(rynok, [pr for pr in pravila if pr["op"]["perenos"]], op["predel_nochi"])
     f = isp.N_BUMAG / op["predel_nochi"] if op.get("ves") == "1/N" and op.get("top_n") is None and op.get("predel_nochi") else 1.0

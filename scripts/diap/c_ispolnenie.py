@@ -21,6 +21,7 @@ KOMISSIYA = 0.0005
 NALOG_K = 0.87  # дивиденд длинной — после налога 13 %; короткая платит полный
 N_BUMAG = 17
 PRICHINY = np.array(["", "vremya", "stop", "cel", "uroven", "maks_barov", "protiv", "period", "predel_dnya"])  # Ц13в: девятая, код 8 (ДОП4 раздел 4; ставит c_predel_dnya)
+PRICHINY_VSE = np.append(PRICHINY, "rost")  # Ц32а: десятая, код 9 (ДОП7; ставит c_vyhod_rost); PRICHINY (9) не меняется — его длину проверяют прежние тесты
 REZHIM_KOD = {("S5", "otskok"): 0, ("S5", "proboj"): 1, ("S6", "otskok"): 2, ("S6", "proboj"): 3}
 CUR, PLAN, ENT, EATR, NB, IUR, VYS, EDN, OTL, ODN, LATE = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10  # столбцы состояния бумаги `st` (EDN — номер дня
 # входа у бумаги; OTL — вход отложен до `vhod_s`, ODN — номер дня события отложенного входа; LATE — момент выхода `derzhat_dnej` уже прошёл
@@ -263,7 +264,7 @@ def _sdelki_bumagi(tk, b, poz, kod):
         "storona": np.where(poz[nachala] > 0, "long", "short"), "ves": np.abs(poz[nachala]),
         "cena_vhoda": op_[nachala], "cena_vyhoda": np.where(zakryta, op_[poslednij], np.nan),
         "barov": konec - nachala, "rezultat": cs[poslednij + 1] - cs[nachala],
-        "prichina": np.where(zakryta, PRICHINY[kod[konec - 1].astype(np.int64)], "otkryta"),
+        "prichina": np.where(zakryta, PRICHINY_VSE[kod[konec - 1].astype(np.int64)], "otkryta"),
     })
 
 
@@ -427,7 +428,7 @@ def kody_iz_sdelok(b, sdelki_bumagi):
     kod = np.zeros(len(b), np.int8)
     zakr = sdelki_bumagi[sdelki_bumagi["vyhod"].notna()]
     ind = b["vremya"].searchsorted(pd.to_datetime(zakr["vyhod"]))
-    kod[ind - 1] = [int(np.flatnonzero(PRICHINY == p)[0]) for p in zakr["prichina"]]
+    kod[ind - 1] = [int(np.flatnonzero(PRICHINY_VSE == p)[0]) for p in zakr["prichina"]]
     return kod
 
 

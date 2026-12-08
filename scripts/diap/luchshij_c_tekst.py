@@ -14,6 +14,7 @@ POLYA_C11 = frozenset(VA.POLYA_C11)  # поля круга 11 (ДОП4 разд�
 POLYA_VSE = POLYA | NOVYE  # поля описания варианта до круга 11 (нормализованного); поля круга 11 — `POLYA_C11` (их обходят тесты листа Ц13е)
 POLYA_C12 = frozenset(VA.POLYA_C12)  # поля круга 12 (ДОП5 раздел 1): фразы — `_otbor_bumag`, `_ves_atr`, `_sobytie_s6`, `_chast_vyhod`; во втором правиле их нет
 POLYA_C13 = frozenset(VA.POLYA_C13)  # поле круга 13 (ДОП6 раздел 1): абзац — `luchshij_c_portfel.slovami`; во втором правиле портфеля нет
+POLYA_C23 = frozenset(VA.POLYA_C23)  # поле круга 23 (ДОП7): фраза — `_vyhod_rost`; во втором правиле его нет
 POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
 POLYA_VTOROGO_VSE = POLYA_VSE - set(VA.NELZYA_VO_VTOROM)
 POLYA_VTOROGO_C11 = POLYA_C11 - set(VA.NELZYA_VO_VTOROM)  # `predel_ubytka_dnya_pct` во втором правиле нельзя
@@ -25,7 +26,7 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13
+    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13 - POLYA_C23
     vt = op.get("vtoroe")
     if vt:
         lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE - POLYA_VTOROGO_C11}
@@ -212,6 +213,13 @@ def _vyhod_okno(okno, bar, strategiya=None):
             f"возврат к уровню и встречное событие в хвосте не проверяются.")
 
 
+def _vyhod_rost(v):
+    """Фраза о выходе по первому растущему бару (`vyhod_rost`; ДОП7)."""
+    return (f"Утренний выход: у длинной позиции, открытой в прошлые дни, в день выхода решение о выходе принимается на закрытии первого бара "
+            f"этой бумаги с началом не раньше {v['s']}, у которого закрытие выше открытия; исполнение — по открытию следующего бара; нет такого "
+            f"бара до бара с началом {v['do']} — позиция уходит по открытию бара {v['do']}; стоп и цель не затрагиваются.")
+
+
 def _sila(op):
     """Чем мерится сила события (для «не больше N бумаг» и предела ночных бумаг)."""
     if op.get("sila_po") == "obem":
@@ -230,6 +238,8 @@ def _vyhody(op):
         s.append(f"Ночью позиции нет: с открытия первого бара, начавшегося не раньше {op['vremya_vyhoda']}, позиция равна нулю; входов позже нет.")
     if op.get("vyhod_okno"):
         s.append(_vyhod_okno(op["vyhod_okno"], BAR[op["tf"]][1], op["strategiya"]))
+    if op.get("vyhod_rost"):
+        s.append(_vyhod_rost(op["vyhod_rost"]))
     if op["vyhod_uroven"]:
         s.append("Выход «возврат к уровню»: " + {("S5", "otskok"): f"закрытие достигло соседнего уровня дня в сторону сделки ({_lestnica(op) if 'urovni' in op else ''})",
                                                ("S5", "proboj"): "закрытие вернулось за пробитый уровень",
@@ -403,6 +413,7 @@ NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosed
     "otkl_atr": "порог отклонения от VWAP, ATR", "filtr_obem": "порог объёма, ×", "stop_atr": "стоп, ATR", "cel_atr": "цель, ATR",
     "top_n": "не больше бумаг", "maks_barov": "выход по времени, баров", "derzhat_dnej": "держать дней", "filtr_shirina": "ширина сигнала, бумаг",
     "stop_pct": "стоп по бумаге, %", "predel_nochi": "предел ночных бумаг", "predel_ubytka_dnya_pct": "предел убытка дня, %",
+    "vyhod_rost": "утренний выход по росту", "vyhod_rost.s": "выход по росту, с", "vyhod_rost.do": "выход по росту, не позже",
     "vyhod_okno": "окно выхода", "vremya_vyhoda": "время выхода", "vhod_s": "отложенный вход, не раньше",
     "okno_vhoda[0]": "окно сигнала, начало", "okno_vhoda[1]": "окно сигнала, конец", "trend_sma": "длина SMA тренда", "rynok_sma": "длина SMA индекса",
     "urovni": "уровень", "propusk_indeks.porog_pct": "порог падения индекса, %", "propusk_indeks.rost_pct": "порог роста индекса, %",
