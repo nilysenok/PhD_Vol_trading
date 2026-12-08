@@ -33,6 +33,8 @@ LISTY_POZDNIE_11 = (("k11", "krug_11", "K14"),)  # листы после кру�
 LISTY_ITOG11 = LISTY_ITOG10 + LISTY_POZDNIE_11
 LISTY_POZDNIE_12 = (("k12", "krug_12", "K15"),)  # листы после круга 11; LISTY_ITOG11 не меняется (тест круга 11 берёт LISTY_ITOG11[-1]); порядок свода по умолчанию — LISTY_ITOG12
 LISTY_ITOG12 = LISTY_ITOG11 + LISTY_POZDNIE_12
+LISTY_POZDNIE_13 = (("k13", "krug_13", "K16"),)  # листы после круга 12; LISTY_ITOG12 не меняется (тест круга 12 берёт LISTY_ITOG12[-1]); порядок свода по умолчанию — LISTY_ITOG13
+LISTY_ITOG13 = LISTY_ITOG12 + LISTY_POZDNIE_13
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
@@ -80,7 +82,7 @@ def dopisat(path, df: pd.DataFrame) -> None:
     df.to_csv(path, mode="a", header=False, index=False)
 
 
-def svod(reg=REG, listy=LISTY_ITOG12, zapis: bool = True) -> dict:
+def svod(reg=REG, listy=LISTY_ITOG13, zapis: bool = True) -> dict:
     """Дописывает готовые листы; возвращает состояние каждого: «добавлен», «уже есть», «РАСХОДИТСЯ», «нет файлов»."""
     pop, otk = pd.read_csv(reg / "POPYTKI.csv"), pd.read_csv(reg / "OTKRYTIYA.csv")
     if list(pop.columns) != POP_COLS or list(otk.columns) != OTK_COLS:
