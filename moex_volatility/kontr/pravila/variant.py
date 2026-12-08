@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 from typing import Optional, Union, get_args, get_origin, get_type_hints
 
-from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu
+from . import ibs as ib, impuls as ip, limit as lm, lozhnyj_proboj as lp, nedelya, nochnoj as nj, obem_z as oz, oborot as ob, proverka_k21, rang as rg, razryv_div as rd, razryv_otkr as ro, shirota as sh, shok as sk, sobytie as sb, variant_proverki as vp, ves as vs, vnutridnevnye as vnu
 
 TF = ("10m", "1h", "4h", "1d")
 TF_MIN = {"10m": 10, "1h": 60, "4h": 240, "1d": 1440, **nedelya.TF_MIN_NED}      # "1w" (K24) — только tf_signala; в TF его нет, поэтому tf_vhoda, trend.tf, rynok.tf = 1w — ошибка
@@ -170,6 +170,7 @@ class Pravila:
     razryv_otkr: Optional[ro.RazryvOtkr] = None  # K28: null | разрыв на открытии (`razryv_otkr.py`); в хэш при null не входит
     impuls: Optional[ip.Impuls] = None      # K35: null | импульс первых часов (`impuls.py`); в хэш при null не входит
     lozhnyj_proboj: Optional[lp.LozhnyjProboj] = None  # K35: null | ложный пробой уровня (`lozhnyj_proboj.py`); в хэш при null не входит
+    shok: Optional[sk.Shok] = None          # K46: null | выброс 10-минутного бара (`shok.py`); в хэш при null не входит
     vhod_limit: Optional[lm.VhodLimit] = None  # K37: null | лимитный вход дневного автомата (`limit.py`); в хэш при null не входит
     ves: Optional[vs.Ves] = None            # K39: null | размер сделки в mnozhitel раз больше рукава 1/17 (`ves.py`); в хэш при null не входит
     maks_pozicij: Optional[int] = None      # K41: null | не больше стольких открытых сделок стратегии (дневные варианты, `maks_pozicij.py`); в хэш при null не входит
@@ -237,7 +238,7 @@ DOPUSTIMO = {
     "ansambl": "null или объект «путь числового поля: непустой список чисел» (те же пути, что в parametry.setka); не более 50 членов (произведение длин); "
                "несовместим с parametry.rezhim не postoyannye, otbor.n_sil и otbor.pribylnost (K18)",
 }
-DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **vp.DOPUSTIMO})
+DOPUSTIMO.update({**proverka_k21.DOPUSTIMO, **rg.DOPUSTIMO, **rd.DOPUSTIMO, **nj.DOPUSTIMO, **ro.DOPUSTIMO, **ip.DOPUSTIMO, **lp.DOPUSTIMO, **oz.DOPUSTIMO, **ob.DOPUSTIMO,**ib.DOPUSTIMO, **sh.DOPUSTIMO, **sk.DOPUSTIMO, **vp.DOPUSTIMO})
 
 
 def _znach(tip, v, put):
@@ -302,7 +303,7 @@ def proverit(p, imya="S"):
     _v(p.tf_signala in TF + nedelya.TF_NED, f"{imya}.tf_signala: {p.tf_signala!r} не из {TF + nedelya.TF_NED}")
     _tf(p.tf_vhoda, f"{imya}.tf_vhoda")
     nedelya.proverit(p, imya, _v)
-    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v), ob.proverit(p, imya, _v)
+    rg.proverit(p, imya, _v), rd.proverit(p, imya, _v), nj.proverit(p, imya, _v), ro.proverit(p, imya, _v), ip.proverit(p, imya, _v), lp.proverit(p, imya, _v), oz.proverit(p, imya, _v), ob.proverit(p, imya, _v), sk.proverit(p, imya, _v)
     _v(TF_MIN[p.tf_vhoda] <= TF_MIN[p.tf_signala], f"{imya}: tf_vhoda старше tf_signala")
     _v(p.sessii in SESSII, f"{imya}.sessii: {p.sessii!r}")
     _v(p.napravleniya in NAPRAVLENIYA, f"{imya}.napravleniya: {p.napravleniya!r}")
@@ -457,8 +458,7 @@ def _bez_novyh_umolchanij(d):
     for sid in ("S1", "S2"):
         if d[sid]["vhod"].get("baza") == "cena":
             del d[sid]["vhod"]["baza"]
-        if d[sid]["dop"].get("rezhim_vol_min") is None:
-            d[sid]["dop"].pop("rezhim_vol_min", None)
+        if d[sid]["dop"].get("rezhim_vol_min") is None: d[sid]["dop"].pop("rezhim_vol_min", None)
         if d[sid]["dop"].get("cena_z") is None: d[sid]["dop"].pop("cena_z", None)                 # K21
         if d[sid]["vhod"].get("beta_okno") == proverka_k21.BETA_OKNO:
             del d[sid]["vhod"]["beta_okno"]

@@ -16,7 +16,7 @@ SUTKI = 86400 * 10 ** 9
 MINUTA = 60 * 10 ** 9
 MIN_BAROV = 10                              # день короче — сигнала нет
 NACHALO, KONEC = 9 * 60 + 50, 19 * 60       # основная сессия: начало бара в [09:50, 19:00)
-BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj")      # K35: + impuls, lozhnyj_proboj
+BLOKI = ("rang", "razryv_div", "nochnoj", "razryv_otkr", "impuls", "lozhnyj_proboj", "shok")      # K35: + impuls, lozhnyj_proboj; K46: + shok
 VNUTRIDNEVNYE = BLOKI[2:]                   # блоки на 10-минутных барах (`den = osnovnaya` обязателен)
 
 

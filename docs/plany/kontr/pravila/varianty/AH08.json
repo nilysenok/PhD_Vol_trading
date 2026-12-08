@@ -1,0 +1,22 @@
+{
+  "id": "AH08",
+  "opisanie": "AH08 (vybros_odin): одиночный дневной выброс, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 vchera_z okno 20, порог 3,0; S2 vchera_polosa okno 20, порог 3,0; cel 0,5, выход по закрытию дня; maks_signalov 5; тренд — нет, рынок — нет",
+  "semejstvo": "vybros_odin",
+  "ogovorka": "вариант одиночного дневного выброса: см. оговорку KARTOCHKA_30",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "vchera_z", "okno": 20, "porog": 3.0, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "vchera_polosa", "okno": 20, "porog": 3.0, "cel": 0.5, "vyhod_vremya": null, "maks_signalov": 5},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

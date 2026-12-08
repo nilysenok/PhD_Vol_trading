@@ -9,11 +9,11 @@ from typing import Optional
 
 import numpy as np
 
-from . import obem_otkr as oo, podtverzhdenie as pt, polosa_10m as p10, polosa_doh as pd_, razryv_indeks as ri, vchera as vc, vnutridnevnye as vn
+from . import ili as il, obem_otkr as oo, podtverzhdenie as pt, polosa_10m as p10, polosa_doh as pd_, razryv_indeks as ri, vchera as vc, vchera_sila as vs, vnutridnevnye as vn
 from .shirota import BUMAGI
 
-SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh")
-SILA_SID = {"S1": ("z",), "S2": ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh")}      # K30: у S2 добавлено `polosa_razryva`; K41: `polosa_10m`; K42: `polosa_doh` и `z` (круг 28: тот же вход, другой выход)
+SILY = ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", *vs.SILY)
+SILA_SID = {"S1": ("z", "vchera_z"), "S2": ("z", "polosa", "polosa_razryva", "polosa_10m", "polosa_doh", "vchera_polosa")}      # K30: у S2 добавлено `polosa_razryva`; K41: `polosa_10m`; K42: `polosa_doh` и `z` (круг 28: тот же вход, другой выход); K46: `vchera_z` (S1), `vchera_polosa` (S2)
 BEZ_POLOSY = ("polosa", "polosa_10m", "polosa_doh")                  # силы, при которых `maks`, `otnositelno_indeksa`, `otn_10` не определены
 
 
@@ -34,6 +34,7 @@ class RazryvOtkr:
     obem_otkr: Optional[oo.ObemOtkr] = None  # K44: null | {okno, maks | min} — отбор по объёму первого бара дня (`obem_otkr.py`; в хэш при null не входит)
     vchera: Optional[str] = None            # K44: null | po | protiv — знак вчерашней доходности относительно разрыва (`vchera.py`; в хэш при null не входит)
     vchera_sigma: Optional[vc.VcheraSigma] = None  # K44: null | {maks | min} — размер вчерашней доходности в σ (`vchera.py`; в хэш при null не входит)
+    ili: Optional[il.Ili] = None            # K46: null | {sila, okno, porog} — второе условие входа, объединение «или» (`ili.py`; в хэш при null не входит)
 
 
 DOPUSTIMO = {
@@ -51,10 +52,11 @@ DOPUSTIMO = {
     "razryv_otkr.stop": "null или число > 0 (K36) — остановка W = O·(1 − stop·|g|) длинной, O·(1 + stop·|g|) короткой, g = O / C(D−1) − 1; проверяется с бара после бара входа, раньше цели: бар открылся за W — выход по открытию, иначе low ≤ W (high ≥ W) — по W; цель и остановка в одном баре — остановка",
     "razryv_otkr.maks_signalov": "null или целое ≥ 1 (K37) — в день, когда число бумаг из 17 с сигналом этой же стратегии (любой стороны, после maks, до самого maks_signalov) больше значения, сделок нет ни по одной бумаге",
     "razryv_otkr.otnositelno_indeksa": "null или true (K37; только при sila = z либо polosa_razryva) — разрыв g^отн = g − g^инд (индекс — 10-минутные бары основной сессии), σ по относительным дневным доходностям; знак g противоположен g^отн — сигнала нет",
-    **oo.DOPUSTIMO, **vc.DOPUSTIMO,       # K44
+    **oo.DOPUSTIMO, **vc.DOPUSTIMO, **il.DOPUSTIMO,       # K44, K46
     "razryv_otkr.otn_10": "null или true (K38; только при sila = z либо polosa_razryva; несовместимо с otnositelno_indeksa, maks, stop) — момент решения: бар 10:00 бумаги и индекса (нет любого — сигнала нет), "
                           "g^отн = ln(P / C(D−1)) − ln(I / C^инд(D−1)), P, I — открытия баров 10:00; вход — по P (закрытие t) либо по открытию следующего бара; цель U = P·exp(−cel·g^отн) с бара после бара входа",
 }
+DOPUSTIMO["razryv_otkr.sila"] += " | " + vs.OPISANIE["razryv_otkr.sila"]      # K46
 
 
 def proverit(p, imya, v):
@@ -64,7 +66,7 @@ def proverit(p, imya, v):
         return
     d = f"{imya}.razryv_otkr"
     vn.oshibki(p, d, v, "razryv_otkr")
-    v(r.sila in SILY and (imya not in SILA_SID or r.sila in SILA_SID[imya]), f"{d}.sila: {r.sila!r} (у S1 только z, у S2 z, polosa, polosa_razryva, polosa_10m или polosa_doh)")
+    v(r.sila in SILY and (imya not in SILA_SID or r.sila in SILA_SID[imya]), f"{d}.sila: {r.sila!r} (у S1 только z или vchera_z, у S2 z, polosa, polosa_razryva, polosa_10m, polosa_doh или vchera_polosa)")
     v(5 <= r.okno <= 250, f"{d}.okno: {r.okno} вне 5..250")
     v(math.isfinite(r.porog) and r.porog > 0, f"{d}.porog: {r.porog!r}")
     v(r.cel is None or (math.isfinite(r.cel) and 0 < r.cel <= 1), f"{d}.cel: {r.cel!r} вне (0, 1]")
@@ -81,7 +83,7 @@ def proverit(p, imya, v):
     v(r.vnutri is None or (math.isfinite(r.vnutri) and r.vnutri >= 0 and r.sila == "polosa"), f"{d}.vnutri: {r.vnutri!r} (число ≥ 0, только при sila = polosa)")     # K41
     v(r.podtverzhdenie is None or r.podtverzhdenie is True, f"{d}.podtverzhdenie: {r.podtverzhdenie!r} (true либо null)")        # K42
     v(r.podtverzhdenie is None or (r.otn_10 is None and r.stop is None), f"{d}.podtverzhdenie: при otn_10, stop не определено")
-    oo.proverit(r, d, v), vc.proverit(r, d, v)                                                                                  # K44
+    oo.proverit(r, d, v), vc.proverit(r, d, v), il.proverit(r, d, v), vs.proverit(r, d, v)                                      # K44, K46
     v(all(x is None for x in (r.obem_otkr, r.vchera, r.vchera_sigma)) or (r.podtverzhdenie is None and r.otn_10 is None and r.stop is None),
       f"{d}: obem_otkr, vchera, vchera_sigma при podtverzhdenie, otn_10, stop не определены")
 
@@ -114,6 +116,10 @@ def signal_10(vh, d, r, ind):
 
 def signal(vh, d, r, ind=None):
     """(длинная, короткая) по дням: оценка по открытию O первого бара дня и дням ≤ D−1. ind (K37) — ряд индекса 10-минутных баров: нужен при `otnositelno_indeksa` и `otn_10` (K38, бар 10:00)."""
+    if r.ili is not None:                                            # K46: основное условие или `ili` (`ili.py`)
+        return il.signal(signal, vh, d, r, ind)
+    if r.sila in vs.SILY:                                            # K46: сигнал по вчерашнему дню (`vchera_sila.py`)
+        return vs.signal(d, r)
     if r.otn_10:
         return signal_10(vh, d, r, ind)
     O = vh.o[d.nach]
@@ -191,7 +197,11 @@ def sdelki(vh, d, dop, p, e, razgon, ind=None, chislo=None):
         pe, sdvig_U = None, (1 if r.otn_10 else 0)
         cp = d.cl[k - 1]
         U = W = None
-        if r.cel is not None:
+        if r.sila in vs.SILY:                                        # K46: цель — доля вчерашнего движения от C(D−1); открытие дня D за целью — сделки нет
+            godno, U = vs.uroven(vh, d, k, s, r.cel)
+            if not godno:
+                continue
+        elif r.cel is not None:
             U = vh.o[f] * math.exp(-r.cel * g10[k]) if r.otn_10 else vh.o[f] + r.cel * (cp - vh.o[f])
         if r.podtverzhdenie:                                         # K42: вход после бара подтверждения (`podtverzhdenie.py`); нет подтверждения — сделки нет
             pod = pt.vhod(vh, f, l, s, U, e)

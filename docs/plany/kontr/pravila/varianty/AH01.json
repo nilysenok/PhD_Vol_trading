@@ -1,0 +1,22 @@
+{
+  "id": "AH01",
+  "opisanie": "AH01 (shok_bara): одиночный выброс 10-минутного бара, ТФ 10m, стороны — обе; `den = osnovnaya`; S1 shok z okno 195, порог 5,0; S2 shok polosa okno 195, порог 3,0; s 11:00, do 17:30; maks_signalov 1; cel 0,5; uderzhanie 6 баров; тренд — нет, рынок — нет",
+  "semejstvo": "shok_bara",
+  "ogovorka": "вариант выброса 10-минутного бара: см. оговорку KARTOCHKA_30",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "shok": {"sila": "z", "okno": 195, "porog": 5.0, "s": "11:00", "do": "17:30", "maks_signalov": 1, "cel": 0.5, "uderzhanie": 6},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "shok": {"sila": "polosa", "okno": 195, "porog": 3.0, "s": "11:00", "do": "17:30", "maks_signalov": 1, "cel": 0.5, "uderzhanie": 6},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
