@@ -23,10 +23,13 @@ import cel_sel16 as S16  # noqa: E402
 import cel_sel20 as S20  # noqa: E402
 import cel_sel22 as S22  # noqa: E402
 import cel_sel24 as S24  # noqa: E402
+import cel_sel27 as S27  # noqa: E402
 
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "pw", 0):
+        return S27.scores27(mk, pt, f)                                                                        # Л59: точки круга 27 с весом места `p67` / `p33`
     if getattr(pt, "cm", "") or getattr(pt, "cr", 0):
         import cel_sel26                                                                                      # Л58: отложенный импорт (cel_sel26 импортирует модули круга 24)
         return cel_sel26.scores26(mk, pt, f)
@@ -37,11 +40,12 @@ def scores25(mk, pt, f):
 
 def review25(mk, pt):
     """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре)."""
-    flags, keys, firsts, rows, oks = SEL4.abs_flags(mk, pt.la), [], [], [], []
+    nq = getattr(pt, "nq", 0)                                                                                 # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+    flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
     for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
         o, row = S16.ranking(scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
         row[:len(o)] = o
-        keys.append(key), firsts.append(f), rows.append(row), oks.append(SEL4.abs_pass(mk, f, flags))
+        keys.append(key), firsts.append(f), rows.append(row), oks.append(S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags))
     shape = (len(keys), M.NT)
     return np.array(keys, dtype=np.int64), np.array(firsts, dtype="datetime64[D]"), np.array(rows, dtype=np.int64).reshape(shape), np.array(oks, dtype=bool).reshape(shape)
 
