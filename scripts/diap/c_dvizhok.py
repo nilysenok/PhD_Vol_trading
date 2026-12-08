@@ -70,7 +70,11 @@ class _Raschet:
     def _sobytiya(self, k, op_k: dict) -> dict:
         if k not in self._sob:
             sig = _mod("c_signaly")
-            sob = {t: sig.sobytiya(self.bary[t], op_k) for t in self.bumagi}
+            if op_k.get("ryad_signala") is not None:  # Ц43а, ДОП8: ряд — по всем бумагам рынка (индекс остальных)
+                ryady = _mod("c_ryad_signala").ryady(self.r, op_k["ryad_signala"]["sdvig"])
+                sob = {t: sig.sobytiya_ryada(self.bary[t], op_k, ryady[t]) for t in self.bumagi}
+            else:
+                sob = {t: sig.sobytiya(self.bary[t], op_k) for t in self.bumagi}
             if op_k["filtr_shirina"] is not None:  # счёт по сетке времени между бумагами (раздел 8 контракта)
                 sob = sig.primenit_shirinu(self.r, sob, op_k["filtr_shirina"])
             self._sob[k] = sob

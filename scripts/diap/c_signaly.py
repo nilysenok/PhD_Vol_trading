@@ -129,9 +129,24 @@ def _razreshen_vhod(bary, op, napr):
 def sobytiya(bary, op):
     """События одной бумаги по описанию варианта op (раздел 3, п. 5; стык 18).
     `sila_po` ("otkl" | "obem") читается из op (умолчание "otkl"; сигнатура стыка 18 не меняется). Поле верхнего уровня: op второго
-    правила `vtoroe` должен получить его от вызывающего (c_dvizhok / c_posle, лист Ц11в), в `vtoroe.opisanie` его нет."""
-    op = normalizovat(op)
-    if op.get("tf_sobytij") == "M30":  # Ц17е, ДОП5 раздел 4: событие базы — по закрытию 30-минутного блока (только S6, только база)
+    правила `vtoroe` должен получить его от вызывающего (c_dvizhok / c_posle, лист Ц11в), в `vtoroe.opisanie` его нет.
+    При заданном `ryad_signala` (ДОП8) индекс считается по всем бумагам рынка — одной бумаге его не вычислить: `sobytiya_ryada`."""
+    return _sobytiya(bary, normalizovat(op), None)
+
+
+def sobytiya_ryada(bary, op, ryad):
+    """Ц43а, ДОП8: события бумаги при заданном `ryad_signala`; `ryad` — её ряд x (`c_ryad_signala.ryady`, считает движок `c_dvizhok`)."""
+    return _sobytiya(bary, normalizovat(op), ryad)
+
+
+def _sobytiya(bary, op, ryad):
+    if op.get("ryad_signala") is not None:  # уровни и пробой — по ряду «цена / индекс остальных»; фильтры и выходы — по цене
+        if ryad is None:
+            raise ValueError("ryad_signala: ряд бумаги не передан (его считает движок по всем бумагам рынка): sobytiya_ryada")
+        napr, sila, iur = importlib.import_module("c_ryad_signala").sobytiya(bary, op, ryad, IUR)
+    elif ryad is not None:
+        raise ValueError("ryad передан, но ryad_signala в описании не задано")
+    elif op.get("tf_sobytij") == "M30":  # Ц17е, ДОП5 раздел 4: событие базы — по закрытию 30-минутного блока (только S6, только база)
         napr, sila, iur = importlib.import_module("c_blok").sobytiya_m30(bary, op)
     else:
         napr, sila, iur = (_sobytiya_s5 if op["strategiya"] == "S5" else _sobytiya_s6)(bary, op)

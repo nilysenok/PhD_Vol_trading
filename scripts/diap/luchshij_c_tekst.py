@@ -15,7 +15,8 @@ POLYA_VSE = POLYA | NOVYE  # поля описания варианта до к�
 POLYA_C12 = frozenset(VA.POLYA_C12)  # поля круга 12 (ДОП5 раздел 1): фразы — `_otbor_bumag`, `_ves_atr`, `_sobytie_s6`, `_chast_vyhod`; во втором правиле их нет
 POLYA_C13 = frozenset(VA.POLYA_C13)  # поле круга 13 (ДОП6 раздел 1): абзац — `luchshij_c_portfel.slovami`; во втором правиле портфеля нет
 POLYA_C23 = frozenset(VA.POLYA_C23)  # поле круга 23 (ДОП7): фраза — `_vyhod_rost`; во втором правиле его нет
-POLYA_VTOROGO = POLYA - set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
+POLYA_C43 = frozenset(VA.POLYA_C43)  # поле круга 43 (ДОП8): фраза — в `_sobytie_s5` (`_ryad_signala`); во втором правиле его нет
+POLYA_VTOROGO = POLYA -set(VA.NELZYA_VO_VTOROM) - {"top_n"}  # прежний состав; `top_n` второго правила — круг 10 (ДОП3 раздел 9, п. 7)
 POLYA_VTOROGO_VSE = POLYA_VSE - set(VA.NELZYA_VO_VTOROM)
 POLYA_VTOROGO_C11 = POLYA_C11 - set(VA.NELZYA_VO_VTOROM)  # `predel_ubytka_dnya_pct` во втором правиле нельзя
 
@@ -26,7 +27,7 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13 - POLYA_C23
+    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13 - POLYA_C23 - POLYA_C43
     vt = op.get("vtoroe")
     if vt:
         lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE - POLYA_VTOROGO_C11}
@@ -83,8 +84,23 @@ def _lestnica(op):
     return "S3→S2→S1→P→R1→R2→R3" if sem else "S2→S1→P→R1→R2"
 
 
+def _ryad_signala(r, uv):
+    """Фраза о ряде сигнала «цена относительно индекса остальных бумаг» (`ryad_signala`; ДОП8)."""
+    sd = ("индекс берётся на один шаг сетки времени раньше (на момент предыдущего бара), " if r["sdvig"] else
+          "индекс берётся на момент начала самого бара, ")
+    return _abzac(f"Событие считается не по цене, а по ряду x = ln(закрытие бумаги) − индекс. Индекс — накопленная по сетке времени сумма "
+                  f"среднего изменения ln закрытия остальных 16 бумаг (изменение — от прошлого бара той же бумаги, в том числе через ночь; "
+                  f"бумага без бара в этот момент в среднее не входит, бара нет ни у одной — ноль); {sd}используются только закрытия баров, "
+                  f"начавшихся не позже. Уровни X, дающие события: {uv} — по максимуму, минимуму и последнему значению ряда x предыдущего "
+                  f"торгового дня бумаги, формулы те же, что для цены. Длинное событие — пробой: x предыдущего бара не выше X, x текущего "
+                  f"бара выше X. Если на баре событий несколько, берётся уровень с наибольшей силой x − X. Фильтры входа, выходы, ATR, "
+                  f"дивиденды и результат — по цене самой бумаги.")
+
+
 def _sobytie_s5(op):
     p, tv, uv = op["podtverzhdenie"], op["rezhim"] == "proboj", ", ".join(op["urovni"])
+    if op.get("ryad_signala"):
+        return _ryad_signala(op["ryad_signala"], uv)
     if tv:
         dl = ("закрытие предыдущего бара не выше уровня X, закрытие текущего бара выше X" if p
               else "закрытие предыдущего бара не выше уровня X, максимум текущего бара выше X")
@@ -420,6 +436,7 @@ NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosed
     "propusk_pered_pereryvom": "пропуск перед перерывом, дней", "ves_pervogo": "вес первого правила",
     "otbor_bumag.okno_mes": "окно отбора бумаг, мес.", "otbor_bumag.top_k": "отбор: сколько бумаг", "otbor_bumag.shag": "шаг пересчёта отбора",
     "tf_sobytij": "таймфрейм событий", "filtr_rynok": "фильтр по индексу",
+    "ryad_signala": "ряд сигнала", "ryad_signala.sdvig": "сдвиг индекса ряда, шагов сетки", "ryad_signala.indeks": "индекс ряда сигнала",
     "otbor_bumag": "отбор бумаг", "propusk_indeks": "пропуск по индексу", "ves_atr.dnej": "окно ATR для веса, дней", "chast_vyhod.cel_atr": "цель частичного выхода, ATR", "chast_vyhod.dolya": "доля частичного выхода"}
 VTOROE = "vtoroe."
 PORTFEL = "portfel."
