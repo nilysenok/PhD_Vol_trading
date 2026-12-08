@@ -28,8 +28,11 @@ import cel_sel27 as S27  # noqa: E402
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "ce", 0) or getattr(pt, "da", 0):
+        import cel_sel29                                                                                      # Л61: точки круга 29 с `chE` / `da` — `cel_sel29.scores29` (отложенный импорт)
+        return cel_sel29.scores29(mk, pt, f)
     if getattr(pt, "pw", 0):
-        return S27.scores27(mk, pt, f)                                                                        # Л59: точки круга 27 с весом места `p67` / `p33`
+        return S27.scores27(mk, pt, f)                                                                       # Л59: точки круга 27 с весом места `p67` / `p33`
     if getattr(pt, "cm", "") or getattr(pt, "cr", 0):
         import cel_sel26                                                                                      # Л58: отложенный импорт (cel_sel26 импортирует модули круга 24)
         return cel_sel26.scores26(mk, pt, f)

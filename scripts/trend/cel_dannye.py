@@ -165,6 +165,7 @@ class Market:
     bars: dict
     cal: dict
     rate: pd.Series | None = None
+    ev: dict | None = None               # события дивидендов {бумага: таблица} (ставит `cel_run9.Bundle`; правило `da` круга 29 читает даты объявления); None — нет
     ref: dict | None = None              # опорные дневные ряды для фильтров с другой длиной SMA: {"own": {бумага: (даты, закрытия)}, "idx": (даты, закрытия)}
 
 

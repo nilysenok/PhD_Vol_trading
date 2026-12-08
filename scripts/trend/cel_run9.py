@@ -37,6 +37,7 @@ class Bundle:
         self.mk, self.mode = mk, mode
         self.svod = DIV.read_svod(mode) if svod is None else svod
         self.ev = DIV.events_by_ticker(self.svod, mk.cal["D"])
+        mk.ev = self.ev                                                                  # Л61: правило `da` берёт даты объявления из рынка (все рынки пучка — `replace(mk, …)` — их наследуют)
         DIV.check_events(mk, self.ev)                                                  # Л31а: правдоподобие размера дивиденда к цене — при загрузке, явная ошибка
         self._m, self.caches = {}, {"raw": {}, "adj": {}}
 

@@ -238,7 +238,7 @@ def cmd_run(what):
     if what in runs:
         return runs[what]()
     if what != "krug1":
-        raise SystemExit("--run: krug1 … krug28")
+        raise SystemExit("--run: krug1 … krug29")
     if R.REESTR.exists():
         raise SystemExit(f"{R.REESTR} уже есть: реестр только дополняется, круг 1 посчитан")
     d, h, idx, rate, mk = load_dev()

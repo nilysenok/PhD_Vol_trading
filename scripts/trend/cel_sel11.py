@@ -60,6 +60,8 @@ def last_lo_of_hi(lo, hi, hi_tf):
         if (i < 0).any() or (lo.day[i] != hi.days).any():
             raise ValueError("старший дневной бар без баров младшего таймфрейма в тот же день")
         return i
+    if hi_tf == "H1":                                                                # Л61: старший бар = младший (основа на часовых барах с каналом `uDN50`)
+        return np.arange(len(lo.c))
     k = np.arange(len(lo.c)) - np.searchsorted(lo.day, lo.day, side="left")
     ends = np.r_[np.flatnonzero(k % 4 == 0)[1:] - 1, len(lo.c) - 1]
     if len(ends) != len(hi.c):
