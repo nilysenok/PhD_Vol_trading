@@ -27,7 +27,7 @@ class OtkazTeksta(ValueError):
 
 def proverit_polya(op):
     """Неизвестное поле варианта или второго правила — отказ (текст не должен молча терять поле)."""
-    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13 - POLYA_C23 - POLYA_C43
+    lishnie = set(op) - POLYA_VSE - POLYA_C11 - POLYA_C12 - POLYA_C13 - POLYA_C23 - POLYA_C43 - set(VA.POLYA_C65)  # POLYA_C65 (ДОП9): фраза — `_vyhod_plyus`; во втором правиле поля нет
     vt = op.get("vtoroe")
     if vt:
         lishnie |= {"vtoroe." + k for k in set(vt["opisanie"]) - POLYA_VTOROGO_VSE - POLYA_VTOROGO_C11}
@@ -236,6 +236,12 @@ def _vyhod_rost(v):
             f"бара до бара с началом {v['do']} — позиция уходит по открытию бара {v['do']}; стоп и цель не затрагиваются.")
 
 
+def _vyhod_plyus(v):  # фраза о закреплении плюса утром (ДОП9)
+    return (f"Закрепление плюса утром: у длинной позиции, открытой в прошлые дни, в день выхода на закрытии каждого бара этой бумаги с началом от {v['s']} "
+            f"до {v['do']} (не включая), после которого есть ещё бар до выхода по времени, проверяется: закрытие выше закрытия последнего бара "
+            f"дня входа не меньше чем на {_n(v['porog_pct'])} % (по логарифму); при первом таком баре выход — по открытию следующего бара; иначе — по времени.")
+
+
 def _sila(op):
     """Чем мерится сила события (для «не больше N бумаг» и предела ночных бумаг)."""
     if op.get("sila_po") == "obem":
@@ -256,6 +262,7 @@ def _vyhody(op):
         s.append(_vyhod_okno(op["vyhod_okno"], BAR[op["tf"]][1], op["strategiya"]))
     if op.get("vyhod_rost"):
         s.append(_vyhod_rost(op["vyhod_rost"]))
+    if op.get("vyhod_plyus"): s.append(_vyhod_plyus(op["vyhod_plyus"]))  # noqa: E701
     if op["vyhod_uroven"]:
         s.append("Выход «возврат к уровню»: " + {("S5", "otskok"): f"закрытие достигло соседнего уровня дня в сторону сделки ({_lestnica(op) if 'urovni' in op else ''})",
                                                ("S5", "proboj"): "закрытие вернулось за пробитый уровень",
@@ -430,6 +437,7 @@ NAZVANIYA = {  # имя параметра сдвига (`luchshij_c_ustoj.sosed
     "top_n": "не больше бумаг", "maks_barov": "выход по времени, баров", "derzhat_dnej": "держать дней", "filtr_shirina": "ширина сигнала, бумаг",
     "stop_pct": "стоп по бумаге, %", "predel_nochi": "предел ночных бумаг", "predel_ubytka_dnya_pct": "предел убытка дня, %",
     "vyhod_rost": "утренний выход по росту", "vyhod_rost.s": "выход по росту, с", "vyhod_rost.do": "выход по росту, не позже",
+    "vyhod_plyus": "закрепление плюса утром", "vyhod_plyus.porog_pct": "закрепление плюса, порог, %", "vyhod_plyus.s": "закрепление плюса, с", "vyhod_plyus.do": "закрепление плюса, до",
     "vyhod_okno": "окно выхода", "vremya_vyhoda": "время выхода", "vhod_s": "отложенный вход, не раньше",
     "okno_vhoda[0]": "окно сигнала, начало", "okno_vhoda[1]": "окно сигнала, конец", "trend_sma": "длина SMA тренда", "rynok_sma": "длина SMA индекса",
     "urovni": "уровень", "propusk_indeks.porog_pct": "порог падения индекса, %", "propusk_indeks.rost_pct": "порог роста индекса, %",

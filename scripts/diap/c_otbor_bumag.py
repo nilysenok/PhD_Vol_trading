@@ -17,7 +17,7 @@ _SNYAT = ("otbor_bumag", "predel_nochi", "predel_ubytka_dnya_pct", "ves_atr")
 
 def bumazhnoe(op):
     """Описание B(op): без otbor_bumag, predel_nochi, predel_ubytka_dnya_pct, ves_atr; top_n = null у базы и второго правила;
-    ves = "1/17"; razmer = 1.0. Остальное (vtoroe, vhod_s, vyhod_okno, stop_pct, chast_vyhod, tf_sobytij, ...) остаётся."""
+    ves = "1/17"; razmer = 1.0. Остальное (vtoroe, vhod_s, vyhod_okno, stop_pct, chast_vyhod, vyhod_rost, vyhod_plyus, tf_sobytij, ...) остаётся."""
     b = copy.deepcopy(op)
     for k in _SNYAT:
         b.pop(k, None)

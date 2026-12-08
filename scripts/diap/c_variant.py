@@ -37,17 +37,19 @@ POLYA_C13 = ("portfel",)
 POLYA_C23 = ("vyhod_rost",)
 # Ц43а, ДОП8: ряд сигнала «цена / индекс остальных бумаг»; не в прежних перечнях; None в канон не пишется
 POLYA_C43 = ("ryad_signala",)
+# Ц65а, ДОП9: закрепление плюса утром; не в прежних перечнях; None в канон не пишется
+POLYA_C65 = ("vyhod_plyus",)
 OTBOR_SHAGI =("mesyac", "kvartal", "polgoda")
 UMOLCHANIE_NOVYH = {"sila_po": "otkl", "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S5 = {"urovni": ["S1", "R1"], "podtverzhdenie": True, "urovni_vid": "klass", "urovni_period": "den"}
 TOLKO_S6 = {"vwap": "den", "otkl_atr": 1.0}
 # поля, которые нельзя менять заменой кандидата `vybor`
 NELZYA_V_ZAMENE = {"v", "strategiya", "tf", "top_n", "ves", "razmer", "dopusk_bumagi", "vybor", "vtoroe", "vhod_s",
-                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po", *POLYA_C11, *POLYA_C12, *POLYA_C43}
+                   "vyhod_okno", "stop_pct", "predel_nochi", "sila_po", *POLYA_C11, *POLYA_C12, *POLYA_C43, *POLYA_C65}
 VYBOR_KLYUCHI = {"kandidaty", "po", "okno_dnej", "shag", "kriterij"}
 # поля, которых нет внутри `vtoroe.opisanie` (раздел 4 отчёта c8_analiz_S6.md): стратегия и tf — базы, остальное — общее
 NELZYA_VO_VTOROM = ("strategiya", "tf", "ves", "dopusk_bumagi", "vybor", "razmer", "vtoroe", "vhod_s",
-                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct", *POLYA_C12, *POLYA_C23, *POLYA_C43)  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
+                    "stop_pct", "predel_nochi", "sila_po", "predel_ubytka_dnya_pct", *POLYA_C12, *POLYA_C23, *POLYA_C43, *POLYA_C65)  # `top_n` во втором правиле допустим (умолчание 7, раздел 9 ДОП3)
 VTOROE_KLYUCHI = {"opisanie", "ves_pervogo"}
 _VREMYA = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
@@ -227,6 +229,21 @@ def _vyhod_rost(x, opisanie, kanon):
     return {"s": x["s"], "do": x["do"]}
 
 
+def _vyhod_plyus(x, opisanie, kanon):
+    """ДОП9: {"porog_pct" ≥ 0, "s", "do"} — 'ЧЧ:ММ' на сетке баров tf, s < do; только S5 с переносом через ночь; без vyhod_rost, vyhod_okno, dopusk_bumagi, vybor."""
+    _slovar(x, "vyhod_plyus", ("porog_pct", "s", "do"), ())
+    porog = _chislo(x["porog_pct"], "vyhod_plyus.porog_pct")
+    s, do, bar = minuty(x["s"], "vyhod_plyus.s"), minuty(x["do"], "vyhod_plyus.do"), 60 if kanon["tf"] == "H1" else 10
+    if porog < 0 or s % bar or do % bar or s >= do:
+        raise OtkazVarianta(f"vyhod_plyus: porog_pct ≥ 0, s < do, оба кратны бару ({bar} мин), получено {x!r}")
+    if kanon["strategiya"] != "S5" or not kanon["perenos"] or kanon["derzhat_dnej"] is None:
+        raise OtkazVarianta("vyhod_plyus: только S5 при perenos=true и заданном derzhat_dnej")
+    if opisanie.get("vyhod_rost") is not None or opisanie.get("vyhod_okno") is not None or kanon["dopusk_bumagi"] is not None \
+            or opisanie.get("vybor") is not None:
+        raise OtkazVarianta("vyhod_plyus: вместе с vyhod_rost, vyhod_okno, dopusk_bumagi или vybor нельзя")
+    return {"porog_pct": porog, "s": x["s"], "do": x["do"]}
+
+
 def _ryad_signala(x, opisanie, kanon):
     """ДОП8: {"indeks": "ostalnye16", "sdvig": 0 | 1}; только S5, пробой длинных с подтверждением, классические уровни дня (ряд — не цена)."""
     _slovar(x, "ryad_signala", ("indeks", "sdvig"), ())
@@ -308,7 +325,7 @@ def _baza(opisanie):
     if strategiya not in VOLNYE or not isinstance(strategiya, str):
         raise OtkazVarianta(f"strategiya: нужно одно из {list(VOLNYE)}, получено {strategiya!r}")
     umolchaniya = dict(OBSHCHIE, **(TOLKO_S5 if strategiya == "S5" else TOLKO_S6))
-    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11) - set(POLYA_C12) - set(POLYA_C23) - set(POLYA_C43)
+    lishnie = set(opisanie) - set(umolchaniya) - {"strategiya"} - set(POLYA_C11) - set(POLYA_C12) - set(POLYA_C23) - set(POLYA_C43) - set(POLYA_C65)
     if lishnie:
         raise OtkazVarianta(f"неизвестное или чужое для {strategiya} поле: {sorted(lishnie)}")
     kanon = {"strategiya": strategiya}
@@ -336,6 +353,8 @@ def _baza(opisanie):
     _polya_c12(opisanie, kanon)  # Ц17б: ДОП5 раздел 1
     if opisanie.get("vyhod_rost") is not None:  # Ц32а: ДОП7
         kanon["vyhod_rost"] = _vyhod_rost(opisanie["vyhod_rost"], opisanie, kanon)
+    if opisanie.get("vyhod_plyus") is not None:  # Ц65а: ДОП9
+        kanon["vyhod_plyus"] = _vyhod_plyus(opisanie["vyhod_plyus"], opisanie, kanon)
     if opisanie.get("ryad_signala") is not None:  # Ц43а: ДОП8
         kanon["ryad_signala"] = _ryad_signala(opisanie["ryad_signala"], opisanie, kanon)
     return kanon

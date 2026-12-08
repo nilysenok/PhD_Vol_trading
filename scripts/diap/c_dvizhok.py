@@ -39,7 +39,7 @@ def _op(op: dict, zamena: dict | None = None, top: bool = False) -> dict:
     d["vybor"] = None
     d["dopusk_bumagi"] = None
     d.pop("vtoroe", None)
-    for pole in ("otbor_bumag", "ves_atr", "chast_vyhod", "vyhod_rost"):  # Ц17е: поля круга 12 считает не ядро (ДОП5 разделы 2, 3, 5)
+    for pole in ("otbor_bumag", "ves_atr", "chast_vyhod", "vyhod_rost", "vyhod_plyus"):  # Ц17е: поля круга 12 считает не ядро (ДОП5 разделы 2, 3, 5)
         d.pop(pole, None)
     if not top:
         d["top_n"] = None
