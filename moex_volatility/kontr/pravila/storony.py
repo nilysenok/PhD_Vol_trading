@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import signaly
+from . import obshchee_k53 as ob53, signaly
 
 VIDY = ("rynok", "trend")
 SILY = ("z", "polosa_doh")
@@ -49,17 +49,27 @@ def proverit(r, d, v):
         v(5 <= fd.okno <= 250, f"{d}.filtr_dlinnyh.okno: {fd.okno} вне 5..250")
     if r.zapret_korotkih is None and ps is None and fd is None:
         return
-    v(r.sila in SILY, f"{d}: при zapret_korotkih, porog_storon, filtr_dlinnyh sila только z или polosa_doh")
+    v(r.sila in SILY + ob53.NOVYE_SILY, f"{d}: при zapret_korotkih, porog_storon, filtr_dlinnyh sila только z, polosa_doh, atr, z_mad или polosa_mad")      # K53: + atr, z_mad, polosa_mad
     v(r.podtverzhdenie is None and r.stop is None and r.otn_10 is None and r.obem_otkr is None and r.vchera is None and r.vchera_sigma is None and r.limit is None,
       f"{d}: zapret_korotkih, porog_storon, filtr_dlinnyh при podtverzhdenie, stop, otn_10, obem_otkr, vchera, vchera_sigma, limit не определены")
 
 
 def signal(signal_odno, vh, d, r, ind):
     """(длинная, короткая) по дням: длинная — по порогу `dlinnye`, короткая — по порогу `korotkie` (и основное условие, и `ili`). signal_odno(vh, d, r, ind) — `razryv_otkr.signal`."""
+    if r.ili is not None and r.ili.porog_storon is not None:                 # K53: у `ili` свои пороги сторон
+        return signal_svoi_ili(signal_odno, vh, d, r, ind)
     def s(porog):
         i = None if r.ili is None else replace(r.ili, porog=porog)
         return signal_odno(vh, d, replace(r, porog=porog, porog_storon=None, ili=i), ind)
     return s(r.porog_storon.dlinnye)[0], s(r.porog_storon.korotkie)[1]
+
+
+def signal_svoi_ili(signal_odno, vh, d, r, ind):
+    """K53: (длинная, короткая) при `ili.porog_storon`: основное условие — по порогам сторон блока, условие `ili` — по своим."""
+    ps, ip = r.porog_storon, r.ili.porog_storon
+    def s(porog, ili_porog):
+        return signal_odno(vh, d, replace(r, porog=porog, porog_storon=None, ili=replace(r.ili, porog=ili_porog, porog_storon=None)), ind)
+    return s(ps.dlinnye, ip.dlinnye)[0], s(ps.korotkie, ip.korotkie)[1]
 
 
 def filtr(ist, vh, p, den):

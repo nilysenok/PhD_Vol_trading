@@ -115,6 +115,9 @@ def dopusk(ist, vh, tiker, p, div, den):
             rn = rn & oborot_rang.maska(ist, vh, tiker, p, div, den)
         if r.mediana_maks is not None:
             rn = rn & mediana_razryva.maska(ist, vh, p, div, den)
+    if r is not None and r.dolya_oborota is not None:                                       # K53: оборот первого бара известен только здесь (тикер) — в кэш ряда для `dolya_oborota.s_vesom`
+        from . import dolya_oborota
+        dolya_oborota.zapomnit(vh, tiker)
     return ok_l & rn, ok_s & rn
 
 
