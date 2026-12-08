@@ -46,6 +46,9 @@ def states22(mk, pt, cache=None):
     if getattr(pt, "xm", 0) or getattr(pt, "xc", 0):                                          # Л60: точки круга 28 с `xmK` / `xc` — состояния `cel_sel28.states28`
         import cel_sel28
         return cel_sel28.states28(mk, pt, cache)
+    if getattr(pt, "ag", "") == "dn":                                                          # Л62: точки круга 30 на основе `aDN` — состояния `cel_sel23.and_states` (полоса И канал)
+        import cel_sel23
+        return cel_sel23.and_states(mk, pt, cache)
     if not pt.ban:
         return S19.states19(mk, pt, cache)
     out = {}

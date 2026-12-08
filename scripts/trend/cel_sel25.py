@@ -48,7 +48,11 @@ def review25(mk, pt):
     for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
         o, row = S16.ranking(scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
         row[:len(o)] = o
-        keys.append(key), firsts.append(f), rows.append(row), oks.append(S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags))
+        ok = S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags)
+        if getattr(pt, "ma", 0):                                                                              # Л62: точки круга 30 с `maW` — дополнительно закрытие выше средней за W сессий (`cel_sel30.ma_ok`)
+            import cel_sel30
+            ok = ok & cel_sel30.ma_ok(mk, f, pt.ma)
+        keys.append(key), firsts.append(f), rows.append(row), oks.append(ok)
     shape = (len(keys), M.NT)
     return np.array(keys, dtype=np.int64), np.array(firsts, dtype="datetime64[D]"), np.array(rows, dtype=np.int64).reshape(shape), np.array(oks, dtype=bool).reshape(shape)
 
