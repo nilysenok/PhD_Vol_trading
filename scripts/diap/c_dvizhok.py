@@ -228,7 +228,7 @@ def _otbor_bumag(rynok: dict, op: dict):
     """ДОП5 раздел 2: бумажный прогон B(op) тем же путём (в памяти, без кэша; на `rynok` целиком) → допуск периодов.
     Возврат: (запрет — «день K × бумага», True = вход снят; таблица `period_s, ticker, summa, dopushchena`)."""
     ob, posle = _mod("c_otbor_bumag"), _mod("c_posle")
-    opb = _mod("c_variant").normalizovat({k: v for k, v in ob.bumazhnoe(op).items() if k != "vyhod_rost"})  # Ц32а, ДОП7 раздел 4
+    opb = _mod("c_variant").normalizovat(ob.bumazhnoe(op))  # ДОП5 раздел 2: `vyhod_rost` остаётся (бумаги не связывает), ДОП7 раздел 4
     poz, _ = posle.schitat(rynok, opb) if posle.nuzhen(opb) else _Raschet(rynok, opb).schitat()
     maska, tablica = ob.dopusk(_Raschet(rynok, opb)._net(poz), rynok["dni"], op["otbor_bumag"])
     return ~maska, tablica

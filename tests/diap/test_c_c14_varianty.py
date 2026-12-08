@@ -40,7 +40,7 @@ def _hesh(nomer, mut=None):
 
 def _reestr(isklyuchit_c14=True):
     with open(PLAN / "cel/reestr.csv", encoding="utf-8", newline="") as f:
-        return [r for r in csv.DictReader(f) if not (isklyuchit_c14 and r["kartochka"].startswith("C14"))]
+        return [r for r in csv.DictReader(f) if not (isklyuchit_c14 and (r["kartochka"].startswith("C14") or int(r["krug"]) > 14))]
 
 
 def test_nomera_i_strategii():
