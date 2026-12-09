@@ -1,0 +1,5 @@
+s1,s2,rezhim,srez,isp_S1,isp_S2,korrelyaciya,korrelyaciya_polnyj,dnej
+BG11,BI03,po_karte,osnovnoj,zakrytie_t,zakrytie_t,0.8303938795,0.8820398228,1089
+BG11,BI03,po_karte,2022_2025,zakrytie_t,zakrytie_t,0.8275625583,0.8805873103,1062
+BG11,BI03,oba_sled,osnovnoj,otkrytie_t1,otkrytie_t1,0.8303938795,0.8820398228,1089
+BG11,BI03,oba_sled,2022_2025,otkrytie_t1,otkrytie_t1,0.8275625583,0.8805873103,1062
