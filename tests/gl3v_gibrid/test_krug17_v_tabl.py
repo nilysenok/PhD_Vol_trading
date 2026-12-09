@@ -76,11 +76,20 @@ def test_prirashchenie_i_kontrol_v_tablicah_soglasovany_s_rez():
 
 def test_ryady_g16d_kruga_17_ravny_ryadam_kruga_16_i_nabor_rjadov():
     a, b = puti_dirs()
-    fs = sorted(p.name for p in a.glob("*.parquet"))
-    assert len(fs) == 3 * 4 * 3 and {n.split("_")[0] for n in fs} == {"G16d", "G17v"}  # три ряда × четыре среза × три горизонта
+    svoi = sorted(f"{i}_{s}_h{h}.parquet" for i in T.CEPI for s in SREZY for h in H)  # имена из `ryady` части В: три ряда × четыре среза × три горизонта
+    fs = svoi_fajly(a)
+    assert len(svoi) == 3 * 4 * 3 and fs == svoi  # ровно свои 36; чужие ряды (части А, Б: G17d, G17m, …) в каталоге не мешают
     for p in a.glob("G16d_*.parquet"):
         x, y = pd.read_parquet(p), pd.read_parquet(b / p.name)
         assert list(x.columns) == ["ticker", "date", "tp", "f", "rv", "loss"] and len(x) == len(y) and np.abs(x["f"].to_numpy() / y["f"].to_numpy() - 1).max() < 1e-9
+
+
+SREZY = ("full", "T2019", "Y2026", "pul2026_2017_2025")
+
+
+def svoi_fajly(a):
+    """Файлы каталога с рядами части В: имя начинается с `<ряд>_<срез>_h`, ряд из `CEPI` (G16d, G17v_sloj, G17v)."""
+    return sorted(p.name for p in a.glob("*.parquet") if any(p.name.startswith(f"{i}_{s}_h") for i in T.CEPI for s in SREZY))
 
 
 def puti_dirs():
