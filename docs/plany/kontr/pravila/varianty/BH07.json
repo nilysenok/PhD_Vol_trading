@@ -1,0 +1,16 @@
+{
+  "id": "BH07",
+  "opisanie": "BH07 (sborka_az01): сумма рядов по стратегиям: BF02 (вес 1,20, выход по времени 14:00, следующий бар `otkrytie_t1`) и AZ01 (вес 1,4, порог 2,25, закрытие t `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_56.md до счёта",
+  "semejstvo": "sborka_az01",
+  "ogovorka": "состав BH02 с AZ01 (порог 2,25) вместо AY06; AZ01 на открытом периоде не открывался; см. оговорки KARTOCHKA_56",
+  "sborka": {
+    "S1": [
+      {"variant": "BF02", "strategiya": "S1", "ves": 1.2, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AZ01", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF02", "strategiya": "S2", "ves": 1.2, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AZ01", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
