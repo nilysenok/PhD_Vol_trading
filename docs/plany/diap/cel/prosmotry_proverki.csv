@@ -21,3 +21,4 @@ v,vremya,kto,chto_chital,zachem,poshlo_v_pravila
 1,2026-12-08 18:30,analitiki (C58o: process; idei),vorota.csv; otchet.md; poyasneniya.md; krugi/c46_razbor_otkrytij.md,ocenka krugov 38-47 (krug 48); bary proverki ne chitalis,net
 1,2026-12-08 19:10,analitik (C60a),vorota/1-39: dni; sdelki; opisanie; vorota.csv; otchet.md; luchshij.md,chto na razrabotke predskazyvaet proverku (krug 49); bary proverki ne chitalis,net
 1,2026-12-09 04:00,analitik S5 (C77s),krugi/c9_razbor_S5.md: odna stroka vyvoda poiska o pyatnicah na proverke,poisk povtorov shaga 0 zadel fajl s dannymi proverki (fajla ne bylo v zapretah lista - oshibka dirizhera); bary proverki ne chitalis,net
+1,2026-12-09 06:00,analitik (C82o),krugi/c65_daty_cb.md: stavki CB 2022-2025; DIVIDENDY.md kopii gl3v_kontr: svodnye chisla vyplat 2022-2026 bez cen,ocenka krugov 63-69 (krug 70): pervyj fajl velel chitat list - oshibka dirizhera; vtoroj otkryt v poiske smysla stolbca; bary proverki ne chitalis,net
