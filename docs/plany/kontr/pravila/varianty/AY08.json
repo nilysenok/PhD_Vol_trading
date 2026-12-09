@@ -1,0 +1,16 @@
+{
+  "id": "AY08",
+  "opisanie": "AY08 (sborka_srok): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`) и AY02 (вес 0,35, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_47.md до счёта",
+  "semejstvo": "sborka_srok",
+  "ogovorka": "член AY02 (J22 с max_bar 8) на 2022–03.02.2026 не открывался; база AX02 (J22 с весом 0,35) открыта, сборка на этом периоде не слепая по базе; см. оговорки KARTOCHKA_47",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY02", "strategiya": "S1", "ves": 0.35, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY02", "strategiya": "S2", "ves": 0.35, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
