@@ -31,9 +31,10 @@ import cel_cmd30 as C30  # noqa: E402
 import cel_cmd31 as C31  # noqa: E402
 import cel_cmd32 as C32  # noqa: E402
 import cel_cmd33 as C33  # noqa: E402
+import cel_cmd34 as C34  # noqa: E402
 
 RUNS = {"krug9": C9.cmd_run9, "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12, "krug13": C13.cmd_run13, "krug14": C14.cmd_run14, "krug15": C15.cmd_run15, "krug16": C16.cmd_run16,
         "krug17": C17.cmd_run17, "krug18": C18.cmd_run18, "krug19": C19.cmd_run19, "krug20": C20.cmd_run20, "krug21": C21.cmd_run21, "krug22": C22.cmd_run22, "krug23": C23.cmd_run23, "krug24": C24.cmd_run24,
-        "krug25": C25.cmd_run25, "krug26": C26.cmd_run26, "krug27": C27.cmd_run27, "krug28": C28.cmd_run28, "krug29": C29.cmd_run29, "krug30": C30.cmd_run30, "krug31": C31.cmd_run31, "krug32": C32.cmd_run32, "krug33": C33.cmd_run33}
-check_late = C33.check_late
-doc_late = C33.doc_late
+        "krug25": C25.cmd_run25, "krug26": C26.cmd_run26, "krug27": C27.cmd_run27, "krug28": C28.cmd_run28, "krug29": C29.cmd_run29, "krug30": C30.cmd_run30, "krug31": C31.cmd_run31, "krug32": C32.cmd_run32, "krug33": C33.cmd_run33, "krug34": C34.cmd_run34}
+check_late = C34.check_late
+doc_late = C34.doc_late
