@@ -1,0 +1,41 @@
+{
+  "zapis": "PARA_PAKET_do_scheta.md",
+  "para": {"S1": "BG11", "S2": "BI03"},
+  "operacii": "pole: поле набора правил члена (chlen, storona S1|S2|obe, put, znachenie; null — снять блок или поле); ves_x: вес члена в сборке × mnozhitel (обе стороны); ves_chlena: вес члена = znachenie; ispolnenie: исполнение члена; vhod_pozzhe: вход члена разрыва на bary баров позже (para_paket_pozzhe.py); bez_dividendov: определение без дивидендов",
+  "sdvigi": [
+    {"imya": "okno_15", "pravki": [
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.okno", "znachenie": 15},
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.ili.okno", "znachenie": 15},
+      {"tip": "pole", "chlen": "BF02", "storona": "S2", "put": "razryv_otkr.okno", "znachenie": 15}]},
+    {"imya": "okno_25", "pravki": [
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.okno", "znachenie": 25},
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.ili.okno", "znachenie": 25},
+      {"tip": "pole", "chlen": "BF02", "storona": "S2", "put": "razryv_otkr.okno", "znachenie": 25}]},
+    {"imya": "okno_30", "pravki": [
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.okno", "znachenie": 30},
+      {"tip": "pole", "chlen": "BF02", "storona": "S1", "put": "razryv_otkr.ili.okno", "znachenie": 30},
+      {"tip": "pole", "chlen": "BF02", "storona": "S2", "put": "razryv_otkr.okno", "znachenie": 30}]},
+    {"imya": "vyhod_1300", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.vyhod_vremya", "znachenie": "13:00"}]},
+    {"imya": "vyhod_1500", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.vyhod_vremya", "znachenie": "15:00"}]},
+    {"imya": "ves_razryv_m10", "pravki": [{"tip": "ves_x", "chlen": "BF02", "mnozhitel": 0.9}]},
+    {"imya": "ves_razryv_p10", "pravki": [{"tip": "ves_x", "chlen": "BF02", "mnozhitel": 1.1}]},
+    {"imya": "ves_den_m10", "pravki": [{"tip": "ves_x", "chlen": "AY06", "mnozhitel": 0.9}]},
+    {"imya": "ves_den_p10", "pravki": [{"tip": "ves_x", "chlen": "AY06", "mnozhitel": 1.1}]},
+    {"imya": "ves_vse_m10", "pravki": [{"tip": "ves_x", "chlen": "BF02", "mnozhitel": 0.9}, {"tip": "ves_x", "chlen": "AY06", "mnozhitel": 0.9}]},
+    {"imya": "ves_vse_p10", "pravki": [{"tip": "ves_x", "chlen": "BF02", "mnozhitel": 1.1}, {"tip": "ves_x", "chlen": "AY06", "mnozhitel": 1.1}]},
+    {"imya": "dlinnye_225", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.porog_storon.dlinnye", "znachenie": 2.25}]},
+    {"imya": "dlinnye_275", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.porog_storon.dlinnye", "znachenie": 2.75}]},
+    {"imya": "korotkie_175", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.porog_storon.korotkie", "znachenie": 1.75}]},
+    {"imya": "korotkie_225", "pravki": [{"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "razryv_otkr.porog_storon.korotkie", "znachenie": 2.25}]}
+  ],
+  "stroki": [
+    {"imya": "vesa_sborki_1", "pravki": [{"tip": "ves_chlena", "chlen": "BF02", "znachenie": 1}, {"tip": "ves_chlena", "chlen": "AY06", "znachenie": 1}]},
+    {"imya": "vse_vesa_1", "pravki": [
+      {"tip": "ves_chlena", "chlen": "BF02", "znachenie": 1}, {"tip": "ves_chlena", "chlen": "AY06", "znachenie": 1},
+      {"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "ves.mnozhitel", "znachenie": 1.0},
+      {"tip": "pole", "chlen": "BF02", "storona": "obe", "put": "ves.posle", "znachenie": null}]},
+    {"imya": "bez_rezhima", "pravki": [{"tip": "pole", "chlen": "AY06", "storona": "obe", "put": "dop.rezhim_vol_max", "znachenie": null}]},
+    {"imya": "vhod_pozzhe", "pravki": [{"tip": "vhod_pozzhe", "chlen": "BF02", "bary": 1}, {"tip": "ispolnenie", "chlen": "AY06", "znachenie": "otkrytie_t1"}]},
+    {"imya": "bez_dividendov", "pravki": [{"tip": "bez_dividendov"}]}
+  ]
+}
