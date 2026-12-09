@@ -46,6 +46,9 @@ def states22(mk, pt, cache=None):
     if getattr(pt, "xm", 0) or getattr(pt, "xc", 0):                                          # Л60: точки круга 28 с `xmK` / `xc` — состояния `cel_sel28.states28`
         import cel_sel28
         return cel_sel28.states28(mk, pt, cache)
+    if getattr(pt, "ag", "") in ("eDN", "hDN", "kDN"):                                         # Л63: точки круга 31 — состояния `cel_sel31.states31` (правило соединения полосы и канала)
+        import cel_sel31
+        return cel_sel31.states31(mk, pt, cache)
     if getattr(pt, "ag", "") == "dn":                                                          # Л62: точки круга 30 на основе `aDN` — состояния `cel_sel23.and_states` (полоса И канал)
         import cel_sel23
         return cel_sel23.and_states(mk, pt, cache)
