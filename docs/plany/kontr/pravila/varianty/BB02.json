@@ -1,0 +1,26 @@
+{
+  "id": "BB02",
+  "opisanie": "BB02 (korzina): AY06 с одним изменением — база входа `vhod.baza` = `otnositelno_gruppy`, `vhod.gruppy` = `vse` (относительно равновзвешенной корзины остальных бумаг, как в M12) вместо `otnositelno_indeksa`; прочее как у AY06: ТФ сигнала 1d, ТФ входа 1d, длинные; `den = osnovnaya`; окно 50, порог 2,5, тренд 200; `rynok`: `vyshe`, 1d, 200; `dop.rezhim_vol_max = 1.0`; выход как у AY06 (`max_bar` 5); член сборок BB06 и BB07; изменение зафиксировано в KARTOCHKA_50.md до счёта",
+  "semejstvo": "1d_korzina_div",
+  "ogovorka": "дневной вариант-член сборки: AY06 с другой базой входа; на 2022–03.02.2026 не открывался; см. оговорки KARTOCHKA_50",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.5, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "vse"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"rezhim_vol_max": 1.0},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 50, "porog": 2.5, "razvorot": false, "baza": "otnositelno_gruppy", "gruppy": "vse"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"rezhim_vol_max": 1.0},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
