@@ -43,7 +43,9 @@ LISTY_POZDNIE_16B = (("k16b", "krug_16", "K19B"),)  # круг 16, часть Б
 LISTY_ITOG16B = LISTY_ITOG15 + LISTY_POZDNIE_16B
 LISTY_POZDNIE_16A = (("k16a", "krug_16", "K19A"),)  # круг 16, часть А (Z29): свой отчёт `OTCHET_A.md`; порядок — после части Б; LISTY_ITOG16B и умолчание `svod` не меняются (тест части Б); `main` берёт LISTY_ITOG16A
 LISTY_ITOG16A = LISTY_ITOG16B + LISTY_POZDNIE_16A
-OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md"}  # листы с отчётом не под именем `OTCHET.md`
+LISTY_POZDNIE_17V = (("k17v", "krug_17", "K20V"),)  # круг 17, часть В (Z32): свой отчёт `OTCHET_V.md`; LISTY_ITOG16A и умолчание `svod` не меняются (тест части А); `main` берёт LISTY_ITOG17V
+LISTY_ITOG17V = LISTY_ITOG16A + LISTY_POZDNIE_17V
+OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
@@ -123,7 +125,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG16A, zapis=not check)
+    sost = svod(listy=LISTY_ITOG17V, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")
