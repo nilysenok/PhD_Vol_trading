@@ -1,0 +1,16 @@
+{
+  "id": "AZ07",
+  "opisanie": "AZ07 (sborka_dva_urovnya): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`) и AZ01 (вес 0,7, закрытие t `zakrytie_t`; член с порогом 2,25); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_48.md до счёта",
+  "semejstvo": "sborka_dva_urovnya",
+  "ogovorka": "член AZ01 (J22 с порогом 2,25) не открывался на 2022–03.02.2026; вес 0,7 выбран с оглядкой на открытие № 97; см. оговорки KARTOCHKA_48",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AZ01", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AZ01", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "AZ10",
+  "opisanie": "AZ10 (sborka_ves_razryva): сумма рядов по стратегиям: AR01 (вес 1,12, исполнение — следующий бар `otkrytie_t1`) и AY06 (вес 1,0, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_48.md до счёта",
+  "semejstvo": "sborka_ves_razryva",
+  "ogovorka": "вес разрыва выше 1 поднимает Шарп в определении проекта и просадку пропорционально; член AY06 открыт в составе AY12; 43 сделки члена на разработке; см. оговорки KARTOCHKA_48",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.12, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.0, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.12, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.0, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

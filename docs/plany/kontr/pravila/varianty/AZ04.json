@@ -1,0 +1,16 @@
+{
+  "id": "AZ04",
+  "opisanie": "AZ04 (sborka_silnyj_ves): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`) и AY06 (вес 1,4, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_48.md до счёта",
+  "semejstvo": "sborka_silnyj_ves",
+  "ogovorka": "член AY06 (J22 с порогом 2,5) открыт на 2022–03.02.2026 в составе AY12 с весом 0,35; вес 1,4 выбран с оглядкой на открытие № 97; три лучшие сделки члена — 35 % суммы; см. оговорки KARTOCHKA_48",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

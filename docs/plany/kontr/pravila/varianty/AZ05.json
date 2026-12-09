@@ -1,0 +1,18 @@
+{
+  "id": "AZ05",
+  "opisanie": "AZ05 (sborka_dva_urovnya): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`), J22 (вес 0,35, закрытие t `zakrytie_t`) и AY06 (вес 0,35, закрытие t `zakrytie_t`); сигнал от 2,0 — вес 0,35, от 2,5 — двойной; S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_48.md до счёта",
+  "semejstvo": "sborka_dva_urovnya",
+  "ogovorka": "члены J22 и AY06 открыты на 2022–03.02.2026 (J22 — сам, AY06 — в составе AY12); веса выбраны с оглядкой на открытие № 97; см. оговорки KARTOCHKA_48",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.35, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.35, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.35, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.35, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
