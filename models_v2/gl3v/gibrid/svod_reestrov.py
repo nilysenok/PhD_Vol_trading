@@ -39,6 +39,9 @@ LISTY_POZDNIE_14 = (("k14", "krug_14", "K17"),)  # листы после кру�
 LISTY_ITOG14 = LISTY_ITOG13 + LISTY_POZDNIE_14
 LISTY_POZDNIE_15 = (("k15", "krug_15", "K18"),)  # листы после круга 14; LISTY_ITOG14 не меняется (тест круга 14 берёт LISTY_ITOG14[-1]); порядок свода по умолчанию — LISTY_ITOG15
 LISTY_ITOG15 = LISTY_ITOG14 + LISTY_POZDNIE_15
+LISTY_POZDNIE_16B = (("k16b", "krug_16", "K19B"),)  # круг 16, часть Б (Z28): свой отчёт `OTCHET_B.md` (в `krug_16` рядом — отчёт части А); LISTY_ITOG15 не меняется; порядок свода по умолчанию — LISTY_ITOG16B
+LISTY_ITOG16B = LISTY_ITOG15 + LISTY_POZDNIE_16B
+OTCHET_LISTA = {"k16b": "OTCHET_B.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
@@ -46,7 +49,7 @@ SRAVN = ["krug", "pravilo", "gorizont", "period"]
 
 def fajly_lista(reg, imya: str, rel: str):
     d = reg / rel
-    return d / "OTCHET.md", d / f"POPYTKI_{imya}.csv", d / f"OTKRYTIYA_{imya}.csv"
+    return d / OTCHET_LISTA.get(imya, "OTCHET.md"), d / f"POPYTKI_{imya}.csv", d / f"OTKRYTIYA_{imya}.csv"
 
 
 def novye_otkrytiya(sheet_otk: pd.DataFrame, pop_do: pd.DataFrame, otk_do: pd.DataFrame) -> pd.DataFrame:
@@ -86,7 +89,7 @@ def dopisat(path, df: pd.DataFrame) -> None:
     df.to_csv(path, mode="a", header=False, index=False)
 
 
-def svod(reg=REG, listy=LISTY_ITOG15, zapis: bool = True) -> dict:
+def svod(reg=REG, listy=LISTY_ITOG16B, zapis: bool = True) -> dict:
     """Дописывает готовые листы; возвращает состояние каждого: «добавлен», «уже есть», «РАСХОДИТСЯ», «нет файлов»."""
     pop, otk = pd.read_csv(reg / "POPYTKI.csv"), pd.read_csv(reg / "OTKRYTIYA.csv")
     if list(pop.columns) != POP_COLS or list(otk.columns) != OTK_COLS:
