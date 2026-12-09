@@ -1,0 +1,16 @@
+{
+  "id": "BC10",
+  "opisanie": "BC10 (sborka_bez_trenda): сумма рядов по стратегиям: AR01 (вес 1,0, следующий бар `otkrytie_t1`) и BC04 (вес 1,4, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_51.md до счёта",
+  "semejstvo": "sborka_bez_trenda",
+  "ogovorka": "состав AZ04, где AY06 заменён на BC04 (AY06 без фильтра тренда); BC04 на 2022–03.02.2026 не открывался; см. оговорки KARTOCHKA_51",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BC04", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BC04", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

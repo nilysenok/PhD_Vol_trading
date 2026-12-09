@@ -1,0 +1,18 @@
+{
+  "id": "BC08",
+  "opisanie": "BC08 (sborka_okno100): сумма рядов по стратегиям: AR01 (вес 1,0, следующий бар `otkrytie_t1`), AY06 (вес 0,7, закрытие t `zakrytie_t`) и BC03 (вес 0,7, `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_51.md до счёта",
+  "semejstvo": "sborka_okno100",
+  "ogovorka": "состав AZ04, где вес AY06 1,4 разделён поровну между AY06 и BC03 (AY06 с окном 100); BC03 на 2022–03.02.2026 не открывался; см. оговорки KARTOCHKA_51",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"},
+      {"variant": "BC03", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"},
+      {"variant": "BC03", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

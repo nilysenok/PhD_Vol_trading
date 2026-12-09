@@ -1,0 +1,26 @@
+{
+  "id": "BC03",
+  "opisanie": "BC03 (indeks): AY06 с одним изменением — `vhod.okno` 100 вместо 50 (окно оценки z); прочее как у AY06: ТФ сигнала 1d, ТФ входа 1d, длинные; `den = osnovnaya`; относительно индекса: порог 2,5, тренд 200; `rynok`: `vyshe`, 1d, 200; `dop.rezhim_vol_max = 1.0`; выход как у AY06 (`max_bar` 5); член сборок BC07–BC08; изменение зафиксировано в KARTOCHKA_51.md до счёта",
+  "semejstvo": "indeks",
+  "ogovorka": "дневной вариант-член сборки: AY06 с окном 100; на 2022–03.02.2026 не открывался; см. оговорки KARTOCHKA_51",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"rezhim_vol_max": 1.0},
+    "vyhod": {"srednyaya": {"tip": "z", "z": 0.5}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "1d", "tf_vhoda": "1d", "sessii": "osnovnaya", "napravleniya": "dlinnye",
+    "vhod": {"okno": 100, "porog": 2.5, "razvorot": false, "baza": "otnositelno_indeksa"},
+    "trend": {"rezhim": "po_trendu", "tf": "1d", "okno": 200, "naklon": false},
+    "rynok": {"rezhim": "vyshe", "tf": "1d", "okno": 200},
+    "dop": {"rezhim_vol_max": 1.0},
+    "vyhod": {"srednyaya": {"tip": "peresechenie"}, "atr_okno": 14, "pauza": 0, "max_bar": 5},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}
