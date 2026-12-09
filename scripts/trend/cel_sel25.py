@@ -28,8 +28,11 @@ import cel_sel27 as S27  # noqa: E402
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "sq", 0):
+        import cel_sel36                                                                                      # Л69: точки круга 36 с `sq126` / `sr126` — ранг с показателем «доходность / разброс» (`cel_sel36.scores36`)
+        return cel_sel36.scores36(mk, pt, f)
     if getattr(pt, "cq", 0):
-        import cel_sel35                                                                                      # Л68: точки круга 35 с `cr126` — ранг по ряду отношения к индексу (`cel_sel35.scores35`)
+        import cel_sel35                                                                                    # Л68: точки круга 35 с `cr126` — ранг по ряду отношения к индексу (`cel_sel35.scores35`)
         return cel_sel35.scores35(mk, pt, f)
     if getattr(pt, "xw", 0):
         import cel_sel32                                                                                     # Л64: точки круга 32 с `xwK` — ранг без бумаг с наименьшей собственной долей (`cel_sel32.scores32`)
@@ -58,7 +61,10 @@ def review25(mk, pt):
         if getattr(pt, "ma", 0):                                                                              # Л62: точки круга 30 с `maW` — дополнительно закрытие выше средней за W сессий (`cel_sel30.ma_ok`)
             import cel_sel30
             ok = ok & cel_sel30.ma_ok(mk, f, pt.ma)
-        if getattr(pt, "nc", 0):                                                                              # Л66: точки круга 34 с `ncC` — места по порядку ранга среди прошедших `a63`, без связанных бумаг (`cel_sel34.nc_pick`)
+        if getattr(pt, "lv", 0):                                                                              # Л69: точки круга 36 с `lvQ` — дополнительно разброс не выше квантили Q по набору (`cel_sel36.lv_ok`)
+            import cel_sel36
+            ok = ok & cel_sel36.lv_ok(mk, f, pt.lv / 100)
+        if getattr(pt, "nc", 0):                                                                            # Л66: точки круга 34 с `ncC` — места по порядку ранга среди прошедших `a63`, без связанных бумаг (`cel_sel34.nc_pick`)
             import cel_sel34
             chosen = cel_sel34.nc_pick(mk, pt, f, [int(x) for x in row[row >= 0]], ok)[0]
             row[:] = -1
@@ -96,7 +102,11 @@ def held_grid25(mk, pt, cache=None):
     if getattr(pt, "wk", 0):                                                                                  # Л66: точки круга 34 с `wkR` — бумага, потерявшая место при недельной проверке, до пересмотра месяца не занимает его
         import cel_sel34
         gate = gate & cel_sel34.wk_allowed(mk, pt, grid, mi, order, ok)
-    return tk, keys, grid, S12._alloc(sig & gate, mi, order, n, n, False), mul
+    held = S12._alloc(sig & gate, mi, order, n, n, False)
+    if getattr(pt, "cz", 0):                                                                                  # Л69: точки круга 36 с `ce` — вход только с первого бара спокойной сессии (`cel_sel36.apply_ce`)
+        import cel_sel36
+        held, mul = cel_sel36.apply_ce(mk, pt, tk, keys, grid, held, mul, cache)
+    return tk, keys, grid, held, mul
 
 
 def positions25(mk, pt, cache=None):
