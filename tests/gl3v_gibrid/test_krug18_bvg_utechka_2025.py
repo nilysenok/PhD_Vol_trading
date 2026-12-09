@@ -1,0 +1,15 @@
+"""Круг 18, части Б, В, Г (Z37, К21): утечка на настоящих рядах, дата 15.04.2025 (окно 2023-01-02…2025-09-30). Как в `test_krug18_bvg_utechka_2019`: 0 на строках date ≤ d в обоих вариантах параметров,
+слои действуют и подмена меняет их ряд после d (aktiven_*, podmena_* = 1)."""
+from __future__ import annotations
+
+import pytest
+
+from models_v2.gl3v.gibrid import krug18_bvg as K
+
+
+@pytest.mark.parametrize("h", [1, 5, 22])
+def test_utechka_nastoyashchie_ryady_2025(h):
+    u = K.utechka_data("2025-04-15", gor=(h,))
+    assert K.utechka_ok(u), u
+    assert u[f"utechka_h{h}_2025"] == 0.0 and u[f"utechka_prinud_h{h}_2025"] == 0.0
+    assert u[f"aktiven_es_prinud_h{h}_2025"] == 1.0 and u[f"podmena_es_prinud_h{h}_2025"] == 1.0

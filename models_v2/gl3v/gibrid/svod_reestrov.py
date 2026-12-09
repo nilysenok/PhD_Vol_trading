@@ -47,7 +47,10 @@ LISTY_POZDNIE_17V = (("k17v", "krug_17", "K20V"),)  # круг 17, часть В
 LISTY_ITOG17V = LISTY_ITOG16A + LISTY_POZDNIE_17V
 LISTY_POZDNIE_17AB = (("k17ab", "krug_17", "K20AB"),)  # круг 17, части А и Б (Z33): свой отчёт `OTCHET_AB.md`; LISTY_ITOG17V и умолчание `svod` не меняются (тесты частей А и В); `main` берёт LISTY_ITOG17AB
 LISTY_ITOG17AB = LISTY_ITOG17V + LISTY_POZDNIE_17AB
-OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md"}  # листы с отчётом не под именем `OTCHET.md`
+LISTY_POZDNIE_18A = (("k18a", "krug_18", "K21A"),)  # круг 18, часть А (Z36): свой отчёт `OTCHET_A.md`; LISTY_ITOG17AB и умолчание `svod` не меняются (тест части А круга 17); порядок — после круга 17
+LISTY_POZDNIE_18BVG = (("k18bvg", "krug_18", "K21BVG"),)  # круг 18, части Б–Г (Z37): свой отчёт `OTCHET_BVG.md`; лист берётся, когда есть отчёт и оба реестра (иначе «нет файлов» — остаётся на следующий запуск)
+LISTY_ITOG18 = LISTY_ITOG17AB + LISTY_POZDNIE_18A + LISTY_POZDNIE_18BVG
+OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
@@ -127,7 +130,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG17AB, zapis=not check)
+    sost = svod(listy=LISTY_ITOG18, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")
