@@ -49,8 +49,8 @@ def proverit(r, d, v):
     else:
         v(5 <= i.okno <= 250, f"{d}.ili.okno: {i.okno} вне 5..250")
     v(math.isfinite(i.porog) and i.porog > 0, f"{d}.ili.porog: {i.porog!r}")
-    v(r.podtverzhdenie is None and r.stop is None and r.otn_10 is None and r.obem_otkr is None,
-      f"{d}.ili: при podtverzhdenie, stop, otn_10, obem_otkr не определено")
+    v(r.podtverzhdenie is None and r.otn_10 is None and r.obem_otkr is None,      # K63: `stop` с `ili` разрешён (то же определение K36)
+      f"{d}.ili: при podtverzhdenie, otn_10, obem_otkr не определено")
     v(r.maks is None, f"{d}.ili: при maks не определено")
 
 

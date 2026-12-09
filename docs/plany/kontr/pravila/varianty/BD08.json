@@ -1,0 +1,16 @@
+{
+  "id": "BD08",
+  "opisanie": "BD08 (sborka_stop): сумма рядов по стратегиям (форма Б): BD02 (вес 1,0, стоп 2,0, следующий бар `otkrytie_t1`), AY06 (вес 1,4, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_52.md до счёта",
+  "semejstvo": "sborka_stop",
+  "ogovorka": "состав AZ04, где AR01 заменён членом BD02 (стоп 2,0); член AY06 открыт на 2022–03.02.2026 в составе AY12 с весом 0,35; вес 1,4 выбран с оглядкой на открытие № 97; BD02 — не открывался; см. оговорки KARTOCHKA_52",
+  "sborka": {
+    "S1": [
+      {"variant": "BD02", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BD02", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

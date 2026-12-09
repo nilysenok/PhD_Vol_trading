@@ -2,6 +2,7 @@
 (`porog_storon`, `zapret_korotkih`, `ili`, `ves.mnozhitel`, `maks_signalov`, `cel`, `vyhod_vremya`, между собой)."""
 import pytest
 
+import kontr_pr_k28 as K
 import kontr_pr_k55 as H
 import test_kontr_pr_k53_oshibki as E53
 from moex_volatility.kontr.pravila import variant
@@ -14,7 +15,13 @@ def zagruzka(**kw):
     return H.T49.pravila(okno=5, porog=1.5, **kw)
 
 
-@pytest.mark.parametrize("kw", E53.DRUGIE, ids=lambda k: ",".join(k))
+def hesh_s(**kw):
+    b1 = H.T49.blok(**kw)
+    b2 = {**b1, "sila": "polosa_doh", "porog": 1.0}
+    return variant.hesh(K.variant_(K.pravila_d("razryv_otkr", b1, "obe"), K.pravila_d("razryv_otkr", b2, "obe")))
+
+
+@pytest.mark.parametrize("kw", [k for k in E53.DRUGIE if "stop" not in k], ids=lambda k: ",".join(k))
 @pytest.mark.parametrize("pole", sorted(POLYA))
 def test_pole_pri_drugih_polyah_bloka_oshibka(pole, kw):
     zagruzka(**kw)                                                                                  # контроль: само по себе другое поле загружается
@@ -22,9 +29,17 @@ def test_pole_pri_drugih_polyah_bloka_oshibka(pole, kw):
         zagruzka(**kw, **{pole: POLYA[pole]})
 
 
+def test_zapas_do_celi_so_stop_zagruzhaetsya_i_hesh_otlichaetsya():
+    """K63: `stop` с `zapas_do_celi` больше не ошибка (с `rynok_bar1`, `pered` по-прежнему — см. ниже); хэш отличается от варианта без `stop`."""
+    assert zagruzka(stop=0.5, zapas_do_celi=0.5).razryv_otkr.zapas_do_celi == 0.5
+    assert hesh_s(stop=0.5, zapas_do_celi=0.5) != hesh_s(zapas_do_celi=0.5)
+
+
 @pytest.mark.parametrize("pole", sorted(POLYA))
 def test_pole_pri_maks_i_stop_oshibka(pole):
     for kw in ({"maks": 3.0}, {"stop": 0.5}, {"otn_10": True}, {"vnutri": 0.5}):
+        if pole == "zapas_do_celi" and "stop" in kw:
+            continue                                                                                # K63: разрешено, см. test_zapas_do_celi_so_stop_...
         with pytest.raises(variant.VariantOshibka):
             H.T49.pravila(okno=5, porog=1.5, **kw, **{pole: POLYA[pole]})
 

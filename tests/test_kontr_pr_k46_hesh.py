@@ -110,7 +110,7 @@ def test_vchera_sila_nesovmestima_s_lishnimi_polyami(kw):
 
 
 @pytest.mark.parametrize("kw", [
-    {"podtverzhdenie": True}, {"stop": 1.5}, {"otn_10": True}, {"obem_otkr": {"okno": 20, "maks": 1.5}}, {"maks": 3.0},
+    {"podtverzhdenie": True}, {"otn_10": True}, {"obem_otkr": {"okno": 20, "maks": 1.5}}, {"maks": 3.0},
     {"ili": {"sila": "polosa", "okno": 20, "porog": 2.0}}, {"ili": {"sila": "polosa_10m", "okno": 20, "porog": 2.0}}, {"ili": {"sila": "vchera_polosa", "okno": 20, "porog": 2.0}},
     {"ili": {**ILI, "okno": 4}}, {"ili": {**ILI, "okno": 251}}, {"ili": {**ILI, "porog": 0.0}}, {"ili": {**ILI, "porog": float("nan")}},
 ])
@@ -119,6 +119,12 @@ def test_oshibki_ili(kw):
     ili = kw.pop("ili", ILI)
     with pytest.raises(variant.VariantOshibka):
         var(ili=ili, **kw)
+
+
+def test_ili_so_stop_zagruzhaetsya_i_hesh_otlichaetsya():
+    """K63: `stop` с `ili` больше не ошибка; сочетание значимо — хэш отличается от варианта без `stop`."""
+    assert var(ili=ILI, stop=1.5)
+    assert variant.hesh(var(ili=ILI, stop=1.5)) != variant.hesh(var(ili=ILI))
 
 
 def test_ili_s_osnovnoj_sila_ne_z_i_ne_polosa_doh_oshibka():

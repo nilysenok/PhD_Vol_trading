@@ -109,7 +109,15 @@ def test_diapazon_sovmestim_s_maks_signalov_cel_ves():
     assert variant.iz_slovarya(izm(karta(), blok={**DIAP, "porog": 0.0})).S1.razryv_otkr.porog == 0.0
 
 
-NESOV = [{"podtverzhdenie": True}, {"stop": 1.0}, {"otn_10": True}, {"obem_otkr": {"okno": 20, "maks": 1.5}}, {"vchera": "po"}, {"vchera_sigma": {"maks": 1.0}}, {"limit": {"dolya": 0.25, "srok": None}}]
+NESOV = [{"podtverzhdenie": True}, {"otn_10": True}, {"obem_otkr": {"okno": 20, "maks": 1.5}}, {"vchera": "po"}, {"vchera_sigma": {"maks": 1.0}}, {"limit": {"dolya": 0.25, "srok": None}}]
+
+
+@pytest.mark.parametrize("pole", [ZAP, PS, FD])
+def test_stop_sovmestim_zagruzhaetsya_i_hesh_otlichaetsya(pole):
+    """K63: `stop` с `zapret_korotkih`, `porog_storon`, `filtr_dlinnyh` больше не ошибка; хэш отличается от варианта без `stop`."""
+    bez = variant.hesh(variant.iz_slovarya(izm(karta(), blok=pole)))
+    so_stopom = variant.hesh(variant.iz_slovarya(izm(karta(), blok={**pole, "stop": 1.0})))
+    assert so_stopom != bez
 
 
 @pytest.mark.parametrize("pole", [ZAP, PS, FD])

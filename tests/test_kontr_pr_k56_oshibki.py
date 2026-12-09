@@ -64,7 +64,19 @@ def test_na_den_pri_drugih_polyah_bloka_oshibka(kw):
 def test_pole_pri_maks_otn_10_stop_oshibka(pole, b1):
     kw = {"na_den": dict(pr_kw={"ves": {"na_den": NA}}), "cel2": dict(cel2=CEL2), "posle": dict(pr_kw={"ves": {"mnozhitel": 1.0, "posle": POSLE}})}[pole]
     zagruzka(b1=b1)                                                                                     # контроль: у S1 само по себе загружается
+    if pole == "posle" and "stop" in b1:
+        return                                                                                          # K63: `stop` с `ves.posle` разрешён, см. test_posle_so_stop_...
     oshibka(zagruzka, b1=b1, **kw)
+
+
+def test_posle_so_stop_zagruzhaetsya_i_hesh_otlichaetsya():
+    """K63: `stop` с `ves.posle` больше не ошибка; хэш отличается от варианта без `stop`."""
+    def hesh(**kw):
+        b = {**K.ro("z", 5, 1.5, 0.5), "maks_signalov": 5, **kw}
+        pr = dict(ves={"mnozhitel": 1.0, "posle": POSLE})
+        return variant.hesh(K.variant_(K.pravila_d("razryv_otkr", b, "obe", **pr), K.pravila_d("razryv_otkr", {**b, "sila": "polosa_doh"}, "obe", **pr)))
+    assert s_posle(b1={"stop": 0.5}, stop=0.5).ves.posle is not None
+    assert hesh(stop=0.5) != hesh()
 
 
 def test_na_den_tolko_pri_bloke_razryv_otkr():
@@ -150,7 +162,7 @@ def test_posle_vmeste_s_po_sile_ili_storony_oshibka(ves):
     oshibka(zagruzka, pr_kw={"ves": ves})
 
 
-@pytest.mark.parametrize("kw", E53.DRUGIE + [{"cel2": CEL2}, {"dolya_oborota": E53.DOLYA}], ids=lambda k: ",".join(k))
+@pytest.mark.parametrize("kw", [k for k in E53.DRUGIE if "stop" not in k] + [{"cel2": CEL2}, {"dolya_oborota": E53.DOLYA}], ids=lambda k: ",".join(k))
 def test_posle_pri_drugih_polyah_bloka_oshibka(kw):
     oshibka(s_posle, **kw)
 

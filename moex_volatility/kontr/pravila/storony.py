@@ -50,8 +50,8 @@ def proverit(r, d, v):
     if r.zapret_korotkih is None and ps is None and fd is None:
         return
     v(r.sila in SILY + ob53.NOVYE_SILY, f"{d}: при zapret_korotkih, porog_storon, filtr_dlinnyh sila только z, polosa_doh, atr, z_mad или polosa_mad")      # K53: + atr, z_mad, polosa_mad
-    v(r.podtverzhdenie is None and r.stop is None and r.otn_10 is None and r.obem_otkr is None and r.vchera is None and r.vchera_sigma is None and r.limit is None,
-      f"{d}: zapret_korotkih, porog_storon, filtr_dlinnyh при podtverzhdenie, stop, otn_10, obem_otkr, vchera, vchera_sigma, limit не определены")
+    v(r.podtverzhdenie is None and r.otn_10 is None and r.obem_otkr is None and r.vchera is None and r.vchera_sigma is None and r.limit is None,      # K63: `stop` разрешён
+      f"{d}: zapret_korotkih, porog_storon, filtr_dlinnyh при podtverzhdenie, otn_10, obem_otkr, vchera, vchera_sigma, limit не определены")
 
 
 def signal(signal_odno, vh, d, r, ind):
