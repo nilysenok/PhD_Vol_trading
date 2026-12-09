@@ -1,0 +1,45 @@
+data,kontrakt,po_pravilu,pravilo_ist,fakt_ist1,fakt_ist2,perenos_obyavlen,podtv,primechanie
+2015-03-16,RTS-3.15,1,https://fs.moex.com/files/3244/11591,http://web.archive.org/web/20130824211212/http://moex.com/ru/contract.aspx?code=RTS-3.15,,,1,правило ред. 29.05.2014: 15-е число; если не торговый день - ближайший следующий торговый; 15.03.2015 воскресенье -> понедельник 16.03
+2015-06-15,RTS-6.15,1,https://fs.moex.com/files/3244/11591,http://web.archive.org/web/20130825005237/http://moex.com/ru/contract.aspx?code=RTS-6.15,,,1,15.06.2015 понедельник (торговый день)
+2015-09-15,RTS-9.15,0,https://fs.moex.com/files/3244/15946,http://web.archive.org/web/20150620004739/http://moex.com:80/ru/contract.aspx?code=RTS-9.15,http://web.archive.org/web/20150917193236/http://moex.com:80/ru/contract.aspx?code=RTS-9.15,,1,ред. с 01.07.2015 требует 3-й четверг = 2015-09-17; факт - прежнее 15-е число (страница серии от 2015-09-17 показывает 15.09.2015); причина в документах не найдена
+2015-12-15,RTS-12.15,0,https://fs.moex.com/files/3244/17131,http://web.archive.org/web/20131206102831/http://moex.com:80/ru/contract.aspx?code=RTS-12.15,http://web.archive.org/web/20150920205237/http://moex.com:80/ru/contract.aspx?code=RTS-12.15,,1,по ред. с 05.10.2015 3-й четверг = 2015-12-17; факт 15.12.2015 (дата стояла на странице серии с 2013-12-06 и не менялась в копии 2015-09-20)
+2016-03-15,RTS-3.16,0,https://fs.moex.com/files/3244/17131,http://web.archive.org/web/20150123112301/http://moex.com:80/ru/contract.aspx?code=RTS-3.16,http://web.archive.org/web/20160222202459/http://moex.com:80/ru/contract.aspx?code=RTS-3.16,,1,3-й четверг = 2016-03-17; факт 15.03.2016 (дата на странице серии с 2015-01-23)
+2016-06-15,RTS-6.16,0,https://fs.moex.com/files/3244/17131,http://web.archive.org/web/20160414020019/http://moex.com:80/ru/contract.aspx?code=RTS-6.16,,,1,3-й четверг = 2016-06-16; факт 15.06.2016 (среда)
+2016-09-15,RTS-9.16,1,https://fs.moex.com/files/3244/17131,http://web.archive.org/web/20160620044811/http://moex.com:80/ru/contract.aspx?code=RTS-9.16,,,1,15-е число совпадает с 3-м четвергом (оба порядка дают 2016-09-15)
+2016-12-15,RTS-12.16,1,https://fs.moex.com/files/3244/21748,http://web.archive.org/web/20150123112256/http://moex.com:80/ru/contract.aspx?code=RTS-12.16,http://web.archive.org/web/20170105014050/http://moex.com/ru/contract.aspx?code=RTS-12.16,,1,15-е число совпадает с 3-м четвергом (оба порядка дают 2016-12-15)
+2017-03-16,RTS-3.17,1,https://fs.moex.com/files/3244/21748,http://web.archive.org/web/20160925084345/http://moex.com:80/ru/contract.aspx?code=RTS-3.17,,,1,3-й четверг
+2017-06-15,RTS-6.17,1,https://fs.moex.com/files/3244/21748,http://web.archive.org/web/20160925083630/http://moex.com:80/ru/contract.aspx?code=RTS-6.17,,,1,3-й четверг
+2017-09-21,RTS-9.17,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20160925084556/http://www.moex.com:80/ru/contract.aspx?code=RTS-9.17,,,1,3-й четверг
+2017-12-21,RTS-12.17,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20160925084546/http://moex.com:80/ru/contract.aspx?code=RTS-12.17,,,1,3-й четверг
+2018-03-15,RTS-3.18,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20160925084552/http://moex.com:80/ru/contract.aspx?code=RTS-3.18,https://iss.moex.com/iss/securities/RIH8.json,,1,3-й четверг; вторая фиксация - публичное API биржи (ISS) поле LSTTRADE
+2018-06-21,RTS-6.18,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20160925083636/http://moex.com:80/ru/contract.aspx?code=RTS-6.18,https://iss.moex.com/iss/securities/RIM8.json,,1,3-й четверг
+2018-09-20,RTS-9.18,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20160925083405/http://moex.com:80/ru/contract.aspx?code=RTS-9.18,https://iss.moex.com/iss/securities/RIU8.json,,1,3-й четверг
+2018-12-20,RTS-12.18,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20170513011534/http://moex.com:80/ru/contract.aspx?code=RTS-12.18,https://iss.moex.com/iss/securities/RIZ8.json,,1,3-й четверг
+2019-03-21,RTS-3.19,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20170513011821/http://moex.com:80/ru/contract.aspx?code=RTS-3.19,https://iss.moex.com/iss/securities/RIH9.json,,1,3-й четверг
+2019-06-20,RTS-6.19,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20170616132655/http://www.moex.com:80/ru/contract.aspx?code=RTS-6.19,https://iss.moex.com/iss/securities/RIM9.json,,1,3-й четверг
+2019-09-19,RTS-9.19,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20170531161624/http://www.moex.com:80/ru/contract.aspx?code=RTS-9.19,https://iss.moex.com/iss/securities/RIU9.json,,1,3-й четверг
+2019-12-19,RTS-12.19,1,https://fs.moex.com/files/3244/25136,http://web.archive.org/web/20171218202711/http://www.moex.com:80/ru/contract.aspx?code=RTS-12.19,https://iss.moex.com/iss/securities/RIZ9.json,,1,3-й четверг
+2020-03-19,RTS-3.20,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIH0.json,http://web.archive.org/web/20180113064614/http://www.moex.com:80/ru/contract.aspx?code=RTS-3.20,,1,3-й четверг
+2020-06-18,RTS-6.20,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIM0.json,,,1,3-й четверг
+2020-09-17,RTS-9.20,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIU0.json,,,1,3-й четверг
+2020-12-17,RTS-12.20,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIZ0.json,,,1,3-й четверг
+2021-03-18,RTS-3.21,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIH1.json,,,1,3-й четверг
+2021-06-17,RTS-6.21,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIM1.json,,,1,3-й четверг
+2021-09-16,RTS-9.21,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIU1.json,,,1,3-й четверг
+2021-12-16,RTS-12.21,1,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIZ1.json,http://web.archive.org/web/20211027122758/https://www.moex.com/ru/contract.aspx?code=RTS-12.21,,1,3-й четверг
+2022-03-29,RTS-3.22,0,https://fs.moex.com/files/3244/25136,https://iss.moex.com/iss/securities/RIH2.json,https://iss.moex.com/iss/sitenews/45600.json,2022-03-15;2022-03-23;2022-03-24,1,по правилу 3-й четверг = 2022-03-17; торги базисным активом не проводились; последний день сдвигался трижды: 17.03->24.03 (новость биржи n45304 от 2022-03-15 18:34) 24.03->30.03 (n45520 от 2022-03-23 17:22) 30.03->29.03 (n45600 от 2022-03-24 12:28); итог 2022-03-29 (ISS LSTTRADE и LSTDELDATE); спецификация допускает иную дату по решению биржи
+2022-06-16,RTS-6.22,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIM2.json,,,1,3-й четверг; редакция спецификации с 2022-04-04
+2022-09-15,RTS-9.22,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIU2.json,,,1,3-й четверг
+2022-12-15,RTS-12.22,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIZ2.json,,,1,3-й четверг
+2023-03-16,RTS-3.23,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIH3.json,,,1,3-й четверг
+2023-06-15,RTS-6.23,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIM3.json,,,1,3-й четверг
+2023-09-21,RTS-9.23,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIU3.json,,,1,3-й четверг
+2023-12-21,RTS-12.23,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIZ3.json,,,1,3-й четверг
+2024-03-21,RTS-3.24,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIH4.json,,,1,3-й четверг
+2024-06-20,RTS-6.24,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIM4.json,,,1,3-й четверг
+2024-09-19,RTS-9.24,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIU4.json,,,1,3-й четверг
+2024-12-19,RTS-12.24,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIZ4.json,,,1,3-й четверг
+2025-03-20,RTS-3.25,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIH5.json,,,1,3-й четверг
+2025-06-19,RTS-6.25,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIM5.json,,,1,3-й четверг
+2025-09-18,RTS-9.25,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIU5.json,,,1,3-й четверг
+2025-12-18,RTS-12.25,1,https://fs.moex.com/files/3244/41583,https://iss.moex.com/iss/securities/RIZ5.json,,,1,3-й четверг

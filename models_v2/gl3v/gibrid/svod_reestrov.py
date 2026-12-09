@@ -54,7 +54,9 @@ LISTY_POZDNIE_19V = (("k19v", "krug_19", "K22V"),)  # круг 19, часть В
 LISTY_ITOG19V = LISTY_ITOG18 + LISTY_POZDNIE_19V
 LISTY_POZDNIE_19AB = (("k19ab", "krug_19", "K22AB"), ("k19ab2", "krug_19", "K22AB2"))  # круг 19, части А и Б (Z42): отчёт `OTCHET_AB.md`; лист `k19ab2` (второй проход фактов) берётся, когда его реестры записаны; LISTY_ITOG19V не меняется; `main` берёт LISTY_ITOG19AB
 LISTY_ITOG19AB = LISTY_ITOG19V + LISTY_POZDNIE_19AB
-OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md", "k19v": "OTCHET_V.md", "k19ab": "OTCHET_AB.md", "k19ab2": "OTCHET_AB.md"}  # листы с отчётом не под именем `OTCHET.md`
+LISTY_POZDNIE_20A = (("k20a", "krug_20", "K23A"),)  # круг 20, часть А (Z45): свой отчёт `OTCHET_A.md`; LISTY_ITOG19AB не меняется (тест круга 19); `main` берёт LISTY_ITOG20A
+LISTY_ITOG20A = LISTY_ITOG19AB + LISTY_POZDNIE_20A
+OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md", "k19v": "OTCHET_V.md", "k19ab": "OTCHET_AB.md", "k19ab2": "OTCHET_AB.md", "k20a": "OTCHET_A.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
 SRAVN = ["krug", "pravilo", "gorizont", "period"]
@@ -134,7 +136,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG19AB, zapis=not check)
+    sost = svod(listy=LISTY_ITOG20A, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")

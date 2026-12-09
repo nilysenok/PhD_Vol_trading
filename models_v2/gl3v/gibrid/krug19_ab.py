@@ -173,6 +173,14 @@ def obyazatelnyj(k: str) -> bool:
 
 
 # ---- запись и сверка ---------------------------------------------------------------------------------------------------------------------------------
+def daty_tekstom(d: pd.DataFrame) -> pd.DataFrame:
+    """Столбцы дат без времени суток — текстом «ГГГГ-ММ-ДД»: так их пишет `to_csv` и читает сверка. Строки ступени дописываются к прочитанным из CSV (текст), и Timestamp в смешанном столбце писался бы «ГГГГ-ММ-ДД 00:00:00» (Z43)."""
+    for c in d.columns[d.dtypes.map(lambda t: t.kind == "M")]:
+        if (d[c].dropna() == d[c].dropna().dt.normalize()).all():
+            d = d.assign(**{c: d[c].dt.strftime("%Y-%m-%d")})
+    return d
+
+
 def zapis_ili_sverka(tab: dict, ryady: dict, stupen: str, check: bool, out_t=OUT_T, out_d=OUT_D) -> bool:
     """Таблицы со столбцом `stupen`: запись заменяет только строки ступени (прочие остаются), проверка сверяет только строки ступени; реестры ступени (`T.REESTRY`) — файлы целиком; ряды — `out_d/<ступень>/`."""
     out_t.mkdir(parents=True, exist_ok=True)
@@ -181,7 +189,7 @@ def zapis_ili_sverka(tab: dict, ryady: dict, stupen: str, check: bool, out_t=OUT
     ok, poryadok = True, {n: i for i, n in enumerate(F5.STUPENI)}
     for k, v in tab.items():
         f, reestr = out_t / f"{k}.csv", k in T.REESTRY
-        new = v if reestr else v.assign(stupen=stupen)[["stupen", *v.columns]]
+        new = daty_tekstom(v if reestr else v.assign(stupen=stupen)[["stupen", *v.columns]])
         old = pd.read_csv(f) if f.exists() else None
         if check:
             mine = old if (reestr or old is None) else old[old["stupen"] == stupen].reset_index(drop=True)
