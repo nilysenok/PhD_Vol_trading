@@ -85,8 +85,42 @@ def proverit_luchshuyu(md):
     assert "не отвечает пара" in md and f"{net}. Отвечают: {da}." in md        # пометки — из данных разработки, не из текста
     assert ok["AG11"][0] and "AG11 (0.89)" in da                                  # AG11: S1 0,97 / 79 сделок, S2 0,89 / 83 на следующем баре
     k = [x for x in stroki if x.startswith("AG11/AG11")][0].split()
-    assert k[-1] == "0.901" and "не посчитано" in md and "нет в файле ворот" in md   # корреляция из ворот; разработка посчитана, полный ряд — нет в файле
+    assert k[-1] == "0.901"                                                        # корреляция AG11/AG11 из ворот
+    proverit_korrelyacii(md, s1, s2)
     assert all(len(s) <= 60 for s in bloki(md))
+
+
+OTKRYTYE = (("Период 2022–03.02.2026:", "osnovnoj"), ("Период 2022–2025:", "2022_2025"))
+
+
+def _blok_perioda(md, zagolovok):
+    """Строки блока кода, идущего сразу за заголовком периода."""
+    i = md.index("\n" + zagolovok + "\n") + len(zagolovok) + 2
+    return md[i:].split("```")[1].strip("\n").splitlines()
+
+
+def proverit_korrelyacii(md, s1, s2):
+    """T62: строки корреляции в блоках открытых периодов — по виду пары. Один вариант: «не посчитано» (разработка) и «нет в файле ворот» есть, торговый ряд = `korrelyaciya`
+    из `VOROTA_<id>.csv` по исполнению карточки. Разные варианты: обе корреляции = числам `PARA_<s1>_<s2>_korr_2226.csv` (режим `po_karte`), «не посчитано» в блоках нет."""
+    isp = pm.ispolneniya(PRAVILA, s1, s2)["po_karte"]
+    for zag, srez in OTKRYTYE:
+        b = _blok_perioda(md, zag)
+        torg = [s for s in b if s.startswith("корреляция S1–S2")]
+        polnyj = [s for s in b if s.startswith("по полному ряду")]
+        assert len(torg) == 1 and len(polnyj) == 1, zag
+        if s1 == s2:
+            v = pd.read_csv(PRAVILA / f"VOROTA_{s1}.csv")
+            z = v[(v["variant"] == s1) & (v["ispolnenie"] == isp[0]) & (v["srez"] == srez)]["korrelyaciya"]
+            assert len(z) == 1 and torg[0].split()[-1] == f"{z.iloc[0]:.3f}", zag
+            assert polnyj[0].split()[-1:] == ["ворот"], zag
+        else:
+            p = pd.read_csv(PRAVILA / f"PARA_{s1}_{s2}_korr_2226.csv")
+            x = p[(p["rezhim"] == "po_karte") & (p["srez"] == srez)]
+            assert len(x) == 1, zag
+            assert torg[0].split()[-1] == f"{x['korrelyaciya'].iloc[0]:.3f}" and polnyj[0].split()[-1] == f"{x['korrelyaciya_polnyj'].iloc[0]:.3f}", zag
+            assert not any("не посчитано" in s for s in b), zag
+    if s1 == s2:
+        assert "не посчитано" in md and "нет в файле ворот" in md
 
 
 def test_nastoyashchaya_luchshaya_pomecheny_pary_i_podpis():
