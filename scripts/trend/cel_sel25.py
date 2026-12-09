@@ -28,6 +28,9 @@ import cel_sel27 as S27  # noqa: E402
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "xw", 0):
+        import cel_sel32                                                                                      # Л64: точки круга 32 с `xwK` — ранг без бумаг с наименьшей собственной долей (`cel_sel32.scores32`)
+        return cel_sel32.scores32(mk, pt, f)
     if getattr(pt, "ce", 0) or getattr(pt, "da", 0):
         import cel_sel29                                                                                      # Л61: точки круга 29 с `chE` / `da` — `cel_sel29.scores29` (отложенный импорт)
         return cel_sel29.scores29(mk, pt, f)
