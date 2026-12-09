@@ -1,0 +1,18 @@
+{
+  "id": "BE09",
+  "opisanie": "BE09 (sborka_vremya): сумма рядов по стратегиям (форма А): BE04 (вес 1,0, выход по времени 17:00, следующий бар `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`), AY06 (вес 0,7, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_53.md до счёта",
+  "semejstvo": "sborka_vremya",
+  "ogovorka": "состав AZ06, где AR01 заменён членом BE04 (выход по времени 17:00); члены J22 и AY06 открыты на 2022–03.02.2026; BE04 — нет; см. оговорки KARTOCHKA_53",
+  "sborka": {
+    "S1": [
+      {"variant": "BE04", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BE04", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

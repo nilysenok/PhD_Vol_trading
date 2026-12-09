@@ -1,0 +1,17 @@
+{
+  "id": "BE11",
+  "opisanie": "BE11 (sborka_ves_s1): сумма рядов по стратегиям: S1 — AR01 (вес 0,92, следующий бар `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`), AY06 (вес 1,0, закрытие t `zakrytie_t`); S2 — как AZ04 (AR01 вес 1,0 `otkrytie_t1`, AY06 вес 1,4 `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_53.md до счёта",
+  "semejstvo": "sborka_ves_s1",
+  "ogovorka": "вес разрыва S1 ниже 1 — подбор после открытия № 104 на том же периоде (К-021); члены J22 и AY06 открыты на 2022–03.02.2026; веса 0,92 и 1,0 — нет; см. оговорки KARTOCHKA_53",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 0.92, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.0, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

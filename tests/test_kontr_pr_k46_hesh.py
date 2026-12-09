@@ -111,7 +111,7 @@ def test_vchera_sila_nesovmestima_s_lishnimi_polyami(kw):
 
 @pytest.mark.parametrize("kw", [
     {"podtverzhdenie": True}, {"otn_10": True}, {"obem_otkr": {"okno": 20, "maks": 1.5}}, {"maks": 3.0},
-    {"ili": {"sila": "polosa", "okno": 20, "porog": 2.0}}, {"ili": {"sila": "polosa_10m", "okno": 20, "porog": 2.0}}, {"ili": {"sila": "vchera_polosa", "okno": 20, "porog": 2.0}},
+    {"ili": {"sila": "polosa_10m", "okno": 20, "porog": 2.0}}, {"ili": {"sila": "vchera_polosa", "okno": 20, "porog": 2.0}},
     {"ili": {**ILI, "okno": 4}}, {"ili": {**ILI, "okno": 251}}, {"ili": {**ILI, "porog": 0.0}}, {"ili": {**ILI, "porog": float("nan")}},
 ])
 def test_oshibki_ili(kw):
@@ -119,6 +119,19 @@ def test_oshibki_ili(kw):
     ili = kw.pop("ili", ILI)
     with pytest.raises(variant.VariantOshibka):
         var(ili=ili, **kw)
+
+
+def test_ili_polosa_u_s2_zagruzhaetsya_i_hesh_otlichaetsya():
+    """K64: `ili` с `polosa` у S2 больше не ошибка; хэш отличается от варианта без `ili`."""
+    ili = {"sila": "polosa", "okno": 20, "porog": 2.0}
+    assert var(ili=ili)
+    assert variant.hesh(var(ili=ili)) != variant.hesh(var())
+
+
+def test_ili_polosa_u_s1_po_prezhnemu_oshibka():
+    """K64: запрет `ili` с `polosa` у S1 не снят."""
+    with pytest.raises(variant.VariantOshibka):
+        var(s1={**K.ro("z", 20, 1.5, 0.5), "ili": {"sila": "polosa", "okno": 20, "porog": 2.0}})
 
 
 def test_ili_so_stop_zagruzhaetsya_i_hesh_otlichaetsya():
