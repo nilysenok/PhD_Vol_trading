@@ -1,0 +1,18 @@
+{
+  "id": "BG02",
+  "opisanie": "BG02 (sborka_ves14): сумма рядов по стратегиям (форма А): BF02 (вес 1,15, выход по времени 14:00, следующий бар `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`), AY06 (вес 0,7, закрытие t `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_55.md до счёта",
+  "semejstvo": "sborka_ves14",
+  "ogovorka": "состав BF05 с весом члена BF02 1,15 вместо 1,0; вес выбран после открытий № 105–108 на том же периоде (К-021); см. оговорки KARTOCHKA_55",
+  "sborka": {
+    "S1": [
+      {"variant": "BF02", "strategiya": "S1", "ves": 1.15, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF02", "strategiya": "S2", "ves": 1.15, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

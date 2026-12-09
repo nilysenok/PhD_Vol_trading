@@ -1,0 +1,16 @@
+{
+  "id": "BG12",
+  "opisanie": "BG12 (sborka_ran_chlen): сумма рядов по стратегиям (форма Б): BF01 (вес 1,10, 13:00, `otkrytie_t1`) и AY06 (вес 1,4, `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_55.md до счёта",
+  "semejstvo": "sborka_ran_chlen",
+  "ogovorka": "состав BF04 (BF01 + форма Б) с весом члена BF01 1,10 вместо 1,0; см. оговорки KARTOCHKA_55",
+  "sborka": {
+    "S1": [
+      {"variant": "BF01", "strategiya": "S1", "ves": 1.1, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF01", "strategiya": "S2", "ves": 1.1, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
