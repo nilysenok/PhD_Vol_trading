@@ -4,7 +4,7 @@
 `python3 -m models_v2.gl3v.gibrid.paket --ryady data/regen/gl3v_gibrid/krug_6 --imya G6p [--ryady2026 <каталог>] [--opredelenie <файл>] [--check]`
 Вход — каталог рядов цепочки `<имя>_{full,T2019}_h{1,5,22}.parquet` (ticker, date, tp, f, rv, loss); `--ryady2026` — каталог с `<имя>_Y2026_h*.parquet` (строки 05.01–03.02.2026): без него столбцы
 второго периода пусты («ждёт круга 7»). Пишет `docs/plany/gibrid/paket/<имя>/*.csv|md` и `data/regen/gl3v_gibrid/paket/<имя>/` (ряды σ, `SDVIG_<имя>.csv`, `SHA256SUMS.txt`).
-Вклад компонент и слоёв и веса во времени — пересчёт цепочки: код цепочки задан для Г6п, Г7п, Г7д, С и цепочек круга 18 Г18д, Г18р, С18р (`paket_vklad.CEPOCHKI`; Г7п — `paket_g7p`, С — `paket_s`, круг 18 — `paket_k18`);
+Вклад компонент и слоёв и веса во времени — пересчёт цепочки: код цепочки задан для Г6п, Г7п, Г7д, С и цепочек круга 18 Г18д, Г18р, С18р и круга 19 Г19д, Г19р, С19р (ступень «второй проход»; `paket_vklad.CEPOCHKI`; Г7п — `paket_g7p`, С — `paket_s`, круг 18 — `paket_k18`, круг 19 — `paket_k19`);
 для другой цепочки эти две таблицы не строятся (в них одна строка-пометка).
 Г7п: цепочка пересчитывается и на ленте full + 2026 с пулом 2026 года — число «2017 – 03.02.2026» берётся с неё (`UREZ_<имя>_h*.parquet`); склейка полного пула 2017–2025 со строками 2026 — отдельный срез с подписью.
 `--check` пересчитывает всё и сверяет с записанным (ничего не пишет), сверяет М17 гибрида с таблицей круга, М17 компонент — с записками, пересчёт цепочки — с рядами; rc 0 — всё совпало.
@@ -28,7 +28,10 @@ CHISLA_4 = {"G6p": (4, {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 
             "S": (6, {("full", 1): 0.287874, ("full", 5): 0.542825, ("full", 22): 0.683335, ("T2019", 1): 0.223816, ("T2019", 5): 0.335545, ("T2019", 22): 0.392105}),
             "G18d": (6, {("full", 1): 0.291950, ("full", 5): 0.562470, ("full", 22): 0.736664, ("T2019", 1): 0.225328, ("T2019", 5): 0.332797, ("T2019", 22): 0.395381}),
             "G18r": (6, {("full", 1): 0.291805, ("full", 5): 0.561180, ("full", 22): 0.731311, ("T2019", 1): 0.225328, ("T2019", 5): 0.330005, ("T2019", 22): 0.390252}),
-            "S18r": (6, {("full", 1): 0.287874, ("full", 5): 0.540465, ("full", 22): 0.680133, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667})}  # (знаков, числа задания)
+            "S18r": (6, {("full", 1): 0.287874, ("full", 5): 0.540465, ("full", 22): 0.680133, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667}),
+            "G19d": (6, {("full", 1): 0.291950, ("full", 5): 0.562499, ("full", 22): 0.736664, ("T2019", 1): 0.225328, ("T2019", 5): 0.332797, ("T2019", 22): 0.395381}),
+            "G19r": (6, {("full", 1): 0.291805, ("full", 5): 0.561164, ("full", 22): 0.731173, ("T2019", 1): 0.225328, ("T2019", 5): 0.330005, ("T2019", 22): 0.390252}),
+            "S19r": (6, {("full", 1): 0.287874, ("full", 5): 0.540448, ("full", 22): 0.680233, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667})}  # (знаков, числа задания)
 RAZDELY_PARAMETROV = (("ДК", "koefficient_c_dk"), ("Лп", "mnozhitel_lp"), ("Рс", "koefficient_rs"), ("Др", "parametry_dr"))  # префикс имени → раздел VESA_VO_VREMENI (параметры слоёв по месяцам)
 JDET = PT.JDET
 
@@ -89,6 +92,11 @@ def m17_pula(panel_dir) -> dict:
     return out
 
 
+def stupen(d: pd.DataFrame, sp: dict) -> pd.DataFrame:
+    """Таблицы круга со ступенями (`stupen`, круг 19): строки ступени цепочки (`SPRAVKI[...]['stupen']`); без ключа — таблица целиком."""
+    return d[d["stupen"] == sp["stupen"]] if "stupen" in sp else d
+
+
 def sverka_period(P: pd.DataFrame, ref: pd.DataFrame, gib: str = "G7p") -> list:
     """Таблица PERIOD_2026 пакета против `PERIOD_2026.csv` круга (ключ h, pul, srez, ryad; гибрид = ряд `gib` круга; прочие ряды круга в пакете не считаются): М17 и число строк, до 1e-9; строки круга,
     которых в пакете нет, — расхождение."""
@@ -133,7 +141,7 @@ def sverki(imya: str, T: dict, baza: dict | None, kat, kat2026=None, urez: dict 
         c = float(b[(b["period"] == per) & (b["h"] == h) & (b["vid"] == "m17")]["qlike_gibrid"].iloc[0])
         out.append((f"PO_GODAM = PO_BUMAGAM {per} h{h}", abs(a - c), TOL))
         if sp:
-            r = pd.read_csv(sp["rez"])
+            r = stupen(pd.read_csv(sp["rez"]), sp)
             e = float(r[(r["pravilo"] == sp["pravilo"]) & (r["h"] == h) & (r["period"] == per)]["m17"].iloc[0])
             out.append((f"М17 гибрида против {sp['rez'].parent.name}/REZ.csv {per} h{h}", abs(a - e), TOL))
         if imya in CHISLA_4:
@@ -151,7 +159,7 @@ def sverki(imya: str, T: dict, baza: dict | None, kat, kat2026=None, urez: dict 
         m = bz["keys"].assign(f=bz["f"]).merge(R, on=["ticker", "date"], suffixes=("", "_r"))
         out.append((f"пересчёт цепочки против ряда {per} h{h} (отн. |Δf|, строк {len(m)} из {len(R)})", float(np.abs(m["f"] / m["f_r"] - 1).max()) if len(m) >= len(R) else float("inf"), TOL))
     if sp and sp.get("period2026") and urez:
-        out += sverka_period(T["PERIOD_2026"], pd.read_csv(sp["period2026"]), sp.get("ryad_kruga", "G7p")) + sverka_urez(urez, kat2026, imya)
+        out += sverka_period(T["PERIOD_2026"], stupen(pd.read_csv(sp["period2026"]), sp), sp.get("ryad_kruga", "G7p")) + sverka_urez(urez, kat2026, imya)
     if sp and sp.get("razlozhenie") and baza:
         out += sverka_razlozhenie(T["VKLAD_KOMPONENT"], pd.read_csv(sp["razlozhenie"]), sp["ryad_kruga"])
     return out + sverka_znach(sp, T["POPARNO"]) + nezavisimo(imya, kat, T["PO_GODAM"])
@@ -176,7 +184,7 @@ def sverka_znach(sp, P: pd.DataFrame) -> list:
     """p гибрида против HAR-J в POPARNO против `ZNACH.csv` круга (pravilo = `sp['znach']`): p2, p1, p2_hln, относительно 1e-6; период второго периода в ZNACH круга нет."""
     if not sp:
         return []
-    z = pd.read_csv(sp.get("znach_fajl", sp["rez"].parent / "ZNACH.csv"))
+    z = stupen(pd.read_csv(sp.get("znach_fajl", sp["rez"].parent / "ZNACH.csv")), sp)
     out = []
     for r in P[(P["protiv"] == "HAR-J") & P["p2"].notna() & P["period"].isin(["full", "full_bez2022", "T2019"])].itertuples():
         e = z[(z["pravilo"] == sp["znach"]) & (z["period"] == r.period) & (z["h"] == r.h)]

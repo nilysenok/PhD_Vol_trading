@@ -20,7 +20,7 @@ from .paket import _ravny
 OUT = puti.REPO / "docs/plany/gibrid/paket/SRAVNENIE_K18.csv"
 DATA = puti.REPO / "data/regen/gl3v_gibrid"
 CEPI = ("G7d", "G18d", "G18r", "S18r")
-NAZV = {"G7d": "Г7д", "G18d": "Г18д", "G18r": "Г18р", "S18r": "С18р"}
+NAZV = {"G7d": "Г7д", "G18d": "Г18д", "G18r": "Г18р", "S18r": "С18р", "G19d": "Г19д", "G19r": "Г19р", "S19r": "С19р"}  # имена цепочек и круга 19 (`paket_sravn_k19` вызывает функции этого модуля со своими `cepi`, `pary`)
 KATALOGI = {"G7d": DATA / "krug_13", "G18d": DATA / "krug_18/a", "G18r": DATA / "krug_18/a", "S18r": DATA / "krug_18/a"}
 PARY = tuple(zip(CEPI[1:], CEPI[:-1]))  # (следующая, предыдущая)
 PERIODY = ("full", "full_bez2022", "T2019", "full2026")
@@ -38,66 +38,66 @@ def sreza_cepochki(imya: str) -> dict:
     return PD.vse_sreza(KATALOGI[imya], imya, KATALOGI[imya], PR.SPRAVKI[imya]["panel"], urez)
 
 
-def soedinit(Ds: dict) -> dict:
-    """{(срез, h): кадр}: строки первой цепочки со столбцами `f_<цепочка>` всех четырёх цепочек; ключи, tp и rv обязаны совпасть."""
+def soedinit(Ds: dict, cepi: tuple = CEPI) -> dict:
+    """{(срез, h): кадр}: строки первой цепочки со столбцами `f_<цепочка>` всех цепочек `cepi`; ключи, tp и rv обязаны совпасть."""
     D = {}
-    for k, P0 in Ds[CEPI[0]].items():
-        P = P0.rename(columns={"f_gib": f"f_{CEPI[0]}"})
-        for c in CEPI[1:]:
+    for k, P0 in Ds[cepi[0]].items():
+        P = P0.rename(columns={"f_gib": f"f_{cepi[0]}"})
+        for c in cepi[1:]:
             Pc = Ds[c][k]
             if len(P) != len(Pc) or (P[["ticker", "date", "tp"]].to_numpy() != Pc[["ticker", "date", "tp"]].to_numpy()).any() or not np.allclose(P["rv"], Pc["rv"], rtol=1e-9, atol=0):
-                raise ValueError(f"{k}: строки {c} и {CEPI[0]} расходятся")
+                raise ValueError(f"{k}: строки {c} и {cepi[0]} расходятся")
             P = P.assign(**{f"f_{c}": Pc["f_gib"].to_numpy()})
         D[k] = P
     return D
 
 
-def razn(rows: dict, pref: str) -> dict:
-    """Разности соседних цепочек по значениям `<pref>_<цепочка>` строки."""
-    return {f"raznost_{a}_{b}": rows[f"{pref}_{a}"] - rows[f"{pref}_{b}"] for a, b in PARY}
+def razn(rows: dict, pref: str, pary: tuple = PARY) -> dict:
+    """Разности цепочек пар (следующая, предыдущая) по значениям `<pref>_<цепочка>` строки."""
+    return {f"raznost_{a}_{b}": rows[f"{pref}_{a}"] - rows[f"{pref}_{b}"] for a, b in pary}
 
 
-def m17_razdely(D: dict) -> list:
-    """shest_chisel (full, т2019, 2017 – 03.02.2026, 05.01–03.02.2026), bez_2022: М17 четырёх цепочек, разности соседних (минус — следующая лучше) и число строк."""
+def m17_razdely(D: dict, cepi: tuple = CEPI, pary: tuple = PARY) -> list:
+    """shest_chisel (full, т2019, 2017 – 03.02.2026, 05.01–03.02.2026), bez_2022: М17 цепочек `cepi`, разности пар (минус — следующая лучше) и число строк."""
     rows = []
     for per, rz in (("full", "shest_chisel"), ("T2019", "shest_chisel"), ("full_bez2022", "bez_2022"), ("full2026", "shest_chisel"), ("y2026", "shest_chisel")):
         for h in PD.GOR:
             P, god = SR._srez(D, per, h) if per != "y2026" else (D[("full2026", h)][D[("full2026", h)]["date"].dt.year == 2026], (2026, 2026))
-            m = {f"m17_{c}": metr.m17(P, f"f_{c}", god) for c in CEPI}
-            rows.append(SR._stroka(rz, per, h, **m, **razn(m, "m17"), n_strok=int(metr.okno(P, god).sum())))
+            m = {f"m17_{c}": metr.m17(P, f"f_{c}", god) for c in cepi}
+            rows.append(SR._stroka(rz, per, h, **m, **razn(m, "m17", pary), n_strok=int(metr.okno(P, god).sum())))
     return rows
 
 
-def po_godam(D: dict) -> list:
-    """По годам даты прогноза 2017–2025 (полный пул) и 05.01–03.02.2026 (пул 2026): М17 года и вклад года в М17 окна каждой цепочки, разности соседних (Σ разностей вкладов по годам 2017–2025 = разность М17)."""
+def po_godam(D: dict, cepi: tuple = CEPI, pary: tuple = PARY) -> list:
+    """По годам даты прогноза 2017–2025 (полный пул) и 05.01–03.02.2026 (пул 2026): М17 года и вклад года в М17 окна каждой цепочки, разности пар (Σ разностей вкладов по годам 2017–2025 = разность М17)."""
     rows = []
     for h in PD.GOR:
         for per, P, god in (("full", D[("full", h)], (2017, 2025)), ("y2026", D[("full2026", h)][D[("full2026", h)]["date"].dt.year == 2026], (2026, 2026))):
-            t = {c: PM.po_godam(P, f"f_{c}", god).set_index("god") for c in CEPI}
-            for y in t[CEPI[0]].index:
-                r = {f"m17_{c}": t[c].loc[y, "m17_goda"] for c in CEPI} | {f"vklad_{c}": t[c].loc[y, "vklad"] for c in CEPI}
-                rows.append(SR._stroka("po_godam", per, h, klyuch=str(y), **r, **razn(r, "m17"), **{k.replace("raznost", "vklad_raznost"): v for k, v in razn(r, "vklad").items()}, n_strok=int(t[CEPI[0]].loc[y, "n"])))
+            t = {c: PM.po_godam(P, f"f_{c}", god).set_index("god") for c in cepi}
+            for y in t[cepi[0]].index:
+                r = {f"m17_{c}": t[c].loc[y, "m17_goda"] for c in cepi} | {f"vklad_{c}": t[c].loc[y, "vklad"] for c in cepi}
+                rows.append(SR._stroka("po_godam", per, h, klyuch=str(y), **r, **razn(r, "m17", pary), **{k.replace("raznost", "vklad_raznost"): v for k, v in razn(r, "vklad", pary).items()}, n_strok=int(t[cepi[0]].loc[y, "n"])))
     return rows
 
 
-def po_bumagam(D: dict) -> list:
-    """Средний QLIKE по бумагам четырёх цепочек; для каждой пары — следующая лучше предыдущей у бумаги (строки `po_bumagam`) и число бумаг, где она лучше / равна / хуже (`po_bumagam_chislo`): full, без 2022, т2019, 2017 – 03.02.2026."""
+def po_bumagam(D: dict, cepi: tuple = CEPI, pary: tuple = PARY) -> list:
+    """Средний QLIKE по бумагам цепочек `cepi`; для каждой пары — следующая лучше предыдущей у бумаги (строки `po_bumagam`) и число бумаг, где она лучше / равна / хуже (`po_bumagam_chislo`): full, без 2022, т2019, 2017 – 03.02.2026."""
     rows = []
     for per in PERIODY:
         for h in PD.GOR:
             P, god = SR._srez(D, per, h)
-            q = {c: PM.po_bumagam(P, f"f_{c}", god) for c in CEPI}
-            rows += [SR._stroka("po_bumagam", per, h, klyuch=t, **{f"m17_{c}": q[c][t] for c in CEPI}, **{f"luchshe_{a}_{b}": bool(q[a][t] < q[b][t]) for a, b in PARY}) for t in q[CEPI[0]].index]
-            for a, b in PARY:
+            q = {c: PM.po_bumagam(P, f"f_{c}", god) for c in cepi}
+            rows += [SR._stroka("po_bumagam", per, h, klyuch=t, **{f"m17_{c}": q[c][t] for c in cepi}, **{f"luchshe_{a}_{b}": bool(q[a][t] < q[b][t]) for a, b in pary}) for t in q[cepi[0]].index]
+            for a, b in pary:
                 rows.append(SR._stroka("po_bumagam_chislo", per, h, klyuch=para(a, b), m17_sled=float(q[a].mean()), m17_pred=float(q[b].mean()), raznost=float(q[a].mean() - q[b].mean()),
                                        chislo_luchshe=int((q[a] < q[b]).sum()), chislo_ravno=int((q[a] == q[b]).sum()), chislo_huzhe=int((q[a] > q[b]).sum())))
     return rows
 
 
-def poparno(D: dict) -> list:
-    """Дибольд — Мариано для трёх пар: d_t = потеря предыдущей − потеря следующей (плюс — следующая лучше); обычный (нормальное, Ньюи — Уэст) и HLN; Холм по трём горизонтам среза каждой пары."""
+def poparno(D: dict, pary: tuple = PARY) -> list:
+    """Дибольд — Мариано для пар `pary` (следующая, предыдущая): d_t = потеря предыдущей − потеря следующей (плюс — следующая лучше); обычный (нормальное, Ньюи — Уэст) и HLN; Холм по трём горизонтам среза каждой пары."""
     rows = []
-    for a, b in PARY:
+    for a, b in pary:
         for per in PERIODY:
             r3 = []
             for h in PD.GOR:
@@ -112,19 +112,19 @@ def poparno(D: dict) -> list:
     return rows
 
 
-def rmse_mae(D: dict) -> list:
-    """RMSE и MAE ×10⁴ (уровни RV, пул строк; `tab3.metr`) и М17 четырёх цепочек: full, без 2022, т2019, 2017 – 03.02.2026."""
+def rmse_mae(D: dict, cepi: tuple = CEPI) -> list:
+    """RMSE и MAE ×10⁴ (уровни RV, пул строк; `tab3.metr`) и М17 цепочек `cepi`: full, без 2022, т2019, 2017 – 03.02.2026."""
     rows = []
     for per in PERIODY:
         for h in PD.GOR:
             P, god = SR._srez(D, per, h)
-            m = {c: PM.metriki(P, f"f_{c}", god) for c in CEPI}
-            rows.append(SR._stroka("rmse_mae", per, h, **{f"{k}_{c}": m[c][k] for c in CEPI for k in ("rmse", "mae")}, **{f"m17_{c}": m[c]["qlike"] for c in CEPI}, n_strok=m[CEPI[0]]["n"]))
+            m = {c: PM.metriki(P, f"f_{c}", god) for c in cepi}
+            rows.append(SR._stroka("rmse_mae", per, h, **{f"{k}_{c}": m[c][k] for c in cepi for k in ("rmse", "mae")}, **{f"m17_{c}": m[c]["qlike"] for c in cepi}, n_strok=m[cepi[0]]["n"]))
     return rows
 
 
-def tablica(D: dict) -> pd.DataFrame:
-    t = pd.DataFrame([*m17_razdely(D), *po_godam(D), *po_bumagam(D), *poparno(D), *rmse_mae(D)])
+def tablica(D: dict, cepi: tuple = CEPI, pary: tuple = PARY) -> pd.DataFrame:
+    t = pd.DataFrame([*m17_razdely(D, cepi, pary), *po_godam(D, cepi, pary), *po_bumagam(D, cepi, pary), *poparno(D, pary), *rmse_mae(D, cepi)])
     t["znak"] = ZNAK
     return t
 

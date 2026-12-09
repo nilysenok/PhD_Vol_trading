@@ -12,7 +12,7 @@ from contextlib import contextmanager
 import numpy as np
 import pandas as pd
 
-from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7d as PGD, paket_g7p as P7, paket_k18 as PK18, paket_s as PS_, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
+from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7d as PGD, paket_g7p as P7, paket_k18 as PK18, paket_k19 as PK19, paket_s as PS_, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
 from .smes import KOMP
 
 EPS_VKLAD = 1e-4
@@ -85,6 +85,7 @@ CEPOCHKI = {"G6p": dict(periody=("full", "T2019"), dannye=dannye, cepochka=lambd
             "G7d": dict(periody=PGD.PERIODY, dannye=PGD.dannye, **_G7),
             "S": dict(periody=PGD.PERIODY, dannye=PGD.dannye, cepochka=PS_.cepochka, sloi=PS_.varianty_sloev, mnozh=PS_.mnozhiteli, ne_vhodit=PS_.ne_vhodit)}
 CEPOCHKI |= {i: PK18.zapis(i) for i in PK18.CEPOCHKI}  # круг 18 (Z38): Г18д, Г18р, С18р — код `paket_k18`
+CEPOCHKI |= {i: PK19.zapis(i) for i in PK19.CEPOCHKI}  # круг 19 (Z47): Г19д, Г19р, С19р — код `paket_k19` (части слоя Др по видам рекомендаций — `gruppy`)
 NACHALO = {"full": "", "T2019": "2019", "Y2026": "2026"}  # история 2017–2018 теста 2019 и 2017–2025 ленты 2026 года — тот же прогон, что full: в таблицы веса идут с этого месяца
 
 
@@ -99,8 +100,9 @@ def zadacha_baza(zad: tuple) -> dict:
     ef = PV.effektivnye(pul, r["vesa_pravil"], r["vesa_p3"], r["vesa_p2s"], r["Eplus"])
     ef = ef.assign(klyuch=ef["god"].astype(str), imya="Э+").drop(columns="god")
     sl = ch["sloi"](df, cols, f, r, c, ek, h)
+    gr = ch["gruppy"](df, f, sl, ek, per) if "gruppy" in ch else {}  # части слоя по видам рекомендаций (Z47): уже М17 по срезам, не прогнозы
     keep = lambda x: x[x["klyuch"] >= NACHALO[per]]  # noqa: E731
-    return dict(per=per, h=h, keys=df[["ticker", "date", "tp", "rv"]], f=f, cols=list(cols), m17=m17s(df, f, per), sloi={k: m17s(df, v, per) for k, v in sl.items()},
+    return dict(per=per, h=h, keys=df[["ticker", "date", "tp", "rv"]], f=f, cols=list(cols), m17=m17s(df, f, per), sloi={k: m17s(df, v, per) for k, v in sl.items()} | gr,
                 vesa=keep(vm), mnozh=keep(ch["mnozh"](df, c, r, ek, h)), eff=keep(ef), ne_vhodit=ch["ne_vhodit"](h) if "ne_vhodit" in ch else ())
 
 
