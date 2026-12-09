@@ -1,0 +1,19 @@
+{
+  "id": "BD09",
+  "opisanie": "BD09 (sborka_perekrestnaya): сумма рядов по стратегиям. S1 (форма А): AR01:S1 (вес 0,75, следующий бар `otkrytie_t1`), AR01:S2 (вес 0,25, `otkrytie_t1`), J22:S1 (вес 0,2, закрытие t `zakrytie_t`), AY06:S1 (вес 0,7, `zakrytie_t`); S2 (форма Б): AR01:S2 (вес 0,75, `otkrytie_t1`), AR01:S1 (вес 0,25, `otkrytie_t1`), AY06:S2 (вес 1,4, `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_52.md до счёта",
+  "semejstvo": "sborka_perekrestnaya",
+  "ogovorka": "перекрёстная сборка меняет смысл стратегий (S2 перестаёт быть правилом только по полосе, S1 — только по z); у члена чужой стратегии свой `ves.mnozhitel`; см. оговорки KARTOCHKA_52",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 0.75, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AR01", "strategiya": "S2", "ves": 0.25, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 0.75, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AR01", "strategiya": "S1", "ves": 0.25, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

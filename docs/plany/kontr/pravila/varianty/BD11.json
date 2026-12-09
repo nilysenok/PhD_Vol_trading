@@ -1,0 +1,22 @@
+{
+  "id": "BD11",
+  "opisanie": "BD11 (sborka_cel): сумма рядов по стратегиям (форма А): AR01 (вес 1/3, цель 0,5, следующий бар `otkrytie_t1`), BD03 (вес 1/3, цель 0,4, `otkrytie_t1`), BD04 (вес 1/3, цель 0,6, `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`), AY06 (вес 0,7, `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_52.md до счёта",
+  "semejstvo": "sborka_cel",
+  "ogovorka": "ансамбль по цели выхода: состав AZ06, где AR01 заменён средним трёх целей; члены BD03 и BD04 на 2022–03.02.2026 не открывались; см. оговорки KARTOCHKA_52",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BD03", "strategiya": "S1", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BD04", "strategiya": "S1", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BD03", "strategiya": "S2", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BD04", "strategiya": "S2", "ves": 0.3333333333333333, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
