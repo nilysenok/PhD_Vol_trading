@@ -1,0 +1,16 @@
+{
+  "id": "BA04",
+  "opisanie": "BA04 (sborka_silnyj_srok): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`) и BA01 (вес 1,4, исполнение — закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_49.md до счёта",
+  "semejstvo": "sborka_silnyj_srok",
+  "ogovorka": "член BA01 (AY06 со сроком 8) на 2022–03.02.2026 не открывался; вес 1,4 — как в базе AZ04; см. оговорки KARTOCHKA_49",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BA01", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BA01", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

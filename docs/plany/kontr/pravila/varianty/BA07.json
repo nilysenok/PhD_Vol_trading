@@ -1,0 +1,18 @@
+{
+  "id": "BA07",
+  "opisanie": "BA07 (sborka_silnyj_bez_rezhima): сумма рядов по стратегиям: AR01 (вес 1,0, исполнение — следующий бар `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`) и BA02 (вес 0,7, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_49.md до счёта",
+  "semejstvo": "sborka_silnyj_bez_rezhima",
+  "ogovorka": "член J22 открыт на 2022–03.02.2026, BA02 — нет; веса — как в базе AZ06; см. оговорки KARTOCHKA_49",
+  "sborka": {
+    "S1": [
+      {"variant": "AR01", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "BA02", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "AR01", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "BA02", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
