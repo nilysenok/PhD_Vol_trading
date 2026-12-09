@@ -65,7 +65,8 @@ def names_lines(rows):
     for r in rows:
         for s in STRATS:
             line = f"{r['num']} {s} {r[s.lower()]}"
-            out += [line] if len(line) <= WIDTH else [f"{r['num']} {s}", "  " + r[s.lower()]]
+            ind = "  " if len(r[s.lower()]) + 2 <= WIDTH else " "                                     # Л68: двойник `exd` точки круга 35 из 58 знаков — 59 знаков; отступ в один знак, иначе строка шире блока
+            out += [line] if len(line) <= WIDTH else [f"{r['num']} {s}", ind + r[s.lower()]]
     return out
 
 
