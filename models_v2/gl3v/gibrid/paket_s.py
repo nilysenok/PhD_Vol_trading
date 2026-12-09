@@ -23,15 +23,16 @@ def yadro_osnova(E, E0, c: dict) -> tuple:
     return G.cepochka7(E, E0, c, 1, 1)
 
 
-def sloi_s(E, E0, c: dict, s2, sost: tuple, yadro=yadro_osnova) -> tuple:
-    """Цепочка С на входе (Э, Э⁰) с составом `sost`: Рс (если в составе) → ядро `yadro(E, E0, c) -> (прогноз, составляющие)` → Лп. Возвращает (прогноз, составляющие:
-    `rs_g` — γ по строкам, `lp_m` — множитель Лп, `E_rs`, `E0_rs` — вход ядра, `f_do_lp`, `v_*`, `dk_c` — составляющие ядра)."""
+def sloi_s(E, E0, c: dict, s2, sost: tuple, yadro=yadro_osnova, term=None) -> tuple:
+    """Цепочка С на входе (Э, Э⁰) с составом `sost`: Рс (если в составе) → ядро `yadro(E, E0, c) -> (прогноз, составляющие)` → [слагаемое `term` (Др, круг 18: прибавляется к прогнозу ядра до Лп)] → Лп.
+    Возвращает (прогноз, составляющие: `rs_g` — γ по строкам, `lp_m` — множитель Лп, `E_rs`, `E0_rs` — вход ядра, `f_do_lp` — прогноз перед Лп (со слагаемым), `v_*`, `dk_c` — составляющие ядра)."""
     tid, date, tp, rv = c["a"]
     ex = {}
     if "Rs" in sost:
         L = PS.sloj_rs(date, tp, rv, tid, E, E0, s2)
         E, E0, ex = L["E"], L["E0"], dict(rs_g=L["gamma_row"])
     f, e = yadro(E, E0, c)
+    f = f if term is None else f + np.asarray(term, float)
     ex = ex | e | dict(E_rs=np.asarray(E, float), E0_rs=np.asarray(E0, float), f_do_lp=f)
     if "Lp" in sost:
         m = LP.mnozhiteli_lp(date, tp, rv, f, 0)["m"]
@@ -39,11 +40,11 @@ def sloi_s(E, E0, c: dict, s2, sost: tuple, yadro=yadro_osnova) -> tuple:
     return f, ex
 
 
-def cepochka(df: pd.DataFrame, cols, h: int) -> tuple:
-    """Цепочка С горизонта h на строках df (лента Г7д): (прогноз, результат `DV.pravila`, контекст слоёв, составляющие)."""
+def cepochka(df: pd.DataFrame, cols, h: int, term=None) -> tuple:
+    """Цепочка С горизонта h на строках df (лента Г7д или Г18д): (прогноз, результат `DV.pravila`, контекст слоёв, составляющие); `term` — слагаемое Др (С18р) до Лп."""
     c = G6.kontekst(df)
     r = DV.pravila(G5.dd_df(df, cols), df, cols, bool((c["gap"] == 1).any()))
-    f, ex = sloi_s(r["Eplus"], r["Eplus0"], c, PS.s2_ryada(df), SOSTAV[h])
+    f, ex = sloi_s(r["Eplus"], r["Eplus0"], c, PS.s2_ryada(df), SOSTAV[h], term=term)
     return f, r, c, ex
 
 
@@ -54,17 +55,17 @@ def yadra() -> dict:
             "ДВ (g² на строках ДВ)": lambda E, E0, c: (P7.bez_dv(E, E0, c, G.cepochka7(E, E0, c, 1, 1)[1]), {})}
 
 
-def varianty_sloev(df: pd.DataFrame, cols, f, r: dict, c: dict, ek: dict, h: int) -> dict:
-    """Цепочка С горизонта h без одного слоя: имя слоя (`SLOI`) → прогноз."""
+def varianty_sloev(df: pd.DataFrame, cols, f, r: dict, c: dict, ek: dict, h: int, term=None) -> dict:
+    """Цепочка С горизонта h без одного слоя: имя слоя (`SLOI`) → прогноз; `term` — слагаемое Др (С18р) остаётся прежним во всех вариантах."""
     sost, s2 = SOSTAV[h], PS.s2_ryada(df)
     E, E0 = np.asarray(r["Eplus"], float), np.asarray(r["Eplus0"], float)
-    out = {k: sloi_s(E, E0, c, s2, sost, y)[0] for k, y in yadra().items()}
-    out["Э+ → A2"] = sloi_s(P7._a2(G5.dd_df(df, cols), cols), P7._a2(df, cols), c, s2, sost)[0]
+    out = {k: sloi_s(E, E0, c, s2, sost, y, term)[0] for k, y in yadra().items()}
+    out["Э+ → A2"] = sloi_s(P7._a2(G5.dd_df(df, cols), cols), P7._a2(df, cols), c, s2, sost, term=term)[0]
     d0 = df.assign(div_s_gap_tp=0.0, div_s_g2=0.0)
     r0 = DV.pravila(d0, d0, cols, False)
-    out["Д"] = sloi_s(r0["Eplus"], r0["Eplus0"], G6.kontekst(d0), PS.s2_ryada(d0), sost)[0]
+    out["Д"] = sloi_s(r0["Eplus"], r0["Eplus0"], G6.kontekst(d0), PS.s2_ryada(d0), sost, term=term)[0]
     for sl, k in (("Лп", "Lp"), ("Рс", "Rs")):
-        out[sl] = sloi_s(E, E0, c, s2, tuple(x for x in sost if x != k))[0]
+        out[sl] = sloi_s(E, E0, c, s2, tuple(x for x in sost if x != k), term=term)[0]
     return {k: out[k] for k in SLOI}
 
 

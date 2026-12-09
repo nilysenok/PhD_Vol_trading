@@ -12,7 +12,7 @@ from contextlib import contextmanager
 import numpy as np
 import pandas as pd
 
-from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7d as PGD, paket_g7p as P7, paket_s as PS_, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
+from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7d as PGD, paket_g7p as P7, paket_k18 as PK18, paket_s as PS_, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
 from .smes import KOMP
 
 EPS_VKLAD = 1e-4
@@ -84,6 +84,7 @@ CEPOCHKI = {"G6p": dict(periody=("full", "T2019"), dannye=dannye, cepochka=lambd
             "G7p": dict(periody=P7.PERIODY, dannye=P7.dannye, **_G7),
             "G7d": dict(periody=PGD.PERIODY, dannye=PGD.dannye, **_G7),
             "S": dict(periody=PGD.PERIODY, dannye=PGD.dannye, cepochka=PS_.cepochka, sloi=PS_.varianty_sloev, mnozh=PS_.mnozhiteli, ne_vhodit=PS_.ne_vhodit)}
+CEPOCHKI |= {i: PK18.zapis(i) for i in PK18.CEPOCHKI}  # круг 18 (Z38): Г18д, Г18р, С18р — код `paket_k18`
 NACHALO = {"full": "", "T2019": "2019", "Y2026": "2026"}  # история 2017–2018 теста 2019 и 2017–2025 ленты 2026 года — тот же прогон, что full: в таблицы веса идут с этого месяца
 
 
