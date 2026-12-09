@@ -1,0 +1,16 @@
+{
+  "id": "BF11",
+  "opisanie": "BF11 (sborka_vremya_chlen): сумма рядов по стратегиям (форма Б, вес сильного члена 1,8): BE03 (вес 1,0, выход по времени 15:00, следующий бар `otkrytie_t1`) и AY06 (вес 1,8, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_54.md до счёта",
+  "semejstvo": "sborka_vremya_chlen",
+  "ogovorka": "состав BE08 с весом AY06 1,8 вместо 1,4; вес выбран после открытия № 105 на том же периоде (К-021); вклад AY06 держится на малом числе сделок (V57); см. оговорки KARTOCHKA_54",
+  "sborka": {
+    "S1": [
+      {"variant": "BE03", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.8, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BE03", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.8, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

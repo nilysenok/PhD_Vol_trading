@@ -1,0 +1,18 @@
+{
+  "id": "BF05",
+  "opisanie": "BF05 (sborka_vremya_ran): сумма рядов по стратегиям (форма А): BF02 (вес 1,0, выход по времени 14:00, следующий бар `otkrytie_t1`), J22 (вес 0,2, закрытие t `zakrytie_t`), AY06 (вес 0,7, закрытие t `zakrytie_t`); S1 — стратегии S1, S2 — стратегии S2; состав и веса зафиксированы в KARTOCHKA_54.md до счёта",
+  "semejstvo": "sborka_vremya_ran",
+  "ogovorka": "состав BE07, где член BE03 (выход 15:00) заменён членом BF02 (14:00); см. оговорки KARTOCHKA_54",
+  "sborka": {
+    "S1": [
+      {"variant": "BF02", "strategiya": "S1", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S1", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF02", "strategiya": "S2", "ves": 1.0, "ispolnenie": "otkrytie_t1"},
+      {"variant": "J22", "strategiya": "S2", "ves": 0.2, "ispolnenie": "zakrytie_t"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 0.7, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
