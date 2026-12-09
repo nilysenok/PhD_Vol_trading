@@ -22,7 +22,10 @@ from .krug1 import GOR
 
 TOL = 1e-9
 CHISLA_4 = {"G6p": (4, {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 0.7381, ("T2019", 1): 0.2256, ("T2019", 5): 0.3413, ("T2019", 22): 0.3954}),
-            "G7p": (5, {("full", 1): 0.29184, ("full", 5): 0.56321, ("full", 22): 0.73666, ("T2019", 1): 0.22534, ("T2019", 5): 0.34099, ("T2019", 22): 0.39538})}  # (знаков, числа задания)
+            "G7p": (5, {("full", 1): 0.29184, ("full", 5): 0.56321, ("full", 22): 0.73666, ("T2019", 1): 0.22534, ("T2019", 5): 0.34099, ("T2019", 22): 0.39538}),
+            "G7d": (6, {("full", 1): 0.291806, ("full", 5): 0.563207, ("full", 22): 0.736664, ("T2019", 1): 0.225328, ("T2019", 5): 0.340976, ("T2019", 22): 0.395381}),
+            "S": (6, {("full", 1): 0.287874, ("full", 5): 0.542825, ("full", 22): 0.683335, ("T2019", 1): 0.223816, ("T2019", 5): 0.335545, ("T2019", 22): 0.392105})}  # (знаков, числа задания)
+RAZDELY_PARAMETROV = (("ДК", "koefficient_c_dk"), ("Лп", "mnozhitel_lp"), ("Рс", "koefficient_rs"))  # префикс имени → раздел VESA_VO_VREMENI (параметры слоёв по месяцам)
 JDET = PT.JDET
 
 
@@ -47,9 +50,11 @@ def tablicy_vesa(baza: dict) -> pd.DataFrame:
     parts = []
     for (per, h), b in sorted(baza.items()):
         mn = b["mnozh"]
-        dk = mn["imya"].str.startswith("ДК")  # коэффициент c слагаемого g² — отдельный раздел
-        for razdel, x in (("ves_pravila", b["vesa"]), ("mnozhitel_vyhodnoj", mn[~dk]), ("koefficient_c_dk", mn[dk]), ("effekt_ves_god", b["eff"])):
-            parts.append(x.assign(razdel=razdel, period=per, h=h))
+        pr = {rz: mn["imya"].str.startswith(p) for p, rz in RAZDELY_PARAMETROV}  # коэффициент c слагаемого g² (ДК), множитель Лп и γ слоя Рс — отдельные разделы
+        ostalnye = ~pd.concat(list(pr.values()), axis=1).any(axis=1)
+        for razdel, x in (("ves_pravila", b["vesa"]), ("mnozhitel_vyhodnoj", mn[ostalnye]), *((rz, mn[m]) for rz, m in pr.items()), ("effekt_ves_god", b["eff"])):
+            if len(x):
+                parts.append(x.assign(razdel=razdel, period=per, h=h))
     return pd.concat(parts, ignore_index=True)[["razdel", "period", "h", "klyuch", "imya", "komponenta", "znachenie", "n"]]
 
 
@@ -80,11 +85,12 @@ def m17_pula(panel_dir) -> dict:
     return out
 
 
-def sverka_period(P: pd.DataFrame, ref: pd.DataFrame) -> list:
-    """Таблица PERIOD_2026 пакета против `krug_7/PERIOD_2026.csv` (ключ h, pul, srez, ryad; гибрид = G7p; ряды G6p в пакете не считаются): М17 и число строк, до 1e-9; строки круга, которых в пакете нет, — расхождение."""
+def sverka_period(P: pd.DataFrame, ref: pd.DataFrame, gib: str = "G7p") -> list:
+    """Таблица PERIOD_2026 пакета против `PERIOD_2026.csv` круга (ключ h, pul, srez, ryad; гибрид = ряд `gib` круга; прочие ряды круга в пакете не считаются): М17 и число строк, до 1e-9; строки круга,
+    которых в пакете нет, — расхождение."""
     out, p = [], P.set_index(["h", "pul", "srez", "ryad"])
-    for r in ref[ref["ryad"].isin(["G7p", "harj", "lgbm", "xgb"])].itertuples():
-        k = (r.h, r.pul, r.srez, "gibrid" if r.ryad == "G7p" else r.ryad)
+    for r in ref[ref["ryad"].isin([gib, "harj", "lgbm", "xgb"])].itertuples():
+        k = (r.h, r.pul, r.srez, "gibrid" if r.ryad == gib else r.ryad)
         x = p.loc[k] if k in p.index else None
         out += [(f"PERIOD_2026 {k}: М17 против круга 7", float("inf") if x is None else abs(float(x["m17"]) - r.m17), TOL),
                 (f"PERIOD_2026 {k}: строк против круга 7", float("inf") if x is None else abs(float(x["n_strok"]) - r.n_strok), 0.5)]
@@ -131,7 +137,7 @@ def sverki(imya: str, T: dict, baza: dict | None, kat, kat2026=None, urez: dict 
         m = bz["keys"].assign(f=bz["f"]).merge(R, on=["ticker", "date"], suffixes=("", "_r"))
         out.append((f"пересчёт цепочки против ряда {per} h{h} (отн. |Δf|, строк {len(m)} из {len(R)})", float(np.abs(m["f"] / m["f_r"] - 1).max()) if len(m) >= len(R) else float("inf"), TOL))
     if sp and sp.get("period2026") and urez:
-        out += sverka_period(T["PERIOD_2026"], pd.read_csv(sp["period2026"])) + sverka_urez(urez, kat2026, imya)
+        out += sverka_period(T["PERIOD_2026"], pd.read_csv(sp["period2026"]), sp.get("ryad_kruga", "G7p")) + sverka_urez(urez, kat2026, imya)
     return out + sverka_znach(sp, T["POPARNO"]) + nezavisimo(imya, kat, T["PO_GODAM"])
 
 

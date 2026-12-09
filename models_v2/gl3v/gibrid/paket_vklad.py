@@ -12,7 +12,7 @@ from contextlib import contextmanager
 import numpy as np
 import pandas as pd
 
-from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7p as P7, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
+from . import krug1 as K1, krug3_g3 as K3, krug5_g5 as G5, krug6_g6 as G6, metr, paket_g7d as PGD, paket_g7p as P7, paket_s as PS_, paket_vesa as PV, pravila_dv as DV, pravila_p as PP, smes
 from .smes import KOMP
 
 EPS_VKLAD = 1e-4
@@ -77,10 +77,13 @@ def _mnozh_g6p(df, c, r, ek) -> pd.DataFrame:
     return PV.mnozhiteli_mesyacy(df["date"], ek["v_kod"], ek["v_m"], ek["v_m_ob"])
 
 
-# цепочка → (ленты, данные, пересчёт цепочки, слои без одного, множители выходных); код слоёв Г7п — `paket_g7p`
-CEPOCHKI = {"G6p": dict(periody=("full", "T2019"), dannye=dannye, cepochka=cepochka_g6p, sloi=_sloi_g6p, mnozh=_mnozh_g6p),
-            "G7p": dict(periody=P7.PERIODY, dannye=P7.dannye, cepochka=P7.cepochka, sloi=lambda df, cols, f, r, c, ek: P7.varianty_sloev(df, cols, r, c, ek),
-                        mnozh=lambda df, c, r, ek: P7.mnozhiteli(df, c, r, ek))}
+# цепочка → (ленты, данные, пересчёт цепочки, слои без одного, параметры слоёв по месяцам; все — с горизонтом h последним); код слоёв Г7п — `paket_g7p`, Г7д — `paket_g7d`, С — `paket_s`
+_G7 = dict(cepochka=lambda df, cols, h: P7.cepochka(df, cols), sloi=lambda df, cols, f, r, c, ek, h: P7.varianty_sloev(df, cols, r, c, ek), mnozh=lambda df, c, r, ek, h: P7.mnozhiteli(df, c, r, ek))
+CEPOCHKI = {"G6p": dict(periody=("full", "T2019"), dannye=dannye, cepochka=lambda df, cols, h: cepochka_g6p(df, cols), sloi=lambda df, cols, f, r, c, ek, h: _sloi_g6p(df, cols, f, r, c, ek),
+                        mnozh=lambda df, c, r, ek, h: _mnozh_g6p(df, c, r, ek)),
+            "G7p": dict(periody=P7.PERIODY, dannye=P7.dannye, **_G7),
+            "G7d": dict(periody=PGD.PERIODY, dannye=PGD.dannye, **_G7),
+            "S": dict(periody=PGD.PERIODY, dannye=PGD.dannye, cepochka=PS_.cepochka, sloi=PS_.varianty_sloev, mnozh=PS_.mnozhiteli, ne_vhodit=PS_.ne_vhodit)}
 NACHALO = {"full": "", "T2019": "2019", "Y2026": "2026"}  # история 2017–2018 теста 2019 и 2017–2025 ленты 2026 года — тот же прогон, что full: в таблицы веса идут с этого месяца
 
 
@@ -89,15 +92,15 @@ def zadacha_baza(zad: tuple) -> dict:
     _, imya, per, h = zad
     ch = CEPOCHKI[imya]
     df, cols = ch["dannye"](h, per)
-    f, r, c, ek = ch["cepochka"](df, cols)
+    f, r, c, ek = ch["cepochka"](df, cols, h)
     pul = PP.Pul(G5.dd_df(df, cols), cols)
     vm = PV.vesa_mesyacy(pul, r["vesa_pravil"], r["vesa_p3"], r["vesa_p2s"])
     ef = PV.effektivnye(pul, r["vesa_pravil"], r["vesa_p3"], r["vesa_p2s"], r["Eplus"])
     ef = ef.assign(klyuch=ef["god"].astype(str), imya="Э+").drop(columns="god")
-    sl = ch["sloi"](df, cols, f, r, c, ek)
+    sl = ch["sloi"](df, cols, f, r, c, ek, h)
     keep = lambda x: x[x["klyuch"] >= NACHALO[per]]  # noqa: E731
     return dict(per=per, h=h, keys=df[["ticker", "date", "tp", "rv"]], f=f, cols=list(cols), m17=m17s(df, f, per), sloi={k: m17s(df, v, per) for k, v in sl.items()},
-                vesa=keep(vm), mnozh=keep(ch["mnozh"](df, c, r, ek)), eff=keep(ef))
+                vesa=keep(vm), mnozh=keep(ch["mnozh"](df, c, r, ek, h)), eff=keep(ef), ne_vhodit=ch["ne_vhodit"](h) if "ne_vhodit" in ch else ())
 
 
 def zadacha_komp(zad: tuple) -> dict:
@@ -106,7 +109,7 @@ def zadacha_komp(zad: tuple) -> dict:
     df, cols = CEPOCHKI[ch]["dannye"](h, per)
     cols2 = GRUPPY[imya](cols) if imya in GRUPPY else [c for c in cols if c != imya]
     with bez_bazy(imya):
-        f = CEPOCHKI[ch]["cepochka"](df, cols2)[0]
+        f = CEPOCHKI[ch]["cepochka"](df, cols2, h)[0]
     return dict(per=per, h=h, imya=imya, m17=m17s(df, f, per))
 
 
@@ -140,6 +143,6 @@ def vklad_tablica(baza: dict, komp: list) -> pd.DataFrame:
         for vid, imya, m in res:
             for srez, mb in m.items():
                 pr = mb - b["m17"][srez]
-                rows.append(dict(period=srez, h=h, vid=vid, imya=imya, m17_bez=mb, m17_cepochki=b["m17"][srez], prirashchenie=pr, prirashchenie_pct=100 * pr / b["m17"][srez],
-                                 vyvod="нужен" if pr > EPS_VKLAD else ("мешает" if pr < -EPS_VKLAD else "не влияет")))
+                vyvod = "не входит в цепочку на этом горизонте" if vid == "sloj" and imya in b.get("ne_vhodit", ()) else ("нужен" if pr > EPS_VKLAD else ("мешает" if pr < -EPS_VKLAD else "не влияет"))
+                rows.append(dict(period=srez, h=h, vid=vid, imya=imya, m17_bez=mb, m17_cepochki=b["m17"][srez], prirashchenie=pr, prirashchenie_pct=100 * pr / b["m17"][srez], vyvod=vyvod))
     return pd.DataFrame(rows)
