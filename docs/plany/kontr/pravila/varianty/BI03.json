@@ -1,0 +1,16 @@
+{
+  "id": "BI03",
+  "opisanie": "BI03 (sborka_tochka): сумма рядов по стратегиям: BF02 (вес 1,23, выход по времени 14:00, следующий бар `otkrytie_t1`) и AY06 (вес 1,4, закрытие t `zakrytie_t`); назначенный кандидат; состав и веса зафиксированы в KARTOCHKA_57.md до счёта",
+  "semejstvo": "sborka_tochka",
+  "ogovorka": "вес 1,23 назначен по результатам открытий № 112–113 на том же периоде: подгонка одного параметра на выборке отбора (К-021); см. оговорки KARTOCHKA_57",
+  "sborka": {
+    "S1": [
+      {"variant": "BF02", "strategiya": "S1", "ves": 1.23, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF02", "strategiya": "S2", "ves": 1.23, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

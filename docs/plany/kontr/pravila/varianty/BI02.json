@@ -1,0 +1,24 @@
+{
+  "id": "BI02",
+  "opisanie": "BI02 (razryv_otkr): BF02 с одним изменением — блока `ves.posle` нет (вес после исхода не меняется; ключ `posle` опущен — поведение прежнее, K56; у S1 и у S2); прочее как у BF02 (выход 14:00; ТФ 10m, стороны — обе; `den = osnovnaya`; S1 z okno 20 или polosa_doh okno 20, S2 polosa_doh okno 20; cel 0,5; maks_signalov 5; porog_storon длинные 2,5, короткие 2,0; zapret_korotkih; zapas_do_celi 0,3 %; ves.mnozhitel S1 2,6, S2 2,2); член сборки BI10; изменение зафиксировано в KARTOCHKA_57.md до счёта",
+  "semejstvo": "razryv_otkr",
+  "ogovorka": "отсутствие реакции веса на убыточные дни при выходе 14:00; см. оговорки KARTOCHKA_57",
+  "dividendy": true,
+  "den": "osnovnaya",
+  "S1": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "z", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": "14:00", "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "ili": {"sila": "polosa_doh", "okno": 20, "porog": 2.0}, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "zapas_do_celi": 0.3},
+    "ves": {"mnozhitel": 2.6},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  },
+  "S2": {
+    "tf_signala": "10m", "tf_vhoda": "10m", "sessii": "osnovnaya", "napravleniya": "obe",
+    "razryv_otkr": {"sila": "polosa_doh", "okno": 20, "porog": 2.0, "maks": null, "stop": null, "cel": 0.5, "vyhod_vremya": "14:00", "maks_signalov": 5, "otnositelno_indeksa": null, "otn_10": null, "porog_storon": {"dlinnye": 2.5, "korotkie": 2.0}, "zapret_korotkih": true, "zapas_do_celi": 0.3},
+    "ves": {"mnozhitel": 2.2},
+    "trend": {"rezhim": "net"},
+    "vyhod": {"srednyaya": {"tip": "net"}, "atr_okno": 14, "pauza": 0},
+    "parametry": {"rezhim": "postoyannye"}
+  }
+}

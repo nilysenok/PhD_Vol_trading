@@ -1,0 +1,16 @@
+{
+  "id": "BI10",
+  "opisanie": "BI10 (sborka_posle): сумма рядов по стратегиям: BI02 (вес 1,15, без `ves.posle`, `otkrytie_t1`) и AY06 (вес 1,4, `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_57.md до счёта",
+  "semejstvo": "sborka_posle",
+  "ogovorka": "член без реакции веса на убыточные дни; вес 1,15 ниже точки BI03 из-за большей просадки без реакции; см. оговорки KARTOCHKA_57",
+  "sborka": {
+    "S1": [
+      {"variant": "BI02", "strategiya": "S1", "ves": 1.15, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BI02", "strategiya": "S2", "ves": 1.15, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

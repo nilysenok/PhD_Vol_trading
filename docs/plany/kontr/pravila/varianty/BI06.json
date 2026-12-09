@@ -1,0 +1,18 @@
+{
+  "id": "BI06",
+  "opisanie": "BI06 (sborka_ans_1415): сумма рядов по стратегиям: BF02 (вес 0,62, выход 14:00, `otkrytie_t1`), BE03 (вес 0,62, выход 15:00, `otkrytie_t1`) и AY06 (вес 1,4, `zakrytie_t`); ансамбль времён с равными долями; состав и веса зафиксированы в KARTOCHKA_57.md до счёта",
+  "semejstvo": "sborka_ans_1415",
+  "ogovorka": "сумма весов разрыва 1,24; ансамбль 14:00 + 15:00 с сильным членом; см. оговорки KARTOCHKA_57",
+  "sborka": {
+    "S1": [
+      {"variant": "BF02", "strategiya": "S1", "ves": 0.62, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BE03", "strategiya": "S1", "ves": 0.62, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BF02", "strategiya": "S2", "ves": 0.62, "ispolnenie": "otkrytie_t1"},
+      {"variant": "BE03", "strategiya": "S2", "ves": 0.62, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}

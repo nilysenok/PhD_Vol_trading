@@ -1,0 +1,16 @@
+{
+  "id": "BI08",
+  "opisanie": "BI08 (sborka_posle): сумма рядов по стратегиям: BI01 (вес 1,23, `ves.posle` после 1 убыточного дня, `otkrytie_t1`) и AY06 (вес 1,4, `zakrytie_t`); состав и веса зафиксированы в KARTOCHKA_57.md до счёта",
+  "semejstvo": "sborka_posle",
+  "ogovorka": "состав BI03 с членом BI01 вместо BF02; рычаг — более строгая реакция веса; см. оговорки KARTOCHKA_57",
+  "sborka": {
+    "S1": [
+      {"variant": "BI01", "strategiya": "S1", "ves": 1.23, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S1", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ],
+    "S2": [
+      {"variant": "BI01", "strategiya": "S2", "ves": 1.23, "ispolnenie": "otkrytie_t1"},
+      {"variant": "AY06", "strategiya": "S2", "ves": 1.4, "ispolnenie": "zakrytie_t"}
+    ]
+  }
+}
