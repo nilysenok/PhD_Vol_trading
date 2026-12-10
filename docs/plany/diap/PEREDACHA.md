@@ -13,9 +13,24 @@ Run_id6010fb304b1e4c6cbf0caad5291d7909, авторPID26164.
 Старый нижний checkpoint «истории0» — до запуска.
 
 Поправленный fixed replay всех18центров C100–C102:
-предзапись6a096e5e7, автор c99_research, checker
-c100_102_audit; пока только purecode/tests, история запрещена.
-Карточка C104 проектируется без истории/реализации.
+предзапись6a096e5e7, финальный код/описания87301a010;
+parent105PASS2,37s+preparePASS18/35/historical0 до запуска.
+Первый authorRUN разрешён:PID44615,run_id028c35b5519242059f2f359034fb7d09,
+data/run/diap_unit_replay_author_01; уже controlS5SUCCESS.
+Ровно20callbacks, normalized-real2015-STANDARD, безV.
+Unit source/JSON/facts frozen до окончания и artifactCHECK.
+Автор c99_research, checker c100_102_audit. Independent unit
+пока НЕ запускать:2heavyслота заняты author103+authorunit.
+Нужен отдельный parentGO после освобождения слота.
+
+C103 independent уже закончил все6+4controlviews×2;
+exit1 только deferred comparison: authorJSON ещё не готов.
+Собственные результаты durable, рынок НЕ повторять.
+После authorJSON — saved-only comparison+trace.
+
+C104: предзаписьdf8073e2a, semantic уточнения/PASS397cb0180;
+автор c101_design начал pureimplementation, checker c99_check.
+Реальная история104 запрещена до synthetic+parentGO.
 S5/1734: найден exact frozen engine675b014c58c5843ed1e50a19c22d2a11abac2409;
 review и новый путь b9749d5d9/3451190a3, без обхода guard.
 

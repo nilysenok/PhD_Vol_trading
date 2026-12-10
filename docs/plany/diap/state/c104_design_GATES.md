@@ -21,6 +21,11 @@ EVIDENCE: четыре собственных прохода специфика�
 правые соседи swing, frozen anchors, volume overshoot/σ tie,
 исторический W, cap/div/gap/entry-close и first-event.
 Родитель прочитал prose; его уточнения B и m1 внесены.
+Финальные трактовки родителя внесены: каждый raw low для Z,
+оба cross-бара S5-3 STANDARD/same-date, ранний cross burn,
+same-date fill18:00+ и cap от фактического entry; current-update k.
+c99_check перечитал367-строчную карточку и дал semantic PASS
+через send_message; review/GATES проверяющего дополнены им отдельно.
 
 G3. Допуск и деньги C103 не ослаблены.
 CHECK: ручное сопоставление с определениями C103.
@@ -35,8 +40,32 @@ EVIDENCE: frame/units/warmup и четыре версии контроля C103
 G4. Файлы записаны в разрешённое владение.
 CHECK: wc -l docs/plany/diap/kartochki/C104.md docs/plany/diap/state/c104_design_GATES.md
 EXPECT: два непустых файла, каждый менее500строк.
-EVIDENCE: wc -l exit0: C104.md351строка, гейты42строки, оба<500.
+EVIDENCE: wc -l exit0: карточка367строк, гейты71строка, оба<500.
 
 Статус: draft передан, закрыто4из4 гейтов ПРОЕКТА.
-Свежий semantic review родитель назначает отдельно;
-до его PASS реализация не разрешена. Кода/истории/счёта/коммита нет.
+Свежий semantic review PASS получен. Реализация ждёт parent-коммита
+уточнений и отдельного author104 pure-кодлиста. История NO_GO;
+после независимой синтетики нужен отдельный parent GO.
+Кода/истории/счёта/коммита в этом листе нет.
+
+## Предложение отдельного pure-кодлиста (не реализация)
+
+Новые файлы, только после выдачи владения родителем:
+- krugi/c104_spec.py: неизменяемые центры/соседи/идентификаторы.
+- krugi/c104_patterns.py: confirmed-extrema stream, отдельно
+  every-low и compressed-list; P&F-состояние, signed-volume buckets.
+- krugi/c104_events_s5.py: три S5 event-reducer без загрузки истории.
+- krugi/c104_events_s6.py: три S6 reducer с fixed-anchor/historical W.
+- krugi/c104_execution.py: fill/first-event/div/cap/stop-порядок,
+  отдельный S5-3 cap, позиции и журнал исполнения.
+- krugi/c104_reproduce.py: отдельный guarded runner/provenance/
+  durable START/outcomes, без запуска до исторического parent GO.
+Предлагаемый author state: state/c104_author_state.md с этапами
+pure implementation → независимая synthetic → отдельный GO → RUN.
+Этот state сейчас не создаётся вне текущего списка владения.
+
+C103 frozen-файлы не менять. Units/inputs и денежные функции
+читать/переиспользовать после изучения их контрактов и замыкания
+импортов; не выполнять loader/history при импорте новых модулей.
+Текущий c103 simulate/entry_allowed не переносить вслепую:
+его18:00 cap не соответствует S5-3. Тесты пишет только checker.
