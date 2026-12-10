@@ -1,5 +1,37 @@
 # Файл передачи: S5 и S6, работа до цели (блок владельца Д-027). Обновляется после каждого круга
 
+## LIVE 11.12.2026 02:19 — C105 только pure, ставка уточнена
+
+C104 результаты закрыты9069c2d00, все6отказаны,39Vбезизменения.
+C105 authorc102_author/checkerc99_check:13модулейpure,
+первые27toymodel/labels/peers PASS, fullgatepending.
+Реальныхmarket/probe/fit/control/R105ещё0. Нужен
+общийsyntheticproof/currentcode/card/inputhash+parentGO.
+Основнаякарточка59b297627,standard-prev4ee2116d9;
+strictcapnodeclose_end<capfill внесёнДОR.
+
+СверкаCBR2014–17нашла3wrongdates/7caldays2014,
+уровнии16прочихeffectiveeventsсовпали. AuditCSV20строк,
+SHA188004d51c7e42a9e54adf57a92b72cee25620f03327cab964180e079bcd449b.
+Parentпрочитал3полныхпресс-релиза.61cffcbd7 задаёт
+C105_RATE_VIEW.md+c105_rate_actions.json:derivedноминальный
+основнойряд ДО календарнойконверсии,только7дат2014.
+New6+normalizedstd/rawPRIMARYcorrected;originalrefslegacy.
+2015+ставкинеизменны,grosslabelsнезаменять,raw/engine/
+C10457binding/старыйOOS/диссертряднетрогать.
+Автор105пишетотдельныйrateshelper,checkerindependentoverlay;
+нужны7day/units/precondition/doubleapply/isolationproofдоR.
+
+1734R_ONLYauthorc99_research/checkerc100_102_audit:
+толькоsynthetic22cold/warm/ETL/collector/ownsignals,
+реальныхR22/V/aliases/CEL/permissions0. Sourcefreeze
+наfullsynthetic,нельзяпереписыватьold03snapshots.
+Frozen1734воспроизводитRAWиНЕполучаетновуюrateпоправку.
+Публичныйотчёт/N9061/10766,пара1734/355/OOS8прежние;
+цельещёне достигнута,продолжать105идальшебезответавладельца.
+
+Ниже — исторические checkpoints, не текущие запуски.
+
 ## CHECKPOINT 11.12.2026 02:06 — C104 закрыт, C105 pureкод
 
 C104 завершён:8author+8ownSUCCESS,0допущенныхцентров.
