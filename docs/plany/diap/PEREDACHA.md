@@ -1,3 +1,12 @@
+<!-- LIVE CHECKPOINT 11.12.2026 02:53:32 +0300 -->
+C105 два R-run работают: author PID56205, own PID61080.
+Controls2+2 SUCCESS, первый S5-1 ещё считается; ETA неизвестно.
+Root own run session82988, log data/run/diap_c105_independent_01.log.
+Code a64c302b8, final proof e25de57…; менять нельзя.
+C106 semanticGO, C106.md записана до кода/счёта; R пока запрещён.
+R_ONLY pure82 PASS238.75s bfa50e5f2; own plumbing в работе по
+листу d5214fdb1, новых R22/authority нет. Цель не достигнута.
+
 <!-- LIVE CHECKPOINT 11.12.2026 02:38:35 +0300 -->
 C105: final frozen CHECK 2234 PASS; targeted102 PASS.
 79+8 SHA совпали; proof e25de57a6ce98b7c5156e2a942db3cc923b0f39c67591187d1d1e7a0d7849eb4.
