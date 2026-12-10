@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "checker": "/root/c99_check",
+  "test_command": "python3 -m pytest tests/diap/test_c104_research.py -q",
+  "tests_passed": 106,
+  "elapsed_seconds": 8.99,
+  "scope": "pure synthetic only; six positive source reducers and independent execution, clocks/extrema/anchors/PNF/v0/units/mutations, fixed8/14 production money/integrity positive and empty/partial failclosed matrix",
+  "code_sha256": {
+    "docs/plany/diap/celi_chestnyj.csv": "2894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0",
+    "docs/plany/diap/kartochki/C104.md": "38277d431c8ed21a4eaad2b9d45db7e77daa78478d288e4e55851f0143372a66",
+    "docs/plany/diap/krugi/c100_independent.py": "afe58104ea834232992dbcc3db016cae38edc11c9ef4c43b7080b81edfc0b54c",
+    "docs/plany/diap/krugi/c100_reproduce.py": "8434dd99c83579c9f429efa4c50adf19b9f468d1bedcf188a41b255dd9577ac4",
+    "docs/plany/diap/krugi/c100_signals.py": "d2982a451c061235f7a2f770d901227b29ad5194377f6bae385af6f87cda5aa2",
+    "docs/plany/diap/krugi/c101_independent.py": "45812fbb11502e3ebd228eb7223fe69d0da5940b1e5a5703bd3528833f17bc53",
+    "docs/plany/diap/krugi/c101_signals.py": "5895881d558a99fa367d33076892563c9549308b4aa6f419525c7b72d904e42b",
+    "docs/plany/diap/krugi/c102_independent.py": "ceaf9f1088b4075adb8841ede8ebfa7a7b081dc841234973e258ec42d9e1f633",
+    "docs/plany/diap/krugi/c102_provenance.py": "413866543e7045234abdbea85ec956caf0ac72472dd52dd1edec98720240bff9",
+    "docs/plany/diap/krugi/c103_book_journals.py": "8461b0a6c63785c96433ba73a2344c4b8cd86b8194a3143f80998f2ba96caf75",
+    "docs/plany/diap/krugi/c103_inputs.py": "f80fa98b891c188538cacb8c989d6d9041eebe1bb8bab76f07643401a67a2736",
+    "docs/plany/diap/krugi/c103_unit_actions.json": "e802b2d7cfa52dcd7de5206b60aae9fd076a06c9bfd8d66bfababb43e6e7220c",
+    "docs/plany/diap/krugi/c103_units.py": "8c4686b2615ec0ad7e81bd7eae3c098d8203542e3340860bfcdbf769cc443f57",
+    "docs/plany/diap/krugi/c104_artifacts.py": "acd558efc79969240e6ab0dd1181bb0cf224c307dbfeb9db86e1fb8ac27a8555",
+    "docs/plany/diap/krugi/c104_book.py": "acaa1bfe7eebf4c6b05c04028fde968c2e078920ff3042e4610c70680794be93",
+    "docs/plany/diap/krugi/c104_event_core.py": "1b474edca070684de49fcbe95e797e37a3046be3a01bccb086545c8f054f3f57",
+    "docs/plany/diap/krugi/c104_events_s5.py": "7f92bbeade5118d9fa00e735e91b4cb8792c4e2e71265d18a48c3968000c81b2",
+    "docs/plany/diap/krugi/c104_events_s6.py": "a8eb1a733b82ff35645d6e303f8869d53698935bbac26828b5a926a9688130cf",
+    "docs/plany/diap/krugi/c104_execution.py": "6702eb2eabcec3d35c07c58d28fe8954d1283aeb408dddc3073493d3c307fa10",
+    "docs/plany/diap/krugi/c104_independent.py": "dee77db6e2098be689b89ce78c69dab3c3e26ce8470e9b4e3fa9c8dd53962be0",
+    "docs/plany/diap/krugi/c104_independent_book.py": "91fe06db39b7b851206bf4fd9b602e2b44f35446c6689037b2b90678bb96972d",
+    "docs/plany/diap/krugi/c104_independent_patterns.py": "026dbf2aaf896b3805ee9c704065e0a687c63c8c5da5e29916063d99e1d6b892",
+    "docs/plany/diap/krugi/c104_independent_synthetic.py": "bc56f7a22dd63e81716ba636c4e95ef93a57be6d75c6df56c0b376f3843f53b4",
+    "docs/plany/diap/krugi/c104_patterns.py": "a65db42bfed13154dcf10a92c84f44f874ab02cfef6ff73c5544069b55456396",
+    "docs/plany/diap/krugi/c104_provenance.py": "886f3dedd309382a32ef2bd32d4d71f3c42938bf257f02861cd58219a845e152",
+    "docs/plany/diap/krugi/c104_registry.py": "afc64c5715582d96a8eb10bd2264573038a1495520b6290dab9df95a7aa574eb",
+    "docs/plany/diap/krugi/c104_reproduce.py": "b5d1be5ddf06d46ab0b12c2295c4af0d2bba8016d3d2864e587494f6d56527ec",
+    "docs/plany/diap/krugi/c104_saved_money.py": "e1629b6fb47571824b4f71cc2654c9945b50b07aa177de1046a9c91c65aa48ed",
+    "docs/plany/diap/krugi/c104_spec.py": "00fa81031624b9ddf60f0f6124a32458eeba77905be3e54bc105f380299999a9",
+    "docs/plany/diap/krugi/c99x_independent.py": "819e874067087e0532545979ece33a746c817f1b3686b277284ec877a67b19ae",
+    "docs/plany/diap/krugi/irao_data_quality.md": "e868939d4b9f19f5c80702b473ce9b200d4605aa9c49414454f5a453bef9483f",
+    "scripts/diap/c_blok.py": "1fc0e9d121f6f60504ee03676fbf5810c39abfea2939df747e89d0df127f6f2d",
+    "scripts/diap/c_chast.py": "38625f3a79e4ea2a9910e008b1bcb5626d38ba9c5dd06f8c252dcf1c3f5c0e96",
+    "scripts/diap/c_dannye.py": "7ec6c0b77f224f2c0564c76b75142225498e8f5d74babe9c9e1eafbe6f28b0cb",
+    "scripts/diap/c_dividendy.py": "4b690af80e01b863d593436a52403d2304107a0c589492d075343116f78d71a7",
+    "scripts/diap/c_dvizhok.py": "928544c07ec24762715551fc6716e42cfe7ebe6ae76aa12722302048e6cbe3dd",
+    "scripts/diap/c_indeks.py": "aea7f9634410211d428e68e7e033cd097def3a96172d629f1d971cf0531aed71",
+    "scripts/diap/c_ispolnenie.py": "6b77eaf5e12a4f1219d3c87b9fb00eb87bb27baa8c8ff01635bbd2d2f3db8a05",
+    "scripts/diap/c_otbor.py": "22cff165130ebe4606fa803a2ec22e53d8009bfcaeb1100f0113ed03167be325",
+    "scripts/diap/c_otbor_bumag.py": "4df5590b018bd0bfcacd1bd9cbb3da46d3f53c4e489fa3d0aa2d0a90733dd7d5",
+    "scripts/diap/c_pokazateli.py": "2aeb7e137947fa7a7401b17d26e729747ceedbf930ae1b0635d7a7a09082fe5c",
+    "scripts/diap/c_portfel.py": "9d6cfebb863c31aec1d66edff9c13aa3a1c71ce893bfb509608c50e8ae1927f4",
+    "scripts/diap/c_posle.py": "84a552b7d40f56399c54ac2009cbdb87b7cc756a626a0f0867419956615eb650",
+    "scripts/diap/c_predel_dnya.py": "cb92ddfc5f9601660552df00d5ca06d9d8b528b230fd5174eff7f0c721f8fada",
+    "scripts/diap/c_progon.py": "e3845ba4e7bfff243b8b4e4587c76f8f164cd71df499d8614e09d0632dca7303",
+    "scripts/diap/c_propuski.py": "d65365acc7102c2e78bae8e022a999a108a8e0a3bd45f2b7cf228c1779cc7b26",
+    "scripts/diap/c_reestr.py": "824268d5859419827508cec658e3fd9f39ab9466619706ad4e9c19520a7ddef7",
+    "scripts/diap/c_ryad_signala.py": "0547485cc220580bea8742f7bd311c43c129b53e1690c8a983770a18465ec370",
+    "scripts/diap/c_signaly.py": "a69c46e99208a3d9c4c24bc1a03b6c19d1bde057348da00954cb58a9b02f0231",
+    "scripts/diap/c_stress.py": "a59cfcae87f5efa722b773c8d298b273e70a408820d067c4686cd1fda944fee2",
+    "scripts/diap/c_urovni.py": "916fe265f61f8c601aec6f5a58255615ef5aefdec8435e76f04efcf3d2bfa84e",
+    "scripts/diap/c_urovni_dop.py": "c87cdde598ad799eac02382373b6303b9789dabf05daf0c83b4f11a101e59913",
+    "scripts/diap/c_variant.py": "82dab914015632296b5041e20dd9b971a7e76148c7b685967a9658e857b256ff",
+    "scripts/diap/c_ves_atr.py": "bf8ed3c560b99724a5051d965d78967846d0947aabe8b756c54770a948a09355",
+    "scripts/diap/c_vyhod_plyus.py": "7b589942fc3762b34568d932f4a1fd85fc0425339d600cc3e663b0b3d851f955",
+    "scripts/diap/c_vyhod_rost.py": "66ac2987de26c81a01fca5820ac2336a26bcb080ca008e2be9ddcc18fdafc0b3",
+    "tests/diap/test_c104_research.py": "2fcab86719ef22a32c97604ae4fe4dc1e985a2eeb9c1edf0bae8bc53fac7b2c9"
+  },
+  "target_csv": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/celi_chestnyj.csv",
+    "sha256": "2894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0",
+    "bytes_hex": "737472617465676979612c706f6b617a6174656c2c7a6e616368656e69650a53352c7368617270655f65772c312e32380a53352c646f686f646e6f73745f7063742c312e380a53352c656b73706f7a69636979615f7063742c312e310a53352c7364656c6f6b5f76686f646f765f765f676f642c302e37340a53352c70726f7361646b615f7063742c2d312e390a53352c646f6c79615f70726962796c6e79685f646e656a5f7063742c35372e380a53362c7368617270655f65772c322e30360a53362c646f686f646e6f73745f7063742c332e370a53362c656b73706f7a69636979615f7063742c332e310a53362c7364656c6f6b5f76686f646f765f765f676f642c322e300a53362c70726f7361646b615f7063742c2d342e370a53362c646f6c79615f70726962796c6e79685f646e656a5f7063742c36312e340a",
+    "rows": [
+      {
+        "strategiya": "S5",
+        "pokazatel": "sharpe_ew",
+        "znachenie": "1.28"
+      },
+      {
+        "strategiya": "S5",
+        "pokazatel": "dohodnost_pct",
+        "znachenie": "1.8"
+      },
+      {
+        "strategiya": "S5",
+        "pokazatel": "ekspoziciya_pct",
+        "znachenie": "1.1"
+      },
+      {
+        "strategiya": "S5",
+        "pokazatel": "sdelok_vhodov_v_god",
+        "znachenie": "0.74"
+      },
+      {
+        "strategiya": "S5",
+        "pokazatel": "prosadka_pct",
+        "znachenie": "-1.9"
+      },
+      {
+        "strategiya": "S5",
+        "pokazatel": "dolya_pribylnyh_dnej_pct",
+        "znachenie": "57.8"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "sharpe_ew",
+        "znachenie": "2.06"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "dohodnost_pct",
+        "znachenie": "3.7"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "ekspoziciya_pct",
+        "znachenie": "3.1"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "sdelok_vhodov_v_god",
+        "znachenie": "2.0"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "prosadka_pct",
+        "znachenie": "-4.7"
+      },
+      {
+        "strategiya": "S6",
+        "pokazatel": "dolya_pribylnyh_dnej_pct",
+        "znachenie": "61.4"
+      }
+    ],
+    "values": {
+      "S5": {
+        "sharpe_ew": 1.28,
+        "dohodnost_pct": 1.8,
+        "ekspoziciya_pct": 1.1,
+        "sdelok_vhodov_v_god": 0.74,
+        "prosadka_pct": -1.9,
+        "dolya_pribylnyh_dnej_pct": 57.8
+      },
+      "S6": {
+        "sharpe_ew": 2.06,
+        "dohodnost_pct": 3.7,
+        "ekspoziciya_pct": 3.1,
+        "sdelok_vhodov_v_god": 2.0,
+        "prosadka_pct": -4.7,
+        "dolya_pribylnyh_dnej_pct": 61.4
+      }
+    }
+  },
+  "historical_runs": 0,
+  "separate_parent_historical_go_required": true
+}
