@@ -86,7 +86,8 @@ def main():
             days = pd.concat(tables, ignore_index=True)
             metrics = P.pokazateli(days,market['stavka'],window,market['bumagi'])
             own[strategy][name] = {k:float(metrics[k]) for k in P.KLYUCHI}
-            own[strategy][name]['years'] = {str(y):P.pokazateli(days,market['stavka'],(max(window[0],pd.Timestamp(f'{y}-01-01')),min(window[1],pd.Timestamp(f'{y}-12-31'))),market['bumagi'])['sharpe_ew'] for y in range(2015,2022)}
+            rp = P.ryad_portfelya(days,market['stavka'],window,market['bumagi'])
+            own[strategy][name]['years'] = {str(y):P.srez_goda(rp,max(window[0],pd.Timestamp(f'{y}-01-01')),min(window[1],pd.Timestamp(f'{y}-12-31')))['sharpe_ew'] for y in range(2015,2022)}
             print(strategy,name,own[strategy][name],flush=True)
     # Author output is read only after own calculation completes.
     authorpath = ROOT/'docs/plany/diap/krugi/c99x_result.json'

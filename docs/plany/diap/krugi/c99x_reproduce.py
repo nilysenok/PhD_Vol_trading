@@ -54,7 +54,8 @@ def main():
                 frames.append(frame)
             days = pd.concat(frames, ignore_index=True)
             met = P.pokazateli(days, market['stavka'], window, market['bumagi'])
-            years = {str(y): P.pokazateli(days,market['stavka'],(max(window[0],pd.Timestamp(f'{y}-01-01')),min(window[1],pd.Timestamp(f'{y}-12-31'))),market['bumagi'])['sharpe_ew'] for y in range(2015,2022)}
+            full_row = P.ryad_portfelya(days,market['stavka'],window,market['bumagi'])
+            years = {str(y): P.srez_goda(full_row,max(window[0],pd.Timestamp(f'{y}-01-01')),min(window[1],pd.Timestamp(f'{y}-12-31')))['sharpe_ew'] for y in range(2015,2022)}
             rows[name] = {k:float(met[k]) for k in P.KLYUCHI}
             rows[name]['years'] = years
             days.to_parquet(out / f'{strat}_{name}_days.parquet')

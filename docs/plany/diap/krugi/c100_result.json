@@ -1,0 +1,459 @@
+{
+  "centres": {
+    "S5-1": {
+      "R1": 2.18955002660626,
+      "R2": 2.0762434033740504,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.08082284546944017,
+        "prosadka_pct": 4.572822155755225,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 2610,
+      "dohodnost_pct": 4.587314890458828,
+      "dolya_pribylnyh_dnej_pct": 53.128439531866356,
+      "ekspoziciya_pct": 6.458281862347889,
+      "kurtosis": 19.738954255011013,
+      "let": 6.997946611909651,
+      "mera": 4.572822155755225,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": true,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": true,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -10.588362095934928,
+      "removed_best5": 66,
+      "sdelok_vhodov_v_god": 11.12090927920464,
+      "sharpe_den": 0.13428981872784454,
+      "sharpe_ew": 2.1296788066207215,
+      "sharpe_ew_252": 2.1317847837709256,
+      "skos": 2.553268751003566,
+      "vhodov": 1323,
+      "without_best5": 0.28609394380791425,
+      "years": {
+        "2015": 3.136275992726616,
+        "2016": 2.72131406104261,
+        "2017": 1.2792411437193187,
+        "2018": 1.1547532682043122,
+        "2019": 0.6101244264399703,
+        "2020": 2.856067481994618,
+        "2021": 2.2052772310603435
+      }
+    },
+    "S5-2": {
+      "R1": 1.2113327123531594,
+      "R2": 1.8754224064440275,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.11463239210261501,
+        "prosadka_pct": 7.5703916029978915,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 5733,
+      "dohodnost_pct": 5.2906662948356065,
+      "dolya_pribylnyh_dnej_pct": 51.17424773646885,
+      "ekspoziciya_pct": 15.265736493123605,
+      "kurtosis": 20.181682421683647,
+      "let": 6.997946611909651,
+      "mera": 7.5703916029978915,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": true,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -16.283744045695993,
+      "removed_best5": 158,
+      "sdelok_vhodov_v_god": 26.528790389395198,
+      "sharpe_den": 0.09339620315338291,
+      "sharpe_ew": 1.481154091641952,
+      "sharpe_ew_252": 1.4826187616491062,
+      "skos": 1.6705008199541018,
+      "vhodov": 3156,
+      "without_best5": -0.9149681225338424,
+      "years": {
+        "2015": 1.3184789288916725,
+        "2016": 1.903885533080524,
+        "2017": 0.1795862867738859,
+        "2018": 1.453401146938066,
+        "2019": 1.247636121665622,
+        "2020": 1.756902625471588,
+        "2021": 2.568861246449143
+      }
+    },
+    "S5-3": {
+      "R1": 0.7034866520564961,
+      "R2": 1.682193307088695,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.12807405841937228,
+        "prosadka_pct": 8.25994043150337,
+        "sharpe_ew": 0.10012738831426063
+      },
+      "dnej_v_pozicii": 6993,
+      "dohodnost_pct": 5.015213876884537,
+      "dolya_pribylnyh_dnej_pct": 50.39731942336028,
+      "ekspoziciya_pct": 18.866200951748265,
+      "kurtosis": 54.45780024053515,
+      "let": 6.997946611909651,
+      "mera": 8.25994043150337,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -17.593886819856404,
+      "removed_best5": 186,
+      "sdelok_vhodov_v_god": 31.29489436619718,
+      "sharpe_den": 0.07263065857300313,
+      "sharpe_ew": 1.1518369429577464,
+      "sharpe_ew_252": 1.152975960858046,
+      "skos": 3.508525272364022,
+      "vhodov": 3723,
+      "without_best5": -1.3871058791003579,
+      "years": {
+        "2015": 1.036762417539326,
+        "2016": 0.5823642059893824,
+        "2017": 1.443652531158393,
+        "2018": -0.5054987888025944,
+        "2019": 1.039740270380388,
+        "2020": 2.3132234240839686,
+        "2021": 1.4095513631862953
+      }
+    },
+    "S6-1": {
+      "R1": -1.2140533979311792,
+      "R2": -1.9847942772985492,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 2.0086572091379744,
+        "dolya_pribylnyh_dnej_pct": 0.22537848939185418,
+        "prosadka_pct": 6.741597407147257,
+        "sharpe_ew": 1.7658458273757274
+      },
+      "dnej_v_pozicii": 4174,
+      "dohodnost_pct": -3.732031673810506,
+      "dolya_pribylnyh_dnej_pct": 47.56176075134015,
+      "ekspoziciya_pct": 11.15378982184757,
+      "kurtosis": 240.55138731247854,
+      "let": 6.997946611909651,
+      "mera": 6.741597407147257,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -36.385507813592106,
+      "removed_best5": 111,
+      "sdelok_vhodov_v_god": 18.602095415631045,
+      "sharpe_den": -0.09948040608039052,
+      "sharpe_ew": -1.5776424043939983,
+      "sharpe_ew_252": -1.5792024888745866,
+      "skos": -10.359494834818872,
+      "vhodov": 2213,
+      "without_best5": -2.5049993971116025,
+      "years": {
+        "2015": -0.7364916504177188,
+        "2016": -1.2119189894411366,
+        "2017": -2.808683081686316,
+        "2018": -0.670934478737293,
+        "2019": -1.8299672378589478,
+        "2020": -1.8225914432703951,
+        "2021": -3.609637641077245
+      }
+    },
+    "S6-2": {
+      "R1": -0.469224278904831,
+      "R2": -1.6162789485994344,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 2.515388678826159,
+        "dolya_pribylnyh_dnej_pct": 0.21647893793411213,
+        "prosadka_pct": 22.437537521355743,
+        "sharpe_ew": 1.4126694652774177
+      },
+      "dnej_v_pozicii": 25571,
+      "dohodnost_pct": -5.606938111656789,
+      "dolya_pribylnyh_dnej_pct": 48.10819321084551,
+      "ekspoziciya_pct": 76.84862544614509,
+      "kurtosis": 540.6246891140058,
+      "let": 6.997946611909651,
+      "mera": 22.437537521355743,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -110.156426350372,
+      "removed_best5": 982,
+      "sdelok_vhodov_v_god": 165.01479218447943,
+      "sharpe_den": -0.05360416485318864,
+      "sharpe_ew": -0.8500990984714807,
+      "sharpe_ew_252": -0.8509397366330778,
+      "skos": 15.94732506591265,
+      "vhodov": 19631,
+      "without_best5": -2.927149230780144,
+      "years": {
+        "2015": 0.6124634601030028,
+        "2016": -0.5234568916384101,
+        "2017": -2.8657201011261257,
+        "2018": -2.863698838204594,
+        "2019": -2.9667093675517986,
+        "2020": -1.7628752288672958,
+        "2021": -1.2114395139643646
+      }
+    },
+    "S6-3": {
+      "R1": 0.0902355491916006,
+      "R2": -0.5099192921228797,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.13239300141999927,
+        "dolya_pribylnyh_dnej_pct": 0.19840618551732284,
+        "prosadka_pct": 11.469028447031627,
+        "sharpe_ew": 1.0254794386078347
+      },
+      "dnej_v_pozicii": 16308,
+      "dohodnost_pct": 3.210145894746003,
+      "dolya_pribylnyh_dnej_pct": 49.21786020923638,
+      "ekspoziciya_pct": 46.28288922589553,
+      "kurtosis": 1048.4661163110418,
+      "let": 6.997946611909651,
+      "mera": 11.469028447031627,
+      "n_dnej": 1760,
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -58.604433701048656,
+      "removed_best5": 504,
+      "sdelok_vhodov_v_god": 84.73914319248826,
+      "sharpe_den": -0.0033096803675137705,
+      "sharpe_ew": -0.052487643532139666,
+      "sharpe_ew_252": -0.05253954702932577,
+      "skos": 28.129034812479695,
+      "vhodov": 10081,
+      "without_best5": -1.43554580396765,
+      "years": {
+        "2015": 0.9096897236682613,
+        "2016": -0.7477851848662674,
+        "2017": -0.8688337003947046,
+        "2018": -2.237296201193818,
+        "2019": -1.3670684034331844,
+        "2020": -1.0442952386272653,
+        "2021": 0.8580087374490221
+      }
+    }
+  },
+  "controls": {
+    "S5": {
+      "R1": 2.767770207430418,
+      "R2": 2.729496259521665,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.10849434443465936,
+        "prosadka_pct": 0.7139979293911607,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 3974,
+      "dohodnost_pct": 3.005264548500292,
+      "dolya_pribylnyh_dnej_pct": 51.529026891676686,
+      "ekspoziciya_pct": 3.464810179581249,
+      "kurtosis": 34.116366091132846,
+      "let": 6.997946611909651,
+      "mera": 0.7139979293911607,
+      "n_dnej": 1760,
+      "prosadka_pct": -3.256596065843205,
+      "removed_best5": 434,
+      "sdelok_vhodov_v_god": 17.526149544324774,
+      "sharpe_den": 0.17197440788455998,
+      "sharpe_ew": 2.727312131496341,
+      "sharpe_ew_252": 2.7300090907807872,
+      "skos": 3.8159164414194415,
+      "vhodov": 2085,
+      "without_best5": 0.9440043794780741,
+      "years": {
+        "2015": 3.2361319824292636,
+        "2016": 4.069202606294136,
+        "2017": 1.90959020064811,
+        "2018": 1.5523878549520786,
+        "2019": 2.079048283110656,
+        "2020": 3.8727206249879385,
+        "2021": 1.8729336306221318
+      }
+    },
+    "S6": {
+      "R1": 3.0207034834180853,
+      "R2": 2.75342972389959,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+        "prosadka_pct": 0.11803541195558115,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 1818,
+      "dohodnost_pct": 3.9285092003130613,
+      "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+      "ekspoziciya_pct": 3.3673754073070596,
+      "kurtosis": 23.85260990483153,
+      "let": 6.997946611909651,
+      "mera": 0.11803541195558115,
+      "n_dnej": 1760,
+      "prosadka_pct": -5.254766436191232,
+      "removed_best5": 52,
+      "sdelok_vhodov_v_god": 8.792495167080917,
+      "sharpe_den": 0.1822671981281085,
+      "sharpe_ew": 2.8905436962592814,
+      "sharpe_ew_252": 2.8934020704690755,
+      "skos": 2.8989544192863135,
+      "vhodov": 1046,
+      "without_best5": 1.2394688339297915,
+      "years": {
+        "2015": 4.336727522979974,
+        "2016": 3.639517220055409,
+        "2017": 1.0472716735468393,
+        "2018": 2.584766995863322,
+        "2019": 2.6526685500651177,
+        "2020": 3.26476172976987,
+        "2021": 2.3778767725310153
+      }
+    }
+  },
+  "input_sha256": {
+    "docs/plany/diap/dividendy_kontr.csv": "1a29289f386ceccfa6f7d0486782a705830fc3666de10b12ece239391a57b287",
+    "docs/plany/diap/kartochki/C100.md": "46a4724565645be2e3c53bd690e0119eec37a664f16cf4d58456b0adb6e77278",
+    "docs/plany/diap/krugi/c100_reproduce.py": "8434dd99c83579c9f429efa4c50adf19b9f468d1bedcf188a41b255dd9577ac4",
+    "docs/plany/diap/krugi/c100_signals.py": "d2982a451c061235f7a2f770d901227b29ad5194377f6bae385af6f87cda5aa2",
+    "docs/plany/diap/stavka_klyuchevaya.csv": "dcc4238aa7e6d2ae5844522246c612665376e08a3d43131f4f2f07c00b75bc04",
+    "moex_discovery/data/external/macro/raw/key_rate_cbr.parquet": "245eba076657221f6d0a9b312b839f3dc45b747947e7584cabe42adb011e80c5",
+    "moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet": "2e6fa662f40ce103304c1e4bd6480e82824e23adaf376f457d9d0646536e857a",
+    "moex_discovery/data/final_v6/candles_10m/stocks/AFLT.parquet": "e7cbafd739a09aa14ae0760c56f1397a87d0aa3ae8fa18fe7812cf536c74dd55",
+    "moex_discovery/data/final_v6/candles_10m/stocks/ALRS.parquet": "8de18847a93a683d5a2992ecb12a11912beae6fb9c702064cce21b74f9cdea43",
+    "moex_discovery/data/final_v6/candles_10m/stocks/HYDR.parquet": "8289ae0f593779953f36204d953563481028ff7bb5f0db2eb7cc2e32b9158349",
+    "moex_discovery/data/final_v6/candles_10m/stocks/IRAO.parquet": "aa9cfb578b81875bd980f5bebaa20eeb15917888c0f46ecd81a5cf1b955d3967",
+    "moex_discovery/data/final_v6/candles_10m/stocks/LKOH.parquet": "157d6dd38211c05a3b9792ba1239bfd5426316408ccc15d0d547a51bc23266a4",
+    "moex_discovery/data/final_v6/candles_10m/stocks/LSRG.parquet": "6c16de1cfcb08ef4a916d191c6f7e49a5534dc5f7798466f731ad37edc56bc2d",
+    "moex_discovery/data/final_v6/candles_10m/stocks/MGNT.parquet": "e98e37deb6658a00f977714669e689e4d248b46ec40914ee9f4baa6fd72625e0",
+    "moex_discovery/data/final_v6/candles_10m/stocks/MOEX.parquet": "04b8fb2272c3d037b3b142797b03ead65297b0eac76df722448cf69b6502c3b9",
+    "moex_discovery/data/final_v6/candles_10m/stocks/MTLR.parquet": "2729ed2885da0d7f2141ee3ba32354f62cd60037312c85b9659a16429911e9df",
+    "moex_discovery/data/final_v6/candles_10m/stocks/MTSS.parquet": "d25c1b939fba6dfee0aecf6c230474fadf85b603a97ffc106776e3bbce0dbbd3",
+    "moex_discovery/data/final_v6/candles_10m/stocks/NVTK.parquet": "625b8de59b5692917dc7b2b91c4fb1de6ce890efd5db87e989dd45f396ee1c62",
+    "moex_discovery/data/final_v6/candles_10m/stocks/OGKB.parquet": "e2d9b2cf93ed99e5f222bf4fcb81fad5ed24e51923b64b2d528493039c356df1",
+    "moex_discovery/data/final_v6/candles_10m/stocks/PHOR.parquet": "afd1443933c1cb4d4a1cb11edcb8c462d8901c8a3c5d45bb17a4a9b8bfbedf5a",
+    "moex_discovery/data/final_v6/candles_10m/stocks/RTKM.parquet": "96d601061eac0185f4f5f06b77429d1536a2cf3e58d592d360c468252d7893f0",
+    "moex_discovery/data/final_v6/candles_10m/stocks/SBER.parquet": "909c5bc50122b9da811a34392eebbb0f5c4fd27a69bdbcd428945752f1e716d0",
+    "moex_discovery/data/final_v6/candles_10m/stocks/TATN.parquet": "de33fb3addb74ab4b5352efac67bdb881a394bae679e7f8325a0ba6c17fb91fe",
+    "moex_discovery/data/final_v6/candles_10m/stocks/VTBR.parquet": "3d4789d0354f32c8db1c43d111cddcfe22e4363271cf5aa121a47f4ed3dfefae"
+  },
+  "last_bar": "2021-12-30 18:40:00",
+  "output_sha256": {
+    "S5-1_dni.parquet": "99a4e8aab77d35fb90f0662af8255e63debddc736e59fa0e7e952d4b23499870",
+    "S5-1_events.parquet": "2218645a4e50d898781995a494351d857d9db7b459497b4ef66cb0af9b8a791a",
+    "S5-1_sdelki.parquet": "8a9f6e415cdfeff731de7d132962e34225dad5afda0ee4776de0d4c4a3832a1e",
+    "S5-2_dni.parquet": "a93519f326e9c26575d46741539b2fd9ca61b05e2122fb0ec7535015ae525d13",
+    "S5-2_events.parquet": "4b7297d9a15650e5544e8d2a9cf880e51a153963bdfe5a8491576d66106702f4",
+    "S5-2_sdelki.parquet": "0f39cc016535235e1642afe980247b1af5234fe925843aa29b4a1a5da6786451",
+    "S5-3_dni.parquet": "7421597223d3521ba5cdb6946f1a97480b4fef38ecbab27e3cbcb7f93b855b1e",
+    "S5-3_events.parquet": "c5ed9ddcb9125935989b5f767b6b14bc2a281f8a35775834b20f1a211bf7bd70",
+    "S5-3_sdelki.parquet": "5d1996ef17aef54bd8400ac5e4fdd81e6b171e8ff7620cc14cd8c8880f17e097",
+    "S6-1_dni.parquet": "ccb6646dbebe516638fee0d4aafad2f2ed149c2c8a539818f08e8382a51e6165",
+    "S6-1_events.parquet": "9303debe1188a3874865283daa331279d85badf2e492989a34476be6975c4d39",
+    "S6-1_sdelki.parquet": "c51a18a261c1b8b03c8e72e6cb293ec3661e919c3c626ed3729a42802cbc8a0f",
+    "S6-2_dni.parquet": "d369bb5862ed1268ed81d6eaff569c8f01ac51675596cf4ff98b80e02fbd1311",
+    "S6-2_events.parquet": "fc140cbf93d0e8db43e9b6ba6a9b4f9e738a306d1dc389ecfb814c25202a5ed2",
+    "S6-2_sdelki.parquet": "79d8ff96e977fb8cb5fc9b71c0016fd2d3049ee7d82cf192240dc1366cd3caba",
+    "S6-3_dni.parquet": "3be1bb2c85120291f3c1be6453e7e5c26f1d4886a0551336d60b033cde4b6560",
+    "S6-3_events.parquet": "417608fd32f2fe05c2a4ea4b3b1f7924d38455f810f5306cc73827758e9800a4",
+    "S6-3_sdelki.parquet": "00a0a783c768cb04307056cacb8c344e265dd3fb4464a365ee1d6ec36de8a83c",
+    "control_S5_dni.parquet": "2bee9609d0cf338955b068c84484932faef912ecaf1737bb1ae3e7fcf46ea76c",
+    "control_S5_sdelki.parquet": "4dc8f830ef0f0ce782b846d65124d4fbecd7387802c3084410bef60ca21e68a8",
+    "control_S6_dni.parquet": "26fd4de1ce3618470ab30aea5f9f8a0fc73b13ce53d4bff00c795ef97bf9201d",
+    "control_S6_sdelki.parquet": "a0aff036b4b32ea8fd0ed563f41f0e29aab860f59695bd02495ababc9e406481"
+  },
+  "window": [
+    "2015-01-01",
+    "2021-12-30"
+  ]
+}
