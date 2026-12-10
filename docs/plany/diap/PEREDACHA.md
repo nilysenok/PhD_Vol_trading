@@ -1,5 +1,30 @@
 # Файл передачи: S5 и S6, работа до цели (блок владельца Д-027). Обновляется после каждого круга
 
+## LIVE 11.12.2026 01:39 — C104 первые истории идут
+
+Parent2132PASS/1088deselected117,29s, proof70a258…
+и57boundSHA личноPASS; source9ce791658. C104_ROOT_GO
+выдан на2контроля×4views+6центров, бездополнительныхточек.
+Автор c101_design:PID86665,run4c333d78aa9646398d54f8ea1a912cc0,
+data/run/diap_c104_author_01. Checker c99_check:
+PID86882,data/run/diap_c104_independent_01.
+Оба контроля SUCCESS, новые центры считаются.
+Код/карточка/proof/цели/units/tests frozen до обоихCHECK.
+Тяжёлыхпроцессов2; третью историю не запускать.
+ПослеRUN author saved-only:
+python3 docs/plany/diap/krugi/c104_reproduce.py verify
+с --out data/run/diap_c104_author_01.
+
+C105 — design-only c102_author, история0/кода0.
+1734 pure metadata закрыты27PASS root/checker,
+код3654fba95. Routingконтракт задокументирован,
+свежийreview c100_102_audit; автор c99_research.
+Нет links/cache/.git/CEL/R/Vpermissions; не считать
+pure27PASS разрешением на рынки или nativeguard.
+Старыеsnapshots01/02/03 иoldsourcebytes сохранены.
+
+Ниже — прежние checkpoints; LIVE имеет приоритет.
+
 ## CHECKPOINT 11.12.2026 01:14 — C103 и unit replay закрыты
 
 C103:8/8authorSUCCESS, все6центров первично отказаны;
