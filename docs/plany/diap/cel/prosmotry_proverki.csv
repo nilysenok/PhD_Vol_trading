@@ -1,4 +1,5 @@
 v,vremya,kto,chto_chital,zachem,poshlo_v_pravila
+1,2026-12-10 23:01,c99_research,krugi/ch4_chisla.md stroka 44 TATN 21.02.2022 ceny v vyvode rg,poisk povtorov C100 po nedostatochnomu spisku isklyuchenij; poisk ostanovlen; dal'she tolko yavno razreshennye setka fayly,net
 1,2026-12-06 18:30,dirizher,vorota.csv (8 otkrytij) + tablica vladelca,itog kruga 8,net
 1,2026-12-06 18:35,analitik S5 (C9a),vorota/1-4: dni; pozicii; sdelki,razbor razryva razrabotka-proverka,da: okno vhoda i vremya vyhoda S5 kruga 9; dopusk D9 (noch; filtr v obeih polovinah)
 1,2026-12-06 18:35,analitik S6 (C9a),vorota/5-8: dni; pozicii; sdelki,razbor razryva razrabotka-proverka,da: pole vhod_s (otlozhennyj vhod) i setka S6 kruga 9; dopusk SS
