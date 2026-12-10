@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "view": "C105_CBR_EFFECTIVE_2014_V1",
+  "series": "osnovnoj",
+  "raw_source_is_immutable": true,
+  "corrections": [
+    {
+      "from": "2014-04-25",
+      "through": "2014-04-27",
+      "expected_original_pct": 7.5,
+      "corrected_pct": 7.0,
+      "new_rate_effective_date": "2014-04-28",
+      "source": "https://cbr.ru/press/pr/?file=25042014_1330501.htm"
+    },
+    {
+      "from": "2014-07-25",
+      "through": "2014-07-27",
+      "expected_original_pct": 8.0,
+      "corrected_pct": 7.5,
+      "new_rate_effective_date": "2014-07-28",
+      "source": "https://www.cbr.ru/press/PR/?file=25072014_133011dkp2014-07-25T13_00_55.htm"
+    },
+    {
+      "from": "2014-12-11",
+      "through": "2014-12-11",
+      "expected_original_pct": 10.5,
+      "corrected_pct": 9.5,
+      "new_rate_effective_date": "2014-12-12",
+      "source": "https://cbr.ru/press/pr/?file=11122014_133014dkp2014-12-11T13_08_33.htm"
+    }
+  ],
+  "unchanged_after": "2014-12-11",
+  "audit_csv": "docs/plany/diap/krugi/key_rate_2014_2017_primary.csv",
+  "audit_csv_sha256": "188004d51c7e42a9e54adf57a92b72cee25620f03327cab964180e079bcd449b"
+}
