@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "arrays": 238,
+  "maxdelta": 1.4210854715202004e-14,
+  "scope": "completed saved-only own --check:6centres+2controls/fourviews, positions/main6/years/R1/R2/mera/deviations/W5/count; publicEchildreference basis disclosed",
+  "command": "python3 docs/plany/diap/krugi/c104_independent.py --check --out data/run/diap_c104_independent_01 --author-run data/run/diap_c104_author_01",
+  "exit_code": 0,
+  "historical_reruns": 0,
+  "gates": {
+    "S5-1": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      },
+      "passed": false
+    },
+    "S5-2": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      },
+      "passed": false
+    },
+    "S5-3": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      },
+      "passed": false
+    },
+    "S6-1": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      },
+      "passed": false
+    },
+    "S6-2": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      },
+      "passed": false
+    },
+    "S6-3": {
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": true,
+        "without_best5": false
+      },
+      "passed": false
+    }
+  },
+  "own_output": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/data/run/diap_c104_independent_01",
+  "own_manifest_sha256": "366ab6df201afd7cdaf25f54bda2d33c55de1d926afb1dcb30fd9ee81c7f5239",
+  "author_output": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/data/run/diap_c104_author_01/selected",
+  "author_completion_sha256": "270da3279886f50324a4d58d243ca883251af5a3e412c90e55a89634bda773a6",
+  "author_result_sha256": "39ef2422368517913bf893d668a3bebed8d663c2d73c2206a3cf8ef2f50e6fe6",
+  "synthetic_proof_sha256": "70a258a56d3bd89b2a11c44c08941b436c1d3d3188526688ba8a40b5d66d5f2c"
+}

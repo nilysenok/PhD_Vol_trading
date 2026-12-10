@@ -1548,3 +1548,54 @@ whitelist, по3новых механики каждой стратегии. К�
 Старый долг1734 идёт параллельно отдельнымroutingконтрактом;
 после27purePASS это всё ещё неR/Vполномочие. Основнаяцель
 не достигнута, работа продолжается без ожидания владельца.
+
+## Д-135 · 11.12.2026, 02:06:20 +0300 — C104 закрыт, C105 реализуется
+
+C104:8author+8ownSUCCESS, ошибок нет. Все6центров отвергнуты
+по Sharpe<1,5. Ш S5 −1,450537/−0,763115/−0,906480;
+S6 −7,249471/−2,046207/0,335851. Дорогих followup нет.
+Независимые238positionarrays,main6,годы/R1/R2,W5/count,
+отставания/мера совпали до1,4210854715202004e−14.
+Savedday/eventtrace:14views,453454строки,36165potentialevents,
+maxdailyΔ2,22e−16. Новых моделей при сравнении не считали.
+
+Parent лично production verify:8attempts/198tables/14moneyviews,
+exit0; own --check238arrays/maxΔ1,42e−14 exit0. Логи
+/tmp/diap_c104_parent_saved_check.log и
+/tmp/diap_c104_parent_independent_check.log. Исходные57файлов
+иsealedRUN без изменений; RUN --check не повторяли.
+Полная таблица6показателей/14views/годов/W5 вc104_setka.md;
+c104_result.json точная копия исходногоselected/result.json.
+SourceSHA39ef2422368517913bf893d668a3bebed8d663c2d73c2206a3cf8ef2f50e6fe6.
+
+Ошибка отчёта до публикации: автор принял57строк за ширину,
+получились таблицы>60 и мера дробью безпроцентного обозначения.
+Root заметил при чтении; renderer исправлен до коммита: четыре
+таблицы,maxwidth56,мера100×fraction,DDп.п. накопленного net.
+Числа исходногоJSON/книги не менялись, renderer--checkPASS;
+новых тестов для простой рендеринги не добавляли.
+
+Новых открытий0, по-прежнему39; пара1734/355 и единственный
+OOSкр8 прежние. Nс просмотрами9061/10766, не число уникальных
+идей. Replications иfixedcontrolviews явно отделены. Цель не
+достигнута; новая планка не взята. Fullreport103–105 после105,
+не остановка в ожидании ответа. Файл передачи обновлён.
+
+C105:карточка6fcf8cb23,четыре уточнения59b297627;
+freshsemanticPASS, authorc102_author/checkerc99_check.
+Реальныхmarkets/probes/fits/controls/истории0, толькоtoyкод.
+До счёта выбраныallfreshJ(min8),closedNsortпоend/entry/ID,
+unsupportedQ/V0stop приn<5,g0keep,badselectedrowsinvalid,
+own-onlyablation безpeerclock. Дополнительная предсчётная
+трактовкаS5-3R1cross: currentиpreviousSTANDARDsame-date,
+одинаковоactualиpaperprobe. ПрочиеRAWправила не менялись.
+HMMforwardбезEM/smoothing/forecastvariance, activeBellman
+entrypolicyfreeze. Карточка/код будут повторно привязаныproof
+до первогоR. От владельца продолжения не ждём.
+
+1734ROUTING463строки после677dd3abe: fresharchitectGO только
+R_ONLYcodeleaf. Authorc99_research/checkerc100_102_audit
+пишутsyntheticFD/ETL/collector/cache/ownsignals/book; реальных
+R22/V/aliases/CELlinks/guard/подписей ещё нет. Независимые22
+сохраняютownsignals/отбор/relative/growth/executor,неauthorpoz.
+Сложность не причина ослаблять проверку или остановить циклы.

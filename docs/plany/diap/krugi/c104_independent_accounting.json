@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "actual_callbacks": 8,
+  "new_hypotheses": 0,
+  "scope": "independent fixed reproductions; three centres+one control each;fourinternalcontrolviews notextraideas;noextra counts for saved validation",
+  "csv": {
+    "docs/plany/diap/cel/prosmotry_c104_independent_S5.csv": {
+      "sha256": "507a9628b7dfced79d51f73a1abe4dbbc97d3d3ca2c96e4c5089381cfdbd3b8b",
+      "rows": [
+        {
+          "n": "1",
+          "opisanie_ili_pravilo": "C104 independent_control_S5; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=5eaad5b42e3548528efd32b631751441; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "2",
+          "opisanie_ili_pravilo": "C104 independent_S5-1; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=77d02db31da84126b8f2be74f92f092a; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "3",
+          "opisanie_ili_pravilo": "C104 independent_S5-2; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=0df20e5160c74494a34dfc49a2b29624; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "4",
+          "opisanie_ili_pravilo": "C104 independent_S5-3; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=d86c847327714f8b8300144a8147a757; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        }
+      ]
+    },
+    "docs/plany/diap/cel/prosmotry_c104_independent_S6.csv": {
+      "sha256": "7ab9bbdd96d1d42b04421f4a271e8634325a3dfe1453b73e40e481b5b2cef7b5",
+      "rows": [
+        {
+          "n": "1",
+          "opisanie_ili_pravilo": "C104 independent_control_S6; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=cba8403771ea49a186f1d7539a3cc7ff; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "2",
+          "opisanie_ili_pravilo": "C104 independent_S6-1; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=66f8eec4ea4d43db8486d3289848225a; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "3",
+          "opisanie_ili_pravilo": "C104 independent_S6-2; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=c8777ba31ca9452789e0b0aa5c2dfe30; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        },
+        {
+          "n": "4",
+          "opisanie_ili_pravilo": "C104 independent_S6-3; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=7c97b5e285f64609adb1f2a37a6444fd; run_id=c05908ce5d7c4b38b5ea6eb2d12c16c9; provenance_sha256=43d24002f8b06f1862986876852d5fbfe66b4eb56e4448beec22294008f1de1d",
+          "R_sharpe_ew": "",
+          "R1_sharpe_ew": "",
+          "R2_sharpe_ew": "",
+          "R_dohodnost_pct": "",
+          "R_prosadka_pct": "",
+          "R_dolya_pribylnyh_dnej_pct": ""
+        }
+      ]
+    }
+  }
+}

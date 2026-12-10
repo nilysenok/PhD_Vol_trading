@@ -1,5 +1,36 @@
 # Файл передачи: S5 и S6, работа до цели (блок владельца Д-027). Обновляется после каждого круга
 
+## CHECKPOINT 11.12.2026 02:06 — C104 закрыт, C105 pureкод
+
+C104 завершён:8author+8ownSUCCESS,0допущенныхцентров.
+Parent productionverify198tables/14moneyviews PASS,
+own savedcheck238arrays/maxΔ1,42e−14 PASS. Допtrace
+14views/453454dailyrows/36165events PASS2,22e−16.
+Книги/57boundfiles/sealedRUN неизменны, модели не повторять.
+krugi/c104_setka.md —109строк/maxwidth56; numericJSON
+exactSHA39ef2422368517913bf893d668a3bebed8d663c2d73c2206a3cf8ef2f50e6fe6.
+Коммитрезультатов готовится; source9ce791658 уже вgit.
+СчётN9061/10766,39открытий/старые1734/355 иOOSкр8 безизменений.
+
+C105 realhistory0; карточки6fcf8cb23/59b297627,
+freshsemanticPASS, authorc102_author/checkerc99_check.
+Puremodels/context/paper/events/execution пишутся;
+current+previousSTANDARD R1cross дляS5-3actual/probes
+добавляется вкарточку ДО любыхrealprobes/fit/R.
+Нужны independenttoymatrix+sourceproof+parentGOдоистории.
+НикакихV/lockeddata иавтооткрытий поcheapRscore.
+
+1734R_ONLYкод: authorc99_research/checkerc100_102_audit,
+контракт677dd3abe. ТолькоsyntheticFD/ETL/collector/cache;
+realaliases/CELlinks/marketFD/R22/V/permissions ещёнельзя.
+Собственные22signals/bookcheckerобязательны, sharedEнедопустим
+дляподменыновойстрогойпроверки. RoutingVотдельныйпозднийэтап.
+Обеистории104завершены, heavyслоты свободны; никакие новые
+реальныеистории безпредсчётныхпроверок/parentGOнепускать.
+Цельне достигнута,продолжать105идальшебезответавладельца.
+
+Ниже — исторические checkpoints, не текущие запуски.
+
 ## LIVE 11.12.2026 01:39 — C104 первые истории идут
 
 Parent2132PASS/1088deselected117,29s, proof70a258…

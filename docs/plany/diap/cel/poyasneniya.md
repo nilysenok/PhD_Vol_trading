@@ -69,3 +69,11 @@ parent c103_verify_saved.py --check0.22просмотра —
 ГраницыlegacychildW5/goalCSV/controlarrays отражены
 вverifier иД-132; исходныеmanifest не переписаны.
 Основная пара и единственный OOSкруг8 не изменены.
+
+C104 завершён: все6структурных Pivot/VWAPцентров
+отказаны на разработке, новыхоткрытий0.8author+8own
+вызовов —6новыхидей, не16новыхстратегий.238positions/
+main/years/R1/R2/W5/мера независимоPASS1,42e−14;
+parent198tables/14moneyviews/savedcomparePASS.
+Полная таблицаc104_setka.md,56знаков;DDп.п.,мера%.
+Прежняя пара иOOSнепереопределены.ПродолжаетсяC105.

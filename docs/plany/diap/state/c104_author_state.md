@@ -90,3 +90,38 @@ Exactly2control callbacks generate4fixedviews each;6centre callbacks
 generate primary views, per preregistration397cb0180. No historical run.
 Code/tests/metadata frozen; author state only updated with this verdict.
 Separate root regression/commit/explicit C104_ROOT_GO still required.
+
+Historical authorization subsequently received: C104_ROOT_GO, code9ce791658,
+root regression2132PASS/1088deselected117.29s. First author run only:
+data/run/diap_c104_author_01, run_id4c333d78aa9646398d54f8ea1a912cc0.
+RUN exit0, exactly2controlcallbacks with4views each plus6centres;
+all8attempts SUCCESS, no failures or extra points. Source/proof freeze held.
+Saved-only production verify exit0/PASS:198tables,14moneyviews,8attempts,
+failed_attempts0, historical_reruns0. Boot and selected RUN_SUCCESS intact.
+ResultSHA25639ef2422368517913bf893d668a3bebed8d663c2d73c2206a3cf8ef2f50e6fe6.
+CompletionSHA256270da3279886f50324a4d58d243ca883251af5a3e412c90e55a89634bda773a6.
+No rerun, source edit, tuning or strategy-result interpretation performed.
+Independent checker comparison and parent verdict remain separate gates.
+
+POSTREPORT authorized separately after RUN: c104_render_report.py reads
+only saved JSON; c104_result.json is exact selected/result.json byte-copy,
+SHA39ef2422368517913bf893d668a3bebed8d663c2d73c2206a3cf8ef2f50e6fe6.
+c104_setka.md57lines:6centres+2controls×4fixedviews, all6metrics,
+W5/measure/primary failures/R1/R2/years and frame/units/size1 legend.
+Renderer --check PASS on original and local copied saved JSON; compile
+and AST limits PASS; all57boundSHA independently rechecked unchanged.
+Root regression2132PASS/1088deselected117.29s and author8/8SUCCESS remain.
+Checker completed ownmatching source: krugi/c104_independent_comparison.json,
+SHA10db72871321cc2c6da559dc8f5c44bc87cbac74c31dc5d089894c06822d0e94.
+Checker-reported scope:238positions/main6/years/R1/R2/measure/deviations/
+W5/count; max abs delta1.4210854715202004e-14. Gates separately matched
+from saved scalars; all6centres reject, each below Sharpe1.5.
+Own sealed artifact_manifestSHA366ab6df201afd7cdaf25f54bda2d33c55de1d926afb1dcb30fd9ee81c7f5239.
+Public E child-trade reference basis disclosed. No new RUN/tests/tuning,
+no edits to original artifacts or57boundfiles. Final verdict belongs to root.
+
+Parent post-format verification: current report109lines, maxwidth56;
+four codeblock tables, measure percent100*storedfraction and DD in
+contract-net percentage points. The earlier57lines describe the old
+wide format, corrected before publication. Exact JSON and57boundSHA
+unchanged; parent renderer --check and source-copy SHA PASS.
