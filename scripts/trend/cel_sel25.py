@@ -50,14 +50,20 @@ def scores25(mk, pt, f):
     return S24.scores24(mk, pt, f)
 
 
-def review25(mk, pt):
-    """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре)."""
-    nq = getattr(pt, "nq", 0)                                                                                 # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+def review25(mk, pt, cache=None):
+    """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре); cache — кэш состояний (нужен точкам круга 37 с `wp`)."""
+    nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+    if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
+        import cel_sel37
+        wp = cel_sel37.wp_series(mk, pt, cache)
     flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
     for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
-        o, row = S16.ranking(scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
+        v = cel_sel37.wp_values(wp, f) if wp is not None else None
+        o, row = S16.ranking(cel_sel37.wp_rank(wp, v) if wp is not None and pt.wp == 2 else scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
         row[:len(o)] = o
         ok = S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags)
+        if wp is not None and pt.wp == 1:                                                                     # Л70: `wpa252` — дополнительно показатель определён и не ниже 0,5 (место не заменяется)
+            ok = ok & cel_sel37.wp_ok(v)
         if getattr(pt, "ma", 0):                                                                              # Л62: точки круга 30 с `maW` — дополнительно закрытие выше средней за W сессий (`cel_sel30.ma_ok`)
             import cel_sel30
             ok = ok & cel_sel30.ma_ok(mk, f, pt.ma)
@@ -74,9 +80,9 @@ def review25(mk, pt):
     return np.array(keys, dtype=np.int64), np.array(firsts, dtype="datetime64[D]"), np.array(rows, dtype=np.int64).reshape(shape), np.array(oks, dtype=bool).reshape(shape)
 
 
-def ranks25(mk, pt, grid):
+def ranks25(mk, pt, grid, cache=None):
     """(порядок [периодов × 17], индекс периода по ключам сетки, ok [периодов × 17], веса — нули) для `cel_sel12._alloc`; период без первой сессии в календаре — order −1, ok истинно."""
-    keys, _, order, ok = review25(mk, pt)
+    keys, _, order, ok = review25(mk, pt, cache)
     days = (grid // 64).astype("datetime64[D]")
     per, inv = np.unique(S16.period_key16(days, "M"), return_inverse=True)
     idx = {int(k): i for i, k in enumerate(keys)}
@@ -97,7 +103,7 @@ def held_grid25(mk, pt, cache=None):
     for t in tk:
         j = D.TICKERS.index(t)
         sig[:, j], mul[:, j] = S12.on_grid(grid, keys[t], bs[t][0], False), S12.on_grid(grid, keys[t], bs[t][1], 1.0)
-    order, mi, ok, _ = ranks25(mk, pt, grid)
+    order, mi, ok, _ = ranks25(mk, pt, grid, cache)
     gate = ok[mi]
     if getattr(pt, "wk", 0):                                                                                  # Л66: точки круга 34 с `wkR` — бумага, потерявшая место при недельной проверке, до пересмотра месяца не занимает его
         import cel_sel34
@@ -113,6 +119,9 @@ def positions25(mk, pt, cache=None):
     """Позиции бумаг точки P25 на общей сетке баров: вес по `cel_sel12.hold_weight` (`Nu` — 1/n на место, `S50` — 1/k, не больше 50 %) × место × множитель; сумма весов ≤ 1 проверяется."""
     tk, keys, grid, held, mul = held_grid25(mk, pt, cache)
     p = S12.hold_weight(held.sum(axis=1), pt.wm, pt.o("top"))[:, None] * held * mul
+    if getattr(pt, "eq", 0) or getattr(pt, "xu", 0):                                                          # Л70: точки круга 37 с `eqK` / `xuK` — веса S4x умножены на 0 в выключенные сессии / на пропуск бумаги (`cel_sel37.keep37`)
+        import cel_sel37
+        p = p * cel_sel37.keep37(mk, pt, tk, grid, cache)
     S12.check_leverage(p)
     return {t: p[np.searchsorted(grid, keys[t]), D.TICKERS.index(t)] for t in tk}
 
@@ -126,7 +135,7 @@ def max_held25(mk, pt, cache=None):
 def selection_stats25(mk, pt, cache=None, start=D.EVAL_START):
     """Статистика отбора за период оценки (с start): runs, ses, per — заходы бумаг в отбор; turn — оборот отбора (средняя доля мест, сменивших бумагу за пересмотр)."""
     n = pt.o("top")
-    _, firsts, order, ok = review25(mk, pt)
+    _, firsts, order, ok = review25(mk, pt, cache)
     sel, cal = S16.selection_matrix(order, ok, n), mk.cal["D"]
     ends = np.r_[np.searchsorted(cal, firsts[1:], side="left"), len(cal)]
     ses = ends - np.searchsorted(cal, firsts, side="left")
