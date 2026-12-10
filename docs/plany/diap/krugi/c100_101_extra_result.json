@@ -1,0 +1,168 @@
+{
+  "classification": "repeat independent verification, no new trial",
+  "independent": "bar accounting, series ranking/removal, all auxiliary formulas",
+  "maximum_absolute_delta": 7.105427357601002e-15,
+  "results": {
+    "100": {
+      "S5-1": {
+        "R1": 2.18955002660626,
+        "R2": 2.076243403374051,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.08082284546944017,
+          "prosadka_pct": 4.572822155755225,
+          "sharpe_ew": 0.0
+        },
+        "mera": 4.572822155755225,
+        "removed_best5": 66,
+        "without_best5": 0.28609394380791436
+      },
+      "S5-2": {
+        "R1": 1.2113327123531599,
+        "R2": 1.8754224064440277,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.11463239210261501,
+          "prosadka_pct": 7.57039160299789,
+          "sharpe_ew": 0.0
+        },
+        "mera": 7.57039160299789,
+        "removed_best5": 158,
+        "without_best5": -0.9149681225338424
+      },
+      "S5-3": {
+        "R1": 0.7034866520564964,
+        "R2": 1.6821933070886954,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.12807405841937242,
+          "prosadka_pct": 8.259940431503368,
+          "sharpe_ew": 0.10012738831426028
+        },
+        "mera": 8.259940431503368,
+        "removed_best5": 186,
+        "without_best5": -1.3871058791003572
+      },
+      "S6-1": {
+        "R1": -1.214053397931179,
+        "R2": -1.9847942772985492,
+        "deviations": {
+          "dohodnost_pct": 2.008657209137974,
+          "dolya_pribylnyh_dnej_pct": 0.22537848939185418,
+          "prosadka_pct": 6.741597407147255,
+          "sharpe_ew": 1.7658458273757272
+        },
+        "mera": 6.741597407147255,
+        "removed_best5": 111,
+        "without_best5": -2.504999397111602
+      },
+      "S6-2": {
+        "R1": -0.46922427890483087,
+        "R2": -1.6162789485994338,
+        "deviations": {
+          "dohodnost_pct": 2.5153886788261577,
+          "dolya_pribylnyh_dnej_pct": 0.21647893793411213,
+          "prosadka_pct": 22.437537521355736,
+          "sharpe_ew": 1.4126694652774177
+        },
+        "mera": 22.437537521355736,
+        "removed_best5": 982,
+        "without_best5": -2.927149230780144
+      },
+      "S6-3": {
+        "R1": 0.09023554919160073,
+        "R2": -0.5099192921228793,
+        "deviations": {
+          "dohodnost_pct": 0.1323930014199988,
+          "dolya_pribylnyh_dnej_pct": 0.19840618551732284,
+          "prosadka_pct": 11.469028447031622,
+          "sharpe_ew": 1.0254794386078345
+        },
+        "mera": 11.469028447031622,
+        "removed_best5": 504,
+        "without_best5": -1.4355458039676492
+      }
+    },
+    "101": {
+      "S5-1": {
+        "R1": 0.07309177619294241,
+        "R2": -0.07586781453805737,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.17026059655995124,
+          "prosadka_pct": 18.470232481278682,
+          "sharpe_ew": 0.9955562978740293
+        },
+        "mera": 18.470232481278682,
+        "removed_best5": 474,
+        "without_best5": -3.1800072589221857
+      },
+      "S5-2": {
+        "R1": -1.3566969167705796,
+        "R2": 0.16433354268495495,
+        "deviations": {
+          "dohodnost_pct": 1.045820123445137,
+          "dolya_pribylnyh_dnej_pct": 0.15332786205747084,
+          "prosadka_pct": 12.643949441709877,
+          "sharpe_ew": 1.4838378490987492
+        },
+        "mera": 12.643949441709877,
+        "removed_best5": 209,
+        "without_best5": -3.0279063780242765
+      },
+      "S5-3": {
+        "R1": 0.49809909036921524,
+        "R2": -0.5897790846056843,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.14050807170142157,
+          "prosadka_pct": 17.24735820311549,
+          "sharpe_ew": 0.8089173881688078
+        },
+        "mera": 17.24735820311549,
+        "removed_best5": 292,
+        "without_best5": -0.7167055965804991
+      },
+      "S6-1": {
+        "R1": 0.5022728643492789,
+        "R2": 0.7142005986596835,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.18983591603715888,
+          "prosadka_pct": 7.9204321983702215,
+          "sharpe_ew": 0.7473257037026478
+        },
+        "mera": 7.9204321983702215,
+        "removed_best5": 565,
+        "without_best5": -1.1084709576549172
+      },
+      "S6-2": {
+        "R1": 0.4076768033326925,
+        "R2": 0.34112959409289373,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.18669843688461252,
+          "prosadka_pct": 8.906575852913175,
+          "sharpe_ew": 0.8219739495004441
+        },
+        "mera": 8.906575852913175,
+        "removed_best5": 606,
+        "without_best5": -1.3228154329171187
+      },
+      "S6-3": {
+        "R1": -0.4887940206748132,
+        "R2": -0.9904299090311106,
+        "deviations": {
+          "dohodnost_pct": 1.5597374188563748,
+          "dolya_pribylnyh_dnej_pct": 0.18547629768533166,
+          "prosadka_pct": 9.409461952082074,
+          "sharpe_ew": 1.361939636568183
+        },
+        "mera": 9.409461952082074,
+        "removed_best5": 310,
+        "without_best5": -2.55231329081121
+      }
+    }
+  },
+  "shared": "bounded market loader and independently confirmed saved positions"
+}

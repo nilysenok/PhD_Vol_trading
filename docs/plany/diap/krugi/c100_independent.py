@@ -113,7 +113,7 @@ def main():
     import c_pokazateli as P
     from c99x_independent import book
     parser=argparse.ArgumentParser();parser.add_argument('--out',required=True);parser.add_argument('--author')
-    args=parser.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+    args=parser.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
     market=D.zagruzit('razrabotka','M10',kesh=False)
     assert max(x.vremya.max() for x in market['bary'].values())<pd.Timestamp('2021-12-31')
     window=(pd.Timestamp('2015-01-01'),pd.Timestamp('2021-12-30'))

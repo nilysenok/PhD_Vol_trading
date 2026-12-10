@@ -1,0 +1,1847 @@
+{
+  "centres": {
+    "S5-1": {
+      "R1": -0.6636644099366635,
+      "R2": -1.0138774905987618,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 2.5645409475979575,
+        "dolya_pribylnyh_dnej_pct": 0.021414767512147072,
+        "prosadka_pct": 20.6036715123523,
+        "sharpe_ew": 1.6367276377245357
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.10961073152907017,
+          "contract_fees": 0.11083333333333335,
+          "fifo_realized": -0.6733754282136154,
+          "fifo_unrealized": 0.0005131429866304259,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.672862285226991,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.11084715208781176,
+          "contract_fees": 0.11166666666666668,
+          "fifo_realized": -0.13650590674590082,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.13650590674590873,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.12393503169883187,
+          "contract_fees": 0.125,
+          "fifo_realized": -0.3224277415307569,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.3224277415307661,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.0951776157183727,
+          "contract_fees": 0.096,
+          "fifo_realized": -0.0283514503235055,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.028351450323515007,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.09890334320394474,
+          "contract_fees": 0.09966666666666668,
+          "fifo_realized": -0.34761482519632875,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.3476148251963389,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.12021356414959725,
+          "contract_fees": 0.12100000000000001,
+          "fifo_realized": -0.21025181499016074,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.2102518149901693,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.10774847907938265,
+          "contract_fees": 0.10850000000000003,
+          "fifo_realized": -0.1410515052525233,
+          "fifo_unrealized": 0.0011253499461621236,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.13992615530636887,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.10714006786324864,
+          "contract_fees": 0.10800000000000003,
+          "fifo_realized": -0.07005858077066106,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.07005858077067016,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.10774441864315011,
+          "contract_fees": 0.10966666666666669,
+          "fifo_realized": -1.0883218082793094,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.088321808279319,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.12049366062257363,
+          "contract_fees": 0.12100000000000002,
+          "fifo_realized": 0.1506071423197278,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.15060714231971598,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.12379004914511435,
+          "contract_fees": 0.12466666666666668,
+          "fifo_realized": 0.13187302203573945,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.13187302203572931,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.11138930581772886,
+          "contract_fees": 0.11233333333333334,
+          "fifo_realized": -0.04010650849762036,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.04010650849762958,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.11514215964215445,
+          "contract_fees": 0.1156666666666667,
+          "fifo_realized": 0.18003514147641436,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.18003514147640756,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.11494772387912774,
+          "contract_fees": 0.11533333333333334,
+          "fifo_realized": 0.33724382550553295,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.3372438255055236,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.14964936064552933,
+          "contract_fees": 0.15100000000000002,
+          "fifo_realized": -0.6834397746266075,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.68343977462662,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.09227198226444491,
+          "contract_fees": 0.093,
+          "fifo_realized": -0.24999722513932385,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.2499972251393321,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.1326243445194177,
+          "contract_fees": 0.1335,
+          "fifo_realized": -0.08868424294694353,
+          "fifo_unrealized": 0.0013237496100654818,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.08736049333688939,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 7911,
+      "dohodnost_pct": -2.8161737056763236,
+      "dolya_pribylnyh_dnej_pct": 56.5622264377979,
+      "ekspoziciya_pct": 16.70143560904191,
+      "kurtosis": 253.64436359911946,
+      "let": 6.997946611909651,
+      "mera": 20.6036715123523,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "c2b831d35e2537c8185809e7af73359cc6a59c6a288e6b319ec64b96490a3ed2",
+        "ALRS": "332348c92dd3179f04e522fb032701b1fab3ea1c67401ce9024a70592c7a0abe",
+        "HYDR": "53f14b55078b0f99e7f75f9bea2d17c7176aa13d7edbb6c58e0b156c4e2b32a2",
+        "IRAO": "a429cf5e1e711bd5e9cae46461beeb06d660eee73da20beaa05f8c35cbb82ccb",
+        "LKOH": "4af86f97955657ce7d6d15ce542d85ed9c20b8fdcfce29a48bfa62761465c63d",
+        "LSRG": "add1c394c9944c064331029de9afd9029d0bec780119eeba53505cd7fcc41d37",
+        "MGNT": "77fae0412e46cbec00888a96739423207c279b1fd6b5113b3ac28ec86d82aea1",
+        "MOEX": "a31ef21d91c67beb0fcdec88aaad1e824763939705b4dd38075e9fa2442b27ea",
+        "MTLR": "7f3525398007b5f9ea65c56b409911102a549398528601f024a2946e38395f42",
+        "MTSS": "2aee915916a9c2216983d69dad03fa97181a79268f760d496761258df602c237",
+        "NVTK": "bb4e01b954148b19062ec7b03a75884dddc03631740c569312c24c2a94bbcbf3",
+        "OGKB": "b214638564610bbf543b0606cfee3f1d843edfa0c0b3e4b0bb65e8e672fd71c9",
+        "PHOR": "b4b6a7061f06faf1347d54bdd18b0fde6fb02a2d53f41c7af1f4b65e679b6476",
+        "RTKM": "2d1fefb704af88add78543437bd601e2096cc5e869951bcfd2bb6b9ce9aa97e2",
+        "SBER": "fbf555dc01a1537575d6ebdd34aa64d8c9959e07a5d57ec2e8525e3a60c5f99b",
+        "TATN": "c4fc807f213b694daafc737635c18647da7474829f36d161d334fba652f45952",
+        "VTBR": "d926b13b032d02eff13bdb73fea6c5da7f770c56852910edf273d236b0b8d81b"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -41.046975873469364,
+      "removed_best5": 112,
+      "sdelok_vhodov_v_god": 18.753400303783486,
+      "sharpe_den": -0.05139166039616721,
+      "sharpe_ew": -0.8150113762874055,
+      "sharpe_ew_252": -0.8158173172256736,
+      "skos": -11.42101285332227,
+      "vhodov": 2231,
+      "without_best5": -1.388534333380796,
+      "years": {
+        "2015": -0.23183729999626007,
+        "2016": -0.3673638422503494,
+        "2017": -0.6045740139218145,
+        "2018": -1.4961521419044537,
+        "2019": 0.14955219335085948,
+        "2020": -1.1893494002058254,
+        "2021": -1.9958048480389063
+      }
+    },
+    "S5-2": {
+      "R1": 0.49018254322265625,
+      "R2": -0.013609976538935123,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.15554216361474785,
+        "prosadka_pct": 16.14427469032309,
+        "sharpe_ew": 0.7180429045666321
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3022511627510061,
+          "contract_fees": 0.30200000000000005,
+          "fifo_realized": 0.20007433926150928,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.2000743392614872,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3360202121667564,
+          "contract_fees": 0.3355000000000001,
+          "fifo_realized": 0.7049041213457083,
+          "fifo_unrealized": 0.014208312675590874,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.7191124340212788,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3202495708067459,
+          "contract_fees": 0.32000000000000006,
+          "fifo_realized": 0.17889204268486772,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.17889204268485293,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.37594241398389044,
+          "contract_fees": 0.32150000000000006,
+          "fifo_realized": 108.50938555379646,
+          "fifo_unrealized": 0.004794117647058936,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 108.51417967144289,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.37861179739819556,
+          "contract_fees": 0.3785000000000001,
+          "fifo_realized": -0.15451700100783589,
+          "fifo_unrealized": 0.004471319311663591,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.15004568169619437,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.33907347349851963,
+          "contract_fees": 0.3390000000000001,
+          "fifo_realized": -0.19212647645957862,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.1921264764595978,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3477938272998513,
+          "contract_fees": 0.3475000000000001,
+          "fifo_realized": 0.24036077240182857,
+          "fifo_unrealized": -0.002974793767186061,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.23738597863462274,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3388119325181264,
+          "contract_fees": 0.3385000000000001,
+          "fifo_realized": 0.28555310373437776,
+          "fifo_unrealized": 0.0031034855532989414,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.28865658928765825,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.28039727035341916,
+          "contract_fees": 0.28,
+          "fifo_realized": 0.5141434364845179,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.5141434364845043,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3596968547558067,
+          "contract_fees": 0.3595000000000001,
+          "fifo_realized": 0.03451265685688755,
+          "fifo_unrealized": 0.0021863666890531972,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.036699023545917364,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.361783936283838,
+          "contract_fees": 0.3615000000000001,
+          "fifo_realized": 0.20658863139272543,
+          "fifo_unrealized": -0.005705320994794625,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.20088331039791008,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3175998497253963,
+          "contract_fees": 0.31750000000000006,
+          "fifo_realized": -0.11740039893259176,
+          "fifo_unrealized": 0.005839144215531047,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.11156125471707878,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.33206293916097485,
+          "contract_fees": 0.3320000000000001,
+          "fifo_realized": -0.2061846172121683,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.20618461721218373,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.30885021194284457,
+          "contract_fees": 0.30900000000000005,
+          "fifo_realized": -0.6084263262539006,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.6084263262539131,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.36741497106354226,
+          "contract_fees": 0.3670000000000001,
+          "fifo_realized": 0.4625271560204329,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.4625271560204125,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.345314044560837,
+          "contract_fees": 0.3450000000000001,
+          "fifo_realized": 0.2827750771126511,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.28277507711263405,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.31506037701817385,
+          "contract_fees": 0.31500000000000006,
+          "fifo_realized": -0.19430634067043773,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.19430634067045527,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 10110,
+      "dohodnost_pct": 6.155410343567747,
+      "dolya_pribylnyh_dnej_pct": 48.80966294306757,
+      "ekspoziciya_pct": 25.535480847273067,
+      "kurtosis": 1388.8747505500235,
+      "let": 6.997946611909651,
+      "mera": 16.14427469032309,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "d38082abd6a8225e94a73e4010c20377d60c7ec638ee259f8137bae529b7fa95",
+        "ALRS": "e8d369d78eac528428a941d9d459237eb4e8b262b6f1e956eb14df58b4b0641d",
+        "HYDR": "eb72918c3901b58fb7fd1e99e3145809e947ec57d44bafab4eec1b4a3036d806",
+        "IRAO": "aecb9f39c7f852fd90f662a0d7867726337f8abc7837ade78b1de179c4e0fb8d",
+        "LKOH": "9028858a7749ada27c5130210a81effae3b46e2e002d452ad433d921e8b0daa4",
+        "LSRG": "f32086c8f2c09df4bdef01ba12f5c558a3ce90cd7ebdbfea8c605c3786672eda",
+        "MGNT": "4a6fe47a130f59eb58b39c9339bc62aca6225d5af1296dd7aa3dff0fce875a23",
+        "MOEX": "60c4dd0c3263094a40ee2640a2e746797439e218db3f3c910d915f609531468b",
+        "MTLR": "f084a1dab71f9e781cc42f42dc459738495d4fa49f021442040ba82d7c640ac3",
+        "MTSS": "ee90bb36240444e40534753cb5eedb04c05cdef2b1a0a9302a82358f26e0d788",
+        "NVTK": "b4bd49bdabf05e92e824c424845bb85dc7bb64af4136996e7c535cea30d43651",
+        "OGKB": "b2a83ad5c00f0cec4062385c7f585c13f5b6cf64d662fdb4b5c047083c7f4faa",
+        "PHOR": "09c19da1706b7a89fdfe6cb33e180aad8f8b92803e6ed4b9537603a8d4b8e3ea",
+        "RTKM": "cd1b5e17f40b31e32c86e0a5078330aec45994718f95cae58ae18ff845f11dd6",
+        "SBER": "d029e743e49bb700be7cb369046a3868fdcf7a94a3ed5ab6dc4dbbfcac09844f",
+        "TATN": "4f54a6a6f7199961535b2cafefe507892389d9dbe60f2df0a3b7bd915a28e59e",
+        "VTBR": "18b7168a6064d8b96f8f461902164ce0969ce1b4b123591726198636176ee492"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -32.57412191161387,
+      "removed_best5": 263,
+      "sdelok_vhodov_v_god": 44.18102734051367,
+      "sharpe_den": 0.02275736505892052,
+      "sharpe_ew": 0.36090508215471084,
+      "sharpe_ew_252": 0.3612619706460868,
+      "skos": 35.15027517089373,
+      "vhodov": 5256,
+      "without_best5": -0.43422999037493637,
+      "years": {
+        "2015": 0.99243896189884,
+        "2016": 1.395578356053986,
+        "2017": -0.4812528135941174,
+        "2018": -1.084843824522375,
+        "2019": -1.263886622037969,
+        "2020": 1.1606504904840724,
+        "2021": -0.7139170350023394
+      }
+    },
+    "S5-3": {
+      "R1": 0.7659431126057359,
+      "R2": 1.1247699374707651,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.22424391743451633,
+        "prosadka_pct": 16.101560576511233,
+        "sharpe_ew": 0.39081989669135436
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.262564989621107,
+          "contract_fees": 0.2620000000000001,
+          "fifo_realized": 0.8674142525928682,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.8674142525928544,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2905050330727773,
+          "contract_fees": 0.29000000000000004,
+          "fifo_realized": 0.719561112481143,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.7195611124811264,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.27990059875759205,
+          "contract_fees": 0.2795,
+          "fifo_realized": 0.5217969164258981,
+          "fifo_unrealized": 0.028626213592233055,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.5504231300181148,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3372215060193992,
+          "contract_fees": 0.28250000000000003,
+          "fifo_realized": 109.106290532779,
+          "fifo_unrealized": 0.004794117647058936,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 109.11108465042538,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.31695029340971415,
+          "contract_fees": 0.31650000000000006,
+          "fifo_realized": 0.5841365260182408,
+          "fifo_unrealized": 0.03114010363507901,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.6152766296533002,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2926680280815897,
+          "contract_fees": 0.29250000000000004,
+          "fifo_realized": 0.04388813509737678,
+          "fifo_unrealized": 0.040525641025641,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.08441377612300494,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2855111770393885,
+          "contract_fees": 0.28500000000000003,
+          "fifo_realized": 0.7368429017377434,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.7368429017377277,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2904846096011375,
+          "contract_fees": 0.29000000000000004,
+          "fifo_realized": 0.6787345926739442,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.6787345926739277,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.24417175861782744,
+          "contract_fees": 0.2430000000000001,
+          "fifo_realized": 2.099345477037129,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 2.0993454770371165,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.29280317852833687,
+          "contract_fees": 0.29250000000000004,
+          "fifo_realized": 0.3140538781444621,
+          "fifo_unrealized": 0.013077732518669472,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.327131610663116,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.298851604256835,
+          "contract_fees": 0.29850000000000004,
+          "fifo_realized": 0.4048569094130589,
+          "fifo_unrealized": -0.005705320994794625,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.39915158841824605,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2781480791583091,
+          "contract_fees": 0.2775,
+          "fifo_realized": 1.0185102374601,
+          "fifo_unrealized": 0.005839144215531047,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.0243493816756137,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.29862200871085753,
+          "contract_fees": 0.29850000000000004,
+          "fifo_realized": -0.05410458699640308,
+          "fifo_unrealized": 0.04559038737446206,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.008514199621953766,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.28776488718992466,
+          "contract_fees": 0.28800000000000003,
+          "fifo_realized": -0.7579905073410513,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.7579905073410629,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.29974767689400195,
+          "contract_fees": 0.29900000000000004,
+          "fifo_realized": 1.195606111110052,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.195606111110037,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.3008006942650318,
+          "contract_fees": 0.30050000000000004,
+          "fifo_realized": 0.3010878357981565,
+          "fifo_unrealized": 0.02658803611738158,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.32767587191551906,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.2752024748240428,
+          "contract_fees": 0.275,
+          "fifo_realized": 0.12974717326129714,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.12974717326128404,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 12788,
+      "dohodnost_pct": 12.207196646566645,
+      "dolya_pribylnyh_dnej_pct": 44.838701572284954,
+      "ekspoziciya_pct": 34.15702770757321,
+      "kurtosis": 977.1187919468788,
+      "let": 6.997946611909651,
+      "mera": 16.101560576511233,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "5114aa57f7c59e5c50242e9326fab8621e14085b93f53e1e5f738997e95df254",
+        "ALRS": "8e3d7482fd295d95dc58aaf8cd61a76d6ae1443bd4d20f170b2d634d52683c9d",
+        "HYDR": "2c2f6327dbc2cd759dd834ff2fb29a3c7d197cf35dd22e7cc22b4635b9cd416b",
+        "IRAO": "57b6a43e8e02868819fac7a8a6ae3464a1a38a451eec64e4d6ab5d9836fd7e50",
+        "LKOH": "a16e28baa2c6f5d5cac1e69dc224d30998fefa1482dd9ad9d8f87b4280b5adaa",
+        "LSRG": "9d1ae3b949202ba9215d5f6f96841308167b800d21bdb18652a3cfc32e386f79",
+        "MGNT": "a8e65aae027eccd0a43c4e92b619aa9ce93f1df6ed6c09934796d4555f7df044",
+        "MOEX": "8b4e1a102e554baf0f439874d4fef38cf574921ec91ba59693d595c15d9964f0",
+        "MTLR": "e5b94c12b6c558497478c6b7ecbdad3174b262a6ee6ba03c2aeb996e7dbb4f3b",
+        "MTSS": "d9ed33c95a2166ae0127dcc5c10b752c139f37e76e643f32938d717baa7688c5",
+        "NVTK": "0a885495fe362defad18c37be425eebb87e8dc4b492deab97707ad8d6bfdb9b4",
+        "OGKB": "828521fee182574ad23107c2844fcc551fbb94c879b11a5cd864665179437b11",
+        "PHOR": "53a0817aaef4cc62d370720e0fdb3bd1e0fc2759e743333bf082b92d3029c5ee",
+        "RTKM": "e7be0592c50663d5b06b30d77a9462e4741fbda129a79d9dbdcecc899d901264",
+        "SBER": "8897f6647745701739779f89ac87d9d1f2b657a228a0ce6607e19121f2f1e7ab",
+        "TATN": "5be2a11d0675f0f725b201b830c6412b02c4af08103087377d4f6caf5b7930ff",
+        "VTBR": "0f29d56a063cc7e22b15b5eff8aa01914c8e2ebccfe0baa6f918e8ff07902ee4"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -32.49296509537134,
+      "removed_best5": 226,
+      "sdelok_vhodov_v_god": 37.92709196354598,
+      "sharpe_den": 0.04916823950224708,
+      "sharpe_ew": 0.7797505322350664,
+      "sharpe_ew_252": 0.780521604754848,
+      "skos": 27.13439297605086,
+      "vhodov": 4512,
+      "without_best5": -0.7259087283411634,
+      "years": {
+        "2015": 1.3603265524276689,
+        "2016": 1.7761468013940667,
+        "2017": -0.5796967614447495,
+        "2018": -0.34078124427964807,
+        "2019": 1.1896883886822225,
+        "2020": 1.9231653219955964,
+        "2021": -0.03213838065759288
+      }
+    },
+    "S6-1": {
+      "R1": -3.8547593818407404,
+      "R2": -3.9886488526985207,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 4.761134967243007,
+        "dolya_pribylnyh_dnej_pct": 0.24809889675876493,
+        "prosadka_pct": 22.602812823069733,
+        "sharpe_ew": 2.8981499124047523
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8514195539396912,
+          "contract_fees": 0.8519125275423511,
+          "fifo_realized": -1.8372792867653047,
+          "fifo_unrealized": -0.00032452518840446026,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.8376038119537952,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8690563922169113,
+          "contract_fees": 0.869,
+          "fifo_realized": -0.7562719583283913,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.7562719583284261,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8749029682925124,
+          "contract_fees": 0.875,
+          "fifo_realized": -1.0689663832274534,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.0689663832274954,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.865972009035378,
+          "contract_fees": 0.8660000000000001,
+          "fifo_realized": -0.9219539382350782,
+          "fifo_unrealized": 8.783161947311474e-16,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.9219539382363443,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8819926464749406,
+          "contract_fees": 0.8817893330371019,
+          "fifo_realized": -0.4751551037860651,
+          "fifo_unrealized": 0.00403214526550393,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.47112295852058994,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8628617396296969,
+          "contract_fees": 0.863,
+          "fifo_realized": -1.1393824801961585,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.1393824801962134,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8890549063473178,
+          "contract_fees": 0.8889999999999999,
+          "fifo_realized": -0.7792422116700737,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.7792422116701113,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8590655349447852,
+          "contract_fees": 0.8589889240276055,
+          "fifo_realized": -0.7058326245649977,
+          "fifo_unrealized": 0.00012423639971433935,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.7057083881653318,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8863820578105582,
+          "contract_fees": 0.8867164074141696,
+          "fifo_realized": -1.5547976724164292,
+          "fifo_unrealized": 0.004822420089734812,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.5499752523267563,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.9455018823374028,
+          "contract_fees": 0.9456403477001086,
+          "fifo_realized": -1.2220729553768872,
+          "fifo_unrealized": 0.005223879861769807,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.2168490755151813,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.9331379242008035,
+          "contract_fees": 0.9329999999999999,
+          "fifo_realized": -0.6572895225288369,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.6572895225289158,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8875424390070418,
+          "contract_fees": 0.8877726757782924,
+          "fifo_realized": -1.3477886572400228,
+          "fifo_unrealized": 0.006677808012413409,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.341110849227669,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8840185400834842,
+          "contract_fees": 0.884,
+          "fifo_realized": -0.84693837307303,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.8469383730730878,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.9217938042850362,
+          "contract_fees": 0.9219999999999999,
+          "fifo_realized": -1.334185234175685,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.3341852341757567,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8431909431458896,
+          "contract_fees": 0.843,
+          "fifo_realized": -0.4613046513490117,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.4613046513490691,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.8828899323219154,
+          "contract_fees": 0.8826948184444423,
+          "fifo_realized": -0.49235699577159336,
+          "fifo_unrealized": 0.006351980229987502,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.4860050155416564,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.883639341055853,
+          "contract_fees": 0.8836708795070455,
+          "fifo_realized": -0.9463871229128143,
+          "fifo_unrealized": 0.0014473239365282297,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.94493979897635,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 27069,
+      "dohodnost_pct": -13.916199378799128,
+      "dolya_pribylnyh_dnej_pct": 46.16672773901183,
+      "ekspoziciya_pct": 40.009866013579554,
+      "kurtosis": 5.96302357149617,
+      "let": 6.997946611909651,
+      "mera": 22.602812823069733,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "2a11c2ab4c0e748aff0df63de1601769729b22950b78c975722c6e70c8542334",
+        "ALRS": "073772abcd13b2f5ab4b2ab366107d5a4c06069a07ee756ae39768e3fe719ab3",
+        "HYDR": "ad1c6f196ba30cccac40b199e4cfcd8abee23c81f756a18b26799c6a247c7f7e",
+        "IRAO": "30cc09affca60f42b65e5a9c425314d1cc4cd3e9611dae134a64fe599b95e036",
+        "LKOH": "d9077f65047172588896f4a254698060a5e627b5442011016f307abb9157d36e",
+        "LSRG": "089e7f4c07bdf402f7c9b62af0aa30f020442b740c9ed272b6b53ba08986d61d",
+        "MGNT": "ce63ff6158ea7ce679761fedf9b368dcc4b1e663b9efcba8eaed1909a9530ae8",
+        "MOEX": "e52bbaeacaf5d4699f0d9080236927b07e10e1e82876cf418c6ba2e2dc5c270a",
+        "MTLR": "4904fc45f46347989e2adec1f97f1873b04cd5d0681ec2c8a1516462271ed420",
+        "MTSS": "6a11ebafc04a771335c0cb67a7241d076bdff4c4fc1510c12e1d2681dfca8666",
+        "NVTK": "3dbea06e90d2d47ef0b00f271e9d500d76b69cf14b4db57eb158b62097930c92",
+        "OGKB": "b2fb03248992f5d91cc3fbb332524bceaf9ecc59ffce8303f2ed080e0e878904",
+        "PHOR": "b6df127a4b8a0ec0bb4e19838f9dbc90e172da95d0e939f2320f26da1cc663dd",
+        "RTKM": "8bed84aa1c62430e60a6ca0ca78795ac35eca0bbdfad7ea1362ac43f33769fe5",
+        "SBER": "3e00699ec794a605b02935311000f07691bc994f6979d7d50c5dfe2d2ba74663",
+        "TATN": "76d36609bae29fb2ff101ade263e8eaed773034fa24763b6208d686f0ade39d7",
+        "VTBR": "73ce7f3df56d4edd798502400c357485ca78df0e4dc08e08ef48b747ca7c1516"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -110.93322026842776,
+      "removed_best5": 701,
+      "sdelok_vhodov_v_god": 117.84969621651477,
+      "sharpe_den": -0.2465623201663567,
+      "sharpe_ew": -3.9101888195537895,
+      "sharpe_ew_252": -3.914055491035594,
+      "skos": -0.3593229929388037,
+      "vhodov": 14020,
+      "without_best5": -7.139950493424851,
+      "years": {
+        "2015": -2.61259922752744,
+        "2016": -3.274371449894817,
+        "2017": -4.773931331590174,
+        "2018": -5.437016070312328,
+        "2019": -6.0387355897114645,
+        "2020": -2.903166584067962,
+        "2021": -4.8747934916568205
+      }
+    },
+    "S6-2": {
+      "R1": 0.5952599263311201,
+      "R2": 0.9742149963549744,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.22479922930910337,
+        "prosadka_pct": 10.363240164912462,
+        "sharpe_ew": 0.6631185468832824
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.38914831798853444,
+          "contract_fees": 0.3880000000000001,
+          "fifo_realized": 1.9074876590805452,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.9074876590805232,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.39112443153224924,
+          "contract_fees": 0.3900000000000001,
+          "fifo_realized": 1.8577386329652488,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.857738632965225,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4088364427404664,
+          "contract_fees": 0.40850000000000014,
+          "fifo_realized": 0.2645490381923728,
+          "fifo_unrealized": 0.020554080088069346,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.2851031182804177,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.45854765169040224,
+          "contract_fees": 0.39800000000000013,
+          "fifo_realized": 120.63675572911414,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 120.63675572911326,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.40021699066950156,
+          "contract_fees": 0.39950000000000013,
+          "fifo_realized": 1.0342643483326956,
+          "fifo_unrealized": 0.03341297505704623,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.0676773233897214,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.42070196658534137,
+          "contract_fees": 0.42050000000000015,
+          "fifo_realized": -0.01626879590304691,
+          "fifo_unrealized": 0.040525641025641,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.024256845122570203,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4194753466001589,
+          "contract_fees": 0.41900000000000015,
+          "fifo_realized": 0.531217853716858,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.5312178537168365,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4207483215205758,
+          "contract_fees": 0.42000000000000015,
+          "fifo_realized": 1.0758947196306963,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.075894719630677,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.38645229507643436,
+          "contract_fees": 0.3845000000000001,
+          "fifo_realized": 3.518637857791615,
+          "fifo_unrealized": -0.007826892109500671,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 3.5108109656821034,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.467255157881416,
+          "contract_fees": 0.4675000000000002,
+          "fifo_realized": -0.956439395049774,
+          "fifo_unrealized": 0.022803632625085772,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.9336357624247142,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.41905327225659544,
+          "contract_fees": 0.41850000000000015,
+          "fifo_realized": 0.6879912409344484,
+          "fifo_unrealized": 0.03464684641309589,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.722638087347523,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4132916043046868,
+          "contract_fees": 0.41250000000000014,
+          "fifo_realized": 1.170417005068724,
+          "fifo_unrealized": 0.026509542293385202,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.1969265473620871,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.41078901253684647,
+          "contract_fees": 0.41050000000000014,
+          "fifo_realized": 0.16773606115600995,
+          "fifo_unrealized": -0.008830499829989766,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.15890556132600142,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.43424331292169305,
+          "contract_fees": 0.43450000000000016,
+          "fifo_realized": -0.9471174695354441,
+          "fifo_unrealized": 0.02381004110393416,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.9233074284315343,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.409913726647412,
+          "contract_fees": 0.40900000000000014,
+          "fifo_realized": 1.4175395681763356,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.4175395681763092,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4212229700592505,
+          "contract_fees": 0.42050000000000015,
+          "fifo_realized": 1.0252171484414847,
+          "fifo_unrealized": 0.02658803611738158,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 1.0518051845588405,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 0.4060220857764166,
+          "contract_fees": 0.40550000000000014,
+          "fifo_realized": 0.6386494670560284,
+          "fifo_unrealized": 0.012184767795366426,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": 0.6508342348513739,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 24220,
+      "dohodnost_pct": 15.904011736184824,
+      "dolya_pribylnyh_dnej_pct": 47.59732732042105,
+      "ekspoziciya_pct": 72.67267115197045,
+      "kurtosis": 462.845117983688,
+      "let": 6.997946611909651,
+      "mera": 10.363240164912462,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "01b4df8fb4db87f34e527b30b961a1e75a1f15dcd4070c5cfbd632058d761b8d",
+        "ALRS": "9c77a016dd34e3a681e8ef984cd015ef4ec0a130b48e45080471411db384e3cd",
+        "HYDR": "a415821bc9e66106e31eb71dc1a353cb029b655efb45d95de25f210f326a2e13",
+        "IRAO": "278df96e6fed00d43714f1a6fc5886122e8c51094b292590cf3906dc1cd0e17b",
+        "LKOH": "66d42983f3c93ee695a7f1ff60517956f4b9860f19063ebab272fd6e7e75fc8f",
+        "LSRG": "3cffa142d5d7095ba7a12a4245c52a2fb0f98da96d534783f7783ba301ed0df1",
+        "MGNT": "c0997f5665ddfc55af11320169cf0c913b650c2a222a578b6a54ceabe1091236",
+        "MOEX": "f29358dd8019c1f5e93d1785c79c55e0721c9b83825fe9f9d4a4d2dd66152d34",
+        "MTLR": "64f65c0da18734f24b57205143d63cb472953626a890f2a0742e8d5967de9328",
+        "MTSS": "886d54fb53ee7273c6760ce4755c18c6acd8814900d38be111c398a017208eec",
+        "NVTK": "bb1fc9175dfa216e0427e1399933eff4b448a11085c0c98f2137432b25eecba1",
+        "OGKB": "49639dbc5612fab1f72861cf4e2a5476d113301a9647e177255225ee4e99f02f",
+        "PHOR": "1abd5a034e58b5f6451c3975847e08ff09eaf3a23803d3eb877448e640b74a4f",
+        "RTKM": "94be5d8ddbb48773470ebd64d4153c7189beeb044516cc568636782f6a0b13a5",
+        "SBER": "48538150095388761128f0c719214a4deb5006240d53386cbd7e760126c25589",
+        "TATN": "02abc295a4dd7a8b39c2b5fdd1a30f890831f51f017eb663f8c25ef976d69981",
+        "VTBR": "f40c2b6c85cfafcb61f383d3c8b44d393708963f9a2e4e1cdae429c20fab6785"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -53.407228775088576,
+      "removed_best5": 325,
+      "sdelok_vhodov_v_god": 54.62947045015189,
+      "sharpe_den": 0.04375959567716158,
+      "sharpe_ew": 0.6939757934204384,
+      "sharpe_ew_252": 0.6946620458070399,
+      "skos": 15.592751211684856,
+      "vhodov": 6499,
+      "without_best5": -1.16372235586893,
+      "years": {
+        "2015": 1.5747840841637046,
+        "2016": 1.7841380349445826,
+        "2017": -1.2261314075701633,
+        "2018": -1.7083909407658868,
+        "2019": 1.0354207824532018,
+        "2020": 1.5958812812277543,
+        "2021": 0.16277484381367732
+      }
+    },
+    "S6-3": {
+      "R1": -4.459766770521845,
+      "R2": -4.330625861232392,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 6.386861238398208,
+        "dolya_pribylnyh_dnej_pct": 0.3738702913860684,
+        "prosadka_pct": 33.16223725324342,
+        "sharpe_ew": 3.1390074363459135
+      },
+      "diagnostic": {
+        "AFLT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.2762945744584682,
+          "contract_fees": 1.2765000000000002,
+          "fifo_realized": -1.6866456574289503,
+          "fifo_unrealized": 0.0005186757215620575,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.6861269817074631,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "ALRS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.315721474164127,
+          "contract_fees": 1.3155000000000003,
+          "fifo_realized": -0.8722731458213808,
+          "fifo_unrealized": 0.013119479983491467,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.8591536658379648,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "HYDR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3596422726310966,
+          "contract_fees": 1.3600000000000003,
+          "fifo_realized": -2.075097010340264,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -2.075097010340341,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "IRAO": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3111245171494914,
+          "contract_fees": 1.3110000000000004,
+          "fifo_realized": -1.0620902180754546,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.0620902180755254,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LKOH": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.34395022353755,
+          "contract_fees": 1.3435000000000004,
+          "fifo_realized": -0.4430031483478173,
+          "fifo_unrealized": 0.009569951571988693,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.43343319677590997,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "LSRG": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.2027089357353582,
+          "contract_fees": 1.2030000000000003,
+          "fifo_realized": -1.7848374649363785,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.7848374649364558,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MGNT": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3536194974053901,
+          "contract_fees": 1.3535000000000004,
+          "fifo_realized": -1.11412468653277,
+          "fifo_unrealized": 0.0005117733627667683,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.1136129131700754,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MOEX": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.2883657772680597,
+          "contract_fees": 1.2880000000000003,
+          "fifo_realized": -0.5568112410594138,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.5568112410594854,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTLR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3438391916999788,
+          "contract_fees": 1.3440000000000003,
+          "fifo_realized": -1.6654557916484982,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.6654557916485735,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "MTSS": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.4254418464856669,
+          "contract_fees": 1.4255000000000004,
+          "fifo_realized": -1.541248875047733,
+          "fifo_unrealized": 0.0072624029699629574,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.533986472077847,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "NVTK": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.4149543871598822,
+          "contract_fees": 1.4150000000000005,
+          "fifo_realized": -1.5061800672951948,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.506180067295286,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "OGKB": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.2956522921243323,
+          "contract_fees": 1.2960000000000003,
+          "fifo_realized": -1.9910680433726473,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.9910680433727248,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "PHOR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3086230474678175,
+          "contract_fees": 1.3090000000000002,
+          "fifo_realized": -2.0625281117393226,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -2.062528111739396,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "RTKM": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.4104152457217602,
+          "contract_fees": 1.4110000000000005,
+          "fifo_realized": -2.5799238021039756,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -2.5799238021040405,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "SBER": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.296506869165398,
+          "contract_fees": 1.2960000000000003,
+          "fifo_realized": -0.28276853827934545,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -0.2827685382794213,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "TATN": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.3535633475120992,
+          "contract_fees": 1.3535000000000004,
+          "fifo_realized": -1.2263683232245328,
+          "fifo_unrealized": 0.010406887497475231,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.2159614357271347,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        },
+        "VTBR": {
+          "K": 1.0,
+          "P_ref": "open of initial entry per campaign",
+          "cash_fees": 1.347001106244892,
+          "contract_fees": 1.3470000000000004,
+          "fifo_realized": -1.3447886163700506,
+          "fifo_unrealized": 0,
+          "formula_difference": "fixed shares cash return vs contract log return; fee scales fill/P_ref",
+          "price_fee_cash_plus_terminal_mark": -1.3447886163701275,
+          "unit": "cash units, sum across campaigns; price/fees only"
+        }
+      },
+      "dnej_v_pozicii": 25707,
+      "dohodnost_pct": -19.931386582073372,
+      "dolya_pribylnyh_dnej_pct": 38.4443641088954,
+      "ekspoziciya_pct": 43.89786285666121,
+      "kurtosis": 5.625042269138351,
+      "let": 6.997946611909651,
+      "mera": 33.16223725324342,
+      "n_dnej": 1760,
+      "position_sha256": {
+        "AFLT": "489f2dea7762d432f1e8559a59ca5bbd87b43217499a8825e579dc62af426d8c",
+        "ALRS": "ea442ed315a5610de196a4aec4d85346d96d0a711e3efd9a046b1a7d217e1785",
+        "HYDR": "f447c0087314898d9756122bb7b3e7ca5a014ae6212aa2428b32e31c049612f4",
+        "IRAO": "10cc33905be431d9d53ad3971c8efd535fa744ed783a6de73a69178c791e51d1",
+        "LKOH": "258d2777f704e6eeeb0884ef44955b57ca0c15fe357504537486b631d55b331f",
+        "LSRG": "09481eed1c7c9994ab2620053714230e6163f21be239e240fb3bab0d893b682b",
+        "MGNT": "f5a7c1a93cd6dd101c8789d1b3ec680792d3cec75bbf7955e2cd9b3453f0ab3e",
+        "MOEX": "4d54f86f3572658cafd85adeb8e7c70e9f18149fc486198d36531bdc202f1956",
+        "MTLR": "b8a9c754f35bb665a725af98dd458809fc4008431a9f4ccc044a389048eea1ac",
+        "MTSS": "caa10b3d6d8cec960e4909a838630273ab1541d29ac6d47ca764b69089a818d1",
+        "NVTK": "41ced58fb29787533fc2cb76d76078d6f16f7d061b195b98d01ab5aa1d72ed9a",
+        "OGKB": "57bcfd771038bc3e952c9dfca33303784960292acc82ef85f4aa256de8928728",
+        "PHOR": "b66c51d318ec0e48f45a53d5c6564dac3095dc12b6049d7f059ed3b4167dedfb",
+        "RTKM": "8bbe2b78362686ffcf63d036a536df98b8f6b76cf9e8a253f164d99c32441510",
+        "SBER": "2ba79b83709c4488ac83f533a3bf6018e833b366ca010fe4279cc0556533a4de",
+        "TATN": "c88ddc99864e41eae842de2e2d35dad6b98c833fe3f7a6af9d96e99b58a7fd46",
+        "VTBR": "38fa0f98ff35f8a2b3545b4d6944cdc22282be41efd68ea78a9393dd8d554b72"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -160.56251509024406,
+      "removed_best5": 1060,
+      "sdelok_vhodov_v_god": 178.21194076222037,
+      "sharpe_den": -0.27784877944144126,
+      "sharpe_ew": -4.406355318872582,
+      "sharpe_ew_252": -4.410712634909337,
+      "skos": 0.24214144544472013,
+      "vhodov": 21201,
+      "without_best5": -10.506267274708856,
+      "years": {
+        "2015": -1.922818230525063,
+        "2016": -4.0061514555652895,
+        "2017": -6.674870794659774,
+        "2018": -7.064462413559053,
+        "2019": -7.3486400008082615,
+        "2020": -2.822442029277422,
+        "2021": -5.393640586353325
+      }
+    }
+  },
+  "controls": {
+    "S5": {
+      "R1": 2.767770207430418,
+      "R2": 2.729496259521665,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.10849434443465936,
+        "prosadka_pct": 0.7139979293911607,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 3974,
+      "dohodnost_pct": 3.005264548500292,
+      "dolya_pribylnyh_dnej_pct": 51.529026891676686,
+      "ekspoziciya_pct": 3.464810179581249,
+      "kurtosis": 34.116366091132846,
+      "let": 6.997946611909651,
+      "mera": 0.7139979293911607,
+      "n_dnej": 1760,
+      "prosadka_pct": -3.256596065843205,
+      "removed_best5": 434,
+      "sdelok_vhodov_v_god": 17.526149544324774,
+      "sharpe_den": 0.17197440788455998,
+      "sharpe_ew": 2.727312131496341,
+      "sharpe_ew_252": 2.7300090907807872,
+      "skos": 3.8159164414194415,
+      "vhodov": 2085,
+      "without_best5": 0.9440043794780741,
+      "years": {
+        "2015": 3.2361319824292636,
+        "2016": 4.069202606294136,
+        "2017": 1.90959020064811,
+        "2018": 1.5523878549520786,
+        "2019": 2.079048283110656,
+        "2020": 3.8727206249879385,
+        "2021": 1.8729336306221318
+      }
+    },
+    "S6": {
+      "R1": 3.0207034834180853,
+      "R2": 2.75342972389959,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+        "prosadka_pct": 0.11803541195558115,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 1818,
+      "dohodnost_pct": 3.9285092003130613,
+      "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+      "ekspoziciya_pct": 3.3673754073070596,
+      "kurtosis": 23.85260990483153,
+      "let": 6.997946611909651,
+      "mera": 0.11803541195558115,
+      "n_dnej": 1760,
+      "prosadka_pct": -5.254766436191232,
+      "removed_best5": 52,
+      "sdelok_vhodov_v_god": 8.792495167080917,
+      "sharpe_den": 0.1822671981281085,
+      "sharpe_ew": 2.8905436962592814,
+      "sharpe_ew_252": 2.8934020704690755,
+      "skos": 2.8989544192863135,
+      "vhodov": 1046,
+      "without_best5": 1.2394688339297915,
+      "years": {
+        "2015": 4.336727522979974,
+        "2016": 3.639517220055409,
+        "2017": 1.0472716735468393,
+        "2018": 2.584766995863322,
+        "2019": 2.6526685500651177,
+        "2020": 3.26476172976987,
+        "2021": 2.3778767725310153
+      }
+    }
+  },
+  "last_bar": "2021-12-30 18:40:00",
+  "provenance": {
+    "code_sha256": {
+      "docs/plany/diap/kartochki/C102.md": "7a7383021df3aae9d34fd7858b4d18a71bf0bcd02a0a55a864e24c246ed43b5a",
+      "docs/plany/diap/krugi/c100_reproduce.py": "8434dd99c83579c9f429efa4c50adf19b9f468d1bedcf188a41b255dd9577ac4",
+      "docs/plany/diap/krugi/c100_signals.py": "d2982a451c061235f7a2f770d901227b29ad5194377f6bae385af6f87cda5aa2",
+      "docs/plany/diap/krugi/c102_lifecycle.py": "a55bb5a54aec2ef6da358ea2a001aa7d9aea3927227ef646844ae4cc9f62e9cd",
+      "docs/plany/diap/krugi/c102_provenance.py": "413866543e7045234abdbea85ec956caf0ac72472dd52dd1edec98720240bff9",
+      "docs/plany/diap/krugi/c102_reproduce.py": "f1043f7d89c06639702575a53974b32b1fc8eb76272165bb3e05bc7e4332983d",
+      "scripts/diap/c_dannye.py": "7ec6c0b77f224f2c0564c76b75142225498e8f5d74babe9c9e1eafbe6f28b0cb",
+      "scripts/diap/c_dividendy.py": "4b690af80e01b863d593436a52403d2304107a0c589492d075343116f78d71a7",
+      "scripts/diap/c_dvizhok.py": "928544c07ec24762715551fc6716e42cfe7ebe6ae76aa12722302048e6cbe3dd",
+      "scripts/diap/c_indeks.py": "aea7f9634410211d428e68e7e033cd097def3a96172d629f1d971cf0531aed71",
+      "scripts/diap/c_ispolnenie.py": "6b77eaf5e12a4f1219d3c87b9fb00eb87bb27baa8c8ff01635bbd2d2f3db8a05",
+      "scripts/diap/c_otbor.py": "22cff165130ebe4606fa803a2ec22e53d8009bfcaeb1100f0113ed03167be325",
+      "scripts/diap/c_pokazateli.py": "2aeb7e137947fa7a7401b17d26e729747ceedbf930ae1b0635d7a7a09082fe5c",
+      "scripts/diap/c_portfel.py": "9d6cfebb863c31aec1d66edff9c13aa3a1c71ce893bfb509608c50e8ae1927f4",
+      "scripts/diap/c_progon.py": "e3845ba4e7bfff243b8b4e4587c76f8f164cd71df499d8614e09d0632dca7303",
+      "scripts/diap/c_propuski.py": "d65365acc7102c2e78bae8e022a999a108a8e0a3bd45f2b7cf228c1779cc7b26",
+      "scripts/diap/c_reestr.py": "824268d5859419827508cec658e3fd9f39ab9466619706ad4e9c19520a7ddef7",
+      "scripts/diap/c_stress.py": "a59cfcae87f5efa722b773c8d298b273e70a408820d067c4686cd1fda944fee2",
+      "scripts/diap/c_urovni.py": "916fe265f61f8c601aec6f5a58255615ef5aefdec8435e76f04efcf3d2bfa84e",
+      "scripts/diap/c_urovni_dop.py": "c87cdde598ad799eac02382373b6303b9789dabf05daf0c83b4f11a101e59913",
+      "scripts/diap/c_variant.py": "82dab914015632296b5041e20dd9b971a7e76148c7b685967a9658e857b256ff"
+    },
+    "control_descriptors": {
+      "S5": {
+        "derzhat_dnej": 1,
+        "filtr_obem": 2.0,
+        "okno_vhoda": [
+          "11:00",
+          "17:50"
+        ],
+        "perenos": true,
+        "podtverzhdenie": true,
+        "portfel": [
+          {},
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            }
+          },
+          {
+            "vhod_s": "18:00"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:00"
+          },
+          {
+            "vhod_s": "18:30"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:30"
+          },
+          {
+            "okno_vhoda": [
+              "11:00",
+              "15:00"
+            ],
+            "vhod_s": "18:30"
+          },
+          {
+            "okno_vhoda": [
+              "11:00",
+              "15:00"
+            ],
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:30"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "urovni": [
+              "R2"
+            ]
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "urovni": [
+              "R2"
+            ],
+            "vhod_s": "18:30"
+          }
+        ],
+        "propusk_indeks": {
+          "rost_pct": 1.5
+        },
+        "rezhim": "proboj",
+        "storony": "long",
+        "strategiya": "S5",
+        "tf": "M10",
+        "urovni": [
+          "R3"
+        ],
+        "vremya_vyhoda": "10:30",
+        "vyhod_uroven": false
+      },
+      "S6": {
+        "cel_atr": null,
+        "derzhat_dnej": 1,
+        "dopusk_bumagi": null,
+        "filtr_obem": 3.0,
+        "filtr_rynok": null,
+        "filtr_shirina": null,
+        "filtr_trend": null,
+        "maks_barov": null,
+        "okno_vhoda": [
+          "11:00",
+          "17:00"
+        ],
+        "otkl_atr": 0.6,
+        "perenos": true,
+        "razmer": 1.0,
+        "rezhim": "proboj",
+        "rynok_sma": 200,
+        "stop_atr": null,
+        "storony": "long",
+        "strategiya": "S6",
+        "tf": "M10",
+        "top_n": 3,
+        "trend_sma": 200,
+        "v": 1,
+        "ves": "1/17",
+        "vhod_s": "18:00",
+        "vremya_vyhoda": "10:10",
+        "vtoroe": {
+          "opisanie": {
+            "cel_atr": null,
+            "derzhat_dnej": null,
+            "filtr_obem": 2.0,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "10:00",
+              "17:00"
+            ],
+            "otkl_atr": 1.0,
+            "perenos": false,
+            "rezhim": "otskok",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "trend_sma": 200,
+            "v": 1,
+            "vremya_vyhoda": "18:00",
+            "vwap": "den",
+            "vyhod_uroven": true
+          },
+          "ves_pervogo": 1.0
+        },
+        "vwap": "den",
+        "vybor": null,
+        "vyhod_uroven": false
+      }
+    },
+    "numpy_version": "2.0.2",
+    "pandas_version": "2.3.3",
+    "selected_market_sha256": "18a6d21366a0462f96e0d8c9ae0bb18d511fc4c2879725d6455c2080dcb9f652",
+    "serialization": "schema/index + pandas hash_pandas_object ordered uint64 little-endian"
+  },
+  "window": [
+    "2015-01-01",
+    "2021-12-30"
+  ]
+}
