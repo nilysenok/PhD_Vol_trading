@@ -1599,3 +1599,42 @@ R_ONLYcodeleaf. Authorc99_research/checkerc100_102_audit
 R22/V/aliases/CELlinks/guard/подписей ещё нет. Независимые22
 сохраняютownsignals/отбор/relative/growth/executor,неauthorpoz.
 Сложность не причина ослаблять проверку или остановить циклы.
+
+## Д-136 · 11.12.2026, 02:19:19 +0300 — первичная сверка ставки и C105
+
+Read-only аудит2014–2017 установил3неверные effectiveдаты
+при правильных уровнях ставки. Repo:25.04,25.07,11.12.2014;
+CBR:28.04,28.07,12.12.2014. Разница7calendar days;
+остальные16изменений и начальные5,50% подтверждены аудитом.
+Parent отдельно прочитал три полных CBR press releases,
+их таблицы сдатами вступления. PDF через webtool недоступен;
+полный исторический PDF/20events проверены исследователем,
+это не выдаётся за личное чтение parent всех19событий.
+Источник krugi/key_rate_2014_2017_primary.md/csv.
+Стратегии/Sharpe/цены/V в аудите не считались.
+
+Предсчётное решение61cffcbd7: c105_rate_actions.json и
+C105_RATE_VIEW.md, только derived основной nominalrate-view
+на7дат2014 до календарного преобразования. Raw/engine/
+C10457binding/старые39/OOS/диссертационный ряд неизменны.
+Новые6политик и normalizedPRIMARYviews используют корректный
+ряд; originalreferenceviews сохраняютlegacyrate. Цена/даты/
+объёмы/fees/цели не меняются; sourceexpectedold/units/version
+и двойное применение проверяются до расчёта. 2015+ставки
+должны быть побитно прежними. Grosspaperrewards не становятся
+financedrewards;2014actualpoz0. Влияниеlegacyотбора заранее
+не объявляется нулевым — проверится отдельнымиcontrols.
+
+Выбранное без вопроса владельцу умолчание: основным считать
+именно опубликованные даты вступления (его прежнее решение),
+поправлять только новый derivedview после первичной сверки,
+не переписывать исходники/старыечисла. Proof/provenanceC105
+обязан включитьauditCSV/actionJSON/base-adjustedratehash.
+Это dataqualityfix, не сдвиг параметра под результат.
+
+До первогоR105 дополнительно уточнён cap-tie paperlabels:
+close_end<cap_fill_time строго; приравенстве лишнего узла нет,
+изпредыдущегоузла прямой terminalg0 наactualcapopen.
+Actualcapopenpriorityне менялся. Карточка/code/tests уточняются
+до истории, fixed гипотезы не подгонялись. Полная независимая
+синтетика ещёpending, реальныхR/probes/fit/control105=0.
