@@ -1,0 +1,41 @@
+{
+  "usd": {
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2014&date_req2=03/02/2026&VAL_NM_RQ=R01235",
+    "source_id": "R01235",
+    "requested_from": "2014-01-01",
+    "requested_to": "2026-02-03",
+    "first": "2014-01-01",
+    "last": "2026-02-03",
+    "observations": 2978,
+    "missing_dropped": 0,
+    "source_sha256": "53e140e4448edd796a95b07905c3bda24e5a538724e1325c506863c487a112fd",
+    "normalized_file": "SOURCE_USD.csv",
+    "normalized_sha256": "3a413b64d15eb8834ebbafe30ebffca733d0eabafbecacef32cd94a95428d890"
+  },
+  "eur": {
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2014&date_req2=03/02/2026&VAL_NM_RQ=R01239",
+    "source_id": "R01239",
+    "requested_from": "2014-01-01",
+    "requested_to": "2026-02-03",
+    "first": "2014-01-01",
+    "last": "2026-02-03",
+    "observations": 2978,
+    "missing_dropped": 0,
+    "source_sha256": "c606fe33a538fff477ee20015bbc9b2a8139c88875c47a49f8825cde7b5385fb",
+    "normalized_file": "SOURCE_EUR.csv",
+    "normalized_sha256": "f1573637ab2d159c5d02032c3b80ec9e3b2dfd13f4ef594b3c6b4cf4a99e241a"
+  },
+  "vix": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2014-01-01&coed=2026-02-03",
+    "source_id": "VIXCLS",
+    "requested_from": "2014-01-01",
+    "requested_to": "2026-02-03",
+    "first": "2014-01-02",
+    "last": "2026-02-03",
+    "observations": 3068,
+    "missing_dropped": 86,
+    "source_sha256": "46e7d01a1b167ad371768502fd6f9587762960d4f48b5d6a8180be2d417f424f",
+    "normalized_file": "SOURCE_VIX.csv",
+    "normalized_sha256": "de480b6d54323aa29392b9d3fb4bac3617c429372015c45655396a5d183f2c4d"
+  }
+}

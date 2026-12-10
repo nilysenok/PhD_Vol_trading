@@ -1,0 +1,4 @@
+layer,active,bad_full,bad_test,bad_control,accepted,sum_gain
+G26_vr,1 5 22,,22,5 22,False,0.01277392884613976
+G26_vo,1 5 22,1 5 22,22,5,False,-0.013548448330187202
+G26_gr,1 5 22,1 22,22,5 22,False,-0.008660213560963859
