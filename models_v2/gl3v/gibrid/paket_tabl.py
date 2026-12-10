@@ -155,14 +155,15 @@ def tabl_3_6(D: dict) -> pd.DataFrame:
     return pd.DataFrame([_stroka_modeli(D, per, m) for per in periody(D) if per != "T2019" for m in (MODELI_35 if per != "full2026s" else MODELI_35[:1])])
 
 
-def tabl_3_7(P: pd.DataFrame) -> pd.DataFrame:
+def tabl_3_7(P: pd.DataFrame, *, s_gorizontom: bool = False) -> pd.DataFrame:
     """Образец `t37`: попарные DM гибрида (из POPARNO): Δ М17 (ряд − гибрид; плюс — гибрид лучше); статистика и p одного теста — в соседних столбцах: обычный DM с Ньюи — Уэстом (нормальное;
-    основной по У-08) — DM, p односторонний («гибрид лучше»), p двусторонний; затем те же p с поправкой HLN (t, T − 1) — DM (HLN) и его p; Холм по каждому из двух тестов."""
+    основной по У-08) — DM, p односторонний («гибрид лучше»), p двусторонний; затем те же p с поправкой HLN (t, T − 1) — DM (HLN) и его p; Холм по каждому из двух тестов. Для пакетов круга 21 s_gorizontom сохраняет h из POPARNO."""
     h3, hv = "Холм (3 компоненты)", "Холм (все пары горизонта)"
     ren = {"protiv": "гибрид против", "raznost": "Δ М17 (ряд − гибрид)", "dm": "DM (обычный)", "p1": "p одност. (обычный)", "p2": "p двуст. (обычный)", "dm_hln": "DM (HLN)", "p1_hln": "p одност. (HLN)", "p2_hln": "p двуст. (HLN)",
            "p1_holm3": f"p одност. (обычный) {h3}", "p2_holm3": f"p двуст. (обычный) {h3}", "p1_holm": f"p одност. (обычный) {hv}", "p2_holm": f"p двуст. (обычный) {hv}",
            "p1_hln_holm3": f"p одност. (HLN) {h3}", "p2_hln_holm3": f"p двуст. (HLN) {h3}", "p1_hln_holm": f"p одност. (HLN) {hv}", "p2_hln_holm": f"p двуст. (HLN) {hv}"}
-    d = P[["period", *ren, "T", "pometka"]].copy()
+    ident = ["period", "h"] if s_gorizontom else ["period"]
+    d = P[[*ident, *ren, "T", "pometka"]].copy()
     d["period"] = d["period"].map(IMYA_PERIODA)
     return d.rename(columns=ren)
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import div_dop as DD, div_fakty4 as D4, div_fakty5 as F5, krug3_g3 as K3, paket_dannye as PD, paket_ogovorki as O, pravila_dk as DK, pravila_l as PL, pravila_p as PP, pravila_p3 as P3, pravila_rs as PS, pravila_v as V, pravila_v2 as V2, pravila_v4 as V4, puti, smes
+from . import div_dop as DD, div_fakty4 as D4, div_fakty5 as F5, krug3_g3 as K3, paket_dannye as PD, paket_ogovorki as O, pravila_dk as DK, pravila_l as PL, pravila_p as PP, pravila_p3 as P3, pravila_rs as PS, pravila_shir as SH, pravila_v as V, pravila_v2 as V2, pravila_v4 as V4, puti, smes
 from .cepochka_s import STATUS_S
 
 REG = puti.REPO / "docs/plany/gibrid"
@@ -43,6 +43,13 @@ SPRAVKI |= {"G19d": dict(_K19, pravilo="G19d", znach="G19d", ryad_kruga="G19d", 
             "G19r": dict(_K19, pravilo="G19r", znach="G19r", ryad_kruga="G19r", ogovorki=O.G19R, otvet=f"Статус: **{O.STATUS_G19R}**. Основная цепочка — Г19д; в основную цепочку кандидат не входит."),
             "S19r": dict(_K19, pravilo="S19r", znach="S19r", ryad_kruga="S19r", sloi_s=True, ogovorki=O.S19R, extra=(*_K19["extra"], "krug_15/CEPOCHKA_S.csv", "krug_15/SOCHETANIYA.csv"),
                          otvet=f"Статус: **{STATUS_S}**; пометка кандидата Р: **{O.STATUS_G19R}**. Не принятая цепочка; основная — Г19д.")}
+_K21 = {**{k: v for k, v in _K19.items() if k != "stupen"}, "krug": 21, "rez": REG / "krug_21/REZ.csv", "znach_fajl": REG / "krug_21/ZNACH.csv", "otchet": REG / "krug_21/OTCHET.md", "opredelenie": "## Определения словами",
+        "sostav2026": REG / "krug_21/SOSTAV_2026.csv", "period2026": REG / "krug_21/PERIOD_2026.csv", "shirota": REG / "krug_21/SHIROTA.csv", "shirina": True,  # таблицы круга 21 без ступеней (одна ступень — «второй проход»)
+        "extra": ("krug_21/ZNACH.csv", "krug_21/SHIROTA.csv", "krug_21/SLOI.csv", *_K19["extra"])}
+SPRAVKI |= {"G21": dict(_K21, pravilo="G21", znach="G21", ryad_kruga="G21", ogovorki=O.G21, otvet=f"Статус: **{O.STATUS_G21}**. Разработка 2017–2025 и т2019, чтение А; независимая проверка пакета — у дирижёра."),
+            "G21r": dict(_K21, pravilo="G21r", znach="G21r", ryad_kruga="G21r", ogovorki=O.G21R, otvet=f"Статус: **{O.STATUS_G19R}**. Г21р = Г21 + слагаемое Др расширенного набора (c — слой ДК h5 цепочки Г21). Основная цепочка — Г21; в основную цепочку кандидат не входит."),
+            "S21r": dict(_K21, pravilo="S21r", znach="S21r", ryad_kruga="S21r", sloi_s=True, ogovorki=O.S21R, extra=(*_K21["extra"], "krug_15/CEPOCHKA_S.csv", "krug_15/SOCHETANIYA.csv"),
+                         otvet=f"Статус: **{STATUS_S}**; пометка кандидата Р: **{O.STATUS_G19R}**. С21р = цепочка С круга 15 на Г21 (Ог-ш в Э и Э⁰ перед Рс) со слагаемым Др до Лп. Не принятая цепочка; основная — Г21.")}
 OTVET = "Числа — чтение А (год даты прогноза, rv > 0)."
 
 
@@ -120,7 +127,7 @@ def sha_istochnikov() -> list:
     return L
 
 
-def parametry(krug: int = 6, sloi_s: bool = False, dividendy: bool = False, rasshirennyj: bool = False) -> list:
+def parametry(krug: int = 6, sloi_s: bool = False, dividendy: bool = False, rasshirennyj: bool = False, shirina: bool = False) -> list:
     L = ["| параметр | значение |", "|---|---|",
          f"| окна P2 (известных наблюдений) | {PP.OKNA[0]} и расширяющееся |", f"| P4: число лучших рядов | {PP.K_P4[0]} и {PP.K_P4[1]} |",
          f"| известных дат до первых оптимальных весов | {smes.MIN_ISTORIYA} (до того — равные веса в логарифмах) |",
@@ -145,6 +152,9 @@ def parametry(krug: int = 6, sloi_s: bool = False, dividendy: bool = False, rass
               "| Др (круг 19): действует | с известности рекомендации до известности исхода; исход не подтверждён — до дня гэпа включительно; не позже известности выплаченного события того же дня гэпа |",
               "| p̂ (круг 19): a, n | n — рекомендации с подтверждённым исходом, известным к дате; a — утверждённые без изменения размера и даты реестра (строка NEUTV — не a) |",
               "| Др (круг 19): не входят | рекомендации без названной даты реестра или без числа; случаи без подтверждения и «условные» (жёсткий набор — справочно, не результат) |"]
+    if shirina:
+        L += [f"| Ог-ш (круг 21): условие | поправка Ог только на дату, где доля строк даты с хвостом (x > τ, слой действует) не меньше {SH.POROG} (нестрого); знаменатель — бумаги, имеющие строку на дату |",
+              "| Ог-ш: где стоит | поправка к Э и Э⁰ перед ДК и В4 (у С21р — перед Рс); на h1 слой пуст (нет прогнозов более коротких горизонтов) |"]
     return L
 
 
@@ -186,7 +196,7 @@ def tekst(imya: str, kat, kat2026, m17s: dict, put_opr=None, panel=PD.PANEL_R) -
         f"# Приложение: гибрид, цепочка {imya} (пакет Z11, Z14)", "", sp.get("otvet", "Статус: разработка."), OTVET, "Пакет описывает готовые ряды, ничего не отбирает и не меняет прогнозы. Текст диссертации не менялся.", "",
         "## 1. Определение гибрида (словами)", "", opredelenie(imya, put_opr), "",
         "## 2. Пул рядов и источники", "", "Источники и их sha256 — `docs/plany/gibrid/rasshir/RASSHIR.md` (раздел 3), `rasshir/SHA_ISTOCHNIKOV_R.csv`; три закрытые модели — `sverka/SVERKA_SHA.csv`.", "",
-        *tablica_pula(m17s, panel, sostav_2026(sp.get("sostav2026"))), "", "Источники (файлы соседних копий; полный перечень sha256 — в описях):", "", *sha_istochnikov(), "", "## 3. Правила и параметры", "", *parametry(sp.get("krug", 6), sp.get("sloi_s", imya == "S"), sp.get("dividendy", False), sp.get("rasshirennyj", False)), "",
+        *tablica_pula(m17s, panel, sostav_2026(sp.get("sostav2026"))), "", "Источники (файлы соседних копий; полный перечень sha256 — в описях):", "", *sha_istochnikov(), "", "## 3. Правила и параметры", "", *parametry(sp.get("krug", 6), sp.get("sloi_s", imya == "S"), sp.get("dividendy", False), sp.get("rasshirennyj", False), sp.get("shirina", False)), "",
         "## 4. Реестр открытий (итог)", "", f"Круги 1–{sp.get('krug', 'все')}; пара — «правило × период», число — пара × горизонт; нарастающим итогом.", "", *reestr(sp.get("krug")), "",
         "## 5. Оговорки", "", "- Выбор весов и правил — только по данным до даты прогноза (шагом вперёд); отбор семейств делался по full и тесту 2019 («отбор по full и тесту 2019 на уровне семейств»).",
         *sp.get("ogovorki", ["- Оговорки цепочки — в отчёте её круга (для этой цепочки в пакете не заданы)."]), *vtoroj_period(imya),

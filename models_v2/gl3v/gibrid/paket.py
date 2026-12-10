@@ -19,7 +19,11 @@ import numpy as np
 import pandas as pd
 
 from . import krug1 as K1, paket_dannye as PD, paket_prilozhenie as PR, paket_sigma as SG, paket_tabl as PT, paket_vklad as PVK, puti
+from . import paket_k21 as PK21, paket_k28 as PK28
 from .krug1 import GOR
+
+PVK.CEPOCHKI[PK28.NAME] = PK28.zapis()
+PR.SPRAVKI[PK28.NAME] = PK28.SPEC
 
 TOL = 1e-9
 CHISLA_4 = {"G6p": (4, {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 0.7381, ("T2019", 1): 0.2256, ("T2019", 5): 0.3413, ("T2019", 22): 0.3954}),
@@ -31,7 +35,10 @@ CHISLA_4 = {"G6p": (4, {("full", 1): 0.2927, ("full", 5): 0.5643, ("full", 22): 
             "S18r": (6, {("full", 1): 0.287874, ("full", 5): 0.540465, ("full", 22): 0.680133, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667}),
             "G19d": (6, {("full", 1): 0.291950, ("full", 5): 0.562499, ("full", 22): 0.736664, ("T2019", 1): 0.225328, ("T2019", 5): 0.332797, ("T2019", 22): 0.395381}),
             "G19r": (6, {("full", 1): 0.291805, ("full", 5): 0.561164, ("full", 22): 0.731173, ("T2019", 1): 0.225328, ("T2019", 5): 0.330005, ("T2019", 22): 0.390252}),
-            "S19r": (6, {("full", 1): 0.287874, ("full", 5): 0.540448, ("full", 22): 0.680233, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667})}  # (знаков, числа задания)
+            "S19r": (6, {("full", 1): 0.287874, ("full", 5): 0.540448, ("full", 22): 0.680233, ("T2019", 1): 0.223816, ("T2019", 5): 0.324390, ("T2019", 22): 0.387667}),
+            "G21": (6, {("full", 1): 0.291950, ("full", 5): 0.561565, ("full", 22): 0.661191, ("T2019", 1): 0.225328, ("T2019", 5): 0.332797, ("T2019", 22): 0.395239}),
+            "G21r": (6, {("full", 1): 0.291805, ("full", 5): 0.560229, ("full", 22): 0.655700, ("T2019", 1): 0.225328, ("T2019", 5): 0.330005, ("T2019", 22): 0.390111}),
+            "S21r": (6, {("full", 1): 0.287874, ("full", 5): 0.540301, ("full", 22): 0.625513, ("T2019", 1): 0.223816, ("T2019", 5): 0.324369, ("T2019", 22): 0.387703})}  # (знаков, числа задания)
 RAZDELY_PARAMETROV = (("ДК", "koefficient_c_dk"), ("Лп", "mnozhitel_lp"), ("Рс", "koefficient_rs"), ("Др", "parametry_dr"))  # префикс имени → раздел VESA_VO_VREMENI (параметры слоёв по месяцам)
 JDET = PT.JDET
 
@@ -43,14 +50,26 @@ def papki(imya: str) -> tuple:
 def schitat_cepochku(imya: str = "G6p") -> tuple:
     """(baza {(per, h): результат}, komp [результаты]) — пересчёт цепочки и вычеркивания; три процесса."""
     z = PVK.zadachi(imya)
+    cached = {}
+    if imya == PK28.NAME:
+        cached_jobs = [job for job in z if job[0] == "komp" and job[3] != 22]
+        cached_results = PK28.gotovye_komponenty(cached_jobs)
+        cached = dict(zip(cached_jobs, cached_results))
+    todo = [job for job in z if job not in cached]
     with ProcessPoolExecutor(max_workers=3) as ex:
-        res = list(ex.map(_zadacha, z, chunksize=1))
-    baza = {(r["per"], r["h"]): r for z_, r in zip(z, res) if z_[0] == "baza"}
-    return baza, [r for z_, r in zip(z, res) if z_[0] == "komp"]
+        computed = ex.map(_zadacha, todo, chunksize=1)
+        res = dict(zip(todo, computed)) | cached
+    baza = {(res[job]["per"], res[job]["h"]): res[job] for job in z if job[0] == "baza"}
+    return baza, [res[job] for job in z if job[0] == "komp"]
 
 
 def _zadacha(z: tuple) -> dict:
-    return PVK.zadacha_baza(z) if z[0] == "baza" else PVK.zadacha_komp(z)
+    run = PVK.zadacha_baza if z[0] == "baza" else PVK.zadacha_komp
+    if z[1] == PK28.NAME and z[3] == 22:
+        _, cols = PK28.dannye28(z[2])
+        with PK28.basis(PK28.anchors(cols)):
+            return run(z)
+    return run(z)
 
 
 def tablicy_vesa(baza: dict) -> pd.DataFrame:
@@ -119,6 +138,16 @@ def sverka_razlozhenie(V: pd.DataFrame, R: pd.DataFrame, ryad: str) -> list:
     return out
 
 
+def sverka_shirota(V: pd.DataFrame, S: pd.DataFrame) -> list:
+    """Таблица слоя Ог-ш по годам (`VKLAD_OG_SH`, период full) против `SHIROTA.csv` круга 21 (слой «Ог-ш»): число дат, дат с широтой ≥ 0,5, строк, строк срабатывания слоя и исходного Ог; для 2019 и 2022 годов — перечни дат (текст)."""
+    out, s = [], S[S["sloj"] == "Ог-ш"].set_index(["h", "god"])
+    for r in V[V["period"] == "full"].itertuples():
+        e = s.loc[(r.h, r.god)]
+        out += [(f"VKLAD_OG_SH full h{r.h} год {r.god}: {k} против SHIROTA круга", abs(getattr(r, k) - float(e[k])), 0.5) for k in ("n_dat", "n_dat_shirota", "n_strok", "n_srab", "n_srab_ishodnyj")]
+        out += [(f"VKLAD_OG_SH full h{r.h} год {r.god}: {k} против SHIROTA круга", 0.0 if str(getattr(r, k) or "") == str(e[k]) else float("inf"), 0.5) for k in ("daty_shirota", "daty_srab") if r.god in (2019, 2022)]
+    return out
+
+
 def sverka_urez(urez: dict, kat2026, imya: str) -> list:
     """Ряд на урезанном пуле для строк 2026 года против ряда `<имя>_Y2026_h*` круга (отн. |Δf|, те же строки)."""
     out = []
@@ -162,6 +191,8 @@ def sverki(imya: str, T: dict, baza: dict | None, kat, kat2026=None, urez: dict 
         out += sverka_period(T["PERIOD_2026"], stupen(pd.read_csv(sp["period2026"]), sp), sp.get("ryad_kruga", "G7p")) + sverka_urez(urez, kat2026, imya)
     if sp and sp.get("razlozhenie") and baza:
         out += sverka_razlozhenie(T["VKLAD_KOMPONENT"], pd.read_csv(sp["razlozhenie"]), sp["ryad_kruga"])
+    if sp and sp.get("shirota") and "VKLAD_OG_SH" in T:
+        out += sverka_shirota(T["VKLAD_OG_SH"].fillna(""), pd.read_csv(sp["shirota"], keep_default_na=False))
     return out + sverka_znach(sp, T["POPARNO"]) + nezavisimo(imya, kat, T["PO_GODAM"])
 
 
@@ -200,11 +231,15 @@ def sobrat(a) -> tuple:
     urez = PVK.urez_ryady(baza) if baza and any(p == "Y2026" for p, _ in baza) else None
     D = PD.vse_sreza(a.ryady, imya, a.ryady2026, a.panel, urez)
     T = {"PO_GODAM": PT.po_godam(D), "PO_BUMAGAM": PT.po_bumagam(D), "M17_PO_RYADAM": PT.m17_po_ryadam(D), "POPARNO": PT.poparno(D)}
-    T |= {"TABL_3_5": PT.tabl_3_5(D), "TABL_3_6": PT.tabl_3_6(D), "TABL_3_7": PT.tabl_3_7(T["POPARNO"]), "TABL_3_8": PT.tabl_3_8(D)}
+    T |= {"TABL_3_5": PT.tabl_3_5(D), "TABL_3_6": PT.tabl_3_6(D),
+          "TABL_3_7": PT.tabl_3_7(T["POPARNO"], s_gorizontom=imya in (*PK21.CEPOCHKI, PK28.NAME)),
+          "TABL_3_8": PT.tabl_3_8(D)}
     if urez:
         T["PERIOD_2026"] = PT.period_2026(D)
     if baza:
         T |= {"VKLAD_KOMPONENT": PVK.vklad_tablica(baza, komp), "VESA_VO_VREMENI": tablicy_vesa(baza)}
+        if any(b.get("dop") is not None for b in baza.values()):  # слой по годам (Z50, Ог-ш)
+            T["VKLAD_OG_SH"] = pd.concat([b["dop"] for _, b in sorted(baza.items())], ignore_index=True)
     else:
         T |= dict(zip(("VKLAD_KOMPONENT", "VESA_VO_VREMENI"), pustye_vklad(imya)))
     S, sd = ryady_sigma(D, imya)

@@ -12,6 +12,7 @@ python3 docs/plany/gibrid/proverka/krug27.py
 python3 docs/plany/gibrid/proverka/krug28.py
 python3 docs/plany/gibrid/proverka/krug29.py
 python3 docs/plany/gibrid/proverka/paket_g21.py
+python3 docs/plany/gibrid/proverka/paket_g28.py
 ```
 
 Первая проверка воспроизводит расчёт h22 прежними

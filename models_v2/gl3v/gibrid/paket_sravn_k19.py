@@ -40,10 +40,10 @@ def istochniki_rez() -> dict:
     return {"G7d": (pd.read_csv(PR.REG / "krug_13/REZ.csv"), "G7d"), "G18d": (pd.read_csv(PR.REG / "krug_18/REZ_A.csv"), "G18d")} | {c: (r19, c) for c in CEPI[2:]}
 
 
-def sverki(t: pd.DataFrame) -> list:
-    """М17 цепочек против таблиц пакетов (PO_GODAM «итого») и таблиц кругов (`REZ`); Σ разностей вкладов по годам = разность М17 full для каждой пары."""
-    out, rz = [], istochniki_rez()
-    for c in CEPI:
+def sverki(t: pd.DataFrame, cepi: tuple = CEPI, pary: tuple = PARY, rz: dict | None = None) -> list:
+    """М17 цепочек `cepi` против таблиц пакетов (PO_GODAM «итого») и таблиц кругов (`REZ`; `rz` — цепочка → (таблица, имя ряда)); Σ разностей вкладов по годам = разность М17 full для каждой пары `pary`."""
+    out, rz = [], rz or istochniki_rez()
+    for c in cepi:
         g = pd.read_csv(PR.REG / f"paket/{c}/PO_GODAM.csv")
         for per, rper, pk in (("full", "full", "full"), ("T2019", "T2019", "T2019"), ("full_bez2022", "full_bez2022", None), ("full2026", None, "full2026")):
             for h in PD.GOR:
@@ -56,7 +56,7 @@ def sverki(t: pd.DataFrame) -> list:
                     e = r[(r["pravilo"] == nm) & (r["h"] == h) & (r["period"] == rper)]["m17"].iloc[0]
                     out.append((f"{c} {per} h{h}: сравнение против REZ круга", abs(a - float(e)), TOL))
     for h in PD.GOR:
-        for a, b in PARY:
+        for a, b in pary:
             y = t[(t["razdel"] == "po_godam") & (t["period"] == SR.IMENA["full"]) & (t["h"] == h)]
             r = t[(t["razdel"] == "shest_chisel") & (t["period"] == SR.IMENA["full"]) & (t["h"] == h)][f"raznost_{a}_{b}"].iloc[0]
             out.append((f"по годам: Σ разностей вкладов {a}/{b} = разность М17 full h{h}", abs(float(y[f"vklad_raznost_{a}_{b}"].sum()) - float(r)), TOL))

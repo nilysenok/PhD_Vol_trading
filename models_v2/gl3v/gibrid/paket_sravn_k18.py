@@ -20,7 +20,7 @@ from .paket import _ravny
 OUT = puti.REPO / "docs/plany/gibrid/paket/SRAVNENIE_K18.csv"
 DATA = puti.REPO / "data/regen/gl3v_gibrid"
 CEPI = ("G7d", "G18d", "G18r", "S18r")
-NAZV = {"G7d": "Г7д", "G18d": "Г18д", "G18r": "Г18р", "S18r": "С18р", "G19d": "Г19д", "G19r": "Г19р", "S19r": "С19р"}  # имена цепочек и круга 19 (`paket_sravn_k19` вызывает функции этого модуля со своими `cepi`, `pary`)
+NAZV = {"G7d": "Г7д", "G18d": "Г18д", "G18r": "Г18р", "S18r": "С18р", "G19d": "Г19д", "G19r": "Г19р", "S19r": "С19р", "G21": "Г21", "G21r": "Г21р", "S21r": "С21р"}  # имена цепочек и кругов 19, 21 (`paket_sravn_k19`, `paket_sravn_k21` вызывают функции этого модуля со своими `cepi`, `pary`)
 KATALOGI = {"G7d": DATA / "krug_13", "G18d": DATA / "krug_18/a", "G18r": DATA / "krug_18/a", "S18r": DATA / "krug_18/a"}
 PARY = tuple(zip(CEPI[1:], CEPI[:-1]))  # (следующая, предыдущая)
 PERIODY = ("full", "full_bez2022", "T2019", "full2026")
