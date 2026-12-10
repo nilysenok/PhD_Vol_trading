@@ -1482,3 +1482,36 @@ NumPy-I и02пустойNumba-cache сохранены, скрытых повт�
 RoutingUNAPPROVED: nativecallback уU.ustoj/VO.otkryt,
 не уD.vorota; boundedreader/locks/canonicalpath ещё проверяются.
 Новых решений владельца не ждём. Продолжаем104 и следующие.
+
+## Д-133 · 11.12.2026, 01:26:12 +0300 — pure1734 проверен, исполнение закрыто
+
+Автор и независимый проверяющий закрыли три дефекта snapshot
+валидации до рынков: проверка manifestконстант/21описания,
+проверка всех gitblobs ДО engineimport и строгий packageallowlist
+ДО стороннего import. Ранее подложенные body действительно
+исполнялись в tmpфикстуре; после исправления тесты это запрещают.
+Старые3wrapperbytes сохранены до исправления в отдельном
+data/run/diap_s5_1734_frozen_fix_trace_01 с SHAmanifest.
+Snapshot03 и его metadataSHA не переписаны.
+
+Parent лично:27passed9,56s; --verify-snapshot PASS31engine/
+32core/35full/21описание, market_calls0. --validate-authorization
+вернул ожидаемые2/DENIED, внешнийCHECKPASS. Это подтверждает
+только metadata/pureподготовку, не R-эквивалентность/допускV.
+
+RoutingUNAPPROVED. По точному frozenAPI callback принимает
+U.ustoj/VO.otkryt, неD.vorota; nativeU вызывает лишь15соседей
+иwhole-filehashloader. Нужен отдельный проверенныйorchestration,
+старый_proverit безизменений, canonicalpathidentity,21замок/
+commit доD.vorota, selected-onlyparser со всеми dividend/index/
+rateполями и nativeсборкой; пустые dividenddefaults недопустимы.
+Новый canonicalcallback не использует старый --no-verify.
+Для реальногоJIT нужна отдельная freshisolatedcachepolicy,
+не ослаблениеfrozeninventory. Links/.git/CEL/R/V не создавались.
+
+В будущем R-proof нужен IRAOdirectcarry/childseries/gaptrace
+иindirectostalnye16trace:10компонент1734 используют этотряд,
+так что отсутствие directIRAOпозиции не удостоверяет сигналы
+прочих16бумаг. СтарыеRAWрезультаты/OOS здесь не исправлялись.
+Следующийлист — контракт маршрутизации с синтетикой; основная
+работа104/105 продолжается независимо от данного долга.
