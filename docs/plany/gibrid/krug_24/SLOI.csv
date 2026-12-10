@@ -1,0 +1,4 @@
+layer,active,bad_full,bad_test,bad_control,accepted,sum_gain
+G24_shv,1 5 22,,22,5 22,False,0.05210785398257334
+G24_sn,1 5 22,1 5 22,22,5,False,-0.005947137518144241
+G24_ls,,,,,False,0.0
