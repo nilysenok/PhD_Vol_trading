@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "view": "forward old-share units; immutable C103 selected view only",
+  "actions": [
+    {
+      "ticker": "IRAO",
+      "effective_timestamp_moscow": "2015-01-20 00:00:00",
+      "old_shares_per_new_share": 100,
+      "price_divisor": 100,
+      "volume_multiplier": 100,
+      "dividend_divisor": 100,
+      "dividend_unit_rule": "last_cum at or after effective timestamp uses post-action share unit",
+      "factor_basis": "primary corporate statements, never market-price ratio",
+      "evidence_report": "docs/plany/diap/krugi/irao_data_quality.md",
+      "primary_sources": [
+        {"url": "https://www.moex.com/n7803", "publication": "2014-12-17", "fact": "T+ suspension from2014-12-19"},
+        {"url": "https://www.moex.com/n8427", "publication": "2015-01-19", "fact": "new issue trading begins2015-01-20"},
+        {"url": "https://www.moex.com/n8210?nt=101", "fact": "100old shares to1new; nominal0.02809767 to2.809767"}
+      ],
+      "source_retrieval_limit": "n7803 full text; n8427/n8210 indexed primary text, full direct download unavailable"
+    }
+  ]
+}
