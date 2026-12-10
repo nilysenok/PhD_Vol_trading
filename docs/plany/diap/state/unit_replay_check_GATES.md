@@ -18,4 +18,6 @@ EVIDENCE: ownoracle/runner готовы. Synthetic end-to-end author/own artifac
 G4: Полная история после разрешения parent независимо сверена.
 CHECK: python3 docs/plany/diap/krugi/unit_replay_independent.py --author NEW_DIR/result.json --out NEW_CHECK_DIR
 EXPECT: all18positions/events/campaigns/book+2controls, main/years/auxiliary PASS, immutable outputs.
-EVIDENCE: pending (permission required)
+EVIDENCE: parent отдельно разрешил штатный RUN87301a010, PID50011/session49352 завершёнexit0. PASS independent fixed18+2controls maximumdelta2.1316282072803006e-14. Всеbar timestamps/poz, C100/101signals, C102ledger/capentrycampaigns, days/series/weightedcontrolchildarrays,6metrics/7years/R1/R2/W5/mera/deviations/rightmarks совпали. Source/market/frozen35/goals проверены, безsourceизменений воRUN. Saved-only1746artifacthashesPASS;20uniqueattempts/20SUCCESS/20CSVSTART(10S5+10S6),ошибок0. Ownprimary0из18. ManifestSHAe0720ed1c655768613b88bdb5fd1d7efa07886b93b0491084e297cdb7a85b258; independentJSONSHA8ec8ac90ca480035e1034dca305ed6bd6d9fb2830001628efc736ee592ac385e. GoalCSV2894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0. Author --verify-artifacts PASS20. Закрыто4из4.
+
+Дополнительный CHECK после RUN: PASS saved-only:1746hashes;18centres+2controls;20author+20own uniqueSTART;allSUCCESS;maxdelta2.1316282072803006e-14, exit0. Проверены40различныхattempt_id, непересечение двух20наборов; каждыйCSV S5/S6 имеет20строк(10author+10own), бездубликатов. Ни один strategyRUN не повторялся.

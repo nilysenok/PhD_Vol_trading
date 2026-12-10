@@ -1,0 +1,3311 @@
+{
+  "centres": {
+    "S5-1": {
+      "R1": -0.14977980678551853,
+      "R2": 0.12403401206299193,
+      "availability": {
+        "AFLT": {
+          "campaigns": 1,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 17,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1866,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 1,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 22,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1861,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 0,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 8,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1875,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 0,
+          "fit_reasons": {},
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 1,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 14,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1851,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 1,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 30,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1853,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 3,
+          "fit_reasons": {},
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 1,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 8,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1875,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 1,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 28,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1855,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 2,
+          "fit_reasons": {},
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 0,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 3,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1880,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 0,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 13,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1870,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 0,
+          "fit_reasons": {},
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 4,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 30,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1844,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 6,
+          "fit_reasons": {},
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 1,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 10,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1873,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 2,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 1,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 17,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1866,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 4,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 41,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1842,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 7,
+          "fit_reasons": {},
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 0,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 7,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1876,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 1,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 23,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1860,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 2,
+          "fit_reasons": {},
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 0,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 15,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1868,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 0,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 25,
+            "invalid_previous_standard_close": 1,
+            "no_round_alignment": 1858,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 1,
+          "fit_reasons": {},
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 11,
+      "deviations": {
+        "dohodnost_pct": 1.0115094448701833,
+        "dolya_pribylnyh_dnej_pct": 0.3639324241807449,
+        "prosadka_pct": 0.0,
+        "sharpe_ew": 1.047738333556571
+      },
+      "dnej_v_pozicii": 17,
+      "dohodnost_pct": -0.020717000766330294,
+      "dolya_pribylnyh_dnej_pct": 36.76470588235294,
+      "ekspoziciya_pct": 0.016633462371603316,
+      "kurtosis": 189.05450668828246,
+      "let": 6.997946611909651,
+      "mera": 1.047738333556571,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "3624737b83bcc5884558fc5c45fdf7464d287d8c4d3075e27e72b39be2cfef12",
+        "ALRS": "49c6046b16d7316691494668a1c606d99c67b26bdcceba58c8f99c8ed23141aa",
+        "HYDR": "8dac0d09dc864a9394814245e9872db849be90ee6f79329998f52e374bf716f7",
+        "IRAO": "471d0e351fcd0e6987d878f1fac0e8a6b18164a3dd9afd0e2e3bcbfa8f505f6d",
+        "LKOH": "fb9143991ab49e4603c49d53ab1f8c5a164f505b6bdd0a7bb874870211e85c96",
+        "LSRG": "a4e7eb2e08f016e53a8f9793bcdac798db6ad2bd8331e3e39a58dc458fdae57b",
+        "MGNT": "f24a2e558dcd1da1fa527d44c3081af3b03b55716e853c9d8436610a95bc0b82",
+        "MOEX": "3b5882009f99811bc7067471963170b80b8b8b7a7896e7a4ad82e15376c0a3ff",
+        "MTLR": "6c90cc36c672656be1eedc036dbf3193c88965b69936c2c2d14da2821bb963a7",
+        "MTSS": "626ec9c260c02b84d9ab93cceb17e5c4e4583ecc57f17bc784f99f0c22f1fdc7",
+        "NVTK": "76caff96475f76c366037a47274bcd1ca47dafac2bf3b82b3f50a41c88345da6",
+        "OGKB": "d1e3c05d2d4d30642c989c88c64299672df78a01a57a49d10832948590764e69",
+        "PHOR": "c54ea91f4c597e10ed81a2c1853bac5a5400d5dc514c5cdc2ce6cd8fafdf2bd0",
+        "RTKM": "5c899184b4b238f00edf79cd43bd314bfc8e451f20530b9fdc7142e6005639a2",
+        "SBER": "0ac30876b349201b072efe9573f238332fbc85224335ae399f21223d67b4ca2f",
+        "TATN": "2bc342197a4f70ce5d5eae0b039f0d23bde0f874594bfc62400f2296f18c4da3",
+        "VTBR": "a029920fbd2a8ef8d49fed4c263e5187fe3305447d3b17e32556fd6d7b8e9f91"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": true,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -0.4253777359845095,
+      "removed_best5": 1,
+      "sdelok_vhodov_v_god": 0.14289906103286382,
+      "sharpe_den": -0.003847602354874762,
+      "sharpe_ew": -0.061105066952410886,
+      "sharpe_ew_252": -0.06107879384919065,
+      "skos": -0.9242591370439156,
+      "vhodov": 17,
+      "without_best5": -0.09294064249620057,
+      "years": {
+        "2015": 0.008692268629063337,
+        "2016": -0.07886896274612831,
+        "2017": -0.19858984496567986,
+        "2018": -0.5175802606879183,
+        "2019": 0.1499927088995325,
+        "2020": 0.23026759510851394,
+        "2021": 0.0
+      }
+    },
+    "S5-2": {
+      "R1": -0.11865660860476844,
+      "R2": 0.0,
+      "availability": {
+        "AFLT": {
+          "campaigns": 0,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 594,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 564
+          },
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 0,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 615,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 585
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 0,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 593,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 563
+          },
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 1,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 1865,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 614,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 584
+          },
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 0,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 650,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 620
+          },
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 5,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 544,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 514
+          },
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 0,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 640,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 610
+          },
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 0,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 583,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 553
+          },
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 0,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 589,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 559
+          },
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 0,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 1874,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 598,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 568
+          },
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 0,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 674,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 644
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 0,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 564,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 534
+          },
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 1,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 594,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 564
+          },
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 0,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 604,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 574
+          },
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 0,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 604,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 574
+          },
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 0,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 673,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 643
+          },
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 0,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 624,
+          "fit_reasons": {
+            "fewer_than30": 30,
+            "valid": 594
+          },
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 3,
+      "deviations": {
+        "dohodnost_pct": 1.0154094811008079,
+        "dolya_pribylnyh_dnej_pct": 0.877875025442703,
+        "prosadka_pct": 0.0,
+        "sharpe_ew": 1.0589880537803047
+      },
+      "dnej_v_pozicii": 7,
+      "dohodnost_pct": -0.027737065981454177,
+      "dolya_pribylnyh_dnej_pct": 7.0588235294117645,
+      "ekspoziciya_pct": 0.002315500089680583,
+      "kurtosis": 406.77107888460785,
+      "let": 6.997946611909651,
+      "mera": 1.0589880537803047,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "a26ed35e873a1233787711303e8c005f46fb6b8ef9db4a1ba67f165b4a30a920",
+        "ALRS": "3144fe10bb27fbba05cb6848af35db0bd2c6a4ea200064d72ff20172fc770ca8",
+        "HYDR": "8dac0d09dc864a9394814245e9872db849be90ee6f79329998f52e374bf716f7",
+        "IRAO": "4c51c4c81d61b19147de3c745c446a5e7fd95844dd2699dcc695c3a952145e14",
+        "LKOH": "a22805d8df65888111db987dd679eb70a2789a7900556aac6ea4f12c2117e317",
+        "LSRG": "6aa997748a9ea4b0da855c93675c306acd35ddcf752e139f15bab918df943453",
+        "MGNT": "a6e10f1f48c9b0bb4eb3374fb6a7c8ff74cc07d21155ed1a7a32611dde0f57ea",
+        "MOEX": "3b5882009f99811bc7067471963170b80b8b8b7a7896e7a4ad82e15376c0a3ff",
+        "MTLR": "6c90cc36c672656be1eedc036dbf3193c88965b69936c2c2d14da2821bb963a7",
+        "MTSS": "e2b6a9c1610d679fee362a3aaca4246f613cff3cadc21c84036b70e8112c39d7",
+        "NVTK": "3144fe10bb27fbba05cb6848af35db0bd2c6a4ea200064d72ff20172fc770ca8",
+        "OGKB": "2e9d1130a2b51633fe438e31e36d4df62fc490a69175ff3e6efc872e1bffdf0f",
+        "PHOR": "45bbefdbdc52873d56cb64b02643682a2142181afa208e10a9a454daf2a392f2",
+        "RTKM": "5c899184b4b238f00edf79cd43bd314bfc8e451f20530b9fdc7142e6005639a2",
+        "SBER": "3fd7b97501652be2290a0a3b9b734fb876e2d6a2523f47ccf5b9cafefc540cd1",
+        "TATN": "2bc342197a4f70ce5d5eae0b039f0d23bde0f874594bfc62400f2296f18c4da3",
+        "VTBR": "a029920fbd2a8ef8d49fed4c263e5187fe3305447d3b17e32556fd6d7b8e9f91"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": true,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -0.2033132542839823,
+      "removed_best5": 1,
+      "sdelok_vhodov_v_god": 0.05884078983706159,
+      "sharpe_den": -0.0047543045122348795,
+      "sharpe_ew": -0.07550470883878997,
+      "sharpe_ew_252": -0.07547224437867439,
+      "skos": -19.14044272976093,
+      "vhodov": 7,
+      "without_best5": -0.08259730641903529,
+      "years": {
+        "2015": -0.3251118159970559,
+        "2016": -0.01811745362785377,
+        "2017": -0.07147480913373275,
+        "2018": 0.0,
+        "2019": 0.0,
+        "2020": 0.0,
+        "2021": 0.0
+      }
+    },
+    "S5-3": {
+      "R1": -3.476067145114156,
+      "R2": -5.074576311596569,
+      "availability": {
+        "AFLT": {
+          "campaigns": 319,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 397,
+          "fit_reasons": {},
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 284,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 339,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 353,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 420,
+          "fit_reasons": {},
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 323,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 1865,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 376,
+          "fit_reasons": {},
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 267,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 315,
+          "fit_reasons": {},
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 252,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 281,
+          "fit_reasons": {},
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 366,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 438,
+          "fit_reasons": {},
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 316,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 385,
+          "fit_reasons": {},
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 371,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 437,
+          "fit_reasons": {},
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 309,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 1874,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 392,
+          "fit_reasons": {},
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 370,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 434,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 301,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 360,
+          "fit_reasons": {},
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 266,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 317,
+          "fit_reasons": {},
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 375,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 438,
+          "fit_reasons": {},
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 273,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 332,
+          "fit_reasons": {},
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 297,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 365,
+          "fit_reasons": {},
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 357,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 424,
+          "fit_reasons": {},
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 4.271541099384352,
+        "dolya_pribylnyh_dnej_pct": 0.24752738675781952,
+        "prosadka_pct": 23.782570744378894,
+        "sharpe_ew": 4.22578391244235
+      },
+      "dnej_v_pozicii": 5399,
+      "dohodnost_pct": -5.888773978891834,
+      "dolya_pribylnyh_dnej_pct": 43.49291704539803,
+      "ekspoziciya_pct": 4.65879707628561,
+      "kurtosis": 10.59408244778525,
+      "let": 6.997946611909651,
+      "mera": 23.782570744378894,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "e778f1c7f272aace337b58a41d4339935d3af08b6aa78ccfc295a570ff152403",
+        "ALRS": "4d3f10362bb0bd89dd3eaac19a0ba77c1a25cbaf1234e64ae3d7be731b3acb30",
+        "HYDR": "066918d497ff60230b5272c470aedcbe0644d7b60cdcd8b2dea659cb9233f37d",
+        "IRAO": "f3dfdfe41c2450cc0ee9b494f274510c244c9fe84020cd259909abfe6704b86a",
+        "LKOH": "15dd0fe6e11a58c688608f0a3ed44a69f780aa353dd03cce2da0c65ab037f619",
+        "LSRG": "314111b3a7f595d4c2b56c65bcb4369653143dc53e968d8291cc251070d63539",
+        "MGNT": "bcb22a40e424278eb9059ded6611b169b7fb6ef26d7f8b3d15f65cb62cf3a26c",
+        "MOEX": "0729270bf6e0d0f8456e2ef6270b53a597ec9ddeb78987e039036b4d88eb3d76",
+        "MTLR": "6d0358067c88e667ff02c93fa9aed0f0dcb63549d67166813d0ccb8a89fe6003",
+        "MTSS": "020e6fc62e14f9f2c4c0bc4f6be9235f0917e313bbe5d68a35b898ebb847908d",
+        "NVTK": "df6d2c4417c55ce7526dbb19d6c5e41ad50b1ba79bb9953038069e3cfc56cfc0",
+        "OGKB": "bfcae52ac2460c346fe97e7d49e356936843406ec90dc0ee27eb54f8cff5194e",
+        "PHOR": "194e7fca6779a09be7927bba35095209c723b0652f535c2f8c8b2682e6e64484",
+        "RTKM": "e3c73f0c4971dfa76d9c7d1b4159f0155971d132636676640d09b5117c4b24b1",
+        "SBER": "e9e2250b2b9ba1ff060da4ce61fc53c4610638ee0b7aef06177cf7d939827f31",
+        "TATN": "39684081b4b9ec8ef22ccc50388c34e1329ff2f76361855d53581bbf86778260",
+        "VTBR": "c5ac3e64ceef2dbd9a7abc0fd414a44272720cbab4d82df840e426779afd7fe3"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -47.0868844143199,
+      "removed_best5": 270,
+      "sdelok_vhodov_v_god": 45.38306061861364,
+      "sharpe_den": -0.2599909308338625,
+      "sharpe_ew": -4.129003407926208,
+      "sharpe_ew_252": -4.12722807671157,
+      "skos": -1.1012665299586035,
+      "vhodov": 5399,
+      "without_best5": -7.118758503928345,
+      "years": {
+        "2015": -2.022494799295455,
+        "2016": -2.7185217658684833,
+        "2017": -4.601506512216357,
+        "2018": -5.46620559359612,
+        "2019": -6.70036478514885,
+        "2020": -3.760357778058489,
+        "2021": -5.748452873362685
+      }
+    },
+    "S6-1": {
+      "R1": -0.6677050791546049,
+      "R2": 0.3600792550247018,
+      "availability": {
+        "AFLT": {
+          "campaigns": 70,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 146,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16451
+          },
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 40,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 93,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16500
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 65,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 120,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16556
+          },
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 142,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 1865,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 238,
+          "fit_reasons": {
+            "fewer_than120": 124,
+            "undefined_current_features": 200,
+            "valid": 16099
+          },
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 72,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 132,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16557
+          },
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 71,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 135,
+          "fit_reasons": {
+            "fewer_than120": 134,
+            "undefined_current_features": 200,
+            "valid": 11296
+          },
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 42,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 110,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16554
+          },
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 21,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 58,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16556
+          },
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 155,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 273,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 200,
+            "valid": 14814
+          },
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 129,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 1874,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 216,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16476
+          },
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 162,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 277,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16517
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 163,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 282,
+          "fit_reasons": {
+            "fewer_than120": 128,
+            "undefined_current_features": 200,
+            "valid": 12977
+          },
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 129,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 222,
+          "fit_reasons": {
+            "fewer_than120": 129,
+            "undefined_current_features": 200,
+            "valid": 13350
+          },
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 110,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 202,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16416
+          },
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 40,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 66,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16557
+          },
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 112,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 203,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16535
+          },
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 86,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 144,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 200,
+            "valid": 16557
+          },
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.0318316910265428,
+        "dolya_pribylnyh_dnej_pct": 0.23630425166774432,
+        "prosadka_pct": 1.2736500929883694,
+        "sharpe_ew": 1.1186766099040537
+      },
+      "dnej_v_pozicii": 1813,
+      "dohodnost_pct": -0.11777725679820843,
+      "dolya_pribylnyh_dnej_pct": 46.8909189476005,
+      "ekspoziciya_pct": 1.24456228359815,
+      "kurtosis": 35.8449607980853,
+      "let": 6.997946611909651,
+      "mera": 1.2736500929883694,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "f2c565c11aa99caa45aeaf93d6384ded9f9f2008a7528921fadcaf7fe6305b15",
+        "ALRS": "00fde8ba8531360938118570f628c3a870d68722c39b97082420d151b17ec641",
+        "HYDR": "7958aa045ae2882ef3842778aafd0b878e29c5abf47b70081a7d941cc8a76b14",
+        "IRAO": "5ad00cc365833b58725c29c8c7cd60e4013ea6716fa1f6828736c258c0a24e43",
+        "LKOH": "19af1c26afdfed606fdc44a783b4c0c2ca9ab9bf007020bd6ca542b89a98a16f",
+        "LSRG": "de7de31966d589b9b4e70405ac4f478544f2b184137ecf9c25dcaaf06fcf721d",
+        "MGNT": "40b5b06e63fa86d8f2380f40636ca6d03832ba32b3cfd4ac4186667de69537d7",
+        "MOEX": "2d46b38acb29f9398b12edf0b4f68cf7eb1fc8b7b86b10b909e9440f8ffde5de",
+        "MTLR": "767d9017365f385daacea9ae116fd187e7d52b48f48e9bf80914c626c914cf91",
+        "MTSS": "b640c0f110fecf7141b72c2c70044a97cfb5764bd1e0dac429e54501cef22ea8",
+        "NVTK": "c5ba66eb678d493c12f2f4be473891fb313e3aedf182f7bc89a4964ade3f46e7",
+        "OGKB": "87444ce2b9528953ddee28a2c0804dd06d529c101d880612637927e0a648d4f7",
+        "PHOR": "792accdd7c55f79e213995a0c8bc898e4c51a6bfbb21d64a54b87bc496804ab2",
+        "RTKM": "0b85eac4b593b0577775e61c4fc56665a22f87e3c158c957f809b012aa7b7529",
+        "SBER": "52a0dbeea32df24feee88e52c678fa1f82263ff32fcc9520d6519fd5331cde04",
+        "TATN": "0b5ba708e37135fcf11dacbb256a37aeeaac07d825bb2d27b3c81bd7e3de7790",
+        "VTBR": "ce4bb1c1322b3a529a704ad56ad215e622dfdb46e95046051a6c42c075fe1776"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -10.686155437045336,
+      "removed_best5": 80,
+      "sdelok_vhodov_v_god": 13.524975835404586,
+      "sharpe_den": -0.015393781213389095,
+      "sharpe_ew": -0.24447381640235094,
+      "sharpe_ew_252": -0.24436870096539398,
+      "skos": 0.7729531963920899,
+      "vhodov": 1609,
+      "without_best5": -1.9865528796326513,
+      "years": {
+        "2015": 0.7247012935187087,
+        "2016": -2.6211937326330594,
+        "2017": -0.1432370160326468,
+        "2018": -1.370075484044841,
+        "2019": 0.7560641249287416,
+        "2020": 0.6447132399354104,
+        "2021": -0.39307558263683784
+      }
+    },
+    "S6-2": {
+      "R1": 0.08391050650764531,
+      "R2": -0.10755154288327878,
+      "availability": {
+        "AFLT": {
+          "campaigns": 1,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 29,
+          "fit_reasons": {},
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 4,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 1882,
+            "fewer_than2_opening_positive_bars": 2,
+            "undefined_or_nonpositive_AQ": 20,
+            "weekend_no_new_event": 5
+          },
+          "events": 31,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 3,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 22,
+          "fit_reasons": {},
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 4,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 1865,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 35,
+          "fit_reasons": {},
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 7,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 32,
+          "fit_reasons": {},
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 8,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 1740,
+            "fewer_than2_opening_positive_bars": 151,
+            "undefined_or_nonpositive_AQ": 13,
+            "weekend_no_new_event": 5
+          },
+          "events": 39,
+          "fit_reasons": {},
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 1,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 17,
+          "fit_reasons": {},
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 4,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 24,
+          "fit_reasons": {},
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 5,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 35,
+          "fit_reasons": {},
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 4,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 1874,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 28,
+          "fit_reasons": {},
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 6,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 37,
+          "fit_reasons": {},
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 3,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 1877,
+            "fewer_than2_opening_positive_bars": 6,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 28,
+          "fit_reasons": {},
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 11,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 1844,
+            "fewer_than2_opening_positive_bars": 49,
+            "undefined_or_nonpositive_AQ": 11,
+            "weekend_no_new_event": 5
+          },
+          "events": 43,
+          "fit_reasons": {},
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 3,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 30,
+          "fit_reasons": {},
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 5,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 38,
+          "fit_reasons": {},
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 4,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 29,
+          "fit_reasons": {},
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 6,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 36,
+          "fit_reasons": {},
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.995956519750898,
+        "dolya_pribylnyh_dnej_pct": 0.0,
+        "prosadka_pct": 0.0,
+        "sharpe_ew": 0.9908035027407209
+      },
+      "dnej_v_pozicii": 79,
+      "dohodnost_pct": 0.014960876921677566,
+      "dolya_pribylnyh_dnej_pct": 65.24000509294626,
+      "ekspoziciya_pct": 0.06683570428981231,
+      "kurtosis": 165.10171809040995,
+      "let": 6.997946611909651,
+      "mera": 0.995956519750898,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "9d49767c2d8f1666584ca25d35d0508e6e27573a5351bd277035a89ff87b9f25",
+        "ALRS": "05418a47f5d79d3cbf0a7bcf83aec5912579cab78e5c52d5301018ae6cbe48a1",
+        "HYDR": "78b06220e641156001c82eaa269f656e5e08889d07b9589f538caea78f9ea3cb",
+        "IRAO": "a40729ff65bd5bb39ff08278c4f107f6b0f2d18a73426abb8ccc65326a2c3e33",
+        "LKOH": "45c7e1f0aeb6e89a1756fa420e984b0c934b3e5fdf8b61e41d9a7da81eebee69",
+        "LSRG": "71e92a4d862ea838d5896b152345701e89641bc99028782a0a66188b2441e097",
+        "MGNT": "46603323b71be2d8e04b31d5e7fc0fc17521fa1dc3aece1fe2f3929114d4eb8e",
+        "MOEX": "593bc2d2fdbcc499259a13441a6cd8d18a7eb1509cbcaeaab98588f8f8ef9aaa",
+        "MTLR": "8429f14fa22553e946b939c54862f82774dd1dda87eb28e8144483b760704914",
+        "MTSS": "1a2c5ef0a8fee1df7ac38f31747d8e4b92b6db13700f68d50531c33f86d1c23d",
+        "NVTK": "4eb5e7b66197a403f585f7f89c1e736c507c576a4d8937363b4363c0c79656e8",
+        "OGKB": "28fee66888b36d27f14554307ea1dbbe991a13bdd5552b9a5ff3f226a3dfc953",
+        "PHOR": "b14811464f7c95a58d25abbd977a9985d2ed94be2019139217f901360bd3db29",
+        "RTKM": "0796f638b7f4d218a8135ca016b5dbe87ade8674591bd94db96848f1a73ac91e",
+        "SBER": "1253307cad5e85f5e8355c5624b94d185b6ebd242c24d3de3eba34c9e94e2d35",
+        "TATN": "e346e15d00455b38eb7c005e53282e22b81026a1c0d13ae9532aead809910dca",
+        "VTBR": "8fcfa1e48297cfa34ccaf757e614096c1fd5fafca61ce64b76ae908cb4c53309"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": true,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -1.4468458355789209,
+      "removed_best5": 4,
+      "sdelok_vhodov_v_god": 0.664060342446838,
+      "sharpe_den": 0.0011928961136767244,
+      "sharpe_ew": 0.01894478435411489,
+      "sharpe_ew_252": 0.018936638740344295,
+      "skos": 2.582921168965848,
+      "vhodov": 79,
+      "without_best5": -0.17456743198620284,
+      "years": {
+        "2015": 0.1279475865494169,
+        "2016": -0.29458212184174465,
+        "2017": -0.030527855169573223,
+        "2018": 0.6609096397681189,
+        "2019": -0.4875548001895714,
+        "2020": -0.0022784375496323144,
+        "2021": 0.17226909224944342
+      }
+    },
+    "S6-3": {
+      "R1": -1.1391736031477475,
+      "R2": -0.9552493330851201,
+      "availability": {
+        "AFLT": {
+          "campaigns": 92,
+          "complete_hours": 16774,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 220,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16636
+          },
+          "raw_bars": 113965,
+          "standard_days": 1904
+        },
+        "ALRS": {
+          "campaigns": 100,
+          "complete_hours": 16823,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 234,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 32,
+            "valid": 16669
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "HYDR": {
+          "campaigns": 83,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 173,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16741
+          },
+          "raw_bars": 114198,
+          "standard_days": 1904
+        },
+        "IRAO": {
+          "campaigns": 181,
+          "complete_hours": 16423,
+          "day_reasons": {
+            "available": 1865,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 321,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16285
+          },
+          "raw_bars": 112486,
+          "standard_days": 1886
+        },
+        "LKOH": {
+          "campaigns": 104,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 177,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16742
+          },
+          "raw_bars": 114228,
+          "standard_days": 1904
+        },
+        "LSRG": {
+          "campaigns": 62,
+          "complete_hours": 11630,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 124,
+          "fit_reasons": {
+            "fewer_than120": 132,
+            "undefined_current_features": 234,
+            "valid": 11264
+          },
+          "raw_bars": 95506,
+          "standard_days": 1904
+        },
+        "MGNT": {
+          "campaigns": 120,
+          "complete_hours": 16877,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 232,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16739
+          },
+          "raw_bars": 114176,
+          "standard_days": 1904
+        },
+        "MOEX": {
+          "campaigns": 54,
+          "complete_hours": 16879,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 115,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16741
+          },
+          "raw_bars": 114214,
+          "standard_days": 1904
+        },
+        "MTLR": {
+          "campaigns": 207,
+          "complete_hours": 15136,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 466,
+          "fit_reasons": {
+            "fewer_than120": 123,
+            "undefined_current_features": 16,
+            "valid": 14997
+          },
+          "raw_bars": 102249,
+          "standard_days": 1904
+        },
+        "MTSS": {
+          "campaigns": 146,
+          "complete_hours": 16799,
+          "day_reasons": {
+            "available": 1874,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 263,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16661
+          },
+          "raw_bars": 113705,
+          "standard_days": 1895
+        },
+        "NVTK": {
+          "campaigns": 169,
+          "complete_hours": 16840,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 312,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16702
+          },
+          "raw_bars": 114076,
+          "standard_days": 1904
+        },
+        "OGKB": {
+          "campaigns": 174,
+          "complete_hours": 13305,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 328,
+          "fit_reasons": {
+            "fewer_than120": 127,
+            "undefined_current_features": 44,
+            "valid": 13134
+          },
+          "raw_bars": 97292,
+          "standard_days": 1904
+        },
+        "PHOR": {
+          "campaigns": 123,
+          "complete_hours": 13679,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 258,
+          "fit_reasons": {
+            "fewer_than120": 125,
+            "undefined_current_features": 102,
+            "valid": 13452
+          },
+          "raw_bars": 103770,
+          "standard_days": 1904
+        },
+        "RTKM": {
+          "campaigns": 73,
+          "complete_hours": 16739,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 167,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16601
+          },
+          "raw_bars": 113200,
+          "standard_days": 1904
+        },
+        "SBER": {
+          "campaigns": 86,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 182,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16742
+          },
+          "raw_bars": 114231,
+          "standard_days": 1904
+        },
+        "TATN": {
+          "campaigns": 145,
+          "complete_hours": 16858,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 291,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16720
+          },
+          "raw_bars": 114114,
+          "standard_days": 1904
+        },
+        "VTBR": {
+          "campaigns": 97,
+          "complete_hours": 16880,
+          "day_reasons": {
+            "available": 1883,
+            "undefined_or_nonpositive_AQ": 21,
+            "weekend_no_new_event": 5
+          },
+          "events": 177,
+          "fit_reasons": {
+            "fewer_than120": 122,
+            "undefined_current_features": 16,
+            "valid": 16742
+          },
+          "raw_bars": 114222,
+          "standard_days": 1904
+        }
+      },
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.2740869255008693,
+        "dolya_pribylnyh_dnej_pct": 0.28488730235589327,
+        "prosadka_pct": 1.7298902888927439,
+        "sharpe_ew": 1.5107852381365485
+      },
+      "dnej_v_pozicii": 2235,
+      "dohodnost_pct": -1.0141216243532167,
+      "dolya_pribylnyh_dnej_pct": 43.90791963534815,
+      "ekspoziciya_pct": 1.4371989763086372,
+      "kurtosis": 79.12961117855448,
+      "let": 6.997946611909651,
+      "mera": 1.7298902888927439,
+      "n_dnej": 1765,
+      "position_sha256": {
+        "AFLT": "04e46d540dd7a44a18023fc2d6dd4dd219108b6c197e9bbe95a3f73e2c05f4eb",
+        "ALRS": "999c73ca8b341fabf43e0fc58eb6128547c62ed842bef4a40315e993e24f7450",
+        "HYDR": "2750d1bb7a99e48e5e63044228552d30431a91564ecf238ab9dcf63c84f55af0",
+        "IRAO": "9c6167fa3af3ecf7ccadc26a6e9bf8d87ed654f29d887648821b768fe9114b4a",
+        "LKOH": "a4a1be2394cac7950c66f3c0a75334eec02901cd3bbe002d6d86843700b086ef",
+        "LSRG": "74a749a2ac20f0618fe0d969f66597d28d6af80724460044b771def707a6145c",
+        "MGNT": "4e0423edeba7edd1424ee3687136d1bb22cf9adaa7a77aee961784c56dd33a79",
+        "MOEX": "9045ea4ef2037bd1465341184eef8f6485f2efbc2be3f159f9e73f6d112b267b",
+        "MTLR": "2d9ff9811608262c06a48a72110250d1a2c116a5a95530d1321146997239c4ac",
+        "MTSS": "f12213b8756660dc4967918bf2e26c7daa4c2a5c66c874b5489637ec132dc6b4",
+        "NVTK": "22fe16ad6f3c7f74eccfd7045587ac702db8affac63fd90c434aa2a7619b92df",
+        "OGKB": "d8c82cd45ffb3b76e2482d4c5afb34dfbe9765eee100701469a5a41bc66e360c",
+        "PHOR": "32313db48a060d10c36d3205b574f0839b8e8dacc6111bf083ddfdc5b44212ef",
+        "RTKM": "005d98ed80ab113a98818211ad3ab40c950586a5d2d8d8fbf5485baec26f1d24",
+        "SBER": "039a353c31e1996a97d125bb2edd3be98359471e23b13a4df339686b744ede49",
+        "TATN": "8f5b96e20f2919eba24aa784d578be319e4b536ddf05efbec2940b8aa01b0717",
+        "VTBR": "183460ed2a8194c085a4597f25f10fd9e5b1ee004e427c80a2c3bdc5ec3f4acc"
+      },
+      "primary_screen": {
+        "conditions": {
+          "all_years>0": false,
+          "drawdown>=control": false,
+          "measure<=control": false,
+          "sharpe>=1.5": false,
+          "without_best5": false
+        },
+        "not_evaluated_yet": [
+          "correlations",
+          "neighbours",
+          "random_controls",
+          "second_parts_full_admission",
+          "additional12_stocks"
+        ],
+        "passed": false
+      },
+      "prosadka_pct": -12.830484357795896,
+      "removed_best5": 101,
+      "sdelok_vhodov_v_god": 16.94614747307374,
+      "sharpe_den": -0.0662549782072456,
+      "sharpe_ew": -1.0522175905612898,
+      "sharpe_ew_252": -1.0517651727382558,
+      "skos": -2.654818992661593,
+      "vhodov": 2016,
+      "without_best5": -2.8024780242825953,
+      "years": {
+        "2015": -1.4927136867021227,
+        "2016": -2.240025718201998,
+        "2017": -0.7891801570070762,
+        "2018": 0.38906156934260044,
+        "2019": -2.060807038703662,
+        "2020": -0.20455938665412401,
+        "2021": -2.816922794451105
+      }
+    }
+  },
+  "controls": {
+    "S5": {
+      "R1": 2.7678857474255802,
+      "R2": 2.776344313514235,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.1110304075133375,
+        "prosadka_pct": 0.6724860139013319,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 3977,
+      "dohodnost_pct": 3.0046042857538184,
+      "dolya_pribylnyh_dnej_pct": 51.38244244572909,
+      "ekspoziciya_pct": 3.600307930325733,
+      "frame_summary": {
+        "full_raw": {
+          "n_dates": 1765,
+          "right_mark": {
+            "AFLT": {
+              "close": 59.16,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "ALRS": {
+              "close": 122.34,
+              "position": 0.2,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "HYDR": {
+              "close": 0.7435,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "IRAO": {
+              "close": 0.0426,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "LKOH": {
+              "close": 6573.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5444.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "MOEX": {
+              "close": 153.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.9,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "NVTK": {
+              "close": 1719.4,
+              "position": 0.1,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5863.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "RTKM": {
+              "close": 86.63,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "SBER": {
+              "close": 293.49,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "TATN": {
+              "close": 502.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "VTBR": {
+              "close": 240.97500000000002,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            }
+          },
+          "sum_exposure": 63.54543497024914,
+          "sum_fees": 0.05106764705882353,
+          "sum_net": 0.2102606038162015
+        },
+        "legacy": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 4.2725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.1,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 60.98065916062993,
+          "sum_fees": 0.05106764705882353,
+          "sum_net": 0.21030680865069812
+        },
+        "normalized_standard": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 0.042725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.1,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 60.98065916062993,
+          "sum_fees": 0.05106764705882353,
+          "sum_net": 0.21030680865069812
+        },
+        "original_unmasked": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 4.2725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.1,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.2,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 60.98065916062993,
+          "sum_fees": 0.05106764705882353,
+          "sum_net": 0.21030680865069812
+        }
+      },
+      "kurtosis": 34.328375325683865,
+      "legacy_metrics": {
+        "R1": 2.767770207430418,
+        "R2": 2.729496259521665,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.10849434443465936,
+          "prosadka_pct": 0.7139979293911607,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 3974,
+        "dohodnost_pct": 3.005264548500292,
+        "dolya_pribylnyh_dnej_pct": 51.529026891676686,
+        "ekspoziciya_pct": 3.464810179581249,
+        "kurtosis": 34.116366091132846,
+        "let": 6.997946611909651,
+        "mera": 0.7139979293911607,
+        "n_dnej": 1760,
+        "prosadka_pct": -3.256596065843205,
+        "removed_best5": 104,
+        "sdelok_vhodov_v_god": 17.526149544324774,
+        "sharpe_den": 0.17197440788455998,
+        "sharpe_ew": 2.727312131496341,
+        "sharpe_ew_252": 2.7300090907807872,
+        "skos": 3.8159164414194415,
+        "vhodov": 2085,
+        "without_best5": 0.34252006605586033,
+        "years": {
+          "2015": 3.2361319824292636,
+          "2016": 4.069202606294136,
+          "2017": 1.90959020064811,
+          "2018": 1.5523878549520786,
+          "2019": 2.079048283110656,
+          "2020": 3.8727206249879385,
+          "2021": 1.8729336306221318
+        }
+      },
+      "let": 6.997946611909651,
+      "mera": 0.6724860139013319,
+      "n_dnej": 1765,
+      "normalized_standard_metrics": {
+        "R1": 2.7677702074304165,
+        "R2": 2.7294962595216674,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.10849434443465936,
+          "prosadka_pct": 0.7139979293911579,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 3974,
+        "dohodnost_pct": 3.0052645485002922,
+        "dolya_pribylnyh_dnej_pct": 51.529026891676686,
+        "ekspoziciya_pct": 3.464810179581249,
+        "kurtosis": 34.11636609113287,
+        "let": 6.997946611909651,
+        "mera": 0.7139979293911579,
+        "n_dnej": 1760,
+        "prosadka_pct": -3.2565960658432,
+        "removed_best5": 104,
+        "sdelok_vhodov_v_god": 17.526149544324774,
+        "sharpe_den": 0.17197440788456,
+        "sharpe_ew": 2.727312131496341,
+        "sharpe_ew_252": 2.7300090907807877,
+        "skos": 3.8159164414194424,
+        "vhodov": 2085,
+        "without_best5": 0.34252006605586094,
+        "years": {
+          "2015": 3.2361319824292636,
+          "2016": 4.069202606294139,
+          "2017": 1.9095902006481036,
+          "2018": 1.5523878549520747,
+          "2019": 2.079048283110662,
+          "2020": 3.8727206249879345,
+          "2021": 1.8729336306221374
+        }
+      },
+      "original_unmasked_reference": {
+        "R1": 2.767770207430418,
+        "R2": 2.729496259521665,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.10849434443465936,
+          "prosadka_pct": 0.7139979293911607,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 3974,
+        "dohodnost_pct": 3.005264548500292,
+        "dolya_pribylnyh_dnej_pct": 51.529026891676686,
+        "ekspoziciya_pct": 3.464810179581249,
+        "kurtosis": 34.116366091132846,
+        "let": 6.997946611909651,
+        "mera": 0.7139979293911607,
+        "n_dnej": 1760,
+        "prosadka_pct": -3.256596065843205,
+        "removed_best5": 434,
+        "sdelok_vhodov_v_god": 17.526149544324774,
+        "sharpe_den": 0.17197440788455998,
+        "sharpe_ew": 2.727312131496341,
+        "sharpe_ew_252": 2.7300090907807872,
+        "skos": 3.8159164414194415,
+        "vhodov": 2085,
+        "without_best5": 0.9440043794780741,
+        "years": {
+          "2015": 3.2361319824292636,
+          "2016": 4.069202606294136,
+          "2017": 1.90959020064811,
+          "2018": 1.5523878549520786,
+          "2019": 2.079048283110656,
+          "2020": 3.8727206249879385,
+          "2021": 1.8729336306221318
+        }
+      },
+      "position_sha256": {
+        "AFLT": "228ce8a7d3d3f70df2d6aa5bc410a4ffbf06a268ac011134f33d3cacb8a2055e",
+        "ALRS": "0a7415db78ae0ba131a6d7224db172d57a950089dde22e824ff694d23050b9ef",
+        "HYDR": "30f0be7788e0110d121ec5294ad97ae5f85cd00391594b55cccf243a7bc7d19d",
+        "IRAO": "ab4eac68f0b29919a7c866ff017f542f24829077444e42ec87f01b1e9592098b",
+        "LKOH": "34204396230a61d9930570d51ae2912455ec0798e85d487b0994a192594c4168",
+        "LSRG": "df52fa31f9500ed47fc0bd5e6a75cefd55d06decedceec76983e8903fbb341cc",
+        "MGNT": "0d8fcd0516257530a07044667249cfcaab5062040d15db7bb981b8828a63bb10",
+        "MOEX": "4b4adba03edaa2d5f7b605c38d097e5c11760e18245b1bac306c737f79dfaa43",
+        "MTLR": "f12e85129355c4d49b9eafb004359fcbde47323863bc2b8a26e13c203dcb42dd",
+        "MTSS": "10f6d0145b38f70052ed63991db6de5806e6f0b4bf9ea76c3d7a4a62bece4743",
+        "NVTK": "7e4f29f3f355b88ba118b0466f2c0adad18cfb666d1c412e99785e3eca2daf56",
+        "OGKB": "bb0b49066efa81edc4fc0315f0e21a5dada6d6aa7d3d1ee7bd9a12e8b145f30b",
+        "PHOR": "9553bf6abe1eb7a4859b43c21a632c543d063fc78db6900ec3438b8ef128d0cc",
+        "RTKM": "f3310a11ffb180731eac5d730be0a93b70bbf7b48482d5fac253df43c6c30b5c",
+        "SBER": "2b0f97cc916cbbc26ece5bd22d7670f9a9e99f3c90d5b7ad0eacb27c214692ce",
+        "TATN": "138afddf65f9a43e64f5d3b5de0c816ac068cf3e54769328c8e09186f46bd8d9",
+        "VTBR": "52703017a5a197034813f045fdf3b2e4fcc72ad2da1c7a98a1ae873d0b004dc6"
+      },
+      "prosadka_pct": -3.1777234264125305,
+      "removed_best5": 104,
+      "sdelok_vhodov_v_god": 17.526149544324774,
+      "sharpe_den": 0.1728744145617835,
+      "sharpe_ew": 2.745476715589664,
+      "sharpe_ew_252": 2.744296253858174,
+      "skos": 3.779830385513399,
+      "vhodov": 2085,
+      "without_best5": 0.33847896976114555,
+      "years": {
+        "2015": 3.2364929904901523,
+        "2016": 4.0696893624838015,
+        "2017": 1.910810406412223,
+        "2018": 1.5539596308928068,
+        "2019": 2.088845312566806,
+        "2020": 3.987270100696205,
+        "2021": 1.8663406159452598
+      }
+    },
+    "S6": {
+      "R1": 3.072597249589448,
+      "R2": 2.730813307726091,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.06906785254431767,
+        "prosadka_pct": 0.12446696801485711,
+        "sharpe_ew": 0.0
+      },
+      "dnej_v_pozicii": 1822,
+      "dohodnost_pct": 3.966848495916948,
+      "dolya_pribylnyh_dnej_pct": 57.15923385377889,
+      "ekspoziciya_pct": 3.501841752917279,
+      "frame_summary": {
+        "full_raw": {
+          "n_dates": 1765,
+          "right_mark": {
+            "AFLT": {
+              "close": 59.16,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "ALRS": {
+              "close": 122.34,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "HYDR": {
+              "close": 0.7435,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "IRAO": {
+              "close": 0.0426,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "LKOH": {
+              "close": 6573.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5444.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "MOEX": {
+              "close": 153.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.9,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "NVTK": {
+              "close": 1719.4,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5863.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "RTKM": {
+              "close": 86.63,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "SBER": {
+              "close": 293.49,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "TATN": {
+              "close": 502.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            },
+            "VTBR": {
+              "close": 240.97500000000002,
+              "position": 0.0,
+              "timestamp": "2021-12-30 23:40:00"
+            }
+          },
+          "sum_exposure": 61.80750693898993,
+          "sum_fees": 0.06158823529411766,
+          "sum_net": 0.27759793991960896
+        },
+        "legacy": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 4.2725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 59.26580716860429,
+          "sum_fees": 0.06152941176470589,
+          "sum_net": 0.2749149764818668
+        },
+        "normalized_standard": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 0.042725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 59.32915558489388,
+          "sum_fees": 0.06158823529411766,
+          "sum_net": 0.27759793991960924
+        },
+        "original_unmasked": {
+          "n_dates": 1760,
+          "right_mark": {
+            "AFLT": {
+              "close": 58.96,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "ALRS": {
+              "close": 122.8,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "HYDR": {
+              "close": 0.742,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "IRAO": {
+              "close": 4.2725,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LKOH": {
+              "close": 6570.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "LSRG": {
+              "close": 609.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MGNT": {
+              "close": 5441.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MOEX": {
+              "close": 153.18,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTLR": {
+              "close": 123.29,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "MTSS": {
+              "close": 298.6,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "NVTK": {
+              "close": 1720.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "OGKB": {
+              "close": 0.635,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "PHOR": {
+              "close": 5833.0,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "RTKM": {
+              "close": 87.22,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "SBER": {
+              "close": 293.62,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "TATN": {
+              "close": 500.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            },
+            "VTBR": {
+              "close": 241.5,
+              "position": 0.0,
+              "timestamp": "2021-12-30 18:40:00"
+            }
+          },
+          "sum_exposure": 59.26580716860429,
+          "sum_fees": 0.06152941176470589,
+          "sum_net": 0.2749149764818668
+        }
+      },
+      "kurtosis": 23.78617720616518,
+      "legacy_metrics": {
+        "R1": 3.0207034834180853,
+        "R2": 2.75342972389959,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+          "prosadka_pct": 0.11803541195558115,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 1818,
+        "dohodnost_pct": 3.9285092003130613,
+        "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+        "ekspoziciya_pct": 3.3673754073070596,
+        "kurtosis": 23.85260990483153,
+        "let": 6.997946611909651,
+        "mera": 0.11803541195558115,
+        "n_dnej": 1760,
+        "prosadka_pct": -5.254766436191232,
+        "removed_best5": 52,
+        "sdelok_vhodov_v_god": 8.792495167080917,
+        "sharpe_den": 0.1822671981281085,
+        "sharpe_ew": 2.8905436962592814,
+        "sharpe_ew_252": 2.8934020704690755,
+        "skos": 2.8989544192863135,
+        "vhodov": 1046,
+        "without_best5": 1.2394688339297912,
+        "years": {
+          "2015": 4.336727522979974,
+          "2016": 3.639517220055409,
+          "2017": 1.0472716735468393,
+          "2018": 2.584766995863322,
+          "2019": 2.6526685500651177,
+          "2020": 3.26476172976987,
+          "2021": 2.3778767725310153
+        }
+      },
+      "let": 6.997946611909651,
+      "mera": 0.12446696801485711,
+      "n_dnej": 1765,
+      "normalized_standard_metrics": {
+        "R1": 3.0730148036560103,
+        "R2": 2.75342972389959,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.0654354976613252,
+          "prosadka_pct": 0.11803541195558286,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 1820,
+        "dohodnost_pct": 3.9668484959169508,
+        "dolya_pribylnyh_dnej_pct": 57.38226044359463,
+        "ekspoziciya_pct": 3.3709747491416957,
+        "kurtosis": 23.833557264707668,
+        "let": 6.997946611909651,
+        "mera": 0.11803541195558286,
+        "n_dnej": 1760,
+        "prosadka_pct": -5.25476643619124,
+        "removed_best5": 52,
+        "sdelok_vhodov_v_god": 8.800900994200498,
+        "sharpe_den": 0.18412728801575645,
+        "sharpe_ew": 2.9200425372709127,
+        "sharpe_ew_252": 2.922930082022731,
+        "skos": 2.8968984511875946,
+        "vhodov": 1047,
+        "without_best5": 1.2494931564006202,
+        "years": {
+          "2015": 4.505572429620778,
+          "2016": 3.6395172200554056,
+          "2017": 1.047271673546832,
+          "2018": 2.584766995863314,
+          "2019": 2.6526685500651226,
+          "2020": 3.2647617297698655,
+          "2021": 2.377876772531017
+        }
+      },
+      "original_unmasked_reference": {
+        "R1": 3.0207034834180853,
+        "R2": 2.75342972389959,
+        "bumag_s_vhodami": 17,
+        "deviations": {
+          "dohodnost_pct": 0.0,
+          "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+          "prosadka_pct": 0.11803541195558115,
+          "sharpe_ew": 0.0
+        },
+        "dnej_v_pozicii": 1818,
+        "dohodnost_pct": 3.9285092003130613,
+        "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+        "ekspoziciya_pct": 3.3673754073070596,
+        "kurtosis": 23.85260990483153,
+        "let": 6.997946611909651,
+        "mera": 0.11803541195558115,
+        "n_dnej": 1760,
+        "prosadka_pct": -5.254766436191232,
+        "removed_best5": 52,
+        "sdelok_vhodov_v_god": 8.792495167080917,
+        "sharpe_den": 0.1822671981281085,
+        "sharpe_ew": 2.8905436962592814,
+        "sharpe_ew_252": 2.8934020704690755,
+        "skos": 2.8989544192863135,
+        "vhodov": 1046,
+        "without_best5": 1.2394688339297915,
+        "years": {
+          "2015": 4.336727522979974,
+          "2016": 3.639517220055409,
+          "2017": 1.0472716735468393,
+          "2018": 2.584766995863322,
+          "2019": 2.6526685500651177,
+          "2020": 3.26476172976987,
+          "2021": 2.3778767725310153
+        }
+      },
+      "position_sha256": {
+        "AFLT": "ab4d12920f76b7bdee0510888e64c142073eabd54bf2743bc8993698c86ecb56",
+        "ALRS": "c97373ae92a589de72907cf5ea7af9944d11784194a04da47153bd33e1cbf713",
+        "HYDR": "05559afd988facedd3d6c1bded0b1fe9702e3abe0066b2a9b11945c1917aeae2",
+        "IRAO": "0556e96af853fa8406ec7ba874f81d8ffebde5ebde8b06a160ed2a466d6be14d",
+        "LKOH": "ae1bfeaa6576a5f26f88ffca969229fd47bcf6c254cf1ce5be5ca7cd5d7b59f1",
+        "LSRG": "54d395df20773e854bcbd189ca1d1f654e8cc96ef766c63dc7c6d01c1db92501",
+        "MGNT": "b5c957aea723715d2bd09f73d2fee61cb8f8d1afa4ebee2380439f67435a2e17",
+        "MOEX": "74159a3acf9b4845ea771fc2f61339d671d50b519a6fa8380520d2692ee016aa",
+        "MTLR": "bf4df01c7d8f35913c72a4ab5a66fa0fd88cd5b8bfa27b253087dd93fbdf97f0",
+        "MTSS": "642365fddeccea4b4e1646884b4ccb3e217820b326b90df236cf96c4cdc9188e",
+        "NVTK": "bfad64f7f2266a3262773936fe579a47d04047f4f0a5ac72df6a5b47cde13b76",
+        "OGKB": "3131023ba5d780fdc67464e20378bc93bc8a863efee150a486f7ba20f2bc1aaf",
+        "PHOR": "2488ab316a03368af5d85f3153a399175f061585ace09fc4c69a25265b708736",
+        "RTKM": "36ee21b495d38a877ea0a2c23fb8e68dd25d749a8a8a4058864e6fced75ca073",
+        "SBER": "dc82808515895b261528c7eb274a3a0f699b7402c6b33bd52708505836d11951",
+        "TATN": "73eb4af8398d34aa034d16a22be9a2050e3babe008319212c060478ff6dd5fd8",
+        "VTBR": "0340f725722491542e7a1d2c6ae9a5268575a4e14765e495fd7d32d9542f2f70"
+      },
+      "prosadka_pct": -5.284994749669829,
+      "removed_best5": 52,
+      "sdelok_vhodov_v_god": 8.800900994200498,
+      "sharpe_den": 0.18328066988944386,
+      "sharpe_ew": 2.910741956088059,
+      "sharpe_ew_252": 2.9094904359167555,
+      "skos": 2.9050343619610315,
+      "vhodov": 1047,
+      "without_best5": 1.2414211037521121,
+      "years": {
+        "2015": 4.5057202759035695,
+        "2016": 3.6402883959368433,
+        "2017": 1.047861771516049,
+        "2018": 2.5845821074896143,
+        "2019": 2.6601764915923787,
+        "2020": 3.244466789554033,
+        "2021": 2.330698849558692
+      }
+    }
+  },
+  "provenance": {
+    "code_sha256": {
+      "docs/plany/diap/kartochki/C103.md": "79c40f95eeb2b54002eecfcbd3efc319c802fb02052414fe710b083bfc3017f4",
+      "docs/plany/diap/krugi/c100_reproduce.py": "8434dd99c83579c9f429efa4c50adf19b9f468d1bedcf188a41b255dd9577ac4",
+      "docs/plany/diap/krugi/c100_signals.py": "d2982a451c061235f7a2f770d901227b29ad5194377f6bae385af6f87cda5aa2",
+      "docs/plany/diap/krugi/c102_provenance.py": "413866543e7045234abdbea85ec956caf0ac72472dd52dd1edec98720240bff9",
+      "docs/plany/diap/krugi/c103_events.py": "9f177ab6d940c505ee90c1a7ac5a3463cc05f43e7feb4d053b11ed3138cba795",
+      "docs/plany/diap/krugi/c103_execution.py": "685c62c54852eb628433e504dddeb9235ba139aa7f7ee5a4ec1c786fae834370",
+      "docs/plany/diap/krugi/c103_inputs.py": "f80fa98b891c188538cacb8c989d6d9041eebe1bb8bab76f07643401a67a2736",
+      "docs/plany/diap/krugi/c103_models.py": "863f20b62f076b618ee129b001f95d944b328a6bd00e97a284b1dd5782063d35",
+      "docs/plany/diap/krugi/c103_reproduce.py": "8c4f38c4b43f6332d25d664a434c8911620328f07b2ba9550b8ceef91b4f1b38",
+      "docs/plany/diap/krugi/c103_unit_actions.json": "e802b2d7cfa52dcd7de5206b60aae9fd076a06c9bfd8d66bfababb43e6e7220c",
+      "docs/plany/diap/krugi/c103_units.py": "8c4686b2615ec0ad7e81bd7eae3c098d8203542e3340860bfcdbf769cc443f57",
+      "docs/plany/diap/krugi/irao_data_quality.md": "e868939d4b9f19f5c80702b473ce9b200d4605aa9c49414454f5a453bef9483f",
+      "scripts/diap/c_blok.py": "1fc0e9d121f6f60504ee03676fbf5810c39abfea2939df747e89d0df127f6f2d",
+      "scripts/diap/c_chast.py": "38625f3a79e4ea2a9910e008b1bcb5626d38ba9c5dd06f8c252dcf1c3f5c0e96",
+      "scripts/diap/c_dannye.py": "7ec6c0b77f224f2c0564c76b75142225498e8f5d74babe9c9e1eafbe6f28b0cb",
+      "scripts/diap/c_dividendy.py": "4b690af80e01b863d593436a52403d2304107a0c589492d075343116f78d71a7",
+      "scripts/diap/c_dvizhok.py": "928544c07ec24762715551fc6716e42cfe7ebe6ae76aa12722302048e6cbe3dd",
+      "scripts/diap/c_indeks.py": "aea7f9634410211d428e68e7e033cd097def3a96172d629f1d971cf0531aed71",
+      "scripts/diap/c_ispolnenie.py": "6b77eaf5e12a4f1219d3c87b9fb00eb87bb27baa8c8ff01635bbd2d2f3db8a05",
+      "scripts/diap/c_otbor.py": "22cff165130ebe4606fa803a2ec22e53d8009bfcaeb1100f0113ed03167be325",
+      "scripts/diap/c_otbor_bumag.py": "4df5590b018bd0bfcacd1bd9cbb3da46d3f53c4e489fa3d0aa2d0a90733dd7d5",
+      "scripts/diap/c_pokazateli.py": "2aeb7e137947fa7a7401b17d26e729747ceedbf930ae1b0635d7a7a09082fe5c",
+      "scripts/diap/c_portfel.py": "9d6cfebb863c31aec1d66edff9c13aa3a1c71ce893bfb509608c50e8ae1927f4",
+      "scripts/diap/c_posle.py": "84a552b7d40f56399c54ac2009cbdb87b7cc756a626a0f0867419956615eb650",
+      "scripts/diap/c_predel_dnya.py": "cb92ddfc5f9601660552df00d5ca06d9d8b528b230fd5174eff7f0c721f8fada",
+      "scripts/diap/c_progon.py": "e3845ba4e7bfff243b8b4e4587c76f8f164cd71df499d8614e09d0632dca7303",
+      "scripts/diap/c_propuski.py": "d65365acc7102c2e78bae8e022a999a108a8e0a3bd45f2b7cf228c1779cc7b26",
+      "scripts/diap/c_reestr.py": "824268d5859419827508cec658e3fd9f39ab9466619706ad4e9c19520a7ddef7",
+      "scripts/diap/c_ryad_signala.py": "0547485cc220580bea8742f7bd311c43c129b53e1690c8a983770a18465ec370",
+      "scripts/diap/c_signaly.py": "a69c46e99208a3d9c4c24bc1a03b6c19d1bde057348da00954cb58a9b02f0231",
+      "scripts/diap/c_stress.py": "a59cfcae87f5efa722b773c8d298b273e70a408820d067c4686cd1fda944fee2",
+      "scripts/diap/c_urovni.py": "916fe265f61f8c601aec6f5a58255615ef5aefdec8435e76f04efcf3d2bfa84e",
+      "scripts/diap/c_urovni_dop.py": "c87cdde598ad799eac02382373b6303b9789dabf05daf0c83b4f11a101e59913",
+      "scripts/diap/c_variant.py": "82dab914015632296b5041e20dd9b971a7e76148c7b685967a9658e857b256ff",
+      "scripts/diap/c_ves_atr.py": "bf8ed3c560b99724a5051d965d78967846d0947aabe8b756c54770a948a09355",
+      "scripts/diap/c_vyhod_plyus.py": "7b589942fc3762b34568d932f4a1fd85fc0425339d600cc3e663b0b3d851f955",
+      "scripts/diap/c_vyhod_rost.py": "66ac2987de26c81a01fca5820ac2336a26bcb080ca008e2be9ddcc18fdafc0b3"
+    },
+    "control_descriptors": {
+      "S5": {
+        "derzhat_dnej": 1,
+        "filtr_obem": 2.0,
+        "okno_vhoda": [
+          "11:00",
+          "17:50"
+        ],
+        "perenos": true,
+        "podtverzhdenie": true,
+        "portfel": [
+          {},
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            }
+          },
+          {
+            "vhod_s": "18:00"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:00"
+          },
+          {
+            "vhod_s": "18:30"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:30"
+          },
+          {
+            "okno_vhoda": [
+              "11:00",
+              "15:00"
+            ],
+            "vhod_s": "18:30"
+          },
+          {
+            "okno_vhoda": [
+              "11:00",
+              "15:00"
+            ],
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "vhod_s": "18:30"
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "urovni": [
+              "R2"
+            ]
+          },
+          {
+            "otbor_bumag": {
+              "min_mes": 6,
+              "okno_mes": null,
+              "porog": 0.0,
+              "shag": "kvartal"
+            },
+            "urovni": [
+              "R2"
+            ],
+            "vhod_s": "18:30"
+          }
+        ],
+        "propusk_indeks": {
+          "rost_pct": 1.5
+        },
+        "rezhim": "proboj",
+        "storony": "long",
+        "strategiya": "S5",
+        "tf": "M10",
+        "urovni": [
+          "R3"
+        ],
+        "vremya_vyhoda": "10:30",
+        "vyhod_uroven": false
+      },
+      "S6": {
+        "cel_atr": null,
+        "derzhat_dnej": 1,
+        "dopusk_bumagi": null,
+        "filtr_obem": 3.0,
+        "filtr_rynok": null,
+        "filtr_shirina": null,
+        "filtr_trend": null,
+        "maks_barov": null,
+        "okno_vhoda": [
+          "11:00",
+          "17:00"
+        ],
+        "otkl_atr": 0.6,
+        "perenos": true,
+        "razmer": 1.0,
+        "rezhim": "proboj",
+        "rynok_sma": 200,
+        "stop_atr": null,
+        "storony": "long",
+        "strategiya": "S6",
+        "tf": "M10",
+        "top_n": 3,
+        "trend_sma": 200,
+        "v": 1,
+        "ves": "1/17",
+        "vhod_s": "18:00",
+        "vremya_vyhoda": "10:10",
+        "vtoroe": {
+          "opisanie": {
+            "cel_atr": null,
+            "derzhat_dnej": null,
+            "filtr_obem": 2.0,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "10:00",
+              "17:00"
+            ],
+            "otkl_atr": 1.0,
+            "perenos": false,
+            "rezhim": "otskok",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "trend_sma": 200,
+            "v": 1,
+            "vremya_vyhoda": "18:00",
+            "vwap": "den",
+            "vyhod_uroven": true
+          },
+          "ves_pervogo": 1.0
+        },
+        "vwap": "den",
+        "vybor": null,
+        "vyhod_uroven": false
+      }
+    },
+    "full_market": "2c2ab4c372991415185c8e9806c2d4ee1f7c58b71bc31dbad0a5fd957a228c4a",
+    "numpy_version": "2.0.2",
+    "original_standard_market": "980f386c4d4e98e7496d4f6b27c6f0d2994ebf8d1f15ae66dce7ed7e0fac133b",
+    "pandas_version": "2.3.3",
+    "selected_sources": {
+      "index_bars": "53a1ab61a2b74844e362624b67ee3faf76090f2771de8616ac43343b4f195928",
+      "index_days": "4811fb8dc0ce8c888cb64bdbe8fb646ed45a0faa2c7c9f36bd430f9d10d3872f",
+      "normalized_dividends": "97c881262dca2b2a1302acc38f7e39ee8010505fab726383f524bb97d8a97954",
+      "normalized_raw": "aad0140cb4d44e3505a874134a6557254df4d0cef9841702496d0d6bc7dce76e",
+      "original_dividends": "4321a1c174c8a65256c0570155eeab7973b3cef64a938e2888fdcaa228cda55d",
+      "original_raw": "ef8b41e866ac24adc2dc0f634912250c53c14032be501816a446916cd7148b65",
+      "rate": "751a172a0dc14fa41ad2b93c86551eda49d5502dc18e19b29c2649fd998c7cf2",
+      "unit_actions": "4249e6e719ee5a0e88f7376eb0a904be32f79f33c25935daca6b3756a57fceb2"
+    },
+    "serialization": "schema/index/order/values pandas hash uint64 little-endian",
+    "standard_market": "9cec4442d3449e6f355519bcd2851839897ff219cb7b12fa077da089d935757a"
+  },
+  "window": [
+    "2015-01-01",
+    "2021-12-30"
+  ]
+}

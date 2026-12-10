@@ -31,7 +31,41 @@ mockedcontract без goal_csv. Checker дополнил фикстуры;
 ## G4 — Исторический запуск отдельно разрешён
 CHECK: ручной: frozen JSON закоммичен, parent повторил синтетику и разрешил историю.
 EXPECT: до разрешения ноль вызовов рынка/контролей/fit.
-EVIDENCE: pending; в текущем листе история не запускалась.
+EVIDENCE: parent разрешил первый author run после личных105PASS
+и preparePASS; implementation/finalJSON commit87301a010,
+исходная предзапись6a096e5e7. Разрешены ровно20callbacks,
+normalized-real2015-STANDARD, без новых точек и V.
+
+## G5 — Единственный полный author RUN завершён
+CHECK: `python3 docs/plany/diap/krugi/unit_replay_reproduce.py --run --out data/run/diap_unit_replay_author_01`
+EXPECT: 18 фиксированных центров+2контроля,20SUCCESS, exit0.
+EVIDENCE: exit0, PID44615/session65863 завершены; run_id
+028c35b5519242059f2f359034fb7d09. outcomes.jsonl содержит
+20START/20SUCCESS,0ERROR/INTERRUPTED,20уникальныхattempt_id.
+Рынок/правила повторно после этого не считались.
+
+## G6 — Saved-only артефакты и учёт
+CHECK: `python3 docs/plany/diap/krugi/unit_replay_reproduce.py --verify-artifacts data/run/diap_unit_replay_author_01`
+EXPECT: ARTIFACT PASS20 без вычисления истории.
+EVIDENCE: встроенный CHECK и один отдельный saved-only CHECK:
+exit0, `ARTIFACT PASS: 20 evaluations; no historical computation`.
+Saved-only сверка CSV/outcomes:20уникальных author вызовов,
+по10в cel/prosmotry_unit_replay_C100_102_S5.csv/S6.csv;
+все20attempt_id CSV точно равны множествуSTART данногоrun_id.
+START+SUCCESS не считаются двумя просмотрами.
+Метка CSV fixed-rule replay — диагностические повторы,
+не новые гипотезы; независимые вызовы будут отдельными строками.
+
+RUN output: data/run/diap_unit_replay_author_01/result.json,
+SHAee84adae2c18473587784e4d6c784b531b564e8601ec9f689761e14212abf04c.
+Отчёт report.md рядом, таблицы<=60знаков.
+Ниодин из18центров не прошёл первичные условия на author счёте;
+это ещё не независимый итог. Соседи/настройки/V не запускались.
+Пара отбора,39открытий иOOSкруга8 не переопределены.
+git diff --exit-code87301a010 по4source, frozenJSON,
+c103_units/actionfacts иgoalCSV — exit0; во время RUN не менялись.
+Авторские гейты закрыты6/6; полный independent replay ещё ждёт
+своего разрешения/гейта у checker, не объявлен выполненным здесь.
 
 ## Исправление metadata до истории
 

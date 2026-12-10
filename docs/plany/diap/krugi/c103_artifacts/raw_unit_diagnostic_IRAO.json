@@ -1,0 +1,43 @@
+{
+  "kind": "bounded source-unit diagnostic, not strategy evaluation",
+  "ticker": "IRAO",
+  "source": "moex_discovery/data/final_v6/candles_10m/stocks/IRAO.parquet",
+  "predicate": "2014-11-01 <= timestamp < 2015-02-01",
+  "bars_selected": 2149,
+  "first_bar": "2014-11-03 10:00:00",
+  "last_bar": "2015-01-30 18:30:00",
+  "strategy_positions_computed": false,
+  "ols_fitted": false,
+  "profits_or_admission_computed": false,
+  "corporate_primary_proof": "pending research; no adapter applied",
+  "crossing_hourly_gross_label": {
+    "feature_hour": "2014-12-18 17:00:00",
+    "entry_timestamp": "2014-12-18 18:00:00",
+    "entry_open": 0.00715,
+    "exit_timestamp": "2015-01-20 10:10:00",
+    "exit_open": 0.7801,
+    "gross_log_price_label": 4.692309759888351,
+    "illustration_only_subtract_log100": 0.08713957390025939,
+    "factor100_not_estimated_from_price_ratio": true
+  },
+  "phase_and_standard_history_diagnostics": [
+    {
+      "day": "2015-01-20",
+      "raw_previous_close": 0.0071,
+      "raw_opening_vwap": 0.7849736696466582,
+      "raw_N": 4.705555391321207,
+      "previous_standard_atr20": 0.0006052999999999998,
+      "previous_standard_volume_median20": 8988800000.0
+    },
+    {
+      "day": "2015-01-21",
+      "raw_previous_close": 0.7615,
+      "raw_opening_vwap": 0.7755482156635802,
+      "raw_N": 0.01827998199610369,
+      "previous_standard_atr20": 0.041983349999999996,
+      "previous_standard_volume_median20": 8988800000.0
+    }
+  ],
+  "interpretation": "Hourly gross labels, phase N and past TR/ATR mix corporate share units. Volume Q0 and DPS must use the same confirmed units as OHLC. The illustration is not a chosen normalization, model result or strategy return.",
+  "historical_strategy_run_status": "blocked pending primary corporate fact, immutable unit contract and parent authorization"
+}

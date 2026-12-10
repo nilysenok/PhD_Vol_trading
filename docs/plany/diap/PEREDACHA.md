@@ -1,5 +1,42 @@
 # Файл передачи: S5 и S6, работа до цели (блок владельца Д-027). Обновляется после каждого круга
 
+## CHECKPOINT 11.12.2026 01:14 — C103 и unit replay закрыты
+
+C103:8/8authorSUCCESS, все6центров первично отказаны;
+независимые102+34позиции/метрики/aux/trace PASS7,11e−15.
+BOOK-only6/6 PASS, отдельные journals сохранены.
+Parent лично c103_verify_saved.py --check exit0,
+лог /tmp/diap_c103_parent_saved_check.log. Коммит
+результатов готовится; никаких повторных OLS --check.
+ГраницыlegacychildW5/goalCSV/controlarrays отражены
+вverifier, отсутствующиепервичныеfiles не восстановлены.
+
+Unit replay18:20author+20ownSUCCESS,0проходов;
+maxΔ2,14e−14,1746artifactSHA. Parent saved-only
+compare PASS, author --verify-artifacts PASS20.
+Source87301a010, сравнение без третьей истории.
+УчётCSVпо20строкS5/S6, изних10author+10own.
+krugi/unit_replay_report.md — копия исходногоreport.
+
+Тяжёлые исторические процессы обеих задач завершены.
+C104 pureimplementation/tests: автор c101_design,
+checker c99_check; история0, требуется fullsynthetic
+и отдельный parentGO. Пойманные lifecycle/rate/rank
+недочёты исправляются ДО истории, модели не считались.
+
+S5/1734 prepare03 PUREPASS: exactfrozen35blobs,
+engineSHA808f99, база+21описание. RoutingUNAPPROVED,
+реальныхlinks/.git/пропусков/guard/R/V не было.
+Автор c99_research, checker c100_102_audit изучает
+маршрутизацию/nativecallback и selected-only reader.
+Ошибкиprepare01/02 сохранены, рынок не читался.
+
+Цель ещё не достигнута; новаяV не открыта, всего39.
+Пара1734/355 и единственный OOSкруг8 прежние.
+Продолжать104 иследующие без ожидания владельца.
+
+Ниже — исторические checkpoints, не текущие запуски.
+
 ## LIVE 11.12.2026 — C103 уже запущен, не повторять
 
 Parent и свежий аудитор:49 synthetic PASS до истории.

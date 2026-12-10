@@ -1,0 +1,18 @@
+{
+  "purpose": "fixed eighteen-rule diagnostic; original results and OOS unchanged",
+  "code_commit": "87301a010",
+  "view": "NORMALIZED_REAL2015_STANDARD",
+  "author_calls": 20,
+  "independent_calls": 20,
+  "successful_calls": 40,
+  "primary_admissions": 0,
+  "independent_artifacts_verified": 1746,
+  "max_absolute_difference": 2.1316282072803006e-14,
+  "shared_boundary": "legacy E control signals; independent cut/book/weighted child W5",
+  "files": {
+    "data/run/diap_unit_replay_author_01/result.json": "ee84adae2c18473587784e4d6c784b531b564e8601ec9f689761e14212abf04c",
+    "data/run/diap_unit_replay_author_01/inputs.json": "137b73b5c5fc7345367dfd60078344025daaabf0ec00b3db0f03c899f1de0f36",
+    "data/run/diap_unit_replay_independent_01/independent.json": "8ec8ac90ca480035e1034dca305ed6bd6d9fb2830001628efc736ee592ac385e",
+    "data/run/diap_unit_replay_independent_01/artifact_manifest.json": "e0720ed1c655768613b88bdb5fd1d7efa07886b93b0491084e297cdb7a85b258"
+  }
+}

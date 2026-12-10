@@ -1,9 +1,11 @@
 # Fixed replay18: независимый проверяющий
 
-Передача: полный own исторический20-call пересчёт ещё не разрешён
-и не запускался. Ни результаты unit replay, ни достижения целей
-не заявляются. Pre-run GO после коммита frozen JSON/кода/уточнений
-и отдельного разрешения parent; ворота/V этим не разрешаются.
+Полный независимый fixed replay завершён после разрешения parent
+на frozen87301a010:20calls,20SUCCESS,0ошибок; первичный допуск
+не прошёл ни один из18центров. Все18пересчитаны, не subset8.
+Максимальное расхождение метрик с автором2,1316282072803006e−14.
+Это NORMALIZED_REAL2015_STANDARD, а не переопределение RAW/OOS.
+Разница с RAW включает units И real-start, не изолированный unit-effect.
 
 Последний личный CHECK:
 `python3 -m pytest tests/diap/test_unit_replay_adapter.py -q`
@@ -46,7 +48,7 @@ legacyE не заявляется. Их causalcut, денежная книга/�
 Основной netfees — aggregate; W5 S5 — childtrades с долями.
 Взаимозачёт комиссий сверяется явным тождеством, не замалчивается.
 
-Own runner сохраняет20отдельныхattempt_id/START/outcomes и
+Own runner сохранил20отдельныхattempt_id/START/outcomes и
 артефакты; read-only авторский ответ открывается после собственных
 вычислений. Сравниваются все bar timestamps/poz, C100/101сигналы,
 C102ledger/campaign cap/entry, дни/серии, controlcomponent paths,
@@ -54,11 +56,33 @@ C102ledger/campaign cap/entry, дни/серии, controlcomponent paths,
 Selected input hashes должны совпасть; исходники/source closure
 и own market повторно проверяются после вычислений.
 
-Parent повторяет оба CHECK. После разрешения:
-`python3 docs/plany/diap/krugi/unit_replay_reproduce.py --run --out data/run/diap_unit_replay_author_01`
-Позже, только по отдельному разрешению и свободному слоту:
-`python3 docs/plany/diap/krugi/unit_replay_independent.py --author data/run/diap_unit_replay_author_01/result.json --out data/run/diap_unit_replay_independent_01`
-Оба каталога должны быть новыми. История не скрывается под --check.
+Сохранено1746хэшированных независимых артефактов в
+`data/run/diap_unit_replay_independent_01/`; отдельный saved-only
+CHECK всех хэшей/20outcomes/20CSVSTART выполнен,exit0.
+Дополнительный saved-only учёт подтвердил40разныхattempt_id:
+20author+20own, без пересечения и дубликатов; в каждом S5/S6 CSV
+ровно20строк:10author+10own. Все40исходов SUCCESS.
+ManifestSHA256:
+`e0720ed1c655768613b88bdb5fd1d7efa07886b93b0491084e297cdb7a85b258`.
+GoalCSV SHA2562894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0
+совпал. Авторский --verify-artifacts отдельно дал PASS20.
 
-Гейты закрыты3из4; G4 ожидает разрешённой истории. Старые
+Parent может повторить сверку без новой истории:
+
+```python
+import sys,json,hashlib
+from pathlib import Path
+sys.path.insert(0,'docs/plany/diap/krugi')
+import unit_replay_independent as R
+own=Path('data/run/diap_unit_replay_independent_01')
+author=Path('data/run/diap_unit_replay_author_01')
+data=json.loads((own/'independent.json').read_text())
+reference=json.loads((author/'result.json').read_text())
+delta=R.compare(data,reference,author)
+for path,sha in json.loads((own/'artifact_manifest.json').read_text()).items():
+    assert hashlib.sha256((own/path).read_bytes()).hexdigest()==sha
+print('PASS saved-only independent comparison',delta)
+```
+
+Гейты закрыты4из4. Старые
 JSON/OOS/39открытий/движок/C103 не менялись проверяющим.
