@@ -1,0 +1,1 @@
+{"results": [{"trades": 1273, "children": 20, "bars": 28679, "removed_best5": 7, "activation": {"past_excluded": 262, "mixed_admission_periods": 24, "growth_changed_bars": 571, "relative_nonidentity": 28662, "fractional_bars": 818, "netting_saving": 0.0003330000000000069}}], "warm_exact": true, "synthetic_only": true}

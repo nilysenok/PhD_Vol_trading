@@ -1,8 +1,12 @@
 <!-- LIVE CHECKPOINT 11.12.2026 02:38:35 +0300 -->
 C105: final frozen CHECK 2234 PASS; targeted102 PASS.
 79+8 SHA совпали; proof e25de57a6ce98b7c5156e2a942db3cc923b0f39c67591187d1d1e7a0d7849eb4.
-Следующий шаг после коммита — author/independent R-run,
-8 вызовов каждому, без V. Цель не достигнута.
+Коммит реализации a64c302b8. Явный ROOT_GO выдан обоим.
+Author RUN стартовал PID56205, durable control_S5 START есть.
+Output data/run/diap_c105_author_01; independent отдельный.
+8 вызовов каждому, только разработка, без V.
+Parent R_ONLY synthetic82 идёт отдельно, истории там нет.
+Цель не достигнута; следующий круг C106 проектируется.
 
 # Файл передачи: S5 и S6, работа до цели (блок владельца Д-027). Обновляется после каждого круга
 
