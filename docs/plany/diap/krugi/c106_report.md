@@ -126,4 +126,5 @@ rtol=0. Максимальная ошибка main/AUX/массивов:
 Новый артефакт: data/run/diap_c106_postcheck_01.
 Исходные OUT/source49 не изменены; повторного R нет.
 Общий N/DSR здесь не оценивался: его обновляет ROOT.
-C105 saved matching остаётся отдельной задачей.
+C105 saved matching закрыт: ROOT PASS.
+См. [итог C105](c105_report.md).

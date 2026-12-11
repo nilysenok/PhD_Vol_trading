@@ -169,4 +169,5 @@ No claim of target achievement. N/DSR delegated to root overall package.
 krugi/c106_report.md tables/lines<=60; krugi/c106_evidence.json includes
 exact metrics/primaryconditions/postcheck/filesSHA and dependency boundary.
 This final state supersedes earlier chronological PENDING/pre-R markers.
-C105 frozen source unchanged; its saved matching separate pending task.
+C105 frozen source unchanged; saved matching closed ROOT PASS;
+see krugi/c105_report.md (status metadata refresh only).

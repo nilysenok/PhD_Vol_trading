@@ -1913,3 +1913,24 @@ SIGTERM, exit143: CHECK НЕ PASS. Было временно4historicaljobs,
 для поправки принят верхний предел всего eligible currentSHA
 набора, отдельные CSV с маркировкой upperbound, не actualSUCCESS.
 Ни thresholds, ни тесты, ни порядок выбора не меняются.
+
+## Д-153 — 2026-12-11T05:03:32+03:00 — saved counts и cold-start
+
+Root лично45 fake PASS нового saved-only packet helper; старый
+генератор/registryCHECK не используется. SourceSHA0d028d89...
+проверен; после коммита разрешаю plan/verify и отдельный apply
+с архивом/byteproof, только N/DSR из saved otchet. Финансовые
+цифры/17бумаг/годы/устойчивость вне scope побайтно неизменны.
+C106: обновлён только статус завершённой сверкиC105 и связанные
+SHA, финансовые metrics/results/source49 не изменены.
+C108: независимый structuralNO-GO до R. RECOVERY fresh919/933,
+ACCEPT970/966 из priorC107author2015, все<1000; pool108 не может
+добавить rows. Нет2015fit/позиции, annualSh0 нарушает all_years>0.
+Это доказательство недопуска, не измеренные метрикиC108.
+R108 окончательно запрещён; onlyexperimental synthetic завершать
+разрешено, пороги1000/leaf100/старые тесты неизменны.
+Умолчание для новой C109 ДО prereg: cold-only rescue1июля, если
+Jan1head/group cold_train; strict past labels, min1000 не снижен,
+validJan1/error/undefined не спасать. Active entrysnapshot сохранять.
+Связь решения с прошлой разработкойC107 раскрыта; это не новая
+премия. Draft473строки передан freshsemantic до source/fit/R.

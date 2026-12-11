@@ -390,16 +390,16 @@
       "bytes": 34260
     },
     "docs/plany/diap/krugi/c106_report.md": {
-      "sha256": "7f7e4a34078d973f3627ed30293d89a1362cd25948832dd5c2594d05fd49657f",
-      "bytes": 6846
+      "sha256": "37a997a7976ebf5d17d17f0ea16e724cfd16ae4f14036114e60db9b31a1890c3",
+      "bytes": 6858
     },
     "docs/plany/diap/krugi/c106_verdict.md": {
       "sha256": "c4679bd10b251cf560cdec66737bc2298cd637c6f3cc40567ede2f41d353fb76",
       "bytes": 3317
     },
     "docs/plany/diap/state/c106_check_GATES.md": {
-      "sha256": "4e420469ea3e147133fc0fdbb2dcf5546c8db6563a6b2334cc7f4acab34b0033",
-      "bytes": 11111
+      "sha256": "fca22abbb4dbc99b563de0da50a99a88d894cd6c360af7af50fe4fa32ee22444",
+      "bytes": 11159
     }
   },
   "root_operational_commit": "64e43fcaf",
