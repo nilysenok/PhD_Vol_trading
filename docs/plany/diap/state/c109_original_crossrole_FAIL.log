@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_run.py", line 121, in <module>
+    main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_run.py", line 116, in main
+    result=saved_compare(args.out,args.author)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_compare.py", line 38, in compare
+    author=verify(author_out)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_stage.py", line 109, in verify
+    report=verify_candidate(tables,name,policy_years=years,source_end=None if provenance.get('synthetic') is True else '2021-12-30')
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_saved.py", line 19, in verify_candidate
+    _integer_schema(tables)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_saved.py", line 44, in _integer_schema
+    exact(value)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/krugi/c109_independent_saved_models.py", line 26, in exact
+    raise ValueError('model JSON integer changed/coerced')
+ValueError: model JSON integer changed/coerced

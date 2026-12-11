@@ -1,0 +1,309 @@
+.FF.FFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+______ test_sparse17_execution_publication_parquet_integer_parameter[13] _______
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-310/test_sparse17_execution_public1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c26f2b0>
+populated = 13
+
+    @pytest.mark.parametrize('populated',[0,13,16,17])
+    def test_sparse17_execution_publication_parquet_integer_parameter(tmp_path,monkeypatch,populated):
+        def forbidden(*args,**kwargs):
+            raise AssertionError('No fit or ETL is permitted in publisher regression')
+        import c109_models,c109_ridge,c109_training,c105_inputs
+        for module,names in ((c109_models,['fit_integer']),(c109_ridge,['fit_ridge']),
+                (c109_training,['fit_cutoff','train_schedule']),(c105_inputs,['load_markets'])):
+            for name in names:monkeypatch.setattr(module,name,forbidden)
+        executed=sparse_execution(populated)
+        campaigns=pipeline.execution_tables(executed)['campaigns']
+        path=tmp_path/'campaigns.parquet';campaigns.to_parquet(path,index=False)
+        saved=pd.read_parquet(path)
+        assert len(saved)==populated
+        if not populated:
+            assert saved.empty
+            return
+        assert set(saved.ticker)==set(TICKERS[:populated])
+        assert saved.parameter.eq(150000).all()
+>       assert all(isinstance(v,numbers.Integral) and not isinstance(v,bool)
+                   for v in saved.parameter), 'campaigns.parameter must retain integer schema after sparse concat'
+E       AssertionError: campaigns.parameter must retain integer schema after sparse concat
+E       assert False
+E        +  where False = all(<generator object test_sparse17_execution_publication_parquet_integer_parameter.<locals>.<genexpr> at 0x10c252a50>)
+
+tests/diap/test_postcheck_c109_parameter.py:64: AssertionError
+______ test_sparse17_execution_publication_parquet_integer_parameter[16] _______
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-310/test_sparse17_execution_public2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106e89d00>
+populated = 16
+
+    @pytest.mark.parametrize('populated',[0,13,16,17])
+    def test_sparse17_execution_publication_parquet_integer_parameter(tmp_path,monkeypatch,populated):
+        def forbidden(*args,**kwargs):
+            raise AssertionError('No fit or ETL is permitted in publisher regression')
+        import c109_models,c109_ridge,c109_training,c105_inputs
+        for module,names in ((c109_models,['fit_integer']),(c109_ridge,['fit_ridge']),
+                (c109_training,['fit_cutoff','train_schedule']),(c105_inputs,['load_markets'])):
+            for name in names:monkeypatch.setattr(module,name,forbidden)
+        executed=sparse_execution(populated)
+        campaigns=pipeline.execution_tables(executed)['campaigns']
+        path=tmp_path/'campaigns.parquet';campaigns.to_parquet(path,index=False)
+        saved=pd.read_parquet(path)
+        assert len(saved)==populated
+        if not populated:
+            assert saved.empty
+            return
+        assert set(saved.ticker)==set(TICKERS[:populated])
+        assert saved.parameter.eq(150000).all()
+>       assert all(isinstance(v,numbers.Integral) and not isinstance(v,bool)
+                   for v in saved.parameter), 'campaigns.parameter must retain integer schema after sparse concat'
+E       AssertionError: campaigns.parameter must retain integer schema after sparse concat
+E       assert False
+E        +  where False = all(<generator object test_sparse17_execution_publication_parquet_integer_parameter.<locals>.<genexpr> at 0x106d84580>)
+
+tests/diap/test_postcheck_c109_parameter.py:64: AssertionError
+_________ test_parameter_publication_rejects_noncanonical_values[0.5] __________
+
+bad = 0.5
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_________ test_parameter_publication_rejects_noncanonical_values[nan] __________
+
+bad = nan
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_________ test_parameter_publication_rejects_noncanonical_values[inf] __________
+
+bad = inf
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_________ test_parameter_publication_rejects_noncanonical_values[-inf] _________
+
+bad = -inf
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_________ test_parameter_publication_rejects_noncanonical_values[True] _________
+
+bad = True
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+________ test_parameter_publication_rejects_noncanonical_values[150000] ________
+
+bad = '150000'
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_ test_parameter_publication_rejects_noncanonical_values[9223372036854775808] __
+
+bad = 9223372036854775808
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_ test_parameter_publication_rejects_noncanonical_values[-9223372036854775809] _
+
+bad = -9223372036854775809
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+__ test_parameter_publication_rejects_noncanonical_values[9007199254740992.0] __
+
+bad = 9007199254740992.0
+
+    @pytest.mark.parametrize('bad',[.5,np.nan,np.inf,-np.inf,True,'150000',2**63,-2**63-1,float(2**53)])
+    def test_parameter_publication_rejects_noncanonical_values(bad):
+        # Validate BEFORE shared scalar inference can conceal bool or numeric-string origin.
+        frame=pd.DataFrame({'parameter':pd.Series([150000,bad],dtype=object)})
+        with pytest.raises((ValueError,TypeError,OverflowError)):
+>           publication.persisted(frame)
+E           Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>, <class 'OverflowError'>)
+
+tests/diap/test_postcheck_c109_parameter.py:73: Failed
+_______ test_parameter_publication_integral_float_and_nullable_readback ________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-310/test_parameter_publication_int0')
+
+    def test_parameter_publication_integral_float_and_nullable_readback(tmp_path):
+        frame=pd.DataFrame({'parameter':pd.Series([150000,150000.,None,pd.NA],dtype=object)})
+>       path=tmp_path/'parameter.parquet';publication.persisted(frame).to_parquet(path,index=False)
+
+tests/diap/test_postcheck_c109_parameter.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/plany/diap/krugi/c109_persistence.py:15: in persisted
+    out = base_persisted(frame)
+docs/plany/diap/krugi/c107_persistence.py:37: in persisted
+    out[column] = scalar_column(out[column])
+docs/plany/diap/krugi/c107_persistence.py:62: in scalar_column
+    return series.astype('float64')
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py:6665: in astype
+    new_data = self._mgr.astype(dtype=dtype, copy=copy, errors=errors)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/internals/managers.py:449: in astype
+    return self.apply(
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/internals/managers.py:363: in apply
+    applied = getattr(b, f)(**kwargs)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/internals/blocks.py:784: in astype
+    new_values = astype_array_safe(values, dtype, copy=copy, errors=errors)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py:237: in astype_array_safe
+    new_values = astype_array(values, dtype, copy=copy)
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py:182: in astype_array
+    values = _astype_nansafe(values, dtype, copy=copy)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arr = array([150000, 150000.0, None, <NA>], dtype=object)
+dtype = dtype('float64'), copy = True, skipna = False
+
+    def _astype_nansafe(
+        arr: np.ndarray, dtype: DtypeObj, copy: bool = True, skipna: bool = False
+    ) -> ArrayLike:
+        """
+        Cast the elements of an array to a given dtype a nan-safe manner.
+    
+        Parameters
+        ----------
+        arr : ndarray
+        dtype : np.dtype or ExtensionDtype
+        copy : bool, default True
+            If False, a view will be attempted but may fail, if
+            e.g. the item sizes don't align.
+        skipna: bool, default False
+            Whether or not we should skip NaN when casting as a string-type.
+    
+        Raises
+        ------
+        ValueError
+            The dtype was a datetime64/timedelta64 dtype, but it had no unit.
+        """
+    
+        # dispatch on extension dtype if needed
+        if isinstance(dtype, ExtensionDtype):
+            return dtype.construct_array_type()._from_sequence(arr, dtype=dtype, copy=copy)
+    
+        elif not isinstance(dtype, np.dtype):  # pragma: no cover
+            raise ValueError("dtype must be np.dtype or ExtensionDtype")
+    
+        if arr.dtype.kind in "mM":
+            from pandas.core.construction import ensure_wrapped_if_datetimelike
+    
+            arr = ensure_wrapped_if_datetimelike(arr)
+            res = arr.astype(dtype, copy=copy)
+            return np.asarray(res)
+    
+        if issubclass(dtype.type, str):
+            shape = arr.shape
+            if arr.ndim > 1:
+                arr = arr.ravel()
+            return lib.ensure_string_array(
+                arr, skipna=skipna, convert_na_value=False
+            ).reshape(shape)
+    
+        elif np.issubdtype(arr.dtype, np.floating) and dtype.kind in "iu":
+            return _astype_float_to_int_nansafe(arr, dtype, copy)
+    
+        elif arr.dtype == object:
+            # if we have a datetime/timedelta array of objects
+            # then coerce to datetime64[ns] and use DatetimeArray.astype
+    
+            if lib.is_np_dtype(dtype, "M"):
+                from pandas.core.arrays import DatetimeArray
+    
+                dta = DatetimeArray._from_sequence(arr, dtype=dtype)
+                return dta._ndarray
+    
+            elif lib.is_np_dtype(dtype, "m"):
+                from pandas.core.construction import ensure_wrapped_if_datetimelike
+    
+                # bc we know arr.dtype == object, this is equivalent to
+                #  `np.asarray(to_timedelta(arr))`, but using a lower-level API that
+                #  does not require a circular import.
+                tdvals = array_to_timedelta64(arr).view("m8[ns]")
+    
+                tda = ensure_wrapped_if_datetimelike(tdvals)
+                return tda.astype(dtype, copy=False)._ndarray
+    
+        if dtype.name in ("datetime64", "timedelta64"):
+            msg = (
+                f"The '{dtype.name}' dtype has no unit. Please pass in "
+                f"'{dtype.name}[ns]' instead."
+            )
+            raise ValueError(msg)
+    
+        if copy or arr.dtype == object or dtype == object:
+            # Explicit copy, or required since NumPy can't view from / to object.
+>           return arr.astype(dtype, copy=True)
+E           TypeError: float() argument must be a string or a number, not 'NAType'
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/dtypes/astype.py:133: TypeError
+=========================== short test summary info ============================
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_sparse17_execution_publication_parquet_integer_parameter[13]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_sparse17_execution_publication_parquet_integer_parameter[16]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[0.5]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[nan]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[inf]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[-inf]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[True]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[150000]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[9223372036854775808]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[-9223372036854775809]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_rejects_noncanonical_values[9007199254740992.0]
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_parameter_publication_integral_float_and_nullable_readback
+12 failed, 2 passed in 1.19s
