@@ -1,0 +1,8 @@
+ROOT personal final CHECK PASS.
+Command: /usr/bin/python3 docs/plany/diap/krugi/c110_independent_final_check.py --rich data/run/diap_c110_fake_rich_01 --out data/run/diap_c110_parent_check_01 --proof /tmp/diap_c110_parent_proof_01.json
+Pytest:159 PASS; returncode0;57.458067750000005s.
+Original generated BOTH wave saved audit PASS; rich reruns0; real market reads0.
+Root proof SHA:ce36d7e7e73687b4be145e547185644cdd6f568cd4697babcfc224b47319a178
+135code/12facts/environment/card MATCH checker proof and live bytes.
+Post-wave saved validator changes disclosed; scientific producer/OUT preserved.
+Source commit and separate historical GO remain required.
