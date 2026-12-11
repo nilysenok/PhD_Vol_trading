@@ -85,8 +85,7 @@ def dsr_best(num, rows, loader, kr, attempts):
 
 def dsr_lines(dsr):
     head = [" стр      N  Шарп     T  g3     g4    дисп.  SR0   DSR"]
-    return head + [f"{s:>4} {n:>6} {d['sharpe']:.3f} {d['T']:>5} {d['skew']:.2f} {d['kurt']:>6.2f} {d['var']:.4f} {d['sr0']:.3f} {d['dsr']:.4f}" if d else f"{s:>4} {n:>6}  DSR не определён (знаменатель ≤ 0)"
-                   for s, n, d in dsr]
+    return head + [line for s, n, d in dsr for line in SV.dsr_block(s, n, d)]
 
 
 def target_line(kmap):

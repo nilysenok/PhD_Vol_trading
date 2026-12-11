@@ -89,7 +89,7 @@ def dsr_both(dsr, ref):
     for (s, n, d), (_, _, r) in zip(dsr, ref):
         cell = lambda x: f"{x['var']:.4f} {x['sr0']:.3f} {x['dsr']:.4f}" if x else "не определён"  # noqa: E731
         out.append(f"{s:>3} {n:>6}  {cell(d)}  {cell(r)}")
-    return out
+    return [part for line in out for part in SVODK.SV.dsr_wrap(line)]
 
 
 def dsr_ref(ctx):

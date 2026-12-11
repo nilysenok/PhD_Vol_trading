@@ -58,12 +58,16 @@ def review25(mk, pt, cache=None):
         wp = cel_sel37.wp_series(mk, pt, cache)
     flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
     for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
-        v = cel_sel37.wp_values(wp, f) if wp is not None else None
+        if getattr(pt, "wp_win", 0):
+            import cel_sel38
+            v = cel_sel38.wp_values(wp, f, pt)
+        else:
+            v = cel_sel37.wp_values(wp, f) if wp is not None else None
         o, row = S16.ranking(cel_sel37.wp_rank(wp, v) if wp is not None and pt.wp == 2 else scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
         row[:len(o)] = o
         ok = S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags)
         if wp is not None and pt.wp == 1:                                                                     # Л70: `wpa252` — дополнительно показатель определён и не ниже 0,5 (место не заменяется)
-            ok = ok & cel_sel37.wp_ok(v)
+            ok = ok & (cel_sel38.wp_ok(v, pt) if getattr(pt, "wp_win", 0) else cel_sel37.wp_ok(v))
         if getattr(pt, "ma", 0):                                                                              # Л62: точки круга 30 с `maW` — дополнительно закрытие выше средней за W сессий (`cel_sel30.ma_ok`)
             import cel_sel30
             ok = ok & cel_sel30.ma_ok(mk, f, pt.ma)
@@ -96,6 +100,12 @@ def ranks25(mk, pt, grid, cache=None):
 def held_grid25(mk, pt, cache=None):
     """(бумаги, ключи баров, общая сетка, held [ключи × 17] — кто занимает места, множитель [ключи × 17]): n мест по рангу `ranks25`, состояния — основы (`cel_sel22.states22`)."""
     n, bs = pt.o("top"), S22.states22(mk, pt, cache)
+    if getattr(pt, "quality_kind", ""):
+        import cel_sel39
+        bs = cel_sel39.filter_states(mk, pt, bs)
+    if getattr(pt, "q40_kind", "") in ("sma", "gap"):
+        import cel_sel40
+        bs = cel_sel40.filter_states(mk, pt, bs)
     tk = [t for t in D.TICKERS if t in bs]
     keys = {t: S12.bar_keys(mk.bars[pt.tf][t]) for t in tk}
     grid = np.unique(np.concatenate([keys[t] for t in tk]))
@@ -151,3 +161,6 @@ def selection_stats25(mk, pt, cache=None, start=D.EVAL_START):
 
 if __name__ == "__main__":
     print("OK")
+
+
+

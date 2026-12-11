@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import sys
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -60,13 +61,35 @@ def open_block(row, dop):
     return lines
 
 
+def wrapped_name(name):
+    """Split long identifiers at '+'; concatenated payloads remain exact."""
+    out, current = [], ""
+    for i, token in enumerate(name.split("+")):
+        piece = ("+" if i else "") + token
+        if current and len(current + piece) > WIDTH - 1:
+            out.append(" " + current)
+            current = ""
+        while len(piece) > WIDTH - 1:
+            out.append(" " + piece[:WIDTH - 1])
+            piece = piece[WIDTH - 1:]
+        current += piece
+    if current:
+        out.append(" " + current)
+    return out
+
+
 def names_lines(rows):
     out = []
     for r in rows:
         for s in STRATS:
             line = f"{r['num']} {s} {r[s.lower()]}"
             ind = "  " if len(r[s.lower()]) + 2 <= WIDTH else " "                                     # Л68: двойник `exd` точки круга 35 из 58 знаков — 59 знаков; отступ в один знак, иначе строка шире блока
-            out += [line] if len(line) <= WIDTH else [f"{r['num']} {s}", ind + r[s.lower()]]
+            if len(line) <= WIDTH:
+                out.append(line)
+            elif len(ind + r[s.lower()]) <= WIDTH:
+                out += [f"{r['num']} {s}", ind + r[s.lower()]]
+            else:
+                out += [f"{r['num']} {s}", *wrapped_name(r[s.lower()])]
     return out
 
 
@@ -103,6 +126,24 @@ def dsr_rows(rows, dops, loader, kr, attempts):
             except ValueError:
                 out.append((s, n, None))
     return num, out
+
+
+def dsr_wrap(line):
+    """Keep fitting rows exact; wrap overflow without changing numeric tokens."""
+    if len(line) <= WIDTH:
+        return [line]
+    lines = textwrap.wrap(line, width=WIDTH, subsequent_indent="    ",
+                          break_long_words=False, break_on_hyphens=False)
+    if any(len(part) > WIDTH for part in lines):
+        raise ValueError("DSR display token exceeds table width")
+    return lines
+
+
+def dsr_block(s, n, d):
+    """Lossless display of one DSR result, including undefined results."""
+    line = (f"{s:>4} {n:>6} {d['sharpe']:.3f} {d['T']:>5} {d['skew']:.2f} {d['kurt']:>6.2f} {d['var']:.4f} {d['sr0']:.3f} {d['dsr']:.4f}"
+            if d else f"{s:>4} {n:>6}  DSR не определён (знаменатель ≤ 0)")
+    return dsr_wrap(line)
 
 
 def has_dev(dev, name):
@@ -142,8 +183,7 @@ def build_svod(reestr, rows, dop_rows, loader, kr):
     num, dsr = dsr_rows(rows, dops, loader, kr, attempts)
     cnt, bad = sign_rows(reestr, rows)
     head = [" стр      N  Шарп     T  g3     g4    дисп.  SR0   DSR"]
-    dl = head + [f"{s:>4} {n:>6} {d['sharpe']:.3f} {d['T']:>5} {d['skew']:.2f} {d['kurt']:>6.2f} {d['var']:.4f} {d['sr0']:.3f} {d['dsr']:.4f}" if d else f"{s:>4} {n:>6}  DSR не определён (знаменатель ≤ 0)"
-                 for s, n, d in dsr]
+    dl = head + [line for s, n, d in dsr for line in dsr_block(s, n, d)]
     sg = [f"{k}: совпал знак у {a} из {b} ({100 * a / b:.1f} %)" for k, (a, b) in cnt.items()]
     out = ["# CEL_SVOD — сводка трёх чисел Т-005 по открытиям ворот (генерируется `scripts/trend/cel.py --svod`, не править руками)", "",
            f"Источники: `cel/reestr.csv` ({len(reestr)} строк), `cel/vorota.csv` и `cel/vorota_dop.csv` ({len(rows)} открытий), сохранённые ряды `cel/vorota/<№>/`; бары ворот не читаются. "
