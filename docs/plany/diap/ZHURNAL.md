@@ -2038,3 +2038,18 @@ main/market/fit/путиR. По readonly заключению автора со�
 Минимум1000/leaf100/старые тесты не ослаблялись, RUN108DENIED.
 109implementation в purefake;110prereg778407cf6/task187d4674d
 передан двум ролям, реальных109/110Rпока0.
+
+## Д-160 — 2026-12-11T06:15:16+03:00 — C109/C110: ошибки до исторического счёта
+
+C109 combined fake proof v1: 44 PASS / 10 setup ERROR.
+Причина названа: own model trace содержит alias sum,
+строгий author reader ждёт normative residual_sum.
+Старый FAIL сохраняется; после RED/fix будет fresh v2.
+Также checker обнаружил неполную проверку decisions phase
+в own saved reader; закрывает отдельным RED до R.
+C110 независимый RED nonfinite volume закрыт; новый RED
+на teacher cache при смене ставок передан автору.
+Порогов, метрик, правил, истории и тестов не ослабляем.
+Actual C109/C110 R=0, V=0. Цели и пара без изменений.
+Архитектору дан только дизайн C111 без цен/fit/R;
+учёт W/A должен сохранять основной mean17 контракт.
