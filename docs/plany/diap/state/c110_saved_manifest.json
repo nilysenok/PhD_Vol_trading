@@ -1,0 +1,51 @@
+{
+  "schema": "C110_SAVED_BYTE_ARCHIVE_V1",
+  "scope": "exact complete pre-existing saved outputs only; no OUT/source edits, no new counts/R/fit",
+  "original_paths_preserved": true,
+  "copies": [
+    {
+      "kind": "author_verify",
+      "original_path": "/tmp/diap_c110_parent_author_saved_verify.log",
+      "path": "docs/plany/diap/state/c110_saved_author_verify.log",
+      "sha256": "6ebd32ed6b905afe83d7c91e6dc35c1e43245918f5193d324ac9fa4fab293542",
+      "bytes": 46768,
+      "status": "PASS",
+      "root_session": 72717,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion; archival does not rerun verify"
+    },
+    {
+      "kind": "independent_verify",
+      "original_path": "/tmp/diap_c110_parent_own_saved_verify.log",
+      "path": "docs/plany/diap/state/c110_saved_independent_verify.log",
+      "sha256": "42c0ed1f32bddd5e26b839ee7e74635156ed7ba10eed2d9087bffb1e7ddbc4f3",
+      "bytes": 1006,
+      "status": "PASS",
+      "root_session": 85332,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion; archival does not rerun verify"
+    },
+    {
+      "kind": "comparison_log",
+      "original_path": "/tmp/diap_c110_parent_saved_comparison.log",
+      "path": "docs/plany/diap/state/c110_saved_comparison.log",
+      "sha256": "2e471215e1abeb1af4db5cd45a18df3f2d2a56be411f222ff225f2d1d4a9af1d",
+      "bytes": 371,
+      "status": "PASS",
+      "root_session": 95051,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion; archival does not rerun verify"
+    },
+    {
+      "kind": "comparison_json",
+      "original_path": "data/run/diap_c110_saved_comparison_01.json",
+      "path": "docs/plany/diap/state/c110_saved_comparison.json",
+      "sha256": "2e471215e1abeb1af4db5cd45a18df3f2d2a56be411f222ff225f2d1d4a9af1d",
+      "bytes": 371,
+      "status": "PASS",
+      "root_session": null,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion; archival does not rerun verify"
+    }
+  ]
+}

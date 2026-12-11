@@ -1,0 +1,2816 @@
+{
+  "status": "R_AFTER_ROOT_SAVED_AUDIT",
+  "scope": "sealed actual R110 JSON/manifest/model-state metadata and collected saved logs only; no raw markets/strategy/fit/money recompute",
+  "window": {
+    "inputs": [
+      "2014-01-01",
+      "2021-12-30"
+    ],
+    "primary": [
+      "2015-01-01",
+      "2021-12-30"
+    ],
+    "new_centres_2014": "flat, causal warmup/teachers only"
+  },
+  "V_reads": 0,
+  "new_history_runs": 0,
+  "new_model_fits": 0,
+  "new_financial_recomputations": 0,
+  "financial_callbacks_total": 16,
+  "callbacks_per_strategy_both_roles": {
+    "S5": 8,
+    "S6": 8
+  },
+  "roles": {
+    "author": {
+      "out": "data/run/diap_c110_author_01",
+      "run_id": "5b91fbd5784c42679131474bba0df951",
+      "files": {
+        "result.json": {
+          "path": "data/run/diap_c110_author_01/selected/result.json",
+          "sha256": "3c248fcbd2b6c875d146c5d96d1b63fa1c24cbf8c8c6603254d3140996adcb55"
+        },
+        "provenance.json": {
+          "path": "data/run/diap_c110_author_01/selected/provenance.json",
+          "sha256": "576644c4d2636f51666273e3709e36726e1e1c601ae690e9a687b6d1de43b304"
+        },
+        "lifecycle.jsonl": {
+          "path": "data/run/diap_c110_author_01/selected/lifecycle.jsonl",
+          "sha256": "802c474695abe9118e2c52dcf0d9a7e39a9c702a03680babd577e7f6f91f6826"
+        },
+        "completion.json": {
+          "path": "data/run/diap_c110_author_01/selected/completion.json",
+          "sha256": "56685574e01c282296a7db414d9898e1ea4f5dec43e8c8969e3b7b0639a05853"
+        }
+      },
+      "bootstrap_success": {
+        "path": "data/run/diap_c110_author_01/bootstrap_SUCCESS.json",
+        "sha256": "f6d9f2ce9aef99d351d2944728ed533642eb53df34a8460089088a3c3500e34a"
+      },
+      "authorization": {
+        "path": "data/run/diap_c110_author_01/authorization.json",
+        "sha256": "019c6c9a14f16e2ac7ae4233f59a2f14cb5b03f55efcea6cbafa271fc5db5002"
+      },
+      "archived_proof": {
+        "path": "data/run/diap_c110_author_01/synthetic_proof.json",
+        "sha256": "ce36d7e7e73687b4be145e547185644cdd6f568cd4697babcfc224b47319a178"
+      },
+      "successes": 8,
+      "failures": 0,
+      "views": 14,
+      "callbacks_per_strategy": {
+        "S5": 4,
+        "S6": 4
+      },
+      "provenance_summary": {
+        "round": "C110",
+        "candidate_units": "binary0/1; fixed weight1/17",
+        "control_descriptors": {
+          "S5": {
+            "cel_atr": null,
+            "derzhat_dnej": 1,
+            "dopusk_bumagi": null,
+            "filtr_obem": null,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "11:00",
+              "18:00"
+            ],
+            "perenos": true,
+            "podtverzhdenie": true,
+            "razmer": 1.0,
+            "rezhim": "proboj",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "strategiya": "S5",
+            "tf": "M10",
+            "top_n": null,
+            "trend_sma": 200,
+            "urovni": [
+              "R3"
+            ],
+            "v": 1,
+            "ves": "1/17",
+            "vremya_vyhoda": "10:30",
+            "vybor": null,
+            "vyhod_uroven": false
+          },
+          "S6": {
+            "cel_atr": null,
+            "derzhat_dnej": 1,
+            "dopusk_bumagi": null,
+            "filtr_obem": 3.0,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "11:00",
+              "17:00"
+            ],
+            "otkl_atr": 0.6,
+            "perenos": true,
+            "razmer": 1.0,
+            "rezhim": "proboj",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "strategiya": "S6",
+            "tf": "M10",
+            "top_n": 3,
+            "trend_sma": 200,
+            "v": 1,
+            "ves": "1/17",
+            "vhod_s": "18:00",
+            "vremya_vyhoda": "10:10",
+            "vtoroe": {
+              "opisanie": {
+                "cel_atr": null,
+                "derzhat_dnej": null,
+                "filtr_obem": 2.0,
+                "filtr_rynok": null,
+                "filtr_shirina": null,
+                "filtr_trend": null,
+                "maks_barov": null,
+                "okno_vhoda": [
+                  "10:00",
+                  "17:00"
+                ],
+                "otkl_atr": 1.0,
+                "perenos": false,
+                "rezhim": "otskok",
+                "rynok_sma": 200,
+                "stop_atr": null,
+                "storony": "long",
+                "trend_sma": 200,
+                "v": 1,
+                "vremya_vyhoda": "18:00",
+                "vwap": "den",
+                "vyhod_uroven": true
+              },
+              "ves_pervogo": 1.0
+            },
+            "vwap": "den",
+            "vybor": null,
+            "vyhod_uroven": false
+          }
+        },
+        "environment": {
+          "llvmlite": "0.43.0",
+          "numba": "0.60.0",
+          "numpy": "2.0.2",
+          "pandas": "2.3.3",
+          "pyarrow": "21.0.0",
+          "python": "3.9.6"
+        },
+        "rate_view": {
+          "action_sha256": "50b64a1b82cfc3ef01da0ca7136b78c6d17bc6c36bb886bc3fb417a68b3995df",
+          "addendum_sha256": "de7df044162ea8139fbebb47557a68bdad2ba41aff88b93fd44620f9a007b8c4",
+          "audit_csv": "docs/plany/diap/krugi/key_rate_2014_2017_primary.csv",
+          "audit_csv_sha256": "188004d51c7e42a9e54adf57a92b72cee25620f03327cab964180e079bcd449b",
+          "selected_hashes": {
+            "rate_adjusted_calendar": "8920c0100ed64bbe3e15ee00a6c11b3d782e5f07000df3cb73651f806928b559",
+            "rate_adjusted_nominal": "54f573ffdea2385aeeb3554187c990dd3a7780ffb1a94ea73bf1088ef368d535",
+            "rate_base_calendar": "a3682778d58cc3e92672ce65cfc7358f26314abd532a8ef43f64a78f2d8f3ed8",
+            "rate_base_nominal": "7ba9bd5a606817e78bd26d6cba0ab964d3c2eb16e587a282076ad6d6bf842a6f"
+          },
+          "source_version": "CBR_DECISION_DATES_V1",
+          "transformation": "nominal annual steps -> unchanged calendar converter -> unchanged book",
+          "units": "annual_fraction",
+          "view_id": "C105_CBR_EFFECTIVE_2014_V1"
+        },
+        "target_csv": {
+          "bytes_hex": "737472617465676979612c706f6b617a6174656c2c7a6e616368656e69650a53352c7368617270655f65772c312e32380a53352c646f686f646e6f73745f7063742c312e380a53352c656b73706f7a69636979615f7063742c312e310a53352c7364656c6f6b5f76686f646f765f765f676f642c302e37340a53352c70726f7361646b615f7063742c2d312e390a53352c646f6c79615f70726962796c6e79685f646e656a5f7063742c35372e380a53362c7368617270655f65772c322e30360a53362c646f686f646e6f73745f7063742c332e370a53362c656b73706f7a69636979615f7063742c332e310a53362c7364656c6f6b5f76686f646f765f765f676f642c322e300a53362c70726f7361646b615f7063742c2d342e370a53362c646f6c79615f70726962796c6e79685f646e656a5f7063742c36312e340a",
+          "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/celi_chestnyj.csv",
+          "rows": [
+            {
+              "pokazatel": "sharpe_ew",
+              "strategiya": "S5",
+              "znachenie": "1.28"
+            },
+            {
+              "pokazatel": "dohodnost_pct",
+              "strategiya": "S5",
+              "znachenie": "1.8"
+            },
+            {
+              "pokazatel": "ekspoziciya_pct",
+              "strategiya": "S5",
+              "znachenie": "1.1"
+            },
+            {
+              "pokazatel": "sdelok_vhodov_v_god",
+              "strategiya": "S5",
+              "znachenie": "0.74"
+            },
+            {
+              "pokazatel": "prosadka_pct",
+              "strategiya": "S5",
+              "znachenie": "-1.9"
+            },
+            {
+              "pokazatel": "dolya_pribylnyh_dnej_pct",
+              "strategiya": "S5",
+              "znachenie": "57.8"
+            },
+            {
+              "pokazatel": "sharpe_ew",
+              "strategiya": "S6",
+              "znachenie": "2.06"
+            },
+            {
+              "pokazatel": "dohodnost_pct",
+              "strategiya": "S6",
+              "znachenie": "3.7"
+            },
+            {
+              "pokazatel": "ekspoziciya_pct",
+              "strategiya": "S6",
+              "znachenie": "3.1"
+            },
+            {
+              "pokazatel": "sdelok_vhodov_v_god",
+              "strategiya": "S6",
+              "znachenie": "2.0"
+            },
+            {
+              "pokazatel": "prosadka_pct",
+              "strategiya": "S6",
+              "znachenie": "-4.7"
+            },
+            {
+              "pokazatel": "dolya_pribylnyh_dnej_pct",
+              "strategiya": "S6",
+              "znachenie": "61.4"
+            }
+          ],
+          "sha256": "2894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0",
+          "values": {
+            "S5": {
+              "dohodnost_pct": 1.8,
+              "dolya_pribylnyh_dnej_pct": 57.8,
+              "ekspoziciya_pct": 1.1,
+              "prosadka_pct": -1.9,
+              "sdelok_vhodov_v_god": 0.74,
+              "sharpe_ew": 1.28
+            },
+            "S6": {
+              "dohodnost_pct": 3.7,
+              "dolya_pribylnyh_dnej_pct": 61.4,
+              "ekspoziciya_pct": 3.1,
+              "prosadka_pct": -4.7,
+              "sdelok_vhodov_v_god": 2.0,
+              "sharpe_ew": 2.06
+            }
+          }
+        }
+      },
+      "callbacks": {
+        "control_S5": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/control_S5_331df01fc98348268ae1a1d0e5b3370c/manifest.json",
+            "sha256": "26acc3f1c0219192e33a45159ca0c22b3900782047d5acb9690b8c480e5b31fe"
+          },
+          "strategy": "S5",
+          "metadata": {
+            "descriptor": {
+              "cel_atr": null,
+              "derzhat_dnej": 1,
+              "dopusk_bumagi": null,
+              "filtr_obem": null,
+              "filtr_rynok": null,
+              "filtr_shirina": null,
+              "filtr_trend": null,
+              "maks_barov": null,
+              "okno_vhoda": [
+                "11:00",
+                "18:00"
+              ],
+              "perenos": true,
+              "podtverzhdenie": true,
+              "razmer": 1.0,
+              "rezhim": "proboj",
+              "rynok_sma": 200,
+              "stop_atr": null,
+              "storony": "long",
+              "strategiya": "S5",
+              "tf": "M10",
+              "top_n": null,
+              "trend_sma": 200,
+              "urovni": [
+                "R3"
+              ],
+              "v": 1,
+              "ves": "1/17",
+              "vremya_vyhoda": "10:30",
+              "vybor": null,
+              "vyhod_uroven": false
+            },
+            "internal_signals": "unavailable_public_E_API; no E instrumentation",
+            "normalization": "IRAO units + C105 CBR effective-rate view",
+            "primary_view": "normalized_cut_fullraw"
+          },
+          "views": {
+            "normalized_cut_fullraw": {
+              "metrics": {
+                "R1": 2.0149231928241953,
+                "R2": 2.2041311924139957,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08288249221370068,
+                  "prosadka_pct": 4.497020137788658,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2978,
+                "dohodnost_pct": 4.7993088470128695,
+                "dolya_pribylnyh_dnej_pct": 53.0093919500481,
+                "ekspoziciya_pct": 7.598599213882651,
+                "kurtosis": 18.85990942696541,
+                "let": 6.997946611909651,
+                "mera": 4.497020137788658,
+                "n_dnej": 1765,
+                "prosadka_pct": -10.44433826179845,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.131942743712906,
+                "sharpe_ew": 2.0954270854541934,
+                "sharpe_ew_252": 2.0945261229832823,
+                "skos": 2.297738137527605,
+                "vhodov": 1508,
+                "without_best5": 0.18478722949093154,
+                "years": {
+                  "2015": 3.3751732732346316,
+                  "2016": 2.4981852454473064,
+                  "2017": 0.7325124959376886,
+                  "2018": 0.8200487042698199,
+                  "2019": 0.9910982363112204,
+                  "2020": 2.8075731704339284,
+                  "2021": 2.4113840697177387
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "normalized_cut_standard": {
+              "metrics": {
+                "R1": 2.004143951851428,
+                "R2": 2.1661112538179874,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034572,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.799308847012865,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.476949804656157,
+                "kurtosis": 18.79555125365807,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034572,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065688,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13059342840992805,
+                "sharpe_ew": 2.0710583974516643,
+                "sharpe_ew_252": 2.073106406591921,
+                "skos": 2.309875815046615,
+                "vhodov": 1508,
+                "without_best5": 0.18456817752955157,
+                "years": {
+                  "2015": 3.37432822750287,
+                  "2016": 2.4974408702602795,
+                  "2017": 0.7299998785385489,
+                  "2018": 0.7665531134093967,
+                  "2019": 1.0505130169416668,
+                  "2020": 2.6690226852668415,
+                  "2021": 2.4226755601086563
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_cut_standard": {
+              "metrics": {
+                "R1": 2.007617641067342,
+                "R2": 2.1661112538179843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034574,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.804689824678466,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.477265110881563,
+                "kurtosis": 18.775363009830848,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034574,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065691,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13071151319853763,
+                "sharpe_ew": 2.072931083512815,
+                "sharpe_ew_252": 2.074980944497605,
+                "skos": 2.3088832271734785,
+                "vhodov": 1508,
+                "without_best5": 0.18703713704043837,
+                "years": {
+                  "2015": 3.3847393695672428,
+                  "2016": 2.4974408702602777,
+                  "2017": 0.729999878538553,
+                  "2018": 0.7665531134094037,
+                  "2019": 1.0505130169416625,
+                  "2020": 2.669022685266839,
+                  "2021": 2.4226755601086523
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_unmasked_standard": {
+              "metrics": {
+                "R1": 2.007617641067342,
+                "R2": 2.1661112538179843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034574,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.804689824678466,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.477265110881563,
+                "kurtosis": 18.775363009830848,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034574,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065691,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13071151319853763,
+                "sharpe_ew": 2.072931083512815,
+                "sharpe_ew_252": 2.074980944497605,
+                "skos": 2.3088832271734785,
+                "vhodov": 1508,
+                "without_best5": 0.18703713704043823,
+                "years": {
+                  "2015": 3.3847393695672428,
+                  "2016": 2.4974408702602777,
+                  "2017": 0.729999878538553,
+                  "2018": 0.7665531134094037,
+                  "2019": 1.0505130169416625,
+                  "2020": 2.669022685266839,
+                  "2021": 2.4226755601086523
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "E_public_child_trades_reference",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            }
+          }
+        },
+        "control_S6": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/control_S6_0c704e63c2f841ad8c8209da06fe1c59/manifest.json",
+            "sha256": "eed2976dc0ec2ab5570422dffd27652a6d8389ff044d2a54cfa4f92b46c8788c"
+          },
+          "strategy": "S6",
+          "metadata": {
+            "descriptor": {
+              "cel_atr": null,
+              "derzhat_dnej": 1,
+              "dopusk_bumagi": null,
+              "filtr_obem": 3.0,
+              "filtr_rynok": null,
+              "filtr_shirina": null,
+              "filtr_trend": null,
+              "maks_barov": null,
+              "okno_vhoda": [
+                "11:00",
+                "17:00"
+              ],
+              "otkl_atr": 0.6,
+              "perenos": true,
+              "razmer": 1.0,
+              "rezhim": "proboj",
+              "rynok_sma": 200,
+              "stop_atr": null,
+              "storony": "long",
+              "strategiya": "S6",
+              "tf": "M10",
+              "top_n": 3,
+              "trend_sma": 200,
+              "v": 1,
+              "ves": "1/17",
+              "vhod_s": "18:00",
+              "vremya_vyhoda": "10:10",
+              "vtoroe": {
+                "opisanie": {
+                  "cel_atr": null,
+                  "derzhat_dnej": null,
+                  "filtr_obem": 2.0,
+                  "filtr_rynok": null,
+                  "filtr_shirina": null,
+                  "filtr_trend": null,
+                  "maks_barov": null,
+                  "okno_vhoda": [
+                    "10:00",
+                    "17:00"
+                  ],
+                  "otkl_atr": 1.0,
+                  "perenos": false,
+                  "rezhim": "otskok",
+                  "rynok_sma": 200,
+                  "stop_atr": null,
+                  "storony": "long",
+                  "trend_sma": 200,
+                  "v": 1,
+                  "vremya_vyhoda": "18:00",
+                  "vwap": "den",
+                  "vyhod_uroven": true
+                },
+                "ves_pervogo": 1.0
+              },
+              "vwap": "den",
+              "vybor": null,
+              "vyhod_uroven": false
+            },
+            "internal_signals": "unavailable_public_E_API; no E instrumentation",
+            "normalization": "IRAO units + C105 CBR effective-rate view",
+            "primary_view": "normalized_cut_fullraw"
+          },
+          "views": {
+            "normalized_cut_fullraw": {
+              "metrics": {
+                "R1": 3.072597249589448,
+                "R2": 2.730813307726091,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06906785254431767,
+                  "prosadka_pct": 0.12446696801485711,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1822,
+                "dohodnost_pct": 3.966848495916948,
+                "dolya_pribylnyh_dnej_pct": 57.15923385377889,
+                "ekspoziciya_pct": 3.501841752917279,
+                "kurtosis": 23.78617720616518,
+                "let": 6.997946611909651,
+                "mera": 0.12446696801485711,
+                "n_dnej": 1765,
+                "prosadka_pct": -5.284994749669829,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.800900994200498,
+                "sharpe_den": 0.18328066988944386,
+                "sharpe_ew": 2.910741956088059,
+                "sharpe_ew_252": 2.9094904359167555,
+                "skos": 2.9050343619610315,
+                "vhodov": 1047,
+                "without_best5": 1.2414211037521121,
+                "years": {
+                  "2015": 4.5057202759035695,
+                  "2016": 3.6402883959368433,
+                  "2017": 1.047861771516049,
+                  "2018": 2.5845821074896143,
+                  "2019": 2.6601764915923787,
+                  "2020": 3.244466789554033,
+                  "2021": 2.330698849558692
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "normalized_cut_standard": {
+              "metrics": {
+                "R1": 3.0730148036560103,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.0654354976613252,
+                  "prosadka_pct": 0.11803541195558286,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1820,
+                "dohodnost_pct": 3.9668484959169508,
+                "dolya_pribylnyh_dnej_pct": 57.38226044359463,
+                "ekspoziciya_pct": 3.3709747491416957,
+                "kurtosis": 23.833557264707668,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558286,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.25476643619124,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.800900994200498,
+                "sharpe_den": 0.18412728801575645,
+                "sharpe_ew": 2.9200425372709127,
+                "sharpe_ew_252": 2.922930082022731,
+                "skos": 2.8968984511875946,
+                "vhodov": 1047,
+                "without_best5": 1.2494931564006202,
+                "years": {
+                  "2015": 4.505572429620778,
+                  "2016": 3.6395172200554056,
+                  "2017": 1.047271673546832,
+                  "2018": 2.584766995863314,
+                  "2019": 2.6526685500651226,
+                  "2020": 3.2647617297698655,
+                  "2021": 2.377876772531017
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_cut_standard": {
+              "metrics": {
+                "R1": 3.0207034834180853,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+                  "prosadka_pct": 0.11803541195558115,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1818,
+                "dohodnost_pct": 3.9285092003130613,
+                "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+                "ekspoziciya_pct": 3.3673754073070596,
+                "kurtosis": 23.85260990483153,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558115,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.254766436191232,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.792495167080917,
+                "sharpe_den": 0.1822671981281085,
+                "sharpe_ew": 2.8905436962592814,
+                "sharpe_ew_252": 2.8934020704690755,
+                "skos": 2.8989544192863135,
+                "vhodov": 1046,
+                "without_best5": 1.2394688339297912,
+                "years": {
+                  "2015": 4.336727522979974,
+                  "2016": 3.639517220055409,
+                  "2017": 1.0472716735468393,
+                  "2018": 2.584766995863322,
+                  "2019": 2.6526685500651177,
+                  "2020": 3.26476172976987,
+                  "2021": 2.3778767725310153
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_unmasked_standard": {
+              "metrics": {
+                "R1": 3.0207034834180853,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+                  "prosadka_pct": 0.11803541195558115,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1818,
+                "dohodnost_pct": 3.9285092003130613,
+                "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+                "ekspoziciya_pct": 3.3673754073070596,
+                "kurtosis": 23.85260990483153,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558115,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.254766436191232,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.792495167080917,
+                "sharpe_den": 0.1822671981281085,
+                "sharpe_ew": 2.8905436962592814,
+                "sharpe_ew_252": 2.8934020704690755,
+                "skos": 2.8989544192863135,
+                "vhodov": 1046,
+                "without_best5": 1.2394688339297915,
+                "years": {
+                  "2015": 4.336727522979974,
+                  "2016": 3.639517220055409,
+                  "2017": 1.0472716735468393,
+                  "2018": 2.584766995863322,
+                  "2019": 2.6526685500651177,
+                  "2020": 3.26476172976987,
+                  "2021": 2.3778767725310153
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "E_public_child_trades_reference",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            }
+          }
+        },
+        "S5-1": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S5-1_7026165bfc484397800b2350677005af/manifest.json",
+            "sha256": "8b1d4e10318c43a89e2f3ca1b09150a22c46cf3ba9b2514013157ddf81fb5dc3"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.066506236609907,
+                "R2": 2.3147302938374503,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.04429259338195847,
+                  "prosadka_pct": 3.298730765271957,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1842,
+                "dohodnost_pct": 3.7243531643376104,
+                "dolya_pribylnyh_dnej_pct": 55.2398881025228,
+                "ekspoziciya_pct": 4.677816320351663,
+                "kurtosis": 18.014697130635877,
+                "let": 6.997946611909651,
+                "mera": 3.298730765271957,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": true,
+                  "measure": true,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -8.167588454016718,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.13576348132168273,
+                "sharpe_ew": 2.1561055043391653,
+                "sharpe_ew_252": 2.1551784522092112,
+                "skos": 2.2202885993552495,
+                "strategy": "S5",
+                "vhodov": 920,
+                "without_best5": 0.5207793654065913,
+                "years": {
+                  "2015": 3.217266198980464,
+                  "2016": 2.6225854356042673,
+                  "2017": 1.0834836875233604,
+                  "2018": 0.6086627160451246,
+                  "2019": 1.2224297810879567,
+                  "2020": 3.558741667298625,
+                  "2021": 1.5946172371912266
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S5-1_7026165bfc484397800b2350677005af/primary/model_states.parquet",
+                "sha256": "866f24fdb633cc16d5cdaa53573ce131d106d4e4e0aaa6dbfc0b0a22fc80324e",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 60,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 195,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 350,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 469,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 583,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 730,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 875,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        },
+        "S5-2": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S5-2_2c6bdebef7754f988ec1123f3511cd04/manifest.json",
+            "sha256": "506c954b922c1c617cc9f9c57f043ae73ec6d8ca05f143b5691bbff46e20db83"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.066506236609907,
+                "R2": 2.3147302938374503,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.04429259338195847,
+                  "prosadka_pct": 3.298730765271957,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1842,
+                "dohodnost_pct": 3.7243531643376104,
+                "dolya_pribylnyh_dnej_pct": 55.2398881025228,
+                "ekspoziciya_pct": 4.677816320351663,
+                "kurtosis": 18.014697130635877,
+                "let": 6.997946611909651,
+                "mera": 3.298730765271957,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": true,
+                  "measure": true,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -8.167588454016718,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.13576348132168273,
+                "sharpe_ew": 2.1561055043391653,
+                "sharpe_ew_252": 2.1551784522092112,
+                "skos": 2.2202885993552495,
+                "strategy": "S5",
+                "vhodov": 920,
+                "without_best5": 0.5207793654065913,
+                "years": {
+                  "2015": 3.217266198980464,
+                  "2016": 2.6225854356042673,
+                  "2017": 1.0834836875233604,
+                  "2018": 0.6086627160451246,
+                  "2019": 1.2224297810879567,
+                  "2020": 3.558741667298625,
+                  "2021": 1.5946172371912266
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S5-2_2c6bdebef7754f988ec1123f3511cd04/primary/model_states.parquet",
+                "sha256": "50c1b8e19c2e0890af7d9ab971232e2f684954283619b971cc6f94b8654721e8",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 60,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 195,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 350,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 469,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 583,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 730,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 875,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        },
+        "S5-3": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S5-3_ca7feef1533a4ac2a34559eb03f1c371/manifest.json",
+            "sha256": "2da1b02ab0d7aca03acb149210b03e5eaf535c3c85453d5657c94accfcf389e3"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.160435964967995,
+                "R2": 2.3354498954054823,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.05141897035377516,
+                  "prosadka_pct": 3.0194851482328278,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1840,
+                "dohodnost_pct": 3.8413775897368385,
+                "dolya_pribylnyh_dnej_pct": 54.82798351355179,
+                "ekspoziciya_pct": 4.671150764610953,
+                "kurtosis": 17.042365275412518,
+                "let": 6.997946611909651,
+                "mera": 3.0194851482328278,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": true,
+                  "measure": true,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -7.637021781642373,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.1398246847567357,
+                "sharpe_ew": 2.2206028418802615,
+                "sharpe_ew_252": 2.2196480580859594,
+                "skos": 2.200405425512836,
+                "strategy": "S5",
+                "vhodov": 920,
+                "without_best5": 0.5251372705375613,
+                "years": {
+                  "2015": 3.373154497315556,
+                  "2016": 3.0322366704508736,
+                  "2017": 1.099923539716562,
+                  "2018": 0.2349908940958825,
+                  "2019": 1.4306043068220713,
+                  "2020": 3.5937273867036557,
+                  "2021": 1.4518288013216998
+                }
+              },
+              "mode_counts": {
+                "DETERMINISTIC": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S5-3_ca7feef1533a4ac2a34559eb03f1c371/primary/model_states.parquet",
+                "sha256": "f4cd8e07b577f2f4b580a4c237013206c6be06481d4f838e76447d304770f3dd",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": []
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        },
+        "S6-1": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S6-1_537b6cd0d85d445f9676fe242a4c3e70/manifest.json",
+            "sha256": "f226dc407c1310033097b7b961b840bf759a65c786dc968ed0f17dc8415b35a2"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.625378817768722,
+                "R2": 1.4362962795308956,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.15009033921008874,
+                  "dolya_pribylnyh_dnej_pct": 0.1271200672664654,
+                  "prosadka_pct": 0.8848306036967831,
+                  "sharpe_ew": 0.25152650722134334
+                },
+                "dnej_v_pozicii": 1648,
+                "dohodnost_pct": 3.144665744922672,
+                "dolya_pribylnyh_dnej_pct": 53.59482786983902,
+                "ekspoziciya_pct": 4.268738223302593,
+                "kurtosis": 33.00632564663629,
+                "let": 6.997946611909651,
+                "mera": 0.8848306036967831,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": false,
+                  "measure": false,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -8.85870383737488,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.09708599867464053,
+                "sharpe_ew": 1.5418553951240328,
+                "sharpe_ew_252": 1.5411924496766718,
+                "skos": 0.7081861040436493,
+                "strategy": "S6",
+                "vhodov": 823,
+                "without_best5": 0.1004215090720641,
+                "years": {
+                  "2015": 1.685689541960898,
+                  "2016": 2.770149512325858,
+                  "2017": 1.0116310274364815,
+                  "2018": 1.2046435036931837,
+                  "2019": 1.3435950459951742,
+                  "2020": 0.9518044319440933,
+                  "2021": 2.4986687393771176
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S6-1_537b6cd0d85d445f9676fe242a4c3e70/primary/model_states.parquet",
+                "sha256": "2a56d19e075e52403f8997d1aeaf16f976f2f5c278ae735802ef4080a59f2893",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 66,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 193,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 333,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 462,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 579,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 719,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 852,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        },
+        "S6-2": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S6-2_5cbd92d76e1f4d5783643c406b6a5d68/manifest.json",
+            "sha256": "6669b7fd705199f4019128bb1c918e13bfcf36b8696fac66f07b0600e42a4fc8"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.625378817768722,
+                "R2": 1.4362962795308956,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.15009033921008874,
+                  "dolya_pribylnyh_dnej_pct": 0.1271200672664654,
+                  "prosadka_pct": 0.8848306036967831,
+                  "sharpe_ew": 0.25152650722134334
+                },
+                "dnej_v_pozicii": 1648,
+                "dohodnost_pct": 3.144665744922672,
+                "dolya_pribylnyh_dnej_pct": 53.59482786983902,
+                "ekspoziciya_pct": 4.268738223302593,
+                "kurtosis": 33.00632564663629,
+                "let": 6.997946611909651,
+                "mera": 0.8848306036967831,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": false,
+                  "measure": false,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -8.85870383737488,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.09708599867464053,
+                "sharpe_ew": 1.5418553951240328,
+                "sharpe_ew_252": 1.5411924496766718,
+                "skos": 0.7081861040436493,
+                "strategy": "S6",
+                "vhodov": 823,
+                "without_best5": 0.1004215090720641,
+                "years": {
+                  "2015": 1.685689541960898,
+                  "2016": 2.770149512325858,
+                  "2017": 1.0116310274364815,
+                  "2018": 1.2046435036931837,
+                  "2019": 1.3435950459951742,
+                  "2020": 0.9518044319440933,
+                  "2021": 2.4986687393771176
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S6-2_5cbd92d76e1f4d5783643c406b6a5d68/primary/model_states.parquet",
+                "sha256": "faa12b5880f8397d00c7a55309a5f42c49991741d898f98eee3f34e8d3dc2139",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 66,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 193,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 333,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 462,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 579,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 719,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 852,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        },
+        "S6-3": {
+          "manifest": {
+            "path": "data/run/diap_c110_author_01/selected/S6-3_2b783308ab514ab8b4e7811a14c7ac08/manifest.json",
+            "sha256": "cd382bc5b3bc290f8b5b993c89e83d27508734ae2d6d4934662b22e124c323c9"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.6875615178603236,
+                "R2": 1.5485142358217843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.07339808514302712,
+                  "dolya_pribylnyh_dnej_pct": 0.14082701916851603,
+                  "prosadka_pct": 0.9773870104586617,
+                  "sharpe_ew": 0.211334811283794
+                },
+                "dnej_v_pozicii": 1647,
+                "dohodnost_pct": 3.4284270849708,
+                "dolya_pribylnyh_dnej_pct": 52.753221023053115,
+                "ekspoziciya_pct": 4.265405445432238,
+                "kurtosis": 28.384678296606655,
+                "let": 6.997946611909651,
+                "mera": 0.9773870104586617,
+                "n_dnej": 1765,
+                "primary_screen": {
+                  "drawdown": false,
+                  "measure": false,
+                  "sharpe": true,
+                  "without_best5": false,
+                  "years": true
+                },
+                "prosadka_pct": -9.29371894915571,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.1022993442054734,
+                "sharpe_ew": 1.6246502887553844,
+                "sharpe_ew_252": 1.6239517443160747,
+                "skos": 1.1553995466800007,
+                "strategy": "S6",
+                "vhodov": 823,
+                "without_best5": 0.12166603059910477,
+                "years": {
+                  "2015": 2.1298614636935578,
+                  "2016": 2.3986402907123745,
+                  "2017": 1.0832216072759506,
+                  "2018": 1.1958319949280176,
+                  "2019": 1.1852915892199598,
+                  "2020": 1.338833702054673,
+                  "2021": 2.2614879003197115
+                }
+              },
+              "mode_counts": {
+                "DETERMINISTIC": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_author_01/selected/S6-3_2b783308ab514ab8b4e7811a14c7ac08/primary/model_states.parquet",
+                "sha256": "f4cd8e07b577f2f4b580a4c237013206c6be06481d4f838e76447d304770f3dd",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": []
+              },
+              "book_conventions": {
+                "book": "unchanged I/P/ST linear contract unit; fees on actual abs delta; whole-series W5",
+                "potential_events": "complete first native volume-qualified events before admission"
+              }
+            }
+          }
+        }
+      }
+    },
+    "independent": {
+      "out": "data/run/diap_c110_independent_01",
+      "run_id": "253ae32019e14e05ab141f23b0919d92",
+      "files": {
+        "result.json": {
+          "path": "data/run/diap_c110_independent_01/selected/result.json",
+          "sha256": "3919a25c355f58f488b93930839f839e0c765796da208be1dcb7104e3e5f02c9"
+        },
+        "provenance.json": {
+          "path": "data/run/diap_c110_independent_01/selected/provenance.json",
+          "sha256": "5de26b4010ad2ea7cd025752512d4b784fc6bea46ace259dd70a56dfe5a9d89d"
+        },
+        "lifecycle.jsonl": {
+          "path": "data/run/diap_c110_independent_01/selected/lifecycle.jsonl",
+          "sha256": "85a50ad24c49f0914187594ef4a55993105e667a1be39f6021047cc6c494555c"
+        },
+        "completion.json": {
+          "path": "data/run/diap_c110_independent_01/selected/completion.json",
+          "sha256": "e065f0331a5a43602db51cdbcf4386a40b218f72608e867d2ea8433ca6a1ebbb"
+        }
+      },
+      "bootstrap_success": {
+        "path": "data/run/diap_c110_independent_01/bootstrap_SUCCESS.json",
+        "sha256": "f6d9f2ce9aef99d351d2944728ed533642eb53df34a8460089088a3c3500e34a"
+      },
+      "authorization": {
+        "path": "data/run/diap_c110_independent_01/authorization.json",
+        "sha256": "019c6c9a14f16e2ac7ae4233f59a2f14cb5b03f55efcea6cbafa271fc5db5002"
+      },
+      "archived_proof": {
+        "path": "data/run/diap_c110_independent_01/synthetic_proof.json",
+        "sha256": "ce36d7e7e73687b4be145e547185644cdd6f568cd4697babcfc224b47319a178"
+      },
+      "successes": 8,
+      "failures": 0,
+      "views": 14,
+      "callbacks_per_strategy": {
+        "S5": 4,
+        "S6": 4
+      },
+      "provenance_summary": {
+        "round": "C110",
+        "candidate_units": "binary0/1; fixed weight1/17",
+        "control_descriptors": {
+          "S5": {
+            "cel_atr": null,
+            "derzhat_dnej": 1,
+            "dopusk_bumagi": null,
+            "filtr_obem": null,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "11:00",
+              "18:00"
+            ],
+            "perenos": true,
+            "podtverzhdenie": true,
+            "razmer": 1.0,
+            "rezhim": "proboj",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "strategiya": "S5",
+            "tf": "M10",
+            "top_n": null,
+            "trend_sma": 200,
+            "urovni": [
+              "R3"
+            ],
+            "v": 1,
+            "ves": "1/17",
+            "vremya_vyhoda": "10:30",
+            "vybor": null,
+            "vyhod_uroven": false
+          },
+          "S6": {
+            "cel_atr": null,
+            "derzhat_dnej": 1,
+            "dopusk_bumagi": null,
+            "filtr_obem": 3.0,
+            "filtr_rynok": null,
+            "filtr_shirina": null,
+            "filtr_trend": null,
+            "maks_barov": null,
+            "okno_vhoda": [
+              "11:00",
+              "17:00"
+            ],
+            "otkl_atr": 0.6,
+            "perenos": true,
+            "razmer": 1.0,
+            "rezhim": "proboj",
+            "rynok_sma": 200,
+            "stop_atr": null,
+            "storony": "long",
+            "strategiya": "S6",
+            "tf": "M10",
+            "top_n": 3,
+            "trend_sma": 200,
+            "v": 1,
+            "ves": "1/17",
+            "vhod_s": "18:00",
+            "vremya_vyhoda": "10:10",
+            "vtoroe": {
+              "opisanie": {
+                "cel_atr": null,
+                "derzhat_dnej": null,
+                "filtr_obem": 2.0,
+                "filtr_rynok": null,
+                "filtr_shirina": null,
+                "filtr_trend": null,
+                "maks_barov": null,
+                "okno_vhoda": [
+                  "10:00",
+                  "17:00"
+                ],
+                "otkl_atr": 1.0,
+                "perenos": false,
+                "rezhim": "otskok",
+                "rynok_sma": 200,
+                "stop_atr": null,
+                "storony": "long",
+                "trend_sma": 200,
+                "v": 1,
+                "vremya_vyhoda": "18:00",
+                "vwap": "den",
+                "vyhod_uroven": true
+              },
+              "ves_pervogo": 1.0
+            },
+            "vwap": "den",
+            "vybor": null,
+            "vyhod_uroven": false
+          }
+        },
+        "environment": {
+          "llvmlite": "0.43.0",
+          "numba": "0.60.0",
+          "numpy": "2.0.2",
+          "pandas": "2.3.3",
+          "pyarrow": "21.0.0",
+          "python": "3.9.6"
+        },
+        "rate_view": {
+          "action_sha256": "50b64a1b82cfc3ef01da0ca7136b78c6d17bc6c36bb886bc3fb417a68b3995df",
+          "addendum_sha256": "de7df044162ea8139fbebb47557a68bdad2ba41aff88b93fd44620f9a007b8c4",
+          "audit_csv": "docs/plany/diap/krugi/key_rate_2014_2017_primary.csv",
+          "audit_csv_sha256": "188004d51c7e42a9e54adf57a92b72cee25620f03327cab964180e079bcd449b",
+          "selected_hashes": {
+            "rate_adjusted_calendar": "8920c0100ed64bbe3e15ee00a6c11b3d782e5f07000df3cb73651f806928b559",
+            "rate_adjusted_nominal": "54f573ffdea2385aeeb3554187c990dd3a7780ffb1a94ea73bf1088ef368d535",
+            "rate_base_calendar": "a3682778d58cc3e92672ce65cfc7358f26314abd532a8ef43f64a78f2d8f3ed8",
+            "rate_base_nominal": "7ba9bd5a606817e78bd26d6cba0ab964d3c2eb16e587a282076ad6d6bf842a6f"
+          },
+          "source_version": "CBR_DECISION_DATES_V1",
+          "transformation": "nominal annual steps -> unchanged calendar converter -> unchanged book",
+          "units": "annual_fraction",
+          "view_id": "C105_CBR_EFFECTIVE_2014_V1"
+        },
+        "target_csv": {
+          "bytes_hex": "737472617465676979612c706f6b617a6174656c2c7a6e616368656e69650a53352c7368617270655f65772c312e32380a53352c646f686f646e6f73745f7063742c312e380a53352c656b73706f7a69636979615f7063742c312e310a53352c7364656c6f6b5f76686f646f765f765f676f642c302e37340a53352c70726f7361646b615f7063742c2d312e390a53352c646f6c79615f70726962796c6e79685f646e656a5f7063742c35372e380a53362c7368617270655f65772c322e30360a53362c646f686f646e6f73745f7063742c332e370a53362c656b73706f7a69636979615f7063742c332e310a53362c7364656c6f6b5f76686f646f765f765f676f642c322e300a53362c70726f7361646b615f7063742c2d342e370a53362c646f6c79615f70726962796c6e79685f646e656a5f7063742c36312e340a",
+          "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_diap/docs/plany/diap/celi_chestnyj.csv",
+          "rows": [
+            {
+              "pokazatel": "sharpe_ew",
+              "strategiya": "S5",
+              "znachenie": "1.28"
+            },
+            {
+              "pokazatel": "dohodnost_pct",
+              "strategiya": "S5",
+              "znachenie": "1.8"
+            },
+            {
+              "pokazatel": "ekspoziciya_pct",
+              "strategiya": "S5",
+              "znachenie": "1.1"
+            },
+            {
+              "pokazatel": "sdelok_vhodov_v_god",
+              "strategiya": "S5",
+              "znachenie": "0.74"
+            },
+            {
+              "pokazatel": "prosadka_pct",
+              "strategiya": "S5",
+              "znachenie": "-1.9"
+            },
+            {
+              "pokazatel": "dolya_pribylnyh_dnej_pct",
+              "strategiya": "S5",
+              "znachenie": "57.8"
+            },
+            {
+              "pokazatel": "sharpe_ew",
+              "strategiya": "S6",
+              "znachenie": "2.06"
+            },
+            {
+              "pokazatel": "dohodnost_pct",
+              "strategiya": "S6",
+              "znachenie": "3.7"
+            },
+            {
+              "pokazatel": "ekspoziciya_pct",
+              "strategiya": "S6",
+              "znachenie": "3.1"
+            },
+            {
+              "pokazatel": "sdelok_vhodov_v_god",
+              "strategiya": "S6",
+              "znachenie": "2.0"
+            },
+            {
+              "pokazatel": "prosadka_pct",
+              "strategiya": "S6",
+              "znachenie": "-4.7"
+            },
+            {
+              "pokazatel": "dolya_pribylnyh_dnej_pct",
+              "strategiya": "S6",
+              "znachenie": "61.4"
+            }
+          ],
+          "sha256": "2894f1c38f34879663a720825b007f9523a9b150dfe0c4df1411608a70fe65e0",
+          "values": {
+            "S5": {
+              "dohodnost_pct": 1.8,
+              "dolya_pribylnyh_dnej_pct": 57.8,
+              "ekspoziciya_pct": 1.1,
+              "prosadka_pct": -1.9,
+              "sdelok_vhodov_v_god": 0.74,
+              "sharpe_ew": 1.28
+            },
+            "S6": {
+              "dohodnost_pct": 3.7,
+              "dolya_pribylnyh_dnej_pct": 61.4,
+              "ekspoziciya_pct": 3.1,
+              "prosadka_pct": -4.7,
+              "sdelok_vhodov_v_god": 2.0,
+              "sharpe_ew": 2.06
+            }
+          }
+        }
+      },
+      "callbacks": {
+        "control_S5": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/control_S5_151aa453cd0f48e28468aaedac0ad729/manifest.json",
+            "sha256": "32a14911d4792c4eed2c1310a29f16b909c62e3b0b1a26a6ed1c1592d5a356ed"
+          },
+          "strategy": "S5",
+          "metadata": {
+            "descriptor": {
+              "cel_atr": null,
+              "derzhat_dnej": 1,
+              "dopusk_bumagi": null,
+              "filtr_obem": null,
+              "filtr_rynok": null,
+              "filtr_shirina": null,
+              "filtr_trend": null,
+              "maks_barov": null,
+              "okno_vhoda": [
+                "11:00",
+                "18:00"
+              ],
+              "perenos": true,
+              "podtverzhdenie": true,
+              "razmer": 1.0,
+              "rezhim": "proboj",
+              "rynok_sma": 200,
+              "stop_atr": null,
+              "storony": "long",
+              "strategiya": "S5",
+              "tf": "M10",
+              "top_n": null,
+              "trend_sma": 200,
+              "urovni": [
+                "R3"
+              ],
+              "v": 1,
+              "ves": "1/17",
+              "vremya_vyhoda": "10:30",
+              "vybor": null,
+              "vyhod_uroven": false
+            },
+            "internal_signals": "unavailable_public_E_API; no E instrumentation",
+            "normalization": "IRAO units + C105 CBR effective-rate view",
+            "primary_view": "normalized_cut_fullraw"
+          },
+          "views": {
+            "normalized_cut_fullraw": {
+              "metrics": {
+                "R1": 2.0149231928241953,
+                "R2": 2.2041311924139957,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08288249221370068,
+                  "prosadka_pct": 4.497020137788658,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2978,
+                "dohodnost_pct": 4.7993088470128695,
+                "dolya_pribylnyh_dnej_pct": 53.0093919500481,
+                "ekspoziciya_pct": 7.598599213882651,
+                "kurtosis": 18.859909426965416,
+                "let": 6.997946611909651,
+                "mera": 4.497020137788658,
+                "n_dnej": 1765,
+                "prosadka_pct": -10.44433826179845,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.131942743712906,
+                "sharpe_ew": 2.0954270854541934,
+                "sharpe_ew_252": 2.0945261229832823,
+                "skos": 2.2977381375276056,
+                "vhodov": 1508,
+                "without_best5": 0.1847872294909316,
+                "years": {
+                  "2015": 3.3751732732346316,
+                  "2016": 2.498185245447307,
+                  "2017": 0.7325124959376885,
+                  "2018": 0.8200487042698199,
+                  "2019": 0.9910982363112204,
+                  "2020": 2.807573170433928,
+                  "2021": 2.4113840697177387
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "normalized_cut_standard": {
+              "metrics": {
+                "R1": 2.0041439518514284,
+                "R2": 2.1661112538179874,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034572,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.799308847012865,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.476949804656155,
+                "kurtosis": 18.79555125365806,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034572,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065688,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13059342840992805,
+                "sharpe_ew": 2.0710583974516643,
+                "sharpe_ew_252": 2.0731064065919216,
+                "skos": 2.3098758150466145,
+                "vhodov": 1508,
+                "without_best5": 0.18456817752955165,
+                "years": {
+                  "2015": 3.37432822750287,
+                  "2016": 2.4974408702602795,
+                  "2017": 0.7299998785385486,
+                  "2018": 0.7665531134093967,
+                  "2019": 1.050513016941667,
+                  "2020": 2.669022685266841,
+                  "2021": 2.4226755601086563
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_cut_standard": {
+              "metrics": {
+                "R1": 2.007617641067342,
+                "R2": 2.1661112538179843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034574,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.804689824678467,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.477265110881563,
+                "kurtosis": 18.775363009830848,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034574,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065691,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13071151319853763,
+                "sharpe_ew": 2.072931083512815,
+                "sharpe_ew_252": 2.074980944497605,
+                "skos": 2.3088832271734776,
+                "vhodov": 1508,
+                "without_best5": 0.18703713704043842,
+                "years": {
+                  "2015": 3.3847393695672428,
+                  "2016": 2.4974408702602777,
+                  "2017": 0.729999878538553,
+                  "2018": 0.7665531134094037,
+                  "2019": 1.0505130169416625,
+                  "2020": 2.6690226852668384,
+                  "2021": 2.4226755601086523
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_unmasked_standard": {
+              "metrics": {
+                "R1": 2.007617641067342,
+                "R2": 2.1661112538179843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.08767802213359968,
+                  "prosadka_pct": 4.509171930034574,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 2973,
+                "dohodnost_pct": 4.804689824678467,
+                "dolya_pribylnyh_dnej_pct": 52.732210320677936,
+                "ekspoziciya_pct": 7.477265110881563,
+                "kurtosis": 18.775363009830848,
+                "let": 6.997946611909651,
+                "mera": 4.509171930034574,
+                "n_dnej": 1760,
+                "prosadka_pct": -10.467426667065691,
+                "removed_best5": 75,
+                "sdelok_vhodov_v_god": 12.675987296326984,
+                "sharpe_den": 0.13071151319853763,
+                "sharpe_ew": 2.072931083512815,
+                "sharpe_ew_252": 2.074980944497605,
+                "skos": 2.3088832271734776,
+                "vhodov": 1508,
+                "without_best5": 0.18703713704043815,
+                "years": {
+                  "2015": 3.3847393695672428,
+                  "2016": 2.4974408702602777,
+                  "2017": 0.729999878538553,
+                  "2018": 0.7665531134094037,
+                  "2019": 1.0505130169416625,
+                  "2020": 2.6690226852668384,
+                  "2021": 2.4226755601086523
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "E_public_child_trades_reference",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            }
+          }
+        },
+        "control_S6": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/control_S6_c3ca9a99a37d465592e66856413ebffe/manifest.json",
+            "sha256": "c635abf3e5f5574e7b8d8966dada7d3a8d3eefe22df835917d5bd16b0efc7458"
+          },
+          "strategy": "S6",
+          "metadata": {
+            "descriptor": {
+              "cel_atr": null,
+              "derzhat_dnej": 1,
+              "dopusk_bumagi": null,
+              "filtr_obem": 3.0,
+              "filtr_rynok": null,
+              "filtr_shirina": null,
+              "filtr_trend": null,
+              "maks_barov": null,
+              "okno_vhoda": [
+                "11:00",
+                "17:00"
+              ],
+              "otkl_atr": 0.6,
+              "perenos": true,
+              "razmer": 1.0,
+              "rezhim": "proboj",
+              "rynok_sma": 200,
+              "stop_atr": null,
+              "storony": "long",
+              "strategiya": "S6",
+              "tf": "M10",
+              "top_n": 3,
+              "trend_sma": 200,
+              "v": 1,
+              "ves": "1/17",
+              "vhod_s": "18:00",
+              "vremya_vyhoda": "10:10",
+              "vtoroe": {
+                "opisanie": {
+                  "cel_atr": null,
+                  "derzhat_dnej": null,
+                  "filtr_obem": 2.0,
+                  "filtr_rynok": null,
+                  "filtr_shirina": null,
+                  "filtr_trend": null,
+                  "maks_barov": null,
+                  "okno_vhoda": [
+                    "10:00",
+                    "17:00"
+                  ],
+                  "otkl_atr": 1.0,
+                  "perenos": false,
+                  "rezhim": "otskok",
+                  "rynok_sma": 200,
+                  "stop_atr": null,
+                  "storony": "long",
+                  "trend_sma": 200,
+                  "v": 1,
+                  "vremya_vyhoda": "18:00",
+                  "vwap": "den",
+                  "vyhod_uroven": true
+                },
+                "ves_pervogo": 1.0
+              },
+              "vwap": "den",
+              "vybor": null,
+              "vyhod_uroven": false
+            },
+            "internal_signals": "unavailable_public_E_API; no E instrumentation",
+            "normalization": "IRAO units + C105 CBR effective-rate view",
+            "primary_view": "normalized_cut_fullraw"
+          },
+          "views": {
+            "normalized_cut_fullraw": {
+              "metrics": {
+                "R1": 3.072597249589448,
+                "R2": 2.7308133077260908,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06906785254431767,
+                  "prosadka_pct": 0.12446696801485711,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1822,
+                "dohodnost_pct": 3.9668484959169463,
+                "dolya_pribylnyh_dnej_pct": 57.15923385377889,
+                "ekspoziciya_pct": 3.5018417529172763,
+                "kurtosis": 23.786177206165178,
+                "let": 6.997946611909651,
+                "mera": 0.12446696801485711,
+                "n_dnej": 1765,
+                "prosadka_pct": -5.284994749669829,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.800900994200498,
+                "sharpe_den": 0.18328066988944386,
+                "sharpe_ew": 2.910741956088059,
+                "sharpe_ew_252": 2.9094904359167555,
+                "skos": 2.9050343619610315,
+                "vhodov": 1047,
+                "without_best5": 1.2414211037521121,
+                "years": {
+                  "2015": 4.505720275903569,
+                  "2016": 3.6402883959368433,
+                  "2017": 1.047861771516049,
+                  "2018": 2.584582107489614,
+                  "2019": 2.6601764915923787,
+                  "2020": 3.244466789554033,
+                  "2021": 2.330698849558692
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "normalized_cut_standard": {
+              "metrics": {
+                "R1": 3.0730148036560103,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.0654354976613252,
+                  "prosadka_pct": 0.11803541195558286,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1820,
+                "dohodnost_pct": 3.9668484959169517,
+                "dolya_pribylnyh_dnej_pct": 57.38226044359463,
+                "ekspoziciya_pct": 3.3709747491416984,
+                "kurtosis": 23.833557264707668,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558286,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.25476643619124,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.800900994200498,
+                "sharpe_den": 0.18412728801575645,
+                "sharpe_ew": 2.9200425372709127,
+                "sharpe_ew_252": 2.922930082022731,
+                "skos": 2.8968984511875946,
+                "vhodov": 1047,
+                "without_best5": 1.2494931564006202,
+                "years": {
+                  "2015": 4.505572429620778,
+                  "2016": 3.639517220055406,
+                  "2017": 1.047271673546832,
+                  "2018": 2.5847669958633146,
+                  "2019": 2.6526685500651226,
+                  "2020": 3.2647617297698655,
+                  "2021": 2.377876772531017
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_cut_standard": {
+              "metrics": {
+                "R1": 3.020703483418085,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+                  "prosadka_pct": 0.11803541195558115,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1818,
+                "dohodnost_pct": 3.9285092003130613,
+                "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+                "ekspoziciya_pct": 3.3673754073070623,
+                "kurtosis": 23.85260990483153,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558115,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.254766436191232,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.792495167080917,
+                "sharpe_den": 0.1822671981281085,
+                "sharpe_ew": 2.8905436962592814,
+                "sharpe_ew_252": 2.8934020704690755,
+                "skos": 2.8989544192863135,
+                "vhodov": 1046,
+                "without_best5": 1.239468833929791,
+                "years": {
+                  "2015": 4.336727522979974,
+                  "2016": 3.639517220055409,
+                  "2017": 1.047271673546839,
+                  "2018": 2.584766995863322,
+                  "2019": 2.6526685500651177,
+                  "2020": 3.26476172976987,
+                  "2021": 2.377876772531015
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "nonzero_position_series",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            },
+            "original_unmasked_standard": {
+              "metrics": {
+                "R1": 3.020703483418085,
+                "R2": 2.75342972389959,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.06607941562102577,
+                  "prosadka_pct": 0.11803541195558115,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1818,
+                "dohodnost_pct": 3.9285092003130613,
+                "dolya_pribylnyh_dnej_pct": 57.342723880869016,
+                "ekspoziciya_pct": 3.3673754073070623,
+                "kurtosis": 23.85260990483153,
+                "let": 6.997946611909651,
+                "mera": 0.11803541195558115,
+                "n_dnej": 1760,
+                "prosadka_pct": -5.254766436191232,
+                "removed_best5": 52,
+                "sdelok_vhodov_v_god": 8.792495167080917,
+                "sharpe_den": 0.1822671981281085,
+                "sharpe_ew": 2.8905436962592814,
+                "sharpe_ew_252": 2.8934020704690755,
+                "skos": 2.8989544192863135,
+                "vhodov": 1046,
+                "without_best5": 1.2394688339297917,
+                "years": {
+                  "2015": 4.336727522979974,
+                  "2016": 3.639517220055409,
+                  "2017": 1.047271673546839,
+                  "2018": 2.584766995863322,
+                  "2019": 2.6526685500651177,
+                  "2020": 3.26476172976987,
+                  "2021": 2.377876772531015
+                }
+              },
+              "mode_counts": null,
+              "rate_view_id": "CBR_DECISION_DATES_V1",
+              "book_conventions": {
+                "best5_trade_convention": "E_public_child_trades_reference",
+                "potential_events": "unavailable_public_E_API",
+                "transition_journal": "executed position changes, not potential events",
+                "internal_rank": "unavailable_public_E_API unless among saved public auxiliary tables"
+              }
+            }
+          }
+        },
+        "S5-1": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S5-1_6cf241d1a82f40bd92e8f09c4a873e68/manifest.json",
+            "sha256": "7b8f6a4299020605ded8c4280932b47a31707c8cfcc36cf024cbf5ab416f3a26"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.066506236609907,
+                "R2": 2.3147302938374503,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.04429259338195847,
+                  "prosadka_pct": 3.298730765271957,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1842,
+                "dohodnost_pct": 3.724353164337611,
+                "dolya_pribylnyh_dnej_pct": 55.2398881025228,
+                "ekspoziciya_pct": 4.677816320351663,
+                "kurtosis": 18.014697130635877,
+                "let": 6.997946611909651,
+                "mera": 3.298730765271957,
+                "n_dnej": 1765,
+                "prosadka_pct": -8.167588454016718,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.13576348132168273,
+                "sharpe_ew": 2.1561055043391653,
+                "sharpe_ew_252": 2.155178452209211,
+                "skos": 2.2202885993552495,
+                "vhodov": 920,
+                "without_best5": 0.5207793654065914,
+                "years": {
+                  "2015": 3.217266198980464,
+                  "2016": 2.6225854356042673,
+                  "2017": 1.0834836875233604,
+                  "2018": 0.6086627160451246,
+                  "2019": 1.2224297810879567,
+                  "2020": 3.5587416672986256,
+                  "2021": 1.5946172371912266
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S5-1_6cf241d1a82f40bd92e8f09c4a873e68/primary/model_states.parquet",
+                "sha256": "db91f178fd680790bbe28d0578a2ded082c163538cc28cd0ecc1b3f26d9d458d",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 60,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 195,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 350,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 469,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 583,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 730,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 875,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        },
+        "S5-2": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S5-2_4d5798416a3245d0aa237ef88d3c79b3/manifest.json",
+            "sha256": "97c5168a32f9cdc785fa89e0c8539c3a3ca975a203e233241e360bdbd91bbecd"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.066506236609907,
+                "R2": 2.3147302938374503,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.04429259338195847,
+                  "prosadka_pct": 3.298730765271957,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1842,
+                "dohodnost_pct": 3.724353164337611,
+                "dolya_pribylnyh_dnej_pct": 55.2398881025228,
+                "ekspoziciya_pct": 4.677816320351663,
+                "kurtosis": 18.014697130635877,
+                "let": 6.997946611909651,
+                "mera": 3.298730765271957,
+                "n_dnej": 1765,
+                "prosadka_pct": -8.167588454016718,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.13576348132168273,
+                "sharpe_ew": 2.1561055043391653,
+                "sharpe_ew_252": 2.155178452209211,
+                "skos": 2.2202885993552495,
+                "vhodov": 920,
+                "without_best5": 0.5207793654065914,
+                "years": {
+                  "2015": 3.217266198980464,
+                  "2016": 2.6225854356042673,
+                  "2017": 1.0834836875233604,
+                  "2018": 0.6086627160451246,
+                  "2019": 1.2224297810879567,
+                  "2020": 3.5587416672986256,
+                  "2021": 1.5946172371912266
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S5-2_4d5798416a3245d0aa237ef88d3c79b3/primary/model_states.parquet",
+                "sha256": "4f70b6080c7abf40baf8e56e2a21c770b4882abd6df22c4b44d2df45fb84aaa8",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 60,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 195,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 350,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 469,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 583,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 730,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 875,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        },
+        "S5-3": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S5-3_43ce5392330c48bcb5d30ebc70c1997e/manifest.json",
+            "sha256": "b1346e89d654733ade9b9df8d0a63ec3f8a0060c384dd580eac85c295ae51f30"
+          },
+          "strategy": "S5",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 2.160435964967995,
+                "R2": 2.335449895405482,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.0,
+                  "dolya_pribylnyh_dnej_pct": 0.05141897035377516,
+                  "prosadka_pct": 3.0194851482328278,
+                  "sharpe_ew": 0.0
+                },
+                "dnej_v_pozicii": 1840,
+                "dohodnost_pct": 3.8413775897368376,
+                "dolya_pribylnyh_dnej_pct": 54.82798351355179,
+                "ekspoziciya_pct": 4.671150764610953,
+                "kurtosis": 17.042365275412518,
+                "let": 6.997946611909651,
+                "mera": 3.0194851482328278,
+                "n_dnej": 1765,
+                "prosadka_pct": -7.637021781642373,
+                "removed_best5": 46,
+                "sdelok_vhodov_v_god": 7.733360950013809,
+                "sharpe_den": 0.1398246847567357,
+                "sharpe_ew": 2.2206028418802615,
+                "sharpe_ew_252": 2.2196480580859594,
+                "skos": 2.200405425512836,
+                "vhodov": 920,
+                "without_best5": 0.5251372705375613,
+                "years": {
+                  "2015": 3.373154497315556,
+                  "2016": 3.032236670450874,
+                  "2017": 1.099923539716562,
+                  "2018": 0.2349908940958825,
+                  "2019": 1.4306043068220713,
+                  "2020": 3.5937273867036557,
+                  "2021": 1.4518288013216996
+                }
+              },
+              "mode_counts": {
+                "DETERMINISTIC": 920
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S5-3_43ce5392330c48bcb5d30ebc70c1997e/primary/model_states.parquet",
+                "sha256": "ad0fa7a300ec3ad4d972906e67ae29971a4c3f6806749eda330092d7da0dab68",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": []
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        },
+        "S6-1": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S6-1_ef470e35e36646c7b6349fa1e70f7261/manifest.json",
+            "sha256": "cfc36a1abb2a5bb245cf4d9f09e22db46b42ac7080f5bde4b9fceb6e161bf1c4"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.625378817768722,
+                "R2": 1.4362962795308956,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.15009033921008885,
+                  "dolya_pribylnyh_dnej_pct": 0.1271200672664654,
+                  "prosadka_pct": 0.8848306036967831,
+                  "sharpe_ew": 0.25152650722134345
+                },
+                "dnej_v_pozicii": 1648,
+                "dohodnost_pct": 3.1446657449226714,
+                "dolya_pribylnyh_dnej_pct": 53.59482786983902,
+                "ekspoziciya_pct": 4.268738223302592,
+                "kurtosis": 33.00632564663629,
+                "let": 6.997946611909651,
+                "mera": 0.8848306036967831,
+                "n_dnej": 1765,
+                "prosadka_pct": -8.85870383737488,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.09708599867464052,
+                "sharpe_ew": 1.5418553951240326,
+                "sharpe_ew_252": 1.5411924496766716,
+                "skos": 0.7081861040436489,
+                "vhodov": 823,
+                "without_best5": 0.10042150907206407,
+                "years": {
+                  "2015": 1.685689541960898,
+                  "2016": 2.770149512325858,
+                  "2017": 1.0116310274364813,
+                  "2018": 1.2046435036931837,
+                  "2019": 1.3435950459951742,
+                  "2020": 0.9518044319440931,
+                  "2021": 2.498668739377118
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S6-1_ef470e35e36646c7b6349fa1e70f7261/primary/model_states.parquet",
+                "sha256": "f599ceefb686e1f61f49560e041562ec62dd807c9b20193e9320d961c82ab74e",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 66,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 193,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 333,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 462,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 579,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 719,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 852,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        },
+        "S6-2": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S6-2_2df73f987ae44fc7bbae3250b2d0a03f/manifest.json",
+            "sha256": "ce2073285cbc2fdf6adda44530306ecca95ee06b9f0603d001aaf74065922d0e"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.625378817768722,
+                "R2": 1.4362962795308956,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.15009033921008885,
+                  "dolya_pribylnyh_dnej_pct": 0.1271200672664654,
+                  "prosadka_pct": 0.8848306036967831,
+                  "sharpe_ew": 0.25152650722134345
+                },
+                "dnej_v_pozicii": 1648,
+                "dohodnost_pct": 3.1446657449226714,
+                "dolya_pribylnyh_dnej_pct": 53.59482786983902,
+                "ekspoziciya_pct": 4.268738223302592,
+                "kurtosis": 33.00632564663629,
+                "let": 6.997946611909651,
+                "mera": 0.8848306036967831,
+                "n_dnej": 1765,
+                "prosadka_pct": -8.85870383737488,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.09708599867464052,
+                "sharpe_ew": 1.5418553951240326,
+                "sharpe_ew_252": 1.5411924496766716,
+                "skos": 0.7081861040436489,
+                "vhodov": 823,
+                "without_best5": 0.10042150907206407,
+                "years": {
+                  "2015": 1.685689541960898,
+                  "2016": 2.770149512325858,
+                  "2017": 1.0116310274364813,
+                  "2018": 1.2046435036931837,
+                  "2019": 1.3435950459951742,
+                  "2020": 0.9518044319440931,
+                  "2021": 2.498668739377118
+                }
+              },
+              "mode_counts": {
+                "COLD_B0": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S6-2_2df73f987ae44fc7bbae3250b2d0a03f/primary/model_states.parquet",
+                "sha256": "1223ff14ecfec9ac2b69d4071abc58a839dcf5cd5465ce8e2496cc8bec7c3e59",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": [
+                  {
+                    "year": 2015,
+                    "n": 66,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2016,
+                    "n": 193,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2017,
+                    "n": 333,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2018,
+                    "n": 462,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2019,
+                    "n": 579,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2020,
+                    "n": 719,
+                    "status": "COLD_TRAIN"
+                  },
+                  {
+                    "year": 2021,
+                    "n": 852,
+                    "status": "COLD_TRAIN"
+                  }
+                ]
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        },
+        "S6-3": {
+          "manifest": {
+            "path": "data/run/diap_c110_independent_01/selected/S6-3_7b38f98941554805960853ee870f8e91/manifest.json",
+            "sha256": "2a9e16879ef2dfd006a4a34f6986588977a35eed04e59058c88e3f61463b746b"
+          },
+          "strategy": "S6",
+          "metadata": {},
+          "views": {
+            "primary": {
+              "metrics": {
+                "R1": 1.6875615178603236,
+                "R2": 1.5485142358217843,
+                "bumag_s_vhodami": 17,
+                "deviations": {
+                  "dohodnost_pct": 0.07339808514302736,
+                  "dolya_pribylnyh_dnej_pct": 0.14082701916851603,
+                  "prosadka_pct": 0.9773870104586617,
+                  "sharpe_ew": 0.211334811283794
+                },
+                "dnej_v_pozicii": 1647,
+                "dohodnost_pct": 3.428427084970799,
+                "dolya_pribylnyh_dnej_pct": 52.753221023053115,
+                "ekspoziciya_pct": 4.265405445432237,
+                "kurtosis": 28.38467829660666,
+                "let": 6.997946611909651,
+                "mera": 0.9773870104586617,
+                "n_dnej": 1765,
+                "prosadka_pct": -9.29371894915571,
+                "removed_best5": 41,
+                "sdelok_vhodov_v_god": 6.9179957194145265,
+                "sharpe_den": 0.1022993442054734,
+                "sharpe_ew": 1.6246502887553844,
+                "sharpe_ew_252": 1.6239517443160745,
+                "skos": 1.15539954668,
+                "vhodov": 823,
+                "without_best5": 0.12166603059910473,
+                "years": {
+                  "2015": 2.1298614636935578,
+                  "2016": 2.3986402907123745,
+                  "2017": 1.0832216072759508,
+                  "2018": 1.1958319949280176,
+                  "2019": 1.1852915892199598,
+                  "2020": 1.3388337020546726,
+                  "2021": 2.2614879003197115
+                }
+              },
+              "mode_counts": {
+                "DETERMINISTIC": 823
+              },
+              "rate_view_id": "C105_CBR_EFFECTIVE_2014_V1",
+              "model_states": {
+                "path": "data/run/diap_c110_independent_01/selected/S6-3_7b38f98941554805960853ee870f8e91/primary/model_states.parquet",
+                "sha256": "ad0fa7a300ec3ad4d972906e67ae29971a4c3f6806749eda330092d7da0dab68",
+                "columns_read": [
+                  "year",
+                  "n",
+                  "status"
+                ],
+                "rows": []
+              },
+              "book_conventions": {
+                "book": "frozen independent C107 linear whole-position book + independent six/P9/year/W5 reducers"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "saved_logs": {
+    "author": {
+      "path": "docs/plany/diap/state/c110_saved_author_verify.log",
+      "sha256": "6ebd32ed6b905afe83d7c91e6dc35c1e43245918f5193d324ac9fa4fab293542",
+      "lines": 205,
+      "root_session": 72717,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion",
+      "saved_result": {
+        "attempts": 8,
+        "authorization": "archived exact parent-go/proof",
+        "checked_tables": 254,
+        "failed_attempts": 0,
+        "historical_reruns": 0,
+        "history_calls": 0,
+        "integrity": "PASS",
+        "production_views": 14,
+        "run_id": "5b91fbd5784c42679131474bba0df951",
+        "saved_checks": "rawfeatures/modelwitness/recordedledger/books only; no fit or decisions",
+        "saved_money_views": 14,
+        "status": "PASS"
+      },
+      "original_path": "/tmp/diap_c110_parent_author_saved_verify.log",
+      "archive_bytes": 46768
+    },
+    "independent": {
+      "path": "docs/plany/diap/state/c110_saved_independent_verify.log",
+      "sha256": "42c0ed1f32bddd5e26b839ee7e74635156ed7ba10eed2d9087bffb1e7ddbc4f3",
+      "lines": 1,
+      "root_session": 85332,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion",
+      "saved_result": {
+        "actual_market_reads": 0,
+        "attempts": 8,
+        "c110_inventory": "PASS",
+        "checked_tables": 266,
+        "failed_attempts": 0,
+        "historical_reruns": 0,
+        "integrity": "PASS",
+        "policy_fit_calls": 0,
+        "run_id": "253ae32019e14e05ab141f23b0919d92",
+        "saved_money_views": 14,
+        "scientific": [
+          {
+            "executed_transitions": 1840,
+            "name": "S5-1",
+            "policy_fit_calls": 0,
+            "samples": 1526,
+            "source_events": 1526,
+            "teacher_fit_calls": 0,
+            "whole_closed": 1008
+          },
+          {
+            "executed_transitions": 1840,
+            "name": "S5-2",
+            "policy_fit_calls": 0,
+            "samples": 1526,
+            "source_events": 1526,
+            "teacher_fit_calls": 0,
+            "whole_closed": 1008
+          },
+          {
+            "executed_transitions": 1840,
+            "name": "S5-3",
+            "policy_fit_calls": 0,
+            "source_events": 1526
+          },
+          {
+            "executed_transitions": 1646,
+            "name": "S6-1",
+            "policy_fit_calls": 0,
+            "samples": 1668,
+            "source_events": 1668,
+            "teacher_fit_calls": 0,
+            "whole_closed": 970
+          },
+          {
+            "executed_transitions": 1646,
+            "name": "S6-2",
+            "policy_fit_calls": 0,
+            "samples": 1668,
+            "source_events": 1668,
+            "teacher_fit_calls": 0,
+            "whole_closed": 970
+          },
+          {
+            "executed_transitions": 1646,
+            "name": "S6-3",
+            "policy_fit_calls": 0,
+            "source_events": 1668
+          }
+        ],
+        "status": "PASS"
+      },
+      "original_path": "/tmp/diap_c110_parent_own_saved_verify.log",
+      "archive_bytes": 1006
+    },
+    "comparison": {
+      "path": "docs/plany/diap/state/c110_saved_comparison.log",
+      "sha256": "2e471215e1abeb1af4db5cd45a18df3f2d2a56be411f222ff225f2d1d4a9af1d",
+      "lines": 1,
+      "root_session": 95051,
+      "exitcode": 0,
+      "exitcode_source": "root collected completion",
+      "saved_result": {
+        "arrays": 238,
+        "historical_reruns": 0,
+        "mappings": [
+          "role-specific snapshot IDs; exact scientific core",
+          "M2 named-cell dictionaries to fixed four-cell moments",
+          "own all-bar clock filtered to actual-active rows",
+          "author strategy/primary_screen service fields verified separately"
+        ],
+        "max_abs_error": 7.105427357601002e-15,
+        "status": "PASS",
+        "trained_scientific_heads": 0,
+        "views": 14
+      },
+      "original_path": "/tmp/diap_c110_parent_saved_comparison.log",
+      "archive_bytes": 371
+    }
+  },
+  "comparison": {
+    "path": "docs/plany/diap/state/c110_saved_comparison.json",
+    "sha256": "2e471215e1abeb1af4db5cd45a18df3f2d2a56be411f222ff225f2d1d4a9af1d",
+    "result": {
+      "arrays": 238,
+      "historical_reruns": 0,
+      "mappings": [
+        "role-specific snapshot IDs; exact scientific core",
+        "M2 named-cell dictionaries to fixed four-cell moments",
+        "own all-bar clock filtered to actual-active rows",
+        "author strategy/primary_screen service fields verified separately"
+      ],
+      "max_abs_error": 7.105427357601002e-15,
+      "status": "PASS",
+      "trained_scientific_heads": 0,
+      "views": 14
+    },
+    "original_path": "data/run/diap_c110_saved_comparison_01.json",
+    "archive_bytes": 371
+  },
+  "interpretation": {
+    "actual_trained_scientific_heads": 0,
+    "learned_centres": "all Jan support<1000; every executed entry COLD_B0; metrics describe B0 fallback, not ML alpha",
+    "deterministic_centres": [
+      "S5-3",
+      "S6-3"
+    ],
+    "prior_fake_heads": {
+      "value": 42,
+      "source": "root task disclosure of prior synthetic wave, not an actual R fit"
+    },
+    "primary_outcome": "ALL_SIX_FAIL; no survivors/neighbours/ablations/V initiated by this report",
+    "control_identity": "sealed legacy descriptors at size1, primary normalized_cut_fullraw; not research-reference2.73/-3.26",
+    "DD_units": "percentage points of cumulative linear contractual net; not cash-NAV drawdown",
+    "measure_and_deficits": "stored fractions unchanged; rendered100times as percentages",
+    "independence": "new six rules implemented independently; bounded ETL/units/rates and legacy public E controls shared"
+  },
+  "saved_archive_manifest": {
+    "path": "docs/plany/diap/state/c110_saved_manifest.json",
+    "sha256": "bd5ea392eb0826ffec50b697f5b40715c3da3e406b58a1d30a2be0680b830584"
+  }
+}
