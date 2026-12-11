@@ -2073,3 +2073,27 @@ exit0, 5 passed / 58 deselected, 25.63s. Лог
 freeze manifest SHA1e16bd6d820032a00faa41ccc6c34d402fc9dedff1ad86d8215e7f9667bd70b0.
 Финансовые формулы, пороги и primary tests не изменялись.
 Исторические109/110R0, V0; задача остаётся активной.
+
+## Д-162 — 2026-12-11T06:47:09+03:00 — C109 root full CHECK
+
+Своя ошибка: запись checkpoint через Python heredoc получила
+ошибку декодирования; git commit вслед за ней отказал, пустой
+коммит не создан. Файлы не изменились; запись внесена patch.
+Checker V3:63PASS775.85s, producer776.0599009580001s,
+RSS2042118144bytes. ProofSHA6301ba56e2d5322eb30199590a52585ef6a8d2c3f619f56aa2808a60fd1ffe12.
+BOTH genuine6/8callbacks14views/238arrays, деньгиdelta0;
+Jan→July BOTH6 и negative/nohidden matrix PASS.
+Root лично повторяет полный producer session82428, отдельный
+OUT/tmp/diap_c109_root_check_20261211; пока не PASS.
+Source140/facts12/env frozen. Исторический109R ещё DENIED.
+Performance: callbacks43.9342105+40.226324583s, полная matrix776s;
+точной per-test атрибуции нет. Native sample не доказывает линейность.
+
+C111 design прочитан root; joint(W,A) — адаптация objective/admission,
+не доказанная новая премия. До111counts/labels/fit принят default
+Jan1+единственный clean-cold Jul1 как109, одинаковый для candidate,
+RETURN-only/B0matched, min1000 неизменен. Errors не cold rescue,
+JanVALID не refitJuly. Fresh reviewer проверяет формулы,
+whole-day/no-reentry и требование3идей. Пока это research,
+не выполненный круг и не карточкаGO. C110 small/schema56PASS,
+сквозной допуск pending. Работа продолжается.

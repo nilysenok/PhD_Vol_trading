@@ -1,3 +1,19 @@
+# CHECKPOINT 2026-12-11T06:47:09+03:00
+
+C109 checker V3 PASS: 63 теста, 775.85s, BOTH8/14,
+238 arrays, модели/действия точны, money delta0.
+Root full producer session82428 выполняется; OUT
+/tmp/diap_c109_root_check_20261211, лог
+/tmp/diap_c109_parent_full_check.log. Root gate PENDING.
+Затем сравнить root proof с V3/freeze, source commit,
+отдельный GO к own R8/14; author после own. Actual109R0.
+C110 small/schema56PASS, production saved-replay/CLI
+ещё в работе, rich и R не начаты.
+C111 design254строки, fresh review у c99_research;
+без code/R. Cold-onlyJuly default одинаков для candidate,
+RETURN/B0matched,1000 неизменен; owner3идеи ещё в review.
+Цели не достигнуты, открытий39, N9241/10863.
+
 # CHECKPOINT 2026-12-11T06:30:04+03:00
 
 C109: root schema preflight PASS 5/5, 25.63s, без R.
