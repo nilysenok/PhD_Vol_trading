@@ -1895,3 +1895,21 @@ Root personally2424PASS, до запуска binding93+9/environmentPASS.
 свои labels/fit/book; compare только сохранённых outputs.
 После запуска три historicaljobs: R22own+C107author+C107own.
 Четвёртый запуск запрещён; отчёт и C108fake не historicaljobs.
+
+## Д-152 — 2026-12-11T04:50:52+03:00 — C105 закрыт; лишний registry CHECK
+
+C105: root own saved CHECK238arrays/main PASS,13trace synthetic
+PASS, фактический saved trace всех14days/6центров PASS.
+max trace7.275957614183426e-12; все6primaryFAIL, V0.
+Frozen79 и исторические OUT не изменены; диагностические18740
+различий undefined guard раскрыты в c105_report/evidence.
+Моя ошибка: запустил scripts/diap/c.py --check как проверку
+артефактов. Автор установил check→sverit_reestr→schitat→
+zagruzit(razrabotka)→dvizhok.poschitat для currentSHAстрок.
+До этого прямой callpath не проверил. Процесс4984 остановлен
+SIGTERM, exit143: CHECK НЕ PASS. Было временно4historicaljobs,
+теперь3: ownR22+C107author+C107own. Ничего из этого не V.
+Точное число начатых повторов неизвестно из bufferemptylog;
+для поправки принят верхний предел всего eligible currentSHA
+набора, отдельные CSV с маркировкой upperbound, не actualSUCCESS.
+Ни thresholds, ни тесты, ни порядок выбора не меняются.

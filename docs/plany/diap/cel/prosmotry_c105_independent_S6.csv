@@ -1,0 +1,5 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C105 independent_control_S6; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=d6d8f0c4cf2a40bba26123564cb7d9c5; run_id=30669cdc951b4d25b1b0e96f708ef04e; provenance_sha256=83d716865a7e0201d5789f701eefbcf94fcc651a7f6a68a73af1918927b6a8b0,,,,,,
+2,C105 independent_S6-1; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=dbd905614a6d45d9a699d07c4a2eca23; run_id=30669cdc951b4d25b1b0e96f708ef04e; provenance_sha256=83d716865a7e0201d5789f701eefbcf94fcc651a7f6a68a73af1918927b6a8b0,,,,,,
+3,C105 independent_S6-2; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=90c06bc31047480095d6e0de625eda80; run_id=30669cdc951b4d25b1b0e96f708ef04e; provenance_sha256=83d716865a7e0201d5789f701eefbcf94fcc651a7f6a68a73af1918927b6a8b0,,,,,,
+4,C105 independent_S6-3; START; size=1; parameter=fixed reproduction; no new idea; attempt_id=6e37244669c14557bd9b6fcdb0456ce6; run_id=30669cdc951b4d25b1b0e96f708ef04e; provenance_sha256=83d716865a7e0201d5789f701eefbcf94fcc651a7f6a68a73af1918927b6a8b0,,,,,,

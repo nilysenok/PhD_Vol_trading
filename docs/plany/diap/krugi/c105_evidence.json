@@ -1,0 +1,687 @@
+{
+  "round": "C105",
+  "status": "SAVED_ONLY_FULL_COMPARISON_PASS_WITH_EXPLICIT_DIAGNOSTIC_DOMAIN",
+  "period": "2015-01-01..2021-12-30; 2014 warmup/paper only",
+  "source_commit": "a64c302b8",
+  "authorization": "ROOT_GO_C105_a64c302b8",
+  "callbacks_per_run": 8,
+  "monetary_views": 14,
+  "position_arrays": 238,
+  "centres": 6,
+  "primary_passed": 0,
+  "new_neighbours": 0,
+  "validation_openings": 0,
+  "historical_reruns": 0,
+  "main_comparison": {
+    "status": "PASS",
+    "arrays": 238,
+    "maxdelta": 3.552713678800501e-15,
+    "scope": "six centres plus four views of each of two public E controls; own main/year/AUX book and journals"
+  },
+  "trace": {
+    "status": "PASS",
+    "scope": "saved tables only; no input/model/book rerun",
+    "candidates": {
+      "S5-1": {
+        "events": {
+          "rows": 9515,
+          "maximum": 0.0
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 0.0
+        },
+        "decisions": {
+          "rows": 14988,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 0,
+          "maximum": 0.0
+        }
+      },
+      "S5-2": {
+        "events": {
+          "rows": 27350,
+          "maximum": 0.0
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 1.887379141862766e-15
+        },
+        "decisions": {
+          "rows": 44393,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 0,
+          "maximum": 0.0
+        }
+      },
+      "S5-3": {
+        "events": {
+          "rows": 10992,
+          "maximum": 0.0
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 0.0
+        },
+        "fits": {
+          "rows": 1556448,
+          "maximum": 6.938893903907228e-18
+        },
+        "selected_labels": {
+          "rows": 3496721,
+          "maximum": 0.0
+        },
+        "paper_labels": {
+          "rows": 10790,
+          "maximum": 0.0
+        },
+        "paper_transitions": {
+          "rows": 128854,
+          "maximum": 0.0
+        },
+        "paper_nodes": {
+          "rows": 139644,
+          "maximum": 0.0
+        },
+        "decisions": {
+          "rows": 19823,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 11331,
+          "maximum": 3.469446951953614e-18
+        }
+      },
+      "S6-1": {
+        "events": {
+          "rows": 4573,
+          "maximum": 3.637978807091713e-12
+        },
+        "undefined_hour_guard": {
+          "rows": 1879708,
+          "undefined_J_rows": 1724906,
+          "representation_differences": 18740,
+          "domain": "guard exact except both-J-NaN and both-potential-False; ready/potential exact allbars"
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 0.0
+        },
+        "defined_hour_J": {
+          "rows": 154802,
+          "maximum": 7.275957614183426e-12
+        },
+        "decisions": {
+          "rows": 5538,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 0,
+          "maximum": 0.0
+        }
+      },
+      "S6-2": {
+        "events": {
+          "rows": 2898,
+          "maximum": 0.0
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 0.0
+        },
+        "decisions": {
+          "rows": 5331,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 0,
+          "maximum": 0.0
+        }
+      },
+      "S6-3": {
+        "events": {
+          "rows": 227,
+          "maximum": 0.0
+        },
+        "states": {
+          "rows": 1879708,
+          "maximum": 0.0
+        },
+        "decisions": {
+          "rows": 303,
+          "maximum": 0.0
+        },
+        "stops": {
+          "rows": 0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "days": {
+      "control_S5/original_unmasked_standard": {
+        "rows": 32341,
+        "maximum": 2.220446049250313e-16
+      },
+      "control_S5/original_cut_standard": {
+        "rows": 32341,
+        "maximum": 2.220446049250313e-16
+      },
+      "control_S5/normalized_cut_standard": {
+        "rows": 32341,
+        "maximum": 2.220446049250313e-16
+      },
+      "control_S5/normalized_cut_fullraw": {
+        "rows": 32426,
+        "maximum": 2.220446049250313e-16
+      },
+      "control_S6/original_unmasked_standard": {
+        "rows": 32341,
+        "maximum": 2.7755575615628914e-17
+      },
+      "control_S6/original_cut_standard": {
+        "rows": 32341,
+        "maximum": 2.7755575615628914e-17
+      },
+      "control_S6/normalized_cut_standard": {
+        "rows": 32341,
+        "maximum": 2.7755575615628914e-17
+      },
+      "control_S6/normalized_cut_fullraw": {
+        "rows": 32426,
+        "maximum": 1.3877787807814457e-17
+      },
+      "S5-1/primary": {
+        "rows": 32426,
+        "maximum": 1.3877787807814457e-17
+      },
+      "S5-2/primary": {
+        "rows": 32426,
+        "maximum": 6.938893903907228e-18
+      },
+      "S5-3/primary": {
+        "rows": 32426,
+        "maximum": 6.938893903907228e-18
+      },
+      "S6-1/primary": {
+        "rows": 32426,
+        "maximum": 1.3877787807814457e-17
+      },
+      "S6-2/primary": {
+        "rows": 32426,
+        "maximum": 6.938893903907228e-18
+      },
+      "S6-3/primary": {
+        "rows": 32426,
+        "maximum": 6.938893903907228e-18
+      }
+    },
+    "primary_gates": {
+      "S5-1": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": false,
+          "without_best5": false
+        }
+      },
+      "S5-2": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": false,
+          "without_best5": false
+        }
+      },
+      "S5-3": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": false,
+          "without_best5": false
+        }
+      },
+      "S6-1": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": false,
+          "without_best5": false
+        }
+      },
+      "S6-2": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": true,
+          "without_best5": false
+        }
+      },
+      "S6-3": {
+        "passed": false,
+        "conditions": {
+          "sharpe>=1.5": false,
+          "all_years>0": false,
+          "measure<=control": false,
+          "drawdown>=control": true,
+          "without_best5": false
+        }
+      }
+    },
+    "own_inventory_sha256": "4c64527ba5756671dc8fd40249160562a547ccddd541a917d1106b658f514e9c",
+    "author_completion_sha256": "b607f96fd1b538f33cc688e80ce9c2c41d08883ed883687dc08fa2e942740f13"
+  },
+  "diagnostic_representation": {
+    "name": "S6-1",
+    "guard_mismatches": 18740,
+    "by_ticker": {
+      "AFLT": 1161,
+      "ALRS": 1258,
+      "HYDR": 1152,
+      "IRAO": 1148,
+      "LKOH": 1208,
+      "LSRG": 863,
+      "MGNT": 1133,
+      "MOEX": 1152,
+      "MTLR": 799,
+      "MTSS": 1233,
+      "NVTK": 1153,
+      "OGKB": 905,
+      "PHOR": 1014,
+      "RTKM": 1132,
+      "SBER": 1154,
+      "TATN": 1166,
+      "VTBR": 1109
+    },
+    "all_differences_J_nan_both": true,
+    "all_potential_equal_and_false_at_mismatches": true,
+    "all_ready_equal": true,
+    "guard_equal_on_all_defined_J": true,
+    "cause": "author emits current3hour W/F/B and C>W guard before 4th consecutive positive-Q hour defines J; own stores undefined hourly bundle until J-ready. No source event/quota/execution distinction.",
+    "files": {
+      "data/run/diap_c105_author_01/selected/S6-1_0f3f132112c0440f879713972b3b1918/primary/states.parquet": "0902b0c043d2eb0ed8180aecc8ee5f648464c7a10233edae8bca0a90fbbce9c5",
+      "data/run/diap_c105_independent_01/S6-1/AFLT_states.parquet": "8cdf67b6e074ab7f0dbcf6674f6da39dd3cc754cd5bbe41f0945caca5ac9c7d6",
+      "data/run/diap_c105_independent_01/S6-1/ALRS_states.parquet": "437c1129fb8b601dfa6bd52e4843194a9fbcd0d6e2b3763194f10d0e63d4668c",
+      "data/run/diap_c105_independent_01/S6-1/HYDR_states.parquet": "8b7fd45e78e12e88dca988737942ec4b5fc5a63cf5c7a31a28e02d407c06079f",
+      "data/run/diap_c105_independent_01/S6-1/IRAO_states.parquet": "4aae81ff076826411a3df07ec5c7d83c775d9b9e62f3e1be7c5b7f4dadfb4db8",
+      "data/run/diap_c105_independent_01/S6-1/LKOH_states.parquet": "b5dddd0a83198deec10c7061ca8652319012f31d3b5a11f9f8af44742e8aa50b",
+      "data/run/diap_c105_independent_01/S6-1/LSRG_states.parquet": "ee66e2859eb7d5fbf8fae0d56b0e3db8419f595c5d6a25087821e622251727d7",
+      "data/run/diap_c105_independent_01/S6-1/MGNT_states.parquet": "42a77b8a561327567f8570fbae16390beaf2dad646405bbe5bd4f7afacb17068",
+      "data/run/diap_c105_independent_01/S6-1/MOEX_states.parquet": "5c15fb3942ebfb535b2544c8942e9f23016698663ca8ea83cba9b31860b0bb1f",
+      "data/run/diap_c105_independent_01/S6-1/MTLR_states.parquet": "b2c1de6c2a3c91fb10ff7f2c6180943949ab95d718232e03efbe83dbf065b0fe",
+      "data/run/diap_c105_independent_01/S6-1/MTSS_states.parquet": "1e3b3b63a31f5b1efd9ee8462860d27d2982dfe6ecd5cb617bd1f676b8526788",
+      "data/run/diap_c105_independent_01/S6-1/NVTK_states.parquet": "fcb07041b6e002830dc010fc050a2e1e561444019357432ba49bcb625f214956",
+      "data/run/diap_c105_independent_01/S6-1/OGKB_states.parquet": "a812e355eef7fbb970a1dc7c9133f5e8eff9e46373b2af59c7c3dccf642412d8",
+      "data/run/diap_c105_independent_01/S6-1/PHOR_states.parquet": "fbb6aacafaa6d0e7ad8d65a0db4378521a2ef540da3b60be63fbd95b4d7bbe82",
+      "data/run/diap_c105_independent_01/S6-1/RTKM_states.parquet": "089d75c48595d54476e0f4fb8a3a1ebfe9ada490b28c13b2e2a5dd9a4ab3dc03",
+      "data/run/diap_c105_independent_01/S6-1/SBER_states.parquet": "b8672b6b8c55a1f64483da8057e30ff401e2326d44d6807facb13ab7696b55a6",
+      "data/run/diap_c105_independent_01/S6-1/TATN_states.parquet": "738ac16ca66901523315bf52ca52e2e43b23a73490b32deac0a09a934ca3b148",
+      "data/run/diap_c105_independent_01/S6-1/VTBR_states.parquet": "bf3bce8e515140badd57ef9a391c61a58606187501aa89e696dedd069b98a38c"
+    }
+  },
+  "metrics": {
+    "S5-1": {
+      "sharpe_ew": -0.6231352677718526,
+      "dohodnost_pct": -0.31822401066824035,
+      "ekspoziciya_pct": 16.083736442155185,
+      "sdelok_vhodov_v_god": 18.4507905274786,
+      "prosadka_pct": -30.62378290949355,
+      "dolya_pribylnyh_dnej_pct": 50.14626645008053,
+      "years": {
+        "2015": -0.4056107651277177,
+        "2016": 0.15875522673531367,
+        "2017": -0.9228723801858201,
+        "2018": -0.9365703739279518,
+        "2019": -0.8386596668144114,
+        "2020": -0.8796735692792359,
+        "2021": -0.7903995206852977
+      },
+      "R1": -0.4987327964862038,
+      "R2": -0.8203240395659395,
+      "without_best5": -2.1632593705035394,
+      "removed_best5": 110,
+      "deviations": {
+        "sharpe_ew": 1.4868244279467597,
+        "dohodnost_pct": 1.1767911170379113,
+        "prosadka_pct": 15.117780478680817,
+        "dolya_pribylnyh_dnej_pct": 0.1324175354657347
+      },
+      "mera": 15.117780478680817
+    },
+    "S5-2": {
+      "sharpe_ew": -6.936483518369109,
+      "dohodnost_pct": -8.443467007684248,
+      "ekspoziciya_pct": 3.4518278652369503,
+      "sdelok_vhodov_v_god": 72.97939105219551,
+      "prosadka_pct": -63.143814897983034,
+      "dolya_pribylnyh_dnej_pct": 33.798177108210496,
+      "years": {
+        "2015": -3.266081838404102,
+        "2016": -7.033996027239728,
+        "2017": -7.4585744343228955,
+        "2018": -9.35429364526067,
+        "2019": -9.574186622452011,
+        "2020": -6.895956835727867,
+        "2021": -9.258956376526255
+      },
+      "R1": -6.259603435026952,
+      "R2": -8.226013192417224,
+      "without_best5": -11.933561138994365,
+      "removed_best5": 434,
+      "deviations": {
+        "sharpe_ew": 6.419127748725867,
+        "dohodnost_pct": 5.690815004269027,
+        "prosadka_pct": 32.233586788412126,
+        "dolya_pribylnyh_dnej_pct": 0.4152564514150433
+      },
+      "mera": 32.233586788412126
+    },
+    "S5-3": {
+      "sharpe_ew": -1.1383874079124834,
+      "dohodnost_pct": -0.7526113824699824,
+      "ekspoziciya_pct": 0.9984406408039647,
+      "sdelok_vhodov_v_god": 11.675693869096936,
+      "prosadka_pct": -9.247933663085341,
+      "dolya_pribylnyh_dnej_pct": 39.466654991016746,
+      "years": {
+        "2015": -1.3540383978597454,
+        "2016": -0.8447657555917559,
+        "2017": -2.781814592457613,
+        "2018": -0.8699521027687043,
+        "2019": -0.3192164433990472,
+        "2020": -1.245448597599758,
+        "2021": -0.4825593046248672
+      },
+      "R1": -1.3920747817670607,
+      "R2": -0.6935636606441723,
+      "without_best5": -3.085646299626184,
+      "removed_best5": 69,
+      "deviations": {
+        "sharpe_ew": 1.8893651624316277,
+        "dohodnost_pct": 1.4181174347055459,
+        "prosadka_pct": 3.8673335068870216,
+        "dolya_pribylnyh_dnej_pct": 0.3171858998093988
+      },
+      "mera": 3.8673335068870216
+    },
+    "S6-1": {
+      "sharpe_ew": -1.9627919049217428,
+      "dohodnost_pct": -2.6042712324224873,
+      "ekspoziciya_pct": 2.2574516848078305,
+      "sdelok_vhodov_v_god": 27.974592653962993,
+      "prosadka_pct": -24.345736210953298,
+      "dolya_pribylnyh_dnej_pct": 36.954350316828204,
+      "years": {
+        "2015": -2.8839091702626276,
+        "2016": -1.9944644724091904,
+        "2017": -1.160122328554934,
+        "2018": -3.800832090147632,
+        "2019": -3.3974623291735235,
+        "2020": -1.607610509939812,
+        "2021": -0.6106335016561728
+      },
+      "R1": -2.3354017245912506,
+      "R2": -1.5691044669421041,
+      "without_best5": -4.745432616379134,
+      "removed_best5": 166,
+      "deviations": {
+        "sharpe_ew": 1.952811604330943,
+        "dohodnost_pct": 1.7038570898439154,
+        "prosadka_pct": 4.179943874670914,
+        "dolya_pribylnyh_dnej_pct": 0.39813761698976863
+      },
+      "mera": 4.179943874670914
+    },
+    "S6-2": {
+      "sharpe_ew": -0.07515176775686037,
+      "dohodnost_pct": -0.017029940042571228,
+      "ekspoziciya_pct": 0.22047369087023175,
+      "sdelok_vhodov_v_god": 2.2359500138083406,
+      "prosadka_pct": -3.4708370238197994,
+      "dolya_pribylnyh_dnej_pct": 51.644296879590996,
+      "years": {
+        "2015": -0.35032008554569344,
+        "2016": -0.8046454323930126,
+        "2017": -0.14343408480078168,
+        "2018": 0.26253294312002395,
+        "2019": -1.2637941526135728,
+        "2020": 2.0120328338623237,
+        "2021": -0.04479307129430336
+      },
+      "R1": -0.3039183813050575,
+      "R2": 0.402764473453198,
+      "without_best5": -0.5974931250496777,
+      "removed_best5": 13,
+      "deviations": {
+        "sharpe_ew": 1.03648144065867,
+        "dohodnost_pct": 1.0046026864979922,
+        "prosadka_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.15888767297083067
+      },
+      "mera": 1.03648144065867
+    },
+    "S6-3": {
+      "sharpe_ew": -0.3559374149661188,
+      "dohodnost_pct": -0.14600231274393102,
+      "ekspoziciya_pct": 0.08041707205719803,
+      "sdelok_vhodov_v_god": 1.0171050814692073,
+      "prosadka_pct": -2.16168892748297,
+      "dolya_pribylnyh_dnej_pct": 34.72375792422231,
+      "years": {
+        "2015": 0.24298897148116375,
+        "2016": 0.03306561407618594,
+        "2017": -0.0015001226273143277,
+        "2018": -0.9322442476131948,
+        "2019": -1.06599705706575,
+        "2020": -1.332253214950113,
+        "2021": -0.04741314465652418
+      },
+      "R1": -0.08991311660582527,
+      "R2": -0.8965681240634356,
+      "without_best5": -0.5534925839960984,
+      "removed_best5": 6,
+      "deviations": {
+        "sharpe_ew": 1.1727851528961741,
+        "dohodnost_pct": 1.0394600845253867,
+        "prosadka_pct": 0.0,
+        "dolya_pribylnyh_dnej_pct": 0.43446648331885485
+      },
+      "mera": 1.1727851528961741
+    }
+  },
+  "primary": {
+    "S5-1": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      }
+    },
+    "S5-2": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      }
+    },
+    "S5-3": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      }
+    },
+    "S6-1": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": false,
+        "without_best5": false
+      }
+    },
+    "S6-2": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": true,
+        "without_best5": false
+      }
+    },
+    "S6-3": {
+      "passed": false,
+      "conditions": {
+        "sharpe>=1.5": false,
+        "all_years>0": false,
+        "measure<=control": false,
+        "drawdown>=control": true,
+        "without_best5": false
+      }
+    }
+  },
+  "shared_dependencies": "bounded unit/rate loader; canonical P reporting formulas; public E legacy controls (own cut/lift/book/four fixed views)",
+  "independent_scope": "six new models/signals/labels/peers/decisions/execution, moneybook/nonzero-series/ranking",
+  "diagnostic_exception": "ONLY both J NaN and both potential False; allbar ready/potential exact, guard exact at defined J; one-sided NaN fails; meaningful W/F/B checked",
+  "original_trace_failure_retained": true,
+  "root_checks": {
+    "frozen_main": "exit0;238arrays maxdelta3.552713678800501e-15",
+    "domain_regression": "13 PASS 0.38s",
+    "trace": "exit0; /tmp/diap_c105_parent_saved_trace.log"
+  },
+  "counts_and_DSR": "not estimated here; root updates overall package",
+  "files": {
+    "data/run/diap_c105_independent_01/result.json": {
+      "sha256": "16876a226400d153ff37c928b0ae13feec9d4bc952d234c00478b2bb3246ed34",
+      "bytes": 51381
+    },
+    "data/run/diap_c105_independent_01/artifact_manifest.json": {
+      "sha256": "4c64527ba5756671dc8fd40249160562a547ccddd541a917d1106b658f514e9c",
+      "bytes": 260792
+    },
+    "data/run/diap_c105_independent_01/provenance.json": {
+      "sha256": "83d716865a7e0201d5789f701eefbcf94fcc651a7f6a68a73af1918927b6a8b0",
+      "bytes": 25004
+    },
+    "data/run/diap_c105_independent_01/outcomes.jsonl": {
+      "sha256": "18a51dd713d09472ab0551fce719cbfac48047b016f613b8cc194f18088ae96b",
+      "bytes": 3720
+    },
+    "data/run/diap_c105_author_01/selected/result.json": {
+      "sha256": "3f4200b27616d29076ade0fd8c1155dfc73bef497b4a971d7fb58682843ee3c1",
+      "bytes": 107201
+    },
+    "data/run/diap_c105_author_01/selected/completion.json": {
+      "sha256": "b607f96fd1b538f33cc688e80ce9c2c41d08883ed883687dc08fa2e942740f13",
+      "bytes": 49416
+    },
+    "data/run/diap_c105_author_01/selected/lifecycle.jsonl": {
+      "sha256": "ea4c07b74fead91290f40d1e389080ec4c35b113860ef39ea82cbf237ff9eb31",
+      "bytes": 15309
+    },
+    "data/run/diap_c105_saved_trace_parent_01/result.json": {
+      "sha256": "0c83b2a9c39459be48ab2d2521ec4b284964025c0580c162f372f677704b2fec",
+      "bytes": 5872
+    },
+    "data/run/diap_c105_saved_trace_parent_01/artifact_manifest.json": {
+      "sha256": "8879b2c83899857b9f00c198533576a3b0da85aee721c0665240f613c468aef2",
+      "bytes": 181
+    },
+    "data/run/diap_c105_saved_trace_parent_01/c105_saved_trace.py": {
+      "sha256": "0920225c285e5e4781ed0e6f1c293b8671f885a5832412605bd1e57e3580c49a",
+      "bytes": 9474
+    },
+    "data/run/diap_c105_trace_difference_01/guard_mismatches.parquet": {
+      "sha256": "c1aeddd3e7c67d3f207c9aaada26debf5cebe149798a552856f5ada440e0b000",
+      "bytes": 1964323
+    },
+    "data/run/diap_c105_trace_difference_01/result.json": {
+      "sha256": "b716363968d74406924bf7cfb7a1eb1fc33d607e381509f16a3cb777ae826af7",
+      "bytes": 3208
+    },
+    "data/run/diap_c105_trace_difference_01/manifest.json": {
+      "sha256": "6173e49d235f96b82797a3955a0c32b90a362cb969343ae38f3c929ed85c6e31",
+      "bytes": 186
+    },
+    "data/run/diap_c105_trace_helper_revision_01/before_guard_mapping.py": {
+      "sha256": "7117bbcea90f6eb2f95bc6cc7cda86d19c1c41712e414f89a8b3042249dd3795",
+      "bytes": 8078
+    },
+    "data/run/diap_c105_trace_helper_revision_01/manifest.json": {
+      "sha256": "a3e2190ee0649cb378f77944a567f738359716bba7a59bd7b467ca6cc96851d8",
+      "bytes": 100
+    },
+    "docs/plany/diap/krugi/c105_synthetic_proof.json": {
+      "sha256": "e25de57a6ce98b7c5156e2a942db3cc923b0f39c67591187d1d1e7a0d7849eb4",
+      "bytes": 10924
+    },
+    "docs/plany/diap/kartochki/C105.md": {
+      "sha256": "4cc349851253a67545244d443febe329e3b1aa7513b63e6ee4d8f1dc7733618f",
+      "bytes": 42878
+    },
+    "docs/plany/diap/krugi/c105_saved_trace.py": {
+      "sha256": "0920225c285e5e4781ed0e6f1c293b8671f885a5832412605bd1e57e3580c49a",
+      "bytes": 9474
+    },
+    "tests/diap/test_c105_saved_trace.py": {
+      "sha256": "e10a84207acebdd975576a393fdbbada3c82e2def63e9e9a3b05561aced4ea36",
+      "bytes": 2062
+    },
+    "docs/plany/diap/krugi/c105_report.md": {
+      "sha256": "54926b786f59ea2abc73a2cdb3f5e5400d2419e77b7e364fec7db77d4e5e3aaa",
+      "bytes": 7957
+    },
+    "docs/plany/diap/krugi/c105_verdict.md": {
+      "sha256": "af7bf2e392daec93a128757d61130f0775e1bab2559f3afacc70afa07540f833",
+      "bytes": 3346
+    },
+    "docs/plany/diap/state/c105_check_GATES.md": {
+      "sha256": "f67c1dd68d9c955e44a199641b26b26decce09679cf72860761590d844d1e98c",
+      "bytes": 8813
+    }
+  },
+  "initial_trace_failure": {
+    "exit_code": 1,
+    "command": "python3 docs/plany/diap/krugi/c105_saved_trace.py --own data/run/diap_c105_independent_01 --author-run data/run/diap_c105_author_01 --out data/run/diap_c105_saved_trace_01",
+    "location": "candidate -> frame states, line38",
+    "error": "AssertionError: guard",
+    "output_created": false,
+    "snapshot": "data/run/diap_c105_trace_helper_revision_01/before_guard_mapping.py"
+  },
+  "closed_gates": {
+    "closed": 6,
+    "total": 6,
+    "ids": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ]
+  }
+}

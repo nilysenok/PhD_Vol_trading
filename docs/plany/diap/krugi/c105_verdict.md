@@ -1,59 +1,53 @@
-# C105 — независимый допуск до исторического счёта
+# C105 — независимая проверка завершена
 
-Синтетика PASS:102 теста за21,96с, exit0.
-Исторический R, реальные fit/probes/контроли:0.
-Цель владельца этим допуском не объявляется выполненной.
+PASS сопоставления сохранённых результатов. Все шесть
+центров отклонены на разработке; цель не достигнута.
+Соседей и открытий проверки не было. Только R до
+30.12.2021; 2014 — прогрев/контрфактические paper labels.
 
-Проверены все шесть положительных событий собственными
-сигналами; HMM, whole-price paper labels, Bellman,
-peer as-of и исполнение написаны отдельно от автора.
-У каждой бумаги своя модель; paper2014 разрешён,
-реальные позиции2014 запрещены. Подложенные ошибки
-причинности, отбора и комиссии действительно пойманы.
+Перед R: 102 synthetic PASS, собственные HMM/Bellman/
+labels/peers/исполнение/денежная книга готовы до счёта.
+Proof e25de57… и source a64c302b8 заморожены до GO.
+ROOT запустил оба RUN, каждый завершил восемь SUCCESS;
+own 14 денежных видов сохранены до author-сравнения.
 
-Строгий cap tie уточнён до R: close_end должен быть
-строго раньше фактического cap-fill. На равенстве —
-прямой terminal reward с предыдущего узла. Проверены
-пропуски cap-бара/дня, v0, незакрытый правый край,
-12-й узел без Q12/F13 и frozen active policy/cohort.
+Frozen saved-only CHECK лично выполнен checker и ROOT:
+238 массивов/14 видов, шесть показателей, годы, R1/R2,
+W5, отставания и мера PASS; maxdelta:
+3.552713678800501e-15. Стратегии не пересчитывались.
 
-Ставка: собственный nominal overlay из трёх дат
-вступления совпал с авторским. Ровно7 дней2014,
-границы вступления и2015+bits подтверждены на toy.
-End-to-end C105 market->book->persisted rate проверен
-без чтения реальных ставок: corrected new/normalized
-и исходные original-reference раздельны, не alias.
-Gross paper rewards к ставке не привязаны.
+Первый detailed trace CHECK получил FAIL states.guard
+в S6-1. Все 18740 paired raw-различий и source SHA
+сохранены отдельно. Автор пишет трёхчасовые W/F/B до
+появления J; own хранит весь bundle undefined до
+четвёртого часа. Различия guard только при J=NaN и
+potential=False у обеих сторон. Ready/potential точно
+совпадают на всех барах; на определённом J guard точен.
 
-Production saved-only матрица требует8 попыток,
-14 денежных view, все17 полных массивов и журналы.
-Пустые/частичные метрики любого view отвергаются,
-как и повреждённые states/bar/rate/trace при целых
-хэшах. Проверены durable interruption, невозможность
-подменить incomplete-run на PASS и overwrite guard.
+Unbound helper изменён после named cause и ROOT GO.
+13 synthetic PASS: finite/infJ guard mismatch,
+one-sided JNaN, potentialTrue/ready mismatch и W/F/B
+на meaningful-domain отвергаются. Исключение ограничено
+обоими JNaN и обоими potentialFalse. Исходный FAIL,
+helper-before snapshot и frozen79/OUT сохранены.
 
-Proof: c105_synthetic_proof.json,79 code/test bindings,
-8 contract bindings; SHA256:
-e25de57a6ce98b7c5156e2a942db3cc923b0f39c67591187d1d1e7a0d7849eb4.
+ROOT лично выполнил исправленный saved trace exit0:
+14 daily books, 6 events/states, HMM, Bellman fits/
+selected labels/paper labels/transitions/nodes,
+decisions/stops и primary-условия PASS. Максимальная
+числовая trace-ошибка 7.275957614183426e-12 при
+rtol0/atol1e-10. Это допуск сравнения, не epsilon правил.
+Новые модели/параметры/рынки при этом не запускались.
 
-CHECK: `python3 -m pytest tests/diap/test_c105_research.py -q`
+Shared: bounded unit/rate loader, reporting P,
+публичные E legacy-контроли. Независимы новые модели,
+сигналы, labels, peer joins, решения и денежная книга.
+Контроли имеют own cut/lift/book и четыре fixed views.
+Reference W5 — E-child; cut и центры — nonzero series.
+Internal Sob legacy недоступен через публичный API;
+executed transitions не объявлены potential signals.
 
-После отдельного ROOT_GO независимый RUN:
-`python3 docs/plany/diap/krugi/c105_independent.py --out data/run/diap_c105_independent_01 --author-run data/run/diap_c105_author_01 --parent-go C105_ROOT_GO --synthetic-proof docs/plany/diap/krugi/c105_synthetic_proof.json`
-
-Ограничения до фактического R: совпадение исторических
-массивов и чисел пока не проверено. Shared bounded
-unit/rate loader и P reporting formulas разрешены;
-после loader собственный nominal overlay проверяется
-и используется до прежней календарной конверсии.
-Для двух legacy controls общими остаются публичные
-сигналы E; cut/lift/book/W5 и массивы независимы.
-Reference W5 использует E-child trades; три cut-view
-и новые стратегии — целые ненулевые position-series.
-Потенциальные внутренние legacy Sob недоступны через
-публичный E API, их не подменяют executed transitions.
-
-Перед финальным proof дополнены собственные decisions,
-stops и exit_peers; toy подтверждает frozen bases и
-quote_end<=decision. Это наблюдаемость, формулы не менялись.
-Первый proof1d112 был предварительным; R по нему не было.
+Гейты закрыты: G1–G6, 6 из 6. Решения не требуются.
+Точные числа/полные SHA: c105_evidence.json.
+Отчёт <=60 знаков: c105_report.md.
+ROOT обновляет общий N/DSR; здесь числа не придуманы.
