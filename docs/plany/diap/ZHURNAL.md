@@ -1969,3 +1969,15 @@ RootклиентскийSAVEDCOMPARISONPASS22уже былдоэтойзапис
 R21таблица krugi/s5_1734_R22_report.md,table52знака.
 V21соседи пока неоткрыты; RAWединицы/ставка2014оговорены.
 Цельнеполучена, пара/OOS39открытий неизменны.
+
+## Д-156 — 2026-12-11T05:10:59+03:00 — C109 prereg
+
+Root прочёл весь draft; fresh semantic GO4/4, blocker единицы
+intent исправлен ровно на(centre,ticker,signal-date), не top1.
+Фиксирую M1weightedRETURN/L730, M2RETURN+active-dayutility,
+M3leave-fixed-groupout exactridgeλ4 ДО109source/fit/N/R.
+Minimum1000/leaf100 и старые первичные цели/гейты не снижены.
+Cold-onlyJul1 расписание, strictpast и activeentrysnapshot
+заданы до счёта; влияние prior107Rsupport явно раскрыто.
+Разрешена только реализация с отдельным независимым checker;
+история109 пока0 и не разрешена до rootCHECK/sourcecommit/GO.
