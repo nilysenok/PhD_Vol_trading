@@ -2211,3 +2211,22 @@ C111 rootpure90PASS1.52s, rootmetadata recount56PASS, Jan/Jul
 RUN/попытки. Не писать phase2, сохранить pure proof/support.
 C112 новые deterministic гипотезы проектируются до счёта;
 никаких послаблений min1000/целей/тестов, V39 по-прежнему.
+
+## Д-170 — 2026-12-11T08:41:28+03:00 — qualification и учёт
+
+C111 pure/support сохранены2e7e1904e, phase2 не реализуется:
+structural NO_GO без нового financial R. Все источники14/12 ещё
+liveMATCH при фиксации. Учёт32 callbacks C109/C110 сохранён
+8e3116594; N9257/10879, V39 неизменно. Saved-only refresh пакета
+plan02/verify/apply/check PASS3edits35053unchangedbytes/history0.
+DSR fullN округлённо прежний: отбор0.34/0.41, C8 0.24/0.19.
+C110 report/evidence и byte-exact логи сохранены14d1ed365,
+root metadata CHECK exit0/allSHA/PASSstatuses/width<=60.
+Fresh C109 architecture6/6 root прочёл полностью; отдельный
+implementation-only лист4341290f2. Original strict FAIL сохранён,
+никакого actual postcheck GO пока нет. Root targeted sparse
+regression лично14PASS1.04s; full current proof ещё впереди.
+Новый combined producer должен включить old63 и все newtests,
+не менять original140/старые assertions. Один rootfullwave позднее.
+C112 готовится до счёта; полный owner report107–111 задан
+a323c61b3, в нём C109 postcheck честно pending. Цели активны.
