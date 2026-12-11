@@ -1883,3 +1883,15 @@ Root:2424 PASS/1088 deselected,428.44s; новые61 и postcheck21
 C105 saved trace root PASS после13 synthetic PASS. Undefined
 guard18740 различий раскрыты, finiteJ/ready/potential строгие.
 Финансовые238массивов PASS, все6центров отклонены, V0.
+
+## Д-151 — 2026-12-11T04:48:23+03:00 — ROOT_GO_C107_f46700b5e
+
+Разрешаю C107 author и independent, каждый в новом OUT _01,
+по8callbacks/14views с frozen source f46700b5e и proofV2
+2033508ac8e9db21fdcbdc2444c9fe6134610f03ace7d2e86438b30f4decd104.
+Root personally2424PASS, до запуска binding93+9/environmentPASS.
+Ровно шесть центров и два контроля; при primaryFAIL соседей нет.
+Только разработка<=30.12.2021, V не разрешена. Свой executor,
+свои labels/fit/book; compare только сохранённых outputs.
+После запуска три historicaljobs: R22own+C107author+C107own.
+Четвёртый запуск запрещён; отчёт и C108fake не historicaljobs.

@@ -1,3 +1,13 @@
+# CHECKPOINT 2026-12-11T04:48:23+03:00
+
+C107: ROOT_GO_C107_f46700b5e; author/own _01 запускаются,
+root2424PASS428.44s; frozenV2 SHA2033508a...; raw<=2021.
+C105: полный main+savedtrace PASS; все6отклонены, V0.
+C106: полный savedpostcheck PASS; все6отклонены, V0.
+R22 S5№1734: ownsession47414; author22SUCCESS, Vнеразрешена.
+C108: prereg d67979d8f/task13da60ab4, автор+checker толькоfake.
+Три исторических процесса максимум. Цель не достигнута.
+
 # CHECKPOINT 2026-12-11T04:42:31+03:00
 
 C106: шесть независимых отказов; saved postcheck PASS,
