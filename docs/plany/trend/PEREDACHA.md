@@ -4,32 +4,25 @@
 
 ## Восстановление сессии 10.12.2026
 
-### Текущий статус — ROOT44 установлен,174/check зелёные
+### Текущий статус — ROOT44 committed;45 объявлен до full-freeze
 
-После verified123/report commita43dd3d3b parent установил source12,
-canonicaltests16/archive40Python exact reviewed tools patches.
-Before45568/after-source/data-apply/verify_after44 exit0, manifestc068…:
-registry2553→2577 oneappend24,oldprefix/6controls/layout/gate123 preserved,
-CAP44historical122; старыеPINS не перепинивались. Source12 FILES04eb…
-exact;архив257artifacts exact. Transfer не запускалмодели/новыеворота.
+ROOT44 committed faf665a41: реестр2577, SHA02051cfe…; gate123 сохранён.
+Canonical174tests/CHECK/original17 зелёные; полный branch после source44
+ещё pending. Прежний fullROOT43 не заменяет full44, кандидат44 не открыт.
 
-Canonicaltests61728:174passed174.81s,includingformerlydeferredfullcopy,
-0newskip;CHECK11312exit0:123OK;original17check0. SVOD21948/ITOG3 53296
-обновлены послеappend. ROOT44 пока не закоммичен; следующий шаг —
-commit scoped transfer/freshreports/checkpoint, затем full branch.
-G7_44 OPEN до полноценного terminal full после source44;
-1812+4старогоROOT43 не заменяют новый full. Candidate44 НЕоткрыт.
+Круг45 опубликован 11.12.2026 05:03:21 UTC / 08:03:21 MSK:
+CEL_KARTOCHKA, zadaniya/L78_cel_krug45.md, GATES45.md.
+Научное тело CARD45_READY SHA8764284c… неизменно. cap45=123,
+C02 shadow/unit44.1/24grid/oldfloor сохраняются. Код45 ТОЛЬКО TMP,
+ROOT45 не устанавливать; count45 требует отдельного GO.
+Это preregistration до freeze нового full44, не разрешение рынка.
 
-Best122 всё ещёoriginal17 .755015%,7из8;43candidate123 хуже2.073473%.
-Counts:ROOT2577+исторические80=2657,pending44 больше нет;
-номерных123+2старыхпросмотра,N2782,sign107/138. DSRbest122fullN
-S3/S4.095788/.130616. Финансовыеформулы не менялись.
-
-До freeze нового full планируется prereg45 из неизменённойсетки
-/tmp/trend45_design/CARD45_READY.md (draftсоздан доopen123), отдельным
-коммитом ДОлюбогоcode/count45. Он не должен задержать full44 иgate124.
-Код45 толькоTMP, ROOT45неустанавливать до решения по44. Подсчёты45
-разрешать отдельно и лишь в свободном издвухCPUслоте. До preregГОнет.
+Best original17 —122, мера0.755015%,7из8;123 хуже2.073473%.
+ROOT2577+исторические80=2657, pending44 больше нет;
+номерных123+2старыхпросмотра,N2782,sign107/138.
+DSRbest122 приNall S3/S4 .095788/.130616; формулы не менялись.
+Следующее root: review/commit этих4docs, freeze full44 и дождаться
+terminal; source45 пока изолирован в TMP. Без вопросов о продолжении.
 
 ### Текущий статус 11.12.2026 — открытие123 проверено, следующий44
 
