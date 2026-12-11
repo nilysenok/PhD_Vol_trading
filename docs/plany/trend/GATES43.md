@@ -60,7 +60,15 @@ corr.95740. Остальные семьи пусты, raw справочный, 
 G6 Полная интеграция.
 CHECK: root --check и полный pytest tests/test_trend_*.py -q после правок.
 EXPECT:OK,0failed,0errors;дождались конца,тесты не ослаблялись.
-EVIDENCE: PARTIAL/OPEN: CHECK88122 иfullcopy27960 исходно упали только
+EVIDENCE: CLOSED (финальный полный набор): parent26829 exit0, три actual
+кода[0,0,0],83файла/1816uniqueJUnit/1812passed/4прежнихskip/0fail/0error.
+Результат /tmp/trend43_full_retry_three_phase/TERMINAL.json,
+SHA1186ee15e475ef51bceb4b97d058f53f0c4531fa42754a9a0c81fa075e7fa3c0;
+manifest6e4f950a…,4386protected/source/data/tests afterexact,2808.05s.
+Root независимо прочитал все3JUnit и подтвердил количества/уникальность.
+Набор выполнен serial pereschet(Pool2), затем41+41files parallel;
+это не single-process full. CHECK58452 exit0:122,OK.
+История до финального успеха: CHECK88122 иfullcopy27960 исходно упали только
 из-за8provenanceстрок порядка dict в isolated artifact. Штатный source
 cmd/check корректен, report-only repair1ca выполнен безизмененийкода,
 метрик/численных данных/проверок; PROVERKA43_REPORT_REPAIR.md.
@@ -72,20 +80,21 @@ Parent FULL ROOT43 session53691 завершён exit1:1811passed,4skipped,
 все прочие секции byteexact. Parent public --itog3 session68118exit0
 обновил только DOC204b0b00…, точно expected из фактического full failure.
 Failed freshness node91788exit0:1passed; CHECK58452exit0:122,OK.
-Source/tests/CSV/series неизменны. G6 всё ещё OPEN: готовится полный
-повтор: serial test_trend_pereschet.py (внутри Pool2), после его0 —
-82оставшихсяфайла двумя disjoint parallel pytest shard. Все83файла/
-1816случаев,4прежнихskip;триactualexit0/0failed/0errors обязательны.
-На firstfailedphase следующие не стартуют; cleanup только своих PGID.
-Никаких исключений/новыхskip;
-план /tmp/trend43_full_retry_prepare, final peer/pins/GO pending.
+Source/tests/CSV/series неизменны; тесты не ослаблялись и не исключались.
+Source/metadata peer6/6 и parent21tinyguard checks предшествовали запуску.
+Три фазы завершились:22passed1skip;886passed1skip;904passed2skip.
 
 G7 Передача, отчёт и открытия.
 CHECK: допускающий отчёт/пропуск коммитом до открытия,повтор после,
 ZHURNAL/CIKLY/PEREDACHA,счётчики/DSR/знак,две меры,таблицы≤60.
 EXPECT: ограничения/пропуски данных явны;все 8 исходныхцелей для победы;
 не объявляется OOS или официальный TR-индекс.
-EVIDENCE: pending
+EVIDENCE: PARTIAL до открытия123: независимый допуск разработки и
+parentrepeat сохранены; full G6 закрыт. Metadata prepass5820 exit0 до
+любых lifecycle edits: receipt /tmp/trend43_open_prepare/preflight123.json
+SHA4e65ccb55d3931293460ab32926a8ee69bcf255844c597f9ad5b2bdccd5de8b9.
+Одна строка пропуска P43 дописана; commit/finalfreeze обязательны ДО
+public --vorota. Новых ворот после122 ещё нет; postopen/report pending.
 
 G8 Pre-count A: старый календарь и безопасные корпоративные единицы.
 CHECK: до симуляции сверить принятый cash-unit договор,provenance/SHA

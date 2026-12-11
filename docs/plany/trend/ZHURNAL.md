@@ -814,6 +814,23 @@
   второйfull/background и не меняетнаучныефайлы; проверкивыполняетroot.
   Никакиехукине отключались икомандавCLAUDEне добавлялась.
 
+### Т-009, 11.12.2026: полный ROOT43 и пропуск до открытия123
+
+- Parent full retry26829 exit0:83файла/1816unique cases,
+  1812passed/4прежнихskip/0fail/0error, триactualcodes0;
+  4386protected/source/data/tests afterexact. Первыйfull53691
+  остаётся failed на staleITOG3 §5; publicrefresh204b иtargetedpass
+  предшествовали настоящему полному повтору. Тесты не ослаблены.
+- RF date-only probe54447:1240/1240files BOUNDED,2022–2025,
+  statstable/nofinancialparse; UNKNOWN legacyheader первой пробы
+  сохранён, alias исправлен послеRED/source-contract/parent27GREEN.
+- Metadata prepass5820 exit0 ДО lifecycle edits, receipt4e65ccb5…;
+  независимый B20 и18scientific proofs не менялись. В propuska.csv
+  одна exact строка P43; до её commit+finalfreeze рынок не открывать.
+- ROOT2553/gate122; pending44=24distinct, всего2657попыток,
+  122номерных+2старыхпросмотра,N2781. Best122original17:7из8,
+  мера0.755%; победы нет. Draft45 безcode/count, ROOT44 не установлен.
+
 ### План листов (гейты — `docs/plany/trend/GATES.md`)
 - Л1 инвентарь (код, сетки, параметры, прогнозы) → `INVENTAR.md`.
 - Л2 метрики из сохранённых позиций: определение напечатанных показателей, таблица A/B/C/D → `METRIKI.md`.

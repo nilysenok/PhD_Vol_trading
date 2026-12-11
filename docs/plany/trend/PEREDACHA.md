@@ -4,6 +4,47 @@
 
 ## Восстановление сессии 10.12.2026
 
+### Текущий статус 11.12.2026 — полный набор зелёный, пропуск123
+
+ROOT43 full retry26829 завершён exit0:1812passed/4прежнихskip,
+1816unique cases/83files/0fail/0error, три actualcodes[0,0,0].
+4386protected/source/data/tests afterexact;2808.05s. Terminal SHA
+1186ee15e475ef51bceb4b97d058f53f0c4531fa42754a9a0c81fa075e7fa3c0,
+путь /tmp/trend43_full_retry_three_phase/TERMINAL.json.
+Parent отдельно проверил все3JUnit. Прежний53691 остаётся failed,
+не переписан как success. CHECK58452=122,OK; source/math/tests неизменны.
+
+RF boundary parent probe54447 exit0: все1240actualCSV date-bounded,
+03.01.2022–30.12.2025, stat stable; финансовые значения не парсились.
+/tmp/trend_rf_boundary_review/current_ranges_v2.json SHA
+66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8.
+Первая проба UNKNOWN на legacy Unnamed:0 сохранена; alias подтверждён
+позиционным date-contract, RED2fail1pass→parent27GREEN, peer4/4.
+Fullcopy41–44 считает новые имена на synthetic OHLC, а не новых gate bars;
+anchor защищён Arrow до01.01.2026 и затем отбором до31.12.2025.
+
+Metadata prepare-pass5820 выполнен ДО нынешних правок: exit0, authentic
+6e4/e501 full receipts,4386pins и18clean admission evidence проверены.
+Receipt /tmp/trend43_open_prepare/preflight123.json SHA
+4e65ccb55d3931293460ab32926a8ee69bcf255844c597f9ad5b2bdccd5de8b9.
+Дописана ОДНА exact строка P43 для S3h+B20+dv. Сейчас нужен commit
+только pass и заявленных GATES43/PEREDACHA/ZHURNAL/CIKLY, затем final
+freeze с explicit HEAD/preflightSHA и четырьмя --lifecycle-change.
+До freeze и публичного --vorota никаких новых ворот не было:122+2views.
+После freeze ROOT не менять до publicopen/refresh/check/postproof.
+
+Основная best122 прежняя: original17 мера0.755%,7из8;
+S4wr51.80588<52.2. ROOT registry2553, pending44+24distinct: попыток2657,
+полныйN2781 до123. Круг44 own+parent result2519775e… development-only;
+ROOT44 не установлен. Draft45 только готов, code/count45 не начинать
+до решения по123; если нет победы — продолжать без вопроса владельцу.
+
+Следом: onepublic123 S3h+B20 → --svod/--itog3/--check, original17
+--write/--check, postproof старыхCSV и independent bounded oracle123.
+Legacy IT3 best121 active-zero не является original17 победой.
+При улучшении main — exactEXD reference отдельной карточкой/dev/pass;
+не подставлять похожую пару. Все8 целей проверять по original17.
+
 ### Текущий статус 11.12.2026 — повтор полного прогона ещё нужен
 
 Цель активна. Основная лучшая пара 122: мера 0,755%, выполнено 7 из 8;
