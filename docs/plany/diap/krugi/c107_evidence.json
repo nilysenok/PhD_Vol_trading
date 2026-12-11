@@ -1,0 +1,1871 @@
+{
+  "round": "C107",
+  "scope": "REPORT/EVIDENCE ONLY; no implementation/check/financial replay",
+  "status": "ROOT_FULL_CROSS_ROLE_COMPARISON_PASS",
+  "root_source_commit": "f46700b5e",
+  "proof_version": "V2",
+  "proof_sha256": "2033508ac8e9db21fdcbdc2444c9fe6134610f03ace7d2e86438b30f4decd104",
+  "history_window": [
+    "2015-01-01",
+    "2021-12-30"
+  ],
+  "role_runs": {
+    "author": "8SUCCESS/exit0 root-reported",
+    "independent": "8SUCCESS/exit0 root-reported"
+  },
+  "root_pre_run_regression": "2424PASS428.44s root-reported",
+  "fixed_callbacks_per_run": 8,
+  "monetary_views": 14,
+  "centres": 6,
+  "primary_passed": 0,
+  "new_neighbours": 0,
+  "validation_openings": 0,
+  "report_historical_reruns": 0,
+  "new_N_DSR_or_hypotheses": false,
+  "metrics_source": "author selected/result.json; confirmed by completed ROOT full cross-role comparison",
+  "metrics": {
+    "S5-1": {
+      "R1": -0.7266322167058136,
+      "R2": -1.061345485165569,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.911834946385822,
+        "dolya_pribylnyh_dnej_pct": 0.139869014509559,
+        "prosadka_pct": 10.846066089879333,
+        "sharpe_ew": 1.6401637643120441
+      },
+      "dnej_v_pozicii": 1274,
+      "dohodnost_pct": -1.6413029034944795,
+      "dolya_pribylnyh_dnej_pct": 49.71557096134749,
+      "ekspoziciya_pct": 3.581881395167013,
+      "kurtosis": 168.6684594641406,
+      "let": 6.997946611909651,
+      "mera": 10.846066089879333,
+      "n_dnej": 1765,
+      "prosadka_pct": -22.50752557077073,
+      "removed_best5": 27,
+      "sdelok_vhodov_v_god": 4.547552471692903,
+      "sharpe_den": -0.051595760127522886,
+      "sharpe_ew": -0.8194096183194168,
+      "sharpe_ew_252": -0.8190573000166069,
+      "skos": -8.212676222134542,
+      "vhodov": 541,
+      "without_best5": -1.3275475766046059,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.18418626998150944,
+        "2017": -1.3406090432123539,
+        "2018": -1.3384299364137398,
+        "2019": -1.193366709651536,
+        "2020": -1.5666175758745473,
+        "2021": -0.29054188637014056
+      }
+    },
+    "S5-2": {
+      "R1": 0.8237449866536648,
+      "R2": -0.2547102224101048,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.798765632309658,
+        "dolya_pribylnyh_dnej_pct": 0.008127811553061212,
+        "prosadka_pct": 3.880884187329776,
+        "sharpe_ew": 0.8869417268759207
+      },
+      "dnej_v_pozicii": 633,
+      "dohodnost_pct": 0.3622218618426157,
+      "dolya_pribylnyh_dnej_pct": 57.33021249223306,
+      "ekspoziciya_pct": 1.7164277126258436,
+      "kurtosis": 481.04829005366986,
+      "let": 6.997946611909651,
+      "mera": 3.880884187329776,
+      "n_dnej": 1765,
+      "prosadka_pct": -9.273679955926575,
+      "removed_best5": 15,
+      "sdelok_vhodov_v_god": 2.5805889257111296,
+      "sharpe_den": 0.009112242625620624,
+      "sharpe_ew": 0.1447145895988216,
+      "sharpe_ew_252": 0.14465236724084649,
+      "skos": 10.981341106795378,
+      "vhodov": 307,
+      "without_best5": -0.2034716298962453,
+      "years": {
+        "2015": 0.0,
+        "2016": 1.471631652851498,
+        "2017": 0.17514265306218935,
+        "2018": 1.163908261818677,
+        "2019": -0.4247461813196331,
+        "2020": -0.14527659270099866,
+        "2021": -1.0453723363102747
+      }
+    },
+    "S5-3": {
+      "R1": -0.3810810802642213,
+      "R2": -0.03195378329431015,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.0588794763772786,
+        "dolya_pribylnyh_dnej_pct": 0.19690220657993845,
+        "prosadka_pct": 6.056928852238421,
+        "sharpe_ew": 1.2113604146131953
+      },
+      "dnej_v_pozicii": 1107,
+      "dohodnost_pct": -0.10598305747910133,
+      "dolya_pribylnyh_dnej_pct": 46.419052459679556,
+      "ekspoziciya_pct": 3.1567221283881004,
+      "kurtosis": 30.660866982885157,
+      "let": 6.997946611909651,
+      "mera": 6.056928852238421,
+      "n_dnej": 1765,
+      "prosadka_pct": -13.408164819253,
+      "removed_best5": 24,
+      "sdelok_vhodov_v_god": 4.08523198011599,
+      "sharpe_den": -0.01703517421757799,
+      "sharpe_ew": -0.2705413307048901,
+      "sharpe_ew_252": -0.27042500712222406,
+      "skos": 1.1544109434274683,
+      "vhodov": 486,
+      "without_best5": -1.1956992121689616,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.060501042930528645,
+        "2017": -1.2642071177369203,
+        "2018": 0.36412622694192426,
+        "2019": -0.5433459585822236,
+        "2020": 0.36694180109961716,
+        "2021": -0.9578525518718914
+      }
+    },
+    "S6-1": {
+      "R1": -0.5232922643375276,
+      "R2": 0.12372293112823002,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.1129407865796026,
+        "dolya_pribylnyh_dnej_pct": 0.08140667451950889,
+        "prosadka_pct": 0.6075605258035935,
+        "sharpe_ew": 1.175841802433887
+      },
+      "dnej_v_pozicii": 315,
+      "dohodnost_pct": -0.4178809103445294,
+      "dolya_pribylnyh_dnej_pct": 56.40163018450215,
+      "ekspoziciya_pct": 0.6611047899020496,
+      "kurtosis": 899.7303321448253,
+      "let": 6.997946611909651,
+      "mera": 1.175841802433887,
+      "n_dnej": 1765,
+      "prosadka_pct": -7.55553447127689,
+      "removed_best5": 10,
+      "sdelok_vhodov_v_god": 1.6727595967964655,
+      "sharpe_den": -0.022808793047119063,
+      "sharpe_ew": -0.36223411301380704,
+      "sharpe_ew_252": -0.3620783646492971,
+      "skos": -24.97969872936418,
+      "vhodov": 199,
+      "without_best5": -0.5684612687185028,
+      "years": {
+        "2015": 0.0,
+        "2016": -1.7167794608726337,
+        "2017": 0.7576976153575962,
+        "2018": -0.753579007072937,
+        "2019": -0.4763400008135918,
+        "2020": 0.7892656468118737,
+        "2021": -0.7426943144615785
+      }
+    },
+    "S6-2": {
+      "R1": 0.3035805984038362,
+      "R2": 0.1429507445457626,
+      "bumag_s_vhodami": 9,
+      "deviations": {
+        "dohodnost_pct": 0.9708205542947057,
+        "dolya_pribylnyh_dnej_pct": 0.531625896829959,
+        "prosadka_pct": 0.0,
+        "sharpe_ew": 0.8853785885019253
+      },
+      "dnej_v_pozicii": 23,
+      "dohodnost_pct": 0.10796394910958874,
+      "dolya_pribylnyh_dnej_pct": 28.75816993464052,
+      "ekspoziciya_pct": 0.05865401669017106,
+      "kurtosis": 228.48774166175812,
+      "let": 6.997946611909651,
+      "mera": 0.9708205542947057,
+      "n_dnej": 1765,
+      "prosadka_pct": -0.8634552807421718,
+      "removed_best5": 1,
+      "sdelok_vhodov_v_god": 0.10927575255454294,
+      "sharpe_den": 0.0148677732907749,
+      "sharpe_ew": 0.236120107686034,
+      "sharpe_ew_252": 0.23601858406007276,
+      "skos": 8.326776868681643,
+      "vhodov": 13,
+      "without_best5": 0.13758484075549884,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.42904377696213897,
+        "2017": -0.4481800879135101,
+        "2018": 1.1361550321546692,
+        "2019": 0.0,
+        "2020": 0.0,
+        "2021": 0.33550205417974643
+      }
+    },
+    "S6-3": {
+      "R1": -1.096122502184119,
+      "R2": -1.1009740239093466,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.361366761830093,
+        "dolya_pribylnyh_dnej_pct": 0.2570739876674798,
+        "prosadka_pct": 3.6838052268189365,
+        "sharpe_ew": 1.5273486110596532
+      },
+      "dnej_v_pozicii": 1780,
+      "dohodnost_pct": -1.337057018771344,
+      "dolya_pribylnyh_dnej_pct": 45.61565715721674,
+      "ekspoziciya_pct": 5.222340815363277,
+      "kurtosis": 34.17636237423892,
+      "let": 6.997946611909651,
+      "mera": 3.6838052268189365,
+      "n_dnej": 1765,
+      "prosadka_pct": -22.013884566049,
+      "removed_best5": 37,
+      "sdelok_vhodov_v_god": 6.237123722728529,
+      "sharpe_den": -0.06840344654603776,
+      "sharpe_ew": -1.0863381387828857,
+      "sharpe_ew_252": -1.0858710502830964,
+      "skos": 0.3250004307332925,
+      "vhodov": 742,
+      "without_best5": -2.0034636100926457,
+      "years": {
+        "2015": 0.0,
+        "2016": -0.03175674069922257,
+        "2017": -3.654594443124982,
+        "2018": 0.14164778943308137,
+        "2019": -1.7329056695830962,
+        "2020": -0.979598503482299,
+        "2021": -1.5902036361168626
+      }
+    }
+  },
+  "independent_saved_metrics": {
+    "S5-1": {
+      "R1": -0.7266322167058136,
+      "R2": -1.061345485165569,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.911834946385822,
+        "dolya_pribylnyh_dnej_pct": 0.139869014509559,
+        "prosadka_pct": 10.846066089879333,
+        "sharpe_ew": 1.6401637643120441
+      },
+      "dnej_v_pozicii": 1274,
+      "dohodnost_pct": -1.6413029034944795,
+      "dolya_pribylnyh_dnej_pct": 49.71557096134749,
+      "ekspoziciya_pct": 3.581881395167013,
+      "kurtosis": 168.66845946414054,
+      "let": 6.997946611909651,
+      "mera": 10.846066089879333,
+      "n_dnej": 1765,
+      "prosadka_pct": -22.50752557077073,
+      "removed_best5": 27,
+      "sdelok_vhodov_v_god": 4.547552471692903,
+      "sharpe_den": -0.05159576012752288,
+      "sharpe_ew": -0.8194096183194167,
+      "sharpe_ew_252": -0.8190573000166067,
+      "skos": -8.21267622213454,
+      "vhodov": 541,
+      "without_best5": -1.3275475766046057,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.18418626998150936,
+        "2017": -1.3406090432123539,
+        "2018": -1.33842993641374,
+        "2019": -1.193366709651536,
+        "2020": -1.5666175758745475,
+        "2021": -0.29054188637014056
+      }
+    },
+    "S5-2": {
+      "R1": 0.8237449866536648,
+      "R2": -0.25471022241010477,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 0.798765632309658,
+        "dolya_pribylnyh_dnej_pct": 0.008127811553061212,
+        "prosadka_pct": 3.880884187329776,
+        "sharpe_ew": 0.8869417268759207
+      },
+      "dnej_v_pozicii": 633,
+      "dohodnost_pct": 0.3622218618426156,
+      "dolya_pribylnyh_dnej_pct": 57.33021249223306,
+      "ekspoziciya_pct": 1.7164277126258436,
+      "kurtosis": 481.0482900536701,
+      "let": 6.997946611909651,
+      "mera": 3.880884187329776,
+      "n_dnej": 1765,
+      "prosadka_pct": -9.273679955926575,
+      "removed_best5": 15,
+      "sdelok_vhodov_v_god": 2.5805889257111296,
+      "sharpe_den": 0.009112242625620624,
+      "sharpe_ew": 0.1447145895988216,
+      "sharpe_ew_252": 0.14465236724084649,
+      "skos": 10.981341106795382,
+      "vhodov": 307,
+      "without_best5": -0.2034716298962453,
+      "years": {
+        "2015": 0.0,
+        "2016": 1.4716316528514979,
+        "2017": 0.17514265306218935,
+        "2018": 1.163908261818677,
+        "2019": -0.4247461813196331,
+        "2020": -0.1452765927009986,
+        "2021": -1.0453723363102747
+      }
+    },
+    "S5-3": {
+      "R1": -0.3810810802642212,
+      "R2": -0.03195378329431015,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.0588794763772786,
+        "dolya_pribylnyh_dnej_pct": 0.19690220657993845,
+        "prosadka_pct": 6.056928852238421,
+        "sharpe_ew": 1.2113604146131953
+      },
+      "dnej_v_pozicii": 1107,
+      "dohodnost_pct": -0.10598305747910158,
+      "dolya_pribylnyh_dnej_pct": 46.419052459679556,
+      "ekspoziciya_pct": 3.1567221283881004,
+      "kurtosis": 30.660866982885157,
+      "let": 6.997946611909651,
+      "mera": 6.056928852238421,
+      "n_dnej": 1765,
+      "prosadka_pct": -13.408164819253,
+      "removed_best5": 24,
+      "sdelok_vhodov_v_god": 4.08523198011599,
+      "sharpe_den": -0.017035174217577984,
+      "sharpe_ew": -0.27054133070489,
+      "sharpe_ew_252": -0.270425007122224,
+      "skos": 1.1544109434274685,
+      "vhodov": 486,
+      "without_best5": -1.1956992121689611,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.06050104293052866,
+        "2017": -1.2642071177369203,
+        "2018": 0.36412622694192426,
+        "2019": -0.5433459585822236,
+        "2020": 0.36694180109961716,
+        "2021": -0.9578525518718914
+      }
+    },
+    "S6-1": {
+      "R1": -0.5232922643375275,
+      "R2": 0.12372293112823002,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.1129407865796026,
+        "dolya_pribylnyh_dnej_pct": 0.08140667451950889,
+        "prosadka_pct": 0.6075605258035935,
+        "sharpe_ew": 1.175841802433887
+      },
+      "dnej_v_pozicii": 315,
+      "dohodnost_pct": -0.41788091034452934,
+      "dolya_pribylnyh_dnej_pct": 56.40163018450215,
+      "ekspoziciya_pct": 0.6611047899020496,
+      "kurtosis": 899.7303321448258,
+      "let": 6.997946611909651,
+      "mera": 1.175841802433887,
+      "n_dnej": 1765,
+      "prosadka_pct": -7.55553447127689,
+      "removed_best5": 10,
+      "sdelok_vhodov_v_god": 1.6727595967964655,
+      "sharpe_den": -0.022808793047119066,
+      "sharpe_ew": -0.36223411301380704,
+      "sharpe_ew_252": -0.36207836464929716,
+      "skos": -24.979698729364195,
+      "vhodov": 199,
+      "without_best5": -0.5684612687185028,
+      "years": {
+        "2015": 0.0,
+        "2016": -1.7167794608726332,
+        "2017": 0.7576976153575962,
+        "2018": -0.753579007072937,
+        "2019": -0.4763400008135918,
+        "2020": 0.7892656468118737,
+        "2021": -0.7426943144615785
+      }
+    },
+    "S6-2": {
+      "R1": 0.3035805984038362,
+      "R2": 0.1429507445457626,
+      "bumag_s_vhodami": 9,
+      "deviations": {
+        "dohodnost_pct": 0.9708205542947057,
+        "dolya_pribylnyh_dnej_pct": 0.531625896829959,
+        "prosadka_pct": 0.0,
+        "sharpe_ew": 0.8853785885019253
+      },
+      "dnej_v_pozicii": 23,
+      "dohodnost_pct": 0.10796394910958874,
+      "dolya_pribylnyh_dnej_pct": 28.75816993464052,
+      "ekspoziciya_pct": 0.05865401669017106,
+      "kurtosis": 228.48774166175812,
+      "let": 6.997946611909651,
+      "mera": 0.9708205542947057,
+      "n_dnej": 1765,
+      "prosadka_pct": -0.8634552807421718,
+      "removed_best5": 1,
+      "sdelok_vhodov_v_god": 0.10927575255454294,
+      "sharpe_den": 0.0148677732907749,
+      "sharpe_ew": 0.236120107686034,
+      "sharpe_ew_252": 0.23601858406007278,
+      "skos": 8.326776868681643,
+      "vhodov": 13,
+      "without_best5": 0.13758484075549884,
+      "years": {
+        "2015": 0.0,
+        "2016": 0.42904377696213897,
+        "2017": -0.4481800879135101,
+        "2018": 1.1361550321546692,
+        "2019": 0.0,
+        "2020": 0.0,
+        "2021": 0.33550205417974643
+      }
+    },
+    "S6-3": {
+      "R1": -1.096122502184119,
+      "R2": -1.1009740239093464,
+      "bumag_s_vhodami": 17,
+      "deviations": {
+        "dohodnost_pct": 1.361366761830093,
+        "dolya_pribylnyh_dnej_pct": 0.2570739876674798,
+        "prosadka_pct": 3.6838052268189365,
+        "sharpe_ew": 1.5273486110596532
+      },
+      "dnej_v_pozicii": 1780,
+      "dohodnost_pct": -1.3370570187713438,
+      "dolya_pribylnyh_dnej_pct": 45.61565715721674,
+      "ekspoziciya_pct": 5.222340815363281,
+      "kurtosis": 34.17636237423893,
+      "let": 6.997946611909651,
+      "mera": 3.6838052268189365,
+      "n_dnej": 1765,
+      "prosadka_pct": -22.013884566049,
+      "removed_best5": 37,
+      "sdelok_vhodov_v_god": 6.237123722728529,
+      "sharpe_den": -0.06840344654603776,
+      "sharpe_ew": -1.0863381387828857,
+      "sharpe_ew_252": -1.0858710502830964,
+      "skos": 0.3250004307332928,
+      "vhodov": 742,
+      "without_best5": -2.0034636100926457,
+      "years": {
+        "2015": 0.0,
+        "2016": -0.03175674069922257,
+        "2017": -3.654594443124982,
+        "2018": 0.14164778943308137,
+        "2019": -1.7329056695830962,
+        "2020": -0.979598503482299,
+        "2021": -1.5902036361168626
+      }
+    }
+  },
+  "primary": {
+    "S5-1": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": false,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    },
+    "S5-2": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": false,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    },
+    "S5-3": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": false,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    },
+    "S6-1": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": false,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    },
+    "S6-2": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": true,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    },
+    "S6-3": {
+      "conditions": {
+        "all_years>0": false,
+        "drawdown>=control": false,
+        "measure<=control": false,
+        "sharpe>=1.5": false,
+        "without_best5": false
+      },
+      "not_evaluated_yet": [
+        "correlations",
+        "neighbours",
+        "random_controls",
+        "second_parts_full_admission",
+        "additional12_stocks"
+      ],
+      "passed": false
+    }
+  },
+  "cold_2015": {
+    "author": {
+      "S5-1": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 919,
+          "positive_count": 596,
+          "negative_count": 323,
+          "fit_id": "S5-1:2015",
+          "model_sha256": null
+        }
+      ],
+      "S5-2": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 970,
+          "positive_count": 373,
+          "negative_count": 597,
+          "fit_id": "S5-2:2015",
+          "model_sha256": null
+        }
+      ],
+      "S5-3": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 372,
+          "positive_count": 144,
+          "negative_count": 228,
+          "fit_id": "S5-3:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-1": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 933,
+          "positive_count": 647,
+          "negative_count": 286,
+          "fit_id": "S6-1:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-2": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 966,
+          "positive_count": 364,
+          "negative_count": 602,
+          "fit_id": "S6-2:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-3": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 372,
+          "positive_count": 149,
+          "negative_count": 223,
+          "fit_id": "S6-3:2015",
+          "model_sha256": null
+        }
+      ]
+    },
+    "independent": {
+      "S5-1": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 919,
+          "positive_count": 596,
+          "negative_count": 323,
+          "year": 2015,
+          "fit_id": "S5-1:2015",
+          "model_sha256": null
+        }
+      ],
+      "S5-2": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 970,
+          "positive_count": 373,
+          "negative_count": 597,
+          "year": 2015,
+          "fit_id": "S5-2:2015",
+          "model_sha256": null
+        }
+      ],
+      "S5-3": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 372,
+          "positive_count": 144,
+          "negative_count": 228,
+          "year": 2015,
+          "fit_id": "S5-3:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-1": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 933,
+          "positive_count": 647,
+          "negative_count": 286,
+          "year": 2015,
+          "fit_id": "S6-1:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-2": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 966,
+          "positive_count": 364,
+          "negative_count": 602,
+          "year": 2015,
+          "fit_id": "S6-2:2015",
+          "model_sha256": null
+        }
+      ],
+      "S6-3": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 372,
+          "positive_count": 149,
+          "negative_count": 223,
+          "year": 2015,
+          "fit_id": "S6-3:2015",
+          "model_sha256": null
+        }
+      ]
+    }
+  },
+  "model_years": {
+    "author": {
+      "S5-1": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 919,
+          "positive_count": 596,
+          "negative_count": 323,
+          "fit_id": "S5-1:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 2813,
+          "positive_count": 1905,
+          "negative_count": 908,
+          "fit_id": "S5-1:2016",
+          "model_sha256": "1bf9e9a76d74b6434eb116b3ced737cf1fe67a0ad013c5363fc637d1b8dff877"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 4736,
+          "positive_count": 3251,
+          "negative_count": 1485,
+          "fit_id": "S5-1:2017",
+          "model_sha256": "39759a0d07ebd0d288880bec700a1890bdbc296d956e803e089ad45764de63f4"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 6887,
+          "positive_count": 4658,
+          "negative_count": 2229,
+          "fit_id": "S5-1:2018",
+          "model_sha256": "35cb1d0b46b00c3c0d6f12a62d3ce860efaf27c5b14a1c2d221d2b28c32ff287"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 8977,
+          "positive_count": 5982,
+          "negative_count": 2995,
+          "fit_id": "S5-1:2019",
+          "model_sha256": "503eb4797ad387b9d9eaf9c4670e14d71301962141614be2ba191a4ea5103ed5"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 10985,
+          "positive_count": 7293,
+          "negative_count": 3692,
+          "fit_id": "S5-1:2020",
+          "model_sha256": "4112edee81e0b3c7d803dd17ace3eafcb8229a9e6ab3dec869fb6a44974d7132"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 12931,
+          "positive_count": 8604,
+          "negative_count": 4327,
+          "fit_id": "S5-1:2021",
+          "model_sha256": "cbe403f695c5098c8d53a8efbbd5d22d97515aa30b8924b4ff29eb1f3ede6639"
+        }
+      ],
+      "S5-2": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 970,
+          "positive_count": 373,
+          "negative_count": 597,
+          "fit_id": "S5-2:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 3042,
+          "positive_count": 1263,
+          "negative_count": 1779,
+          "fit_id": "S5-2:2016",
+          "model_sha256": "1a9e51a67c256df3ba79fa1676fcf920d783be6cda735c807152c19681829105"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 5203,
+          "positive_count": 2277,
+          "negative_count": 2926,
+          "fit_id": "S5-2:2017",
+          "model_sha256": "ad009f8978c57f3bd8b97771a7637a549b1e5b27e2831269ea9a9f0d65c5f901"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 7230,
+          "positive_count": 3118,
+          "negative_count": 4112,
+          "fit_id": "S5-2:2018",
+          "model_sha256": "c063aed00a274b5a72456366ab0428ce44c5996fd758dd2051ff0ba6b8f38bdc"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 9334,
+          "positive_count": 4009,
+          "negative_count": 5325,
+          "fit_id": "S5-2:2019",
+          "model_sha256": "fb870f23335ca46fae2d8885449aa90d02ab47499d26807dbc7ba2780d281bca"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 11570,
+          "positive_count": 4973,
+          "negative_count": 6597,
+          "fit_id": "S5-2:2020",
+          "model_sha256": "135857916fee4e40915159ea94f15814579e53c03e2efe177deba39553c62e8e"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 13826,
+          "positive_count": 5990,
+          "negative_count": 7836,
+          "fit_id": "S5-2:2021",
+          "model_sha256": "e080226a84fa6161cba674f69bae5ef8dfb7e0a7cd5c3b1779eab57999f285c9"
+        }
+      ],
+      "S5-3": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 372,
+          "positive_count": 144,
+          "negative_count": 228,
+          "fit_id": "S5-3:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 1719,
+          "positive_count": 685,
+          "negative_count": 1034,
+          "fit_id": "S5-3:2016",
+          "model_sha256": "20d39a0dcc2686cb2768c90720ef031994c0f5a17a273991adb2fbbe59454124"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 3878,
+          "positive_count": 1609,
+          "negative_count": 2269,
+          "fit_id": "S5-3:2017",
+          "model_sha256": "15b5a572cf4cc478d379743f3773bffe803272c05ab56a22fe3c911680be6c27"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 7025,
+          "positive_count": 2791,
+          "negative_count": 4234,
+          "fit_id": "S5-3:2018",
+          "model_sha256": "c0ddb3c9537f07ad80a5acd3ea72f0782e03fba49f3c11786b3c87232b8d175d"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 10856,
+          "positive_count": 4194,
+          "negative_count": 6662,
+          "fit_id": "S5-3:2019",
+          "model_sha256": "cfe92fef599e76ad7a509f09c8719ebff296355d2f087ed15256eb059b45da1c"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 15070,
+          "positive_count": 5915,
+          "negative_count": 9155,
+          "fit_id": "S5-3:2020",
+          "model_sha256": "efc459e330cbc9e2b2054f8bd696bdc2fd1171abfac81820a861013d2b04eb76"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 19289,
+          "positive_count": 7720,
+          "negative_count": 11569,
+          "fit_id": "S5-3:2021",
+          "model_sha256": "477c28690af2a1b82da2f55fc7a032dbb5562ae4c52382c13dcb1eb2b8c80c17"
+        }
+      ],
+      "S6-1": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 933,
+          "positive_count": 647,
+          "negative_count": 286,
+          "fit_id": "S6-1:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 2960,
+          "positive_count": 2148,
+          "negative_count": 812,
+          "fit_id": "S6-1:2016",
+          "model_sha256": "944bcfea1e6c06be4deb8187b4e17765b87abd5c1ec14fdadf4f756f74195e9f"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 5025,
+          "positive_count": 3646,
+          "negative_count": 1379,
+          "fit_id": "S6-1:2017",
+          "model_sha256": "c29d7f5efa17c05359c38bd9afde06461f7bb0349d890d1434c27dc5b9338477"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 7302,
+          "positive_count": 5276,
+          "negative_count": 2026,
+          "fit_id": "S6-1:2018",
+          "model_sha256": "7d79d88d8f8ef21796765054f373cf210318a2da0b6b9d95a8d95f1dae5f089b"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 9440,
+          "positive_count": 6772,
+          "negative_count": 2668,
+          "fit_id": "S6-1:2019",
+          "model_sha256": "4bac086f9505e61a26153e1b36f5bb041d46a149dfe85befd9bac211125d8952"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 11632,
+          "positive_count": 8190,
+          "negative_count": 3442,
+          "fit_id": "S6-1:2020",
+          "model_sha256": "ceda23ab3f46324aa9bae9609ae68eb0bd171bf86b415b132acd8e934a320dc6"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 13751,
+          "positive_count": 9769,
+          "negative_count": 3982,
+          "fit_id": "S6-1:2021",
+          "model_sha256": "02f40138ca1d3065aa8baa21080bc71cb46c6c028cfc615c5ba0a4985b6160e8"
+        }
+      ],
+      "S6-2": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 966,
+          "positive_count": 364,
+          "negative_count": 602,
+          "fit_id": "S6-2:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 2930,
+          "positive_count": 1183,
+          "negative_count": 1747,
+          "fit_id": "S6-2:2016",
+          "model_sha256": "479135046d18b4fbbe0bc28296eff907009c4ae01ebfe41ae1163d76d6abf73a"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 4965,
+          "positive_count": 2082,
+          "negative_count": 2883,
+          "fit_id": "S6-2:2017",
+          "model_sha256": "5ce66caa563e134b83ed54a4a89e564557854e0faab8396b7ad90a2463a4a32d"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 6882,
+          "positive_count": 2847,
+          "negative_count": 4035,
+          "fit_id": "S6-2:2018",
+          "model_sha256": "a513f4ea8e8c16d15297a502627aad7c7b7ca2ac7fb29552b27087f8e71b4f09"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 8958,
+          "positive_count": 3661,
+          "negative_count": 5297,
+          "fit_id": "S6-2:2019",
+          "model_sha256": "629cc6d2c53fe91d65c0bdef31f90f0eb03989ea082db0207c0669df00a24256"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 11021,
+          "positive_count": 4504,
+          "negative_count": 6517,
+          "fit_id": "S6-2:2020",
+          "model_sha256": "661324a1cc49cf86e881e54e830ef8bebc8dc1f63d81311c0bbc7350caef90f8"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 13124,
+          "positive_count": 5429,
+          "negative_count": 7695,
+          "fit_id": "S6-2:2021",
+          "model_sha256": "3efc15ac270d9201cf8a8870c4afb73821156df0adb60711a0d407b7f56367ea"
+        }
+      ],
+      "S6-3": [
+        {
+          "year": 2015,
+          "valid": false,
+          "reason": "cold_train",
+          "n": 372,
+          "positive_count": 149,
+          "negative_count": 223,
+          "fit_id": "S6-3:2015",
+          "model_sha256": null
+        },
+        {
+          "year": 2016,
+          "valid": true,
+          "reason": "ok",
+          "n": 1713,
+          "positive_count": 734,
+          "negative_count": 979,
+          "fit_id": "S6-3:2016",
+          "model_sha256": "f2ea636afb46467890623cb3f3053c4482dadc756648af88f2b747944f385f78"
+        },
+        {
+          "year": 2017,
+          "valid": true,
+          "reason": "ok",
+          "n": 3877,
+          "positive_count": 1725,
+          "negative_count": 2152,
+          "fit_id": "S6-3:2017",
+          "model_sha256": "d8a6b3a844a0661438b1365b593418028f0ccaee4ac87193d4c5bea0bbaf337c"
+        },
+        {
+          "year": 2018,
+          "valid": true,
+          "reason": "ok",
+          "n": 7021,
+          "positive_count": 2996,
+          "negative_count": 4025,
+          "fit_id": "S6-3:2018",
+          "model_sha256": "106a018baa49549af73388bb9bcad2406c8a548fd204a2191131dcbf30a8275b"
+        },
+        {
+          "year": 2019,
+          "valid": true,
+          "reason": "ok",
+          "n": 10857,
+          "positive_count": 4516,
+          "negative_count": 6341,
+          "fit_id": "S6-3:2019",
+          "model_sha256": "162d713904c678db52a8b7251d899db765b2aad1c8df6f9b4fae4b14dfb7491e"
+        },
+        {
+          "year": 2020,
+          "valid": true,
+          "reason": "ok",
+          "n": 15064,
+          "positive_count": 6346,
+          "negative_count": 8718,
+          "fit_id": "S6-3:2020",
+          "model_sha256": "bb161fc292908ed08a4ebeef48b585df069ea3efd1ef5ac6f70a95be42fd3cf4"
+        },
+        {
+          "year": 2021,
+          "valid": true,
+          "reason": "ok",
+          "n": 19289,
+          "positive_count": 8292,
+          "negative_count": 10997,
+          "fit_id": "S6-3:2021",
+          "model_sha256": "c78e795863287a1b54e81566e2999d0cd512a2bee865bd8ffbce83d5576efbd1"
+        }
+      ]
+    },
+    "independent": {
+      "S5-1": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 919,
+          "positive_count": 596,
+          "negative_count": 323,
+          "year": 2015,
+          "fit_id": "S5-1:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 2813,
+          "positive_count": 1905,
+          "negative_count": 908,
+          "year": 2016,
+          "fit_id": "S5-1:2016",
+          "model_sha256": "a340ba820fade0bad1ecf734126ae0ce9f033ca3ae6ecd3a4878edf4ec51e0fa"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 4736,
+          "positive_count": 3251,
+          "negative_count": 1485,
+          "year": 2017,
+          "fit_id": "S5-1:2017",
+          "model_sha256": "3300618eb42aa82ef242182bad5e5e9ed6d25a3232bd1da6376540697f117720"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 6887,
+          "positive_count": 4658,
+          "negative_count": 2229,
+          "year": 2018,
+          "fit_id": "S5-1:2018",
+          "model_sha256": "df773ffc6cf08080a83a872f43b30bc9a2706da105c8bec8ff339ec89e741458"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 8977,
+          "positive_count": 5982,
+          "negative_count": 2995,
+          "year": 2019,
+          "fit_id": "S5-1:2019",
+          "model_sha256": "85a2f31c8edb541a71fdb2febafa0d1138b51fccf59230a3b429f329a8099990"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 10985,
+          "positive_count": 7293,
+          "negative_count": 3692,
+          "year": 2020,
+          "fit_id": "S5-1:2020",
+          "model_sha256": "03c2931a09de07deb8c7221f86ddb39a1d34a91e3d3bb1917297cdf3cee351d3"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 12931,
+          "positive_count": 8604,
+          "negative_count": 4327,
+          "year": 2021,
+          "fit_id": "S5-1:2021",
+          "model_sha256": "72ea68b8b34e620d5250877c99a4925f17438d602c6c3f667c67a724b9b83e78"
+        }
+      ],
+      "S5-2": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 970,
+          "positive_count": 373,
+          "negative_count": 597,
+          "year": 2015,
+          "fit_id": "S5-2:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 3042,
+          "positive_count": 1263,
+          "negative_count": 1779,
+          "year": 2016,
+          "fit_id": "S5-2:2016",
+          "model_sha256": "d1b2e516f3e852bf775ab065ef2e6ce428790c981bfaf5756c74b1fdc2ce0a50"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 5203,
+          "positive_count": 2277,
+          "negative_count": 2926,
+          "year": 2017,
+          "fit_id": "S5-2:2017",
+          "model_sha256": "d98515db34052657cdd921db57577baef437b8bbfacd07e84ae86b062592aa33"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 7230,
+          "positive_count": 3118,
+          "negative_count": 4112,
+          "year": 2018,
+          "fit_id": "S5-2:2018",
+          "model_sha256": "b1d641a21af684d93861912593e95f3985a274523356cf067e2a819fbba14dc9"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 9334,
+          "positive_count": 4009,
+          "negative_count": 5325,
+          "year": 2019,
+          "fit_id": "S5-2:2019",
+          "model_sha256": "4d68263d2fef9a0af97c23cad4573df84ec1ca8b1c66e2458a927712b71aa229"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 11570,
+          "positive_count": 4973,
+          "negative_count": 6597,
+          "year": 2020,
+          "fit_id": "S5-2:2020",
+          "model_sha256": "e9ff56795f2a10d887dbd0fac0ee52f559bd4ee2e91b50f840fa24c9a222f4c9"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 13826,
+          "positive_count": 5990,
+          "negative_count": 7836,
+          "year": 2021,
+          "fit_id": "S5-2:2021",
+          "model_sha256": "b595ac52ec5e0259c4fdef568d253baa77244a5268a97464d5aab91db66186f7"
+        }
+      ],
+      "S5-3": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 372,
+          "positive_count": 144,
+          "negative_count": 228,
+          "year": 2015,
+          "fit_id": "S5-3:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 1719,
+          "positive_count": 685,
+          "negative_count": 1034,
+          "year": 2016,
+          "fit_id": "S5-3:2016",
+          "model_sha256": "2cd8936c265418c80e9c19a8be64785ca9a872253a7639a365d6d444e88b37fb"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 3878,
+          "positive_count": 1609,
+          "negative_count": 2269,
+          "year": 2017,
+          "fit_id": "S5-3:2017",
+          "model_sha256": "4695b784440d5e218d3ebe1d0eda7988a16a329cc8d0d064aee301729249a19c"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 7025,
+          "positive_count": 2791,
+          "negative_count": 4234,
+          "year": 2018,
+          "fit_id": "S5-3:2018",
+          "model_sha256": "552f293133f017547d1e4a4abcb6f1093b5c12314279fde2d8bcb8c04ee60d79"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 10856,
+          "positive_count": 4194,
+          "negative_count": 6662,
+          "year": 2019,
+          "fit_id": "S5-3:2019",
+          "model_sha256": "d74ce8ecb3911a2820dd56cfbc7331d5b4eb13d51c5c6987bfe5ceb1ccb2622b"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 15070,
+          "positive_count": 5915,
+          "negative_count": 9155,
+          "year": 2020,
+          "fit_id": "S5-3:2020",
+          "model_sha256": "bbf25c924e671dcaf2e150e25a8e9889154cb0e9bf5c2372ebbe062ae97d8841"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 19289,
+          "positive_count": 7720,
+          "negative_count": 11569,
+          "year": 2021,
+          "fit_id": "S5-3:2021",
+          "model_sha256": "4fcdb2512b26e879e32d9447c6fd50092c897c5953b60b1a42ad154bc0897b2a"
+        }
+      ],
+      "S6-1": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 933,
+          "positive_count": 647,
+          "negative_count": 286,
+          "year": 2015,
+          "fit_id": "S6-1:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 2960,
+          "positive_count": 2148,
+          "negative_count": 812,
+          "year": 2016,
+          "fit_id": "S6-1:2016",
+          "model_sha256": "0076043cf8888e73d974403743cb13edaa1b93d293e337ef81ffa7f90360413f"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 5025,
+          "positive_count": 3646,
+          "negative_count": 1379,
+          "year": 2017,
+          "fit_id": "S6-1:2017",
+          "model_sha256": "b3031de59a780076b0e481d2cf406f26a04f607ac1c2f98e546d03677af69e72"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 7302,
+          "positive_count": 5276,
+          "negative_count": 2026,
+          "year": 2018,
+          "fit_id": "S6-1:2018",
+          "model_sha256": "3571fed8a0d7fd558487088cf92f199534bd950d1e54e614f236b0e6b656a40f"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 9440,
+          "positive_count": 6772,
+          "negative_count": 2668,
+          "year": 2019,
+          "fit_id": "S6-1:2019",
+          "model_sha256": "0586b9a710e8ff7887cd64ad4d72cd70b8cf0827a5a3664956f6f136b83bc9ff"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 11632,
+          "positive_count": 8190,
+          "negative_count": 3442,
+          "year": 2020,
+          "fit_id": "S6-1:2020",
+          "model_sha256": "60b39aadd45c8a982d70e1960fc2e0bbb0c4b90f45c4f5f4136513a7004e09c6"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 13751,
+          "positive_count": 9769,
+          "negative_count": 3982,
+          "year": 2021,
+          "fit_id": "S6-1:2021",
+          "model_sha256": "c8ac7e7440e47c0bd048ed8987add9f61e0b49685e7c6fa8c0e91b13f5207c16"
+        }
+      ],
+      "S6-2": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 966,
+          "positive_count": 364,
+          "negative_count": 602,
+          "year": 2015,
+          "fit_id": "S6-2:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 2930,
+          "positive_count": 1183,
+          "negative_count": 1747,
+          "year": 2016,
+          "fit_id": "S6-2:2016",
+          "model_sha256": "0d7e8dca291290b9622be63703bf79b841605133a71adac2d4903b3acd5e68bf"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 4965,
+          "positive_count": 2082,
+          "negative_count": 2883,
+          "year": 2017,
+          "fit_id": "S6-2:2017",
+          "model_sha256": "454bb908092c327a0ef5c2081773e94ff2631b86c5c1428026132867204d0201"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 6882,
+          "positive_count": 2847,
+          "negative_count": 4035,
+          "year": 2018,
+          "fit_id": "S6-2:2018",
+          "model_sha256": "8a5b789a05455892aa099b8d21004b14fc8cfa1ce555a3695fe5d50c934f2ca7"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 8958,
+          "positive_count": 3661,
+          "negative_count": 5297,
+          "year": 2019,
+          "fit_id": "S6-2:2019",
+          "model_sha256": "34c8373f96ca63a48776000f0931cbf1c28b9eafaf62aad5d07237daf1cdfaa8"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 11021,
+          "positive_count": 4504,
+          "negative_count": 6517,
+          "year": 2020,
+          "fit_id": "S6-2:2020",
+          "model_sha256": "944e0dedd3f520e8c5de1b4d7a76fb246961e6e2c0bce3120eb2b4bda1138178"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 13124,
+          "positive_count": 5429,
+          "negative_count": 7695,
+          "year": 2021,
+          "fit_id": "S6-2:2021",
+          "model_sha256": "641723087b46b1c6884a59d71438b47cb49263b89f99608bce49a4cb4c24407a"
+        }
+      ],
+      "S6-3": [
+        {
+          "valid": false,
+          "reason": "minimum_train",
+          "n": 372,
+          "positive_count": 149,
+          "negative_count": 223,
+          "year": 2015,
+          "fit_id": "S6-3:2015",
+          "model_sha256": null
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 1713,
+          "positive_count": 734,
+          "negative_count": 979,
+          "year": 2016,
+          "fit_id": "S6-3:2016",
+          "model_sha256": "dcb2718373ea3fc4079b003551576962bc17696d3b125959a3d706611e03bdde"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 3877,
+          "positive_count": 1725,
+          "negative_count": 2152,
+          "year": 2017,
+          "fit_id": "S6-3:2017",
+          "model_sha256": "7924be402718fb22d53ad133e8f4c31f028cd093d99120ebfaa9b6fba624441e"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 7021,
+          "positive_count": 2996,
+          "negative_count": 4025,
+          "year": 2018,
+          "fit_id": "S6-3:2018",
+          "model_sha256": "c6517faae4de651b783c4dab4f2741d96d233c87719d12b25fa598e11af30a8e"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 10857,
+          "positive_count": 4516,
+          "negative_count": 6341,
+          "year": 2019,
+          "fit_id": "S6-3:2019",
+          "model_sha256": "cece4724ae2899c760b184c0db2a3e5de0bf3a813eaf643e1e783dfed9309e9f"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 15064,
+          "positive_count": 6346,
+          "negative_count": 8718,
+          "year": 2020,
+          "fit_id": "S6-3:2020",
+          "model_sha256": "ed7cc390d2ada379d53546c19012814edd1b06c60dde252fa8b289b3bcd103b7"
+        },
+        {
+          "valid": true,
+          "reason": "ready",
+          "n": 19289,
+          "positive_count": 8292,
+          "negative_count": 10997,
+          "year": 2021,
+          "fit_id": "S6-3:2021",
+          "model_sha256": "06fe2570d26910ff0fc1334be0fa9ca4da21defb9f8d9250976a26de02f76c60"
+        }
+      ]
+    }
+  },
+  "cold_interpretation": "2015 nofit/cold_train; displayed zero is stand-aside, NOT successful zero-trade fitted model. All2016..2021 model_years validTrue; full-window all6Sharpe<1.5 plus other gates fail.",
+  "author_saved_check": {
+    "boot": {
+      "attempts": 0,
+      "checked_tables": 0,
+      "failed_attempts": 0,
+      "historical_reruns": 0,
+      "integrity": "PASS",
+      "run_id": "1a10a5a8e64044058f2f176503b5bc07",
+      "saved_money_views": 0,
+      "status": "PASS"
+    },
+    "historical_reruns": 0,
+    "selected": {
+      "attempts": 8,
+      "checked_tables": 292,
+      "failed_attempts": 0,
+      "historical_reruns": 0,
+      "integrity": "PASS",
+      "run_id": "1a10a5a8e64044058f2f176503b5bc07",
+      "saved_money_views": 14,
+      "status": "PASS"
+    },
+    "semantics": {
+      "counts": {
+        "S5-1": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 25428
+        },
+        "S5-2": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 25428
+        },
+        "S5-3": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 29865
+        },
+        "S6-1": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 25428
+        },
+        "S6-2": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 25428
+        },
+        "S6-3": {
+          "model_years": 7,
+          "paper_records": 32368,
+          "predictions": 32398
+        }
+      },
+      "external_market_calls": 0,
+      "fit_calls": 0,
+      "optimal_split_proof": "independent full fit comparison; saved audit checks chosen-node arithmetic only",
+      "scope": "actual_selected_inputs",
+      "status": "PASS"
+    }
+  },
+  "cross_comparison": {
+    "status": "PASS",
+    "root_session": 31243,
+    "root_exit_code": 0,
+    "result": {
+      "author_out": "data/run/diap_c107_author_01",
+      "exact_models_actions": true,
+      "historical_reruns": 0,
+      "independent_out": "data/run/diap_c107_independent_01",
+      "max_abs_money_error": 0.0,
+      "status": "PASS"
+    },
+    "log": "/tmp/diap_c107_parent_role_comparison.log",
+    "not_repeated_by_reporter": true
+  },
+  "files": {
+    "data/run/diap_c107_author_01/selected/S5-1_5061375c153342b3bdf0000a75888bb6/primary/model_years.parquet": {
+      "sha256": "66c87fba25173823201431fc991d07611183cec9a6fe8570fda63e1ab0da842e",
+      "bytes": 5684
+    },
+    "data/run/diap_c107_author_01/selected/S5-2_e586ae2555524190bf219327be5d997e/primary/model_years.parquet": {
+      "sha256": "49934bc4f370078ce2c4636d37e96d917a1f1bd4f77bd956b7b255c3a8aad2c1",
+      "bytes": 5685
+    },
+    "data/run/diap_c107_author_01/selected/S5-3_95efd5ee32d845e1a06078948db03a08/primary/model_years.parquet": {
+      "sha256": "6ec3d8229528a91e8e567eba97c24cd4ddca190aa8de7e3cc27331bfcf418990",
+      "bytes": 5681
+    },
+    "data/run/diap_c107_author_01/selected/S6-1_bdc81a7289a94edd82d686927c8d727e/primary/model_years.parquet": {
+      "sha256": "d136f9269cca4522596a750300a22cead5e3bd916c73887e17e531043d6aa6c0",
+      "bytes": 5685
+    },
+    "data/run/diap_c107_author_01/selected/S6-2_87dd144f59294b299dfc4d7c49475fe2/primary/model_years.parquet": {
+      "sha256": "0de369f6a742879acff7c87297654e352606e5355ecd2aa4e30d653a9d77160b",
+      "bytes": 5685
+    },
+    "data/run/diap_c107_author_01/selected/S6-3_70fd43faa4e04a26945955689f09ee34/primary/model_years.parquet": {
+      "sha256": "398329a409112026e9cdda1adec6f579a00159e2d3d27fd6474bf6516a80a607",
+      "bytes": 5681
+    },
+    "data/run/diap_c107_author_01/selected/result.json": {
+      "sha256": "b482492278e30f7a06f3abf3977afde61315b592d59be805f8de538ab345cb09",
+      "bytes": 109453
+    },
+    "data/run/diap_c107_author_01/result.json": {
+      "sha256": "4a351d7367e7e6d29ce5442c6576c3263d25cf48d8c8b0207e586e58014062e9",
+      "bytes": 68
+    },
+    "data/run/diap_c107_author_01/selected/completion.json": {
+      "sha256": "d23ae9f9df9dff657ec6c3e95594771d3c5bd506af718072388a0fe7dfe84ad4",
+      "bytes": 56354
+    },
+    "data/run/diap_c107_author_01/completion.json": {
+      "sha256": "013b153d58bea54d630b42464ad4ea3dfcb3389097d365eedde43865f2708149",
+      "bytes": 59708
+    },
+    "data/run/diap_c107_author_01/selected/lifecycle.jsonl": {
+      "sha256": "ec20b5306ee8839c4a1bc8da42690e55f049aae463ebc8787a56fdbc0ce011b4",
+      "bytes": 21649
+    },
+    "data/run/diap_c107_author_01/lifecycle.jsonl": {
+      "sha256": "a9584881fcb3946c2c560c49f7c5d289ac2c2cf0714634ecd205f1faac4a9dc0",
+      "bytes": 506
+    },
+    "data/run/diap_c107_author_01/selected/provenance.json": {
+      "sha256": "9cf1ed0e974a3f2e7dcdb4b0752e214257805e7071409b84e41122087ccd8cdb",
+      "bytes": 31579
+    },
+    "data/run/diap_c107_author_01/provenance.json": {
+      "sha256": "21c8c314e8c62f39d7c46efcda02386b3c574380510aa75cc6e4762b9c8864e5",
+      "bytes": 13486
+    },
+    "data/run/diap_c107_independent_01/selected/S5-1_984b3a93349e42eeb882e2c1e4985616/primary/model_years.parquet": {
+      "sha256": "e0e1f52332f1083851c612caf6fa5ea9e1a0658387638a8cfd0d6929371cd01a",
+      "bytes": 5702
+    },
+    "data/run/diap_c107_independent_01/selected/S5-2_4ca8e1dc1e8741c8bf2789c50de8bd07/primary/model_years.parquet": {
+      "sha256": "599f607e1480562aace502b4df2be3cb4eb3d8ba02dac6c9c09b40e3043fb5d6",
+      "bytes": 5702
+    },
+    "data/run/diap_c107_independent_01/selected/S5-3_b87970f42ebd4bbbb574fa094ebd8168/primary/model_years.parquet": {
+      "sha256": "fe642c8cf1801ce0c6edcc6d33186b73353064fe301af91441e0a18556234c9c",
+      "bytes": 5699
+    },
+    "data/run/diap_c107_independent_01/selected/S6-1_d90847b33a8545d2ab48f367078cc40c/primary/model_years.parquet": {
+      "sha256": "d3459724e231240eeaffea5995a4ddc944fd048c24b07645d107bed46b7cf4c7",
+      "bytes": 5702
+    },
+    "data/run/diap_c107_independent_01/selected/S6-2_1c95636090d24c36b2c1f55fddaaf9a4/primary/model_years.parquet": {
+      "sha256": "d9e25d505128d207918fe9f56591ca47545a0ae279c97c42ed0a364566bc0259",
+      "bytes": 5703
+    },
+    "data/run/diap_c107_independent_01/selected/S6-3_43b999e3510c4e25b4a2bdb5c7897fba/primary/model_years.parquet": {
+      "sha256": "196e0bc8908fffae5700e5abbb1f3157e7da25a3de045fa96d68e7ec323af94a",
+      "bytes": 5691
+    },
+    "data/run/diap_c107_independent_01/selected/result.json": {
+      "sha256": "0388d7661d5e4a4364e0d354ab049b7c1f15e9a95f799e83df6ac928f24fe07a",
+      "bytes": 75756
+    },
+    "data/run/diap_c107_independent_01/result.json": {
+      "sha256": "40c63e4663a3f988fc3b90a949e0be79a9ab24231488081e72e0c226223ea23e",
+      "bytes": 75898
+    },
+    "data/run/diap_c107_independent_01/selected/completion.json": {
+      "sha256": "2f874e20f6408c3e10af0ee2b0def342f16b31414cdba0383f6aaee88952ad88",
+      "bytes": 48500
+    },
+    "data/run/diap_c107_independent_01/completion.json": {
+      "sha256": "d684fa8934cda2347280b02ada36603c1a8374b52d235d7957536a31d2a285e2",
+      "bytes": 51467
+    },
+    "data/run/diap_c107_independent_01/selected/lifecycle.jsonl": {
+      "sha256": "1676c37cf56586c727e1ec4620024abd8af0f39714d98e25c207fbf03d16b5f6",
+      "bytes": 24341
+    },
+    "data/run/diap_c107_independent_01/lifecycle.jsonl": {
+      "sha256": "d79cb73c06e1a0a93992220ca78c5f314cb22e4d55a9801c9ca9fb5530fd5fd3",
+      "bytes": 693
+    },
+    "data/run/diap_c107_independent_01/selected/provenance.json": {
+      "sha256": "007fc5b52009e8d2567c7604553457f256cd292f191dafd8b3c7498f2040a03a",
+      "bytes": 17835
+    },
+    "data/run/diap_c107_independent_01/provenance.json": {
+      "sha256": "c248005f9f2b22a98f169273a28e72e8fee8b193de7c75415db6862683d76cf0",
+      "bytes": 13384
+    },
+    "/tmp/diap_c107_parent_author_saved.log": {
+      "sha256": "8a258c3e3e8dafda53104fa068b599809427411e7a6c9d63e9874e6d4a8eb4a7",
+      "bytes": 1108
+    },
+    "docs/plany/diap/krugi/c107_report.md": {
+      "sha256": "03ac676965c48a4f137e3497422911119f8e3b3fa507bca547e20d90ae69dd00",
+      "bytes": 7985
+    },
+    "/tmp/diap_c107_parent_role_comparison.log": {
+      "sha256": "78f39d93e750fed91dd66664685822ce7932cff1b9dd772f7613bb9fba42e05d",
+      "bytes": 203
+    },
+    "docs/plany/diap/state/c107_model_integer_audit.json": {
+      "sha256": "e8c13ad7fa65c657ca556b9293e898f9ced1d3cd85ea5d5e037892af8f923e5e",
+      "bytes": 13690
+    },
+    "docs/plany/diap/krugi/c107_model_integer_audit.md": {
+      "sha256": "73df02b473bc2fab75804934883665d83c8c9a5515e52a73208063ab98d50ecf",
+      "bytes": 2787
+    },
+    "docs/plany/diap/state/c107_report_check_GATES.md": {
+      "sha256": "8acf8e9fce6764ea189d338a22f85386ffd29ebba4b293d620df18f51b2767a3",
+      "bytes": 2952
+    }
+  },
+  "diagnostic_reason_labels": {
+    "author_nofit": "cold_train",
+    "independent_nofit": "minimum_train",
+    "author_valid": "ok",
+    "independent_valid": "ready",
+    "preserved_as_saved": true
+  },
+  "reported_proof": {
+    "source_commit": "f46700b5e",
+    "version": "V2",
+    "sha256": "2033508ac8e9db21fdcbdc2444c9fe6134610f03ace7d2e86438b30f4decd104",
+    "code_test_bindings": 93,
+    "contract_bindings": 9,
+    "card_sha256": "be152a458a5a2412f2048fc824e39cb38e47c0587c5132ef8f4de5d1116e2838",
+    "source": "archived independent provenance.json"
+  },
+  "integer_publication_audit": {
+    "status": "PASS",
+    "path": "docs/plany/diap/state/c107_model_integer_audit.json",
+    "sha256": "e8c13ad7fa65c657ca556b9293e898f9ced1d3cd85ea5d5e037892af8f923e5e",
+    "roles": {
+      "author": {
+        "annual_records": 42,
+        "valid": 36,
+        "nofit": 6,
+        "bigint_ge_2pow63": 1916,
+        "max_bit_length": 82,
+        "JSON_lossless": "PASS: bounded publication audit, not a financial/full-role comparison"
+      },
+      "independent": {
+        "annual_records": 42,
+        "valid": 36,
+        "nofit": 6,
+        "bigint_ge_2pow63": 1916,
+        "max_bit_length": 82,
+        "JSON_lossless": "PASS: bounded publication audit, not a financial/full-role comparison"
+      }
+    },
+    "scope": "saved C107 model publication only; no fit/book/markets",
+    "not_a_replacement_for_full_role_comparison": true
+  },
+  "performance_disclosure": {
+    "root_reported_comparison_minutes_approx": 26,
+    "reason": "verify own+author repeated sample_id filters O(P*D)+O(P*L); root macsample pandas scalar_compare",
+    "not_fit_ETL_or_historical_rerun": true,
+    "frozen_not_optimized": true
+  },
+  "report_gates": {
+    "closed": 4,
+    "total": 4,
+    "ids": [
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ]
+  }
+}

@@ -1,3 +1,17 @@
+# CHECKPOINT 2026-12-11T05:35:54+03:00
+
+C107 CLOSED: rootfullcompare31243exit0/PASS, exactmodels/actions,
+moneydelta0,reruns0; отчётkrugi/c107_report.md. Все6отказ, V0.
+C108 structuralNO-GO доR; finalexperimentalFULL93proof02
+уchecker11266 послеlosslesstrace/unitguardfix; R108DENIED.
+C109 prereg a5c800e0e/task5f07d83b5: implementation/puretests,
+source109R0, min1000/leaf100иcold-onlyJul1; noRGO.
+C110 draft393 готов, semanticнужноназначить; actual1100.
+Ownerfullreport cel/otchet_C103_C106.md;N9241/10863 stable,
+packetcounts savedcheckPASS,39открытий;пара1734/355безизменений.
+R21S5oldbest закрытauthor22+own22 иrootartifact/comparePASS;
+V21долг открытымостаётся. Goalнеполучен, работатьдальше.
+
 # CHECKPOINT 2026-12-11T05:09:36+03:00
 
 Полный ownerreport: cel/otchet_C103_C106.md.

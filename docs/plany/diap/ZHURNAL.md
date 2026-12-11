@@ -1981,3 +1981,27 @@ Cold-onlyJul1 расписание, strictpast и activeentrysnapshot
 заданы до счёта; влияние prior107Rsupport явно раскрыто.
 Разрешена только реализация с отдельным независимым checker;
 история109 пока0 и не разрешена до rootCHECK/sourcecommit/GO.
+
+## Д-157 — 2026-12-11T05:35:54+03:00 — C107 окончательно закрыт
+
+Root full saved comparison exit0/PASS: exact_models_actions
+true, max_abs_money_error0, historical_reruns0. Все6primary
+отказаны, соседей/открытийV0. 93source/9factsSHA текущие
+совпадают сV2; source107 не менялся. Финальный отчёт/evidence
+из immutable RUN, table<=60. Integerpublication отдельный
+bounded audit42records/роль:36valid+6cold2015,1916значений
+>=2^63, max82bits, JSON lossless; не заменяет fullcompare.
+Причина длительности~26мин: ownsaved reader делал глобальные
+sample_id filters для каждогоpaper O(P*D)+O(P*L), затемдля
+обоихoutputs. Root macsample показалpandas scalar_compare;
+это неfit/ETL. Frozen107не меняли и CHECKнеповторяли.
+В новом109 заранее строятся проверенные unique-ID indexes
+с темже полным наборомсемантическихпроверок, безослабления.
+
+C108: structuralNO-GO доR, metadataproof2b0a... неизменен.
+ExperimentalFULL81PASS нашёл на третьемпроходе lossytrace
+в новом108publisher иcandidatefractionguard; исправления
+только доказательства/валидации, финансовыйcore не менялся.
+Теперь FULL93fakeproof02 уchecker11266; actual108Rбезусловно
+DENIED. 109implementation5f07d83b5 уauthor/checker, purefake;
+110design393строки готов дляfreshsemantic, source1100.
