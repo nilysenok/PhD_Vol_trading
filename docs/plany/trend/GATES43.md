@@ -66,8 +66,16 @@ cmd/check корректен, report-only repair1ca выполнен безиз�
 метрик/численных данных/проверок; PROVERKA43_REPORT_REPAIR.md.
 Parent retryCHECK12169exit0,122OK; fullcopy97067exit0,1passed161.27s;
 35canonical synthetic passed доисправления, ихкоднеизменён.
-Parent FULL ROOT43 session53691 сейчас жив, /tmp/trend43_full_pytest.log;
-ожидатьterminal0,не перезапускать/не объявлятьG6closedдотого.
+Parent FULL ROOT43 session53691 завершён exit1:1811passed,4skipped,
+1FAIL свежести CEL_ITOG3,5282.07s; /tmp/trend43_full_pytest.log.
+Причина report-only: после72registry строк41–43 не обновлён§5 счётчиков/DSR,
+все прочие секции byteexact. Parent public --itog3 session68118exit0
+обновил только DOC204b0b00…, точно expected из фактического full failure.
+Failed freshness node91788exit0:1passed; CHECK58452exit0:122,OK.
+Source/tests/CSV/series неизменны. G6 всё ещё OPEN: готовится полный
+повтор двумя disjoint pytest shard, все83test_trend файла/1816случаев,
+4прежнихskip, обаactualexit0 обязательны. Никаких исключений/новыхskip;
+план /tmp/trend43_full_retry_prepare, final peer/pins/GO pending.
 
 G7 Передача, отчёт и открытия.
 CHECK: допускающий отчёт/пропуск коммитом до открытия,повтор после,
