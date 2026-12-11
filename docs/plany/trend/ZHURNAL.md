@@ -751,6 +751,28 @@
 - PROVERKA43_DATA.md и14 exact evidence-копий повторены parent.
  GATES43 G1/G2/G8 закрыты3/8, G3–G7 остаются pending.
 
+### 11.12.2026 — круг43 посчитан в изоляции, карточка44 до счёта
+
+- Parent повторил source-only runtimecheck G1–G8 exit0; затем три
+  ОТДЕЛЬНЫХ явных GO по frozen manifest a9005198…: smoke30588exit0,
+  controls45772exit0,run248896exit0. Автоматического перехода не было.
+- Smoke: одна AFLT,12dv,полный общий reference1909×17 тем же объектом;
+  finite P/G close/next,maxweight0.5. Controls:6 прежних точек,
+  P/G/C/E/M/scale close/next exact. Порог51.882352941176464 неизменён.
+- Run24:12dv+12raw,TMP prefix2529→2553 exact, source/market frozenexact.
+  SHA реестра2553:7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58.
+  ROOT остаётся2529,ворота122; новых2022/heldout не читалось.
+- Preliminary named43B ove20q50: devSharpe1.286,halves1.100/1.687,
+  orig17дни52.6294%,calendarret26.3326%. Это НЕ независимый допуск.
+  Назначены own barsim/futuretamper/historicalnear-dupe до открытия;
+  семейства43A/C предварительно не прошли. Новых ворот пока нет.
+- Карточка44/Л77/GATES44 опубликованы до source/count44: основаC02,
+  прежний floor51.882352941176464,новый контроль52.570588… НЕ floor;
+  WPA-shadow без изменений,12dv+12raw. Моделей44=0.
+- С учётом TMP43 попыток2633,номерных открытий122+2просмотра,N2757;
+  последний DSR OTCHET122 приN2733 исторический, до следующего отчёта
+  нужна актуализация полногоN. Знак106/137точек,90/115пар без новыхворот.
+
 ### План листов (гейты — `docs/plany/trend/GATES.md`)
 - Л1 инвентарь (код, сетки, параметры, прогнозы) → `INVENTAR.md`.
 - Л2 метрики из сохранённых позиций: определение напечатанных показателей, таблица A/B/C/D → `METRIKI.md`.

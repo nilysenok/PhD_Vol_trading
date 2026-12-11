@@ -4,7 +4,28 @@
 
 ## Восстановление сессии 10.12.2026
 
-### Текущий CHECKPOINT 11.12.2026 — открытие 122 проверено, победы нет
+### Текущий CHECKPOINT 11.12.2026 — круг43 в TMP, победы нет
+
+Последнее: runtime43 source-only parentcheck0; отдельные GO smoke30588,
+controls45772,run248896 завершены exit0. Smoke одна AFLT/12dv и тот же
+global17reference[1909,17],finiteclose/next,maxweight.5;6 controls exact.
+TMP43 теперь2553, SHA7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58;
+ROOT2529/prefix exact,gate122untouched,source/market frozenexact.
+PreliminarynamedG43Bove20q50 не допуск: независимый ownbarsim/порча
+будущего/historicaldupes (включая122) назначены proveryayushchiy.
+Transfer43 готовит kodir, пока NOTREADY до аудита; ROOTsource43 не установлен.
+Карточка44/Л77/GATES44 опубликованы до0моделей44, до реализации нужен
+коммит root. ОсноваC02, старый floor51.882352941176464, WPA-shadow прежний.
+Попыток2633 с TMP43, открытий122+2,полныйN2757; DSR OTCHET122 при2733
+пока исторический, актуализировать с новым отчётом. Знак106/137,90/115.
+Архивdata-only/условноеunitрешение43 уже commit4bc3ee561.
+Источник actual43 evidence: /tmp/trend43_runtime и stage-directories
+/tmp/trend43_smoke,/tmp/trend43_controls,/tmp/trend43_run. Их сохранить
+перед интеграцией. Все3 terminal_state completed=true/frozen=true;
+manifesta9005198…, source43patch e98021cb… неизменны. Исторический
+data-only JSON BLOCKED не переписывать. Ни новых ворот, ни heldout.
+
+### Предыдущий CHECKPOINT — открытие122 и подготовка43
 
 Полный ROOT40 pytest session14952 ЗАВЕРШЁН:1694 passed,4 skipped,
 0 failed/errors,4378,94s,exit0. Лог `/tmp/trend3840_full_pytest.log`.
