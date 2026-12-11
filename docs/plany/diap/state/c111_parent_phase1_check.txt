@@ -1,0 +1,7 @@
+ROOT personal phase1 CHECK:90 PASS1.52s, exit0.
+Command:/usr/bin/python3 -m pytest tests/diap/test_c111_research.py -q
+Log:/tmp/diap_c111_parent_phase1_check.log
+Checker proof02 SHA:e6a61a49b47ca5ecdbafe6d9267ddf8704d4079f580844cfe0b675b89314b0e7
+Live14source/12contracts MATCH immutable checker before==after.
+Only pure generated rows; SOURCE/wholeteacher/executor/book/CLI/full12-18 and actualR NOT QUALIFIED.
+Root did not independently capture an extra before snapshot; source frozen by both roles during root CHECK.

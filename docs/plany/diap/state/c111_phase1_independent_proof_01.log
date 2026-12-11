@@ -1,0 +1,4 @@
+........................................................................ [ 86%]
+.......{"J_denominator_bits": 1567, "distinct_A": 1000, "rows": 1000, "scope": "pure_generated_toy_only", "seconds": 0.059917457999999924, "tracemalloc_peak_bytes": 510584}
+....                                                              [100%]
+83 passed in 1.33s

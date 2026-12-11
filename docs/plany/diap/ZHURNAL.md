@@ -2190,3 +2190,24 @@ runtimeHEADне проверяет. ПередRUN ещёfresh/live/ancestorcheck
 Максимум3heavy, RAMориентир18GiB; source2014…2021-12-30,
 primary2015–21, new6actual2014flat. Никаких V/extraR/neighbours.
 Не менять freeze/source/параметры, если исход неудобен; error counted.
+
+## Д-169 — 2026-12-11T08:37:33+03:00 — saved сверки и C111 NO_GO
+
+Моя ошибка: долго держал завершённые результаты без обновления
+передачи. Исправлено текущим checkpoint; цели остаются активными.
+C109 actual BOTH8SUCCESS, author selfverify PASS, original own
+crosscompare FAIL. Причина названа отдельно: campaigns.parameter
+float64 после populated+empty concat, точные150000.0. Это не
+доказательство порчи произвольных model integers. Исправление
+publisher только в отдельном окне, sparse14PASS. Original OUT/FAIL
+сохраняются; readonly postcheck design прошёл root read, fresh
+review ещё идёт. Нового R из-за ошибки не было и не разрешено.
+C110 actual BOTH8SUCCESS, обе selfverify PASS, root full compare
+PASS14views238arrays, maxdelta7.105427357601002e-15. Actual learned
+heads0: ни один январь не набрал1000, четыре центра COLD_B0 весь R.
+Все6primary FAIL; synthetic42heads не выдавать за real обучение.
+C111 rootpure90PASS1.52s, rootmetadata recount56PASS, Jan/Jul
+максимум945/910<1000. Frozen card structural NO_GO без финансового
+RUN/попытки. Не писать phase2, сохранить pure proof/support.
+C112 новые deterministic гипотезы проектируются до счёта;
+никаких послаблений min1000/целей/тестов, V39 по-прежнему.
