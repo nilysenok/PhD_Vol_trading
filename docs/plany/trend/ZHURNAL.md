@@ -831,7 +831,7 @@
   122номерных+2старыхпросмотра,N2781. Best122original17:7из8,
   мера0.755%; победы нет. Draft45 безcode/count, ROOT44 не установлен.
 
-### План листов (гейты — `docs/plany/trend/GATES.md`)
+### Т-009, 11.12.2026: проверенное123 и canonical44
 
 Т-009,11.12.2026,проверенное открытие123: public10290exit0 послеpassada
 иfreeze96a7; CHECK81067=123OK,original17write/check0,postproof540153PASS.
@@ -842,6 +842,18 @@ S4.927/16.49235%/-10.63176%/51.11765%,мера2.073%,планка4;
 best122.755%остаётся,выполнено7из8.2657попыток/123+2views/N2782,
 DSRfullNbest122S3/S4.095788/.130616,sign107/138. Следомguarded44,
 безвопроса владельцу; card45 покаONLYdraft,неcounted.
+
+Т-009,11.12.2026,canonical44 integration: parentguardBEFORE45568/
+after-source/data-apply/verifyafter44 exit0,c068manifest;12sources,
+16test/helpers,40archivePython черезreviewedtools,217dataonlyexact,
+oneappend24 registry2553→2577. Gate123/layout/oldcontrols/sourcepins
+сохранены,CAP44historical122;переноснеобращалсякновымворотам.
+Canonical174tests61728/fullcopyPASS174.81s;CHECK11312=123OK,
+original17check0,globalreportsrefreshedafterappend. Full44ещёOPEN,
+неиспользоватьисторическийfull43какегоnewfull. Counts2657/N2782,
+best122.755%7из8;следующийшагfull44 и кандидатC63q75послеpass.
+
+### План листов (гейты — `docs/plany/trend/GATES.md`)
 
 - Л1 инвентарь (код, сетки, параметры, прогнозы) → `INVENTAR.md`.
 - Л2 метрики из сохранённых позиций: определение напечатанных показателей, таблица A/B/C/D → `METRIKI.md`.

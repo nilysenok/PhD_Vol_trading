@@ -28,6 +28,9 @@ import cel_sel27 as S27  # noqa: E402
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "q44_kind", ""):
+        import cel_sel44
+        return cel_sel44.scores44(mk, pt, f)
     if getattr(pt, "sq", 0):
         import cel_sel36                                                                                      # Л69: точки круга 36 с `sq126` / `sr126` — ранг с показателем «доходность / разброс» (`cel_sel36.scores36`)
         return cel_sel36.scores36(mk, pt, f)
@@ -55,7 +58,11 @@ def review25(mk, pt, cache=None):
     nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
     if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
         import cel_sel37
-        wp = cel_sel37.wp_series(mk, pt, cache)
+        if getattr(pt, "q44_kind", ""):
+            import cel_sel44
+            wp = cel_sel44.wp_series44(mk, pt, cache)
+        else:
+            wp = cel_sel37.wp_series(mk, pt, cache)
     flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
     for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
         if getattr(pt, "wp_win", 0):
@@ -63,11 +70,21 @@ def review25(mk, pt, cache=None):
             v = cel_sel38.wp_values(wp, f, pt)
         else:
             v = cel_sel37.wp_values(wp, f) if wp is not None else None
-        o, row = S16.ranking(cel_sel37.wp_rank(wp, v) if wp is not None and pt.wp == 2 else scores25(mk, pt, f)), np.full(M.NT, -1, dtype=np.int64)
+        unit = None
+        if getattr(pt, "q44_kind", ""):
+            import cel_sel44
+            import cel_unit44
+            unit = cel_unit44.review_quality44(mk, pt, f, wp)
+            score = cel_sel44.scores44(mk, pt, f, unit['level'])
+        else:
+            score = cel_sel37.wp_rank(wp, v) if wp is not None and pt.wp == 2 else scores25(mk, pt, f)
+        o, row = S16.ranking(score), np.full(M.NT, -1, dtype=np.int64)
         row[:len(o)] = o
         ok = S27.near_ok(mk, f, nq) if nq else SEL4.abs_pass(mk, f, flags)
         if wp is not None and pt.wp == 1:                                                                     # Л70: `wpa252` — дополнительно показатель определён и не ниже 0,5 (место не заменяется)
             ok = ok & (cel_sel38.wp_ok(v, pt) if getattr(pt, "wp_win", 0) else cel_sel37.wp_ok(v))
+        if unit is not None:
+            ok = ok & unit['ok']
         if getattr(pt, "ma", 0):                                                                              # Л62: точки круга 30 с `maW` — дополнительно закрытие выше средней за W сессий (`cel_sel30.ma_ok`)
             import cel_sel30
             ok = ok & cel_sel30.ma_ok(mk, f, pt.ma)
@@ -115,6 +132,9 @@ def held_grid25(mk, pt, cache=None):
     if getattr(pt, "q43_kind", ""):
         import cel_sel43
         bs = cel_sel43.filter_states(mk, pt, bs, cache)
+    if getattr(pt, "q44_kind", ""):
+        import cel_sel44
+        bs = cel_sel44.filter_states(mk, pt, bs, cache)
     tk = [t for t in D.TICKERS if t in bs]
     keys = {t: S12.bar_keys(mk.bars[pt.tf][t]) for t in tk}
     grid = np.unique(np.concatenate([keys[t] for t in tk]))
@@ -142,7 +162,14 @@ def positions25(mk, pt, cache=None):
         import cel_sel37
         p = p * cel_sel37.keep37(mk, pt, tk, grid, cache)
     S12.check_leverage(p)
-    return {t: p[np.searchsorted(grid, keys[t]), D.TICKERS.index(t)] for t in tk}
+    result = {t: p[np.searchsorted(grid, keys[t]), D.TICKERS.index(t)] for t in tk}
+    if getattr(pt, "q44_kind", ""):
+        import cel_sel44
+        import cel_unit44
+        for t, actual in result.items():
+            cel_sel44.validate_bars(mk.bars[pt.tf][t])
+            cel_unit44.assert_cash44(mk.bars[pt.tf][t], actual, t)
+    return result
 
 
 def max_held25(mk, pt, cache=None):
@@ -170,6 +197,3 @@ def selection_stats25(mk, pt, cache=None, start=D.EVAL_START):
 
 if __name__ == "__main__":
     print("OK")
-
-
-

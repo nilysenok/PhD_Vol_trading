@@ -1,0 +1,179 @@
+FFFFF....................F                                               [100%]
+=================================== FAILURES ===================================
+_____________ test_pairwise_arithmetic_and_visibility[False-IRAO] ______________
+
+ticker = 'IRAO', current = False
+
+    @pytest.mark.parametrize('ticker',['IRAO','SBER'])
+    @pytest.mark.parametrize('current',[False,True])
+    def test_pairwise_arithmetic_and_visibility(ticker,current):
+        left=np.array(['2014-12-17','2014-12-18','2015-01-20','2015-01-21'],dtype='datetime64[D]')
+        right=np.array(['2014-12-18','2015-01-20','2015-01-21','2015-01-22'],dtype='datetime64[D]')
+        expected=own_pair(ticker,left,right,'2015-01-21',current)
+>       assert np.array_equal(U.pair_ok(ticker,left,right,np.datetime64('2015-01-21'),current),expected)
+
+/tmp/test44/test_trend_cel44_unit_contract.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ticker = 'IRAO'
+left_dates = array(['2014-12-17', '2014-12-18', '2015-01-20', '2015-01-21'],
+      dtype='datetime64[D]')
+right_dates = array(['2014-12-18', '2015-01-20', '2015-01-21', '2015-01-22'],
+      dtype='datetime64[D]')
+decision_day = np.datetime64('2015-01-21'), include_current = False
+
+    def pair_ok(ticker,left_dates,right_dates,decision_day,include_current=False):
+        left,right,decision=np.broadcast_arrays(np.asarray(left_dates,dtype='datetime64[D]'),np.asarray(right_dates,dtype='datetime64[D]'),np.asarray(decision_day,dtype='datetime64[D]'))
+        if np.isnat(left).any() or np.isnat(right).any() or np.isnat(decision).any():raise ValueError('unit44 missing endpoint/decision date')
+>       if ((left>decision)|(right>decision)).any() or (not include_current and ((left==decision)|(right==decision)).any()):raise ValueError('unit44 endpoint not yet available')
+E       ValueError: unit44 endpoint not yet available
+
+/private/tmp/trend44_impl/scripts/trend/cel_unit44.py:14: ValueError
+_____________ test_pairwise_arithmetic_and_visibility[False-SBER] ______________
+
+ticker = 'SBER', current = False
+
+    @pytest.mark.parametrize('ticker',['IRAO','SBER'])
+    @pytest.mark.parametrize('current',[False,True])
+    def test_pairwise_arithmetic_and_visibility(ticker,current):
+        left=np.array(['2014-12-17','2014-12-18','2015-01-20','2015-01-21'],dtype='datetime64[D]')
+        right=np.array(['2014-12-18','2015-01-20','2015-01-21','2015-01-22'],dtype='datetime64[D]')
+        expected=own_pair(ticker,left,right,'2015-01-21',current)
+>       assert np.array_equal(U.pair_ok(ticker,left,right,np.datetime64('2015-01-21'),current),expected)
+
+/tmp/test44/test_trend_cel44_unit_contract.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ticker = 'SBER'
+left_dates = array(['2014-12-17', '2014-12-18', '2015-01-20', '2015-01-21'],
+      dtype='datetime64[D]')
+right_dates = array(['2014-12-18', '2015-01-20', '2015-01-21', '2015-01-22'],
+      dtype='datetime64[D]')
+decision_day = np.datetime64('2015-01-21'), include_current = False
+
+    def pair_ok(ticker,left_dates,right_dates,decision_day,include_current=False):
+        left,right,decision=np.broadcast_arrays(np.asarray(left_dates,dtype='datetime64[D]'),np.asarray(right_dates,dtype='datetime64[D]'),np.asarray(decision_day,dtype='datetime64[D]'))
+        if np.isnat(left).any() or np.isnat(right).any() or np.isnat(decision).any():raise ValueError('unit44 missing endpoint/decision date')
+>       if ((left>decision)|(right>decision)).any() or (not include_current and ((left==decision)|(right==decision)).any()):raise ValueError('unit44 endpoint not yet available')
+E       ValueError: unit44 endpoint not yet available
+
+/private/tmp/trend44_impl/scripts/trend/cel_unit44.py:14: ValueError
+______________ test_pairwise_arithmetic_and_visibility[True-IRAO] ______________
+
+ticker = 'IRAO', current = True
+
+    @pytest.mark.parametrize('ticker',['IRAO','SBER'])
+    @pytest.mark.parametrize('current',[False,True])
+    def test_pairwise_arithmetic_and_visibility(ticker,current):
+        left=np.array(['2014-12-17','2014-12-18','2015-01-20','2015-01-21'],dtype='datetime64[D]')
+        right=np.array(['2014-12-18','2015-01-20','2015-01-21','2015-01-22'],dtype='datetime64[D]')
+        expected=own_pair(ticker,left,right,'2015-01-21',current)
+>       assert np.array_equal(U.pair_ok(ticker,left,right,np.datetime64('2015-01-21'),current),expected)
+
+/tmp/test44/test_trend_cel44_unit_contract.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ticker = 'IRAO'
+left_dates = array(['2014-12-17', '2014-12-18', '2015-01-20', '2015-01-21'],
+      dtype='datetime64[D]')
+right_dates = array(['2014-12-18', '2015-01-20', '2015-01-21', '2015-01-22'],
+      dtype='datetime64[D]')
+decision_day = np.datetime64('2015-01-21'), include_current = True
+
+    def pair_ok(ticker,left_dates,right_dates,decision_day,include_current=False):
+        left,right,decision=np.broadcast_arrays(np.asarray(left_dates,dtype='datetime64[D]'),np.asarray(right_dates,dtype='datetime64[D]'),np.asarray(decision_day,dtype='datetime64[D]'))
+        if np.isnat(left).any() or np.isnat(right).any() or np.isnat(decision).any():raise ValueError('unit44 missing endpoint/decision date')
+>       if ((left>decision)|(right>decision)).any() or (not include_current and ((left==decision)|(right==decision)).any()):raise ValueError('unit44 endpoint not yet available')
+E       ValueError: unit44 endpoint not yet available
+
+/private/tmp/trend44_impl/scripts/trend/cel_unit44.py:14: ValueError
+______________ test_pairwise_arithmetic_and_visibility[True-SBER] ______________
+
+ticker = 'SBER', current = True
+
+    @pytest.mark.parametrize('ticker',['IRAO','SBER'])
+    @pytest.mark.parametrize('current',[False,True])
+    def test_pairwise_arithmetic_and_visibility(ticker,current):
+        left=np.array(['2014-12-17','2014-12-18','2015-01-20','2015-01-21'],dtype='datetime64[D]')
+        right=np.array(['2014-12-18','2015-01-20','2015-01-21','2015-01-22'],dtype='datetime64[D]')
+        expected=own_pair(ticker,left,right,'2015-01-21',current)
+>       assert np.array_equal(U.pair_ok(ticker,left,right,np.datetime64('2015-01-21'),current),expected)
+
+/tmp/test44/test_trend_cel44_unit_contract.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ticker = 'SBER'
+left_dates = array(['2014-12-17', '2014-12-18', '2015-01-20', '2015-01-21'],
+      dtype='datetime64[D]')
+right_dates = array(['2014-12-18', '2015-01-20', '2015-01-21', '2015-01-22'],
+      dtype='datetime64[D]')
+decision_day = np.datetime64('2015-01-21'), include_current = True
+
+    def pair_ok(ticker,left_dates,right_dates,decision_day,include_current=False):
+        left,right,decision=np.broadcast_arrays(np.asarray(left_dates,dtype='datetime64[D]'),np.asarray(right_dates,dtype='datetime64[D]'),np.asarray(decision_day,dtype='datetime64[D]'))
+        if np.isnat(left).any() or np.isnat(right).any() or np.isnat(decision).any():raise ValueError('unit44 missing endpoint/decision date')
+>       if ((left>decision)|(right>decision)).any() or (not include_current and ((left==decision)|(right==decision)).any()):raise ValueError('unit44 endpoint not yet available')
+E       ValueError: unit44 endpoint not yet available
+
+/private/tmp/trend44_impl/scripts/trend/cel_unit44.py:14: ValueError
+_____________ test_no_future_boundary_ban_before_first_post_quote ______________
+
+    def test_no_future_boundary_ban_before_first_post_quote():
+        assert bool(U.pair_ok('IRAO',np.datetime64('2014-12-17'),np.datetime64('2014-12-18'),np.datetime64('2015-01-20')))
+>       assert not bool(U.pair_ok('IRAO',np.datetime64('2015-01-21'),np.datetime64('2015-01-22'),np.datetime64('2015-01-20')))
+
+/tmp/test44/test_trend_cel44_unit_contract.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ticker = 'IRAO', left_dates = np.datetime64('2015-01-21')
+right_dates = np.datetime64('2015-01-22')
+decision_day = np.datetime64('2015-01-20'), include_current = False
+
+    def pair_ok(ticker,left_dates,right_dates,decision_day,include_current=False):
+        left,right,decision=np.broadcast_arrays(np.asarray(left_dates,dtype='datetime64[D]'),np.asarray(right_dates,dtype='datetime64[D]'),np.asarray(decision_day,dtype='datetime64[D]'))
+        if np.isnat(left).any() or np.isnat(right).any() or np.isnat(decision).any():raise ValueError('unit44 missing endpoint/decision date')
+>       if ((left>decision)|(right>decision)).any() or (not include_current and ((left==decision)|(right==decision)).any()):raise ValueError('unit44 endpoint not yet available')
+E       ValueError: unit44 endpoint not yet available
+
+/private/tmp/trend44_impl/scripts/trend/cel_unit44.py:14: ValueError
+______ test_actual_unit_failure_starts_receipt_then_blocks_and_stops_grid ______
+
+tmp_path = PosixPath('/private/tmp/test44_green_contract_tmp/test_actual_unit_failure_start0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1106c6820>
+
+    def test_actual_unit_failure_starts_receipt_then_blocks_and_stops_grid(tmp_path,monkeypatch):
+        source,inputs=manifest_files(tmp_path);path=tmp_path/'attempts.jsonl'
+        ledger=RUN.AttemptLedger44(path,'blocked44',source,inputs)
+        first=G.krug44()[0].name;calls=[]
+        def model(bundle,pt):
+            if pt.name==G.CONTROL:
+                return object(),object()  # Explicit control receipt is not a new trial.
+            rows=records(path)
+            assert rows[-1]['point_name']==pt.name and rows[-1]['status']=='started'
+            calls.append(pt.name)
+            raise U.UnitPricingError('known synthetic unpriceable leg')
+        monkeypatch.setattr(RUN.R13,'wides13',model)
+        with pytest.raises(U.UnitPricingError):
+>           RUN.run_krug44(object(),None,pd.DataFrame(),51.882352941176464,ledger=ledger)
+
+/tmp/test44/test_trend_cel44_unit_ledger.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:122: in run_krug44
+    validate_development44(bundle,rate)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+bundle = <object object at 0x110624170>, rate = None
+
+    def validate_development44(bundle,rate):
+>       if bundle.mode!='razrabotka' or bundle.mk.mode!='razrabotka':raise ValueError('ledger44 development mode only')
+E       AttributeError: 'object' object has no attribute 'mode'
+
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:80: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_contract.py::test_pairwise_arithmetic_and_visibility[False-IRAO]
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_contract.py::test_pairwise_arithmetic_and_visibility[False-SBER]
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_contract.py::test_pairwise_arithmetic_and_visibility[True-IRAO]
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_contract.py::test_pairwise_arithmetic_and_visibility[True-SBER]
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_contract.py::test_no_future_boundary_ban_before_first_post_quote
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_ledger.py::test_actual_unit_failure_starts_receipt_then_blocks_and_stops_grid
+6 failed, 20 passed in 1.75s

@@ -1,0 +1,149 @@
+........................................................................ [ 59%]
+.................................................F                       [100%]
+=================================== FAILURES ===================================
+__________ test_fullcopy_open_svod_itog_and_check_without_ROOTwrites ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/trend44_full_new_tmp'), _trace=<pluggy._tracing.TagTracerSub object at 0x108250760>, _basetemp=PosixPath('/private/tmp/trend44_full_new_tmp'), _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1163cbd60>
+capsys = <_pytest.capture.CaptureFixture object at 0x1163cb970>
+
+    def test_fullcopy_open_svod_itog_and_check_without_ROOTwrites(tmp_path_factory,monkeypatch,capsys):
+        import cel as CEL
+        import cel_vorota as V
+        import cel_svod as SV
+        import cel_itog3 as IT3
+        import cel_itog as IT
+        import cel_itog2 as IT2
+        from adapter44 import ROOT
+        from test_trend_cel14 import copy_dir
+        from test_trend_cel12 import open_kw
+        from trend_gate_fixture3839 import integration_gate_market,actual_performance_rate
+        protect=[R.REESTR,V.VOROTA,ROOT/'docs/plany/trend/CEL_SVOD.md',
+                 ROOT/'docs/plany/trend/CEL_ITOG3.md']
+        before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in protect}
+        tmp=tmp_path_factory.mktemp('cel44integration');copy_dir(R.CEL,tmp)
+        opened={(r['s3'],r['s4']) for r in V.read_rows(tmp/'vorota.csv')}
+        free=next(p.name for p in G.dv_points()
+                  if p.fam=='G44A' and (G.S3H,p.name) not in opened)
+        rate=actual_performance_rate();mp=pytest.MonkeyPatch();result=[]
+        try:
+            for s3,s4 in [(G.S3H,free),(G.S3H[:-3]+'+exd',free[:-3]+'+exd')]:
+                _,kw=open_kw(tmp,mp,s3,s4,kr=rate)
+                kw.update(propusk=tmp/'propuska.csv',vorota=tmp/'vorota.csv',
+                          outroot=tmp/'vorota',loader3=integration_gate_market)
+                result.append(V.open_pair(s3,s4,bundle_factory=synthetic_bundle,**kw))
+        finally:
+            mp.undo()
+        monkeypatch.setattr(V,'VOROTA',tmp/'vorota.csv')
+        monkeypatch.setattr(R,'CEL',tmp)
+>       assert SV.cmd_svod(path=tmp/'svod44.md')['open']==result[-1]['num']
+
+/tmp/trend44_tests/test_trend_cel44_pipeline.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel_svod.py:224: in cmd_svod
+    text, nums, table = build_svod(reestr, rows, dop, lambda row: L.load_pair(row["num"], row, R.CEL / "vorota"), CL.kr_diss())
+scripts/trend/cel_svod.py:184: in build_svod
+    cnt, bad = sign_rows(reestr, rows)
+scripts/trend/cel_svod.py:167: in sign_rows
+    if has_dev(dev, n):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dev = {'S3-D-N120-MN-L-f0': 0.111, 'S3-D-N120-MN-L-mkt': 0.237, 'S3-D-N120-MN-L-own': 0.084, 'S3-D-N120-MN-LS-f0': -0.645, ...}
+name = 'S4-H4-p40-m3-L-f0+rm63+mf100e50+hDN50+ch126a63wpa504p50top4wS50+dv'
+
+    def has_dev(dev, name):
+        """Есть ли у точки Шарп разработки. Двойник `exd` круга 11 открывается только в воротах и в реестр не входит (`cel_grid11.twin_name`), разработка его не считала — знака разработки нет, в совпадение он не входит. Любая иная точка без строки реестра — ошибка данных (KeyError), не пропуск."""
+        if name in dev:
+            return True
+        if name.endswith("+exd"):
+            return False
+>       raise KeyError(name)
+E       KeyError: 'S4-H4-p40-m3-L-f0+rm63+mf100e50+hDN50+ch126a63wpa504p50top4wS50+dv'
+
+scripts/trend/cel_svod.py:155: KeyError
+=============================== warnings summary ===============================
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: divide by zero encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: overflow encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+test_trend_cel44_pipeline.py: 12 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: invalid value encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: divide by zero encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: overflow encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: invalid value encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_pipeline.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+1 failed, 121 passed, 102 warnings in 24.79s

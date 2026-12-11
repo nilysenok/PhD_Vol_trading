@@ -1,0 +1,41 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_verify_control_preserves_C02_WPA504_instead_of_zero_fallback _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ecc6eb0>
+
+    def test_verify_control_preserves_C02_WPA504_instead_of_zero_fallback(monkeypatch):
+        calls=[]
+        def live(bundle,pt):
+            calls.append(pt.name)
+            if pt.name==G.CONTROL:
+                assert pt.wp_win==504 and pt.wp_level_pct==50
+            else:
+                assert pt.wp_win==0 and pt.wp_level_pct==0
+            assert not pt.q44_kind
+            return control_pair(pt.name)
+        def load(path):return control_pair(Path(path).parent.name,True)
+        monkeypatch.setattr(C.R13,'wides13',live)
+        monkeypatch.setattr(C.R,'load_series',load)
+>       C.verify_control(object())
+
+/tmp/trend44_tests/test_trend_cel44_pipeline.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_tests/old_control_source/cel_cmd44.py:103: in verify_control
+    got=R13.wides13(bundle,probe)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+bundle = <object object at 0x10eb036f0>
+pt = P44(name='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv', strat='S4', fam='G8C', base='S4-H4-p40-m3-L-...kind='', q41_x=0, q41_y=0, q42_kind='', q42_x=0, q42_y=0, q43_kind='', q43_x=0, q43_y=0, q44_kind='', q44_x=0, q44_y=0)
+
+    def live(bundle,pt):
+        calls.append(pt.name)
+        if pt.name==G.CONTROL:
+>           assert pt.wp_win==504 and pt.wp_level_pct==50
+E           AssertionError: assert (0 == 504)
+E            +  where 0 = P44(name='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv', strat='S4', fam='G8C', base='S4-H4-p40-m3-L-...kind='', q41_x=0, q41_y=0, q42_kind='', q42_x=0, q42_y=0, q43_kind='', q43_x=0, q43_y=0, q44_kind='', q44_x=0, q44_y=0).wp_win
+
+/tmp/trend44_tests/test_trend_cel44_pipeline.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_pipeline.py::test_verify_control_preserves_C02_WPA504_instead_of_zero_fallback
+1 failed in 2.10s

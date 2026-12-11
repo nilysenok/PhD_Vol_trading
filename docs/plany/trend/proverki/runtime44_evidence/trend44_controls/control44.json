@@ -1,0 +1,10 @@
+{
+  "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+  "wr_orig": 51.882352941176464,
+  "sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0",
+  "definition": "legacy mean17, inactive ticker0; historical S4x admission floor unchanged",
+  "version": "orig17-calendar-v1",
+  "comparison_name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "comparison_wr_orig": 52.57058823529411,
+  "comparison_sha256": "337390cea7d0f4cbb70ce5d8b7cd741630cf2958ba3aa905087ef7dfb19c7821"
+}

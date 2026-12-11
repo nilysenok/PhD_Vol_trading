@@ -1,0 +1,2755 @@
+{
+  "scope": "schema-only101developmentfiles; no values/rawmarket/U6/model",
+  "files": [
+    {
+      "opening_first": 1,
+      "name": "S4-D-p10-m4-L-own",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-D-p10-m4-L-own/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 3,
+      "name": "S4-G-L",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-G-L/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 4,
+      "name": "S4-H4-p40-m3-L-f0+prof252",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 5,
+      "name": "S4-H4-p40-m3-L-f0+prof252+time20",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252+time20/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 6,
+      "name": "S4-H4-p40-m3-Ibb",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-Ibb/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 7,
+      "name": "S4-Dh-p10-m4-J252",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 8,
+      "name": "S4-H4-p40-m3-L-f0+lm63top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 9,
+      "name": "S4-H4-p40-m3-L-f0+dm3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 10,
+      "name": "S4-H4-p40-m3-L-f0+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 11,
+      "name": "S4-H4-p40-m3-L-f0+lm63top1wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 12,
+      "name": "S4-H4-p40-m3-L-f0+sw200top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sw200top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 13,
+      "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 14,
+      "name": "S4-H1-p200-m4-L-f0+lm63top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 15,
+      "name": "S4-H1-p100-m6-L-f0+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p100-m6-L-f0+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 16,
+      "name": "S4-H1-ensP2-L-f0+lm63top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-ensP2-L-f0+lm63top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 17,
+      "name": "S4-H1-p200-m4-L-f0+cs200top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cs200top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 19,
+      "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 20,
+      "name": "S4-H1-p200-m4-L-f0+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 21,
+      "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 22,
+      "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 23,
+      "name": "S4-H1-p200-m4-L-f0+ev63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+ev63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 24,
+      "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 25,
+      "name": "S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 26,
+      "name": "S4i-H1-p50-m3-L-ev+lm63top3wNu",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4i-H1-p50-m3-L-ev+lm63top3wNu/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 27,
+      "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 28,
+      "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 29,
+      "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 30,
+      "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 31,
+      "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 32,
+      "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 33,
+      "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 34,
+      "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 36,
+      "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 37,
+      "name": "S4-Dh-p10-m4-J252+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 38,
+      "name": "S4-Dh-p10-m4-J252+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": [
+        "scale"
+      ]
+    },
+    {
+      "opening_first": 39,
+      "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 40,
+      "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 41,
+      "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 43,
+      "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 44,
+      "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 45,
+      "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 46,
+      "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 47,
+      "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 48,
+      "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 49,
+      "name": "S4-H1-p200-m4-L-f0+lm63top5wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top5wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 50,
+      "name": "S4-H4-p40-m3-L-f0+lm63top5wiv126+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top5wiv126+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 51,
+      "name": "S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 52,
+      "name": "S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 53,
+      "name": "S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 54,
+      "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 55,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 56,
+      "name": "S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 57,
+      "name": "S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 58,
+      "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 59,
+      "name": "S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 60,
+      "name": "S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 61,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 62,
+      "name": "S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 63,
+      "name": "S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 64,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 66,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+      "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 67,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 68,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 69,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 70,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 71,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 72,
+      "name": "S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 74,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+      "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 75,
+      "name": "S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 76,
+      "name": "S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 77,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 80,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd",
+      "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 81,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 83,
+      "name": "S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 84,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 85,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 90,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 91,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 92,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 96,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 98,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 99,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 101,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 102,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 105,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 106,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 108,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 109,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 110,
+      "name": "S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 111,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+      "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 112,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 113,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 114,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+      "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 115,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 116,
+      "name": "S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 117,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 118,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 119,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 120,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 121,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    },
+    {
+      "opening_first": 122,
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "columns": [
+        "date",
+        "ticker",
+        "pos",
+        "g_close",
+        "g_next",
+        "cost",
+        "entries",
+        "scale"
+      ],
+      "types": {
+        "date": "timestamp[ns]",
+        "ticker": "string",
+        "pos": "double",
+        "g_close": "double",
+        "g_next": "double",
+        "cost": "double",
+        "entries": "double",
+        "scale": "double"
+      },
+      "missing_U6": [],
+      "missing_current44": []
+    }
+  ],
+  "count": 101,
+  "all_U6_schema_valid": true,
+  "schema_variants": [
+    [
+      "date",
+      "ticker",
+      "pos",
+      "g_close",
+      "g_next",
+      "cost",
+      "entries"
+    ],
+    [
+      "date",
+      "ticker",
+      "pos",
+      "g_close",
+      "g_next",
+      "cost",
+      "entries",
+      "scale"
+    ]
+  ]
+}

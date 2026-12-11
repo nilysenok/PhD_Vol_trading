@@ -1,0 +1,102 @@
+FF......                                                                 [100%]
+=================================== FAILURES ===================================
+______ test_accepted_missing_announcement_is_hashable_and_distinct[svod] _______
+
+tmp_path = PosixPath('/private/tmp/test44_metadata_nat_red_tmp/test_accepted_missing_announce0')
+where = 'svod'
+
+    @pytest.mark.parametrize('where',['svod','events'])
+    def test_accepted_missing_announcement_is_hashable_and_distinct(tmp_path,where):
+        missing=known_bundle();known=deepcopy(missing)
+        if where=='svod':
+            missing.svod=accepted_event(pd.NaT)
+            known.svod=accepted_event('2014-12-01')
+        else:
+            missing.mk.ev={'SBER':accepted_event(pd.NaT)}
+            known.mk.ev={'SBER':accepted_event('2014-12-01')}
+>       first=RUN.development_ledger44(missing,missing.mk.rate,tmp_path/'a'/'attempts.jsonl','missing')
+
+/tmp/test44/test_trend_cel44_metadata_nat.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:136: in development_ledger44
+    inputs=input_state44(bundle,rate)
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:85: in input_state44
+    return {'version':U.VERSION,'mode':MODE44,'market_state_sha256':_digest44(state),'report_rate_sha256':_digest44(rate),'accepted_svod_sha256':_digest44(bundle.svod)}
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:76: in _digest44
+    def _digest44(value):return hashlib.sha256(json.dumps(_typed44(value),sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:58: in _typed44
+    if isinstance(value,pd.DataFrame):return ['frame',_typed44(value.index),_typed44(value.columns),[_typed44(value[c]) for c in value.columns]]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:58: in <listcomp>
+    if isinstance(value,pd.DataFrame):return ['frame',_typed44(value.index),_typed44(value.columns),[_typed44(value[c]) for c in value.columns]]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:59: in _typed44
+    if isinstance(value,pd.Series):return ['series',_typed44(value.name),_typed44(value.index),_typed44(value.to_numpy())]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = array(['NaT'], dtype='datetime64[ns]')
+
+    def _typed44(value):
+        """Deterministic typed content, including None/NaN bits; never object repr."""
+        if value is None:return ['none']
+        if isinstance(value,np.ndarray):
+>           if value.dtype.kind=='M' and (np.isnat(value).any() or (value.astype('datetime64[D]')>=np.datetime64('2021-12-31')).any()):raise ValueError('ledger44 unbounded/missing array clock')
+E           ValueError: ledger44 unbounded/missing array clock
+
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:55: ValueError
+_____ test_accepted_missing_announcement_is_hashable_and_distinct[events] ______
+
+tmp_path = PosixPath('/private/tmp/test44_metadata_nat_red_tmp/test_accepted_missing_announce1')
+where = 'events'
+
+    @pytest.mark.parametrize('where',['svod','events'])
+    def test_accepted_missing_announcement_is_hashable_and_distinct(tmp_path,where):
+        missing=known_bundle();known=deepcopy(missing)
+        if where=='svod':
+            missing.svod=accepted_event(pd.NaT)
+            known.svod=accepted_event('2014-12-01')
+        else:
+            missing.mk.ev={'SBER':accepted_event(pd.NaT)}
+            known.mk.ev={'SBER':accepted_event('2014-12-01')}
+>       first=RUN.development_ledger44(missing,missing.mk.rate,tmp_path/'a'/'attempts.jsonl','missing')
+
+/tmp/test44/test_trend_cel44_metadata_nat.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:136: in development_ledger44
+    inputs=input_state44(bundle,rate)
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:85: in input_state44
+    return {'version':U.VERSION,'mode':MODE44,'market_state_sha256':_digest44(state),'report_rate_sha256':_digest44(rate),'accepted_svod_sha256':_digest44(bundle.svod)}
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:76: in _digest44
+    def _digest44(value):return hashlib.sha256(json.dumps(_typed44(value),sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in _typed44
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in <listcomp>
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in _typed44
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in <listcomp>
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in _typed44
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:72: in <listcomp>
+    pairs=[[_typed44(k),_typed44(v)] for k,v in value.items()]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:58: in _typed44
+    if isinstance(value,pd.DataFrame):return ['frame',_typed44(value.index),_typed44(value.columns),[_typed44(value[c]) for c in value.columns]]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:58: in <listcomp>
+    if isinstance(value,pd.DataFrame):return ['frame',_typed44(value.index),_typed44(value.columns),[_typed44(value[c]) for c in value.columns]]
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:59: in _typed44
+    if isinstance(value,pd.Series):return ['series',_typed44(value.name),_typed44(value.index),_typed44(value.to_numpy())]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = array(['NaT'], dtype='datetime64[ns]')
+
+    def _typed44(value):
+        """Deterministic typed content, including None/NaN bits; never object repr."""
+        if value is None:return ['none']
+        if isinstance(value,np.ndarray):
+>           if value.dtype.kind=='M' and (np.isnat(value).any() or (value.astype('datetime64[D]')>=np.datetime64('2021-12-31')).any()):raise ValueError('ledger44 unbounded/missing array clock')
+E           ValueError: ledger44 unbounded/missing array clock
+
+/private/tmp/trend44_impl/scripts/trend/cel_run44.py:55: ValueError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/test44/test_trend_cel44_metadata_nat.py::test_accepted_missing_announcement_is_hashable_and_distinct[svod]
+FAILED ../../../../tmp/test44/test_trend_cel44_metadata_nat.py::test_accepted_missing_announcement_is_hashable_and_distinct[events]
+2 failed, 6 passed in 1.49s

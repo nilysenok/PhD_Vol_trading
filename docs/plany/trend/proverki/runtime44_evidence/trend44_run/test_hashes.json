@@ -1,0 +1,16 @@
+{
+  "/tmp/test44/test_trend_cel44_manifest_collision.py": "f0b174682c29ef7b1f3560f2e9ccbdbeaf2e1574d90f45735c38cbfc63b7c1a6",
+  "/tmp/test44/test_trend_cel44_metadata_nat.py": "611003818647e7b1bce70009c2225417fa3cfbe043c0c1633411102eb4f1a4a0",
+  "/tmp/test44/test_trend_cel44_mutation_guard.py": "aaca01894ad145ad734ad4e3495e9f1686c2f5d735deb74c056a3985c4fcbf38",
+  "/tmp/test44/test_trend_cel44_unit_behavior.py": "587842794f14fd1358179fa005302f284be39010da5e430d66651d94156a9150",
+  "/tmp/test44/test_trend_cel44_unit_contract.py": "f9a1723737b673f9f453c883fda260418fb0166accbd7176fdcfa79cd1cd99a0",
+  "/tmp/test44/test_trend_cel44_unit_ledger.py": "7c8b5cf95c781a2bc5ec01509468cc5fe95ecc4fac24f9db2885728870c66d72",
+  "/tmp/trend44_tests/adapter44.py": "35e9a545c5a6d5bc2033ee2121f87f46e8de5c8391f7b47d09ccbf6c3d6fded9",
+  "/tmp/trend44_tests/fixtures44.py": "cc8294fc891c07cc302b98b4d46774796ef3986671c2cc6451b2d4cfeef3c5ee",
+  "/tmp/trend44_tests/oracle44.py": "429d46f4b39a082915ff77b9eb37aa57769c47f20c3cd698ed9c329aa21b082a",
+  "/tmp/trend44_tests/test_trend_cel44_features.py": "35c014745453cb58409e3ad2b47962048acdc1552e16dab0b2c54d7625838860",
+  "/tmp/trend44_tests/test_trend_cel44_grid_selection.py": "5a56d7964e967675a3eaf444be0c01896ae61a7c7455420aa23b17eea301443c",
+  "/tmp/trend44_tests/test_trend_cel44_oracle_known.py": "977865c5c259bc53d2236a027657ad9619cf956e95e640af97188080bdc9686e",
+  "/tmp/trend44_tests/test_trend_cel44_phase_rank.py": "e44a8196ca213a139ab51f570c00dc8241649ee0d844cb0f9dc39e549f13d444",
+  "/tmp/trend44_tests/test_trend_cel44_pipeline.py": "24781a247a1b70e8e12db4df8fc8cab335281bad7d7db0929287a975de56b9d1"
+}

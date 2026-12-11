@@ -1,0 +1,11 @@
+--- /tmp/trend44_admit/representation_beforefix/own44_metrics.py	2026-12-11 05:39:19
++++ /tmp/trend44_admit/own44_metrics.py	2026-12-11 05:39:30
+@@ -47,7 +47,7 @@
+     ret252=float(np.mean([p['ret252'] for p in per]));factor=float(np.mean([p['sessions'] for p in per]))/252/7
+     return {'sharpe':round(sh,3),'sharpe_exact':sh,'orig17':float(np.mean([p['wr'] for p in per])),
+             'active':float(np.mean(active)) if active else 0.,'without_lt30':float(np.mean(large)) if large else None,
+-            'calendar_income_legacy':float(f'{ret252*factor:.10g}') if key=='full' else None,
++            'calendar_income_legacy':float(f'{float(f"{ret252:.10g}")*factor:.10g}') if key=='full' else None,
+             'ret252':ret252,'dd':float(np.mean([p['dd'] for p in per])),'expo':float(np.mean([p['expo'] for p in per])),
+             'per_ticker':per,'rate_first':float(rr[0]),'rate_last':float(rr[-1]),'n_sessions':len(ds)}
+ 

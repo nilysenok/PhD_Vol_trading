@@ -1,0 +1,11 @@
+MARKED TRANSCRIPTION FROM PARENT TOOL RESULT; NOT AN ACTUAL CAPTURED LOG.
+Parent reported exec_command exit1. No separate stderr log existed.
+
+runner.py77 main -> line44:
+manifest=json.loads((HERE/'MANIFEST.json').read_text());frozen(manifest);input_stats(manifest)
+-> line13:
+if sha(p)!=h:raise RuntimeError('Frozen bytes changed: '+p)
+RuntimeError: Frozen bytes changed: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md
+
+Parent test -d /tmp/trend44_smoke exited1: no output stage directory.
+Before data/model imports. Engineering preflight attempt, scientific44=0.

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/trend44_admit/proverka44.py", line 213, in <module>
+    run(args.output)
+  File "/tmp/trend44_admit/proverka44.py", line 184, in run
+    audit=A.audit(rate);selected=audit['selected']['G44C']
+  File "/private/tmp/trend44_admit/saved44.py", line 99, in audit
+    if error>=1e-8:raise ValueError('aggregate/sidecar mismatch '+str(error))
+ValueError: aggregate/sidecar mismatch 1.000000082740371e-08

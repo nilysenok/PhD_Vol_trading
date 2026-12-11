@@ -1,0 +1,85 @@
+{
+  "largest": [
+    {
+      "num": 2558,
+      "name": "S4-H4-p40-m3-L-f0+gbr2q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "field": "registry.ret_k",
+      "own": 17.67118279,
+      "own_repr": "17.67118279",
+      "saved": 17.67118278,
+      "rawCSV": "17.67118278",
+      "difference": 1.000000082740371e-08,
+      "abs_difference": 1.000000082740371e-08
+    },
+    {
+      "num": 2560,
+      "name": "S4-H4-p40-m3-L-f0+gbr4q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "field": "registry.ret_k",
+      "own": 19.24802137,
+      "own_repr": "19.24802137",
+      "saved": 19.24802136,
+      "rawCSV": "19.24802136",
+      "difference": 1.000000082740371e-08,
+      "abs_difference": 1.000000082740371e-08
+    },
+    {
+      "num": 2573,
+      "name": "S4-H4-p40-m3-L-f0+gbr4q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "field": "registry.ret_k",
+      "own": 10.03292964,
+      "own_repr": "10.03292964",
+      "saved": 10.03292965,
+      "rawCSV": "10.03292965",
+      "difference": -9.99999905104687e-09,
+      "abs_difference": 9.99999905104687e-09
+    },
+    {
+      "num": 2554,
+      "name": "S4-H4-p40-m3-L-f0+rm63+mf100e50+hDN50+ch126a63wpa504p50top4wS50+dv",
+      "field": "registry.ret_k",
+      "own": 18.1948344,
+      "own_repr": "18.1948344",
+      "saved": 18.19483441,
+      "rawCSV": "18.19483441",
+      "difference": -9.999997274690031e-09,
+      "abs_difference": 9.999997274690031e-09
+    },
+    {
+      "num": 2557,
+      "name": "S4-H4-p40-m3-L-f0+rm126+mf100e50+hDN50+ch126a63wpa504p50top5wS50+dv",
+      "field": "registry.ret_k",
+      "own": 19.08974913,
+      "own_repr": "19.08974913",
+      "saved": 19.08974914,
+      "rawCSV": "19.08974914",
+      "difference": -9.999997274690031e-09,
+      "abs_difference": 9.999997274690031e-09
+    }
+  ],
+  "affected_points": [
+    {
+      "num": 2558,
+      "name": "S4-H4-p40-m3-L-f0+gbr2q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "ret252_own": 17.667058823529413,
+      "ret252_rawCSV": "17.66705882",
+      "ret252_serialized10g": 17.66705882,
+      "calendar_factor": 1.000233426704015,
+      "calendar_own": 17.67118279,
+      "calendar_serialize_before_factor": 17.67118278,
+      "calendar_rawCSV": "17.67118278",
+      "calendar_sidecar_rawCSV": "17.671182779999999"
+    },
+    {
+      "num": 2560,
+      "name": "S4-H4-p40-m3-L-f0+gbr4q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "ret252_own": 19.243529411764705,
+      "ret252_rawCSV": "19.24352941",
+      "ret252_serialized10g": 19.24352941,
+      "calendar_factor": 1.000233426704015,
+      "calendar_own": 19.24802137,
+      "calendar_serialize_before_factor": 19.24802136,
+      "calendar_rawCSV": "19.24802136",
+      "calendar_sidecar_rawCSV": "19.248021359999999"
+    }
+  ]
+}

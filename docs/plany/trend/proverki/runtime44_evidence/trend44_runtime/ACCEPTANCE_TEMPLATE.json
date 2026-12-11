@@ -1,0 +1,9 @@
+{
+  "accepted_old_unit_contract": true,
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "authorized_stage": "PARENT_MUST_SET_ONE_STAGE",
+  "source44_patch_sha256": "8fc1af6b2f2fda0af488e2b732ff58a46383707b94a01993b10afb6cadbbd3be",
+  "evidence_path": "PARENT_APPROVED_EVIDENCE_PATH",
+  "evidence_sha256": "PARENT_APPROVED_EVIDENCE_SHA256",
+  "authorized_by": "PARENT_EXPLICIT_STAGE_GO"
+}

@@ -4,6 +4,33 @@
 
 ## Восстановление сессии 10.12.2026
 
+### Текущий статус — ROOT44 установлен,174/check зелёные
+
+После verified123/report commita43dd3d3b parent установил source12,
+canonicaltests16/archive40Python exact reviewed tools patches.
+Before45568/after-source/data-apply/verify_after44 exit0, manifestc068…:
+registry2553→2577 oneappend24,oldprefix/6controls/layout/gate123 preserved,
+CAP44historical122; старыеPINS не перепинивались. Source12 FILES04eb…
+exact;архив257artifacts exact. Transfer не запускалмодели/новыеворота.
+
+Canonicaltests61728:174passed174.81s,includingformerlydeferredfullcopy,
+0newskip;CHECK11312exit0:123OK;original17check0. SVOD21948/ITOG3 53296
+обновлены послеappend. ROOT44 пока не закоммичен; следующий шаг —
+commit scoped transfer/freshreports/checkpoint, затем full branch.
+G7_44 OPEN до полноценного terminal full после source44;
+1812+4старогоROOT43 не заменяют новый full. Candidate44 НЕоткрыт.
+
+Best122 всё ещёoriginal17 .755015%,7из8;43candidate123 хуже2.073473%.
+Counts:ROOT2577+исторические80=2657,pending44 больше нет;
+номерных123+2старыхпросмотра,N2782,sign107/138. DSRbest122fullN
+S3/S4.095788/.130616. Финансовыеформулы не менялись.
+
+До freeze нового full планируется prereg45 из неизменённойсетки
+/tmp/trend45_design/CARD45_READY.md (draftсоздан доopen123), отдельным
+коммитом ДОлюбогоcode/count45. Он не должен задержать full44 иgate124.
+Код45 толькоTMP, ROOT45неустанавливать до решения по44. Подсчёты45
+разрешать отдельно и лишь в свободном издвухCPUслоте. До preregГОнет.
+
 ### Текущий статус 11.12.2026 — открытие123 проверено, следующий44
 
 Публичное123 завершено10290 exit0 ПОСЛЕ propusk commitada63644b

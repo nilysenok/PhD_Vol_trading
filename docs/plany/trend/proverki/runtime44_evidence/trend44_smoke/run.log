@@ -1,0 +1,3 @@
+LOAD development only
+SMOKE G44A01+dv IRAO P&L only; unchanged global17 rank/WPA/allocation inputs
+STAGE COMPLETE; STOP smoke

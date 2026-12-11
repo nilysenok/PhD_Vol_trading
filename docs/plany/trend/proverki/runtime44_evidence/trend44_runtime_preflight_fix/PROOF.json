@@ -1,0 +1,24 @@
+{
+  "original_pins": 415,
+  "old_pins_unchanged": 414,
+  "changed_old_pins": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+      "before_sha256": "7e52626a101d6fb319cfaade9f3a60c45d29454416e3676a2906f85205d73a05",
+      "after_sha256": "77cd4539e4b5b9f570ee59a3a3e37882c04fcae7b24825e5b2b602880daf289e"
+    }
+  ],
+  "commit": "3eefa4637764d739544785cea81ba1391960be6d",
+  "commit_changed_paths": [
+    "docs/plany/trend/PEREDACHA.md"
+  ],
+  "historical_doc_commit": "3ac892090",
+  "doc_only_inserted_lines": 31,
+  "no_deleted_or_modified_old_doc_lines": true,
+  "runner_byte_exact": true,
+  "body_byte_exact": true,
+  "source12_unchanged": true,
+  "amended_manifest_sha256": "1cb29eadc01e605adac5f76b4eb2b273ff66f9dbbcfb7af6778d656521a97006",
+  "scientific_models44_started": 0,
+  "actual_stage_launched_by_author": false
+}

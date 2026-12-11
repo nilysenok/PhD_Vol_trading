@@ -1,0 +1,52 @@
+{
+  "count": 101,
+  "all_U6_schema_valid": true,
+  "first_current_incompatible": {
+    "opening_first": 1,
+    "name": "S4-D-p10-m4-L-own",
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-D-p10-m4-L-own/daily.parquet",
+    "columns": [
+      "date",
+      "ticker",
+      "pos",
+      "g_close",
+      "g_next",
+      "cost",
+      "entries"
+    ],
+    "types": {
+      "date": "timestamp[ns]",
+      "ticker": "string",
+      "pos": "double",
+      "g_close": "double",
+      "g_next": "double",
+      "cost": "double",
+      "entries": "double"
+    },
+    "missing_U6": [],
+    "missing_current44": [
+      "scale"
+    ]
+  },
+  "schema_variants": [
+    [
+      "date",
+      "ticker",
+      "pos",
+      "g_close",
+      "g_next",
+      "cost",
+      "entries"
+    ],
+    [
+      "date",
+      "ticker",
+      "pos",
+      "g_close",
+      "g_next",
+      "cost",
+      "entries",
+      "scale"
+    ]
+  ]
+}

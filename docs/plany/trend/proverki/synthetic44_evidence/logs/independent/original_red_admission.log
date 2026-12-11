@@ -1,0 +1,184 @@
+FFFFFFFFFF.....                                                          [100%]
+=================================== FAILURES ===================================
+________ test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe] _________
+
+column = 'sharpe', bad = nan
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_______ test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe_h1] _______
+
+column = 'sharpe_h1', bad = nan
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_______ test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe_h2] _______
+
+column = 'sharpe_h2', bad = nan
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_________ test_nonfinite_metric_cannot_silently_be_admitted[nan-ret_k] _________
+
+column = 'ret_k', bad = nan
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+__________ test_nonfinite_metric_cannot_silently_be_admitted[nan-wr] ___________
+
+column = 'wr', bad = nan
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                   True\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+________ test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe] _________
+
+column = 'sharpe', bad = inf
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_______ test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe_h1] _______
+
+column = 'sharpe_h1', bad = inf
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_______ test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe_h2] _______
+
+column = 'sharpe_h2', bad = inf
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+_________ test_nonfinite_metric_cannot_silently_be_admitted[inf-ret_k] _________
+
+column = 'ret_k', bad = inf
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                  False\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+__________ test_nonfinite_metric_cannot_silently_be_admitted[inf-wr] ___________
+
+column = 'wr', bad = inf
+
+    @pytest.mark.parametrize('column',['sharpe','sharpe_h1','sharpe_h2','ret_k','wr'])
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    def test_nonfinite_metric_cannot_silently_be_admitted(column,bad):
+        df=rows();df.loc[0,column]=bad
+        try:
+            out=SEL.selection44(df,FLOOR)
+        except (ValueError,TypeError):
+            return
+>       assert not out.iloc[0].eligible
+E       assert not np.True_
+E        +  where np.True_ = num                                                                 1\nname                S4-H4-p40-m3-L-f0+rm63+mf100...                      True\norig_goals_met                                                   True\nName: 0, dtype: object.eligible
+
+/tmp/trend44_tests/test_trend_cel44_grid_selection.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe_h1]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[nan-sharpe_h2]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[nan-ret_k]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[nan-wr]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe_h1]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[inf-sharpe_h2]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[inf-ret_k]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_grid_selection.py::test_nonfinite_metric_cannot_silently_be_admitted[inf-wr]
+10 failed, 5 passed in 2.08s

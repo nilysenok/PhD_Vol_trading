@@ -1,0 +1,14 @@
+{
+  "verdict": "ADMIT DEVELOPMENT ONLY",
+  "candidate": "S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "diff": {
+    "P": 0.0,
+    "G": 0.0,
+    "Gn": 0.0,
+    "C": 8.673617379884035e-19,
+    "E": 0.0,
+    "M": 0.0,
+    "scale": 0.0
+  },
+  "leverage": 1.0
+}

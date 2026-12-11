@@ -1,0 +1,32 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_known_registry_two_stage_serialization[17.667058823529413-1.000233426704015-17.67118278-17.6711828] _
+
+ret252 = 17.667058823529413, factor = 1.000233426704015, saved = 17.67118278
+wrong = 17.6711828
+
+    @pytest.mark.parametrize('ret252,factor,saved,wrong',CASES)
+    def test_known_registry_two_stage_serialization(ret252,factor,saved,wrong):
+        assert float('%.10g'%(float('%.10g'%ret252)*factor))==saved
+>       assert projection(ret252,factor)==saved
+E       assert 17.67118279 == 17.67118278
+E        +  where 17.67118279 = projection(17.667058823529413, 1.000233426704015)
+
+/tmp/trend44_admit/investigation/test_calendar_projection.py:21: AssertionError
+_ test_known_registry_two_stage_serialization[19.243529411764705-1.000233426704015-19.24802136-19.24802138] _
+
+ret252 = 19.243529411764705, factor = 1.000233426704015, saved = 19.24802136
+wrong = 19.24802138
+
+    @pytest.mark.parametrize('ret252,factor,saved,wrong',CASES)
+    def test_known_registry_two_stage_serialization(ret252,factor,saved,wrong):
+        assert float('%.10g'%(float('%.10g'%ret252)*factor))==saved
+>       assert projection(ret252,factor)==saved
+E       assert 19.24802137 == 19.24802136
+E        +  where 19.24802137 = projection(19.243529411764705, 1.000233426704015)
+
+/tmp/trend44_admit/investigation/test_calendar_projection.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_admit/investigation/test_calendar_projection.py::test_known_registry_two_stage_serialization[17.667058823529413-1.000233426704015-17.67118278-17.6711828]
+FAILED ../../../../tmp/trend44_admit/investigation/test_calendar_projection.py::test_known_registry_two_stage_serialization[19.243529411764705-1.000233426704015-19.24802136-19.24802138]
+2 failed, 2 passed in 0.02s

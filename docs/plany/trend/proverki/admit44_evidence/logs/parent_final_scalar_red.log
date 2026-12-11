@@ -1,0 +1,49 @@
+FF..F.....                                                               [100%]
+=================================== FAILURES ===================================
+_ test_known_registry_two_stage_serialization[17.667058823529413-1.000233426704015-17.67118278-17.6711828] _
+
+ret252 = 17.667058823529413, factor = 1.000233426704015, saved = 17.67118278
+wrong = 17.6711828
+
+    @pytest.mark.parametrize('ret252,factor,saved,wrong',CASES)
+    def test_known_registry_two_stage_serialization(ret252,factor,saved,wrong):
+        assert float('%.10g'%(float('%.10g'%ret252)*factor))==saved
+>       assert projection(ret252,factor)==saved
+E       assert 17.67118279 == 17.67118278
+E        +  where 17.67118279 = projection(17.667058823529413, 1.000233426704015)
+
+/tmp/trend44_admit/investigation/test_calendar_projection.py:21: AssertionError
+_ test_known_registry_two_stage_serialization[19.243529411764705-1.000233426704015-19.24802136-19.24802138] _
+
+ret252 = 19.243529411764705, factor = 1.000233426704015, saved = 19.24802136
+wrong = 19.24802138
+
+    @pytest.mark.parametrize('ret252,factor,saved,wrong',CASES)
+    def test_known_registry_two_stage_serialization(ret252,factor,saved,wrong):
+        assert float('%.10g'%(float('%.10g'%ret252)*factor))==saved
+>       assert projection(ret252,factor)==saved
+E       assert 19.24802137 == 19.24802136
+E        +  where 19.24802137 = projection(19.243529411764705, 1.000233426704015)
+
+/tmp/trend44_admit/investigation/test_calendar_projection.py:21: AssertionError
+______________ test_ret_k_wrong_quantized_token_is_rejected[1--1] ______________
+
+sign = -1, quanta = 1
+
+    @pytest.mark.parametrize('sign',[-1,1])
+    @pytest.mark.parametrize('quanta',[1,2])
+    def test_ret_k_wrong_quantized_token_is_rejected(sign,quanta):
+        expected=18.19483441
+        stored=float(Decimal('18.19483441')+sign*quanta*Decimal('0.00000001'))
+        assert ('%.10g'%expected)!=('%.10g'%stored)
+>       assert not accepts(expected,stored),('wrong calendar token admitted',expected,stored,stored-expected)
+E       AssertionError: ('wrong calendar token admitted', 18.19483441, 18.1948344, -9.999997274690031e-09)
+E       assert not True
+E        +  where True = accepts(18.19483441, 18.1948344)
+
+/tmp/trend44_admit/investigation/test_ret_k_token.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_admit/investigation/test_calendar_projection.py::test_known_registry_two_stage_serialization[17.667058823529413-1.000233426704015-17.67118278-17.6711828]
+FAILED ../../../../tmp/trend44_admit/investigation/test_calendar_projection.py::test_known_registry_two_stage_serialization[19.243529411764705-1.000233426704015-19.24802136-19.24802138]
+FAILED ../../../../tmp/trend44_admit/investigation/test_ret_k_token.py::test_ret_k_wrong_quantized_token_is_rejected[1--1]
+3 failed, 7 passed in 0.03s

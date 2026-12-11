@@ -1,0 +1,158 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_manifest_changes_for_each_supplied_effective_input[ref_idx] _______
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each0')
+field = 'ref_idx'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: ref_idx
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d56b50>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d56d60>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+_______ test_manifest_changes_for_each_supplied_effective_input[ref_own] _______
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each1')
+field = 'ref_own'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: ref_own
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d568e0>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d56e80>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+_________ test_manifest_changes_for_each_supplied_effective_input[cal] _________
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each2')
+field = 'cal'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: cal
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d70850>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110dda370>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+_______ test_manifest_changes_for_each_supplied_effective_input[bar_cal] _______
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each3')
+field = 'bar_cal'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: bar_cal
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110ddaaf0>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110e292b0>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+________ test_manifest_changes_for_each_supplied_effective_input[fown] _________
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each4')
+field = 'fown'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: fown
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110db5460>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110dda3a0>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+________ test_manifest_changes_for_each_supplied_effective_input[fmkt] _________
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each5')
+field = 'fmkt'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: fmkt
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x10acfbb80>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x10f90bfd0>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+_____ test_manifest_changes_for_each_supplied_effective_input[market_rate] _____
+
+tmp_path = PosixPath('/private/tmp/test44_manifest_red_tmp/test_manifest_changes_for_each6')
+field = 'market_rate'
+
+    @pytest.mark.parametrize('field',['ref_idx','ref_own','cal','bar_cal','fown','fmkt','market_rate'])
+    def test_manifest_changes_for_each_supplied_effective_input(tmp_path,field):
+        original=known_bundle();changed=deepcopy(original)
+        change_one(changed,field)
+        # Reporting RF is fixed independently of the changed market-effective RF.
+        report_rate=original.mk.rate.copy()
+        first=RUN.development_ledger44(original,report_rate,tmp_path/'a'/'attempts.jsonl','known-a')
+        second=RUN.development_ledger44(changed,report_rate,tmp_path/'b'/'attempts.jsonl','known-b')
+        assert first.sourceSHA==second.sourceSHA
+>       assert first.inputSHA!=second.inputSHA, 'omitted effective input collision: '+field
+E       AssertionError: omitted effective input collision: market_rate
+E       assert '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' != '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90'
+E        +  where '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d9e9d0>.inputSHA
+E        +  and   '56886c3d08dbd932da5f833fe423adf71fe3a8e4bca58417028a9a7e431cbd90' = <cel_run44.AttemptLedger44 object at 0x110d9ef40>.inputSHA
+
+/tmp/test44/test_trend_cel44_manifest_collision.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[ref_idx]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[ref_own]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[cal]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[bar_cal]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[fown]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[fmkt]
+FAILED ../../../../tmp/test44/test_trend_cel44_manifest_collision.py::test_manifest_changes_for_each_supplied_effective_input[market_rate]
+7 failed in 1.59s

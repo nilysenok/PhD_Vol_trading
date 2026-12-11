@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_grid11 as G11  # noqa: E402
 import cel_grid12 as G12  # noqa: E402
 import cel_grid13 as G13  # noqa: E402
-import cel_grid43 as G43  # noqa: E402                                           # Л70: точки кругов 1–37 (`all_by_name37`)
+import cel_grid44 as G44  # noqa: E402                                           # Л70: точки кругов 1–37 (`all_by_name37`)
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_run as R  # noqa: E402
@@ -26,7 +26,7 @@ import cel_run9 as R9  # noqa: E402
 
 NAME = "vorota_bd.csv"
 HEAD = KAL.HEAD + ["S3_base", "S4_base"]
-FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG", "JA", "JB", "JC", "JD", "JE", "KA", "KB", "KC", "KD", "KE", "LA", "LB", "LC", "LD", "LE", "MA", "MB", "MC", "MD", "MAu", "NA", "NB", "NC", "ND", "PA", "PB", "PC", "QA", "QB", "QC", "QD", "RA", "RB", "RC", "SA", "SB", "SC", "TA", "TB", "TC", "UA", "UB", "UC", "VA", "VB", "VC", "WA", "WB", "WC", "XA", "XB", "XC", "YA", "YB", "YC", "ZA", "ZB", "ZC", "A1A", "A1B", "A1C", "B2A", "B2B", "B2C", "C3A", "C3B", "C3C", "D4A", "D4B", "D4C", "E5A", "E5B", "E5C", "F6A", "F6B", "F6C", "G7A", "G7B", "G7C", "G8A", "G8B", "G8C", "G9A", "G9B", "G9D", "G40A", "G40B", "G40C", "G41A", "G41B", "G41C", "G42A", "G42B", "G42C", "G43A", "G43B", "G43C")          # семейства кругов 9–37 с дивидендами (CD — внутридневные правила без дивидендов)
+FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG", "JA", "JB", "JC", "JD", "JE", "KA", "KB", "KC", "KD", "KE", "LA", "LB", "LC", "LD", "LE", "MA", "MB", "MC", "MD", "MAu", "NA", "NB", "NC", "ND", "PA", "PB", "PC", "QA", "QB", "QC", "QD", "RA", "RB", "RC", "SA", "SB", "SC", "TA", "TB", "TC", "UA", "UB", "UC", "VA", "VB", "VC", "WA", "WB", "WC", "XA", "XB", "XC", "YA", "YB", "YC", "ZA", "ZB", "ZC", "A1A", "A1B", "A1C", "B2A", "B2B", "B2C", "C3A", "C3B", "C3C", "D4A", "D4B", "D4C", "E5A", "E5B", "E5C", "F6A", "F6B", "F6C", "G7A", "G7B", "G7C", "G8A", "G8B", "G8C", "G9A", "G9B", "G9D", "G40A", "G40B", "G40C", "G41A", "G41B", "G41C", "G42A", "G42B", "G42C", "G43A", "G43B", "G43C", "G44A", "G44B", "G44C")          # семейства кругов 9–37 с дивидендами (CD — внутридневные правила без дивидендов)
 
 
 def div_base(pt):
@@ -41,7 +41,7 @@ def no_div_market(mk):
 
 def base_wides(bundle, pt):
     """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
-    return R13.wides13(bundle, G43.all_by_name43()[pt.base])
+    return R13.wides13(bundle, G44.all_by_name44()[pt.base])
 
 
 def credit_wides(bundle, pt, wc, wn):
@@ -72,7 +72,7 @@ def save_extra(bundle, pt, wc, wn, outdir, win):
 
 def bd_names(row):
     """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
-    pts = G43.all_by_name43()
+    pts = G44.all_by_name44()
     base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
     return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
 
@@ -126,6 +126,3 @@ def check_bd(vorota, bdfile, kr):
     if [(r["num"], r["period"]) for r in got] != [(r["num"], r["period"]) for r in want]:
         return [f"vorota_bd.csv: строки {len(got)} не равны ожидаемым {len(want)} (три на открытие с дивидендной точкой)"]
     return [f"vorota_bd.csv: открытие {g['num']} {g['period']} {c}: {g[c]} != {x[c]}" for g, x in zip(got, want) for c in HEAD if not KC.close(g[c], x[c])]
-
-
-

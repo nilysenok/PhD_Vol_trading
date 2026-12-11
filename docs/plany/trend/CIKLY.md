@@ -154,7 +154,7 @@ independent/full/propusk — commit184575286; original17 best122,
 ```
 Круг Новых ROOTреестр Попыток Новых открытий
 43      24      2553    2633  1, открытие123
-44   24TMP      2553    2657  0, допускC63q75
+44      24      2577    2657  0, допускC63q75
 ```
 
 43: data-only units до моделей, один AFLT smoke с GLOBAL17 reference,
@@ -167,12 +167,16 @@ canonicalCHECK58452=122OK; full ROOT43 retry26829 завершён0:
 1812passed4старыхskip/83files/1816unique/триactualcodes0,
 4386protected/source/data/tests afterexact. G6 закрыт, G7 postopen pending.
 
-44: source12 и24development points пока толькоTMP, ROOT не установлен.
+44: source12/tests16/archive257 установлены canonical exact-transfer,
+registry2553prefix preserved→2577.174newtests61728 включаяfullcopy0,
+CHECK11312=123OK,original17check0. Full branch послеsource44 OPEN.
 UTCledger24distinct started/completed, безblocked. Own C63q75+parent
 result2519775e… BYTE-EXACT;development-only,остальные23saved audit.
 До открытия123 оформлена одна exact строка пропуска P43;
 prepass5820 authenticfull+18admissionproof clean exit0 до lifecycle edits.
 Никакие новые2022 данные до pass-commit/finalfreeze не читались.
+После переноса44 публичногоcandidate44 ещёнебыло; totalattempts2657
+теперь ROOT2577+80 безpending44. Новый full обязателен до gate44.
 Public123+CHECK+original17+postproofPASS; независимый own+parent
 c6a80214… exact, futureprefix0. OTCHET43/source savedreport parentexact.
 

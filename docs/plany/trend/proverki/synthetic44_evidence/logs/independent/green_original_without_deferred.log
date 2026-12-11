@@ -1,0 +1,162 @@
+........................................................................ [ 59%]
+......................FFF........................                        [100%]
+=================================== FAILURES ===================================
+______ test_real_allocator_wiring_N_changes_ticker_days_not_only_scale[4] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11109b130>
+places = 4
+
+    @pytest.mark.parametrize('places',[4,5])
+    def test_real_allocator_wiring_N_changes_ticker_days_not_only_scale(monkeypatch,places):
+        ALLOC,mk,calls=controlled_allocator(monkeypatch)
+>       pos=ALLOC.positions25(mk,G.make44('G44A',places,126),{})
+
+/tmp/trend44_tests/test_trend_cel44_phase_rank.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:159: in positions25
+    tk, keys, grid, held, mul = held_grid25(mk, pt, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:145: in held_grid25
+    order, mi, ok, _ = ranks25(mk, pt, grid, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:106: in ranks25
+    keys, _, order, ok = review25(mk, pt, cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mk = namespace(bars={'D': {'AFLT': namespace(c=array([100.        , 100.15503876, 100.31007752, 100.46511628,
+       100.62...   '2017-05-05', '2017-05-06', '2017-05-07', '2017-05-08',
+       '2017-05-09', '2017-05-10'], dtype='datetime64[D]')})
+pt = P44(name='S4-H4-p40-m3-L-f0+rm126+mf100e50+hDN50+ch126a63wpa504p50top4wS50+dv', strat='S4', fam='G44A', base='S4-H4-p4...', q41_x=0, q41_y=0, q42_kind='', q42_x=0, q42_y=0, q43_kind='', q43_x=0, q43_y=0, q44_kind='rank', q44_x=4, q44_y=126)
+cache = {}
+
+    def review25(mk, pt, cache=None):
+        """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре); cache — кэш состояний (нужен точкам круга 37 с `wp`)."""
+        nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+        if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
+            import cel_sel37
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                wp = cel_sel44.wp_series44(mk, pt, cache)
+            else:
+                wp = cel_sel37.wp_series(mk, pt, cache)
+        flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
+        for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
+            if getattr(pt, "wp_win", 0):
+                import cel_sel38
+                v = cel_sel38.wp_values(wp, f, pt)
+            else:
+                v = cel_sel37.wp_values(wp, f) if wp is not None else None
+            unit = None
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                import cel_unit44
+                unit = cel_unit44.review_quality44(mk, pt, f, wp)
+>               score = cel_sel44.scores44(mk, pt, f, unit['level'])
+E               TypeError: <lambda>() takes 3 positional arguments but 4 were given
+
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:78: TypeError
+______ test_real_allocator_wiring_N_changes_ticker_days_not_only_scale[5] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110fcd310>
+places = 5
+
+    @pytest.mark.parametrize('places',[4,5])
+    def test_real_allocator_wiring_N_changes_ticker_days_not_only_scale(monkeypatch,places):
+        ALLOC,mk,calls=controlled_allocator(monkeypatch)
+>       pos=ALLOC.positions25(mk,G.make44('G44A',places,126),{})
+
+/tmp/trend44_tests/test_trend_cel44_phase_rank.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:159: in positions25
+    tk, keys, grid, held, mul = held_grid25(mk, pt, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:145: in held_grid25
+    order, mi, ok, _ = ranks25(mk, pt, grid, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:106: in ranks25
+    keys, _, order, ok = review25(mk, pt, cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mk = namespace(bars={'D': {'AFLT': namespace(c=array([100.        , 100.15503876, 100.31007752, 100.46511628,
+       100.62...   '2017-05-05', '2017-05-06', '2017-05-07', '2017-05-08',
+       '2017-05-09', '2017-05-10'], dtype='datetime64[D]')})
+pt = P44(name='S4-H4-p40-m3-L-f0+rm126+mf100e50+hDN50+ch126a63wpa504p50top5wS50+dv', strat='S4', fam='G44A', base='S4-H4-p4...', q41_x=0, q41_y=0, q42_kind='', q42_x=0, q42_y=0, q43_kind='', q43_x=0, q43_y=0, q44_kind='rank', q44_x=5, q44_y=126)
+cache = {}
+
+    def review25(mk, pt, cache=None):
+        """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре); cache — кэш состояний (нужен точкам круга 37 с `wp`)."""
+        nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+        if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
+            import cel_sel37
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                wp = cel_sel44.wp_series44(mk, pt, cache)
+            else:
+                wp = cel_sel37.wp_series(mk, pt, cache)
+        flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
+        for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
+            if getattr(pt, "wp_win", 0):
+                import cel_sel38
+                v = cel_sel38.wp_values(wp, f, pt)
+            else:
+                v = cel_sel37.wp_values(wp, f) if wp is not None else None
+            unit = None
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                import cel_unit44
+                unit = cel_unit44.review_quality44(mk, pt, f, wp)
+>               score = cel_sel44.scores44(mk, pt, f, unit['level'])
+E               TypeError: <lambda>() takes 3 positional arguments but 4 were given
+
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:78: TypeError
+______ test_real_allocator_wiring_B_latch_removes_real_days_before_seats _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x113725250>
+
+    def test_real_allocator_wiring_B_latch_removes_real_days_before_seats(monkeypatch):
+        ALLOC,mk,calls=controlled_allocator(monkeypatch)
+>       pos=ALLOC.positions25(mk,G.make44('G44B',2,50),{})
+
+/tmp/trend44_tests/test_trend_cel44_phase_rank.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:159: in positions25
+    tk, keys, grid, held, mul = held_grid25(mk, pt, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:145: in held_grid25
+    order, mi, ok, _ = ranks25(mk, pt, grid, cache)
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:106: in ranks25
+    keys, _, order, ok = review25(mk, pt, cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mk = namespace(bars={'D': {'AFLT': namespace(c=array([100.        , 100.15503876, 100.31007752, 100.46511628,
+       100.62...   '2017-05-05', '2017-05-06', '2017-05-07', '2017-05-08',
+       '2017-05-09', '2017-05-10'], dtype='datetime64[D]')})
+pt = P44(name='S4-H4-p40-m3-L-f0+gbr2q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv', strat='S4', fam='G44B', base='S4-H4-...q41_x=0, q41_y=0, q42_kind='', q42_x=0, q42_y=0, q43_kind='', q43_x=0, q43_y=0, q44_kind='giveback', q44_x=2, q44_y=50)
+cache = {}
+
+    def review25(mk, pt, cache=None):
+        """Отбор по месяцам: (ключи, первые сессии, места по рангу [периодов × 17] (−1 — нет), ok — условие `a63` на пересмотре); cache — кэш состояний (нужен точкам круга 37 с `wp`)."""
+        nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
+        if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
+            import cel_sel37
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                wp = cel_sel44.wp_series44(mk, pt, cache)
+            else:
+                wp = cel_sel37.wp_series(mk, pt, cache)
+        flags, keys, firsts, rows, oks = None if nq else SEL4.abs_flags(mk, pt.la), [], [], [], []
+        for key, f in S16.first_sessions16(mk.cal["D"], "M").items():
+            if getattr(pt, "wp_win", 0):
+                import cel_sel38
+                v = cel_sel38.wp_values(wp, f, pt)
+            else:
+                v = cel_sel37.wp_values(wp, f) if wp is not None else None
+            unit = None
+            if getattr(pt, "q44_kind", ""):
+                import cel_sel44
+                import cel_unit44
+                unit = cel_unit44.review_quality44(mk, pt, f, wp)
+>               score = cel_sel44.scores44(mk, pt, f, unit['level'])
+E               TypeError: <lambda>() takes 3 positional arguments but 4 were given
+
+/private/tmp/trend44_impl/scripts/trend/cel_sel25.py:78: TypeError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_phase_rank.py::test_real_allocator_wiring_N_changes_ticker_days_not_only_scale[4]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_phase_rank.py::test_real_allocator_wiring_N_changes_ticker_days_not_only_scale[5]
+FAILED ../../../../tmp/trend44_tests/test_trend_cel44_phase_rank.py::test_real_allocator_wiring_B_latch_removes_real_days_before_seats
+3 failed, 118 passed, 1 deselected in 19.86s

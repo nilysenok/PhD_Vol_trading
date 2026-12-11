@@ -1,5 +1,39 @@
 # Гейты44 — объявлено 11.12.2026 03:43:10 MSK, все pending
 
+## Текущий статус после canonical integration, 11.12.2026
+
+G1–G6 и G9 CLOSED по свидетельствам ниже; G7 PARTIAL, полный branch
+после source44 ещё не запускался. G8 postgate/report pending.
+
+- G1: card6004b9ae1/unit44.1 commit294b106fb/two-mask3ac892090
+  предшествовали0real44; frozen source12 FILES04eb… до runtime.
+- G2: три отдельные parent stages smoke/controls/full24 exit0;
+  old6controls в двух исполнениях P/G/C/E/M/scale exact,
+  C02 сравнение52.570588%, прежний S4x floor51.882352941176464%.
+- G3/G9: до count synthetic48+original121+mutation4; canonical174
+  tests61728 passed174.81s,includingformerlydeferredfullcopy.
+  Assertions11testfilesbyteexact;только2ROOT/importадаптера изменены.
+  RED/GREEN NaT/fingerprint/unit и fixture deviations архивированы.
+- G4/G6: own namedC63q75+parent43400 BYTE-EXACT2519775e…;
+  P/G/Gnext/E/M/scale0,C<1e-18,maxweight1;future/intradayprefix0.
+  Все24saved metrics/K/eligibility проверены; прочие23 не own barsim.
+  Hist101 У6 не блокирует. Shfull/half1/half2/next1.068/1.022/1.200/1.075,
+  retcalendar21.46500934%,orig17 52.6%;onlyC63q75 admitted.
+- G5: parent BEFORE45568/AFTERsource/data-apply/verify_after44 exit0,
+  manifestc0684540…; registry2553byteprefix exact→2577,oneappend24;
+  source12afterexact/tests16/archive257exact. Gate123/old6controls/layout
+  preserved;CAP44historical122/current123 толькоpost540/oraclec6/a43d.
+  Новых моделей/ворот в transfer нет; delta24 уже была в pendingcounts.
+- G7: canonicalCHECK11312 exit0:123OK;174newtests61728exit0,
+  primaryoriginal17check0. Saved SVOD/ITOG3 refreshed AFTERappend.
+  FULL94files/1990cases пока expectation, не результат collection/run.
+
+Архивы: proverki/admit44_evidence, synthetic44_evidence, runtime44.
+Исторические PINS/source paths не rebased; это не новая cold-run.
+Root transfer /tmp/trend_transfer44, peer source7/7. До full0 и
+отдельного pass-коммита candidate44 не открывать.
+Ниже — неизменённое исходное объявление и unit amendment.
+
 G1 Пререгистрация до44:3 разные идеи,12dv12raw,графы2×2,точные имена.
 G2 Новый контроль122: saved development C02/SHA/точный wr_orig до count;
 не подмена воротным wr, прежний WPA-shadow/abs63/S50 проверены.

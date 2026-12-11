@@ -1,0 +1,11 @@
+{
+  "accepted_old_unit_contract": true,
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "authorized_stage": "controls",
+  "source44_patch_sha256": "8fc1af6b2f2fda0af488e2b732ff58a46383707b94a01993b10afb6cadbbd3be",
+  "evidence_path": "/tmp/trend44_smoke/terminal_state.json",
+  "evidence_sha256": "1cd86597c32f70532de7e975b26a439ad5201d70418cee999930dac329ae62e5",
+  "smoke_result_path": "/tmp/trend44_smoke/result.json",
+  "smoke_result_sha256": "2509f27228f0523f5e231ec52c79212766dc0126fd4956c694d950bed0353e55",
+  "authorized_by": "/root: explicit controls-only GO 2026-12-11"
+}

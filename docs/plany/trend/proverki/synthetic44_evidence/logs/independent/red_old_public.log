@@ -1,0 +1,107 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ test_rank_rejects_known_mixed_unit_levels ___________________
+
+    def test_rank_rejects_known_mixed_unit_levels():
+        mk=synthetic_market();pt=G.make44('G44A',4,126)
+        f=np.datetime64('2015-01-22','D')
+        score=S.scores44(mk,pt,f)
+        # Old raw jump must not become a finite high percentile rank.
+>       assert np.isneginf(score[D.TICKERS.index('IRAO')]), 'cross-unit levels admitted into rank'
+E       AssertionError: cross-unit levels admitted into rank
+E       assert np.False_
+E        +  where np.False_ = <function isneginf at 0x1063ebdb0>(np.float64(0.75))
+E        +    where <function isneginf at 0x1063ebdb0> = np.isneginf
+
+/tmp/test44/test_trend_cel44_unit_behavior.py:17: AssertionError
+______________ test_phase_rejects_mixed_F_before_price_comparison ______________
+
+    def test_phase_rejects_mixed_F_before_price_comparison():
+        mk=synthetic_market()
+        days=np.array(['2014-12-18','2015-01-20','2015-01-21'],dtype='datetime64[D]')
+        mk.bars['H4']['IRAO']=bar([.0071,.79,.80],days,mk.cal['H4'])
+        q,m,reasons=S.phase_result(mk,G.make44('G44B',2,50),'IRAO',
+                                    np.ones(3,bool),np.ones(3))
+>       assert list(q)==[True,False,False], 'phase compared frozen F across unit eras'
+E       AssertionError: phase compared frozen F across unit eras
+E       assert [np.True_, np.True_, np.True_] == [True, False, False]
+E         
+E         At index 1 diff: np.True_ != False
+E         Use -v to get more diff
+
+/tmp/test44/test_trend_cel44_unit_behavior.py:27: AssertionError
+_____________ test_positions_refuse_unpriceable_effective_cash_leg _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c155250>
+
+    def test_positions_refuse_unpriceable_effective_cash_leg(monkeypatch):
+        mk=synthetic_market();states=long_IRAO_states(mk)
+        monkeypatch.setattr(ALLOC.S22,'states22',lambda mk,pt,cache=None:states)
+        point=G.make44('G44B',2,50)
+        _,keys,grid,held,mul=ALLOC.held_grid25(mk,point,{})
+        j=D.TICKERS.index('IRAO')
+        # Adequate valid pre-boundary history, real rank/WPA/abs/allocator:
+        # the last own old-unit bar has an actual selected holding.
+        previous_own_key=keys['IRAO'][-3]
+        at=np.searchsorted(grid,previous_own_key)
+        assert held[at,j] and mul[at,j]>0, 'cash regression fixture never held IRAO'
+        seen=[]
+        def no_money(*a,**kw):
+            seen.append(True)
+            raise AssertionError('cash engine reached before positions refusal')
+        monkeypatch.setattr(M,'bar_series',no_money)
+        with pytest.raises(ValueError) as error:
+>           ALLOC.positions25(mk,point,{})
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/test44/test_trend_cel44_unit_behavior.py:48: Failed
+_____________ test_removed_finance_is_unknown_before_unsafe_M_call _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x113877d90>
+
+    def test_removed_finance_is_unknown_before_unsafe_M_call(monkeypatch):
+        mk=synthetic_market();states=long_IRAO_states(mk)
+        monkeypatch.setattr(S.S22,'states22',lambda mk,pt,cache=None:states)
+        original=M.bar_series
+        def guarded_money(b,s,*a,**kw):
+            assert not cross_held_close(b,s).any(), 'unsafe removed attribution passed to M.bar_series'
+            return original(b,s,*a,**kw)
+        monkeypatch.setattr(M,'bar_series',guarded_money)
+>       result=S.diagnostics(mk,G.make44('G44C',63,50),{})
+
+/tmp/test44/test_trend_cel44_unit_behavior.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/test44/frozen11/cel_sel44.py:74: in diagnostics
+    sr=M.bar_series(bars,removed*np.asarray(m,float))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+b = namespace(c=array([0.005     , 0.00500837, 0.00501673, 0.0050251 , 0.00503347,
+       0.00504183, 0.0050502 , 0.005058...
+       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), rc=None, ro=None, div=None, cm=None, xc=None)
+s = array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+       1., 1., 1., 1., 1., 1., 1., 1., 1., ...1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.])
+a = (), kw = {}
+@py_assert3 = array([False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False,...False, False, False, False,
+       False, False, False, False, False, False, False, False, False,
+        True, False])
+@py_assert5 = <built-in method any of numpy.ndarray object at 0x11388a630>
+@py_assert7 = np.True_, @py_assert9 = False
+@py_format10 = 'unsafe removed attribution passed to M.bar_series\n>assert not np.True_\n{np.True_ = <built-in method any of numpy.nd... 1., 1., 1., 1., 1., 1., 1.,\\n       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]))\n}.any\n}()\n}'
+
+    def guarded_money(b,s,*a,**kw):
+>       assert not cross_held_close(b,s).any(), 'unsafe removed attribution passed to M.bar_series'
+E       AssertionError: unsafe removed attribution passed to M.bar_series
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x11388a630>()
+E        +    where <built-in method any of numpy.ndarray object at 0x11388a630> = array([False, False, False, False, False, False, False, False, False,\n       False, False, False, False, False, False,...False, False, False, False,\n       False, False, False, False, False, False, False, False, False,\n        True, False]).any
+E        +      where array([False, False, False, False, False, False, False, False, False,\n       False, False, False, False, False, False,...False, False, False, False,\n       False, False, False, False, False, False, False, False, False,\n        True, False]) = cross_held_close(namespace(c=array([0.005     , 0.00500837, 0.00501673, 0.0050251 , 0.00503347,\n       0.00504183, 0.0050502 , 0.005058...\n       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), rc=None, ro=None, div=None, cm=None, xc=None), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n       1., 1., 1., 1., 1., 1., 1., 1., 1., ...1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n       1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]))
+
+/tmp/test44/test_trend_cel44_unit_behavior.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_behavior.py::test_rank_rejects_known_mixed_unit_levels
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_behavior.py::test_phase_rejects_mixed_F_before_price_comparison
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_behavior.py::test_positions_refuse_unpriceable_effective_cash_leg
+FAILED ../../../../tmp/test44/test_trend_cel44_unit_behavior.py::test_removed_finance_is_unknown_before_unsafe_M_call
+4 failed in 1.76s

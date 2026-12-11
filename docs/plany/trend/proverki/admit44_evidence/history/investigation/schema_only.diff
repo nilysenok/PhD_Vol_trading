@@ -1,0 +1,32 @@
+--- /tmp/trend44_admit/schema_beforefix/saved44.py	2026-12-11 05:45:23
++++ /tmp/trend44_admit/saved44.py	2026-12-11 05:46:43
+@@ -42,6 +42,20 @@
+ def read(n):return read_path(CEL/n/'daily.parquet')
+ 
+ 
++def _historical_path(path):
++    """U6 consumes only actual historical exposure and net, never ticker scale."""
++    path=Path(path)
++    if '/vorota/' in str(path) or any(t in str(path).lower() for t in ('heldout','test_locked','/fwd/')):raise PermissionError('historical gate/heldout forbidden')
++    filt=[('date','>=',START),('date','<',pd.Timestamp('2021-12-31'))]
++    fields=['date','ticker','pos','g_close','cost']
++    q=pd.read_parquet(path,filters=filt,columns=fields)
++    if not len(q) or pd.Timestamp(q.date.max())>END or pd.Timestamp(q.date.min())<START:raise ValueError('historical bounds')
++    if q.duplicated(['date','ticker']).any() or set(q.ticker)!=set(TICKERS):raise ValueError('historical coverage/duplicates')
++    if not np.isfinite(q[['pos','g_close','cost']].to_numpy(float)).all():raise ValueError('historical nonfinite')
++    READS.append({'path':str(path),'filters':str(filt),'columns':fields,'min':str(q.date.min()),'max':str(q.date.max()),'sha256':sha(path)})
++    return q
++
++
+ def daily(q):
+     live=q.assign(live=abs(q.pos)>0).groupby('date').live.max()
+     net=(q.g_close-q.cost).groupby(q.date).sum()/17
+@@ -57,7 +71,7 @@
+     for r in unique.itertuples():
+         choices=[p/r.s4/'daily.parquet' for p in roots];found=next((p for p in choices if p.exists()),None)
+         if found is None:raise FileNotFoundError('Historical development missing: '+r.s4)
+-        b=daily(read_path(found));aa,bb=a.align(b,join='inner')
++        b=daily(_historical_path(found));aa,bb=a.align(b,join='inner')
+         union=int((aa.live|bb.live).sum());overlap=float((aa.live&bb.live).sum()/union) if union else 0.
+         corr=float(np.corrcoef(aa.net,bb.net)[0,1]) if min(aa.net.std(),bb.net.std())>0 else -1.
+         out.append({'opening_first':int(r.num),'name':r.s4,'path':str(found),'common_days':overlap,'correlation':corr,'blocked':overlap>=.99 and corr>=.99})

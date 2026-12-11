@@ -1,0 +1,74 @@
+[
+  {
+    "path": "scripts/trend/cel_bd.py",
+    "lines": 128,
+    "sha256": "a2371e7512d4a29d55aa823599609422b4ee33b7c49861d6b0e1364498cc9a53",
+    "before_sha256": "f074ba668678b073e88b5b078276656dd3088479079b21b118f86af3d7bbd590"
+  },
+  {
+    "path": "scripts/trend/cel_cmd44.py",
+    "lines": 246,
+    "sha256": "56b0f46c52e4a5d6c103a33a96e1d31872e6a25fedd588494dcc4f02ec4c002d",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_cmdlate.py",
+    "lines": 50,
+    "sha256": "e39e167bdd56361615fde98dfb288ad8e2275bc74d69ea861fb88d459f037707",
+    "before_sha256": "89068b57f054402fe2a6ce1b4d207ab3afb76e1fe9ff8d614903c644bb3925e3"
+  },
+  {
+    "path": "scripts/trend/cel_doc44.py",
+    "lines": 67,
+    "sha256": "f51d7f98a7eb5fdaed890d032edbcf65beaed144ab1fdcbd9209abeb8e3be49a",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_grid44.py",
+    "lines": 52,
+    "sha256": "a97146ad06e390980171ba4596e6ffb9c84498cdcbd0054779b2efa919df0de2",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_run44.py",
+    "lines": 208,
+    "sha256": "102c9e978c63d1a187539778b44b1b3123cbdfc7ce79f938059d2d480f52b93b",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_sel25.py",
+    "lines": 199,
+    "sha256": "16065ff3cba3e6a256d913a694fe6c0d1319654bb69c5043201dbe7c5db50701",
+    "before_sha256": "0a779b1ed9e2a66eaed778f6252a2a26a1bc4a3bc72a74ae24dd36534a34db3f"
+  },
+  {
+    "path": "scripts/trend/cel_sel44.py",
+    "lines": 101,
+    "sha256": "889d1072dfd61bc383a1de6eebc77df0c0e72a0ccea5452aa48a165bc5cf17a5",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_select44.py",
+    "lines": 70,
+    "sha256": "bc26e26b4911ec49efde23514635e9c82d760b4b55a130738eb7df910f33ea29",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_unit44.py",
+    "lines": 104,
+    "sha256": "3a77b444881f36091cde6513db6721d54e35cc1e9f85ab65f190f3ebc4376153",
+    "before_sha256": null
+  },
+  {
+    "path": "scripts/trend/cel_vorota.py",
+    "lines": 252,
+    "sha256": "354430be8516fcbf8ecc96a4143d2ad79c9a3454c29d83e32c3f42dd8df4ee9e",
+    "before_sha256": "cd1c7778bec470f37b316b103f91d9e6ec5499cb9bfa8611122c9e4ee085b9d9"
+  },
+  {
+    "path": "scripts/trend/cel_wrt.py",
+    "lines": 134,
+    "sha256": "d965b2ac8d8fb1c9b022aca5f7aa55b426e49fefd2f9e47fbb2f5c73bbd2f11e",
+    "before_sha256": "d7afc25c6248b1429b6ab86dde46ac1c4932eb1577245d829d6b191b4dadfb1d"
+  }
+]

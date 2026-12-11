@@ -1,0 +1,7 @@
+{
+  "completed": true,
+  "stage": "controls",
+  "runtime_manifest_sha256": "1cb29eadc01e605adac5f76b4eb2b273ff66f9dbbcfb7af6778d656521a97006",
+  "source44_patch_sha256": "8fc1af6b2f2fda0af488e2b732ff58a46383707b94a01993b10afb6cadbbd3be",
+  "frozen_before_after_exact": true
+}

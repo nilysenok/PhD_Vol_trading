@@ -1,0 +1,78 @@
+F............                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_historical_without_scale_accepts_exact_U6_projection ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fbc9100>
+
+    def test_historical_without_scale_accepts_exact_U6_projection(monkeypatch):
+        q=frame().drop(columns='scale');before=q.copy(deep=True)
+        target,calls=reader(monkeypatch,q,True)
+>       try:out=target(Path('/tmp/fake-history/daily.parquet'))
+
+/tmp/trend44_admit/investigation/test_historical_schema.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/trend44_admit/schema_beforefix/saved44.py:37: in read_path
+    if not np.isfinite(q[['pos','g_close','g_next','cost','entries','scale']].to_numpy(float)).all():raise ValueError('saved nonfinite')
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/frame.py:4119: in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py:6212: in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Index(['date', 'ticker', 'pos', 'g_close', 'g_next', 'cost', 'entries'], dtype='object')
+key = Index(['pos', 'g_close', 'g_next', 'cost', 'entries', 'scale'], dtype='object')
+indexer = array([ 2,  3,  4,  5,  6, -1]), axis_name = 'columns'
+
+    def _raise_if_missing(self, key, indexer, axis_name: str_t) -> None:
+        """
+        Check that indexer can be used to return a result.
+    
+        e.g. at least one element was found,
+        unless the list of keys was actually empty.
+    
+        Parameters
+        ----------
+        key : list-like
+            Targeted labels (only used to show correct error message).
+        indexer: array-like of booleans
+            Indices corresponding to the key,
+            (with -1 indicating not found).
+        axis_name : str
+    
+        Raises
+        ------
+        KeyError
+            If at least one key was requested but none was found.
+        """
+        if len(key) == 0:
+            return
+    
+        # Count missing values
+        missing_mask = indexer < 0
+        nmissing = missing_mask.sum()
+    
+        if nmissing:
+            if nmissing == len(indexer):
+                raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+    
+            not_found = list(ensure_index(key)[missing_mask.nonzero()[0]].unique())
+>           raise KeyError(f"{not_found} not in index")
+E           KeyError: "['scale'] not in index"
+
+../../Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/base.py:6264: KeyError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fbc9100>
+
+    def test_historical_without_scale_accepts_exact_U6_projection(monkeypatch):
+        q=frame().drop(columns='scale');before=q.copy(deep=True)
+        target,calls=reader(monkeypatch,q,True)
+        try:out=target(Path('/tmp/fake-history/daily.parquet'))
+>       except KeyError as error:raise AssertionError('historical U6 wrongly requires unrelated current44 columns') from error
+E       AssertionError: historical U6 wrongly requires unrelated current44 columns
+
+/tmp/trend44_admit/investigation/test_historical_schema.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend44_admit/investigation/test_historical_schema.py::test_historical_without_scale_accepts_exact_U6_projection
+1 failed, 12 passed in 0.36s

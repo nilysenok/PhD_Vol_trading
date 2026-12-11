@@ -1,0 +1,21 @@
+--- /tmp/trend44_admit/token_beforefix/saved44.py	2026-12-11 05:41:57
++++ /tmp/trend44_admit/saved44.py	2026-12-11 05:42:08
+@@ -17,6 +17,10 @@
+ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ 
+ 
++def _calendar_token_equal(expected,stored):
++    return ('%.10g'%float(expected))==('%.10g'%float(stored))
++
++
+ def name(f,x,y,suffix):
+     token=f'rm{y}' if f=='G44A' else f'gbr{x}q{y}' if f=='G44B' else f'ltce{x}q{y}'
+     stem=BASE[:-3].replace('+mf100e50','+'+token+'+mf100e50')
+@@ -81,6 +85,7 @@
+         for key,col in [('full','sharpe'),('h1','sharpe_h1'),('h2','sharpe_h2')]:
+             if vals[key]['sharpe']!=float(r[col]):raise ValueError('saved aggregate Sharpe mismatch '+n+' '+key)
+         if nxt['sharpe']!=r.sharpe_next:raise ValueError('saved next Sharpe mismatch '+n)
++        if not _calendar_token_equal(v['calendar_income_legacy'],r.ret_k):raise ValueError('saved ret_k serialization token mismatch '+n)
+         for key,col in [('orig17','wr'),('active','wr_t'),('calendar_income_legacy','ret_k'),('dd','dd')]:
+             error=max(error,abs(v[key]-float(r[col])))
+         cols=['date','ticker','pos','g_close','cost'];aa=q[cols].sort_values(['date','ticker']).reset_index(drop=True);bb=base[cols].sort_values(['date','ticker']).reset_index(drop=True)

@@ -1,0 +1,11 @@
+{
+  "accepted_old_unit_contract": true,
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "authorized_stage": "run24",
+  "source44_patch_sha256": "8fc1af6b2f2fda0af488e2b732ff58a46383707b94a01993b10afb6cadbbd3be",
+  "evidence_path": "/tmp/trend44_controls/terminal_state.json",
+  "evidence_sha256": "14e9a3084709e2cbbcc5893eb25e1a2ed15b1698f1659a2f3cab609bd9c609fb",
+  "controls_result_path": "/tmp/trend44_controls/result.json",
+  "controls_result_sha256": "f7d8af69084f4b225d2c8a63db6ded76ff6764b0aacbb231ea696833af0983eb",
+  "authorized_by": "/root: explicit FULL24 development-only GO 2026-12-11"
+}
