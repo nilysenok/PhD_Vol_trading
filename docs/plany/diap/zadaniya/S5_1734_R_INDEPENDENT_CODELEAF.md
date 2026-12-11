@@ -20,7 +20,9 @@ Author R22 ждёт готовности этого own orchestrator/authority C
 
 Checker владеет новым tests/diap/test_s5_1734_r_independent_run.py,
 state/s5_1734_r_independent_check_GATES.md и
-krugi/s5_1734_r_independent_review.md. До кода — API и гейты.
+krugi/s5_1734_r_independent_review.md. Parent отдельно разрешил checker-only
+krugi/s5_1734_r_independent_check_fixtures.py: не production source_map,
+но входит в test-proof closure. До кода — API и гейты.
 Если четырёх модулей недостаточно при 500 строк/60 на функцию,
 новый файл сначала явно добавляется в лист; не скрывать код в иных местах.
 

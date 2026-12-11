@@ -1,3 +1,15 @@
+<!-- LIVE CHECKPOINT 11.12.2026, 03:42:26 +0300 -->
+R_ONLY independent codeleaf: parent209PASS563.58s,16+6SHA PASS.
+Proof7830607d… immutable; никакихR22/activeauthority ещё нет.
+Baseline28 old1734 R-onlyregistry подтверждён, metadata templateготов.
+C106 source/test frozen: proof49d48148…106+8bindings PASS.
+Parent general regression идётsession83852, лог/tmp/diap_c106_parent_frozen_regression.log.
+C105 own последнийS6-3 START, первые7callbacks SUCCESS.
+OwnS5Sh−.623135/−6.936484/−1.138387;S6−1.962792/−.075152.
+AuthorS5первые2совпалипоSh, wholecomparison pending.
+C107 толькоpurecode/tests; positivefitproductiongateещёpending.
+Цель не достигнута, новыхVнет.
+
 <!-- LIVE CHECKPOINT 11.12.2026 03:20:05 +0300 -->
 C105 два R-run продолжаются: author56205, own61080/session82988.
 Own S5-1 Sh−.623135 и S5-2−6.936484 preliminary, author не сравнен.

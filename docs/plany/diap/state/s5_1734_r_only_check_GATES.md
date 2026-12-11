@@ -46,3 +46,10 @@ Durable original-byte pure proof: krugi/s5_1734_r_only_synthetic_proof.json
 SHA256 453d5adff35b23491e7a70d2671dc7679ea02d04747c2231f3b820b2fb5ca7df; 10156 bytes. Exact copy from completed82CHECK, no recomputation/code/test changes.
 Fixture SHA256 11f959e2edaf9fa1ca53f65ed591c83e6838dde8b4a1eb2cb3521babe694529e.
 Durable original-byte warm proof: krugi/s5_1734_r_only_synthetic_warm_proof.json; SHA256 fafd1ed5bfb77089df374508ec272d6b2c24c7be055101dcc9ef22b3cbd0f12a; 319 bytes.
+
+Parent лично повторил 82 PASS / 238.75 s и закрепил pure codeleaf bfa50e5f2.
+Следующий лист только DRAFT: zadaniya/S5_1734_R_INDEPENDENT_CODELEAF.md.
+Он закрывает отсутствующие own authority/input-orchestration/scheduler/saved-only
+в четырёх новых файлах. Текущий reference engine и старые82 не меняются.
+Новые config/proof/approval, aliases/CEL/истории этим текстом не созданы.
+Author R22 ждёт реализации этого листа, отдельных synthetic/parent CHECK и GO.

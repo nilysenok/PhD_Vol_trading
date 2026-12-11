@@ -1,0 +1,81 @@
+{
+  "actual_market_FDs": 0,
+  "author_full127": "NOT_REQUIRED: author paused; parent personally runs combined82+127",
+  "checker": {
+    "final_matrix_cases": 127,
+    "full_pytest_cases": 123,
+    "full_pytest_seconds": 259.31,
+    "targeted_additional_cases": 4,
+    "targeted_names": [
+      "child",
+      "timestamp",
+      "net",
+      "journal"
+    ]
+  },
+  "native_synthetic_callbacks": 22,
+  "original_content_utf8": {
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20_proof.json": "{\"synthetic_only\": true, \"input_check\": {\"pinned_FDs\": 22, \"raw_index\": 2, \"selected_DPS\": 3, \"selected_refs\": 22}, \"callback_check\": {\"native_financial_poison\": true, \"reference_calls\": 1, \"children\": 20, \"netting\": 0.0003330000000000069, \"book_rows\": 28679, \"W5\": 7, \"fixture_market_sha256\": \"11f959e2edaf9fa1ca53f65ed591c83e6838dde8b4a1eb2cb3521babe694529e\"}, \"saved_stage\": {\"out\": \"/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20\", \"ledger\": \"/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20_synthetic_calls.csv\", \"author_absent\": \"/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/absent_author_diap_s5_1734_own_plumbing_gso61v20\", \"verified\": {\"status\": \"ARTIFACT PASS\", \"actual_calls\": 22, \"historical_computation\": false, \"role\": \"independent\", \"selected_inputs\": \"PASS\"}}}",
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20_quantity_check.json": "{\"synthetic_only\": true, \"actual_strategy_reruns\": 0, \"saved_out\": \"/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20\", \"checks\": [\"child\", \"timestamp\", \"net\", \"journal\"], \"status\": \"4 TARGETED PASS\"}",
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/native_author_diap_s5_1734_own_plumbing_gso61v20_proof.json": "{\"author\": \"/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/native_author_diap_s5_1734_own_plumbing_gso61v20\", \"result_sha256\": \"60d8fbad9dfd7d9518c1072d4dcefad584390b1adfb45683303f29a0623cb38a\", \"inputs_sha256\": \"5f73bfc36f01cfb4b993ef378fdeb4dfcbfbe4e409136b390ebc67dd8479ca1b\", \"synthetic_only\": true}"
+  },
+  "original_evidence": {
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20_proof.json": "28feaa59a9c7fdb5559da7a850ce9756911cf66c3ac1bfc25d9d62136ef0595a",
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/diap_s5_1734_own_plumbing_gso61v20_quantity_check.json": "a1b09119d556b6821120366af20286ab350c923177b9078da8aa37846a018902",
+    "/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/native_author_diap_s5_1734_own_plumbing_gso61v20_proof.json": "18696be22babeb6639141c3c9ce8e85ec1887823922a263ad7bd9e4f35de6d2c"
+  },
+  "own_input_check": {
+    "pinned_FDs": 22,
+    "raw_index": 2,
+    "selected_DPS": 3,
+    "selected_refs": 22
+  },
+  "own_synthetic_saved": {
+    "actual_calls": 22,
+    "historical_computation": false,
+    "role": "independent",
+    "selected_inputs": "PASS",
+    "status": "ARTIFACT PASS"
+  },
+  "parent_combined_check": "PENDING: old82 + new127",
+  "production_source_sha256": {
+    "docs/plany/diap/krugi/s5_1734_frozen_contract.py": "b91d4c3b5d996f0add949488e5f72836e962ede0335dcb2ed07f4f9c58f9d585",
+    "docs/plany/diap/krugi/s5_1734_frozen_prepare.py": "10212d37ae1f4ad0216a7df13c98a0dc771a8e9d251f711aed088da790008221",
+    "docs/plany/diap/krugi/s5_1734_r_artifacts.py": "797825efea4569a24fc7176090966f171cfdf1e422830455255ee6758a4ee315",
+    "docs/plany/diap/krugi/s5_1734_r_collector.py": "51dada4c61b7c592ae49074fa7868999b777bebd057e2e6d2d7553c25e93e120",
+    "docs/plany/diap/krugi/s5_1734_r_independent_contract.py": "5fd55ea683e169fa1342a30a63de0854673de007ea451af4d56081e13d610740",
+    "docs/plany/diap/krugi/s5_1734_r_independent_evidence.py": "b6213b3abc62bd0ad45ca93d32e86cb7d562fcbefb0ecbc5b7146843a401a7ad",
+    "docs/plany/diap/krugi/s5_1734_r_independent_inputs.py": "d6d39b686af86999b08cd2e6fb2ef3d12b05446d41b014a332c3e43267ed3103",
+    "docs/plany/diap/krugi/s5_1734_r_independent_run.py": "2a0cdde6e1f693988427c0fd28fb820143ce0a242135b2af3fe657a7e6034cac",
+    "docs/plany/diap/krugi/s5_1734_r_io.py": "6af11216e0b303136a46f8a3201bc55c2f39d45f7447a942b065fd539d380a5e",
+    "docs/plany/diap/krugi/s5_1734_r_only.py": "747382c7d634270d3976e63caabe740ba764e7358f0589bbbfe831e5f65bd963",
+    "docs/plany/diap/krugi/s5_1734_r_only_engine.py": "057297d8e49d16b4bcd46e1fe463af2ec6a375e6b8cadf826292b500f59840e1",
+    "docs/plany/diap/krugi/s5_1734_r_only_features.py": "e4990e4ef04b93da215f71e9439408ca980e67f64cf1ee8373fddd3ce597f209",
+    "docs/plany/diap/krugi/s5_1734_r_only_independent.py": "b79d6d70ca8915f1356d6b93a5973445c111897291ffa66b5b20a7e1b0f029dd",
+    "docs/plany/diap/krugi/s5_1734_r_only_metrics.py": "e650422bbc6589a87ae6ce8959d6775c96760a30f60658c88361d6561c4a4e3c",
+    "docs/plany/diap/krugi/s5_1734_r_only_money.py": "cea7c52d6bd6d5ca6762865b4ac6817a7db0a4d51a2ac438c23d3cd4c25c6953",
+    "docs/plany/diap/krugi/s5_1734_r_runtime.py": "8c1cc5d4dea7fb08648590f6e1d8db6b7ad6f31c8e28e48aae7de5f7ff009737"
+  },
+  "real_R_callbacks": 0,
+  "real_V_callbacks": 0,
+  "rich_callback": {
+    "W5": 7,
+    "book_rows": 28679,
+    "children": 20,
+    "fixture_market_sha256": "11f959e2edaf9fa1ca53f65ed591c83e6838dde8b4a1eb2cb3521babe694529e",
+    "native_financial_poison": true,
+    "netting": 0.0003330000000000069,
+    "reference_calls": 1
+  },
+  "saved_comparison": "PASS",
+  "status": "SYNTHETIC_CHECK_ONLY",
+  "test_proof_closure": {
+    "docs/plany/diap/krugi/s5_1734_r_independent_check_fixtures.py": "82b793faf98e71d19b782cd416228526eb137da200cf7505a47e882a254cb592",
+    "docs/plany/diap/krugi/s5_1734_r_only_fixtures.py": "55b758f76a5d32645636409ff58bfc69c8ef3cc1a6c3f8761e23d595ebf210e1",
+    "docs/plany/diap/krugi/s5_1734_r_only_synthetic.py": "81d30cd82ed8bec06802d2793d9fc4adbae0e56b9242ff5f48cb43d5de0bb15e",
+    "docs/plany/diap/krugi/s5_1734_r_only_synthetic_proof.json": "453d5adff35b23491e7a70d2671dc7679ea02d04747c2231f3b820b2fb5ca7df",
+    "tests/diap/test_s5_1734_r_independent_run.py": "434cb6d7686abeda854d5e2fcd05b1d06ffaeea0886d4a258d331c704a5f6e64",
+    "tests/diap/test_s5_1734_r_only.py": "e10b13084c7b34cb17aab265576f389f6bac52dd0c6c74ad2899637e5f6c6acb"
+  },
+  "tests_sha256": "21653a54c2bb5df0fd0e9d6f6b3ed3e4e34e771ac71a137110586b641af1709f"
+}

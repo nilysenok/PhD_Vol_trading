@@ -1712,3 +1712,23 @@ Root до рынков/fit выбрал train1000, а не2000: depth2 до4
 C105 own дал предварительные Sh−0.623135 и−6.936484
 для S5-1/S5-2. Author matching ещё нет; это не финальный
 результат. Новых V и новых планок нет, цель не достигнута.
+
+## Д-141 · 11.12.2026, 03:42:26 +0300 — own R_ONLY codeleaf проверен
+
+Личный combined CHECK:209 passed,563.58s,exit0.
+Лог /tmp/diap_s5_1734_parent_combined_final.log.
+Proof7830607d325cbe06b26047fcd40109bde127cf8b00358c35b51ca6a782707da3
+сохранён неизменным;16 production и6 test bindings rootSHA PASS.
+Новая проводка source4/helper/tests127 плюс прежние82.
+Reviewer7/7 PASS; fake22own/native22 и440paths совпали.
+Реальных R22/V=0; stage metadata/authority пока не созданы.
+
+Baseline28 подтверждён только из R-only cel/reestr.csv,
+CSVSHA855b464be0a7b043ef1cf9acc30aee61c16602b681806c2769d8a510fbf26dea.
+Единственная строка1734/hashd25323b9e92b479c/engine808f99...
+соответствует frozen guard. RSh2.927637/Rmera0.106443;
+никаких V-ячеек в источнике нет. 28 formatted fields сохранены
+в PENDING template; активный baseline JSON ещё не создан.
+Следующий шаг после codecommit — config/proof metadata,
+затем отдельно root-written external authority и RUN GO.
+R-разрешение не даёт прав V; две истории105 ещё работают.
