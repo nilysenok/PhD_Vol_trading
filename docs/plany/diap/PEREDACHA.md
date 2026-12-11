@@ -1,3 +1,21 @@
+# CHECKPOINT 2026-12-11T07:03:43+03:00
+
+C109 OWN actual R запущен root session30218, PID43904,
+OUT data/run/diap_c109_independent_01, log
+/tmp/diap_c109_independent_01.log. По readonly monitor:
+3START/2SUCCESS, оба control завершены, S5-1 выполняется.
+Source d6a9fc873a4b2c89e2d2a587ace46736de703f0e;
+GO4de1ea8fa, root proof SHAa84654bd... . Author ещё DENIED:
+сначала own completion и BOTH savedverify, затем отдельный GO.
+Новых V нет, goal не достигнут. Учёт новых попыток идёт по START.
+C110 GENERATED BOTH rich у checker session59519/PID45691,
+OUTdata/run/diap_c110_fake_rich_01, log/tmp/diap_c110_fake_rich_01.log.
+До wave132smallPASS, source frozen; actualR1100.
+C111 FINAL PREREG383:5da765a1dd81f3b0b9c538802a622c4d717174626112300a93dc0161424eaa1c.
+Root прочёл383 +freshreview, все10identities совпали;
+код111 ещё не разрешён. Следом отдельный model-only лист,
+проводка на110 только после frozen/qualified110 boundary.
+
 # CHECKPOINT 2026-12-11T06:58:27+03:00
 
 C109 ROOT full CHECK PASS: 63 теста, 777.98s, exit0.

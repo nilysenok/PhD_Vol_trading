@@ -1,0 +1,8 @@
+ROOT full documentary read: 383-line DRAFT and complete fresh review.
+Scientific content unchanged; only FINAL status header/tail edited.
+DRAFT SHA: dc569b133ce8ebff3346b6d92e1a5e76276c3f48f0f4bba4763a2507db6abc4b
+FINAL SHA: 5da765a1dd81f3b0b9c538802a622c4d717174626112300a93dc0161424eaa1c
+Eight normative inputs and two final review identities: MATCH.
+Author card gates 7/7; fresh card review 4/4.
+Six scientific E/Q/R policies;12 callbacks/18 views;28/84 requests.
+Code/count/fit/R/V not authorized by prereg.

@@ -2124,3 +2124,22 @@ Source commit d6a9fc873a4b2c89e2d2a587ace46736de703f0e,72paths.
 Runtime token не проверяет git ancestry; полный sourceleaf и его
 ancestry проверяет root отдельно, cryptographic bindings обязательны.
 state/c109_root_GO.md фиксирует authority до фактического запуска.
+
+## Д-165 — 2026-12-11T07:03:43+03:00 — C111 final prereg до кода/счёта
+
+Root прочёл все383строки и полный финальный fresh review;
+author7/7/fresh4/4, blocker0. Лично проверены8normativeinputs
+и2reviewidentities. Менялся только status header/tail DRAFT→FINAL,
+scientific semantics не менялась. Final cardSHA
+5da765a1dd81f3b0b9c538802a622c4d717174626112300a93dc0161424eaa1c.
+Exact E/Q/R×S5/S6, same joint+RETURN snapshots, но own actual
+closed-day state/books;12callbacks18views,28/84request bounds.
+Цели/primary-secondary/комиссии/mean17/гейты не ослаблены.
+Новый objective не назван новой премией. Код111/R0, будет
+отдельный лист; WIP110 нельзя незаметно наследовать в proof111.
+
+C109 actual own запущен session30218 после GO4de1ea8fa,
+rootancestor/livebindings/freshpathsPASS. Readonly3START/2SUCCESS,
+обаcontrolуспешны,S5-1вработе; author ждёт owncompletion.
+C110 generated rich session59519 после132smallPASS, actualR1100.
+Период проверки не открывался, цель остаётся активной.
