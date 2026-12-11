@@ -1832,3 +1832,15 @@ Author106завершён exit0, savedverify PASS292tables/14views.
 Max3heavy теперь105author+106own+R_ONLYauthor; нечетвёртый.
 OwnR22 ещёНЕразрешён: ждатьauthor22SUCCESS/artifactPASS,
 затемотдельныеownmetadata/authority/GO. ВсеV/holdoutзакрыты.
+
+## Д-147 — 2026-12-11T04:40:43+03:00 — независимые метаданные R_ONLY
+
+Авторский расчёт устойчивости S5 № 1734 завершил 22 SUCCESS;
+root saved verification: ARTIFACT PASS, без повторного счёта.
+Подготовлены отдельные config/proof независимого расчёта;
+проверяющий подтвердил G1–G3. Root повторно сверил 16 SHA
+с committed codeleaf 4423f97d2014cbca6585502a2844a4e7138a3e91.
+Этот коммит фиксирует M_I до отдельного parent approval A_I.
+Права V нет; 39 открытий и пара отбора не меняются.
+VTBR: ограниченная сверка R-единиц POINT/SCALE PASS; это
+не полная сертификация OHLCV или всех дат дивидендов.
