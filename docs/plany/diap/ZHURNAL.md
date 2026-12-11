@@ -2005,3 +2005,17 @@ ExperimentalFULL81PASS нашёл на третьемпроходе lossytrace
 Теперь FULL93fakeproof02 уchecker11266; actual108Rбезусловно
 DENIED. 109implementation5f07d83b5 уauthor/checker, purefake;
 110design393строки готов дляfreshsemantic, source1100.
+
+## Д-158 — 2026-12-11T05:46:19+03:00 — C110 prereg
+
+Root прочёл весь draft393, затем уточнил common admission
+одним блоком до счёта: native sourceID/burn первым, дальше
+окно/A20/Q0/нужные X4; при отказе не искать замену source.
+Fresh semantic GO4/4 подтверждает402current иreverseSHA.
+Фиксирую M1source-event Y/U, M2exact RETURN shrinkλ100,
+M3наблюдаемый postentry volume clock/acceptance/nextopen.
+Это standalone adapters, B0неполные1734/355, его сила неизвестна;
+строгийcorr<.7, безownerwaiver. ColdB0толькоsupport<1000;
+минимумы/тесты старыхlearnedheads не снижены, errorsнеbackoff.
+Разрешена реализация после этой фиксации, source110/fit/R0;
+историческийGOотдельно послеindependent/rootCHECK.
