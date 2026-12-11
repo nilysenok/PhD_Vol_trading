@@ -4,25 +4,45 @@
 
 ## Восстановление сессии 10.12.2026
 
-### Текущий статус — ROOT44 committed;45 объявлен до full-freeze
+### Текущий статус — full44 PASS; пропуск124 подготовлен
 
 ROOT44 committed faf665a41: реестр2577, SHA02051cfe…; gate123 сохранён.
-Canonical174tests/CHECK/original17 зелёные; полный branch после source44
-ещё pending. Прежний fullROOT43 не заменяет full44, кандидат44 не открыт.
+Canonical174tests/CHECK/original17 зелёные. Actual full44 session16597
+exit0:1986passed/4старыхskips,1990unique/94files,триactualcodes0,
+5098pins/1246stats exact,2808.159s; parent independently verifiedJUnit.
+TERMINAL SHA0649dd7ad21e5b7609c56ecda87374be9f2329bea979254be9f358156cc9d2ad.
+Fresh CHECK94596 exit0:123OK. G7 CLOSED; G8 postgate/report pending.
+
+Authentic prepass124 session87507 exit0 ДО ROOT изменений,
+SHA0690ad085063ede4831d1ad8ae5934a4f5d0d67a04b14a47eebf1a8eef4060f8.
+Exact одна строка пропуска P44 добавлена из rowSHAaeaf73a3…;
+следом parent review/commit → final freeze → одно public124.
+Gate124 ещё НЕ открыто, результат неизвестен.21referred scienceproofs
+prepass неизменны; metadata35501 отказ по CHECK path не новая попытка.
+Оба CHECK logs byteexact8b2cc7…; retry использовал reviewed старый path.
+RF guard5GREEN; oracle NaN RED11+1→GREEN12/peerPASS4794b686…,
+MFefc2a7c8…. Report guard RED2+1→GREEN3/helperc6c87ee5…,
+peer66706ba4…. Formula/input/source production не менялись.
 
 Круг45 опубликован 11.12.2026 05:03:21 UTC / 08:03:21 MSK:
 CEL_KARTOCHKA, zadaniya/L78_cel_krug45.md, GATES45.md.
 Научное тело CARD45_READY SHA8764284c… неизменно. cap45=123,
 C02 shadow/unit44.1/24grid/oldfloor сохраняются. Код45 ТОЛЬКО TMP,
 ROOT45 не устанавливать; count45 требует отдельного GO.
+Source45 TMP024ba…/tests0c784… source-peerPASS, actual tests/models0.
+Исторический У6 cap45=123 не менять; adapter124 только сохранение
+истории. Никаких45started до окончания saved-only report124.
 Это preregistration до freeze нового full44, не разрешение рынка.
 
 Best original17 —122, мера0.755015%,7из8;123 хуже2.073473%.
 ROOT2577+исторические80=2657, pending44 больше нет;
 номерных123+2старыхпросмотра,N2782,sign107/138.
 DSRbest122 приNall S3/S4 .095788/.130616; формулы не менялись.
-Следующее root: review/commit этих4docs, freeze full44 и дождаться
-terminal; source45 пока изолирован в TMP. Без вопросов о продолжении.
+Кандидат44 — только independently admitted named C63q75,
+train result2519775e…; admission не является gate результатом.
+Следующее root: review/commit pass+manual4 → actual finalfreeze
+→ одно public124, затем refresh/check/ownoracle и saved-only report.
+Source45 пока изолирован в TMP. Без вопросов о продолжении.
 
 ### Текущий статус 11.12.2026 — открытие123 проверено, следующий44
 

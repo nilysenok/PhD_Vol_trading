@@ -860,3 +860,24 @@ best122.755%7из8;следующийшагfull44 и кандидатC63q75по�
 - Л3 перезапуск A (и B, C, D) из сырых данных, сверка с сохранёнными позициями → `PEREZAPUSK.md`.
 - Л4 одна команда пересчёта (вход — файл прогнозов) + тест с мутацией; разбор эффекта C и D по сделкам и годам → `EFFEKT_CD.md`.
 - П1–П3 независимые проверки Л1–Л4.
+
+Т-009, 11.12.2026 06:00 UTC / 09:00 MSK: actual full44 session16597
+exit0:1986passed, 4existing skips, 1990unique, 94files, 3actual codes0,
+2808.159s;5098protected/1246stats exact, parent independently verified JUnit.
+TERMINAL SHA0649dd7ad21e5b7609c56ecda87374be9f2329bea979254be9f358156cc9d2ad.
+Fresh CHECK94596 exit0:123OK; G7 CLOSED, G8 actualgate/report OPEN.
+RF metadata5GREEN; oracle NaN measured RED11failed1passed→GREEN12,
+final source peerPASS4794b686…/MFefc2a7c8…. Report guard measured RED2+1
+→GREEN3c6c87ee5…/peer66706ba4…, без правок финансовых формул/source.
+Prepass35501 exit1 до ROOT edits: новый CHECK path отклонён hardcoded guard.
+Fresh/old CHECK logs BYTEEXACT8b2cc7…; повтор87507 strict0 по reviewed
+старому path; metadata failure не новая модель/попытка/открытие.
+Authentic preflight SHA0690ad085063ede4831d1ad8ae5934a4f5d0d67a04b14a47eebf1a8eef4060f8.
+После этого добавлена exact ONE row P44 из propuska124.row.csv
+SHAaeaf73a3a9e3a6e35e8c7d85dfeb600480e05c551f71b940b26165705567765f.
+Admission только named C63q75/WPA504p50+dv+fixedS3h, train2519775e…;
+21referred proof prepass неизменны. Parent review/commit и finalfreeze
+обязательны до одноразового public124; сейчас gate124 не открыто.
+Counts2657attempts/123numbered+2oldviews/N2782, best1227of8 прежние.
+Source45 TMP024ba…/tests0c784… peerPASS, actual tests/models0;
+historical cap45=123, adapter124 только сохранение, no45started до report124 end.

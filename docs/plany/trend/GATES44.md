@@ -2,8 +2,9 @@
 
 ## Текущий статус после canonical integration, 11.12.2026
 
-G1–G6 и G9 CLOSED по свидетельствам ниже; G7 PARTIAL, полный branch
-после source44 ещё не запускался. G8 postgate/report pending.
+G1–G7 и G9 CLOSED по свидетельствам ниже; G8 postgate/report pending.
+Публичное124 ещё не открыто: exact pass добавлен после authentic
+prepass, но необходимы parent review/commit и final freeze до открытия.
 
 - G1: card6004b9ae1/unit44.1 commit294b106fb/two-mask3ac892090
   предшествовали0real44; frozen source12 FILES04eb… до runtime.
@@ -26,12 +27,29 @@ G1–G6 и G9 CLOSED по свидетельствам ниже; G7 PARTIAL, п�
   Новых моделей/ворот в transfer нет; delta24 уже была в pendingcounts.
 - G7: canonicalCHECK11312 exit0:123OK;174newtests61728exit0,
   primaryoriginal17check0. Saved SVOD/ITOG3 refreshed AFTERappend.
-  FULL94files/1990cases пока expectation, не результат collection/run.
+  Actual full44 session16597 exit0:1986passed/4existing skips,
+  1990unique cases/94files/3actual returncodes0,2808.159s;
+  5098protected и1246raw stats exact. Parent independently verified
+  JUnit/partition/skips. TERMINAL SHA256
+  0649dd7ad21e5b7609c56ecda87374be9f2329bea979254be9f358156cc9d2ad.
+  Fresh CHECK94596 exit0:123OK; лог byteexact прежнему checked log,
+  SHA8b2cc7…. RF inventory guard5GREEN. Oracle finite guard:
+  measured RED11failed1passed → GREEN12, final peerPASS,
+  wrapper4794b686…/MFefc2a7c8…. Saved report guards:
+  RED2failed1passed → GREEN3, helperc6c87ee5…/peer66706ba4….
+
+Prepass124 session87507 exit0 ДО любых ROOT lifecycle edits;
+SHA0690ad085063ede4831d1ad8ae5934a4f5d0d67a04b14a47eebf1a8eef4060f8.
+Первый metadata-only запуск35501 exit1 отверг новый CHECK path:
+старый hardcoded path и fresh94596 оказались byteexact. Retry не
+ослаблял guard; новых моделей/попыток/ворот из отказа нет.
+Exact draft row SHAaeaf73a3… добавлен одной строкой. Научные21proof
+prepass неизменны. G8 до реального124 и отчёта остаётся OPEN.
 
 Архивы: proverki/admit44_evidence, synthetic44_evidence, runtime44.
 Исторические PINS/source paths не rebased; это не новая cold-run.
-Root transfer /tmp/trend_transfer44, peer source7/7. До full0 и
-отдельного pass-коммита candidate44 не открывать.
+Root transfer /tmp/trend_transfer44, peer source7/7. Full0 доказан;
+до отдельного pass-коммита и finalfreeze candidate44 не открывать.
 Ниже — неизменённое исходное объявление и unit amendment.
 
 G1 Пререгистрация до44:3 разные идеи,12dv12raw,графы2×2,точные имена.

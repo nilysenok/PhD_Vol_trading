@@ -183,3 +183,16 @@ c6a80214… exact, futureprefix0. OTCHET43/source savedreport parentexact.
 Всего123 номерных открытия+2 просмотра; знак107/138точек,91/116пар.
 ПолныйN с43+pending44=2782; DSR OTCHET122 с2733 — прежний срез.
 Best122неизменна,цель7из8;отложеннаянеоткрывалась. Продолжаем44.
+
+## 11.12.2026 09:00 MSK — full44 и пропуск до124
+
+Full44 actual16597 exit0:1986passed/4старыхskip/1990unique/94files,
+3actualcodes0,5098pins+1246stats exact; terminal0649dd7a….
+Fresh CHECK94596=123OK. G7 CLOSED, G8 pending actualgate/report.
+Prepass87507 strict0/SHA0690ad08… ДО ROOT edits; добавлена exact
+одна строка P44/SHAaeaf73a3… для fixedS3h+C63q75/WPA504p50+dv.
+Следом parent commit+finalfreeze, только затем одно открытие124.
+Сейчас124 не открыто; счётчики не изменились:2577+80=2657попыток,
+123номерных+2старыхпросмотра,N2782,best122.755015%,7из8.
+Metadata prepass35501 path-refusal не создавал моделей/попыток.
+Source45 толькоTMP,tests/models0; до report124 нет45started.
