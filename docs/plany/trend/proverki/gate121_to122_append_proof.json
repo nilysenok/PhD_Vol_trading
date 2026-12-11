@@ -1,0 +1,24 @@
+{
+  "time_moscow": "2026-12-11T03:13:22.295843+03:00",
+  "pre_open_commit": "60c110138",
+  "tested_code_commit": "4241869a1b37704943327fdcafecb97d0fe525af",
+  "gate_before_rows": 121,
+  "gate_after_rows": 122,
+  "before_sha256": "926be648cd47d6aeb646c91fce4f8221448b2c432629cc32d326b1d8f565326f",
+  "after_sha256": "571c8f87709321787b8f4c98e886609fa5e7b3c68c9a6647e61127719ff2e112",
+  "old_byte_prefix_exact": true,
+  "registry2481_unchanged": true,
+  "propuska_expected_after_exact": true,
+  "code_evidence_files_unchanged": 415,
+  "new_pair": {
+    "num": 122,
+    "s3": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+    "s4": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+  },
+  "open_log_sha256": "d3de5f4ba252e34318c851a499dc8d5b1dddeceaff95be41bd07864e07068352",
+  "post_check_exit_observed": 0,
+  "post_check_text": "ворота: открытий 122\nOK\n",
+  "post_svod_exit_observed": 0,
+  "post_itog3_exit_observed": 0,
+  "independent_audit": "running; this metadata proof does not replace independent numeric audit"
+}

@@ -1,8 +1,10 @@
 """Frozen historical opening caps; metadata only, no historical return reads."""
 import importlib.util
 import os
+import sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'trend'))
 import cel_vorota as V39
 import cel_doc38 as DOC38
 import cel_doc39 as DOC39

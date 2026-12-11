@@ -12,11 +12,12 @@ G2 Синтетика и мутации.
 CHECK: pytest tests/test_trend_cel40.py -q и журнал мутаций.
 EXPECT: известные ответы A/B/C,все перечисленные мутации ловятся,
 ни одно текущее H/L/C дня не входит в gap-фильтр,история полная.
-EVIDENCE: PARTIAL/pending: собственный overlay40 —42passed,1deselected;
-последние4 новых fixture-теста дирижёра passed16.55s. См.
-/tmp/trend40_tests/RESULT.md и FINAL_FIXTURE.md. Полного нового
-canonical test40/full после всех правок пока нет; весь literal G2
-не закрывается суммой отдельных прогонов.
+EVIDENCE: CLOSED: собственный overlay40 —42passed,1deselected;
+последние4 fixture-теста дирижёра passed16.55s. После всех правок
+полный canonical `pytest tests/test_trend_*.py -q` завершён:
+1694 passed,4 skipped,exit0,4378.94s; session14952,
+/tmp/trend3840_full_pytest.log. Новые test40 включены в этот прогон.
+Свидетельства мутаций: /tmp/trend40_tests/RESULT.md и FINAL_FIXTURE.md.
 
 G3 Точный вход и отсутствие будущего.
 CHECK: независимый симулятор 17 бумаг,full/обе половины/next,
@@ -57,9 +58,12 @@ CHECK: python3 scripts/trend/cel.py --check;
 python3 -m pytest tests/test_trend_*.py -q
 EXPECT:OK;0failed/0errors,полного окончания дождались;
 старые проверки/метрики/параметры не менялись.
-EVIDENCE: OPEN: ROOT40 --check дирижёра exit0,121 открытие,OK;
-полный pytest session14952 ещё без терминального результата.
-/tmp/trend3840_full_pytest.log не считается завершённым.
+EVIDENCE: CLOSED: ROOT40 --check дирижёра exit0,121 открытие,OK;
+полный pytest session14952 завершён exit0:1694 passed,4 skipped,
+4378.94s; /tmp/trend3840_full_pytest.log. После открытия122 CHECK
+тоже exit0,122,OK (/tmp/trend122_check.log). Последующая test-only
+bootstrap правка metadata3839 проверена отдельно:56passed1.67s;
+торговый код ROOT40 не менялся. Интеграция41/42 остаётся отдельной.
 
 G7 Передача, отчёт и открытие.
 CHECK: допускающие отчёты и коммиты пропусков до открытий;
