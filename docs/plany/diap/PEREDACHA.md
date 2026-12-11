@@ -1,3 +1,14 @@
+# CHECKPOINT 2026-12-11T04:42:31+03:00
+
+C106: шесть независимых отказов; saved postcheck PASS,
+см. krugi/c106_report.md и c106_evidence.json. V не открыта.
+C107: root regression49027 выполняется; код и тесты frozen.
+C105 author: финальный S6-3; own восемь SUCCESS, сверка ждёт.
+S5 №1734: author22 SUCCESS, own22 session47414 запущены
+после authority PASS (A_I f15a9cd4e, M_I047ce4f57); только R.
+C108: semantic GO, карточка фиксируется до реализации/счёта.
+Цель не достигнута; продолжать без ожидания владельца.
+
 <!-- LIVE CHECKPOINT 11.12.2026, 04:01:26 +0300 -->
 Own105все8SUCCESS/exit0; все6RSh<0. LastS6-3−.3559374.
 OwnsavedintegrityPASS, author105последнийpeerцентрдосчитывает.
