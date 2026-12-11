@@ -1796,3 +1796,19 @@ data/run/diap_c106_author_01. Новых вариантов/соседей не�
 Root запускает frozen CLI сам; duplicate RUN запрещён.
 Own106 получает отдельный GO при следующем свободномслоте.
 R_ONLY externalauthority всё ещё отсутствует.
+
+## Д-145 · 11.12.2026, 04:01:26 +0300 — отдельный GO own C106
+
+Own105 завершился exit0, все8callbacks SUCCESS; последняя
+S6-3 Sharpe−0.3559374149661188. Все6новых ownR отрицательны.
+Artifactmanifest/comparison_pending сохранены, loader не
+повторялся; checker личный saved-only integrity PASSexit0.
+Полное сравнение ждёт author105 последний S6-3.
+
+Освободился слот: root даёт явный GO own106 с тем же
+source5d480e3f4/proof49d48148a13bfc20f76869b1dc167412e0d6302f8c5bb80fb73f12b26dfb0aaa.
+8fixedcallbacks/14views, толькоR<=30.12.2021, own
+модели/позиции/книга до сравнения. Outdata/run/diap_c106_independent_01,
+author-run data/run/diap_c106_author_01. Root запускает сам,
+дубликатов не запускать. Max3heavy:105author/106author/106own.
+V/отложенная выборка/соседи без primary допуска закрыты.
