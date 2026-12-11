@@ -1,0 +1,8 @@
+ROOT personal CHECK: python3 -m pytest tests/diap/test_c108_research.py -q
+Result:93 passed in498.52s, exit0.
+Log SHA f9c4c268e0ea5222d7c900e70ce4c43f2801ba63665484ac2071838dc07464c6
+Proof02 SHA2350de51ff2034c6bb78be62d9581a3fa6a9c3f076f0136ecbd482f6adae2487.
+Live112sources/9contracts/38frozen107/environment5 PASS before/after.
+Scope experimental_synthetic_only; structural NO_GO; actual history0; real_history_permissionFalse.
+Unused unreachable CSV writer preserved byte-for-byte as krugi/c108_registry_unused.txt, SHA d70d06884b9734dc995c7f7eb0b757c623dfa323d1c1b58486c1626bcf91517d.
+It was not in runtime closure, has no main/market/fit/run path; no active source changed by archival rename.

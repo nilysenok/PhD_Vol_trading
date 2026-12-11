@@ -2019,3 +2019,22 @@ M3наблюдаемый postentry volume clock/acceptance/nextopen.
 минимумы/тесты старыхlearnedheads не снижены, errorsнеbackoff.
 Разрешена реализация после этой фиксации, source110/fit/R0;
 историческийGOотдельно послеindependent/rootCHECK.
+
+## Д-159 — 2026-12-11T05:55:03+03:00 — C108 experimental code проверен
+
+Root лично93PASS498.52s/exit0; все112runtime source/9facts/
+38frozen107/environment5 сверены. Sourceproof02 stable,
+semantic historypermissionFalse/structuralNO_GO/actualR0.
+Все6genuinefake pastlabels>=1000→fits→nonzeroactions иBOTH14
+views подтверждены; деньгиdelta0. Исправлены lossless trace
+publication иcandidateunitguard, старыеproof01 иstructural
+сохранены. Это не исторические показатели108 и не допускR.
+Неиспользуемый CSV START writer c108_registry.py не входит
+в runtimeclosure: вызов удалён вместе сhistoricalbody, нет
+main/market/fit/путиR. По readonly заключению автора сохранён
+побайтно как c108_registry_unused.txt, SHA d70d0688...;
+неисполняемый архив вместо лишнего активного модуля, данные
+не стирались. Все112runtimeSHA после переноса прежние.
+Минимум1000/leaf100/старые тесты не ослаблялись, RUN108DENIED.
+109implementation в purefake;110prereg778407cf6/task187d4674d
+передан двум ролям, реальных109/110Rпока0.
