@@ -1,4 +1,4 @@
-# C106 independent checker — pure/toy stage
+# C106 independent checker — final saved comparison PASS
 
 G1 CHECK: main kartochki/C106.md ba409a817 fully read; SHA256
 4c701fbac351aab3eb78ae3762c0277e336b6a160196eb067fa8e09cef5a82c0.
@@ -137,3 +137,36 @@ guard invocation did NOT call run/loader/model. Bytes now frozen.
 STATE: SYNTHETIC PASS, separate root personalCHECK/commit/C106_ROOT_GO
 still REQUIRED before any actual106 R/probes. Actual market/fit106=0.
 C105root-owned RUN and its79bindings untouched; its saved matching priority.
+
+
+FINAL G4 — historical authorization / own execution
+ROOT gave C106_ROOT_GO after source5d480e3f4/proof49 freeze.
+Both historical RUNs are root-owned; checker did not duplicate them.
+Own8callbacks SUCCESS, 14financialviews sealed; its --check without
+--author-run exit0 confirmed own persisted integrity. No new R call.
+Original optional comparison then failed dict-key equality: all14 author
+metrics contain9canonical P diagnostics not in own compact schema.
+This is AFTER full own computation/seal; frozen comparator FAIL remains.
+
+FINAL G5 — separate saved-only recovery and matching
+New unbound postcheck_c106_saved.py + separate21synthetic tests: root
+21PASS0.83s, real saved-only CLI exit0. No bound source/test/proof change,
+no original OUT rewrite, no signals/models/E/book rerun. Common metrics
+are strict; exactly9known extra diagnostics restored from OWN days/rate
+using SHARED canonical P reporting, not own implementation of9formulas.
+Unknown/missing keys failclosed. Both integrity inventories checked.
+Evidence: data/run/diap_c106_postcheck_01/result.json, SHA:
+574d2fd13e04686044a1fc1ed66529e711fac7646701a14d2c1ea83fc90f16b6.
+238arrays/14views/main6/years/R1R2/W5/deviations/mera/primary PASS;
+sourceIDs/shadow/alpha/masks/intents/fills compared; numeric rtol0/atol1e-10,
+exact identities/branches/shapes. Main maxabs2.842170943040401e-14,
+trace maxabs1.1368683772161603e-13. Independent own decisions/book retained;
+public E legacy controls/shared bounded loader/P formulas disclosed.
+
+FINAL G6 — report / scope closure
+All6centres primary-rejected; neighbours0 and validation openings0.
+No claim of target achievement. N/DSR delegated to root overall package.
+krugi/c106_report.md tables/lines<=60; krugi/c106_evidence.json includes
+exact metrics/primaryconditions/postcheck/filesSHA and dependency boundary.
+This final state supersedes earlier chronological PENDING/pre-R markers.
+C105 frozen source unchanged; its saved matching separate pending task.
