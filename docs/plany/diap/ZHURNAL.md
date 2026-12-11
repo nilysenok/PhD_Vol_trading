@@ -1759,3 +1759,21 @@ basis и same-cash known-answer обязательны, без rawmutation.
 
 Долговечные parent CHECK logs сохранены в state/, включая
 предыдущий209PASS. Цель не достигнута, новыхVнет.
+
+## Д-143 · 11.12.2026, 03:52:30 +0300 — R_ONLY M_A metadata
+
+Подготовлены config/proof/baseline28 без execution authority.
+Root -I-B --validate-config PASS: no numericalimports/истории.
+Ручной root CHECK: configraw/canonicalSHA, baseline28строк
+точно R-onlyregistry1734, production16 exactbytes/git4423,
+author7/22descriptors/scope PASS. Checker metadata4/4 PASS,
+22routes толькоstat; prices/volume/ParquetFD не открывались.
+Parent209logSHA совпал с долговечной копией state/.
+ConfigSHA257a039a2fd81cc9b7c5989c5a2d98df85dde89fe0ef539a35ab2e52eea5953b.
+ProofSHAa760a0d54ce7057d02833583afbadd1e6c5b58d6e8dd0cc47957c0f409f1b6fe.
+BaselineSHAc79c8a706baeba56ba8c0c017798de0ae8b016f470907a06a67e958451b43a2c.
+Source→metadata→externalapproval три отдельные стадии.
+Approval/OUT/cache/aliases/CEL/ledger отсутствуют; R22/V=0.
+Старый authorauthorize proof не читает: manualrawSHA и
+committedbytes CHECK остаётся обязательным перед authority.
+Слот истории прежде отдан106; этот шаг запуск не разрешает.
