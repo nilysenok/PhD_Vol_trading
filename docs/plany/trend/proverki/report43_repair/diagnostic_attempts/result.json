@@ -1,0 +1,28 @@
+{
+  "saved_sha256": "83a24633fa2b4c73db57b9c8ed433e18d04a4e9f675bd8a7592bd024daae29e7",
+  "expected_sha256": "1ca1ecc1e011651f3541d287c9289887a67d6723f082fb312c4ca4f3437502df",
+  "changed_lines": 16,
+  "only_provenance_dict_order_text": true,
+  "all_provenance_values_equal": true,
+  "reconstruct_original_insertion_order_restores_entire_saved_doc": true,
+  "reads": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-D-N20-MN-L-f0/daily.parquet",
+      "columns": [
+        "ticker"
+      ],
+      "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S3-D-N20-MN-L-f0/daily.parquet",
+      "columns": [
+        "ticker"
+      ],
+      "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]"
+    }
+  ],
+  "frozen_before_after_exact": true,
+  "models_executed": 0,
+  "raw_market_reads": 0,
+  "gate_reads": 0
+}

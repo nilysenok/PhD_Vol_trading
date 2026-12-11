@@ -1,0 +1,7 @@
+{
+  "old_output_root": "/tmp/trend43_render_diag",
+  "resolved_output_root": "/private/tmp/trend43_render_diag",
+  "resolved_probe": "/private/tmp/trend43_render_diag/numba_cache/probe",
+  "old_guard_accepts_tmp": false,
+  "fixed_guard_accepts_tmp": true
+}

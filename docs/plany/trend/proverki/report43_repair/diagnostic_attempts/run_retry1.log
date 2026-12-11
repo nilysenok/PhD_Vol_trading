@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/tmp/trend43_render_diag/diagnose.py", line 24, in <module>
+    import cel_doc43 as DOC
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_doc43.py", line 4, in <module>
+    import cel_run as R
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_run.py", line 15, in <module>
+    import cel_strat as S  # noqa: E402
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_strat.py", line 31, in <module>
+    def _donch_loop(c, hi_n, lo_n, hi_m, lo_m, shorts):
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numba/core/decorators.py", line 225, in wrapper
+    disp.enable_caching()
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numba/core/dispatcher.py", line 808, in enable_caching
+    self._cache = FunctionCache(self.py_func)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numba/core/caching.py", line 601, in __init__
+    self._impl = self._impl_class(py_func)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numba/core/caching.py", line 337, in __init__
+    raise RuntimeError("cannot cache function %r: no locator available "
+RuntimeError: cannot cache function '_donch_loop': no locator available for file '/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_strat.py'

@@ -1,0 +1,10 @@
+{
+  "accepted_old_unit_contract": true,
+  "authorized_stage": "run24",
+  "authorized_by": "Parent /root after smoke30588 and controls45772 exit0, six exact controls and frozen successful prior receipt; separate full run24 CLI GO",
+  "precount_result_sha256": "a506c35114ead4aa07c8bc9a20d9ce8e35ad3f9fa77f288709816b281a13913d",
+  "source43_patch_sha256": "e98021cbf672bf2154f6309dfcbf9dbd6b1c37adf4eff505407061fd0d2c9739",
+  "evidence_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PROVERKA43_DATA.md",
+  "evidence_sha256": "b3097cac0b39f8055593c446cce8375bd395614faa6371ce028eae2caf3165a8",
+  "scope": "UNIT ACCEPTANCE and parent authorization for preregistered24 development points only,12dv+12raw,17tickers; isolated append2529to2553. No2022/gate/heldout. Thresholds and source43 immutable."
+}

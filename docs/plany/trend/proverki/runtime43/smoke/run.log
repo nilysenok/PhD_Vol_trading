@@ -1,0 +1,3 @@
+LOAD development only
+SMOKE one ticker, all12 new points, SAME full17 reference
+STAGE COMPLETE; STOP smoke

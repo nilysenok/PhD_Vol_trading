@@ -26,25 +26,48 @@ CHECK: полный независимый симулятор допускаем
 порча будущих rawquotes/div/rate/index в разрешённой разработке.
 EXPECT:17 историй,обе половины,next;прошлые P/G/C/E/M неизменны;
 TR только прошлый,ночной результат не переписан,веса≤1.
-EVIDENCE: pending
+EVIDENCE: CLOSED (финальный eligible dv B20): независимый own17 barsim
+и parent repeat42290 exit0 BYTE-EXACT, JSON6a56d2ea…;
+PROVERKA43.md и proverki/proverka43_result.json. P/G/Gnext/E/M/scale
+diff0,C8.67e-19,full/halves/next1.286/1.100/1.687/1.294;
+порчи raw/cash/rate/index после2018/2020 дают prefix/weights0,
+maxweights1. Остальные23 не имели полной own barsim: все24 доли/K
+пересчитаны, отрицательные A/C отдельно отвергнуты по orig17 floor.
 
 G4 Неизменность истории и источников.
 CHECK: byte prefix реестра,SHA старыхparquet,24 новыхимени,
 повторappend,git status запретных путей,Arrow-фильтры до чтения.
 EXPECT: старое идентично; нет новых источников,heldout или 2022+.
-EVIDENCE: pending
+EVIDENCE: CLOSED: parent stagedrun24 exit0/frozenexact; guarded transfer
+manifestf2b9ccd7… drybefore0/source12+tests7+audit6 exact/dryafter0/writer0.
+ROOT2529→2553 byteprefix exact, resultSHA7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58;
+gate122/layout/старые6trainseries сохранены. Train Arrow bounds и3frameSHA
+совпали с pre-count; новых2022/heldout bars не читали. CARD44/doc-only
+6004 delta отделена от historical4bc pins; source43/CAP121 не менялись.
 
 G5 Строгий dv-only исходный критерий.
 CHECK: независимые orig17/calendarret,контрольS4x,лаги/мера/K;
 raw остаётся диагностикой,У6/дубли/резерв.
 EXPECT:0 расхождений,пороги не ослаблены;не более 1 dv наидею и 3 на круг;
 нет cash-interest в profitdays,meanactive не выдан за mean17.
-EVIDENCE: pending
+EVIDENCE: CLOSED (разработка): PROVERKA43.md/parent BYTE-EXACT result.
+Все24 orig17/active/без<30/K/граф/лаги сверены, maxerror4.71e-9;
+floor51.882352941176464 прежний. Кандидат только Bove20q50+dv:
+wr52.62941176,retcalendar26.33261589. У6 по101distinct historicalS4
+из122metadata включая122:0 near-duplicates; ближайшая common.97544/
+corr.95740. Остальные семьи пусты, raw справочный, резервB10 не нужен.
 
 G6 Полная интеграция.
 CHECK: root --check и полный pytest tests/test_trend_*.py -q после правок.
 EXPECT:OK,0failed,0errors;дождались конца,тесты не ослаблялись.
-EVIDENCE: pending
+EVIDENCE: PARTIAL/OPEN: CHECK88122 иfullcopy27960 исходно упали только
+из-за8provenanceстрок порядка dict в isolated artifact. Штатный source
+cmd/check корректен, report-only repair1ca выполнен безизмененийкода,
+метрик/численных данных/проверок; PROVERKA43_REPORT_REPAIR.md.
+Parent retryCHECK12169exit0,122OK; fullcopy97067exit0,1passed161.27s;
+35canonical synthetic passed доисправления, ихкоднеизменён.
+Parent FULL ROOT43 session53691 сейчас жив, /tmp/trend43_full_pytest.log;
+ожидатьterminal0,не перезапускать/не объявлятьG6closedдотого.
 
 G7 Передача, отчёт и открытия.
 CHECK: допускающий отчёт/пропуск коммитом до открытия,повтор после,

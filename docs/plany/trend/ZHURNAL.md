@@ -773,6 +773,47 @@
   последний DSR OTCHET122 приN2733 исторический, до следующего отчёта
   нужна актуализация полногоN. Знак106/137точек,90/115пар без новыхворот.
 
+### 11.12.2026 — ROOT43, исправление артефакта и единицы44.1
+
+- Parent audit43 repeat42290exit0 BYTE-EXACT6a56d2ea…; source12/tests7/
+  audit6/data28 перенесены tools+guardedwriter, ROOT2553/gate122.
+- Первый canonicalCHECK88122 иfullcopy27960 были красными только
+  из-за8provenanceстрок порядка dict в isolated отчёте. Source cmd43
+  иcheck правильно читают saved JSON; ошибся временный runtime caller,
+  передавший in-memory stats. Причина измерена whole-doc diff и
+  независимым semantic proof/двумя negative mutations, parent повтор0.
+- Исправлен ТОЛЬКО CEL_KRUG43 на штатный saved render1ca1ecc1…;
+  source/math/test/численныеseries не менялись. Parent after-repair
+  verifier0. RetryCHECK12169exit0:122OK; fullcopy97067exit0:
+  1passed/687warnings161.27s; предыдущие35synthetic green валидны.
+  PROVERKA43_REPORT_REPAIR+20copies хранят старый83a иновый1ca.
+- SAME B20 дополнительныйunittrace: parent1GO,2boundedtrainreads,0newtrials;
+  66фаз/50accepted,0cross-unitdecision/0inheritedphase; literalJan20IRAO
+  P/Gclose/Gnext/C/E0. Reviewer post-read подтвердил. Снят concern
+  кновомуB20 только дляэтойboundary, несертификатbaseline/STCN/цен.
+- ПОЛНЫЙ ROOT43 pytest session53691 жив (/tmp/trend43_full_pytest.log).
+  Неперезапускать; source/tests/scientificdataROOT frozen; G6OPEN.
+  Доего0+пропуска-коммита новыхворот нет. Fullрешено начатьсразу43,
+  поскольку new44 units-guard требуетдополнительнойподготовки.
+- Source44 исходный11-file3a14…: RED-oldcontrol1fail,REDoldnonfinite
+  10fail5pass,GREEN16pass; fullnew121pass1fixturefail, targetedfixture
+  repeatтожеfail. Это отсутствиеdevelopmentnamespacе доreal44count;
+  исходныйtest восстановлен, fullcopydeferred дотнастоящейинтеграции,
+  guard/assertionsнеослаблялись, namespace-switch НЕзапускался.
+- Выявлена статическая unit-небезопасность новых44 A/B/C вокругIRAO2015;
+  никаких реальных44моделей/рынковещё0. Amendment44.1 опубликована ДО
+  счёта: старыйWPAmin20/truncated504иmask неизменны, проверяютсяего
+  реальноиспользованные daily-close scalar endpoints; новыеpricelevel
+  окна/phaseera/cashlegs защищены, oldC02/shadow/controlне меняются.
+  Полный504warmup/автонормализация/раннийвыходпобудущемуgap не вводятся.
+  Actualнеоцениваемаяточка⇒whole-runSTOPдоappend24+UTC attemptledger;
+  removedфинансыUNKNOWN,не0. Grid24/floor/targetsunchanged.
+- HEAD-race вtests/sourcepublicopen статическине найден. Hook этой
+  worktree послеreadonlyline/secret scans выходитдоproverit: паспортной
+  командыпроверкинет. Поэтому commit-only во время53691 не запускает
+  второйfull/background и не меняетнаучныефайлы; проверкивыполняетroot.
+  Никакиехукине отключались икомандавCLAUDEне добавлялась.
+
 ### План листов (гейты — `docs/plany/trend/GATES.md`)
 - Л1 инвентарь (код, сетки, параметры, прогнозы) → `INVENTAR.md`.
 - Л2 метрики из сохранённых позиций: определение напечатанных показателей, таблица A/B/C/D → `METRIKI.md`.

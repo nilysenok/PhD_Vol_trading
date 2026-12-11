@@ -4,7 +4,104 @@
 
 ## Восстановление сессии 10.12.2026
 
-### Текущий CHECKPOINT 11.12.2026 — круг43 в TMP, победы нет
+### Текущий CHECKPOINT 11.12.2026 — full ROOT43 жив, победы нет
+
+Цель активна: лучшая основная original17 пара122,мера0.75501465%,7из8;
+S4дни51.80588<52.2. Новых ворот после122 НЕ было. ROOTsource43/data2553
+установлены,но ещё uncommitted; последний commit6004b9ae1 (card44).
+
+Измеренный CHECK-сбой43 касался ТОЛЬКО8строк порядка ключей provenance.
+Штатный cmd43/check всегда DOC.build(df) из saved; ошибся isolated
+runtime_body, передав in-memory stats. Source/math/tests НЕ менялись.
+DOC43 исправлен только на штатный saved render SHA1ca1ecc1e011651f3541d287c9289887a67d6723f082fb312c4ca4f3437502df.
+Parent semantic proof+2negative mutations0; verify_after43 ДОисправления0,
+verify_report_repair --after0 (лог/tmp/trend43_report_repair_parent_after.log).
+RetryCHECK12169exit0:122,OK; failedfullcopy97067retryexit0:
+1passed161.27s. Первые35canonical synthetic уже passed,кодтотжесамый.
+
+ПОЛНЫЙ pytest tests/test_trend_*.py -q запущен parent session53691,
+/tmp/trend43_full_pytest.log. ОН ЖИВ, не перезапускать. Один CPU занят;
+ROOT scientific source/tests/registry2553/series/DOC43 заморожены до конца.
+Текущий полный прогон ещё НЕ доказательство завершения G6. Lifecycle docs
+и card44.1 могут оформляться,44code/tests только в/tmp. До полного0 и
+пропуска-коммита gate123 не открывать. Ранее план batch43/44 изменён:
+unit-amendment44 требует времени, положительный43 не задерживаем.
+
+Дополнительный SAME B20 unittrace parent1раз0,2boundedtrainreads:
+/tmp/trend43_unittrace/result.json SHA92f34c6bebc6e4404c73e7c73b03d098529363fbd47f560691d8590704af5b4c.
+66фаз/50qualityaccepted; cross-unitdecision windows0,inheritedcrossphase0.
+20.01–13.03 решена по18.12/all20pairsold era; следующая27.03 ужебезunitpair.
+SavedIRAO20.01.2015 P/Gclose/Gnext/C/E0. PeerPOST_READVERDICT подтвердил.
+Root снимает только этот concern нового B20; baseline/STCN/rawprices
+НЕ сертифицированы/НЕ исправлены×100. Допускразработки B20 сохраняется,
+gate ещё pending. PROVERKA43_UNIT_BOUNDARY.md+10exact copies готовы.
+
+Новые uncommitted evidence: PROVERKA43_RUNTIME+41copies,
+PROVERKA43_REPORT_REPAIR+20copies,PROVERKA43_UNIT_BOUNDARY+10copies,
+аудит43 4py+JSON+MD,54 source/test/data transfer targets и lifecycle docs.
+Нужен selective commit. Перед commit автор проверяет цепочку pre-commit:
+HEAD race в tests не найден,сам hook не меняет source,но запускает
+внешние checks/background. Не отключать hook,сначала выяснить его эффект
+при живом full. Не запускать случайный третий вычислительный процесс.
+
+44: исходные11source frozen873b8e7b/patch3a14b0e1 в/tmp/trend44_impl,
+реальных44 моделей/marketreads0. Synthetic REDoldcontrol1fail,
+REDoldnonfinite10fail5pass,GREEN16pass; fullnew121pass1fixturefail,
+targetedrepeatfixturefail (missingdevelopment context), НЕ productionbug.
+Original test restored exact; integration node deferred донастоящей44
+интеграции, guards/assertions не ослаблены, namespace-switch НЕ запускать.
+
+44.1 unit amendment опубликована до0real44 в CARD/L77/GATES44 (пока
+не закоммичена). Original new44 features могут смешивать IRAO2015 units.
+Принят scope ed859028…: pairwise endpoints ИМЕННО old WPA daily-close
+scalar/firstbar mask,min20/truncated504безновогоwarmup; levelHH/rank/abs
+unitcomparable ДОpct, economicfalse семантика прежняя; общийphase-era latch;
+actualeffective p/pp/cm/xc cashlegs guard ДОM; unpriceablepoint→whole-run
+STOPдоappend24+append-onlyUTCattemptledger, неизвестнаяremoved-attribution
+UNKNOWN,не0. OldC02/shadow/control/targets/floor/grid24 неизменны.
+ИсточникS37 WPA НЕ holding-weighted intraday G, scalar-validity и actual
+cash-validity нельзя смешивать. Это не новая корпоративная нормализация.
+Source UNIT44 update ЕЩЁ НЕ GO; сначала cardamend commit/илиявныйstaticGO,
+новые независимыеRED-beforefix unit tests,потомfreeze/green/parent/realGO.
+Планы/tmp/trend44_design/CARD44_AMEND_UNIT_DRAFT.md и /tmp/trend44_unit_plan/.
+
+Попыток2633,номерныхоткрытий122+2просмотра,N2757. DSR OTCHET122 при2733
+исторический; обновитьприпредстоящемотчёте/открытии. Знак106/137,90/115.
+G14/G17файловнет,G73неисправлен;4 подхода/плечо/volforecast не запускать.
+
+### Предыдущий CHECKPOINT — установка ROOT43 до report-only repair
+
+После независимого audit43 parent repeat42290 exit0 BYTE-EXACT:
+SHA6a56d2ea2cffd6dbfd7e0e082f0317c756d85ee17db6fb0825f0de5775348e75.
+Допущен по разработке только Bove20q50+dv; historical101S4/У6без дублей,
+own17 full/halves/next1.286/1.100/1.687/1.294, futures2018/2020prefix0.
+Публичных ворот не открывали. Финальный TRANSFER43 manifest
+f2b9ccd749d0a93bdc1377cc5d2272ff5dfe4a94ea246a9ef8da06319f765370:
+parent drybefore0, exact tools source12/tests7/audit6, dryafter0,
+guarded writer0. ROOT теперь2553,gate122/layout/старыеseries unchanged;
+historical CAP43=121 не переписан. Source ROOT43 заморожен.
+Parent canonicalCHECK88122 уже завершён exit1: CEL_KRUG43.md не
+совпадает с пересборкой. Canonical cel43 pytest27960 тоже завершёнexit1:
+35passed/1failed fullcopy,192.91s. Логи /tmp/trend43_parent_canonical_check.log
+и /tmp/trend43_parent_canonical_pytest.log; эти процессы НЕ живы.
+Kodir проводит read-only saved-render диагностику в/tmp/trend43_render_diag,
+reviewer независимо проверяет причину. Source/report не исправлять до
+точного diff. Гипотеза — str(provenance dict) и JSON sort_keys, не факт.
+Диагностические import/cache/TMP-symlink отказы произошли до данных;
+они не новые модели. Actual44 рынков/импортов пока0, source11 готовится
+к freeze, новые44tests написаны другой ролью без исполнения.
+Новый полный branch pytest после43/44 и пропуск до ворот тоже pending.
+Runtime43акт и41 exact evidence-копия подготовлены kodir_celi17,
+ещё uncommitted; COPY_MANIFEST проверен parent. Корректный архив
+historical18pins взят из4bc, новые lifecycle docs не подменяют старыеSHA.
+Последний commit6004b9ae1 — карточка44 до source/count. Kodir пишет44
+только в/tmp/trend44_impl,архитектор независимые новые tests/oracle44
+в/tmp/trend44_tests; Python/import/pytest/actual44 им пока НЕ GO.
+Reviewer готовит только source-only wrapper будущего gate B20 --opened123,
+2022 данные до реального открытия123 не читать. Нужен commit source43
+с доказательствами после проверок. Цель остаётся7/8 у пары122 (.755%).
+
+### Предыдущий CHECKPOINT — круг43 в TMP, карточка44
 
 Последнее: runtime43 source-only parentcheck0; отдельные GO smoke30588,
 controls45772,run248896 завершены exit0. Smoke одна AFLT/12dv и тот же

@@ -1,0 +1,67 @@
+{
+  "status": "10 exact evidence copies; all cmp/hash verified; no scripts executed while archiving",
+  "scope": "SAME B20q50 IRAO targeted units diagnostic and saved-result post-read; no baseline/price certificate",
+  "historical_note": "PREPARED/pending text in original PLAN/GATES/README/manifest/result preserved exactly; later decision is recorded separately in PROVERKA43_UNIT_BOUNDARY.md",
+  "files": [
+    {
+      "source": "/tmp/trend43_unittrace/PLAN.md",
+      "archive": "PLAN.md",
+      "sha256": "8e9da7fe74f7392c3becddbfa130033e6af3fc780db1f275bd497322bf23e20b",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/trace43_units.py",
+      "archive": "trace43_units.py",
+      "sha256": "1c603c5d6ac4f377a58c926e2008889ced71c4aaf2984d087c7404de3ddaf625",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/MANIFEST.json",
+      "archive": "MANIFEST.json",
+      "sha256": "ff1ee1004c056a9dba47f70da852f44addf259af6fa020ad36eddd9ab8ca6451",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/MANIFEST.sha256.txt",
+      "archive": "MANIFEST.sha256.txt",
+      "sha256": "9daa4ec915b41e884284e2eda6081db0a75e209ef4ee0ecb6344ce26b4a7d625",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/result.json",
+      "archive": "result.json",
+      "sha256": "92f34c6bebc6e4404c73e7c73b03d098529363fbd47f560691d8590704af5b4c",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/README_PREPARED.md",
+      "archive": "README_PREPARED.md",
+      "sha256": "5e68ba733ecd9832f56e139508e9cd44db52daf9c967d17a8fbc32179550b460",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/POST_READ_VERDICT.md",
+      "archive": "POST_READ_VERDICT.md",
+      "sha256": "099710a53dc37f56e9bf0eb556be4e86b6caf78aa17616ead8033ffd57654fa0",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/post_read_verdict.json",
+      "archive": "post_read_verdict.json",
+      "sha256": "7a75bb4837a5ac58887663515b3feb04ddf8c08352fec809c3eb5a4fc81ae1fa",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/GATES.md",
+      "archive": "GATES.md",
+      "sha256": "dbc6933643cfef87240dd5c320403fbda6edb48fd0c9893e53fc520f5a0801d3",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_unittrace/run.log",
+      "archive": "run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cmp_exit": 0
+    }
+  ]
+}

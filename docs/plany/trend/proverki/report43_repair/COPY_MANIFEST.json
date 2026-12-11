@@ -1,0 +1,127 @@
+{
+  "status": "20 exact archival copies, all cmp/hash verified; no scripts executed",
+  "original_report_note": "Original83a was not committed and is copied from the original TMP43 artifact, not git history",
+  "retry_status": "CHECK session12169 and fullcopy97067 pending at documentation request; no success inferred",
+  "files": [
+    {
+      "source": "/tmp/trend43_run/docs/plany/trend/CEL_KRUG43.md",
+      "archive": "original_uncommitted.md",
+      "sha256": "83a24633fa2b4c73db57b9c8ed433e18d04a4e9f675bd8a7592bd024daae29e7",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/expected_saved_renderer.md",
+      "archive": "expected_saved_renderer.md",
+      "sha256": "1ca1ecc1e011651f3541d287c9289887a67d6723f082fb312c4ca4f3437502df",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/diagnose.before_cache_env.py",
+      "archive": "diagnostic_attempts/diagnose.before_cache_env.py",
+      "sha256": "062c10ca03d8db04d93f5dd654531ad60cbf9e6ea8c998bd7604fbb5d58ad86f",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/diagnose.before_resolve_fix.py",
+      "archive": "diagnostic_attempts/diagnose.before_resolve_fix.py",
+      "sha256": "1dde8287c825ae1b90a25c7daef9c77fb9dbd8f52e46debf4f03bdfa9aeee75c",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/diagnose.py",
+      "archive": "diagnostic_attempts/diagnose.py",
+      "sha256": "735095a094fde22892854f45f3d32c6988dea85165bedbb535cdff41b79f7e08",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/run_retry1.log",
+      "archive": "diagnostic_attempts/run_retry1.log",
+      "sha256": "d8ee3053dff3f532abdce450f1d25c4e0011afed7516eb9d4bf6a967b708a901",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/run_retry2.log",
+      "archive": "diagnostic_attempts/run_retry2.log",
+      "sha256": "5a8feaa1cda06f33397558d4d139ff95d6d29557e071e9cd6b99206b72fa2c23",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/result.json",
+      "archive": "diagnostic_attempts/result.json",
+      "sha256": "5a8feaa1cda06f33397558d4d139ff95d6d29557e071e9cd6b99206b72fa2c23",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/path_guard_proof.json",
+      "archive": "diagnostic_attempts/path_guard_proof.json",
+      "sha256": "3110a424cc552c20da04866fa0155cc5ae1dd34235a73422a020226bc58564f6",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_diag/render.diff",
+      "archive": "diagnostic_attempts/render.diff",
+      "sha256": "fcc1a34f00d4bb47375cfee4ce2243dd8f1a672c686cbff10fd4e514f82db911",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/DIAGNOSTIC_ATTEMPTS.md",
+      "archive": "DIAGNOSTIC_ATTEMPTS.md",
+      "sha256": "2ea56a145ab39f5ba87307457297f7b6d633b1c32d754665c366259cb58d31bf",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/REPAIR_PROOF.json",
+      "archive": "REPAIR_PROOF.json",
+      "sha256": "9fc07bcc9ca535f7defc6b557b99b6db30574282425eaff4d8f83e8c2711e70c",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/report43.applypatch",
+      "archive": "report43.applypatch",
+      "sha256": "27a7a1001b670c5c78e3f66b4dcd69bdd5ae512a83f932edd70231c6aefd3b98",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/verify_report_repair.py",
+      "archive": "verify_report_repair.py",
+      "sha256": "56e7d2383b9684b8b9f62fac4d37435db950766417494a2c965cd14cc24d8e73",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_fix/future_harness_saved_renderer.diff",
+      "archive": "future_harness_saved_renderer.diff",
+      "sha256": "c3149bd358165340cf57ea65f6bdea109e55293d9ff63166f3a71cae7abe6da5",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_review/GATES.md",
+      "archive": "review/GATES.md",
+      "sha256": "b6605190bb34460c900f9dce007de691668d7ce6b6c6b5ecdcd974e4dec7cfcb",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_review/REVIEW.md",
+      "archive": "review/REVIEW.md",
+      "sha256": "24c31494524f8eef94c5c9c85a8714b15addc08dc547eb71c6dee0e6ae1bedc7",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_review/semantic_proof.py",
+      "archive": "review/semantic_proof.py",
+      "sha256": "aebf766ca37539582f443cf468fc7659a22cee4cad562a825cb8a657ea9722f1",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_review/semantic_proof.json",
+      "archive": "review/semantic_proof.json",
+      "sha256": "ddccf351ef0831f57fc525440546750057853cd9b45ab2d0a77387ab12c30500",
+      "cmp_exit": 0
+    },
+    {
+      "source": "/tmp/trend43_render_review/semantic_proof_parent.log",
+      "archive": "review/semantic_proof_parent.log",
+      "sha256": "ddccf351ef0831f57fc525440546750057853cd9b45ab2d0a77387ab12c30500",
+      "cmp_exit": 0
+    }
+  ]
+}

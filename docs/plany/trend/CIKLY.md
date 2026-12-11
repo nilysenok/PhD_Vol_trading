@@ -141,3 +141,29 @@ mean17 = 49,75294%, active-only = 52,8625%.
 [OTCHET40_42.md](OTCHET40_42.md).
 ROOT40 CHECK завершён с OK; полный прогон ещё pending.
 41/42 остаются TMP, цель не достигнута.
+
+## Обновление после открытия122 и установки43
+
+Предыдущий раздел — исторический срез до122. ROOT40 full фактически
+завершён1694 passed/4 skipped; установка41/42 commitff2943b62,
+CHECK122OK и82canonical tests/fullcopy passed. Открытие122 после
+independent/full/propusk — commit184575286; original17 best122,
+мера0.75501465%,7из8,S4wr51.80588<52.2. OTCHET122 содержит
+годовые разрезы/без2023/DSR/дивиденды и границы доказательства.
+
+```
+Круг Новых ROOTреестр Попыток Новых открытий
+43      24      2553    2633  0, допускB20
+44       0      2553    2633  0, толькокод
+```
+
+43: data-only units до моделей, один AFLT smoke с GLOBAL17 reference,
+6 controls exact,24full17 development points по заранее заданной сетке.
+Independent own17 candidate+futuretamper и parentrepeat BYTE-EXACT;
+исторических near-duplicates0. B20q50+dv допущен ПО РАЗРАБОТКЕ,
+не открыт на2022. ROOTsource43/data2553 установлены guard-переносом;
+canonicalCHECK/cel43pytest сейчас pending, полныйbranch43/44 pending.
+
+Всего122 номерных открытия+2 просмотра; знак106/137точек,90/115пар.
+ПолныйN с43=2757; DSR OTCHET122 с2733 — прежний срез, а не новый.
+Публичных ворот43/новогоheldout пока не было. Цель остаётся активной.

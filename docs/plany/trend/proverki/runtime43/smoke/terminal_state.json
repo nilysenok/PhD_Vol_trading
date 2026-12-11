@@ -1,0 +1,7 @@
+{
+  "completed": true,
+  "stage": "smoke",
+  "runtime_manifest_sha256": "a9005198ce4298fe8020e8a65579fcea684dca180dcf2551d40aa104e58b7f84",
+  "source43_patch_sha256": "e98021cbf672bf2154f6309dfcbf9dbd6b1c37adf4eff505407061fd0d2c9739",
+  "frozen_before_after_exact": true
+}

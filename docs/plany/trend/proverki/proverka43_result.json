@@ -1,0 +1,5484 @@
+{
+  "verdict": "ADMIT DEVELOPMENT ONLY: independently reconstructed nonduplicate dv candidate",
+  "gate_authorized": false,
+  "root_changed": false,
+  "fullsim_executed": true,
+  "selection": {
+    "prefix_exact": true,
+    "registry_previous": 2529,
+    "registry_new": 24,
+    "registry_total": 2553,
+    "registry_sha256": "7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58",
+    "control_orig17": 51.882352941176464,
+    "sidecar_max_abs_error": 4.705881906374998e-09,
+    "points": [
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43A",
+        "x": 63,
+        "y": 0,
+        "suffix": "+dv",
+        "num": 2530,
+        "shares": {
+          "orig17": 50.58235294117647,
+          "active": 50.58235294117647,
+          "without_lt30": 50.58235294117647,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 160,
+              "wr": 50.0
+            },
+            {
+              "ticker": "ALRS",
+              "days": 105,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 83,
+              "wr": 48.2
+            },
+            {
+              "ticker": "IRAO",
+              "days": 234,
+              "wr": 52.1
+            },
+            {
+              "ticker": "LKOH",
+              "days": 78,
+              "wr": 48.7
+            },
+            {
+              "ticker": "LSRG",
+              "days": 94,
+              "wr": 44.7
+            },
+            {
+              "ticker": "MGNT",
+              "days": 92,
+              "wr": 48.9
+            },
+            {
+              "ticker": "MOEX",
+              "days": 112,
+              "wr": 49.1
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 103,
+              "wr": 51.5
+            },
+            {
+              "ticker": "NVTK",
+              "days": 89,
+              "wr": 55.1
+            },
+            {
+              "ticker": "OGKB",
+              "days": 153,
+              "wr": 51.0
+            },
+            {
+              "ticker": "PHOR",
+              "days": 125,
+              "wr": 51.2
+            },
+            {
+              "ticker": "RTKM",
+              "days": 51,
+              "wr": 51.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 234,
+              "wr": 53.4
+            },
+            {
+              "ticker": "TATN",
+              "days": 98,
+              "wr": 49.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 85,
+              "wr": 50.6
+            }
+          ]
+        },
+        "lags": [
+          0.005434782608695656,
+          0.0,
+          0.0,
+          0.030989407257155863
+        ],
+        "measure": 0.030989407257155863,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.915,
+        "h1_metadata": 0.831,
+        "h2_metadata": 1.051,
+        "next_metadata": 0.934,
+        "ret_calendar_metadata": 17.06104039,
+        "dd_metadata": -17.13176471,
+        "saved_reason": "Sharpe whole/halves; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.08460516473789258
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43A",
+        "x": 63,
+        "y": 2,
+        "suffix": "+dv",
+        "num": 2531,
+        "shares": {
+          "orig17": 50.370588235294115,
+          "active": 50.370588235294115,
+          "without_lt30": 50.370588235294115,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 131,
+              "wr": 51.9
+            },
+            {
+              "ticker": "ALRS",
+              "days": 86,
+              "wr": 60.5
+            },
+            {
+              "ticker": "HYDR",
+              "days": 77,
+              "wr": 48.1
+            },
+            {
+              "ticker": "IRAO",
+              "days": 146,
+              "wr": 52.7
+            },
+            {
+              "ticker": "LKOH",
+              "days": 49,
+              "wr": 49.0
+            },
+            {
+              "ticker": "LSRG",
+              "days": 82,
+              "wr": 46.3
+            },
+            {
+              "ticker": "MGNT",
+              "days": 86,
+              "wr": 51.2
+            },
+            {
+              "ticker": "MOEX",
+              "days": 72,
+              "wr": 50.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 61,
+              "wr": 41.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 44,
+              "wr": 54.5
+            },
+            {
+              "ticker": "OGKB",
+              "days": 150,
+              "wr": 51.3
+            },
+            {
+              "ticker": "PHOR",
+              "days": 125,
+              "wr": 51.2
+            },
+            {
+              "ticker": "RTKM",
+              "days": 51,
+              "wr": 51.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 164,
+              "wr": 51.2
+            },
+            {
+              "ticker": "TATN",
+              "days": 76,
+              "wr": 52.6
+            },
+            {
+              "ticker": "VTBR",
+              "days": 66,
+              "wr": 45.5
+            }
+          ]
+        },
+        "lags": [
+          0.13369565217391305,
+          0.07498285472972976,
+          0.0,
+          0.03504620238900169
+        ],
+        "measure": 0.13369565217391305,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.797,
+        "h1_metadata": 0.838,
+        "h2_metadata": 0.738,
+        "next_metadata": 0.819,
+        "ret_calendar_metadata": 13.69025375,
+        "dd_metadata": -15.84411765,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.07917038212919691
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43A",
+        "x": 126,
+        "y": 0,
+        "suffix": "+dv",
+        "num": 2532,
+        "shares": {
+          "orig17": 51.33529411764706,
+          "active": 51.33529411764706,
+          "without_lt30": 52.0,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 249,
+              "wr": 52.2
+            },
+            {
+              "ticker": "ALRS",
+              "days": 119,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 102,
+              "wr": 48.0
+            },
+            {
+              "ticker": "IRAO",
+              "days": 228,
+              "wr": 54.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 47,
+              "wr": 59.6
+            },
+            {
+              "ticker": "LSRG",
+              "days": 97,
+              "wr": 48.5
+            },
+            {
+              "ticker": "MGNT",
+              "days": 92,
+              "wr": 52.2
+            },
+            {
+              "ticker": "MOEX",
+              "days": 150,
+              "wr": 50.7
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 129,
+              "wr": 54.3
+            },
+            {
+              "ticker": "NVTK",
+              "days": 86,
+              "wr": 50.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 99,
+              "wr": 47.5
+            },
+            {
+              "ticker": "PHOR",
+              "days": 113,
+              "wr": 48.7
+            },
+            {
+              "ticker": "RTKM",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 88,
+              "wr": 51.1
+            },
+            {
+              "ticker": "TATN",
+              "days": 39,
+              "wr": 56.4
+            },
+            {
+              "ticker": "VTBR",
+              "days": 83,
+              "wr": 53.0
+            }
+          ]
+        },
+        "lags": [
+          0.08913043478260878,
+          0.0,
+          0.0,
+          0.016565246788370562
+        ],
+        "measure": 0.08913043478260878,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.838,
+        "h1_metadata": 0.674,
+        "h2_metadata": 1.1,
+        "next_metadata": 0.86,
+        "ret_calendar_metadata": 15.01115025,
+        "dd_metadata": -17.03705882,
+        "saved_reason": "Sharpe whole/halves; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.06431530966542881
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43A",
+        "x": 126,
+        "y": 2,
+        "suffix": "+dv",
+        "num": 2533,
+        "shares": {
+          "orig17": 51.01176470588235,
+          "active": 51.01176470588235,
+          "without_lt30": 51.65625,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 249,
+              "wr": 51.8
+            },
+            {
+              "ticker": "ALRS",
+              "days": 119,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 81,
+              "wr": 49.4
+            },
+            {
+              "ticker": "IRAO",
+              "days": 228,
+              "wr": 54.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 47,
+              "wr": 59.6
+            },
+            {
+              "ticker": "LSRG",
+              "days": 90,
+              "wr": 47.8
+            },
+            {
+              "ticker": "MGNT",
+              "days": 64,
+              "wr": 50.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 138,
+              "wr": 50.7
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 82,
+              "wr": 47.6
+            },
+            {
+              "ticker": "NVTK",
+              "days": 86,
+              "wr": 50.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 99,
+              "wr": 47.5
+            },
+            {
+              "ticker": "PHOR",
+              "days": 103,
+              "wr": 50.5
+            },
+            {
+              "ticker": "RTKM",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 88,
+              "wr": 51.1
+            },
+            {
+              "ticker": "TATN",
+              "days": 39,
+              "wr": 56.4
+            },
+            {
+              "ticker": "VTBR",
+              "days": 81,
+              "wr": 54.3
+            }
+          ]
+        },
+        "lags": [
+          0.0728260869565218,
+          0.000919465540540538,
+          0.0,
+          0.02276312823980179
+        ],
+        "measure": 0.0728260869565218,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.853,
+        "h1_metadata": 0.819,
+        "h2_metadata": 0.909,
+        "next_metadata": 0.872,
+        "ret_calendar_metadata": 14.78639191,
+        "dd_metadata": -15.41,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.09855072463768122
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43B",
+        "x": 10,
+        "y": 50,
+        "suffix": "+dv",
+        "num": 2534,
+        "shares": {
+          "orig17": 52.57058823529412,
+          "active": 52.57058823529412,
+          "without_lt30": 52.57058823529412,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 231,
+              "wr": 51.9
+            },
+            {
+              "ticker": "ALRS",
+              "days": 80,
+              "wr": 57.5
+            },
+            {
+              "ticker": "HYDR",
+              "days": 97,
+              "wr": 49.5
+            },
+            {
+              "ticker": "IRAO",
+              "days": 297,
+              "wr": 53.2
+            },
+            {
+              "ticker": "LKOH",
+              "days": 212,
+              "wr": 51.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 136,
+              "wr": 49.3
+            },
+            {
+              "ticker": "MGNT",
+              "days": 115,
+              "wr": 49.6
+            },
+            {
+              "ticker": "MOEX",
+              "days": 116,
+              "wr": 54.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 114,
+              "wr": 52.6
+            },
+            {
+              "ticker": "NVTK",
+              "days": 211,
+              "wr": 53.1
+            },
+            {
+              "ticker": "OGKB",
+              "days": 176,
+              "wr": 55.7
+            },
+            {
+              "ticker": "PHOR",
+              "days": 112,
+              "wr": 55.4
+            },
+            {
+              "ticker": "RTKM",
+              "days": 68,
+              "wr": 54.4
+            },
+            {
+              "ticker": "SBER",
+              "days": 241,
+              "wr": 51.5
+            },
+            {
+              "ticker": "TATN",
+              "days": 129,
+              "wr": 51.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 100,
+              "wr": 49.0
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "eligible": true,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 1.152,
+        "h1_metadata": 1.025,
+        "h2_metadata": 1.4,
+        "next_metadata": 1.167,
+        "ret_calendar_metadata": 22.6040987,
+        "dd_metadata": -18.26823529,
+        "saved_reason": "",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.0020283975659229816
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43B",
+        "x": 10,
+        "y": 75,
+        "suffix": "+dv",
+        "num": 2535,
+        "shares": {
+          "orig17": 51.882352941176464,
+          "active": 51.882352941176464,
+          "without_lt30": 51.882352941176464,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 285,
+              "wr": 52.6
+            },
+            {
+              "ticker": "ALRS",
+              "days": 157,
+              "wr": 58.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 152,
+              "wr": 48.0
+            },
+            {
+              "ticker": "IRAO",
+              "days": 344,
+              "wr": 51.5
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 158,
+              "wr": 48.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 147,
+              "wr": 49.7
+            },
+            {
+              "ticker": "MOEX",
+              "days": 177,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 149,
+              "wr": 53.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 329,
+              "wr": 52.6
+            },
+            {
+              "ticker": "OGKB",
+              "days": 237,
+              "wr": 53.6
+            },
+            {
+              "ticker": "PHOR",
+              "days": 226,
+              "wr": 51.8
+            },
+            {
+              "ticker": "RTKM",
+              "days": 95,
+              "wr": 51.6
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 51.2
+            },
+            {
+              "ticker": "TATN",
+              "days": 250,
+              "wr": 53.6
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.006085192697768945
+        ],
+        "measure": 0.006085192697768945,
+        "eligible": false,
+        "exact_base_duplicate": true,
+        "sharpe_metadata": 1.215,
+        "h1_metadata": 1.075,
+        "h2_metadata": 1.491,
+        "next_metadata": 1.237,
+        "ret_calendar_metadata": 26.16139946,
+        "dd_metadata": -19.23941176,
+        "saved_reason": "exact base P/G/C duplicate",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.004056795131845963
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43B",
+        "x": 20,
+        "y": 50,
+        "suffix": "+dv",
+        "num": 2536,
+        "shares": {
+          "orig17": 52.62941176470588,
+          "active": 52.62941176470588,
+          "without_lt30": 52.62941176470588,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 244,
+              "wr": 51.6
+            },
+            {
+              "ticker": "ALRS",
+              "days": 137,
+              "wr": 59.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 135,
+              "wr": 46.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 309,
+              "wr": 53.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 144,
+              "wr": 47.9
+            },
+            {
+              "ticker": "MGNT",
+              "days": 132,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MOEX",
+              "days": 167,
+              "wr": 53.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 71,
+              "wr": 59.2
+            },
+            {
+              "ticker": "MTSS",
+              "days": 98,
+              "wr": 52.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 260,
+              "wr": 51.5
+            },
+            {
+              "ticker": "OGKB",
+              "days": 183,
+              "wr": 55.2
+            },
+            {
+              "ticker": "PHOR",
+              "days": 187,
+              "wr": 52.9
+            },
+            {
+              "ticker": "RTKM",
+              "days": 70,
+              "wr": 55.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "TATN",
+              "days": 164,
+              "wr": 51.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "eligible": true,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 1.286,
+        "h1_metadata": 1.1,
+        "h2_metadata": 1.687,
+        "next_metadata": 1.294,
+        "ret_calendar_metadata": 26.33261589,
+        "dd_metadata": -19.43411765,
+        "saved_reason": "",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.0020283975659229816
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43B",
+        "x": 20,
+        "y": 75,
+        "suffix": "+dv",
+        "num": 2537,
+        "shares": {
+          "orig17": 51.882352941176464,
+          "active": 51.882352941176464,
+          "without_lt30": 51.882352941176464,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 285,
+              "wr": 52.6
+            },
+            {
+              "ticker": "ALRS",
+              "days": 157,
+              "wr": 58.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 152,
+              "wr": 48.0
+            },
+            {
+              "ticker": "IRAO",
+              "days": 344,
+              "wr": 51.5
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 158,
+              "wr": 48.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 147,
+              "wr": 49.7
+            },
+            {
+              "ticker": "MOEX",
+              "days": 177,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 149,
+              "wr": 53.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 329,
+              "wr": 52.6
+            },
+            {
+              "ticker": "OGKB",
+              "days": 237,
+              "wr": 53.6
+            },
+            {
+              "ticker": "PHOR",
+              "days": 226,
+              "wr": 51.8
+            },
+            {
+              "ticker": "RTKM",
+              "days": 95,
+              "wr": 51.6
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 51.2
+            },
+            {
+              "ticker": "TATN",
+              "days": 250,
+              "wr": 53.6
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.006085192697768945
+        ],
+        "measure": 0.006085192697768945,
+        "eligible": false,
+        "exact_base_duplicate": true,
+        "sharpe_metadata": 1.215,
+        "h1_metadata": 1.075,
+        "h2_metadata": 1.491,
+        "next_metadata": 1.237,
+        "ret_calendar_metadata": 26.16139946,
+        "dd_metadata": -19.23941176,
+        "saved_reason": "exact base P/G/C duplicate",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.004056795131845963
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43C",
+        "x": 63,
+        "y": 5,
+        "suffix": "+dv",
+        "num": 2538,
+        "shares": {
+          "orig17": 26.00588235294118,
+          "active": 55.2625,
+          "without_lt30": 61.8,
+          "active_count": 8,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 33,
+              "wr": 63.6
+            },
+            {
+              "ticker": "HYDR",
+              "days": 6,
+              "wr": 16.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 24,
+              "wr": 75.0
+            },
+            {
+              "ticker": "LKOH",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "LSRG",
+              "days": 7,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 28,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MOEX",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 45,
+              "wr": 60.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "PHOR",
+              "days": 27,
+              "wr": 59.3
+            },
+            {
+              "ticker": "RTKM",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.3141304347826087,
+          0.801066452027027,
+          0.0,
+          0.5018030200585981
+        ],
+        "measure": 0.801066452027027,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.631,
+        "h1_metadata": 0.354,
+        "h2_metadata": 0.933,
+        "next_metadata": 0.649,
+        "ret_calendar_metadata": 2.94421651,
+        "dd_metadata": -3.987058824,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.7205892713288288
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43C",
+        "x": 63,
+        "y": 10,
+        "suffix": "+dv",
+        "num": 2539,
+        "shares": {
+          "orig17": 45.7764705882353,
+          "active": 48.6375,
+          "without_lt30": 51.3909090909091,
+          "active_count": 16,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 25,
+              "wr": 48.0
+            },
+            {
+              "ticker": "ALRS",
+              "days": 66,
+              "wr": 59.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 62,
+              "wr": 46.8
+            },
+            {
+              "ticker": "IRAO",
+              "days": 91,
+              "wr": 56.0
+            },
+            {
+              "ticker": "LKOH",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "LSRG",
+              "days": 32,
+              "wr": 46.9
+            },
+            {
+              "ticker": "MGNT",
+              "days": 41,
+              "wr": 61.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 9,
+              "wr": 55.6
+            },
+            {
+              "ticker": "MTLR",
+              "days": 13,
+              "wr": 23.1
+            },
+            {
+              "ticker": "MTSS",
+              "days": 54,
+              "wr": 44.4
+            },
+            {
+              "ticker": "NVTK",
+              "days": 172,
+              "wr": 52.3
+            },
+            {
+              "ticker": "OGKB",
+              "days": 59,
+              "wr": 57.6
+            },
+            {
+              "ticker": "PHOR",
+              "days": 38,
+              "wr": 50.0
+            },
+            {
+              "ticker": "RTKM",
+              "days": 11,
+              "wr": 45.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 136,
+              "wr": 50.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 51,
+              "wr": 41.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.46847826086956523,
+          0.5705277540540541,
+          0.0,
+          0.12305611899932384
+        ],
+        "measure": 0.5705277540540541,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.489,
+        "h1_metadata": 0.054,
+        "h2_metadata": 1.292,
+        "next_metadata": 0.515,
+        "ret_calendar_metadata": 6.35618924,
+        "dd_metadata": -11.46823529,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.6170144904054055
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43C",
+        "x": 126,
+        "y": 5,
+        "suffix": "+dv",
+        "num": 2540,
+        "shares": {
+          "orig17": 22.81176470588235,
+          "active": 55.4,
+          "without_lt30": 61.8,
+          "active_count": 7,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 33,
+              "wr": 63.6
+            },
+            {
+              "ticker": "HYDR",
+              "days": 6,
+              "wr": 16.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 18,
+              "wr": 77.8
+            },
+            {
+              "ticker": "LKOH",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "LSRG",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MGNT",
+              "days": 28,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MOEX",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 45,
+              "wr": 60.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "PHOR",
+              "days": 27,
+              "wr": 59.3
+            },
+            {
+              "ticker": "RTKM",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.23260869565217399,
+          0.7901736079054054,
+          0.0,
+          0.562993013297273
+        ],
+        "measure": 0.7901736079054054,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.706,
+        "h1_metadata": 0.496,
+        "h2_metadata": 0.926,
+        "next_metadata": 0.726,
+        "ret_calendar_metadata": 3.105430603,
+        "dd_metadata": -3.593529412,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.6902297750225225
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43C",
+        "x": 126,
+        "y": 10,
+        "suffix": "+dv",
+        "num": 2541,
+        "shares": {
+          "orig17": 43.07058823529412,
+          "active": 48.81333333333334,
+          "without_lt30": 52.63333333333334,
+          "active_count": 15,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 47,
+              "wr": 66.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 24,
+              "wr": 41.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 85,
+              "wr": 55.3
+            },
+            {
+              "ticker": "LKOH",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "LSRG",
+              "days": 25,
+              "wr": 44.0
+            },
+            {
+              "ticker": "MGNT",
+              "days": 41,
+              "wr": 61.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 3,
+              "wr": 33.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 54,
+              "wr": 44.4
+            },
+            {
+              "ticker": "NVTK",
+              "days": 172,
+              "wr": 52.3
+            },
+            {
+              "ticker": "OGKB",
+              "days": 59,
+              "wr": 57.6
+            },
+            {
+              "ticker": "PHOR",
+              "days": 38,
+              "wr": 50.0
+            },
+            {
+              "ticker": "RTKM",
+              "days": 11,
+              "wr": 45.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 136,
+              "wr": 50.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 35,
+              "wr": 37.1
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.21413043478260876,
+          0.47944926513513514,
+          0.0,
+          0.17489294568402078
+        ],
+        "measure": 0.47944926513513514,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.723,
+        "h1_metadata": 0.233,
+        "h2_metadata": 1.675,
+        "next_metadata": 0.753,
+        "ret_calendar_metadata": 7.704150876,
+        "dd_metadata": -9.38,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.6133835423648649
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43A",
+        "x": 63,
+        "y": 0,
+        "suffix": "",
+        "num": 2542,
+        "shares": {
+          "orig17": 50.10588235294118,
+          "active": 50.10588235294118,
+          "without_lt30": 50.10588235294118,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 160,
+              "wr": 50.0
+            },
+            {
+              "ticker": "ALRS",
+              "days": 105,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 83,
+              "wr": 45.8
+            },
+            {
+              "ticker": "IRAO",
+              "days": 234,
+              "wr": 52.1
+            },
+            {
+              "ticker": "LKOH",
+              "days": 78,
+              "wr": 47.4
+            },
+            {
+              "ticker": "LSRG",
+              "days": 94,
+              "wr": 44.7
+            },
+            {
+              "ticker": "MGNT",
+              "days": 92,
+              "wr": 48.9
+            },
+            {
+              "ticker": "MOEX",
+              "days": 112,
+              "wr": 49.1
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 103,
+              "wr": 50.5
+            },
+            {
+              "ticker": "NVTK",
+              "days": 89,
+              "wr": 52.8
+            },
+            {
+              "ticker": "OGKB",
+              "days": 153,
+              "wr": 50.3
+            },
+            {
+              "ticker": "PHOR",
+              "days": 125,
+              "wr": 51.2
+            },
+            {
+              "ticker": "RTKM",
+              "days": 51,
+              "wr": 51.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 234,
+              "wr": 53.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 98,
+              "wr": 49.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 85,
+              "wr": 50.6
+            }
+          ]
+        },
+        "lags": [
+          0.2217391304347827,
+          0.036500106081081125,
+          0.0,
+          0.040117196303808875
+        ],
+        "measure": 0.2217391304347827,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.716,
+        "h1_metadata": 0.766,
+        "h2_metadata": 0.644,
+        "next_metadata": 0.733,
+        "ret_calendar_metadata": 14.25979843,
+        "dd_metadata": -19.00823529,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.2536231884057971
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43A",
+        "x": 63,
+        "y": 2,
+        "suffix": "",
+        "num": 2543,
+        "shares": {
+          "orig17": 49.92941176470588,
+          "active": 49.92941176470588,
+          "without_lt30": 49.92941176470588,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 131,
+              "wr": 51.9
+            },
+            {
+              "ticker": "ALRS",
+              "days": 86,
+              "wr": 60.5
+            },
+            {
+              "ticker": "HYDR",
+              "days": 77,
+              "wr": 45.5
+            },
+            {
+              "ticker": "IRAO",
+              "days": 146,
+              "wr": 52.7
+            },
+            {
+              "ticker": "LKOH",
+              "days": 49,
+              "wr": 46.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 82,
+              "wr": 46.3
+            },
+            {
+              "ticker": "MGNT",
+              "days": 86,
+              "wr": 51.2
+            },
+            {
+              "ticker": "MOEX",
+              "days": 72,
+              "wr": 50.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 61,
+              "wr": 41.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 44,
+              "wr": 52.3
+            },
+            {
+              "ticker": "OGKB",
+              "days": 150,
+              "wr": 50.7
+            },
+            {
+              "ticker": "PHOR",
+              "days": 125,
+              "wr": 51.2
+            },
+            {
+              "ticker": "RTKM",
+              "days": 51,
+              "wr": 51.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 164,
+              "wr": 51.2
+            },
+            {
+              "ticker": "TATN",
+              "days": 76,
+              "wr": 52.6
+            },
+            {
+              "ticker": "VTBR",
+              "days": 66,
+              "wr": 45.5
+            }
+          ]
+        },
+        "lags": [
+          0.28152173913043477,
+          0.19540046418918922,
+          0.0,
+          0.043497858913680465
+        ],
+        "measure": 0.28152173913043477,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.661,
+        "h1_metadata": 0.82,
+        "h2_metadata": 0.422,
+        "next_metadata": 0.682,
+        "ret_calendar_metadata": 11.90807313,
+        "dd_metadata": -17.40058824,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.2420289855072464
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43A",
+        "x": 126,
+        "y": 0,
+        "suffix": "",
+        "num": 2544,
+        "shares": {
+          "orig17": 50.911764705882355,
+          "active": 50.911764705882355,
+          "without_lt30": 51.55,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 249,
+              "wr": 52.2
+            },
+            {
+              "ticker": "ALRS",
+              "days": 119,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 102,
+              "wr": 46.1
+            },
+            {
+              "ticker": "IRAO",
+              "days": 228,
+              "wr": 54.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 47,
+              "wr": 57.4
+            },
+            {
+              "ticker": "LSRG",
+              "days": 97,
+              "wr": 48.5
+            },
+            {
+              "ticker": "MGNT",
+              "days": 92,
+              "wr": 52.2
+            },
+            {
+              "ticker": "MOEX",
+              "days": 150,
+              "wr": 50.7
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 129,
+              "wr": 53.5
+            },
+            {
+              "ticker": "NVTK",
+              "days": 86,
+              "wr": 48.8
+            },
+            {
+              "ticker": "OGKB",
+              "days": 99,
+              "wr": 47.5
+            },
+            {
+              "ticker": "PHOR",
+              "days": 113,
+              "wr": 48.7
+            },
+            {
+              "ticker": "RTKM",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 88,
+              "wr": 50.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 39,
+              "wr": 56.4
+            },
+            {
+              "ticker": "VTBR",
+              "days": 83,
+              "wr": 53.0
+            }
+          ]
+        },
+        "lags": [
+          0.25760869565217387,
+          0.12865197702702708,
+          0.0,
+          0.024678837052062218
+        ],
+        "measure": 0.25760869565217387,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.683,
+        "h1_metadata": 0.662,
+        "h2_metadata": 0.718,
+        "next_metadata": 0.704,
+        "ret_calendar_metadata": 12.89595074,
+        "dd_metadata": -18.63470588,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.2340579710144928
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43A",
+        "x": 126,
+        "y": 2,
+        "suffix": "",
+        "num": 2545,
+        "shares": {
+          "orig17": 50.599999999999994,
+          "active": 50.599999999999994,
+          "without_lt30": 51.21875,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 249,
+              "wr": 51.8
+            },
+            {
+              "ticker": "ALRS",
+              "days": 119,
+              "wr": 57.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 81,
+              "wr": 46.9
+            },
+            {
+              "ticker": "IRAO",
+              "days": 228,
+              "wr": 54.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 47,
+              "wr": 57.4
+            },
+            {
+              "ticker": "LSRG",
+              "days": 90,
+              "wr": 47.8
+            },
+            {
+              "ticker": "MGNT",
+              "days": 64,
+              "wr": 50.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 138,
+              "wr": 50.7
+            },
+            {
+              "ticker": "MTLR",
+              "days": 58,
+              "wr": 48.3
+            },
+            {
+              "ticker": "MTSS",
+              "days": 82,
+              "wr": 47.6
+            },
+            {
+              "ticker": "NVTK",
+              "days": 86,
+              "wr": 48.8
+            },
+            {
+              "ticker": "OGKB",
+              "days": 99,
+              "wr": 47.5
+            },
+            {
+              "ticker": "PHOR",
+              "days": 103,
+              "wr": 50.5
+            },
+            {
+              "ticker": "RTKM",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 88,
+              "wr": 50.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 39,
+              "wr": 56.4
+            },
+            {
+              "ticker": "VTBR",
+              "days": 81,
+              "wr": 54.3
+            }
+          ]
+        },
+        "lags": [
+          0.2228260869565218,
+          0.124954770945946,
+          0.0,
+          0.030651340996168744
+        ],
+        "measure": 0.2228260869565218,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.715,
+        "h1_metadata": 0.807,
+        "h2_metadata": 0.582,
+        "next_metadata": 0.733,
+        "ret_calendar_metadata": 12.95066939,
+        "dd_metadata": -16.70823529,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.2539855072463768
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43B",
+        "x": 10,
+        "y": 50,
+        "suffix": "",
+        "num": 2546,
+        "shares": {
+          "orig17": 52.094117647058816,
+          "active": 52.094117647058816,
+          "without_lt30": 52.094117647058816,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 231,
+              "wr": 51.5
+            },
+            {
+              "ticker": "ALRS",
+              "days": 80,
+              "wr": 57.5
+            },
+            {
+              "ticker": "HYDR",
+              "days": 97,
+              "wr": 48.5
+            },
+            {
+              "ticker": "IRAO",
+              "days": 297,
+              "wr": 53.2
+            },
+            {
+              "ticker": "LKOH",
+              "days": 212,
+              "wr": 51.4
+            },
+            {
+              "ticker": "LSRG",
+              "days": 136,
+              "wr": 49.3
+            },
+            {
+              "ticker": "MGNT",
+              "days": 115,
+              "wr": 48.7
+            },
+            {
+              "ticker": "MOEX",
+              "days": 116,
+              "wr": 54.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 114,
+              "wr": 51.8
+            },
+            {
+              "ticker": "NVTK",
+              "days": 211,
+              "wr": 52.6
+            },
+            {
+              "ticker": "OGKB",
+              "days": 176,
+              "wr": 54.5
+            },
+            {
+              "ticker": "PHOR",
+              "days": 112,
+              "wr": 55.4
+            },
+            {
+              "ticker": "RTKM",
+              "days": 68,
+              "wr": 52.9
+            },
+            {
+              "ticker": "SBER",
+              "days": 241,
+              "wr": 51.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 129,
+              "wr": 50.4
+            },
+            {
+              "ticker": "VTBR",
+              "days": 100,
+              "wr": 49.0
+            }
+          ]
+        },
+        "lags": [
+          0.006521739130434788,
+          0.0,
+          0.0,
+          0.0020283975659231178
+        ],
+        "measure": 0.006521739130434788,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.914,
+        "h1_metadata": 0.965,
+        "h2_metadata": 0.846,
+        "next_metadata": 0.928,
+        "ret_calendar_metadata": 19.00796534,
+        "dd_metadata": -19.92764706,
+        "saved_reason": "Sharpe whole/halves",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.007470284465610463
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43B",
+        "x": 10,
+        "y": 75,
+        "suffix": "",
+        "num": 2547,
+        "shares": {
+          "orig17": 51.45294117647058,
+          "active": 51.45294117647058,
+          "without_lt30": 51.45294117647058,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 285,
+              "wr": 52.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 157,
+              "wr": 58.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 152,
+              "wr": 46.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 344,
+              "wr": 51.5
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.6
+            },
+            {
+              "ticker": "LSRG",
+              "days": 158,
+              "wr": 48.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 147,
+              "wr": 49.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 177,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 149,
+              "wr": 51.7
+            },
+            {
+              "ticker": "NVTK",
+              "days": 329,
+              "wr": 52.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 237,
+              "wr": 52.7
+            },
+            {
+              "ticker": "PHOR",
+              "days": 226,
+              "wr": 51.8
+            },
+            {
+              "ticker": "RTKM",
+              "days": 95,
+              "wr": 50.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 50.8
+            },
+            {
+              "ticker": "TATN",
+              "days": 250,
+              "wr": 53.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.004347826086956525,
+          0.0,
+          0.0,
+          0.014311471715123017
+        ],
+        "measure": 0.014311471715123017,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.916,
+        "h1_metadata": 0.964,
+        "h2_metadata": 0.854,
+        "next_metadata": 0.938,
+        "ret_calendar_metadata": 21.29438128,
+        "dd_metadata": -21.24352941,
+        "saved_reason": "Sharpe whole/halves; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.011714894186893608
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43B",
+        "x": 20,
+        "y": 50,
+        "suffix": "",
+        "num": 2548,
+        "shares": {
+          "orig17": 52.11764705882352,
+          "active": 52.11764705882352,
+          "without_lt30": 52.11764705882352,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 244,
+              "wr": 51.2
+            },
+            {
+              "ticker": "ALRS",
+              "days": 137,
+              "wr": 59.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 135,
+              "wr": 45.2
+            },
+            {
+              "ticker": "IRAO",
+              "days": 309,
+              "wr": 53.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.6
+            },
+            {
+              "ticker": "LSRG",
+              "days": 144,
+              "wr": 47.9
+            },
+            {
+              "ticker": "MGNT",
+              "days": 132,
+              "wr": 50.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 167,
+              "wr": 53.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 71,
+              "wr": 59.2
+            },
+            {
+              "ticker": "MTSS",
+              "days": 98,
+              "wr": 50.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 260,
+              "wr": 51.2
+            },
+            {
+              "ticker": "OGKB",
+              "days": 183,
+              "wr": 54.1
+            },
+            {
+              "ticker": "PHOR",
+              "days": 187,
+              "wr": 52.9
+            },
+            {
+              "ticker": "RTKM",
+              "days": 70,
+              "wr": 54.3
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 51.6
+            },
+            {
+              "ticker": "TATN",
+              "days": 164,
+              "wr": 50.6
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0015776425512735814
+        ],
+        "measure": 0.0015776425512735814,
+        "eligible": true,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.984,
+        "h1_metadata": 0.984,
+        "h2_metadata": 1.015,
+        "next_metadata": 0.991,
+        "ret_calendar_metadata": 21.59386294,
+        "dd_metadata": -21.53647059,
+        "saved_reason": "",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.007470284465610463
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43B",
+        "x": 20,
+        "y": 75,
+        "suffix": "",
+        "num": 2549,
+        "shares": {
+          "orig17": 51.45294117647058,
+          "active": 51.45294117647058,
+          "without_lt30": 51.45294117647058,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 285,
+              "wr": 52.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 157,
+              "wr": 58.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 152,
+              "wr": 46.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 344,
+              "wr": 51.5
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.6
+            },
+            {
+              "ticker": "LSRG",
+              "days": 158,
+              "wr": 48.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 147,
+              "wr": 49.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 177,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MTLR",
+              "days": 84,
+              "wr": 53.6
+            },
+            {
+              "ticker": "MTSS",
+              "days": 149,
+              "wr": 51.7
+            },
+            {
+              "ticker": "NVTK",
+              "days": 329,
+              "wr": 52.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 237,
+              "wr": 52.7
+            },
+            {
+              "ticker": "PHOR",
+              "days": 226,
+              "wr": 51.8
+            },
+            {
+              "ticker": "RTKM",
+              "days": 95,
+              "wr": 50.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 50.8
+            },
+            {
+              "ticker": "TATN",
+              "days": 250,
+              "wr": 53.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.004347826086956525,
+          0.0,
+          0.0,
+          0.014311471715123017
+        ],
+        "measure": 0.014311471715123017,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.916,
+        "h1_metadata": 0.964,
+        "h2_metadata": 0.854,
+        "next_metadata": 0.938,
+        "ret_calendar_metadata": 21.29438128,
+        "dd_metadata": -21.24352941,
+        "saved_reason": "Sharpe whole/halves; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.010066861993839873
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43C",
+        "x": 63,
+        "y": 5,
+        "suffix": "",
+        "num": 2550,
+        "shares": {
+          "orig17": 26.00588235294118,
+          "active": 55.2625,
+          "without_lt30": 61.8,
+          "active_count": 8,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 33,
+              "wr": 63.6
+            },
+            {
+              "ticker": "HYDR",
+              "days": 6,
+              "wr": 16.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 24,
+              "wr": 75.0
+            },
+            {
+              "ticker": "LKOH",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "LSRG",
+              "days": 7,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MGNT",
+              "days": 28,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MOEX",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 45,
+              "wr": 60.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "PHOR",
+              "days": 27,
+              "wr": 59.3
+            },
+            {
+              "ticker": "RTKM",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.35652173913043483,
+          0.8108461588513514,
+          0.0,
+          0.5018030200585981
+        ],
+        "measure": 0.8108461588513514,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.592,
+        "h1_metadata": 0.354,
+        "h2_metadata": 0.848,
+        "next_metadata": 0.61,
+        "ret_calendar_metadata": 2.799476849,
+        "dd_metadata": -4.166470588,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.7593900592567567
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43C",
+        "x": 63,
+        "y": 10,
+        "suffix": "",
+        "num": 2551,
+        "shares": {
+          "orig17": 45.54117647058824,
+          "active": 48.3875,
+          "without_lt30": 51.02727272727273,
+          "active_count": 16,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 25,
+              "wr": 48.0
+            },
+            {
+              "ticker": "ALRS",
+              "days": 66,
+              "wr": 59.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 62,
+              "wr": 45.2
+            },
+            {
+              "ticker": "IRAO",
+              "days": 91,
+              "wr": 56.0
+            },
+            {
+              "ticker": "LKOH",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "LSRG",
+              "days": 32,
+              "wr": 46.9
+            },
+            {
+              "ticker": "MGNT",
+              "days": 41,
+              "wr": 61.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 9,
+              "wr": 55.6
+            },
+            {
+              "ticker": "MTLR",
+              "days": 13,
+              "wr": 23.1
+            },
+            {
+              "ticker": "MTSS",
+              "days": 54,
+              "wr": 44.4
+            },
+            {
+              "ticker": "NVTK",
+              "days": 172,
+              "wr": 52.3
+            },
+            {
+              "ticker": "OGKB",
+              "days": 59,
+              "wr": 55.9
+            },
+            {
+              "ticker": "PHOR",
+              "days": 38,
+              "wr": 50.0
+            },
+            {
+              "ticker": "RTKM",
+              "days": 11,
+              "wr": 45.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 136,
+              "wr": 49.3
+            },
+            {
+              "ticker": "TATN",
+              "days": 51,
+              "wr": 41.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.6532608695652173,
+          0.6771504110135135,
+          0.0,
+          0.1275636691458192
+        ],
+        "measure": 0.6771504110135135,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.319,
+        "h1_metadata": 0.006,
+        "h2_metadata": 0.899,
+        "next_metadata": 0.344,
+        "ret_calendar_metadata": 4.778173917,
+        "dd_metadata": -12.22764706,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.6880962617342342
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43C",
+        "x": 126,
+        "y": 5,
+        "suffix": "",
+        "num": 2552,
+        "shares": {
+          "orig17": 22.81176470588235,
+          "active": 55.4,
+          "without_lt30": 61.8,
+          "active_count": 7,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 33,
+              "wr": 63.6
+            },
+            {
+              "ticker": "HYDR",
+              "days": 6,
+              "wr": 16.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 18,
+              "wr": 77.8
+            },
+            {
+              "ticker": "LKOH",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "LSRG",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MGNT",
+              "days": 28,
+              "wr": 57.1
+            },
+            {
+              "ticker": "MOEX",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 45,
+              "wr": 60.0
+            },
+            {
+              "ticker": "OGKB",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "PHOR",
+              "days": 27,
+              "wr": 59.3
+            },
+            {
+              "ticker": "RTKM",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "SBER",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "TATN",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.23260869565217399,
+          0.7901736079054054,
+          0.0,
+          0.562993013297273
+        ],
+        "measure": 0.7901736079054054,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.706,
+        "h1_metadata": 0.496,
+        "h2_metadata": 0.926,
+        "next_metadata": 0.726,
+        "ret_calendar_metadata": 3.105430603,
+        "dd_metadata": -3.593529412,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.7257706606981982
+      },
+      {
+        "name": "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50",
+        "family": "G43C",
+        "x": 126,
+        "y": 10,
+        "suffix": "",
+        "num": 2553,
+        "shares": {
+          "orig17": 42.68235294117647,
+          "active": 48.373333333333335,
+          "without_lt30": 52.36666666666667,
+          "active_count": 15,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 15,
+              "wr": 53.3
+            },
+            {
+              "ticker": "ALRS",
+              "days": 47,
+              "wr": 66.0
+            },
+            {
+              "ticker": "HYDR",
+              "days": 24,
+              "wr": 37.5
+            },
+            {
+              "ticker": "IRAO",
+              "days": 85,
+              "wr": 55.3
+            },
+            {
+              "ticker": "LKOH",
+              "days": 27,
+              "wr": 40.7
+            },
+            {
+              "ticker": "LSRG",
+              "days": 25,
+              "wr": 44.0
+            },
+            {
+              "ticker": "MGNT",
+              "days": 41,
+              "wr": 61.0
+            },
+            {
+              "ticker": "MOEX",
+              "days": 3,
+              "wr": 33.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 0,
+              "wr": 0.0
+            },
+            {
+              "ticker": "MTSS",
+              "days": 54,
+              "wr": 44.4
+            },
+            {
+              "ticker": "NVTK",
+              "days": 172,
+              "wr": 52.3
+            },
+            {
+              "ticker": "OGKB",
+              "days": 59,
+              "wr": 55.9
+            },
+            {
+              "ticker": "PHOR",
+              "days": 38,
+              "wr": 50.0
+            },
+            {
+              "ticker": "RTKM",
+              "days": 11,
+              "wr": 45.5
+            },
+            {
+              "ticker": "SBER",
+              "days": 136,
+              "wr": 49.3
+            },
+            {
+              "ticker": "TATN",
+              "days": 35,
+              "wr": 37.1
+            },
+            {
+              "ticker": "VTBR",
+              "days": 0,
+              "wr": 0.0
+            }
+          ]
+        },
+        "lags": [
+          0.39999999999999997,
+          0.5762922153378378,
+          0.0,
+          0.1823304034257382
+        ],
+        "measure": 0.5762922153378378,
+        "eligible": false,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 0.552,
+        "h1_metadata": 0.179,
+        "h2_metadata": 1.286,
+        "next_metadata": 0.581,
+        "ret_calendar_metadata": 6.270875213,
+        "dd_metadata": -9.871176471,
+        "saved_reason": "Sharpe whole/halves; calendar income; orig17 below control",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50",
+          "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50"
+        ],
+        "K": 0.6812054114189189
+      }
+    ],
+    "ordered_dv_before_overlap": {
+      "G43A": [],
+      "G43B": [
+        "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "G43C": []
+    },
+    "overlap": {
+      "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv": {
+        "opening_rows": 122,
+        "distinct_names": 101,
+        "checked": 101,
+        "missing": [],
+        "blocked_by": [],
+        "comparisons": [
+          {
+            "opening_first": 1,
+            "name": "S4-D-p10-m4-L-own",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-D-p10-m4-L-own/daily.parquet",
+            "common_days": 0.8600114744693058,
+            "correlation": 0.5454589783161431,
+            "blocked": false
+          },
+          {
+            "opening_first": 3,
+            "name": "S4-G-L",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-G-L/daily.parquet",
+            "common_days": 0.8774120317820658,
+            "correlation": 0.5517996326253554,
+            "blocked": false
+          },
+          {
+            "opening_first": 4,
+            "name": "S4-H4-p40-m3-L-f0+prof252",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252/daily.parquet",
+            "common_days": 0.8812107367218732,
+            "correlation": 0.2617297457507291,
+            "blocked": false
+          },
+          {
+            "opening_first": 5,
+            "name": "S4-H4-p40-m3-L-f0+prof252+time20",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252+time20/daily.parquet",
+            "common_days": 0.872,
+            "correlation": 0.20302087391165585,
+            "blocked": false
+          },
+          {
+            "opening_first": 6,
+            "name": "S4-H4-p40-m3-Ibb",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-Ibb/daily.parquet",
+            "common_days": 0.8776203966005666,
+            "correlation": 0.3066187904508053,
+            "blocked": false
+          },
+          {
+            "opening_first": 7,
+            "name": "S4-Dh-p10-m4-J252",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252/daily.parquet",
+            "common_days": 0.8241379310344827,
+            "correlation": 0.5271884636584211,
+            "blocked": false
+          },
+          {
+            "opening_first": 8,
+            "name": "S4-H4-p40-m3-L-f0+lm63top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu/daily.parquet",
+            "common_days": 0.831081081081081,
+            "correlation": 0.6144829689991882,
+            "blocked": false
+          },
+          {
+            "opening_first": 9,
+            "name": "S4-H4-p40-m3-L-f0+dm3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm3wNu/daily.parquet",
+            "common_days": 0.7528562838244137,
+            "correlation": 0.5484919764991961,
+            "blocked": false
+          },
+          {
+            "opening_first": 10,
+            "name": "S4-H4-p40-m3-L-f0+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu/daily.parquet",
+            "common_days": 0.8898916967509025,
+            "correlation": 0.6938539353224135,
+            "blocked": false
+          },
+          {
+            "opening_first": 11,
+            "name": "S4-H4-p40-m3-L-f0+lm63top1wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu/daily.parquet",
+            "common_days": 0.690176322418136,
+            "correlation": 0.45244529546527545,
+            "blocked": false
+          },
+          {
+            "opening_first": 12,
+            "name": "S4-H4-p40-m3-L-f0+sw200top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sw200top2wNu/daily.parquet",
+            "common_days": 0.7664851784633999,
+            "correlation": 0.4514378438411206,
+            "blocked": false
+          },
+          {
+            "opening_first": 13,
+            "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu/daily.parquet",
+            "common_days": 0.8147004323656578,
+            "correlation": 0.6122448517956312,
+            "blocked": false
+          },
+          {
+            "opening_first": 14,
+            "name": "S4-H1-p200-m4-L-f0+lm63top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top2wNu/daily.parquet",
+            "common_days": 0.7996422182468694,
+            "correlation": 0.5415279175768734,
+            "blocked": false
+          },
+          {
+            "opening_first": 15,
+            "name": "S4-H1-p100-m6-L-f0+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p100-m6-L-f0+lm63top3wNu/daily.parquet",
+            "common_days": 0.8835534213685474,
+            "correlation": 0.6608175404383905,
+            "blocked": false
+          },
+          {
+            "opening_first": 16,
+            "name": "S4-H1-ensP2-L-f0+lm63top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-ensP2-L-f0+lm63top2wNu/daily.parquet",
+            "common_days": 0.8123149792776792,
+            "correlation": 0.5540285271002905,
+            "blocked": false
+          },
+          {
+            "opening_first": 17,
+            "name": "S4-H1-p200-m4-L-f0+cs200top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cs200top2wNu/daily.parquet",
+            "common_days": 0.6595485051860891,
+            "correlation": 0.513127857665834,
+            "blocked": false
+          },
+          {
+            "opening_first": 19,
+            "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu/daily.parquet",
+            "common_days": 0.8556825015033073,
+            "correlation": 0.6142275814625537,
+            "blocked": false
+          },
+          {
+            "opening_first": 20,
+            "name": "S4-H1-p200-m4-L-f0+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top3wNu/daily.parquet",
+            "common_days": 0.840962441314554,
+            "correlation": 0.606622454214746,
+            "blocked": false
+          },
+          {
+            "opening_first": 21,
+            "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu/daily.parquet",
+            "common_days": 0.8392018779342723,
+            "correlation": 0.6093504784946396,
+            "blocked": false
+          },
+          {
+            "opening_first": 22,
+            "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu/daily.parquet",
+            "common_days": 0.477909147479776,
+            "correlation": 0.4483957031666121,
+            "blocked": false
+          },
+          {
+            "opening_first": 23,
+            "name": "S4-H1-p200-m4-L-f0+ev63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+ev63top3wNu/daily.parquet",
+            "common_days": 0.8070588235294117,
+            "correlation": 0.5570927650752315,
+            "blocked": false
+          },
+          {
+            "opening_first": 24,
+            "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu/daily.parquet",
+            "common_days": 0.8435655253837072,
+            "correlation": 0.6168021487656772,
+            "blocked": false
+          },
+          {
+            "opening_first": 25,
+            "name": "S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu/daily.parquet",
+            "common_days": 0.8577331759149941,
+            "correlation": 0.5873042906793813,
+            "blocked": false
+          },
+          {
+            "opening_first": 26,
+            "name": "S4i-H1-p50-m3-L-ev+lm63top3wNu",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4i-H1-p50-m3-L-ev+lm63top3wNu/daily.parquet",
+            "common_days": 0.168125,
+            "correlation": 0.08742621261198684,
+            "blocked": false
+          },
+          {
+            "opening_first": 27,
+            "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8892233594220349,
+            "correlation": 0.7056315567375709,
+            "blocked": false
+          },
+          {
+            "opening_first": 28,
+            "name": "S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs/daily.parquet",
+            "common_days": 0.8930065750149432,
+            "correlation": 0.6940991612179442,
+            "blocked": false
+          },
+          {
+            "opening_first": 29,
+            "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu+exd/daily.parquet",
+            "common_days": 0.891213389121339,
+            "correlation": 0.6890267036262188,
+            "blocked": false
+          },
+          {
+            "opening_first": 30,
+            "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+dv/daily.parquet",
+            "common_days": 0.690176322418136,
+            "correlation": 0.45936880930701396,
+            "blocked": false
+          },
+          {
+            "opening_first": 31,
+            "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+dv/daily.parquet",
+            "common_days": 0.831081081081081,
+            "correlation": 0.6216725120551042,
+            "blocked": false
+          },
+          {
+            "opening_first": 32,
+            "name": "S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv/daily.parquet",
+            "common_days": 0.8556825015033073,
+            "correlation": 0.6218987566339754,
+            "blocked": false
+          },
+          {
+            "opening_first": 33,
+            "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv/daily.parquet",
+            "common_days": 0.8147004323656578,
+            "correlation": 0.6183924525120378,
+            "blocked": false
+          },
+          {
+            "opening_first": 34,
+            "name": "S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd/daily.parquet",
+            "common_days": 0.8218923933209648,
+            "correlation": 0.5892494312912092,
+            "blocked": false
+          },
+          {
+            "opening_first": 36,
+            "name": "S4-H4-p40-m3-L-f0+lm63top1wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+exd/daily.parquet",
+            "common_days": 0.7034005037783375,
+            "correlation": 0.4501694239227766,
+            "blocked": false
+          },
+          {
+            "opening_first": 37,
+            "name": "S4-Dh-p10-m4-J252+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+dv/daily.parquet",
+            "common_days": 0.8241379310344827,
+            "correlation": 0.5289477498248214,
+            "blocked": false
+          },
+          {
+            "opening_first": 38,
+            "name": "S4-Dh-p10-m4-J252+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+exd/daily.parquet",
+            "common_days": 0.828735632183908,
+            "correlation": 0.5329768803772799,
+            "blocked": false
+          },
+          {
+            "opening_first": 39,
+            "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8392018779342723,
+            "correlation": 0.6153861540209411,
+            "blocked": false
+          },
+          {
+            "opening_first": 40,
+            "name": "S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd/daily.parquet",
+            "common_days": 0.8436955258570599,
+            "correlation": 0.6054688744613483,
+            "blocked": false
+          },
+          {
+            "opening_first": 41,
+            "name": "S4-H4-p40-m3-L-f0+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8898916967509025,
+            "correlation": 0.7018431226354372,
+            "blocked": false
+          },
+          {
+            "opening_first": 43,
+            "name": "S4-H4-p40-m3-L-f0+lm63top2wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+exd/daily.parquet",
+            "common_days": 0.8411042944785276,
+            "correlation": 0.5893058060458429,
+            "blocked": false
+          },
+          {
+            "opening_first": 44,
+            "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.477909147479776,
+            "correlation": 0.4535982502954017,
+            "blocked": false
+          },
+          {
+            "opening_first": 45,
+            "name": "S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd/daily.parquet",
+            "common_days": 0.49691358024691357,
+            "correlation": 0.4331974544177913,
+            "blocked": false
+          },
+          {
+            "opening_first": 46,
+            "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8435655253837072,
+            "correlation": 0.6229149861632745,
+            "blocked": false
+          },
+          {
+            "opening_first": 47,
+            "name": "S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd/daily.parquet",
+            "common_days": 0.8457042665108124,
+            "correlation": 0.6125071013961041,
+            "blocked": false
+          },
+          {
+            "opening_first": 48,
+            "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.7075879086983343,
+            "correlation": 0.6914461012810901,
+            "blocked": false
+          },
+          {
+            "opening_first": 49,
+            "name": "S4-H1-p200-m4-L-f0+lm63top5wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top5wNu+dv/daily.parquet",
+            "common_days": 0.8681635002878526,
+            "correlation": 0.6073422595104488,
+            "blocked": false
+          },
+          {
+            "opening_first": 50,
+            "name": "S4-H4-p40-m3-L-f0+lm63top5wiv126+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top5wiv126+dv/daily.parquet",
+            "common_days": 0.8977673325499412,
+            "correlation": 0.681261825850521,
+            "blocked": false
+          },
+          {
+            "opening_first": 51,
+            "name": "S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8489164086687306,
+            "correlation": 0.7022361373611986,
+            "blocked": false
+          },
+          {
+            "opening_first": 52,
+            "name": "S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.840962441314554,
+            "correlation": 0.612449650331522,
+            "blocked": false
+          },
+          {
+            "opening_first": 53,
+            "name": "S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv/daily.parquet",
+            "common_days": 0.8923444976076556,
+            "correlation": 0.6904313344130443,
+            "blocked": false
+          },
+          {
+            "opening_first": 54,
+            "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd/daily.parquet",
+            "common_days": 0.701840490797546,
+            "correlation": 0.6678923865898119,
+            "blocked": false
+          },
+          {
+            "opening_first": 55,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8898916967509025,
+            "correlation": 0.7257429965742731,
+            "blocked": false
+          },
+          {
+            "opening_first": 56,
+            "name": "S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8898916967509025,
+            "correlation": 0.7137320173065609,
+            "blocked": false
+          },
+          {
+            "opening_first": 57,
+            "name": "S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8898916967509025,
+            "correlation": 0.7128714758842615,
+            "blocked": false
+          },
+          {
+            "opening_first": 58,
+            "name": "S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv/daily.parquet",
+            "common_days": 0.6402248594628357,
+            "correlation": 0.5832519750631298,
+            "blocked": false
+          },
+          {
+            "opening_first": 59,
+            "name": "S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.7371290127195639,
+            "correlation": 0.6982999386781357,
+            "blocked": false
+          },
+          {
+            "opening_first": 60,
+            "name": "S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv/daily.parquet",
+            "common_days": 0.7138480392156863,
+            "correlation": 0.668272455151723,
+            "blocked": false
+          },
+          {
+            "opening_first": 61,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd/daily.parquet",
+            "common_days": 0.891213389121339,
+            "correlation": 0.7087171847890869,
+            "blocked": false
+          },
+          {
+            "opening_first": 62,
+            "name": "S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8697162709901564,
+            "correlation": 0.6350955146051829,
+            "blocked": false
+          },
+          {
+            "opening_first": 63,
+            "name": "S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+            "common_days": 0.8767990788716177,
+            "correlation": 0.605923619501628,
+            "blocked": false
+          },
+          {
+            "opening_first": 64,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8892233594220349,
+            "correlation": 0.726196072460563,
+            "blocked": false
+          },
+          {
+            "opening_first": 66,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd",
+            "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd/daily.parquet",
+            "common_days": 0.891213389121339,
+            "correlation": 0.7090785887333115,
+            "blocked": false
+          },
+          {
+            "opening_first": 67,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv/daily.parquet",
+            "common_days": 0.831081081081081,
+            "correlation": 0.6250699494907516,
+            "blocked": false
+          },
+          {
+            "opening_first": 68,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv/daily.parquet",
+            "common_days": 0.8592684438933664,
+            "correlation": 0.7075853103130232,
+            "blocked": false
+          },
+          {
+            "opening_first": 69,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8744693753790176,
+            "correlation": 0.7195065275994197,
+            "blocked": false
+          },
+          {
+            "opening_first": 70,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv/daily.parquet",
+            "common_days": 0.8892233594220349,
+            "correlation": 0.7253580621765264,
+            "blocked": false
+          },
+          {
+            "opening_first": 71,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9055258467023173,
+            "correlation": 0.7303895156032975,
+            "blocked": false
+          },
+          {
+            "opening_first": 72,
+            "name": "S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8892233594220349,
+            "correlation": 0.7171962676340943,
+            "blocked": false
+          },
+          {
+            "opening_first": 74,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd",
+            "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd/daily.parquet",
+            "common_days": 0.9040852575488455,
+            "correlation": 0.7123414995375359,
+            "blocked": false
+          },
+          {
+            "opening_first": 75,
+            "name": "S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9055258467023173,
+            "correlation": 0.7312782313475494,
+            "blocked": false
+          },
+          {
+            "opening_first": 76,
+            "name": "S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8819484240687679,
+            "correlation": 0.6352639470882026,
+            "blocked": false
+          },
+          {
+            "opening_first": 77,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9055258467023173,
+            "correlation": 0.7242430585247811,
+            "blocked": false
+          },
+          {
+            "opening_first": 80,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd",
+            "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd/daily.parquet",
+            "common_days": 0.9040852575488455,
+            "correlation": 0.7056831899327505,
+            "blocked": false
+          },
+          {
+            "opening_first": 81,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9043942992874109,
+            "correlation": 0.642182806310795,
+            "blocked": false
+          },
+          {
+            "opening_first": 83,
+            "name": "S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.745398773006135,
+            "correlation": 0.7056261053926987,
+            "blocked": false
+          },
+          {
+            "opening_first": 84,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv/daily.parquet",
+            "common_days": 0.9055258467023173,
+            "correlation": 0.7377092690859814,
+            "blocked": false
+          },
+          {
+            "opening_first": 85,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9008313539192399,
+            "correlation": 0.7318656305602843,
+            "blocked": false
+          },
+          {
+            "opening_first": 90,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9027695934001179,
+            "correlation": 0.7452514386399077,
+            "blocked": false
+          },
+          {
+            "opening_first": 91,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9056603773584906,
+            "correlation": 0.7308439869281118,
+            "blocked": false
+          },
+          {
+            "opening_first": 92,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv/daily.parquet",
+            "common_days": 0.7912772585669782,
+            "correlation": 0.489273922871036,
+            "blocked": false
+          },
+          {
+            "opening_first": 96,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8717494089834515,
+            "correlation": 0.6838040619559327,
+            "blocked": false
+          },
+          {
+            "opening_first": 98,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.875,
+            "correlation": 0.6722475664711374,
+            "blocked": false
+          },
+          {
+            "opening_first": 99,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8344784509681449,
+            "correlation": 0.679311126976058,
+            "blocked": false
+          },
+          {
+            "opening_first": 101,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8838509316770187,
+            "correlation": 0.7151530099293107,
+            "blocked": false
+          },
+          {
+            "opening_first": 102,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8496420047732697,
+            "correlation": 0.6695611245197998,
+            "blocked": false
+          },
+          {
+            "opening_first": 105,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8989777510523151,
+            "correlation": 0.7255166458921971,
+            "blocked": false
+          },
+          {
+            "opening_first": 106,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9000591366055588,
+            "correlation": 0.6981834212321263,
+            "blocked": false
+          },
+          {
+            "opening_first": 108,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv/daily.parquet",
+            "common_days": 0.8989777510523151,
+            "correlation": 0.7280100596606827,
+            "blocked": false
+          },
+          {
+            "opening_first": 109,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv/daily.parquet",
+            "common_days": 0.9286570743405276,
+            "correlation": 0.8969166601497526,
+            "blocked": false
+          },
+          {
+            "opening_first": 110,
+            "name": "S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv/daily.parquet",
+            "common_days": 0.8989777510523151,
+            "correlation": 0.7130792594706578,
+            "blocked": false
+          },
+          {
+            "opening_first": 111,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd",
+            "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd/daily.parquet",
+            "common_days": 0.9077555816686251,
+            "correlation": 0.8054497438243521,
+            "blocked": false
+          },
+          {
+            "opening_first": 112,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+            "common_days": 0.9286570743405276,
+            "correlation": 0.9057302148208827,
+            "blocked": false
+          },
+          {
+            "opening_first": 113,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv/daily.parquet",
+            "common_days": 0.919047619047619,
+            "correlation": 0.8283960931292838,
+            "blocked": false
+          },
+          {
+            "opening_first": 114,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd",
+            "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd/daily.parquet",
+            "common_days": 0.9077555816686251,
+            "correlation": 0.804876754526093,
+            "blocked": false
+          },
+          {
+            "opening_first": 115,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv/daily.parquet",
+            "common_days": 0.8973268529769137,
+            "correlation": 0.7383906159484245,
+            "blocked": false
+          },
+          {
+            "opening_first": 116,
+            "name": "S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+            "common_days": 0.8958935801041065,
+            "correlation": 0.8355950546575759,
+            "blocked": false
+          },
+          {
+            "opening_first": 117,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv/daily.parquet",
+            "common_days": 0.912269548633185,
+            "correlation": 0.8828885393100031,
+            "blocked": false
+          },
+          {
+            "opening_first": 118,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv/daily.parquet",
+            "common_days": 0.9024683925346177,
+            "correlation": 0.8831665641605415,
+            "blocked": false
+          },
+          {
+            "opening_first": 119,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv/daily.parquet",
+            "common_days": 0.8394437420986094,
+            "correlation": 0.6806104907983878,
+            "blocked": false
+          },
+          {
+            "opening_first": 120,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+            "common_days": 0.97544080604534,
+            "correlation": 0.9573997328967009,
+            "blocked": false
+          },
+          {
+            "opening_first": 121,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv/daily.parquet",
+            "common_days": 0.938801261829653,
+            "correlation": 0.8611182644000878,
+            "blocked": false
+          },
+          {
+            "opening_first": 122,
+            "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+            "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+            "common_days": 0.9438839848675914,
+            "correlation": 0.8688503512389234,
+            "blocked": false
+          }
+        ]
+      }
+    },
+    "selected": {
+      "G43B": {
+        "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "family": "G43B",
+        "x": 20,
+        "y": 50,
+        "suffix": "+dv",
+        "num": 2536,
+        "shares": {
+          "orig17": 52.62941176470588,
+          "active": 52.62941176470588,
+          "without_lt30": 52.62941176470588,
+          "active_count": 17,
+          "individual": [
+            {
+              "ticker": "AFLT",
+              "days": 244,
+              "wr": 51.6
+            },
+            {
+              "ticker": "ALRS",
+              "days": 137,
+              "wr": 59.1
+            },
+            {
+              "ticker": "HYDR",
+              "days": 135,
+              "wr": 46.7
+            },
+            {
+              "ticker": "IRAO",
+              "days": 309,
+              "wr": 53.4
+            },
+            {
+              "ticker": "LKOH",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "LSRG",
+              "days": 144,
+              "wr": 47.9
+            },
+            {
+              "ticker": "MGNT",
+              "days": 132,
+              "wr": 50.8
+            },
+            {
+              "ticker": "MOEX",
+              "days": 167,
+              "wr": 53.3
+            },
+            {
+              "ticker": "MTLR",
+              "days": 71,
+              "wr": 59.2
+            },
+            {
+              "ticker": "MTSS",
+              "days": 98,
+              "wr": 52.0
+            },
+            {
+              "ticker": "NVTK",
+              "days": 260,
+              "wr": 51.5
+            },
+            {
+              "ticker": "OGKB",
+              "days": 183,
+              "wr": 55.2
+            },
+            {
+              "ticker": "PHOR",
+              "days": 187,
+              "wr": 52.9
+            },
+            {
+              "ticker": "RTKM",
+              "days": 70,
+              "wr": 55.7
+            },
+            {
+              "ticker": "SBER",
+              "days": 258,
+              "wr": 51.9
+            },
+            {
+              "ticker": "TATN",
+              "days": 164,
+              "wr": 51.2
+            },
+            {
+              "ticker": "VTBR",
+              "days": 113,
+              "wr": 50.4
+            }
+          ]
+        },
+        "lags": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measure": 0.0,
+        "eligible": true,
+        "exact_base_duplicate": false,
+        "sharpe_metadata": 1.286,
+        "h1_metadata": 1.1,
+        "h2_metadata": 1.687,
+        "next_metadata": 1.294,
+        "ret_calendar_metadata": 26.33261589,
+        "dd_metadata": -19.43411765,
+        "saved_reason": "",
+        "neighbours": [
+          "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+          "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv"
+        ],
+        "K": 0.0020283975659229816
+      }
+    },
+    "reads": [
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-D-p10-m4-L-own/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-G-L/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+prof252+time20/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-Ibb/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sw200top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p100-m6-L-f0+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-ensP2-L-f0+lm63top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cs200top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+ev63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrSmed+lm63top2wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4i-H1-p50-m3-L-ev+lm63top3wNu/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a63top3wNu+dvs/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+atrMmed+lm63top2wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dm63a126top2wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top1wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-J252+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+dm63a63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+lm63top2wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+sq50+lm63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H1-p200-m4-L-f0+lm63top5wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+lm63top5wiv126+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D20x3a+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H1-p200-m4-L-f0+nt20g3+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+st2D10x4a+lm63top5wiv63+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf200e50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100s50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+lm63top2wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+zr5+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e+lm63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/otkr_razrabotka/S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m3-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-Dh-p10-m4-L-f0+mf100e50+lm63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top2wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a21top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wiv126+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e25+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m5-L-f0+mf100e50+uDN200+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN40+xd+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ks+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top1wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ts5+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+pc3+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+uDN50+hh126a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wNu+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend38_restored_development/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126p33a63top2wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+xm5+mf100e50+uDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+aDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63ma200top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top1wNu+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      },
+      {
+        "path": "/tmp/trend43_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+        "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+        "min": "2015-01-05 00:00:00",
+        "max": "2021-12-30 00:00:00"
+      }
+    ]
+  },
+  "simulations": {
+    "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv": {
+      "max_diff": {
+        "P": 0.0,
+        "G": 0.0,
+        "Gn": 0.0,
+        "C": 8.673617379884035e-19,
+        "E": 0.0,
+        "M": 0.0,
+        "scale": 0.0
+      },
+      "metrics": {
+        "full": {
+          "sharpe": 1.286,
+          "sharpe_exact": 1.2857638167833392,
+          "orig17": 52.62941176470588,
+          "active": 52.62941176470588,
+          "without_lt30": 52.62941176470588,
+          "calendar_income_legacy": 26.33261589,
+          "ret252": 26.326470588235296,
+          "dd": -19.434117647058827,
+          "expo": 59.7235294117647,
+          "per_ticker": [
+            {
+              "ticker": "AFLT",
+              "sessions": 1765,
+              "active_days": 244,
+              "wr": 51.6,
+              "ret252": 42.74,
+              "dd": -16.94,
+              "expo": 78.7,
+              "trades252": 9.7
+            },
+            {
+              "ticker": "ALRS",
+              "sessions": 1765,
+              "active_days": 137,
+              "wr": 59.1,
+              "ret252": 31.42,
+              "dd": -12.08,
+              "expo": 45.8,
+              "trades252": 7.1
+            },
+            {
+              "ticker": "HYDR",
+              "sessions": 1765,
+              "active_days": 135,
+              "wr": 46.7,
+              "ret252": -24.0,
+              "dd": -42.11,
+              "expo": 47.8,
+              "trades252": 16.2
+            },
+            {
+              "ticker": "IRAO",
+              "sessions": 1755,
+              "active_days": 309,
+              "wr": 53.4,
+              "ret252": 63.33,
+              "dd": -20.76,
+              "expo": 104.2,
+              "trades252": 16.3
+            },
+            {
+              "ticker": "LKOH",
+              "sessions": 1765,
+              "active_days": 258,
+              "wr": 51.9,
+              "ret252": 18.94,
+              "dd": -15.64,
+              "expo": 96.3,
+              "trades252": 19.0
+            },
+            {
+              "ticker": "LSRG",
+              "sessions": 1765,
+              "active_days": 144,
+              "wr": 47.9,
+              "ret252": -2.42,
+              "dd": -17.53,
+              "expo": 49.4,
+              "trades252": 9.9
+            },
+            {
+              "ticker": "MGNT",
+              "sessions": 1765,
+              "active_days": 132,
+              "wr": 50.8,
+              "ret252": 13.7,
+              "dd": -27.18,
+              "expo": 40.5,
+              "trades252": 11.1
+            },
+            {
+              "ticker": "MOEX",
+              "sessions": 1765,
+              "active_days": 167,
+              "wr": 53.3,
+              "ret252": 12.44,
+              "dd": -16.45,
+              "expo": 58.1,
+              "trades252": 12.5
+            },
+            {
+              "ticker": "MTLR",
+              "sessions": 1765,
+              "active_days": 71,
+              "wr": 59.2,
+              "ret252": 132.06,
+              "dd": -19.95,
+              "expo": 23.2,
+              "trades252": 3.0
+            },
+            {
+              "ticker": "MTSS",
+              "sessions": 1765,
+              "active_days": 98,
+              "wr": 52.0,
+              "ret252": -3.05,
+              "dd": -21.3,
+              "expo": 33.9,
+              "trades252": 8.1
+            },
+            {
+              "ticker": "NVTK",
+              "sessions": 1765,
+              "active_days": 260,
+              "wr": 51.5,
+              "ret252": 15.53,
+              "dd": -17.48,
+              "expo": 90.9,
+              "trades252": 16.4
+            },
+            {
+              "ticker": "OGKB",
+              "sessions": 1765,
+              "active_days": 183,
+              "wr": 55.2,
+              "ret252": 47.85,
+              "dd": -25.29,
+              "expo": 59.1,
+              "trades252": 8.9
+            },
+            {
+              "ticker": "PHOR",
+              "sessions": 1765,
+              "active_days": 187,
+              "wr": 52.9,
+              "ret252": 16.81,
+              "dd": -13.99,
+              "expo": 56.7,
+              "trades252": 7.3
+            },
+            {
+              "ticker": "RTKM",
+              "sessions": 1765,
+              "active_days": 70,
+              "wr": 55.7,
+              "ret252": 13.18,
+              "dd": -9.22,
+              "expo": 27.4,
+              "trades252": 5.9
+            },
+            {
+              "ticker": "SBER",
+              "sessions": 1765,
+              "active_days": 258,
+              "wr": 51.9,
+              "ret252": 47.48,
+              "dd": -24.28,
+              "expo": 105.4,
+              "trades252": 15.0
+            },
+            {
+              "ticker": "TATN",
+              "sessions": 1765,
+              "active_days": 164,
+              "wr": 51.2,
+              "ret252": 12.44,
+              "dd": -14.64,
+              "expo": 57.4,
+              "trades252": 11.1
+            },
+            {
+              "ticker": "VTBR",
+              "sessions": 1765,
+              "active_days": 113,
+              "wr": 50.4,
+              "ret252": 9.1,
+              "dd": -15.54,
+              "expo": 40.5,
+              "trades252": 11.9
+            }
+          ],
+          "rate_first": 0.17,
+          "rate_last": 0.085,
+          "n_sessions": 1765
+        },
+        "h1": {
+          "sharpe": 1.1,
+          "sharpe_exact": 1.0995738201299738,
+          "orig17": 49.14705882352941,
+          "active": 49.14705882352941,
+          "without_lt30": 49.09375,
+          "calendar_income_legacy": null,
+          "ret252": 26.826470588235296,
+          "dd": -15.179411764705883,
+          "expo": 62.61764705882353,
+          "per_ticker": [
+            {
+              "ticker": "AFLT",
+              "sessions": 1008,
+              "active_days": 244,
+              "wr": 51.6,
+              "ret252": 74.84,
+              "dd": -16.94,
+              "expo": 137.7,
+              "trades252": 17.0
+            },
+            {
+              "ticker": "ALRS",
+              "sessions": 1008,
+              "active_days": 57,
+              "wr": 54.4,
+              "ret252": 13.4,
+              "dd": -10.69,
+              "expo": 23.2,
+              "trades252": 2.5
+            },
+            {
+              "ticker": "HYDR",
+              "sessions": 1008,
+              "active_days": 75,
+              "wr": 40.0,
+              "ret252": -38.27,
+              "dd": -33.49,
+              "expo": 50.4,
+              "trades252": 15.2
+            },
+            {
+              "ticker": "IRAO",
+              "sessions": 998,
+              "active_days": 301,
+              "wr": 53.8,
+              "ret252": 117.32,
+              "dd": -19.2,
+              "expo": 177.3,
+              "trades252": 26.5
+            },
+            {
+              "ticker": "LKOH",
+              "sessions": 1008,
+              "active_days": 145,
+              "wr": 45.5,
+              "ret252": 15.72,
+              "dd": -15.64,
+              "expo": 86.1,
+              "trades252": 21.6
+            },
+            {
+              "ticker": "LSRG",
+              "sessions": 1008,
+              "active_days": 83,
+              "wr": 41.0,
+              "ret252": -1.31,
+              "dd": -11.51,
+              "expo": 53.2,
+              "trades252": 9.2
+            },
+            {
+              "ticker": "MGNT",
+              "sessions": 1008,
+              "active_days": 31,
+              "wr": 51.6,
+              "ret252": 10.35,
+              "dd": -7.31,
+              "expo": 16.1,
+              "trades252": 5.3
+            },
+            {
+              "ticker": "MOEX",
+              "sessions": 1008,
+              "active_days": 63,
+              "wr": 50.8,
+              "ret252": 15.24,
+              "dd": -10.44,
+              "expo": 33.8,
+              "trades252": 6.4
+            },
+            {
+              "ticker": "MTLR",
+              "sessions": 1008,
+              "active_days": 48,
+              "wr": 60.4,
+              "ret252": 154.29,
+              "dd": -19.95,
+              "expo": 25.0,
+              "trades252": 3.9
+            },
+            {
+              "ticker": "MTSS",
+              "sessions": 1008,
+              "active_days": 51,
+              "wr": 43.1,
+              "ret252": -23.56,
+              "dd": -17.23,
+              "expo": 25.3,
+              "trades252": 7.4
+            },
+            {
+              "ticker": "NVTK",
+              "sessions": 1008,
+              "active_days": 185,
+              "wr": 49.2,
+              "ret252": 38.83,
+              "dd": -17.25,
+              "expo": 110.2,
+              "trades252": 18.1
+            },
+            {
+              "ticker": "OGKB",
+              "sessions": 1008,
+              "active_days": 80,
+              "wr": 48.8,
+              "ret252": 17.64,
+              "dd": -22.34,
+              "expo": 47.7,
+              "trades252": 6.4
+            },
+            {
+              "ticker": "PHOR",
+              "sessions": 1008,
+              "active_days": 60,
+              "wr": 46.7,
+              "ret252": -9.53,
+              "dd": -11.26,
+              "expo": 22.8,
+              "trades252": 4.2
+            },
+            {
+              "ticker": "RTKM",
+              "sessions": 1008,
+              "active_days": 22,
+              "wr": 50.0,
+              "ret252": 4.47,
+              "dd": -1.6,
+              "expo": 16.2,
+              "trades252": 2.8
+            },
+            {
+              "ticker": "SBER",
+              "sessions": 1008,
+              "active_days": 172,
+              "wr": 51.7,
+              "ret252": 56.76,
+              "dd": -14.87,
+              "expo": 120.4,
+              "trades252": 12.8
+            },
+            {
+              "ticker": "TATN",
+              "sessions": 1008,
+              "active_days": 164,
+              "wr": 51.2,
+              "ret252": 21.78,
+              "dd": -14.64,
+              "expo": 100.4,
+              "trades252": 19.5
+            },
+            {
+              "ticker": "VTBR",
+              "sessions": 1008,
+              "active_days": 35,
+              "wr": 45.7,
+              "ret252": -11.92,
+              "dd": -13.69,
+              "expo": 18.7,
+              "trades252": 7.8
+            }
+          ],
+          "rate_first": 0.17,
+          "rate_last": 0.0775,
+          "n_sessions": 1008
+        },
+        "h2": {
+          "sharpe": 1.687,
+          "sharpe_exact": 1.6868796442929725,
+          "orig17": 48.982352941176465,
+          "active": 55.51333333333333,
+          "without_lt30": 56.82307692307692,
+          "calendar_income_legacy": null,
+          "ret252": 25.70235294117647,
+          "dd": -11.023529411764706,
+          "expo": 55.92352941176471,
+          "per_ticker": [
+            {
+              "ticker": "AFLT",
+              "sessions": 757,
+              "active_days": 0,
+              "wr": 0.0,
+              "ret252": 0.0,
+              "dd": -0.0,
+              "expo": 0.0,
+              "trades252": 0.0
+            },
+            {
+              "ticker": "ALRS",
+              "sessions": 757,
+              "active_days": 80,
+              "wr": 62.5,
+              "ret252": 55.42,
+              "dd": -12.08,
+              "expo": 75.7,
+              "trades252": 13.2
+            },
+            {
+              "ticker": "HYDR",
+              "sessions": 757,
+              "active_days": 60,
+              "wr": 55.0,
+              "ret252": -5.01,
+              "dd": -8.73,
+              "expo": 44.4,
+              "trades252": 17.4
+            },
+            {
+              "ticker": "IRAO",
+              "sessions": 757,
+              "active_days": 8,
+              "wr": 37.5,
+              "ret252": -7.84,
+              "dd": -8.74,
+              "expo": 7.9,
+              "trades252": 2.8
+            },
+            {
+              "ticker": "LKOH",
+              "sessions": 757,
+              "active_days": 113,
+              "wr": 60.2,
+              "ret252": 23.22,
+              "dd": -11.88,
+              "expo": 109.9,
+              "trades252": 12.7
+            },
+            {
+              "ticker": "LSRG",
+              "sessions": 757,
+              "active_days": 61,
+              "wr": 57.4,
+              "ret252": -3.89,
+              "dd": -17.53,
+              "expo": 44.4,
+              "trades252": 10.8
+            },
+            {
+              "ticker": "MGNT",
+              "sessions": 757,
+              "active_days": 101,
+              "wr": 50.5,
+              "ret252": 18.17,
+              "dd": -27.18,
+              "expo": 72.9,
+              "trades252": 18.9
+            },
+            {
+              "ticker": "MOEX",
+              "sessions": 757,
+              "active_days": 104,
+              "wr": 54.8,
+              "ret252": 8.71,
+              "dd": -16.45,
+              "expo": 90.5,
+              "trades252": 20.8
+            },
+            {
+              "ticker": "MTLR",
+              "sessions": 757,
+              "active_days": 23,
+              "wr": 56.5,
+              "ret252": 102.45,
+              "dd": -4.73,
+              "expo": 20.8,
+              "trades252": 1.9
+            },
+            {
+              "ticker": "MTSS",
+              "sessions": 757,
+              "active_days": 47,
+              "wr": 61.7,
+              "ret252": 24.25,
+              "dd": -4.55,
+              "expo": 45.4,
+              "trades252": 9.0
+            },
+            {
+              "ticker": "NVTK",
+              "sessions": 757,
+              "active_days": 75,
+              "wr": 57.3,
+              "ret252": -15.5,
+              "dd": -14.07,
+              "expo": 65.1,
+              "trades252": 14.1
+            },
+            {
+              "ticker": "OGKB",
+              "sessions": 757,
+              "active_days": 103,
+              "wr": 60.2,
+              "ret252": 88.09,
+              "dd": -8.15,
+              "expo": 74.2,
+              "trades252": 12.3
+            },
+            {
+              "ticker": "PHOR",
+              "sessions": 757,
+              "active_days": 127,
+              "wr": 55.9,
+              "ret252": 51.89,
+              "dd": -13.99,
+              "expo": 102.0,
+              "trades252": 11.3
+            },
+            {
+              "ticker": "RTKM",
+              "sessions": 757,
+              "active_days": 48,
+              "wr": 58.3,
+              "ret252": 24.77,
+              "dd": -9.22,
+              "expo": 42.4,
+              "trades252": 9.9
+            },
+            {
+              "ticker": "SBER",
+              "sessions": 757,
+              "active_days": 86,
+              "wr": 52.3,
+              "ret252": 35.13,
+              "dd": -14.56,
+              "expo": 85.5,
+              "trades252": 17.9
+            },
+            {
+              "ticker": "TATN",
+              "sessions": 757,
+              "active_days": 0,
+              "wr": 0.0,
+              "ret252": 0.0,
+              "dd": -0.0,
+              "expo": 0.0,
+              "trades252": 0.0
+            },
+            {
+              "ticker": "VTBR",
+              "sessions": 757,
+              "active_days": 78,
+              "wr": 52.6,
+              "ret252": 37.08,
+              "dd": -15.54,
+              "expo": 69.6,
+              "trades252": 17.4
+            }
+          ],
+          "rate_first": 0.0775,
+          "rate_last": 0.085,
+          "n_sessions": 757
+        }
+      },
+      "next_metrics": {
+        "sharpe": 1.294,
+        "sharpe_exact": 1.2935745463405903,
+        "orig17": 52.65294117647059,
+        "active": 52.65294117647059,
+        "without_lt30": 52.65294117647059,
+        "calendar_income_legacy": 26.44440668,
+        "ret252": 26.438235294117653,
+        "dd": -19.496470588235294,
+        "expo": 59.7235294117647,
+        "per_ticker": [
+          {
+            "ticker": "AFLT",
+            "sessions": 1765,
+            "active_days": 244,
+            "wr": 52.0,
+            "ret252": 43.08,
+            "dd": -17.06,
+            "expo": 78.7,
+            "trades252": 9.7
+          },
+          {
+            "ticker": "ALRS",
+            "sessions": 1765,
+            "active_days": 137,
+            "wr": 59.1,
+            "ret252": 29.94,
+            "dd": -12.56,
+            "expo": 45.8,
+            "trades252": 7.1
+          },
+          {
+            "ticker": "HYDR",
+            "sessions": 1765,
+            "active_days": 135,
+            "wr": 46.7,
+            "ret252": -23.65,
+            "dd": -41.57,
+            "expo": 47.8,
+            "trades252": 16.2
+          },
+          {
+            "ticker": "IRAO",
+            "sessions": 1755,
+            "active_days": 309,
+            "wr": 53.1,
+            "ret252": 65.77,
+            "dd": -20.89,
+            "expo": 104.2,
+            "trades252": 16.3
+          },
+          {
+            "ticker": "LKOH",
+            "sessions": 1765,
+            "active_days": 258,
+            "wr": 51.9,
+            "ret252": 17.9,
+            "dd": -15.71,
+            "expo": 96.3,
+            "trades252": 19.0
+          },
+          {
+            "ticker": "LSRG",
+            "sessions": 1765,
+            "active_days": 144,
+            "wr": 48.6,
+            "ret252": -3.75,
+            "dd": -17.36,
+            "expo": 49.4,
+            "trades252": 9.9
+          },
+          {
+            "ticker": "MGNT",
+            "sessions": 1765,
+            "active_days": 132,
+            "wr": 50.8,
+            "ret252": 14.61,
+            "dd": -25.99,
+            "expo": 40.5,
+            "trades252": 11.1
+          },
+          {
+            "ticker": "MOEX",
+            "sessions": 1765,
+            "active_days": 167,
+            "wr": 52.7,
+            "ret252": 13.3,
+            "dd": -16.27,
+            "expo": 58.1,
+            "trades252": 12.5
+          },
+          {
+            "ticker": "MTLR",
+            "sessions": 1765,
+            "active_days": 71,
+            "wr": 59.2,
+            "ret252": 131.33,
+            "dd": -20.83,
+            "expo": 23.2,
+            "trades252": 3.0
+          },
+          {
+            "ticker": "MTSS",
+            "sessions": 1765,
+            "active_days": 98,
+            "wr": 53.1,
+            "ret252": -2.73,
+            "dd": -20.95,
+            "expo": 33.9,
+            "trades252": 8.1
+          },
+          {
+            "ticker": "NVTK",
+            "sessions": 1765,
+            "active_days": 260,
+            "wr": 51.9,
+            "ret252": 16.52,
+            "dd": -17.44,
+            "expo": 90.9,
+            "trades252": 16.4
+          },
+          {
+            "ticker": "OGKB",
+            "sessions": 1765,
+            "active_days": 183,
+            "wr": 54.6,
+            "ret252": 48.75,
+            "dd": -25.26,
+            "expo": 59.1,
+            "trades252": 8.9
+          },
+          {
+            "ticker": "PHOR",
+            "sessions": 1765,
+            "active_days": 187,
+            "wr": 52.4,
+            "ret252": 16.55,
+            "dd": -13.77,
+            "expo": 56.7,
+            "trades252": 7.3
+          },
+          {
+            "ticker": "RTKM",
+            "sessions": 1765,
+            "active_days": 70,
+            "wr": 55.7,
+            "ret252": 13.4,
+            "dd": -9.11,
+            "expo": 27.4,
+            "trades252": 5.9
+          },
+          {
+            "ticker": "SBER",
+            "sessions": 1765,
+            "active_days": 258,
+            "wr": 51.9,
+            "ret252": 47.13,
+            "dd": -25.19,
+            "expo": 105.4,
+            "trades252": 15.0
+          },
+          {
+            "ticker": "TATN",
+            "sessions": 1765,
+            "active_days": 164,
+            "wr": 51.8,
+            "ret252": 13.25,
+            "dd": -14.66,
+            "expo": 57.4,
+            "trades252": 11.1
+          },
+          {
+            "ticker": "VTBR",
+            "sessions": 1765,
+            "active_days": 113,
+            "wr": 49.6,
+            "ret252": 8.05,
+            "dd": -16.82,
+            "expo": 40.5,
+            "trades252": 11.9
+          }
+        ],
+        "rate_first": 0.17,
+        "rate_last": 0.085,
+        "n_sessions": 1765
+      },
+      "leverage_max": 1.0,
+      "future_tamper": {
+        "2018-06-01": {
+          "P": 0.0,
+          "G": 0.0,
+          "Gn": 0.0,
+          "C": 0.0,
+          "E": 0.0,
+          "M": 0.0,
+          "weights": 0.0
+        },
+        "2020-06-01": {
+          "P": 0.0,
+          "G": 0.0,
+          "Gn": 0.0,
+          "C": 0.0,
+          "E": 0.0,
+          "M": 0.0,
+          "weights": 0.0
+        }
+      },
+      "own_previous_day_whole_phase": true
+    }
+  },
+  "raw_train_reads": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+      "filters": "[('datetime', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "rows": 291751,
+      "sha256": "a602577ad9df043a144534766adc18fc78701f35bc6e688dc572124837e37e65"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+      "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "rows": 2073,
+      "sha256": "daca269826f8e09352a157a4da06b295c6228caa5bc460e608f0b20059e61c4e"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
+      "filters": "[('begin', '<', '2021-12-31')]",
+      "rows": 92739,
+      "sha256": "40a7f1fb9f4697c74ada7a5ec80817757fb0988a88cdc5d4a313d5bc551f5612"
+    }
+  ],
+  "source_count_verified": 401,
+  "authorized_historical_doc_delta": {
+    "docs/plany/trend/CEL_KARTOCHKA.md": {
+      "historical4bc_sha256": "564e2eea59aee8266c121a52a558249520540b61ad1ef47a00a22805077d07eb",
+      "current6004_sha256": "17f4868921c9a81f61b65c53757b5dee1c447fe4846c18009fdb33eba2e61ac9"
+    },
+    "docs/plany/trend/PEREDACHA.md": {
+      "historical4bc_sha256": "d1c4fc2235c8da7698edfdd8915d9e7358d02b39c1684d100192a3c063219829",
+      "current6004_sha256": "9d468422a99092024fad85e21ff0909a980c6e3216baf293adfcb554b4a55332"
+    },
+    "docs/plany/trend/ZHURNAL.md": {
+      "historical4bc_sha256": "aa7a80eab22edfc36089d637bb6f11c39b649b23f8958c48d41a9e4e8c56685f",
+      "current6004_sha256": "913b18f409147799a3db9d3bb828f0265a66eb201fa58d2ac5fe57501ebd00c7"
+    }
+  },
+  "run1_stop": "Saved24/U6 executed, then historical card pin mismatch after parent doc-only6004; no raw market/model loaded; retry explicitly authorized",
+  "limits": "Own full model only for final qualified dv candidate; all24 orig17/K independently, other models Sharpe/return/DD are saved metadata. Actual2022/gates/heldout never loaded; stage code/science unchanged."
+}

@@ -1,0 +1,196 @@
+{
+  "verdict": "REPORT_ONLY_CORRECTION_SUFFICIENT",
+  "changed_lines": 8,
+  "changes": [
+    {
+      "line": 107,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 161,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 241,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 295,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 375,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 429,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 509,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    },
+    {
+      "line": 563,
+      "old_order": [
+        "version",
+        "tickers",
+        "dividend",
+        "convention",
+        "benchmark_rate",
+        "benchmark_formula",
+        "cash_policy"
+      ],
+      "new_order": [
+        "benchmark_formula",
+        "benchmark_rate",
+        "cash_policy",
+        "convention",
+        "dividend",
+        "tickers",
+        "version"
+      ]
+    }
+  ],
+  "dict_values_exact": true,
+  "all_other_bytes_exact": true,
+  "negative_mutations": [
+    {
+      "mutation": "provenance_value",
+      "caught": true,
+      "reason": "Provenance values changed"
+    },
+    {
+      "mutation": "nonprovenance",
+      "caught": true,
+      "reason": "Non-provenance text changed"
+    }
+  ],
+  "old_report_sha256": "83a24633fa2b4c73db57b9c8ed433e18d04a4e9f675bd8a7592bd024daae29e7",
+  "correct_saved_rebuild_sha256": "1ca1ecc1e011651f3541d287c9289887a67d6723f082fb312c4ca4f3437502df",
+  "root_source_and_numerical_inputs_unchanged": true,
+  "protected_count": 360,
+  "models_executed": 0,
+  "raw_market_reads": 0,
+  "gate_reads": 0,
+  "cause": "isolated runtime passes native stats with insertion-order dict; saved vol sorts keys; official cmd_run43/check both build from saved inputs"
+}

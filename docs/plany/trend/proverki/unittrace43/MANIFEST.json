@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED; actual job awaits separate parent GO",
+  "candidate": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+  "window": 20,
+  "threshold": 0.5,
+  "raw_input_expected_stat": [
+    8754844,
+    1796377101991562458,
+    1796377101991562458,
+    208461220,
+    16777232
+  ],
+  "frozen": {
+    "/tmp/trend43_unittrace/trace43_units.py": "1c603c5d6ac4f377a58c926e2008889ced71c4aaf2984d087c7404de3ddaf625",
+    "/tmp/trend43_unittrace/PLAN.md": "8e9da7fe74f7392c3becddbfa130033e6af3fc780db1f275bd497322bf23e20b",
+    "/tmp/trend43_unittrace/GATES.md": "dbc6933643cfef87240dd5c320403fbda6edb48fd0c9893e53fc520f5a0801d3",
+    "/tmp/trend43_review/own43_core.py": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_grid43.py": "f13985722792d74bb3fbd22c45861e5125a8c349b817df8977e788745fb97db9",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel43.py": "5f5e68954a73a30b18eaa0cff9cacab3a6096e770cf343ea33b83ca133fa224d",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel31.py": "32a4076c5b837020061e1cba2fda41b6b865123200ddad6b05b3ccf83d68f051",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_dannye.py": "28de74ec3ade1828df3cc278b86779b92aea33e7b5792128bf8139c6a4aad9aa",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_dannye3.py": "11efb85584611f0484237be148376921b4abfd18e67dba441ba594fc075bf0b5",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet": "aaac47fc65489ff83cdcf21b78f47175a6d1b3ffe73074a39ef11f6fd99d97ae"
+  },
+  "no_models_or_returns_or_TR": true,
+  "trial_count": 0
+}

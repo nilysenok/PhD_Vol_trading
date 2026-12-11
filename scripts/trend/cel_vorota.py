@@ -20,7 +20,7 @@ import cel_dannye as D  # noqa: E402
 import cel_dannye3 as D3  # noqa: E402
 import cel_grid8 as G8  # noqa: E402
 import cel_dannye13 as D13  # noqa: E402
-import cel_grid42 as G42  # noqa: E402
+import cel_grid43 as G43  # noqa: E402
 import cel_grid9 as G9  # noqa: E402
 import cel_kal as KAL  # noqa: E402
 import cel_metr as M  # noqa: E402
@@ -33,6 +33,7 @@ import cel_run9 as R9  # noqa: E402
 import cel_sel as SEL  # noqa: E402
 import cel_wrt as W  # noqa: E402
 
+_STANDARD_LOADER, _STANDARD_LOADER3 = D.load_market, D3.load_market3
 PROPUSK = R.CEL / "propuska.csv"
 VOROTA = R.CEL / "vorota.csv"
 PROPUSK_COLS = ["data", "s3", "s4", "proveril"]
@@ -51,7 +52,7 @@ def read_rows(path):
 
 # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
 # (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
-OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24, 10: 29, 11: 47, 12: 54, 13: 61, 14: 66, 15: 74, 16: 80, 17: 82, 18: 86, 19: 92, 20: 96, 21: 96, 22: 96, 23: 99, 24: 102, 25: 107, 26: 111, 27: 114, 28: 114, 29: 116, 30: 116, 31: 119, 32: 120, 33: 120, 34: 120, 35: 120, 36: 120, 37: 120, 38: 121, 39: 121, 40: 121, 41: 121, 42: 121}   # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
+OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24, 10: 29, 11: 47, 12: 54, 13: 61, 14: 66, 15: 74, 16: 80, 17: 82, 18: 86, 19: 92, 20: 96, 21: 96, 22: 96, 23: 99, 24: 102, 25: 107, 26: 111, 27: 114, 28: 114, 29: 116, 30: 116, 31: 119, 32: 120, 33: 120, 34: 120, 35: 120, 36: 120, 37: 120, 38: 121, 39: 121, 40: 121, 41: 121, 42: 121, 43: 121}   # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
 #                                                                          круг 7 — после открытий 1–13 (плюс две пары круга 6, названные в коде круга 7: `cel_doc7.OPEN6`);
 #                                                                          круг 8 — после открытий 1–17 (плюс пара круга 7, названная в коде круга 8: `cel_doc8.OPEN7`)
 
@@ -74,7 +75,7 @@ def check_not_opened(s3, s4, path=VOROTA):
 
 
 def check_names(s3, s4):
-    g = G42.all_by_name42()                                               # точки кругов 1–37 (и двойники `exd` точек кругов 11–37)
+    g = G43.all_by_name43()                                               # точки кругов 1–37 (и двойники `exd` точек кругов 11–37)
     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
         raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–37 или {s4!r} не точка S4 кругов 1–37")
     return g[s3], g[s4]
@@ -89,14 +90,21 @@ def needs_m10(*pts):
     return any(getattr(p, "tf", "") == "M10" for p in pts)
 
 
-def make_bundle(mk, *pts):
+def make_bundle(mk, *pts, bundle_factory=None):
     """Рынки круга 9 (дивиденды режима ворот читаются здесь — вызывать только внутри `D.gate()`); None — в паре нет точек круга 9."""
     if not any(isinstance(p, G9.P9) for p in pts):
         return None
     base = mk["dh"] if isinstance(mk, dict) else mk
     if any(x[0] == "st" for p in pts for x in getattr(p, "fl", ())):                  # Л41: Supertrend индекса (`mxSTp`) — дневные high, low IMOEX режима ворот читаются здесь же, внутри `D.gate()`
         D13.attach_idx_hl(base, "vorota")
-    return R9.Bundle(base, "vorota")
+    needs43 = any(getattr(p, "q43_kind", "") == "tr" for p in pts)
+    if needs43 and base.rate is None:
+        raise ValueError("reference43 requires loader-provided rate; no production fallback")
+    bundle = (R9.Bundle if bundle_factory is None else bundle_factory)(base, "vorota")
+    if needs43:
+        from cel_ref43 import prepare_reference
+        prepare_reference(bundle, base.rate)
+    return bundle
 
 
 def eval_pair(mk, kr, p3, p4, outdir=None, gfile=SEL.GFILE, bundle=None):
@@ -136,11 +144,14 @@ def load_gate_market(p3, p4, loader, loader3):
     return mk["old"] if len(mk) == 1 and "old" in mk else mk
 
 
-def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.load_market, kr=None, now=None, gfile=SEL.GFILE, loader3=D3.load_market3):
+def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=_STANDARD_LOADER, kr=None, now=None, gfile=SEL.GFILE, loader3=_STANDARD_LOADER3, bundle_factory=None):
     """Открытие ворот для пары (точки кругов 1–3). Порядок: имена → пропуск → «не открывалась» → загрузка данных до 03.02.2026 (внутри gate) → счёт → запись."""
     p3, p4 = check_names(s3, s4)
     check_pass(s3, s4, propusk)
     check_not_opened(s3, s4, vorota)
+    needs43 = any(getattr(p, "q43_kind", "") == "tr" for p in (p3, p4))
+    if needs43 and bundle_factory is None and (loader is not _STANDARD_LOADER or loader3 is not _STANDARD_LOADER3):
+        raise ValueError("reference43 custom loader requires explicit bundle_factory before production IO")
     if kr is None:
         import chest_lib as C
         kr = C.kr_diss()
@@ -148,7 +159,7 @@ def open_pair(s3, s4, propusk=PROPUSK, vorota=VOROTA, outroot=None, loader=D.loa
     outdir = (Path(outroot) if outroot is not None else Path(vorota).parent / "vorota") / str(num)
     with D.gate():
         mk = load_gate_market(p3, p4, loader, loader3)
-        bundle = make_bundle(mk, p3, p4)
+        bundle = make_bundle(mk, p3, p4) if bundle_factory is None else make_bundle(mk, p3, p4, bundle_factory=bundle_factory)
     res, mp = eval_pair(mk, kr, p3, p4, outdir, gfile, bundle)
     row = {"num": num, "time": (now or datetime.now()).strftime("%Y-%m-%d %H:%M:%S"), "s3": s3, "s4": s4,
            **{f"{s}_{k}": res[s][k] for s in ("S3", "S4") for k in PARTS}, "mera_pair": mp, "planka": M.planka(mp, res["S3"]["sharpe"], res["S4"]["sharpe"])}

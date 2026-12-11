@@ -1,0 +1,31 @@
+{
+  "verdict": "STATIC_CONTRACT_READY_FOR_SEPARATE_PARENT_SMOKE_ONLY_GO",
+  "gates_closed": 8,
+  "gates_total": 8,
+  "harness_runtime_executed": false,
+  "scientific_imports_executed": false,
+  "real_market_reads_by_review": 0,
+  "reviewed_sha256": {
+    "MANIFEST.json": "a9005198ce4298fe8020e8a65579fcea684dca180dcf2551d40aa104e58b7f84",
+    "runner.py": "54293486497648d56eecac6206f7197531bb26c537d2e636b67f5b06f9988406",
+    "runtime_body.py": "f5731a1c6f7c2e3c562deca84635a448abb702b4f2e82ae6d1b737ffce7e078c",
+    "SMOKE_UNIT_ACCEPTANCE.json": "3304a8d5b3ecdb9aede7ee8eb2999239b16fd76acc20cb96906dccfce067459d",
+    "RUNTIME43.md": "b9ae1c9cec512cfb45126ab83284de3400d76a4446a3f6ca2649d2cb8d54fdb1"
+  },
+  "stage_scope": [
+    "smoke-only",
+    "controls-only after separate GO and exact smoke receipt",
+    "run24 after separate GO and exact controls receipt"
+  ],
+  "source43_patch_sha256": "e98021cbf672bf2154f6309dfcbf9dbd6b1c37adf4eff505407061fd0d2c9739",
+  "root_head": "4bc3ee561",
+  "source43_changed": false,
+  "go_granted_by_review": false,
+  "open_static_review_issues": [],
+  "review_evidence_sha256": {
+    "GATES.md": "64b09e9642d9d9d45e6d1143d8560efb63444d44081d1370f1a6ecf530505d9c",
+    "REVIEW.md": "929234b4909219cdadb50a936e2901fdb224512cf6b51c20c6af23cc93cab64d",
+    "check_static.py": "63721439f101fd65ef93e9048dc427993a4b22e2cf82aa3a272fe0a4e08d47a8",
+    "check_static_final.log": "73a8665f27f73bdbc925bb864deaafaf7abae942e8b6fccb3943fe018167c8a3"
+  }
+}

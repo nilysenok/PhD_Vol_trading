@@ -1,0 +1,259 @@
+{
+  "status": "VERIFIED:41 exact archived files,41 cmp/hash matched,18 historical evidence pins exact",
+  "root_stage_context": "6004b9ae1",
+  "manifest_doc_commit": "4bc3ee561",
+  "historical_note": "PEREDACHA and ZHURNAL pins recovered from exact matching git4bc3ee561 blobs, never replaced with later working files",
+  "manifest_evidence_pins": 18,
+  "files": [
+    {
+      "source": "/tmp/trend43_runtime/RUNTIME43.md",
+      "archive": "RUNTIME43.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/RUNTIME43.md",
+      "sha256": "b9ae1c9cec512cfb45126ab83284de3400d76a4446a3f6ca2649d2cb8d54fdb1"
+    },
+    {
+      "source": "/tmp/trend43_runtime/runner.py",
+      "archive": "runner.py",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/runner.py",
+      "sha256": "54293486497648d56eecac6206f7197531bb26c537d2e636b67f5b06f9988406"
+    },
+    {
+      "source": "/tmp/trend43_runtime/runtime_body.py",
+      "archive": "runtime_body.py",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/runtime_body.py",
+      "sha256": "f5731a1c6f7c2e3c562deca84635a448abb702b4f2e82ae6d1b737ffce7e078c"
+    },
+    {
+      "source": "/tmp/trend43_runtime/MANIFEST.json",
+      "archive": "MANIFEST.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/MANIFEST.json",
+      "sha256": "a9005198ce4298fe8020e8a65579fcea684dca180dcf2551d40aa104e58b7f84"
+    },
+    {
+      "source": "/tmp/trend43_runtime/SMOKE_UNIT_ACCEPTANCE.json",
+      "archive": "SMOKE_UNIT_ACCEPTANCE.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/SMOKE_UNIT_ACCEPTANCE.json",
+      "sha256": "3304a8d5b3ecdb9aede7ee8eb2999239b16fd76acc20cb96906dccfce067459d"
+    },
+    {
+      "source": "/tmp/trend43_runtime/CONTROLS_UNIT_ACCEPTANCE.json",
+      "archive": "CONTROLS_UNIT_ACCEPTANCE.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/CONTROLS_UNIT_ACCEPTANCE.json",
+      "sha256": "d48770ea6241908acb1e56c226b5a2bf52252634df53e1550e96032581ae4459"
+    },
+    {
+      "source": "/tmp/trend43_runtime/RUN24_UNIT_ACCEPTANCE.json",
+      "archive": "RUN24_UNIT_ACCEPTANCE.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/RUN24_UNIT_ACCEPTANCE.json",
+      "sha256": "a9deef9fd632f1cf22cbedd34166ceeaf283148ca018974000eb5bb7e37939b3"
+    },
+    {
+      "source": "/tmp/trend43_runtime_review/REVIEW.md",
+      "archive": "review/REVIEW.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/review/REVIEW.md",
+      "sha256": "929234b4909219cdadb50a936e2901fdb224512cf6b51c20c6af23cc93cab64d"
+    },
+    {
+      "source": "/tmp/trend43_runtime_review/review.json",
+      "archive": "review/review.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/review/review.json",
+      "sha256": "b4df8e42a6e30895c997e3d52b7cfd6b0b1eb8538c6b3f5fb844af47ffd54072"
+    },
+    {
+      "source": "/tmp/trend43_runtime_review/check_static.py",
+      "archive": "review/check_static.py",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/review/check_static.py",
+      "sha256": "63721439f101fd65ef93e9048dc427993a4b22e2cf82aa3a272fe0a4e08d47a8"
+    },
+    {
+      "source": "/tmp/trend43_runtime_review/check_static_parent.log",
+      "archive": "review/check_static_parent.log",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/review/check_static_parent.log",
+      "sha256": "73a8665f27f73bdbc925bb864deaafaf7abae942e8b6fccb3943fe018167c8a3"
+    },
+    {
+      "source": "/tmp/trend43_smoke/result.json",
+      "archive": "smoke/result.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/smoke/result.json",
+      "sha256": "33db1611a4764eb8de6cd47edeb28a594103ab6c54831d15b542908ec7419446"
+    },
+    {
+      "source": "/tmp/trend43_smoke/terminal_state.json",
+      "archive": "smoke/terminal_state.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/smoke/terminal_state.json",
+      "sha256": "090698903fc4749c8214b224d08edc502839a1445c9c0ff642063043d6971545"
+    },
+    {
+      "source": "/tmp/trend43_smoke/run.log",
+      "archive": "smoke/run.log",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/smoke/run.log",
+      "sha256": "71dbe983728a49b0de79d8f94d1da088813f1a5e86d934d27696c873fc046a25"
+    },
+    {
+      "source": "/tmp/trend43_controls/result.json",
+      "archive": "controls/result.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/controls/result.json",
+      "sha256": "746faedb1cc48d96d7e0d8da0657604ad70cffa9c2a0664a0fcd255a466cb837"
+    },
+    {
+      "source": "/tmp/trend43_controls/terminal_state.json",
+      "archive": "controls/terminal_state.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/controls/terminal_state.json",
+      "sha256": "0af30eb17cc5605deacb2c228a239ad99f342f0e05dc7ef914c09fdce1448006"
+    },
+    {
+      "source": "/tmp/trend43_controls/run.log",
+      "archive": "controls/run.log",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/controls/run.log",
+      "sha256": "59f36898b15f6678cb146e572ebf38cfc2a4f3b5a1c7e8eaa1f9a2fd68dd0dcc"
+    },
+    {
+      "source": "/tmp/trend43_run/result.json",
+      "archive": "run24/result.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/run24/result.json",
+      "sha256": "4712467e0aaaaf57cf9d983d39d2ed194c3200cd504598ab0e771b2ae2767f1a"
+    },
+    {
+      "source": "/tmp/trend43_run/terminal_state.json",
+      "archive": "run24/terminal_state.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/run24/terminal_state.json",
+      "sha256": "250d628b267b680f748b1db4f6d3a75aec4800b89ba327e0cbd4385fc82f3271"
+    },
+    {
+      "source": "/tmp/trend43_run/run.log",
+      "archive": "run24/run.log",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/run24/run.log",
+      "sha256": "6e09208825726f8e01535514a5394b449bbc865c0ba1dead1a2bca5b6d05547e"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES43.md",
+      "archive": "pins/GATES43.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/GATES43.md",
+      "sha256": "1fc08200238644a2b0ed912128b24b20ae4d94db5a8a07c3436a69354b0bb7dc"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PROVERKA43_DATA.md",
+      "archive": "pins/PROVERKA43_DATA.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/PROVERKA43_DATA.md",
+      "sha256": "b3097cac0b39f8055593c446cce8375bd395614faa6371ce028eae2caf3165a8"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+      "archive": "pins/PEREDACHA.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/PEREDACHA.md",
+      "sha256": "d1c4fc2235c8da7698edfdd8915d9e7358d02b39c1684d100192a3c063219829",
+      "git_commit": "4bc3ee561",
+      "git_path": "docs/plany/trend/PEREDACHA.md"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+      "archive": "pins/ZHURNAL.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/ZHURNAL.md",
+      "sha256": "aa7a80eab22edfc36089d637bb6f11c39b649b23f8958c48d41a9e4e8c56685f",
+      "git_commit": "4bc3ee561",
+      "git_path": "docs/plany/trend/ZHURNAL.md"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/IRAO_MANIFEST.json",
+      "archive": "pins/proverki/precount43/IRAO_MANIFEST.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/IRAO_MANIFEST.json",
+      "sha256": "2ee9de4f99a1028e366194b5d1d464a490b54d51146cb24d7106b1e54379dd11"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/IRAO_PLAN.md",
+      "archive": "pins/proverki/precount43/IRAO_PLAN.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/IRAO_PLAN.md",
+      "sha256": "b6454384b9319c98434dadde235ec0489a30562c8805b985e995ab38818ab024"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/IRAO_VERDICT.md",
+      "archive": "pins/proverki/precount43/IRAO_VERDICT.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/IRAO_VERDICT.md",
+      "sha256": "ac8241949224e7c7913c9acfb2d36ce9df1f9ae1adae6bf3898f29c008c19262"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/MANIFEST.json",
+      "archive": "pins/proverki/precount43/MANIFEST.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/MANIFEST.json",
+      "sha256": "e4032fa1ae7f828f22974085ba3b3116d6fee01c85ed47e29f272ef80424afa2"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/PLAN43_PRECOUNT.md",
+      "archive": "pins/proverki/precount43/PLAN43_PRECOUNT.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/PLAN43_PRECOUNT.md",
+      "sha256": "b3fdda3dddfc3cb2910aed60bbf25ca6cb8db769a397f601bab86ce2693ad62c"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/POST_READ.md",
+      "archive": "pins/proverki/precount43/POST_READ.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/POST_READ.md",
+      "sha256": "b21f15f4bd37d1bdbd6b88daa5cb9345daab034789b50970612ac53a13342b9b"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/RAW_REFERENCE_REVIEW.md",
+      "archive": "pins/proverki/precount43/RAW_REFERENCE_REVIEW.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/RAW_REFERENCE_REVIEW.md",
+      "sha256": "3b9b124a47f393bbd89b523bf2a7ae4b3211016ceab575611a7b61eab9899e17"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/REVIEW.md",
+      "archive": "pins/proverki/precount43/REVIEW.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/REVIEW.md",
+      "sha256": "fbc4958b9f1cdaa074d7523bfd8e95dd581ad13b327653770e7ec4854982e663"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/UNIT_CONTRACT_PEER_REVIEW_HISTORICAL.md",
+      "archive": "pins/proverki/precount43/UNIT_CONTRACT_PEER_REVIEW_HISTORICAL.md",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/UNIT_CONTRACT_PEER_REVIEW_HISTORICAL.md",
+      "sha256": "4a0095515ef0d505271cf6ee95d6fb96873c5ac78c9f351bca9fb1ec5749e304"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/irao_inspect_units.py",
+      "archive": "pins/proverki/precount43/irao_inspect_units.py",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/irao_inspect_units.py",
+      "sha256": "3f118c8ad3c78c201a83b46a3009e95d18ab1f1b968803a465c8b7e092021891"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/irao_result.json",
+      "archive": "pins/proverki/precount43/irao_result.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/irao_result.json",
+      "sha256": "67b02967debdcbf49adc6e147a122620088ec2a8689e7de754f7bf4865d76151"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/irao_verdict.json",
+      "archive": "pins/proverki/precount43/irao_verdict.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/irao_verdict.json",
+      "sha256": "418e2adecf23a4ad73d350ddfdd727ae2ccc10f588b90601306d2cceaecb1ab5"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/precount43.py",
+      "archive": "pins/proverki/precount43/precount43.py",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/precount43.py",
+      "sha256": "95d756dba45249aacaa7ac8c3ba98823b582277d337722fccda39aa611fa38ad"
+    },
+    {
+      "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/precount43/result.json",
+      "archive": "pins/proverki/precount43/result.json",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/pins/proverki/precount43/result.json",
+      "sha256": "a506c35114ead4aa07c8bc9a20d9ce8e35ad3f9fa77f288709816b281a13913d"
+    },
+    {
+      "source": "/tmp/trend43_smoke/reads.jsonl",
+      "archive": "smoke/reads.jsonl",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/smoke/reads.jsonl",
+      "sha256": "5ca1f32cb1a1193b246f333359382d5af771c1f0f07da9a5220be9c9dc7ee717"
+    },
+    {
+      "source": "/tmp/trend43_controls/reads.jsonl",
+      "archive": "controls/reads.jsonl",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/controls/reads.jsonl",
+      "sha256": "147d17472efd39dd1912ce37c3b573a032eb5d68bbedbf261f9f5501859724f0"
+    },
+    {
+      "source": "/tmp/trend43_run/reads.jsonl",
+      "archive": "run24/reads.jsonl",
+      "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/runtime43/run24/reads.jsonl",
+      "sha256": "aa2032864536dac1b76b1d7b9c04110f75bd8f5e322e772e5c53f120b663fe5d"
+    }
+  ]
+}

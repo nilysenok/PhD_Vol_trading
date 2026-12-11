@@ -1,0 +1,128 @@
+{
+  "stage": "smoke",
+  "rows": 0,
+  "models": "onepaper12",
+  "source_unchanged": true,
+  "market_fingerprint_unchanged": true,
+  "card_sha256": "564e2eea59aee8266c121a52a558249520540b61ad1ef47a00a22805077d07eb",
+  "card_commit": "cbfd17598",
+  "cap43": 121,
+  "prefix_sha256": "eb08972f86fd68caab2544a6654b912c01d177b850f63e0911e4994628f73175",
+  "deviation": "isolated runner; no opened-row overlap; no gate or2022 data; separate stage GO required",
+  "ticker": "AFLT",
+  "smoke": [
+    {
+      "name": "S4-H4-p40-m3-L-f0+tre63q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43A",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+tre63q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43A",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+tre126q0+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43A",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+tre126q2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43A",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+ove10q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43B",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+ove10q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43B",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43B",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+ove20q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43B",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+hage63a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43C",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+hage63a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43C",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+hage126a5+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43C",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+hage126a10+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G43C",
+      "ticker": "AFLT",
+      "days": 1909,
+      "max_weight_close": 0.5,
+      "max_weight_next": 0.5,
+      "finite_P_G_both": true
+    }
+  ],
+  "reference_shape": [
+    1909,
+    17
+  ],
+  "global_reference_preserved": true
+}

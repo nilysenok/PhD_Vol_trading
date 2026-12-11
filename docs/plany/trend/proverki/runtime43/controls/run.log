@@ -1,0 +1,4 @@
+MEASURED CONTROL orig17 51.882352941176464
+LOAD development only
+CONTROL SIX: S4x dv/raw, S3h, wpa252 dv/raw, already-computed G8C02 wpa504p50 dv
+STAGE COMPLETE; STOP controls

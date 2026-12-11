@@ -28,3 +28,41 @@ Canonical ROOT42 registry2529/gate122; staged43 registry2553 ещё
 не канонический. cap44=122 до новых открытий; исторический cap43=121
 не переписывается. Before-run HEAD/SHA/контроль фиксирует root.
 Файлы: `zadaniya/L77_cel_krug44.md`, `GATES44.md`.
+
+
+## Дополнение 44.1 — unit-validity, root 11.12.2026 04:21:01 MSK
+
+Обязателен утверждённый раздел44.1 CEL_KARTOCHKA; сетка24/цели/
+old floor51.882352941176464%/C02comparison/dv-only прежние.
+Сохраняются oldWPA min20/усечённое504 и oldshadow/control без правок.
+Guard только реально used scalar endpoints старого first-bar mask;
+корректные mixed pre/post unitless outcomes допустимы, full504 warmup нет.
+Level HH/rank/abs unit-invalid исключается ДОpct во всех3семействах,
+не менять семантику economicfalse. Общий phase-era latch всем44 до
+originalb0; F/H не сравнивать в разных единицах, не re-anchor.
+Actual cash guard до M.bar_series: effective s*cm, p/pp и xc, каждый
+фактически удержанный barleg. Unknown crossing => whole-runSTOP
+доappend24, не fake0/NaN/partialskip. Removed hypothetical finance
+UNKNOWN с причиной/отдельным scope, неNone→0; structural counts сохранить.
+Совместный quality+feature результат не выдавать за отдельную alpha.
+
+Append-only JSONL attempt ledger UTC объявлен карточкой44.1:
+run_id/point_name/mode/sourceSHA/inputSHA/status/reason;
+started ДОfull17 model, completed после, blocked_unit с причиной.
+Счётчик DISTINCT started full17 descriptors включаяblocked, union с
+registry без двойного счёта; controls/smoke/audit отдельные receipts.
+Неначатые оставшиеся точки не executed. Source update ещё НЕGO:
+root сначала коммитит docs, затем отдельное задание автору и RED tests.
+При actual44 обязательны прежние canonical/fullcopy CHECK; текущий
+отложенный integration node остаётся OPEN. Никаких новых данных/рынков
+или нормализации, future pre-gap exits и правок старых метрик.
+
+G9 Unit/pricing/attempt протокол44.1 — OPEN.
+CHECK: independent synthetic knownanswers/mutants каждого guard,
+source oldcontrol/shadow exact, used-scalar vs held-barleg отдельно,
+whole-runstop/appendspy0/JSONLstartedbeforemodel/dedupcounters,
+UNKNOWNremoved и DOC безNone→0, temporal firstpostquote visibility.
+EXPECT: все условия44.1 выполнены, старые стратегии неизменны,
+нет новых нормализаций/полного504warmup/пропуска unknown попыток.
+EVIDENCE: pending. До реализации/проверок гейт НЕ закрывается.
+

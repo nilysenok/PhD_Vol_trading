@@ -1,0 +1,11 @@
+--- archive_runtime_body_UNCHANGED
++++ future_runner_saved_renderer
+@@ -185,7 +185,7 @@
+         wc,wn=R13.wides13(bundle,pt)
+         R.save_series(OUT/pt.name/'daily.parquet',wc,wn)
+     full=R.read_reestr_all(OUT/'reestr.csv')
+-    DOC.DOC43.write_text(DOC.build(full,selection,stats,control))
++    DOC.DOC43.write_text(DOC.build(full))
+     bad=CMD.check_reestr43(old,new)+CMD.check_selection43(new)
+     assert not bad,bad
+     named,none,dropped=DOC.PICK.select43(selection)

@@ -1,0 +1,75 @@
+*** Begin Patch
+*** Update File: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KRUG43.md
+@@
+ 2021            0        0     24       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ 
+ Номинальный legacy scale 5.666666666666667; фактический баровый max вес,% 50.0; max сумма,% 100.0. Номинальный scale не объявляется постоянным фактическим весом; G73 не исправлялся.
+@@
+ 2021            0        0     24       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ ### G43A02
+ 
+@@
+ 2021            0        0     35       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ 
+ Номинальный legacy scale 5.666666666666667; фактический баровый max вес,% 50.0; max сумма,% 100.0. Номинальный scale не объявляется постоянным фактическим весом; G73 не исправлялся.
+@@
+ 2021            0        0     35       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ ### G43A03
+ 
+@@
+ 2021            0        0     19       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ 
+ Номинальный legacy scale 5.666666666666667; фактический баровый max вес,% 50.0; max сумма,% 100.0. Номинальный scale не объявляется постоянным фактическим весом; G73 не исправлялся.
+@@
+ 2021            0        0     19       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ ### G43A04
+ 
+@@
+ 2021            0        0     19       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ 
+ Номинальный legacy scale 5.666666666666667; фактический баровый max вес,% 50.0; max сумма,% 100.0. Номинальный scale не объявляется постоянным фактическим весом; G73 не исправлялся.
+@@
+ 2021            0        0     19       0     0
+ ```
+ 
+-Reference43 provenance: {'version': 'daily-rebalanced17-old-net-cash-v1', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'dividend': 'already-net; no second tax/unit multiplier', 'convention': 'daily equal rebalance, not H1 reinvestment', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification'}
++Reference43 provenance: {'benchmark_formula': 'product(1+k[a]/365) on calendar (firstClose,lastClose], known asof', 'benchmark_rate': 'raw Market.rate: production D.read_rate(RATE_MACRO,key_rate_cbr/100), same effective-key-rate signal; not report kr_diss', 'cash_policy': 'old DIV.read_svod unit_mult once, with_dividends(False) tax once; accepted-event absence D0, not coverage certification', 'convention': 'daily equal rebalance, not H1 reinvestment', 'dividend': 'already-net; no second tax/unit multiplier', 'tickers': ['AFLT', 'ALRS', 'HYDR', 'IRAO', 'LKOH', 'LSRG', 'MGNT', 'MOEX', 'MTLR', 'MTSS', 'NVTK', 'OGKB', 'PHOR', 'RTKM', 'SBER', 'TATN', 'VTBR'], 'version': 'daily-rebalanced17-old-net-cash-v1'}
+ Невалидных TR-интервалов: 29
+ 
+ ## G43B past adjacent-range overlap
+*** End Patch
