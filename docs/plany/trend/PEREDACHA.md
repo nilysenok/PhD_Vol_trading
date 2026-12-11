@@ -12,7 +12,7 @@
 `4241869a1b37704943327fdcafecb97d0fe525af`; пропуск/evidence до открытия
 122 — commit `60c110138`. Фактическое открытие122 закоммичено
 дирижёром: `184575286`. После него поставка41/42 установлена в ROOT;
-канонический source теперь ROOT42, будущий commit41/42 ещё pending.
+канонический source теперь ROOT42, commit поставки41/42 `ff2943b62`.
 
 Открыта ТОЛЬКО пара122 S3h+38.G8C02 WPA504p50. На момент её открытия
 реестр ROOT40 имел2481 строку; после установки41/42 канонический2529.
@@ -62,18 +62,24 @@ Parent synthetic43:35 passed,1 deselected. Parent data-only pre-count43
 разрешён отдельно и выполнен1раз exit0; result
 `/tmp/trend43_precount/result/result.json`: mechanicaltrue,cashrateexact,
 frozenexact,1882fullquotes/29unknownintervals,моделей43=0.
-Торговые модели43 НЕ разрешены. Статус оригинального JSON BLOCKED
-исторический, не переписывается. IRAO unit-path расследуется через
-one bounded probe plan/peer review до отдельного GO. До моделей43
-нужно явно разрешить старый cash amount/даты/корпоративные единицы,
-не равенство разных reinvestment conventions и не новую внешнюю
-сертификацию полноты. Несоответствие — блок A до решения, без новой
-неподтверждённой нормализации. Проект44 только `/tmp/trend44_design/`,
+Дополнительный1bounded IRAO/SBER probe выполнен parent exit0:
+IRAO rawH1 .0071(18.12.2014)→.79(20.01.2015) НЕ исправлен×100.
+18missingglobaldays исключают эту границу из valid adjacent intervals;
+полный W63/126 GLOBAL17 window не может содержать jump без unknown.
+Reviewer IRAO_VERDICT это подтвердил. Root принял ограниченный старый
+cash-unit договор только для будущего onepaper smoke+global17ref
+после frozenrunner-review и коммита архива; модели43 всё ещё0.
+Сначала строго --smoke-only, отдельный GO; controls/full17/count43
+ЕЩЁ НЕ разрешены, автоматического перехода нет. PROVERKA43_DATA.md
+и14 exact архивных файлов proverki/precount43/ повторены parent.
+Статус исходного JSON BLOCKED не переписан; решение отдельным актом.
+Новая нормализация/внешняя сертификация источников не заявлена.
+GATES43 G1/G2/G8 закрыты3/8,остальныеpending. Проект44 только `/tmp/trend44_design/`,
 не опубликован до count43; модели44=0. Admission floor S4x остаётся
 51.882352941176464%, новый C02 — сравнительный контроль, не новый floor.
 G14/G17 файлов нет при последней проверке; G73 остаётся не исправлен.
 ZHURNAL содержит append фактов122/bootstraphistory; actual122 уже
-commit184575286, OTCHET122 готов. Commit поставки41/42 ещё pending.
+commit184575286, OTCHET122 готов; поставка41/42 commitff2943b62.
 Этот checkpoint сам не меняет source/data или gates.
 
 ### Исторический CHECKPOINT 11.12.2026 02:54 — до открытия122

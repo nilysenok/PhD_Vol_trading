@@ -1,0 +1,17 @@
+{
+  "verdict": "KNOWN_IRAO_UNIT_BOUNDARY_SAFELY_EXCLUDED_BY_PREREGISTERED_UNKNOWN_GLOBAL_INTERVALS",
+  "saved_probe_sha256": "67b02967debdcbf49adc6e147a122620088ec2a8689e7de754f7bf4865d76151",
+  "new_parquet_reads_by_review": 0,
+  "returns_or_TR_computed": false,
+  "models_executed": 0,
+  "H1_times100_correction_proven": false,
+  "normalization_proposed": false,
+  "known_boundary_interval": "2015-01-20 invalid;2015-01-21 endpoints both after boundary",
+  "source_contract": "GLOBAL H1-presence fixed17; valid requires both endpoints; all W consecutive intervals valid; no compressed calendar/old valid X fallback",
+  "conditional_old_contract_accepted_for_parent_smoke_decision": true,
+  "all_actions_certified": false,
+  "smoke_authorized_by_review": false,
+  "full43_authorized": false,
+  "gate_authorized": false,
+  "report_sha256": "ac8241949224e7c7913c9acfb2d36ce9df1f9ae1adae6bf3898f29c008c19262"
+}

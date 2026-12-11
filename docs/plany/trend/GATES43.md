@@ -5,13 +5,21 @@ CHECK: коммит карточки root до расчётов, сверка с
 EXPECT: TR рынка, перекрытие диапазонов и возраст максимума различны;
 неизвестные результаты 42/новых ворот не использованы.
 Сетка 12 dv+12 raw,17 тикеров,выбор толькоdv.
-EVIDENCE: pending
+EVIDENCE: CLOSED: карточка/Л76/GATES43 commit cbfd17598 до моделей43;
+source43 зафиксирован e98021cb… до реальных43 данных. Три семейства
+TR/overlap/age,12dv+12raw; исторический CAP121 сохранён. Источник
+proverki/precount43/MANIFEST.json и prereg SHA564e2eea…; реальные
+разрешённые data-only проверки не вычисляли модели/параметры/результаты43.
 
 G2 Синтетика и мутации формул.
 CHECK: pytest tests/test_trend_cel43.py -q и журнал мутаций.
 EXPECT: известные ответы; нет двойного дивиденда,mean16,будущего
 календаря или неполных окон. Каждый фильтр меняет дни, мутации найдены.
-EVIDENCE: pending
+EVIDENCE: CLOSED (synthetic): финальный parent
+/tmp/trend43_parent_synthetic.log,35 passed,1 deselected,39.18s,exit0;
+source43 неизменён. Отдельный cold portability1passed проверяющего.
+Предшествующие fixture-ошибки и их причины сохранены в /tmp/trend43_tests;
+fullcopy не выполнен, не выдаётся за закрытие G6.
 
 G3 Причинность и независимость.
 CHECK: полный независимый симулятор допускаемого dv-кандидата,
@@ -54,7 +62,17 @@ EXPECT: отсутствие события в принятом календар
 источник или небезопасный raw-reference => A block/error до root решения,
 не обход условием warmup. Global17-reference разрешается отдельно;
 первая торговая симуляция1бумага,без smoke-append,без single-name индекса.
-EVIDENCE: pending
+EVIDENCE: CLOSED (pre-count, не торговый допуск): parent1data-only
+precount exit0,mechanicaltrue,cash/rate exact,frozenexact; отдельный
+parent1IRAO/SBER bounded unit-probe exit0.14 exact archived files
+в proverki/precount43/ повторены parent. PROVERKA43_DATA.md содержит
+отдельное принятие root до0моделей43: IRAOH1×100 НЕисправлен, но
+конкретный jump через18missingglobaldays исключается GLOBAL17
+invalid endpoints и полным последовательным W-window. VTBR oldcash
+и single tax согласованы; новая внешняя полнота не сертифицирована.
+Исходный BLOCKED JSON сохранён без правки. Разрешение только на
+будущий onepaper smoke после frozenrunner-review и коммита архива;
+controls/full17/count43 пока не разрешены, автоматического перехода нет.
 
 
 Снимок объявления: cap43=121 до открытия 122; canonical ROOT40 —

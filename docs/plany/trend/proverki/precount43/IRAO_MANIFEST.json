@@ -1,0 +1,9 @@
+{
+  "status": "AWAIT_EXPLICIT_PARENT_GO",
+  "frozen": {
+    "/tmp/trend43_irao_dataonly/inspect_units.py": "3f118c8ad3c78c201a83b46a3009e95d18ab1f1b968803a465c8b7e092021891",
+    "/tmp/trend43_precount_review/IRAO_PLAN.md": "b6454384b9319c98434dadde235ec0489a30562c8805b985e995ab38818ab024",
+    "/tmp/trend43_precount/result/result.json": "a506c35114ead4aa07c8bc9a20d9ce8e35ad3f9fa77f288709816b281a13913d"
+  },
+  "scope": "one Arrow read IRAO/SBER2014-12-01<=datetime<2015-02-01; absolute OHLC/presence only; no models/returns/TR"
+}

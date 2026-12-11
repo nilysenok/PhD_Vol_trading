@@ -1,0 +1,296 @@
+{
+  "status": "DATA_ONLY_OBSERVATION_PENDING_PARENT_REVIEW",
+  "one_arrow_read": true,
+  "models_executed": 0,
+  "returns_or_TR_computed": false,
+  "normalization_applied": false,
+  "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+  "stat_before": {
+    "size": 8754844,
+    "mtime_ns": 1796377101991562458,
+    "ctime_ns": 1796377101991562458,
+    "inode": 208461220,
+    "device": 16777232
+  },
+  "stat_after": {
+    "size": 8754844,
+    "mtime_ns": 1796377101991562458,
+    "ctime_ns": 1796377101991562458,
+    "inode": 208461220,
+    "device": 16777232
+  },
+  "filters": "[('datetime', '>=', Timestamp('2014-12-01 00:00:00')), ('datetime', '<', Timestamp('2015-02-01 00:00:00')), ('ticker', 'in', ['IRAO', 'SBER'])]",
+  "source_rows": 576,
+  "bounded_frame_sha256": "4a4eb35e6c82d4d24ff5a5ade67d89ef2080e05358454304bfe73bbcd812c72e",
+  "calendar_control": "SBER timestamp only; parent coverage confirms zero missing global days",
+  "known_metadata_boundary": "2015-01-20",
+  "last_IRAO_before": {
+    "datetime": "2014-12-18 18:00:00",
+    "open": 0.00715,
+    "high": 0.007195,
+    "low": 0.0071,
+    "close": 0.0071
+  },
+  "first_IRAO_after": {
+    "datetime": "2015-01-20 10:00:00",
+    "open": 0.8,
+    "high": 0.8394,
+    "low": 0.7402,
+    "close": 0.79
+  },
+  "IRAO_observed_days": [
+    "2014-12-01",
+    "2014-12-02",
+    "2014-12-03",
+    "2014-12-04",
+    "2014-12-05",
+    "2014-12-08",
+    "2014-12-09",
+    "2014-12-10",
+    "2014-12-11",
+    "2014-12-12",
+    "2014-12-15",
+    "2014-12-16",
+    "2014-12-17",
+    "2014-12-18",
+    "2015-01-20",
+    "2015-01-21",
+    "2015-01-22",
+    "2015-01-23",
+    "2015-01-26",
+    "2015-01-27",
+    "2015-01-28",
+    "2015-01-29",
+    "2015-01-30"
+  ],
+  "missing_global_days": [
+    "2014-12-19",
+    "2014-12-22",
+    "2014-12-23",
+    "2014-12-24",
+    "2014-12-25",
+    "2014-12-26",
+    "2014-12-29",
+    "2014-12-30",
+    "2015-01-05",
+    "2015-01-06",
+    "2015-01-08",
+    "2015-01-09",
+    "2015-01-12",
+    "2015-01-13",
+    "2015-01-14",
+    "2015-01-15",
+    "2015-01-16",
+    "2015-01-19"
+  ],
+  "global_presence_and_interval_known": [
+    {
+      "day": "2014-12-01",
+      "IRAO_observed": true,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-02",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-03",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-04",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-05",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-08",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-09",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-10",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-11",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-12",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-15",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-16",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-17",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-18",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2014-12-19",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-22",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-23",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-24",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-25",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-26",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-29",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2014-12-30",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-05",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-06",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-08",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-09",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-12",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-13",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-14",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-15",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-16",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-19",
+      "IRAO_observed": false,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-20",
+      "IRAO_observed": true,
+      "adjacent_interval_known": false
+    },
+    {
+      "day": "2015-01-21",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-22",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-23",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-26",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-27",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-28",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-29",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    },
+    {
+      "day": "2015-01-30",
+      "IRAO_observed": true,
+      "adjacent_interval_known": true
+    }
+  ],
+  "valid_cross_split_intervals": [],
+  "no_cross_split_known_interval": true,
+  "limitation": "No unit correction or new source certificate inferred; parent must decide safety from exact absolute prices/presence. No automatic smoke."
+}
