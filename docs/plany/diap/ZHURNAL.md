@@ -2112,3 +2112,15 @@ Fresh actual OUT и все4 CSV109 не существуют до GO; R пока
 source<=2021-12-30, own8/14 до author8/14, без новых V.
 C111 draft383 готов для finalfreshreview; это ещё не prereg/codeGO.
 Все цели остаются невыполненными; работа продолжается.
+
+## Д-164 — 2026-12-11T07:00:01+03:00 — ROOT GO C109 independent R
+
+Source commit d6a9fc873a4b2c89e2d2a587ace46736de703f0e,72paths.
+После root full63PASS выдаю отдельный GO только independent8/14
+в fresh data/run/diap_c109_independent_01. Root proof SHAa84654bd...,
+140code/12facts/env/card прежние. Author только после own completion
+и saved checks/отдельного GO. Scope source<=2021-12-30/R2015–21;
+никаких V/2022+, neighbours или скрытых preruns.
+Runtime token не проверяет git ancestry; полный sourceleaf и его
+ancestry проверяет root отдельно, cryptographic bindings обязательны.
+state/c109_root_GO.md фиксирует authority до фактического запуска.
