@@ -1777,3 +1777,22 @@ Approval/OUT/cache/aliases/CEL/ledger отсутствуют; R22/V=0.
 Старый authorauthorize proof не читает: manualrawSHA и
 committedbytes CHECK остаётся обязательным перед authority.
 Слот истории прежде отдан106; этот шаг запуск не разрешает.
+
+## Д-144 · 11.12.2026, 03:56:39 +0300 — отдельный GO автору C106
+
+Root проверил ресурсы: hw.memsize25769803776 (24GiB),
+vm_stat swapouts0/pageouts8, около10GiB free+inactive+speculative.
+Умолчание root: максимум3 heavy historical процесса вместо2,
+четвёртый не запускать; следить за памятью/ошибками.
+Это операционный предел, scientific policies/parameters не меняет.
+Позволяет считать106 параллельно двум медленным105.
+
+Явный ROOT GO только author106: source5d480e3f4,
+proof49d48148a13bfc20f76869b1dc167412e0d6302f8c5bb80fb73f12b26dfb0aaa,
+root2342PASS181.91s и106+8SHA PASS. Только развитие
+до30.12.2021,8fixedcallbacks/14views. Output
+data/run/diap_c106_author_01. Новых вариантов/соседей нет
+до первичного допуска; V и отложенная выборка закрыты.
+Root запускает frozen CLI сам; duplicate RUN запрещён.
+Own106 получает отдельный GO при следующем свободномслоте.
+R_ONLY externalauthority всё ещё отсутствует.
