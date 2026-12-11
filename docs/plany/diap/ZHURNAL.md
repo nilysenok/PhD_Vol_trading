@@ -2053,3 +2053,23 @@ C110 независимый RED nonfinite volume закрыт; новый RED
 Actual C109/C110 R=0, V=0. Цели и пара без изменений.
 Архитектору дан только дизайн C111 без цен/fit/R;
 учёт W/A должен сохранять основной mean17 контракт.
+
+## Д-161 — 2026-12-11T06:30:04+03:00 — C109 полная малая схема проверена root
+
+V2 immutable FAIL SHA5303436e848cdadabb9228826760183724df26316536f4d78b72e0f589ddc9fa.
+Root проверил manifest: exit1, actual109_R0, stable139code/12facts.
+Отказ: own model не сохранял уже вычисленные train_predictions,
+строгий author arithmetic reader требовал это поле. V1/V2
+не переписаны; manifests и сжатые логи сохранены в state.
+После named RED и исправления publication роли согласовали
+всю схему weighted/dual/ridge/selected/phase/absent metadata.
+Root лично запустил /usr/bin/python3 -m pytest
+tests/diap/test_c109_research.py -q -k
+'full_positive_schema or huge_arithmetic_schema or small_production':
+exit0, 5 passed / 58 deselected, 25.63s. Лог
+/tmp/diap_c109_parent_schema_preflight.log. Это generated-only,
+не historical R и не замена полного root CHECK.
+Следующий V3 разрешён только на frozen140code/12facts/env;
+freeze manifest SHA1e16bd6d820032a00faa41ccc6c34d402fc9dedff1ad86d8215e7f9667bd70b0.
+Финансовые формулы, пороги и primary tests не изменялись.
+Исторические109/110R0, V0; задача остаётся активной.

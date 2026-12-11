@@ -1,3 +1,18 @@
+# CHECKPOINT 2026-12-11T06:30:04+03:00
+
+C109: root schema preflight PASS 5/5, 25.63s, без R.
+V1/V2 FAIL сохранены; причины — ненормативный trace alias
+и отсутствовавшие train_predictions в own publication.
+Полная малая схема BOTH readers проверена до fresh V3.
+Checker заморозил 140 code / 12 facts, snapshot
+state/c109_pre_v3_freeze_bindings.json (1e16bd6d...).
+Разрешён один полный synthetic V3; actual R ещё DENIED.
+После V3 нужны root full CHECK, source commit и отдельный GO.
+C110: независимый small 43 PASS, продолжается сквозная
+реализация до единого full proof; actual R110=0.
+C111: только дизайн, без новых цен/fit/R.
+39 открытий; N9241/10863; цели не достигнуты.
+
 # CHECKPOINT 2026-12-11T06:15:16+03:00
 
 C108: экспериментальный код зафиксирован 95e07f863.
