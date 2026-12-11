@@ -2178,3 +2178,15 @@ C109 authoractual завершился exit0; root savedAUTHORverify96396
 C111 rootpure CHECK90PASS1.52s; current14source/12facts совпали
 с checkerproof02 before==after. Это не phase2/не financial GO.
 Победа по целям не достигнута, новых V нет, работа продолжается.
+
+## Д-168 — 2026-12-11T07:38:49+03:00 — C110 separate ROOT GO
+
+Source commit6de012e8c9773755dd9a81f8d4964500f77bbf1d,
+rootproofSHAce36d7e7.../159PASS и full135/12liveMATCH.
+Разрешены только два actualR8/14, отдельные fresh OUT/CSV роли,
+сначала independent; author после освобождения savedcheck109.
+КонтрактliteralC110_ROOT_GO, источник/ancestry фиксирует root,
+runtimeHEADне проверяет. ПередRUN ещёfresh/live/ancestorcheck.
+Максимум3heavy, RAMориентир18GiB; source2014…2021-12-30,
+primary2015–21, new6actual2014flat. Никаких V/extraR/neighbours.
+Не менять freeze/source/параметры, если исход неудобен; error counted.
