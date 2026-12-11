@@ -73,8 +73,11 @@ Parent FULL ROOT43 session53691 завершён exit1:1811passed,4skipped,
 обновил только DOC204b0b00…, точно expected из фактического full failure.
 Failed freshness node91788exit0:1passed; CHECK58452exit0:122,OK.
 Source/tests/CSV/series неизменны. G6 всё ещё OPEN: готовится полный
-повтор двумя disjoint pytest shard, все83test_trend файла/1816случаев,
-4прежнихskip, обаactualexit0 обязательны. Никаких исключений/новыхskip;
+повтор: serial test_trend_pereschet.py (внутри Pool2), после его0 —
+82оставшихсяфайла двумя disjoint parallel pytest shard. Все83файла/
+1816случаев,4прежнихskip;триactualexit0/0failed/0errors обязательны.
+На firstfailedphase следующие не стартуют; cleanup только своих PGID.
+Никаких исключений/новыхskip;
 план /tmp/trend43_full_retry_prepare, final peer/pins/GO pending.
 
 G7 Передача, отчёт и открытия.
