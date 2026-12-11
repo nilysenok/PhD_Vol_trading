@@ -1,3 +1,14 @@
+<!-- LIVE CHECKPOINT 11.12.2026 03:20:05 +0300 -->
+C105 два R-run продолжаются: author56205, own61080/session82988.
+Own S5-1 Sh−.623135 и S5-2−6.936484 preliminary, author не сравнен.
+Source105 frozen a64c302b8/proof e25de57…; новых V=0.
+C106 pure62+ проверок, production verifier ещё исправляется
+после честного RED7/9; исторического GO нет.
+C107 semanticGO/draft460 записана до кода/fit; теперь C107.md.
+R_ONLY independent новый codeleaf tests118 + native fixture ещё
+закрывается, parent combined CHECK pending; R22authority нет.
+Цель не достигнута. Полный отчёт103–105 после закрытия105.
+
 <!-- LIVE CHECKPOINT 11.12.2026 02:53:32 +0300 -->
 C105 два R-run работают: author PID56205, own PID61080.
 Controls2+2 SUCCESS, первый S5-1 ещё считается; ETA неизвестно.

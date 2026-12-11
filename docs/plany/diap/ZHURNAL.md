@@ -1687,3 +1687,28 @@ SHA 4c701fbac351aab3eb78ae3762c0277e336b6a160196eb067fa8e09cef5a82c0.
 Rate-view наследует исправленные даты C105 без правки raw.
 C105 два frozen R-run всё ещё считают первый новый центр;
 контроли сохранены, новых V нет.
+
+## Д-140 · 11.12.2026, 03:20:05 +0300 — предзапись C107
+
+Три RETURN-гипотезы для каждой стратегии: прогноз unit excess
+восстановления, score прибыльности принятия новой оценки,
+ранг ожидаемых long excess opportunities. Ни σ, ни variance
+не прогнозируются. Fixed noon pool, annual expanding train,
+собственный детерминированный integer depth2/32stage booster.
+Это адаптация, не доказанная новая премия или результат GKX.
+Свежий checker закрыл B1–B4 на точном draft460
+SHA959aff753c56acb39e983535d8cdc5233500f84f2f6cd114a1329abd99844ac0.
+I nominal не включает RF: teacher UNIT EXCESS=sum(n−e*s),
+global calendar и full entry/exit financial days прежнего P.
+Main I/P/ST и цели не меняются; matched-window proof обязателен.
+Root до рынков/fit выбрал train1000, а не2000: depth2 до4
+листьев по100; 1000=2.5×минимальной полной поддержки.
+Причина — first2014 calendar capacity после priceguards,
+фактический pool/N не читался; все primary/year gates прежние.
+Порог.0015 — дополнительный postfee/excess margin, не оплата
+комиссии второй раз в основной книге. До истории нужны
+независимая синтетика, root CHECK, коммит и отдельный GO.
+
+C105 own дал предварительные Sh−0.623135 и−6.936484
+для S5-1/S5-2. Author matching ещё нет; это не финальный
+результат. Новых V и новых планок нет, цель не достигнута.
