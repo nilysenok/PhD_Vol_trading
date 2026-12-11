@@ -40,3 +40,20 @@ Runtime проверяет формат token и точные source/facts/card/
 не меняет runtime bindings. Перед RUN root повторно сверяет hashes
 и существование implementation commit в истории текущей ветки.
 Никакого исправления frozen source или repair существующего OUT.
+
+## Отдельный ROOT GO автору — 2026-12-11T07:23:31+03:00
+
+Independent RUN завершился8SUCCESS/14views/exit0. Root лично
+выполнил ОБЕ saved-only verify: обе exit0/PASS,304таблицы,
+fit_calls0/external_market_calls0/historical_reruns0.
+Логи сохранены как state/c109_own_parent_saved_verify.json
+и state/c109_author_parent_verify_own.json. Это не новый R.
+
+Теперь разрешён один author RUN в fresh data/run/diap_c109_author_01,
+log /tmp/diap_c109_author_01.log. Тот же implementation leaf,
+literal ROOT_GO_C109_d6a9fc873a4b2c89e2d2a587ace46736de703f0e,
+root proof /tmp/diap_c109_root_check_20261211/proof.json SHAa84654bd... .
+Ровно8callbacks/14fixedviews, separate CSV prosmotry_c109_S5/S6,
+source<=2021-12-30/R2015–21, никаких V/neighbours/preruns.
+После RUN — обе saved-only verify и cross-role comparison.
+Полнота independent первична и уже сохранена до author результата.

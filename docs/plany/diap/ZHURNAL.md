@@ -2143,3 +2143,19 @@ rootancestor/livebindings/freshpathsPASS. Readonly3START/2SUCCESS,
 обаcontrolуспешны,S5-1вработе; author ждёт owncompletion.
 C110 generated rich session59519 после132smallPASS, actualR1100.
 Период проверки не открывался, цель остаётся активной.
+
+## Д-166 — 2026-12-11T07:23:31+03:00 — C109 author GO / C110 root PASS
+
+C109 ownactual8SUCCESS/14views,exit0; обе личные savedverify
+exit0/PASS304tables, nofit/noexternal/historical_reruns0.
+Сохранены два JSONлога в state; допускаю отдельный author8/14
+в fresh data/run/diap_c109_author_01 с прежним sourceleaf/proof.
+R2015–21 только; V не разрешена. Никаких параметров по итогу
+ownR не меняли; financial metrics пока не публиковались.
+
+C110 root лично final_check:159PASS,check returncode0/57.458s,
+original generated-wave saved audit PASS, rich reruns0/marketreads0.
+ProofSHAce36d7e7e73687b4be145e547185644cdd6f568cd4697babcfc224b47319a178,
+135code/12facts/env/card равны checkerproof и live bytes.
+Proof сохранён state/c110_parent_full_proof.json. C110 R ещё
+DENIED до sourcecommit и отдельного GO. Цель остаётся активной.

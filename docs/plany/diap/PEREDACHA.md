@@ -1,3 +1,17 @@
+# CHECKPOINT 2026-12-11T07:23:31+03:00
+
+C109 OWN8SUCCESS/14views/exit0; обе root savedverify PASS304tables,
+no fit/external/R reruns. Отдельный authorGO в state/c109_root_GO.md,
+fresh data/run/diap_c109_author_01, source d6a9fc873a4b2c89e2d2a587ace46736de703f0e,
+proofroot SHAa84654bd... . Перед стартом ещё fresh/live guard.
+C110 ROOT personal final CHECK PASS159/57.458s +savedwave PASS,
+proofstate/c110_parent_full_proof.json SHAce36d7e7...;
+135code/12facts/env/card/liveMATCH. Следом sourcecommit/отдельныйGO.
+C111 phase1pure:6author modules, independent matrix/selfreview;
+business-key duplicate и score algebra RED исправляются доrootCHECK.
+Phase2/real111DENIED, WIP110не импортировать. Цели не достигнуты,
+новых V нет; текущие START учитываются в отдельныхCSV.
+
 # CHECKPOINT 2026-12-11T07:03:43+03:00
 
 C109 OWN actual R запущен root session30218, PID43904,
