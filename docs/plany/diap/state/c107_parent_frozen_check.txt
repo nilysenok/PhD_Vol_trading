@@ -1,0 +1,8 @@
+ROOT personal frozen regression
+Command: python3 -m pytest tests/diap --ignore=tests/diap/test_s5_1734_r_only.py --ignore=tests/diap/test_s5_1734_r_independent_run.py -k "test_c_ or test_c100_research or test_c101_research or test_c102_research or test_c103_research or test_c104_research or test_c105_research or test_c106_research or test_c107_research or test_unit_replay_adapter or test_s5_1734_frozen_prepare or test_postcheck_c106_saved"
+Result: 2424 passed, 1088 deselected, 2 warnings in428.44s; exit0.
+Warnings: pandas empty-frame concat deprecation.
+Source93/facts9 SHA before/after PASS; environment5 PASS.
+V2 proof2033508ac8e9db21fdcbdc2444c9fe6134610f03ace7d2e86438b30f4decd104.
+Log SHA 71945b97e7d7c3d1098af72d3971cb59d0136bf0f204f08647a093297f01d3a6
+No actual C107 markets/fit/R performed by this CHECK.

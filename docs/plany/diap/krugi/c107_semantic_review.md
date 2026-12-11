@@ -255,3 +255,17 @@ minimum200/200, minleaf100,32trees и all-years/primary не менялись.
 новых blockers нет. Все независимые synthetic/mutation/whole-window
 и P mapping/feasibility проверки и отдельное root historical GO
 по-прежнему обязательны. Здесь только текстовый review, не R GO.
+
+## Root pre-R clarification: generic YearY and pinned environment
+
+Root разрешил до sourcefreeze исполняемый generic YearY helper:
+central_result(...,years=None) выводит наблюдённые годы>=2015,
+или использует явный declared policy_years. R production остаётся
+EXPLICIT2015–2021/42basefits и source<=2021-12-30. Generic helper
+не является новым V producer/reader; permitted fake2022 fixture
+проверяет strict cutoff, а saved R verifier сохраняет семь fixed years.
+Proof environment требует exact python/numpy/pandas/pyarrow/numba
+до ETL. Нового estimator/порога/источника/financial gate нет.
+Semantic GO сохранён для final C107.md root addendum SHA256
+be152a458a5a2412f2048fc824e39cb38e47c0587c5132ef8f4de5d1116e2838.
+DRAFT460 и его прежний SHA не переписывались. Это не historical GO.
