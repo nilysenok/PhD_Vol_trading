@@ -832,6 +832,17 @@
   мера0.755%; победы нет. Draft45 безcode/count, ROOT44 не установлен.
 
 ### План листов (гейты — `docs/plany/trend/GATES.md`)
+
+Т-009,11.12.2026,проверенное открытие123: public10290exit0 послеpassada
+иfreeze96a7; CHECK81067=123OK,original17write/check0,postproof540153PASS.
+Ownoracle+parent36989 c6a80214… exact,futureprefix0,веса1; PRIVATE
+RFendpoint исправлен постарому2025source+ffill послеRED/8GREEN,
+финансовыйROOTcodeне менялся. OTCHET43 parentreport22367 exact.
+S4.927/16.49235%/-10.63176%/51.11765%,мера2.073%,планка4;
+best122.755%остаётся,выполнено7из8.2657попыток/123+2views/N2782,
+DSRfullNbest122S3/S4.095788/.130616,sign107/138. Следомguarded44,
+безвопроса владельцу; card45 покаONLYdraft,неcounted.
+
 - Л1 инвентарь (код, сетки, параметры, прогнозы) → `INVENTAR.md`.
 - Л2 метрики из сохранённых позиций: определение напечатанных показателей, таблица A/B/C/D → `METRIKI.md`.
 - Л3 перезапуск A (и B, C, D) из сырых данных, сверка с сохранёнными позициями → `PEREZAPUSK.md`.

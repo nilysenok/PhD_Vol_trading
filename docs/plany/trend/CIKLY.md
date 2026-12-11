@@ -153,7 +153,7 @@ independent/full/propusk — commit184575286; original17 best122,
 
 ```
 Круг Новых ROOTреестр Попыток Новых открытий
-43      24      2553    2633  0, допускB20
+43      24      2553    2633  1, открытие123
 44   24TMP      2553    2657  0, допускC63q75
 ```
 
@@ -161,7 +161,8 @@ independent/full/propusk — commit184575286; original17 best122,
 6 controls exact,24full17 development points по заранее заданной сетке.
 Independent own17 candidate+futuretamper и parentrepeat BYTE-EXACT;
 исторических near-duplicates0. B20q50+dv допущен ПО РАЗРАБОТКЕ,
-не открыт на2022. ROOTsource43/data2553 установлены guard-переносом;
+открыт как123 послеpassada63644b/freeze96a7. Его мера2.073%,хужеbest122;
+ROOTsource43/data2553 установлены guard-переносом;
 canonicalCHECK58452=122OK; full ROOT43 retry26829 завершён0:
 1812passed4старыхskip/83files/1816unique/триactualcodes0,
 4386protected/source/data/tests afterexact. G6 закрыт, G7 postopen pending.
@@ -169,10 +170,12 @@ canonicalCHECK58452=122OK; full ROOT43 retry26829 завершён0:
 44: source12 и24development points пока толькоTMP, ROOT не установлен.
 UTCledger24distinct started/completed, безblocked. Own C63q75+parent
 result2519775e… BYTE-EXACT;development-only,остальные23saved audit.
-До открытия123 оформляется одна exact строка пропуска P43;
+До открытия123 оформлена одна exact строка пропуска P43;
 prepass5820 authenticfull+18admissionproof clean exit0 до lifecycle edits.
-Никакие новые2022 данные до pass-commit/finalfreeze не читаются.
+Никакие новые2022 данные до pass-commit/finalfreeze не читались.
+Public123+CHECK+original17+postproofPASS; независимый own+parent
+c6a80214… exact, futureprefix0. OTCHET43/source savedreport parentexact.
 
-Всего122 номерных открытия+2 просмотра; знак106/137точек,90/115пар.
-ПолныйN с43+pending44=2781; DSR OTCHET122 с2733 — прежний срез.
-Публичных ворот43/новогоheldout пока не было. Цель остаётся активной.
+Всего123 номерных открытия+2 просмотра; знак107/138точек,91/116пар.
+ПолныйN с43+pending44=2782; DSR OTCHET122 с2733 — прежний срез.
+Best122неизменна,цель7из8;отложеннаянеоткрывалась. Продолжаем44.

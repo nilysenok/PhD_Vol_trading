@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED ONLY; never execute before actual123 and separate parent signal",
+  "opening": 123,
+  "names": [
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+    "S4-H4-p40-m3-L-f0+ove20q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+  ],
+  "upper_exclusive": "2026-02-04",
+  "source43_patch_sha256": "e98021cbf672bf2154f6309dfcbf9dbd6b1c37adf4eff505407061fd0d2c9739",
+  "checker_sources": {
+    "/tmp/trend43_gate_prepare/proverka43_gate.py": "9511ec0e9b865968bb7f1d0806ad0820e6ed215dbde339af428b0790f86ad800",
+    "/tmp/trend43_gate_prepare/own43_core.py": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+    "/tmp/trend43_gate_prepare/own43_gate_extra.py": "689ecffbb3eb2b0701086a6837bb37bdd98eb60f53c1d4b2dabc677f7cafca34"
+  },
+  "canonical_sources": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py": "f074ba668678b073e88b5b078276656dd3088479079b21b118f86af3d7bbd590",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmd43.py": "d1be85c08491c1ff352b6dc1f65aa71fd3ae8e6271a9c21ac43fab0299c6bfb5",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py": "89068b57f054402fe2a6ce1b4d207ab3afb76e1fe9ff8d614903c644bb3925e3",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_doc43.py": "15edc1c1fac0c28535818dadbd7a4c7013c3aca097acbd4c9c205b1d5b29a875",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_grid43.py": "f13985722792d74bb3fbd22c45861e5125a8c349b817df8977e788745fb97db9",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_ref43.py": "135cc65417324ccea49d3493e3f5a6cab1ff858226828336544b336094d624c6",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_run43.py": "b571312474113d60983fc4437763a672d6e76ccca59a3a0f120db9d09e86da4b",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py": "0a779b1ed9e2a66eaed778f6252a2a26a1bc4a3bc72a74ae24dd36534a34db3f",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel43.py": "5f5e68954a73a30b18eaa0cff9cacab3a6096e770cf343ea33b83ca133fa224d",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_select43.py": "79a873887ad9a3cc630456ae29fc47f7f7fe4eb81d5ee74618030dfcfaf40f73",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py": "cd1c7778bec470f37b316b103f91d9e6ec5499cb9bfa8611122c9e4ee085b9d9",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py": "d7afc25c6248b1429b6ab86dde46ac1c4932eb1577245d829d6b191b4dadfb1d",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_dannye.py": "28de74ec3ade1828df3cc278b86779b92aea33e7b5792128bf8139c6a4aad9aa",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_dannye3.py": "11efb85584611f0484237be148376921b4abfd18e67dba441ba594fc075bf0b5",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_div.py": "01967680fae14c7ef3ebb34b4ed02e7441263b740117a6b2dcd2ce8f5806550d"
+  },
+  "development_core_sha256": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+  "runtime_executed": false,
+  "data_read": false
+}

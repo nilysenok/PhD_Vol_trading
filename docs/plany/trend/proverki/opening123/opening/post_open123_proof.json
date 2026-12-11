@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "manifest_sha256": "96a7c3ac0ba6bbb0ac6a938d003b336e1dc548a6f04f435b47ae92ae1117dc91",
+  "csv_checks": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/propuska.csv",
+      "old_sha256": "e8b2e00f9de55802c5fa4f619cc931b4bfbf837c8574e4ba980998c8785b42ea",
+      "new_sha256": "e8b2e00f9de55802c5fa4f619cc931b4bfbf837c8574e4ba980998c8785b42ea",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv",
+      "old_sha256": "7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58",
+      "new_sha256": "7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/selection39.csv",
+      "old_sha256": "994af811ea7ee03f55bbf73117c462f0d98cc6265cfb6d1700cc2b4100820f94",
+      "new_sha256": "994af811ea7ee03f55bbf73117c462f0d98cc6265cfb6d1700cc2b4100820f94",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/selection40.csv",
+      "old_sha256": "4f798df722c2588c937d521165319dce6ce8e93dfd35629391900eea56c8a9aa",
+      "new_sha256": "4f798df722c2588c937d521165319dce6ce8e93dfd35629391900eea56c8a9aa",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/selection41.csv",
+      "old_sha256": "30544ef7c1f90d4c655b01fa9dc6e03b92f8b3e19129e0c211d1c3fb7834805f",
+      "new_sha256": "30544ef7c1f90d4c655b01fa9dc6e03b92f8b3e19129e0c211d1c3fb7834805f",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/selection42.csv",
+      "old_sha256": "7d0e770e40550aee9b12127e3391575f0e7fb0a695da8682df66b7ce399086eb",
+      "new_sha256": "7d0e770e40550aee9b12127e3391575f0e7fb0a695da8682df66b7ce399086eb",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/selection43.csv",
+      "old_sha256": "e6a72f268e61cdddbdac1895990c945323e8ea5111a96ad246668d5eb517aae2",
+      "new_sha256": "e6a72f268e61cdddbdac1895990c945323e8ea5111a96ad246668d5eb517aae2",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/ustoj_prosmotry.csv",
+      "old_sha256": "8a0b022dad99a541405fff508ff0a6d18ff04c40c88e9c2406a0b0a517d19528",
+      "new_sha256": "8a0b022dad99a541405fff508ff0a6d18ff04c40c88e9c2406a0b0a517d19528",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 0
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv",
+      "old_sha256": "571c8f87709321787b8f4c98e886609fa5e7b3c68c9a6647e61127719ff2e112",
+      "new_sha256": "fde8aff6cb7bc3f403b7f1c569ad72ba85115b1a7b0e32ef4acca7da39ad7e85",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 1
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_bd.csv",
+      "old_sha256": "610e6df23a7a6819f3cbc28978e9c2b19c68e91b110c5d3c46d38b7c981d95c9",
+      "new_sha256": "9a33c51b099dabd9ebd1afffde40e4786aa1e8a0cf20dc22d6ebd4ed37db2c8a",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 3
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_dop.csv",
+      "old_sha256": "2c5d1d200fe82e1b57e137bf1f2b2dade5ae8d7be09f94d904d5a00e32846d57",
+      "new_sha256": "7924abe7d419fdbbf1c6c41f23bf7d8e2ea15cd554ae2730d5ac972e27f18f69",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 1
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_k.csv",
+      "old_sha256": "fb2eaf8d0a9c03706c3cc0c18b073ee4410852616b1190712dc205ec2076e98c",
+      "new_sha256": "a71111a6df9198aa7148dcf0c8caa45063323f156eb56b554b5124642a93cdfd",
+      "old_byte_prefix_exact": true,
+      "header_exact": true,
+      "old_semantic_rows_exact": true,
+      "added_rows": 3
+    }
+  ],
+  "errors": [],
+  "review_required": [],
+  "scientific_imports": 0,
+  "metrics_recomputed": 0
+}

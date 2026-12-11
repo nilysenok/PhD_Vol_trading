@@ -1,0 +1,560 @@
+{
+  "data_copy_policy": "Only kind=data; parent explicit approval; verify sha and exclusive destination first",
+  "files": [
+    {
+      "bytes": 14528,
+      "kind": "source",
+      "sha256": "ba69de1f615479b019934a5a27ae7910e7156d047fdede6856181653a9affe76",
+      "source": "/tmp/trend43_gate_prepare/proverka43_gate.py",
+      "staged": "/tmp/trend123_archive/files/oracle/proverka43_gate.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/proverka43_gate.py"
+    },
+    {
+      "bytes": 6457,
+      "kind": "source",
+      "sha256": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+      "source": "/tmp/trend43_gate_prepare/own43_core.py",
+      "staged": "/tmp/trend123_archive/files/oracle/own43_core.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/own43_core.py"
+    },
+    {
+      "bytes": 6679,
+      "kind": "source",
+      "sha256": "689ecffbb3eb2b0701086a6837bb37bdd98eb60f53c1d4b2dabc677f7cafca34",
+      "source": "/tmp/trend43_gate_prepare/own43_gate_extra.py",
+      "staged": "/tmp/trend123_archive/files/oracle/own43_gate_extra.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/own43_gate_extra.py"
+    },
+    {
+      "bytes": 3821,
+      "kind": "data",
+      "sha256": "58e042548354b8da2cfbe44b063f8bb0c59b0073f160f90e6cff9125f9e72e48",
+      "source": "/tmp/trend43_gate_prepare/MANIFEST.json",
+      "staged": "/tmp/trend123_archive/files/oracle/MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/MANIFEST.json"
+    },
+    {
+      "bytes": 4009,
+      "kind": "data",
+      "sha256": "c4aa592caa903a07dcd880ecf16cfaf4ab257f8254b1296d1d18fb3da8ca3247",
+      "source": "/tmp/trend43_gate_prepare/PLAN.md",
+      "staged": "/tmp/trend123_archive/files/oracle/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/PLAN.md"
+    },
+    {
+      "bytes": 1230,
+      "kind": "data",
+      "sha256": "977d2902da1d785f78890ccebb28170e89b0c2f81720e715b78092cb91b3892e",
+      "source": "/tmp/trend43_gate_prepare/GATES.md",
+      "staged": "/tmp/trend123_archive/files/oracle/GATES.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/GATES.md"
+    },
+    {
+      "bytes": 534,
+      "kind": "data",
+      "sha256": "c8799d0d628e33dac9c102ec604d457c88618b1027ef5747f8a546ecdd399bac",
+      "source": "/tmp/trend43_gate_prepare/OWNERSHIP.md",
+      "staged": "/tmp/trend123_archive/files/oracle/OWNERSHIP.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/OWNERSHIP.md"
+    },
+    {
+      "bytes": 2935,
+      "kind": "data",
+      "sha256": "c5375c468c6fb9732366858980a07f060bc2809acb13d9717eb3668008cbb5ec",
+      "source": "/tmp/trend43_gate_prepare/PROVERKA123.md",
+      "staged": "/tmp/trend123_archive/files/oracle/PROVERKA123.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/PROVERKA123.md"
+    },
+    {
+      "bytes": 87288,
+      "kind": "data",
+      "sha256": "c6a80214c80788718f891359754930e0bcf9ba531c75a628a686f58c926d3658",
+      "source": "/tmp/trend43_gate_prepare/result123.json",
+      "staged": "/tmp/trend123_archive/files/oracle/result123.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/result123.json"
+    },
+    {
+      "bytes": 87288,
+      "kind": "data",
+      "sha256": "c6a80214c80788718f891359754930e0bcf9ba531c75a628a686f58c926d3658",
+      "source": "/tmp/trend43_gate_prepare/parent_result123.json",
+      "staged": "/tmp/trend123_archive/files/oracle/parent_result123.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/parent_result123.json"
+    },
+    {
+      "bytes": 1956,
+      "kind": "data",
+      "sha256": "78325dc0efe77d1bb8d20f82f8c79eb33f543067444de165e3135dc7477c8346",
+      "source": "/tmp/trend43_gate_prepare/run123_retry1.log",
+      "staged": "/tmp/trend123_archive/files/oracle/run123_retry1.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run123_retry1.log"
+    },
+    {
+      "bytes": 1956,
+      "kind": "data",
+      "sha256": "78325dc0efe77d1bb8d20f82f8c79eb33f543067444de165e3135dc7477c8346",
+      "source": "/tmp/trend43_gate_prepare/run123_parent.log",
+      "staged": "/tmp/trend123_archive/files/oracle/run123_parent.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run123_parent.log"
+    },
+    {
+      "bytes": 3275,
+      "kind": "data",
+      "sha256": "f145cd67aaf564fd44edf70d5d477f69fecb0685d378c747df060d70454f422e",
+      "source": "/tmp/trend43_gate_prepare/rf_endpoint_run1/MANIFEST.json",
+      "staged": "/tmp/trend123_archive/files/oracle/run1/MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run1/MANIFEST.json"
+    },
+    {
+      "bytes": 14505,
+      "kind": "source",
+      "sha256": "9511ec0e9b865968bb7f1d0806ad0820e6ed215dbde339af428b0790f86ad800",
+      "source": "/tmp/trend43_gate_prepare/rf_endpoint_run1/proverka43_gate.py",
+      "staged": "/tmp/trend123_archive/files/oracle/run1/proverka43_gate.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run1/proverka43_gate.py"
+    },
+    {
+      "bytes": 6457,
+      "kind": "source",
+      "sha256": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+      "source": "/tmp/trend43_gate_prepare/rf_endpoint_run1/own43_core.py",
+      "staged": "/tmp/trend123_archive/files/oracle/run1/own43_core.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run1/own43_core.py"
+    },
+    {
+      "bytes": 6679,
+      "kind": "source",
+      "sha256": "689ecffbb3eb2b0701086a6837bb37bdd98eb60f53c1d4b2dabc677f7cafca34",
+      "source": "/tmp/trend43_gate_prepare/rf_endpoint_run1/own43_gate_extra.py",
+      "staged": "/tmp/trend123_archive/files/oracle/run1/own43_gate_extra.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run1/own43_gate_extra.py"
+    },
+    {
+      "bytes": 549,
+      "kind": "data",
+      "sha256": "f09b51d6aa3906a06e3959294b8e897e4bbfa87e1d6766f9c3608e4bab385ed1",
+      "source": "/tmp/trend43_gate_prepare/rf_endpoint_run1/run123.log",
+      "staged": "/tmp/trend123_archive/files/oracle/run1/run123.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/oracle/run1/run123.log"
+    },
+    {
+      "bytes": 3710,
+      "kind": "source",
+      "sha256": "a802a346bac30ea12c869ad420a74ea3b16781254c4b841adb2e25c5a9c2c109",
+      "source": "/tmp/trend43_rf_contract_tests/test_rf_source_end.py",
+      "staged": "/tmp/trend123_archive/files/rf_endpoint_contract/test_rf_source_end.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_endpoint_contract/test_rf_source_end.py"
+    },
+    {
+      "bytes": 1906,
+      "kind": "data",
+      "sha256": "f92a3d945ebc7b9468ebd1b06ca7ebf937dec4a591529f381e339e49af63de84",
+      "source": "/tmp/trend43_rf_contract_tests/red.log",
+      "staged": "/tmp/trend123_archive/files/rf_endpoint_contract/red.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_endpoint_contract/red.log"
+    },
+    {
+      "bytes": 98,
+      "kind": "data",
+      "sha256": "75a05399add5a4dafe93b4e6372acf8695275ff275294a1577e55fcfc86ec21a",
+      "source": "/tmp/trend43_rf_contract_tests/green.log",
+      "staged": "/tmp/trend123_archive/files/rf_endpoint_contract/green.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_endpoint_contract/green.log"
+    },
+    {
+      "bytes": 1516,
+      "kind": "data",
+      "sha256": "d6e2db53ecbfd969fe99e0fa9dd94af903ed7c155a3219d3019135946041079f",
+      "source": "/tmp/trend43_rf_contract_tests/SOURCE_REVIEW.md",
+      "staged": "/tmp/trend123_archive/files/rf_endpoint_contract/SOURCE_REVIEW.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_endpoint_contract/SOURCE_REVIEW.md"
+    },
+    {
+      "bytes": 9126,
+      "kind": "data",
+      "sha256": "4e65ccb55d3931293460ab32926a8ee69bcf255844c597f9ad5b2bdccd5de8b9",
+      "source": "/tmp/trend43_open_prepare/preflight123.json",
+      "staged": "/tmp/trend123_archive/files/opening/preflight123.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/preflight123.json"
+    },
+    {
+      "bytes": 796966,
+      "kind": "data",
+      "sha256": "96a7c3ac0ba6bbb0ac6a938d003b336e1dc548a6f04f435b47ae92ae1117dc91",
+      "source": "/tmp/trend43_open_prepare/pre_open123_manifest.json",
+      "staged": "/tmp/trend123_archive/files/opening/pre_open123_manifest.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/pre_open123_manifest.json"
+    },
+    {
+      "bytes": 5290,
+      "kind": "data",
+      "sha256": "54015305f85a7438c040fa24a420d0596d826d407166684040c9af2469ac90ee",
+      "source": "/tmp/trend43_open_prepare/post_open123_proof.json",
+      "staged": "/tmp/trend123_archive/files/opening/post_open123_proof.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/post_open123_proof.json"
+    },
+    {
+      "bytes": 0,
+      "kind": "data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/trend43_open_prepare/prepass_parent.log",
+      "staged": "/tmp/trend123_archive/files/opening/prepass_parent.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/prepass_parent.log"
+    },
+    {
+      "bytes": 0,
+      "kind": "data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/trend43_open_prepare/freeze_parent.log",
+      "staged": "/tmp/trend123_archive/files/opening/freeze_parent.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/freeze_parent.log"
+    },
+    {
+      "bytes": 56,
+      "kind": "data",
+      "sha256": "cfc159f2789d7379713d7dbbb86f266ea376c9337ce102ba965c6198ff189883",
+      "source": "/tmp/trend43_open_prepare/postproof_parent.log",
+      "staged": "/tmp/trend123_archive/files/opening/postproof_parent.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/postproof_parent.log"
+    },
+    {
+      "bytes": 989,
+      "kind": "data",
+      "sha256": "f22963b04f639f291d52ebc754f6d24ce058fa34a7d0d015f3cc73ff08e0f5c6",
+      "source": "/tmp/trend43_open_prepare/open123.log",
+      "staged": "/tmp/trend123_archive/files/opening/open123.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/open123.log"
+    },
+    {
+      "bytes": 38,
+      "kind": "data",
+      "sha256": "8b2cc7bf0c01d54cc368c999a35243519c720f7c82535c0f059cb3307cfb3f17",
+      "source": "/tmp/trend43_open_prepare/check123.log",
+      "staged": "/tmp/trend123_archive/files/opening/check123.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/check123.log"
+    },
+    {
+      "bytes": 11870,
+      "kind": "source",
+      "sha256": "e3c024cc32ef6758f4aca17de6379fd3ff9604cdcc6ef99d84c66717657f2969",
+      "source": "/tmp/trend43_open_prepare/preopen_manifest.py",
+      "staged": "/tmp/trend123_archive/files/opening/preopen_manifest.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/preopen_manifest.py"
+    },
+    {
+      "bytes": 6972,
+      "kind": "source",
+      "sha256": "19fcefe82c3cb09ed5b87f834bb742b0aa406e45b1f74f8e2a476c2fa479750b",
+      "source": "/tmp/trend43_open_prepare/attest_threephase.py",
+      "staged": "/tmp/trend123_archive/files/opening/attest_threephase.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/attest_threephase.py"
+    },
+    {
+      "bytes": 6216,
+      "kind": "source",
+      "sha256": "ef8e259f8a6ad314162221be8434bce2b3cd2549f93d5e33a09f65c8750e76c5",
+      "source": "/tmp/trend43_open_prepare/postopen_proof.py",
+      "staged": "/tmp/trend123_archive/files/opening/postopen_proof.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/postopen_proof.py"
+    },
+    {
+      "bytes": 12419,
+      "kind": "data",
+      "sha256": "d78d92b755c1f1864211543d5ddae35e1e805a24ca45d44485edaca1c146ebd9",
+      "source": "/tmp/trend43_open_prepare/OPEN123_PLAN.md",
+      "staged": "/tmp/trend123_archive/files/opening/OPEN123_PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/OPEN123_PLAN.md"
+    },
+    {
+      "bytes": 4377,
+      "kind": "data",
+      "sha256": "6be189bdefb3d0251179c86483ab890372e4b1e412c71e25fb655debd6cedd68",
+      "source": "/tmp/trend43_open_prepare/EXPECTED_FILES.md",
+      "staged": "/tmp/trend123_archive/files/opening/EXPECTED_FILES.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/opening/EXPECTED_FILES.md"
+    },
+    {
+      "bytes": 6557,
+      "kind": "data",
+      "sha256": "1186ee15e475ef51bceb4b97d058f53f0c4531fa42754a9a0c81fa075e7fa3c0",
+      "source": "/tmp/trend43_full_retry_three_phase/TERMINAL.json",
+      "staged": "/tmp/trend123_archive/files/full/TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/full/TERMINAL.json"
+    },
+    {
+      "bytes": 4629,
+      "kind": "data",
+      "sha256": "273a4f09b7cd1892fae013cf5a9d7aeb238eb457474544f1b6f8dfe3fdc52fc9",
+      "source": "/tmp/trend43_full_retry_three_phase/PROCESS_TERMINALS.json",
+      "staged": "/tmp/trend123_archive/files/full/PROCESS_TERMINALS.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/full/PROCESS_TERMINALS.json"
+    },
+    {
+      "bytes": 3396,
+      "kind": "data",
+      "sha256": "2c3f55eefd22609d9174048c5953d5ac0260036b4cdc81c785bf9719b0faaca6",
+      "source": "/tmp/trend43_full_retry_three_phase/serial_pereschet/junit.xml",
+      "staged": "/tmp/trend123_archive/files/full/serial_pereschet/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/full/serial_pereschet/junit.xml"
+    },
+    {
+      "bytes": 136352,
+      "kind": "data",
+      "sha256": "d13dd7c5168e681bf7860b69b9fe2a73f2444dac7f9e1f3d15a1b309efcb18a3",
+      "source": "/tmp/trend43_full_retry_three_phase/shard1/junit.xml",
+      "staged": "/tmp/trend123_archive/files/full/shard1/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/full/shard1/junit.xml"
+    },
+    {
+      "bytes": 137032,
+      "kind": "data",
+      "sha256": "2a2405813fe5f6c4952a39286e2b464583b2d991c7882c83e4a34090a81a5c1d",
+      "source": "/tmp/trend43_full_retry_three_phase/shard2/junit.xml",
+      "staged": "/tmp/trend123_archive/files/full/shard2/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/full/shard2/junit.xml"
+    },
+    {
+      "bytes": 690553,
+      "kind": "data",
+      "sha256": "66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8",
+      "source": "/tmp/trend_rf_boundary_review/current_ranges_v2.json",
+      "staged": "/tmp/trend123_archive/files/rf_date/current_ranges_v2.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/current_ranges_v2.json"
+    },
+    {
+      "bytes": 556588,
+      "kind": "data",
+      "sha256": "0c309a4e9f47ba30e3b7c412ac7b1dca1656618a1d24a927f066d21417a25817",
+      "source": "/tmp/trend_rf_boundary_review/current_ranges.json",
+      "staged": "/tmp/trend123_archive/files/rf_date/current_ranges.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/current_ranges.json"
+    },
+    {
+      "bytes": 486657,
+      "kind": "data",
+      "sha256": "f1953f956d2dc4b3ba0ffcc1e7ed48e21444cf065bc7243a9cb4a665572551ca",
+      "source": "/tmp/trend_rf_boundary_review/header_inventory.json",
+      "staged": "/tmp/trend123_archive/files/rf_date/header_inventory.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/header_inventory.json"
+    },
+    {
+      "bytes": 6680,
+      "kind": "source",
+      "sha256": "4713ba0c30065baf27a08fbbb54afdc872b78ee67263be724fb24e6ff29f6bac",
+      "source": "/tmp/trend_rf_boundary_review/date_probe.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/date_probe.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/date_probe.py"
+    },
+    {
+      "bytes": 5938,
+      "kind": "source",
+      "sha256": "ea51e8e0546accaa32497d4ea051a585a5b346c549093ce818ed92773006e2b8",
+      "source": "/tmp/trend_rf_boundary_review/date_probe_before_guards.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/date_probe_before_guards.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/date_probe_before_guards.py"
+    },
+    {
+      "bytes": 6645,
+      "kind": "source",
+      "sha256": "152ca94b59ed011cacb143c7153e086ea71bae8a9bd9d65a0c9941b8c1d2aaec",
+      "source": "/tmp/trend_rf_boundary_review/date_probe_before_alias.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/date_probe_before_alias.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/date_probe_before_alias.py"
+    },
+    {
+      "bytes": 186810,
+      "kind": "data",
+      "sha256": "194a57e09be7af5e9a09b2a069c4996b5d96e3a012f8fc376e14d8a71b8bd72d",
+      "source": "/tmp/trend_rf_boundary_review/exact_csv_paths.txt",
+      "staged": "/tmp/trend123_archive/files/rf_date/exact_csv_paths.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/exact_csv_paths.txt"
+    },
+    {
+      "bytes": 7083,
+      "kind": "source",
+      "sha256": "f82ab05ac1af9da38b2869f0b831dfabf820eb266d3c45224ac3a711ed3eda4b",
+      "source": "/tmp/trend_rf_boundary_review/test_date_probe_access.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/test_date_probe_access.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/test_date_probe_access.py"
+    },
+    {
+      "bytes": 2045,
+      "kind": "source",
+      "sha256": "59981445892ce3968bc8f3351f3c1ea3b2ddc3b0fca4b43db74222bce0388fa7",
+      "source": "/tmp/trend_rf_boundary_review/test_date_probe_inventory.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/test_date_probe_inventory.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/test_date_probe_inventory.py"
+    },
+    {
+      "bytes": 1541,
+      "kind": "source",
+      "sha256": "709a83bba035337bb738fadbfb4ab6dc27c2139d0c93c161f4794d779a2be2f1",
+      "source": "/tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py",
+      "staged": "/tmp/trend123_archive/files/rf_date/test_date_probe_legacy_alias.py",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/test_date_probe_legacy_alias.py"
+    },
+    {
+      "bytes": 2437,
+      "kind": "data",
+      "sha256": "4085c323296415799b6a4c314cd1edd024482ad90b62ab86c95da4f4881e6d48",
+      "source": "/tmp/trend_rf_boundary_review/LEGACY_ALIAS_SOURCE_REVIEW.md",
+      "staged": "/tmp/trend123_archive/files/rf_date/LEGACY_ALIAS_SOURCE_REVIEW.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/LEGACY_ALIAS_SOURCE_REVIEW.md"
+    },
+    {
+      "bytes": 3173,
+      "kind": "data",
+      "sha256": "2acff72f37a01861882c2f519460b51815dcb9eb0ada6421b835ace356a124a9",
+      "source": "/tmp/trend_rf_boundary_review/LEGACY_HEADER_INVESTIGATION.md",
+      "staged": "/tmp/trend123_archive/files/rf_date/LEGACY_HEADER_INVESTIGATION.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/LEGACY_HEADER_INVESTIGATION.md"
+    },
+    {
+      "bytes": 3861,
+      "kind": "data",
+      "sha256": "6e84adafb5308c27fa6c922ac5b1d7c34efd7c990af14f5c08787a647440f7e8",
+      "source": "/tmp/trend_rf_boundary_review/SOURCE_REVIEW_AFTER_GUARDS.md",
+      "staged": "/tmp/trend123_archive/files/rf_date/SOURCE_REVIEW_AFTER_GUARDS.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/SOURCE_REVIEW_AFTER_GUARDS.md"
+    },
+    {
+      "bytes": 6005,
+      "kind": "data",
+      "sha256": "3a4203fc217cb6488702c12b5f95c57f0906c8ccd105e6991c79e397aaa1e522",
+      "source": "/tmp/trend_rf_boundary_review/PLAN.md",
+      "staged": "/tmp/trend123_archive/files/rf_date/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/PLAN.md"
+    },
+    {
+      "bytes": 0,
+      "kind": "data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/trend_rf_boundary_review/current_ranges_v2_parent.log",
+      "staged": "/tmp/trend123_archive/files/rf_date/current_ranges_v2_parent.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/current_ranges_v2_parent.log"
+    },
+    {
+      "bytes": 6644,
+      "kind": "data",
+      "sha256": "3d39dc861fe374598dff9acc3890e08c6ac6b6c07dc34c60904aec8a196ec188",
+      "source": "/tmp/trend_rf_probe_fake_red.log",
+      "staged": "/tmp/trend123_archive/files/rf_date/trend_rf_probe_fake_red.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/trend_rf_probe_fake_red.log"
+    },
+    {
+      "bytes": 99,
+      "kind": "data",
+      "sha256": "97877355b64da0bfe5a3ead24680b52c10e8337bc853fce4f8a285f93d602bc1",
+      "source": "/tmp/trend_rf_probe_fake_green.log",
+      "staged": "/tmp/trend123_archive/files/rf_date/trend_rf_probe_fake_green.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/trend_rf_probe_fake_green.log"
+    },
+    {
+      "bytes": 3517,
+      "kind": "data",
+      "sha256": "7e88a6dd9c9cbecbbe09a6d30e1a77d7e974957a46b6824381a05d4a9cf5f33b",
+      "source": "/tmp/trend_rf_probe_alias_red.log",
+      "staged": "/tmp/trend123_archive/files/rf_date/trend_rf_probe_alias_red.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/trend_rf_probe_alias_red.log"
+    },
+    {
+      "bytes": 99,
+      "kind": "data",
+      "sha256": "a37398ba11abc14d093878beefe2dbd0a5f55f210e1243bfdd90b6b43f4084dc",
+      "source": "/tmp/trend_rf_probe_alias_green.log",
+      "staged": "/tmp/trend123_archive/files/rf_date/trend_rf_probe_alias_green.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening123/rf_date/trend_rf_probe_alias_green.log"
+    }
+  ],
+  "hash_references": {
+    "/private/tmp/trend43_full_retry_three_phase/JOINED_HONEST.log": "cd69bac1c0c5e23124fdd7ea428e1c07a67ee448022c3c99387630b8a9daac5c",
+    "/private/tmp/trend43_full_retry_three_phase/serial_pereschet/pytest.log": "fced1ac3e19708f9670d071c6de8ca15934a6d42921d6870b5ba5fedb72cdb4a",
+    "/private/tmp/trend43_full_retry_three_phase/shard1/pytest.log": "887a56556f59490503a5209ea87dcf299ae9cd1ce2f079346afc7bde9a74e54c",
+    "/private/tmp/trend43_full_retry_three_phase/shard2/pytest.log": "2761bff14583bf96cbe04c2ce9c87ca6e234448428d7c53bf712d99a2a87d2bc",
+    "/tmp/trend43_full_pytest.log": "f67427478b94975e4df77f9e144e8931da330b278465fb8a8af00713caf31d2d",
+    "/tmp/trend43_full_retry_prepare/amend_f155/packet/MANIFEST.json": "6e4f950ab3286c742380e0bdccddb51b03e540ab689853792f59468e83e2bef5",
+    "/tmp/trend43_full_retry_prepare/amend_f155/packet/full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "/tmp/trend43_report_prepare/REPORT.md": "ec2d2508490e9960cd8ebeb704309ced9ce6a6bf92dcc4b47c4ac4be1ecea6b5",
+    "/tmp/trend43_report_prepare/parent_repeat.log": "7501cb6890c6ed225ea0c8fc26fa3726aec1c0c314354c2736b51d81b0408eca",
+    "/tmp/trend43_report_prepare/report43.py": "509462583f0e5e5b909a892b621b3ba569a1eb9abea1eaf7009076db810eb7bf",
+    "/tmp/trend43_report_prepare/result.json": "59a7bdfb7be0e2a0901e4eb36f47929d02fcad48e3409fe5138406acad271b3c"
+  },
+  "models_run": false,
+  "old_csv_git_references": [
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/propuska.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "e8b2e00f9de55802c5fa4f619cc931b4bfbf837c8574e4ba980998c8785b42ea"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/reestr.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "7b2d335a46792e3b5036f823840b871f495ef9df17ce32b811f405f8a1429b58"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/selection39.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "994af811ea7ee03f55bbf73117c462f0d98cc6265cfb6d1700cc2b4100820f94"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/selection40.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "4f798df722c2588c937d521165319dce6ce8e93dfd35629391900eea56c8a9aa"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/selection41.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "30544ef7c1f90d4c655b01fa9dc6e03b92f8b3e19129e0c211d1c3fb7834805f"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/selection42.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "7d0e770e40550aee9b12127e3391575f0e7fb0a695da8682df66b7ce399086eb"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/selection43.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "e6a72f268e61cdddbdac1895990c945323e8ea5111a96ad246668d5eb517aae2"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/ustoj_prosmotry.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "8a0b022dad99a541405fff508ff0a6d18ff04c40c88e9c2406a0b0a517d19528"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/vorota.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "571c8f87709321787b8f4c98e886609fa5e7b3c68c9a6647e61127719ff2e112"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/vorota_bd.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "610e6df23a7a6819f3cbc28978e9c2b19c68e91b110c5d3c46d38b7c981d95c9"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/vorota_dop.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "2c5d1d200fe82e1b57e137bf1f2b2dade5ae8d7be09f94d904d5a00e32846d57"
+    },
+    {
+      "commit": "ada63644b39ba32e42b95bb523f7d34c80401cc9",
+      "path": "docs/plany/trend/cel/vorota_k.csv",
+      "provenance": "git show committed preopen bytes; postproof old_sha256 exact",
+      "sha256": "fb2eaf8d0a9c03706c3cc0c18b073ee4410852616b1190712dc205ec2076e98c"
+    }
+  ],
+  "root_writes_performed": false,
+  "source_patch": "/tmp/trend123_archive/sources.applypatch",
+  "status": "PREPARED ONLY; canonical apply belongs to parent"
+}

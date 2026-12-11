@@ -1,0 +1,33 @@
+F.......                                                                 [100%]
+=================================== FAILURES ===================================
+__ test_validated_source_end_is_accepted_and_old_evaluator_carries_report_rf ___
+
+api = (PosixPath('/private/tmp/trend43_rf_contract_tests/red_tmp/test_validated_source_end_is_a0'), {'D': namespace(read_rat...p/trend43_rf_contract_tests/red_tmp/test_validated_source_end_is_a0'), 'START': Timestamp('2022-01-03 00:00:00'), ...})
+
+    def test_validated_source_end_is_accepted_and_old_evaluator_carries_report_rf(api):
+        root,namespace=api
+        source(root,VALID)
+>       rate=namespace['load_dissertation_rate'](True)
+
+/tmp/trend43_rf_contract_tests/test_rf_source_end.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+opened123 = True
+
+    def load_dissertation_rate(opened123):
+        authorize(opened123)
+        rows=[]
+        with (ROOT/'docs/plany/trend/a_itog/stavka_dissertacii.csv').open() as f:
+            for r in csv.DictReader(f):
+                day=pd.Timestamp(r['date'])
+                if START<=day<=END:rows.append((day,float(r['stavka_annual'])))
+        if not rows:raise ValueError('Missing bounded dissertation rate')
+        if len({d for d,_ in rows})!=len(rows) or not np.isfinite([v for _,v in rows]).all():raise ValueError('Bad/duplicate report RF')
+        rate=pd.Series(dict(rows)).sort_index()
+>       if rate.index[0]>START or rate.index[-1]<END:raise ValueError('Report RF endpoints missing')
+E       ValueError: Report RF endpoints missing
+
+/tmp/trend43_gate_prepare/proverka43_gate.py:157: ValueError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend43_rf_contract_tests/test_rf_source_end.py::test_validated_source_end_is_accepted_and_old_evaluator_carries_report_rf
+1 failed, 7 passed in 0.30s

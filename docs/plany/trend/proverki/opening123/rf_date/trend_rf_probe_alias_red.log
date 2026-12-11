@@ -1,0 +1,65 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+______________ test_accepted_legacy_index_alias_with_bounded_date ______________
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+
+    def test_accepted_legacy_index_alias_with_bounded_date(probe):
+        data=HEADER+b'2025-12-30,SECRET_1,SECRET_2,SECRET_3\n'
+        mm=PoisonMM(data,numeric=[(len(HEADER)+11,len(data)-1)])
+>       try:got=probe.scan_dates(mm,len(data))
+
+/tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mm = <test_date_probe_access.PoisonMM object at 0x10a95af40>, size = 82
+cutoff = datetime.date(2026, 2, 3)
+
+    def scan_dates(mm, size, cutoff=CUT):
+        """mm may be an instrumented fake supporting find and bounded slicing.
+    
+        Header <=256 bytes; date tokens exactly10 bytes. No numeric body slicing.
+        Future date causes STOP before even finding that row's newline/body quotes.
+        """
+        # Establish a known metadata first field before touching the header rest.
+        # A missing header beginning with a future data row is rejected here,
+        # without scanning or materializing that row's numeric payload.
+        first_comma = mm.find(b',', 0, min(size, 5))
+        if first_comma not in (0, 4) or mm[0:first_comma] not in (b'', b'date'):
+>           raise StopProbe('UNKNOWN', 'unknown first header field')
+E           isolated_date_probe.StopProbe: unknown first header field
+
+/tmp/trend_rf_boundary_review/date_probe.py:48: StopProbe
+
+The above exception was the direct cause of the following exception:
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+
+    def test_accepted_legacy_index_alias_with_bounded_date(probe):
+        data=HEADER+b'2025-12-30,SECRET_1,SECRET_2,SECRET_3\n'
+        mm=PoisonMM(data,numeric=[(len(HEADER)+11,len(data)-1)])
+        try:got=probe.scan_dates(mm,len(data))
+        except probe.StopProbe as error:
+>           raise AssertionError('accepted positional legacy index alias was rejected') from error
+E           AssertionError: accepted positional legacy index alias was rejected
+
+/tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py:12: AssertionError
+__________ test_legacy_alias_future_date_stops_before_poison_payload ___________
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+
+    def test_legacy_alias_future_date_stops_before_poison_payload(probe):
+        data=HEADER+b'2026-03-02,POISON_FUTURE_VALUES_999\n'
+        mm=PoisonMM(data,forbidden=[(len(HEADER)+11,len(data))])
+        with pytest.raises(probe.StopProbe) as caught:probe.scan_dates(mm,len(data))
+>       assert caught.value.details['status']=='STOP_FUTURE_DATE'
+E       AssertionError: assert 'UNKNOWN' == 'STOP_FUTURE_DATE'
+E         
+E         - STOP_FUTURE_DATE
+E         + UNKNOWN
+
+/tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py::test_accepted_legacy_index_alias_with_bounded_date
+FAILED ../../../../tmp/trend_rf_boundary_review/test_date_probe_legacy_alias.py::test_legacy_alias_future_date_stops_before_poison_payload
+2 failed, 1 passed in 0.02s

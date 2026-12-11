@@ -1,0 +1,115 @@
+..F..................FF.                                                 [100%]
+=================================== FAILURES ===================================
+_______ test_missing_header_future_firstrow_never_becomes_header_payload _______
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+
+    def test_missing_header_future_firstrow_never_becomes_header_payload(probe):
+        data=b'2026-03-02,POISON_FUTURE_999999\n';mm=PoisonMM(data,[(11,len(data))])
+>       with pytest.raises(probe.StopProbe) as caught:probe.scan_dates(mm,len(data))
+
+/tmp/trend_rf_boundary_review/test_date_probe_access.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/trend_rf_boundary_review/date_probe.py:42: in scan_dates
+    end = mm.find(b'\n', 0, min(size, 257))
+/tmp/trend_rf_boundary_review/test_date_probe_access.py:40: in find
+    if self.byte(i)==needle[0]:return i
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_date_probe_access.PoisonMM object at 0x10a8fe760>, i = 11
+
+    def byte(self,i):
+>       if any(a<=i<z for a,z in self.forbidden):raise PoisonAccess('future numeric byte addressed')
+E       test_date_probe_access.PoisonAccess: future numeric byte addressed
+
+/tmp/trend_rf_boundary_review/test_date_probe_access.py:27: PoisonAccess
+________ test_output_TMP_alias_resolves_on_both_sides_before_inventory _________
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a8d1460>
+
+    def test_output_TMP_alias_resolves_on_both_sides_before_inventory(probe,monkeypatch):
+        class ReachedInventory(Exception):pass
+        RealPath=Path
+        class MacPath(type(Path())):
+            def resolve(self,*a,**kw):
+                text=str(self)
+                return RealPath('/private/tmp'+text[4:]) if text=='/tmp' or text.startswith('/tmp/') else RealPath(text)
+        def inventory():raise ReachedInventory('output accepted, no file reads')
+        monkeypatch.setattr(probe,'Path',MacPath);monkeypatch.setattr(probe,'inventory',inventory)
+        monkeypatch.setattr('sys.argv',['probe','--go','--output','/tmp/rf_fake_probe_exclusive_no_file.json'])
+>       with pytest.raises(ReachedInventory):probe.main()
+
+/tmp/trend_rf_boundary_review/test_date_probe_access.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main():
+        ap = argparse.ArgumentParser()
+        ap.add_argument('--go', action='store_true', required=True)
+        ap.add_argument('--output', type=Path, required=True)
+        args = ap.parse_args()
+        output = args.output.resolve()
+        if not output.is_relative_to(Path('/tmp')) or output.exists():
+>           raise SystemExit('exclusive /tmp output required')
+E           SystemExit: exclusive /tmp output required
+
+/tmp/trend_rf_boundary_review/date_probe.py:110: SystemExit
+__________ test_exact_inventory_boundary_before_any_CSV_probe[False] ___________
+
+probe = <module 'isolated_date_probe' from '/tmp/trend_rf_boundary_review/date_probe.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a9743d0>
+tmp_path = PosixPath('/private/tmp/trend_rf_probe_fake_red_tmp/test_exact_inventory_boundary_0')
+match = False
+
+    @pytest.mark.parametrize('match',[False,True])
+    def test_exact_inventory_boundary_before_any_CSV_probe(probe,monkeypatch,tmp_path,match):
+        expected=['/tmp/rf_fake/a.csv','/tmp/rf_fake/b.csv']
+        substituted=expected if match else ['/tmp/rf_fake/a.csv','/tmp/rf_fake/changed.csv']
+        listing=tmp_path/'exact_csv_paths.txt';listing.write_text('\n'.join(expected)+'\n')
+        calls=[]
+        class ReachedApprovedProbe(Exception):pass
+        class FakePath(type(Path())):
+            # Identity paths are intentional here: TMP alias has its own separate test.
+            def resolve(self,*a,**kw):return self
+            def exists(self):return str(self)==str(listing) or str(self) in substituted
+            def stat(self,*a,**kw):
+                if str(self)==str(listing):return Path(str(self)).stat(*a,**kw)
+                assert str(self) in substituted,'unexpected stat outside fake CSV set'
+                return SimpleNamespace(st_size=100,st_mtime_ns=1,st_ctime_ns=1,st_ino=1,st_dev=1)
+        def forbidden(*a,**kw):
+            calls.append(True)
+            if match:raise ReachedApprovedProbe('matching inventory accepted, no file reads')
+            raise AssertionError('CSV probe reached before exact inventory validation')
+        monkeypatch.setattr(probe,'EXPECTED',2)
+        # Proposed metadata-only API, supplied to old main as a behavior probe too.
+        monkeypatch.setattr(probe,'PATH_LIST',listing,raising=False)
+        monkeypatch.setattr(probe,'inventory',lambda:substituted)
+        monkeypatch.setattr(probe,'Path',FakePath);monkeypatch.setattr(probe,'probe_file',forbidden)
+        monkeypatch.setattr('sys.argv',['probe','--go','--output','/tmp/rf_fake_result.json'])
+        if match:
+            with pytest.raises(ReachedApprovedProbe):probe.main()
+            assert calls==[True]
+        else:
+>           with pytest.raises((SystemExit,ValueError,probe.StopProbe)):probe.main()
+
+/tmp/trend_rf_boundary_review/test_date_probe_inventory.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/trend_rf_boundary_review/date_probe.py:118: in main
+    rows.append(probe_file(path, stats[path]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ('/tmp/rf_fake/a.csv', {'st_ctime_ns': 1, 'st_dev': 1, 'st_ino': 1, 'st_mtime_ns': 1, ...})
+kw = {}
+
+    def forbidden(*a,**kw):
+        calls.append(True)
+        if match:raise ReachedApprovedProbe('matching inventory accepted, no file reads')
+>       raise AssertionError('CSV probe reached before exact inventory validation')
+E       AssertionError: CSV probe reached before exact inventory validation
+
+/tmp/trend_rf_boundary_review/test_date_probe_inventory.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend_rf_boundary_review/test_date_probe_access.py::test_missing_header_future_firstrow_never_becomes_header_payload
+FAILED ../../../../tmp/trend_rf_boundary_review/test_date_probe_access.py::test_output_TMP_alias_resolves_on_both_sides_before_inventory
+FAILED ../../../../tmp/trend_rf_boundary_review/test_date_probe_inventory.py::test_exact_inventory_boundary_before_any_CSV_probe[False]
+3 failed, 21 passed in 0.05s

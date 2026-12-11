@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/trend43_gate_prepare/proverka43_gate.py", line 279, in <module>
+    a=p.parse_args();run(a.output,a.opened123,a.manifest_sha)
+  File "/tmp/trend43_gate_prepare/proverka43_gate.py", line 237, in run
+    mk=load_market(opened123,reads);rate=load_dissertation_rate(opened123)
+  File "/tmp/trend43_gate_prepare/proverka43_gate.py", line 157, in load_dissertation_rate
+    if rate.index[0]>START or rate.index[-1]<END:raise ValueError('Report RF endpoints missing')
+ValueError: Report RF endpoints missing

@@ -96,6 +96,18 @@ SHA4e65ccb55d3931293460ab32926a8ee69bcf255844c597f9ad5b2bdccd5de8b9.
 Одна строка пропуска P43 дописана; commit/finalfreeze обязательны ДО
 public --vorota. Новых ворот после122 ещё нет; postopen/report pending.
 
+Обновление после открытия: public12310290exit0; --svod/--itog3/
+--check81067(123OK)/original17write+check0. Postproof54015305… PASS,
+alloldCSV/series/sourceexact,6newsavednamesexact,no reviewrequired.
+Independent oracle123+parent36989 BYTE-EXACTc6a80214…,веса<=1,
+future2023/2024prefix0. PRIVATE RFendpointguard corrected после
+RED1fail7pass→8GREEN,source15+own2unchanged; financialROOTне менялся.
+OTCHET43.md+proverki/report43/result.json parentrepeat22367 exact;
+N2782/2657attempts/123+2views,sign107/138,DSRcurrent. Best122не сменился,
+цель7из8;43мера2.073% хуже0.755%. Архив PROVERKA123.md/opening123.
+Операционные проверки закрыты; сводный отчёт43–45 будет после45
+или немедленно при новой планке. Не объявлять весьпоиск завершённым.
+
 G8 Pre-count A: старый календарь и безопасные корпоративные единицы.
 CHECK: до симуляции сверить принятый cash-unit договор,provenance/SHA
 цен и выплат,согласованность недивидендных сплитов/консолидаций;

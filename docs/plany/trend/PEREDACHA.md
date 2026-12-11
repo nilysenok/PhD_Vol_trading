@@ -4,6 +4,42 @@
 
 ## Восстановление сессии 10.12.2026
 
+### Текущий статус 11.12.2026 — открытие123 проверено, следующий44
+
+Публичное123 завершено10290 exit0 ПОСЛЕ propusk commitada63644b
+и freeze2972 exit0 (manifest96a7c3ac…). --svod46797/--itog3 12088/
+--check81067 exit0 (123,OK); original17 write/check0; postproof0 PASS
+SHA54015305f85a7438c040fa24a420d0596d826d407166684040c9af2469ac90ee.
+Старые CSV/series/source сохранены,6новыхимён123 точные,review_required=[];
+DOP не потребовал допуска rewrite. ROOTcode/test/registry2553 прежние.
+
+Независимый oracle123 и parent36989 exit0 BYTE-EXACTc6a80214c80788718f891359754930e0bcf9ba531c75a628a686f58c926d3658.
+P/G/Gnext/E/M/scale совпали <=1e-12,leverage1,prefix2023/2024=0.
+Первый wrapper остановился до ownsim из-за RF endpointguard;
+после RED1fail7pass/parent8GREEN исправлена только PRIVATE guard:
+sourceRF заканчивается30.12.2025, старый evaluator ffill/bfill сохранён,
+macro signal-rate отдельно. ROOT финансовый код не менялся.
+Архив и PROVERKA123.md сохранены; старый manifestf145/run1 не переписаны.
+
+123 S4:Ш0.927,доходкал16.49235%,DD-10.63176%,дни51.11765%.
+Мера2.073473%,планка4 — хуже best122(0.755015%,7из8).
+S3 прежняя .915/16.73353%/-11.32706%/53.15294%.
+Цель НЕ достигнута; лучшая primary по-прежнему122,а неlegacy121.
+OTCHET43.md повторён parent22367:JSON59a7bdfb…/MDec2d2508… exact.
+Попыток2657(включая24pending44),номерных123+2старыхпросмотра,N2782.
+DSR best122 S3/S4:приN123 .325786/.406675;приN2782 .095788/.130616.
+Знак107/138точек и91/116пар; риски/годы прежнейbest — OTCHET122.md.
+
+Следующее: commit проверенного123/report/evidence/checkpoint, затем
+guarded SOURCE44/tests16/archive +data-only append24 2553→2577.
+Пакет /tmp/trend_transfer44,код12 frozen04eb, own+parentadmit2519775e…;
+CAP44 historical122, новыйgate123 допускается толькопоpostproofappend.
+До finalmanifestready/drychecks ROOT44 НЕ устанавливать.
+После установки — legacy controls/CHECK/174new tests с обязательным
+бывшим deferred fullcopy и полный branch перед public candidate44.
+Не спрашивать владельца о продолжении. Card45 только готовавTMP,
+не объявлена и не считалась; подходыB/C/D,плечо,volforecasts запрещены.
+
 ### Текущий статус 11.12.2026 — полный набор зелёный, пропуск123
 
 ROOT43 full retry26829 завершён exit0:1812passed/4прежнихskip,

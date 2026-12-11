@@ -1,0 +1,22 @@
+[
+  {
+    "source": "/tmp/trend43_report_prepare/result.json",
+    "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report43/result.json",
+    "sha256": "59a7bdfb7be0e2a0901e4eb36f47929d02fcad48e3409fe5138406acad271b3c"
+  },
+  {
+    "source": "/tmp/trend43_report_prepare/parent_repeat.log",
+    "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report43/parent_repeat.log",
+    "sha256": "7501cb6890c6ed225ea0c8fc26fa3726aec1c0c314354c2736b51d81b0408eca"
+  },
+  {
+    "source": "/tmp/trend43_report_prepare/child_run/run.log",
+    "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report43/child_run.log",
+    "sha256": "7501cb6890c6ed225ea0c8fc26fa3726aec1c0c314354c2736b51d81b0408eca"
+  },
+  {
+    "source": "/tmp/trend43_report_prepare/PLAN.md",
+    "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report43/PLAN.md",
+    "sha256": "843eb4a5717b2af616972f8928910602c2a94539d976e8e02643df753c830cda"
+  }
+]
