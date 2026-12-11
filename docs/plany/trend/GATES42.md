@@ -18,7 +18,9 @@ EVIDENCE: CLOSED (synthetic): собственный повтор дирижёр
 /tmp/trend42_parent_synthetic.log:39passed,1deselected,
 264warnings30.04s,exit0. Недельные/retest/churn knownanswers,
 мутации /tmp/trend42_tests/final_mutations.log; deferred integration
-сохранён как pendingG6,не отменён.
+сохранён как pendingG6,не отменён. После установки canonical41/42
+включая оба fullcopy nodes:82 passed,1902 warnings,353.27s,exit0;
+parent session3447,/tmp/trend4142_parent_canonical.log.
 
 G3 Независимый симулятор и порча будущего.
 CHECK: 17 тикеров, full/halves/next, полный симулятор кандидата
@@ -40,7 +42,10 @@ EVIDENCE: CLOSED (TMP): parent42 result/log exit0;prefix2505 SHA
 24append→2529 SHA eb08972f86fd68caab2544a6654b912c01d177b850f63e0911e4994628f73175.
 6legacycontrolsclose/next exact,source394/trainfingerprint exact;
 все24×17 saved покрыты Arrow2015-01-05≤date<2021-12-31;
-новых источников/ворот/heldout нет. ROOT42 не установлен.
+новых источников/ворот/heldout нет. Позднее ROOT42 установлен guarded
+writer2505→2529;95 файлов composition42 поверх41 сверены exit0,
+ворота122/prefix121/layout сохранены. Исторический CAP121 не менялся.
+PROVERKA4142_INTEGRATION.md и proverki/installed4142_result.json.
 
 G5 Выбор dv по исходному критерию.
 CHECK: независимая таблица orig17/calendar ret, контроль S4x,
@@ -58,8 +63,11 @@ CHECK: собственные --check и pytest tests/test_trend_*.py -q root
 после финальных правок.
 EXPECT: OK, 0 failed, 0 errors; дождались полного окончания;
 тесты не ослаблялись.
-EVIDENCE: OPEN: ROOT40 CHECK OK,full14952 жив;42 source/data толькоTMP.
-Canonical42 fullcopy/check/full ещё не выполнялись.
+EVIDENCE: PARTIAL/OPEN: ROOT41/42 установлены, parent CHECK exit0:
+122 открытия,OK; /tmp/trend4142_parent_check.log. Canonical41/42
+включая оба fullcopy:82 passed,353.27s,exit0. ROOT40 full14952 уже
+завершён1694 passed/4 skipped; нового полного branch pytest после
+установки41/42 ещё нет. G6 остаётся открыт до полного прогона.
 
 G7 Передача, допуски и отчёт.
 CHECK: допуск/пропуск коммитом до открытия, независимый повтор после;

@@ -16,7 +16,10 @@ EVIDENCE: CLOSED (synthetic): python3 /tmp/trend41_tests/run_overlay.py;
 собственный повтор /tmp/trend41_parent_synthetic.log:
 41passed,1deselected,264warnings29.43s,exit0. Knownanswers,
 мутации в /tmp/trend41_tests/mutation_final.log; deferred fullcopy
-не выдаётся за проверенную интеграцию (G6).
+не выдаётся за проверенную интеграцию (G6). Дополнение после установки:
+canonical41/42 вместе, включая оба fullcopy integration nodes:
+82 passed,1902 warnings,353.27s,exit0; parent session3447,
+/tmp/trend4142_parent_canonical.log. Это узкая группа, не весь pytest.
 
 G3 Причинность и независимость.
 CHECK: полный независимый симулятор кандидатов и future tampering.
@@ -38,7 +41,11 @@ prefix2481 SHA715ae7b2bc8f82b6a08549cad99db60224837ea41c0d9fbc3de30fb9bced4e08;
 5savedcontrols неизменны,source383 и trainfingerprint exact;
 Arrow read bounds≤30.12.2021. Первая fail-closed ошибка wrapper
 на допустимой колонкеIMOEX begin описана STATUS; retry разрешён
-после parent18guardgreen. История не переписывалась; root41 не установлен.
+после parent18guardgreen. История не переписывалась. Позднее ROOT41
+установлен guarded writer2481→2505, затем ROOT42→2529;95 файлов
+source/test/artifact/audit сверены в композиции42 поверх41,exit0.
+Текущие ворота122 и prefix121 сохранены; CAP121 не переписан.
+См. PROVERKA4142_INTEGRATION.md и proverki/installed4142_result.json.
 
 G5 Исходный критерий отбора.
 CHECK: независимая таблица orig17/calendarret,точный контрольS4x,
@@ -55,8 +62,11 @@ G6 Полная интеграция.
 CHECK: собственные --check и pytest tests/test_trend_*.py -q дирижёра.
 EXPECT:OK,0failed,0errors;полное окончание после финальных правок,
 тесты/существующая метрика не ослаблены и не заменены.
-EVIDENCE: OPEN: ROOT40 CHECK exit0,OK; full14952 жив. Source/data41 покаTMP,
-нет canonical41 integration/full; изоляция41passed это не заменяет.
+EVIDENCE: PARTIAL/OPEN: ROOT41/42 установлены; parent --check exit0,
+122 открытия,OK (/tmp/trend4142_parent_check.log). Canonical41/42
+включая оба fullcopy:82 passed,353.27s,exit0. Старый ROOT40 full14952
+завершён1694 passed/4 skipped, но нового полного branch pytest после
+установки41/42 ещё нет. Узкий прогон не закрывает literal full G6.
 
 G7 Передача и отчёт.
 CHECK: ZHURNAL/CIKLY/PEREDACHA,допуск и коммитдо каждого открытия,

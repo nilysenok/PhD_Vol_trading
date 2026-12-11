@@ -106,6 +106,12 @@ def held_grid25(mk, pt, cache=None):
     if getattr(pt, "q40_kind", "") in ("sma", "gap"):
         import cel_sel40
         bs = cel_sel40.filter_states(mk, pt, bs)
+    if getattr(pt, "q41_kind", ""):
+        import cel_sel41
+        bs = cel_sel41.filter_states(mk, pt, bs, cache)
+    if getattr(pt, "q42_kind", ""):
+        import cel_sel42
+        bs = cel_sel42.filter_states(mk, pt, bs, cache)
     tk = [t for t in D.TICKERS if t in bs]
     keys = {t: S12.bar_keys(mk.bars[pt.tf][t]) for t in tk}
     grid = np.unique(np.concatenate([keys[t] for t in tk]))

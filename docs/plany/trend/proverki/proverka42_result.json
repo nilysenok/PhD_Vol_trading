@@ -1,0 +1,3284 @@
+{
+  "verdict": "NO CANDIDATES: zero dv passes all independently recomputed eligibility conditions; no whole-model simulation required",
+  "control_orig17": 51.882352941176464,
+  "sidecar_max_abs_error": 4.5454555674950825e-09,
+  "eligible_dv": 0,
+  "fullsim_executed": false,
+  "registry": {
+    "previous": 2505,
+    "new": 24,
+    "total": 2529,
+    "prefix_exact": true,
+    "prefix_sha256": "dbac6214713f5db186b9c066fd76e53ed25774a58d9ca605ff6e0b570ebbfb52",
+    "sha256": "eb08972f86fd68caab2544a6654b912c01d177b850f63e0911e4994628f73175"
+  },
+  "saved_legacy_controls": {
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv": {
+      "old_sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0",
+      "saved_sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50": {
+      "old_sha256": "8a8cb0fe80cda4f257d54c1080c90b406e44655c4c2460f6a6e8badd0af3e11e",
+      "saved_sha256": "8a8cb0fe80cda4f257d54c1080c90b406e44655c4c2460f6a6e8badd0af3e11e"
+    },
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv": {
+      "old_sha256": "c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d",
+      "saved_sha256": "c23902d96518dfbe15d7998a1d25dd104892061e24baa3906e2377a738138c2d"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv": {
+      "old_sha256": "01d35761486529e58ec0793cbc88fa63a8c93e1ebc25d7d98046050f19cdf31e",
+      "saved_sha256": "01d35761486529e58ec0793cbc88fa63a8c93e1ebc25d7d98046050f19cdf31e"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50": {
+      "old_sha256": "a4abb960c153357d019fff9c250b16cdd30a29e8131e6d9f7766b400588b6122",
+      "saved_sha256": "a4abb960c153357d019fff9c250b16cdd30a29e8131e6d9f7766b400588b6122"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "old_sha256": "337390cea7d0f4cbb70ce5d8b7cd741630cf2958ba3aa905087ef7dfb19c7821",
+      "saved_sha256": "337390cea7d0f4cbb70ce5d8b7cd741630cf2958ba3aa905087ef7dfb19c7821"
+    }
+  },
+  "author_recorded_frozen_source_count": 394,
+  "author_read_log_entries": 41,
+  "own_reads": [
+    {
+      "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50",
+      "filters": "[('date', '>=', Timestamp('2015-01-05 00:00:00')), ('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "min": "2015-01-05 00:00:00",
+      "max": "2021-12-30 00:00:00"
+    }
+  ],
+  "points": [
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42A",
+      "x": 2,
+      "y": 50,
+      "suffix": "+dv",
+      "num": 2506,
+      "shares": {
+        "orig17": 48.28235294117647,
+        "active": 48.28235294117647,
+        "without_lt30": 51.028571428571425,
+        "active_count": 17,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 90,
+            "wr": 46.7
+          },
+          {
+            "ticker": "ALRS",
+            "days": 92,
+            "wr": 59.8
+          },
+          {
+            "ticker": "HYDR",
+            "days": 62,
+            "wr": 50.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 87,
+            "wr": 49.4
+          },
+          {
+            "ticker": "LKOH",
+            "days": 74,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LSRG",
+            "days": 38,
+            "wr": 36.8
+          },
+          {
+            "ticker": "MGNT",
+            "days": 85,
+            "wr": 55.3
+          },
+          {
+            "ticker": "MOEX",
+            "days": 49,
+            "wr": 51.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 91,
+            "wr": 53.8
+          },
+          {
+            "ticker": "NVTK",
+            "days": 177,
+            "wr": 52.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 152,
+            "wr": 56.6
+          },
+          {
+            "ticker": "PHOR",
+            "days": 38,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 15,
+            "wr": 33.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 119,
+            "wr": 49.6
+          },
+          {
+            "ticker": "TATN",
+            "days": 88,
+            "wr": 53.4
+          },
+          {
+            "ticker": "VTBR",
+            "days": 24,
+            "wr": 50.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.523,
+      "h1_metadata": -0.012,
+      "h2_metadata": 1.417,
+      "ret_calendar_metadata": 8.062469792,
+      "dd_metadata": -15.28764706,
+      "lags": {
+        "sharpe": 0.4315217391304348,
+        "ret": 0.4552385275675676,
+        "dd": 0.0,
+        "wr": 0.07505070993914814
+      },
+      "mera": 0.4552385275675676,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.5342575747505875
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42A",
+      "x": 2,
+      "y": 75,
+      "suffix": "+dv",
+      "num": 2507,
+      "shares": {
+        "orig17": 28.305882352941175,
+        "active": 43.74545454545454,
+        "without_lt30": null,
+        "active_count": 11,
+        "small_positive_count": 11,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 10,
+            "wr": 40.0
+          },
+          {
+            "ticker": "ALRS",
+            "days": 14,
+            "wr": 71.4
+          },
+          {
+            "ticker": "HYDR",
+            "days": 21,
+            "wr": 42.9
+          },
+          {
+            "ticker": "IRAO",
+            "days": 19,
+            "wr": 47.4
+          },
+          {
+            "ticker": "LKOH",
+            "days": 27,
+            "wr": 40.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 11,
+            "wr": 63.6
+          },
+          {
+            "ticker": "OGKB",
+            "days": 29,
+            "wr": 48.3
+          },
+          {
+            "ticker": "PHOR",
+            "days": 5,
+            "wr": 0.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "TATN",
+            "days": 14,
+            "wr": 57.1
+          },
+          {
+            "ticker": "VTBR",
+            "days": 15,
+            "wr": 46.7
+          }
+        ]
+      },
+      "sharpe_metadata": 0.056,
+      "h1_metadata": -0.098,
+      "h2_metadata": 0.275,
+      "ret_calendar_metadata": 0.6477982369,
+      "dd_metadata": -4.923529412,
+      "lags": {
+        "sharpe": 0.9391304347826086,
+        "ret": 0.9562298488581081,
+        "dd": 0.0,
+        "wr": 0.45774171737660585
+      },
+      "mera": 0.9562298488581081,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.7469600254076577
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42A",
+      "x": 4,
+      "y": 50,
+      "suffix": "+dv",
+      "num": 2508,
+      "shares": {
+        "orig17": 50.26470588235294,
+        "active": 50.26470588235294,
+        "without_lt30": 51.26,
+        "active_count": 17,
+        "small_positive_count": 2,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 146,
+            "wr": 50.0
+          },
+          {
+            "ticker": "ALRS",
+            "days": 117,
+            "wr": 59.8
+          },
+          {
+            "ticker": "HYDR",
+            "days": 81,
+            "wr": 48.1
+          },
+          {
+            "ticker": "IRAO",
+            "days": 152,
+            "wr": 48.0
+          },
+          {
+            "ticker": "LKOH",
+            "days": 212,
+            "wr": 52.8
+          },
+          {
+            "ticker": "LSRG",
+            "days": 33,
+            "wr": 57.6
+          },
+          {
+            "ticker": "MGNT",
+            "days": 66,
+            "wr": 53.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 89,
+            "wr": 48.3
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 88,
+            "wr": 53.4
+          },
+          {
+            "ticker": "NVTK",
+            "days": 212,
+            "wr": 52.4
+          },
+          {
+            "ticker": "OGKB",
+            "days": 97,
+            "wr": 49.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 89,
+            "wr": 46.1
+          },
+          {
+            "ticker": "RTKM",
+            "days": 24,
+            "wr": 62.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 210,
+            "wr": 51.4
+          },
+          {
+            "ticker": "TATN",
+            "days": 134,
+            "wr": 53.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 33,
+            "wr": 45.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.744,
+      "h1_metadata": 0.518,
+      "h2_metadata": 1.207,
+      "ret_calendar_metadata": 12.77709947,
+      "dd_metadata": -15.15176471,
+      "lags": {
+        "sharpe": 0.191304347826087,
+        "ret": 0.13668246824324332,
+        "dd": 0.0,
+        "wr": 0.037074599954924535
+      },
+      "mera": 0.191304347826087,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.49198485839698397
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42A",
+      "x": 4,
+      "y": 75,
+      "suffix": "+dv",
+      "num": 2509,
+      "shares": {
+        "orig17": 37.34117647058824,
+        "active": 48.83076923076923,
+        "without_lt30": 51.17,
+        "active_count": 13,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 55,
+            "wr": 47.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 33,
+            "wr": 66.7
+          },
+          {
+            "ticker": "HYDR",
+            "days": 32,
+            "wr": 46.9
+          },
+          {
+            "ticker": "IRAO",
+            "days": 28,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LKOH",
+            "days": 26,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LSRG",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 54,
+            "wr": 59.3
+          },
+          {
+            "ticker": "MOEX",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 34,
+            "wr": 41.2
+          },
+          {
+            "ticker": "NVTK",
+            "days": 88,
+            "wr": 51.1
+          },
+          {
+            "ticker": "OGKB",
+            "days": 57,
+            "wr": 43.9
+          },
+          {
+            "ticker": "PHOR",
+            "days": 32,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "days": 53,
+            "wr": 45.3
+          },
+          {
+            "ticker": "TATN",
+            "days": 30,
+            "wr": 60.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.223,
+      "h1_metadata": -0.053,
+      "h2_metadata": 0.664,
+      "ret_calendar_metadata": 2.524706843,
+      "dd_metadata": -8.3,
+      "lags": {
+        "sharpe": 0.7576086956521739,
+        "ret": 0.8294116997972972,
+        "dd": 0.0,
+        "wr": 0.2846517917511832
+      },
+      "mera": 0.8294116997972972,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.6589819654938308
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42B",
+      "x": 20,
+      "y": 2,
+      "suffix": "+dv",
+      "num": 2510,
+      "shares": {
+        "orig17": 51.882352941176464,
+        "active": 51.882352941176464,
+        "without_lt30": 51.882352941176464,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.6
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 48.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.7
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 53.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.6
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 53.6
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 51.6
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 51.2
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.6
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 1.215,
+      "h1_metadata": 1.075,
+      "h2_metadata": 1.491,
+      "ret_calendar_metadata": 26.16139946,
+      "dd_metadata": -19.23941176,
+      "lags": {
+        "sharpe": 0.0,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.006085192697768945
+      },
+      "mera": 0.006085192697768945,
+      "eligible": false,
+      "failures": [
+        "base duplicate"
+      ],
+      "exact_base_duplicate": true,
+      "duplicate_overlap": {
+        "frozen_openings": [
+          120
+        ],
+        "common_days": 1.0,
+        "correlation": 1.0
+      },
+      "reason_saved": "exact base P/G/C duplicate",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.004657801818045391
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42B",
+      "x": 20,
+      "y": 4,
+      "suffix": "+dv",
+      "num": 2511,
+      "shares": {
+        "orig17": 51.882352941176464,
+        "active": 51.882352941176464,
+        "without_lt30": 51.882352941176464,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.6
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 48.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.7
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 53.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.6
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 53.6
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 51.6
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 51.2
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.6
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 1.215,
+      "h1_metadata": 1.075,
+      "h2_metadata": 1.491,
+      "ret_calendar_metadata": 26.16139946,
+      "dd_metadata": -19.23941176,
+      "lags": {
+        "sharpe": 0.0,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.006085192697768945
+      },
+      "mera": 0.006085192697768945,
+      "eligible": false,
+      "failures": [
+        "base duplicate"
+      ],
+      "exact_base_duplicate": true,
+      "duplicate_overlap": {
+        "frozen_openings": [
+          120
+        ],
+        "common_days": 1.0,
+        "correlation": 1.0
+      },
+      "reason_saved": "exact base P/G/C duplicate",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.006085192697768946
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42B",
+      "x": 60,
+      "y": 2,
+      "suffix": "+dv",
+      "num": 2512,
+      "shares": {
+        "orig17": 52.10588235294117,
+        "active": 52.10588235294117,
+        "without_lt30": 52.10588235294117,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.6
+          },
+          {
+            "ticker": "ALRS",
+            "days": 124,
+            "wr": 58.1
+          },
+          {
+            "ticker": "HYDR",
+            "days": 142,
+            "wr": 47.2
+          },
+          {
+            "ticker": "IRAO",
+            "days": 307,
+            "wr": 54.1
+          },
+          {
+            "ticker": "LKOH",
+            "days": 147,
+            "wr": 44.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 111,
+            "wr": 50.5
+          },
+          {
+            "ticker": "MOEX",
+            "days": 140,
+            "wr": 50.7
+          },
+          {
+            "ticker": "MTLR",
+            "days": 49,
+            "wr": 61.2
+          },
+          {
+            "ticker": "MTSS",
+            "days": 127,
+            "wr": 52.8
+          },
+          {
+            "ticker": "NVTK",
+            "days": 320,
+            "wr": 52.5
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 53.6
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 51.6
+          },
+          {
+            "ticker": "SBER",
+            "days": 213,
+            "wr": 50.2
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.6
+          },
+          {
+            "ticker": "VTBR",
+            "days": 107,
+            "wr": 52.3
+          }
+        ]
+      },
+      "sharpe_metadata": 1.046,
+      "h1_metadata": 0.872,
+      "h2_metadata": 1.346,
+      "ret_calendar_metadata": 21.92452834,
+      "dd_metadata": -19.99294118,
+      "lags": {
+        "sharpe": 0.0,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.0018030200585982816
+      },
+      "mera": 0.0018030200585982816,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.004657801818045391
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42B",
+      "x": 60,
+      "y": 4,
+      "suffix": "+dv",
+      "num": 2513,
+      "shares": {
+        "orig17": 51.882352941176464,
+        "active": 51.882352941176464,
+        "without_lt30": 51.882352941176464,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.6
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 48.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.7
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 53.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.6
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 53.6
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 51.6
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 51.2
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.6
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 1.215,
+      "h1_metadata": 1.075,
+      "h2_metadata": 1.491,
+      "ret_calendar_metadata": 26.16139946,
+      "dd_metadata": -19.23941176,
+      "lags": {
+        "sharpe": 0.0,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.006085192697768945
+      },
+      "mera": 0.006085192697768945,
+      "eligible": false,
+      "failures": [
+        "base duplicate"
+      ],
+      "exact_base_duplicate": true,
+      "duplicate_overlap": {
+        "frozen_openings": [
+          120
+        ],
+        "common_days": 1.0,
+        "correlation": 1.0
+      },
+      "reason_saved": "exact base P/G/C duplicate",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.004657801818045391
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42C",
+      "x": 5,
+      "y": 1,
+      "suffix": "+dv",
+      "num": 2514,
+      "shares": {
+        "orig17": 45.07647058823529,
+        "active": 47.89375,
+        "without_lt30": 51.48181818181819,
+        "active_count": 16,
+        "small_positive_count": 5,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 144,
+            "wr": 53.5
+          },
+          {
+            "ticker": "ALRS",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "HYDR",
+            "days": 27,
+            "wr": 37.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 125,
+            "wr": 44.8
+          },
+          {
+            "ticker": "LKOH",
+            "days": 113,
+            "wr": 61.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 20,
+            "wr": 30.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 79,
+            "wr": 45.6
+          },
+          {
+            "ticker": "MTLR",
+            "days": 23,
+            "wr": 56.5
+          },
+          {
+            "ticker": "MTSS",
+            "days": 23,
+            "wr": 34.8
+          },
+          {
+            "ticker": "NVTK",
+            "days": 161,
+            "wr": 52.8
+          },
+          {
+            "ticker": "OGKB",
+            "days": 92,
+            "wr": 55.4
+          },
+          {
+            "ticker": "PHOR",
+            "days": 48,
+            "wr": 47.9
+          },
+          {
+            "ticker": "RTKM",
+            "days": 37,
+            "wr": 51.4
+          },
+          {
+            "ticker": "SBER",
+            "days": 117,
+            "wr": 55.6
+          },
+          {
+            "ticker": "TATN",
+            "days": 137,
+            "wr": 56.9
+          },
+          {
+            "ticker": "VTBR",
+            "days": 42,
+            "wr": 40.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.916,
+      "h1_metadata": 0.429,
+      "h2_metadata": 1.619,
+      "ret_calendar_metadata": 12.33170141,
+      "dd_metadata": -14.02588235,
+      "lags": {
+        "sharpe": 0.004347826086956525,
+        "ret": 0.16677693175675673,
+        "dd": 0.0,
+        "wr": 0.1364660806851478
+      },
+      "mera": 0.16677693175675673,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.38336165806306305
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42C",
+      "x": 5,
+      "y": 2,
+      "suffix": "+dv",
+      "num": 2515,
+      "shares": {
+        "orig17": 39.12352941176471,
+        "active": 47.50714285714285,
+        "without_lt30": 51.75,
+        "active_count": 14,
+        "small_positive_count": 12,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 26,
+            "wr": 57.7
+          },
+          {
+            "ticker": "ALRS",
+            "days": 9,
+            "wr": 55.6
+          },
+          {
+            "ticker": "HYDR",
+            "days": 20,
+            "wr": 40.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 83,
+            "wr": 50.6
+          },
+          {
+            "ticker": "LKOH",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 8,
+            "wr": 25.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 34,
+            "wr": 52.9
+          },
+          {
+            "ticker": "MTLR",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "days": 12,
+            "wr": 33.3
+          },
+          {
+            "ticker": "NVTK",
+            "days": 16,
+            "wr": 50.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 24,
+            "wr": 37.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 18,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 24,
+            "wr": 58.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 8,
+            "wr": 62.5
+          },
+          {
+            "ticker": "TATN",
+            "days": 8,
+            "wr": 50.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.257,
+      "h1_metadata": 0.109,
+      "h2_metadata": 0.568,
+      "ret_calendar_metadata": 2.006938952,
+      "dd_metadata": -6.955294118,
+      "lags": {
+        "sharpe": 0.7206521739130435,
+        "ret": 0.8643960167567567,
+        "dd": 0.0,
+        "wr": 0.25050709939148075
+      },
+      "mera": 0.8643960167567567,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.6300540993693694
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42C",
+      "x": 10,
+      "y": 1,
+      "suffix": "+dv",
+      "num": 2516,
+      "shares": {
+        "orig17": 48.27647058823529,
+        "active": 48.27647058823529,
+        "without_lt30": 50.62857142857143,
+        "active_count": 17,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 157,
+            "wr": 55.4
+          },
+          {
+            "ticker": "ALRS",
+            "days": 53,
+            "wr": 60.4
+          },
+          {
+            "ticker": "HYDR",
+            "days": 36,
+            "wr": 41.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 131,
+            "wr": 45.8
+          },
+          {
+            "ticker": "LKOH",
+            "days": 119,
+            "wr": 59.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 23,
+            "wr": 30.4
+          },
+          {
+            "ticker": "MGNT",
+            "days": 4,
+            "wr": 25.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 87,
+            "wr": 44.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 23,
+            "wr": 56.5
+          },
+          {
+            "ticker": "MTSS",
+            "days": 65,
+            "wr": 43.1
+          },
+          {
+            "ticker": "NVTK",
+            "days": 212,
+            "wr": 51.9
+          },
+          {
+            "ticker": "OGKB",
+            "days": 100,
+            "wr": 54.0
+          },
+          {
+            "ticker": "PHOR",
+            "days": 105,
+            "wr": 47.6
+          },
+          {
+            "ticker": "RTKM",
+            "days": 39,
+            "wr": 51.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 117,
+            "wr": 55.6
+          },
+          {
+            "ticker": "TATN",
+            "days": 151,
+            "wr": 57.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 42,
+            "wr": 40.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.873,
+      "h1_metadata": 0.303,
+      "h2_metadata": 1.677,
+      "ret_calendar_metadata": 13.04010202,
+      "dd_metadata": -15.75058824,
+      "lags": {
+        "sharpe": 0.051086956521739176,
+        "ret": 0.11891202567567566,
+        "dd": 0.0,
+        "wr": 0.07516339869281057
+      },
+      "mera": 0.11891202567567566,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.3815594356756757
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+      "family": "G42C",
+      "x": 10,
+      "y": 2,
+      "suffix": "+dv",
+      "num": 2517,
+      "shares": {
+        "orig17": 39.317647058823525,
+        "active": 47.74285714285714,
+        "without_lt30": 49.81428571428571,
+        "active_count": 14,
+        "small_positive_count": 7,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 57,
+            "wr": 59.6
+          },
+          {
+            "ticker": "ALRS",
+            "days": 36,
+            "wr": 61.1
+          },
+          {
+            "ticker": "HYDR",
+            "days": 29,
+            "wr": 44.8
+          },
+          {
+            "ticker": "IRAO",
+            "days": 97,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 11,
+            "wr": 27.3
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 48,
+            "wr": 43.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "days": 16,
+            "wr": 31.2
+          },
+          {
+            "ticker": "NVTK",
+            "days": 53,
+            "wr": 47.2
+          },
+          {
+            "ticker": "OGKB",
+            "days": 32,
+            "wr": 37.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 75,
+            "wr": 48.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 26,
+            "wr": 57.7
+          },
+          {
+            "ticker": "SBER",
+            "days": 8,
+            "wr": 62.5
+          },
+          {
+            "ticker": "TATN",
+            "days": 22,
+            "wr": 54.5
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.161,
+      "h1_metadata": -0.051,
+      "h2_metadata": 0.574,
+      "ret_calendar_metadata": 2.086957626,
+      "dd_metadata": -9.048235294,
+      "lags": {
+        "sharpe": 0.825,
+        "ret": 0.8589893495945946,
+        "dd": 0.0,
+        "wr": 0.24678837052062216
+      },
+      "mera": 0.8589893495945946,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50+dv"
+      ],
+      "K": 0.6140991306756757
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42A",
+      "x": 2,
+      "y": 50,
+      "suffix": "",
+      "num": 2518,
+      "shares": {
+        "orig17": 47.794117647058826,
+        "active": 47.794117647058826,
+        "without_lt30": 50.435714285714276,
+        "active_count": 17,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 90,
+            "wr": 46.7
+          },
+          {
+            "ticker": "ALRS",
+            "days": 92,
+            "wr": 59.8
+          },
+          {
+            "ticker": "HYDR",
+            "days": 62,
+            "wr": 46.8
+          },
+          {
+            "ticker": "IRAO",
+            "days": 87,
+            "wr": 49.4
+          },
+          {
+            "ticker": "LKOH",
+            "days": 74,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LSRG",
+            "days": 38,
+            "wr": 36.8
+          },
+          {
+            "ticker": "MGNT",
+            "days": 85,
+            "wr": 54.1
+          },
+          {
+            "ticker": "MOEX",
+            "days": 49,
+            "wr": 51.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 91,
+            "wr": 52.7
+          },
+          {
+            "ticker": "NVTK",
+            "days": 177,
+            "wr": 51.4
+          },
+          {
+            "ticker": "OGKB",
+            "days": 152,
+            "wr": 55.3
+          },
+          {
+            "ticker": "PHOR",
+            "days": 38,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 15,
+            "wr": 33.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 119,
+            "wr": 48.7
+          },
+          {
+            "ticker": "TATN",
+            "days": 88,
+            "wr": 53.4
+          },
+          {
+            "ticker": "VTBR",
+            "days": 24,
+            "wr": 50.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.233,
+      "h1_metadata": -0.065,
+      "h2_metadata": 0.724,
+      "ret_calendar_metadata": 4.976455485,
+      "dd_metadata": -16.92176471,
+      "lags": {
+        "sharpe": 0.7467391304347827,
+        "ret": 0.6637530077702704,
+        "dd": 0.0,
+        "wr": 0.08440387649312599
+      },
+      "mera": 0.7467391304347827,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.7183809641121229
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42A",
+      "x": 2,
+      "y": 75,
+      "suffix": "",
+      "num": 2519,
+      "shares": {
+        "orig17": 28.305882352941175,
+        "active": 43.74545454545454,
+        "without_lt30": null,
+        "active_count": 11,
+        "small_positive_count": 11,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 10,
+            "wr": 40.0
+          },
+          {
+            "ticker": "ALRS",
+            "days": 14,
+            "wr": 71.4
+          },
+          {
+            "ticker": "HYDR",
+            "days": 21,
+            "wr": 42.9
+          },
+          {
+            "ticker": "IRAO",
+            "days": 19,
+            "wr": 47.4
+          },
+          {
+            "ticker": "LKOH",
+            "days": 27,
+            "wr": 40.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 11,
+            "wr": 63.6
+          },
+          {
+            "ticker": "OGKB",
+            "days": 29,
+            "wr": 48.3
+          },
+          {
+            "ticker": "PHOR",
+            "days": 5,
+            "wr": 0.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "TATN",
+            "days": 14,
+            "wr": 57.1
+          },
+          {
+            "ticker": "VTBR",
+            "days": 15,
+            "wr": 46.7
+          }
+        ]
+      },
+      "sharpe_metadata": 0.056,
+      "h1_metadata": -0.098,
+      "h2_metadata": 0.275,
+      "ret_calendar_metadata": 0.6477982369,
+      "dd_metadata": -4.923529412,
+      "lags": {
+        "sharpe": 0.9391304347826086,
+        "ret": 0.9562298488581081,
+        "dd": 0.0,
+        "wr": 0.45774171737660585
+      },
+      "mera": 0.9562298488581081,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.8584254074219547
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42A",
+      "x": 4,
+      "y": 50,
+      "suffix": "",
+      "num": 2520,
+      "shares": {
+        "orig17": 49.83529411764705,
+        "active": 49.83529411764705,
+        "without_lt30": 50.77333333333333,
+        "active_count": 17,
+        "small_positive_count": 2,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 146,
+            "wr": 50.0
+          },
+          {
+            "ticker": "ALRS",
+            "days": 117,
+            "wr": 59.8
+          },
+          {
+            "ticker": "HYDR",
+            "days": 81,
+            "wr": 45.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 152,
+            "wr": 48.0
+          },
+          {
+            "ticker": "LKOH",
+            "days": 212,
+            "wr": 52.4
+          },
+          {
+            "ticker": "LSRG",
+            "days": 33,
+            "wr": 57.6
+          },
+          {
+            "ticker": "MGNT",
+            "days": 66,
+            "wr": 51.5
+          },
+          {
+            "ticker": "MOEX",
+            "days": 89,
+            "wr": 48.3
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 88,
+            "wr": 52.3
+          },
+          {
+            "ticker": "NVTK",
+            "days": 212,
+            "wr": 51.9
+          },
+          {
+            "ticker": "OGKB",
+            "days": 97,
+            "wr": 48.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 89,
+            "wr": 46.1
+          },
+          {
+            "ticker": "RTKM",
+            "days": 24,
+            "wr": 62.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 210,
+            "wr": 51.0
+          },
+          {
+            "ticker": "TATN",
+            "days": 134,
+            "wr": 53.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 33,
+            "wr": 45.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.504,
+      "h1_metadata": 0.47,
+      "h2_metadata": 0.582,
+      "ret_calendar_metadata": 9.867596941,
+      "dd_metadata": -17.03764706,
+      "lags": {
+        "sharpe": 0.45217391304347826,
+        "ret": 0.33327047695945944,
+        "dd": 0.0,
+        "wr": 0.045300878972278746
+      },
+      "mera": 0.45217391304347826,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q50+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.6904067621504112
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+wste4q75+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42A",
+      "x": 4,
+      "y": 75,
+      "suffix": "",
+      "num": 2521,
+      "shares": {
+        "orig17": 36.98235294117647,
+        "active": 48.36153846153846,
+        "without_lt30": 50.56,
+        "active_count": 13,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 55,
+            "wr": 47.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 33,
+            "wr": 66.7
+          },
+          {
+            "ticker": "HYDR",
+            "days": 32,
+            "wr": 43.8
+          },
+          {
+            "ticker": "IRAO",
+            "days": 28,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LKOH",
+            "days": 26,
+            "wr": 50.0
+          },
+          {
+            "ticker": "LSRG",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 54,
+            "wr": 57.4
+          },
+          {
+            "ticker": "MOEX",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTLR",
+            "days": 13,
+            "wr": 23.1
+          },
+          {
+            "ticker": "MTSS",
+            "days": 34,
+            "wr": 41.2
+          },
+          {
+            "ticker": "NVTK",
+            "days": 88,
+            "wr": 50.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 57,
+            "wr": 43.9
+          },
+          {
+            "ticker": "PHOR",
+            "days": 32,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "days": 53,
+            "wr": 45.3
+          },
+          {
+            "ticker": "TATN",
+            "days": 30,
+            "wr": 60.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.129,
+      "h1_metadata": -0.065,
+      "h2_metadata": 0.431,
+      "ret_calendar_metadata": 1.889852804,
+      "dd_metadata": -8.581764706,
+      "lags": {
+        "sharpe": 0.8597826086956522,
+        "ret": 0.872307242972973,
+        "dd": 0.0,
+        "wr": 0.2915258057245887
+      },
+      "mera": 0.872307242972973,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+wste2q75+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+wste4q50+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.7602370016248532
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42B",
+      "x": 20,
+      "y": 2,
+      "suffix": "",
+      "num": 2522,
+      "shares": {
+        "orig17": 51.45294117647058,
+        "active": 51.45294117647058,
+        "without_lt30": 51.45294117647058,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 46.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.6
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 51.7
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 52.7
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 50.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 50.8
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.2
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 0.916,
+      "h1_metadata": 0.964,
+      "h2_metadata": 0.854,
+      "ret_calendar_metadata": 21.29438128,
+      "dd_metadata": -21.24352941,
+      "lags": {
+        "sharpe": 0.004347826086956525,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.014311471715123017
+      },
+      "mera": 0.014311471715123017,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.04903373476660375
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42B",
+      "x": 20,
+      "y": 4,
+      "suffix": "",
+      "num": 2523,
+      "shares": {
+        "orig17": 51.45294117647058,
+        "active": 51.45294117647058,
+        "without_lt30": 51.45294117647058,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 46.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.6
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 51.7
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 52.7
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 50.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 50.8
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.2
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 0.916,
+      "h1_metadata": 0.964,
+      "h2_metadata": 0.854,
+      "ret_calendar_metadata": 21.29438128,
+      "dd_metadata": -21.24352941,
+      "lags": {
+        "sharpe": 0.004347826086956525,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.014311471715123017
+      },
+      "mera": 0.014311471715123017,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.014311471715123017
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42B",
+      "x": 60,
+      "y": 2,
+      "suffix": "",
+      "num": 2524,
+      "shares": {
+        "orig17": 51.741176470588236,
+        "active": 51.741176470588236,
+        "without_lt30": 51.741176470588236,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 124,
+            "wr": 58.1
+          },
+          {
+            "ticker": "HYDR",
+            "days": 142,
+            "wr": 46.5
+          },
+          {
+            "ticker": "IRAO",
+            "days": 307,
+            "wr": 54.1
+          },
+          {
+            "ticker": "LKOH",
+            "days": 147,
+            "wr": 44.2
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 111,
+            "wr": 49.5
+          },
+          {
+            "ticker": "MOEX",
+            "days": 140,
+            "wr": 50.7
+          },
+          {
+            "ticker": "MTLR",
+            "days": 49,
+            "wr": 61.2
+          },
+          {
+            "ticker": "MTSS",
+            "days": 127,
+            "wr": 52.0
+          },
+          {
+            "ticker": "NVTK",
+            "days": 320,
+            "wr": 52.2
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 52.7
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 50.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 213,
+            "wr": 50.2
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.2
+          },
+          {
+            "ticker": "VTBR",
+            "days": 107,
+            "wr": 52.3
+          }
+        ]
+      },
+      "sharpe_metadata": 0.811,
+      "h1_metadata": 0.753,
+      "h2_metadata": 0.916,
+      "ret_calendar_metadata": 18.25190655,
+      "dd_metadata": -21.37176471,
+      "lags": {
+        "sharpe": 0.1184782608695652,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.008789722785666027
+      },
+      "mera": 0.1184782608695652,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k2+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.04903373476660374
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+pche60k4+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42B",
+      "x": 60,
+      "y": 4,
+      "suffix": "",
+      "num": 2525,
+      "shares": {
+        "orig17": 51.45294117647058,
+        "active": 51.45294117647058,
+        "without_lt30": 51.45294117647058,
+        "active_count": 17,
+        "small_positive_count": 0,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 285,
+            "wr": 52.3
+          },
+          {
+            "ticker": "ALRS",
+            "days": 157,
+            "wr": 58.0
+          },
+          {
+            "ticker": "HYDR",
+            "days": 152,
+            "wr": 46.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 344,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 258,
+            "wr": 51.6
+          },
+          {
+            "ticker": "LSRG",
+            "days": 158,
+            "wr": 48.1
+          },
+          {
+            "ticker": "MGNT",
+            "days": 147,
+            "wr": 49.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 177,
+            "wr": 50.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 84,
+            "wr": 53.6
+          },
+          {
+            "ticker": "MTSS",
+            "days": 149,
+            "wr": 51.7
+          },
+          {
+            "ticker": "NVTK",
+            "days": 329,
+            "wr": 52.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 237,
+            "wr": 52.7
+          },
+          {
+            "ticker": "PHOR",
+            "days": 226,
+            "wr": 51.8
+          },
+          {
+            "ticker": "RTKM",
+            "days": 95,
+            "wr": 50.5
+          },
+          {
+            "ticker": "SBER",
+            "days": 258,
+            "wr": 50.8
+          },
+          {
+            "ticker": "TATN",
+            "days": 250,
+            "wr": 53.2
+          },
+          {
+            "ticker": "VTBR",
+            "days": 113,
+            "wr": 50.4
+          }
+        ]
+      },
+      "sharpe_metadata": 0.916,
+      "h1_metadata": 0.964,
+      "h2_metadata": 0.854,
+      "ret_calendar_metadata": 21.29438128,
+      "dd_metadata": -21.24352941,
+      "lags": {
+        "sharpe": 0.004347826086956525,
+        "ret": 0.0,
+        "dd": 0.0,
+        "wr": 0.014311471715123017
+      },
+      "mera": 0.014311471715123017,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+pche20k4+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+pche60k2+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.04903373476660375
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42C",
+      "x": 5,
+      "y": 1,
+      "suffix": "",
+      "num": 2526,
+      "shares": {
+        "orig17": 44.88235294117647,
+        "active": 47.6875,
+        "without_lt30": 51.18181818181818,
+        "active_count": 16,
+        "small_positive_count": 5,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 144,
+            "wr": 53.5
+          },
+          {
+            "ticker": "ALRS",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "HYDR",
+            "days": 27,
+            "wr": 37.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 125,
+            "wr": 44.8
+          },
+          {
+            "ticker": "LKOH",
+            "days": 113,
+            "wr": 61.9
+          },
+          {
+            "ticker": "LSRG",
+            "days": 20,
+            "wr": 30.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 79,
+            "wr": 45.6
+          },
+          {
+            "ticker": "MTLR",
+            "days": 23,
+            "wr": 56.5
+          },
+          {
+            "ticker": "MTSS",
+            "days": 23,
+            "wr": 34.8
+          },
+          {
+            "ticker": "NVTK",
+            "days": 161,
+            "wr": 52.2
+          },
+          {
+            "ticker": "OGKB",
+            "days": 92,
+            "wr": 54.3
+          },
+          {
+            "ticker": "PHOR",
+            "days": 48,
+            "wr": 47.9
+          },
+          {
+            "ticker": "RTKM",
+            "days": 37,
+            "wr": 51.4
+          },
+          {
+            "ticker": "SBER",
+            "days": 117,
+            "wr": 54.7
+          },
+          {
+            "ticker": "TATN",
+            "days": 137,
+            "wr": 56.2
+          },
+          {
+            "ticker": "VTBR",
+            "days": 42,
+            "wr": 40.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.748,
+      "h1_metadata": 0.391,
+      "h2_metadata": 1.257,
+      "ret_calendar_metadata": 10.53481147,
+      "dd_metadata": -14.37588235,
+      "lags": {
+        "sharpe": 0.18695652173913047,
+        "ret": 0.2881884141891893,
+        "dd": 0.0,
+        "wr": 0.14018480955600635
+      },
+      "mera": 0.2881884141891893,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.5087995395534665
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42C",
+      "x": 5,
+      "y": 2,
+      "suffix": "",
+      "num": 2527,
+      "shares": {
+        "orig17": 38.38823529411765,
+        "active": 46.61428571428571,
+        "without_lt30": 51.75,
+        "active_count": 14,
+        "small_positive_count": 12,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 26,
+            "wr": 57.7
+          },
+          {
+            "ticker": "ALRS",
+            "days": 9,
+            "wr": 55.6
+          },
+          {
+            "ticker": "HYDR",
+            "days": 20,
+            "wr": 40.0
+          },
+          {
+            "ticker": "IRAO",
+            "days": 83,
+            "wr": 50.6
+          },
+          {
+            "ticker": "LKOH",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 8,
+            "wr": 25.0
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 34,
+            "wr": 52.9
+          },
+          {
+            "ticker": "MTLR",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "days": 12,
+            "wr": 33.3
+          },
+          {
+            "ticker": "NVTK",
+            "days": 16,
+            "wr": 50.0
+          },
+          {
+            "ticker": "OGKB",
+            "days": 24,
+            "wr": 37.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 18,
+            "wr": 50.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 24,
+            "wr": 58.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 8,
+            "wr": 50.0
+          },
+          {
+            "ticker": "TATN",
+            "days": 8,
+            "wr": 50.0
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": 0.07,
+      "h1_metadata": 0.109,
+      "h2_metadata": 0.001,
+      "ret_calendar_metadata": 1.043184626,
+      "dd_metadata": -7.615294118,
+      "lags": {
+        "sharpe": 0.923913043478261,
+        "ret": 0.9295145522972973,
+        "dd": 0.0,
+        "wr": 0.2645931935992788
+      },
+      "mera": 0.9295145522972973,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.7671328728867998
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42C",
+      "x": 10,
+      "y": 1,
+      "suffix": "",
+      "num": 2528,
+      "shares": {
+        "orig17": 47.96470588235294,
+        "active": 47.96470588235294,
+        "without_lt30": 50.25,
+        "active_count": 17,
+        "small_positive_count": 3,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 157,
+            "wr": 54.8
+          },
+          {
+            "ticker": "ALRS",
+            "days": 53,
+            "wr": 60.4
+          },
+          {
+            "ticker": "HYDR",
+            "days": 36,
+            "wr": 41.7
+          },
+          {
+            "ticker": "IRAO",
+            "days": 131,
+            "wr": 45.8
+          },
+          {
+            "ticker": "LKOH",
+            "days": 119,
+            "wr": 59.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 23,
+            "wr": 30.4
+          },
+          {
+            "ticker": "MGNT",
+            "days": 4,
+            "wr": 25.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 87,
+            "wr": 44.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 23,
+            "wr": 56.5
+          },
+          {
+            "ticker": "MTSS",
+            "days": 65,
+            "wr": 41.5
+          },
+          {
+            "ticker": "NVTK",
+            "days": 212,
+            "wr": 51.4
+          },
+          {
+            "ticker": "OGKB",
+            "days": 100,
+            "wr": 53.0
+          },
+          {
+            "ticker": "PHOR",
+            "days": 105,
+            "wr": 47.6
+          },
+          {
+            "ticker": "RTKM",
+            "days": 39,
+            "wr": 51.3
+          },
+          {
+            "ticker": "SBER",
+            "days": 117,
+            "wr": 54.7
+          },
+          {
+            "ticker": "TATN",
+            "days": 151,
+            "wr": 56.3
+          },
+          {
+            "ticker": "VTBR",
+            "days": 42,
+            "wr": 40.5
+          }
+        ]
+      },
+      "sharpe_metadata": 0.636,
+      "h1_metadata": 0.226,
+      "h2_metadata": 1.198,
+      "ret_calendar_metadata": 10.30181592,
+      "dd_metadata": -16.72823529,
+      "lags": {
+        "sharpe": 0.30869565217391304,
+        "ret": 0.30393135675675687,
+        "dd": 0.0,
+        "wr": 0.08113590263691695
+      },
+      "mera": 0.30869565217391304,
+      "eligible": false,
+      "failures": [
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p1+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.5601932395123385
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+rte10p2+mf100e50+hDN50+ch126a63top3wS50",
+      "family": "G42C",
+      "x": 10,
+      "y": 2,
+      "suffix": "",
+      "num": 2529,
+      "shares": {
+        "orig17": 38.48235294117647,
+        "active": 46.728571428571435,
+        "without_lt30": 49.57142857142857,
+        "active_count": 14,
+        "small_positive_count": 7,
+        "individual": [
+          {
+            "ticker": "AFLT",
+            "days": 57,
+            "wr": 57.9
+          },
+          {
+            "ticker": "ALRS",
+            "days": 36,
+            "wr": 61.1
+          },
+          {
+            "ticker": "HYDR",
+            "days": 29,
+            "wr": 44.8
+          },
+          {
+            "ticker": "IRAO",
+            "days": 97,
+            "wr": 51.5
+          },
+          {
+            "ticker": "LKOH",
+            "days": 12,
+            "wr": 41.7
+          },
+          {
+            "ticker": "LSRG",
+            "days": 11,
+            "wr": 27.3
+          },
+          {
+            "ticker": "MGNT",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MOEX",
+            "days": 48,
+            "wr": 43.8
+          },
+          {
+            "ticker": "MTLR",
+            "days": 0,
+            "wr": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "days": 16,
+            "wr": 31.2
+          },
+          {
+            "ticker": "NVTK",
+            "days": 53,
+            "wr": 47.2
+          },
+          {
+            "ticker": "OGKB",
+            "days": 32,
+            "wr": 37.5
+          },
+          {
+            "ticker": "PHOR",
+            "days": 75,
+            "wr": 48.0
+          },
+          {
+            "ticker": "RTKM",
+            "days": 26,
+            "wr": 57.7
+          },
+          {
+            "ticker": "SBER",
+            "days": 8,
+            "wr": 50.0
+          },
+          {
+            "ticker": "TATN",
+            "days": 22,
+            "wr": 54.5
+          },
+          {
+            "ticker": "VTBR",
+            "days": 0,
+            "wr": 0.0
+          }
+        ]
+      },
+      "sharpe_metadata": -0.077,
+      "h1_metadata": -0.12,
+      "h2_metadata": -0.006,
+      "ret_calendar_metadata": 0.5060004394,
+      "dd_metadata": -9.694117647,
+      "lags": {
+        "sharpe": 1.083695652173913,
+        "ret": 0.9658107811216217,
+        "dd": 0.0,
+        "wr": 0.2627901735406806
+      },
+      "mera": 1.083695652173913,
+      "eligible": false,
+      "failures": [
+        "admitted",
+        "full/halves Sharpe",
+        "calendar income",
+        "orig17 below control"
+      ],
+      "exact_base_duplicate": false,
+      "duplicate_overlap": null,
+      "reason_saved": "admitted/next; Sharpe whole/halves; calendar income; orig17 below control",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+rte5p2+mf100e50+hDN50+ch126a63top3wS50",
+        "S4-H4-p40-m3-L-f0+rte10p1+mf100e50+hDN50+ch126a63top3wS50"
+      ],
+      "K": 0.7739686188817076
+    }
+  ],
+  "limits": "No independent reconstruction of all24 trading models/Sharpe/return/DD; these are registry metadata. No qualified candidate, so no full model/causal corruption run or overlap needed. No2022+ bars or gate variants read."
+}

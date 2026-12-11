@@ -10,11 +10,13 @@
 0 failed/errors,4378,94s,exit0. Лог `/tmp/trend3840_full_pytest.log`.
 Его больше не ждать и не считать живым. Проверенный code commit
 `4241869a1b37704943327fdcafecb97d0fe525af`; пропуск/evidence до открытия
-122 — commit `60c110138`. ROOT40 source остаётся замороженным до
-коммита фактического открытия122, выполняемого дирижёром.
+122 — commit `60c110138`. Фактическое открытие122 закоммичено
+дирижёром: `184575286`. После него поставка41/42 установлена в ROOT;
+канонический source теперь ROOT42, будущий commit41/42 ещё pending.
 
-Открыта ТОЛЬКО пара122 S3h+38.G8C02 WPA504p50, реестр ROOT40 по-прежнему
-2481 строка. Post-open сводка/итог/CHECK20668 завершены exit0:
+Открыта ТОЛЬКО пара122 S3h+38.G8C02 WPA504p50. На момент её открытия
+реестр ROOT40 имел2481 строку; после установки41/42 канонический2529.
+Post-open сводка/итог/CHECK20668 завершены exit0:
 `ворота: открытий 122`, `OK`. Старые121 строка ворот сохранены точным
 byte prefix; JSON SHA/prefix повторены parent,exit0.
 Manifest: `proverki/pre_open122_manifest.json`; append-proof:
@@ -44,23 +46,35 @@ exit0, `/tmp/trend122_projection_tests_parent.log`. Это узкий повто
 
 Гейты40–42 теперь17/23:40=6/7,41=5/8,42=6/8; G3_40 остаётся открыт.
 Исторический итог15/23 ниже сохранён как прежний срез, не текущий.
-TRANSFER41/42 guards подготовлены под gate122 SHA, но ROOT41/42
-НЕ установлены; TMP реестр2529 остаётся отдельным staged снимком.
-Перенос должен явно учитывать append-proof121→122; исторические
-CAPS41/42=121 не переписываются.
+TRANSFER41/42 guards под gate122 SHA применены: ROOT41/42 УСТАНОВЛЕНЫ,
+канонический реестр2529. Исторические CAPS41/42=121 не переписаны.
+Parent compositionverify exit0:95files, source42 поверх41,13 новых
+tests,56artifacts,6audit,gate122untouched,marketreads0.
+Акт `PROVERKA4142_INTEGRATION.md`, exact-copy metadata
+`proverki/installed4142_result.json`. Canonical CHECK14450 exit0/122OK.
+Canonical pytest3447 завершён exit0:82 passed,1902 warnings,353,27s,
+`/tmp/trend4142_parent_canonical.log`, оба canonical fullcopy включены.
+Это узкая проверка поставки, НЕ полный branch pytest1694+ и не новый
+полный снимок после43; такой full ещё pending. Source frozen.
 
 Карточка43/Л76/GATES43 объявлены до цифр; код только в /tmp.
-Parent synthetic43:35 passed,1 deselected. Реальный data-only pre-count43
-ЕЩЁ НЕ РАЗРЕШЁН. До любых научных моделей43 проверка A должна подтвердить
-cash amount/даты/корпоративные единицы старого денежного договора,
+Parent synthetic43:35 passed,1 deselected. Parent data-only pre-count43
+разрешён отдельно и выполнен1раз exit0; result
+`/tmp/trend43_precount/result/result.json`: mechanicaltrue,cashrateexact,
+frozenexact,1882fullquotes/29unknownintervals,моделей43=0.
+Торговые модели43 НЕ разрешены. Статус оригинального JSON BLOCKED
+исторический, не переписывается. IRAO unit-path расследуется через
+one bounded probe plan/peer review до отдельного GO. До моделей43
+нужно явно разрешить старый cash amount/даты/корпоративные единицы,
 не равенство разных reinvestment conventions и не новую внешнюю
 сертификацию полноты. Несоответствие — блок A до решения, без новой
 неподтверждённой нормализации. Проект44 только `/tmp/trend44_design/`,
 не опубликован до count43; модели44=0. Admission floor S4x остаётся
 51.882352941176464%, новый C02 — сравнительный контроль, не новый floor.
 G14/G17 файлов нет при последней проверке; G73 остаётся не исправлен.
-ZHURNAL содержит append фактов122/bootstraphistory, коммит actual122
-ещё выполняет root. Этот checkpoint сам не меняет source/data.
+ZHURNAL содержит append фактов122/bootstraphistory; actual122 уже
+commit184575286, OTCHET122 готов. Commit поставки41/42 ещё pending.
+Этот checkpoint сам не меняет source/data или gates.
 
 ### Исторический CHECKPOINT 11.12.2026 02:54 — до открытия122
 

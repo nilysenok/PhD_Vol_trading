@@ -1,0 +1,23 @@
+{
+  "status": "INSTALLED41_42_COMPOSITION_EXACT",
+  "checked_files": 95,
+  "per_stage": {
+    "41": {
+      "source": 11,
+      "tests": 6,
+      "artifacts": 28,
+      "audit": 3
+    },
+    "42": {
+      "source": 11,
+      "tests": 7,
+      "artifacts": 28,
+      "audit": 3
+    }
+  },
+  "registry": 2529,
+  "current_gate": 122,
+  "historical_caps": 121,
+  "independent_verdicts": "both0eligible dv; stored pre-merge audits preserved",
+  "new_market_reads": 0
+}
