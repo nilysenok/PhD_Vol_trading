@@ -2097,3 +2097,18 @@ JanVALID не refitJuly. Fresh reviewer проверяет формулы,
 whole-day/no-reentry и требование3идей. Пока это research,
 не выполненный круг и не карточкаGO. C110 small/schema56PASS,
 сквозной допуск pending. Работа продолжается.
+
+## Д-163 — 2026-12-11T06:58:27+03:00 — C109 root full PASS
+
+Личный root producer exit0,63passed777.98s, wall778.179928917s,
+peak1980481536Darwinbytes. ProofSHAa84654bdcb80afa0ce892e2d517abb1c27ae70e33a69b334e39fc2f5a46d8dbc.
+Root сверил code140/facts12/env/card с V3 и prefreeze, затем
+все live140/12 bytes:0 mismatch. Evidence сохранён в state:
+c109_parent_full_proof.json, c109_parent_pytest.log,
+c109_parent_full_check.txt. ROOT gate CLOSED; bound bytes прежние.
+GATES/verdict обновлены только metadata; V1/V2 FAIL сохранены.
+Fresh actual OUT и все4 CSV109 не существуют до GO; R пока0.
+Сначала source commit, затем отдельный ROOT GO только R2015–21,
+source<=2021-12-30, own8/14 до author8/14, без новых V.
+C111 draft383 готов для finalfreshreview; это ещё не prereg/codeGO.
+Все цели остаются невыполненными; работа продолжается.

@@ -1,3 +1,16 @@
+# CHECKPOINT 2026-12-11T06:58:27+03:00
+
+C109 ROOT full CHECK PASS: 63 теста, 777.98s, exit0.
+Root proof state/c109_parent_full_proof.json SHAa84654bd...;
+code140/facts12/env/card равны V3 и freeze, все live SHA совпали.
+Root фиксирует исходники; отдельный R GO следует после commit.
+Fresh OUT data/run/diap_c109_independent_01, затем author_01.
+Обе роли8callbacks14views; independent завершается первым.
+История до2021-12-30; новых V нет. Фактических109R пока0.
+C110 small/schema56PASS; fake rich и R ещё не начаты.
+C111 DRAFT383строки готов; финальный fresh review у c99_research,
+code/R111DENIED. Цели не достигнуты, открытий39.
+
 # CHECKPOINT 2026-12-11T06:47:09+03:00
 
 C109 checker V3 PASS: 63 теста, 775.85s, BOTH8/14,

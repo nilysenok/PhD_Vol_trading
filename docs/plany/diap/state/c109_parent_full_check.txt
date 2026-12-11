@@ -1,0 +1,9 @@
+ROOT personal full CHECK: PASS
+63 passed in 777.98s; producer exit 0.
+Wall: 778.179928917 seconds. Peak RSS: 1980481536 Darwin bytes.
+Command: /usr/bin/python3 docs/plany/diap/krugi/c109_independent_proof.py --out /tmp/diap_c109_root_check_20261211
+Proof SHA256: a84654bdcb80afa0ce892e2d517abb1c27ae70e33a69b334e39fc2f5a46d8dbc
+code140/facts12/environment/card MATCH V3 and prefreeze.
+All live code140/facts12 byte SHA MATCH.
+Actual C109 historical R: 0 before this CHECK.
+Parent root gate CLOSED; source commit and separate GO still required.
