@@ -1,3 +1,19 @@
+# CHECKPOINT 2026-12-11T05:09:36+03:00
+
+Полный ownerreport: cel/otchet_C103_C106.md.
+C105/C106:6+6primaryотказов, fullsavedchecksPASS,V0.
+C107author/own8SUCCESS, authorverify14PASS; rootcrosscompare
+session31243ещёидёт. Historical107jobsобаfinishedexit0.
+R22S5№1734:author22+own22SUCCESS,rootartifact+comparisonPASS,
+2574commonstorednumericfieldsmaxdelta1.78e-14.
+N/DSRpacketобновлёнsaved-only:9241/10863;45fake+actualcheckPASS,
+packetaa803cb4/sourceotchetdf5698b0; финансы35053bytesнеизменны.
+C108structuralNO-GOдоR;sourcepureexperimentalFULL81fake
+уchecker70501,actual108RбезусловноDENIED.
+C109draft474semanticGO,нужноfinalcardprereg/task/sourceдоR.
+Умолчание109cold-onlyJul1,minimum1000/leaf100не снижаются.
+Цельнеполучена; продолжать безожиданияowner.
+
 # CHECKPOINT 2026-12-11T04:48:23+03:00
 
 C107: ROOT_GO_C107_f46700b5e; author/own _01 запускаются,

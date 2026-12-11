@@ -1,0 +1,18 @@
+{
+  "V_permission": false,
+  "author_result_sha256": "d6a8579c9bfe7150c15ed25099fd1fc3121a5be89307064b2d095f970b6f9ef7",
+  "common_stored_numeric_comparisons": 2574,
+  "independent_result_sha256": "82bfba3f2f15a9ab1677153aacf89447b798269f58f0da37beca51b80aec5def",
+  "new_hypotheses": 0,
+  "own_only_metrics": [
+    "R_deviations"
+  ],
+  "report_sha256": "8f43164c66516c35cbba4bafb2d7536e601fc0c6600e24e631878ed69648ef22",
+  "role_calls": {
+    "author": 22,
+    "independent": 22
+  },
+  "scope": "R_ONLY all22 fixed baseline+21 robustness; native RAW limitations unchanged; no V robustness claim",
+  "status": "SAVED COMPARISON PASS",
+  "stored_max_abs_delta": 1.7763568394002505e-14
+}

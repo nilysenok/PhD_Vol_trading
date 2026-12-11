@@ -1951,3 +1951,21 @@ environmentFAIL сохранён, повтор штатнойкомандойб�
 новогоhistoricalcallbackнебыло. C107authorverify14viewsPASS,
 external_market_calls0/fit_calls0; own completed8SUCCESS,
 финальная cross-role savedпроверка ещёидёт.
+
+## Д-155 — 2026-12-11T05:09:36+03:00 — полный отчёт и R21 устойчивость
+
+Полный ownerreport cel/otchet_C103_C106.md,229строк,table<=60.
+Точные R/V6метрик/4отставания/меры/N/DSR/знаки/устойчивость
+взяты из saved otchet и завершённых проверок; рыночного счёта нет.
+Fresh independent review103–106 closed4/4: числа8/9/9/9,
+отбор9/9/9/9, отчёт7/8/9/8, документированныепроверки8/8/8/8.
+Это documentaryreview, не полныйcodeaudit. Оговорки сохранены.
+R22 completion: все22общихstoredmetrics sets/2574числовыхполя
+совпали сmaxabs1.7763568394002505e-14, вклгоды/R1/R2/W5/hash.
+Own имеетдополнительноеR_deviations, уauthorего нет; первый
+rootassert полногоkeysetотказал, named schema cause исправлен
+только в metadataanalysis, frozenchecker/source/OUTнеизменны.
+RootклиентскийSAVEDCOMPARISONPASS22уже былдоэтойзаписи.
+R21таблица krugi/s5_1734_R22_report.md,table52знака.
+V21соседи пока неоткрыты; RAWединицы/ставка2014оговорены.
+Цельнеполучена, пара/OOS39открытий неизменны.
