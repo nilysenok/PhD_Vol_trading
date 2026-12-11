@@ -1934,3 +1934,20 @@ Jan1head/group cold_train; strict past labels, min1000 не снижен,
 validJan1/error/undefined не спасать. Active entrysnapshot сохранять.
 Связь решения с прошлой разработкойC107 раскрыта; это не новая
 премия. Draft473строки передан freshsemantic до source/fit/R.
+
+## Д-154 — 2026-12-11T05:05:56+03:00 — packet N/DSR saved-only PASS
+
+Root source d5c2ec17f, fake45PASS иactualplan/verify/apply/check
+exit0. Изменены3объявленныхучастка;35053прочихбайта неизменны.
+N9241/10863 включает185upper-boundповторов, не новыеhypotheses;
+DSRвсехпопыток отбора0.34/0.41, OOS0.24/0.19.39открытий.
+Метки/правила/17бумаг/годы/устойчивость не пересчитаны.
+SourceSHA df5698b0a609f42a545dac2de67debd534069b6ad2b491e94f7a1a0e7f8c41a1;
+packetSHA aa803cb415732e306da6a247db48f29c67cb5b472bb9d1ca4f2fe47088cbcb35.
+R22own:22SUCCESS/exit0; rootARTIFACTPASS иsavedcomparison22PASS,
+истории44author+owncallbacks, новыхгипотез0, VpermissionFalse.
+Первая ownartifactverification с-I не нашла user-sitepandas;
+environmentFAIL сохранён, повтор штатнойкомандойбез-I PASS,
+новогоhistoricalcallbackнебыло. C107authorverify14viewsPASS,
+external_market_calls0/fit_calls0; own completed8SUCCESS,
+финальная cross-role savedпроверка ещёидёт.
