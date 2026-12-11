@@ -38,7 +38,10 @@ old floor51.882352941176464%/C02comparison/dv-only прежние.
 Guard только реально used scalar endpoints старого first-bar mask;
 корректные mixed pre/post unitless outcomes допустимы, full504 warmup нет.
 Level HH/rank/abs unit-invalid исключается ДОpct во всех3семействах,
-не менять семантику economicfalse. Общий phase-era latch всем44 до
+а invalid USED WPA scalar — отдельный AND monthly ok; он не исключает
+корректные level terms из percentile. Это уточнение root 11.12.2026
+04:40:12 MSK двух масок, не изменение гипотез/сетки/целей.
+Семантика economicfalse/min20 прежняя. Общий phase-era latch всем44 до
 originalb0; F/H не сравнивать в разных единицах, не re-anchor.
 Actual cash guard до M.bar_series: effective s*cm, p/pp и xc, каждый
 фактически удержанный barleg. Unknown crossing => whole-runSTOP

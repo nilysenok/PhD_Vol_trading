@@ -8,7 +8,10 @@
 
 Цель активна: лучшая основная original17 пара122,мера0.75501465%,7из8;
 S4дни51.80588<52.2. Новых ворот после122 НЕ было. ROOTsource43/data2553
-установлены,но ещё uncommitted; последний commit6004b9ae1 (card44).
+и71exact evidenceкопия закоммичены294b106fb. Этим же коммитом44.1
+amendment объявлена ДО0real44. После него уточнены только3doc two-mask;
+научныеROOTфайлы не менялись. Hook этой worktree проверен статически:
+readonlyscans, при отсутствиипаспортнойкоманды не запускаетpytest/background.
 
 Измеренный CHECK-сбой43 касался ТОЛЬКО8строк порядка ключей provenance.
 Штатный cmd43/check всегда DOC.build(df) из saved; ошибся isolated
@@ -36,13 +39,14 @@ Root снимает только этот concern нового B20; baseline/STC
 НЕ сертифицированы/НЕ исправлены×100. Допускразработки B20 сохраняется,
 gate ещё pending. PROVERKA43_UNIT_BOUNDARY.md+10exact copies готовы.
 
-Новые uncommitted evidence: PROVERKA43_RUNTIME+41copies,
+Сохранённые в294b106fb evidence: PROVERKA43_RUNTIME+41copies,
 PROVERKA43_REPORT_REPAIR+20copies,PROVERKA43_UNIT_BOUNDARY+10copies,
 аудит43 4py+JSON+MD,54 source/test/data transfer targets и lifecycle docs.
-Нужен selective commit. Перед commit автор проверяет цепочку pre-commit:
-HEAD race в tests не найден,сам hook не меняет source,но запускает
-внешние checks/background. Не отключать hook,сначала выяснить его эффект
-при живом full. Не запускать случайный третий вычислительный процесс.
+Parent проверил все71copy SHA,source/doc whitespace отдельно;
+точные generated/evidenceфайлы сохраняют исходныепробелы/blankdiffконтекст,
+их не переписывать радиstyle. Commit-only HEADrace не найден вtests,
+hookавтоправокнет. Не добавлятьпаспортнуюcheck-команду вCLAUDEво времяfull
+и неотключатьhook. Не запускатьтретийвычислительныйпроцесс.
 
 44: исходные11source frozen873b8e7b/patch3a14b0e1 в/tmp/trend44_impl,
 реальных44 моделей/marketreads0. Synthetic REDoldcontrol1fail,
@@ -61,9 +65,29 @@ STOPдоappend24+append-onlyUTCattemptledger, неизвестнаяremoved-attr
 UNKNOWN,не0. OldC02/shadow/control/targets/floor/grid24 неизменны.
 ИсточникS37 WPA НЕ holding-weighted intraday G, scalar-validity и actual
 cash-validity нельзя смешивать. Это не новая корпоративная нормализация.
-Source UNIT44 update ЕЩЁ НЕ GO; сначала cardamend commit/илиявныйstaticGO,
-новые независимыеRED-beforefix unit tests,потомfreeze/green/parent/realGO.
+Source UNIT44 update GO дан ПОСЛЕ294commitиRED4behaviorcases1.76s
+(oldrankfiniteIRAO,phaseнеблокирован,heldgapnotraise,unsafehypoдоM).
+Лог/tmp/test44/red_old_public.log SHA58d9b588…; этонеImportError/fixture.
+Kodir пишет12-files(7new+5wiring) ТОЛЬКОв/tmp/trend44_impl послеRED,
+старые11/patch3a14 сохраненывpreunit44_294b106fb/. Новыйsourceпокаunfrozen,
+не импортировать/не считатьреальные44доfreeze/independentsynthetic/parentGO.
+Two-mask уточнение: LEVEL HH/rank/abs исключаетсяДОпроцентов,
+WPAusedscalarinvalid толькоANDok, pricelevelpercentilesсамине портятся;
+economicfalse/min20 прежние. Phase API allowmask=Trueoutside,НО actual
+q=rawbase&mask,никогдане использоватьallowmaskкакпозициюсамостоятельно.
+Arhitektor пишетновыеknownanswers/unitmutants,reviewerпроверилсемантику,
+источник12послеfreezeтребуетегоотдельногоsource-review+новогоGREEN.
 Планы/tmp/trend44_design/CARD44_AMEND_UNIT_DRAFT.md и /tmp/trend44_unit_plan/.
+
+Заранее подготовлен,НОНЕзапущен точныйEXD/report123план:
+/tmp/trend123_exd_prepare/EXD_PLAN.md иREPORT_PLAN.md. Обаexacttwins
+S3h+exd иS4ove20q50+exd отсутствуютвdevреестре/файлах; catalog43 их
+поддерживает. Толькоеслиmain123улучшитисходнуюмеру: cardcommitДОtwindev,
+missing2devrowsотдельноотfixed24circle43,independent,propuskcommit,public
+twinopening124. НикакихтайныхsimEXDна2022. EXD=compositeadjustedsignal+
+pre-gapexit,неpurecashoff,планкупонемуне называть. Savedreporthelper должен
+учестьregistry2553+80+explicitpending44ledgerunion ивсеgates+2старыхviews;
+неподставлятьфиксированныйN. ВсеEXD/123reportскриптыпокаonlyprepared.
 
 Попыток2633,номерныхоткрытий122+2просмотра,N2757. DSR OTCHET122 при2733
 исторический; обновитьприпредстоящемотчёте/открытии. Знак106/137,90/115.
