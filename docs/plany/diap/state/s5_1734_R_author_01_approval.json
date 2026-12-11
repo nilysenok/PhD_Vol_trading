@@ -1,0 +1,40 @@
+{
+  "allowed_ids": [
+    "base",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+  ],
+  "config_sha256": "c7a3255259661242abc1d5f05d18f2098764427b8a79863578f3b65677a6c8d0",
+  "issuer": "parent",
+  "run_id": "s5_1734_R_author_01",
+  "schema": 1,
+  "source_sha256": {
+    "docs/plany/diap/krugi/s5_1734_frozen_contract.py": "b91d4c3b5d996f0add949488e5f72836e962ede0335dcb2ed07f4f9c58f9d585",
+    "docs/plany/diap/krugi/s5_1734_frozen_prepare.py": "10212d37ae1f4ad0216a7df13c98a0dc771a8e9d251f711aed088da790008221",
+    "docs/plany/diap/krugi/s5_1734_r_artifacts.py": "797825efea4569a24fc7176090966f171cfdf1e422830455255ee6758a4ee315",
+    "docs/plany/diap/krugi/s5_1734_r_collector.py": "51dada4c61b7c592ae49074fa7868999b777bebd057e2e6d2d7553c25e93e120",
+    "docs/plany/diap/krugi/s5_1734_r_io.py": "6af11216e0b303136a46f8a3201bc55c2f39d45f7447a942b065fd539d380a5e",
+    "docs/plany/diap/krugi/s5_1734_r_only.py": "747382c7d634270d3976e63caabe740ba764e7358f0589bbbfe831e5f65bd963",
+    "docs/plany/diap/krugi/s5_1734_r_runtime.py": "8c1cc5d4dea7fb08648590f6e1d8db6b7ad6f31c8e28e48aae7de5f7ff009737"
+  },
+  "stage": "R_ONLY"
+}

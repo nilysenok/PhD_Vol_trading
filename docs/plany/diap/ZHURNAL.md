@@ -1812,3 +1812,23 @@ source5d480e3f4/proof49d48148a13bfc20f76869b1dc167412e0d6302f8c5bb80fb73f12b26df
 author-run data/run/diap_c106_author_01. Root запускает сам,
 дубликатов не запускать. Max3heavy:105author/106author/106own.
 V/отложенная выборка/соседи без primary допуска закрыты.
+
+## Д-146 · 11.12.2026, 04:08:47 +0300 — external authority R_ONLY author
+
+Root отдельно проверил proofa760a0... exact committedbytes
+из M_A962abc97f6afa974a8f146c624f915b475116f47 и его ancestry.
+Config/proof/baseline/source/cache/goals metadata crossbindings
+и209CHECK подтверждены ранее. Root создал EXACT7-key
+external approval, не самим runtime/authorCLI. Source7 и
+22allowedIDs config закреплены. Следующий metadataCHECK
+authorize обязан пройти до R. Approval сам по себе не V-go.
+
+После PASSauthorize root явно разрешает один authorR22
+в data/run/diap_s5_1734_R_author_01: толькоR<=30.12.2021,
+22fixedcallbacks/440childpaths, native RAW-equivalence old808.
+Это не экономическая сертификация старых39/OOS; rawIRAO
+иold2014rate caveats сохраняются. Новыхвыборов/параметровнет.
+Author106завершён exit0, savedverify PASS292tables/14views.
+Max3heavy теперь105author+106own+R_ONLYauthor; нечетвёртый.
+OwnR22 ещёНЕразрешён: ждатьauthor22SUCCESS/artifactPASS,
+затемотдельныеownmetadata/authority/GO. ВсеV/holdoutзакрыты.
