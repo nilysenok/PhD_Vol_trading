@@ -1,0 +1,12 @@
+{
+  "stage": "SCIENCE_EXPECTATIONS_FIXED_BEFORE_STRATEGY_IMPLEMENTATION47",
+  "science_sha256": "239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2",
+  "science_peer_sha256": "d8a15409547ee2b545072fb67f46c2e9c6378120594bb837f55d327c8e8422ac",
+  "context_head": "28a54371c0335f4e42f475b1c69d308101d28e92",
+  "cap47": 127,
+  "knownanswers_sha256": "d30f1d602a950e8393ed4cbf44f489be30170b133090c387cdb842f489a6f779",
+  "independent_spec_sha256": "b6f77891b3cce2f0df0886af0cb6d88fa6cefb57e037fbad387714c7b694f5c2",
+  "strategy_implementation_started": false,
+  "financial_models": 0,
+  "note": "Pure scientific examples preserved first; future independent oracle/fixtures must be written and pinned before producer source read. These examples are not a completed financial checker."
+}

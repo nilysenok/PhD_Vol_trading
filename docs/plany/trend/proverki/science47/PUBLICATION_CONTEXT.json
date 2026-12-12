@@ -1,0 +1,30 @@
+{
+  "status": "PREREGISTRATION47_ONLY_STRATEGY_IMPLEMENTATION_AND_COUNT_NOT_STARTED",
+  "source_base_head": "28a54371c0335f4e42f475b1c69d308101d28e92",
+  "historical_cap47": 127,
+  "current_gate": 127,
+  "registry_rows": 2625,
+  "attempts": 2705,
+  "extra_historical_views": 2,
+  "N_all": 2834,
+  "science_sha256": "239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2",
+  "science_peer_sha256": "d8a15409547ee2b545072fb67f46c2e9c6378120594bb837f55d327c8e8422ac",
+  "fixed_N3_scale_17_over_3_accepted_by_parent": true,
+  "strategy_source_started": false,
+  "financial_count_started": false,
+  "publication_commit": null,
+  "publication_commit_note": "External receipt after parent applies and commits; never a circular self-hash",
+  "prepared_UTC": "2026-12-12 18:04:48 UTC",
+  "prepared_MSK": "2026-12-12 21:04:48 MSK",
+  "registry_sha256": "424c0b962ab74386a3f278bc4eef2e94210e44de9f8d1a88b22970e37b45a1ed",
+  "gate_csv_sha256": "4681b83311ad680dfea61b15afb47abeb2dfdcb6b88a0adddaf97cf55566f1dc",
+  "historical_names127_sha256": "85cd0eae29f21a10620b969bced7b6c15aafd9e0e30787830fa50d64f015084d",
+  "names_digest_contract": "JSON [{num:int,s3:str,s4:str}] first127 ascending rows, sort_keys=True,separators=(comma,colon),ensure_ascii=False,UTF8,no trailing newline",
+  "proof_sha256": {
+    "docs/plany/trend/OTCHET46.md": "1d0f523e70ac68cf8a4cf576f175b9c2bdc634f99b5eaaaf0fa48efca9275790",
+    "docs/plany/trend/proverki/opening127/independent/result.json": "4af626faf26eaec2d298ddc1d0d1e0f940adb2e2d5120ce51eb5e05fdf91e904",
+    "docs/plany/trend/proverki/opening127/independent/parent_result.json": "4af626faf26eaec2d298ddc1d0d1e0f940adb2e2d5120ce51eb5e05fdf91e904",
+    "docs/plany/trend/proverki/report127/actual_audit/ACTUAL_AUDIT.json": "9c36dfce8bd26d3edbddfb010685c0ba458d6d23c99724d01021f5a21837d7b0"
+  },
+  "G14_G17": "OPEN; parent metadata check21:03MSK found no new cbr_key_rate.parquet/target file; preserve printedT007 targets and accepted RF contract, no definition change"
+}

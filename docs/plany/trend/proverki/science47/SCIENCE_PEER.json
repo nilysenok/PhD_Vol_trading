@@ -1,0 +1,29 @@
+{
+  "status": "CONDITIONAL_SCIENCE_SOURCE_REVIEW_PASS",
+  "draft_sha256": "239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2",
+  "source_evidence_sha256": {
+    "cel_sel7.py": "e25ce0c2f0f67f8390d986e837a6c753d91416e6672ed393141b74b52f4955ac",
+    "cel_run7.py": "e368fdd114ed009df928e1c18f168646a7e3211da59613cfb0aac284d7d870e1",
+    "cel_sel12.py": "1cf3cb26e965c1b809dc4e7b33d113545c2b447a68783fb4eff51c45dd0904f7",
+    "cel_unit44.py": "3a77b444881f36091cde6513db6721d54e35cc1e9f85ab65f190f3ebc4376153"
+  },
+  "scale_contract_evidence": "Existing AD ensemble cel_sel7.ad_weights averages per-book 1/N weights; series7 converts desired capital fractions by17 before ONE bar_series. Existing cel_run7.wides7 keeps Wide.scale=17/N even when ensemble union exceeds N tickers. Existing cel_sel12.scale_of keeps nominal17/places and S50 cap. Thus nominal N3 divisor17/3 for two half-books has direct predecessor; no17/6 substitution is justified.",
+  "checks": [
+    "Three mechanisms are calendar ensemble, new three-state voter phase, and material half-capital pullback satellite.",
+    "Book weights/multipliers convex-combine before one execution/cost path; capital<=1, stock<=.5.",
+    "Continuous global warmup and event clocks use observed sessions, no future month/session length.",
+    "Daily donor closed before decision day, all level endpoints U44-valid, UNKNOWN not fake flat or re-anchor.",
+    "Entry UNKNOWN skip; held exit uncertainty STOP; no imputed unit profit.",
+    "Pullback N+2 closes, past ST snapshot plus current completed ST, one first eligible event/discard, own-session timer anchored before financial execution, no stale setup/reentry.",
+    "Teacher WPA unchanged C02; new ORIGINAL phase snapshots explicit, unit cuts do not fabricate new phase."
+  ],
+  "pure_scalar_known_answers": "PASS",
+  "conditions": [
+    "Hypothetical draft only. Publish/count/code only after actual127 fails8/8 and separate parent authorization.",
+    "Parent must accept fixed nominal N3 scale contract before publication, as already stated in draft.",
+    "Future implementation still needs independent unit/clocks/cap/prefix fixtures and numerical admission; this review is not admission."
+  ],
+  "market_reads": false,
+  "ROOT_writes": false,
+  "implementation_started": false
+}
