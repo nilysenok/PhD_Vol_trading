@@ -1,0 +1,48 @@
+{
+  "rule": "G",
+  "validation_sums": {
+    "U": 1.2014316302354673,
+    "L": 1.2010225027416896,
+    "G": 1.2006485394291844
+  },
+  "full_rule": "U",
+  "card_sha256": "b55c02f40e02106fdabdd76221e6d9a5c6e287e9504e528bfb525e6f758c6c4f",
+  "manifest": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h1.parquet",
+      "sha256": "c3b626e2aace7a16da3e2ec1a2645df21e99cdf1e7ecdcaae0f7841059986096",
+      "h": 1,
+      "period": "T2019"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet",
+      "sha256": "b8b659c39e48bd96dc3c033eeeb9c6e0c84ccdc9a6ed527c6de80e292a5b5ffc",
+      "h": 1,
+      "period": "T2019"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h5.parquet",
+      "sha256": "943a477d894b4a338f6f015c9d67de9398ffedc09e0df26f8e51762f078bd366",
+      "h": 5,
+      "period": "T2019"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet",
+      "sha256": "ecc0afd418a9aaf5afd48e831b30275785bd85ec90b6e6aa39d51c1c1523b948",
+      "h": 5,
+      "period": "T2019"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h22.parquet",
+      "sha256": "5d04760692f6a3a144ea27cadbf2d69e73cff3d54363663e36a67169f748e20a",
+      "h": 22,
+      "period": "T2019"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet",
+      "sha256": "299d60a4f33ab67273ada9da2f724c0970459b2a9a8ab19d8ab958ca7d296041",
+      "h": 22,
+      "period": "T2019"
+    }
+  ]
+}
