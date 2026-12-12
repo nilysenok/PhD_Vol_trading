@@ -917,3 +917,14 @@ guardinstalled in proverki/admit45, missinghistorical0, productionunchanged.
 прошедшиеcanonical116 заfull2106. Public45 ещё0,goalещё7/8.
 Source45 TMP024ba…/tests0c784… peerPASS, actual tests/models0;
 historical cap45=123, adapter124 только сохранение, no45started до report124 end.
+
+12.12.2026: actualFULL45 parent54123exit0 collected,2102passed4oldskip,
+2106unique/100files/3actualcodes0,3075.6945s,6137pins1246rawstats exact.
+IndependentXML+metadata88a400…PASS; terminalbbf55ecc… сохранён exact в
+proverki/full45. Source/data/admit45/fullproof commit8a836b3ab, treeclean.
+PostfulloracleBASE sealda4314… создан на ЭТОМ committedHEAD, public0.
+Archiveinstall первый раз отказал доwrites без обязательных parentargs;
+повтор с54123/exit0 passed, факты/receipt не подменялись.
+Authentic prepass12566edd77c… записан ДО правок этих4manualdocs и пропуска.
+Exact ONEA42q50 row appended; далееpasscommit/finalfreeze/одноpublic125,
+не126. Counts2681/124+2views/N2807; best1227/8, цели ещё не достигнуты.

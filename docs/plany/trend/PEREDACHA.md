@@ -1,5 +1,22 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## 12.12.2026 — FULL45 завершён, пропуск125 до открытия
+
+Actual54123exit0:2102passed/4прежнихskip,2106unique/100files,3actualcodes0,
+3075.6945s;6137pins/1246rawstats exact. IndependentownXMLPASS88a400…;
+TERMINALbbf55eccf518df80ad03a03ce98952b520adc03dfb6fe4e60a92bebcca6dd901.
+Proof сохранён в proverki/full45, independent review рядом; code/data45
+и admit45 закоммичены8a836b3ab. Никаких новых price/gate reads при этом.
+ActualcleanpostfulloracleBASE da4314… на HEAD8a836b3ab, не старый eb5c.
+Authentic prepare-pass125 EXIT0 ДО manual/propuska правок:
+SHA66edd77cf8a178a02b80df46c5e174824c53f028b08131db23ce2337776fe1df.
+Добавлена ОДНА exact строка A42q50 из draft. После passcommit требуется
+finalfreeze с actualHEAD/preflightSHA/4manualpaths, потом отдельное одно
+public125. Сейчас125 НЕоткрыто. Новое126 не разрешено этим пропуском.
+Counts2681attempts/124numbered+2views/N2807, best1227/8 всё ещё прежние.
+ДваtrainкандидатаA/C проверены; открытьA, аC только еслицельне достигнута
+и послеотдельногопротокола. ROOTsource/tests/data до125 не менять.
+
 ## Продолжение 12.12.2026 17:06 MSK — читать первым
 
 Последнее уточнение: actualcanonical34413exit0,116passed/2старых

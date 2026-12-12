@@ -1,5 +1,17 @@
 # Гейты45 — опубликованы до счёта
 
+## Фактическая проверка 12.12.2026
+
+G1–G7 CLOSED: source/code/24development/independentadmission/116canonical
+и actualfull54123exit0 (2102passed4oldskip/2106unique/100files/3codes0).
+Protected6137+rawstats1246 exact; proof proverki/full45, terminalbbf55ecc…;
+ownXMLrepeat88a400…PASS. РаннийNaNguard checker исправлен с RED→41GREEN,
+данные/формулы/цели не менялись. Source/data checkpoint8a836b3ab.
+G8 OPEN до actualpublic125/ownoracle/postproof/report. Authenticprepass
+66edd77c… записан ДО этой lifecycle правки; exactoneA42q50 passappend.
+Нужны passcommit→finalfreeze→отдельныйpublicGO.126этимнеразрешено.
+Новые результаты45 на периоде целей неизвестны; best1227/8,непобеда.
+
 Объявлено 11.12.2026 05:03:21 UTC / 08:03:21 MSK.
 ROOT44 faf665a41; registry2577/cap123; source45 только TMP.
 Все execution-гейты pending, публикация не даёт GO на модели.

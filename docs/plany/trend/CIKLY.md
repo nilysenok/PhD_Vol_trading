@@ -196,3 +196,12 @@ Prepass87507 strict0/SHA0690ad08… ДО ROOT edits; добавлена exact
 123номерных+2старыхпросмотра,N2782,best122.755015%,7из8.
 Metadata prepass35501 path-refusal не создавал моделей/попыток.
 Source45 толькоTMP,tests/models0; до report124 нет45started.
+
+12.12.2026 — круг45 development+tests завершены:24distinctstarted/completed,
+admitA42q50/C63q75+ove10q75 независимо подтверждены, Bnone. ActualFULL45
+54123exit0,2102passed4oldskip/2106unique100files,3codes0,6137pins1246stats
+exact, ownXMLPASS. Source/data/fullproof commit8a836b3ab.
+Authenticprepass12566edd77c…→exactONEpassA42q50, сейчас до passcommit и
+finalfreeze. Public125неоткрыто,126этимнеразрешено. Counts2681attempts,
+124numbered+2views/N2807. Best1227of8(0.755015%) остаётся. Послеactual125
+считатьтолькоегофакты, independentown/postproof/report обязательны.
