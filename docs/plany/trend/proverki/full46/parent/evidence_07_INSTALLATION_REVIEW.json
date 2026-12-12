@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS_EXACT_PINNED_INSTALLATION_MECHANICS",
+  "scope": "Installation mechanics only. Reviewer authored producer46 and does NOT independently certify its scientific formulas. Separate independent numeric result remains e2535e19...",
+  "package": {
+    "path": "/tmp/trend46_integrate/PACKAGE.json",
+    "sha256": "411371ae7133e917bcd24fd2b5ce18a3b0d060aee09e714e3df4d2eec377397b"
+  },
+  "source_plan_sha256": "7c8678c81df4ac74f864ad646f34c483df3444ea6e78281b376cfde2b0a63569",
+  "data_plan_sha256": "7b43ad1d9b8b78049885c2db150ffa68e813896dacf918c389bb2437ca2c530c",
+  "checks": {
+    "source_and_test_targets": 20,
+    "source_targets": 11,
+    "test_and_helper_targets": 9,
+    "exclusive_data_copies": 32,
+    "archive_members": 278,
+    "expected_old_registry_rows": 2601,
+    "expected_new_registry_rows": 2625,
+    "history_cap": 126,
+    "current_gate": 126,
+    "actual_ownership_and_staged_sha_exact": true,
+    "all_source_ast_and_line_limit": true,
+    "old_protected_py_and_public_data_exact": true,
+    "actual_target_resolved_containment_and_absence": true,
+    "actual_prefix_append_digest_exact": true,
+    "archive_member_bytes_and_paths_exact": true,
+    "source_before_command_exit_code": 0,
+    "source_before_stdout": "PASS exact staged source/tests and protected baseline before"
+  },
+  "limitations": [
+    "Approval bound to these exact package/plan hashes, not arbitrary future plans.",
+    "No ROOT writes or installation GO executed by reviewer.",
+    "Canonical genuine fullcopy, fresh CHECK and full46 remain pending.",
+    "Multi-file copy is not one transaction on disk/IO failure; existing files must not be blindly overwritten on retry."
+  ]
+}

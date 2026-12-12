@@ -1,0 +1,255 @@
+{
+  "status": "RECOVERED_POSTPROCESS",
+  "completed": true,
+  "output_root": "/private/tmp/trend46_postprocessed",
+  "derived_cel": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel",
+  "new_actual_full17_trials": 0,
+  "original_actual_full17_trials": 24,
+  "new_point_calls": 0,
+  "save_series_calls": 0,
+  "source46_FILES_sha256": "b93c40bd1068c097b8d514ea58da8b49fe31727571e739fab9075e1cab90f497",
+  "source_unchanged": true,
+  "input_state_exact": true,
+  "old_daily_bytes_exact": true,
+  "ledger_unchanged": true,
+  "native24": {
+    "S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "efdfd8d19e62c979d09aa2b0f54fc2284f0824a95e4c5d580e51df6f98af0fba",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "efdfd8d19e62c979d09aa2b0f54fc2284f0824a95e4c5d580e51df6f98af0fba"
+    },
+    "S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "3b804b631453e2c65ac48e92acc6adba94c1fa253c763b68cc8c332046518cd7",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "3b804b631453e2c65ac48e92acc6adba94c1fa253c763b68cc8c332046518cd7"
+    },
+    "S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "97221a6f3977c8805885d45a2f8e61a9037d3eade76cb47c709bad26f621a19b",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "97221a6f3977c8805885d45a2f8e61a9037d3eade76cb47c709bad26f621a19b"
+    },
+    "S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "448cda3e331f27010619d99a88db66e0e7b2fbd0121e395d55dc61a632d34c03",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "448cda3e331f27010619d99a88db66e0e7b2fbd0121e395d55dc61a632d34c03"
+    },
+    "S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "c2e0e36dff026fdd076b57f76891db88e621cf75270d1c92a9739fb225fd434a",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "c2e0e36dff026fdd076b57f76891db88e621cf75270d1c92a9739fb225fd434a"
+    },
+    "S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "cb7db1e88e60641cf7556c6b4cfdaf72290f0b350f27fab3888eae17509bd14c",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "cb7db1e88e60641cf7556c6b4cfdaf72290f0b350f27fab3888eae17509bd14c"
+    },
+    "S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "8d8ca926dbae1d9e882539cab022b79a4c9ec8f3cc499fda0de4c34db2e41246",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "8d8ca926dbae1d9e882539cab022b79a4c9ec8f3cc499fda0de4c34db2e41246"
+    },
+    "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "b563cda9613fd5e10f43ed741badc0fd2f6f0bf88eb8d23241a93ad0710638d9",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "b563cda9613fd5e10f43ed741badc0fd2f6f0bf88eb8d23241a93ad0710638d9"
+    },
+    "S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "192b94913b730a59242569f2f21e93a0fa014321a5375ad4d127921ba254a2dd",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "192b94913b730a59242569f2f21e93a0fa014321a5375ad4d127921ba254a2dd"
+    },
+    "S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "58842b2abd602efe46a89832a705b605a168423e5e16bee16a6f82275ecc1124",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "58842b2abd602efe46a89832a705b605a168423e5e16bee16a6f82275ecc1124"
+    },
+    "S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89"
+    },
+    "S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "original_sha256": "c1cb2e51d59c7f1565cfa929dcb08624237e827a2fd530782ad01b7c065ace72",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "recovered_sha256": "c1cb2e51d59c7f1565cfa929dcb08624237e827a2fd530782ad01b7c065ace72"
+    },
+    "S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "6ffdf433b8a16ce5bf861374e1d760a4e68abeb52a49831bbe62cc1d52fef2d5",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "6ffdf433b8a16ce5bf861374e1d760a4e68abeb52a49831bbe62cc1d52fef2d5"
+    },
+    "S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "5a6f94985d5d14fbb51bf7cd98c8dea4896634a25a0c2049043d91a3910b8278",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "5a6f94985d5d14fbb51bf7cd98c8dea4896634a25a0c2049043d91a3910b8278"
+    },
+    "S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "c18605205738e7d912832f0e2207151d262ccde22ff06853ccab8f8242091f05",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "c18605205738e7d912832f0e2207151d262ccde22ff06853ccab8f8242091f05"
+    },
+    "S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "1ae6d60f21f489ed924a6c70719aaf4820d2679d3a0f386540faf6857123fba4",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "1ae6d60f21f489ed924a6c70719aaf4820d2679d3a0f386540faf6857123fba4"
+    },
+    "S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "90f36eb8d11e1fd95b4ef50ee896bd869b9acc742d1ea0009c5285ab2183d676",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "90f36eb8d11e1fd95b4ef50ee896bd869b9acc742d1ea0009c5285ab2183d676"
+    },
+    "S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "dd18eab1ddfd8dba461696a9ed3473565be7cdee214f9501b5f6243f1a6fcfc3",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "dd18eab1ddfd8dba461696a9ed3473565be7cdee214f9501b5f6243f1a6fcfc3"
+    },
+    "S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "644ac223d35229d4e088e1fef7bdf6cbcd9bc4bd2aa96a8655316d07ca545c13",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "644ac223d35229d4e088e1fef7bdf6cbcd9bc4bd2aa96a8655316d07ca545c13"
+    },
+    "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "007e8bb84b4e94d03842000bbacd62e9a07c333524ad796d5456919d72dec78c",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "007e8bb84b4e94d03842000bbacd62e9a07c333524ad796d5456919d72dec78c"
+    },
+    "S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "35959543df387abe0c5ed1dcb9ecb9150976643c31c980f59c7cf7cbe15dfdeb",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "35959543df387abe0c5ed1dcb9ecb9150976643c31c980f59c7cf7cbe15dfdeb"
+    },
+    "S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "c258b992cf43f1d6f2188893c2a06a51dd5a20dacb8aa7e7eb9f4d0f78fa2d2a",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "c258b992cf43f1d6f2188893c2a06a51dd5a20dacb8aa7e7eb9f4d0f78fa2d2a"
+    },
+    "S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89"
+    },
+    "S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "original_path": "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "original_sha256": "d84a39b7ce56d2bd1b7b3248a34a973b85d37824b22e2d5457366a7d6ba9cd73",
+      "recovered_path": "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "recovered_sha256": "d84a39b7ce56d2bd1b7b3248a34a973b85d37824b22e2d5457366a7d6ba9cd73"
+    }
+  },
+  "prefix_sha256": "db6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af",
+  "registry_rows": 2625,
+  "total_unique_attempts": 2705,
+  "diagnostic_recomputations": {
+    "points": 24,
+    "scope": "Recomputed source-identical selection/weights and hypothetical removed-stream attribution only; these M.bar_series calls are not native financial strategy reexecution",
+    "hypothetical_bar_series_calls": 408
+  },
+  "postprocess_detail": {
+    "status": "RECOVERED_POSTPROCESS",
+    "financial_strategy_reexecutions": 0,
+    "native_series_saves": 0,
+    "diagnostic_bar_series_calls": 408,
+    "original_native_sha256": {
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "efdfd8d19e62c979d09aa2b0f54fc2284f0824a95e4c5d580e51df6f98af0fba",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "3b804b631453e2c65ac48e92acc6adba94c1fa253c763b68cc8c332046518cd7",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "97221a6f3977c8805885d45a2f8e61a9037d3eade76cb47c709bad26f621a19b",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "448cda3e331f27010619d99a88db66e0e7b2fbd0121e395d55dc61a632d34c03",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "c2e0e36dff026fdd076b57f76891db88e621cf75270d1c92a9739fb225fd434a",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "cb7db1e88e60641cf7556c6b4cfdaf72290f0b350f27fab3888eae17509bd14c",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "8d8ca926dbae1d9e882539cab022b79a4c9ec8f3cc499fda0de4c34db2e41246",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "b563cda9613fd5e10f43ed741badc0fd2f6f0bf88eb8d23241a93ad0710638d9",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "192b94913b730a59242569f2f21e93a0fa014321a5375ad4d127921ba254a2dd",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "58842b2abd602efe46a89832a705b605a168423e5e16bee16a6f82275ecc1124",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "c1cb2e51d59c7f1565cfa929dcb08624237e827a2fd530782ad01b7c065ace72",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "6ffdf433b8a16ce5bf861374e1d760a4e68abeb52a49831bbe62cc1d52fef2d5",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "5a6f94985d5d14fbb51bf7cd98c8dea4896634a25a0c2049043d91a3910b8278",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "c18605205738e7d912832f0e2207151d262ccde22ff06853ccab8f8242091f05",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "1ae6d60f21f489ed924a6c70719aaf4820d2679d3a0f386540faf6857123fba4",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "90f36eb8d11e1fd95b4ef50ee896bd869b9acc742d1ea0009c5285ab2183d676",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "dd18eab1ddfd8dba461696a9ed3473565be7cdee214f9501b5f6243f1a6fcfc3",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "644ac223d35229d4e088e1fef7bdf6cbcd9bc4bd2aa96a8655316d07ca545c13",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "007e8bb84b4e94d03842000bbacd62e9a07c333524ad796d5456919d72dec78c",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "35959543df387abe0c5ed1dcb9ecb9150976643c31c980f59c7cf7cbe15dfdeb",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "c258b992cf43f1d6f2188893c2a06a51dd5a20dacb8aa7e7eb9f4d0f78fa2d2a",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "/tmp/trend46_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "d84a39b7ce56d2bd1b7b3248a34a973b85d37824b22e2d5457366a7d6ba9cd73",
+      "/tmp/trend46_run/docs/plany/trend/cel/attempts46.jsonl": "26ca0edd97e2729061f67b156a0ed6800297d108e5d30dba3d400899f4c8964a",
+      "/tmp/trend46_run/docs/plany/trend/cel/reestr.csv": "db6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af"
+    },
+    "exclusive_copy_sha256": {
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "efdfd8d19e62c979d09aa2b0f54fc2284f0824a95e4c5d580e51df6f98af0fba",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "3b804b631453e2c65ac48e92acc6adba94c1fa253c763b68cc8c332046518cd7",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "97221a6f3977c8805885d45a2f8e61a9037d3eade76cb47c709bad26f621a19b",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "448cda3e331f27010619d99a88db66e0e7b2fbd0121e395d55dc61a632d34c03",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "c2e0e36dff026fdd076b57f76891db88e621cf75270d1c92a9739fb225fd434a",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "cb7db1e88e60641cf7556c6b4cfdaf72290f0b350f27fab3888eae17509bd14c",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "8d8ca926dbae1d9e882539cab022b79a4c9ec8f3cc499fda0de4c34db2e41246",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "b563cda9613fd5e10f43ed741badc0fd2f6f0bf88eb8d23241a93ad0710638d9",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "192b94913b730a59242569f2f21e93a0fa014321a5375ad4d127921ba254a2dd",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "58842b2abd602efe46a89832a705b605a168423e5e16bee16a6f82275ecc1124",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": "c1cb2e51d59c7f1565cfa929dcb08624237e827a2fd530782ad01b7c065ace72",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "6ffdf433b8a16ce5bf861374e1d760a4e68abeb52a49831bbe62cc1d52fef2d5",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe20q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "5a6f94985d5d14fbb51bf7cd98c8dea4896634a25a0c2049043d91a3910b8278",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "c18605205738e7d912832f0e2207151d262ccde22ff06853ccab8f8242091f05",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+acfe60q15+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "1ae6d60f21f489ed924a6c70719aaf4820d2679d3a0f386540faf6857123fba4",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "90f36eb8d11e1fd95b4ef50ee896bd869b9acc742d1ea0009c5285ab2183d676",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "dd18eab1ddfd8dba461696a9ed3473565be7cdee214f9501b5f6243f1a6fcfc3",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q35+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "644ac223d35229d4e088e1fef7bdf6cbcd9bc4bd2aa96a8655316d07ca545c13",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "007e8bb84b4e94d03842000bbacd62e9a07c333524ad796d5456919d72dec78c",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "35959543df387abe0c5ed1dcb9ecb9150976643c31c980f59c7cf7cbe15dfdeb",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise20q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "c258b992cf43f1d6f2188893c2a06a51dd5a20dacb8aa7e7eb9f4d0f78fa2d2a",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q25+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "87325ab6cef8af345fb3ec5173cba04d74f74728ab8f3f0c957ccf056c35ae89",
+      "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+dise40q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet": "d84a39b7ce56d2bd1b7b3248a34a973b85d37824b22e2d5457366a7d6ba9cd73"
+    },
+    "original_ledger_untouched": true,
+    "original_failed_terminal_preserved": true,
+    "new_scientific_attempts": 0,
+    "diagnostic_scope": "Recomputed source-identical selection/weights and hypothetical removed-stream attribution only; these M.bar_series calls are not native financial strategy reexecution",
+    "calendar_policy": "Unchanged R9.add_kal9 and KAL.dev_factor via strict internal-clock projection guard; no hardcoded factor",
+    "saved_series_scope": "Native full-window daily wc/wn reused without resaving or running new-point R13.wides13"
+  },
+  "old_input_state": {
+    "version": "44.1-pairwise-used-scalar-v1",
+    "mode": "razrabotka_full17_close_next",
+    "market_state_sha256": "5c6058b1335107176b82edf6dd742eaf4b6c12b508aecb64e06b3d80712de7b7",
+    "report_rate_sha256": "39680e8a2425e2f50bcf7bbacde9582485b5b10baf86ffd33151c4b305108b39",
+    "accepted_svod_sha256": "8c792d8e06eaebe962326a89326bd528f36e8fcdd946e0e06a00e65b774bbb90"
+  },
+  "original_failed_run": {
+    "directory": "/tmp/trend46_run",
+    "terminal_path": "/tmp/trend46_run/terminal_state.json",
+    "terminal_sha256": "acde1160ada390e15d6e0b2e45be95eef6b384ebfdb22581cc258a03c89c8eed",
+    "runtime_manifest_path": "/tmp/trend46_runtime_prepare/MANIFEST.json",
+    "runtime_manifest_sha256": "04bafabebda9b2ac06d5280b765200acc755e6a84450e8c0890529a5e030e33d",
+    "ledger_path": "/tmp/trend46_run/docs/plany/trend/cel/attempts46.jsonl",
+    "ledger_sha256": "26ca0edd97e2729061f67b156a0ed6800297d108e5d30dba3d400899f4c8964a"
+  },
+  "recovery_runtime_manifest_path": "/private/tmp/trend46_projection_recovery/runtime/MANIFEST.json",
+  "recovery_runtime_manifest_sha256": "990982d6c358cc171882495d3c490bfb200e584b4942f9e005096d76d662fe5c",
+  "recovery_terminal_path": "/tmp/trend46_postprocessed/terminal_state.json",
+  "recovery_terminal_sha256": "ffea033cca69f8ac8f7722f6df06fe68fc0681457d83076e65807c8908db78d7"
+}

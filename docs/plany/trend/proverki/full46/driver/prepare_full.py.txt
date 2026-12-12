@@ -1,0 +1,120 @@
+"""Metadata-only full46 preparation AFTER real ROOT integration and collection.
+
+No subprocess pytest invocation, market reads, tests or models. All real receipts
+and source plan/approval must be supplied explicitly by parent at later GO.
+"""
+import argparse,collections,hashlib,json,os,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+OLD=Path('/tmp/trend45_full_codex/MANIFEST.json')
+OLD_SHA='935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e'
+DRIVER_SHA='e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6'
+RECOVERY=Path('/tmp/trend46_postprocessed/RECOVERY_RECEIPT.json')
+TESTS=Path('/tmp/trend46_tests/READY_MANIFEST.json')
+SERIAL='tests/test_trend_pereschet.py'
+EXPECTED_FILES=106
+EXPECTED_CASES=2221  # Actual prior2106 + current115; must match fresh collection.
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def write(p,x):
+ with p.open('x') as f:json.dump(x,f,indent=2);f.write('\n')
+def stat(p):
+ s=Path(p).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+def facts(source_plan,source_sha,recovery_sha):
+ assert sha(OLD)==OLD_SHA and sha(HERE/'full_retry.py')==DRIVER_SHA
+ old=read(OLD);assert old['expected_original_tests']==2106 and len(old['all_files'])==100
+ assert sha(RECOVERY)==recovery_sha
+ recovery=read(RECOVERY)
+ assert recovery['status']=='RECOVERED_POSTPROCESS' and recovery['completed'] is True
+ assert recovery['original_actual_full17_trials']==24 and recovery['new_actual_full17_trials']==recovery['new_point_calls']==recovery['save_series_calls']==0
+ assert recovery['registry_rows']==2625 and recovery['total_unique_attempts']==2705
+ assert all(recovery[k] is True for k in ('source_unchanged','input_state_exact','old_daily_bytes_exact','ledger_unchanged'))
+ ledger=recovery['original_failed_run']
+ for path in (Path(ledger['ledger_path']),Path(recovery['derived_cel'])/'attempts46.jsonl',ROOT/'docs/plany/trend/cel/attempts46.jsonl'):
+  assert sha(path)==ledger['ledger_sha256'],'physical native/recovered/ROOT ledger changed: '+str(path)
+ assert len(recovery['native24'])==24
+ for name,r in recovery['native24'].items():
+  assert r['original_sha256']==r['recovered_sha256']
+  assert sha(r['original_path'])==sha(r['recovered_path'])==r['original_sha256']
+  assert sha(ROOT/'docs/plany/trend/cel'/name/'daily.parquet')==r['recovered_sha256']
+ assert sha(ROOT/'docs/plany/trend/cel/reestr.csv')==sha(Path(recovery['derived_cel'])/'reestr.csv')
+ assert sha(source_plan)==source_sha;sp=read(source_plan)
+ changed={x['path']:x for x in sp['rows']}
+ for rel,h in sp['protected'].items():
+  p=(ROOT/rel).resolve();assert p.is_relative_to(ROOT.resolve())
+  assert sha(p)==(changed[rel]['after'] if rel in changed else h),rel
+ for x in sp['rows']:
+  p=(ROOT/x['path']).resolve();assert p.is_relative_to(ROOT.resolve()) and sha(p)==x['after']
+ current_tests=read(TESTS)
+ assert len(current_tests['files'])==9
+ for name,digest in current_tests['files'].items():assert sha(ROOT/'tests'/name)==digest,name
+ # Prior tests and helpers must remain byteexact; changed test expectations are not admitted.
+ for path,h in old['protected'].items():
+  p=Path(path)
+  if p.is_relative_to(ROOT/'tests'):assert sha(p)==h,'old test/helper changed: '+path
+ log=HERE/'collection/collect.log';text=log.read_text()
+ nodes=[line for line in text.splitlines() if line.startswith('tests/test_trend_') and '::' in line]
+ assert len(nodes)==len(set(nodes))==EXPECTED_CASES and f'{EXPECTED_CASES} tests collected' in text
+ counts=collections.Counter(n.split('::')[0] for n in nodes);files=sorted(counts)
+ actual=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('test_trend_*.py'))
+ assert files==actual and len(files)==EXPECTED_FILES and set(old['all_files'])<=set(files)
+ assert 'tests/test_trend_cel46_integration.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites' in nodes
+ delta={};protected={}
+ for path,h in old['protected'].items():
+  p=Path(path);assert p.is_file()
+  assert not(p.suffix=='.parquet' and '/docs/' not in path)
+  got=sha(p);protected[path]=got
+  if got!=h:delta[path]=dict(before=h,after=got)
+ for x in sp['rows']:protected[str(ROOT/x['path'])]=x['after']
+ for folder in (ROOT/'docs/plany/trend',ROOT/'scripts/trend',ROOT/'tests'):
+  for p in sorted(folder.rglob('*')):
+   if p.is_file() and (folder==ROOT/'docs/plany/trend' or p.suffix=='.py'):protected[str(p)]=sha(p)
+ for p,expected in old['raw_input_stats'].items():assert stat(p)==expected
+ assert len(old['raw_input_stats'])==1246
+ inv=dict(status='INVENTORY_ONLY_NOT_FULL_GO',root=str(ROOT),old_manifest_sha256=OLD_SHA,
+          actual_files=files,collected_cases=len(nodes),collected_per_file=dict(counts),changed_old_pins=delta,
+          source_plan_path=str(source_plan),source_plan_sha256=source_sha,recovery_receipt_sha256=recovery_sha,
+          collection_log_sha256=sha(log),raw_input_count=1246,genuine_fullcopy_node_collected=True)
+ return old,sp,files,nodes,counts,delta,protected,inv
+
+def main():
+ ap=argparse.ArgumentParser();actions=ap.add_mutually_exclusive_group(required=True)
+ actions.add_argument('--inventory',action='store_true');actions.add_argument('--final-freeze',action='store_true')
+ ap.add_argument('--go',action='store_true');ap.add_argument('--source-plan',type=Path,required=True);ap.add_argument('--source-plan-sha',required=True)
+ ap.add_argument('--recovery-sha',required=True);ap.add_argument('--approval',type=Path);ap.add_argument('--approval-sha');a=ap.parse_args()
+ assert a.go,'explicit parent metadata GO required'
+ old,sp,files,nodes,counts,delta,protected,inv=facts(a.source_plan,a.source_plan_sha,a.recovery_sha)
+ if a.inventory:
+  write(HERE/'INVENTORY.json',inv);write(HERE/'collection/nodeids2221.json',nodes)
+  print('PASS metadata inventory106files2221cases; no full freeze or execution');return
+ assert read(HERE/'INVENTORY.json')==inv and read(HERE/'collection/nodeids2221.json')==nodes
+ assert a.approval and a.approval_sha==sha(a.approval)
+ approved=read(a.approval);assert approved['approved'] is True and approved['authorized_by']
+ assert approved['changed_old_pins']==delta,'Every deliberate45→46 old pin delta explicitly reviewed'
+ assert approved['collection_exit_code']==approved['refresh_exit_code']==approved['canonical_fullcopy_exit_code']==approved['primary_check_exit_code']==0
+ for p,h in approved['actual_evidence'].items():assert sha(p)==h
+ # Explicit approval must attest actual native fullcopy completion, never deferred result.
+ assert approved['canonical_fullcopy_genuine46'] is True
+ assert approved['historical_cap46']==126 and approved['current_preserved_gate']==126
+ weights={x['path']:x['estimated_seconds'] for x in old['per_file_weights']};weights.update(approved.get('new_measured_file_weights',{}))
+ shards=[dict(files=[],estimated_seconds=0),dict(files=[],estimated_seconds=0)]
+ for f in sorted((f for f in files if f!=SERIAL),key=lambda f:(-weights.get(f,30),f)):
+  i=min(range(2),key=lambda i:shards[i]['estimated_seconds']);shards[i]['files'].append(f);shards[i]['estimated_seconds']+=weights.get(f,30)
+ for s in shards:s['files'].sort()
+ env=dict(old['frozen_env']);env.update(TREND46_SOURCE=None,TREND46_TEST_ROOT=None)
+ for k,v in env.items():assert os.environ.get(k)==v,k
+ refreshed=ROOT/'docs/plany/trend/CEL_ITOG3.md';refresh_sha=sha(refreshed)
+ m=dict(old,status='FINAL_ROOT46_SEPARATE_FULL_GO_REQUIRED',ready_for_actual_full=True,all_files=files,expected_original_tests=len(nodes),
+ serial_phase=dict(files=[SERIAL],collected_cases=counts[SERIAL],reason='sole unchanged Pool2 wholefile alone'),shards=shards,protected=protected,
+ doc_refresh=dict(path=str(refreshed),before_sha256=refresh_sha,after_sha256=refresh_sha),frozen_env=env,
+ per_file_weights=[dict(path=f,collected_cases=counts[f],estimated_seconds=weights.get(f,30),basis='actual prior45 or explicit30s estimate') for f in files],
+ actual_collection=dict(actual_exit_code=0,files=EXPECTED_FILES,collected_unique_nodeids=EXPECTED_CASES,tests_executed=0,models_run=0,log_sha256=sha(HERE/'collection/collect.log')),
+ expected_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),historical_cap46=126,current_preserved_gate=126,
+ actual_parent_approval=dict(path=str(a.approval),sha256=a.approval_sha),recovery_receipt=dict(path=str(RECOVERY),sha256=a.recovery_sha),
+ publication46_paths={str(ROOT/p):sha(ROOT/p) for p in ('docs/plany/trend/CEL_KARTOCHKA.md','docs/plany/trend/GATES46.md','docs/plany/trend/zadaniya/L79_cel_krug46.md')})
+ harness=[HERE/'full_retry.py',HERE/'prepare_full.py',HERE/'INVENTORY.json',HERE/'collection/nodeids2221.json',HERE/'collection/collect.log',a.approval,a.source_plan,OLD,RECOVERY,TESTS]
+ m['harness']={str(p):sha(p) for p in harness};m['harness'].update(approved['actual_evidence'])
+ write(HERE/'MANIFEST.json',m)
+ print('PASS full46 frozen manifest',sha(HERE/'MANIFEST.json'),'; parent --check-plan then separate launch GO required')
+if __name__=='__main__':main()

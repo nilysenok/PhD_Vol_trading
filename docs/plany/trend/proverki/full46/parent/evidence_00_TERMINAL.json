@@ -1,0 +1,110 @@
+{
+  "completed": true,
+  "kind": "SAVED_REFRESH_AND_GENUINE_ROOT46_CANONICAL",
+  "plan_sha256": "b21954a2cfdf4fd9adca1f921e98969362795fe552b593a1956e84556b1769be",
+  "commands": [
+    {
+      "label": "svod",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--svod"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 2.380529167,
+      "log": "/tmp/trend46_canonical_actual/svod.log",
+      "log_sha256": "17b9fc1bb1bae91a6cac31315354a7865d31d1e741833732fc9a9395b8cc3bf5"
+    },
+    {
+      "label": "itog3",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--itog3"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 2.5197090829999995,
+      "log": "/tmp/trend46_canonical_actual/itog3.log",
+      "log_sha256": "68e34034fe7528394106a180d1ce38f3d344b4869dc8438c5f4b5c31240df81e"
+    },
+    {
+      "label": "c17_write",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel_celi17.py",
+        "--write"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 0.028299500000000144,
+      "log": "/tmp/trend46_canonical_actual/c17_write.log",
+      "log_sha256": "f35bdc11c4dd1305478e5449c22ec02798ce510bff4168c0583a46dde64201af"
+    },
+    {
+      "label": "c17_check",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel_celi17.py",
+        "--check"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 0.027461249999999993,
+      "log": "/tmp/trend46_canonical_actual/c17_check.log",
+      "log_sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87"
+    },
+    {
+      "label": "primary_check",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--check"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 141.083967458,
+      "log": "/tmp/trend46_canonical_actual/primary_check.log",
+      "log_sha256": "4211a9c5961525c7f413ad7acd17a7c66ba108235d2984ad5069c496472e6284"
+    },
+    {
+      "label": "canonical",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_trend_cel46_features.py",
+        "tests/test_trend_cel46_grid_select.py",
+        "tests/test_trend_cel46_integration.py",
+        "tests/test_trend_cel46_phase_shadow.py",
+        "tests/test_trend_cel46_storage.py",
+        "tests/test_trend_cel46_units_execution.py",
+        "--junitxml=/tmp/trend46_canonical_actual/canonical.xml",
+        "--basetemp=/tmp/trend46_canonical_actual/basetemp",
+        "-o",
+        "cache_dir=/tmp/trend46_canonical_actual/pytestcache"
+      ],
+      "actual_returncode": 0,
+      "wall_seconds": 169.28523362500002,
+      "log": "/tmp/trend46_canonical_actual/canonical.log",
+      "log_sha256": "399cca1621d7e90c0016c97461d5a5d56ab4cdbcf99c3d984c64e229d40f661a"
+    }
+  ],
+  "actual_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "refreshed_documents": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md": "51f2410d6e13037182d80af270ddd3c54b3158d743d1a0bf3a7ed51a743d89b4",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md": "aec3f03cb5ffe2108ea917db85fbcb4acb8d4ef15cb22fbfba246dffe6ddd7ab",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md": "737a3036514a8233f957859a53d3a8a1aad5e38ab18ca387afb8ea486847a15e"
+  },
+  "canonical_cases": 115,
+  "canonical_fullcopy_genuine46": true,
+  "canonical_xml_sha256": "f00e3830b8da2e3f32739158a3b6982c00703a3170c935d596e58a6786cac670",
+  "protected_exact": true,
+  "raw_stats_exact": true,
+  "frozen_before_after_exact": true,
+  "finished_utc": "2026-12-12T16:41:34.709109+00:00"
+}

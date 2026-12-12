@@ -1,0 +1,9 @@
+{
+  "kind": "API_ONLY_AFTER_INDEPENDENT_EXPECTATIONS_PIN",
+  "path": "/tmp/trend46_impl/API.md",
+  "sha256": "1e15d5a7a519ab4f204150c15d001634fd7701135765f312b737b182910234e3",
+  "expectations_sha256": "e52be1131c3ba8d28465911f23b3976c3871d7da2eb786cd4e9278ead394c396",
+  "producer_implementation_read": false,
+  "source_formula_changed": false,
+  "artifact_schema": "same45 confirmed cap46/selection46/control46/vol46/ledger46/names"
+}

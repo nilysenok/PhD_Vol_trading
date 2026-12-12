@@ -1,0 +1,41 @@
+"""Independent46 phase feature; unchanged own45 shadow/allocator/accounting."""
+import numpy as np
+import own45_core as BASE
+from own46_features import sample,pair_ok,validate
+TICKERS=BASE.TICKERS
+key_of=BASE.key_of
+reconstruct=BASE.reconstruct
+
+def quality_states(mk,original,kind,width,threshold):
+    states={};counts={}
+    for t in TICKERS:
+        b=mk.bars['H4'][t];db=mk.bars['D'][t];base=original[t]
+        validate(db);out=np.zeros(len(base),bool);start=None;admit=False
+        reasons={k:0 for k in ('history','unit','constant','threshold','accepted')};unitblocked=0
+        for i,on in enumerate(base):
+            if not on:start=None;continue
+            if start is None:
+                start=b.day[i];k=int(np.searchsorted(db.days,start,side='left'))-1
+                value,reason=sample(db,t,kind,width,k,start)
+                admit=reason=='known' and (value>=threshold if kind=='A' else value<=threshold)
+                reasons['accepted' if admit else ('threshold' if reason=='known' else reason)]+=1
+            comparable=bool(pair_ok(t,start,b.day[i],b.day[i],True))
+            out[i]=admit and comparable;unitblocked+=not comparable
+        states[t]=out;counts[t]=dict(reasons=reasons,unit_blocked_bars=int(unitblocked))
+    return states,counts
+
+def positions(mk,spec):
+    kind,width,threshold=spec
+    original,mul=BASE.original_states(mk);shadow=BASE.shadow_pairs(mk,original)
+    states,counts=quality_states(mk,original,kind,width,threshold)
+    choices,review=BASE.monthly(mk,shadow,.50,3)
+    keys={t:key_of(mk.bars['H4'][t]) for t in TICKERS};grid=np.unique(np.concatenate(list(keys.values())))
+    months=(grid//64).astype('datetime64[D]').astype('datetime64[M]')
+    index={t:np.searchsorted(keys[t],grid,side='right')-1 for t in TICKERS};pos=np.zeros((len(grid),17))
+    for i,month in enumerate(months):
+        order,ok=choices[month];held=[]
+        for j in order:
+            t=TICKERS[j];k=index[t][i]
+            if k>=0 and ok[j] and states[t][k]:held.append(j)
+        for j in held:pos[i,j]=min(17/len(held),8.5)*mul[TICKERS[j]][index[TICKERS[j]][i]]
+    return pos,dict(phase_counts=counts,monthly_masks=review)

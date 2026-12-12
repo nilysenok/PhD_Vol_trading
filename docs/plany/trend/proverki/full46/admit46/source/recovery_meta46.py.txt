@@ -1,0 +1,69 @@
+"""Explicit RECOVERED_POSTPROCESS metadata admission; never reads price payloads."""
+import csv,hashlib,io,json
+from pathlib import Path
+NATIVE=Path('/tmp/trend46_run')
+OLD_MF=Path('/tmp/trend46_runtime_prepare/MANIFEST.json')
+OLD_SHA='04bafabebda9b2ac06d5280b765200acc755e6a84450e8c0890529a5e030e33d'
+BASELINE=Path('/tmp/trend46_projection_recovery/BASELINE_RECOVERY.json')
+BASE_SHA='d496ea2a5fd551717e661c3c581426184d3fb4ecb78a4ebd553c680c721085e7'
+BASE='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50'
+SPECS=(('acfe',(20,60),(0,15)),('dse',(20,60),(35,50)),('dise',(20,40),(25,50)))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def names():return [BASE.replace('+mf100e50','+'+token+str(w)+'q'+str(q)+'+mf100e50')+suffix for suffix in ('+dv','') for token,ws,qs in SPECS for w in ws for q in qs]
+def stable(p):
+ s=Path(p).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+def validate(receipt_path,receipt_sha,output_root):
+ receipt_path=Path(receipt_path).resolve();out=Path(output_root).resolve()
+ if not receipt_sha or sha(receipt_path)!=receipt_sha:raise ValueError('explicit recovery receipt SHA required')
+ r=read(receipt_path)
+ assert r['status']=='RECOVERED_POSTPROCESS' and r['completed'] is True
+ assert out==Path(r['output_root']).resolve() and out.is_relative_to(Path('/tmp').resolve()) and out!=NATIVE.resolve()
+ assert not out.is_relative_to(Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend'))
+ cel=out/'docs/plany/trend/cel';assert cel==Path(r['derived_cel']).resolve()
+ assert r['new_actual_full17_trials']==r['new_point_calls']==r['save_series_calls']==0
+ assert r['original_actual_full17_trials']==24
+ for k in ('source_unchanged','input_state_exact','old_daily_bytes_exact','ledger_unchanged'):assert r[k] is True
+ assert sha(OLD_MF)==OLD_SHA and sha(BASELINE)==BASE_SHA
+ old=read(OLD_MF);baseline=read(BASELINE);failed=r['original_failed_run']
+ assert Path(failed['directory']).resolve()==NATIVE.resolve()
+ assert Path(failed['runtime_manifest_path']).resolve()==OLD_MF.resolve() and failed['runtime_manifest_sha256']==OLD_SHA
+ oldterm=NATIVE/'terminal_state.json';assert Path(failed['terminal_path']).resolve()==oldterm.resolve()
+ assert sha(oldterm)==failed['terminal_sha256']==baseline['files'][str(oldterm)]
+ t=read(oldterm);assert t['completed'] is False and t['frozen_before_after_exact'] is True and t['stage']=='run24' and t['runtime_manifest_sha256']==OLD_SHA
+ for p,h in baseline['files'].items():assert sha(p)==h,'failed-run provenance changed '+p
+ for p,h in old['frozen'].items():assert sha(p)==h,'old frozen source changed '+p
+ for p,e in old['precount_input_stat_after'].items():assert stable(p)==e,'old input stat drift '+p
+ ledger=NATIVE/'docs/plany/trend/cel/attempts46.jsonl'
+ assert Path(failed['ledger_path']).resolve()==ledger.resolve() and sha(ledger)==failed['ledger_sha256']
+ rows=[json.loads(line) for line in ledger.read_text().splitlines() if line.strip()]
+ expected=names();assert len(rows)==48 and [p['point_name'] for p in rows[::2]]==expected
+ assert [p['status'] for p in rows]==['started','completed']*24
+ assert all(rows[2*i]['point_name']==rows[2*i+1]['point_name'] for i in range(24))
+ assert set(r['native24'])==set(expected) and len(baseline['native24'])==24
+ files={str(receipt_path):receipt_sha,str(BASELINE):BASE_SHA,str(OLD_MF):OLD_SHA,str(oldterm):sha(oldterm),str(ledger):sha(ledger)}
+ for n in expected:
+  x=r['native24'][n];original=NATIVE/'docs/plany/trend/cel'/n/'daily.parquet';recovered=cel/n/'daily.parquet'
+  assert Path(x['original_path']).resolve()==original.resolve() and Path(x['recovered_path']).resolve()==recovered.resolve()
+  h=baseline['native24'][str(original)]
+  assert x['original_sha256']==x['recovered_sha256']==h==sha(original)==sha(recovered)
+  files[str(original)]=h;files[str(recovered)]=h
+ assert sha(cel/'attempts46.jsonl')==sha(ledger)
+ runtime=Path(r['recovery_runtime_manifest_path']).resolve();assert sha(runtime)==r['recovery_runtime_manifest_sha256']
+ fresh=read(runtime)
+ assert fresh['precount_input_stat_after']==old['precount_input_stat_after'] and fresh['precount_bounded_frames']==old['precount_bounded_frames']
+ assert r['source46_FILES_sha256']==fresh['source46_FILES_sha256']==old['source46_FILES_sha256']
+ for p,h in fresh['frozen'].items():assert sha(p)==h,'recovery frozen file drift '+p
+ terminal=Path(r['recovery_terminal_path']).resolve();assert terminal==out/'terminal_state.json' and sha(terminal)==r['recovery_terminal_sha256']
+ done=read(terminal)
+ assert done['completed'] is True and done['frozen_before_after_exact'] is True and done['stage']=='postprocess46' and done['kind']=='RECOVERED_POSTPROCESS'
+ assert done['runtime_manifest_sha256']==r['recovery_runtime_manifest_sha256'], 'terminal/manifest mismatch'
+ files[str(runtime)]=sha(runtime);files[str(terminal)]=sha(terminal);files[str(cel/'attempts46.jsonl')]=sha(ledger)
+ files.update(fresh['frozen']);files.update(baseline['files'])
+ oldreg=(NATIVE/'docs/plany/trend/cel/reestr.csv').read_bytes();newreg=(cel/'reestr.csv').read_bytes()
+ assert newreg.startswith(oldreg)
+ rr=list(csv.DictReader(io.StringIO(newreg.decode())))
+ assert len(rr)==2625 and [p['name'] for p in rr[-24:]]==expected
+ assert len(list(csv.DictReader(io.StringIO(oldreg.decode()))))==2601
+ return dict(kind='RECOVERED_POSTPROCESS',output_root=str(out),receipt_path=str(receipt_path),receipt_sha256=receipt_sha,
+             original_completed=False,native_completed_trials=24,new_financial_trials=0,files=files)

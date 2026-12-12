@@ -1,0 +1,106 @@
+{
+  "approved": true,
+  "authorized_by": "/root after actual canonical115, refresh/check and fresh2221 collection",
+  "changed_old_pins": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py": {
+      "before": "eaf5b0eebef790d59408e227451380f986ab1a1aaaad5eaf7752956dd33f3203",
+      "after": "c81722fdecfa3a2530c3844cba6667212f1856ebf45dfc81cbac15d92a4530db"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py": {
+      "before": "130705b8d8cf512d5c39cafb6d88d5507828aa38ab7a2efde8ce44e8a2049d9f",
+      "after": "20e810aac8788ec925ac45c6322ce9a5b428f262ecddcec2a02f5aacfa045bae"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py": {
+      "before": "09c83853fac9666ab6b907393d6907399ceaffe99e795c0c8f60d4a7da1468e1",
+      "after": "1246b653a6bf5bd4ebbd0c22d68c80548f55a2f5b448467eb6fc9317a7d192a2"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py": {
+      "before": "892c7d39af0ce50441084cf1f740c61509666641637a5584731fc4492b74486c",
+      "after": "20967c1e1c57b36881d85cad722f6df0a9487157b3b991e9e11e6036e55737e4"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py": {
+      "before": "d9d0d8dc8790a50cbe44a6b3828fc7d32ef4b05a2f4060bf922891f56f79733d",
+      "after": "946046e58bdbc431addbb5634de79642542ea630cbeffb974a0f7e39d1ea94e7"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_k.csv": {
+      "before": "eec984ca82de93b404ca5671ee286ad5999113b59aed958229e6024bf4aecfc3",
+      "after": "6b1005e465d335f9d01fd2a405606c5d41ffa02d24b24d1e85e8f18ead7ee07b"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_bd.csv": {
+      "before": "40a4cafc1636cb3b7cd57716480ea888c1abd302c5d48b002effa4a4ea5ba26d",
+      "after": "8a57e707e37e3f6f12774cf0f4fd418599ab80b100dc5461ab1f024266ecfb78"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": {
+      "before": "db6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af",
+      "after": "424c0b962ab74386a3f278bc4eef2e94210e44de9f8d1a88b22970e37b45a1ed"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": {
+      "before": "e3e292c8d5fe4a2e6502ddf4099093aeb9d7f5c07bc6d84b8ab852f0fd1fc5ef",
+      "after": "68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/propuska.csv": {
+      "before": "0a1df5d2f936276ad3962851bbe1dc1086300479530af619fab977fc2f877c9e",
+      "after": "523184e35a5a5166af056bf86f5962880bbe6c987b854abe3e0572183b2e91ab"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_dop.csv": {
+      "before": "3857e2e9ace53331c05bac50d281e7c241476f124399c33f0ef0b63f05761532",
+      "after": "418c21873b2c5abdc2dabf0df379fb048f1911e9a481fc8fe795d483d04511b6"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md": {
+      "before": "d3992f1f5f882eb907f19c3a6609af03b35c651b7acaf2921cd78cd3b852d2b8",
+      "after": "51f2410d6e13037182d80af270ddd3c54b3158d743d1a0bf3a7ed51a743d89b4"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md": {
+      "before": "15f366a100420e6e2ebf91291c28acc29e87c04533757d40c721b907c258f83d",
+      "after": "aec3f03cb5ffe2108ea917db85fbcb4acb8d4ef15cb22fbfba246dffe6ddd7ab"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md": {
+      "before": "f3487cbad52cc26d80decf9a501a3b54fe10d6765bdef63af396eeaff736c71f",
+      "after": "737a3036514a8233f957859a53d3a8a1aad5e38ab18ca387afb8ea486847a15e"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": {
+      "before": "db72366e1c7df96f8d9f07957c95b805b6186accc5e5114b326b6665c5b2b4ce",
+      "after": "e81fff7d3e9a6f3db6761e3c3d12e5156f2bead63a726a95bc0949a3d11e263f"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md": {
+      "before": "3f72064d1c11527e39b2b694ad7773ec4861999329d104ab7d8a057cec96d844",
+      "after": "b133ba2017af5cf7fb2d5c2581496f7c01e8b2b23dd697f59936548bb3ef1f22"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md": {
+      "before": "6277ddbbb75989b11b56f7f35ce1e89ea9601d73c35dc71b9dd20c4a19edb54a",
+      "after": "0561b41a94bf97e24dfc9a8448e5f1dd4ae1051c1e1857e0881bf6ef9bf64d76"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES45.md": {
+      "before": "a9ce06ac063d04b634f688acf255881df64010ba94030d7b69bb9ab23edbe54c",
+      "after": "ca856a14d99cb31f1bff658ae8048e198961fb02c36d1ad9941d222f59df47ab"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": {
+      "before": "f7d7a1bc92dc99653f4e9b0e45b58d00418bcf7cec3919e6f2d4d44f55406872",
+      "after": "35650af37965185d374e8e89909facfe39a0996fe3c7ee47d81d057c903d735b"
+    }
+  },
+  "actual_evidence": {
+    "/tmp/trend46_canonical_actual/TERMINAL.json": "0b17240c9bfb7882d69bc289ed43b2237ee66b05abc8b16a90443df5fae81a3a",
+    "/tmp/trend46_canonical_actual/REFRESH_RECEIPT.json": "4c960507ec730689856edbe9db4324ad13b18ca690d68a1aa73e6f2365481e50",
+    "/tmp/trend46_canonical_actual/canonical.xml": "f00e3830b8da2e3f32739158a3b6982c00703a3170c935d596e58a6786cac670",
+    "/tmp/trend46_canonical_actual/canonical.log": "399cca1621d7e90c0016c97461d5a5d56ab4cdbcf99c3d984c64e229d40f661a",
+    "/tmp/trend46_canonical_actual/primary_check.log": "4211a9c5961525c7f413ad7acd17a7c66ba108235d2984ad5069c496472e6284",
+    "/tmp/trend46_full/collection/collect.log": "de5e9b98771644e426050cfc97b01ec2825bef166d12fbfefb034f749caf6f8f",
+    "/tmp/trend46_full_peer/FINAL_REVIEW.json": "d1065b6c7c71d6bb648c1d4e16e78a8a52d37347251e86739d92d5ff35b97294",
+    "/tmp/trend46_progress/INSTALLATION_REVIEW.json": "c645b9f19c17c2cebb91c801af8edadd7463cbaf2514b73939e4b2fb074be66a"
+  },
+  "collection_exit_code": 0,
+  "refresh_exit_code": 0,
+  "canonical_fullcopy_exit_code": 0,
+  "primary_check_exit_code": 0,
+  "canonical_fullcopy_genuine46": true,
+  "historical_cap46": 126,
+  "current_preserved_gate": 126,
+  "changed_old_pin_review": {
+    "source5": "Exact independently reviewed SOURCE_PLAN46 approved changes; old other source/tests exact",
+    "registry": "Original2601 prefix plus exact24 genuine native46 rows; own independent child and parent e253 byteexact",
+    "public_csv_and_pass": "Historical125/126 completed and independently verified before predeclaration46; preserved current126 matches original frozen runtime04b and recovery",
+    "generated_reports": "Actual saved-only refresh code0; original17 primary report separate from legacy active-only compatibility report",
+    "manual_docs": "Committed45 closure and predeclared46 card plus actual progress only; no target or science change"
+  }
+}

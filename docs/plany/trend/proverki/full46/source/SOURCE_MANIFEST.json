@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_LEDGER_BINDING_FIXED_PENDING_INDEPENDENT_FINAL_PEER",
+  "files": {
+    "test_ledger_binding_valid.py": "850cbd87aa8da47e5fa50a0f10235b09c7b7b7e123c785fdb5ef5d1673386da7",
+    "prepare_full.py": "acac1afdaedc498d70d0701789b144689d0d3a4acf014c884b50ff38c7e9234a",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "d8cb58b1e5549df74304aef1ef353377e65a6696bd36b48e2848007076776776",
+    "LEDGER_BINDING_FINAL_GREEN.log": "68683c941f53fd55547c17b6a1b7a966702a2b51e89bd6832b00e772606b6b6e",
+    "PLAN.md": "08e5bbb3b1cb705a153bc1ee2cac64e587e8daf895fa6fe8d3b18446f7712562",
+    "LEDGER_BINDING_GREEN.log": "a71df3ef716cabe43ead70bd8311cda3aeadcb986bea501da0ea9262f31c3925",
+    "FAKE_CHECK.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17",
+    "FAKE_CHECK_AFTER_LEDGER.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17"
+  },
+  "expected_cases_after_integration": 2221,
+  "expected_test_files": 106,
+  "exact_old_skips": 4,
+  "actual_metadata_prepare_runs": 0,
+  "actual_test_runs": 0,
+  "ROOT_writes": 0,
+  "source_only_fakechecks": "8 passed,0.008s",
+  "ledger_binding_cases": "2 passed in0.06s",
+  "before_manifest_sha256": "e00ce34c0fe82cfafdb2c8048effe713fd078b350873af196f602dac6c897e72"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_INDEPENDENT_FULL46_SOURCE_AFTER_LEDGER_FIX",
+  "source_manifest_sha256": "fb96c546fd01a57b1d3be29b897ef67307e0028ba09d5281a63f5d1571d60b4f",
+  "prepare_sha256": "acac1afdaedc498d70d0701789b144689d0d3a4acf014c884b50ff38c7e9234a",
+  "driver_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+  "driver_byte_exact_old45": true,
+  "old_red": "1 failed in0.02s changedROOTledger accepted",
+  "current_peer_ledger_tests": "2 passed in0.05s",
+  "driver_fake_tests": "8 tests OK0.008s",
+  "wrapper_count_skip_criteria_unchanged": true,
+  "source_review": "recovery24native/root bytes+physical3wayledger bound;106/2221actualcollection andgenuinefullcopy/explicitapprovedoldpins mandatory;1246oldstats preserved;alloldtests byteexact;no oldfull success substitution",
+  "logs": {
+    "red.log": "3ddc3bd0ae1980bda667ebcae4d9a478f4e8e1c00d15740a41a765b00bf32a9f",
+    "green.log": "e8b12eb9c14e20ba6d6f42d6a6564099a0106363b2d2c716df325fb3a6e8b6f6",
+    "fake_driver.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17",
+    "metadata_wrong_testpath.log": "5c94196c27994b40e1b3a8828825c211f7ff1b8a5c1b95015e19bd89108bd853"
+  },
+  "metadata_path_refusal": "Initial independentgreen command typo named nonexistent test_ledger_binding_fake.py; zero tests, originaloutput preserved; corrected actualexistingvalidtest rerun2PASS",
+  "actual_facts_or_inventory_or_freeze": false,
+  "ROOT_writes": 0,
+  "actual_tests_or_models": 0,
+  "market_reads": 0
+}

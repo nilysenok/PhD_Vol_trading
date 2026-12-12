@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "stage": "run24",
+  "runtime_manifest_sha256": "04bafabebda9b2ac06d5280b765200acc755e6a84450e8c0890529a5e030e33d",
+  "source46_patch_sha256": "3b0a84b3a796e7a0aa6b6a14fe3bee9a02ad90ef594f0bd4684fb6bd32bf94a8",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/trend46_runtime_prepare/runner.py\", line 69, in main\n    exec(compile((HERE/'runtime_body.py').read_text(),str(HERE/'runtime_body.py'),'exec'),namespace)\n  File \"/private/tmp/trend46_runtime_prepare/runtime_body.py\", line 174, in <module>\n    new,stats,selection=RUN.run_krug46(bundle,rate,old,control['wr_orig'],ledger=ledger,series_sink=same_pass_sink)\n  File \"/tmp/trend46_impl/scripts/trend/cel_run46.py\", line 204, in run_krug46\n    df=R9.add_kal9(add_k46(pd.DataFrame(rows),previous)[R6.COLS6],previous)\n  File \"/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_run9.py\", line 108, in add_kal9\n    vals = KAL.kal_values(allr, KAL.dev_factor())\n  File \"/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_kal.py\", line 200, in dev_factor\n    return float(np.mean(dev_days() if days is None else days)) / 252 / DEV_YEARS\n  File \"/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_kal.py\", line 193, in dev_days\n    q = pd.read_parquet(d / \"daily.parquet\", columns=[\"ticker\"])\n  File \"/private/tmp/trend46_runtime_prepare/runtime_body.py\", line 54, in bounded\n    if not found_clock:raise ValueError('Reader returned no explicit supported clock')\nValueError: Reader returned no explicit supported clock\n",
+  "frozen_before_after_exact": true
+}

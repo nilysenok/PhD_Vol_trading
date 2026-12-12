@@ -1,0 +1,71 @@
+"""Independent SCIENCE46 scalar mathematics. No author46 source/imports."""
+import math
+import numpy as np
+BOUNDARY=np.datetime64('2015-01-20','D')
+
+def pair_ok(ticker,left,right,decision,include_current=False):
+    a,b,d=np.broadcast_arrays(np.asarray(left,'datetime64[D]'),np.asarray(right,'datetime64[D]'),np.asarray(decision,'datetime64[D]'))
+    if np.isnat(a).any() or np.isnat(b).any() or np.isnat(d).any():raise ValueError('missing pair date')
+    if ((a>d)|(b>d)).any() or (not include_current and ((a==d)|(b==d)).any()):raise ValueError('unavailable pair endpoint')
+    if ticker!='IRAO':return np.ones(a.shape,bool)
+    visible=BOUNDARY<=d if include_current else BOUNDARY<d
+    return ~visible|((a<BOUNDARY)==(b<BOUNDARY))
+
+def validate(db):
+    days=np.asarray(db.days,'datetime64[D]');n=len(days)
+    if np.isnat(days).any() or (np.diff(days)<=np.timedelta64(0,'D')).any():raise ValueError('own calendar invalid')
+    values=[np.asarray(getattr(db,k),float) for k in ('o','h','l','c')]
+    if any(v.shape!=(n,) or not np.isfinite(v).all() or not (v>0).all() for v in values):raise ValueError('OHLC shape/finite/positive')
+    o,h,l,c=values
+    if not ((l<=np.minimum(o,c))&(np.maximum(o,c)<=h)).all():raise ValueError('OHLC ordering')
+    return days,o,c
+
+def finite(values):
+    if not np.isfinite(np.asarray(values,float)).all():raise ValueError('nonfinite known arithmetic')
+
+def lag1(returns):
+    r=np.asarray(returns,float);finite(r)
+    if r.ndim!=1 or len(r)<2:raise ValueError('lag1 shape')
+    with np.errstate(over='raise',invalid='raise',divide='raise'):
+        x=r[:-1]-np.mean(r[:-1]);y=r[1:]-np.mean(r[1:])
+        xx=float(np.sum(x*x));yy=float(np.sum(y*y));xy=float(np.sum(x*y));finite([xx,yy,xy])
+        if xx==0 or yy==0:return float('nan')
+        den=math.sqrt(xx*yy);finite(den)
+        if den==0:raise ValueError('nonzero variance product underflow')
+        rho=xy/den;finite(rho);return rho
+
+def downside(returns):
+    r=np.asarray(returns,float);finite(r)
+    if r.ndim!=1 or not len(r):raise ValueError('downside shape')
+    if np.all(r==0):return .5
+    with np.errstate(over='raise',invalid='raise',divide='raise',under='ignore'):
+        den=float(np.sum(r*r));num=float(np.sum(np.minimum(r,0)**2));finite([den,num])
+        if den<=0:raise ValueError('nonzero returns square underflow')
+        result=num/den;finite(result);return result
+
+def disagreement(previous,opening,closing):
+    p,o,c=[np.asarray(x,float) for x in (previous,opening,closing)]
+    if p.ndim!=1 or not len(p) or p.shape!=o.shape or p.shape!=c.shape:raise ValueError('gap/body shape')
+    for a in (p,o,c):finite(a)
+    if not ((p>0)&(o>0)&(c>0)).all():raise ValueError('gap/body positive')
+    with np.errstate(over='raise',invalid='raise',divide='raise',under='ignore'):
+        # Validate declared logarithms but classify signs by price comparisons;
+        # no product or epsilon can erase tiny opposite movements.
+        finite(np.log(o/p));finite(np.log(c/o))
+    opposed=((o>p)&(c<o))|((o<p)&(c>o))
+    return float(np.sum(opposed)/len(p))
+
+def sample(db,ticker,kind,width,k,decision):
+    days,o,c=validate(db)
+    if width<2 or int(width)!=width or k>=len(c):raise ValueError('feature index/window')
+    if k<width:return float('nan'),'history'
+    j=np.arange(k-width+1,k+1)
+    if not pair_ok(ticker,days[j-1],days[j],decision).all():return float('nan'),'unit'
+    if kind=='C' and not pair_ok(ticker,days[j],days[j],decision).all():return float('nan'),'unit'
+    if kind=='C':return disagreement(c[j-1],o[j],c[j]),'known'
+    with np.errstate(over='raise',invalid='raise',divide='raise',under='ignore'):
+        r=np.log(c[j]/c[j-1]);finite(r)
+    if kind=='A':
+        v=lag1(r);return (v,'constant') if math.isnan(v) else (v,'known')
+    if kind=='B':return downside(r),'known'
+    raise ValueError('unknown declared family')

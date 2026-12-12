@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_READY_FULL_PRODUCER_TESTS_NOT_EXECUTED",
+  "first_oracle_freeze_sha256": "cc9bf3da445dde2fc6fc87a8f20e26dfd40a8d88a82676ca35856ae76f329ab3",
+  "files": {
+    "adapter46.py": "dfeca4028f7b5082a36c1f5b7e4b6af88ed19cc1859b19d8291768142ed5ef2b",
+    "fixtures46.py": "c37ccadc10ca1a0392bb19a7918fae4f6b300b2785d36ee1a072c4f234a61557",
+    "oracle46.py": "0a719dfe46fa28d97b66f8f79967ebcce64980cb10e8b92bd40d0248b07bbed6",
+    "test_trend_cel46_features.py": "47d036cc04b33860fe90b8fa406e916e0e1706065a066097eb099fe73aff8231",
+    "test_trend_cel46_grid_select.py": "a7aa53b4d2a2d1080352917f2ebbfa94d6de4346984d756eacc0a1b00dfb256c",
+    "test_trend_cel46_integration.py": "0d8d9f56452acccd4130c16bc3abe1fc41da1c0754904610390430f572a54312",
+    "test_trend_cel46_phase_shadow.py": "56e8f20c3bdcacfbc3bb6f0961560a8d9b748c488dcc37d6bf8e93e1704286e5",
+    "test_trend_cel46_storage.py": "9668fe412070b4c71df4496281539b5e5f2986e659d93f3ad9692b6bddc5f835",
+    "test_trend_cel46_units_execution.py": "80b5d9aaf3c6d594e422a9426fe5f977b7b9929cdbf066ec42e3782a78c29771"
+  },
+  "producer_source_read": false,
+  "api_only_review": {
+    "path": "/tmp/trend46_impl/API.md",
+    "sha256": "1e15d5a7a519ab4f204150c15d001634fd7701135765f312b737b182910234e3",
+    "after_oracle_first_freeze": true
+  },
+  "pure_run": "1 passed,21 deselected in0.20s (only own scalar test; no S fixture invoked)",
+  "financial_models": 0,
+  "ROOT_writes": 0,
+  "market_reads": 0,
+  "deferred_node": "test_fullcopy_open_svod_itog_and_check_without_ROOTwrites; mandatory after genuine development46 rows; no skip/namespace fallback",
+  "api_note": "parse_name tuple contract from unchanged public prior45 catalogue; no46 implementation read"
+}

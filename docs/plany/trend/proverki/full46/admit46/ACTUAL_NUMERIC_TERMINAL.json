@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_INDEPENDENT_TRAIN_NUMERIC_EXIT0",
+  "actual_session": "31233",
+  "actual_exit_code_collected": 0,
+  "result_path": "/tmp/trend46_admit/result.json",
+  "result_sha256": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655",
+  "verdict": "ADMIT DEVELOPMENT ONLY",
+  "candidate": "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "historical_cap": 126,
+  "current_gate_preservation": 126,
+  "max_diff": {
+    "P": 0.0,
+    "G": 0.0,
+    "Gn": 0.0,
+    "C": 8.673617379884035e-19,
+    "E": 0.0,
+    "M": 0.0,
+    "scale": 0.0
+  },
+  "leverage_max": 1.0,
+  "causal_prefix_max": 0.0,
+  "saved24_error": 4.705883682731837e-09,
+  "original_failed_native_completed": false,
+  "engineering_recovery": "RECOVERED_POSTPROCESS",
+  "new_financial_trials_by_postprocess": 0,
+  "public_gate_authorized": false,
+  "parent_repeat_pending": true
+}

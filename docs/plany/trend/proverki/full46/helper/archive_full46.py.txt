@@ -1,0 +1,129 @@
+"""Source-only until actual full46 terminal0 and separate parent archive GO.
+
+Stdlib receipts/XML/stat/hash validation; no tests, models or market decoding.
+Prepare in exclusive TMP, install only an exclusive new ROOT evidence folder.
+"""
+import argparse,hashlib,importlib.util,json,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+STAGE=Path('/tmp/trend46_full_archive_prepared')
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+TARGET=ROOT/'docs/plany/trend/proverki/full46'
+FULL=Path('/tmp/trend46_full');ACTUAL=Path('/tmp/trend46_full_actual')
+MF_SHA='a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66'
+DRIVER_SHA='e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6'
+ATTEST_SHA='d2b445e6f751b24c778f963670b38bc3ccdb03510c9c11223e01a7848d726979'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def write(p,x):
+ with p.open('x') as f:json.dump(x,f,indent=2);f.write('\n')
+def validate(session,code,parent_receipt,parent_sha):
+ assert session=='74908' and code==0,'actual parent74908 exit0 must first be collected'
+ assert sha(parent_receipt)==parent_sha
+ receipt=read(parent_receipt);assert receipt['exit_code']==0,'authentic parent tool exit0 receipt required'
+ assert sha(FULL/'MANIFEST.json')==MF_SHA and sha(FULL/'full_retry.py')==DRIVER_SHA
+ assert sha(HERE/'attest_full46.py')==ATTEST_SHA
+ spec=importlib.util.spec_from_file_location('archive_attest46',HERE/'attest_full46.py')
+ mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ proof,m=mod.attest(ACTUAL,session,code,current_exceptions=())
+ # Untruncated parent actual tool output must equal physical actual summary.
+ assert json.loads(receipt['output'])==read(ACTUAL/'TERMINAL.json')
+ assert proof['protected_count']==6363 and not proof['current_pin_exceptions']
+ assert proof['original_files']==106 and proof['unique_junit_cases']==2221
+ assert proof['three_actual_returncodes']==[0,0,0] and len(m['raw_input_stats'])==1246
+ return proof,m
+
+def sources(proof,m,parent_receipt):
+ pairs=[(FULL/'MANIFEST.json','MANIFEST.json'),(ACTUAL/'TERMINAL.json','TERMINAL.json'),
+ (ACTUAL/'PROCESS_TERMINALS.json','PROCESS_TERMINALS.json'),(ACTUAL/'prelaunch.json','prelaunch.json'),
+ (ACTUAL/'JOINED_HONEST.log','JOINED_HONEST.log'),(Path(parent_receipt),'parent/actual_tool_exit0_receipt.json'),
+ (FULL/'full_retry.py','driver/full_retry.py.txt'),(FULL/'prepare_full.py','driver/prepare_full.py.txt'),
+ (FULL/'SOURCE_MANIFEST.json','source/SOURCE_MANIFEST.json'),(FULL/'INVENTORY.json','inventory/INVENTORY.json'),
+ (FULL/'collection/nodeids2221.json','collection/nodeids2221.json'),(FULL/'collection/collect.log','collection/collect.log'),
+ (HERE/'attest_full46.py','helper/attest_full46.py.txt'),(Path(__file__),'helper/archive_full46.py.txt')]
+ for phase in m['phase_names']:
+  pairs.extend((ACTUAL/phase/n,phase+'/'+n) for n in ('junit.xml','pytest.log'))
+ # Mandatory helper-correction and source-peer RED/GREEN evidence, no price payloads.
+ evidence=[(Path('/tmp/trend46_tests'),'tests46',('ORACLE_FIRST_FREEZE.json','EXPECTED_BEFORE_API.json','HELPER_CORRECTIONS_AMENDMENT.json','READY_MANIFEST.json','TEST_FILES.sha256','HELPER_CORRECTIONS_GREEN.log')),
+ (Path('/tmp/trend46_tests/before_helper_corrections'),'tests46/before_helper_corrections',('oracle46.py','test_trend_cel46_phase_shadow.py','ORACLE_FIRST_FREEZE.json','EXPECTED_BEFORE_API.json','fixtures46.py','READY_MANIFEST.json','TEST_FILES.sha256','parent_failed_terminal.json','confirmed_red.log')),
+ (FULL/'before_ledger_binding','full_source/before_ledger_binding',('prepare_full.py','SOURCE_MANIFEST.json','test_physical_ledger.py','peer_red.log')),
+ (FULL,'full_source',('PLAN.md','fake_check.py','FAKE_CHECK.log','FAKE_CHECK_AFTER_LEDGER.log','LEDGER_BINDING_GREEN.log','LEDGER_BINDING_FINAL_GREEN.log','test_ledger_binding_valid.py')),
+ (Path('/tmp/trend46_full_peer'),'full_peer',('FINAL_REVIEW.json','test_physical_ledger.py','red.log')),
+ (Path('/tmp/trend46_postprocessed'),'recovery',('RECOVERY_RECEIPT.json','terminal_state.json','postprocess_detail.json')),
+ (Path('/tmp/trend46_run'),'recovery/original_failed_native24',('terminal_state.json',))]
+ for base,dest,names in evidence:
+  for n in names:pairs.append((base/n,dest+'/'+n+('.txt' if n.endswith('.py') else '')))
+ for name,digest in read('/tmp/trend46_tests/READY_MANIFEST.json')['files'].items():
+  assert sha(Path('/tmp/trend46_tests')/name)==sha(ROOT/'tests'/name)==digest
+  pairs.append((Path('/tmp/trend46_tests')/name,'tests46/current/'+name+'.txt'))
+ for name in ('green.log','fake_driver.log','metadata_wrong_testpath.log'):
+  pairs.append((Path('/tmp/trend46_full_peer')/name,'full_peer/'+name))
+ # Plain committed numerical evidence is required by public127, not just a tar.
+ admit=Path('/tmp/trend46_admit')
+ assert sha(admit/'result.json')==sha(admit/'parent_result.json')=='e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655'
+ assert sha(admit/'PINS.json')=='aa7eb58525d7f77e0472850f5583005b743e0c8969fdb69464b7a1a3c067ca4d'
+ assert sha(admit/'SOURCE_MANIFEST.json')=='b8bf2eb75f1f63df2d1ac03b9caaf3edee783490de82fa789afef7d35af8ca27'
+ for name in ('result.json','parent_result.json','PINS.json','ACTUAL_NUMERIC_TERMINAL.json','SOURCE_MANIFEST.json','INDEPENDENT_EXPECTATIONS_BEFORE_API.json','API_READ_RECORD.json','PLAN.md','actual_run.log'):
+  pairs.append((admit/name,'admit46/'+name))
+ for source in sorted(admit.glob('*.py')):
+  pairs.append((source,'admit46/source/'+source.name+'.txt'))
+ for name,digest in read(admit/'SOURCE_MANIFEST.json').items():
+  source=admit/name;assert source.resolve().is_relative_to(admit.resolve()) and sha(source)==digest
+  pairs.append((source,'admit46/source_history/'+name+('.txt' if name.endswith('.py') else '')))
+ recovery=read('/tmp/trend46_postprocessed/RECOVERY_RECEIPT.json')
+ ledger=Path(recovery['original_failed_run']['ledger_path'])
+ assert sha(ledger)==recovery['original_failed_run']['ledger_sha256']
+ pairs.append((ledger,'recovery/original_failed_native24/attempts46.jsonl'))
+ approval=m['actual_parent_approval'];pairs.append((Path(approval['path']),'parent/PARENT_APPROVAL.json'))
+ for i,(p,h) in enumerate(read(approval['path'])['actual_evidence'].items()):
+  assert sha(p)==h;pairs.append((Path(p),f'parent/evidence_{i:02d}_'+Path(p).name+('.txt' if p.endswith('.py') else '')))
+ assert len({n for _,n in pairs})==len(pairs)
+ assert all(p.is_file() for p,n in pairs)
+ assert all(not n.endswith('.py') and Path(n).suffix!='.parquet' for p,n in pairs)
+ for _,name in pairs:assert (TARGET/name).resolve().is_relative_to(TARGET.resolve())
+ return pairs
+
+def main():
+ ap=argparse.ArgumentParser();actions=ap.add_mutually_exclusive_group()
+ actions.add_argument('--prepare',action='store_true');actions.add_argument('--install',action='store_true')
+ ap.add_argument('--go',action='store_true');ap.add_argument('--parent-session');ap.add_argument('--parent-exit-code',type=int)
+ ap.add_argument('--parent-receipt',type=Path);ap.add_argument('--parent-receipt-sha');ap.add_argument('--plan-sha');a=ap.parse_args()
+ if not(a.prepare or a.install):print('SOURCE ONLY; actual74908exit0/tool receipt plus separate stage GO required');return
+ assert a.go and a.parent_receipt and a.parent_receipt_sha
+ assert not TARGET.exists(),'exclusive new full46 archive only'
+ proof,m=validate(a.parent_session,a.parent_exit_code,a.parent_receipt,a.parent_receipt_sha)
+ head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+ if a.prepare:
+  pairs=sources(proof,m,a.parent_receipt);STAGE.mkdir(exist_ok=False);files=STAGE/'files';files.mkdir();copies=[]
+  for source,name in pairs:
+   digest=sha(source);dest=files/name;dest.parent.mkdir(parents=True,exist_ok=True)
+   with dest.open('xb') as f:f.write(source.read_bytes())
+   assert sha(dest)==digest
+   copies.append(dict(source=str(source),staged=str(dest),target=str(TARGET/name),sha256=digest))
+  archiveproof=dict(status='PASS_AUTHENTIC_FULL46',manifest_sha256=MF_SHA,driver_sha256=DRIVER_SHA,parent_session='74908',parent_exit_code=0,
+    actual_tool_receipt_sha256=a.parent_receipt_sha,authentic_attestor=proof,market_payload_decodes=0,new_tests_or_models_executed=0,
+    ROOT_writes_during_prepare=0,terminal_target=str(TARGET/'TERMINAL.json'),source_policy='exact Python bytes archived inert as .py.txt; original paths and SHA retained')
+  write(files/'ARCHIVE_PROOF.json',archiveproof)
+  copies.append(dict(source=None,staged=str(files/'ARCHIVE_PROOF.json'),target=str(TARGET/'ARCHIVE_PROOF.json'),sha256=sha(files/'ARCHIVE_PROOF.json')))
+  plan=dict(expected_HEAD=head,manifest_sha256=MF_SHA,writer_sha256=sha(__file__),attestor_sha256=ATTEST_SHA,parent_receipt_sha256=a.parent_receipt_sha,copies=copies,terminal_sha256=sha(ACTUAL/'TERMINAL.json'))
+  write(STAGE/'INSTALL_PLAN.json',plan)
+  validate(a.parent_session,a.parent_exit_code,a.parent_receipt,a.parent_receipt_sha)
+  for c in copies:
+   assert sha(c['staged'])==c['sha256']
+   if c['source']:assert sha(c['source'])==c['sha256']
+  print('PASS TMP preparation only; planSHA',sha(STAGE/'INSTALL_PLAN.json'));return
+ assert a.plan_sha==sha(STAGE/'INSTALL_PLAN.json');plan=read(STAGE/'INSTALL_PLAN.json')
+ assert plan['expected_HEAD']==head and plan['writer_sha256']==sha(__file__) and plan['attestor_sha256']==ATTEST_SHA
+ assert plan['manifest_sha256']==MF_SHA and plan['terminal_sha256']==sha(ACTUAL/'TERMINAL.json') and plan['parent_receipt_sha256']==a.parent_receipt_sha
+ for c in plan['copies']:
+  p=Path(c['target']).resolve();assert p.is_relative_to(TARGET.resolve()) and not p.exists()
+  assert sha(c['staged'])==c['sha256']
+  if c['source']:assert sha(c['source'])==c['sha256']
+ TARGET.mkdir(exist_ok=False)
+ for c in plan['copies']:
+  p=Path(c['target']);p.parent.mkdir(parents=True,exist_ok=True)
+  with p.open('xb') as f:f.write(Path(c['staged']).read_bytes())
+  assert sha(p)==c['sha256']
+ validate(a.parent_session,a.parent_exit_code,a.parent_receipt,a.parent_receipt_sha)
+ print('PASS exact exclusive full46 archive',TARGET,'terminalSHA',sha(TARGET/'TERMINAL.json'))
+if __name__=='__main__':main()

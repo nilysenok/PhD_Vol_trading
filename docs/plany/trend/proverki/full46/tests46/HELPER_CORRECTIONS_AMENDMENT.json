@@ -1,0 +1,45 @@
+{
+  "kind": "EXPLICIT_TEST_HELPER_CORRECTNESS_AMENDMENT_AFTER_FIRST_FREEZE",
+  "original_freeze": {
+    "path": "/tmp/trend46_tests/ORACLE_FIRST_FREEZE.json",
+    "sha256": "cc9bf3da445dde2fc6fc87a8f20e26dfd40a8d88a82676ca35856ae76f329ab3",
+    "old_oracle_resolved_snapshot": "/tmp/trend46_tests/before_helper_corrections/oracle46.py"
+  },
+  "historical_snapshots": {
+    "confirmed_red.log": "30ee65f78a90ff63da45a8ff57b4240ae19bd3dc4234a5dc165cc1338bb6eefa",
+    "oracle46.py": "0a719dfe46fa28d97b66f8f79967ebcce64980cb10e8b92bd40d0248b07bbed6",
+    "READY_MANIFEST.json": "5014ac644893665b9e70795fd6b69642c00f4c2784fe17674a186f0f1e2315d2",
+    "EXPECTED_BEFORE_API.json": "2133d11f93bb385ea8247ed9fa1fbd966c0073be6c44c54658e3ea4e886720e9",
+    "parent_failed_terminal.json": "b638c7f7b30ffd6781e7fde24d524c9233732f6d7b3df23d83311b9bc201c478",
+    "TEST_FILES.sha256": "29df8c572fbd6ad71e0c9e9d9b6c87fae64042bcacc4202fd041dc107c49e07b",
+    "test_trend_cel46_phase_shadow.py": "56e8f20c3bdcacfbc3bb6f0961560a8d9b748c488dcc37d6bf8e93e1704286e5",
+    "fixtures46.py": "c37ccadc10ca1a0392bb19a7918fae4f6b300b2785d36ee1a072c4f234a61557",
+    "ORACLE_FIRST_FREEZE.json": "cc9bf3da445dde2fc6fc87a8f20e26dfd40a8d88a82676ca35856ae76f329ab3"
+  },
+  "changes": [
+    {
+      "file": "oracle46.py",
+      "before_sha256": "0a719dfe46fa28d97b66f8f79967ebcce64980cb10e8b92bd40d0248b07bbed6",
+      "after_sha256": "d2ef025aa9eec7b6498983ffaffcaab891f587fde52deb6fb244ed54a5b2dc02",
+      "scope": "Only undefined copied valid_prices name corrected to intended existing prices; same strict positivity/finiteness/shape check; no money formulas or expectations changed"
+    },
+    {
+      "file": "test_trend_cel46_phase_shadow.py",
+      "before_sha256": "56e8f20c3bdcacfbc3bb6f0961560a8d9b748c488dcc37d6bf8e93e1704286e5",
+      "after_sha256": "032f48649345b54981ee6a14523d4bca7327cc24a0664528bddfb159ae080957",
+      "scope": "Only missing quality attributes use getattr empty default; exact C02 name/N3/WPA504/p50 and no quality overlays assertions retained"
+    }
+  ],
+  "unchanged_expected_and_fixtures": {
+    "EXPECTED_BEFORE_API.json": "2133d11f93bb385ea8247ed9fa1fbd966c0073be6c44c54658e3ea4e886720e9",
+    "fixtures46.py": "c37ccadc10ca1a0392bb19a7918fae4f6b300b2785d36ee1a072c4f234a61557"
+  },
+  "red": "2 failed in1.25s; confirms parent2failed/112passed",
+  "green": "114 passed,1 deselected in14.57s; genuine fullcopy mandatory later",
+  "green_log_sha256": "55ebfa50b076d1b86e3440f0792e566451b0a9aea373ba1a5922a15d8606c8fe",
+  "direct_money_runtime": "PASS analytical log/cost/next/positions/entry plus invalid prices; no producer import",
+  "producer_source_changed": false,
+  "root_writes": 0,
+  "actual_market_reads": 0,
+  "actual_financial_models": 0
+}

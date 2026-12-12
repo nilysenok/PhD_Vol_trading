@@ -1,0 +1,140 @@
+"""Prepared stdlib evidence validator; never imports or launches the full wrapper."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+PACKET=Path('/tmp/trend46_full')
+MANIFEST_SHA='a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66'
+WRAPPER_SHA='e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6'
+EXPECTED_OUTPUT=Path('/tmp/trend46_full_actual')
+PHASES=['serial_pereschet','shard1','shard2']
+RF_PATHS=Path('/tmp/trend_rf_boundary_review/exact_csv_paths.txt')
+RF_PATHS_SHA='194a57e09be7af5e9a09b2a069c4996b5d96e3a012f8fc376e14d8a71b8bd72d'
+RF_CERT=Path('/tmp/trend_rf_boundary_review/current_ranges_v2.json')
+RF_CERT_SHA='66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8'
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+
+def canonical(rows):
+    return sorted(json.dumps(r,sort_keys=True,ensure_ascii=False) for r in rows)
+
+
+def attest(output,session,wrapper_exit_code,current_exceptions=()):
+    assert wrapper_exit_code==0 and str(session)=='74908', 'actual root wrapper74908 terminal0 required'
+    output=Path(output).resolve()
+    assert output==EXPECTED_OUTPUT.resolve(), 'unexpected full retry output directory'
+    manifest_path=PACKET/'MANIFEST.json'
+    assert sha(manifest_path)==MANIFEST_SHA and sha(PACKET/'full_retry.py')==WRAPPER_SHA
+    m=json.loads(manifest_path.read_text())
+    root=Path(m['root'])
+    assert m['phase_names']==PHASES
+    assert m['expected_original_tests']==2221 and m['expected_existing_skips']==4
+    assert len(m['protected'])==6363
+    files=sorted(str(p.relative_to(root)) for p in (root/'tests').glob('test_trend_*.py'))
+    specs=[m['serial_phase'],*m['shards']]
+    assert len(specs)==3 and specs[0]['files']==['tests/test_trend_pereschet.py']
+    assert [len(x['files']) for x in specs]==[1,47,58]
+    assigned=[p for spec in specs for p in spec['files']]
+    assert len(files)==106 and sorted(assigned)==files==m['all_files']
+    assert len(set(assigned))==106
+    terminal=json.loads((output/'TERMINAL.json').read_text())
+    processes=json.loads((output/'PROCESS_TERMINALS.json').read_text())
+    assert json.loads((output/'prelaunch.json').read_text())==m
+    for data in (terminal,processes):
+        assert data['phase_names']==PHASES and data['phase_status']==['finished']*3
+        assert data['actual_returncodes']==[0,0,0], 'all three actual pytest exits must be0'
+    assert terminal['commands']==processes['commands']
+    assert terminal['manifest_sha256']==MANIFEST_SHA
+    for key in ('success','complete_coverage','unique_caseids','junit_zero_failures_errors',
+                'exact_expected_skip_cases','original_full_file_glob_exact',
+                'source_data_tests_hashes_after_exact'):
+        assert terminal[key] is True, 'full terminal condition failed: '+key
+    assert terminal['failures']==terminal['errors']==0
+    assert terminal['total_tests']==terminal['expected_tests']==2221 and terminal['skipped']==4
+    assert terminal['integrity']=={'full_glob_files':106,'partition_disjoint_complete':True,
+                                  'protected_files':6363,'doc_refresh_complete':True}
+    allcases=[];suites=[];proof_paths=[manifest_path,PACKET/'full_retry.py',
+        output/'TERMINAL.json',output/'PROCESS_TERMINALS.json',output/'prelaunch.json',
+        output/'JOINED_HONEST.log']
+    observed_modules=set()
+    for i,(name,spec) in enumerate(zip(PHASES,specs)):
+        folder=output/name
+        cmd=processes['commands'][i]
+        assert isinstance(cmd,list) and cmd[0]
+        expected=['-m','pytest',*spec['files'],'-q','--durations=0',
+                  '--junitxml='+str(folder/'junit.xml'),'--basetemp='+str(folder/'basetemp'),
+                  '-o','cache_dir='+str(folder/'pytest_cache')]
+        assert cmd[1:]==expected, 'phase command/deselection changed'
+        tree=ET.parse(folder/'junit.xml');cases=list(tree.iter('testcase'))
+        suite={'phase':name,'tests':len(cases),
+               'failures':sum(e.find('failure') is not None for e in cases),
+               'errors':sum(e.find('error') is not None for e in cases),
+               'skipped':sum(e.find('skipped') is not None for e in cases)}
+        suites.append(suite);allcases.extend(cases)
+        modules={p[:-3].replace('/','.') for p in spec['files']}
+        for case in cases:
+            classname=case.get('classname','')
+            matching=[p for p in modules if classname==p or classname.startswith(p+'.')]
+            assert len(matching)==1, 'JUnit case outside assigned file partition'
+            observed_modules.add(matching[0])
+        proof_paths.extend((folder/'junit.xml',folder/'pytest.log'))
+    ids=[(e.get('classname'),e.get('name')) for e in allcases]
+    assert len(ids)==len(set(ids))==2221 and all(all(x for x in key) for key in ids)
+    assert len(observed_modules)==106 and suites==terminal['suites']
+    assert all(s['failures']==s['errors']==0 for s in suites)
+    skips=[{'classname':e.get('classname'),'name':e.get('name'),
+            'type':s.get('type'),'message':s.get('message')}
+           for e in allcases for s in e.findall('skipped')]
+    assert len(skips)==4 and canonical(skips)==canonical(m['expected_skip_cases'])
+    assert canonical(skips)==canonical(terminal['observed_skip_cases'])
+    assert sha(m['doc_refresh']['path'])==m['doc_refresh']['after_sha256']
+    for path,h in m['harness'].items():assert sha(path)==h, 'full harness pin changed: '+path
+    for key,value in m['frozen_env'].items():assert os.environ.get(key)==value
+    assert sha(RF_PATHS)==RF_PATHS_SHA and sha(RF_CERT)==RF_CERT_SHA
+    rf_paths=RF_PATHS.read_text().splitlines()
+    rf_base=root/'moex_volatility/results/final/strategies/msp'
+    rf_dirs=('perstrat_daily_returns','extended_daily_returns','bcd_extended_daily_returns')
+    rf_actual=sorted(str(p) for d in rf_dirs for p in (rf_base/d).glob('*.csv'))
+    assert len(rf_paths)==len(set(rf_paths))==1240 and rf_actual==sorted(rf_paths), 'RF inventory changed'
+    assert set(rf_paths)<=set(m['raw_input_stats']), 'RF inventory missing full stat pins'
+    cert=json.loads(RF_CERT.read_text())
+    assert len(cert['files'])==1240 and {r['path'] for r in cert['files']}==set(rf_paths)
+    for row in cert['files']:
+        stat=row['stable_stat']
+        expected={'size':stat['st_size'],'mtime_ns':stat['st_mtime_ns'],
+                  'ctime_ns':stat['st_ctime_ns'],'inode':stat['st_ino'],'device':stat['st_dev']}
+        assert m['raw_input_stats'][row['path']]==expected, 'RF certificate/full stat mismatch'
+    proof_paths.extend((RF_PATHS,RF_CERT))
+    assert len(m['raw_input_stats'])==1246, 'raw stat inventory count changed'
+    for path,expected in m['raw_input_stats'].items():
+        st=Path(path).stat()
+        actual={'size':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns,
+                'inode':st.st_ino,'device':st.st_dev}
+        assert actual==expected, 'raw input stat drift'
+    exemptions=set(map(str,current_exceptions))
+    bad=[p for p,h in m['protected'].items() if p not in exemptions and sha(p)!=h]
+    assert not bad, 'full protected snapshot changed: '+str(bad)
+    proof_hashes={str(p):sha(p) for p in proof_paths}
+    failed_log=Path('/tmp/trend43_full_pytest.log')
+    failed_diag=json.loads(Path('/tmp/trend43_full_retry_prepare/DIAGNOSTIC.json').read_text())
+    assert sha(failed_log)==failed_diag['full_log_sha256']
+    proof_hashes[str(failed_log)]=sha(failed_log)
+    return {'kind':'three-phase full retry, not one pytest process',
+            'actual_wrapper_session_supplied_by_parent':str(session),
+            'actual_wrapper_exit_code_supplied_by_parent':wrapper_exit_code,
+            'manifest_sha256':MANIFEST_SHA,'wrapper_sha256':WRAPPER_SHA,
+            'three_actual_returncodes':[0,0,0],'original_files':106,'unique_junit_cases':2221,
+            'exact_existing_skips':skips,'failures':0,'errors':0,
+            'protected_count':6363,'current_pin_exceptions':sorted(exemptions),
+            'proof_file_sha256':proof_hashes,
+            'failed_original_full':{'session':53691,'actual_exit_code':1,
+                'passed':1811,'failed':1,'skipped':4,'accepted_as_full_success':False,
+                'log':'/tmp/trend43_full_pytest.log'}},m

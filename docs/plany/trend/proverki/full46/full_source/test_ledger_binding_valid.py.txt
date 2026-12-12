@@ -1,0 +1,23 @@
+"""AST fake only: physical native/recovered/ROOT ledger must bind receipt."""
+import ast,hashlib,json
+from pathlib import Path
+import pytest
+SOURCE=Path('/tmp/trend46_full/prepare_full.py')
+def test_exact_three_physical_ledgers_match_authenticated_receipt(tmp_path):
+ tree=ast.parse(SOURCE.read_text());fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='facts')
+ start=next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assert) and ast.unparse(n.test)=='sha(RECOVERY) == recovery_sha')
+ end=next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assert) and 'sha(source_plan)' in ast.unparse(n.test))
+ block=fn.body[start:end]
+ root=tmp_path/'root';old=tmp_path/'native';new=tmp_path/'recovered'
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def put(p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);return sha(p)
+ ledger=b'{"status":"started"}\n';orig=old/'attempts46.jsonl';put(orig,ledger);put(new/'attempts46.jsonl',ledger);put(root/'docs/plany/trend/cel/attempts46.jsonl',ledger)
+ native={}
+ for i in range(24):
+  n='point'+str(i);a=old/n/'daily.parquet';b=new/n/'daily.parquet';h=put(a,b'FAKE NATIVE NOT PRICES');put(b,b'FAKE NATIVE NOT PRICES');put(root/'docs/plany/trend/cel'/n/'daily.parquet',b'FAKE NATIVE NOT PRICES')
+  native[n]=dict(original_path=str(a),recovered_path=str(b),original_sha256=h,recovered_sha256=h)
+ put(new/'reestr.csv',b'FAKE REGISTRY');put(root/'docs/plany/trend/cel/reestr.csv',b'FAKE REGISTRY')
+ r=dict(status='RECOVERED_POSTPROCESS',completed=True,original_actual_full17_trials=24,new_actual_full17_trials=0,new_point_calls=0,save_series_calls=0,registry_rows=2625,total_unique_attempts=2705,source_unchanged=True,input_state_exact=True,old_daily_bytes_exact=True,ledger_unchanged=True,native24=native,derived_cel=str(new),original_failed_run=dict(ledger_path=str(orig),ledger_sha256=sha(orig)))
+ receipt=tmp_path/'receipt.json';put(receipt,json.dumps(r).encode())
+ ctx=dict(sha=sha,read=lambda p:json.loads(Path(p).read_text()),RECOVERY=receipt,recovery_sha=sha(receipt),ROOT=root,Path=Path)
+ exec(compile(ast.Module(body=block,type_ignores=[]),str(SOURCE),'exec'),ctx)

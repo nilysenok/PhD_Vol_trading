@@ -1,0 +1,52 @@
+"""Synthetic metadata only: fake native bytes, never market/real receipt reads."""
+import csv,hashlib,io,json
+from pathlib import Path
+import pytest
+import recovery_meta46 as R
+
+def dump(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v));return R.sha(p)
+def register(names):
+ s=io.StringIO();w=csv.writer(s);w.writerow(['num','name']);w.writerows((i+1,n) for i,n in enumerate(names));return s.getvalue().encode()
+
+def fixture(tmp,monkeypatch):
+ native=tmp/'native';out=tmp/'recovered';oldmf=tmp/'oldmf.json';baseline=tmp/'baseline.json';cel=native/'docs/plany/trend/cel';newcel=out/'docs/plany/trend/cel'
+ monkeypatch.setattr(R,'NATIVE',native);monkeypatch.setattr(R,'OLD_MF',oldmf);monkeypatch.setattr(R,'BASELINE',baseline)
+ source=tmp/'unchanged_source.txt';source.write_text('source')
+ old=dict(frozen={str(source):R.sha(source)},precount_input_stat_after={str(source):R.stable(source)},precount_bounded_frames={'fake':'frame'},source46_FILES_sha256='fixedFILES')
+ oldh=dump(oldmf,old);monkeypatch.setattr(R,'OLD_SHA',oldh)
+ dump(native/'terminal_state.json',dict(completed=False,frozen_before_after_exact=True,stage='run24',runtime_manifest_sha256=oldh))
+ expected=R.names();ledger=cel/'attempts46.jsonl';ledger.parent.mkdir(parents=True,exist_ok=True)
+ rows=[dict(point_name=n,status=status) for n in expected for status in ('started','completed')]
+ ledger.write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
+ newcel.mkdir(parents=True);(newcel/'attempts46.jsonl').write_bytes(ledger.read_bytes())
+ previous=register(['old'+str(i) for i in range(2601)]);(cel/'reestr.csv').write_bytes(previous)
+ appended=io.StringIO();csv.writer(appended).writerows((2602+i,n) for i,n in enumerate(expected));(newcel/'reestr.csv').write_bytes(previous+appended.getvalue().encode())
+ nmap={};oldbytes={}
+ for n in expected:
+  a=cel/n/'daily.parquet';b=newcel/n/'daily.parquet';a.parent.mkdir(parents=True);b.parent.mkdir(parents=True);a.write_bytes(('FAKE NATIVE NOT PARQUET '+n).encode());b.write_bytes(a.read_bytes());h=R.sha(a)
+  oldbytes[str(a)]=h;nmap[n]=dict(original_path=str(a),original_sha256=h,recovered_path=str(b),recovered_sha256=h)
+ bh=dump(baseline,dict(files={str(native/'terminal_state.json'):R.sha(native/'terminal_state.json'),str(ledger):R.sha(ledger)},native24=oldbytes));monkeypatch.setattr(R,'BASE_SHA',bh)
+ newmf=tmp/'newmf.json';newh=dump(newmf,old)
+ term=out/'terminal_state.json';th=dump(term,dict(completed=True,frozen_before_after_exact=True,stage='postprocess46',kind='RECOVERED_POSTPROCESS',runtime_manifest_sha256=newh))
+ receipt=tmp/'receipt.json';data=dict(status='RECOVERED_POSTPROCESS',completed=True,output_root=str(out),derived_cel=str(newcel),new_actual_full17_trials=0,new_point_calls=0,save_series_calls=0,original_actual_full17_trials=24,source_unchanged=True,input_state_exact=True,old_daily_bytes_exact=True,ledger_unchanged=True,source46_FILES_sha256='fixedFILES',
+ original_failed_run=dict(directory=str(native),terminal_path=str(native/'terminal_state.json'),terminal_sha256=R.sha(native/'terminal_state.json'),runtime_manifest_path=str(oldmf),runtime_manifest_sha256=oldh,ledger_path=str(ledger),ledger_sha256=R.sha(ledger)),native24=nmap,recovery_runtime_manifest_path=str(newmf),recovery_runtime_manifest_sha256=newh,recovery_terminal_path=str(term),recovery_terminal_sha256=th)
+ dump(receipt,data);return receipt,out,data
+
+@pytest.mark.parametrize('poison',[None,'rewritten_old_success','wrong_output','native_changed','new_calls','new_input','missing_native','ledger_changed','terminal_other_mf'])
+def test_explicit_recovery_metadata(tmp_path,monkeypatch,poison):
+ receipt,out,d=fixture(tmp_path,monkeypatch)
+ if poison=='rewritten_old_success':
+  p=Path(d['original_failed_run']['terminal_path']);x=json.loads(p.read_text());x['completed']=True;dump(p,x)
+ elif poison=='wrong_output':out=tmp_path/'other'
+ elif poison=='native_changed':Path(next(iter(d['native24'].values()))['original_path']).write_text('changed')
+ elif poison=='new_calls':d['new_point_calls']=1;dump(receipt,d)
+ elif poison=='new_input':
+  p=Path(d['recovery_runtime_manifest_path']);x=json.loads(p.read_text());x['precount_bounded_frames']={'fake':'DIFFERENT'};d['recovery_runtime_manifest_sha256']=dump(p,x);dump(receipt,d)
+ elif poison=='missing_native':d['native24'].pop(next(iter(d['native24'])));dump(receipt,d)
+ elif poison=='ledger_changed':(out/'docs/plany/trend/cel/attempts46.jsonl').write_text('')
+ elif poison=='terminal_other_mf':
+  p=Path(d['recovery_terminal_path']);x=json.loads(p.read_text());x['runtime_manifest_sha256']='other';d['recovery_terminal_sha256']=dump(p,x);dump(receipt,d)
+ if poison:
+  with pytest.raises((AssertionError,ValueError)):R.validate(receipt,R.sha(receipt),out)
+ else:
+  result=R.validate(receipt,R.sha(receipt),out);assert result['original_completed'] is False and result['native_completed_trials']==24 and result['new_financial_trials']==0

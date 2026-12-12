@@ -1,0 +1,76 @@
+{
+  "A_positive": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "A_positive_rho": 1,
+  "A_negative": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "A_negative_rho": -1,
+  "A_constant": "UNKNOWN",
+  "B_cases": [
+    [
+      [
+        1,
+        -1
+      ],
+      0.5
+    ],
+    [
+      [
+        1,
+        -2
+      ],
+      0.8
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2
+      ],
+      1
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      0.5
+    ]
+  ],
+  "C_gapbody": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "C_fraction": 0.5,
+  "grid_size": 24,
+  "degree": 2,
+  "unknown_precedes_flat_convention": true
+}

@@ -28,6 +28,9 @@ import cel_sel27 as S27  # noqa: E402
 
 def scores25(mk, pt, f):
     """Счёт ранга в день f: `chW` (среднее мест `hhW` и доходности за 63 сессии) при pt.ch, иначе `hhW` круга 24; точки круга 26 с `cm` / `cr` — `cel_sel26.scores26`."""
+    if getattr(pt, "q46_kind", ""):
+        import cel_sel46
+        return cel_sel46.scores46(mk, pt, f)
     if getattr(pt, "q45_kind", ""):
         import cel_sel45
         return cel_sel45.scores45(mk, pt, f)
@@ -61,7 +64,10 @@ def review25(mk, pt, cache=None):
     nq, wp = getattr(pt, "nq", 0), None                                                                       # Л59: точки круга 27 с условием `nP` — вместо `aW` (`cel_sel27.near_ok`)
     if getattr(pt, "wp", 0):                                                                                  # Л70: точки круга 37 с `wpa252` / `wpr252` — показатель по доле прибыльных дней сигнала (`cel_sel37`)
         import cel_sel37
-        if getattr(pt, "q45_kind", ""):
+        if getattr(pt, "q46_kind", ""):
+            import cel_sel46
+            wp = cel_sel46.wp_series46(mk, pt, cache)
+        elif getattr(pt, "q45_kind", ""):
             import cel_sel45
             wp = cel_sel45.wp_series45(mk, pt, cache)
         elif getattr(pt, "q44_kind", ""):
@@ -77,7 +83,12 @@ def review25(mk, pt, cache=None):
         else:
             v = cel_sel37.wp_values(wp, f) if wp is not None else None
         unit = None
-        if getattr(pt, "q45_kind", ""):
+        if getattr(pt, "q46_kind", ""):
+            import cel_sel46
+            import cel_unit44
+            unit = cel_unit44.review_quality44(mk, pt, f, wp)
+            score = cel_sel46.scores46(mk, pt, f, unit['level'])
+        elif getattr(pt, "q45_kind", ""):
             import cel_sel45
             import cel_unit44
             unit = cel_unit44.review_quality44(mk, pt, f, wp)
@@ -149,6 +160,9 @@ def held_grid25(mk, pt, cache=None):
     if getattr(pt, "q45_kind", ""):
         import cel_sel45
         bs = cel_sel45.filter_states(mk, pt, bs, cache)
+    if getattr(pt, "q46_kind", ""):
+        import cel_sel46
+        bs = cel_sel46.filter_states(mk, pt, bs, cache)
     tk = [t for t in D.TICKERS if t in bs]
     keys = {t: S12.bar_keys(mk.bars[pt.tf][t]) for t in tk}
     grid = np.unique(np.concatenate([keys[t] for t in tk]))
@@ -177,7 +191,7 @@ def positions25(mk, pt, cache=None):
         p = p * cel_sel37.keep37(mk, pt, tk, grid, cache)
     S12.check_leverage(p)
     result = {t: p[np.searchsorted(grid, keys[t]), D.TICKERS.index(t)] for t in tk}
-    if getattr(pt, "q44_kind", "") or getattr(pt, "q45_kind", ""):
+    if getattr(pt, "q44_kind", "") or getattr(pt, "q45_kind", "") or getattr(pt, "q46_kind", ""):
         import cel_sel44
         import cel_unit44
         for t, actual in result.items():

@@ -1,0 +1,27 @@
+"""Exclusive metadata freeze AFTER genuine completed46 run24; no price payload."""
+import argparse,csv,hashlib,io,json
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');RUN=Path('/tmp/trend46_run')
+GATE_SHA='68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697'
+REG_SHA='db6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');a=p.parse_args()
+ if not a.go:raise PermissionError('parent metadata freeze GO required AFTER genuine24')
+ dest=HERE/'PINS.json';assert not dest.exists(),'no overwrite of earlier proof'
+ terminal=json.loads((RUN/'terminal_state.json').read_text());result=json.loads((RUN/'result.json').read_text())
+ assert terminal['completed'] and terminal['frozen_before_after_exact'] and terminal['stage']=='run24'
+ assert result['rows']==24 and result['cap46']==126 and result['unit_policy']=='44.1-pairwise-used-scalar-v1'
+ reg=ROOT/'docs/plany/trend/cel/reestr.csv';gate=ROOT/'docs/plany/trend/cel/vorota.csv'
+ assert sha(reg)==REG_SHA and sha(gate)==GATE_SHA
+ gates=list(csv.DictReader(io.StringIO(gate.read_text())));assert len(gates)==126 and [int(r['num']) for r in gates]==list(range(1,127))
+ paths=list((ROOT/'scripts/trend').glob('*.py'))+list(HERE.glob('*.py'))
+ paths += [RUN/'terminal_state.json',RUN/'result.json',reg,gate,RUN/'docs/plany/trend/cel/reestr.csv',RUN/'docs/plany/trend/cel/selection46.csv',RUN/'docs/plany/trend/cel/control46.json',RUN/'docs/plany/trend/cel/attempts46.jsonl',Path('/tmp/trend43_precount/result/result.json')]
+ paths += list((RUN/'docs/plany/trend/cel').glob('*/daily.parquet'))
+ paths += [ROOT/'docs/plany/trend'/n for n in ('CEL_KARTOCHKA.md','GATES46.md','zadaniya/L79_cel_krug46.md')]
+ data=dict(status='metadata freeze AFTER actual46run24',historical_cap=126,current_gate_preservation=126,
+           gate_sha256=GATE_SHA,registry_sha256=REG_SHA,
+           frozen_historical_names=[dict(num=int(r['num']),s3=r['s3'],s4=r['s4']) for r in gates],files={str(p):sha(p) for p in paths})
+ with dest.open('x') as out:out.write(json.dumps(data,indent=2)+'\n')
+ print('metadata-only exclusive freeze',sha(dest))
+if __name__=='__main__':main()

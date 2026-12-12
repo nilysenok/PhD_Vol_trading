@@ -1,0 +1,10 @@
+{
+  "status": "INDEPENDENT_EXPECTATIONS_FROZEN_BEFORE_PRODUCER46_SOURCE_OR_API_ADAPTATION",
+  "created_utc": "2026-12-12T15:46:16.472612+00:00",
+  "producer46_source_read": false,
+  "files": {
+    "oracle46.py": "0a719dfe46fa28d97b66f8f79967ebcce64980cb10e8b92bd40d0248b07bbed6",
+    "fixtures46.py": "c37ccadc10ca1a0392bb19a7918fae4f6b300b2785d36ee1a072c4f234a61557",
+    "EXPECTED_BEFORE_API.json": "2133d11f93bb385ea8247ed9fa1fbd966c0073be6c44c54658e3ea4e886720e9"
+  }
+}

@@ -1,0 +1,58 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_shadow_unchanged_C02_N3_p50_all_families _________________
+
+G = <module 'cel_grid46' from '/private/tmp/trend46_impl/scripts/trend/cel_grid46.py'>
+S = <module 'cel_sel46' from '/private/tmp/trend46_impl/scripts/trend/cel_sel46.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b839fa0>
+
+    def test_shadow_unchanged_C02_N3_p50_all_families(G,S,monkeypatch):
+     calls=[];old=module('cel_sel37');marker={}
+     def spy(mk,p,cache=None):
+      assert p.name==O.C02 and p.o('top')==3 and p.wp_win==504 and p.wp_level_pct==50
+      assert not getattr(p,'q46_kind','') and not p.q45_kind and not p.q44_kind
+      calls.append(p);return marker
+     monkeypatch.setattr(old,'wp_series',spy)
+>    for p in G.dv_points():assert S.shadow_descriptor(p).name==O.C02 and S.wp_series46(object(),p,{}) is marker
+
+/tmp/trend46_tests/test_trend_cel46_phase_shadow.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend46_impl/scripts/trend/cel_sel46.py:17: in wp_series46
+    def wp_series46(mk,pt,cache=None):return S37.wp_series(mk,shadow_descriptor(pt),cache)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mk = <object object at 0x10bd07d70>
+p = P38(name='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv', strat='S4', fam='G8C', base='S4-H4-p40-m3-L-...a=0, xw=0, hm=0, ec=0, agk=0, nc=0, bx=0, rsa=0, cq=0, sq=0, lv=0, cz=0, eq=0, wp=1, xu=0, wp_win=504, wp_level_pct=50)
+cache = {}
+
+    def spy(mk,p,cache=None):
+     assert p.name==O.C02 and p.o('top')==3 and p.wp_win==504 and p.wp_level_pct==50
+>    assert not getattr(p,'q46_kind','') and not p.q45_kind and not p.q44_kind
+E    AttributeError: 'P38' object has no attribute 'q45_kind'
+
+/tmp/trend46_tests/test_trend_cel46_phase_shadow.py:80: AttributeError
+________ test_close_next_cm_xc_dividend_and_fee_match_own_scalar_oracle ________
+
+    def test_close_next_cm_xc_dividend_and_fee_match_own_scalar_oracle():
+        M=module('cel_metr');b=bars([100.,100.,90.,91.,92.],opening=[100.,100.,85.,90.,91.])
+        b.div=np.array([0.,0.,8.7,0.,0.]);b.cm=np.array([1.,.5,1.,1.,1.]);b.xc=np.array([0.,1.,0.,0.,0.])
+        state=np.array([1.,1.,0.,1.,0.])
+>       expected=O.money(b.c,b.o,state,b.div,b.cm,b.xc);got=M.bar_series(b,state)
+
+/tmp/trend46_tests/test_trend_cel46_units_execution.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+close = array([100., 100.,  90.,  91.,  92.])
+opening = array([100., 100.,  85.,  90.,  91.])
+state = array([1., 1., 0., 1., 0.]), div = array([0. , 0. , 8.7, 0. , 0. ])
+cm = array([1. , 0.5, 1. , 1. , 1. ]), xc = array([0., 1., 0., 0., 0.])
+
+    def money(close,opening,state,div=None,cm=None,xc=None):
+>       c=valid_prices(close);o=valid_prices(opening);s=np.asarray(state,float)
+E       NameError: name 'valid_prices' is not defined
+
+/tmp/trend46_tests/oracle46.py:115: NameError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend46_tests/test_trend_cel46_phase_shadow.py::test_shadow_unchanged_C02_N3_p50_all_families
+FAILED ../../../../tmp/trend46_tests/test_trend_cel46_units_execution.py::test_close_next_cm_xc_dividend_and_fee_match_own_scalar_oracle
+2 failed in 1.25s

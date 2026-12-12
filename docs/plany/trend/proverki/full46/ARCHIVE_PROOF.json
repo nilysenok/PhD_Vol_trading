@@ -1,0 +1,83 @@
+{
+  "status": "PASS_AUTHENTIC_FULL46",
+  "manifest_sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+  "driver_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+  "parent_session": "74908",
+  "parent_exit_code": 0,
+  "actual_tool_receipt_sha256": "11226e3a4172654e21123371e7cba6a5f54642c6fd1fd2b79f59eccd5162055a",
+  "authentic_attestor": {
+    "kind": "three-phase full retry, not one pytest process",
+    "actual_wrapper_session_supplied_by_parent": "74908",
+    "actual_wrapper_exit_code_supplied_by_parent": 0,
+    "manifest_sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+    "wrapper_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "three_actual_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "original_files": 106,
+    "unique_junit_cases": 2221,
+    "exact_existing_skips": [
+      {
+        "classname": "tests.test_trend_pereschet",
+        "name": "test_full_check_equals_c22a",
+        "type": "pytest.skip",
+        "message": "\u043f\u043e\u043b\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u043e\u043d ~18 \u043c\u0438\u043d: TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_a_sprav",
+        "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+        "type": "pytest.skip",
+        "message": "\u0442\u044f\u0436\u0451\u043b\u043e\u0435: TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_chest",
+        "name": "test_engine_equals_a_sprav_on_real_data",
+        "type": "pytest.skip",
+        "message": "TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_chest",
+        "name": "test_check_ok",
+        "type": "pytest.skip",
+        "message": "TREND_SLOW=1"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "protected_count": 6363,
+    "current_pin_exceptions": [],
+    "proof_file_sha256": {
+      "/tmp/trend46_full/MANIFEST.json": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+      "/tmp/trend46_full/full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "/private/tmp/trend46_full_actual/TERMINAL.json": "0a2f3be8b6005715eb12811b1191b928030fec831f88a26ea2f076f6c0f8d517",
+      "/private/tmp/trend46_full_actual/PROCESS_TERMINALS.json": "b743c6df40dbbf304c41d689df7a5787490e4c9ecace7ec343799bfdf5ba3bdf",
+      "/private/tmp/trend46_full_actual/prelaunch.json": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+      "/private/tmp/trend46_full_actual/JOINED_HONEST.log": "b25fff828d53d5dc64eea37ced57157dc401ea2b8ae6192e2bb8bd2273a0ebcd",
+      "/private/tmp/trend46_full_actual/serial_pereschet/junit.xml": "8724a192c4ca7fc9a70037d66b3e4fb35dde0d4657cc673a4500b14a37416b05",
+      "/private/tmp/trend46_full_actual/serial_pereschet/pytest.log": "652d386a965904197229ed30a25bdf32a550b1de0286a58a93abd6d02ec07741",
+      "/private/tmp/trend46_full_actual/shard1/junit.xml": "a06a4bcc3e3e9d045b95e23a9b8a741f8f5dd9a8ff54160b3403483751ad39b9",
+      "/private/tmp/trend46_full_actual/shard1/pytest.log": "aa9925a9bb1e790a6cc4281c6b74b4297d05dd8242d168fd6118f45dbbfd23e4",
+      "/private/tmp/trend46_full_actual/shard2/junit.xml": "335027cefb6b1ae3b11a122160420b558f3240b5f5e6b549eca8a8d5468f1c01",
+      "/private/tmp/trend46_full_actual/shard2/pytest.log": "16823b734a317ab5810e2bb40bfdf7e607d2df5d0acd4b1da664343e7586a118",
+      "/tmp/trend_rf_boundary_review/exact_csv_paths.txt": "194a57e09be7af5e9a09b2a069c4996b5d96e3a012f8fc376e14d8a71b8bd72d",
+      "/tmp/trend_rf_boundary_review/current_ranges_v2.json": "66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8",
+      "/tmp/trend43_full_pytest.log": "f67427478b94975e4df77f9e144e8931da330b278465fb8a8af00713caf31d2d"
+    },
+    "failed_original_full": {
+      "session": 53691,
+      "actual_exit_code": 1,
+      "passed": 1811,
+      "failed": 1,
+      "skipped": 4,
+      "accepted_as_full_success": false,
+      "log": "/tmp/trend43_full_pytest.log"
+    }
+  },
+  "market_payload_decodes": 0,
+  "new_tests_or_models_executed": 0,
+  "ROOT_writes_during_prepare": 0,
+  "terminal_target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/TERMINAL.json",
+  "source_policy": "exact Python bytes archived inert as .py.txt; original paths and SHA retained"
+}

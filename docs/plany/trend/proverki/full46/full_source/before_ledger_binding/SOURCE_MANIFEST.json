@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_READY_NOT_REAL_EXECUTION_OR_FREEZE",
+  "files": {
+    "prepare_full.py": "35dea951393553eb21b4f665998491e69c4952076657dc70fbbdafbfafe2313e",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "d8cb58b1e5549df74304aef1ef353377e65a6696bd36b48e2848007076776776",
+    "PLAN.md": "ab8488185b152a2e5b00dd307366c33804aa83f97ed60b03b05600be0c30771d",
+    "FAKE_CHECK.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17"
+  },
+  "expected_cases_after_integration": 2221,
+  "expected_test_files": 106,
+  "exact_old_skips": 4,
+  "actual_metadata_prepare_runs": 0,
+  "actual_test_runs": 0,
+  "ROOT_writes": 0,
+  "source_only_fakechecks": "8 passed,0.008s"
+}
