@@ -87,3 +87,32 @@ proverki/science48/TECHNICAL_CLARIFICATION48_1.md и FIRST_REVISION_BINDING.json
 Original90c7/21f3, revision1cc26 и измеренные RED сохранены; revision2fd876
 и numericda87 приняты общим sourcepeerbd795. SOURCE/financial GO остаются
 отдельными решениями родителя; новых попыток/открытий этой записью нет.
+
+
+## Техническое уточнение 48.2 — POSTAPI/PREDATA
+
+Body8272, 21 known-answer, цели и параметры неизменны. Для новых B F/S
+и C SMA200 после прежнего вычисления и проверки конечности постоянное
+окно имеет среднее, точно равное первому значению. B сохраняет equality/
+память/initial flat; C strict-above на таком окне ложно. Без epsilon,
+price uppercap, новой формулы для непостоянных окон или изменений D60/MF.
+Вычисленный nonfinite — ordinary error, не knownflat/UNKNOWN/typed unit.
+
+Это честные ревизии ПОСЛЕ API262, ДО финансовых данных48, не новый
+«FIRST до API». Original fd87/da87, source8f7, READY193/167PASS, REV3,
+полные snapshots и измеренные RED сохранены. SOURCE35df/patch8085
+прошли narrow peer0ab6: те же6 RED→GREEN и прежние17 pure checks.
+Numeric517f прошёл narrow peer59b7; tester REV4 0ca6 закрывает также
+computed-Inf C200 RED. Общий peer69c9: actual50 test +61 numeric PASS.
+Родитель отдельно повторил49 own tests и те же61 numeric tests: оба exit0.
+Реальные binding SHA и границы доказательства —
+proverki/science48/POSTAPI_MATH_REVISION_BINDING.json;
+контракт — TECHNICAL_CLARIFICATION48_2.md, peer — POSTAPI_MATH_REVISION_PEER.json.
+
+Источник48 и независимые проверки существуют только в TMP; source API262
+не менялся. Новый READY24f опубликован; parent pure35df:173 PASS, exit0,
+один названный genuine fullcopy отложен. Это отдельный результат от старых167.
+Numeric SOURCE peer, runtime peer, реальный metadata freeze и отдельные
+smoke/controls6/run24 GO ещё впереди; полный набор и fullcopy не подменены.
+Runtime833fe provisional; actual MF/PINS/данных/моделей48 и ROOT source48 нет.
+Реестр2649, actual попыток2729, открытий127, best122 —7/8; Т-009 продолжается.
