@@ -27,13 +27,13 @@ def probability(rows,event,ticker=None):
     return (s+1)/(n+2)
 
 
-def forecast(rows,h,n,event=None,price=None):
+def forecast(rows,h,n,event=None,price=None,projected_date=None):
     event=events() if event is None else event
     price=prices() if price is None else price
     p=rows.reset_index(drop=True).copy()
     matched=attach_prices(p,price)
     p['price']=matched.close;p['price_date']=matched.price_date
-    q=p.date+pd.offsets.BDay(h)
+    q=p.date+pd.offsets.BDay(h) if projected_date is None else projected_date
     common=probability(p,event) if n==43 else None
     ticker_prob={t:probability(p,event,t) for t in p.ticker.unique()} if n==43 else {}
     additions={rule:np.zeros(len(p)) for rule in RULES[n]}
