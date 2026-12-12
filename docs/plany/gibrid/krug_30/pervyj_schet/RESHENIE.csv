@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,winner
+G30_b22,1 5 22,1 22,1 5 22,,0.004616880273688506,False,G28
+G30_r22,1 5 22,1 22,1 5 22,,-0.0034167055361384313,False,G28
+G30_b252,1 5 22,1 5 22,1,,-0.04210147680449933,False,G28
