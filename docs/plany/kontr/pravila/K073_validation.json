@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "checks": 5980,
+  "inputs": {
+    "PARA_BG11_BI03_ryady.csv": "fd26783a4a0686fbc674acf9cbb1ff229a5772531fae22ac0b9f5d5f20312ddf",
+    "PARA_BG11_BI03_paket_stroki.csv": "f3defa5f6ffc0e22cb744219827aa156aefa2446d6be68a0b56e543d4220f487",
+    "PARA_BG11_BI03_paket_kapital.csv": "4b61f501927f40f14059f9735e29f42c6bfa1aad5d2d5520ebace3b616b80058",
+    "PARA_BG11_BI03_paket_zaem.csv": "d5ffa7f8adbc5cff8c996b100641b17876474549273d0a43802c4b52673abed5",
+    "PARA_BG11_BI03_paket_sdvig.csv": "83e12d314c43721ed3bf6e9daae827241b2c2003dc4f60016b792155b1bf406f",
+    "PARA_BG11_BI03_paket_bez_bumagi.csv": "605e6c986d992b6a9537a175184afdf64ee8a2bac9748aebca0893225fb07071",
+    "PARA_BG11_BI03_paket_butstrap.csv": "77577bb5d4fcc7ba8802984ca7fc69c8b21bed64c40bae77acfc10b2bc12d908",
+    "PARA_BG11_BI03_paket_gody.csv": "700c186bfb04251b889132c669e99fc82e1542ebb88750d52050b55c82633bf4",
+    "PARA_BG11_BI03_paket_schetchiki.csv": "e25912c9ab07637a5ba29bb18b99bdb93eca36bf8b6db5dbc6ba991b97a511ab",
+    "PARA_BG11_BI03_sdelki_podrobno.csv": "159db28b84cb6d6e4cb04278558f27fac09a484d3666be6df2fe14a41ae2488e",
+    "PROSMOTRY.csv": "19311aa0e056d3e466e0ff2606919e63aed67ecd4f1cd03c7adf9d6e5dff953b",
+    "VOROTA_REESTR.csv": "9d6edfb4f451798631d27f2b658ed8ba60cd1d0b5c7cd3322559a96ee59365d2",
+    "PARA_BG11_BI03_paket.md": "7c4215d521dc97c561c8062e4f4b19e9e381411d746d6e07be454bba0c3db620"
+  },
+  "outputs": {
+    "K073_REPORT.md": "f4ee3532c5265ad171e46e82492c92edd9e393f8525f711a991b0c33053ecf48",
+    "K073_portfolio_inputs.csv": "3a8b53c9d82a41c0a9a604ef71c76bff50b713d18e81bc73895219394c9994ae"
+  },
+  "limitations": [
+    "No independent signal reconstruction",
+    "Legacy rate discrepancy unresolved",
+    "Delayed daily entry not independently reconstructed"
+  ]
+}
