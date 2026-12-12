@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,winner
+G31_ob,1 5 22,,1 5 22,,0.023576710727690242,False,G28
+G31_ind,1 5 22,1 5 22,5 22,,-0.08257045443454075,False,G28
+G31_sum,1 5 22,,5 22,,0.019322461856837225,False,G28
