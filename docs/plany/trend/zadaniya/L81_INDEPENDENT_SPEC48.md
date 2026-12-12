@@ -111,3 +111,34 @@ Numeric SOURCE peer, runtime peer, реальный metadata freeze и отде�
 smoke/controls6/run24 GO ещё впереди; полный набор и fullcopy не подменены.
 Runtime833fe provisional; actual MF/PINS/данных/моделей48 и ROOT source48 нет.
 Реестр2649, actual попыток2729, открытий127, best122 —7/8; Т-009 продолжается.
+
+
+## Численный проверяющий48: POSTSOURCE/PREDATA
+
+После freeze262a измерены три дефекта своего проверяющего: преждевременный
+расчёт неиспользуемого C200; пропуск nonfinite в own/recorded диагностике;
+старый capguard1e-12 вместо опубликованного inherited1e-9 по долям капитала.
+Это ошибки воспроизведения объявленного контракта, не новые параметры,
+стратегии, численные допуски сравнения рядов или ослабление тестов.
+
+C200 вычисляется только на нужном first-event RSI crossing для входа;
+его finiteguard сохраняется. Обязательные диагностические значения
+проверяются на finite до сравнения/максимума, без NaN→0. Capguard1e-9
+соответствует Technical48.1; нормировки/crop нет. Private money_cap48.py
+добавлен как13-й main-модуль: финансовый AST прежнего own45 reconstruct
+с единственной заменой cap-constant. Семь старых ancestors не меняются.
+
+Freeze262a, его99 файлов, полные before-snapshots и три RED сохранены.
+Ревизия честно POSTSOURCE/PREDATA:208 файлов+6 external,13 main-модулей.
+SOURCE SHA03d40ceb77d750076a14e14041d24d98a0fd7324209b2427072b39ddce9f3a94.
+Peer818bf8ba295bc83108501b9f6e8c2f68c7fa83f0a27d54ab564e1b2d26a42d06
+повторил те же RED→GREEN/парные случаи:69 pure PASS0.39s; родитель
+независимо повторил69 PASS0.39s, exit0. Нужный C200 по-прежнему проверяется
+и даёт ordinary error при computed nonfinite; пропущен только ненужный.
+Прежний262a не выдаётся за новый SOURCE. Точные доказательства:
+/tmp/trend48_admit/SOURCE_MANIFEST.json и
+/tmp/trend48_numeric_framework_peer/FINAL_REVIEW.json; durable копии
+войдут в интеграционный пакет до публикации результатов48.
+Body8272/known21/цели/сетка/исполнение неизменны. Источник35df и его173
+production pure PASS не заменяют независимый численный допуск по данным.
+Actual рынок/модели/PINS ещё не разрешены; попытки2729 и открытия127 прежние.
