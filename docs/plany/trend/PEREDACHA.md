@@ -1,5 +1,20 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## Круг46 объявлен, код и модели ещё не начаты
+
+Опубликовано 2026-12-12T18:43:40.107283+03:00 / 2026-12-12T15:43:40.107307+00:00 UTC.
+Actual post126 HEAD 316ebd8e2015ba81bf27d2be42d2c1b127396a5e; registry2601 SHAdb6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af;
+public126 SHA68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697; historicalCAP46=126.
+Attempts2681, best1227of8. SCIENCE SHA9ecf6d5f6f67548601bd3ab729ebb2e6c49016e60dd3a99141efdd2a1de88648.
+Это предрегистрация, не разрешение на рыночный счёт. TMP source — только после отдельного root GO.
+
+12.12.2026: пререгистрация46 после закрытого126/report45/commit 316ebd8e2015ba81bf27d2be42d2c1b127396a5e.
+Три идеи: lag-autocorr, downside-square, overnight/day disagreement;12dv12raw.
+Source/code/models46 не начинались. Science exact9ecf6d5f…, независимый mathpeer d428fd15…PASS.
+CAP46=126, prefix2601/attempts2681, best1227of8. Т009 продолжаетсябезожиданияowner.
+Сначала отдельный TMP source/test GO, затем синтетика/контроли/ledger24/ownпроверка/fullветка/допуск.
+Основы/метрики/oldfloor/sharedshadow/unit44.1/лимит1/запреты прежние.
+
 ## 12.12.2026 — круг45 закрыт, цель7/8; дальше46
 
 126actual49903exit0,time18:32:16, C63q75+overlap10q75 совпал с122 по6метрикам.

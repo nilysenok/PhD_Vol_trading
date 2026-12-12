@@ -960,3 +960,10 @@ sign110/141. Independentreview+guarded42filesarchive opening126/report126,
 Т009не выполнен:best1227of8/S4wr51.80588<52.2. Продолжить46,неждатьowner.
 Готовыйscience46пакет9ecf6d5f…+independentmathpeer d428fd15…PASS;
 доsource/count опубликоватьнафактическомpost126HEAD сCAP126/prefix2601.
+
+12.12.2026: пререгистрация46 после закрытого126/report45/commit 316ebd8e2015ba81bf27d2be42d2c1b127396a5e.
+Три идеи: lag-autocorr, downside-square, overnight/day disagreement;12dv12raw.
+Source/code/models46 не начинались. Science exact9ecf6d5f…, независимый mathpeer d428fd15…PASS.
+CAP46=126, prefix2601/attempts2681, best1227of8. Т009 продолжаетсябезожиданияowner.
+Сначала отдельный TMP source/test GO, затем синтетика/контроли/ledger24/ownпроверка/fullветка/допуск.
+Основы/метрики/oldfloor/sharedshadow/unit44.1/лимит1/запреты прежние.

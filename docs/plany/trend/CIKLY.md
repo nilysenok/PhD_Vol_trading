@@ -223,3 +223,10 @@ postproof/CHECK/reportPASS. Cповторил122(Ш1.063/дохкал18.20941/DD
 WR51.80588),Aхуже,Bnone. OTCHET45persistent,best1227of8,мера.755015%.
 Counts2681attempts/126numbered+2views/N2809/sign110141. Круг45закрыт,
 работапоТ009продолжается:46триидеиqualitypricephase,scienceдоcode/count.
+
+12.12.2026: пререгистрация46 после закрытого126/report45/commit 316ebd8e2015ba81bf27d2be42d2c1b127396a5e.
+Три идеи: lag-autocorr, downside-square, overnight/day disagreement;12dv12raw.
+Source/code/models46 не начинались. Science exact9ecf6d5f…, независимый mathpeer d428fd15…PASS.
+CAP46=126, prefix2601/attempts2681, best1227of8. Т009 продолжаетсябезожиданияowner.
+Сначала отдельный TMP source/test GO, затем синтетика/контроли/ledger24/ownпроверка/fullветка/допуск.
+Основы/метрики/oldfloor/sharedshadow/unit44.1/лимит1/запреты прежние.
