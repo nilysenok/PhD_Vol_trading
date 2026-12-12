@@ -1,0 +1,41 @@
+{
+  "status": "PASS_BOTH_REVISED_FIRST_SOURCE_ONLY_BEFORE_API",
+  "published_science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "known21_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+  "numeric_revised_FIRST_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "test_revision2_FIRST_sha256": "fd876eb4c71a23446091d4dbc3c9d83b4c8a17c7ab7dac3f2fb62a667fd18bc1",
+  "original_FIRST_preserved": [
+    "21f3f02c50808aa2022140d16ccf24fc7ccd4435079962b7f71f29541352108a",
+    "90c72b9006469e524d614db02f89108fb9f4b8401e7ed7d5861a5d8140fd057b"
+  ],
+  "own7_ancestors_real_SHA_exact": true,
+  "previous_test_AST_unchanged": true,
+  "peer_actual_all_FIRST_pure": {
+    "passed": 66,
+    "seconds": 0.28,
+    "log_sha256": "b1ca700e497d005cac11cb45f3e932319486031654b43c7dfd691af20cb89b48"
+  },
+  "peer_actual_regressions": {
+    "D60_contract": 3,
+    "MA_finite": 2,
+    "D60_ordinary61close_order": 1
+  },
+  "report_sha256": "e3d0fe02388616bea2aa5b1ee69e84fc551fd996d6292f2039522f4e257f4923",
+  "evidence_files": {
+    "MA_FINITE_GREEN.log": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+    "D60_ORDER_GREEN.log": "d0bbd3fb4fcf80c9cbf5ce59bf4ce44bb927e9e40a6269d0b33dc8c4a94c4755",
+    "D60_ORDER_RED.log": "1c60893aefb5ac7be870fdb2ae1722c62ebec7a0affbfe183e275ca9f929532f",
+    "OLD_D60_POSITIVE_PROOF.json": "47d82828612f08d7d474f9bdf1a552a65133699c40499edd4e01efb66165e5bb",
+    "DOWNSIDE_CONTRACT_RED.log": "bc94be39e030f466d7ad9d0a537b224da73679d4a2d0bb91b1de219d2f0bc0a0",
+    "DOWNSIDE_CONTRACT_GREEN_FINAL.log": "33060fd73862c5e1af97335504d5b45211fce6d229657f556d8deceeadc52ce4",
+    "DOWNSIDE_CONTRACT_GREEN.log": "33060fd73862c5e1af97335504d5b45211fce6d229657f556d8deceeadc52ce4",
+    "MA_FINITE_RED.log": "c3153323bd4eca6ecc698c81d1973c1b804737747f5866e8fef638e03b1c9d6a",
+    "BOTH_FIRST_PURE_GREEN.log": "b1ca700e497d005cac11cb45f3e932319486031654b43c7dfd691af20cb89b48"
+  },
+  "producer48_API_read": false,
+  "producer48_implementation_read": false,
+  "actual_market_reads": 0,
+  "actual_model_trials": 0,
+  "ROOT_writes": 0,
+  "financial_GO": false
+}

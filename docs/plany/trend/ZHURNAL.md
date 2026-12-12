@@ -1245,3 +1245,18 @@ proverki/science48/PUBLICATION_CONTEXT.json, задания Л81 и GATES48.
 затем source/tests peer и отдельные model stages; до public ещё полный
 actual48/fullcopy/CHECK/independent own/parentrepeat. Старый full47 не
 заменяет full48. Никаких heldout/B/C/D/плеча/прогнозов/правок диссертации.
+
+
+## Техническое уточнение48.1 до SOURCE GO
+
+Body8272 и21known-answer неизменны. До producerAPI/source/данных48
+независимые FIRST исправили только численные guards старого D60 и MA:
+конечность сумм, точный old60 numerator с нулями/старым summation order,
+nonfinite вычисленные F/S как ordinaryerror, не typedunit/UNKNOWN.
+Устойчивое finite MA на finiteценах допускается; нового priceuppercap нет.
+Ни цели, пороги, окна, граф, доли, scale, деньги, ни старые тесты не менялись.
+Фактические66purePASS+6peerregressions и before/after FIRST pins —
+proverki/science48/TECHNICAL_CLARIFICATION48_1.md и FIRST_REVISION_BINDING.json.
+Original90c7/21f3, revision1cc26 и измеренные RED сохранены; revision2fd876
+и numericda87 приняты общим sourcepeerbd795. SOURCE/financial GO остаются
+отдельными решениями родителя; новых попыток/открытий этой записью нет.

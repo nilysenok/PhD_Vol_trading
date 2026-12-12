@@ -3393,3 +3393,18 @@ parent repeat, genuinefullcopy после actual48/полный набор/CHECK
 original WR/active/без<30 отдельно, годы/без2023/raw/div/счётчики/DSR.
 Отложенная02.03–10.11.2026/B/C/D/прогнозы/плечо/текст диссертации запрещены.
 
+
+## Техническое уточнение48.1 до SOURCE GO
+
+Body8272 и21known-answer неизменны. До producerAPI/source/данных48
+независимые FIRST исправили только численные guards старого D60 и MA:
+конечность сумм, точный old60 numerator с нулями/старым summation order,
+nonfinite вычисленные F/S как ordinaryerror, не typedunit/UNKNOWN.
+Устойчивое finite MA на finiteценах допускается; нового priceuppercap нет.
+Ни цели, пороги, окна, граф, доли, scale, деньги, ни старые тесты не менялись.
+Фактические66purePASS+6peerregressions и before/after FIRST pins —
+proverki/science48/TECHNICAL_CLARIFICATION48_1.md и FIRST_REVISION_BINDING.json.
+Original90c7/21f3, revision1cc26 и измеренные RED сохранены; revision2fd876
+и numericda87 приняты общим sourcepeerbd795. SOURCE/financial GO остаются
+отдельными решениями родителя; новых попыток/открытий этой записью нет.
+
