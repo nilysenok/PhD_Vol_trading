@@ -68,6 +68,7 @@ LISTY_ITOG29 = LISTY_ITOG26 + (
     ("k27", "krug_27", "K30"), ("k28", "krug_28", "K31"), ("k29", "krug_29", "K32"),
 )
 LISTY_ITOG31 = LISTY_ITOG29 + (("k30", "krug_30", "K33"), ("k31", "krug_31", "K34"))
+LISTY_ITOG32 = LISTY_ITOG31 + (("k32", "krug_32", "K35"),)
 OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md", "k19v": "OTCHET_V.md", "k19ab": "OTCHET_AB.md", "k19ab2": "OTCHET_AB.md", "k20a": "OTCHET_A.md", "k20bvg": "OTCHET_BVG.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
@@ -148,7 +149,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG31, zapis=not check)
+    sost = svod(listy=LISTY_ITOG32, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")

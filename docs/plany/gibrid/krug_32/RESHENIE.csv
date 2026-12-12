@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,winner
+G32_ob22,5 22,5 22,5 22,,-0.02548223404414307,False,G28
+G32_ind22,5 22,5 22,5 22,,-0.06589314132643331,False,G28
+G32_trend,5 22,5 22,5 22,,-0.01811650251853747,False,G28
