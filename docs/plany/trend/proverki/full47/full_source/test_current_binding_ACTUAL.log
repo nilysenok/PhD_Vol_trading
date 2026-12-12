@@ -1,0 +1,9 @@
+test_financial_source_drift_refused (__main__.Checks) ... ok
+test_other_test_metadata_drift_refused (__main__.Checks) ... ok
+test_protected_rebase_refused (__main__.Checks) ... ok
+test_valid_single_test_derivation (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

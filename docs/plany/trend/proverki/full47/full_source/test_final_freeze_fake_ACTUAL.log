@@ -1,0 +1,7 @@
+test_actual_final_freeze_branch_writes_all_provided_pins (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+PASS full47 frozen manifest bcd9f71de10d894b69f70807a3164e285fb90c1cd283b407f079584c5f3549ec ; parent --check-plan then separate launch GO required

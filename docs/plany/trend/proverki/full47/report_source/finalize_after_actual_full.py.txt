@@ -1,0 +1,142 @@
+# coding: utf-8
+"""Prepare TMP full-proof archive and closure only from actual successful full47."""
+import argparse,hashlib,io,json,tarfile,xml.etree.ElementTree as ET
+from pathlib import Path
+B=Path(__file__).resolve().parent;ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');DOC=ROOT/'docs/plany/trend'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def load(p):return json.loads(Path(p).read_text())
+def validate_context47(m,t,saved,cases,receipt,manifest_sha):
+    """Metadata-only context and exact frozen collection; no archiver or market IO."""
+    full=saved['full47']
+    assert manifest_sha==full['running_manifest_sha256']==full['manifest_sha256']==t['manifest_sha256'],'not the explicitly recorded current full47'
+    assert saved['status']=='SAVED_REPORT47_DRAFT_PENDING_ACTUAL_FULL47'
+    assert m['historical_cap47']==m['current_preserved_gate']==127 and m['status']=='FINAL_ROOT47_SEPARATE_FULL_GO_REQUIRED'
+    assert m['expected_original_tests']==m['actual_collection']['collected_unique_nodeids']==2408
+    assert len(m['all_files'])==len(set(m['all_files']))==m['actual_collection']['files']==113
+    assert m['expected_existing_skips']==4 and len(m['expected_skip_cases'])==4
+    assert type(receipt['exit_code']) is int and receipt['exit_code']==0 and json.loads(receipt['output'])==t
+    for k in ('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact'):assert t.get(k) is True,k
+    assert t['actual_returncodes']==[0,0,0] and all(type(x) is int for x in t['actual_returncodes']) and t['failures']==t['errors']==0
+    assert len(cases)==t['total_tests']==t['expected_tests']==m['expected_original_tests']
+    actual=[(c.get('classname'),c.get('name')) for c in cases]
+    assert len(set(actual))==len(actual) and all(all(x for x in key) for key in actual)
+    assert all(c.find('failure') is None and c.find('error') is None for c in cases)
+    expected_files={f[:-3].replace('/','.') for f in m['all_files']}
+    seen={next((f for f in sorted(expected_files,key=len,reverse=True) if c.get('classname')==f or c.get('classname','').startswith(f+'.')),None) for c in cases}
+    assert seen==expected_files,'lost/foreign collected file coverage'
+    nodes={Path(p).resolve():h for p,h in m['harness'].items() if Path(p).name.startswith('nodeids') and Path(p).suffix=='.json'}
+    assert len(nodes)==1
+    nodefile,digest=next(iter(nodes.items()));assert sha(nodefile)==digest
+    expected=[]
+    for node in load(nodefile):
+        head,bracket,tail=node.partition('[');file,*parts=head.split('::')
+        assert file in m['all_files'] and parts
+        expected.append((file[:-3].replace('/','.')+('.'+'.'.join(parts[:-1]) if len(parts)>1 else ''),parts[-1]+(bracket+tail if bracket else '')))
+    assert len(expected)==len(set(expected))==len(actual) and set(expected)==set(actual),'not exact frozen JUnit node coverage'
+    skipped=[{'classname':c.get('classname'),'name':c.get('name'),'type':n.get('type'),'message':n.get('message')} for c in cases for n in c.findall('skipped')]
+    canon=lambda rows:sorted(json.dumps(x,sort_keys=True) for x in rows)
+    assert len(skipped)==t['skipped']==4 and canon(skipped)==canon(m['expected_skip_cases']),'not the exact four frozen skip identities'
+
+def verify_frozen47(m):
+    """Reread protected/harness bytes, but raw1246 uses stat-only contract."""
+    raw=m['raw_input_stats'];assert len(raw)==1246
+    raw_paths={str(Path(p).resolve()) for p in raw}
+    for path,expected in raw.items():
+        x=Path(path).stat();observed=dict(size=x.st_size,mtime_ns=x.st_mtime_ns,ctime_ns=x.st_ctime_ns,inode=x.st_ino,device=x.st_dev)
+        assert observed==expected,'raw input stat drift: '+path
+    for group in ('protected','harness','publication47_paths'):
+        for path,expected in m[group].items():
+            if str(Path(path).resolve()) not in raw_paths:assert sha(path)==expected,'frozen byte drift: '+path
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--manifest-sha',required=True);p.add_argument('--terminal',type=Path,required=True);p.add_argument('--terminal-sha',required=True);p.add_argument('--parent-receipt',type=Path,required=True);p.add_argument('--parent-receipt-sha',required=True);p.add_argument('--go',action='store_true');a=p.parse_args()
+ assert a.go,'TMP archive/render execution requires explicit GO after real full completion'
+ for f,h in ((a.manifest,a.manifest_sha),(a.terminal,a.terminal_sha),(a.parent_receipt,a.parent_receipt_sha)):assert f.is_file() and sha(f)==h
+ m,t,receipt=load(a.manifest),load(a.terminal),load(a.parent_receipt)
+ assert t['manifest_sha256']==a.manifest_sha and receipt['exit_code']==0 and type(receipt['exit_code']) is int
+ assert json.loads(receipt['output'])==t,'collected actual parent output must match physical terminal'
+ for k in ('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact'):assert t.get(k) is True,k
+ assert t['actual_returncodes']==[0,0,0] and all(type(x) is int for x in t['actual_returncodes']) and t['failures']==t['errors']==0
+ cases=[];files={}
+ def take(label,path):
+  path=Path(path);assert path.is_file() and path.suffix not in ('.parquet','.npy','.npz','.feather')
+  if path.suffix=='.py':label+='.txt'
+  assert label not in files;files[label]=path
+ for phase in t['phase_names']:
+  folder=a.terminal.parent/phase;take('actual/'+phase+'/junit.xml',folder/'junit.xml');take('actual/'+phase+'/pytest.log',folder/'pytest.log')
+  cases.extend(ET.parse(folder/'junit.xml').getroot().iter('testcase'))
+ assert len(cases)==t['total_tests']==t['expected_tests']==m['expected_original_tests']
+ assert len({(c.get('classname'),c.get('name')) for c in cases})==len(cases)
+ assert all(c.find('failure') is None and c.find('error') is None for c in cases)
+ skipped=sum(c.find('skipped') is not None for c in cases);passed=len(cases)-skipped;assert skipped==t['skipped']
+ saved=load(B/'result.json');assert saved['status']=='SAVED_REPORT47_DRAFT_PENDING_ACTUAL_FULL47'
+ validate_context47(m,t,saved,cases,receipt,a.manifest_sha)
+ verify_frozen47(m)
+ for path,h in saved['input_sha256_after'].items():assert sha(path)==h,'saved report input drift '+path
+ before=load(B/'CLOSURE_BEFORE.json')
+ for path,h in before.items():assert sha(path)==h,'manual docs changed since closure draft: '+path
+ for name in ('PROCESS_TERMINALS.json','TERMINAL.json','JOINED_HONEST.log','prelaunch.json'):take('actual/'+name,a.terminal.parent/name)
+ take('actual/PARENT_COLLECTED_TOOL_RECEIPT.json',a.parent_receipt)
+ for index,failed in enumerate(saved['full47'].get('failed_full_attempts',[]),1):
+  for key in ('manifest','terminal','parent_collection'):
+   assert sha(failed[key+'_path'])==failed[key+'_sha256'],'historical failed full proof drift'
+   take(f'failed_full{index}/'+key+'.json',failed[key+'_path'])
+  prior=load(failed['terminal_path']);assert prior['success'] is False
+  prior_output=Path(failed['output_directory'])
+  for name in ('PROCESS_TERMINALS.json','JOINED_HONEST.log','prelaunch.json','interrupted.json','PARENT_CONTROLLED_INTERRUPT.json'):
+   if (prior_output/name).is_file():take(f'failed_full{index}/'+name,prior_output/name)
+  for phase in prior['phase_names']:
+   for name in ('junit.xml','pytest.log'):
+    if (prior_output/phase/name).is_file():take(f'failed_full{index}/'+phase+'/'+name,prior_output/phase/name)
+  prior_source=Path(failed['source_directory'])
+  for f in prior_source.iterdir():
+   if f.is_file() and f.suffix in ('.py','.json','.md','.log'):take(f'failed_full{index}_source/'+f.name,f)
+  for sub in ('before_finalfreeze_scope_fix','before_test_fixture_amendment','collection'):
+   folder=prior_source/sub
+   if folder.is_dir():
+    for f in folder.iterdir():
+     if f.is_file() and f.suffix in ('.py','.json','.md','.log','.xml','.txt'):take(f'failed_full{index}_source/'+sub+'/'+f.name,f)
+ for index,(path,expected) in enumerate(sorted(m['harness'].items()),1):
+  if Path(path).suffix not in ('.parquet','.npy','.npz','.feather'):
+   assert sha(path)==expected;take(f'frozen_harness/{index:03}_'+Path(path).name,path)
+
+ for f in a.manifest.parent.iterdir():
+  if f.is_file() and f.suffix in ('.py','.json','.md','.log'):take('full_source/'+f.name,f)
+ for sub in ('before_finalfreeze_scope_fix','before_test_fixture_amendment','collection'):
+  folder=a.manifest.parent/sub
+  if folder.is_dir():
+   for f in folder.iterdir():
+    if f.is_file() and f.suffix in ('.py','.json','.md','.log','.xml','.txt'):take('full_source/'+sub+'/'+f.name,f)
+ for folder in (Path('/tmp/trend47_legacy_copy_fix'),Path('/tmp/trend47_legacy_copy_fix/before'),Path('/tmp/trend47_legacy_copy_fix/proposed')):
+  if folder.is_dir():
+   for f in folder.iterdir():
+    if f.is_file() and f.suffix in ('.py','.json','.md','.log','.diff','.snapshot','.apply_patch'):take('legacy_copy_fix/'+folder.name+'/'+f.name,f)
+ take('legacy_copy_fix/peer/FINAL_REVIEW.json',Path('/tmp/trend47_legacy_copy_peer/FINAL_REVIEW.json'))
+ for name in ('SOURCE_PLAN_CURRENT.json','CANONICAL47_CURRENT.json','TEST_ONLY_AMENDMENT47.json'):
+  take('current_binding/'+name,DOC/'proverki/krug47'/name)
+ for name in ('result.json','parent_result.json','PINS.json','SOURCE_MANIFEST.json','ACTUAL_NUMERIC_TERMINAL.json'):
+  take('admission/'+name,DOC/'proverki/krug47/admission'/name)
+ take('report_source/finalize_after_actual_full.py',Path(__file__));take('report_source/build_saved47.py',B/'build_saved47.py');take('report_draft/REPORT.md',B/'REPORT.md');take('report_draft/result.json',B/'result.json')
+ out=B/'final';out.mkdir(exist_ok=False)
+ with tarfile.open(out/'full47_proof.tar','x') as archive:
+  for label,f in sorted(files.items()):
+   data=f.read_bytes();entry=tarfile.TarInfo(label);entry.size=len(data);entry.mode=0o644;entry.mtime=0;archive.addfile(entry,io.BytesIO(data))
+ fact={'manifest_sha256':a.manifest_sha,'terminal_sha256':a.terminal_sha,'parent_collected_receipt_sha256':a.parent_receipt_sha,'passed':passed,'skipped':skipped,'total_tests':len(cases),'actual_returncodes':t['actual_returncodes'],'protected_files':len(m['protected']),'raw_input_stats':len(m['raw_input_stats']),'full_file_count':len(m['all_files'])}
+ evidence={'status':'ACTUAL_FULL47_PASS_WITH_COLLECTED_PARENT_EXIT0','actual':fact,'archive_sha256':sha(out/'full47_proof.tar'),'files':{label:sha(f) for label,f in files.items()},'limits':'No source OHLC/heldout payload, no financial rerun by archiver; history/failure proofs preserved as original bytes.'}
+ (out/'EVIDENCE47_FULL.json').write_text(json.dumps(evidence,indent=2)+'\n')
+ saved['status']='SAVED_REPORT47_FINAL_ACTUAL_FULL47_VERIFIED';saved['full47'].update(state='ACTUAL_FULL47_PASS',**fact);(out/'result.json').write_text(json.dumps(saved,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+ summary=f"Полный круг 47 подтверждён: {passed} passed, {skipped} прежних skips; {len(cases)} уникальных случаев, {fact['full_file_count']} файлов. Все три кода возврата 0; защищённых файлов {fact['protected_files']}, записей о сырых входах {fact['raw_input_stats']}. Подлинные manifest/terminal и квитанция родительского сбора сохранены."
+ report=(B/'REPORT.md').read_text();first,rest=report.split('\n',1);assert first.startswith('# Круг 47:');report='# Круг 47 закрыт как этап; цель остаётся 7 из 8\n'+rest
+ start=report.index('**G7 остаётся открыт.**');end=report.index('\n\n',start);report=report[:start]+summary+' Исторический сбой финального freeze 2feafa сохранён отдельно; финансовых запусков тогда не было.'+report[end:];(out/'REPORT.md').write_text(report)
+ common='''Круг 47 закрыт как проверенный исследовательский этап. Все 24 варианты\nзавершены, ни одно семейство не дало допустимого отличающегося кандидата.\nНового public нет; лучшая пара №122 остаётся на 7 из 8 целей.\n\n'''+summary+'''\n\nНезависимый численный итог 2780179f… и родительский повтор побайтно равны.\nПроверены сводные показатели всех 24 сохранённых рядов. Успешных собственных\nбаровых реконструкций кандидатов 0, поскольку кандидатов нет; blocked 0,\nненулевых проверок необходимости отказа тоже 0. Этот охват сохранён честно.\n\nРеестр 2649, попыток 2729, открытий 127 и 2 исторических просмотра; N_all = 2858.\nЗнаки совпали 111/142, у пары 95/120. DSR при N = 129: 0,3292/0,3796;\nпри N = 2858: 0,1004/0,1142 (дисперсия по открытиям). Значимость не заявляется.\n\nИсторические source e911 / canonical 33d / DATA c1d0 сохранены. CURRENT binding\nфиксирует только исправление копирования физических proof-файлов тестом;\nnative 24 и финансовые исходники не менялись. Ошибки metadata freeze и\nранняя canonical fixture failure сохранены вместе с исправлениями.\n\nИтоговый отчёт — OTCHET47.md, полный proof — proverki/full47/,\nпакет разработки — proverki/krug47/. Цель Т-009 ещё открыта; работа\nпо S3 и S4 продолжается. Отложенная выборка не открывалась.\n'''
+ rows=[]
+ for i,path in enumerate(before,1):
+  original=Path(path).read_text();name=Path(path).name;block='## Круг 47: фактическое закрытие полного этапа\n\n'+common
+  if name=='PEREDACHA.md':
+   first,rest=original.split('\n',1);after=first+'\n\n'+block+'\n'+rest.lstrip('\n');patch='*** Begin Patch\n*** Update File: '+path+'\n@@\n '+first+'\n'+''.join('+'+line+'\n' for line in ('\n'+block).splitlines())+'*** End Patch\n'
+  else:
+   after=original+'\n'+block;tail=original.splitlines()[-6:];patch='*** Begin Patch\n*** Update File: '+path+'\n@@\n'+''.join(' '+line+'\n' for line in tail)+''.join('+'+line+'\n' for line in ('\n'+block).splitlines())+'*** End of File\n*** End Patch\n'
+  target=out/f'{i}_{name}.patch';target.write_text(patch);(out/(name+'.after')).write_text(after);rows.append({'path':path,'before_sha256':before[path],'after_sha256':hashlib.sha256(after.encode()).hexdigest(),'patch':str(target),'patch_sha256':sha(target)})
+ (out/'CLOSURE_PLAN.json').write_text(json.dumps({'status':'TMP_FINAL_CLOSURE_AFTER_ACTUAL_FULL47_ONLY','actual_full':fact,'manual_files':rows,'ROOT_writes':False,'apply_order':'parent copies approved proof/report then applies exact4manual patches and commits'},indent=2)+'\n')
+ print('Prepared actual full47 archive/final report/closure4 only in TMP; ROOT unchanged; full archive',sha(out/'full47_proof.tar'))
+if __name__=='__main__':main()

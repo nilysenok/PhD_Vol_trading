@@ -1,0 +1,864 @@
+......................................................s................. [  5%]
+......................................................F................. [ 11%]
+...........F.............................F.............................. [ 17%]
+.......F........................................F....................... [ 22%]
+...................F.........................................F.......... [ 28%]
+....................
+=================================== FAILURES ===================================
+______ test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel0'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x133190b50>
+capsys = <_pytest.capture.CaptureFixture object at 0x1331904f0>
+
+    def test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel13.py:714: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel0/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel0/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel0/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel1'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x133ba8fd0>
+capsys = <_pytest.capture.CaptureFixture object at 0x13381d100>
+
+    def test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel14.py:636: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel1/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel1/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel1/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel2'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x133f24400>
+capsys = <_pytest.capture.CaptureFixture object at 0x133f246d0>
+
+    def test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel15.py:519: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel2/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel2/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel2/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel3'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13443e8e0>
+capsys = <_pytest.capture.CaptureFixture object at 0x13443ea30>
+
+    def test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel20.py:454: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel3/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel3/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel3/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel4'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x134a62130>
+capsys = <_pytest.capture.CaptureFixture object at 0x134a62280>
+
+    def test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel21.py:486: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel4/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel4/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel4/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel5'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x134cd5250>
+capsys = <_pytest.capture.CaptureFixture object at 0x134cd53a0>
+
+    def test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel23.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel5/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel5/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel5/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+______ test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin ______
+
+copy_with_opening = (PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel6'), [{'S3_dd': -1.8, 'S3_dd_port': -1.08, 'S3_expo': ...2-27    0.210
+2025-12-28    0.210
+2025-12-29    0.210
+2025-12-30    0.210
+Name: key_rate, Length: 1062, dtype: float64)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1352b1ca0>
+capsys = <_pytest.capture.CaptureFixture object at 0x1352b1df0>
+
+    def test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin(copy_with_opening, monkeypatch, capsys):
+        tmp, rows, _ = copy_with_opening
+        monkeypatch.setattr(V, "VOROTA", tmp / "vorota.csv")
+        monkeypatch.setattr(R, "CEL", tmp)
+>       CEL.cmd_check()                                                                                   # SystemExit(1) при любом расхождении
+
+tests/test_trend_cel24.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel.py:431: in cmd_check
+    bad += LATE.check_late()                                                            # круги 9–17 (Л30, Л32, Л34, Л38, Л41–Л45): реестр, документ
+scripts/trend/cel_cmd47.py:236: in check_late
+    return C46.check_late() + check47()
+scripts/trend/cel_cmd47.py:230: in check47
+    bad = check_reestr47(d_prev, d47)
+scripts/trend/cel_cmd47.py:157: in check_reestr47
+    status=_outcomes(d47);by={p.name:p for p in G47.krug47()};pts=[by[n] for n in status['completed_names']];bad=[]
+scripts/trend/cel_cmd47.py:38: in _outcomes
+    return R47.validate_outcomes47(json.loads(R47.OUTCOMES47.read_text()),list(df.name))
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_full_actual/shard1/basetemp/cel6/attempts47.jsonl')
+name = '/private/tmp/trend47_full_actual/shard1/basetemp/cel6/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel6/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:127: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: divide by zero encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: overflow encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel10.py: 66 warnings
+tests/test_trend_cel11.py: 36 warnings
+tests/test_trend_cel13.py: 379 warnings
+tests/test_trend_cel14.py: 447 warnings
+tests/test_trend_cel15.py: 321 warnings
+tests/test_trend_cel20.py: 255 warnings
+tests/test_trend_cel21.py: 255 warnings
+tests/test_trend_cel23.py: 363 warnings
+tests/test_trend_cel24.py: 399 warnings
+tests/test_trend_cel26.py: 321 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:128: RuntimeWarning: invalid value encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel10.py: 4 warnings
+tests/test_trend_cel11.py: 8 warnings
+tests/test_trend_cel13.py: 35 warnings
+tests/test_trend_cel14.py: 33 warnings
+tests/test_trend_cel15.py: 45 warnings
+tests/test_trend_cel20.py: 121 warnings
+tests/test_trend_cel21.py: 121 warnings
+tests/test_trend_cel23.py: 121 warnings
+tests/test_trend_cel24.py: 121 warnings
+tests/test_trend_cel26.py: 93 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+tests/test_trend_cel10.py: 4 warnings
+tests/test_trend_cel11.py: 8 warnings
+tests/test_trend_cel13.py: 35 warnings
+tests/test_trend_cel14.py: 33 warnings
+tests/test_trend_cel15.py: 45 warnings
+tests/test_trend_cel20.py: 121 warnings
+tests/test_trend_cel21.py: 121 warnings
+tests/test_trend_cel23.py: 121 warnings
+tests/test_trend_cel24.py: 121 warnings
+tests/test_trend_cel26.py: 93 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+tests/test_trend_cel10.py: 4 warnings
+tests/test_trend_cel11.py: 8 warnings
+tests/test_trend_cel13.py: 35 warnings
+tests/test_trend_cel14.py: 33 warnings
+tests/test_trend_cel15.py: 45 warnings
+tests/test_trend_cel20.py: 121 warnings
+tests/test_trend_cel21.py: 121 warnings
+tests/test_trend_cel23.py: 121 warnings
+tests/test_trend_cel24.py: 121 warnings
+tests/test_trend_cel26.py: 93 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_metr.py:159: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ np.full(NT, 1.0 / NT)
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: divide by zero encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: overflow encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:35: RuntimeWarning: invalid value encountered in matmul
+    net = (w.G[rows] - w.C[rows]) @ wt
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: divide by zero encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: overflow encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel13.py: 86 warnings
+tests/test_trend_cel14.py: 95 warnings
+tests/test_trend_cel15.py: 95 warnings
+tests/test_trend_cel20.py: 89 warnings
+tests/test_trend_cel21.py: 89 warnings
+tests/test_trend_cel23.py: 89 warnings
+tests/test_trend_cel24.py: 89 warnings
+tests/test_trend_cel26.py: 89 warnings
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog_lib.py:36: RuntimeWarning: invalid value encountered in matmul
+    expo = np.abs(w.P[rows]) @ wt
+
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_doc14.py:72: RuntimeWarning: divide by zero encountered in matmul
+    net = (wc.G[rows] - wc.C[rows]) @ np.full(M.NT, 1.0 / M.NT)
+
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_doc14.py:72: RuntimeWarning: overflow encountered in matmul
+    net = (wc.G[rows] - wc.C[rows]) @ np.full(M.NT, 1.0 / M.NT)
+
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+  /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_doc14.py:72: RuntimeWarning: invalid value encountered in matmul
+    net = (wc.G[rows] - wc.C[rows]) @ np.full(M.NT, 1.0 / M.NT)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---- generated xml file: /private/tmp/trend47_full_actual/shard1/junit.xml -----
+============================== slowest durations ===============================
+113.98s call     tests/test_trend_cel13.py::test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin
+110.74s call     tests/test_trend_cel24.py::test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin
+110.61s call     tests/test_trend_cel23.py::test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin
+110.51s call     tests/test_trend_cel21.py::test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin
+110.51s call     tests/test_trend_cel20.py::test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin
+110.51s call     tests/test_trend_cel15.py::test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin
+110.33s call     tests/test_trend_cel14.py::test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin
+12.39s setup    tests/test_trend_cel21.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle21_openings_and_twin
+11.13s setup    tests/test_trend_cel20.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle20_openings_and_twin
+10.88s setup    tests/test_trend_cel26.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle26_openings_and_twin
+9.32s setup    tests/test_trend_cel23.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle23_openings_and_twin
+8.94s setup    tests/test_trend_cel24.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle24_openings_and_twin
+5.81s call     tests/test_trend_a_itog.py::test_printed_row_uses_dissertation_rate_not_repo_mutation_caught
+5.58s setup    tests/test_trend_a_itog.py::test_per_ticker_equals_saved_csv
+4.65s setup    tests/test_trend_cel13.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle13_openings_and_twin
+4.42s call     tests/test_trend_cel20.py::test_fresh_count_of_reference_point_in_new_process_equals_registry_row_and_saved_series_and_daily_file_market_does_not
+3.91s call     tests/test_trend_cel23.py::test_doc23_is_fresh_tables_are_not_wider_than_60_chars_and_has_the_required_sections
+3.88s call     tests/test_trend_cel23.py::test_check23_is_green_and_every_mutant_in_registry_is_caught
+3.56s setup    tests/test_trend_cel15.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle15_openings_and_twin
+3.43s setup    tests/test_trend_cel14.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle14_openings_and_twin
+2.79s call     tests/test_trend_cel24.py::test_doc24_is_fresh_tables_are_not_wider_than_60_chars_and_has_the_required_sections
+2.75s call     tests/test_trend_cel24.py::test_check24_is_green_and_every_mutant_in_registry_is_caught
+2.72s call     tests/test_trend_cel21.py::test_check21_is_green_and_every_mutant_in_registry_is_caught
+2.63s call     tests/test_trend_cel21.py::test_doc21_is_fresh_tables_are_not_wider_than_60_chars_and_has_the_required_sections
+2.28s call     tests/test_trend_cel23.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle23_openings_and_twin
+2.23s call     tests/test_trend_cel24.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle24_openings_and_twin
+2.23s call     tests/test_trend_cel21.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle21_openings_and_twin
+2.22s call     tests/test_trend_cel20.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle20_openings_and_twin
+2.21s call     tests/test_trend_cel26.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle26_openings_and_twin
+2.18s call     tests/test_trend_cel20.py::test_check20_is_green_and_every_mutant_in_registry_is_caught
+2.11s call     tests/test_trend_cel20.py::test_doc20_is_fresh_tables_are_not_wider_than_60_chars_and_has_the_required_sections
+2.11s call     tests/test_trend_cel15.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle15_openings_and_twin
+2.10s call     tests/test_trend_cel14.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle14_openings_and_twin
+2.07s call     tests/test_trend_cel13.py::test_svod_itog3_and_earlier_itogs_do_not_fail_after_circle13_openings_and_twin
+1.69s call     tests/test_trend_a_itog.py::test_reference_rows_mutation_do_goda_Y_takes_base_positions_is_caught
+1.35s call     tests/test_trend_cel14.py::test_doc14_is_fresh_and_tables_are_not_wider_than_60_chars
+1.32s call     tests/test_trend_cel14.py::test_check14_is_green_and_every_mutant_in_registry_is_caught
+1.14s call     tests/test_trend_cel13.py::test_check13_is_green_and_every_mutant_in_registry_is_caught
+1.09s call     tests/test_trend_cel26.py::test_check26_is_green_and_every_mutant_in_registry_is_caught
+1.08s call     tests/test_trend_cel26.py::test_doc26_is_fresh_tables_are_not_wider_than_60_chars_and_has_the_required_sections
+1.06s call     tests/test_trend_cel14.py::test_select14_roles_are_admitted_not_opened_and_overlap_rule_replaces_candidate
+1.01s call     tests/test_trend_cel10.py::test_check10_is_green_and_every_mutant_in_registry_is_caught
+0.99s call     tests/test_trend_cel15.py::test_check15_is_green_and_every_mutant_in_registry_is_caught
+0.98s call     tests/test_trend_cel15.py::test_doc15_is_fresh_and_tables_are_not_wider_than_60_chars
+0.92s call     tests/test_trend_cel13.py::test_doc13_is_fresh_and_tables_are_not_wider_than_60_chars
+0.81s call     tests/test_trend_cel20.py::test_select20_on_registry_follows_the_card_and_overlap_rule_replaces_candidate
+0.78s call     tests/test_trend_cel10.py::test_select10_skips_opened_pairs_and_ranked_requires_neighbours
+0.71s call     tests/test_trend_cel15.py::test_select15_roles_are_admitted_not_opened_and_overlap_rule_replaces_candidate
+0.61s call     tests/test_trend_cel13.py::test_gate_reads_index_high_low_only_inside_gate_for_mxst_point
+0.52s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S3-H1-N50-MN-L-f0+lm63top3wNu]
+0.41s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+ks+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cr63a63top3wNu+dv]
+0.41s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+cr63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+rb63a63top3wNu+dv]
+0.39s call     tests/test_trend_cel11.py::test_check11_is_green_and_every_mutant_in_registry_is_caught
+0.38s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cq126a63top3wNu+dv]
+0.37s call     tests/test_trend_cel26.py::test_composite_ranks_on_market_equal_independent_calculation_and_current_session_mutant_is_caught
+0.36s call     tests/test_trend_cel11.py::test_select11_skips_opened_pairs_ranks_by_kk_and_doc_tables_are_narrow
+0.36s call     tests/test_trend_a_sprav.py::test_real_outputs_if_present
+0.33s call     tests/test_trend_cel23.py::test_positions_equal_base_when_rules_are_off_and_circle23_has_no_leverage
+0.33s call     tests/test_trend_cel26.py::test_wS50_on_s4c_gives_one_over_k_capped_at_half_and_sum_of_weights_above_one_is_caught
+0.32s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+c3a63top3wNu+exd]
+0.32s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cq126a63top3wNu+dv]
+0.32s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.32s call     tests/test_trend_cel23.py::test_select23_on_registry_follows_the_card
+0.32s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+c3a63top3wNu+dv]
+0.31s call     tests/test_trend_cel13.py::test_positions13_three_places_without_replacement_and_weights_one_third
+0.31s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+eo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+fd126a63top3wNu+dv]
+0.31s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+cr126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv]
+0.31s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+cr63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.29s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cr126a63top3wNu+dv]
+0.29s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cr63a63top3wNu+exd]
+0.28s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+w2+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+exd]
+0.28s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+ts5+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv]
+0.28s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+kr63e0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+w2+dm63a63top3wNu+dv]
+0.28s call     tests/test_trend_cel24.py::test_select24_on_registry_follows_the_card
+0.28s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+w1+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+bf100e0+uDN50+dm63a63top3wNu+dv]
+0.28s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sp126d+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.28s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sp126d+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sp252d+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top5wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch189.63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd]
+0.27s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+bf100e50+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hy4+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+exd]
+0.27s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+kr63e50+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+es63a63top3wNu+exd]
+0.27s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+w1+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+ch126a63top3wS50+dv1]
+0.27s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top4wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+bf200e50+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126.126a63top3wNu+dv]
+0.27s call     tests/test_trend_cel21.py::test_positions21_equal_prior_positions_when_rule_is_inactive_and_circle21_has_no_leverage
+0.27s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+kr63e50+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+er63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+fd63a63top3wNu+exd]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch189.63a63top3wNu+dv]
+0.27s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+kr126e50+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh252a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+ch126a63top3wS50+dv0]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+rs50+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+cf63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+nt15g2+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cf63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sp126+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top5wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+exd]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+rs100+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+rs50+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+es126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+w2+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh252a63top3wNu+dv]
+0.26s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp126d+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+er63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+ug40.50.60+xd+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd]
+0.26s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+er126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+es63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top4wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S4-Dh-p10-m4-J252]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+eo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch63.63a63top3wNu+dv]
+0.26s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+sx1+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top5wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp252d+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+eo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+es126a63top3wNu+dv]
+0.25s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+bf100e50+uDN50+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+exd]
+0.25s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+fd63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sp126+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+aST+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv]
+0.25s call     tests/test_trend_cel13.py::test_gate_opens_circle13_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+exd]
+0.25s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+w1+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+eo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top5wNu+dv]
+0.25s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf50e50+uDN50+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+eo+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+aDN100+dm63a63top3wNu+dv]
+0.25s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N60-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er126a63top3wNu+dv]
+0.24s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch189.63a63top3wNu+exd]
+0.24s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+rs100+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv]
+0.24s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+cf63a63top3wNu+dv]
+0.24s call     tests/test_trend_a_itog.py::test_reference_rows_equal_independent_recount_from_own_directory
+0.24s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top4wNu+dv]
+0.24s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+fd126a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+bf100e50+uDN50+dm63a63top3wNu+exd]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+bf200e50+uDN50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+fd63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+rs50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel26.py::test_gate_opens_circle26_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+ch126a63top3wS50+dv]
+0.24s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+w2+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e+uDN50+dm63a63p50top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+kr63e50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel13.py::test_gate_opens_circle13_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+cfH4p40m3x2+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+lm63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+bf100e50+uDN50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+kr126e50+dm63a63top3wNu+dv]
+0.24s call     tests/test_trend_cel21.py::test_select21_on_registry_follows_the_card
+0.24s call     tests/test_trend_cel14.py::test_gate_opens_circle14_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+exd]
+0.24s call     tests/test_trend_cel14.py::test_gate_opens_circle14_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+exd]
+0.23s call     tests/test_trend_cel21.py::test_gate_opens_circle21_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+es63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+exd-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+exd]
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top4wNu+dv-S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv]
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh126a63top3wNu+dv]
+0.23s call     tests/test_trend_cel14.py::test_gate_opens_circle14_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+nt15g2+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel20.py::test_gate_opens_circle20_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+er63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf200e50+uDN50+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+hh252a63top3wNu+dv]
+0.23s call     tests/test_trend_cel10.py::test_gate_opens_circle10_pair_dividends_inside_gate_and_base_without_dividends_is_saved
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+dm63a63top5wNu+dv]
+0.23s call     tests/test_trend_cel24.py::test_gate_opens_circle24_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+sx1+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+uDN50+xd+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+aDN50+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel23.py::test_gate_opens_circle23_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+aDN100+dm63a63top3wNu+dv]
+0.23s call     tests/test_trend_cel15.py::test_gate_opens_circle15_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+xd+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e+lm63top3wNu+dv]
+0.23s call     tests/test_trend_cel14.py::test_gate_opens_circle14_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50+cd10+dm63a63top3wNu+dv]
+0.22s call     tests/test_trend_cel11.py::test_gate_opens_circle11_pair_and_exd_twin_dividends_inside_gate_and_base_is_saved[dv]
+0.22s call     tests/test_trend_cel13.py::test_gate_opens_circle13_pairs_dividends_inside_gate_and_base_is_saved[S3-H1-N50-MN-L-f0+dm63a63top3wNu+dv-S4-H4-p40-m3-L-f0+mf100e50u+lm63top3wNu+dv]
+0.21s call     tests/test_trend_cel20.py::test_positions20_equal_prior_rank_when_rank_is_plain_momentum_and_circle20_has_no_leverage
+0.21s call     tests/test_trend_cel11.py::test_gate_opens_circle11_pair_and_exd_twin_dividends_inside_gate_and_base_is_saved[exd]
+0.20s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S4-H4-p40-m3-L-f0+atrMmed+lm63top3wNu]
+0.19s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S3-H1-N50-MN-L-f0+sw200top3wNu]
+0.19s call     tests/test_trend_cel14.py::test_itog3_text_says_which_pairs_are_counted_and_shows_both_variance_counts
+0.19s call     tests/test_trend_cel15.py::test_itog3_text_says_dividend_gap_is_not_credited_in_the_no_dividend_section
+0.18s call     tests/test_trend_cel21.py::test_states_known_answer_every_rule_looks_only_at_past_sessions_and_mutants_are_caught
+0.15s call     tests/test_trend_a_itog.py::test_rows_after_end_of_period_do_not_reach_the_count
+0.15s call     tests/test_trend_cel24.py::test_positions_equal_base_when_rules_are_off_and_circle24_has_no_leverage
+0.15s call     tests/test_trend_a_sprav.py::test_honest_variants_verify_and_hit_same_lines_as_diff
+0.14s call     tests/test_trend_cel26.py::test_select26_on_registry_follows_the_card
+0.14s call     tests/test_trend_cel26.py::test_circle26_has_no_leverage_and_wS50_keeps_the_days_of_s4c
+0.11s call     tests/test_trend_cel13.py::test_select13_roles_are_admitted_not_opened_distinct_and_series_checks_catch_equal_series
+0.11s call     tests/test_trend_a_sprav.py::test_saved_diffs_equal_regenerated
+0.10s call     tests/test_trend_cel10.py::test_mutant_dv_changes_positions_of_the_base_is_caught
+0.10s call     tests/test_trend_cel14.py::test_udn_channel_entry_is_closed_by_market_filter_and_mutant_is_caught
+0.10s call     tests/test_trend_cel10.py::test_mutant_selection_under_exd_adjusts_series_one_day_early_is_caught
+0.10s call     tests/test_trend_cel14.py::test_cd_pause_known_answer_and_both_mutants_are_caught
+0.10s call     tests/test_trend_cel10.py::test_exd_selection_and_signal_use_adjusted_series_and_mutant_with_raw_prices_is_caught
+0.10s call     tests/test_trend_cel24.py::test_hh_scores_use_last_closed_sessions_close_window_and_mutants_are_caught
+0.10s call     tests/test_trend_cel26.py::test_open_pair_refuses_unknown_circle26_name_and_wrong_strategy
+0.09s call     tests/test_trend_cel23.py::test_review_drops_inadmitted_from_rank_and_next_admitted_takes_the_place_and_mutants_are_caught
+0.09s call     tests/test_trend_cel13.py::test_topup_known_answer_and_mutant_that_tops_up_below_average_is_caught
+0.08s call     tests/test_trend_cel11.py::test_nt_known_answer_matches_reference_and_mutants_are_caught
+0.08s call     tests/test_trend_cel24.py::test_open_pair_refuses_unknown_circle24_name_and_wrong_strategy
+0.08s call     tests/test_trend_cel20.py::test_open_pair_refuses_unknown_circle20_name_and_wrong_strategy
+0.08s call     tests/test_trend_a_itog.py::test_per_ticker_equals_saved_csv
+0.08s call     tests/test_trend_cel23.py::test_open_pair_refuses_unknown_circle23_name_and_wrong_strategy
+0.08s call     tests/test_trend_cel21.py::test_open_pair_refuses_unknown_circle21_name_and_wrong_strategy
+0.07s call     tests/test_trend_cel13.py::test_be_known_answer_and_early_exit_mutant_is_caught
+0.07s call     tests/test_trend_cel14.py::test_mf100e25_gives_quarter_weight_and_mutant_with_half_is_caught
+0.07s call     tests/test_trend_cel13.py::test_commission_is_charged_on_topup_and_mutant_without_it_is_caught
+0.07s call     tests/test_trend_cel20.py::test_free_place_stays_in_cash_sum_of_weights_at_most_one_and_mutant_is_caught
+0.07s call     tests/test_trend_cel15.py::test_p15_plain_equals_earlier_circles_code_and_leverage_is_checked_through_common_count
+0.07s call     tests/test_trend_cel23.py::test_daily_gate_uses_previous_session_only_and_mutants_are_caught
+0.06s call     tests/test_trend_cel24.py::test_sx1_known_answer_and_two_of_one_industry_and_a63_first_mutants_are_caught
+0.06s call     tests/test_trend_cel21.py::test_free_place_stays_in_cash_sum_of_weights_at_most_one_and_mutant_is_caught
+0.06s call     tests/test_trend_cel23.py::test_admission_counts_signal_on_paper_not_selected_position_and_mutant_is_caught
+0.06s call     tests/test_trend_cel15.py::test_mf50e_uses_sma_of_50_sessions_and_mutant_with_100_is_caught
+0.06s call     tests/test_trend_a_sprav.py::test_reserve_counts_real_outputs_if_present_Л10
+0.06s call     tests/test_trend_cel24.py::test_run_krug24_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel13.py::test_py_known_answer_and_mutants_are_caught
+0.06s call     tests/test_trend_a_itog.py::test_matmul_portfolio_equals_fsum_on_real_s3_a
+0.06s call     tests/test_trend_cel23.py::test_run_krug23_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel21.py::test_run_krug21_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_a_itog.py::test_calendar_year_table_known_answer_and_scale_mutation_caught
+0.06s call     tests/test_trend_cel15.py::test_run_krug15_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel26.py::test_run_krug26_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel14.py::test_run_krug14_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel20.py::test_run_krug20_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel13.py::test_run_krug13_refuses_second_run_and_every_cel_file_stays_within_500_lines
+0.06s call     tests/test_trend_cel15.py::test_xd_ed_known_answer_and_four_mutants_are_caught
+0.05s call     tests/test_trend_cel14.py::test_donchian_second_signal_known_answer_and_unclosed_bar_mutant_is_caught
+0.05s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S3-H1-N50-MN-L-f0+dm63a63top3wNu]
+0.05s call     tests/test_trend_cel10.py::test_dividend_rules_on_selection_bases_known_answer[S4-H1-p200-m4-L-f0+cf50x1+lm63top3wNu]
+0.05s call     tests/test_trend_cel13.py::test_imoex_daily_hl_known_answer_and_cut_at_read_and_gate_closed
+0.05s call     tests/test_trend_cel10.py::test_mutant_exd_returns_on_cutoff_day_at_open_is_caught
+0.05s call     tests/test_trend_cel10.py::test_dividend_rules_flat_event_ticker_no_position_before_cutoff
+0.05s call     tests/test_trend_cel13.py::test_p13_plain_rules_equal_circle_12_and_circle_5_code_on_synthetic_market
+0.05s call     tests/test_trend_cel10.py::test_mutant_exd_receives_the_dividend_is_caught
+0.05s call     tests/test_trend_cel23.py::test_ast_uses_last_closed_h4_bar_and_unclosed_bar_mutant_is_caught
+0.05s call     tests/test_trend_cel10.py::test_grid10_neighbours_follow_the_card
+0.05s call     tests/test_trend_cel15.py::test_open_pair_refuses_unknown_circle15_name
+0.05s call     tests/test_trend_cel24.py::test_reestr_first_2223_rows_are_those_of_commit_40cf936ac_and_circle24_is_appended
+0.05s call     tests/test_trend_cel15.py::test_reestr_first_1827_rows_are_those_of_commit_1187ea992_and_circle15_is_appended
+0.05s call     tests/test_trend_cel20.py::test_reestr_first_2105_rows_are_those_of_commit_24bdd0463_and_circle20_is_appended
+0.05s call     tests/test_trend_cel26.py::test_reestr_first_2259_rows_are_those_of_commit_cc2863631_and_circle26_is_appended
+0.05s call     tests/test_trend_cel14.py::test_reestr_first_1731_rows_are_those_of_commit_339ddc7ce_and_circle14_is_appended
+0.05s call     tests/test_trend_cel23.py::test_reestr_first_2193_rows_are_those_of_commit_034fd97e3_and_circle23_is_appended
+0.05s call     tests/test_trend_cel11.py::test_mf_uses_index_of_last_completed_session_and_mutant_with_current_session_is_caught
+0.05s call     tests/test_trend_cel11.py::test_wides11_runs_every_rule_on_synthetic_market_with_dividend_and_base_has_same_positions
+0.05s call     tests/test_trend_cel24.py::test_top4_top5_hold_n_places_of_1_over_n_and_mutants_are_caught
+0.05s call     tests/test_trend_cel21.py::test_bf_replaces_mf_in_s4_and_kr_adds_to_it_and_mutant_is_caught
+0.05s call     tests/test_trend_cel21.py::test_reestr_first_2133_rows_are_those_of_commit_0e6356c7c_and_circle21_is_appended
+0.05s call     tests/test_trend_cel13.py::test_reestr_first_1615_rows_are_those_of_commit_5e491f3e5_and_circle13_is_appended
+0.04s call     tests/test_trend_cel13.py::test_dm63a63_failed_paper_is_not_replaced_and_mutant_that_replaces_is_caught
+0.04s call     tests/test_trend_cel23.py::test_weekly_review_dates_known_answer_and_mutants_are_caught
+0.04s call     tests/test_trend_cel14.py::test_positions14_places_weights_and_leverage_assertion_with_mutants
+0.04s call     tests/test_trend_cel23.py::test_adn_is_intersection_of_band_and_channel_and_union_mutant_is_caught
+0.04s call     tests/test_trend_cel14.py::test_p14_plain_equals_circle_13_code_on_synthetic_market
+0.04s call     tests/test_trend_cel13.py::test_leverage_assertion_fires_on_weights_above_one_in_s4_and_s3
+0.04s call     tests/test_trend_cel10.py::test_reestr_first_1154_rows_are_those_of_commit_0fffaa785_and_circle10_is_appended
+0.04s call     tests/test_trend_cel11.py::test_reestr_first_1281_rows_are_those_of_commit_83079380a_and_circle11_is_appended
+0.04s call     tests/test_trend_a_itog.py::test_cli_unknown_flag_refused_and_check_compares_with_doc
+0.03s call     tests/test_trend_cel13.py::test_open_pair_refuses_unknown_circle13_name
+0.03s call     tests/test_trend_cel14.py::test_open_pair_refuses_unknown_circle14_name
+0.03s call     tests/test_trend_cel11.py::test_wiv_positions_no_leverage_and_monthly_weights_follow_the_vectors
+0.03s call     tests/test_trend_cel24.py::test_hh_review_order_equals_independent_ranking_on_market
+0.03s call     tests/test_trend_cel24.py::test_sum_of_weights_above_one_is_caught_including_five_places_of_one_third
+0.03s call     tests/test_trend_cel11.py::test_sigma_uses_closes_before_the_revision_day_and_mutant_with_current_day_is_caught
+0.03s call     tests/test_trend_cel13.py::test_itog3_names_the_best_dv_pair_by_mera_pair_k_also_when_it_has_the_new_s3
+0.03s call     tests/test_trend_cel11.py::test_mf_h_equals_the_old_mkt_filter_of_circle_1
+0.02s call     tests/test_trend_cel14.py::test_udn_union_keeps_band_signal_when_channel_is_off
+0.02s call     tests/test_trend_cel23.py::test_sum_of_weights_above_one_is_caught
+0.02s call     tests/test_trend_cel15.py::test_xd_and_ed_come_after_the_union_and_before_the_partial_entry_multiplier
+0.02s call     tests/test_trend_cel24.py::test_scores24_rank_is_hh_for_hh_points_and_momentum_for_others
+0.02s call     tests/test_trend_cel15.py::test_positions15_three_places_and_leverage_assertion_with_mutant
+0.02s call     tests/test_trend_cel24.py::test_sx1_position_of_skipped_same_industry_paper_is_zero_and_a63_failed_place_stays_in_cash
+0.02s call     tests/test_trend_cel14.py::test_free_place_is_cash_when_paper_has_no_signal_or_failed_condition
+0.02s call     tests/test_trend_cel23.py::test_grid23_counts_names_neighbours_and_rules
+0.02s call     tests/test_trend_a_sprav.py::test_metrics_excess_drops_with_rate_and_commission_sign
+0.02s call     tests/test_trend_a_sprav.py::test_trades_per_year_main_is_code_definition_second_is_cells_Л10
+0.02s call     tests/test_trend_cel14.py::test_overlap_known_answer
+0.02s call     tests/test_trend_cel21.py::test_grid21_counts_names_neighbours_and_rules
+0.02s call     tests/test_trend_cel10.py::test_open_pair_refuses_unknown_circle10_name
+0.02s call     tests/test_trend_cel11.py::test_open_pair_refuses_unknown_circle11_name
+0.01s call     tests/test_trend_a_sprav.py::test_trading_sharpe_after_commission_below_gross_and_equal_without_commission_Л10
+0.01s call     tests/test_trend_cel24.py::test_grid24_counts_names_neighbours_and_rules
+0.01s call     tests/test_trend_a_itog.py::test_oos_period_known_answer_boundary_delta_and_mutation
+0.01s call     tests/test_trend_cel21.py::test_select21_requires_share_gain_and_targets_and_mutants_are_caught
+0.01s call     tests/test_trend_a_sprav.py::test_metrics_known_answers_zero_rate
+0.01s call     tests/test_trend_cel24.py::test_select24_requires_share_gain_and_targets_and_mutants_are_caught
+0.01s call     tests/test_trend_cel23.py::test_select23_requires_share_gain_and_targets_and_mutants_are_caught
+0.01s call     tests/test_trend_cel20.py::test_select20_requires_share_gain_and_targets_and_mutants_are_caught
+0.01s call     tests/test_trend_cel20.py::test_grid20_counts_names_neighbours_and_ranks
+0.01s call     tests/test_trend_cel14.py::test_order14_treats_k_within_half_point_as_equal_and_prefers_higher_sharpe_and_mutant_is_caught
+0.01s call     tests/test_trend_cel26.py::test_select26_requires_share_gain_and_targets_and_mutants_are_caught
+0.01s call     tests/test_trend_a_itog.py::test_document_starts_with_warning_and_has_reference_and_oos_blocks
+0.01s call     tests/test_trend_a_itog.py::test_implied_rate_known_answer_and_files_disagree
+0.01s call     tests/test_trend_cel26.py::test_grid26_counts_names_neighbours_and_rules
+0.01s call     tests/test_trend_a_itog.py::test_document_has_l11_sections
+0.01s call     tests/test_trend_a_sprav.py::test_verdict_known_answer_and_mutations
+0.01s call     tests/test_trend_cel15.py::test_grid15_counts_names_neighbours_and_rules
+0.01s call     tests/test_trend_a_sprav.py::test_exact_equal_is_bitwise
+0.01s call     tests/test_trend_a_sprav.py::test_param_changes_known_answer
+0.01s call     tests/test_trend_cel14.py::test_grid14_counts_names_neighbours_and_rules
+
+(835 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_trend_cel13.py::test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin
+FAILED tests/test_trend_cel14.py::test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin
+FAILED tests/test_trend_cel15.py::test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin
+FAILED tests/test_trend_cel20.py::test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin
+FAILED tests/test_trend_cel21.py::test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin
+FAILED tests/test_trend_cel23.py::test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin
+FAILED tests/test_trend_cel24.py::test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/a_itog_lib.py:96: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+7 failed, 372 passed, 1 skipped, 23490 warnings in 977.88s (0:16:17)

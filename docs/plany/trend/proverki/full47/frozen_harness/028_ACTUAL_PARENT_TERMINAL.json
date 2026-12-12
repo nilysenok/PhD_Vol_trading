@@ -1,0 +1,15 @@
+{
+  "session": 76843,
+  "actual_tool_response": {
+    "chunk_id": "541f29",
+    "wall_time_seconds": 12.128326792,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "scope": "7realrepresentatives3legacyhelpers+4integration47; ROOTfinancialsource/native/data unchanged",
+  "artifact_sha256": {
+    "pytest.log": "8baf659a01010528e4a8e23b12660e030d4c96d429e8f70dad1a9cb62ac9cda3",
+    "junit.xml": "ecd715fed9d7602a40180771649f0be1e09ab44710f96cf03ffc4d845d6d3071"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "session_id": 38988,
+  "actual_collected_chunk_id": "0439ff",
+  "actual_exit_code": 1,
+  "actual_output_verified_subset": {
+    "actual_returncodes": [
+      0,
+      2,
+      2
+    ],
+    "total_tests": 729,
+    "expected_tests": 2408,
+    "failures": 14,
+    "success": false,
+    "complete_coverage": false,
+    "source_data_tests_hashes_after_exact": true,
+    "manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30"
+  },
+  "classification": "CONTROLLED_SIGINT_FAILED_PARTIAL_NOT_FULL_RESULT",
+  "terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+  "interruption_receipt_sha256": "eaa27fdeb7035ccd45863b67752d18075e99f5636f6e0c0e0b72e00a1e2817a4",
+  "junit_sha256": {
+    "shard1/junit.xml": "4ba0486213b97f16afc3a1b58c1a1797e8c5b49cc018cd5bdf24c85c84e2ffda",
+    "serial_pereschet/junit.xml": "d8031817d8b69c3db95646d56fc16d1e7ecd9604f75efa55818a1b1e2ee719a6",
+    "shard2/junit.xml": "cd1497b6831d8422cb79f5d9bea861612dc8624cd4f13b17e5dff620cafee3a5"
+  },
+  "not_claimed": [
+    "complete full2408 run",
+    "fullsuccess",
+    "allfour oldskips observed"
+  ],
+  "next": "Narrow3metadata-copy fixturefix afterpureREDGREEN+SOURCEpeer and actual14FileNotFound traces confirmed; new successful full2408 retry mandatory"
+}

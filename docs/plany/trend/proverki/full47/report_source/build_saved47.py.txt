@@ -1,0 +1,87 @@
+# coding: utf-8
+"""Saved metadata only: no market/parquet reads, imports or strategy reruns."""
+import ast,csv,hashlib,io,json,math,xml.etree.ElementTree as ET
+from math import e,sqrt
+from pathlib import Path
+from statistics import NormalDist
+import numpy as np
+import pandas as pd
+B=Path(__file__).resolve().parent;ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');D=ROOT/'docs/plany/trend/cel'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def load(p):return json.loads(Path(p).read_text())
+def extract(path,names,namespace):
+ tree=ast.parse(Path(path).read_text());nodes=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name in names]
+ assert {x.name for x in nodes}==set(names)
+ exec(compile(ast.Module(body=nodes,type_ignores=[]),str(path),'exec'),namespace)
+ return namespace
+
+def main():
+ oldpath=Path('/tmp/trend46_report_actual/result.json');old=load(oldpath);auditpath=Path('/tmp/trend46_report_peer/ACTUAL_AUDIT.json');audit=load(auditpath)
+ assert sha(oldpath)=='9333c1000b00908abe719b7a358f9af62e7653c506b657ce9cdf1cc8e94195ab'
+ assert sha(auditpath)=='9c36dfce8bd26d3edbddfb010685c0ba458d6d23c99724d01021f5a21837d7b0' and audit['status']=='ACTUAL_SAVED_REPORT46_AUDIT_PASS'
+ inputs=[D/'reestr.csv',D/'vorota.csv',D/'ustoj_prosmotry.csv',D/'attempts47.jsonl',D/'outcomes47.json',D/'terminal_census47.json',ROOT/'docs/plany/trend/proverki/krug47/admission/result.json',ROOT/'docs/plany/trend/proverki/krug47/admission/parent_result.json',ROOT/'scripts/trend/chest_k2.py',ROOT/'scripts/trend/cel_svod.py',ROOT/'scripts/trend/cel_itog3_dev.py']
+ before={str(p):sha(p) for p in inputs};registry=list(csv.DictReader((D/'reestr.csv').open()));opened=list(csv.DictReader((D/'vorota.csv').open()))
+ assert len(registry)==2649 and len(opened)==127
+ for p in (D/'vorota.csv',D/'ustoj_prosmotry.csv'):assert sha(p)==old['root_sha256_before'][str(p)]
+ canonical=load(ROOT/'docs/plany/trend/proverki/krug47/CANONICAL47_CURRENT.json');assert hashlib.sha256((D/'reestr.csv').read_bytes()[:canonical['prefix_bytes']]).hexdigest()==canonical['registry_before']
+ outcome=load(D/'outcomes47.json');ledger=[json.loads(x) for x in (D/'attempts47.jsonl').read_text().splitlines()]
+ assert len(ledger)==48 and [x['status'] for x in ledger]==['started','completed']*24
+ starts={x['point_name'] for x in ledger if x['status']=='started'};registered={x['name'] for x in registry if x['krug']=='47'};new_trials=len(starts|registered)
+ assert new_trials==24 and starts==registered==set(outcome['completed_names']) and outcome['blocked_points']==[]
+ own=load(inputs[6]);assert sha(inputs[6])==sha(inputs[7])=='2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8'
+ assert own['verdict']=='NO ELIGIBLE DISTINCT CANDIDATE' and own['own_candidates']==[] and own['gate_authorized'] is False
+ assert all(x['selected'] is None for x in own['saved24']['family_selection'].values())
+ frame=pd.DataFrame(registry);frame['sharpe']=pd.to_numeric(frame.sharpe,errors='raise')
+ sign_ns=extract(ROOT/'scripts/trend/cel_svod.py',('sign','has_dev','sign_rows'),{'STRATS':('S3','S4')});sign,bad=sign_ns['sign_rows'](frame,opened)
+ assert {k:list(v) for k,v in sign.items()}==old['sign']
+ dsr_ns=extract(ROOT/'scripts/trend/chest_k2.py',('dsr',),{'np':np,'e':e,'sqrt':sqrt,'NormalDist':NormalDist,'EULER':.5772156649015329})
+ distinct_ns=extract(ROOT/'scripts/trend/cel_itog3_dev.py',('distinct_trials',),{})
+ attempts=old['counts']['attempts']+new_trials;views=old['counts']['extra_views'];Ns=[len(opened)+views,attempts+len(opened)+views];assert attempts==2729 and Ns==[129,2858]
+ dsr=[]
+ for strategy in ('S3','S4'):
+  samples={'rows':[float(x[strategy+'_sharpe']) for x in opened],'points':distinct_ns['distinct_trials'](opened,strategy)}
+  for sample,trials in samples.items():
+   previous=next(x for x in old['DSR'] if x['strat']==strategy and x['sample']==sample and x['count_kind']=='primary_N' and x['N']==2834)
+   stats=previous['result'];assert len(trials)==previous['n_observed'] and abs(float(np.var(trials,ddof=1))-stats['var'])<1e-15
+   actual,threshold=dsr_ns['dsr'](stats['sharpe'],trials,stats['T'],stats['skew'],stats['kurt'],n_trials=2834)
+   assert abs(actual-stats['dsr'])<1e-14 and abs(threshold-stats['sr0'])<1e-14
+   for n in Ns:
+    value,sr0=dsr_ns['dsr'](stats['sharpe'],trials,stats['T'],stats['skew'],stats['kurt'],n_trials=n)
+    assert np.isfinite([value,sr0]).all();dsr.append({'strat':strategy,'sample':sample,'N':n,'n_observed':len(trials),'result':{**stats,'N':n,'dsr':value,'sr0':sr0}})
+ failed_path=Path('/tmp/trend47_full_actual/TERMINAL.json');failed=load(failed_path);parent_failed=Path('/tmp/trend47_full_actual/ACTUAL_PARENT_COLLECTION.json')
+ assert sha(failed_path)=='9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06' and sha(parent_failed)=='f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0'
+ assert failed['success'] is False and failed['complete_coverage'] is False and failed['actual_returncodes']==[0,2,2]
+ failure_nodes=[n for phase in failed['phase_names'] for n in ET.parse(failed_path.parent/phase/'junit.xml').getroot().iter('failure')]
+ assert len(failure_nodes)==14 and all('FileNotFoundError' in n.get('message','') and 'attempts47.jsonl' in n.get('message','') for n in failure_nodes)
+ result={'status':'SAVED_REPORT47_DRAFT_PENDING_ACTUAL_FULL47','best':old['best'],'definition':old['definition'],'main':old['main'],'period2025':old['period2025'],'without2023':old['without2023'],
+ 'counts':{'canonical_rows':len(registry),'attempts':attempts,'openings':len(opened),'historical_views':views,'new_public':0,'new_views':0,'primary_N':Ns,'trial_census':'union distinct started47/registry47; baseline2705+24, all24 genuine completed'},
+ 'sign':sign,'DSR':dsr,'development47':{'declared':24,'completed':24,'blocked':0,'family_selection':own['saved24']['family_selection'],'own_successful_candidate_bar_reconstructions':0,'nonvacuous_refusal_reconstructions':0},
+ 'scope':'All24 saved aggregate/halves/next/calendar/orig17/K/flags audited; no eligible candidate, therefore no successful own signal/bar reconstruction. No blocked variant, therefore no nonvacuous neededness replay. No new market/heldout/parquet reads by this report.',
+ 'DSR_method':'Exact AST-extracted chest_k2.dsr + cel_itog3_dev.distinct_trials; unchanged authoritative audited sufficient statistics from report46. OldN2834 reproduced exactly before only N changes to2858. Sharpe trial samples from unchanged registered openings CSV, no invented rows.',
+ 'public_metrics_source_sha256':sha(oldpath),'public_metrics_actual_audit_sha256':sha(auditpath),'input_sha256_before':before,'input_sha256_after':{str(p):sha(p) for p in inputs},'full47':{'actual_running_session_reported_by_parent':None,'running_manifest_sha256':None,'last_failed_attempt_session':38988,'last_failed_attempt':failed,'last_failed_terminal_sha256':sha(failed_path),'last_failed_parent_collection_sha256':sha(parent_failed),'failed_full_attempts':[{'manifest_path':'/tmp/trend47_full/MANIFEST.json','manifest_sha256':sha('/tmp/trend47_full/MANIFEST.json'),'terminal_path':str(failed_path),'terminal_sha256':sha(failed_path),'parent_collection_path':str(parent_failed),'parent_collection_sha256':sha(parent_failed),'source_directory':'/tmp/trend47_full','output_directory':'/tmp/trend47_full_actual','classification':'FAILED_INTERRUPTED_PARTIAL_NOT_FULL_PASS'}],'failed_final_freeze_receipt_sha256':sha('/tmp/trend47_full/FAILED_FINAL_FREEZE_ACTUAL.json'),'failed_final_freeze':load('/tmp/trend47_full/FAILED_FINAL_FREEZE_ACTUAL.json'),'state':'FAILED_INTERRUPTED_AWAIT_NEW_SUCCESSFUL_FULL47','inventory_session_reported_by_parent':68034,'manifest_sha256':sha('/tmp/trend47_full/MANIFEST.json'),'terminal_sha256':None,'actual_passed':None}}
+ assert result['input_sha256_before']==result['input_sha256_after'];(B/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+ lines=['# Круг 47: разработка завершена, полный G7 не закрыт','',
+ 'Все 24 варианта посчитаны, но ни одно из трёх семейств не дало допустимого отличающегося кандидата. Нового открытия нет. Лучшей остаётся пара №122: 7 из 8 целей; задача Т-009 продолжается.','',
+ 'Проверяющий независимо повторил сводные показатели всех 24 сохранённых рядов; родитель получил побайтно тот же результат (2780179f…). Полных собственных баровых реконструкций кандидатов — 0: допустимых кандидатов нет. Blocked — 0, ненулевых случаев проверки необходимости отказа тоже нет. Это не выдаётся за повтор 24 полных симуляций.','',
+ '## Лучшая открытая пара, исходные 17 бумаг','', 'Мера = наибольшее относительное отставание от четырёх целей. Основной период 2022–03.02.2026; доходность календарная, inactive0 сохранено.','', '```','показатель    цель S3/S4      факт S3/S4      статус','Шарп          0,62/0,92       0,915/1,063     да/да','доходность,%  16,4/14,8       16,734/18,209   да/да','просадка,%   -34,9/-28,0     -11,327/-9,635  да/да','приб. дней,%  51,6/52,2       53,153/51,806   да/нет','```','',
+ 'У S4 не выполнена доля прибыльных дней: не хватает 0,394 п. п.; мера пары 0,755%. Экспозиция S3/S4 — 40,147/40,494%, сделок в год — 9,435/7,665.','',
+ '2022–2025 отдельно:','', '```','показатель    цель S3/S4      факт S3/S4      статус','Шарп          0,62/0,92       0,836/0,938     да/да','доходность,%  16,4/14,8       15,786/16,596   нет/да','просадка,%   -34,9/-28,0     -11,327/-9,635  да/да','приб. дней,%  51,6/52,2       52,982/51,271   да/нет','```','',
+ 'На 2022–2025 S3 не достигает цели доходности, S4 — прибыльных дней. Без 2023 года Шарп обеих отрицателен (−0,084/−0,163), доходность — 4,521/3,338%: результат существенно зависит от 2023 года. Эти публичные показатели перенесены из независимо проверенного отчёта46; публичные строки и ряды не изменились.','',
+ '## Счётчики и DSR','',f'Попыток {attempts}; открытий 127; исторических просмотров 2. Новых просмотров и открытий — 0. N = 129 и 2858. Знак совпал в 111 из 142 случаев, у пары — в 95 из 120.','', '```','выборка дисперсии      N        S3        S4']
+ for sample in ('rows','points'):
+  for n in Ns:
+   vals=[next(x['result']['dsr'] for x in dsr if x['strat']==s and x['sample']==sample and x['N']==n) for s in ('S3','S4')]
+   label='все открытия' if sample=='rows' else 'разные точки';lines.append(f'{label:<20} {n:>4}    {vals[0]:.4f}    {vals[1]:.4f}')
+ lines += ['```','', 'DSR посчитан прежней функцией по сохранённым достаточным статистикам и неизменным Шарпам зарегистрированных открытий. Старый результат при N=2834 точно воспроизведён; изменено только N. В дисперсию не добавлялись вымышленные пробы. Статистически значимым результат не объявляется; выборка открытий использовалась для отбора, это не OOS.','',
+ '## Доказательства и незавершённое','', 'В ROOT перенесены точные 11 исходников и 11 независимых тестов, 24 native ряда и доказательства. Реестр: 2625 → 2649; текущие и исторические ворота — 127. Финансовая математика и native24 при исправлении копирования proof-файлов тестом не менялись.','',
+ 'Исторические SOURCE e911, CANONICAL33d и DATA c1d0 сохранены. Отдельные CURRENT bindings фиксируют только исправленный интеграционный тест; current cold check завершён с кодом 0. Свежая каноническая проверка: 187 passed, без skip/deselect (191,02 с). Основной CHECK также завершён с кодом 0.','',
+ '**G7 остаётся открыт.** Первый полный запуск 47 (38988, manifest 713e5735…) завершён с кодами 0/2/2 и остановлен после 14 одинаковых ошибок FileNotFoundError: attempts47.jsonl. Получен неполный набор 729 случаев, поэтому полного PASS нет. Причина подтверждена XML: старые copy-фикстуры не переносили новый JSONL proof. Защищённые исходники и данные после остановки точны. Нужны узкое исправление метаданных фикстур и новый полный запуск; старый full46 его не заменяет. Попытка финального metadata freeze завершилась до создания manifest ошибкой NameError native_pins (сессия13624); фактическая квитанция 2feafa3d… сохранена. Финансовые исходники и native при этом не менялись.','',
+ 'Пути пакета: `docs/plany/trend/proverki/krug47/`; описание разработки: `docs/plany/trend/CEL_KRUG47.md`; native ряды: `docs/plany/trend/cel/<имя>/daily.parquet`. Исторические абсолютные пути в proof не перебазированы молча. Все отдельные годы, raw/netdiv и прочие неизменные проверки лучшей пары сохранены в отчёте открытия127.','',
+ 'CEL_ITOG3 по умолчанию остаётся совместимой сводкой №121; его нулевая мера не заменяет основную оценку по original17/calendar. Отложенная выборка не читалась, подходы B/C/D и текст диссертации не менялись.','']
+ text='\n'.join(lines);inside=False
+ for line in text.splitlines():
+  if line.startswith('```'):inside=not inside
+  elif inside:assert len(line)<=60,(len(line),line)
+ (B/'REPORT.md').write_text(text);print('PASS saved-only report47,DSR oldN replay/sign/counters verified; ROOT unchanged; full47 explicitly pending')
+ print('REPORT',sha(B/'REPORT.md'),'RESULT',sha(B/'result.json'))
+if __name__=='__main__':main()

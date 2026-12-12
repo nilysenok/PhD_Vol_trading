@@ -1,0 +1,53 @@
+"""CURRENT2 binding: exactly three metadata-copy fixtures, never an old-pin rebase."""
+import copy
+from pathlib import Path
+import current_binding as C
+ROOT=C.ROOT
+BASE1=C.BASE/'amendment'
+CUR1_SOURCE='af77f575e93b4c01baa1158180645c4b55b23bc0a400c47d34040af969da49fa'
+CUR1_CANON='e83cbcd7d948979c8f4533bcf50ef3b42a07f0e041a3909e61f0cec2dd52a621'
+CUR1_COPY='75058b0937dd42e2a57fc3d8a5d88b7f7a0dbc18bf048ac6b0f75a8c4f5fc1a3'
+FAILED='713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30'
+TERMINAL='9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06'
+PARENT='f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0'
+PEER='af356b4e3b1534c3f5a75f6b711e15f5cfa9f2d0dc6884f70d83811e2b0f0552'
+def legacy_binding(source,source_sha,data_sha,receipt,receipt_sha,copy_plan,copy_sha):
+ if receipt is None:
+  assert receipt_sha is copy_plan is copy_sha is None
+  return source,source_sha,{},{}
+ assert C.sha(receipt)==receipt_sha and copy_plan and C.sha(copy_plan)==copy_sha
+ a=C.read(receipt);p=C.read(copy_plan);current=C.read(source)
+ expected=dict(base_current1_source_plan_sha256=CUR1_SOURCE,base_current1_canonical_sha256=CUR1_CANON,base_current1_copy_plan_sha256=CUR1_COPY,original_DATA_sha256=C.OLD_DATA,failed_full_manifest_sha256=FAILED,actual_failure_terminal_sha256=TERMINAL,actual_failure_parent_receipt_sha256=PARENT,source_peer_receipt_sha256=PEER)
+ for k,v in expected.items():assert a[k]==v
+ assert a['new_financial_trials']==0 and a['native24_and_DATA51_unchanged'] is True
+ assert a['current2_SOURCE_PLAN_sha256']==p['current2_source_sha256']==source_sha==C.sha(source)
+ assert a['current2_CANONICAL_sha256']==p['current2_canonical_sha256']
+ assert p['original_DATA_sha256']==data_sha==C.OLD_DATA
+ assert p['base_current1_source_sha256']==CUR1_SOURCE and p['base_current1_canonical_sha256']==CUR1_CANON and p['base_current1_copy_plan_sha256']==CUR1_COPY
+ for key,v in current['legacy_copy_amendment'].items():assert a[key]==v
+ assert p['changes']==a['changes']
+ originals={BASE1/'SOURCE_PLAN_CURRENT.json':CUR1_SOURCE,BASE1/'CANONICAL47_CURRENT.json':CUR1_CANON,BASE1/'COPY_PLAN.json':CUR1_COPY}
+ for path,h in originals.items():assert C.sha(path)==h
+ allowed=C.only_legacy_copy_change(C.read(BASE1/'SOURCE_PLAN_CURRENT.json'),current,a['changes'])
+ assert a['cumulative_test_after_hashes']=={C.TEST:C.AFTER,**allowed}
+ pins={str(receipt):receipt_sha,str(copy_plan):copy_sha,**{str(k):v for k,v in originals.items()}}
+ targets={}
+ for row in p['copies']:
+  src,target=Path(row['source']),Path(row['target']);h=row['sha256']
+  assert target.resolve().is_relative_to((ROOT/'docs/plany/trend/proverki/krug47').resolve()) and str(target) not in targets
+  assert C.sha(src)==C.sha(target)==h
+  targets[str(target)]=h;pins[str(src)]=pins[str(target)]=h
+ canonical=next(Path(r['source']) for r in p['copies'] if Path(r['target']).name=='CANONICAL47_CURRENT2.json')
+ assert C.sha(canonical)==a['current2_CANONICAL_sha256']
+ old=C.read(BASE1/'CANONICAL47_CURRENT.json');new=C.read(canonical);derived=copy.deepcopy(new)
+ assert derived.pop('legacy_copy_amendment')==current['legacy_copy_amendment']
+ for rel,after in allowed.items():
+  before=C.LEGACY[rel][0];assert derived['protected'][rel]==after and old['protected'][rel]==before;derived['protected'][rel]=before
+  if rel in old['files']:assert derived['files'][rel]==after;derived['files'][rel]=before
+  else:assert derived['files'].pop(rel)==after
+ all_targets={**{r['target']:r['sha256'] for r in C.read(BASE1/'COPY_PLAN.json')['copies']},**targets}
+ for rel in set(derived['files'])-set(old['files']):assert all_targets[str(ROOT/rel)]==derived['files'].pop(rel)
+ assert derived==old,'CURRENT2 canonical may change only three fixtures and add declared proofs'
+ for rel,h in {**new['files'],**new['protected']}.items():
+  path=(ROOT/rel).resolve();assert path.is_relative_to(ROOT.resolve()) and C.sha(path)==h;pins[str(path)]=h
+ return BASE1/'SOURCE_PLAN_CURRENT.json',CUR1_SOURCE,allowed,pins

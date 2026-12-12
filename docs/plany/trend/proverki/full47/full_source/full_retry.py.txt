@@ -1,0 +1,101 @@
+"""Stdlib-only serial-Pool phase, then two shards; no scientific imports."""
+import argparse,hashlib,json,os,signal,subprocess,sys,time,xml.etree.ElementTree as ET
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def load():return json.loads((HERE/'MANIFEST.json').read_text())
+def summarize_terminal(m,codes,suites,cases):
+    keys=[(case.get('classname'),case.get('name')) for case in cases]
+    unique=len(keys)==len(set(keys)) and all(all(part for part in key) for key in keys)
+    complete=len(cases)==m['expected_original_tests'] and len(suites)==3 and all(not x.get('missing_junit') for x in suites) and unique
+    failures=sum(len(case.findall('failure')) for case in cases)
+    errors=sum(len(case.findall('error')) for case in cases)
+    zero=failures==errors==0 and all(x.get('failures',0)==x.get('errors',0)==0 for x in suites)
+    skips=[]
+    for case in cases:
+        for node in case.findall('skipped'):skips.append({'classname':case.get('classname'),'name':case.get('name'),'type':node.get('type'),'message':node.get('message')})
+    canonical=lambda rows:sorted(json.dumps(row,sort_keys=True) for row in rows)
+    exact=len(skips)==m['expected_existing_skips'] and canonical(skips)==canonical(m['expected_skip_cases'])
+    return {'success':codes==[0,0,0] and complete and zero and exact,'complete_coverage':complete,'unique_caseids':unique,'junit_zero_failures_errors':zero,'exact_expected_skip_cases':exact,'failures':failures,'errors':errors,'skipped':len(skips),'observed_skip_cases':skips}
+def terminate_owned(child):
+    # Caller passes only Popen handles created here with start_new_session=True.
+    try:os.killpg(child.pid,signal.SIGTERM)
+    except ProcessLookupError:pass
+def wait_children(children,poll_seconds=.1):
+    while True:
+        codes=[child.poll() for child in children]
+        if any(code is not None and code!=0 for code in codes):
+            for child,code in zip(children,codes):
+                if code is None or code!=0:terminate_owned(child)
+            return [child.wait() for child in children]
+        if all(code is not None for code in codes):return [child.wait() for child in children]
+        time.sleep(poll_seconds)
+def check(m,require_refresh=False):
+    root=Path(m['root']);files=sorted(str(p.relative_to(root)) for p in (root/'tests').glob('test_trend_*.py'))
+    if m['serial_phase']['files']!=['tests/test_trend_pereschet.py'] or m['phase_names']!=['serial_pereschet','shard1','shard2'] or len(m['shards'])!=2:raise RuntimeError('Serial Pool phase contract changed')
+    assigned=m['serial_phase']['files']+[p for shard in m['shards'] for p in shard['files']]
+    if files!=m['all_files'] or sorted(assigned)!=files or len(assigned)!=len(set(assigned)):raise RuntimeError('Full original glob partition changed/missing/duplicate')
+    for path,h in m['protected'].items():
+        if sha(path)!=h:raise RuntimeError('Frozen source/test/data changed: '+path)
+    current=sha(m['doc_refresh']['path']);accepted=[m['doc_refresh']['after_sha256']] if require_refresh else [m['doc_refresh']['before_sha256'],m['doc_refresh']['after_sha256']]
+    if current not in accepted:raise RuntimeError('Generated DOC refresh pending or unexpected bytes')
+    for path,h in m['harness'].items():
+        if sha(path)!=h:raise RuntimeError('Frozen harness changed: '+path)
+    for key,value in m['frozen_env'].items():
+        if os.environ.get(key)!=value:raise RuntimeError('Pytest environment changed: '+key)
+    for path,expected in m['raw_input_stats'].items():
+        value=Path(path).stat();actual={'size':value.st_size,'mtime_ns':value.st_mtime_ns,'ctime_ns':value.st_ctime_ns,'inode':value.st_ino,'device':value.st_dev}
+        if actual!=expected:raise RuntimeError('Accepted raw input stat changed: '+path)
+    return {'full_glob_files':len(files),'partition_disjoint_complete':True,'protected_files':len(m['protected']),'doc_refresh_complete':current==m['doc_refresh']['after_sha256']}
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--check-plan',action='store_true');ap.add_argument('--launch',action='store_true');ap.add_argument('--manifest-sha');ap.add_argument('--output');a=ap.parse_args()
+    m=load()
+    if not a.launch:print(json.dumps(check(m),indent=2));return
+    if a.manifest_sha!=sha(HERE/'MANIFEST.json'):raise SystemExit('Explicit exact manifest SHA required')
+    check(m,True)
+    if not a.output:raise SystemExit('Exclusive output directory required')
+    out=Path(a.output).resolve()
+    if not out.is_relative_to(Path('/tmp').resolve()):raise SystemExit('Outputs must be in TMP')
+    out.mkdir(exist_ok=False)
+    (out/'prelaunch.json').write_text(json.dumps(m,indent=2)+'\n')
+    children={};logs=[];commands=[None,None,None];codes=[None,None,None];started=time.time()
+    def launch(index,spec):
+        folder=out/m['phase_names'][index];folder.mkdir();log=(folder/'pytest.log').open('wb');logs.append(log)
+        cmd=[sys.executable,'-m','pytest',*spec['files'],'-q','--durations=0',f'--junitxml={folder/"junit.xml"}',f'--basetemp={folder/"basetemp"}','-o',f'cache_dir={folder/"pytest_cache"}']
+        env=os.environ.copy();env.update(PYTHONDONTWRITEBYTECODE='1',NUMBA_CACHE_DIR=str(folder/'numba_cache'),MPLCONFIGDIR=str(folder/'mplcache'))
+        commands[index]=cmd;children[index]=subprocess.Popen(cmd,cwd=m['root'],stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+        return children[index]
+    try:
+        codes[0]=wait_children([launch(0,m['serial_phase'])])[0]
+        if codes[0]==0:codes[1:]=wait_children([launch(i,spec) for i,spec in enumerate(m['shards'],1)])
+    except BaseException:
+        for p in children.values():
+            code=p.poll()
+            if code is None or code!=0:terminate_owned(p)
+        for i,p in children.items():codes[i]=p.wait()
+        (out/'interrupted.json').write_text(json.dumps({'actual_returncodes':codes,'complete_launch':len(children)==3},indent=2)+'\n')
+        raise
+    finally:
+        for log in logs:log.close()
+    phase_status=['finished' if i in children else 'not_started' for i in range(3)]
+    (out/'PROCESS_TERMINALS.json').write_text(json.dumps({'phase_names':m['phase_names'],'phase_status':phase_status,'actual_returncodes':codes,'commands':commands,'wall_seconds':time.time()-started},indent=2)+'\n')
+    cases=[];suites=[]
+    for i,name in enumerate(m['phase_names']):
+        xml=out/name/'junit.xml'
+        if xml.exists():
+            tree=ET.parse(xml)
+            entries=list(tree.iter('testcase'));cases.extend(entries)
+            suites.append({'phase':name,'tests':len(entries),'failures':sum(e.find('failure') is not None for e in entries),'errors':sum(e.find('error') is not None for e in entries),'skipped':sum(e.find('skipped') is not None for e in entries)})
+        else:suites.append({'phase':name,'missing_junit':True,'not_started':i not in children})
+    integrity=check(m,True)
+    validation=summarize_terminal(m,codes,suites,cases)
+    summary={'kind':'SERIAL WHOLE PERESCHET THEN TWO FILE-DISJOINT PARALLEL PYTEST SHARDS; not a single-process full run','phase_names':m['phase_names'],'phase_status':phase_status,'actual_returncodes':codes,'commands':commands,'wall_seconds':time.time()-started,'suites':suites,'total_tests':len(cases),'expected_tests':m['expected_original_tests'],'original_full_file_glob_exact':True,'source_data_tests_hashes_after_exact':True,'integrity':integrity,**validation,'manifest_sha256':sha(HERE/'MANIFEST.json')}
+    (out/'TERMINAL.json').write_text(json.dumps(summary,indent=2)+'\n')
+    with (out/'JOINED_HONEST.log').open('wb') as joined:
+        for i,name in enumerate(m['phase_names']):
+            joined.write(f'\n=== {name}; {phase_status[i]}; actual terminal code {codes[i]} ===\n'.encode())
+            log=out/name/'pytest.log'
+            if log.exists():joined.write(log.read_bytes())
+    print(json.dumps(summary,indent=2))
+    raise SystemExit(0 if validation['success'] else 1)
+if __name__=='__main__':main()

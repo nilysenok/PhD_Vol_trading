@@ -1,0 +1,43 @@
+{
+  "status": "TEST_ONLY_GENUINE_COPY_FIX_SOURCE_READY_PENDING_PARENT_REAL_RERUN",
+  "created_utc": "2026-12-12T18:41:45.046603+00:00",
+  "source_only": true,
+  "producer_implementation_read": false,
+  "public_API_read_after_FIRST": true,
+  "original_first_sha256": "3daea3d2a5fbc2d0a2860a193963197d6fc56414d871a42d526aaac5b874bb25",
+  "addendum_first_sha256": "2182379a58586a004ae1bb4a6c73cb6b82717e24d5afdaa8feb51ea471f97ddf",
+  "test_files": {
+    "adapter47.py": "3267dcf928f7f1e234ed831a4872653fb991f0c50533dc369808c97f0ae12fb4",
+    "fixtures47.py": "71730856279ebf1a1bfc406db326f673a9d8ffa0103223d46ce9ec8a1019ea01",
+    "oracle47.py": "81b75d17f58ce8e13530023ea2295492886ac1efa147d4f30f8b36cefec1a449",
+    "oracle47_addendum.py": "d05eb4b697357ffcdbc61c69d2fca564be1eb2b06d48618865cc8302003ccd01",
+    "test_trend_cel47_features.py": "3d3d7db533c3a9bc6a8784e0bd4bdae76aa34c4ef4badbfae53bc1e8a675c555",
+    "test_trend_cel47_grid_select.py": "33b6d0334eadd8b16f3d8f29d553446c6542411c510f55e311003a82e1c667e0",
+    "test_trend_cel47_integration.py": "f6f3cc0650aa9a9a771f3eb649acda01eb0c6dde23cf3ed933080f2208469b70",
+    "test_trend_cel47_partial.py": "e73a64ed888de9deaab1ef84ae8688016d6692fdbbb2574d6b77f6bbef027d83",
+    "test_trend_cel47_phase_books.py": "a0fc58bad83613266175ffdabaa3a4146d6c93023b2c351a17e62fbdfc0c96a2",
+    "test_trend_cel47_storage.py": "8b606d552cb0150cf07846db6fdbcaa9d306599ee16b9bf586625b26ad3c9ec3",
+    "test_trend_cel47_units_execution.py": "4c1f885c12f711c44991cbce88e2400218845051608c9bf30e642ae1b8ee8148"
+  },
+  "manifest_sha256": "00333453f88725a41d085b51bd48e8343128e8d2ca0a9491ad9e482f4fff00dc",
+  "amendment_sha256": "2b791baf649075b86b1ea339e24ace717efe1b2bcac1b804745470aa75383981",
+  "actual_own_pure": "original3passed; addendum22passed; unchanged oracle mathematical answers",
+  "actual_producer_tests": "ONLY parent-authorized narrow regression cases: census3RED and saved2RED; full synthetic not yet authorized",
+  "known_RED_logs": {
+    "CENSUS_FORBIDDEN_COMPLETED_RED.log": "2e4ad946b9f028748bbdc61ae62f6660f76ee0aa04beff436b1f38bc2dfbe733",
+    "SAVED_SELECTION_RED.log": "a997357b447b58fecb514dff267d3c5a44271f81b794a799ec83fa7976b2a63e",
+    "REQUIRED_FINANCIAL_OUTPUT_RED.log": "fbde2b10e0c0c4abc0638e43a050602a81278e89c258a4dc4a3f5734ccb8d193"
+  },
+  "deferred": [
+    "test_fullcopy_open_svod_itog_and_check_without_ROOTwrites: requires genuine ROOT development47 integration, no skip decorator or fake namespace"
+  ],
+  "source_tests": 78,
+  "ROOT_writes": 0,
+  "models": 0,
+  "actual_metadata": "8 passed3.86s",
+  "actual_financial_guard": "same22 passed3.47s after producer35806004 fix",
+  "full_synthetic": "not executed or claimed; parent GO pending",
+  "actual_storage": "8 passed20.12s no validator stubs; physical valid24fixture",
+  "actual_parent_full_pure": "first actual178passed8failed1explicitfullcopydeselected25.54s; all8fixture failures addressed and narrow8GREEN; full rerun pendingparent",
+  "actual_parent_canonical": "186passed1failed34.38s; missing copy ledger; exact before/log preserved; no new successclaim"
+}

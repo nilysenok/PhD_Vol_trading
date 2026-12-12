@@ -1,0 +1,59 @@
+"""Whole-module execution against private synthetic metadata; no scientific IO."""
+import ast,hashlib,importlib.util,json,sys,tempfile,xml.etree.ElementTree as ET
+from pathlib import Path
+SOURCE=Path('/tmp/trend47_report/finalize_after_actual_full.py')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def put(p,v):
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v);return p
+
+def test_whole_main_private_metadata():
+ compile(SOURCE.read_bytes(),str(SOURCE),'exec')
+ with tempfile.TemporaryDirectory(prefix='full47_fake_main_') as td:
+  root=Path(td);b=root/'report';doc=root/'ROOT/docs/plany/trend';out=root/'actual';harness=root/'harness';mf=harness/'MANIFEST.json'
+  sp=importlib.util.spec_from_file_location('whole_finalizer_fake',SOURCE);mod=importlib.util.module_from_spec(sp);sp.loader.exec_module(mod)
+  realPath=Path
+  aliases={'/tmp/trend47_legacy_copy_fix':root/'legacy','/tmp/trend47_legacy_copy_fix/before':root/'legacy/before','/tmp/trend47_legacy_copy_fix/proposed':root/'legacy/proposed','/tmp/trend47_legacy_copy_peer/FINAL_REVIEW.json':put(root/'legacy_peer.json',{'fake':True})}
+  mod.B=b;mod.ROOT=root/'ROOT';mod.DOC=doc;mod.Path=lambda p:aliases.get(str(p),realPath(p))
+  files=[f'tests/test_fake{i}.py' for i in range(113)];nodes=[];cases=[]
+  for i in range(2408):
+   f=files[i%113];name=f'test_case{i}';nodes.append(f+'::'+name);cases.append(ET.Element('testcase',classname=f[:-3].replace('/','.'),name=name))
+  skips=[]
+  for c in cases[:4]:
+   sk={'classname':c.get('classname'),'name':c.get('name'),'type':'pytest.skip','message':'old fake skip'};skips.append(sk);ET.SubElement(c,'skipped',type=sk['type'],message=sk['message'])
+  nodefile=put(harness/'nodeids2408.json',nodes);protected=put(root/'protected.txt','protected');raw={}
+  for i in range(1246):
+   p=put(root/'raw'/f'fake{i}.txt','fake');s=p.stat();raw[str(p)]={'size':s.st_size,'mtime_ns':s.st_mtime_ns,'ctime_ns':s.st_ctime_ns,'inode':s.st_ino,'device':s.st_dev}
+  m={'historical_cap47':127,'current_preserved_gate':127,'status':'FINAL_ROOT47_SEPARATE_FULL_GO_REQUIRED','expected_original_tests':2408,'actual_collection':{'collected_unique_nodeids':2408,'files':113},'all_files':files,'expected_existing_skips':4,'expected_skip_cases':skips,'harness':{str(nodefile):sha(nodefile)},'protected':{str(protected):sha(protected)},'publication47_paths':{},'raw_input_stats':raw}
+  put(mf,m);mh=sha(mf)
+  for phase,subset in [('phase',cases)]:
+   suite=ET.Element('testsuite');suite.extend(subset);put(out/phase/'junit.xml',ET.tostring(suite,encoding='unicode'));put(out/phase/'pytest.log','synthetic metadata only')
+  flags=('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact')
+  t={**dict.fromkeys(flags,True),'manifest_sha256':mh,'actual_returncodes':[0,0,0],'failures':0,'errors':0,'phase_names':['phase'],'total_tests':2408,'expected_tests':2408,'skipped':4}
+  terminal=put(out/'TERMINAL.json',t);receipt=put(out/'PARENT.json',{'exit_code':0,'output':json.dumps(t)})
+  for n in ('PROCESS_TERMINALS.json','JOINED_HONEST.log','prelaunch.json'):put(out/n,{})
+  for n in ('SOURCE_PLAN_CURRENT.json','CANONICAL47_CURRENT.json','TEST_ONLY_AMENDMENT47.json'):put(doc/'proverki/krug47'/n,{})
+  for n in ('result.json','parent_result.json','PINS.json','SOURCE_MANIFEST.json','ACTUAL_NUMERIC_TERMINAL.json'):put(doc/'proverki/krug47/admission'/n,{})
+  put(b/'build_saved47.py','# fake inert source\n');put(b/'REPORT.md','# Круг 47: synthetic\n\n**G7 остаётся открыт.** fake pending\n\nFake ending\n')
+  put(b/'result.json',{'status':'SAVED_REPORT47_DRAFT_PENDING_ACTUAL_FULL47','full47':{'running_manifest_sha256':mh,'manifest_sha256':mh,'failed_full_attempts':[]},'input_sha256_after':{}})
+  before={}
+  for n in ('PEREDACHA.md','ZHURNAL.md','GATES47.md','CIKLY.md'):
+   p=put(doc/n,'# fake\n\none\ntwo\nthree\nfour\nfive\nsix\n');before[str(p)]=sha(p)
+  put(b/'CLOSURE_BEFORE.json',before)
+  argv=sys.argv
+  try:
+   sys.argv=[str(SOURCE),'--manifest',str(mf),'--manifest-sha',mh,'--terminal',str(terminal),'--terminal-sha',sha(terminal),'--parent-receipt',str(receipt),'--parent-receipt-sha',sha(receipt),'--go']
+   entry=ast.parse(SOURCE.read_bytes()).body[-1].lineno;injected=[]
+   def trace(frame,event,arg):
+    if event=='line' and frame.f_code.co_filename==str(SOURCE) and frame.f_lineno==entry:
+     frame.f_globals.update(B=b,ROOT=root/'ROOT',DOC=doc,Path=mod.Path);injected.append(True)
+    return trace
+   previous=sys.gettrace()
+   try:
+    sys.settrace(trace);exec(compile(SOURCE.read_bytes(),str(SOURCE),'exec'),{'__file__':str(SOURCE),'__name__':'__main__'})
+   finally:sys.settrace(previous)
+   assert injected==[True]
+  finally:sys.argv=argv
+  assert (b/'final/full47_proof.tar').is_file()
+  assert json.loads((b/'final/result.json').read_text())['full47']['passed']==2404
+  assert len(list((b/'final').glob('*.patch')))==4
+  assert all(sha(p)==h for p,h in before.items())

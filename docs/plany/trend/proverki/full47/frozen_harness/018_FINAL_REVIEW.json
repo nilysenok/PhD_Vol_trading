@@ -1,0 +1,20 @@
+{
+  "status": "PASS_CURRENT2_MECHANICS_AND_RETRY1_SOURCE_ONLY",
+  "current2_copy_plan_sha256": "9c1d515a56a2bd218b174dd82c4b739bbc30ec9cc999698fb41a4c7d2c49cf2c",
+  "current2_source_sha256": "82aa22dedbb6df5fcf5985fdd20e4f6b27f21e892ce6a174e984a2da2ba11ebd",
+  "current2_canonical_sha256": "9e29af0126f707a5d5cc55fb9c8049d1d59fa7feea88f36065879764c88eab59",
+  "retry_source_manifest_sha256": "7fa5470e54d32d18c7d1fb77437ff5db08e89cd28737fca8e92f88237919d639",
+  "checks": [
+    "Exact3 protected deltas; CURRENT1 rows incl integration f6 unchanged",
+    "Canonical restores exact CURRENT1 after reverting3 and removing declared proof additions",
+    "9 unique contained metadata copies sourceSHA exact",
+    "Original e911/DATAc1 immutable; historical bindings explicit",
+    "Retry legacy allowlist exact3 before-after; other old tests exact",
+    "Actual final-freeze scope fixed; native pins retained",
+    "25 metadata pure tests passed0.24s; driver e501 exact"
+  ],
+  "actual_inventory_freeze_or_fullrun": false,
+  "ROOT_writes": 0,
+  "financial_imports_or_new_calculations": 0,
+  "scope_limit": "Representative real fixture/full retry actual outcomes not asserted."
+}

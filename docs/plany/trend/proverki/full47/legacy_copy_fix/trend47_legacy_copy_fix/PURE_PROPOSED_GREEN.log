@@ -1,0 +1,8 @@
+test_copy12_keeps_physical_jsonl_and_metadata (__main__.Checks) ... ok
+test_copy13_keeps_physical_jsonl_and_metadata (__main__.Checks) ... ok
+test_copy14_keeps_physical_jsonl_and_metadata (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.025s
+
+OK

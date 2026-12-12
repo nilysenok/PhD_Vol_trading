@@ -1,0 +1,43 @@
+{
+  "base_current1_source_plan_sha256": "af77f575e93b4c01baa1158180645c4b55b23bc0a400c47d34040af969da49fa",
+  "base_current1_canonical_sha256": "e83cbcd7d948979c8f4533bcf50ef3b42a07f0e041a3909e61f0cec2dd52a621",
+  "base_current1_copy_plan_sha256": "75058b0937dd42e2a57fc3d8a5d88b7f7a0dbc18bf048ac6b0f75a8c4f5fc1a3",
+  "original_DATA_sha256": "c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61",
+  "failed_full_manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30",
+  "actual_failure_terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+  "actual_failure_parent_receipt_sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0",
+  "source_peer_receipt_sha256": "af356b4e3b1534c3f5a75f6b711e15f5cfa9f2d0dc6884f70d83811e2b0f0552",
+  "changes": [
+    {
+      "path": "tests/test_trend_cel12.py",
+      "before": "12e28f88c40443475ecd50feffe72ec0ea2d9e66aad0c82613f696cab3e78202",
+      "after": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb"
+    },
+    {
+      "path": "tests/test_trend_cel13.py",
+      "before": "378275c6388aff9c3612d0c4f7c99ea79523819c7e7dc1ce85a3b3532346a764",
+      "after": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95"
+    },
+    {
+      "path": "tests/test_trend_cel14.py",
+      "before": "bf0561f1cf588481dc03d9b33c4889877aa95c7d9e9093d82e86effda07c564d",
+      "after": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+    }
+  ],
+  "reason": "Actual14 FileNotFound attempts47.jsonl traces; pure3suffix RED/GREEN; source assertions/financial math unchanged",
+  "status": "PREPARED_AFTER_CONFIRMED_FAILURE_AND_PARENT_THREE_TEST_APPLY_NO_FULL_PASS",
+  "current2_SOURCE_PLAN_sha256": "82aa22dedbb6df5fcf5985fdd20e4f6b27f21e892ce6a174e984a2da2ba11ebd",
+  "current2_CANONICAL_sha256": "9e29af0126f707a5d5cc55fb9c8049d1d59fa7feea88f36065879764c88eab59",
+  "cumulative_test_after_hashes": {
+    "tests/test_trend_cel47_integration.py": "f6f3cc0650aa9a9a771f3eb649acda01eb0c6dde23cf3ed933080f2208469b70",
+    "tests/test_trend_cel12.py": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb",
+    "tests/test_trend_cel13.py": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95",
+    "tests/test_trend_cel14.py": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+  },
+  "new_financial_trials": 0,
+  "native24_and_DATA51_unchanged": true,
+  "representative_tests_receipt_sha256": null,
+  "new_full_manifest_sha256": null,
+  "new_full_terminal_sha256": null,
+  "ROOT_writes_by_preparation": false
+}

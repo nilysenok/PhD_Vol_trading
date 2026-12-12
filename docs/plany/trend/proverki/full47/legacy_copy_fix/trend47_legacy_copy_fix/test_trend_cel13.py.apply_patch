@@ -1,0 +1,12 @@
+*** Begin Patch
+*** Update File: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel13.py
+@@
+             shutil.copytree(p, dst / p.name)
+         elif p.is_dir():
+             (dst / p.name).symlink_to(p)
+-        elif p.suffix in (".csv", ".json", ".md"):
++        elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
+             shutil.copy(p, dst / p.name)
+ 
+ 
+*** End Patch

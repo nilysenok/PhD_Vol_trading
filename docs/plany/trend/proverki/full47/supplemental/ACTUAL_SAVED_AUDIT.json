@@ -1,0 +1,69 @@
+{
+  "status": "ACTUAL_SAVED_REPORT47_AUDIT_PASS_FULL_STILL_PENDING",
+  "report_sha256": "b7c7a98496dc17983cf02e0de83d3b9184d7ef32d3e7c9d3855afbe37029150d",
+  "result_sha256": "cc1acd5e0783cf904976b56fe32d6f110c2e958c74e50accace82dd5151be738",
+  "best122_among_all127": true,
+  "target_status_main7of8_period2025_6of8": {
+    "main": {
+      "S3": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "S4": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "period2025": {
+      "S3": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "S4": [
+        true,
+        true,
+        true,
+        false
+      ]
+    }
+  },
+  "DSR_independently_recomputed_from_unchanged_suffstats": true,
+  "oldN2834_reproduced": true,
+  "primary_N": [
+    129,
+    2858
+  ],
+  "attempts": 2729,
+  "openings": 127,
+  "views": 2,
+  "sign": {
+    "S3": [
+      33,
+      43
+    ],
+    "S4": [
+      78,
+      99
+    ],
+    "вместе": [
+      111,
+      142
+    ],
+    "пары (обе)": [
+      95,
+      120
+    ]
+  },
+  "table_max_width": 52,
+  "own_successful_bar_reconstructions": 0,
+  "nonvacuous_refusal_reconstructions": 0,
+  "full_state": "ACTUAL_FULL47_RUNNING_TERMINAL_PENDING",
+  "scope": "CSV/JSON/hash+independent NormalDist sufficient-stat math only. Historical public metrics come from prior independently audited report46/rootreport127; no new OHLC/parquet/model reads. Live full failure markers are not a terminal/PASS.",
+  "ROOT_writes": false
+}

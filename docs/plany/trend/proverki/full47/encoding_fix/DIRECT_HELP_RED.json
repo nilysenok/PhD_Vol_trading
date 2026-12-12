@@ -1,0 +1,14 @@
+{
+  "source_sha256": "33cf58082dc800b01d18c8ebdad432dcd74d1c4fffd66536a15f0d4a45bbbd6b",
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "/tmp/trend47_report/finalize_after_actual_full.py",
+    "--help"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "SyntaxError: Non-UTF-8 code starting with '\\xd1' in file /tmp/trend47_report/finalize_after_actual_full.py on line 130, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details\n",
+  "strict_utf8_valid": true,
+  "whole_bytes_compile_pass": true,
+  "scope": "metadata help only; direct interpreter tokenizer mode, no actual archive execution"
+}

@@ -1,0 +1,990 @@
+{
+  "archive_path": "/tmp/trend47_report/final/full47_proof.tar",
+  "archive_sha256": "979b5f76228a5fdee0dbe5e16a59abc1336b04921728cb5049ca11dad745f15e",
+  "closure_plan_path": "/tmp/trend47_report/final/CLOSURE_PLAN.json",
+  "closure_plan_sha256": "07385a73bdb138db099bb18cc1a6ebfbba6b9e1a558574d996a61c0e274dfb99",
+  "writer_sha256": "20f8b66f9fcecfdebc33b39cf15151f1981a85bb68e97c38906c52ffe0350521",
+  "financial_calculations": false,
+  "manual_patch_application": false,
+  "status": "ACTUAL_FULL47_CLOSED_PROOF_TRANSPORT",
+  "copies": [
+    {
+      "kind": "tar_member",
+      "member": "actual/JOINED_HONEST.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/JOINED_HONEST.log",
+      "sha256": "cbf04096674f9ea58fae1f7d0f802d5dbc8d554134ed0b59d200f418bdd9a8d9"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/PARENT_COLLECTED_TOOL_RECEIPT.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/PARENT_COLLECTED_TOOL_RECEIPT.json",
+      "sha256": "b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/PROCESS_TERMINALS.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/PROCESS_TERMINALS.json",
+      "sha256": "f3b2683e6e74c87d6838cfa12b0a38a97a7eef1cc14c8a00fb973e8621e5661f"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/TERMINAL.json",
+      "sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/prelaunch.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/prelaunch.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/serial_pereschet/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/serial_pereschet/junit.xml",
+      "sha256": "badca5894978d848f2eb6381cae7a0c3b343395614fad057199c69b5ad4202cc"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/serial_pereschet/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/serial_pereschet/pytest.log",
+      "sha256": "a6efd5e6bd2b2edfc3be5339e0d913facaab3f98b94cc5d0806a70e927781480"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/shard1/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/shard1/junit.xml",
+      "sha256": "088ca4341d3acc39f52776299996f069e7ce9606c39a654fab0736090d384349"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/shard1/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/shard1/pytest.log",
+      "sha256": "2341734993b5403a7d10a337aa9e8ea4a338a9c224552a5bb7f2f3f318944565"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/shard2/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/shard2/junit.xml",
+      "sha256": "0980280767441dfe2b3c57b0860d3e8dfe013fcd47ffb167271ae4b299f131b1"
+    },
+    {
+      "kind": "tar_member",
+      "member": "actual/shard2/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/actual/shard2/pytest.log",
+      "sha256": "cffb308b3d6a0d610279e6abbf0f7f871f3ae98f2f81c0ab1acb65aeee2b4b80"
+    },
+    {
+      "kind": "tar_member",
+      "member": "admission/ACTUAL_NUMERIC_TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/admission/ACTUAL_NUMERIC_TERMINAL.json",
+      "sha256": "f53409345a3a81b0179ab49a81ac696563e152669bf95e5ef6efcc39290cdf1e"
+    },
+    {
+      "kind": "tar_member",
+      "member": "admission/PINS.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/admission/PINS.json",
+      "sha256": "4434e63740fe3fe7c2fa11688a511565b8069069db26e019a132bec2db532bee"
+    },
+    {
+      "kind": "tar_member",
+      "member": "admission/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/admission/SOURCE_MANIFEST.json",
+      "sha256": "1305d99c479bd815f074fc153f3f89b0feede2d9cdc8d10beb7df948ddbe6da1"
+    },
+    {
+      "kind": "tar_member",
+      "member": "admission/parent_result.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/admission/parent_result.json",
+      "sha256": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "admission/result.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/admission/result.json",
+      "sha256": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "current_binding/CANONICAL47_CURRENT.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/current_binding/CANONICAL47_CURRENT.json",
+      "sha256": "e83cbcd7d948979c8f4533bcf50ef3b42a07f0e041a3909e61f0cec2dd52a621"
+    },
+    {
+      "kind": "tar_member",
+      "member": "current_binding/SOURCE_PLAN_CURRENT.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/current_binding/SOURCE_PLAN_CURRENT.json",
+      "sha256": "af77f575e93b4c01baa1158180645c4b55b23bc0a400c47d34040af969da49fa"
+    },
+    {
+      "kind": "tar_member",
+      "member": "current_binding/TEST_ONLY_AMENDMENT47.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/current_binding/TEST_ONLY_AMENDMENT47.json",
+      "sha256": "becbb1000f556e8f991020f8ee4d47d77ad6c1ea3f62b8c4bd7d4dcfaeefcb8b"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/JOINED_HONEST.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/JOINED_HONEST.log",
+      "sha256": "2b0fb6912dbfa99a1c9f976eb6e1bb4de6f3343bf66fc5208cd93df28fbb4e52"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/PARENT_CONTROLLED_INTERRUPT.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/PARENT_CONTROLLED_INTERRUPT.json",
+      "sha256": "eaa27fdeb7035ccd45863b67752d18075e99f5636f6e0c0e0b72e00a1e2817a4"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/PROCESS_TERMINALS.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/PROCESS_TERMINALS.json",
+      "sha256": "1f6be460c524b5c921c527ac9d1cda6135328ff43038ef194ffa0fe232368419"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/manifest.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/manifest.json",
+      "sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/parent_collection.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/parent_collection.json",
+      "sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/prelaunch.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/prelaunch.json",
+      "sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/serial_pereschet/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/serial_pereschet/junit.xml",
+      "sha256": "d8031817d8b69c3db95646d56fc16d1e7ecd9604f75efa55818a1b1e2ee719a6"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/serial_pereschet/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/serial_pereschet/pytest.log",
+      "sha256": "c61770ed82312a4ab91bf51701a4235cc952458a7abe8c7f37632017c5b655e0"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/shard1/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/shard1/junit.xml",
+      "sha256": "4ba0486213b97f16afc3a1b58c1a1797e8c5b49cc018cd5bdf24c85c84e2ffda"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/shard1/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/shard1/pytest.log",
+      "sha256": "239042780671675bf28fa7231545eee78c20bcd2eff65c9821526ce8dfaf6368"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/shard2/junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/shard2/junit.xml",
+      "sha256": "cd1497b6831d8422cb79f5d9bea861612dc8624cd4f13b17e5dff620cafee3a5"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/shard2/pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/shard2/pytest.log",
+      "sha256": "7164c8f5e43808272fd1750dbd7e735d637437fa63d17701238ff13da362b0b7"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1/terminal.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1/terminal.json",
+      "sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FAILED_FINAL_FREEZE_ACTUAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FAILED_FINAL_FREEZE_ACTUAL.json",
+      "sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FAKE_CHECK.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FAKE_CHECK.log",
+      "sha256": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FAKE_CURRENT_BINDING.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FAKE_CURRENT_BINDING.log",
+      "sha256": "c27dfb124b46107d7b03e22aee89799152a356df8c32465112f13400f5ac9a87"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FAKE_NATIVE_BINDING.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FAKE_NATIVE_BINDING.log",
+      "sha256": "4d1d4431c1364b54a9c4535845727eec9e0357edf55096b2ef8292619b5f7522"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FINAL_FREEZE_FAKE_GREEN.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FINAL_FREEZE_FAKE_GREEN.log",
+      "sha256": "662b22fe9414a56d4eef36823565609d896439d4247319f61c485ff25a0d7a6e"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/FINAL_FREEZE_SCOPE_FIX_STATE.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/FINAL_FREEZE_SCOPE_FIX_STATE.json",
+      "sha256": "3a8ab4d20661cce2108c65c2a0fb260ead893e9a6a4a04ae1dc24263cf5254ad"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/INVENTORY.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/INVENTORY.json",
+      "sha256": "e40ac83f286061388a7520e25adc7034d23ded79f0221b20244cdb89366c38ae"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/MANIFEST.json",
+      "sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/PARENT_APPROVAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/PARENT_APPROVAL.json",
+      "sha256": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/PARENT_APPROVAL_RETRY1.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/PARENT_APPROVAL_RETRY1.json",
+      "sha256": "d9598fdda8bed5794ee7a5f29924160a329a4aa9277f77928cf96617523ed102"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/PLAN.md",
+      "sha256": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/SOURCE_CLI_HELP.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/SOURCE_CLI_HELP.log",
+      "sha256": "817d15064053b63c11f018e1f9b95dc3d7b0d981575673188b937fafe314681b"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/SOURCE_MANIFEST.json",
+      "sha256": "3dcc218422588f66ac449e49bdbcd8057040a698d08eb46ddd53ac632e240c12"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/FAILED_FINAL_FREEZE_ACTUAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/FAILED_FINAL_FREEZE_ACTUAL.json",
+      "sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/FINAL_FREEZE_FAKE_RED.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/FINAL_FREEZE_FAKE_RED.log",
+      "sha256": "d1a7b1f405d153e5bf5be7add3e0a25200498bbe8d47c31e48dff36104256176"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/PARENT_APPROVAL_ORIGINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/PARENT_APPROVAL_ORIGINAL.json",
+      "sha256": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/PLAN.md",
+      "sha256": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/SOURCE_MANIFEST.json",
+      "sha256": "eb7d4a65249263e58ded6d44d41031dd13746127d65134fe7f1ae0f934c78a86"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_finalfreeze_scope_fix/prepare_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_finalfreeze_scope_fix/prepare_full.py.txt",
+      "sha256": "d71ff2bb2df9ea1b85064f304ea688f49db6f8c725698b21e9425d2fedd6f11c"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_test_fixture_amendment/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_test_fixture_amendment/PLAN.md",
+      "sha256": "48ce0e9941d6a51e65e01c62fc11c954903c1ba6beeb38e810053e62effe925c"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_test_fixture_amendment/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_test_fixture_amendment/SOURCE_MANIFEST.json",
+      "sha256": "60a535c30c958e5a45f3571f3cc3e5c49d96ab62638092df4ac2ad97c92649bc"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_test_fixture_amendment/native_proof.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_test_fixture_amendment/native_proof.py.txt",
+      "sha256": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/before_test_fixture_amendment/prepare_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/before_test_fixture_amendment/prepare_full.py.txt",
+      "sha256": "c0bebc4b1f7522a92a046b61db34cbf190830d350f7401c3feeede77db49a0c7"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/collection/collect.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/collection/collect.log",
+      "sha256": "263b827a1d2845250d654d64fd2d931c7abfe16a069f336c4154cfeeae39a6f4"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/collection/nodeids2408.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/collection/nodeids2408.json",
+      "sha256": "1ab4e0eb2f748eff7ac523f76e3b6adbbe7e540ef3e2e730c51d1f5e16905ee2"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/current_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/current_binding.py.txt",
+      "sha256": "28085851d3f88c5acbd87e36eca73bb4aa88b07ade63820fe705588636042017"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/fake_check.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/fake_check.py.txt",
+      "sha256": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/full_retry.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/native_proof.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/native_proof.py.txt",
+      "sha256": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/prepare_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/prepare_full.py.txt",
+      "sha256": "febe9fb10c219faeca09e81405985a7956d0ed0be6cbc5d50dfedc13037b93fc"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/test_current_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/test_current_binding.py.txt",
+      "sha256": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/test_final_freeze_fake.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/test_final_freeze_fake.py.txt",
+      "sha256": "c91b2ce4b59674bd426b40e732247f16c31bfefe7080facf5db1c2b57efa5cad"
+    },
+    {
+      "kind": "tar_member",
+      "member": "failed_full1_source/test_native_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/failed_full1_source/test_native_binding.py.txt",
+      "sha256": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/001_CIKLY.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/001_CIKLY.md",
+      "sha256": "5a82a60ba574932d40dbec5568bafc475372a60d2f5d10e92fcb8e3f8e0b197b"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/002_GATES47.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/002_GATES47.md",
+      "sha256": "ce733f66eecde60d0840f34a9430d79c1213693a5b6b16d54423f038644646e9"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/003_PEREDACHA.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/003_PEREDACHA.md",
+      "sha256": "9ff682276367f0a4b912c6a8efcc54f2d21533d05ec201413f86f02b1752089d"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/004_ZHURNAL.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/004_ZHURNAL.md",
+      "sha256": "45bdb32b7763901b9764f716d9159b2c9b457a175f8bf57b1e9b584a6849d50d"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/005_INVENTORY.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/005_INVENTORY.json",
+      "sha256": "f4ec9b8ae895a8514402fe275a233e6cf62e30598ab32d48ebded04b4ef9c36a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/006_collect.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/006_collect.log",
+      "sha256": "5d8f83624d7eb3c13caf7f128dacbaa35dea7ffb98282a233d9ded6e7b753155"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/007_nodeids2408.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/007_nodeids2408.json",
+      "sha256": "1ab4e0eb2f748eff7ac523f76e3b6adbbe7e540ef3e2e730c51d1f5e16905ee2"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/008_current_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/008_current_binding.py.txt",
+      "sha256": "6e135116b9bc051accf6b3c761b3db714e9db661d8a1a486dc4214503160cbaa"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/009_full_retry.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/009_full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/010_legacy_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/010_legacy_binding.py.txt",
+      "sha256": "7580b84547a58a365d2c669b7568165af179237732b71e37545f6baf2d166398"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/011_native_proof.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/011_native_proof.py.txt",
+      "sha256": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/012_prepare_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/012_prepare_full.py.txt",
+      "sha256": "f5fe55f43cb1bb2d67145377d1a61cdd412dbb787a7f8885f2328ac6e01af397"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/013_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/013_MANIFEST.json",
+      "sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/014_c17_check.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/014_c17_check.log",
+      "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/015_primary_check.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/015_primary_check.log",
+      "sha256": "68f3405bcc7ea21b4ee35ac0ff392138b6d77813000c879970361b5ab458c23a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/016_refresh_short_receipts.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/016_refresh_short_receipts.json",
+      "sha256": "bcb491958d5b04a3ffa2771b40947c88e61c95d73e86c02117ab8ca8750f6a43"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/017_ACTUAL_PARENT_TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/017_ACTUAL_PARENT_TERMINAL.json",
+      "sha256": "526b4c1c69a184d2a5d071cd1517203621f668c3ad8eb3ff50c7ceea548c0749"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/018_FINAL_REVIEW.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/018_FINAL_REVIEW.json",
+      "sha256": "1b0afd497a68b8d534dd296200331def198855a65eb143913a8cd17a90ab3509"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/019_ACTUAL_PARENT_COLLECTION.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/019_ACTUAL_PARENT_COLLECTION.json",
+      "sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/020_INVENTORY.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/020_INVENTORY.json",
+      "sha256": "f4ec9b8ae895a8514402fe275a233e6cf62e30598ab32d48ebded04b4ef9c36a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/021_PARENT_APPROVAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/021_PARENT_APPROVAL.json",
+      "sha256": "1871f3f5ccd893ed21eed6a6011e981e7444c3fa7f06a09cc07cd3701c2b3cd8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/022_SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/022_SOURCE_MANIFEST.json",
+      "sha256": "7fa5470e54d32d18c7d1fb77437ff5db08e89cd28737fca8e92f88237919d639"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/023_collect.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/023_collect.log",
+      "sha256": "5d8f83624d7eb3c13caf7f128dacbaa35dea7ffb98282a233d9ded6e7b753155"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/024_DATA_PLAN.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/024_DATA_PLAN.json",
+      "sha256": "c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/025_SOURCE_PLAN_CURRENT2.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/025_SOURCE_PLAN_CURRENT2.json",
+      "sha256": "82aa22dedbb6df5fcf5985fdd20e4f6b27f21e892ce6a174e984a2da2ba11ebd"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/026_FINAL_REVIEW.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/026_FINAL_REVIEW.json",
+      "sha256": "af356b4e3b1534c3f5a75f6b711e15f5cfa9f2d0dc6884f70d83811e2b0f0552"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/027_PLAN.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/027_PLAN.json",
+      "sha256": "49379878c099ab423906f670aafc850f0d6f23687df144ba97d4d369643c7cb0"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/028_ACTUAL_PARENT_TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/028_ACTUAL_PARENT_TERMINAL.json",
+      "sha256": "a43a49e92e078c0e9b3e6c1957d4e4e6d449eb17b7e0b5c0fb8e9e27ba289a26"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/029_junit.xml",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/029_junit.xml",
+      "sha256": "ecd715fed9d7602a40180771649f0be1e09ab44710f96cf03ffc4d845d6d3071"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/030_pytest.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/030_pytest.log",
+      "sha256": "8baf659a01010528e4a8e23b12660e030d4c96d429e8f70dad1a9cb62ac9cda3"
+    },
+    {
+      "kind": "tar_member",
+      "member": "frozen_harness/031_READY_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/frozen_harness/031_READY_MANIFEST.json",
+      "sha256": "19c936ad4c6e47f0d18ff021a9529113af0ae850ca81a627fc3b26e61715de60"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/FAKE_ACTUAL_LEGACY_GUARD.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/FAKE_ACTUAL_LEGACY_GUARD.log",
+      "sha256": "3044d4aee4a6f843a4e3309171ac12caf453a4b313e38711242a785613830042"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/FAKE_LEGACY_DERIVATION.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/FAKE_LEGACY_DERIVATION.log",
+      "sha256": "9c609b17e24f4caf43e2ad5ee0ec478d9d889831dcf47a8b9f7e217e330cd081"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/FAKE_MISSING_LEGACY_HARNESS_FILE_RED.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/FAKE_MISSING_LEGACY_HARNESS_FILE_RED.log",
+      "sha256": "38577a052f82e5e987f6d46fbb2c179b47a49df3ad06037b70dcdc8f7a061ba3"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/INVENTORY.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/INVENTORY.json",
+      "sha256": "f4ec9b8ae895a8514402fe275a233e6cf62e30598ab32d48ebded04b4ef9c36a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/MANIFEST.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/PARENT_APPROVAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/PARENT_APPROVAL.json",
+      "sha256": "1871f3f5ccd893ed21eed6a6011e981e7444c3fa7f06a09cc07cd3701c2b3cd8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/PLAN.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/PLAN.md",
+      "sha256": "6afd63f49aa91302d9db58e8981b5c731c6059b3c221b1c37795904c4e9e2c24"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/PREREQUISITES.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/PREREQUISITES.json",
+      "sha256": "8040040fa5d002bc8f64b4ae9dd146b9e6ff102ce70f9cb8abbbb9873d22c7bb"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/PREREQUISITES.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/PREREQUISITES.md",
+      "sha256": "d50444489efe4352e90087b230fa62e95942cf977c198e4c966cd79adc9a5911"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/SOURCE_CLI_HELP.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/SOURCE_CLI_HELP.log",
+      "sha256": "134ba81a576254b807b23e1fb3ab58d80d76bfb0a8e711e7795e04be7e767a04"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/SOURCE_MANIFEST.json",
+      "sha256": "7fa5470e54d32d18c7d1fb77437ff5db08e89cd28737fca8e92f88237919d639"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/SOURCE_SCAFFOLD.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/SOURCE_SCAFFOLD.json",
+      "sha256": "21d4b082e96fc40ffb1b26c035f53ae5d3db97809ec16500d0d3d3320954c6b1"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/collection/collect.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/collection/collect.log",
+      "sha256": "5d8f83624d7eb3c13caf7f128dacbaa35dea7ffb98282a233d9ded6e7b753155"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/collection/nodeids2408.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/collection/nodeids2408.json",
+      "sha256": "1ab4e0eb2f748eff7ac523f76e3b6adbbe7e540ef3e2e730c51d1f5e16905ee2"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/current_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/current_binding.py.txt",
+      "sha256": "6e135116b9bc051accf6b3c761b3db714e9db661d8a1a486dc4214503160cbaa"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/fake_check.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/fake_check.py.txt",
+      "sha256": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/fake_check_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/fake_check_ACTUAL.log",
+      "sha256": "673388185c6a3b807fef56e23fa75af90bd7a64b4cefe832c533d785c85cb342"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/full_retry.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/legacy_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/legacy_binding.py.txt",
+      "sha256": "7580b84547a58a365d2c669b7568165af179237732b71e37545f6baf2d166398"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/native_proof.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/native_proof.py.txt",
+      "sha256": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/prepare_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/prepare_full.py.txt",
+      "sha256": "f5fe55f43cb1bb2d67145377d1a61cdd412dbb787a7f8885f2328ac6e01af397"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_current_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_current_binding.py.txt",
+      "sha256": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_current_binding_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_current_binding_ACTUAL.log",
+      "sha256": "c27dfb124b46107d7b03e22aee89799152a356df8c32465112f13400f5ac9a87"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_final_freeze_fake.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_final_freeze_fake.py.txt",
+      "sha256": "9c7bbdf6a6553159e5bc0d07b12ff0be577874c9a9ef89c08c950a091e31f807"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_final_freeze_fake_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_final_freeze_fake_ACTUAL.log",
+      "sha256": "664f24a3722e1fedea339b5ab3d8456303a50660f6c9236f4072eff08c27dbfc"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_legacy_derivation.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_legacy_derivation.py.txt",
+      "sha256": "22ad7bc01028de13759eff32d3ca3cdb7be4739828923baea2b6e0aef6765349"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_legacy_derivation_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_legacy_derivation_ACTUAL.log",
+      "sha256": "9c609b17e24f4caf43e2ad5ee0ec478d9d889831dcf47a8b9f7e217e330cd081"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_legacy_guard.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_legacy_guard.py.txt",
+      "sha256": "43eef2968a05a113c81b891741ed4b981e7ed00290957549f04e4b9ebd0161eb"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_legacy_guard_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_legacy_guard_ACTUAL.log",
+      "sha256": "3044d4aee4a6f843a4e3309171ac12caf453a4b313e38711242a785613830042"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_native_binding.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_native_binding.py.txt",
+      "sha256": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662"
+    },
+    {
+      "kind": "tar_member",
+      "member": "full_source/test_native_binding_ACTUAL.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full_source/test_native_binding_ACTUAL.log",
+      "sha256": "cbaa7e033487fc12a1f667270b0c38874e969b4e85b1570a6695da12ce2979f5"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/before/test_trend_cel12.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/before/test_trend_cel12.py.txt",
+      "sha256": "12e28f88c40443475ecd50feffe72ec0ea2d9e66aad0c82613f696cab3e78202"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/before/test_trend_cel13.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/before/test_trend_cel13.py.txt",
+      "sha256": "378275c6388aff9c3612d0c4f7c99ea79523819c7e7dc1ce85a3b3532346a764"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/before/test_trend_cel14.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/before/test_trend_cel14.py.txt",
+      "sha256": "bf0561f1cf588481dc03d9b33c4889877aa95c7d9e9093d82e86effda07c564d"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/peer/FINAL_REVIEW.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/peer/FINAL_REVIEW.json",
+      "sha256": "af356b4e3b1534c3f5a75f6b711e15f5cfa9f2d0dc6884f70d83811e2b0f0552"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/proposed/test_trend_cel12.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/proposed/test_trend_cel12.py.txt",
+      "sha256": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/proposed/test_trend_cel13.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/proposed/test_trend_cel13.py.txt",
+      "sha256": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/proposed/test_trend_cel14.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/proposed/test_trend_cel14.py.txt",
+      "sha256": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/ACTUAL_TRACEBACK_CONFIRMATION.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/ACTUAL_TRACEBACK_CONFIRMATION.json",
+      "sha256": "728ef11b93944615291c4fb0878b0e52d399a66ced6dbc431c34acd06ce0e33a"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/BEFORE.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/BEFORE.json",
+      "sha256": "960bc05b0ec36771c2d57a4b1c55aeea48d62a76edad33e9aff97435daf2574e"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/PROPOSED_SOURCE.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/PROPOSED_SOURCE.json",
+      "sha256": "8f789d0debcbf86a3811f63583d070356211c479b39209859a3e78a85a60abc4"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/PURE_BEFORE_RED.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/PURE_BEFORE_RED.log",
+      "sha256": "60fd8a74fe6e50d1dc41566978c40662d7f6de08fc81d2b307e42273c8cc8bfd"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/PURE_PROPOSED_GREEN.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/PURE_PROPOSED_GREEN.log",
+      "sha256": "9152f4b1c5d8fc2e6ed35ab018e8d4aa372a8358e6db46f781881cc05cba50bc"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/SOURCE_MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/SOURCE_MANIFEST.json",
+      "sha256": "9df0aef7c50af7b8194ff3c2987af0502c1a38b54c7cc8d84bcf9b4b7d90fc31"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/SOURCE_MANIFEST_PRE_TRACE_CONFIRMATION.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/SOURCE_MANIFEST_PRE_TRACE_CONFIRMATION.json",
+      "sha256": "32ad5b7ad6633dbd285e1924b1d179c06a9ccd6fb7dcafdc228523e8d8abbf1f"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT12.snapshot",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT12.snapshot",
+      "sha256": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT13.snapshot",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT13.snapshot",
+      "sha256": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT14.snapshot",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT14.snapshot",
+      "sha256": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT_ACTUAL_TOOL_GREEN.log",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/TRANSPORT_ACTUAL_TOOL_GREEN.log",
+      "sha256": "4af874e500d676983c44a9cb2ceb71475eaaac54a53d192ab80c40f003b52a6c"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/pure_copy_check.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/pure_copy_check.py.txt",
+      "sha256": "9d8dc158800555b622db7ffb3a4cbb1ce64fed901fd11c37d51f9a90a0a5510d"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel12.py.apply_patch",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel12.py.apply_patch",
+      "sha256": "153b812a6c5a36abdd02ccf17431b2dade68516548efd7904dbaea34812c400f"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel12.py.diff",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel12.py.diff",
+      "sha256": "09a5f0a915b6cd2f03dac0a30eca809d79f814fc4f93ba281b93d32f58848ce9"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel13.py.apply_patch",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel13.py.apply_patch",
+      "sha256": "f001180ef1d22fb1db064c81b887a2fe17d857a15307dc7fcddea7df273b5993"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel13.py.diff",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel13.py.diff",
+      "sha256": "6ccbb1c855a417d2f65d69d8b4671c6b664dcdc9b4cd1de37aa009e333ec1265"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel14.py.apply_patch",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel14.py.apply_patch",
+      "sha256": "c6565f719d06253c35ee0bcaa1612b152ef7825e9a88f7c92394ae0e22a15471"
+    },
+    {
+      "kind": "tar_member",
+      "member": "legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel14.py.diff",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/legacy_copy_fix/trend47_legacy_copy_fix/test_trend_cel14.py.diff",
+      "sha256": "484c87acbc2aa5b88f1be090674fbd1b1609562e79f678c5190587b5a4e57a7e"
+    },
+    {
+      "kind": "tar_member",
+      "member": "report_draft/REPORT.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/report_draft/REPORT.md",
+      "sha256": "17665784d3499c9def6cbef059cd2946f07e0c99e9e6b4d595d46208030b79f5"
+    },
+    {
+      "kind": "tar_member",
+      "member": "report_draft/result.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/report_draft/result.json",
+      "sha256": "b5fe020db011464f39463859acd6a0d12bb1d7f1c9a0a5a0296df9cb2fbf4f66"
+    },
+    {
+      "kind": "tar_member",
+      "member": "report_source/build_saved47.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/report_source/build_saved47.py.txt",
+      "sha256": "82af8776e49b0558f184860081e4b612a457d9befbf77a7948ff4cad98f7005c"
+    },
+    {
+      "kind": "tar_member",
+      "member": "report_source/finalize_after_actual_full.py.txt",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/report_source/finalize_after_actual_full.py.txt",
+      "sha256": "77fc7bfd9923a22430cd2e46f5d3896443eed8939775603f867ec58d4ba2929e"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_report/final/full47_proof.tar",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/full47_proof.tar",
+      "sha256": "979b5f76228a5fdee0dbe5e16a59abc1336b04921728cb5049ca11dad745f15e"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_report/final/EVIDENCE47_FULL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/EVIDENCE47_FULL.json",
+      "sha256": "033d39770367633a2b0943aa173b494e329374488bfb8fed16c261656b123eaf"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_report/final/CLOSURE_PLAN.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/CLOSURE_PLAN.json",
+      "sha256": "07385a73bdb138db099bb18cc1a6ebfbba6b9e1a558574d996a61c0e274dfb99"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_full_retry1/MANIFEST.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/MANIFEST.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_full_retry1_actual/TERMINAL.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/TERMINAL.json",
+      "sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_report/final/REPORT.md",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/OTCHET47.md",
+      "sha256": "204f1da6b991bd3eb25717c16f616512eae433487d3a3055114863ed079fcfc2"
+    },
+    {
+      "kind": "file",
+      "source": "/tmp/trend47_report/final/result.json",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report47/result.json",
+      "sha256": "4d2e01880a4d23e85eeb44b933a2757b0b9bd6a9722db9f4460dc77ed20dc408"
+    }
+  ]
+}

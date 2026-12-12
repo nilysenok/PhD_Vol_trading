@@ -1,0 +1,26 @@
+test_actual_final_freeze_branch_writes_all_provided_pins (__main__.Checks) ... ERROR
+
+======================================================================
+ERROR: test_actual_final_freeze_branch_writes_all_provided_pins (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend47_full_retry1/test_final_freeze_fake.py", line 26, in test_actual_final_freeze_branch_writes_all_provided_pins
+    try:P.main()
+  File "/tmp/trend47_full_retry1/prepare_full.py", line 117, in main
+    m['harness']={str(p):sha(p) for p in harness};m['harness'].update(approved['actual_evidence'])
+  File "/tmp/trend47_full_retry1/prepare_full.py", line 117, in <dictcomp>
+    m['harness']={str(p):sha(p) for p in harness};m['harness'].update(approved['actual_evidence'])
+  File "/tmp/trend47_full_retry1/prepare_full.py", line 18, in sha
+    def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/full47-final-freeze-FAKE-ptsdt6lf/harness/legacy_binding.py'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

@@ -1,0 +1,20 @@
+"""Known three-field protected derivation; pure objects, no ROOT or data reads."""
+import copy,unittest
+import current_binding as C
+class Checks(unittest.TestCase):
+ def setUp(self):
+  self.old=dict(rows=[{'path':C.TEST,'after':C.AFTER}],protected={k:v[0] for k,v in C.LEGACY.items()})
+  self.new=copy.deepcopy(self.old);self.new['legacy_copy_amendment']={'scope':'pure-fake'}
+  self.changes=[dict(path=k,before=v[0],after=v[1],source='/fake/metadata-only') for k,v in C.LEGACY.items()]
+  for k,v in C.LEGACY.items():self.new['protected'][k]=v[1]
+ def test_exact_three_changes(self):self.assertEqual(C.only_legacy_copy_change(self.old,self.new,self.changes),{k:v[1] for k,v in C.LEGACY.items()})
+ def test_financial_row_change_refused(self):
+  self.new['rows'].append({'path':'scripts/trend/financial.py','after':'changed'})
+  with self.assertRaises(AssertionError):C.only_legacy_copy_change(self.old,self.new,self.changes)
+ def test_fourth_protected_change_refused(self):
+  self.new['protected']['tests/unapproved.py']='changed'
+  with self.assertRaises(AssertionError):C.only_legacy_copy_change(self.old,self.new,self.changes)
+ def test_wrong_hash_refused(self):
+  self.changes[0]['after']='pretend'
+  with self.assertRaises(AssertionError):C.only_legacy_copy_change(self.old,self.new,self.changes)
+if __name__=='__main__':unittest.main(verbosity=2)

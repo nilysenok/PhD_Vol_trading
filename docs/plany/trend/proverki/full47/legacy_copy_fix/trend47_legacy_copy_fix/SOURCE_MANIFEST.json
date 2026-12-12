@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_READY_TRACEBACK_CONFIRMED_PENDING_PARENT_APPLY_AFTER_PEER",
+  "files": {
+    "BEFORE.json": "960bc05b0ec36771c2d57a4b1c55aeea48d62a76edad33e9aff97435daf2574e",
+    "PROPOSED_SOURCE.json": "8f789d0debcbf86a3811f63583d070356211c479b39209859a3e78a85a60abc4",
+    "pure_copy_check.py": "9d8dc158800555b622db7ffb3a4cbb1ce64fed901fd11c37d51f9a90a0a5510d",
+    "PURE_BEFORE_RED.log": "60fd8a74fe6e50d1dc41566978c40662d7f6de08fc81d2b307e42273c8cc8bfd",
+    "PURE_PROPOSED_GREEN.log": "9152f4b1c5d8fc2e6ed35ab018e8d4aa372a8358e6db46f781881cc05cba50bc"
+  },
+  "ROOT_before_after_exact": true,
+  "actual_full_reruns": 0,
+  "actual_F_cause": "14 durableJUnit failure messages exactlyFileNotFoundError attempts47.jsonl in copiedTMP; no furthercause inferred",
+  "financial_imports": 0,
+  "ROOT_data_reads": 0,
+  "ROOT_writes": 0,
+  "historical_pre_confirmation_manifest_sha256": "32ad5b7ad6633dbd285e1924b1d179c06a9ccd6fb7dcafdc228523e8d8abbf1f",
+  "actual_traceback_confirmation_sha256": "728ef11b93944615291c4fb0878b0e52d399a66ced6dbc431c34acd06ce0e33a"
+}

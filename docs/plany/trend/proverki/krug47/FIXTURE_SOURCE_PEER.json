@@ -1,0 +1,13 @@
+{
+  "status": "NARROW_FIXTURE_SOURCE_PEER_PASS",
+  "before_test_sha256": "1dd1682d408590a99b2cbfae395ffc9cf7eab1e4819f6588c272f82336f330f2",
+  "after_test_sha256": "f6f3cc0650aa9a9a771f3eb649acda01eb0c6dde23cf3ed933080f2208469b70",
+  "actual_RED_log_sha256": "47625fa3bb21569e3683bb744cdb5c2d59a99034a5a2f5f5af9c68de48ae0a80",
+  "actual_pure_fixture": "AST-extracted actual new block PASS; physical bytes match, manifests copied independent after source changes",
+  "unchanged_entire_module_AST_after_removing_only_new_copy_block_and_shutil_import": true,
+  "scope": "New47 fixture only: shared old helper/financial sources/validators/expected assertions/genuinefullcopy/skip policy unchanged. Added physical ledger/outcome/census/manifest copies+byte assertions. TMP symlink unlink affects copied fixture only.",
+  "ROOT_writes": false,
+  "actual_genuine_fullcopy_rerun": false,
+  "models_run": false,
+  "pending": "Explicit derived SOURCE_PLAN/CANONICAL/full-harness amendment paths/SHA and parent real ROOT patch/rerun"
+}

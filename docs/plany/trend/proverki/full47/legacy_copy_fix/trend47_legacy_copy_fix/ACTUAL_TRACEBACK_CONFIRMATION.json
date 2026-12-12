@@ -1,0 +1,94 @@
+{
+  "status": "ACTUAL_FAILED_FULL14_TRACEBACKS_CONFIRM_MISSING_JSONL_IN_COPY",
+  "terminal_path": "/tmp/trend47_full_actual/TERMINAL.json",
+  "terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+  "failure_messages": [
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel13",
+      "name": "test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel0/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel14",
+      "name": "test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel1/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel15",
+      "name": "test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel2/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel20",
+      "name": "test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel3/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel21",
+      "name": "test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel4/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel23",
+      "name": "test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel5/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard1/junit.xml",
+      "classname": "tests.test_trend_cel24",
+      "name": "test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard1/basetemp/cel6/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel12",
+      "name": "test_cel_check_stays_green_on_copy_with_circle12_opening_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel0/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel16",
+      "name": "test_cel_check_stays_green_on_copy_with_circle16_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel1/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel17",
+      "name": "test_cel_check_stays_green_on_copy_with_circle17_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel2/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel18",
+      "name": "test_cel_check_stays_green_on_copy_with_circle18_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel3/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel19",
+      "name": "test_cel_check_stays_green_on_copy_with_circle19_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel4/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel22",
+      "name": "test_cel_check_stays_green_on_copy_with_circle22_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel5/attempts47.jsonl'"
+    },
+    {
+      "xml": "/tmp/trend47_full_actual/shard2/junit.xml",
+      "classname": "tests.test_trend_cel25",
+      "name": "test_cel_check_stays_green_on_copy_with_circle25_openings_and_twin",
+      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_full_actual/shard2/basetemp/cel6/attempts47.jsonl'"
+    }
+  ],
+  "changes_to_proposal": 0,
+  "ROOT_writes": 0,
+  "full_reruns": 0
+}

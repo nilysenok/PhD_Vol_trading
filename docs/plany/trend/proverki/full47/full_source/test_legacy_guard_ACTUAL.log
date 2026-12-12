@@ -1,0 +1,8 @@
+test_actual_loop_accepts_only_named_after (__main__.Checks) ... ok
+test_actual_loop_rejects_unapproved_test (__main__.Checks) ... ok
+test_actual_loop_rejects_wrong_after_hash (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

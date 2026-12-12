@@ -1,0 +1,12 @@
+*** Begin Patch
+*** Update File: /Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel12.py
+@@
+             shutil.copytree(p, tmp / p.name)
+         elif p.is_dir():
+             (tmp / p.name).symlink_to(p)
+-        elif p.suffix in (".csv", ".json", ".md"):
++        elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
+             shutil.copy(p, tmp / p.name)
+     import chest_lib as CL
+     kr = CL.kr_diss()
+*** End Patch

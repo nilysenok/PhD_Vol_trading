@@ -1,0 +1,27 @@
+"""Cold saved-packet integrity check; stdlib only, no TMP dependency or models."""
+import argparse,csv,hashlib,io,json
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--manifest-sha',required=True);p.add_argument('--root',type=Path);a=p.parse_args()
+ root=a.root.resolve() if a.root else HERE.parents[4]
+ mpath=HERE/'CANONICAL47.json';assert sha(mpath)==a.manifest_sha
+ m=json.loads(mpath.read_text())
+ for rel,h in m['files'].items():
+  q=(root/rel).resolve();assert q.is_relative_to(root) and sha(q)==h,rel
+ for rel,h in m['protected'].items():assert sha(root/rel)==h,rel
+ d=root/'docs/plany/trend/cel';raw=(d/'reestr.csv').read_bytes();assert sha(d/'reestr.csv')==m['registry_after']
+ assert hashlib.sha256(raw[:m['prefix_bytes']]).hexdigest()==m['registry_before']
+ rows=list(csv.DictReader(io.StringIO(raw.decode())));assert len(rows)==2649 and [r['name'] for r in rows[-24:]]==m['completed_names']
+ ledger=[json.loads(line) for line in (d/'attempts47.jsonl').read_text().splitlines()];assert len(ledger)==48
+ assert [r['status'] for r in ledger]==['started','completed']*24 and [r['point_name'] for r in ledger[::2]]==m['completed_names']
+ outcome=json.loads((d/'outcomes47.json').read_text());census=json.loads((d/'terminal_census47.json').read_text())
+ assert outcome['completed'] is True and outcome['completed_points']==outcome['valid_rows']==24 and outcome['blocked_points']==[]
+ assert outcome['completed_names']==m['completed_names'] and outcome['ledger_sha256']==sha(d/'attempts47.jsonl')
+ expected={k:v for k,v in outcome.items() if k!='completed'};expected['status']='TERMINAL_CENSUS_UNFINALIZED';assert 'completed' not in census and census==expected
+ assert len(list(csv.DictReader((d/'vorota.csv').open())))==127
+ proof=root/'docs/plany/trend/proverki/krug47/admission';assert sha(proof/'result.json')==sha(proof/'parent_result.json')==m['none_result_sha256']
+ own=json.loads((proof/'result.json').read_text());assert own['verdict']=='NO ELIGIBLE DISTINCT CANDIDATE' and own['gate_authorized'] is False and own['own_candidates']==[]
+ print('PASS cold canonical47: exact22 source/tests, native24, physical48 ledger, prefix2625->2649, none proof and current127; no models')
+if __name__=='__main__':main()

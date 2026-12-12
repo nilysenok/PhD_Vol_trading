@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_INDEPENDENT_NUMERIC47_COMPLETE",
+  "actual_session_id": 24913,
+  "actual_exit_code": 0,
+  "result_sha256": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8",
+  "verdict": "NO ELIGIBLE DISTINCT CANDIDATE",
+  "candidate_names": [],
+  "historical_cap": 127,
+  "native_completed_points": 24,
+  "native_blocked_points": 0,
+  "actual_new_attempts": 24,
+  "total_attempts": 2729,
+  "sidecar_max_abs_error": 4.7058890118023555e-09,
+  "PINS_sha256": "4434e63740fe3fe7c2fa11688a511565b8069069db26e019a132bec2db532bee",
+  "source_manifest_sha256": "1305d99c479bd815f074fc153f3f89b0feede2d9cdc8d10beb7df948ddbe6da1",
+  "parent_repeat_pending": true,
+  "scope": "All24 actual saved aggregates/halves/next/calendar/orig17/K/flags/floor/physicaloutcome checked. No selected eligible dv -> zero own successful signal/bar reconstructions; zero recordedblocked -> no nonvacuous neededness reproduction. No public/gate/heldout calculation.",
+  "ROOT_writes": false
+}

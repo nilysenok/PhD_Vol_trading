@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE_SCAFFOLD_PENDING_CURRENT2_BINDING_NO_ACTUAL_PREPARE",
+  "origin_failed_manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30",
+  "origin_source_manifest_sha256": "3dcc218422588f66ac449e49bdbcd8057040a698d08eb46ddd53ac632e240c12",
+  "origin_actual_terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+  "old_source_file_shas": {
+    "prepare_full.py": "febe9fb10c219faeca09e81405985a7956d0ed0be6cbc5d50dfedc13037b93fc",
+    "native_proof.py": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8",
+    "current_binding.py": "28085851d3f88c5acbd87e36eca73bb4aa88b07ade63820fe705588636042017",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "test_native_binding.py": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662",
+    "test_current_binding.py": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220",
+    "test_final_freeze_fake.py": "c91b2ce4b59674bd426b40e732247f16c31bfefe7080facf5db1c2b57efa5cad",
+    "PLAN.md": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358"
+  },
+  "copied_source_file_shas": {
+    "prepare_full.py": "febe9fb10c219faeca09e81405985a7956d0ed0be6cbc5d50dfedc13037b93fc",
+    "native_proof.py": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8",
+    "current_binding.py": "28085851d3f88c5acbd87e36eca73bb4aa88b07ade63820fe705588636042017",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "test_native_binding.py": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662",
+    "test_current_binding.py": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220",
+    "test_final_freeze_fake.py": "c91b2ce4b59674bd426b40e732247f16c31bfefe7080facf5db1c2b57efa5cad",
+    "PLAN.md": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358"
+  },
+  "actual_inventory_freeze_full_runs": 0,
+  "ROOT_writes": 0
+}

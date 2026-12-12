@@ -1,0 +1,24 @@
+{
+  "status": "FINAL_SOURCE_READY_FOR_INDEPENDENT_PEER_NO_ACTUAL_PREPARE",
+  "files": {
+    "prepare_full.py": "c0bebc4b1f7522a92a046b61db34cbf190830d350f7401c3feeede77db49a0c7",
+    "native_proof.py": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "test_native_binding.py": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662",
+    "PLAN.md": "48ce0e9941d6a51e65e01c62fc11c954903c1ba6beeb38e810053e62effe925c",
+    "FAKE_CHECK.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17",
+    "FAKE_NATIVE_BINDING.log": "4d1d4431c1364b54a9c4535845727eec9e0357edf55096b2ef8292619b5f7522"
+  },
+  "expected_files": 113,
+  "expected_cases": 2408,
+  "expected_old_skips": 4,
+  "actual_fake_driver_checks": "8PASS0.008s",
+  "actual_fake_native_checks": "5PASS0.182s (actual unittest log)",
+  "source_plan_sha256": "e91101bcec21ca99a4ea84dc54ce6e2b44d4c34130eedb7d54914f7eae9001b6",
+  "data_plan_sha256": "c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61",
+  "actual_collection": 0,
+  "actual_facts_inventory_freeze": 0,
+  "actual_full_tests": 0,
+  "ROOT_writes": 0
+}

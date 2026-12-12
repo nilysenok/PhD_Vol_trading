@@ -1,0 +1,18 @@
+{
+  "before_sha256": "33cf58082dc800b01d18c8ebdad432dcd74d1c4fffd66536a15f0d4a45bbbd6b",
+  "after_sha256": "77fc7bfd9923a22430cd2e46f5d3896443eed8939775603f867ec58d4ba2929e",
+  "exact_diff": "single first line # coding: utf-8",
+  "whole_module_ast_equal": true,
+  "whole_bytes_compile_pass": true,
+  "direct_help": {
+    "argv": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "/tmp/trend47_report/finalize_after_actual_full.py",
+      "--help"
+    ],
+    "returncode": 0,
+    "stdout": "usage: finalize_after_actual_full.py [-h] --manifest MANIFEST --manifest-sha\n                                     MANIFEST_SHA --terminal TERMINAL\n                                     --terminal-sha TERMINAL_SHA\n                                     --parent-receipt PARENT_RECEIPT\n                                     --parent-receipt-sha PARENT_RECEIPT_SHA\n                                     [--go]\n\noptional arguments:\n  -h, --help            show this help message and exit\n  --manifest MANIFEST\n  --manifest-sha MANIFEST_SHA\n  --terminal TERMINAL\n  --terminal-sha TERMINAL_SHA\n  --parent-receipt PARENT_RECEIPT\n  --parent-receipt-sha PARENT_RECEIPT_SHA\n  --go\n",
+    "stderr": ""
+  },
+  "actual_archive_executed": false
+}

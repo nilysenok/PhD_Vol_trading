@@ -1,0 +1,34 @@
+[
+  {
+    "label": "svod",
+    "chunk_id": "7c0861",
+    "wall_time_seconds": 2.330804583,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  {
+    "label": "itog3",
+    "chunk_id": "751fab",
+    "wall_time_seconds": 2.392219709,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  {
+    "label": "c17_write",
+    "chunk_id": "14436c",
+    "wall_time_seconds": 0.000006042,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  {
+    "label": "c17_check",
+    "chunk_id": "a034e6",
+    "wall_time_seconds": 0.000006333,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+]

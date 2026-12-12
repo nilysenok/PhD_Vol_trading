@@ -1,0 +1,51 @@
+........................................................................ [ 38%]
+...F.................................................................... [ 77%]
+...........................................                              [100%]
+=================================== FAILURES ===================================
+__________ test_fullcopy_open_svod_itog_and_check_without_ROOTwrites ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/trend47_canonical_actual/basetemp'), _trace=<pluggy._tracing.TagTracer...0>, _basetemp=PosixPath('/private/tmp/trend47_canonical_actual/basetemp'), _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11055dd00>
+capsys = <_pytest.capture.CaptureFixture object at 0x1109a01f0>
+
+    def test_fullcopy_open_svod_itog_and_check_without_ROOTwrites(tmp_path_factory,monkeypatch,capsys):
+        # No fake development namespace: run only after real dev47 rows are installed.
+        G=module('cel_grid47');R=module('cel_run');V=module('cel_vorota');CEL=module('cel')
+        SV=module('cel_svod');IT3=module('cel_itog3');IT=module('cel_itog');IT2=module('cel_itog2')
+        from test_trend_cel14 import copy_dir
+        from test_trend_cel12 import open_kw
+        from trend_gate_fixture3839 import integration_gate_market,actual_performance_rate
+        protect=[R.REESTR,V.VOROTA,ROOT/'docs/plany/trend/CEL_SVOD.md',ROOT/'docs/plany/trend/CEL_ITOG3.md']
+        before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in protect}
+        tmp=tmp_path_factory.mktemp('cel47integration');copy_dir(R.CEL,tmp)
+        opened={(r['s3'],r['s4']) for r in V.read_rows(tmp/'vorota.csv')}
+        RUN=module('cel_run47')
+        outcome=json.loads((tmp/'outcomes47.json').read_text())
+>       RUN.validate_outcomes47(outcome,outcome['completed_names'],ledger_path=tmp/'attempts47.jsonl')
+
+tests/test_trend_cel47_integration.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/trend/cel_run47.py:207: in validate_outcomes47
+    if outcomes47(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round47 outcomes do not reproduce physical ledger/completed rows')
+scripts/trend/cel_run47.py:188: in outcomes47
+    rows=[r for r in _ledger_rows47(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug47()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/tmp/trend47_canonical_actual/basetemp/cel47integration0/attempts47.jsonl')
+name = '/private/tmp/trend47_canonical_actual/basetemp/cel47integration0/attempts47.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/trend47_canonical_actual/basetemp/cel47integration0/attempts47.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+------- generated xml file: /tmp/trend47_canonical_actual/canonical.xml --------
+=========================== short test summary info ============================
+FAILED tests/test_trend_cel47_integration.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites
+1 failed, 186 passed in 34.38s

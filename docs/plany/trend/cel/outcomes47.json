@@ -1,0 +1,85 @@
+{
+  "addendum_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42",
+  "blocked_points": [],
+  "completed": true,
+  "completed_names": [
+    "S4-H4-p40-m3-L-f0+stcal6e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+stcal6e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+stcal11e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+stcal11e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+v3dn10q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+v3dn10q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+v3dn20q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+v3dn20q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+pb2t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+pb2t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+pb3t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+pb3t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+stcal6e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+stcal6e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+stcal11e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+stcal11e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+v3dn10q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+v3dn10q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+v3dn20q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+v3dn20q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+pb2t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+pb2t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+pb3t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+pb3t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "completed_points": 24,
+  "declared24": 24,
+  "family_eligibility": {
+    "G47A": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+stcal6e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+stcal6e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+stcal11e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+stcal11e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+stcal6e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+stcal6e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+stcal11e1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+stcal11e2+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    },
+    "G47B": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+v3dn10q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+v3dn10q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+v3dn20q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+v3dn20q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+v3dn10q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+v3dn10q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+v3dn20q2+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+v3dn20q3+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    },
+    "G47C": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+pb2t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pb2t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pb3t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pb3t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+pb2t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+pb2t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+pb3t1b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+pb3t3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    }
+  },
+  "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08",
+  "ledger_sha256": "0b8561952aec5925f1ab6727d37444a31f30cfdc743d3f563f0c4e32717285af",
+  "run_id": "runtime47-full17-1",
+  "science_sha256": "239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2",
+  "sourceSHA": "071a2f7f305331657a72094216c13ef3b38f220f0cec2bd6400f4b40ad8706df",
+  "started24": 24,
+  "valid_rows": 24,
+  "version": "declared24-partial-family47-v1"
+}

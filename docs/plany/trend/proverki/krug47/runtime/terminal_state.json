@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "stage": "run24",
+  "runtime_manifest_sha256": "064ab63ebca9bcbc387d749d8e93e22f8c4885ff4b59579440b2337a209ce4dc",
+  "source47_patch_sha256": "c6ad727cb407dbdd6a896b8c73b78ca8bd6f8e2f7a4958a107214e70978a7cd8",
+  "frozen_before_after_exact": true,
+  "attempt_census": {
+    "scope": "actual47 ledger started UNION47 registry; controls/smoke/audit are separate",
+    "integrity": true,
+    "errors": [],
+    "ledger_sha256": "0b8561952aec5925f1ab6727d37444a31f30cfdc743d3f563f0c4e32717285af",
+    "valid_events": 48,
+    "distinct_started": 24,
+    "distinct_completed": 24,
+    "distinct_blocked_unit": 0,
+    "registered47": 24,
+    "pending_not_registered": [],
+    "unexpected_names": [],
+    "actual_new_descriptors_lower_bound": 24,
+    "baseline_attempts": 2705,
+    "total_attempts": 2729,
+    "total_attempts_lower_bound": 2729
+  }
+}

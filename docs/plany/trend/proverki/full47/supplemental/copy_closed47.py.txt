@@ -1,0 +1,32 @@
+# coding: utf-8
+"""Exclusive hash-checked transport of actual proof; no calculations or ROOT edits by default."""
+import argparse,hashlib,json,tarfile
+from pathlib import Path
+B=Path(__file__).resolve().parent
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+FULL=ROOT/'docs/plany/trend/proverki/full47'
+def sha(data):return hashlib.sha256(data).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--plan-sha',required=True);p.add_argument('--go',action='store_true');a=p.parse_args()
+ assert sha(a.plan.read_bytes())==a.plan_sha;m=json.loads(a.plan.read_text());assert sha(Path(__file__).read_bytes())==m['writer_sha256']
+ closure=json.loads(Path(m['closure_plan_path']).read_text());assert sha(Path(m['closure_plan_path']).read_bytes())==m['closure_plan_sha256']
+ for r in closure['manual_files']:assert sha(Path(r['path']).read_bytes())==r['before_sha256']
+ archive=Path(m['archive_path']);assert sha(archive.read_bytes())==m['archive_sha256']
+ blobs={}
+ with tarfile.open(archive,'r') as tar:
+  members={x.name:x for x in tar.getmembers()};assert len(members)==len(tar.getmembers())
+  for r in m['copies']:
+   target=Path(r['target']);assert target.is_relative_to(ROOT/'docs/plany/trend') and not target.exists()
+   assert target not in blobs
+   if r['kind']=='tar_member':
+    member=members[r['member']];assert member.isfile() and not Path(member.name).is_absolute() and '..' not in Path(member.name).parts
+    data=tar.extractfile(member).read()
+   else:assert r['kind']=='file';data=Path(r['source']).read_bytes()
+   assert sha(data)==r['sha256'];assert target.suffix not in ('.py','.parquet','.npy','.npz','.feather');blobs[target]=data
+ if not a.go:print('PASS read-only closed47 transport preflight:',len(blobs),'exclusive copies');return
+ for target,data in blobs.items():
+  target.parent.mkdir(parents=True,exist_ok=True)
+  with target.open('xb') as f:f.write(data)
+  assert sha(target.read_bytes())==sha(data)
+ print('PASS closed47 exclusive transport:',len(blobs),'files; manual patches not applied')
+if __name__=='__main__':main()

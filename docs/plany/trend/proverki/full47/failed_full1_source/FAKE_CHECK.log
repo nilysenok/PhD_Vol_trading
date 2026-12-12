@@ -1,0 +1,13 @@
+test_all_codes_required (__main__.Checks) ... ok
+test_changed_protected_refused (__main__.Checks) ... ok
+test_duplicate_case_ids_refused (__main__.Checks) ... ok
+test_duplicate_shard_refused (__main__.Checks) ... ok
+test_exact_fake_plan (__main__.Checks) ... ok
+test_exact_old_skips_required (__main__.Checks) ... ok
+test_missing_original_file_refused (__main__.Checks) ... ok
+test_raw_stat_drift_refused (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK

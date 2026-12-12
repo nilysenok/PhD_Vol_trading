@@ -1,0 +1,119 @@
+{
+  "status": "PASS_SOURCE_PROPOSAL_ACTUAL_FAILURE_CAUSE_CONFIRMED",
+  "scope": "Only three test metadata-copy helpers, one .jsonl suffix each. Whole module AST restored exactly by removing that literal. No financial assertion or source change.",
+  "source_manifest_sha256": "9df0aef7c50af7b8194ff3c2987af0502c1a38b54c7cc8d84bcf9b4b7d90fc31",
+  "historical_manifest_sha256": "32ad5b7ad6633dbd285e1924b1d179c06a9ccd6fb7dcafdc228523e8d8abbf1f",
+  "files": {
+    "tests/test_trend_cel12.py": {
+      "before": "12e28f88c40443475ecd50feffe72ec0ea2d9e66aad0c82613f696cab3e78202",
+      "proposed": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb"
+    },
+    "tests/test_trend_cel13.py": {
+      "before": "378275c6388aff9c3612d0c4f7c99ea79523819c7e7dc1ce85a3b3532346a764",
+      "proposed": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95"
+    },
+    "tests/test_trend_cel14.py": {
+      "before": "bf0561f1cf588481dc03d9b33c4889877aa95c7d9e9093d82e86effda07c564d",
+      "proposed": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+    }
+  },
+  "ROOT_before_exact": true,
+  "independent_pure_check": "3 passed in 0.03s",
+  "actual_failed_full": {
+    "terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+    "manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30",
+    "returncodes": [
+      0,
+      2,
+      2
+    ],
+    "observed_cases": 729,
+    "distinct_classname_name_pairs": 728,
+    "note": "Interrupted JUnit includes two unnamed interrupt cases; complete/unique full coverage is false.",
+    "failures": [
+      {
+        "classname": "tests.test_trend_cel13",
+        "name": "test_cel_check_stays_green_on_copy_with_circle13_openings_and_twin",
+        "message_sha256": "85ab9722a410894b4c9ebc0b22508fe5e7abfed402c72b27146b76183edf1f43"
+      },
+      {
+        "classname": "tests.test_trend_cel14",
+        "name": "test_cel_check_stays_green_on_copy_with_circle14_openings_and_twin",
+        "message_sha256": "2946097081e9f47b4fa219950216df391f320b12602ece6ec14d4549efebbf2d"
+      },
+      {
+        "classname": "tests.test_trend_cel15",
+        "name": "test_cel_check_stays_green_on_copy_with_circle15_openings_and_twin",
+        "message_sha256": "4134aff559ebddeb6524f1f431a05c522dabad2773372eeed9874121bd1d44f2"
+      },
+      {
+        "classname": "tests.test_trend_cel20",
+        "name": "test_cel_check_stays_green_on_copy_with_circle20_openings_and_twin",
+        "message_sha256": "f81d698ec87a4bfa32b832f2e7219e4afcaa4b4b712c25a59b34e6d4f84892b3"
+      },
+      {
+        "classname": "tests.test_trend_cel21",
+        "name": "test_cel_check_stays_green_on_copy_with_circle21_openings_and_twin",
+        "message_sha256": "289cce74837ddd540d86a1a6b888961568d544f4cdbb523b1e4aafce1b47bed8"
+      },
+      {
+        "classname": "tests.test_trend_cel23",
+        "name": "test_cel_check_stays_green_on_copy_with_circle23_openings_and_twin",
+        "message_sha256": "db55dd1da6bec5d665c508f9d80ebd7629cae09aaa61dbbca7fc4d8ffb3ff0a9"
+      },
+      {
+        "classname": "tests.test_trend_cel24",
+        "name": "test_cel_check_stays_green_on_copy_with_circle24_openings_and_twin",
+        "message_sha256": "18fd3f48e63d4a32bcfe3c040b2e13b5c0c90d1be9c732f1978d8f561c0d0cdc"
+      },
+      {
+        "classname": "tests.test_trend_cel12",
+        "name": "test_cel_check_stays_green_on_copy_with_circle12_opening_and_twin",
+        "message_sha256": "2845bc1e1c990a682ba32c5731e00cc512fec9184b438d1079e0b384eb326dee"
+      },
+      {
+        "classname": "tests.test_trend_cel16",
+        "name": "test_cel_check_stays_green_on_copy_with_circle16_openings_and_twin",
+        "message_sha256": "46def78e64ec9c65515ac43441c537e3f574eb9a30794f4b415ce7c05a1fc090"
+      },
+      {
+        "classname": "tests.test_trend_cel17",
+        "name": "test_cel_check_stays_green_on_copy_with_circle17_openings_and_twin",
+        "message_sha256": "e33f477a81378a44eece6cd6b61d5ef91172017d19f82dc753cdc1324e5f57f1"
+      },
+      {
+        "classname": "tests.test_trend_cel18",
+        "name": "test_cel_check_stays_green_on_copy_with_circle18_openings_and_twin",
+        "message_sha256": "6d7da2c5adc1d1da16aada255bddb7e615527b75d0aad1da1160a2ad8c6b4ed0"
+      },
+      {
+        "classname": "tests.test_trend_cel19",
+        "name": "test_cel_check_stays_green_on_copy_with_circle19_openings_and_twin",
+        "message_sha256": "5c59926cb858824964c26df9478e6360c204116e8a067b85cff9f1fd72e210a3"
+      },
+      {
+        "classname": "tests.test_trend_cel22",
+        "name": "test_cel_check_stays_green_on_copy_with_circle22_openings_and_twin",
+        "message_sha256": "5103ac70dc2215326a4c5a1c4a1b4cb8c508759099d59b5317dee71d2c9f753f"
+      },
+      {
+        "classname": "tests.test_trend_cel25",
+        "name": "test_cel_check_stays_green_on_copy_with_circle25_openings_and_twin",
+        "message_sha256": "8c414f6af96042325fc8fae685b0f41884d36d3448ff098e8ad0b7911df434d3"
+      }
+    ],
+    "junit_sha256": {
+      "/tmp/trend47_full_actual/serial_pereschet/junit.xml": "d8031817d8b69c3db95646d56fc16d1e7ecd9604f75efa55818a1b1e2ee719a6",
+      "/tmp/trend47_full_actual/shard1/junit.xml": "4ba0486213b97f16afc3a1b58c1a1797e8c5b49cc018cd5bdf24c85c84e2ffda",
+      "/tmp/trend47_full_actual/shard2/junit.xml": "cd1497b6831d8422cb79f5d9bea861612dc8624cd4f13b17e5dff620cafee3a5"
+    },
+    "success": false,
+    "complete_coverage": false,
+    "protected_after_exact": true,
+    "parent_collection_sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0",
+    "controlled_interrupt_sha256": "eaa27fdeb7035ccd45863b67752d18075e99f5636f6e0c0e0b72e00a1e2817a4"
+  },
+  "ROOT_writes": 0,
+  "financial_reruns": 0,
+  "required_next": "Parent may apply exact three reviewed patches, preserve failed full evidence and explicit new binding, run representative real fixtures, then a NEW complete 2408-case full run. Partial cases cannot be counted as full success."
+}

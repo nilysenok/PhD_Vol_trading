@@ -1,0 +1,63 @@
+"""Tiny fake metadata-only ledger/native/registry binding tests; no data reader."""
+import importlib.util,json,hashlib,tempfile,unittest
+from pathlib import Path
+D=Path(__file__).with_name('native_proof.py')
+spec=importlib.util.spec_from_file_location('native47fake',D);M=importlib.util.module_from_spec(spec);spec.loader.exec_module(M)
+class Checks(unittest.TestCase):
+ def setUp(self):
+  self.t=tempfile.TemporaryDirectory(prefix='full47-metadata-fake-');self.addCleanup(self.t.cleanup)
+  self.tmp=Path(self.t.name);M.ROOT=self.tmp/'root';M.RUN=self.tmp/'run';M.CEL=M.RUN/'docs/plany/trend/cel'
+  M.ANCHORS={};self.rootcel=M.ROOT/'docs/plany/trend/cel'
+  def path(value):
+   text=str(value)
+   if text.startswith('/tmp/trend47_'):return self.tmp/text.removeprefix('/tmp/')
+   return Path(value)
+  M.Path=path
+  def write(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x));return M.sha(p)
+  self.write=write;names=['fake'+str(i) for i in range(24)]
+  result={'gate_authorized':False,'historical_cap':127,'current_gate_preservation':127,'own_candidates':[],'verdict':'NO ELIGIBLE DISTINCT CANDIDATE'}
+  M.RESULT=write(path('/tmp/trend47_admit/result.json'),result);write(path('/tmp/trend47_admit/parent_result.json'),result)
+  for name,chunk in [('run','23fec9'),('numeric','942f94')]:
+   p=path('/tmp/trend47_'+name+'_parent_actual_tool_receipt.json');M.ANCHORS['/tmp/trend47_'+name+'_parent_actual_tool_receipt.json']=write(p,{'exit_code':0,'chunk_id':chunk})
+  # sha/read must honor the fake path translation; production functions unchanged.
+  M.sha=lambda p:hashlib.sha256(path(p).read_bytes()).hexdigest()
+  M.read=lambda p:json.loads(path(p).read_text())
+  M.ANCHORS['/tmp/trend47_runtime_prepare/MANIFEST.json']='a'*64
+  p=path('/tmp/trend47_runtime_prepare/MANIFEST.json');h=write(p,{});M.ANCHORS['/tmp/trend47_runtime_prepare/MANIFEST.json']=h
+  self.ledger=M.CEL/'attempts47.jsonl';self.ledger.parent.mkdir(parents=True,exist_ok=True)
+  events=[dict(point_name=n,status=s,run_id='fake',sourceSHA='s',inputSHA='i') for n in names for s in ('started','completed')]
+  self.ledger.write_text('\n'.join(json.dumps(e) for e in events)+'\n')
+  outcome=dict(completed=True,completed_names=names,valid_rows=24,ledger_sha256=M.sha(self.ledger),run_id='fake',sourceSHA='s',inputSHA='i')
+  write(M.CEL/'outcomes47.json',outcome);write(M.CEL/'terminal_census47.json',{'status':'TERMINAL_CENSUS_UNFINALIZED'})
+  census=dict(integrity=True,errors=[],valid_events=48,distinct_started=24,distinct_completed=24,distinct_blocked_unit=0,total_attempts=2729,ledger_sha256=M.sha(self.ledger))
+  write(M.RUN/'terminal_state.json',dict(completed=True,frozen_before_after_exact=True,stage='run24',runtime_manifest_sha256=h,attempt_census=census))
+  native=dict(declared24=24,started24=24,terminal24=24,completed_points=24,valid_rows=24,blocked_count=0,blocked_names=[],blocked_points=[],completed_names=names,native24_or_partial={})
+  for n in names:
+   p=M.CEL/n/'daily.parquet';p.parent.mkdir();p.write_bytes(b'fake bytes NEVER parsed');native['native24_or_partial'][n]=dict(path=str(p),sha256=M.sha(p))
+  for k,b in [('source_outcome','outcomes47.json'),('terminal_census','terminal_census47.json')]:native[k+'_path']=str(M.CEL/b);native[k+'_sha256']=M.sha(M.CEL/b)
+  write(M.RUN/'native_outcome47.json',native)
+  (M.CEL/'reestr.csv').write_text('num,name\n'+''.join(str(i+1)+',old'+str(i)+'\n' for i in range(2625))+''.join(str(i+2626)+','+n+'\n' for i,n in enumerate(names)))
+  import shutil
+  shutil.copytree(M.CEL,self.rootcel)
+  self.plan=self.tmp/'DATA_PLAN.json';data_copies=[]
+  for i in range(51):
+   source=self.tmp/'saved_source'/str(i);source.parent.mkdir(exist_ok=True);source.write_bytes(b'fake accepted saved metadata')
+   target=M.ROOT/'docs/extra'/str(i);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(source.read_bytes())
+   data_copies.append(dict(source=str(source),target=str(target),sha256=M.sha(source)))
+  lines=(M.CEL/'reestr.csv').read_bytes().splitlines(keepends=True)
+  self.plan_sha=write(self.plan,dict(source_plan_sha256='p',history_cap=127,current_gate=127,prefix_rows=2625,after_rows=2649,independent_result_sha256=M.RESULT,copies=data_copies,preserve={},registry_before=hashlib.sha256(b''.join(lines[:2626])).hexdigest(),registry_after=M.sha(M.CEL/'reestr.csv'),append_sha256=hashlib.sha256(b''.join(lines[2626:])).hexdigest()))
+ def facts(self):return M.native_facts(self.plan,self.plan_sha,'p')
+ def test_valid_physical_bindings(self):self.assertIn(str(self.rootcel/'attempts47.jsonl'),self.facts())
+ def test_mutated_ROOT_ledger_rejected(self):
+  (self.rootcel/'attempts47.jsonl').write_text('mutant')
+  with self.assertRaises(AssertionError):self.facts()
+ def test_mutated_original_native_rejected(self):
+  (M.CEL/'fake0/daily.parquet').write_bytes(b'mutant')
+  with self.assertRaises(AssertionError):self.facts()
+ def test_mutated_ROOT_registry_rejected(self):
+  (self.rootcel/'reestr.csv').write_text('mutant')
+  with self.assertRaises(AssertionError):self.facts()
+ def test_mutated_non_native_declared_copy_rejected(self):
+  (M.ROOT/'docs/extra/0').write_bytes(b'mutant stats')
+  with self.assertRaises(AssertionError):self.facts()
+if __name__=='__main__':unittest.main(verbosity=2)

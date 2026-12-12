@@ -1,0 +1,22 @@
+{
+  "scope": "two literal documentation clarifications; no generator/model execution",
+  "replacements": [
+    {
+      "before": "11 независимых тестов",
+      "after": "11 файлов тестов (7 модулей, 4 помощника)"
+    },
+    {
+      "before": "Отдельные CURRENT bindings фиксируют только исправленный интеграционный тест",
+      "after": "Отдельные CURRENT bindings фиксируют накопительные исправления четырёх тестовых фикстур: интеграционного теста 47 и трёх legacy copy-фикстур с добавлением .jsonl"
+    }
+  ],
+  "original_report_path": "/tmp/trend47_report/final/REPORT.md",
+  "original_report_sha256": "204f1da6b991bd3eb25717c16f616512eae433487d3a3055114863ed079fcfc2",
+  "derived_report_path": "/tmp/trend47_report/report_wording_v2/REPORT.md",
+  "derived_report_sha256": "31a64c3870582b3399be96f6c39f623d12eae88046d64743a37935bfb37b5df2",
+  "generator_before_sha256": "82af8776e49b0558f184860081e4b612a457d9befbf77a7948ff4cad98f7005c",
+  "generator_after_sha256": "4bd07509f41903b8d9452d9d1edffb5e47d191f3deba50154c2b1b9e43ed6613",
+  "archive_unchanged_sha256": "979b5f76228a5fdee0dbe5e16a59abc1336b04921728cb5049ca11dad745f15e",
+  "result_unchanged_sha256": "4d2e01880a4d23e85eeb44b933a2757b0b9bd6a9722db9f4460dc77ed20dc408",
+  "closure_plan_unchanged_sha256": "07385a73bdb138db099bb18cc1a6ebfbba6b9e1a558574d996a61c0e274dfb99"
+}

@@ -1,0 +1,47 @@
+"""Independent fake driver CHECK/terminal tests; no pytest/model/ROOT use."""
+import hashlib,importlib.util,json,os,tempfile,unittest,xml.etree.ElementTree as ET
+from pathlib import Path
+D=Path(__file__).with_name('full_retry.py')
+spec=importlib.util.spec_from_file_location('frozen_driver47',D);driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+class Checks(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(prefix='full47-fake-');self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+  tests=self.root/'tests';tests.mkdir();files=['tests/test_trend_pereschet.py','tests/test_trend_fakeA.py','tests/test_trend_fakeB.py']
+  for f in files:(self.root/f).write_text('pass\n')
+  doc=self.root/'doc.md';doc.write_text('synthetic');raw=self.root/'raw.fake';raw.write_text('fake bytes never parsed')
+  s=raw.stat();stat=dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+  self.m=dict(root=str(self.root),all_files=sorted(files),serial_phase={'files':[files[0]]},shards=[{'files':[files[1]]},{'files':[files[2]]}],phase_names=['serial_pereschet','shard1','shard2'],protected={str(doc):sha(doc)},doc_refresh=dict(path=str(doc),before_sha256=sha(doc),after_sha256=sha(doc)),harness={str(D):sha(D)},frozen_env={},raw_input_stats={str(raw):stat},expected_original_tests=6,expected_existing_skips=4,expected_skip_cases=[])
+ def cases(self):
+  out=[]
+  for i in range(6):
+   e=ET.Element('testcase',classname='synthetic.case',name='n'+str(i))
+   if i<4:
+    ET.SubElement(e,'skipped',type='pytest.skip',message='known'+str(i));self.m['expected_skip_cases'].append(dict(classname='synthetic.case',name='n'+str(i),type='pytest.skip',message='known'+str(i)))
+   out.append(e)
+  return out
+ def test_exact_fake_plan(self):self.assertTrue(driver.check(self.m,True)['partition_disjoint_complete'])
+ def test_changed_protected_refused(self):
+  Path(self.m['doc_refresh']['path']).write_text('mutant')
+  with self.assertRaises(RuntimeError):driver.check(self.m)
+ def test_missing_original_file_refused(self):
+  (self.root/'tests/test_trend_fakeB.py').unlink()
+  with self.assertRaises(RuntimeError):driver.check(self.m)
+ def test_duplicate_shard_refused(self):
+  self.m['shards'][1]['files']=self.m['shards'][0]['files']
+  with self.assertRaises(RuntimeError):driver.check(self.m)
+ def test_raw_stat_drift_refused(self):
+  next(iter(self.m['raw_input_stats'].values()))['size']+=1
+  with self.assertRaises(RuntimeError):driver.check(self.m)
+ def test_all_codes_required(self):
+  c=self.cases();s=[dict(failures=0,errors=0)]*3
+  self.assertFalse(driver.summarize_terminal(self.m,[0,1,0],s,c)['success'])
+ def test_exact_old_skips_required(self):
+  c=self.cases();s=[dict(failures=0,errors=0)]*3
+  self.assertTrue(driver.summarize_terminal(self.m,[0,0,0],s,c)['success'])
+  c[0].find('skipped').set('message','broadened skip')
+  self.assertFalse(driver.summarize_terminal(self.m,[0,0,0],s,c)['success'])
+ def test_duplicate_case_ids_refused(self):
+  c=self.cases();c[-1].set('name',c[-2].get('name'));s=[dict(failures=0,errors=0)]*3
+  self.assertFalse(driver.summarize_terminal(self.m,[0,0,0],s,c)['success'])
+if __name__=='__main__':unittest.main(verbosity=2)

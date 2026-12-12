@@ -635,7 +635,7 @@ def copy_dir(src, dst, link=True):
             shutil.copytree(p, dst / p.name)
         elif p.is_dir():
             (dst / p.name).symlink_to(p)
-        elif p.suffix in (".csv", ".json", ".md"):
+        elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
             shutil.copy(p, dst / p.name)
 
 

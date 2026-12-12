@@ -1,0 +1,10 @@
+{
+  "status": "PASS_FINALIZER_SOURCE_ONLY_AFTER_FAILURE_ARCHIVE_FIX",
+  "source_sha256": "33cf58082dc800b01d18c8ebdad432dcd74d1c4fffd66536a15f0d4a45bbbd6b",
+  "prior_e515_snapshot_sha256": "e51550624c8bef0d250d4fe29e5f91ac990f7b3f6fa3ada2d7c79159523880eb",
+  "guards_AST_exact": true,
+  "same_context_and_wiring_fixtures": "6 passed in 0.14s",
+  "scope": "Added failed manifest/terminal/parent/JUnit/log/source history, exact parent interrupt filename, bounded old source subdirs, current harness and three fixture before/after/peer archive. Header only wording; no financial/math changes.",
+  "actual_main_archive_or_ROOT_execution": false,
+  "current_failed_full_must_not_finalize": true
+}

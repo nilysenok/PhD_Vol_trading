@@ -1,0 +1,32 @@
+{
+  "status": "FINALFREEZE_SCOPE_FIX_SOURCE_READY_PENDING_PEER_NO_ACTUAL_RETRY",
+  "files": {
+    "prepare_full.py": "febe9fb10c219faeca09e81405985a7956d0ed0be6cbc5d50dfedc13037b93fc",
+    "native_proof.py": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8",
+    "current_binding.py": "28085851d3f88c5acbd87e36eca73bb4aa88b07ade63820fe705588636042017",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "test_native_binding.py": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662",
+    "test_current_binding.py": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220",
+    "test_final_freeze_fake.py": "c91b2ce4b59674bd426b40e732247f16c31bfefe7080facf5db1c2b57efa5cad",
+    "PLAN.md": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358",
+    "FAKE_CHECK.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17",
+    "FAKE_NATIVE_BINDING.log": "4d1d4431c1364b54a9c4535845727eec9e0357edf55096b2ef8292619b5f7522",
+    "FAKE_CURRENT_BINDING.log": "c27dfb124b46107d7b03e22aee89799152a356df8c32465112f13400f5ac9a87",
+    "FINAL_FREEZE_FAKE_GREEN.log": "662b22fe9414a56d4eef36823565609d896439d4247319f61c485ff25a0d7a6e",
+    "FINAL_FREEZE_SCOPE_FIX_STATE.json": "3a8ab4d20661cce2108c65c2a0fb260ead893e9a6a4a04ae1dc24263cf5254ad",
+    "FAILED_FINAL_FREEZE_ACTUAL.json": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86"
+  },
+  "expected_files": 113,
+  "expected_cases": 2408,
+  "expected_old_skips": 4,
+  "actual_fake_driver_checks": "8PASS unchanged",
+  "actual_fake_native_checks": "5PASS unchanged",
+  "actual_fake_current_binding_checks": "4PASS unchanged",
+  "actual_finalfreeze_branch": "before NameErrorRED\u2192sameactualmainFAKE1PASS0.004s; no real manifest",
+  "before_source_manifest_sha256": "eb7d4a65249263e58ded6d44d41031dd13746127d65134fe7f1ae0f934c78a86",
+  "actual_failure_sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86",
+  "actual_retry_freeze": 0,
+  "actual_full_tests": 0,
+  "ROOT_writes": 0
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SAVED_REPORT_FAILURE_REVISION_ONLY",
+  "report_sha256": "df2028eb794752be18f782f917f6e90747447680f42e399a60a3ec8b91a53d70",
+  "result_sha256": "ae8cc716a480a9b56a1babde47f5127881beb7e3664eda410b6e20d8afaa75c4",
+  "prior_result_sha256": "cc1acd5e0783cf904976b56fe32d6f110c2e958c74e50accace82dd5151be738",
+  "only_changed_top_key": "full47",
+  "all_financial_counters_DSR_sign_values_byte_semantically_unchanged": true,
+  "actual_failed_terminal_exact": true,
+  "running_manifest_and_session": null,
+  "ROOT_writes": 0,
+  "market_reads_or_financial_recalculations": 0,
+  "scope": "Report remains provisional, failed interrupted full not a full pass. Earlier saved numeric audit remains applicable unchanged."
+}

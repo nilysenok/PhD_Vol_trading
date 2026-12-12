@@ -445,7 +445,7 @@ def copy_with_opening(tmp_path_factory):
             shutil.copytree(p, tmp / p.name)
         elif p.is_dir():
             (tmp / p.name).symlink_to(p)
-        elif p.suffix in (".csv", ".json", ".md"):
+        elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
             shutil.copy(p, tmp / p.name)
     import chest_lib as CL
     kr = CL.kr_diss()

@@ -1,0 +1,31 @@
+{
+  "status": "CURRENT_TEST_ONLY_BINDING_SOURCE_READY_PENDING_PEER_NO_ACTUAL_PREPARE",
+  "files": {
+    "prepare_full.py": "d71ff2bb2df9ea1b85064f304ea688f49db6f8c725698b21e9425d2fedd6f11c",
+    "native_proof.py": "2510f65985c15bd7daa0bec7429bc98247ad94c733e3d1a678f2c9b4850275f8",
+    "current_binding.py": "28085851d3f88c5acbd87e36eca73bb4aa88b07ade63820fe705588636042017",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "test_native_binding.py": "313e732bd17dcda2edd8438b212afc60bb69b1653af4979059322b36008da662",
+    "test_current_binding.py": "838aac52a2b88488b98036b72d150532dc31be6f90597420e2dbeb11c159d220",
+    "PLAN.md": "a61252d7a57a97f966be0259efeea1ebfef98014d18ac88366d70829175ad358",
+    "FAKE_CHECK.log": "d6fee0da50fa256e32efd2859532ac9339a8b2beeb28801bde13a90a173aec17",
+    "FAKE_NATIVE_BINDING.log": "4d1d4431c1364b54a9c4535845727eec9e0357edf55096b2ef8292619b5f7522",
+    "FAKE_CURRENT_BINDING.log": "c27dfb124b46107d7b03e22aee89799152a356df8c32465112f13400f5ac9a87",
+    "SOURCE_CLI_HELP.log": "817d15064053b63c11f018e1f9b95dc3d7b0d981575673188b937fafe314681b"
+  },
+  "expected_files": 113,
+  "expected_cases": 2408,
+  "expected_old_skips": 4,
+  "actual_fake_driver_checks": "8PASS",
+  "actual_fake_native_checks": "5PASS",
+  "actual_fake_current_binding_checks": "4PASS",
+  "historical_source_manifest_sha256": "60a535c30c958e5a45f3571f3cc3e5c49d96ab62638092df4ac2ad97c92649bc",
+  "source_current_sha256": "af77f575e93b4c01baa1158180645c4b55b23bc0a400c47d34040af969da49fa",
+  "data_original_sha256": "c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61",
+  "test_only_amendment_sha256": "becbb1000f556e8f991020f8ee4d47d77ad6c1ea3f62b8c4bd7d4dcfaeefcb8b",
+  "actual_collection": 0,
+  "actual_facts_inventory_freeze": 0,
+  "actual_full_tests": 0,
+  "ROOT_writes": 0
+}

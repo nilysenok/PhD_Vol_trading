@@ -1,0 +1,16 @@
+test_mutated_ROOT_ledger_rejected (__main__.Checks) ... ok
+test_mutated_ROOT_registry_rejected (__main__.Checks) ... /tmp/trend47_full_retry1/native_proof.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/full47-metadata-fake-58y2h4f8/run/docs/plany/trend/cel/reestr.csv' mode='r' encoding='UTF-8'>
+  registry=CEL/'reestr.csv';rows=list(csv.DictReader(registry.open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_mutated_non_native_declared_copy_rejected (__main__.Checks) ... ok
+test_mutated_original_native_rejected (__main__.Checks) ... ok
+test_valid_physical_bindings (__main__.Checks) ... /tmp/trend47_full_retry1/native_proof.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/full47-metadata-fake-ijnlh0us/run/docs/plany/trend/cel/reestr.csv' mode='r' encoding='UTF-8'>
+  registry=CEL/'reestr.csv';rows=list(csv.DictReader(registry.open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.201s
+
+OK

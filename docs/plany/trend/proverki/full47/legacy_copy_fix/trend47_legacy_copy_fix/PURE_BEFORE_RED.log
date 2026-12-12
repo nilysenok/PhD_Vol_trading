@@ -1,0 +1,38 @@
+test_copy12_keeps_physical_jsonl_and_metadata (__main__.Checks) ... FAIL
+test_copy13_keeps_physical_jsonl_and_metadata (__main__.Checks) ... FAIL
+test_copy14_keeps_physical_jsonl_and_metadata (__main__.Checks) ... FAIL
+
+======================================================================
+FAIL: test_copy12_keeps_physical_jsonl_and_metadata (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 31, in test_copy12_keeps_physical_jsonl_and_metadata
+    def test_copy12_keeps_physical_jsonl_and_metadata(self):self.check(12)
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 28, in check
+    assert (dst/'attempts47.jsonl').is_file(),f'actual helper{number} silently omits JSONL sentinel'
+AssertionError: actual helper12 silently omits JSONL sentinel
+
+======================================================================
+FAIL: test_copy13_keeps_physical_jsonl_and_metadata (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 32, in test_copy13_keeps_physical_jsonl_and_metadata
+    def test_copy13_keeps_physical_jsonl_and_metadata(self):self.check(13)
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 28, in check
+    assert (dst/'attempts47.jsonl').is_file(),f'actual helper{number} silently omits JSONL sentinel'
+AssertionError: actual helper13 silently omits JSONL sentinel
+
+======================================================================
+FAIL: test_copy14_keeps_physical_jsonl_and_metadata (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 33, in test_copy14_keeps_physical_jsonl_and_metadata
+    def test_copy14_keeps_physical_jsonl_and_metadata(self):self.check(14)
+  File "/tmp/trend47_legacy_copy_fix/pure_copy_check.py", line 28, in check
+    assert (dst/'attempts47.jsonl').is_file(),f'actual helper{number} silently omits JSONL sentinel'
+AssertionError: actual helper14 silently omits JSONL sentinel
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+FAILED (failures=3)

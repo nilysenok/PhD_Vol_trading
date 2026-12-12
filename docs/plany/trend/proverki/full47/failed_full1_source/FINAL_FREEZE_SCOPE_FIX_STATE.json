@@ -1,0 +1,10 @@
+{
+  "status": "NARROW_MAIN_SCOPE_FIX_METADATA_ONLY",
+  "MANIFEST_exists": false,
+  "original_inventory_sha256": "e40ac83f286061388a7520e25adc7034d23ded79f0221b20244cdb89366c38ae",
+  "original_approval_sha256": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a",
+  "actual_failure_receipt_sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86",
+  "source_failure_statement": "Final-freeze branch has only reads/checks before undefined line; its sole output write(MANIFEST) is after that line; inventory outputs preexisted from successful earlier stage",
+  "ROOT_writes": 0,
+  "actual_retry_freeze_runs": 0
+}

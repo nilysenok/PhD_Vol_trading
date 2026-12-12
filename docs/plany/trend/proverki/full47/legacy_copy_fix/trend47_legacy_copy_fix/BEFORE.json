@@ -1,0 +1,10 @@
+{
+  "scope": "three old copy helpers source snapshot only; not actualF diagnosis",
+  "full_manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30",
+  "files": {
+    "tests/test_trend_cel12.py": "12e28f88c40443475ecd50feffe72ec0ea2d9e66aad0c82613f696cab3e78202",
+    "tests/test_trend_cel13.py": "378275c6388aff9c3612d0c4f7c99ea79523819c7e7dc1ce85a3b3532346a764",
+    "tests/test_trend_cel14.py": "bf0561f1cf588481dc03d9b33c4889877aa95c7d9e9093d82e86effda07c564d"
+  },
+  "ROOT_writes": 0
+}

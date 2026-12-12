@@ -1,0 +1,34 @@
+"""AST-only three legacy metadata-copy helpers; no financial imports or ROOT data."""
+import ast,hashlib,os,shutil,tempfile,unittest
+from pathlib import Path
+SOURCE=Path(os.environ.get('LEGACY_COPY_SOURCE',str(Path(__file__).with_name('before'))))
+def invoke(number,src,dst):
+ tree=ast.parse((SOURCE/f'test_trend_cel{number}.py').read_text())
+ name='copy_with_opening' if number==12 else 'copy_dir'
+ fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
+ if number==12:
+  loop=next(n for n in fn.body if isinstance(n,ast.For) and isinstance(n.iter,ast.Call) and isinstance(n.iter.func,ast.Attribute) and n.iter.func.attr=='iterdir')
+  code=compile(ast.fix_missing_locations(ast.Module(body=[loop],type_ignores=[])),'<actual copy12 AST loop>','exec')
+  exec(code,{'CEL_DIR':src,'tmp':dst,'shutil':shutil})
+ else:
+  code=compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),'<actual copy AST helper>','exec');env={'shutil':shutil};exec(code,env);env['copy_dir'](src,dst)
+class Checks(unittest.TestCase):
+ def check(self,number):
+  with tempfile.TemporaryDirectory(prefix='legacy-copy-pure-') as name:
+   root=Path(name);src=root/'source';dst=root/'copy';src.mkdir();dst.mkdir()
+   sentinel=b'{"unit_fake":"48 ledger events sentinel, never market"}\n'
+   for ext in ('.csv','.json','.md'):(src/('known'+ext)).write_bytes(('FAKE '+ext).encode())
+   (src/'attempts47.jsonl').write_bytes(sentinel)
+   manifests=src/'attempt47_manifests';manifests.mkdir();(manifests/'source.json').write_text('FAKE source')
+   (src/'vorota').mkdir();(src/'vorota'/'known.txt').write_text('FAKE existinggate')
+   invoke(number,src,dst)
+   for ext in ('.csv','.json','.md'):assert (dst/('known'+ext)).read_bytes()==(src/('known'+ext)).read_bytes()
+   assert (dst/'attempt47_manifests'/'source.json').read_bytes()==(manifests/'source.json').read_bytes()
+   assert (dst/'vorota'/'known.txt').read_text()=='FAKE existinggate'
+   assert (dst/'attempts47.jsonl').is_file(),f'actual helper{number} silently omits JSONL sentinel'
+   assert not (dst/'attempts47.jsonl').is_symlink()
+   assert (dst/'attempts47.jsonl').read_bytes()==sentinel
+ def test_copy12_keeps_physical_jsonl_and_metadata(self):self.check(12)
+ def test_copy13_keeps_physical_jsonl_and_metadata(self):self.check(13)
+ def test_copy14_keeps_physical_jsonl_and_metadata(self):self.check(14)
+if __name__=='__main__':unittest.main(verbosity=2)

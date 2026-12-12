@@ -1,0 +1,18 @@
+{
+  "session_id": 51315,
+  "actual_exit_code": 0,
+  "actual_observed_collection": {
+    "chunk_id": "63ef4b",
+    "wall_time_seconds": 1.3541e-05,
+    "exit_code": 0,
+    "output": ""
+  },
+  "canonical_result": "187 passed in 191.02s (0:03:11)",
+  "scope": "All187new47 tests, no deselection/skip, genuine ROOTdevelopment fullcopy DV/EXD check. ROOTfinancialsource/native24 unchanged; testfixture f6f3cc metadata copying only.",
+  "log": "/tmp/trend47_canonical_retry1/canonical.log",
+  "xml": "/tmp/trend47_canonical_retry1/canonical.xml",
+  "artifact_sha256": {
+    "log": "6d3d7431c8d78638d92050768bac4c27c68a519ca8d5598c5d6973375b6b1e44",
+    "xml": "9c984d654aa0ffc19674d3d7c77e9f11fe63e92ac59b23fe53ced0dfe9210900"
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "status": "SAVED_REPORT47_FINAL_ACTUAL_FULL47_VERIFIED",
+  "best": 122,
+  "definition": "original17/calendar",
+  "main": {
+    "S3": {
+      "sharpe": 0.915,
+      "ret_k": 16.733529411764707,
+      "expo": 40.14705882352941,
+      "tpy_k": 9.435294117647059,
+      "dd": -11.327058823529413,
+      "wr_orig": 53.15294117647059,
+      "wr_active": 53.15294117647059,
+      "lags": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measure": 0.0,
+      "sharpe_kal": 0.94
+    },
+    "S4": {
+      "sharpe": 1.063,
+      "ret_k": 18.209411764705884,
+      "expo": 40.494117647058815,
+      "tpy_k": 7.664705882352941,
+      "dd": -9.634705882352941,
+      "wr_orig": 51.80588235294118,
+      "wr_active": 51.80588235294118,
+      "lags": [
+        0.0,
+        0.0,
+        0.0,
+        0.0075501464953797
+      ],
+      "measure": 0.0075501464953797,
+      "sharpe_kal": 1.092
+    },
+    "measure": 0.0075501464953797,
+    "level": 4
+  },
+  "period2025": {
+    "S3": {
+      "sharpe": 0.836,
+      "ret_k": 15.785882352941178,
+      "expo": 40.21176470588235,
+      "tpy_k": 9.34705882352941,
+      "dd": -11.327058823529413,
+      "wr_orig": 52.98235294117647,
+      "wr_active": 52.98235294117647,
+      "lags": [
+        0.0,
+        0.037446197991391525,
+        0.0,
+        0.0
+      ],
+      "measure": 0.037446197991391525
+    },
+    "S4": {
+      "sharpe": 0.938,
+      "ret_k": 16.595882352941175,
+      "expo": 40.141176470588235,
+      "tpy_k": 7.576470588235293,
+      "dd": -9.634705882352941,
+      "wr_orig": 51.27058823529413,
+      "wr_active": 51.27058823529413,
+      "lags": [
+        0.0,
+        0.0,
+        0.0,
+        0.017804823078656617
+      ],
+      "measure": 0.017804823078656617
+    },
+    "measure": 0.037446197991391525,
+    "level": 4
+  },
+  "without2023": {
+    "S3": {
+      "sharpe": -0.084,
+      "ret_k": 4.521176470588235,
+      "expo": 31.788235294117644,
+      "tpy_k": 8.194117647058825,
+      "dd": -9.321176470588235,
+      "wr_orig": 46.576470588235296,
+      "wr_active": 46.576470588235296,
+      "lags": [
+        1.135483870967742,
+        0.7243185078909613,
+        0.0,
+        0.09735522115823073
+      ],
+      "measure": 1.135483870967742
+    },
+    "S4": {
+      "sharpe": -0.163,
+      "ret_k": 3.337647058823529,
+      "expo": 28.811764705882354,
+      "tpy_k": 6.41764705882353,
+      "dd": -7.626470588235295,
+      "wr_orig": 47.205882352941174,
+      "wr_active": 50.15625,
+      "lags": [
+        1.1771739130434782,
+        0.774483306836248,
+        0.0,
+        0.09567275185936454
+      ],
+      "measure": 1.1771739130434782
+    },
+    "measure": 1.1771739130434782,
+    "level": -1
+  },
+  "counts": {
+    "canonical_rows": 2649,
+    "attempts": 2729,
+    "openings": 127,
+    "historical_views": 2,
+    "new_public": 0,
+    "new_views": 0,
+    "primary_N": [
+      129,
+      2858
+    ],
+    "trial_census": "union distinct started47/registry47; baseline2705+24, all24 genuine completed"
+  },
+  "sign": {
+    "S3": [
+      33,
+      43
+    ],
+    "S4": [
+      78,
+      99
+    ],
+    "вместе": [
+      111,
+      142
+    ],
+    "пары (обе)": [
+      95,
+      120
+    ]
+  },
+  "DSR": [
+    {
+      "strat": "S3",
+      "sample": "rows",
+      "N": 129,
+      "n_observed": 127,
+      "result": {
+        "sharpe": 0.9150397829507271,
+        "T": 1089,
+        "skew": 0.7224408480591284,
+        "kurt": 13.497967335548068,
+        "N": 129,
+        "var": 0.18433854330708652,
+        "sr0": 1.124429464932232,
+        "dsr": 0.3292284323530379
+      }
+    },
+    {
+      "strat": "S3",
+      "sample": "rows",
+      "N": 2858,
+      "n_observed": 127,
+      "result": {
+        "sharpe": 0.9150397829507271,
+        "T": 1089,
+        "skew": 0.7224408480591284,
+        "kurt": 13.497967335548068,
+        "N": 2858,
+        "var": 0.18433854330708652,
+        "sr0": 1.5210340960154654,
+        "dsr": 0.10039205977549748
+      }
+    },
+    {
+      "strat": "S3",
+      "sample": "points",
+      "N": 129,
+      "n_observed": 45,
+      "result": {
+        "sharpe": 0.9150397829507271,
+        "T": 1089,
+        "skew": 0.7224408480591284,
+        "kurt": 13.497967335548068,
+        "N": 129,
+        "var": 0.21130220909090908,
+        "sr0": 1.2038604877781398,
+        "dsr": 0.2710195652911528
+      }
+    },
+    {
+      "strat": "S3",
+      "sample": "points",
+      "N": 2858,
+      "n_observed": 45,
+      "result": {
+        "sharpe": 0.9150397829507271,
+        "T": 1089,
+        "skew": 0.7224408480591284,
+        "kurt": 13.497967335548068,
+        "N": 2858,
+        "var": 0.21130220909090908,
+        "sr0": 1.6284817375065135,
+        "dsr": 0.06601374710623703
+      }
+    },
+    {
+      "strat": "S4",
+      "sample": "rows",
+      "N": 129,
+      "n_observed": 127,
+      "result": {
+        "sharpe": 1.0630465004833753,
+        "T": 1089,
+        "skew": 0.5489406028427277,
+        "kurt": 9.651412891667878,
+        "N": 129,
+        "var": 0.21294045656792898,
+        "sr0": 1.2085183033650282,
+        "dsr": 0.3796335516873221
+      }
+    },
+    {
+      "strat": "S4",
+      "sample": "rows",
+      "N": 2858,
+      "n_observed": 127,
+      "result": {
+        "sharpe": 1.0630465004833753,
+        "T": 1089,
+        "skew": 0.5489406028427277,
+        "kurt": 9.651412891667878,
+        "N": 2858,
+        "var": 0.21294045656792898,
+        "sr0": 1.6347824407000537,
+        "dsr": 0.1142195778721089
+      }
+    },
+    {
+      "strat": "S4",
+      "sample": "points",
+      "N": 129,
+      "n_observed": 106,
+      "result": {
+        "sharpe": 1.0630465004833753,
+        "T": 1089,
+        "skew": 0.5489406028427277,
+        "kurt": 9.651412891667878,
+        "N": 129,
+        "var": 0.20751135202156337,
+        "sr0": 1.1930127136427093,
+        "dsr": 0.392126815273104
+      }
+    },
+    {
+      "strat": "S4",
+      "sample": "points",
+      "N": 2858,
+      "n_observed": 106,
+      "result": {
+        "sharpe": 1.0630465004833753,
+        "T": 1089,
+        "skew": 0.5489406028427277,
+        "kurt": 9.651412891667878,
+        "N": 2858,
+        "var": 0.20751135202156337,
+        "sr0": 1.613807776319576,
+        "dsr": 0.12298264858041275
+      }
+    }
+  ],
+  "development47": {
+    "declared": 24,
+    "completed": 24,
+    "blocked": 0,
+    "family_selection": {
+      "G47A": {
+        "selected": null,
+        "reason": "no eligible distinct candidate/reserve"
+      },
+      "G47B": {
+        "selected": null,
+        "reason": "no eligible distinct candidate/reserve"
+      },
+      "G47C": {
+        "selected": null,
+        "reason": "no eligible distinct candidate/reserve"
+      }
+    },
+    "own_successful_candidate_bar_reconstructions": 0,
+    "nonvacuous_refusal_reconstructions": 0
+  },
+  "scope": "All24 saved aggregate/halves/next/calendar/orig17/K/flags audited; no eligible candidate, therefore no successful own signal/bar reconstruction. No blocked variant, therefore no nonvacuous neededness replay. No new market/heldout/parquet reads by this report.",
+  "DSR_method": "Exact AST-extracted chest_k2.dsr + cel_itog3_dev.distinct_trials; unchanged authoritative audited sufficient statistics from report46. OldN2834 reproduced exactly before only N changes to2858. Sharpe trial samples from unchanged registered openings CSV, no invented rows.",
+  "public_metrics_source_sha256": "9333c1000b00908abe719b7a358f9af62e7653c506b657ce9cdf1cc8e94195ab",
+  "public_metrics_actual_audit_sha256": "9c36dfce8bd26d3edbddfb010685c0ba458d6d23c99724d01021f5a21837d7b0",
+  "input_sha256_before": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": "e4ec0e6e229b14da4e0fa85143b469637838626741ebee36d849b7d415dae1f8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": "4681b83311ad680dfea61b15afb47abeb2dfdcb6b88a0adddaf97cf55566f1dc",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/ustoj_prosmotry.csv": "8a0b022dad99a541405fff508ff0a6d18ff04c40c88e9c2406a0b0a517d19528",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/attempts47.jsonl": "0b8561952aec5925f1ab6727d37444a31f30cfdc743d3f563f0c4e32717285af",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/outcomes47.json": "24ed72cff3b10bc1e38c42ff525dcb29beb347539ca5da0dd93e79e50096ea26",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/terminal_census47.json": "fe42831ba863d44fa77f145e149ac80ac939e8de4ef8c3089015614d5898650e",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug47/admission/result.json": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug47/admission/parent_result.json": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/chest_k2.py": "bb4a5acbf3674eb5e4e578289b134eb06a5444ef9750cee26b0bd3f7a2b4ec67",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_svod.py": "40a01774b27b10a9c8e979330a71e034561ff539e405023b30ed34a90cd20876",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog3_dev.py": "3300d63f991dc6f0b8e760d17c9b0d94fb12b569eaf4ca32e48532190035ba90"
+  },
+  "input_sha256_after": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": "e4ec0e6e229b14da4e0fa85143b469637838626741ebee36d849b7d415dae1f8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": "4681b83311ad680dfea61b15afb47abeb2dfdcb6b88a0adddaf97cf55566f1dc",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/ustoj_prosmotry.csv": "8a0b022dad99a541405fff508ff0a6d18ff04c40c88e9c2406a0b0a517d19528",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/attempts47.jsonl": "0b8561952aec5925f1ab6727d37444a31f30cfdc743d3f563f0c4e32717285af",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/outcomes47.json": "24ed72cff3b10bc1e38c42ff525dcb29beb347539ca5da0dd93e79e50096ea26",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/terminal_census47.json": "fe42831ba863d44fa77f145e149ac80ac939e8de4ef8c3089015614d5898650e",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug47/admission/result.json": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug47/admission/parent_result.json": "2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/chest_k2.py": "bb4a5acbf3674eb5e4e578289b134eb06a5444ef9750cee26b0bd3f7a2b4ec67",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_svod.py": "40a01774b27b10a9c8e979330a71e034561ff539e405023b30ed34a90cd20876",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_itog3_dev.py": "3300d63f991dc6f0b8e760d17c9b0d94fb12b569eaf4ca32e48532190035ba90"
+  },
+  "full47": {
+    "actual_running_session_reported_by_parent": 4218,
+    "running_manifest_sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+    "last_failed_attempt_session": 38988,
+    "last_failed_attempt": {
+      "kind": "SERIAL WHOLE PERESCHET THEN TWO FILE-DISJOINT PARALLEL PYTEST SHARDS; not a single-process full run",
+      "phase_names": [
+        "serial_pereschet",
+        "shard1",
+        "shard2"
+      ],
+      "phase_status": [
+        "finished",
+        "finished",
+        "finished"
+      ],
+      "actual_returncodes": [
+        0,
+        2,
+        2
+      ],
+      "commands": [
+        [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "pytest",
+          "tests/test_trend_pereschet.py",
+          "-q",
+          "--durations=0",
+          "--junitxml=/private/tmp/trend47_full_actual/serial_pereschet/junit.xml",
+          "--basetemp=/private/tmp/trend47_full_actual/serial_pereschet/basetemp",
+          "-o",
+          "cache_dir=/private/tmp/trend47_full_actual/serial_pereschet/pytest_cache"
+        ],
+        [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "pytest",
+          "tests/test_trend_a_itog.py",
+          "tests/test_trend_a_sprav.py",
+          "tests/test_trend_cel10.py",
+          "tests/test_trend_cel11.py",
+          "tests/test_trend_cel13.py",
+          "tests/test_trend_cel14.py",
+          "tests/test_trend_cel15.py",
+          "tests/test_trend_cel20.py",
+          "tests/test_trend_cel21.py",
+          "tests/test_trend_cel23.py",
+          "tests/test_trend_cel24.py",
+          "tests/test_trend_cel26.py",
+          "tests/test_trend_cel27.py",
+          "tests/test_trend_cel30.py",
+          "tests/test_trend_cel32.py",
+          "tests/test_trend_cel35.py",
+          "tests/test_trend_cel36.py",
+          "tests/test_trend_cel38.py",
+          "tests/test_trend_cel3839_fixture.py",
+          "tests/test_trend_cel39_integration.py",
+          "tests/test_trend_cel4.py",
+          "tests/test_trend_cel40.py",
+          "tests/test_trend_cel40_metadata.py",
+          "tests/test_trend_cel40_quality.py",
+          "tests/test_trend_cel41_causal.py",
+          "tests/test_trend_cel41_indicators.py",
+          "tests/test_trend_cel41_integration.py",
+          "tests/test_trend_cel41_metadata.py",
+          "tests/test_trend_cel42_causal.py",
+          "tests/test_trend_cel42_metadata.py",
+          "tests/test_trend_cel42_retest.py",
+          "tests/test_trend_cel42_weekly_churn.py",
+          "tests/test_trend_cel43.py",
+          "tests/test_trend_cel43_integration.py",
+          "tests/test_trend_cel43_metadata.py",
+          "tests/test_trend_cel43_phases.py",
+          "tests/test_trend_cel44_grid_selection.py",
+          "tests/test_trend_cel44_manifest_collision.py",
+          "tests/test_trend_cel44_metadata_nat.py",
+          "tests/test_trend_cel44_mutation_guard.py",
+          "tests/test_trend_cel44_phase_rank.py",
+          "tests/test_trend_cel44_unit_ledger.py",
+          "tests/test_trend_cel45_phase_shadow.py",
+          "tests/test_trend_cel45_units_execution.py",
+          "tests/test_trend_cel46_grid_select.py",
+          "tests/test_trend_cel46_phase_shadow.py",
+          "tests/test_trend_cel46_units_execution.py",
+          "tests/test_trend_cel47_grid_select.py",
+          "tests/test_trend_cel47_partial.py",
+          "tests/test_trend_cel47_storage.py",
+          "tests/test_trend_cel9.py",
+          "tests/test_trend_cel_itog2b.py",
+          "tests/test_trend_cel_kal.py",
+          "tests/test_trend_cel_metadata3839.py",
+          "tests/test_trend_cel_svod11.py",
+          "tests/test_trend_cel_svod_dsr_width.py",
+          "tests/test_trend_celi17.py",
+          "tests/test_trend_chest.py",
+          "tests/test_trend_effekt_cd.py",
+          "tests/test_trend_granica.py",
+          "tests/test_trend_perezapusk.py",
+          "tests/test_trend_sharpe_pech.py",
+          "-q",
+          "--durations=0",
+          "--junitxml=/private/tmp/trend47_full_actual/shard1/junit.xml",
+          "--basetemp=/private/tmp/trend47_full_actual/shard1/basetemp",
+          "-o",
+          "cache_dir=/private/tmp/trend47_full_actual/shard1/pytest_cache"
+        ],
+        [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "pytest",
+          "tests/test_trend_cel.py",
+          "tests/test_trend_cel12.py",
+          "tests/test_trend_cel16.py",
+          "tests/test_trend_cel17.py",
+          "tests/test_trend_cel18.py",
+          "tests/test_trend_cel19.py",
+          "tests/test_trend_cel2.py",
+          "tests/test_trend_cel22.py",
+          "tests/test_trend_cel25.py",
+          "tests/test_trend_cel28.py",
+          "tests/test_trend_cel29.py",
+          "tests/test_trend_cel3.py",
+          "tests/test_trend_cel31.py",
+          "tests/test_trend_cel33.py",
+          "tests/test_trend_cel34.py",
+          "tests/test_trend_cel37.py",
+          "tests/test_trend_cel39.py",
+          "tests/test_trend_cel40_integration.py",
+          "tests/test_trend_cel40_time.py",
+          "tests/test_trend_cel41.py",
+          "tests/test_trend_cel42.py",
+          "tests/test_trend_cel42_integration.py",
+          "tests/test_trend_cel43_cold.py",
+          "tests/test_trend_cel43_reference.py",
+          "tests/test_trend_cel44_features.py",
+          "tests/test_trend_cel44_oracle_known.py",
+          "tests/test_trend_cel44_pipeline.py",
+          "tests/test_trend_cel44_unit_behavior.py",
+          "tests/test_trend_cel44_unit_contract.py",
+          "tests/test_trend_cel45_features.py",
+          "tests/test_trend_cel45_grid_select.py",
+          "tests/test_trend_cel45_integration.py",
+          "tests/test_trend_cel45_storage.py",
+          "tests/test_trend_cel46_features.py",
+          "tests/test_trend_cel46_integration.py",
+          "tests/test_trend_cel46_storage.py",
+          "tests/test_trend_cel47_features.py",
+          "tests/test_trend_cel47_integration.py",
+          "tests/test_trend_cel47_phase_books.py",
+          "tests/test_trend_cel47_units_execution.py",
+          "tests/test_trend_cel5.py",
+          "tests/test_trend_cel6.py",
+          "tests/test_trend_cel7.py",
+          "tests/test_trend_cel8.py",
+          "tests/test_trend_cel9b.py",
+          "tests/test_trend_cel_itog.py",
+          "tests/test_trend_cel_itog2.py",
+          "tests/test_trend_cel_itog3.py",
+          "tests/test_trend_metriki.py",
+          "tests/test_trend_pereschet_svod.py",
+          "-q",
+          "--durations=0",
+          "--junitxml=/private/tmp/trend47_full_actual/shard2/junit.xml",
+          "--basetemp=/private/tmp/trend47_full_actual/shard2/basetemp",
+          "-o",
+          "cache_dir=/private/tmp/trend47_full_actual/shard2/pytest_cache"
+        ]
+      ],
+      "wall_seconds": 1002.3298850059509,
+      "suites": [
+        {
+          "phase": "serial_pereschet",
+          "tests": 23,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "phase": "shard1",
+          "tests": 381,
+          "failures": 7,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "phase": "shard2",
+          "tests": 325,
+          "failures": 7,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "total_tests": 729,
+      "expected_tests": 2408,
+      "original_full_file_glob_exact": true,
+      "source_data_tests_hashes_after_exact": true,
+      "integrity": {
+        "full_glob_files": 113,
+        "partition_disjoint_complete": true,
+        "protected_files": 6775,
+        "doc_refresh_complete": true
+      },
+      "success": false,
+      "complete_coverage": false,
+      "unique_caseids": false,
+      "junit_zero_failures_errors": false,
+      "exact_expected_skip_cases": false,
+      "failures": 14,
+      "errors": 0,
+      "skipped": 2,
+      "observed_skip_cases": [
+        {
+          "classname": "tests.test_trend_pereschet",
+          "name": "test_full_check_equals_c22a",
+          "type": "pytest.skip",
+          "message": "полный прогон ~18 мин: TREND_SLOW=1"
+        },
+        {
+          "classname": "tests.test_trend_a_sprav",
+          "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+          "type": "pytest.skip",
+          "message": "тяжёлое: TREND_SLOW=1"
+        }
+      ],
+      "manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30"
+    },
+    "last_failed_terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+    "last_failed_parent_collection_sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0",
+    "failed_full_attempts": [
+      {
+        "manifest_path": "/tmp/trend47_full/MANIFEST.json",
+        "manifest_sha256": "713e5735fb639e328caba60b79e361ad0cefd9ab4c89ee77083899231ac8ca30",
+        "terminal_path": "/tmp/trend47_full_actual/TERMINAL.json",
+        "terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+        "parent_collection_path": "/tmp/trend47_full_actual/ACTUAL_PARENT_COLLECTION.json",
+        "parent_collection_sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0",
+        "source_directory": "/tmp/trend47_full",
+        "output_directory": "/tmp/trend47_full_actual",
+        "classification": "FAILED_INTERRUPTED_PARTIAL_NOT_FULL_PASS"
+      }
+    ],
+    "failed_final_freeze_receipt_sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86",
+    "failed_final_freeze": {
+      "session_id": 13624,
+      "actual_exit_code": 1,
+      "observed_collection": {
+        "chunk_id": "85541a",
+        "exit_code": 1,
+        "output": "Traceback (most recent call last):\n  File \"/tmp/trend47_full/prepare_full.py\", line 112, in <module>\n    if __name__=='__main__':main()\n  File \"/tmp/trend47_full/prepare_full.py\", line 108, in main\n    protected.update(native_pins)\nNameError: name 'native_pins' is not defined\n"
+      },
+      "stage": "METADATA_FINAL_FREEZE",
+      "manifest_created": false,
+      "full_tests_launched": false,
+      "financial_source_or_native_changed": false,
+      "source_manifest_sha": "eb7d4a65249263e58ded6d44d41031dd13746127d65134fe7f1ae0f934c78a86",
+      "approval_sha": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a"
+    },
+    "state": "ACTUAL_FULL47_PASS",
+    "inventory_session_reported_by_parent": 68034,
+    "manifest_sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+    "terminal_sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209",
+    "actual_passed": null,
+    "manifest_path": "/tmp/trend47_full_retry1/MANIFEST.json",
+    "output_directory": "/tmp/trend47_full_retry1_actual",
+    "actual_exit_code": null,
+    "parent_collected_receipt_sha256": "b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2",
+    "passed": 2404,
+    "skipped": 4,
+    "total_tests": 2408,
+    "actual_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "protected_files": 6797,
+    "raw_input_stats": 1246,
+    "full_file_count": 113
+  }
+}

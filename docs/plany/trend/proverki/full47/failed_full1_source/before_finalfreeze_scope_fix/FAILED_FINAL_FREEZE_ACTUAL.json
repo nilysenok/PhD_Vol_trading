@@ -1,0 +1,15 @@
+{
+  "session_id": 13624,
+  "actual_exit_code": 1,
+  "observed_collection": {
+    "chunk_id": "85541a",
+    "exit_code": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/trend47_full/prepare_full.py\", line 112, in <module>\n    if __name__=='__main__':main()\n  File \"/tmp/trend47_full/prepare_full.py\", line 108, in main\n    protected.update(native_pins)\nNameError: name 'native_pins' is not defined\n"
+  },
+  "stage": "METADATA_FINAL_FREEZE",
+  "manifest_created": false,
+  "full_tests_launched": false,
+  "financial_source_or_native_changed": false,
+  "source_manifest_sha": "eb7d4a65249263e58ded6d44d41031dd13746127d65134fe7f1ae0f934c78a86",
+  "approval_sha": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a"
+}

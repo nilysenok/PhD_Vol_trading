@@ -1,0 +1,19 @@
+"""Pure source-plan derivation known-answer and mutants; no ROOT reads."""
+import copy,unittest
+import current_binding as C
+class Checks(unittest.TestCase):
+ def setUp(self):
+  self.old={'rows':[dict(path=C.TEST,source='/fake/old.py',before=None,after=C.BEFORE),dict(path='scripts/trend/finance.py',source='/fake/finance.py',before='old',after='unchanged')],'protected':{'old':'same'}}
+  self.current=copy.deepcopy(self.old);self.current['rows'][0].update(source='/fake/current.txt',after=C.AFTER)
+  self.current['test_only_amendment']=dict(base_source_plan_sha256=C.OLD_SOURCE,test_path=C.TEST,previous_after_sha256=C.BEFORE,current_after_sha256=C.AFTER)
+ def test_valid_single_test_derivation(self):C.only_test_change(self.old,self.current)
+ def test_financial_source_drift_refused(self):
+  self.current['rows'][1]['after']='changed'
+  with self.assertRaises(AssertionError):C.only_test_change(self.old,self.current)
+ def test_other_test_metadata_drift_refused(self):
+  self.current['rows'][0]['before']='pretend_old'
+  with self.assertRaises(AssertionError):C.only_test_change(self.old,self.current)
+ def test_protected_rebase_refused(self):
+  self.current['protected']['old']='rebased'
+  with self.assertRaises(AssertionError):C.only_test_change(self.old,self.current)
+if __name__=='__main__':unittest.main(verbosity=2)

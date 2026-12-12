@@ -1,0 +1,65 @@
+"""Explicit test-only source derivation; historical financial/data pins unchanged."""
+import copy,hashlib,json
+from pathlib import Path
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+BASE=Path('/tmp/trend47_integrate')
+OLD_SOURCE='e91101bcec21ca99a4ea84dc54ce6e2b44d4c34130eedb7d54914f7eae9001b6'
+OLD_DATA='c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61'
+OLD_CANON='33d5404020e9c4924966dbf56a3ccbd1d37a9d8d80266c44f376abf871398818'
+TEST='tests/test_trend_cel47_integration.py'
+BEFORE='1dd1682d408590a99b2cbfae395ffc9cf7eab1e4819f6588c272f82336f330f2'
+AFTER='f6f3cc0650aa9a9a771f3eb649acda01eb0c6dde23cf3ed933080f2208469b70'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def only_test_change(old,current):
+ derived=copy.deepcopy(current);meta=derived.pop('test_only_amendment')
+ assert meta['base_source_plan_sha256']==OLD_SOURCE and meta['test_path']==TEST
+ assert meta['previous_after_sha256']==BEFORE and meta['current_after_sha256']==AFTER
+ previous=[r for r in old['rows'] if r['path']==TEST];changed=[r for r in derived['rows'] if r['path']==TEST]
+ assert len(previous)==len(changed)==1 and previous[0]['after']==BEFORE and changed[0]['after']==AFTER
+ restored=copy.deepcopy(changed[0]);restored['after']=previous[0]['after'];restored['source']=previous[0]['source']
+ assert restored==previous[0]
+ derived['rows'][derived['rows'].index(changed[0])]=previous[0]
+ assert derived==old,'only named test row source/after may differ from historical source'
+def test_amendment(source_plan,source_sha,data_plan,data_sha,amendment,amendment_sha,copy_plan,copy_sha):
+ if amendment is None:
+  assert amendment_sha is copy_plan is copy_sha is None
+  return source_sha,{}
+ assert sha(amendment)==amendment_sha and copy_plan and sha(copy_plan)==copy_sha
+ a=read(amendment);c=read(copy_plan)
+ assert a['base_SOURCE_PLAN_sha256']==c['base_SOURCE_PLAN_sha256']==OLD_SOURCE
+ assert a['base_CANONICAL_sha256']==c['base_CANONICAL_sha256']==OLD_CANON
+ assert a['DATA_PLAN_unchanged_sha256']==c['DATA_PLAN_sha256']==data_sha==OLD_DATA
+ assert a['test_path']==c['root_test_path']==TEST and a['before_sha256']==c['before_test_sha256']==BEFORE
+ assert a['after_sha256']==c['after_test_sha256']==AFTER
+ assert a['current_SOURCE_PLAN_sha256']==c['current_SOURCE_PLAN_sha256']==source_sha==sha(source_plan)
+ assert a['financial_source_FILES_unchanged_sha256']=='35806004f9222a2f38228b3d27ebb3de92757727ecc308e938ed33f50c384d2e'
+ assert a['models_reexecuted']==0 and a['native24_and_registry_unchanged'] is True
+ assert sha(BASE/'SOURCE_PLAN.json')==OLD_SOURCE and sha(BASE/'CANONICAL47.json')==OLD_CANON
+ assert sha(data_plan)==OLD_DATA and c['original_data_copies']==read(data_plan)['copies']
+ only_test_change(read(BASE/'SOURCE_PLAN.json'),read(source_plan))
+ pins={str(amendment):amendment_sha,str(copy_plan):copy_sha,str(BASE/'SOURCE_PLAN.json'):OLD_SOURCE,str(BASE/'CANONICAL47.json'):OLD_CANON}
+ targets={}
+ for row in c['copies']:
+  source,target=Path(row['source']),Path(row['target']);h=row['sha256']
+  assert target.resolve().is_relative_to((ROOT/'docs/plany/trend/proverki/krug47').resolve())
+  assert str(target) not in targets;targets[str(target)]=h
+  assert sha(source)==sha(target)==h,'current proof copy changed: '+str(target)
+  pins[str(source)]=pins[str(target)]=h
+ canonical=next(Path(r['source']) for r in c['copies'] if Path(r['target']).name=='CANONICAL47_CURRENT.json')
+ assert sha(canonical)==a['current_CANONICAL_sha256']==c['current_CANONICAL_sha256']
+ old=read(BASE/'CANONICAL47.json');current=read(canonical);derived=copy.deepcopy(current);meta=derived.pop('test_only_amendment')
+ assert meta['base_canonical_sha256']==OLD_CANON and meta['test_path']==TEST and meta['before_sha256']==BEFORE and meta['after_sha256']==AFTER
+ assert meta['DATA_PLAN_unchanged_sha256']==OLD_DATA and meta['source_plan_current_sha256']==source_sha
+ for key in ('files','protected'):
+  assert derived[key][TEST]==AFTER and old[key][TEST]==BEFORE;derived[key][TEST]=BEFORE
+ for rel in set(derived['files'])-set(old['files']):
+  assert targets[str(ROOT/rel)]==derived['files'][rel];del derived['files'][rel]
+ assert derived==old,'current canonical may change named test and add only declared proof copies'
+ for rel,h in current['files'].items():
+  path=(ROOT/rel).resolve();assert path.is_relative_to(ROOT.resolve()) and sha(path)==h
+  pins[str(path)]=h
+ for rel,h in c['protected_source_after'].items():
+  assert sha(ROOT/rel)==h;pins[str(ROOT/rel)]=h
+ assert sha(ROOT/TEST)==AFTER
+ return OLD_SOURCE,pins

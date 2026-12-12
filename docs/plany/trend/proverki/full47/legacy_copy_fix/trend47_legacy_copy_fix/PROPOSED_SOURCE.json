@@ -1,0 +1,25 @@
+{
+  "status": "HOLD_NO_ROOT_APPLY_UNTIL_ACTUAL_FULL_TERMINAL_TRACEBACK_CONFIRMATION",
+  "scope": "one metadata suffix .jsonl added in three copy helpers; wholemoduleAST equality after removingonlyaddedliteral",
+  "files": {
+    "tests/test_trend_cel12.py": {
+      "before": "12e28f88c40443475ecd50feffe72ec0ea2d9e66aad0c82613f696cab3e78202",
+      "proposed": "f00561ed875d3379bd367404d1a803f773738f3f5a49c2a44496e142ed491beb"
+    },
+    "tests/test_trend_cel13.py": {
+      "before": "378275c6388aff9c3612d0c4f7c99ea79523819c7e7dc1ce85a3b3532346a764",
+      "proposed": "e90612d34519d19da93f2f5e126e239ec38da75a42c816eedf683aaa71518b95"
+    },
+    "tests/test_trend_cel14.py": {
+      "before": "bf0561f1cf588481dc03d9b33c4889877aa95c7d9e9093d82e86effda07c564d",
+      "proposed": "18b92bd3b934a598004d288e9fdb839cef9e677eb50beddae80609e241588e0f"
+    }
+  },
+  "patches": {
+    "/tmp/trend47_legacy_copy_fix/test_trend_cel12.py.apply_patch": "153b812a6c5a36abdd02ccf17431b2dade68516548efd7904dbaea34812c400f",
+    "/tmp/trend47_legacy_copy_fix/test_trend_cel13.py.apply_patch": "f001180ef1d22fb1db064c81b887a2fe17d857a15307dc7fcddea7df273b5993",
+    "/tmp/trend47_legacy_copy_fix/test_trend_cel14.py.apply_patch": "c6565f719d06253c35ee0bcaa1612b152ef7825e9a88f7c92394ae0e22a15471"
+  },
+  "ROOT_writes": 0,
+  "actual_F_cause": "NOT established; pure metadata sentinel only"
+}

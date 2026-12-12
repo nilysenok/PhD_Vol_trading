@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_ONLY_PREREQUISITES_NOT_ACTUAL_INVENTORY_OR_APPROVAL",
+  "expected_changed_old_pin_count": 22,
+  "expected_changed_old_pin_paths": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES46.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/propuska.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_bd.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_dop.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_k.csv",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel12.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel13.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/tests/test_trend_cel14.py"
+  ],
+  "historical_old19_inventory_sha256": "e40ac83f286061388a7520e25adc7034d23ded79f0221b20244cdb89366c38ae",
+  "manual_v2_expected_paths": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES47.md"
+  ],
+  "manual_v2_actual_sha256": null,
+  "manual_v2_policy": "Parent applies final V2 first, then records exact four ROOT doc SHA values in approval.actual_evidence; existing finalfreeze verifies every entry. No new py/interface required.",
+  "actual_representatives_receipt": {
+    "path": "/tmp/trend47_representative_actual/ACTUAL_PARENT_TERMINAL.json",
+    "sha256": "a43a49e92e078c0e9b3e6c1957d4e4e6d449eb17b7e0b5c0fb8e9e27ba289a26",
+    "actual_exit_code": 0,
+    "actual_passed": 7
+  },
+  "required_order": [
+    "Install reviewed CURRENT2 metadata copies; actual cold check exit0",
+    "Apply final manual progress V2; record exact four ROOT SHA values",
+    "Fresh collection actual exit0:113files2408uniquecases includes genuinefullcopy; oldexact4skips preserved",
+    "Explicit inventory GO produces NEW isolated INVENTORY/nodeids, root native/root raw1246stats unchanged",
+    "Parent reviews exact old19+3 delta and all new manual V2 hashes, creates NEW parent approval",
+    "Explicit finalfreeze GO; check-plan actual0; separate parentfull launch GO"
+  ],
+  "actual_facts_inventory_freeze_full_runs_by_author": 0,
+  "ROOT_writes": 0
+}

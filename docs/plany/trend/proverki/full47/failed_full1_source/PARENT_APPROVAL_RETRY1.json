@@ -1,0 +1,135 @@
+{
+  "approved": true,
+  "authorized_by": "/root explicit metadata-only retry after measured NameError13624, narrow scopefix SOURCEpeer6ee1 and ownactualfake finalbranchPASS; financial source/native/ROOT unchanged",
+  "changed_old_pins": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py": {
+      "before": "c81722fdecfa3a2530c3844cba6667212f1856ebf45dfc81cbac15d92a4530db",
+      "after": "89ea64a4703717055112d8a7458cb98aef11fc9b81c3860d33e4cce867ab9cb8"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py": {
+      "before": "20e810aac8788ec925ac45c6322ce9a5b428f262ecddcec2a02f5aacfa045bae",
+      "after": "04f7e9fe5383cf02af8aae0d00618468918c3a2b9d55df0ae8c7c1957e714298"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py": {
+      "before": "1246b653a6bf5bd4ebbd0c22d68c80548f55a2f5b448467eb6fc9317a7d192a2",
+      "after": "6c39c54f2c75632fab147aaf57e1bb2ac90ff9928fcd0075abc0891a71682017"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py": {
+      "before": "20967c1e1c57b36881d85cad722f6df0a9487157b3b991e9e11e6036e55737e4",
+      "after": "e4ecdbf1071298336383464998d2261ad21998de880c4fbd13f39d6e21545307"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py": {
+      "before": "946046e58bdbc431addbb5634de79642542ea630cbeffb974a0f7e39d1ea94e7",
+      "after": "c228b8627fe70271d99715b7e8aee4ca2311570603c1acbf92f9febd02dcc287"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_k.csv": {
+      "before": "6b1005e465d335f9d01fd2a405606c5d41ffa02d24b24d1e85e8f18ead7ee07b",
+      "after": "92cbf57dac26ac25e12d02522406bdfe46a22e8dd99ea07bb3b094c1ab10d79c"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_bd.csv": {
+      "before": "8a57e707e37e3f6f12774cf0f4fd418599ab80b100dc5461ab1f024266ecfb78",
+      "after": "8f308c213a2d2af39dcdd5096415604b2bb0545eb8685d9279cdfa62b51be585"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": {
+      "before": "424c0b962ab74386a3f278bc4eef2e94210e44de9f8d1a88b22970e37b45a1ed",
+      "after": "e4ec0e6e229b14da4e0fa85143b469637838626741ebee36d849b7d415dae1f8"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": {
+      "before": "68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697",
+      "after": "4681b83311ad680dfea61b15afb47abeb2dfdcb6b88a0adddaf97cf55566f1dc"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/propuska.csv": {
+      "before": "523184e35a5a5166af056bf86f5962880bbe6c987b854abe3e0572183b2e91ab",
+      "after": "f3da6ca5b4c859336ab81cbaf263ca5d0b88fab9b3c1ac76d6866b47f8c99066"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_dop.csv": {
+      "before": "418c21873b2c5abdc2dabf0df379fb048f1911e9a481fc8fe795d483d04511b6",
+      "after": "207f955eb622f8f8bdb3c84fe7c1aa4a25183f2f757b15b3bed641deb1e07126"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md": {
+      "before": "51f2410d6e13037182d80af270ddd3c54b3158d743d1a0bf3a7ed51a743d89b4",
+      "after": "6937b99cbf7742ca11136a200051a1155c794447b0484a1f60cad014dd7017b4"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md": {
+      "before": "aec3f03cb5ffe2108ea917db85fbcb4acb8d4ef15cb22fbfba246dffe6ddd7ab",
+      "after": "f09887133877c41bbf75ba07c3db420a84c8c0e4b4ca2246751b2d3eeb4dcfcd"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md": {
+      "before": "737a3036514a8233f957859a53d3a8a1aad5e38ab18ca387afb8ea486847a15e",
+      "after": "bf91430bc346f06c4866f859ec1e50500f9ec1e6158b4d70134ede42513db7ea"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": {
+      "before": "e81fff7d3e9a6f3db6761e3c3d12e5156f2bead63a726a95bc0949a3d11e263f",
+      "after": "9b537440617dd0cbddba0fb9f49a8b0d1831d15636c759a6fefeba5ad633cbf7"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md": {
+      "before": "b133ba2017af5cf7fb2d5c2581496f7c01e8b2b23dd697f59936548bb3ef1f22",
+      "after": "8d63b2dfc61daa9199ecad3c9d6cc4455646bba3ec751968c400b2fb9026714e"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md": {
+      "before": "0561b41a94bf97e24dfc9a8448e5f1dd4ae1051c1e1857e0881bf6ef9bf64d76",
+      "after": "10b77d19a6451cc90308dfe2c5bb35f102767b8d75f97dc45b3682daa064642d"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": {
+      "before": "35650af37965185d374e8e89909facfe39a0996fe3c7ee47d81d057c903d735b",
+      "after": "28b7879a9c614cf819435d1c5708beaa0ba8fb891c547ccdf3116a8335bc5b17"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES46.md": {
+      "before": "26dc4116f3a3105d7a3632d9ebe3b4c96eb9bb4ab48479211929ef5b860d8d1d",
+      "after": "9203d4cdf065818424df059d107b3dd99e843bb665ce3084d37742288d58799e"
+    }
+  },
+  "changed_old_pin_review": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py": "Source5 reviewed SOURCE_CURRENTaf77/sourcepeer5084/nativef805",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py": "Source5 reviewed SOURCE_CURRENTaf77/sourcepeer5084/nativef805",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py": "Source5 reviewed SOURCE_CURRENTaf77/sourcepeer5084/nativef805",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py": "Source5 reviewed SOURCE_CURRENTaf77/sourcepeer5084/nativef805",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py": "Source5 reviewed SOURCE_CURRENTaf77/sourcepeer5084/nativef805",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_k.csv": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_bd.csv": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/reestr.csv": "Exact2625prefix+24native, DATAc1 proof, independent childparent2780179",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota.csv": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/propuska.csv": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota_dop.csv": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md": "Parent actual saved refresh codes0 and original17 C17check0 /tmp/trend47_canonical_actual",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md": "Parent actual saved refresh codes0 and original17 C17check0 /tmp/trend47_canonical_actual",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md": "Parent actual saved refresh codes0 and original17 C17check0 /tmp/trend47_canonical_actual",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": "Parent actual reviewed progress4 PLAN980321 verified AFTER",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md": "Parent actual reviewed progress4 PLAN980321 verified AFTER",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": "Parent actual reviewed progress4 PLAN980321 verified AFTER",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES46.md": "Already committed verified46 closure+opening127 or preregister47 at HEAD2404"
+  },
+  "actual_evidence": {
+    "/tmp/trend47_full/INVENTORY.json": "e40ac83f286061388a7520e25adc7034d23ded79f0221b20244cdb89366c38ae",
+    "/tmp/trend47_full/SOURCE_MANIFEST.json": "3dcc218422588f66ac449e49bdbcd8057040a698d08eb46ddd53ac632e240c12",
+    "/tmp/trend47_canonical_retry1/ACTUAL_PARENT_TERMINAL.json": "526b4c1c69a184d2a5d071cd1517203621f668c3ad8eb3ff50c7ceea548c0749",
+    "/tmp/trend47_canonical_retry1/canonical.log": "6d3d7431c8d78638d92050768bac4c27c68a519ca8d5598c5d6973375b6b1e44",
+    "/tmp/trend47_canonical_retry1/canonical.xml": "9c984d654aa0ffc19674d3d7c77e9f11fe63e92ac59b23fe53ced0dfe9210900",
+    "/tmp/trend47_canonical_actual/refresh_short_receipts.json": "bcb491958d5b04a3ffa2771b40947c88e61c95d73e86c02117ab8ca8750f6a43",
+    "/tmp/trend47_canonical_actual/primary_check.log": "68f3405bcc7ea21b4ee35ac0ff392138b6d77813000c879970361b5ab458c23a",
+    "/tmp/trend47_canonical_actual/c17_check.log": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+    "/tmp/trend47_full/collection/collect.log": "263b827a1d2845250d654d64fd2d931c7abfe16a069f336c4154cfeeae39a6f4",
+    "/tmp/trend47_full_peer/CURRENT_BINDING_REVIEW.json": "b2ea9f498c9e26170ae55a8e19ca9cfe21b4040356c774f64caf61fcc30cad6f",
+    "/tmp/trend47_fixture_peer/CURRENT_BINDING_REVIEW.json": "baebf8a55ea6bfe4d80346b4c3c889e23675399e1c0c95ad25042721dd58d44c",
+    "/tmp/trend47_progress/PLAN.json": "980321e1a39e6fc39c2c5bf3fd2e79e5a178f91f601fd25d09dd3f856bcc5650",
+    "/tmp/trend47_full/FAILED_FINAL_FREEZE_ACTUAL.json": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86",
+    "/tmp/trend47_full_peer/FINAL_FREEZE_SCOPE_FIX_REVIEW.json": "6ee1fc4699b3c35ab3ce3580591255af9239098a70d8e965ee66c4d96d1467d9",
+    "/tmp/trend47_full/FINAL_FREEZE_SCOPE_FIX_STATE.json": "3a8ab4d20661cce2108c65c2a0fb260ead893e9a6a4a04ae1dc24263cf5254ad",
+    "/tmp/trend47_full/PARENT_APPROVAL.json": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a"
+  },
+  "collection_exit_code": 0,
+  "refresh_exit_code": 0,
+  "canonical_fullcopy_exit_code": 0,
+  "primary_check_exit_code": 0,
+  "canonical_fullcopy_genuine47": true,
+  "historical_cap47": 127,
+  "current_preserved_gate": 127,
+  "retry_provenance": {
+    "original_approval_sha256": "67c1fb24bb9e99d5a915c8fbb1d3e185977b1cc97986a9cf65c65189b37cf48a",
+    "failed_actual_finalfreeze_receipt_sha256": "2feafa3d3268db95a6304daef50aec026c7832b8ab75d722cf7003a33f739b86",
+    "original_source_manifest_sha256": "eb7d4a65249263e58ded6d44d41031dd13746127d65134fe7f1ae0f934c78a86",
+    "new_source_manifest_sha256": "3dcc218422588f66ac449e49bdbcd8057040a698d08eb46ddd53ac632e240c12",
+    "reason": "Move same protected.update(native_pins) into facts validscope; keep every nativeproofpin. No financial rerun."
+  }
+}

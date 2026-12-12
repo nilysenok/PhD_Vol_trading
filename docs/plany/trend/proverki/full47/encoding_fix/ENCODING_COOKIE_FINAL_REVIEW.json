@@ -1,0 +1,17 @@
+{
+  "status": "PASS_EXACT_ONE_ENCODING_COOKIE_FIX_DIRECT_FILE_AND_WHOLE_MAIN",
+  "source_sha256": "77fc7bfd9923a22430cd2e46f5d3896443eed8939775603f867ec58d4ba2929e",
+  "historical_source_sha256": "33cf58082dc800b01d18c8ebdad432dcd74d1c4fffd66536a15f0d4a45bbbd6b",
+  "change": "Exactly prefix # coding: utf-8 newline; remainder equals original33cf bytes",
+  "whole_module_AST_identical": true,
+  "raw_bytes_compile": true,
+  "direct_absolute_interpreter_help_exit_code": 0,
+  "interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "same_context_and_wiring_plus_whole_main": "7 passed in 0.65s",
+  "whole_main_scope": "Exact whole source compiled/executed with __name__=__main__, __file__, argv; tracehook only injects private synthetic path constants at last entrypoint line, no guards stubbed. All fake outputs in temporary directory; fake docs hashes unchanged.",
+  "failure_explanation": "Exact UTF8-valid33cf rawbytes compile and import passed but direct file scanner failed. Old six fixtures parsed decoded text/extracted guard logic/wiring and did not execute direct file tokenization. Exactcopy directfile RED and onecookiecopy GREEN reproduce mode difference. No deeper interpreter defect claimed.",
+  "old_failed_direct_help_receipt_sha256": "d1f33517a7cd9b57d777551732f50421255a86df1f8279761dd811af0be1c592",
+  "actual_archive_executed_by_peer": false,
+  "ROOT_writes": 0,
+  "financial_source_or_math_changes": 0
+}

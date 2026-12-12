@@ -1,0 +1,34 @@
+usage: prepare_full.py [-h] (--inventory | --final-freeze) [--go]
+                       --source-plan SOURCE_PLAN --source-plan-sha
+                       SOURCE_PLAN_SHA
+                       [--legacy-copy-receipt LEGACY_COPY_RECEIPT]
+                       [--legacy-copy-receipt-sha LEGACY_COPY_RECEIPT_SHA]
+                       [--legacy-copy-plan LEGACY_COPY_PLAN]
+                       [--legacy-copy-plan-sha LEGACY_COPY_PLAN_SHA]
+                       [--test-amendment TEST_AMENDMENT]
+                       [--test-amendment-sha TEST_AMENDMENT_SHA]
+                       [--amendment-copy-plan AMENDMENT_COPY_PLAN]
+                       [--amendment-copy-plan-sha AMENDMENT_COPY_PLAN_SHA]
+                       --native-proof NATIVE_PROOF --native-proof-sha
+                       NATIVE_PROOF_SHA [--approval APPROVAL]
+                       [--approval-sha APPROVAL_SHA]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --inventory
+  --final-freeze
+  --go
+  --source-plan SOURCE_PLAN
+  --source-plan-sha SOURCE_PLAN_SHA
+  --legacy-copy-receipt LEGACY_COPY_RECEIPT
+  --legacy-copy-receipt-sha LEGACY_COPY_RECEIPT_SHA
+  --legacy-copy-plan LEGACY_COPY_PLAN
+  --legacy-copy-plan-sha LEGACY_COPY_PLAN_SHA
+  --test-amendment TEST_AMENDMENT
+  --test-amendment-sha TEST_AMENDMENT_SHA
+  --amendment-copy-plan AMENDMENT_COPY_PLAN
+  --amendment-copy-plan-sha AMENDMENT_COPY_PLAN_SHA
+  --native-proof NATIVE_PROOF
+  --native-proof-sha NATIVE_PROOF_SHA
+  --approval APPROVAL
+  --approval-sha APPROVAL_SHA

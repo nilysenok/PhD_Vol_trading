@@ -1,0 +1,86 @@
+"""Metadata-only actual47 binding; never import a scientific model or raw reader."""
+import csv,hashlib,json
+from pathlib import Path
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+RUN=Path('/tmp/trend47_run');CEL=RUN/'docs/plany/trend/cel'
+ANCHORS={
+'/tmp/trend47_run/native_outcome47.json':'24b3d29845fd05d47175bd801603c401ec576e4041fbe429ed1524d054f2416c',
+'/tmp/trend47_run/terminal_state.json':'7831e06fd2a51bd3c3789f389af017dfbb8e4e76ab9e3b8da280d81e13f930ae',
+'/tmp/trend47_runtime_prepare/MANIFEST.json':'064ab63ebca9bcbc387d749d8e93e22f8c4885ff4b59579440b2337a209ce4dc',
+'/tmp/trend47_admit/ACTUAL_NUMERIC_TERMINAL.json':'f53409345a3a81b0179ab49a81ac696563e152669bf95e5ef6efcc39290cdf1e',
+'/tmp/trend47_admit/PINS.json':'4434e63740fe3fe7c2fa11688a511565b8069069db26e019a132bec2db532bee',
+'/tmp/trend47_admit/SOURCE_MANIFEST.json':'1305d99c479bd815f074fc153f3f89b0feede2d9cdc8d10beb7df948ddbe6da1',
+'/tmp/trend47_run_parent_actual_tool_receipt.json':'9d7ca610a273edc7b65c622df10732f3927e6245f7f4b264cd5cbb1d6db95c15',
+'/tmp/trend47_numeric_parent_actual_tool_receipt.json':'94bde9cf1d2537fb580440e2c01fd7df587cdee07d85baba5c739fcc5fd287c5'}
+RESULT='2780179fb261291a3a55b1d291d2c037e0900890603aad99b57f6482b7caa8b8'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def native_facts(data_plan,data_sha,source_sha):
+ assert sha(data_plan)==data_sha
+ plan=read(data_plan);assert plan['source_plan_sha256']==source_sha
+ assert plan['history_cap']==plan['current_gate']==127
+ assert plan['prefix_rows']==2625 and plan['after_rows']==2649 and plan['independent_result_sha256']==RESULT
+ pins={str(data_plan):data_sha,**ANCHORS}
+ assert len(plan['copies'])==51
+ seen=set()
+ for copy in plan['copies']:
+  source,target=Path(copy['source']),Path(copy['target']);expected=copy['sha256']
+  resolved=target.resolve();assert resolved.is_relative_to(ROOT.resolve()) and resolved not in seen
+  seen.add(resolved)
+  assert sha(source)==sha(target)==expected,'declared47 source/ROOT copy drift: '+str(target)
+  pins[str(source)]=pins[str(target)]=expected
+ for relative,expected in plan['preserve'].items():
+  target=(ROOT/relative).resolve();assert target.is_relative_to(ROOT.resolve())
+  assert sha(target)==expected,'old saved data drift: '+relative
+  pins[str(target)]=expected
+ for path,h in ANCHORS.items():assert sha(path)==h,'actual47 anchor changed: '+path
+ for path,chunk in [('/tmp/trend47_run_parent_actual_tool_receipt.json','23fec9'),('/tmp/trend47_numeric_parent_actual_tool_receipt.json','942f94')]:
+  receipt=read(path);assert receipt['exit_code']==0 and receipt['chunk_id']==chunk
+ for name in ('result.json','parent_result.json'):
+  path=Path('/tmp/trend47_admit')/name;assert sha(path)==RESULT;pins[str(path)]=RESULT
+ numeric=read('/tmp/trend47_admit/parent_result.json')
+ assert numeric['gate_authorized'] is False and numeric['historical_cap']==numeric['current_gate_preservation']==127
+ assert numeric['own_candidates']==[] and numeric['verdict']=='NO ELIGIBLE DISTINCT CANDIDATE'
+ terminal=read(RUN/'terminal_state.json');native=read(RUN/'native_outcome47.json')
+ assert terminal['completed'] is True and terminal['frozen_before_after_exact'] is True and terminal['stage']=='run24'
+ assert terminal['runtime_manifest_sha256']==ANCHORS['/tmp/trend47_runtime_prepare/MANIFEST.json']
+ census=terminal['attempt_census'];assert census['integrity'] is True and census['errors']==[]
+ assert census['valid_events']==48 and census['distinct_started']==census['distinct_completed']==24
+ assert census['distinct_blocked_unit']==0 and census['total_attempts']==2729
+ assert native['declared24']==native['started24']==native['terminal24']==native['completed_points']==native['valid_rows']==24
+ assert native['blocked_count']==0 and native['blocked_names']==native['blocked_points']==[]
+ names=native['completed_names'];assert len(names)==len(set(names))==24
+ rootcel=ROOT/'docs/plany/trend/cel'
+ for name,r in native['native24_or_partial'].items():
+  assert name in names and Path(name).name==name
+  for path in (Path(r['path']),CEL/name/'daily.parquet',rootcel/name/'daily.parquet'):
+   assert sha(path)==r['sha256'],'physical original/run/ROOT native changed: '+str(path)
+   pins[str(path)]=r['sha256']
+ assert set(native['native24_or_partial'])==set(names)
+ for key,basename in [('source_outcome','outcomes47.json'),('terminal_census','terminal_census47.json')]:
+  expected=native[key+'_sha256']
+  for path in (Path(native[key+'_path']),CEL/basename,rootcel/basename):
+   assert sha(path)==expected; pins[str(path)]=expected
+ outcome=read(CEL/'outcomes47.json');unfinalized=read(CEL/'terminal_census47.json')
+ assert outcome['completed'] is True and outcome['completed_names']==names and outcome['valid_rows']==24
+ assert 'completed' not in unfinalized and unfinalized['status']=='TERMINAL_CENSUS_UNFINALIZED'
+ for path in (CEL/'attempts47.jsonl',rootcel/'attempts47.jsonl'):
+  assert sha(path)==outcome['ledger_sha256']==census['ledger_sha256'],'physical actual47 ledger changed'
+  pins[str(path)]=outcome['ledger_sha256']
+ events=[json.loads(line) for line in (CEL/'attempts47.jsonl').read_text().splitlines()]
+ assert len(events)==48
+ for i,name in enumerate(names):
+  for event,status in zip(events[2*i:2*i+2],('started','completed')):
+   assert event['point_name']==name and event['status']==status
+   assert event['run_id']==outcome['run_id'] and event['sourceSHA']==outcome['sourceSHA'] and event['inputSHA']==outcome['inputSHA']
+ # Physical registry equality and exact appended rows, not a count-only attestation.
+ registry=CEL/'reestr.csv';rows=list(csv.DictReader(registry.open()))
+ assert len(rows)==2649 and [r['name'] for r in rows[-24:]]==names
+ assert [int(r['num']) for r in rows[-24:]]==list(range(2626,2650))
+ expected=sha(registry);assert sha(rootcel/'reestr.csv')==expected==plan['registry_after']
+ lines=registry.read_bytes().splitlines(keepends=True)
+ assert len(lines)==2650
+ assert hashlib.sha256(b''.join(lines[:2626])).hexdigest()==plan['registry_before']
+ assert hashlib.sha256(b''.join(lines[2626:])).hexdigest()==plan['append_sha256']
+ pins[str(registry)]=pins[str(rootcel/'reestr.csv')]=expected
+ return pins

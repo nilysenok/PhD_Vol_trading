@@ -1,0 +1,16 @@
+test_actual_final_freeze_branch_writes_all_provided_pins (__main__.Checks) ... ERROR
+
+======================================================================
+ERROR: test_actual_final_freeze_branch_writes_all_provided_pins (__main__.Checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend47_full/test_final_freeze_fake.py", line 25, in test_actual_final_freeze_branch_writes_all_provided_pins
+    try:P.main()
+  File "/tmp/trend47_full/before_finalfreeze_scope_fix/prepare_full.py", line 108, in main
+    protected.update(native_pins)
+NameError: name 'native_pins' is not defined
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

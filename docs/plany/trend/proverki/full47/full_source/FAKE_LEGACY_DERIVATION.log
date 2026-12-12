@@ -1,0 +1,9 @@
+test_exact_three_changes (__main__.Checks) ... ok
+test_financial_row_change_refused (__main__.Checks) ... ok
+test_fourth_protected_change_refused (__main__.Checks) ... ok
+test_wrong_hash_refused (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

@@ -1,0 +1,71 @@
+{
+  "status": "ACTUAL_FULL47_RETRY1_INDEPENDENT_METADATA_JUNIT_AUDIT_PASS",
+  "manifest_sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+  "terminal_sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209",
+  "actual_parent_tool_receipt_sha256": "b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2",
+  "receipt_exit_code": 0,
+  "receipt_output_JSON_equals_physical_terminal": true,
+  "actual_returncodes": [
+    0,
+    0,
+    0
+  ],
+  "passed": 2404,
+  "exact_old_skips": [
+    {
+      "classname": "tests.test_trend_pereschet",
+      "name": "test_full_check_equals_c22a",
+      "type": "pytest.skip",
+      "message": "полный прогон ~18 мин: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_a_sprav",
+      "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+      "type": "pytest.skip",
+      "message": "тяжёлое: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_engine_equals_a_sprav_on_real_data",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_check_ok",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    }
+  ],
+  "unique_cases": 2408,
+  "complete_original_nodeid_set": true,
+  "files": 113,
+  "phases": [
+    {
+      "name": "serial_pereschet",
+      "cases": 23,
+      "files": 1
+    },
+    {
+      "name": "shard1",
+      "cases": 1269,
+      "files": 62
+    },
+    {
+      "name": "shard2",
+      "cases": 1116,
+      "files": 50
+    }
+  ],
+  "protected_after_exact": 6797,
+  "harness_after_exact": 31,
+  "raw_stats_only_exact": 1246,
+  "JUnit_sha256": {
+    "/tmp/trend47_full_retry1_actual/serial_pereschet/junit.xml": "badca5894978d848f2eb6381cae7a0c3b343395614fad057199c69b5ad4202cc",
+    "/tmp/trend47_full_retry1_actual/shard1/junit.xml": "088ca4341d3acc39f52776299996f069e7ce9606c39a654fab0736090d384349",
+    "/tmp/trend47_full_retry1_actual/shard2/junit.xml": "0980280767441dfe2b3c57b0860d3e8dfe013fcd47ffb167271ae4b299f131b1"
+  },
+  "ROOT_writes": 0,
+  "financial_recalculations_or_market_payload_reads": 0,
+  "scope": "New complete retry only. Historical failed/interrupted38988 is not combined into success. Goal remains7/8; no financial result changed."
+}

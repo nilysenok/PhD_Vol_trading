@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-12T19:15:03.717029Z",
+  "run_id": "runtime47-full17-1",
+  "resume_of": null,
+  "mode": "razrabotka_full17_close_next",
+  "source_manifest": "/private/tmp/trend47_run/docs/plany/trend/cel/attempt47_manifests/49f9ce561f64b683.source.json",
+  "input_manifest": "/private/tmp/trend47_run/docs/plany/trend/cel/attempt47_manifests/49f9ce561f64b683.input.json",
+  "sourceSHA": "071a2f7f305331657a72094216c13ef3b38f220f0cec2bd6400f4b40ad8706df",
+  "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08"
+}

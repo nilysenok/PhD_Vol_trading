@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_FULL47_FINAL_PACKAGE_AND_COLD_CLOSURE_METADATA_PASS",
+  "archive_sha256": "979b5f76228a5fdee0dbe5e16a59abc1336b04921728cb5049ca11dad745f15e",
+  "archive_regular_members": 156,
+  "all_member_SHA_exact": true,
+  "new_success_b12_separate_from_failed713": true,
+  "failed_interrupt_and_oldsource_history_archived": true,
+  "archived_finalizer_sha256": "77fc7bfd9923a22430cd2e46f5d3896443eed8939775603f867ec58d4ba2929e",
+  "finalizer_delta_only_UTF8_cookie": true,
+  "final_result_changed_keys_only": [
+    "status",
+    "full47"
+  ],
+  "financial_metrics_counters_DSR_signs_unchanged": true,
+  "current_protected_SHA_exact": 6797,
+  "current_harness_SHA_exact": 31,
+  "closure_patches_independently_applied_in_memory_exact": [
+    "PEREDACHA.md",
+    "ZHURNAL.md",
+    "GATES47.md",
+    "CIKLY.md"
+  ],
+  "max_fenced_table_width": 52,
+  "actual_finalizer_success_receipt_sha256": "5bb8b13763ccfe191001a17a2cecc587a85a55837be6428896917b34c1b1e616",
+  "ROOT_writes": 0,
+  "financial_recalculations_or_market_payload_reads": 0,
+  "scope": "Saved metadata/cold tar and in-memory patches only. Numeric scope remains saved24 aggregates, own candidate bars0, blocked0; goal7/8 continues."
+}

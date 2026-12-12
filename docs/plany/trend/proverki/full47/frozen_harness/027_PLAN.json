@@ -1,0 +1,54 @@
+{
+  "status": "READY_AFTER_ACTUAL_REPRESENTATIVES_AND_CURRENT2_COLD",
+  "actual_facts": {
+    "canonical_actual_passed": 187,
+    "canonical_wall_seconds": 191.02,
+    "failed_full_session": 38988,
+    "failed_full_terminal_sha256": "9523eadf5265f2d5e3890e11ce73f193af2a385291038f9f86612e49039a7f06",
+    "failed_full_parent_collection_sha256": "f0650418483ce3420aa66fcb966f92e02d97909be7add606927c37439a76a3c0",
+    "legacy_fixture_source_peer_sha256": "af356b4e3b1534c3f5a75f6b711e15f5cfa9f2d0dc6884f70d83811e2b0f0552",
+    "parent_three_fixture_apply_exact": true,
+    "representative_exit_code": 0,
+    "representative_receipt_sha256": "a43a49e92e078c0e9b3e6c1957d4e4e6d449eb17b7e0b5c0fb8e9e27ba289a26",
+    "current2_cold_exit_code": 0,
+    "current2_receipt_sha256": null,
+    "new_full_pass": null,
+    "representative_passed": 7,
+    "representative_wall_seconds": 614.57,
+    "current2_preflight_actual_chunk": "1cef13",
+    "current2_install_actual_chunk": "7b20cd",
+    "current2_cold_actual_chunk": "98c4ff"
+  },
+  "manual_files": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+      "before_sha256": "9b537440617dd0cbddba0fb9f49a8b0d1831d15636c759a6fefeba5ad633cbf7",
+      "after_sha256": "9ff682276367f0a4b912c6a8efcc54f2d21533d05ec201413f86f02b1752089d",
+      "patch": "/private/tmp/trend47_progress_v2/1_PEREDACHA.md.patch",
+      "patch_sha256": "6b5e7000820c900dc63befd6530cfabad89d6c7875ac36d0d3e583e8adaf9e76"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+      "before_sha256": "28b7879a9c614cf819435d1c5708beaa0ba8fb891c547ccdf3116a8335bc5b17",
+      "after_sha256": "45bdb32b7763901b9764f716d9159b2c9b457a175f8bf57b1e9b584a6849d50d",
+      "patch": "/private/tmp/trend47_progress_v2/2_ZHURNAL.md.patch",
+      "patch_sha256": "61e7afdfaf174777e7eb60762f4b93647ea2fbb6158b6fb273f9764b1f79d77b"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES47.md",
+      "before_sha256": "f3636307b63a13ca0b410422dd2ef6aae4b432cf907915d3701bd2278a15e2a7",
+      "after_sha256": "ce733f66eecde60d0840f34a9430d79c1213693a5b6b16d54423f038644646e9",
+      "patch": "/private/tmp/trend47_progress_v2/3_GATES47.md.patch",
+      "patch_sha256": "854175479764d4f98b2188b10ff7b52141411f0c676fce007c3e4fc487fa2c10"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md",
+      "before_sha256": "8d63b2dfc61daa9199ecad3c9d6cc4455646bba3ec751968c400b2fb9026714e",
+      "after_sha256": "5a82a60ba574932d40dbec5568bafc475372a60d2f5d10e92fcb8e3f8e0b197b",
+      "patch": "/private/tmp/trend47_progress_v2/4_CIKLY.md.patch",
+      "patch_sha256": "3f4243cd7292cacbe009656e17829c7b5546c26c9add7320f6015fe44b43cb33"
+    }
+  ],
+  "ROOT_writes": false,
+  "financial_source_or_native_changes": false
+}

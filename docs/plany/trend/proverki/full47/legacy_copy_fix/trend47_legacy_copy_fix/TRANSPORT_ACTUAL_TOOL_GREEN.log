@@ -1,0 +1,1 @@
+PASS: actual apply_patch tool on three private source snapshots produced exact proposed SHAs; ROOT not written.

@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_TEST_ONLY_AMENDMENT_NOT_ACTUAL_CANONICAL_PASS",
+  "test_path": "tests/test_trend_cel47_integration.py",
+  "before_sha256": "1dd1682d408590a99b2cbfae395ffc9cf7eab1e4819f6588c272f82336f330f2",
+  "after_sha256": "f6f3cc0650aa9a9a771f3eb649acda01eb0c6dde23cf3ed933080f2208469b70",
+  "patch_sha256": "4729661026743db63a004dc11a78e4419c800e9c24daf44dcd3abd52215c4c99",
+  "base_SOURCE_PLAN_sha256": "e91101bcec21ca99a4ea84dc54ce6e2b44d4c34130eedb7d54914f7eae9001b6",
+  "current_SOURCE_PLAN_sha256": "af77f575e93b4c01baa1158180645c4b55b23bc0a400c47d34040af969da49fa",
+  "base_CANONICAL_sha256": "33d5404020e9c4924966dbf56a3ccbd1d37a9d8d80266c44f376abf871398818",
+  "current_CANONICAL_sha256": "e83cbcd7d948979c8f4533bcf50ef3b42a07f0e041a3909e61f0cec2dd52a621",
+  "DATA_PLAN_unchanged_sha256": "c1d0c31689a9c8592904b427946cb7ddfa5e52dab291843615eb7826b3abeb61",
+  "financial_source_FILES_unchanged_sha256": "35806004f9222a2f38228b3d27ebb3de92757727ecc308e938ed33f50c384d2e",
+  "actual_fixture_red_sha256": "47625fa3bb21569e3683bb744cdb5c2d59a99034a5a2f5f5af9c68de48ae0a80",
+  "actual_fixture_red_xml_sha256": "e06758c1b6938a042ad251507d3b14bf780dffe734b16e912b0f806ab538a7a8",
+  "fixture_cause": "copy_dir omitted .jsonl and left attempt manifest directory symlink; only fixture now copies original bytes, without fabricated proofs",
+  "native24_and_registry_unchanged": true,
+  "models_reexecuted": 0,
+  "ROOT_writes_by_preparation": false
+}

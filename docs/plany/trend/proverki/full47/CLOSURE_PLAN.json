@@ -1,0 +1,51 @@
+{
+  "status": "TMP_FINAL_CLOSURE_AFTER_ACTUAL_FULL47_ONLY",
+  "actual_full": {
+    "manifest_sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+    "terminal_sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209",
+    "parent_collected_receipt_sha256": "b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2",
+    "passed": 2404,
+    "skipped": 4,
+    "total_tests": 2408,
+    "actual_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "protected_files": 6797,
+    "raw_input_stats": 1246,
+    "full_file_count": 113
+  },
+  "manual_files": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+      "before_sha256": "9ff682276367f0a4b912c6a8efcc54f2d21533d05ec201413f86f02b1752089d",
+      "after_sha256": "0a867272b931662c2b3da14eb715dc8079a73b8186eff5f44c0f7963cdf7d6b3",
+      "patch": "/private/tmp/trend47_report/final/1_PEREDACHA.md.patch",
+      "patch_sha256": "4fa9af44fe8cb9da4ce00d6401ce4d76bb42821954ccb5ad8464e8276ff7550d"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+      "before_sha256": "45bdb32b7763901b9764f716d9159b2c9b457a175f8bf57b1e9b584a6849d50d",
+      "after_sha256": "d9dffd660c70a9c5d029a693cca1d390ac22f4e2f8cd7398a7340f73704e2951",
+      "patch": "/private/tmp/trend47_report/final/2_ZHURNAL.md.patch",
+      "patch_sha256": "3807318110ffae02be2b72865c889fc069cee6ab90a879a8c19edc0a0bb96a7e"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES47.md",
+      "before_sha256": "ce733f66eecde60d0840f34a9430d79c1213693a5b6b16d54423f038644646e9",
+      "after_sha256": "6942f5cdc551499cbcd5bcd0dca88852461dad0ee57cecef3e5110f31c4d6ac8",
+      "patch": "/private/tmp/trend47_report/final/3_GATES47.md.patch",
+      "patch_sha256": "1c2eafede25d70875483d5b68cb049750c3465dae2256dfd72e2aaef4e446078"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md",
+      "before_sha256": "5a82a60ba574932d40dbec5568bafc475372a60d2f5d10e92fcb8e3f8e0b197b",
+      "after_sha256": "ad080ff0af07f6145104877155a1045b5c4cadae689d1c05124f50b77bcb28a7",
+      "patch": "/private/tmp/trend47_report/final/4_CIKLY.md.patch",
+      "patch_sha256": "0de7dbaef64c89f7f693924067d99241978e5cb16e822ec6f2f3329f9953bc25"
+    }
+  ],
+  "ROOT_writes": false,
+  "apply_order": "parent copies approved proof/report then applies exact4manual patches and commits"
+}

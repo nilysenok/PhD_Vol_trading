@@ -1,0 +1,15 @@
+{
+  "command": "python3 /tmp/trend47_report/finalize_after_actual_full.py --manifest /tmp/trend47_full_retry1/MANIFEST.json --manifest-sha b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf --terminal /tmp/trend47_full_retry1_actual/TERMINAL.json --terminal-sha 90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209 --parent-receipt /tmp/trend47_full_retry1_actual/ACTUAL_PARENT_TOOL_RECEIPT.json --parent-receipt-sha b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2 --go",
+  "cwd": "/Users/nilysenok/Developer/PhD_Vol_trading",
+  "actual_observed_response": {
+    "chunk_id": "6f8daf",
+    "wall_time_seconds": 6.583e-06,
+    "exit_code": 1,
+    "original_token_count": 50,
+    "output": "SyntaxError: Non-UTF-8 code starting with '\\xd1' in file /tmp/trend47_report/finalize_after_actual_full.py on line 130, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details\n"
+  },
+  "recording": "Exact command and tool response field values transcribed from observed tools.exec_command result; not a new process or predicted response",
+  "source_sha_before_and_after": "33cf58082dc800b01d18c8ebdad432dcd74d1c4fffd66536a15f0d4a45bbbd6b",
+  "actual_parent_current_checks": "same3.9.6 executable /Library/Developer/CommandLineTools/usr/bin/python3; strictUTF8decode+tokenize+compile(bytes)PASS in BOTHcwdmain andtrend",
+  "cause": "NOT_REPRODUCED; no source fix made; need check exclusive output existence before controlled unchanged-source metadata-only retry"
+}

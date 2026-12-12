@@ -1,0 +1,32 @@
+"""Exercise actual final-freeze main through writing a private fake manifest."""
+import importlib.util,json,os,sys,tempfile,unittest
+from pathlib import Path
+SOURCE=Path(os.environ.get('FULL47_PREPARE_SOURCE',str(Path(__file__).with_name('prepare_full.py'))))
+spec=importlib.util.spec_from_file_location('prepare47_finalfake',SOURCE);P=importlib.util.module_from_spec(spec);spec.loader.exec_module(P)
+class Checks(unittest.TestCase):
+ def test_actual_final_freeze_branch_writes_all_provided_pins(self):
+  real_manifest=SOURCE.parent/'MANIFEST.json';real_before=real_manifest.read_bytes() if real_manifest.exists() else None
+  with tempfile.TemporaryDirectory(prefix='full47-final-freeze-FAKE-') as name:
+   root=Path(name);P.HERE=root/'harness';P.HERE.mkdir();P.ROOT=root/'repo';P.ROOT.mkdir()
+   files=[P.SERIAL,'tests/test_trend_fakeA.py','tests/test_trend_fakeB.py'];nodes=[f+'::test_known' for f in files];counts=dict.fromkeys(files,1)
+   inv={'kind':'UNIT_FAKE_NOT_REAL_INVENTORY'};old=dict(frozen_env={},per_file_weights=[dict(path=f,estimated_seconds=1.) for f in files])
+   for f in ['INVENTORY.json','collection/nodeids2408.json','collection/collect.log','full_retry.py','prepare_full.py','native_proof.py','current_binding.py','legacy_binding.py','OLD.json','TESTS.json','SOURCE_PLAN.json','DATA_PLAN.json']:
+    path=P.HERE/f;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('{}')
+   (P.HERE/'INVENTORY.json').write_text(json.dumps(inv));(P.HERE/'collection/nodeids2408.json').write_text(json.dumps(nodes))
+   P.OLD=P.HERE/'OLD.json';P.TESTS=P.HERE/'TESTS.json'
+   for f in ['CEL_ITOG3.md','CEL_KARTOCHKA.md','GATES47.md','zadaniya/L80_cel_krug47.md']:
+    path=P.ROOT/'docs/plany/trend'/f;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('FAKE docs')
+   marker=root/'fake_native_never_parsed.parquet';marker.write_bytes(b'FAKE native saved bytes')
+   provided={str(marker):P.sha(marker)}
+   P.facts=lambda *a:(old,{},files,nodes,counts,{},provided.copy(),inv)
+   P.subprocess.check_output=lambda *a,**kw:'FAKE_HEAD\n'
+   approval=dict(approved=True,authorized_by='UNIT_FAKE_PARENT',changed_old_pins={},collection_exit_code=0,refresh_exit_code=0,canonical_fullcopy_exit_code=0,primary_check_exit_code=0,actual_evidence={},canonical_fullcopy_genuine47=True,historical_cap47=127,current_preserved_gate=127)
+   path=P.HERE/'APPROVAL.json';path.write_text(json.dumps(approval));before=list(sys.argv)
+   sys.argv=['prepare_full.py','--final-freeze','--go','--source-plan',str(P.HERE/'SOURCE_PLAN.json'),'--source-plan-sha',P.sha(P.HERE/'SOURCE_PLAN.json'),'--native-proof',str(P.HERE/'DATA_PLAN.json'),'--native-proof-sha',P.sha(P.HERE/'DATA_PLAN.json'),'--approval',str(path),'--approval-sha',P.sha(path)]
+   try:P.main()
+   finally:sys.argv=before
+   manifest=json.loads((P.HERE/'MANIFEST.json').read_text())
+   assert manifest['protected']==provided and manifest['expected_original_tests']==3
+   assert manifest['ready_for_actual_full'] is True and manifest['expected_head']=='FAKE_HEAD'
+   assert (real_manifest.read_bytes() if real_manifest.exists() else None)==real_before,'fake changed real stage output'
+if __name__=='__main__':unittest.main(verbosity=2)

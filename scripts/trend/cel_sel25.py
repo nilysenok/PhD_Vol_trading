@@ -184,6 +184,9 @@ def held_grid25(mk, pt, cache=None):
 
 def positions25(mk, pt, cache=None):
     """Позиции бумаг точки P25 на общей сетке баров: вес по `cel_sel12.hold_weight` (`Nu` — 1/n на место, `S50` — 1/k, не больше 50 %) × место × множитель; сумма весов ≤ 1 проверяется."""
+    if getattr(pt, "q47_kind", ""):
+        import cel_sel47
+        return cel_sel47.positions47(mk, pt, cache)
     tk, keys, grid, held, mul = held_grid25(mk, pt, cache)
     p = S12.hold_weight(held.sum(axis=1), pt.wm, pt.o("top"))[:, None] * held * mul
     if getattr(pt, "eq", 0) or getattr(pt, "xu", 0):                                                          # Л70: точки круга 37 с `eqK` / `xuK` — веса S4x умножены на 0 в выключенные сессии / на пропуск бумаги (`cel_sel37.keep37`)
