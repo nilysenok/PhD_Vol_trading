@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,diagnostic_only,winner
+G35_mean,1 5 22,1 5 22,1 5 22,,-0.355170516230553,False,True,G28
+G35_median,1 5 22,1 5 22,1 5 22,,-0.3546268403322588,False,True,G28
+G35_breadth,1 5 22,1 5 22,1 5 22,,-0.3604598929666336,False,True,G28

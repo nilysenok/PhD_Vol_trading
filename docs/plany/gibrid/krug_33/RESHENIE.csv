@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,diagnostic_only,winner
+G33_r1,1 5 22,1 5 22,1 5 22,,-0.35608570269579776,False,True,G28
+G33_r5,1 5 22,1 5 22,1 5 22,,-0.3180606877148293,False,True,G28
+G33_acc,1 5 22,1 5 22,1 5 22,,-0.3642181330491926,False,True,G28

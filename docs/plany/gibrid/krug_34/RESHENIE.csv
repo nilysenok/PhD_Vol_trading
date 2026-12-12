@@ -1,0 +1,4 @@
+pravilo,active,bad_full,bad_test,bad_control,gain,accepted,diagnostic_only,winner
+G34_tail,1 5 22,1 5 22,1 5 22,,-0.361962998991708,False,True,G28
+G34_share,1 5 22,1 5 22,1 5 22,,-0.35680400381875915,False,True,G28
+G34_spread,1 5 22,1 5 22,1 5 22,,-0.372764568900765,False,True,G28
