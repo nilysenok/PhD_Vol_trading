@@ -58,3 +58,27 @@ python3 docs/plany/gibrid/proverka/krug54.py
 хотя бы одна граница исключает одновременное выполнение
 шести целей. Число таких границ дано в blocked_numbers.
 Круг 54 отражён среди открытий отдельно от кандидатов.
+
+## Круги 55–59
+
+В 55 и 56 подтверждены по 3 760 215 значений, 108 парных
+сравнений и 58 строк PLANKI_G004.csv, включая направление
+разницы потерь. По К60 воспроизведены 18 границ и 306
+оценок по бумагам. Оценки по общим весам в кругах 58 и 59
+проверены на вершинах симплекса, на случайных весах,
+на одинаковых прогнозах и панелях с пропусками дат.
+При первом тесте синтетических данных матричное умножение
+выдавало предупреждения о переполнении. Прямое суммирование
+произведений прошло с предупреждениями как ошибками.
+
+```sh
+python3 docs/plany/gibrid/proverka/krugi55_56.py
+python3 docs/plany/gibrid/proverka/krugi55_56.py --gates
+python3 docs/plany/gibrid/proverka/krug36_38_bench_audit.py 55 56
+python3 -m models_v2.gl3v.gibrid.planki_g004 --check
+python3 -m models_v2.gl3v.gibrid.krug57 --check
+python3 docs/plany/gibrid/proverka/krug57.py
+python3 -m models_v2.gl3v.gibrid.krug58_59 58 --check
+python3 -m models_v2.gl3v.gibrid.krug58_59 59 --check
+python3 -m pytest -q -W error tests/gl3v_gibrid/test_krug58_bounds.py
+```
