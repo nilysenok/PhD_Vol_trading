@@ -1,0 +1,4 @@
+pravilo,bad_full,bad_test,bad_control,diagnostic_only
+H38_SIGN,5 22,22,1,True
+H38_TAIL,5 22,22,1,True
+H38_CROSS,5 22,22,1,True
