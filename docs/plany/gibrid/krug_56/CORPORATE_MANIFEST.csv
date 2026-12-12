@@ -1,0 +1,3 @@
+ticker,date,factor,status,source,sha256_normalized
+IRAO,2015-01-20,100.0,applied,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/data/corporate_actions.csv,31cfc8e9729b334ea2f270ffffb3d006af12b1a393ae367843e6520a9e1ad8bb
+VTBR,2024-07-15,1.0,provider_adjusted,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/data/corporate_actions.csv,31cfc8e9729b334ea2f270ffffb3d006af12b1a393ae367843e6520a9e1ad8bb
