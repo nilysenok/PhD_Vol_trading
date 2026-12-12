@@ -217,3 +217,9 @@ finalfreeze. Public125неоткрыто,126этимнеразрешено. Coun
 authprepass76d1b1ac…EXIT0 baseline6137+rawstats1246exact. ONEexactCpassrow
 добавленпослеauthprepass;сначалаcommit/freeze,потомодноpublic126.
 Числооткрытийещё125,попыток2681,N2808. Цельещёне достигнута.
+
+12.12.2026,итог45:126actual49903exit0 проверен92ea689a…ownrepeatexact,
+postproof/CHECK/reportPASS. Cповторил122(Ш1.063/дохкал18.20941/DD−9.63471/
+WR51.80588),Aхуже,Bnone. OTCHET45persistent,best1227of8,мера.755015%.
+Counts2681attempts/126numbered+2views/N2809/sign110141. Круг45закрыт,
+работапоТ009продолжается:46триидеиqualitypricephase,scienceдоcode/count.

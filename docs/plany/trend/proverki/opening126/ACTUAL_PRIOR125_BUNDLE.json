@@ -1,0 +1,39 @@
+{
+  "status": "PARENT_REVIEWED_125",
+  "full_manifest_sha256": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+  "committed_head": "d2b77b676f1343371faf7dcba953425958be2d6e",
+  "preopen_manifest": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening125/pre_open125_manifest.json",
+    "sha256": "2c0af42407c1f9157a0a0131de436f83aaecf78689674989e127b4edc8d335fb"
+  },
+  "postproof": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening125/post_open125_proof.json",
+    "sha256": "d7ea3e3eb66c7d0532778a46c59bcec76d1288b28a998797faae7d119dcc11a4"
+  },
+  "oracle": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening125/own/parent_result.json",
+    "sha256": "32d8f2ea4809a3fceddbde6acfb89269814d9c6a76ef8d5e388a0409c285b63f"
+  },
+  "report": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/report125/result.json",
+    "sha256": "b38ef1850010c88bcd12afd14fc6bd2d326e22bdc6676f2e902b16b67438f0e1"
+  },
+  "check": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/opening125/check125.log",
+    "sha256": "13f9d0ce5b22531ca746ec04a29c0119c96456f744e5af396f5800bd3b540760"
+  },
+  "manual_after_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES45.md": "4f1f815d526e0b6714c52c24b08b9ec3fb37a4f121ea0686736da6321ca06f3d",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": "3bf5896bb39f42b765e64de335d8a9b2017035c2157985863329150069a18de3",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": "630c59ae48364fabe8ca76138fd5bca675777c6533717f967ff593bb9607dfd0",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md": "1aaeeb68af3a3c8df91f854631171efd3b716ff3413b33e442fd72f91e672461"
+  },
+  "saved125_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu.parquet": "32973eef36da693eec26bed6c117a0b31acf546e1ee3df2a20cdbd3bcfdb386c",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50.parquet": "95eebeb98de88fcad3a68b6388287e89722697109bd003f1e00ebb5a98287445",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.zach.parquet": "e0d4f93a6f1c7c4b6c11cb0d9ee4752c59d05148efdd85bb19a947471b5b43f3",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.parquet": "c302ae6cdb5b90bb44568cdbf55617db883523803b3e7ef70134bb71d873b081",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.zach.parquet": "018df69a9c1e40ebb9170c7e323f8717d9d084dbd8e862e7c484e9d11a8dca9f",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/125/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.parquet": "5b6ee7b095ef061165ec9d299c5231dc4efd24c0a2512646c1a8db1f5e77e742"
+  }
+}

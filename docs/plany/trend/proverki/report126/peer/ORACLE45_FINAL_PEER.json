@@ -1,0 +1,31 @@
+{
+  "status": "PASS_SOURCE_AND_SYNTHETIC_READY_FOR_PARENT_POSTFULL_SEAL",
+  "manifest_sha256": {
+    "125": "3f53a29b31d352799689d8303050eeecdde55528904ea105fed48936668322ee",
+    "126": "9311bfa9014bec372f96a4596c8fa81da40d46bab0e2b431c5441d709559a826"
+  },
+  "wrapper_sha256": {
+    "125": "fc50438c1347be7b52e1135fb1d52ad810ae2143a8ca6e8a5af96b1938a63574",
+    "126": "3be588542e6839b6cca572da997e71c633985242d4770d9e3843cb6d14f7d701"
+  },
+  "helper_sha256": "34077ac9da82b7a62c6c072ab4814249243800bc97018c77b54f450961648c0c",
+  "pins_verified": {
+    "125": 376,
+    "126": 376
+  },
+  "tests": "226 passed in 2.44s =80 guard+12 fakegit+2 independent mutations+132 aggregate fields",
+  "test_log_sha256": "266c8da6e13772be1888d3c590807d564b70b5676dba6db711dc4f965c358c88",
+  "scopes": [
+    "Actual successful full45 required before seal",
+    "Actual committed fullproof/source/data required",
+    "No HEAD autoalign",
+    "Only five lifecycle paths from explicit sealed base",
+    "126 requires separate committed finite nonwinning125 proof",
+    "seal/fullmanifest/fullterminal/prior125 refs pinned through numeric run"
+  ],
+  "actual_seals_created": 0,
+  "market_reads": 0,
+  "numeric_oracles_run": 0,
+  "root_writes": 0,
+  "numeric_go": false
+}

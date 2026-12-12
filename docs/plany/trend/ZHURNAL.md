@@ -950,3 +950,13 @@ actualprior125bundle2f13b46a…(committedown/report/postproof/CHECK/6series/
 все1246rawstatsпрежние. ONEexactCpassrowappended; требуетсяpasscommit и
 finalfreeze доодноразовогоpublic126. Никакихновыхfinance/sourceизменений.
 Counts2681/125+2/N2808;best1227of8. Само126ещёнеоткрывалось.
+
+12.12.2026:12649903exit0,time18:32:16;S4C63q75+overlap10q75 совпал122
+по6метрикам. Own4918/parent57040exit0 byteexact92ea689a…,max≤1e−12/cap1/
+futureprefix0. Savedrefresh30896/CHECK40725/C17/postproofPASS.
+Actualreport33446exit0 savedonlybest122,2681attempts/126+2views/N2809,
+sign110/141. Independentreview+guarded42filesarchive opening126/report126,
+точныйOTCHET45.md; oldscience/source/registry preserved. Круг45закрыт,
+Т009не выполнен:best1227of8/S4wr51.80588<52.2. Продолжить46,неждатьowner.
+Готовыйscience46пакет9ecf6d5f…+independentmathpeer d428fd15…PASS;
+доsource/count опубликоватьнафактическомpost126HEAD сCAP126/prefix2601.

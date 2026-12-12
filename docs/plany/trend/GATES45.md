@@ -25,6 +25,12 @@ FULL45и125результаты:6137currentpins изихточнойистори
 ONECpassrow,послеcommit/freeze→отдельныйpublic126. Доactual126/own/postproof/
 общегоreport G8круга45OPEN. Source/card/цели/mean17/историяcap123прежние.
 
+12.12.2026,actual126:allchecksCLOSED G1–G8. Public49903exit0,
+ownchild/parent92ea689a…BYTEEXACT,max≤1e−12/cap1/prefix0;CHECK40725/C17/
+postproofPASS;report12633446exit0 иindependentsavedreview exact.
+42filearchive+OTCHET45persistent. ЭтоCLOSEэтапа,нецелиТ009:
+Cповтор122,Aхуже,Bnone;best1227of8,мера.755015%. Следомпререгистрация46.
+
 Объявлено 11.12.2026 05:03:21 UTC / 08:03:21 MSK.
 ROOT44 faf665a41; registry2577/cap123; source45 только TMP.
 Все execution-гейты pending, публикация не даёт GO на модели.

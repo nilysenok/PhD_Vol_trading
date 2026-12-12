@@ -1,5 +1,28 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## 12.12.2026 — круг45 закрыт, цель7/8; дальше46
+
+126actual49903exit0,time18:32:16, C63q75+overlap10q75 совпал с122 по6метрикам.
+Own4918/parent57040exit0 BYTEEXACT92ea689a7f9927c78ff5c5d52d7b7e66bfa0c11da332b5f8ac0802ddd3a58d9d;
+max≤1e−12/cap1/futureprefix0. Refresh30896exit0/CHECK40725/C17OK,
+postproof126PASS. Report33446exit0 savedonlybest122,N2809/sign110141.
+42exactevidencefiles guardedinstalled opening126/report126 и OTCHET45.md.
+FULL45/source/tests/registry2601/historicalcap123 не менялись.
+Круг45: Aхуже, Bnone,Cповтор122. G1–G8закрытыкакэтап,Т009НЕвыполнен.
+Best122:S3.915/16.73353/−11.32706/53.15294;S4 1.063/18.20941/
+−9.63471/51.80588. ЦельS4дней52.2,мера.755015%,7of8. Попыток2681,
+126номерных+2views/N2809. Новыхоткрытий45нет.
+
+Далееобъявить46доsource/count: /tmp/trend46_design_codex/SCIENCE46_READY.md
+SHA9ecf6d5f6f67548601bd3ab729ebb2e6c49016e60dd3a99141efdd2a1de88648,
+independentSCIENCEpeer d428fd15…PASS,8knownanswers+ownmath.
+Триидеиlag-autocorr/downsidequadratic/overnight-daydisagreement,
+12dv12raw,originalphase/oldfloor51.882/sharedC02teacher/unit44.1/cap1.
+CAP46=126, prefix2601/attempts2681,actualpost126HEADфиксироватьприпубликации.
+Сначалаscience/GATES46/L79ownership/spec commit,только затемTMPsource,
+независимыетесты/owncheck. Рынки46нечитались,моделей46нет.
+Безвопросавладельцу продолжатьдо8целей;старые45пакет/код/данныесохранять.
+
 ## 12.12.2026 — authenticprepass126, до открытия
 
 125полностьюпроверен+архивирован+committedd2b77b676f1343371faf7dcba953425958be2d6e.

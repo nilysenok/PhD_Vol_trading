@@ -1,0 +1,73 @@
+"""Read-only validation of authentic, committed public125 receipts. No models."""
+import csv,hashlib,io,json,math,subprocess
+from pathlib import Path
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');DOC=ROOT/'docs/plany/trend';CEL=DOC/'cel'
+MF=Path('/tmp/trend45_full_codex/MANIFEST.json')
+MF_SHA='935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e'
+MANUAL={str(DOC/n) for n in ('PEREDACHA.md','ZHURNAL.md','GATES45.md','CIKLY.md')}
+CSV_ALLOWED={str(CEL/n) for n in ('vorota.csv','vorota_k.csv','vorota_bd.csv','vorota_dop.csv','ustoj_prosmotry.csv')}
+DOC_ALLOWED={str(DOC/n) for n in ('CEL_SVOD.md','CEL_ITOG3.md','CEL_CELI17.md')}
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
+def guard(bundle,expected_sha,current_exceptions=()):
+ assert set(current_exceptions)<=MANUAL|{str(CEL/'propuska.csv')}, 'only explicit lifecycle exceptions'
+ assert sha(bundle)==expected_sha;v=read(bundle)
+ assert v['status']=='PARENT_REVIEWED_125' and v['full_manifest_sha256']==MF_SHA==sha(MF)
+ git('merge-base','--is-ancestor',v['committed_head'],git('rev-parse','HEAD'))
+ assert not git('status','--porcelain','--untracked-files=all','--','scripts/trend','tests')
+ receipts={}
+ for key in ('preopen_manifest','postproof','oracle','report','check'):
+  x=v[key];p=Path(x['path']).resolve();assert p.is_relative_to(DOC/'proverki')
+  assert sha(p)==x['sha256'];rel=str(p.relative_to(ROOT))
+  assert git('ls-files','--',rel)==rel and not git('status','--porcelain','--',rel)
+  assert subprocess.check_output(['git','show',v['committed_head']+':'+rel],cwd=ROOT)==p.read_bytes()
+  receipts[key]=p
+ pre=read(receipts['preopen_manifest']);post=read(receipts['postproof']);oracle=read(receipts['oracle']);report=read(receipts['report'])
+ assert pre['expected_new_number']==125 and pre['opening_before']==124 and pre['historical_cap45']==123
+ assert pre['registry_rows']==2601 and pre['evidence']['full']['manifest_sha256']==MF_SHA
+ assert post['status']=='PASS' and not post['errors'] and not post['review_required']
+ assert post['manifest_sha256']==sha(receipts['preopen_manifest'])
+ assert oracle['opening']==125 and oracle['names']==pre['names']
+ expected_saved={str(CEL/'vorota/125'/(n+s)) for n in pre['names'] for s in ('.parquet','.zach.parquet')}
+ expected_saved.update(str(CEL/'vorota/125'/(n[:-3]+'.parquet')) for n in pre['names'])
+ assert set(v['saved125_sha256'])==expected_saved
+ assert {str(p) for p in (CEL/'vorota/125').rglob('*') if p.is_file()}==expected_saved
+ for p,h in v['saved125_sha256'].items():
+  rel=str(Path(p).relative_to(ROOT));assert sha(p)==h and not git('status','--porcelain','--',rel)
+  assert subprocess.check_output(['git','show',v['committed_head']+':'+rel],cwd=ROOT)==Path(p).read_bytes()
+ assert report['definition']=='original17/calendar' and report['counts']['attempts']==2681 and report['counts']['numbered_openings']==125
+ assert report['root_sha256_before']==report['root_sha256_after']
+ assert report['main']['measure']>0, '125 met all8: no further gate126'
+ assert report['compared']['125']['names']==pre['names']
+ for st in ('S3','S4'):
+  av=oracle['strategies'][st]['aggregate_saved'];values=report['compared']['125']['metrics'][st]
+  for x,k in zip(values,('sharpe','return_calendar','drawdown_mean17','win_mean17','exposure_mean17','trades_calendar')):
+   assert math.isfinite(float(x)) and math.isfinite(float(av[k])) and abs(float(x)-float(av[k]))<1e-8
+ check=receipts['check'].read_text();assert check.rstrip().endswith('OK') and 'ворота: открытий 125' in check
+ # Every changed125 CSV has the authentic old prefix/semantic/header proof.
+ records={r['path']:r for r in post['csv_checks']};baseline={};m=read(MF)
+ allowed_old_diff=MANUAL|{str(CEL/'propuska.csv')}
+ for p,h in m['protected'].items():
+  prior=pre['protected_sha256'][p]
+  assert prior==h or p in allowed_old_diff, 'unexpected pre125 deviation '+p
+  baseline[p]=prior
+ for p,r in records.items():
+  assert r['header_exact'] and r['old_semantic_rows_exact'] and r['old_byte_prefix_exact']
+  assert pre['protected_sha256'][p]==r['old_sha256']
+  if r['new_sha256']!=r['old_sha256']:assert p in CSV_ALLOWED
+  if p in baseline:baseline[p]=r['new_sha256']
+ for p in DOC_ALLOWED:
+  assert p in report['root_sha256_after'];baseline[p]=report['root_sha256_after'][p]
+ # Post125 handoff edits have exact parent-declared committed hashes, no blanket exemptions.
+ assert set(v['manual_after_sha256'])<=MANUAL
+ for p,h in v['manual_after_sha256'].items():
+  rel=str(Path(p).relative_to(ROOT));assert subprocess.check_output(['git','show',v['committed_head']+':'+rel],cwd=ROOT)==Path(p).read_bytes() or p in current_exceptions
+  baseline[p]=h
+ for p,h in baseline.items():
+  if p not in current_exceptions:assert sha(p)==h,'unauthenticated current125 baseline '+p
+ actual=list(csv.DictReader(io.StringIO((CEL/'vorota.csv').read_text())))
+ assert len(actual)==125 and [int(r['num']) for r in actual]==list(range(1,126))
+ assert [actual[-1]['s3'],actual[-1]['s4']]==pre['names']
+ assert len(list(csv.DictReader(io.StringIO((CEL/'reestr.csv').read_text()))))==2601
+ return dict(expected_current=baseline,bundle_sha256=expected_sha,postproof_sha256=sha(receipts['postproof']),oracle_sha256=sha(receipts['oracle']),report_sha256=sha(receipts['report']),saved125_sha256=v['saved125_sha256'],committed_head=v['committed_head'])
