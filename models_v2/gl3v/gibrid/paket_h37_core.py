@@ -41,7 +41,7 @@ def benchmarks(p,period,h):
         if aligned.loss.isna().any():raise ValueError('Нет потерь трёх зёрен')
         losses['LightGBM_component']=aligned.loss.to_numpy()
     for comp,label in [('lgbm','LightGBM_closed'),('xgb','XGBoost_shared')]:
-        
+
         base,stored=chtenie.zagruzit(comp,'full' if period=='extended' else period,h)
         if period=='extended':
             if comp=='xgb':
