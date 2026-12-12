@@ -1,0 +1,27 @@
+"""Exercise actual preflight past seal verification; synthetic git only."""
+import importlib.util,json,subprocess,sys,types
+from pathlib import Path
+import pytest
+B=Path(__file__).resolve().parent
+@pytest.mark.parametrize('opening',[125,126])
+def test_preflight_executes_committed_propusk_branch(tmp_path,monkeypatch,opening):
+ p=B/str(opening)/f'proverka{opening}.py';spec=importlib.util.spec_from_file_location('preflight_import_'+str(opening),p)
+ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ root=tmp_path/'repo';root.mkdir();cel=root/'cel';cel.mkdir();meta=tmp_path/'meta';meta.mkdir()
+ def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+ git('init','-q');git('config','user.email','synthetic@example.invalid');git('config','user.name','Synthetic')
+ propusk=cel/'propuska.csv';propusk.write_text('s3,s4,proveril\n'+m.S3+','+m.S4+',synthetic\n');git('add','.');git('commit','-qm','syntheticpass')
+ rf=tmp_path/'rfproof';rf.write_text('fake');seal=tmp_path/'seal';seal.write_text('fake')
+ m.ROOT=root;m.CEL=cel;m.HERE=meta
+ mf=dict(opening=opening,names=[m.S3,m.S4],checker_sources={},canonical_sources={},rf_certificate=dict(path=str(rf),sha256=m.sha(rf)),report_rate=dict(path=str(rf),sha256=m.sha(rf)))
+ (meta/'MANIFEST.json').write_text(json.dumps(mf));m.stat_inputs=lambda x:None
+ row=dict(num=str(opening),s3=m.S3,s4=m.S4);setattr(m,'opening_row',lambda flag:row)
+ monkeypatch.setitem(sys.modules,'postfull_base',types.SimpleNamespace(verify=lambda *a:dict(required=[],prior125=None,full=dict(path=str(rf),sha256=m.sha(rf),manifest_path=str(rf),manifest_sha256=m.sha(rf)))))
+ for name in (m.S3,m.S4):
+  for n in (name,name[:-3]):
+   path=cel/'vorota'/str(opening)/(n+'.parquet');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+  path=cel/name/'daily.parquet';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+ path=root/'docs/plany/trend/a_itog/stavka_dissertacii.csv';path.parent.mkdir(parents=True);path.write_bytes(b'fake')
+ for name in ('vorota.csv','vorota_k.csv'):(cel/name).write_text('fake')
+ got,pins=m.preflight(True,m.sha(meta/'MANIFEST.json'),seal,m.sha(seal))
+ assert got==row and str(propusk) in pins

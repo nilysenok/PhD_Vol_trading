@@ -1,0 +1,12 @@
+{
+  "report45.py": "a249551a87ffb70f10878df843fd8a823cce9f8fa6881486617f75cb3019498c",
+  "test_report_guards.py": "6877a1f7ab580c556de7849efdb6fa5086aebe040411f00261c4f3465a83c5c6",
+  "test_dsr_required_outputs.py": "da0b8f3f1667909ceb9aed33582da292699609349a9c2c347be2fccd3de34ab1",
+  "PLAN.md": "44c37f2f5d57d51beef7654ea95736c7be64d1c31059b839a4bcf6e5796e26f6",
+  "build_source.py": "1ec3d5bb38b949c801e954a661749cc6d7a89b21bcea3dbffbfd8e4b5fda9a03",
+  "before_dsr_fix/report45.py": "c43c85a23475b0acb66db923868f4e567df8cffed01ca3b2019a18a6e2b95d86",
+  "before_dsr_fix/SOURCE_MANIFEST.json": "682ae67012273724ed9449d6d7c6c73d9bab80a2784cac3d12ab10d65ea22f88",
+  "before_dsr_fix/red.log": "9d0785ddc2d3fd609cabd42a386151ff99c7e190436ff501604633f2dbd87adf",
+  "dsr_green.log": "3509d5176b59507965c15021f84249acb02f003635bc1542c898f4025b7a39bb",
+  "dsr_all_green.log": "47b80c025f64673b362500c0a6fc9ff327f23873bd5582176a20d2e778fb4507"
+}

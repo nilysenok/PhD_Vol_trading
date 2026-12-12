@@ -1,0 +1,45 @@
+"""Source/metadata-only preparation; NO raw-data reads or scientific imports."""
+from pathlib import Path
+import hashlib,json,subprocess,ast
+BASE=Path(__file__).resolve().parent
+OLD=Path('/tmp/trend44_gate_oracle')
+DEV=Path('/tmp/trend45_admission_codex')
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+CEL=ROOT/'docs/plany/trend/cel'
+S3='S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv'
+NAMES={125:'S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv',126:'S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'}
+SPECS={125:(42,.50,None,None,.50,3),126:(63,.75,10,.75,.50,3)}
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+for opening,s4 in NAMES.items():
+ here=BASE/str(opening);here.mkdir(exist_ok=False)
+ for name in ['own43_core.py','own43_gate_extra.py']:(here/name).write_bytes((OLD/name).read_bytes())
+ for name in ['own45_core.py','own45_metrics.py']:(here/name).write_bytes((DEV/name).read_bytes())
+ extra=(OLD/'own124_extra.py').read_text().replace('import own44_core as C44','import own45_core as C45').replace('import own44_metrics as DEV','import own45_metrics as DEV').replace('C44.','C45.')
+ extra=extra.replace('pos,_=C45.positions(mk)',f'pos,_=C45.positions(mk,{SPECS[opening]!r})')
+ (here/'own_gate_extra.py').write_text(extra)
+ wrapper=(OLD/'proverka124.py').read_text().replace('124',str(opening)).replace("S4='S4-H4-p40-m3-L-f0+ltce63q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'",f'S4={s4!r}').replace('from own'+str(opening)+'_extra import','from own_gate_extra import')
+ wrapper=wrapper.replace('def compare(result,q):\n',"""def compare(result,q):
+    for key in ('P','G','Gn','C','E'):
+        if not np.isfinite(np.asarray(result[key],dtype=float)).all():raise ValueError('Nonfinite own '+key)
+    for key in ('pos','g_close','g_next','cost','entries','scale'):
+        if not np.isfinite(q[key].to_numpy(dtype=float)).all():raise ValueError('Nonfinite saved '+key)
+    if not np.all(q.scale.to_numpy()==17/3):raise ValueError('Saved scale mismatch')
+""")
+ wrapper=wrapper.replace("        if abs(independent[key]-saved[key])>1e-10:","        if not (np.isfinite(independent[key]) and np.isfinite(saved[key])):raise ValueError('Nonfinite aggregate '+key)\n        if abs(independent[key]-saved[key])>1e-10:")
+ wrapper=wrapper.replace("            if max(diff.values())>TOL:","            if not all(np.isfinite(v) for v in diff.values()):raise ValueError('Nonfinite future difference')\n            if max(diff.values())>TOL:")
+ # Block execution before actual parent signal and authentic public row.
+ # No guessed source/data fingerprints or fake public125/126 are created.
+ (here/f'proverka{opening}.py').write_text(wrapper)
+ m=json.loads((OLD/'MANIFEST.json').read_text())
+ m.update(opening=opening,names=[S3,s4],baseline_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
+ m['allowed_committed_lifecycle_deltas']=[
+ 'docs/plany/trend/cel/propuska.csv','docs/plany/trend/PEREDACHA.md','docs/plany/trend/ZHURNAL.md','docs/plany/trend/GATES45.md','docs/plany/trend/CIKLY.md']
+ m['checker_sources']={str(p):sha(p) for p in here.glob('*.py')}
+ m['canonical_sources']={str(p):sha(p) for p in (ROOT/'scripts/trend').glob('*.py')}
+ m['expected_saved_development']={str(CEL/n/'daily.parquet'):sha(CEL/n/'daily.parquet') for n in [S3,s4]}
+ m['full44_manifest_reference']={'path':'/tmp/trend45_full_codex/MANIFEST.json','sha256':None,'terminal_success':None,'scope':'reference only pending actual full45; do not infer PASS'}
+ m['status']='SOURCE-ONLY PREPARED; execute only after corresponding actual recorded gate and parent GO'
+ m['own45_spec']=SPECS[opening]
+ (here/'MANIFEST.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+ for p in here.glob('*.py'):ast.parse(p.read_text())
+ print(opening,'wrapper',sha(here/f'proverka{opening}.py'),'manifest',sha(here/'MANIFEST.json'))

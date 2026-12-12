@@ -1,0 +1,41 @@
+{
+  "status": "EXPLICIT_SOURCE_ONLY_AMENDMENT",
+  "provenance": {
+    "kind": "EXPLICIT_IMPORT_ONLY_SOURCE_AMENDMENT_AFTER_PUBLIC125",
+    "description": "Reuses actual historical clean base. This does not certify current dirty public ROOT as clean.",
+    "old_seal": {
+      "path": "/private/tmp/trend45_gate_oracles/125/POSTFULL_BASE.json",
+      "sha256": "da4314d0f7535743a4373c2a0ea5a7cb86f7dc3f147bb7ec98cad65288028074"
+    },
+    "old_manifest": {
+      "path": "/private/tmp/trend45_gate_oracles/before_subprocess_import/125/MANIFEST.json",
+      "sha256": "3f53a29b31d352799689d8303050eeecdde55528904ea105fed48936668322ee"
+    },
+    "old_wrapper": {
+      "path": "/private/tmp/trend45_gate_oracles/before_subprocess_import/125/proverka125.py",
+      "sha256": "fc50438c1347be7b52e1135fb1d52ad810ae2143a8ca6e8a5af96b1938a63574"
+    },
+    "new_manifest": {
+      "path": "/private/tmp/trend45_gate_oracles/125/MANIFEST.json",
+      "sha256": "b2831e66fe173752cae2c5e72b6c2b5e111db4eacfd38660dec8c2484f785bc1"
+    },
+    "new_wrapper": {
+      "path": "/tmp/trend45_gate_oracles/125/proverka125.py",
+      "sha256": "3f613333bb7427c41427b1f635ae2ea8ca80c669054561e3f7a5619a24905d97"
+    },
+    "failure": {
+      "path": "/private/tmp/trend45_gate_oracles/before_subprocess_import/125/actual_run.log",
+      "sha256": "b5b5d007f88b1df39f2f9d6bfee43f1c3edb7f54c6bab89751667a39f00dfdd3"
+    },
+    "permitted_diff": "exact insertion import subprocess after import sys; no model, financial, gate, lifecycle, unit, source or input changes",
+    "historical_base_head": "8a836b3ab29574c716a86f24cc8e22c5a80ecf8f",
+    "current_head": "0709ba8a43f702e6143c9d9a861ce409b525d932",
+    "current_root_clean_claim": false,
+    "new_base_created": false,
+    "numerical_execution": false
+  },
+  "amended_seal": {
+    "path": "/tmp/trend45_gate_oracles/125/POSTFULL_BASE_IMPORT_AMENDED.json",
+    "sha256": "b16ada737f13191cab2613d8fa48f519bd5c4cd135855f6e684e15ec959c0348"
+  }
+}

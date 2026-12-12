@@ -1,0 +1,128 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_preflight_executes_committed_propusk_branch[125] _____________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-338/test_preflight_executes_commit0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1084029a0>
+opening = 125
+
+    @pytest.mark.parametrize('opening',[125,126])
+    def test_preflight_executes_committed_propusk_branch(tmp_path,monkeypatch,opening):
+     p=B/str(opening)/f'proverka{opening}.py';spec=importlib.util.spec_from_file_location('preflight_import_'+str(opening),p)
+     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+     root=tmp_path/'repo';root.mkdir();cel=root/'cel';cel.mkdir();meta=tmp_path/'meta';meta.mkdir()
+     def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+     git('init','-q');git('config','user.email','synthetic@example.invalid');git('config','user.name','Synthetic')
+     propusk=cel/'propuska.csv';propusk.write_text('s3,s4,proveril\n'+m.S3+','+m.S4+',synthetic\n');git('add','.');git('commit','-qm','syntheticpass')
+     rf=tmp_path/'rfproof';rf.write_text('fake');seal=tmp_path/'seal';seal.write_text('fake')
+     m.ROOT=root;m.CEL=cel;m.HERE=meta
+     mf=dict(opening=opening,names=[m.S3,m.S4],checker_sources={},canonical_sources={},rf_certificate=dict(path=str(rf),sha256=m.sha(rf)),report_rate=dict(path=str(rf),sha256=m.sha(rf)))
+     (meta/'MANIFEST.json').write_text(json.dumps(mf));m.stat_inputs=lambda x:None
+     row=dict(num=str(opening),s3=m.S3,s4=m.S4);setattr(m,'opening_row',lambda flag:row)
+     monkeypatch.setitem(sys.modules,'postfull_base',types.SimpleNamespace(verify=lambda *a:dict(required=[],prior125=None,full=dict(path=str(rf),sha256=m.sha(rf),manifest_path=str(rf),manifest_sha256=m.sha(rf)))))
+     for name in (m.S3,m.S4):
+      for n in (name,name[:-3]):
+       path=cel/'vorota'/str(opening)/(n+'.parquet');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+      path=cel/name/'daily.parquet';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+     path=root/'docs/plany/trend/a_itog/stavka_dissertacii.csv';path.parent.mkdir(parents=True);path.write_bytes(b'fake')
+>    got,pins=m.preflight(True,m.sha(meta/'MANIFEST.json'),seal,m.sha(seal))
+
+/tmp/trend45_gate_oracles/test_preflight_subprocess.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+opened125 = True
+manifest_sha = '3b2905efc51e991b876f18c3b012fe6912f4abb7064110a1eef929c249a0035a'
+seal_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-338/test_preflight_executes_commit0/seal')
+seal_sha = 'b5d54c39e66671c9731b9f471e585d8262cd4f54963f0c93082d8dcf334d4c78'
+
+    def preflight(opened125,manifest_sha,seal_path=None,seal_sha=None):
+        # Standard library only, no scientific imports/raw reads until all guards pass.
+        authorize(opened125)
+        if manifest_sha!=sha(HERE/'MANIFEST.json'):raise ValueError('Checker manifest mismatch')
+        m=json.loads((HERE/'MANIFEST.json').read_text())
+        if m['opening']!=125 or m['names']!=[S3,S4]:raise ValueError('Manifest cannot authorize another candidate')
+        if sha(m['rf_certificate']['path'])!=m['rf_certificate']['sha256']:raise ValueError('RF date certificate changed')
+        if sha(m['report_rate']['path'])!=m['report_rate']['sha256']:raise ValueError('Report RF changed')
+        pins={**m['checker_sources'],**m['canonical_sources']}
+        for path,digest in pins.items():
+            if sha(path)!=digest:raise ValueError('Source SHA mismatch before market IO: '+path)
+        stat_inputs(m)
+        row=opening_row(opened125)
+        import postfull_base
+        m['self_manifest_sha256']=manifest_sha
+        base=postfull_base.verify(m,ROOT,seal_path,seal_sha)
+        pins[str(Path(seal_path).resolve())]=seal_sha
+        for ref in base['required']+([base['prior125']] if base['prior125'] else []):pins[ref['path']]=ref['sha256']
+        pins[base['full']['path']]=base['full']['sha256']
+        pins[base['full']['manifest_path']]=base['full']['manifest_sha256']
+        propusk=CEL/'propuska.csv'
+        relative=str(propusk.relative_to(ROOT))
+>       committed=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT)
+E       NameError: name 'subprocess' is not defined
+
+/private/tmp/trend45_gate_oracles/125/proverka125.py:86: NameError
+____________ test_preflight_executes_committed_propusk_branch[126] _____________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-338/test_preflight_executes_commit1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108402640>
+opening = 126
+
+    @pytest.mark.parametrize('opening',[125,126])
+    def test_preflight_executes_committed_propusk_branch(tmp_path,monkeypatch,opening):
+     p=B/str(opening)/f'proverka{opening}.py';spec=importlib.util.spec_from_file_location('preflight_import_'+str(opening),p)
+     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+     root=tmp_path/'repo';root.mkdir();cel=root/'cel';cel.mkdir();meta=tmp_path/'meta';meta.mkdir()
+     def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+     git('init','-q');git('config','user.email','synthetic@example.invalid');git('config','user.name','Synthetic')
+     propusk=cel/'propuska.csv';propusk.write_text('s3,s4,proveril\n'+m.S3+','+m.S4+',synthetic\n');git('add','.');git('commit','-qm','syntheticpass')
+     rf=tmp_path/'rfproof';rf.write_text('fake');seal=tmp_path/'seal';seal.write_text('fake')
+     m.ROOT=root;m.CEL=cel;m.HERE=meta
+     mf=dict(opening=opening,names=[m.S3,m.S4],checker_sources={},canonical_sources={},rf_certificate=dict(path=str(rf),sha256=m.sha(rf)),report_rate=dict(path=str(rf),sha256=m.sha(rf)))
+     (meta/'MANIFEST.json').write_text(json.dumps(mf));m.stat_inputs=lambda x:None
+     row=dict(num=str(opening),s3=m.S3,s4=m.S4);setattr(m,'opening_row',lambda flag:row)
+     monkeypatch.setitem(sys.modules,'postfull_base',types.SimpleNamespace(verify=lambda *a:dict(required=[],prior125=None,full=dict(path=str(rf),sha256=m.sha(rf),manifest_path=str(rf),manifest_sha256=m.sha(rf)))))
+     for name in (m.S3,m.S4):
+      for n in (name,name[:-3]):
+       path=cel/'vorota'/str(opening)/(n+'.parquet');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+      path=cel/name/'daily.parquet';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+     path=root/'docs/plany/trend/a_itog/stavka_dissertacii.csv';path.parent.mkdir(parents=True);path.write_bytes(b'fake')
+>    got,pins=m.preflight(True,m.sha(meta/'MANIFEST.json'),seal,m.sha(seal))
+
+/tmp/trend45_gate_oracles/test_preflight_subprocess.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+opened126 = True
+manifest_sha = '84012b4dd93aeabd73f71f4722e872eb50b07650c05cc32032d544b96c7877e8'
+seal_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-338/test_preflight_executes_commit1/seal')
+seal_sha = 'b5d54c39e66671c9731b9f471e585d8262cd4f54963f0c93082d8dcf334d4c78'
+
+    def preflight(opened126,manifest_sha,seal_path=None,seal_sha=None):
+        # Standard library only, no scientific imports/raw reads until all guards pass.
+        authorize(opened126)
+        if manifest_sha!=sha(HERE/'MANIFEST.json'):raise ValueError('Checker manifest mismatch')
+        m=json.loads((HERE/'MANIFEST.json').read_text())
+        if m['opening']!=126 or m['names']!=[S3,S4]:raise ValueError('Manifest cannot authorize another candidate')
+        if sha(m['rf_certificate']['path'])!=m['rf_certificate']['sha256']:raise ValueError('RF date certificate changed')
+        if sha(m['report_rate']['path'])!=m['report_rate']['sha256']:raise ValueError('Report RF changed')
+        pins={**m['checker_sources'],**m['canonical_sources']}
+        for path,digest in pins.items():
+            if sha(path)!=digest:raise ValueError('Source SHA mismatch before market IO: '+path)
+        stat_inputs(m)
+        row=opening_row(opened126)
+        import postfull_base
+        m['self_manifest_sha256']=manifest_sha
+        base=postfull_base.verify(m,ROOT,seal_path,seal_sha)
+        pins[str(Path(seal_path).resolve())]=seal_sha
+        for ref in base['required']+([base['prior125']] if base['prior125'] else []):pins[ref['path']]=ref['sha256']
+        pins[base['full']['path']]=base['full']['sha256']
+        pins[base['full']['manifest_path']]=base['full']['manifest_sha256']
+        propusk=CEL/'propuska.csv'
+        relative=str(propusk.relative_to(ROOT))
+>       committed=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT)
+E       NameError: name 'subprocess' is not defined
+
+/private/tmp/trend45_gate_oracles/126/proverka126.py:86: NameError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend45_gate_oracles/test_preflight_subprocess.py::test_preflight_executes_committed_propusk_branch[125]
+FAILED ../../../../tmp/trend45_gate_oracles/test_preflight_subprocess.py::test_preflight_executes_committed_propusk_branch[126]
+2 failed in 0.17s

@@ -1,0 +1,59 @@
+F.F                                                                      [100%]
+=================================== FAILURES ===================================
+___________________ test_logical_key_accepted_and_preserved ____________________
+
+fake = ({'manifest_sha256': 'f8e7671b45edf50e16f97e56fff23780fd75735ef0990aea7fc23c063afcbb7a', 'names': ['s3', 's4'], 'openi...9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_logical_key_accepted_and_0/current/postfull_base.py'))
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_logical_key_accepted_and_0')
+
+    def test_logical_key_accepted_and_preserved(fake,tmp_path):
+     s,o,n,b,a,key,_=alias_case(fake,tmp_path)
+>    assert A.validate(s,o,n,b,a)==key
+
+/tmp/trend45_gate_oracles/test_import_alias.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oldseal = {'manifest_sha256': 'f8e7671b45edf50e16f97e56fff23780fd75735ef0990aea7fc23c063afcbb7a', 'names': ['s3', 's4'], 'openin...ogical_key_accepted_and_0/logical/proverka125.py': '695ad37599907fde8d98e2dbacfd7b0abeea2207a6208110c59aff8120b09b51'}}
+oldmf = {'canonical_sources': {}, 'checker_sources': {'/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nily...5.py': '695ad37599907fde8d98e2dbacfd7b0abeea2207a6208110c59aff8120b09b51'}, 'names': ['s3', 's4'], 'opening': 125, ...}
+newmf = {'canonical_sources': {}, 'checker_sources': {'/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nily...5.py': '20c440880a672e4a16e8ec6716418cdf27701c6e6fa93e11e962d778a068af63'}, 'names': ['s3', 's4'], 'opening': 125, ...}
+oldwrapper = b'import sys\nvalue=1\n'
+newwrapper = b'import sys\nimport subprocess\nvalue=1\n'
+
+    def validate(oldseal,oldmf,newmf,oldwrapper,newwrapper):
+     if oldseal['opening']!=125 or oldmf['opening']!=125 or newmf['opening']!=125:raise ValueError('only actual125 amendment permitted')
+     if oldseal['manifest_sha256']!=sha(OLD/'MANIFEST.json'):raise ValueError('oldmanifest is not sealed original')
+     key=str(P/'proverka125.py')
+>    if sha(OLD/'proverka125.py')!=oldmf['checker_sources'][key]:raise ValueError('beforewrapper not original')
+E    KeyError: '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_logical_key_accepted_and_0/current/proverka125.py'
+
+/tmp/trend45_gate_oracles/amend_import.py:12: KeyError
+_________________________ test_no_resolved_key_refused _________________________
+
+fake = ({'manifest_sha256': '47993ba390b68a70cd4b8ba8eee5bdc02450e095292edb98fd1d60b98169281d', 'names': ['s3', 's4'], 'openi...8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_no_resolved_key_refused0/current/postfull_base.py'))
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_no_resolved_key_refused0')
+
+    def test_no_resolved_key_refused(fake,tmp_path):
+     s,o,n,b,a,key,_=alias_case(fake,tmp_path);del o['checker_sources'][key]
+     (A.OLD/'MANIFEST.json').write_text(json.dumps(o));s['manifest_sha256']=A.sha(A.OLD/'MANIFEST.json')
+>    with pytest.raises(ValueError):A.validate(s,o,n,b,a)
+
+/tmp/trend45_gate_oracles/test_import_alias.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oldseal = {'manifest_sha256': '47993ba390b68a70cd4b8ba8eee5bdc02450e095292edb98fd1d60b98169281d', 'names': ['s3', 's4'], 'openin..._no_resolved_key_refused0/logical/proverka125.py': '695ad37599907fde8d98e2dbacfd7b0abeea2207a6208110c59aff8120b09b51'}}
+oldmf = {'canonical_sources': {}, 'checker_sources': {'/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nily...e.py': 'd74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1'}, 'names': ['s3', 's4'], 'opening': 125, ...}
+newmf = {'canonical_sources': {}, 'checker_sources': {'/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nily...5.py': '20c440880a672e4a16e8ec6716418cdf27701c6e6fa93e11e962d778a068af63'}, 'names': ['s3', 's4'], 'opening': 125, ...}
+oldwrapper = b'import sys\nvalue=1\n'
+newwrapper = b'import sys\nimport subprocess\nvalue=1\n'
+
+    def validate(oldseal,oldmf,newmf,oldwrapper,newwrapper):
+     if oldseal['opening']!=125 or oldmf['opening']!=125 or newmf['opening']!=125:raise ValueError('only actual125 amendment permitted')
+     if oldseal['manifest_sha256']!=sha(OLD/'MANIFEST.json'):raise ValueError('oldmanifest is not sealed original')
+     key=str(P/'proverka125.py')
+>    if sha(OLD/'proverka125.py')!=oldmf['checker_sources'][key]:raise ValueError('beforewrapper not original')
+E    KeyError: '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-344/test_no_resolved_key_refused0/current/proverka125.py'
+
+/tmp/trend45_gate_oracles/amend_import.py:12: KeyError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend45_gate_oracles/test_import_alias.py::test_logical_key_accepted_and_preserved
+FAILED ../../../../tmp/trend45_gate_oracles/test_import_alias.py::test_no_resolved_key_refused
+2 failed, 1 passed in 0.03s

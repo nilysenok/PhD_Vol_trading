@@ -1,0 +1,70 @@
+"""Synthetic stdlib/git seal fixtures only; no real ROOT or numeric execution."""
+import importlib.util,json,subprocess
+from pathlib import Path
+import pytest
+spec=importlib.util.spec_from_file_location('seal_under_test',Path(__file__).with_name('postfull_base.py'))
+S=importlib.util.module_from_spec(spec);spec.loader.exec_module(S)
+
+def git(root,*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+def save(p,d):p.write_text(json.dumps(d));return S.sha(p)
+
+@pytest.fixture
+def fake(tmp_path):
+ root=tmp_path/'repo';root.mkdir();git(root,'init','-q');git(root,'config','user.email','synthetic@example.invalid');git(root,'config','user.name','Synthetic')
+ code=root/'source.py';code.write_text('pass\n');proof=root/'full.json';extra=root/'admit.json';extra.write_text('{}')
+ mf=tmp_path/'fullmanifest.json';mh=save(mf,dict(expected_original_tests=17,expected_existing_skips=4))
+ term=tmp_path/'terminal.json';t=dict(manifest_sha256=mh,total_tests=17,expected_tests=17,actual_returncodes=[0]*3,phase_status=['finished']*3,failures=0,errors=0,skipped=4)
+ for k in ('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact'):t[k]=True
+ th=save(term,t);proof.write_bytes(term.read_bytes());git(root,'add','.');git(root,'commit','-qm','synthetic base')
+ m=dict(opening=125,names=['s3','s4a'],self_manifest_sha256='fake-self-SHA',checker_sources={},canonical_sources={str(code):S.sha(code)},allowed_committed_lifecycle_deltas=['manual.md'],postfull_contract=dict(root=str(root),manifest_path=str(mf),manifest_sha256=mh,terminal_path=str(term),required_committed_paths=['admit.json'],prior125_names=['s3','s4a']))
+ return dict(m=m,root=root,head=git(root,'rev-parse','HEAD'),term=term,th=th,out=tmp_path/'seal.json',proof=proof)
+
+def create(f,**kw):return S.create(f['m'],f['root'],f['head'],f['term'],f['th'],f['out'],f['proof'],f['th'],**kw)
+
+def test_missing_seal(fake):
+ with pytest.raises(ValueError):S.verify(fake['m'],fake['root'],None,None)
+
+def test_unfinished_full(fake):
+ d=json.loads(fake['term'].read_text());d['success']=False;fake['th']=save(fake['term'],d)
+ with pytest.raises(ValueError):create(fake)
+
+def test_nonzero_full(fake):
+ d=json.loads(fake['term'].read_text());d['actual_returncodes']=[0,1,0];fake['th']=save(fake['term'],d)
+ with pytest.raises(ValueError):create(fake)
+
+def test_missing_full(fake):
+ fake['term'].unlink()
+ with pytest.raises(FileNotFoundError):create(fake)
+
+def test_mutable_base_refused(fake):
+ (fake['root']/'source.py').write_text('changed')
+ with pytest.raises(ValueError):create(fake)
+
+def test_moving_head_no_autoalign(fake):
+ (fake['root']/'manual.md').write_text('metadata');git(fake['root'],'add','.');git(fake['root'],'commit','-qm','advance')
+ with pytest.raises(ValueError):create(fake)
+
+def test_actual_fullproof_commit_required(fake):
+ with pytest.raises(ValueError):S.create(fake['m'],fake['root'],fake['head'],fake['term'],fake['th'],fake['out'])
+
+def test_seal_success_and_narrow_lifecycle(fake):
+ create(fake);digest=S.sha(fake['out']);S.verify(fake['m'],fake['root'],fake['out'],digest)
+ (fake['root']/'manual.md').write_text('metadata');git(fake['root'],'add','.');git(fake['root'],'commit','-qm','allowed metadata')
+ S.verify(fake['m'],fake['root'],fake['out'],digest)
+
+def test_unapproved_lifecycle_commit(fake):
+ create(fake);digest=S.sha(fake['out']);(fake['root']/'other.md').write_text('metadata');git(fake['root'],'add','.');git(fake['root'],'commit','-qm','other')
+ with pytest.raises(ValueError):S.verify(fake['m'],fake['root'],fake['out'],digest)
+
+def test_wrong_seal_sha(fake):
+ create(fake)
+ with pytest.raises(ValueError):S.verify(fake['m'],fake['root'],fake['out'],'fake')
+
+def test_126_requires_committed_nonwinning125(fake):
+ fake['m']['opening']=126;fake['m']['names']=['s3','s4c']
+ with pytest.raises(ValueError):create(fake)
+
+def test_126_refuses_victory125(fake):
+ fake['m']['opening']=126;fake['m']['names']=['s3','s4c'];p=fake['root']/'125.json';h=save(p,dict(opening=125,names=['s3','s4a'],pair_mean17=0))
+ git(fake['root'],'add','.');git(fake['root'],'commit','-qm','winning125');fake['head']=git(fake['root'],'rev-parse','HEAD')
+ with pytest.raises(ValueError):create(fake,prior125=p,prior125_sha=h)

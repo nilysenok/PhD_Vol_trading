@@ -1,0 +1,30 @@
+"""Fake metadata/source amendment checks, no actual seal execution."""
+import importlib.util,json,copy
+from pathlib import Path
+import pytest
+spec=importlib.util.spec_from_file_location('amend_under_test',Path(__file__).with_name('amend_import.py'))
+A=importlib.util.module_from_spec(spec);spec.loader.exec_module(A)
+@pytest.fixture
+def fake(tmp_path,monkeypatch):
+ p=tmp_path/'current';p.mkdir();old=tmp_path/'old';old.mkdir();monkeypatch.setattr(A,'P',p);monkeypatch.setattr(A,'OLD',old)
+ before=b'import sys\nvalue=1\n';after=b'import sys\nimport subprocess\nvalue=1\n';(old/'proverka125.py').write_bytes(before);(p/'proverka125.py').write_bytes(after)
+ helper=p/'postfull_base.py';helper.write_text('pass')
+ key=str(p/'proverka125.py');om=dict(opening=125,names=['s3','s4'],checker_sources={key:A.sha(old/'proverka125.py'),str(helper):A.sha(helper)},canonical_sources={},other='unchanged')
+ (old/'MANIFEST.json').write_text(json.dumps(om));nm=copy.deepcopy(om);nm['checker_sources'][key]=A.sha(p/'proverka125.py')
+ seal=dict(opening=125,names=om['names'],manifest_sha256=A.sha(old/'MANIFEST.json'),sources=om['checker_sources'])
+ return seal,om,nm,before,after,helper
+
+def test_exact_import_only_accepts(fake):
+ s,o,n,b,a,_=fake;assert A.validate(s,o,n,b,a).endswith('proverka125.py')
+def test_extra_financial_edit_refused(fake):
+ s,o,n,b,a,_=fake
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a+b'factor=2\n')
+def test_broader_manifest_edit_refused(fake):
+ s,o,n,b,a,_=fake;n['other']='changed'
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a)
+def test_other_source_edit_refused(fake):
+ s,o,n,b,a,h=fake;h.write_text('changed')
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a)
+def test_old_manifest_seal_mismatch_refused(fake):
+ s,o,n,b,a,_=fake;s['manifest_sha256']='fake'
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a)

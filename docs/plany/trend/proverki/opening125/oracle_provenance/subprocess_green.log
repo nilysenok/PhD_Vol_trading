@@ -1,0 +1,105 @@
+FF...................................................................... [ 75%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_preflight_executes_committed_propusk_branch[125] _____________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d7f4ee0>
+opening = 125
+
+    @pytest.mark.parametrize('opening',[125,126])
+    def test_preflight_executes_committed_propusk_branch(tmp_path,monkeypatch,opening):
+     p=B/str(opening)/f'proverka{opening}.py';spec=importlib.util.spec_from_file_location('preflight_import_'+str(opening),p)
+     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+     root=tmp_path/'repo';root.mkdir();cel=root/'cel';cel.mkdir();meta=tmp_path/'meta';meta.mkdir()
+     def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+     git('init','-q');git('config','user.email','synthetic@example.invalid');git('config','user.name','Synthetic')
+     propusk=cel/'propuska.csv';propusk.write_text('s3,s4,proveril\n'+m.S3+','+m.S4+',synthetic\n');git('add','.');git('commit','-qm','syntheticpass')
+     rf=tmp_path/'rfproof';rf.write_text('fake');seal=tmp_path/'seal';seal.write_text('fake')
+     m.ROOT=root;m.CEL=cel;m.HERE=meta
+     mf=dict(opening=opening,names=[m.S3,m.S4],checker_sources={},canonical_sources={},rf_certificate=dict(path=str(rf),sha256=m.sha(rf)),report_rate=dict(path=str(rf),sha256=m.sha(rf)))
+     (meta/'MANIFEST.json').write_text(json.dumps(mf));m.stat_inputs=lambda x:None
+     row=dict(num=str(opening),s3=m.S3,s4=m.S4);setattr(m,'opening_row',lambda flag:row)
+     monkeypatch.setitem(sys.modules,'postfull_base',types.SimpleNamespace(verify=lambda *a:dict(required=[],prior125=None,full=dict(path=str(rf),sha256=m.sha(rf),manifest_path=str(rf),manifest_sha256=m.sha(rf)))))
+     for name in (m.S3,m.S4):
+      for n in (name,name[:-3]):
+       path=cel/'vorota'/str(opening)/(n+'.parquet');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+      path=cel/name/'daily.parquet';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+     path=root/'docs/plany/trend/a_itog/stavka_dissertacii.csv';path.parent.mkdir(parents=True);path.write_bytes(b'fake')
+>    got,pins=m.preflight(True,m.sha(meta/'MANIFEST.json'),seal,m.sha(seal))
+
+/tmp/trend45_gate_oracles/test_preflight_subprocess.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend45_gate_oracles/125/proverka125.py:97: in preflight
+    pins[str(p)]=sha(p)
+/private/tmp/trend45_gate_oracles/125/proverka125.py:30: in sha
+    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1249: in read_bytes
+    with self.open(mode='rb') as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit0/repo/cel/vorota.csv')
+name = '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit0/repo/cel/vorota.csv'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit0/repo/cel/vorota.csv'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+____________ test_preflight_executes_committed_propusk_branch[126] _____________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d7f4250>
+opening = 126
+
+    @pytest.mark.parametrize('opening',[125,126])
+    def test_preflight_executes_committed_propusk_branch(tmp_path,monkeypatch,opening):
+     p=B/str(opening)/f'proverka{opening}.py';spec=importlib.util.spec_from_file_location('preflight_import_'+str(opening),p)
+     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+     root=tmp_path/'repo';root.mkdir();cel=root/'cel';cel.mkdir();meta=tmp_path/'meta';meta.mkdir()
+     def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+     git('init','-q');git('config','user.email','synthetic@example.invalid');git('config','user.name','Synthetic')
+     propusk=cel/'propuska.csv';propusk.write_text('s3,s4,proveril\n'+m.S3+','+m.S4+',synthetic\n');git('add','.');git('commit','-qm','syntheticpass')
+     rf=tmp_path/'rfproof';rf.write_text('fake');seal=tmp_path/'seal';seal.write_text('fake')
+     m.ROOT=root;m.CEL=cel;m.HERE=meta
+     mf=dict(opening=opening,names=[m.S3,m.S4],checker_sources={},canonical_sources={},rf_certificate=dict(path=str(rf),sha256=m.sha(rf)),report_rate=dict(path=str(rf),sha256=m.sha(rf)))
+     (meta/'MANIFEST.json').write_text(json.dumps(mf));m.stat_inputs=lambda x:None
+     row=dict(num=str(opening),s3=m.S3,s4=m.S4);setattr(m,'opening_row',lambda flag:row)
+     monkeypatch.setitem(sys.modules,'postfull_base',types.SimpleNamespace(verify=lambda *a:dict(required=[],prior125=None,full=dict(path=str(rf),sha256=m.sha(rf),manifest_path=str(rf),manifest_sha256=m.sha(rf)))))
+     for name in (m.S3,m.S4):
+      for n in (name,name[:-3]):
+       path=cel/'vorota'/str(opening)/(n+'.parquet');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+      path=cel/name/'daily.parquet';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'fake')
+     path=root/'docs/plany/trend/a_itog/stavka_dissertacii.csv';path.parent.mkdir(parents=True);path.write_bytes(b'fake')
+>    got,pins=m.preflight(True,m.sha(meta/'MANIFEST.json'),seal,m.sha(seal))
+
+/tmp/trend45_gate_oracles/test_preflight_subprocess.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/trend45_gate_oracles/126/proverka126.py:97: in preflight
+    pins[str(p)]=sha(p)
+/private/tmp/trend45_gate_oracles/126/proverka126.py:30: in sha
+    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1249: in read_bytes
+    with self.open(mode='rb') as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit1/repo/cel/vorota.csv')
+name = '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit1/repo/cel/vorota.csv'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-339/test_preflight_executes_commit1/repo/cel/vorota.csv'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend45_gate_oracles/test_preflight_subprocess.py::test_preflight_executes_committed_propusk_branch[125]
+FAILED ../../../../tmp/trend45_gate_oracles/test_preflight_subprocess.py::test_preflight_executes_committed_propusk_branch[126]
+2 failed, 94 passed in 2.36s

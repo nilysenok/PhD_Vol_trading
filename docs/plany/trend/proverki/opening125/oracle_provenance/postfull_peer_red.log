@@ -1,0 +1,28 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_untracked_source_refused_before_seal ___________________
+
+fake = {'head': '762675931e4ffcafcb27939983910ffb9cbe5908', 'm': {'allowed_committed_lifecycle_deltas': ['manual.md'], 'canon.../9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-332/test_untracked_source_refused_0/repo/full.json'), ...}
+
+    def test_untracked_source_refused_before_seal(fake):
+     (fake['root']/'injected.py').write_text('pass\n')
+>    with pytest.raises(ValueError):create(fake)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_postfull_peer_extra.py:9: Failed
+_______________________ test_126_nonfinite_prior_refused _______________________
+
+fake = {'head': 'c73517e65ee4104ea52d09ceebc28ba6865de71e', 'm': {'allowed_committed_lifecycle_deltas': ['manual.md'], 'canon.../9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-332/test_126_nonfinite_prior_refus0/repo/full.json'), ...}
+
+    def test_126_nonfinite_prior_refused(fake):
+     fake['m']['opening']=126;fake['m']['names']=['s3','s4c']
+     p=fake['root']/'125.json';h=save(p,dict(opening=125,names=['s3','s4a'],pair_mean17=float('inf')))
+     git(fake['root'],'add','.');git(fake['root'],'commit','-qm','nonfinite125');fake['head']=git(fake['root'],'rev-parse','HEAD')
+>    with pytest.raises(ValueError):create(fake,prior125=p,prior125_sha=h)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_postfull_peer_extra.py:15: Failed
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend45_runtime_codex/test_postfull_peer_extra.py::test_untracked_source_refused_before_seal
+FAILED ../../../../tmp/trend45_runtime_codex/test_postfull_peer_extra.py::test_126_nonfinite_prior_refused
+2 failed in 0.29s

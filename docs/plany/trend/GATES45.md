@@ -12,6 +12,13 @@ G8 OPEN до actualpublic125/ownoracle/postproof/report. Authenticprepass
 Нужны passcommit→finalfreeze→отдельныйpublicGO.126этимнеразрешено.
 Новые результаты45 на периоде целей неизвестны; best1227/8,непобеда.
 
+Уточнениепослеactual125:1252936exit0,ownchild/parent32d8f2ea…exact,
+postproofd7ea3e3e…PASS,report125savedbest122,всёархивировано.
+G8для125 CLOSED,самкруг45ещёOPEN доотдельногоC126 иобщегоотчёта.
+125мера4.766734% (49.71176orig17),best122.755015%/7of8. Победынет.
+Import-onlyprivatecheckerrepair не менял productionROOT/full45;
+authenticoldseal сохранён, derivedsourceamendment архивирован.
+
 Объявлено 11.12.2026 05:03:21 UTC / 08:03:21 MSK.
 ROOT44 faf665a41; registry2577/cap123; source45 только TMP.
 Все execution-гейты pending, публикация не даёт GO на модели.

@@ -1,0 +1,30 @@
+"""Actual logical symlink key versus physically-resolved checker directory."""
+from pathlib import Path
+import copy,json
+import pytest
+from test_import_amendment import A,fake
+
+def alias_case(fake,tmp_path):
+ s,o,n,b,a,_=fake;p=A.P
+ logical=tmp_path/'logical';logical.symlink_to(p,target_is_directory=True)
+ oldkey=str(p/'proverka125.py');key=str(logical/'proverka125.py')
+ o['checker_sources'][key]=o['checker_sources'].pop(oldkey)
+ n['checker_sources'][key]=n['checker_sources'].pop(oldkey)
+ (A.OLD/'MANIFEST.json').write_text(json.dumps(o));s['manifest_sha256']=A.sha(A.OLD/'MANIFEST.json');s['sources']=copy.deepcopy(o['checker_sources'])
+ return s,o,n,b,a,key,oldkey
+
+def test_logical_key_accepted_and_preserved(fake,tmp_path):
+ s,o,n,b,a,key,_=alias_case(fake,tmp_path)
+ assert A.validate(s,o,n,b,a)==key
+ assert key in n['checker_sources'] and key in s['sources']
+
+def test_duplicate_logical_physical_keys_refused(fake,tmp_path):
+ s,o,n,b,a,key,oldkey=alias_case(fake,tmp_path)
+ o['checker_sources'][oldkey]=o['checker_sources'][key];n['checker_sources'][oldkey]=n['checker_sources'][key]
+ (A.OLD/'MANIFEST.json').write_text(json.dumps(o));s['manifest_sha256']=A.sha(A.OLD/'MANIFEST.json');s['sources']=copy.deepcopy(o['checker_sources'])
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a)
+
+def test_no_resolved_key_refused(fake,tmp_path):
+ s,o,n,b,a,key,_=alias_case(fake,tmp_path);del o['checker_sources'][key]
+ (A.OLD/'MANIFEST.json').write_text(json.dumps(o));s['manifest_sha256']=A.sha(A.OLD/'MANIFEST.json')
+ with pytest.raises(ValueError):A.validate(s,o,n,b,a)

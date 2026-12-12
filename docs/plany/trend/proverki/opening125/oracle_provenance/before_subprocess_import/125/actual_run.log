@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/trend45_gate_oracles/125/proverka125.py", line 343, in <module>
+    a=p.parse_args();run(a.output,a.opened125,a.manifest_sha,a.postfull_seal,a.postfull_seal_sha)
+  File "/tmp/trend45_gate_oracles/125/proverka125.py", line 272, in run
+    row,pins=preflight(opened125,manifest_sha,seal_path,seal_sha)
+  File "/tmp/trend45_gate_oracles/125/proverka125.py", line 86, in preflight
+    committed=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT)
+NameError: name 'subprocess' is not defined

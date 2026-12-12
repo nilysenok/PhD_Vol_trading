@@ -1,5 +1,24 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## 12.12.2026 — открытие125 проверено, следующий C126
+
+Actual125parent2936exit0,18:14:38MSK. S4A42q50:Ш1.115,дохкал16.89706%,
+DD−9.26529%,дниmean1749.71176%;мера4.766734%,хужеbest122(0.755015%).
+S3прежняя. ЦельНЕдостигнута; legacyactive0невыдаватьзаoriginal17.
+Refresh74730exit0:CHECK125OK/C17OK/postproofd7ea3e3e…PASS безизменений
+старыхseries/CSV/научногокода. Own125child94258/parent73043exit0,
+BYTEEXACT32d8f2ea4809a3fceddbde6acfb89269814d9c6a76ef8d5e388a0409c285b63f;
+P/G/Gnext/C/E/M/scale≤1e−12,веса≤1,futureprefix0.
+Savedreport12581734exit0 independentlychecked:best122,2681attempts,
+125numbered+2views/N2808,sign109/140. Пути proverki/opening125 и report125.
+ЧастныйcheckerисправленONLYimportsubprocess;oldsealнепереписан,
+explicitderivedamend b16ada… сохраняетфактическуюбазу8a836b/fullrefs.
+Mac/tmpaliasmetadatafix106GREEN; финансоваялогикаROOTне менялась,
+full45неперезапускался. ПредрыночныеотказыNameError/aliasнеподмененыуспехом.
+Теперьследующийзаранеевыбранный C63q75+overlap10q75,только после
+отдельного126prepass/passcommit/freeze. Новый126 ещёНЕоткрыт.
+Source/tests/card/registry2601 и historicalcap45=123 остаютсяпрежними.
+
 ## 12.12.2026 — FULL45 завершён, пропуск125 до открытия
 
 Actual54123exit0:2102passed/4прежнихskip,2106unique/100files,3actualcodes0,

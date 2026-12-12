@@ -1,0 +1,58 @@
+"""Explicit exclusive import-only checker amendment; NEVER creates a new base."""
+import argparse,copy,hashlib,importlib.util,json,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+P=HERE/'125';OLD=HERE/'before_subprocess_import/125'
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def validate(oldseal,oldmf,newmf,oldwrapper,newwrapper):
+ if oldseal['opening']!=125 or oldmf['opening']!=125 or newmf['opening']!=125:raise ValueError('only actual125 amendment permitted')
+ if oldseal['manifest_sha256']!=sha(OLD/'MANIFEST.json'):raise ValueError('oldmanifest is not sealed original')
+ key=str(P/'proverka125.py')
+ if sha(OLD/'proverka125.py')!=oldmf['checker_sources'][key]:raise ValueError('beforewrapper not original')
+ if oldwrapper.count(b'import sys\n')!=1 or newwrapper!=oldwrapper.replace(b'import sys\n',b'import sys\nimport subprocess\n',1):raise ValueError('not exact stdlib import-only change')
+ expected=copy.deepcopy(oldmf);expected['checker_sources'][key]=hashlib.sha256(newwrapper).hexdigest()
+ if newmf!=expected:raise ValueError('manifest changed beyond wrapper SHA')
+ if oldseal['sources']!={**oldmf['checker_sources'],**oldmf['canonical_sources']}:raise ValueError('oldsource contract mismatch')
+ for path,h in oldseal['sources'].items():
+  if path!=key and sha(path)!=h:raise ValueError('other source changed: '+path)
+ if oldseal['names']!=newmf['names'] or oldseal['opening']!=newmf['opening']:raise ValueError('pair changed')
+ return key
+
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--go',action='store_true');ap.add_argument('--old-seal-sha',required=True);ap.add_argument('--new-manifest-sha',required=True);ap.add_argument('--output',required=True);ap.add_argument('--receipt',required=True);a=ap.parse_args()
+ if not a.go:raise PermissionError('explicit parent amendment GO required')
+ output=Path(a.output);receipt=Path(a.receipt)
+ if output.exists() or receipt.exists():raise FileExistsError('amendment outputs must be exclusive')
+ if not output.resolve().is_relative_to(P.resolve()) or not receipt.resolve().is_relative_to(P.resolve()):raise ValueError('isolated125 outputs required')
+ original=P/'POSTFULL_BASE.json'
+ if sha(original)!=a.old_seal_sha or sha(OLD/'POSTFULL_BASE.json')!=a.old_seal_sha:raise ValueError('original seal changed')
+ if sha(P/'MANIFEST.json')!=a.new_manifest_sha:raise ValueError('newmanifest changed')
+ os=json.loads(original.read_text());om=json.loads((OLD/'MANIFEST.json').read_text());nm=json.loads((P/'MANIFEST.json').read_text())
+ key=validate(os,om,nm,(OLD/'proverka125.py').read_bytes(),(P/'proverka125.py').read_bytes())
+ spec=importlib.util.spec_from_file_location('fixed_postfull',P/'postfull_base.py');helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+ helper.terminal_ok(nm,os['full']['path'],os['full']['sha256'])
+ subprocess.check_call(['git','merge-base','--is-ancestor',os['base_head'],'HEAD'],cwd=ROOT)
+ changed=subprocess.check_output(['git','diff','--name-only',os['base_head'],'HEAD'],cwd=ROOT,text=True).splitlines()
+ if not set(changed)<=set(nm['allowed_committed_lifecycle_deltas']):raise ValueError('unexpected commits after old clean base')
+ for ref in os['required']+([os['prior125']] if os['prior125'] else []):
+  if sha(ref['path'])!=ref['sha256']:raise ValueError('oldproof changed')
+ fail=OLD/'actual_run.log'
+ if "NameError: name 'subprocess' is not defined" not in fail.read_text():raise ValueError('actual failure evidence missing')
+ provenance=dict(kind='EXPLICIT_IMPORT_ONLY_SOURCE_AMENDMENT_AFTER_PUBLIC125',
+  description='Reuses actual historical clean base. This does not certify current dirty public ROOT as clean.',
+  old_seal=dict(path=str(original),sha256=a.old_seal_sha),old_manifest=dict(path=str(OLD/'MANIFEST.json'),sha256=sha(OLD/'MANIFEST.json')),
+  old_wrapper=dict(path=str(OLD/'proverka125.py'),sha256=sha(OLD/'proverka125.py')),new_manifest=dict(path=str(P/'MANIFEST.json'),sha256=a.new_manifest_sha),
+  new_wrapper=dict(path=key,sha256=sha(key)),failure=dict(path=str(fail),sha256=sha(fail)),
+  permitted_diff='exact insertion import subprocess after import sys; no model, financial, gate, lifecycle, unit, source or input changes',
+  historical_base_head=os['base_head'],current_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+  current_root_clean_claim=False,new_base_created=False,numerical_execution=False)
+ new=copy.deepcopy(os);new['manifest_sha256']=a.new_manifest_sha;new['sources'][key]=sha(key);new['source_only_amendment']=provenance
+ for name in ('base_head','full','required','prior125','names','opening','kind'):
+  if new[name]!=os[name]:raise ValueError('historical seal field changed')
+ raw=(json.dumps(new,ensure_ascii=False,indent=2)+'\n').encode()
+ rec=dict(status='EXPLICIT_SOURCE_ONLY_AMENDMENT',provenance=provenance,amended_seal=dict(path=str(output),sha256=hashlib.sha256(raw).hexdigest()))
+ with output.open('xb') as f:f.write(raw)
+ with receipt.open('x') as f:f.write(json.dumps(rec,ensure_ascii=False,indent=2)+'\n')
+ print('AMENDED_SEAL_SHA',sha(output),'RECEIPT_SHA',sha(receipt))
+if __name__=='__main__':main()

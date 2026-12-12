@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SAVED125_REVIEW",
+  "own_result_sha256": "32d8f2ea4809a3fceddbde6acfb89269814d9c6a76ef8d5e388a0409c285b63f",
+  "postproof_sha256": "d7ea3e3eb66c7d0532778a46c59bcec76d1288b28a998797faae7d119dcc11a4",
+  "report_sha256": "b38ef1850010c88bcd12afd14fc6bd2d326e22bdc6676f2e902b16b67438f0e1",
+  "best": 122,
+  "attempts": 2681,
+  "opens": 125,
+  "views": 2,
+  "Nall": 2808,
+  "sign": [
+    109,
+    140
+  ],
+  "ROOT_writes": 0,
+  "models": 0,
+  "price_reads": 0
+}

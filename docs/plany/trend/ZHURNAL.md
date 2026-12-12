@@ -928,3 +928,17 @@ Archiveinstall первый раз отказал доwrites без обязат
 Authentic prepass12566edd77c… записан ДО правок этих4manualdocs и пропуска.
 Exact ONEA42q50 row appended; далееpasscommit/finalfreeze/одноpublic125,
 не126. Counts2681/124+2views/N2807; best1227/8, цели ещё не достигнуты.
+
+12.12.2026:125actual2936exit0,time18:14:38;S4A42q50 1.115/16.89706кал/
+−9.26529/49.71176orig17,мера4.766734% хуже122. ЦельНЕдостигнута.
+Refresh74730exit0,CHECK125/C17OK;postproofd7ea3e3e…PASS. Ownchild94258 и
+parent73043exit0 BYTEEXACT32d8f2ea…,max≤1e−12/cap1/futureprefix0;
+actualreport81734exit0 savedonlybest122/counters2681/125+2/N2808/sign109/140.
+Все89evidencefiles guardedexclusive installed opening125/report125.
+Privatecheckerimportsubprocess NameErrorдоmarket исправленоднойстрокой;
+явныйderivedseal b16ada… сохраняетoldactualseal da4314…/base8a836b,
+не создаётфиктивнуюcleanбазупослеpublic. Затемmetadata/tmpalias был
+исправленuniqueexistingkeybyresolve,106GREEN. Отказысохранены,непопытки
+новыхфинансовыхмоделей. Производственныйкод/цели/данные не менялись.
+Продолжать C126 по отдельномупропуску;не спрашиватьпродолжение,невыдавать
+legacyactive0 заoriginal17. Full45sourceproofостаётсядействительным.

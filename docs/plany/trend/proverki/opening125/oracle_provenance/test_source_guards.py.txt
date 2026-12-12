@@ -1,0 +1,67 @@
+"""Pure synthetic wrapper/source guards; no markets, ROOT writes or models."""
+import importlib.util,json,sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import pytest
+BASE=Path(__file__).resolve().parent
+TICKERS=['AFLT','ALRS','HYDR','IRAO','LKOH','LSRG','MGNT','MOEX','MTLR','MTSS','NVTK','OGKB','PHOR','RTKM','SBER','TATN','VTBR']
+
+def wrapper(opening):
+ p=BASE/str(opening)/f'proverka{opening}.py'
+ spec=importlib.util.spec_from_file_location('wrapper'+str(opening),p)
+ mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ mod.np=np;mod.pd=pd;mod.TICKERS=TICKERS
+ mod.START=pd.Timestamp('2022-01-03');mod.END=pd.Timestamp('2026-02-03')
+ return mod
+
+def data():
+ dates=np.array(['2022-01-03'],dtype='datetime64[D]')
+ own={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']};own.update(dates=dates,M=np.ones((1,17),bool))
+ q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in TICKERS])
+ return own,q
+
+@pytest.mark.parametrize('opening',[125,126])
+def test_no_authorization_without_parent_argument(opening):
+ with pytest.raises(PermissionError):wrapper(opening).authorize(False)
+
+@pytest.mark.parametrize('opening',[125,126])
+@pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+@pytest.mark.parametrize('key',['P','G','Gn','C','E'])
+def test_own_compare_nonfinite(opening,bad,key):
+ m=wrapper(opening);a,b=data();a[key][0,0]=bad
+ with pytest.raises(ValueError):m.compare(a,b)
+
+@pytest.mark.parametrize('opening',[125,126])
+@pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+@pytest.mark.parametrize('key',['pos','g_close','g_next','cost','entries','scale'])
+def test_saved_compare_nonfinite(opening,bad,key):
+ m=wrapper(opening);a,b=data();b.loc[0,key]=bad
+ with pytest.raises(ValueError):m.compare(a,b)
+
+@pytest.mark.parametrize('opening',[125,126])
+def test_exact_knownzero(opening):
+ m=wrapper(opening);a,b=data();assert max(m.compare(a,b).values())==0
+
+@pytest.mark.parametrize('opening',[125,126])
+@pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+def test_aggregate_nonfinite(opening,bad):
+ m=wrapper(opening);keys=['sharpe','return_calendar','drawdown_mean17','win_mean17','win_mean_active','exposure_mean17','trades_calendar','measure_mean17','measure_active','n_sessions','n_tickers']
+ a={k:1. for k in keys};b=a.copy();a['sharpe']=bad
+ with pytest.raises(ValueError):m.assert_aggregate_match(a,b)
+
+@pytest.mark.parametrize('opening,spec,name',[
+ (125,[42,.5,None,None,.5,3],'+ltce42q50+'),
+ (126,[63,.75,10,.75,.5,3],'+ltce63q75+ove10q75+')])
+def test_manifest_descriptor_spec(opening,spec,name):
+ m=wrapper(opening);manifest=json.loads((BASE/str(opening)/'MANIFEST.json').read_text())
+ assert manifest['opening']==opening and manifest['own45_spec']==spec
+ assert manifest['names']==[m.S3,m.S4] and name in m.S4
+ assert 'No' not in m.S3
+ assert manifest['selection_upper_exclusive']=='2026-02-04'
+
+@pytest.mark.parametrize('opening',[125,126])
+def test_arrow_all_branches_bounded(opening):
+ m=wrapper(opening)
+ m.strict_upper([[('datetime','<','2026-02-04')],[('begin','<','2026-02-04')]],m.END)
+ with pytest.raises(ValueError):m.strict_upper([[('datetime','<','2026-02-04')],[('begin','<','2026-03-03')]],m.END)

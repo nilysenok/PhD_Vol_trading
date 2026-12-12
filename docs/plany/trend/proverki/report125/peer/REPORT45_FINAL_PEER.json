@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SOURCE_AND_SYNTHETIC",
+  "helper_sha256": "a249551a87ffb70f10878df843fd8a823cce9f8fa6881486617f75cb3019498c",
+  "manifest_sha256": "b61fc019ecdd2a8a6b14736c0ec2ec6bf6f5bf113639e600cded20a4d6d5a0d5",
+  "synthetic": "18 passed in 0.11s",
+  "independent_test_amendment": "Peer test uses two trials so finite-sample-size guard cannot mask NaN rejection",
+  "finite_fix_scope": "all samples len>=2 finite; eight mandatory outputs finite before normalization",
+  "formula_N_selection_unchanged": true,
+  "market_reads": 0,
+  "numeric_report_runs": 0,
+  "root_writes": 0,
+  "execution_authorized": false,
+  "log_sha256": "76f17ecfb4b73f6b9c5c132a48f129a5e713e11ec80816852b5eee730d268b2d"
+}

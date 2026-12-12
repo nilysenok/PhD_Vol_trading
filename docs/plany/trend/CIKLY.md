@@ -205,3 +205,10 @@ Authenticprepass12566edd77c…→exactONEpassA42q50, сейчас до passcommi
 finalfreeze. Public125неоткрыто,126этимнеразрешено. Counts2681attempts,
 124numbered+2views/N2807. Best1227of8(0.755015%) остаётся. Послеactual125
 считатьтолькоегофакты, independentown/postproof/report обязательны.
+
+12.12.2026,круг45/A открытие125:actual2936exit0,провереноownchild/parent
+32d8f2ea…exact,postproofPASS/report125savedbest122. A42q50:Ш1.115,
+дохкал16.89706%,DD−9.26529%,WRorig1749.71176%,мера4.766734%.
+Хужеbest122(.755015%,7of8),условиеТ009недостигнуто. COUNTS2681attempts,
+125numbered+2views/N2808,sign109/140. СледующийC63q75+overlap10q75
+толькоотдельный126protocol;ниновогорасчёта46,ниостановкиработынет.
