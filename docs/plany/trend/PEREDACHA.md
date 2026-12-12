@@ -1,5 +1,29 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## Продолжение 12.12.2026 17:06 MSK — читать первым
+
+Ъ «по стратегиям с3 с4 до финала делай». Т-009 продолжается, не завершён.
+Saved124 закрыто: независимая сверка6335PASS и parent repeat PASS;
+public124/oracle/report/postproof сохранены в proverki/opening124,
+OTCHET44.md и PROVERKA124.md. Незавершённый старый installer НЕ запускался.
+Данные124 ровно повторяют лучшую122:7/8, мера0.755015%,
+S4wr_orig51.805882<52.2. Новых просмотров при saved-only проверке нет.
+
+Круг45: source остаётся TMP /tmp/trend45_impl, ROOT не устанавливался.
+Parent exact11source before/after +9test SHA проверены; actual115passed,
+1genuine-fullcopy deferred,12.66s(session15081). Первая directory collection
+дала6duplicateimporterrors из before_api; повтор exactsixfileglob GREEN,
+тесты/исторические копии не менялись. Код runtime в /tmp/trend45_runtime_codex,
+manifest SHA85da01b71ac49b12015e5e3411edd183ff562db15928cd9b747a26cb49f34ab6.
+Old44 inputstat EXACT, bounded-frame hashes явно унаследованы; new actual
+читает train строго до31.12.2021, holdout/gate reader закрыт.
+Historicalcap123, current124 только сохранность. Smoke58116exit0,
+IRAO P&L/global17 guards/финансовые finite, newfull17attempt0.
+Controls97087 запущен, результат ещё не собран: шесть старых контролей.
+Не перезапускать его вслепую. Дальше successreceipt→отдельный parentGO
+run24; independent admission45, genuine fullcopy, ROOT/fulltests/check
+обязательны до новых public ворот. Плечо/volforecast/BCD/holdout запрещены.
+
 Обновляется после каждого круга. Копия: `/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend`, ветка `gl3-v-trend`.
 
 ## Восстановление сессии 10.12.2026

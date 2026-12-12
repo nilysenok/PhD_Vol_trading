@@ -879,5 +879,26 @@ Admission только named C63q75/WPA504p50+dv+fixedS3h, train2519775e…;
 21referred proof prepass неизменны. Parent review/commit и finalfreeze
 обязательны до одноразового public124; сейчас gate124 не открыто.
 Counts2657attempts/123numbered+2oldviews/N2782, best1227of8 прежние.
+
+### Т-009, 12.12.2026 17:06 MSK — поручение принято, saved124 закрыто
+
+Ъ «по стратегиям с3 с4 до финала делай» — дословно append в porucheniya.md.
+Работа продолжается до8/8; пару122 не выдавать за достигшую цели.
+Independent saved1246335checks и parent repeat PASS; own124 child/parent
+byteexacta7522b…, postproof625869…PASS, savedreport best122 unchanged7/8.
+Отчёт OTCHET44/PROVERKA124,93file archive opening124 сохранены guarded
+exclusive installer после sha/member/publicpins проверки. Не менялись
+исходные124series/финансовые код/параметры/результаты; новых views0.
+G8 круга44 закрыт этой поставкой. Счётчики2657/124+2views/N2783.
+
+Parent actual synthetic45:115passed,1genuine fullcopy deferred12.66s;
+исторические before_api duplicate collection errors сохранены как отказ,
+исправлен только явный список шести файлов без правки тестов.
+Source45/freeze/inputstat/historycap123 проверены parent+independent peer.
+Smoke58116exit0; global17inputs с P&L одной IRAO, попытокfull17=0.
+Controls97087 работает, не считать успехом до terminal. Дальше run24
+только после точных старых controls и собственного отдельного GO root.
+План45 прежний CEL_KARTOCHKA/GATES45/L78: независимые helpers/тесты,
+own кандидат/У6 и fullcopy/full pytest до public открытия обязательны.
 Source45 TMP024ba…/tests0c784… peerPASS, actual tests/models0;
 historical cap45=123, adapter124 только сохранение, no45started до report124 end.
