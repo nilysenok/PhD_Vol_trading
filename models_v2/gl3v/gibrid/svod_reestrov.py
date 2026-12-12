@@ -76,6 +76,7 @@ LISTY_ITOG44 = LISTY_ITOG41 + (("k42", "krug_42", "K45"), ("k43", "krug_43", "K4
 LISTY_ITOG47 = LISTY_ITOG44 + (("k45", "krug_45", "K48"), ("k46", "krug_46", "K49"), ("k47", "krug_47", "K50"))
 LISTY_ITOG50 = LISTY_ITOG47 + (("k48", "krug_48", "K51"), ("k49", "krug_49", "K52"), ("k50", "krug_50", "K53"))
 LISTY_ITOG53 = LISTY_ITOG50 + (("k51", "krug_51", "K54"), ("k52", "krug_52", "K55"), ("k53", "krug_53", "K56"))
+LISTY_ITOG54 = LISTY_ITOG53 + (("k54", "krug_54", "K57"),)
 OTCHET_LISTA = {"k16b": "OTCHET_B.md", "k16a": "OTCHET_A.md", "k17v": "OTCHET_V.md", "k17ab": "OTCHET_AB.md", "k18a": "OTCHET_A.md", "k18bvg": "OTCHET_BVG.md", "k19v": "OTCHET_V.md", "k19ab": "OTCHET_AB.md", "k19ab2": "OTCHET_AB.md", "k20a": "OTCHET_A.md", "k20bvg": "OTCHET_BVG.md"}  # листы с отчётом не под именем `OTCHET.md`
 POP_COLS = ["nomer", "krug", "kartochka", "pravilo", "gorizont", "period", "m17", "pometka"]
 OTK_COLS = ["nomer", "krug", "pravilo", "vid", "period", "gorizont", "nakop_pary_full", "nakop_pary_T2019", "nakop_chisla_full", "nakop_chisla_T2019"]
@@ -156,7 +157,7 @@ def main(argv: list) -> int:
         print(__doc__)
         return 2
     check = argv[1:] == ["--check"]
-    sost = svod(listy=LISTY_ITOG53, zapis=not check)
+    sost = svod(listy=LISTY_ITOG54, zapis=not check)
     for k, v in sost.items():
         print(f"{k}: {v}")
     pop, otk = pd.read_csv(REG / "POPYTKI.csv"), pd.read_csv(REG / "OTKRYTIYA.csv")
