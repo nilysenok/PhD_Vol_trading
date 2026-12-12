@@ -1,0 +1,21 @@
+{
+  "kind": "EXPLICIT_PRECOUNT_PROTOCOL_ADDENDUM47",
+  "source_head": "49292a0cc34e1c590afbcb81b7405498852b6bc1",
+  "science_sha256": "239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2",
+  "prepared_utc": "2026-12-12T18:23:27.020169+00:00",
+  "prepared_msk": "2026-12-12T21:23:27.020169+03:00",
+  "historical_cap": 127,
+  "prefix_rows": 2625,
+  "baseline_attempts": 2705,
+  "code47_source_already_started": true,
+  "partial_handling_behavior_change_authorized_before_publication": false,
+  "financial_count_started": false,
+  "old_api_already_read_after_original_FIRST": true,
+  "new_FIRST_scope": "before changed producer API for partial-unit protocol",
+  "parent_accepted_principle": true,
+  "numeric_principle_agreement": "reported by parent before data; not a numerical audit receipt",
+  "publication_commit": "external receipt after publication; unknown now",
+  "addendum_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42",
+  "FIRST_spec_sha256": "86034de48e628e5818f5f2f7c6c2ef56058282634b912c7a4295b4dd42703f44",
+  "architect_opinion_sha256": "9e4e750b3f3bd2c198bc72a0c8ba202723b6b478013f0dad48a60bba75e88c83"
+}
