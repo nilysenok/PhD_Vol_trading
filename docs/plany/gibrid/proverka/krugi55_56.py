@@ -75,6 +75,11 @@ def audit(n):
     manifest=pd.read_csv(root/'MANIFEST.csv')
     for i,frame in enumerate([events,prices.sort_values(['ticker','date'])]):
         assert hashlib.sha256(frame.to_csv(index=False).encode()).hexdigest()==manifest.sha256.iloc[i]
+    corp=pd.read_csv('data/corporate_actions.csv',usecols=['ticker','date','factor','status'])
+    corp=corp.loc[corp.status.isin(['applied','provider_adjusted'])].sort_values(['ticker','date']).reset_index(drop=True)
+    cm=pd.read_csv(root/'CORPORATE_MANIFEST.csv')
+    pd.testing.assert_frame_equal(corp,cm[corp.columns],check_dtype=False)
+    assert cm.sha256_normalized.eq(hashlib.sha256(corp.to_csv(index=False).encode()).hexdigest()).all()
     rez=pd.read_csv(root/'REZ.csv').set_index(['h','period','pravilo'])
     dm=pd.read_csv(root/'ZNACH.csv').set_index(['h','period','pravilo'])
     err=pd.read_csv(root/'RMSE_MAE.csv').set_index(['h','period','pravilo'])
