@@ -11,7 +11,32 @@ SELECTED = ['model_id', 'fit_id', 'name', 'year', 'fit_cutoff', 'group', 'head',
     'target_ticks', 'weight', 'age_bucket', *[f'x{i}' for i in range(8)], *[f'b{i}' for i in range(8)]]
 
 
+def parameter_column(series):
+    values = []
+    for value in series:
+        if value is None or value is pd.NA:
+            values.append(pd.NA)
+            continue
+        if isinstance(value, (bool, np.bool_)):
+            raise ValueError('Boolean C109 parameter publication')
+        if isinstance(value, (int, np.integer)):
+            number = int(value)
+        elif isinstance(value, (float, np.float64)):
+            if not np.isfinite(value) or abs(value) > 2**53-1 or int(value) != value:
+                raise ValueError('Nonintegral/nonfinite/unsafe C109 parameter publication')
+            number = int(value)
+        else:
+            raise TypeError('Expected bounded numeric C109 parameter publication')
+        if not -2**63 <= number < 2**63:
+            raise ValueError('Out-of-int64 C109 parameter publication')
+        values.append(number)
+    return pd.Series(values, index=series.index, name=series.name, dtype='Int64')
+
+
 def persisted(frame):
+    if 'parameter' in frame:
+        frame = frame.copy()
+        frame['parameter'] = parameter_column(frame['parameter'])
     out = base_persisted(frame)
     for column in ('group', 'U', 'age_bucket', 'stage', 'feature', 'boundary'):
         if column in out:
