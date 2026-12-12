@@ -1,0 +1,15 @@
+...........................................................              [100%]
+============================= slowest 12 durations =============================
+37.17s call     tests/diap/test_postcheck_c109_parameter.py::test_generated_full_outer_semantic_and_compare_protocol
+6.20s setup    tests/diap/test_postcheck_c109_parameter.py::test_union_comparison_rejects_missing_or_changed_evidence[AUX]
+4.00s call     tests/diap/test_postcheck_c109_parameter.py::test_all_outer_predicates_survive_resealed_mutations[requests]
+3.91s call     tests/diap/test_postcheck_c109_parameter.py::test_all_outer_predicates_survive_resealed_mutations[primary]
+3.88s call     tests/diap/test_postcheck_c109_parameter.py::test_pinned_context_rejects_existing_directory
+3.70s call     tests/diap/test_postcheck_c109_parameter.py::test_all_outer_predicates_survive_resealed_mutations[policy_years]
+3.68s call     tests/diap/test_postcheck_c109_parameter.py::test_all_outer_predicates_survive_resealed_mutations[input_route]
+3.66s call     tests/diap/test_postcheck_c109_parameter.py::test_pinned_source_context_isolated_native_source_proof
+2.83s call     tests/diap/test_postcheck_c109_parameter.py::test_all_outer_predicates_survive_resealed_mutations[view]
+2.44s call     tests/diap/test_postcheck_c109_parameter.py::test_isolated_worker_rejects_wrong_package_or_live_origin[package_origin]
+2.29s call     tests/diap/test_postcheck_c109_parameter.py::test_isolated_worker_rejects_wrong_package_or_live_origin[packages_missing]
+2.28s call     tests/diap/test_postcheck_c109_parameter.py::test_isolated_worker_rejects_wrong_package_or_live_origin[live_module]
+59 passed, 15 deselected in 91.71s (0:01:31)

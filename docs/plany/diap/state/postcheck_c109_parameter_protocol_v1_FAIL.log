@@ -1,0 +1,49 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_generated_full_outer_semantic_and_compare_protocol ____________
+
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-315/test_generated_full_outer_sema0')
+
+    def test_generated_full_outer_semantic_and_compare_protocol(tmp_path):
+        from postcheck_c109_parameter_fixtures import qualified_generated_pair
+        from postcheck_c109_parameter_run import run_postcheck
+        outputs,environment=qualified_generated_pair(tmp_path)
+>       report=run_postcheck(outputs['independent'],outputs['author'],tmp_path/'postcheck',environment=environment)
+
+tests/diap/test_postcheck_c109_parameter.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+own_out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-315/test_generated_full_outer_sema0/independent')
+author_out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-315/test_generated_full_outer_sema0/author')
+out = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-315/test_generated_full_outer_sema0/postcheck')
+
+    def run_postcheck(own_out,author_out,out,*,environment,generated_only=True,saved_go=None,proof_path=None):
+        if not generated_only and not re.fullmatch(r'ROOT_SAVED_C109_POSTCHECK_[0-9a-f]{40}',str(saved_go)):
+            raise PermissionError('Separate root saved-only postcheck GO required')
+        proof_sha=None if generated_only else qualified_outer(proof_path,environment)
+        out=Path(out).absolute()
+        if out.exists():raise FileExistsError('Postcheck output is immutable')
+        out.mkdir();qual=qualification(environment)
+        context=prepare_context(own_out,author_out,out/'context',qual,allow_actual=not generated_only)
+        context_file=out/'context.json';context_file.write_text(canonical(context))
+        command=[sys.executable,'-I','-B','-S',str(Path(context['overlay'])/'postcheck_c109_parameter_worker.py'),
+                 str(context_file),str(out/'logical_report.json')]
+        before=sha(context_file);started=time.perf_counter()
+        with (out/'worker.log').open('xb') as stream:
+            result=subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT)
+        stable=sha(context_file)==before
+        try:verify_context(context)
+        except Exception:
+            stable=False
+            if result.returncode==0:raise
+        record=dict(exit_code=result.returncode,command=command,elapsed_seconds=time.perf_counter()-started,
+            source_stable=stable,context_sha256=context['context_sha256'],worker_log_sha256=sha(out/'worker.log'),
+            generated_only=generated_only,saved_go=saved_go,qualified_outer_proof_sha256=proof_sha,financial_reruns=0)
+        (out/'execution.json').write_text(canonical(record)+'\n')
+>       if result.returncode or not stable:raise RuntimeError('Readonly worker failed; immutable log retained')
+E       RuntimeError: Readonly worker failed; immutable log retained
+
+docs/plany/diap/krugi/postcheck_c109_parameter_run.py:63: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/diap/test_postcheck_c109_parameter.py::test_generated_full_outer_semantic_and_compare_protocol
+1 failed, 55 deselected in 11.35s
