@@ -1,0 +1,10 @@
+round,rule,beats_best,targets,level0,level1,level2,level3
+60,H60_N22,4,0,False,False,False,False
+60,H60_N5,4,0,False,False,False,False
+60,H60_N63,4,0,False,False,False,False
+61,H61_N22,5,0,False,False,False,False
+61,H61_N5,5,0,False,False,False,False
+61,H61_N63,5,0,False,False,False,False
+62,H62_N22,4,0,False,False,False,False
+62,H62_N5,3,1,False,False,False,False
+62,H62_N63,3,0,False,False,False,False

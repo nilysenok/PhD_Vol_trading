@@ -56,9 +56,11 @@ def summary(n):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--daily', action='store_true', help='Отдельная сводка кругов 60–62')
     args = parser.parse_args()
-    rows = [r for n in (*range(36, 54), 55, 56) for r in summary(n)]
-    path = ROOT / 'PLANKI_G004.csv'
+    nums = (60, 61, 62) if args.daily else (*range(36, 54), 55, 56)
+    rows = [r for n in nums for r in summary(n)]
+    path = ROOT / ('PLANKI_60_62.csv' if args.daily else 'PLANKI_G004.csv')
     if args.check:
         if read(path) != [{k: str(v) for k, v in r.items()} for r in rows]:
             raise ValueError('Сводка планок расходится с таблицами')

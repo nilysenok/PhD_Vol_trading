@@ -91,3 +91,50 @@ python3 -m pytest -q -W error tests/gl3v_gibrid/test_krug58_bounds.py
 python3 docs/plany/gibrid/proverka/krugi55_56.py --units
 python3 docs/plany/gibrid/proverka/krugi58_59.py
 ```
+
+## Круги 60–62
+
+Три повторных запуска с --check воспроизвели оценки и
+ряды. В тесте test_online_weights_g004.py все девять
+сочетаний окна и правила проверены на отдельных запросах.
+Для каждого запроса история обрезана до последних N
+известных результатов. Сравнены сами 58 весов, число
+прошлых наблюдений и прогноз с расчётом за весь период.
+
+Отдельно проверены 162 сравнения и поправки Холма.
+Для повторения из корня копии
+
+```sh
+for i in 60 61 62
+do
+  python3 -m models_v2.gl3v.gibrid.krug60_62 "$i" --check
+  python3 -m models_v2.gl3v.gibrid.krug36_38_bench "$i" --check
+done
+python3 docs/plany/gibrid/proverka/krug36_38_bench_audit.py 60 61 62
+python3 -m models_v2.gl3v.gibrid.planki_g004 --daily --check
+python3 -m pytest -q -W error tests/gl3v_gibrid/test_online_weights_g004.py
+```
+
+Независимый расчёт использовал скользящие суммы и соединение
+по последней доступной дате. В каждом из трёх кругов
+воспроизведено 752 043 прогноза. Наибольшее абсолютное
+расхождение меньше 2,72 × 10⁻¹⁴. Проверено 522 источника
+для каждого круга. В независимой проверке веса не выходят
+за пределы симплекса, каждый итог находится между
+минимальным и максимальным прогнозом P58 на его строке.
+
+```sh
+python3 docs/plany/gibrid/proverka/krugi60_62.py
+```
+
+Совместная серия тестов аудита 33–62 и пакета H37_G,
+включая проверки общих весов и синтетических запросов,
+завершилась с результатом 137 passed. Повторный запуск
+chtenie --check подтвердил все 82 числа и 55 SHA256.
+
+```sh
+python3 -m pytest -q \
+  tests/gl3v_gibrid/test_krug{36,37,38,54,57}_audit.py \
+  tests/gl3v_gibrid/test_krugi{33_35,39_41,42_44,45_47,48_50,51_53,55_56,58_59,60_62}_audit.py \
+  tests/gl3v_gibrid/test_{paket_h37_audit,planki_g004,krug58_bounds,online_weights_g004}.py
+```
