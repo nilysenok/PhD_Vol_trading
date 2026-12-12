@@ -1,0 +1,54 @@
+"""Text-only adaptation of reviewed saved report45; never import its engine."""
+from pathlib import Path
+b=Path(__file__).resolve().parent
+s=(b/'ancestor45/report45.py').read_text()
+a=s.index('    lines = [f\'# Круг45:');z=s.index("    print(json.dumps({'best':",a)
+render=s[a:z]
+render=render.replace('# Круг45:','# Круг 46:').replace('opened45_summary','opened_summary').replace('круга45','круга 46').replace('пара{bestnum}','пара {bestnum}').replace('открытие{current}','открытие {current}')
+render=render.replace("('Без2023',without2023)","('2022–2025',period2025),('Без2023',without2023)")
+render=render.replace("'Выбор на использованных данных, не OOS; original17, net dividend.'", "'Выбор на использованных данных, не OOS; original17/calendar, net dividend. Значимость не установлена.'")
+render=render.replace("f'Попыток{attempts}; открытий{len(rows)}+2просмотра.'", "f'Попыток {attempts}; открытий {len(rows)}; просмотров {counts[\"extra_views\"]}.'")
+render=render.replace("f'ДисперсияDSR по доступным{current} строкам, два просмотра только вN.'", "f'Дисперсия DSR по доступным {current} строкам; дополнительные просмотры входят только в N.'")
+# Required fact/target/status table uses source-established original17 goals.
+marker="    lines.extend(['```','','Открытые варианты"
+idx=render.index(marker)
+render=render[:idx]+'''    lines += ['```','','Цель / факт / статус выбранной основной пары:','','```',
+              'показатель        цель S3/S4    факт S3/S4   статус']
+    for i,(label,key) in enumerate([('Шарп','sharpe'),('Дох. кал.,%','ret_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]):
+        goals={'S3':(.62,16.4,-34.9,51.6),'S4':(.92,14.8,-28,52.2)}
+        a,bv=(main_values[st][key] for st in ('S3','S4'));g,h=(goals[st][i] for st in ('S3','S4'))
+        status='да' if all(main_values[st]['lags'][i]==0 for st in ('S3','S4')) else 'нет'
+        lines.append(f'{label:<17}{g:5.2f}/{h:5.2f} {a:6.2f}/{bv:6.2f}  {status}')
+    lines += ['```','','Legacy CEL_ITOG3 может по совместимости показывать121 и active-only0. Основной выбор этого отчёта — только original17/calendar; это не подтверждение legacy-победы.',
+              '2023 год выделен отдельно: без него приведён тот же вариант, не новый выбор. Концентрация результата по году ограничивает надёжность.',
+              'Умолчания: параметры выбранной пары не меняются; raw и exact EXD справочные; отсутствующее точное EXD не моделируется. Политика учёта просмотров записана в JSON.',
+              'Независимый child/parent публичной проверки побайтно равны; диагностические гипотетические потоки не являются новыми финансовыми испытаниями.']
+''' +render[idx:]
+# Marker had an opening ``` from comparison; now already closed above.
+render=render.replace("    lines.extend(['```','','Открытые варианты", "    lines.extend(['','Открытые варианты",1)
+names=['current','best','bestnum','canonical','labels','compared_metrics','compared','opened_summary','main_values','period2025','next_values','without2023','raw','dev','exd','years','raw_equivalence','net_dividend_attribution','attempts','rows','counts','dsr','sign']
+head='"""Saved report46 renderer; no execution or I/O on import."""\nimport math\n\ndef render(OUT,env):\n    '+','.join(names)+'=(env[k] for k in '+repr(names)+')\n'
+(b/'render46.py').write_text(head+render)
+s=s[:a]+"    from render46 import render\n    render(OUT,locals())\n"+s[z:]
+s=s.replace("OUT = Path('/tmp/trend45_report_codex')", "OUT = Path('/tmp/trend46_report')")
+s=s.replace('pending45','pending47').replace('pending46','pending47').replace("/tmp/trend46_run/docs/plany/trend/cel/attempts46.jsonl", "/tmp/trend47_run/docs/plany/trend/cel/attempts47.jsonl")
+s=s.replace('opened45_summary','opened_summary').replace('125<=p[\'num\']<=current','127<=p[\'num\']<=current')
+s=s.replace("    ap.add_argument('--opening',type=int,choices=(125,126),required=True)","    ap.add_argument('--opening',type=int,choices=(127,),required=True)\n    ap.add_argument('--oracle-parent',type=Path,required=True)\n    ap.add_argument('--oracle-parent-sha',required=True)\n    ap.add_argument('--preopen',type=Path,required=True)\n    ap.add_argument('--preopen-sha',required=True)")
+a=s.index('    fixed4={125:');z=s.index('\n    assert (actual[-1]',a)
+s=s[:a]+"    fixed4='S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'"+s[z:]
+s=s.replace("    assert sha(CEL/'reestr.csv')==REG_SHA and sha(PINFILE)==PIN_SHA", "    assert sha(PINFILE)==PIN_SHA\n    from report_guards46 import verify_inputs,accounting,csv_rows\n    verified=verify_inputs(ROOT,args,(fixed3,fixed4))")
+s=s.replace("'exact round45 source11 schema required'", "'exact round46 source11 schema required'")
+s=s.replace('assert len(frame)==2601','assert len(frame)==2625')
+s=s.replace("    assert bestnum in (122,125,126), 'Unexpected best: STOP before saved reads'", "    assert bestnum in {p['num'] for p in pairs},'best must be an already registered original17 pair'")
+s=s.replace("    if current==126:assert next(p for p in pairs if p['num']==125)['lag']>0, '125 met all goals:126 must not be opened'\n",'')
+s=s.replace("    protected.update((Path(__file__),PINFILE,AUDIT,RATE,postproof))", "    protected.update((Path(__file__),PINFILE,AUDIT,RATE,postproof))\n    protected.update(verified['extra_protected'])\n    protected.update((Path(__file__).with_name('report_guards46.py'),Path(__file__).with_name('render46.py')))")
+s=s.replace("    assert attempts==len(frame)+SV.T003==2681", "    assert attempts==len(frame)+SV.T003")
+a=s.index("    counts={'registry_status':");z=s.index('\n    dsr = []',a)
+s=s[:a]+"    counts=accounting(verified['baseline'],verified['view_before'],csv_rows(CEL/'ustoj_prosmotry.csv'),rows,attempts)\n"+s[z:]
+s=s.replace("    next_values = pair(", "    period2025=pair({s:projection(saved[s][0],s,rate,period='2022_2025') for s in ('S3','S4')})\n    next_values = pair(")
+s=s.replace("'main': main_values, 'next':", "'main': main_values, 'period2025':period2025,'next':")
+s=s.replace("'DSR_caveat': 'N includes2missing views; variance uses actual numbered rows or distinct points only.'", "'DSR_caveat': 'N derives closed126 counter plus uniquely appended registered views; variance uses observed numbered rows or distinct points only; no fabricated sample rows.'")
+s=s.replace("            assert abs(main_values[strat][field]-av[key])<1e-8,", "            assert math.isfinite(float(main_values[strat][field])) and math.isfinite(float(av[key])) and abs(main_values[strat][field]-av[key])<1e-8,")
+s=s.replace("'opened_summary':opened_summary", "'opened_summary':opened_summary")
+(b/'report46.py').write_text(s)
+print('prepared source only')

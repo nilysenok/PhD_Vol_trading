@@ -1,0 +1,71 @@
+{
+  "status": "PARENT_REVIEWED_ACTUAL_FULL46",
+  "authorized_by": "Parent explicit context-only GO after actual74908 exit0 and committed full46 proof",
+  "manifest_sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+  "wrapper_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+  "full_output": "/private/tmp/trend46_full_actual",
+  "wrapper_session": 74908,
+  "wrapper_exit_code": 0,
+  "postfull_base_head": "a86c67bea87d1c1caa74f95f8d0e1734c1f45187",
+  "committed_full_proof": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/TERMINAL.json",
+      "sha256": "0a2f3be8b6005715eb12811b1191b928030fec831f88a26ea2f076f6c0f8d517"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/MANIFEST.json",
+      "sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/PROCESS_TERMINALS.json",
+      "sha256": "b743c6df40dbbf304c41d689df7a5787490e4c9ecace7ec343799bfdf5ba3bdf"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/parent/actual_tool_exit0_receipt.json",
+      "sha256": "11226e3a4172654e21123371e7cba6a5f54642c6fd1fd2b79f59eccd5162055a"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/admit46/result.json",
+      "sha256": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655"
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/admit46/parent_result.json",
+      "sha256": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655"
+    }
+  ],
+  "actual_parent_receipt": {
+    "path": "/tmp/trend46_full_parent_actual_tool_receipt.json",
+    "sha256": "11226e3a4172654e21123371e7cba6a5f54642c6fd1fd2b79f59eccd5162055a"
+  },
+  "root_counter_metadata": {
+    "registry_rows": 2625,
+    "registry_sha256": "424c0b962ab74386a3f278bc4eef2e94210e44de9f8d1a88b22970e37b45a1ed",
+    "numbered_openings": 126,
+    "current_gate_sha256": "68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697",
+    "attempts": 2705,
+    "historical_views": 2,
+    "N_all": 2833,
+    "historical_cap46": 126
+  },
+  "recovery_receipt": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/recover46/RECOVERY_RECEIPT.json",
+    "sha256": "a6495f0158cfb183360f853b2219287a5f235926f8eab5af42bbf9f74907356e"
+  },
+  "actual_full_summary": {
+    "passed": 2217,
+    "skipped": 4,
+    "unique_cases": 2221,
+    "files": 106,
+    "protected": 6363,
+    "raw_input_stats": 1246,
+    "returncodes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "context_only": true,
+  "prepass_executed": false,
+  "public127_executed": false,
+  "ROOT_writes": false
+}

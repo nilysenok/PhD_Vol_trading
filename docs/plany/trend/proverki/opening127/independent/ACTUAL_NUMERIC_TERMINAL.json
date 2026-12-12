@@ -1,0 +1,12 @@
+{
+  "status": "ACTUAL_INDEPENDENT_PUBLIC127_COMPLETE",
+  "session_id": 45165,
+  "actual_exit_code": 0,
+  "result_sha256": "4af626faf26eaec2d298ddc1d0d1e0f940adb2e2d5120ce51eb5e05fdf91e904",
+  "pair_mean17": 0.03628577867928788,
+  "source_manifest_sha256": "8707cc3b4607d8c572b5eac875fa9db6e8346618134245e70e0a3f13cfee4797",
+  "manifest_sha256": "7915dcb71883251e607a1b5b6d7056bfb45006c624b909127d75ed3cbe09bfa6",
+  "postfull_seal_sha256": "f249056e09aae4081ada0e1bf04eb11fe4df2a44a3af9a49c355b66da42197d5",
+  "parent_repeat_pending": true,
+  "ROOT_writes": false
+}

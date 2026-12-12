@@ -1,0 +1,50 @@
+"""Post-integration metadata-only manifest builder. Default SOURCE PLAN only."""
+import argparse,hashlib,json
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');CEL=ROOT/'docs/plany/trend/cel'
+S3='S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv'
+S4='S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--metadata-go',action='store_true');p.add_argument('--full-manifest',type=Path);p.add_argument('--full-manifest-sha');p.add_argument('--full-terminal',type=Path);p.add_argument('--full-terminal-sha');p.add_argument('--numeric-child',type=Path);p.add_argument('--numeric-parent',type=Path);p.add_argument('--numeric-sha');p.add_argument('--required-committed',action='append',default=[]);a=p.parse_args()
+ if not a.metadata_go:print('SOURCE PLAN ONLY; no artifact/public/data reads. After actualfull46+integratedROOT+numericproof explicit metadata GO required.');return
+ assert a.full_manifest and a.full_manifest_sha==sha(a.full_manifest)
+ assert a.full_terminal and a.full_terminal_sha==sha(a.full_terminal)
+ assert a.numeric_child and a.numeric_parent and sha(a.numeric_child)==sha(a.numeric_parent)==a.numeric_sha
+ numeric=read(a.numeric_parent);assert numeric['verdict']=='ADMIT DEVELOPMENT ONLY' and numeric['historical_cap']==126 and numeric['gate_authorized'] is False
+ assert any(x['candidate']==S4 for x in numeric['own_candidates'])
+ full=read(a.full_manifest);assert Path(full['root']).resolve()==ROOT.resolve()
+ required=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('test_trend_cel46_*.py'));assert len(required)==6
+ assert set(required)<=set(full['all_files']) and len(full['all_files'])>=106 and full['expected_original_tests']>2106
+ assert sha('/tmp/trend45_full_codex/MANIFEST.json')=='935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e'
+ old=read('/tmp/trend45_full_codex/MANIFEST.json');assert full['expected_skip_cases']==old['expected_skip_cases']
+ terminal=read(a.full_terminal);assert terminal['success'] is True and terminal['manifest_sha256']==a.full_manifest_sha and terminal['actual_returncodes']==[0,0,0]
+ assert terminal['total_tests']==full['expected_original_tests'] and terminal['skipped']==4
+ for name in ('complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact'):assert terminal[name] is True
+ parent_required=[]
+ for value in a.required_committed:
+  q=Path(value);q=q if q.is_absolute() else ROOT/q;q=q.resolve();assert q.is_relative_to(ROOT.resolve()) and q.is_file();parent_required.append(str(q.relative_to(ROOT.resolve())))
+ assert parent_required,'exact persistent full46 and numeric proof paths required; do not guess paths'
+ assert any(Path(p).name=='TERMINAL.json' for p in parent_required) and any('admit46' in p and Path(p).suffix=='.json' for p in parent_required)
+ assert a.numeric_parent.resolve().is_relative_to(ROOT.resolve()) and str(a.numeric_parent.resolve().relative_to(ROOT.resolve())) in parent_required, 'actual parent numeric proof must be a required committed artifact'
+ # Reuse accepted date-limited raw fingerprints and RF certificate metadata;
+ # no market parquet is opened during this preparation.
+ assert sha('/tmp/trend45_gate_oracles/126/MANIFEST.json')=='398f81731656c2e0592cb626452fe8e25fd62f18ca189a295f0929c3f7d71e6e'
+ oldpublic=read('/tmp/trend45_gate_oracles/126/MANIFEST.json')
+ canonical={str(p.resolve()):sha(p) for p in (ROOT/'scripts/trend').glob('*.py')}
+ for path,h in canonical.items():assert full['protected'][path]==h
+ saved={str(CEL/n/'daily.parquet'):sha(CEL/n/'daily.parquet') for n in (S3,S4)}
+ data=dict(opening=127,names=[S3,S4],status='METADATA_FROZEN_NOT_PUBLIC_EXECUTION_GO',historical_cap=126,
+  checker_sources={str(p.resolve()):sha(p) for p in HERE.glob('*.py')},canonical_sources=canonical,
+  expected_saved_development=saved,raw_input_stats=full['raw_input_stats'],rf_certificate=oldpublic['rf_certificate'],report_rate=oldpublic['report_rate'],
+  expected_gate_frames=oldpublic['expected_gate_frames'],expected_training_frames=oldpublic['expected_training_frames'],
+  allowed_committed_lifecycle_deltas=['docs/plany/trend/cel/propuska.csv',*[f'docs/plany/trend/{n}' for n in ('PEREDACHA.md','ZHURNAL.md','GATES46.md','CIKLY.md')]],
+  postfull_contract=dict(root=str(ROOT),manifest_path=str(a.full_manifest.resolve()),manifest_sha256=a.full_manifest_sha,terminal_path=str(a.full_terminal.resolve()),required_committed_paths=parent_required,required_full_files=required,expected_existing_skip_cases=old['expected_skip_cases']),
+  requires_prior_victory_check=False,own46_spec=dict(kind='B',window=60,threshold=.50,numeric_admission_sha256=a.numeric_sha,ancestor126_source='fixed subprocess and resolvedpath lifecycle; no private import-amendment needed'))
+ from postfull_base import terminal_ok
+ terminal_ok(data,a.full_terminal,a.full_terminal_sha)
+ with (HERE/'MANIFEST.json').open('x') as out:out.write(json.dumps(data,indent=2)+'\n')
+ print('Metadata manifest frozen',sha(HERE/'MANIFEST.json'),'; parent clean postfull seal and actual127 publicGO still required')
+if __name__=='__main__':main()

@@ -1,0 +1,41 @@
+{
+  "status": "SOURCE_PLAN_ONLY_NO_EXECUTION",
+  "root": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend",
+  "opening_before": 126,
+  "expected_opening": 127,
+  "historical_cap46": 126,
+  "registry_rows": 2625,
+  "attempts": 2705,
+  "N_before": 2833,
+  "N_after_if_one_opening": 2834,
+  "names": [
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+    "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+  ],
+  "allowed_manual": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES46.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md"
+  ],
+  "allowed_csv_deltas": {
+    "vorota.csv": 1,
+    "vorota_k.csv": 3,
+    "vorota_bd.csv": 3,
+    "vorota_dop.csv": 1
+  },
+  "allowed_generated_docs": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_SVOD.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_ITOG3.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_CELI17.md"
+  ],
+  "required_admission_sha256": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655",
+  "required_recovery_sha256": "a6495f0158cfb183360f853b2219287a5f235926f8eab5af42bbf9f74907356e",
+  "source_FILES_sha256": "b93c40bd1068c097b8d514ea58da8b49fe31727571e739fab9075e1cab90f497",
+  "actual_full46_context": null,
+  "actual_preflight": null,
+  "actual_freeze": null,
+  "actual_public127": null,
+  "calendar_definition": "existing original17/calendar; no formula changes",
+  "prohibition": "heldout02.03–10.11.2026,leverage,volatility forecasts,B/C/D,thesis writes"
+}

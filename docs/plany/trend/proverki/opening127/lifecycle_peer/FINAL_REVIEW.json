@@ -1,0 +1,17 @@
+{
+  "status": "PASS_INDEPENDENT_PUBLIC127_LIFECYCLE_SOURCE",
+  "source_manifest_sha256": "568fc8793badf00123ed4b19f58bae9e196c40c52a1ae112a769f3d02b8e563d",
+  "preopen_sha256": "921b49c962f1fc7aea9d585be5405879b3b5d09b5bd77cbe4ee8069db06512bf",
+  "prior_red": "1 failed0.02s unrelated committed README accepted",
+  "current_synthetic": "10 passed; actual log green.log",
+  "committed_full_bound": "exact actualTERMINALsha andattestedMFsha +fixedROOTfull46paths +gitshowatpostfullbase",
+  "genuine_full": "3actualcodes0/JUnitall106/uniqueMFcount/exact4skips/oldpins/no125waiver/RF1240+1246stats/physicalledgerbinding",
+  "lifecycle": "fixed127/B60q50/current126+registry2625/1exactpass/4manualcommitted/freezeproof/postproofsixseries/orig17victory",
+  "actual_context_or_prepass_or_markets": false,
+  "ROOT_writes": 0,
+  "models": 0,
+  "logs": {
+    "red.log": "019164bf3492879b0e15bc6fdb5565c3f6d2f0b8e3912c3082135242a7fc88d9",
+    "green.log": "e8b981c8b9010bb633ad4e4d591190d80aad92cbe20d00915232255ce3e7fd94"
+  }
+}

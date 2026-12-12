@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_ONLY_NO_REPORT_OR_PUBLIC127_DATA_READ",
+  "files": {
+    "report46.py": "7a13f3a3c3eeaca9f7c7157d61eb2a610bf15fc4e7106c06c89ae2b4ea346a8d",
+    "test_accounting_fake.py": "cba3ebf9674cb6fb3d0d9e357067a0b7f3e6f96bf019daad3fa1a2843a2055d1",
+    "render46.py": "62dcbc32371f3eac2977617abdc47cc919a9e95e261dd951d7a28357ce393364",
+    "test_renderer_fake.py": "8e16adf7f747a7f378d25278704061cee2d8371113d0ff8a02449f9148599a00",
+    "test_dsr_required_outputs.py": "5ecdf0ba2facb0d84f4fe8fbcfbee25c1cf77a734135789546601c608a29944d",
+    "prepare_source.py": "55bf8cd44401c9981ce47270eb82c22e76062f31dcce6eab7e0c0479a3d330e1",
+    "test_report_guards.py": "9abd921ead24ad27b607059f3f2cae11cd97a99eb79f2e16984e90f5cb5c5d4f",
+    "report_guards46.py": "6b3e64c9cb0d498731d8b8a4ae32177c847f87819d206a41df7b9849d645bda6",
+    "PLAN.md": "0c1b40e3faf4dcef71a63216517ad57964ed48c1ca7d1d709339780506b89c38",
+    "all_fake.log": "9dd34e2b7c4c08100f3ec70aa54093f46ee98666cb6cd7968bd3376f82912d41",
+    "FINANCIAL_FORMULA_PRESERVATION.json": "c64f199abeb84e1b17b7bf92c346e1ea675552910cc598e6d84244dc1510f131"
+  },
+  "actual_fake_tests": "24 passed0.08s",
+  "report_executed": false,
+  "ROOT_writes": false
+}

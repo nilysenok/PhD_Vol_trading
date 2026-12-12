@@ -1,0 +1,230 @@
+"""Prepared metadata/hash preflight; actual successful three-phase full required."""
+import argparse
+import csv
+from datetime import datetime, timezone
+import hashlib
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from attest46 import attest
+
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+DOC=ROOT/'docs/plany/trend'
+CEL=DOC/'cel'
+OUT=Path('/tmp/trend46_public_runtime')
+S3='S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv'
+S4='S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'
+REG_SHA='424c0b962ab74386a3f278bc4eef2e94210e44de9f8d1a88b22970e37b45a1ed'
+GATE_SHA='68d897ae79cd2797f3c482ea624156f8c1acfa2227d66b43a89428a5952a9697'
+PASS=CEL/'propuska.csv'
+MANUAL={str(DOC/n) for n in ('PEREDACHA.md','ZHURNAL.md','GATES46.md','CIKLY.md')}
+PROOF='P46 dse60q50; proverki/recover46/EVIDENCE46.json; independent e2535e19; actual full46 and pre_open127_manifest.json'
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+
+def metadata(path,columns):
+    with path.open(newline='') as f:
+        reader=csv.DictReader(f)
+        assert reader.fieldnames and set(columns)<=set(reader.fieldnames)
+        return [{k:r[k] for k in columns} for r in reader]
+
+
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
+
+
+def helper_hashes():
+    return {str(OUT/n):sha(OUT/n) for n in
+            ('preopen127.py','attest46.py','postopen127.py','PUBLIC_PINS.json','CONTRACT.json')}
+
+
+def scientific_evidence():
+    # All actual archived admission45 files are evidence; no guessed future paths.
+    paths={p for p in (DOC/'proverki/recover46').rglob('*') if p.is_file()}
+    assert DOC/'proverki/recover46/EVIDENCE46.json' in paths
+    assert DOC/'proverki/recover46/RECOVERY_RECEIPT.json' in paths
+    contract=json.loads((OUT/'CONTRACT.json').read_text())
+    index=json.loads((DOC/'proverki/recover46/EVIDENCE46.json').read_text())
+    assert index['files']['independent_checker/result.json']==index['files']['independent_checker/parent_result.json']==contract['required_admission_sha256']
+    assert sha(DOC/'proverki/recover46/failed_recovery_independent46.tar')==index['archive_sha256']
+    assert sha(DOC/'proverki/recover46/RECOVERY_RECEIPT.json')==contract['required_recovery_sha256']
+    scopes=[str(p.relative_to(ROOT)) for p in sorted(paths)]
+    assert not git('status','--porcelain','--untracked-files=all','--',*scopes),'referred scientific proof paths not clean'
+    tracked=set(git('ls-files','--',*scopes).splitlines())
+    assert all(str(p.relative_to(ROOT)) in tracked for p in paths),'untracked referred proof'
+    return {str(p):sha(p) for p in sorted(paths)}
+
+
+def check_evidence(path):
+    assert path.resolve()==(OUT/'check_before127.log').resolve()
+    text=path.read_text()
+    assert text.rstrip().endswith('OK') and 'ворота: открытий 126' in text
+    return {'path':str(path),'sha256':sha(path),'summary':'126 openings; OK',
+            'exit0_supplied_by_parent':True}
+
+
+def write_json(path,value):
+    with path.open('x') as f:
+        json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--go',action='store_true')
+    ap.add_argument('--phase',choices=('prepare-pass','freeze'),required=True)
+    ap.add_argument('--date',required=True)
+    ap.add_argument('--context',type=Path,required=True)
+    ap.add_argument('--context-sha',required=True)
+    ap.add_argument('--check-log',type=Path,required=True)
+    ap.add_argument('--check-exit-code',type=int,choices=(0,),required=True)
+    ap.add_argument('--expected-head',required=True)
+    ap.add_argument('--preflight-sha')
+    ap.add_argument('--lifecycle-change',action='append',default=[])
+    args=ap.parse_args()
+    assert args.go,'PREPARED ONLY; separate root GO required'
+    datetime.strptime(args.date,'%Y-%m-%d')
+    declared={str((ROOT/p).resolve()) for p in args.lifecycle_change}
+    assert declared<=MANUAL,'only explicit manual lifecycle docs may differ after full'
+    if args.phase=='prepare-pass':assert not declared,'no pin exceptions before preflight'
+    receipt=None
+    if args.phase=='freeze':
+        assert args.preflight_sha and sha(OUT/'preflight127.json')==args.preflight_sha, 'explicit pre-pass receipt SHA required'
+        receipt=json.loads((OUT/'preflight127.json').read_text())
+        assert receipt['helper_sha256']==helper_hashes(),'preflight helper changed'
+        assert receipt['date']==args.date and receipt['names']==[S3,S4]
+        assert sha(OUT/'propuska_before.csv')==receipt['propuska_before_sha256']
+        assert sha(OUT/'propuska127.row.csv')==receipt['draft_row_sha256']
+        assert PASS.read_bytes()==(OUT/'propuska_before.csv').read_bytes()+(OUT/'propuska127.row.csv').read_bytes(),'pass is not ONE exact appended row'
+    full,m=attest(args.context,args.context_sha,() if receipt is None else declared|{str(PASS)})
+    MANIFEST_SHA=full['manifest_sha256']
+    pins=json.loads((OUT/'PUBLIC_PINS.json').read_text())
+    assert pins['source_contract_sha256']==sha(OUT/'CONTRACT.json')
+    for row in pins['public_saved']:
+        assert m['protected'][str(ROOT/row['relative'])]==row['current_sha256']
+    for row in pins['source11']:
+        assert m['protected'][str(ROOT/row['relative'])]==row['after_sha256']
+    if receipt is None:
+        assert git('rev-parse','HEAD')==git('rev-parse',args.expected_head+'^{commit}'),'pre-pass HEAD changed'
+        assert not git('status','--porcelain','--untracked-files=all','--','scripts/trend','tests','docs/plany/trend/cel')
+    evidence={'full':full,'check':check_evidence(args.check_log),'context':{'path':str(args.context),'sha256':args.context_sha}}
+    evidence_pins=scientific_evidence()
+    context=json.loads(args.context.read_text())
+    base=context['postfull_base_head']
+    assert base==(receipt['head_before'] if receipt else args.expected_head),'actual committed post-full base required'
+    full_archives=context['committed_full_proof']
+    assert full_archives,'committed actual full46 proof required'
+    actual_terminal_sha=sha(Path(context['full_output'])/'TERMINAL.json')
+    assert any(Path(item['path']).name=='TERMINAL.json' and item['sha256']==actual_terminal_sha for item in full_archives),'actual terminal is not committed full proof'
+    assert any(Path(item['path']).name=='MANIFEST.json' and item['sha256']==full['manifest_sha256'] for item in full_archives),'actual manifest is not committed full proof'
+    for item in full_archives:
+        path=Path(item['path'])
+        assert path.resolve().is_relative_to((DOC/'proverki/full46').resolve()),'full proof outside fixed archive'
+        assert sha(path)==item['sha256']
+        rel=str(path.relative_to(ROOT))
+        assert subprocess.check_output(['git','show',base+':'+rel],cwd=ROOT)==path.read_bytes(),'full proof not committed at actual base'
+        evidence_pins[str(path)]=item['sha256']
+    if receipt is not None:
+        assert evidence_pins==receipt['scientific_evidence_sha256'],'referred scientific proof changed since preflight'
+        assert full['proof_file_sha256']==receipt['evidence']['full']['proof_file_sha256'],'full evidence changed since preflight'
+        assert full['manifest_sha256']==receipt['evidence']['full']['manifest_sha256']==MANIFEST_SHA
+        assert evidence['check']==receipt['evidence']['check'],'CHECK receipt changed'
+        assert evidence['context']==receipt['evidence']['context'],'actual full context changed'
+    registry,gates=CEL/'reestr.csv',CEL/'vorota.csv'
+    assert sha(registry)==REG_SHA and sha(gates)==GATE_SHA
+    rows=metadata(registry,('num','name'))
+    opened=metadata(gates,('num','s3','s4'))
+    assert len(rows)==2625 and len(opened)==126
+    assert [int(r['num']) for r in opened]==list(range(1,127))
+    assert all(sum(r['name']==n for r in rows)==1 for n in (S3,S4))
+    assert not any((r['s3'],r['s4'])==(S3,S4) for r in opened)
+    assert not (CEL/'vorota'/'127').exists()
+    passes=metadata(PASS,('data','s3','s4','proveril'))
+    valid=[r for r in passes if (r['s3'],r['s4'])==(S3,S4) and r['data'].strip() and r['proveril'].strip()]
+    assert len(valid)<=1,'duplicate valid pass'
+    OUT.mkdir(exist_ok=True)
+    if args.phase=='prepare-pass':
+        assert not valid,'existing valid pass requires separate review'
+        assert PASS.read_bytes().endswith(b'\n')
+        stream=io.StringIO(newline='')
+        csv.writer(stream,lineterminator='\n').writerow((args.date,S3,S4,PROOF))
+        draft=stream.getvalue().encode()
+        with (OUT/'propuska127.row.csv').open('xb') as f:f.write(draft)
+        with (OUT/'propuska_before.csv').open('xb') as f:f.write(PASS.read_bytes())
+        lifecycle={}
+        folder=OUT/'lifecycle_before';folder.mkdir(exist_ok=False)
+        for p in sorted(MANUAL):
+            path=Path(p)
+            if path.exists():
+                snapshot=folder/path.name;shutil.copyfile(path,snapshot)
+                lifecycle[p]={'snapshot':str(snapshot),'sha256':sha(path)}
+        write_json(OUT/'preflight127.json',{'status':'PREPASS ACTUAL FULL46 EXACT; root untouched',
+            'created_utc':datetime.now(timezone.utc).isoformat(),'head_before':git('rev-parse','HEAD'),
+            'date':args.date,'names':[S3,S4],'evidence':evidence,'full_protected_count':len(m['protected']),
+            'scientific_evidence_sha256':evidence_pins,
+            'propuska_before_sha256':sha(OUT/'propuska_before.csv'),'draft_row_sha256':hashlib.sha256(draft).hexdigest(),
+            'manual_before':lifecycle,'helper_sha256':helper_hashes()})
+        return
+    assert len(valid)==1 and valid[0]==dict(zip(('data','s3','s4','proveril'),(args.date,S3,S4,PROOF)))
+    assert args.expected_head and git('rev-parse',args.expected_head+'^{commit}')==git('rev-parse','HEAD')
+    head=git('rev-parse','HEAD');oldhead=receipt['head_before']
+    git('merge-base','--is-ancestor',oldhead,head)
+    changed=set(git('diff','--name-only',oldhead,head).splitlines())
+    permitted={str(Path(p).relative_to(ROOT)) for p in declared|{str(PASS)}}
+    # Committing the ALREADY full-tested204b DOC changes no post-full byte.
+    permitted.add(str(Path(m['doc_refresh']['path']).relative_to(ROOT)))
+    assert changed<=permitted and str(PASS.relative_to(ROOT)) in changed,'undeclared lifecycle commit changes'
+    history=[]
+    for p in sorted(declared):
+        assert p in receipt['manual_before'],'unknown manual baseline'
+        prior=receipt['manual_before'][p]
+        assert sha(prior['snapshot'])==prior['sha256']
+        relative=str(Path(p).relative_to(ROOT))
+        committed=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT)
+        assert committed==Path(p).read_bytes(),'lifecycle doc not committed'
+        if sha(p)!=prior['sha256']:assert relative in changed
+        history.append({'path':p,'before_sha256':prior['sha256'],'after_sha256':sha(p)})
+    assert not git('status','--porcelain','--',*[str(Path(p).relative_to(ROOT)) for p in MANUAL])
+    assert not git('status','--porcelain','--untracked-files=all','--','scripts/trend','tests','docs/plany/trend/cel')
+    assert subprocess.check_output(['git','show','HEAD:docs/plany/trend/cel/propuska.csv'],cwd=ROOT)==PASS.read_bytes()
+    tracked=set(git('ls-files','--','docs/plany/trend/cel').splitlines())
+    for p in CEL.rglob('*'):
+        if p.is_file() and p.suffix in ('.csv','.parquet'):assert str(p.relative_to(ROOT)) in tracked
+    protected={Path(p) for p in m['protected']}
+    protected.update((ROOT/'scripts/trend').glob('*.py'));protected.update((ROOT/'tests').glob('*.py'))
+    protected.update(DOC.glob('*.md'));protected.update((DOC/'proverki').rglob('*.py'))
+    protected.update((DOC/'proverki').rglob('*.json'))
+    protected.update(map(Path,evidence_pins))
+    protected.update(p for p in CEL.rglob('*') if p.is_file() and p.suffix in ('.csv','.json','.parquet'))
+    protected.update(map(Path,helper_hashes()))
+    protected.update(map(Path,full['proof_file_sha256']))
+    protected.update((args.context,args.check_log,OUT/'preflight127.json',OUT/'propuska_before.csv',OUT/'propuska127.row.csv'))
+    before={str(p):sha(p) for p in sorted(protected)}
+    stats={str(p):(p.stat().st_size,p.stat().st_mtime_ns) for p in protected}
+    old_csv=OUT/'old_csv';old_csv.mkdir(exist_ok=False);snapshots=[]
+    for p in sorted(CEL.rglob('*.csv')):
+        target=old_csv/p.relative_to(CEL);target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(p,target);assert sha(target)==before[str(p)]
+        snapshots.append({'canonical':str(p),'snapshot':str(target),'relative_to_cel':str(p.relative_to(CEL)),'sha256':before[str(p)]})
+    assert stats=={str(p):(p.stat().st_size,p.stat().st_mtime_ns) for p in protected}
+    write_json(OUT/'pre_open127_manifest.json',{
+        'status':'ACTUAL FINAL PREOPEN SNAPSHOT; not market GO by itself',
+        'created_utc':datetime.now(timezone.utc).isoformat(),'head':head,'preflight_head':oldhead,
+        'names':[S3,S4],'opening_before':126,'expected_new_number':127,'registry_rows':2625,
+        'attempts_before_new_ledgers':2705,'N_all_before_opening':2833,'historical_cap46':126,'pass':valid[0],'evidence':evidence,
+        'lifecycle_commit_history':{'changed_paths':sorted(changed),'declared_manual':history},
+        'protected_sha256':before,'protected_count':len(before),'csv_snapshots':snapshots,
+        'primary_report_definition':'original17/calendar; C17 and independent public oracle. Default CEL_ITOG3 legacy121 active-only is compatibility output, NOT victory.',
+        'full_exit0_source':'root actual full46 terminal0 plus authentic three-phase/JUnit proof; not one shard',
+        'full_baseline_exceptions':'ONE exact pass row plus explicit committed manual lifecycle only',
+        'raw_market_note':'Raw market only stat pins; saved byte hashes decoded no prices/metrics.'})
+
+
+if __name__=='__main__':main()

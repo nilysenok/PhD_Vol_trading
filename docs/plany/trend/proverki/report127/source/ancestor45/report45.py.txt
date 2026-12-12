@@ -1,0 +1,440 @@
+"""Prepared read-only handoff; requires parent's later execution signal."""
+import argparse
+import csv
+import os
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+ROOT = Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+OUT = Path('/tmp/trend45_report_codex')
+CEL=ROOT/'docs/plany/trend/cel'
+REG_SHA='db6456ff965e63de7961f323b02768f9a1bf2b824e0c305c2f3814c3fa8f90af'
+PINFILE=None
+PIN_SHA=None
+AUDIT=None
+RATE=ROOT/'docs/plany/trend/a_itog/stavka_dissertacii.csv'
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def stable5(path):
+    s=Path(path).stat()
+    return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,
+                inode=s.st_ino,device=s.st_dev)
+
+
+def ledger_snapshot(path):
+    exists=Path(path).exists()
+    return {'exists':exists,'sha256':sha(path) if exists else None}
+
+sys.path.insert(0, str(ROOT / 'scripts/trend'))
+
+
+def main():
+    global OUT,PINFILE,PIN_SHA,AUDIT
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--go',action='store_true')
+    ap.add_argument('--oracle-sha',required=True)
+    ap.add_argument('--postproof-sha',required=True)
+    ap.add_argument('--opening',type=int,choices=(125,126),required=True)
+    ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--oracle',type=Path,required=True)
+    ap.add_argument('--postproof',type=Path,required=True)
+    ap.add_argument('--pins',type=Path,required=True)
+    ap.add_argument('--pins-sha',required=True)
+    ap.add_argument('--best-oracle',type=Path)
+    ap.add_argument('--best-oracle-sha')
+    args = ap.parse_args()
+    current=args.opening
+    OUT=args.out.resolve();assert OUT.is_relative_to(Path('/tmp').resolve())
+    assert not (OUT/'result.json').exists() and not (OUT/'REPORT.md').exists()
+    PINFILE=args.pins;PIN_SHA=args.pins_sha;AUDIT=args.oracle
+    labels=(122,current)
+    assert args.go, 'Separate parent report GO required'
+    with (CEL/'vorota.csv').open(newline='') as f:actual=list(csv.DictReader(f))
+    assert len(actual)==current and [int(r['num']) for r in actual]==list(range(1,current+1)), 'actual current opening must exist before saved reads'
+    fixed3='S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv'
+    fixed4={125:'S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv',126:'S4-H4-p40-m3-L-f0+ltce63q75+ove10q75+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'}[current]
+    assert (actual[-1]['s3'],actual[-1]['s4'])==(fixed3,fixed4)
+    assert sha(CEL/'reestr.csv')==REG_SHA and sha(PINFILE)==PIN_SHA
+    assert sha(RATE)=='6b220f114359893b50bd6e595f5ba1df8976d448998f999595f55d665dac06c7'
+    postproof=args.postproof
+    assert sha(postproof)==args.postproof_sha
+    assert json.loads(postproof.read_text())['status']=='PASS', 'actual current postproof PASS required'
+    pins=json.loads(PINFILE.read_text())
+    assert len(pins['source11'])==11, 'exact round45 source11 schema required'
+    for r in pins['source11']:assert sha(ROOT/r['relative'])==r['after_sha256']
+    assert sha(AUDIT)==args.oracle_sha
+    audit124=json.loads(AUDIT.read_text());assert audit124['opening']==current and audit124['names']==[fixed3,fixed4]
+    def deny_writes(event,args):
+        if event=='open':
+            p,mode,flags=args
+            if isinstance(p,int):return
+            write=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or (isinstance(flags,int) and flags&(1|2|64|512|1024))
+            if write and not Path(p).resolve().is_relative_to(OUT.resolve()):raise PermissionError('Report writes only TMP')
+        if event in ('os.mkdir','os.remove','os.rmdir','os.rename','os.symlink','os.link'):
+            for p in args[:2] if event in ('os.rename','os.symlink','os.link') else args[:1]:
+                if isinstance(p,(str,bytes,Path)) and not Path(p).resolve().is_relative_to(OUT.resolve()):raise PermissionError('No mutation outside reportTMP')
+    sys.dont_write_bytecode=True
+    os.environ['NUMBA_CACHE_DIR']=str(OUT/'cache')
+    sys.addaudithook(deny_writes)
+    import numpy as np
+    import pandas as pd
+    import cel_run as R
+    import cel_metr as M
+    import cel_wrt as W
+    import cel_kal as K
+    import cel_svod as SV
+    import cel_vorota as V
+    import cel_itog_lib as L
+    import cel_itog3_calc as C3
+    import cel_itog3_dev as DV
+    import cel_dannye as D
+    import cel_bd as BD
+    import cel_celi17 as ORIG
+
+    pending45=Path('/tmp/trend46_run/docs/plany/trend/cel/attempts46.jsonl')
+    pending_before=ledger_snapshot(pending45)
+    protected=set((ROOT/'scripts/trend').glob('*.py'))|set((ROOT/'tests').glob('*.py'))
+    protected.update(R.CEL.parent.glob('*.md'));protected.update(R.CEL.glob('*.csv'));protected.update(R.CEL.glob('*.json'))
+    protected.update((Path(__file__),PINFILE,AUDIT,RATE,postproof))
+    oldproof=R.CEL.parent/'proverki/proverka122_result.json'
+    protected.add(oldproof)
+    protected.add(Path('/tmp/trend43_report_prepare/result.json'))
+    def hashes(paths):return {str(p):sha(p) for p in sorted(paths)}
+    before=hashes(protected)
+    assert before[str(oldproof)]=='d5351ab8f2eca083f84dbc1b0a44a43479b6f47bd5228091a78f82b081caf0a2'
+    assert before['/tmp/trend43_report_prepare/result.json']=='59a7bdfb7be0e2a0901e4eb36f47929d02fcad48e3409fe5138406acad271b3c'
+    macrostat=stable5(D.RATE_MACRO)
+    frame=SV.read_reestr_all();canonical=frame
+    assert len(frame)==2601 and frame.name.is_unique
+    rows=actual
+    pairs=ORIG.load_pairs();best=ORIG.best_pair(pairs);bestnum=best['num']
+    assert bestnum in (122,125,126), 'Unexpected best: STOP before saved reads'
+    compared={n:next(p for p in pairs if p['num']==n) for n in labels}
+    opened45_summary={p['num']:p for p in pairs if p['num']==122 or 125<=p['num']<=current}
+    cm={int(r['num']):r for r in K.read_csv_rows(CEL/K.NAME) if r['period']==K.MAIN}
+    compared_metrics={}
+    for n,pairmeta in compared.items():
+        compared_metrics[n]={}
+        for st in ('S3','S4'):
+            compared_metrics[n][st]=dict(zip(('sharpe','ret_k','dd','wr_orig','expo','tpy_k'),pairmeta['metrics'][st]))
+            compared_metrics[n][st]['sharpe_kal']=float(cm[n][st+'_sharpe_kal'])
+            assert all(math.isfinite(v) for v in compared_metrics[n][st].values()), 'nonfinite comparison metadata'
+    row=next(r for r in rows if int(r['num'])==bestnum)
+    if current==126:assert next(p for p in pairs if p['num']==125)['lag']>0, '125 met all goals:126 must not be opened'
+    if bestnum==current:audit=audit124
+    elif bestnum==122:audit=json.loads(oldproof.read_text())
+    else:
+        assert args.best_oracle and args.best_oracle_sha==sha(args.best_oracle)
+        audit=json.loads(args.best_oracle.read_text());protected.add(args.best_oracle);before[str(args.best_oracle)]=sha(args.best_oracle)
+    assert audit['opening']==bestnum and [row['s3'],row['s4']]==audit['names']
+    for st in ('S3','S4'):
+        met=compared[current]['metrics'][st];av=audit124['strategies'][st]['aggregate_saved']
+        for val,key in zip(met,('sharpe','return_calendar','drawdown_mean17','win_mean17','exposure_mean17','trades_calendar')):
+            assert math.isfinite(float(val)) and math.isfinite(float(av[key])) and abs(float(val)-av[key])<1e-8, 'current oracle/metadata mismatch'
+    series_root = R.CEL / 'vorota'
+    bdrows = [x for x in BD.read_bd(R.CEL / BD.NAME)
+              if int(x['num']) == bestnum and x['period'] == K.MAIN]
+    assert len(bdrows) == 1
+    raw_names = {s: bdrows[0][s + '_base'] for s in ('S3', 'S4')}
+    index = canonical.set_index('name')
+    for s in ('S3', 'S4'):
+        assert raw_names[s] == index.loc[row[s.lower()], 'base']
+        assert row[s.lower()].endswith('+dv')
+        assert raw_names[s] == row[s.lower()][:-3], 'raw base is not exact stem'
+    wanted_exd = tuple(row[s][:-3] + '+exd' for s in ('s3', 's4'))
+    twins = [x for x in rows if (x['s3'], x['s4']) == wanted_exd]
+    assert len(twins) <= 1
+    paths = set((series_root / str(bestnum)).glob('*.parquet'))
+    paths.update(R.CEL / row[s] / 'daily.parquet' for s in ('s3', 's4'))
+    if twins:
+        paths.update((series_root / twins[0]['num']).glob('*.parquet'))
+    missing = [p for p in paths if not p.is_file()]
+    assert not missing, f'missing saved input: {missing}'
+    saved_before = hashes(paths)
+    saved_allowed = {p.resolve() for p in paths}
+    reads = []
+    original_read_parquet = pd.read_parquet
+
+    def bounded_saved_read(path, *positional, **kwargs):
+        p = Path(path).resolve()
+        if p in saved_allowed:
+            cutoff = '2026-02-04' if series_root.resolve() in p.parents else '2021-12-31'
+            bound = pd.Timestamp(cutoff)
+            filters = kwargs.get('filters') or []
+            if not isinstance(filters, list) or any(not isinstance(f, tuple) for f in filters):
+                raise ValueError('unsupported saved ledger filters')
+            kwargs['filters'] = filters + [('date', '<', bound)]
+            data = original_read_parquet(path, *positional, **kwargs)
+            dates = pd.to_datetime(data['date'])
+            assert len(dates) and dates.notna().all(), f'empty/invalid saved dates: {p}'
+            assert dates.max() < bound, f'saved ledger cutoff violated: {p}'
+            reads.append({'path': str(p), 'filters': repr(kwargs['filters']),
+                          'first': str(dates.min()), 'last': str(dates.max()),
+                          'rows': len(data), 'kind': 'saved ledger'})
+            return data
+        if p == D.RATE_MACRO.resolve():
+            assert kwargs.get('filters') == D._cut_filter('date', D.LAST['razrabotka'])
+            data = original_read_parquet(path, *positional, **kwargs)
+            dates = pd.to_datetime(data['date'])
+            assert len(dates) and dates.max() < pd.Timestamp('2021-12-31')
+            reads.append({'path': str(p), 'filters': repr(kwargs['filters']),
+                          'last': str(dates.max()), 'rows': len(data), 'kind': 'historical rate'})
+            return data
+        raise PermissionError(f'unapproved parquet read: {p}')
+
+    pd.read_parquet = bounded_saved_read
+    saved = L.load_pair(bestnum, row, series_root)
+    rate_rows=[]
+    with RATE.open(newline='') as f:
+        for r in csv.DictReader(f):
+            d=pd.Timestamp(r['date'])
+            if pd.Timestamp('2022-01-03')<=d<=pd.Timestamp('2026-02-03'):rate_rows.append((d,float(r['stavka_annual'])))
+    assert rate_rows and len({d for d,v in rate_rows})==len(rate_rows)
+    assert np.isfinite([v for d,v in rate_rows]).all()
+    rate=pd.Series(dict(rate_rows)).sort_index()
+    assert rate.index.min()==pd.Timestamp('2022-01-03') and rate.index.max()==pd.Timestamp('2025-12-30')
+    dev_rate = D.read_rate('razrabotka')
+
+    def projection(w, s, kr, period=K.MAIN, exclude=None):
+        values = C3.values_without(w, kr, s, period, year=exclude)
+        _, start, end, _ = next(x for x in K.PERIODS if x[0] == period)
+        mask = M.rows_of(w, start, end)
+        if exclude is not None:
+            mask &= pd.DatetimeIndex(w.dates).year != exclude
+        wr, active = W.wr_pair(w, mask)
+        tr = M.ticker_rows(w, mask, D.TICKERS)
+        assert len(tr) == 17, 'original17 coverage incomplete'
+        out = {k: values[k] for k in ('sharpe', 'ret_k', 'expo', 'tpy_k', 'dd')}
+        out.update(wr_orig=wr, wr_active=active)
+        out['lags'] = ORIG.measure((out['sharpe'], out['ret_k'], out['dd'], wr), s)
+        out['measure'] = max(out['lags'])
+        return out
+
+    def pair(values):
+        lag = max(values[s]['measure'] for s in ('S3', 'S4'))
+        return {**values, 'measure': lag,
+                'level': ORIG.level(lag, [values[s]['sharpe'] for s in ('S3', 'S4')])}
+
+    main_values = pair({s: projection(saved[s][0], s, rate) for s in ('S3', 'S4')})
+    main_metadata = [x for x in K.read_csv_rows(R.CEL/K.NAME)
+                     if int(x['num']) == bestnum and x['period'] == K.MAIN]
+    assert len(main_metadata) == 1
+    for s in ('S3','S4'):
+        main_values[s]['sharpe_kal'] = float(main_metadata[0][s+'_sharpe_kal'])
+    for strat in ('S3','S4'):
+        av=audit['strategies'][strat]['aggregate_saved']
+        for field,key in {'sharpe':'sharpe','sharpe_kal':'sharpe_calendar','ret_k':'return_calendar','expo':'exposure_mean17',
+                          'tpy_k':'trades_calendar','dd':'drawdown_mean17','wr_orig':'win_mean17'}.items():
+            assert abs(main_values[strat][field]-av[key])<1e-8, f'audit mismatch {strat}/{field}'
+    assert abs(main_values['measure']-best['lag'])<1e-12
+    next_values = pair({s: projection(saved[s][1], s, rate) for s in ('S3', 'S4')})
+    without2023 = pair({s: projection(saved[s][0], s, rate, exclude=2023)
+                        for s in ('S3', 'S4')})
+    years = {}
+    dev = {}
+    for s in ('S3', 'S4'):
+        wc, wn = saved[s]
+        year_rows = L.period_rows(wc, wn, rate)
+        expo = DV.expo_by_period(wc, L.PERIODS)
+        years[s] = [dict(x, expo_card=ex) for x, ex in zip(year_rows, expo)]
+        r = index.loc[row[s.lower()]]
+        out = {k: float(r[k]) for k in ('sharpe', 'ret_k', 'expo', 'tpy_k', 'dd')}
+        out.update(wr_orig=float(r['wr']), wr_active=float(r['wr_t']))
+        out['lags'] = ORIG.measure((out['sharpe'], out['ret_k'], out['dd'], out['wr_orig']), s)
+        out['measure'] = max(out['lags'])
+        dp = DV.dev_point(frame, row[s.lower()], s, dev_rate)
+        dev[s] = {**out, 'years': dp['years'], 'expo_years': dp['expo']}
+    raw = None
+    raw_equivalence = {}
+    raw_paths = {s: series_root/str(bestnum)/(raw_names[s]+'.parquet') for s in ('S3','S4')}
+    if all(p.is_file() for p in raw_paths.values()):
+        raw_ws = {s: R.load_series(raw_paths[s])[0] for s in ('S3','S4')}
+        raw = pair({s: projection(raw_ws[s],s,rate) for s in ('S3','S4')})
+        for s in ('S3','S4'):
+            a,b = saved[s][0],raw_ws[s]
+            same = {'dates':np.array_equal(a.dates,b.dates), 'scale':a.scale==b.scale}
+            for key in ('P','C','Ct','E','M'):
+                av,bv=getattr(a,key),getattr(b,key)
+                same[key]=(av is None and bv is None) if av is None or bv is None else np.array_equal(av,bv,equal_nan=True)
+            # Do not transfer the proof for112 to this WPA strategy.
+            # Classify this saved contrast only after checking every state field.
+            credit_path=series_root/str(bestnum)/(row[s.lower()]+'.zach.parquet')
+            credit=R.load_series(credit_path)[0]
+            error=float(np.max(np.abs(a.G-b.G-credit.G)))
+            raw_equivalence[s]={'same_state_and_costs':same,'dividend_credit_max_error':error,
+                                'credit_only':all(same.values()) and error<1e-12}
+    net_dividend_attribution = {}
+    for strat in ('S3','S4'):
+        cp=series_root/str(bestnum)/(row[strat.lower()]+'.zach.parquet')
+        if cp.is_file():
+            credit=R.load_series(cp)[0]
+            main=saved[strat][0]
+            assert np.array_equal(main.dates,credit.dates)
+            keep=M.rows_of(main,*L.WIN)
+            net_dividend_attribution[strat]={'source':str(cp),'saved_credit_port_sum_percent':
+                                            float(np.mean(credit.G[keep],axis=1).sum()*100),
+                                            'credit_G_sha256':hashlib.sha256(credit.G.tobytes()).hexdigest()}
+        else:
+            net_dividend_attribution[strat]={'status':'no exact saved zach attribution'}
+    exd = None
+    if twins:
+        exact_paths = [series_root/twins[0]['num']/(name+'.parquet') for name in wanted_exd]
+        if all(p.is_file() for p in exact_paths):
+            ws = L.load_pair(twins[0]['num'], twins[0], series_root)
+            exd = {'opening': int(twins[0]['num']), 'names': wanted_exd,
+                   'values': pair({s: projection(ws[s][0], s, rate) for s in ('S3', 'S4')})}
+    _,attempts=SV.attempts_table(frame,len(rows))
+    assert attempts==len(frame)+SV.T003==2681
+    # No automatic /tmp discovery or hidden pending45 trial adoption.
+    assert ledger_snapshot(pending45)==pending_before, 'pending46 ledger changed before count'
+    if pending45.exists():
+        protected.add(pending45);before[str(pending45)]=sha(pending45)
+        assert not any(json.loads(x).get('status')=='started' for x in pending45.read_text().splitlines() if x.strip()), 'New46 ledger: explicit recount/review needed'
+    counts={'registry_status':'canonical2601, no pending new trials', 'canonical_rows':len(frame),
+            'attempts':attempts,'numbered_openings':len(rows),'extra_views':2,
+            'primary_N':(len(rows)+2,attempts+len(rows)+2),
+            'legacy_N':(len(rows),attempts+len(rows))}
+    assert counts['primary_N']==(current+2,2681+current+2)
+    dsr = []
+    for s in ('S3', 'S4'):
+        ps = L.port_series(saved[s][0], M.rows_of(saved[s][0], *L.WIN), rate)
+        samples = {'rows': [float(x[s+'_sharpe']) for x in rows],
+                   'points': DV.distinct_trials(rows, s)}
+        for sample, trials in samples.items():
+            assert len(trials)>=2 and all(math.isfinite(float(v)) for v in trials), 'nonfinite/incomplete DSR trial sample: '+sample
+            for kind in ('primary_N', 'legacy_N'):
+                for n in counts[kind]:
+                    dsr_result=L.dsr(ps, trials, n)
+                    required=('sharpe','T','skew','kurt','N','var','sr0','dsr')
+                    assert all(k in dsr_result and math.isfinite(float(dsr_result[k])) for k in required), 'nonfinite/incomplete required DSR result'
+                    dsr.append({'strat': s, 'sample': sample, 'count_kind': kind,
+                                'N': n, 'n_observed': len(trials), 'result': dsr_result})
+    sign, _ = SV.sign_rows(frame, rows)
+    pd.read_parquet = original_read_parquet
+    result = {'best': bestnum, 'compared':compared,'opened45_summary':opened45_summary,'compared_metrics':compared_metrics,'audit_source':str(AUDIT if bestnum==current else (oldproof if bestnum==122 else args.best_oracle)), 'bounded_reads': reads,
+              'saved_net_dividend_attribution':net_dividend_attribution, 'definition': 'original17/calendar', 'counts': counts,
+              'main': main_values, 'next': next_values, 'years': years,
+              'without2023': without2023, 'development': dev,
+              'raw_base_names': raw_names, 'raw_base': raw, 'exact_exd': exd,
+              'raw_main_equivalence': raw_equivalence,
+              'dividend_caveat': ('Exact saved raw base and zach contrast for selected best only. '
+                                  'Credit-only classification requires same dates/scale/P/C/Ct/E/M '
+                                  'and main.G-base.G == saved zach.G; otherwise differences remain explicit. '
+                                  'No proof is transferred from112 and no nearest exd is substituted.'),
+              'DSR': dsr, 'sign': sign,'pending45_state_before':pending_before,
+              'pending45_state_after':ledger_snapshot(pending45),
+              'DSR_caveat': 'N includes2missing views; variance uses actual numbered rows or distinct points only.',
+              'root_sha256_before':before,'root_sha256_after':hashes(protected),'saved_series_sha256':saved_before}
+    assert stable5(D.RATE_MACRO)==macrostat, 'train rate stat drift'
+    assert ledger_snapshot(pending45)==pending_before, 'pending46 ledger changed before output'
+    assert hashes(protected) == before
+    assert hashes(paths) == saved_before
+    def normalize(x):
+        if isinstance(x, dict): return {str(k): normalize(v) for k,v in x.items()}
+        if isinstance(x, (list, tuple)): return [normalize(v) for v in x]
+        if hasattr(x, 'item'): x = x.item()
+        if isinstance(x, float) and not math.isfinite(x): return None
+        return x
+    OUT.mkdir(exist_ok=True)
+    with (OUT/'result.json').open('x') as f:f.write(json.dumps(normalize(result),ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+    lines = [f'# Круг45: открытие{current}, лучшая пара{bestnum}', '',
+             'Цель достигнута по мере.' if best['lag']==0 else 'Цель не достигнута.',
+             f'Реестр root {len(canonical)}; только уже открытые сохранённые ряды.',
+             'Выбор на использованных данных, не OOS; original17, net dividend.',
+             f'Сначала сравнение122/{current}; разрезы ниже относятся к выбранной лучшей.',
+             'Цели S3/S4: Ш .62/.92; доход16.4/14.8%; DD−34.9/−28%;',
+             'дни51.6/52.2%. Определение original17/calendar.', '', '```',
+             f'{"Показатель":<16}'+''.join(f'{x:>10}' for x in ('122:S3','122:S4',f'{current}:S3',f'{current}:S4'))]
+    for label,key in [('Шарп','sharpe'),('Шарп кал.','sharpe_kal'),('Дох кал,%','ret_k'),('Эксп,%','expo'),('Сделок/г','tpy_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]:
+        lines.append(f'{label:<16}'+''.join(f'{compared_metrics[n][st][key]:10.4f}' for n in labels for st in ('S3','S4')))
+    for i,label in enumerate(('Лаг Ш,%','Лаг дох,%','Лаг DD,%','Лаг дней,%')):
+        lines.append(f'{label:<16}'+''.join(f'{100*compared[n]["lags"][st][i]:10.4f}' for n in labels for st in ('S3','S4')))
+    for n in labels:
+        lines.append(f'{n}: мера{100*compared[n]["lag"]:.6f}%; планка{compared[n]["level"]}')
+    lines.extend(['```','','Открытые варианты круга45 рядом с базой122:', '', '```',
+                  'номер    Ш S4    дох S4,%   дни S4,%   мера пары,%'])
+    for n,p in sorted(opened45_summary.items()):
+        value=p['metrics']['S4']
+        lines.append(f'{n:<7}{value[0]:7.4f} {value[1]:10.4f} {value[3]:10.4f} {100*p["lag"]:11.5f}')
+    lines.extend(['```','',f'Далее выбранная лучшая пара{bestnum}:','','```','Показатель              S3        S4'])
+    for label,key in [('Шарп','sharpe'),('Шарп кал.','sharpe_kal'),('Дох. кал.,%','ret_k'),('Эксп,%','expo'),
+                      ('Сделок/г','tpy_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]:
+        lines += [f'{label:<21} {main_values["S3"][key]:9.4f} {main_values["S4"][key]:9.4f}']
+    for j,label in enumerate(('Лаг Ш,%','Лаг дох,%','Лаг прос,%','Лаг дней,%')):
+        lines += [f'{label:<21} {100*main_values["S3"]["lags"][j]:9.4f} {100*main_values["S4"]["lags"][j]:9.4f}']
+    lines += [f'Мера пары,% {100*main_values["measure"]:.5f}; планка{main_values["level"]}', '```', '']
+    for title,value in [('Основной',main_values),('Без2023',without2023),('Raw-base',raw)]:
+        if value is None:
+            lines += [title+': точные сохранённые ряды отсутствуют.','']
+            continue
+        lines += [title,'','```','str   Sharpe   ret_cal%  wr_orig%']
+        lines += [f'{s} {value[s]["sharpe"]:9.4f} {value[s]["ret_k"]:10.4f} {value[s]["wr_orig"]:9.4f}' for s in ('S3','S4')]
+        lines += [f'Мера пары,% {100*value["measure"]:.5f}; планка{value["level"]}']
+        lines += ['```','']
+    lines += ['Тот же вариант на разработке2015–2021','','```',
+              'str   Sharpe   ret_cal%  expo%   wr_orig%']
+    for s in ('S3','S4'):
+        value=dev[s]
+        lines += [f'{s} {value["sharpe"]:9.4f} {value["ret_k"]:10.4f} {value["expo"]:6.2f} {value["wr_orig"]:9.4f}']
+    lines += ['```','']
+    if exd is None:
+        lines += ['Точная пара exd не открывалась; ближайшая не подставляется.','']
+    else:
+        lines += [f'Точная пара exd, открытие{exd["opening"]} (справочно):','','```']
+        for s in ('S3','S4'):
+            value=exd['values'][s]
+            lines += [f'{s} Ш {value["sharpe"]:.4f} дох {value["ret_k"]:.4f}% дни {value["wr_orig"]:.4f}%']
+        lines += ['```','']
+    lines += ['Годы: Шарп / доходность за год,% / экспозиция,%','','```']
+    for j in range(len(years['S3'])):
+        a,b=years['S3'][j],years['S4'][j]
+        def cell(x):
+            sh='—' if not math.isfinite(x['sharpe_c']) else f'{x["sharpe_c"]:.2f}'
+            return f'{sh:>5}/{x["sum_c"]:6.2f}/{x["expo_card"]:5.1f}'
+        lines += [f'{a["period"]:<12} {cell(a)} {cell(b)}']
+    lines += ['```','','2026: доходность за период до03.02, не годовая.',
+              'Прочие доходности и число сделок — в календарный год.',
+              'Raw-base взят из точных метаданных выбранной пары, не соседней.',
+              'Проверка кредитного контраста выполняется заново для каждой S3/S4.']
+    for strat,evidence in raw_equivalence.items():
+        lines += [f'{strat}: credit-only={evidence["credit_only"]};',
+                  f'ошибка Gmain-Gbase-zach={evidence["dividend_credit_max_error"]:.3g}.']
+    for strat,evidence in net_dividend_attribution.items():
+        if 'saved_credit_port_sum_percent' in evidence:
+            lines += [f'{strat}: saved net-div credit за период, п.п.:',
+                      f'{evidence["saved_credit_port_sum_percent"]:.6f}.']
+        else:
+            lines += [f'{strat}: точная saved-zach атрибуция отсутствует.']
+    if any(not x['credit_only'] for x in raw_equivalence.values()):
+        lines += ['Состояния/затраты или credit различаются: это составной контраст;',
+                  'смысл сигнального отличия требует отдельной статической проверки.']
+    lines += ['Новые точные EXD-открытия этим отчётом не назначаются.',
+              'EXD показан только при точном уже открытом совпадении обоих имён.',
+              'Планка по EXD не называется. Отсутствие не восстанавливается моделью.',
+              f'ДисперсияDSR по доступным{current} строкам, два просмотра только вN.']
+    lines += ['',f'Попыток{attempts}; открытий{len(rows)}+2просмотра.',
+              f'PrimaryN={counts["primary_N"]}; legacyN={counts["legacy_N"]}.',
+              '', '```','str N    variance  count       DSR']
+    for item in dsr:
+        count='main' if item['count_kind']=='primary_N' else 'old'
+        lines += [f'{item["strat"]} {item["N"]:4} {item["sample"]:>8} {count:>6} {item["result"]["dsr"]:9.5f}']
+    lines += ['```','','Знак по реальным dev/selection metadata:','','```']
+    for key,(yes,total) in sign.items():
+        lines += [f'{key}: {yes}/{total} ({100*yes/total:.2f}%)']
+    lines += ['```','']
+    inside=False
+    for line in lines:
+        if line=='```': inside=not inside
+        elif inside and len(line)>60: raise ValueError('table width60')
+    with (OUT/'REPORT.md').open('x') as f:f.write('\n'.join(lines)+'\n')
+    print(json.dumps({'best':bestnum,'counts':counts,'sign':sign},ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
+

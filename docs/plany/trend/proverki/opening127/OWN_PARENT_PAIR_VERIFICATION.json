@@ -1,0 +1,13 @@
+{
+  "kind": "ACTUAL_OUTPUT_BYTE_EQUALITY_CHECK",
+  "child_session_reported_by_parent": 45165,
+  "parent_session_reported_by_parent": 56042,
+  "child_exit_code_reported_by_parent": 0,
+  "parent_exit_code_reported_by_parent": 0,
+  "child_result_path": "/tmp/trend46_public_peer/result.json",
+  "parent_result_path": "/tmp/trend46_public_peer/parent_result.json",
+  "result_sha256": "4af626faf26eaec2d298ddc1d0d1e0f940adb2e2d5120ce51eb5e05fdf91e904",
+  "child_terminal_retained_unmodified": true,
+  "child_terminal_parent_repeat_pending_is_historical": true,
+  "numerical_execution_by_archiver": false
+}

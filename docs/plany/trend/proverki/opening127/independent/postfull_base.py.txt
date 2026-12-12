@@ -1,0 +1,79 @@
+"""Explicit stdlib post-full metadata seal. Never runs markets or aligns HEAD."""
+import argparse,hashlib,json,math,subprocess
+from pathlib import Path
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def git(root,*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+def terminal_ok(m,path,digest):
+ c=m['postfull_contract'];mf=Path(c['manifest_path'])
+ if sha(mf)!=c['manifest_sha256'] or sha(path)!=digest:raise ValueError('full receipt SHA mismatch')
+ full=json.loads(mf.read_text());t=json.loads(Path(path).read_text())
+ if Path(path).resolve()!=Path(c['terminal_path']).resolve():raise ValueError('wrong terminal path')
+ if t.get('manifest_sha256')!=c['manifest_sha256']:raise ValueError('terminal binds another manifest')
+ for k in ('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact'):
+  if t.get(k) is not True:raise ValueError('full not successful: '+k)
+ expected=c['required_full_files']
+ if not expected or not all('test_trend_cel46_' in p for p in expected) or not set(expected)<=set(full['all_files']):raise ValueError('full46 new tests missing')
+ if len(full['all_files'])<106 or full['expected_original_tests']<=2106:raise ValueError('older full suite cannot authorize round46')
+ if full['expected_skip_cases']!=c['expected_existing_skip_cases']:raise ValueError('full skip contract changed')
+ for p,h in m['canonical_sources'].items():
+  if full['protected'].get(p)!=h:raise ValueError('canonical source absent/mismatched in full46 proof '+p)
+ n=full['expected_original_tests']
+ if t.get('total_tests')!=n or t.get('expected_tests')!=n:raise ValueError('full counts mismatch')
+ if t.get('actual_returncodes')!=[0,0,0] or t.get('phase_status')!=['finished']*3:raise ValueError('unfinished/nonzero full')
+ if t.get('failures')!=0 or t.get('errors')!=0 or t.get('skipped')!=full['expected_existing_skips']:raise ValueError('full failures/skips')
+ return dict(path=str(path),sha256=digest,manifest_path=str(mf),manifest_sha256=c['manifest_sha256'])
+def verify_sources(m):
+ for p,h in {**m['checker_sources'],**m['canonical_sources']}.items():
+  if sha(p)!=h:raise ValueError('immutable source changed: '+p)
+def committed(root,path):
+ rel=str(Path(path).resolve().relative_to(Path(root).resolve()))
+ raw=subprocess.check_output(['git','show','HEAD:'+rel],cwd=root)
+ if raw!=Path(path).read_bytes():raise ValueError('required proof/source not committed exact: '+rel)
+ return dict(path=str(path),sha256=sha(path))
+def create(m,root,expected_head,terminal,terminal_sha,output,fullproof=None,fullproof_sha=None,prior125=None,prior125_sha=None):
+ root=Path(root);out=Path(output)
+ if out.exists():raise FileExistsError(out)
+ if git(root,'rev-parse','HEAD')!=expected_head:raise ValueError('HEAD changed; no autoalign')
+ if git(root,'status','--porcelain','--untracked-files=all'):raise ValueError('base worktree not clean')
+ receipt=terminal_ok(m,terminal,terminal_sha);verify_sources(m)
+ if not fullproof or fullproof_sha!=terminal_sha or sha(fullproof)!=terminal_sha:raise ValueError('exact committed full terminal proof required')
+ fullref=committed(root,fullproof)
+ required=[root/r for r in m['postfull_contract']['required_committed_paths']]
+ refs=[committed(root,p) for p in required]
+ for p in m['canonical_sources']:committed(root,p)
+ prior=None
+ if m.get('requires_prior_victory_check') is True:
+  if not prior125 or not prior125_sha or sha(prior125)!=prior125_sha:raise ValueError('exact committed125 proof required')
+  p=json.loads(Path(prior125).read_text())
+  value=p.get('pair_mean17')
+  if p.get('opening')!=125 or isinstance(value,bool) or not isinstance(value,(float,int)) or not math.isfinite(value) or not value>0:raise ValueError('125 proof missing or victory;126 forbidden')
+  if p.get('names')!=m['postfull_contract']['prior125_names']:raise ValueError('wrong125 pair proof')
+  prior=committed(root,prior125)
+ seal=dict(kind='EXPLICIT_POSTFULL_BASE',opening=m['opening'],names=m['names'],base_head=expected_head,
+           manifest_sha256=m['self_manifest_sha256'],full=receipt,sources={**m['checker_sources'],**m['canonical_sources']},required=refs+[fullref],prior125=prior)
+ with out.open('x') as f:f.write(json.dumps(seal,ensure_ascii=False,indent=2)+'\n')
+ return seal
+
+def verify(m,root,path,digest):
+ if not path or not digest:raise ValueError('exact explicit postfull seal required')
+ if sha(path)!=digest:raise ValueError('seal SHA mismatch')
+ s=json.loads(Path(path).read_text())
+ if s.get('kind')!='EXPLICIT_POSTFULL_BASE' or s.get('opening')!=m['opening'] or s.get('names')!=m['names'] or s.get('manifest_sha256')!=m['self_manifest_sha256']:raise ValueError('wrong seal identity')
+ terminal_ok(m,s['full']['path'],s['full']['sha256']);verify_sources(m)
+ if s['sources']!={**m['checker_sources'],**m['canonical_sources']}:raise ValueError('seal source mismatch')
+ head=git(root,'rev-parse','HEAD')
+ subprocess.check_call(['git','merge-base','--is-ancestor',s['base_head'],head],cwd=root)
+ changed=git(root,'diff','--name-only',s['base_head'],head).splitlines()
+ if not set(changed)<=set(m['allowed_committed_lifecycle_deltas']):raise ValueError('unapproved commits after explicit full base')
+ for ref in s['required']+([s['prior125']] if s['prior125'] else []):
+  if sha(ref['path'])!=ref['sha256']:raise ValueError('sealed proof changed')
+ return s
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');p.add_argument('--manifest',required=True);p.add_argument('--manifest-sha',required=True);p.add_argument('--expected-head',required=True);p.add_argument('--terminal',required=True);p.add_argument('--terminal-sha',required=True);p.add_argument('--output',required=True);p.add_argument('--fullproof',required=True);p.add_argument('--fullproof-sha',required=True);p.add_argument('--prior125');p.add_argument('--prior125-sha');a=p.parse_args()
+ if not a.go or sha(a.manifest)!=a.manifest_sha:raise PermissionError('explicit GO/exact source manifest required')
+ m=json.loads(Path(a.manifest).read_text());m['self_manifest_sha256']=a.manifest_sha
+ create(m,m['postfull_contract']['root'],a.expected_head,a.terminal,a.terminal_sha,a.output,a.fullproof,a.fullproof_sha,a.prior125,a.prior125_sha)
+ print('POSTFULL_BASE_SHA',sha(a.output))
+if __name__=='__main__':main()

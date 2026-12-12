@@ -1,0 +1,18 @@
+"""Pure AST: committed README cannot stand in for actual terminal/manifest."""
+import ast,hashlib
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
+SOURCE=Path('/tmp/trend46_public_runtime/preopen127.py')
+def test_unrelated_committed_full_file_not_full_proof(tmp_path):
+ tree=ast.parse(SOURCE.read_text());fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+ start=next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='full_archives' for t in n.targets))
+ end=next(i for i,n in enumerate(fn.body[start:],start) if isinstance(n,ast.If) and ast.unparse(n.test)=='receipt is not None')
+ root=tmp_path/'repo';doc=root/'docs';archive=doc/'proverki/full46';archive.mkdir(parents=True)
+ readme=archive/'README.md';readme.write_text('Some unrelated committed full folder note')
+ actual=tmp_path/'actual';actual.mkdir();(actual/'TERMINAL.json').write_text('{"actual":"terminal"}')
+ mf=tmp_path/'manifest.json';mf.write_text('{"actual":"manifest"}')
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ item=dict(path=str(readme),sha256=sha(readme))
+ ctx=dict(context=dict(committed_full_proof=[item],full_output=str(actual),manifest_sha256=sha(mf)),full=dict(manifest_sha256=sha(mf)),Path=Path,DOC=doc,ROOT=root,sha=sha,base='BASE',subprocess=SimpleNamespace(check_output=lambda *a,**k:readme.read_bytes()),evidence_pins={})
+ with pytest.raises(AssertionError):exec(compile(ast.Module(body=fn.body[start:end],type_ignores=[]),str(SOURCE),'exec'),ctx)

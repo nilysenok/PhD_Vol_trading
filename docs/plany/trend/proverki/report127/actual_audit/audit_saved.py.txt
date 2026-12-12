@@ -1,0 +1,87 @@
+"""Independent saved-only audit; no production imports, raw bars or report rerun."""
+import csv,hashlib,json,math,sys
+from pathlib import Path
+from statistics import NormalDist
+import numpy as np
+import pandas as pd
+sys.dont_write_bytecode=True
+sys.path.insert(0,'/tmp/trend46_public_peer')
+import own_gate_extra as O
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend');CEL=ROOT/'docs/plany/trend/cel'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+read=lambda p:json.loads(Path(p).read_text())
+def csvr(p):
+ with Path(p).open() as f:return list(csv.DictReader(f))
+def close(a,b,tol=1e-8):assert math.isfinite(float(a)) and math.isfinite(float(b)) and abs(a-b)<tol,(a,b)
+rpath=Path('/tmp/trend46_report_actual/result.json');r=read(rpath);md=Path('/tmp/trend46_report_actual/REPORT.md').read_text();rows=csvr(CEL/'vorota.csv');cal=csvr(CEL/'vorota_k.csv');reg=csvr(CEL/'reestr.csv');regby={x['name']:x for x in reg}
+assert len(rows)==127 and len(reg)==2625 and [int(x['num']) for x in rows]==list(range(1,128))
+goals={'S3':(.62,16.4,-34.9,51.6),'S4':(.92,14.8,-28,52.2)}
+def lags(v,s):
+ g=goals[s];return [max(0,(g[0]-v[0])/g[0]),max(0,(g[1]-v[1])/g[1]),max(0,(abs(v[2])-abs(g[2]))/abs(g[2])),max(0,(g[3]-v[3])/g[3])]
+rank=[]
+for row in rows:
+ n=int(row['num']);c=next(x for x in cal if int(x['num'])==n and x['period']=='2022_2026');ls=[]
+ for s in goals:
+  assert c[s.lower()]==row[s.lower()]
+  v=[float(c[s+'_'+k]) for k in ('sharpe','ret_k','dd')]+[float(row[s+'_wr'])];assert all(map(math.isfinite,v));ls.append(lags(v,s))
+ if all(row[s.lower()].endswith('+dv') for s in goals):rank.append((max(map(max,ls)),sum(map(max,ls)),n))
+assert min(rank)[2]==r['best']==122
+prior=read(ROOT/'docs/plany/trend/proverki/report126/result.json');assert sha(ROOT/'docs/plany/trend/proverki/report126/result.json')=='60bdf17e23dd272745e98bb50790ce01f685916ae7b7ed9c9f42e28067e0dae8'
+for k in ('main','next','years','without2023','development','raw_base_names','raw_base','exact_exd','raw_main_equivalence','saved_net_dividend_attribution'):assert r[k]==prior[k],k
+assert r['root_sha256_before']==r['root_sha256_after']
+for p,h in r['saved_series_sha256'].items():assert sha(p)==h
+proof=read(ROOT/'docs/plany/trend/proverki/proverka122_result.json');assert sha(ROOT/'docs/plany/trend/proverki/proverka122_result.json')=='d5351ab8f2eca083f84dbc1b0a44a43479b6f47bd5228091a78f82b081caf0a2'
+assert sha('/tmp/trend46_public_peer/result.json')==sha('/tmp/trend46_public_peer/parent_result.json')=='4af626faf26eaec2d298ddc1d0d1e0f940adb2e2d5120ce51eb5e05fdf91e904'
+rateframe=pd.read_csv(ROOT/'docs/plany/trend/a_itog/stavka_dissertacii.csv');rateframe['date']=pd.to_datetime(rateframe.date);rateframe=rateframe[(rateframe.date>='2022-01-03')&(rateframe.date<='2026-02-03')];rate=rateframe.set_index('date').stavka_annual
+bestrow=rows[121];saved={};auditreads=[]
+def load(name):
+ p=CEL/'vorota/122'/(name+'.parquet');assert str(p) in r['saved_series_sha256'];q=pd.read_parquet(p,filters=[('date','<',pd.Timestamp('2026-02-04'))]);q['date']=pd.to_datetime(q.date);assert q.date.notna().all() and q.date.min()>=pd.Timestamp('2022-01-03') and q.date.max()<=pd.Timestamp('2026-02-03');auditreads.append(str(p));return q
+for s in goals:
+ name=bestrow[s.lower()];q=load(name);saved[s]=q;own=O.evaluate(q,rate,s)
+ for key,other in [('sharpe','sharpe'),('ret_k','return_calendar'),('expo','exposure_mean17'),('tpy_k','trades_calendar'),('dd','drawdown_mean17'),('wr_orig','win_mean17')]:close(r['main'][s][key],own[other]);close(r['main'][s][key],proof['strategies'][s]['aggregate_saved'][other])
+ # 2022-2025 independently sliced saved ledger, RF computed before slicing.
+ p=O.subset(q,rate,4,lambda ds:ds.year<=2025)
+ for key,other in [('sharpe','sharpe'),('ret_k','return_calendar'),('expo','exposure'),('dd','drawdown'),('wr_orig','wr_orig17')]:close(r['period2025'][s][key],p[other])
+ no=O.subset(q,rate,O.OLD.YEARS-1,lambda ds:ds.year!=2023)
+ for key,other in [('sharpe','sharpe'),('ret_k','return_calendar'),('expo','exposure'),('dd','drawdown'),('wr_orig','wr_orig17')]:close(r['without2023'][s][key],no[other])
+ raw=load(r['raw_base_names'][s]);z=load(name+'.zach');rawown=O.evaluate(raw,rate,s)
+ for key,other in [('sharpe','sharpe'),('ret_k','return_calendar'),('expo','exposure_mean17'),('dd','drawdown_mean17'),('wr_orig','win_mean17')]:close(r['raw_base'][s][key],rawown[other])
+ zsum=z.groupby('date').g_close.sum().sum()/17*100;close(zsum,r['saved_net_dividend_attribution'][s]['saved_credit_port_sum_percent'])
+ dates,total,excess=O.portfolio(q,rate)
+ for y,row in zip(range(2022,2027),r['years'][s]):
+  use=dates.year==y;part=q[q.date.dt.year==y];net=part.groupby('date').apply(lambda g:float((g.g_close-g.cost).sum())/17,include_groups=False)
+  close(row['sum_c'],net.sum()*100);close(row['expo_card'],np.mean([round(float(abs(g.pos).mean())*100,1) for _,g in part.groupby('ticker')]))
+  if int(use.sum())>=30:close(row['sharpe_c'],float(excess[use].mean()*np.sqrt(252)/np.std(total[use],ddof=1)))
+  else:assert row['sharpe_c'] is None
+ # Independent DSR formula and distinct-trial construction.
+ for sample in ('rows','points'):
+  seen={}
+  for x in rows:seen.setdefault(x[s.lower()],float(x[s+'_sharpe']))
+  trials=np.array([float(x[s+'_sharpe']) for x in rows] if sample=='rows' else list(seen.values()));var=float(np.var(trials,ddof=1));d=excess-excess.mean();m2=np.mean(d*d);sk=np.mean(d**3)/m2**1.5;ku=np.mean(d**4)/m2**2;sr=float(excess.mean()*np.sqrt(252)/np.std(total,ddof=1));nd=NormalDist()
+  for item in [x for x in r['DSR'] if x['strat']==s and x['sample']==sample]:
+   n=item['N'];v=math.sqrt(var/252)*((1-.5772156649015329)*nd.inv_cdf(1-1/n)+.5772156649015329*nd.inv_cdf(1-1/(n*math.e)));daily=sr/math.sqrt(252);dsr=nd.cdf((daily-v)*math.sqrt(len(excess)-1)/math.sqrt(1-sk*daily+(ku-1)/4*daily*daily));a=item['result']
+   for key,val in [('var',var),('sharpe',sr),('T',len(excess)),('skew',sk),('kurt',ku),('sr0',v*math.sqrt(252)),('dsr',dsr)]:close(a[key],val)
+# Independent first-point sign accounting and pair accounting; no report imports.
+sg=lambda x:int(x>0)-int(x<0)
+seen=set();counts={s:[0,0] for s in goals};both=[]
+for x in rows:
+ for s in goals:
+  n=x[s.lower()]
+  if n not in seen:
+   seen.add(n)
+   if n in regby:counts[s][0]+=sg(float(regby[n]['sharpe']))==sg(float(x[s+'_sharpe']));counts[s][1]+=1
+   else:assert n.endswith('+exd')
+ if all(x[s.lower()] in regby for s in goals):both.append(all(sg(float(regby[x[s.lower()]]['sharpe']))==sg(float(x[s+'_sharpe'])) for s in goals))
+counts['вместе']=[sum(v[0] for v in counts.values()),sum(v[1] for v in counts.values())];counts['пары (обе)']=[sum(both),len(both)];assert counts==r['sign']
+c=r['counts'];assert c['attempts']==len(reg)+80==2705 and c['numbered_openings']==127 and c['extra_views']==2 and c['new_registered_views']==0 and c['primary_N']==[129,2834]
+for period in ('main','period2025'):
+ for s in goals:
+  v=r[period][s];assert lags([v[k] for k in ('sharpe','ret_k','dd','wr_orig')],s)==v['lags']
+inside=False;width=0
+for line in md.splitlines():
+ if line=='```':inside=not inside
+ elif inside:width=max(width,len(line));assert len(line)<=60
+assert not inside and 'Цель не достигнута.' in md and 'не подтверждение legacy-победы' in md
+for p,h in r['saved_series_sha256'].items():assert sha(p)==h
+out=dict(status='ACTUAL_SAVED_REPORT46_AUDIT_PASS',report_json_sha256=sha(rpath),report_md_sha256=sha('/tmp/trend46_report_actual/REPORT.md'),best122_among_all127=True,independent_main_period2025_no2023_raw_years_netdiv_DSR_sign=True,unchanged_best122_diagnostics_exact_prior126=True,counters=c,table_max_width=width,actual_saved_reads=sorted(set(auditreads)),scope='Historic best122 is verified from previous independent proof d535 and bounded saved rows, not new raw bars. Public127 child/parent byteexact4af6 required. No strategy/model/report-writer rerun.',ROOT_writes=False,market_bar_reads=False)
+p=Path('/tmp/trend46_report_peer/ACTUAL_AUDIT.json');p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(sha(p))

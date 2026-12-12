@@ -1,0 +1,134 @@
+{
+  "status": "PREPASS ACTUAL FULL46 EXACT; root untouched",
+  "created_utc": "2026-12-12T17:42:03.158144+00:00",
+  "head_before": "a86c67bea87d1c1caa74f95f8d0e1734c1f45187",
+  "date": "2026-12-12",
+  "names": [
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+    "S4-H4-p40-m3-L-f0+dse60q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+  ],
+  "evidence": {
+    "full": {
+      "kind": "three-phase full retry, not one pytest process",
+      "actual_wrapper_session_supplied_by_parent": "74908",
+      "actual_wrapper_exit_code_supplied_by_parent": 0,
+      "manifest_sha256": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+      "wrapper_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "three_actual_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "original_files": 106,
+      "unique_junit_cases": 2221,
+      "exact_existing_skips": [
+        {
+          "classname": "tests.test_trend_pereschet",
+          "name": "test_full_check_equals_c22a",
+          "type": "pytest.skip",
+          "message": "полный прогон ~18 мин: TREND_SLOW=1"
+        },
+        {
+          "classname": "tests.test_trend_a_sprav",
+          "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+          "type": "pytest.skip",
+          "message": "тяжёлое: TREND_SLOW=1"
+        },
+        {
+          "classname": "tests.test_trend_chest",
+          "name": "test_engine_equals_a_sprav_on_real_data",
+          "type": "pytest.skip",
+          "message": "TREND_SLOW=1"
+        },
+        {
+          "classname": "tests.test_trend_chest",
+          "name": "test_check_ok",
+          "type": "pytest.skip",
+          "message": "TREND_SLOW=1"
+        }
+      ],
+      "failures": 0,
+      "errors": 0,
+      "protected_count": 6363,
+      "current_pin_exceptions": [],
+      "proof_file_sha256": {
+        "/tmp/trend46_full/MANIFEST.json": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+        "/tmp/trend46_full/full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+        "/private/tmp/trend46_full_actual/TERMINAL.json": "0a2f3be8b6005715eb12811b1191b928030fec831f88a26ea2f076f6c0f8d517",
+        "/private/tmp/trend46_full_actual/PROCESS_TERMINALS.json": "b743c6df40dbbf304c41d689df7a5787490e4c9ecace7ec343799bfdf5ba3bdf",
+        "/private/tmp/trend46_full_actual/prelaunch.json": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+        "/private/tmp/trend46_full_actual/JOINED_HONEST.log": "b25fff828d53d5dc64eea37ced57157dc401ea2b8ae6192e2bb8bd2273a0ebcd",
+        "/private/tmp/trend46_full_actual/serial_pereschet/junit.xml": "8724a192c4ca7fc9a70037d66b3e4fb35dde0d4657cc673a4500b14a37416b05",
+        "/private/tmp/trend46_full_actual/serial_pereschet/pytest.log": "652d386a965904197229ed30a25bdf32a550b1de0286a58a93abd6d02ec07741",
+        "/private/tmp/trend46_full_actual/shard1/junit.xml": "a06a4bcc3e3e9d045b95e23a9b8a741f8f5dd9a8ff54160b3403483751ad39b9",
+        "/private/tmp/trend46_full_actual/shard1/pytest.log": "aa9925a9bb1e790a6cc4281c6b74b4297d05dd8242d168fd6118f45dbbfd23e4",
+        "/private/tmp/trend46_full_actual/shard2/junit.xml": "335027cefb6b1ae3b11a122160420b558f3240b5f5e6b549eca8a8d5468f1c01",
+        "/private/tmp/trend46_full_actual/shard2/pytest.log": "16823b734a317ab5810e2bb40bfdf7e607d2df5d0acd4b1da664343e7586a118",
+        "/tmp/trend_rf_boundary_review/exact_csv_paths.txt": "194a57e09be7af5e9a09b2a069c4996b5d96e3a012f8fc376e14d8a71b8bd72d",
+        "/tmp/trend_rf_boundary_review/current_ranges_v2.json": "66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8",
+        "/tmp/trend46_run/docs/plany/trend/cel/attempts46.jsonl": "26ca0edd97e2729061f67b156a0ed6800297d108e5d30dba3d400899f4c8964a",
+        "/private/tmp/trend46_postprocessed/docs/plany/trend/cel/attempts46.jsonl": "26ca0edd97e2729061f67b156a0ed6800297d108e5d30dba3d400899f4c8964a",
+        "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/attempts46.jsonl": "26ca0edd97e2729061f67b156a0ed6800297d108e5d30dba3d400899f4c8964a",
+        "/tmp/trend43_full_pytest.log": "f67427478b94975e4df77f9e144e8931da330b278465fb8a8af00713caf31d2d"
+      },
+      "failed_original_full": {
+        "session": 53691,
+        "actual_exit_code": 1,
+        "passed": 1811,
+        "failed": 1,
+        "skipped": 4,
+        "accepted_as_full_success": false,
+        "log": "/tmp/trend43_full_pytest.log"
+      }
+    },
+    "check": {
+      "path": "/tmp/trend46_public_runtime/check_before127.log",
+      "sha256": "4211a9c5961525c7f413ad7acd17a7c66ba108235d2984ad5069c496472e6284",
+      "summary": "126 openings; OK",
+      "exit0_supplied_by_parent": true
+    },
+    "context": {
+      "path": "/tmp/trend46_public_runtime/ACTUAL_FULL46_CONTEXT.json",
+      "sha256": "b7c8ff555285ec985d6db009167bc97c14fc155ca8834fd4dc4f24a8dba44875"
+    }
+  },
+  "full_protected_count": 6363,
+  "scientific_evidence_sha256": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/recover46/EVIDENCE46.json": "2210b4ea9671c5248c7d4471ba3fd5d7d71a8369fe2e0e7f6fe6583fceab874a",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/recover46/RECOVERY_RECEIPT.json": "a6495f0158cfb183360f853b2219287a5f235926f8eab5af42bbf9f74907356e",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/recover46/failed_recovery_independent46.tar": "296906d4ee27fbd48d476b1e48f789dc9529973ed878faaa6ef89d9af4498a2f",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/TERMINAL.json": "0a2f3be8b6005715eb12811b1191b928030fec831f88a26ea2f076f6c0f8d517",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/MANIFEST.json": "a217fb007f77859404dc7c21a7f4dd9b1e223c3523e6acf59501cb16658add66",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/PROCESS_TERMINALS.json": "b743c6df40dbbf304c41d689df7a5787490e4c9ecace7ec343799bfdf5ba3bdf",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/parent/actual_tool_exit0_receipt.json": "11226e3a4172654e21123371e7cba6a5f54642c6fd1fd2b79f59eccd5162055a",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/admit46/result.json": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full46/admit46/parent_result.json": "e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655"
+  },
+  "propuska_before_sha256": "523184e35a5a5166af056bf86f5962880bbe6c987b854abe3e0572183b2e91ab",
+  "draft_row_sha256": "c63839aa52cd289c45ebc46df6100b26e0e99727c6788dd0b0c22cdeb1006ab7",
+  "manual_before": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CIKLY.md": {
+      "snapshot": "/tmp/trend46_public_runtime/lifecycle_before/CIKLY.md",
+      "sha256": "b133ba2017af5cf7fb2d5c2581496f7c01e8b2b23dd697f59936548bb3ef1f22"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES46.md": {
+      "snapshot": "/tmp/trend46_public_runtime/lifecycle_before/GATES46.md",
+      "sha256": "26dc4116f3a3105d7a3632d9ebe3b4c96eb9bb4ab48479211929ef5b860d8d1d"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": {
+      "snapshot": "/tmp/trend46_public_runtime/lifecycle_before/PEREDACHA.md",
+      "sha256": "e81fff7d3e9a6f3db6761e3c3d12e5156f2bead63a726a95bc0949a3d11e263f"
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": {
+      "snapshot": "/tmp/trend46_public_runtime/lifecycle_before/ZHURNAL.md",
+      "sha256": "35650af37965185d374e8e89909facfe39a0996fe3c7ee47d81d057c903d735b"
+    }
+  },
+  "helper_sha256": {
+    "/tmp/trend46_public_runtime/preopen127.py": "921b49c962f1fc7aea9d585be5405879b3b5d09b5bd77cbe4ee8069db06512bf",
+    "/tmp/trend46_public_runtime/attest46.py": "6b73f7ea019866f3bdc4480492979ab78be32972d3594c0847580effc6da3994",
+    "/tmp/trend46_public_runtime/postopen127.py": "70e0935541ed1fce5843d5cb3da51c3aafbfe1765b147f2c10d6d7d3bab2dcac",
+    "/tmp/trend46_public_runtime/PUBLIC_PINS.json": "25c9fc7218f885dec282461601908b85863813bf0d60ff76c76cc69cf1d84ab0",
+    "/tmp/trend46_public_runtime/CONTRACT.json": "777832d14202bb7be01e917e7374d311cb6d1f3b310e5db4a7be55b01b3a7a35"
+  }
+}

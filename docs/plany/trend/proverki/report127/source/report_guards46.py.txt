@@ -1,0 +1,50 @@
+"""Saved report46 guard/accounting helpers. No I/O on import."""
+import csv,hashlib,json,math
+from pathlib import Path
+BASELINE126_SHA='60bdf17e23dd272745e98bb50790ce01f685916ae7b7ed9c9f42e28067e0dae8'
+TRAIN_SHA='e2535e1995067917aa742ef44bc225205633e5b367076f6c0cfcea21f4cf2655'
+RECOVERY_SHA='a6495f0158cfb183360f853b2219287a5f235926f8eab5af42bbf9f74907356e'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def csv_rows(p):
+    with Path(p).open(newline='',encoding='utf-8') as f:return list(csv.DictReader(f))
+def accounting(baseline,before,current,opening_rows,attempts):
+    prior=baseline['counts'];base_open=prior['numbered_openings'];base_views=prior['extra_views']
+    assert type(base_open) is int and type(base_views) is int and base_open==126 and base_views>=0
+    assert len(opening_rows)==127 and [int(r['num']) for r in opening_rows]==list(range(1,128))
+    assert type(attempts) is int and attempts>=0
+    assert current[:len(before)]==before,'registered view history changed'
+    def key(r):
+        out=tuple(r[k] for k in ('param','strat','name'))
+        assert all(isinstance(v,str) and v for v in out),'invalid registered view descriptor'
+        return out
+    old={key(r) for r in before};added=set()
+    for r in current[len(before):]:
+        k=key(r);assert k[0].startswith('Л35:') and k not in old and k not in added,'unregistered/duplicate new view'
+        added.add(k)
+    views=base_views+len(added);n=len(opening_rows)
+    return dict(registry_status='canonical2625; no hidden pending new trials',canonical_rows=2625,attempts=attempts,
+        numbered_openings=n,extra_views=views,baseline_views=base_views,new_registered_views=len(added),
+        new_view_keys=sorted(added),primary_N=(n+views,attempts+n+views),legacy_N=(n,attempts+n),
+        policy='Baseline closed126 counter plus uniquely appended registered (param,strat,name) descriptors. Byte-exact child/parent verification of the same already-opened hypothesis is verification, not a second selection trial/view. No new descriptor is invented from report reads. Hypothetical removed streams are diagnostics, not new financial trials.')
+def verify_inputs(root,args,pair):
+    root=Path(root);audit=Path(args.oracle);parent=Path(args.oracle_parent)
+    assert audit.resolve()!=parent.resolve(),'separate child and parent result paths required'
+    assert sha(audit)==args.oracle_sha==sha(parent)==args.oracle_parent_sha,'public independent child/parent not byte-exact'
+    body=json.loads(audit.read_text());assert body['opening']==127 and body['names']==list(pair)
+    post=Path(args.postproof);pre=Path(args.preopen)
+    assert sha(post)==args.postproof_sha and sha(pre)==args.preopen_sha
+    pp=json.loads(post.read_text());before=json.loads(pre.read_text())
+    assert pp['status']=='PASS' and not pp['errors'] and not pp['review_required']
+    assert pp['manifest_sha256']==args.preopen_sha and before['expected_new_number']==127 and before['names']==list(pair)
+    assert before['opening_before']==before['historical_cap46']==126 and before['registry_rows']==2625
+    assert sha(root/'docs/plany/trend/cel/reestr.csv')==before['protected_sha256'][str(root/'docs/plany/trend/cel/reestr.csv')]
+    index=root/'docs/plany/trend/proverki/recover46/EVIDENCE46.json';receipt=root/'docs/plany/trend/proverki/recover46/RECOVERY_RECEIPT.json'
+    meta=json.loads(index.read_text());assert meta['files']['independent_checker/result.json']==meta['files']['independent_checker/parent_result.json']==TRAIN_SHA
+    archive=root/'docs/plany/trend/proverki/recover46/failed_recovery_independent46.tar'
+    assert sha(archive)==meta['archive_sha256'] and sha(receipt)==RECOVERY_SHA
+    assert json.loads(receipt.read_text())['new_actual_full17_trials']==0
+    baseline=root/'docs/plany/trend/proverki/report126/result.json';assert sha(baseline)==BASELINE126_SHA
+    snapshots=[x for x in before['csv_snapshots'] if x['relative_to_cel']=='ustoj_prosmotry.csv'];assert len(snapshots)==1
+    view_before=Path(snapshots[0]['snapshot']);assert sha(view_before)==snapshots[0]['sha256']
+    return dict(audit=body,preopen=before,baseline=json.loads(baseline.read_text()),view_before=csv_rows(view_before),
+                extra_protected={audit,parent,post,pre,index,receipt,archive,baseline,view_before})

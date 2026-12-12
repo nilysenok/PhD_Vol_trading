@@ -1,0 +1,18 @@
+{
+  "own43_core.py": "95e81f93d02e637f83739ccb6b2e67a7e1d45d45bdc751369679068b0b79de20",
+  "own43_gate_extra.py": "689ecffbb3eb2b0701086a6837bb37bdd98eb60f53c1d4b2dabc677f7cafca34",
+  "postfull_base.py": "b512a44e934ea703c896ad93babc376cd5b5bb2e942f6aff334bac8372a8141f",
+  "own46_features.py": "f3705ae7d80ff1634d97c8a1b98986989eea4ff298350b945253cfcd083c27f6",
+  "test_lifecycle_fake.py": "50c444b2fa074b1d314b37d37db58952aaa32aba3934ad984389966457abd6e8",
+  "own46_metrics.py": "7dc2a1047988ef84f74ce2de08c889279b6dbed7682699409303f1c0293bd55b",
+  "own45_core.py": "0c5067831d50ada308f9e3858bfc4ea345009022b86a215f3bf31534ddfb5225",
+  "own_gate_extra.py": "4a053f5dc32f3bface8da1e721611ac82daa625479575cee5bad6b014d8e4acf",
+  "proverka127.py": "b4feb782d66ad4bbe027512d00eed4eda021eb7da10d8cfd0bc8b0601c2693e6",
+  "prepare.py": "52eed373de3f2c73a3aeaad0fb87f7ca281c05ac4246764f65fb476389923d69",
+  "own46_core.py": "4caf1c37a404b3f6069598b585a38988c7d66af69ba5aff4c16c907533d41ebd",
+  "PLAN.md": "d996a3e95cdcd8d04f029a5fa02090960d7d1d01528e35bb7b6936ceb2e70424",
+  "fake_green.log": "1253f6ca793d46eb9c48b6f1606064815d0bb62be75a701be4c49494044e47ce",
+  "ancestors/postfull_base.py": "34077ac9da82b7a62c6c072ab4814249243800bc97018c77b54f450961648c0c",
+  "ancestors/proverka126.py": "7cc2f46b665f57999a74f00a026f98f38d550b3f97b935ffcca065bc97e26c53",
+  "ancestors/own_gate_extra.py": "6cbce3ebac55f7a12e4f7c568fa6e85f5cc2952f5462ddcf3bf8f4ee4652c104"
+}

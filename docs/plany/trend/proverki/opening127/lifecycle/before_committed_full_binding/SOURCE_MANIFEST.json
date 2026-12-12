@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_ONLY_NO_ACTUAL_FULL_CONTEXT_OR_PUBLIC_GO",
+  "files": {
+    "preopen127.py": "8a9d2b923265541816b9c1c7b4d4a1b9a2d0adab087ddc849eb614b49cc7254c",
+    "attest46.py": "6b73f7ea019866f3bdc4480492979ab78be32972d3594c0847580effc6da3994",
+    "postopen127.py": "70e0935541ed1fce5843d5cb3da51c3aafbfe1765b147f2c10d6d7d3bab2dcac",
+    "test_public_plan_fake.py": "9e29e07088111be4b2d627614146a348dcce39cdd2258a0b0a11ad1066e61b5a",
+    "CONTRACT.json": "777832d14202bb7be01e917e7374d311cb6d1f3b310e5db4a7be55b01b3a7a35",
+    "PUBLIC_PINS.json": "25c9fc7218f885dec282461601908b85863813bf0d60ff76c76cc69cf1d84ab0",
+    "PLAN.md": "fabe5b7588238007db44350116c8a8d00d3ae7b55dc90bbf39921d84d8674055",
+    "synthetic_fake.log": "9acd31e10db46689f41e483bd47d34e3542fb4ceaa9230e52769742c670ddc3f"
+  },
+  "synthetic_fake": "9 passed",
+  "models_run": 0,
+  "ROOT_writes": 0,
+  "prepass_executed": false,
+  "public127_executed": false
+}

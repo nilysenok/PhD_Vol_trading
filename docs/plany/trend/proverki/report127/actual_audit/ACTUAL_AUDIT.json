@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_SAVED_REPORT46_AUDIT_PASS",
+  "report_json_sha256": "9333c1000b00908abe719b7a358f9af62e7653c506b657ce9cdf1cc8e94195ab",
+  "report_md_sha256": "1d0f523e70ac68cf8a4cf576f175b9c2bdc634f99b5eaaaf0fa48efca9275790",
+  "best122_among_all127": true,
+  "independent_main_period2025_no2023_raw_years_netdiv_DSR_sign": true,
+  "unchanged_best122_diagnostics_exact_prior126": true,
+  "counters": {
+    "registry_status": "canonical2625; no hidden pending new trials",
+    "canonical_rows": 2625,
+    "attempts": 2705,
+    "numbered_openings": 127,
+    "extra_views": 2,
+    "baseline_views": 2,
+    "new_registered_views": 0,
+    "new_view_keys": [],
+    "primary_N": [
+      129,
+      2834
+    ],
+    "legacy_N": [
+      127,
+      2832
+    ],
+    "policy": "Baseline closed126 counter plus uniquely appended registered (param,strat,name) descriptors. Byte-exact child/parent verification of the same already-opened hypothesis is verification, not a second selection trial/view. No new descriptor is invented from report reads. Hypothetical removed streams are diagnostics, not new financial trials."
+  },
+  "table_max_width": 56,
+  "actual_saved_reads": [
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv.zach.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv.zach.parquet",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/vorota/122/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50.parquet"
+  ],
+  "scope": "Historic best122 is verified from previous independent proof d535 and bounded saved rows, not new raw bars. Public127 child/parent byteexact4af6 required. No strategy/model/report-writer rerun.",
+  "ROOT_writes": false,
+  "market_bar_reads": false,
+  "registered_view_snapshot_exact_no_new_keys": true,
+  "actual127_postproof_exact_PASS": true
+}

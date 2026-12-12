@@ -1,0 +1,57 @@
+"""Pure stdlib/fake lifecycle guards; no realpublic/market/model inputs."""
+import importlib.util,json,hashlib,sys
+from pathlib import Path
+from unittest.mock import patch
+import pytest
+HERE=Path(__file__).resolve().parent
+
+def module(name):
+ spec=importlib.util.spec_from_file_location('public127_'+name,HERE/(name+'.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+def test_authorization_denies_before_any_fileio():
+ p=module('proverka127');p.sha=lambda p:(_ for _ in ()).throw(AssertionError('unexpected IO'))
+ with pytest.raises(PermissionError):p.preflight(False,'anything')
+ assert 'subprocess' in vars(p) and callable(p.subprocess.check_output)
+
+def test_default_prepare_source_plan_does_not_read_artifacts(capsys):
+ p=module('prepare');p.sha=lambda p:(_ for _ in ()).throw(AssertionError('unexpected IO'))
+ with patch.object(sys,'argv',['prepare.py']):p.main()
+ assert 'SOURCE PLAN ONLY' in capsys.readouterr().out
+
+def test_committed_resolves_alias(tmp_path):
+ p=module('postfull_base');root=tmp_path/'root';root.mkdir();alias=tmp_path/'alias';alias.symlink_to(root,target_is_directory=True)
+ proof=root/'proof.json';proof.write_text('{}')
+ def fake(cmd,cwd):
+  assert cmd==['git','show','HEAD:proof.json'];return proof.read_bytes()
+ with patch.object(p.subprocess,'check_output',fake):r=p.committed(alias,proof.resolve())
+ assert r['sha256']==p.sha(proof)
+
+@pytest.mark.parametrize('bad',['HEAD','dirty'])
+def test_seal_refuses_unsafe_base_before_terminalio(tmp_path,bad):
+ p=module('postfull_base');p.git=lambda root,*args:('WRONG' if bad=='HEAD' else 'H') if args==('rev-parse','HEAD') else 'DIRTY'
+ p.terminal_ok=lambda *a:(_ for _ in ()).throw(AssertionError('terminal touched prematurely'))
+ with pytest.raises(ValueError):p.create({},tmp_path,'H','futureterminal','sha',tmp_path/'seal.json')
+
+def full_fixture(tmp,p):
+ src=tmp/'source.py';src.write_text('pass')
+ new=[f'tests/test_trend_cel46_{i}.py' for i in range(6)]
+ full=dict(expected_original_tests=2221,all_files=[f'tests/old{i}.py' for i in range(100)]+new,expected_existing_skips=4,expected_skip_cases=[{'name':'oldskip'+str(i)} for i in range(4)],protected={str(src):p.sha(src)})
+ mf=tmp/'MANIFEST.json';mf.write_text(json.dumps(full))
+ flags=('success','complete_coverage','unique_caseids','junit_zero_failures_errors','exact_expected_skip_cases','original_full_file_glob_exact','source_data_tests_hashes_after_exact')
+ term=dict(manifest_sha256=p.sha(mf),total_tests=2221,expected_tests=2221,actual_returncodes=[0,0,0],phase_status=['finished']*3,failures=0,errors=0,skipped=4,**{k:True for k in flags})
+ tp=tmp/'TERMINAL.json';tp.write_text(json.dumps(term))
+ m=dict(canonical_sources={str(src):p.sha(src)},postfull_contract=dict(manifest_path=str(mf),manifest_sha256=p.sha(mf),terminal_path=str(tp),required_full_files=new,expected_existing_skip_cases=full['expected_skip_cases']))
+ return m,mf,tp,full,term
+
+@pytest.mark.parametrize('bad',[None,'oldfull','code','skip','source'])
+def test_full46_required_not_old_full45(tmp_path,bad):
+ p=module('postfull_base');m,mf,tp,f,t=full_fixture(tmp_path,p)
+ if bad=='oldfull':f['expected_original_tests']=2106;f['all_files']=f['all_files'][:100]
+ if bad=='code':t['actual_returncodes']=[0,1,0]
+ if bad=='skip':f['expected_skip_cases']=[]
+ if bad=='source':f['protected']={}
+ mf.write_text(json.dumps(f));tp.write_text(json.dumps(t));m['postfull_contract']['manifest_sha256']=p.sha(mf);t['manifest_sha256']=p.sha(mf);tp.write_text(json.dumps(t))
+ run=lambda:p.terminal_ok(m,tp,p.sha(tp))
+ if bad:
+  with pytest.raises(ValueError):run()
+ else:assert run()['manifest_sha256']==p.sha(mf)

@@ -1,0 +1,29 @@
+"""Pure fake registered counter data only; no engines, actual series or markets."""
+import importlib.util,types
+from pathlib import Path
+import pytest
+spec=importlib.util.spec_from_file_location('guards_under_test',Path(__file__).with_name('report_guards46.py'))
+G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G)
+def row(n):return dict(param='Л35:'+str(n),strat='S4',name='name'+str(n))
+def base():return dict(counts=dict(numbered_openings=126,extra_views=2))
+def openings():return [dict(num=str(n)) for n in range(1,128)]
+def test_exact_repeat_adds_no_view():
+ before=[row(1),row(2)];v=G.accounting(base(),before,before,openings(),2705)
+ assert v['extra_views']==2 and v['new_registered_views']==0 and v['primary_N']==(129,2834)
+def test_registered_new_descriptor_counted_once():
+ before=[row(1),row(2)];v=G.accounting(base(),before,before+[row(3)],openings(),2705)
+ assert v['extra_views']==3 and v['new_registered_views']==1 and v['primary_N']==(130,2835)
+def test_not_hardcoded_two_views():
+ b=base();b['counts']['extra_views']=5;v=G.accounting(b,[],[],openings(),2705)
+ assert v['extra_views']==5 and v['primary_N']==(132,2837)
+def test_duplicate_descriptor_rejected():
+ before=[row(1)]
+ with pytest.raises(AssertionError):G.accounting(base(),before,before+[row(1)],openings(),2705)
+def test_old_history_cannot_change():
+ with pytest.raises(AssertionError):G.accounting(base(),[row(1)],[row(2)],openings(),2705)
+def test_arbitrary_unregistered_view_rejected():
+ r=row(1);r['param']='other'
+ with pytest.raises(AssertionError):G.accounting(base(),[],[r],openings(),2705)
+def test_same_child_parent_path_not_separate_repeat(tmp_path):
+ p=tmp_path/'same.json';args=types.SimpleNamespace(oracle=p,oracle_parent=p)
+ with pytest.raises(AssertionError):G.verify_inputs(tmp_path,args,('S3','S4'))

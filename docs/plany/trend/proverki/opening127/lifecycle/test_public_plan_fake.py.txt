@@ -1,0 +1,39 @@
+"""Purefake stdlib metadata guards only. No ROOT data, models or full runs."""
+import importlib.util,json,sys
+from pathlib import Path
+import pytest
+B=Path(__file__).resolve().parent
+sys.path.insert(0,str(B))
+import attest46 as A
+import preopen127 as P
+import postopen127 as O
+
+def test_missing_actual_context_refused(tmp_path):
+ with pytest.raises(FileNotFoundError):A.attest(tmp_path/'missing.json','fake')
+def test_explicit_context_sha_required(tmp_path):
+ p=tmp_path/'context.json';p.write_text('{}')
+ with pytest.raises(AssertionError):A.attest(p,'fake')
+def test_not_reviewed_context_refused(tmp_path):
+ p=tmp_path/'context.json';p.write_text(json.dumps(dict(status='DRAFT',authorized_by='fake')))
+ with pytest.raises(AssertionError):A.attest(p,A.sha(p))
+def test_nonzero_full_receipt_refused(tmp_path):
+ p=tmp_path/'context.json';p.write_text(json.dumps(dict(status='PARENT_REVIEWED_ACTUAL_FULL46',authorized_by='parent',wrapper_exit_code=1,wrapper_session=1)))
+ with pytest.raises(AssertionError):A.attest(p,A.sha(p))
+def test_actual_check_path_and_casecount(tmp_path,monkeypatch):
+ monkeypatch.setattr(P,'OUT',tmp_path);p=tmp_path/'check_before127.log';p.write_text('ворота: открытий 126\nOK\n')
+ assert P.check_evidence(p)['summary']=='126 openings; OK'
+ p.write_text('ворота: открытий 125\nOK\n')
+ with pytest.raises(AssertionError):P.check_evidence(p)
+def test_other_check_path_refused(tmp_path,monkeypatch):
+ monkeypatch.setattr(P,'OUT',tmp_path);p=tmp_path/'other.log';p.write_text('ворота: открытий 126\nOK\n')
+ with pytest.raises(AssertionError):P.check_evidence(p)
+def test_postproof_csv_rejects_bad_header():
+ with pytest.raises(AssertionError):O.decode(b'a,a\n1,2\n')
+def test_postproof_csv_rejects_bad_rows():
+ with pytest.raises(AssertionError):O.decode(b'a,b\n1\n')
+def test_immutable_contract_pair_and_allowlist():
+ c=json.loads((B/'CONTRACT.json').read_text())
+ assert [P.S3,P.S4]==c['names']==[O.S3,O.S4]
+ assert c['opening_before']==126 and c['expected_opening']==127
+ assert len(P.MANUAL)==4 and str(P.DOC/'GATES46.md') in P.MANUAL
+ assert c['allowed_csv_deltas']=={'vorota.csv':1,'vorota_k.csv':3,'vorota_bd.csv':3,'vorota_dop.csv':1}

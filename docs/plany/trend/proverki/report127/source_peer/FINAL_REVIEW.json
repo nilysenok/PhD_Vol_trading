@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE_PEER_PASS",
+  "source_manifest_sha256": "fe35dd6f1433bff0b6e6290a33e132b973ca792d5583a132f9c4d303cbe1a09e",
+  "source_files_exact": true,
+  "projection_pair_AST_exact_ancestor45": true,
+  "independent_fake_tests": "24 passed in 0.08s",
+  "reviewed": [
+    "original17/calendar best over all registered dividend pairs; legacy active121 not victory",
+    "exact127 names/current independent child-parent and postproof/preopen binding",
+    "train e253 and recovery a649 archived proof requirements",
+    "saved-only bounded parquet reads and protected/saved SHA before-after",
+    "main oracle numeric finite match; DSR samples and all required outputs finite",
+    "dynamic unique registered views from closed126 baseline; no duplicate own diagnostic trial inflation",
+    "years/exposure/trades/no2023/development/raw/netdiv/exactEXD",
+    "renderer all fenced tables <=60"
+  ],
+  "limitations": [
+    "Source/fake review only; actual127 proof/report not read or generated.",
+    "Actual child/parent source enforces future-prefix zero/cap1 before emitting the byte-exact proof required by report."
+  ],
+  "ROOT_writes": false,
+  "actual_market_reads": false,
+  "actual_report_executed": false
+}

@@ -1,0 +1,109 @@
+"""Saved report46 renderer; no execution or I/O on import."""
+import math
+
+def render(OUT,env):
+    current,best,bestnum,canonical,labels,compared_metrics,compared,opened_summary,main_values,period2025,next_values,without2023,raw,dev,exd,years,raw_equivalence,net_dividend_attribution,attempts,rows,counts,dsr,sign=(env[k] for k in ['current', 'best', 'bestnum', 'canonical', 'labels', 'compared_metrics', 'compared', 'opened_summary', 'main_values', 'period2025', 'next_values', 'without2023', 'raw', 'dev', 'exd', 'years', 'raw_equivalence', 'net_dividend_attribution', 'attempts', 'rows', 'counts', 'dsr', 'sign'])
+    lines = [f'# Круг 46: открытие {current}, лучшая пара {bestnum}', '',
+             'Цель достигнута по мере.' if best['lag']==0 else 'Цель не достигнута.',
+             f'Реестр root {len(canonical)}; только уже открытые сохранённые ряды.',
+             'Выбор на использованных данных, не OOS; original17/calendar, net dividend. Значимость не установлена.',
+             f'Сначала сравнение 122/{current}; разрезы ниже относятся к выбранной лучшей.',
+             'Цели S3/S4: Ш .62/.92; доход16.4/14.8%; DD−34.9/−28%;',
+             'дни51.6/52.2%. Определение original17/calendar.', '', '```',
+             f'{"Показатель":<16}'+''.join(f'{x:>10}' for x in ('122:S3','122:S4',f'{current}:S3',f'{current}:S4'))]
+    for label,key in [('Шарп','sharpe'),('Шарп кал.','sharpe_kal'),('Дох кал,%','ret_k'),('Эксп,%','expo'),('Сделок/г','tpy_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]:
+        lines.append(f'{label:<16}'+''.join(f'{compared_metrics[n][st][key]:10.4f}' for n in labels for st in ('S3','S4')))
+    for i,label in enumerate(('Лаг Ш,%','Лаг дох,%','Лаг DD,%','Лаг дней,%')):
+        lines.append(f'{label:<16}'+''.join(f'{100*compared[n]["lags"][st][i]:10.4f}' for n in labels for st in ('S3','S4')))
+    for n in labels:
+        lines.append(f'{n}: мера{100*compared[n]["lag"]:.6f}%; планка{compared[n]["level"]}')
+    lines += ['```']
+    for period_title,period_values in [('основной период',main_values),('2022–2025',period2025)]:
+        lines += ['', 'Цель / факт / статус: '+period_title, '', '```',
+                  'показатель        цель S3/S4    факт S3/S4   статус']
+        for i,(label,key) in enumerate([('Шарп','sharpe'),('Дох. кал.,%','ret_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]):
+            goals={'S3':(.62,16.4,-34.9,51.6),'S4':(.92,14.8,-28,52.2)}
+            a,bv=(period_values[st][key] for st in ('S3','S4'));g,h=(goals[st][i] for st in ('S3','S4'))
+            status='да' if all(period_values[st]['lags'][i]==0 for st in ('S3','S4')) else 'нет'
+            lines.append(f'{label:<17}{g:5.2f}/{h:5.2f} {a:6.2f}/{bv:6.2f}  {status}')
+        lines += ['```']
+    lines += ['','Legacy CEL_ITOG3 может по совместимости показывать 121 и active-only 0. Основной выбор этого отчёта — только original17/calendar; это не подтверждение legacy-победы.',
+              '2023 год выделен отдельно: без него приведён тот же вариант, не новый выбор. Концентрация результата по году ограничивает надёжность.',
+              'Умолчания: параметры выбранной пары не меняются; raw и exact EXD справочные; отсутствующее точное EXD не моделируется. Политика учёта просмотров записана в JSON.',
+              'Независимый child/parent публичной проверки побайтно равны; диагностические гипотетические потоки не являются новыми финансовыми испытаниями.']
+    lines.extend(['','Открытые варианты круга 46 рядом с базой 122:', '', '```',
+                  'номер    Ш S4    дох S4,%   дни S4,%   мера пары,%'])
+    for n,p in sorted(opened_summary.items()):
+        value=p['metrics']['S4']
+        lines.append(f'{n:<7}{value[0]:7.4f} {value[1]:10.4f} {value[3]:10.4f} {100*p["lag"]:11.5f}')
+    lines.extend(['```','',f'Далее выбранная лучшая пара {bestnum}:','','```','Показатель              S3        S4'])
+    for label,key in [('Шарп','sharpe'),('Шарп кал.','sharpe_kal'),('Дох. кал.,%','ret_k'),('Эксп,%','expo'),
+                      ('Сделок/г','tpy_k'),('Просадка,%','dd'),('Дней+ orig17,%','wr_orig')]:
+        lines += [f'{label:<21} {main_values["S3"][key]:9.4f} {main_values["S4"][key]:9.4f}']
+    for j,label in enumerate(('Лаг Ш,%','Лаг дох,%','Лаг прос,%','Лаг дней,%')):
+        lines += [f'{label:<21} {100*main_values["S3"]["lags"][j]:9.4f} {100*main_values["S4"]["lags"][j]:9.4f}']
+    lines += [f'Мера пары,% {100*main_values["measure"]:.5f}; планка{main_values["level"]}', '```', '']
+    for title,value in [('Основной',main_values),('2022–2025',period2025),('Без2023',without2023),('Raw-base',raw)]:
+        if value is None:
+            lines += [title+': точные сохранённые ряды отсутствуют.','']
+            continue
+        lines += [title,'','```','str Шарп   дох.кал%  прос%   дни+%  эксп%  сделок/г']
+        lines += [f'{s} {value[s]["sharpe"]:6.3f} {value[s]["ret_k"]:7.3f} {value[s]["dd"]:7.3f} {value[s]["wr_orig"]:7.3f} {value[s]["expo"]:6.2f} {value[s]["tpy_k"]:6.2f}' for s in ('S3','S4')]
+        lines += [f'Мера пары,% {100*value["measure"]:.5f}; планка{value["level"]}']
+        lines += ['```','']
+    lines += ['Тот же вариант на разработке2015–2021','','```',
+              'str   Sharpe   ret_cal%  expo%   wr_orig%']
+    for s in ('S3','S4'):
+        value=dev[s]
+        lines += [f'{s} {value["sharpe"]:9.4f} {value["ret_k"]:10.4f} {value["expo"]:6.2f} {value["wr_orig"]:9.4f}']
+    lines += ['```','']
+    if exd is None:
+        lines += ['Точная пара exd не открывалась; ближайшая не подставляется.','']
+    else:
+        lines += [f'Точная пара exd, открытие{exd["opening"]} (справочно):','','```']
+        for s in ('S3','S4'):
+            value=exd['values'][s]
+            lines += [f'{s} Ш {value["sharpe"]:.4f} дох {value["ret_k"]:.4f}% дни {value["wr_orig"]:.4f}%']
+        lines += ['```','']
+    lines += ['Годы: Шарп / доходность за год,% / экспозиция,%','','```']
+    for j in range(len(years['S3'])):
+        a,b=years['S3'][j],years['S4'][j]
+        def cell(x):
+            sh='—' if not math.isfinite(x['sharpe_c']) else f'{x["sharpe_c"]:.2f}'
+            return f'{sh:>5}/{x["sum_c"]:6.2f}/{x["expo_card"]:5.1f}'
+        lines += [f'{a["period"]:<12} {cell(a)} {cell(b)}']
+    lines += ['```','','2026: доходность за период до03.02, не годовая.',
+              'Прочие доходности и число сделок — в календарный год.',
+              'Raw-base взят из точных метаданных выбранной пары, не соседней.',
+              'Проверка кредитного контраста выполняется заново для каждой S3/S4.']
+    for strat,evidence in raw_equivalence.items():
+        lines += [f'{strat}: credit-only={evidence["credit_only"]};',
+                  f'ошибка Gmain-Gbase-zach={evidence["dividend_credit_max_error"]:.3g}.']
+    for strat,evidence in net_dividend_attribution.items():
+        if 'saved_credit_port_sum_percent' in evidence:
+            lines += [f'{strat}: saved net-div credit за период, п.п.:',
+                      f'{evidence["saved_credit_port_sum_percent"]:.6f}.']
+        else:
+            lines += [f'{strat}: точная saved-zach атрибуция отсутствует.']
+    if any(not x['credit_only'] for x in raw_equivalence.values()):
+        lines += ['Состояния/затраты или credit различаются: это составной контраст;',
+                  'смысл сигнального отличия требует отдельной статической проверки.']
+    lines += ['Новые точные EXD-открытия этим отчётом не назначаются.',
+              'EXD показан только при точном уже открытом совпадении обоих имён.',
+              'Планка по EXD не называется. Отсутствие не восстанавливается моделью.',
+              f'Дисперсия DSR по доступным {current} строкам; дополнительные просмотры входят только в N.']
+    lines += ['',f'Попыток {attempts}; открытий {len(rows)}; просмотров {counts["extra_views"]}.',
+              f'PrimaryN={counts["primary_N"]}; legacyN={counts["legacy_N"]}.',
+              '', '```','str N    variance  count       DSR']
+    for item in dsr:
+        count='main' if item['count_kind']=='primary_N' else 'old'
+        lines += [f'{item["strat"]} {item["N"]:4} {item["sample"]:>8} {count:>6} {item["result"]["dsr"]:9.5f}']
+    lines += ['```','','Знак по реальным dev/selection metadata:','','```']
+    for key,(yes,total) in sign.items():
+        lines += [f'{key}: {yes}/{total} ({100*yes/total:.2f}%)']
+    lines += ['```','']
+    inside=False
+    for line in lines:
+        if line=='```': inside=not inside
+        elif inside and len(line)>60: raise ValueError('table width60')
+    with (OUT/'REPORT.md').open('x') as f:f.write('\n'.join(lines)+'\n')

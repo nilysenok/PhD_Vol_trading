@@ -1,0 +1,113 @@
+"""Independent fixed127 dse60q50 bridge/diagnostics; no I/O at import or author models."""
+import copy
+import numpy as np
+import pandas as pd
+import own43_gate_extra as OLD
+import own46_core as C46
+import own46_metrics as DEV
+TICKERS=OLD.TICKERS
+START=OLD.START
+END=OLD.END
+as_frame=OLD.as_frame
+evaluate=OLD.evaluate
+
+
+def simulate(mk,strat):
+    if strat=='S3':return OLD.calculate_s3(mk)
+    if strat=='S4':
+        pos,_=C46.positions(mk,('B',60,.50))
+        return C46.reconstruct(mk,pos)
+    raise ValueError('Only fixed S3h/G46B dse60q50')
+
+
+def fingerprint(mk):
+    import hashlib
+    out={}
+    for tf,per in mk.bars.items():
+        for t,b in per.items():
+            for f,v in vars(b).items():
+                if v is not None:out[tf+'/'+t+'/'+f]=hashlib.sha256(np.asarray(v).tobytes()).hexdigest()
+    for label,(days,c) in [('idx',mk.ref['idx']),*mk.ref['own'].items()]:out['ref/'+label]=hashlib.sha256(days.tobytes()+c.tobytes()).hexdigest()
+    out['rate']=hashlib.sha256(mk.rate.index.values.tobytes()+mk.rate.values.tobytes()).hexdigest()
+    return out
+
+
+def portfolio(q,rate):
+    dates=pd.DatetimeIndex(sorted(q.date.unique()))
+    net=pd.DataFrame(0.,index=dates,columns=TICKERS);exp=net.copy()
+    for t,g in q.groupby('ticker'):
+        net.loc[g.date,t]=(g.g_close-g.cost).values;exp.loc[g.date,t]=abs(g.pos.values)
+    n=net.sum(axis=1).values/17;e=exp.sum(axis=1).values/17
+    rr=rate.reindex(dates).ffill().bfill().values
+    if not np.isfinite(rr).all():raise ValueError('Missing report RF')
+    cd=np.r_[1.,np.diff(dates.values).astype('timedelta64[D]').astype(float)]
+    total=n+np.maximum(0,1-e)*rr/365*cd-np.maximum(0,e-1)*(rr+.02)/365
+    return dates,total,total-rr/365*cd
+
+
+def subset(q,rate,years,keep):
+    # Compute full portfolio/RF/calendar gaps before dropping2023, per legacy
+    # without-year contract; never turn the removed year into a new RF gap.
+    dates,total,excess=portfolio(q,rate);take=np.asarray(keep(dates),bool)
+    ds=dates[take];part=q[q.date.isin(ds)];per=[]
+    for t in TICKERS:
+        g=part[part.ticker==t].sort_values('date');n=len(g)
+        if not n:raise ValueError('Missing ticker diagnostic '+t)
+        net=(g.g_close-g.cost).values;live=abs(g.pos.values)>0;scale=float(g.scale.iloc[0])
+        cum=np.cumsum(net/scale);dd=-round(float(max(np.maximum.accumulate(cum)-cum))*100,2)
+        per.append(dict(ticker=t,sessions=n,active=int(live.sum()),
+            wr=round(float(np.mean(net[live]>0))*100,1) if live.any() else 0.,
+            ret_calendar=round(float(sum(net))*100/years,2),
+            ret252=round(float(sum(net))*100/(n/252),2),dd=dd,
+            expo=round(float(np.mean(abs(g.pos.values)))*100,1)))
+    sd=float(np.std(total[take],ddof=1)) if take.sum()>1 else 0.
+    sh=round(float(np.mean(excess[take])*np.sqrt(252)/sd),3) if take.sum()>=30 and sd>1e-12 else None
+    active=[x['wr'] for x in per if x['active']];large=[x['wr'] for x in per if x['active']>=30]
+    return dict(years=years,sharpe=sh,sessions=len(ds),
+        return_calendar=float(np.mean([x['ret_calendar'] for x in per])),
+        return_252=float(np.mean([x['ret252'] for x in per])),
+        drawdown=float(np.mean([x['dd'] for x in per])),
+        exposure=float(np.mean([x['expo'] for x in per])),
+        wr_orig17=float(np.mean([x['wr'] for x in per])),
+        wr_active=float(np.mean(active)) if active else 0.,
+        wr_without_lt30=float(np.mean(large)) if large else None,per_ticker=per)
+
+
+def diagnostics(reader,reads,rate,main):
+    out={};devrate=reader('dev_rate',None,reads)
+    for strat in ('S3','S4'):
+        q=main[strat]
+        years={str(y):subset(q,rate,34/365 if y==2026 else 1.,lambda ds,y=y:ds.year==y)
+               for y in range(2022,2027)}
+        raw=reader('raw',strat,reads);dev=reader('dev',strat,reads)
+        d=DEV.from_frame(dev)
+        out[strat]=dict(years=years,
+            without2023=subset(q,rate,OLD.YEARS-1,lambda ds:ds.year!=2023),
+            raw_saved_only=evaluate(raw,rate,strat),
+            development_saved_only={k:DEV.metrics(d,devrate,k) for k in ('full','h1','h2')},
+            development_years=DEV.yearly(d,devrate))
+    return out
+
+
+def intraday_check(mk,strat,baseline):
+    cutoff=np.datetime64('2024-06-03','D');bad=copy.deepcopy(mk)
+    for tf,per in bad.bars.items():
+        for b in per.values():
+            mask=b.day>cutoff
+            if tf=='H4':mask=C46.key_of(b)>cutoff.astype(int)*64
+            elif tf=='H1':
+                own=np.arange(len(b.c))-np.searchsorted(b.day,b.day)
+                mask=(b.day>cutoff)|((b.day==cutoff)&(own>=4))
+            elif tf=='D':mask=b.day>=cutoff
+            for f in ('o','h','l','c'):getattr(b,f)[mask]*=1.5
+            if b.div is not None:b.div[mask]*=2
+    for days,c in [bad.ref['idx'],*bad.ref['own'].values()]:c[days>cutoff]*=1.5
+    bad.rate.loc[bad.rate.index>pd.Timestamp(cutoff)]=.9
+    got=simulate(bad,strat);done=baseline['dates']<cutoff
+    prefix=baseline['grid']<=cutoff.astype(int)*64+(3 if strat=='S3' else 0)
+    diff={k:float(np.max(abs(baseline[k][done].astype(float)-got[k][done].astype(float))))
+          for k in ('P','G','Gn','C','E','M')}
+    diff['weights']=float(np.max(abs(baseline['weights'][prefix]-got['weights'][prefix])))
+    if not all(np.isfinite(v) for v in diff.values()):raise ValueError('Nonfinite intraday difference')
+    if max(diff.values())>1e-12:raise ValueError('Intraday future leak '+str(diff))
+    return dict(cutoff=str(cutoff),preserved='first4H1/firstH4; earlier completed daily money',max_diff=diff)
