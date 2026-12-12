@@ -50,6 +50,7 @@ def selection():
 def audit():
     winner,sums,val=selection();choice=json.loads((DOC/'VYBOR.json').read_text())
     assert winner==choice['rule'] and choice['full_rule']=='U'
+    assert hashlib.sha256((DOC.parent/'kartochki/K39_krug36.md').read_bytes()).hexdigest()==choice['card_sha256']
     for rule in sums:np.testing.assert_allclose(sums[rule],choice['validation_sums'][rule],atol=1e-14)
     pd.testing.assert_frame_equal(val,pd.read_csv(DOC/'VALIDACIYA.csv'),check_dtype=False,rtol=1e-12,atol=1e-14)
     print('Independent pretest selection:',winner,sums)
