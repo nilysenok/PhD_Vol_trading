@@ -123,6 +123,18 @@ def audit(n):
     print(n,checked,'forecast/input/addition comparisons; maximum',maximum,'QLIKE/DM/Holm/metrics/coverage: PASS')
 
 
+def audit_units():
+    p=pd.read_parquet(prev.PRICE,columns=['ticker','date','rv','close'],filters=[('date','<=',pd.Timestamp('2016-12-31'))]).sort_values(['ticker','date'])
+    table=pd.read_csv(ROOT/'krug_55/UNITS.csv').set_index('ticker')
+    for ticker,g in p.groupby('ticker'):
+        returns=np.log(g.close/g.close.shift())
+        expected=[len(g),g.rv.median(),np.median(returns.dropna()**2),returns.abs().max()]
+        np.testing.assert_allclose(expected,table.loc[ticker,['n','median_rv','median_r2','max_abs_log_return']].astype(float),rtol=1e-12,atol=1e-13)
+        assert g.date.min().strftime('%Y-%m-%d')==table.loc[ticker,'first_date']
+        assert g.date.max().strftime('%Y-%m-%d')==table.loc[ticker,'last_date']
+    print('UNITS before2017:17assets x4statistics and dates PASS')
+
+
 def audit_gates():
     published=pd.read_csv(ROOT/'PLANKI_G004.csv')
     closed=pd.read_csv(ROOT/'paket/G28/POPARNO.csv')
@@ -151,5 +163,6 @@ def audit_gates():
 if __name__=='__main__':
     import sys
     if sys.argv[1:]==['--gates']:audit_gates()
+    elif sys.argv[1:]==['--units']:audit_units()
     else:
         for n in list(map(int,sys.argv[1:])) or [55,56]:audit(n)

@@ -5,6 +5,7 @@ CHECK:
 ```sh
 python3 docs/plany/gibrid/proverka/krugi55_56.py
 python3 docs/plany/gibrid/proverka/krugi55_56.py --gates
+python3 docs/plany/gibrid/proverka/krugi55_56.py --units
 python3 -m pytest -q tests/gl3v_gibrid/test_krugi55_56_audit.py
 python3 docs/plany/gibrid/proverka/krug36_38_bench_audit.py 55 56
 ```
@@ -30,6 +31,8 @@ IRAO до20.01.2015×100 применён в памяти к копии.
 остаётся неизменным; повторного×5000 нет. Остальные
 closed_not_event не нормализуются. Корпоративный
 MANIFEST независимо проверяется по исходному реестру.
+UNITS.csv независимо воспроизведён только на данных
+до2017:17бумаг, по4статистики и границы дат.
 Код intraday_features.py суммирует r² в rv; отдельное
 rv_annualized есть sqrt(rv)×годовой множитель. Новый
 минимум имеет единицы variance без252/100/10000.

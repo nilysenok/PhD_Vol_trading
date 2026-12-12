@@ -82,3 +82,12 @@ python3 -m models_v2.gl3v.gibrid.krug58_59 58 --check
 python3 -m models_v2.gl3v.gibrid.krug58_59 59 --check
 python3 -m pytest -q -W error tests/gl3v_gibrid/test_krug58_bounds.py
 ```
+
+Независимый пересчёт К61 и К62 подтвердил 36 нижних
+оценок и число групп по каждой оценке. Проверены даты
+и единицы цены по 17 бумагам до 2017 года.
+
+```sh
+python3 docs/plany/gibrid/proverka/krugi55_56.py --units
+python3 docs/plany/gibrid/proverka/krugi58_59.py
+```
