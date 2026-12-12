@@ -2,6 +2,37 @@
 
 ## Продолжение 12.12.2026 17:06 MSK — читать первым
 
+Последнее уточнение: actualcanonical34413exit0,116passed/2старых
+syntheticwarnings/176.34s, genuinefullcopy включён; CHECK24939exit0:
+ворота124/OK. Parentterminals /tmp/trend45_parent_terminal_{34413,24939}.json.
+Admission45 archive490files установлен в proverki/admit45 exactguardwriter;
+historical424pins recoveredexact, missinghistorical0. Full45 ещё не запущен:
+после этих manualdocs finalfreeze /tmp/trend45_full_codex/MANIFEST.json,
+check-plan и отдельный parentlaunch; immutableROOT доactualterminal.
+Не обновлятьROOTdocs/source/data пока full45 работает, вести TMPcheckpoint.
+
+Обновление того же дня: controls97087exit0, все6старых controlsclose/next
+P/G/C/E/M/scale exact. Run24session45186exit0, frozenexact,24distinct,
+24started+24completed. Independent own45child16352/parent38054exit0,
+BYTEEXACT1b0785d4ce09958f51516fe35443290edffb563f0462bc36cab980032e6919f2.
+Предварительное A42q50/C63q75+overlap10q75 подтверждено exacthistory123,
+Bnone. Errors≤8.7e-19,веса≤1, causal mutationspassed. Публичных45 ещё0.
+До numeric обнаруженNaNbug checkercompare:RED6failed12passed→explicit
+finiteown/recorded→parent41passed0.25s/peerPASS. Производственныйкод
+не менялся этим fix. Старая failedduplicate metadatafreeze сохранена.
+
+Source45 точные11+9tests установлены tools.apply_patch; protectedoldexact.
+ROOTregistry2601 (2577+24),30новых outputfiles установлены guardedwriter
+после реального parentacceptance9f30…; initialwrongSHAbbb отказалДОwrites,
+не финансовая попытка. Savedglobalrefresh86598exit0,C17checkOK.
+Текущийcanonicalsuite34413 и CHECK24939 работают; следом actualfull45
+2106unique/100files (собрано collect42237exit0),без исключений/новыхskip.
+Full45manifest готовится /tmp/trend45_full_codex, readyfalse до реальных
+nativefullcopy/checkgreens. Пока source/data не менять. Счёт2681attempts,
+124numbered+2views,N2807. Два admitted45 ещё НЕновые открытые результаты.
+Full44 не выдавать за full45. Draft46 /tmp/trend46_design_codex ONLYdraft,
+необъявлен/несчитан. Исторический CAP45=123 не менять на124.
+
 Ъ «по стратегиям с3 с4 до финала делай». Т-009 продолжается, не завершён.
 Saved124 закрыто: независимая сверка6335PASS и parent repeat PASS;
 public124/oracle/report/postproof сохранены в proverki/opening124,

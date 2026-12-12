@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SOURCE_AND_SYNTHETIC_READY_FOR_METADATA_FREEZE",
+  "ancestor44_exact": true,
+  "metrics_only_import_rename": true,
+  "synthetic_parameters": "5 passed in 0.23s",
+  "synthetic_own_compare": "6 failed,12 passed in 0.33s",
+  "source": {
+    "own45_core.py": "0c5067831d50ada308f9e3858bfc4ea345009022b86a215f3bf31534ddfb5225",
+    "own45_metrics.py": "6c52c4698b5e28bbc580b822b872b1df69613d8b48c9c04b0e8acc2a0aac50c6",
+    "proverka45.py": "5b9d340cb6fa37ef645cba619c4f7772f114a1ca4c1d47a5c88ff110074b4291",
+    "saved45.py": "0540104de5fe3da9a9e478f65a0f3f6f752ba01d9e7521af43d41b35fcb03fe8"
+  },
+  "finite_guard": "explicit own and recorded finite checks before subtraction; no replacement",
+  "final_synthetic": "41 passed in 0.24s; 18 own +18 recorded +5 parameter/feature checks",
+  "final_log_sha256": "08f560b90b1c87fb5b2b483b3bf0e92b236c3d48c4a4f8dbcc972b0075cf7575",
+  "source_manifest_sha256": "5761ea0f04e2c160cccdd750a7717439812a9438d626f5441daa7cac01db6f72",
+  "numeric_runs": 0,
+  "market_reads": 0,
+  "gate_authorized": false
+}

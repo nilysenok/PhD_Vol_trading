@@ -1,0 +1,125 @@
+{
+  "status": "PASS_ACTUAL_FULL45_INDEPENDENT_XML_HASH_STAT_REVIEW",
+  "parent_session": 54123,
+  "parent_exit_code": 0,
+  "parent_tool_receipt_sha256": "6519863ecda3b85e587770e5c5a1c98a9627cc21e239de477f8518af54accb6b",
+  "manifest_sha256": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+  "terminal_sha256": "bbf55eccf518df80ad03a03ce98952b520adc03dfb6fe4e60a92bebcca6dd901",
+  "process_terminals_sha256": "37af321387615b9df61d28d05d6f3f7eb3adabc5adee72726e750c650870c2ea",
+  "passed": 2102,
+  "skipped": 4,
+  "failures": 0,
+  "errors": 0,
+  "unique_cases": 2106,
+  "disjoint_files": 100,
+  "phase_case_counts": [
+    23,
+    933,
+    1150
+  ],
+  "actual_returncodes": [
+    0,
+    0,
+    0
+  ],
+  "protected_pins_exact": 6137,
+  "raw_stats_exact": 1246,
+  "existing_skip_identities": [
+    {
+      "classname": "tests.test_trend_pereschet",
+      "name": "test_full_check_equals_c22a",
+      "type": "pytest.skip",
+      "message": "\u043f\u043e\u043b\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u043e\u043d ~18 \u043c\u0438\u043d: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_a_sprav",
+      "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+      "type": "pytest.skip",
+      "message": "\u0442\u044f\u0436\u0451\u043b\u043e\u0435: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_engine_equals_a_sprav_on_real_data",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_check_ok",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    }
+  ],
+  "authentic_attestor_proof": {
+    "kind": "three-phase full retry, not one pytest process",
+    "actual_wrapper_session_supplied_by_parent": "54123",
+    "actual_wrapper_exit_code_supplied_by_parent": 0,
+    "manifest_sha256": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+    "wrapper_sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "three_actual_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "original_files": 100,
+    "unique_junit_cases": 2106,
+    "exact_existing_skips": [
+      {
+        "classname": "tests.test_trend_pereschet",
+        "name": "test_full_check_equals_c22a",
+        "type": "pytest.skip",
+        "message": "\u043f\u043e\u043b\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u043e\u043d ~18 \u043c\u0438\u043d: TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_a_sprav",
+        "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+        "type": "pytest.skip",
+        "message": "\u0442\u044f\u0436\u0451\u043b\u043e\u0435: TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_chest",
+        "name": "test_engine_equals_a_sprav_on_real_data",
+        "type": "pytest.skip",
+        "message": "TREND_SLOW=1"
+      },
+      {
+        "classname": "tests.test_trend_chest",
+        "name": "test_check_ok",
+        "type": "pytest.skip",
+        "message": "TREND_SLOW=1"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "protected_count": 6137,
+    "current_pin_exceptions": [],
+    "proof_file_sha256": {
+      "/tmp/trend45_full_codex/MANIFEST.json": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+      "/tmp/trend45_full_codex/full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "/private/tmp/trend45_full_actual_codex/TERMINAL.json": "bbf55eccf518df80ad03a03ce98952b520adc03dfb6fe4e60a92bebcca6dd901",
+      "/private/tmp/trend45_full_actual_codex/PROCESS_TERMINALS.json": "37af321387615b9df61d28d05d6f3f7eb3adabc5adee72726e750c650870c2ea",
+      "/private/tmp/trend45_full_actual_codex/prelaunch.json": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+      "/private/tmp/trend45_full_actual_codex/JOINED_HONEST.log": "34889b2796fb030e84102e0399ea87fd7baef95efb0c42c304422deda4998bb1",
+      "/private/tmp/trend45_full_actual_codex/serial_pereschet/junit.xml": "d7e4948221bfc17aac26b9bcf49660c0c403db9679f284957c3ca386233664b2",
+      "/private/tmp/trend45_full_actual_codex/serial_pereschet/pytest.log": "7e084b7e6562afb96fbfa0e956599431b234fe80aa6aa4dfa558384b079557a9",
+      "/private/tmp/trend45_full_actual_codex/shard1/junit.xml": "c36a3c40817b21de1ee78b0541321f3d766752671a83bacd4c10db70faa1b8fc",
+      "/private/tmp/trend45_full_actual_codex/shard1/pytest.log": "e4c901b3079429980599b56b326b4d254003f49ee25078fdd5db0fdbffcf4e1a",
+      "/private/tmp/trend45_full_actual_codex/shard2/junit.xml": "694053fedd0fff667c3b9df088d216b8660702c67e534b103874dfdafd4e8973",
+      "/private/tmp/trend45_full_actual_codex/shard2/pytest.log": "75a907a18c2b763114ba79a17da6bc64eb39f99812d020dfa384cba8498d9147",
+      "/tmp/trend_rf_boundary_review/exact_csv_paths.txt": "194a57e09be7af5e9a09b2a069c4996b5d96e3a012f8fc376e14d8a71b8bd72d",
+      "/tmp/trend_rf_boundary_review/current_ranges_v2.json": "66aeb0610c9cefcc2354d0c25974ec8966eca67e9bacf5ee7280eec0cc1871b8",
+      "/tmp/trend43_full_pytest.log": "f67427478b94975e4df77f9e144e8931da330b278465fb8a8af00713caf31d2d"
+    },
+    "failed_original_full": {
+      "session": 53691,
+      "actual_exit_code": 1,
+      "passed": 1811,
+      "failed": 1,
+      "skipped": 4,
+      "accepted_as_full_success": false,
+      "log": "/tmp/trend43_full_pytest.log"
+    }
+  },
+  "models_or_tests_rerun": 0,
+  "root_writes": 0
+}

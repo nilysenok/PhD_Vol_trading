@@ -1,0 +1,9 @@
+{
+  "status": "PASS_SOURCE_ONLY_PREOPEN125",
+  "source_manifest_sha256": "acfe50e79508138c9c0f75e5aeef83791c10e722719f47506644ef60d6000e2e",
+  "full_manifest_sha256": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+  "synthetic_tests": "5 passed in0.22s actual independent reviewer run",
+  "new_model_runs": 0,
+  "ROOT_writes": 0,
+  "full_terminal_attestation_executed": false
+}

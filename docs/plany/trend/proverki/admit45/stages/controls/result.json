@@ -1,0 +1,49 @@
+{
+  "stage": "controls",
+  "rows": 0,
+  "models": "six legacy controls only",
+  "source_unchanged": true,
+  "market_fingerprint_unchanged": true,
+  "card_sha256": "6277ddbbb75989b11b56f7f35ce1e89ea9601d73c35dc71b9dd20c4a19edb54a",
+  "card_commit": "8b6e6f3822bce690e509941e41fad6c7e6318af7",
+  "cap45": 123,
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "prefix_sha256": "02051cfe16d869df72899f1eaccb4a48e02b1da6a94992131e9a9c8bf47aa2a6",
+  "deviation": "isolated runner; no opened-row overlap; no gate or2022 data; separate stage GO required",
+  "controls": {
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    },
+    "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50+dv": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa252top3wS50": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    },
+    "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "0": "P/G/C/E/M/scale exact",
+      "1": "P/G/C/E/M/scale exact"
+    }
+  },
+  "control": {
+    "name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv",
+    "wr_orig": 51.882352941176464,
+    "sha256": "ea5732f413e2d250a633bec800afdc964a9b0adc44d28f186cc1337fd467eeb0",
+    "definition": "legacy mean17, inactive ticker0; historical S4x admission floor unchanged",
+    "version": "orig17-calendar-v1",
+    "comparison_name": "S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "comparison_wr_orig": 52.57058823529411,
+    "comparison_sha256": "337390cea7d0f4cbb70ce5d8b7cd741630cf2958ba3aa905087ef7dfb19c7821"
+  }
+}

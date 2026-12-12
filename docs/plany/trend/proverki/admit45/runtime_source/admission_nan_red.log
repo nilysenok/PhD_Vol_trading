@@ -1,0 +1,112 @@
+F..F..F..F..F..F..                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_own_compare_rejects_nonfinite[P-nan] ___________________
+
+key = 'P', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+__________________ test_own_compare_rejects_nonfinite[G-nan] ___________________
+
+key = 'G', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+__________________ test_own_compare_rejects_nonfinite[Gn-nan] __________________
+
+key = 'Gn', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+__________________ test_own_compare_rejects_nonfinite[C-nan] ___________________
+
+key = 'C', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+__________________ test_own_compare_rejects_nonfinite[E-nan] ___________________
+
+key = 'E', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+________________ test_own_compare_rejects_nonfinite[scale-nan] _________________
+
+key = 'scale', bad = nan
+
+    @pytest.mark.parametrize('bad',[np.nan,np.inf,-np.inf])
+    @pytest.mark.parametrize('key',['P','G','Gn','C','E','scale'])
+    def test_own_compare_rejects_nonfinite(key,bad):
+     dates=np.array(['2020-01-02'],dtype='datetime64[D]')
+     r={k:np.zeros((1,17)) for k in ['P','G','Gn','C','E']}
+     r.update(dates=dates,M=np.ones((1,17),bool),scale=17/3)
+     q=pd.DataFrame([dict(date=pd.Timestamp(dates[0]),ticker=t,pos=0.,g_close=0.,g_next=0.,cost=0.,entries=0.,scale=17/3) for t in P.TICKERS])
+     if key=='scale':r[key]=bad
+     else:r[key][0,0]=bad
+>    with pytest.raises(ValueError):P.compare(r,q)
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+/tmp/trend45_runtime_codex/test_admission_compare_finiteness.py:18: Failed
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[P-nan]
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[G-nan]
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[Gn-nan]
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[C-nan]
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[E-nan]
+FAILED ../../../../tmp/trend45_runtime_codex/test_admission_compare_finiteness.py::test_own_compare_rejects_nonfinite[scale-nan]
+6 failed, 12 passed in 0.33s

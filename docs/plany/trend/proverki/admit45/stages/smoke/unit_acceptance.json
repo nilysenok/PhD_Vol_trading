@@ -1,0 +1,9 @@
+{
+  "authorized_stage": "smoke",
+  "accepted_old_unit_contract": true,
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "source45_patch_sha256": "2e62eddc981daede118c84cde1c71f6b76d2277abc2a3a6899cddc0b3bce5135",
+  "evidence_path": "/tmp/trend45_parent_acceptance_evidence.json",
+  "evidence_sha256": "3cacceee5256423bb07525464b4cf0b6317175460f9d0cdfcb80ca3acd89d24c",
+  "authorized_by": "/root, owner T009 continuation 12.12.2026"
+}

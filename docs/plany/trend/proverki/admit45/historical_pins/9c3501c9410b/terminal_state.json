@@ -1,0 +1,7 @@
+{
+  "completed": true,
+  "stage": "run24",
+  "runtime_manifest_sha256": "85da01b71ac49b12015e5e3411edd183ff562db15928cd9b747a26cb49f34ab6",
+  "source45_patch_sha256": "2e62eddc981daede118c84cde1c71f6b76d2277abc2a3a6899cddc0b3bce5135",
+  "frozen_before_after_exact": true
+}

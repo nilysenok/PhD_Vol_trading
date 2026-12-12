@@ -900,5 +900,20 @@ Controls97087 работает, не считать успехом до terminal
 только после точных старых controls и собственного отдельного GO root.
 План45 прежний CEL_KARTOCHKA/GATES45/L78: независимые helpers/тесты,
 own кандидат/У6 и fullcopy/full pytest до public открытия обязательны.
+12.12.2026, продолжение: controls97087exit0 exact6,run24session45186exit0
+frozenexact24distinct+48ledger. Independentown45 child16352/parent38054
+exit0 BYTEEXACT1b0785d4ce09958f51516fe35443290edffb563f0462bc36cab980032e6919f2.
+ДваtrainADMIT A42q50/C63q75+overlap10q75,Bnone,cap123. НовыйNaNguard
+checkercompare прошёл parent41tests послеRED6failed12passed; никаких
+замен данных. Source45exact11+9test installed; registry2601и30outputs
+guardedinstalled послеactualadmit. InitialwrongacceptanceSHAbbb refusal
+доwrites сохранён;correct9f30…passed. Savedrefresh86598exit0,C17OK.
+Новыхpublicворот0.2681attempts/124numbered+2views/N2807;не8/8.
+Canonical116nodes34413 и CHECK24939RUNNING;full45pending,full44неподмена.
+Фактическое завершение:34413exit0,116passed/176.34s genuinefullcopy included,
+2syntheticwarnings;24939exit0:ворота124,OK. Own45archive490files
+guardinstalled in proverki/admit45, missinghistorical0, productionunchanged.
+Далееfreshfull45freeze2106/100,ROOTimmutableuntilterminal;невыдавать
+прошедшиеcanonical116 заfull2106. Public45 ещё0,goalещё7/8.
 Source45 TMP024ba…/tests0c784… peerPASS, actual tests/models0;
 historical cap45=123, adapter124 только сохранение, no45started до report124 end.

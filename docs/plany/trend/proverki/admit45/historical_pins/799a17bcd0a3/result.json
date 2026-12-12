@@ -1,0 +1,1814 @@
+{
+  "input_stat_before": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet": {
+      "size": 8754844,
+      "mtime_ns": 1796377101991562458,
+      "ctime_ns": 1796377101991562458,
+      "inode": 208461220,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet": {
+      "size": 5846117,
+      "mtime_ns": 1796377100465354124,
+      "ctime_ns": 1796377100465354124,
+      "inode": 208459315,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet": {
+      "size": 30165,
+      "mtime_ns": 1796377097745643708,
+      "ctime_ns": 1796377097745643708,
+      "inode": 208459073,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/issledovaniya/div_sverka_svod.csv": {
+      "size": 9696,
+      "mtime_ns": 1796377094176341041,
+      "ctime_ns": 1796377094176341041,
+      "inode": 208441311,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/data/corporate_actions.csv": {
+      "size": 2451,
+      "mtime_ns": 1796377093901001541,
+      "ctime_ns": 1796377093901001541,
+      "inode": 208440084,
+      "device": 16777232
+    }
+  },
+  "input_stat_after": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet": {
+      "size": 8754844,
+      "mtime_ns": 1796377101991562458,
+      "ctime_ns": 1796377101991562458,
+      "inode": 208461220,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet": {
+      "size": 5846117,
+      "mtime_ns": 1796377100465354124,
+      "ctime_ns": 1796377100465354124,
+      "inode": 208459315,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet": {
+      "size": 30165,
+      "mtime_ns": 1796377097745643708,
+      "ctime_ns": 1796377097745643708,
+      "inode": 208459073,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/issledovaniya/div_sverka_svod.csv": {
+      "size": 9696,
+      "mtime_ns": 1796377094176341041,
+      "ctime_ns": 1796377094176341041,
+      "inode": 208441311,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/data/corporate_actions.csv": {
+      "size": 2451,
+      "mtime_ns": 1796377093901001541,
+      "ctime_ns": 1796377093901001541,
+      "inode": 208440084,
+      "device": 16777232
+    }
+  },
+  "bounded_dividend_book_sha256": "96573a71a0a7be3f8eb5216abc5b8a69761e0645fa296cc2889302367e475e12",
+  "bounded_corporate_metadata_sha256": "4e064df22aa2911c1e39586d2342d6219aed524b48c23c10d0b9928d639e58ba",
+  "status": "BLOCKED_PENDING_PARENT_UNIT_PROVENANCE_REVIEW",
+  "mechanical_checks_passed": true,
+  "trading_authorized": false,
+  "models_executed": 0,
+  "new_attempts": 0,
+  "reads": [
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+      "filters": "[('datetime', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "rows": 291751,
+      "bounded_frame_sha256": "a602577ad9df043a144534766adc18fc78701f35bc6e688dc572124837e37e65",
+      "schema_sha256": "32137a3148f8efe22735e5df570c0009e37af61f157b6df0412452b61209e71a",
+      "bytes": 8754844
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+      "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+      "rows": 2073,
+      "bounded_frame_sha256": "daca269826f8e09352a157a4da06b295c6228caa5bc460e608f0b20059e61c4e",
+      "schema_sha256": "48a897323850fb9154726bbcb04c03c6c606a4926b1dfa7ae632a16256f7e306",
+      "bytes": 30165
+    },
+    {
+      "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
+      "filters": "[('begin', '<', '2021-12-31')]",
+      "rows": 92739,
+      "bounded_frame_sha256": "40a7f1fb9f4697c74ada7a5ec80817757fb0988a88cdc5d4a313d5bc551f5612",
+      "schema_sha256": "111695ebeb34ba84cbf862353cbbffa071e5692179e944280be583b78590aa97",
+      "bytes": 5846117
+    }
+  ],
+  "coverage17": [
+    {
+      "ticker": "AFLT",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "ALRS",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "HYDR",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "IRAO",
+      "actual_h1_rows": 17018,
+      "actual_days": 1891,
+      "missing_global_days": 18,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "LKOH",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "LSRG",
+      "actual_h1_rows": 17137,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "MGNT",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "MOEX",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "MTLR",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "MTSS",
+      "actual_h1_rows": 17099,
+      "actual_days": 1900,
+      "missing_global_days": 9,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "NVTK",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "OGKB",
+      "actual_h1_rows": 17177,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "PHOR",
+      "actual_h1_rows": 17161,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "RTKM",
+      "actual_h1_rows": 17179,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "SBER",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "TATN",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    },
+    {
+      "ticker": "VTBR",
+      "actual_h1_rows": 17180,
+      "actual_days": 1909,
+      "missing_global_days": 0,
+      "ffill_not_presence": true
+    }
+  ],
+  "complete_quote_days": 1882,
+  "unknown_quote_intervals": 29,
+  "cash_events": [
+    {
+      "ticker": "AFLT",
+      "record": "2017-07-14",
+      "gross_source": 17.48,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 17.48,
+      "net_old_book": 15.207600000000001,
+      "accepted": true
+    },
+    {
+      "ticker": "AFLT",
+      "record": "2018-07-06",
+      "gross_source": 12.81,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 12.81,
+      "net_old_book": 11.1447,
+      "accepted": true
+    },
+    {
+      "ticker": "AFLT",
+      "record": "2019-07-05",
+      "gross_source": 2.69,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.69,
+      "net_old_book": 2.3403,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2015-07-15",
+      "gross_source": 1.47,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 1.47,
+      "net_old_book": 1.2789,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2016-07-19",
+      "gross_source": 2.09,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.09,
+      "net_old_book": 1.8182999999999998,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2017-07-20",
+      "gross_source": 8.93,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 8.93,
+      "net_old_book": 7.7691,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2018-07-14",
+      "gross_source": 5.24,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.24,
+      "net_old_book": 4.5588,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2018-10-15",
+      "gross_source": 5.93,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.93,
+      "net_old_book": 5.1591,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2019-07-15",
+      "gross_source": 4.11,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 4.11,
+      "net_old_book": 3.5757000000000003,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2019-10-14",
+      "gross_source": 3.84,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 3.84,
+      "net_old_book": 3.3407999999999998,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2020-07-13",
+      "gross_source": 2.63,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.63,
+      "net_old_book": 2.2881,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2021-07-04",
+      "gross_source": 9.54,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 9.54,
+      "net_old_book": 8.2998,
+      "accepted": true
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2021-10-19",
+      "gross_source": 8.79,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 8.79,
+      "net_old_book": 7.6472999999999995,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2015-07-07",
+      "gross_source": 0.0156,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0156,
+      "net_old_book": 0.013571999999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2016-07-08",
+      "gross_source": 0.0389,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0389,
+      "net_old_book": 0.033843,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2017-07-10",
+      "gross_source": 0.0466,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0466,
+      "net_old_book": 0.040542,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2018-07-07",
+      "gross_source": 0.0263,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0263,
+      "net_old_book": 0.022881,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2019-07-09",
+      "gross_source": 0.0367,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0367,
+      "net_old_book": 0.031929000000000006,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2020-10-10",
+      "gross_source": 0.0357,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0357,
+      "net_old_book": 0.031059000000000003,
+      "accepted": true
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2021-07-10",
+      "gross_source": 0.053,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.053,
+      "net_old_book": 0.04611,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2015-06-09",
+      "gross_source": 0.0010397,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0010397,
+      "net_old_book": 0.000904539,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2016-06-21",
+      "gross_source": 0.0178,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0178,
+      "net_old_book": 0.015486,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2017-06-20",
+      "gross_source": 0.1468,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.1468,
+      "net_old_book": 0.12771600000000002,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2018-06-01",
+      "gross_source": 0.1304,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.1304,
+      "net_old_book": 0.113448,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2019-05-31",
+      "gross_source": 0.1716,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.1716,
+      "net_old_book": 0.149292,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2020-06-01",
+      "gross_source": 0.1962,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.1962,
+      "net_old_book": 0.170694,
+      "accepted": true
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2021-06-07",
+      "gross_source": 0.1807,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.1807,
+      "net_old_book": 0.157209,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2015-07-14",
+      "gross_source": 94.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 94.0,
+      "net_old_book": 81.78,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2015-12-24",
+      "gross_source": 65.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 65.0,
+      "net_old_book": 56.55,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2016-07-12",
+      "gross_source": 112.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 112.0,
+      "net_old_book": 97.44,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2016-12-23",
+      "gross_source": 75.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 75.0,
+      "net_old_book": 65.25,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2017-07-10",
+      "gross_source": 120.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 120.0,
+      "net_old_book": 104.4,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2017-12-22",
+      "gross_source": 85.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 85.0,
+      "net_old_book": 73.95,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2018-07-11",
+      "gross_source": 130.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 130.0,
+      "net_old_book": 113.1,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2018-12-21",
+      "gross_source": 95.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 95.0,
+      "net_old_book": 82.65,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2019-07-09",
+      "gross_source": 155.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 155.0,
+      "net_old_book": 134.85,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2019-12-20",
+      "gross_source": 192.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 192.0,
+      "net_old_book": 167.04,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2020-07-10",
+      "gross_source": 350.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 350.0,
+      "net_old_book": 304.5,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2020-12-18",
+      "gross_source": 46.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 46.0,
+      "net_old_book": 40.02,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2021-07-05",
+      "gross_source": 213.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 213.0,
+      "net_old_book": 185.31,
+      "accepted": true
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2021-12-21",
+      "gross_source": 340.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 340.0,
+      "net_old_book": 295.8,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2015-04-18",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2016-04-18",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2017-06-20",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2018-07-10",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2019-07-10",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2020-05-12",
+      "gross_source": 30.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 30.0,
+      "net_old_book": 26.1,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2020-10-12",
+      "gross_source": 20.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 20.0,
+      "net_old_book": 17.4,
+      "accepted": true
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2021-05-11",
+      "gross_source": 39.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 39.0,
+      "net_old_book": 33.93,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2015-06-19",
+      "gross_source": 132.57,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 132.57,
+      "net_old_book": 115.3359,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2015-10-09",
+      "gross_source": 88.4,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 88.4,
+      "net_old_book": 76.908,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-01-08",
+      "gross_source": 179.77,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 179.77,
+      "net_old_book": 156.3999,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-06-17",
+      "gross_source": 42.3,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 42.3,
+      "net_old_book": 36.800999999999995,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-09-23",
+      "gross_source": 84.6,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 84.6,
+      "net_old_book": 73.60199999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-12-23",
+      "gross_source": 126.12,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 126.12,
+      "net_old_book": 109.7244,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2017-06-23",
+      "gross_source": 67.41,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 67.41,
+      "net_old_book": 58.646699999999996,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2017-09-15",
+      "gross_source": 115.51,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 115.51,
+      "net_old_book": 100.4937,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2018-07-06",
+      "gross_source": 135.5,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 135.5,
+      "net_old_book": 117.885,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2018-12-21",
+      "gross_source": 137.38,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 137.38,
+      "net_old_book": 119.5206,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2019-06-14",
+      "gross_source": 166.78,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 166.78,
+      "net_old_book": 145.0986,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2020-01-10",
+      "gross_source": 147.19,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 147.19,
+      "net_old_book": 128.0553,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2020-06-19",
+      "gross_source": 157.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 157.0,
+      "net_old_book": 136.59,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2021-01-08",
+      "gross_source": 245.31,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 245.31,
+      "net_old_book": 213.4197,
+      "accepted": true
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2021-06-25",
+      "gross_source": 245.31,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 245.31,
+      "net_old_book": 213.4197,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2015-05-12",
+      "gross_source": 3.87,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 3.87,
+      "net_old_book": 3.3669000000000002,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2016-05-16",
+      "gross_source": 7.11,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 7.11,
+      "net_old_book": 6.185700000000001,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2017-05-16",
+      "gross_source": 7.68,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 7.68,
+      "net_old_book": 6.6815999999999995,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2017-09-29",
+      "gross_source": 2.49,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.49,
+      "net_old_book": 2.1663,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2018-05-15",
+      "gross_source": 5.47,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.47,
+      "net_old_book": 4.7589,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2019-05-14",
+      "gross_source": 7.7,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 7.7,
+      "net_old_book": 6.699,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2020-05-15",
+      "gross_source": 7.93,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 7.93,
+      "net_old_book": 6.8991,
+      "accepted": true
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2021-05-14",
+      "gross_source": 9.45,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 9.45,
+      "net_old_book": 8.221499999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2015-07-07",
+      "gross_source": 19.56,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 19.56,
+      "net_old_book": 17.0172,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2015-10-14",
+      "gross_source": 5.61,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.61,
+      "net_old_book": 4.8807,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2016-07-05",
+      "gross_source": 14.01,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 14.01,
+      "net_old_book": 12.188699999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2016-10-14",
+      "gross_source": 11.99,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 11.99,
+      "net_old_book": 10.4313,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2017-07-10",
+      "gross_source": 15.6,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 15.6,
+      "net_old_book": 13.572,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2017-10-13",
+      "gross_source": 10.4,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 10.4,
+      "net_old_book": 9.048,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2018-07-09",
+      "gross_source": 23.4,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 23.4,
+      "net_old_book": 20.357999999999997,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2018-10-09",
+      "gross_source": 2.6,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.6,
+      "net_old_book": 2.262,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2019-07-09",
+      "gross_source": 19.98,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 19.98,
+      "net_old_book": 17.3826,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2019-10-14",
+      "gross_source": 8.68,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 8.68,
+      "net_old_book": 7.5516,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-01-10",
+      "gross_source": 13.25,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 13.25,
+      "net_old_book": 11.5275,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-07-09",
+      "gross_source": 20.57,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 20.57,
+      "net_old_book": 17.8959,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-10-12",
+      "gross_source": 8.93,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 8.93,
+      "net_old_book": 7.7691,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2021-07-08",
+      "gross_source": 26.51,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 26.51,
+      "net_old_book": 23.0637,
+      "accepted": true
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2021-10-12",
+      "gross_source": 10.55,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 10.55,
+      "net_old_book": 9.178500000000001,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2015-05-05",
+      "gross_source": 5.2,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.2,
+      "net_old_book": 4.524,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2015-10-06",
+      "gross_source": 6.6,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 6.6,
+      "net_old_book": 5.742,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2016-05-04",
+      "gross_source": 6.9,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 6.9,
+      "net_old_book": 6.003,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2016-10-11",
+      "gross_source": 6.9,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 6.9,
+      "net_old_book": 6.003,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2017-05-02",
+      "gross_source": 7.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 7.0,
+      "net_old_book": 6.09,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2017-10-10",
+      "gross_source": 6.95,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 6.95,
+      "net_old_book": 6.0465,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2018-05-03",
+      "gross_source": 8.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 8.0,
+      "net_old_book": 6.96,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2018-10-10",
+      "gross_source": 9.25,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 9.25,
+      "net_old_book": 8.0475,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2019-05-06",
+      "gross_source": 16.81,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 16.81,
+      "net_old_book": 14.624699999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2019-10-10",
+      "gross_source": 14.23,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 14.23,
+      "net_old_book": 12.3801,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2020-05-08",
+      "gross_source": 18.1,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 18.1,
+      "net_old_book": 15.747000000000002,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2020-10-12",
+      "gross_source": 11.82,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 11.82,
+      "net_old_book": 10.2834,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2021-05-07",
+      "gross_source": 23.74,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 23.74,
+      "net_old_book": 20.653799999999997,
+      "accepted": true
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2021-10-11",
+      "gross_source": 27.67,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 27.67,
+      "net_old_book": 24.0729,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2015-06-25",
+      "gross_source": 0.0081415,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0081415,
+      "net_old_book": 0.007083104999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2016-06-20",
+      "gross_source": 0.0056738,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0056738,
+      "net_old_book": 0.004936205999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2017-06-20",
+      "gross_source": 0.008253,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.008253,
+      "net_old_book": 0.00718011,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2018-07-10",
+      "gross_source": 0.0163,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0163,
+      "net_old_book": 0.014181,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2019-06-28",
+      "gross_source": 0.0368,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0368,
+      "net_old_book": 0.032015999999999996,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2020-07-10",
+      "gross_source": 0.0544,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.0544,
+      "net_old_book": 0.047327999999999995,
+      "accepted": true
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2021-07-02",
+      "gross_source": 0.06,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.06,
+      "net_old_book": 0.052199999999999996,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-01-11",
+      "gross_source": 20.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 20.0,
+      "net_old_book": 17.4,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-06-19",
+      "gross_source": 15.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 15.0,
+      "net_old_book": 13.05,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-07-25",
+      "gross_source": 48.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 48.0,
+      "net_old_book": 41.76,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-10-17",
+      "gross_source": 57.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 57.0,
+      "net_old_book": 49.589999999999996,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-01-26",
+      "gross_source": 63.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 63.0,
+      "net_old_book": 54.81,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-06-11",
+      "gross_source": 57.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 57.0,
+      "net_old_book": 49.589999999999996,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-08-10",
+      "gross_source": 63.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 63.0,
+      "net_old_book": 54.81,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-10-14",
+      "gross_source": 33.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 33.0,
+      "net_old_book": 28.71,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-01-27",
+      "gross_source": 39.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 39.0,
+      "net_old_book": 33.93,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-06-13",
+      "gross_source": 30.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 30.0,
+      "net_old_book": 26.1,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-07-17",
+      "gross_source": 21.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 21.0,
+      "net_old_book": 18.27,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-10-13",
+      "gross_source": 24.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 24.0,
+      "net_old_book": 20.88,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-03-12",
+      "gross_source": 21.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 21.0,
+      "net_old_book": 18.27,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-06-13",
+      "gross_source": 15.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 15.0,
+      "net_old_book": 13.05,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-07-23",
+      "gross_source": 24.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 24.0,
+      "net_old_book": 20.88,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-10-12",
+      "gross_source": 45.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 45.0,
+      "net_old_book": 39.15,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-02-04",
+      "gross_source": 72.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 72.0,
+      "net_old_book": 62.64,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-06-10",
+      "gross_source": 51.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 51.0,
+      "net_old_book": 44.37,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-07-10",
+      "gross_source": 72.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 72.0,
+      "net_old_book": 62.64,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-10-15",
+      "gross_source": 54.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 54.0,
+      "net_old_book": 46.98,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-02-04",
+      "gross_source": 48.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 48.0,
+      "net_old_book": 41.76,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-06-02",
+      "gross_source": 18.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 18.0,
+      "net_old_book": 15.66,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-07-06",
+      "gross_source": 78.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 78.0,
+      "net_old_book": 67.86,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-10-15",
+      "gross_source": 33.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 33.0,
+      "net_old_book": 28.71,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-12-25",
+      "gross_source": 123.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 123.0,
+      "net_old_book": 107.01,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-06-07",
+      "gross_source": 63.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 63.0,
+      "net_old_book": 54.81,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-07-05",
+      "gross_source": 105.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 105.0,
+      "net_old_book": 91.35,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-09-24",
+      "gross_source": 156.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 156.0,
+      "net_old_book": 135.72,
+      "accepted": true
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-12-20",
+      "gross_source": 234.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 234.0,
+      "net_old_book": 203.58,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2015-07-03",
+      "gross_source": 3.34,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 3.34,
+      "net_old_book": 2.9057999999999997,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2016-07-08",
+      "gross_source": 5.92,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.92,
+      "net_old_book": 5.1504,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2017-07-07",
+      "gross_source": 5.39,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.39,
+      "net_old_book": 4.689299999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2018-07-08",
+      "gross_source": 5.05,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.05,
+      "net_old_book": 4.3934999999999995,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2019-01-13",
+      "gross_source": 2.5,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.5,
+      "net_old_book": 2.175,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2019-07-04",
+      "gross_source": 2.5,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 2.5,
+      "net_old_book": 2.175,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2020-08-21",
+      "gross_source": 5.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.0,
+      "net_old_book": 4.35,
+      "accepted": true
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2021-07-12",
+      "gross_source": 5.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 5.0,
+      "net_old_book": 4.35,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2015-06-15",
+      "gross_source": 0.45,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 0.45,
+      "net_old_book": 0.3915,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2016-06-14",
+      "gross_source": 1.97,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 1.97,
+      "net_old_book": 1.7139,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2017-06-14",
+      "gross_source": 6.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 6.0,
+      "net_old_book": 5.22,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2018-06-26",
+      "gross_source": 12.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 12.0,
+      "net_old_book": 10.44,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2019-06-13",
+      "gross_source": 16.0,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 16.0,
+      "net_old_book": 13.92,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2020-10-05",
+      "gross_source": 18.7,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 18.7,
+      "net_old_book": 16.269,
+      "accepted": true
+    },
+    {
+      "ticker": "SBER",
+      "record": "2021-05-12",
+      "gross_source": 18.7,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 18.7,
+      "net_old_book": 16.269,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2015-07-15",
+      "gross_source": 10.58,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 10.58,
+      "net_old_book": 9.2046,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2016-07-08",
+      "gross_source": 10.96,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 10.96,
+      "net_old_book": 9.535200000000001,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2017-07-07",
+      "gross_source": 22.81,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 22.81,
+      "net_old_book": 19.8447,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2017-12-23",
+      "gross_source": 27.78,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 27.78,
+      "net_old_book": 24.1686,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2018-07-06",
+      "gross_source": 12.16,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 12.16,
+      "net_old_book": 10.5792,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2018-10-12",
+      "gross_source": 30.27,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 30.27,
+      "net_old_book": 26.3349,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-01-09",
+      "gross_source": 22.26,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 22.26,
+      "net_old_book": 19.366200000000003,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-07-05",
+      "gross_source": 32.38,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 32.38,
+      "net_old_book": 28.1706,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-09-27",
+      "gross_source": 40.11,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 40.11,
+      "net_old_book": 34.8957,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-12-30",
+      "gross_source": 24.36,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 24.36,
+      "net_old_book": 21.1932,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2020-10-12",
+      "gross_source": 9.94,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 9.94,
+      "net_old_book": 8.6478,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2021-07-09",
+      "gross_source": 12.3,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 12.3,
+      "net_old_book": 10.701,
+      "accepted": true
+    },
+    {
+      "ticker": "TATN",
+      "record": "2021-10-12",
+      "gross_source": 16.52,
+      "unit_multiplier": 1.0,
+      "gross_old_book": 16.52,
+      "net_old_book": 14.372399999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2015-07-06",
+      "gross_source": 0.00117,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 5.8500000000000005,
+      "net_old_book": 5.0895,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2016-07-04",
+      "gross_source": 0.00117,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 5.8500000000000005,
+      "net_old_book": 5.0895,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2017-05-10",
+      "gross_source": 0.00117,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 5.8500000000000005,
+      "net_old_book": 5.0895,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2018-06-04",
+      "gross_source": 0.003454,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 17.27,
+      "net_old_book": 15.024899999999999,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2019-06-24",
+      "gross_source": 0.001098,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 5.49,
+      "net_old_book": 4.7763,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2020-10-05",
+      "gross_source": 0.000774,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 3.8699999999999997,
+      "net_old_book": 3.3669,
+      "accepted": true
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2021-07-15",
+      "gross_source": 0.001382,
+      "unit_multiplier": 5000.0,
+      "gross_old_book": 6.91,
+      "net_old_book": 6.0117,
+      "accepted": false
+    }
+  ],
+  "vtbr_anchor": {
+    "ticker": "VTBR",
+    "date": "2024-07-15",
+    "factor": "1",
+    "kind": "обратный сплит 5000:1",
+    "status": "provider_adjusted",
+    "source": "fastbt_spec п.1: цены 2022 г. ~100 руб. уже ретроспективно скорректированы поставщиком; корректировка не нужна"
+  },
+  "train_corporate_metadata": [
+    {
+      "ticker": "IRAO",
+      "date": "2015-01-20",
+      "factor": "100",
+      "kind": "консолидация акций (цены до даты ×100; объём ÷100)",
+      "status": "applied",
+      "source": "fastbt_spec п.1: разрыв 18.12.2014→20.01.2015 без баров, close 0.0071→0.7615 (×107), объём упал в 100 раз; до WARMUP, влияет только на ADX апр–июл 2015; подтверждение по ISS офлайн недоступно, событие известно владельцу (Д1)"
+    }
+  ],
+  "unresolved_unit_provenance": [
+    "Parent acceptance required for every listed train corporate action and documented provider unit contract; no source completeness certification from internal consistency"
+  ],
+  "rate": {
+    "source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+    "first": "2013-09-13 00:00:00",
+    "last": "2021-12-30 00:00:00",
+    "calendar_rows": 3031,
+    "weekend_rows": 866,
+    "asof_reconciled": true,
+    "report_kr_diss_used": false
+  },
+  "limits": "Data/cash consistency under the existing declared provider unit contract; not new external source completeness certification, not daily-TR==H1-reinvestment, not model approval. Missing accepted dividend event means D0 only under the old source assumption. Parent must accept provenance/corporate metadata before any model.",
+  "frozen_before_after_exact": true
+}

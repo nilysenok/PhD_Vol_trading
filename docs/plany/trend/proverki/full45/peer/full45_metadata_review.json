@@ -1,0 +1,15 @@
+{
+  "status": "PASS_INDEPENDENT_FULL45_METADATA_REVIEW",
+  "manifest_sha256": "935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e",
+  "files": 100,
+  "unique_nodes": 2106,
+  "protected": 6137,
+  "raw_input_stats": 1246,
+  "exact_existing_skips": 4,
+  "known_old_deltas": 18,
+  "threephase_driver": "exact e501e2c",
+  "ROOT_writes": 0,
+  "tests_executed": 0,
+  "models": 0,
+  "price_payload_reads": 0
+}

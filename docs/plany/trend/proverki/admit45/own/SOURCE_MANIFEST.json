@@ -1,0 +1,13 @@
+{
+  "ancestor_proverka44.py": "8a482a933c0b6f95bf0e995bc8a26d09372c9a8db0f00cae5f261c072d34111c",
+  "ancestor_saved44.py": "8cbf528add4ee436e155c31cebf1e09ba797c53073780d4908fe41450f87f175",
+  "build_driver.py": "9c1e2e72949b2cc75dca806cf227dacedb0747cb6de389967e094917974b021f",
+  "proverka45.py": "5b9d340cb6fa37ef645cba619c4f7772f114a1ca4c1d47a5c88ff110074b4291",
+  "own45_core.py": "0c5067831d50ada308f9e3858bfc4ea345009022b86a215f3bf31534ddfb5225",
+  "saved45.py": "0540104de5fe3da9a9e478f65a0f3f6f752ba01d9e7521af43d41b35fcb03fe8",
+  "freeze.py": "2f6edb8f4347c7f9674d7c3fc14b037dcb7141a3521dbacc672e21cac344c706",
+  "own45_metrics.py": "6c52c4698b5e28bbc580b822b872b1df69613d8b48c9c04b0e8acc2a0aac50c6",
+  "ancestor_own44_core.py": "e1ca1f0472a06b4254d949faa7ce384bd8e69ecf5cc6194d484baa8ddefbbe24",
+  "build_sources.py": "13ad65896ef9516eae223c4ec036a4af6453dc88c407b260745de0ccf44b79c9",
+  "ancestor_own44_metrics.py": "a0c47c67ce48f21a3020cda0f2343195b2835351c3d3940095bd2fab9c74997e"
+}

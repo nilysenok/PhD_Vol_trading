@@ -1,0 +1,31 @@
+{
+  "name": "S4-H4-p40-m3-L-f0+ltce42q50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "id": "G45A01+dv",
+  "ticker": "IRAO",
+  "global_input_universe": [
+    "AFLT",
+    "ALRS",
+    "HYDR",
+    "IRAO",
+    "LKOH",
+    "LSRG",
+    "MGNT",
+    "MOEX",
+    "MTLR",
+    "MTSS",
+    "NVTK",
+    "OGKB",
+    "PHOR",
+    "RTKM",
+    "SBER",
+    "TATN",
+    "VTBR"
+  ],
+  "global_actual_position_guard": true,
+  "new_ticker_PnL_count": 1,
+  "full17_new_wide_calculated": false,
+  "financial_columns_finite": true,
+  "days": 1891,
+  "scope": "one IRAO P&L, unchanged global17 rank/WPA/mf/allocation; not full17 validation",
+  "new_full17_attempts": 0
+}

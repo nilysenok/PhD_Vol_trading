@@ -1,0 +1,132 @@
+"""Stdlib-only full45 validator/archiver. Default source-plan; explicit later GO.
+
+Never launches tests/models. No OHLC payloads read. ROOT receives only a new
+exclusive evidence directory after repeated authentic full45 attestation.
+Python helpers are archived as inert .py.txt files with exact original bytes.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+HERE=Path(__file__).resolve().parent
+STAGE=Path('/tmp/trend45_full_archive_prepared')
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+TARGET=ROOT/'docs/plany/trend/proverki/full45'
+FULL=Path('/tmp/trend45_full_codex')
+ACTUAL=Path('/tmp/trend45_full_actual_codex')
+GATE=Path('/tmp/trend125_gate_prepare')
+MANIFEST_SHA='935917dd2a033000b520ffdfaa54783f7d4c056f51bbc2eaaaedc116b0f3805e'
+DRIVER_SHA='e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6'
+ATTEST_SHA='9bb7fab5c047a66997789481fe8f25cc53e4aa077f32bbb433441cfd25209760'
+PHASES=['serial_pereschet','shard1','shard2']
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def write(path,value):
+    with path.open('x') as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
+
+def validate(session,code):
+    assert session=='54123' and code==0, 'authentic actual wrapper54123 exit0 must first be collected by parent'
+    assert sha(FULL/'MANIFEST.json')==MANIFEST_SHA
+    assert sha(FULL/'full_retry.py')==DRIVER_SHA
+    assert sha(GATE/'attest_threephase.py')==ATTEST_SHA
+    # No main() call or subprocess: this is metadata/JUnit/stat validation only.
+    spec=importlib.util.spec_from_file_location('archive_full45_attestor',GATE/'attest_threephase.py')
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    proof,m=mod.attest(ACTUAL,session,code,current_exceptions=())
+    assert proof['protected_count']==6137 and not proof['current_pin_exceptions']
+    assert proof['original_files']==100 and proof['unique_junit_cases']==2106
+    assert proof['three_actual_returncodes']==[0,0,0]
+    assert len(m['raw_input_stats'])==1246
+    # Own second JUnit pass rather than relying solely on terminal claims.
+    cases=[]
+    for phase in PHASES:
+        cases.extend(ET.parse(ACTUAL/phase/'junit.xml').iter('testcase'))
+    ids=[(e.get('classname'),e.get('name')) for e in cases]
+    assert len(ids)==len(set(ids))==2106
+    assert not any(e.find('failure') is not None or e.find('error') is not None for e in cases)
+    skips=[dict(classname=e.get('classname'),name=e.get('name'),type=s.get('type'),message=s.get('message')) for e in cases for s in e.findall('skipped')]
+    canonical=lambda rows:sorted(json.dumps(r,sort_keys=True,ensure_ascii=False) for r in rows)
+    assert len(skips)==4 and canonical(skips)==canonical(m['expected_skip_cases'])
+    return proof,m
+
+def sources(proof,m):
+    pairs=[(FULL/'MANIFEST.json','MANIFEST.json'),(ACTUAL/'TERMINAL.json','TERMINAL.json'),
+           (ACTUAL/'PROCESS_TERMINALS.json','PROCESS_TERMINALS.json'),(ACTUAL/'prelaunch.json','prelaunch.json'),
+           (ACTUAL/'JOINED_HONEST.log','JOINED_HONEST.log'),(FULL/'full_retry.py','driver/full_retry.py.txt'),
+           (FULL/'prepare_full.py','driver/prepare_full.py.txt'),(FULL/'INDEPENDENT_REVIEW.json','peer/full45_metadata_review.json'),
+           (FULL/'INVENTORY.json','inventory/INVENTORY.json'),(FULL/'collection/nodeids2106.json','collection/nodeids2106.json'),
+           (FULL/'collection/collect.log','collection/collect.log'),(GATE/'attest_threephase.py','helper/attest_threephase.py.txt'),
+           (GATE/'preopen_manifest.py','helper/preopen_manifest.py.txt'),(GATE/'postopen_proof.py','helper/postopen_proof.py.txt'),
+           (GATE/'PUBLIC_PINS.json','helper/PUBLIC_PINS.json'),(GATE/'SOURCE_MANIFEST.json','helper/SOURCE_MANIFEST.json'),
+           (Path(__file__),'helper/archive_full45.py.txt'),
+           (Path('/tmp/trend125_gate_review/REVIEW.json'),'peer/preopen125_source_review.json'),
+           (Path('/tmp/trend45_runtime_codex/REPORT45_FINAL_PEER.json'),'peer/report45_final_peer.json'),
+           (Path('/tmp/trend45_runtime_codex/ORACLE45_FINAL_PEER.json'),'peer/oracle45_final_peer.json')]
+    for phase in PHASES:
+        pairs.extend((ACTUAL/phase/n,phase+'/'+n) for n in ('junit.xml','pytest.log'))
+    approval=m['actual_parent_approval'];pairs.append((Path(approval['path']),'parent/PARENT_APPROVAL.json'))
+    for i,(p,h) in enumerate(read(approval['path'])['actual_evidence'].items()):
+        assert sha(p)==h;pairs.append((Path(p),f'parent/evidence_{i:02d}_'+Path(p).name))
+    assert len({n for _,n in pairs})==len(pairs)
+    assert all(p.is_file() for p,n in pairs)
+    assert all(not n.endswith('.py') and Path(n).suffix!='.parquet' for p,n in pairs)
+    return pairs
+
+def main():
+    ap=argparse.ArgumentParser();actions=ap.add_mutually_exclusive_group()
+    actions.add_argument('--prepare',action='store_true');actions.add_argument('--install',action='store_true')
+    ap.add_argument('--go',action='store_true');ap.add_argument('--parent-session');ap.add_argument('--parent-exit-code',type=int)
+    ap.add_argument('--plan-sha');a=ap.parse_args()
+    if not(a.prepare or a.install):
+        print('SOURCE PLAN ONLY; no actual terminal read or ROOT writes. Parent actual54123exit0 plus separate --prepare/--install GO required.');return
+    assert a.go, 'Separate parent stage GO required'
+    assert not TARGET.exists(), 'Refuse existing full45 archive'
+    proof,m=validate(a.parent_session,a.parent_exit_code)
+    head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    if a.prepare:
+        pairs=sources(proof,m)
+        STAGE.mkdir(exist_ok=False);files=STAGE/'files';files.mkdir()
+        copies=[]
+        for source,name in pairs:
+            digest=sha(source);dest=files/name;dest.parent.mkdir(parents=True,exist_ok=True)
+            with dest.open('xb') as f:f.write(source.read_bytes())
+            assert sha(dest)==digest
+            copies.append(dict(source=str(source),staged=str(dest),target=str(TARGET/name),sha256=digest))
+        archiveproof=dict(status='PASS_AUTHENTIC_FULL45',source_full_manifest_sha256=MANIFEST_SHA,driver_sha256=DRIVER_SHA,
+            actual_wrapper_session_supplied_by_parent=a.parent_session,actual_wrapper_exit_code_supplied_by_parent=a.parent_exit_code,
+            own_JUnit_repeat=dict(unique_cases=2106,existing_skips=4,failures=0,errors=0),authentic_attestor=proof,
+            market_payload_reads=0,new_tests_or_models_executed=0,ROOT_writes_during_prepare=0,
+            python_archival_policy='Exact Python source bytes stored inert .py.txt; original paths and SHA in INSTALL_PLAN',
+            exact_terminal_target=str(TARGET/'TERMINAL.json'))
+        write(files/'ARCHIVE_PROOF.json',archiveproof)
+        copies.append(dict(source=None,staged=str(files/'ARCHIVE_PROOF.json'),target=str(TARGET/'ARCHIVE_PROOF.json'),sha256=sha(files/'ARCHIVE_PROOF.json')))
+        plan=dict(expected_HEAD=head,manifest_sha256=MANIFEST_SHA,writer_sha256=sha(__file__),copies=copies,terminal_sha256=sha(ACTUAL/'TERMINAL.json'))
+        write(STAGE/'INSTALL_PLAN.json',plan)
+        # Revalidate authentic existing6137 pinned bytes/stat and source evidence after copies.
+        validate(a.parent_session,a.parent_exit_code)
+        for c in copies:
+            assert sha(c['staged'])==c['sha256']
+            if c['source']:assert sha(c['source'])==c['sha256']
+        print('PASS preparation only; ROOT untouched. PlanSHA',sha(STAGE/'INSTALL_PLAN.json'));return
+    assert a.plan_sha==sha(STAGE/'INSTALL_PLAN.json');plan=read(STAGE/'INSTALL_PLAN.json')
+    assert plan['expected_HEAD']==head and plan['writer_sha256']==sha(__file__)
+    assert plan['manifest_sha256']==MANIFEST_SHA and plan['terminal_sha256']==sha(ACTUAL/'TERMINAL.json')
+    for c in plan['copies']:
+        p=Path(c['target']).resolve(strict=False);assert p.is_relative_to(TARGET.resolve(strict=False)) and not p.exists()
+        assert sha(c['staged'])==c['sha256']
+        if c['source']:assert sha(c['source'])==c['sha256']
+    # FIRST ROOT write only after all conflicts/realfull/current pins checked.
+    TARGET.mkdir(exist_ok=False)
+    for c in plan['copies']:
+        dst=Path(c['target']);dst.parent.mkdir(parents=True,exist_ok=True)
+        with dst.open('xb') as f:f.write(Path(c['staged']).read_bytes())
+        assert sha(dst)==c['sha256']
+    validate(a.parent_session,a.parent_exit_code)
+    print('PASS full45 exact exclusive archive',TARGET,'terminalSHA',sha(TARGET/'TERMINAL.json'))
+if __name__=='__main__':main()

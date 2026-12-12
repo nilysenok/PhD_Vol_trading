@@ -1,0 +1,11 @@
+{
+  "actual_tool_session": 86598,
+  "exit_code": 0,
+  "commands": [
+    "cel.py --svod",
+    "cel.py --itog3",
+    "cel_celi17.py --write",
+    "cel_celi17.py --check"
+  ],
+  "note": "Recorded from collected actual terminal86598; no new run claimed"
+}
