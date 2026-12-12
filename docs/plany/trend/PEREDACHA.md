@@ -1,5 +1,19 @@
 # Передача: трендовые S3 и S4, работа до цели (Т-009)
 
+## 12.12.2026 — authenticprepass126, до открытия
+
+125полностьюпроверен+архивирован+committedd2b77b676f1343371faf7dcba953425958be2d6e.
+Parentactualbundle125SHA2f13b46a397735ac6199b1baedf19bfeebedc5b3b44e4b7bef4a2ac47ce04d65;
+внём actualown/report/postproof/CHECK иexact6series,4manualSHAнаэтомHEAD.
+Privateoracle126обычныйcleanBASEseal16c2c2…наЭТОМbase,нефиктивномстаром.
+Actualprepare-pass126EXIT0:SHA76d1b1acf15b4ce0256327d372c95120e2708ff5f08fd67ece3d57925968b8f2,
+FULL45+AUTHENTIC125baseline6137 exact, все1246statsпрежние.
+ДобавленаONEexactC63q75/ove10q75passrow. Далееpasscommit→finalfreeze
+сactualHEAD/preflightSHA/ACTUALprior125bundleSHA/4manualpaths→одноpublic126.
+Сейчас126НЕоткрыто. ROOTsource/tests/card/registry2601/historicalcap123
+не менять. Counts2681/125+2views/N2808,best1227of8. Если126не выполнит
+цели, продолжать46поdraftдоразработки/счёта;ownerнеждать.
+
 ## 12.12.2026 — открытие125 проверено, следующий C126
 
 Actual125parent2936exit0,18:14:38MSK. S4A42q50:Ш1.115,дохкал16.89706%,

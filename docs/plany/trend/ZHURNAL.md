@@ -942,3 +942,11 @@ Privatecheckerimportsubprocess NameErrorдоmarket исправленодной�
 новыхфинансовыхмоделей. Производственныйкод/цели/данные не менялись.
 Продолжать C126 по отдельномупропуску;не спрашиватьпродолжение,невыдавать
 legacyactive0 заoriginal17. Full45sourceproofостаётсядействительным.
+
+12.12.2026:125закоммиченd2b77b676f1343371faf7dcba953425958be2d6e,
+actualprior125bundle2f13b46a…(committedown/report/postproof/CHECK/6series/
+4manualSHA),postfullBASE126seal16c2c2…наэтомcleanHEAD. Authentic126prepass
+76d1b1ac…EXIT0ДОpass/manualправок,FULL45+verified125baseline6137exact,
+все1246rawstatsпрежние. ONEexactCpassrowappended; требуетсяpasscommit и
+finalfreeze доодноразовогоpublic126. Никакихновыхfinance/sourceизменений.
+Counts2681/125+2/N2808;best1227of8. Само126ещёнеоткрывалось.

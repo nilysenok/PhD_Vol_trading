@@ -19,6 +19,12 @@ G8для125 CLOSED,самкруг45ещёOPEN доотдельногоC126 ио�
 Import-onlyprivatecheckerrepair не менял productionROOT/full45;
 authenticoldseal сохранён, derivedsourceamendment архивирован.
 
+126conditionalprepass actual76d1b1ac…EXIT0послеcommitted125d2b77b6…;
+prior125bundle2f13b46a…и6savedseriesподтверждены. Допускнеподменяет
+FULL45и125результаты:6137currentpins изихточнойистории/1246stats exact.
+ONECpassrow,послеcommit/freeze→отдельныйpublic126. Доactual126/own/postproof/
+общегоreport G8круга45OPEN. Source/card/цели/mean17/историяcap123прежние.
+
 Объявлено 11.12.2026 05:03:21 UTC / 08:03:21 MSK.
 ROOT44 faf665a41; registry2577/cap123; source45 только TMP.
 Все execution-гейты pending, публикация не даёт GO на модели.

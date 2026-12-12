@@ -212,3 +212,8 @@ finalfreeze. Public125неоткрыто,126этимнеразрешено. Coun
 Хужеbest122(.755015%,7of8),условиеТ009недостигнуто. COUNTS2681attempts,
 125numbered+2views/N2808,sign109/140. СледующийC63q75+overlap10q75
 толькоотдельный126protocol;ниновогорасчёта46,ниостановкиработынет.
+
+12.12.2026,передC126:committed125proofd2b77b6…;actualpriorbundle2f13b46a…,
+authprepass76d1b1ac…EXIT0 baseline6137+rawstats1246exact. ONEexactCpassrow
+добавленпослеauthprepass;сначалаcommit/freeze,потомодноpublic126.
+Числооткрытийещё125,попыток2681,N2808. Цельещёне достигнута.
