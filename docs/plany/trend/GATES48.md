@@ -147,3 +147,28 @@ Peer818bf8ba295bc83108501b9f6e8c2f68c7fa83f0a27d54ab564e1b2d26a42d06
 Body8272/known21/цели/сетка/исполнение неизменны. Источник35df и его173
 production pure PASS не заменяют независимый численный допуск по данным.
 Actual рынок/модели/PINS ещё не разрешены; попытки2729 и открытия127 прежние.
+
+
+## 48.3 — POSTDATA RSI и конкретное восстановление
+
+RUN48 остановлен:9 actual starts,8 сохранённых native,0 blocked;
+старый terminal=false/frozen_at_failure=true. Ошибка RSI100.00000000000001
+устраняется только ratiofirst100*(G/(G+D)); zerozero50, strict range,
+единицы/пороги/веса/цели не меняются. Body8272/known21 неизменны.
+SOURCEec40 прошёл narrow peer5450; новый READY0416:195 production pure
+PASS40.98s, exit0, genuine fullcopy ещё обязателен. Own ratiof542 и68 pure
+проверены отдельно; это честный POSTDATA repair, не новое «до данных».
+
+Протокол/ownership: proverki/science48/recovery/PROTOCOL48_RESUME.md.
+Original seal74f261… хранит8 native hashes и14 старых canonical copies.
+Разрешена только подготовка независимых engineering FIRST и последующий
+SOURCE после обоих FIRST и parentACK; changed recovery API до них запрещён.
+Новый cel_resume48.py явно включён в ownership. Восемь только load/eval/
+структурная диагностика, с независимым DENY R13/native_save/денег; legacy
+warmup отдельно. Оставшиеся16 имеют новый настоящий ledger, включая retry9.
+Никакого fake completed-prefix или стирания исходного failed start.
+
+Сейчас actual попыток2738=2729+9, реестр2649 и открытий127 прежние.
+При16 новых стартах станет25 starts/24 unique, всего2754, не2753.
+Финансовый resumeGO, новые metadata freeze/модели/ROOT integration ещё не даны.
+Старый50db хранит историю и не выдаётся за разрешение нового запуска.
