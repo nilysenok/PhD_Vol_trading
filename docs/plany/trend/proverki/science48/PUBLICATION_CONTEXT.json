@@ -1,0 +1,76 @@
+{
+  "kind": "ACTUAL_CLOSURE47_BOUND_PUBLICATION48_CONTEXT",
+  "prepared_UTC": "2026-12-12T21:57:47.744645+00:00",
+  "prepared_MSK": "2026-12-13T00:57:47.744645+03:00",
+  "closing47_HEAD": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+  "ROOT_clean_before_preparation": true,
+  "closing47_full_actual_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "closing47_parent_collection_exit_code": 0,
+  "closing47_full_passed": 2404,
+  "closing47_full_old_skips": 4,
+  "closing47_full_cases": 2408,
+  "closing47_full_files": 113,
+  "closing47_full_protected_pins": 6797,
+  "closing47_full_raw_input_stat_records": 1246,
+  "actual_prefix_rows": 2649,
+  "actual_registry_sha256": "e4ec0e6e229b14da4e0fa85143b469637838626741ebee36d849b7d415dae1f8",
+  "actual_history_cap": 127,
+  "actual_gate_csv_sha256": "4681b83311ad680dfea61b15afb47abeb2dfdcb6b88a0adddaf97cf55566f1dc",
+  "actual_attempt_count": 2729,
+  "historical_views": 2,
+  "N_all": 2858,
+  "best_pair": 122,
+  "goals_met": 7,
+  "declared48_trials": 24,
+  "new_attempts48": 0,
+  "new_openings48": 0,
+  "S3_fixed": "S3h",
+  "S4_familyC_side": "LONG_ONLY_SHORT_HORIZON_NOT_SHORT_SALE",
+  "science_body_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "knownanswers_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+  "science_peer_sha256": "2fa1d38e94e2df42b05aac3a5d1fa3682ec9e85ffe41b78c86f9596d5bffc53b",
+  "proofs": {
+    "full_manifest": {
+      "repo_relative_path": "docs/plany/trend/proverki/full47/full_source/MANIFEST.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf"
+    },
+    "full_terminal": {
+      "repo_relative_path": "docs/plany/trend/proverki/full47/actual/TERMINAL.json",
+      "sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209"
+    },
+    "parent_collection": {
+      "repo_relative_path": "docs/plany/trend/proverki/full47/actual/PARENT_COLLECTED_TOOL_RECEIPT.json",
+      "sha256": "b819914119c8208e8711ec612d1f275cb884200c5b17d841cef0bc66b85bcdc2"
+    },
+    "independent_full_audit": {
+      "repo_relative_path": "docs/plany/trend/proverki/full47/supplemental/ACTUAL_RETRY1_FULL_RESULT_AUDIT.json",
+      "sha256": "989e13e5293f8d9cd45f58ac5b12b084d13b88c9d138af4647e04c0cba750394"
+    },
+    "final_package_audit": {
+      "repo_relative_path": "docs/plany/trend/proverki/full47/supplemental/ACTUAL_FINAL_PACKAGE_AUDIT.json",
+      "sha256": "771777b60083170a00485d946346d6358ffcdcf4e9c66a47d2ab65341a44cb4d"
+    },
+    "report": {
+      "repo_relative_path": "docs/plany/trend/OTCHET47.md",
+      "sha256": "31a64c3870582b3399be96f6c39f623d12eae88046d64743a37935bfb37b5df2"
+    }
+  },
+  "owner_metadata_defaults": {
+    "checked_UTC": "2026-12-12T21:57:47.744645+00:00",
+    "local_owner_rate_file_exists": false,
+    "external_owner_target_directory_exists": true,
+    "external_target_filename_matches": [],
+    "scope": "filenames/existence only, no source payload read",
+    "G14_G17": "OPEN; retain accepted printed T007 targets and unchanged RF contract; no new definition"
+  },
+  "publication48_commit": null,
+  "publication48_commit_note": "future SHA recorded in external post-publication receipt, no self-hash",
+  "source48_implementation_started": false,
+  "FIRST48_financial_code_started": false,
+  "financial48_count_started": false,
+  "publication_alone_is_not_source_or_model_GO": true
+}

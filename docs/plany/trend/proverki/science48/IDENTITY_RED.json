@@ -1,0 +1,17 @@
+{
+  "status": "PREPUBLICATION_NARROW_FLOAT_IDENTITY_HOLD",
+  "draft_sha256": "cbe6e44e52cbee4bd50c43f9f56838dbd4a3ece26018f3ec6441dcacea83d8c1",
+  "known_answers_sha256": "63ce8a76afe13f65531d57472621f80d5ad6864bed6824d05a8fcf5c9e4df962",
+  "alpha": 0.3333333333333333,
+  "core_share": 0.3333333333333333,
+  "direct_share_mix": 0.33333333333333337,
+  "core_native": 5.666666666666667,
+  "direct_native_mix": 5.666666666666668,
+  "bitwise_identity_direct_formula": false,
+  "actual_pure_calculation": true,
+  "resolution": "Declare numerically stable native affine mixing with explicit0/1 endpoints if byte identity required; otherwise require existing stated numerical tolerance. Resolve before source/data, no scientific weight/target change.",
+  "other_math_review": "A exactfraction known answers, B MA example, C finite RSI example/cap/clocks/UNKNOWN logic checked; conditional final review pending operator resolution.",
+  "market_reads": false,
+  "code48_started": false,
+  "ROOT_writes": false
+}

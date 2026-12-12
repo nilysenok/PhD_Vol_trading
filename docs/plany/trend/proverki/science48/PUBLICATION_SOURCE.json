@@ -1,0 +1,12 @@
+{
+  "kind": "PUBLICATION48_SOURCE_PROVENANCE",
+  "private_package_sha256": "07e8b1714a651aa907c27cf17472f8531186174f2957cad05bc02aa2c693ac34",
+  "private_science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "private_knownanswers_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+  "science_peer_sha256": "2fa1d38e94e2df42b05aac3a5d1fa3682ec9e85ffe41b78c86f9596d5bffc53b",
+  "closing_HEAD": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+  "boundary": "only publication documents and external actual context; immutable science body/21knownanswers unchanged",
+  "familyC": "short-term LONG ONLY, not short sale",
+  "newfinancial48code_or_FIRST": false,
+  "publication_commit_note": "external receipt after publication"
+}

@@ -1223,3 +1223,25 @@ native 24 и финансовые исходники не менялись. Ош
 Итоговый отчёт — OTCHET47.md, полный proof — proverki/full47/,
 пакет разработки — proverki/krug47/. Цель Т-009 ещё открыта; работа
 по S3 и S4 продолжается. Отложенная выборка не открывалась.
+
+
+## Круг48 объявлен после полного закрытия47, до кода и счёта
+
+Closing47 HEAD `17227d1e08eccb29edaada66dbdf894aabf34c8a`; actual full2404PASS/4старыхskip,
+2408 случаев,113 файлов,6797 pins, коды0/0/0. Source proof/отчёт47
+закоммичены. Все24 разработки47 проверены, NONE; новых открытий нет.
+Лучшая пара122 —7/8, цель Т-009 остаётся открытой. Реестр2649, попыток2729,
+открытий127 и2 исторических просмотра; N_all2858.
+
+Публикация48 фиксирует точное научное тело82720495…, mathpeer2fa1…,
+prior-idea audit и21known-answer. A — существенная C02+B60q50 смесь
+с cash/rotate; B —50/50core+новая SMA-фаза; C — краткосрочная LONG-ONLY
+покупка перепроданности, не short sale. S3h/teacher originalC02/mean17/
+oldfloor/fixedN3/17/3/cap1 сохранены. Actual контекст и полные SHA —
+proverki/science48/PUBLICATION_CONTEXT.json, задания Л81 и GATES48.
+
+Код48, независимые FIRST финансового кода и счёт ещё не начаты. После
+публикационного коммита сначала отдельный source GO/оба FIRST до API,
+затем source/tests peer и отдельные model stages; до public ещё полный
+actual48/fullcopy/CHECK/independent own/parentrepeat. Старый full47 не
+заменяет full48. Никаких heldout/B/C/D/плеча/прогнозов/правок диссертации.

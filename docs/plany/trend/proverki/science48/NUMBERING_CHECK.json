@@ -1,0 +1,10 @@
+{
+  "status": "ACTUAL_METADATA_NUMBERING_CHECK_BEFORE_PUBLICATION",
+  "checked_UTC": "2026-12-12T21:57:47.744645+00:00",
+  "closing_HEAD": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+  "previous_task": "L80_cel_krug47.md",
+  "next_task": "L81_cel_krug48.md",
+  "existing_L81_files": [],
+  "actual_assignment_by_parent_publication_required": true,
+  "L80_source_sha256": "dfc2e6ccc93ec8e6a6ce59458cbdc7cf099873fb9c6df1fb3bf62885db5a0ac7"
+}

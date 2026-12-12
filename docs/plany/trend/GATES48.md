@@ -1,0 +1,74 @@
+# Круг48: гейты предрегистрации и проверки
+
+Наука8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf;
+математический peer2fa1d38e94e2df42b05aac3a5d1fa3682ec9e85ffe41b78c86f9596d5bffc53b.
+Источник actual контекста — proverki/science48/PUBLICATION_CONTEXT.json.
+
+G1. Закрытие47 до публикации48. Подтверждены actual full47 exit0,
+настоящий fullcopy/весь набор/сводки/CHECK, независимый NONE24/parent repeat,
+отчёт и закрывающий CLEAN commit. ClosingHEAD/fullterminal подтверждены указанным actual контекстом.
+Ожидаемые prefix2649/cap127/attempt2729 не подменяют фактическую сверку.
+После неё публикуются точное научное тело, история идей и21known-answer.
+Будущий SHA публикации только во внешней квитанции, не круговая self-ссылка.
+EVIDENCE: actual47 закрыт CLEAN 17227d1e08eccb29edaada66dbdf894aabf34c8a;
+full b12/terminal9016/parentb819/independent989e. Публикационный SHA48
+фиксируется отдельной внешней квитанцией после применения этих документов.
+
+G2. Независимые FIRST до producer. Научный math peer уже есть, но не
+подменяет собственные executable oracle/tests полного движка. Две отдельные
+независимые роли фиксируют fixtures/ожидания/SHA до чтения producer API
+и кода. Затем API/source; измеренные RED→GREEN без подгонки данных.
+Исходные20fixtures и21-й native-affine случай в KNOWN_ANSWERS48.md.
+EVIDENCE: только science peer; FIRST48 код не начат.
+
+G3. Одна денежная книга и единицы. Фиксированный N3/scale17/3, предел
+капитала1 и бумаги.5; книги share one monthly top3, union≤3.
+Native n1/n2 до финансов; s=n1+alpha*(n2−n1) отдельными float64 операциями,
+без FMA/разворота; fixturealpha0/1 копируют endpoints. После этого один
+source cm/lag/xc/fee/divbook. Desired и реальные p/pp веса проверяются.
+Teacher original C02 WPA504/p50/min20, oldunit44.1 и старые деньги неизменны.
+Needed UNKNOWN новых MA/RSI exit — typed отказ с собственным proof;
+не normalization/crop/ноль. Иные cap/NaN/sink/pin ошибки abort.
+EVIDENCE: PENDING implementation/independent checks.
+
+G4. Причинность и материалность. A qualifier только на original core t0,
+B own closed H4 SMA и новая mf-фаза, C завершённый ownD RSI/first-H4
+crossing/входной SMA200/свой timer5/known-exit priority/no stale catchup.
+Все состояния непрерывны от source origin; current unfinished D запрещён.
+Нет новых окон downside, микродолей, будущих сессий или reset по месту.
+EVIDENCE: PENDING source/own-state/future-mutation tests.
+
+G5. Реальная разработка. До отдельного GO реальные source/input/control
+pins. TRAIN по Arrow и возвращённым датам строго до31.12.2021. Corrected
+derived projection reader добавляет date, проверяет и возвращает колонки;
+raw guard не ослабляется. Stages отдельно: global17/onepaper smoke,
+старые6 controls close+next exact, затем объявленные12dv+12raw native.
+Started до модели; completed после finite actual Wide, одной записи и
+input guards. Typed unitblocked не curve. All24terminal/Nsuccess append;
+в census все started/blocked/unfinished, точный UNION с registry.
+EVIDENCE: PENDING, моделей48 нет.
+
+G6. Независимый численный допуск. Свои состояния/деньги кандидатов и
+каждого recorded blocked, saved агрегаты остальных реальных rows. Full8
+семейства dv+raw и полный2×2 граф; incomplete UNKNOWN/NONE, K не0.
+Mean17/inactive0, halves/next/admitted, календарь и original oldfloor
+51.882352941176464; C02 comparison floor не заменяет. У6 по actualcap48,
+reserves/none без принудительного победителя; parent repeat byte comparison.
+EVIDENCE: PENDING, численный код48 не начат.
+
+G7. ROOT и обязательные полные проверки. Только согласованная ownership,
+старые тесты/ветви/M/unit/teacher неизменны. Обе книги до3, union≤3,
+новая статистика честно различает phase/weights/money. После actual48
+нужны genuine fullcopy, полный набор ветки, сводки/CHECK/currenthistory.
+Успех старого full47 не является full48; нельзя исключать integration
+или подменять fixture/namespace для получения зелёного.
+EVIDENCE: PENDING, перенос/реализация48 не разрешены.
+
+G8. Public и отчёт. После допуска/ожиданий/пропуска/коммита/freeze отдельный
+public GO. Свои ряды/будущий-prefix/сводки/отчёт: цели/факт, годы, без2023,
+raw/netdiv, обе книги/union/веса/fees/unit causes, счётчики/DSR/умолчания.
+Таблицы≤60знаков. Победа только восемь исходных целей; не OOS.
+G14/G17 остаются по актуальному закрытому канону, без нового источника/
+определения ставки или целей. Heldout/B/C/D/плечо/volforecast/thesis запрещены.
+
+У C короткий горизонт, LONG-ONLY: только покупка/cash, без коротких продаж.

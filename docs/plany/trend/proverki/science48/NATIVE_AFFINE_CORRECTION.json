@@ -1,0 +1,33 @@
+{
+  "kind": "PURE_FLOAT_KNOWN_ANSWER_CORRECTION_NOT_STRATEGY_IMPLEMENTATION",
+  "prior_science_sha256": "cbe6e44e52cbee4bd50c43f9f56838dbd4a3ece26018f3ec6441dcacea83d8c1",
+  "prior_knownanswers_sha256": "63ce8a76afe13f65531d57472621f80d5ad6864bed6824d05a8fcf5c9e4df962",
+  "independent_RED_sha256": "9bf16baff58fed0c41738fdd7413f91372960f0415970741b53c00fbc51ace29",
+  "new_science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "new_knownanswers_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+  "grid_equal_book_checks": [
+    {
+      "alpha": 0.3333333333333333,
+      "old_expanded": "0x1.6aaaaaaaaaaacp+2",
+      "native_first": "0x1.6aaaaaaaaaaabp+2",
+      "stable_native_affine": "0x1.6aaaaaaaaaaabp+2",
+      "exact_equal_native": true
+    },
+    {
+      "alpha": 0.6666666666666666,
+      "old_expanded": "0x1.6aaaaaaaaaaabp+2",
+      "native_first": "0x1.6aaaaaaaaaaabp+2",
+      "stable_native_affine": "0x1.6aaaaaaaaaaabp+2",
+      "exact_equal_native": true
+    }
+  ],
+  "fixture_endpoint1": {
+    "wrong_affine": "0x1.6aaaaaaaaaaacp+1",
+    "direct_native_copy": "0x1.6aaaaaaaaaaabp+1",
+    "endpoint_copy_required": true
+  },
+  "actual_market_reads": 0,
+  "actual_financial_model_runs": 0,
+  "new_grid_weights_or_parameters": false,
+  "publication_authorized": false
+}
