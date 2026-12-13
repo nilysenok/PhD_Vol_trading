@@ -172,3 +172,16 @@ warmup отдельно. Оставшиеся16 имеют новый насто
 При16 новых стартах станет25 starts/24 unique, всего2754, не2753.
 Финансовый resumeGO, новые metadata freeze/модели/ROOT integration ещё не даны.
 Старый50db хранит историю и не выдаётся за разрешение нового запуска.
+
+
+## Исторические aliases перед SOURCE integration48
+
+Protocol51ba и body8272/known21 неизменны. К14 canonical proof aliases
+добавляются5 точных oldROOT routing→immutablebefore, сохранённых ДО ROOT
+write. Currentprivate12→installed12 — отдельные новые SHA, onehop, без
+каскада/пропуска hashes/prefix rename. Исторический MF проверяет oldbytes
+через архив; новый исполняемый код отдельно по FILES.after, не oldliveclaim.
+Подробности: proverki/science48/recovery/PROOF_TRANSPORT48.md.
+Source WHOLE validator и независимый own-C.load прошли synthetic полный
+перенос; tamper oldbefore отвергается. Source peer8ee принят, Sourcece45
+не менялся ради aliases. Actual рынки/модели при этом не запускались.
