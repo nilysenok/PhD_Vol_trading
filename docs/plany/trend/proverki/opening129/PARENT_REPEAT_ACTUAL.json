@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_PARENT_REPEAT_B129_BYTEEXACT",
+  "actual_session": 29710,
+  "actual_exit_code": 0,
+  "initial_chunk": "9805d5",
+  "collected_chunk": "5c0d02",
+  "authorized_by": "/root",
+  "at_utc": "2026-12-13T07:57:44.766604+00:00",
+  "profile_sha256": "49019c765f9edbbf4f70424f26e55fe2db61f55309e335e85703a376c3991a80",
+  "GO_sha256": "30de599aced277f02c0b310a605dff2bdb189defd9631994d85222fd50fd06d7",
+  "SOURCE_sha256": "f094e65598f5badef0698fdd5518731a5bee282d989cc836935b11e05ea76ac8",
+  "child_result": {
+    "path": "/tmp/trend48_main_audit_rev1/result_B129.json",
+    "sha256": "c6562ed1266c6d04badaa2782f1e9542564e7d26de92349f78ccac7021f007cd"
+  },
+  "parent_result": {
+    "path": "/tmp/trend48_main_audit_rev1/result_B129_parent.json",
+    "sha256": "c6562ed1266c6d04badaa2782f1e9542564e7d26de92349f78ccac7021f007cd"
+  },
+  "byteexact": true,
+  "profile_files34_after_exact": true,
+  "raw3_STATONLY_after_exact": true,
+  "ROOTwrites": 0,
+  "newvariants": 0,
+  "heldout_reads": 0,
+  "primary_all8": false,
+  "pair_original17": 0.20760869565217396
+}
