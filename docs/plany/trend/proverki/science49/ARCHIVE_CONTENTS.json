@@ -1,0 +1,173 @@
+{
+  "kind": "PRE_REGISTRATION49_FROZEN_WORDS_API_INITIAL_FIRST_ONLY",
+  "mapping": {
+    "/tmp/trend49_api_contract/MANIFEST.json": {
+      "member": "trend49_api_contract/MANIFEST.json",
+      "sha256": "214e89c2e176c024cc78e9cdfce675416ad9e6bf963d6f7f942dac67ec70afc9",
+      "bytes": 1654
+    },
+    "/tmp/trend49_api_contract/API49.md": {
+      "member": "trend49_api_contract/API49.md",
+      "sha256": "cb93fd6d1b24add384646367cc2fb390dadfb7e61f6ae9eb85de65788fcfb308",
+      "bytes": 17013
+    },
+    "/tmp/trend49_api_contract/OWNERSHIP49.md": {
+      "member": "trend49_api_contract/OWNERSHIP49.md",
+      "sha256": "de877d440d582e67b2cbaba11a69d4625628b83e3280d7c35db2c9dbf92d87a9",
+      "bytes": 2337
+    },
+    "/tmp/trend49_api_contract/GRID49.json": {
+      "member": "trend49_api_contract/GRID49.json",
+      "sha256": "0396cdd3697abb5e90f2b48f43f72f5978b31049580bced5e527ce4882e6fd50",
+      "bytes": 3506
+    },
+    "/tmp/trend49_api_contract/BASELINE.json": {
+      "member": "trend49_api_contract/BASELINE.json",
+      "sha256": "646eca810fdefee334ef60b42cadae54ecb453592b8c6d790d45eaf3652aff94",
+      "bytes": 62858
+    },
+    "/tmp/trend49_api_contract/API_AGREEMENT.json": {
+      "member": "trend49_api_contract/API_AGREEMENT.json",
+      "sha256": "3f5099593fef625870156e75895f85e9e71f209c068377d30e743bdf53b6dbe7",
+      "bytes": 904
+    },
+    "/tmp/trend49_api_contract/GATES.md": {
+      "member": "trend49_api_contract/GATES.md",
+      "sha256": "a3df4eb68145074f582268489f1fa0661b9d5cbb865c0fc848ae592f9fc85244",
+      "bytes": 1704
+    },
+    "/tmp/trend49_api_contract/CHECK.txt": {
+      "member": "trend49_api_contract/CHECK.txt",
+      "sha256": "db6a4d433cfcaf597529faad388974c7bd3d19b76177c061595052ccedf718cf",
+      "bytes": 1053
+    },
+    "/tmp/trend49_api_contract/before_schema_agreement_API7117.md": {
+      "member": "trend49_api_contract/before_schema_agreement_API7117.md",
+      "sha256": "7117cb4e96faf6a4f26a76e684cb4b4820d8942e801eee531baf88a25cf0cc27",
+      "bytes": 12060
+    },
+    "/tmp/trend49_api_contract/before_adapter_agreement_APIb0.md": {
+      "member": "trend49_api_contract/before_adapter_agreement_APIb0.md",
+      "sha256": "b0b5101869b8a9f6bc7a3ee06f1cbcccd66882aa1fd6c3ff2c0d666c0af62888",
+      "bytes": 14295
+    },
+    "/tmp/trend49_first/INITIAL_FIRST.json": {
+      "member": "trend49_first/INITIAL_FIRST.json",
+      "sha256": "8b27e1363f799d670ab887e88afd1195b415b158443dcb9639fd0fff4d7f784a",
+      "bytes": 3140
+    },
+    "/tmp/trend49_first/conftest.py": {
+      "member": "trend49_first/conftest.py.txt",
+      "sha256": "e5963a1dea0b49c7114a8870a19f8044a03266c393141ad779448b24896e8a5f",
+      "bytes": 1038
+    },
+    "/tmp/trend49_first/test_old_capability_red49.py": {
+      "member": "trend49_first/test_old_capability_red49.py.txt",
+      "sha256": "a8595dce849f734939ad290773409e1456f3c824d3b4566c9462b6da3da575fe",
+      "bytes": 2451
+    },
+    "/tmp/trend49_first/test_clock49.py": {
+      "member": "trend49_first/test_clock49.py.txt",
+      "sha256": "a14e687254d998c43ddc0114ceb71859ca81b8fc0ca2ac2abcab04695c8f55dd",
+      "bytes": 3337
+    },
+    "/tmp/trend49_first/test_family49.py": {
+      "member": "trend49_first/test_family49.py.txt",
+      "sha256": "6af3d9f402ca36e90a655060d574fbd5861c75e38af71788498626deb4c64da7",
+      "bytes": 2429
+    },
+    "/tmp/trend49_first/fixtures49.py": {
+      "member": "trend49_first/fixtures49.py.txt",
+      "sha256": "186c5c2b9c341ac735acf07a7f667fec2c6fede58452105f703015e39f7701e7",
+      "bytes": 1264
+    },
+    "/tmp/trend49_first/test_budget49.py": {
+      "member": "trend49_first/test_budget49.py.txt",
+      "sha256": "f8847fd7758912cf274fa142c40011832b5e661557a30ff5c58b45321ddcf16d",
+      "bytes": 4846
+    },
+    "/tmp/trend49_first/oracle_clock49.py": {
+      "member": "trend49_first/oracle_clock49.py.txt",
+      "sha256": "70c83c396d5ed72dd4e3fa9b44052bc90cf221deacc06e3e3d8b8bf440fa5e79",
+      "bytes": 3175
+    },
+    "/tmp/trend49_first/oracle_budget49.py": {
+      "member": "trend49_first/oracle_budget49.py.txt",
+      "sha256": "957a1133f6bb76218b2d5aae43fb584b1398a7f467dffdd438faeecad27f9c55",
+      "bytes": 3745
+    },
+    "/tmp/trend49_first/oracle_family49.py": {
+      "member": "trend49_first/oracle_family49.py.txt",
+      "sha256": "464f7be30ae15de462448ae36bba913f622dc989b0cf7e7ebded68a5b659222f",
+      "bytes": 2030
+    },
+    "/tmp/trend49_architecture_words_rev1/FINAL_READY.json": {
+      "member": "trend49_architecture_words_rev1/FINAL_READY.json",
+      "sha256": "15382206ae30b73e7ff861c17d0fe68ba0016a3676b04f3ae884de010addf33c",
+      "bytes": 1872
+    },
+    "/tmp/trend49_architecture_words_rev1/CONTRACT49_REV1.md": {
+      "member": "trend49_architecture_words_rev1/CONTRACT49_REV1.md",
+      "sha256": "1002e10de18484a4001d98b8b63ef36ee4cbfddd17923e57a02ad33a3a13e23c",
+      "bytes": 5126
+    },
+    "/tmp/trend49_architecture_words_rev1/KNOWN_ANSWERS49_REV1.md": {
+      "member": "trend49_architecture_words_rev1/KNOWN_ANSWERS49_REV1.md",
+      "sha256": "e11e3a294280885590e07cfd06a9fee47f80858be7665eafc8f7ca5aedd10171",
+      "bytes": 4908
+    },
+    "/tmp/trend49_architecture_words_rev1/REMARKS_BINDING.json": {
+      "member": "trend49_architecture_words_rev1/REMARKS_BINDING.json",
+      "sha256": "4a38cc039b839510f5d2648a112e2d683a3187f9b39b10c786a7f30faeeedffc",
+      "bytes": 920
+    },
+    "/tmp/trend49_architecture_words_rev1/BEFORE_PROPOSAL49_f4e.md": {
+      "member": "trend49_architecture_words_rev1/BEFORE_PROPOSAL49_f4e.md",
+      "sha256": "f4e0833c2c399f710f96fb4f32ce33c0802818836bedaafbf42c1b090ecc3664",
+      "bytes": 12659
+    },
+    "/tmp/trend49_architecture_words_rev2/READY.json": {
+      "member": "trend49_architecture_words_rev2/READY.json",
+      "sha256": "e0aac75233fc65e05ebe98b349211516d10266e49fb64a2dbfd9f94c441cac0e",
+      "bytes": 863
+    },
+    "/tmp/trend49_architecture_words_rev2/C1_SOURCE_EVENT_AMENDMENT.md": {
+      "member": "trend49_architecture_words_rev2/C1_SOURCE_EVENT_AMENDMENT.md",
+      "sha256": "e1899f0e9ba30bfe3480ed5451aba512125794ae277467dad48b77cbcd514c40",
+      "bytes": 1929
+    },
+    "/tmp/trend49_architecture_words_rev2/KNOWN_ANSWER_C1.md": {
+      "member": "trend49_architecture_words_rev2/KNOWN_ANSWER_C1.md",
+      "sha256": "67154ddeca7b43d38dee4bfacc953719c93d90531e92d72101b977b4831f03dc",
+      "bytes": 703
+    },
+    "/tmp/trend49_C1_event_target_peer/FINAL_REVIEW.json": {
+      "member": "peer/trend49_C1_event_target_peer_FINAL_REVIEW.json",
+      "sha256": "080f2082bf0fd1937aa6e38da18cb8edecf36a721ad994d42bd465b2f020c41c",
+      "bytes": 1356
+    },
+    "/tmp/trend49_words_target_peer/FINAL_REVIEW.json": {
+      "member": "peer/trend49_words_target_peer_FINAL_REVIEW.json",
+      "sha256": "d7c01942395a0fd1b3bfdcfeef17d986f999b15bde18c9e7ff425d15f116a238",
+      "bytes": 2585
+    },
+    "/tmp/trend49_design_peer/FINAL_REVIEW.json": {
+      "member": "peer/trend49_design_peer_FINAL_REVIEW.json",
+      "sha256": "bbced57aea5bc5309e00d54a4ffe8493c89af84ec6df1922ad3ec30fa751cf5b",
+      "bytes": 1338
+    },
+    "/tmp/trend49_design_peer/REVIEW.md": {
+      "member": "peer/trend49_design_peer_REVIEW.md",
+      "sha256": "c9dc0b4bccd9bd32a519e2546494e63ae300d7c1f9abee2a996cd8a8fc25c96a",
+      "bytes": 9293
+    },
+    "/tmp/trend49_first/OLD_CAPABILITY_RED.log": {
+      "member": "peer/trend49_first_OLD_CAPABILITY_RED.log",
+      "sha256": "891384b8c244c2438cadaf0490c012c2bf84d410436aa6aed8b534fabda7b391",
+      "bytes": 2975
+    }
+  },
+  "INITIAL_FIRST_is_not_final_FIRST": true,
+  "financial_SOURCE_tests_admission_pending": true,
+  "market_or_model_payloads": false
+}

@@ -699,3 +699,19 @@ Actual B producer/refresh5 exit0; postproof1347 PASS, native6, deltaCSV1/1/3/3/v
 Новых пропусков/моделей/MAIN не запускали; следующий49 — только отдельный научный draft, не начатый круг. Отложенная выборка, B/C/D и диссертация запрещены.
 
 Proof: proverki/opening129/REPORT.md; точные B-метрики — proverki/opening129/RESULT.json. Нового пропуска или GO нет.
+
+## Круг49: предварительная регистрация до счёта
+
+Закрытый48 оставил A1287/8; основной исходный таргет8/8 не достигнут.
+Готовится одна явная hybrid/revisit композиция A128+teacherS3h:8точек
+(4dv/4raw,alpha1/3/2/3×cash/rotate), fixedS3, прежние caps/unit/clock/У6.
+Effective C1 — source-native anchor close event, actual H1 constituents;
+physicalUTC UNKNOWN, без нового лага. Exact science/knownanswers:
+proverki/science49/SCIENCE49_BODY.md и KNOWN_ANSWERS49.md.
+INITIAL FIRST45syntheticPASS/3oldsemanticRED frozen до API; финальный API214e89c2/APIcb93/GRID0396 зафиксирован. Финальные FIRST
+oracle correction/D peer/producer SOURCE/tests ещё PENDING; данных/моделей/attempts49 нет.
+Preregcommit предшествует отдельному SOURCE GO; FIRST/source/tests/runtime
+и финансовый GO ещё отдельны. API/words/FIRSTinitial snapshots в science49 archive.
+Счёт2673registry/2754actualDEV/129public/legacyextra2/N2885 неизменен;
+печатный generator2753/N2882/DSRlegacyactive-ret252 сохранён отдельно.
+Нет результата49, admission или нового пропуска. Работа продолжаетсядо8/8.

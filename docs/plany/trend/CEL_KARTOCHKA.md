@@ -3437,3 +3437,47 @@ Numeric SOURCE peer, runtime peer, реальный metadata freeze и отде�
 smoke/controls6/run24 GO ещё впереди; полный набор и fullcopy не подменены.
 Runtime833fe provisional; actual MF/PINS/данных/моделей48 и ROOT source48 нет.
 Реестр2649, actual попыток2729, открытий127, best122 —7/8; Т-009 продолжается.
+
+## Круг49 — предварительная регистрация одной hybrid-композиции
+
+После закрытого48 (HEADd6219b082f01ac4dcaf496950905f5c6f8651292)
+лучшая A128 остаётся7/8; B129 не улучшила её, результаты использованы
+при выборе направления49. Это продолжение подбора на открытой истории,
+не новая OOS-проверка или статистическая значимость.
+
+Научное тело: proverki/science49/SCIENCE49_BODY.md
+SHA3480d9bac9be177c0e8156fbeb8eb7b4575728ef121d921bc21d6934799722c2. Frozen f4e+REV1+REV2 сохранены дословно.
+Это явный hybrid/revisit ансамблей7/18/31/47/48, не новая standalone S4
+из S3 и не арифметический перенос WR самостоятельной S3h.
+
+Одно семейство G49A: alpha1/3,2/3 × cash/rotate,4dv затем4raw;
+ровно8 declared. Fixed S3h, native anchor A128 и projected S3h teacher;
+общая C02 top3/flags, union≤3,fixedN3/17/3/cap1. Teacher mT=1;
+anchor множители уже включены, нет повторного mf/HH-roster/готовогоPnL.
+s=nA+alpha*(nT−nA), float64 subtract→multiply→add; один execution/fee/div.
+UNIT/phase/neededness остаются причинными; на чужих union keys всё frozen.
+
+H1 membership восстанавливается из actual ownH4 constituents;
+короткий tail принимает ТО ЖЕ legacy-native H4 close event, что anchor.
+Физическое UTC-завершение UNKNOWN; не asof/ordinal/defaultboolmask,
+не дополнительный лаг. Missing/inconsistent membership ordinary ERROR.
+
+Все17/inactive0, цели original17/calendar, halves/next/oldfloor
+51.882352941176464, полныйfamily8/K/У6 по всей истории129 и reserves/NONE
+не меняются. Не более одного independently admitted dv-кандидата;
+при подтверждённых8/8 новые ещё не сделанные открытия/круги прекращаются.
+
+Разработка только прежний TRAIN, без MAIN49/heldout. Independent INITIAL
+FIRST8b27… уже frozen до API:45 syntheticPASS,3старых capabilityRED
+сохранены; это не PASS ещё не написанного SOURCE и не admission.
+Final API214e89c2… зафиксирован; APIcb93fd6d/GRID0396cdd3/ownershipde877…
+сохранены в proof archive, старый draft7117 — только история.
+Final FIRST oracle correction/D peer/producer SOURCE/tests ещё PENDING.
+Prereg commit предшествует отдельному SOURCE GO. Перед счётом нужны runtime
+пины и отдельный parent stageGO. Никакой попытки49 этой записью не начато.
+
+Счёт пока неизменен: реестр2673, фактических DEV2754, public129,
+historical legacyextra2, N2885. Generator остаётся прежним:2753=2673+80,
+N2882/DSR legacyactive-ret252; failedretry1 и historicalextra2 отдельно.
+Raw ustoj journal82 — другой счёт, не подмена2.
+Отложенная выборка, подходы B/C/D, thesis, leverage/short/forecast запрещены.
