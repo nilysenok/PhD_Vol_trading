@@ -1,0 +1,146 @@
+# coding: utf-8
+"""Poststage TRAIN49 metadata audit. Separate from immutable initial pre-stage audit."""
+from pathlib import Path
+import csv,hashlib,io,json,os,subprocess,sys,uuid
+HERE=Path(__file__).resolve().parent
+SOURCE=Path('/tmp/trend49_train_runtime_source')
+MF=SOURCE/'MANIFEST.json'
+MF_SHA='45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61'
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def read(path):return json.loads(Path(path).read_text())
+def stat(path):
+    s=Path(path).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+
+
+def main():
+    assert sha(MF)==MF_SHA;m=read(MF);raw={Path(p).resolve() for p in m['precount_input_stat_after']};assert len(raw)==5
+    denied=[]
+    def guard(event,args):
+        if event=='open' and args and isinstance(args[0],(str,bytes)):
+            path=Path(os.fsdecode(args[0])).resolve(strict=False)
+            if path in raw:denied.append(str(path));raise PermissionError('RAW payload open denied in MF audit')
+            mode=args[1] or '';flags=args[2] if len(args)>2 else 0
+            if (any(c in str(mode) for c in 'wax+') or (isinstance(flags,int) and flags&(1|2|64|512|1024))) and not path.is_relative_to(HERE.resolve()):raise PermissionError('write outside audit directory')
+    sys.addaudithook(guard);sys.dont_write_bytecode=True
+    assert m['root']==str(ROOT) and m['registration_commit']=='37a96be95ebbb09f5fa14eb9c15a60585cc671cb'
+    assert m['runtime_ready'] is True and m['api_confirmed'] is True
+    for k,v in [('cap49',129),('prefix_rows',2673),('maximum_after_rows',2681),('baseline_attempts',2754)]:assert type(m[k]) is int and m[k]==v
+    assert m['scientific_status']=='NO_ACTUAL49_TRIAL_YET; metadata frozen only; stages require separate parent acceptance'
+    assert not any(k in m for k in ('started8','completed_points','completed','valid_rows','gate_authorized'))
+    assert Path(m['runtime_source_directory']).resolve()==SOURCE.resolve()
+    assert sha(SOURCE/'SOURCE_MANIFEST.json')=='431f4ac4ee27d8c086267577110e88595fcc4052a71f9268d10f51c797ab7a79'
+    source=read(SOURCE/'SOURCE_MANIFEST.json')
+    for rel,h in source['files'].items():assert sha(SOURCE/rel)==h,rel
+    meta=m['parent_proof'];assert sha(meta['path'])==meta['sha256']=='4b38d8c87486813faddf46eccbe0c411c8f2f3ea24343faef89cdd9070814dfa'
+    approval=read(meta['path']);assert approval['status']=='PASS' and approval['authorized_by']=='/root' and approval['authorized_operation']=='metadata_freeze49_only'
+    assert approval['runtime_SOURCE_sha256']==sha(SOURCE/'SOURCE_MANIFEST.json') and approval['root_head']==m['registration_commit']
+    assert len(approval['accepted_evidence'])==4
+    for ref in approval['accepted_evidence']:assert sha(ref['path'])==ref['sha256']
+    assert m['prepared_inputs']==approval['prepared_inputs'] and sha(m['prepared_inputs']['path'])==m['prepared_inputs']['sha256']=='2e8449fba6bac5826c5a44023c401fce6e935ddfcd836da2b7031392f2afff93'
+    prepared=read(m['prepared_inputs']['path']);oldref=prepared['historical_old_MF'];assert sha(oldref['path'])==oldref['sha256']=='b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100'
+    old=read(oldref['path'])
+    assert m['precount_input_stat_after']==prepared['raw_stats_before']==prepared['raw_stats_after']==old['precount_input_stat_after']
+    assert m['precount_bounded_frames']==prepared['historical_precount_bounded_frames']==old['precount_bounded_frames']
+    assert m['full_q_bounded_frames49']==prepared['full_q_bounded_frames49'] and set(m['full_q_bounded_frames49'])==set(m['precount_bounded_frames'])
+    assert len(m['full_q_bounded_frames49'])==3 and set(m['full_q_bounded_frames49'])<=set(m['precount_input_stat_after'])
+    changed=[p for p in m['full_q_bounded_frames49'] if m['full_q_bounded_frames49'][p]!=m['precount_bounded_frames'][p]]
+    assert len(changed)==1 and Path(changed[0]).name=='IMOEX.parquet'
+    assert m['div_snapshot']==prepared['div_snapshot'] and m['train_rf_snapshot']==prepared['train_rf_snapshot']
+    for ref in [m['train_rf_snapshot'],m['div_snapshot']]:assert sha(ref['path'])==ref['sha256']
+    assert sha(m['div_snapshot']['provenance_path'])==m['div_snapshot']['provenance_sha256']
+    scope=ROOT/'docs/plany/trend/proverki/source49/ROOT_SCOPE.json';assert sha(scope)==m['source49_scope_sha256']==approval['source49_scope_sha256']=='1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca'
+    role=read(scope);assert m['historical_SOURCE49_sha256']==role['historical_SOURCE_sha256']=='5e045591f99d04a3d20f014482fa571d04e0672c38bb05741ad13aeb0ca9be50'
+    assert m['source49_patch_sha256']=='223633d00e6a8984eadca318dc911ddfa6f26603446f3f06bb94916aca15687e'
+    assert m['current_code_pins']=={str((ROOT/p).resolve()):h for p,h in role['current_files'].items()} and len(m['current_code_pins'])==11
+    expected_names=read(SOURCE/'GRID49.json')['names'];assert m['declared_descriptors']==expected_names and len(expected_names)==len(set(expected_names))==8
+    assert m['recognized_refusal_codes']==['unpriceable_actual_carry'] and m['refusal_provenance_fields']==['reason'] and m['source_outcome_version']=='declared8-partial-family49-v1'
+    before={p:stat(p) for p in m['precount_input_stat_after']};assert before==m['precount_input_stat_after']
+    frozen=m['frozen'];assert len(frozen)==7454 and len({Path(p).resolve() for p in frozen})==len(frozen)
+    assert not raw&{Path(p).resolve() for p in frozen}
+    controls=m['control_series_sha256'];assert controls==old['control_series_sha256'] and len(controls)==6
+    allowed_parquet={(ROOT/'docs/plany/trend/cel'/n/'daily.parquet').resolve() for n in controls}
+    parquet={Path(p).resolve() for p in frozen if Path(p).suffix=='.parquet'};assert parquet==allowed_parquet
+    for p,h in frozen.items():assert sha(p)==h,p
+    for p,h in m['current_code_pins'].items():assert frozen[str(Path(p).resolve())]==h
+    for rel,h in role['protected383'].items():assert frozen[str((ROOT/rel).resolve())]==h
+    for n,h in controls.items():assert frozen[str((ROOT/'docs/plany/trend/cel'/n/'daily.parquet').resolve())]==h
+    reg=ROOT/'docs/plany/trend/cel/reestr.csv';gate=ROOT/'docs/plany/trend/cel/vorota.csv'
+    assert sha(reg)==m['prefix_sha256'] and sha(gate)==m['gate_sha256']
+    registry=list(csv.DictReader(io.StringIO(reg.read_text())));opens=list(csv.DictReader(io.StringIO(gate.read_text())))
+    assert len(registry)==2673 and not any(r['krug']=='49' for r in registry)
+    assert len(opens)==129 and [int(r['num']) for r in opens]==list(range(1,130))
+    assert sha(ROOT/'docs/plany/trend/CEL_KARTOCHKA.md')==m['card_sha256']
+    pins=Path('/tmp/trend49_independent_SOURCE_rev1/PINS.json')
+    assert sha(pins)=='f6862408f6258e38af53fd31533e645a0ecffa14eeb20ce275204c20209f5705'
+    stageproof={}
+    terminals=['9ed9f935b411df33a09e06b2ef7e5df9ce59b2663a6a75e27c0706d0beea5ab2','87509d4d36fb9c0f3342dc367a7f0ec54a8f6c74412f31f53969811c8718a6f2','2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2']
+    for i,stage in enumerate(['smoke','controls','run8']):
+        b=Path('/tmp/trend49_'+('run' if stage=='run8' else stage))
+        assert sha(b/'terminal_state.json')==terminals[i]
+        t=read(b/'terminal_state.json');r=read(b/'result.json');u=read(b/'unit_acceptance.json')
+        assert t['completed'] is True and t['frozen_before_after_exact'] is True and t['stage']==stage
+        assert t['runtime_manifest_sha256']==MF_SHA and t['source49_scope_sha256']==m['source49_scope_sha256'] and t['source49_patch_sha256']==m['source49_patch_sha256']
+        assert read(b/'prelaunch.json')==m and read(b/'closed_source_hashes.json')==m['frozen'] and read(b/'code_hashes.json')==m['current_code_pins']
+        assert r['stage']==stage and r['source_unchanged'] is True and r['market_fingerprint_unchanged'] is True and r['cap49']==129
+        assert r['unit_policy']==u['unit_policy']=='44.1-pairwise-used-scalar-v1'
+        assert u['status']=='PASS' and u['authorized_by']=='/root' and u['accepted_old_unit_contract'] is True and u['authorized_stage']==stage
+        assert u['approved_manifest_reference']['sha256']==MF_SHA and sha(u['evidence_path'])==u['evidence_sha256']
+        if i:assert u['actual_prior_terminal']['sha256']==terminals[i-1] and sha(u['actual_prior_terminal']['path'])==terminals[i-1]
+        for path,h in read(b/'inputs.json').items():assert sha(path)==h
+        for mod,path in read(b/'runtime_sources.json').items():
+            if mod.startswith('cel_'):assert Path(path).resolve().parent==(ROOT/'scripts/trend').resolve()
+        rows=read(b/'reads.json');rawreads=[a for a in rows if a['path'] in m['full_q_bounded_frames49']]
+        assert len(rawreads)==3 and {a['path'] for a in rawreads}==set(m['full_q_bounded_frames49'])
+        for a in rows:
+            assert '2021-12-31' in a['filters'] and "'<'" in a['filters'] and '>' not in a['filters']
+            assert a['scope']=='materialized_table_not_decoder_pages'
+        for a in rawreads:assert a['bounded_frame_sha256']==m['full_q_bounded_frames49'][a['path']] and a['stat']==before[a['path']]
+        census=t['attempt_census'];assert census['integrity'] is True and census['errors']==[] and census['unexpected_names']==[] and census['pending_not_registered']==[]
+        n=8 if i==2 else 0
+        for key in ['distinct_started','distinct_completed','registered49']:assert census[key]==n
+        assert census['distinct_blocked_unit']==0 and census['valid_events']==2*n and census['total_attempts']==2754+n
+        stageproof[stage]={'terminal_path':str(b/'terminal_state.json'),'terminal_sha256':terminals[i],'result_sha256':sha(b/'result.json'),'reads_sha256':sha(b/'reads.json'),'unit_acceptance_sha256':sha(b/'unit_acceptance.json'),'actual_research_started':n}
+    s=read(Path('/tmp/trend49_smoke/smoke.json'))
+    assert s==read(Path('/tmp/trend49_smoke/result.json'))['smoke']
+    assert s['ticker']=='IRAO' and s['new_ticker_PnL_count']==1 and len(s['global_input_universe'])==17 and s['global_actual_position_guard'] is True
+    assert s['full17_new_wide_calculated'] is False and s['financial_columns_finite'] is True and s['days']==1891 and s['new_full17_attempts']==0
+    lc=read(Path('/tmp/trend49_controls/legacy_control.json'))
+    assert set(lc)==set(controls) and lc==read(Path('/tmp/trend49_controls/result.json'))['controls']
+    for pairs in lc.values():assert set(pairs)=={'0','1'} and all(v.startswith('P/G/C/E/M/scale exact') for v in pairs.values())
+    b=Path('/tmp/trend49_run');cel=b/'docs/plany/trend/cel';native=read(b/'native_outcome49.json')
+    assert sha(b/'native_outcome49.json')=='6b4fbd273d0932a822cbb924cabba3779353a548bfe200a22c500f4e900733c4'
+    assert native==read(b/'result.json')['native_outcome'] and native['completed_names']==expected_names
+    assert native['blocked_names']==native['blocked_points']==[] and native['refusals']=={} and native['independent_refusal_audit']=='PENDING'
+    assert native['started8']==native['terminal8']==native['declared8']==native['completed_points']==native['valid_rows']==8 and native['blocked_count']==0
+    assert set(native['native8_or_partial'])==set(expected_names)
+    for name,ref in native['native8_or_partial'].items():
+        assert Path(ref['path']).resolve()==(cel/name/'daily.parquet').resolve() and Path(ref['path']).resolve().is_relative_to(cel.resolve()) and sha(ref['path'])==ref['sha256']
+    for key in ['source_outcome','terminal_census']:assert sha(native[key+'_path'])==native[key+'_sha256']
+    events=[json.loads(line) for line in (cel/'attempts49.jsonl').read_text().splitlines()]
+    assert len(events)==16 and sha(cel/'attempts49.jsonl')==read(b/'terminal_state.json')['attempt_census']['ledger_sha256']
+    for i,name in enumerate(expected_names):
+        pair=events[2*i:2*i+2];assert [a['status'] for a in pair]==['started','completed'] and all(a['point_name']==name and a['reason']=='' for a in pair)
+    assert len({(e['sourceSHA'],e['inputSHA'],e['run_id']) for e in events})==1
+    rb=(cel/'reestr.csv').read_bytes();prefix=reg.read_bytes();assert rb.startswith(prefix)
+    rr=list(csv.DictReader(io.StringIO(rb.decode())));assert len(rr)==2681 and [a['name'] for a in rr[2673:]]==expected_names
+    assert [int(a['num']) for a in rr[2673:]]==list(range(2674,2682))
+    fam=native['family_eligibility']['G49A'];assert fam['names']==expected_names and fam['all8_completed'] is True and fam['selection_allowed'] is True and fam['missing_completed']==[] and fam['eligibility_state']=='COMPLETE_FOR_UNCHANGED_ADMISSION'
+
+    env={**os.environ,'GIT_OPTIONAL_LOCKS':'0'}
+    assert subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True,env=env).strip()==m['registration_commit']
+    assert not subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=all'],text=True,env=env).strip()
+    assert before=={p:stat(p) for p in before} and sha(MF)==MF_SHA and not denied
+    out=HERE/'runs'/uuid.uuid4().hex;out.mkdir(parents=True,exist_ok=False)
+    evidence=dict(status='PASS_ACTUAL_POSTSTAGE_METADATA_ONLY',MF_path=str(MF),MF_sha256=MF_SHA,
+      frozen_SHA_verified=len(frozen),raw5_STAT_exact_current_before_after=before,raw_payload_open_attempts=denied,
+      stage_proofs=stageproof,actual_research_started=8,actual_research_completed=8,actual_blocked=0,actual_ledger_events=16,actual_attempts=2762,
+      smoke_actual_IRAO_PnL=1,smoke_not_zero_models=True,legacy_controls=6,legacy_controls_close_next_exact=True,
+      registry_ROOT2673_isolated2681_public129=True,native8_cryptographic_SHA_only=True,own_PINS_sha256=sha(pins),
+      ROOT_head=m['registration_commit'],ROOT_clean=True,ROOTwrites=0,
+      limits='Poststage metadata/SHA/STAT and physical ledger identities only. No raw opens/price decoding/model replay or independent financial verdict. Initial pre-stage audit remains unchanged and phase-specific.')
+    p=out/'AUDIT.json'
+    with p.open('x') as f:json.dump(evidence,f,ensure_ascii=False,indent=2);f.write('\n')
+    print(p);print(sha(p))
+
+if __name__=='__main__':main()

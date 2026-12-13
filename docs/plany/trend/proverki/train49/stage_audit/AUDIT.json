@@ -1,0 +1,86 @@
+{
+  "status": "PASS_ACTUAL_POSTSTAGE_METADATA_ONLY",
+  "MF_path": "/tmp/trend49_train_runtime_source/MANIFEST.json",
+  "MF_sha256": "45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61",
+  "frozen_SHA_verified": 7454,
+  "raw5_STAT_exact_current_before_after": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet": {
+      "size": 8754844,
+      "mtime_ns": 1796377101991562458,
+      "ctime_ns": 1796377101991562458,
+      "inode": 208461220,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet": {
+      "size": 5846117,
+      "mtime_ns": 1796377100465354124,
+      "ctime_ns": 1796377100465354124,
+      "inode": 208459315,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet": {
+      "size": 30165,
+      "mtime_ns": 1796377097745643708,
+      "ctime_ns": 1796377097745643708,
+      "inode": 208459073,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/issledovaniya/div_sverka_svod.csv": {
+      "size": 9696,
+      "mtime_ns": 1796377094176341041,
+      "ctime_ns": 1796377094176341041,
+      "inode": 208441311,
+      "device": 16777232
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/data/corporate_actions.csv": {
+      "size": 2451,
+      "mtime_ns": 1796377093901001541,
+      "ctime_ns": 1796377093901001541,
+      "inode": 208440084,
+      "device": 16777232
+    }
+  },
+  "raw_payload_open_attempts": [],
+  "stage_proofs": {
+    "smoke": {
+      "terminal_path": "/tmp/trend49_smoke/terminal_state.json",
+      "terminal_sha256": "9ed9f935b411df33a09e06b2ef7e5df9ce59b2663a6a75e27c0706d0beea5ab2",
+      "result_sha256": "d25ffaab2c93f7492c8f230ceb4b70b09036084f11873a788f6b00f8260807af",
+      "reads_sha256": "96cb780f79134fd15f795be1f82e8368e3b1245921be6b2bb773e6e704f472e1",
+      "unit_acceptance_sha256": "dcfc88434226044e890a4d7e88a8adb0cd08a22abf33fe21ea74e701934a97b2",
+      "actual_research_started": 0
+    },
+    "controls": {
+      "terminal_path": "/tmp/trend49_controls/terminal_state.json",
+      "terminal_sha256": "87509d4d36fb9c0f3342dc367a7f0ec54a8f6c74412f31f53969811c8718a6f2",
+      "result_sha256": "f45b1868b2779ddeb785da016c38f215412e8816b8f81fb5866483ba31817ad2",
+      "reads_sha256": "54b187dddd533deb01c828d0397f8e3f275ad2b8b03c50646abe1309e7289cd6",
+      "unit_acceptance_sha256": "de97f2b776ce4e8b3161fa9c0f18cd6b1c6d953f338579740e4754a599a18179",
+      "actual_research_started": 0
+    },
+    "run8": {
+      "terminal_path": "/tmp/trend49_run/terminal_state.json",
+      "terminal_sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2",
+      "result_sha256": "65625a7972b9fa67f04b38b2453480bcff86275a33103709cd398a19f1ae5426",
+      "reads_sha256": "a6dac046f815d4d95ebf7ade6d73cb8e374bc9c0ca433a685e76dcf381a40979",
+      "unit_acceptance_sha256": "8445585e22f7ad791d59d9611a89f99555c180b8ae40d76ec1e16756a2f6414d",
+      "actual_research_started": 8
+    }
+  },
+  "actual_research_started": 8,
+  "actual_research_completed": 8,
+  "actual_blocked": 0,
+  "actual_ledger_events": 16,
+  "actual_attempts": 2762,
+  "smoke_actual_IRAO_PnL": 1,
+  "smoke_not_zero_models": true,
+  "legacy_controls": 6,
+  "legacy_controls_close_next_exact": true,
+  "registry_ROOT2673_isolated2681_public129": true,
+  "native8_cryptographic_SHA_only": true,
+  "own_PINS_sha256": "f6862408f6258e38af53fd31533e645a0ecffa14eeb20ce275204c20209f5705",
+  "ROOT_head": "37a96be95ebbb09f5fa14eb9c15a60585cc671cb",
+  "ROOT_clean": true,
+  "ROOTwrites": 0,
+  "limits": "Poststage metadata/SHA/STAT and physical ledger identities only. No raw opens/price decoding/model replay or independent financial verdict. Initial pre-stage audit remains unchanged and phase-specific."
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "PARENT_ACTUAL_INDEPENDENT49_TRAIN_REPEAT_V1",
+  "status": "PASS_DEVELOPMENT_ONLY",
+  "authorized_by": "/root",
+  "command": "PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/tmp/trend49_independent_SOURCE_rev1/cache python3 /tmp/trend49_independent_SOURCE_rev1/proverka49.py --development49 --output /tmp/trend49_independent_SOURCE_rev1/parent_result.json",
+  "actual_exec_session": 4685,
+  "actual_exit_code": 0,
+  "actual_terminal_chunk": "d9ca55",
+  "actual_byte_comparison_chunk": "bf76fa",
+  "child_result": {
+    "path": "/tmp/trend49_independent_SOURCE_rev1/result.json",
+    "sha256": "f7c35ceb1358e418dfc1767554d6d482ad426a277a5bba6b27d26638dbde6bbd"
+  },
+  "parent_result": {
+    "path": "/tmp/trend49_independent_SOURCE_rev1/parent_result.json",
+    "sha256": "f7c35ceb1358e418dfc1767554d6d482ad426a277a5bba6b27d26638dbde6bbd"
+  },
+  "byte_equal": true,
+  "verdict": "ADMIT DEVELOPMENT ONLY",
+  "gate_authorized": false,
+  "independent_SOURCE_sha256": "e0c90a5970d5ca694aa059780e137c74c0c08fc88261dd708dc3ad8561dcdaf8",
+  "PINS_sha256": "f6862408f6258e38af53fd31533e645a0ecffa14eeb20ce275204c20209f5705",
+  "child_actual_receipt": {
+    "path": "/tmp/trend49_independent_actual_prepare/ACTUAL_NUMERIC_RECEIPT.json",
+    "sha256": "32b16e635986563c43699cc7b51ba9eb77cfafd1d7e60d99519fe2c1b9587acc"
+  },
+  "poststage_parent_audit": {
+    "path": "/private/tmp/trend49_stage_actual_peer/runs/53dc60f666a74379b85aabc8a54217b3/AUDIT.json",
+    "sha256": "17761f294dcf941f04725ef0afe18cfcc369d35cbbe6bff00d232187967d515a",
+    "actual_session": 22203,
+    "actual_exit_code": 0,
+    "terminal_chunk": "e0521d"
+  },
+  "no_actual_MAIN49_or_heldout": true,
+  "scope": "Same declared TRAIN hypotheses; technical independent parent repeat, not new selection trial. Full/genuine/public still separate pending gates."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "accepted_old_unit_contract": true,
+  "authorized_stage": "run8",
+  "unit_policy": "44.1-pairwise-used-scalar-v1",
+  "source49_scope_sha256": "1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca",
+  "evidence_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science49/SCIENCE49_BODY.md",
+  "evidence_sha256": "3480d9bac9be177c0e8156fbeb8eb7b4575728ef121d921bc21d6934799722c2",
+  "authorized_by": "/root",
+  "approved_manifest_reference": {
+    "path": "/tmp/trend49_train_runtime_source/MANIFEST.json",
+    "sha256": "45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61"
+  },
+  "evidence_scope": "Existing adopted unit44.1 scientific contract, not certification of actual input units or a guaranteed priceable point. Actual neededness/cashguard remains mandatory.",
+  "expected_action": "Exactly eight preregistered G49A development variants once; complete/blocked ledger truthful, no MAIN/public action or parameter changes.",
+  "actual_prior_terminal": {
+    "path": "/tmp/trend49_controls/terminal_state.json",
+    "sha256": "87509d4d36fb9c0f3342dc367a7f0ec54a8f6c74412f31f53969811c8718a6f2"
+  }
+}

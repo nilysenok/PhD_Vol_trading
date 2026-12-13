@@ -1,0 +1,296 @@
+[
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 123524,
+      "mtime_ns": 1797159704475768791,
+      "ctime_ns": 1797159704475768791,
+      "inode": 268722713,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "d2a945272a0ce77034c68ed10d051f2a321bca18d46bce3ace4debf902e59312",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 112206,
+      "mtime_ns": 1797159704477561666,
+      "ctime_ns": 1797159704477561666,
+      "inode": 268722723,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "b80fa11137a73848dfe0ee10bd318c1354804906526acf3d015b9864ef6b9ef2",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet",
+    "filters": "[('datetime', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 291751,
+    "stat": {
+      "size": 8754844,
+      "mtime_ns": 1796377101991562458,
+      "ctime_ns": 1796377101991562458,
+      "inode": 208461220,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "a602577ad9df043a144534766adc18fc78701f35bc6e688dc572124837e37e65",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/final_v6/candles_10m/external/IMOEX.parquet",
+    "filters": "[('begin', '<', '2021-12-31')]",
+    "rows": 92739,
+    "stat": {
+      "size": 5846117,
+      "mtime_ns": 1796377100465354124,
+      "ctime_ns": 1796377100465354124,
+      "inode": 208459315,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "d6a32ccd9f4e4ad7bb1479ee6e8104063967e88158534943c4ffd984ef5a30da",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 2073,
+    "stat": {
+      "size": 30165,
+      "mtime_ns": 1796377097745643708,
+      "ctime_ns": 1796377097745643708,
+      "inode": 208459073,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "daca269826f8e09352a157a4da06b295c6228caa5bc460e608f0b20059e61c4e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 120776,
+      "mtime_ns": 1797159704476533208,
+      "ctime_ns": 1797159704476533208,
+      "inode": 268722717,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "598bab0790da13c85345e3ed4760b2cde35fc1ea6e201ce3a187e931d1f68c0e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 120776,
+      "mtime_ns": 1797159704476533208,
+      "ctime_ns": 1797159704476533208,
+      "inode": 268722717,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "598bab0790da13c85345e3ed4760b2cde35fc1ea6e201ce3a187e931d1f68c0e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 120776,
+      "mtime_ns": 1797159704476533208,
+      "ctime_ns": 1797159704476533208,
+      "inode": 268722717,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "598bab0790da13c85345e3ed4760b2cde35fc1ea6e201ce3a187e931d1f68c0e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 120776,
+      "mtime_ns": 1797159704476533208,
+      "ctime_ns": 1797159704476533208,
+      "inode": 268722717,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "598bab0790da13c85345e3ed4760b2cde35fc1ea6e201ce3a187e931d1f68c0e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 120776,
+      "mtime_ns": 1797159704476533208,
+      "ctime_ns": 1797159704476533208,
+      "inode": 268722717,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "598bab0790da13c85345e3ed4760b2cde35fc1ea6e201ce3a187e931d1f68c0e",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 112206,
+      "mtime_ns": 1797159704477561666,
+      "ctime_ns": 1797159704477561666,
+      "inode": 268722723,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "b80fa11137a73848dfe0ee10bd318c1354804906526acf3d015b9864ef6b9ef2",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 115802,
+      "mtime_ns": 1797159709687957291,
+      "ctime_ns": 1797159709687957291,
+      "inode": 268722768,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "fa63b4f817ba9cdb9b37cc98dd01f757758318e7339d023d3a53a4cc2a132cfe",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 116671,
+      "mtime_ns": 1797159710502649583,
+      "ctime_ns": 1797159710502649583,
+      "inode": 268722770,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "fa22cb34321cf9187ff578df522c29ad2066d69db412045f7e1bec310cdb0619",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 116157,
+      "mtime_ns": 1797159711340621958,
+      "ctime_ns": 1797159711340621958,
+      "inode": 268722772,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "3960c38d95c47a542fe370a19596e0b6cc005f37c289e5fbe85594a76b71fc44",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 116820,
+      "mtime_ns": 1797159712165362499,
+      "ctime_ns": 1797159712165362499,
+      "inode": 268722862,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "30e5dd0ca3b433c96098c398a3b2e29dd46d666080f2d3afc8320312e3e2f51a",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 115041,
+      "mtime_ns": 1797159715242140708,
+      "ctime_ns": 1797159715242140708,
+      "inode": 268722870,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "b84314c86c3ba43f341e7d03db567ee860a2f3b5282b1d7731b9681a202f4147",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 115870,
+      "mtime_ns": 1797159716051705791,
+      "ctime_ns": 1797159716051705791,
+      "inode": 268722877,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "dbd672a55fe7f646a1da983ad69be41e1170680183f240a02919deb1375487e6",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 115389,
+      "mtime_ns": 1797159716880863541,
+      "ctime_ns": 1797159716880863541,
+      "inode": 268722881,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "53e6d594a084a18d106311663db5f0fb293e83392e32d629007370031afd69cf",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 116020,
+      "mtime_ns": 1797159717699198041,
+      "ctime_ns": 1797159717699198041,
+      "inode": 268722896,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "d4f795e402198d356d2311952b66c86014d45090348990d1f25c78fcc7ec3c0c",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 123524,
+      "mtime_ns": 1797159704475768791,
+      "ctime_ns": 1797159704475768791,
+      "inode": 268722713,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "d2a945272a0ce77034c68ed10d051f2a321bca18d46bce3ace4debf902e59312",
+    "scope": "materialized_table_not_decoder_pages"
+  },
+  {
+    "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+    "filters": "[('date', '<', Timestamp('2021-12-31 00:00:00'))]",
+    "rows": 29995,
+    "stat": {
+      "size": 112206,
+      "mtime_ns": 1797159704477561666,
+      "ctime_ns": 1797159704477561666,
+      "inode": 268722723,
+      "device": 16777232
+    },
+    "bounded_frame_sha256": "b80fa11137a73848dfe0ee10bd318c1354804906526acf3d015b9864ef6b9ef2",
+    "scope": "materialized_table_not_decoder_pages"
+  }
+]

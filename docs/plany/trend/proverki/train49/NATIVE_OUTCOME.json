@@ -1,0 +1,81 @@
+{
+  "kind": "NATIVE49_PARTIAL_FAMILY_OUTCOME",
+  "declared8": 8,
+  "started8": 8,
+  "terminal8": 8,
+  "completed_points": 8,
+  "blocked_count": 0,
+  "blocked_points": [],
+  "valid_rows": 8,
+  "completed_names": [
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "blocked_names": [],
+  "native8_or_partial": {
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "0907fa63393345d6100270b30be82bdce9a3e6e0cc4e43b8cd44885a8ecbbd64"
+    },
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "b19531c3db22391e63f55d974a457227b9626f39fe7f91735e152b15c1fd4919"
+    },
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "ffa7f52313265529aaf72600f4e849eae08188949b91359bf1ddd04423ea8135"
+    },
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "dd40b355d5ad7f124ee41df3255474ae57c7acda650b061b3ddc5568eb2d1ad8"
+    },
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "d7cd318ce31ef76fa260e94b6f0615eda56de6d85568c5e15b3797f89f5e88e9"
+    },
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "daafc5ef18d517fd509c8efedd70bb77f992b3ea9310368a9b45c0184abd7524"
+    },
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "564cbf06e61f03b179c7b1397b07af51459a17c86547aa136e96135a3bed05e6"
+    },
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "path": "/private/tmp/trend49_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "90e16dcf11518d1976130e8f060f333fcb706c396658fe46fedec1c364f1cfa9"
+    }
+  },
+  "refusals": {},
+  "family_eligibility": {
+    "G49A": {
+      "names": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "all8_completed": true,
+      "eligibility_state": "COMPLETE_FOR_UNCHANGED_ADMISSION",
+      "selection_allowed": true,
+      "missing_completed": []
+    }
+  },
+  "independent_refusal_audit": "PENDING",
+  "independent_refusal_audit_required": "separate own states and bounded input neededness proof",
+  "stage_completed_is_not_8_financial_success": true,
+  "source_outcome_path": "/private/tmp/trend49_run/docs/plany/trend/cel/outcomes49.json",
+  "source_outcome_sha256": "257adb120477588622c98d5155c990d63f07ee1ecb4be86a7f46dd5ab00486c9",
+  "terminal_census_path": "/private/tmp/trend49_run/docs/plany/trend/cel/terminal_census49.json",
+  "terminal_census_sha256": "066a8f2c379fb2a2c5dddfabd98b0874bea14ca403a20c6915f9e48332998c10"
+}

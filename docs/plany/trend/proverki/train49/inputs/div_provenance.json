@@ -1,0 +1,47 @@
+{
+  "version": "DIV_EXTRACTION_PROVENANCE49_TRAIN_V1",
+  "kind": "NEW_TRAIN49_EXTRACTION_NOT_PUBLIC_SNAPSHOT",
+  "input": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/issledovaniya/div_sverka_svod.csv",
+    "stat_before": {
+      "size": 9696,
+      "mtime_ns": 1796377094176341041,
+      "ctime_ns": 1796377094176341041,
+      "inode": 208441311,
+      "device": 16777232
+    },
+    "stat_after": {
+      "size": 9696,
+      "mtime_ns": 1796377094176341041,
+      "ctime_ns": 1796377094176341041,
+      "inode": 208441311,
+      "device": 16777232
+    }
+  },
+  "cutoff": "2021-12-30",
+  "columns": [
+    "ticker",
+    "record",
+    "dps",
+    "announce",
+    "godna",
+    "godna_korr"
+  ],
+  "accepted_rows": 172,
+  "skipped_future_rows": 75,
+  "first_record": "2015-01-11T00:00:00",
+  "last_record": "2021-12-21T00:00:00",
+  "snapshot": {
+    "path": "/private/tmp/trend49_train_inputs_actual_37a96/div_snapshot.json",
+    "sha256": "61676f826aa5fe563bb755d9b7f701a3ab7ffc18e79555c9aef18eae69fd0bdb"
+  },
+  "generator_sha256": "adbb8424e777f479a619df27737cf700b8eded18ae79a1fd22c23e3f21776d79",
+  "canonical_div_source_sha256": "01967680fae14c7ef3ebb34b4ed02e7441263b740117a6b2dcd2ce8f5806550d",
+  "unit_mult_applied": true,
+  "normalization_count": 1,
+  "raw_payload_sha256": null,
+  "models_run": 0,
+  "prices_read": 0,
+  "physical_future_line_bytes_may_be_read": true,
+  "future_financial_fields_parsed": false
+}

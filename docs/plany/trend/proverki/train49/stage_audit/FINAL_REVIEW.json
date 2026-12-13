@@ -1,0 +1,10 @@
+{
+  "status": "PASS_POSTSTAGE_METADATA_ONLY",
+  "checker_sha256": "5791f4b44e962b03bec156ef31f1c103bd6f4cc885eba4bb57a0eb6d7dc0b313",
+  "actual_audit_path": "/private/tmp/trend49_stage_actual_peer/runs/0e2cf3c3b0454fcbb79698e0c6568bff/AUDIT.json",
+  "actual_audit_sha256": "17761f294dcf941f04725ef0afe18cfcc369d35cbbe6bff00d232187967d515a",
+  "actual_session": 82707,
+  "exit_code": 0,
+  "initial_pre_stage_checker_unchanged_sha256": "81d882ebb8e744e91a426cc9efa1855a3dc62d2ca89d879f2abf8c8b042a7295",
+  "scope": "All7454 frozen SHA/raw5 STAT, actual three completed stages; no raw opens/price decoding/model replay. Smoke1 actual IRAO PnL not zero models; controls6 separately; research8 complete16events0blocked2762."
+}

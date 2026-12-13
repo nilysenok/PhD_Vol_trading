@@ -756,3 +756,42 @@ cold417 проверен с запретом чтения oldROOT/main/чужи�
 Allattrs/class/cel/sys.path восстановлены; доказательства и guardcode
 в архиве. Это technical SOURCE/staged PASS, не установленный ROOT49
 genuine/fullbranch/финансовый TRAIN. Parent copy/afterCHECK ещё отдельны.
+
+## Круг49: фактический TRAIN сохранён, независимый этап ещё идёт
+
+G1–G4: исходные слова/публикация/FIRST/SOURCE/runtime и реальные
+smoke/controls/run8 выполнены. INITIAL45→исправленныйFIRST62/старые3semanticRED —
+предыстория; installed SOURCE116syntheticPASS — отдельная проверка.
+Ни одно не выдавалось за результат рынка.
+
+Actual TRAIN run8:8complete/0blocked,16 физических ledger events,
+без retry; terminal2fc2fd6… completed/frozen-before-after-exact.
+Исходный runtimeMF45e6 и SOURCE431, подготовленные inputs2e844,
+smoke и шесть controls сохранены побайтно. Технический RESULT65625a…
+не является независимым допуском. Исторические пути в подписанных JSON
+не переписаны: отдельный COPYcontext фиксирует logical→canonical роли.
+Новые8 native и отчёт49 — производные, без повторного денежного счёта.
+
+Реестр2673→2681, actual DEV2754→2762, public129, historicalextra2;
+actual N2893 до любого нового public. Старый generator после refresh
+ожидается2761=2681+80/N2890: failedretry1 и historicalextra2 отделены;
+DSR legacyactive/ret252 не подменяет primary original17/calendar.
+Подготовка не заменяет live реестр: запись2681 только по parent GO.
+
+G5: numeric42595 и parentrepeat4685 завершены с0; child/parent result
+f7c35 byte-exact. ADMIT DEVELOPMENT ONLY, gate_authorized=False; выбран
+G49A03dv (alpha2/3,cash), не public-пропуск. PINSf686/receipt32b16/
+parentb6b610/poststageaudit17761 сохранены;
+genuine49 и полный набор ветки ещё NOT RUN. Старый initial-phase audit
+на этапе после8 запусков ошибочно ожидал пустой ledger (parent6bcf3d).
+Это phase-scope ошибка аудита, не денежный retry/сбой frozen hash;
+прежний check сохранён, новый postphase audit — отдельная проверка.
+Фактические future/genuine проверки DATA/RF/anchor фиксируются отдельно;
+нельзя заявлять zero reads или новую MAIN-оценку по их старым COPY-view.
+
+G6: NOT RUN. Ни ожиданий перед public49, ни пропуска/MAIN/нового public
+нет. Выбор/admission по8 точкам не заявлен до независимого результата
+и повтора родителя. FixedS3, исходные8целей, oldfloor/У6/caps/unit,
+весь17/inactive0 и8STOP не менялись. Отложенная выборка/подходы B,C,D/
+диссертация не открываются. Proof: proverki/train49; это текущий этап,
+а не переписывание прежних pending или гарантия8/8.

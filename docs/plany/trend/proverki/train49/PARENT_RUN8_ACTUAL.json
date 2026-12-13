@@ -1,0 +1,46 @@
+{
+  "kind": "PARENT_ACTUAL_RUN8_TRAIN49_PROCESS_RECEIPT_V1",
+  "status": "PASS_ACTUAL_RUN8_DEVELOPMENT_ONLY",
+  "authorized_by": "/root",
+  "actual_exit_code": 0,
+  "actual_exec_session": 31889,
+  "actual_terminal_chunk": "b18201",
+  "initial_exec_chunk": "3607d4",
+  "stage": "run8",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 /tmp/trend49_train_runtime_source/runner.py --go --run8 --manifest-sha 45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61 --unit-acceptance /tmp/trend49_RUN8_PARENT_GO.json --unit-acceptance-sha 8e9c15b23820c44c55aab60f8a2ff4e52d9039f3338e3e9821d802e2a439d160 --prior-receipt /tmp/trend49_controls/terminal_state.json --prior-receipt-sha 87509d4d36fb9c0f3342dc367a7f0ec54a8f6c74412f31f53969811c8718a6f2",
+  "observed_refs": {
+    "TERMINAL": {
+      "path": "/tmp/trend49_run/terminal_state.json",
+      "sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2"
+    },
+    "RESULT": {
+      "path": "/tmp/trend49_run/result.json",
+      "sha256": "65625a7972b9fa67f04b38b2453480bcff86275a33103709cd398a19f1ae5426"
+    },
+    "NATIVE_OUTCOME": {
+      "path": "/tmp/trend49_run/native_outcome49.json",
+      "sha256": "6b4fbd273d0932a822cbb924cabba3779353a548bfe200a22c500f4e900733c4"
+    }
+  },
+  "historical_registration_HEAD": "37a96be95ebbb09f5fa14eb9c15a60585cc671cb",
+  "runtime_manifest_sha256": "45e6e5428e34829ee6db5b0dbc084ec4362bd9a26d8d3a6a486fc7345f0f4d61",
+  "scope_sha256": "1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca",
+  "actual_counts": {
+    "scope": "actual49 ledger started UNION49 registry; controls/smoke/audit are separate",
+    "integrity": true,
+    "errors": [],
+    "ledger_sha256": "27499579ccc8dab6c534f420830d21210d6079e5cb98670d42c5890e1a14cb2f",
+    "valid_events": 16,
+    "distinct_started": 8,
+    "distinct_completed": 8,
+    "distinct_blocked_unit": 0,
+    "registered49": 8,
+    "pending_not_registered": [],
+    "unexpected_names": [],
+    "actual_new_descriptors_lower_bound": 8,
+    "baseline_attempts": 2754,
+    "total_attempts": 2762,
+    "total_attempts_lower_bound": 2762
+  },
+  "meaning": "Observed original development run process completed0 with8declared/8started/8completed/0blocked. Not a genuine/full/public result or proof of eight MAIN goals. Later ROOT metadata installation does not rewrite this historical stage."
+}

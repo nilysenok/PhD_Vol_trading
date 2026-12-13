@@ -1,0 +1,51 @@
+{
+  "ROOT_mutation": false,
+  "TRAIN_MF_mutation": false,
+  "commands": [
+    [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "/tmp/trend49_genuine_source/prepare_anchor49.py",
+      "--go",
+      "--kind",
+      "anchor",
+      "--out",
+      "/tmp/trend49_genuine_inputs_actual/anchor_closed_through2025.parquet",
+      "--provenance",
+      "/tmp/trend49_genuine_inputs_actual/anchor_provenance.json",
+      "--parent-proof",
+      "/tmp/trend49_genuine_prep_signed/anchor_GO_SIGNED.json",
+      "--parent-proof-sha",
+      "931fc6132dc9fbdc7f1621b452d3872e671d00548184f63ef597868e6d7f0568"
+    ],
+    [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "/tmp/trend49_genuine_source/prepare_anchor49.py",
+      "--go",
+      "--kind",
+      "factual",
+      "--out",
+      "/tmp/trend49_genuine_inputs_actual/factual_rf_closed_through2025.json",
+      "--provenance",
+      "/tmp/trend49_genuine_inputs_actual/factual_rf_provenance.json",
+      "--parent-proof",
+      "/tmp/trend49_genuine_prep_signed/factual_GO_SIGNED.json",
+      "--parent-proof-sha",
+      "4f8274558eea1396a47e6616ab089bb1333698e9adb688a31157e83043644cb0"
+    ]
+  ],
+  "files": {
+    "anchor.PROCESS.json": "d0bdc65f382f359f93a289276f2b248c54d8eec9c43e64dc3dec5067aadcc806",
+    "anchor.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "anchor.stdout.log": "dc0a0822596d25e563cd706940b2d19ae9eb673ac624bbb3b41966ef67bf2184",
+    "anchor_closed_through2025.parquet": "363863f644ae14798963b39977c954d55ab9711d576b22850cda964adbffee9f",
+    "anchor_provenance.json": "c9b8cd2896c48e11347b4a94442fae7338b80a24d529b418c2c09871456ae7cc",
+    "factual.PROCESS.json": "c4be4a190a5343bc33811e55579d172981233b5d81124674e54f9bdef2f3dae2",
+    "factual.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "factual.stdout.log": "10bf75bea1eb8a71adc7df4d0dd6dc3c9b109acf2cd47a36889a9916d87f0b7b",
+    "factual_rf_closed_through2025.json": "8aadb978dc172e437052bc6a8ba0ec38d93ff0f1eb43403169406312ceeb24fa",
+    "factual_rf_provenance.json": "031e25d26ba006ddd5abebba540d174130a3b1de3f255a5786b9d73c409f29d5"
+  },
+  "genuine_execution": false,
+  "kind": "GENUINE49_CLOSED_REFERENCE_DATA_ONLY_ACTUAL",
+  "new_strategy_or_model": false
+}

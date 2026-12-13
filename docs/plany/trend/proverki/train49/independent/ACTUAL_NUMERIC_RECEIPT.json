@@ -1,0 +1,72 @@
+{
+  "status": "ACTUAL_EXIT0_ADMIT_DEVELOPMENT_ONLY",
+  "session_id": 42595,
+  "initial_chunk": "a2af86",
+  "completion_chunk": "6e5e14",
+  "exit_code": 0,
+  "command": "PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/tmp/trend49_independent_SOURCE_rev1/cache python3 /tmp/trend49_independent_SOURCE_rev1/proverka49.py --development49 --output /tmp/trend49_independent_SOURCE_rev1/result.json",
+  "GO_path": "/tmp/trend49_INDEPENDENT_NUMERIC_PARENT_GO.json",
+  "GO_sha256": "c9f500debdb025844d6598bfb4ed7fd06c09c16b2d7d931d46c908e8b6cf4b74",
+  "SOURCE_sha256": "e0c90a5970d5ca694aa059780e137c74c0c08fc88261dd708dc3ad8561dcdaf8",
+  "PINS_sha256": "f6862408f6258e38af53fd31533e645a0ecffa14eeb20ce275204c20209f5705",
+  "result_path": "/tmp/trend49_independent_SOURCE_rev1/result.json",
+  "result_sha256": "f7c35ceb1358e418dfc1767554d6d482ad426a277a5bba6b27d26638dbde6bbd",
+  "source38_and_external85_after_exact": true,
+  "candidate": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "gate_authorized": false,
+  "historical_cap": 129,
+  "current_gate_preservation": 129,
+  "native_status": "NORMAL_FINALIZED",
+  "ledger_census": {
+    "actual_started_distinct": 8,
+    "completed_distinct": 8,
+    "blocked_distinct": 0,
+    "events": 16,
+    "canonical_total_attempts": 2762
+  },
+  "selected_full_barsim_count": 1,
+  "other7_saved_aggregates_only": true,
+  "max_native_money_differences": {
+    "P": 0.0,
+    "G": 0.0,
+    "Gn": 0.0,
+    "C": 4.336808689942018e-19,
+    "E": 0.0,
+    "M": 0.0,
+    "scale": 0.0
+  },
+  "future_mutations": {
+    "2018-06-01": {
+      "P": 0.0,
+      "G": 0.0,
+      "Gn": 0.0,
+      "C": 0.0,
+      "E": 0.0,
+      "M": 0.0,
+      "weights": 0.0
+    },
+    "2020-06-01": {
+      "P": 0.0,
+      "G": 0.0,
+      "Gn": 0.0,
+      "C": 0.0,
+      "E": 0.0,
+      "M": 0.0,
+      "weights": 0.0
+    },
+    "2020-06-02/intraday": {
+      "P": 0.0,
+      "G": 0.0,
+      "Gn": 0.0,
+      "C": 0.0,
+      "E": 0.0,
+      "M": 0.0,
+      "weights": 0.0
+    }
+  },
+  "actual_zero_blocked_neededness_proofs": {},
+  "scope": "Only independently selected family candidates simulated; other saved8 aggregates checked. No2022market/gate series. Conditional old-unit contract; no source correction certification.",
+  "poststage_metadata_AUDIT_sha256": "17761f294dcf941f04725ef0afe18cfcc369d35cbbe6bff00d232187967d515a",
+  "ROOTwrites": 0,
+  "model_reruns_by_child": 0
+}

@@ -1,0 +1,52 @@
+{
+  "actual_train_terminal": {
+    "path": "/tmp/trend49_run/terminal_state.json",
+    "sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2"
+  },
+  "columns": [
+    "date",
+    "strategy",
+    "tf",
+    "ticker",
+    "approach",
+    "test_year",
+    "position",
+    "daily_gross_return"
+  ],
+  "first": "2022-01-03 00:00:00",
+  "full_q_bounded_sha256": "f778d9d0fe69adcf2ddaa835fb8b4170b8055c0b04eea22b81ecb357ad5db432",
+  "kind": "GENUINE49_BOUNDED_HISTORICAL_ANCHOR_VIEW_V1",
+  "last": "2025-12-30 00:00:00",
+  "materialized_ge_upper": 0,
+  "model_origin": "full_available_prefix_no_lower_crop",
+  "new_MAIN_model_or_trial": false,
+  "original_STAT_after": {
+    "ctime_ns": 1796389005058395416,
+    "device": 16777232,
+    "inode": 209175940,
+    "mtime_ns": 1796389005058395416,
+    "size": 197044
+  },
+  "original_STAT_before": {
+    "ctime_ns": 1796389005058395416,
+    "device": 16777232,
+    "inode": 209175940,
+    "mtime_ns": 1796389005058395416,
+    "size": 197044
+  },
+  "original_payload_sha256": null,
+  "original_source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/a_sprav/baza/daily_positions.parquet",
+  "parent_proof": {
+    "path": "/tmp/trend49_genuine_prep_signed/anchor_GO_SIGNED.json",
+    "sha256": "931fc6132dc9fbdc7f1621b452d3872e671d00548184f63ef597868e6d7f0568"
+  },
+  "physical_encoded_future_pages": "UNKNOWN; no physical unread claim",
+  "preparer_source_sha256": "860992e62aac497d6d432be15adaf1430afb4feac84200d248d824bc6ca9b395",
+  "role": "new bounded view for existing reference validation, not original-bytecopy",
+  "rows": 36042,
+  "snapshot": {
+    "path": "/private/tmp/trend49_genuine_inputs_actual/anchor_closed_through2025.parquet",
+    "sha256": "363863f644ae14798963b39977c954d55ab9711d576b22850cda964adbffee9f"
+  },
+  "strict_upper": "2026-01-01"
+}

@@ -1,0 +1,41 @@
+{
+  "addendum_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42",
+  "blocked_points": [],
+  "completed_names": [
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "completed_points": 8,
+  "declared8": 8,
+  "family_eligibility": {
+    "G49A": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    }
+  },
+  "inputSHA": "b0e5aa3c98810c05c239f2af8c016532449e1cf21f106d1124f0d51f21eec2f8",
+  "ledger_sha256": "27499579ccc8dab6c534f420830d21210d6079e5cb98670d42c5890e1a14cb2f",
+  "run_id": "runtime49-full17-1",
+  "science_sha256": "3480d9bac9be177c0e8156fbeb8eb7b4575728ef121d921bc21d6934799722c2",
+  "sourceSHA": "49f08fe878858c451dbd1c02ee22ae14176834781801b26572d7fb928422c59f",
+  "started8": 8,
+  "status": "TERMINAL_CENSUS_UNFINALIZED",
+  "valid_rows": 8,
+  "version": "declared8-partial-family49-v1"
+}

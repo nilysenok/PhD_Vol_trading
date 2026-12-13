@@ -1,0 +1,37 @@
+{
+  "actual_train_terminal": {
+    "path": "/tmp/trend49_run/terminal_state.json",
+    "sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2"
+  },
+  "future_csv_line_bytes_may_be_read": true,
+  "future_financial_numeric_fields_parsed": false,
+  "kind": "GENUINE49_BOUNDED_FACTUAL_RF_V1",
+  "original_STAT_after": {
+    "ctime_ns": 1796377095438579791,
+    "device": 16777232,
+    "inode": 208451877,
+    "mtime_ns": 1796377095438579791,
+    "size": 802
+  },
+  "original_STAT_before": {
+    "ctime_ns": 1796377095438579791,
+    "device": 16777232,
+    "inode": 208451877,
+    "mtime_ns": 1796377095438579791,
+    "size": 802
+  },
+  "original_payload_sha256": null,
+  "original_source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/fastbt/rates/key_rate_cbr_vladelec.csv",
+  "parent_proof": {
+    "path": "/tmp/trend49_genuine_prep_signed/factual_GO_SIGNED.json",
+    "sha256": "4f8274558eea1396a47e6616ab089bb1333698e9adb688a31157e83043644cb0"
+  },
+  "preparer_source_sha256": "860992e62aac497d6d432be15adaf1430afb4feac84200d248d824bc6ca9b395",
+  "skipped_future_rows": 0,
+  "snapshot": {
+    "path": "/private/tmp/trend49_genuine_inputs_actual/factual_rf_closed_through2025.json",
+    "sha256": "8aadb978dc172e437052bc6a8ba0ec38d93ff0f1eb43403169406312ceeb24fa"
+  },
+  "strict_upper": "2026-01-01",
+  "use_scope": "only unchanged existing anchor C.indicators2022-2025; not TRAIN/candidate learning"
+}

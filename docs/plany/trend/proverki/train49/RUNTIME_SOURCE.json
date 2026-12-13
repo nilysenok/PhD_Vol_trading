@@ -1,0 +1,88 @@
+{
+  "status": "TRAIN49_RUNTIME_PREP_SOURCE_FROZEN_INDEPENDENT_ACCEPTANCE_PENDING",
+  "files": {
+    "attempt_census.py": "a745c1ea7950d79288a6bab65a386fdee8da19f0b6b081e7853584fb94e69475",
+    "div_snapshot49.py": "f8a3c7d302969b65c6ff02e4cacf92cc17e14fd4f871c8ca43df54ff1c12ac38",
+    "extract_div49.py": "adbb8424e777f479a619df27737cf700b8eded18ae79a1fd22c23e3f21776d79",
+    "freeze49.py": "c68799e90b84527cde2db1e247a0840711d16886f67436a96cd73ffab543b65a",
+    "partial_outcome.py": "c6c62c877ec41c3f8f349537e3cfcc65ca3ff38c1c24150fb7f96d49d5425a80",
+    "prepare_inputs49.py": "ee75f326cfe9ca87636fa98c5a8c8fb562b1e20535b7f1fdee00a1616f6e20c4",
+    "reader49.py": "b070f74871813a1a837d46d89723da5950cdf5b6b8b21db2f54f40341f6cf54a",
+    "runner.py": "f5f1e45c4b04edac5bf05ec3176a4467053310e4fb8bd55fd9cb4f3836f05b18",
+    "runtime_body.py": "ec8883d412d55a96b0447bbf78ba1e1c2a7d1f9037dd637786cedd84997e753a",
+    "test_runtime49.py": "f255aed92a276d714d9f9b4928eab204b7638aab4fd8c42f9ffcb4106b9153d2",
+    "train_rf49.py": "9c821fd1fe8af3e0e6812f205fbcbbe96d26e72c5bd68a93df4824ef5ed1e556",
+    "ANCESTRY.json": "904077726dcdb602d039ce237a13d661489f8a4c4bd91efa6d16bc5d73734661",
+    "GRID49.json": "1d77e350c2edae864ce41b4e5ad68313a14bd1f75d57029075a56a0c186d2090",
+    "GATES.md": "e3ccf078be4a73e1a28a03ad267176ed17ecc37f4516645cd8fffcd0afd42350",
+    "API.md": "93d33981943673df5ec8f0e21d9fa58958928520c30401faeb681ea530018a18",
+    "CHECK.txt": "4a35457dae62a6be3c1b7dc916183846e31c72ecc43ad13840eab85e2be6a571",
+    "PURE_SOURCE.log": "da50f2614da3da707dea099573d9d24bd1b0a9f35ab7d0d9d000447f64302026",
+    "PURE_SOURCE_INITIAL_FIXTURE_TYPE_FAILURE.log": "8a2d1328b638d813efc2f1d5a42d94422c4fbc8192b449d27e5f2406bf4209bc",
+    "test_runtime49_before_filter_types.py.txt": "db66f2ecfd9dda0e13f7e597adde2364b7d6d0d7275915d4787564d783f9dd38",
+    "HELP_RUNNER.log": "e46d327f973f99146cf7127b3593d778cbeea24910699694f41e656b022090bd",
+    "HELP_FREEZE.log": "b1c7a1fa7503a525aa0f0155233833a663fb3062719e97b8c821c5046076072e",
+    "HELP_DATA.log": "ffb9426132250a6b02b897a39edb10540a8bb807e6f8acca80803f620a996101",
+    "HELP_DIV.log": "6e672c0c5baa944b0d854fb64d810a32a6e5bde7daf638a06fc39e2fafd4a061"
+  },
+  "code": {
+    "attempt_census.py": {
+      "sha256": "a745c1ea7950d79288a6bab65a386fdee8da19f0b6b081e7853584fb94e69475",
+      "lines": 41
+    },
+    "div_snapshot49.py": {
+      "sha256": "f8a3c7d302969b65c6ff02e4cacf92cc17e14fd4f871c8ca43df54ff1c12ac38",
+      "lines": 31
+    },
+    "extract_div49.py": {
+      "sha256": "adbb8424e777f479a619df27737cf700b8eded18ae79a1fd22c23e3f21776d79",
+      "lines": 92
+    },
+    "freeze49.py": {
+      "sha256": "c68799e90b84527cde2db1e247a0840711d16886f67436a96cd73ffab543b65a",
+      "lines": 100
+    },
+    "partial_outcome.py": {
+      "sha256": "c6c62c877ec41c3f8f349537e3cfcc65ca3ff38c1c24150fb7f96d49d5425a80",
+      "lines": 62
+    },
+    "prepare_inputs49.py": {
+      "sha256": "ee75f326cfe9ca87636fa98c5a8c8fb562b1e20535b7f1fdee00a1616f6e20c4",
+      "lines": 63
+    },
+    "reader49.py": {
+      "sha256": "b070f74871813a1a837d46d89723da5950cdf5b6b8b21db2f54f40341f6cf54a",
+      "lines": 94
+    },
+    "runner.py": {
+      "sha256": "f5f1e45c4b04edac5bf05ec3176a4467053310e4fb8bd55fd9cb4f3836f05b18",
+      "lines": 79
+    },
+    "runtime_body.py": {
+      "sha256": "ec8883d412d55a96b0447bbf78ba1e1c2a7d1f9037dd637786cedd84997e753a",
+      "lines": 214
+    },
+    "test_runtime49.py": {
+      "sha256": "f255aed92a276d714d9f9b4928eab204b7638aab4fd8c42f9ffcb4106b9153d2",
+      "lines": 152
+    },
+    "train_rf49.py": {
+      "sha256": "9c821fd1fe8af3e0e6812f205fbcbbe96d26e72c5bd68a93df4824ef5ed1e556",
+      "lines": 25
+    }
+  },
+  "root": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend",
+  "ROOT_HEAD": "37a96be95ebbb09f5fa14eb9c15a60585cc671cb",
+  "ROOT_scope_sha256": "1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca",
+  "historical_source49_sha256": "5e045591f99d04a3d20f014482fa571d04e0672c38bb05741ad13aeb0ca9be50",
+  "actual_MF_created": false,
+  "actual_FRAME_reads": 0,
+  "actual_models": 0,
+  "ROOTwrites": 0,
+  "pure_test_evidence": "21 passed in 0.93s; inert Arrow/DIV/RF and runner failure context only; direct CLI help0",
+  "new_full_q_hashes": "future separate DATA-only GO; old projected precount hashes preserved distinct",
+  "train_end": "2021-12-30",
+  "Arrow_strict_upper": "2021-12-31",
+  "origin": "full available source pre2015; no lower crop",
+  "next": "Independent runtime/boundary SOURCE review and parent CHECK, then separate DATA-only prep/metadata freeze/stage GO. No future starts/PASS predicted."
+}
