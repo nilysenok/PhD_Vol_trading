@@ -4955,9 +4955,11 @@
     "docs/plany/trend/proverki/source49/before/cel_vorota.py.txt": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
     "docs/plany/trend/proverki/source49/before/cel_wrt.py.txt": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
     "docs/plany/trend/proverki/train49/CLOSED_SOURCE_HASHES.json": "15409f1d107d21134406318c690d23ebae2fce0486d271b7c9c172378ec80aae",
+    "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV2.json": "fff333adc60055b7f66b3a3ccf612a97056dcf64eb3645381c8d39c572323237",
     "docs/plany/trend/proverki/train49/COPY_CONTEXT49_DATA.json": "5fd947210bc10fd342a21d272a5f78fa6cb75134fbec53112e5eeac2c21a3de6",
     "docs/plany/trend/proverki/train49/FROZEN_ARCHIVE_CONTENTS.json": "ae15516fe43e14d0a45945ada0bd631e16d64de618a3da91c0ca3692fd2ef1de",
     "docs/plany/trend/proverki/train49/FROZEN_RUNTIME49_PROOF.tar.gz": "2b87b8d7e5d7da0e02a807c9388cdd1ed39d16a457139bffb4abcfbf2d008d7d",
+    "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CODE_REV2.json": "f31099c81b2b5fdf05f718fea253a04c387e1cfdbd5bb52ba7f47857990df563",
     "docs/plany/trend/proverki/train49/INPUTS.json": "29549ee797b5b87009c4d241cd35841127fa8d6325fba1119257b3b2d070484f",
     "docs/plany/trend/proverki/train49/MARKET_FINGERPRINT.json": "53f5f7fcb4d2bd906f5a39051e5f5b970fa5968eb14f1af8d556c78df43a61d4",
     "docs/plany/trend/proverki/train49/NATIVE_OUTCOME.json": "6b4fbd273d0932a822cbb924cabba3779353a548bfe200a22c500f4e900733c4",
@@ -4991,7 +4993,15 @@
     "docs/plany/trend/proverki/train49/stage_audit/audit_stages49.py.txt": "5791f4b44e962b03bec156ef31f1c103bd6f4cc885eba4bb57a0eb6d7dc0b313",
     "moex_volatility/scripts/stage5c_extended_portfolio.py": "7e0e37361819011cc078961bbc479719f2efbf28017d59bedd45d11008c50b27",
     "scripts/trend/cel_grid48.py": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
-    "scripts/trend/cel_sel48.py": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f"
+    "scripts/trend/cel_sel48.py": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "faaf94fb555450d0e98f824900406828e03512064e56aa92f025a7ab27030c08",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
   },
   "kind": "GENUINE49_COPY_BINDING_V1",
   "logical_files": {
@@ -6281,6 +6291,17 @@
     "scripts/trend/sharpe_pech_lib.py": "57d0ebd2d9f68e7fc096b3a4e4ac234018f29e641acce6e1f8dbdebf285b8e25"
   },
   "status": "PARENT_ACCEPTED_ACTUAL_TRAIN49",
+  "test_code_transport": {
+    "meaning": "explicit executable test CODE roles only; original signed TRAIN objects/source394 and all4973derived roles unchanged",
+    "original_binding": {
+      "path": "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CODE_REV2.json",
+      "sha256": "f31099c81b2b5fdf05f718fea253a04c387e1cfdbd5bb52ba7f47857990df563"
+    },
+    "roster": {
+      "path": "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV2.json",
+      "sha256": "fff333adc60055b7f66b3a3ccf612a97056dcf64eb3645381c8d39c572323237"
+    }
+  },
   "train_rf": {
     "path": "docs/plany/trend/proverki/train49/inputs/train_report_rf.json",
     "sha256": "ef0bda75f667577401826562c9c807aa1c16d4c011949fc8f9484c3fd2bea4da"

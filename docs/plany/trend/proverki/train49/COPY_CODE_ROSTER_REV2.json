@@ -1,0 +1,34 @@
+{
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "faaf94fb555450d0e98f824900406828e03512064e56aa92f025a7ab27030c08",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "b6ce77726a79e2a0b71d8bfaaa299fb268ba3c3e01c1f81ba98c44742026c1ae",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "financial_source394_changed": false,
+  "genuine_failed_receipt_sha256": "7b12ecb2acbc77dc217dc74aa5caa500102b2212e66bafb5c76cf0f311183ae6",
+  "guard_late_modules": [
+    "adapter48",
+    "adapter_recovery48",
+    "trend_copy48",
+    "trend_gate_fixture3839"
+  ],
+  "kind": "GENUINE49_FINITE_TEST_CODE_ROLE_ROSTER_REV2",
+  "original_genuine_node_changed": false,
+  "source_before_manifest_sha256": "5fdf7d23f79e693116c7e763deeded430a756ba3406ae01f5a4210a652556809",
+  "source_execution": "fresh SHA-verified named SRC only; no ROOT/local/global pyc load"
+}

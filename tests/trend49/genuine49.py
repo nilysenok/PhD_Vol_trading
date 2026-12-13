@@ -1,5 +1,5 @@
 """Fresh49 genuine COPY mechanics. No model or raw-reader call at import."""
-import contextlib,hashlib,importlib,json,os,shutil,subprocess,sys
+import contextlib,hashlib,importlib,importlib.abc,importlib.util,json,os,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 CEL_REL=Path('docs/plany/trend/cel')
@@ -10,6 +10,10 @@ ANCHOR_REL=Path('docs/plany/trend/a_sprav/baza/daily_positions.parquet')
 FACT_SOURCE_REL=Path('fastbt/rates/key_rate_cbr_vladelec.csv')
 ENGINE_REL=Path('moex_volatility/scripts/stage5c_extended_portfolio.py')
 ENGINE_SHA='7e0e37361819011cc078961bbc479719f2efbf28017d59bedd45d11008c50b27'
+COPY_CODE=frozenset(('tests/trend_copy48.py','tests/adapter_recovery48.py','tests/adapter48.py',
+    'tests/trend_gate_fixture3839.py','tests/trend49/adapter49.py','tests/trend49/__init__.py',
+    'tests/trend49/genuine49.py','tests/test_trend_cel49_genuine.py'))
+LATE_CODE=frozenset(('trend_copy48','adapter_recovery48','adapter48','trend_gate_fixture3839'))
 ROLES=frozenset(('RUNTIME_MF','PARENT_GO','PARENT_ACTUAL','TERMINAL','RESULT','NATIVE_OUTCOME','PINS',
  'PRELAUNCH','UNIT_ACCEPTANCE','MARKET_FINGERPRINT','INPUTS','READS','RUNTIME_SOURCES','CLOSED_SOURCE_HASHES'))
 
@@ -53,7 +57,7 @@ def approved_file(rel):
     rel=Path(rel)
     if rel.is_absolute() or '..' in rel.parts:return False
     if rel.parts[:3]==('scripts','trend',rel.name):return rel.suffix=='.py'
-    if rel in (PUBLIC_RF_REL,ENGINE_REL):return True
+    if rel in (PUBLIC_RF_REL,ENGINE_REL) or str(rel) in COPY_CODE:return True
     if rel.parts[:3]!=('docs','plany','trend'):return False
     if rel.is_relative_to(CEL_REL):return True  # DERIVED CEL, never ROOT/data/raw.
     if rel.is_relative_to(Path('docs/plany/trend/proverki')):return True
@@ -232,7 +236,6 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     import sysconfig,site
     libraries={Path(sysconfig.get_path(k)).resolve() for k in ('stdlib','purelib','platlib')}|{Path(site.getusersitepackages()).resolve()}
     library_suffixes={'.py','.pyc','.so','.dylib'}
-    workflow_fixture=root/'tests/trend_gate_fixture3839.py'
     created=set()
     active={'yes':True};restores=[]
     rng=np.random.get_state();warning_filters=list(warnings.filters);objc=os.environ.get('OBJC_DISABLE_INITIALIZE_FORK_SAFETY')
@@ -242,7 +245,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
         p=pathof(v)
         if p is None:return
         if p in allowed:role='ROOT-closed-derived'
-        elif p in code or p==workflow_fixture:role='authenticated-source'
+        elif p in code:role='authenticated-source'
         elif p in copied:role='candidate-exact-copy'
         elif p in created:role='current-context-generated'
         elif p.suffix.lower() in library_suffixes and any(p.is_relative_to(base) for base in libraries):role='interpreter-library-code'
@@ -287,9 +290,26 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     def writer(where,*a,**kw):write(where);return old_writer(where,*a,**kw)
     patch(pq,'ParquetWriter',writer)
     names={Path(p).stem for p in [*scope['protected383'],*scope['current_files']]}|{'trend_gate_fixture3839'}
-    previous={n:m for n,m in sys.modules.items() if n in names};paths=list(sys.path)
+    names|=LATE_CODE
+    previous={n:m for n,m in sys.modules.items() if n in names};paths=list(sys.path);finders=list(sys.meta_path)
     for n in previous:sys.modules.pop(n)
     sys.path.insert(0,str(candidate/'scripts/trend'))
+    class NamedSource(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+        def find_spec(self,fullname,path=None,target=None):
+            if fullname not in LATE_CODE:return None
+            rel='tests/'+fullname+'.py'
+            if rel not in binding['files']:raise PermissionError('genuine49 undeclared named helper CODE')
+            source=regular(root,rel)
+            return importlib.util.spec_from_file_location(fullname,source,loader=self)
+        def create_module(self,spec):return None
+        def exec_module(self,module):
+            rel='tests/'+module.__name__+'.py';source=regular(root,rel);payload=source.read_bytes()
+            if hashlib.sha256(payload).hexdigest()!=binding['files'][rel]:raise ValueError('genuine49 named helper SOURCE changed')
+            # Execute only fresh authenticated SRC; no unverified ROOT cache reads.
+            before_path=list(sys.path)
+            try:exec(compile(payload,str(source),'exec'),module.__dict__)
+            finally:sys.path[:]=before_path
+    sys.meta_path.insert(0,NamedSource())
     try:
         requested=('cel_grid49','cel_run49','cel_select49','cel_doc49','cel_run','cel_vorota','cel','cel_svod','cel_itog','cel_itog2','cel_itog3','cel_div','cel_run9','chest_lib','cel_dannye') if import_names is None else import_names
         modules={n:importlib.import_module(n) for n in requested}
@@ -305,7 +325,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     finally:
         for n in list(sys.modules):
             if n in names:sys.modules.pop(n)
-        sys.modules.update(previous);sys.path[:]=paths;active['yes']=False
+        sys.modules.update(previous);sys.path[:]=paths;sys.meta_path[:]=finders;active['yes']=False
         for obj,name,old in reversed(restores):setattr(obj,name,old)
         np.random.set_state(rng);warnings.filters[:]=warning_filters
         if objc is None:os.environ.pop('OBJC_DISABLE_INITIALIZE_FORK_SAFETY',None)
