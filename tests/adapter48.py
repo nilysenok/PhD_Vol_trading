@@ -114,7 +114,7 @@ def _owned_rows48(payload):
 
 
 def _check_source_pins():
-    """Strict installed active12 with preserved executed/previous authorities.
+    """Strict historical active12 plus exact reviewed current49 shared5 lineage.
     Raw absolute rows are mapped by their signed recorded ROOT, never followed
     as stale source paths. Private overrides still require their explicit pin.
     """
@@ -138,11 +138,29 @@ def _check_source_pins():
         if set(changed)!=READER_CHANGED4 or binding['changed_files']!=changed:raise ValueError('active revision must change exactly four metadata readers')
         unchanged={rows[n]['relative']:rows[n]['after'] for n in rows if previous[n]['after']==rows[n]['after']}
         if len(unchanged)!=8 or binding['unchanged_other8']!=unchanged:raise ValueError('active revision other8 changed')
+    # Historical active12 stays immutable; only authenticated current49 shared5
+    # endpoints are resolved through the separately pinned canonical lineage.
+    current_shared5={}
+    scope_path=ROOT/'docs/plany/trend/proverki/source49/ROOT_SCOPE.json'
+    if not override and (scope_path.exists() or scope_path.is_symlink()):
+        helper=ROOT/'tests/trend49/adapter49.py'
+        if helper.is_symlink() or hashlib.sha256(helper.read_bytes()).hexdigest()!='5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5':
+            raise ValueError('canonical49 metadata helper identity differs')
+        from trend49 import adapter49 as bridge49
+        if Path(bridge49.__file__).resolve()!=helper.resolve():raise ValueError('canonical49 metadata helper origin differs')
+        scope=bridge49.source_authority(ROOT)
+        shared5=frozenset('scripts/trend/'+n for n in ('cel_bd.py','cel_cmdlate.py','cel_sel25.py','cel_vorota.py','cel_wrt.py'))
+        if set(scope['before5'])!=shared5:raise ValueError('exact shared5 lineage required')
+        for rel in shared5:
+            name=Path(rel).name
+            if scope['before5'][rel]['sha256']!=rows[name]['after']:
+                raise ValueError('historical48/current49 before lineage differs: '+name)
+            current_shared5[name]=scope['current_files'][rel]
     for name,row in rows.items():
         candidate=SOURCE/name if override else ROOT/row['relative']
         if candidate.resolve().parent!=SOURCE.resolve():raise ValueError('source symlink/path escape')
         if override and Path(row['source']).resolve()!=candidate.resolve():raise ValueError('private source row identity differs')
-        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=row['after']:raise ValueError('48 source file drift: '+name)
+        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=current_shared5.get(name,row['after']):raise ValueError('48 source file drift: '+name)
     _PIN_CHECKED=True
 
 
