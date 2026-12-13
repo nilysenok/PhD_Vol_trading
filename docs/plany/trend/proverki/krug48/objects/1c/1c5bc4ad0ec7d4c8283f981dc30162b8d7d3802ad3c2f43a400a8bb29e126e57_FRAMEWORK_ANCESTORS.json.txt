@@ -1,0 +1,34 @@
+{
+  "ledger47.py": {
+    "source": "/tmp/trend47_admit/ledger47.py",
+    "sha256": "ce7b3c501445473ec0d44dedde9f6533f10030d5564c4d588aebd604da95f00f"
+  },
+  "csv_guard47.py": {
+    "source": "/tmp/trend47_admit/csv_guard47.py",
+    "sha256": "ea312b784a6bebf39865689406f29354d457d2aa9ddbf16023d1874d65306516"
+  },
+  "outcome47.py": {
+    "source": "/tmp/trend47_admit/outcome47.py",
+    "sha256": "e1af1981c60b4a6ee6e3e0c8b92ed498e92f69146f9f2733232bd82ba10d8eaf"
+  },
+  "saved47.py": {
+    "source": "/tmp/trend47_admit/saved47.py",
+    "sha256": "bcd7ea3420d56b4e4a48c52378b2bd3bbcdf54590a89bfcd05a1122c2bf9bebf"
+  },
+  "needed47.py": {
+    "source": "/tmp/trend47_admit/needed47.py",
+    "sha256": "c15b30cb80d2dac81ec05e7e2516dec74f451b39adf78c913429212eaedb62b2"
+  },
+  "addendum47.py": {
+    "source": "/tmp/trend47_admit/addendum47.py",
+    "sha256": "29b8be2284be4e16fd7a74a7ed1591d48a8250a09a09680622a6c2e3e0d79504"
+  },
+  "proverka47.py": {
+    "source": "/tmp/trend47_admit/proverka47.py",
+    "sha256": "013530f7c20387b7ee31cbbda7fe2485ca4d90b164356518a45d7f416d595778"
+  },
+  "freeze47.py": {
+    "source": "/tmp/trend47_admit/freeze.py",
+    "sha256": "a13974bc8fb37d640014b625cae10ee5dbd1007ec02e183aa0002561848edc08"
+  }
+}

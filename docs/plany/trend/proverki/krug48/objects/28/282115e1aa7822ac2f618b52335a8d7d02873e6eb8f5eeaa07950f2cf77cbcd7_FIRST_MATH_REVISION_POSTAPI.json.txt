@@ -1,0 +1,37 @@
+{
+  "kind": "NUMERIC48_POSTAPI_PREDATA_NEW_MEAN_CONFORMANCE_REVISION",
+  "previous_FIRST_revised_manifest_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "before_history": "/tmp/trend48_admit/before_constant_mean_da87",
+  "all13_previous_FIRST_files_exact_in_history": true,
+  "previous_FIRST_manifest_remains_unchanged": true,
+  "new_states_sha256": "5660bdb6c1767616ba8fc2b03b4a227e37d035f95c9403dfe5903374c573aa7f",
+  "previous_states_sha256": "7dde387f09b7aa820e2e7f2316976d2c9a4c872e473584fd4ab470defa2a9f68",
+  "new_core_assembly_sha256": "f6fbd8e6ff2af4756c6abdadb51e49ea4eeb49f3256df2c180c6e784050f966a",
+  "old_core_assembly_sha256": "4e5e022f65ace2e32f420600818b59d9795e553d0773252bfe07fac565e36c7b",
+  "change": "Only new B fast/slow and C200 means: existing np.mean then finiteguard first; exactconstant returns firstvalue; nonconstant arithmetic unchanged. Noepsilon.",
+  "existing25_FIRST_tests_unchanged": true,
+  "seven_money_ancestors_unchanged": true,
+  "all_other_FIRST_functions_AST_unchanged": true,
+  "all_other_core_assembly_functions_AST_unchanged": true,
+  "D60_MF100_original_money_unit_formulas_unchanged": true,
+  "RED": {
+    "tool_exit_code": 1,
+    "same18cases_failed": 10,
+    "same18cases_passed": 8,
+    "actual_tool_receipt_sha256": "128d7b7ff8546807056ac1a3b876bda893d126f21f541e66872e00572298b55c",
+    "B_RED_sha256": "c4cf366598a8f49a94ab70c7c7bb27be87e140f48fbc8f5a410cc4db401c42c3",
+    "C200_RED_sha256": "c4c9b8e8f495172984b19206204a80f7d7ba17588c2ea2e3a51c2be8e49de996"
+  },
+  "GREEN": {
+    "tool_exit_code": 0,
+    "passed": 64,
+    "elapsed_seconds": 0.35,
+    "scope": "Same18 constant regressions+one nonconstant bitidentity, prior43 pure/framework/whole-freezer-main cases, unchanged two peeroverflow checks",
+    "actual_tool_receipt_sha256": "d54a4dbef8929d46ca8e6d3c45c99da5870609d42f0290f056ededd9866a817e"
+  },
+  "technical48_2_draft_sha256": "49938458bd30a2b9bcf2df6e17006995b8c3a4f05a1f0540fb7a2c8f5c2ba5e2",
+  "API_schema_read_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "producer_implementation_read_or_import": false,
+  "actual_market_reads_models_PINS_or_ROOT_writes": false,
+  "technical48_2_publication_and_peer": "PENDING separate parent actions"
+}

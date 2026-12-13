@@ -1,0 +1,37 @@
+"""Synthetic ledger/registry only; no scientific imports or market files."""
+import importlib.util,json,tempfile,unittest
+from pathlib import Path
+spec=importlib.util.spec_from_file_location('census48',Path(__file__).with_name('attempt_census.py'))
+C=importlib.util.module_from_spec(spec);spec.loader.exec_module(C)
+class Census(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)
+        self.names=C.declared_names()
+    def write(self,rows):
+        (self.p/'attempts48.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+    def row(self,name,status):return {'point_name':name,'status':status}
+    def test_partial_refused_counts_once(self):
+        a,b=self.names[:2];self.write([self.row(a,'started'),self.row(a,'completed'),self.row(b,'started'),self.row(b,'blocked_unit')])
+        (self.p/'reestr.csv').write_text('krug,name\n48,'+a+'\n')
+        got=C.census(self.p,2729,self.names)
+        self.assertTrue(got['integrity']);self.assertEqual(got['total_attempts'],2731)
+        self.assertEqual(got['pending_not_registered'],[b])
+    def test_all24_unique_not_double_count_registry(self):
+        self.write([self.row(n,s) for n in self.names for s in ('started','completed')])
+        (self.p/'reestr.csv').write_text('krug,name\n'+''.join('48,'+n+'\n' for n in self.names))
+        got=C.census(self.p,2729,self.names)
+        self.assertTrue(got['integrity']);self.assertEqual(got['total_attempts'],2753)
+        self.assertEqual(got['valid_events'],48)
+    def test_malformed_not_fake_zero(self):
+        self.write([self.row(self.names[0],'started')])
+        with (self.p/'attempts48.jsonl').open('a') as f:f.write('{partial')
+        got=C.census(self.p,2729,self.names)
+        self.assertFalse(got['integrity']);self.assertIsNone(got['total_attempts'])
+        self.assertEqual(got['total_attempts_lower_bound'],2730)
+    def test_duplicate_and_orphan_not_green(self):
+        self.write([self.row(self.names[0],'started')]*2+[self.row(self.names[1],'completed')])
+        self.assertFalse(C.census(self.p,2729,self.names)['integrity'])
+    def test_unexpected_retained_lower_bound(self):
+        self.write([self.row('UNEXPECTED','started')]);got=C.census(self.p,2729,self.names)
+        self.assertFalse(got['integrity']);self.assertEqual(got['total_attempts_lower_bound'],2730)
+if __name__=='__main__':unittest.main()

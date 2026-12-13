@@ -1,0 +1,29 @@
+{
+  "status": "PURE_PUBLIC_FORMULA_REVIEW_CONFIRMS_OWN03D4_ALSO_AFFECTED_NO_SOURCE_FIX",
+  "own_SOURCE_sha256": "03d40ceb77d750076a14e14041d24d98a0fd7324209b2427072b39ddce9f3a94",
+  "all208_source_files_unchanged": true,
+  "public_closes": [
+    1.0,
+    1.01,
+    1.05
+  ],
+  "log_returns": [
+    0.009950330853168092,
+    0.03883983331626396
+  ],
+  "gain": 0.04879016416943205,
+  "loss": 0.0,
+  "multiply_first_actual": 100.00000000000001,
+  "ratio_first_public_proposal": 100.0,
+  "zero_zero_rule": 50.0,
+  "actual_RED": {
+    "exit_code": 1,
+    "failed": 1,
+    "proposal_tests_passed": 5,
+    "receipt_sha256": "0ebd35d1857f6179f3f9a1f7ee5ee3790687954c0edc732805532157f15a3afd"
+  },
+  "mathematical_verdict": "Proposed100*(gain/(gain+loss)) is algebraically identical for finite nonnegative sums and positive finite denominator. Division first keeps a known ratio in[0,1]; loss0 yields exact1 then exact100, gain0 yields0, both0 uses separate50 branch. Strict finite/range guards remain.",
+  "limitations": "Different floating operation order may change mixed-window rounding by an ulp; no claim to universal bitidentity. No clipping, epsilon, threshold or source-unit/gate changes justified. Actual own/helper fix still requires separate parent narrow GO.",
+  "producer_implementation_read_or_import": false,
+  "actual_market_reads_models_PINS_ROOT_writes": false
+}

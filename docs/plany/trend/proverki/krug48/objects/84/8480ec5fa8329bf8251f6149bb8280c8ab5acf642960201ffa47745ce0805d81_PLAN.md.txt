@@ -1,0 +1,21 @@
+# Recovery48 runtime SOURCE
+
+This inventory authorizes no freeze, market read or model run. Historical original50db, its9 starts/8 completed native outputs, and original17 physical events remain unchanged. Actual sourcece45, testREADY52d4 with parent223 PASS, and numeric9e42 with peer8942 are now bound. Registration HEAD d29 is distinct from historical original6b and financial sourcebaseline2bc.
+
+Pure CHECK (temporary synthetic inputs only):
+
+    PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider /tmp/trend48_recovery_prepare/test_guard_fake.py /tmp/trend48_recovery_prepare/test_counter_fake.py /tmp/trend48_recovery_prepare/test_prepare_fake.py /tmp/trend48_recovery_prepare/test_projection_fake_source.py /tmp/trend48_recovery_runtime_peer/test_builder_artifact_bindings.py
+
+Metadata freeze ONLY after independent runtime/builder SOURCE peer and actual parent proof:
+
+    PYTHONDONTWRITEBYTECODE=1 python3 /tmp/trend48_recovery_prepare/prepare.py --go --parent-proof ACTUAL_PARENT_JSON --parent-proof-sha ACTUAL_SHA
+
+Parent metadata proof fields: authorized_operation=metadata_freeze48_recovery_only, authorized_by, runtime_SOURCE_sha256, actual_HEAD, accepted_artifacts (exact SOURCE.artifacts), runtime_code_peer_accepted=true, metadata_builder_peer_accepted=true, runtime_code_peer={path,sha256}, metadata_builder_peer={path,sha256}; optional evidence_files={absolute_path:sha256}. These refer to actual independent receipts, never fabricated future PASS.
+
+Resume ONLY after actual manifest and separate parent financial-stage permission:
+
+    PYTHONDONTWRITEBYTECODE=1 python3 /tmp/trend48_recovery_prepare/runner.py --go --manifest-sha ACTUAL_MF_SHA --parent-go ACTUAL_STAGE_JSON --parent-go-sha ACTUAL_STAGE_SHA
+
+Stage proof fields: authorized_operation=resume48_models16_only, authorized_by, runtime_manifest_sha256, source48_FILES_sha256, original_failure_seal_sha256, allowed_reused_names (exactfirst8), allowed_model_names (remaining16), evidence_path, evidence_sha256. Source metadata acceptance alone is not financial GO.
+
+Exclusive output /tmp/trend48_resumed. Native8 are byte copies, no R13/wides_on/native_save/Mmoney in reuse evaluation. Separate legacyteacher warmup is explicitly counted. New ledger records16 actual calls including ninth retry; physical original17+new32 gives25 starts/24 distinct and baseline2729+25=2754 if all attempted. A late failure preserves honest partial census, not fabricated completed24. All8 family completion and actual refusal neededness remain independently audited. Raw bounds and derived projection retain corrected46 clock guard. No ROOT writes.

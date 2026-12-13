@@ -1,0 +1,125 @@
+"""Actual metadata-freezer entrypoint over private synthetic failed-native state."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import pytest
+import freeze48 as F
+from ledger48 import catalogue
+from outcome48 import SCIENCE,ADDENDUM
+
+
+@pytest.fixture
+def tmp_path():
+    with tempfile.TemporaryDirectory(prefix='numeric48_freeze_fake_',dir='/tmp') as name:
+        yield Path(name)
+
+
+def put(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(value) if isinstance(value,(dict,list)) else value)
+    return path
+
+
+def fixture(tmp_path,monkeypatch):
+    here=tmp_path/'own';root=tmp_path/'ROOT';run=tmp_path/'run';cel=run/'docs/plany/trend/cel'
+    guard=put(here/'guard.py','pass\n')
+    source=put(here/'SOURCE_MANIFEST.json',{'FIRST_revised_sha256':'da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22','files':{'guard.py':F.sha(guard)},'external_files':{}})
+    reg=put(root/'docs/plany/trend/cel/reestr.csv','num,krug,name\n'+''.join(f'{i},0,old{i}\n' for i in range(1,2650)))
+    put(root/'docs/plany/trend/cel/vorota.csv','num,s4\n'+''.join(f'{i},old{i}\n' for i in range(1,128)))
+    addendum=root/'docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md'
+    # Published scientific document only, not a financial input fixture.
+    addendum.parent.mkdir(parents=True);addendum.write_bytes((F.ROOT/'docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md').read_bytes())
+    for leaf in ('CEL_KARTOCHKA.md','GATES48.md','zadaniya/L81_cel_krug48.md','zadaniya/L81_INDEPENDENT_SPEC48.md'):
+        put(root/'docs/plany/trend'/leaf,'synthetic publication metadata\n')
+    input_file=put(tmp_path/'input_stat_only.txt','synthetic raw stat sentinel')
+    mf=put(tmp_path/'runtime.json',dict(cap48=127,prefix_rows=2649,baseline_attempts=2729,
+           declared_descriptors=[n for n,*_ in catalogue()],source48_patch_sha256='d'*64,
+           frozen={str(guard):F.sha(guard)},precount_input_stat_after={str(input_file):F.stat(input_file)},prefix_sha256=F.sha(reg)))
+    term=put(tmp_path/'terminal.json',dict(stage='run24',completed=False,frozen_before_after_exact=True,
+             runtime_manifest_sha256=F.sha(mf),source48_patch_sha256='d'*64))
+    name=catalogue()[0][0]
+    event=dict(time_utc='2020-01-01T00:00:00Z',run_id='synthetic',point_name=name,
+               mode='razrabotka_full17_close_next',sourceSHA='a'*64,inputSHA='b'*64,status='started',reason='')
+    put(cel/'attempts48.jsonl',json.dumps(event)+'\n')
+    precount=put(tmp_path/'precount.json',{'synthetic':True})
+    monkeypatch.setattr(F,'HERE',here);monkeypatch.setattr(F,'ROOT',root);monkeypatch.setattr(F,'PRECOUNT',precount)
+    monkeypatch.setattr(F.subprocess,'check_output',lambda *a,**k:'SYNTHETIC_HEAD\n')
+    argv=['freeze48.py','--go','--allow-failed-no-selection','--source-manifest-sha',F.sha(source),
+          '--runtime-manifest',str(mf),'--runtime-sha',F.sha(mf),'--terminal',str(term),
+          '--terminal-sha',F.sha(term),'--output-root',str(run),'--expected-head','SYNTHETIC_HEAD']
+    monkeypatch.setattr(sys,'argv',argv)
+    return here,guard,reg,term
+
+
+def test_actual_main_failed_native_is_only_no_selection_and_attempt_retained(tmp_path,monkeypatch):
+    here,guard,reg,term=fixture(tmp_path,monkeypatch)
+    before=F.sha(reg);F.main();pins=json.loads((here/'PINS.json').read_text())
+    assert pins['native_status']=='FAILED_NO_SELECTION' and pins['native_outcome_sha256'] is None
+    assert pins['ledger_census']['actual_started_distinct']==1
+    assert pins['ledger_census']['canonical_total_attempts']==2730
+    assert len(pins['ledger_census']['unfinished'])==1 and F.sha(reg)==before
+    with pytest.raises(FileExistsError):F.main()
+
+
+def test_actual_main_source_drift_rejects_before_output_pin(tmp_path,monkeypatch):
+    here,guard,reg,term=fixture(tmp_path,monkeypatch)
+    guard.write_text('changed')
+    with pytest.raises(ValueError,match='source drift BEFORE IO'):F.main()
+    assert not (here/'PINS.json').exists()
+
+
+def test_actual_main_no_go_never_reads_missing_metadata(tmp_path,monkeypatch):
+    here,guard,reg,term=fixture(tmp_path,monkeypatch)
+    monkeypatch.setattr(sys,'argv',[v for v in sys.argv if v!='--go'])
+    term.unlink()
+    with pytest.raises(PermissionError):F.main()
+    assert not (here/'PINS.json').exists()
+
+
+def test_actual_main_normal_finalized_24_physical_native_bindings(tmp_path,monkeypatch):
+    here,guard,reg,term=fixture(tmp_path,monkeypatch)
+    run=Path(sys.argv[sys.argv.index('--output-root')+1]);cel=run/'docs/plany/trend/cel'
+    names=[n for n,*_ in catalogue()]
+    put(cel/'reestr.csv',reg.read_text()+''.join(f'{2650+i},48,{name}\n' for i,name in enumerate(names)))
+    rows=[]
+    for name in names:
+        fields=dict(time_utc='2020-01-01T00:00:00Z',run_id='synthetic',point_name=name,
+                    mode='razrabotka_full17_close_next',sourceSHA='a'*64,inputSHA='b'*64,reason='')
+        rows += [dict(fields,status='started'),dict(fields,status='completed')]
+    ledger=put(cel/'attempts48.jsonl',''.join(json.dumps(x)+'\n' for x in rows))
+    families={f:dict(status='complete',completed_names=[n for n,ff,*_ in catalogue() if ff==f],blocked_names=[]) for f in ('G48A','G48B','G48C')}
+    out=dict(version='declared24-partial-family48-v1',completed=True,declared24=24,
+             started24=24,completed_points=24,blocked_points=[],valid_rows=24,
+             completed_names=names,family_eligibility=families,ledger_sha256=F.sha(ledger),
+             run_id='synthetic',sourceSHA='a'*64,inputSHA='b'*64,
+             science_sha256=SCIENCE,addendum_sha256=ADDENDUM)
+    outcome=put(cel/'outcomes48.json',out)
+    census={k:v for k,v in out.items() if k!='completed'};census['status']='TERMINAL_CENSUS_UNFINALIZED'
+    censusfile=put(cel/'terminal_census48.json',census)
+    native_files={}
+    for n in names:
+        p=put(cel/n/'daily.parquet','synthetic hash-only native sentinel, not a financial frame')
+        native_files[n]=dict(path=str(p.resolve()),sha256=F.sha(p))
+    nf={f:dict(names=[n for n,ff,*_ in catalogue() if ff==f],all8_completed=True,
+               eligibility_state='complete',selection_allowed=True,missing_completed=[]) for f in families}
+    native=dict(kind='NATIVE48_PARTIAL_FAMILY_OUTCOME',stage_completed_is_not_24_financial_success=True,
+                declared24=24,started24=24,terminal24=24,completed_points=24,valid_rows=24,blocked_count=0,
+                completed_names=names,blocked_names=[],blocked_points=[],refusals={},
+                native24_or_partial=native_files,family_eligibility=nf,
+                source_outcome_path=str(outcome),source_outcome_sha256=F.sha(outcome),
+                terminal_census_path=str(censusfile),terminal_census_sha256=F.sha(censusfile),
+                independent_refusal_audit='PENDING')
+    put(run/'native_outcome48.json',native)
+    put(run/'result.json',dict(stage='run24',rows=24,cap48=127,source_unchanged=True,
+          market_fingerprint_unchanged=True,unit_policy='44.1-pairwise-used-scalar-v1',
+          declared24=24,started24=24,completed_points=24,valid_rows=24,blocked_count=0,native_outcome=native))
+    terminal=json.loads(term.read_text());terminal['completed']=True;put(term,terminal)
+    sys.argv[sys.argv.index('--terminal-sha')+1]=F.sha(term)
+    F.main();pins=json.loads((here/'PINS.json').read_text())
+    assert pins['native_status']=='NORMAL_FINALIZED' and pins['ledger_census']['completed_distinct']==24
+    assert pins['ledger_census']['canonical_total_attempts']==2753
+    assert pins['native_outcome_sha256']==F.sha(run/'native_outcome48.json')
+    assert all(v['path'] in pins['files'] for v in native_files.values())

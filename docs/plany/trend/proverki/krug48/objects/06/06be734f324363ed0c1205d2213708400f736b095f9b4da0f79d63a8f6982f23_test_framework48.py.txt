@@ -1,0 +1,136 @@
+"""Synthetic API adapters and independent full-state assembly, no market IO."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import numpy as np
+import pytest
+import own48_core as C
+from closure48 import OwnUnitRefusal, normal_closure
+from ledger48 import catalogue,census,diagnostic_census
+from needed48 import validate_record,compare_needed
+from outcome48 import validate,SCIENCE,ADDENDUM
+
+
+def rows(blocked=False):
+    result=[]
+    for name,fam,*_ in catalogue():
+        fields=dict(time_utc='2020-01-01T00:00:00Z',run_id='synthetic48',
+                    point_name=name,mode='razrabotka_full17_close_next',
+                    sourceSHA='a'*64,inputSHA='b'*64,reason='')
+        result.append(dict(fields,status='started'))
+        result.append(dict(fields,status='blocked_unit' if blocked and fam=='G48B' else 'completed',reason='synthetic pending independent proof' if blocked and fam=='G48B' else ''))
+    return result
+
+
+def test_descriptor_catalogue_exact_after_first_api_binding():
+    names=catalogue()
+    assert len(names)==len(set(n for n,*_ in names))==24
+    assert '+mx60q50a1of3r0+mf' in names[0][0]
+    assert '+mc10r3b50+mf' in names[4][0]
+    assert '+sr2q10t5b50+mf' in names[8][0]
+    assert all(n.endswith('+dv') for n,*_ in names[:12])
+    assert all(not n.endswith('+dv') for n,*_ in names[12:])
+
+
+def test_partial_union_counts_real_started_not_registry_rows():
+    ledger=rows(True)
+    completed=[x['point_name'] for x in ledger if x['status']=='completed']
+    c,f=normal_closure(ledger,completed)
+    assert c['actual_started_distinct']==24 and c['completed_distinct']==16
+    assert c['canonical_total_attempts']==2753 and f['G48B']['complete8'] is False
+    with pytest.raises(ValueError):
+        normal_closure(ledger[:-1],completed)
+    malformed=diagnostic_census('\n'.join(json.dumps(x) for x in ledger[:5])+'\nbad json',completed)
+    assert malformed['status']=='UNKNOWN' and malformed['admission_allowed'] is False
+    assert malformed['lower_bound']>=16
+
+
+def test_complete_outcome_exact_fields_and_physical_lineage():
+    ledger=rows();registered=[n for n,*_ in catalogue()]
+    families={f:dict(status='complete',completed_names=[n for n,ff,*_ in catalogue() if ff==f],blocked_names=[]) for f in ('G48A','G48B','G48C')}
+    out=dict(version='declared24-partial-family48-v1',completed=True,declared24=24,
+             started24=24,completed_points=24,blocked_points=[],valid_rows=24,
+             completed_names=registered,family_eligibility=families,ledger_sha256='c'*64,
+             run_id='synthetic48',sourceSHA='a'*64,inputSHA='b'*64,
+             science_sha256=SCIENCE,addendum_sha256=ADDENDUM)
+    doc={k:v for k,v in out.items() if k!='completed'};doc['status']='TERMINAL_CENSUS_UNFINALIZED'
+    assert validate(out,doc,ledger,'c'*64,registered,ADDENDUM)['census']['completed_distinct']==24
+    for field,value in [('completed',1),('valid_rows',True),('science_sha256','bad')]:
+        bad=copy.deepcopy(out);bad[field]=value
+        with pytest.raises(ValueError):validate(bad,doc,ledger,'c'*64,registered,ADDENDUM)
+    bad=copy.deepcopy(doc);bad['completed']=True
+    with pytest.raises(ValueError):validate(out,bad,ledger,'c'*64,registered,ADDENDUM)
+
+
+def h4(days,close):
+    days=np.asarray(days,'datetime64[D]')
+    return SimpleNamespace(day=days,days=np.unique(days),c=np.asarray(close,float))
+
+
+def test_own_ma_refusal_context_from_actual_synthetic_state_and_unit_pairs():
+    h=h4(np.arange('2015-01-14','2015-01-21',dtype='datetime64[D]'),range(1,8))
+    with pytest.raises(OwnUnitRefusal) as e:
+        C._b_raw('IRAO',h,2,2)
+    record=dict(code=e.value.code,needed=True,evidence=e.value.origin)
+    assert validate_record(record)['code']=='ma_exit_unknown'
+    assert compare_needed(record,e.value)['own_refusal_confirmed'] is True
+    assert record['evidence']['comparison']['valid']==[False,False,False,True]
+    bad=copy.deepcopy(record);bad['evidence']['comparison']['valid']=[True]*4
+    with pytest.raises(ValueError):validate_record(bad)
+    bad=copy.deepcopy(record);bad['evidence']['decision_key']+=1
+    with pytest.raises(ValueError):compare_needed(bad,e.value)
+
+
+def test_own_rsi_refusal_proves_completed_pairs_and_first_event():
+    days=np.arange('2014-06-30','2015-01-21',dtype='datetime64[D]')
+    assert len(days)>=204
+    c=np.linspace(1.,2.,len(days))
+    start=np.searchsorted(days,np.datetime64('2015-01-16'))
+    c[start:]=c[start]*np.exp(np.r_[0.,np.cumsum([.02,-.01,-.02,.01])])
+    db=SimpleNamespace(days=days,c=c)
+    h=h4(['2015-01-20','2015-01-21'],[10.,10.])
+    with pytest.raises(OwnUnitRefusal) as e:C._c_raw('IRAO',db,h,2,20,np.ones(2,bool))
+    record=dict(code=e.value.code,needed=True,evidence=e.value.origin)
+    assert validate_record(record)['code']=='rsi_exit_unknown'
+    assert compare_needed(record,e.value)['own_refusal_confirmed'] is True
+    assert record['evidence']['comparison']['include_current'] is False
+    assert record['evidence']['timer_age']==1
+    bad=copy.deepcopy(record);bad['evidence']['timer_age']=5
+    with pytest.raises(ValueError):validate_record(bad)
+
+
+def market(cm=None):
+    day=np.array(['2020-01-01','2020-01-02','2020-01-03'],dtype='datetime64[D]')
+    bars={t:SimpleNamespace(day=day,days=day,c=np.full(3,10.),o=np.full(3,10.),
+                           cm=cm,xc=None,rc=None,ro=None,div=None) for t in C.TICKERS}
+    return SimpleNamespace(bars={'H4':bars},cal={'H4':day})
+
+
+def test_actual_p_pp_cap_guard_before_money_and_one_fee_path():
+    mk=market();position=np.zeros((3,17));position[:,0]=8.5
+    result=C.reconstruct(mk,position)
+    assert result['independent_weight_checks']['actual_bar_weight_max']==.5
+    assert result['independent_weight_checks']['actual_pp_weight_max']==.5
+    assert result['C'].sum()==.0005*8.5
+    assert result['scale']==17/3
+    with pytest.raises(ValueError,match='capital cap'):
+        C.reconstruct(market(np.full(3,2.)),position)
+
+
+def test_ancestor_aliases_are_only_independent_pinned_sources():
+    expected=(Path(__file__).parent/'ancestors').resolve()
+    assert Path(C.BASE.__file__).resolve().parent==expected
+    from ancestor_loader48 import METRICS
+    assert Path(METRICS.__file__).resolve().parent==expected
+    assert callable(METRICS.from_frame) and callable(METRICS.metrics)
+
+
+def test_new_entry_mean_finite_barrier_does_not_change_first_oracle():
+    unit=lambda ids,last:np.ones(len(ids),bool)
+    moderate=np.r_[np.ones(199),2.]
+    assert C.entry_sma(moderate,199,unit) is True
+    with np.errstate(over='ignore'),pytest.raises(ValueError,match='entry SMA intermediate'):
+        C.entry_sma(np.full(200,1e308),199,unit)
+    assert C.entry_sma(np.full(200,1e308),199,lambda ids,last:np.zeros(len(ids),bool)) is None

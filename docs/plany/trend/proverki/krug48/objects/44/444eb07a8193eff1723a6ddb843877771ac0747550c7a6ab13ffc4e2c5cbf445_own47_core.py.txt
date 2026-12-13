@@ -1,0 +1,94 @@
+"""Independent SCIENCE47 continuous books; no author/production strategy imports."""
+from types import SimpleNamespace
+import numpy as np
+import own45_core as BASE
+from own47_components import components
+from addendum47 import OwnUnitRefusal
+from own47_states import UnknownExit,observed_events,daily_channel,voter,phase_multiplier,phase_mask,pullback_setup,pullback_state,capital_book,combine
+TICKERS=BASE.TICKERS
+key_of=BASE.key_of
+
+def choice_events(mk,shadow,k=1,e=1):
+    ds=np.asarray(mk.cal['D'],'datetime64[D]');eventdays=ds[observed_events(ds,k,e)]
+    view=SimpleNamespace(cal={'D':eventdays},rate=mk.rate,ref=mk.ref,bars=mk.bars)
+    choices,audit=BASE.monthly(view,shadow,.5,3)
+    return {int(d.astype(int)):choices[d.astype('datetime64[M]')] for d in eventdays},audit
+
+def expand_choices(grid,events):
+    chosen=[];allowed=np.zeros((len(grid),17),bool);order=np.array([],int);ok=np.zeros(17,bool);lastday=None
+    for i,g in enumerate(grid):
+        d=int(g//64)
+        if d!=lastday and d in events:order,ok=events[d]
+        chosen.append(order.copy());allowed[i]=ok;lastday=d
+    return chosen,allowed
+
+def positions(mk,spec):
+    kind,a,b=spec
+    if kind not in ('A','B','C'):raise ValueError('family47')
+    original,mul0=BASE.original_states(mk);shadow=BASE.shadow_pairs(mk,original);parts=components(mk)
+    keys={t:key_of(mk.bars['H4'][t]) for t in TICKERS};grid=np.unique(np.concatenate(list(keys.values())))
+    ix={t:np.searchsorted(keys[t],grid,side='right')-1 for t in TICKERS}
+    coreevents,rankaudit=choice_events(mk,shadow);chosen,allowed=expand_choices(grid,coreevents)
+    def expand(values,default=0):
+        out=np.full((len(grid),17),default,dtype=np.asarray(next(iter(values.values()))).dtype)
+        for j,t in enumerate(TICKERS):
+            good=ix[t]>=0;out[good,j]=values[t][ix[t][good]]
+        return out
+    base={t:phase_mask(original[t],mk.bars['H4'][t].day,t) for t in TICKERS}
+    first,held1=capital_book(expand(base),expand(mul0,1.),chosen,allowed)
+    diagnostics={'rank_audit':rankaudit,'native_scale':17/3,'original_phase':'C02 teacher'}
+    if kind=='A':
+        if a not in (6,11) or b not in (1,2):raise ValueError('A grid')
+        second_events,otheraudit=choice_events(mk,shadow,a,b);otherchosen,otherallowed=expand_choices(grid,second_events)
+        second,held2=capital_book(expand(base),expand(mul0,1.),otherchosen,otherallowed)
+        pos=combine(first,second);diagnostics.update(second_rank_audit=otheraudit)
+    elif kind=='B':
+        if a not in (10,20) or b not in (2,3):raise ValueError('B grid')
+        states={};multipliers={}
+        for t in TICKERS:
+            h=mk.bars['H4'][t];db=mk.bars['D'][t];up,channel,market=parts[t];daily=daily_channel(db,t,a)
+            k=np.searchsorted(db.days,h.day,side='left')-1;w=np.zeros(len(k),np.int8);valid=k>=0;w[valid]=daily[k[valid]]
+            try:raw=voter(np.column_stack([up.astype(int),channel.astype(int),w]),b)
+            except UnknownExit as error:
+                i=error.index
+                raise OwnUnitRefusal('voter_exit_unknown',ticker=t,bar_index=i,votes=error.votes,was_holding=True,decision_key=int(keys[t][i]),decision_day=str(h.day[i])) from error
+            states[t]=phase_mask(raw,h.day,t);multipliers[t]=phase_multiplier(raw,market)
+        first,held1=capital_book(expand(states),expand(multipliers,1.),chosen,allowed);pos=combine(first);held2=None;second=None
+    else:
+        if a not in (2,3) or b not in (1,3):raise ValueError('C grid')
+        states={};multipliers={};events={}
+        for j,t in enumerate(TICKERS):
+            h=mk.bars['H4'][t];db=mk.bars['D'][t];up,_,market=parts[t];ki=np.searchsorted(db.days,h.day,side='left')-1
+            setup=np.zeros(len(h.c),bool);snapshot=setup.copy();jk=np.full(len(h.c),-1,int);own_grid=np.searchsorted(grid,keys[t]);elig=np.array([j in chosen[g] and allowed[g,j] for g in own_grid])
+            for i,k in enumerate(ki):
+                if k<0:continue
+                setup[i],_=pullback_setup(db,t,a,int(k),h.day[i]);prev=np.flatnonzero(h.day==db.days[k])
+                if len(prev):snapshot[i]=up[prev[-1]];jk[i]=int(keys[t][prev[-1]])
+            raw,reasons=pullback_state(h.day,keys[t],up,elig,ki,setup,snapshot,jk,b)
+            states[t]=phase_mask(raw,h.day,t);multipliers[t]=phase_multiplier(raw,market);events[t]=reasons
+        second,held2=capital_book(expand(states),expand(multipliers,1.),chosen,allowed);pos=combine(first,second);diagnostics['pullback_events']=events
+    diagnostics.update(book1_weights=first,book2_weights=second,book1_held=held1,book2_held=held2,
+        book1_maxn=int(held1.sum(axis=1).max()),book2_maxn=int(held2.sum(axis=1).max()) if held2 is not None else 0,
+        union_maxn=int((held1 if held2 is None else held1|held2).sum(axis=1).max()))
+    return pos,diagnostics
+
+def reconstruct(mk,pos):
+    """Use proved own45 money verbatim, but validate effective capital first."""
+    keys={t:key_of(mk.bars['H4'][t]) for t in TICKERS};grid=np.unique(np.concatenate(list(keys.values())));actual=np.zeros((len(grid),17));gap=actual.copy()
+    for j,t in enumerate(TICKERS):
+        h=mk.bars['H4'][t];s=pos[np.searchsorted(grid,keys[t]),j]
+        if h.cm is not None:s=s*h.cm
+        p=np.r_[0,s[:-1]];pp=np.r_[0,0,s[:-2]]
+        if h.xc is not None:pp[1:]*=1-h.xc[:-1]
+        cross=~BASE.same_units(t,h.day[:-1],h.day[1:]);issues=[]
+        for leg,exposure in [('close',p),('next_gap',pp)]:
+            for i in np.flatnonzero(cross&(exposure[1:]!=0))+1:
+                issues.append(dict(ticker=t,leg=leg,bar_index=int(i),day=str(h.day[i]),left_day=str(h.day[i-1]),right_day=str(h.day[i]),exposure=float(exposure[i]),reason='unit-incomparable held raw endpoints'))
+        if issues:raise OwnUnitRefusal('unpriceable_actual_carry',ticker=t,issues=issues)
+        take=np.searchsorted(keys[t],grid,side='right')-1;valid=take>=0;actual[valid,j]=p[take[valid]];gap[valid,j]=pp[take[valid]]
+    for matrix in (actual,gap):
+        if not np.isfinite(matrix).all() or (abs(matrix)>.5*17+1e-12).any() or (abs(matrix).sum(axis=1)>17+1e-12).any():raise ValueError('effective held cap')
+    result=BASE.reconstruct(mk,pos)
+    result['actual_bar_weight_max']=float(np.max(abs(actual))/17);result['actual_bar_weight_sum_max']=float(np.max(abs(actual).sum(1))/17)
+    result['actual_pp_weight_max']=float(np.max(abs(gap))/17);result['actual_pp_weight_sum_max']=float(np.max(abs(gap).sum(1))/17)
+    return result

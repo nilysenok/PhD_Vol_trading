@@ -1,0 +1,168 @@
+{
+  "kind": "ORIGINAL_FAILED48_ENGINEERING_METADATA_SEAL_NOT_RESUME_GO",
+  "original_MF_path": "/tmp/trend48_runtime_prepare/MANIFEST.json",
+  "original_MF_sha256": "50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f",
+  "old_terminal_path": "/tmp/trend48_run/terminal_state.json",
+  "old_terminal_sha256": "8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34",
+  "old_terminal_completed": false,
+  "old_terminal_frozen_at_failure": true,
+  "ledger_path": "/tmp/trend48_run/docs/plany/trend/cel/attempts48.jsonl",
+  "ledger_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a",
+  "events": 17,
+  "actual_started_events": 9,
+  "completed_unique_names": [
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+  ],
+  "failed_pending_ninth": "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "blocked_unit": 0,
+  "saved_native8": {
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "163cbea709861dc8714970dd1f663b7aeb3ece4461683e25757376e6f5c2ba7d",
+      "bytes": 110147
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "854c232c0a888dd51fff8ec187eb0d4f2cb6adbef8a021133035cc0460e49977",
+      "bytes": 110456
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "2b6f3e7728b35c5b318047b67041af37ef5ade3b5f9ec57d54fa398056b3e1d1",
+      "bytes": 110235
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014",
+      "bytes": 110642
+    },
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "5476ad5eba01475c0c218a66352f4773bcfd62f49ea011824093473afe60e28d",
+      "bytes": 117810
+    },
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "59bd992b160a44d40ed633f726f2a13bc5f10ef098305b25c06cee575ca4038b",
+      "bytes": 118130
+    },
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "068d1e52b1f81610ad830d47850f2d73c9934c8b541653d624d882d586ea87a4",
+      "bytes": 122883
+    },
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "path": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "a990f66f0a616b5b16d710a0930f2a07bcfb598d92d3d96d35dacd1074063017",
+      "bytes": 128669
+    }
+  },
+  "canonical_before_changes": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/CEL_KARTOCHKA.md",
+      "sha256": "e3869574e6c80c1c48ac0674ffaff8c4400364037ac9293c68aff12cdfda90db",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES48.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/GATES48.md",
+      "sha256": "2e47ea6ac4c3b32778c5775f73da3ab46e944c89ab1d5f8821af7292010b5a67",
+      "was_in_MF50db_frozen": false
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/PEREDACHA.md",
+      "sha256": "a5831f8a760bfa809436eabc0d73d1093bcd8b999ab210f651767f37030f8e0e",
+      "was_in_MF50db_frozen": false
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/ZHURNAL.md",
+      "sha256": "193867c53b6965cbacf39f57c8e16ebfc7357803ca4949b16bf67b985cfa3ac2",
+      "was_in_MF50db_frozen": false
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md",
+      "sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md",
+      "sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json",
+      "sha256": "b04c321ca4132439bca868ab4ddfd34c75dbac5625dff0b6b7936d9f99ab5219",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json",
+      "sha256": "69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md",
+      "sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json",
+      "sha256": "0ab65b5c5b0129bb166180d6ca52496036dd1eb87482b0ba2e9e9251e431bc80",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md",
+      "sha256": "652d1835edb332063039634cca6325e38c8f715b35faa7ed773993503d0153a9",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md",
+      "sha256": "a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b",
+      "was_in_MF50db_frozen": true
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md",
+      "sha256": "e98872e48bacd2c90fbd73323eb3daab2f84dee15d59de1d2dd63a23511d3a06",
+      "was_in_MF50db_frozen": false
+    },
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md": {
+      "snapshot": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md",
+      "sha256": "4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840",
+      "was_in_MF50db_frozen": false
+    }
+  },
+  "baseline_attempts": 2729,
+  "actual_attempts_after_failure": 2738,
+  "remaining_order": [
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "remaining_declared_names": 16,
+  "attempts_if_remaining16_all_started": 2754,
+  "actual_start_events_if_finished": 25,
+  "unique_names_if_finished": 24,
+  "price_frame_reads": 0,
+  "financial_metrics_reads": 0,
+  "models_started_by_this_seal": 0,
+  "ROOT_writes": 0,
+  "resume_GO": false
+}

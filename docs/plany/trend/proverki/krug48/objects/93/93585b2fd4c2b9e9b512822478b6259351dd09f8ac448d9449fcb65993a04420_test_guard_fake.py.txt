@@ -1,0 +1,72 @@
+"""Pure capability fixtures; no producer/financial code or market input."""
+import tempfile,unittest
+from pathlib import Path
+from types import SimpleNamespace
+from recovery_guard import RecoveryMoneyGuard
+
+class Guard(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.out=Path(self.tmp.name)
+  self.names=[f'point{i:02}' for i in range(24)];self.pending=[None];self.calls=[]
+  self.g=RecoveryMoneyGuard(self.names[:8],self.names[8:],self.out,lambda:self.pending[0])
+  self.M=SimpleNamespace(bar_series=lambda *a,**k:self.calls.append('bar') or 1)
+  def on(mk,pt,*a,**k):self.M.bar_series();return ('wc','wn')
+  self.R13=SimpleNamespace(wides_on=on)
+  self.R13.wides13=lambda mk,pt,*a,**k:self.R13.wides_on(mk,pt)
+  def save(path,*a,**k):Path(path).parent.mkdir(parents=True,exist_ok=True);Path(path).write_bytes(b'SYNTHETIC')
+  self.R=SimpleNamespace(save_series=save)
+  self.RUN=SimpleNamespace(evaluate_pair48=lambda bundle,rate,pt,*a,**k:('metrics',pt.name))
+  self.g.install(self.R13,self.R,self.M,self.RUN)
+ def pt(self,i):return SimpleNamespace(name=self.names[i])
+ def warm(self):
+  with self.g.legacy_warmup():self.R13.wides13(None,SimpleNamespace(name='legacy_teacher'))
+ def test_no_money_before_warmup(self):
+  with self.assertRaises(PermissionError):self.M.bar_series()
+  self.pending[0]=self.names[8]
+  with self.assertRaises(PermissionError):self.R13.wides13(None,self.pt(8))
+ def test_warmup_refuses_any_declared_point(self):
+  with self.g.legacy_warmup():
+   for i in (0,8):
+    with self.assertRaises(PermissionError):self.R13.wides13(None,self.pt(i))
+ def test_warmup_exception_not_complete(self):
+  with self.assertRaises(ValueError):
+   with self.g.legacy_warmup():raise ValueError('synthetic failed warmup')
+  self.assertFalse(self.g.warmed)
+ def test_eight_models_always_deny(self):
+  self.warm()
+  for i in range(8):
+   with self.assertRaises(PermissionError):self.R13.wides13(None,self.pt(i))
+   with self.assertRaises(PermissionError):self.R13.wides_on(None,self.pt(i))
+  self.assertEqual(self.g.models,[])
+ def test_all_eight_saved_metrics_allowed_without_money(self):
+  self.warm()
+  for i in range(8):self.assertEqual(self.RUN.evaluate_pair48(None,None,self.pt(i),None,None,None)[1],self.names[i])
+  self.assertEqual(len(self.g.reuse_evaluations),8)
+ def test_money_inside_saved_evaluation_denied(self):
+  self.warm();old=self.g.installed[-1][2]
+  # Public hook original deliberately bad; patch only fixture object before reinstall.
+  self.RUN2=SimpleNamespace(evaluate_pair48=lambda *a,**k:self.M.bar_series())
+  original=self.RUN2.evaluate_pair48
+  self.RUN2.evaluate_pair48=lambda *a,**k:self.g._evaluate(original,a,k)
+  with self.assertRaises(PermissionError):self.RUN2.evaluate_pair48(None,None,self.pt(0),None,None,None)
+ def test_pending_start_required_and_one_outer_model(self):
+  self.warm()
+  with self.assertRaises(PermissionError):self.R13.wides13(None,self.pt(8))
+  self.pending[0]=self.names[8];self.R13.wides13(None,self.pt(8))
+  self.assertEqual(self.g.models,[self.names[8]]);self.assertEqual(self.g.new_bar_calls,1)
+  with self.assertRaises(PermissionError):self.R13.wides13(None,self.pt(8))
+ def test_save_only_matching_completed_model_once(self):
+  self.warm();self.pending[0]=self.names[8];path=self.out/self.names[8]/'daily.parquet'
+  with self.assertRaises(PermissionError):self.R.save_series(path,None,None)
+  self.R13.wides13(None,self.pt(8));self.R.save_series(path,None,None)
+  self.assertEqual(self.g.saved,[self.names[8]])
+  with self.assertRaises(PermissionError):self.R.save_series(path,None,None)
+ def test_save_eight_and_escaped_paths_deny(self):
+  self.warm()
+  with self.assertRaises(PermissionError):self.R.save_series(self.out/self.names[0]/'daily.parquet',None,None)
+  self.pending[0]=self.names[8];self.R13.wides13(None,self.pt(8))
+  with self.assertRaises(PermissionError):self.R.save_series(self.out/'..'/self.names[8]/'daily.parquet',None,None)
+ def test_money_between_model_and_save_deny(self):
+  self.warm();self.pending[0]=self.names[8];self.R13.wides13(None,self.pt(8))
+  with self.assertRaises(PermissionError):self.M.bar_series()
+if __name__=='__main__':unittest.main()

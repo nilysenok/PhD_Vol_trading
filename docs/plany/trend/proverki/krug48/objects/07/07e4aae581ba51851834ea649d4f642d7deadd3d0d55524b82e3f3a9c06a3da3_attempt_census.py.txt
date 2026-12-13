@@ -1,0 +1,46 @@
+"""Read-only census of actual48 started descriptors; no numerical imports."""
+import csv,hashlib,json
+from pathlib import Path
+BASE='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50'
+def declared_names():
+    tokens=[f'mx60q50a{a}of3r{r}' for a in (1,2) for r in (0,1)]
+    tokens += [f'mc{l}r{r}b50' for l in (10,20) for r in (3,5)]
+    tokens += [f'sr{l}q{q}t5b50' for l in (2,3) for q in (10,20)]
+    stems=[BASE.replace('+mf100e50','+'+x+'+mf100e50') for x in tokens]
+    return [s+'+dv' for s in stems]+stems
+def census(folder,baseline=2729,expected_names=None):
+    folder=Path(folder);ledger=folder/'attempts48.jsonl';registry=folder/'reestr.csv'
+    started=set();completed=set();blocked=set();registered=set();errors=[];events=[]
+    if ledger.exists():
+        raw=ledger.read_bytes()
+        for i,line in enumerate(raw.decode().splitlines(),1):
+            try:
+                row=json.loads(line);name=row['point_name'];status=row['status']
+                if not isinstance(name,str) or not name:raise ValueError('missing point name')
+                if status=='started':
+                    if name in started:errors.append(f'duplicate started: {name}')
+                    started.add(name)
+                elif status=='completed':
+                    if name in completed:errors.append(f'duplicate completed: {name}')
+                    completed.add(name)
+                elif status=='blocked_unit':blocked.add(name)
+                else:raise ValueError('unknown ledger status')
+                events.append(row)
+            except Exception as error:errors.append(f'line{i}: {type(error).__name__}: {error}')
+        digest=hashlib.sha256(raw).hexdigest()
+    else:digest=None
+    if registry.exists():
+        try:
+            with registry.open() as stream:
+                for row in csv.DictReader(stream):
+                    if str(row.get('krug'))=='48':registered.add(row['name'])
+        except Exception as error:errors.append('registry: '+str(error))
+    observed=started|registered;allowed=set(declared_names() if expected_names is None else expected_names);unexpected=sorted(observed-allowed)
+    if unexpected:errors.append('unexpected descriptors retained in census, not silently dropped')
+    if (completed|blocked)-started:errors.append('completion/refusal without valid started event')
+    return dict(scope='actual48 ledger started UNION48 registry; controls/smoke/audit are separate',
+      integrity=not errors,errors=errors,ledger_sha256=digest,valid_events=len(events),
+      distinct_started=len(started),distinct_completed=len(completed),distinct_blocked_unit=len(blocked),
+      registered48=len(registered),pending_not_registered=sorted(started-registered),unexpected_names=unexpected,
+      actual_new_descriptors_lower_bound=len(observed),baseline_attempts=baseline,
+      total_attempts=baseline+len(observed) if not errors else None,total_attempts_lower_bound=baseline+len(observed))

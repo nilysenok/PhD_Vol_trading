@@ -1,0 +1,34 @@
+"""Independent diagnostic math expectations, old source read as spec not import."""
+import copy
+import pytest
+from legacy_K48 import point_measures,graph_values
+
+
+def full(**kwargs):
+    value=dict(sharpe=.92,ret252=14.8,dd=-28.,orig17=52.2,active=52.2,
+               calendar_income_legacy=14.8)
+    value.update(kwargs)
+    return value
+
+
+def test_original_vs_active_and_legacy_annualization_are_distinct():
+    m=point_measures(full(orig17=26.1))
+    assert m['mera']==.5 and m['mera_t']==m['mera_k']==0
+    m=point_measures(full(ret252=7.4,calendar_income_legacy=3.7))
+    assert m['mera']==m['mera_t']==.5 and m['mera_k']==.75
+
+
+def test_two_coordinate_edges_ignore_opposite_and_round_old_columns():
+    points=[]
+    for (x,y),ret in zip([(1,0),(1,1),(2,0),(2,1)],[14.8,0.,7.4,11.1]):
+        points.append(dict(name=f'{x}_{y}',family='G48A',x=x,y=y,suffix='+dv',metrics={'full':full(ret252=ret)}))
+    got=graph_values(points,{'G48A':True})
+    assert got['1_0']['K']==.5
+    assert got['1_0']['K_t']==.5 and got['1_0']['K_k']==0
+    assert graph_values(points,{'G48A':False})['1_0']=={'K':None,'K_t':None,'K_k':None}
+    with pytest.raises(ValueError):graph_values(points[:2],{'G48A':True})
+
+
+def test_nonfinite_required_metrics_are_not_zero_deficits():
+    for key in ('sharpe','ret252','dd','orig17','active','calendar_income_legacy'):
+        with pytest.raises(ValueError):point_measures(full(**{key:float('nan')}))

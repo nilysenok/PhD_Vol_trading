@@ -1,0 +1,23 @@
+"""Metadata authority fake fixtures only, never actual freeze."""
+import copy,hashlib,importlib.util,json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+spec=importlib.util.spec_from_file_location('prepare48fake',Path(__file__).with_name('prepare.py'));P=importlib.util.module_from_spec(spec);spec.loader.exec_module(P)
+class Prepare(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name);q=self.p/'peer';q.write_text('synthetic')
+  self.src={'configuration':{'registration_commit':'head'},'artifacts':{'source_FILES':{'path':'x','sha256':'a'*64}}}
+  self.proof=dict(authorized_operation='metadata_freeze48_recovery_only',authorized_by='synthetic only',runtime_SOURCE_sha256='b'*64,actual_HEAD='head',accepted_artifacts=copy.deepcopy(self.src['artifacts']),runtime_code_peer_accepted=True,metadata_builder_peer_accepted=True,runtime_code_peer={'path':str(q),'sha256':P.sha(q)},metadata_builder_peer={'path':str(q),'sha256':P.sha(q)})
+ def test_synthetic_authority_only(self):self.assertIs(P.validate_authority(self.proof,'b'*64,self.src),self.proof)
+ def test_wrong_operation_source_head_pins_or_peer_refused(self):
+  for key,value in [('authorized_operation','resume48_models16_only'),('authorized_by',''),('runtime_SOURCE_sha256','0'*64),('actual_HEAD','wrong'),('accepted_artifacts',{}),('runtime_code_peer_accepted',False),('metadata_builder_peer_accepted',False)]:
+   p=copy.deepcopy(self.proof);p[key]=value
+   with self.assertRaises(ValueError):P.validate_authority(p,'b'*64,self.src)
+ def test_no_final_source_no_freeze_payload(self):
+  with patch.object(P,'HERE',self.p):
+   with self.assertRaisesRegex(ValueError,'final SOURCE'):P.freeze('NOFILE','0'*64)
+   self.assertFalse((self.p/'MANIFEST.json').exists())
+ def test_raw_stat_is_metadata_only(self):
+  p=self.p/'RAW';p.write_bytes(b'SYNTHETIC')
+  with patch.object(Path,'read_bytes',side_effect=AssertionError('raw payload')):self.assertEqual(P.stat(p)['size'],9)
+if __name__=='__main__':unittest.main()

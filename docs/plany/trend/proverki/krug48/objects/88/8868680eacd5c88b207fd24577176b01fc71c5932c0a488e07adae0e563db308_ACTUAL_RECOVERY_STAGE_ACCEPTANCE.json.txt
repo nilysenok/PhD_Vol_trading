@@ -1,0 +1,20 @@
+{
+  "actual_session_id": 93793,
+  "actual_exit_code": 0,
+  "terminal": {
+    "path": "/tmp/trend48_resumed/terminal_state.json",
+    "sha256": "bcd5c2fe5e0660465f25f384afda0c4ed6593a02b6a71e2f33d77a55f0ee4dd0"
+  },
+  "result": {
+    "path": "/tmp/trend48_resumed/result.json",
+    "sha256": "3da9d6a05313069785e5c5161a7cf2fc5553c29a561b2dbadf87bd8664bc5152"
+  },
+  "actual_started_events": 25,
+  "distinct_names": 24,
+  "completed_points": 24,
+  "blocked_count": 0,
+  "actual_total_attempts": 2754,
+  "old8_money_not_recalculated": true,
+  "frozen_before_after_exact": true,
+  "no_public_or_heldout_read": true
+}

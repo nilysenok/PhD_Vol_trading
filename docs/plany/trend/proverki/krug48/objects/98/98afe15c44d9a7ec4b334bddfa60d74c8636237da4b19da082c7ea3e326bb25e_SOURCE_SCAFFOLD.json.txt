@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_BUILDER_READY_FOR_SEPARATE_PEER_NOT_ACTUAL_FREEZE",
+  "actual_models": 0,
+  "actual_market_reads": 0,
+  "changed_producer47_API_read": true,
+  "changed_API_sha256": "e31d2c076c44e8ab28be2b4c1f8f756437e644c25bc58e10c7f49018a5963338",
+  "producer47_implementation_read": true,
+  "runtime_ready": false,
+  "api_confirmed": false,
+  "final_manifest_exists": false,
+  "source_files": {
+    "partial_outcome.py": "afb3cad59a616d70201adb00e652222836744748f038d4df00771eb8e9d8b2f6",
+    "test_freeze_source.py": "6b5c6667f2c7b6844e6e1f7199c7716b61e6319e01c8be1f85a91e03d6fb74be",
+    "MANIFEST.draft.json": "bc91be13b3b22683035d241f7c251580c029907b9112cd20de8297beb08a62ae",
+    "PARENT_ACCEPTANCE_SCHEMA.md": "e794f120f717ca81dbbfb27ac914d00e7615d4914ba1d8a2610fcd667f8c00f4",
+    "runner.py": "2062147507e2f3ce780ddf84b515d52940e5b1a12e15c0edc137214152040e53",
+    "test_census_fake.py": "5ca95e7ce503ebddb5124983d4245bf62c7f1b4211cc78dbf71b31956137007a",
+    "test_projection_fake.py": "3c07f6ea6bfcc640b2dc82aebb8aa26450ec03c56b3f8b68f79c28e84c5bf171",
+    "RUNTIME_SCHEMA47.json": "4523889c0e72b0723c8920efd5af2f9542262a860b70dd3589e2b0febae4b7ef",
+    "REFUSAL_AUDIT_SCHEMA.md": "be4e6e5187b1a680252e57b96fa31e91b1bcdf0e78d2eff9b94eaa3fcb769240",
+    "attempt_census.py": "88a7cae26e1623911e180ea6d625331a9a81e93269798e0130571967bff8d47a",
+    "runtime_body.py": "0722242f46251d8ca77f3102640047ae362f9da10143706fb3c4334877e9557c",
+    "PLAN.md": "05216d39e5eb26c758f8d214bd2ec099edf787188f3c83f65bd6ab935ee7f965",
+    "freeze47.py": "b7e30089f394fac0155c8ed6833850dae9d1a42e00a7177f6b306e7eaac1949f",
+    "test_runner_fake.py": "1a17a1dd66b15c640a77a8c61c3e0b2982ddcb2f99908011ad0c532b8b39ecd2",
+    "test_reader_provenance.py": "bea33af05bd8cdfcc7074fea0e24165fae95f27548acce4c424e250fa5f78cb6",
+    "test_partial_fake.py": "04d3950127125ebffed2d839494b8d0abb95c6f927401db815b93b9fd9b483eb"
+  },
+  "pure_tests": {
+    "runner_fake": 7,
+    "census_fake": 5,
+    "reader_provenance_ast": 1,
+    "partial_fake": 14,
+    "freeze_source": 10
+  },
+  "preserved_PRE_scaffolds": [
+    "022f309c0dd572a87e1dfdd018e21da378dbecf84cabcf78fa8a7a8d1d1c143e",
+    "4cf5502e7f086570943943bf5ca630a57005b2afb3eb7d9cc21a8efe7a52667a",
+    "ecf10331aee337c3925755ab68110151c27963033544e5b1bc730aa42df63427"
+  ],
+  "addendum_commit": "2404f5bd7566927bffd0c6aeec4713caa2b5bc1f",
+  "pending": "metadata builder independent source peer, actual parent acceptance file/SHA, separate metadata GO then separate model-stage GO",
+  "source_layout": "flat /tmp/trend47_impl, confirmed parent metadata",
+  "source_peer_sha256": "f805189d1875b863c19e38b86578c913ce3bf6a92e0c652bfc84c03ad8d6fd1f",
+  "parent_pure_terminal_sha256": "9b7adbabee44fef0477f05a3ac44d14a70a84de25e59d14e73ac0194adb23212",
+  "runtime_code_peer_sha256": "6077fba703f9aa859a614fd526b318be59ee61f72beef368a3d8e37bb5a81db5",
+  "accepted_inherited_input_scope": {
+    "input_stats": 5,
+    "bounded_frame_SHA": 3,
+    "historical_fullsuite_1246": "outside this runtime freeze; full47 still required"
+  }
+}

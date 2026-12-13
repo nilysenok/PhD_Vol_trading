@@ -1,0 +1,46 @@
+# Независимое подтверждение отказов47 — контракт до изменённого API
+
+Нативный native_outcome47.json — свидетельство реально начатых попыток,
+действительных save и recorded отказов. Его status/причина НЕ подтверждают
+необходимость unit-refusal. Проверяющий отдельным кодом и собственными
+состояниями обязан подтвердить каждый отказ или провалить весь аудит.
+
+Предлагаемая отдельная proof-схема после FIRST/API согласования:
+- source/input/runtime/addendum SHA и native_outcome SHA;
+- точные24 объявленные имена и имена каждого recorded blocked;
+- по каждому blocked: name, recorded-terminal SHA, собственный тип/причина,
+  часы/бумага/используемое сравнение/единицы и собственное состояние,
+  bounded input/provenance pins, own_refusal_confirmed настоящий bool;
+- точное совпадение множества recorded/own blocked; ни одного молчаливо
+  пропущенного или лишнего имени. Неподтверждённое имя — auditFAIL;
+- собственная проверка all8 eligibility и сохранённого полного графа;
+- старые проверки и24-success golden сохраняются.
+
+runtime не имитирует эту проверку и не ставит proof=true. Нативная стадия
+может engineering completed=true при16 настоящих денежных результатах и8
+unitblocked; численный допуск остаётся PENDING до независимой proof.
+Финальная схема и поля recorded refusal фиксируются только после ACK обоих
+новых FIRST pins родителем и отдельного изменённого API/source peer.
+
+## Опубликованный schema-only API после обоих FIRST ACK
+
+Нативный blocked ledger row.reason — JSON {code,needed:true,evidence}.
+Распознаны только voter_exit_unknown и unpriceable_actual_carry; generic
+UnitPricingError не даёт разрешения продолжать. Runtime проверяет
+структуру/привязку, независимые собственные состояния доказывают neededness.
+
+Source OUT/terminal_census47.json: status TERMINAL_CENSUS_UNFINALIZED,
+completed отсутствует. Source OUT/outcomes47.json: completed=true только
+после собственного postprocess. Оба version declared24-partial-family47-v1,
+declared24/started24, completed_points/valid_rows=Nsuccess, completed_names,
+blocked_points[{name,refusal}], family_eligibility,ledger_sha256,run_id,
+sourceSHA,inputSHA,science_sha256,addendum_sha256. Runtime сохраняет
+дополнительный native_outcome47.json с реальными native fileSHA и binds
+source outcome/census SHA; отдельный engineering terminal остаётся финальной
+квитанцией всей стадии. Source outcome не подменяет engineering completed.
+
+Selection содержит только completed rows; incomplete-family K/K_t/K_k/
+K_orig_k UNKNOWN NaN представлены JSON null. Все другие nonfinite — ошибка.
+Полный family статус 'complete', неполный 'UNKNOWN/unit-incomplete'.
+Этот контракт прочитан только после2182379a/9575ce parentACK. Итоговый
+source peer/freeze/input pins и отдельные реальные GO ещё отсутствуют.

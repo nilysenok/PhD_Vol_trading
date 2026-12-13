@@ -1,0 +1,32 @@
+"""Private derived money: old independent formulas; inherited cap tolerance only.
+
+Call through own48_core.reconstruct for required effective p/pp checks.
+"""
+import numpy as np
+from ancestor_loader48 import BASE
+TICKERS=BASE.TICKERS
+key_of=BASE.key_of
+same_units=BASE.same_units
+
+
+def reconstruct(mk,pos):
+    keys={t:key_of(mk.bars['H4'][t]) for t in TICKERS};grid=np.unique(np.concatenate(list(keys.values())))
+    dates=mk.cal['H4'];P=np.zeros((len(dates),17));G=P.copy();Gn=P.copy();C=P.copy();E=P.copy();M=np.zeros(P.shape,bool)
+    if pos.shape!=(len(grid),17) or not np.isfinite(pos).all() or (pos<0).any():raise ValueError('invalid own weight grid')
+    leverage=float(np.max(abs(pos).sum(axis=1))/17)
+    if leverage>1+1e-9:raise ValueError('own leverage')
+    for j,t in enumerate(TICKERS):
+        b=mk.bars['H4'][t];s=pos[np.searchsorted(grid,keys[t]),j]
+        if b.cm is not None:s=s*b.cm
+        p=np.r_[0,s[:-1]];pp=np.r_[0,0,s[:-2]]
+        if b.xc is not None:pp[1:]*=1-b.xc[:-1]
+        cross=~same_units(t,b.day[:-1],b.day[1:])
+        if np.any(cross&((p[1:]!=0)|(pp[1:]!=0))):raise ValueError('independent held money unit mismatch: '+t)
+        c=b.c if b.rc is None else b.rc;o=b.o if b.ro is None else b.ro
+        gross=p*np.r_[0,np.log(c[1:]/c[:-1])];gn=pp*np.r_[0,np.log(o[1:]/c[:-1])]+p*np.log(c/o)
+        if b.div is not None:gross+=p*np.log1p(b.div/c);gn+=pp*np.log1p(b.div/o)
+        cost=.0005*abs(p-np.r_[0,p[:-1]]);entry=np.r_[0,((p[1:]>0)&(p[:-1]==0))*p[1:]]
+        for d in b.days:
+            mask=b.day==d;ix=np.searchsorted(dates,d)
+            P[ix,j]=np.mean(p[mask]);G[ix,j]=sum(gross[mask]);Gn[ix,j]=sum(gn[mask]);C[ix,j]=sum(cost[mask]);E[ix,j]=sum(entry[mask]);M[ix,j]=True
+    return {'dates':dates,'P':P,'G':G,'Gn':Gn,'C':C,'E':E,'M':M,'weights':pos/17,'grid':grid,'leverage_max':leverage}

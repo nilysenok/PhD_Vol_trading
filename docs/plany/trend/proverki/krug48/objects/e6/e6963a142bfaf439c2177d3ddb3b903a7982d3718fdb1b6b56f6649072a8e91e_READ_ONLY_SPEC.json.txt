@@ -1,0 +1,128 @@
+{
+  "scripts/trend/cel_metr.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "204bb32dd84edc9866837406c34e0d8350d485f4f873f8f55556b1db29c5afe3",
+    "functions": {
+      "ticker_rows": {
+        "start_line": 138,
+        "end_line": 153,
+        "source": "def ticker_rows(w, rows, tickers):\n    \"\"\"По каждой бумаге с ≥ 30 дней окна: `a_itog_lib.ticker_stats` на её собственных днях; сделки в год — по входам на уровне баров.\"\"\"\n    out = []\n    for j, t in enumerate(tickers):\n        m = rows & w.M[:, j]\n        if m.sum() < 30:\n            continue\n        pos = w.P[m, j]\n        gross = w.G[m, j] - w.Ct[m, j] + COMM * np.abs(np.diff(pos, prepend=0.0))     # net = gross − комиссия баров\n        st = AI.ticker_stats(pos, gross)\n        if w.scale != 1.0:                                                             # круг 3: просадка единичной позиции (как при весах 1/17)\n            st[\"max_dd_pct\"] = AI.ticker_stats(pos / w.scale, gross / w.scale)[\"max_dd_pct\"]\n        if w.E is not None:\n            st[\"trades_yr\"] = round(float(w.E[m, j][1:].sum()) / max(len(pos) / AI.BPY, 0.01), 1)\n        out.append({\"strategy\": \"X\", \"ticker\": t, **st})\n    return pd.DataFrame(out)"
+      },
+      "lags": {
+        "start_line": 174,
+        "end_line": 179,
+        "source": "def lags(strat, v):\n    \"\"\"Отставания от цели (карточка): Шарп, доходность, доля прибыльных — max(0; (цель − значение)/цель); просадка — max(0; (|значение| − |цель|)/|цель|).\"\"\"\n    t = TARGETS[strat]\n    out = {k: max(0.0, (t[k] - v[k]) / t[k]) for k in (\"sharpe\", \"ret\", \"wr\")}\n    out[\"dd\"] = max(0.0, (abs(v[\"dd\"]) - abs(t[\"dd\"])) / abs(t[\"dd\"]))\n    return out"
+      },
+      "k_values": {
+        "start_line": 205,
+        "end_line": 207,
+        "source": "def k_values(mera_by_name, neighbours_by_name):\n    \"\"\"K = среднее меры по самой точке и её соседям на один шаг по числовому параметру; меньше — лучше.\"\"\"\n    return {n: float(np.mean([mera_by_name[n]] + [mera_by_name[m] for m in nb])) for n, nb in neighbours_by_name.items()}"
+      }
+    }
+  },
+  "scripts/trend/cel_kal.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "d6a4d0888f678b6217a7516b7751ad992a7e82a93d24eec2db8d9c1f3693555a",
+    "functions": {
+      "r10": {
+        "start_line": 55,
+        "end_line": 56,
+        "source": "def r10(x):\n    return float(f\"{x:.10g}\")"
+      },
+      "dev_factor": {
+        "start_line": 198,
+        "end_line": 200,
+        "source": "def dev_factor(days=None):\n    \"\"\"Множитель реестра: (среднее по бумагам число дней / 252) / 7 лет.\"\"\"\n    return float(np.mean(dev_days() if days is None else days)) / 252 / DEV_YEARS"
+      },
+      "kal_values": {
+        "start_line": 203,
+        "end_line": 213,
+        "source": "def kal_values(df, m):\n    \"\"\"{столбец: {имя точки: значение}} для ret_k, tpy_k, mera_k, K_k по столбцам реестра и множителю m; значения — как их запишет `add_columns` (10 значащих цифр).\"\"\"\n    tgt = [M.TARGETS[s][\"ret\"] for s in df[\"strat\"]]\n    ret_k, tpy_k = [r10(v * m) for v in df[\"ret\"]], [r10(v * m) for v in df[\"tpy\"]]\n    lag = [max(0.0, (t - r) / t) for t, r in zip(tgt, ret_k)]\n    mera_k = [r10(max(a, b, c, d)) for a, b, c, d in zip(df[\"lag_sharpe\"], lag, df[\"lag_dd\"], df[\"lag_wr_t\"])]\n    mk = dict(zip(df[\"name\"], mera_k))\n    krug = df[\"krug\"].fillna(1).astype(int)\n    kk = W.k_t(mk, {n: W.neighbours_of(n, int(k)) for n, k in zip(df[\"name\"], krug)})\n    nm = list(df[\"name\"])\n    return {\"ret_k\": dict(zip(nm, ret_k)), \"tpy_k\": dict(zip(nm, tpy_k)), \"mera_k\": mk, \"K_k\": {n: r10(v) for n, v in kk.items()}}"
+      }
+    }
+  },
+  "scripts/trend/cel_wrt.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "c228b8627fe70271d99715b7e8aee4ca2311570603c1acbf92f9febd02dcc287",
+    "functions": {
+      "wr_pair": {
+        "start_line": 30,
+        "end_line": 36,
+        "source": "def wr_pair(w, rows, tickers=D.TICKERS):\n    \"\"\"(wr, wr_t) окна: wr — прежнее среднее по всем бумагам с ≥ 30 днями окна (как `a_itog_lib.agg_indicators`); wr_t — только по бумагам, у которых были дни в позиции.\n    Нет ни одной бумаги в позиции — wr_t = 0 (пустая лента: хуже всего, не NaN).\"\"\"\n    tr = M.ticker_rows(w, rows, tickers)\n    allw = [float(r.win_rate) for r in tr.itertuples()]\n    got = [float(r.win_rate) for r in tr.itertuples() if in_position(w, rows, tickers.index(r.ticker))]\n    return (float(np.mean(allw)) if allw else float(\"nan\")), (float(np.mean(got)) if got else 0.0)"
+      },
+      "mera_t": {
+        "start_line": 48,
+        "end_line": 50,
+        "source": "def mera_t(lag_sharpe, lag_ret, lag_dd, lag_wr):\n    \"\"\"Мера стратегии с исправленной долей прибыльных дней — наибольшее из четырёх отставаний.\"\"\"\n    return max(lag_sharpe, lag_ret, lag_dd, lag_wr)"
+      },
+      "columns_of": {
+        "start_line": 53,
+        "end_line": 56,
+        "source": "def columns_of(strat, wr, lag_sharpe, lag_ret, lag_dd):\n    \"\"\"{wr_t, lag_wr_t, mera_t} по значению wr_t и прежним отставаниям (K_t — по соседям, отдельно).\"\"\"\n    lw = lag_wr_t(strat, wr)\n    return {\"wr_t\": wr, \"lag_wr_t\": lw, \"mera_t\": mera_t(lag_sharpe, lag_ret, lag_dd, lw)}"
+      },
+      "k_t": {
+        "start_line": 59,
+        "end_line": 65,
+        "source": "def k_t(mera_by_name, neighbours_by_name):\n    \"\"\"K_t = среднее mera_t по точке и её соседям (меньше — лучше); соседи — те же, что у K.\"\"\"\n    import cel_grid47 as G47\n    if set(mera_by_name) & {p.name for p in G47.krug47()}:\n        import cel_run47 as R47\n        return R47.k_values47(mera_by_name, neighbours_by_name)\n    return M.k_values(mera_by_name, neighbours_by_name)"
+      }
+    }
+  },
+  "scripts/trend/a_itog_lib.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "ab004e66e2b497563655f7bab0e44bf3f79391216b2d44f1ba0fa41c90cff606",
+    "functions": {
+      "ticker_stats": {
+        "start_line": 100,
+        "end_line": 119,
+        "source": "def ticker_stats(pos, gross, comm=COMM):\n    \"\"\"Копия расчёта compute_per_ticker_stats (строки 124-165): значения округлены как в коде; плюс сделки целиком.\"\"\"\n    dp = np.diff(pos, prepend=0.0)\n    net = gross - np.abs(dp) * comm                                   # :124-125\n    n = len(net)\n    n_years = max(n / BPY, 0.01)                                      # :127\n    s_net = np.std(net, ddof=1)\n    sh = np.mean(net) * sqrt(BPY) / s_net if s_net > 1e-12 else 0.0   # :130-131\n    expo = np.mean(np.abs(pos))                                       # :134\n    entries = int(np.sum((np.abs(pos[1:]) > 0) & (np.abs(pos[:-1]) == 0)))   # :137\n    cum = np.cumsum(net)                                              # :141\n    max_dd = np.max(np.maximum.accumulate(cum) - cum) * 100 if n > 0 else 0.0   # :142-144\n    active = net[np.abs(pos) > 0]                                     # :147\n    win = np.mean(active > 0) * 100 if len(active) > 0 else 0.0       # :148\n    ann = np.sum(net) / n_years * 100                                 # :151-152\n    nt, nw = trade_wins(pos, net)\n    return {\"sharpe_trading\": round(sh, 3), \"ann_ret_pct\": round(ann, 2), \"exposure\": round(expo * 100, 1),\n            \"trades_yr\": round(entries / n_years, 1), \"max_dd_pct\": round(max_dd, 2), \"win_rate\": round(win, 1),\n            \"n_days\": n, \"n_trades\": entries, \"n_win_trades\": nw,\n            \"win_rate_trades\": round(nw / nt * 100, 1) if nt else 0.0}"
+      },
+      "agg_indicators": {
+        "start_line": 134,
+        "end_line": 144,
+        "source": "def agg_indicators(pt):\n    \"\"\"Среднее по бумагам округлённых значений: strategy → {ret, expo, tpy, dd (знак минус), wr, sharpe_ticker}.\"\"\"\n    out = {}\n    for s, g in pt.groupby(\"strategy\"):\n        out[s] = {\"ret\": g[\"ann_ret_pct\"].mean(), \"expo\": g[\"exposure\"].mean(), \"tpy\": g[\"trades_yr\"].mean(),\n                  \"dd\": -g[\"max_dd_pct\"].mean(), \"wr\": g[\"win_rate\"].mean(), \"sharpe_ticker\": g[\"sharpe_trading\"].mean(),\n                  \"tpy_trades\": (g[\"n_trades\"] / (g[\"n_days\"] / BPY)).mean(), \"wr_trades\": g[\"win_rate_trades\"].mean(),\n                  \"wr_trades_pool\": g[\"n_win_trades\"].sum() / max(g[\"n_trades\"].sum(), 1) * 100,\n                  \"n_trades_sum\": int(g[\"n_trades\"].sum()),\n                  \"n_tickers\": len(g), \"n_days_max\": int(g[\"n_days\"].max())}\n    return out"
+      }
+    }
+  },
+  "scripts/trend/cel_run.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "27672179712f7f01bd5762d27c93f69782ec96d8866ea1d76e80b265f540c26b",
+    "functions": {
+      "eval_wides": {
+        "start_line": 35,
+        "end_line": 43,
+        "source": "def eval_wides(wc, wn, kr, strat, win=WIN):\n    \"\"\"Показатели точки по двум исполнениям и окнам win: close (шесть), next (Шарп, доходность), Шарп по половинам, отставания, мера.\"\"\"\n    r = {k: M.rows_of(wc, *v) for k, v in win.items()}\n    v = M.indicators(wc, r[\"full\"], kr, D.TICKERS)\n    vn = M.indicators(wn, r[\"full\"], kr, D.TICKERS)\n    lg = M.lags(strat, v)\n    nan = float(\"nan\")\n    return {**v, \"sharpe_next\": vn[\"sharpe\"], \"ret_next\": vn[\"ret\"], \"sharpe_h1\": M.sharpe(wc, r[\"h1\"], kr) if \"h1\" in r else nan,\n            \"sharpe_h2\": M.sharpe(wc, r[\"h2\"], kr) if \"h2\" in r else nan, **{\"lag_\" + k: x for k, x in lg.items()}, \"mera\": max(lg.values())}"
+      },
+      "add_k": {
+        "start_line": 65,
+        "end_line": 72,
+        "source": "def add_k(df):\n    \"\"\"K и допуск по таблице точек (K — по соседям из сетки; соседи ищутся по имени).\"\"\"\n    mera = dict(zip(df[\"name\"], df[\"mera\"]))\n    pts = G.by_name()\n    k = M.k_values(mera, {n: [x.name for x in G.neighbours(pts[n])] for n in df[\"name\"]})\n    df = df.assign(K=df[\"name\"].map(k))\n    df[\"admitted\"] = [M.admitted(r.sharpe, r.sharpe_h1, r.sharpe_h2, r.sharpe_next) for r in df.itertuples()]\n    return df[COLS]"
+      },
+      "append_reestr": {
+        "start_line": 119,
+        "end_line": 127,
+        "source": "def append_reestr(df, path=REESTR):\n    \"\"\"Только дописывание: имя, уже записанное в реестр, не перезаписывается.\"\"\"\n    path = Path(path)\n    if path.exists():\n        dup = set(pd.read_csv(path)[\"name\"]) & set(df[\"name\"])\n        if dup:\n            raise SystemExit(f\"реестр: уже записаны {sorted(dup)[:3]}… (реестр только дополняется)\")\n    path.parent.mkdir(parents=True, exist_ok=True)\n    df[COLS].to_csv(path, mode=\"a\" if path.exists() else \"w\", header=not path.exists(), index=False, float_format=\"%.10g\")"
+      },
+      "save_series": {
+        "start_line": 151,
+        "end_line": 164,
+        "source": "def save_series(path, wc, wn, win=WIN[\"full\"]):\n    \"\"\"Дневной ряд точки (окно win, только дни бумаги): date, ticker, pos, g_close, g_next, cost, entries — parquet.\"\"\"\n    r = M.rows_of(wc, *win)\n    parts = []\n    for j, t in enumerate(D.TICKERS):\n        m = r & wc.M[:, j]\n        if m.any():\n            parts.append(pd.DataFrame({\"date\": wc.dates[m].astype(\"datetime64[ns]\"), \"ticker\": t, \"pos\": wc.P[m, j], \"g_close\": wc.G[m, j],\n                                       \"g_next\": wn.G[m, j], \"cost\": wc.C[m, j], \"entries\": wc.E[m, j]}))\n    Path(path).parent.mkdir(parents=True, exist_ok=True)\n    out = pd.concat(parts, ignore_index=True)\n    if wc.scale != 1.0:                                                       # круг 3, веса 1/N: масштаб позиции нужен для просадки единичной позиции\n        out[\"scale\"] = wc.scale\n    out.to_parquet(path, index=False)"
+      },
+      "load_series": {
+        "start_line": 167,
+        "end_line": 182,
+        "source": "def load_series(path):\n    \"\"\"Обратно в пару Wide (close, next) на календаре сохранённых дней.\"\"\"\n    q = pd.read_parquet(path)\n    dates = np.array(sorted(q[\"date\"].unique()), dtype=\"datetime64[D]\")\n    nd = len(dates)\n    P, Gc, Gn, C, E = (np.zeros((nd, M.NT)) for _ in range(5))\n    Mk = np.zeros((nd, M.NT), dtype=bool)\n    for j, t in enumerate(D.TICKERS):\n        g = q[q[\"ticker\"] == t]\n        if not len(g):\n            continue\n        ci = np.searchsorted(dates, g[\"date\"].values.astype(\"datetime64[D]\"))\n        P[ci, j], Gc[ci, j], Gn[ci, j], C[ci, j], E[ci, j], Mk[ci, j] = g[\"pos\"], g[\"g_close\"], g[\"g_next\"], g[\"cost\"], g[\"entries\"], True\n    sc = float(q[\"scale\"].iloc[0]) if \"scale\" in q else 1.0\n    wc = M.Wide(dates=dates, P=P, G=Gc, C=C, Ct=C, E=E, M=Mk, scale=sc)\n    return wc, M.Wide(dates=dates, P=P, G=Gn, C=C, Ct=C, E=E, M=Mk, scale=sc)"
+      }
+    }
+  },
+  "scripts/trend/cel_run9.py": {
+    "git_commit": "17227d1e08eccb29edaada66dbdf894aabf34c8a",
+    "sha256": "97bd8e8ed4690d2095306a0bc31d4353b47497984715defb9778977ac62ed0f3",
+    "functions": {
+      "add_kal9": {
+        "start_line": 104,
+        "end_line": 112,
+        "source": "def add_kal9(df9, df_prev):\n    \"\"\"Столбцы ret_k, tpy_k, mera_k, K_k новых строк — по тем же формулам, что `--kal` (`cel_kal.kal_values`), от значений, какими они лягут в файл (10 значащих цифр).\"\"\"\n    back = pd.read_csv(io.StringIO(df9[R6.COLS6].to_csv(index=False, float_format=\"%.10g\")), float_precision=\"round_trip\", keep_default_na=False, na_values=R.NA_TOKENS)     # Л48: «NA» — семейство круга 19\n    allr = pd.concat([df_prev[R6.COLS6], back], ignore_index=True)\n    vals = KAL.kal_values(allr, KAL.dev_factor())\n    out = back.copy()\n    for c, v in vals.items():\n        out[c] = out[\"name\"].map(v)\n    return out[COLS9]"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+"""Explicit independent ancestor aliases; no ROOT or producer module loading."""
+import importlib.util
+import json
+import hashlib
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+HERE = Path(__file__).resolve().parent
+PINS = json.loads((HERE/'ANCESTORS.json').read_text())
+
+
+def load(name, aliases=None):
+    path = HERE/'ancestors'/(name+'.py')
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == PINS[path.name]['sha256']
+    previous = {k: sys.modules.get(k) for k in (aliases or {})}
+    sys.modules.update(aliases or {})
+    try:
+        spec = importlib.util.spec_from_file_location('independent48_ancestor_'+name, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        for key, old in previous.items():
+            if old is None:
+                sys.modules.pop(key, None)
+            else:
+                sys.modules[key] = old
+
+
+BASE = load('own45_core')
+UNIT = load('own46_features')
+COMPONENTS = load('own47_components', {'own45_core': BASE})
+# Preserved metrics import only this historical name's fixed ticker list.
+# No historical47 signal core or producer implementation is imported here.
+METRICS = load('own47_metrics', {'own47_core': SimpleNamespace(TICKERS=BASE.TICKERS)})

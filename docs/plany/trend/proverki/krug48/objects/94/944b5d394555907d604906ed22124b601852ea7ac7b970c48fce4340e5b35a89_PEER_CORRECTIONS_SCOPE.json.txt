@@ -1,0 +1,18 @@
+{
+  "status": "PARENT_AUTHORIZED_POST_SOURCE_PRE_DATA_CORRECTIONS",
+  "before_SOURCE_sha256": "262a3b9d46b4a494b62792ff47d8e4283d66963bb54dab527f2d0614c69ee093",
+  "before_snapshot": "before_source262a_peer_corrections",
+  "corrections": [
+    "C200 entry gate only when actual flat first-event crossing eligible entry needs it",
+    "Finite own and recorded diagnostic scalars before subtraction, no NaN hidden in max",
+    "Inherited cap upper-bound tolerance1e-9 only, preserving comparison/causal tolerances"
+  ],
+  "explicit_new_private_ownership": {
+    "path": "/tmp/trend48_admit/money_cap48.py",
+    "role": "Derived independent old reconstruct, whole financial function AST identical except one desired-cap constant1e-12 becomes1e-9",
+    "old_money_ancestors": "all7 files immutable",
+    "forbidden": "runtime AST execution, monkeypatch, producer48 imports, normalization/cropping or other financial changes"
+  },
+  "SOURCE_manifest_promotion": "New current SHA only after measured regression GREEN; original262a remains byteexact in before snapshot and explicit revision provenance",
+  "actual_data_PINS_models_ROOT_writes": false
+}

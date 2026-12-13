@@ -1,0 +1,37 @@
+{
+  "authorized_operation": "resume48_models16_only",
+  "authorized_by": "Codex root conductor under owner S3/S4 to completion: all actual independent source/runtime/numeric peers and own223/104/36 CHECKs accepted; original9/8 immutable, reuse8 money denied, remaining16 models once TRAIN<=2021-12-30 only, no public or heldout",
+  "runtime_manifest_sha256": "b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100",
+  "source48_FILES_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "original_failure_seal_sha256": "74f261cbd503138f0b4ed7222336916db6ec1c3c34fa41768a8cae5f1425a7a8",
+  "allowed_reused_names": [
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+  ],
+  "allowed_model_names": [
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "evidence_path": "/tmp/trend48_recovery_source_peer/FINAL_REVIEW.json",
+  "evidence_sha256": "8eecc754cd4b774b84eeacfc01fbebf519ceebdcd041d09c083162adbed35cd8"
+}

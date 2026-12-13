@@ -1,0 +1,29 @@
+{
+  "status": "PASS NARROW ENGINEERING ENUM SOURCE REVIEW; no actual recovery numeric admission",
+  "SOURCE_sha256": "9e42cb7f3a0c4aacd8c95eed32348cb6239f398186581c90a8e3a1a32ff8330a",
+  "files_verified": 1781,
+  "external_verified": 12,
+  "oldba_manifest_sha256": "ba683e71cb7ae214ee6e651e8491ecf1ca8588476abd29a0128d857f18449a84",
+  "old888_files_exact": true,
+  "whole_composite_AST_exact_except_engineering_enum_literal_pair": true,
+  "all_other13_main_modules_and7_ancestors_byteexact": true,
+  "wire_expected": [
+    "COMPLETE_FOR_UNCHANGED_ADMISSION",
+    "UNKNOWN_UNIT_INCOMPLETE"
+  ],
+  "source_outcome_status_unchanged": [
+    "complete",
+    "UNKNOWN/unit-incomplete"
+  ],
+  "no_accept_both_compatibility": true,
+  "canonical_runtime_schema_sha256": "4598011d18fc799fa35449f312342dd193be408772073c5f90222f6ecd1cda49",
+  "actual_check": {
+    "tool_chunk": "4a57c7",
+    "exit_code": 0,
+    "passed": 104,
+    "log_sha256": "9a9a64f7d25308bd0ee1812632592359ec9ee7a1711b7ccdcf669034c9afd661",
+    "scope": "old101 + same runtime enum RED now GREEN +paired validcomplete/incomplete and wronglowercase reject"
+  },
+  "producer_implementation_read": false,
+  "actual_native_financial_market_reads_ROOTwrites": 0
+}

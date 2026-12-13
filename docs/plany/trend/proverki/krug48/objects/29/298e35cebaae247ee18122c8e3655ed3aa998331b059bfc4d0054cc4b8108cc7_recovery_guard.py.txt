@@ -1,0 +1,74 @@
+"""Independent engineering capability guard; never imports financial modules."""
+from contextlib import contextmanager
+from pathlib import Path
+
+class RecoveryMoneyGuard:
+    def __init__(self,reused,remaining,output,pending):
+        if len(reused)!=8 or len(remaining)!=16 or len(set(reused)|set(remaining))!=24:
+            raise ValueError('specific original8/remaining16 required')
+        self.reused=set(reused);self.remaining=set(remaining);self.declared=self.reused|self.remaining
+        self.output=Path(output).resolve();self.pending=pending;self.phase='setup';self.active=None;self.depth=0
+        self.models=[];self.saved=[];self.legacy_model_calls=[];self.legacy_bar_calls=0;self.new_bar_calls=0
+        self.reuse_evaluations=[];self.denied=[];self.installed=[];self.warmed=False
+    def reject(self,why):
+        self.denied.append(why);raise PermissionError(why)
+    @contextmanager
+    def legacy_warmup(self):
+        if self.phase!='setup' or self.warmed:self.reject('legacy warmup once before reuse/new money')
+        self.phase='legacy'
+        try:
+            yield
+        except BaseException:
+            raise
+        else:
+            self.warmed=True
+        finally:
+            self.phase='setup'
+    def _model(self,original,args,kwargs):
+        pt=args[1] if len(args)>1 else kwargs.get('pt');name=getattr(pt,'name',None)
+        if not isinstance(name,str):self.reject('R13 descriptor name absent')
+        if name in self.reused:self.reject('R13 forbidden for reused8: '+name)
+        if self.phase=='legacy':
+            if name in self.declared:self.reject('warmup cannot hide a declared point')
+            self.legacy_model_calls.append(name);return original(*args,**kwargs)
+        if self.depth:
+            if name!=self.active:self.reject('unprimed legacy or different descriptor inside new model')
+            self.depth+=1
+            try:return original(*args,**kwargs)
+            finally:self.depth-=1
+        if self.phase!='setup' or not self.warmed:self.reject('R13 outside actual new model phase')
+        if name not in self.remaining or name in self.models:self.reject('undeclared/duplicate resumed model')
+        if self.pending()!=name:self.reject('model lacks matching genuine started event')
+        self.models.append(name);self.active=name;self.depth=1;self.phase='new_model'
+        try:return original(*args,**kwargs)
+        finally:self.active=None;self.depth=0;self.phase='setup'
+    def _bar(self,original,args,kwargs):
+        if self.phase=='legacy':self.legacy_bar_calls+=1
+        elif self.phase=='new_model' and self.active in self.remaining:self.new_bar_calls+=1
+        else:self.reject('M.bar_series outside new point or separate legacy warmup')
+        return original(*args,**kwargs)
+    def _save(self,original,args,kwargs):
+        raw=args[0] if args else kwargs.get('path');path=Path(raw).resolve();name=path.parent.name
+        if name in self.reused:self.reject('native_save forbidden for reused8')
+        if not path.is_relative_to(self.output) or path.name!='daily.parquet':self.reject('native save resolve-containment/name')
+        if self.phase!='setup' or name not in self.remaining or name not in self.models or name in self.saved or path.exists():self.reject('native save not one genuine resumed output')
+        if self.pending()!=name:self.reject('native save without actual pending attempt')
+        result=original(*args,**kwargs);self.saved.append(name);return result
+    def _evaluate(self,original,args,kwargs):
+        pt=args[2] if len(args)>2 else kwargs.get('pt');name=getattr(pt,'name',None)
+        if name not in self.declared:self.reject('undeclared pair evaluator')
+        if self.phase!='setup' or not self.warmed:self.reject('pair evaluation requires separate completed warmup')
+        self.phase='reuse' if name in self.reused else 'evaluation'
+        if name in self.reused:
+            if name in self.reuse_evaluations:self.reject('duplicate reused pair evaluation')
+            self.reuse_evaluations.append(name)
+        try:return original(*args,**kwargs)
+        finally:self.phase='setup'
+    def install(self,R13,R,M,RUN):
+        if self.installed:raise ValueError('guard installed once')
+        for module,name,method in ((R13,'wides13',self._model),(R13,'wides_on',self._model),(R,'save_series',self._save),(M,'bar_series',self._bar),(RUN,'evaluate_pair48',self._evaluate)):
+            old=getattr(module,name)
+            def wrapped(*args,_old=old,_method=method,**kwargs):return _method(_old,args,kwargs)
+            self.installed.append((module,name,old));setattr(module,name,wrapped)
+    def receipt(self):
+        return dict(kind='INDEPENDENT_RECOVERY48_CAPABILITY_COUNTS',actual_new_model_calls=len(self.models),model_names=list(self.models),native_saves=list(self.saved),reuse_evaluations=list(self.reuse_evaluations),reuse_money_calls=0,reuse_native_saves=0,legacy_R13_invocations=list(self.legacy_model_calls),legacy_bar_calls=self.legacy_bar_calls,new_bar_calls=self.new_bar_calls,denied=list(self.denied))

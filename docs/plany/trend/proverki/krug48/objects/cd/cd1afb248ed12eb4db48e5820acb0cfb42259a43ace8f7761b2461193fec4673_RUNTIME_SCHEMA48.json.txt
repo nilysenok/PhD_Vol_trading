@@ -1,0 +1,92 @@
+{
+  "kind": "PRIVATE_SOURCE_SCHEMA_ONLY_NOT_ACTUAL_MANIFEST",
+  "parent_HEAD": "6b2956739536615e58a319ee3ea01535caf3b26c",
+  "stage_roots": {
+    "smoke": "/tmp/trend48_smoke",
+    "controls": "/tmp/trend48_controls",
+    "run24": "/tmp/trend48_run"
+  },
+  "derived_directory": "STAGE_ROOT/docs/plany/trend/cel",
+  "runtime_manifest_future_path": "/tmp/trend48_runtime_prepare/MANIFEST.json",
+  "MF_required": {
+    "frozen": "absolute path -> SHA256",
+    "precount_input_stat_after": "absolute input path -> size/mtime_ns/ctime_ns/inode/device",
+    "precount_bounded_frames": "absolute input path -> bounded returned-frame SHA256",
+    "source48_FILES_sha256": "exact final producer source manifest SHA",
+    "source48_patch_sha256": "exact final producer patch SHA",
+    "declared_descriptors": "24 unique names in exact published 12dv+12raw order",
+    "runtime_source_directory": "/tmp/trend48_runtime_prepare",
+    "producer_source_directory": "/tmp/trend48_impl",
+    "refusal_provenance_fields": [
+      "reason"
+    ],
+    "cap48": 127,
+    "prefix_rows": 2649,
+    "maximum_after_rows": 2673,
+    "baseline_attempts": 2729,
+    "prefix_sha256": "e4ec0e6e229b14da4e0fa85143b469637838626741ebee36d849b7d415dae1f8",
+    "recognized_refusal_codes": [
+      "ma_exit_unknown",
+      "rsi_exit_unknown",
+      "unpriceable_actual_carry"
+    ],
+    "source_outcome_version": "declared24-partial-family48-v1",
+    "source_baseline_commit": "2bc26795e1b85df0f3b19b0bfdbb76bf13c77224"
+  },
+  "terminal_state.json": {
+    "stage": "smoke|controls|run24",
+    "completed": "genuine bool engineering-stage result, NOT 24 financial successes",
+    "frozen_before_after_exact": "genuine bool",
+    "runtime_manifest_sha256": "MF byte SHA256",
+    "source48_patch_sha256": "producer source patch SHA256",
+    "attempt_census": "UNION distinct started and registry48; exact count or unknown/lower bound"
+  },
+  "result.json_run24": {
+    "stage": "run24",
+    "rows": "Nsuccess",
+    "cap48": 127,
+    "source_unchanged": true,
+    "market_fingerprint_unchanged": true,
+    "unit_policy": "44.1-pairwise-used-scalar-v1",
+    "declared24": 24,
+    "started24": 24,
+    "completed_points": "Nsuccess",
+    "valid_rows": "Nsuccess",
+    "blocked_count": "24-Nsuccess",
+    "native_outcome": "same JSON object as native_outcome48.json"
+  },
+  "native_outcome48.json": {
+    "kind": "NATIVE48_PARTIAL_FAMILY_OUTCOME",
+    "declared24": 24,
+    "started24": 24,
+    "terminal24": 24,
+    "completed_points": "Nsuccess",
+    "valid_rows": "Nsuccess",
+    "blocked_count": "24-Nsuccess",
+    "completed_names": "ordered actual completed names",
+    "blocked_names": "ordered actual blocked names",
+    "blocked_points": "[{name,refusal:{code,needed:true,evidence}}]",
+    "native24_or_partial": "name -> {path:absolute derived native daily.parquet,sha256}",
+    "refusals": "name -> decoded recorded refusal (not independently proved)",
+    "family_eligibility": "fam -> {names:exact8,all8_completed:bool,eligibility_state,selection_allowed:bool,missing_completed:list}",
+    "source_outcome_path": "absolute derived/outcomes48.json",
+    "source_outcome_sha256": "SHA256 of source outcomes bytes",
+    "terminal_census_path": "absolute derived/terminal_census48.json",
+    "terminal_census_sha256": "SHA256 of source unfinalized census bytes",
+    "independent_refusal_audit": "PENDING",
+    "stage_completed_is_not_24_financial_success": true
+  },
+  "independent_audit_required": "own states/bounded inputs reproduce neededness for every blocked name; native status label insufficient; unconfirmed refusal fails audit",
+  "actual_runtime_manifest_exists": false,
+  "actual_market_reads": 0,
+  "actual_model_calls": 0,
+  "API_metadata_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "source_only_ACK_sha256": "73d25ea53fdf8aae518f8eb9b12bc866ecd55691ec64cc73f9e78b3ea9707cd0",
+  "actual_metadata_freeze_executed": false,
+  "shared_monthly_top3": true,
+  "maximum_union": 3,
+  "proven_oldSOURCE47_sha256": "98afe15c44d9a7ec4b334bddfa60d74c8636237da4b19da082c7ea3e326bb25e",
+  "proven_oldMF47_sha256": "064ab63ebca9bcbc387d749d8e93e22f8c4885ff4b59579440b2337a209ce4dc",
+  "resolve_containment": "All copy/native locations resolve before checking source/destination containment; no lexical-only proof copy",
+  "source_baseline_HEAD": "2bc26795e1b85df0f3b19b0bfdbb76bf13c77224"
+}

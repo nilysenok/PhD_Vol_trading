@@ -1,0 +1,44 @@
+{
+  "status": "PASS SOURCE-ONLY; actual financial data/models not run",
+  "source_manifest_sha256": "03d40ceb77d750076a14e14041d24d98a0fd7324209b2427072b39ddce9f3a94",
+  "files_verified": 208,
+  "external_verified": 6,
+  "main_modules": 13,
+  "old_source_manifest_sha256": "262a3b9d46b4a494b62792ff47d8e4283d66963bb54dab527f2d0614c69ee093",
+  "old99_files_exact": true,
+  "seven_ancestors_byteexact": true,
+  "changed_main_function_scope": {
+    "own48_states.py": [
+      "native_affine"
+    ],
+    "own48_core.py": [
+      "_c_raw",
+      "effective_cash_weights",
+      "reconstruct",
+      "_needed_c_entry_gates"
+    ],
+    "saved48.py": [
+      "read",
+      "audit"
+    ],
+    "money_cap48.py": "new derived module"
+  },
+  "correction_provenance_sha256": "d9b2f4fe993e64e470a03eda3c2dcbf89ce9a6c74599acb5953ed7c57d5a73bb",
+  "independent_actual_pure_tests": {
+    "passed": 69,
+    "seconds": 0.39,
+    "log_sha256": "44f90d890f3d2a4c6beab85b04a237296ac97cf487cb5833cdb3ba718630e22d",
+    "expected_warning": "required-entry computedInf negative case"
+  },
+  "peer_tests": {
+    "test_money_cap_derivation.py": "f23a5a7212ce81e1f0543b0aad3e3fc245984f88f2db81281942206e163b322c",
+    "test_recorded_diagnostic_finite.py": "55b95d41459fcf2fdf56bedd2b7eb25363d8e6a1284dfc796863d63357e53348",
+    "test_needed_c_gate.py": "12068c3b0a13e7cbe8fdaf549c5ad574ada4fe64b369aa3aba6945edfdac5f9a",
+    "test_unused_c_gate.py": "cb8d23fee8eca2bc983fab5d8b59103ddb9a1d5b48850157397af7ab297fca18",
+    "test_inherited_cap_tolerance.py": "251f921dd010e0af866bba5af9f780803be060061dd9f38d625c148d3f821f79"
+  },
+  "verified": "Exact D60/three K graphs/metrics/once money/clock/sharedtop3/partial needed refusal/source freeze and post-API scopes reviewed. Whole money function AST identical except sole cap constant; old valid money exact and cap within/beyond paired. NaN recorded diagnostic rejected, unused C gate not evaluated, needed gate error retained. Metric/causal equality tolerances unchanged.",
+  "producer48_implementation_read": false,
+  "ROOT_writes": false,
+  "real_market_or_financial_models": 0
+}

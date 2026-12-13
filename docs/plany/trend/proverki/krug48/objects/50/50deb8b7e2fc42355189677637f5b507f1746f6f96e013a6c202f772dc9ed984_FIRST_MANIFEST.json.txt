@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_ENGINEERING_FIRST48_RECOVERY_BEFORE_CHANGED_API_OR_BRIDGE",
+  "protocol_sha256": "51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de",
+  "canonical_protocol_commit": "8afe3bb0e43ce2e7737f1156d475194378d3105a",
+  "files": {
+    "EXPECTATIONS.md": "9b3d0238675361d6f22886dd0f7f1a27898581f48f523174540c53339f3d8f5b",
+    "engineering_oracle.py": "e02eaee00e071e585ce89e8d95e6fc5019bd80af43c15d46da481b13c4f8e13b",
+    "test_engineering_first.py": "0b302ceba5277f82ba2653e0f07a54b1c53a704f75fc5f440b4df347776ec62f"
+  },
+  "pure_actual": {
+    "tool_chunk": "05ca26",
+    "exit_code": 0,
+    "passed": 14,
+    "seconds": 0.01
+  },
+  "financial_source_f542_216_unchanged": true,
+  "changed_recovery_API_read": false,
+  "producer_implementation_read_or_import": false,
+  "composite_bridge_implemented": false,
+  "actual_PINS_native_market_model_ROOT_writes": false,
+  "scope": "Synthetic25/24/49events, oldfailed9, true8reuse hashes/dependencies/moneyDENY,16remaining order, partial/all8/UNKNOWN, exact clocks/containment. Full bridge follows only after both FIRST ACK and changed public API."
+}

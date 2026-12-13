@@ -1,0 +1,53 @@
+"""Bind partial outcomes to physical scientific ledger, never a status alone."""
+import hashlib,json
+from pathlib import Path
+from ledger47 import catalogue
+from addendum47 import normal_closure
+from needed47 import validate_record
+SCIENCE='239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def validate(out,census_doc,ledger_rows,ledger_sha,registered,addendum_sha):
+ c,f=normal_closure(ledger_rows,registered)
+ if out.get('completed') is not True or census_doc.get('status')!='TERMINAL_CENSUS_UNFINALIZED' or 'completed' in census_doc:raise ValueError('engineering/source census status distinction')
+ for doc in (out,census_doc):
+  if any(type(doc.get(k)) is not int for k in ('declared24','started24','completed_points','valid_rows')):raise ValueError('source counts must be actual int')
+  if doc.get('version')!='declared24-partial-family47-v1' or doc['declared24']!=24 or doc['started24']!=24 or doc['completed_points']!=c['completed_distinct'] or doc['valid_rows']!=len(registered):raise ValueError('actual native counts')
+  if doc['completed_names']!=registered or doc['ledger_sha256']!=ledger_sha or doc['science_sha256']!=SCIENCE or doc['addendum_sha256']!=addendum_sha:raise ValueError('outcome provenance/count')
+  for field in ('run_id','sourceSHA','inputSHA'):
+   if any(row[field]!=doc[field] for row in ledger_rows):raise ValueError('mixed ledger provenance '+field)
+  records={}
+  for row in ledger_rows:
+   if row['status']=='blocked_unit':records[row['point_name']]=validate_record(json.loads(row['reason']))
+  if doc['blocked_points']!=[dict(name=n,refusal=records[n]) for n,*_ in catalogue() if n in records]:raise ValueError('blocked physical reason differs from outcome')
+  for fam,x in f.items():
+   got=doc['family_eligibility'][fam];status='complete' if x['complete8'] else 'UNKNOWN/unit-incomplete'
+   expected=[n for n,ff,*_ in catalogue() if ff==fam]
+   if got['status']!=status or got['completed_names']!=[n for n in expected if n in registered] or got['blocked_names']!=[n for n in expected if n in records]:raise ValueError('family eligibility not all8')
+ return dict(census=c,families=f,recorded_refusals=records)
+def read(cel,registered,addendum_sha):
+ cel=Path(cel);ledger=cel/'attempts47.jsonl';rows=[json.loads(x) for x in ledger.read_text().splitlines() if x.strip()]
+ return validate(json.loads((cel/'outcomes47.json').read_text()),json.loads((cel/'terminal_census47.json').read_text()),rows,sha(ledger),registered,addendum_sha)
+
+def native_bind(native,cel,registered,validated):
+ cel=Path(cel).resolve();c=validated['census'];families=validated['families']
+ if native.get('kind')!='NATIVE47_PARTIAL_FAMILY_OUTCOME' or native.get('stage_completed_is_not_24_financial_success') is not True:raise ValueError('native stage/success distinction')
+ if native.get('independent_refusal_audit')!='PENDING':raise ValueError('native cannot assert own neededness')
+ for field,value in [('declared24',24),('started24',24),('terminal24',24),('completed_points',len(registered)),('valid_rows',len(registered)),('blocked_count',c['blocked_distinct'])]:
+  if type(native.get(field)) is not int or native[field]!=value:raise ValueError('native runtime count '+field)
+ if native['completed_names']!=registered or native['blocked_names']!=[n for n,*_ in catalogue() if n in c['blocked_names']]:raise ValueError('native names mismatch')
+ for field,leaf in [('source_outcome','outcomes47.json'),('terminal_census','terminal_census47.json')]:
+  p=(cel/leaf).resolve()
+  if Path(native[field+'_path']).resolve()!=p or native[field+'_sha256']!=sha(p):raise ValueError('native source outcome binding')
+ expected_records=validated['recorded_refusals']
+ if native['refusals']!=expected_records or native['blocked_points']!=[dict(name=n,refusal=expected_records[n]) for n,*_ in catalogue() if n in expected_records]:raise ValueError('native recorded refusal exact')
+ actual=native['native24_or_partial']
+ if set(actual)!=set(registered):raise ValueError('native saved map exact actual successes')
+ for n,v in actual.items():
+  expected=cel/n/'daily.parquet';p=Path(v['path']).resolve()
+  if not p.is_relative_to(cel) or p!=expected.resolve() or sha(p)!=v['sha256']:raise ValueError('native daily binding')
+ for n in c['blocked_names']:
+  if (cel/n/'daily.parquet').exists():raise ValueError('blocked native curve must not exist')
+ for fam,x in families.items():
+  v=native['family_eligibility'][fam];names=[n for n,f,*_ in catalogue() if f==fam]
+  if v['names']!=names or v['all8_completed'] is not x['complete8'] or v['selection_allowed'] is not x['complete8'] or v['missing_completed']!=x['missing']:raise ValueError('native all8 eligibility binding')
+ return True

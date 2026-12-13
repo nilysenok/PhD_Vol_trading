@@ -1,0 +1,38 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_published_inherited_cap_tolerance_not_replaced ______________
+
+    def test_published_inherited_cap_tolerance_not_replaced():
+        a=np.zeros((1,17));a[0,0]=17*(.5+5e-10)
+        # Old44.1 canonical tolerance is 1e-9 fractions, as Technical48.1 retained.
+        assert (a/17<=.5+1e-9).all()
+>       result=S.native_affine(a,a,.5)
+
+/tmp/trend48_numeric_framework_peer/test_inherited_cap_tolerance.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+first = array([[8.50000001, 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        ]])
+second = array([[8.50000001, 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        , 0.        , 0.        , 0.        ,
+        0.        , 0.        ]])
+alpha = 0.5, fixture_endpoint = False
+
+    def native_affine(first, second, alpha, fixture_endpoint=False):
+        a, b = np.asarray(first, np.float64), np.asarray(second, np.float64)
+        if a.shape != b.shape or not np.isfinite(a).all() or not np.isfinite(b).all() or (a < 0).any() or (b < 0).any():
+            raise ValueError('finite nonnegative native books')
+        if a.ndim != 2 or a.shape[1] != 17:
+            raise ValueError('global17 native shape')
+        for book in (a, b):
+            if (book/17 > .5+1e-12).any() or (book.sum(axis=1)/17 > 1+1e-12).any():
+>               raise ValueError('individual native book cap')
+E               ValueError: individual native book cap
+
+/tmp/trend48_admit/own48_states.py:274: ValueError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend48_numeric_framework_peer/test_inherited_cap_tolerance.py::test_published_inherited_cap_tolerance_not_replaced
+1 failed in 0.04s

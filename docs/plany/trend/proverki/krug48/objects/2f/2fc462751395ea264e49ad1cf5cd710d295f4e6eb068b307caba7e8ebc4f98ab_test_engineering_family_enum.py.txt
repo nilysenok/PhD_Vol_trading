@@ -1,0 +1,18 @@
+"""Pure runtime/native metadata-wire fixture; no runtime/producer imports."""
+import sys,ast
+from pathlib import Path
+sys.path.insert(0,'/tmp/trend48_admit_rsi')
+import composite48 as C
+from test_composite48 import plan,completed
+
+def test_runtime_engineering_enum_binds_separate_from_source_status(completed):
+ cel,out,native=completed;v=C.load(cel,C.names(),C.ADDENDUM)
+ tree=ast.parse(Path('/tmp/trend48_recovery_prepare/runtime_body.py').read_bytes())
+ literal=None
+ for n in ast.walk(tree):
+  if isinstance(n,ast.Dict):
+   for key,value in zip(n.keys,n.values):
+    if isinstance(key,ast.Constant) and key.value=='eligibility_state' and isinstance(value,ast.IfExp):literal=(ast.literal_eval(value.body),ast.literal_eval(value.orelse))
+ assert literal==('COMPLETE_FOR_UNCHANGED_ADMISSION','UNKNOWN_UNIT_INCOMPLETE')
+ for x in native['family_eligibility'].values():x['eligibility_state']=literal[0]
+ assert C.native_bind(native,cel,C.names(),v,out)

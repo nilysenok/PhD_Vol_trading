@@ -1,0 +1,70 @@
+{
+  "status": "PASS_NARROW_POSTDATA_RSI_EVAL_ORDER_SOURCE_ONLY",
+  "old_SOURCE_sha256": "35df0d69ebe2025188fcc278389a1c06b76c131a61d382e9d2c21780e1de7d77",
+  "new_SOURCE_sha256": "ec40afd634504781cf49e781ead541058a985d411e6ff3354a08a552e916efd7",
+  "new_patch_sha256": "fb2953db99dcc98b6f492a761ee59093065d346ea7bfecf1489a41caeebb98c7",
+  "new_sel48_sha256": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+  "API_unchanged_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "scope": "One float evaluation-order substitution in rsi_values only; restoring multiplyfirst restores old sel48 exact bytes. Other10 source files and strict phase/range/unit/clock/zerozero guards unchanged. No clipping/epsilon/new parameter.",
+  "synthetic_old_RSI": 100.00000000000001,
+  "synthetic_corrected_RSI": 100.0,
+  "pure_cases": [
+    [
+      2,
+      "up",
+      100.0
+    ],
+    [
+      2,
+      "down",
+      0.0
+    ],
+    [
+      2,
+      "flat",
+      50.0
+    ],
+    [
+      2,
+      "mixed",
+      59.88122276291637
+    ],
+    [
+      2,
+      "unit_unknown",
+      true
+    ],
+    [
+      3,
+      "up",
+      100.0
+    ],
+    [
+      3,
+      "down",
+      0.0
+    ],
+    [
+      3,
+      "flat",
+      50.0
+    ],
+    [
+      3,
+      "mixed",
+      66.55628411667035
+    ],
+    [
+      3,
+      "unit_unknown",
+      true
+    ]
+  ],
+  "gain_loss_endpoint_and_mixed_cases_passed": 8,
+  "original_inputs_models_or_source_mutated": false,
+  "prefix8_A_B_code_invariance": true,
+  "real_market_reads": 0,
+  "actual_models": 0,
+  "ROOT_writes": 0,
+  "resume_or_model_GO": false
+}

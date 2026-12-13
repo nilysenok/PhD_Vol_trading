@@ -1,0 +1,26 @@
+"""Synthetic physical event files only, no financial payloads or source imports."""
+import hashlib,json,tempfile,unittest
+from pathlib import Path
+from composite_counter import census
+class Counter(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)
+  self.names=[f'point{i:02}' for i in range(24)];self.old=self.p/'old.jsonl';self.new=self.p/'new.jsonl'
+  self.old.write_text(self.events(self.names[:8],False)+'\n'+json.dumps(self.row(self.names[8],'started',False))+'\n')
+  self.seal=self.p/'seal.json';self.seal.write_text(json.dumps({'ledger_path':str(self.old),'ledger_sha256':self.sha(self.old)}))
+ def sha(self,p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def row(self,n,status,new):return dict(time_utc='2026-12-13T00:00:00Z',run_id='new' if new else 'old',point_name=n,mode='razrabotka_full17_close_next',sourceSHA=('c' if new else 'a')*64,inputSHA='b'*64,status=status,reason='specific synthetic unit proof' if status=='blocked_unit' else '')
+ def events(self,names,new):return '\n'.join(json.dumps(self.row(n,s,new)) for n in names for s in ('started','completed'))
+ def call(self):return census(self.seal,self.sha(self.seal),self.new,self.names)
+ def test_no_new_file_actual9(self):
+  r=self.call();self.assertEqual(r['actual_started_events'],9);self.assertEqual(r['total_attempts'],2738);self.assertFalse(r['all16_terminal'])
+ def test_complete25_distinct24_49events(self):
+  self.new.write_text(self.events(self.names[8:],True)+'\n');r=self.call();self.assertEqual((r['actual_started_events'],r['distinct_started_names'],r['physical_events'],r['total_attempts']),(25,24,49,2754));self.assertTrue(r['all16_terminal'])
+ def test_failed_first_retry_consumed(self):
+  self.new.write_text(json.dumps(self.row(self.names[8],'started',True))+'\n');r=self.call();self.assertEqual((r['actual_started_events'],r['distinct_started_names'],r['total_attempts']),(10,9,2739));self.assertFalse(r['all16_terminal'])
+ def test_broken_new_line_unknown_and_lowerbound(self):
+  self.new.write_text(json.dumps(self.row(self.names[8],'started',True))+'\n{bad');r=self.call();self.assertFalse(r['integrity']);self.assertIsNone(r['total_attempts']);self.assertEqual(r['total_attempts_lower_bound'],2739)
+ def test_oldledger_not_rewritten(self):
+  self.old.write_text(self.old.read_text()+json.dumps(self.row(self.names[8],'completed',False))+'\n')
+  with self.assertRaises(ValueError):self.call()
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,59 @@
+"""Independent diagnostic K/K_t/K_k, from published OLD17227 math spec only.
+
+No imports or execution of old/producer K helpers. Primary selection remains
+original17/calendar K_orig; these additional columns cannot admit a candidate.
+"""
+import math
+
+
+def finite(value):
+    if isinstance(value,bool) or not math.isfinite(float(value)):
+        raise ValueError('finite scalar diagnostic required')
+    return float(value)
+
+
+def r10(value):
+    return float(format(finite(value),'.10g'))
+
+
+def gaps(sharpe,ret,dd,wr):
+    sharpe,ret,dd,wr=map(finite,(sharpe,ret,dd,wr))
+    return [max(0.,(.92-sharpe)/.92),max(0.,(14.8-ret)/14.8),
+            max(0.,(abs(dd)-28.)/28.),max(0.,(52.2-wr)/52.2)]
+
+
+def point_measures(full):
+    """Use independently reconstructed mean-rounded per-paper metrics.
+
+    Old add_kal9 first serializes OLD columns to10 significant digits, then
+    calendar measure uses those lag tokens plus its freshly rounded ret_k.
+    This ordering is not replaced by a direct mean daily sum /7 years.
+    """
+    standard=gaps(full['sharpe'],full['ret252'],full['dd'],full['orig17'])
+    active=gaps(full['sharpe'],full['ret252'],full['dd'],full['active'])
+    calendar_ret=finite(full['calendar_income_legacy'])
+    calendar=[r10(standard[0]),max(0.,(14.8-calendar_ret)/14.8),
+              r10(standard[2]),r10(active[3])]
+    return {'mera':max(standard),'mera_t':max(active),'mera_k':r10(max(calendar)),
+            'lag_sharpe':standard[0],'lag_ret':standard[1],'lag_dd':standard[2],
+            'lag_wr':standard[3],'lag_wr_t':active[3]}
+
+
+def graph_values(points,complete_families):
+    """All8 family criterion applies before all three diagnostic graphs."""
+    by_name={p['name']:p for p in points}
+    if len(by_name)!=len(points):
+        raise ValueError('duplicate diagnostic point')
+    out={}
+    for p in points:
+        if not complete_families[p['family']]:
+            out[p['name']]={k:None for k in ('K','K_t','K_k')}
+            continue
+        edges=[q for q in points if q['family']==p['family'] and q['suffix']==p['suffix']
+               and ((q['x']!=p['x'])+(q['y']!=p['y'])==1)]
+        if len(edges)!=2:
+            raise ValueError('complete diagnostic graph has two neighbours')
+        measures=[point_measures(q['metrics']['full']) for q in [p,*edges]]
+        out[p['name']]={key:r10(sum(m[field] for m in measures)/3)
+                        for key,field in [('K','mera'),('K_t','mera_t'),('K_k','mera_k')]}
+    return out

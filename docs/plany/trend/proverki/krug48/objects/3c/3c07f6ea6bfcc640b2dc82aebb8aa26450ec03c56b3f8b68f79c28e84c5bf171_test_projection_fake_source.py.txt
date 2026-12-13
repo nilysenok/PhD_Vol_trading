@@ -1,0 +1,55 @@
+"""Synthetic DataFrames only: actual failed/proposed reader function ASTs."""
+import ast,hashlib,importlib.util,json,tempfile
+from pathlib import Path
+import pandas as pd
+import pytest
+HERE=Path(__file__).resolve().parent
+def reader(source,base,frame):
+    tree=ast.parse(source.read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='bounded')
+    spec=importlib.util.spec_from_file_location('std_runner46',HERE/'runner.py')
+    r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+    out=base/'derived';out.mkdir(exist_ok=True);path=out/'SYNTHETIC/daily.parquet'
+    calls=[]
+    def fake_read(path,*a,**kw):
+        calls.append(dict(kw));projection=kw.get('columns')
+        return frame.copy() if projection is None else frame.loc[:,list(projection)].copy()
+    ns=dict(Path=Path,OUT=out,BASE=base,pd=pd,real_read=fake_read,allowed_parquet={str(base/'synthetic_raw.parquet')},
+      allow_filters=r.allow_filters,stable_stat=lambda p:(0,0,0,0,0),manifest={'precount_bounded_frames':{}},hashlib=hashlib,json=json)
+    exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),ns)
+    return ns['bounded'],path,calls
+def sample(day='2020-01-03'):
+    return pd.DataFrame({'date':pd.to_datetime([day]),'ticker':['IRAO'],'pos':[0.]})
+def test_proposal_adds_clock_then_restores_exact_projection(tmp_path):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample())
+    got=fn(path,columns=['ticker'])
+    assert calls[-1]['columns']==['ticker','date'] and list(got.columns)==['ticker']
+    assert got.to_dict('list')=={'ticker':['IRAO']}
+    got=fn(path,columns=['pos','ticker']);assert list(got.columns)==['pos','ticker']
+    got=fn(path,columns=['date','ticker']);assert list(got.columns)==['date','ticker']
+    assert list(fn(path).columns)==['date','ticker','pos']
+@pytest.mark.parametrize('day',['2021-12-31','2022-01-03','NaT'])
+def test_projection_cannot_hide_future_or_missing_date(tmp_path,day):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample(day))
+    with pytest.raises(ValueError,match='missing/future'):fn(path,columns=['ticker'])
+@pytest.mark.parametrize('projection',[[],['ticker','ticker'],'ticker',[None],['']])
+def test_invalid_projection_refused_before_read(tmp_path,projection):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample())
+    with pytest.raises(ValueError,match='Unsupported derived'):fn(path,columns=projection)
+    assert not calls
+def test_unknown_requested_column_refused(tmp_path):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample())
+    with pytest.raises(KeyError):fn(path,columns=['UNKNOWN'])
+def test_missing_clock_in_actual_payload_still_refused(tmp_path):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample().drop(columns='date'))
+    with pytest.raises(KeyError):fn(path,columns=['ticker'])
+    with pytest.raises(ValueError,match='no explicit supported clock'):fn(path)
+def test_raw_projection_still_requires_clock(tmp_path):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample())
+    with pytest.raises(ValueError,match='no explicit supported clock'):
+        fn(tmp_path/'synthetic_raw.parquet',columns=['ticker'],filters=[('date','<',pd.Timestamp('2021-12-31'))])
+    assert calls[-1]['columns']==['ticker']
+def test_outside_derived_and_gate_refused(tmp_path):
+    fn,path,calls=reader(HERE/'runtime_body.py',tmp_path,sample())
+    with pytest.raises(PermissionError):fn(tmp_path/'elsewhere/daily.parquet',columns=['ticker'])
+    with pytest.raises(PermissionError):fn(path.parent/'vorota/126/daily.parquet',columns=['ticker'])
+    assert not calls

@@ -1,0 +1,13 @@
+{
+  "actual_session_id": 83623,
+  "actual_exit_code": 0,
+  "child_result": "/tmp/trend48_admit_rsi/result.json",
+  "parent_result": "/tmp/trend48_parent_numeric_recovery.json",
+  "both_sha256": "c5b1abb7fa6069dc14ff8572a0f02e5756eb87e3ef0e07519d7f4c899090eadd",
+  "byteexact": true,
+  "SOURCE_sha256": "9e42cb7f3a0c4aacd8c95eed32348cb6239f398186581c90a8e3a1a32ff8330a",
+  "PINS_sha256": "416a63d8416c24e146e53d60b8e2524484423ed1cf24422417dfb7d7f41485db",
+  "all_source1781_external12_after_exact": true,
+  "verdict": "ADMIT DEVELOPMENT ONLY",
+  "no_public_or_heldout_read": true
+}

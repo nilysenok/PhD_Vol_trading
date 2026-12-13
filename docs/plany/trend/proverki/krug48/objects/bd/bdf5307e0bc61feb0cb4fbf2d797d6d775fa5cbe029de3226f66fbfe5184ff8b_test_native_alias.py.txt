@@ -1,0 +1,27 @@
+"""Pure explicit-alias relocation contract; no native parsing or market reads."""
+import sys,copy,json,shutil
+from pathlib import Path
+sys.path.insert(0,'/tmp/trend48_admit_rsi')
+import composite48 as C
+pytest_plugins=['test_composite48']
+
+
+def test_recorded_logical_native_uses_explicit_alias_to_exact_current_point(completed,tmp_path):
+    cel,out,_=completed
+    assert C.load(cel,C.names(),C.ADDENDUM)['composite']
+    port=tmp_path/'portable_OUT';shutil.copytree(cel,port)
+    plan_path=Path(out['lineage']['recovery_plan_path']);plan=C.read(plan_path)
+    aliases=copy.deepcopy(plan['aliases'])
+    for n in C.names():aliases[str(cel/n/'daily.parquet')]=str(port/n/'daily.parquet')
+    plan['aliases']=aliases
+    plan['reference']['path']=str(port/C.BASE/'daily.parquet')
+    for n in C.names()[:8]:plan['reused_native'][n]['path']=str(port/n/'daily.parquet')
+    plan_path.write_text(json.dumps(plan,sort_keys=True))
+    out['proof_aliases']=aliases;out['lineage']['recovery_plan_sha256']=C.sha(plan_path)
+    out['lineage']['current']['ledger_path']=str(port/'attempts48_resumed.jsonl')
+    # Preserve recorded logical native_proof paths, all point to old CEL;
+    # explicit aliases bind them to exact same-hash current CEL/point files.
+    (port/'outcomes48.json').write_text(json.dumps(out,sort_keys=True))
+    census={k:v for k,v in out.items() if k!='completed'};census['status']='TERMINAL_CENSUS_UNFINALIZED'
+    (port/'terminal_census48.json').write_text(json.dumps(census,sort_keys=True))
+    assert C.load(port,C.names(),C.ADDENDUM)['composite']

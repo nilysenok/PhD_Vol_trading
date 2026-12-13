@@ -1,0 +1,32 @@
+"""Independent addendum47 expectations before changed producer partial API."""
+from ledger47 import catalogue,census
+class OwnUnitRefusal(ValueError):
+ def __init__(self,code,**origin):
+  self.code=code;self.origin=origin;super().__init__(str({'code':code,**origin}))
+
+def families(ledger,registered_names):
+ c=census(ledger,registered_names);done=set(c['completed_names']);decl=catalogue();result={}
+ for family in ('G47A','G47B','G47C'):
+  names=[n for n,f,*_ in decl if f==family];missing=[n for n in names if n not in done]
+  result[family]=dict(complete8=not missing,missing=missing,selection_state='EVALUATE_OLD_CRITERIA' if not missing else 'UNKNOWN_UNIT_INCOMPLETE_NONE',K_available=not missing)
+ return c,result
+
+def normal_closure(ledger,registered_names):
+ c,f=families(ledger,registered_names)
+ if c['unfinished'] or not c['full_grid_attempted'] or c['events']!=48:raise ValueError('not all24 native attempts terminal; no append or selection')
+ if set(registered_names)!=set(c['completed_names']):raise ValueError('registry must contain exactly actual completed, in declared order')
+ ordered=[n for n,*_ in catalogue() if n in c['completed_names']]
+ if list(registered_names)!=ordered:raise ValueError('success rows must retain declared order')
+ return c,f
+
+def verify_refusals(mk,blocked,positions,reconstruct,parse):
+ """Independent actual simulation is mandatory; producer label not evidence."""
+ out={}
+ for n in blocked:
+  try:
+   p,_=positions(mk,parse(n));reconstruct(mk,p)
+  except OwnUnitRefusal as error:
+   if not error.code or not error.origin:raise ValueError('own refusal missing provenance')
+   out[n]=dict(confirmed=True,code=error.code,origin=error.origin)
+  else:raise ValueError('Unconfirmed recorded unit-refusal '+n)
+ return out

@@ -1,0 +1,157 @@
+"""Explicit staging imports; canonical tests never default to leftover TMP."""
+import importlib
+import importlib.abc
+import importlib.util
+import os
+import hashlib,json,tempfile
+import sys
+from pathlib import Path
+ROOT=Path(os.environ.get('TREND48_TEST_ROOT',Path(__file__).resolve().parents[1])).resolve()
+SOURCE=Path(os.environ.get('TREND48_SOURCE',ROOT/'scripts/trend')).resolve()
+OVERLAY=frozenset(('cel_grid48','cel_sel48','cel_select48','cel_run48','cel_doc48',
+                  'cel_cmd48','cel_bd','cel_cmdlate','cel_sel25','cel_vorota','cel_wrt'))
+
+
+# Opt-in only for the parent-authorized toy stage, never the later genuine fullcopy.
+# Installed before loading any producer48/financial module.
+def _install_pure_guards():
+    temporary=(Path('/tmp').resolve(),Path(tempfile.gettempdir()).resolve())
+    protected=(ROOT,(ROOT.parent/'PhD_Vol_trading').resolve())
+    def protected_write(p):return any(p.is_relative_to(base) for base in protected)
+    def pathof(value):
+        if isinstance(value,(str,bytes,os.PathLike)):
+            return Path(os.fsdecode(value)).resolve()
+        return None
+    def in_temp(p):return any(p.is_relative_to(base) for base in temporary)
+    def raw_read(value):
+        p=pathof(value)
+        if p is None:return
+        if p.is_relative_to(ROOT):
+            rel=p.relative_to(ROOT)
+            if p.suffix.lower() in ('.parquet','.feather','.arrow','.npy','.npz','.h5'):
+                raise PermissionError('pure48 ROOT real dataset read denied: '+str(p))
+            if p.suffix.lower() in ('.csv','.json') and not str(rel).startswith(('docs/plany/trend/','scripts/','tests/','.claude/')):
+                raise PermissionError('pure48 ROOT market/book read denied: '+str(p))
+        elif p.suffix.lower() in ('.parquet','.feather','.arrow','.npy','.npz','.h5','.csv') and not in_temp(p):
+            raise PermissionError('pure48 external dataset read denied: '+str(p))
+    def audit(event,args):
+        if event=='open':
+            p=pathof(args[0])
+            if p is None:return
+            mode=args[1];flag=args[2] if len(args)>2 else 0
+            writing=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or (isinstance(flag,int) and bool(flag&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND)))
+            if writing and protected_write(p):raise PermissionError('pure48 ROOT write denied: '+str(p))
+            if not writing:raw_read(p)
+        elif event in ('os.remove','os.rmdir','os.mkdir','os.rename','os.replace','os.symlink','os.link'):
+            for value in args[:2]:
+                p=pathof(value)
+                if p is not None and protected_write(p):raise PermissionError('pure48 ROOT mutation denied: '+str(p))
+    sys.addaudithook(audit)
+    import pandas as pd
+    import pyarrow.parquet as pq
+    import pyarrow.dataset as ds
+    def checked(fn):
+        def call(source,*a,**kw):
+            if isinstance(source,(list,tuple)):
+                for item in source:raw_read(item)
+            else:raw_read(source)
+            return fn(source,*a,**kw)
+        return call
+    pd.read_parquet=checked(pd.read_parquet);pd.read_csv=checked(pd.read_csv)
+    for name in ('read_table','read_pandas','read_schema','read_metadata','ParquetFile','ParquetDataset'):
+        if hasattr(pq,name):setattr(pq,name,checked(getattr(pq,name)))
+    ds.dataset=checked(ds.dataset)
+    def write_target(value):
+        p=pathof(value)
+        if p is not None and protected_write(p):raise PermissionError('pure48 native ROOT write denied: '+str(p))
+    old_df_write=pd.DataFrame.to_parquet
+    def df_write(frame,path=None,*a,**kw):write_target(path);return old_df_write(frame,path,*a,**kw)
+    pd.DataFrame.to_parquet=df_write
+    def table_write(fn,key):
+        def call(table,where=None,*a,**kw):
+            target=where if where is not None else kw.get(key);write_target(target)
+            if where is None:return fn(table,*a,**kw)
+            return fn(table,where,*a,**kw)
+        return call
+    pq.write_table=table_write(pq.write_table,'where')
+    pq.write_to_dataset=table_write(pq.write_to_dataset,'root_path')
+    ds.write_dataset=table_write(ds.write_dataset,'base_dir')
+    old_writer=pq.ParquetWriter
+    def writer(where,*a,**kw):write_target(where);return old_writer(where,*a,**kw)
+    pq.ParquetWriter=writer
+    return raw_read
+PURE_READ_GUARD=_install_pure_guards() if os.environ.get('TREND48_PURE')=='1' else None
+_PIN_CHECKED=False
+
+CANONICAL_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/SOURCE12_FILES.json'
+CANONICAL_FILES_SHA='ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9'
+OWNED_SOURCE12=frozenset(name+'.py' for name in (*OVERLAY,'cel_resume48'))
+
+
+def _check_source_pins():
+    """Authenticate installed ROOT12 before imports, with no TMP default.
+
+    Canonical raw FILES is byteexact historic evidence. Its private row.source
+    paths are NOT followed in ROOT mode; row.path binds actual ROOT scripts.
+    An explicit private-source override still needs its explicit manifest SHA.
+    """
+    global _PIN_CHECKED
+    override=bool(os.environ.get('TREND48_SOURCE')) and SOURCE.resolve()!=(ROOT/'scripts/trend').resolve()
+    if not override and os.environ.get('TREND48_FILES_SHA') not in (None,CANONICAL_FILES_SHA):
+        raise ValueError('canonical ROOT source pin differs from reviewed fixture')
+    expected=os.environ.get('TREND48_FILES_SHA') if override else CANONICAL_FILES_SHA
+    if not expected:raise ValueError('explicit private12 SOURCE manifest SHA required')
+    manifest=SOURCE/'FILES.json' if override else CANONICAL_SOURCE_FILES
+    if hashlib.sha256(manifest.read_bytes()).hexdigest()!=expected:
+        raise ValueError('48 source manifest changed; explicit reviewed source pin required')
+    rows=json.loads(manifest.read_text())['rows']
+    if len(rows)!=12:raise ValueError('exact12 producer source rows required')
+    seen=set()
+    for row in rows:
+        rel=Path(row['path']);name=rel.name
+        if rel.is_absolute() or rel.parts!=('scripts','trend',name) or name not in OWNED_SOURCE12 or name in seen:
+            raise ValueError('exact12 owned canonical source paths required')
+        seen.add(name)
+        candidate=SOURCE/name if override else ROOT/rel
+        if candidate.resolve().parent!=SOURCE.resolve():raise ValueError('source symlink/path escape')
+        if override and Path(row['source']).resolve()!=candidate.resolve():raise ValueError('private source row identity differs')
+        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=row['after']:
+            raise ValueError('48 source file drift: '+name)
+    if seen!=OWNED_SOURCE12:raise ValueError('source row omitted or substituted')
+    _PIN_CHECKED=True
+
+
+class ExplicitSource(importlib.abc.MetaPathFinder):
+    def find_spec(self,name,path=None,target=None):
+        if '.' in name:return None
+        candidate=SOURCE/(name+'.py')
+        if candidate.is_file():return importlib.util.spec_from_file_location(name,candidate)
+        if name in OVERLAY or (name.startswith('cel_') and name.endswith('48')):raise ImportError('incomplete explicit48 source: '+str(candidate))
+        return None
+
+
+if os.environ.get('TREND48_SOURCE'):
+    for name in OVERLAY:
+        old=sys.modules.get(name)
+        if old is not None and Path(old.__file__).resolve().parent!=SOURCE:
+            raise RuntimeError('fresh isolated process required for48 source: '+name)
+    sys.meta_path.insert(0,ExplicitSource())
+sys.path.insert(0,str(SOURCE));sys.path.append(str(ROOT/'scripts/trend'));sys.path.append(str(ROOT/'tests'))
+
+
+def module(name):
+    _check_source_pins()
+    m=importlib.import_module(name)
+    if (name in OVERLAY or name.endswith('48')) and Path(m.__file__).resolve().parent!=SOURCE:
+        raise AssertionError('unexpected48 module source: '+name)
+    return m
+
+
+import pytest
+@pytest.fixture(scope='session',autouse=True)
+def source_frozen():
+    _check_source_pins()
+    yield
+    global _PIN_CHECKED
+    _PIN_CHECKED=False
+    _check_source_pins()

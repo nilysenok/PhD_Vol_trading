@@ -1,0 +1,38 @@
+{
+  "kind": "EXPLICIT_POST_SOURCE262A_PRE_DATA_THREE_PEER_CORRECTIONS",
+  "before_source_manifest_sha256": "262a3b9d46b4a494b62792ff47d8e4283d66963bb54dab527f2d0614c69ee093",
+  "before_source_snapshot": "/tmp/trend48_admit/before_source262a_peer_corrections",
+  "all99_before_source_files_exact": true,
+  "corrections": [
+    {
+      "code": "C_ENTRY_GATE_NEEDEDNESS",
+      "change": "Lazy C200 only flat first-event crossing eligible entry; known exits, holding and no crossing do not calculate entry mean; immutable FIRST validates full trace",
+      "RED_log_sha256": "25d10559b960c735fd78d5eebad3eeb9f1a9d2990daff57d138c88284588a794"
+    },
+    {
+      "code": "RECORDED_DIAGNOSTIC_FINITE",
+      "change": "Finite own and recorded diagnostic scalars BEFORE subtraction; NaN/Inf ordinaryerrors, never hidden by max",
+      "RED_log_sha256": "cd24ef4fec3d4438d84c3b5bc36eb3ff3af592a896c019a3d94cb2394c84b011"
+    },
+    {
+      "code": "INHERITED_CAP_TOLERANCE",
+      "change": "Only cap upper bounds1e-12->published1e-9 in affine/effective/saved/derived money; no changed metric/causal comparisons or cash normalization",
+      "RED_log_sha256": "32143758499b8d868e3b0190cd43f13f7a8e949957ddf5917c63208a1667c424"
+    }
+  ],
+  "extra_private_ownership": "money_cap48.py, recorded before coding in PEER_CORRECTIONS_SCOPE.json",
+  "money_function_whole_AST_exact_except_one_guard_constant": true,
+  "seven_ancestors_byteexact": true,
+  "strategy_parameters_targets_graph_D60_MF_known21_unchanged": true,
+  "actual_regression_check": {
+    "tool_chunk": "9925fd",
+    "exit_code": 0,
+    "old_own_cases": 62,
+    "independent_peer_cases": 7,
+    "total_passed": 69,
+    "seconds": 0.4,
+    "warnings": "one expected NumPy overflow warning in required-entry-Inf negative case"
+  },
+  "producer48_implementation_read_or_import": false,
+  "actual_PINS_markets_models_ROOT_writes": false
+}

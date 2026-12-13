@@ -1,0 +1,31 @@
+"""Independent exact recorded tokens before pandas coercion."""
+import csv,io,math
+
+def rows(text):
+ reader=csv.DictReader(io.StringIO(text))
+ if not reader.fieldnames or len(set(reader.fieldnames))!=len(reader.fieldnames):raise ValueError('duplicate/missing CSV header')
+ values=list(reader)
+ if any(None in r or None in r.values() for r in values):raise ValueError('ragged CSV')
+ return values
+
+def tokens(registry,selection,families):
+ for r in registry:
+  if r.get('admitted') not in ('True','False'):raise ValueError('actual admitted bool token')
+  fam=r['fam'].removesuffix('0')
+  for k in ('K','K_t','K_k'):
+   v=r[k]
+   if not families[fam]['complete8']:
+    if v!='':raise ValueError('unavailable K must be empty CSV token')
+   elif not math.isfinite(float(v)):raise ValueError('known K finite token')
+ for r in selection:
+  for k in ('eligible','orig_goals_met'):
+   if r.get(k) not in ('True','False'):raise ValueError('actual selection bool token')
+  if 'admitted' in r and r['admitted'] not in ('True','False'):raise ValueError('actual selection admission token')
+  # Caller passes exact name->family to avoid inferring membership from values.
+  fam=families['_name_to_family'][r['name']]
+  for k in ('K_k','K_orig_k'):
+   if k not in r:continue
+   if not families[fam]['complete8']:
+    if r[k]!='':raise ValueError('unavailable selection K must be empty')
+   elif not math.isfinite(float(r[k])):raise ValueError('known selection K finite')
+ return True

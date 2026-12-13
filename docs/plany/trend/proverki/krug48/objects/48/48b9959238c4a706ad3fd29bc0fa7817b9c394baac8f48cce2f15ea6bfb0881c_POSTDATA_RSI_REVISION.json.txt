@@ -1,0 +1,35 @@
+{
+  "kind": "EXPLICIT_NARROW_POSTDATA_RSI_EVALUATION_ORDER_REVISION_ONLY",
+  "original_SOURCE_directory": "/tmp/trend48_admit",
+  "original_SOURCE_sha256": "03d40ceb77d750076a14e14041d24d98a0fd7324209b2427072b39ddce9f3a94",
+  "original208_files_unchanged": true,
+  "new_copy_directory": "/tmp/trend48_admit_rsi",
+  "trigger": "Parent-reported actual25501 ordinary RSI range failure,9started8completed0blocked. No own raw/native financial reads performed.",
+  "public_fixture": [
+    1.0,
+    1.01,
+    1.05
+  ],
+  "old_result": 100.00000000000001,
+  "new_expected_result": 100.0,
+  "only_code_change": "finite_rsi evaluation100.*gain/(gain+loss) ->100.*(gain/(gain+loss))",
+  "states_before_sha256": "e43be110aff7aebd8c0af5db92fecb11488f95ceae268619fa14a21b3b3c8a75",
+  "states_after_sha256": "e60abbc6616821813808b606eaf8e5d9e04ba250ce1599673a3ce9913e061656",
+  "all_other208_original_files_byteexact_except_single_states_expression": true,
+  "zerozero50_UNKNOWNunits_finite_range_thresholds_clocks_unchanged": true,
+  "mixed_window_bitidentity_claimed": false,
+  "public_math_review_sha256": "1c1c32dbea9b057d5eaf3bce8f15f037a9470ae9e1d972d1e1782dbf5f574ece",
+  "actual_newcopy_RED_sha256": "0cd38cd50004a6af684debc2c1384c0cf13fbef6d089cfe6df1908b8b2056c4d",
+  "actual_GREEN": {
+    "exit_code": 0,
+    "passed": 68,
+    "own_original_cases": 62,
+    "public_ratio_cases": 6,
+    "seconds": 0.36,
+    "receipt_sha256": "5b2a33da0aef67a6106f2cf0c357d7516df68facf05fa8917a1877a53fc94170"
+  },
+  "seven_financial_ancestors_unchanged": true,
+  "recovery49event_protocol_support": "NOT added; separate protocol and parentGO required",
+  "actual_PINS_market_models_ROOT_writes": false,
+  "producer_financial_implementation_read_or_import": false
+}

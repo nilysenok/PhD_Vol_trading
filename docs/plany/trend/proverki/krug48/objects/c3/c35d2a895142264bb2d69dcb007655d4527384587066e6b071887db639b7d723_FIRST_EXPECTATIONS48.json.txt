@@ -1,0 +1,40 @@
+{
+  "kind": "INDEPENDENT_NUMERIC48_FIRST_BEFORE_PRODUCER_API_OR_IMPLEMENTATION",
+  "publication_HEAD": "882afde8420adefe58801457feb3f6ac1d269272",
+  "published_science": {
+    "docs/plany/trend/GATES48.md": "65bd60999a4ca7cfb76cf6ecf11819866ff92224af7ad91326559b287a4fe2d8",
+    "docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md": "ba6a129c10354cae4a1e468ee9dfb4a44284a33652322c180a8d72b190bbb002",
+    "docs/plany/trend/zadaniya/L81_OWNERSHIP48.md": "4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840",
+    "docs/plany/trend/proverki/science48/SCIENCE48_BODY.md": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+    "docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c"
+  },
+  "scope": "Pure independent new states/native books and explicit preserved own financial ancestors. Actual numeric adapters, market inputs and admission remain future.",
+  "pure_actual": {
+    "tool_chunk": "51dcb0",
+    "exit_code": 0,
+    "tests_passed": 24,
+    "elapsed_seconds": 0.21,
+    "models": 0,
+    "market_records_read": 0
+  },
+  "actual_counter_context": {
+    "prefix_rows": 2649,
+    "attempts": 2729,
+    "historical_cap": 127,
+    "current_gate": 127,
+    "new_actual48_trials": 0
+  },
+  "expectations": {
+    "A": "60 full valid strict-before-entry log returns; downside square ratio <=.5, allzero known.5, underflow error, qualifier once/originalrawphase; material alpha1/3,2/3 and cash vs rotate; core unchanged",
+    "B": "Closed ownH4 SMA fast10/20 slowR3/5; strict sign/equality memory, own rawphase/m snapshot, unknownflat skip/holding neededrefusal, validwindow restores",
+    "C": "Owncompleted D finite logRSI2/3, first ownH4 crossing prev>=Q current<Q; fixedSMA200/seat/WPA entryonly, observedsession5/knownseat priority, neutral50 firsteventexit, discard no catchup/reentry",
+    "weights": "Same immutable monthly top3 bothbooks, each<=3/union<=3, native hold_weight order, separate subtract-multiply-add, exact equalbook identity/endpoints fixture only, sum<=1/stock<=.5 and actualp/pp validation beforemoney",
+    "money": "Single inherited independent cm/lag/xc/div/fee after native mix, nominal17/3; no sumbook P&L or fees; oldmetrics/RF/calendar/mean17inactive0 unchanged",
+    "admission": "24declared actual attempts, Nsuccess realrows, all8dvraw per family required/fullgraph K unchanged; incompleteUNKNOWN not0; each actualblocked ownneededness proof required; genericerror abort preserving census",
+    "history": "Original127 У6 netcorrelation/day threshold unchanged; oldfloor51.882352941176464; S3h fixed; NONE/reserves valid; no forced candidate"
+  },
+  "API_read": false,
+  "producer_implementation_read": false,
+  "financial_market_or_actual_model_run": false,
+  "ROOT_writes": false
+}

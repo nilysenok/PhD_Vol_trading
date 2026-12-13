@@ -1,0 +1,209 @@
+"""Independent saved real-row aggregate/eligibility/graph/history127 audit."""
+import json,hashlib
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from ancestor_loader48 import BASE as OWN_BASE, METRICS
+TICKERS=OWN_BASE.TICKERS
+from_frame=METRICS.from_frame
+metrics=METRICS.metrics
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+RUN=Path('/tmp/trend48_run');CEL=RUN/'docs/plany/trend/cel'
+BASE='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv'
+FLOOR=BASE.replace('wpa504p50','')
+CANDIDATE=None # no fixed winner before independent audit
+from ledger48 import SPEC,name,census
+GATE_SHA=None
+REG_SHA=None
+ADDENDUM_SHA=None
+START=pd.Timestamp('2015-01-05');END=pd.Timestamp('2021-12-30');READS=[]
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _strict_flag(value):
+    if not isinstance(value,(bool,np.bool_)):raise ValueError('missing/nonboolean recorded admission flag')
+    return bool(value)
+
+
+def _calendar_token_equal(expected,stored):
+    return ('%.10g'%float(expected))==('%.10g'%float(stored))
+
+
+def read_path(path):
+    path=Path(path)
+    if '/vorota/' in str(path) or any(t in str(path).lower() for t in ('heldout','test_locked','/fwd/')):raise PermissionError('saved gate/heldout forbidden')
+    filt=[('date','>=',START),('date','<',pd.Timestamp('2021-12-31'))]
+    q=pd.read_parquet(path,filters=filt)
+    if not len(q) or pd.to_datetime(q.date).isna().any() or pd.Timestamp(q.date.max())>END or pd.Timestamp(q.date.min())<START:raise ValueError('saved bounds')
+    if q.duplicated(['date','ticker']).any() or set(q.ticker)!=set(TICKERS):raise ValueError('saved coverage/duplicates')
+    if not np.isfinite(q[['pos','g_close','g_next','cost','entries','scale']].to_numpy(float)).all():raise ValueError('saved nonfinite')
+    if not (q.scale==17/3).all():raise ValueError('fixed48/control nominal scale17/3')
+    READS.append({'path':str(path),'filters':str(filt),'min':str(q.date.min()),'max':str(q.date.max()),'sha256':sha(path)})
+    return q
+
+
+def read(n):
+    q=read_path(CEL/n/'daily.parquet')
+    from ledger48 import catalogue
+    if n in {p[0] for p in catalogue()}:
+        if (q.pos<0).any() or (q.cost<0).any() or (q.entries<0).any() or (q.pos/17>.5+1e-9).any():raise ValueError('saved48 actual long/cost/entry cap')
+        if (q.groupby('date').pos.sum()/17>1+1e-9).any():raise ValueError('saved48 actual aggregate cap')
+    return q
+
+
+def _historical_path(path):
+    """U6 consumes only actual historical exposure and net, never ticker scale."""
+    path=Path(path)
+    if '/vorota/' in str(path) or any(t in str(path).lower() for t in ('heldout','test_locked','/fwd/')):raise PermissionError('historical gate/heldout forbidden')
+    filt=[('date','>=',START),('date','<',pd.Timestamp('2021-12-31'))]
+    fields=['date','ticker','pos','g_close','cost']
+    q=pd.read_parquet(path,filters=filt,columns=fields)
+    if not len(q) or pd.to_datetime(q.date).isna().any() or pd.Timestamp(q.date.max())>END or pd.Timestamp(q.date.min())<START:raise ValueError('historical bounds')
+    if q.duplicated(['date','ticker']).any() or set(q.ticker)!=set(TICKERS):raise ValueError('historical coverage/duplicates')
+    if not np.isfinite(q[['pos','g_close','cost']].to_numpy(float)).all():raise ValueError('historical nonfinite')
+    READS.append({'path':str(path),'filters':str(filt),'columns':fields,'min':str(q.date.min()),'max':str(q.date.max()),'sha256':sha(path)})
+    return q
+
+
+def daily(q):
+    live=q.assign(live=abs(q.pos)>0).groupby('date').live.max()
+    net=(q.g_close-q.cost).groupby(q.date).sum()/17
+    return pd.DataFrame({'live':live,'net':net})
+
+
+def historical(q):
+    gate=ROOT/'docs/plany/trend/cel/vorota.csv'
+    if sha(gate)!=GATE_SHA:raise ValueError('frozen historical127 bytes changed')
+    wh=pd.read_csv(gate,usecols=['num','s4'])
+    if len(wh)!=127 or wh.num.tolist()!=list(range(1,128)):raise ValueError('current opening history changed')
+    wh=wh[wh.num<=127]
+    if len(wh)!=127:raise ValueError('historical cap127 changed')
+    unique=wh.drop_duplicates('s4');a=daily(q);out=[]
+    roots=[Path('/tmp/trend38_restored_development'),ROOT/'docs/plany/trend/cel',
+           ROOT/'docs/plany/trend/cel/otkr_razrabotka',Path('/tmp/trend38_run/docs/plany/trend/cel')]
+    for r in unique.itertuples():
+        choices=[p/r.s4/'daily.parquet' for p in roots];found=next((p for p in choices if p.exists()),None)
+        if found is None:raise FileNotFoundError('Historical development missing: '+r.s4)
+        b=daily(_historical_path(found));aa,bb=a.align(b,join='inner')
+        union=int((aa.live|bb.live).sum());overlap=float((aa.live&bb.live).sum()/union) if union else 0.
+        corr=float(np.corrcoef(aa.net,bb.net)[0,1]) if min(aa.net.std(),bb.net.std())>0 else -1.
+        out.append({'opening_first':int(r.num),'name':r.s4,'path':str(found),'common_days':overlap,'correlation':corr,'blocked':overlap>=.99 and corr>=.99})
+    return {'cap':127,'distinct':len(unique),'comparisons':out,'blocked_by':[p for p in out if p['blocked']]}
+
+
+def audit(rate):
+    prior=(ROOT/'docs/plany/trend/cel/reestr.csv').read_bytes();after=(CEL/'reestr.csv').read_bytes()
+    if sha(ROOT/'docs/plany/trend/cel/reestr.csv')!=REG_SHA or not after.startswith(prior):raise ValueError('registry prefix changed')
+    df=pd.read_csv(CEL/'reestr.csv',float_precision='round_trip');own=df[df.krug==48]
+    if len(df)!=2649+len(own) or own.num.tolist()!=list(range(2650,2650+len(own))):raise ValueError('real success registry count')
+    import outcome48
+    outcome=outcome48.read(CEL,own.name.tolist(),ADDENDUM_SHA)
+    from csv_guard48 import rows as csv_rows,tokens
+    all_desc=[(name(f,x,y,s),f) for s in ('+dv','') for f,(xx,yy) in SPEC.items() for x in xx for y in yy]
+    token_families={**outcome['families'],'_name_to_family':dict(all_desc)}
+    tokens([r for r in csv_rows((CEL/'reestr.csv').read_text()) if r['krug']=='48'],csv_rows((CEL/'selection48.csv').read_text()),token_families)
+    expected=[(name(f,x,y,s),f,x,y,s) for s in ('+dv','') for f,(xx,yy) in SPEC.items() for x in xx for y in yy]
+    expected=[p for p in expected if p[0] in own.name.tolist()]
+    if own.name.tolist()!=[p[0] for p in expected]:raise ValueError('descriptor grid/order')
+    stats=json.loads((CEL/'vol_krug48.json').read_text())
+    if set(stats)!=set(own.name):raise ValueError('book stats coverage')
+    for _,row in own.iterrows():
+        st=stats[row['name']]
+        _,family,x,y,suffix=next(p for p in expected if p[0]==row['name'])
+        alpha=x/3 if family=='G48A' else .5
+        if type(st['book_count']) is not int or st['book_count']!=2 or st['book_weights']!=[1-alpha,alpha]:raise ValueError('book composition metadata')
+        if st['shared_monthly_top3'] is not True:raise ValueError('not one shared monthly top3')
+        if st['nominal_legacy_scale']!=17/3 or len(st['maxn_by_book'])!=2 or any(type(v) is not int or v<0 or v>3 for v in st['maxn_by_book']):raise ValueError('book seats/scale')
+        if type(st['maxn']) is not int or not 0<=st['maxn']<=3:raise ValueError('union48 must be <=3, never47A union6')
+        if not isinstance(st['book_detail'],list) or len(st['book_detail'])!=2:raise ValueError('two honest book details')
+        for field in ('desired_weight_max','desired_weight_sum_max','actual_bar_weight_max','actual_bar_weight_sum_max','actual_pp_weight_max','actual_pp_weight_sum_max'):
+            v=st[field]
+            if isinstance(v,bool) or not np.isfinite(float(v)) or v<0 or v>(.5 if field.endswith('_max') and 'sum' not in field else 1)+1e-12:raise ValueError('book cap finite metadata '+field)
+    side=pd.read_csv(CEL/'selection48.csv',float_precision='round_trip',keep_default_na=False)
+    if len(side)!=len(own) or set(side.name)!=set(own.name):raise ValueError('sidecar coverage')
+    floor_q=read(FLOOR);floor=metrics(from_frame(floor_q),rate)['orig17']
+    if floor!=51.882352941176464:raise ValueError('admission floor changed')
+    base=read(BASE);comparison=metrics(from_frame(base),rate)['orig17']
+    ctrl=json.loads((CEL/'control48.json').read_text())
+    if ctrl['wr_orig']!=floor or ctrl['comparison_wr_orig']!=comparison or ctrl['sha256']!=sha(CEL/FLOOR/'daily.parquet') or ctrl['comparison_sha256']!=sha(CEL/BASE/'daily.parquet'):raise ValueError('control metadata mismatch')
+    details=[];error=0.
+    for n,f,x,y,suffix in expected:
+        r=own[own.name==n].iloc[0];sc=side[side.name==n].iloc[0];q=read(n);series=from_frame(q)
+        for col in ('sharpe','ret_k','dd','wr','wr_t','sharpe_next','sharpe_h1','sharpe_h2'):
+            if not np.isfinite(float(r[col])):raise ValueError('nonfinite recorded statistic '+n+' '+col)
+        for col in ('wr_orig','wr_t','mera_orig_k','lag_sharpe','lag_ret_calendar','lag_dd','lag_wr_orig'):
+            if not np.isfinite(float(sc[col])):raise ValueError('nonfinite recorded sidecar '+n+' '+col)
+        if r.fam!=(f if suffix else f+'0'):raise ValueError('raw/dv family mismatch')
+        vals={k:metrics(series,rate,k) for k in ('full','h1','h2')};v=vals['full'];nxt=metrics(series,rate,'full','next')
+        for key,col in [('full','sharpe'),('h1','sharpe_h1'),('h2','sharpe_h2')]:
+            if vals[key]['sharpe']!=float(r[col]):raise ValueError('saved aggregate Sharpe mismatch '+n+' '+key)
+        if nxt['sharpe']!=r.sharpe_next:raise ValueError('saved next Sharpe mismatch '+n)
+        if not _calendar_token_equal(v['calendar_income_legacy'],r.ret_k):raise ValueError('saved ret_k serialization token mismatch '+n)
+        for key,col in [('orig17','wr'),('active','wr_t'),('calendar_income_legacy','ret_k'),('dd','dd')]:
+            error=max(error,abs(v[key]-float(r[col])))
+        cols=['date','ticker','pos','g_close','cost'];aa=q[cols].sort_values(['date','ticker']).reset_index(drop=True);bb=base[cols].sort_values(['date','ticker']).reset_index(drop=True)
+        dup=all(np.array_equal(aa[k],bb[k]) for k in cols)
+        lag=[max(0.,(.92-v['sharpe'])/.92),max(0.,(14.8-v['calendar_income_legacy'])/14.8),max(0.,(abs(v['dd'])-28)/28),max(0.,(52.2-v['orig17'])/52.2)]
+        admitted=bool(min(vals[k]['sharpe'] for k in vals)>0 and nxt['sharpe']>=.5*v['sharpe'])
+        family_complete=outcome['families'][f]['complete8']
+        if sc.family_eligibility!=('complete' if family_complete else 'UNKNOWN/unit-incomplete'):raise ValueError('recorded family completeness')
+        eligible=bool(family_complete and admitted and min(vals[k]['sharpe'] for k in vals)>=.92 and v['calendar_income_legacy']>=14.8 and v['orig17']>=floor and not dup)
+        if admitted!=_strict_flag(r.admitted) or eligible!=_strict_flag(sc.eligible) or _strict_flag(sc.orig_goals_met)!=(max(lag)==0):raise ValueError('saved eligibility mismatch '+n)
+        for col,val in [('wr_orig',v['orig17']),('wr_t',v['active']),('mera_orig_k',max(lag)),('lag_sharpe',lag[0]),('lag_ret_calendar',lag[1]),('lag_dd',lag[2]),('lag_wr_orig',lag[3])]:error=max(error,abs(float(sc[col])-val))
+        details.append({'name':n,'family':f,'x':x,'y':y,'suffix':suffix,'num':int(r.num),'metrics':vals,'next_metrics':nxt,'lags':lag,'measure':max(lag),'eligible':eligible,'exact_base_duplicate':dup})
+    for p in details:
+        edges=[a for a in details if a['family']==p['family'] and a['suffix']==p['suffix'] and ((a['x']!=p['x'])+(a['y']!=p['y'])==1)]
+        if not outcome['families'][p['family']]['complete8']:
+            p['neighbours']=[name(p['family'],x,y,p['suffix']) for x in SPEC[p['family']][0] for y in SPEC[p['family']][1] if ((x!=p['x'])+(y!=p['y'])==1)]
+            p['K']=None
+            if not (side[side.name==p['name']].iloc[0].K_orig_k=='' or pd.isna(side[side.name==p['name']].iloc[0].K_orig_k)):raise ValueError('incomplete graph K must remain unavailable')
+            rr=own[own.name==p['name']].iloc[0]
+            if any(not pd.isna(rr[k]) for k in ('K','K_t','K_k')):raise ValueError('incomplete standard K must remain unavailable')
+            continue
+        if len(edges)!=2:raise ValueError('complete2x2 graph degree')
+        p['neighbours']=[a['name'] for a in edges];p['K']=float(np.mean([p['measure']]+[a['measure'] for a in edges]))
+        sc=side[side.name==p['name']].iloc[0];rr=own[own.name==p['name']].iloc[0]
+        if not np.isfinite(float(sc.K_orig_k)) or any(not np.isfinite(float(rr[k])) for k in ('K','K_t','K_k')):raise ValueError('known complete graph K must be finite')
+        error=max(error,abs(float(sc.K_orig_k)-p['K']))
+    if error>=1e-8:raise ValueError('aggregate/sidecar mismatch '+str(error))
+    ordered={};overlaps={};selected={}
+    from legacy_K48 import point_measures,graph_values,r10
+    standard_K=graph_values(details,{f:v['complete8'] for f,v in outcome['families'].items()})
+    for p in details:
+        row=own[own.name==p['name']].iloc[0]
+        diagnostic=standard_K[p['name']]
+        if outcome['families'][p['family']]['complete8']:
+            for key,expected_value in diagnostic.items():
+                if isinstance(row[key],(bool,np.bool_)) or not np.isfinite(float(row[key])) or not np.isfinite(float(expected_value)):raise ValueError('nonfinite recorded/own standard K '+key)
+                error=max(error,abs(float(row[key])-expected_value))
+            if 'K_k' in side.columns:
+                stored=side[side.name==p['name']].iloc[0].K_k
+                if isinstance(stored,(bool,np.bool_)) or not np.isfinite(float(stored)) or not np.isfinite(float(diagnostic['K_k'])):raise ValueError('nonfinite recorded/own side K_k')
+                error=max(error,abs(float(stored)-diagnostic['K_k']))
+        measures=point_measures(p['metrics']['full'])
+        for key,expected_value in measures.items():
+            if isinstance(row[key],(bool,np.bool_)) or not np.isfinite(float(row[key])) or not np.isfinite(float(expected_value)):raise ValueError('nonfinite recorded/own diagnostic '+key)
+            error=max(error,abs(float(row[key])-r10(expected_value)))
+        p['standard_K_diagnostics']=diagnostic
+    if error>=1e-8:raise ValueError('standard K diagnostics mismatch '+str(error))
+    for f in SPEC:
+        choices=[p for p in details if p['family']==f and p['suffix']=='+dv' and p['eligible']];queue=[]
+        while choices:
+            low=min(p['K'] for p in choices);ties=[p for p in choices if p['K']==low or p['K']-low<.005]
+            # Within a family all new descriptors have identical complexity.
+            chosen=min(ties,key=lambda p:(-p['metrics']['full']['sharpe'],p['num']));queue.append(chosen);choices.remove(chosen)
+        ordered[f]=[p['name'] for p in queue]
+        for p in queue:
+            ov=historical(read(p['name']));overlaps[p['name']]=ov
+            if not ov['blocked_by']:selected[f]=p;break
+    # Ordered reserves/none are returned; no guessed candidate is forced.
+    ledger=[json.loads(line) for line in (CEL/'attempts48.jsonl').read_text().splitlines()]
+    if len(ledger)!=48 or [r['status'] for r in ledger[::2]]!=['started']*24 or [r['point_name'] for r in ledger[::2]]!=[p[0] for p in [(name(f,x,y,s),) for s in ('+dv','') for f,(xx,yy) in SPEC.items() for x in xx for y in yy]]:raise ValueError('all24 attempt chronology/count')
+    ledger_census=census(ledger,own.name.tolist())
+    if ledger_census['unfinished'] or not ledger_census['full_grid_attempted']:raise ValueError('unfinished native48 no selection')
+    family_selection={f:{'selected':selected[f]['name'] if f in selected else None,'reason':'selected' if f in selected else ('UNKNOWN/unit-incomplete' if not outcome['families'][f]['complete8'] else 'no eligible distinct candidate/reserve')} for f in SPEC}
+    return {'family_selection':family_selection,'ledger_census':ledger_census,'prefix_exact':True,'registry_previous':2649,'registry_total':len(df),'new_rows':len(own),'saved_own_barsim24':False,'book_stats':stats,
+            'control_orig17':floor,'comparison_C02_orig17':comparison,'sidecar_max_abs_error':error,'points':details,
+            'ordered_dv_before_overlap':ordered,'overlap':overlaps,'selected':selected,'ledger_started':ledger_census['actual_started_distinct'],'ledger_completed':ledger_census['completed_distinct'],'outcome':outcome,'reads':READS}

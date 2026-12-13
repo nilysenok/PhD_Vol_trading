@@ -1,0 +1,25 @@
+{
+  "status": "INDEPENDENT_FIRST48_FROZEN_BEFORE_API_PENDING_PARENT_ACK",
+  "publication_HEAD": "882afde8420adefe58801457feb3f6ac1d269272",
+  "files": {
+    "own48_states.py": "192741fa59c54a1ee2bbd0cc301ecccf570b32ceca872fef5a66d5cf02466e11",
+    "test_first48.py": "3588f3bd9fea2498e634c6311f548c43ab1ce7d6b4e2a742ddd56d86258b0ee5",
+    "FIRST_PLAN.md": "fbd849bbacd94d932883dcf64870f4b18314b907768845ce78c02504bc4289f7",
+    "ANCESTORS.json": "08422fb63079dd2f6674fd43cc0f7544002e76ac726690180f5c97821d0d5588",
+    "FIRST_EXPECTATIONS48.json": "c35d2a895142264bb2d69dcb007655d4527384587066e6b071887db639b7d723",
+    "ancestors/own45_core.py": "0c5067831d50ada308f9e3858bfc4ea345009022b86a215f3bf31534ddfb5225",
+    "ancestors/own47_metrics.py": "ca63d702703c5cd40f1d2e5b8ba8cde85453374a0e8568df5d7cd500a8f288f4",
+    "ancestors/own47_components.py": "45da94583ebcd25febed96c2782060143bb612c134f09afb832ca34c402d78d4",
+    "ancestors/own47_states.py": "a3b4ff88d7e756149a7d2fa96dcf775317e31f11ebbafaf0e3188245e9f2ffa3",
+    "ancestors/own47_core.py": "444eb07a8193eff1723a6ddb843877771ac0747550c7a6ab13ffc4e2c5cbf445",
+    "ancestors/own46_features.py": "f3705ae7d80ff1634d97c8a1b98986989eea4ff298350b945253cfcd083c27f6",
+    "ancestors/addendum47.py": "29b8be2284be4e16fd7a74a7ed1591d48a8250a09a09680622a6c2e3e0d79504"
+  },
+  "actual_pure_checks": "24 passed0.21s; whole rawbytes source compile/AST pass",
+  "producer_API_and_implementation_read": false,
+  "actual_input_freeze": false,
+  "actual_market_reads": false,
+  "actual_financial_models": 0,
+  "ROOT_writes": 0,
+  "next": "Independent peer/parent ACK before API exchange; saved/freeze/numeric real data adapters remain unimplemented pending actual contract and GO."
+}

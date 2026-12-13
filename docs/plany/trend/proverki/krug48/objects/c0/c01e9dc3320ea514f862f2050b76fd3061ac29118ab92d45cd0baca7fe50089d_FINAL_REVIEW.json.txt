@@ -1,0 +1,30 @@
+{
+  "status": "PASS_BOTH_INDEPENDENT_ENGINEERING_FIRST_BEFORE_CHANGED_RECOVERY_API",
+  "protocol_sha256": "51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de",
+  "canonical_protocol_HEAD": "8afe3bb0e43ce2e7737f1156d475194378d3105a",
+  "tester_original_preserved_sha256": "4871199e57f0e42dd37cd5981fc7da963f068c16f5f37d24c3e82045ed1206c5",
+  "tester_clock_revision_sha256": "8839a5844133b4b187af319745cfbb47da482365a5c59622b113538e61b4b0a0",
+  "own_numeric_engineering_FIRST_sha256": "50deb8b7e2fc42355189677637f5b507f1746f6f96e013a6c202f772dc9ed984",
+  "actual_combined_pure_passed": 53,
+  "actual_combined_pure_seconds": 0.14,
+  "actual_log_sha256": "3c9e76e2484212a2907e181846441fd78daed0fe48ccfec0bc548b0780028df2",
+  "tester_own_cases": 39,
+  "numeric_own_cases": 14,
+  "clock_revision_scope": "Only check_wides: restore unchanged full-source native lower-bound contract; require exact daily-midnight values before cast; D/ns/mixed midnight accepted; upper strictly before2021-12-31/order/mask/finite/scale unchanged. Evaluation window unchanged.",
+  "expectations": [
+    "17immutable oldevents+32new=49physical;25actualstarts/24distinct/2754 aftercomplete",
+    "old ninth remains failed unfinished; no fabricated prefix and16ordered realremaining",
+    "saved8 require hashes+realinput identity+unchangedusedcode graph; no name-only trust",
+    "R13wides13/wides_on/native_save denied8; Mmoney deniedreuse afterseparate legacywarmup",
+    "partial newfailure actualcounter notprojected25; global selection refused",
+    "all8 genuine dvraw per family; incomplete K absent notzero; typed neededness mustlater befinanciallyreproduced",
+    "resolvedcopies/sourcealiases and strict native clock/finite/fixedscale guards"
+  ],
+  "raw_producer_recovery_API_read": false,
+  "producer_recovery_implementation_read": false,
+  "actual_native_or_market_data_read": false,
+  "actual_models": 0,
+  "ROOT_writes": 0,
+  "recovery_code_or_model_GO": false,
+  "scope_note": "Abstract FIRST fixtures; no claim that toy typedrefusal records prove actual financial neededness. API mapper/bridge/recovery implementation and actual audit follow separate authorization."
+}

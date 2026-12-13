@@ -1,0 +1,86 @@
+"""Exclusive stdlib metadata freeze after authentic native48; no financial reads."""
+import argparse,csv,hashlib,io,json,subprocess
+from pathlib import Path
+from ledger48 import catalogue,census
+HERE=Path(__file__).resolve().parent;ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+PRECOUNT=Path('/tmp/trend43_precount/result/result.json')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def csvr(p):return list(csv.DictReader(io.StringIO(Path(p).read_text())))
+def stat(p):
+ s=Path(p).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+def actual_bool(x):
+ if type(x) is not bool:raise ValueError('actual bool required')
+ return x
+
+def authenticate_source(expected):
+ source=HERE/'SOURCE_MANIFEST.json'
+ if sha(source)!=expected:raise ValueError('independent source manifest drift BEFORE IO')
+ doc=read(source)
+ if doc['FIRST_revised_sha256']!='da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22':raise ValueError('immutable independent FIRST lineage')
+ for rel,h in doc['files'].items():
+  path=(HERE/rel).resolve()
+  if not path.is_relative_to(HERE.resolve()) or sha(path)!=h:raise ValueError('independent source drift BEFORE IO '+rel)
+ for path,h in doc['external_files'].items():
+  if sha(path)!=h:raise ValueError('API/spec source drift BEFORE IO '+path)
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');p.add_argument('--source-manifest-sha',required=True);p.add_argument('--runtime-manifest',type=Path,required=True);p.add_argument('--runtime-sha',required=True);p.add_argument('--terminal',type=Path,required=True);p.add_argument('--terminal-sha',required=True);p.add_argument('--output-root',type=Path,required=True);p.add_argument('--expected-head',required=True);p.add_argument('--allow-failed-no-selection',action='store_true');a=p.parse_args()
+ if not a.go:raise PermissionError('separate parent metadata GO required')
+ authenticate_source(a.source_manifest_sha)
+ if (HERE/'PINS.json').exists():raise FileExistsError('PINS already exists')
+ run=a.output_root.resolve()
+ if not run.is_relative_to(Path('/tmp').resolve()):raise ValueError('isolated TMP data root required')
+ if sha(a.runtime_manifest)!=a.runtime_sha or sha(a.terminal)!=a.terminal_sha:raise ValueError('authentic actual metadata SHA required')
+ mf=read(a.runtime_manifest);term=read(a.terminal)
+ if mf.get('kind')=='RECOVERY48_RUNTIME_MANIFEST_V1':
+  from composite48 import freeze
+  return freeze(a,HERE,ROOT,PRECOUNT)
+ if mf['cap48']!=127 or mf['prefix_rows']!=2649 or mf['baseline_attempts']!=2729:raise ValueError('historical count contract')
+ if mf['declared_descriptors']!=[x[0] for x in catalogue()]:raise ValueError('declared grid')
+ if term['stage']!='run24' or not actual_bool(term['frozen_before_after_exact']) or term['runtime_manifest_sha256']!=a.runtime_sha:raise ValueError('actual native runtime terminal')
+ if term['source48_patch_sha256']!=mf['source48_patch_sha256']:raise ValueError('source patch drift')
+ completed=actual_bool(term['completed'])
+ for path,h in mf['frozen'].items():
+  if sha(path)!=h:raise ValueError('frozen runtime source/input drift '+path)
+ if {p:stat(p) for p in mf['precount_input_stat_after']}!=mf['precount_input_stat_after']:raise ValueError('input stat drift')
+ head=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+ if head!=a.expected_head:raise ValueError('actual expected HEAD drift')
+ cel=run/'docs/plany/trend/cel';reg=ROOT/'docs/plany/trend/cel/reestr.csv';gate=ROOT/'docs/plany/trend/cel/vorota.csv'
+ gates=csvr(gate);prefix=reg.read_bytes()
+ if len(csvr(reg))!=2649 or sha(reg)!=mf['prefix_sha256'] or len(gates)!=127 or [int(r['num']) for r in gates]!=list(range(1,128)):raise ValueError('current127/prefix2649 changed')
+ outputreg=cel/'reestr.csv';registered=[]
+ if outputreg.exists():
+  if not outputreg.read_bytes().startswith(prefix):raise ValueError('saved registry prefix')
+  registered=[r['name'] for r in csvr(outputreg) if int(r['krug'])==48]
+ ledger=cel/'attempts48.jsonl';lc=census([json.loads(x) for x in ledger.read_text().splitlines() if x.strip()],registered)
+ addendum=ROOT/'docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md';addendum_sha=sha(addendum)
+ normal=False
+ if completed:
+  import outcome48
+  outcome=outcome48.read(cel,registered,addendum_sha);normal=True
+  native=read(run/'native_outcome48.json')
+  outcome48.native_bind(native,cel,registered,outcome)
+  result=read(run/'result.json')
+  if any(type(result.get(k)) is not int for k in ('rows','cap48','declared24','started24','completed_points','blocked_count','valid_rows')):raise ValueError('runtime counts must be actual ints')
+  if result['native_outcome']!=native or result['declared24']!=24 or result['started24']!=24 or result['completed_points']!=len(registered) or result['valid_rows']!=len(registered) or result['blocked_count']!=lc['blocked_distinct']:raise ValueError('runtime result outcome binding')
+  if result['rows']!=len(registered) or result['cap48']!=127 or not actual_bool(result['source_unchanged']) or not actual_bool(result['market_fingerprint_unchanged']) or result['unit_policy']!='44.1-pairwise-used-scalar-v1':raise ValueError('native finalized result contract')
+ else:
+  if not a.allow_failed_no_selection:raise ValueError('failed actual native: explicit no-selection metadata GO required')
+  if registered:raise ValueError('unrelated failed stage cannot append success registry')
+ paths=list((ROOT/'scripts/trend').glob('*.py'))+list(HERE.rglob('*.py'))+[a.runtime_manifest,a.terminal,reg,gate,ledger,addendum,PRECOUNT]
+ paths+=list(HERE.glob('*.json'))
+ paths+=list(HERE.glob('*.md'))
+ paths+=[HERE/rel for rel in read(HERE/'SOURCE_MANIFEST.json')['files']]
+ paths+=[Path(p) for p in read(HERE/'SOURCE_MANIFEST.json')['external_files']]
+ paths+=[Path(p) for p in mf['frozen']]
+ paths+=list(cel.glob('*.json'))+list(cel.glob('*.csv'))+list(cel.glob('*/daily.parquet'))
+ paths+=[run/'native_outcome48.json'] if (run/'native_outcome48.json').exists() else []
+ paths+=[run/'result.json'] if (run/'result.json').exists() else []
+ paths+=[ROOT/'docs/plany/trend'/n for n in ('CEL_KARTOCHKA.md','GATES48.md','zadaniya/L81_cel_krug48.md','zadaniya/L81_INDEPENDENT_SPEC48.md')]
+ for name in lc['completed_names']:
+  if not (cel/name/'daily.parquet').is_file():raise ValueError('completed receipt missing saved native '+name)
+ pins=dict(status='Actual normal engineering48: all24 terminal; successes/blocked explicit' if normal else 'Actual failed native48: NO NUMERIC SELECTION',native_status='NORMAL_FINALIZED' if normal else 'FAILED_NO_SELECTION',output_root=str(run),historical_cap=127,current_gate_preservation=127,actual_head=head,ledger_census=lc,gate_sha256=sha(gate),registry_sha256=sha(reg),runtime_manifest_sha256=a.runtime_sha,terminal_sha256=a.terminal_sha,addendum_sha256=addendum_sha,native_outcome_sha256=sha(run/'native_outcome48.json') if normal else None,files={str(p.resolve()):sha(p) for p in paths},input_stats=mf['precount_input_stat_after'])
+ with (HERE/'PINS.json').open('x') as out:out.write(json.dumps(pins,indent=2)+'\n')
+ print('actual native metadata freeze',sha(HERE/'PINS.json'))
+if __name__=='__main__':main()

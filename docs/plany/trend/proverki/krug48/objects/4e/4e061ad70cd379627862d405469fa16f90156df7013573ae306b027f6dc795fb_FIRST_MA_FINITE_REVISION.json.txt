@@ -1,0 +1,25 @@
+{
+  "kind": "FIRST48_PRE_API_MA_FINITE_INTERMEDIATE_CORRECTION",
+  "original_first_manifest_sha256": "21f3f02c50808aa2022140d16ccf24fc7ccd4435079962b7f71f29541352108a",
+  "original_snapshot_directory": "/tmp/trend48_admit/before_ma_finite_21f3",
+  "original_sources_expectations_and7ancestors_preserved": true,
+  "defect": "Finite huge input closes can overflow numpy MA summation; F/S Inf comparison yielded fake knownflat. Required ordinary computationerror, never UNKNOWN/unitrefusal.",
+  "source_before_sha256": "192741fa59c54a1ee2bbd0cc301ecccf570b32ceca872fef5a66d5cf02466e11",
+  "source_after_sha256": "7dde387f09b7aa820e2e7f2316976d2c9a4c872e473584fd4ab470defa2a9f68",
+  "only_source_change": "Two-line finite F/S check before comparisons",
+  "pure_RED": {
+    "author_red_sha256": "c3153323bd4eca6ecc698c81d1973c1b804737747f5866e8fef638e03b1c9d6a",
+    "independent_repeat_red_sha256": "c3153323bd4eca6ecc698c81d1973c1b804737747f5866e8fef638e03b1c9d6a",
+    "negative_failed_before": true,
+    "validflat_positive_before": true
+  },
+  "pure_GREEN": {
+    "tool_chunk": "fdef8b",
+    "exit_code": 0,
+    "own25_plus_same_peer2": 27,
+    "elapsed_seconds": 0.24
+  },
+  "producer_API_or_implementation_read": false,
+  "actual_data_pins_models_ROOT_writes": false,
+  "science_parameters_targets_financial_ancestors_unchanged": true
+}

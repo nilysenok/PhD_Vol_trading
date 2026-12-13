@@ -1,0 +1,40 @@
+"""Independent exact recorded refusal validation and own neededness comparison."""
+import json,math,hashlib
+from addendum47 import OwnUnitRefusal
+CODES={'voter_exit_unknown','unpriceable_actual_carry'}
+def validate_record(r):
+ if not isinstance(r,dict) or set(r)!= {'code','needed','evidence'} or r['code'] not in CODES or r['needed'] is not True:raise ValueError('specific needed refusal record required')
+ e=r['evidence']
+ if not isinstance(e,dict) or not isinstance(e.get('ticker'),str):raise ValueError('refusal context')
+ if r['code']=='voter_exit_unknown':
+  if type(e.get('bar_index')) is not int or e['bar_index']<0 or type(e.get('decision_key')) is not int or not isinstance(e.get('decision_day'),str) or e.get('was_holding') is not True:raise ValueError('voter context')
+  votes=e.get('votes')
+  if not isinstance(votes,list) or len(votes)!=3 or any(type(v) is not int or v not in (-1,0,1) for v in votes) or 1 in votes or -1 not in votes:raise ValueError('not needed unknown exit')
+ else:
+  if not isinstance(e.get('issues'),list) or not e['issues']:raise ValueError('empty actual carry')
+  for x in e['issues']:
+   if x.get('ticker')!=e['ticker'] or x.get('leg') not in ('close','next_gap','next_intrabar') or type(x.get('bar_index')) is not int or x['bar_index']<0:raise ValueError('actual cash context')
+   if isinstance(x.get('exposure'),bool) or not isinstance(x.get('exposure'),(int,float)) or not math.isfinite(x['exposure']) or x['exposure']==0:raise ValueError('actual carry exposure')
+   if any(not isinstance(x.get(k),str) or not x[k] for k in ('day','left_day','right_day','reason')):raise ValueError('cash clocks/reason')
+ return r
+
+def compare_needed(record,error):
+ validate_record(record)
+ if not isinstance(error,OwnUnitRefusal) or error.code!=record['code']:raise ValueError('own typed refusal mismatch')
+ e=record['evidence'];own=error.origin
+ if error.code=='voter_exit_unknown':
+  if any(own.get(k)!=e[k] for k in ('ticker','bar_index','votes','was_holding','decision_key','decision_day')):raise ValueError('own voter state/provenance mismatch')
+ else:
+  if own.get('ticker')!=e['ticker']:raise ValueError('own cash ticker mismatch')
+  def identity(x):return tuple(x[k] for k in ('ticker','leg','bar_index','day','left_day','right_day','exposure'))
+  if {identity(x) for x in own['issues']}!={identity(x) for x in e['issues']}:raise ValueError('own held cash comparison/provenance mismatch')
+ return dict(own_refusal_confirmed=True,code=error.code,own_state_and_comparison=own,recorded=record,recorded_refusal_canonical_sha256=hashlib.sha256(json.dumps(record,sort_keys=True).encode()).hexdigest())
+
+def reproduce(market,records,positions,reconstruct,parse):
+ out={}
+ for name,record in records.items():
+  validate_record(record)
+  try:p,_=positions(market(name),parse(name));reconstruct(market(name),p)
+  except OwnUnitRefusal as error:out[name]=compare_needed(record,error)
+  else:raise ValueError('recorded blocked name not independently needed: '+name)
+ return out

@@ -1,0 +1,221 @@
+"""Independent pure expectations fixed before any producer48 API/implementation."""
+import importlib.util
+import math
+from pathlib import Path
+from types import SimpleNamespace
+import numpy as np
+import pytest
+import own48_states as S
+
+
+def known(*args):
+    return np.ones(len(args[-1]) if np.ndim(args[-1]) else len(args[0]), bool)
+
+
+def books():
+    signals = np.zeros((1, 17), bool)
+    signals[0, :3] = True
+    mult = np.ones((1, 17))
+    allowed = np.ones((1, 17), bool)
+    first = S.native_book(signals, mult, [[0, 1, 2]], allowed)
+    q = np.zeros((1, 17), bool)
+    q[0, 0] = True
+    rotate = S.native_book(signals & q, mult, [[0, 1, 2]], allowed)
+    return first, first*q, rotate
+
+
+@pytest.mark.parametrize('alpha,cash,expected', [
+    (1/3, False, [7/18, 2/9, 2/9]),
+    (2/3, False, [4/9, 1/9, 1/9]),
+    (1/3, True, [1/3, 2/9, 2/9]),
+    (2/3, True, [1/3, 1/9, 1/9]),
+])
+def test_material_cash_and_rotate_known_fractions(alpha, cash, expected):
+    a, c, r = books()
+    out = S.native_affine(a, c if cash else r, alpha)
+    np.testing.assert_allclose(out[0, :3]/17, expected, rtol=0, atol=1e-16)
+    assert out.sum()/17 <= 1 and out.max()/17 <= .5
+
+
+def test_exact_native_identity_and_endpoints_have_no_roundtrip():
+    a, _, b = books()
+    for alpha in (1/3, 2/3, .5):
+        assert np.array_equal(S.native_affine(a, a, alpha), a)
+    assert ((1-1/3)*(17/3)+(1/3)*(17/3)) != 17/3
+    assert np.array_equal(S.native_affine(a, b, 0, True), a)
+    assert np.array_equal(S.native_affine(a, b, 1, True), b)
+    assert 8.5 + (17/6-8.5) != 17/6
+    with pytest.raises(ValueError):
+        S.native_affine(a, b, 1)
+
+
+def test_downside_fullhistory_and_unknown_are_not_zero():
+    assert S.downside(np.zeros(60), [True]*60) == .5
+    assert S.downside([.02, -.02]+[0]*58, [True]*60) == .5
+    assert S.downside(np.zeros(59), [True]*59) is None
+    assert S.downside(np.zeros(60), [False]+[True]*59) is None
+    with pytest.raises(ValueError, match='underflow'):
+        S.downside([1e-200]+[0]*59, [True]*60)
+    with pytest.raises(ValueError):
+        S.downside([float('nan')]+[0]*59, [True]*60)
+
+
+def test_original_phase_qualifier_is_snapshotted_once():
+    calls = []
+    def at_entry(i):
+        calls.append(i)
+        return .7 if i == 1 else .2
+    out = S.quality_phases([False, True, True, True, False, True], at_entry)
+    assert out.tolist() == [False, False, False, False, False, True]
+    assert calls == [1, 5]
+
+
+def test_closed_h4_sma_continuous_state_known_answer():
+    c = [4, 3, 2, 1, 2, 3, 4, 5, 4, 3]
+    got = S.moving_average_phase(c, 2, 2, known)
+    assert got.tolist() == [0, 0, 0, 0, 0, 1, 1, 1, 1, 0]
+    prefix = S.moving_average_phase(c[:7], 2, 2, known)
+    assert np.array_equal(prefix, got[:7])
+    reset = S.moving_average_phase(c[5:], 2, 2, known)
+    assert not np.array_equal(reset, got[5:])
+
+
+def test_ma_unknown_equality_and_known_recovery():
+    def unit(i, ids):
+        return np.full(len(ids), i != 3, bool)
+    assert S.moving_average_phase([2]*6, 2, 2, unit).tolist() == [0, 0, 0, -1, -1, -1]
+    assert S.moving_average_phase([2, 2, 2, 2, 4, 5], 2, 2, unit)[-1] == 1
+    assert S.moving_average_phase([2, 2, 2, 2, 1, 1], 2, 2, unit)[-1] == 0
+
+
+def test_ma_holding_unknown_is_a_needed_refusal_not_flat():
+    def unit(i, ids):
+        return np.full(len(ids), i != 6, bool)
+    with pytest.raises(S.NeededUnitRefusal) as error:
+        S.moving_average_phase([4, 3, 2, 1, 2, 3, 4], 2, 2, unit)
+    assert error.value.index == 6 and error.value.mechanism == 'ma_exit_unknown'
+    assert error.value.evidence['state'] == 1
+
+
+def test_raw_snapshot_not_seat_or_market_recheck():
+    raw = [False, True, True, True, False, True]
+    market = [True, False, True, True, True, True]
+    assert S.multipliers(raw, market).tolist() == [1, .5, .5, .5, .5, 1]
+
+
+def test_finite_log_rsi_not_wilder_or_downside_square():
+    c = np.exp(np.r_[0., np.cumsum([.02, -.01, -.02, .04])])
+    got = [S.finite_rsi(c, k, 2, known) for k in (2, 3, 4)]
+    np.testing.assert_allclose(got, [200/3, 0, 200/3], rtol=0, atol=2e-12)
+    assert S.finite_rsi([1]*4, 3, 2, known) == 50
+    assert S.finite_rsi([1]*4, 1, 2, known) is None
+    assert S.finite_rsi([1]*4, 3, 2, lambda a,b: np.zeros(len(a),bool)) is None
+
+
+def state(days, prev, now, allowed=None, gates=None, ks=None, threshold=20):
+    n = len(days)
+    return S.reversion_phase(days, list(range(n)), list(range(n)) if ks is None else ks,
+                            prev, now, [True]*n if allowed is None else allowed,
+                            [True]*n if gates is None else gates, threshold)
+
+
+def test_reversion_first_session_entry_and_neutral_exit():
+    out, events = state([1,1,2,2,3], [60,60,30,30,0], [30,30,0,0,60], ks=[0,0,1,1,2])
+    assert out.tolist() == [False,False,True,True,False]
+    assert events == [(2,'entry'),(4,'rsi_exit')]
+
+
+@pytest.mark.parametrize('which', ['seat','gate'])
+def test_crossing_discard_no_same_session_or_old_rsi_catchup(which):
+    options = dict(allowed=[False,True,True], gates=[True]*3) if which == 'seat' else dict(allowed=[True]*3,gates=[False,True,True])
+    out, events = state([1,1,2], [30,30,0], [0,0,0], ks=[0,0,1], **options)
+    assert not out.any() and events == [(0,'discard')]
+
+
+def test_unknown_prev_no_crossing_and_equality_is_not_entry():
+    out, _ = state([1,2,3], [None,30,20], [0,20,0])
+    assert out.tolist() == [False,False,True]
+
+
+def test_observed_session_timer_and_known_exit_priority():
+    out, events = state([1,1,5,8,11,20,25], [30]*7, [0,0,0,0,0,0,None], ks=[0,0,1,2,3,4,5])
+    assert out.tolist() == [True,True,True,True,True,True,False]
+    assert events[-1] == (6,'timer_exit')
+    out, events = state([1,2], [30,None], [0,None], allowed=[True,False])
+    assert out.tolist() == [True,False] and events[-1] == (1,'seat_exit')
+
+
+def test_needed_unknown_rsi_refuses_and_unused_intraday_unknown_does_not():
+    with pytest.raises(S.NeededUnitRefusal) as e:
+        state([1,2], [30,None], [0,None])
+    assert e.value.mechanism == 'rsi_exit_unknown'
+    out, _ = state([1,1], [30,None], [0,None], ks=[0,0])
+    assert out.tolist() == [True,True]
+
+
+def test_sma200_entry_only_and_unknown_not_false_price():
+    c = np.r_[np.ones(199), 2.]
+    assert S.above_sma(c, 199, known) is True
+    assert S.above_sma(c, 198, known) is None
+    assert S.above_sma(c, 199, lambda ids,k: np.zeros(len(ids),bool)) is None
+    out, _ = state([1,2], [30,0], [0,10], gates=[True,False])
+    assert out.tolist() == [True,True]
+
+
+def test_one_shared_top3_caps_and_strict_boolean():
+    a, _, _ = books()
+    b = np.roll(a, 3, axis=1)
+    with pytest.raises(ValueError, match='union'):
+        S.native_affine(a, b, .5)
+    with pytest.raises(ValueError):
+        S.native_book(np.ones((1,17)), np.ones((1,17)), [[0,1,2]], np.ones((1,17),bool))
+    with pytest.raises(ValueError):
+        S.native_affine(a*2, a, .5)
+
+
+def test_exact24_order_two_neighbours_suffix_separation():
+    pts = S.descriptors()
+    assert len(pts) == len(set(pts)) == 24
+    assert pts[:4] == [('A',1,0,'dv'),('A',1,1,'dv'),('A',2,0,'dv'),('A',2,1,'dv')]
+    assert all(p[-1] == 'dv' for p in pts[:12]) and all(p[-1] == 'raw' for p in pts[12:])
+    assert all(len(S.neighbours(p)) == 2 for p in pts)
+
+
+def test_partial_family_no_fake_rows_no_waiver_without_own_proof():
+    outcomes = {p:('blocked',True) if p[0]=='B' else ('completed',None) for p in S.descriptors()}
+    assert S.scientific_completion(outcomes) == {'distinct_started':24,'real_rows':16,'blocked':8,'all8_family_complete':{'A':True,'B':False,'C':True}}
+    outcomes[S.descriptors()[4]] = ('blocked',False)
+    with pytest.raises(ValueError,match='unconfirmed'):
+        S.scientific_completion(outcomes)
+    outcomes[S.descriptors()[4]] = ('unrelated_error',None)
+    with pytest.raises(ValueError,match='no choice/append'):
+        S.scientific_completion(outcomes)
+
+
+def test_allblocked_zero_real_rows_and_unfinished_never_vanish():
+    outcomes = {p:('blocked',True) for p in S.descriptors()}
+    assert S.scientific_completion(outcomes)['real_rows'] == 0
+    outcomes.pop(S.descriptors()[-1])
+    with pytest.raises(ValueError,match='all24'):
+        S.scientific_completion(outcomes)
+
+
+def test_single_ancestor_money_path_charges_combined_not_book_turnover():
+    path = Path(__file__).parent/'ancestors/own45_core.py'
+    spec = importlib.util.spec_from_file_location('independent48_money_ancestor', path)
+    M = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(M)
+    day = np.array(['2020-01-01','2020-01-02','2020-01-03'],dtype='datetime64[D]')
+    bars = {t:SimpleNamespace(day=day,days=day,c=np.full(3,10.),o=np.full(3,10.),
+                             cm=None,xc=None,rc=None,ro=None,div=None) for t in M.TICKERS}
+    mk = SimpleNamespace(bars={'H4':bars},cal={'H4':day})
+    first = np.zeros((3,17));second=first.copy()
+    first[:,0]=[8.5,0,8.5];second[:,1]=[8.5,0,8.5]
+    # Reverse allocations internally on middle row, leaving final native unchanged.
+    first[1]=second[0];second[1]=first[0]
+    combined = S.native_affine(first,second,.5)
+    got = M.reconstruct(mk,combined)
+    assert np.array_equal(combined[0],combined[1]) and np.array_equal(combined[1],combined[2])
+    assert got['C'].sum() == .0005*8.5
+    assert np.all(got['G']==0) and np.all(got['Gn']==0)
+    assert got['leverage_max']==.5

@@ -1,0 +1,117 @@
+{
+  "status": "RECOVERY12_SOURCE_ONLY_FROZEN_PENDING_INDEPENDENT_PEER_AND_PURE",
+  "baseline_head": "2bc26795e1b85df0f3b19b0bfdbb76bf13c77224",
+  "science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "source_go_receipt_sha256": "73d25ea53fdf8aae518f8eb9b12bc866ecd55691ec64cc73f9e78b3ea9707cd0",
+  "api_sha256": "79ba739c22cc8a90fd7e134c1cfcfb5bf7ee27aa87fccc9bf9fe3a41ffdc4b0b",
+  "patch_sha256": "f467400836b9cd3223144bc09d8e52d089e347b0f419de61a5d7a715590b1125",
+  "old_bytes_baseline_sha256": "9378aa4e34493bae54babcbd471d8bbceb7af6418b0654c9a8063f8c7a4e0445",
+  "rows": [
+    {
+      "path": "scripts/trend/cel_grid48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_grid48.py",
+      "before": null,
+      "after": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
+      "lines": 48
+    },
+    {
+      "path": "scripts/trend/cel_sel48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_sel48.py",
+      "before": null,
+      "after": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+      "lines": 231
+    },
+    {
+      "path": "scripts/trend/cel_select48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_select48.py",
+      "before": null,
+      "after": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c",
+      "lines": 114
+    },
+    {
+      "path": "scripts/trend/cel_run48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_run48.py",
+      "before": null,
+      "after": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e",
+      "lines": 343
+    },
+    {
+      "path": "scripts/trend/cel_doc48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_doc48.py",
+      "before": null,
+      "after": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568",
+      "lines": 68
+    },
+    {
+      "path": "scripts/trend/cel_cmd48.py",
+      "source": "/tmp/trend48_impl_rsi/cel_cmd48.py",
+      "before": null,
+      "after": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36",
+      "lines": 245
+    },
+    {
+      "path": "scripts/trend/cel_bd.py",
+      "source": "/tmp/trend48_impl_rsi/cel_bd.py",
+      "before": "e4ecdbf1071298336383464998d2261ad21998de880c4fbd13f39d6e21545307",
+      "after": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9",
+      "lines": 128
+    },
+    {
+      "path": "scripts/trend/cel_cmdlate.py",
+      "source": "/tmp/trend48_impl_rsi/cel_cmdlate.py",
+      "before": "04f7e9fe5383cf02af8aae0d00618468918c3a2b9d55df0ae8c7c1957e714298",
+      "after": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05",
+      "lines": 54
+    },
+    {
+      "path": "scripts/trend/cel_sel25.py",
+      "source": "/tmp/trend48_impl_rsi/cel_sel25.py",
+      "before": "89ea64a4703717055112d8a7458cb98aef11fc9b81c3860d33e4cce867ab9cb8",
+      "after": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594",
+      "lines": 233
+    },
+    {
+      "path": "scripts/trend/cel_vorota.py",
+      "source": "/tmp/trend48_impl_rsi/cel_vorota.py",
+      "before": "6c39c54f2c75632fab147aaf57e1bb2ac90ff9928fcd0075abc0891a71682017",
+      "after": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
+      "lines": 255
+    },
+    {
+      "path": "scripts/trend/cel_wrt.py",
+      "source": "/tmp/trend48_impl_rsi/cel_wrt.py",
+      "before": "c228b8627fe70271d99715b7e8aee4ca2311570603c1acbf92f9febd02dcc287",
+      "after": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
+      "lines": 146
+    },
+    {
+      "path": "scripts/trend/cel_resume48.py",
+      "before": null,
+      "source": "/tmp/trend48_impl_rsi/cel_resume48.py",
+      "after": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc",
+      "lines": 198
+    }
+  ],
+  "ROOT_unchanged": true,
+  "actual48_models": 0,
+  "scientific_imports_executed": 0,
+  "tests_changed": 0,
+  "own_wholebytes_AST_compile": {
+    "exit_code": 0,
+    "files": 11,
+    "maximum_lines": 321
+  },
+  "independent_tests_or_sourcepeer": "pending combined three measured fixes; all preceding SOURCE revisions historical",
+  "constant_mean_correction_sha256": "756680d9c9355def9737ea6110f1012df4861ba3c26b15baab9d27909fef9827",
+  "previous_FILES_sha256": "d53fadcdf6d5b5bcd0a5f608dc251afc71e65c375d0e7e961ed1044dc79a4e71",
+  "postdata_lineage_sha256": "a6a78ad6c7ab05c16b1c7f4b42fae57f5080d50dbf69a2660dc8faab9ceffe5d",
+  "actual48_models_this_revision": 0,
+  "recovery_protocol_sha256": "51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de",
+  "recovery_source_go_sha256": "1e67d482c56422c8489ed34cc34eeb13e54d51d490a224f659832086aa08e5ee",
+  "recovery_extraction_proof_sha256": "1c1ec1df68298ce2181ab17829f54492687ec361ed9ba23d5982e71141112654",
+  "actual_recovery_model_calls": 0,
+  "reference_coordinate_correction_sha256": "b158ee3a5b9e05856209da1496b0d4f514b86ca90ecc76797b330f26c199956e",
+  "recovery_extraction_proof_scope": "old1c1e extraction proof historical; new reference coordinate exception explicitly recorded",
+  "native_alias_correction_sha256": "73704ac6511b5cd62f1275865e8f3ea517484601e435428f6f0865052fe1dad0",
+  "copy_containment_correction_sha256": "bba3c0e13258b12e259d1f365a73d024fc1fbb041dcd05ee1aa7411d0912efb2"
+}

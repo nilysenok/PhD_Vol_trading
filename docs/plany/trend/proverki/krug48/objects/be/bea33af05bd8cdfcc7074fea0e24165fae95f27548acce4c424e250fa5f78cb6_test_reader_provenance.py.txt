@@ -1,0 +1,13 @@
+"""AST metadata only; no pandas, financial code or market input imported."""
+import ast,hashlib,unittest
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+PROVEN=Path('/tmp/trend46_projection_recovery/runtime/body.py')
+class Provenance(unittest.TestCase):
+    def test_corrected_reader_exact_ast(self):
+        def function(path):
+            tree=ast.parse(path.read_text())
+            return ast.dump(next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='bounded'),include_attributes=False)
+        self.assertEqual(function(HERE/'runtime_body.py'),function(PROVEN))
+        self.assertEqual(hashlib.sha256(PROVEN.read_bytes()).hexdigest(),'d8ac4933b9eacd0683892a7a383cab25d11659e31a1ff96df890000be1b8ad29')
+if __name__=='__main__':unittest.main()

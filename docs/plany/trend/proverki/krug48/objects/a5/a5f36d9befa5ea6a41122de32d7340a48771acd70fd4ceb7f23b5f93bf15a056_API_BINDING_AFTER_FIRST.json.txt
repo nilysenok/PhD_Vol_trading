@@ -1,0 +1,12 @@
+{
+  "status": "API_METADATA_BINDING_AFTER_BOTH_FIRST_ACK_ONLY",
+  "original_FIRST_sha256": "21f3f02c50808aa2022140d16ccf24fc7ccd4435079962b7f71f29541352108a",
+  "revised_FIRST_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "first_ACK_sha256": "73d25ea53fdf8aae518f8eb9b12bc866ecd55691ec64cc73f9e78b3ea9707cd0",
+  "initial_API_sha256": "5a53eb99ab1722e6ac1e4855e9d16fa3804aeedf62801028c4c2afee010b1a70",
+  "appended_API_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "append_ACK_sha256": "3fbb5a09ecea5012b17c1b0e6df1fb89e4a12986cd2a56273dfcea7c577a44d1",
+  "runtime_SOURCE_schema_sha256": "35a7ac3e119b97911fd5e84d89366e933ebe5385c834781ffcadf4bf49fd4a93",
+  "producer_implementation_read_or_import": false,
+  "actual_input_freeze_PINS_market_models_ROOT_writes": false
+}

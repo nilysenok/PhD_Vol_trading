@@ -1,0 +1,31 @@
+"""Independent old exact ST/H1/MF components extracted before API47."""
+import numpy as np
+import pandas as pd
+from own45_core import TICKERS
+def components(mk):
+    original={}
+    idays,ic=mk.ref['idx'];good=ic>pd.Series(ic).rolling(100).mean().values
+    for t in TICKERS:
+        b=mk.bars['H4'][t];h=mk.bars['H1'][t]
+        tr=np.r_[b.h[0]-b.l[0],np.maximum(b.h[1:]-b.l[1:],np.maximum(abs(b.h[1:]-b.c[:-1]),abs(b.l[1:]-b.c[:-1])))]
+        atr=pd.Series(tr).rolling(40).mean().values
+        up=np.zeros(len(b.c),bool);upper=(b.h[40]+b.l[40])/2+3*atr[40];lower=(b.h[40]+b.l[40])/2-3*atr[40]
+        on=b.c[40]>upper;up[40]=on
+        for i in range(41,len(b.c)):
+            u=(b.h[i]+b.l[i])/2+3*atr[i];l=(b.h[i]+b.l[i])/2-3*atr[i]
+            if u<upper or b.c[i-1]>upper:upper=u
+            if l>lower or b.c[i-1]<lower:lower=l
+            on=not(b.c[i]<lower) if on else b.c[i]>upper
+            up[i]=on
+        high=pd.Series(h.h).rolling(50).max().shift().values
+        low=pd.Series(h.l).rolling(50).min().shift().values
+        hs=np.zeros(len(h.c),bool);on=False
+        for i in range(len(h.c)):
+            on=not(h.c[i]<low[i]) if on else h.c[i]>high[i];hs[i]=on
+        ownbar=np.arange(len(h.c))-np.searchsorted(h.day,h.day)
+        ends=np.r_[np.flatnonzero(ownbar%4==0)[1:]-1,len(h.c)-1]
+        channel=hs[ends]
+        if len(channel)!=len(up):raise ValueError('H1→H4 membership mismatch')
+        k=np.searchsorted(idays,b.day)-1;market=np.where(k>=0,good[np.maximum(k,0)],False)
+        original[t]=(up,channel,market)
+    return original

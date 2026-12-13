@@ -1,0 +1,31 @@
+{
+  "status": "BOTH_ENGINEERING_FIRST_ACCEPTED_SOURCE_ONLY_GO",
+  "actual_HEAD": "8afe3bb0e43ce2e7737f1156d475194378d3105a",
+  "protocol_sha256": "51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de",
+  "FIRST_and_peer": {
+    "/tmp/trend48_recovery_test_first/revision1/FIRST_RECOVERY_REVISION1.json": "8839a5844133b4b187af319745cfbb47da482365a5c59622b113538e61b4b0a0",
+    "/tmp/trend48_recovery_own_first/FIRST_MANIFEST.json": "50deb8b7e2fc42355189677637f5b507f1746f6f96e013a6c202f772dc9ed984",
+    "/tmp/trend48_recovery_first_peer/FINAL_REVIEW.json": "c01e9dc3320ea514f862f2050b76fd3061ac29118ab92d45cd0baca7fe50089d"
+  },
+  "parent_actual_CHECKS": {
+    "test_revision1": {
+      "passed": 39,
+      "seconds": 0.07,
+      "exit_code": 0
+    },
+    "own_engineering": {
+      "passed": 14,
+      "seconds": 0.01,
+      "exit_code": 0
+    }
+  },
+  "authorized": "SOURCEONLY producer12files perprotocol; separate runtime recovery directory; ownnumeric composite48.py bridge and narrow metadata routes. Preserve old ec40/f542 FIRST histories beforechanges. No economicformula/parameter changes. Fresh24strict unchanged. All newSOURCE/peer/pure/metadata prerequisites before resume16GO.",
+  "NOT_authorized": [
+    "actual_market_reads",
+    "actual_input_freeze",
+    "model_or_resume_execution",
+    "repeat8completed_money",
+    "public_or_heldout_reads"
+  ],
+  "owner_scope": "по стратегиям с3 с4 до финала делай; доделай"
+}

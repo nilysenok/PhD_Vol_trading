@@ -1,0 +1,22 @@
+{
+  "status": "POSTSOURCE_NARROW_EXPLICIT_NATIVE_ALIAS_CORRECTION",
+  "before_SOURCE_sha256": "d8907870650882181c27f53abde0b849dd820a7f5bcbaff2abc9b90400e9e521",
+  "before442_exact": true,
+  "before12_external_exact": true,
+  "changed_module": "composite48.py",
+  "changed_expression_from": "Path(p['path']).resolve()==target",
+  "changed_expression_to": "resolve_alias(p['path'],out['proof_aliases'],cel)==target",
+  "constraints": "EXPLICIT source proof_aliases only; resulting path must equal contained current CEL/name/daily.parquet and SHA must match; no prefix waiver/no hash-only path acceptance.",
+  "economic_math_changed": false,
+  "same_peer_RED_green": true,
+  "old100_passed": true,
+  "actual_pure_CHECK": {
+    "passed": 101,
+    "exit_code": 0,
+    "seconds": 0.69,
+    "tool_chunk_id": "544633"
+  },
+  "actual_PINS": false,
+  "actual_market_reads_models": 0,
+  "ROOT_writes": 0
+}

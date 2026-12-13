@@ -1,0 +1,30 @@
+# Только схема будущего реального принятия родителем
+
+Никакой настоящий файл принятия этим каркасом не создан. После обоих
+реальных peer и actual pure evidence родитель пишет собственный JSON:
+
+status: PASS
+между status и настоящими доказательствами нет автоматического допуска.
+authorized_operation: metadata_freeze47_only
+authorized_by: фактическая родительская сессия/поручение
+runtime_source_peer_accepted: true, только после actual code peer
+metadata_builder_peer_accepted: true, только после actual builder peer
+actual_HEAD: 2404f5bd7566927bffd0c6aeec4713caa2b5bc1f
+runtime_SOURCE_sha256: фактический SHA SOURCE_SCAFFOLD.json после builder
+accepted_pins: точное равенство freeze47.EXPECTED (science/addendum,
+producer FILES/patch, tests READY/FILES, numeric SOURCE, actual parent pure,
+проверяющие producer/source и numeric/source)
+runtime_code_peer: {path,sha256} настоящего peer6077
+metadata_builder_peer: {path,sha256} нового реального builder peer
+card_sha256: фактический SHA канонической карточки
+evidence_files: {absolute path: SHA} фактических дополнительных доказательств
+
+Родитель передаёт точный path и SHA этого файла через CLI. Builder проверяет
+все байты и не принимает статус/пустой authority/чужой HEAD/иной source SHA
+за доказательство. Все прежние failed/RED traces и FIRST остаются на месте.
+
+Уточнение области, явно принятое родителем: runtime наследует из MF04b
+ровно5 input stat записей и3 bounded-frame SHA. Число1246 относится к
+историческому full46 MF a217 и будущему полному набору47, не к этому
+runtime freeze. Прежние пять записей и тесты не ослабляются; фиктивные
+1246 записи не создаются, новые raw payload не читаются.

@@ -1,0 +1,37 @@
+{
+  "own45_core.py": {
+    "source": "/tmp/trend47_admit/own45_core.py",
+    "sha256": "0c5067831d50ada308f9e3858bfc4ea345009022b86a215f3bf31534ddfb5225",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "own47_metrics.py": {
+    "source": "/tmp/trend47_admit/own47_metrics.py",
+    "sha256": "ca63d702703c5cd40f1d2e5b8ba8cde85453374a0e8568df5d7cd500a8f288f4",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "own47_components.py": {
+    "source": "/tmp/trend47_admit/own47_components.py",
+    "sha256": "45da94583ebcd25febed96c2782060143bb612c134f09afb832ca34c402d78d4",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "own47_states.py": {
+    "source": "/tmp/trend47_admit/own47_states.py",
+    "sha256": "a3b4ff88d7e756149a7d2fa96dcf775317e31f11ebbafaf0e3188245e9f2ffa3",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "own47_core.py": {
+    "source": "/tmp/trend47_admit/own47_core.py",
+    "sha256": "444eb07a8193eff1723a6ddb843877771ac0747550c7a6ab13ffc4e2c5cbf445",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "own46_features.py": {
+    "source": "/tmp/trend47_admit/own46_features.py",
+    "sha256": "f3705ae7d80ff1634d97c8a1b98986989eea4ff298350b945253cfcd083c27f6",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  },
+  "addendum47.py": {
+    "source": "/tmp/trend47_admit/addendum47.py",
+    "sha256": "29b8be2284be4e16fd7a74a7ed1591d48a8250a09a09680622a6c2e3e0d79504",
+    "role": "Historical independent own code, preserved unchanged; no producer implementation import"
+  }
+}

@@ -1,0 +1,80 @@
+"""Pure fake bytes/ledger; no financial modules or market data."""
+import importlib.util,tempfile,unittest,json,hashlib
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('partial48',HERE/'partial_outcome.py');P=importlib.util.module_from_spec(spec);spec.loader.exec_module(P)
+class Partial(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.out=Path(self.tmp.name)
+  self.names=[f'dv{i}' for i in range(12)]+[f'raw{i}' for i in range(12)]
+ def build(self,blocked=()):
+  rows=[]
+  for i,n in enumerate(self.names):
+   rows.append({'point_name':n,'status':'started'})
+   if i in blocked:rows.append({'point_name':n,'status':'blocked_unit','reason':json.dumps({'code':'ma_exit_unknown','needed':True,'evidence':{'synthetic':True}})})
+   else:
+    p=self.out/n/'daily.parquet';p.parent.mkdir();p.write_bytes(('SYNTHETIC '+n).encode())
+    rows.append({'point_name':n,'status':'completed'})
+  return rows
+ def check(self,r):return P.outcome(self.names,r,self.out,required_refusal_fields=['reason'],recognized_codes=['ma_exit_unknown','rsi_exit_unknown','unpriceable_actual_carry'])
+ def test_full24_golden_metadata(self):
+  g=self.check(self.build());self.assertEqual(g['completed_names'],self.names);self.assertEqual(g['valid_rows'],24)
+  self.assertTrue(all(x['all8_completed'] for x in g['family_eligibility'].values()))
+ def test_B_blocked_A_C_complete(self):
+  g=self.check(self.build([4,5,6,7,16,17,18,19]));self.assertEqual(g['valid_rows'],16)
+  self.assertTrue(g['family_eligibility']['G48A']['selection_allowed']);self.assertTrue(g['family_eligibility']['G48C']['selection_allowed'])
+  self.assertFalse(g['family_eligibility']['G48B']['selection_allowed']);self.assertEqual(g['blocked_count'],8)
+ def test_one_missing_raw_blocks_entire_family(self):
+  g=self.check(self.build([12]));self.assertFalse(g['family_eligibility']['G48A']['selection_allowed'])
+ def test_all_blocked_no_fake_curves(self):
+  g=self.check(self.build(range(24)));self.assertEqual(g['valid_rows'],0);self.assertFalse(g['native24_or_partial'])
+ def test_incomplete_exception_is_not_success(self):
+  r=self.build()
+  with self.assertRaises(ValueError):self.check(r[:9])
+ def test_refusal_provenance_missing_rejected(self):
+  r=self.build([0]);r[1].pop('reason')
+  with self.assertRaises(ValueError):self.check(r)
+ def test_blocked_fake_curve_rejected(self):
+  r=self.build([0]);p=self.out/self.names[0]/'daily.parquet';p.parent.mkdir();p.write_bytes(b'fakezero')
+  with self.assertRaises(ValueError):self.check(r)
+ def test_completed_missing_native_rejected(self):
+  r=self.build();(self.out/self.names[0]/'daily.parquet').unlink()
+  with self.assertRaises(ValueError):self.check(r)
+ def test_unknown_error_not_unit(self):
+  r=self.build();r[1]['status']='failed_valueerror'
+  with self.assertRaises(ValueError):self.check(r)
+ def test_native_labels_do_not_claim_own_audit(self):
+  g=self.check(self.build([0]));self.assertTrue(g['independent_refusal_audit'].startswith('PENDING'))
+ def test_needed_flag_must_be_true_bool(self):
+  r=self.build([0]);r[1]['reason']=json.dumps({'code':'ma_exit_unknown','needed':'true','evidence':{}})
+  with self.assertRaises(ValueError):self.check(r)
+ def test_generic_unit_not_recognized(self):
+  r=self.build([0]);r[1]['reason']=json.dumps({'code':'generic_unit','needed':True,'evidence':{}})
+  with self.assertRaises(ValueError):self.check(r)
+ def test_partial_K_null_only(self):
+  g=P.selection_records([{'family_eligibility':'UNKNOWN/unit-incomplete','K':float('nan'),'sharpe':1.}])
+  self.assertIsNone(g[0]['K'])
+  for bad in ({'family_eligibility':'complete','K':float('nan')},{'family_eligibility':'UNKNOWN/unit-incomplete','sharpe':float('nan')},{'family_eligibility':'UNKNOWN/unit-incomplete','K':float('inf')}):
+   with self.assertRaises(ValueError):P.selection_records([bad])
+ def test_source_outcome_exact_binding(self):
+  rows=self.build([0]);g=self.check(rows);ledger=self.out/'attempts48.jsonl';ledger.write_text(json.dumps(rows))
+  source=dict(completed=True,version='declared24-partial-family48-v1',declared24=24,started24=24,
+   completed_points=g['completed_points'],valid_rows=g['valid_rows'],completed_names=g['completed_names'],
+   ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(),blocked_points=[{'name':n,'refusal':g['refusals'][n]} for n in g['blocked_names']],
+   family_eligibility={f:{'status':'complete' if x['all8_completed'] else 'UNKNOWN/unit-incomplete'} for f,x in g['family_eligibility'].items()})
+  self.assertIs(P.bind_source_outcome(g,source,ledger,expected_version='declared24-partial-family48-v1'),source)
+  source['completed_points']+=1
+  with self.assertRaises(ValueError):P.bind_source_outcome(g,source,ledger,expected_version='declared24-partial-family48-v1')
+ def test_native_symlink_escape_is_rejected_after_resolve(self):
+  rows=self.build();folder=self.out/self.names[0]
+  (folder/'daily.parquet').unlink();folder.rmdir()
+  other=tempfile.TemporaryDirectory();self.addCleanup(other.cleanup)
+  outside=Path(other.name);(outside/'daily.parquet').write_bytes(b'SYNTHETIC OUTSIDE')
+  folder.symlink_to(outside,target_is_directory=True)
+  with self.assertRaisesRegex(ValueError,'resolve-containment'):self.check(rows)
+ def test_native_dotdot_escape_is_rejected_before_io(self):
+  rows=self.build();names=self.names.copy();names[0]='../outside'
+  rows[0]['point_name']=rows[1]['point_name']=names[0]
+  with self.assertRaisesRegex(ValueError,'resolve-containment'):
+   P.outcome(names,rows,self.out,required_refusal_fields=['reason'],recognized_codes=['ma_exit_unknown','rsi_exit_unknown','unpriceable_actual_carry'])
+if __name__=='__main__':unittest.main()

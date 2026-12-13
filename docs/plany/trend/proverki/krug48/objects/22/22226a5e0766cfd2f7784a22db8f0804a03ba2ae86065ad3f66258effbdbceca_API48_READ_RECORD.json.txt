@@ -1,0 +1,7 @@
+{
+  "producer_API_path": "/tmp/trend48_impl/API.md",
+  "producer_API_sha256": "5a53eb99ab1722e6ac1e4855e9d16fa3804aeedf62801028c4c2afee010b1a70",
+  "only_API_metadata_read_authorized_after_both_FIRST_ACK": "73d25ea53fdf8aae518f8eb9b12bc866ecd55691ec64cc73f9e78b3ea9707cd0",
+  "independent_FIRST_revised_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "producer_implementation_read": false
+}

@@ -1,0 +1,94 @@
+# API48 — SOURCE-only публичный контракт
+
+Parent BOTH-FIRST ACK 73d25ea5… предшествует этому файлу. Implementation
+не передаётся независимым авторам; их FIRST/fixtures автор не читает.
+
+## Каталог
+
+cel_grid48.P48 наследует P47; поля q48_kind:str, q48_x:int,q48_y:int.
+make48(fam,x,y), dv_points(), krug48(), all_by_name48(), parse_name(name),
+neighbours_names(name), family_nodes(fam), base_of(name).
+parse_name -> (kind,x,y,suffix); kind mix|ma|rsi; families G48A/B/C,
+raw family suffix0. 24 объявленных имени:12dv A/B/C, затем12raw.
+G48A tokens mx60q50a{x}of3r{y}; G48B mc{x}r{y}b50;
+G48C sr{x}q{y}t5b50. CONTROL/BASE/S3H/S4X остаются прежними.
+
+## Состояния/позиции cel_sel48
+
+shadow_descriptor(pt=None), wp_series48(mk,pt=None,cache=None),
+scores48(mk,pt,f,unit_level=None), review48(mk,pt,cache=None).
+review48 -> (dates[D],order[review,17]int,flags[review,17]bool).
+
+affine_native48(n1,n2,alpha) -> float64 ndarray той же формы.
+ma_phase(close,l,ratio,comparison_valid=None) -> (raw[H4]bool,why[H4]object).
+comparison_valid — strictbool[H4], валидность нужного slow-window.
+rsi_values(close,n,pair_valid=None) -> (value[D]float,why[D]object);
+pair_valid — strictbool[max(D−1,0)], NaN только history/unit UNKNOWN.
+rsi_phase(days,keys,rsi,rsi_previous,eligible,entry_gate,q,
+          unknown_unit=None) -> (raw[H4]bool,why[H4]object).
+Все массивы aligned ownH4; rsi/previous относятся к последнему завершённому
+ownD и его предшественнику. eligible/entry_gate/unknown_unit strictbool.
+keys strictincreasing int own day×64+ownbar; days nondecreasing ownsession.
+unknown_unit явно указывает unit-причину UNKNOWN используемого RSI;
+history UNKNOWN не выдаётся за unit-refusal. Первый ownH4 выводится из days.
+
+UnitRefusal48(U.UnitPricingError), .record =
+{code:str,needed:True,evidence:dict}; validate_refusal48(record,
+require_context=False) возвращает исходный validated record.
+Коды: ma_exit_unknown, rsi_exit_unknown, unpriceable_actual_carry.
+Для MA/RSi: was_holding:True,bar_index:int>=0,comparison_unknown:True.
+Для RSI дополнительно first_event:True,seat_ok:True,timer_age:int<5.
+Cash evidence:issues nonempty actual legs close/next_gap/next_intrabar,
+finite nonzero exposure. При require_context также ticker из17,
+decision_day:str,decision_key:int; MA/RSI comparison dict содержит
+used_left_days:list[str],used_right_days:list[str],decision_day:str,
+include_current:bool,valid:list[bool] с хотя бы однимFalse и точным shape.
+Проверяющий самостоятельно подтверждает neededness, не доверяет label.
+
+book_grid48(mk,pt,cache=None) -> dict:
+tickers,keys:{ticker:int[H4]},grid:int[K],held:[bool[K,17],bool[K,17]],
+books:[float[K,17],float[K,17]],native:float[K,17],effective:{s,p,pp},
+reviews:[monthly,monthly],raw:{core:{ticker:(raw,m)},satellite:{...}},
+original_core:{...},events:{ticker:dict},reasons:{ticker:object[H4]},
+book_weights:[1−alpha,alpha].
+A events: qualifier[H4]bool,qualifier_reason[H4],original_start[H4]bool.
+B events: ma_valid[H4]bool,comparison_rows:list[dict],raw_reason[H4].
+C events: rsi[H4],rsi_previous[H4],rsi_reason[H4],first_event[H4]bool,
+entry_gate[H4]bool,previous_daily[H4]int,comparison_rows:list[dict].
+positions48(mk,pt,cache=None) -> {ticker:native desired float[ownH4]}.
+Financial M не является входом этих функций и не вызывается ими.
+
+## Счёт, physical partial protocol и artifacts
+
+cel_run48: input_state48/development_ledger48/AttemptLedger48;
+_ledger_rows48/attempted_names48/attempt_count48; validate_development48;
+validate_native48(wc,wn); family_complete48/k_values48/add_k48;
+outcomes48/validate_outcomes48; book_stats48/point_stats48;
+run_krug48(bundle,rate,previous,control_wr,log=print,*,ledger,series_sink)
+-> (df_Nsuccess,stats_name_mapping,selection_Nsuccess).
+series_sink(pt,wc,wn) один раз для каждого realcompleted.
+MODE48 razrabotka_full17_close_next; fields ledger как47, отдельный ledger48.
+OUTCOMES48/CENSUS48/SELECTION48/VOL48 именованы outcomes48.json,
+terminal_census48.json,selection48.csv,vol_krug48.json; попытки attempts48.jsonl.
+OUTCOMES48 schema наследует declared24 partial47: actual24started+24terminal,
+completed_points/valid_rows=Nsuccess,blocked_points[{name,refusal}],
+completed_names ordered,family_eligibility,status/lineage/science SHA.
+Census не имеет original completed key:status TERMINAL_CENSUS_UNFINALIZED.
+Завершённое семейство требует8real dv+raw; неполное все K UNKNOWN.
+Стандартные registry/selection столбцы как47; saved bool/finite strictloader
+load_selection48(path,outcomes=None); никакого NaN→0.
+
+book_stats48: book_count=2,book_weights как выше,maxn<=3,
+maxn_by_book ordered[int,int],book_detail[2],nominal_legacy_scale=17/3.
+Шесть cap ключей:desired_weight_max,desired_weight_sum_max,
+actual_bar_weight_max,actual_bar_weight_sum_max,
+actual_pp_weight_max,actual_pp_weight_sum_max.
+Также individual17,unit_phase_cut_bars,unit_review_masks,state_summary,
+state_reasons,event_summary,shared_monthly_top3:True,wpa_shadow_control,
+unit_policy,time_proof,money_attribution_scope.
+
+cel_select48:orig_share,selection48,select48,load_selection48.
+cel_doc48:DOC48/build(df,selection=None,stats=None,control=None,outcomes=None).
+cel_cmd48:measure_control/verify_control/append48/validate_rows,
+check_selection48/check_reestr48/check_stats48/check_doc48/check48,
+cmd_run48/doc48_all/check_late/doc_late. Oldfloor measuredS4X unchanged.

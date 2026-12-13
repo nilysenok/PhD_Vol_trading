@@ -1,0 +1,48 @@
+"""Independent physical event census; no producer imports or financial values."""
+import hashlib,json,re
+from datetime import datetime
+from pathlib import Path
+MODE='razrabotka_full17_close_next'
+REQUIRED=('time_utc','run_id','point_name','mode','sourceSHA','inputSHA','status','reason')
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def parsed_prefix(raw,names):
+    errors=[];starts=[];complete=[];blocked=[];state={};identity=None;valid=0
+    try:lines=raw.decode().splitlines()
+    except UnicodeError as error:return dict(errors=[str(error)],starts=[],completed=[],blocked=[],events=0,unfinished=[],identity=None)
+    for i,line in enumerate(lines,1):
+        try:
+            r=json.loads(line)
+            if not isinstance(r,dict) or any(not isinstance(r.get(k),str) for k in REQUIRED):raise ValueError('ledger schema/string fields')
+            if r['mode']!=MODE or not r['run_id']:raise ValueError('ledger mode/run')
+            if not r['time_utc'].endswith('Z'):raise ValueError('ledger UTC required')
+            datetime.fromisoformat(r['time_utc'][:-1]+'+00:00')
+            if any(not re.fullmatch('[0-9a-f]{64}',r[k]) for k in ('sourceSHA','inputSHA')):raise ValueError('ledger source/input SHA')
+            ident=(r['run_id'],r['sourceSHA'],r['inputSHA'])
+            if identity is not None and ident!=identity:raise ValueError('mixed real run identity')
+            identity=ident;name=r['point_name'];status=r['status']
+            if name not in names:raise ValueError('undeclared descriptor')
+            if status=='started':
+                if name in state or name!=names[len(starts)] or any(v=='started' for v in state.values()):raise ValueError('duplicate/nonsequential actual start')
+                starts.append(name);state[name]=status
+            elif status in ('completed','blocked_unit'):
+                if state.get(name)!='started':raise ValueError('terminal without actual start')
+                if status=='blocked_unit' and not r['reason']:raise ValueError('unit refusal proof missing')
+                state[name]=status;(complete if status=='completed' else blocked).append(name)
+            else:raise ValueError('unrelated errors are not completed/unitblocked')
+            valid+=1
+        except Exception as error:
+            errors.append(f'line{i}: {type(error).__name__}: {error}');break
+    return dict(errors=errors,starts=starts,completed=complete,blocked=blocked,events=valid,unfinished=[n for n,s in state.items() if s=='started'],identity=identity)
+
+def census(seal_path,seal_sha,new_ledger,declared):
+    if sha(seal_path)!=seal_sha:raise ValueError('original failure seal changed')
+    seal=json.loads(Path(seal_path).read_text());old=Path(seal['ledger_path'])
+    if sha(old)!=seal['ledger_sha256']:raise ValueError('original17 ledger changed')
+    if len(declared)!=24 or len(set(declared))!=24:raise ValueError('declared original24')
+    a=parsed_prefix(old.read_bytes(),declared[:9])
+    if a['errors'] or a['events']!=17 or a['starts']!=declared[:9] or a['completed']!=declared[:8] or a['blocked'] or a['unfinished']!=[declared[8]]:raise ValueError('original failed9/8 immutable shape')
+    p=Path(new_ledger);b=parsed_prefix(p.read_bytes(),declared[8:]) if p.exists() else dict(errors=[],starts=[],completed=[],blocked=[],events=0,unfinished=[],identity=None)
+    if b['identity'] is not None and (a['identity'][0]==b['identity'][0] or a['identity'][1]==b['identity'][1] or a['identity'][2]!=b['identity'][2]):b['errors'].append('recovery requires new run/source and identical actual input identity')
+    count=9+len(b['starts']);errors=b['errors'];done=len(b['starts'])==16 and b['events']==32 and not b['unfinished'] and not errors
+    return dict(kind='PHYSICAL_RECOVERY48_ACTUAL_ATTEMPT_CENSUS',integrity=not errors,errors=errors,baseline_attempts=2729,original_started_events=9,resumed_started_events=len(b['starts']),actual_started_events=count if not errors else None,actual_started_events_lower_bound=count,distinct_started_names=len(set(a['starts'])|set(b['starts'])),total_attempts=2729+count if not errors else None,total_attempts_lower_bound=2729+count,physical_events=17+b['events'],resumed_completed=len(b['completed']),resumed_blocked=len(b['blocked']),resumed_unfinished=b['unfinished'],all16_terminal=done,original_failed_ninth=declared[8],old_ledger_sha256=seal['ledger_sha256'],new_ledger_sha256=sha(p) if p.exists() else None)

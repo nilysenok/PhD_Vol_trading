@@ -1,0 +1,13 @@
+import sys
+from types import SimpleNamespace
+import numpy as np
+sys.path.insert(0, '/tmp/trend48_admit')
+import own48_core as C
+
+def test_flat_without_crossing_does_not_require_entry_mean():
+    days = np.arange(np.datetime64('2018-01-01'), np.datetime64('2018-01-01') + 203)
+    db = SimpleNamespace(days=days, c=np.full(len(days),1e308))
+    h = SimpleNamespace(day=days+1,c=np.full(len(days),100.))
+    raw, events = C._c_raw('AFLT',db,h,2,10,np.ones(len(days),bool))
+    assert not raw.any()
+    assert events == []

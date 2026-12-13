@@ -1,0 +1,49 @@
+# Independent recovery48 bridge, SOURCE only
+
+Engineering FIRST50de and both-FIRST peer c01e9 precede API read79ba after
+parent ACK1e67. Original financial SOURCE03d4/208 and ratio-only f542/216
+remain exact, with f542 copied to before_composite_f542. The new14th owned
+module composite48.py contains metadata/proof/clock adapters only. Existing
+routes changed: outcome48, saved48, freeze48, proverka48. ledger48 remains
+byte-identical; its distinct counter is explicitly supplemented by physical
+actual-start accounting. No economic functions or thirteen-module formulas
+were changed by this bridge. Seven monetary ancestors remain byte-identical.
+
+The adapter authenticates original failed9/8/17 and new16/32 independently,
+retains the failed ninth forever, records25 actual starts versus24 unique,
+and2754 total only after16 real resumed starts. Partial-prefix census records
+its actual number, not projected25. Registry rows are only real successes;
+all8 family completeness and UNKNOWN K use the same published graph. Typed
+records are metadata recognition only: the unchanged independent numeric
+neededness reproduction is still mandatory for every recorded blocked name.
+
+Reusable8 bytes must match the seal/plan/current output independently. Old
+MF50db and seal74 have fixed authentic ancestry. The14 changed canonical
+paths are resolved to exact sealed bytes, every other old frozen path is
+rechecked without blanket waiver. Independent ratio-only source peer5450
+binds the single sel48 exception; six unchanged routing/grid dependencies and
+all common ancestor keys/hashes are checked. Current recovery source hash
+must match actual runtime MF. Scientific source/input JSON and FILES graphs
+are separately authenticated. The old and current input JSON must be equal.
+C02 reference is a single saved close Wide: hash-only at metadata stage,
+with exact old-control hash and isolated path; no JSON/native parsing there.
+
+The normal native48 path remains separate and unchanged. Completed recovery
+uses explicit kind/version and separate native/result/runtime schemas4070.
+A failed recovery stage is failclosed: this SOURCE does not make normal PINS
+or financial selection from it. Its physical partial census is available;
+a future failed-stage metadata workflow would require explicit new approval.
+No authentic recovery success or future own financial admission is asserted.
+
+Pure CHECK (100 = unchanged68 +32 new composite/clock checks):
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider /tmp/trend48_admit_rsi/test_composite48.py /tmp/trend48_admit_rsi/test_first48.py /tmp/trend48_admit_rsi/test_framework48.py /tmp/trend48_admit_rsi/test_freeze48_fake.py /tmp/trend48_admit_rsi/test_saved_driver48.py /tmp/trend48_admit_rsi/test_legacy_K48.py /tmp/trend48_admit_rsi/constant_mean_review/test_constant_mean_regression.py /tmp/trend48_admit_rsi/test_rsi_ratio_first_public.py
+
+Metadata freeze ONLY after actual successful recovery and separate parent GO:
+python3 /tmp/trend48_admit_rsi/freeze48.py --go --source-manifest-sha ACTUAL_OWN_SOURCE_SHA --runtime-manifest ACTUAL_RECOVERY_MF --runtime-sha ACTUAL_RECOVERY_MF_SHA --terminal ACTUAL_RECOVERY_TERMINAL --terminal-sha ACTUAL_RECOVERY_TERMINAL_SHA --output-root /tmp/trend48_resumed --expected-head ACTUAL_EXPECTED_HEAD
+
+Numeric TRAIN ONLY after authentic exclusive PINS and separate parent GO:
+PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/tmp/trend48_admit_rsi/cache python3 /tmp/trend48_admit_rsi/proverka48.py --development48 --output /tmp/trend48_admit_rsi/result.json
+
+No command with ACTUAL placeholders has been executed. No PINS, native reads,
+real market/model evaluation, ROOT writes or public/heldout reading occurred.
+Old malformed-fixture experimental outputs remain historical, not successes.

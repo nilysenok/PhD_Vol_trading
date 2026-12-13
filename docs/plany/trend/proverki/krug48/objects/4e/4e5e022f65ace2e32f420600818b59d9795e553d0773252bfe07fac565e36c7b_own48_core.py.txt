@@ -1,0 +1,266 @@
+"""Independent full-history48 book construction; API-free data-object contract.
+
+Only independent old core/teacher/monthly/money functions from pinned ancestors.
+Real market loading and protocol adapters are intentionally separate, later GO.
+"""
+import numpy as np
+import own48_states as S
+from ancestor_loader48 import BASE, UNIT, COMPONENTS
+from closure48 import OwnUnitRefusal
+
+TICKERS = BASE.TICKERS
+key_of = BASE.key_of
+
+
+def validate_market(mk):
+    for tf in ('D','H1','H4'):
+        if set(mk.bars[tf]) != set(TICKERS):
+            raise ValueError('full17 frame required')
+        for ticker,h in mk.bars[tf].items():
+            days=np.asarray(h.day,'datetime64[D]')
+            if not len(days) or np.isnat(days).any() or np.any(days[1:]<days[:-1]) or not np.array_equal(np.unique(days),h.days):
+                raise ValueError('own observed clock/order')
+            values=[S.prices(getattr(h,f)) for f in ('o','h','l','c')]
+            if any(v.shape!=days.shape for v in values):
+                raise ValueError('OHLC/date shape')
+            o,high,low,c=values
+            if not ((low<=np.minimum(o,c))&(np.maximum(o,c)<=high)).all():
+                raise ValueError('actual OHLC ordering')
+            if tf=='H4':
+                keys=key_of(h)
+                if np.any(np.diff(keys)<=0) or np.max(np.arange(len(days))-np.searchsorted(days,days))>=64:
+                    raise ValueError('own H4 decision clock')
+
+
+def phase_unit_mask(raw, days, ticker):
+    raw = S.booleans(raw)
+    out = raw.copy()
+    start = None
+    for i, on in enumerate(raw):
+        if not on:
+            start = None
+            continue
+        if start is None:
+            start = days[i]
+        out[i] = bool(UNIT.pair_ok(ticker, start, days[i], days[i], True))
+    return out
+
+
+def _a_quality(ticker, db, h, raw):
+    def at_entry(i):
+        k = np.searchsorted(db.days, h.day[i], side='left')-1
+        if k < 60:
+            return None
+        right = np.arange(k-59, k+1)
+        valid = UNIT.pair_ok(ticker, db.days[right-1], db.days[right], h.day[i])
+        values = np.log(S.prices(db.c[right])/S.prices(db.c[right-1]))
+        return S.downside(values, valid)
+    return S.quality_phases(raw, at_entry)
+
+
+def _b_raw(ticker, h, fast, ratio):
+    def comparable(i, ids):
+        return UNIT.pair_ok(ticker, h.day[ids], h.day[i], h.day[i], True)
+    try:
+        return S.moving_average_phase(h.c, fast, ratio, comparable) == 1
+    except S.NeededUnitRefusal as error:
+        i = error.index
+        ids = np.asarray(error.evidence['window_indices'], int)
+        origin = dict(ticker=ticker, bar_index=i, decision_day=str(h.day[i]),
+                      decision_key=int(key_of(h)[i]), was_holding=True,
+                      comparison_unknown=True,
+                      comparison=dict(used_left_days=[str(d) for d in h.day[ids]],
+                                      used_right_days=[str(h.day[i])]*len(ids),
+                                      decision_day=str(h.day[i]), include_current=True,
+                                      valid=comparable(i, ids).tolist()))
+        raise OwnUnitRefusal('ma_exit_unknown', **origin) from error
+
+
+def entry_sma(close, last, comparable):
+    """Fixed200 entry mean, finite intermediate; not a new raw-price ceiling."""
+    values = S.prices(close)
+    if last < 199:
+        return None
+    ids = np.arange(last-199,last+1)
+    valid = S.booleans(comparable(ids,last))
+    if valid.shape != ids.shape:
+        raise ValueError('entry SMA unit shape')
+    if not valid.all():
+        return None
+    mean = float(np.mean(values[ids]))
+    if not np.isfinite(mean):
+        raise ValueError('nonfinite own entry SMA intermediate')
+    return bool(values[last] > mean)
+
+
+def _c_raw(ticker, db, h, width, threshold, seat):
+    completed = np.searchsorted(db.days, h.day, side='left')-1
+    previous = [None]*len(h.c)
+    current = [None]*len(h.c)
+    gate = [None]*len(h.c)
+    old_day = None
+    for i, d in enumerate(h.day):
+        if old_day is not None and d == old_day:
+            continue
+        old_day = d
+        k = int(completed[i])
+        if k < 0:
+            continue
+        assert db.days[k] < d
+        def pairs(left, right):
+            return UNIT.pair_ok(ticker, db.days[left], db.days[right], d)
+        values = db.c[:k+1]
+        current[i] = S.finite_rsi(values, k, width, pairs)
+        previous[i] = S.finite_rsi(values, k-1, width, pairs)
+        def levels(ids, last):
+            return UNIT.pair_ok(ticker, db.days[ids], db.days[last], d)
+        gate[i] = entry_sma(values, k, levels)
+    try:
+        raw, events = S.reversion_phase(h.day, key_of(h), completed, previous, current,
+                                        seat, gate, threshold)
+    except S.NeededUnitRefusal as error:
+        i = error.index
+        k = int(completed[i])
+        right = np.arange(k-width+1, k+1)
+        if k < width:
+            raise ValueError('holding RSI history failure, not a unit refusal') from error
+        valid = UNIT.pair_ok(ticker, db.days[right-1], db.days[right], h.day[i])
+        if valid.all():
+            raise ValueError('unconfirmed own RSI unit neededness') from error
+        age = len(np.unique(h.day[:i+1]))-1-error.evidence['anchor_session']
+        origin = dict(ticker=ticker, bar_index=i, decision_day=str(h.day[i]),
+                      decision_key=int(key_of(h)[i]), was_holding=True,
+                      comparison_unknown=True, first_event=True, seat_ok=True,
+                      timer_age=int(age),
+                      comparison=dict(used_left_days=[str(d) for d in db.days[right-1]],
+                                      used_right_days=[str(d) for d in db.days[right]],
+                                      decision_day=str(h.day[i]), include_current=False,
+                                      valid=valid.tolist()))
+        raise OwnUnitRefusal('rsi_exit_unknown', **origin) from error
+    return raw, events
+
+
+def positions(mk, specification):
+    validate_market(mk)
+    family, a, b = specification
+    assert (family, a, b, 'dv') in S.descriptors()
+    raw_core, multiplier_core = BASE.original_states(mk)
+    shadow = BASE.shadow_pairs(mk, raw_core)
+    choices, masks = BASE.monthly(mk, shadow, .5, 3)
+    parts = COMPONENTS.components(mk)
+    keys = {t: key_of(mk.bars['H4'][t]) for t in TICKERS}
+    grid = np.unique(np.concatenate(list(keys.values())))
+    index = {t: np.searchsorted(keys[t], grid, side='right')-1 for t in TICKERS}
+    selected = []
+    allowed = np.zeros((len(grid), 17), bool)
+    for i, key in enumerate(grid):
+        month = np.datetime64(int(key//64), 'D').astype('datetime64[M]')
+        order, flags = choices[month]
+        selected.append(list(map(int, order)))
+        allowed[i] = flags
+    def expand(values, default=False):
+        sample = np.asarray(next(iter(values.values())))
+        result = np.full((len(grid), 17), default, dtype=sample.dtype)
+        for j, t in enumerate(TICKERS):
+            good = index[t] >= 0
+            result[good, j] = values[t][index[t][good]]
+        return result
+    cut_core = {t: phase_unit_mask(raw_core[t], mk.bars['H4'][t].day, t) for t in TICKERS}
+    first = S.native_book(expand(cut_core), expand(multiplier_core, 1.), selected, allowed)
+    raw_second = {}
+    multiplier_second = {}
+    events = {}
+    for j, t in enumerate(TICKERS):
+        h, db = mk.bars['H4'][t], mk.bars['D'][t]
+        if family == 'A':
+            raw_second[t] = _a_quality(t, db, h, raw_core[t])
+            multiplier_second[t] = multiplier_core[t]
+        elif family == 'B':
+            raw_second[t] = _b_raw(t, h, a, b)
+            multiplier_second[t] = S.multipliers(raw_second[t], parts[t][2])
+        else:
+            seat = []
+            for d in h.day:
+                order, flags = choices[d.astype('datetime64[M]')]
+                seat.append(j in order and bool(flags[j]))
+            raw_second[t], events[t] = _c_raw(t, db, h, a, b, np.asarray(seat, bool))
+            multiplier_second[t] = S.multipliers(raw_second[t], parts[t][2])
+    if family == 'A' and b == 0:
+        second = np.multiply(first, expand(raw_second))
+    else:
+        cut_second = {t: phase_unit_mask(raw_second[t], mk.bars['H4'][t].day, t) for t in TICKERS}
+        second = S.native_book(expand(cut_second), expand(multiplier_second, 1.), selected, allowed)
+    alpha = a/3 if family == 'A' else .5
+    result = S.native_affine(first, second, alpha)
+    return result, {'grid': grid, 'monthly_masks': masks, 'shared_choices': selected,
+                    'book1_native': first, 'book2_native': second,
+                    'book1_raw': raw_core, 'book2_raw': raw_second,
+                    'book1_multiplier': multiplier_core, 'book2_multiplier': multiplier_second,
+                    'book2_events': events, 'nominal_legacy_scale': 17/3,
+                    'actual_shared_union_max': int(np.max(np.sum((first != 0)|(second != 0), axis=1)))}
+
+
+def effective_cash_weights(mk, position):
+    """Independent mandatory BEFORE-money p/pp/cm/xc caps; never crop/scale."""
+    keys = {t: key_of(mk.bars['H4'][t]) for t in TICKERS}
+    grid = np.unique(np.concatenate(list(keys.values())))
+    if position.shape != (len(grid),17):
+        raise ValueError('native position grid')
+    for values in (position,):
+        if not np.isfinite(values).all() or (values < 0).any():
+            raise ValueError('nonfinite or short position')
+    actual = np.zeros((len(grid), 17))
+    previous = actual.copy()
+    carry_issues = {}
+    for j, ticker in enumerate(TICKERS):
+        h = mk.bars['H4'][ticker]
+        for field in ('c','o','rc','ro'):
+            if getattr(h,field) is not None:
+                if S.prices(getattr(h,field)).shape != h.day.shape:
+                    raise ValueError('actual cash price/clock shape')
+        native = position[np.searchsorted(grid, keys[ticker]), j]
+        if h.cm is not None:
+            cm = np.asarray(h.cm, float)
+            if cm.shape != native.shape or not np.isfinite(cm).all() or (cm <= 0).any():
+                raise ValueError('bad cash multiplier')
+            native = native*cm
+        p = np.r_[0.,native[:-1]]
+        pp = np.r_[0.,0.,native[:-2]]
+        if h.xc is not None:
+            xc = np.asarray(h.xc, float)
+            if xc.shape != native.shape or not np.isfinite(xc).all() or (xc < 0).any() or (xc > 1).any():
+                raise ValueError('bad cash split')
+            pp[1:] *= 1-xc[:-1]
+        valid = UNIT.pair_ok(ticker, h.day[:-1], h.day[1:], h.day[1:], True)
+        for i in np.flatnonzero(~valid)+1:
+            for leg, exposure in (('close',p[i]),('next_gap',pp[i])):
+                if exposure != 0:
+                    carry_issues.setdefault(ticker, []).append(dict(
+                        ticker=ticker,leg=leg,bar_index=int(i),day=str(h.day[i]),
+                        left_day=str(h.day[i-1]),right_day=str(h.day[i]),
+                        exposure=float(exposure),reason='unit-mismatched nonzero actual cash leg'))
+        ix = np.searchsorted(keys[ticker], grid, side='right')-1
+        known = ix >= 0
+        actual[known, j] = p[ix[known]]/17
+        previous[known, j] = pp[ix[known]]/17
+    for values in (position/17, actual, previous):
+        if not np.isfinite(values).all() or (values < 0).any() or (values > .5+1e-12).any() or (values.sum(axis=1) > 1+1e-12).any():
+            raise ValueError('actual capital cap BEFORE money')
+    if carry_issues:
+        ticker = next(t for t in TICKERS if t in carry_issues)
+        raise OwnUnitRefusal('unpriceable_actual_carry', ticker=ticker,
+                             issues=carry_issues[ticker])
+    return {'desired_weight_max': float(np.max(position/17)),
+            'desired_weight_sum_max': float(np.max(position.sum(axis=1)/17)),
+            'actual_bar_weight_max': float(np.max(actual)),
+            'actual_bar_weight_sum_max': float(np.max(actual.sum(axis=1))),
+            'actual_pp_weight_max': float(np.max(previous)),
+            'actual_pp_weight_sum_max': float(np.max(previous.sum(axis=1)))}
+
+
+def reconstruct(mk, position):
+    diagnostics = effective_cash_weights(mk, position)
+    result = BASE.reconstruct(mk, position)
+    result['independent_weight_checks'] = diagnostics
+    result['scale'] = 17/3
+    return result

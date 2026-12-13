@@ -1,0 +1,65 @@
+"""Engineering metadata only; unit labels here do not establish own-audit validity."""
+import hashlib,json,math
+from pathlib import Path
+
+def outcome(expected,rows,saved_directory,*,required_refusal_fields,recognized_codes):
+    if len(expected)!=24 or len(set(expected))!=24:raise ValueError('exact declared24 required')
+    if len(rows)!=48:raise ValueError('all24 started/terminal required')
+    if not required_refusal_fields or not recognized_codes:raise ValueError('API-pinned refusal provenance schema missing')
+    completed=[];blocked=[];native={};refusals={}
+    for i,name in enumerate(expected):
+        start,end=rows[2*i:2*i+2]
+        if start.get('point_name')!=name or start.get('status')!='started':raise ValueError('wrong declared started order')
+        if end.get('point_name')!=name or end.get('status') not in ('completed','blocked_unit'):raise ValueError('invalid native terminal')
+        path=(Path(saved_directory)/name/'daily.parquet').resolve()
+        if not path.is_relative_to(Path(saved_directory).resolve()):raise ValueError('native path resolve-containment')
+        if end['status']=='completed':
+            if not path.is_file():raise ValueError('completed lacks genuine native save')
+            completed.append(name);native[name]={'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+        else:
+            if path.exists():raise ValueError('blocked point must have no fake native series')
+            for key in required_refusal_fields:
+                value=end.get(key)
+                if value is None or value is False or value=='' or value==[] or value=={}:raise ValueError('missing refusal provenance '+key)
+            record=json.loads(end['reason'])
+            if not isinstance(record,dict) or record.get('needed') is not True or not isinstance(record.get('evidence'),dict):raise ValueError('invalid typed refusal metadata')
+            if record.get('code') not in recognized_codes:raise ValueError('unrecognized unit refusal')
+            blocked.append(name);refusals[name]=record
+    family={}
+    for offset,label in ((0,'G48A'),(4,'G48B'),(8,'G48C')):
+        names=expected[offset:offset+4]+expected[offset+12:offset+16]
+        done=all(n in completed for n in names)
+        family[label]={'names':names,'all8_completed':done,'eligibility_state':'COMPLETE_FOR_UNCHANGED_ADMISSION' if done else 'UNKNOWN_UNIT_INCOMPLETE',
+                       'selection_allowed':done,'missing_completed':[n for n in names if n not in completed]}
+    return dict(kind='NATIVE48_PARTIAL_FAMILY_OUTCOME',declared24=24,started24=24,terminal24=24,
+      completed_points=len(completed),blocked_count=len(blocked),blocked_points=[{'name':n,'refusal':refusals[n]} for n in blocked],valid_rows=len(completed),completed_names=completed,
+      blocked_names=blocked,native24_or_partial=native,refusals=refusals,family_eligibility=family,
+      independent_refusal_audit='PENDING',independent_refusal_audit_required='separate own states and bounded input neededness proof',
+      stage_completed_is_not_24_financial_success=True)
+
+
+def bind_source_outcome(native,source,ledger_path,*,expected_version):
+    if source.get('completed') is not True:raise ValueError('source tables outcome not finalized')
+    if not expected_version or source.get('version')!=expected_version:raise ValueError('unexpected source outcome version')
+    for key in ('completed_points','valid_rows','completed_names'):
+        if source.get(key)!=native[key]:raise ValueError('source/native mismatch '+key)
+    if source.get('declared24')!=24 or source.get('started24')!=24:raise ValueError('source lacks declared24 census')
+    if source.get('ledger_sha256')!=hashlib.sha256(Path(ledger_path).read_bytes()).hexdigest():raise ValueError('source ledger SHA mismatch')
+    if source.get('blocked_points')!=[{'name':n,'refusal':native['refusals'][n]} for n in native['blocked_names']]:raise ValueError('blocked evidence mismatch')
+    for fam,own in native['family_eligibility'].items():
+        recorded=source['family_eligibility'][fam]
+        wanted='complete' if own['all8_completed'] else 'UNKNOWN/unit-incomplete'
+        if recorded.get('status')!=wanted:raise ValueError('family completeness mismatch')
+    return source
+
+def selection_records(rows):
+    """Only explicitly unavailable incomplete-family K may become JSON null."""
+    allowed={'K','K_t','K_k','K_orig_k'};out=[]
+    for original in rows:
+        row=dict(original)
+        for key,value in row.items():
+            if isinstance(value,float) and not math.isfinite(value):
+                if math.isnan(value) and key in allowed and row.get('family_eligibility')=='UNKNOWN/unit-incomplete':row[key]=None
+                else:raise ValueError('nonfinite recorded selection '+key)
+        out.append(row)
+    return out

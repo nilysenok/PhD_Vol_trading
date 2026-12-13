@@ -1,0 +1,29 @@
+{
+  "kind": "RECOVERY48_ENGINEERING_STAGE",
+  "stage": "resume48",
+  "completed": true,
+  "runtime_manifest_sha256": "b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100",
+  "original_failed_terminal_sha256": "8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34",
+  "frozen_before_after_exact": true,
+  "attempt_census": {
+    "kind": "PHYSICAL_RECOVERY48_ACTUAL_ATTEMPT_CENSUS",
+    "integrity": true,
+    "errors": [],
+    "baseline_attempts": 2729,
+    "original_started_events": 9,
+    "resumed_started_events": 16,
+    "actual_started_events": 25,
+    "actual_started_events_lower_bound": 25,
+    "distinct_started_names": 24,
+    "total_attempts": 2754,
+    "total_attempts_lower_bound": 2754,
+    "physical_events": 49,
+    "resumed_completed": 16,
+    "resumed_blocked": 0,
+    "resumed_unfinished": [],
+    "all16_terminal": true,
+    "original_failed_ninth": "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "old_ledger_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a",
+    "new_ledger_sha256": "e4496561e8589aaf6a0cc0978f33e3894688e7cc753243281c7b68bc0f7e13d4"
+  }
+}

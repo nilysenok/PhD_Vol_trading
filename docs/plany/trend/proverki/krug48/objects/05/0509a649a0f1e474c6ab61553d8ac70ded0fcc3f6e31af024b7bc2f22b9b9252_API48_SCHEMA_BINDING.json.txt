@@ -1,0 +1,7 @@
+{
+  "previous_API_sha256": "5a53eb99ab1722e6ac1e4855e9d16fa3804aeedf62801028c4c2afee010b1a70",
+  "new_API_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "change": "Only appended exact published outcome lineage/schema metadata after explicit question; old contract prefix unchanged",
+  "FIRST_revised_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "producer_implementation_read": false
+}

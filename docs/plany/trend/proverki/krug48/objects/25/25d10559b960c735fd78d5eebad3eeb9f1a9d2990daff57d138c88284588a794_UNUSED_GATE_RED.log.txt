@@ -1,0 +1,96 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_flat_without_crossing_does_not_require_entry_mean ____________
+
+close = array([1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+3...+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308])
+last = 199, comparable = <function _c_raw.<locals>.levels at 0x1068889d0>
+
+    def entry_sma(close, last, comparable):
+        """Fixed200 entry mean, finite intermediate; not a new raw-price ceiling."""
+        values = S.prices(close)
+        if last < 199:
+            return None
+        ids = np.arange(last-199,last+1)
+        valid = S.booleans(comparable(ids,last))
+        if valid.shape != ids.shape:
+            raise ValueError('entry SMA unit shape')
+        if not valid.all():
+            return None
+        try:
+>           mean = S.checked_mean(values[ids])
+
+/tmp/trend48_admit/own48_core.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+values = array([1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+3...+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308])
+
+    def checked_mean(values):
+        """Existing mean/finite barrier first; exact constant-window identity.
+    
+        Nonconstant float64 arithmetic is unchanged. This is not an epsilon,
+        price ceiling or replacement of old MF100/source monetary algorithms.
+        """
+        a = np.asarray(values, np.float64)
+        if a.ndim != 1 or not len(a) or not np.isfinite(a).all():
+            raise ValueError('finite nonempty mean window')
+        value = float(np.mean(a))
+        if not math.isfinite(value):
+>           raise ValueError('nonfinite MA intermediate')
+E           ValueError: nonfinite MA intermediate
+
+/tmp/trend48_admit/own48_states.py:45: ValueError
+
+The above exception was the direct cause of the following exception:
+
+    def test_flat_without_crossing_does_not_require_entry_mean():
+        days = np.arange(np.datetime64('2018-01-01'), np.datetime64('2018-01-01') + 203)
+        db = SimpleNamespace(days=days, c=np.full(len(days),1e308))
+        h = SimpleNamespace(day=days+1,c=np.full(len(days),100.))
+>       raw, events = C._c_raw('AFLT',db,h,2,10,np.ones(len(days),bool))
+
+/tmp/trend48_numeric_framework_peer/test_unused_c_gate.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/trend48_admit/own48_core.py:122: in _c_raw
+    gate[i] = entry_sma(values, k, levels)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+close = array([1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+3...+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308, 1.e+308,
+       1.e+308, 1.e+308, 1.e+308, 1.e+308])
+last = 199, comparable = <function _c_raw.<locals>.levels at 0x1068889d0>
+
+    def entry_sma(close, last, comparable):
+        """Fixed200 entry mean, finite intermediate; not a new raw-price ceiling."""
+        values = S.prices(close)
+        if last < 199:
+            return None
+        ids = np.arange(last-199,last+1)
+        valid = S.booleans(comparable(ids,last))
+        if valid.shape != ids.shape:
+            raise ValueError('entry SMA unit shape')
+        if not valid.all():
+            return None
+        try:
+            mean = S.checked_mean(values[ids])
+        except ValueError as error:
+            if str(error)=='nonfinite MA intermediate':
+>               raise ValueError('nonfinite own entry SMA intermediate') from error
+E               ValueError: nonfinite own entry SMA intermediate
+
+/tmp/trend48_admit/own48_core.py:94: ValueError
+=============================== warnings summary ===============================
+test_unused_c_gate.py::test_flat_without_crossing_does_not_require_entry_mean
+  /Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_core/_methods.py:127: RuntimeWarning: overflow encountered in reduce
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend48_numeric_framework_peer/test_unused_c_gate.py::test_flat_without_crossing_does_not_require_entry_mean
+1 failed, 1 warning in 0.23s

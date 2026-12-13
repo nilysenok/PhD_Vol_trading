@@ -1,0 +1,75 @@
+"""Pure private frames for projection/bounds/finite and assembly guards."""
+from types import SimpleNamespace
+import numpy as np
+import pandas as pd
+import pytest
+import own48_core as C
+import saved48 as A
+import proverka48 as P
+
+
+def small_market():
+    days=np.array(['2020-01-01','2020-01-02','2020-01-03'],dtype='datetime64[D]')
+    bars={t:SimpleNamespace(day=days,days=days,c=np.full(3,10.),o=np.full(3,10.),
+                           h=np.full(3,10.),l=np.full(3,10.),
+                           cm=None,xc=None,rc=None,ro=None,div=None) for t in C.TICKERS}
+    return SimpleNamespace(bars={'H4':bars},cal={'H4':days,'D':days})
+
+
+def frame(result):
+    rows=[]
+    for j,t in enumerate(C.TICKERS):
+        for i,d in enumerate(result['dates']):
+            rows.append(dict(date=d,ticker=t,pos=result['P'][i,j],g_close=result['G'][i,j],
+                             g_next=result['Gn'][i,j],cost=result['C'][i,j],
+                             entries=result['E'][i,j],scale=17/3))
+    return pd.DataFrame(rows)
+
+
+def test_own_compare_exact_and_nonfinite_never_hidden_by_max():
+    mk=small_market();position=np.zeros((3,17));position[:,0]=8.5
+    result=C.reconstruct(mk,position);q=frame(result)
+    assert max(P.compare(result,q).values())==0
+    q.loc[0,'g_close']=float('nan')
+    with pytest.raises(ValueError,match='Nonfinite recorded'):P.compare(result,q)
+    q=frame(result);result['P'][0,0]=float('nan')
+    with pytest.raises(ValueError,match='Nonfinite own'):P.compare(result,q)
+
+
+def test_saved_arrow_and_returned_clock_guard_private_frames(tmp_path,monkeypatch):
+    q=frame(C.reconstruct(small_market(),np.zeros((3,17))))
+    path=tmp_path/'daily.parquet';path.write_text('private synthetic sentinel')
+    calls=[]
+    def reader(path,**kwargs):
+        calls.append(kwargs);return q.copy()
+    monkeypatch.setattr(A.pd,'read_parquet',reader)
+    assert len(A.read_path(path))==51
+    assert calls[-1]['filters']==[('date','>=',A.START),('date','<',pd.Timestamp('2021-12-31'))]
+    q.loc[0,'scale']=1.
+    with pytest.raises(ValueError,match='nominal scale'):A.read_path(path)
+    q.loc[0,'scale']=17/3
+    q.loc[0,'date']=np.datetime64('2022-01-01')
+    with pytest.raises(ValueError,match='saved bounds'):A.read_path(path)
+    calls.clear()
+    with pytest.raises(PermissionError):A.read_path(tmp_path/'heldout'/'daily.parquet')
+    assert not calls
+
+
+def test_shared_monthly_review_once_and_no_finance_in_positions(monkeypatch):
+    mk=small_market();original={t:np.ones(3,bool) for t in C.TICKERS}
+    multipliers={t:np.ones(3) for t in C.TICKERS};calls=[]
+    monkeypatch.setattr(C.BASE,'original_states',lambda mk:(original,multipliers))
+    monkeypatch.setattr(C.BASE,'shadow_pairs',lambda mk,raw:'one old teacher')
+    def monthly(mk,shadow,wp,top):
+        calls.append((shadow,wp,top))
+        return {np.datetime64('2020-01','M'):(np.array([0,1,2]),np.ones(17,bool))},[]
+    monkeypatch.setattr(C.BASE,'monthly',monthly)
+    monkeypatch.setattr(C.COMPONENTS,'components',lambda mk:{t:(None,None,np.ones(3,bool)) for t in C.TICKERS})
+    monkeypatch.setattr(C.BASE,'reconstruct',lambda *a:(_ for _ in ()).throw(AssertionError('money must not run while constructing positions')))
+    mk.bars['D']=mk.bars['H4']
+    mk.bars['H1']=mk.bars['H4']
+    pos,d=C.positions(mk,('B',10,3))
+    assert calls==[('one old teacher',.5,3)]
+    assert d['actual_shared_union_max']==3 and np.count_nonzero(d['book2_native'])==0
+    assert np.array_equal(pos,.5*d['book1_native'])
+    assert np.all(pos.sum(axis=1)/17==.5)

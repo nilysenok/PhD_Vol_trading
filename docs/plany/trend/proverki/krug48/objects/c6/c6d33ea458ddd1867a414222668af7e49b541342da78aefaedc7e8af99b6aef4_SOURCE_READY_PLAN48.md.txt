@@ -1,0 +1,65 @@
+# Independent numeric48 framework, SOURCE only
+
+Original before-API FIRST21f3 and revised da87 remain immutable in history.
+The exact-constant new-mean correction is explicitly POSTAPI/PREDATA, with
+both measured REDs, old13-file snapshot, new revision and separate peer.
+Science8272, known21, D60 and all7 old independent financial ancestors remain
+unchanged. No producer48 implementation has been read or imported.
+
+Own modules now cover continuous original-core/shared monthly teacher, two
+native books, cash/rotate, own B/C state and MF snapshots/unit phase cuts,
+one source-native affine and one old monetary reconstruction. Desired and
+actual p/pp/cm/xc caps are checked before money; no crop or normalization.
+New signals use only closed ownH4 or completed ownD, with observed clocks.
+
+API metadata only was read after parent BOTH-FIRST ACK: original5a53 snapshot
+and appended262 snapshot/ACK3fbb are explicit. Runtime-schema35a is a SOURCE
+snapshot, not a future success or authentic MF. All actual receipts remain
+uncreated until separate parent stages finish. No actual PINS currently exists.
+
+Saved audit independently recomputes all actual successful native-row metrics,
+halves, close/next, original17/active variants, calendar legacy return, base
+duplicate, primary K_orig and the three extra OLD17227 K diagnostics. It uses
+strict bool/finite/physical incomplete-family tokens and the real48 ledger.
+Incomplete rows are not fabricated; all24 started/terminal and all8-family
+completeness come from bound physical outcomes/census/native paths and hashes.
+
+Actual blocked names must be independently simulated to the needed refusal:
+own raw holding, timestamp/key, used unit endpoints/flags, C first-event and
+timer/seat priority, or nonzero actual cash legs. A label alone cannot pass.
+Only independently selected eligible dv candidates get successful full own
+signal/monetary barsims and future-prefix mutations. Other successful rows get
+saved aggregate checks; no claim to24 successful own signal reconstructions.
+
+The old cash/dividend/RF data-only loader is retained from own47, with Arrow
+TRAIN bound and returned-clock/digest/stat checks. No48 strategy/metric/
+allocator is imported. Source manifest SHA must authenticate before metadata
+freeze reads; output native/terminal/runtimemanifest are supplied explicitly.
+All output files are exclusive resolved TMP paths, ROOT mutations denied.
+
+Pure source checks (no real native inputs):
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider /tmp/trend48_admit/test_first48.py /tmp/trend48_admit/test_framework48.py /tmp/trend48_admit/test_freeze48_fake.py /tmp/trend48_admit/test_saved_driver48.py /tmp/trend48_admit/test_legacy_K48.py /tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py
+
+After actual native48 and separate metadata GO only:
+python3 /tmp/trend48_admit/freeze48.py --go --source-manifest-sha ACTUAL_SOURCE_SHA --runtime-manifest ACTUAL_MF --runtime-sha ACTUAL_MF_SHA --terminal ACTUAL_TERMINAL --terminal-sha ACTUAL_TERMINAL_SHA --output-root ACTUAL_RUN --expected-head ACTUAL_EXPECTED_HEAD
+No placeholder above is an actual receipt. Failed engineering stages require
+explicit --allow-failed-no-selection and forbid financial selection/append.
+
+After successful metadata freeze and separate numeric TRAIN GO only:
+PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/tmp/trend48_admit/cache python3 /tmp/trend48_admit/proverka48.py --development48 --output /tmp/trend48_admit/result.json
+
+Technical48.2 is now committed at fa65e4e8f4288370808ad82351cf6af4a6fe7068;
+full SOURCE peer and parent acceptance still gate actual data/model work.
+Heldout/public/BCDs/forecast/leverage/thesis are
+forbidden; this is not a forecast of admission, performance or eight goals.
+
+Post-SOURCE262a peer corrections, before data: C200 is evaluated lazily only
+for an actual flat first-event crossing with an eligible seat; immutable FIRST
+still verifies the final state trace. Required computed Inf remains an ordinary
+error. Own and recorded diagnostic values are explicitly finite before every
+diagnostic subtraction. Cap upper bounds use inherited1e-9 only; comparison and
+causal tolerances retain their prior values. Private13th money_cap48.py copies
+the old independent reconstruct with exactly one cap constant changed1e-12 to
+1e-9; all other financial AST and seven original ancestor files are unchanged.
+Whole SOURCE262a/99 files and all three peer RED cases remain in the before
+snapshot. The current manifest is an explicit revision, not a rewritten FIRST.

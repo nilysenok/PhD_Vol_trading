@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_recorded_logical_native_uses_explicit_alias_to_exact_current_point ____
+
+completed = (PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-424/test_recorded_logi...S50+dv', 'S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv', ...], 'completed_points': 24, ...})
+tmp_path = PosixPath('/private/var/folders/2j/9n8k9tk15hb4_t0cht5h1_6w0000gn/T/pytest-of-nilysenok/pytest-424/test_recorded_logical_native_u0')
+
+    def test_recorded_logical_native_uses_explicit_alias_to_exact_current_point(completed,tmp_path):
+        cel,out,_=completed
+        assert C.load(cel,C.names(),C.ADDENDUM)['composite']
+        port=tmp_path/'portable_OUT';shutil.copytree(cel,port)
+        plan_path=Path(out['lineage']['recovery_plan_path']);plan=C.read(plan_path)
+        aliases=copy.deepcopy(plan['aliases'])
+        for n in C.names():aliases[str(cel/n/'daily.parquet')]=str(port/n/'daily.parquet')
+        plan['aliases']=aliases
+        plan['reference']['path']=str(port/C.BASE/'daily.parquet')
+        for n in C.names()[:8]:plan['reused_native'][n]['path']=str(port/n/'daily.parquet')
+        plan_path.write_text(json.dumps(plan,sort_keys=True))
+        out['proof_aliases']=aliases;out['lineage']['recovery_plan_sha256']=C.sha(plan_path)
+        out['lineage']['current']['ledger_path']=str(port/'attempts48_resumed.jsonl')
+        # Preserve recorded logical native_proof paths, all point to old CEL;
+        # explicit aliases bind them to exact same-hash current CEL/point files.
+        (port/'outcomes48.json').write_text(json.dumps(out,sort_keys=True))
+        census={k:v for k,v in out.items() if k!='completed'};census['status']='TERMINAL_CENSUS_UNFINALIZED'
+        (port/'terminal_census48.json').write_text(json.dumps(census,sort_keys=True))
+>       assert C.load(port,C.names(),C.ADDENDUM)['composite']
+
+/tmp/trend48_numeric_composite_peer/test_native_alias.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/trend48_admit_rsi/composite48.py:131: in load
+    target=(cel/n/'daily.parquet').resolve();require(target.is_relative_to(cel) and Path(p['path']).resolve()==target and sha(target)==p['sha256'],'contained actual native proof')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+test = False, msg = 'contained actual native proof'
+
+    def require(test,msg):
+>    if not test:raise ValueError(msg)
+E    ValueError: contained actual native proof
+
+/tmp/trend48_admit_rsi/composite48.py:16: ValueError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend48_numeric_composite_peer/test_native_alias.py::test_recorded_logical_native_uses_explicit_alias_to_exact_current_point
+1 failed in 0.26s

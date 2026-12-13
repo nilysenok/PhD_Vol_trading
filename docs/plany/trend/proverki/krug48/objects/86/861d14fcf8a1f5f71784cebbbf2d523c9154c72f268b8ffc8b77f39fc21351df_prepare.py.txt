@@ -1,0 +1,85 @@
+"""Metadata-only recovery freeze. No financial imports or raw payload hashing."""
+import argparse,ast,hashlib,json,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def read(path):return json.loads(Path(path).read_text())
+def need(ok,why):
+ if not ok:raise ValueError(why)
+def checked(ref):
+ p=Path(ref['path']).resolve();need(sha(p)==ref['sha256'],'Evidence changed: '+str(p));return p
+def stat(path):
+ s=Path(path).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+def validate_authority(proof,source_sha,source):
+ need(proof.get('authorized_operation')=='metadata_freeze48_recovery_only' and proof.get('authorized_by'),'actual parent metadata authority')
+ need(proof.get('runtime_SOURCE_sha256')==source_sha,'parent accepts exact final runtime SOURCE')
+ need(proof.get('actual_HEAD')==source['configuration']['registration_commit'],'parent HEAD')
+ need(proof.get('accepted_artifacts')==source['artifacts'],'parent exact artifact bindings')
+ need(proof.get('runtime_code_peer_accepted') is True and proof.get('metadata_builder_peer_accepted') is True,'actual runtime and builder peers')
+ for key in ('runtime_code_peer','metadata_builder_peer'):checked(proof[key])
+ return proof
+
+def freeze(parent_path,parent_sha):
+ dest=HERE/'MANIFEST.json';need(not dest.exists(),'exclusive recovery manifest required')
+ sourcepath=HERE/'SOURCE_SCAFFOLD.json';need(sourcepath.exists(),'final SOURCE not issued; no actual freeze')
+ source=read(sourcepath)
+ for name,h in source['source_files'].items():need(sha(HERE/name)==h,'runtime source drift '+name)
+ need(sha(parent_path)==parent_sha,'parent proof SHA');proof=validate_authority(read(parent_path),sha(sourcepath),source)
+ m=dict(source['configuration'])
+ for key,artifact_name in (('source48_FILES_sha256','source_FILES'),('test_READY_sha256','test_READY'),('independent_numeric_SOURCE_sha256','own_SOURCE')):
+  need(m[key]==source['artifacts'][artifact_name]['sha256'],'configuration/artifact binding '+key)
+ head=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip();need(head==m['registration_commit'],'canonical HEAD changed')
+ need(m['kind']=='RECOVERY48_RUNTIME_MANIFEST_V1' and m['baseline_attempts']==2729 and m['prefix_rows']==2649 and m['cap48']==127,'fixed recovery context')
+ need(len(m['declared_descriptors'])==24 and m['declared_descriptors'][:8]==m['reused_names'] and m['declared_descriptors'][8:]==m['remaining_names'],'specific original8/remaining16')
+ original=read(checked(m['original_failure_seal']));oldmf=read(checked(m['original_runtime_manifest']))
+ need(original['original_MF_sha256']==m['original_runtime_manifest']['sha256'] and original['actual_started_events']==9 and len(original['saved_native8'])==8,'original physical failure')
+ need(sha(original['ledger_path'])==original['ledger_sha256'],'old17 unchanged')
+ oldterminal=read(checked(m['original_terminal']));need(oldterminal['completed'] is False and oldterminal['frozen_before_after_exact'] is True,'historical failed terminal preserved')
+ rawstats=oldmf['precount_input_stat_after'];frames=oldmf['precount_bounded_frames']
+ need(len(rawstats)==5 and len(frames)==3 and set(frames)<=set(rawstats),'accepted exact5stat/3frames')
+ need({p:stat(p) for p in rawstats}==rawstats,'raw stat drift')
+ pins={}
+ def pin(path,h=None):
+  p=Path(path).resolve();need(str(p) not in rawstats,'never hash raw payload')
+  actual=sha(p);need(h is None or actual==h,'pin drift '+str(p));pins[str(p)]=actual
+ # Historical logical pins may refer to exact archived canonical/source beforebytes.
+ aliases=m['old_proof_aliases'];need(len(aliases)==19,'14canonical+5oldrouting aliases')
+ for logical,h in oldmf['frozen'].items():pin(aliases.get(logical,logical),h)
+ for ref in (m['original_failure_seal'],m['original_runtime_manifest'],m['original_terminal'],m['original_scientific_source'],m['original_scientific_input'],m['original_producer_FILES']):pin(checked(ref),ref['sha256'])
+ for row in original['saved_native8'].values():pin(row['path'],row['sha256'])
+ for row in original['canonical_before_changes'].values():pin(row['snapshot'],row['sha256'])
+ artifact={name:checked(ref) for name,ref in source['artifacts'].items()}
+ for name,p in artifact.items():pin(p,source['artifacts'][name]['sha256'])
+ files=read(artifact['source_FILES']);need(len(files['rows'])==12,'source12 ownership')
+ owned={f'cel_{x}48.py' for x in ('grid','sel','select','run','doc','cmd','resume')}|{f'cel_{x}.py' for x in ('bd','cmdlate','sel25','vorota','wrt')}
+ seen=set();folder=Path(m['producer_source_directory']).resolve()
+ for row in files['rows']:
+  p=Path(row['source']).resolve();need(p.parent==folder and p.name in owned and p.name not in seen,'source exact resolve ownership');seen.add(p.name);pin(p,row['after']);ast.parse(p.read_text());need(len(p.read_text().splitlines())<=500,'source line limit')
+ need(seen==owned,'source ownership complete')
+ ready=read(artifact['test_READY'])
+ testroot=Path(m.get('test_source_directory',artifact['test_READY'].parent)).resolve()
+ for rel,h in ready['test_files'].items():
+  p=(testroot/rel).resolve();need(p.is_relative_to(testroot),'test containment');pin(p,h)
+ own=read(artifact['own_SOURCE'])
+ for rel,h in own['files'].items():
+  p=(artifact['own_SOURCE'].parent/rel).resolve();need(p.is_relative_to(artifact['own_SOURCE'].parent.resolve()),'own source containment');pin(p,h)
+ for p,h in own['external_files'].items():pin(p,h)
+ for name,h in oldmf['control_series_sha256'].items():pin(ROOT/'docs/plany/trend/cel'/name/'daily.parquet',h)
+ for leaf,count,key in (('reestr.csv',2649,'prefix_sha256'),('vorota.csv',127,'gate_sha256')):
+  p=ROOT/'docs/plany/trend/cel'/leaf;pin(p,m[key])
+ for p in HERE.glob('*.py'):pin(p)
+ for name,h in source['source_files'].items():pin(HERE/name,h)
+ pin(sourcepath);pin(parent_path,parent_sha)
+ for key in ('runtime_code_peer','metadata_builder_peer'):pin(checked(proof[key]),proof[key]['sha256'])
+ for path,h in proof.get('evidence_files',{}).items():pin(path,h)
+ need({p:stat(p) for p in rawstats}==rawstats,'raw stat drift after metadata')
+ m.update(frozen=pins,precount_input_stat_after=rawstats,precount_bounded_frames=frames,control_series_sha256=oldmf['control_series_sha256'],runtime_ready=True,parent_proof={'path':str(Path(parent_path).resolve()),'sha256':parent_sha})
+ with dest.open('x') as out:out.write(json.dumps(m,indent=2)+'\n')
+ return sha(dest)
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');p.add_argument('--parent-proof',required=True);p.add_argument('--parent-proof-sha',required=True);a=p.parse_args()
+ if not a.go:raise PermissionError('explicit metadata GO required, not model GO')
+ print('Metadata freeze ONLY:',freeze(a.parent_proof,a.parent_proof_sha))
+if __name__=='__main__':main()

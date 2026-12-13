@@ -1,0 +1,35 @@
+{
+  "completed": false,
+  "stage": "run24",
+  "runtime_manifest_sha256": "50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f",
+  "source48_patch_sha256": "8085702a8338720f3ee80243b2f9f29307769451e3cc0e7f16064ecdfc5b15b3",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/trend48_runtime_prepare/runner.py\", line 70, in main\n    exec(compile((HERE/'runtime_body.py').read_text(),str(HERE/'runtime_body.py'),'exec'),namespace)\n  File \"/private/tmp/trend48_runtime_prepare/runtime_body.py\", line 184, in <module>\n    new,stats,selection=RUN.run_krug48(bundle,rate,old,control['wr_orig'],ledger=ledger,series_sink=same_pass_sink)\n  File \"/tmp/trend48_impl/cel_run48.py\", line 289, in run_krug48\n    wc,wn=R13.wides13(bundle,pt)\n  File \"/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_run13.py\", line 65, in wides13\n    return wides_on(bundle.market(kind), pt, bundle.cache(kind))\n  File \"/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_run13.py\", line 51, in wides_on\n    pos = (S25.positions25 if isinstance(pt, G25.P25) else S24.positions24 if isinstance(pt, G24.P24) else S23.positions23 if isinstance(pt, G23.P23) else S22.positions22 if isinstance(pt, G22.P22) else S21.positions21 if isinstance(pt, G21.P21) else S20.positions20 if isinstance(pt, G20.P20) else S19.positions19 if isinstance(pt, G19.P19) else S18.positions18 if new else S16.positions16 if isinstance(pt, G16.P16) else S15.positions15 if isinstance(pt, G15.P15) else S14.positions14 if isinstance(pt, G14.P14) else S13.positions13)(mk, pt, cache)       # \u041b44: \u043a\u0440\u0443\u0433 16 \u2014 `cel_sel16`; \u041b43: \u043a\u0440\u0443\u0433 15 \u2014 `cel_sel15`; \u041b42: \u043a\u0440\u0443\u0433 14 (S4) \u2014 `cel_sel14`\n  File \"/tmp/trend48_impl/cel_sel25.py\", line 189, in positions25\n    return cel_sel48.positions48(mk, pt, cache)\n  File \"/tmp/trend48_impl/cel_sel48.py\", line 230, in positions48\n    r=book_grid48(mk,pt,cache)\n  File \"/tmp/trend48_impl/cel_sel48.py\", line 215, in book_grid48\n    raw,why,detail=_ma_book(mk,t,pt,keys[t]) if pt.q48_kind=='ma' else _rsi_book(mk,t,pt,keys[t],inpool)\n  File \"/tmp/trend48_impl/cel_sel48.py\", line 179, in _rsi_book\n    try:raw,reason=_rsi_engine(b.day,keys,now,prev,eligible,gate_at,pt.q48_y,unit)\n  File \"/tmp/trend48_impl/cel_sel48.py\", line 112, in _rsi_engine\n    if ((a[np.isfinite(a)]<0)|(a[np.isfinite(a)]>100)).any():raise ValueError('book48 RSI range')\nValueError: book48 RSI range\n",
+  "frozen_before_after_exact": true,
+  "attempt_census": {
+    "scope": "actual48 ledger started UNION48 registry; controls/smoke/audit are separate",
+    "integrity": true,
+    "errors": [],
+    "ledger_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a",
+    "valid_events": 17,
+    "distinct_started": 9,
+    "distinct_completed": 8,
+    "distinct_blocked_unit": 0,
+    "registered48": 0,
+    "pending_not_registered": [
+      "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+    ],
+    "unexpected_names": [],
+    "actual_new_descriptors_lower_bound": 9,
+    "baseline_attempts": 2729,
+    "total_attempts": 2738,
+    "total_attempts_lower_bound": 2738
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "POSTDATA_COMPOSITE_METADATA_SOURCE_ONLY",
+  "before_f542_sha256": "f542ec61fc8926b38bcc31ff8e7c2b50bc8b73ffdcd383f10b4e04a3cb0eaa8e",
+  "before216_exact": true,
+  "new_owned_module": "composite48.py",
+  "main_modules_before": 13,
+  "main_modules_after": 14,
+  "changed_existing_modules": [
+    "freeze48.py",
+    "outcome48.py",
+    "proverka48.py",
+    "saved48.py"
+  ],
+  "unchanged_main_modules": [
+    "ancestor_loader48.py",
+    "closure48.py",
+    "csv_guard48.py",
+    "ledger48.py",
+    "legacy_K48.py",
+    "money_cap48.py",
+    "needed48.py",
+    "own48_core.py",
+    "own48_states.py"
+  ],
+  "economic_functions_changed": false,
+  "original_FIRST50de_immutable": true,
+  "actual_pure_CHECK": {
+    "passed": 100,
+    "old68_passed": true,
+    "new_composite32_passed": true,
+    "exit_code": 0,
+    "seconds": 0.62,
+    "tool_chunk_id": "660897"
+  },
+  "whole_source_compile_AST": true,
+  "PINS_created": false,
+  "actual_market_reads_models": 0,
+  "ROOT_writes": 0,
+  "limits": "Completed recovery metadata path only. Failed recovery stage is failclosed; no financial selection or fake complete result. Pure typed-block recognition is not independent neededness proof; unchanged numeric driver reproduces every actual blocked descriptor after separate GO."
+}

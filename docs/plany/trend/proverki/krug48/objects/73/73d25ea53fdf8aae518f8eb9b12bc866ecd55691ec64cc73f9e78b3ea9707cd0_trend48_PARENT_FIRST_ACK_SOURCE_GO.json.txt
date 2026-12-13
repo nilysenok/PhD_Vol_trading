@@ -1,0 +1,64 @@
+{
+  "status": "PARENT_FIRST48_ACK_SOURCE_ONLY_GO_BEFORE_PRODUCER_API",
+  "publication_HEAD": "882afde8420adefe58801457feb3f6ac1d269272",
+  "technical_HEAD": "2bc26795e1b85df0f3b19b0bfdbb76bf13c77224",
+  "science_body_sha": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "known21_sha": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c",
+  "test_first_path": "/tmp/trend48_tests/ORACLE_FIRST_REVISION2.json",
+  "test_first_sha": "fd876eb4c71a23446091d4dbc3c9d83b4c8a17c7ab7dac3f2fb62a667fd18bc1",
+  "numeric_first_path": "/tmp/trend48_admit/FIRST_SOURCE_MANIFEST_REVISED.json",
+  "numeric_first_sha": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "peer_path": "/tmp/trend48_first_peer/FINAL_REVIEW.json",
+  "peer_sha": "bd795cf7277819757827f36db5b9ed25cb2f2d812a21ba5c0509d39e006900af",
+  "parent_actual_pure": {
+    "tests": {
+      "exit": 0,
+      "passed": 41,
+      "log": "/tmp/trend48_parent_first_revised2/pytest.log",
+      "log_sha256": "74b0158fd0a1ce2c2c0fdae88c68670c08b6d8e630889b21af0f545f53ea74de"
+    },
+    "numeric": {
+      "exit": 0,
+      "passed": 25,
+      "log": "/tmp/trend48_parent_first_revised/numeric/pytest.log",
+      "log_sha256": "d70d7f2205bdd942313e1b696c9f3f33681a85979da6239756ca2f10e3596bf9"
+    }
+  },
+  "source_only_go": {
+    "actor": "admission45",
+    "tmp": "/tmp/trend48_impl",
+    "new": [
+      "cel_grid48.py",
+      "cel_sel48.py",
+      "cel_select48.py",
+      "cel_run48.py",
+      "cel_doc48.py",
+      "cel_cmd48.py"
+    ],
+    "narrow_existing": [
+      "cel_bd.py",
+      "cel_cmdlate.py",
+      "cel_sel25.py",
+      "cel_vorota.py",
+      "cel_wrt.py"
+    ],
+    "max_lines": 500,
+    "extra_helpers": "requires explicit parent ownership BEFORE counting",
+    "ROOT_write": false,
+    "market_reads": false,
+    "financial_models": false,
+    "runtime_go": false
+  },
+  "required_unchanged": "R13/M.bar_series/unit44.1/teacher/S37/RF/divbook/oldscale/oldtests/targets/main17includinginactive0/calendar. SHAREONE monthlytop3 union≤3, native17/3,oneexec/fee,orderednativeaffine,cap1/.5 with inheritedold1e-9notnewEPS,financialMnotinput.",
+  "required_error_semantics": "exactOLD_D60full60zeros/operatororder/noextrapertermunderflow; computednonfiniteMAF/Sordinaryerror, stablefiniteMAallowed; unexpected/nonfinite/cap/sink/pinsabort notunitblocked. Typedunitneedednessrequiresactualproof; familyall8complete,missingKUNKNOWN.",
+  "before_API_and_implementation": true,
+  "actual_new48_market_models": 0,
+  "counters": {
+    "prefix": 2649,
+    "attempts": 2729,
+    "public_cap": 127,
+    "views": 2
+  },
+  "goal": "still7of8best122; taskcontinuesuntilall8, no heldout/B/C/D/thesis/maincopy/gl3-v writes",
+  "created_UTC": "2026-12-12T22:29:50.068813+00:00"
+}

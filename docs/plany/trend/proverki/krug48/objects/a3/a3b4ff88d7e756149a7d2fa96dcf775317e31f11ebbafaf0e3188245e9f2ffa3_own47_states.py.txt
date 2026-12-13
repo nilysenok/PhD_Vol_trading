@@ -1,0 +1,119 @@
+"""Independent SCIENCE47 states and capital algebra, written before producer API."""
+import numpy as np
+import own45_core as BASE
+from own46_features import pair_ok,validate
+UNKNOWN=-1
+
+class UnknownExit(ValueError):
+    def __init__(self,index,votes):
+        self.index=int(index);self.votes=list(votes);super().__init__('unresolved held exit at '+str(index))
+
+def strict_bool(value):
+    a=np.asarray(value)
+    if a.dtype.kind!='b':raise ValueError('mandatory actual boolean array')
+    return a
+
+def observed_events(days,k=1,e=1):
+    """Online union observed dates; no future month length or sliced epoch."""
+    ds=np.asarray(days,'datetime64[D]')
+    if np.isnat(ds).any() or np.any(ds[1:]<ds[:-1]):raise ValueError('calendar order')
+    out=np.zeros(len(ds),bool);previous=None;month=None;ordinal=0
+    for i,d in enumerate(ds):
+        if previous is not None and d==previous:continue
+        m=d.astype('datetime64[M]');ordinal=ordinal+1 if m==month else 1
+        if ordinal==k and int(m.astype(int))%e==0:out[i]=True
+        previous=d;month=m
+    return out
+
+def daily_channel(db,ticker,n):
+    """Completed own D state; comparison visibility is next own D/H4 decision."""
+    days,_,c=validate(db);out=np.zeros(len(c),np.int8);state=0
+    for k in range(n,len(c)):
+        # Endpoints all completed at first following observed decision date.
+        decision=days[k]+np.timedelta64(1,'D')
+        j=np.arange(k-n,k)
+        if not pair_ok(ticker,days[j],days[k],decision).all():state=UNKNOWN
+        else:
+            upper=float(np.max(db.h[j]));lower=float(np.min(db.l[j]))
+            if c[k]>upper:state=1
+            elif c[k]<lower:state=0
+            # A known interior observation cannot reconstruct UNKNOWN memory.
+        out[k]=state
+    return out
+
+def voter(votes,q):
+    a=np.asarray(votes)
+    if a.ndim!=2 or a.shape[1]!=3 or not np.isin(a,[-1,0,1]).all() or q not in (2,3):raise ValueError('voter contract')
+    state=False;out=np.zeros(len(a),bool)
+    for i,row in enumerate(a):
+        long=int(np.sum(row==1));unknown=int(np.sum(row==UNKNOWN))
+        if state:
+            if long:state=True
+            elif unknown:raise UnknownExit(i,row.tolist())
+            else:state=False
+        elif long>=q:state=True
+        out[i]=state
+    return out
+
+def phase_multiplier(state,market):
+    state=strict_bool(state);market=strict_bool(market)
+    if state.shape!=market.shape:raise ValueError('multiplier shape')
+    out=np.ones(len(state));weight=1.
+    for i,on in enumerate(state):
+        if on and (i==0 or not state[i-1]):weight=1. if market[i] else .5
+        out[i]=weight
+    return out
+
+def phase_mask(state,days,ticker):
+    state=strict_bool(state);out=state.copy();start=None
+    for i,on in enumerate(state):
+        if not on:start=None;continue
+        if start is None:start=days[i]
+        out[i]=bool(pair_ok(ticker,start,days[i],days[i],True))
+    return out
+
+def pullback_setup(db,ticker,n,k,decision):
+    days,_,c=validate(db)
+    if k<n+1:return False,'history'
+    j=np.arange(k-n,k+1)
+    if not pair_ok(ticker,days[j-1],days[j],decision).all():return False,'unit'
+    return bool(np.all(np.diff(c[k-n-1:k])<0) and c[k]>c[k-1]),'known'
+
+def pullback_state(days,keys,st,allowed,setup_index,setup_good,setup_st,setup_key,t):
+    """Each setup is offered once, on first own H4 of next observed day."""
+    days=np.asarray(days,'datetime64[D]');keys=np.asarray(keys);st=strict_bool(st);allowed=strict_bool(allowed);setup_good=strict_bool(setup_good);setup_st=strict_bool(setup_st)
+    if any(len(x)!=len(days) for x in (keys,st,allowed,setup_index,setup_good,setup_st,setup_key)):raise ValueError('pullback shape')
+    out=np.zeros(len(days),bool);on=False;anchor=None;session=-1;old_day=None;last_exit=-1;used=set();reasons=[]
+    for i,d in enumerate(days):
+        first=old_day is None or d!=old_day
+        if first:session+=1
+        old_day=d;exited=False
+        if on and (not st[i] or not allowed[i] or session-anchor>=t):
+            on=False;last_exit=int(keys[i]);exited=True;reasons.append((i,'exit'))
+        k=int(setup_index[i])
+        if first and k>=0 and k not in used:
+            used.add(k)
+            if on or exited:reasons.append((i,'held_or_exit_discard'))
+            elif bool(setup_good[i]) and bool(setup_st[i]) and st[i] and allowed[i] and int(setup_key[i])>last_exit:
+                on=True;anchor=session;reasons.append((i,'entry'))
+            else:reasons.append((i,'first_event_discard'))
+        out[i]=on
+    return out,reasons
+
+def capital_book(signals,multipliers,chosen,allowed):
+    signals=strict_bool(signals);allowed=strict_bool(allowed);multipliers=np.asarray(multipliers,float)
+    if signals.shape!=multipliers.shape or signals.ndim!=2 or signals.shape[1]!=17:raise ValueError('book shape')
+    if not np.isfinite(multipliers).all() or not np.isin(multipliers,[.5,1.]).all():raise ValueError('book multipliers')
+    out=np.zeros(signals.shape);occupied=np.zeros(signals.shape,bool)
+    for i in range(len(signals)):
+        order=np.asarray(chosen[i],int)
+        if len(order)>3 or len(set(order))!=len(order) or (order<0).any() or (order>=17).any():raise ValueError('three seats')
+        live=[j for j in order if allowed[i,j] and signals[i,j]]
+        for j in live:out[i,j]=min(1/len(live),.5)*multipliers[i,j];occupied[i,j]=True
+    if (out.sum(axis=1)>1+1e-12).any() or (out>.5+1e-12).any():raise ValueError('book cap')
+    return out,occupied
+
+def combine(first,second=None):
+    a=np.asarray(first,float);u=a if second is None else .5*a+.5*np.asarray(second,float)
+    if not np.isfinite(u).all() or (u<0).any() or (u>.5+1e-12).any() or (u.sum(axis=1)>1+1e-12).any():raise ValueError('combined capital')
+    return 17*u

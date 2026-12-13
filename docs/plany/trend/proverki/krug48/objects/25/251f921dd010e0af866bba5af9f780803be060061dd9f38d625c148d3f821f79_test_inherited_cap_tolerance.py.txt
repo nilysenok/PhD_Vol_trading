@@ -1,0 +1,11 @@
+import sys
+import numpy as np
+sys.path.insert(0,'/tmp/trend48_admit')
+import own48_states as S
+
+def test_published_inherited_cap_tolerance_not_replaced():
+    a=np.zeros((1,17));a[0,0]=17*(.5+5e-10)
+    # Old44.1 canonical tolerance is 1e-9 fractions, as Technical48.1 retained.
+    assert (a/17<=.5+1e-9).all()
+    result=S.native_affine(a,a,.5)
+    assert np.array_equal(result,a)

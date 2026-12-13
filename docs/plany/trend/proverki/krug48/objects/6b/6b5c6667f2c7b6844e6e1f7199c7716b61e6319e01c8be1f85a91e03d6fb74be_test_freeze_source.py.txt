@@ -1,0 +1,46 @@
+"""Pure synthetic acceptance/metadata guards. Never invoke freeze or raw IO."""
+import argparse,copy,hashlib,importlib.util,json,sys,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+S=Path(__file__).with_name('freeze47.py');spec=importlib.util.spec_from_file_location('freeze47_source_test',S);F=importlib.util.module_from_spec(spec);spec.loader.exec_module(F)
+class FreezeSource(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)
+  peer=self.p/'synthetic_peer.json';peer.write_text('{"synthetic":true}')
+  self.proof=dict(status='PASS',authorized_operation='metadata_freeze47_only',authorized_by='synthetic only',runtime_source_peer_accepted=True,metadata_builder_peer_accepted=True,actual_HEAD=F.HEAD,runtime_SOURCE_sha256='a'*64,accepted_pins=dict(F.EXPECTED),runtime_code_peer={'path':str(peer),'sha256':F.sha(peer)},metadata_builder_peer={'path':str(peer),'sha256':F.sha(peer)},card_sha256='b'*64)
+ def valid(self):return F.acceptance(self.proof,'a'*64)
+ def test_valid_synthetic_acceptance(self):self.assertIs(self.valid(),self.proof)
+ def test_without_both_real_peer_acceptances_refuse(self):
+  for key in ('runtime_source_peer_accepted','metadata_builder_peer_accepted'):
+   p=copy.deepcopy(self.proof);p[key]=False
+   with self.assertRaises(ValueError):F.acceptance(p,'a'*64)
+ def test_status_not_authority(self):
+  for key,value in [('status','PENDING'),('authorized_operation','run24'),('authorized_by','')]:
+   p=copy.deepcopy(self.proof);p[key]=value
+   with self.assertRaises(ValueError):F.acceptance(p,'a'*64)
+ def test_wrong_HEAD_or_runtime_source_refuse(self):
+  for key in ('actual_HEAD','runtime_SOURCE_sha256'):
+   p=copy.deepcopy(self.proof);p[key]='x'
+   with self.assertRaises(ValueError):F.acceptance(p,'a'*64)
+ def test_any_wrong_accepted_pin_refuses(self):
+  for key in F.EXPECTED:
+   p=copy.deepcopy(self.proof);p['accepted_pins'][key]='0'*64
+   with self.assertRaises(ValueError):F.acceptance(p,'a'*64)
+ def test_peer_receipt_drift(self):
+  Path(self.proof['runtime_code_peer']['path']).write_text('drift')
+  with self.assertRaises(ValueError):self.valid()
+ def test_card_must_be_explicit(self):
+  self.proof.pop('card_sha256')
+  with self.assertRaises(ValueError):self.valid()
+ def test_source_only_default_no_go(self):
+  with patch.object(sys,'argv',['freeze47.py','--parent-proof','NOFILE','--parent-proof-sha','0'*64]),patch.object(F,'freeze') as call:
+   with self.assertRaises(PermissionError):F.main()
+   call.assert_not_called()
+ def test_catalogue_exact_source_metadata(self):
+  names=F.catalogue();self.assertEqual(len(names),24);self.assertEqual(len(set(names)),24)
+  self.assertTrue(all(n.endswith('+dv') for n in names[:12]));self.assertEqual([n[:-3] for n in names[:12]],names[12:])
+ def test_stat_is_metadata_only(self):
+  p=self.p/'synthetic.raw';p.write_bytes(b'NOT MARKET')
+  with patch.object(Path,'read_bytes',side_effect=AssertionError('payload prohibited')):
+   self.assertEqual(F.stat(p)['size'],10)
+if __name__=='__main__':unittest.main()

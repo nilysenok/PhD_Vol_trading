@@ -1,0 +1,99 @@
+"""Independent physical record checks and mandatory own neededness matching."""
+import datetime
+import hashlib
+import json
+import math
+from closure48 import OwnUnitRefusal
+from ancestor_loader48 import BASE
+
+CODES = {'ma_exit_unknown','rsi_exit_unknown','unpriceable_actual_carry'}
+
+
+def day(value):
+    if not isinstance(value, str):
+        raise ValueError('date string required')
+    return datetime.date.fromisoformat(value)
+
+
+def validate_record(record):
+    if not isinstance(record,dict) or set(record) != {'code','needed','evidence'} or record['code'] not in CODES or record['needed'] is not True:
+        raise ValueError('specific needed refusal record required')
+    code,e = record['code'],record['evidence']
+    if not isinstance(e,dict) or e.get('ticker') not in BASE.TICKERS:
+        raise ValueError('actual ticker context')
+    if code == 'unpriceable_actual_carry':
+        if not isinstance(e.get('issues'),list) or not e['issues']:
+            raise ValueError('nonempty actual issues required')
+        for issue in e['issues']:
+            if issue.get('ticker') != e['ticker'] or issue.get('leg') not in ('close','next_gap','next_intrabar'):
+                raise ValueError('actual leg/ticker')
+            if type(issue.get('bar_index')) is not int or issue['bar_index'] < 0:
+                raise ValueError('actual leg index')
+            value = issue.get('exposure')
+            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value == 0:
+                raise ValueError('actual finite nonzero cash exposure')
+            for key in ('day','left_day','right_day'):
+                day(issue.get(key))
+            if not isinstance(issue.get('reason'),str) or not issue['reason']:
+                raise ValueError('actual reason')
+        return record
+    if type(e.get('bar_index')) is not int or e['bar_index'] < 0 or type(e.get('decision_key')) is not int:
+        raise ValueError('decision clock')
+    decision = day(e.get('decision_day'))
+    if e.get('was_holding') is not True or e.get('comparison_unknown') is not True:
+        raise ValueError('needed holding unknown required')
+    if code == 'rsi_exit_unknown':
+        if e.get('first_event') is not True or e.get('seat_ok') is not True or type(e.get('timer_age')) is not int or not 0 <= e['timer_age'] < 5:
+            raise ValueError('RSI known-priority exit not ruled out')
+    c=e.get('comparison')
+    if not isinstance(c,dict) or c.get('decision_day') != e['decision_day'] or type(c.get('include_current')) is not bool:
+        raise ValueError('comparison context')
+    left,right,valid=(c.get(k) for k in ('used_left_days','used_right_days','valid'))
+    if not all(isinstance(v,list) for v in (left,right,valid)) or not left or len(left)!=len(right) or len(left)!=len(valid):
+        raise ValueError('used comparison shape')
+    if any(type(v) is not bool for v in valid) or all(valid):
+        raise ValueError('actual invalid unit comparisons required')
+    if c['include_current'] != (code == 'ma_exit_unknown'):
+        raise ValueError('H4 current/D completed visibility')
+    for token in left+right:
+        d=day(token)
+        if d > decision or (not c['include_current'] and d == decision):
+            raise ValueError('future/uncompleted comparison')
+    return record
+
+
+def compare_needed(record,error):
+    validate_record(record)
+    if not isinstance(error,OwnUnitRefusal) or error.code != record['code']:
+        raise ValueError('own typed refusal mismatch')
+    source,own=record['evidence'],error.origin
+    fields=['ticker']
+    if error.code == 'unpriceable_actual_carry':
+        def identity(x):
+            return tuple(x[k] for k in ('ticker','leg','bar_index','day','left_day','right_day','exposure'))
+        if {identity(x) for x in own['issues']} != {identity(x) for x in source['issues']}:
+            raise ValueError('own actual nonzero cash legs differ')
+    else:
+        fields += ['bar_index','decision_key','decision_day','was_holding','comparison_unknown','comparison']
+        if error.code == 'rsi_exit_unknown':
+            fields += ['first_event','seat_ok','timer_age']
+    if any(own.get(k) != source[k] for k in fields):
+        raise ValueError('own rawstate/clocks/needed comparisons differ')
+    return dict(own_refusal_confirmed=True,code=error.code,
+                own_state_and_comparison=own,recorded=record,
+                recorded_refusal_canonical_sha256=hashlib.sha256(json.dumps(record,sort_keys=True).encode()).hexdigest())
+
+
+def reproduce(market,records,positions,reconstruct,parse):
+    result={}
+    for name,record in records.items():
+        validate_record(record)
+        mk=market(name)
+        try:
+            position,_=positions(mk,parse(name))
+            reconstruct(mk,position)
+        except OwnUnitRefusal as error:
+            result[name]=compare_needed(record,error)
+        else:
+            raise ValueError('recorded blocked name not independently needed: '+name)
+    return result

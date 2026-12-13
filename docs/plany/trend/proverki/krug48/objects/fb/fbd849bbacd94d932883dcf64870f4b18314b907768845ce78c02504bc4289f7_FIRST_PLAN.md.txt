@@ -1,0 +1,56 @@
+# Independent numeric48 FIRST, before producer API
+
+Published science only: commit882afde8420adefe58801457feb3f6ac1d269272,
+SCIENCE48 body82720495 and21known-answer ef29879b. No producer48 API,
+implementation, market records, saved financial rows or actual input pins read.
+
+own48_states.py independently implements the new A qualifier phase, native
+cash/rotate book algebra, B closed-ownH4 moving-average state, C completed-ownD
+finite-logRSI crossing state and fixed observed-session timer. The single monthly
+top3 is an input inherited from the proved original C02 independent monthly
+implementation, never recalculated for each book. Both books union<=3.
+
+The operator is source-native n1+alpha*(n2-n1) with separate float64 operations;
+book-native n uses min(17/k,8.5)*signal*m. No fraction roundtrip, no book P&L
+averaging, no new nominal divisor. Only after composition comes one monetary
+path. Endpoints0/1 are fixtures and are rejected as actual trials.
+
+Exact previous independent money/metrics/state ancestors are saved under
+ancestors/ and bound by ANCESTORS.json. own45_core.py contains the independent
+source money reconstruction (cm, p/pp, xc, close/next, dividends, one turnover
+fee); the pure fixture exercises this unchanged code using private constant
+prices and17 synthetic ticker arrays. Historical47 state/core files are history,
+not an authority to inherit its union6 allocation. own47 metrics are preserved
+byteexact. Any later import aliases/adapters must be explicit, not production.
+
+The API-free state methods receive unit comparability callbacks and completed
+daily indices from the future bounded adapter. That adapter must independently
+prove actual own clocks, actual needed comparisons and U44 endpoint visibility:
+B includes current closed-H4; C uses only k<ownH4day, L return pairs, and all200
+entry-SMA levels. No UNKNOWN cash zero, no known-memory imputation, no reset on
+half/year/seat/unit cut. Needed held exit unknown is a refusal; unrelated bad
+prices, nonfinite/cap/schema/IO/pin errors are aborts. Known C seat/timer exit
+does not require RSI and cannot reenter the same event.
+
+scientific_completion is a synthetic scientific expectation, not a guessed
+producer ledger schema. Actual adapter/schema exchange waits for both FIRST
+ACK. Every real blocked point must be independently reconstructed, not accepted
+from its label. All24 attempts and unfinished/error evidence survive census;
+family eligibility needs every one of its8 dv/raw points, otherwise UNKNOWN K,
+never a substitute zero or a removed neighbour.
+
+Actual preparation still PENDING: the saved-row reader, protocol-aware freezer,
+full independent book/source assembly, actual unit-refusal evidence adapter,
+historical127 U6 and saved24/half/next/K comparison driver. This FIRST pins own
+scientific expectations before API; it is not numerical admission READY and
+does not attest any future financial result. Pure acceptance is24 tests, not
+24 market simulations. New no-data source changes must preserve FIRST files.
+
+Pure checks only:
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider /tmp/trend48_admit/test_first48.py
+
+Future actual work requires separate parent GO for metadata freeze and TRAIN
+execution, genuine runtime/ledger/terminal receipts. Prefix2649, attempt2729,
+history/current127 are publication context, not fabricated future receipts.
+TRAIN <=31.12.2021 Arrow + returned clock; public <=03.02.2026 only with later
+explicit gate GO. Heldout/B/C/D/forecast/leverage/thesis are prohibited.

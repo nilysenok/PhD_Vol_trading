@@ -1,0 +1,8 @@
+{
+  "scope": "Pure same mean/equality edge, no market/producer implementation",
+  "closes": "200 identical float(1.1)",
+  "computed_mean": 1.0999999999999996,
+  "actual_above_sma": true,
+  "mathematical_strict_above_expected": false,
+  "FIRST_unchanged": true
+}

@@ -1,0 +1,305 @@
+{
+  "actual_started_events": 25,
+  "addendum_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42",
+  "blocked_points": [],
+  "completed": true,
+  "completed_names": [
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "completed_points": 24,
+  "declared24": 24,
+  "distinct_started_names": [
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+  ],
+  "family_eligibility": {
+    "G48A": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    },
+    "G48B": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    },
+    "G48C": {
+      "blocked_names": [],
+      "completed_names": [
+        "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ],
+      "status": "complete"
+    }
+  },
+  "lineage": {
+    "current": {
+      "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08",
+      "ledger_path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/attempts48_resumed.jsonl",
+      "ledger_sha256": "e4496561e8589aaf6a0cc0978f33e3894688e7cc753243281c7b68bc0f7e13d4",
+      "run_id": "recovery48-remaining16-1",
+      "sourceSHA": "ea87701068fc7a9681dd3bc9ef66483f4e93dc57fe6bcc40b72a6fdfda91a74c"
+    },
+    "original": {
+      "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08",
+      "ledger_path": "/tmp/trend48_run/docs/plany/trend/cel/attempts48.jsonl",
+      "ledger_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a",
+      "run_id": "runtime48-full17-1",
+      "sourceSHA": "02ce1701b127e7ede3db7ecbf77940fd632499bdad3fa6b45b0040b797ef28ae"
+    },
+    "recovery_plan_path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/recovery_plan48.json",
+    "recovery_plan_sha256": "d90b0144cc37d6983d8bdef6ed6d4bfe5d244ba1f9350e4276172da83a5958e2",
+    "remaining_names": [
+      "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+    ],
+    "reused_names": [
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+    ]
+  },
+  "native_proof": {
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "e76b963a6ecf4f0b21c9269cd1d79735cc48832ac01f2977cb09fdcc3e37a1ad"
+    },
+    "S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "5476ad5eba01475c0c218a66352f4773bcfd62f49ea011824093473afe60e28d"
+    },
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "91d6a20e03eee3e8a265e1c488e95fcfa94d24bd05d70181fd9b4baed61626de"
+    },
+    "S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "59bd992b160a44d40ed633f726f2a13bc5f10ef098305b25c06cee575ca4038b"
+    },
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "622d766c14bc929805bff598483cdbb7aff09f887fbc9757107f0cb4181b7227"
+    },
+    "S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "068d1e52b1f81610ad830d47850f2d73c9934c8b541653d624d882d586ea87a4"
+    },
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "5bb68e276359573cc2a80a54d99de56ce19e6038ac0496298d1510d580f24c59"
+    },
+    "S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "a990f66f0a616b5b16d710a0930f2a07bcfb598d92d3d96d35dacd1074063017"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "9fe7197590e39f573b3ca944e77dd4117a706408b8cdeb611f7e0c9194a8d576"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "163cbea709861dc8714970dd1f663b7aeb3ece4461683e25757376e6f5c2ba7d"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "60019fb97481a8fc3ae38bac05055232c58d745f75ba64392adb465dda91183b"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "854c232c0a888dd51fff8ec187eb0d4f2cb6adbef8a021133035cc0460e49977"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "9aa9286433aa7d56e991e226d23fb751aa88df05732a7004f1ab7aa06d9f4d1e"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "2b6f3e7728b35c5b318047b67041af37ef5ade3b5f9ec57d54fa398056b3e1d1"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "22fc2bb206f7e0d3a0c63ba56be14af8d76d05914358fbc6972a90b6ebca7551"
+    },
+    "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "original",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014"
+    },
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "5d662084e48b759d8d4509b4d3722aeca4f991aeb92b841805694c16dff4d18e"
+    },
+    "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "c9e66eacb912f053abdfd2a955f9ae1b50a7c248c582f8c8dac00eb13b3c6338"
+    },
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "006e49c1365e4909e10f82e96bf8c014231a6e80b60450ce4ec50648beb5f650"
+    },
+    "S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr2q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "2e5e9a34d357dddcd592d780e2fdd1b8a66657b73275e0ae0f1de012789d8d81"
+    },
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "eb120a479b152b0c5b789f1684d0c4b1556bab0dbb941bd735af0d9069c53800"
+    },
+    "S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr3q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "cf7a9a8c2f37e0081da47f4d8fd0b7e6e43fc2d1b0b8b277c64cfbe7af7f56cf"
+    },
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50/daily.parquet",
+      "sha256": "71a71c718498cb9ec7dd33988d05b0bffc0d97840a72c792a0b61ec826c00784"
+    },
+    "S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv": {
+      "origin": "resumed",
+      "path": "/private/tmp/trend48_resumed/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+sr3q20t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+      "sha256": "2e49560f40450f9f56160936e6c6b1603560efea3bec3faed6795e4c81b0d319"
+    }
+  },
+  "original_failed_attempts": [
+    {
+      "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08",
+      "name": "S4-H4-p40-m3-L-f0+sr2q10t5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "run_id": "runtime48-full17-1",
+      "sourceSHA": "02ce1701b127e7ede3db7ecbf77940fd632499bdad3fa6b45b0040b797ef28ae"
+    }
+  ],
+  "proof_aliases": {
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/CEL_KARTOCHKA.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/CEL_KARTOCHKA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/GATES48.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/GATES48.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/PEREDACHA.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/PEREDACHA.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/ZHURNAL.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/ZHURNAL.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_bd.py": "/tmp/trend48_impl/before/cel_bd.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_cmdlate.py": "/tmp/trend48_impl/before/cel_cmdlate.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_sel25.py": "/tmp/trend48_impl/before/cel_sel25.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_vorota.py": "/tmp/trend48_impl/before/cel_vorota.py",
+    "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/scripts/trend/cel_wrt.py": "/tmp/trend48_impl/before/cel_wrt.py"
+  },
+  "science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "started24": 24,
+  "valid_rows": 24,
+  "version": "composite-recovery48-v1"
+}

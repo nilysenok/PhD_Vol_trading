@@ -1,0 +1,14 @@
+{
+  "status": "PARENT_ACK_METADATA_ONLY_API_APPEND_AFTER_FIRST",
+  "created_UTC": "2026-12-12T22:35:56.314587+00:00",
+  "API_path": "/tmp/trend48_impl/API.md",
+  "API_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "previous_API_sha256": "5a53eb99ab1722e6ac1e4855e9d16fa3804aeedf62801028c4c2afee010b1a70",
+  "previous_byteexact_prefix_length": 5977,
+  "original_reconstruction_provenance": "Exact prefix reconstructed from current append; SHA equals original published5a53. Not represented as original-time file copy.",
+  "scope": "Only outcome lineage48 version/science/inheritedpartial47addendum/family status/census metadata; all old5977bytes identical, no function signature/math changes",
+  "FIRST_test_sha256": "fd876eb4c71a23446091d4dbc3c9d83b4c8a17c7ab7dac3f2fb62a667fd18bc1",
+  "FIRST_numeric_sha256": "da87020dc57aad02e5f106a3b4213f281fb5a1d6888211540965c13d29c2ec22",
+  "source_GO": "source/APIonly remains; no market/sourcefreeze/actualmodels/runtimeGO",
+  "ROOT_writes": 0
+}

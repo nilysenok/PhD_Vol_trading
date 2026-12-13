@@ -1,0 +1,48 @@
+"""Independent saved engineering metadata/hash audit; no parquet decoding/models."""
+import collections,hashlib,json
+from pathlib import Path
+H=Path('/tmp/trend48_recovery_actual_audit');O=Path('/tmp/trend48_resumed');R=O/'docs/plany/trend/cel'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def need(v,msg):
+ if not v:raise ValueError(msg)
+sealpath=Path('/tmp/trend48_recovery_protocol/ORIGINAL_FAILURE_SEAL.json');seal=read(sealpath)
+mfpath=Path('/tmp/trend48_recovery_prepare/MANIFEST.json');mf=read(mfpath);need(sha(mfpath)=='b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100','actual MF')
+term=read(O/'terminal_state.json');need(term['completed'] is True and term['frozen_before_after_exact'] is True,'terminal completed/exact')
+need(term['runtime_manifest_sha256']==sha(mfpath),'terminal MF')
+oldterm=read(seal['old_terminal_path']);need(oldterm['completed'] is False and sha(seal['old_terminal_path'])==seal['old_terminal_sha256'],'old failure preserved')
+for p,h in mf['frozen'].items():need(sha(p)==h,'frozen drift '+p)
+old=[json.loads(l) for l in Path(seal['ledger_path']).read_text().splitlines()];newpath=R/'attempts48_resumed.jsonl';new=[json.loads(l) for l in newpath.read_text().splitlines()]
+need(sha(seal['ledger_path'])==seal['ledger_sha256'],'old ledger bytes')
+names=mf['declared_descriptors'];reuse=names[:8];rest=names[8:]
+need(len(old)==17 and len(new)==32,'physical49')
+need([e['point_name'] for e in old if e['status']=='started']==names[:9],'old9 starts')
+need([e['point_name'] for e in old if e['status']=='completed']==reuse,'old8 completed')
+need([e['point_name'] for e in new if e['status']=='started']==rest,'new16 ordered starts')
+need([e['point_name'] for e in new if e['status']=='completed']==rest,'new16 complete')
+need([e['status'] for e in new]==['started','completed']*16,'new physical pairing')
+for i in range(0,32,2):
+ a,b=new[i:i+2]
+ for k in ('point_name','run_id','sourceSHA','inputSHA','mode'):need(a[k]==b[k],'paired identity '+k)
+need(len({e['run_id'] for e in old})==len({e['run_id'] for e in new})==1 and old[0]['run_id']!=new[0]['run_id'],'two real runs')
+need(old[0]['sourceSHA']!=new[0]['sourceSHA'] and old[0]['inputSHA']==new[0]['inputSHA'],'source repair/same input')
+need(len([e for e in old+new if e['status']=='started'])==25 and len({e['point_name'] for e in old+new})==24,'25actual24distinct')
+native=read(O/'native_outcome48.json');need(native['completed_points']==native['valid_rows']==24 and not native['blocked_points'],'24 complete')
+need(set(native['native24_or_partial'])==set(names),'native24 coverage')
+for name,row in native['native24_or_partial'].items():
+ p=Path(row['path']).resolve();need(p==R.resolve()/name/'daily.parquet' and p.is_relative_to(R.resolve()),'native containment')
+ need(sha(p)==row['sha256'],'native recorded SHA')
+ need(row['origin']==('original' if name in reuse else 'resumed'),'native origin')
+ if name in reuse:
+  oldrow=seal['saved_native8'][name];need(sha(oldrow['path'])==oldrow['sha256']==row['sha256'],'reused exact')
+for key in ('source_outcome','terminal_census'):
+ need(sha(native[key+'_path'])==native[key+'_sha256'],'saved source metadata '+key)
+need('completed' not in read(native['terminal_census_path']),'census unfinalized no completed')
+result=read(O/'result.json');g=result['guard_receipt']
+need(g['model_names']==g['native_saves']==rest and g['actual_new_model_calls']==16,'16 models/saves')
+need(g['reuse_evaluations']==reuse and g['reuse_money_calls']==g['reuse_native_saves']==0,'reuse8 no money/save')
+need(g['denied']==[] and g['new_bar_calls']==272,'guard receipt')
+c=term['attempt_census'];need(c['integrity'] is True and c['physical_events']==49 and c['actual_started_events']==25 and c['distinct_started_names']==24 and c['total_attempts']==2754,'independent terminal census agrees')
+need(result['actual_total_attempts']==2754 and result['no_recalculated_old8'] is True,'result counters')
+audit=dict(status='PASS ENGINEERING SAVED PROOF ONLY',actual_MF_sha256=sha(mfpath),terminal_sha256=sha(O/'terminal_state.json'),original_ledger_sha256=sha(seal['ledger_path']),resumed_ledger_sha256=sha(newpath),physical_events=49,actual_starts=25,distinct_names=24,actual_total_attempts=2754,native_complete=24,blocked=0,reused_native_byteexact=8,new_models=16,reuse_money=0,reuse_save=0,all_new_frozen_verified=len(mf['frozen']),native24_bytehash_verified=True,old_failed_terminal_preserved=True,no_parquet_decoding=True,no_models_run_by_audit=True,no_candidate_performance_read=True,no_ROOT_write=True,scientific_target_verdict='NOT_EVALUATED',public_opening='NOT_AUTHORIZED')
+(H/'FINAL_REVIEW.json').write_text(json.dumps(audit,indent=2)+'\n');print(json.dumps(audit,indent=2));print('REVIEW_SHA',sha(H/'FINAL_REVIEW.json'))

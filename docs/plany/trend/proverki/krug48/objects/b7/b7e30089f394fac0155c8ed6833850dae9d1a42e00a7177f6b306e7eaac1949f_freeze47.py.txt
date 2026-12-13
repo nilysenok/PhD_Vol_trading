@@ -1,0 +1,117 @@
+"""Metadata-only final47 freeze; no scientific imports or raw payload hashing."""
+import argparse,ast,csv,hashlib,io,json,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+IMPL=Path('/tmp/trend47_impl');TEST=Path('/tmp/trend47_tests');OWN=Path('/tmp/trend47_admit')
+HEAD='2404f5bd7566927bffd0c6aeec4713caa2b5bc1f'
+EXPECTED={
+ 'source47_FILES_sha256':'35806004f9222a2f38228b3d27ebb3de92757727ecc308e938ed33f50c384d2e',
+ 'source47_patch_sha256':'c6ad727cb407dbdd6a896b8c73b78ca8bd6f8e2f7a4958a107214e70978a7cd8',
+ 'test_READY_sha256':'605735f70df61c56abd83574b9c9237030164cca45c7b3617036eb5197d196a7',
+ 'test_FILES_sha256':'cf4ae2c103f82f32132e72926e0c0810371d7582401f077c48a37f5a4df863d9',
+ 'independent_numeric_SOURCE_sha256':'1305d99c479bd815f074fc153f3f89b0feede2d9cdc8d10beb7df948ddbe6da1',
+ 'parent_pure_terminal_sha256':'9b7adbabee44fef0477f05a3ac44d14a70a84de25e59d14e73ac0194adb23212',
+ 'source_peer_sha256':'f805189d1875b863c19e38b86578c913ce3bf6a92e0c652bfc84c03ad8d6fd1f',
+ 'independent_numeric_SOURCE_peer_sha256':'b8cc82346b8a59bd414d23ab1dc9be174ced38f51331c4452030321eaa400e94',
+ 'science_sha256':'239d6678a8f4b6dc0b587de113c1f33c761d6b9b9e71455e136b4ea5c055f6d2',
+ 'addendum_sha256':'df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42'}
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def read(path):return json.loads(Path(path).read_text())
+def stat(path):
+ s=Path(path).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+def require(condition,reason):
+ if not condition:raise ValueError(reason)
+def checked(path,digest):
+ require(sha(path)==digest,'metadata SHA mismatch: '+str(path));return read(path)
+def catalogue():
+ stem='S4-H4-p40-m3-L-f0+mf100e50+hDN50+ch126a63wpa504p50top3wS50'
+ tokens=[f'stcal{k}e{e}' for k in (6,11) for e in (1,2)]
+ tokens += [f'v3dn{n}q{q}' for n in (10,20) for q in (2,3)]
+ tokens += [f'pb{n}t{t}b50' for n in (2,3) for t in (1,3)]
+ stems=[stem.replace('+mf100e50','+'+t+'+mf100e50') for t in tokens]
+ return [s+'+dv' for s in stems]+stems
+
+def acceptance(proof,source_sha):
+ require(proof.get('status')=='PASS' and proof.get('authorized_operation')=='metadata_freeze47_only','actual parent metadata acceptance required')
+ require(isinstance(proof.get('authorized_by'),str) and bool(proof['authorized_by']),'parent authority required')
+ require(proof.get('runtime_source_peer_accepted') is True and proof.get('metadata_builder_peer_accepted') is True,'both actual source peers must be accepted')
+ require(proof.get('actual_HEAD')==HEAD and proof.get('runtime_SOURCE_sha256')==source_sha,'parent source/HEAD acceptance mismatch')
+ require(proof.get('accepted_pins')==EXPECTED,'parent pins must exactly accept final science/source/test/numeric/actual pure')
+ for key in ('runtime_code_peer','metadata_builder_peer'):
+  item=proof[key];checked(item['path'],item['sha256'])
+ require(isinstance(proof.get('card_sha256'),str) and len(proof['card_sha256'])==64,'actual accepted card SHA required')
+ return proof
+
+def freeze(parent_proof,parent_sha):
+ dest=HERE/'MANIFEST.json';require(not dest.exists(),'final freeze is exclusive')
+ source_path=HERE/'SOURCE_SCAFFOLD.json';source=read(source_path)
+ for name,h in source['source_files'].items():require(sha(HERE/name)==h,'runtime source drift '+name)
+ proof=acceptance(checked(parent_proof,parent_sha),sha(source_path))
+ current=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip();require(current==HEAD,'current canonical HEAD drift')
+ m=read(HERE/'MANIFEST.draft.json');require(m['runtime_ready'] is False and m['api_confirmed'] is False,'must start from reviewed draft')
+ require(m['registration_commit']==HEAD and m['cap47']==m['gate_rows']==127 and m['prefix_rows']==2625 and m['maximum_after_rows']==2649 and m['baseline_attempts']==2705,'fixed context mismatch')
+ for key,value in EXPECTED.items():require(m[key]==value,'draft pin mismatch '+key)
+ oldpath=Path(m['proven_input_manifest']['path']);old=checked(oldpath,m['proven_input_manifest']['sha256'])
+ rawstats=old['precount_input_stat_after'];frames=old['precount_bounded_frames']
+ require(bool(rawstats) and bool(frames) and set(frames)<=set(rawstats),'accepted input metadata missing')
+ # Stat only: NEVER sha/read_bytes any raw OHLC/index/rate/corporate payload.
+ require({p:stat(p) for p in rawstats}==rawstats,'accepted raw input stat drift')
+ frozen={}
+ def pin(path,digest=None):
+  path=Path(path).resolve();require(str(path) not in rawstats,'raw payload hashing forbidden')
+  h=sha(path);require(digest is None or h==digest,'source/evidence drift '+str(path));frozen[str(path)]=h
+ src=ROOT/'docs/plany/trend/cel'
+ for name,key,count in [('reestr.csv','prefix_sha256',2625),('vorota.csv','gate_sha256',127)]:
+  path=src/name;raw=path.read_bytes();require(hashlib.sha256(raw).hexdigest()==m[key],'prefix/history byte drift')
+  rows=list(csv.DictReader(io.StringIO(raw.decode())));require(len(rows)==count,'prefix/history count drift')
+  if name=='vorota.csv':require([int(r['num']) for r in rows]==list(range(1,128)),'history127 order')
+  pin(path)
+ card=ROOT/'docs/plany/trend/CEL_KARTOCHKA.md';pin(card,proof['card_sha256']);m['card_sha256']=sha(card)
+ for rel,key in [('proverki/science47/SCIENCE47_BODY.md','science_sha256'),('proverki/science47/addendum/ADDENDUM47.md','addendum_sha256')]:pin(ROOT/'docs/plany/trend'/rel,m[key])
+ records=checked(IMPL/'FILES.json',EXPECTED['source47_FILES_sha256']);pin(IMPL/'source47.patch',EXPECTED['source47_patch_sha256'])
+ ids=read(IMPL/'EXACT_IDS.json');require([r['name'] for r in ids['points']]==catalogue(),'static published descriptor order mismatch');pin(IMPL/'EXACT_IDS.json')
+ names={f'cel_{x}47.py' for x in ('grid','sel','select','run','doc','cmd')}|{f'cel_{x}.py' for x in ('bd','cmdlate','sel25','vorota','wrt')}
+ require(set(records['after'])==names,'exact eleven source ownership required')
+ for name,row in records['after'].items():
+  path=IMPL/name;pin(path,row['sha256']);ast.parse(path.read_text());require(len(path.read_text().splitlines())<=500,'source line limit')
+  before=ROOT/'scripts/trend'/name
+  if row['before_sha256'] is None:require(not before.exists(),'new source already installed')
+  else:require(sha(before)==row['before_sha256'],'old overlay changed '+name)
+ for path,h in read(IMPL/'BEFORE_SHA.json').items():pin(path,h)
+ ready=checked(TEST/'READY_MANIFEST.json',EXPECTED['test_READY_sha256']);pin(TEST/'TEST_FILES.sha256',EXPECTED['test_FILES_sha256'])
+ testfiles=ready['test_files'];require(len(testfiles)==11,'exact independent test ownership required')
+ lines={name:h for h,name in (line.split() for line in (TEST/'TEST_FILES.sha256').read_text().splitlines())};require(lines==testfiles,'test inventory mismatch')
+ tests={}
+ for name,h in testfiles.items():
+  path=TEST/name;require(Path(name).name==name and name.endswith('.py'),'test ownership path');pin(path,h);ast.parse(path.read_text());tests[str(path.resolve())]=h
+ own=checked(OWN/'SOURCE_MANIFEST.json',EXPECTED['independent_numeric_SOURCE_sha256'])
+ for rel,h in own['files'].items():pin(OWN/rel,h)
+ purepath=Path(m['parent_pure_terminal_path']);pure=checked(purepath,EXPECTED['parent_pure_terminal_sha256'])
+ require(pure['actual_exit_code']==0 and pure['passed']==186 and pure['deselected']==1 and pure['source_FILES_sha256']==EXPECTED['source47_FILES_sha256'] and pure['test_READY_sha256']==EXPECTED['test_READY_sha256'],'actual parent pure terminal mismatch')
+ require(pure['deferred_node']=='test_fullcopy_open_svod_itog_and_check_without_ROOTwrites','genuine fullcopy still mandatory later')
+ controls=old['control_series_sha256'];require(len(controls)==6,'exact old six controls required')
+ for name,h in controls.items():pin(src/name/'daily.parquet',h)
+ for path in (IMPL/'FILES.json',IMPL/'BEFORE_SHA.json',IMPL/'API.md',TEST/'READY_MANIFEST.json',OWN/'SOURCE_MANIFEST.json',source_path,oldpath,purepath,Path(parent_proof)):
+  pin(path)
+ require(sha(IMPL/'API.md')==m['changed_api_sha256'],'final API drift')
+ for key in ('runtime_code_peer','metadata_builder_peer'):pin(proof[key]['path'],proof[key]['sha256'])
+ for path in list((ROOT/'scripts/trend').glob('*.py'))+list(HERE.glob('*.py'))+[HERE/'PLAN.md',HERE/'RUNTIME_SCHEMA47.json',HERE/'MANIFEST.draft.json']:
+  pin(path)
+ for leaf in ('vorota_bd.csv','vorota_dop.csv','vorota_k.csv'):pin(src/leaf)
+ pin(Path('/tmp/trend47_source_peer/NATIVE_GUARD_REVIEW.json'),EXPECTED['source_peer_sha256'])
+ pin(Path('/tmp/trend47_numeric_peer/FINAL_REVIEW.json'),EXPECTED['independent_numeric_SOURCE_peer_sha256'])
+ for path,h in proof['evidence_files'].items():pin(path,h)
+ require({p:stat(p) for p in rawstats}==rawstats,'raw input stat drift after metadata validation')
+ require(sha(source_path)==proof['runtime_SOURCE_sha256'],'runtime inventory changed during metadata freeze')
+ m.update(frozen=frozen,precount_input_stat_after=rawstats,precount_bounded_frames=frames,control_series_sha256=controls,test_hashes=tests,declared_descriptors=catalogue(),runtime_ready=True,api_confirmed=True,
+  parent_proof={'path':str(Path(parent_proof).resolve()),'sha256':parent_sha},status='METADATA_FROZEN_ONLY_SEPARATE_STAGE_ACCEPTANCE_AND_GO_REQUIRED')
+ with dest.open('x') as out:out.write(json.dumps(m,indent=2)+'\n')
+ return sha(dest)
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');p.add_argument('--parent-proof',required=True);p.add_argument('--parent-proof-sha',required=True);a=p.parse_args()
+ if not a.go:raise PermissionError('explicit metadata GO required; not scientific stage GO')
+ print('Metadata-only47 freeze; no raw payload reads/models:',freeze(a.parent_proof,a.parent_proof_sha))
+if __name__=='__main__':main()

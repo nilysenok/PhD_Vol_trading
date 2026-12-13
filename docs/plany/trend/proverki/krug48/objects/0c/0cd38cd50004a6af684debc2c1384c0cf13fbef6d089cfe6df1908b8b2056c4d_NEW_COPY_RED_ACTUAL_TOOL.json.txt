@@ -1,0 +1,7 @@
+{
+  "chunk_id": "7f6b9c",
+  "wall_time_seconds": 0.004319792,
+  "exit_code": 1,
+  "original_token_count": 196,
+  "output": "F.....                                                                   [100%]\n=================================== FAILURES ===================================\n_________ test_frozen_own03d4_public_increasing_fixture_exact_endpoint _________\n\n    def test_frozen_own03d4_public_increasing_fixture_exact_endpoint():\n        value=OWN.finite_rsi([1.,1.01,1.05],2,2,lambda l,r:np.ones(len(r),bool))\n>       assert value==100.\nE       assert 100.00000000000001 == 100.0\n\n/tmp/trend48_admit_rsi/test_rsi_ratio_first_public.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../tmp/trend48_admit_rsi/test_rsi_ratio_first_public.py::test_frozen_own03d4_public_increasing_fixture_exact_endpoint\n1 failed, 5 passed in 0.04s\n"
+}

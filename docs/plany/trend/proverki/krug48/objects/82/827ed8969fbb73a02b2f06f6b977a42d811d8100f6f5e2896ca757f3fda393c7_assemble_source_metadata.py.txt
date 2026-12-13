@@ -1,0 +1,22 @@
+"""One-off SOURCE inventory assembly; no actual runtime freeze or data read."""
+import hashlib,json
+from pathlib import Path
+H=Path('/tmp/trend48_recovery_prepare')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def ref(p):return {'path':str(Path(p).resolve()),'sha256':sha(p)}
+old=read('/tmp/trend48_runtime_prepare/MANIFEST.json');seal=read('/tmp/trend48_recovery_protocol/ORIGINAL_FAILURE_SEAL.json');receipt=read('/tmp/trend48_run/docs/plany/trend/cel/receipt48_c1cd5bd2b3565895.json')
+art={k:ref(p) for k,p in {
+'source_FILES':'/tmp/trend48_impl_rsi/FILES.json','source_patch':'/tmp/trend48_impl_rsi/SOURCE.patch','source_API':'/tmp/trend48_impl_rsi/API.md','source_peer':'/tmp/trend48_recovery_source_peer/FINAL_REVIEW.json',
+'test_READY':'/tmp/trend48_recovery_tests/READY_RECOVERY_TEST_MANIFEST_REV2.json','own_SOURCE':'/tmp/trend48_admit_rsi/SOURCE_MANIFEST.json','own_peer':'/tmp/trend48_numeric_enum_peer/FINAL_REVIEW.json','parent_pure':'/tmp/trend48_parent_recovery_pure_rev2/ACTUAL_PARENT_ACCEPTANCE.json','FIRST_ACK':'/tmp/trend48_recovery_PARENT_FIRST_ACK_SOURCE_GO.json'}.items()}
+assert art['source_FILES']['sha256']=='ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9'
+assert art['test_READY']['sha256']=='52d40caecfbea2e86e81f998714fe1a0441a6d0fabfed1b0d83fd404521de0cf'
+assert art['own_SOURCE']['sha256']=='9e42cb7f3a0c4aacd8c95eed32348cb6239f398186581c90a8e3a1a32ff8330a'
+assert art['own_peer']['sha256']=='8942c62567c5bf9f0440b0fa26c016388db525c8f277a2ccb1a579f5628ecb57'
+assert art['parent_pure']['sha256']=='b48833eaff9449d88f12f71b6eff4baa5e9c7e5448a4293089e306a92023cfce'
+aliases={p:v['snapshot'] for p,v in seal['canonical_before_changes'].items()}
+aliases.update(read('/tmp/trend48_recovery_source_peer/OLD_ROUTING_TRANSPORT_ASSESSMENT.json')['proposed_additional_exact_aliases']);assert len(aliases)==19
+m={k:old[k] for k in ('science_sha256','known21_sha256','unit_policy','prefix_sha256','gate_sha256','declared_descriptors','source_baseline_commit','original_publication_commit')}
+m.update(kind='RECOVERY48_RUNTIME_MANIFEST_V1',status='METADATA_FROZEN_ONLY_SEPARATE_RESUME_GO_REQUIRED',registration_commit='d29c287b9d4d2eda44c873e86427714863ec4dd5',cap48=127,prefix_rows=2649,baseline_attempts=2729,original_actual_starts=9,max_resumed_actual_starts=16,max_total_attempts=2754,reused_names=m['declared_descriptors'][:8],remaining_names=m['declared_descriptors'][8:],runtime_source_directory=str(H),producer_source_directory='/tmp/trend48_impl_rsi',test_source_directory='/tmp/trend48_recovery_tests/production',original_producer_directory='/tmp/trend48_impl',old_proof_aliases=aliases,protocol_sha256='51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de',original_failure_seal=ref('/tmp/trend48_recovery_protocol/ORIGINAL_FAILURE_SEAL.json'),original_runtime_manifest=ref('/tmp/trend48_runtime_prepare/MANIFEST.json'),original_terminal=ref('/tmp/trend48_run/terminal_state.json'),original_ledger=ref(seal['ledger_path']),original_scientific_source=ref(receipt['source_manifest']),original_scientific_input=ref(receipt['input_manifest']),original_producer_FILES=ref('/tmp/trend48_impl/FILES.json'),source48_FILES_sha256=art['source_FILES']['sha256'],source48_patch_sha256=art['source_patch']['sha256'],test_READY_sha256=art['test_READY']['sha256'],independent_numeric_SOURCE_sha256=art['own_SOURCE']['sha256'],source_API_sha256=art['source_API']['sha256'],shared_monthly_top3=True,union_maximum=3,perbook_maximum=3)
+s={'kind':'RECOVERY48_SOURCE_SCAFFOLD_ONLY','configuration':m,'artifacts':art,'source_files':{p.name:sha(p) for p in sorted(H.iterdir()) if p.is_file() and p.suffix in ('.py','.md','.json') and p.name!='SOURCE_SCAFFOLD.json'}}
+(H/'SOURCE_SCAFFOLD.json').write_text(json.dumps(s,indent=2)+'\n');print(sha(H/'SOURCE_SCAFFOLD.json'))

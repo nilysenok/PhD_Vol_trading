@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-13T00:51:35.995123Z",
+  "run_id": "recovery48-remaining16-1",
+  "resume_of": null,
+  "mode": "razrabotka_full17_close_next",
+  "source_manifest": "/private/tmp/trend48_resumed/docs/plany/trend/cel/attempt48_manifests/e3bda4ffd28ece96.source.json",
+  "input_manifest": "/private/tmp/trend48_resumed/docs/plany/trend/cel/attempt48_manifests/e3bda4ffd28ece96.input.json",
+  "sourceSHA": "ea87701068fc7a9681dd3bc9ef66483f4e93dc57fe6bcc40b72a6fdfda91a74c",
+  "inputSHA": "ca3cb1b9434a3e3b34874c55af79aac93eca5dc31e4b2208dec67cd281fc7b08"
+}

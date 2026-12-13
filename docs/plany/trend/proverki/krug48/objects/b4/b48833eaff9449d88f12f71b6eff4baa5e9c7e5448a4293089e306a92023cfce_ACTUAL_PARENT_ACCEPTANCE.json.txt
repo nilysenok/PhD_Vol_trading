@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_PARENT_RECOVERY_PURE_PASS",
+  "session_id": 14191,
+  "actual_tool_exit_code": 0,
+  "passed": 223,
+  "mandatory_genuine_fullcopy_deferred": 1,
+  "deferred_node": "test_trend_cel48_integration.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites",
+  "seconds": 69.5,
+  "source_FILES_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "test_READY_sha256": "52d40caecfbea2e86e81f998714fe1a0441a6d0fabfed1b0d83fd404521de0cf",
+  "all12source_and15test_after_exact": true,
+  "artifacts": {
+    "pytest.log": "edd432c63139c99f484018b99b7408b41b655713796f020511e2d297c97bc35b",
+    "junit.xml": "f84c0eb7558c7f89d2636f1ae37cb44d152f417d26b003887d3b65ce65bcd86a"
+  },
+  "actual_numba_cache": "/tmp/trend48_recovery_tests/parent_cache_rev2",
+  "actual_models_market_reads_ROOT_writes": 0,
+  "earlier_failures_preserved": [
+    "/tmp/trend48_parent_recovery_pure/ACTUAL_PARENT_FAILURE.json",
+    "/tmp/trend48_parent_recovery_pure_rev1/ACTUAL_PARENT_FAILURE.json"
+  ],
+  "independent_numeric_parent_CHECK": {
+    "source_sha256": "9e42cb7f3a0c4aacd8c95eed32348cb6239f398186581c90a8e3a1a32ff8330a",
+    "passed": 104,
+    "seconds": 0.78,
+    "exit_code": 0
+  }
+}

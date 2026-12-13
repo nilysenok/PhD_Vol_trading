@@ -1,0 +1,40 @@
+{
+  "status": "PASS_FINANCIAL_RECOVERY12_SOURCE_ONLY_AFTER_SCOPED_REDS",
+  "source_FILES_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "source_patch_sha256": "f467400836b9cd3223144bc09d8e52d089e347b0f419de61a5d7a715590b1125",
+  "source_API_sha256": "79ba739c22cc8a90fd7e134c1cfcfb5bf7ee27aa87fccc9bf9fe3a41ffdc4b0b",
+  "source_files_exact": 12,
+  "old_ROOT_py_exact": 2975,
+  "old_ec40_signal_routing_exact": 7,
+  "fresh24_native_validator_AST_exact": true,
+  "fresh24_physical_outcome_validator_AST_exact": true,
+  "reference_alignment": "Exact required-date coordinates only; missing/duplicate/nonordered/non-daily dates ordinaryerror; no padding/ffill; aligned old financial values unchanged. Old c5 AST extraction proof explicitly historical in new FILES, correction exception recorded.",
+  "actual_reference_and_whole_transport_cases_passed": 3,
+  "actual_reference_and_whole_transport_seconds": 2.92,
+  "actual_reference_and_whole_transport_log_sha256": "ae4f3731fe40fb424a7257368eac38ffc9d920265066bb6017416d637a3b9213",
+  "actual_native_alias_reuse_reference_containment_cases_passed": 3,
+  "actual_native_alias_reuse_reference_containment_seconds": 0.1,
+  "actual_paths_log_sha256": "28f94f35a697eb110a559cd36372f2edb63dbb960fb282482e1dcc485cb9a73e",
+  "old_routing_atom_transport_passed": 1,
+  "old_routing_whole_transport_case": "Whole public validate_composite48 after5 baseline writes andcurrentprivate12->installed12 aliases PASS; old plan retains14 canonical aliases; composite extra aliases extend it. Tampering immutable before copy rejects. No source validator stub. Synthetic physical ledger/native/proof inputs only.",
+  "old_routing_assessment_sha256": "a721feb14c081b6b0242dcdcbe9ac9615dd5a70203d384e33ae71791db4c1a92",
+  "verified": [
+    "old17 immutable failure/9starts8completed/unfinishedninth",
+    "remaining16 only newActual ledger32; composite49/25actual24distinct,baseline2729->2754 aftercomplete",
+    "8 reuse load/eval only; public qualifiedRUN.evaluate_pair48 instrumentation hook; old source andcurrent source identities separate",
+    "typed caught only R13 attempt; input/assert/finite/evaluate/sink unrelatederrors abort; saveonce-beforecompleted",
+    "source/input actualproofs,exactcopied8/control,physicalnativeSHA; sourceDAG ratio-only C financialdelta; metadata extraction separate",
+    "newandnative savedversions explicitdispatch; unknownversionsfail; unfinalizedcensus completedkeyforbidden; physicalall8 beforeK",
+    "logicalnative aliases preserve old path only after SHA+resolved exactcurrentCEL/name andcontainment; originalcopies/reference preflight confined"
+  ],
+  "metadata_note": "Inherited author own_wholebytes_AST_compile subsection retains original11/321 history; this peer independently compiled all12 current rows, max346. Not used as current evidence.",
+  "pending": [
+    "new full production15-file synthetic suite and parent repeat",
+    "runtimeSOURCE/metadatafreeze/separate16modelGO",
+    "independentfinancialaudit,genuinefullcopy/wholebranchchecks beforepublication"
+  ],
+  "source_models_or_actual_market_reads": 0,
+  "actual_saved_performance_metrics_read": 0,
+  "ROOT_writes": 0,
+  "source_edits_by_peer": 0
+}

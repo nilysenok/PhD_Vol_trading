@@ -1,0 +1,8 @@
+{
+  "files": {
+    "own48_core.py": "7a7e512f6fac6a2f57af859e9069917b1062a98cbb45f5c715bf64a03d494a34",
+    "ancestor_loader48.py": "c3986d3fbf19ca643ad38d6c7b91252e1324339036d3cac4568cb49710309d64"
+  },
+  "API48_read": false,
+  "scope": "New assembly/source prototype completed before first frozen API48 read; not actual numerical READY"
+}

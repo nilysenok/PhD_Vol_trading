@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_PARENT_PURE35_173_PASS",
+  "actual_cases": 173,
+  "deferred": "test_trend_cel48_integration.py::test_fullcopy_open_svod_itog_and_check_without_ROOTwrites",
+  "ready_sha256": "24f0622de9fc26b03a0f0d446a0861991888e36ac1be98867a45f85feea00311",
+  "source_FILES_sha256": "35df0d69ebe2025188fcc278389a1c06b76c131a61d382e9d2c21780e1de7d77",
+  "test_pins_after_exact": true,
+  "artifacts": {
+    "pytest.log": "9dca07f7597a98ae37a892c5f2cae91957465b74b880052ae011137fa68555e5",
+    "junit.xml": "65063810b96a4e58552e59e8c73ca0e881c64fd2e2f03677cd09dfd8fc42325d"
+  },
+  "market_reads": 0,
+  "actual_models": 0,
+  "actual_tool_exit_code": 0,
+  "actual_session_id": 38556,
+  "parent_oracle_replays": {
+    "test49": {
+      "exit_code": 0,
+      "passed": 49,
+      "seconds": 0.08
+    },
+    "numeric61": {
+      "exit_code": 0,
+      "passed": 61,
+      "seconds": 0.35
+    }
+  }
+}

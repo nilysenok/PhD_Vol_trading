@@ -1,0 +1,1387 @@
+--- /dev/null
++++ b/scripts/trend/cel_grid48.py
+@@ -0,0 +1,48 @@
++# coding: utf-8
++"""Published hybrid48: material downside mix, MA halfbook, finite RSI halfbook."""
++from dataclasses import dataclass,fields,replace
++import cel_grid47 as G47
++import cel_grid13 as G13
++import cel_grid11 as G11
++FAMILY_RU48={'G48A':'material core/downside mix','G48B':'half core, half MA','G48C':'half core, half RSI long-only'}
++SPECS={'G48A':('mix',(1,2),(0,1)),'G48B':('ma',(10,20),(3,5)),'G48C':('rsi',(2,3),(10,20))}
++S4X,S4W,S3H=G47.S4X,G47.S4W,G47.S3H
++CONTROL,BASE=G47.CONTROL,G47.BASE
++SCIENCE_SHA='8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf'
++HISTORY_CAP48=127
++@dataclass(frozen=True)
++class P48(G47.P47):
++    q48_kind:str=''
++    q48_x:int=0
++    q48_y:int=0
++
++def make48(fam,x,y):
++    if fam not in SPECS:raise ValueError(fam)
++    kind,xs,ys=SPECS[fam]
++    if type(x) is not int or type(y) is not int or x not in xs or y not in ys:raise ValueError((fam,x,y))
++    token={'mix':f'mx60q50a{x}of3r{y}','ma':f'mc{x}r{y}b50','rsi':f'sr{x}q{y}t5b50'}[kind]
++    stem=CONTROL[:-3].replace('+mf100e50','+'+token+'+mf100e50')
++    args={f.name:getattr(BASE,f.name) for f in fields(G47.P47) if hasattr(BASE,f.name)}
++    for round_ in range(40,48):args.update({f'q{round_}_kind':'',f'q{round_}_x':0,f'q{round_}_y':0})
++    args.update(name=stem+'+dv',base=stem,src=stem,fam=fam,bs=CONTROL,cx=BASE.cx+1,
++                desc=BASE.desc+'; fixed hybrid48 '+token,q48_kind=kind,q48_x=x,q48_y=y,
++                quality_kind='',wp_win=504,wp_level_pct=50)
++    return P48(**args)
++def dv_points():return [make48(f,x,y) for f,(_,xs,ys) in SPECS.items() for x in xs for y in ys]
++def krug48():
++    points=dv_points();return points+[G13.to_base13(p) for p in points]
++def family_nodes(fam):return [p.name for p in dv_points() if p.fam==fam]
++def all_by_name48():
++    old=G47.all_by_name47();own={p.name:p for p in krug48()}
++    if set(old)&set(own) or len(own)!=24:raise ValueError('catalog48 collision before count')
++    twins={G11.twin_name(p.name):replace(p,name=G11.twin_name(p.name),dv='dvs',r9='exd') for p in dv_points()}
++    if (set(old)|set(own))&set(twins):raise ValueError('catalog48 twin collision')
++    return {**old,**own,**twins}
++def parse_name(name):
++    own={p.name:p for p in krug48()};own.update({G11.twin_name(p.name):p for p in dv_points()})
++    if name not in own:raise ValueError(name)
++    p=own[name];return p.q48_kind,p.q48_x,p.q48_y,('+exd' if name.endswith('+exd') else '+dv' if name.endswith('+dv') else '')
++def neighbours_names(name):
++    kind,x,y,s=parse_name(name)
++    return [p.name[:-3]+s for p in dv_points() if p.q48_kind==kind and ((p.q48_x!=x)+(p.q48_y!=y)==1)]
++def base_of(name):return None if name==CONTROL else CONTROL
+--- /dev/null
++++ b/scripts/trend/cel_sel48.py
+@@ -0,0 +1,231 @@
++# coding: utf-8
++"""Hybrid48 desired native books; no monetary engine or market-file reads."""
++import numpy as np
++import cel_dannye as D
++import cel_grid48 as G
++import cel_grid46 as G46
++import cel_sel12 as S12
++import cel_sel22 as S22
++import cel_sel46 as S46
++import cel_sel47 as S47
++import cel_unit44 as U
++validate_bars=S47.validate_bars
++_bool,_prices,_days=S47._bool,S47._prices,S47._days
++
++def shadow_descriptor(pt=None):return G.BASE
++def wp_series48(mk,pt=None,cache=None):return S47.wp_series47(mk,pt,cache)
++def scores48(mk,pt,f,unit_level=None):return S47.scores47(mk,pt,f,unit_level)
++def review48(mk,pt,cache=None):return S47.review47(mk,pt,cache)
++
++class UnitRefusal48(U.UnitPricingError):
++    def __init__(self,code,evidence):
++        self.record={'code':code,'needed':True,'evidence':evidence}
++        validate_refusal48(self.record)
++        super().__init__('book48 needed unit refusal: '+str(self.record))
++
++def validate_refusal48(record,require_context=False):
++    import json
++    if not isinstance(record,dict) or record.get('needed') is not True:raise ValueError('book48 needed proof')
++    e=record.get('evidence');code=record.get('code')
++    if not isinstance(e,dict):raise ValueError('book48 evidence')
++    if code in ('ma_exit_unknown','rsi_exit_unknown'):
++        if e.get('was_holding') is not True or e.get('comparison_unknown') is not True or type(e.get('bar_index')) is not int or e['bar_index']<0:raise ValueError('book48 exit not needed')
++        if code=='rsi_exit_unknown' and (e.get('first_event') is not True or e.get('seat_ok') is not True or type(e.get('timer_age')) is not int or not 0<=e['timer_age']<5):raise ValueError('book48 RSI exit priority')
++        if require_context:
++            c=e.get('comparison',{});valid=c.get('valid',[]);left=c.get('used_left_days',[]);right=c.get('used_right_days',[])
++            if not isinstance(left,list) or not isinstance(right,list) or not isinstance(valid,list) or not valid or any(type(v) is not bool for v in valid) or all(valid) or len(valid)!=len(left) or len(valid)!=len(right) or type(c.get('include_current')) is not bool or c.get('decision_day')!=e.get('decision_day'):raise ValueError('book48 actual used unit comparison required')
++            if c['include_current']!=(code=='ma_exit_unknown') or any(not isinstance(d,str) or np.isnat(np.datetime64(d,'D')) for d in left+right):raise ValueError('book48 comparison clock')
++            ld,rd=np.asarray(left,dtype='datetime64[D]'),np.asarray(right,dtype='datetime64[D]');dd=np.datetime64(e['decision_day'],'D')
++            if ((ld>dd)|(rd>dd)).any() or (code=='rsi_exit_unknown' and ((ld==dd)|(rd==dd)).any()):raise ValueError('book48 comparison incomplete')
++    elif code=='unpriceable_actual_carry':
++        issues=e.get('issues',[])
++        if not isinstance(issues,list) or not issues:raise ValueError('book48 actual legs absent')
++        for issue in issues:
++            if issue.get('leg') not in ('close','next_gap','next_intrabar') or type(issue.get('exposure')) not in (int,float,np.float64) or not np.isfinite(issue['exposure']) or issue['exposure']==0:raise ValueError('book48 invalid actual leg')
++    else:raise ValueError('book48 unrecognized unit refusal')
++    if require_context:
++        if e.get('ticker') not in D.TICKERS or type(e.get('decision_key')) is not int or not isinstance(e.get('decision_day'),str) or np.isnat(np.datetime64(e['decision_day'],'D')):raise ValueError('book48 refusal decision context')
++        if e['decision_key']//64!=int(np.datetime64(e['decision_day'],'D').astype(np.int64)):raise ValueError('book48 refusal key/day mismatch')
++    json.dumps(record,allow_nan=False);return record
++
++def affine_native48(n1,n2,alpha):
++    a,b=np.asarray(n1,np.float64),np.asarray(n2,np.float64)
++    if a.shape!=b.shape or not np.isfinite(a).all() or not np.isfinite(b).all() or (a<0).any() or (b<0).any() or type(alpha) not in (int,float,np.float64) or not np.isfinite(alpha) or not 0<=alpha<=1:raise ValueError('book48 affine inputs')
++    if alpha==0:return a.copy()
++    if alpha==1:return b.copy()
++    try:
++        with np.errstate(over='raise',invalid='raise'):
++            delta=np.subtract(b,a);weighted=np.multiply(np.float64(alpha),delta);out=np.add(a,weighted)
++    except FloatingPointError as error:raise ValueError('book48 affine overflow') from error
++    if not np.isfinite(out).all():raise ValueError('book48 affine nonfinite')
++    return out
++
++def ma_phase(close,l,ratio,comparison_valid=None):
++    close=_prices(close)
++    if type(l) is not int or type(ratio) is not int or l<1 or ratio<1:raise ValueError('book48 MA parameters')
++    n=len(close);width=l*ratio;valid=np.ones(n,bool) if comparison_valid is None else _bool(comparison_valid,(n,))
++    raw=np.zeros(n,bool);why=np.full(n,'history',object);state=0
++    for i in range(width-1,n):
++        try:
++            with np.errstate(over='raise',invalid='raise'):fast=float(np.mean(close[i-l+1:i+1]));slow=float(np.mean(close[i-width+1:i+1]))
++        except FloatingPointError as error:raise ValueError('book48 nonfinite computed MA') from error
++        if not np.isfinite(fast) or not np.isfinite(slow):raise ValueError('book48 nonfinite computed MA')
++        if np.all(close[i-l+1:i+1]==close[i-l+1]):fast=float(close[i-l+1])
++        if np.all(close[i-width+1:i+1]==close[i-width+1]):slow=float(close[i-width+1])
++        if not valid[i]:
++            if state==1:raise UnitRefusal48('ma_exit_unknown',{'was_holding':True,'bar_index':i,'comparison_unknown':True})
++            state=-1;why[i]='unit'
++        elif fast>slow:state=1;why[i]='long'
++        elif fast<slow:state=0;why[i]='flat'
++        else:why[i]='equal_unknown' if state<0 else 'equal'
++        raw[i]=state==1
++    return raw,why
++
++def rsi_values(close,n,pair_valid=None):
++    close=_prices(close)
++    if type(n) is not int or n not in (2,3):raise ValueError('book48 RSI width')
++    valid=np.ones(max(len(close)-1,0),bool) if pair_valid is None else _bool(pair_valid,(max(len(close)-1,0),))
++    value=np.full(len(close),np.nan);why=np.full(len(close),'history',object)
++    for k in range(n,len(close)):
++        if not valid[k-n:k].all():why[k]='unit';continue
++        rr=S46._logs(close[k-n+1:k+1],close[k-n:k])
++        try:
++            with np.errstate(over='raise',divide='raise',invalid='raise'):
++                gain=float(np.sum(np.maximum(rr,0)));loss=float(np.sum(np.maximum(-rr,0)));den=gain+loss
++                v=50. if gain==0 and loss==0 else float(100*(gain/den))
++        except FloatingPointError as error:raise ValueError('book48 RSI arithmetic') from error
++        if not np.isfinite(v):raise ValueError('book48 nonfinite known RSI')
++        value[k]=v;why[k]='known'
++    return value,why
++
++def rsi_phase(days,keys,rsi,rsi_previous,eligible,entry_gate,q,unknown_unit=None):
++    gate=_bool(entry_gate,(len(days),))
++    return _rsi_engine(days,keys,rsi,rsi_previous,eligible,lambda i:bool(gate[i]),q,unknown_unit)
++
++def _rsi_engine(days,keys,rsi,rsi_previous,eligible,gate_at,q,unknown_unit=None):
++    days=_days(days,False);keys=np.asarray(keys);n=len(days)
++    if keys.shape!=(n,) or keys.dtype.kind not in 'iu' or np.any(np.diff(keys)<=0) or type(q) is not int or q not in (10,20):raise ValueError('book48 RSI clock/threshold')
++    if not np.array_equal(keys//64,days.astype(np.int64)):raise ValueError('book48 RSI key/day mismatch')
++    now,prev=np.asarray(rsi,float),np.asarray(rsi_previous,float)
++    if now.shape!=(n,) or prev.shape!=(n,) or np.isinf(now).any() or np.isinf(prev).any():raise ValueError('book48 RSI value shape/Inf')
++    for a in (now,prev):
++        if ((a[np.isfinite(a)]<0)|(a[np.isfinite(a)]>100)).any():raise ValueError('book48 RSI range')
++    eligible=_bool(eligible,(n,));unit=np.zeros(n,bool) if unknown_unit is None else _bool(unknown_unit,(n,))
++    raw=np.zeros(n,bool);why=np.full(n,'off',object);on=False;session=-1;last_day=None;anchor=0
++    for i,d in enumerate(days):
++        first=d!=last_day
++        if first:session+=1;last_day=d
++        if on:
++            age=session-anchor
++            if not eligible[i] or age>=5:on=False;why[i]='seat_exit' if not eligible[i] else 'timer_exit'
++            elif first:
++                if np.isnan(now[i]):
++                    if not unit[i]:raise ValueError('book48 held RSI UNKNOWN not proven unit')
++                    raise UnitRefusal48('rsi_exit_unknown',{'was_holding':True,'bar_index':i,'comparison_unknown':True,'first_event':True,'seat_ok':True,'timer_age':age})
++                if now[i]>=50:on=False;why[i]='rsi_exit'
++                else:why[i]='hold'
++            else:why[i]='hold'
++        elif first:
++            if np.isfinite(now[i]) and np.isfinite(prev[i]) and now[i]<q<=prev[i]:
++                if eligible[i] and gate_at(i):on=True;anchor=session;why[i]='entry'
++                else:why[i]='discard_first'
++            else:why[i]='unknown_entry' if np.isnan(now[i]) or np.isnan(prev[i]) else 'no_cross'
++        raw[i]=on
++    return raw,why
++
++def _comparison(t,left,right,decision,include_current):
++    left,right=np.broadcast_arrays(np.asarray(left,dtype='datetime64[D]'),np.asarray(right,dtype='datetime64[D]'))
++    valid=U.pair_ok(t,left,right,decision,include_current=include_current)
++    return {'used_left_days':[str(x) for x in left.flat],'used_right_days':[str(x) for x in right.flat],'decision_day':str(np.datetime64(decision,'D')),'include_current':include_current,'valid':[bool(x) for x in valid.flat]}
++
++def _context(error,t,b,keys,comparison):
++    i=error.record['evidence']['bar_index'];error.record['evidence'].update(ticker=t,decision_key=int(keys[i]),decision_day=str(b.day[i]),comparison=comparison[i]);validate_refusal48(error.record,True)
++
++def _ma_book(mk,t,pt,keys):
++    b=mk.bars['H4'][t];_,_,_,close=validate_bars(b);width=pt.q48_x*pt.q48_y;valid=np.ones(len(close),bool);comparisons=[{} for _ in close]
++    for i in range(width-1,len(close)):
++        comparisons[i]=_comparison(t,b.day[i-width+1:i+1],b.day[i],b.day[i],True);valid[i]=all(comparisons[i]['valid'])
++    try:raw,why=ma_phase(close,pt.q48_x,pt.q48_y,valid)
++    except UnitRefusal48 as error:_context(error,t,b,keys,comparisons);raise
++    return raw,why,{'ma_valid':valid,'comparison_rows':comparisons,'raw_reason':why}
++
++def _rsi_at(close,days,k,d,t,n):
++    if k<n:return np.nan,'history',{}
++    c=_comparison(t,days[k-n:k],days[k-n+1:k+1],d,False)
++    v,why=rsi_values(close[k-n:k+1],n,np.asarray(c['valid'],bool))
++    return v[-1],why[-1],c
++
++def _rsi_book(mk,t,pt,keys,eligible):
++    b=mk.bars['H4'][t];db=mk.bars['D'][t];_,_,_,close=validate_bars(db);days=_days(db.days)
++    if not np.array_equal(days,np.asarray(db.day,dtype='datetime64[D]')):raise ValueError('book48 daily endpoint clock')
++    previous=np.searchsorted(days,b.day,side='left')-1;n=len(b.c);now=np.full(n,np.nan);prev=now.copy();why=np.full(n,'history',object);gate=np.zeros(n,bool);unit=gate.copy();comparisons=[{} for _ in range(n)]
++    first=np.r_[True,b.day[1:]!=b.day[:-1]]
++    for i in np.flatnonzero(first):
++        k=int(previous[i]);d=b.day[i]
++        if k<0:continue
++        now[i],why[i],comparisons[i]=_rsi_at(close,days,k,d,t,pt.q48_x);prev[i],_,_=_rsi_at(close,days,k-1,d,t,pt.q48_x);unit[i]=why[i]=='unit'
++    def gate_at(i):
++        k=int(previous[i]);d=b.day[i]
++        if k<199:return False
++        valid=U.pair_ok(t,days[k-199:k+1],days[k],d)
++        if not valid.all():return False
++        try:
++            with np.errstate(over='raise',invalid='raise'):mean=float(np.mean(close[k-199:k+1]))
++        except FloatingPointError as error:raise ValueError('book48 SMA200 arithmetic') from error
++        if not np.isfinite(mean):raise ValueError('book48 nonfinite SMA200')
++        if np.all(close[k-199:k+1]==close[k-199]):mean=float(close[k-199])
++        gate[i]=close[k]>mean
++        return bool(gate[i])
++    try:raw,reason=_rsi_engine(b.day,keys,now,prev,eligible,gate_at,pt.q48_y,unit)
++    except UnitRefusal48 as error:_context(error,t,b,keys,comparisons);raise
++    return raw,reason,{'rsi':now,'rsi_previous':prev,'rsi_reason':why,'first_event':first,'entry_gate':gate,'previous_daily':previous,'comparison_rows':comparisons}
++
++def _guard(mk,tk,keys,grid,native):
++    if not np.isfinite(native).all() or (native<0).any() or (native/17>.5+1e-9).any() or (native.sum(axis=1)/17>1+1e-9).any():raise ValueError('book48 desired capital/stock bound')
++    effective={k:np.zeros_like(native) for k in ('s','p','pp')}
++    for t in tk:
++        j=D.TICKERS.index(t);b=mk.bars['H4'][t];s=native[np.searchsorted(grid,keys[t]),j];validate_bars(b);issues=U.cash_issues44(b,s,t)
++        if issues:
++            i=issues[0]['bar_index'];raise UnitRefusal48('unpriceable_actual_carry',{'ticker':t,'issues':issues,'decision_key':int(keys[t][i]),'decision_day':str(b.day[i])})
++        for label,a in zip(effective,U.effective44(b,s)):effective[label][:,j]=S12.on_grid(grid,keys[t],a,0.)
++    for label,a in effective.items():
++        if not np.isfinite(a).all() or (abs(a)/17>.5+1e-9).any() or (abs(a).sum(axis=1)/17>1+1e-9).any():raise ValueError('book48 actual '+label+' capital/stock bound')
++    return effective
++
++def book_grid48(mk,pt,cache=None):
++    if pt.q48_kind not in ('mix','ma','rsi') or pt.o('top')!=3:raise ValueError('book48 descriptor')
++    token=('book48',id(mk),pt.name)
++    if cache is not None and token in cache:
++        old,result=cache[token]
++        if old is not mk:raise ValueError('book48 market identity')
++        return result
++    states=S22.states22(mk,G.BASE,cache);tk=[t for t in D.TICKERS if t in states]
++    if not tk:raise ValueError('book48 no own bars')
++    for t in tk:validate_bars(mk.bars['H4'][t]);validate_bars(mk.bars['D'][t])
++    keys={t:S12.bar_keys(mk.bars['H4'][t]) for t in tk};grid=np.unique(np.concatenate(list(keys.values())))
++    core={t:(S47._unit(mk,t,states[t][0]),np.asarray(states[t][1],float)) for t in tk}
++    sig,mul=S47._on_grid(tk,keys,grid,core);monthly=review48(mk,pt,cache);h1,p1,gate,order=S47._allocated(sig,mul,grid,monthly)
++    new={};original={};events={};reasons={};qualified={}
++    for t in tk:
++        b=mk.bars['H4'][t];j=D.TICKERS.index(t);ix=np.searchsorted(grid,keys[t]);inpool=(order[ix,:3]==j).any(axis=1)&gate[ix,j]
++        if pt.q48_kind=='mix':
++            q,m,why=S46.phase_result(mk,G46.make46('G46B',60,50),t,*states[t],cache)
++            raw=q;detail={'qualifier':q,'qualifier_reason':why,'original_start':np.asarray(states[t][0],bool)&~np.r_[False,np.asarray(states[t][0],bool)[:-1]]};qualified[t]=q
++        else:
++            raw,why,detail=_ma_book(mk,t,pt,keys[t]) if pt.q48_kind=='ma' else _rsi_book(mk,t,pt,keys[t],inpool)
++            m=S47._mult(mk,t,raw)
++        new[t]=(S47._unit(mk,t,raw),m);original[t]=(raw,m);events[t]=detail;reasons[t]=why
++    ss,sm=S47._on_grid(tk,keys,grid,new);h2,p2,_,_=S47._allocated(ss,sm,grid,monthly)
++    alpha=pt.q48_x/3 if pt.q48_kind=='mix' else .5
++    if pt.q48_kind=='mix' and pt.q48_y==0:
++        qgrid,_=S47._on_grid(tk,keys,grid,{t:(qualified[t],np.ones(len(qualified[t]))) for t in tk});p2=p1*qgrid;h2=h1&qgrid
++    union=h1|h2
++    if (union.sum(axis=1)>3).any():raise ValueError('book48 shared top3 union violation')
++    native=affine_native48(p1,p2,alpha);effective=_guard(mk,tk,keys,grid,native)
++    result={'tickers':tk,'keys':keys,'grid':grid,'held':[h1,h2],'books':[p1,p2],'native':native,'effective':effective,'reviews':[monthly,monthly],'raw':{'core':states,'satellite':original},'original_core':states,'events':events,'reasons':reasons,'book_weights':[1-alpha,alpha]}
++    if cache is not None:cache[token]=(mk,result)
++    return result
++
++def positions48(mk,pt,cache=None):
++    r=book_grid48(mk,pt,cache)
++    return {t:r['native'][np.searchsorted(r['grid'],r['keys'][t]),D.TICKERS.index(t)] for t in r['tickers']}
+--- /dev/null
++++ b/scripts/trend/cel_select48.py
+@@ -0,0 +1,114 @@
++# coding: utf-8
++"""Versioned original-mean17 selection; never replaces historical columns."""
++import numpy as np
++import pandas as pd
++import cel_grid48 as G
++import cel_metr as M
++import cel_dannye as D
++import cel_doc14 as DOC14
++
++VERSION='orig17-calendar-v1'
++
++def orig_share(w,rows):
++    per=M.ticker_rows(w,rows,D.TICKERS)
++    if set(per.ticker)!=set(D.TICKERS) or len(per)!=17:
++        raise ValueError('orig17 requires all17 eligible ticker histories; no fabricated rows')
++    return float(per.win_rate.mean())
++
++def _family_complete(names):
++    return {f:set(G.family_nodes(f)+[n[:-3] for n in G.family_nodes(f)])<=set(names) for f in G.FAMILY_RU48}
++
++def selection48(df,control_wr,orig_values=None,duplicates=(),outcomes=None):
++    if type(control_wr) not in (int,float,np.float64) or not np.isfinite(control_wr):raise ValueError('control wr must be measured exactly')
++    df=df.copy();known={p.name for p in G.krug48()}
++    if not df.name.is_unique or not set(df.name)<=known:raise ValueError('selection48 names')
++    complete=_family_complete(df.name);own={p.name:p.fam.rstrip('0') for p in G.krug48()};mask=np.asarray([complete[own[n]] for n in df.name],bool)
++    if len(df)!=24 and (not isinstance(outcomes,dict) or outcomes.get('completed') is not True or outcomes.get('completed_names')!=list(df.name) or outcomes.get('valid_rows')!=len(df)):raise ValueError('selection48 partial requires genuine outcomes')
++    if not len(df):df['admitted']=pd.Series(dtype=bool)
++    if df['admitted'].dtype.kind!='b':raise ValueError('selection48 admitted must be bool')
++    for col in ('sharpe','sharpe_h1','sharpe_h2','sharpe_next','wr_t','mera_k','ret_k','lag_sharpe','lag_dd'):
++        df[col]=np.asarray(df[col],float)
++        if not np.isfinite(df[col]).all():raise ValueError('selection48 nonfinite '+col)
++    kval=np.asarray(df.K_k,float)
++    if not np.isfinite(kval[mask]).all() or not np.isnan(kval[~mask]).all():raise ValueError('selection48 K known/incomplete mismatch')
++    out=df[['num','name','fam','sharpe','sharpe_h1','sharpe_h2','sharpe_next','admitted','wr_t','mera_k','K_k']].copy()
++    out['version']=VERSION;out['control_wr_orig']=control_wr
++    out['wr_orig']=np.asarray([orig_values[n] if orig_values is not None else v for n,v in zip(df.name,df.wr)],float)
++    if not np.isfinite(out.wr_orig).all():raise ValueError('selection48 nonfinite orig17')
++    out['ret_calendar']=df['ret_k'].values;out['lag_sharpe']=df['lag_sharpe'].values
++    out['lag_ret_calendar']=np.maximum(0,(14.8-out.ret_calendar)/14.8);out['lag_dd']=df['lag_dd'].values
++    out['lag_wr_orig']=np.maximum(0,(52.2-out.wr_orig)/52.2)
++    out['mera_orig_k']=out[['lag_sharpe','lag_ret_calendar','lag_dd','lag_wr_orig']].max(axis=1)
++    measures=dict(zip(out.name,out.mera_orig_k));out['K_orig_k']=[float(np.mean([measures[n]]+[measures[x] for x in G.neighbours_names(n)])) if complete[own[n]] else float('nan') for n in out.name]
++    reasons=[]
++    for r in out.itertuples():
++        fail=[]
++        if not complete[own[r.name]]:fail.append('UNKNOWN/unit-incomplete')
++        if not r.admitted:fail.append('admitted/next')
++        if min(r.sharpe,r.sharpe_h1,r.sharpe_h2)<.92:fail.append('Sharpe whole/halves')
++        if r.ret_calendar<14.8:fail.append('calendar income')
++        if r.wr_orig<control_wr:fail.append('orig17 below control')
++        if r.name in duplicates:fail.append('exact base P/G/C duplicate')
++        reasons.append('; '.join(fail))
++    out['reason']=reasons;out['eligible']=out.reason=='';out['orig_goals_met']=out.mera_orig_k==0
++    out['family_eligibility']=['complete' if complete[own[n]] else 'UNKNOWN/unit-incomplete' for n in out.name]
++    return out
++
++def select48(selection,opened=(),path_of=None):
++    complete=_family_complete(selection.name)
++    for col in ('sharpe','sharpe_h1','sharpe_h2','sharpe_next','ret_calendar','wr_orig','mera_orig_k'):
++        if not np.isfinite(np.asarray(selection[col],float)).all():raise ValueError('select48 nonfinite '+col)
++    if selection['eligible'].dtype.kind!='b':raise ValueError('select48 eligible must be bool')
++    named,none,dropped={},{},[]
++    pts=G.all_by_name48()
++    for fam in G.FAMILY_RU48:
++        if not complete[fam]:none[fam]='UNKNOWN/unit-incomplete: all8 genuine dv+raw required';continue
++        group=selection[selection.name.isin(G.family_nodes(fam)+[n[:-3] for n in G.family_nodes(fam)])]
++        if not np.isfinite(np.asarray(group.K_orig_k,float)).all():raise ValueError('select48 nonfinite complete K')
++        candidates=selection[(selection.fam==fam)&selection.eligible&selection.name.str.endswith('+dv')].copy()
++        candidates['kk']=candidates.K_orig_k
++        candidates['nsh']=-candidates.sharpe
++        candidates['cx']=[pts[n].complexity() for n in candidates.name]
++        for n in DOC14.order14(candidates):
++            hit=None
++            if path_of is not None:
++                for other in opened:
++                    overlap,corr=DOC14.overlap(path_of(n),path_of(other))
++                    if min(overlap,corr)>=.99: hit=(other,overlap,corr);break
++            if hit is None: named[fam]=n;break
++            dropped.append((n,*hit))
++        else:
++            none[fam]='no eligible nonduplicate original-mean17 candidate'
++    return named,none,dropped
++
++
++def load_selection48(path,outcomes=None):
++    """Strict saved boundary: CSV strings -> genuine bool/numbers, proven UNKNOWN K."""
++    import json
++    import cel_run48 as RUN
++    frame=pd.read_csv(path,keep_default_na=False,dtype=str)
++    columns=['num','name','fam','sharpe','sharpe_h1','sharpe_h2','sharpe_next','admitted','wr_t','mera_k','K_k','version','control_wr_orig','wr_orig','ret_calendar','lag_sharpe','lag_ret_calendar','lag_dd','lag_wr_orig','mera_orig_k','K_orig_k','reason','eligible','orig_goals_met','family_eligibility']
++    if list(frame.columns)!=columns:raise ValueError('selection48 saved exact schema required')
++    status=json.loads(RUN.OUTCOMES48.read_text()) if outcomes is None else outcomes
++    RUN.validate_saved_outcomes48(status,list(frame.name))
++    census=json.loads(RUN.CENSUS48.read_text())
++    expected={k:v for k,v in status.items() if k!='completed'};expected['status']='TERMINAL_CENSUS_UNFINALIZED'
++    if 'completed' in census or census!=expected:raise ValueError('selection48 missing/mismatched physical terminal census')
++    for c in ('admitted','eligible','orig_goals_met'):
++        if not frame[c].isin(['True','False']).all():raise ValueError('selection48 invalid saved bool '+c)
++        frame[c]=pd.Series([x=='True' for x in frame[c]],index=frame.index,dtype=bool)
++    strings={'name','fam','version','reason','family_eligibility'};flags={'admitted','eligible','orig_goals_met'}
++    complete=_family_complete(frame.name);own={p.name:p.fam.rstrip('0') for p in G.krug48()}
++    if not frame.name.is_unique or not set(frame.name)<=set(own):raise ValueError('selection48 saved names')
++    points={p.name:p for p in G.krug48()}
++    if list(frame.fam)!=[points[n].fam for n in frame.name] or not (frame.version==VERSION).all():raise ValueError('selection48 saved family/version schema')
++    mask=np.asarray([complete[own[n]] for n in frame.name],bool)
++    for c in set(columns)-strings-flags:
++        values=frame[c].replace('',np.nan) if c in ('K_k','K_orig_k') else frame[c]
++        frame[c]=pd.to_numeric(values,errors='raise');a=np.asarray(frame[c],float)
++        if c in ('K_k','K_orig_k'):
++            if not np.isfinite(a[mask]).all() or not np.isnan(a[~mask]).all():raise ValueError('selection48 saved known/UNKNOWN K '+c)
++        elif not np.isfinite(a).all():raise ValueError('selection48 saved nonfinite '+c)
++    expected_status=['complete' if complete[own[n]] else 'UNKNOWN/unit-incomplete' for n in frame.name]
++    if list(frame.family_eligibility)!=expected_status or frame.loc[~mask,'eligible'].any():raise ValueError('selection48 family proof mismatch')
++    return frame
+--- /dev/null
++++ b/scripts/trend/cel_run48.py
+@@ -0,0 +1,343 @@
++# coding: utf-8
++"""Round48 standard rows plus separate original-mean17 selection table."""
++import numpy as np
++import pandas as pd
++import cel_grid48 as G
++import cel_run as R
++import cel_run13 as R13
++import cel_run6 as R6
++import cel_run9 as R9
++import cel_run4 as R4
++import cel_run12 as R12
++import cel_metr as M
++import cel_select48 as PICK
++import cel_sel48 as S
++import cel_run24 as R24
++import cel_unit44 as U
++import datetime,fcntl,hashlib,json,os,re,sys,uuid
++from pathlib import Path
++
++VOL48=R.CEL/'vol_krug48.json'
++SELECTION48=R.CEL/'selection48.csv'
++OUTCOMES48=R.CEL/'outcomes48.json'
++CENSUS48=R.CEL/'terminal_census48.json'
++ADDENDUM_SHA='df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42'
++MODE48='razrabotka_full17_close_next'
++LEDGER_FIELDS=('time_utc','run_id','point_name','mode','sourceSHA','inputSHA','status','reason')
++
++def _sha48(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++def _utc48():return datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
++
++def _ledger_rows48(text):
++    result=[];state={};names={p.name for p in G.krug48()}
++    for line in text.splitlines():
++        row=json.loads(line)
++        if not isinstance(row,dict) or not set(LEDGER_FIELDS)<=set(row):raise ValueError('ledger48 missing schema')
++        if any(not isinstance(row[k],str) for k in LEDGER_FIELDS):raise ValueError('ledger48 fields must be strings')
++        if row['mode']!=MODE48 or row['point_name'] not in names or not isinstance(row['run_id'],str) or not row['run_id']:raise ValueError('ledger48 mode/name/run')
++        if row['status'] not in ('started','completed','blocked_unit') or not isinstance(row['reason'],str):raise ValueError('ledger48 status/reason')
++        if row['status']=='blocked_unit' and not row['reason']:raise ValueError('ledger48 empty unit reason')
++        if not row['time_utc'].endswith('Z'):raise ValueError('ledger48 UTC required')
++        datetime.datetime.fromisoformat(row['time_utc'][:-1]+'+00:00')
++        if any(not isinstance(row[k],str) or not re.fullmatch('[0-9a-f]{64}',row[k]) for k in ('sourceSHA','inputSHA')):raise ValueError('ledger48 manifest SHA')
++        key=(row['run_id'],row['point_name'])
++        if (row['status']=='started' and key in state) or (row['status']!='started' and state.get(key)!='started'):raise ValueError('ledger48 event order/repeat')
++        state[key]=row['status'];result.append(row)
++    return result
++
++def attempted_names48(path,registry_names=()):
++    p=Path(path);rows=_ledger_rows48(p.read_text()) if p.exists() else []
++    known={q.name for q in G.krug48()}
++    return (set(registry_names)&known)|{r['point_name'] for r in rows if r['status']=='started'}
++
++def attempt_count48(path,registry_names=()):return len(attempted_names48(path,registry_names))
++
++def _typed48(value):
++    """Deterministic typed content, including None/NaN bits; never object repr."""
++    if value is None:return ['none']
++    if value is pd.NaT:return ['pandas_NaT']
++    if isinstance(value,np.ndarray):
++        data=[_typed48(x) for x in value.flat] if value.dtype.hasobject else hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest()
++        return ['ndarray',value.dtype.str,list(value.shape),data]
++    if isinstance(value,pd.DataFrame):return ['frame',_typed48(value.index),_typed48(value.columns),[_typed48(value[c]) for c in value.columns]]
++    if isinstance(value,pd.Series):return ['series',_typed48(value.name),_typed48(value.index),_typed48(value.to_numpy())]
++    if isinstance(value,pd.Index):return ['index',type(value).__name__,_typed48(value.name),_typed48(value.to_numpy())]
++    if isinstance(value,(pd.Timestamp,datetime.datetime,datetime.date,np.datetime64)):
++        if isinstance(value,np.datetime64):return ['numpy_clock',value.dtype.str,value.tobytes().hex()]
++        return ['clock',type(value).__name__,str(value)]
++    if isinstance(value,np.generic):return ['numpy_scalar',value.dtype.str,value.tobytes().hex()]
++    if isinstance(value,bool):return ['bool',value]
++    if isinstance(value,int):return ['int',str(value)]
++    if isinstance(value,float):return ['float64',np.float64(value).tobytes().hex()]
++    if isinstance(value,str):return ['str',value]
++    if isinstance(value,(tuple,list)):return [type(value).__name__,[_typed48(x) for x in value]]
++    if isinstance(value,dict):
++        pairs=[[_typed48(k),_typed48(v)] for k,v in value.items()]
++        return ['dict',sorted(pairs,key=lambda x:json.dumps(x[0],sort_keys=True))]
++    raise TypeError('ledger48 unsupported input type: '+type(value).__name__)
++
++def _digest48(value):return hashlib.sha256(json.dumps(_typed48(value),sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
++
++def _clock48(value,path):
++    clock=np.asarray(value,dtype='datetime64[D]')
++    if np.isnat(clock).any() or (clock>=np.datetime64('2021-12-31')).any():raise ValueError('ledger48 required clock missing/future: '+path)
++
++def _market_clocks48(mk):
++    _clock48(mk.last,'market.last')
++    for tf,days in mk.cal.items():_clock48(days,'market.cal.'+tf)
++    for tf,per in mk.bars.items():
++        for ticker,b in per.items():
++            for key in ('day','days'):_clock48(getattr(b,key),'bars.'+tf+'.'+ticker+'.'+key)
++    if mk.rate is not None:_clock48(mk.rate.index.values,'market.rate.index')
++    ref=mk.ref or {}
++    if 'idx' in ref:_clock48(ref['idx'][0],'ref.idx.dates')
++    for ticker,pair in ref.get('own',{}).items():_clock48(pair[0],'ref.own.'+ticker+'.dates')
++
++def input_state48(bundle,rate):
++    _clock48(rate.index.values,'report.rate.index')
++    markets={'raw':bundle.mk}
++    if callable(getattr(bundle,'market',None)):markets['dv']=bundle.market('dv')
++    state={}
++    for kind,mk in markets.items():
++        _market_clocks48(mk)
++        state[kind]={'bars':{tf:{t:vars(b) for t,b in per.items()} for tf,per in mk.bars.items()},
++                     'cal':mk.cal,'ref':mk.ref,'rate':mk.rate,'ev':mk.ev,'mode':mk.mode,'last':mk.last}
++    return {'version':U.VERSION,'mode':MODE48,'market_state_sha256':_digest48(state),'report_rate_sha256':_digest48(rate),'accepted_svod_sha256':_digest48(bundle.svod)}
++
++class AttemptLedger48:
++    """Append-only scientific receipts; controls/smoke/audit are not these trials."""
++    def __init__(self,path,run_id,source_manifest,input_manifest,*,resume_of=None):
++        self.path=Path(path);self.run_id=run_id;self.source=Path(source_manifest);self.inputs=Path(input_manifest)
++        if not isinstance(run_id,str) or not run_id:raise ValueError('ledger48 run_id required')
++        for p in (self.source,self.inputs):
++            if p.suffix!='.json' or not isinstance(json.loads(p.read_text()),dict):raise ValueError('ledger48 frozen JSON manifests required')
++        self.sourceSHA=_sha48(self.source);self.inputSHA=_sha48(self.inputs)
++        previous=_ledger_rows48(self.path.read_text()) if self.path.exists() else []
++        prior={r['run_id'] for r in previous}
++        if run_id in prior or (prior and resume_of not in prior) or (not prior and resume_of is not None):raise ValueError('ledger48 explicit new-run/resume receipt required')
++        self.path.parent.mkdir(parents=True,exist_ok=True)
++        receipt=self.path.parent/('receipt48_'+hashlib.sha256(run_id.encode()).hexdigest()[:16]+'.json')
++        meta={'time_utc':_utc48(),'run_id':run_id,'resume_of':resume_of,'mode':MODE48,'source_manifest':str(self.source),'input_manifest':str(self.inputs),'sourceSHA':self.sourceSHA,'inputSHA':self.inputSHA}
++        with receipt.open('x') as h:json.dump(meta,h,indent=2);h.write('\n');h.flush();os.fsync(h.fileno())
++
++    def _event(self,name,status,reason=''):
++        if _sha48(self.source)!=self.sourceSHA or _sha48(self.inputs)!=self.inputSHA:raise ValueError('ledger48 frozen manifest changed')
++        row=dict(time_utc=_utc48(),run_id=self.run_id,point_name=name,mode=MODE48,sourceSHA=self.sourceSHA,inputSHA=self.inputSHA,status=status,reason=reason)
++        with self.path.open('a+') as handle:
++            fcntl.flock(handle,fcntl.LOCK_EX);handle.seek(0);before=handle.read()
++            _ledger_rows48(before+json.dumps(row,ensure_ascii=False)+'\n')
++            handle.seek(0,2);handle.write(json.dumps(row,ensure_ascii=False)+'\n');handle.flush();os.fsync(handle.fileno());fcntl.flock(handle,fcntl.LOCK_UN)
++
++    def started(self,name):self._event(name,'started')
++    def completed(self,name):self._event(name,'completed')
++    def blocked_unit(self,name,reason):self._event(name,'blocked_unit',reason)
++
++    def assert_inputs(self,bundle,rate):
++        if json.loads(self.inputs.read_text())!=input_state48(bundle,rate):raise ValueError('ledger48 effective bounded input state changed')
++
++def validate_development48(bundle,rate):
++    if bundle.mode!='razrabotka' or bundle.mk.mode!='razrabotka':raise ValueError('ledger48 development mode only')
++    end=np.datetime64('2021-12-31','D')
++    for per in bundle.mk.bars.values():
++        for b in per.values():
++            days=np.asarray(b.day,dtype='datetime64[D]')
++            if np.isnat(days).any() or (days>=end).any():raise ValueError('ledger48 market exceeds development bound')
++    dates=rate.index.values.astype('datetime64[D]')
++    if np.isnat(dates).any() or (dates>=end).any():raise ValueError('ledger48 rate exceeds development bound')
++
++def development_ledger48(bundle,rate,path=None,run_id=None,*,resume_of=None):
++    """Only already-bounded supplied arrays; never reread market files for hashing."""
++    validate_development48(bundle,rate)
++    path=Path(path) if path is not None else R.CEL/'attempts48.jsonl';run_id=run_id or uuid.uuid4().hex
++    folder=path.parent/'attempt48_manifests';folder.mkdir(parents=True,exist_ok=True)
++    token=hashlib.sha256(run_id.encode()).hexdigest()[:16]
++    directories={Path(__file__).resolve().parent,Path(__import__('cel_dannye').__file__).resolve().parent}
++    source={'version':U.VERSION,'files':{str(p):_sha48(p) for d in directories for p in sorted(d.glob('*.py'))}}
++    inputs=input_state48(bundle,rate)
++    sp=folder/(token+'.source.json');ip=folder/(token+'.input.json')
++    for p,value in ((sp,source),(ip,inputs)):
++        with p.open('x') as handle:json.dump(value,handle,sort_keys=True,indent=2);handle.write('\n')
++    return AttemptLedger48(path,run_id,sp,ip,resume_of=resume_of)
++
++def family_complete48(names):
++    names=set(names)
++    return {f:set(G.family_nodes(f)+[n[:-3] for n in G.family_nodes(f)])<=names for f in G.FAMILY_RU48}
++
++def k_values48(values,neighbours):
++    """Only48 incomplete families have UNKNOWN K; old graph errors remain errors."""
++    complete=family_complete48(values);own={p.name:p.fam.rstrip('0') for p in G.krug48()}
++    old={n:nb for n,nb in neighbours.items() if n not in own}
++    import cel_run47 as R47
++    out=R47.k_values47(values,old)
++    if any(n in own and not complete[own[n]] for n in neighbours):
++        census=json.loads(CENSUS48.read_text())
++        if 'completed' in census:raise ValueError('round48 original census must not claim completed')
++        status=census.pop('status',None)
++        if status!='TERMINAL_CENSUS_UNFINALIZED':raise ValueError('round48 unknown K without terminal census')
++        census['completed']=True;validate_saved_outcomes48(census,[n for n in values if n in own])
++    for n,nb in neighbours.items():
++        if n not in own:continue
++        out[n]=M.k_values(values,{n:nb})[n] if complete[own[n]] else float('nan')
++    return out
++
++def add_k48(df,previous):
++    out=df.copy()
++    for col,key in [('K','mera'),('K_t','mera_t')]:
++        values=dict(zip(out.name,out[key]));k=k_values48(values,{n:G.neighbours_names(n) for n in out.name});out[col]=out.name.map(k)
++    out['admitted']=pd.Series([M.admitted(r.sharpe,r.sharpe_h1,r.sharpe_h2,r.sharpe_next) for r in out.itertuples()],index=out.index,dtype=bool)
++    return out
++
++def outcomes48(ledger):
++    rows=[r for r in _ledger_rows48(ledger.path.read_text()) if r['run_id']==ledger.run_id];names=[p.name for p in G.krug48()]
++    if len(rows)!=48 or [r['point_name'] for r in rows[::2]]!=names or any(a['status']!='started' or a['point_name']!=z['point_name'] or z['status'] not in ('completed','blocked_unit') for a,z in zip(rows[::2],rows[1::2])):raise ValueError('round48 declared24 genuine terminal census required')
++    if any(r['sourceSHA']!=ledger.sourceSHA or r['inputSHA']!=ledger.inputSHA for r in rows):raise ValueError('round48 ledger manifest lineage')
++    completed=[r['point_name'] for r in rows[1::2] if r['status']=='completed'];blocked=[]
++    for r in rows[1::2]:
++        if r['status']=='blocked_unit':
++            record=json.loads(r['reason']);S.validate_refusal48(record,True);blocked.append({'name':r['point_name'],'refusal':record})
++    family={f:{'status':'complete' if done else 'UNKNOWN/unit-incomplete','completed_names':[n for n in completed if n in set(G.family_nodes(f)+[x[:-3] for x in G.family_nodes(f)])],
++               'blocked_names':[x['name'] for x in blocked if x['name'] in set(G.family_nodes(f)+[n[:-3] for n in G.family_nodes(f)])]} for f,done in family_complete48(completed).items()}
++    return {'version':'declared24-partial-family48-v1','completed':True,'declared24':24,'started24':24,'completed_points':len(completed),'blocked_points':blocked,'valid_rows':len(completed),
++            'completed_names':completed,'family_eligibility':family,'ledger_sha256':_sha48(ledger.path),'run_id':ledger.run_id,'sourceSHA':ledger.sourceSHA,'inputSHA':ledger.inputSHA,
++            'science_sha256':G.SCIENCE_SHA,'addendum_sha256':ADDENDUM_SHA}
++
++def validate_outcomes48(result,names,ledger_path=None):
++    if not isinstance(result,dict) or result.get('completed') is not True or result.get('declared24')!=24 or result.get('started24')!=24 or result.get('science_sha256')!=G.SCIENCE_SHA or result.get('addendum_sha256')!=ADDENDUM_SHA:raise ValueError('round48 outcomes schema/spec')
++    if any(type(result.get(k)) is not int for k in ('declared24','started24','completed_points','valid_rows')):raise ValueError('round48 outcome counts must be genuine integers')
++    path=Path(ledger_path) if ledger_path is not None else R.CEL/'attempts48.jsonl'
++    from types import SimpleNamespace
++    proxy=SimpleNamespace(path=path,run_id=result['run_id'],sourceSHA=result['sourceSHA'],inputSHA=result['inputSHA'])
++    if outcomes48(proxy)!=result or list(names)!=result['completed_names']:raise ValueError('round48 outcomes do not reproduce physical ledger/completed rows')
++    return result
++
++def validate_saved_outcomes48(result,names,ledger_path=None):
++    if not isinstance(result,dict):raise ValueError('round48 outcome must be dict')
++    if result.get('version')=='declared24-partial-family48-v1':return validate_outcomes48(result,names,ledger_path)
++    if result.get('version')=='composite-recovery48-v1':
++        import cel_resume48
++        return cel_resume48.validate_composite48(result,names)
++    raise ValueError('round48 unknown outcome version')
++
++def book_stats48(mk,pt,cache=None):
++    z=S.book_grid48(mk,pt,cache);grid=z['grid'];days=(grid//64).astype('datetime64[D]')
++    use=days>=np.datetime64(__import__('cel_dannye').EVAL_START.date());detail=[]
++    for native,held,review in zip(z['books'],z['held'],z['reviews']):
++        dates,order,flags=review;selected=np.zeros(order.shape,bool)
++        for i,row in enumerate(order):
++            chosen=row[:3];chosen=chosen[chosen>=0];selected[i,chosen]=flags[i,chosen]
++        active=dates>=np.datetime64(__import__('cel_dannye').EVAL_START.date())
++        constituents=[[__import__('cel_dannye').TICKERS[j] for j in np.flatnonzero(row)] for row in selected]
++        changes=[len(set(constituents[i])-set(constituents[i-1]))/3 for i in range(1,len(dates)) if active[i]]
++        turnover=np.abs(np.diff(native/17,axis=0)).sum(axis=1)
++        runs=sum(int((row&~np.r_[False,row[:-1]]&active).sum()) for row in selected.T)
++        detail.append({'selection_runs':int(runs),'reviews':int(active.sum()),'turnover':float(np.mean(changes)) if changes else 0.,
++                       'empty_fraction':float(np.mean(selected[active].sum(axis=1)<3)) if active.any() else 0.,
++                       'max_live':int(held.sum(axis=1).max()) if len(held) else 0,
++                       'constituents':[{'date':str(dates[i]),'tickers':constituents[i]} for i in np.flatnonzero(active)],
++                       'desired_turnover':float(turnover[use[1:]].sum()) if len(turnover) else 0.})
++    native=z['native'];p=z['effective']['p'];pp=z['effective']['pp'];union=np.logical_or.reduce(z['held'])
++    phase_cuts={label:{t:int((np.asarray(raw,bool)&~U.phase_units44(raw,mk.bars['H4'][t].day,t)).sum()) for t,(raw,mult) in by.items()} for label,by in z['raw'].items()}
++    wp=S.wp_series48(mk,pt,cache);review_units=[]
++    for dates,order,flags in z['reviews']:
++        review_units.append([{'date':str(d),'level_invalid':int((~q['level']).sum()),'scalar_invalid':int((~q['scalar']).sum())} for d in dates for q in [U.review_quality44(mk,pt,d,wp)]])
++    state_summary={};event_summary={}
++    for t in z['tickers']:
++        b=mk.bars['H4'][t];own_days,inverse=np.unique(b.day,return_inverse=True);years=own_days.astype('datetime64[Y]').astype(int)+1970
++        core_live=np.bincount(inverse,weights=np.asarray(z['original_core'][t][0],int),minlength=len(own_days))>0
++        state_summary[t]={}
++        for label,by in z['raw'].items():
++            raw=np.asarray(by[t][0],bool);live=np.bincount(inverse,weights=raw.astype(int),minlength=len(own_days))>0
++            starts=raw&~np.r_[False,raw[:-1]];bar_year=b.day.astype('datetime64[Y]').astype(int)+1970
++            state_summary[t][label]={str(y):{'raw_phases':int((starts&(bar_year==y)).sum()),'live_own_days':int((live&(years==y)).sum()),
++                                    'new_vs_core_days':int((live&~core_live&(years==y)).sum()),'lost_vs_core_days':int((~live&core_live&(years==y)).sum())} for y in range(2015,2022)}
++        event_summary[t]={k:int(np.asarray(v).sum()) for k,v in z['events'].get(t,{}).items() if isinstance(v,np.ndarray) and v.dtype.kind=='b'}
++    return {'book_count':len(z['books']),'book_weights':z['book_weights'],'maxn':int(union.sum(axis=1).max()) if len(union) else 0,
++            'maxn_by_book':[x['max_live'] for x in detail],'book_detail':detail,'sel_runs':sum(x['selection_runs'] for x in detail),
++            'nominal_legacy_scale':17/3,'desired_weight_max':float(abs(native).max()/17),
++            'desired_weight_sum_max':float(abs(native).sum(axis=1).max()/17),
++            'actual_bar_weight_max':float(abs(p).max()/17),'actual_bar_weight_sum_max':float(abs(p).sum(axis=1).max()/17),
++            'actual_pp_weight_max':float(abs(pp).max()/17),'actual_pp_weight_sum_max':float(abs(pp).sum(axis=1).max()/17),
++            'unit_phase_cut_bars':phase_cuts,'unit_review_masks':review_units,
++            'state_summary':state_summary,'event_summary':event_summary,'shared_monthly_top3':True,
++            'state_reasons':{t:{str(v):int((why==v).sum()) for v in np.unique(why)} for t,why in z['reasons'].items()},
++            'time_proof':'continuous source origin; completed own D; shared monthly top3; own H4/first own event; one aggregate native state before one cm/lag/fee',
++            'wpa_shadow_control':G.CONTROL,'unit_policy':U.VERSION,
++            'money_attribution_scope':'books are structural desired diagnostics; no separate book P&L sum; unit-caused rejection is not new strategy alpha'}
++
++def point_stats48(bundle,pt,wc):
++    mk,cache=R24.market_of(bundle,pt)
++    return {**R12.point_stats(wc),**book_stats48(mk,pt,cache)}
++
++def validate_native48(wc,wn):
++    """Required native output integrity only; no unused raw-price constraints."""
++    clocks=[]
++    for w in (wc,wn):
++        if not np.isfinite(w.scale) or w.scale<=0 or w.scale!=17/3:raise ValueError('round48 nonfinite/invalid fixed native scale')
++        d=np.asarray(w.dates)
++        if d.ndim!=1 or d.dtype.kind!='M':raise ValueError('round48 native daily clock representation')
++        day=d.astype('datetime64[D]')
++        if np.isnat(d).any() or not np.array_equal(d,day) or np.any(np.diff(day)<=np.timedelta64(0,'D')) or (day>=np.datetime64('2021-12-31')).any():raise ValueError('round48 native missing/future/unordered clock')
++        clocks.append(day)
++        for key in ('P','G','C','Ct','E','M'):
++            value=getattr(w,key)
++            if key=='E' and value is None:continue
++            a=np.asarray(value)
++            if a.shape!=(len(day),17) or not np.isfinite(a).all():raise ValueError('round48 nonfinite/malformed required native '+key)
++        if np.asarray(w.M).dtype.kind!='b':raise ValueError('round48 native M must be genuine bool')
++    if not np.array_equal(*clocks):raise ValueError('round48 close/next native clocks differ')
++
++def evaluate_pair48(bundle,rate,pt,wc,wn,reference,*,num):
++    """Existing row/diagnostics from supplied actual Wide; no R13 or save."""
++    used=M.rows_of(wc,*R.WIN['full'])
++    required=np.asarray(wc.dates)[used];reference_dates=np.asarray(reference.dates)
++    for dates in (required,reference_dates):
++        if dates.ndim!=1 or dates.dtype.kind!='M' or np.isnat(dates).any():raise ValueError('round48 invalid reference/required date clock')
++        day=dates.astype('datetime64[D]')
++        if not np.array_equal(dates,day) or np.any(np.diff(day)<=np.timedelta64(0,'D')):raise ValueError('round48 duplicate/nonordered/non-daily reference dates')
++    ref_index=np.searchsorted(reference_dates,required)
++    if (ref_index>=len(reference_dates)).any() or not np.array_equal(reference_dates[ref_index],required):raise ValueError('round48 reference missing exact required evaluation dates')
++    wr_orig=PICK.orig_share(wc,used)
++    row=dict(num=num,name=pt.name,strat=pt.strat,tf=pt.tf_label,params=pt.params,sides='L',filt=pt.filt,a=pt.a,b=pt.b,
++             **R6.eval6(wc,wn,rate,pt.strat),krug=48,fam=pt.fam,base=pt.base,wts=pt.wts,dd_port=R4.port_dd(wc))
++    per=M.ticker_rows(wc,used,__import__('cel_dannye').TICKERS);detail=[]
++    for j,t in enumerate(__import__('cel_dannye').TICKERS):
++        live=used&wc.M[:,j]&(abs(wc.P[:,j])>0)
++        detail.append({'ticker':t,'days':int(live.sum()),'wr_orig_ticker':float(per.loc[per.ticker==t,'win_rate'].iloc[0])})
++    net=(wc.G[used]-wc.C[used]).mean(axis=1);refnet=(reference.G[ref_index]-reference.C[ref_index]).mean(axis=1)
++    duplicate=all(np.array_equal(getattr(wc,k)[used],getattr(reference,k)[ref_index]) for k in ('P','G','C'))
++    correlation=float(np.corrcoef(net,refnet)[0,1]) if min(np.std(net),np.std(refnet))>0 else None
++    stats={**point_stats48(bundle,pt,wc),'individual':detail,
++                    'sharpe_calendar':round(row['sharpe']*np.sqrt(int(used.sum())/7/252),3),
++                    'commission_total_pct':float(wc.C[used].mean(axis=1).sum()*100),
++                    'base_net_correlation':correlation,'exact_base_duplicate':bool(duplicate)}
++    return row,stats,wr_orig
++
++def run_krug48(bundle,rate,previous,control_wr,log=print,*,ledger=None,series_sink=None):
++    if not isinstance(ledger,AttemptLedger48):raise ValueError('full17 round48 requires scientific ledger')
++    if not callable(series_sink):raise ValueError('round48 same-pass native sink required')
++    validate_development48(bundle,rate);rows=[];stats={};orig={};ledger.assert_inputs(bundle,rate)
++    reference=R13.wides13(bundle,G.all_by_name48()[G.CONTROL])[0]
++    for i,pt in enumerate(G.krug48(),len(previous)+1):
++        ledger.assert_inputs(bundle,rate);ledger.started(pt.name)
++        try:
++            wc,wn=R13.wides13(bundle,pt)
++        except S.UnitRefusal48 as error:
++            S.validate_refusal48(error.record,True);ledger.assert_inputs(bundle,rate)
++            ledger.blocked_unit(pt.name,json.dumps(error.record,sort_keys=True,allow_nan=False));log(f'{i-len(previous)}/24 blocked_unit');continue
++        validate_native48(wc,wn)
++        row,point_stats,wr_orig=evaluate_pair48(bundle,rate,pt,wc,wn,reference,num=len(previous)+len(rows)+1)
++        orig[pt.name]=wr_orig;stats[pt.name]=point_stats
++        series_sink(pt,wc,wn)
++        ledger.assert_inputs(bundle,rate);ledger.completed(pt.name);rows.append(row);log(f'{i-len(previous)}/24')
++    ledger.assert_inputs(bundle,rate);status=outcomes48(ledger)
++    if len(rows)!=status['completed_points']:raise ValueError('round48 rows versus genuine outcomes')
++    census={k:v for k,v in status.items() if k!='completed'};census['status']='TERMINAL_CENSUS_UNFINALIZED'
++    with CENSUS48.open('x') as h:json.dump(census,h,sort_keys=True,indent=2,allow_nan=False);h.write('\n')
++    if rows:df=R9.add_kal9(add_k48(pd.DataFrame(rows),previous)[R6.COLS6],previous)
++    else:df=pd.DataFrame(columns=R9.COLS9)
++    duplicates=[n for n,s in stats.items() if s['exact_base_duplicate']]
++    selection=PICK.selection48(df,control_wr,orig,duplicates,outcomes=status)
++    with OUTCOMES48.open('x') as h:json.dump(status,h,sort_keys=True,indent=2,allow_nan=False);h.write('\n')
++    return df,stats,selection
++
++def split48(df):return df[df.krug<48],df[df.krug==48]
+--- /dev/null
++++ b/scripts/trend/cel_doc48.py
+@@ -0,0 +1,68 @@
++# coding: utf-8
++"""Saved-only round48 report: book structure and original17 calendar selection."""
++import json
++import pandas as pd
++import cel_run as R
++import cel_grid48 as G
++import cel_select48 as PICK
++import cel_doc38b as B
++import cel_kal as KAL
++DOC48=R.CEL.parent/'CEL_KRUG48.md'
++VOL48=R.CEL/'vol_krug48.json'
++SELECTION48=R.CEL/'selection48.csv'
++
++def build(df,selection=None,stats=None,control=None,outcomes=None):
++    selection=PICK.load_selection48(SELECTION48,outcomes) if selection is None else selection
++    stats=json.loads(VOL48.read_text()) if stats is None else stats
++    control=json.loads((R.CEL/'control48.json').read_text()) if control is None else control
++    outcomes=json.loads((R.CEL/'outcomes48.json').read_text()) if outcomes is None else outcomes
++    named,none,dropped=PICK.select48(selection);by=df.set_index('name');pick=selection.set_index('name');factor=KAL.dev_factor()
++    ids={n:f'{f}{i:02}' for f in G.FAMILY_RU48 for i,n in enumerate(G.family_nodes(f),1)}
++    lines=['# CEL_KRUG48: разработка по 30.12.2021','',
++           'Основные определения: исходные 17 бумаг, inactive0 и календарная доходность. Прежние столбцы по активным дням остаются диагностикой.',
++           'A: существенная смесь C02 и B60q50, cash/rotate. B: половина C02 и самостоятельная фаза средних. C: половина C02 и LONG-ONLY покупка перепроданности finite RSI.',
++           'К воротам допускается только dv. Raw/exd справочные. Исходный teacher C02 WPA504/p50/min20 и S3h сохранены.',
++           'Native книги соединяются устойчивым affine до единственного cm, лага и комиссии. Одна месячная top3, union≤3. Номинальный scale17/3 фиксирован; желаемые и реально удержанные веса проверяются отдельно.',
++           'На unit-valid примерах одинаковые native книги воспроизводят первую книгу точно. Неопределённые денежные переходы прежнего C02 не копируются: обязательные отказы 44.1 показаны отдельно, без заявления о alpha новой стратегии.',
++           'Состояния непрерывны от начала источника; дневной бар только собственный завершённый. На годе, половине или воротах нет перезапуска. UNKNOWN нужных денег или выхода блокирует всю точку, не заменяется нулевой прибылью.',
++           f"Прежний floor S4x: {control['wr_orig']!r}; source SHA {control['sha256']}",
++           f"C02 только для сравнения: {control['comparison_wr_orig']!r}; SHA {control['comparison_sha256']}",
++           'Названо до проверки перекрытия с историей: '+str(named),'Без кандидата: '+str(none),
++           'Допуск по истории использует первые 127 открытий и отдельную численную проверку; резерв или none допустимы.','']
++    lines += ['',f"Объявлено {outcomes['declared24']}; попыток {outcomes['started24']}; сохранено реальных {outcomes['completed_points']}; blocked {len(outcomes['blocked_points'])}.",'UNKNOWN семейства не допускаются; K отсутствующего соседа не заменяется нулём.',json.dumps(outcomes['family_eligibility'],ensure_ascii=False,sort_keys=True)]
++    if outcomes.get('version')=='composite-recovery48-v1':lines += [f"Composite recovery: actual starts {outcomes['actual_started_events']}; distinct {len(outcomes['distinct_started_names'])}; original failed {len(outcomes['original_failed_attempts'])}; reused8 без повторного денежного прогона."]
++    for x in outcomes['blocked_points']:lines.append('BLOCKED: '+x['name']+'; '+json.dumps(x['refusal'],ensure_ascii=False,sort_keys=True))
++    for n,id_ in ids.items():lines.append(f'- {id_}: `{n}`')
++    fields=[('Sharpe','sharpe'),('ret.cal%','ret_k'),('exposure%','expo'),('trades/y','tpy_k'),('DD%','dd'),('orig17%','wr'),('active%','wr_t'),('half1','sharpe_h1'),('half2','sharpe_h2'),('next','sharpe_next'),('port.DD%','dd_port')]
++    for fam in G.FAMILY_RU48:
++        lines+=['',f'## {fam} {G.FAMILY_RU48[fam]}','']
++        for n in G.family_nodes(fam):
++            pair=[n,n[:-3]];rows=[[label]+[f'{by.loc[x,key]:.6g}' if x in by.index else 'UNKNOWN' for x in pair] for label,key in fields]
++            rows += [[label]+[f'{100*pick.loc[x,key]:.6g}' if x in pick.index and __import__('numpy').isfinite(pick.loc[x,key]) else 'UNKNOWN' for x in pair] for label,key in [('orig.measure%','mera_orig_k'),('orig.K%','K_orig_k')]]
++            rows += [['next.ret.cal%']+[f'{by.loc[x,"ret_next"]*factor:.6g}' if x in by.index else 'UNKNOWN' for x in pair]]
++            lines += [f'### {ids[n]}','',B.block(['metric','dv','raw'],rows),'',(f"Допуск: {pick.loc[n,'eligible']}; {pick.loc[n,'reason']}" if n in pick.index else 'Допуск UNKNOWN/unit-incomplete; реального ряда нет')]
++            for name in pair:
++                if name not in stats:continue
++                v=stats[name];per=v['individual'];large=[x['wr_orig_ticker'] for x in per if x['days']>=30]
++                lines += ['',('dv' if name==n else 'raw')+f"; scale {v['nominal_legacy_scale']}; books {v['book_count']}; live union {v['maxn']}; live per book {v['maxn_by_book']}",v['time_proof'],
++                          B.block(['cap','stock%','sum%'],[[label,f'{100*v[a]:.6g}',f'{100*v[b]:.6g}'] for label,a,b in [('desired','desired_weight_max','desired_weight_sum_max'),('held p','actual_bar_weight_max','actual_bar_weight_sum_max'),('held pp','actual_pp_weight_max','actual_pp_weight_sum_max')]])]
++                lines += [B.block(['book','live','reviews','turn','empty'],[[i+1,b['max_live'],b['reviews'],f"{b['turnover']:.5g}",f"{b['empty_fraction']:.5g}"] for i,b in enumerate(v['book_detail'])]),
++                          f"Commission% {v['commission_total_pct']}; base correlation {v['base_net_correlation']}; exact duplicate {v['exact_base_duplicate']}",
++                          'Без бумаг с менее 30 днями — только диагностика: '+(str(sum(large)/len(large)) if large else 'undefined'),
++                          B.block(['ticker','live.days','orig.WR%'],[[p['ticker'],p['days'],f"{p['wr_orig_ticker']:.6g}"] for p in per]),
++                          'Причины состояний: '+json.dumps(v['state_reasons'],sort_keys=True),
++                          'Бары, снятые unit-маской фазы: '+json.dumps(v['unit_phase_cut_bars'],sort_keys=True),
++                          'Unit-маски пересмотров и составы книг по датам сохранены в vol_krug48.json.',v['money_attribution_scope']]
++                summary=[]
++                for label in sorted({k for by_t in v['state_summary'].values() for k in by_t}):
++                    for year in range(2015,2022):
++                        items=[by_t[label][str(year)] for by_t in v['state_summary'].values() if label in by_t]
++                        summary.append([label,year]+[sum(x[k] for x in items) for k in ('raw_phases','live_own_days','new_vs_core_days','lost_vs_core_days')])
++                lines += ['', 'Структурные фазы и бумаго-дни до аллокации, не прибыль книг:',B.block(['book','year','phase','days','new','lost'],summary)]
++                lines += ['События и flags: '+json.dumps(v['event_summary'],sort_keys=True)]
++
++    text='\n'.join(lines)+'\n';inside=False
++    for line in text.splitlines():
++        if line.startswith('```'):inside=not inside
++        elif inside and len(line)>60:raise ValueError('table exceeds60: '+line)
++    return text
+--- /dev/null
++++ b/scripts/trend/cel_cmd48.py
+@@ -0,0 +1,245 @@
++# coding: utf-8
++"""L81: append24 и отдельная selection48 orig17-calendar, G48A/B/C.
++Only bounded development: material mix, MA halfbook, finite RSI halfbook.
++Legacy fields, execution and accounting stay unchanged."""
++from __future__ import annotations
++
++import json
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cel_cmd7 as C7  # noqa: E402
++import cel_cmd47 as C47  # noqa: E402
++import cel_doc48 as DOC48  # noqa: E402
++import cel_grid48 as G48  # noqa: E402
++import cel_metr as M  # noqa: E402
++import cel_run as R  # noqa: E402
++import cel_run9 as R9  # noqa: E402
++import cel_run13 as R13  # noqa: E402
++import cel_run48 as R48  # noqa: E402
++import cel_vorota as V  # noqa: E402
++import cel_wrt as W  # noqa: E402
++
++TOL, CAP = C47.TOL, C47.CAP                                                       # вес одной бумаги не больше 50 % капитала (`wS50`); плеча нет: сумма весов ≤ 1
++
++def measure_control(path=None):
++    import hashlib
++    import cel_select48 as PICK
++    path=Path(path) if path is not None else R.CEL/G48.S4X/'daily.parquet'
++    w=R.load_series(path)[0]
++    value=PICK.orig_share(w,M.rows_of(w,*R.WIN['full']))
++    comparison_path=R.CEL/G48.CONTROL/'daily.parquet'
++    comparison=R.load_series(comparison_path)[0]
++    comparison_value=PICK.orig_share(comparison,M.rows_of(comparison,*R.WIN['full']))
++    return {'name':G48.S4X,'wr_orig':value,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'definition':'legacy mean17, inactive ticker0; historical S4x admission floor unchanged','version':PICK.VERSION,
++            'comparison_name':G48.CONTROL,'comparison_wr_orig':comparison_value,'comparison_sha256':hashlib.sha256(comparison_path.read_bytes()).hexdigest()}
++
++def _outcomes(df):
++    return R48.validate_saved_outcomes48(json.loads(R48.OUTCOMES48.read_text()),list(df.name))
++
++def _same(a,b):
++    import numpy as np
++    a,b=np.asarray(a,float),np.asarray(b,float)
++    return a.shape==b.shape and np.array_equal(np.isnan(a),np.isnan(b)) and np.isfinite(a[~np.isnan(a)]).all() and np.isfinite(b[~np.isnan(b)]).all() and np.allclose(a[~np.isnan(a)],b[~np.isnan(b)],rtol=0,atol=TOL)
++
++def check_selection48(df):
++    import pandas as pd
++    import numpy as np
++    import cel_select48 as PICK
++    if not R48.SELECTION48.exists():return ['selection48.csv missing']
++    got=PICK.load_selection48(R48.SELECTION48)
++    if list(got.name)!=list(df.name):return ['selection48 names/order']
++    status=_outcomes(df);values={};duplicates=[]
++    reference=R.load_series(R.CEL/G48.CONTROL/'daily.parquet')[0]
++    for n in df.name:
++        w=R.load_series(R.CEL/n/'daily.parquet')[0];values[n]=PICK.orig_share(w,M.rows_of(w,*R.WIN['full']))
++        if all(np.array_equal(getattr(w,k),getattr(reference,k)) for k in ('P','G','C')):duplicates.append(n)
++    control=measure_control();stored=json.loads((R.CEL/'control48.json').read_text())
++    if stored!=control:return ['control48 changed or not measured exactly']
++    expected=PICK.selection48(df,control['wr_orig'],values,duplicates,outcomes=status)
++    if set(expected.columns)!=set(got.columns):return ['selection48 schema']
++    bad=[]
++    for col in expected:
++        if expected[col].dtype.kind in 'fiu':
++            recorded=pd.to_numeric(got[col].replace('',np.nan),errors='raise')
++            if not _same(expected[col],recorded):bad.append('selection48 '+col)
++        elif list(expected[col].astype(str))!=list(got[col].astype(str)):bad.append('selection48 '+col)
++    return bad
++
++def validate_rows(df,previous):
++    import numpy as np
++    status=_outcomes(df);by={p.name:p for p in G48.krug48()};pts=[by[n] for n in status['completed_names']]
++    if len(df)!=status['valid_rows'] or list(df.name)!=[p.name for p in pts] or not df.name.is_unique:raise ValueError('round48 genuine completed names/order')
++    if set(df.name)&set(previous.name):raise ValueError('round48 duplicate')
++    if list(df.num)!=list(range(len(previous)+1,len(previous)+len(pts)+1)):raise ValueError('round48 numbers')
++    if not set(R9.COLS9)<=set(df):raise ValueError('round48 schema')
++    for col in ('sharpe','ret_k','wr_t','mera_k','dd_port','sharpe_h1','sharpe_h2','sharpe_next','lag_sharpe','lag_ret','lag_dd','lag_wr','lag_wr_t'):
++        if not np.isfinite(np.asarray(df[col],float)).all():raise ValueError('round48 nonfinite '+col)
++    if list(df.fam)!=[p.fam for p in pts] or (df.krug!=48).any():raise ValueError('round48 metadata')
++    want=R48.add_k48(df,previous)
++    for col in ('K','K_t'):
++        if not _same(df[col],want[col]):raise ValueError('round48 known/incomplete '+col)
++    if len(df):
++        want=R9.add_kal9(want,previous)
++        for col in ('ret_k','tpy_k','mera_k','K_k'):
++            if not _same(df[col],want[col]):raise ValueError('round48 '+col)
++    bad=check_reestr48(previous,df,stats=False)
++    if bad:raise ValueError('; '.join(bad))
++
++def append48(df,path,snapshot):
++    import fcntl
++    import pandas as pd
++    path=Path(path)
++    with path.open('r+b') as handle:
++        fcntl.flock(handle,fcntl.LOCK_EX)
++        if handle.read()!=snapshot: raise ValueError('registry changed since snapshot')
++        previous=pd.read_csv(path)
++        validate_rows(df,previous)
++        if not snapshot.endswith(b'\n'): raise ValueError('registry newline')
++        payload=df[R9.COLS9].to_csv(header=False,index=False,float_format='%.10g').encode()
++        handle.seek(0,2)
++        handle.write(payload)
++
++def verify_control(bundle):
++    import numpy as np
++    import cel_grid38 as G38
++    from dataclasses import replace
++    for n in (G48.S4X,G48.S4X[:-3],G48.CONTROL):
++        pt=G38.all_by_name38()[n]
++        probe=G48.P48(**{**{f.name:getattr(pt,f.name) for f in __import__('dataclasses').fields(__import__('cel_grid43').P43) if hasattr(pt,f.name)},'wp_win':getattr(pt,'wp_win',0),'wp_level_pct':getattr(pt,'wp_level_pct',0),'quality_kind':''})
++        got=R13.wides13(bundle,probe)
++        saved=R.load_series(R.CEL/n/'daily.parquet')
++        for a,b in zip(got,saved):
++            ix=np.searchsorted(a.dates,b.dates)
++            if not np.array_equal(a.dates[ix],b.dates) or a.scale!=b.scale: raise ValueError('control dates/scale')
++            for key in ('P','G','C','E','M'):
++                av,bv=getattr(a,key),getattr(b,key)
++                if av is None or bv is None:
++                    if av is not None or bv is not None: raise ValueError('control '+key)
++                elif not np.array_equal(av[ix],bv,equal_nan=True): raise ValueError('control '+key)
++
++
++def cmd_run48():
++    snapshot = R.REESTR.read_bytes()
++    df0 = R.read_reestr_all() if R.REESTR.exists() else None
++    d_prev, d48 = R48.split48(df0) if df0 is not None else (None, None)
++    if d_prev is None or "ret_k" not in df0 or not (d_prev["krug"] == 47).any():
++        raise SystemExit("--run krug48: нужен реестр кругов 1–47 со столбцами ret_k, tpy_k, mera_k, K_k")
++    if len(d48) or R48.OUTCOMES48.exists():
++        raise SystemExit(f"{R.REESTR}: круг 48 уже записан ({len(d48)} точек); реестр только дополняется")
++    if set(df0['name']) & {p.name for p in G48.krug48()}:
++        raise SystemExit('round48 name collision; no writes')
++    if any((R.CEL/p.name/'daily.parquet').exists() for p in G48.krug48()):raise ValueError('round48 prior native exists; no silent model replay')
++    mk, rate = C7.market7()
++    bundle = R9.Bundle(mk)
++    control=measure_control()
++    verify_control(bundle)
++    ledger=R48.development_ledger48(bundle,rate)
++    def sink(pt,wc,wn):
++        path=R.CEL/pt.name/'daily.parquet'
++        if path.exists():raise FileExistsError('round48 single native save required')
++        R.save_series(path,wc,wn)
++    df48, stats, selection = R48.run_krug48(bundle, rate, d_prev, control['wr_orig'],ledger=ledger,series_sink=sink)
++    append48(df48, R.REESTR, snapshot)
++    (R.CEL/'control48.json').write_text(json.dumps(control,indent=2))
++    R48.SELECTION48.write_text(selection.to_csv(index=False,float_format='%.17g'))
++    R48.VOL48.write_text(json.dumps(stats, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
++    df = R.read_reestr_all()
++    if any(not (R.CEL/name/'daily.parquet').exists() for name in df48.name):
++        raise ValueError('same-pass48 series missing; no silent model recount')
++    DOC48.DOC48.write_text(DOC48.build(df), encoding="utf-8")
++    named, none, dropped = DOC48.PICK.select48(selection)
++    print(f"посчитано {len(df48)} строк круга 48; допущено {int(df48['admitted'].sum())}; названо: {named}; отпали: {[(a, c) for a, c, *_ in dropped]}; без кандидата: {none}")
++
++
++def check_reestr48(d_prev,d48,stats=True):
++    import numpy as np
++    status=_outcomes(d48);by={p.name:p for p in G48.krug48()};pts=[by[n] for n in status['completed_names']];bad=[]
++    if list(d48.name)!=[p.name for p in pts] or list(d48.num)!=list(range(len(d_prev)+1,len(d_prev)+len(pts)+1)):return ['round48 genuine completed names/numbers']
++    for c in ('sharpe','sharpe_h1','sharpe_h2','sharpe_next','mera','mera_t','lag_sharpe','lag_ret','lag_dd','lag_wr','lag_wr_t','dd_port','ret_k','mera_k'):
++        if not np.isfinite(np.asarray(d48[c],float)).all():bad.append('round48 nonfinite '+c)
++    want=R48.add_k48(d48,d_prev)
++    for c in ('K','K_t'):
++        if not _same(d48[c],want[c]):bad.append('round48 known/incomplete '+c)
++    if len(d48):
++        want=R9.add_kal9(want,d_prev)
++        if not _same(d48.K_k,want.K_k):bad.append('round48 known/incomplete K_k')
++    for c,lag in (('mera','lag_wr'),('mera_t','lag_wr_t')):
++        if not _same(d48[c],d48[['lag_sharpe','lag_ret','lag_dd',lag]].max(axis=1)):bad.append('round48 '+c)
++    if list(d48.admitted)!=[M.admitted(r.sharpe,r.sharpe_h1,r.sharpe_h2,r.sharpe_next) for r in d48.itertuples()]:bad.append('round48 admitted')
++    if [list(d48[c]) for c in ('fam','base','wts','strat')]!=[[getattr(p,c) for p in pts] for c in ('fam','base','wts','strat')]:bad.append('round48 metadata')
++    if (d48.krug!=48).any():bad.append('round48 round')
++    for n in status['blocked_points']:
++        if (R.CEL/n['name']/'daily.parquet').exists():bad.append('round48 blocked point has fake native series')
++    return bad+(check_stats48(pts) if stats else [])
++
++def check_stats48(pts):
++    """New book-aware schema; never applies old single-book maxn<=top validator."""
++    import math
++    import cel_dannye as D
++    st=json.loads(R48.VOL48.read_text()) if R48.VOL48.exists() else {};bad=[]
++    def number(x):return type(x) in (int,float) and math.isfinite(x)
++    def integer(x):return type(x) is int and x>=0
++    for p in pts:
++        v=st.get(p.name)
++        if not isinstance(v,dict):bad.append('stats48 missing '+p.name);continue
++        count=2;limit=3
++        maxima=v.get('maxn_by_book',[]);books=v.get('book_detail',[])
++        valid=(v.get('book_count')==count and type(v.get('book_count')) is int and v.get('book_weights')==([1-p.q48_x/3,p.q48_x/3] if p.q48_kind=='mix' else [.5,.5]) and v.get('shared_monthly_top3') is True
++               and integer(v.get('maxn')) and v['maxn']<=limit and len(maxima)==count and all(integer(x) and x<=3 for x in maxima)
++               and len(books)==count and number(v.get('nominal_legacy_scale')) and v['nominal_legacy_scale']==17/3)
++        if not valid:bad.append('stats48 book structure/maxima/scale '+p.name);continue
++        for key,bound in (('desired_weight_max',.5),('desired_weight_sum_max',1.),('actual_bar_weight_max',.5),('actual_bar_weight_sum_max',1.),('actual_pp_weight_max',.5),('actual_pp_weight_sum_max',1.)):
++            if not number(v.get(key)) or not 0<=v[key]<=bound+TOL:bad.append('stats48 cap '+key+' '+p.name)
++        for i,book in enumerate(books):
++            if not isinstance(book,dict) or not integer(book.get('selection_runs')) or not integer(book.get('reviews')) or book.get('max_live')!=maxima[i]:bad.append('stats48 book counters '+p.name);continue
++            for key in ('turnover','empty_fraction'):
++                if not number(book.get(key)) or not 0<=book[key]<=1:bad.append('stats48 book fraction '+p.name)
++            if not number(book.get('desired_turnover')) or book['desired_turnover']<0:bad.append('stats48 book turnover '+p.name)
++            for row in book.get('constituents',[]):
++                ticks=row.get('tickers',[])
++                if len(ticks)>3 or len(ticks)!=len(set(ticks)) or not set(ticks)<=set(D.TICKERS):bad.append('stats48 constituents '+p.name)
++        if set(x.get('ticker') for x in v.get('individual',[]))!=set(D.TICKERS) or len(v.get('individual',[]))!=17:bad.append('stats48 individual17 '+p.name)
++        if v.get('wpa_shadow_control')!=G48.CONTROL or v.get('unit_policy')!=__import__('cel_unit44').VERSION:bad.append('stats48 shadow/unit '+p.name)
++    if set(st)!={p.name for p in pts}:bad.append('stats48 unexpected names')
++    return bad
++
++
++def check_doc48(df):
++    if not DOC48.DOC48.exists():
++        return ["CEL_KRUG48.md нет"]
++    return [] if DOC48.DOC48.read_text(encoding="utf-8") == DOC48.build(df) else ["CEL_KRUG48.md не совпадает с пересборкой из реестра"]
++
++
++def doc48_all():
++    """`--doc`: документ круга 48 из полного реестра (None — круг 48 не посчитан); недостающие ряды не пересчитываются."""
++    df = R.read_reestr_all()
++    if not (df["krug"] == 48).any() and not R48.OUTCOMES48.exists():
++        return None
++    text = DOC48.build(df)
++    DOC48.DOC48.write_text(text, encoding="utf-8")
++    return "CEL_KRUG48.md пересобран"
++
++
++def check48(df_all=None):
++    """Все проверки круга 48 для `--check` (реестр и документ); нет строк круга 48 — пусто."""
++    df_all = R.read_reestr_all() if df_all is None else df_all
++    d_prev, d48 = R48.split48(df_all)
++    if not len(d48) and not R48.OUTCOMES48.exists():
++        return []
++    bad = check_reestr48(d_prev, d48)
++    return bad + (check_selection48(d48) + check_doc48(df_all) if not bad else [])
++
++
++def check_late():
++    """Проверки кругов 9–48 (реестр, документ) для `--check`."""
++    return C47.check_late() + check48()
++
++
++def doc_late():
++    """Пересборка документов кругов 9–48 для `--doc`: сообщения о том, что пересобрано."""
++    return C47.doc_late() + [m for m in (doc48_all(),) if m]
++
++
++
+--- a/scripts/trend/cel_bd.py
++++ b/scripts/trend/cel_bd.py
+@@ -14,7 +14,7 @@
+ import cel_grid11 as G11  # noqa: E402
+ import cel_grid12 as G12  # noqa: E402
+ import cel_grid13 as G13  # noqa: E402
+-import cel_grid47 as G47  # noqa: E402                                           # Л70: точки кругов 1–37 (`all_by_name37`)
++import cel_grid48 as G48  # noqa: E402                                           # Л70: точки кругов 1–37 (`all_by_name37`)
+ import cel_grid9 as G9  # noqa: E402
+ import cel_kal as KAL  # noqa: E402
+ import cel_run as R  # noqa: E402
+@@ -26,7 +26,7 @@
+ 
+ NAME = "vorota_bd.csv"
+ HEAD = KAL.HEAD + ["S3_base", "S4_base"]
+-FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG", "JA", "JB", "JC", "JD", "JE", "KA", "KB", "KC", "KD", "KE", "LA", "LB", "LC", "LD", "LE", "MA", "MB", "MC", "MD", "MAu", "NA", "NB", "NC", "ND", "PA", "PB", "PC", "QA", "QB", "QC", "QD", "RA", "RB", "RC", "SA", "SB", "SC", "TA", "TB", "TC", "UA", "UB", "UC", "VA", "VB", "VC", "WA", "WB", "WC", "XA", "XB", "XC", "YA", "YB", "YC", "ZA", "ZB", "ZC", "A1A", "A1B", "A1C", "B2A", "B2B", "B2C", "C3A", "C3B", "C3C", "D4A", "D4B", "D4C", "E5A", "E5B", "E5C", "F6A", "F6B", "F6C", "G7A", "G7B", "G7C", "G8A", "G8B", "G8C", "G9A", "G9B", "G9D", "G40A", "G40B", "G40C", "G41A", "G41B", "G41C", "G42A", "G42B", "G42C", "G43A", "G43B", "G43C", "G44A", "G44B", "G44C", "G45A", "G45B", "G45C", "G46A", "G46B", "G46C", "G47A", "G47B", "G47C")          # семейства кругов 9–37 с дивидендами (CD — внутридневные правила без дивидендов)
++FAMS = ("CA", "CB", "CC", "DA", "DB", "DC", "DE", "EA", "EB", "EC", "ED", "EE", "FA", "FB", "FC", "FD", "FE", "GA", "GB", "GC", "GD", "GE", "HA", "HB", "HC", "HD", "HE", "HF", "HG", "JA", "JB", "JC", "JD", "JE", "KA", "KB", "KC", "KD", "KE", "LA", "LB", "LC", "LD", "LE", "MA", "MB", "MC", "MD", "MAu", "NA", "NB", "NC", "ND", "PA", "PB", "PC", "QA", "QB", "QC", "QD", "RA", "RB", "RC", "SA", "SB", "SC", "TA", "TB", "TC", "UA", "UB", "UC", "VA", "VB", "VC", "WA", "WB", "WC", "XA", "XB", "XC", "YA", "YB", "YC", "ZA", "ZB", "ZC", "A1A", "A1B", "A1C", "B2A", "B2B", "B2C", "C3A", "C3B", "C3C", "D4A", "D4B", "D4C", "E5A", "E5B", "E5C", "F6A", "F6B", "F6C", "G7A", "G7B", "G7C", "G8A", "G8B", "G8C", "G9A", "G9B", "G9D", "G40A", "G40B", "G40C", "G41A", "G41B", "G41C", "G42A", "G42B", "G42C", "G43A", "G43B", "G43C", "G44A", "G44B", "G44C", "G45A", "G45B", "G45C", "G46A", "G46B", "G46C", "G47A", "G47B", "G47C", "G48A", "G48B", "G48C")          # семейства кругов 9–37 с дивидендами (CD — внутридневные правила без дивидендов)
+ 
+ 
+ def div_base(pt):
+@@ -41,7 +41,7 @@
+ 
+ def base_wides(bundle, pt):
+     """Пара Wide точки-основы без дивидендов: правила основы на сырых ценах (`cel_run9.wides9` для точки кругов 4–8)."""
+-    return R13.wides13(bundle, G47.all_by_name47()[pt.base])
++    return R13.wides13(bundle, G48.all_by_name48()[pt.base])
+ 
+ 
+ def credit_wides(bundle, pt, wc, wn):
+@@ -72,7 +72,7 @@
+ 
+ def bd_names(row):
+     """{S3: имя ряда, S4: имя ряда} «без дивидендов» для открытия (строка `vorota.csv`): основа у точки с дивидендами, сама точка у остальных; None — в паре нет точек с дивидендами."""
+-    pts = G47.all_by_name47()
++    pts = G48.all_by_name48()
+     base = {s: div_base(pts[row[s.lower()]]) for s in KAL.STRATS}
+     return {s: base[s] or row[s.lower()] for s in KAL.STRATS} if any(base.values()) else None
+ 
+--- a/scripts/trend/cel_cmdlate.py
++++ b/scripts/trend/cel_cmdlate.py
+@@ -45,9 +45,10 @@
+ import cel_cmd45 as C45  # noqa: E402
+ import cel_cmd46 as C46  # noqa: E402
+ import cel_cmd47 as C47  # noqa: E402
++import cel_cmd48 as C48  # noqa: E402
+ 
+ RUNS = {"krug9": C9.cmd_run9, "krug10": C10.cmd_run10, "krug11": C11.cmd_run11, "krug12": C12.cmd_run12, "krug13": C13.cmd_run13, "krug14": C14.cmd_run14, "krug15": C15.cmd_run15, "krug16": C16.cmd_run16,
+         "krug17": C17.cmd_run17, "krug18": C18.cmd_run18, "krug19": C19.cmd_run19, "krug20": C20.cmd_run20, "krug21": C21.cmd_run21, "krug22": C22.cmd_run22, "krug23": C23.cmd_run23, "krug24": C24.cmd_run24,
+-        "krug25": C25.cmd_run25, "krug26": C26.cmd_run26, "krug27": C27.cmd_run27, "krug28": C28.cmd_run28, "krug29": C29.cmd_run29, "krug30": C30.cmd_run30, "krug31": C31.cmd_run31, "krug32": C32.cmd_run32, "krug33": C33.cmd_run33, "krug34": C34.cmd_run34, "krug35": C35.cmd_run35, "krug36": C36.cmd_run36, "krug37": C37.cmd_run37, "krug38": C38.cmd_run38, "krug39": C39.cmd_run39, "krug40": C40.cmd_run40, "krug41": C41.cmd_run41, "krug42": C42.cmd_run42, "krug43": C43.cmd_run43, "krug44": C44.cmd_run44, "krug45": C45.cmd_run45, "krug46": C46.cmd_run46, "krug47": C47.cmd_run47}
+-check_late = C47.check_late
+-doc_late = C47.doc_late
++        "krug25": C25.cmd_run25, "krug26": C26.cmd_run26, "krug27": C27.cmd_run27, "krug28": C28.cmd_run28, "krug29": C29.cmd_run29, "krug30": C30.cmd_run30, "krug31": C31.cmd_run31, "krug32": C32.cmd_run32, "krug33": C33.cmd_run33, "krug34": C34.cmd_run34, "krug35": C35.cmd_run35, "krug36": C36.cmd_run36, "krug37": C37.cmd_run37, "krug38": C38.cmd_run38, "krug39": C39.cmd_run39, "krug40": C40.cmd_run40, "krug41": C41.cmd_run41, "krug42": C42.cmd_run42, "krug43": C43.cmd_run43, "krug44": C44.cmd_run44, "krug45": C45.cmd_run45, "krug46": C46.cmd_run46, "krug47": C47.cmd_run47, "krug48": C48.cmd_run48}
++check_late = C48.check_late
++doc_late = C48.doc_late
+--- a/scripts/trend/cel_sel25.py
++++ b/scripts/trend/cel_sel25.py
+@@ -184,6 +184,9 @@
+ 
+ def positions25(mk, pt, cache=None):
+     """Позиции бумаг точки P25 на общей сетке баров: вес по `cel_sel12.hold_weight` (`Nu` — 1/n на место, `S50` — 1/k, не больше 50 %) × место × множитель; сумма весов ≤ 1 проверяется."""
++    if getattr(pt, "q48_kind", ""):
++        import cel_sel48
++        return cel_sel48.positions48(mk, pt, cache)
+     if getattr(pt, "q47_kind", ""):
+         import cel_sel47
+         return cel_sel47.positions47(mk, pt, cache)
+--- a/scripts/trend/cel_vorota.py
++++ b/scripts/trend/cel_vorota.py
+@@ -23,6 +23,7 @@
+ import cel_grid45 as G45  # noqa: E402
+ import cel_grid46 as G46  # noqa: E402
+ import cel_grid47 as G47  # noqa: E402
++import cel_grid48 as G48  # noqa: E402
+ import cel_grid9 as G9  # noqa: E402
+ import cel_kal as KAL  # noqa: E402
+ import cel_metr as M  # noqa: E402
+@@ -54,7 +55,7 @@
+ 
+ # Сколько первых строк `vorota.csv` (только имена пар) уже были открыты, когда назывались варианты круга k: документы кругов не должны меняться от более поздних открытий
+ # (иначе `--check` краснеет после каждого открытия). Круг 2 назван до открытий, круг 3 — после открытий 1–2, круг 4 — после открытий 1–4, круг 5 — после открытий 1–7.
+-OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24, 10: 29, 11: 47, 12: 54, 13: 61, 14: 66, 15: 74, 16: 80, 17: 82, 18: 86, 19: 92, 20: 96, 21: 96, 22: 96, 23: 99, 24: 102, 25: 107, 26: 111, 27: 114, 28: 114, 29: 116, 30: 116, 31: 119, 32: 120, 33: 120, 34: 120, 35: 120, 36: 120, 37: 120, 38: 121, 39: 121, 40: 121, 41: 121, 42: 121, 43: 121, 44: 122, 45: 123, 46: 126, 47: 127}   # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
++OPENED_BEFORE = {2: 0, 3: 2, 4: 4, 5: 7, 6: 10, 7: 13, 8: 17, 9: 24, 10: 29, 11: 47, 12: 54, 13: 61, 14: 66, 15: 74, 16: 80, 17: 82, 18: 86, 19: 92, 20: 96, 21: 96, 22: 96, 23: 99, 24: 102, 25: 107, 26: 111, 27: 114, 28: 114, 29: 116, 30: 116, 31: 119, 32: 120, 33: 120, 34: 120, 35: 120, 36: 120, 37: 120, 38: 121, 39: 121, 40: 121, 41: 121, 42: 121, 43: 121, 44: 122, 45: 123, 46: 126, 47: 127, 48: 127}   # круг 6 назван после открытий 1–10 (плюс три пары круга 5, названные в коде круга 6: `cel_doc6.OPEN5`);
+ #                                                                          круг 7 — после открытий 1–13 (плюс две пары круга 6, названные в коде круга 7: `cel_doc7.OPEN6`);
+ #                                                                          круг 8 — после открытий 1–17 (плюс пара круга 7, названная в коде круга 8: `cel_doc8.OPEN7`)
+ 
+@@ -77,7 +78,7 @@
+ 
+ 
+ def check_names(s3, s4):
+-    g = G47.all_by_name47()                                               # точки кругов 1–37 (и двойники `exd` точек кругов 11–37)
++    g = G48.all_by_name48()                                               # точки кругов 1–37 (и двойники `exd` точек кругов 11–37)
+     if s3 not in g or g[s3].strat != "S3" or s4 not in g or g[s4].strat != "S4":
+         raise SystemExit(f"отказ: {s3!r} не точка S3 кругов 1–37 или {s4!r} не точка S4 кругов 1–37")
+     return g[s3], g[s4]
+--- a/scripts/trend/cel_wrt.py
++++ b/scripts/trend/cel_wrt.py
+@@ -58,6 +58,10 @@
+ 
+ def k_t(mera_by_name, neighbours_by_name):
+     """K_t = среднее mera_t по точке и её соседям (меньше — лучше); соседи — те же, что у K."""
++    import cel_grid48 as G48
++    if set(mera_by_name) & {p.name for p in G48.krug48()}:
++        import cel_run48 as R48
++        return R48.k_values48(mera_by_name, neighbours_by_name)
+     import cel_grid47 as G47
+     if set(mera_by_name) & {p.name for p in G47.krug47()}:
+         import cel_run47 as R47
+@@ -114,9 +118,10 @@
+     import cel_grid45 as G45
+     import cel_grid46 as G46
+     import cel_grid47 as G47
++    import cel_grid48 as G48
+     if krug == 1:
+         return [x.name for x in G.neighbours(G.by_name()[name])]
+-    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7, 8: G8, 9: G9, 10: G10, 11: G11, 12: G12, 13: G13, 14: G14, 15: G15, 16: G16, 17: G17, 18: G18, 19: G19, 20: G20, 21: G21, 22: G22, 23: G23, 24: G24, 25: G25, 26: G26, 27: G27, 28: G28, 29: G29, 30: G30, 31: G31, 32: G32, 33: G33, 34: G34, 35: G35, 36: G36, 37: G37, 38: G38, 39: G39, 40: G40, 41: G41, 42: G42, 43: G43, 44: G44, 45: G45, 46: G46, 47: G47}[krug].neighbours_names(name)
++    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7, 8: G8, 9: G9, 10: G10, 11: G11, 12: G12, 13: G13, 14: G14, 15: G15, 16: G16, 17: G17, 18: G18, 19: G19, 20: G20, 21: G21, 22: G22, 23: G23, 24: G24, 25: G25, 26: G26, 27: G27, 28: G28, 29: G29, 30: G30, 31: G31, 32: G32, 33: G33, 34: G34, 35: G35, 36: G36, 37: G37, 38: G38, 39: G39, 40: G40, 41: G41, 42: G42, 43: G43, 44: G44, 45: G45, 46: G46, 47: G47, 48: G48}[krug].neighbours_names(name)
+ 
+ 
+ def k_t_all(df):
+--- /dev/null
++++ b/scripts/trend/cel_resume48.py
+@@ -0,0 +1,198 @@
++# coding: utf-8
++"""Explicit 8+16 recovery; physical provenance, no fabricated scientific prefix."""
++import hashlib,json,re
++from pathlib import Path
++from types import SimpleNamespace
++import numpy as np
++import pandas as pd
++import cel_grid48 as G
++import cel_run48 as RUN
++import cel_select48 as PICK
++import cel_sel48 as S
++import cel_run as R
++import cel_run13 as R13
++import cel_run9 as R9
++import cel_run6 as R6
++import cel_unit44 as U
++PROTOCOL='51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de'
++VERSION='composite-recovery48-v1'
++
++def _sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def _read(p):return json.loads(Path(p).read_text())
++def _aliases(value):
++    if not isinstance(value,dict) or any(not isinstance(k,str) or not Path(k).is_absolute() or not isinstance(v,str) or not v for k,v in value.items()):raise ValueError('recovery48 aliases schema')
++    keys=[str(Path(k).resolve()) for k in value]
++    if len(keys)!=len(set(keys)):raise ValueError('recovery48 duplicate logical aliases')
++    return value
++
++def _path(path,aliases):
++    p=Path(path);p=p if p.is_absolute() else R.CEL/p
++    hits=[v for k,v in aliases.items() if Path(k).resolve()==p.resolve()]
++    if len(hits)>1:raise ValueError('recovery48 ambiguous path aliases')
++    if hits:
++        p=Path(hits[0]);p=p if p.is_absolute() else R.CEL/p
++    return p.resolve()
++
++def _pin(ref,aliases):
++    if not isinstance(ref,dict) or not isinstance(ref.get('path'),str) or not isinstance(ref.get('sha256'),str) or not re.fullmatch('[0-9a-f]{64}',ref['sha256']):raise ValueError('recovery48 pinned reference schema')
++    p=_path(ref['path'],aliases)
++    if not p.is_file() or _sha(p)!=ref['sha256']:raise ValueError('recovery48 physical pin mismatch: '+str(p))
++    return p
++
++def _manifest(block,field,aliases):return _read(_pin(block[field],aliases))
++def _names():return [p.name for p in G.krug48()]
++
++def _native_path(name):
++    if name not in _names()+[G.CONTROL]:raise ValueError('recovery48 undeclared native/reference name')
++    base=R.CEL.resolve();p=(base/name/'daily.parquet').resolve()
++    if not p.is_relative_to(base):raise ValueError('recovery48 native resolve-containment escape')
++    return p
++def _event_identity(rows):
++    if not rows or len({(r['run_id'],r['sourceSHA'],r['inputSHA']) for r in rows})!=1:raise ValueError('recovery48 mixed run/manifest identity')
++    r=rows[0];return {k:r[k] for k in ('run_id','sourceSHA','inputSHA')}
++
++def _source_graph(plan,aliases):
++    before,after=plan['original'],plan['current'];old=_manifest(before,'source_manifest',aliases);new=_manifest(after,'source_manifest',aliases)
++    if old.get('version')!=U.VERSION or new.get('version')!=U.VERSION:raise ValueError('recovery48 source version')
++    of,nf=old['files'],new['files']
++    for mapping in (of,nf):
++        if not isinstance(mapping,dict) or len({str(Path(p).resolve()) for p in mapping})!=len(mapping):raise ValueError('recovery48 source file map')
++        for path,h in mapping.items():_pin({'path':path,'sha256':h},aliases)
++    oi,ni=Path(before['impl_root']).resolve(),Path(after['impl_root']).resolve()
++    def outside(mapping,folder):return {str(Path(p).resolve()):h for p,h in mapping.items() if Path(p).resolve().parent!=folder}
++    if outside(of,oi)!=outside(nf,ni):raise ValueError('recovery48 ancestor dependency graph changed')
++    om,nm=_manifest(before,'source_files',aliases),_manifest(after,'source_files',aliases)
++    for source,files,folder,count in ((om,of,oi,11),(nm,nf,ni,12)):
++        rows=source['rows']
++        if len(rows)!=count or len({r['path'] for r in rows})!=count:raise ValueError('recovery48 source ownership graph')
++        normalized={str(Path(p).resolve()):h for p,h in files.items()}
++        for row in rows:
++            if Path(row['source']).resolve().parent!=folder or normalized.get(str(Path(row['source']).resolve()))!=row['after']:raise ValueError('recovery48 row not actual source dependency')
++    old_rows={Path(x['path']).name:x for x in om['rows']};new_rows={Path(x['path']).name:x for x in nm['rows']}
++    for name in ('cel_grid48.py','cel_bd.py','cel_cmdlate.py','cel_sel25.py','cel_vorota.py','cel_wrt.py'):
++        if old_rows[name]['after']!=new_rows[name]['after']:raise ValueError('recovery48 A/B signal/routing changed')
++    old_text=_pin({'path':old_rows['cel_sel48.py']['source'],'sha256':old_rows['cel_sel48.py']['after']},aliases).read_text()
++    new_text=_pin({'path':new_rows['cel_sel48.py']['source'],'sha256':new_rows['cel_sel48.py']['after']},aliases).read_text()
++    a,b='float(100*gain/den)','float(100*(gain/den))'
++    if old_text.count(a)!=1 or old_text.replace(a,b)!=new_text:raise ValueError('recovery48 signal source not exact authorized RSI repair')
++    old_input,new_input=_manifest(before,'input_manifest',aliases),_manifest(after,'input_manifest',aliases)
++    keys={'version','mode','market_state_sha256','report_rate_sha256','accepted_svod_sha256'}
++    if set(old_input)!=keys or old_input!=new_input or old_input['version']!=U.VERSION or old_input['mode']!=RUN.MODE48:raise ValueError('recovery48 actual bounded input identity changed')
++    if any(not isinstance(old_input[k],str) or not re.fullmatch('[0-9a-f]{64}',old_input[k]) for k in keys-{'version','mode'}):raise ValueError('recovery48 input digest schema')
++
++def _original(plan,aliases):
++    seal=_manifest(plan['original'],'seal',aliases);names=_names()
++    expected={'kind':'ORIGINAL_FAILED48_ENGINEERING_METADATA_SEAL_NOT_RESUME_GO','old_terminal_completed':False,'old_terminal_frozen_at_failure':True,'events':17,'actual_started_events':9,'completed_unique_names':names[:8],'failed_pending_ninth':names[8],'blocked_unit':0,'remaining_order':names[8:],'remaining_declared_names':16,'baseline_attempts':2729,'actual_attempts_after_failure':2738,'attempts_if_remaining16_all_started':2754,'actual_start_events_if_finished':25,'unique_names_if_finished':24}
++    for k,v in expected.items():
++        if seal.get(k)!=v or type(seal.get(k)) is not type(v):raise ValueError('recovery48 original seal '+k)
++    mf=_read(_pin({'path':seal['original_MF_path'],'sha256':seal['original_MF_sha256']},aliases))
++    terminal=_read(_pin({'path':seal['old_terminal_path'],'sha256':seal['old_terminal_sha256']},aliases))
++    if plan['reference']['sha256']!=mf['control_series_sha256'][G.CONTROL]:raise ValueError('recovery48 reference is not sealed C02 control')
++    if _path(plan['reference']['path'],aliases)!=_native_path(G.CONTROL):raise ValueError('recovery48 reference must be contained isolated C02 copy')
++    _pin(plan['reference'],aliases)
++    if terminal.get('completed') is not False or terminal.get('frozen_before_after_exact') is not True or terminal.get('runtime_manifest_sha256')!=seal['original_MF_sha256']:raise ValueError('recovery48 old failure was overwritten/misrepresented')
++    canonical=seal['canonical_before_changes']
++    for path,row in canonical.items():
++        _pin({'path':row['snapshot'],'sha256':row['sha256']},aliases)
++        if type(row.get('was_in_MF50db_frozen')) is not bool:raise ValueError('recovery48 canonical alias flag')
++        if row['was_in_MF50db_frozen'] and mf['frozen'].get(path)!=row['sha256']:raise ValueError('recovery48 false historical alias')
++    for path,h in mf['frozen'].items():
++        target=canonical[path]['snapshot'] if path in canonical and canonical[path]['was_in_MF50db_frozen'] and str(Path(path).resolve()) not in {str(Path(k).resolve()) for k in aliases} else path
++        _pin({'path':target,'sha256':h},aliases)
++    files=plan['original']['source_files']
++    frozen={str(Path(p).resolve()):h for p,h in mf['frozen'].items()}
++    if frozen.get(str(Path(files['path']).resolve()))!=files['sha256']:raise ValueError('recovery48 original FILES not frozen by actual MF')
++    rows=RUN._ledger_rows48(_pin({'path':seal['ledger_path'],'sha256':seal['ledger_sha256']},aliases).read_text());identity=_event_identity(rows)
++    if len(rows)!=17 or [r['point_name'] for r in rows[::2]]!=names[:9] or any(a['status']!='started' or z['status']!='completed' or a['point_name']!=z['point_name'] for a,z in zip(rows[:16:2],rows[1:16:2])) or rows[-1]['status']!='started':raise ValueError('recovery48 original physical9/8/failed9')
++    for key,field in (('sourceSHA','source_manifest'),('inputSHA','input_manifest')):
++        if identity[key]!=plan['original'][field]['sha256']:raise ValueError('recovery48 original identity '+key)
++    if set(seal['saved_native8'])!=set(names[:8]) or set(plan['reused_native'])!=set(names[:8]):raise ValueError('recovery48 must reuse exactly original8')
++    for name in names[:8]:
++        old=seal['saved_native8'][name];source=_pin(old,aliases)
++        if _path(plan['reused_native'][name]['path'],aliases)!=_native_path(name):raise ValueError('recovery48 copied native binding')
++        copy=_pin(plan['reused_native'][name],aliases)
++        if type(old.get('bytes')) is not int or old['bytes']!=source.stat().st_size or old['sha256']!=plan['reused_native'][name]['sha256'] or source.read_bytes()!=copy.read_bytes():raise ValueError('recovery48 copied native8 differs')
++        if copy!=_native_path(name):raise ValueError('recovery48 reuse must load isolated actual destination')
++    return seal,identity
++
++def _plan(path,extra_aliases=None):
++    aliases=_aliases(extra_aliases or {});path=Path(path);p=_path(path,aliases);plan=_read(p)
++    if plan.get('version')!='recovery48-plan-v1' or plan.get('protocol_sha256')!=PROTOCOL or plan.get('science_sha256')!=G.SCIENCE_SHA:raise ValueError('recovery48 plan protocol/science')
++    combined=dict(_aliases(plan['aliases']));combined.update(aliases);aliases=_aliases(combined)
++    _original(plan,aliases);_source_graph(plan,aliases);_pin(plan['reference'],aliases)
++    return plan,aliases
++
++def validate_plan48(path):return _plan(path)[0]
++
++def _current(rows,plan):
++    names=_names()[8:]
++    if len(rows)!=32 or [r['point_name'] for r in rows[::2]]!=names or any(a['status']!='started' or z['status'] not in ('completed','blocked_unit') or a['point_name']!=z['point_name'] for a,z in zip(rows[::2],rows[1::2])):raise ValueError('recovery48 actual remaining16 physical terminals required')
++    identity=_event_identity(rows)
++    for k,f in (('sourceSHA','source_manifest'),('inputSHA','input_manifest')):
++        if identity[k]!=plan['current'][f]['sha256']:raise ValueError('recovery48 current identity '+k)
++    return identity
++
++def _composite(plan_path,plan,aliases,ledger_path):
++    seal,original=_original(plan,aliases);rows=RUN._ledger_rows48(Path(ledger_path).read_text());current=_current(rows,plan)
++    if current['run_id']==original['run_id']:raise ValueError('recovery48 new actual run identity required')
++    names=_names();done=set(names[:8]);blocked=[]
++    for row in rows[1::2]:
++        if row['status']=='completed':done.add(row['point_name'])
++        else:
++            refusal=json.loads(row['reason']);S.validate_refusal48(refusal,True);blocked.append({'name':row['point_name'],'refusal':refusal})
++    completed=[n for n in names if n in done];native={}
++    for name in completed:
++        path=_native_path(name);h=_sha(path)
++        if name in names[:8] and h!=seal['saved_native8'][name]['sha256']:raise ValueError('recovery48 reused bytes changed before commit')
++        native[name]={'path':str(path),'sha256':h,'origin':'original' if name in names[:8] else 'resumed'}
++    for record in blocked:
++        if _native_path(record['name']).exists():raise ValueError('recovery48 blocked point has fake native')
++    family={f:{'status':'complete' if ok else 'UNKNOWN/unit-incomplete','completed_names':[n for n in completed if n in set(G.family_nodes(f)+[x[:-3] for x in G.family_nodes(f)])],'blocked_names':[x['name'] for x in blocked if x['name'] in set(G.family_nodes(f)+[n[:-3] for n in G.family_nodes(f)])]} for f,ok in RUN.family_complete48(completed).items()}
++    failed={**original,'name':names[8]}
++    return {'version':VERSION,'completed':True,'declared24':24,'started24':24,'completed_points':len(completed),'valid_rows':len(completed),'completed_names':completed,'blocked_points':blocked,'family_eligibility':family,'science_sha256':G.SCIENCE_SHA,'addendum_sha256':RUN.ADDENDUM_SHA,'actual_started_events':25,'distinct_started_names':names,'original_failed_attempts':[failed],'lineage':{'recovery_plan_path':str(plan_path),'recovery_plan_sha256':_sha(_path(plan_path,aliases)),'original':{'ledger_path':seal['ledger_path'],'ledger_sha256':seal['ledger_sha256'],**original},'current':{'ledger_path':str(ledger_path),'ledger_sha256':_sha(ledger_path),**current},'reused_names':names[:8],'remaining_names':names[8:]},'native_proof':native,'proof_aliases':aliases}
++
++def validate_composite48(outcome,names):
++    if not isinstance(outcome,dict) or outcome.get('version')!=VERSION or outcome.get('completed') is not True:raise ValueError('recovery48 composite schema')
++    if any(type(outcome.get(k)) is not int for k in ('declared24','started24','completed_points','valid_rows','actual_started_events')):raise ValueError('recovery48 composite counts must be genuine integers')
++    aliases=_aliases(outcome['proof_aliases']);lineage=outcome['lineage'];plan_path=_pin({'path':lineage['recovery_plan_path'],'sha256':lineage['recovery_plan_sha256']},aliases)
++    plan,aliases=_plan(plan_path,aliases);current=lineage['current'];ledger=_pin({'path':current['ledger_path'],'sha256':current['ledger_sha256']},aliases)
++    expected=_composite(lineage['recovery_plan_path'],plan,aliases,ledger)
++    # Path aliases transport identical proofs; preserve original logical references.
++    expected['lineage']['current']['ledger_path']=current['ledger_path']
++    if set(outcome['native_proof'])!=set(expected['native_proof']):raise ValueError('recovery48 native proof names')
++    for name,record in outcome['native_proof'].items():
++        if _path(record['path'],aliases)!=_native_path(name):raise ValueError('recovery48 relocated native must bind exact current name/path')
++        _pin(record,aliases)
++        expected['native_proof'][name]['path']=record['path']
++    if expected!=outcome or list(names)!=expected['completed_names']:raise ValueError('recovery48 composite does not reproduce physical lineage')
++    return outcome
++
++def resume_krug48(bundle,rate,previous,control_wr,*,recovery_plan,ledger,series_sink,log=print):
++    if not isinstance(ledger,RUN.AttemptLedger48) or not callable(series_sink):raise ValueError('recovery48 actual ledger/single sink required')
++    RUN.validate_development48(bundle,rate);plan,aliases=_plan(recovery_plan);seal,old_identity=_original(plan,aliases)
++    if ledger.sourceSHA!=plan['current']['source_manifest']['sha256'] or ledger.inputSHA!=plan['current']['input_manifest']['sha256'] or ledger.run_id==old_identity['run_id']:raise ValueError('recovery48 ledger not current source/input/run')
++    if ledger.path.exists() and ledger.path.read_text().strip():raise ValueError('recovery48 new ledger must start empty')
++    if ledger.path.resolve()!=(R.CEL/'attempts48_resumed.jsonl').resolve():raise ValueError('recovery48 explicit separate scientific ledger16 required')
++    if any(p.exists() for p in (RUN.OUTCOMES48,RUN.CENSUS48,RUN.SELECTION48,RUN.VOL48)):raise ValueError('recovery48 exclusive postprocessing outputs required')
++    if any((R.CEL/n/'daily.parquet').exists() for n in _names()[8:]):raise ValueError('recovery48 remaining point already has native; no replay')
++    ledger.assert_inputs(bundle,rate);reference=R.load_series(_pin(plan['reference'],aliases))[0];rows=[];stats={};orig={}
++    for pt in G.krug48()[:8]:
++        wc,wn=R.load_series(_pin(plan['reused_native'][pt.name],aliases));RUN.validate_native48(wc,wn)
++        row,v,wr=RUN.evaluate_pair48(bundle,rate,pt,wc,wn,reference,num=len(previous)+len(rows)+1);rows.append(row);stats[pt.name]=v;orig[pt.name]=wr
++        ledger.assert_inputs(bundle,rate)
++    for pt in G.krug48()[8:]:
++        ledger.assert_inputs(bundle,rate);ledger.started(pt.name)
++        try:wc,wn=R13.wides13(bundle,pt)
++        except S.UnitRefusal48 as error:
++            S.validate_refusal48(error.record,True);ledger.assert_inputs(bundle,rate);ledger.blocked_unit(pt.name,json.dumps(error.record,sort_keys=True,allow_nan=False));continue
++        RUN.validate_native48(wc,wn)
++        row,v,wr=RUN.evaluate_pair48(bundle,rate,pt,wc,wn,reference,num=len(previous)+len(rows)+1)
++        series_sink(pt,wc,wn);ledger.assert_inputs(bundle,rate);ledger.completed(pt.name)
++        rows.append(row);stats[pt.name]=v;orig[pt.name]=wr;log('recovery48 actual remaining completed '+pt.name)
++    ledger.assert_inputs(bundle,rate);status=_composite(recovery_plan,plan,aliases,ledger.path);validate_composite48(status,[r['name'] for r in rows])
++    census={k:v for k,v in status.items() if k!='completed'};census['status']='TERMINAL_CENSUS_UNFINALIZED'
++    with RUN.CENSUS48.open('x') as h:json.dump(census,h,sort_keys=True,indent=2,allow_nan=False);h.write('\n')
++    df=R9.add_kal9(RUN.add_k48(pd.DataFrame(rows),previous)[R6.COLS6],previous)
++    duplicates=[n for n,s in stats.items() if s['exact_base_duplicate']];selection=PICK.selection48(df,control_wr,orig,duplicates,outcomes=status)
++    with RUN.OUTCOMES48.open('x') as h:json.dump(status,h,sort_keys=True,indent=2,allow_nan=False);h.write('\n')
++    return df,stats,selection

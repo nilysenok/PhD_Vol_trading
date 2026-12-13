@@ -1,0 +1,14 @@
+"""Pure new-SMA math only, no financial API or market."""
+import importlib.util,unittest
+from pathlib import Path
+import numpy as np
+spec=importlib.util.spec_from_file_location('independent_numeric_first48',Path('/tmp/trend48_admit/own48_states.py'))
+N=importlib.util.module_from_spec(spec);spec.loader.exec_module(N)
+class MAFinite(unittest.TestCase):
+ def test_valid_equal_means_are_flat(self):
+  out=N.moving_average_phase([2]*4,2,2,lambda i,ids:np.ones(len(ids),bool))
+  self.assertEqual(out.tolist(),[0,0,0,0])
+ def test_nonfinite_mean_is_error_not_known_flat(self):
+  with np.errstate(over='ignore'),self.assertRaises(ValueError):
+   N.moving_average_phase(np.full(4,1e308),2,2,lambda i,ids:np.ones(len(ids),bool))
+if __name__=='__main__':unittest.main()

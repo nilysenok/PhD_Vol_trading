@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_ONLY_AFTER_BOTH_ENGINEERING_FIRST_ACK",
+  "parent_ACK_sha256": "1e67d482c56422c8489ed34cc34eeb13e54d51d490a224f659832086aa08e5ee",
+  "own_engineering_FIRST_sha256": "50deb8b7e2fc42355189677637f5b507f1746f6f96e013a6c202f772dc9ed984",
+  "both_FIRST_peer_sha256": "c01e9dc3320ea514f862f2050b76fd3061ac29118ab92d45cd0baca7fe50089d",
+  "preserved_before_SOURCE_sha256": "f542ec61fc8926b38bcc31ff8e7c2b50bc8b73ffdcd383f10b4e04a3cb0eaa8e",
+  "before_history": "before_composite_f542",
+  "new_private_module": "composite48.py",
+  "only_existing_route_changes": [
+    "ledger48.py",
+    "outcome48.py",
+    "saved48.py",
+    "freeze48.py",
+    "proverka48.py"
+  ],
+  "financial_functions_and_13_module_formulas": "unchanged from ratiofirst f542; metadata routes only",
+  "required": "physical old17/new32,25actual starts24unique,oldfailed9 retained,8samehash reuse and input/dependency proof,16real remaining order,all8 families,own neededness of blocked,exact sealed canonical aliases",
+  "not_authorized": "actual PINS/native/market/model reads or executions; no blind MF/head rebasing",
+  "changed_recovery_API": "API79ba read only after FIRST50de and parentACK1e67; snapshot bound separately; implementation unread"
+}

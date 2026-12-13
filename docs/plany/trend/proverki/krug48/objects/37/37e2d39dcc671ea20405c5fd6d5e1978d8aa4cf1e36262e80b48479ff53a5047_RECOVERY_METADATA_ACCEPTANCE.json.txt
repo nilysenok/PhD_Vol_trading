@@ -1,0 +1,59 @@
+{
+  "authorized_operation": "metadata_freeze48_recovery_only",
+  "authorized_by": "Codex root conductor under owner S3/S4 to completion; actual peer/source/test/own CHECK accepted; metadata only, not resume model GO",
+  "runtime_SOURCE_sha256": "b714c21b18b9c0cc282f14c5b5c40777b52f190b37cea651e8dd32d89b41cdc3",
+  "actual_HEAD": "d29c287b9d4d2eda44c873e86427714863ec4dd5",
+  "accepted_artifacts": {
+    "source_FILES": {
+      "path": "/private/tmp/trend48_impl_rsi/FILES.json",
+      "sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9"
+    },
+    "source_patch": {
+      "path": "/private/tmp/trend48_impl_rsi/SOURCE.patch",
+      "sha256": "f467400836b9cd3223144bc09d8e52d089e347b0f419de61a5d7a715590b1125"
+    },
+    "source_API": {
+      "path": "/private/tmp/trend48_impl_rsi/API.md",
+      "sha256": "79ba739c22cc8a90fd7e134c1cfcfb5bf7ee27aa87fccc9bf9fe3a41ffdc4b0b"
+    },
+    "source_peer": {
+      "path": "/private/tmp/trend48_recovery_source_peer/FINAL_REVIEW.json",
+      "sha256": "8eecc754cd4b774b84eeacfc01fbebf519ceebdcd041d09c083162adbed35cd8"
+    },
+    "test_READY": {
+      "path": "/private/tmp/trend48_recovery_tests/READY_RECOVERY_TEST_MANIFEST_REV2.json",
+      "sha256": "52d40caecfbea2e86e81f998714fe1a0441a6d0fabfed1b0d83fd404521de0cf"
+    },
+    "own_SOURCE": {
+      "path": "/private/tmp/trend48_admit_rsi/SOURCE_MANIFEST.json",
+      "sha256": "9e42cb7f3a0c4aacd8c95eed32348cb6239f398186581c90a8e3a1a32ff8330a"
+    },
+    "own_peer": {
+      "path": "/private/tmp/trend48_numeric_enum_peer/FINAL_REVIEW.json",
+      "sha256": "8942c62567c5bf9f0440b0fa26c016388db525c8f277a2ccb1a579f5628ecb57"
+    },
+    "parent_pure": {
+      "path": "/private/tmp/trend48_parent_recovery_pure_rev2/ACTUAL_PARENT_ACCEPTANCE.json",
+      "sha256": "b48833eaff9449d88f12f71b6eff4baa5e9c7e5448a4293089e306a92023cfce"
+    },
+    "FIRST_ACK": {
+      "path": "/private/tmp/trend48_recovery_PARENT_FIRST_ACK_SOURCE_GO.json",
+      "sha256": "1e67d482c56422c8489ed34cc34eeb13e54d51d490a224f659832086aa08e5ee"
+    }
+  },
+  "runtime_code_peer_accepted": true,
+  "metadata_builder_peer_accepted": true,
+  "runtime_code_peer": {
+    "path": "/tmp/trend48_recovery_runtime_peer/FINAL_REVIEW.json",
+    "sha256": "77638877072992dde32b41c11cfb5749b23ebe5efa770128e6636560f45d45e1"
+  },
+  "metadata_builder_peer": {
+    "path": "/tmp/trend48_recovery_runtime_peer/FINAL_REVIEW.json",
+    "sha256": "77638877072992dde32b41c11cfb5749b23ebe5efa770128e6636560f45d45e1"
+  },
+  "evidence_files": {
+    "/tmp/trend48_recovery_runtime_peer/FINAL_REVIEW.json": "77638877072992dde32b41c11cfb5749b23ebe5efa770128e6636560f45d45e1",
+    "/tmp/trend48_recovery_prepare/SOURCE_SCAFFOLD.json": "b714c21b18b9c0cc282f14c5b5c40777b52f190b37cea651e8dd32d89b41cdc3",
+    "/tmp/trend48_parent_recovery_pure_rev2/ACTUAL_PARENT_ACCEPTANCE.json": "b48833eaff9449d88f12f71b6eff4baa5e9c7e5448a4293089e306a92023cfce"
+  }
+}

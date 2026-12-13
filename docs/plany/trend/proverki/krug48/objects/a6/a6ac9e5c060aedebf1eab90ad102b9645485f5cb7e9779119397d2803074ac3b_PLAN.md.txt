@@ -1,0 +1,78 @@
+# Runtime48: SOURCE, ещё не metadata freeze и не финансовый GO
+
+Канонический HEAD 6b2956739536615e58a319ee3ea01535caf3b26c.
+Python baseline производителя честно остаётся2bc26795…: между этими
+коммитами менялись только технические документы. Body8272/known21 неизменны.
+Numeric TECHbindingfa65 и producer baseline2bc остаются историческими.
+История127, prefix2649, actual попыток2729; максимум новых rows24,
+но только реальные Nsuccess. S3h/teacher/oldfloor/цели не меняются.
+
+Исходный runtime47 SOURCE98afe, его16 файлов и actual MF064 сохранены
+в baseline47_SOURCE98afe. Private runtime48 c2c19 и833fe сохранены полными
+snapshot. Они исторические, не разрешения и не актуальная финальная
+инвентаризация. Нельзя наследовать старые HEAD/source/prefix/runtime исходы.
+Наследование входов позднее допускает ровно5 старых inputstats,
+3 bounded-frame SHA и6 старых control-series SHA, под отдельным metadata GO.
+Сырые OHLC/RF payload для этой SOURCE работы не читались и не хэшировались.
+
+Реальные текущие bindings: producer35df/patch8085/API262, narrow sourcepeer0ab;
+test READY_MEAN35 24f / TEST_FILES_MEAN35 21c9; parent acceptance23f67
+(173 production pure, отдельно49 own и61 numeric; tool exit0).
+Это не успех финансовых стратегий и не замена обязательного fullcopy.
+Revised numeric SOURCE03d4 содержит208 файлов и13 main-модулей.
+Его независимый SOURCEpeer818bf принят:69 pure повторены peer и родителем.
+Old262a/99 files и прежние7 денежных ancestors сохранены неизменными.
+13-й private money_cap48 — объявленная производная старой денежной функции
+с единственной заменой inherited capguard. Сравнение рядов не ослаблено.
+Final SOURCEinventory содержит реальные SHA, без null/fake PASS.
+
+freeze48.py читает настоящие FILES.rows/SOURCE.patch/OLD_BYTES_BASELINE.json.
+Ownership ровно6 новых+5 routing-файлов; все пути проверяются после resolve.
+Ни выдуманных EXACT_IDS/BEFORE_SHA, ни импорта финансовой математики в builder.
+После runtime/builder SOURCEpeer родитель отдельно создаёт реальное
+metadata-only acceptance, связанное с final SOURCE SHA и точными EXPECTED.
+Лишь explicit metadata GO создаёт exclusive MANIFEST.json. Сейчас его нет.
+Эти шаги не дают права на smoke/controls/run24.
+
+Отдельные последовательные стадии:
+1. /tmp/trend48_smoke: G48A(a1,r0), полный global17 для состояний/месячного
+   ранга/выбора/капитала; новые деньги M только IRAO. Нет нового full17
+   trial/ledger. Старый teacher/shadow сохраняется.
+2. /tmp/trend48_controls: шесть уникальных старых S4Xdv/raw, S3h,
+   WPA252dv/raw, C02dv; exact close+next P/G/C/E/M/scale.
+3. /tmp/trend48_run:24 объявленных попытки,12dv затем12raw.
+   Started перед моделью; completed после finite actual Wide, одной native
+   записи и проверки source/input. Только typed needed unit-refusal
+   продолжает цикл; unrelated error abort. Blocked не имеет fakecurve.
+   Все24 terminal обязательны для завершения инженерной стадии; rows=Nsuccess.
+   Семейство допускается только со всеми8 dv/raw, иначе UNKNOWN/NONE, K не0.
+   Попытки=2729+UNION actualstarted/registry48; даже не записанный в реестр
+   started остаётся попыткой. Повреждённый ledger даёт UNKNOWN/нижнюю границу.
+   При позднем render/error сохраняются native/ledger и completed=false;
+   нельзя вслепую повторять уже сохранённые модели.
+
+Обе книги одной monthlytop3, каждая≤3, union≤3, fixed17/3 иcap1.
+Source engine владеет научной математикой; runtime не меняет параметры,
+FIRST, деньги или выбор. Own neededness audit отдельный: native audit=PENDING.
+Source outcomes/census, инженерный terminal и независимый допуск различаются.
+Наличие24 terminal не означает24 финансовых успеха и не означает восемь целей.
+
+Arrow TRAIN в каждой DNF-ветви строго до31.12.2021; возвращённые часы тоже.
+Corrected derived reader взят из фактического46 recovery: только свои saved
+daily projections временно добавляют date, проверяют и возвращают исходные
+колонки. Raw missing-clock waiver отсутствует. Gate/heldout запрещены.
+Source/destination/native пути после resolve: symlink/../ escape отвергается.
+Никаких ROOT/gl3v/heldout/B/C/D/thesis writes или новых денежных ветвей.
+
+CHECK SOURCE guards, только временные synthetic fixtures:
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider /tmp/trend48_runtime_prepare/test_runner_fake.py /tmp/trend48_runtime_prepare/test_census_fake.py /tmp/trend48_runtime_prepare/test_partial_fake.py /tmp/trend48_runtime_prepare/test_freeze_source.py /tmp/trend48_runtime_prepare/test_projection_fake.py /tmp/trend48_runtime_prepare/test_reader_provenance.py
+
+Будущие команды, только после реальных acceptance и отдельных GO:
+python3 freeze48.py --go --parent-proof ACTUAL_PARENT_JSON --parent-proof-sha ACTUAL_SHA
+python3 runner.py --go --smoke-only --manifest-sha MF --unit-acceptance SMOKE_JSON --unit-acceptance-sha SHA
+python3 runner.py --go --controls-only --manifest-sha MF --unit-acceptance CONTROLS_JSON --unit-acceptance-sha SHA --prior-receipt SMOKE_TERMINAL --prior-receipt-sha SHA
+python3 runner.py --go --run24 --manifest-sha MF --unit-acceptance RUN24_JSON --unit-acceptance-sha SHA --prior-receipt CONTROLS_TERMINAL --prior-receipt-sha SHA
+
+Обычный runner.py выводит PLAN ONLY. Нет флага --prepare.
+Поля настоящих metadata/stage разрешений — PARENT_ACCEPTANCE_SCHEMA.md;
+MF/native/result/terminal — RUNTIME_SCHEMA48.json.

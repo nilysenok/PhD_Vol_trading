@@ -1,0 +1,100 @@
+{
+  "status": "SOURCE_ONLY_FROZEN_PENDING_INDEPENDENT_PEER_AND_TEST_GO",
+  "baseline_head": "2bc26795e1b85df0f3b19b0bfdbb76bf13c77224",
+  "science_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf",
+  "source_go_receipt_sha256": "73d25ea53fdf8aae518f8eb9b12bc866ecd55691ec64cc73f9e78b3ea9707cd0",
+  "api_sha256": "262037a96febe24d041db3b7c3ca058d2537bef10490f597048f31dae91eacab",
+  "patch_sha256": "8085702a8338720f3ee80243b2f9f29307769451e3cc0e7f16064ecdfc5b15b3",
+  "old_bytes_baseline_sha256": "9378aa4e34493bae54babcbd471d8bbceb7af6418b0654c9a8063f8c7a4e0445",
+  "rows": [
+    {
+      "path": "scripts/trend/cel_grid48.py",
+      "source": "/tmp/trend48_impl/cel_grid48.py",
+      "before": null,
+      "after": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
+      "lines": 48
+    },
+    {
+      "path": "scripts/trend/cel_sel48.py",
+      "source": "/tmp/trend48_impl/cel_sel48.py",
+      "before": null,
+      "after": "70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd",
+      "lines": 231
+    },
+    {
+      "path": "scripts/trend/cel_select48.py",
+      "source": "/tmp/trend48_impl/cel_select48.py",
+      "before": null,
+      "after": "711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398",
+      "lines": 114
+    },
+    {
+      "path": "scripts/trend/cel_run48.py",
+      "source": "/tmp/trend48_impl/cel_run48.py",
+      "before": null,
+      "after": "64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051",
+      "lines": 321
+    },
+    {
+      "path": "scripts/trend/cel_doc48.py",
+      "source": "/tmp/trend48_impl/cel_doc48.py",
+      "before": null,
+      "after": "2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba",
+      "lines": 67
+    },
+    {
+      "path": "scripts/trend/cel_cmd48.py",
+      "source": "/tmp/trend48_impl/cel_cmd48.py",
+      "before": null,
+      "after": "e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885",
+      "lines": 245
+    },
+    {
+      "path": "scripts/trend/cel_bd.py",
+      "source": "/tmp/trend48_impl/cel_bd.py",
+      "before": "e4ecdbf1071298336383464998d2261ad21998de880c4fbd13f39d6e21545307",
+      "after": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9",
+      "lines": 128
+    },
+    {
+      "path": "scripts/trend/cel_cmdlate.py",
+      "source": "/tmp/trend48_impl/cel_cmdlate.py",
+      "before": "04f7e9fe5383cf02af8aae0d00618468918c3a2b9d55df0ae8c7c1957e714298",
+      "after": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05",
+      "lines": 54
+    },
+    {
+      "path": "scripts/trend/cel_sel25.py",
+      "source": "/tmp/trend48_impl/cel_sel25.py",
+      "before": "89ea64a4703717055112d8a7458cb98aef11fc9b81c3860d33e4cce867ab9cb8",
+      "after": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594",
+      "lines": 233
+    },
+    {
+      "path": "scripts/trend/cel_vorota.py",
+      "source": "/tmp/trend48_impl/cel_vorota.py",
+      "before": "6c39c54f2c75632fab147aaf57e1bb2ac90ff9928fcd0075abc0891a71682017",
+      "after": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
+      "lines": 255
+    },
+    {
+      "path": "scripts/trend/cel_wrt.py",
+      "source": "/tmp/trend48_impl/cel_wrt.py",
+      "before": "c228b8627fe70271d99715b7e8aee4ca2311570603c1acbf92f9febd02dcc287",
+      "after": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
+      "lines": 146
+    }
+  ],
+  "ROOT_unchanged": true,
+  "actual48_models": 0,
+  "scientific_imports_executed": 0,
+  "tests_changed": 0,
+  "own_wholebytes_AST_compile": {
+    "exit_code": 0,
+    "files": 11,
+    "maximum_lines": 321
+  },
+  "independent_tests_or_sourcepeer": "pending for this revision; old167PASS/dd0 apply only old8f7",
+  "constant_mean_correction_sha256": "756680d9c9355def9737ea6110f1012df4861ba3c26b15baab9d27909fef9827",
+  "previous_FILES_sha256": "8f7e10d50847c5ec6b60f269998801372fa5d44ee0b7825906371e5513fe8d2e"
+}

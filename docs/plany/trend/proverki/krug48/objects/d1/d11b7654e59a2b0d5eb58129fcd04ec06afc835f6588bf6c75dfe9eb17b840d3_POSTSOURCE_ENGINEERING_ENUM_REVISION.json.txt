@@ -1,0 +1,35 @@
+{
+  "status": "POSTSOURCE_NARROW_ENGINEERING_ENUM_BINDING",
+  "before_SOURCE_sha256": "ba683e71cb7ae214ee6e651e8491ecf1ca8588476abd29a0128d857f18449a84",
+  "before888_exact": true,
+  "before12_external_exact": true,
+  "changed_existing_files": [
+    "RECOVERY_RUNTIME_SCHEMA_SOURCE.json",
+    "composite48.py",
+    "test_composite48.py"
+  ],
+  "canonical_runtime_schema_sha256": "4598011d18fc799fa35449f312342dd193be408772073c5f90222f6ecd1cda49",
+  "engineering_allowed_enums": [
+    "COMPLETE_FOR_UNCHANGED_ADMISSION",
+    "UNKNOWN_UNIT_INCOMPLETE"
+  ],
+  "source_outcome_status_unchanged": [
+    "complete",
+    "UNKNOWN/unit-incomplete"
+  ],
+  "no_accept_both_compatibility": true,
+  "economic_functions_changed": false,
+  "actual_pure_CHECK": {
+    "passed": 104,
+    "old101_passed": true,
+    "paired_complete_incomplete": 2,
+    "same_independent_enum_RED_now_GREEN": 1,
+    "exit_code": 0,
+    "seconds": 0.84,
+    "tool_chunk_id": "4c8315"
+  },
+  "whole_source_raw_byte_compile_AST": true,
+  "PINS_created": false,
+  "market_models": 0,
+  "ROOT_writes": 0
+}

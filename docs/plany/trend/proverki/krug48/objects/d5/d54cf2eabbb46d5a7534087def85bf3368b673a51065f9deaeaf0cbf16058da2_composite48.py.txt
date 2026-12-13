@@ -1,0 +1,206 @@
+"""Independent physical recovery48 bridge. No economic functions or implicit runs."""
+import hashlib,json
+from pathlib import Path
+from ledger48 import catalogue,census,BASE
+from needed48 import validate_record
+VERSION='composite-recovery48-v1'
+PROTOCOL='51ba66bd0911c74e74acc75a709bc5fd212d0b860206eca8b8b6cce2c132b2de'
+SCIENCE='8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf'
+ADDENDUM='df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42'
+RSI_PEER_SHA='5450b5e4983c339d549e724df4ea5d1f5d75b130cc3ba99d8a7f8bbaa0049eb5'
+RSI_PEER=Path('/tmp/trend48_rsi_source_peer/FINAL_REVIEW.json')
+SEL_SHA='da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def require(test,msg):
+ if not test:raise ValueError(msg)
+def pointed(v):
+ require(set(v)=={'path','sha256'},'exact recovery reference')
+ p=Path(v['path']).resolve();require(sha(p)==v['sha256'],'recovery object SHA '+str(p));return p,read(p)
+def resolve_alias(p,aliases,cel):
+ q=Path(aliases.get(str(p),str(p)))
+ return (Path(cel)/q).resolve() if not q.is_absolute() else q.resolve()
+def rows(p):return [json.loads(x) for x in Path(p).read_text().splitlines() if x.strip()]
+def names():return [x[0] for x in catalogue()]
+def ledger_pair(old,new,registered,final=True):
+ """Replay physical events; original failed start is retained, never repaired."""
+ nn=names();oc=census(old);nc=census(new,registered[len(nn[:8]):])
+ require(len(old)==17 and oc['ordered_starts']==nn[:9] and oc['completed_names']==sorted(nn[:8]) and not oc['blocked_names'],'original physical17/9/8')
+ require([r['status'] for r in old[:16]]==['started','completed']*8 and old[-1]['status']=='started','old failed ninth must remain started')
+ for rr in (old,new):
+  require(bool(rr),'nonempty physical ledger')
+  for key in ('run_id','sourceSHA','inputSHA'):require(len({r[key] for r in rr})==1,'one run provenance per physical ledger')
+ require(old[0]['run_id']!=new[0]['run_id'] and old[0]['sourceSHA']!=new[0]['sourceSHA'],'distinct actual recovery source/run')
+ require(old[0]['inputSHA']==new[0]['inputSHA'],'same accepted scientific inputs')
+ require(nc['ordered_starts']==nn[8:8+len(nc['ordered_starts'])],'remaining-only declared order; no fake reused prefix')
+ if final:require(len(new)==32 and nc['ordered_starts']==nn[8:] and not nc['unfinished'],'all16 physical terminal required')
+ expected=[n for n in nn if n in set(nn[:8])|set(nc['completed_names'])]
+ require(registered==expected,'registry contains exact real completed union')
+ c=census(old+new,registered)
+ c.update(actual_started_events=9+len(nc['ordered_starts']),actual_started_distinct=len(set(oc['started_names'])|set(nc['started_names'])),attempt_union=9+len(nc['ordered_starts']),canonical_total_attempts=2729+9+len(nc['ordered_starts']),original_unfinished=oc['unfinished'],remaining_unfinished=nc['unfinished'],composite_closed=final,scope='Physical starts including original failed ninth; reused8 are not restarted. Both original and resumed ledgers preserved.')
+ records={r['point_name']:validate_record(json.loads(r['reason'])) for r in new if r['status']=='blocked_unit'}
+ families={}
+ for fam in ('G48A','G48B','G48C'):
+  fs=[n for n,f,*_ in catalogue() if f==fam];missing=[n for n in fs if n not in registered]
+  families[fam]={'complete8':not missing,'missing':missing}
+ return c,families,records
+
+def scientific_sources(plan,aliases,cel):
+ scientific=[];files=[]
+ for phase in ('original','current'):
+  part=plan[phase];_,source=pointed(part['source_manifest']);_,inp=pointed(part['input_manifest']);_,ff=pointed(part['source_files'])
+  require(set(source)=={'version','files'} and isinstance(source['files'],dict),'scientific source manifest schema')
+  require(set(inp)=={'version','mode','market_state_sha256','report_rate_sha256','accepted_svod_sha256'} and inp['mode']=='razrabotka_full17_close_next','scientific input schema')
+  require(source['version']==inp['version'],'unit version source/input')
+  root=Path(part['impl_root']).resolve();bybase={Path(r['path']).name:r for r in ff['rows']}
+  require(len(bybase)==len(ff['rows'])==(11 if phase=='original' else 12),'unique scientific FILES 11/12 basenames')
+  for logical,h in source['files'].items():require(sha(resolve_alias(logical,aliases,cel))==h,'scientific physical source '+logical)
+  for base,row in bybase.items():
+   candidates=[h for p,h in source['files'].items() if Path(p).name==base and Path(p).resolve().is_relative_to(root)]
+   require(candidates==[row['after']],'FILES vs scientific source binding '+base)
+  scientific.append((source,inp,root));files.append(bybase)
+ old,cur=scientific
+ require(old[1]==cur[1],'input JSON logical equality')
+ shared_old={p:h for p,h in old[0]['files'].items() if not Path(p).resolve().is_relative_to(old[2])}
+ shared_cur={p:h for p,h in cur[0]['files'].items() if not Path(p).resolve().is_relative_to(cur[2])}
+ require(bool(shared_old) and shared_old==shared_cur,'all shared ancestor source keys/hash equal')
+ for base in ('cel_grid48.py','cel_bd.py','cel_cmdlate.py','cel_sel25.py','cel_vorota.py','cel_wrt.py'):
+  require(files[0][base]['after']==files[1][base]['after'],'reused8 dependency changed '+base)
+ require(sha(RSI_PEER)==RSI_PEER_SHA,'authorized independent RSI source peer')
+ peer=read(RSI_PEER)
+ require(peer['status']=='PASS_NARROW_POSTDATA_RSI_EVAL_ORDER_SOURCE_ONLY' and peer['prefix8_A_B_code_invariance'] is True and peer['new_sel48_sha256']==SEL_SHA,'RSI-only approved dependency exception')
+ require(files[1]['cel_sel48.py']['after']==SEL_SHA,'resume must preserve approved RSI-only source bytes')
+ return scientific
+
+def plan_proof(path,expected_sha,cel):
+ require(sha(path)==expected_sha,'explicit actual recovery plan SHA');p=read(path)
+ require(p['version']=='recovery48-plan-v1' and p['protocol_sha256']==PROTOCOL and p['science_sha256']==SCIENCE,'published recovery plan lineage')
+ _,seal=pointed(p['original']['seal']);aliases=p['aliases'];require(isinstance(aliases,dict),'explicit aliases')
+ require(seal['kind']=='ORIGINAL_FAILED48_ENGINEERING_METADATA_SEAL_NOT_RESUME_GO' and seal['old_terminal_completed'] is False and seal['old_terminal_frozen_at_failure'] is True,'original failed seal')
+ nn=names()
+ for k,v in [('events',17),('actual_started_events',9),('blocked_unit',0),('baseline_attempts',2729),('actual_attempts_after_failure',2738),('remaining_declared_names',16),('attempts_if_remaining16_all_started',2754),('actual_start_events_if_finished',25),('unique_names_if_finished',24)]:require(type(seal[k]) is int and seal[k]==v,'old seal count '+k)
+ require(seal['completed_unique_names']==nn[:8] and seal['failed_pending_ninth']==nn[8] and seal['remaining_order']==nn[8:],'old seal names')
+ for pathkey,hkey in [('original_MF_path','original_MF_sha256'),('old_terminal_path','old_terminal_sha256'),('ledger_path','ledger_sha256')]:require(sha(resolve_alias(seal[pathkey],aliases,cel))==seal[hkey],'sealed original artifact')
+ mf=read(resolve_alias(seal['original_MF_path'],aliases,cel));term=read(resolve_alias(seal['old_terminal_path'],aliases,cel))
+ require(term['completed'] is False and term['frozen_before_after_exact'] is True and term['runtime_manifest_sha256']==seal['original_MF_sha256'],'old failure preserved, not repaired')
+ require(len(seal['canonical_before_changes'])==14,'exact14 original canonical snapshots')
+ for logical,v in seal['canonical_before_changes'].items():
+  require(sha(v['snapshot'])==v['sha256'],'canonical snapshot bytes')
+  require(logical in aliases and sha(resolve_alias(logical,aliases,cel))==v['sha256'],'exact sealed canonical alias')
+ for logical,h in mf['frozen'].items():require(sha(resolve_alias(logical,aliases,cel))==h,'old MF exact physical bytes or samehash alias '+logical)
+ require(str(Path(p['original']['source_files']['path'])) in mf['frozen'],'old FILES must be frozen')
+ scientific=scientific_sources(p,aliases,cel)
+ require(set(p['reused_native'])==set(nn[:8]) and set(seal['saved_native8'])==set(nn[:8]),'exact reused8 coverage')
+ for n,v in p['reused_native'].items():
+  require(v['sha256']==seal['saved_native8'][n]['sha256'] and sha(v['path'])==v['sha256'] and sha(seal['saved_native8'][n]['path'])==v['sha256'],'reused8 same sealed native bytes')
+ ref=p['reference'];require(set(ref)=={'path','sha256'} and Path(ref['path']).resolve()==(Path(cel)/BASE/'daily.parquet').resolve() and sha(ref['path'])==ref['sha256']==mf['control_series_sha256'][BASE],'sealed isolated C02 reference bytes')
+ return p,seal,scientific
+
+def validate(out,census_doc,old,new,registered,old_sha,new_sha):
+ common={'version','completed','declared24','started24','completed_points','blocked_points','valid_rows','completed_names','family_eligibility','science_sha256','addendum_sha256','actual_started_events','distinct_started_names','original_failed_attempts','lineage','native_proof','proof_aliases'}
+ require(set(out)==common and set(census_doc)==(common-{'completed'})|{'status'},'exact composite outcome/census schema')
+ require(out['completed'] is True and census_doc['status']=='TERMINAL_CENSUS_UNFINALIZED' and {k:v for k,v in out.items() if k!='completed'}=={k:v for k,v in census_doc.items() if k!='status'},'source census same fields, no premature completed')
+ c,f,records=ledger_pair(old,new,registered)
+ for k,v in [('declared24',24),('started24',24),('actual_started_events',25),('completed_points',len(registered)),('valid_rows',len(registered))]:require(type(out[k]) is int and out[k]==v,'composite actual counts '+k)
+ require(out['version']==VERSION and out['science_sha256']==SCIENCE and out['addendum_sha256']==ADDENDUM,'composite exact lineage')
+ require(out['completed_names']==registered and out['distinct_started_names']==names(),'declared distinct coverage')
+ failed={k:old[-1][k] for k in ('run_id','sourceSHA','inputSHA')};failed['name']=old[-1]['point_name']
+ require(out['original_failed_attempts']==[failed],'failed ninth preserved with provenance')
+ line=out['lineage'];require(line['reused_names']==names()[:8] and line['remaining_names']==names()[8:],'lineage declared split')
+ for field,rr,h in [('original',old,old_sha),('current',new,new_sha)]:
+  v=line[field];require(v['ledger_sha256']==h,'physical ledger SHA')
+  for key in ('run_id','sourceSHA','inputSHA'):require(v[key]==rr[0][key],'ledger lineage '+key)
+ require(out['blocked_points']==[dict(name=n,refusal=records[n]) for n in names() if n in records],'actual blocked reason')
+ for fam,ff in f.items():
+  ns=[n for n,x,*_ in catalogue() if x==fam]
+  require(out['family_eligibility'][fam]==dict(status='complete' if ff['complete8'] else 'UNKNOWN/unit-incomplete',completed_names=[n for n in ns if n in registered],blocked_names=[n for n in ns if n in records]),'all8 family eligibility')
+ return dict(census=c,families=f,recorded_refusals=records,composite=True)
+
+def load(cel,registered,addendum):
+ cel=Path(cel).resolve();out=read(cel/'outcomes48.json');line=out['lineage'];require(addendum==ADDENDUM,'inherited partial protocol')
+ plan,seal,scientific=plan_proof(line['recovery_plan_path'],line['recovery_plan_sha256'],cel)
+ require(out['proof_aliases']==plan['aliases'],'outcome aliases exactly actual plan')
+ oldp=resolve_alias(line['original']['ledger_path'],plan['aliases'],cel);newp=Path(line['current']['ledger_path']).resolve()
+ require(oldp==resolve_alias(seal['ledger_path'],plan['aliases'],cel) and newp==cel/'attempts48_resumed.jsonl','explicit original/new ledger paths')
+ old,new=rows(oldp),rows(newp)
+ v=validate(out,read(cel/'terminal_census48.json'),old,new,registered,sha(oldp),sha(newp))
+ for phase,rr,sp in [('original',old,scientific[0]),('current',new,scientific[1])]:
+  require(rr[0]['sourceSHA']==plan[phase]['source_manifest']['sha256'] and rr[0]['inputSHA']==plan[phase]['input_manifest']['sha256'],'physical source/input SHA binding')
+ require(set(out['native_proof'])==set(registered),'only realcompleted native proofs')
+ for n,p in out['native_proof'].items():
+  target=(cel/n/'daily.parquet').resolve();require(target.is_relative_to(cel) and Path(p['path']).resolve()==target and sha(target)==p['sha256'],'contained actual native proof')
+  origin='original' if n in names()[:8] else 'resumed';require(p['origin']==origin,'native origin')
+  if origin=='original':require(p['sha256']==seal['saved_native8'][n]['sha256']==plan['reused_native'][n]['sha256'],'old native byte identity')
+ for n in v['recorded_refusals']:require(not (cel/n/'daily.parquet').exists(),'blocked native prohibited')
+ v['pinned_metadata']=[str(resolve_alias(p,out['proof_aliases'],cel)) for p in read(resolve_alias(seal['original_MF_path'],out['proof_aliases'],cel))['frozen']]+list(seal['canonical_before_changes'][p]['snapshot'] for p in seal['canonical_before_changes'])+[str(oldp),str(newp),line['recovery_plan_path'],plan['original']['seal']['path'],str(RSI_PEER)]+[plan[p][f]['path'] for p in ('original','current') for f in ('source_manifest','input_manifest','source_files')]
+ return v
+
+def native_bind(native,cel,registered,validated,out):
+ cel=Path(cel).resolve();c=validated['census']
+ require(native['kind']=='RECOVERED_NATIVE48_COMPOSITE_OUTCOME' and native['independent_refusal_audit']=='PENDING' and native['stage_completed_is_not_24_financial_success'] is True and native['old_terminal_completed'] is False,'honest composite engineering outcome')
+ for k,v in [('declared24',24),('actual_started_events',25),('completed_points',len(registered)),('valid_rows',len(registered))]:require(type(native[k]) is int and native[k]==v,'native recovery count '+k)
+ for k in ('distinct_started_names','completed_names','blocked_points','original_failed_attempts'):require(native[k]==out[k],'source/native equality '+k)
+ require(native['reused_names']==names()[:8] and native['resumed_names']==names()[8:],'native declared split')
+ require(native['native24_or_partial']==out['native_proof'],'native map includes exact origins')
+ for field,leaf in [('source_outcome','outcomes48.json'),('terminal_census','terminal_census48.json')]:require(Path(native[field+'_path']).resolve()==cel/leaf and native[field+'_sha256']==sha(cel/leaf),'native physical source binding')
+ for field,source in [('original_ledger',out['lineage']['original']),('resumed_ledger',out['lineage']['current'])]:require(native[field]==dict(path=source['ledger_path'],sha256=source['ledger_sha256']),'native physical ledger binding')
+ require(native['recovery_plan']==dict(path=out['lineage']['recovery_plan_path'],sha256=out['lineage']['recovery_plan_sha256']),'native recovery plan')
+ for fam,v in validated['families'].items():
+  nn=[n for n,f,*_ in catalogue() if f==fam];got=native['family_eligibility'][fam]
+  require(got==dict(names=nn,all8_completed=v['complete8'],eligibility_state='complete' if v['complete8'] else 'UNKNOWN/unit-incomplete',selection_allowed=v['complete8'],missing_completed=v['missing']),'native all8 eligibility')
+ return True
+
+def freeze(a,here,root,precount):
+ """Explicit completed recovery path; caller authenticated independent SOURCE first."""
+ import csv,io,subprocess
+ def stat(p):
+  s=Path(p).stat();return dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+ def csvr(p):return list(csv.DictReader(io.StringIO(Path(p).read_text())))
+ here=Path(here);root=Path(root);run=a.output_root.resolve();cel=run/'docs/plany/trend/cel'
+ require(not a.allow_failed_no_selection,'failed composite requires separate explicit protocol; no normal selection')
+ mf=read(a.runtime_manifest);term=read(a.terminal)
+ require(mf['kind']=='RECOVERY48_RUNTIME_MANIFEST_V1' and term['kind']=='RECOVERY48_ENGINEERING_STAGE' and term['stage']=='resume48' and term['completed'] is True and term['frozen_before_after_exact'] is True and term['runtime_manifest_sha256']==a.runtime_sha,'authentic completed recovery stage')
+ for k,v in [('cap48',127),('prefix_rows',2649),('baseline_attempts',2729),('original_actual_starts',9),('max_resumed_actual_starts',16),('max_total_attempts',2754)]:require(type(mf[k]) is int and mf[k]==v,'recovery runtime contract '+k)
+ require(mf['declared_descriptors']==names() and mf['reused_names']==names()[:8] and mf['remaining_names']==names()[8:],'runtime exact grid')
+ for p,h in mf['frozen'].items():require(sha(p)==h,'current recovery frozen drift '+p)
+ require({p:stat(p) for p in mf['precount_input_stat_after']}==mf['precount_input_stat_after'],'inherited raw input stat drift')
+ require(mf['original_failure_seal']['sha256']=='74f261cbd503138f0b4ed7222336916db6ec1c3c34fa41768a8cae5f1425a7a8' and mf['original_runtime_manifest']['sha256']=='50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f','authentic published original48 failure evidence')
+ _,oldmf=pointed(mf['original_runtime_manifest']);_,seal=pointed(mf['original_failure_seal']);_,oldterm=pointed(mf['original_terminal']);pointed_ledger=mf['original_ledger']
+ require(sha(pointed_ledger['path'])==pointed_ledger['sha256']==seal['ledger_sha256'],'old physical ledger bound')
+ require(mf['original_runtime_manifest']['sha256']==seal['original_MF_sha256'] and mf['original_terminal']['sha256']==seal['old_terminal_sha256'] and term['original_failed_terminal_sha256']==seal['old_terminal_sha256'],'immutable failed ancestry')
+ for key in ('precount_input_stat_after','precount_bounded_frames','control_series_sha256'):require(mf[key]==oldmf[key],'exact old runtime inheritance '+key)
+ require(len(mf['precount_input_stat_after'])==5 and len(mf['precount_bounded_frames'])==3,'authentic old5stats/3frames scope')
+ head=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip();require(head==a.expected_head,'explicit actual HEAD; no live rebase')
+ reg=root/'docs/plany/trend/cel/reestr.csv';gate=root/'docs/plany/trend/cel/vorota.csv';prefix=reg.read_bytes();gates=csvr(gate)
+ require(len(csvr(reg))==2649 and sha(reg)==mf['prefix_sha256'] and len(gates)==127 and [int(x['num']) for x in gates]==list(range(1,128)),'current127/prefix2649')
+ outreg=cel/'reestr.csv';require(outreg.read_bytes().startswith(prefix),'registry exact old byte prefix');registered=[r['name'] for r in csvr(outreg) if int(r['krug'])==48]
+ require(len(csvr(outreg))==2649+len(registered),'success-only append')
+ addendum=root/'docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md';require(sha(addendum)==ADDENDUM,'inherited addendum')
+ v=load(cel,registered,ADDENDUM);out=read(cel/'outcomes48.json');native=read(run/'native_outcome48.json');native_bind(native,cel,registered,v,out)
+ require(mf['old_proof_aliases']==out['proof_aliases'],'MF aliases exact reviewed plan')
+ require(mf['independent_numeric_SOURCE_sha256']==sha(here/'SOURCE_MANIFEST.json'),'runtime pins exact own14 source')
+ actual_plan=read(out['lineage']['recovery_plan_path'])
+ require(mf['source48_FILES_sha256']==actual_plan['current']['source_files']['sha256'] and mf['original_failure_seal']==actual_plan['original']['seal'],'actual runtime source/seal plan binding')
+ result=read(run/'result.json')
+ require(result['kind']=='RECOVERED_NATIVE48_RESUME' and result['stage']=='resume48' and result['native_outcome']==native,'result exact recovery outcome')
+ for k,val in [('rows',len(registered)),('cap48',127),('declared24',24),('reused_native_count',8),('resumed_model_calls',16),('actual_started_events',25),('actual_total_attempts',2754),('completed_points',len(registered)),('valid_rows',len(registered)),('blocked_count',v['census']['blocked_distinct'])]:require(type(result[k]) is int and result[k]==val,'actual recovery result count '+k)
+ for key in ('source_unchanged','market_fingerprint_unchanged','original_evidence_exact','no_recalculated_old8'):require(result[key] is True,'recovery result strict flag '+key)
+ require(result['distinct_started_names']==names() and result['unit_policy']=='44.1-pairwise-used-scalar-v1','recovery unit/count contract')
+ require(term['attempt_census']['actual_started_events']==25,'actual terminal starts count')
+ paths=list((root/'scripts/trend').glob('*.py'))+[a.runtime_manifest,a.terminal,reg,gate,addendum,precount,run/'native_outcome48.json',run/'result.json']
+ paths += [here/p for p in read(here/'SOURCE_MANIFEST.json')['files']]+[Path(p) for p in read(here/'SOURCE_MANIFEST.json')['external_files']]+list(here.glob('*.json'))
+ paths += [Path(p) for p in mf['frozen']]+list(cel.glob('*.json'))+list(cel.glob('*.csv'))+list(cel.glob('*.jsonl'))+list(cel.glob('*/daily.parquet'))+[Path(p) for p in v['pinned_metadata']]
+ paths += [Path(mf[k]['path']) for k in ('original_failure_seal','original_runtime_manifest','original_terminal','original_ledger')]
+ pins=dict(status='Actual completed composite engineering48; old failed ninth preserved',native_status='COMPOSITE_FINALIZED',output_root=str(run),historical_cap=127,current_gate_preservation=127,actual_head=head,ledger_census=v['census'],gate_sha256=sha(gate),registry_sha256=sha(reg),runtime_manifest_sha256=a.runtime_sha,terminal_sha256=a.terminal_sha,addendum_sha256=ADDENDUM,native_outcome_sha256=sha(run/'native_outcome48.json'),files={str(Path(p).resolve()):sha(p) for p in paths},input_stats=mf['precount_input_stat_after'])
+ with (here/'PINS.json').open('x') as f:json.dump(pins,f,indent=2);f.write('\n')
+ print('actual composite metadata freeze',sha(here/'PINS.json'))
+
+def daily_clocks(values):
+ """Reject truncation before any day cast. Native warmup has no lower ban."""
+ import pandas as pd
+ clock=pd.DatetimeIndex(values)
+ require(clock.tz is None and not clock.hasnans,'native naive finite daily clocks')
+ require((clock==clock.normalize()).all(),'native daily clock must be exactly midnight before cast')
+ require(clock.is_monotonic_increasing and not clock.has_duplicates,'native daily order/uniqueness')
+ require((clock<pd.Timestamp('2021-12-31')).all(),'native TRAIN upper clock')
+ return True

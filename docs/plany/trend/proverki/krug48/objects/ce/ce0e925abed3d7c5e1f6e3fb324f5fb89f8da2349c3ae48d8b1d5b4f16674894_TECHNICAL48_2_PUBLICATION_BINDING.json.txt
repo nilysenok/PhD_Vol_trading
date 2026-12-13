@@ -1,0 +1,9 @@
+{
+  "actual_ROOT_HEAD": "fa65e4e8f4288370808ad82351cf6af4a6fe7068",
+  "technical48_2_repo_relative_path": "docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md",
+  "technical48_2_sha256": "a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b",
+  "draft4993_prefix_unchanged": true,
+  "combined_postAPI_math_peer_sha256": "69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0",
+  "new_mean_revision_manifest_sha256": "517f0891056365938049431d16ffe8d4f0ba75dd14d5121d10431c6984712db6",
+  "publication_is_not_financial_data_GO": true
+}

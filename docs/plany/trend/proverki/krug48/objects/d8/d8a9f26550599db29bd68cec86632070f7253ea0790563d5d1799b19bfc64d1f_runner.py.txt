@@ -1,0 +1,73 @@
+"""One isolated recovery stage. Default PLAN ONLY; no financial imports."""
+import argparse,contextlib,hashlib,importlib.util,json,sys,traceback
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+OUTPUT=Path('/tmp/trend48_resumed')
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def frozen(m):
+ for path,h in m['frozen'].items():
+  if sha(path)!=h:raise RuntimeError('Frozen bytes changed: '+path)
+def input_stats(m):
+ for path,expected in m['precount_input_stat_after'].items():
+  s=Path(path).stat();got=dict(size=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns,inode=s.st_ino,device=s.st_dev)
+  if got!=expected:raise RuntimeError('Accepted input stat drift: '+path)
+def allow_filters(filters):
+ from datetime import date,datetime
+ import re
+ if not isinstance(filters,(list,tuple)) or not filters:raise PermissionError('Missing TRAIN Arrow bound')
+ branches=[filters] if isinstance(filters[0],tuple) else filters
+ for branch in branches:
+  if not isinstance(branch,(list,tuple)) or not branch:raise PermissionError('Malformed DNF')
+  good=False
+  for item in branch:
+   if not isinstance(item,tuple) or len(item)!=3:raise PermissionError('Malformed Arrow predicate')
+   key,op,value=item
+   if not isinstance(key,str) or op not in ('<','<=','>','>=','==','!=','in','not in'):raise PermissionError('Invalid Arrow predicate')
+   if key not in ('date','datetime','begin') or op not in ('<','<='):continue
+   if not isinstance(value,(str,date,datetime)):raise PermissionError('Invalid upper-bound type')
+   text=value if isinstance(value,str) else value.isoformat()
+   if re.search(r'\.\d{7,}',text):raise PermissionError('Do not truncate sub-microsecond Arrow bounds')
+   bound=datetime.fromisoformat(text)
+   if bound.tzinfo is not None:raise PermissionError('Timezone bound forbidden')
+   if op=='<' and bound<=datetime(2021,12,31):good=True
+   if op=='<=' and bound<=datetime(2021,12,30,23,59,59,999999):good=True
+  if not good:raise PermissionError('Unbounded Arrow branch')
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--go',action='store_true');p.add_argument('--manifest-sha');p.add_argument('--parent-go');p.add_argument('--parent-go-sha');a=p.parse_args()
+ if not a.go:
+  if any((a.manifest_sha,a.parent_go,a.parent_go_sha)):raise SystemExit('Action args without GO refused')
+  print('PLAN ONLY. No imports/data/models; await finalSOURCE/metadata/stageGO.');return
+ mf=HERE/'MANIFEST.json'
+ if not mf.exists() or a.manifest_sha!=sha(mf):raise SystemExit('Actual final manifest SHA required')
+ m=json.loads(mf.read_text())
+ if m.get('runtime_ready') is not True:raise SystemExit('No reviewed final runtime freeze')
+ frozen(m);input_stats(m)
+ if not a.parent_go or not a.parent_go_sha or sha(a.parent_go)!=a.parent_go_sha:raise SystemExit('Actual separate parent resumeGO required')
+ proof=json.loads(Path(a.parent_go).read_text())
+ if proof.get('authorized_operation')!='resume48_models16_only' or not proof.get('authorized_by') or proof.get('runtime_manifest_sha256')!=a.manifest_sha:raise SystemExit('Wrong parent stage authority')
+ if proof.get('source48_FILES_sha256')!=m['source48_FILES_sha256'] or proof.get('original_failure_seal_sha256')!=m['original_failure_seal']['sha256']:raise SystemExit('Parent stage covers other source/failure')
+ if proof.get('allowed_reused_names')!=m['reused_names'] or proof.get('allowed_model_names')!=m['remaining_names']:raise SystemExit('Parent stage needs exact8reuse/16real permission')
+ if sha(proof['evidence_path'])!=proof['evidence_sha256']:raise SystemExit('Parent stage evidence changed')
+ OUTPUT.mkdir(exist_ok=False)
+ state=dict(kind='RECOVERY48_ENGINEERING_STAGE',stage='resume48',completed=False,runtime_manifest_sha256=a.manifest_sha,original_failed_terminal_sha256=m['original_terminal']['sha256'])
+ ns=dict(__name__='__recovery_authorized__',manifest=m,acceptance=proof,allow_filters=allow_filters,stage_base=str(OUTPUT),stage='resume48')
+ with (OUTPUT/'run.log').open('x') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+  try:
+   exec(compile((HERE/'runtime_body.py').read_text(),str(HERE/'runtime_body.py'),'exec'),ns);state['completed']=True
+  except BaseException:
+   state['traceback']=traceback.format_exc();traceback.print_exc();raise
+  finally:
+   try:
+    frozen(m);input_stats(m)
+    if sha(a.parent_go)!=a.parent_go_sha or sha(proof['evidence_path'])!=proof['evidence_sha256']:raise RuntimeError('Parent stage proof changed')
+    state['frozen_before_after_exact']=True
+   except BaseException:
+    state['frozen_before_after_exact']=False;state['integrity_traceback']=traceback.format_exc();raise
+   finally:
+    try:
+     spec=importlib.util.spec_from_file_location('recovery_counter',HERE/'composite_counter.py');C=importlib.util.module_from_spec(spec);spec.loader.exec_module(C)
+     state['attempt_census']=C.census(m['original_failure_seal']['path'],m['original_failure_seal']['sha256'],OUTPUT/'docs/plany/trend/cel/attempts48_resumed.jsonl',m['declared_descriptors'])
+    except Exception as error:state['attempt_census']=dict(integrity=False,errors=[str(error)],total_attempts=None)
+    (OUTPUT/'terminal_state.json').write_text(json.dumps(state,indent=2)+'\n')
+ print('Recovery engineering stage STOP:',OUTPUT/'terminal_state.json')
+if __name__=='__main__':main()

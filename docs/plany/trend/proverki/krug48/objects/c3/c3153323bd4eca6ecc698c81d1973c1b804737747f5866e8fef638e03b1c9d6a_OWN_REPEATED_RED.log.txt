@@ -1,0 +1,13 @@
+F.
+======================================================================
+FAIL: test_nonfinite_mean_is_error_not_known_flat (__main__.MAFinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trend48_first_peer/test_ma_finite_red.py", line 13, in test_nonfinite_mean_is_error_not_known_flat
+    N.moving_average_phase(np.full(4,1e308),2,2,lambda i,ids:np.ones(len(ids),bool))
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)

@@ -1,0 +1,65 @@
+"""Pure-stdlib fake-stage checks; no scientific body or market is imported."""
+import contextlib,hashlib,importlib.util,io,json,sys,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+SOURCE=Path(__file__).with_name('runner.py')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n');return p
+class FakeStages(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)
+        spec=importlib.util.spec_from_file_location('runtime47_fake',SOURCE)
+        self.r=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.r)
+        (self.p/'attempt_census.py').write_text(SOURCE.with_name('attempt_census.py').read_text())
+        self.r.HERE=self.p;self.r.STAGE_PATHS={s:str(self.p/s) for s in ('smoke','controls','run24')}
+        self.e=(self.p/'evidence.txt');self.e.write_text('pure synthetic evidence\n')
+        self.m={'runtime_ready':True,'api_confirmed':True,'baseline_attempts':2705,'declared_descriptors':[],'precount_input_stat_after':{},'frozen':{},'source47_patch_sha256':'test-patch'}
+        self.mp=write(self.p/'MANIFEST.json',self.m)
+        self.body=self.p/'runtime_body.py'
+        self.body.write_text("import json\nfrom pathlib import Path\nassert __name__=='__runtime_authorized__'\nassert manifest['runtime_ready'] and acceptance['authorized_stage']==stage\nPath(stage_base,'result.json').write_text(json.dumps({'stage':stage,'fake':True}))\n")
+    def args(self,stage,prior=None):
+        acc=write(self.p/(stage+'_acceptance.json'),dict(authorized_stage=stage,accepted_old_unit_contract=True,
+          unit_policy='44.1-pairwise-used-scalar-v1',source47_patch_sha256='test-patch',evidence_path=str(self.e),evidence_sha256=sha(self.e),authorized_by='synthetic only'))
+        args=['--go','--manifest-sha',sha(self.mp),'--unit-acceptance',str(acc),'--unit-acceptance-sha',sha(acc),
+              {'smoke':'--smoke-only','controls':'--controls-only','run24':'--run24'}[stage]]
+        if prior:args+=['--prior-receipt',str(prior),'--prior-receipt-sha',sha(prior)]
+        return args
+    def call(self,args):
+        with patch.object(sys,'argv',['runner.py',*args]),contextlib.redirect_stdout(io.StringIO()):self.r.main()
+    def test_plan_and_unused_args(self):
+        self.call([])
+        with self.assertRaises(SystemExit):self.call(['--smoke-only'])
+        self.mp.unlink()
+        with self.assertRaises(SystemExit):self.call(['--go','--smoke-only'])
+        self.assertFalse((self.p/'smoke').exists())
+    def test_three_fake_stages_global_namespace(self):
+        prior=None
+        for stage in ('smoke','controls','run24'):
+            self.call(self.args(stage,prior));prior=self.p/stage/'terminal_state.json'
+            s=json.loads(prior.read_text());self.assertTrue(s['completed'] and s['frozen_before_after_exact'])
+            self.assertEqual(json.loads((self.p/stage/'result.json').read_text()),{'stage':stage,'fake':True})
+    def test_missing_prior_and_wrong_stage_refuse(self):
+        with self.assertRaises(SystemExit):self.call(self.args('controls'))
+        bad=write(self.p/'badprior.json',dict(stage='controls',completed=True,frozen_before_after_exact=True,runtime_manifest_sha256=sha(self.mp)))
+        with self.assertRaises(SystemExit):self.call(self.args('controls',bad))
+        with self.assertRaises(SystemExit):self.call(self.args('smoke',bad))
+        self.assertFalse((self.p/'controls').exists())
+    def test_wrong_source_and_draft_refuse(self):
+        self.m['runtime_ready']=False;write(self.mp,self.m)
+        with self.assertRaises(SystemExit):self.call(self.args('smoke'))
+        self.assertFalse((self.p/'smoke').exists())
+    def test_api_unconfirmed_refuses(self):
+        self.m['api_confirmed']=False;write(self.mp,self.m)
+        with self.assertRaises(SystemExit):self.call(self.args('smoke'))
+        self.assertFalse((self.p/'smoke').exists())
+    def test_body_failure_is_not_false_completion(self):
+        self.body.write_text("raise NameError('synthetic missing global')\n")
+        with self.assertRaises(NameError):self.call(self.args('smoke'))
+        s=json.loads((self.p/'smoke/terminal_state.json').read_text())
+        self.assertFalse(s['completed']);self.assertTrue(s['frozen_before_after_exact'])
+    def test_bound_DNF(self):
+        for filters in ([('datetime','<','2021-12-31')],[[('begin','<=','2021-12-30')],[('date','<','2020-01-01')]]):self.r.allow_filters(filters)
+        for bad in (None,[],[('x','<','2021-12-31')],[[('date','<','2021-12-31')],[('date','<','2022-01-01')]],
+                    [('date','<=','2021-12-31')],[('date','<','2021-12-31T00:00:00.0000001')],[('date','<','2021-12-31T00:00:00+00:00')]):
+            with self.assertRaises(PermissionError):self.r.allow_filters(bad)
+if __name__=='__main__':unittest.main()

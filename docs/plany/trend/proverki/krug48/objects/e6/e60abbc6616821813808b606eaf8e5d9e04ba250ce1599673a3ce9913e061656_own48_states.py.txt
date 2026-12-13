@@ -1,0 +1,326 @@
+"""Independent SCIENCE48 expectations, before producer API or financial data.
+
+Callbacks supply only causally available unit-comparison truth. None is an
+unknown observation, never a financial zero. Full data adapters are later work.
+"""
+import math
+import numpy as np
+
+UNKNOWN = -1
+
+
+class NeededUnitRefusal(ValueError):
+    def __init__(self, mechanism, index, evidence):
+        self.mechanism = mechanism
+        self.index = int(index)
+        self.evidence = evidence
+        super().__init__(f'{mechanism}: needed unknown comparison at {index}')
+
+
+def booleans(values):
+    a = np.asarray(values)
+    if a.dtype.kind != 'b':
+        raise ValueError('actual bool required')
+    return a
+
+
+def prices(values):
+    a = np.asarray(values)
+    if a.dtype.kind not in 'fiu' or not np.isfinite(a).all() or (a <= 0).any():
+        raise ValueError('positive finite close required')
+    return a.astype(np.float64)
+
+
+def checked_mean(values):
+    """Existing mean/finite barrier first; exact constant-window identity.
+
+    Nonconstant float64 arithmetic is unchanged. This is not an epsilon,
+    price ceiling or replacement of old MF100/source monetary algorithms.
+    """
+    a = np.asarray(values, np.float64)
+    if a.ndim != 1 or not len(a) or not np.isfinite(a).all():
+        raise ValueError('finite nonempty mean window')
+    value = float(np.mean(a))
+    if not math.isfinite(value):
+        raise ValueError('nonfinite MA intermediate')
+    return float(a[0]) if np.all(a == a[0]) else value
+
+
+def downside(returns, valid, window=60):
+    r = np.asarray(returns)
+    unit = booleans(valid)
+    if r.dtype.kind not in 'fiu' or not np.isfinite(r).all():
+        raise ValueError('finite returns required')
+    if len(r) != len(unit):
+        raise ValueError('return unit shape')
+    if len(r) != window or not unit.all():
+        return None
+    r = r.astype(np.float64)
+    square = r * r
+    den = float(np.sum(square))
+    if not math.isfinite(den):
+        raise ValueError('nonfinite square sum')
+    if not np.any(r):
+        return .5
+    if den == 0:
+        raise ValueError('nonzero-return square underflow')
+    value = float(np.sum(np.minimum(r, 0.) ** 2)) / den
+    if not math.isfinite(value):
+        raise ValueError('nonfinite downside')
+    return value
+
+
+def quality_phases(core, at_entry):
+    """at_entry(i) evaluates full60 returns strictly before original raw rise."""
+    core = booleans(core)
+    out = np.zeros(len(core), bool)
+    admitted = False
+    for i, on in enumerate(core):
+        if on and (i == 0 or not core[i-1]):
+            value = at_entry(i)
+            if value is not None and not math.isfinite(value):
+                raise ValueError('bad qualifier')
+            admitted = value is not None and value <= .5
+        out[i] = bool(on and admitted)
+    return out
+
+
+def moving_average_phase(close, fast, ratio, comparable):
+    """Own closed-H4 state, continuous origin. comparable(i, indices) is U44.
+
+    All referenced slow-window closes must be comparable to current close at
+    current own-H4 day, include_current=True. Warmup flat is not a unit reset.
+    """
+    c = prices(close)
+    if fast < 1 or ratio < 1:
+        raise ValueError('positive window')
+    slow = fast * ratio
+    out = np.zeros(len(c), np.int8)
+    state = 0
+    for i in range(slow-1, len(c)):
+        ids = np.arange(i-slow+1, i+1)
+        valid = booleans(comparable(i, ids))
+        if valid.shape != ids.shape:
+            raise ValueError('MA unit shape')
+        if not valid.all():
+            if state == 1:
+                raise NeededUnitRefusal('ma_exit_unknown', i,
+                                        {'window_indices': ids.tolist(), 'state': state})
+            state = UNKNOWN
+        else:
+            f = checked_mean(c[i-fast+1:i+1])
+            s = checked_mean(c[i-slow+1:i+1])
+            if not math.isfinite(f) or not math.isfinite(s):
+                raise ValueError('nonfinite MA intermediate')
+            if f > s:
+                state = 1
+            elif f < s:
+                state = 0
+        out[i] = state
+    return out
+
+
+def multipliers(raw, market):
+    """Snapshot previous completed index-SMA100 truth only on raw rise."""
+    raw = booleans(raw)
+    market = booleans(market)
+    if raw.shape != market.shape:
+        raise ValueError('snapshot shape')
+    out = np.ones(len(raw), np.float64)
+    m = 1.
+    for i, on in enumerate(raw):
+        if on and (i == 0 or not raw[i-1]):
+            m = 1. if market[i] else .5
+        out[i] = m
+    return out
+
+
+def finite_rsi(close, last, window, comparable):
+    """Completed own-D k; caller supplies actual decision date in callback.
+
+    comparable(left_indices,right_indices) validates each used return pair.
+    Invalid units/history yield None, bad prices remain unrelated errors.
+    """
+    c = prices(close)
+    if window < 1 or last >= len(c):
+        raise ValueError('RSI bounds')
+    if last < window:
+        return None
+    right = np.arange(last-window+1, last+1)
+    valid = booleans(comparable(right-1, right))
+    if valid.shape != right.shape:
+        raise ValueError('RSI unit shape')
+    if not valid.all():
+        return None
+    terms = np.log(c[right] / c[right-1])
+    if not np.isfinite(terms).all():
+        raise ValueError('nonfinite log return')
+    gain = float(np.sum(np.maximum(terms, 0.)))
+    loss = float(np.sum(np.maximum(-terms, 0.)))
+    if gain == loss == 0:
+        return 50.
+    value = 100. * (gain / (gain + loss))
+    if not math.isfinite(value):
+        raise ValueError('nonfinite RSI')
+    return value
+
+
+def above_sma(close, last, comparable, window=200):
+    c = prices(close)
+    if last >= len(c) or window < 1:
+        raise ValueError('SMA bounds')
+    if last+1 < window:
+        return None
+    ids = np.arange(last-window+1, last+1)
+    valid = booleans(comparable(ids, last))
+    if valid.shape != ids.shape:
+        raise ValueError('SMA unit shape')
+    return bool(c[last] > checked_mean(c[ids])) if valid.all() else None
+
+
+def reversion_phase(days, keys, completed_index, previous_rsi, current_rsi,
+                    allowed, entry_gate, threshold, timer=5):
+    """One offer per own observed session; no unfinished-D or future lastbar.
+
+    allowed is current old monthly seat/flags; entry_gate is fixed SMA200 plus
+    entry-only old guards. None RSI means unit/history UNKNOWN. Known exits
+    precede RSI, and an exit cannot reenter at the same event.
+    """
+    allowed = booleans(allowed)
+    if any(v is not None and type(v) not in (bool, np.bool_) for v in entry_gate):
+        raise ValueError('entry gate bool or UNKNOWN')
+    if len(set(map(len, (days, keys, completed_index, previous_rsi, current_rsi,
+                         allowed, entry_gate)))) != 1:
+        raise ValueError('reversion shape')
+    if threshold <= 0 or timer < 1:
+        raise ValueError('reversion parameters')
+    if any(keys[i] >= keys[i+1] for i in range(len(keys)-1)):
+        raise ValueError('own key clock')
+    out = np.zeros(len(days), bool)
+    on = False
+    anchor = None
+    session = -1
+    old_day = None
+    used = set()
+    events = []
+    for i, d in enumerate(days):
+        first = old_day is None or d != old_day
+        if old_day is not None and d < old_day:
+            raise ValueError('own session clock')
+        if first:
+            session += 1
+        old_day = d
+        exited = False
+        k = completed_index[i]
+        for value in (previous_rsi[i], current_rsi[i]):
+            if value is not None and (not math.isfinite(value) or not 0 <= value <= 100):
+                raise ValueError('bad RSI token')
+        if on:
+            reason = None
+            if not allowed[i]:
+                reason = 'seat_exit'
+            elif session-anchor >= timer:
+                reason = 'timer_exit'
+            elif first:
+                if current_rsi[i] is None:
+                    raise NeededUnitRefusal('rsi_exit_unknown', i,
+                                            {'completed_index': k, 'anchor_session': anchor})
+                if current_rsi[i] >= 50:
+                    reason = 'rsi_exit'
+            if reason:
+                on = False
+                exited = True
+                events.append((i, reason))
+        if first and k >= 0 and k not in used:
+            used.add(k)
+            prev, now = previous_rsi[i], current_rsi[i]
+            crossing = prev is not None and now is not None and prev >= threshold and now < threshold
+            if not on and not exited and crossing and allowed[i] and entry_gate[i] is not None and bool(entry_gate[i]):
+                on = True
+                anchor = session
+                events.append((i, 'entry'))
+            elif crossing:
+                events.append((i, 'discard'))
+        out[i] = on
+    return out, events
+
+
+def native_book(signals, mult, choices, allowed):
+    signals = booleans(signals)
+    allowed = booleans(allowed)
+    mult = np.asarray(mult, np.float64)
+    if signals.ndim != 2 or signals.shape[1] != 17 or allowed.shape != signals.shape or mult.shape != signals.shape:
+        raise ValueError('global17 book shape')
+    if not np.isfinite(mult).all() or not np.isin(mult, [.5, 1.]).all() or len(choices) != len(signals):
+        raise ValueError('phase multipliers')
+    out = np.zeros(signals.shape, np.float64)
+    for i, choice in enumerate(choices):
+        if len(choice) > 3 or len(set(choice)) != len(choice) or any(type(j) not in (int, np.int64) or j < 0 or j >= 17 for j in choice):
+            raise ValueError('one shared monthly top3')
+        live = [j for j in choice if signals[i, j] and allowed[i, j]]
+        for j in live:
+            out[i, j] = min(17 / len(live), 8.5) * signals[i, j] * mult[i, j]
+    return out
+
+
+def native_affine(first, second, alpha, fixture_endpoint=False):
+    a, b = np.asarray(first, np.float64), np.asarray(second, np.float64)
+    if a.shape != b.shape or not np.isfinite(a).all() or not np.isfinite(b).all() or (a < 0).any() or (b < 0).any():
+        raise ValueError('finite nonnegative native books')
+    if a.ndim != 2 or a.shape[1] != 17:
+        raise ValueError('global17 native shape')
+    for book in (a, b):
+        if (book/17 > .5+1e-9).any() or (book.sum(axis=1)/17 > 1+1e-9).any():
+            raise ValueError('individual native book cap')
+    if not 0 <= alpha <= 1:
+        raise ValueError('alpha')
+    if alpha in (0, 1):
+        if not fixture_endpoint:
+            raise ValueError('endpoints are fixtures, not trials')
+        return (a if alpha == 0 else b).copy()
+    delta = np.subtract(b, a)
+    weighted = np.multiply(np.float64(alpha), delta)
+    result = np.add(a, weighted)
+    if result.ndim != 2 or result.shape[1] != 17 or (result/17 > .5+1e-9).any() or (result.sum(axis=1)/17 > 1+1e-9).any():
+        raise ValueError('actual desired cap')
+    if np.any(np.sum((a != 0) | (b != 0), axis=1) > 3):
+        raise ValueError('shared top3 union, never47A union6')
+    return result
+
+
+def descriptors():
+    points = [('A', a, r) for a in (1, 2) for r in (0, 1)]
+    points += [('B', l, r) for l in (10, 20) for r in (3, 5)]
+    points += [('C', l, q) for l in (2, 3) for q in (10, 20)]
+    return [(f, a, b, suffix) for suffix in ('dv', 'raw') for f, a, b in points]
+
+
+def neighbours(point):
+    f, a, b, suffix = point
+    return [p for p in descriptors() if p[0] == f and p[3] == suffix and ((p[1] != a) + (p[2] != b)) == 1]
+
+
+def scientific_completion(terminal_by_point):
+    """Independent expectation only, not a producer ledger/API adapter.
+
+    A 'blocked' label is insufficient: own bounded reconstruction must confirm
+    actual neededness. Unfinished/unrelated failure forbids selection/append.
+    """
+    points = descriptors()
+    if set(terminal_by_point) != set(points):
+        raise ValueError('all24 actual terminal points required')
+    completed = set()
+    for point in points:
+        status, own_confirmed = terminal_by_point[point]
+        if status == 'completed':
+            if own_confirmed is not None:
+                raise ValueError('completed is not a refusal')
+            completed.add(point)
+        elif status == 'blocked':
+            if type(own_confirmed) is not bool or not own_confirmed:
+                raise ValueError('unconfirmed own neededness, audit FAIL')
+        else:
+            raise ValueError('unfinished or unrelated failure, no choice/append')
+    eligible = {f: all(p in completed for p in points if p[0] == f) for f in ('A','B','C')}
+    return {'distinct_started': 24, 'real_rows': len(completed),
+            'blocked': 24-len(completed), 'all8_family_complete': eligible}

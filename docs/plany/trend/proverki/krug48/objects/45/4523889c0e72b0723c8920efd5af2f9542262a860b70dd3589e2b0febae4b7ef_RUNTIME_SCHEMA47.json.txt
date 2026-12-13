@@ -1,0 +1,76 @@
+{
+  "kind": "SOURCE_SCHEMA_ONLY_NOT_ACTUAL_MANIFEST",
+  "parent_HEAD": "2404f5bd7566927bffd0c6aeec4713caa2b5bc1f",
+  "stage_roots": {
+    "smoke": "/tmp/trend47_smoke",
+    "controls": "/tmp/trend47_controls",
+    "run24": "/tmp/trend47_run"
+  },
+  "derived_directory": "STAGE_ROOT/docs/plany/trend/cel",
+  "runtime_manifest_future_path": "/tmp/trend47_runtime_prepare/MANIFEST.json",
+  "MF_required": {
+    "frozen": "absolute path -> SHA256",
+    "precount_input_stat_after": "absolute input path -> size/mtime_ns/ctime_ns/inode/device",
+    "precount_bounded_frames": "absolute input path -> bounded returned-frame SHA256",
+    "source47_FILES_sha256": "exact final producer source manifest SHA",
+    "source47_patch_sha256": "exact final producer patch SHA",
+    "declared_descriptors": "24 unique names in exact published 12dv+12raw order",
+    "runtime_source_directory": "/tmp/trend47_runtime_prepare",
+    "producer_source_directory": "/tmp/trend47_impl",
+    "refusal_provenance_fields": [
+      "reason"
+    ],
+    "cap47": 127,
+    "prefix_rows": 2625,
+    "maximum_after_rows": 2649,
+    "baseline_attempts": 2705,
+    "prefix_sha256": "exact bytes SHA256 of old registry2625 prefix"
+  },
+  "terminal_state.json": {
+    "stage": "smoke|controls|run24",
+    "completed": "genuine bool engineering-stage result, NOT 24 financial successes",
+    "frozen_before_after_exact": "genuine bool",
+    "runtime_manifest_sha256": "MF byte SHA256",
+    "source47_patch_sha256": "producer source patch SHA256",
+    "attempt_census": "UNION distinct started and registry47; exact count or unknown/lower bound"
+  },
+  "result.json_run24": {
+    "stage": "run24",
+    "rows": "Nsuccess",
+    "cap47": 127,
+    "source_unchanged": true,
+    "market_fingerprint_unchanged": true,
+    "unit_policy": "44.1-pairwise-used-scalar-v1",
+    "declared24": 24,
+    "started24": 24,
+    "completed_points": "Nsuccess",
+    "valid_rows": "Nsuccess",
+    "blocked_count": "24-Nsuccess",
+    "native_outcome": "same JSON object as native_outcome47.json"
+  },
+  "native_outcome47.json": {
+    "kind": "NATIVE47_PARTIAL_FAMILY_OUTCOME",
+    "declared24": 24,
+    "started24": 24,
+    "terminal24": 24,
+    "completed_points": "Nsuccess",
+    "valid_rows": "Nsuccess",
+    "blocked_count": "24-Nsuccess",
+    "completed_names": "ordered actual completed names",
+    "blocked_names": "ordered actual blocked names",
+    "blocked_points": "[{name,refusal:{code,needed:true,evidence}}]",
+    "native24_or_partial": "name -> {path:absolute derived native daily.parquet,sha256}",
+    "refusals": "name -> decoded recorded refusal (not independently proved)",
+    "family_eligibility": "fam -> {names:exact8,all8_completed:bool,eligibility_state,selection_allowed:bool,missing_completed:list}",
+    "source_outcome_path": "absolute derived/outcomes47.json",
+    "source_outcome_sha256": "SHA256 of source outcomes bytes",
+    "terminal_census_path": "absolute derived/terminal_census47.json",
+    "terminal_census_sha256": "SHA256 of source unfinalized census bytes",
+    "independent_refusal_audit": "PENDING",
+    "stage_completed_is_not_24_financial_success": true
+  },
+  "independent_audit_required": "own states/bounded inputs reproduce neededness for every blocked name; native status label insufficient; unconfirmed refusal fails audit",
+  "actual_runtime_manifest_exists": false,
+  "actual_market_reads": 0,
+  "actual_model_calls": 0
+}

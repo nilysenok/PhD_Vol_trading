@@ -1,0 +1,15 @@
+{
+  "kind": "PURE_FIRST_CONSTANT_LEVEL_MEAN_ROUNDING_COUNTEREXAMPLE",
+  "source_sha256": "7dde387f09b7aa820e2e7f2316976d2c9a4c872e473584fd4ab470defa2a9f68",
+  "source_unchanged": true,
+  "closes": "60 identical binary64 values float(1.1)",
+  "L": 20,
+  "ratio": 3,
+  "computed_fast": 1.1000000000000003,
+  "computed_slow": 1.0999999999999999,
+  "raw_last_state": 1,
+  "mathematical_equal_means_initial_flat_expectation": 0,
+  "API_or_producer_implementation_used": false,
+  "market_reads_models_ROOT_writes": false,
+  "question": "Published constant/equality state contract vs algorithmic mean rounding; no source correction before parent clarification/GO."
+}

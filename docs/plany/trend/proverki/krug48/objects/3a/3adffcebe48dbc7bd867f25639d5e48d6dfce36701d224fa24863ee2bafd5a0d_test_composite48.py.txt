@@ -1,0 +1,152 @@
+"""Pure recovery metadata fixtures; fake native bytes, never market inputs."""
+import copy,json
+from pathlib import Path
+import pytest
+import composite48 as C
+
+def ev(n,status,run='new',source='c'*64):
+ return dict(time_utc='2020-01-01T00:00:00Z',run_id=run,sourceSHA=source,inputSHA='b'*64,point_name=n,status=status,reason='',mode='razrabotka_full17_close_next')
+def physical():
+ nn=C.names();old=[r for n in nn[:8] for r in (ev(n,'started','old','a'*64),ev(n,'completed','old','a'*64))]+[ev(nn[8],'started','old','a'*64)]
+ new=[r for n in nn[8:] for r in (ev(n,'started'),ev(n,'completed'))]
+ return old,new,nn
+
+def test_original_failed_attempt_is_preserved_and_counted_not_native():
+ old,new,nn=physical();before=copy.deepcopy(old);c,f,r=C.ledger_pair(old,new,nn)
+ assert old==before and len(old)==17 and old[-1]['status']=='started'
+ assert c['actual_started_events']==25 and c['actual_started_distinct']==24 and c['canonical_total_attempts']==2754 and c['events']==49
+ assert c['original_unfinished']==[['old',nn[8]]] and c['remaining_unfinished']==[] and all(x['complete8'] for x in f.values())
+
+@pytest.mark.parametrize('bad',['fake8prefix','repair9','truncate','same_run','changed_input','out_of_order','fabricated_registry'])
+def test_physical_mutants_fail(bad):
+ old,new,nn=physical()
+ if bad=='fake8prefix':new=[ev(nn[0],'started'),ev(nn[0],'completed')]+new
+ if bad=='repair9':old.append(ev(nn[8],'completed','old','a'*64))
+ if bad=='truncate':new=new[:-1]
+ if bad=='same_run':
+  for x in new:x['run_id']='old'
+ if bad=='changed_input':
+  for x in new:x['inputSHA']='d'*64
+ if bad=='out_of_order':new[:4]=new[2:4]+new[:2]
+ if bad=='fabricated_registry':nn=nn[:-1]
+ with pytest.raises(ValueError):C.ledger_pair(old,new,nn)
+
+def test_partial_prefix_counts_actual_starts_not_projected25():
+ old,new,nn=physical();c,f,r=C.ledger_pair(old,new[:1],nn[:8],final=False)
+ assert c['actual_started_events']==10 and c['actual_started_distinct']==9 and c['canonical_total_attempts']==2739 and c['composite_closed'] is False
+ assert not any(v['complete8'] for v in f.values())
+
+def put(p,obj):
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,sort_keys=True) if isinstance(obj,(dict,list)) else obj);return p
+
+def pointer(p):return dict(path=str(p),sha256=C.sha(p))
+@pytest.fixture
+def plan(tmp_path,monkeypatch):
+ # Scope: synthetic sources and scientific manifest JSON, no native financial parser.
+ oldroot=tmp_path/'old';curroot=tmp_path/'cur';cel=tmp_path/'OUT';cel.mkdir()
+ shared=put(tmp_path/'shared.py','unchanged ancestor synthetic')
+ bases=['cel_grid48.py','cel_bd.py','cel_cmdlate.py','cel_sel25.py','cel_vorota.py','cel_wrt.py','cel_sel48.py','cel_run48.py','cel_select48.py','cel_cmd48.py','cel_doc48.py']
+ source=[];ffs=[]
+ for root,bs in ((oldroot,bases),(curroot,bases+['cel_resume48.py'])):
+  pp=[put(root/b,('approved ratio' if b=='cel_sel48.py' and root==curroot else 'old RSI' if b=='cel_sel48.py' else 'synthetic '+b)) for b in bs]
+  fs={str(p):C.sha(p) for p in pp};fs[str(shared)]=C.sha(shared)
+  source.append(put(root/'scientific.json',dict(version='44.1',files=fs)))
+  ffs.append(put(root/'FILES.json',dict(rows=[dict(path=p.name,source=str(p),before=None,after=C.sha(p),lines=1) for p in pp])))
+ inp=dict(version='44.1',mode='razrabotka_full17_close_next',market_state_sha256='1'*64,report_rate_sha256='2'*64,accepted_svod_sha256='3'*64)
+ ips=[put(root/'inputs.json',inp) for root in (oldroot,curroot)]
+ sel=C.sha(curroot/'cel_sel48.py');peer=put(tmp_path/'peer.json',dict(status='PASS_NARROW_POSTDATA_RSI_EVAL_ORDER_SOURCE_ONLY',prefix8_A_B_code_invariance=True,new_sel48_sha256=sel))
+ monkeypatch.setattr(C,'SEL_SHA',sel);monkeypatch.setattr(C,'RSI_PEER',peer);monkeypatch.setattr(C,'RSI_PEER_SHA',C.sha(peer))
+ frozen={**json.loads(source[0].read_text())['files'],str(ffs[0]):C.sha(ffs[0])};aliases={};canon={}
+ for i in range(14):
+  logical=tmp_path/f'canonical{i}.md';snap=put(tmp_path/'sealed'/f'doc{i}.md',f'old canonical {i}');put(logical,f'new canonical {i}')
+  aliases[str(logical)]=str(snap);canon[str(logical)]=dict(snapshot=str(snap),sha256=C.sha(snap),was_in_MF50db_frozen=True);frozen[str(logical)]=C.sha(snap)
+ ref=put(cel/C.BASE/'daily.parquet','fake old close control')
+ mf=put(tmp_path/'oldMF.json',dict(frozen=frozen,control_series_sha256={C.BASE:C.sha(ref)}))
+ term=put(tmp_path/'oldTerminal.json',dict(completed=False,frozen_before_after_exact=True,runtime_manifest_sha256=C.sha(mf)))
+ old,new,nn=physical();ledger=put(tmp_path/'oldLedger.jsonl',''.join(json.dumps(r)+'\n' for r in old))
+ natives={};reused={}
+ for n in nn[:8]:
+  orig=put(tmp_path/'oldnative'/n/'daily.parquet','fake-native-'+n);now=put(cel/n/'daily.parquet',orig.read_text());natives[n]=dict(path=str(orig),sha256=C.sha(orig),bytes=orig.stat().st_size);reused[n]=pointer(now)
+ seal=put(tmp_path/'seal.json',dict(kind='ORIGINAL_FAILED48_ENGINEERING_METADATA_SEAL_NOT_RESUME_GO',original_MF_path=str(mf),original_MF_sha256=C.sha(mf),old_terminal_path=str(term),old_terminal_sha256=C.sha(term),old_terminal_completed=False,old_terminal_frozen_at_failure=True,ledger_path=str(ledger),ledger_sha256=C.sha(ledger),events=17,actual_started_events=9,completed_unique_names=nn[:8],failed_pending_ninth=nn[8],blocked_unit=0,saved_native8=natives,canonical_before_changes=canon,baseline_attempts=2729,actual_attempts_after_failure=2738,remaining_order=nn[8:],remaining_declared_names=16,attempts_if_remaining16_all_started=2754,actual_start_events_if_finished=25,unique_names_if_finished=24))
+ p=dict(version='recovery48-plan-v1',protocol_sha256=C.PROTOCOL,science_sha256=C.SCIENCE,original=dict(seal=pointer(seal),source_manifest=pointer(source[0]),input_manifest=pointer(ips[0]),source_files=pointer(ffs[0]),impl_root=str(oldroot)),current=dict(source_manifest=pointer(source[1]),input_manifest=pointer(ips[1]),source_files=pointer(ffs[1]),impl_root=str(curroot)),reused_native=reused,reference=pointer(ref),aliases=aliases)
+ pp=put(tmp_path/'plan.json',p);return pp,p,cel
+
+def test_physical_plan_all_proofs_and_changed_canonical_aliases(plan):
+ pp,p,cel=plan;got,seal,sources=C.plan_proof(pp,C.sha(pp),cel)
+ assert len(got['reused_native'])==8 and len(seal['canonical_before_changes'])==14
+
+@pytest.mark.parametrize('bad',['alias','reuse','input','shared','sel','peer','missing_snapshot'])
+def test_plan_mutant_fails(plan,bad):
+ pp,p,cel=plan
+ if bad=='alias':p['aliases'][next(iter(p['aliases']))]=str(put(cel/'wrong.json','wrong'))
+ elif bad=='reuse':Path(next(iter(p['reused_native'].values()))['path']).write_text('changed')
+ elif bad=='input':
+  path=Path(p['current']['input_manifest']['path']);v=json.loads(path.read_text());v['accepted_svod_sha256']='4'*64;put(path,v);p['current']['input_manifest']=pointer(path)
+ elif bad=='shared':put(pp.parent/'shared.py','changed ancestor')
+ elif bad=='sel':put(pp.parent/'cur/cel_sel48.py','unapproved correction')
+ elif bad=='peer':put(C.RSI_PEER,{'status':'fake'})
+ else:Path(next(iter(p['aliases'].values()))).unlink()
+ put(pp,p)
+ with pytest.raises((ValueError,FileNotFoundError)):C.plan_proof(pp,C.sha(pp),cel)
+
+@pytest.fixture
+def completed(plan):
+ pp,p,cel=plan;old,new,nn=physical()
+ for phase,rr in [('original',old),('current',new)]:
+  for r in rr:r['sourceSHA']=p[phase]['source_manifest']['sha256'];r['inputSHA']=p[phase]['input_manifest']['sha256']
+ seal=json.loads(Path(p['original']['seal']['path']).read_text());oldp=Path(seal['ledger_path']);put(oldp,''.join(json.dumps(r)+'\n' for r in old));seal['ledger_sha256']=C.sha(oldp)
+ put(Path(p['original']['seal']['path']),seal);p['original']['seal']=pointer(Path(p['original']['seal']['path']));put(pp,p)
+ newp=put(cel/'attempts48_resumed.jsonl',''.join(json.dumps(r)+'\n' for r in new))
+ line=dict(recovery_plan_path=str(pp),recovery_plan_sha256=C.sha(pp),reused_names=nn[:8],remaining_names=nn[8:])
+ for phase,rr,path in [('original',old,oldp),('current',new,newp)]:line[phase]=dict(ledger_path=str(path),ledger_sha256=C.sha(path),**{k:rr[0][k] for k in ('run_id','sourceSHA','inputSHA')})
+ natives={}
+ for n in nn:
+  path=cel/n/'daily.parquet'
+  if n not in nn[:8]:put(path,'fake-native-'+n)
+  natives[n]={**pointer(path),'origin':'original' if n in nn[:8] else 'resumed'}
+ families={f:dict(status='complete',completed_names=[n for n,ff,*_ in C.catalogue() if f==ff],blocked_names=[]) for f in ('G48A','G48B','G48C')}
+ failed={k:old[-1][k] for k in ('run_id','sourceSHA','inputSHA')};failed['name']=nn[8]
+ out=dict(version=C.VERSION,completed=True,declared24=24,started24=24,actual_started_events=25,completed_points=24,valid_rows=24,completed_names=nn,distinct_started_names=nn,blocked_points=[],family_eligibility=families,science_sha256=C.SCIENCE,addendum_sha256=C.ADDENDUM,original_failed_attempts=[failed],lineage=line,native_proof=natives,proof_aliases=p['aliases'])
+ put(cel/'outcomes48.json',out);cc={k:v for k,v in out.items() if k!='completed'};cc['status']='TERMINAL_CENSUS_UNFINALIZED';put(cel/'terminal_census48.json',cc)
+ native=dict(kind='RECOVERED_NATIVE48_COMPOSITE_OUTCOME',independent_refusal_audit='PENDING',stage_completed_is_not_24_financial_success=True,old_terminal_completed=False,declared24=24,actual_started_events=25,completed_points=24,valid_rows=24,distinct_started_names=nn,completed_names=nn,blocked_points=[],original_failed_attempts=[failed],reused_names=nn[:8],resumed_names=nn[8:],native24_or_partial=natives,source_outcome_path=str(cel/'outcomes48.json'),source_outcome_sha256=C.sha(cel/'outcomes48.json'),terminal_census_path=str(cel/'terminal_census48.json'),terminal_census_sha256=C.sha(cel/'terminal_census48.json'),original_ledger=pointer(oldp),resumed_ledger=pointer(newp),recovery_plan=pointer(pp),family_eligibility={f:dict(names=v['completed_names'],all8_completed=True,eligibility_state='complete',selection_allowed=True,missing_completed=[]) for f,v in families.items()})
+ return cel,out,native
+
+def test_source_and_runtime_saved_binding_real_entrypoints(completed):
+ import outcome48
+ cel,out,native=completed;v=outcome48.read(cel,C.names(),C.ADDENDUM)
+ assert v['composite'] is True and v['census']['actual_started_events']==25
+ assert C.native_bind(native,cel,C.names(),v,out)
+
+@pytest.mark.parametrize('bad',['invent_single_source','erase_failed','wrong_native_origin','counter24','census_completed','runtime_ownpass'])
+def test_composite_binding_mutants(completed,bad):
+ cel,out,native=completed
+ if bad=='invent_single_source':out['sourceSHA']='a'*64
+ if bad=='erase_failed':out['original_failed_attempts']=[]
+ if bad=='wrong_native_origin':out['native_proof'][C.names()[0]]['origin']='resumed'
+ if bad=='counter24':out['actual_started_events']=24
+ if bad=='census_completed':
+  p=cel/'terminal_census48.json';v=json.loads(p.read_text());v['completed']=True;put(p,v)
+ if bad=='runtime_ownpass':native['independent_refusal_audit']='PASS'
+ put(cel/'outcomes48.json',out)
+ with pytest.raises(ValueError):
+  v=C.load(cel,C.names(),C.ADDENDUM);C.native_bind(native,cel,C.names(),v,out)
+
+def test_typed_blocked_family_is_unknown_not_zero_or_an_own_proof(completed):
+ cel,out,native=completed;n=C.names()[-1];path=Path(out['lineage']['current']['ledger_path']);rr=C.rows(path)
+ record=dict(code='ma_exit_unknown',needed=True,evidence=dict(ticker='SBER',bar_index=1,decision_key=1,decision_day='2020-01-02',was_holding=True,comparison_unknown=True,comparison=dict(decision_day='2020-01-02',include_current=True,used_left_days=['2020-01-01'],used_right_days=['2020-01-02'],valid=[False])))
+ rr[-1]['status']='blocked_unit';rr[-1]['reason']=json.dumps(record);put(path,''.join(json.dumps(r)+'\n' for r in rr))
+ out['lineage']['current']['ledger_sha256']=C.sha(path);out['completed_names']=C.names()[:-1];out['completed_points']=out['valid_rows']=23;out['blocked_points']=[dict(name=n,refusal=record)];out['native_proof'].pop(n);(cel/n/'daily.parquet').unlink()
+ out['family_eligibility']['G48C']=dict(status='UNKNOWN/unit-incomplete',completed_names=[nn for nn,f,*_ in C.catalogue() if f=='G48C' and nn!=n],blocked_names=[n])
+ put(cel/'outcomes48.json',out);cc={k:v for k,v in out.items() if k!='completed'};cc['status']='TERMINAL_CENSUS_UNFINALIZED';put(cel/'terminal_census48.json',cc)
+ v=C.load(cel,C.names()[:-1],C.ADDENDUM)
+ assert v['families']['G48C']['complete8'] is False and v['recorded_refusals'][n]==record
+ assert v['census']['actual_started_events']==25 and v['census']['completed_distinct']==23
+ # Recognition is metadata only; existing numeric driver still must independently reproduce it.
+ assert native['independent_refusal_audit']=='PENDING'
+
+@pytest.mark.parametrize('bad',[['2020-01-01T00:00:00.000000001'],['2020-01-01T00:00:01'],['2021-12-31'],['2020-01-02','2020-01-01'],['2020-01-01','2020-01-01'],['2020-01-01T00:00:00+00:00']])
+def test_exact_daily_clock_no_cast_or_timezone_truncation(bad):
+ with pytest.raises(ValueError):C.daily_clocks(bad)
+
+def test_daily_origin_warmup_is_not_evaluation_lower_bound():
+ assert C.daily_clocks(['2010-01-01','2015-01-05','2021-12-30'])

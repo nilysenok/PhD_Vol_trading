@@ -1,0 +1,208 @@
+if __name__!='__recovery_authorized__':raise SystemExit('Use frozen runner.py with explicit GO')
+import sys,os,shutil,hashlib,json,copy
+from pathlib import Path
+BASE=Path(stage_base).resolve();REPO=Path('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend')
+SRC=REPO/'docs/plany/trend/cel'
+OUT=BASE/'docs/plany/trend/cel'
+OVERS=[manifest['producer_source_directory']]
+os.environ['NUMBA_CACHE_DIR']=str(BASE/'numba_cache');os.environ['MPLCONFIGDIR']=str(BASE/'mplcache')
+sys.dont_write_bytecode=True
+class Prioritized(list):
+    def insert(self,index,item):
+        super().insert(index,item)
+        for item in OVERS:
+            while item in self:self.remove(item)
+        for item in reversed(OVERS):super().insert(0,item)
+sys.path=Prioritized([*OVERS,str(REPO/'scripts/trend'),*sys.path])
+sealed=set()
+def safe(path):
+    if isinstance(path,(str,bytes,os.PathLike)):
+        p=Path(os.fsdecode(path)).resolve()
+        if p!=BASE and BASE not in p.parents: raise PermissionError('write outside isolated48: '+str(p))
+        if p in sealed: raise PermissionError('write to immutable old series: '+str(p))
+def audit(event,args):
+    if event=='open':
+        path,mode,flags=args
+        if (mode and any(c in mode for c in 'wax+')) or (flags and flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND)):safe(path)
+    if event in ('os.mkdir','os.remove','os.rmdir'):safe(args[0])
+    if event in ('os.rename','os.replace','os.link','os.symlink'):safe(args[0]);safe(args[1])
+sys.addaudithook(audit)
+import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
+real_read=pd.read_parquet
+def stable_stat(path):
+    v=Path(path).stat();return (v.st_size,v.st_mtime_ns,v.st_ctime_ns,v.st_ino,v.st_dev)
+allowed_parquet={str(Path(p).resolve()) for p in (REPO/'moex_volatility/results/final/strategies/data/ohlcv_hourly_full.parquet',)}
+def bounded(path,*args,**kw):
+    p=Path(path).resolve();original_projection=None
+    if 'vorota' in p.parts:raise PermissionError('gate input forbidden')
+    if p.name=='daily.parquet':
+        if not p.is_relative_to(OUT):raise PermissionError('Only isolated saved-development series may be loaded')
+        kw['filters']=[('date','<',pd.Timestamp('2021-12-31'))]
+        if 'columns' in kw and kw['columns'] is not None:
+            projection=kw['columns']
+            if args or not isinstance(projection,(list,tuple)) or not projection or any(not isinstance(c,str) or not c for c in projection) or len(set(projection))!=len(projection):raise ValueError('Unsupported derived saved-data projection')
+            original_projection=list(projection)
+            kw['columns']=original_projection+(['date'] if 'date' not in original_projection else [])
+    elif str(p) not in allowed_parquet:raise PermissionError('Unexpected market input '+str(p))
+    allow_filters(kw.get('filters'))
+    stat_before=stable_stat(p)
+    frame=real_read(path,*args,**kw)
+    if stable_stat(p)!=stat_before:raise RuntimeError('Source stat changed while reading')
+    found_clock=False
+    for key in ('date','datetime','begin'):
+        if key in frame:
+            found_clock=True
+            dates=pd.to_datetime(frame[key])
+            if dates.isna().any() or (dates>=pd.Timestamp('2021-12-31')).any():raise ValueError('Reader returned missing/future timestamp')
+    if not found_clock:raise ValueError('Reader returned no explicit supported clock')
+    if str(p) in manifest['precount_bounded_frames']:
+        digest=hashlib.sha256(pd.util.hash_pandas_object(frame,index=True).values.tobytes()).hexdigest()
+        if digest!=manifest['precount_bounded_frames'][str(p)]:raise RuntimeError('Bounded data differs from accepted pre-count')
+    with (BASE/'reads.jsonl').open('a') as f:f.write(json.dumps({'path':str(p),'filters':str(kw['filters']),'rows':len(frame),'bounded_frame_sha256':hashlib.sha256(pd.util.hash_pandas_object(frame,index=True).values.tobytes()).hexdigest()})+'\n')
+    return frame.loc[:,original_projection] if original_projection is not None else frame
+pd.read_parquet=bounded
+real_write=pq.write_table
+def guarded_write(table,where,*args,**kw):safe(where);return real_write(table,where,*args,**kw)
+pq.write_table=guarded_write
+import cel_grid48 as G
+import cel_grid38 as G38
+import cel_grid42 as G42
+import cel_run as R
+import cel_run48 as RUN
+import cel_cmd48 as CMD
+import cel_doc48 as DOC
+import cel_select48 as PICK
+import cel_cmd7 as C7
+import cel_run9 as R9
+import cel_run13 as R13
+import cel_metr as M
+import cel_dannye as D
+import cel_sel48 as S
+import cel_sel25 as S25
+import cel_unit44 as U
+import cel_sel18 as S18
+import cel_resume48 as REC
+import cel_run24 as R24
+def no_gate(*a,**k):raise PermissionError('gate is disabled')
+D.gate=no_gate
+allowed_parquet.update(str(Path(p).resolve()) for p in (D.HOURLY,D.IMOEX,D.RATE_MACRO))
+for modname,mod in list(sys.modules.items()):
+    if not modname.startswith('cel_'):continue
+    for key,value in list(vars(mod).items()):
+        if isinstance(value,Path):
+            try:rel=value.relative_to(REPO/'docs/plany/trend')
+            except ValueError:continue
+            setattr(mod,key,BASE/'docs/plany/trend'/rel)
+(BASE/'prelaunch.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+(BASE/'unit_acceptance.json').write_text(json.dumps(acceptance,ensure_ascii=False,indent=2))
+OUT.mkdir(parents=True,exist_ok=True)
+
+def file_sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def pinned(ref):
+    p=Path(ref['path']).resolve()
+    if file_sha(p)!=ref['sha256']:raise RuntimeError('Pinned evidence changed: '+str(p))
+    return p
+seal=json.loads(pinned(manifest['original_failure_seal']).read_text())
+oldmf=json.loads(pinned(manifest['original_runtime_manifest']).read_text())
+names=manifest['declared_descriptors']
+assert names==[p.name for p in G.krug48()] and len(names)==24
+assert names[:8]==manifest['reused_names'] and names[8:]==manifest['remaining_names']
+assert BASE==Path('/tmp/trend48_resumed').resolve() and OUT.resolve().is_relative_to(BASE)
+snapshot=(SRC/'reestr.csv').read_bytes()
+assert hashlib.sha256(snapshot).hexdigest()==manifest['prefix_sha256']
+(OUT/'reestr.csv').write_bytes(snapshot)
+previous=R.read_reestr_all(OUT/'reestr.csv');assert len(previous)==2649 and not (previous.krug==48).any()
+copy_refs={n:seal['saved_native8'][n] for n in names[:8]}
+copy_refs.update({n:{'path':str(SRC/n/'daily.parquet'),'sha256':h} for n,h in oldmf['control_series_sha256'].items()})
+for n,ref in copy_refs.items():
+    source=pinned(ref);dest=(OUT/n/'daily.parquet').resolve()
+    if not dest.is_relative_to(OUT.resolve()) or source==dest:raise PermissionError('Isolated saved copy resolve-containment')
+    dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(source.read_bytes())
+    if file_sha(dest)!=ref['sha256']:raise RuntimeError('Saved copy bytes changed')
+    sealed.add(dest)
+control=CMD.measure_control();(OUT/'control48.json').write_text(json.dumps(control,indent=2))
+print('LOAD unchanged bounded TRAIN,8 saved monetary pairs remain sealed',flush=True)
+mk,rate=C7.market7();bundle=R9.Bundle(mk)
+expected_input=json.loads(pinned(manifest['original_scientific_input']).read_text())
+assert RUN.input_state48(bundle,rate)==expected_input
+import importlib.util
+spec=importlib.util.spec_from_file_location('recovery48_money_guard',Path(manifest['runtime_source_directory'])/'recovery_guard.py')
+GG=importlib.util.module_from_spec(spec);spec.loader.exec_module(GG)
+ledger_file=OUT/'attempts48_resumed.jsonl'
+def pending():
+    if not ledger_file.exists():return None
+    rows=RUN._ledger_rows48(ledger_file.read_text())
+    return rows[-1]['point_name'] if rows and rows[-1]['status']=='started' else None
+guard=GG.RecoveryMoneyGuard(names[:8],names[8:],OUT,pending)
+guard.install(R13,R,M,RUN)
+with guard.legacy_warmup():
+    for legacy_name in (G.CONTROL,G.CONTROL[:-3]):
+        legacy_pt=G.all_by_name48()[legacy_name]
+        market,cache=R24.market_of(bundle,legacy_pt)
+        S.wp_series48(market,None,cache)
+assert RUN.input_state48(bundle,rate)==expected_input
+ledger=RUN.development_ledger48(bundle,rate,ledger_file,'recovery48-remaining16-1')
+assert json.loads(ledger.inputs.read_text())==expected_input
+plan={'version':'recovery48-plan-v1','protocol_sha256':manifest['protocol_sha256'],'science_sha256':G.SCIENCE_SHA,
+      'original':{'seal':manifest['original_failure_seal'],'source_manifest':manifest['original_scientific_source'],
+                  'input_manifest':manifest['original_scientific_input'],'source_files':manifest['original_producer_FILES'],
+                  'impl_root':manifest['original_producer_directory']},
+      'current':{'source_manifest':{'path':str(ledger.source),'sha256':ledger.sourceSHA},
+                 'input_manifest':{'path':str(ledger.inputs),'sha256':ledger.inputSHA},
+                 'source_files':{'path':str(Path(manifest['producer_source_directory'])/'FILES.json'),'sha256':manifest['source48_FILES_sha256']},
+                 'impl_root':manifest['producer_source_directory']},
+      'reused_native':{n:{'path':str(OUT/n/'daily.parquet'),'sha256':seal['saved_native8'][n]['sha256']} for n in names[:8]},
+      'reference':{'path':str(OUT/G.CONTROL/'daily.parquet'),'sha256':oldmf['control_series_sha256'][G.CONTROL]},
+      'aliases':manifest['old_proof_aliases']}
+planpath=OUT/'recovery_plan48.json';planpath.write_text(json.dumps(plan,indent=2)+'\n')
+REC.validate_plan48(planpath)
+def same_pass_sink(point,wc,wn):
+    RUN.validate_native48(wc,wn)
+    R.save_series(OUT/point.name/'daily.parquet',wc,wn)
+new,stats,selection=REC.resume_krug48(bundle,rate,previous,control['wr_orig'],recovery_plan=planpath,ledger=ledger,series_sink=same_pass_sink)
+assert RUN.input_state48(bundle,rate)==expected_input
+status=json.loads(RUN.OUTCOMES48.read_text());RUN.validate_saved_outcomes48(status,list(new.name))
+assert guard.models==names[8:] and guard.reuse_evaluations==names[:8] and not guard.denied
+assert guard.saved==[n for n in status['completed_names'] if n not in names[:8]]
+for n in names[:8]:assert file_sha(OUT/n/'daily.parquet')==seal['saved_native8'][n]['sha256']
+RUN.VOL48.write_text(json.dumps(stats,ensure_ascii=False,indent=1,sort_keys=True,allow_nan=False))
+RUN.SELECTION48.write_text(selection.to_csv(index=False,float_format='%.17g'))
+CMD.append48(new,OUT/'reestr.csv',snapshot)
+full=R.read_reestr_all(OUT/'reestr.csv');assert len(full)==2649+len(new) and (OUT/'reestr.csv').read_bytes().startswith(snapshot)
+DOC.DOC48.write_text(DOC.build(full,outcomes=status))
+bad=CMD.check_reestr48(previous,new)+CMD.check_selection48(new)+CMD.check_doc48(full)
+assert not bad,bad
+spec=importlib.util.spec_from_file_location('recovery48_counter',Path(manifest['runtime_source_directory'])/'composite_counter.py')
+CC=importlib.util.module_from_spec(spec);spec.loader.exec_module(CC)
+counts=CC.census(manifest['original_failure_seal']['path'],manifest['original_failure_seal']['sha256'],ledger_file,names)
+assert counts['integrity'] and counts['actual_started_events']==25 and counts['total_attempts']==2754 and counts['all16_terminal']
+native={'kind':'RECOVERED_NATIVE48_COMPOSITE_OUTCOME','declared24':24,'actual_started_events':25,'distinct_started_names':names,
+        'reused_names':names[:8],'resumed_names':names[8:],'completed_points':len(new),'valid_rows':len(new),
+        'blocked_points':status['blocked_points'],'completed_names':status['completed_names'],
+        'native24_or_partial':status['native_proof'],'family_eligibility':{},'original_failed_attempts':status['original_failed_attempts'],
+        'original_ledger':{'path':seal['ledger_path'],'sha256':seal['ledger_sha256']},'resumed_ledger':{'path':str(ledger_file),'sha256':file_sha(ledger_file)},
+        'recovery_plan':{'path':str(planpath),'sha256':file_sha(planpath)},'source_outcome_path':str(RUN.OUTCOMES48),'source_outcome_sha256':file_sha(RUN.OUTCOMES48),
+        'terminal_census_path':str(RUN.CENSUS48),'terminal_census_sha256':file_sha(RUN.CENSUS48),
+        'independent_refusal_audit':'PENDING','stage_completed_is_not_24_financial_success':True,'old_terminal_completed':False}
+for fam in ('G48A','G48B','G48C'):
+    fn=G.family_nodes(fam);eight=fn+[n[:-3] for n in fn];done=all(n in status['completed_names'] for n in eight)
+    native['family_eligibility'][fam]={'names':eight,'all8_completed':done,'eligibility_state':'COMPLETE_FOR_UNCHANGED_ADMISSION' if done else 'UNKNOWN_UNIT_INCOMPLETE','selection_allowed':done,'missing_completed':[n for n in eight if n not in status['completed_names']]}
+(BASE/'native_outcome48.json').write_text(json.dumps(native,indent=2)+'\n')
+# Only physically unavailable incomplete-family K can become JSON null.
+records=selection.to_dict(orient='records')
+for row in records:
+    for key,value in row.items():
+        if isinstance(value,float) and not np.isfinite(value):
+            if key in ('K_k','K_orig_k') and np.isnan(value) and row['family_eligibility']=='UNKNOWN/unit-incomplete':row[key]=None
+            else:raise ValueError('Nonfinite selected field '+key)
+named,none,dropped=PICK.select48(selection)
+summary={'kind':'RECOVERED_NATIVE48_RESUME','stage':'resume48','rows':len(new),'cap48':127,'unit_policy':U.VERSION,
+         'source_unchanged':True,'market_fingerprint_unchanged':True,'original_evidence_exact':True,'declared24':24,
+         'reused_native_count':8,'resumed_model_calls':len(guard.models),'actual_started_events':25,'distinct_started_names':names,
+         'actual_total_attempts':2754,'completed_points':len(new),'valid_rows':len(new),'blocked_count':len(status['blocked_points']),
+         'native_outcome':native,'no_recalculated_old8':True,'guard_receipt':guard.receipt(),'control':control,
+         'selection':records,'named':named,'none':none,'dropped':dropped}
+(BASE/'result.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+print('RECOVERY ENGINEERING COMPLETE; STOP before independent financial audit',flush=True)

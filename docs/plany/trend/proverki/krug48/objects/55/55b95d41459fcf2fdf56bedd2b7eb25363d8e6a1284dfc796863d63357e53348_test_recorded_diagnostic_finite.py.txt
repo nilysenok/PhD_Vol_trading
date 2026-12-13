@@ -1,0 +1,25 @@
+import ast,sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import pytest
+sys.path.insert(0,'/tmp/trend48_admit')
+import legacy_K48 as K
+
+@pytest.mark.parametrize('bad',[float('nan'),float('inf')])
+def test_exact_saved_diagnostic_block_rejects_nonfinite_recorded_measure(bad):
+    tree=ast.parse(Path('/tmp/trend48_admit/saved48.py').read_text())
+    audit=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='audit')
+    start=next(i for i,n in enumerate(audit.body) if isinstance(n,ast.ImportFrom) and n.module=='legacy_K48')
+    end=next(i for i in range(start,len(audit.body)) if isinstance(audit.body[i],ast.If) and 'standard K diagnostics mismatch' in ast.unparse(audit.body[i]))
+    block=ast.Module(body=audit.body[start:end+1],type_ignores=[])
+    points=[]
+    for x in (1,2):
+        for y in (0,1):
+            points.append(dict(name=f'n{x}{y}',family='G48A',x=x,y=y,suffix='+dv',metrics={'full':dict(sharpe=1.,ret252=16.,dd=-20.,orig17=60.,active=65.,calendar_income_legacy=16.)}))
+    graph=K.graph_values(points,{'G48A':True})
+    own=pd.DataFrame([dict(name=p['name'],**graph[p['name']],**{k:K.r10(v) for k,v in K.point_measures(p['metrics']['full']).items()}) for p in points])
+    own.loc[0,'mera']=bad
+    env=dict(details=points,outcome={'families':{'G48A':{'complete8':True}}},own=own,side=pd.DataFrame(),error=0.,np=np)
+    with pytest.raises(ValueError):
+        exec(compile(ast.fix_missing_locations(block),'<exact_saved_diagnostic_block>','exec'),env)

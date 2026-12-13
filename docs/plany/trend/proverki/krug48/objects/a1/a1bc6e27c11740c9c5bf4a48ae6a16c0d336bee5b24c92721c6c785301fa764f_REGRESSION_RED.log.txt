@@ -1,0 +1,163 @@
+..FF..FF.FF..F.FFF                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_constant_initial_flat[10-3-123.45] ____________________
+
+value = 123.45, fast = 10, ratio = 3
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40630>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40630> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([123.45, 123.45, 123.45, 123.45, 123.45, 123.45, 123.45, 123.45,\n       123.45, 123.45, 123.45, 123.45, 123.45, ...123.45, 123.45, 123.45, 123.45, 123.45, 123.45, 123.45, 123.45,\n       123.45, 123.45, 123.45, 123.45, 123.45, 123.45]), 10, 3, <function test_constant_initial_flat.<locals>.<lambda> at 0x1064b89d0>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+_____________________ test_constant_initial_flat[10-5-0.1] _____________________
+
+value = 0.1, fast = 10, ratio = 5
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40810>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40810> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,..., 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]), 10, 5, <function test_constant_initial_flat.<locals>.<lambda> at 0x106ca3160>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+_____________________ test_constant_initial_flat[20-3-0.1] _____________________
+
+value = 0.1, fast = 20, ratio = 3
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40a50>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40a50> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,...       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]), 20, 3, <function test_constant_initial_flat.<locals>.<lambda> at 0x106ca30d0>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+_____________________ test_constant_initial_flat[20-3-1.1] _____________________
+
+value = 1.1, fast = 20, ratio = 3
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40c30>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40c30> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,...       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1]), 20, 3, <function test_constant_initial_flat.<locals>.<lambda> at 0x106ca3040>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+_____________________ test_constant_initial_flat[20-5-0.1] _____________________
+
+value = 0.1, fast = 20, ratio = 5
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40f30>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40f30> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,...  0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,\n       0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]), 20, 5, <function test_constant_initial_flat.<locals>.<lambda> at 0x106ca33a0>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+_____________________ test_constant_initial_flat[20-5-1.1] _____________________
+
+value = 1.1, fast = 20, ratio = 5
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    @pytest.mark.parametrize('fast,ratio',[(10,3),(10,5),(20,3),(20,5)])
+    def test_constant_initial_flat(value,fast,ratio):
+        c=np.full(fast*ratio,value)
+>       assert not S.moving_average_phase(c,fast,ratio,lambda i,ids:np.ones(len(ids),bool)).any()
+E       assert not np.True_
+E        +  where np.True_ = <built-in method any of numpy.ndarray object at 0x106c40930>()
+E        +    where <built-in method any of numpy.ndarray object at 0x106c40930> = array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8).any
+E        +      where array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dtype=int8) = <function moving_average_phase at 0x106c1dd30>(array([1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,...  1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1]), 20, 5, <function test_constant_initial_flat.<locals>.<lambda> at 0x1064b89d0>)
+E        +        where <function moving_average_phase at 0x106c1dd30> = S.moving_average_phase
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:14: AssertionError
+__________________ test_constant200_is_not_strict_above[1.1] ___________________
+
+value = 1.1
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    def test_constant200_is_not_strict_above(value):
+>       assert S.above_sma(np.full(200,value),199,lambda ids,k:np.ones(len(ids),bool)) is False
+E       assert True is False
+E        +  where True = <function above_sma at 0x106c1dee0>(array([1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,...1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1]), 199, <function test_constant200_is_not_strict_above.<locals>.<lambda> at 0x106ca3040>)
+E        +    where <function above_sma at 0x106c1dee0> = S.above_sma
+E        +    and   array([1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,...1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1,\n       1.1, 1.1, 1.1, 1.1, 1.1]) = <function full at 0x10667f700>(200, 1.1)
+E        +      where <function full at 0x10667f700> = np.full
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:19: AssertionError
+_________ test_known_long_and_unknown_memory_survive_equal_window[0.1] _________
+
+value = 0.1
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    def test_known_long_and_unknown_memory_survive_equal_window(value):
+        n=60;c=np.r_[np.linspace(value/2,value,n),np.full(n+1,value)]
+        assert S.moving_average_phase(c,20,3,lambda i,ids:np.ones(len(ids),bool))[-1]==1
+        c=np.full(n+1,value)
+>       assert S.moving_average_phase(c,20,3,lambda i,ids:np.full(len(ids),i!=n-1,bool))[-1]==S.UNKNOWN
+E       assert np.int8(1) == -1
+E        +  where -1 = S.UNKNOWN
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:27: AssertionError
+_________ test_known_long_and_unknown_memory_survive_equal_window[1.1] _________
+
+value = 1.1
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    def test_known_long_and_unknown_memory_survive_equal_window(value):
+        n=60;c=np.r_[np.linspace(value/2,value,n),np.full(n+1,value)]
+        assert S.moving_average_phase(c,20,3,lambda i,ids:np.ones(len(ids),bool))[-1]==1
+        c=np.full(n+1,value)
+>       assert S.moving_average_phase(c,20,3,lambda i,ids:np.full(len(ids),i!=n-1,bool))[-1]==S.UNKNOWN
+E       assert np.int8(1) == -1
+E        +  where -1 = S.UNKNOWN
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:27: AssertionError
+_______ test_known_long_and_unknown_memory_survive_equal_window[123.45] ________
+
+value = 123.45
+
+    @pytest.mark.parametrize('value',[.1,1.1,123.45])
+    def test_known_long_and_unknown_memory_survive_equal_window(value):
+        n=60;c=np.r_[np.linspace(value/2,value,n),np.full(n+1,value)]
+>       assert S.moving_average_phase(c,20,3,lambda i,ids:np.ones(len(ids),bool))[-1]==1
+E       assert np.int8(0) == 1
+
+/tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[10-3-123.45]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[10-5-0.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[20-3-0.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[20-3-1.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[20-5-0.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant_initial_flat[20-5-1.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_constant200_is_not_strict_above[1.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_known_long_and_unknown_memory_survive_equal_window[0.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_known_long_and_unknown_memory_survive_equal_window[1.1]
+FAILED ../../../../tmp/trend48_admit/constant_mean_review/test_constant_mean_regression.py::test_known_long_and_unknown_memory_survive_equal_window[123.45]
+10 failed, 8 passed in 0.05s

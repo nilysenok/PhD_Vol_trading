@@ -1,0 +1,29 @@
+# Old published K math read as specification, never imported
+
+Parent authorized read-only old helpers at git17227d1e08eccb29edaada66dbdf894aabf34c8a.
+Exact files, hashes, extracted functions and line numbers are in
+old_K_spec17227/READ_ONLY_SPEC.json; full sources are inert .py.txt files.
+No old K implementation or producer48 financial module is imported/executed.
+
+cel_metr.py:174--179 defines four relative deficits against the printed S4
+.92/14.8/-28/52.2; :182--184 takes their maximum; :205--207 takes the mean
+of point plus all neighbours. cel_run.py:35--43 uses rounded3 Sharpe and
+mean rounded per-paper annual252 return/DD/WR; :65--72 adds original K.
+cel_wrt.py:30--36 excludes inactive papers only for wr_t, :48--56 replaces
+the WR deficit for mera_t; K_t averages its point/neighbours the same way.
+
+cel_run9.py:104--112 explicitly serializes earlier columns to10 significant
+digits BEFORE calendar fields. cel_kal.py:198--213 uses mean per-paper
+session count/252/7, ret_k=r10(r10(ret252)*factor), then mera_k=r10(max of
+serialized lag_sharpe, fresh calendar-return gap, serialized lag_dd and
+serialized active-WR gap). K_k is r10(mean of these rounded point measures).
+
+Important existing specificity: with unequal per-paper day counts, this legacy
+ret_k factor is not exactly sum of daily returns divided by7. The old module
+documents the IRAO10-day difference. The proved independent metric ancestor
+already preserves that serialization/factor. No retrospective correction or
+new annualization is introduced. Legacy_K48 independently implements diagnostic
+K/K_t/K_k; primary original17/calendar K_orig selection is unchanged.
+
+Complete all8 dv/raw family is required for every graph. Incomplete family
+keeps unavailable CSV-empty/JSON-null K, never drops an edge or substitutes0.

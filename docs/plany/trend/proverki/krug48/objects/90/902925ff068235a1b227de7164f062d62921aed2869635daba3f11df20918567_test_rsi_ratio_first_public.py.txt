@@ -1,0 +1,40 @@
+"""Public synthetic formula review only; no producer implementation or data."""
+import math
+import sys
+from pathlib import Path
+sys.path.insert(0,'/tmp/trend48_admit_rsi')
+import numpy as np
+import pytest
+import own48_states as OWN
+
+
+def ratio_first(gain,loss):
+    if not all(math.isfinite(v) and v>=0 for v in (gain,loss)):
+        raise ValueError('finite nonnegative sums')
+    if gain==loss==0:
+        return 50.
+    den=gain+loss
+    if not math.isfinite(den) or den<=0:
+        raise ValueError('finite positive denominator')
+    value=100.*(gain/den)
+    if not math.isfinite(value) or not 0<=value<=100:
+        raise ValueError('range remains mandatory')
+    return value
+
+
+def test_frozen_own03d4_public_increasing_fixture_exact_endpoint():
+    value=OWN.finite_rsi([1.,1.01,1.05],2,2,lambda l,r:np.ones(len(r),bool))
+    assert value==100.
+
+
+@pytest.mark.parametrize('gain,loss,expected',[(.048790164169432056,0.,100.),(0.,.048790164169432056,0.),(0.,0.,50.),(.02,.01,200/3)])
+def test_proposed_public_operator_preserves_endpoints_and_flat(gain,loss,expected):
+    assert math.isclose(ratio_first(gain,loss),expected,rel_tol=0,abs_tol=1e-14)
+
+
+def test_public_fixture_ratio_first_and_all_strict_guards():
+    c=np.array([1.,1.01,1.05]);r=np.log(c[1:]/c[:-1])
+    gain=float(np.maximum(r,0).sum());loss=float(np.maximum(-r,0).sum())
+    assert ratio_first(gain,loss)==100.
+    for pair in [(float('nan'),0.),(float('inf'),0.),(-1.,1.)]:
+        with pytest.raises(ValueError):ratio_first(*pair)

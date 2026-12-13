@@ -1,0 +1,9 @@
+{
+  "tool_chunk_id": "0d31e1",
+  "test": "test_runtime_engineering_enum_binds_separate_from_source_status",
+  "failed": 1,
+  "exit_code": 1,
+  "seconds": 0.25,
+  "message": "ValueError native all8 eligibility",
+  "separate_runtime23fake_passed": true
+}

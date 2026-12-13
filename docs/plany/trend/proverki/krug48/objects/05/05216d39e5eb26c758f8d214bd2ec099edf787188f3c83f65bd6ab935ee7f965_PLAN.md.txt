@@ -1,0 +1,88 @@
+# Runtime47: только исходный каркас
+
+Исходный публикационный HEAD: 49292a0cc34e1c590afbcb81b7405498852b6bc1.
+Явное дополнение опубликовано CLEAN2404f5bd7566927bffd0c6aeec4713caa2b5bc1f
+до изменения partial-handling и финансового счёта. PRE каркас022f сохранён
+побайтно в before_addendum_022f; новых финансовых запусков нет.
+SCIENCE239d и peer d8a остаются неизменными. История 127, реестр 2625,
+фактических попыток до круга 2705. Этот каталог не является допуском к счёту.
+MANIFEST.json отсутствует намеренно; MANIFEST.draft.json имеет два false.
+
+Взяты прежний последовательный launcher46 и доказанный исправленный bounded()
+из настоящего recovery46 (его происхождение записано в draft). Для собственных
+сохранённых daily.parquet проекция ['ticker'] расширяется date внутри чтения,
+проверяется строгая дата TRAIN и возвращается исходная проекция. У исходного
+рынка такого исключения нет. Arrow-предел обязателен в каждой ветви DNF;
+NaT, 31.12.2021 и позже, неизвестные пути и ворота отвергаются.
+
+Изменённый schema-only API47 прочитан после обоих новыхFIRST2182379a/9575ce
+и parentACK. Реализация производителя и математические модули не читались.
+Runtime привязан к API, но source peer/финальная фиксация пока отсутствуют. Независимые FIRST
+ожидания зафиксированы до чтения изменённогоAPI; следующий барьер source peer. Новый
+book-aware stats/sidecar должен быть согласован с производителем, а не
+заменён предположениями старого single-book R32. Список declared_descriptors
+в финальном manifest заполняется точным согласованным порядком 12dv+12raw.
+
+До финального freeze нужны:
+1. Фактические независимые FIRST-квитанции до чтения producer API; parent
+   source/tests/peer PASS с точными SHA, исправленные RED/GREEN.
+2. Согласованный API для смешанных книг, smoke/sidecar, native sink и ledger;
+   исходники/тесты всех владельцев заморожены. Опубликованное уточнение
+   unit-valid C02 и partial-family — вне неизменного body239d. Новые FIRST
+   pins относятся к чтению изменённогоAPI; старыйAPI уже читался после
+   исходногоFIRST. Перед обменом изменённымAPI нужны оба новых pins/parentACK.
+3. Реальные текущие source/control/prefix/cap SHA и input stat. Прежний MF04b
+   годится как принятый input stat/frame fingerprint, не как новая фиксация
+   source47. Нельзя импортировать старую неудачную missing-date реализацию.
+4. Реальные source/input/unit proofs и отдельный parent GO на каждую стадию.
+   Никаких фиктивных acceptance и никакого manifest runtime_ready=true сейчас.
+
+После freeze команды формы (SHA и acceptance только реальные):
+  python runner.py --go --smoke-only --manifest-sha MF_SHA --unit-acceptance SMOKE_JSON --unit-acceptance-sha SMOKE_SHA
+  python runner.py --go --controls-only --manifest-sha MF_SHA --unit-acceptance CONTROLS_JSON --unit-acceptance-sha CONTROLS_SHA --prior-receipt SMOKE_TERMINAL --prior-receipt-sha SHA
+  python runner.py --go --run24 --manifest-sha MF_SHA --unit-acceptance RUN24_JSON --unit-acceptance-sha RUN24_SHA --prior-receipt CONTROLS_TERMINAL --prior-receipt-sha SHA
+
+Smoke: 17 бумаг для общего ранга/выбора/капитала, деньги только IRAO, не новый
+полный вариант. Контроли: прежние S4X dv/raw, S3h, WPA252 dv/raw, C02dv,
+сопоставление close+next P/G/C/E/M/scale по сохранённым данным. Новые24:
+единственный native расчёт/сохранение каждого дескриптора, started до модели,
+completed только после save и input state. Только распознанный typed unit-refusal допускает
+продолжение остальных объявленных точек, иные ошибки abort. UNKNOWN/refusal не превращается
+в финансовый ноль или выдуманные 24 completed. Ошибка сохраняет отдельный
+false terminal, ledger, частичные серии и census; никакого слепого повтора.
+Счётчик = 2705 + UNION distinct ledger started и строк47 в реестре;
+при повреждении ledger точный счёт UNKNOWN, сохраняются нижняя граница/ошибка.
+Только штатный run24 с24started+24terminal дописывает Nsuccess реальных
+строк: итог2625+Nsuccess≤2649. Blocked не имеет fake native save. Для
+семейства обязательны все8completed (4dv+4raw), иначе eligibilityUNKNOWN/NONE.
+Полный граф и thresholds неизменны. Native labels не заменяют собственную
+проверку необходимости отказа; см. REFUSAL_AUDIT_SCHEMA.md. На посторонней
+ошибке нет финализации selection/append из частичного запуска.
+
+Все записи ограничены соответствующим новым TMP OUT, старые шесть рядов
+sealed. ROOT, исходные данные, текущие127 ворот остаются только для чтения.
+Все рыночные загрузки/модели запрещены на стадии этого каркаса.
+
+## Финальная metadata-фиксация: отдельный SOURCE builder
+
+freeze47.py — только stdlib, не импортирует стратегии/данные. На этой стадии
+его НЕ исполняли. Штатный runtime-code peer6077 не подтверждает ещё builder;
+нужен отдельный builder peer и реальное принятие обоих родителем.
+
+После этих доказательств родитель создаёт настоящий acceptance JSON по
+PARENT_ACCEPTANCE_SCHEMA.md и явно разрешает только metadata-фиксацию:
+  python3 /tmp/trend47_runtime_prepare/freeze47.py --go --parent-proof ACTUAL_PARENT_JSON --parent-proof-sha ACTUAL_PARENT_SHA
+
+Команда проверяет неизменные source358060/test605735/numeric1305/actual186
+и оба source peers, current2404, prefix2625/cap127. Принятые input stat и
+bounded-frame отпечатки наследуются ТОЧНО из MF04b; исходные OHLC/индекс/
+ставка/дивиденды/corporate payload не читаются и не хэшируются. Их actual
+stat повторяется перед/после; хэшируются только код/метаданные/шесть старых
+сохранённых TRAIN контролей. Финальный MANIFEST создаётся один раз; это
+не GO на smoke/controls/run24. Любое несовпадение — остановка, без retry.
+
+Уточнение области, явно принятое родителем: runtime наследует из MF04b
+ровно5 input stat записей и3 bounded-frame SHA. Число1246 относится к
+историческому full46 MF a217 и будущему полному набору47, не к этому
+runtime freeze. Прежние пять записей и тесты не ослабляются; фиктивные
+1246 записи не создаются, новые raw payload не читаются.
