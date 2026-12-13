@@ -1,5 +1,5 @@
 """Fresh49 genuine COPY mechanics. No model or raw-reader call at import."""
-import builtins,contextlib,hashlib,importlib,importlib.abc,importlib.util,io,json,os,pickle,shutil,subprocess,sys,tempfile
+import builtins,csv,contextlib,hashlib,importlib,importlib.abc,importlib.util,io,json,os,pickle,shutil,subprocess,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 CEL_REL=Path('docs/plany/trend/cel')
@@ -8,6 +8,7 @@ PUBLIC_RF_REL=Path('docs/plany/trend/a_itog/stavka_dissertacii.csv')
 PUBLIC_RF_SHA='6b220f114359893b50bd6e595f5ba1df8976d448998f999595f55d665dac06c7'
 ANCHOR_REL=Path('docs/plany/trend/a_sprav/baza/daily_positions.parquet')
 FACT_SOURCE_REL=Path('fastbt/rates/key_rate_cbr_vladelec.csv')
+T003_REL=Path('docs/plany/trend/chest/reestr.csv')
 ENGINE_REL=Path('moex_volatility/scripts/stage5c_extended_portfolio.py')
 ENGINE_SHA='7e0e37361819011cc078961bbc479719f2efbf28017d59bedd45d11008c50b27'
 COPY_CODE=frozenset(('tests/trend_copy48.py','tests/adapter_recovery48.py','tests/adapter48.py',
@@ -39,6 +40,16 @@ def regular(root,rel):
     return p
 
 
+def check_t003_registry(root,binding):
+    ref=binding.get('t003_registry',{})
+    if set(ref)!={'path','sha256'} or ref['path']!=str(T003_REL) or binding['files'].get(str(T003_REL))!=ref['sha256']:raise ValueError('explicit authentic T003 registry role required')
+    path=regular(root,T003_REL)
+    if sha(path)!=ref['sha256']:raise ValueError('historical T003 registry SHA drift')
+    with path.open(newline='') as handle:
+        rows=csv.reader(handle);header=next(rows,[]);count=sum(1 for _ in rows)
+    if count!=80 or not {'S3_sharpe','S4_sharpe'}.issubset(header):raise ValueError('historical T003 registry80/schema mismatch')
+
+
 def same_copy(source,target,expected):
     source=Path(source);target=Path(target)
     if source.is_symlink() or not source.is_file() or sha(source)!=expected:raise ValueError('genuine49 source proof drift')
@@ -57,7 +68,7 @@ def approved_file(rel):
     rel=Path(rel)
     if rel.is_absolute() or '..' in rel.parts:return False
     if rel.parts[:3]==('scripts','trend',rel.name):return rel.suffix=='.py'
-    if rel in (PUBLIC_RF_REL,ENGINE_REL) or str(rel) in COPY_CODE:return True
+    if rel in (PUBLIC_RF_REL,ENGINE_REL,T003_REL) or str(rel) in COPY_CODE:return True
     if rel.parts[:3]!=('docs','plany','trend'):return False
     if rel.is_relative_to(CEL_REL):return True  # DERIVED CEL, never ROOT/data/raw.
     if rel.is_relative_to(Path('docs/plany/trend/proverki')):return True
@@ -228,6 +239,7 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     import pyarrow.parquet as pq
     import pyarrow.dataset as ds
     root=Path(root).resolve();candidate=Path(candidate).resolve()
+    if import_names is None and ('macro_rf' in binding or 't003_registry' in binding):check_t003_registry(root,binding)
     allowed={regular(root,r).resolve() for r in binding['files']}
     code={regular(root,r).resolve() for r in (*scope['protected383'],*scope['current_files'])}
     copied={candidate/p.relative_to(root) for p in allowed|code}

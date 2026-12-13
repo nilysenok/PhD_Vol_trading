@@ -1,0 +1,42 @@
+{
+  "ROOT_genuine_fifth_RAW_models": false,
+  "expected_pure_cases": 121,
+  "external": {
+    "/tmp/trend49_dsr_context_closure/FINAL_REVIEW.json": "91931ab72dfd3224db7006c0d6c27766f12123f27d36bef9a76c37e477a3070a",
+    "/tmp/trend49_dsr_copy_first_rev1/AUTHENTIC_REGISTRY_METADATA.json": "9a3101415d6f6bdfea8d60200e5b4151d8074605029dbc906202914f581692c3",
+    "/tmp/trend49_dsr_copy_first_rev1/FIRST.json": "d91889c63ee4b7009544ec330f4d30de3b1c3a61ea866feae52314d2fc8747cd",
+    "/tmp/trend49_dsr_copy_first_rev1/test_t003_copy_first.py": "82c5fafdee19e2cecce736f1acbd796fbfda5fb324f0f82a2f1dc3c4829f6ce0",
+    "/tmp/trend49_generated_io_first/test_generated_io_first.py": "1e3a2023e121a3abbb78c01c599408420613a49c361b5e577a814ef0c6c0adab",
+    "/tmp/trend49_genuine_code_first_rev1/test_declared_code_first.py": "0a89f220a0c9cbe0f8cfdbbaf39fd6d4d3aac0974aaf6d78c989b00f8e74e4bf",
+    "/tmp/trend49_genuine_source_rev5/SOURCE_MANIFEST.json": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376"
+  },
+  "files": {
+    "API_T003_COPY.md": "7729b349602786486e4aba29970d5b35332a5e76b6a6a9904730fc021869d49c",
+    "CHECK121.txt": "cb94d76691ef1847acdb2be1ff8e5c606050b87cfa49d513c3019ed0b0d539ad",
+    "REVISION_LINEAGE.json": "b058a175f7b07622a265bd6ec93c3b1388ba95f4e687fe0a7b8ae69deee3bd9a",
+    "SOURCE_PLAN.json": "f767c604867d6e11b6beb16b307ef41a9c7b95591e44f94419234da84fb1b60e",
+    "check_source.py": "5a03710f6064094a273ba48678201c5bfea2686225b1b4f08f113e04b53cad2f",
+    "prepare_anchor49.py": "860992e62aac497d6d432be15adaf1430afb4feac84200d248d824bc6ca9b395",
+    "pure_checks.py": "130a3c7e5f9debd49a82e8319ec0409dcb9a56158c6f3e7f09fb23541573e763",
+    "static_io_closure.py": "e50c26cce77eb2a6bcdb9120cf90b266d78f5a1da81b8305bf72662bee6fe82d",
+    "test_complete_generated_io.py": "5b27893443ef862b8c22d19bdff8bdda22d9ba834aa0c7585da93d375a7cfbe8",
+    "test_extra_copy_io_retarget.py": "68f75b92687957d2cd127489e44380a835abd373070175dc8b34685312cee611",
+    "test_global_rates.py": "d96a1cc2de7bf9f7a8c21c6989db199836419a676a0ed24aa7247ba1a46d32ad",
+    "test_handle_identity.py": "6f4487b845683706cfd084c00297ef25e6015edb7f6be06480ef56a024540a66",
+    "test_peer_failed_write_retarget.py": "dc4b7c2b1f18426b78d6cb73d73e8c589941e8eacd6c66bb2482b54f2ece4f6f",
+    "test_peer_preopened_retarget.py": "3f1015e7d7afaf76ed1a70010d33525322eca9eaac675b117849e2608cf2885b",
+    "test_t003_metadata_guard.py": "4b50a08f115c54d5066979929f8547cd7581c869920431b9d2d407de4a5f6c0c",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/genuine49.py": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04"
+  },
+  "kind": "GENUINE49_SOURCE_REV6_T003_METADATA_COPY_ONLY",
+  "new_ROOT_CODE_changes": [
+    "tests/trend49/genuine49.py"
+  ],
+  "new_direct_integrity_pairs": 4,
+  "old_FIRST_cases": 7,
+  "old_actual_cases": 110,
+  "old_global_provider_and_financial394_node_unchanged": true,
+  "production_registry": "authentic existing derived9693, never synthetic replacement"
+}

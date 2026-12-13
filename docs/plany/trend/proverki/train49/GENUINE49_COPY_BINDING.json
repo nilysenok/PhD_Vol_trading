@@ -1691,6 +1691,7 @@
     "docs/plany/trend/cel/vyvody_krug7.md": "2480c68904657fd6cd0d06bbce6fcd679ef10343dd9fbb37163cec73aed4c98a",
     "docs/plany/trend/cel/vyvody_krug8.md": "ab03abb88aec1ab0cc3e095fbe31f387090170f161afc7ec0e98c3e8e5294d8b",
     "docs/plany/trend/cel/vyvody_krug9.md": "6a0a0ca595453d97631344ba1e615c48f9b638f7c9a8d6127ff91447e2fb8205",
+    "docs/plany/trend/chest/reestr.csv": "9693ba45182df242ef27aedd4c17370844e91455e009c39739ff9ed71b52147b",
     "docs/plany/trend/proverki/krug48/current_metadata/before_ce45/cel_resume48.py.txt": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc",
     "docs/plany/trend/proverki/krug48/objects/00/0014644bd2a517a261321062409c5a0720042e4e4141f2d6d70cdcc07b65545b_test_gl3v_t2s4_pit.py.txt": "0014644bd2a517a261321062409c5a0720042e4e4141f2d6d70cdcc07b65545b",
     "docs/plany/trend/proverki/krug48/objects/00/001d3c94e0ccdc2221327206f500435d09bacc87f9d9b9978b9063559b649385_test_gl3v_r13_hp.py.txt": "001d3c94e0ccdc2221327206f500435d09bacc87f9d9b9978b9063559b649385",
@@ -4958,12 +4959,14 @@
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV2.json": "fff333adc60055b7f66b3a3ccf612a97056dcf64eb3645381c8d39c572323237",
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV4.json": "c6763a4bc83872fdbe3e70c549ea80ec05fae296e16f3836977f048937bb1efb",
     "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV5.json": "29ac6ae8fef0efa70b3308121e53e446b5e674c0f0eab1cb22300ac75d7d015e",
+    "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV6.json": "bcece8342d61d1c3db9d353834e9cc8c89f35c747901680a41086fb04f8a0fe5",
     "docs/plany/trend/proverki/train49/COPY_CONTEXT49_DATA.json": "5fd947210bc10fd342a21d272a5f78fa6cb75134fbec53112e5eeac2c21a3de6",
     "docs/plany/trend/proverki/train49/FROZEN_ARCHIVE_CONTENTS.json": "ae15516fe43e14d0a45945ada0bd631e16d64de618a3da91c0ca3692fd2ef1de",
     "docs/plany/trend/proverki/train49/FROZEN_RUNTIME49_PROOF.tar.gz": "2b87b8d7e5d7da0e02a807c9388cdd1ed39d16a457139bffb4abcfbf2d008d7d",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_CODE_REV2.json": "f31099c81b2b5fdf05f718fea253a04c387e1cfdbd5bb52ba7f47857990df563",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_GLOBAL_RATE_REV5.json": "d444446eaf9a6758fd18af70528a36cf9e6e8a8b862450e50a474b41303d586c",
     "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_SUCCESSFUL_IO_REV4.json": "78cf192a8bbebfb23700e0295ed5e937ac4ab6cd446c2d56256593c25215c303",
+    "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_T003_REV6.json": "69c714ae160950808b652e42412ea61d9f65404a10d4da435ec37ed7e1c39729",
     "docs/plany/trend/proverki/train49/INPUTS.json": "29549ee797b5b87009c4d241cd35841127fa8d6325fba1119257b3b2d070484f",
     "docs/plany/trend/proverki/train49/MARKET_FINGERPRINT.json": "53f5f7fcb4d2bd906f5a39051e5f5b970fa5968eb14f1af8d556c78df43a61d4",
     "docs/plany/trend/proverki/train49/NATIVE_OUTCOME.json": "6b4fbd273d0932a822cbb924cabba3779353a548bfe200a22c500f4e900733c4",
@@ -5004,6 +5007,11 @@
     "docs/plany/trend/proverki/train49/stage_audit/AUDIT.json": "17761f294dcf941f04725ef0afe18cfcc369d35cbbe6bff00d232187967d515a",
     "docs/plany/trend/proverki/train49/stage_audit/FINAL_REVIEW.json": "08591f438f6901a85dbe38133df82f88d8f41bf897d23e08739c29b63dae64fb",
     "docs/plany/trend/proverki/train49/stage_audit/audit_stages49.py.txt": "5791f4b44e962b03bec156ef31f1c103bd6f4cc885eba4bb57a0eb6d7dc0b313",
+    "docs/plany/trend/proverki/train49/t003/AUTHENTIC_REGISTRY_METADATA.json": "9a3101415d6f6bdfea8d60200e5b4151d8074605029dbc906202914f581692c3",
+    "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_A_REV6.json": "3497195f9084b28395ac441b7e05b13d5b640701f2b9d9e5fc5d2ac0ca132568",
+    "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_D_REV6.json": "48ed51943241c57bfdebd3e198480eabcb7b316181b4cd1079431f9f19b5e273",
+    "docs/plany/trend/proverki/train49/t003/SOURCE_PURE_REV6.json": "4944339acdbbf1b0e9e36db583fbf1be792198fb966be7bd54c26fe35c33db10",
+    "docs/plany/trend/proverki/train49/t003/SOURCE_REV6.json": "98d4906f400dea4f8f5d7141ea6c8710b6dffec16b8a7f210880bc638901c993",
     "moex_volatility/scripts/stage5c_extended_portfolio.py": "7e0e37361819011cc078961bbc479719f2efbf28017d59bedd45d11008c50b27",
     "scripts/trend/cel_grid48.py": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
     "scripts/trend/cel_sel48.py": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
@@ -5012,7 +5020,7 @@
     "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
     "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
     "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
-    "tests/trend49/genuine49.py": "a697420074a87fd1a5a27eaca83638750f7830e182212f5ab72bf5169c8298aa",
+    "tests/trend49/genuine49.py": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
     "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
     "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
     "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
@@ -5073,6 +5081,14 @@
       "path": "docs/plany/trend/proverki/train49/PARENT_GO.json",
       "sha256": "8e9c15b23820c44c55aab60f8a2ff4e52d9039f3338e3e9821d802e2a439d160"
     },
+    "/private/tmp/trend49_dsr_copy_first_rev1/AUTHENTIC_REGISTRY_METADATA.json": {
+      "path": "docs/plany/trend/proverki/train49/t003/AUTHENTIC_REGISTRY_METADATA.json",
+      "sha256": "9a3101415d6f6bdfea8d60200e5b4151d8074605029dbc906202914f581692c3"
+    },
+    "/private/tmp/trend49_dsr_copy_source_peer/rev6/FINAL_REVIEW.json": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_A_REV6.json",
+      "sha256": "3497195f9084b28395ac441b7e05b13d5b640701f2b9d9e5fc5d2ac0ca132568"
+    },
     "/private/tmp/trend49_genuine_inputs_actual/DATA_ONLY_RECEIPT.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_inputs/DATA_ONLY_RECEIPT.json",
       "sha256": "487651a4fdddfd1999d6856269689f7f9ffd2862f9b17e38bd48d5943f78bad5"
@@ -5105,6 +5121,10 @@
       "path": "docs/plany/trend/proverki/train49/genuine_macro/SOURCE_PEER_D_REV5.json",
       "sha256": "d680eb99c1d32c6b9a353e9ee200b5a3bd6a8598ef24ea10cf912da421024bf7"
     },
+    "/private/tmp/trend49_genuine_source_peer/rev6/FINAL_REVIEW.json": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_D_REV6.json",
+      "sha256": "48ed51943241c57bfdebd3e198480eabcb7b316181b4cd1079431f9f19b5e273"
+    },
     "/private/tmp/trend49_genuine_source_rev5/SOURCE_MANIFEST.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_macro/SOURCE_REV5.json",
       "sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376"
@@ -5112,6 +5132,14 @@
     "/private/tmp/trend49_genuine_source_rev5/runs/83dae87a10ee431f9b8dad67b5262fba/ACTUAL_RECEIPT.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_macro/SOURCE_PURE_REV5.json",
       "sha256": "668b11d9b775dab084f42504e5bcb403f8460060c63616ad1d19c258ca9415af"
+    },
+    "/private/tmp/trend49_genuine_source_rev6/SOURCE_MANIFEST.json": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_REV6.json",
+      "sha256": "98d4906f400dea4f8f5d7141ea6c8710b6dffec16b8a7f210880bc638901c993"
+    },
+    "/private/tmp/trend49_genuine_source_rev6/runs/04b063bee646476fb1d2497de82a8d93/ACTUAL_RECEIPT.json": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PURE_REV6.json",
+      "sha256": "4944339acdbbf1b0e9e36db583fbf1be792198fb966be7bd54c26fe35c33db10"
     },
     "/private/tmp/trend49_global_rate_source_peer/actual_data/FINAL_REVIEW.json": {
       "path": "docs/plany/trend/proverki/train49/genuine_macro/DATA_METADATA_PEER.json",
@@ -6379,15 +6407,41 @@
     "scripts/trend/sharpe_pech_lib.py": "57d0ebd2d9f68e7fc096b3a4e4ac234018f29e641acce6e1f8dbdebf285b8e25"
   },
   "status": "PARENT_ACCEPTED_ACTUAL_TRAIN49",
+  "t003_copy_proofs": {
+    "METADATA": {
+      "path": "docs/plany/trend/proverki/train49/t003/AUTHENTIC_REGISTRY_METADATA.json",
+      "sha256": "9a3101415d6f6bdfea8d60200e5b4151d8074605029dbc906202914f581692c3"
+    },
+    "SOURCE": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_REV6.json",
+      "sha256": "98d4906f400dea4f8f5d7141ea6c8710b6dffec16b8a7f210880bc638901c993"
+    },
+    "SOURCE_PEER_A": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_A_REV6.json",
+      "sha256": "3497195f9084b28395ac441b7e05b13d5b640701f2b9d9e5fc5d2ac0ca132568"
+    },
+    "SOURCE_PEER_D": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PEER_D_REV6.json",
+      "sha256": "48ed51943241c57bfdebd3e198480eabcb7b316181b4cd1079431f9f19b5e273"
+    },
+    "SOURCE_PURE": {
+      "path": "docs/plany/trend/proverki/train49/t003/SOURCE_PURE_REV6.json",
+      "sha256": "4944339acdbbf1b0e9e36db583fbf1be792198fb966be7bd54c26fe35c33db10"
+    }
+  },
+  "t003_registry": {
+    "path": "docs/plany/trend/chest/reestr.csv",
+    "sha256": "9693ba45182df242ef27aedd4c17370844e91455e009c39739ff9ed71b52147b"
+  },
   "test_code_transport": {
-    "meaning": "global factual-rate closed reference IO only; financial394/node/old scientific roles unchanged; no fourth genuine authorization",
+    "meaning": "exact authentic historical T003 registry closure only; financial394/node/DSR/render formulas unchanged; fifth genuine requires owner exception",
     "original_binding": {
-      "path": "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_GLOBAL_RATE_REV5.json",
-      "sha256": "d444446eaf9a6758fd18af70528a36cf9e6e8a8b862450e50a474b41303d586c"
+      "path": "docs/plany/trend/proverki/train49/GENUINE49_COPY_BINDING_BEFORE_T003_REV6.json",
+      "sha256": "69c714ae160950808b652e42412ea61d9f65404a10d4da435ec37ed7e1c39729"
     },
     "roster": {
-      "path": "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV5.json",
-      "sha256": "29ac6ae8fef0efa70b3308121e53e446b5e674c0f0eab1cb22300ac75d7d015e"
+      "path": "docs/plany/trend/proverki/train49/COPY_CODE_ROSTER_REV6.json",
+      "sha256": "bcece8342d61d1c3db9d353834e9cc8c89f35c747901680a41086fb04f8a0fe5"
     }
   },
   "train_rf": {

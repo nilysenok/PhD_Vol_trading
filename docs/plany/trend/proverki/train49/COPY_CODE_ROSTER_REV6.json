@@ -1,0 +1,40 @@
+{
+  "SOURCE_manifest_sha256": "98d4906f400dea4f8f5d7141ea6c8710b6dffec16b8a7f210880bc638901c993",
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "a697420074a87fd1a5a27eaca83638750f7830e182212f5ab72bf5169c8298aa",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "financial_source394_changed": false,
+  "fourth_failure_receipt_sha256": "c2c15ebfa9b0c4b662c81a191e070e62eecddad57e6771a9fcc10348b59d17f3",
+  "kind": "GENUINE49_TEST_CODE_ROLE_ROSTER_REV6_EXACT_T003_COPY",
+  "old_global_rates49_changed": false,
+  "original_genuine_node_changed": false,
+  "physical_before_SOURCE_manifest_sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376",
+  "required_existing": {
+    "columns": 33,
+    "path": "docs/plany/trend/chest/reestr.csv",
+    "rows": 80,
+    "sha256": "9693ba45182df242ef27aedd4c17370844e91455e009c39739ff9ed71b52147b"
+  },
+  "scope": "one authentic derived registry/COPY metadata role; no DSR/renderer/counter80 changes or invented production rows; no fifth GO",
+  "source_peer_A_sha256": "3497195f9084b28395ac441b7e05b13d5b640701f2b9d9e5fc5d2ac0ca132568",
+  "source_peer_D_sha256": "48ed51943241c57bfdebd3e198480eabcb7b316181b4cd1079431f9f19b5e273"
+}

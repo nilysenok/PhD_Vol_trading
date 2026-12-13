@@ -1,0 +1,34 @@
+{
+  "SOURCE": {
+    "path": "/tmp/trend49_genuine_source_rev6/SOURCE_MANIFEST.json",
+    "sha256": "98d4906f400dea4f8f5d7141ea6c8710b6dffec16b8a7f210880bc638901c993"
+  },
+  "actual_RAW_models_ROOTwrites_genuine": false,
+  "actual_SOURCE_check_exit": 0,
+  "all_SRC_external_financial394_pins_exact": true,
+  "exact_approved_T003_path_and_countguard_only": true,
+  "helper_lines": 489,
+  "helper_sha256": "cb8accfd4bc75be7fbf646c95780094d7dcec9889e9149f11d21a099c8ccde86",
+  "kind": "T003_EXACT_DERIVED_COPY_REV6_FINAL_INDEPENDENT_SOURCE_REVIEW",
+  "limits": [
+    "Four actual genuine runs used literal three restarts. This review does not authorize a fifth or change the exhausted budget.",
+    "Parent may present concrete reviewed repair for owner exception; actual extra-run authorization must be explicit.",
+    "Binding transport and parent checks remain required before any actual application."
+  ],
+  "node_DSR_counter_renderer_rates_preparer_assertions_unchanged": true,
+  "old_110_plus_same7_FIRST_and_4_count_role_pairs": true,
+  "own_log_sha256": "26a500db9a18a152f8a31cedaf056520aed8520d1129c512233aea99fed4041b",
+  "own_pure_passed": 121,
+  "own_seconds": 7.74,
+  "production_registry_metrics_inspected_or_calculated": false,
+  "required_production_opaque_registry_sha256": "9693ba45182df242ef27aedd4c17370844e91455e009c39739ff9ed71b52147b",
+  "reviewed_scope": [
+    "one exact chest/reestr.csv named authenticated derived role; no prefix allowance/unlisted autocopy",
+    "regular source/target and exact namedSHA; no generated or overwritten production80 substitute",
+    "before financial imports validate role/hash/count80 and S3/S4 schema;79/81/missing-role reject",
+    "unchanged CL.read_reestr origin and DSR/counter/render functions consume authentic copied registry",
+    "only one future helper CODE row; derived binding append/archival transport still separately reviewed",
+    "all original financial394/node/provider8f/old110 and four-run failures remain immutable"
+  ],
+  "verdict": "PASS_SOURCE_ONLY_NOT_FIFTH_OR_OWNER_EXCEPTION"
+}
