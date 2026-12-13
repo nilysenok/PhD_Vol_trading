@@ -1,0 +1,45 @@
+{
+  "SOURCE_manifest": {
+    "path": "/tmp/trend49_genuine_source_rev5/SOURCE_MANIFEST.json",
+    "sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376"
+  },
+  "actual_third_failed_genuine": {
+    "path": "/tmp/trend49_genuine_binding_prepare/actual_genuine_runs/143d12cd7cde49c1a876c8d99437e05d/ACTUAL_GENUINE_PROCESS.json",
+    "sha256": "37c22c51cb9cd7970d32b7269331feb51d62d09131aab87371435be97a2180f9"
+  },
+  "actual_train_terminal": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/train49/TERMINAL.json",
+    "sha256": "2fc2fd6e7852db5a7b639868261afbdaf64fd8fa5f3b1ef2d9be78644347bfd2"
+  },
+  "authorized_by": "/root",
+  "authorized_operation": "genuine49_macro_data_prep_only",
+  "financial_ROOT_SCOPE": {
+    "path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/source49/ROOT_SCOPE.json",
+    "sha256": "1ff60a234b0f75bd0a994c8d3ed933ab953f07f9a0c3ed211b035e3ebd9024ca"
+  },
+  "macro_STAT": {
+    "ctime_ns": 1796377097745643708,
+    "device": 16777232,
+    "inode": 208459073,
+    "mtime_ns": 1796377097745643708,
+    "size": 30165
+  },
+  "macro_source": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/moex_discovery/data/external/macro/raw/key_rate_cbr.parquet",
+  "models": 0,
+  "original_payload_sha256": null,
+  "outputs": {
+    "provenance": "/tmp/trend49_genuine_macro_inputs_actual/macro_closed_through_2026-02-03.provenance.json",
+    "snapshot": "/tmp/trend49_genuine_macro_inputs_actual/macro_closed_through_2026-02-03.json"
+  },
+  "physical_encoded_future_pages": "UNKNOWN; materialized strictdate upper only",
+  "preparer_source_sha256": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+  "scope": "Bounded factualMACRO rate-only reference through03Feb2026 for existing saved-doc validation; no stock price bars, new49MAINpricing/selection, heldout, models, ROOT/runtimeMF/registry mutation or fourthgenuine. Full source prefix; originalSTATonly/noRAWpayloadSHA.",
+  "source_review": {
+    "path": "/tmp/trend49_global_rate_source_peer/rev5/FINAL_REVIEW.json",
+    "sha256": "0341f94254d5fd296612bc9d8a37b44dfbfbbbcca79546169b91d7b1aeb5e80e"
+  },
+  "status": "PASS",
+  "strict_upper": "2026-02-04",
+  "unsigned_draft_sha256": "2799022bb049c95b46599728ff0223b5f072af093a45df4f6d7dc7fc77647eed",
+  "parent_SOURCE_CHECK": "21798exit0/64b101110PASS7.48;4cd8acsourcePASS"
+}

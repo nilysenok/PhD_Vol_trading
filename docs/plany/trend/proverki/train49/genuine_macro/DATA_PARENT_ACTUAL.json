@@ -1,0 +1,33 @@
+{
+  "kind": "PARENT_ACTUAL_GENUINE_REFERENCE_MACRO_DATA_PREP_V1",
+  "status": "PASS_DATA_ONLY_NOT_GENUINE",
+  "authorized_by": "/root",
+  "actual_exit_code": 0,
+  "actual_exec_chunk": "64f1e0",
+  "ROOT_HEAD": "c2185037d2377f6938b60e87f1eb427775ccc237",
+  "parent_GO": {
+    "path": "/tmp/trend49_GENUINE_MACRO_DATA_PARENT_GO.json",
+    "sha256": "a521919108b22fa0b5c0c5a388adc845110f65c0c174f61a42adedf076569568"
+  },
+  "SOURCE_sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376",
+  "snapshot": {
+    "path": "/private/tmp/trend49_genuine_macro_inputs_actual/macro_closed_through_2026-02-03.json",
+    "sha256": "e23f4922ded3bdce9d1993dfcd2031175c04610357ccfa549d9bf7507d37212e"
+  },
+  "provenance": {
+    "path": "/tmp/trend49_genuine_macro_inputs_actual/macro_closed_through_2026-02-03.provenance.json",
+    "sha256": "9902014dcb69d74cbbf62ec974814e7b1349e8ba2d1c497686b66a60af67c47d"
+  },
+  "rows": 3098,
+  "first": "2013-09-13 00:00:00",
+  "last": "2026-02-03 00:00:00",
+  "materialized_ge_upper": 0,
+  "full_q_bounded_sha256": "7e7eac4885a16d13344a52ee3f05260b31ae6b9b5474e3bad475fbd4dc141c5c",
+  "original_STAT_before_after_exact": true,
+  "original_payload_sha256": null,
+  "normalization_count": 1,
+  "models": 0,
+  "new49_MAIN_price_or_performance": false,
+  "fourth_genuine_authorized": false,
+  "scope": "One controlled factual-rate reference extraction, through existing public window03Feb2026, no stockbars/selection/heldout/ROOT mutation. Physical encoded pages unread claim UNKNOWN."
+}

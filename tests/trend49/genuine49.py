@@ -12,7 +12,7 @@ ENGINE_REL=Path('moex_volatility/scripts/stage5c_extended_portfolio.py')
 ENGINE_SHA='7e0e37361819011cc078961bbc479719f2efbf28017d59bedd45d11008c50b27'
 COPY_CODE=frozenset(('tests/trend_copy48.py','tests/adapter_recovery48.py','tests/adapter48.py',
     'tests/trend_gate_fixture3839.py','tests/trend49/adapter49.py','tests/trend49/__init__.py',
-    'tests/trend49/genuine49.py','tests/test_trend_cel49_genuine.py'))
+    'tests/trend49/genuine49.py','tests/test_trend_cel49_genuine.py','tests/trend49/global_rates49.py'))
 LATE_CODE=frozenset(('trend_copy48','adapter_recovery48','adapter48','trend_gate_fixture3839'))
 ROLES=frozenset(('RUNTIME_MF','PARENT_GO','PARENT_ACTUAL','TERMINAL','RESULT','NATIVE_OUTCOME','PINS',
  'PRELAUNCH','UNIT_ACCEPTANCE','MARKET_FINGERPRINT','INPUTS','READS','RUNTIME_SOURCES','CLOSED_SOURCE_HASHES'))
@@ -456,6 +456,12 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
                 loaded=importlib.import_module(mod)
                 for name in names_:
                     if hasattr(loaded,name):setattr(loaded,name,denied_raw)
+        if import_names is None and ('macro_rf' in binding or 'macro_provenance' in binding):
+            rel='tests/trend49/global_rates49.py';payload=regular(root,rel).read_bytes()
+            if hashlib.sha256(payload).hexdigest()!=binding['files'].get(rel):raise ValueError('closed global rate provider source drift')
+            provider={'__file__':str(candidate/rel),'__name__':'closed_global_rates49'}
+            exec(compile(payload,str(candidate/rel),'exec'),provider)
+            provider['install'](root,candidate,binding,modules,reads)
         yield modules
     finally:
         for n in list(sys.modules):

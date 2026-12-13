@@ -1,0 +1,41 @@
+{
+  "expected_pure_cases": 110,
+  "external": {
+    "/tmp/trend49_generated_io_first/test_generated_io_first.py": "1e3a2023e121a3abbb78c01c599408420613a49c361b5e577a814ef0c6c0adab",
+    "/tmp/trend49_genuine_code_first_rev1/test_declared_code_first.py": "0a89f220a0c9cbe0f8cfdbbaf39fd6d4d3aac0974aaf6d78c989b00f8e74e4bf",
+    "/tmp/trend49_genuine_source_rev4/SOURCE_MANIFEST.json": "b4a41ae63a0721f1cc77245ff3bb75c36ae33a91af16e904cc36554072203b1e",
+    "/tmp/trend49_global_rate_closure/FINAL_REVIEW.json": "d0ad49a4c33416628e5b08938b646f7cd25e74ecccbc2075d11ca0dc3e502b6c",
+    "/tmp/trend49_global_rate_closure/MACRO_STAT_MEMBERSHIP.json": "47234c0ef5ddb5b7e5ae2c4b5409babe00836348d91fa0713b961f4c9c6c1cbc",
+    "/tmp/trend49_global_rate_closure/RATE_ROLE_PLAN.json": "9d72a2f416645cb9f6c38fa9aa726c30172173f663a39d2e81bc439285c1ed6a",
+    "/tmp/trend49_global_rate_first_rev1/FIRST.json": "7fd24a6bfc15408c71e0a5edb9c3963801e8ff31d1e5bcce193db992ac3a409b",
+    "/tmp/trend49_global_rate_source_peer/FIRST_SCOPE_REVIEW.json": "de0943482f45c343b2960cbdcec36bcb2db914d97d0c9ec00fa4559698fcc795"
+  },
+  "files": {
+    "API_GLOBAL_RATES.md": "09f0e07d76383d9806617c855f10624513c3a7e5d59642b07fe9a1bf743be4e1",
+    "CHECK110.txt": "28d15a0e58776100c1d7924c7009975b01a66dadae176daeb90df66b9a70b5ee",
+    "REVISION_LINEAGE.json": "182d796903e088eb5ea2e47eb22767daff87ae89ed2b36a17a6526728f5e42a3",
+    "SOURCE_PLAN.json": "cc4a8f156d4be83f21dfb177a00f7c5ec0095eb67ddbfc32f7dee610ab386da1",
+    "check_source.py": "d3ead507c421dc1c75b36b56856702b277187d041b1aec1902adcde265550ecd",
+    "prepare_anchor49.py": "860992e62aac497d6d432be15adaf1430afb4feac84200d248d824bc6ca9b395",
+    "pure_checks.py": "130a3c7e5f9debd49a82e8319ec0409dcb9a56158c6f3e7f09fb23541573e763",
+    "static_io_closure.py": "e50c26cce77eb2a6bcdb9120cf90b266d78f5a1da81b8305bf72662bee6fe82d",
+    "test_complete_generated_io.py": "5b27893443ef862b8c22d19bdff8bdda22d9ba834aa0c7585da93d375a7cfbe8",
+    "test_extra_copy_io_retarget.py": "a3a8e56ab013495e0de559d44ccf728015f5ef26f41462071fd256b98c427915",
+    "test_global_rates.py": "3fd16cf05dec49600a895b18997567ed5362052179670d2025ef700c501a8654",
+    "test_handle_identity.py": "6f4487b845683706cfd084c00297ef25e6015edb7f6be06480ef56a024540a66",
+    "test_peer_failed_write_retarget.py": "4bfe65248d6e3837eceb8035f78f7f5e22df1ce6e8908d896a724541e3cea6bf",
+    "test_peer_preopened_retarget.py": "ba17725fc9883d581d508c77789957d59cf95d8f743c7fddf5954e62954c531b",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/genuine49.py": "a697420074a87fd1a5a27eaca83638750f7830e182212f5ab72bf5169c8298aa",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04"
+  },
+  "historical_financial394_node_assertions_unchanged": true,
+  "kind": "GENUINE49_SOURCE_REV5_GLOBAL_RATE_IO_ONLY",
+  "new_ROOT_CODE": [
+    "tests/trend49/genuine49.py",
+    "tests/trend49/global_rates49.py"
+  ],
+  "new_actual_provider_preparer_cases": 29,
+  "no_actual_DATA_ROOT_models_fourth_genuine": true,
+  "old_cases": 81
+}

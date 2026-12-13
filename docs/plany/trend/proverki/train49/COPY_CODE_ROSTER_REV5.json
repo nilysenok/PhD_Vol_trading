@@ -1,0 +1,42 @@
+{
+  "MACRO_snapshot_sha256": "e23f4922ded3bdce9d1993dfcd2031175c04610357ccfa549d9bf7507d37212e",
+  "SOURCE_manifest_sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376",
+  "actual_MACRO_DATA_GO_sha256": "a521919108b22fa0b5c0c5a388adc845110f65c0c174f61a42adedf076569568",
+  "actual_MACRO_DATA_parent_receipt_sha256": "41c68116528fdf198405cac31d8d1131c3f2c9989fc6a00972fcfd048ac71488",
+  "actual_MACRO_DATA_peer_sha256": "5dbac7b6b516cf5c33a5f9cd48ce692517d49a50d8f16a21efe8fc6bba672501",
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "a697420074a87fd1a5a27eaca83638750f7830e182212f5ab72bf5169c8298aa",
+    "tests/trend49/global_rates49.py": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "23dd6f45dcf0c1c8f5a1998534166ffd47026060c8be1f63303c6f0df1c9c383",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "financial_source394_changed": false,
+  "guard_late_modules": [
+    "adapter48",
+    "adapter_recovery48",
+    "trend_copy48",
+    "trend_gate_fixture3839"
+  ],
+  "kind": "GENUINE49_TEST_CODE_ROLE_ROSTER_REV5_GLOBAL_FACTUAL_RATE",
+  "new_provider": "exact ninth CODE tests/trend49/global_rates49.py loaded via authenticated SRC/no PYC; no new tests prefix grant",
+  "original_genuine_node_changed": false,
+  "physical_before_SOURCE_manifest_sha256": "b4a41ae63a0721f1cc77245ff3bb75c36ae33a91af16e904cc36554072203b1e",
+  "scope": "selected old fact_rate <=03Feb; macro sparse sort/100 once; existing VLA/report/TRAIN separate; no fourth GO",
+  "source_peer_D_sha256": "d680eb99c1d32c6b9a353e9ee200b5a3bd6a8598ef24ea10cf912da421024bf7",
+  "third_failure_receipt_sha256": "37c22c51cb9cd7970d32b7269331feb51d62d09131aab87371435be97a2180f9"
+}

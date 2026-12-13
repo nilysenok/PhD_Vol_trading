@@ -1,0 +1,36 @@
+{
+  "SOURCE": {
+    "path": "/tmp/trend49_genuine_source_rev5/SOURCE_MANIFEST.json",
+    "sha256": "f09bf2110c9be4b98a1da6f07d6bba9788b679c7bd389569adcafc757fcbb376"
+  },
+  "SOURCE_PLAN_sha256": "cc4a8f156d4be83f21dfb177a00f7c5ec0095eb67ddbfc32f7dee610ab386da1",
+  "actual_original_schema_RAW_models_genuine_ROOTwrites": false,
+  "all_source_external_and_financial394_pins_exact": true,
+  "helper_lines": 477,
+  "helper_sha256": "a697420074a87fd1a5a27eaca83638750f7830e182212f5ab72bf5169c8298aa",
+  "kind": "GENUINE49_CLOSED_GLOBAL_RF_REV5_INDEPENDENT_SOURCE_REVIEW",
+  "limits": [
+    "Future actual MACRO preparation needs parent reviewed source checks and separate signed DATA-only GO.",
+    "Actual DATA metadata audit/transport/binding before installation and fourth genuine require separate parent authorization.",
+    "Three genuine runs mean two restarts; this SOURCE PASS does not authorize or consume the remaining conditional restart.",
+    "Returned/materialized upper bound only; physical encoded future pages remain UNKNOWN."
+  ],
+  "old_helper_other_functions_AST_exact": true,
+  "old_node_anchor_preparer_and_storage_assertions_byteexact": true,
+  "own_110_log_sha256": "d1a512c7b1558d59ca6bd20879237da69f86534648c0ff76f978b16ba4cfaeb2",
+  "own_110_pure_passed": 110,
+  "own_110_seconds": 7.48,
+  "own_exact_source_check_exit": 0,
+  "provider_lines": 160,
+  "provider_preparer_sha256": "8f1c8d09729a68eed43f728b9a0826ac2689ea23d647fb9c645ced5d2df26e04",
+  "reviewed_closure": [
+    "exact original MACRO source; separate signed DATA-only approval, source/STAT/upper/TRAIN checks before Arrow IO",
+    "Arrow date<2026-02-04 before materialization, full prefix/fullq-before-reduction hash, no original payload SHA, entry/exit STAT",
+    "sparse unchanged date/value sort/100 once; codec bitexact/no ffill; ordinary future clock/type/role/tamper rejection",
+    "actual shared L.kr_series aliases replaced only as closed input provider; unchanged fact_rate actual code identity/last<=03Feb; unknown kind/caller/later last refuses",
+    "Jan2026/03Feb preserved, future>03Feb invariance via original kernel; VLA8aadb/report6b/TRAINef0 separate",
+    "named ninth CODE exactSHA compiled bytes; no global raw fallback, no tests-prefix waiver, no numerical kernel or actual node assertion change"
+  ],
+  "two_future_CODE_rows_only_no_future_DATA_SHA": true,
+  "verdict": "PASS_SOURCE_PREPARER_PROVIDER_ONLY_NOT_DATA_OR_FOURTH"
+}
