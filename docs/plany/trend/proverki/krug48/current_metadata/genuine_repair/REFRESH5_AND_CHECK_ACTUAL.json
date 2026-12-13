@@ -1,0 +1,76 @@
+{
+  "actual_parent_session": 77004,
+  "actual_exit_code": 0,
+  "commands": [
+    {
+      "label": "svod",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--svod"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 2.534,
+      "log_path": "/tmp/trend48_postcurrent_actual/refresh/svod.log",
+      "log_sha256": "ed19c6c763c8152fd33ec1f70b307d29c881bf2126b57cc7b78e71c7547d52d6"
+    },
+    {
+      "label": "itog3",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--itog3"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 2.636,
+      "log_path": "/tmp/trend48_postcurrent_actual/refresh/itog3.log",
+      "log_sha256": "cad9809a6606c27a22b2c76fde384d72d7f796e7f2e60fad9224579d771853b3"
+    },
+    {
+      "label": "celi17_write",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel_celi17.py",
+        "--write"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 0.029,
+      "log_path": "/tmp/trend48_postcurrent_actual/refresh/celi17_write.log",
+      "log_sha256": "f35bdc11c4dd1305478e5449c22ec02798ce510bff4168c0583a46dde64201af"
+    },
+    {
+      "label": "celi17_check",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel_celi17.py",
+        "--check"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 0.028,
+      "log_path": "/tmp/trend48_postcurrent_actual/refresh/celi17_check.log",
+      "log_sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87"
+    },
+    {
+      "label": "primary_check",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/trend/cel.py",
+        "--check"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 159.842,
+      "log_path": "/tmp/trend48_postcurrent_actual/refresh/primary_check.log",
+      "log_sha256": "68f3405bcc7ea21b4ee35ac0ff392138b6d77813000c879970361b5ab458c23a"
+    }
+  ],
+  "protected_SOURCE_data_after_exact": {
+    "exact": true,
+    "files": 3321
+  },
+  "protected_before_sha256": "16569388a295a359426d42057ffbd5565e5d845bb8b02f615ab96e4529d81016",
+  "actual_attempts": 2754,
+  "registry_rows": 2673,
+  "public_openings": 127,
+  "financial_model_reruns": 0,
+  "full48": "PENDING"
+}

@@ -254,15 +254,26 @@ def portable_composite48(source_cel,target_cel):
     if proof_dir.is_symlink():raise ValueError('proof COPY directory cannot be a link')
     proof_dir.mkdir(parents=True,exist_ok=True)
     copied={};expected_by_logical={}
+    def identity(logical):
+        q=Path(logical)
+        return str((source/q if not q.is_absolute() else q).resolve())
+    original_keys={}
+    for key in original_aliases:
+        normalized=identity(key)
+        if normalized in original_keys:raise ValueError('duplicate original logical proof aliases')
+        original_keys[normalized]=key
+    alias_keys=dict(original_keys)
     def origin(logical):
-        q=Path(original_aliases.get(str(logical),str(logical)))
+        key=original_keys.get(identity(logical))
+        q=Path(original_aliases[key] if key is not None else str(logical))
         return (source/q).resolve() if not q.is_absolute() else q.resolve()
     def clone(logical,expected,exact=None):
         logical=str(logical);actual=origin(logical)
         if sha(actual)!=expected:raise ValueError('genuine original proof SHA mismatch: '+logical)
-        previous=expected_by_logical.get(logical)
+        normalized=identity(logical)
+        previous=expected_by_logical.get(normalized)
         if previous is not None and previous!=expected:raise ValueError('ambiguous logical proof SHA')
-        expected_by_logical[logical]=expected
+        expected_by_logical[normalized]=expected
         dst=Path(exact) if exact is not None else proof_dir/expected/actual.name
         dst.parent.mkdir(parents=True,exist_ok=True)
         if not dst.resolve().is_relative_to(target):raise ValueError('proof COPY escape')
@@ -271,7 +282,8 @@ def portable_composite48(source_cel,target_cel):
             if sha(dst)!=expected:raise ValueError('existing COPY has different proof bytes')
         else:shutil.copy2(actual,dst)
         if sha(dst)!=expected:raise ValueError('genuine copied proof SHA mismatch')
-        aliases[logical]=str(dst.resolve());copied[logical]=dict(path=str(dst.resolve()),sha256=expected)
+        key=alias_keys.setdefault(normalized,logical)
+        aliases[key]=str(dst.resolve());copied[logical]=dict(path=str(dst.resolve()),sha256=expected)
         return dst
     def obj(ref):
         return json.loads(clone(ref['path'],ref['sha256']).read_text())

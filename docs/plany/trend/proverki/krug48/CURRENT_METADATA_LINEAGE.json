@@ -1,0 +1,19 @@
+{
+  "kind": "POST_MODEL_METADATA_ONLY_INDEX_SOURCE_REVISION",
+  "ROOT_before_HEAD": "27cbc701f9b753fb219852b37697ea417f20047f",
+  "executed_SOURCE_FILES_path": "/tmp/trend48_impl_rsi/FILES.json",
+  "executed_SOURCE_FILES_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "executed_resume_code_sha256": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc",
+  "original_failed_MF_sha256": "50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f",
+  "executed_resume_MF_sha256": "b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100",
+  "unchanged_numeric_result_sha256": "c5b1abb7fa6069dc14ff8572a0f02e5756eb87e3ef0e07519d7f4c899090eadd",
+  "unchanged_registry2673_sha256": "988466c61fca2430491f677b04c0e44da8ba714e7194050997192a79276737d4",
+  "parent_source_GO_sha256": "bb8b73eb83ac1d511cabcec36239c07257409cd163b8fa19cfa3c6e899b7732f",
+  "FIRST_before_implementation_sha256": "8030ba5d0b17f87d8789febcd927bd3a9c819d6cb22f607bf26455c935830667",
+  "diagnosis_sha256": "d612bc24717cce5460a6afc6c54a8355f388749486b97b13147d0e87f53f9057",
+  "oldce_before_copy": "/tmp/trend48_impl_indexed/before_ce45/cel_resume48.py",
+  "new_code_source_sha256": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c",
+  "new_financial_models_trials": 0,
+  "ROOT_writes": 0,
+  "live_current_metadata_is_not_old_executed_code": true
+}

@@ -1,0 +1,85 @@
+{
+  "status": "PASS_FROZEN_CURRENT12_METADATA_HELPER_SOURCE_AND_SINGLEFILE_PLAN",
+  "CURRENT_FILES12_path": "/tmp/trend48_impl_indexed/CURRENT_FILES12.json",
+  "CURRENT_FILES12_sha256": "5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c",
+  "changed_resume_sha256": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c",
+  "executed_ce45_source_immutable": true,
+  "other11_bytes_exact": true,
+  "all12_wholebytes_compile": true,
+  "unchanged_AST": [
+    "resume_krug48",
+    "_composite",
+    "_pin",
+    "_sha",
+    "_read",
+    "_aliases",
+    "_manifest",
+    "_names",
+    "_native_path",
+    "_event_identity",
+    "_source_graph",
+    "_current"
+  ],
+  "changed_metadata_AST": [
+    "_path",
+    "_original",
+    "_plan",
+    "validate_plan48",
+    "validate_composite48"
+  ],
+  "added_private_helpers": [
+    "_AliasContext",
+    "_has_alias"
+  ],
+  "module_constants_unchanged_except_Mapping_import": true,
+  "all_old_guard_AST_exact_after_only_authorized_context_restoration": true,
+  "actual_independent_helper_CHECK": {
+    "passed": 8,
+    "exit_code": 0,
+    "seconds": 0.07,
+    "tool_chunk_id": "6ad972",
+    "test_path": "/tmp/trend48_source_current_peer/test_indexed_metadata.py",
+    "test_sha256": "7c9bc67f637a9cccd21660053d9f1a1cdcbef61ce23eac813cc088dab644fd1d",
+    "scope": "Exact metadata-helper AST only, no financial module imports or validator stubs masquerading as whole-public validation"
+  },
+  "actual_scope_check": {
+    "exit_code": 0,
+    "tool_chunk_id": "616aac"
+  },
+  "independent_public27": {
+    "receipt_path": "/tmp/trend48_alias_perf_first/INDEXED27_CHILD_ACTUAL.json",
+    "receipt_sha256": "0b464b063c30a597cc627c8a7e44dcb01ed3f155b2cb08ac04b730eb852e08fc",
+    "actual_session_id": 29157,
+    "exit_code": 0,
+    "passed": 27,
+    "real_validator_resolve_calls": 2675,
+    "prior_same_work_resolve_calls": 123935,
+    "linear_budget": 16608,
+    "pin_units": 305,
+    "aliases": 206,
+    "models": 0,
+    "validator_stubbed": false,
+    "filehash_cached": false,
+    "parent_repeat": "Parent confirms27PASS3.51s with same2675 count; own child report bound above"
+  },
+  "guard_findings": "No concrete defect remains. Keys normalized once/context; raw dictionary and persistent filesystem key bindings checked at exit. One-hop lookup uses current R.CEL, fresh query/destination resolve, unchanged fresh _pin SHA and containment. Global normalized duplicates rejected, exact-key defaults preserve existing override semantics. No module-level instance/global/filehash cache, no cross-call context reuse, public returns unchanged ordinary outcome/plan.",
+  "no_transient_ABA_detection_claim": true,
+  "mechanical_plan": {
+    "path": "/tmp/trend48_impl_indexed/ROOT_PATCH_PLAN.json",
+    "sha256": "328d42213c84f85d9c39f2abfcf332360431deb4f86411a40e8bd923ac6860d8",
+    "single_resolved_ROOT_target": "scripts/trend/cel_resume48.py",
+    "before": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc",
+    "after": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c",
+    "opaque_packet_sha_and_5671_characters_exact": true,
+    "other11_ROOT_pins_exact": true,
+    "actual_readonly_scope_tool": "2e3865"
+  },
+  "lineage_sha256": "c60c863d36ebf155f4a8d3e419adafe6293b730a76f6cfee402cb688722f6a5b",
+  "AST_scope_sha256": "fe52634b7fe22f62d1202203a0c89bfd618584e952470cfcb2494adf8de6974c",
+  "numeric_SOURCE9e42_PINS416a_resultc5b1_and_modelMFb836_exact": true,
+  "semantic_scope": "New metadata helpers and AST invariance only. Other11 producer files checked opaquely bySHA; economic/model-loop AST compared without reading financial semantics. This is post-model metadata optimization, never a retroactive claim newhelper produced old24models.",
+  "new_financial_models_trials": 0,
+  "real_native_or_market_payload_reads": 0,
+  "ROOT_writes": 0,
+  "limits": "PASS exact5239/b0 source and exact328d one-file mechanical plan. Coupled CURRENT_ROOT metadata/alias transport follows parent plan separately; executed ce45 scientific evidence, numerical result, input PINS and both physical ledgers remain immutable. No genuine/full48/public performance result is guessed."
+}

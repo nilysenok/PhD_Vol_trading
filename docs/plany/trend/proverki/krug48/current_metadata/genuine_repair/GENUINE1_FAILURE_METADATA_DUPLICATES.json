@@ -1,0 +1,603 @@
+{
+  "actual_parent_session": 94077,
+  "actual_exit_code": 1,
+  "junit_sha256": "eed88200f9cb0e65489ec4476f89f2a3180dae6bb901d6e4733e67f4af4b11d0",
+  "elapsed": 3.9,
+  "failed_stage": "TMP composite validation; originalROOT validated before copy",
+  "outcome_path": "/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/outcomes48.json",
+  "aliases": 5255,
+  "normalized_duplicate_groups": 49,
+  "all_duplicate_destination_bytes_equal": true,
+  "duplicates": {
+    "/private/tmp/trend48_impl/cel_bd.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_bd.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9/4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9_cel_bd.py.txt",
+        "destination_sha256": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_bd.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9/cel_bd.py",
+        "destination_sha256": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_cmd48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_cmd48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885/e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885_cel_cmd48.py.txt",
+        "destination_sha256": "e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_cmd48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885/cel_cmd48.py",
+        "destination_sha256": "e7ea322b415dea96562a0802aca932daa4aa1df82eaf221bab4dc29c7aab8885"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_cmdlate.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_cmdlate.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05/4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05_cel_cmdlate.py.txt",
+        "destination_sha256": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_cmdlate.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05/cel_cmdlate.py",
+        "destination_sha256": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_doc48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_doc48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba/2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba_cel_doc48.py.txt",
+        "destination_sha256": "2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_doc48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba/cel_doc48.py",
+        "destination_sha256": "2d4c52a734472a8a1081cc1dacc9421ff1da1db3fb6e5142d245e12d2eb282ba"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_grid48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_grid48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364/d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364_cel_grid48.py.txt",
+        "destination_sha256": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_grid48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364/cel_grid48.py",
+        "destination_sha256": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_run48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_run48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051/64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051_cel_run48.py.txt",
+        "destination_sha256": "64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_run48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051/cel_run48.py",
+        "destination_sha256": "64f7931b1f3fcdca8a18a41646615ee19df13f233a44cc067ba0676eb2aec051"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_sel25.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_sel25.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594/0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594_cel_sel25.py.txt",
+        "destination_sha256": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_sel25.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594/cel_sel25.py",
+        "destination_sha256": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_sel48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_sel48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd/70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd_cel_sel48.py.txt",
+        "destination_sha256": "70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_sel48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd/cel_sel48.py",
+        "destination_sha256": "70e1f66edd60e54ab16bf41eb183034d635f3f85db29c7677ec75094318f94fd"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_select48.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_select48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398/711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398_cel_select48.py.txt",
+        "destination_sha256": "711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_select48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398/cel_select48.py",
+        "destination_sha256": "711d37feac8213e527cb61c4a3b6fd6cdfab750ae7187e70fbed99acd2da8398"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_vorota.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_vorota.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368/0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368_cel_vorota.py.txt",
+        "destination_sha256": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_vorota.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368/cel_vorota.py",
+        "destination_sha256": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368"
+      }
+    ],
+    "/private/tmp/trend48_impl/cel_wrt.py": [
+      {
+        "key": "/private/tmp/trend48_impl/cel_wrt.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7/05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7_cel_wrt.py.txt",
+        "destination_sha256": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7"
+      },
+      {
+        "key": "/tmp/trend48_impl/cel_wrt.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7/cel_wrt.py",
+        "destination_sha256": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/FILES.json": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/FILES.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/ce/ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9_FILES.json.txt",
+        "destination_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/FILES.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9/FILES.json",
+        "destination_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_bd.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_bd.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9/cel_bd.py",
+        "destination_sha256": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_bd.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9/cel_bd.py",
+        "destination_sha256": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_cmd48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_cmd48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36/cel_cmd48.py",
+        "destination_sha256": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_cmd48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36/cel_cmd48.py",
+        "destination_sha256": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_cmdlate.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_cmdlate.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05/cel_cmdlate.py",
+        "destination_sha256": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_cmdlate.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05/cel_cmdlate.py",
+        "destination_sha256": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_doc48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_doc48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568/cel_doc48.py",
+        "destination_sha256": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_doc48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568/cel_doc48.py",
+        "destination_sha256": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_grid48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_grid48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364/cel_grid48.py",
+        "destination_sha256": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_grid48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364/cel_grid48.py",
+        "destination_sha256": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_resume48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_resume48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc/cel_resume48.py.txt",
+        "destination_sha256": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_resume48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc/cel_resume48.py",
+        "destination_sha256": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_run48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_run48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e/cel_run48.py",
+        "destination_sha256": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_run48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e/cel_run48.py",
+        "destination_sha256": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_sel25.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_sel25.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594/cel_sel25.py",
+        "destination_sha256": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_sel25.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594/cel_sel25.py",
+        "destination_sha256": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_sel48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_sel48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f/cel_sel48.py",
+        "destination_sha256": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_sel48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f/cel_sel48.py",
+        "destination_sha256": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_select48.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_select48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c/cel_select48.py",
+        "destination_sha256": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_select48.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c/cel_select48.py",
+        "destination_sha256": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_vorota.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_vorota.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368/cel_vorota.py",
+        "destination_sha256": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_vorota.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368/cel_vorota.py",
+        "destination_sha256": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368"
+      }
+    ],
+    "/private/tmp/trend48_impl_rsi/cel_wrt.py": [
+      {
+        "key": "/private/tmp/trend48_impl_rsi/cel_wrt.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7/cel_wrt.py",
+        "destination_sha256": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7"
+      },
+      {
+        "key": "/tmp/trend48_impl_rsi/cel_wrt.py",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7/cel_wrt.py",
+        "destination_sha256": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/CEL_KARTOCHKA.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/CEL_KARTOCHKA.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/e3/e3869574e6c80c1c48ac0674ffaff8c4400364037ac9293c68aff12cdfda90db_CEL_KARTOCHKA.md.txt",
+        "destination_sha256": "e3869574e6c80c1c48ac0674ffaff8c4400364037ac9293c68aff12cdfda90db"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/CEL_KARTOCHKA.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/e3869574e6c80c1c48ac0674ffaff8c4400364037ac9293c68aff12cdfda90db/CEL_KARTOCHKA.md",
+        "destination_sha256": "e3869574e6c80c1c48ac0674ffaff8c4400364037ac9293c68aff12cdfda90db"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/GATES48.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/GATES48.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/2e/2e47ea6ac4c3b32778c5775f73da3ab46e944c89ab1d5f8821af7292010b5a67_GATES48.md.txt",
+        "destination_sha256": "2e47ea6ac4c3b32778c5775f73da3ab46e944c89ab1d5f8821af7292010b5a67"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/GATES48.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/2e47ea6ac4c3b32778c5775f73da3ab46e944c89ab1d5f8821af7292010b5a67/GATES48.md",
+        "destination_sha256": "2e47ea6ac4c3b32778c5775f73da3ab46e944c89ab1d5f8821af7292010b5a67"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/PEREDACHA.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/PEREDACHA.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/a5/a5831f8a760bfa809436eabc0d73d1093bcd8b999ab210f651767f37030f8e0e_PEREDACHA.md.txt",
+        "destination_sha256": "a5831f8a760bfa809436eabc0d73d1093bcd8b999ab210f651767f37030f8e0e"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/PEREDACHA.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/a5831f8a760bfa809436eabc0d73d1093bcd8b999ab210f651767f37030f8e0e/PEREDACHA.md",
+        "destination_sha256": "a5831f8a760bfa809436eabc0d73d1093bcd8b999ab210f651767f37030f8e0e"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/ZHURNAL.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/ZHURNAL.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/19/193867c53b6965cbacf39f57c8e16ebfc7357803ca4949b16bf67b985cfa3ac2_ZHURNAL.md.txt",
+        "destination_sha256": "193867c53b6965cbacf39f57c8e16ebfc7357803ca4949b16bf67b985cfa3ac2"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/ZHURNAL.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/193867c53b6965cbacf39f57c8e16ebfc7357803ca4949b16bf67b985cfa3ac2/ZHURNAL.md",
+        "destination_sha256": "193867c53b6965cbacf39f57c8e16ebfc7357803ca4949b16bf67b985cfa3ac2"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/df/df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42_ADDENDUM47.md.txt",
+        "destination_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science47/addendum/ADDENDUM47.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42/ADDENDUM47.md",
+        "destination_sha256": "df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/ef/ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c_KNOWN_ANSWERS48.md.txt",
+        "destination_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/KNOWN_ANSWERS48.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c/KNOWN_ANSWERS48.md",
+        "destination_sha256": "ef29879be187f3781da3e56eddafe97c414d5e671c384622d1f11a457a47bd0c"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/b0/b04c321ca4132439bca868ab4ddfd34c75dbac5625dff0b6b7936d9f99ab5219_POSTAPI_MATH_REVISION_BINDING.json.txt",
+        "destination_sha256": "b04c321ca4132439bca868ab4ddfd34c75dbac5625dff0b6b7936d9f99ab5219"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_BINDING.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/b04c321ca4132439bca868ab4ddfd34c75dbac5625dff0b6b7936d9f99ab5219/POSTAPI_MATH_REVISION_BINDING.json",
+        "destination_sha256": "b04c321ca4132439bca868ab4ddfd34c75dbac5625dff0b6b7936d9f99ab5219"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/69/69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0_POSTAPI_MATH_REVISION_PEER.json.txt",
+        "destination_sha256": "69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/POSTAPI_MATH_REVISION_PEER.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0/POSTAPI_MATH_REVISION_PEER.json",
+        "destination_sha256": "69c9e457bfc6efe53ba6dda1f589518b36447f508900352ad4cc74320625c5c0"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/82/8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf_SCIENCE48_BODY.md.txt",
+        "destination_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SCIENCE48_BODY.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf/SCIENCE48_BODY.md",
+        "destination_sha256": "8272049543f3c986f8cf08708beb6675b060df637f50aa419e92ca3b025761bf"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/0a/0ab65b5c5b0129bb166180d6ca52496036dd1eb87482b0ba2e9e9251e431bc80_SOURCE_MEAN_IDENTITY_PEER.json.txt",
+        "destination_sha256": "0ab65b5c5b0129bb166180d6ca52496036dd1eb87482b0ba2e9e9251e431bc80"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/SOURCE_MEAN_IDENTITY_PEER.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/0ab65b5c5b0129bb166180d6ca52496036dd1eb87482b0ba2e9e9251e431bc80/SOURCE_MEAN_IDENTITY_PEER.json",
+        "destination_sha256": "0ab65b5c5b0129bb166180d6ca52496036dd1eb87482b0ba2e9e9251e431bc80"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/65/652d1835edb332063039634cca6325e38c8f715b35faa7ed773993503d0153a9_TECHNICAL_CLARIFICATION48_1.md.txt",
+        "destination_sha256": "652d1835edb332063039634cca6325e38c8f715b35faa7ed773993503d0153a9"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_1.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/652d1835edb332063039634cca6325e38c8f715b35faa7ed773993503d0153a9/TECHNICAL_CLARIFICATION48_1.md",
+        "destination_sha256": "652d1835edb332063039634cca6325e38c8f715b35faa7ed773993503d0153a9"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/a5/a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b_TECHNICAL_CLARIFICATION48_2.md.txt",
+        "destination_sha256": "a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/proverki/science48/TECHNICAL_CLARIFICATION48_2.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b/TECHNICAL_CLARIFICATION48_2.md",
+        "destination_sha256": "a5536136665e114005855c66e0a801f607280277fc8ef7be641866a90b17991b"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/e9/e98872e48bacd2c90fbd73323eb3daab2f84dee15d59de1d2dd63a23511d3a06_L81_INDEPENDENT_SPEC48.md.txt",
+        "destination_sha256": "e98872e48bacd2c90fbd73323eb3daab2f84dee15d59de1d2dd63a23511d3a06"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_INDEPENDENT_SPEC48.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/e98872e48bacd2c90fbd73323eb3daab2f84dee15d59de1d2dd63a23511d3a06/L81_INDEPENDENT_SPEC48.md",
+        "destination_sha256": "e98872e48bacd2c90fbd73323eb3daab2f84dee15d59de1d2dd63a23511d3a06"
+      }
+    ],
+    "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md": [
+      {
+        "key": "/private/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/44/4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840_L81_OWNERSHIP48.md.txt",
+        "destination_sha256": "4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840"
+      },
+      {
+        "key": "/tmp/trend48_recovery_protocol/canonical_before_50db/docs/plany/trend/zadaniya/L81_OWNERSHIP48.md",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840/L81_OWNERSHIP48.md",
+        "destination_sha256": "4428429215ab44876d9eff6506e5e38dede0aab926cde2871f2b6cce0c566840"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "5476ad5eba01475c0c218a66352f4773bcfd62f49ea011824093473afe60e28d"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mc10r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "5476ad5eba01475c0c218a66352f4773bcfd62f49ea011824093473afe60e28d"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "59bd992b160a44d40ed633f726f2a13bc5f10ef098305b25c06cee575ca4038b"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mc10r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "59bd992b160a44d40ed633f726f2a13bc5f10ef098305b25c06cee575ca4038b"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "068d1e52b1f81610ad830d47850f2d73c9934c8b541653d624d882d586ea87a4"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mc20r3b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "068d1e52b1f81610ad830d47850f2d73c9934c8b541653d624d882d586ea87a4"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "a990f66f0a616b5b16d710a0930f2a07bcfb598d92d3d96d35dacd1074063017"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mc20r5b50+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "a990f66f0a616b5b16d710a0930f2a07bcfb598d92d3d96d35dacd1074063017"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "163cbea709861dc8714970dd1f663b7aeb3ece4461683e25757376e6f5c2ba7d"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mx60q50a1of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "163cbea709861dc8714970dd1f663b7aeb3ece4461683e25757376e6f5c2ba7d"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "854c232c0a888dd51fff8ec187eb0d4f2cb6adbef8a021133035cc0460e49977"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mx60q50a1of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "854c232c0a888dd51fff8ec187eb0d4f2cb6adbef8a021133035cc0460e49977"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "2b6f3e7728b35c5b318047b67041af37ef5ade3b5f9ec57d54fa398056b3e1d1"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mx60q50a2of3r0+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "2b6f3e7728b35c5b318047b67041af37ef5ade3b5f9ec57d54fa398056b3e1d1"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv/daily.parquet",
+        "destination_sha256": "06815829c7b419b06d9283e9e0ad5bfedea510de1f3eef652eb4ce98f78e3014"
+      }
+    ],
+    "/private/tmp/trend48_run/docs/plany/trend/cel/attempts48.jsonl": [
+      {
+        "key": "/private/tmp/trend48_run/docs/plany/trend/cel/attempts48.jsonl",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/0e/0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a_attempts48.jsonl.txt",
+        "destination_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a"
+      },
+      {
+        "key": "/tmp/trend48_run/docs/plany/trend/cel/attempts48.jsonl",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/attempts48.jsonl",
+        "destination_sha256": "0e9468a09e68be9f9ef2020c3a878296fa837923787ff821b962556582dcc89a"
+      }
+    ],
+    "/private/tmp/trend48_run/terminal_state.json": [
+      {
+        "key": "/private/tmp/trend48_run/terminal_state.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/8d/8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34_terminal_state.json.txt",
+        "destination_sha256": "8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34"
+      },
+      {
+        "key": "/tmp/trend48_run/terminal_state.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34/terminal_state.json",
+        "destination_sha256": "8d0b869fa4829aaa5937c49b3e33bd1eaa4b38683f8b971f381551ceb0dbef34"
+      }
+    ],
+    "/private/tmp/trend48_runtime_prepare/MANIFEST.json": [
+      {
+        "key": "/private/tmp/trend48_runtime_prepare/MANIFEST.json",
+        "destination": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/objects/50/50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f_MANIFEST.json.txt",
+        "destination_sha256": "50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f"
+      },
+      {
+        "key": "/tmp/trend48_runtime_prepare/MANIFEST.json",
+        "destination": "/private/tmp/trend48_postcurrent_actual/genuine/basetemp/cel48integration0/_genuine48_proof/50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f/MANIFEST.json",
+        "destination_sha256": "50db3b1c1da577ab8578de22768893014c21d839fcec8f74dca8f8c60090f63f"
+      }
+    ]
+  },
+  "models": 0,
+  "status": "FAILED_NOT_PASS"
+}

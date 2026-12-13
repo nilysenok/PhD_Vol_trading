@@ -1,0 +1,30 @@
+{
+  "actual_parent_session": 19305,
+  "actual_exit_code": 0,
+  "passed": 240,
+  "warnings": 12,
+  "seconds": 242.16,
+  "unique_caseids": true,
+  "genuine_fullcopy48_completed": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit": {
+    "path": "/tmp/trend48_postcurrent_actual/canonical/junit.xml",
+    "sha256": "fe400cf3526bc5827a6c5f8def4e1919723aacec5c5ab6086eeb06eb3495b9a7"
+  },
+  "actual_files": [
+    "tests/test_trend_cel48_alias_index.py",
+    "tests/test_trend_cel48_features.py",
+    "tests/test_trend_cel48_grid_select.py",
+    "tests/test_trend_cel48_integration.py",
+    "tests/test_trend_cel48_partial.py",
+    "tests/test_trend_cel48_phase_books.py",
+    "tests/test_trend_cel48_recovery.py",
+    "tests/test_trend_cel48_storage.py",
+    "tests/test_trend_cel48_units_execution.py"
+  ],
+  "source_overlays": false,
+  "private_test_overrides": false,
+  "full_branch": "PENDING"
+}

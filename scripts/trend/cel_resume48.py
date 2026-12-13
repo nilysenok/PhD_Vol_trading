@@ -3,6 +3,7 @@
 import hashlib,json,re
 from pathlib import Path
 from types import SimpleNamespace
+from collections.abc import Mapping
 import numpy as np
 import pandas as pd
 import cel_grid48 as G
@@ -25,13 +26,51 @@ def _aliases(value):
     if len(keys)!=len(set(keys)):raise ValueError('recovery48 duplicate logical aliases')
     return value
 
+class _AliasContext(Mapping):
+    """One validation snapshot, with fresh lookup targets and exit stability fence."""
+    def __init__(self,value):
+        self._data={};self._keys={};self._bindings={};self._watched=[]
+        self.add_defaults(value)
+
+    def __iter__(self):return iter(self._data)
+    def __len__(self):return len(self._data)
+    def __getitem__(self,key):return self._data[key]
+
+    def add_defaults(self,value):
+        if not isinstance(value,dict) or any(not isinstance(k,str) or not Path(k).is_absolute() or not isinstance(v,str) or not v for k,v in value.items()):raise ValueError('recovery48 aliases schema')
+        snapshot=tuple(value.items());self._watched.append((value,snapshot))
+        for key,destination in snapshot:
+            if key in self._data:continue
+            canonical=str(Path(key).resolve())
+            if canonical in self._keys:raise ValueError('recovery48 duplicate logical aliases')
+            self._data[key]=destination;self._keys[canonical]=key;self._bindings[key]=canonical
+
+    def contains_path(self,path):return str(Path(path).resolve()) in self._keys
+
+    def finish(self):
+        # No global cache: persistent key/map mutation invalidates this context.
+        for source,snapshot in self._watched:
+            if tuple(source.items())!=snapshot:raise ValueError('recovery48 alias dictionary changed during validation')
+        current=[str(Path(key).resolve()) for key in self._data]
+        if current!=[self._bindings[key] for key in self._data] or len(current)!=len(set(current)):raise ValueError('recovery48 alias key binding changed during validation')
+
 def _path(path,aliases):
     p=Path(path);p=p if p.is_absolute() else R.CEL/p
+    if isinstance(aliases,_AliasContext):
+        key=aliases._keys.get(str(p.resolve()))
+        if key is not None:
+            p=Path(aliases[key]);p=p if p.is_absolute() else R.CEL/p
+        return p.resolve()
     hits=[v for k,v in aliases.items() if Path(k).resolve()==p.resolve()]
     if len(hits)>1:raise ValueError('recovery48 ambiguous path aliases')
     if hits:
         p=Path(hits[0]);p=p if p.is_absolute() else R.CEL/p
     return p.resolve()
+
+
+def _has_alias(path,aliases):
+    if isinstance(aliases,_AliasContext):return aliases.contains_path(path)
+    return str(Path(path).resolve()) in {str(Path(key).resolve()) for key in aliases}
 
 def _pin(ref,aliases):
     if not isinstance(ref,dict) or not isinstance(ref.get('path'),str) or not isinstance(ref.get('sha256'),str) or not re.fullmatch('[0-9a-f]{64}',ref['sha256']):raise ValueError('recovery48 pinned reference schema')
@@ -97,7 +136,7 @@ def _original(plan,aliases):
         if type(row.get('was_in_MF50db_frozen')) is not bool:raise ValueError('recovery48 canonical alias flag')
         if row['was_in_MF50db_frozen'] and mf['frozen'].get(path)!=row['sha256']:raise ValueError('recovery48 false historical alias')
     for path,h in mf['frozen'].items():
-        target=canonical[path]['snapshot'] if path in canonical and canonical[path]['was_in_MF50db_frozen'] and str(Path(path).resolve()) not in {str(Path(k).resolve()) for k in aliases} else path
+        target=canonical[path]['snapshot'] if path in canonical and canonical[path]['was_in_MF50db_frozen'] and not _has_alias(path,aliases) else path
         _pin({'path':target,'sha256':h},aliases)
     files=plan['original']['source_files']
     frozen={str(Path(p).resolve()):h for p,h in mf['frozen'].items()}
@@ -116,13 +155,18 @@ def _original(plan,aliases):
     return seal,identity
 
 def _plan(path,extra_aliases=None):
-    aliases=_aliases(extra_aliases or {});path=Path(path);p=_path(path,aliases);plan=_read(p)
+    indexed=isinstance(extra_aliases,_AliasContext)
+    aliases=extra_aliases if indexed else _aliases(extra_aliases or {})
+    path=Path(path);p=_path(path,aliases);plan=_read(p)
     if plan.get('version')!='recovery48-plan-v1' or plan.get('protocol_sha256')!=PROTOCOL or plan.get('science_sha256')!=G.SCIENCE_SHA:raise ValueError('recovery48 plan protocol/science')
-    combined=dict(_aliases(plan['aliases']));combined.update(aliases);aliases=_aliases(combined)
+    if indexed:aliases.add_defaults(plan['aliases'])
+    else:
+        combined=dict(_aliases(plan['aliases']));combined.update(aliases);aliases=_aliases(combined)
     _original(plan,aliases);_source_graph(plan,aliases);_pin(plan['reference'],aliases)
     return plan,aliases
 
-def validate_plan48(path):return _plan(path)[0]
+def validate_plan48(path):
+    aliases=_AliasContext({});plan=_plan(path,aliases)[0];aliases.finish();return plan
 
 def _current(rows,plan):
     names=_names()[8:]
@@ -154,7 +198,7 @@ def _composite(plan_path,plan,aliases,ledger_path):
 def validate_composite48(outcome,names):
     if not isinstance(outcome,dict) or outcome.get('version')!=VERSION or outcome.get('completed') is not True:raise ValueError('recovery48 composite schema')
     if any(type(outcome.get(k)) is not int for k in ('declared24','started24','completed_points','valid_rows','actual_started_events')):raise ValueError('recovery48 composite counts must be genuine integers')
-    aliases=_aliases(outcome['proof_aliases']);lineage=outcome['lineage'];plan_path=_pin({'path':lineage['recovery_plan_path'],'sha256':lineage['recovery_plan_sha256']},aliases)
+    aliases=_AliasContext(outcome['proof_aliases']);lineage=outcome['lineage'];plan_path=_pin({'path':lineage['recovery_plan_path'],'sha256':lineage['recovery_plan_sha256']},aliases)
     plan,aliases=_plan(plan_path,aliases);current=lineage['current'];ledger=_pin({'path':current['ledger_path'],'sha256':current['ledger_sha256']},aliases)
     expected=_composite(lineage['recovery_plan_path'],plan,aliases,ledger)
     # Path aliases transport identical proofs; preserve original logical references.
@@ -164,6 +208,7 @@ def validate_composite48(outcome,names):
         if _path(record['path'],aliases)!=_native_path(name):raise ValueError('recovery48 relocated native must bind exact current name/path')
         _pin(record,aliases)
         expected['native_proof'][name]['path']=record['path']
+    aliases.finish()
     if expected!=outcome or list(names)!=expected['completed_names']:raise ValueError('recovery48 composite does not reproduce physical lineage')
     return outcome
 

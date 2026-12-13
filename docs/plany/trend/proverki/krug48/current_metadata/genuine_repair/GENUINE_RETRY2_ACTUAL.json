@@ -1,0 +1,28 @@
+{
+  "actual_parent_session": 20395,
+  "actual_exit_code": 0,
+  "passed": 1,
+  "seconds": 171.45,
+  "genuine_fullcopy48_completed": true,
+  "junit": {
+    "path": "/tmp/trend48_postcurrent_actual/genuine_retry2/junit.xml",
+    "sha256": "97ab9c2c23336e0a307b651ba21549b41e1cc1c425c4c3077c57ad2685a07759"
+  },
+  "actual_unique_case": {
+    "classname": "tests.test_trend_cel48_integration",
+    "name": "test_fullcopy_open_svod_itog_and_check_without_ROOTwrites",
+    "time": "171.106"
+  },
+  "failed_first_session94077": "PRESERVED exit1, metadata-copy duplicate aliases, NOT PASS",
+  "fix_peer_sha256": "9571194b58f744f09a77161ce66bcf3439e895c70e4e412ed873692e577286c8",
+  "parent_fix16_session87156": {
+    "exit_code": 0,
+    "passed": 16,
+    "seconds": 3.74
+  },
+  "canonical_all48": "RUNNING parent19305",
+  "full48": "PENDING",
+  "public_openings": 127,
+  "registry_rows": 2673,
+  "actual_attempts": 2754
+}

@@ -1,0 +1,98 @@
+{
+  "status": "SOURCE_METADATA12_FROZEN_PENDING_INDEPENDENT27_AND_PEER",
+  "kind": "CURRENT_METADATA_FILES12_NOT_FINANCIAL_EXECUTION_MANIFEST",
+  "ROOT_before_HEAD": "27cbc701f9b753fb219852b37697ea417f20047f",
+  "executed_SOURCE_FILES_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "API_sha256": "79ba739c22cc8a90fd7e134c1cfcfb5bf7ee27aa87fccc9bf9fe3a41ffdc4b0b",
+  "rows": [
+    {
+      "path": "scripts/trend/cel_grid48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_grid48.py",
+      "before": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
+      "after": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
+      "lines": 48
+    },
+    {
+      "path": "scripts/trend/cel_sel48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_sel48.py",
+      "before": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+      "after": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+      "lines": 231
+    },
+    {
+      "path": "scripts/trend/cel_select48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_select48.py",
+      "before": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c",
+      "after": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c",
+      "lines": 114
+    },
+    {
+      "path": "scripts/trend/cel_run48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_run48.py",
+      "before": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e",
+      "after": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e",
+      "lines": 343
+    },
+    {
+      "path": "scripts/trend/cel_doc48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_doc48.py",
+      "before": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568",
+      "after": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568",
+      "lines": 68
+    },
+    {
+      "path": "scripts/trend/cel_cmd48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_cmd48.py",
+      "before": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36",
+      "after": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36",
+      "lines": 245
+    },
+    {
+      "path": "scripts/trend/cel_bd.py",
+      "source": "/tmp/trend48_impl_indexed/cel_bd.py",
+      "before": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9",
+      "after": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9",
+      "lines": 128
+    },
+    {
+      "path": "scripts/trend/cel_cmdlate.py",
+      "source": "/tmp/trend48_impl_indexed/cel_cmdlate.py",
+      "before": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05",
+      "after": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05",
+      "lines": 54
+    },
+    {
+      "path": "scripts/trend/cel_sel25.py",
+      "source": "/tmp/trend48_impl_indexed/cel_sel25.py",
+      "before": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594",
+      "after": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594",
+      "lines": 233
+    },
+    {
+      "path": "scripts/trend/cel_vorota.py",
+      "source": "/tmp/trend48_impl_indexed/cel_vorota.py",
+      "before": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
+      "after": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
+      "lines": 255
+    },
+    {
+      "path": "scripts/trend/cel_wrt.py",
+      "source": "/tmp/trend48_impl_indexed/cel_wrt.py",
+      "before": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
+      "after": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
+      "lines": 146
+    },
+    {
+      "path": "scripts/trend/cel_resume48.py",
+      "source": "/tmp/trend48_impl_indexed/cel_resume48.py",
+      "before": "df172e6b3f66471c773c6414eed91cc11ee51977a715e987261e02d870f2f3dc",
+      "after": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c",
+      "lines": 243
+    }
+  ],
+  "AST_scope_sha256": "fe52634b7fe22f62d1202203a0c89bfd618584e952470cfcb2494adf8de6974c",
+  "lineage_sha256": "c60c863d36ebf155f4a8d3e419adafe6293b730a76f6cfee402cb688722f6a5b",
+  "actual_new_models": 0,
+  "ROOT_writes": 0,
+  "independent_checks": "pending; authorcompile/mechanics not independentPASS"
+}

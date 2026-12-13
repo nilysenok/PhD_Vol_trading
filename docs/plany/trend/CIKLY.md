@@ -489,3 +489,30 @@ immutable beforebytes; currentprivate12 — отдельно к установл
 полный набор тестов48 и CHECK, запись ожиданий и отдельное разрешение
 открытия. GATES public остаются pending; круг48 не закрыт. Отложенная
 выборка, B/C/D и текст диссертации не открывались/не изменялись.
+
+## Круг48: завершена metadata-only проверка saved proof
+
+CURRENT SOURCE5239 меняет только alias-helper; executed ce45/MFb836,
+24 native и прежние ошибки сохранены. FIRST8030/peer38bf/ACKbb8b были до
+реализации. На инертном metadata fixture resolve123935→2675 при бюджете16608;
+parent27 PASS, independent source peer8 PASS. Actual ROOT saved CHECK97113:
+exit0,5.636с,M/R13 DENY; прежний SIGINT130 не PASS. Денежных пересчётов0.
+Реестр2673, попыток2754, открытий127, основная best122 остаётся7/8.
+Отчёт и шесть точных receipts: proverki/krug48/current_metadata/REPORT.md.
+Genuine/canonical all48/full48/public пока pending; saved CHECK их не заменяет.
+Позднейший actual genuine/full добавляется отдельно, без переписывания истории.
+
+## Круг48: actual genuine, canonical240 и refresh/CHECK завершены
+
+Первый genuine94077: exit1/3.90с, COPY создал49 эквивалентных alias-ключей;
+исходные5206 уникальных в ROOT не менялись. Исправлен только тестовый COPY,
+без ослабления producer/финансовых assertions; прежний failure сохранён.
+Peer9571194b… и parent16PASS подтверждены, TEST2 installed CHECK0.
+Genuine retry2 session20395: exit0,1case/171.45с, безfailure/error/skip.
+Canonical19305: exit0,240PASS/242.16с/12warnings,0skip,genuine включён.
+Refresh77004: все5 команд0; primary CHECK0/159.842с. Все3321 защищённых
+source/data файлов после команд побайтно прежние; три derived-отчёта обновлены.
+Доказательства: proverki/krug48/current_metadata/REPORT.md и genuine_repair/.
+Реестр2673, попыток2754, открытий127, best122 по-прежнему7/8.
+Полный набор ветки48, ожидания/пропуск/commit/freeze/public ещё pending.
+Эта запись не выдаёт public GO и не заменяет actual full48.

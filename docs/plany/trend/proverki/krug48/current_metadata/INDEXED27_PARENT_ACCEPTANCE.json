@@ -1,0 +1,25 @@
+{
+  "actual_parent_session": 43827,
+  "actual_exit_code": 0,
+  "passed": 27,
+  "seconds": 3.51,
+  "current12_sha256": "5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c",
+  "all12_after_exact": true,
+  "measurement": {
+    "path": "/tmp/trend48_alias_perf_first/INDEXED_MEASUREMENT_PARENT1.json",
+    "sha256": "f7af9c4aff40961533b852fce76520517705f100ae3fe6243002a758295574ee",
+    "scope": "REAL PUBLIC VALIDATOR ON INERT PHYSICAL META FIXTURE; NOT FINANCIAL MODEL",
+    "work": {
+      "aliases": 206,
+      "pin_units": 305
+    },
+    "Path_resolve_calls": 2675,
+    "linear_budget": 16608,
+    "models_called": 0,
+    "validator_stubbed": false,
+    "hash_cached": false
+  },
+  "old_resolve_calls": 123935,
+  "financial_models": 0,
+  "ROOT_writes": 0
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "ACTUAL_ROOT_CURRENT_METADATA_AND_SAVED_CHECK",
+  "current12_sha256": "5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c",
+  "source_patch_plan_sha256": "328d42213c84f85d9c39f2abfcf332360431deb4f86411a40e8bd923ac6860d8",
+  "transport_plan_sha256": "01e271de76b834aef547ea23540802b0fc0864906dfef31640d9571743f71dd1",
+  "binding_sha256": "dbc6cf739a17d4d7b727e83825a00af7acc70ddb7e06ee621defc982e400ba87",
+  "actualchecks": {
+    "source_before": 0,
+    "source_after": 0,
+    "transport_before": 0,
+    "copies5_aliaspatches2_after_exact": true,
+    "executedce45fixture_preserved": true,
+    "allother11_exact": true
+  },
+  "saved_check": {
+    "parent_session": 97113,
+    "actual_exit_code": 0,
+    "seconds": 5.636,
+    "M_bar_series_R13_wides13_wides_on": "DENY",
+    "actual_bad": []
+  },
+  "old_saved_check_session27930_exit130": "preserved partial, never PASS",
+  "actual_financial_model_reruns": 0,
+  "public_openings": 127,
+  "actual_attempts": 2754,
+  "registry_rows": 2673,
+  "genuine_fullcopy": "PENDING",
+  "full48": "PENDING"
+}

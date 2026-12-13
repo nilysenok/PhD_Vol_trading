@@ -1,0 +1,34 @@
+{
+  "status": "PERF_FIRST_ACCEPTED_METADATA_SOURCE_ONLY_GO",
+  "actual_ROOT_HEAD": "27cbc701f9b753fb219852b37697ea417f20047f",
+  "FIRST": {
+    "path": "/tmp/trend48_alias_perf_first/FIRST_ALIAS_READY_REV1.json",
+    "sha256": "8030ba5d0b17f87d8789febcd927bd3a9c819d6cb22f607bf26455c935830667"
+  },
+  "FIRST_peer": {
+    "path": "/tmp/trend48_alias_perf_peer/FIRST_REVIEW.json",
+    "sha256": "38bfdd81e9dc2145b246bfc92c6119aee0bd5428f7e8208fe86a620947a9e63a"
+  },
+  "actual_parent_checks": {
+    "own15": {
+      "exit_code": 0,
+      "passed": 15,
+      "seconds": 0.04
+    },
+    "old_public9": {
+      "exit_code": 0,
+      "passed": 9,
+      "seconds": 2.1,
+      "new_boundary2_not_run_onOLD": true
+    }
+  },
+  "authorized": "NEW /tmp/trend48_impl_indexed ONLY cel_resume48.py alias metadata helpers/local validation context. NormalizeKEYSonce+exitbindingstability O(A+P), fresh EVERYquery/destresolve/fileSHA/containment, no global/hashcache/leakedindex, same onehop/relative/globalduplicate semantics. Other11 codebytes and financial/model-loop AST unchanged. Frozen newSOURCE+27independentchecks+peers before anyROOTpatch.",
+  "historical_executed_source": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9 remainsimmutable with24native/modelMF; currentmetadata version explicit, oldhelper proofalias archive beforechange.",
+  "not_authorized": [
+    "new_financial_models",
+    "native_or_registry_mutation",
+    "public_or_heldout_read",
+    "silent_rekey_ce45_or_oldMF",
+    "ROOT_write_by_agents"
+  ]
+}

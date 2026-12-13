@@ -1,0 +1,22 @@
+{
+  "kind": "EXACT_FAILED_JUNIT_GZIP_REPRESENTATION_ONLY",
+  "reason": "New staged raw XML contains original pytest traceback whitespace; preserve bytes and checks unchanged via deterministic gzip, not strip.",
+  "original_relative_path": "docs/plany/trend/proverki/krug48/current_metadata/genuine_repair/failed_genuine1.junit.xml",
+  "original_sha256": "eed88200f9cb0e65489ec4476f89f2a3180dae6bb901d6e4733e67f4af4b11d0",
+  "original_bytes": 6017,
+  "gzip_relative_path": "docs/plany/trend/proverki/krug48/current_metadata/genuine_repair/failed_genuine1.junit.xml.gz",
+  "gzip_sha256": "a175f7ff2b5b3ba84cd1406dc3109d51ba302ce5c9059e3711b2d841a88b1000",
+  "gzip_bytes": 2196,
+  "gzip_compression": {
+    "format": "gzip",
+    "mtime": 0,
+    "filename": "",
+    "compresslevel": 9
+  },
+  "decompressed_sha256": "eed88200f9cb0e65489ec4476f89f2a3180dae6bb901d6e4733e67f4af4b11d0",
+  "decompressed_equals_original": true,
+  "historical_transport_plan_sha256": "44da16ef7ef2f6098a5949b9f0723071e7f83290e5b689f85b6faf4e052bee22",
+  "historical_plan_unchanged": true,
+  "failed_process_exit_code": 1,
+  "functional_or_scientific_changes": false
+}

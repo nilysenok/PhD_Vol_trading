@@ -1,0 +1,12 @@
+{
+  "scope": "REAL PUBLIC VALIDATOR ON INERT PHYSICAL META FIXTURE; NOT FINANCIAL MODEL",
+  "work": {
+    "aliases": 206,
+    "pin_units": 305
+  },
+  "Path_resolve_calls": 2675,
+  "linear_budget": 16608,
+  "models_called": 0,
+  "validator_stubbed": false,
+  "hash_cached": false
+}

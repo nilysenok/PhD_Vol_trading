@@ -1,0 +1,46 @@
+{
+  "status": "PASS_EXACT_COPIER_ONLY_NORMALIZED_ALIAS_REPAIR",
+  "READY_sha256": "2e4f18baf14f171a18df3ae46ff7f6802f3825f8af95259d3302aa74d84aa83e",
+  "SOURCE_sha256": "696710f7af0951549fe3b7d50a4ad627fe9bc5efe9265cb1a32e1a65d9568dcb",
+  "ROOT_PLAN_sha256": "5b8b0066d4f9ddf78bc23a66c36b5ae63100784942abae6aaf42cb9debf6e4c8",
+  "PATCH_PLAN_sha256": "4a9537f88e7d5e2cf4b37b8c381ffe72c9806487eda4d75766c9f51e8355abe2",
+  "changed_adapter_sha256": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+  "actual_independent_CHECK16": {
+    "passed": 16,
+    "exit_code": 0,
+    "seconds": 3.74,
+    "session_id": 28994,
+    "tool_chunk_id": "c226ac",
+    "scope": "Old12 public metadata regressions plus appended4 exact nested copier tests; unique private measurement/cache paths only. No genuine rerun."
+  },
+  "actual_independent_source_scope": {
+    "exit_code": 0,
+    "tool_chunk_id": "b9f479",
+    "all17_hashes_compile_under500": true,
+    "only_portable_composite48_existing_AST_changes": true,
+    "all_other_adapter_functions_AST_exact": true,
+    "all_financial_assertions_retained": true,
+    "genuine_body_byteexact": true,
+    "old_alias80line_prefix_exact": true,
+    "strict_source_validator_b0_unchanged": true,
+    "protected2674_exact": true,
+    "targets2_flat_safe_and_patch3_bounded_SHA_headers_exact": true
+  },
+  "reviewed_semantics": [
+    "Build normalized original-key index, reject any preexisting normalized duplicates even same target",
+    "Origin lookup resolves equivalent /tmp/private or symlink key to original explicit alias once, rather than falling back to historical original path",
+    "Choose one existing raw key per normalized identity; repeated equivalent clone updates its sole destination, preventing49 extra raw-key spellings",
+    "Track expected SHA per normalized identity; mismatched expectations/actual source/copied bytes rejected; exact current native path and target resolve containment remain",
+    "Never weaken producer global duplicate rejection or edit hashed plan/MF/source/input objects; only COPY aliases change and no native generation"
+  ],
+  "original_failure_diagnosis_sha256": "e883571234dbaf4dede0ac5a18b1cd5b9a7f8dae0c0457046b264758428320b1",
+  "preserved_actual_old_RED_log_sha256": "92b1b4fb03a869fd097be91c83b90c24b50fa1c7865940018ce39120814461f5",
+  "no_additional_peer_gate": true,
+  "actual_genuine_execution": false,
+  "producer_source_changed": false,
+  "numeric_SOURCE_PINS_result_changed": false,
+  "real_native_or_market_payload_reads": 0,
+  "ROOT_writes": 0,
+  "models": 0,
+  "limits": "PASS exact frozen repair source and mechanical2file/3patch plan. Actual genuine rerun and full48 remain parent executions; no actual genuine success is forecast or claimed."
+}

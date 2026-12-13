@@ -83,8 +83,12 @@ def _install_pure_guards():
 PURE_READ_GUARD=_install_pure_guards() if os.environ.get('TREND48_PURE')=='1' else None
 _PIN_CHECKED=False
 
-CANONICAL_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/SOURCE12_FILES.json'
-CANONICAL_FILES_SHA='ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9'
+EXECUTED_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/SOURCE12_FILES.json'
+EXECUTED_FILES_SHA='ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9'
+CANONICAL_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_FILES.json'
+CANONICAL_BINDING=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_BINDING.json'
+CANONICAL_BINDING_SHA='dbc6cf739a17d4d7b727e83825a00af7acc70ddb7e06ee621defc982e400ba87'
+CANONICAL_FILES_SHA='5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c'
 OWNED_SOURCE12=frozenset(name+'.py' for name in (*OVERLAY,'cel_resume48'))
 
 
@@ -101,10 +105,27 @@ def _check_source_pins():
         raise ValueError('canonical ROOT source pin differs from reviewed fixture')
     expected=os.environ.get('TREND48_FILES_SHA') if override else CANONICAL_FILES_SHA
     if not expected:raise ValueError('explicit private12 SOURCE manifest SHA required')
-    manifest=SOURCE/'FILES.json' if override else CANONICAL_SOURCE_FILES
+    manifest=(SOURCE/('CURRENT_FILES12.json' if (SOURCE/'CURRENT_FILES12.json').exists() else 'FILES.json')) if override else CANONICAL_SOURCE_FILES
     if hashlib.sha256(manifest.read_bytes()).hexdigest()!=expected:
         raise ValueError('48 source manifest changed; explicit reviewed source pin required')
     rows=json.loads(manifest.read_text())['rows']
+    if not override:
+        if hashlib.sha256(EXECUTED_SOURCE_FILES.read_bytes()).hexdigest()!=EXECUTED_FILES_SHA:
+            raise ValueError('executed SOURCE authority changed')
+        if hashlib.sha256(CANONICAL_BINDING.read_bytes()).hexdigest()!=CANONICAL_BINDING_SHA:
+            raise ValueError('CURRENT metadata binding changed')
+        binding=json.loads(CANONICAL_BINDING.read_text())
+        if binding['executed_FILES_sha256']!=EXECUTED_FILES_SHA or binding['current_FILES_sha256']!=CANONICAL_FILES_SHA:
+            raise ValueError('CURRENT executed lineage differs')
+        old=json.loads(EXECUTED_SOURCE_FILES.read_text())['rows']
+        before={r['path']:r['after'] for r in old};after={r['path']:r['after'] for r in rows}
+        changed='scripts/trend/cel_resume48.py'
+        if len(before)!=12 or len(after)!=12 or before.keys()!=after.keys():
+            raise ValueError('CURRENT source rows differ from executed12')
+        if binding['changed_path']!=changed or before[changed]!=binding['old_helper_sha256'] or after[changed]!=binding['new_helper_sha256']:
+            raise ValueError('CURRENT helper lineage differs')
+        if [k for k in before if before[k]!=after[k]]!=[changed]:
+            raise ValueError('CURRENT must change exactly metadata helper')
     if len(rows)!=12:raise ValueError('exact12 producer source rows required')
     seen=set()
     for row in rows:

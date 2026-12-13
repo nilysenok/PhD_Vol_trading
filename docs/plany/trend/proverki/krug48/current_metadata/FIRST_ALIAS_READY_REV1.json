@@ -1,0 +1,42 @@
+{
+  "status": "FINAL INDEPENDENT FIRST READY BEFORE NEW IMPLEMENTATION; IO-only revision preserves all expectedsemantics/budget",
+  "initial_FIRST_sha256": "ef0245c071aaf0502144713dcff787509130ffa4cbbcb067a4ee45f05efa40e0",
+  "probe_FIRST_sha256": "6e880fbd7398e2b35576435b513890d48ca70dfe33fee87947d175afdb6873f8",
+  "before_IO_FINAL_sha256": "b12d37464073955c4be678f1ca4984ed5037830efe614c5138a430e6afac6d6d",
+  "files": {
+    "oracle_alias48.py": "627436175d3b036f98133eb170c6faaeb284db4f22ffc79c7d969b885c9572a0",
+    "fixtures_alias48.py": "a85661dd1192dc7533ff5d24a7224398d7df24c093eb0fa344b50c5d5296715e",
+    "test_public_semantics.py": "4b1ec8e8ec2204d5ec063699a936f6847149adfaf3cc849a37d530678ee0c495",
+    "public_fixture_alias48.py": "fe2a6da18e582265918b24c1474e1e1955504b4a165ad4e1151353d476bb2e9f",
+    "test_public_old_complexity.py": "2a8588fac93815ee0853ba5e531bb54a455223b09c986389b86b55f629fbb36d",
+    "test_first_alias48.py": "f920e382ef095df1179fbc45fdb3b596a63d82f21ad939235a634993f00d7f6b"
+  },
+  "IO_only_amendment": "Future measurements write exclusive env ALIAS48_MEASUREMENT_PATH or uniquepytesttmp file; never overwrite OLDmeasuredproof. Oldtest/logs/JSON frozen before_MEASUREMENT_IO_REV1. No assertion/oracle/budget changes.",
+  "actual_own_pure": {
+    "passed": 15,
+    "log_sha256": "26fbeab7ccff6016c0eb186fed2d6c5c8bb7ebf0eba5f3ea48ddc8a7ecbe5314"
+  },
+  "actual_OLD_public_semantics": {
+    "passed": 9,
+    "new_boundary_cases_not_executed_onOLD": 2,
+    "log_sha256": "6e08e532741ca5cd9a40e9110b68dd9afa11f4e2120a2ac8004887a6af622067"
+  },
+  "actual_OLD_real_validator_complexity_RED": {
+    "aliases": 206,
+    "pin_units": 305,
+    "Path_resolve_calls": 123935,
+    "linear_budget": 16608,
+    "measurement_sha256": "1176596bbb893bda27d39d83d8ffa8f1a4f9a48cb7fe331dcc3e326748a98243",
+    "log_sha256": "f2ffb49cc93556900d8972763a0f32db997e96961b1a3dfad9abf65c20e26c7c",
+    "validator_returned_valid_plainwire": true,
+    "models_called": 0,
+    "validator_stubbed": false,
+    "hash_cached": false
+  },
+  "new_boundary_policy": "Persistent rawmap/keynamespace change rejects atvalidationexit O(A+P); freshquery/dest/everySHA/containment; no global/indexleak/crosscall/hashcache; no transientABA promise",
+  "future_newimplementation_CHECK": "own15+oldcompatiblepublic9+newboundary2+publiccomplexity1 =27 cases; no skip; allhelpers auth strict12source override",
+  "old223_current15_genuineinstall_immutable": true,
+  "new_implementation_read": false,
+  "financial_producer_semantic_read": false,
+  "actual_RAW_models_ROOTwrites": 0
+}
