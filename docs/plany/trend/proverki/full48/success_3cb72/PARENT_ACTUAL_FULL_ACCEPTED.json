@@ -1,0 +1,47 @@
+{
+  "status": "PARENT_ACTUAL_FULL48_ACCEPTED_AFTER_INDEPENDENT_AUDIT",
+  "actual_parent_session": 83042,
+  "actual_exit_code": 0,
+  "actual_tool_chunk": "c37b37",
+  "actual_returncodes": [
+    0,
+    0,
+    0
+  ],
+  "HEAD": "3cb72a83b8e8967b3fc8124ef73e4a193728195c",
+  "ROOT_clean_after": true,
+  "terminal_path": "/tmp/trend48_full_actual_3cb72/TERMINAL.json",
+  "terminal_sha256": "2a0beb72f4bad324c59ae5abd8bba589f9525c5406a3f1603730752ed006067a",
+  "manifest_path": "/tmp/trend48_full_prepare_current/MANIFEST.json",
+  "manifest_sha256": "75bba54ebc4bb02f6a104e25849e85a74b475d740538b9bcdc972e159a956f6e",
+  "source_manifest_sha256": "fc14c8d97572427c052ee8cdcfab456832515623835395368a328e935283a298",
+  "passed": 2657,
+  "skipped": 4,
+  "total_unique_tests": 2661,
+  "files": 123,
+  "wall_seconds": 3891.8592710494995,
+  "full_guard_after_source_data_tests_exact": true,
+  "known_link_before": true,
+  "known_link_after": true,
+  "known_link_target_followed": false,
+  "public48_opened": false,
+  "best122": "7/8",
+  "independent_after_audit": {
+    "path": "/tmp/trend48_full_actual_independent_audit/AUDIT.json",
+    "sha256": "6437e12e444ede17e2185072a3cd078a960531b2b6e0287cf222a24b94cf8bd2",
+    "status": "PASS"
+  },
+  "original_process_receipt": {
+    "path": "/tmp/trend48_full_prepare_current/PARENT_ACTUAL_FULL_COMPLETED.json",
+    "sha256": "04c9fbd40ce6ad5ef542bdbff49a4e82931a9c5947c345bc9b2c1a8c842b9e25"
+  },
+  "parent_own_audit_repeat": {
+    "path": "/tmp/trend48_full_actual_independent_audit/AUDIT_parent_repeat.json",
+    "sha256": "6437e12e444ede17e2185072a3cd078a960531b2b6e0287cf222a24b94cf8bd2",
+    "session": 39488,
+    "actual_exit_code": 0,
+    "tool_chunk": "8ebf4a",
+    "byteexact_independent_audit": true
+  },
+  "authorized_next_operation": "existingefc5actualproofexport_thenH0proofonlypublication;NOTpublicorfinancialgoal8"
+}

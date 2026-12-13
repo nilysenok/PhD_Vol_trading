@@ -1,0 +1,114 @@
+{
+  "status": "PASS_ACTUAL_INDEPENDENT_FULL48_AFTER_AUDIT",
+  "manifest_sha256": "75bba54ebc4bb02f6a104e25849e85a74b475d740538b9bcdc972e159a956f6e",
+  "source_sha256": "fc14c8d97572427c052ee8cdcfab456832515623835395368a328e935283a298",
+  "terminal_sha256": "2a0beb72f4bad324c59ae5abd8bba589f9525c5406a3f1603730752ed006067a",
+  "parent_receipt": {
+    "path": "/tmp/trend48_full_prepare_current/PARENT_ACTUAL_FULL_COMPLETED.json",
+    "sha256": "04c9fbd40ce6ad5ef542bdbff49a4e82931a9c5947c345bc9b2c1a8c842b9e25"
+  },
+  "parent_actual_session": 83042,
+  "actual_codes": [
+    0,
+    0,
+    0
+  ],
+  "actual_unique_cases": 2661,
+  "actual_passed": 2657,
+  "actual_skipped": 4,
+  "actual_files": 123,
+  "suites": [
+    {
+      "phase": "serial_pereschet",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "phase": "shard1",
+      "tests": 1375,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    {
+      "phase": "shard2",
+      "tests": 1263,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "exact_skip_cases": [
+    {
+      "classname": "tests.test_trend_pereschet",
+      "name": "test_full_check_equals_c22a",
+      "type": "pytest.skip",
+      "message": "полный прогон ~18 мин: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_a_sprav",
+      "name": "test_slow_real_corruption_baza_changes_do_goda_does_not",
+      "type": "pytest.skip",
+      "message": "тяжёлое: TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_engine_equals_a_sprav_on_real_data",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    },
+    {
+      "classname": "tests.test_trend_chest",
+      "name": "test_check_ok",
+      "type": "pytest.skip",
+      "message": "TREND_SLOW=1"
+    }
+  ],
+  "all_nodeids_equal_fresh_collection": true,
+  "protected_sha_count": 21389,
+  "protected_check_digest": "e6dab4c8660f805c4ffff86cc8b64c62db0385a25b34b866cace5b4c4c665aca",
+  "harness_sha_count": 18,
+  "financial_raw_STAT_count": 1246,
+  "noninput_STAT_count": 2893,
+  "STAT_guard_count": 4139,
+  "STAT_checked_entry_exit": true,
+  "knownlink_before_after": {
+    "record": {
+      "relative_path": "moex_volatility/data/raw/dataset_final",
+      "literal_target": "/Users/nilysenok/Desktop/MOEX_ISS/moex_discovery/data/dataset_final",
+      "lstat": {
+        "size": 67,
+        "mtime_ns": 1796377101288620874,
+        "ctime_ns": 1796377101288620874,
+        "inode": 208459634,
+        "device": 16777232
+      }
+    },
+    "mode": "lexical readlink/lstat only; no target resolve/stat/open"
+  },
+  "proof_SHA": {
+    "/private/tmp/trend48_full_actual_3cb72/serial_pereschet/junit.xml": "159b672bdeec6fb9d5fa065661f9fbbee953c57da0a045fd799590c82cbce752",
+    "/private/tmp/trend48_full_actual_3cb72/shard1/junit.xml": "863c0f493aaa0927efa44a39feeef6891d146e601b2a385c9e181b56264bde60",
+    "/private/tmp/trend48_full_actual_3cb72/shard2/junit.xml": "c5cfca8051e7513cdb40cdcdfb776ea5560b3702cc45d68e6a9b765992da7947"
+  },
+  "HEAD": "3cb72a83b8e8967b3fc8124ef73e4a193728195c",
+  "ROOT_clean_after": true,
+  "counters": {
+    "registry": 2673,
+    "public": 127,
+    "attempts": 2754,
+    "round48_rows": 24,
+    "ledger_events": 49,
+    "actual_starts": 25,
+    "unique_points": 24
+  },
+  "financial_native_and_sources_unchanged": "All frozen SHA pins exact; no native decode/repricing",
+  "scope": "Actual process/JUnit/source/proof/STAT audit only; successful full suite is not public opening or financial8of8",
+  "audit_script_sha256": "6065d8753db32d0ece36da1c163c8469421a6043c4419df850a5d3fe7f758711",
+  "ROOTwrites": 0,
+  "raw_payload_reads": 0,
+  "raw_wholeSHA": 0,
+  "actual_models": 0
+}

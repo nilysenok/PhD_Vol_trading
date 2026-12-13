@@ -1,0 +1,29 @@
+{
+  "kind": "FULL48_MINIMAL_CURRENT_FIXTURE_METADATA_SOURCE_ONLY",
+  "files": {
+    "API.md": "5c12e82763fee80ff79b2b6845be59f2a79d5734e3272d6782515a692b99ce6e",
+    "AUTHORIZED_FIXTURE_METADATA_DELTAS.json": "57f33c1f8ccf487d67bd525fd074e59c063bd55d035c001f5587ed0ed3c0f9cd",
+    "LINEAGE.json": "490b6af1b956e280c363db61394b620c642f33d7486f3ac650b76ab19d9038e4",
+    "OWNED_SCOPE_UPDATE.json": "18021afa669820a8fd8098dffef79d1e4c4bee9f2c11bb23a2976c8cafd08cb9",
+    "PLAN.md": "348f6aaad038971dee947d002e9d9f473a7051062017971585cce4f4de6d7e58",
+    "TRACKED_NONINPUT_DATA_STATS.json": "44d0a8c4887ce0a9b95c3b0be6469da576899e74659451091b909a696246a6cb",
+    "fake_check.py": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+    "full_retry.py": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+    "prepare_full.py": "5ccc5535b11df1917c1b3057747df66715ca494139e8d1338d9a89628c0d220f",
+    "test_fixture_delta_fake.py": "d35b60a57af038e6fa329506a0613fb1bcab5802a53dc0bbac6ec7540b45e934",
+    "test_known_link_samecase.py": "318b44868723b3a6d45d4492c211f19bfff39609dbb4384b111b3dc2949b4f69",
+    "test_old_raw_transition.py": "e31fa5984f10a44afcaac1cce51ff496f3856c49427baf18fc0518c601669047",
+    "test_prepare_fake.py": "6f9d6d905d84e98d278235651f85efd25656f7882ee314fda25477805864ce05",
+    "test_scope_fake.py": "6bcdf72c70fb4a3504969d44bb45977b1594ae8775b4a34bf9177c6900e3f5dd"
+  },
+  "driver_exact": true,
+  "previous_SOURCE_d8d7_sha256": "d8d7cbe452b22116b136defeb5ca2889463e4faffd80b8a737036a59aa6358d6",
+  "fixture_FIRST_sha256": "33f03f4d1a7676fe3d44825ff0e0dd0218b1923c12afe176250ffe5e6251498b",
+  "actual_HEAD": "3cb72a83b8e8967b3fc8124ef73e4a193728195c",
+  "actual_collection": "PENDING_FRESH_AFTER_COMMIT",
+  "actual_inventory_or_MF": false,
+  "actual_full_run": false,
+  "ROOT_writes": false,
+  "market_payload_reads": false,
+  "actual_HEAD_provenance": "parent actual43785exit0/91a297 and gitclean2cd838; no ROOT write by SOURCE author"
+}
