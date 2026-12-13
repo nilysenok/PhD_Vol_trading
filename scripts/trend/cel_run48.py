@@ -21,6 +21,19 @@ VOL48=R.CEL/'vol_krug48.json'
 SELECTION48=R.CEL/'selection48.csv'
 OUTCOMES48=R.CEL/'outcomes48.json'
 CENSUS48=R.CEL/'terminal_census48.json'
+def saved_paths48(cel=None):
+    base=Path(R.CEL if cel is None else cel)
+    return {'CEL':base,'VOL48':base/'vol_krug48.json','SELECTION48':base/'selection48.csv',
+            'OUTCOMES48':base/'outcomes48.json','CENSUS48':base/'terminal_census48.json',
+            'CONTROL48':base/'control48.json','DOC48':base.parent/'CEL_KRUG48.md'}
+
+def validate_saved_paths48(saved_paths=None):
+    active=saved_paths48()
+    if saved_paths is None:return active
+    if not isinstance(saved_paths,dict) or set(saved_paths)!=set(active):raise ValueError('round48 exact saved namespace required')
+    if any(Path(saved_paths[k]).resolve()!=p.resolve() for k,p in active.items()):raise ValueError('round48 foreign/mixed saved namespace')
+    return active
+
 ADDENDUM_SHA='df78c8708c963a20a95b83efe56fe26aadafd47457e359b72f2178bf6c371d42'
 MODE48='razrabotka_full17_close_next'
 LEDGER_FIELDS=('time_utc','run_id','point_name','mode','sourceSHA','inputSHA','status','reason')
@@ -163,14 +176,15 @@ def family_complete48(names):
     names=set(names)
     return {f:set(G.family_nodes(f)+[n[:-3] for n in G.family_nodes(f)])<=names for f in G.FAMILY_RU48}
 
-def k_values48(values,neighbours):
+def k_values48(values,neighbours,*,saved_paths=None):
     """Only48 incomplete families have UNKNOWN K; old graph errors remain errors."""
+    namespace=validate_saved_paths48(saved_paths)
     complete=family_complete48(values);own={p.name:p.fam.rstrip('0') for p in G.krug48()}
     old={n:nb for n,nb in neighbours.items() if n not in own}
     import cel_run47 as R47
     out=R47.k_values47(values,old)
     if any(n in own and not complete[own[n]] for n in neighbours):
-        census=json.loads(CENSUS48.read_text())
+        census=json.loads(namespace['CENSUS48'].read_text())
         if 'completed' in census:raise ValueError('round48 original census must not claim completed')
         status=census.pop('status',None)
         if status!='TERMINAL_CENSUS_UNFINALIZED':raise ValueError('round48 unknown K without terminal census')
@@ -180,10 +194,10 @@ def k_values48(values,neighbours):
         out[n]=M.k_values(values,{n:nb})[n] if complete[own[n]] else float('nan')
     return out
 
-def add_k48(df,previous):
+def add_k48(df,previous,*,saved_paths=None):
     out=df.copy()
     for col,key in [('K','mera'),('K_t','mera_t')]:
-        values=dict(zip(out.name,out[key]));k=k_values48(values,{n:G.neighbours_names(n) for n in out.name});out[col]=out.name.map(k)
+        values=dict(zip(out.name,out[key]));k=k_values48(values,{n:G.neighbours_names(n) for n in out.name},saved_paths=saved_paths);out[col]=out.name.map(k)
     out['admitted']=pd.Series([M.admitted(r.sharpe,r.sharpe_h1,r.sharpe_h2,r.sharpe_next) for r in out.itertuples()],index=out.index,dtype=bool)
     return out
 

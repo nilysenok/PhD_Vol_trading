@@ -1,0 +1,331 @@
+{
+  "kind": "FAILED_PARTIAL_FULL48_6240_BYTE_PROOF_ARCHIVE",
+  "run": 74971,
+  "parent_exit_code": 130,
+  "success": false,
+  "complete_coverage": false,
+  "child_terminal_codes": "NOT_OBSERVED; interrupted cleanup snapshot is not final pytest receipt",
+  "missing_shard_JUnit": [
+    "shard1",
+    "shard2"
+  ],
+  "serial_cases": 23,
+  "serial_failures": 0,
+  "serial_errors": 0,
+  "serial_skips": 1,
+  "protected21377_after_exact": true,
+  "STAT4139_after_exact": true,
+  "HEAD": "6240d75e02b89da3083d279f6d5bb3eda8344782",
+  "git_clean_after": true,
+  "knownlink_after": true,
+  "full48_complete_mandatory_after_fixturefix": true,
+  "sources": {
+    "actual_full/interrupted.json": {
+      "original_path": "/tmp/trend48_full_actual_6240/interrupted.json",
+      "member": "actual_full/interrupted.json",
+      "sha256": "d65188701a2c5fc33ccbfa46f88aca5907e0e86654ed1a72d0ab24170fb90492",
+      "bytes": 85
+    },
+    "actual_full/serial_pereschet/junit.xml": {
+      "original_path": "/tmp/trend48_full_actual_6240/serial_pereschet/junit.xml",
+      "member": "actual_full/serial_pereschet/junit.xml",
+      "sha256": "4141aea806a7d2955dd5d606cf73001a79f6c42df122bae69424eec791488057",
+      "bytes": 3396
+    },
+    "actual_full/serial_pereschet/pytest.log": {
+      "original_path": "/tmp/trend48_full_actual_6240/serial_pereschet/pytest.log",
+      "member": "actual_full/serial_pereschet/pytest.log",
+      "sha256": "6c21571b584b6b397084aeeedd457cf67d4537d9e39d4a6dd46912488b89ed86",
+      "bytes": 2487
+    },
+    "actual_full/shard1/pytest.log": {
+      "original_path": "/tmp/trend48_full_actual_6240/shard1/pytest.log",
+      "member": "actual_full/shard1/pytest.log",
+      "sha256": "35abc682172842bdc552faa8562a648df1c5126f6539e153389f138291633945",
+      "bytes": 660
+    },
+    "actual_full/shard2/pytest.log": {
+      "original_path": "/tmp/trend48_full_actual_6240/shard2/pytest.log",
+      "member": "actual_full/shard2/pytest.log",
+      "sha256": "ffd49e7428d8c11e16b60fa51fafb0dfcbb909a2527ec3e9fd6c98f3408644ec",
+      "bytes": 620
+    },
+    "controlled_stop/BEFORE_STOP.json": {
+      "original_path": "/tmp/trend48_full_controlled_stop_6240/BEFORE_STOP.json",
+      "member": "controlled_stop/BEFORE_STOP.json",
+      "sha256": "96ae71235f910da2732ae75ca141ee1d45d3b17b78eac6546314b6f2648399d2",
+      "bytes": 5457
+    },
+    "controlled_stop/CHILD_SIGINT_SENT.json": {
+      "original_path": "/tmp/trend48_full_controlled_stop_6240/CHILD_SIGINT_SENT.json",
+      "member": "controlled_stop/CHILD_SIGINT_SENT.json",
+      "sha256": "f1a79b75c29dfbbe9bde3602eef2e5b3462e22f4142233d59e4af00114971820",
+      "bytes": 111
+    },
+    "controlled_stop/DRIVER_SIGINT_SENT.json": {
+      "original_path": "/tmp/trend48_full_controlled_stop_6240/DRIVER_SIGINT_SENT.json",
+      "member": "controlled_stop/DRIVER_SIGINT_SENT.json",
+      "sha256": "19e124154877d6f02770ed220ebe7f23a504c769f1b5b5e97ef864f7d69cc1bf",
+      "bytes": 91
+    },
+    "controlled_stop/FAILED_PARTIAL_ACTUAL_AFTERCHECK.json": {
+      "original_path": "/tmp/trend48_full_controlled_stop_6240/FAILED_PARTIAL_ACTUAL_AFTERCHECK.json",
+      "member": "controlled_stop/FAILED_PARTIAL_ACTUAL_AFTERCHECK.json",
+      "sha256": "46660ad21ca64a3639562a7ed74daa348c24422f5983438d75afe7f4f2c15207",
+      "bytes": 976
+    },
+    "harness/00_MANIFEST.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/MANIFEST.json",
+      "member": "harness/00_MANIFEST.json",
+      "sha256": "b12fd0cd2fa37b0774e56ab46adde393c6b042a17b19bce0927377bd49cad1cf",
+      "bytes": 1655082
+    },
+    "harness/01_TERMINAL.json": {
+      "original_path": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/full47/TERMINAL.json",
+      "member": "harness/01_TERMINAL.json",
+      "sha256": "90168251b0f5d23a93b830fba8d9bf11a63242011078e045cbce1bb19ccef209",
+      "bytes": 7934
+    },
+    "harness/02_INVENTORY.json": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/INVENTORY.json",
+      "member": "harness/02_INVENTORY.json",
+      "sha256": "84f37190ea98f25b02a47d5b9af8ec096a362744d39968dfd2d36839b149a26c",
+      "bytes": 18892
+    },
+    "harness/03_SOURCE_MANIFEST.json": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/SOURCE_MANIFEST.json",
+      "member": "harness/03_SOURCE_MANIFEST.json",
+      "sha256": "d8d7cbe452b22116b136defeb5ca2889463e4faffd80b8a737036a59aa6358d6",
+      "bytes": 1865
+    },
+    "harness/04_collect.log": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/collection/collect.log",
+      "member": "harness/04_collect.log",
+      "sha256": "7e0272d1fa9cd3330c0958820ef82c3ec7bba92428092da4f9f3857d242befde",
+      "bytes": 283992
+    },
+    "harness/05_nodeids.json": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/collection/nodeids.json",
+      "member": "harness/05_nodeids.json",
+      "sha256": "6da04f67ae0ae872a995d50846e6c7547eb3e255c0f0abe562c9011b61fdd45f",
+      "bytes": 297355
+    },
+    "harness/06_full_retry.py.txt": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/full_retry.py",
+      "member": "harness/06_full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "bytes": 8070
+    },
+    "harness/07_prepare_full.py.txt": {
+      "original_path": "/private/tmp/trend48_full_prepare_roster_rev2/prepare_full.py",
+      "member": "harness/07_prepare_full.py.txt",
+      "sha256": "d237ecf68323ff397d01453aca11dab9ef66b1ceff6f8b6cf947c176e40d9eac",
+      "bytes": 13825
+    },
+    "harness/08_CANONICAL240_ACTUAL.json": {
+      "original_path": "/tmp/trend48_actual_parent/CANONICAL240_ACTUAL.json",
+      "member": "harness/08_CANONICAL240_ACTUAL.json",
+      "sha256": "3e270ca0af286c4de16993836b48c579b1746cc1d5186c479eeae03db04760d0",
+      "bytes": 908
+    },
+    "harness/09_CURRENT_ROOT_AND_SAVED_CHECK_ACTUAL.json": {
+      "original_path": "/tmp/trend48_actual_parent/CURRENT_ROOT_AND_SAVED_CHECK_ACTUAL.json",
+      "member": "harness/09_CURRENT_ROOT_AND_SAVED_CHECK_ACTUAL.json",
+      "sha256": "b24bd0ce68df7ef6f17772e44a549b7b94ae575324fe1eb5bab0c84a5fccd685",
+      "bytes": 1069
+    },
+    "harness/10_GENUINE_RETRY2_ACTUAL.json": {
+      "original_path": "/tmp/trend48_actual_parent/GENUINE_RETRY2_ACTUAL.json",
+      "member": "harness/10_GENUINE_RETRY2_ACTUAL.json",
+      "sha256": "a5f6c9f393d7a36a4aa03d6a0108c5da28137ea8190b65c788e997095d19edf0",
+      "bytes": 913
+    },
+    "harness/11_REFRESH5_AND_CHECK_ACTUAL.json": {
+      "original_path": "/tmp/trend48_actual_parent/REFRESH5_AND_CHECK_ACTUAL.json",
+      "member": "harness/11_REFRESH5_AND_CHECK_ACTUAL.json",
+      "sha256": "8b6d9d46f0533f701d33e66a45f8a1819b1079de7d6a4ceb4198a11413ae28c7",
+      "bytes": 2381
+    },
+    "harness/12_ACTUAL_COLLECTION_RECEIPT.json": {
+      "original_path": "/tmp/trend48_full_prepare/collection/ACTUAL_COLLECTION_RECEIPT.json",
+      "member": "harness/12_ACTUAL_COLLECTION_RECEIPT.json",
+      "sha256": "eaffc84ae29d271a3b8b565cb6d2f854983be82eaa3590c866247fb5cc5bcd79",
+      "bytes": 5107
+    },
+    "harness/13_PARENT_FREEZE_APPROVAL_REV1.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/PARENT_FREEZE_APPROVAL_REV1.json",
+      "member": "harness/13_PARENT_FREEZE_APPROVAL_REV1.json",
+      "sha256": "6d0c02f02ca5a750f65bd69434705255937eaae8f1df7b01c6cf89f25e11e5e3",
+      "bytes": 7249
+    },
+    "harness/14_PARENT_SOURCE_ACTUAL_ACCEPTANCE.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/PARENT_SOURCE_ACTUAL_ACCEPTANCE.json",
+      "member": "harness/14_PARENT_SOURCE_ACTUAL_ACCEPTANCE.json",
+      "sha256": "4c8bbf4aab23e772a64892bc1b12dfa2b50320c190c74ea6b59ba47d41a0df64",
+      "bytes": 792
+    },
+    "harness/15_TRACKED_NONINPUT_DATA_STATS.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/TRACKED_NONINPUT_DATA_STATS.json",
+      "member": "harness/15_TRACKED_NONINPUT_DATA_STATS.json",
+      "sha256": "44d0a8c4887ce0a9b95c3b0be6469da576899e74659451091b909a696246a6cb",
+      "bytes": 2679092
+    },
+    "harness/16_COMPREHENSIVE_PREFLIGHT.json": {
+      "original_path": "/tmp/trend48_full_raw_overlap_repair/COMPREHENSIVE_PREFLIGHT.json",
+      "member": "harness/16_COMPREHENSIVE_PREFLIGHT.json",
+      "sha256": "9a708436696f2e375a458336293cc50993c9f6d117f0e1bcc4d932a018b284f1",
+      "bytes": 1905
+    },
+    "harness/17_REV2_FINAL_REVIEW.json": {
+      "original_path": "/tmp/trend48_full_roster_source_peer/REV2_FINAL_REVIEW.json",
+      "member": "harness/17_REV2_FINAL_REVIEW.json",
+      "sha256": "fe5fb6c884bcc41906d6da7e5b48b222c9b521760d746a0abc53a3111be7ce2f",
+      "bytes": 1027
+    },
+    "harness/18_FINAL_REVIEW.json": {
+      "original_path": "/tmp/trend48_full_source_peer/FINAL_REVIEW.json",
+      "member": "harness/18_FINAL_REVIEW.json",
+      "sha256": "34e922b777daf5d222f1992a4e2f9c3415d5fa987cadfc18ad7fdadcef91de73",
+      "bytes": 5177
+    },
+    "manifest/MANIFEST.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/MANIFEST.json",
+      "member": "manifest/MANIFEST.json",
+      "sha256": "acca609bfd315cec9481fe70b9f1e3e7b3b4d9c57cee0a30bb57496c30708fad",
+      "bytes": 6412971
+    },
+    "metadata_reproducer/ACTUAL.log": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/ACTUAL.log",
+      "member": "metadata_reproducer/ACTUAL.log",
+      "sha256": "665177843c8ff0244bf3d28a586d581b9a1b1ad334f8c2bf21a9dd6ad836f8e3",
+      "bytes": 1397
+    },
+    "metadata_reproducer/ACTUAL_RECEIPT.json": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/ACTUAL_RECEIPT.json",
+      "member": "metadata_reproducer/ACTUAL_RECEIPT.json",
+      "sha256": "ef060b60228f3183e46c16a10708d997b951531db7565072c5a5935071c1bafa",
+      "bytes": 616
+    },
+    "metadata_reproducer/BEFORE.json": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/BEFORE.json",
+      "member": "metadata_reproducer/BEFORE.json",
+      "sha256": "a6541e032c7f8f0a46f9571926d1ddfe7962880763716b56bcd1156e5ba5c69f",
+      "bytes": 862
+    },
+    "metadata_reproducer/CAUSE.json": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/CAUSE.json",
+      "member": "metadata_reproducer/CAUSE.json",
+      "sha256": "903f37108117d7b7076ba0491fb893d7f0924adaf4c8b13137e9756d12e5ab9a",
+      "bytes": 1340
+    },
+    "metadata_reproducer/RESULT.json": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/RESULT.json",
+      "member": "metadata_reproducer/RESULT.json",
+      "sha256": "9a4fff00a96258d315ff086635894dbdcb79d93a2cb1f3a09c61635b7a2f8118",
+      "bytes": 1097
+    },
+    "metadata_reproducer/TRACEBACK.txt": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/TRACEBACK.txt",
+      "member": "metadata_reproducer/TRACEBACK.txt",
+      "sha256": "d061a5d708bfaca4c4f809236eb1d8c52c3bae4e76baaa613ffb684c908e6933",
+      "bytes": 1396
+    },
+    "metadata_reproducer/repro_once.py.txt": {
+      "original_path": "/tmp/trend48_legacy_copy_actual_repro/repro_once.py",
+      "member": "metadata_reproducer/repro_once.py.txt",
+      "sha256": "bbeaddda8ce2ee58f5730937593375e6707b8e2353ff1b572c3c15844df0b536",
+      "bytes": 4972
+    },
+    "parent/PARENT_ACTUAL_FULL_LAUNCH.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/PARENT_ACTUAL_FULL_LAUNCH.json",
+      "member": "parent/PARENT_ACTUAL_FULL_LAUNCH.json",
+      "sha256": "2540600558b8ce28e774e403a05c1805a9dafe198875b21191e15a7f3fe00b04",
+      "bytes": 915
+    },
+    "source/API.md": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/API.md",
+      "member": "source/API.md",
+      "sha256": "879710cf6f7f07282eb53235720690f6d5e734bc1a04174f91da59cb6a7eac6b",
+      "bytes": 2484
+    },
+    "source/LINEAGE.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/LINEAGE.json",
+      "member": "source/LINEAGE.json",
+      "sha256": "93a2782d454152e6cfc96e1a07be8c64b0d3e61d123b258d97d6269cbe5c7b4a",
+      "bytes": 2255
+    },
+    "source/PLAN.md": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/PLAN.md",
+      "member": "source/PLAN.md",
+      "sha256": "8f43d23aa52d8a86fa31590c50c98feafa325bf124a7a2bd02243dde3d252e5f",
+      "bytes": 4449
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/SOURCE_MANIFEST.json",
+      "member": "harness/03_SOURCE_MANIFEST.json",
+      "sha256": "d8d7cbe452b22116b136defeb5ca2889463e4faffd80b8a737036a59aa6358d6",
+      "bytes": 1865
+    },
+    "source/TRACKED_NONINPUT_DATA_STATS.json": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/TRACKED_NONINPUT_DATA_STATS.json",
+      "member": "harness/15_TRACKED_NONINPUT_DATA_STATS.json",
+      "sha256": "44d0a8c4887ce0a9b95c3b0be6469da576899e74659451091b909a696246a6cb",
+      "bytes": 2679092
+    },
+    "source/fake_check.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/fake_check.py",
+      "member": "source/fake_check.py.txt",
+      "sha256": "e0d61e48c61bd2b0b7b995b943fd8ee71adf2fe1192de221f76743a8e1dce7c4",
+      "bytes": 3317
+    },
+    "source/full_retry.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/full_retry.py",
+      "member": "harness/06_full_retry.py.txt",
+      "sha256": "e501e2c217f230996585e8a0dbcef2bcfd63fe242960e5c22e72c83f49ef3ae6",
+      "bytes": 8070
+    },
+    "source/prepare_full.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/prepare_full.py",
+      "member": "harness/07_prepare_full.py.txt",
+      "sha256": "d237ecf68323ff397d01453aca11dab9ef66b1ceff6f8b6cf947c176e40d9eac",
+      "bytes": 13825
+    },
+    "source/test_known_link_samecase.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/test_known_link_samecase.py",
+      "member": "source/test_known_link_samecase.py.txt",
+      "sha256": "8c880e677a727bc632906836712cf4d73fce856d6c613005374f3805c7479a1e",
+      "bytes": 1195
+    },
+    "source/test_old_raw_transition.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/test_old_raw_transition.py",
+      "member": "source/test_old_raw_transition.py.txt",
+      "sha256": "e31fa5984f10a44afcaac1cce51ff496f3856c49427baf18fc0518c601669047",
+      "bytes": 1620
+    },
+    "source/test_prepare_fake.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/test_prepare_fake.py",
+      "member": "source/test_prepare_fake.py.txt",
+      "sha256": "6f9d6d905d84e98d278235651f85efd25656f7882ee314fda25477805864ce05",
+      "bytes": 3051
+    },
+    "source/test_scope_fake.py.txt": {
+      "original_path": "/tmp/trend48_full_prepare_roster_rev2/test_scope_fake.py",
+      "member": "source/test_scope_fake.py.txt",
+      "sha256": "6bcdf72c70fb4a3504969d44bb45977b1594ae8775b4a34bf9177c6900e3f5dd",
+      "bytes": 2967
+    },
+    "actual_full/prelaunch.json": {
+      "original_path": "/tmp/trend48_full_actual_6240/prelaunch.json",
+      "member": "manifest/MANIFEST.json",
+      "sha256": "acca609bfd315cec9481fe70b9f1e3e7b3b4d9c57cee0a30bb57496c30708fad",
+      "bytes": 6412971
+    }
+  },
+  "excluded": [
+    "basetemp",
+    "cache",
+    "raw or native market data",
+    "COPY_CEL"
+  ],
+  "ROOT_writes": false
+}

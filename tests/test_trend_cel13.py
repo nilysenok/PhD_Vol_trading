@@ -15,7 +15,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import pytest
-
+from trend_copy48 import prepare_copy48
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "trend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -637,7 +637,7 @@ def copy_dir(src, dst, link=True):
             (dst / p.name).symlink_to(p)
         elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
             shutil.copy(p, dst / p.name)
-
+    prepare_copy48(src, dst)
 
 @pytest.fixture(scope="module")
 def copy_with_opening(tmp_path_factory):

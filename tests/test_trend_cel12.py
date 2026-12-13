@@ -11,9 +11,8 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
-import pytest
-
+import pandas as pd; import pytest
+from trend_copy48 import prepare_copy48
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "trend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -447,6 +446,7 @@ def copy_with_opening(tmp_path_factory):
             (tmp / p.name).symlink_to(p)
         elif p.suffix in (".csv", ".json", ".md", ".jsonl"):
             shutil.copy(p, tmp / p.name)
+    prepare_copy48(CEL_DIR, tmp)
     import chest_lib as CL
     kr = CL.kr_diss()
     opened = {(r["s3"], r["s4"]) for r in V.read_rows(tmp / "vorota.csv")}

@@ -1530,3 +1530,34 @@ source/data файлов после команд побайтно прежние
 Реестр2673, попыток2754, открытий127, best122 по-прежнему7/8.
 Полный набор ветки48, ожидания/пропуск/commit/freeze/public ещё pending.
 Эта запись не выдаёт public GO и не заменяет actual full48.
+
+## Full48 HEAD6240: контролируемый FAILED_PARTIAL
+
+Session74971 остановлен после20+F и C metadata-repro ef060b60…; driverexit130,
+НЕ PASS/не complete coverage. Serial JUnit23cases/0fail/0error/1skip;
+shardJUnit отсутствуют, итоговые child codes NOT_OBSERVED. Подтверждён
+legacy COPY/native-containment дефект; producer guard не ослабляется.
+После stop SHA21377+datasetSTAT4139 точны, HEAD6240/gitclean/knownlinkafter
+проверены. Финансовые12/native24/2673строк/2754попытки/cap127 неизменны.
+Архив и отчёт: proverki/full48/failed_partial_6240/REPORT.md; raw XML не
+правился и хранится в deterministic tar.gz. Исправление фикстуры и новый
+полный complete full48 обязательны; эта запись не объявляет их PASS.
+Прежние genuine/canonical240/primary0 не заменяют full48. Best122=7/8,
+новых public/MAIN не было, ожидания public остаются неподписанным draft.
+
+
+## Круг48: COPY и active saved namespace — actual проверки
+
+После сохранённого failed/partial full74971 устранены два metadata-дефекта:
+выход reference/C02 за COPY и смешение static ROOT metadata с active TMP CEL.
+Strict containment,physicalcensus,source/native guards не ослаблены;
+вычислительный/денежный AST, native24,реестр2673,попытки2754/public127 прежние.
+Новый metadata source748a/current543f отделён от executed ce45; previous5239
+и его lineage сохранены. DOC переносится побайтно из настоящего источника.
+
+Actual ROOT rep12/13/14: каждый exit0/1pass; все48: exit0/253pass/0skip,
+genuine включён; primary CHECK0/ворота127OK, cel_celi17 CHECK0. Терминалы
+подтверждены parent c7afdf9… . Это НЕ полный набор ветки: после owned commit
+нужны свежая collection и новый полноценный full48. Public/MAIN HOLD.
+Repair proof: proverki/full48/saved_namespace_repair/REPORT.md.
+Неполные20+F старого full не объявляются одной причиной; его архив сохранён.

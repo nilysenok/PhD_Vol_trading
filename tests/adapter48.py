@@ -85,19 +85,38 @@ _PIN_CHECKED=False
 
 EXECUTED_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/SOURCE12_FILES.json'
 EXECUTED_FILES_SHA='ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9'
-CANONICAL_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_FILES.json'
-CANONICAL_BINDING=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_BINDING.json'
-CANONICAL_BINDING_SHA='dbc6cf739a17d4d7b727e83825a00af7acc70ddb7e06ee621defc982e400ba87'
-CANONICAL_FILES_SHA='5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c'
+PREVIOUS_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_FILES.json'
+PREVIOUS_FILES_SHA='5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c'
+PREVIOUS_BINDING=ROOT/'docs/plany/trend/proverki/krug48/CURRENT_META12_BINDING.json'
+PREVIOUS_BINDING_SHA='dbc6cf739a17d4d7b727e83825a00af7acc70ddb7e06ee621defc982e400ba87'
+CANONICAL_SOURCE_FILES=ROOT/'docs/plany/trend/proverki/krug48/ACTIVE_SAVED_META12_FILES.json'
+CANONICAL_FILES_SHA='543f71364948b4bd797959955647f55bd5a0c720ef9a507d79e45a1777cccafe'
+CANONICAL_BINDING=ROOT/'docs/plany/trend/proverki/krug48/ACTIVE_SAVED_META12_BINDING.json'
+CANONICAL_BINDING_SHA='184c2256efc9cab5795d4b6c154fd0b0d1c7ee38db0eb2b77ed095032b167386'
 OWNED_SOURCE12=frozenset(name+'.py' for name in (*OVERLAY,'cel_resume48'))
+READER_CHANGED4=frozenset('scripts/trend/'+n for n in ('cel_run48.py','cel_cmd48.py','cel_select48.py','cel_doc48.py'))
+
+
+def _owned_rows48(payload):
+    rows=payload['rows'];seen={}
+    if len(rows)!=12:raise ValueError('exact12 producer source rows required')
+    for row in rows:
+        rel=Path(row['path']);name=rel.name
+        if rel.is_absolute():
+            recorded=Path(payload['ROOT'])
+            if rel.parent!=recorded/'scripts/trend':raise ValueError('absolute source ownership differs')
+            rel=rel.relative_to(recorded)
+        if rel.parts!=('scripts','trend',name) or name not in OWNED_SOURCE12 or name in seen:
+            raise ValueError('exact12 owned canonical source paths required')
+        seen[name]=dict(row,relative=str(rel))
+    if set(seen)!=OWNED_SOURCE12:raise ValueError('source row omitted or substituted')
+    return seen
 
 
 def _check_source_pins():
-    """Authenticate installed ROOT12 before imports, with no TMP default.
-
-    Canonical raw FILES is byteexact historic evidence. Its private row.source
-    paths are NOT followed in ROOT mode; row.path binds actual ROOT scripts.
-    An explicit private-source override still needs its explicit manifest SHA.
+    """Strict installed active12 with preserved executed/previous authorities.
+    Raw absolute rows are mapped by their signed recorded ROOT, never followed
+    as stale source paths. Private overrides still require their explicit pin.
     """
     global _PIN_CHECKED
     override=bool(os.environ.get('TREND48_SOURCE')) and SOURCE.resolve()!=(ROOT/'scripts/trend').resolve()
@@ -106,39 +125,24 @@ def _check_source_pins():
     expected=os.environ.get('TREND48_FILES_SHA') if override else CANONICAL_FILES_SHA
     if not expected:raise ValueError('explicit private12 SOURCE manifest SHA required')
     manifest=(SOURCE/('CURRENT_FILES12.json' if (SOURCE/'CURRENT_FILES12.json').exists() else 'FILES.json')) if override else CANONICAL_SOURCE_FILES
-    if hashlib.sha256(manifest.read_bytes()).hexdigest()!=expected:
-        raise ValueError('48 source manifest changed; explicit reviewed source pin required')
-    rows=json.loads(manifest.read_text())['rows']
+    if hashlib.sha256(manifest.read_bytes()).hexdigest()!=expected:raise ValueError('48 source manifest changed; explicit reviewed source pin required')
+    rows=_owned_rows48(json.loads(manifest.read_text()))
     if not override:
-        if hashlib.sha256(EXECUTED_SOURCE_FILES.read_bytes()).hexdigest()!=EXECUTED_FILES_SHA:
-            raise ValueError('executed SOURCE authority changed')
-        if hashlib.sha256(CANONICAL_BINDING.read_bytes()).hexdigest()!=CANONICAL_BINDING_SHA:
-            raise ValueError('CURRENT metadata binding changed')
+        for path,h in ((EXECUTED_SOURCE_FILES,EXECUTED_FILES_SHA),(PREVIOUS_SOURCE_FILES,PREVIOUS_FILES_SHA),(PREVIOUS_BINDING,PREVIOUS_BINDING_SHA),(CANONICAL_BINDING,CANONICAL_BINDING_SHA)):
+            if hashlib.sha256(path.read_bytes()).hexdigest()!=h:raise ValueError('executed/previous/active metadata authority changed')
         binding=json.loads(CANONICAL_BINDING.read_text())
-        if binding['executed_FILES_sha256']!=EXECUTED_FILES_SHA or binding['current_FILES_sha256']!=CANONICAL_FILES_SHA:
-            raise ValueError('CURRENT executed lineage differs')
-        old=json.loads(EXECUTED_SOURCE_FILES.read_text())['rows']
-        before={r['path']:r['after'] for r in old};after={r['path']:r['after'] for r in rows}
-        changed='scripts/trend/cel_resume48.py'
-        if len(before)!=12 or len(after)!=12 or before.keys()!=after.keys():
-            raise ValueError('CURRENT source rows differ from executed12')
-        if binding['changed_path']!=changed or before[changed]!=binding['old_helper_sha256'] or after[changed]!=binding['new_helper_sha256']:
-            raise ValueError('CURRENT helper lineage differs')
-        if [k for k in before if before[k]!=after[k]]!=[changed]:
-            raise ValueError('CURRENT must change exactly metadata helper')
-    if len(rows)!=12:raise ValueError('exact12 producer source rows required')
-    seen=set()
-    for row in rows:
-        rel=Path(row['path']);name=rel.name
-        if rel.is_absolute() or rel.parts!=('scripts','trend',name) or name not in OWNED_SOURCE12 or name in seen:
-            raise ValueError('exact12 owned canonical source paths required')
-        seen.add(name)
-        candidate=SOURCE/name if override else ROOT/rel
+        if binding['executed_SOURCE_sha256']!=EXECUTED_FILES_SHA or binding['previous_FILES_sha256']!=PREVIOUS_FILES_SHA or binding['current_FILES_sha256']!=CANONICAL_FILES_SHA:
+            raise ValueError('active metadata lineage differs')
+        previous=_owned_rows48(json.loads(PREVIOUS_SOURCE_FILES.read_text()))
+        changed={rows[n]['relative']:{'before':previous[n]['after'],'after':rows[n]['after']} for n in rows if previous[n]['after']!=rows[n]['after']}
+        if set(changed)!=READER_CHANGED4 or binding['changed_files']!=changed:raise ValueError('active revision must change exactly four metadata readers')
+        unchanged={rows[n]['relative']:rows[n]['after'] for n in rows if previous[n]['after']==rows[n]['after']}
+        if len(unchanged)!=8 or binding['unchanged_other8']!=unchanged:raise ValueError('active revision other8 changed')
+    for name,row in rows.items():
+        candidate=SOURCE/name if override else ROOT/row['relative']
         if candidate.resolve().parent!=SOURCE.resolve():raise ValueError('source symlink/path escape')
         if override and Path(row['source']).resolve()!=candidate.resolve():raise ValueError('private source row identity differs')
-        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=row['after']:
-            raise ValueError('48 source file drift: '+name)
-    if seen!=OWNED_SOURCE12:raise ValueError('source row omitted or substituted')
+        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=row['after']:raise ValueError('48 source file drift: '+name)
     _PIN_CHECKED=True
 
 

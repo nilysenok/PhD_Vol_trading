@@ -1,0 +1,59 @@
+{
+  "kind": "ACTIVE_SAVED_METADATA_ONLY48_BINDING",
+  "status": "VERIFIED_METADATA_SOURCE_ONLY_NOT_FINANCIAL_EXECUTION",
+  "executed_SOURCE_sha256": "ce45c9c08350194291644b8591ab30bedddf967b810f017db4ea184085fe71f9",
+  "previous_FILES_sha256": "5239eb203ab91a80fda20955854442416dafc27df3b6ca956b34489ee0c0c69c",
+  "current_FILES_sha256": "543f71364948b4bd797959955647f55bd5a0c720ef9a507d79e45a1777cccafe",
+  "current_SOURCE_manifest_sha256": "748a0a5ce5b66c005480c1ae098a9e3b2b670e545e73cfa25eaebc32fa68bbfb",
+  "changed_files": {
+    "scripts/trend/cel_select48.py": {
+      "before": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c",
+      "after": "f9f830608cf1043ffaf1d01e473d4b96c7ebade28a5b384d2fd6bfa891d7a9dc"
+    },
+    "scripts/trend/cel_run48.py": {
+      "before": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e",
+      "after": "5a77f95475064139ace9f46db73afbcc6e15f17755ede18e255d7568f71fce82"
+    },
+    "scripts/trend/cel_doc48.py": {
+      "before": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568",
+      "after": "cfefdd2f937878fd316363d70ab9ff2359409e1981f8fdad7c0e530eb1bd2c31"
+    },
+    "scripts/trend/cel_cmd48.py": {
+      "before": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36",
+      "after": "20597c8e231575e6ec91884c037450191b6be142934979abd0300a6535302be1"
+    }
+  },
+  "unchanged_other8": {
+    "scripts/trend/cel_grid48.py": "d527bcc8babd245c42f2b8c5ca4be633142ca7b13b0363444833197a78edc364",
+    "scripts/trend/cel_sel48.py": "da02a198af5e7d2e2e7c86d2ea59c5e932339189a82e627d11946cb68df3dc4f",
+    "scripts/trend/cel_bd.py": "4f4bb0ee0656b64686866bc12b41814df111bcef3d60763f54253ec2b759e8d9",
+    "scripts/trend/cel_cmdlate.py": "4c7147e3b924005c5f54f06fabdf4e8200548defc037719d0ba6831950bf7b05",
+    "scripts/trend/cel_sel25.py": "0df2e83f174281c962ed280e58b8d57f48b4f0b8db446747336df76268180594",
+    "scripts/trend/cel_vorota.py": "0db1cbaf58a289f1c70197bc9784a2d44bf5c41277292a7b5fe58293c5ce9368",
+    "scripts/trend/cel_wrt.py": "05a1643a2670d3179d7b0fbe1d1db10604ad1a1b0fae5aff2b1278a3f44558d7",
+    "scripts/trend/cel_resume48.py": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c"
+  },
+  "source_LINEAGE_sha256": "370551ba7c30b956e0b2d309a63281addb867dc544d2508968d2abc416d53a11",
+  "ROOT_patch_plan_sha256": "8a5e35ae27b7e94dfdd47cf64e432633eb23e158e765d7cc019170eee021bdad",
+  "historical_model_MF_sha256": "b83661b641cbb5730f7d44fe0b0a7df0b263699ed57160fb14392abfbdc5c100",
+  "old_private_archive": {
+    "/private/tmp/trend48_impl_rsi/cel_select48.py": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_select48.py.txt",
+    "/private/tmp/trend48_impl_rsi/cel_run48.py": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_run48.py.txt",
+    "/private/tmp/trend48_impl_rsi/cel_doc48.py": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_doc48.py.txt",
+    "/private/tmp/trend48_impl_rsi/cel_cmd48.py": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_cmd48.py.txt"
+  },
+  "previous_fixture_and_binding_preserved": true,
+  "actual_model_reexecutions": 0,
+  "native_registry_public_unchanged": true,
+  "source_peer_state": "ACTUAL_C20_AND_D_SOURCE_PASS",
+  "source_peer": {
+    "path": "/tmp/trend48_active_saved_source_peer/FINAL_REVIEW.json",
+    "sha256": "87852fff1d78c50b73949657d4b023609e79908593a8671fe954ab35cc50d8ec"
+  },
+  "source_peer_receipt_text": "{\n  \"status\": \"PASS_METADATA_SOURCE_REVIEW_NO_RUNTIME_ACCEPTANCE_CLAIM\",\n  \"SOURCE_sha256\": \"748a0a5ce5b66c005480c1ae098a9e3b2b670e545e73cfa25eaebc32fa68bbfb\",\n  \"CURRENT_FILES12_sha256\": \"543f71364948b4bd797959955647f55bd5a0c720ef9a507d79e45a1777cccafe\",\n  \"scope_sha256\": \"c76e29a9df79c086b5e8935b79bd669fd4b15a5c9ead6bab4767952e4642ec5b\",\n  \"independent_actual_namespace_checks\": {\n    \"passed\": 8,\n    \"seconds\": 0.04,\n    \"source\": \"/tmp/trend48_active_saved_source_peer/test_namespace.py\"\n  },\n  \"scope\": [\n    \"FreshactiveCEL closed ALL4+CONTROL/DOC paths, explicitmapping same resolvedactive context beforeIO, noglobalmutation/cache/rootfallback\",\n    \"CMD/SELECT/DOC/partialK readers propagate same namespace, explicitCSV/explicitobjects preserved, SELECTphysicalcensus still read even suppliedoutcome\",\n    \"Original outcomes/native/refusal/source alias validators called unchanged; readerroot matches currentnativevalidator R.CEL\",\n    \"Exactly4 changedfiles, other8byteexact inclresume; unaffectedfn/class AST and original writerconstants independentlyexact; changeddiff metadata-only\",\n    \"Four boundedtransportpatches+old4inertbeforeimages/sourceCurrent lineage; no oldexecuted model source rekey\"\n  ],\n  \"limitations\": [\n    \"Opaque actual19/API and realisticCMD regression acceptance are separate from this SOURCE review, pending parent/C results\",\n    \"No ROOT installation, original financial model rerun or actual financialdata read by reviewer\"\n  ],\n  \"ROOTwrites\": 0,\n  \"actual_models\": 0,\n  \"raw_payload_reads\": 0\n}\n",
+  "C_actual": {
+    "path": "/tmp/trend48_saved_reader_api/ACTUAL_C19_RECEIPT.json",
+    "sha256": "2b4252abd63fa8fd7cb335368a451ba46e4b0d45444ed93feba2cbf9e778c553"
+  },
+  "C_actual_receipt_text": "{\n  \"status\": \"ACTUAL_C19_PLUS_UNCHANGED_REALISTIC_CMD1_ALL20PASS\",\n  \"SOURCE_sha256\": \"748a0a5ce5b66c005480c1ae098a9e3b2b670e545e73cfa25eaebc32fa68bbfb\",\n  \"CURRENT_FILES12_sha256\": \"543f71364948b4bd797959955647f55bd5a0c720ef9a507d79e45a1777cccafe\",\n  \"FIRST_sha256\": \"8dc3a218f1ef51561ba3dbd22012425d996a6f30f50e7a35f84fb753451cc1b8\",\n  \"files\": {\n    \"safe_saved_io.py\": \"862ecfa11b4ae75f269a057137cb1639c2a4bfd09a69c8ad4a799911070fd974\",\n    \"test_saved_actual.py\": \"ea15d26f6d648d3ecbf3d625b51c0e4f6f72e2e0a984416fd3fa671bd1dcc05b\",\n    \"active_saved_auth.py\": \"3e6254c693545ea03ba842749f3f675af56ab361de98e28089e4a89c8ebe6c87\"\n  },\n  \"actual\": {\n    \"passed\": 20,\n    \"seconds\": 13.27,\n    \"exit_code\": 0,\n    \"session_id\": 74776,\n    \"log_sha256\": \"fcf0e053a284bf388d84738b987af381351e8f66636086486e5417c68152ea90\"\n  },\n  \"CHECK_sha256\": \"0d680077d3a18f17d3bc08a1474db14ad0a7eda31c47f3c2ab143ca8e3adf7f3\",\n  \"unchanged_CMD_test_sha256\": \"7e8b471aa5ac956f8c0c3441fb5fb1709ecf05c548bcd49727ef4109c3d42e83\",\n  \"DOC_fixture_SOURCE_sha256\": \"a9c941f462d726d16fb5f70cb061179a090cfd29377904e8386412f7c9860462\",\n  \"scope\": \"Actual all4+control/doc active paths, actualPICK localphysicalcensus, realpartialledger/cashproof, actualDOC completecachedsavedinputs; no shortenedfakeDOCschema; foreignpreIO; no globalleak; oldwriter/modelASTexact\",\n  \"metadata_auth\": \"exactSOURCE17files/exact12absoluteROOTpaths/sourceidentities/afterSHA testhelper only\",\n  \"producer_validators_stubbed\": false,\n  \"guard\": \"RAW4139 payload DENY/resolvedROOTmutationDENY/pandasnative ONLYticker metadata projection; financialmodel endpoints DENY\",\n  \"actual_market_prices_or_models\": 0,\n  \"ROOTwrites\": 0,\n  \"source_CURRENT_modified\": false,\n  \"prior_fixture_teardown_errors_preserved\": true\n}\n"
+}

@@ -82,16 +82,17 @@ def select48(selection,opened=(),path_of=None):
     return named,none,dropped
 
 
-def load_selection48(path,outcomes=None):
+def load_selection48(path,outcomes=None,*,saved_paths=None):
     """Strict saved boundary: CSV strings -> genuine bool/numbers, proven UNKNOWN K."""
     import json
     import cel_run48 as RUN
+    namespace=RUN.validate_saved_paths48(saved_paths)
     frame=pd.read_csv(path,keep_default_na=False,dtype=str)
     columns=['num','name','fam','sharpe','sharpe_h1','sharpe_h2','sharpe_next','admitted','wr_t','mera_k','K_k','version','control_wr_orig','wr_orig','ret_calendar','lag_sharpe','lag_ret_calendar','lag_dd','lag_wr_orig','mera_orig_k','K_orig_k','reason','eligible','orig_goals_met','family_eligibility']
     if list(frame.columns)!=columns:raise ValueError('selection48 saved exact schema required')
-    status=json.loads(RUN.OUTCOMES48.read_text()) if outcomes is None else outcomes
+    status=json.loads(namespace['OUTCOMES48'].read_text()) if outcomes is None else outcomes
     RUN.validate_saved_outcomes48(status,list(frame.name))
-    census=json.loads(RUN.CENSUS48.read_text())
+    census=json.loads(namespace['CENSUS48'].read_text())
     expected={k:v for k,v in status.items() if k!='completed'};expected['status']='TERMINAL_CENSUS_UNFINALIZED'
     if 'completed' in census or census!=expected:raise ValueError('selection48 missing/mismatched physical terminal census')
     for c in ('admitted','eligible','orig_goals_met'):

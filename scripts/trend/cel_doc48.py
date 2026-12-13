@@ -11,11 +11,13 @@ DOC48=R.CEL.parent/'CEL_KRUG48.md'
 VOL48=R.CEL/'vol_krug48.json'
 SELECTION48=R.CEL/'selection48.csv'
 
-def build(df,selection=None,stats=None,control=None,outcomes=None):
-    selection=PICK.load_selection48(SELECTION48,outcomes) if selection is None else selection
-    stats=json.loads(VOL48.read_text()) if stats is None else stats
-    control=json.loads((R.CEL/'control48.json').read_text()) if control is None else control
-    outcomes=json.loads((R.CEL/'outcomes48.json').read_text()) if outcomes is None else outcomes
+def build(df,selection=None,stats=None,control=None,outcomes=None,*,saved_paths=None):
+    import cel_run48 as RUN
+    namespace=RUN.validate_saved_paths48(saved_paths)
+    selection=PICK.load_selection48(namespace['SELECTION48'],outcomes,saved_paths=namespace) if selection is None else selection
+    stats=json.loads(namespace['VOL48'].read_text()) if stats is None else stats
+    control=json.loads(namespace['CONTROL48'].read_text()) if control is None else control
+    outcomes=json.loads(namespace['OUTCOMES48'].read_text()) if outcomes is None else outcomes
     named,none,dropped=PICK.select48(selection);by=df.set_index('name');pick=selection.set_index('name');factor=KAL.dev_factor()
     ids={n:f'{f}{i:02}' for f in G.FAMILY_RU48 for i,n in enumerate(G.family_nodes(f),1)}
     lines=['# CEL_KRUG48: разработка по 30.12.2021','',

@@ -35,27 +35,29 @@ def measure_control(path=None):
     return {'name':G48.S4X,'wr_orig':value,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'definition':'legacy mean17, inactive ticker0; historical S4x admission floor unchanged','version':PICK.VERSION,
             'comparison_name':G48.CONTROL,'comparison_wr_orig':comparison_value,'comparison_sha256':hashlib.sha256(comparison_path.read_bytes()).hexdigest()}
 
-def _outcomes(df):
-    return R48.validate_saved_outcomes48(json.loads(R48.OUTCOMES48.read_text()),list(df.name))
+def _outcomes(df,*,saved_paths=None):
+    namespace=R48.validate_saved_paths48(saved_paths)
+    return R48.validate_saved_outcomes48(json.loads(namespace['OUTCOMES48'].read_text()),list(df.name))
 
 def _same(a,b):
     import numpy as np
     a,b=np.asarray(a,float),np.asarray(b,float)
     return a.shape==b.shape and np.array_equal(np.isnan(a),np.isnan(b)) and np.isfinite(a[~np.isnan(a)]).all() and np.isfinite(b[~np.isnan(b)]).all() and np.allclose(a[~np.isnan(a)],b[~np.isnan(b)],rtol=0,atol=TOL)
 
-def check_selection48(df):
+def check_selection48(df,*,saved_paths=None):
+    namespace=R48.validate_saved_paths48(saved_paths)
     import pandas as pd
     import numpy as np
     import cel_select48 as PICK
-    if not R48.SELECTION48.exists():return ['selection48.csv missing']
-    got=PICK.load_selection48(R48.SELECTION48)
+    if not namespace['SELECTION48'].exists():return ['selection48.csv missing']
+    got=PICK.load_selection48(namespace['SELECTION48'],saved_paths=namespace)
     if list(got.name)!=list(df.name):return ['selection48 names/order']
-    status=_outcomes(df);values={};duplicates=[]
-    reference=R.load_series(R.CEL/G48.CONTROL/'daily.parquet')[0]
+    status=_outcomes(df,saved_paths=namespace);values={};duplicates=[]
+    reference=R.load_series(namespace['CEL']/G48.CONTROL/'daily.parquet')[0]
     for n in df.name:
-        w=R.load_series(R.CEL/n/'daily.parquet')[0];values[n]=PICK.orig_share(w,M.rows_of(w,*R.WIN['full']))
+        w=R.load_series(namespace['CEL']/n/'daily.parquet')[0];values[n]=PICK.orig_share(w,M.rows_of(w,*R.WIN['full']))
         if all(np.array_equal(getattr(w,k),getattr(reference,k)) for k in ('P','G','C')):duplicates.append(n)
-    control=measure_control();stored=json.loads((R.CEL/'control48.json').read_text())
+    control=measure_control();stored=json.loads((namespace['CEL']/'control48.json').read_text())
     if stored!=control:return ['control48 changed or not measured exactly']
     expected=PICK.selection48(df,control['wr_orig'],values,duplicates,outcomes=status)
     if set(expected.columns)!=set(got.columns):return ['selection48 schema']
@@ -153,13 +155,14 @@ def cmd_run48():
     print(f"посчитано {len(df48)} строк круга 48; допущено {int(df48['admitted'].sum())}; названо: {named}; отпали: {[(a, c) for a, c, *_ in dropped]}; без кандидата: {none}")
 
 
-def check_reestr48(d_prev,d48,stats=True):
+def check_reestr48(d_prev,d48,stats=True,*,saved_paths=None):
+    namespace=R48.validate_saved_paths48(saved_paths)
     import numpy as np
-    status=_outcomes(d48);by={p.name:p for p in G48.krug48()};pts=[by[n] for n in status['completed_names']];bad=[]
+    status=_outcomes(d48,saved_paths=namespace);by={p.name:p for p in G48.krug48()};pts=[by[n] for n in status['completed_names']];bad=[]
     if list(d48.name)!=[p.name for p in pts] or list(d48.num)!=list(range(len(d_prev)+1,len(d_prev)+len(pts)+1)):return ['round48 genuine completed names/numbers']
     for c in ('sharpe','sharpe_h1','sharpe_h2','sharpe_next','mera','mera_t','lag_sharpe','lag_ret','lag_dd','lag_wr','lag_wr_t','dd_port','ret_k','mera_k'):
         if not np.isfinite(np.asarray(d48[c],float)).all():bad.append('round48 nonfinite '+c)
-    want=R48.add_k48(d48,d_prev)
+    want=R48.add_k48(d48,d_prev,saved_paths=namespace)
     for c in ('K','K_t'):
         if not _same(d48[c],want[c]):bad.append('round48 known/incomplete '+c)
     if len(d48):
@@ -171,14 +174,15 @@ def check_reestr48(d_prev,d48,stats=True):
     if [list(d48[c]) for c in ('fam','base','wts','strat')]!=[[getattr(p,c) for p in pts] for c in ('fam','base','wts','strat')]:bad.append('round48 metadata')
     if (d48.krug!=48).any():bad.append('round48 round')
     for n in status['blocked_points']:
-        if (R.CEL/n['name']/'daily.parquet').exists():bad.append('round48 blocked point has fake native series')
-    return bad+(check_stats48(pts) if stats else [])
+        if (namespace['CEL']/n['name']/'daily.parquet').exists():bad.append('round48 blocked point has fake native series')
+    return bad+(check_stats48(pts,saved_paths=namespace) if stats else [])
 
-def check_stats48(pts):
+def check_stats48(pts,*,saved_paths=None):
     """New book-aware schema; never applies old single-book maxn<=top validator."""
+    namespace=R48.validate_saved_paths48(saved_paths)
     import math
     import cel_dannye as D
-    st=json.loads(R48.VOL48.read_text()) if R48.VOL48.exists() else {};bad=[]
+    st=json.loads(namespace['VOL48'].read_text()) if namespace['VOL48'].exists() else {};bad=[]
     def number(x):return type(x) in (int,float) and math.isfinite(x)
     def integer(x):return type(x) is int and x>=0
     for p in pts:
@@ -206,30 +210,33 @@ def check_stats48(pts):
     return bad
 
 
-def check_doc48(df):
-    if not DOC48.DOC48.exists():
+def check_doc48(df,*,saved_paths=None):
+    namespace=R48.validate_saved_paths48(saved_paths)
+    if not namespace['DOC48'].exists():
         return ["CEL_KRUG48.md нет"]
-    return [] if DOC48.DOC48.read_text(encoding="utf-8") == DOC48.build(df) else ["CEL_KRUG48.md не совпадает с пересборкой из реестра"]
+    return [] if namespace['DOC48'].read_text(encoding="utf-8") == DOC48.build(df,saved_paths=namespace) else ["CEL_KRUG48.md не совпадает с пересборкой из реестра"]
 
 
-def doc48_all():
+def doc48_all(*,saved_paths=None):
     """`--doc`: документ круга 48 из полного реестра (None — круг 48 не посчитан); недостающие ряды не пересчитываются."""
+    namespace=R48.validate_saved_paths48(saved_paths)
     df = R.read_reestr_all()
-    if not (df["krug"] == 48).any() and not R48.OUTCOMES48.exists():
+    if not (df["krug"] == 48).any() and not namespace['OUTCOMES48'].exists():
         return None
-    text = DOC48.build(df)
-    DOC48.DOC48.write_text(text, encoding="utf-8")
+    text = DOC48.build(df,saved_paths=namespace)
+    namespace['DOC48'].write_text(text, encoding="utf-8")
     return "CEL_KRUG48.md пересобран"
 
 
-def check48(df_all=None):
+def check48(df_all=None,*,saved_paths=None):
     """Все проверки круга 48 для `--check` (реестр и документ); нет строк круга 48 — пусто."""
+    namespace=R48.validate_saved_paths48(saved_paths)
     df_all = R.read_reestr_all() if df_all is None else df_all
     d_prev, d48 = R48.split48(df_all)
-    if not len(d48) and not R48.OUTCOMES48.exists():
+    if not len(d48) and not namespace['OUTCOMES48'].exists():
         return []
-    bad = check_reestr48(d_prev, d48)
-    return bad + (check_selection48(d48) + check_doc48(df_all) if not bad else [])
+    bad = check_reestr48(d_prev, d48,saved_paths=namespace)
+    return bad + (check_selection48(d48,saved_paths=namespace) + check_doc48(df_all,saved_paths=namespace) if not bad else [])
 
 
 def check_late():

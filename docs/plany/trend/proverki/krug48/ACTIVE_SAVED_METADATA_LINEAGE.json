@@ -1,0 +1,32 @@
+{
+  "kind": "SOURCE_CURRENT48_ACTIVE_SAVED_READERS_NOT_EXECUTED_MODEL_SOURCE",
+  "parent_ACK_sha256": "3e4975fcf3e69d4e40ce54383ce9ee1ea050ca53c97f283736633ee5e265823d",
+  "FIRST_sha256": "8dc3a218f1ef51561ba3dbd22012425d996a6f30f50e7a35f84fb753451cc1b8",
+  "proposal_sha256": "b6c080a22257d71d595654cb2cda248265d811d61e2a3610e3c85cdb5c1d5418",
+  "old_executed_source": "ce45 original model sources and original metadata MF/native24 unchanged",
+  "previous_current_helper": "b0bd4054d7dbc5f26fe0e1dc53e7c920646fcf9e2775ff312c965316f742b00c cel_resume48 indexed unchanged",
+  "archive_required_before_rebinding": [
+    {
+      "source": "/tmp/trend48_impl_active_saved/before/cel_run48.py",
+      "sha256": "5f3133e8e4525ec46c2bbe7c71f47b1946a88699e341a3239b4c73330f13521e",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_run48.py.txt"
+    },
+    {
+      "source": "/tmp/trend48_impl_active_saved/before/cel_cmd48.py",
+      "sha256": "0888147b915aac07db759278956225b3233f1dc5c1bc6229d90469d61b769d36",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_cmd48.py.txt"
+    },
+    {
+      "source": "/tmp/trend48_impl_active_saved/before/cel_select48.py",
+      "sha256": "22bab3c1694da6f3d97b2ec6b451288f59e8a932a5cdcc7febf6ed5581a8c74c",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_select48.py.txt"
+    },
+    {
+      "source": "/tmp/trend48_impl_active_saved/before/cel_doc48.py",
+      "sha256": "5c71bc5a70a8debba811fac23746e72852553bcb975c534dbd6f13df27f27568",
+      "target": "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_trend/docs/plany/trend/proverki/krug48/source_before_active_saved/cel_doc48.py.txt"
+    }
+  ],
+  "proof_alias_policy": "old logical executed/code-source bindings point immutable exact beforeimages for4newlychanged files; no old model MF/plan/native rewrite",
+  "actual_model_reexecutions": 0
+}
