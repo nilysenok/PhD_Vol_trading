@@ -58,6 +58,10 @@ def columns_of(strat, wr, lag_sharpe, lag_ret, lag_dd):
 
 def k_t(mera_by_name, neighbours_by_name):
     """K_t = среднее mera_t по точке и её соседям (меньше — лучше); соседи — те же, что у K."""
+    import cel_grid49 as G49
+    if set(mera_by_name) & {p.name for p in G49.krug49()}:
+        import cel_run49 as R49
+        return R49.k_values49(mera_by_name, neighbours_by_name)
     import cel_grid48 as G48
     if set(mera_by_name) & {p.name for p in G48.krug48()}:
         import cel_run48 as R48
@@ -119,9 +123,10 @@ def neighbours_of(name, krug):
     import cel_grid46 as G46
     import cel_grid47 as G47
     import cel_grid48 as G48
+    import cel_grid49 as G49
     if krug == 1:
         return [x.name for x in G.neighbours(G.by_name()[name])]
-    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7, 8: G8, 9: G9, 10: G10, 11: G11, 12: G12, 13: G13, 14: G14, 15: G15, 16: G16, 17: G17, 18: G18, 19: G19, 20: G20, 21: G21, 22: G22, 23: G23, 24: G24, 25: G25, 26: G26, 27: G27, 28: G28, 29: G29, 30: G30, 31: G31, 32: G32, 33: G33, 34: G34, 35: G35, 36: G36, 37: G37, 38: G38, 39: G39, 40: G40, 41: G41, 42: G42, 43: G43, 44: G44, 45: G45, 46: G46, 47: G47, 48: G48}[krug].neighbours_names(name)
+    return {2: G2, 3: G3, 4: G4, 5: G5, 6: G6, 7: G7, 8: G8, 9: G9, 10: G10, 11: G11, 12: G12, 13: G13, 14: G14, 15: G15, 16: G16, 17: G17, 18: G18, 19: G19, 20: G20, 21: G21, 22: G22, 23: G23, 24: G24, 25: G25, 26: G26, 27: G27, 28: G28, 29: G29, 30: G30, 31: G31, 32: G32, 33: G33, 34: G34, 35: G35, 36: G36, 37: G37, 38: G38, 39: G39, 40: G40, 41: G41, 42: G42, 43: G43, 44: G44, 45: G45, 46: G46, 47: G47, 48: G48, 49: G49}[krug].neighbours_names(name)
 
 
 def k_t_all(df):

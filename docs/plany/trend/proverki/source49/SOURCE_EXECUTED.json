@@ -1,0 +1,48 @@
+{
+  "status": "AUTHOR_SOURCE49_REV1_E_ONLY_FROZEN_INDEPENDENT_ACCEPTANCE_PENDING",
+  "files": {
+    "FILES.json": "e7cd9db5e724a91ae97f862dc4fc539b7c516b7848944893191088f6ed57eb22",
+    "SOURCE.patch": "223633d00e6a8984eadca318dc911ddfa6f26603446f3f06bb94916aca15687e",
+    "BEFORE.json": "59b347d414bb655f6337396f6740e8db6972ba7d55a2991292fe6a5d4f8e3bf3",
+    "GATES.md": "874994b36c39ba65cf2ef24cb3607c3bd9be07f562a474bf650a59f73eb089eb",
+    "ARCHITECTURE49.md": "44dc2f40b68d4f05b696e5d819e45022aa6046f3a61eef8e6a230c2b8326d926",
+    "CHECK.txt": "4b3ac3633ba5b3d98e8a3083439cea4096e291e8a19e6c6e53e104f01dec1401",
+    "HISTORICAL_ORIGINAL.json": "2ce17ad57d6700cde3a22db24e8ca5bba04b09a2334f9806983c9331c955ee9e",
+    "E_REPAIR.patch": "b5504496b129fe4c8805fa7ac65c0adece499aac6a0085bcb9688ebb90bcf7f5",
+    "REPAIR_SCOPE.json": "68e8d65231588629ac81d497c88e68fab9062f1fbaea117a4ef3c9853c7f99b3",
+    "checks/check49.py": "3cd7fa1b5d5135b37f734b64adb6601d7034ed50a134cf469b47dcb4a6cc8b33",
+    "checks/loader49.py": "27589555adadf3ae4bec27a1a0cf1f3f832feb78adbbe7d2170a7c5dcfdfc5bc",
+    "checks/check_required_E49.py": "6d1bf35252386decfc2b671b83d783363b186a56e6ee2a7e6ae0018663e7c509",
+    "checks/AUTHOR_CHECK.log": "4660bee7f972e6b108c9c4c109328dae29f74ae9323349a611677b10ea57cae0",
+    "checks/REQUIRED_E_CHECK.log": "8a6b1743142925f6184a63a90140e3b9f1aa625dfb4288c88a51006f118207b2"
+  },
+  "source_files": {
+    "/tmp/trend49_impl_rev1/cel_bd.py": "3b38e2ff06e0d8a729f3028bd59a741bbf8bcab234dd3b8e73eacc235fb7710e",
+    "/tmp/trend49_impl_rev1/cel_cmd49.py": "3c7ad66dd6b0ca9dcac72bda5828c0c406ce89bf777a0297abec23315367a270",
+    "/tmp/trend49_impl_rev1/cel_cmdlate.py": "ebb088b6789f093234770d659cb89d8479af053899eaf8ee30ad21f984d96c82",
+    "/tmp/trend49_impl_rev1/cel_doc49.py": "b87b86ba735bffbfc12cb7a5d3cc0771c34ab313edea174b5e2b9c6f824c43e9",
+    "/tmp/trend49_impl_rev1/cel_grid49.py": "45edeb9426680fac0cfa01b688727b61cd7bd7103b4e5d2f0ddf174b156296b0",
+    "/tmp/trend49_impl_rev1/cel_run49.py": "af367260cea2608fd95924e8751cea655ec0c73c5804101c33be7bae31769038",
+    "/tmp/trend49_impl_rev1/cel_sel25.py": "6df50323d3f588d0709360e441ed663485f2bd1cc60346cc05e4bb62214cd0e2",
+    "/tmp/trend49_impl_rev1/cel_sel49.py": "acdecee5a2a3f793bb8f4512eed1314f9a969883c47a0c44be674fa3b875a8e5",
+    "/tmp/trend49_impl_rev1/cel_select49.py": "a276bc6eb2c32242c3a585bc894a147e69335779fe7415a3761dfa20e0b60878",
+    "/tmp/trend49_impl_rev1/cel_vorota.py": "e9c53fe045e4f32c8b7e027cd7fbb81403876792e96e6852ec66f203c6fc0b89",
+    "/tmp/trend49_impl_rev1/cel_wrt.py": "9cdde53a1b9d1aa702818376b59be928021b9686745f997c1396276f300d8a32"
+  },
+  "API_manifest_sha256": "214e89c2e176c024cc78e9cdfce675416ad9e6bf963d6f7f942dac67ec70afc9",
+  "API_sha256": "cb93fd6d1b24add384646367cc2fb390dadfb7e61f6ae9eb85de65788fcfb308",
+  "historical_source": {
+    "path": "/tmp/trend49_impl/SOURCE_MANIFEST.json",
+    "sha256": "cba7d10b6a1c6cfaf09d645e4b56ce5ba81908df84237ee30f95834e7b8b3034"
+  },
+  "actual_market_payload_reads": 0,
+  "actual_trial_models": 0,
+  "ROOTwrites": 0,
+  "repair": "Only explicit E=None exemption removed. Other10 source files byteequal, all other RUN function/class AST exact. Missing E never fabricated.",
+  "needs": [
+    "Independent same E paired test",
+    "C revised production fixture suite",
+    "SOURCE peer/parent repeat",
+    "Future actual MF/GO"
+  ]
+}

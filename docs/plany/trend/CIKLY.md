@@ -715,3 +715,44 @@ Preregcommit предшествует отдельному SOURCE GO; FIRST/sour
 Счёт2673registry/2754actualDEV/129public/legacyextra2/N2885 неизменен;
 печатный generator2753/N2882/DSRlegacyactive-ret252 сохранён отдельно.
 Нет результата49, admission или нового пропуска. Работа продолжаетсядо8/8.
+
+## Круг49: SOURCE и синтетические проверки, до реальных данных
+
+Prereg ac683 зафиксировал science3480 и API214e; экономика не менялась.
+Принят producer SOURCErev1 5e045591/FILESe7cd9db5:11файлов
+(6новых/5overlays), исправление required-E ограничено целостностью wide.
+Peerf91e88 и родительские6pure подтверждены.
+
+INITIAL FIRST8b27 до API и finalFIRST62/старые3RED сохранены с причинами.
+Producer API suite thirdSOURCE134523:109syntheticPASS у автора и родителя
+(f78b/eeda), после исправлений тестовых fixture/метаданных. Старые
+19f1/a3a/ошибки и логи не объявляются PASS. Независимый SOURCErev1e0c90
+принят peer022def/parent29pure; прежний7023 и3RED/fixture5adf/6RED retained.
+Ни один SOURCE/toy PASS не означает рыночный TRAIN admission/genuine/full.
+
+Исторические FILES/SOURCE сохраняют private refs дословно. Отдельный
+portable ROOT_SCOPE доказывает текущие11, неизменные383 и exactbefore5;
+cold tests не зависят от private defaults или ослабления guard.
+Promotion SOURCE22fba/FINAL_READY9eb050: cold staged116PASS (109прежних
+assertions+7guards), 0skip; родитель116PASS и all-attrs isolation exit0.
+Это SOURCE/staged проверка, не genuine ROOT/fullbranch/финансовый допуск.
+
+Реальный счёт49 не начат; нет новых баров/денежных серий/admission/public.
+Разработка8trials, cap129, fixedS3, all17/У6/oldfloor/caps/unit/execution
+не меняются. Всего2673registry/2754actualDEV/129public/legacyextra2/N2885;
+generator2753/N2882/legacyactive-ret252 отделён. Финансовые stages/runtime
+GO, независимый TRAIN, genuine/fullbranch/CHECK ещё PENDING.
+Proof: proverki/source49/FILES_EXECUTED.json, SOURCE_EXECUTED.json,
+ROOT_SCOPE.json и before/. Запусков/пропусков эта запись не разрешает.
+
+Warning audit4ca43:80операций finite,8строк finite, scalar diff=5.551115123125783e−17;
+27saved-only replays,81warnings сохранены, результат finite/bit-exact;
+flags0→159 наблюдались. Нет suppression/sourcefix или доказанной
+ошибки библиотеки. Synthetic replay arrays/code сохранены как inert proof.
+
+Technical promotion peer223cc561 подтверждён:5/5,109AST identity+7guards;
+cold417 проверен с запретом чтения oldROOT/main/чужихTMP до импорта,
+0forbidden opens; defaultcollect116unique без financialimports.
+Allattrs/class/cel/sys.path восстановлены; доказательства и guardcode
+в архиве. Это technical SOURCE/staged PASS, не установленный ROOT49
+genuine/fullbranch/финансовый TRAIN. Parent copy/afterCHECK ещё отдельны.

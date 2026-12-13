@@ -1,0 +1,96 @@
+{
+  "anchor": "S4-H4-p40-m3-L-f0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+  "fixedS3h": "S3-H1-N50-MN-L-f0+xd+hh126a63top3wNu+dv",
+  "history_cap": 129,
+  "declared_trials": 8,
+  "rows": [
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "family": "G49A",
+      "a": 1,
+      "r": 0,
+      "suffix": "+dv",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "family": "G49A",
+      "a": 1,
+      "r": 1,
+      "suffix": "+dv",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "family": "G49A",
+      "a": 2,
+      "r": 0,
+      "suffix": "+dv",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+      "family": "G49A",
+      "a": 2,
+      "r": 1,
+      "suffix": "+dv",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50+dv"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "family": "G49A0",
+      "a": 1,
+      "r": 0,
+      "suffix": "",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "family": "G49A0",
+      "a": 1,
+      "r": 1,
+      "suffix": "",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "family": "G49A0",
+      "a": 2,
+      "r": 0,
+      "suffix": "",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ]
+    },
+    {
+      "name": "S4-H4-p40-m3-L-f0+t3a2of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+      "family": "G49A0",
+      "a": 2,
+      "r": 1,
+      "suffix": "",
+      "neighbours": [
+        "S4-H4-p40-m3-L-f0+t3a1of3r1+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50",
+        "S4-H4-p40-m3-L-f0+t3a2of3r0+mx60q50a2of3r1+mf100e50+hDN50+ch126a63wpa504p50top3wS50"
+      ]
+    }
+  ]
+}

@@ -184,6 +184,9 @@ def held_grid25(mk, pt, cache=None):
 
 def positions25(mk, pt, cache=None):
     """Позиции бумаг точки P25 на общей сетке баров: вес по `cel_sel12.hold_weight` (`Nu` — 1/n на место, `S50` — 1/k, не больше 50 %) × место × множитель; сумма весов ≤ 1 проверяется."""
+    if getattr(pt, "q49_a", 0):
+        import cel_sel49
+        return cel_sel49.positions49(mk, pt, cache)
     if getattr(pt, "q48_kind", ""):
         import cel_sel48
         return cel_sel48.positions48(mk, pt, cache)
