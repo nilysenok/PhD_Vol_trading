@@ -1,0 +1,1990 @@
+{
+  "version": "DIV_NORMALIZED_SVOD48_V1",
+  "cutoff": "2026-02-03",
+  "columns": [
+    "ticker",
+    "record",
+    "dps",
+    "announce",
+    "godna",
+    "godna_korr"
+  ],
+  "rows": [
+    {
+      "ticker": "AFLT",
+      "record": "2017-07-14T00:00:00",
+      "dps": 17.48,
+      "announce": "2017-05-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "AFLT",
+      "record": "2018-07-06T00:00:00",
+      "dps": 12.81,
+      "announce": "2018-05-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "AFLT",
+      "record": "2019-07-05T00:00:00",
+      "dps": 2.69,
+      "announce": "2019-05-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "AFLT",
+      "record": "2025-07-18T00:00:00",
+      "dps": 5.27,
+      "announce": "2025-05-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2015-07-15T00:00:00",
+      "dps": 1.47,
+      "announce": "2015-04-23T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2016-07-19T00:00:00",
+      "dps": 2.09,
+      "announce": "2016-05-05T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2017-07-20T00:00:00",
+      "dps": 8.93,
+      "announce": "2017-04-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2018-07-14T00:00:00",
+      "dps": 5.24,
+      "announce": "2018-05-04T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2018-10-15T00:00:00",
+      "dps": 5.93,
+      "announce": "2018-08-07T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2019-07-15T00:00:00",
+      "dps": 4.11,
+      "announce": "2019-04-25T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2019-10-14T00:00:00",
+      "dps": 3.84,
+      "announce": "2019-08-27T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2020-07-13T00:00:00",
+      "dps": 2.63,
+      "announce": "2020-05-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2021-07-04T00:00:00",
+      "dps": 9.54,
+      "announce": "2021-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2021-10-19T00:00:00",
+      "dps": 8.79,
+      "announce": "2021-08-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2023-10-18T00:00:00",
+      "dps": 3.77,
+      "announce": "2023-08-29T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2024-05-31T00:00:00",
+      "dps": 2.02,
+      "announce": "2024-04-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "ALRS",
+      "record": "2024-10-19T00:00:00",
+      "dps": 2.49,
+      "announce": "2024-08-27T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "GAZP",
+      "record": "2022-10-11T00:00:00",
+      "dps": 51.03,
+      "announce": "2022-08-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2015-07-07T00:00:00",
+      "dps": 0.0156,
+      "announce": "2015-05-13T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2016-07-08T00:00:00",
+      "dps": 0.0389,
+      "announce": "2016-05-13T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2017-07-10T00:00:00",
+      "dps": 0.0466,
+      "announce": "2017-05-24T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2018-07-07T00:00:00",
+      "dps": 0.0263,
+      "announce": "2018-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2019-07-09T00:00:00",
+      "dps": 0.0367,
+      "announce": "2019-05-29T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2020-10-10T00:00:00",
+      "dps": 0.0357,
+      "announce": "2020-09-08T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2021-07-10T00:00:00",
+      "dps": 0.053,
+      "announce": "2021-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2022-07-10T00:00:00",
+      "dps": 0.053,
+      "announce": "2022-06-14T00:00:00",
+      "godna": 0,
+      "godna_korr": 0
+    },
+    {
+      "ticker": "HYDR",
+      "record": "2023-07-11T00:00:00",
+      "dps": 0.0503,
+      "announce": "2023-06-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2015-06-09T00:00:00",
+      "dps": 0.0010397,
+      "announce": "2015-04-09T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2016-06-21T00:00:00",
+      "dps": 0.0178,
+      "announce": "2016-04-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2017-06-20T00:00:00",
+      "dps": 0.1468,
+      "announce": "2017-04-07T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2018-06-01T00:00:00",
+      "dps": 0.1304,
+      "announce": "2018-03-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2019-05-31T00:00:00",
+      "dps": 0.1716,
+      "announce": "2019-03-15T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2020-06-01T00:00:00",
+      "dps": 0.1962,
+      "announce": "2020-03-18T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2021-06-07T00:00:00",
+      "dps": 0.1807,
+      "announce": "2021-03-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2022-06-10T00:00:00",
+      "dps": 0.2366,
+      "announce": "2022-03-30T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2023-05-30T00:00:00",
+      "dps": 0.2837,
+      "announce": "2023-03-20T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2024-06-03T00:00:00",
+      "dps": 0.326,
+      "announce": "2024-03-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "IRAO",
+      "record": "2025-06-09T00:00:00",
+      "dps": 0.3538,
+      "announce": "2025-03-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2015-07-14T00:00:00",
+      "dps": 94.0,
+      "announce": "2015-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2015-12-24T00:00:00",
+      "dps": 65.0,
+      "announce": "2015-10-27T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2016-07-12T00:00:00",
+      "dps": 112.0,
+      "announce": "2016-04-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2016-12-23T00:00:00",
+      "dps": 75.0,
+      "announce": "2016-10-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2017-07-10T00:00:00",
+      "dps": 120.0,
+      "announce": "2017-04-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2017-12-22T00:00:00",
+      "dps": 85.0,
+      "announce": "2017-10-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2018-07-11T00:00:00",
+      "dps": 130.0,
+      "announce": "2018-04-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2018-12-21T00:00:00",
+      "dps": 95.0,
+      "announce": "2018-10-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2019-07-09T00:00:00",
+      "dps": 155.0,
+      "announce": "2019-04-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2019-12-20T00:00:00",
+      "dps": 192.0,
+      "announce": "2019-10-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2020-07-10T00:00:00",
+      "dps": 350.0,
+      "announce": "2020-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2020-12-18T00:00:00",
+      "dps": 46.0,
+      "announce": "2020-10-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2021-07-05T00:00:00",
+      "dps": 213.0,
+      "announce": "2021-04-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2021-12-21T00:00:00",
+      "dps": 340.0,
+      "announce": "2021-10-13T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2022-12-21T00:00:00",
+      "dps": 537.0,
+      "announce": "2022-10-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2022-12-21T00:00:00",
+      "dps": 256.0,
+      "announce": "2022-11-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2023-06-05T00:00:00",
+      "dps": 438.0,
+      "announce": "2023-04-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2023-12-17T00:00:00",
+      "dps": 447.0,
+      "announce": "2023-10-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2024-05-07T00:00:00",
+      "dps": 498.0,
+      "announce": "2024-03-22T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2024-12-17T00:00:00",
+      "dps": 514.0,
+      "announce": "2024-10-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2025-06-03T00:00:00",
+      "dps": 541.0,
+      "announce": "2025-03-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LKOH",
+      "record": "2026-01-12T00:00:00",
+      "dps": 397.0,
+      "announce": "2025-11-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2015-04-18T00:00:00",
+      "dps": 78.0,
+      "announce": "2015-03-05T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2016-04-18T00:00:00",
+      "dps": 78.0,
+      "announce": "2016-03-03T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2017-06-20T00:00:00",
+      "dps": 78.0,
+      "announce": "2017-05-05T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2018-07-10T00:00:00",
+      "dps": 78.0,
+      "announce": "2018-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2019-07-10T00:00:00",
+      "dps": 78.0,
+      "announce": "2019-05-15T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2020-05-12T00:00:00",
+      "dps": 30.0,
+      "announce": "2020-03-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2020-10-12T00:00:00",
+      "dps": 20.0,
+      "announce": "2020-08-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2021-05-11T00:00:00",
+      "dps": 39.0,
+      "announce": "2021-03-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2023-07-07T00:00:00",
+      "dps": 78.0,
+      "announce": "2023-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2024-05-02T00:00:00",
+      "dps": 100.0,
+      "announce": "2024-03-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "LSRG",
+      "record": "2025-04-29T00:00:00",
+      "dps": 78.0,
+      "announce": "2025-03-14T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2015-06-19T00:00:00",
+      "dps": 132.57,
+      "announce": "2015-04-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2015-10-09T00:00:00",
+      "dps": 88.4,
+      "announce": "2015-07-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-01-08T00:00:00",
+      "dps": 179.77,
+      "announce": "2015-12-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-06-17T00:00:00",
+      "dps": 42.3,
+      "announce": "2016-04-08T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-09-23T00:00:00",
+      "dps": 84.6,
+      "announce": "2016-08-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2016-12-23T00:00:00",
+      "dps": 126.12,
+      "announce": "2016-10-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2017-06-23T00:00:00",
+      "dps": 67.41,
+      "announce": "2017-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2017-09-15T00:00:00",
+      "dps": 115.51,
+      "announce": "2017-07-27T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2018-07-06T00:00:00",
+      "dps": 135.5,
+      "announce": "2018-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2018-12-21T00:00:00",
+      "dps": 137.38,
+      "announce": "2018-10-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2019-06-14T00:00:00",
+      "dps": 166.78,
+      "announce": "2019-03-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2020-01-10T00:00:00",
+      "dps": 147.19,
+      "announce": "2019-11-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2020-06-19T00:00:00",
+      "dps": 157.0,
+      "announce": "2020-04-13T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2021-01-08T00:00:00",
+      "dps": 245.31,
+      "announce": "2020-11-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2021-06-25T00:00:00",
+      "dps": 245.31,
+      "announce": "2021-04-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2021-12-31T00:00:00",
+      "dps": 294.37,
+      "announce": "2021-11-10T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2024-01-11T00:00:00",
+      "dps": 412.13,
+      "announce": "2023-11-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MGNT",
+      "record": "2024-07-15T00:00:00",
+      "dps": 412.13,
+      "announce": "2024-05-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2015-05-12T00:00:00",
+      "dps": 3.87,
+      "announce": "2015-03-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2016-05-16T00:00:00",
+      "dps": 7.11,
+      "announce": "2016-03-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2017-05-16T00:00:00",
+      "dps": 7.68,
+      "announce": "2017-03-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2017-09-29T00:00:00",
+      "dps": 2.49,
+      "announce": "2017-08-09T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2018-05-15T00:00:00",
+      "dps": 5.47,
+      "announce": "2018-03-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2019-05-14T00:00:00",
+      "dps": 7.7,
+      "announce": "2019-03-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2020-05-15T00:00:00",
+      "dps": 7.93,
+      "announce": "2020-03-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2021-05-14T00:00:00",
+      "dps": 9.45,
+      "announce": "2021-03-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2023-06-16T00:00:00",
+      "dps": 4.84,
+      "announce": "2023-06-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2024-06-14T00:00:00",
+      "dps": 17.35,
+      "announce": "2024-03-05T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MOEX",
+      "record": "2025-07-10T00:00:00",
+      "dps": 26.11,
+      "announce": "2025-04-04T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2015-07-07T00:00:00",
+      "dps": 19.56,
+      "announce": "2015-04-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2015-10-14T00:00:00",
+      "dps": 5.61,
+      "announce": "2015-07-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2016-07-05T00:00:00",
+      "dps": 14.01,
+      "announce": "2016-04-12T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2016-10-14T00:00:00",
+      "dps": 11.99,
+      "announce": "2016-08-01T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2017-07-10T00:00:00",
+      "dps": 15.6,
+      "announce": "2017-04-12T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2017-10-13T00:00:00",
+      "dps": 10.4,
+      "announce": "2017-07-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2018-07-09T00:00:00",
+      "dps": 23.4,
+      "announce": "2018-04-11T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2018-10-09T00:00:00",
+      "dps": 2.6,
+      "announce": "2018-07-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2019-07-09T00:00:00",
+      "dps": 19.98,
+      "announce": "2019-04-11T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2019-10-14T00:00:00",
+      "dps": 8.68,
+      "announce": "2019-07-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-01-10T00:00:00",
+      "dps": 13.25,
+      "announce": "2019-11-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-07-09T00:00:00",
+      "dps": 20.57,
+      "announce": "2020-04-09T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2020-10-12T00:00:00",
+      "dps": 8.93,
+      "announce": "2020-07-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2021-07-08T00:00:00",
+      "dps": 26.51,
+      "announce": "2021-04-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2021-10-12T00:00:00",
+      "dps": 10.55,
+      "announce": "2021-07-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2022-07-12T00:00:00",
+      "dps": 33.85,
+      "announce": "2022-05-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2023-06-29T00:00:00",
+      "dps": 34.29,
+      "announce": "2023-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2024-07-16T00:00:00",
+      "dps": 35.0,
+      "announce": "2024-04-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "MTSS",
+      "record": "2025-07-07T00:00:00",
+      "dps": 35.0,
+      "announce": "2025-05-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2015-05-05T00:00:00",
+      "dps": 5.2,
+      "announce": "2015-03-12T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2015-10-06T00:00:00",
+      "dps": 6.6,
+      "announce": "2015-08-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2016-05-04T00:00:00",
+      "dps": 6.9,
+      "announce": "2016-03-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2016-10-11T00:00:00",
+      "dps": 6.9,
+      "announce": "2016-08-29T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2017-05-02T00:00:00",
+      "dps": 7.0,
+      "announce": "2017-03-14T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2017-10-10T00:00:00",
+      "dps": 6.95,
+      "announce": "2017-08-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2018-05-03T00:00:00",
+      "dps": 8.0,
+      "announce": "2018-03-13T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2018-10-10T00:00:00",
+      "dps": 9.25,
+      "announce": "2018-08-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2019-05-06T00:00:00",
+      "dps": 16.81,
+      "announce": "2019-03-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2019-10-10T00:00:00",
+      "dps": 14.23,
+      "announce": "2019-08-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2020-05-08T00:00:00",
+      "dps": 18.1,
+      "announce": "2020-03-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2020-10-12T00:00:00",
+      "dps": 11.82,
+      "announce": "2020-08-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2021-05-07T00:00:00",
+      "dps": 23.74,
+      "announce": "2021-03-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2021-10-11T00:00:00",
+      "dps": 27.67,
+      "announce": "2021-08-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2022-05-05T00:00:00",
+      "dps": 43.77,
+      "announce": "2022-03-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2022-10-09T00:00:00",
+      "dps": 45.0,
+      "announce": "2022-08-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2023-05-03T00:00:00",
+      "dps": 60.58,
+      "announce": "2023-03-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2023-10-10T00:00:00",
+      "dps": 34.5,
+      "announce": "2023-08-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2024-03-26T00:00:00",
+      "dps": 44.09,
+      "announce": "2024-02-09T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2024-10-11T00:00:00",
+      "dps": 35.5,
+      "announce": "2024-08-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2025-04-28T00:00:00",
+      "dps": 46.65,
+      "announce": "2025-03-12T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "NVTK",
+      "record": "2025-10-06T00:00:00",
+      "dps": 35.5,
+      "announce": "2025-08-22T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2015-06-25T00:00:00",
+      "dps": 0.0081415,
+      "announce": "2015-05-08T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2016-06-20T00:00:00",
+      "dps": 0.0056738,
+      "announce": "2016-04-29T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2017-06-20T00:00:00",
+      "dps": 0.008253,
+      "announce": "2017-05-05T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2018-07-10T00:00:00",
+      "dps": 0.0163,
+      "announce": "2018-05-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2019-06-28T00:00:00",
+      "dps": 0.0368,
+      "announce": "2019-05-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2020-07-10T00:00:00",
+      "dps": 0.0544,
+      "announce": "2020-05-28T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2021-07-02T00:00:00",
+      "dps": 0.06,
+      "announce": "2021-05-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2022-07-11T00:00:00",
+      "dps": 0.0966,
+      "announce": "2022-05-31T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2023-07-10T00:00:00",
+      "dps": 0.0581,
+      "announce": "2023-05-26T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "OGKB",
+      "record": "2025-11-05T00:00:00",
+      "dps": 0.0598,
+      "announce": "2025-09-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-01-11T00:00:00",
+      "dps": 20.0,
+      "announce": "2014-11-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-06-19T00:00:00",
+      "dps": 15.0,
+      "announce": "2015-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-07-25T00:00:00",
+      "dps": 48.0,
+      "announce": "2015-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2015-10-17T00:00:00",
+      "dps": 57.0,
+      "announce": "2015-08-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-01-26T00:00:00",
+      "dps": 63.0,
+      "announce": "2016-01-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-06-11T00:00:00",
+      "dps": 57.0,
+      "announce": "2016-03-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-08-10T00:00:00",
+      "dps": 63.0,
+      "announce": "2016-05-27T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2016-10-14T00:00:00",
+      "dps": 33.0,
+      "announce": "2016-08-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-01-27T00:00:00",
+      "dps": 39.0,
+      "announce": "2016-11-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-06-13T00:00:00",
+      "dps": 30.0,
+      "announce": "2017-03-22T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-07-17T00:00:00",
+      "dps": 21.0,
+      "announce": "2017-05-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2017-10-13T00:00:00",
+      "dps": 24.0,
+      "announce": "2017-08-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-03-12T00:00:00",
+      "dps": 21.0,
+      "announce": "2017-11-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-06-13T00:00:00",
+      "dps": 15.0,
+      "announce": "2018-03-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-07-23T00:00:00",
+      "dps": 24.0,
+      "announce": "2018-05-31T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2018-10-12T00:00:00",
+      "dps": 45.0,
+      "announce": "2018-08-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-02-04T00:00:00",
+      "dps": 72.0,
+      "announce": "2018-11-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-06-10T00:00:00",
+      "dps": 51.0,
+      "announce": "2019-03-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-07-10T00:00:00",
+      "dps": 72.0,
+      "announce": "2019-05-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2019-10-15T00:00:00",
+      "dps": 54.0,
+      "announce": "2019-09-02T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-02-04T00:00:00",
+      "dps": 48.0,
+      "announce": "2019-11-25T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-06-02T00:00:00",
+      "dps": 18.0,
+      "announce": "2020-02-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-07-06T00:00:00",
+      "dps": 78.0,
+      "announce": "2020-05-13T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-10-15T00:00:00",
+      "dps": 33.0,
+      "announce": "2020-08-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2020-12-25T00:00:00",
+      "dps": 123.0,
+      "announce": "2020-11-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-06-07T00:00:00",
+      "dps": 63.0,
+      "announce": "2021-04-14T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-07-05T00:00:00",
+      "dps": 105.0,
+      "announce": "2021-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-09-24T00:00:00",
+      "dps": 156.0,
+      "announce": "2021-08-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2021-12-20T00:00:00",
+      "dps": 234.0,
+      "announce": "2021-11-03T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2022-10-03T00:00:00",
+      "dps": 780.0,
+      "announce": "2022-08-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2022-12-19T00:00:00",
+      "dps": 318.0,
+      "announce": "2022-11-03T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2023-04-04T00:00:00",
+      "dps": 465.0,
+      "announce": "2023-03-03T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2023-07-11T00:00:00",
+      "dps": 264.0,
+      "announce": "2023-05-29T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2023-12-25T00:00:00",
+      "dps": 291.0,
+      "announce": "2023-11-09T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2024-07-11T00:00:00",
+      "dps": 294.0,
+      "announce": "2024-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2024-07-11T00:00:00",
+      "dps": 15.0,
+      "announce": "2024-05-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2024-09-22T00:00:00",
+      "dps": 117.0,
+      "announce": "2024-08-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2024-12-22T00:00:00",
+      "dps": 126.0,
+      "announce": "2024-11-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2025-06-09T00:00:00",
+      "dps": 87.0,
+      "announce": "2025-03-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "PHOR",
+      "record": "2025-10-01T00:00:00",
+      "dps": 273.0,
+      "announce": "2025-08-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2015-07-03T00:00:00",
+      "dps": 3.34,
+      "announce": "2015-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2016-07-08T00:00:00",
+      "dps": 5.92,
+      "announce": "2016-05-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2017-07-07T00:00:00",
+      "dps": 5.39,
+      "announce": "2017-05-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2018-07-08T00:00:00",
+      "dps": 5.05,
+      "announce": "2018-05-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2019-01-13T00:00:00",
+      "dps": 2.5,
+      "announce": "2018-11-29T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2019-07-04T00:00:00",
+      "dps": 2.5,
+      "announce": "2019-05-16T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2020-08-21T00:00:00",
+      "dps": 5.0,
+      "announce": "2020-07-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2021-07-12T00:00:00",
+      "dps": 5.0,
+      "announce": "2021-05-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2022-07-20T00:00:00",
+      "dps": 4.56,
+      "announce": "2022-05-30T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2023-12-01T00:00:00",
+      "dps": 5.45,
+      "announce": "2023-10-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2024-09-27T00:00:00",
+      "dps": 6.06,
+      "announce": "2024-08-13T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "RTKM",
+      "record": "2025-08-13T00:00:00",
+      "dps": 2.71,
+      "announce": "2025-06-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2015-06-15T00:00:00",
+      "dps": 0.45,
+      "announce": "2015-04-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2016-06-14T00:00:00",
+      "dps": 1.97,
+      "announce": "2016-04-12T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2017-06-14T00:00:00",
+      "dps": 6.0,
+      "announce": "2017-04-20T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2018-06-26T00:00:00",
+      "dps": 12.0,
+      "announce": "2018-04-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2019-06-13T00:00:00",
+      "dps": 16.0,
+      "announce": "2019-04-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2020-10-05T00:00:00",
+      "dps": 18.7,
+      "announce": "2020-03-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2021-05-12T00:00:00",
+      "dps": 18.7,
+      "announce": "2021-03-19T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2023-05-11T00:00:00",
+      "dps": 25.0,
+      "announce": "2023-03-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2024-07-11T00:00:00",
+      "dps": 33.3,
+      "announce": "2024-04-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "SBER",
+      "record": "2025-07-18T00:00:00",
+      "dps": 34.84,
+      "announce": "2025-04-22T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2015-07-15T00:00:00",
+      "dps": 10.58,
+      "announce": "2015-04-27T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2016-07-08T00:00:00",
+      "dps": 10.96,
+      "announce": "2016-04-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2017-07-07T00:00:00",
+      "dps": 22.81,
+      "announce": "2017-04-27T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2017-12-23T00:00:00",
+      "dps": 27.78,
+      "announce": "2017-11-07T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2018-07-06T00:00:00",
+      "dps": 12.16,
+      "announce": "2018-04-24T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2018-10-12T00:00:00",
+      "dps": 30.27,
+      "announce": "2018-08-14T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-01-09T00:00:00",
+      "dps": 22.26,
+      "announce": "2018-11-13T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-07-05T00:00:00",
+      "dps": 32.38,
+      "announce": "2019-04-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-09-27T00:00:00",
+      "dps": 40.11,
+      "announce": "2019-08-06T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2019-12-30T00:00:00",
+      "dps": 24.36,
+      "announce": "2019-11-14T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2020-10-12T00:00:00",
+      "dps": 9.94,
+      "announce": "2020-08-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2021-07-09T00:00:00",
+      "dps": 12.3,
+      "announce": "2021-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2021-10-12T00:00:00",
+      "dps": 16.52,
+      "announce": "2021-08-26T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2022-01-10T00:00:00",
+      "dps": 9.98,
+      "announce": "2021-11-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2022-07-08T00:00:00",
+      "dps": 16.14,
+      "announce": "2022-05-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2022-10-11T00:00:00",
+      "dps": 32.71,
+      "announce": "2022-08-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2023-01-10T00:00:00",
+      "dps": 6.86,
+      "announce": "2022-11-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2023-07-11T00:00:00",
+      "dps": 27.71,
+      "announce": "2023-04-27T00:00:00",
+      "godna": 0,
+      "godna_korr": 0
+    },
+    {
+      "ticker": "TATN",
+      "record": "2023-10-11T00:00:00",
+      "dps": 27.54,
+      "announce": "2023-08-15T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2024-01-09T00:00:00",
+      "dps": 35.17,
+      "announce": "2023-11-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2024-07-09T00:00:00",
+      "dps": 25.17,
+      "announce": "2024-04-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2024-10-08T00:00:00",
+      "dps": 38.2,
+      "announce": "2024-08-14T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2025-01-08T00:00:00",
+      "dps": 17.39,
+      "announce": "2024-11-14T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2025-06-02T00:00:00",
+      "dps": 43.11,
+      "announce": "2025-04-10T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2025-10-14T00:00:00",
+      "dps": 14.35,
+      "announce": "2025-08-18T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "TATN",
+      "record": "2026-01-11T00:00:00",
+      "dps": 8.13,
+      "announce": "2025-11-17T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2015-07-06T00:00:00",
+      "dps": 5.8500000000000005,
+      "announce": "2015-05-15T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2016-07-04T00:00:00",
+      "dps": 5.8500000000000005,
+      "announce": "2016-05-13T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2017-05-10T00:00:00",
+      "dps": 5.8500000000000005,
+      "announce": "2017-03-23T00:00:00",
+      "godna": 0,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2018-06-04T00:00:00",
+      "dps": 17.27,
+      "announce": "2018-04-16T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2019-06-24T00:00:00",
+      "dps": 5.49,
+      "announce": "2019-04-23T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2020-10-05T00:00:00",
+      "dps": 3.8699999999999997,
+      "announce": "2020-08-21T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2021-07-15T00:00:00",
+      "dps": 6.91,
+      "announce": "2021-04-23T00:00:00",
+      "godna": 0,
+      "godna_korr": 0
+    },
+    {
+      "ticker": "VTBR",
+      "record": "2025-07-11T00:00:00",
+      "dps": 25.58,
+      "announce": "2025-04-28T00:00:00",
+      "godna": 1,
+      "godna_korr": 1
+    }
+  ]
+}

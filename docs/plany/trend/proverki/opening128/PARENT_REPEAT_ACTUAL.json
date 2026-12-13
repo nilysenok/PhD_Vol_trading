@@ -1,0 +1,19 @@
+{
+  "status": "PARENT_MAIN_A128_BYTEEXACT_REPEAT_PASS",
+  "actual_session": 25623,
+  "actual_exit_code": 0,
+  "tool_chunk": "030ece",
+  "child_session": 50254,
+  "child_exit": 0,
+  "source_sha256": "f094e65598f5badef0698fdd5518731a5bee282d989cc836935b11e05ea76ac8",
+  "profile_sha256": "d52ea033cee31b87e322cbd88fb7c93b8f6043f55fb4ddcfeab6fe19f3c00310",
+  "child_result": "/tmp/trend48_main_audit_rev1/result_A128.json",
+  "parent_result": "/tmp/trend48_main_audit_rev1/result_A128_PARENT_REPEAT.json",
+  "result_both_sha256": "25ac91ec8e777cf2aa7ec82e1d88ea8fdeddac676425561e8e1f8f039d304b1f",
+  "byteexact": true,
+  "opening": 128,
+  "primary_all8": false,
+  "S4_WR": 51.84705882352941,
+  "S4_WR_target": 52.2,
+  "B_opened": false
+}
