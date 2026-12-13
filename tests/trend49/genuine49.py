@@ -1,5 +1,5 @@
 """Fresh49 genuine COPY mechanics. No model or raw-reader call at import."""
-import contextlib,hashlib,importlib,importlib.abc,importlib.util,json,os,shutil,subprocess,sys
+import builtins,contextlib,hashlib,importlib,importlib.abc,importlib.util,io,json,os,pickle,shutil,subprocess,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 CEL_REL=Path('docs/plany/trend/cel')
@@ -236,15 +236,63 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
     import sysconfig,site
     libraries={Path(sysconfig.get_path(k)).resolve() for k in ('stdlib','purelib','platlib')}|{Path(site.getusersitepackages()).resolve()}
     library_suffixes={'.py','.pyc','.so','.dylib'}
-    created=set()
+    if candidate==root or candidate.is_relative_to(root) or root.is_relative_to(candidate):raise ValueError('separate COPY required')
+    import numba
+    generation=Path(tempfile.mkdtemp(prefix='.genuine49_generated_',dir=candidate)).resolve()
+    cache=generation/'numba';scratch=generation/'scratch';cache.mkdir();scratch.mkdir()
+    old_env={n:os.environ.get(n) for n in ('NUMBA_CACHE_DIR','TMPDIR')};old_cache=numba.config.CACHE_DIR;old_temp=tempfile.tempdir
+    os.environ['NUMBA_CACHE_DIR']=str(cache);os.environ['TMPDIR']=str(scratch);numba.config.CACHE_DIR=str(cache);tempfile.tempdir=str(scratch)
+    created=set();directories={generation,cache,scratch};fds={};handles={};memory={};aliases=[]
+    readonly_dirs={d for p in allowed|code|copied for d in p.parents if d.is_relative_to(root) or d.is_relative_to(candidate)}
     active={'yes':True};restores=[]
     rng=np.random.get_state();warning_filters=list(warnings.filters);objc=os.environ.get('OBJC_DISABLE_INITIALIZE_FORK_SAFETY')
-    def pathof(v):return Path(os.fsdecode(v)).resolve() if isinstance(v,(str,bytes,os.PathLike)) else None
+    def fdstamp(fd):
+        try:s=os.fstat(fd);return (s.st_dev,s.st_ino)
+        except (OSError,ValueError) as error:raise PermissionError('closed/unobserved descriptor') from error
+    def descriptor_path(fd):
+        if fd not in fds or fds[fd][1]!=fdstamp(fd):raise PermissionError('unknown/stale input descriptor')
+        return fds[fd][0]
+    def pathof(v,dir_fd=None):
+        if isinstance(v,int):return descriptor_path(v)
+        if v is None:return None
+        if not isinstance(v,(str,bytes,os.PathLike)):
+            if id(v) in memory and memory[id(v)] is v:return None
+            base=v.file if isinstance(v,tempfile._TemporaryFileWrapper) else v
+            if id(base) in handles:
+                owner,p,stamp=handles[id(base)]
+                if owner is not base or fdstamp(base.fileno())!=stamp:raise PermissionError('stale input object')
+                return p
+            if not isinstance(base,io.IOBase):raise PermissionError('unknown input object/buffer')
+            name=getattr(base,'name',None)
+            if isinstance(name,int):return descriptor_path(base.fileno())
+            if not isinstance(name,(str,bytes,os.PathLike)):raise PermissionError('unobserved buffer/descriptor')
+            p=Path(os.fsdecode(name)).resolve();s=p.stat()
+            if (s.st_dev,s.st_ino)!=fdstamp(base.fileno()):raise PermissionError('input handle identity differs')
+            return p
+        raw=os.fsdecode(v)
+        if aliases and raw in aliases[-1]:return aliases[-1][raw]
+        p=Path(raw)
+        if not p.is_absolute() and dir_fd is not None:p=descriptor_path(dir_fd)/p
+        return p.resolve()
+    def no_links(v):
+        if not isinstance(v,(str,bytes,os.PathLike)):return
+        parts=(Path(os.fsdecode(v)),*Path(os.fsdecode(v)).parents)
+        stop=next((i for i,p in enumerate(parts) if p.resolve() in (root,candidate)),None)
+        if any(p.is_symlink() for p in (parts[:stop+1] if stop is not None else parts[:1])):raise PermissionError('generated/input symlink denied')
     def read(v):
         if not active['yes']:return
+        base=v.file if isinstance(v,tempfile._TemporaryFileWrapper) else v
+        if isinstance(v,int) or id(base) in handles or isinstance(base,io.IOBase) and isinstance(getattr(base,'name',None),int) and base.name in fds:
+            p=pathof(v);reads.append({'path':str(p),'operation':'read','role':'observed-descriptor-object'});return
+        if id(v) in memory and memory[id(v)] is v:
+            reads.append({'path':'memory:'+str(id(v)),'operation':'read','role':'observed-writer-object'});return
         p=pathof(v)
-        if p is None:return
-        if p in allowed:role='ROOT-closed-derived'
+        if p is None:raise PermissionError('unknown input object')
+        no_links(v)
+        if p in directories or p in readonly_dirs:role='owned-or-declared-directory'
+        elif p.is_relative_to(cache) and p.suffix=='.nbi' and not p.exists():
+            reads.append({'path':str(p),'operation':'CACHE_MISS','role':'fresh-absent-numba-index'});return
+        elif p in allowed:role='ROOT-closed-derived'
         elif p in code:role='authenticated-source'
         elif p in copied:role='candidate-exact-copy'
         elif p in created:role='current-context-generated'
@@ -253,41 +301,128 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
             reads.append({'path':str(p),'operation':'DENIED_READ','role':'unlisted-input'})
             raise PermissionError('genuine49 unlisted input denied before IO: '+str(p))
         reads.append({'path':str(p),'operation':'read','role':role})
-    def write(v):
+    def output(v):
+        if not active['yes']:return None
+        if isinstance(v,(io.BytesIO,io.StringIO)):return None
         p=pathof(v)
-        if not active['yes'] or p is None:return
+        if p is None:return None
+        no_links(v)
         if p.is_relative_to(root):raise PermissionError('genuine49 ROOT write denied')
-        created.add(p)
-        reads.append({'path':str(p),'operation':'write','role':'current-context-generated'})
+        reports={candidate/'docs/plany/trend'/n for n in ('CEL_SVOD.md','CEL_ITOG3.md','CEL_CELI17.md','CEL_KRUG48.md')}
+        if not (p.is_relative_to(candidate/CEL_REL) or p.is_relative_to(generation) or p in reports):raise PermissionError('unowned generated output')
+        if p.exists() and p not in created and p not in copied and p not in directories:raise PermissionError('preexisting untracked output')
+        if p.is_dir() and any(q.is_symlink() or q.is_file() and q not in created and q not in copied for q in p.rglob('*')):raise PermissionError('untracked child in C output directory')
+        return p
+    def registered(v):
+        if isinstance(v,(io.BytesIO,io.StringIO)):
+            memory[id(v)]=v;return
+        p=pathof(v)
+        if p is None:return
+        if p.is_dir():
+            directories.add(p)
+            for q in p.rglob('*'):
+                if q.is_symlink():raise PermissionError('native output symlink')
+                if q.is_dir():directories.add(q)
+                else:created.add(q);reads.append({'path':str(q),'operation':'write','role':'observed-native-C-output'})
+        else:created.add(p);reads.append({'path':str(p),'operation':'write','role':'observed-generated-output'})
+    def write(v):output(v)  # preflight only; never mints a capability
     def audit(event,args):
         if not active['yes']:return
         if event=='open':
             mode=args[1];flags=args[2] if len(args)>2 else 0
             writing=isinstance(mode,str) and any(c in mode for c in 'wax+') or isinstance(flags,int) and flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND)
             (write if writing else read)(args[0])
-        elif event in ('os.mkdir','os.remove','os.rmdir','os.rename','os.replace','os.symlink','os.link'):
-            for v in args[:2]:write(v)
+        elif event=='os.mkdir':
+            p=pathof(args[0]);no_links(args[0])
+            if not p.is_relative_to(candidate):raise PermissionError('unowned generated directory')
+            if p.exists() and not p.is_dir():raise PermissionError('mkdir cannot authorize existing input')
+        elif event in ('os.rename','os.remove','os.rmdir'):
+            p=pathof(args[0]);no_links(args[0])
+            if p not in created and p not in directories:raise PermissionError('mutation of unobserved artifact')
+            if event=='os.rename':output(args[1])
+        elif event in ('os.symlink','os.link'):raise PermissionError('generated links forbidden')
     sys.addaudithook(audit)
     def patch(obj,name,fn):restores.append((obj,name,getattr(obj,name)));setattr(obj,name,fn)
+    def aliased(fn,values,call):
+        aliases.append({os.fsdecode(v):pathof(v,fd) for v,fd in values if isinstance(v,(str,bytes,os.PathLike))})
+        try:return call(fn)
+        finally:aliases.pop()
+    for name in ('rename','replace'):
+        old=getattr(os,name)
+        def move(src,dst,*a,_old=old,**kw):
+            def run(fn):
+                source=pathof(src);target=output(dst)
+                if source not in created:raise PermissionError('rename source not generated here')
+                result=fn(src,dst,*a,**kw);created.discard(source);registered(target)
+                reads.append({'path':str(target),'source':str(source),'operation':'rename','role':'tracked-temp-to-final'});return result
+            return aliased(_old,[(src,kw.get('src_dir_fd')),(dst,kw.get('dst_dir_fd'))],run)
+        patch(os,name,move)
+    for name in ('remove','unlink','rmdir'):
+        old=getattr(os,name)
+        def remove(path,*a,_old=old,**kw):
+            def run(fn):
+                p=pathof(path)
+                if p not in created and p not in directories:raise PermissionError('remove unobserved artifact')
+                try:return fn(path,*a,**kw)
+                finally:created.discard(p);directories.discard(p)
+            return aliased(_old,[(path,kw.get('dir_fd'))],run)
+        patch(os,name,remove)
+    old_mkdir=os.mkdir
+    def mkdir(path,mode=0o777,*,dir_fd=None):
+        def run(fn):
+            result=fn(path,mode,dir_fd=dir_fd);p=pathof(path);directories.add(p)
+            reads.append({'path':str(p),'operation':'mkdir','role':'directory-only-no-input-grant'});return result
+        return aliased(old_mkdir,[(path,dir_fd)],run)
+    patch(os,'mkdir',mkdir)
+    old_open=os.open;old_close=os.close
+    def descriptor(path,flags,*a,**kw):
+        def run(fn):
+            fd=fn(path,flags,*a,**kw);fds[fd]=(pathof(path),fdstamp(fd))
+            if flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND):registered(path)
+            return fd
+        return aliased(old_open,[(path,kw.get('dir_fd'))],run)
+    def close(fd):
+        try:return old_close(fd)
+        finally:fds.pop(fd,None)
+    patch(os,'open',descriptor);patch(os,'close',close)
+    for obj in (builtins,io):
+        original=obj.open
+        def opened(file,mode='r',*a,_old=original,**kw):
+            writing=isinstance(mode,str) and any(c in mode for c in 'wax+')
+            (output if writing else read)(file)
+            result=_old(file,mode,*a,**kw)
+            try:
+                p=pathof(file);stamp=fdstamp(result.fileno())
+                if isinstance(file,(str,bytes,os.PathLike)):
+                    st=p.stat()
+                    if (st.st_dev,st.st_ino)!=stamp:raise PermissionError('opened descriptor differs from authorized path')
+                if writing and isinstance(file,(str,bytes,os.PathLike)):registered(file)
+                fds[result.fileno()]=(p,stamp);handles[id(result)]=(result,p,stamp)
+            except BaseException:result.close();raise
+            return result
+        patch(obj,'open',opened)
     def checked(fn):
         def call(source,*a,**kw):
             for p in source if isinstance(source,(list,tuple)) else [source]:read(p)
             return fn(source,*a,**kw)
         return call
-    for obj,names in ((pd,('read_parquet','read_csv')),(pq,('read_table','read_pandas','read_schema','read_metadata','ParquetFile','ParquetDataset')),(ds,('dataset',))):
+    for obj,names in ((np,('load',)),(pickle,('load',)),(json,('load',)),(pd,('read_parquet','read_csv')),(pq,('read_table','read_pandas','read_schema','read_metadata','ParquetFile','ParquetDataset')),(ds,('dataset',))):
         for n in names:
             if hasattr(obj,n):patch(obj,n,checked(getattr(obj,n)))
     old_df=pd.DataFrame.to_parquet
-    def df_write(frame,path=None,*a,**kw):write(path);return old_df(frame,path,*a,**kw)
+    def df_write(frame,path=None,*a,**kw):
+        output(path);result=old_df(frame,path,*a,**kw);registered(path);return result
     patch(pd.DataFrame,'to_parquet',df_write)
     for obj,name,key in ((pq,'write_table','where'),(pq,'write_to_dataset','root_path'),(ds,'write_dataset','base_dir')):
         old=getattr(obj,name)
         def native(table,where=None,*a,_old=old,_key=key,**kw):
-            write(where if where is not None else kw.get(_key))
-            return _old(table,where,*a,**kw) if where is not None else _old(table,*a,**kw)
+            destination=where if where is not None else kw.get(_key);output(destination)
+            result=_old(table,where,*a,**kw) if where is not None else _old(table,*a,**kw)
+            registered(destination);return result
         patch(obj,name,native)
     old_writer=pq.ParquetWriter
-    def writer(where,*a,**kw):write(where);return old_writer(where,*a,**kw)
+    def writer(where,*a,**kw):
+        output(where);result=old_writer(where,*a,**kw);registered(where);return result
     patch(pq,'ParquetWriter',writer)
     names={Path(p).stem for p in [*scope['protected383'],*scope['current_files']]}|{'trend_gate_fixture3839'}
     names|=LATE_CODE
@@ -327,6 +462,10 @@ def candidate_modules(root,candidate,binding,scope,reads,*,import_names=None):
             if n in names:sys.modules.pop(n)
         sys.modules.update(previous);sys.path[:]=paths;sys.meta_path[:]=finders;active['yes']=False
         for obj,name,old in reversed(restores):setattr(obj,name,old)
+        numba.config.CACHE_DIR=old_cache;tempfile.tempdir=old_temp
+        for key,value in old_env.items():
+            if value is None:os.environ.pop(key,None)
+            else:os.environ[key]=value
         np.random.set_state(rng);warnings.filters[:]=warning_filters
         if objc is None:os.environ.pop('OBJC_DISABLE_INITIALIZE_FORK_SAFETY',None)
         else:os.environ['OBJC_DISABLE_INITIALIZE_FORK_SAFETY']=objc

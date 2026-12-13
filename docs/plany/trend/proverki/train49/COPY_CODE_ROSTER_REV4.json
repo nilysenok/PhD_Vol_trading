@@ -1,0 +1,36 @@
+{
+  "code_after": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "23dd6f45dcf0c1c8f5a1998534166ffd47026060c8be1f63303c6f0df1c9c383",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "code_before": {
+    "tests/adapter48.py": "ca362344badb21c38c4a24040ee430e1a3f788536e35b6bcea04c0f6e306fbed",
+    "tests/adapter_recovery48.py": "96bd9e56f8dd6176c6e28d8688524aa1c87d73c3fb8adfd07fed701cf0d327fb",
+    "tests/test_trend_cel49_genuine.py": "168b490c111a0f514cce077d073e6002eecb34cc726bacdc799fbb9861a2e685",
+    "tests/trend49/__init__.py": "07d262b44eeffad0168595388b657e19c0bd77c498585740896e779893a1b37e",
+    "tests/trend49/adapter49.py": "5b9c6852db577e98171e092a5e7cb38018e082edca69925b45a9091c0f42e2e5",
+    "tests/trend49/genuine49.py": "faaf94fb555450d0e98f824900406828e03512064e56aa92f025a7ab27030c08",
+    "tests/trend_copy48.py": "493bfe6cc198c99103640cf41502781293f825f2ac3e7a30033dddac06155f18",
+    "tests/trend_gate_fixture3839.py": "cbb1ba137e83522a77890a0628fbd2cc5bf4eb46ecefee0e78f87634c79b8b85"
+  },
+  "financial_source394_changed": false,
+  "generated_IO": "fresh cache/scratch; after-success Python/FD/object and C writer registration; explicit named/observed input handles only; no generic buffers",
+  "guard_late_modules": [
+    "adapter48",
+    "adapter_recovery48",
+    "trend_copy48",
+    "trend_gate_fixture3839"
+  ],
+  "kind": "GENUINE49_TEST_CODE_ROLE_ROSTER_REV4_SUCCESSFUL_IO_AND_HANDLE_IDENTITY",
+  "original_genuine_node_changed": false,
+  "physical_before_SOURCE_manifest_sha256": "b8f2e4d96e395114dca6fe626bedba6b232ace0fdd5d208aea8fe300dd2fe1bd",
+  "second_genuine_failure_receipt_sha256": "fd88c7fd72190b4478fcecdff18382cd0b50aef8790c768e57d3ff20048a2f0e",
+  "source_execution": "fresh authenticated SRC asREV2",
+  "uninstalled_revision3_SOURCE_sha256": "ee6e2c67f199edd83cf5a2d68d193be8384593f15b003e12bec3c4aab1e4f4f1"
+}
