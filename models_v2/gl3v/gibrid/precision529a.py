@@ -22,7 +22,7 @@ def refine(b,z,l,u):
     return r
 
 
-def replay(period,check):
+def replay(period,check,rows):
     data = p.prepare(ENDS[period])
     z = data[1]
     fits = {}
@@ -43,6 +43,7 @@ def replay(period,check):
             past = z[(z.h==h)&(z.tp<cut)&~z.drop_train]
             f,l,u = p.limits(past,stat)
             corrected = refine(b,(past.y/f).to_numpy(),l.to_numpy(),u.to_numpy())
+            rows.append(dict(period=period,h=h,cut=str(cut.date()),original=b,refined=corrected))
             f,l,u = p.limits(g,stat)
             current.loc[g.index] = f*np.clip(corrected,l,u)
             old.loc[g.index] = f*np.clip(b,l,u)
@@ -68,5 +69,10 @@ if __name__=='__main__':
         raise ValueError('card')
     subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_precision529a.py',
                     'tests/gl3v_gibrid/test_projection529.py'],check=True)
+    trace = []
     for period in ENDS:
-        replay(period,'--check' in sys.argv)
+        replay(period,'--check' in sys.argv,trace)
+    path = ROOT/'g006/precision529a'
+    path.mkdir(exist_ok=True)
+    p.day.save(path/'coefficients.csv',pd.DataFrame(trace).to_csv(index=False),
+               '--write-trace' not in sys.argv)
