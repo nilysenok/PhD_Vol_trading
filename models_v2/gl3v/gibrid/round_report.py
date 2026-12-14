@@ -1,0 +1,58 @@
+"""Регистрация, отчёт и передача после параллельной серии."""
+import argparse
+
+import pandas as pd
+
+from .report_g005 import ROOT,details,render,accounting
+from .round_card import card_path
+from .svod_reestrov import svod,LISTY_ITOG140
+
+
+def save(path,text,check):
+    if check or path.exists():
+        if path.read_text()!=text:
+            raise ValueError(path)
+    else:
+        with path.open('x') as out:
+            out.write(text)
+
+
+def report(n,check):
+    if n<141 or not card_path(n).exists():
+        raise ValueError(n)
+    last = n+2
+    for i in range(n,last+1):
+        d = ROOT/f'krug_{i}'
+        for key in ('REZ','DM_BENCHMARKS','BASELINE_COMPARISON','ZNACH'):
+            if not (d/f'{key}.csv').exists():
+                raise FileNotFoundError(d/key)
+        attempts = pd.read_csv(d/f'POPYTKI_k{i}.csv')
+        openings = pd.read_csv(d/f'OTKRYTIYA_k{i}.csv')
+        if len(attempts)!=36 or len(openings)!=18:
+            raise ValueError('Нарушена регистрация')
+    for i in range(n,last+1):
+        d = ROOT/f'krug_{i}'
+        save(d/'OTCHET.md',f'# Круг {i}\n\n'+details(i),check)
+        msg = f"""# После круга {i}
+
+Карточка {card_path(n).name}. 36 попыток.
+Три пары и девять чисел в каждом из двух срезов.
+Идея после full и 2019. Выбора основной версии нет.
+Сверка серии — python3 -m models_v2.gl3v.gibrid.round_batch {n} --check
+Независимый вердикт ведётся в proverka отдельно.
+"""
+        save(d/'PEREDACHA.md',msg,check)
+    all_lists = LISTY_ITOG140+tuple((f'k{i}',f'krug_{i}',f'K{i+3}') for i in range(141,last+1))
+    state = svod(listy=all_lists,zapis=not check)
+    if any(state[f'k{i}']=='нет файлов' for i in range(n,last+1)) or 'РАСХОДИТСЯ' in state.values() or (check and 'добавлен' in state.values()):
+        raise ValueError('Нарушена история')
+    save(ROOT/f'OTCHET_krugi_{n}_{last}.md',render(n),check)
+    print(accounting(n))
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('first',type=int)
+    parser.add_argument('--check',action='store_true')
+    args = parser.parse_args()
+    report(args.first,args.check)
