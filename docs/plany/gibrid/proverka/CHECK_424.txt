@@ -1,0 +1,18 @@
+PASS 424 full 1
+PASS 424 T2019 1
+PASS 424 extended 1
+PASS 424 full 5
+PASS 424 T2019 5
+PASS 424 extended 5
+PASS 424 full 22
+PASS 424 T2019 22
+PASS 424 extended 22
+424 36 registered metrics; 18 opening rows: PASS
+424 12784731 comparisons; max 2.6645352591003757e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+424 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+424 h1 RMSE compared with all3 original108 rows on identical keys PASS
+424 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+424 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+424 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+424 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS CONTRAST 422 minus control, all36 registered rows 424

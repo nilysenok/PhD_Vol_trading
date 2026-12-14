@@ -1,0 +1,36 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_future_and_strict_query_source ______________________
+
+    def test_future_and_strict_query_source():
+     rng=np.random.default_rng(45);e=pd.DataFrame(rng.normal(size=(258,17)),index=pd.date_range('2014-01-01',periods=258),columns=U);cut=e.index[255];other=e.copy();other.loc[other.index>=cut]=1e10
+     query=pd.DataFrame(dict(ticker=['T00'],date=[cut]))
+     for n in (423,424,425):
+>     x,d=a.old.features(query,a.daily(e,5,n,U),1);y,f=a.old.features(query,a.daily(other,5,n,U),1);np.testing.assert_array_equal(x,y);np.testing.assert_array_equal(d,f);assert d[0]<np.datetime64(cut)
+
+tests/gl3v_gibrid/test_krugi423_425_audit.py:43:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([[ 0.3144013 , -0.13904181, -0.38723426]]), array([[ 0.3144013 , -0.13904181, -0.38723426]]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 1 / 3 (33.3%)
+E           Max absolute difference among violations: 2.77555756e-17
+E           Max relative difference among violations: 1.99620355e-16
+E            ACTUAL: array([[ 0.314401, -0.139042, -0.387234]])
+E            DESIRED: array([[ 0.314401, -0.139042, -0.387234]])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi423_425_audit.py::test_future_and_strict_query_source
+1 failed, 6 passed in 0.93s

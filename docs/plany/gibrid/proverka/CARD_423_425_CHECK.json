@@ -1,0 +1,6 @@
+{
+  "commit": "9d0b307fa6c4c04534b3d7f318f675a63eb35226",
+  "path": "docs/plany/gibrid/kartochki/K426_428_krugi423_425.md",
+  "sha256": "4fbb530aef0e8a5225490c8ec37833eeea98406ff1569b8ecdcd61ba104b13d4",
+  "tests": "7PASS before evaluation; C-contiguous fixed before evaluation to preserve exact future invariance"
+}
