@@ -1,0 +1,4 @@
+{"status": "START", "comparison": "a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219"}
+{"status": "SAVED", "comparison": "a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219", "role": "author", "sha256": "1bd2a065a0a25ab87949879fd519a6f6c70b85da55c91a77f75538551e42d21a", "bytes": 1293950}
+{"status": "SAVED", "comparison": "a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219", "role": "independent", "sha256": "7a331a55f136cb970dcadf224ea04478043b28e39b11f257df975554baa73f97", "bytes": 1293221}
+{"status": "SUCCESS", "comparison": "a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219", "max_delta": 2.5847379792054426e-16}

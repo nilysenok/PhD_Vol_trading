@@ -123,3 +123,17 @@ GO дирижёра после фиксации только по c5fe63ebe. Н�
 проход 02 один раз. После двух SUCCESS write и при PASS
 свёртки, bridge02 и J/L/P. Авторский 01 без повторов. B закрыт.
 python3 -B docs/plany/diap/krugi/revision_market_check02_run.py --allow-live --out docs/plany/diap/state/revision_market_check_02 --source-proof docs/plany/diap/state/revision_market_check02_freeze.json
+
+G2 PASS. Оба процесса завершились с кодом 0. Проверены 17 единиц
+на каждую успешную роль, SHA манифестов и 8 таблиц, итог в
+revision_market_compare_01.json SHA256 a749ba98357b8b7bc960c06bc0252f1ed1b19e2e08479181ea77bd66986f4219.
+Все дискретные значения совпали. Максимум отклонения 2,585e−16.
+У C128 в обеих ролях различны байтовые SHA dni,rate,trades,
+best5_selected относительно C124. Подмена REF исключена.
+Недоступны четыре пары для B. Это не доказательство различия денег.
+
+Срезы revision_market_slices_01 SUCCESS, сверены обе роли.
+Журнал SHA d3af256080dca7a463fe0abedf8a1b7ce81bc6e2a144a79ceb843581be7830f3.
+bridge02 SUCCESS. 4×192 сравнения в общей части, максимум
+1,388e−17. Кварталы проверены между ролями A, отсутствуют в F.
+HTML fc884cf13ab32436f2932c25f1d00858d4d1155d00a7f12ac5670d1e47366cbf.
