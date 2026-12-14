@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==541:
+        from . import edge541
+        return edge541
     if n==540:
         from . import krug540_542
         return krug540_542
