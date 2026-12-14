@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==538:
+        from . import depth538
+        return depth538
     if n==537:
         from . import krug537_539
         return krug537_539
