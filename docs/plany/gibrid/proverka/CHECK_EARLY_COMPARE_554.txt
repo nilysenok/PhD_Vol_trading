@@ -1,0 +1,6 @@
+PASS 162 validation max 2.983724378680108e-16
+PASS 162 special controls equal D, no pair eligible
+PASS 306 diagnostics max 0.0
+PASS 30 decomposition max 1.6653345369377348e-16
+PASS 6 lead max 0.0
+PASS 6630 cold tasks {'2015-01-01': 0, '2015-04-01': 0, '2015-07-01': 0, '2015-10-01': 0, '2016-01-01': 0, '2016-04-01': 0, '2016-07-01': 0, '2016-10-01': 0, '2017-01-01': 0, '2017-04-01': 1, '2017-07-01': 3, '2017-10-01': 5, '2018-01-01': 6}

@@ -1,0 +1,180 @@
+2016-12-31 AFLT 582
+2016-12-31 ALRS 614
+2016-12-31 HYDR 642
+2016-12-31 IRAO 488
+2016-12-31 LKOH 642
+2016-12-31 LSRG 35
+2016-12-31 MGNT 640
+2016-12-31 MOEX 641
+2016-12-31 MTLR 562
+2016-12-31 MTSS 629
+2016-12-31 NVTK 622
+2016-12-31 OGKB 157
+2016-12-31 PHOR 43
+2016-12-31 RTKM 633
+2016-12-31 SBER 642
+2016-12-31 TATN 633
+2016-12-31 VTBR 642
+2016-12-31 17 full stock dates 0
+2016-12-31 AFLT paired grids 0 positive profiles 0
+2016-12-31 ALRS paired grids 0 positive profiles 0
+2016-12-31 HYDR paired grids 0 positive profiles 0
+2016-12-31 IRAO paired grids 0 positive profiles 0
+2016-12-31 LKOH paired grids 0 positive profiles 0
+2016-12-31 LSRG paired grids 0 positive profiles 0
+2016-12-31 MGNT paired grids 0 positive profiles 0
+2016-12-31 MOEX paired grids 0 positive profiles 0
+2016-12-31 MTLR paired grids 0 positive profiles 0
+2016-12-31 MTSS paired grids 0 positive profiles 0
+2016-12-31 NVTK paired grids 0 positive profiles 0
+2016-12-31 OGKB paired grids 0 positive profiles 0
+2016-12-31 PHOR paired grids 0 positive profiles 0
+2016-12-31 RTKM paired grids 0 positive profiles 0
+2016-12-31 SBER paired grids 0 positive profiles 0
+2016-12-31 TATN paired grids 0 positive profiles 0
+2016-12-31 VTBR paired grids 0 positive profiles 0
+2016-12-31 PASS original profile mask subset of explicit date intersection
+2018-12-31 AFLT 1086
+2018-12-31 ALRS 1118
+2018-12-31 HYDR 1146
+2018-12-31 IRAO 985
+2018-12-31 LKOH 1147
+2018-12-31 LSRG 138
+2018-12-31 MGNT 1144
+2018-12-31 MOEX 1146
+2018-12-31 MTLR 1055
+2018-12-31 MTSS 1131
+2018-12-31 NVTK 1115
+2018-12-31 OGKB 497
+2018-12-31 PHOR 398
+2018-12-31 RTKM 1130
+2018-12-31 SBER 1147
+2018-12-31 TATN 1133
+2018-12-31 VTBR 1147
+2018-12-31 17 full stock dates 57
+2018-12-31 AFLT paired grids 39 positive profiles 39
+2018-12-31 ALRS paired grids 39 positive profiles 39
+2018-12-31 HYDR paired grids 39 positive profiles 39
+2018-12-31 IRAO paired grids 39 positive profiles 39
+2018-12-31 LKOH paired grids 39 positive profiles 39
+2018-12-31 LSRG paired grids 39 positive profiles 39
+2018-12-31 MGNT paired grids 39 positive profiles 39
+2018-12-31 MOEX paired grids 39 positive profiles 39
+2018-12-31 MTLR paired grids 39 positive profiles 39
+2018-12-31 MTSS paired grids 39 positive profiles 39
+2018-12-31 NVTK paired grids 39 positive profiles 39
+2018-12-31 OGKB paired grids 39 positive profiles 39
+2018-12-31 PHOR paired grids 39 positive profiles 39
+2018-12-31 RTKM paired grids 39 positive profiles 39
+2018-12-31 SBER paired grids 39 positive profiles 39
+2018-12-31 TATN paired grids 39 positive profiles 39
+2018-12-31 VTBR paired grids 39 positive profiles 39
+2018-12-31 PASS original profile mask subset of explicit date intersection
+2019-12-31 AFLT 1338
+2019-12-31 ALRS 1370
+2019-12-31 HYDR 1398
+2019-12-31 IRAO 1237
+2019-12-31 LKOH 1399
+2019-12-31 LSRG 387
+2019-12-31 MGNT 1396
+2019-12-31 MOEX 1398
+2019-12-31 MTLR 1304
+2019-12-31 MTSS 1383
+2019-12-31 NVTK 1367
+2019-12-31 OGKB 708
+2019-12-31 PHOR 628
+2019-12-31 RTKM 1376
+2019-12-31 SBER 1399
+2019-12-31 TATN 1385
+2019-12-31 VTBR 1399
+2019-12-31 17 full stock dates 246
+2019-12-31 AFLT paired grids 173 positive profiles 173
+2019-12-31 ALRS paired grids 173 positive profiles 173
+2019-12-31 HYDR paired grids 173 positive profiles 173
+2019-12-31 IRAO paired grids 173 positive profiles 173
+2019-12-31 LKOH paired grids 173 positive profiles 173
+2019-12-31 LSRG paired grids 173 positive profiles 173
+2019-12-31 MGNT paired grids 173 positive profiles 173
+2019-12-31 MOEX paired grids 173 positive profiles 173
+2019-12-31 MTLR paired grids 173 positive profiles 173
+2019-12-31 MTSS paired grids 173 positive profiles 173
+2019-12-31 NVTK paired grids 173 positive profiles 173
+2019-12-31 OGKB paired grids 173 positive profiles 173
+2019-12-31 PHOR paired grids 173 positive profiles 173
+2019-12-31 RTKM paired grids 173 positive profiles 173
+2019-12-31 SBER paired grids 173 positive profiles 173
+2019-12-31 TATN paired grids 173 positive profiles 173
+2019-12-31 VTBR paired grids 173 positive profiles 173
+2019-12-31 PASS original profile mask subset of explicit date intersection
+2025-12-31 AFLT 2891
+2025-12-31 ALRS 2923
+2025-12-31 HYDR 2938
+2025-12-31 IRAO 2788
+2025-12-31 LKOH 2952
+2025-12-31 LSRG 1872
+2025-12-31 MGNT 2948
+2025-12-31 MOEX 2951
+2025-12-31 MTLR 2857
+2025-12-31 MTSS 2933
+2025-12-31 NVTK 2916
+2025-12-31 OGKB 2208
+2025-12-31 PHOR 2171
+2025-12-31 RTKM 2926
+2025-12-31 SBER 2952
+2025-12-31 TATN 2936
+2025-12-31 VTBR 2948
+2025-12-31 17 full stock dates 1694
+2025-12-31 AFLT paired grids 1239 positive profiles 1239
+2025-12-31 ALRS paired grids 1239 positive profiles 1239
+2025-12-31 HYDR paired grids 1239 positive profiles 1239
+2025-12-31 IRAO paired grids 1240 positive profiles 1240
+2025-12-31 LKOH paired grids 1239 positive profiles 1239
+2025-12-31 LSRG paired grids 1242 positive profiles 1242
+2025-12-31 MGNT paired grids 1239 positive profiles 1239
+2025-12-31 MOEX paired grids 1239 positive profiles 1239
+2025-12-31 MTLR paired grids 1239 positive profiles 1239
+2025-12-31 MTSS paired grids 1239 positive profiles 1239
+2025-12-31 NVTK paired grids 1239 positive profiles 1239
+2025-12-31 OGKB paired grids 1240 positive profiles 1240
+2025-12-31 PHOR paired grids 1240 positive profiles 1240
+2025-12-31 RTKM paired grids 1239 positive profiles 1239
+2025-12-31 SBER paired grids 1239 positive profiles 1239
+2025-12-31 TATN paired grids 1239 positive profiles 1239
+2025-12-31 VTBR paired grids 1238 positive profiles 1238
+2025-12-31 PASS original profile mask subset of explicit date intersection
+2026-02-03 AFLT 2918
+2026-02-03 ALRS 2950
+2026-02-03 HYDR 2965
+2026-02-03 IRAO 2815
+2026-02-03 LKOH 2979
+2026-02-03 LSRG 1896
+2026-02-03 MGNT 2975
+2026-02-03 MOEX 2978
+2026-02-03 MTLR 2884
+2026-02-03 MTSS 2960
+2026-02-03 NVTK 2943
+2026-02-03 OGKB 2233
+2026-02-03 PHOR 2198
+2026-02-03 RTKM 2953
+2026-02-03 SBER 2979
+2026-02-03 TATN 2963
+2026-02-03 VTBR 2975
+2026-02-03 17 full stock dates 1717
+2026-02-03 AFLT paired grids 1250 positive profiles 1250
+2026-02-03 ALRS paired grids 1250 positive profiles 1250
+2026-02-03 HYDR paired grids 1250 positive profiles 1250
+2026-02-03 IRAO paired grids 1251 positive profiles 1251
+2026-02-03 LKOH paired grids 1250 positive profiles 1250
+2026-02-03 LSRG paired grids 1253 positive profiles 1253
+2026-02-03 MGNT paired grids 1250 positive profiles 1250
+2026-02-03 MOEX paired grids 1250 positive profiles 1250
+2026-02-03 MTLR paired grids 1250 positive profiles 1250
+2026-02-03 MTSS paired grids 1250 positive profiles 1250
+2026-02-03 NVTK paired grids 1250 positive profiles 1250
+2026-02-03 OGKB paired grids 1251 positive profiles 1251
+2026-02-03 PHOR paired grids 1251 positive profiles 1251
+2026-02-03 RTKM paired grids 1250 positive profiles 1250
+2026-02-03 SBER paired grids 1250 positive profiles 1250
+2026-02-03 TATN paired grids 1250 positive profiles 1250
+2026-02-03 VTBR paired grids 1249 positive profiles 1249
+2026-02-03 PASS original profile mask subset of explicit date intersection

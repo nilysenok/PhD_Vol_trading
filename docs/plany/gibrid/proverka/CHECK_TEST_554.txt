@@ -1,0 +1,39 @@
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________________ test_market __________________________________
+
+    def test_market():
+        raw,p,stocks,index=fixtures(30)
+        a,b=m.TICKERS[:2];d=index.index[-1];prev=index.index[-2]
+        first=m.histories(raw,stocks,index)
+        assert np.isfinite(first[a][1][-1]).all()
+        stocks[a].loc[d]*=np.linspace(.1,2,51)
+        second=m.histories(raw,stocks,index)
+>       np.testing.assert_array_equal(first[a][1][-1,[1,6,9,11]],second[a][1][-1,[1,6,9,11]])
+
+test_krug554.py:36:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([ 0.02277279,  0.38593995,  0.04887955, -0.316668  ]), array([ 0.02277279,  0.38593995,  0.06649599, -0.316668  ]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 1 / 4 (25%)
+E           Max absolute difference among violations: 0.01761643
+E           Max relative difference among violations: 0.26492477
+E            ACTUAL: array([ 0.022773,  0.38594 ,  0.04888 , -0.316668])
+E            DESIRED: array([ 0.022773,  0.38594 ,  0.066496, -0.316668])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED test_krug554.py::test_market - AssertionError:
+1 failed, 4 passed in 4.90s

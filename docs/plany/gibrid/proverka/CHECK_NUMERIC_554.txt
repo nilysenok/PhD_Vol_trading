@@ -1,0 +1,22 @@
+INDEPENDENT
+max_dx           7.979728e-16
+max_dB           2.376987e-13
+max_dforecast    8.847090e-16
+dtype: float64
+                 bad       maximum
+period   h  col
+T2019    1  B     28  1.227629e-13
+         5  B     18  2.921968e-14
+         22 B     26  7.462867e-14
+extended 1  B     54  1.263573e-13
+         5  B     29  3.997670e-14
+         22 B     42  7.298372e-14
+full     1  B     54  1.263573e-13
+         5  B     29  3.997670e-14
+         22 B     42  7.298372e-14
+total 322 1.2635725799015065e-13
+REPLAY
+max_dx           5.551115e-17
+max_dB           7.799317e-15
+max_dforecast    5.551115e-17
+dtype: float64

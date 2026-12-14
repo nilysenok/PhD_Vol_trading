@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug554.py", line 326, in <module>
+    else:early()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug554.py", line 199, in early
+    raw=read_raw(f'{year}-12-31');p=pairs(raw)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug554.py", line 79, in read_raw
+    raw=earlier.old.read_raw(end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug545.py", line 123, in read_raw
+    raw=prior.read_raw(end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug531.py", line 60, in read_raw
+    result=prior.read_raw(end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug530.py", line 55, in read_raw
+    raw=prior.read_raw(end)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krug528.py", line 24, in read_raw
+    assert EARLY_APPROVED or FINAL_APPROVED
+AssertionError

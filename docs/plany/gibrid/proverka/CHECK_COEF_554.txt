@@ -1,0 +1,36 @@
+PASS total 22950 active 15130 cold 7820 certified with repeats 31280
+pg          9.992007e-14
+reported    9.994283e-12
+checked     1.055689e-11
+maxdiff     2.066125e-13
+dtype: float64
+max coefficient gap 2.0661250488274163e-13
+active h rows, unique dates, tickers
+              rows  dates  names       first        last
+period   h
+T2019    1    1989    117     17  2019-04-01  2019-12-26
+         5    1989    117     17  2019-04-01  2019-12-26
+         22   1989    117     17  2019-04-01  2019-12-26
+extended 1   20747   1232     17  2018-10-01  2026-01-31
+         5   20734   1231     17  2018-10-01  2026-01-28
+         22  20427   1213     17  2019-01-16  2026-01-09
+full     1   20577   1222     17  2018-10-01  2025-12-27
+         5   20581   1222     17  2018-10-01  2025-12-27
+         22  20376   1210     17  2019-01-16  2025-12-27
+union            rows  dates  names
+period
+T2019      5967    117     17
+extended  61908   1232     17
+full      61534   1222     17
+cross-section              min  max
+period   h
+T2019    1    17   17
+         5    17   17
+         22   17   17
+extended 1     1   17
+         5     1   17
+         22    1   17
+full     1     1   17
+         5     1   17
+         22    1   17
+PASS independent effective masks and coverage

@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 
-@pytest.mark.parametrize('n',range(516,552))
+@pytest.mark.parametrize('n',range(516,555))
 def test_unique_panels(n):
     base = Path(__file__).resolve().parents[2]/'docs/plany/gibrid'
     folder = 'g006/checks/k517' if n==517 else 'proverka'
@@ -13,8 +13,8 @@ def test_unique_panels(n):
     key = ['period','h','k']
     own['k'] = own.pravilo.str.extract(r'_P(\d+)$')[0].astype(int)
     assert not own.duplicated(key).any()
-    if n==547:
-        # replay547 collects independent differences, then runs the full audit.
+    if n in (547,554):
+        # Replay collects independent differences, then runs the full audit.
         # Both traversals must cover the exact same 27 panels, including errors.
         assert len(audit)==54
         left,right = [part.set_index(key,verify_integrity=True).sort_index()
@@ -43,3 +43,17 @@ def test_separate_independent_optimizer_and_replay(n,failures):
     counts = replay.drop_duplicates(keys).set_index(keys).n.sort_index()
     for part in (final,raw.loc[raw.col=='B']):
         pd.testing.assert_series_equal(counts,part.set_index(keys).n.sort_index())
+
+
+def test_554_retains_intermediate_failures():
+    folder = Path(__file__).resolve().parents[2]/'docs/plany/gibrid/proverka'
+    raw = pd.read_csv(folder/'NUMERICS_INDEPENDENT_554.csv')
+    excess = pd.read_csv(folder/'EXCEED_INDEPENDENT_554.csv')
+    replay = pd.read_csv(folder/'NUMERICS_REPLAY_554.csv')
+    assert set(excess.col)=={'B'} and (excess.delta>excess.limit).all()
+    assert excess.groupby('period').size().to_dict()=={'full':125,'extended':125,'T2019':72}
+    assert raw.n.sum()==752043 and len(raw)==27
+    assert raw.max_dforecast.max()<1.e-14
+    keys = ['period','h','k']
+    pd.testing.assert_series_equal(raw.set_index(keys).n.sort_index(),replay.set_index(keys).n.sort_index())
+    assert replay.max_dB.max()<1.e-14
