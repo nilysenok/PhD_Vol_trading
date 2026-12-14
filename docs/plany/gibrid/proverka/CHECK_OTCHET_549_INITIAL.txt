@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet549.py", line 26, in <module>
+    q=v[v.branch.eq(branch)&v.block.eq(year)&v.h.eq(22)&v.k.eq(5)].iloc[0];token(q.v0-q.control,6)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet549.py", line 13, in token
+    value=f'{x:.{precision}f}'.replace('.',',');assert value in text,(value,precision)
+AssertionError: ('0,006386', 6)
