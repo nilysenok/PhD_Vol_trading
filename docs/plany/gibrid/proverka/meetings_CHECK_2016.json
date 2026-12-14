@@ -1,0 +1,1431 @@
+{
+  "status": "PASS",
+  "year": 2016,
+  "manifest_documents": 126,
+  "READ_rows": 126,
+  "compared_fields": 1638,
+  "pagination": {
+    "MEET": {
+      "pages": 25,
+      "records": 243
+    },
+    "XMET": {
+      "pages": 31,
+      "records": 308
+    }
+  },
+  "non_meeting_or_unresolved_candidates": [
+    {
+      "id": 102345,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102363,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102365,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102371,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102372,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102392,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102400,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102428,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102444,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102505,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102527,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102528,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102539,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "meeting_before_known_day",
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102658,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102703,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102745,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102763,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102796,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    },
+    {
+      "id": 102822,
+      "codes": [
+        "DVCA"
+      ],
+      "flags": [
+        "message_function_not_explicit",
+        "primary_code_not_MEET_XMET",
+        "status_not_explicit"
+      ],
+      "attachments": []
+    }
+  ],
+  "index_repeated_ids": {},
+  "distinct_corporate_action_groups": 27,
+  "groups_with_repeated_messages": 26,
+  "groups_with_changed_plan_date": [],
+  "cancellations": [],
+  "MTSS_groups": [
+    {
+      "ticker": "MTSS",
+      "isin": "RU0007775219",
+      "ref": "211884",
+      "ids": [
+        101528,
+        101531,
+        101534,
+        101655
+      ],
+      "planned_dates": [
+        "2016-02-29"
+      ],
+      "actual_dates": [
+        "2016-02-29"
+      ],
+      "cancelled_ids": [],
+      "date_changed": false
+    },
+    {
+      "ticker": "MTSS",
+      "isin": "RU0007775219",
+      "ref": "226522",
+      "ids": [
+        101900,
+        101901,
+        102184
+      ],
+      "planned_dates": [
+        "2016-06-23"
+      ],
+      "actual_dates": [
+        "2016-06-23"
+      ],
+      "cancelled_ids": [],
+      "date_changed": false
+    },
+    {
+      "ticker": "MTSS",
+      "isin": "RU0007775219",
+      "ref": "245976",
+      "ids": [
+        102430,
+        102565,
+        102597,
+        102636,
+        102762,
+        102795
+      ],
+      "planned_dates": [
+        "2016-09-30"
+      ],
+      "actual_dates": [
+        "2016-09-30"
+      ],
+      "cancelled_ids": [],
+      "date_changed": false
+    }
+  ],
+  "index_sha256": [
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0001.json",
+      "sha256": "99143b74abc3e5ef13a5033d0e4ff9a876ad956a90997b88372da1f00214083c"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0002.json",
+      "sha256": "4f611467bd0b4a4792753c38988c439d2024af52f59e23bb3c4ad2ae7d34c0ee"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0003.json",
+      "sha256": "db30c84b778347a2d4b8d0b4956e5b9644b02369cbe5d8578997fc7b0b36b2c5"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0004.json",
+      "sha256": "d88a87dc3bff3a57729556bf170b0085db913a6b7fc69be691b0865b77cb7f24"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0005.json",
+      "sha256": "db3fa21a9096749e0bb44b2e77c83e68295100dc289405056528a749ecff2d69"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0006.json",
+      "sha256": "2c66fbe9ea1564e2d656621d49b51105cc33ec81d5dbdd958aa2c000b8643f6a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0007.json",
+      "sha256": "41c63eb7243e8167a8c9f914f900a5096804fb8f138ca4a36c549926969d9800"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0008.json",
+      "sha256": "a55c47b43e65f4a44c3ddf1c9ff0081b471b405b1e1c901385dab6e057919b3e"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0009.json",
+      "sha256": "4f7479e4cb4eedc9e50142dbe6e30c227198d141880686dfa1c1df7194ddb61f"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0010.json",
+      "sha256": "eb5e736cba3b152e6b57c82bf540a0e35cb33004b90ff194d2c2bd551812a679"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0011.json",
+      "sha256": "f413c0e172e9900526a246ad9401ff0319df9346fbc4bb92237aba42f6d7b419"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0012.json",
+      "sha256": "3a161732855af76bbdc5121d452daa70af8a7c5e37e18440086289a95e8c9a93"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0013.json",
+      "sha256": "810b0608adeaf90862e871e58c998bfe65cb3c4bd033ef56f88640f0e926af79"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0014.json",
+      "sha256": "e4b7a99a1802f84c6a63f1690498fea971d88ccc963d4fa53b2e032b5b71b543"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0015.json",
+      "sha256": "a49c109296313db064ff7901ff8425147703f4c4bb40820a4211bd7debfcf4ae"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0016.json",
+      "sha256": "37980be65ebeadd6c201038880311df1fefed0565d2f2978fc9969cfba43ff83"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0017.json",
+      "sha256": "5f0eb8b5b032243c9a3cbb95597fd7db1f620b8b64c3aa08206f3aaa29759d93"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0018.json",
+      "sha256": "0fe2f2646001ef3ee9498e541b94b2c389ea575e30967f43cf007aed4df5988a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0019.json",
+      "sha256": "364f9eb8e69871c8d9067b0864a025169265ac7ace51c5b4b6dcd8a521c40081"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0020.json",
+      "sha256": "c1cf14b528b0c5576e3b00279c7ae9b13f5904ab8502e64ba3d1fe20848f69e6"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0021.json",
+      "sha256": "d9e0a9f2653a8897d4698d650ae8d3feeba8a080d1e3181bdf3745261066c044"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0022.json",
+      "sha256": "23db7b2453a101b797c3e6584cbc44f59731ecbb80a908bde48ad439d27f9e9d"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0023.json",
+      "sha256": "6daf3cfb1a099b39b0728c0a91a5bb49d82902578fe3b1380399b102497441bb"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0024.json",
+      "sha256": "ba3c883ca88ac9eb84d16573b310973e13b885f2f8b2638bed0dd1a993b7b8ce"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/meet_0025.json",
+      "sha256": "b6e71d2759b640ce85a1410584d3b3c30ca3a6d9ab06774d4c9126f1c8299008"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0001.json",
+      "sha256": "52ea4d295852357f184935ceffb0ecfb7d7e828a19adef6a76fd57e96339767e"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0002.json",
+      "sha256": "850ce23633c520209974044c71260208e7c3742680eab3aa63a9505ae7cecc88"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0003.json",
+      "sha256": "5cf521bb97044c1c9d69f3c221a3caa3476b3bed209aae1aca44460a3926653a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0004.json",
+      "sha256": "5c40c709707b4cb871433ce6edd527055f2e0c97fbaa39a54f5e9d900132827d"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0005.json",
+      "sha256": "119d1f1e2d5c6f460ef0114527ab79b27c4ed8880f62ee12685f711318450a7d"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0006.json",
+      "sha256": "3bcc17dd7f4764d70fb1cbc0bf14e78a6eb76cd0fda105d80cd33f827384cdb8"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0007.json",
+      "sha256": "fcb64177f19fc9f9b9856a35e1b117077669a3bcca53dabd1422239864c8f19d"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0008.json",
+      "sha256": "1900335382bb514dd5f75e93fc380a5665c00e169e48d3aa0171778a87f585f1"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0009.json",
+      "sha256": "4240e8fb7dac81c632880bc4fbf3ffd6616c92f38bec4ca0ca094f55e0e3236b"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0010.json",
+      "sha256": "1943ed1f8e820c605c28ca2ca47651bf958f223a247457b0dd978d07d35c3452"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0011.json",
+      "sha256": "5ee3512dd130d3ac8207e92af8509783b17cfc97ea15beb5acdc5dbd778c61e9"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0012.json",
+      "sha256": "8db239836df05b35460536a7426cdf7dc245a1798f3a8880d13200fdc2d65c99"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0013.json",
+      "sha256": "7b5b1b576e43744555f1e80ed56c8c0947234d29ed71c65f0ff65b770fe8628b"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0014.json",
+      "sha256": "c8e2da8a71276d3868612c84299e6b2992a213cc64c443ed45f16e9d2fb40566"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0015.json",
+      "sha256": "6dcc898319cf67ae63421a7e5f8ba178e143029100c94593be792db31101c66c"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0016.json",
+      "sha256": "4371a44a15a7291f5f939399c1c6611189c96806360a3033e40812b4e7468ff0"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0017.json",
+      "sha256": "f943b69251dd93069c6ebde6761236bb3e078ed9f98321fa7b536f766e1c80cd"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0018.json",
+      "sha256": "ac3af9b82053713ba6a1890392c87191f0b24be2ae1225fa4addb014c25fcf98"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0019.json",
+      "sha256": "39f0fe9254ffaf9bf5058fd75cf9755c597ad02d498e8c235ac204abfec7cb2e"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0020.json",
+      "sha256": "fba4eb2ad19f38179d003ddbc666b7f5fed348a9181bb6899fcb8b718ddf67cd"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0021.json",
+      "sha256": "ca4e0f69f6a5e74b511ae24d0cb2f58ba99940740e67aa77770bc5f94e1719f8"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0022.json",
+      "sha256": "a2fecd760782dba948875217c26b3340d62aad7d3d0dd630e76761ac4b0953a3"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0023.json",
+      "sha256": "8db4bb97a31140021aff485f23aff9eaa903f890892b50c4535a624bd6365d31"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0024.json",
+      "sha256": "fa720811a1aafc2e163392e694dbbd841653fc3957840625ac872b49fd871973"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0025.json",
+      "sha256": "eca95c9813b13371a9fc580061ae8cc76a2a5f64444c5a306b3dca4e4ca3dd33"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0026.json",
+      "sha256": "8480ef2d662305aa059581a758f007f8029cca3ee242f0923545ee368ea962d1"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0027.json",
+      "sha256": "f45d91530c306585a20c95edc0febc8ecb386637245af08efd290e781e7010bd"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0028.json",
+      "sha256": "665ccdb656bf8aaa829e878b764cde9d8fcc1e2dadd48bac745f26da1f5fbed5"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0029.json",
+      "sha256": "c71a487a083dbf944f57f969b39ae5171476fe032043b08f5c4e66802a5bccc8"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0030.json",
+      "sha256": "fd176b3783e7b6e62e64539f8c05b10efa5da68bafe0ce4dfeefa534e8dba82a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2016/xmet_0031.json",
+      "sha256": "e34d807962e4c0e4f7609f3f04ad27f2fea75f38e8297856de02b77286772c86"
+    }
+  ],
+  "html_sha256": [
+    {
+      "id": 101516,
+      "sha256": "ab149e1a6f95e44bc46835a740b3215cfe81023dfdf2190741e375c49da6ae59",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101516.html"
+      ]
+    },
+    {
+      "id": 101528,
+      "sha256": "72417540978bdf3690fadcc8b3941678766f89298d9cde5c428b692b6ddf75a2",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101528.html"
+      ]
+    },
+    {
+      "id": 101531,
+      "sha256": "7f8f77a711aa6e83067824c6156f734a9df659e3823a8418f41fb10433664031",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101531.html"
+      ]
+    },
+    {
+      "id": 101534,
+      "sha256": "5401500a319ecfd3128bb38038cf3d7f0bad95966332b69095d9d88325c51b52",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101534.html"
+      ]
+    },
+    {
+      "id": 101559,
+      "sha256": "02ac775f88e9ef6b2525568aa1fdd9b92bc3d8e72d0b62ba852174a1854a6eb2",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101559.html"
+      ]
+    },
+    {
+      "id": 101560,
+      "sha256": "a4b47b118beffba72eb3914f6d89ef52c9bcdd54823f5c42957acc3fbf6da383",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101560.html"
+      ]
+    },
+    {
+      "id": 101568,
+      "sha256": "c11c3454305baf1d3828b5c5ba8641ce7ff3ae5c55507be3039dccc929b9dc3c",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101568.html"
+      ]
+    },
+    {
+      "id": 101575,
+      "sha256": "e0885ea44eb3588a38d2ffbbc2dc942d1d8caa3a037c4422ad9f44150f09fddf",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101575.html"
+      ]
+    },
+    {
+      "id": 101616,
+      "sha256": "d30fcb473bf1be1289c885ee6887d63d0fcabaf5383f39a73e40f709e58201e1",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101616.html"
+      ]
+    },
+    {
+      "id": 101634,
+      "sha256": "f824f9be4611c3c966f09e33a1d9b69dfb24a308ed58e016c983f02bd860a03a",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101634.html"
+      ]
+    },
+    {
+      "id": 101643,
+      "sha256": "57e6985ea1f8bb9c02c318c725dbd1488cd357877bf8ba253009a7e37628889a",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101643.html"
+      ]
+    },
+    {
+      "id": 101655,
+      "sha256": "7d30f24a05af0a1fdd8a252e2e8f9a21615395b95e3413287a1de6f1d3073ed0",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101655.html"
+      ]
+    },
+    {
+      "id": 101733,
+      "sha256": "25396e24ca61d277736882865c96e2e28d016ebf624242805474439b00112eb0",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101733.html"
+      ]
+    },
+    {
+      "id": 101758,
+      "sha256": "a6065e40dc37f406c7d91bdd25c0dab1f49ae8f9821af1e17631c67d751f36fe",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101758.html"
+      ]
+    },
+    {
+      "id": 101781,
+      "sha256": "0328d8955ebaf9ba3ca3d61cc9aaa1101e02d455cc9dbb24c65efc1e60dc0ff3",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101781.html"
+      ]
+    },
+    {
+      "id": 101788,
+      "sha256": "132271507f640f3243c1f892d655f59afcab8291129b744e4ba8bfcd769203ba",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101788.html"
+      ]
+    },
+    {
+      "id": 101803,
+      "sha256": "4f482d1f26a1b5ec25ed956d9766ee79d90d160b4a05e6b297f166df2c9360e8",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101803.html"
+      ]
+    },
+    {
+      "id": 101806,
+      "sha256": "519ad7b7c09501a1fce4a143c175dce50887548e2c794eb753b5d0d3e8942b7d",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101806.html"
+      ]
+    },
+    {
+      "id": 101807,
+      "sha256": "ca108e7170bd6f846e178d4231e43cf4a4d02918df70c6f4269cd1ff94bc3f14",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101807.html"
+      ]
+    },
+    {
+      "id": 101830,
+      "sha256": "ac2e5ff3fe3628084522f8737fdb8860a0d7f6227ff1cbb334c4352f12f3be0d",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101830.html"
+      ]
+    },
+    {
+      "id": 101836,
+      "sha256": "88d1e58e35e5c0e2cce373eeb1b2a11d959428f0801b721463bb28266774c736",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101836.html"
+      ]
+    },
+    {
+      "id": 101850,
+      "sha256": "b8dc74078cf2344633044492fd9dda34e4e692dc37abbfbd7d51c34e5d7ef76f",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101850.html"
+      ]
+    },
+    {
+      "id": 101854,
+      "sha256": "724a8e2f17e12e2ffe714b52f540af7c34207c7e1a96a2456252c1aae63bce1b",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101854.html"
+      ]
+    },
+    {
+      "id": 101858,
+      "sha256": "e08fcf15329af6442303116d04f67672e464efdf2539340e61637d6859c2a53c",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101858.html"
+      ]
+    },
+    {
+      "id": 101861,
+      "sha256": "edf6a91da7a10ba1eadc5ceb147a87f6573e0d84fcf166e7ecac1d2dcfd71bc3",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101861.html"
+      ]
+    },
+    {
+      "id": 101865,
+      "sha256": "6f98b2aa8b81cc9bec80bafaa7dd9937d66cd8da76811a4bdd4a7711cdecb888",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101865.html"
+      ]
+    },
+    {
+      "id": 101889,
+      "sha256": "5dc7dd2c47c70248f39023b8f9f0d950c87227491985296aedff738eac60598a",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101889.html"
+      ]
+    },
+    {
+      "id": 101893,
+      "sha256": "3559aae7d292c4c1eba3cb2f01a8a1829e02d0552aee56a5d208f6473b39b6a3",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101893.html"
+      ]
+    },
+    {
+      "id": 101894,
+      "sha256": "a7eb4f55db98f93d4134e307cf71840789d879bdaa708b00caaecc1d8e2b7f81",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101894.html"
+      ]
+    },
+    {
+      "id": 101900,
+      "sha256": "c429f937036c9fb4de627dd314e65bbbff929f359f9d574f49b388f5e87acbdf",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101900.html"
+      ]
+    },
+    {
+      "id": 101901,
+      "sha256": "7c1f777f22ba2423f24b002c5acd41a95d5da3719e8762fe17a0076666ca0f5d",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101901.html"
+      ]
+    },
+    {
+      "id": 101920,
+      "sha256": "14d0822b1a8c8e4f33b7bec26c30ea08854024c0fdae5ae772b14b3d1824de09",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101920.html"
+      ]
+    },
+    {
+      "id": 101921,
+      "sha256": "09332d3420a8490473ecfef0ffbf3b511b42a3e972d18fff6b957cea8ea3c9fc",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101921.html"
+      ]
+    },
+    {
+      "id": 101941,
+      "sha256": "e35a4768ec3fd5399e9c34c5c412455a21b1f433a550e30e1213d0d5ba6b273c",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101941.html"
+      ]
+    },
+    {
+      "id": 101969,
+      "sha256": "5934b3bf71048e8c8b3196233e694f250c14f3ede6434940d0a946f03fe4a479",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101969.html"
+      ]
+    },
+    {
+      "id": 101971,
+      "sha256": "4e1af45b3e22a6268ba2cfd7941b522dce4ea8935b2deabce5f3ecaafe4120db",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101971.html"
+      ]
+    },
+    {
+      "id": 101973,
+      "sha256": "0e3557360ae90bed6b69495860c6e53d15de29451d71eae5dc8cc3f64ec82654",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101973.html"
+      ]
+    },
+    {
+      "id": 101980,
+      "sha256": "0b36b391b8c0cf9ea95b8e464600795b41d96a2103301dcbf5e4dd5df55e899e",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/101980.html"
+      ]
+    },
+    {
+      "id": 101982,
+      "sha256": "6bcfd9b9b37fd00933abbd6562f4c73699244990cf738b4210350dc6b06dac32",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101982.html"
+      ]
+    },
+    {
+      "id": 101990,
+      "sha256": "86643de581f25c339d2a3ab4d825b1aa88fbb87fb6611881284d8c8baa22a35d",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101990.html"
+      ]
+    },
+    {
+      "id": 101995,
+      "sha256": "ff50cf277813bb41d69d44aca2e9232a42d3057df82283b592d35426a51f73fe",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/101995.html"
+      ]
+    },
+    {
+      "id": 102009,
+      "sha256": "f8935c25cfd58e321e5f08f810ce4b3ebfebc96e44b9d69986db0ed42e7b7d4e",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102009.html"
+      ]
+    },
+    {
+      "id": 102030,
+      "sha256": "75b41d9cae872faac15f9fd5540c1a40d1d35eba84f9755a53149dc0de1ac702",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102030.html"
+      ]
+    },
+    {
+      "id": 102034,
+      "sha256": "46952b032355301697394b0f066359be5bce3a7a4a878b2d342cc151b4182feb",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102034.html"
+      ]
+    },
+    {
+      "id": 102046,
+      "sha256": "d08d73084229818a38979a36088eb7c71026cb9d11f0a0ead4baa10c1a4c24f9",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102046.html"
+      ]
+    },
+    {
+      "id": 102089,
+      "sha256": "4b9ecdc19029b4515a4ea378fbefae93662631a6392f5c31d5ae1ea6c85c4d84",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102089.html"
+      ]
+    },
+    {
+      "id": 102096,
+      "sha256": "2d543b84192c6f79c3eafc6fc253a87e804ed2b5deb337428140dd66ac4b22dc",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102096.html"
+      ]
+    },
+    {
+      "id": 102163,
+      "sha256": "6557d962d12c3fd084ad5dc46b0a6cb63217ec863a55691dcbf08a7d360b7de1",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102163.html"
+      ]
+    },
+    {
+      "id": 102167,
+      "sha256": "74adb5927e73dccecd05050ba2290ef98d758e0487c1366b57c78c5bed5acb77",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102167.html"
+      ]
+    },
+    {
+      "id": 102175,
+      "sha256": "68b504223e23935235fec1bebf09eb5756f1a85e398d1f2cc78546364099aaa7",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102175.html"
+      ]
+    },
+    {
+      "id": 102184,
+      "sha256": "f644012543c1d8cd8c5de4ebdf3ec5355c62a2672f2bd6609b5197f04b7e15da",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102184.html"
+      ]
+    },
+    {
+      "id": 102189,
+      "sha256": "c41b65ff8c6b0df73bc7f4071ad6272bab23b79b351a76991d8ecc69c135adc6",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102189.html"
+      ]
+    },
+    {
+      "id": 102195,
+      "sha256": "4e900c48fc884c3afb16280aac5597fb00a61bf20dc3172f3650053f356fafcb",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102195.html"
+      ]
+    },
+    {
+      "id": 102205,
+      "sha256": "41461d7b6896e31b6d1fc96ec00ded634a5c68d4f87d43dfec91812dd0c7c765",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102205.html"
+      ]
+    },
+    {
+      "id": 102269,
+      "sha256": "a6503b1b4d8ce6218263060055fdeb4ec790561524fad331af99f3087167a5be",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102269.html"
+      ]
+    },
+    {
+      "id": 102345,
+      "sha256": "b8db8588f67e471fb9a7e13bc56b5e9f10db57719bd548b3e0a6830fc52a38ba",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102345.html"
+      ]
+    },
+    {
+      "id": 102363,
+      "sha256": "fb153e73650be2ac09ac941382628a478c626ea5189090991a84b225e7143d54",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102363.html"
+      ]
+    },
+    {
+      "id": 102365,
+      "sha256": "a5a934c2d939f1ee07d5e971df41fc0185dd0b64b8c3e678edf9be021e57df42",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102365.html"
+      ]
+    },
+    {
+      "id": 102371,
+      "sha256": "b8ed0f96aa51fd5217543a97f3b79e61bfbdc74e8f1f4f1446b8b3932310649e",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102371.html"
+      ]
+    },
+    {
+      "id": 102372,
+      "sha256": "f2c9a5a4624feab5c673d7830e08e3b5d199fa5e22d4dcca32e0df0f7986af51",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102372.html"
+      ]
+    },
+    {
+      "id": 102392,
+      "sha256": "56c085af59346f631699ba2569c933f788ed8c3b70273b69529825772e8963ba",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102392.html"
+      ]
+    },
+    {
+      "id": 102400,
+      "sha256": "c7060a72b6e457b7d7fa6434f08d1a191b79e5f9b948026f17f0fc2566a6362d",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102400.html"
+      ]
+    },
+    {
+      "id": 102428,
+      "sha256": "668817a0b0ce5b5013fab9864094568e755009c520d7267b658e2a38f413b756",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102428.html"
+      ]
+    },
+    {
+      "id": 102430,
+      "sha256": "3539c6f85599f1e86031a4bf27650f0e556c2b30508f8f55d6f9a4849940a709",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102430.html"
+      ]
+    },
+    {
+      "id": 102444,
+      "sha256": "9a2c0e1a3225fd2cf379f5d8bf7886779b7493177897622bba2409c0036019b6",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102444.html"
+      ]
+    },
+    {
+      "id": 102447,
+      "sha256": "324289720824c39a453aa86447b240be3fcdfa5a3a91754f950a5f8eab636bbe",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102447.html"
+      ]
+    },
+    {
+      "id": 102456,
+      "sha256": "e293229600d35c99076edf8fce93ad8db8bfaeda7682999a341ed0c7a4c36db2",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102456.html"
+      ]
+    },
+    {
+      "id": 102470,
+      "sha256": "e0c0c6110264497e2d7f42b5d9947526b74f059ecb6881b1a3bde8bc7eff0d59",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102470.html"
+      ]
+    },
+    {
+      "id": 102497,
+      "sha256": "09320e048e5d0397085a148fc0346f89bc1f291e03561e9b3cfdac45dee5b108",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102497.html"
+      ]
+    },
+    {
+      "id": 102505,
+      "sha256": "02bdbbc0a6cade3f25f89473b30c689e6dda8769cd42a9698e6581179c56f14c",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102505.html"
+      ]
+    },
+    {
+      "id": 102519,
+      "sha256": "a03f3e251b3678460b3dbc14ef67d20bff797cba4d0469977dd3f4623c6975a8",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102519.html"
+      ]
+    },
+    {
+      "id": 102526,
+      "sha256": "118e4fe3f925eaf45c0432d37f779bd84507655adba1a5fd834cef3ebb20659c",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102526.html"
+      ]
+    },
+    {
+      "id": 102527,
+      "sha256": "b357317d077822e0ba5dfe89ab64ea2a1183670d818dde7e1f348be1b9296bb7",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102527.html"
+      ]
+    },
+    {
+      "id": 102528,
+      "sha256": "e198f41629a64e20342ca20ebb153f45a1f1db9d03c5380e746fd5c1ab3532d3",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102528.html"
+      ]
+    },
+    {
+      "id": 102539,
+      "sha256": "2a6320e896b6ef4ec3a6099b8b7c56cf7e02dc9b70cc55e2ce1475e761b34598",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102539.html"
+      ]
+    },
+    {
+      "id": 102565,
+      "sha256": "e0d404a1dff78e82831eb0c2cd0107b3b8e3cedf9f7796e161091b5a46253c4b",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102565.html"
+      ]
+    },
+    {
+      "id": 102586,
+      "sha256": "e3b4ab63d1c408d5f3982f47ce806e1d5afc353944afc3371d791584d63e4c9f",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102586.html"
+      ]
+    },
+    {
+      "id": 102597,
+      "sha256": "1d1fee51a50331da90394c04bd2ec0a0c4347d11da8406b2989e623e261d826a",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102597.html"
+      ]
+    },
+    {
+      "id": 102625,
+      "sha256": "bc67cba1dfa600163939dc6932517c296cc6b8d110ca6ce89e9b4393e3c9876f",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102625.html"
+      ]
+    },
+    {
+      "id": 102632,
+      "sha256": "e1a786e1f5e1f946b40838e9baa3fd6296171cc57ad410a986afc1b7943850fe",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102632.html"
+      ]
+    },
+    {
+      "id": 102636,
+      "sha256": "9f8a8b1cc2bf57b86aae338e02ffeb89f883f79d4233583639a79f18c4b2dbe2",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102636.html"
+      ]
+    },
+    {
+      "id": 102645,
+      "sha256": "e3591d02744c56e3befa6a166c43ece2ffe16b8d7879d3eab179ea2305ed7f8a",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102645.html"
+      ]
+    },
+    {
+      "id": 102655,
+      "sha256": "a5b25766492f956db65cbd2a2cde0e0f1c7167e5de5347c9706465cf996b8863",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102655.html"
+      ]
+    },
+    {
+      "id": 102658,
+      "sha256": "e49e39fbf74578ae9acac542f24b85985153a48febb17de53a6384b98f6c8879",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102658.html"
+      ]
+    },
+    {
+      "id": 102703,
+      "sha256": "66ddaf5d8cd5d1c8e4f37bdb6e635d9a994a5a5cbdb2415774ee64d717252103",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102703.html"
+      ]
+    },
+    {
+      "id": 102745,
+      "sha256": "7e501dcb875e3f9dd14434cd3f01fd32249b619a07968101727fc57aeb811cdf",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102745.html"
+      ]
+    },
+    {
+      "id": 102762,
+      "sha256": "55d0d8e2f294286e62222cd76c6554139cead3bec9b20dd7dd120d3708a3f691",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102762.html"
+      ]
+    },
+    {
+      "id": 102763,
+      "sha256": "ae9ea061ed7fdf0428f6e43c0f3d1d17ce2d260856c215d82d6c123788964139",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102763.html"
+      ]
+    },
+    {
+      "id": 102771,
+      "sha256": "99b2f74c36b1af40aaff2c384b78c0c62f1ead974fe932692555e35461e368e2",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102771.html"
+      ]
+    },
+    {
+      "id": 102795,
+      "sha256": "a105cbf3d7d12652bbf9e30067d7cda13d3e359a24c69a0872dbb22ae5b30c72",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102795.html"
+      ]
+    },
+    {
+      "id": 102796,
+      "sha256": "716998e58ecca2a1fecc2671b4a34a99fcb56f280190eeeb25690c1eca8aed23",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102796.html"
+      ]
+    },
+    {
+      "id": 102822,
+      "sha256": "3c6889939a71dc8a3e3232f3e0ce385343765f82672af5ecf36c9648872bdc91",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102822.html"
+      ]
+    },
+    {
+      "id": 102833,
+      "sha256": "259dc3af8dce145dc07943da035cd9e74a70696998ffcaab8e7bd33c6ca0905b",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/102833.html"
+      ]
+    },
+    {
+      "id": 102853,
+      "sha256": "09268f2f1f7bae176ab5625835215da08ff46bcb1f7a697068da499f13c3cd79",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/102853.html"
+      ]
+    },
+    {
+      "id": 102937,
+      "sha256": "5c65b2170dd6cf0196cb544eecf2bb8fe31e3a3d697ed5c2f5215981df5370b0",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/102937.html"
+      ]
+    },
+    {
+      "id": 102967,
+      "sha256": "b95f7a4018d56f94aad86696bea474b60e8045f316ecdb1749ecb227ec964fe2",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/102967.html"
+      ]
+    },
+    {
+      "id": 102978,
+      "sha256": "39b3850b2a31eac67732d97a9610f411d44bb0c0d7c81fc915ec15abf6b4bbb4",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/102978.html"
+      ]
+    },
+    {
+      "id": 102989,
+      "sha256": "11985abd5f68425fe5152027691015dcf56f72a2464688da78280fbbaf9f85ac",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/102989.html"
+      ]
+    },
+    {
+      "id": 103002,
+      "sha256": "bccf3c1953b4bb7d4afa5cbccfe116e8bc3f8c875a77115b709a5a015ee18c48",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103002.html"
+      ]
+    },
+    {
+      "id": 103015,
+      "sha256": "f2018cb9c2b1db6464fac695c649064b056da12421a5b670bed9b936e378710f",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103015.html"
+      ]
+    },
+    {
+      "id": 103016,
+      "sha256": "bec49d41a2bacbb2fbcec4cfb00f5d5fb10b71bf74051bc266dd30a74fdd5926",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103016.html"
+      ]
+    },
+    {
+      "id": 103022,
+      "sha256": "08f7f53b6891738e2791092da4194bdbe4d2b52680564345504f4b83184d33b4",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103022.html"
+      ]
+    },
+    {
+      "id": 103023,
+      "sha256": "8937a707aa8cd00991ef31afdd331cffe2fd7918123a30a0198a7117d52b5c87",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103023.html"
+      ]
+    },
+    {
+      "id": 103032,
+      "sha256": "18dd5225ff38b958753be5485d45abde1b134d53f739fec1f76170eaf05c71d7",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103032.html"
+      ]
+    },
+    {
+      "id": 103044,
+      "sha256": "1810ac360efd799508c848512cbd8a5f53b7e4995848307ee01d85bfbfc43709",
+      "paths": [
+        "data/regen/gl3v_gibrid/disclosure_g005/2016/103044.html"
+      ]
+    },
+    {
+      "id": 103054,
+      "sha256": "716cbf5c49d540cd4e9adb60f32c229e9f404b63eaca1d54c5bddd4f047fed4d",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103054.html"
+      ]
+    },
+    {
+      "id": 103062,
+      "sha256": "cb68fccbc8dea5fefe7297c0b82f627bf8c908f841838729126674e68bc549c8",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103062.html"
+      ]
+    },
+    {
+      "id": 103066,
+      "sha256": "5dd7710255988320bc9bada0f7f48dd42e41b8c2ec83dd89dbf848e323bb2882",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103066.html"
+      ]
+    },
+    {
+      "id": 103105,
+      "sha256": "71272d48cd928c6c20e8499d634576f9976f7910fc7d24a42b92da24e50dc4d0",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103105.html"
+      ]
+    },
+    {
+      "id": 103125,
+      "sha256": "49969693e246c1c711d966cde2c744a60899cb63d96b5db90114c5ef8d3f535f",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103125.html"
+      ]
+    },
+    {
+      "id": 103126,
+      "sha256": "fdb7027f8c9906ebfc9304f9edcf82879388537408e33437d615502fc612396d",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103126.html"
+      ]
+    },
+    {
+      "id": 103151,
+      "sha256": "e8d6f5aab4c89b0b235a0413ac92bec09be40c0f21849adb9a8e8db46501d5f3",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103151.html"
+      ]
+    },
+    {
+      "id": 103157,
+      "sha256": "04a69dd1860c01bd325db36b85f2763576d723959b2644d1ccbdf5ae416834e5",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103157.html"
+      ]
+    },
+    {
+      "id": 103169,
+      "sha256": "f2a7a0559409a919f3df22dc21c219c073d2a51ba937582827833a8638a4d69a",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103169.html"
+      ]
+    },
+    {
+      "id": 103173,
+      "sha256": "4c573ecef51dc52edeabb4c3b514ee0501ca39aa343638daa68bd52c665f5d59",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103173.html"
+      ]
+    },
+    {
+      "id": 103184,
+      "sha256": "c7f0f4c05f9b00227b80df2bb7244c8d208aa57aa390f37e04cf08f2ac20e3db",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103184.html"
+      ]
+    },
+    {
+      "id": 103195,
+      "sha256": "e7a873e9eb71efff6f66586a10b0575a8f43a8ba6808db38c05758c0314be70c",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103195.html"
+      ]
+    },
+    {
+      "id": 103199,
+      "sha256": "20a01160929e0379ea9f605c76cabe7c5379d41b96f27543ee7116e6f6519f17",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103199.html"
+      ]
+    },
+    {
+      "id": 103204,
+      "sha256": "f6e90df26bf328d9802e203be4e6386f0d595bef9c808c2588751aa50a399334",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103204.html"
+      ]
+    },
+    {
+      "id": 103209,
+      "sha256": "fa215b5d227d4c2aaf693727ef1a7ebc1fd97b7c909d442f3590156be5cf3bc4",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103209.html"
+      ]
+    },
+    {
+      "id": 103217,
+      "sha256": "716ea518d9ad789fc15f882009777ba57ef36f8741f2ca0e0090bfd3b78479e4",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103217.html"
+      ]
+    },
+    {
+      "id": 103240,
+      "sha256": "0af17d0ff420bacbe409c75ee946bbcba0a4fa6bad19d9cdcf1274e1aa4b7d70",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103240.html"
+      ]
+    },
+    {
+      "id": 103258,
+      "sha256": "00426715f13d81ed85522a45449ab59a33046738df3550a4f96be8744dab7f5c",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103258.html"
+      ]
+    },
+    {
+      "id": 103261,
+      "sha256": "bcc8ac90c4f71101f9e943276950ff71a8a715022c3e06fabbb75bc703c73df5",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103261.html"
+      ]
+    },
+    {
+      "id": 103268,
+      "sha256": "a92cc86c5a45e397aa0fc0b69218e94671fbcb9edacf8d57db8ef536c8bd5c55",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103268.html"
+      ]
+    },
+    {
+      "id": 103286,
+      "sha256": "20cece7f6b91911706310b578c6daf43a294db9481aef42f41edfae18e586094",
+      "paths": [
+        "data/regen/gl3v_gibrid/meetings/2016/103286.html"
+      ]
+    }
+  ],
+  "manifest_sha256": "b462b7b9c0381a6c208b94f6391e9732883173fca9489e2e9023a48b8f685965",
+  "READ_sha256": "7eeff5e96a4d19d442b7c8809232fd7497cc8f2899f159203140228d1b02b20d",
+  "limitation": "Pagination verifies saved JSON summaries, not independently reconstructed original listing HTML; no completeness claim outside one depositary."
+}

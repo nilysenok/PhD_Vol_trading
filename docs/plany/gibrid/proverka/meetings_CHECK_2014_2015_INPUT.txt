@@ -1,0 +1,7 @@
+{"status": "INPUT_PASS_AWAIT_READ", "year": 2014, "manifest_documents": 0, "READ_rows": 0, "compared_fields": 0, "pagination": {"MEET": {"pages": 1, "records": 0}, "XMET": {"pages": 1, "records": 1}}, "index_repeated_ids": {}, "distinct_corporate_action_groups": 0, "groups_with_repeated_messages": 0, "groups_with_changed_plan_date": [], "cancellations": [], "manifest_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570", "READ_sha256": "", "limitation": "Pagination verifies saved JSON summaries, not independently reconstructed original listing HTML; no completeness claim outside one depositary."}
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/meetings_year.py", line 90, in <module>
+    for year in args.years:audit(year,args.inputs_only)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/meetings_year.py", line 47, in audit
+    raw=paths[0].read_bytes();record=parser.parse(raw,ident,mapping,dict(publication_at_msk_candidates=[time]));assert record,(ident,'not_MEET_XMET')
+AssertionError: (100764, 'not_MEET_XMET')

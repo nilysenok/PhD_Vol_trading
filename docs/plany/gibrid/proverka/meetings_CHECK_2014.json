@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "year": 2014,
+  "manifest_documents": 0,
+  "READ_rows": 0,
+  "compared_fields": 0,
+  "pagination": {
+    "MEET": {
+      "pages": 1,
+      "records": 0
+    },
+    "XMET": {
+      "pages": 1,
+      "records": 1
+    }
+  },
+  "non_meeting_or_unresolved_candidates": [],
+  "index_repeated_ids": {},
+  "distinct_corporate_action_groups": 0,
+  "groups_with_repeated_messages": 0,
+  "groups_with_changed_plan_date": [],
+  "cancellations": [],
+  "MTSS_groups": [],
+  "index_sha256": [
+    {
+      "path": "docs/plany/gibrid/meetings/index/2014/meet_0001.json",
+      "sha256": "b3f86e408a175d32a496af8d39af4332520b58b68b046580dd8e7cef4255dfc4"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/index/2014/xmet_0001.json",
+      "sha256": "81d896a008fea7b1c5ee67c1fc8a1e9047c2ca9c4acd360d313be1a322034a27"
+    }
+  ],
+  "html_sha256": [],
+  "manifest_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "READ_sha256": "d4acad5824b0a74694c475dd1300da286562282046c320dd1d8d5fb1e64f5877",
+  "limitation": "Pagination verifies saved JSON summaries, not independently reconstructed original listing HTML; no completeness claim outside one depositary."
+}

@@ -1,0 +1,678 @@
+[
+  {
+    "ticker": "ALRS",
+    "isin": "RU0007252813",
+    "ref": "812459",
+    "ids": [
+      83090,
+      83226,
+      83242,
+      83243,
+      83541
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [
+      "2023-06-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "ALRS",
+    "isin": "RU0007252813",
+    "ref": "837136",
+    "ids": [
+      84185,
+      84199,
+      84280,
+      84541
+    ],
+    "planned_dates": [
+      "2023-09-30"
+    ],
+    "actual_dates": [
+      "2023-09-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "HYDR",
+    "isin": "RU000A0JPKH7",
+    "ref": "795964",
+    "ids": [
+      83149,
+      83188,
+      83207,
+      83558
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [
+      "2023-06-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "IRAO",
+    "isin": "RU000A0JPNM1",
+    "ref": "789303",
+    "ids": [
+      82097,
+      82361,
+      82477,
+      82525,
+      82553,
+      82903,
+      82992
+    ],
+    "planned_dates": [
+      "2023-05-19"
+    ],
+    "actual_dates": [
+      "2023-05-19"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277",
+    "ref": "798748",
+    "ids": [
+      82412,
+      82465,
+      82606,
+      82625,
+      82990,
+      82995
+    ],
+    "planned_dates": [
+      "2023-05-25"
+    ],
+    "actual_dates": [
+      "2023-05-25"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277",
+    "ref": "798756",
+    "ids": [
+      82413,
+      82469,
+      82605,
+      82626,
+      82991,
+      82994
+    ],
+    "planned_dates": [
+      "2023-05-26"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      82991,
+      82994
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277",
+    "ref": "798991",
+    "ids": [
+      82424,
+      82749,
+      82884,
+      82887,
+      83335,
+      83356
+    ],
+    "planned_dates": [
+      "2023-06-14"
+    ],
+    "actual_dates": [
+      "2023-06-14"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277",
+    "ref": "856600",
+    "ids": [
+      84827,
+      84890,
+      85015,
+      85022,
+      85379,
+      85385,
+      85469,
+      85473
+    ],
+    "planned_dates": [
+      "2023-12-05"
+    ],
+    "actual_dates": [
+      "2023-12-05"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "LKOH",
+    "isin": "RU0009024277",
+    "ref": "856608",
+    "ids": [
+      84828,
+      84891,
+      85016,
+      85024,
+      85381,
+      85388
+    ],
+    "planned_dates": [
+      "2023-12-06"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      85381,
+      85388
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "LSRG",
+    "isin": "RU000A0JPFP0",
+    "ref": "808682",
+    "ids": [
+      82868,
+      83092,
+      83094,
+      83178,
+      83485,
+      83499
+    ],
+    "planned_dates": [
+      "2023-06-26"
+    ],
+    "actual_dates": [
+      "2023-06-26"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "MGNT",
+    "isin": "RU000A0JKQU8",
+    "ref": "866463",
+    "ids": [
+      85256,
+      85259,
+      85369,
+      85402,
+      85660
+    ],
+    "planned_dates": [
+      "2023-12-28"
+    ],
+    "actual_dates": [
+      "2023-12-28"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "MTLR",
+    "isin": "RU000A0DKXV5",
+    "ref": "811588",
+    "ids": [
+      83041,
+      83229,
+      83275,
+      83305
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "MTSS",
+    "isin": "RU0007775219",
+    "ref": "798583",
+    "ids": [
+      82418,
+      82848,
+      82875,
+      83022,
+      83426
+    ],
+    "planned_dates": [
+      "2023-06-18",
+      "2023-06-21"
+    ],
+    "actual_dates": [
+      "2023-06-18"
+    ],
+    "cancelled_ids": [],
+    "date_changed": true
+  },
+  {
+    "ticker": "NVTK",
+    "isin": "RU000A0DKVS5",
+    "ref": "788961",
+    "ids": [
+      82067,
+      82167,
+      82191,
+      82202,
+      82471,
+      82554
+    ],
+    "planned_dates": [
+      "2023-04-21"
+    ],
+    "actual_dates": [
+      "2023-04-21"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "NVTK",
+    "isin": "RU000A0DKVS5",
+    "ref": "836384",
+    "ids": [
+      84143,
+      84259,
+      84284,
+      84540,
+      84594
+    ],
+    "planned_dates": [
+      "2023-09-29"
+    ],
+    "actual_dates": [
+      "2023-09-29"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "OGKB",
+    "isin": "RU000A0JNG55",
+    "ref": "809705",
+    "ids": [
+      82941,
+      83018,
+      83153,
+      83167,
+      83528,
+      83553
+    ],
+    "planned_dates": [
+      "2023-06-27"
+    ],
+    "actual_dates": [
+      "2023-06-27"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "OGKB",
+    "isin": "RU000A0JNG55",
+    "ref": "841323",
+    "ids": [
+      84257,
+      84376,
+      84391,
+      84404,
+      84406,
+      84673,
+      84690
+    ],
+    "planned_dates": [
+      "2023-10-10"
+    ],
+    "actual_dates": [
+      "2023-10-10"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "PHOR",
+    "isin": "RU000A0JRKT8",
+    "ref": "781756",
+    "ids": [
+      81799,
+      81893,
+      81905,
+      81918,
+      81922,
+      81932,
+      82164,
+      82165
+    ],
+    "planned_dates": [
+      "2023-03-24"
+    ],
+    "actual_dates": [
+      "2023-03-24"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "PHOR",
+    "isin": "RU000A0JRKT8",
+    "ref": "811714",
+    "ids": [
+      83068,
+      83232,
+      83588,
+      83589
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [
+      "2023-06-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "PHOR",
+    "isin": "RU000A0JRKT8",
+    "ref": "837887",
+    "ids": [
+      84210,
+      84215,
+      84228,
+      84230,
+      84301,
+      84577
+    ],
+    "planned_dates": [
+      "2023-09-30"
+    ],
+    "actual_dates": [
+      "2023-09-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "PHOR",
+    "isin": "RU000A0JRKT8",
+    "ref": "862598",
+    "ids": [
+      85025,
+      85149,
+      85170,
+      85506
+    ],
+    "planned_dates": [
+      "2023-12-14"
+    ],
+    "actual_dates": [
+      "2023-12-14"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "RTKM",
+    "isin": "RU0008943394",
+    "ref": "805904",
+    "ids": [
+      82747,
+      83257,
+      83522,
+      83539
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      83539
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "RTKM",
+    "isin": "RU0008943394",
+    "ref": "854154",
+    "ids": [
+      84724,
+      84765,
+      84861,
+      84871,
+      85172,
+      85217
+    ],
+    "planned_dates": [
+      "2023-11-20"
+    ],
+    "actual_dates": [
+      "2023-11-20"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "SBER",
+    "isin": "RU0009029540",
+    "ref": "788925",
+    "ids": [
+      82066,
+      82116,
+      82168,
+      82225,
+      82428
+    ],
+    "planned_dates": [
+      "2023-04-21"
+    ],
+    "actual_dates": [
+      "2023-04-21"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "801735",
+    "ids": [
+      82591,
+      82911,
+      82938,
+      83095,
+      83099,
+      83100,
+      83396
+    ],
+    "planned_dates": [
+      "2023-06-16"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      83396
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "818370",
+    "ids": [
+      83415,
+      83560
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [
+      "2023-06-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "834259",
+    "ids": [
+      84028,
+      84157,
+      84166,
+      84444,
+      84447,
+      84448
+    ],
+    "planned_dates": [
+      "2023-09-21"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      84444,
+      84447,
+      84448
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "845714",
+    "ids": [
+      84445,
+      84459,
+      84519
+    ],
+    "planned_dates": [
+      "2023-09-28"
+    ],
+    "actual_dates": [
+      "2023-09-28"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "865523",
+    "ids": [
+      85169,
+      85288,
+      85299,
+      85585
+    ],
+    "planned_dates": [
+      "2023-12-22"
+    ],
+    "actual_dates": [],
+    "cancelled_ids": [
+      85585
+    ],
+    "date_changed": false
+  },
+  {
+    "ticker": "TATN",
+    "isin": "RU0009033591",
+    "ref": "878102",
+    "ids": [
+      85586,
+      85623
+    ],
+    "planned_dates": [
+      "2023-12-28"
+    ],
+    "actual_dates": [
+      "2023-12-28"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "VTBR",
+    "isin": "RU000A0JP5V6",
+    "ref": "768215",
+    "ids": [
+      81318,
+      81323,
+      81324,
+      81523,
+      81576
+    ],
+    "planned_dates": [
+      "2023-01-30"
+    ],
+    "actual_dates": [
+      "2023-01-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "VTBR",
+    "isin": "RU000A0JP5V6",
+    "ref": "789537",
+    "ids": [
+      82099,
+      82133,
+      82134,
+      82188,
+      82207,
+      82490,
+      82492,
+      82496
+    ],
+    "planned_dates": [
+      "2023-04-25"
+    ],
+    "actual_dates": [
+      "2023-04-25"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  },
+  {
+    "ticker": "VTBR",
+    "isin": "RU000A0JP5V6",
+    "ref": "811554",
+    "ids": [
+      83029,
+      83096,
+      83227,
+      83296,
+      83297,
+      83300,
+      83578,
+      83609
+    ],
+    "planned_dates": [
+      "2023-06-30"
+    ],
+    "actual_dates": [
+      "2023-06-30"
+    ],
+    "cancelled_ids": [],
+    "date_changed": false
+  }
+]

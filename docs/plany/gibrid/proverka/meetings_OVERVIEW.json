@@ -1,0 +1,2013 @@
+{
+  "status": "AUDITED_SAVED_INDEX_COMPLETE",
+  "missing_years": [],
+  "years": [
+    {
+      "year": 2014,
+      "documents": 0,
+      "fields": 0,
+      "primary_meeting_documents": 0,
+      "other_or_unresolved": 0,
+      "groups": 0,
+      "cancelled_groups": 0,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2015,
+      "documents": 29,
+      "fields": 377,
+      "primary_meeting_documents": 28,
+      "other_or_unresolved": 1,
+      "groups": 16,
+      "cancelled_groups": 0,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2016,
+      "documents": 126,
+      "fields": 1638,
+      "primary_meeting_documents": 107,
+      "other_or_unresolved": 19,
+      "groups": 27,
+      "cancelled_groups": 0,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2017,
+      "documents": 110,
+      "fields": 1430,
+      "primary_meeting_documents": 110,
+      "other_or_unresolved": 0,
+      "groups": 25,
+      "cancelled_groups": 0,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2018,
+      "documents": 159,
+      "fields": 2067,
+      "primary_meeting_documents": 159,
+      "other_or_unresolved": 0,
+      "groups": 31,
+      "cancelled_groups": 0,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2019,
+      "documents": 174,
+      "fields": 2262,
+      "primary_meeting_documents": 174,
+      "other_or_unresolved": 0,
+      "groups": 34,
+      "cancelled_groups": 1,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2020,
+      "documents": 222,
+      "fields": 2886,
+      "primary_meeting_documents": 174,
+      "other_or_unresolved": 48,
+      "groups": 34,
+      "cancelled_groups": 2,
+      "changed_plan_groups": 1
+    },
+    {
+      "year": 2021,
+      "documents": 319,
+      "fields": 4147,
+      "primary_meeting_documents": 180,
+      "other_or_unresolved": 139,
+      "groups": 31,
+      "cancelled_groups": 1,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2022,
+      "documents": 268,
+      "fields": 3484,
+      "primary_meeting_documents": 175,
+      "other_or_unresolved": 93,
+      "groups": 30,
+      "cancelled_groups": 5,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2023,
+      "documents": 299,
+      "fields": 3887,
+      "primary_meeting_documents": 178,
+      "other_or_unresolved": 121,
+      "groups": 33,
+      "cancelled_groups": 6,
+      "changed_plan_groups": 1
+    },
+    {
+      "year": 2024,
+      "documents": 311,
+      "fields": 4043,
+      "primary_meeting_documents": 188,
+      "other_or_unresolved": 123,
+      "groups": 33,
+      "cancelled_groups": 8,
+      "changed_plan_groups": 0
+    },
+    {
+      "year": 2025,
+      "documents": 230,
+      "fields": 2990,
+      "primary_meeting_documents": 126,
+      "other_or_unresolved": 104,
+      "groups": 23,
+      "cancelled_groups": 4,
+      "changed_plan_groups": 0
+    }
+  ],
+  "documents": 2247,
+  "compared_fields": 29211,
+  "distinct_target_meeting_groups": 299,
+  "changed_plan_groups": [
+    {
+      "ticker": "MTSS",
+      "isin": "RU0007775219",
+      "ref": "798583",
+      "ids": [
+        "82418",
+        "82848",
+        "82875",
+        "83022",
+        "83426"
+      ],
+      "planned_dates": [
+        "2023-06-18",
+        "2023-06-21"
+      ],
+      "timeline": [
+        {
+          "id": "82418",
+          "time": "2023-04-20T18:25:10",
+          "known": "2023-04-21",
+          "code": "MEET",
+          "plan": "2023-06-21",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82848",
+          "time": "2023-05-18T20:40:05",
+          "known": "2023-05-19",
+          "code": "MEET",
+          "plan": "2023-06-21",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82875",
+          "time": "2023-05-19T17:40:05",
+          "known": "2023-05-20",
+          "code": "MEET",
+          "plan": "2023-06-18",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83022",
+          "time": "2023-05-26T22:10:05",
+          "known": "2023-05-27",
+          "code": "MEET",
+          "plan": "2023-06-18",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83426",
+          "time": "2023-06-21T20:00:08",
+          "known": "2023-06-22",
+          "code": "MEET",
+          "plan": "",
+          "fact": "2023-06-18",
+          "status": "fact"
+        }
+      ]
+    },
+    {
+      "ticker": "SBER",
+      "isin": "RU0009029540",
+      "ref": "486005",
+      "ids": [
+        "68221",
+        "68243",
+        "68607",
+        "68611",
+        "69380",
+        "69391",
+        "69449",
+        "69476",
+        "69788",
+        "69854"
+      ],
+      "planned_dates": [
+        "2020-06-26",
+        "2020-09-25"
+      ],
+      "timeline": [
+        {
+          "id": "68221",
+          "time": "2020-04-02T20:25:05",
+          "known": "2020-04-03",
+          "code": "MEET",
+          "plan": "2020-06-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68243",
+          "time": "2020-04-06T23:39:59",
+          "known": "2020-04-07",
+          "code": "MEET",
+          "plan": "2020-06-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68607",
+          "time": "2020-05-20T21:40:01",
+          "known": "2020-05-21",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68611",
+          "time": "2020-05-21T11:35:10",
+          "known": "2020-05-22",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "69380",
+          "time": "2020-08-21T22:00:00",
+          "known": "2020-08-22",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "69391",
+          "time": "2020-08-24T21:55:02",
+          "known": "2020-08-25",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "69449",
+          "time": "2020-08-31T22:00:01",
+          "known": "2020-09-01",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "69476",
+          "time": "2020-09-03T10:40:06",
+          "known": "2020-09-04",
+          "code": "MEET",
+          "plan": "2020-09-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "69788",
+          "time": "2020-09-28T09:10:22",
+          "known": "2020-09-29",
+          "code": "MEET",
+          "plan": "",
+          "fact": "2020-09-25",
+          "status": "fact"
+        },
+        {
+          "id": "69854",
+          "time": "2020-10-01T12:20:09",
+          "known": "2020-10-02",
+          "code": "MEET",
+          "plan": "",
+          "fact": "2020-09-25",
+          "status": "fact"
+        }
+      ]
+    }
+  ],
+  "cancelled_groups": [
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "1020965",
+      "ids": [
+        "91837",
+        "91998",
+        "92253",
+        "92276",
+        "92758",
+        "92762"
+      ],
+      "planned_dates": [
+        "2025-05-16"
+      ],
+      "timeline": [
+        {
+          "id": "91837",
+          "time": "2025-03-25T16:00:40",
+          "known": "2025-03-26",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "91998",
+          "time": "2025-04-03T13:55:40",
+          "known": "2025-04-04",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "92253",
+          "time": "2025-04-21T22:25:38",
+          "known": "2025-04-22",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "92276",
+          "time": "2025-04-22T20:40:21",
+          "known": "2025-04-23",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "92758",
+          "time": "2025-05-16T14:20:34",
+          "known": "2025-05-17",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "92762",
+          "time": "2025-05-16T14:50:29",
+          "known": "2025-05-17",
+          "code": "MEET",
+          "plan": "2025-05-16",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "701569",
+      "ids": [
+        "78096",
+        "78174",
+        "78371",
+        "78396",
+        "78482",
+        "78792",
+        "78799",
+        "78802"
+      ],
+      "planned_dates": [
+        "2022-06-23"
+      ],
+      "timeline": [
+        {
+          "id": "78096",
+          "time": "2022-05-16T20:05:13",
+          "known": "2022-05-17",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78174",
+          "time": "2022-05-19T18:50:04",
+          "known": "2022-05-20",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78371",
+          "time": "2022-05-27T22:05:06",
+          "known": "2022-05-28",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78396",
+          "time": "2022-05-30T13:35:05",
+          "known": "2022-05-31",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78482",
+          "time": "2022-06-02T14:35:05",
+          "known": "2022-06-03",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78792",
+          "time": "2022-06-21T19:40:05",
+          "known": "2022-06-22",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "78799",
+          "time": "2022-06-22T10:55:08",
+          "known": "2022-06-23",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78802",
+          "time": "2022-06-22T11:35:10",
+          "known": "2022-06-23",
+          "code": "MEET",
+          "plan": "2022-06-23",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "747770",
+      "ids": [
+        "80490",
+        "80546",
+        "80661",
+        "80666",
+        "80971",
+        "80974",
+        "80976"
+      ],
+      "planned_dates": [
+        "2022-12-06"
+      ],
+      "timeline": [
+        {
+          "id": "80490",
+          "time": "2022-10-28T15:55:07",
+          "known": "2022-10-29",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80546",
+          "time": "2022-11-03T15:30:08",
+          "known": "2022-11-04",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80661",
+          "time": "2022-11-11T21:55:12",
+          "known": "2022-11-12",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80666",
+          "time": "2022-11-14T09:35:07",
+          "known": "2022-11-15",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80971",
+          "time": "2022-12-05T17:50:04",
+          "known": "2022-12-06",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "80974",
+          "time": "2022-12-05T18:50:05",
+          "known": "2022-12-06",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "80976",
+          "time": "2022-12-05T19:30:07",
+          "known": "2022-12-06",
+          "code": "XMET",
+          "plan": "2022-12-06",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "798756",
+      "ids": [
+        "82413",
+        "82469",
+        "82605",
+        "82626",
+        "82991",
+        "82994"
+      ],
+      "planned_dates": [
+        "2023-05-26"
+      ],
+      "timeline": [
+        {
+          "id": "82413",
+          "time": "2023-04-20T15:35:06",
+          "known": "2023-04-21",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82469",
+          "time": "2023-04-24T14:35:12",
+          "known": "2023-04-25",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82605",
+          "time": "2023-05-01T06:55:07",
+          "known": "2023-05-02",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82626",
+          "time": "2023-05-02T17:05:11",
+          "known": "2023-05-03",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82991",
+          "time": "2023-05-25T18:50:09",
+          "known": "2023-05-26",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "82994",
+          "time": "2023-05-25T19:40:09",
+          "known": "2023-05-26",
+          "code": "MEET",
+          "plan": "2023-05-26",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "856608",
+      "ids": [
+        "84828",
+        "84891",
+        "85016",
+        "85024",
+        "85381",
+        "85388"
+      ],
+      "planned_dates": [
+        "2023-12-06"
+      ],
+      "timeline": [
+        {
+          "id": "84828",
+          "time": "2023-10-26T15:35:05",
+          "known": "2023-10-27",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "84891",
+          "time": "2023-10-31T13:30:04",
+          "known": "2023-11-01",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85016",
+          "time": "2023-11-10T22:00:12",
+          "known": "2023-11-11",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85024",
+          "time": "2023-11-13T12:50:08",
+          "known": "2023-11-14",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85381",
+          "time": "2023-12-06T14:20:04",
+          "known": "2023-12-07",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "85388",
+          "time": "2023-12-06T17:00:09",
+          "known": "2023-12-07",
+          "code": "XMET",
+          "plan": "2023-12-06",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "905020",
+      "ids": [
+        "86623",
+        "86672",
+        "86758",
+        "86775",
+        "87063",
+        "87070"
+      ],
+      "planned_dates": [
+        "2024-04-27"
+      ],
+      "timeline": [
+        {
+          "id": "86623",
+          "time": "2024-03-22T15:00:29",
+          "known": "2024-03-23",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86672",
+          "time": "2024-03-26T13:50:21",
+          "known": "2024-03-27",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86758",
+          "time": "2024-04-02T22:25:23",
+          "known": "2024-04-03",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86775",
+          "time": "2024-04-03T17:05:27",
+          "known": "2024-04-04",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87063",
+          "time": "2024-04-27T10:15:24",
+          "known": "2024-04-28",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "87070",
+          "time": "2024-04-27T14:25:19",
+          "known": "2024-04-28",
+          "code": "MEET",
+          "plan": "2024-04-27",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "LKOH",
+      "isin": "RU0009024277",
+      "ref": "974954",
+      "ids": [
+        "89757",
+        "89836",
+        "89967",
+        "90007",
+        "90380",
+        "90392"
+      ],
+      "planned_dates": [
+        "2024-12-06"
+      ],
+      "timeline": [
+        {
+          "id": "89757",
+          "time": "2024-10-25T17:01:18",
+          "known": "2024-10-26",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "89836",
+          "time": "2024-10-31T17:10:24",
+          "known": "2024-11-01",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "89967",
+          "time": "2024-11-11T22:15:28",
+          "known": "2024-11-12",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90007",
+          "time": "2024-11-13T09:40:42",
+          "known": "2024-11-14",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90380",
+          "time": "2024-12-05T17:55:34",
+          "known": "2024-12-06",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "90392",
+          "time": "2024-12-06T09:45:21",
+          "known": "2024-12-07",
+          "code": "XMET",
+          "plan": "2024-12-06",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MGNT",
+      "isin": "RU000A0JKQU8",
+      "ref": "696173",
+      "ids": [
+        "77846",
+        "78356",
+        "78550",
+        "78571",
+        "78959"
+      ],
+      "planned_dates": [
+        "2022-06-30"
+      ],
+      "timeline": [
+        {
+          "id": "77846",
+          "time": "2022-04-29T16:00:03",
+          "known": "2022-04-30",
+          "code": "MEET",
+          "plan": "2022-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78356",
+          "time": "2022-05-27T12:50:02",
+          "known": "2022-05-28",
+          "code": "MEET",
+          "plan": "2022-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78550",
+          "time": "2022-06-06T22:15:13",
+          "known": "2022-06-07",
+          "code": "MEET",
+          "plan": "2022-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78571",
+          "time": "2022-06-07T13:35:04",
+          "known": "2022-06-08",
+          "code": "MEET",
+          "plan": "2022-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "78959",
+          "time": "2022-07-05T16:00:08",
+          "known": "2022-07-06",
+          "code": "MEET",
+          "plan": "2022-06-30",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MGNT",
+      "isin": "RU000A0JKQU8",
+      "ref": "983294",
+      "ids": [
+        "90207",
+        "90351",
+        "90377",
+        "90656",
+        "90772"
+      ],
+      "planned_dates": [
+        "2024-12-26"
+      ],
+      "timeline": [
+        {
+          "id": "90207",
+          "time": "2024-11-25T15:05:18",
+          "known": "2024-11-26",
+          "code": "XMET",
+          "plan": "2024-12-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90351",
+          "time": "2024-12-03T22:25:27",
+          "known": "2024-12-04",
+          "code": "XMET",
+          "plan": "2024-12-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90377",
+          "time": "2024-12-05T17:05:44",
+          "known": "2024-12-06",
+          "code": "XMET",
+          "plan": "2024-12-26",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90656",
+          "time": "2024-12-28T15:50:23",
+          "known": "2024-12-29",
+          "code": "XMET",
+          "plan": "2024-12-26",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "90772",
+          "time": "2025-01-10T12:20:27",
+          "known": "2025-01-11",
+          "code": "XMET",
+          "plan": "2024-12-26",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MOEX",
+      "isin": "RU000A0JR4A1",
+      "ref": "1033006",
+      "ids": [
+        "92365",
+        "93008",
+        "93043",
+        "93148",
+        "93581"
+      ],
+      "planned_dates": [
+        "2025-06-23"
+      ],
+      "timeline": [
+        {
+          "id": "92365",
+          "time": "2025-04-28T13:00:29",
+          "known": "2025-04-29",
+          "code": "MEET",
+          "plan": "2025-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "93008",
+          "time": "2025-05-28T16:35:22",
+          "known": "2025-05-29",
+          "code": "MEET",
+          "plan": "2025-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "93043",
+          "time": "2025-05-29T22:30:35",
+          "known": "2025-05-30",
+          "code": "MEET",
+          "plan": "2025-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "93148",
+          "time": "2025-06-03T12:15:30",
+          "known": "2025-06-04",
+          "code": "MEET",
+          "plan": "2025-06-23",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "93581",
+          "time": "2025-06-24T16:15:44",
+          "known": "2025-06-25",
+          "code": "MEET",
+          "plan": "2025-06-23",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MOEX",
+      "isin": "RU000A0JR4A1",
+      "ref": "687306",
+      "ids": [
+        "75792",
+        "75805",
+        "75903",
+        "75930",
+        "75974",
+        "77845"
+      ],
+      "planned_dates": [
+        "2022-04-28"
+      ],
+      "timeline": [
+        {
+          "id": "75792",
+          "time": "2022-03-29T15:45:03",
+          "known": "2022-03-30",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "75805",
+          "time": "2022-03-30T10:00:05",
+          "known": "2022-03-31",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "75903",
+          "time": "2022-04-04T11:05:07",
+          "known": "2022-04-05",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "75930",
+          "time": "2022-04-05T22:40:04",
+          "known": "2022-04-06",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "75974",
+          "time": "2022-04-08T11:00:06",
+          "known": "2022-04-09",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "77845",
+          "time": "2022-04-29T15:30:03",
+          "known": "2022-04-30",
+          "code": "MEET",
+          "plan": "2022-04-28",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MOEX",
+      "isin": "RU000A0JR4A1",
+      "ref": "900882",
+      "ids": [
+        "86440",
+        "86696",
+        "86759",
+        "86771",
+        "86799",
+        "86830",
+        "87050"
+      ],
+      "planned_dates": [
+        "2024-04-25"
+      ],
+      "timeline": [
+        {
+          "id": "86440",
+          "time": "2024-03-06T16:50:08",
+          "known": "2024-03-07",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86696",
+          "time": "2024-03-27T15:45:23",
+          "known": "2024-03-28",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86759",
+          "time": "2024-04-02T22:25:24",
+          "known": "2024-04-03",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86771",
+          "time": "2024-04-03T14:10:19",
+          "known": "2024-04-04",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86799",
+          "time": "2024-04-05T11:45:21",
+          "known": "2024-04-06",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "86830",
+          "time": "2024-04-09T17:00:32",
+          "known": "2024-04-10",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87050",
+          "time": "2024-04-26T12:20:21",
+          "known": "2024-04-27",
+          "code": "MEET",
+          "plan": "2024-04-25",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MOEX",
+      "isin": "RU000A0JR4A1",
+      "ref": "979737",
+      "ids": [
+        "89958",
+        "89963",
+        "89989",
+        "90121",
+        "90176",
+        "90451"
+      ],
+      "planned_dates": [
+        "2024-12-12"
+      ],
+      "timeline": [
+        {
+          "id": "89958",
+          "time": "2024-11-11T18:15:22",
+          "known": "2024-11-12",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "89963",
+          "time": "2024-11-11T19:00:24",
+          "known": "2024-11-12",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "89989",
+          "time": "2024-11-12T15:05:21",
+          "known": "2024-11-13",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90121",
+          "time": "2024-11-19T22:30:26",
+          "known": "2024-11-20",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90176",
+          "time": "2024-11-22T13:50:19",
+          "known": "2024-11-23",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90451",
+          "time": "2024-12-12T17:50:22",
+          "known": "2024-12-13",
+          "code": "XMET",
+          "plan": "2024-12-12",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "MTSS",
+      "isin": "RU0007775219",
+      "ref": "407865",
+      "ids": [
+        "65924",
+        "66255",
+        "66282"
+      ],
+      "planned_dates": [
+        "2019-06-27"
+      ],
+      "timeline": [
+        {
+          "id": "65924",
+          "time": "2019-04-11T12:15:11",
+          "known": "2019-04-12",
+          "code": "MEET",
+          "plan": "2019-06-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "66255",
+          "time": "2019-05-27T09:05:12",
+          "known": "2019-05-28",
+          "code": "MEET",
+          "plan": "2019-06-27",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "66282",
+          "time": "2019-05-28T17:00:21",
+          "known": "2019-05-29",
+          "code": "MEET",
+          "plan": "2019-06-27",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "PHOR",
+      "isin": "RU000A0JRKT8",
+      "ref": "1007923",
+      "ids": [
+        "91283",
+        "91672",
+        "91779",
+        "91792",
+        "92097"
+      ],
+      "planned_dates": [
+        "2025-04-09"
+      ],
+      "timeline": [
+        {
+          "id": "91283",
+          "time": "2025-02-17T18:05:18",
+          "known": "2025-02-18",
+          "code": "MEET",
+          "plan": "2025-04-09",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "91672",
+          "time": "2025-03-17T09:02:32",
+          "known": "2025-03-18",
+          "code": "MEET",
+          "plan": "2025-04-09",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "91779",
+          "time": "2025-03-21T13:55:27",
+          "known": "2025-03-22",
+          "code": "MEET",
+          "plan": "2025-04-09",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "91792",
+          "time": "2025-03-21T19:45:42",
+          "known": "2025-03-22",
+          "code": "MEET",
+          "plan": "2025-04-09",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "92097",
+          "time": "2025-04-11T13:00:49",
+          "known": "2025-04-12",
+          "code": "MEET",
+          "plan": "2025-04-09",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "RTKM",
+      "isin": "RU0008943394",
+      "ref": "805904",
+      "ids": [
+        "82747",
+        "83257",
+        "83522",
+        "83539"
+      ],
+      "planned_dates": [
+        "2023-06-30"
+      ],
+      "timeline": [
+        {
+          "id": "82747",
+          "time": "2023-05-11T15:40:04",
+          "known": "2023-05-12",
+          "code": "MEET",
+          "plan": "2023-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83257",
+          "time": "2023-06-07T22:10:05",
+          "known": "2023-06-08",
+          "code": "MEET",
+          "plan": "2023-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83522",
+          "time": "2023-06-30T15:05:11",
+          "known": "2023-07-01",
+          "code": "MEET",
+          "plan": "2023-06-30",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83539",
+          "time": "2023-06-30T18:45:06",
+          "known": "2023-07-01",
+          "code": "MEET",
+          "plan": "2023-06-30",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "SBER",
+      "isin": "RU0009029540",
+      "ref": "482266",
+      "ids": [
+        "68090",
+        "68162",
+        "68189",
+        "68194",
+        "68220",
+        "68223",
+        "68698"
+      ],
+      "planned_dates": [
+        "2020-04-24"
+      ],
+      "timeline": [
+        {
+          "id": "68090",
+          "time": "2020-03-18T14:50:00",
+          "known": "2020-03-19",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68162",
+          "time": "2020-03-25T21:50:00",
+          "known": "2020-03-26",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68189",
+          "time": "2020-03-30T22:19:57",
+          "known": "2020-03-31",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68194",
+          "time": "2020-03-31T11:50:07",
+          "known": "2020-04-01",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68220",
+          "time": "2020-04-02T18:40:09",
+          "known": "2020-04-03",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "68223",
+          "time": "2020-04-02T21:40:06",
+          "known": "2020-04-03",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "68698",
+          "time": "2020-05-28T17:40:01",
+          "known": "2020-05-29",
+          "code": "MEET",
+          "plan": "2020-04-24",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "753962",
+      "ids": [
+        "80709",
+        "80729",
+        "80845",
+        "80854",
+        "81169",
+        "81193"
+      ],
+      "planned_dates": [
+        "2022-12-22"
+      ],
+      "timeline": [
+        {
+          "id": "80709",
+          "time": "2022-11-16T16:35:07",
+          "known": "2022-11-17",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80729",
+          "time": "2022-11-17T10:05:08",
+          "known": "2022-11-18",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80845",
+          "time": "2022-11-27T06:45:09",
+          "known": "2022-11-28",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "80854",
+          "time": "2022-11-28T13:35:04",
+          "known": "2022-11-29",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "81169",
+          "time": "2022-12-22T09:55:07",
+          "known": "2022-12-23",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "81193",
+          "time": "2022-12-23T14:40:06",
+          "known": "2022-12-24",
+          "code": "XMET",
+          "plan": "2022-12-22",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "801735",
+      "ids": [
+        "82591",
+        "82911",
+        "82938",
+        "83095",
+        "83099",
+        "83100",
+        "83396"
+      ],
+      "planned_dates": [
+        "2023-06-16"
+      ],
+      "timeline": [
+        {
+          "id": "82591",
+          "time": "2023-04-28T15:35:06",
+          "known": "2023-04-29",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82911",
+          "time": "2023-05-22T22:10:05",
+          "known": "2023-05-23",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "82938",
+          "time": "2023-05-23T16:45:05",
+          "known": "2023-05-24",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83095",
+          "time": "2023-05-31T15:50:07",
+          "known": "2023-06-01",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83099",
+          "time": "2023-05-31T18:25:05",
+          "known": "2023-06-01",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83100",
+          "time": "2023-05-31T18:55:06",
+          "known": "2023-06-01",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "83396",
+          "time": "2023-06-19T15:55:07",
+          "known": "2023-06-20",
+          "code": "MEET",
+          "plan": "2023-06-16",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "834259",
+      "ids": [
+        "84028",
+        "84157",
+        "84166",
+        "84444",
+        "84447",
+        "84448"
+      ],
+      "planned_dates": [
+        "2023-09-21"
+      ],
+      "timeline": [
+        {
+          "id": "84028",
+          "time": "2023-08-16T12:15:03",
+          "known": "2023-08-17",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "84157",
+          "time": "2023-08-27T06:45:08",
+          "known": "2023-08-28",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "84166",
+          "time": "2023-08-28T17:35:04",
+          "known": "2023-08-29",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "84444",
+          "time": "2023-09-22T15:30:04",
+          "known": "2023-09-23",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "84447",
+          "time": "2023-09-22T15:35:12",
+          "known": "2023-09-23",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "cancel"
+        },
+        {
+          "id": "84448",
+          "time": "2023-09-22T16:00:04",
+          "known": "2023-09-23",
+          "code": "XMET",
+          "plan": "2023-09-21",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "865523",
+      "ids": [
+        "85169",
+        "85288",
+        "85299",
+        "85585"
+      ],
+      "planned_dates": [
+        "2023-12-22"
+      ],
+      "timeline": [
+        {
+          "id": "85169",
+          "time": "2023-11-21T17:45:11",
+          "known": "2023-11-22",
+          "code": "XMET",
+          "plan": "2023-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85288",
+          "time": "2023-11-28T22:15:05",
+          "known": "2023-11-29",
+          "code": "XMET",
+          "plan": "2023-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85299",
+          "time": "2023-11-29T15:00:09",
+          "known": "2023-11-30",
+          "code": "XMET",
+          "plan": "2023-12-22",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "85585",
+          "time": "2023-12-25T11:45:16",
+          "known": "2023-12-26",
+          "code": "XMET",
+          "plan": "2023-12-22",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "915339",
+      "ids": [
+        "87005",
+        "87372",
+        "87385",
+        "87480",
+        "87870"
+      ],
+      "planned_dates": [
+        "2024-06-14"
+      ],
+      "timeline": [
+        {
+          "id": "87005",
+          "time": "2024-04-24T11:50:26",
+          "known": "2024-04-25",
+          "code": "MEET",
+          "plan": "2024-06-14",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87372",
+          "time": "2024-05-20T22:30:23",
+          "known": "2024-05-21",
+          "code": "MEET",
+          "plan": "2024-06-14",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87385",
+          "time": "2024-05-21T12:10:25",
+          "known": "2024-05-22",
+          "code": "MEET",
+          "plan": "2024-06-14",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87480",
+          "time": "2024-05-24T13:55:26",
+          "known": "2024-05-25",
+          "code": "MEET",
+          "plan": "2024-06-14",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "87870",
+          "time": "2024-06-17T15:00:30",
+          "known": "2024-06-18",
+          "code": "MEET",
+          "plan": "2024-06-14",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "952599",
+      "ids": [
+        "88681",
+        "88813",
+        "88824",
+        "89204"
+      ],
+      "planned_dates": [
+        "2024-09-19"
+      ],
+      "timeline": [
+        {
+          "id": "88681",
+          "time": "2024-08-15T11:55:32",
+          "known": "2024-08-16",
+          "code": "XMET",
+          "plan": "2024-09-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "88813",
+          "time": "2024-08-26T09:20:49",
+          "known": "2024-08-27",
+          "code": "XMET",
+          "plan": "2024-09-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "88824",
+          "time": "2024-08-26T14:15:23",
+          "known": "2024-08-27",
+          "code": "XMET",
+          "plan": "2024-09-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "89204",
+          "time": "2024-09-20T15:50:36",
+          "known": "2024-09-21",
+          "code": "XMET",
+          "plan": "2024-09-19",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "TATN",
+      "isin": "RU0009033591",
+      "ref": "980767",
+      "ids": [
+        "90043",
+        "90192",
+        "90206",
+        "90561"
+      ],
+      "planned_dates": [
+        "2024-12-19"
+      ],
+      "timeline": [
+        {
+          "id": "90043",
+          "time": "2024-11-14T15:55:22",
+          "known": "2024-11-15",
+          "code": "XMET",
+          "plan": "2024-12-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90192",
+          "time": "2024-11-25T12:15:55",
+          "known": "2024-11-26",
+          "code": "XMET",
+          "plan": "2024-12-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90206",
+          "time": "2024-11-25T14:20:20",
+          "known": "2024-11-26",
+          "code": "XMET",
+          "plan": "2024-12-19",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "90561",
+          "time": "2024-12-20T15:50:22",
+          "known": "2024-12-21",
+          "code": "XMET",
+          "plan": "2024-12-19",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "VTBR",
+      "isin": "RU000A0JP5V6",
+      "ref": "479348",
+      "ids": [
+        "68037",
+        "68042",
+        "68298"
+      ],
+      "planned_dates": [
+        "2020-06-03"
+      ],
+      "timeline": [
+        {
+          "id": "68037",
+          "time": "2020-03-04T13:59:59",
+          "known": "2020-03-05",
+          "code": "MEET",
+          "plan": "2020-06-03",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68042",
+          "time": "2020-03-05T12:15:19",
+          "known": "2020-03-06",
+          "code": "MEET",
+          "plan": "2020-06-03",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "68298",
+          "time": "2020-04-16T14:40:00",
+          "known": "2020-04-17",
+          "code": "MEET",
+          "plan": "2020-06-03",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    },
+    {
+      "ticker": "VTBR",
+      "isin": "RU000A0JP5V6",
+      "ref": "588372",
+      "ids": [
+        "71528",
+        "71691"
+      ],
+      "planned_dates": [
+        "2021-06-04"
+      ],
+      "timeline": [
+        {
+          "id": "71528",
+          "time": "2021-04-26T14:34:58",
+          "known": "2021-04-27",
+          "code": "MEET",
+          "plan": "2021-06-04",
+          "fact": "",
+          "status": "plan"
+        },
+        {
+          "id": "71691",
+          "time": "2021-05-05T18:15:05",
+          "known": "2021-05-06",
+          "code": "MEET",
+          "plan": "2021-06-04",
+          "fact": "",
+          "status": "cancel"
+        }
+      ]
+    }
+  ],
+  "no_predictions": true,
+  "scope": "Only saved depositary JSON summaries and primary HTML. No claim of complete issuer calendar or archived listing HTML verification."
+}

@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "source_rows": 2247,
+  "calendar_rows": 12135,
+  "fields_compared": 97080,
+  "date_start": "2014-01-01",
+  "date_end": "2026-02-03",
+  "exact_timestamp_conflicts": 0,
+  "versions_sha256": "ed26ef2d0f48f7bf9c2aed91bfc49df1e805174188db26bf7fecd39388cb0d95",
+  "checker_sha256": "d847f008821a7a3af8d3121861de7fb95daf13e97d05520a176321eb106e8b17",
+  "author_sha256": "2a7f8a08dedaa6dc8a64d772c2d6a98e3932a63dbe57d4df4d4bf9667522a3a9",
+  "sha256": "d1b9ab0ae60b546d0c9911b461f62e766682cbdbb2dfd85b93ebf14fe01636d0",
+  "source_sha256": [
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2014.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2014.csv",
+      "sha256": "d4acad5824b0a74694c475dd1300da286562282046c320dd1d8d5fb1e64f5877"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2015.json",
+      "sha256": "eb2f193a1e72cce4c3a0ac17213c8c4c7527bec84eba7d636017b0bd22e57e7a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2015.csv",
+      "sha256": "29084f44341ca501427e2cd2f30a07f40f5ae0e6887342816c0bdeed6ac7ba8b"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2015.csv",
+      "sha256": "823bab3b0d5a806e1312f1b19c814e4845cc15c9beb18cea53efae344127cd3c"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2016.json",
+      "sha256": "b462b7b9c0381a6c208b94f6391e9732883173fca9489e2e9023a48b8f685965"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2016.csv",
+      "sha256": "7eeff5e96a4d19d442b7c8809232fd7497cc8f2899f159203140228d1b02b20d"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2016.csv",
+      "sha256": "54345345190937e473e32fe3df6867e2334a9b452dae14464ddbd550f18422e7"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2017.json",
+      "sha256": "03c88f1e3083599dd666c9641d2c13e74f6be2dcf73c3cc252d97da6f819b11a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2017.csv",
+      "sha256": "11b492f1d5eee97f97ea40a0d3414e9b9d610d4feb636dda5f0f720c6c824cc1"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2017.csv",
+      "sha256": "70f616b48b11d7cb3151879361178cdbc309f8aff6f16a8697a5f99d6af75c9d"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2018.json",
+      "sha256": "2ffef19d4ee4d9c954a118e3cbaba39ffa449f796c6697d558ed4a8e2f660a8a"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2018.csv",
+      "sha256": "92240f3f119c6538765dc86c4abb79a0915b5ea6e03a9fbc2acaf6e5d0894dc8"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2018.csv",
+      "sha256": "621fba3e05f9ea2c3015662eb45eb1d23a1ffac832f262286a971a96c42a6528"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2019.json",
+      "sha256": "95d37e8b5db1be74639716388c82af79149455890618eb43151295ff27f2ac16"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2019.csv",
+      "sha256": "7bacc01d3f613f2a84941a7906eb8ae20e754151acf3927c6db75bcf755c9240"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2019.csv",
+      "sha256": "5863bb38c1989dc3ab9c96056c468dea27841a46a9692ca9755347d8fa8dd779"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2020.json",
+      "sha256": "d9dc82327bb63b24581f12e4905f10e7e9c28fd13164bfbb8e7c7cdb237fd37b"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2020.csv",
+      "sha256": "e36f9dd8974ea628b15418313b42ce4194c263100705a4a1f7c99f9462fd2f6c"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2020.csv",
+      "sha256": "39ce8920a5a637dfe3c6ee455e6a4f6f52ae626c0ca84f9273efee5600d5d42f"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2021.json",
+      "sha256": "ae092ce0d5c6bc6fab90147de30d6835f827fbf513ade7e3e6f2db7ab676ffc8"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2021.csv",
+      "sha256": "a0c1ed0a3484dffc260b25d6b20c8daa468d1f6fe7ef5782759621672b0eb820"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2021.csv",
+      "sha256": "098329d2b1e1b90668638cf7d4d8ab57c110bad260d3719fdd7cdfcefd40d596"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2022.json",
+      "sha256": "81213428e44f72df6525012f0ea435778320cf42db1ba433ea506486ec0dbdec"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2022.csv",
+      "sha256": "ea24cab3834a5b3eec5d784d588946459779f6af6a567efcbfd63f08fc0f62c1"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2022.csv",
+      "sha256": "eeb63c5dbf3167d7e925047b021669e6a8542a771240383a967a18464fcdfc44"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2023.json",
+      "sha256": "541e993ed966710777e745bedf6c6e0c294776300f30b7fb18e7f80dd3cf2958"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2023.csv",
+      "sha256": "08e70b138c5e8ede0fc2d5ffe6f82779ab5d63de7a5d27b24bd1c9c86abbef66"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2023.csv",
+      "sha256": "bf2fa7245951a8c8dea760e7acd4ad4aa7ea3d6cdb6dabefa52072a38f02c5c9"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2024.json",
+      "sha256": "2e6f50a387651dda3b0c5c31ed7e487a904a3a1621d6d14ac31116a27e4317b9"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2024.csv",
+      "sha256": "3dca382f07f1c220257f544e6c524a465d50e2d76a29bd9312439bc91f598e62"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2024.csv",
+      "sha256": "a1c8f2dcfdd248ef06ef027c8e3784d2d7bbae8960809cae55b2d89352c3ff72"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/manifest_2025.json",
+      "sha256": "9737c6eb33448b938e48132dcadd157aebcb56108a6d5bf33583f1c3d2b9c9bd"
+    },
+    {
+      "path": "docs/plany/gibrid/meetings/READ_2025.csv",
+      "sha256": "3b1dd39724153e64c4b6f60658e8d7f21cefba433a2168a1a43c17739bf0d336"
+    },
+    {
+      "path": "docs/plany/gibrid/proverka/meetings_INDEPENDENT_2025.csv",
+      "sha256": "a0558ff63bd74f4fa112938c82b3765206172fbfe6d6878e357c0c03ea8e6d6b"
+    }
+  ],
+  "no_predictions": true,
+  "method": "interval expansion by ISIN/ref, latest time/id representative per date,ticker,plan"
+}
