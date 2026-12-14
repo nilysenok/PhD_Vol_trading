@@ -1,0 +1,18 @@
+PASS 345 full 1
+PASS 345 T2019 1
+PASS 345 extended 1
+PASS 345 full 5
+PASS 345 T2019 5
+PASS 345 extended 5
+PASS 345 full 22
+PASS 345 T2019 22
+PASS 345 extended 22
+345 36 registered metrics; 18 opening rows: PASS
+345 12784731 comparisons; max 1.1879386363489175e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+345 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+345 h1 RMSE compared with all3 original108 rows on identical keys PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+
+First invocation exit1 only on mean_x schema: executor mean(abs(x)),checker initially signed mean(x). Confirmed by owner agent; corrected definition, no forecast/formula/tolerance change.

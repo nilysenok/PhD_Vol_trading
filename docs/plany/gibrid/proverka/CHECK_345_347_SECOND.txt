@@ -1,0 +1,36 @@
+PASS 345 full 1
+PASS 345 T2019 1
+PASS 345 extended 1
+PASS 345 full 5
+PASS 345 T2019 5
+PASS 345 extended 5
+PASS 345 full 22
+PASS 345 T2019 22
+PASS 345 extended 22
+345 36 registered metrics; 18 opening rows: PASS
+345 12784731 comparisons; max 1.1879386363489175e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+345 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+345 h1 RMSE compared with all3 original108 rows on identical keys PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+345 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 345 all3h mean(abs(x))/mean(abs(x*b)) before clipping
+PASS 346 full 1
+PASS 346 T2019 1
+PASS 346 extended 1
+PASS 346 full 5
+PASS 346 T2019 5
+PASS 346 extended 5
+PASS 346 full 22
+PASS 346 T2019 22
+PASS 346 extended 22
+346 36 registered metrics; 18 opening rows: PASS
+346 12784731 comparisons; max 1.0769163338864018e-14 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+346 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+346 h1 RMSE compared with all3 original108 rows on identical keys PASS
+346 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+346 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+346 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 346 all3h mean(abs(x))/mean(abs(x*b)) before clipping
+
+Second invocation:345/346 PASS.347 first fullh1 one standardized joint coordinate differs1.06002446e-14 outside original tolerance. Cause to verify: NumPy per-day reductions vs card executor pandas pivot row reductions. No threshold change.

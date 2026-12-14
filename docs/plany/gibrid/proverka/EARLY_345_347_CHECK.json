@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "choices": 18,
+  "maximum_validation_difference": 9.862999306164966e-12,
+  "choice_sha256": "6b797f392cf20e71e96bf749b965fe6327a5aa1dbe8c32f4fd1f54121b3faa0e",
+  "no_evaluation_metrics": true,
+  "training_ends": [
+    "2015-12-31",
+    "2017-12-31"
+  ],
+  "validation_years": [
+    2016,
+    2018
+  ]
+}
