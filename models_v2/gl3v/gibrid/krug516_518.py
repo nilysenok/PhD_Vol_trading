@@ -9,7 +9,7 @@ from .krug513_515 import (raw,design,labels,forecast,source,warmup,run,
 
 
 def preflight():
-    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory516.py'],check=True)
+    subprocess.run([sys.executable,'-m','pytest','-q','tests/gl3v_gibrid/test_memory516.py','tests/gl3v_gibrid/test_memory517.py'],check=True)
 
 
 def dataset(a):
@@ -137,6 +137,9 @@ def train(period,b):
 
 
 def calculate(base,period,h,n):
+    if n==517:
+        from .memory517 import calculate as personal
+        return personal(base,period,h,n)
     if n!=516:
         raise ValueError(n)
     p = source(period,h)
