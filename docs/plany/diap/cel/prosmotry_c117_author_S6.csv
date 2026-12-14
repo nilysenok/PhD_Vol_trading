@@ -1,0 +1,5 @@
+n,opisanie_ili_pravilo,R_sharpe_ew,R1_sharpe_ew,R2_sharpe_ew,R_dohodnost_pct,R_prosadka_pct,R_dolya_pribylnyh_dnej_pct
+1,C117:CTRL-S6; START; size1; evening q0/1 and B0; attempt_id=97a7892c4eef4341bcc0292c9245e38a; run_id=5c261d65303a481693e2a3636fd8b03c; provenance_sha256=a040514b40cca1a4450247906ca108169aa2096c674f559643ebeefb384d9593,,,,,,
+2,C117:S6-1; START; size1; evening q0/1 and B0; attempt_id=0926faf337474e69b7e55709ac74aff7; run_id=5c261d65303a481693e2a3636fd8b03c; provenance_sha256=a040514b40cca1a4450247906ca108169aa2096c674f559643ebeefb384d9593,,,,,,
+3,C117:S6-2; START; size1; evening q0/1 and B0; attempt_id=1b78312ee0f24ac9baf315d0a485f41a; run_id=5c261d65303a481693e2a3636fd8b03c; provenance_sha256=a040514b40cca1a4450247906ca108169aa2096c674f559643ebeefb384d9593,,,,,,
+4,C117:S6-3; START; size1; evening q0/1 and B0; attempt_id=c751480cb5fa4e4f859f4a14051b3420; run_id=5c261d65303a481693e2a3636fd8b03c; provenance_sha256=a040514b40cca1a4450247906ca108169aa2096c674f559643ebeefb384d9593,,,,,,
