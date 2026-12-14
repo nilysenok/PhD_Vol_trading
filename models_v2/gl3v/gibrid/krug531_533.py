@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==536:
+        from . import mass536
+        return mass536
     if n==535:
         from . import pairs535
         return pairs535
