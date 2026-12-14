@@ -5,3 +5,4 @@
 Идея после full и 2019. Выбора основной версии нет.
 Сверка серии — python3 -m models_v2.gl3v.gibrid.round_batch 438 --check
 Независимый вердикт ведётся в proverka отдельно.
+Повтор по K442R_krug439.md. Первичный расчёт в initial439.
