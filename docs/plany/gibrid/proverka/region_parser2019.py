@@ -65,7 +65,8 @@ def kv(table):
     out=defaultdict(list)
     for tr in table.find_all('tr'):
         cells=tr.find_all('td',recursive=False)
-        if len(cells)==2:out[norm(cells[0].get_text(' ',strip=True))].append(norm(cells[1].get_text(' ',strip=True)))
+        if len(cells)>=2 and all(not norm(t.get_text(' ',strip=True)) for t in cells[2:]):
+            out[norm(cells[0].get_text(' ',strip=True))].append(norm(cells[1].get_text(' ',strip=True)))
     return out
 
 
@@ -105,6 +106,7 @@ def securities(table):
                     isin=re.search(ISIN_RE,value);row['ISIN']=isin[0] if isin else ''
                     row['Депозитарный код выпуска']=norm(value.split('/',1)[1]) if '/' in value else ''
                 if col=='Референс КД по ЦБ':row['Референс КД по ценной бумаге']=value
+                if col=='Регистрационный номер':row['Номер государственной регистрации выпуска']=value
             out.append(row)
     return out
 
@@ -192,7 +194,7 @@ def parse_file(path,meta,mapping):
         if isin not in mapping:flag.append('outside_17_ordinary_isin')
         if preferred:flag.append('preferred_excluded')
         if row['fraction_denominator_raw']:flag.append('fractional_depository_code_no_rescale')
-        if function=='not_explicit':flag.append('message_function_not_explicit')
+        if function=='not_explicit' and not rawfun:flag.append('message_function_not_explicit')
         if not status:flag.append('status_not_explicit')
         if base['ca_type']=='DVCA':
             pay=matches[0] if len(matches)==1 else defaultdict(list)

@@ -1,0 +1,3 @@
+year,query,pages,records,unique_ids,pagination_contiguous,dates_descending,union_records,query_overlap,selected_html,exact_selected_download_set
+2021,div,82,813,813,True,True,888,684,181,True
+2021,dvca,76,759,759,True,True,888,684,181,True

@@ -66,8 +66,8 @@ def latest_source(boundary):
 
 def audit(boundary):
     source=latest_source(boundary);directory=DOC/f'review_{boundary}'
-    summary=pd.read_csv(directory/'SUMMARY.csv').set_index(['h','rule'])
-    papers=pd.read_csv(directory/'PAPERS.csv').set_index(['h','rule','ticker'])
+    summary=pd.read_csv(directory/'SUMMARY.csv').set_index(['h','rule']).sort_index()
+    papers=pd.read_csv(directory/'PAPERS.csv').set_index(['h','rule','ticker']).sort_index()
     register=pd.read_csv(directory/'REGISTER.csv')
     expected=[];paper_count=0;maximum=0.
     for path in sorted((DATA/f'krug_{source}').glob('H*_T2019_h*.parquet')):
