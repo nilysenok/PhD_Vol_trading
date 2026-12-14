@@ -1,0 +1,38 @@
+PASS 240 full 1
+PASS 240 T2019 1
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi240_242.py", line 62, in <module>
+    for n in args.n or RULES:audit(n,not args.no_benchmarks)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi240_242.py", line 52, in audit
+    metrics.audit(n,predict=forecasts,rules=RULES[n],extra_columns=(BASE,'x1','x2','x3','b1','b2','b3','B','beta'))
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 90, in audit
+    predicted=predict(period,h,n)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi240_242.py", line 44, in forecasts
+    base=old.frozen(period,h);x,betas=design(period,h,n);out={}
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi216_218.py", line 15, in frozen
+    p=metrics.prior(period,h)['P22'].copy()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi153_155.py", line 54, in prior
+    return old.forecasts(raw,h,152,events,prices)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi150_152.py", line 85, in forecasts
+    period=rows.period_tag.iloc[0];source=support(period,h)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi150_152.py", line 76, in support
+    z=activity.centered(activity.indicators(period)[141],22)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi141_143.py", line 37, in indicators
+    J=daily(raw,ticker);frames.append(J)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/krugi141_143.py", line 24, in daily
+    late=g.loc[g.late];turnover=float(g.u.sum());endturnover=float(late.u.sum())
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 6549, in sum
+    return NDFrame.sum(self, axis, skipna, numeric_only, min_count, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 12571, in sum
+    return self._min_count_stat_function(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 12554, in _min_count_stat_function
+    return self._reduce(
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/series.py", line 6478, in _reduce
+    return op(delegate, skipna=skipna, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/nanops.py", line 85, in _f
+    return f(*args, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/nanops.py", line 404, in new_func
+    result = func(values, axis=axis, skipna=skipna, mask=mask, **kwargs)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/nanops.py", line 477, in newfunc
+    return func(values, axis=axis, **kwargs)
+KeyboardInterrupt

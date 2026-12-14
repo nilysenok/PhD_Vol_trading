@@ -1,0 +1,48 @@
+PASS 240 full 1
+PASS 240 T2019 1
+PASS 240 extended 1
+PASS 240 full 5
+PASS 240 T2019 5
+PASS 240 extended 5
+PASS 240 full 22
+PASS 240 T2019 22
+PASS 240 extended 22
+240 36 registered metrics; 18 opening rows: PASS
+240 13536774 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+240 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+240 h1 RMSE compared with all3 original108 rows on identical keys PASS
+240 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+240 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+240 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 241 full 1
+PASS 241 T2019 1
+PASS 241 extended 1
+PASS 241 full 5
+PASS 241 T2019 5
+PASS 241 extended 5
+PASS 241 full 22
+PASS 241 T2019 22
+PASS 241 extended 22
+241 36 registered metrics; 18 opening rows: PASS
+241 13536774 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+241 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+241 h1 RMSE compared with all3 original108 rows on identical keys PASS
+241 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+241 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+241 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 242 full 1
+PASS 242 T2019 1
+PASS 242 extended 1
+PASS 242 full 5
+PASS 242 T2019 5
+PASS 242 extended 5
+PASS 242 full 22
+PASS 242 T2019 22
+PASS 242 extended 22
+242 36 registered metrics; 18 opening rows: PASS
+242 13536774 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+242 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+242 h1 RMSE compared with all3 original108 rows on identical keys PASS
+242 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+242 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+242 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
