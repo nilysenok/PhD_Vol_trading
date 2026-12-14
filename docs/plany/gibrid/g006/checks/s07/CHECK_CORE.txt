@@ -1,0 +1,29 @@
+{
+  "addresses": 321,
+  "http": {
+    "200": 311,
+    "404": 10
+  },
+  "weeks": 312,
+  "with_documents": 310,
+  "with_section": 307,
+  "with_section_single": 306,
+  "missing": [
+    "2014-11-25",
+    "2018-09-25"
+  ],
+  "missing_section": [
+    "2014-03-11",
+    "2014-03-25",
+    "2014-04-08"
+  ],
+  "previous_mismatch": [
+    "2017-07-03",
+    "2018-12-24",
+    "2019-01-08"
+  ],
+  "inverted_updated": [
+    "2017-04-04"
+  ]
+}
+PASS independent core metadata reconstruction; table status/timetable and README claims checked separately

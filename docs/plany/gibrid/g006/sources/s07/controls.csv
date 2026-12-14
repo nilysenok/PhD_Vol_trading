@@ -1,0 +1,11 @@
+key,http,sha256,report,previous,updated,ruble,code,unit,open_interest,spreads,source
+2014-03-11,200,9f57d00ac52591671f8e3cac767179c838a7318041927e5afbb5e47e1b72e393,2014-03-11,2014-03-04,2014-03-18,0,,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2014/futures/deacmelf031114.htm
+2014-03-25,200,77578dcff1642567185308703bb9d320236ae8c4f153625b2889107cd7a753dc,2014-03-25,2014-03-18,2014-03-28,0,,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2014/futures/deacmelf032514.htm
+2014-04-08,200,293e5df756bfd6b0b6de0c9639b4d75a102decc73a465e23cbaa1f6443c44de9,2014-04-08,2014-04-01,2014-04-11,0,,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2014/futures/deacmelf040814.htm
+2014-11-25,404,,,,,,,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2014/futures/deacmelf112514.htm
+2017-03-28,200,6dd801bf3e12b2086cb8d19e97af30653711b126f2f60b47c56d69fb496a9c88,2017-03-28,2017-03-21,2017-06-06,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2017/futures/deacmelf032817.htm
+2017-04-04,200,19774fbaea56a3738ec05ed3761357a029c86d1a498925ff3013be1a43b90d9d,2017-04-04,2017-03-28,2017-04-07,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2017/futures/deacmelf040417.htm
+2018-09-18,200,4864b80a1431c7011854ef40728cc4d560413030b759a5ea36b3f92187a5845b,2018-09-18,2018-09-11,2018-09-21,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2018/futures/deacmelf091818.htm
+2018-09-25,200,eecfbafcf886b42b16ccd4804826561468bbb3cd35358222f8abfa0b0b8eef20,2018-09-18,2018-09-11,2018-09-26,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2018/futures/deacmelf092518.htm
+2018-12-18,200,a9eeddfd9bb64443f3ea8cd4fdd4298be1d5f36c48d9d6e33f4816b0dbfbe775,2018-12-18,2018-12-11,2018-12-20,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2018/futures/deacmelf121818.htm
+2018-12-24,200,2d18c3b61f5a6d59300c4747e41b407d708e0cb383cc07c76e7ca346ec290484,2018-12-24,2018-12-18,2019-02-01,1,089741,,,,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2018/futures/deacmelf122418.htm
