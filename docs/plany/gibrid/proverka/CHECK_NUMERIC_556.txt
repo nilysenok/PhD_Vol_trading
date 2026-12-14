@@ -1,0 +1,16 @@
+INDEPENDENT
+max_dx           8.083811e-16
+max_dB           5.523360e-14
+max_dforecast    4.440892e-16
+dtype: float64
+                bad       maximum
+period   h col
+extended 1 B      2  1.188687e-14
+full     1 B      2  1.188687e-14
+total 4 1.1886867358479323e-14
+REPLAY
+max_dx           9.714451e-17
+max_dB           6.643991e-15
+max_dforecast    1.110223e-16
+dtype: float64
+PASS 54 raw calls, 27 distinct independent panel checks, 752043 positions, verified stage identical

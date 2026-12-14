@@ -1,0 +1,5 @@
+PASS unchanged independent optimum full 14688
+PASS unchanged independent optimum T2019 1632
+PASS unchanged independent optimum extended 15096
+PASS identical solutions on shared cutoffs full 14688
+PASS identical solutions on shared cutoffs T2019 1632

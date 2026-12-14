@@ -8,7 +8,7 @@ import krug548 as earlier
 from krug548 import ROOT,DATA,TICKERS,K,H,BAD,loss,load,control,compact519,INPUTS,CLOCK_SOURCES,COMPONENT_SOURCES,decomposition,standard,standardize
 from krug522 import audit
 import rvi470_audit as rvi
-from krug547 import optimize,projected
+
 OUT=ROOT/'proverka/early_556'
 EARLY_APPROVED=False
 FINAL_APPROVED=False
@@ -363,6 +363,140 @@ def early():
     for name,table in [('validation',rows),('diagnostics',diagnostics),('decomposition',parts),('stability',leads),('inputs',INPUTS),('sources',SOURCES),('coef',COEF),('cert',CERT)]:
         if table:pd.DataFrame(table).to_csv(OUT/f'{name}.csv',index=False)
 
-if __name__=="__main__":
-    EARLY_APPROVED=True
-    early()
+@lru_cache(None)
+def final_history(period):
+    assert FINAL_APPROVED and (ROOT/'krug_556/REZ.csv').is_file(),'Wait for separate final-period signal'
+    end={'full':'2025-12-31','T2019':'2019-12-31','extended':'2026-02-03'}[period]
+    raw=read_raw(end)
+    return raw,pairs(raw)
+
+
+
+BASE='H152_P22'
+
+
+@lru_cache(None)
+def certified_inputs(period):
+    assert FINAL_APPROVED and VERIFY
+    folder=ROOT/'proverka/fit_556'
+    source=pd.read_csv(folder/(period+'_sha.csv'))
+    data=pd.DataFrame(SOURCES)
+    pd.testing.assert_frame_equal(data[data.end.isin(source.end)].reset_index(drop=True),source,check_exact=True)
+    table=pd.read_csv(folder/(period+'.csv'),float_precision='round_trip')
+    return table.set_index(['cut','h','ticker','model'],verify_integrity=True).sort_index()
+
+@lru_cache(None)
+def registered_model(period,cutoff):
+    assert FINAL_APPROVED and (ROOT/'krug_556/REZ.csv').is_file()
+    return fit(final_history(period)[1],cutoff,certified_inputs(period) if VERIFY else None)
+
+
+def levels(raw,p,query,U,period):
+    q=attach(raw,control.features(raw,query[['ticker','date','h']]))
+    X=np.repeat(np.asarray(U,float)[:,None],3,axis=1)
+    ready=np.zeros_like(X,dtype=bool)
+    quarters=q.date.dt.to_period('Q')
+    initial=pd.Period('2019Q1' if period=='T2019' else '2017Q1')
+    frozen=pd.Timestamp('2018-01-01' if period=='T2019' else '2016-01-01')
+    for quarter in quarters.unique():
+        idx=np.flatnonzero(quarters.eq(quarter))
+        cutoff=frozen if quarter==initial else quarter.start_time
+        V,_,_,_,_,effective=decide(q.iloc[idx],registered_model(period,cutoff))
+        if not REPLAY:
+            for i in idx[effective]:
+                COVER.append((period,query.h.iloc[i],query.date.iloc[i],query.ticker.iloc[i],cutoff))
+        ok=np.isfinite(V)&(V>0)
+        assert np.array_equal(ok.all(axis=1),q.B.iloc[idx].notna().to_numpy())
+        X[idx]=np.where(ok,V,X[idx])
+        ready[idx]=ok
+    return X,ready
+
+
+NUMERICAL=[]
+def mixture(base,X,ready,j):
+    U=(base.w*base.f_harj+(1-base.w)*base.L).to_numpy()
+    F=(base.C*(base.M*(.75*U+.25*X[:,j])+base.D)).to_numpy()
+    F[~ready]=base[BASE].to_numpy()[~ready]
+    beta=np.zeros_like(X)
+    beta[ready,j]=.25*base.C.to_numpy()[ready]*base.M.to_numpy()[ready]
+    B=np.log(F/base[BASE].to_numpy())
+    return F,B,beta
+
+
+@lru_cache(None)
+def forecasts(period,h,n=556):
+    assert FINAL_APPROVED and n==556
+    base=previous.source.stream(period,h)
+    raw,history=final_history(period)
+    U=(base.w*base.f_harj+(1-base.w)*base.L).to_numpy()
+    X,ready=levels(raw,history,base.assign(h=h),U,period)
+    out={}
+    for j,k in enumerate(K):
+        rule=f'P{k}';name=f'H556_{rule}'
+        p=base.copy();F,B,beta=mixture(base,X,ready[:,j],j)
+        p[['x1','x2','x3']]=X;p[['b1','b2','b3']]=beta;p['B']=B;p[name]=F
+        saved=compact519.read(DATA/f'krug_556/{name}_{period}_h{h}.parquet')
+        for col in ('x1','x2','x3','b1','b2','b3','B',name):
+            delta=abs(p[col].to_numpy()-saved[col].to_numpy())
+            assert np.isfinite(delta).all()
+            lim=1e-14+1e-12*abs(saved[col].to_numpy())
+            for row in np.flatnonzero(delta>lim):
+                FAIL.append(dict(period=period,h=h,k=k,col=col,ticker=p.ticker.iloc[row],date=p.date.iloc[row],tp=p.tp.iloc[row],own=p[col].iloc[row],reported=saved[col].iloc[row],delta=delta[row],limit=lim[row]))
+        np.testing.assert_array_equal(F[~ready[:,j]],base[previous.BASE].to_numpy()[~ready[:,j]])
+        np.testing.assert_array_equal(beta[~ready[:,j]],0.)
+        NUMERICAL.append(dict(period=period,h=h,k=k,n=len(p),ready=int(ready[:,j].sum()),max_dx=float(abs(X-saved[['x1','x2','x3']].to_numpy()).max()),max_dB=float(abs(B-saved.B).max()),max_dforecast=float(abs(F-saved[name]).max())))
+        out[rule]=p
+    return out
+
+
+def audit_final():
+    assert FINAL_APPROVED and (ROOT/'krug_556/REZ.csv').is_file(),'Wait for separate final-period signal'
+    global previous
+    previous=load('krug507');rules=('P5','P22','P63')
+    global REPLAY
+    for attempt in range(2):
+        for period in ('full','T2019','extended'):
+            for hh in H:
+                forecasts(period,hh)
+                print('replay' if REPLAY else 'independent',period,hh,len(FAIL),'excesses',flush=True)
+        suffix='REPLAY' if REPLAY else 'INDEPENDENT'
+        pd.DataFrame(NUMERICAL).to_csv(ROOT/f'proverka/NUMERICS_{suffix}_556.csv',index=False)
+        if not REPLAY:
+            pd.DataFrame(COVER,columns=['period','h','date','ticker','cut']).to_csv(ROOT/'proverka/COVER_556.csv',index=False)
+            pd.DataFrame(COEF).to_csv(ROOT/'proverka/COEF_556.csv',index=False)
+            pd.DataFrame(CERT).to_csv(ROOT/'proverka/KKT_556.csv',index=False)
+            pd.DataFrame(SOURCES).to_csv(ROOT/'proverka/GRID_556.csv',index=False)
+        if not FAIL:break
+        pd.DataFrame(FAIL).to_csv(ROOT/f'proverka/EXCEED_{suffix}_556.csv',index=False)
+        assert not REPLAY and VERIFY
+        REPLAY=True
+        FAIL.clear();NUMERICAL.clear();forecasts.cache_clear()
+    assert not FAIL
+    previous.metrics.old.RULES[556]=rules
+    previous.metrics.audit(556,predict=forecasts,rules=rules,extra_columns=(previous.BASE,'x1','x2','x3','b1','b2','b3','B'))
+    previous.core.binding.RULES[556]=rules;previous.core.binding.retained_baseline(556);previous.metrics.old.rmse_comparison(556)
+    for rule in rules:previous.metrics.old.benchmark_tables(556,rule)
+    rows=[]
+    for h in (1,5,22):
+        p=forecasts('T2019',h)['P22']
+        for j in (1,2,3):rows.append(dict(h=h,channel=f'x{j}',mean_x=float(abs(p[f'x{j}']).mean()),mean_abs=float(abs(p[f'x{j}']*p[f'b{j}']).mean())))
+    own=pd.DataFrame(rows).set_index(['h','channel']).sort_index();other=pd.read_csv(ROOT/'deep_556/CHANNELS.csv').set_index(['h','channel']).sort_index()
+    pd.testing.assert_index_equal(own.index,other.index);np.testing.assert_allclose(own,other[['mean_x','mean_abs']],rtol=1e-12,atol=1e-14)
+    raw=pd.DataFrame(NUMERICAL)
+    raw.to_csv(ROOT/'proverka/NUMERICS_RAW_556.csv',index=False)
+    ordered=raw.drop_duplicates()
+    assert len(ordered)==27 and not ordered.duplicated(['period','h','k']).any()
+    assert ordered.n.sum()==752043 and not FAIL
+    ordered.to_csv(ROOT/'proverka/NUMERICS_556.csv',index=False)
+    pd.DataFrame(INPUTS).to_csv(ROOT/'proverka/INPUTS_556.csv',index=False)
+    pd.DataFrame(CLOCK_SOURCES).to_csv(ROOT/'proverka/SOURCES_556.csv',index=False)
+    pd.DataFrame(COMPONENT_SOURCES).to_csv(ROOT/'proverka/COMPONENT_SOURCES_556.csv',index=False)
+    print('556 CHANNELS PASS; separate method fallbacks verified',flush=True)
+
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--early-approved',action='store_true');parser.add_argument('--final-approved',action='store_true');parser.add_argument("--verify",action="store_true");args=parser.parse_args();VERIFY=args.verify
+    EARLY_APPROVED=not args.final_approved;FINAL_APPROVED=args.final_approved
+    if FINAL_APPROVED:audit_final()
+    else:early()

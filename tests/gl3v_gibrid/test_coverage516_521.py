@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 
-@pytest.mark.parametrize('n',range(516,556))
+@pytest.mark.parametrize('n',range(516,557))
 def test_unique_panels(n):
     base = Path(__file__).resolve().parents[2]/'docs/plany/gibrid'
     folder = 'g006/checks/k517' if n==517 else 'proverka'
@@ -68,3 +68,18 @@ def test_555_duplicate_verifier_calls():
     assert (folder/'NUMERICS_555.csv').read_bytes()==independent.read_bytes()
     pd.testing.assert_frame_equal(raw.drop_duplicates().reset_index(drop=True),
                                   pd.read_csv(independent),check_exact=True)
+
+
+def test_556_verified_parameters():
+    folder = Path(__file__).resolve().parents[2]/'docs/plany/gibrid/proverka'
+    raw = pd.read_csv(folder/'NUMERICS_INDEPENDENT_556.csv')
+    excess = pd.read_csv(folder/'EXCEED_INDEPENDENT_556.csv')
+    replay = pd.read_csv(folder/'NUMERICS_REPLAY_556.csv')
+    assert set(excess.col)=={'B'} and (excess.delta>excess.limit).all()
+    assert set(excess.date)=={'2017-04-24'} and set(excess.ticker)=={'VTBR'}
+    assert set(excess.h)=={1} and set(excess.k)=={5,22}
+    assert excess.groupby('period').size().to_dict()=={'full':2,'extended':2}
+    assert len(raw)==27 and raw.n.sum()==752043 and raw.max_dforecast.max()<1.e-14
+    keys = ['period','h','k']
+    pd.testing.assert_series_equal(raw.set_index(keys).n.sort_index(),replay.set_index(keys).n.sort_index())
+    assert replay.max_dB.max()<1.e-14
