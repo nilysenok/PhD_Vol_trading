@@ -1,0 +1,48 @@
+PASS 300 full 1
+PASS 300 T2019 1
+PASS 300 extended 1
+PASS 300 full 5
+PASS 300 T2019 5
+PASS 300 extended 5
+PASS 300 full 22
+PASS 300 T2019 22
+PASS 300 extended 22
+300 36 registered metrics; 18 opening rows: PASS
+300 9776559 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+300 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+300 h1 RMSE compared with all3 original108 rows on identical keys PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 301 full 1
+PASS 301 T2019 1
+PASS 301 extended 1
+PASS 301 full 5
+PASS 301 T2019 5
+PASS 301 extended 5
+PASS 301 full 22
+PASS 301 T2019 22
+PASS 301 extended 22
+301 36 registered metrics; 18 opening rows: PASS
+301 9776559 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+301 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+301 h1 RMSE compared with all3 original108 rows on identical keys PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 302 full 1
+PASS 302 T2019 1
+PASS 302 extended 1
+PASS 302 full 5
+PASS 302 T2019 5
+PASS 302 extended 5
+PASS 302 full 22
+PASS 302 T2019 22
+PASS 302 extended 22
+302 36 registered metrics; 18 opening rows: PASS
+302 9776559 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+302 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+302 h1 RMSE compared with all3 original108 rows on identical keys PASS
+302 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+302 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+302 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS

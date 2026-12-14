@@ -1,0 +1,40 @@
+PASS 300 full 1
+PASS 300 T2019 1
+PASS 300 extended 1
+PASS 300 full 5
+PASS 300 T2019 5
+PASS 300 extended 5
+PASS 300 full 22
+PASS 300 T2019 22
+PASS 300 extended 22
+300 36 registered metrics; 18 opening rows: PASS
+300 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+300 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+300 h1 RMSE compared with all3 original108 rows on identical keys PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+300 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 301 full 1
+PASS 301 T2019 1
+PASS 301 extended 1
+PASS 301 full 5
+PASS 301 T2019 5
+PASS 301 extended 5
+PASS 301 full 22
+PASS 301 T2019 22
+PASS 301 extended 22
+301 36 registered metrics; 18 opening rows: PASS
+301 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+301 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+301 h1 RMSE compared with all3 original108 rows on identical keys PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+301 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 302 full 1
+PASS 302 T2019 1
+PASS 302 extended 1
+
+Initial audit exit1:302 full h1 deltaI,3/39488 outside unchanged rtol1e-12 atol1e-14, max violating error2.17131001e-14.
+Cause: independently reconstructed C/M/L/w/D within tolerance were retained by older frozen helper. Card specifies exact H152_P22 inputs.
+Diagnostic on exact stored152: r-log(r)-1 reproduces deltaM/deltaI/Wnew exactly for k5/22/63. Alternate r-1-log(r) does not.
+Repair: first verify every reconstructed input at original tolerance, then use exact frozen152 bytes for those columns. No threshold change.
