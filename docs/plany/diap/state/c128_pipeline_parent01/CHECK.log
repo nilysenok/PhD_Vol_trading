@@ -1,0 +1,17 @@
+.......................................................................C128_BOTH_POSITIVE_PASS
+..............................C128_BOTH_CASH_PASS
+.....................................................
+============================= slowest 12 durations =============================
+25.85s setup    tests/diap/test_c128_pipeline.py::test_generated_both[False]
+23.02s setup    tests/diap/test_c128_pipeline.py::test_generated_both[True]
+20.56s call     tests/diap/test_c128_pipeline.py::test_singleton_role_rejected[False]
+17.49s call     tests/diap/test_c128_pipeline.py::test_singleton_role_rejected[True]
+9.37s call     tests/diap/test_c128_pipeline.py::test_saved_only_no_controller_or_assembler[False]
+9.13s call     tests/diap/test_c128_pipeline.py::test_saved_only_no_controller_or_assembler[True]
+8.24s call     tests/diap/test_c128_pipeline.py::test_all_primary_tables_lossless_roundtrip
+5.52s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S5-2]
+3.66s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S6-1]
+3.53s call     tests/diap/test_c128_pipeline.py::test_future_edit_permutation_causal_prefix[C128:S5-1]
+3.34s call     tests/diap/test_c128_pipeline.py::test_reference_exact_to_frozen118[S5]
+2.86s call     tests/diap/test_c128_pipeline.py::test_reference_exact_to_frozen118[S6]
+154 passed in 155.51s (0:02:35)
