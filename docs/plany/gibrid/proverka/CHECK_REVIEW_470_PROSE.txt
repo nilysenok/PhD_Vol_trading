@@ -1,0 +1,4 @@
+PASS registered prose arithmetic 1
+PASS registered prose arithmetic 5
+PASS registered prose arithmetic 22
+RVI source separately approved, not recalculated; external studies not checked; no new forecast/cut/score

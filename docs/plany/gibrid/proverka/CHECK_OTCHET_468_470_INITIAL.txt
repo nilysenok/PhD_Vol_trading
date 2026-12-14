@@ -1,0 +1,8 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.04523137274650191 distance 0.08145137379238637 attempts 19773 openings (1739, 1678, 5219, 5037) no new forecasts or scores
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet468_470.py", line 74, in <module>
+    if __name__=='__main__':audit();registered_prose()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet468_470.py", line 63, in registered_prose
+    intro=text.split('К концу')[0];assert re.search(r'(?:В 470 на h22|На h22 в 470|В 470 при.*?h22)',intro,re.S), 'Mass/ordinary claim must explicitly refer to h22'
+AssertionError: Mass/ordinary claim must explicitly refer to h22

@@ -1,0 +1,41 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+____________ test_49_triples_constant_and_strict_threshold_boundary ____________
+
+    def test_49_triples_constant_and_strict_threshold_boundary():
+     r=np.full((17,51),.01);constant=np.pi/(6-4*np.sqrt(3)+np.pi)
+>    np.testing.assert_array_equal(a.variance(r),np.full(17,constant*.01**2))
+
+tests/gl3v_gibrid/test_krugi468_470_audit.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../../Library/Python/3.9/lib/python/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<built-in function eq>, array([0.00014194, 0.00014194, 0.00014194, 0.00014194, 0.00014194,
+       0.00014194, 0.00014...014194, 0.00014194,
+       0.00014194, 0.00014194, 0.00014194, 0.00014194, 0.00014194,
+       0.00014194, 0.00014194]))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 17 / 17 (100%)
+E           Max absolute difference among violations: 2.71050543e-20
+E           Max relative difference among violations: 1.90966962e-16
+E            ACTUAL: array([0.000142, 0.000142, 0.000142, 0.000142, 0.000142, 0.000142,
+E                  0.000142, 0.000142, 0.000142, 0.000142, 0.000142, 0.000142,
+E                  0.000142, 0.000142, 0.000142, 0.000142, 0.000142])
+E            DESIRED: array([0.000142, 0.000142, 0.000142, 0.000142, 0.000142, 0.000142,
+E                  0.000142, 0.000142, 0.000142, 0.000142, 0.000142, 0.000142,
+E                  0.000142, 0.000142, 0.000142, 0.000142, 0.000142])
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi468_470_audit.py::test_49_triples_constant_and_strict_threshold_boundary
+1 failed, 6 passed in 1.10s

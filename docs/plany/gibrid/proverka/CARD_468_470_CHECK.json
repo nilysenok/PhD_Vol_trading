@@ -1,0 +1,8 @@
+{
+  "commit": "55443e94c",
+  "path": "docs/plany/gibrid/kartochki/K471_473_krugi468_470.md",
+  "sha256": "9ff0abfafefd1dbe1b2ee904c945d4d4534f2d53923a7b49da2671efbd98168a",
+  "tests": "7PASS before evaluation",
+  "windows": "last h and previous63 nonoverlapping; source_date lastday of ready h+63 window, root confirmed",
+  "fixture_correction": "Before evaluation, decimal0.01 exact-mean fixture replaced with dyadic1/8; exact assertions retained"
+}

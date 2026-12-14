@@ -1,0 +1,4 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.04523137274650191 distance 0.08145137379238637 attempts 19773 openings (1739, 1678, 5219, 5037) no new forecasts or scores
+PASS published narrative: full goals, noT2019 gain, h22-specific mass/ordinary comparison, correlation/oracle/counts, tables<=60
+RVI inventory not recalculated; no new forecast/diagnostic cut
