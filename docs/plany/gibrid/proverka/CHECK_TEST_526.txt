@@ -1,0 +1,17 @@
+test_common (test_krug526.Tests) ... ok
+test_control (test_krug526.Tests) ... ok
+test_cut (test_krug526.Tests) ... ok
+test_midnight (test_krug526.Tests) ... ok
+test_move (test_krug526.Tests) ... ok
+test_zero (test_krug526.Tests) ... ok
+test_calendar (test_krug522.Tests) ... ok
+test_cold (test_krug522.Tests) ... ok
+test_cut (test_krug522.Tests) ... ok
+test_equal (test_krug522.Tests) ... ok
+test_signals (test_krug522.Tests) ... ok
+test_zero_and_scale (test_krug522.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.452s
+
+OK
