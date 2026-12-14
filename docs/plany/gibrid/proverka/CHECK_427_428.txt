@@ -1,0 +1,35 @@
+PASS 427 full 1
+PASS 427 T2019 1
+PASS 427 extended 1
+PASS 427 full 5
+PASS 427 T2019 5
+PASS 427 extended 5
+PASS 427 full 22
+PASS 427 T2019 22
+PASS 427 extended 22
+427 36 registered metrics; 18 opening rows: PASS
+427 12784731 comparisons; max 1.1102230246251565e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+427 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+427 h1 RMSE compared with all3 original108 rows on identical keys PASS
+427 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+427 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+427 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+427 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS 428 full 1
+PASS 428 T2019 1
+PASS 428 extended 1
+PASS 428 full 5
+PASS 428 T2019 5
+PASS 428 extended 5
+PASS 428 full 22
+PASS 428 T2019 22
+PASS 428 extended 22
+428 36 registered metrics; 18 opening rows: PASS
+428 12784731 comparisons; max 8.881784197001252e-16 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+428 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+428 h1 RMSE compared with all3 original108 rows on identical keys PASS
+428 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+428 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+428 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+428 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS428 minus427 M17 on all36 registered slices

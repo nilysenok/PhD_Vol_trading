@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "commit": "5591e3b00fa9cbefc8041cd71f3d272ac8e44b90",
+  "card_sha256": "d2540b4752a2cce5eb3ba855841b6e14631570652bbd72ccc62ad0b63b9705bc",
+  "tests": 7,
+  "gate": "individual REZ and CHANNELS both required",
+  "scope": "Only card specified checks; CONTRAST36 M17 deltas428minus427",
+  "pair_clock": "u=tp; updates usable only at u<query date",
+  "projection": "per-paper ridge with identity on intercept and R; excludes current u"
+}
