@@ -10,7 +10,7 @@ from .sector_inventory import panels, verify, NAMES
 
 def preflight():
     subprocess.run([sys.executable,'-m','pytest','-q',
-                    'tests/gl3v_gibrid/test_sector453.py'],check=True)
+                    'tests/gl3v_gibrid/test_sector453.py','tests/gl3v_gibrid/test_precision453.py'],check=True)
     verify()
 
 
@@ -74,6 +74,9 @@ def table(period,n):
 def calculate(base,period,h,n):
     p = source(period,h)
     pd.testing.assert_frame_equal(p[base.columns],base,check_exact=True)
+    if n==453:
+        from .precision453 import precise
+        return precise(p,period,h)
     q,x = features(p,h,table(period,n))
     return regress(q,x,n)
 

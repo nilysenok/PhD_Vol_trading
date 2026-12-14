@@ -43,6 +43,8 @@ def report(n,check):
 """
         if i==439:
             msg += 'Повтор по K442R_krug439.md. Первичный расчёт в initial439.\n'
+        if i==453:
+            msg += 'Повтор по K456R_krug453.md. Первичный расчёт в initial453.\n'
         if i==421:
             msg += 'Повтор по K424R_krug421.md. Первичный расчёт в initial421.\n'
         if i==407:
@@ -66,6 +68,12 @@ def report(n,check):
         if initial['k439']!='уже есть':
             raise ValueError('Не подтверждён первичный журнал 439')
         all_lists = tuple((name,folder,'K442R' if name=='k439' else card)
+                          for name,folder,card in all_lists)
+    if last>=453:
+        initial = svod(listy=(('k453','initial453/krug_453','K456'),),zapis=False)
+        if initial['k453']!='уже есть':
+            raise ValueError('Не подтверждён первичный журнал 453')
+        all_lists = tuple((name,folder,'K456R' if name=='k453' else card)
                           for name,folder,card in all_lists)
     state = svod(listy=all_lists,zapis=not check)
     if any(state[f'k{i}']=='нет файлов' for i in range(n,last+1)) or 'РАСХОДИТСЯ' in state.values() or (check and 'добавлен' in state.values()):
