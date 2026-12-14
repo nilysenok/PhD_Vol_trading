@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==549:
+        from . import krug549_551
+        return krug549_551
     if n==548:
         from . import cov548
         return cov548
@@ -223,7 +226,8 @@ def execute(n,check):
         path = ROOT/f'early_{n}'/name
         if subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT.parents[2]))])!=path.read_bytes():
             raise ValueError('early validation')
-    run(n,check,[f'P{k}' for k in K],calculate,'время участия и риск, после full и 2019')
+    note = 'выбор памяти RV' if n>=549 else 'время участия и риск'
+    run(n,check,[f'P{k}' for k in K],calculate,note+', после full и 2019')
 
 
 if __name__=='__main__':
