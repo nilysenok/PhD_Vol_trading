@@ -1,0 +1,43 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.983724378680108e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 2.220446049250313e-16
+PASS 162 validation
+diagnostics beta max 3.0531133177191805e-16
+diagnostics gamma max 6.661338147750939e-16
+PASS 306 diagnostics
+decomposition market max 1.942890293094024e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+support known max 0
+support missing max 0
+support paired max 0
+support age max 0
+support peer max 0
+PASS 34 support
+           n  known  missing  paired   age  peer
+branch
+T2019   4318   4318      366    4318  3867  3834
+full    4284   4284      725    4284  3805  3775
+T2019 1 5 external False quarters 5 12 personal 4.147193752759848e-05 delta 0.0005649368005201105 closest 1.0591959757777492e-05
+T2019 1 22 external False quarters 1 12 personal 5.237104285280014e-05 delta 0.00027337265067012284 closest 7.597977940143608e-07
+T2019 1 63 external False quarters 3 12 personal 5.3550835478116676e-05 delta 0.0002786437719262125 closest 4.138762987881961e-08
+T2019 5 5 external False quarters 1 12 personal -7.84316525788975e-05 delta 0.0004976971831692767 closest 2.8024472853993565e-06
+T2019 5 22 external False quarters 4 12 personal -1.1167277751966687e-06 delta 0.0005083808986756644 closest 1.227667417891265e-06
+T2019 5 63 external False quarters 4 12 personal -1.441195041085308e-07 delta 0.0004542037076175065 closest 5.659428392590371e-08
+T2019 22 5 external False quarters 3 12 personal 0.00011213865364056996 delta 0.00035648301732005283 closest 0.00013880756818160367
+T2019 22 22 external False quarters 1 12 personal 2.052031560784151e-07 delta 0.00032281835767267175 closest 7.916907648897187e-07
+T2019 22 63 external False quarters 1 12 personal -3.913719979209418e-07 delta 0.00031766885982342785 closest 4.1637420333806574e-07
+full 1 5 external True quarters 2 4 personal -0.0001485092684286038 delta -3.069476358902312e-05 closest 3.069476358902312e-05
+full 1 22 external False quarters 0 4 personal 9.222086947979768e-07 delta 9.98080528391565e-07 closest 9.98080528391565e-07
+full 1 63 external True quarters 1 4 personal -4.623599388076105e-07 delta -5.287644395113311e-07 closest 1.074513346910333e-07
+full 5 5 external False quarters 1 4 personal 0.00020838370471198964 delta 0.0005588185284299274 closest 2.8024472853993565e-06
+full 5 22 external False quarters 3 4 personal 0.00015831960039369708 delta 0.0005070751658940997 closest 1.227667417891265e-06
+full 5 63 external False quarters 2 4 personal 0.00016564237511260127 delta 0.0005171190945177928 closest 5.659428392590371e-08
+full 22 5 external False quarters 2 4 personal 4.689978318742072e-05 delta 0.00031610346341531814 closest 0.00013880756818160367
+full 22 22 external False quarters 0 4 personal 2.0336751367922012e-05 delta 0.00019529674200469138 closest 5.684553160523187e-06
+full 22 63 external False quarters 0 4 personal 1.9151770682818148e-05 delta 0.00019456495427261356 closest 8.247324815024992e-07
+p20 accepted set()

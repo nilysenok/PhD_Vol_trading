@@ -1,0 +1,127 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: divide by zero encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: overflow encountered in matmul
+  zmin=weight@loss.min(axis=1)
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/joint542.py:24: RuntimeWarning: invalid value encountered in matmul
+  zmin=weight@loss.min(axis=1)
+5 full 1 base/min/difference 0.2863898390646668 0.25553398092019886 0.03085585814446795
+22 full 1 base/min/difference 0.2863898390646668 0.25547644858559304 0.030913390479073766
+63 full 1 base/min/difference 0.2863898390646668 0.25552433767730254 0.03086550138736427
+5 full 5 base/min/difference 0.4527907400623061 0.40838536264456327 0.04440537741774281
+22 full 5 base/min/difference 0.4527907400623061 0.4085302280436718 0.04426051201863429
+63 full 5 base/min/difference 0.4527907400623061 0.40835112729781287 0.04443961276449321
+5 full 22 base/min/difference 0.6042999660600132 0.5197032048468128 0.08459676121320048
+22 full 22 base/min/difference 0.6042999660600132 0.5202552094508881 0.08404475660912514
+63 full 22 base/min/difference 0.6042999660600132 0.5197119027855444 0.08458806327446888
+5 T2019 1 base/min/difference 0.22626379716854106 0.20546412411597464 0.020799673052566414
+22 T2019 1 base/min/difference 0.22626379716854106 0.20535706802503478 0.020906729143506275
+63 T2019 1 base/min/difference 0.22626379716854106 0.2054501683353374 0.020813628833203646
+5 T2019 5 base/min/difference 0.32862873824158895 0.30501840681805675 0.023610331423532194
+22 T2019 5 base/min/difference 0.32862873824158895 0.30495308203788185 0.023675656203707096
+63 T2019 5 base/min/difference 0.32862873824158895 0.30499061165895425 0.0236381265826347
+5 T2019 22 base/min/difference 0.3914513737923864 0.36475038809206595 0.02670098570032048
+22 T2019 22 base/min/difference 0.3914513737923864 0.36479196152434223 0.02665941226804419
+63 T2019 22 base/min/difference 0.3914513737923864 0.3647769357341663 0.026674438058220118
+PASS JOINT direct row minimum and correlations, 18 rows

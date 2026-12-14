@@ -1,0 +1,12 @@
+test_grid (__main__.Checks) ... ok
+test_manual (__main__.Checks) ... ok
+test_no_activity (__main__.Checks) ... ok
+test_prefix (__main__.Checks) ... ok
+test_prior (__main__.Checks) ... ok
+test_random_positions (__main__.Checks) ... ok
+test_self (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.592s
+
+OK
