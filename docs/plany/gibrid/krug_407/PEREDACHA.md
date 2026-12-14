@@ -5,3 +5,4 @@
 Идея после full и 2019. Выбора основной версии нет.
 Сверка серии — python3 -m models_v2.gl3v.gibrid.round_batch 405 --check
 Независимый вердикт ведётся в proverka отдельно.
+Повтор по K410R_krug407.md. Первичный расчёт в initial407.
