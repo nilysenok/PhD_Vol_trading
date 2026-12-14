@@ -1,0 +1,35 @@
+validation base max 1.1102230246251565e-16
+validation model max 2.220446049250313e-16
+validation delta max 2.0122792321330962e-16
+validation control max 2.220446049250313e-16
+validation v0 max 2.220446049250313e-16
+validation diagonal max 1.6653345369377348e-16
+PASS 162 validation
+PASS 306 diagnostics
+decomposition market max 1.1102230246251565e-16
+decomposition personal max 1.1102230246251565e-16
+decomposition total max 2.220446049250313e-16
+PASS 30 decomposition
+events brier max 0.0
+events brier0 max 0.0
+events cost max 4.438452643612534e-19
+events mae max 6.661338147750939e-16
+PASS 18 events
+T2019 1 5 external True quarters 3 12
+T2019 1 22 external True quarters 1 12
+T2019 1 63 external True quarters 3 12
+T2019 5 5 external False quarters 4 12
+T2019 5 22 external True quarters 5 12
+T2019 5 63 external True quarters 5 12
+T2019 22 5 external True quarters 2 12
+T2019 22 22 external True quarters 1 12
+T2019 22 63 external False quarters 3 12
+full 1 5 external True quarters 1 4
+full 1 22 external False quarters 1 4
+full 1 63 external False quarters 0 4
+full 5 5 external True quarters 1 4
+full 5 22 external True quarters 1 4
+full 5 63 external False quarters 1 4
+full 22 5 external False quarters 0 4
+full 22 22 external False quarters 0 4
+full 22 63 external False quarters 0 4

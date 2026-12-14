@@ -1,0 +1,10 @@
+test_cold_and_classes (__main__.Tests) ... ok
+test_entropy_mass_and_stationarity (__main__.Tests) ... ok
+test_event_metrics_and_false_cost (__main__.Tests) ... ok
+test_partial_requests_and_causality (__main__.Tests) ... ok
+test_source_unknown_and_sync (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.396s
+
+OK

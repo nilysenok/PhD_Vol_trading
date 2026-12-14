@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet536.py", line 39, in <module>
+    if period=='full': assert z.dq.lt(0).sum()==12
+AssertionError

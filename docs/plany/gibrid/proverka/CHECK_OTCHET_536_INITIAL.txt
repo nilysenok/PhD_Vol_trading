@@ -1,0 +1,8 @@
+/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet536.py:21: PerformanceWarning: indexing past lexsort depth may impact performance.
+  e=events.loc[(branch,22)]
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet536.py", line 30, in <module>
+    token(e.loc[5,'cost'],8)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/otchet536.py", line 15, in token
+    assert value in text,(value,precision)
+AssertionError: ('-0,00000437', 8)

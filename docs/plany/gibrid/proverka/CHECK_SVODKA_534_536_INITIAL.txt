@@ -1,0 +1,7 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka534_536_audit.py", line 182, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/svodka534_536_audit.py", line 122, in main
+    assert 'минимум 9' in text and '8 имён из 17' in text
+AssertionError

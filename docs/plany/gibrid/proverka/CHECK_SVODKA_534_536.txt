@@ -1,0 +1,4 @@
+PASS baseline12M17/6goals/6deltas/6statuses/15p-Holm cells
+PASS minima6, allnineearlyconditions,534calendar/support,5354119/4284/controls,536Brier/severity/deltas,JOINT,scenario,R7cliptotal8names
+PASS primary22203; pair1937/1876,num5831/5649; reserve160=[3,9,8,6,40,6,88]; combined22363,1937/1879,5831/5652;fourrepeatmarks and storedR6equalities
+PASS expandedreport81fact/goal/delta/status rows,135p-Holm cells,9stage rows; all534–536numeric references bound to existing tables; no new forecasts
