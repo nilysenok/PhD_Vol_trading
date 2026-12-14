@@ -1,0 +1,21 @@
+.FF......                                                                [100%]
+=================================== FAILURES ===================================
+___________________ test_exact_threshold_and_sign_categories ___________________
+
+    def test_exact_threshold_and_sign_categories():
+     z=np.array([3.,-3.,3.001,-3.001,0.]);np.testing.assert_array_equal(a.category(z,1,471),[0,0,1,0,0]);np.testing.assert_array_equal(a.category(z,1,472),[0,0,0,1,0]);np.testing.assert_array_equal(a.category(z,1,473),[1,1,0,0,1])
+>    r,L,z=sample();r[2,10]=1.;assert a.moments(r,L,z,473)[2,1:].sum()==0
+E    TypeError: moments() missing 1 required positional argument: 'n'
+
+tests/gl3v_gibrid/test_krugi471_473_audit.py:19: TypeError
+______________ test_stock_signs_shared_overlap_barzero_and_shift _______________
+
+    def test_stock_signs_shared_overlap_barzero_and_shift():
+>    r,L,z=sample();up=a.moments(r,L,z,471);np.testing.assert_array_equal(up[:,1:],[[30,0,15],[0,15,15],[0,0,0]])
+E    TypeError: moments() missing 1 required positional argument: 'n'
+
+tests/gl3v_gibrid/test_krugi471_473_audit.py:22: TypeError
+=========================== short test summary info ============================
+FAILED tests/gl3v_gibrid/test_krugi471_473_audit.py::test_exact_threshold_and_sign_categories
+FAILED tests/gl3v_gibrid/test_krugi471_473_audit.py::test_stock_signs_shared_overlap_barzero_and_shift
+2 failed, 7 passed in 1.89s
