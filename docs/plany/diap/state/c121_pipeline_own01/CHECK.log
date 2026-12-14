@@ -1,0 +1,17 @@
+...............................................................C121_BOTH_POSITIVE_PASS
+....................C121_BOTH_CASH_PASS
+..........................
+============================= slowest 12 durations =============================
+22.20s setup    tests/diap/test_c121_pipeline.py::test_generated_both[False]
+19.67s setup    tests/diap/test_c121_pipeline.py::test_generated_both[True]
+9.32s call     tests/diap/test_c121_pipeline.py::test_saved_only_no_controller_or_assembler[False]
+8.33s call     tests/diap/test_c121_pipeline.py::test_saved_only_no_controller_or_assembler[True]
+2.26s call     tests/diap/test_c121_pipeline.py::test_future_edit_and_ticker_permutation_preserve_earlier_actions[c121_independent_pipeline]
+1.90s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[3-S6]
+1.86s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[1-S5]
+1.82s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[2-S6]
+1.74s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[3-S5]
+1.68s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[2-S5]
+1.67s call     tests/diap/test_c121_pipeline.py::test_genuine_all_six_native_fractional_parity[1-S6]
+1.21s call     tests/diap/test_c121_pipeline.py::test_B0_half_is_one_clock_and_scaled_money[S5]
+109 passed in 90.92s (0:01:30)
