@@ -1,0 +1,12 @@
+test_common_transition_is_not_personal_response (__main__.Checks) ... ok
+test_control_and_maturity (__main__.Checks) ... ok
+test_donors_and_missing_edge (__main__.Checks) ... ok
+test_endpoints_and_bad (__main__.Checks) ... ok
+test_exact_lags_with_gaps (__main__.Checks) ... ok
+test_prefix_and_query (__main__.Checks) ... ok
+test_strict_beta_and_J (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.788s
+
+OK

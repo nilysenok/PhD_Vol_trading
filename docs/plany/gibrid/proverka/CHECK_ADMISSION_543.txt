@@ -1,0 +1,19 @@
+full 1 5 external False quarters 0 4 personal False episode_names 2 admit False
+T2019 1 5 external True quarters 3 12 personal False episode_names 3 admit False
+full 1 22 external False quarters 1 4 personal False episode_names 2 admit False
+T2019 1 22 external False quarters 3 12 personal True episode_names 3 admit False
+full 1 63 external False quarters 1 4 personal True episode_names 2 admit False
+T2019 1 63 external True quarters 2 12 personal True episode_names 3 admit False
+full 5 5 external False quarters 1 4 personal False episode_names 2 admit False
+T2019 5 5 external False quarters 6 12 personal False episode_names 3 admit False
+full 5 22 external False quarters 1 4 personal False episode_names 2 admit False
+T2019 5 22 external False quarters 3 12 personal True episode_names 3 admit False
+full 5 63 external True quarters 0 4 personal True episode_names 2 admit False
+T2019 5 63 external False quarters 0 12 personal True episode_names 3 admit False
+full 22 5 external False quarters 0 4 personal False episode_names 1 admit False
+T2019 22 5 external True quarters 2 12 personal False episode_names 3 admit False
+full 22 22 external False quarters 0 4 personal True episode_names 1 admit False
+T2019 22 22 external True quarters 1 12 personal True episode_names 3 admit False
+full 22 63 external False quarters 1 4 personal False episode_names 1 admit False
+T2019 22 63 external True quarters 4 12 personal True episode_names 3 admit False
+PASS no h/k admits; criterion C,D,archived541P5,personal and22episodes unmodified

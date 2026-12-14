@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/proverka/admission543.py", line 19, in <module>
+    episodes=int((d.loc[(branch,h),'episodes']>=22).sum())
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1185, in __getitem__
+    return self._getitem_tuple(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1369, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1042, in _getitem_lowerdim
+    return self._getitem_nested_tuple(tup)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1154, in _getitem_nested_tuple
+    obj = getattr(obj, self.name)._getitem_axis(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1432, in _getitem_axis
+    return self._get_label(key, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexing.py", line 1382, in _get_label
+    return self.obj.xs(label, axis=axis)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/generic.py", line 4315, in xs
+    loc, new_index = index._get_loc_level(key, level=0)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3248, in _get_loc_level
+    indexer = self.get_loc(key)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/pandas/core/indexes/multi.py", line 3104, in get_loc
+    warnings.warn(
+pandas.errors.PerformanceWarning: indexing past lexsort depth may impact performance.

@@ -1,0 +1,10 @@
+test_cold_constant_and_zero (__main__.Checks) ... ok
+test_date_and_episode_weights (__main__.Checks) ... ok
+test_derivatives (__main__.Checks) ... ok
+test_episode_window_and_future (__main__.Checks) ... ok
+test_scale_invariance (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.257s
+
+OK
