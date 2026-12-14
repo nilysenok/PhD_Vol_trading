@@ -1,0 +1,23 @@
+test_cut (test_krug531.Tests) ... ok
+test_end (test_krug531.Tests) ... ok
+test_missing (test_krug531.Tests) ... ok
+test_naive (test_krug531.Tests) ... ok
+test_ridge (test_krug531.Tests) ... ok
+test_strict (test_krug531.Tests) ... ok
+test_adjacent (test_krug530.Checks) ... ok
+test_calendar (test_krug530.Checks) ... ok
+test_constant (test_krug530.Checks) ... ok
+test_cut (test_krug530.Checks) ... ok
+test_root (test_krug530.Checks) ... ok
+test_transport (test_krug530.Checks) ... ok
+test_common (test_krug528.Tests) ... ok
+test_cut (test_krug528.Tests) ... ok
+test_empty (test_krug528.Tests) ... ok
+test_penalty (test_krug528.Tests) ... ok
+test_shares (test_krug528.Tests) ... ok
+test_unbalanced (test_krug528.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.933s
+
+OK

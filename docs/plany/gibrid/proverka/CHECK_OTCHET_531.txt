@@ -1,0 +1,6 @@
+full 22 1.644032590564226e-05
+full 63 2.915973542738648e-05
+T2019 22 6.045903007900755e-06
+T2019 63 2.375451479968982e-05
+PASS annual gaps and H530_P22 comparisons
+PASS groups, D0 and DM arithmetic. Global totals separate.
