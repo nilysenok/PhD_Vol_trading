@@ -1,0 +1,17 @@
+.......................................C114_BOTH_POSITIVE_PASS
+................C114_BOTH_CASH_PASS
+................................
+============================= slowest 12 durations =============================
+14.20s setup    tests/diap/test_c114_pipeline.py::test_generated_both[False]
+12.75s setup    tests/diap/test_c114_pipeline.py::test_generated_both[True]
+5.57s call     tests/diap/test_c114_pipeline.py::test_saved_only_no_source_or_execution_or_book[False]
+4.98s call     tests/diap/test_c114_pipeline.py::test_saved_only_no_source_or_execution_or_book[True]
+2.05s call     tests/diap/test_c114_pipeline.py::test_equal_peer_balance_not_majority_and_own_price_excluded[c114_independent_pipeline]
+2.04s call     tests/diap/test_c114_pipeline.py::test_ticker_permutation_and_future_valid_edit_preserves_past[c114_independent_pipeline]
+2.04s call     tests/diap/test_c114_pipeline.py::test_h40_session_hole_and_h20_not_retimed[c114_independent_pipeline]
+1.96s call     tests/diap/test_c114_pipeline.py::test_clock_boundaries_futurebar_v0_and_latefill[c114_independent_pipeline]
+1.92s call     tests/diap/test_c114_pipeline.py::test_v0_actual_open_gap_div_and_no_replacement[c114_independent_pipeline]
+1.67s call     tests/diap/test_c114_pipeline.py::test_known_native_events_exact_B0_and_schema[2-S6]
+1.66s call     tests/diap/test_c114_pipeline.py::test_known_native_events_exact_B0_and_schema[1-S5]
+1.66s call     tests/diap/test_c114_pipeline.py::test_known_native_events_exact_B0_and_schema[3-S6]
+87 passed in 82.52s (0:01:22)
