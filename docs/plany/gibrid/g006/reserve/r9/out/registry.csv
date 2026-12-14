@@ -1,0 +1,4 @@
+id,decoder,h,period,attempts,pairs,bounds,aux_bc,diagnostic_numbers,full,forecast
+R9.1,index,22,T2019,1,1,4,4,8,0,0
+R9.2,rank,22,T2019,1,1,4,4,8,0,0
+R9.3,grid,22,T2019,1,1,4,4,8,0,0

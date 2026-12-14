@@ -1,0 +1,26 @@
+PASS 1053 x 4284 sorted keys, R1 roster and SHA chain
+index all s max 0.0
+index all q max 1.942890293094024e-16
+index all loga max 1.4210854715202004e-14
+index all max_lhs max 4.440892098500626e-16
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r9/compare.py", line 89, in <module>
+    if __name__=='__main__':main()
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r9/compare.py", line 77, in main
+    same(best_l,tt.loc[step,'lower'])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/r9/compare.py", line 34, in same
+    np.testing.assert_allclose(a,b,rtol=0,atol=2e-11)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/nilysenok/Library/Python/3.9/lib/python/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=0, atol=2e-11
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 0.01724437
+Max relative difference among violations: 0.47256143
+ ACTUAL: array(0.053736)
+ DESIRED: array(0.036491)

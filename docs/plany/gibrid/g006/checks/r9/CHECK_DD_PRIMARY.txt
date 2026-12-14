@@ -1,0 +1,12 @@
+PASS two-double probes against Decimal and symmetric channel
+PASS 1053 x 4284 sorted keys, R1 roster and SHA chain
+{'decoder': 'index', 'mode': 'all', 'step': 20, 's': np.float64(3.2500152587890625), 'loss': np.float64(0.3073876360220469), 'info': np.float64(0.09951042173441663), 'dual': np.float64(0.08948435672753474), 'max_lhs': np.float64(0.9999999993068523)}
+{'decoder': 'index', 'mode': 'ticker', 'step': 20, 's': np.float64(2.0000152587890625), 'loss': np.float64(0.3078067305764466), 'info': np.float64(0.03399875313700909), 'dual': np.float64(0.027935414193660746), 'max_lhs': np.float64(0.9999999993068533)}
+{'decoder': 'rank', 'mode': 'all', 'step': 7, 's': np.float64(2.375), 'loss': np.float64(0.30979018098523203), 'info': np.float64(0.0888340401166595), 'dual': np.float64(0.08542747719504051), 'max_lhs': np.float64(0.9999999993068545)}
+{'decoder': 'rank', 'mode': 'all', 'step': 20, 's': np.float64(2.3749847412109375), 'loss': np.float64(0.31051234532975724), 'info': np.float64(0.08648503413744132), 'dual': np.float64(0.08601452083617833), 'max_lhs': np.float64(0.9999999993068558)}
+{'decoder': 'rank', 'mode': 'ticker', 'step': 20, 's': np.float64(2.1836090087890625), 'loss': np.float64(0.30988500706373506), 'info': np.float64(0.06515344223566664), 'dual': np.float64(0.06272867325390741), 'max_lhs': np.float64(0.9999999993068537)}
+{'decoder': 'grid', 'mode': 'all', 'step': 7, 's': np.float64(2.125), 'loss': np.float64(0.3095437897720275), 'info': np.float64(0.09457111101073287), 'dual': np.float64(0.08894043512231986), 'max_lhs': np.float64(0.9999999993068537)}
+{'decoder': 'grid', 'mode': 'all', 'step': 20, 's': np.float64(2.1249847412109375), 'loss': np.float64(0.3119093483773958), 'info': np.float64(0.08725303329228425), 'dual': np.float64(0.09001297471577274), 'max_lhs': np.float64(0.9999999993068532)}
+{'decoder': 'grid', 'mode': 'ticker', 'step': 8, 's': np.float64(2.0625), 'loss': np.float64(0.30939165170920774), 'info': np.float64(0.07588334876787238), 'dual': np.float64(0.0691082846325437), 'max_lhs': np.float64(0.9999999993068539)}
+{'decoder': 'grid', 'mode': 'ticker', 'step': 20, 's': np.float64(2.0624847412109375), 'loss': np.float64(0.31146884880669307), 'info': np.float64(0.06941616866380868), 'dual': np.float64(0.07005531515546826), 'max_lhs': np.float64(0.9999999993068536)}
+PASS primary 9 extremal certificates

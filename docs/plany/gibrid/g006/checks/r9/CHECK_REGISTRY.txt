@@ -1,0 +1,7 @@
+PASS 1053 inputs, 17x252, three diagnostic attempts, 3 T2019 pairs, 24 numbers and zero full
+s 0.0
+loss 1.1102230246251565e-16
+info 0.0
+dual 2.220446049250313e-16
+max_lhs 0.0
+PASS 9 extrema and limits

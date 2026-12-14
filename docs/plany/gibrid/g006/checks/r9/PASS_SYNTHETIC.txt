@@ -1,0 +1,2 @@
+PASS BSC, duplicates, zero-width, true tie, row permutation, grouped common budget, boundaries, all dual columns
+PASS R9 synthetic
