@@ -231,7 +231,12 @@ class Budget:
                and path.parent.resolve(strict=True)==path.parent,'Invalid prefix path')
         raw = b'' if boot and not os.path.lexists(path) else checked_bytes(path)
         ensure(digest(raw)==record['prefix_sha256'],'Unbound prefix')
-        entries = [parse_entry(line) for line in raw.splitlines()]
+        entries = [parse_entry(line) for line in raw.split(b'\n')[:-1]]
+        if raw and not raw.endswith(b'\n'):
+            try:
+                entries.append(parse_entry(raw.split(b'\n')[-1]))
+            except (ValueError,UnicodeDecodeError):
+                pass
         hits = [e for e in entries if e.get('attempt_id')==record['attempt_id'] or boot]
         ensure(not any(e.get('status') in ('ERROR','SUCCESS','INTERRUPTED','NOT_RUN') for e in hits),
                'Terminal already exists')
@@ -243,11 +248,15 @@ class Budget:
                and all(hits[0].get(k)==record[k] for k in ('run_id','provenance_sha256'))
                and hits[0].get('role',record['role'])==record['role']),'Missing matching START')
 
+    def _prefix(self):
+        items = [(str(p.relative_to(self.root)),v[1],v[2]) for p,v in self._tree().items() if p!=self.slot]
+        return digest(json.dumps(sorted(items),separators=(',',':')).encode())
+
     def emergency(self,record):
         ensure(not self.used and not self.busy,'Already consumed')
         self._validate(record)
         ensure(self.read_emergency() is None,'Dirty slot')
-        body = json.dumps(record,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+        body = json.dumps(dict(event=record,tree=self._prefix()),sort_keys=True,separators=(',',':'),allow_nan=False).encode()
         ensure(len(body)+72<=SLOT,'Record too large')
         data = (len(body).to_bytes(8,'big')+body).ljust(SLOT-64,b'\0')
         data += digest(data).encode()
@@ -273,7 +282,9 @@ class Budget:
         ensure(len(raw)==SLOT and raw[-64:]==digest(raw[:-64]).encode(),'Torn record')
         n = int.from_bytes(raw[:8],'big')
         ensure(0<n<=SLOT-72 and not any(raw[n+8:-64]),'Wrong slot length')
-        record = parse_entry(raw[8:n+8])
+        envelope = parse_entry(raw[8:n+8])
+        ensure(set(envelope)=={'event','tree'} and envelope['tree']==self._prefix(),'Evidence prefix changed')
+        record = envelope['event']
         self._validate(record)
         return record
 
