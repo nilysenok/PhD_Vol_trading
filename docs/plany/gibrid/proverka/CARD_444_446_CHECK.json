@@ -1,0 +1,7 @@
+{
+  "commit": "3c2b243249f6bdf01687e825d8f27f6e8edcd787",
+  "path": "docs/plany/gibrid/kartochki/K447_449_krugi444_446.md",
+  "sha256": "6c1d764ef8b99a8ac208ec8120288ca5d832c01a301a8054292af6ef86e3c633",
+  "tests": "6PASS before evaluation",
+  "zero_control": "Either side with zero control norm => all three channels zero, confirmed by root before evaluation"
+}

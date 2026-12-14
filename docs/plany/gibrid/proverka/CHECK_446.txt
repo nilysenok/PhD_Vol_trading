@@ -1,0 +1,21 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 446 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS 446 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS 446 extended 1
+PASS 446 full 5
+PASS 446 T2019 5
+PASS 446 extended 5
+PASS 446 full 22
+PASS 446 T2019 22
+PASS 446 extended 22
+446 36 registered metrics; 18 opening rows: PASS
+446 12784731 comparisons; max 6.106226635438361e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+446 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+446 h1 RMSE compared with all3 original108 rows on identical keys PASS
+446 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+446 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+446 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+446 CHANNELS: mean|x|,mean|x*b| before clipping,all3h PASS
+PASS CONTRAST 444 minus control, all36 registered rows 446
