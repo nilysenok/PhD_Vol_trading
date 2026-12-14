@@ -1,0 +1,4 @@
+PASS 9 rule flags; 81 loss/goal/delta/status rows; 135 DM/Holm cells; cumulative counters; three-rule oracle interpretation
+oracle 0.0005558821511683788 distance 0.08145137379238637 attempts 20097 openings (1766, 1705, 5300, 5118) no new forecasts or scores
+PASS all nine h22 T2019 improve baseline; all full goals; registered P22 oracle/correlation/counts; tables<=60
+PASS declared stock-normalization interpretation:477>474 and479>478, T2019h22 all3k; no new forecasts or cuts

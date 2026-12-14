@@ -1,0 +1,54 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 477 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS 477 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS 477 extended 1
+PASS 477 full 5
+PASS 477 T2019 5
+PASS 477 extended 5
+PASS 477 full 22
+PASS 477 T2019 22
+PASS 477 extended 22
+477 36 registered metrics; 18 opening rows: PASS
+477 12784731 comparisons; max 1.5543122344752192e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+477 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+477 h1 RMSE compared with all3 original108 rows on identical keys PASS
+477 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+477 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+477 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 477
+PASS 478 full 1
+PASS 478 T2019 1
+PASS 478 extended 1
+PASS 478 full 5
+PASS 478 T2019 5
+PASS 478 extended 5
+PASS 478 full 22
+PASS 478 T2019 22
+PASS 478 extended 22
+478 36 registered metrics; 18 opening rows: PASS
+478 12784731 comparisons; max 1.6653345369377348e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+478 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+478 h1 RMSE compared with all3 original108 rows on identical keys PASS
+478 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+478 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+478 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 478
+PASS 479 full 1
+PASS 479 T2019 1
+PASS 479 extended 1
+PASS 479 full 5
+PASS 479 T2019 5
+PASS 479 extended 5
+PASS 479 full 22
+PASS 479 T2019 22
+PASS 479 extended 22
+479 36 registered metrics; 18 opening rows: PASS
+479 12784731 comparisons; max 1.3322676295501878e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+479 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+479 h1 RMSE compared with all3 original108 rows on identical keys PASS
+479 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+479 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+479 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS 479
