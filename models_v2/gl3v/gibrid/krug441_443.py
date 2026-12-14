@@ -19,7 +19,7 @@ def project(data,n):
         return np.empty((0,3))
     v = np.lib.stride_tricks.sliding_window_view(data,64,axis=0)
     # U, C, B, Y against A. Only the first 63 dates fit the projection.
-    a = v[:,4:5]
+    a = v[:,[4,4,4,5]] if data.shape[1]==6 else v[:,4:5]
     factors = v[:,:4]
     den = (a[:,:,:63]**2).sum(2)
     num = (a[:,:,:63]*factors[:,:,:63]).sum(2)
@@ -30,7 +30,7 @@ def project(data,n):
     xy = (x[:,:,:63]*y[:,:,:63]).sum(2)
     sx = np.sqrt(xx/63)
     sy = np.sqrt((y[:,:,:63]**2).mean(2))
-    valid = (den>0)&(sx>0)&(sy>0)
+    valid = (den>0).all(axis=1,keepdims=True)&(sx>0)&(sy>0)
     beta = np.divide(xy,xx,out=np.zeros_like(xx),where=valid)
     f = beta*x[:,:,63]
     if n==441:
@@ -46,7 +46,7 @@ def project(data,n):
 
 
 @lru_cache(None)
-def table(period,n):
+def aligned(period):
     r = bars(ENDS[period])
     days = r.index.normalize()
     if not ((r.index-days).total_seconds()/60).isin(np.arange(600,1101,10)).all():
@@ -58,7 +58,15 @@ def table(period,n):
     result = {}
     for ticker in y:
         d = common.join(y[ticker].rename('Y')).dropna().sort_index()
-        mat = d[['U','C','B','Y','A']].to_numpy()
+        result[ticker] = d[['U','C','B','Y','A']]
+    return result
+
+
+@lru_cache(None)
+def table(period,n):
+    result = {}
+    for ticker,d in aligned(period).items():
+        mat = d.to_numpy()
         result[ticker] = pd.DataFrame(project(mat,n),index=d.index[63:])
     return result
 
