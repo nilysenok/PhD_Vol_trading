@@ -62,7 +62,7 @@ def run(n,check,rules,calculate,note,selected=None):
                 if check:
                     pd.testing.assert_frame_equal(pd.read_parquet(dest),p,check_exact=True)
                 else:
-                    p.to_parquet(dest,index=False)
+                    p.to_parquet(dest,index=False,compression='zstd' if n>=438 else 'snappy')
                 evaluate(p,name,h,period,rows)
     result = tables(rows)
     result.update(register(n,result["REZ"],note) if selected is None else registry(n,selected,result["REZ"]))
