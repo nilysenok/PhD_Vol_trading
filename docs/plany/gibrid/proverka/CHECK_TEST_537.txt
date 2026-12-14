@@ -1,0 +1,27 @@
+test_axis (test_krug537.Tests) ... ok
+test_current (test_krug537.Tests) ... ok
+test_cut (test_krug537.Tests) ... ok
+test_direct (test_krug537.Tests) ... ok
+test_signs (test_krug537.Tests) ... ok
+test_control (test_krug535.Checks) ... ok
+test_gaps (test_krug535.Checks) ... ok
+test_prices (test_krug535.Checks) ... ok
+test_query (test_krug535.Checks) ... ok
+test_strict (test_krug535.Checks) ... ok
+test_adjacent (test_krug530.Checks) ... ok
+test_calendar (test_krug530.Checks) ... ok
+test_constant (test_krug530.Checks) ... ok
+test_cut (test_krug530.Checks) ... ok
+test_root (test_krug530.Checks) ... ok
+test_transport (test_krug530.Checks) ... ok
+test_common (test_krug528.Tests) ... ok
+test_cut (test_krug528.Tests) ... ok
+test_empty (test_krug528.Tests) ... ok
+test_penalty (test_krug528.Tests) ... ok
+test_shares (test_krug528.Tests) ... ok
+test_unbalanced (test_krug528.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.999s
+
+OK

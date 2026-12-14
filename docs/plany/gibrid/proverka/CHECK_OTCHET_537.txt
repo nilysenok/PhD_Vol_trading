@@ -1,0 +1,6 @@
+full h5 gain 0.0001530204773201871
+T2019 h5 gain 0.0007140720675163359
+full_bez2022 h5 gain 2.7959227312190915e-05
+PASS annual gaps and H530_P22 comparisons
+PASS groups, D0 and DM arithmetic. Global totals separate.
+PASS additional RMSE, MAE and shock margins
