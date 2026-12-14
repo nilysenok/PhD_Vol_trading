@@ -46,3 +46,40 @@ def r57(f,case):
                 n+=1
         pos[t]=v
     return pos,dict(n=n,same=same,miss=miss)
+
+def r58(f,case):
+    w=f.seat.astype(float)
+    n=0
+    for i in np.flatnonzero(f.reset&f.row):
+        month=f.start==i
+        sel=[k for k in f.rank[i-1].argsort() if f.seat[i,k]]
+        if case=='B':
+            if len(sel)<2 or i<64 or not f.fresh[i-64:i].all():continue
+            r=np.diff(np.log(f.close[i-64:i]),axis=0)
+            if np.max(abs(r))>np.log(2):continue
+            z=np.array([(r[:,j]>np.median(np.delete(r,j,axis=1),axis=1)).mean() for j in sel])
+            if z.max()>.5>z.min():
+                w[month,sel[z.argmax()]]=1.5
+                w[month,sel[z.argmin()]]=.5
+                n+=1
+            continue
+        for j in sel:
+            b=f.m.bars['D'][T[j]]
+            k=np.searchsorted(b.cal,i)
+            if k<64:continue
+            r=np.diff(np.log(b.c[k-64:k]))
+            if np.max(abs(r))>np.log(2):continue
+            if case=='A':
+                if r.sum()-max(0,r.max())<=f.rf[b.cal[k-1]]-f.rf[b.cal[k-64]]:
+                    w[month,j]=.5
+                    n+=1
+            else:
+                assert case=='C'
+                if np.log(b.c[k-63:k]/b.o[k-63:k]).sum()<=0:
+                    n+=1
+                    for day in np.flatnonzero(month):
+                        w[day,j]=0
+                        if f.fresh[day,j]:
+                            l=np.searchsorted(b.cal,day)
+                            if b.c[l]>max(b.o[l],b.c[k-1]):break
+    return apply_days(f,w),dict(events=n)
