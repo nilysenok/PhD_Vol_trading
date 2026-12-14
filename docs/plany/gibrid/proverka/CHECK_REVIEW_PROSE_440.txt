@@ -1,0 +1,5 @@
+PASS registered prose arithmetic 1
+PASS registered prose arithmetic 5
+PASS registered prose arithmetic 22
+PASS P22 scope: 438 disabled; 440 h22 worse; oracle and gap existing values
+No forecasts, extra cuts, new metrics, or new source facts calculated

@@ -1,0 +1,1 @@
+{"precision": 60, "inputs": "Decimal.from_float on exact stored binary RV,F0,F1; exact log and exp", "checked_rows": 2256129, "direct_tolerance_failures": 2, "rtol": 1e-12, "atol": 1e-14, "expanded_all_pass": true}

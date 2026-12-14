@@ -1,0 +1,51 @@
+PASS 438 full 1
+PASS 438 T2019 1
+PASS 438 extended 1
+PASS 438 full 5
+PASS 438 T2019 5
+PASS 438 extended 5
+PASS 438 full 22
+PASS 438 T2019 22
+PASS 438 extended 22
+438 36 registered metrics; 18 opening rows: PASS
+438 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+438 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+438 h1 RMSE compared with all3 original108 rows on identical keys PASS
+438 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+438 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+438 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+438 CHANNELS: mean|x|, mean|a*x| all3h PASS
+PASS 439 full 1
+PASS 439 T2019 1
+PASS 439 extended 1
+PASS 439 full 5
+PASS 439 T2019 5
+PASS 439 extended 5
+PASS 439 full 22
+PASS 439 T2019 22
+PASS 439 extended 22
+439 36 registered metrics; 18 opening rows: PASS
+439 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+439 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+439 h1 RMSE compared with all3 original108 rows on identical keys PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 CHANNELS: mean|x|, mean|a*x| all3h PASS
+PASS 440 full 1
+PASS 440 T2019 1
+PASS 440 extended 1
+PASS 440 full 5
+PASS 440 T2019 5
+PASS 440 extended 5
+PASS 440 full 22
+PASS 440 T2019 22
+PASS 440 extended 22
+440 36 registered metrics; 18 opening rows: PASS
+440 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+440 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+440 h1 RMSE compared with all3 original108 rows on identical keys PASS
+440 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+440 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+440 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+440 CHANNELS: mean|x|, mean|a*x| all3h PASS

@@ -1,0 +1,44 @@
+PASS Decimal60 personal history full 1 P5
+PASS Decimal60 personal history full 1 P22
+PASS Decimal60 personal history full 1 P63
+PASS 439 full 1
+PASS Decimal60 personal history T2019 1 P5
+PASS Decimal60 personal history T2019 1 P22
+PASS Decimal60 personal history T2019 1 P63
+PASS 439 T2019 1
+PASS Decimal60 personal history extended 1 P5
+PASS Decimal60 personal history extended 1 P22
+PASS Decimal60 personal history extended 1 P63
+PASS 439 extended 1
+PASS Decimal60 personal history full 5 P5
+PASS Decimal60 personal history full 5 P22
+PASS Decimal60 personal history full 5 P63
+PASS 439 full 5
+PASS Decimal60 personal history T2019 5 P5
+PASS Decimal60 personal history T2019 5 P22
+PASS Decimal60 personal history T2019 5 P63
+PASS 439 T2019 5
+PASS Decimal60 personal history extended 5 P5
+PASS Decimal60 personal history extended 5 P22
+PASS Decimal60 personal history extended 5 P63
+PASS 439 extended 5
+PASS Decimal60 personal history full 22 P5
+PASS Decimal60 personal history full 22 P22
+PASS Decimal60 personal history full 22 P63
+PASS 439 full 22
+PASS Decimal60 personal history T2019 22 P5
+PASS Decimal60 personal history T2019 22 P22
+PASS Decimal60 personal history T2019 22 P63
+PASS 439 T2019 22
+PASS Decimal60 personal history extended 22 P5
+PASS Decimal60 personal history extended 22 P22
+PASS Decimal60 personal history extended 22 P63
+PASS 439 extended 22
+439 36 registered metrics; 18 opening rows: PASS
+439 12784731 comparisons; max 0.0 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+439 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+439 h1 RMSE compared with all3 original108 rows on identical keys PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+439 CHANNELS: mean|x|, mean|a*x| all3h PASS
