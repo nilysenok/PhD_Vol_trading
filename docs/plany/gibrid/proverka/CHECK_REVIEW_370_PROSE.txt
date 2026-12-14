@@ -1,0 +1,5 @@
+PASS prose 1 within-date share and ideal paper-scale residual
+PASS prose 5 within-date share and ideal paper-scale residual
+PASS prose 22 within-date share and ideal paper-scale residual
+PASS h22 isolated-large-error residual and existing confirmation-channel text
+No forecasts or new evaluation metrics calculated; literature claims not checked
