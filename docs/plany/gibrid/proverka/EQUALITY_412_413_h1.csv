@@ -1,0 +1,10 @@
+period,rule,rows,exact
+full,P5,39488,True
+full,P22,39488,True
+full,P63,39488,True
+T2019,P5,4284,True
+T2019,P22,4284,True
+T2019,P63,4284,True
+extended,P5,39930,True
+extended,P22,39930,True
+extended,P63,39930,True
