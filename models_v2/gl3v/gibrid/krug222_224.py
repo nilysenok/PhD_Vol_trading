@@ -6,7 +6,7 @@ from .krug159_161 import source,warmup,run,K
 from .krug186_188 import apply
 
 
-def relative(p,n):
+def relative(p,n,queries=None):
     u = p.assign(u=p.rv/p.H152_P22).pivot(index='tp',columns='ticker',values='u').dropna().sort_index()
     if u.shape[1]!=17 or not p.tp.gt(p.date).all():
         raise ValueError('Вселенная или порядок дат')
@@ -18,6 +18,10 @@ def relative(p,n):
         a = u.to_numpy()
         others = np.column_stack([np.median(np.delete(a,i,axis=1),axis=1) for i in range(17)])
         r = a/others
+    if queries is not None:
+        p = queries
+        if not p.ticker.isin(u.columns).all():
+            raise ValueError('Нет истории бумаги')
     pos = u.index.searchsorted(p.date,side='left')
     col = u.columns.get_indexer(p.ticker)
     s = np.vstack([np.zeros(17),np.cumsum(r.clip(.25,4.),axis=0)])
