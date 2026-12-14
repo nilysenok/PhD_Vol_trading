@@ -1,0 +1,7 @@
+nomer,krug,pravilo,vid,period,gorizont,nakop_pary_full,nakop_pary_T2019,nakop_chisla_full,nakop_chisla_T2019
+1,78,H78_V,основное,full,1,1,0,1,0
+2,78,H78_V,основное,full,5,1,0,2,0
+3,78,H78_V,основное,full,22,1,0,3,0
+4,78,H78_V,основное,T2019,1,1,1,3,1
+5,78,H78_V,основное,T2019,5,1,1,3,2
+6,78,H78_V,основное,T2019,22,1,1,3,3
