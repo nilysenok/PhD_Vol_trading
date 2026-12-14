@@ -1,0 +1,48 @@
+PASS 159 full 1
+PASS 159 T2019 1
+PASS 159 extended 1
+PASS 159 full 5
+PASS 159 T2019 5
+PASS 159 extended 5
+PASS 159 full 22
+PASS 159 T2019 22
+PASS 159 extended 22
+159 36 registered metrics; 18 opening rows: PASS
+159 7520430 comparisons; max 5.245803791353865e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+159 h1 RMSE compared with all3 original108 rows on identical keys PASS
+159 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+159 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+159 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 160 full 1
+PASS 160 T2019 1
+PASS 160 extended 1
+PASS 160 full 5
+PASS 160 T2019 5
+PASS 160 extended 5
+PASS 160 full 22
+PASS 160 T2019 22
+PASS 160 extended 22
+160 36 registered metrics; 18 opening rows: PASS
+160 7520430 comparisons; max 3.9968028886505635e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+160 h1 RMSE compared with all3 original108 rows on identical keys PASS
+160 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+160 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+160 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 161 full 1
+PASS 161 T2019 1
+PASS 161 extended 1
+PASS 161 full 5
+PASS 161 T2019 5
+PASS 161 extended 5
+PASS 161 full 22
+PASS 161 T2019 22
+PASS 161 extended 22
+161 36 registered metrics; 18 opening rows: PASS
+161 7520430 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+161 h1 RMSE compared with all3 original108 rows on identical keys PASS
+161 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+161 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+161 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+159 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+160 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+161 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
