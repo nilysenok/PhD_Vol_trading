@@ -33,13 +33,17 @@ def sums(values):
 
 @lru_cache(None)
 def indicators(period,n):
+    return indicators_until(ENDS[period],n)
+
+
+def indicators_until(end,n):
     data = {}
-    for ticker in sorted(source(ENDS[period]).ticker.unique()):
+    for ticker in sorted(source(end).ticker.unique()):
         path = DIR/f'{ticker}.parquet'
         if not path.resolve().is_relative_to(XG.resolve()):
             raise ValueError(path)
         bars = pd.read_parquet(path,filters=[('timestamp','>=',pd.Timestamp('2014-01-01')),
-               ('timestamp','<',pd.Timestamp(ENDS[period])+pd.Timedelta(days=1))],
+               ('timestamp','<',pd.Timestamp(end)+pd.Timedelta(days=1))],
                columns=['timestamp','open','close','high','low'])
         data[ticker] = clean(bars)['sq' if n==111 else 'r']
     matrix = pd.concat(data,axis=1).sort_index()

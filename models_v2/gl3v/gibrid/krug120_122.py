@@ -16,14 +16,18 @@ SPANS = {1:(1,5,22),5:(5,22,63),22:WINDOWS}
 
 @lru_cache(None)
 def history(period,n):
-    raw = source(ENDS[period])
+    return history_until(ENDS[period],n)
+
+
+def history_until(end,n):
+    raw = source(end)
     series = {}
     for ticker,frame in raw.groupby('ticker'):
         path = DIR/f'{ticker}.parquet'
         if not path.resolve().is_relative_to(XG.resolve()):
             raise ValueError(path)
         bars = pd.read_parquet(path,filters=[('timestamp','>=',pd.Timestamp('2014-01-01')),
-               ('timestamp','<',pd.Timestamp(ENDS[period])+pd.Timedelta(days=1))],
+               ('timestamp','<',pd.Timestamp(end)+pd.Timedelta(days=1))],
                columns=['timestamp','open','close','high','low'])
         x = clean(bars)
         j = {120:x.r**2,121:x.sq,122:2*np.log(2)*x.sq-(2*np.log(2)-1)*x.r**2}[n]

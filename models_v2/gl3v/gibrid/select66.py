@@ -59,17 +59,17 @@ def signal(p,model):
     return p.B*np.exp(np.einsum('ij,j->i',matrix(p,model),model['beta']))
 
 
-def selection(n, period):
+def selection(n, period, features=FEATURES, build=training):
     year = 2016 if period=='full' else 2018
-    totals = dict.fromkeys(FEATURES[n],0.)
+    totals = dict.fromkeys(features[n],0.)
     fitted, records, frames = {}, [], {}
     for h in HS:
-        p = training(f'{year}-12-31',h)
+        p = build(f'{year}-12-31',h)
         tr, va = p[p.tp.dt.year<year], p[p.tp.dt.year==year]
         if tr.ticker.nunique()!=17 or va.ticker.nunique()!=17:
             raise ValueError('Неполный набор бумаг')
         frames[h] = p
-        for spec, extra in FEATURES[n].items():
+        for spec, extra in features[n].items():
             m = fit(tr,extra)
             fitted[h,spec] = m
             ratio = va.y/signal(va,m)
@@ -79,7 +79,7 @@ def selection(n, period):
     if not np.isfinite(list(totals.values())).all():
         raise ValueError('Неопределённая валидационная оценка')
     winner = next(k for k in totals if totals[k] <= min(totals.values())+1e-10)
-    coefficients = {str(h):fit(frames[h],FEATURES[n][winner]) if period=='full'
+    coefficients = {str(h):fit(frames[h],features[n][winner]) if period=='full'
                     else fitted[h,winner] for h in HS}
     return dict(validation_year=year,totals=totals,chosen=winner,validation=records,models=coefficients)
 
