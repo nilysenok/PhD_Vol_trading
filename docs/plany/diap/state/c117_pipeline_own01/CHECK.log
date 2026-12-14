@@ -1,0 +1,17 @@
+.......................................................................C117_BOTH_POSITIVE_PASS
+...................C117_BOTH_CASH_PASS
+................................
+============================= slowest 12 durations =============================
+15.17s setup    tests/diap/test_c117_pipeline.py::test_generated_both[False]
+11.29s setup    tests/diap/test_c117_pipeline.py::test_generated_both[True]
+5.52s call     tests/diap/test_c117_pipeline.py::test_saved_only_no_source_or_execution_or_book[False]
+4.69s call     tests/diap/test_c117_pipeline.py::test_saved_only_no_source_or_execution_or_book[True]
+1.99s call     tests/diap/test_c117_pipeline.py::test_source_and_evening_future_valid_edit_preserves_past[c117_independent_pipeline]
+1.54s call     tests/diap/test_c117_pipeline.py::test_v0_actual_open_gap_div_and_no_fee[c117_independent_pipeline]
+1.54s call     tests/diap/test_c117_pipeline.py::test_source_and_evening_future_valid_edit_preserves_past[c117_pipeline]
+1.43s call     tests/diap/test_c117_pipeline.py::test_genuine_all_six_native_evening_book_parity[1-S5]
+1.38s call     tests/diap/test_c117_pipeline.py::test_v0_actual_open_gap_div_and_no_fee[c117_pipeline]
+1.34s call     tests/diap/test_c117_pipeline.py::test_genuine_all_six_native_evening_book_parity[2-S5]
+1.33s call     tests/diap/test_c117_pipeline.py::test_genuine_all_six_native_evening_book_parity[1-S6]
+1.33s call     tests/diap/test_c117_pipeline.py::test_genuine_all_six_native_evening_book_parity[3-S5]
+122 passed in 72.91s (0:01:12)
