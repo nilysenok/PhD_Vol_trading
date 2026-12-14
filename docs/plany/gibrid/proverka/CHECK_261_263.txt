@@ -1,0 +1,19 @@
+PASS independently reviewed DVCA index completeness and HTML hashes 2016–2025: 1482
+261 36 registered metrics; 18 opening rows: PASS
+261 10528602 forecast/input/addition comparisons; maximum 1.1102230246251565e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+261 h1 RMSE compared with all3 original108 rows on identical keys PASS
+261 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+261 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+261 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+262 36 registered metrics; 18 opening rows: PASS
+262 10528602 forecast/input/addition comparisons; maximum 1.1102230246251565e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+262 h1 RMSE compared with all3 original108 rows on identical keys PASS
+262 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+262 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+262 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+263 36 registered metrics; 18 opening rows: PASS
+263 10528602 forecast/input/addition comparisons; maximum 1.1102230246251565e-16 QLIKE/DM/Holm/metrics/coverage: PASS
+263 h1 RMSE compared with all3 original108 rows on identical keys PASS
+263 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+263 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+263 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS

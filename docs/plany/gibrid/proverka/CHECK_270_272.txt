@@ -1,0 +1,49 @@
+PASS independently reviewed DVCA index completeness and HTML hashes 2016–2025: 1482
+PASS 270 full 1
+PASS 270 T2019 1
+PASS 270 extended 1
+PASS 270 full 5
+PASS 270 T2019 5
+PASS 270 extended 5
+PASS 270 full 22
+PASS 270 T2019 22
+PASS 270 extended 22
+270 36 registered metrics; 18 opening rows: PASS
+270 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+270 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+270 h1 RMSE compared with all3 original108 rows on identical keys PASS
+270 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+270 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+270 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 271 full 1
+PASS 271 T2019 1
+PASS 271 extended 1
+PASS 271 full 5
+PASS 271 T2019 5
+PASS 271 extended 5
+PASS 271 full 22
+PASS 271 T2019 22
+PASS 271 extended 22
+271 36 registered metrics; 18 opening rows: PASS
+271 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+271 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+271 h1 RMSE compared with all3 original108 rows on identical keys PASS
+271 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+271 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+271 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 272 full 1
+PASS 272 T2019 1
+PASS 272 extended 1
+PASS 272 full 5
+PASS 272 T2019 5
+PASS 272 extended 5
+PASS 272 full 22
+PASS 272 T2019 22
+PASS 272 extended 22
+272 36 registered metrics; 18 opening rows: PASS
+272 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+272 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+272 h1 RMSE compared with all3 original108 rows on identical keys PASS
+272 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+272 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+272 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS

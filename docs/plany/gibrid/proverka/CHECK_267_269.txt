@@ -1,0 +1,58 @@
+PASS independently reviewed DVCA index completeness and HTML hashes 2016–2025: 1482
+PASS independently reconstructed same-origin Dminus/Dplus full 1
+PASS 267 full 1
+PASS independently reconstructed same-origin Dminus/Dplus T2019 1
+PASS 267 T2019 1
+PASS independently reconstructed same-origin Dminus/Dplus extended 1
+PASS 267 extended 1
+PASS independently reconstructed same-origin Dminus/Dplus full 5
+PASS 267 full 5
+PASS independently reconstructed same-origin Dminus/Dplus T2019 5
+PASS 267 T2019 5
+PASS independently reconstructed same-origin Dminus/Dplus extended 5
+PASS 267 extended 5
+PASS independently reconstructed same-origin Dminus/Dplus full 22
+PASS 267 full 22
+PASS independently reconstructed same-origin Dminus/Dplus T2019 22
+PASS 267 T2019 22
+PASS independently reconstructed same-origin Dminus/Dplus extended 22
+PASS 267 extended 22
+267 36 registered metrics; 18 opening rows: PASS
+267 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+267 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+267 h1 RMSE compared with all3 original108 rows on identical keys PASS
+267 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+267 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+267 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 268 full 1
+PASS 268 T2019 1
+PASS 268 extended 1
+PASS 268 full 5
+PASS 268 T2019 5
+PASS 268 extended 5
+PASS 268 full 22
+PASS 268 T2019 22
+PASS 268 extended 22
+268 36 registered metrics; 18 opening rows: PASS
+268 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+268 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+268 h1 RMSE compared with all3 original108 rows on identical keys PASS
+268 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+268 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+268 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS 269 full 1
+PASS 269 T2019 1
+PASS 269 extended 1
+PASS 269 full 5
+PASS 269 T2019 5
+PASS 269 extended 5
+PASS 269 full 22
+PASS 269 T2019 22
+PASS 269 extended 22
+269 36 registered metrics; 18 opening rows: PASS
+269 9776559 comparisons; max 3.1086244689504383e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+269 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+269 h1 RMSE compared with all3 original108 rows on identical keys PASS
+269 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+269 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+269 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
