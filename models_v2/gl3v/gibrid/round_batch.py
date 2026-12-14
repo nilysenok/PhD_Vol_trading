@@ -10,7 +10,7 @@ from .round_card import card_path
 from .g005_outputs import ROOT,DATA
 
 
-def guard(n,check):
+def guard(n,check,only=None):
     repo = ROOT.parents[2]
     def git(*args):
         return subprocess.check_output(['git',*args],cwd=repo).strip()
@@ -19,14 +19,22 @@ def guard(n,check):
     card = card_path(n)
     if git('show','HEAD:'+str(card.relative_to(repo)))!=card.read_bytes().strip():
         raise ValueError('Карточка не зафиксирована')
+    if only is not None and only not in range(n,n+3):
+        raise ValueError('Круг вне карточки')
+    if n>=312 and not check:
+        if only is None:
+            raise ValueError('Нужен последовательный запуск')
+        f = ROOT/f'deep_{only-1}/ANALIZ.md'
+        if not f.is_file() or not f.read_bytes().strip() or git('show','HEAD:'+str(f.relative_to(repo)))!=f.read_bytes().strip():
+            raise ValueError('Закрепить анализ предыдущего круга')
     if not check:
-        for i in range(n,n+3):
+        for i in ([only] if only is not None else range(n,n+3)):
             if (ROOT/f'krug_{i}/REZ.csv').exists() or any((DATA/f'krug_{i}').glob('*.parquet')):
                 raise FileExistsError(i)
 
 
-def batch(n,check):
-    guard(n,check)
+def batch(n,check,only=None):
+    guard(n,check,only)
     module = importlib.import_module(f'.krug{n}_{n+2}',__package__)
     start = monotonic()
     module.warmup()
@@ -39,6 +47,8 @@ def batch(n,check):
             subprocess.run(cmd+(['--check'] if check else []),check=True)
         subprocess.run([sys.executable,str(ROOT/'proverka/krug36_38_bench_audit.py'),str(i)],check=True)
         print(i,round(monotonic()-start,2),flush=True)
+    if only is not None:
+        return task(only)
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(task,range(n,n+3)))
 
@@ -47,5 +57,6 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('first',type=int)
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--only',type=int)
     args = parser.parse_args()
-    batch(args.first,args.check)
+    batch(args.first,args.check,args.only)
