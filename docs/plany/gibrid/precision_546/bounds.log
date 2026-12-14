@@ -1,0 +1,14 @@
+2016 2015-01-01 00:00:00
+2016 2015-04-01 00:00:00
+2016 2015-07-01 00:00:00
+(219, 5) 0.9999392133472079 0.5470844283205742 0.9310087492736088
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug546_548.py", line 124, in fit
+    result[h,t] = p,width,estimate(w,g.y.to_numpy()[ok]/d[ok])
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug546_548.py", line 99, in estimate
+    pg = residual(reverse,derivatives(x,y,reverse)[0]) if len(y)>=22 else 0.
+  File "<stdin>", line 8, in traced
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug546_548.py", line 18, in derivatives
+    level = r*np.exp(-(x@b))
+RuntimeWarning: divide by zero encountered in matmul
