@@ -1,0 +1,11 @@
+test_calendar (__main__.Tests) ... ok
+test_cold (__main__.Tests) ... ok
+test_cut (__main__.Tests) ... ok
+test_equal (__main__.Tests) ... ok
+test_signals (__main__.Tests) ... ok
+test_zero_and_scale (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.255s
+
+OK

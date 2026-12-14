@@ -1,0 +1,2 @@
+PASS A522, H517 and validation coverage
+PASS groups, D0 and DM arithmetic. Global totals separate.
