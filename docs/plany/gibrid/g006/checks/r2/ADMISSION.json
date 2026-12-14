@@ -1,0 +1,39 @@
+{
+  "status": "PASS_VAL2018_OFFLINE",
+  "card_sha256": "803cdb6344cd1402b5f896519575a25745a2efd524471dd8e474975a4665180b",
+  "card_commit": "b3d7573b296fb6fa35ebba527f118cce8efd869d",
+  "fit_target_bound": "2017-12-31",
+  "fit_bound_basis": "K11 training metadata plus both run_test/split_check source proofs; K14 uses same literal target guard",
+  "architecture_selection_posthoc": true,
+  "scope": "offline val2018 T2019 branch only",
+  "roles": [
+    "val2018"
+  ],
+  "origin_start": "2018-01-01",
+  "origin_end_exclusive": "2019-01-01",
+  "target_start": "2018-01-01",
+  "target_end_exclusive": "2019-01-01",
+  "allowed_projection": [
+    "ticker",
+    "date",
+    "tp",
+    "rv",
+    "f",
+    "step",
+    "rol"
+  ],
+  "expected_valid_rows": {
+    "1": 4301,
+    "5": 4233,
+    "22": 3944
+  },
+  "historical_public_archive_claim": false,
+  "test2019_observation_reads": 0,
+  "full_observation_reads": 0,
+  "performance_calculations": 0,
+  "mutual_synthetic": "own10PASS; reserve comparison68 rows x3 exact actions/forecasts, moments max2.22e-16",
+  "process_owner_instruction": "conditional instruction: after independent synthetic and mutual confirmation, verify R2 val2018",
+  "provenance_manifest_sha256": "7068a446cb1e76322e0e1bcfa82381ee23d489c7f9165e83d587a4f3fdad0bfb",
+  "independent_code_sha256": "b87f5bb2862d99af2818d2837dc873fd98f178f265eab9a39ac0294eb3f9b903",
+  "synthetic_log_sha256": "eab610e3d4107126ec3aad23a178af335b4ac213b05f6ed4ec8444a6af2c0b2a"
+}

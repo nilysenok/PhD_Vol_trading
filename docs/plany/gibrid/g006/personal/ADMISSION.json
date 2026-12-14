@@ -1,0 +1,19 @@
+{
+  "card_commit": "b3d7573b2",
+  "independent_checker": "/root/sources",
+  "status": "synthetics and contract approved before real data",
+  "own_synthetics": "13 PASS; TEST_SYNTHETIC.txt",
+  "independent_synthetics": "15 PASS, confirmed by sources",
+  "root_authorization": "P000 implementation then early calculation after synthetics and independent coordination; sources also confirmed root authorization",
+  "source_bounds": "2014-01-01 <= date/timestamp < 2019-01-01",
+  "approved_at_utc": "2026-12-14T19:39:44.246161+00:00",
+  "sha256": {
+    "P000_PROFILE_CARD.md": "77b6e92b67ac6a8f370fc0525295606e26c09fb283dee831e2d057aacf9061b1",
+    "OUTPUT_CONTRACT.md": "da82515edfac71497fb598ec5595a7c69b16adacda4a6bd144eb989ffc8aa7cc",
+    "OUTPUT_SCHEMA.json": "70018c72fb2701f160831b65e505da27692bad803fd1327aaf523fcddb538767",
+    "FIELD_SPEC.csv": "3aa39576d2d9b300e83ef85ff4d9cd2be9f46ccdc09dbd1a24689967081821fa",
+    "profile_core.py": "058d6599f73211768c60eb5e7d9431fe641f5ddc3734a58818efad1ddaf8e876",
+    "profile_run.py": "e3536d4094556ede04f1ce1ca6ce66bdd44896ead8c16a133601f50f7ef6d568",
+    "test_profile.py": "d1f204709689fb8205f288cd5433a051088e3d396fa7c38fca0300a4a2736fcb"
+  }
+}

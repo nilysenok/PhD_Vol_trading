@@ -1,0 +1,50 @@
+{
+  "card_commit": "b3d7573b2",
+  "card_sha256": "77b6e92b67ac6a8f370fc0525295606e26c09fb283dee831e2d057aacf9061b1",
+  "contract_sha256": "da82515edfac71497fb598ec5595a7c69b16adacda4a6bd144eb989ffc8aa7cc",
+  "field_spec_sha256": "3aa39576d2d9b300e83ef85ff4d9cd2be9f46ccdc09dbd1a24689967081821fa",
+  "code_sha256": {
+    "profile_core.py": "058d6599f73211768c60eb5e7d9431fe641f5ddc3734a58818efad1ddaf8e876",
+    "profile_run.py": "e3536d4094556ede04f1ce1ca6ce66bdd44896ead8c16a133601f50f7ef6d568"
+  },
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "seed": 600000,
+  "bootstrap": 499,
+  "block_length": 22,
+  "source_upper_bound": "2018-12-31",
+  "root_approved": true,
+  "independent_contract": "sources agreement before source reads",
+  "outputs": {
+    "PROFILE": {
+      "rows": 1768,
+      "sha256": "1c5447d1ceb87b5bec7dcaf0eb56443b55e83c8dd73effa1c953a4deb5ed84aa"
+    },
+    "TASK_SUPPORT": {
+      "rows": 204,
+      "sha256": "ea37b20edcc1ee966379c9ca57a1823a9cd53db8337f66b3e34389d5b91eaf3f"
+    },
+    "COVERAGE": {
+      "rows": 68,
+      "sha256": "5eb899c807147c98554e8b604624189fb7f2d437d7650fe73a148a0e69148ce3"
+    },
+    "VALUES_RV": {
+      "rows": 30512,
+      "sha256": "ef2023c3e00ef16a38659ae6e6383697eaab31c7016a58dce02a013bc297efd0"
+    },
+    "VALUES_BARS": {
+      "rows": 30512,
+      "sha256": "75644c0eb43f9db9259fa0a1f38a2398d30cf59fda3aa08c9f5e5673932d2047"
+    },
+    "MARKET_VALUES": {
+      "rows": 29648,
+      "sha256": "9aa5251e3371b25f5afe4238b8ac5cb41bd0eab8f5390b675177d3538564fa5c"
+    },
+    "UNAVAILABLE": {
+      "rows": 816,
+      "sha256": "a12d471099d46522d321d9fc1141ed087d388013907935e50d0f3608d7002020"
+    }
+  }
+}

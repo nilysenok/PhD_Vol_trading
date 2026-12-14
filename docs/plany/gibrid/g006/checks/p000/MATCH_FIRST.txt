@@ -1,0 +1,7 @@
+{'path': 'COVERAGE.csv', 'sha256': '5eb899c807147c98554e8b604624189fb7f2d437d7650fe73a148a0e69148ce3', 'rows': 68, 'keys': 2, 'payload': 1428, 'peak': 0.0}
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/p000/validate.py", line 71, in <module>
+    run(CARD)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/p000/validate.py", line 62, in run
+    assert row['sha256']==meta['outputs'][name]['sha256']
+KeyError: 'INPUT_AUDIT'

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "horizons": 3,
+  "summary_rows": 36,
+  "calibration_rows": 60,
+  "registry_rows": 9,
+  "scalar_comparisons": 843,
+  "maximum_aggregate_difference": 4.440892098500626e-16,
+  "exact_actions": 28254,
+  "full_test2019_openings": 0
+}

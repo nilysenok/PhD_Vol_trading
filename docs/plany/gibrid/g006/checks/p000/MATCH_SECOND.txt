@@ -1,0 +1,14 @@
+{'path': 'COVERAGE.csv', 'sha256': '5eb899c807147c98554e8b604624189fb7f2d437d7650fe73a148a0e69148ce3', 'rows': 68, 'keys': 2, 'payload': 1428, 'peak': 0.0}
+{'path': 'INPUT_AUDIT.csv', 'sha256': '06baa371d0cabfd241c83deb913852bfc3c28f41ce0efa9e00e42d2099d1a88a', 'rows': 136, 'keys': 3, 'payload': 544, 'peak': 0.0}
+{'path': 'MARKET_VALUES.csv', 'sha256': '9aa5251e3371b25f5afe4238b8ac5cb41bd0eab8f5390b675177d3538564fa5c', 'rows': 29648, 'keys': 3, 'payload': 59296, 'peak': np.float64(1.7763568394002505e-15)}
+{'path': 'PROFILE.csv', 'sha256': '1c5447d1ceb87b5bec7dcaf0eb56443b55e83c8dd73effa1c953a4deb5ed84aa', 'rows': 1768, 'keys': 4, 'payload': 15912, 'peak': np.float64(9.769962616701378e-15)}
+{'path': 'TASK_SUPPORT.csv', 'sha256': 'ea37b20edcc1ee966379c9ca57a1823a9cd53db8337f66b3e34389d5b91eaf3f', 'rows': 204, 'keys': 3, 'payload': 1224, 'peak': 0.0}
+{'path': 'UNAVAILABLE.csv', 'sha256': 'a12d471099d46522d321d9fc1141ed087d388013907935e50d0f3608d7002020', 'rows': 816, 'keys': 4, 'payload': 1632, 'peak': 0.0}
+{'path': 'VALUES_BARS.csv', 'sha256': '75644c0eb43f9db9259fa0a1f38a2398d30cf59fda3aa08c9f5e5673932d2047', 'rows': 30512, 'keys': 3, 'payload': 396656, 'peak': np.float64(5.551115123125783e-16)}
+VALUES_RV (PosixPath('/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/personal/VALUES_RV.csv'), [('lag1_y', 68, [(('A', 'AFLT', '2014-06-09'), '-8.136084546246714', np.float64(nan)), (('A', 'ALRS', '2014-06-09'), '-6.800064727490391', np.float64(nan))]), ('lag5_y', 340, [(('A', 'AFLT', '2014-06-09'), '-8.136084546246714', np.float64(nan)), (('A', 'AFLT', '2014-06-10'), '-8.397869710833524', np.float64(nan))]), ('lag22_y', 1496, [(('A', 'AFLT', '2014-06-09'), '-8.136084546246714', np.float64(nan)), (('A', 'AFLT', '2014-06-10'), '-8.397869710833524', np.float64(nan))]), ('lag63_y', 4284, [(('A', 'AFLT', '2014-06-09'), '-8.136084546246714', np.float64(nan)), (('A', 'AFLT', '2014-06-10'), '-8.397869710833524', np.float64(nan))])])
+Traceback (most recent call last):
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/p000/validate.py", line 73, in <module>
+    run(CARD)
+  File "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/checks/p000/validate.py", line 68, in run
+    assert len(records)==len(data)
+AssertionError

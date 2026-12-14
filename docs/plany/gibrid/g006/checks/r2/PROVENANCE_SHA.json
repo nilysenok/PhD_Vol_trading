@@ -1,0 +1,20 @@
+{
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/docs/plany/gibrid/g006/reserve/R2.md": "803cdb6344cd1402b5f896519575a25745a2efd524471dd8e474975a4665180b",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_gibrid/models_v2/gl3v/gibrid/krug36_core.py": "80377ff86f0d06d35464edf6f52142322d385250fa39d0b5d0c824db35afc782",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h1.parquet": "c3b626e2aace7a16da3e2ec1a2645df21e99cdf1e7ecdcaae0f7841059986096",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h22.parquet": "5d04760692f6a3a144ea27cadbf2d69e73cff3d54363663e36a67169f748e20a",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K11.Jl15_T2019_h5.parquet": "943a477d894b4a338f6f015c9d67de9398ffedc09e0df26f8e51762f078bd366",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h1.parquet": "b8b659c39e48bd96dc3c033eeeb9c6e0c84ccdc9a6ed527c6de80e292a5b5ffc",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h22.parquet": "299d60a4f33ab67273ada9da2f724c0970459b2a9a8ab19d8ab958ca7d296041",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/HARJ_K14.L6250.J5-6-8-10-12.W62.U125_T2019_h5.parquet": "ecc0afd418a9aaf5afd48e831b30275785bd85ec90b6e6aa39d51c1c1523b948",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/ITOG2/ryady/README.md": "104855244a09b2a0f476f5ba5f3ebd8d026d08ebca00761867fc20e82ea66d6c",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/docs/plany/harj/POD/K11/T2019.csv#training_metadata_K11.Jl15": "667837c1f25de96043b074766c2340f4bc80c2ca9e3d08dd07306d9e0ec4ae0e",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_centr/ct_dvizhok.py": "2a2609285fd317d6782c3d47f4c149aac0d8129712c6ff966f506ce7e6bde268",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_centr/ct_spec.py": "473234b85aefa4b44cd001e7c1ed1d8eecf4fe8d0698ebbb0392839903db9065",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_k2/defect.py": "c52756934e979ab2d6e58e6483d7af60394e3fd7ecd2aeaf93de64ca7c79227f",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_k3/k3_dvizhok.py": "c938127b7fdb7195fcc72fc9024fc24f0d0b43366348f64e6eb493cfe7e2e337",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_pod/pd_dvizhok.py": "76a4f43909a8f6eceac7f3149717f44422aeb48db8e32873ee4858512baa3ace",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/harj_pod/pd_spec.py": "f5bcc40c4b4fd028d1a43022da6c5a1fd2847dbb15484470facffd3d5cb1b6ab",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_harj/models_v2/gl3v/t1/feat.py": "65b38f816f631383eb7f06873a81f4f1ff1f25bb00d214d707b78aa59fea0ac8",
+  "/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet#2018[ticker,date]": "1ec1ed6f005015161c6ba455838d1242fe88e342c1a3af1cd389152c205999c9"
+}

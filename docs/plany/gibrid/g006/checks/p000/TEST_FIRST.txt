@@ -1,0 +1,21 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________________ test_lag ___________________________________
+
+    def test_lag():
+        ds=pd.to_datetime(['2015-12-29','2015-12-31','2016-01-03','2016-01-04','2016-01-08'])
+        p=pd.DataFrame(dict(date=ds,rv=[1,2,3,0,4]))
+        y=e.log(e.cut(p,'B').rv)
+>       assert np.isnan(e.shift(y,1)).all()
+E       AssertionError: assert np.False_
+E        +  where np.False_ = <built-in method all of numpy.ndarray object at 0x10d602570>()
+E        +    where <built-in method all of numpy.ndarray object at 0x10d602570> = array([ True, False,  True]).all
+E        +      where array([ True, False,  True]) = <ufunc 'isnan'>(array([       nan, 1.09861229,        nan]))
+E        +        where <ufunc 'isnan'> = np.isnan
+E        +        and   array([       nan, 1.09861229,        nan]) = <function shift at 0x10d604160>(array([1.09861229,        nan, 1.38629436]), 1)
+E        +          where <function shift at 0x10d604160> = e.shift
+
+test_early.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED test_early.py::test_lag - AssertionError: assert np.False_
+1 failed, 6 passed in 0.29s
