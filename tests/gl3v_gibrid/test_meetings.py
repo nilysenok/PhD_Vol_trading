@@ -44,3 +44,14 @@ def test_mts_reissue():
     assert a.plan.eq('2019-06-27').all()
     b = active(e[e.known<'2019-05-30'],days[:2])
     pd.testing.assert_frame_equal(a.iloc[:1],b)
+
+
+def test_mtss_combined_column():
+    import json
+    from models_v2.gl3v.gibrid.meetings_index import ROOT,file
+    meta = next(r for r in json.loads((ROOT/'manifest_2015.json').read_text()) if int(r['id'])==100948)
+    body = file(2015,meta['id']).read_bytes()
+    r = extract(body,meta)
+    assert (r['ticker'],r['status'],r['plan'])==('MTSS','plan','2015-08-25')
+    body = body.replace(b'RU0007775219',b'RU0007775219 / CODE/DR')
+    assert extract(body,dict(meta,sha256=hashlib.sha256(body).hexdigest()))['status']=='security'

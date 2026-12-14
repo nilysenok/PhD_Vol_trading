@@ -35,8 +35,8 @@ def extract(body,meta):
               and not r[5].upper().endswith('/DR')}
     for r in data:
         if len(r)>=6 and 'обыкновенн' in r[3].lower():
-            match = re.fullmatch(r'(RU[A-Z0-9]{10}) */ *(.+)',r[4])
-            if match and match[1] in SYMBOLS and not match[2].upper().endswith('/DR'):
+            match = re.fullmatch(r'(RU[A-Z0-9]{10})(?: */ *(.+))?',r[4])
+            if match and match[1] in SYMBOLS and not (match[2] or '').upper().endswith('/DR'):
                 papers.add(match[1])
     isin = next(iter(papers)) if len(papers)==1 else ''
     plan = read_date(field('Дата КД (план.)'))
