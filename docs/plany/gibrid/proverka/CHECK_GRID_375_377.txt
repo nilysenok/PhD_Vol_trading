@@ -1,0 +1,9 @@
+Independent full replay after explicit off-grid rejection was added.
+PASS 17 normalized source hashes and cutoff full
+GRID PASS full 47110 paper-days
+PASS 17 normalized source hashes and cutoff T2019
+GRID PASS T2019 20872 paper-days
+PASS 17 normalized source hashes and cutoff extended
+GRID PASS extended 47564 paper-days
+All selected timestamps on exact 10-minute grid10:00-18:20.
+No numerical formula/output change.

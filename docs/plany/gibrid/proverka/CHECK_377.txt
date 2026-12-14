@@ -1,0 +1,20 @@
+PASS 17 normalized source hashes and cutoff full
+PASS 377 full 1
+PASS 17 normalized source hashes and cutoff T2019
+PASS 377 T2019 1
+PASS 17 normalized source hashes and cutoff extended
+PASS 377 extended 1
+PASS 377 full 5
+PASS 377 T2019 5
+PASS 377 extended 5
+PASS 377 full 22
+PASS 377 T2019 22
+PASS 377 extended 22
+377 36 registered metrics; 18 opening rows: PASS
+377 12784731 comparisons; max 3.9968028886505635e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+377 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+377 h1 RMSE compared with all3 original108 rows on identical keys PASS
+377 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+377 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+377 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+377 CHANNELS: mean|x|, mean|x*b| before clipping,all3h PASS
