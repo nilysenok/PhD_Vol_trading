@@ -1,0 +1,21 @@
+    period  h      cut     n  missing  rv_diff  negative  above
+      full  1 forecast 39488       17       17         0      0
+      full  1   target 39488        0        0         0      0
+      full  5 forecast 39488       85       85         0      0
+      full  5   target 39488        0        0         0      0
+      full 22 forecast 39488      374      374         0      0
+      full 22   target 39488        0        0         0      0
+     T2019  1 forecast  4284       17       17         0      0
+     T2019  1   target  4284        0        0         0      0
+     T2019  5 forecast  4284       85       85         0      0
+     T2019  5   target  4284        0        0         0      0
+     T2019 22 forecast  4284      374      374         0      0
+     T2019 22   target  4284        0        0         0      0
+  extended  1 forecast 39930        0        0         0      0
+  extended  1   target 39930        0        0         0      0
+  extended  5 forecast 39862        0        0         0      0
+  extended  5   target 39862        0        0         0      0
+  extended 22 forecast 39573        0        0         0      0
+  extended 22   target 39573        0        0         0      0
+2016-12-31  0  history 10955        0        0         0      0
+2018-12-31  0  history 19557        0        0         0      0
