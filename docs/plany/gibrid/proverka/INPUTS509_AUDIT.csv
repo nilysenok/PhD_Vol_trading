@@ -1,0 +1,4 @@
+period,first,last,rows,valid,path,sha256
+full,2014-06-09 00:00:00,2025-12-30 00:00:00,50447,50443,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,0ba29c4f8dcc8e198792c5b479e95dbb8dcad8787e75c9c0ca240ca6bea511b7
+T2019,2014-06-09 00:00:00,2019-12-30 00:00:00,23841,23841,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,c7316b544ff69c23d7a9ed447823e04b1c77cc53c0290d436b584e6ca6b8ca33
+extended,2014-06-09 00:00:00,2026-02-03 00:00:00,50906,50902,/Users/nilysenok/Developer/PhD_Vol_trading_gl3v_xgb/data/regen/gl3v/XGBTIK/period2/matrica_234_period2.parquet,cd59bfef3dfd0dcc15a79e64f984d5fa3703a391b68bed5b544b7a2d06f3d053

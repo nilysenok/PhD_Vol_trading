@@ -1,0 +1,20 @@
+508 joint17 source PASS full 2919
+PASS 508 full 1
+508 joint17 source PASS T2019 1377
+PASS 508 T2019 1
+508 joint17 source PASS extended 2946
+PASS 508 extended 1
+PASS 508 full 5
+PASS 508 T2019 5
+PASS 508 extended 5
+PASS 508 full 22
+PASS 508 T2019 22
+PASS 508 extended 22
+508 36 registered metrics; 18 opening rows: PASS
+508 12784731 comparisons; max 5.551115123125783e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+508 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+508 h1 RMSE compared with all3 original108 rows on identical keys PASS
+508 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+508 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+508 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+508 P22 CHANNELS PASS

@@ -1,0 +1,17 @@
+PASS 509 full 1
+PASS 509 T2019 1
+PASS 509 extended 1
+PASS 509 full 5
+PASS 509 T2019 5
+PASS 509 extended 5
+PASS 509 full 22
+PASS 509 T2019 22
+PASS 509 extended 22
+509 36 registered metrics; 18 opening rows: PASS
+509 12784731 comparisons; max 2.4980018054066022e-15 QLIKE/DM-NW/HLN/Holm/metrics/registries PASS
+509 752043 retained H152_P22 forecasts and all keys exactly unchanged PASS
+509 h1 RMSE compared with all3 original108 rows on identical keys PASS
+509 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+509 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+509 coverage n/changed and pairwise DM/Holm9/Holm3 against closed three PASS
+PASS CHANNELS509 absolute V and fixed cash-level coefficients

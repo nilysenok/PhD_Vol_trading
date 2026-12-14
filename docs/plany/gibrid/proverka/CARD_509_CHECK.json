@@ -1,0 +1,20 @@
+[
+  {
+    "card": "K512_krug509.md",
+    "status": "PASS",
+    "commit": "ceafe45a3d1df9b628d41ab689958954a704f005",
+    "sha256": "0ed02aada5bf9e21d93d8edbde66d5886fe0c73a7586cb9fffaf155ad23207f6"
+  },
+  {
+    "card": "K510_krug507.md",
+    "status": "PASS",
+    "commit": "7d02e49c3a0f1eebe95b56c2f624204af67f8a52",
+    "sha256": "aa1f0706833a6f63499d3ee195ba6771cc5c2eacf099f350d3074694ecbad174"
+  },
+  {
+    "card": "K510_512_krugi507_509.md",
+    "status": "PASS",
+    "commit": "25a333d5885d743a4d94f82faac852729d9b7564",
+    "sha256": "4963b2d924eeee7c2e521b0093cedefe60ae1af52973913b628320a350862de5"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "commit": "8c28e6082",
+  "cards": [
+    {
+      "path": "docs/plany/gibrid/kartochki/K511_krug508.md",
+      "sha256": "6d877c6ea6803a8c49cd1e02c01fc6e517dcaae2cf76f1811cbc58d366a6680f"
+    },
+    {
+      "path": "docs/plany/gibrid/kartochki/K510_krug507.md",
+      "sha256": "aa1f0706833a6f63499d3ee195ba6771cc5c2eacf099f350d3074694ecbad174"
+    }
+  ],
+  "tests": "9 PASS before first real run",
+  "root_signal": "508 real calculation approved after own tests"
+}

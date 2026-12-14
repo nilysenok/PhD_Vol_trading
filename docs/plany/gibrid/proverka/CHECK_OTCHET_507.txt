@@ -1,0 +1,1 @@
+PASS507analysis:allhypothesis criteria,QLIKE/RMSE/MAE/tails/directions/months/years/papers/states/NW/DM arithmetic;no additional evaluations
