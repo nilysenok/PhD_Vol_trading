@@ -19,7 +19,8 @@ ALLOWED[np.ix_([0,3,4],[2,3])] = False
 def preflight():
     stage.preflight()
     subprocess.run([sys.executable,'-m','pytest','-q',
-                    'tests/gl3v_gibrid/test_support540.py','tests/gl3v_gibrid/test_edge541.py'],check=True)
+                    'tests/gl3v_gibrid/test_support540.py','tests/gl3v_gibrid/test_edge541.py',
+                    'tests/gl3v_gibrid/test_obs542.py'],check=True)
 
 
 def age(z):

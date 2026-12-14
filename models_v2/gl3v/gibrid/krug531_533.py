@@ -141,6 +141,9 @@ def adjust(q,h,model):
 
 
 def engine(n):
+    if n==542:
+        from . import obs542
+        return obs542
     if n==541:
         from . import edge541
         return edge541
